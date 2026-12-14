@@ -1,0 +1,26 @@
+DO NOTE Keyword delimited NEXT and RESUME blocks classify sign
+DO :9 <- #0$#65535
+DO .1 <- #5
+PLEASE (100) NEXT
+DO READ OUT .2
+DO .1 <- #65534
+DO (100) NEXT
+PLEASE READ OUT .2
+DO .1 <- #0
+DO (100) NEXT
+DO READ OUT .2
+PLEASE GIVE UP
+(100) DO .2 <- #0
+DO .3 <- '.1~.1'~#1
+DO .5 <- .3$"'?.3$#1'~:9"
+PLEASE (110) NEXT
+DO .2 <- #1
+DO .3 <- .1~#32768
+DO .5 <- .3$"'?.3$#1'~:9"
+PLEASE (110) NEXT
+DO .2 <- #2
+DO RESUME #1
+(110) DO (112) NEXT
+PLEASE FORGET #1
+DO RESUME #1
+(112) DO RESUME .5

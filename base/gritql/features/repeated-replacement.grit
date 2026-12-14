@@ -1,0 +1,18 @@
+engine marzano(0.1)
+language js
+
+// Repeated additive-identity rewrites simplify nested expressions to a fixed point.
+pattern stripZero() {
+  or {
+    `($inner)` => `$inner`,
+    `$term + 0` => `$term`,
+    `0 + $term` => `$term`
+  }
+}
+
+sequential {
+  bubble file($body) where $body <: contains stripZero(),
+  bubble file($body) where $body <: contains stripZero(),
+  bubble file($body) where $body <: contains stripZero()
+}
+// ((a + 0) + (0 + b)) + 0 -> a + b, 0 + (0 + c) -> c

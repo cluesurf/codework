@@ -1,0 +1,6 @@
+start_up = proc ()
+    po: stream := stream$primary_output()
+    greeting: string := "Hello, \"world\"\n"
+    stream$puts(po, greeting)
+    stream$putl(po, int$unparse(string$size(greeting))) % 15
+end start_up

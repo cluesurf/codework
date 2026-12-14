@@ -1,0 +1,26 @@
+// NewtonScript lacks a finally keyword; unwind cleanup catches |evt.ex| and calls Rethrow().
+local runWithCleanup := func(shouldFail, log)
+  begin
+    AddArraySlot(log, "open");
+    try
+      begin
+        if shouldFail then
+          Throw('|evt.ex.msg|, "simulated failure");
+        AddArraySlot(log, "closed");
+      end
+    onexception |evt.ex| do
+      begin
+        AddArraySlot(log, "closed");
+        Rethrow();
+      end;
+    return log;
+  end;
+
+local okLog := [];
+Print(call runWithCleanup with (nil, okLog)); // ["open", "closed"]
+
+local errLog := [];
+try
+  call runWithCleanup with (true, errLog)
+onexception |evt.ex.msg| do
+  Print(errLog);                              // ["open", "closed"]

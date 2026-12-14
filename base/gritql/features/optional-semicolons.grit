@@ -1,0 +1,14 @@
+engine marzano(0.1)
+language js
+
+// GritQL omits optional semicolons on directives and function statements.
+function sumPair($first, $second) {
+  $left = $first + 1
+  $right = $second + 1
+  return $left + $right
+}
+
+`sumPair($first, $second)` => $total where {
+  $total = sumPair($first, $second)
+}
+// sumPair(3, 4) -> 9, sumPair(0, 0) -> 2

@@ -1,0 +1,20 @@
+local parsePositive := func(text)
+  begin
+    local value := StringToNumber(text);
+    if (value = nil) or (value <= 0) then
+      Throw('|evt.ex.msg|, "Expected a positive number");
+    return value;
+  end;
+
+local safePositive := func(text)
+  begin
+    local result := 0;
+    try
+      result := call parsePositive with (text)
+    onexception |evt.ex.msg| do
+      result := 0;
+    return result;
+  end;
+
+Print(call safePositive with ("12")); // 12
+Print(call safePositive with ("-4")); // 0

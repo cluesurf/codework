@@ -1,0 +1,7 @@
+local letter := $A;
+local omega := $\u03A9;
+
+Print(ClassOf(letter));  // 'char
+Print(Ord(letter));      // 65
+Print(Ord(omega));       // 937
+Print(Chr(65) = letter); // true

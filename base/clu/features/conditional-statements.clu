@@ -1,0 +1,20 @@
+record_sign = proc (n: int, log: array[string])
+    if n > 0 then
+        array[string]$addh(log, "pos")
+    elseif n = 0 then
+        array[string]$addh(log, "zero")
+    else
+        array[string]$addh(log, "neg")
+    end
+end record_sign
+
+start_up = proc ()
+    po: stream := stream$primary_output()
+    log: array[string] := array[string]$new()
+    record_sign(4, log)
+    record_sign(0, log)
+    record_sign(-9, log)
+    for entry: string in array[string]$elements(log) do
+        stream$putl(po, entry)
+    end
+end start_up

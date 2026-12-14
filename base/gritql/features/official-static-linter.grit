@@ -1,0 +1,19 @@
+engine marzano(0.1)
+language js
+
+// Official Biome GritQL linter plugin reporting unused bindings and redundant booleans.
+or {
+  `$flag == true` as $redundant => `$flag` where {
+    register_diagnostic(
+      span = $redundant,
+      message = "Redundant boolean comparison against true; use the flag directly"
+    )
+  },
+  `function $fn() { const $unused = $value; return $result; }` where {
+    not $result <: contains $unused,
+    register_diagnostic(
+      span = $unused,
+      message = "Unused local variable declared in function body"
+    )
+  }
+}

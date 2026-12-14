@@ -1,0 +1,12 @@
+engine marzano(0.1)
+language js
+
+function greetingLength() {
+  $greeting = "Hello, \"world\"\n"
+  return length($greeting)
+}
+
+`greetingLength()` => $size where {
+  $size = greetingLength()
+}
+// greeting -> Hello, "world" followed by newline, length(greeting) -> 15

@@ -1,0 +1,22 @@
+read_port = proc (text: string) returns (int) signals (port_format_error(string))
+    return(int$parse(text))
+        except when bad_format, overflow:
+            signal port_format_error(text)
+        end
+end read_port
+
+start_up = proc ()
+    po: stream := stream$primary_output()
+    ok_port: int := read_port("8080")
+        except when port_format_error (bad: string):
+            stream$putl(po, "invalid port: " || bad)
+            ok_port := 0
+        end
+    stream$putl(po, int$unparse(ok_port))
+    bad_port: int := read_port("bad")
+        except when port_format_error (bad: string):
+            stream$putl(po, "invalid port: " || bad)
+            bad_port := 0
+        end
+    stream$putl(po, int$unparse(bad_port))
+end start_up

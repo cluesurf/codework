@@ -1,0 +1,17 @@
+local makeJsonBag := func(entries)
+  begin
+    return { _proto: entries };
+  end;
+
+local lookup := func(bag, keyName)
+  begin
+    local key := Intern(keyName);
+    return bag.(key);
+  end;
+
+local bag := call makeJsonBag with ({ host: "localhost" });
+
+Print(bag.host);                          // "localhost"
+Print(bag.missing);                       // nil
+Print(call lookup with (bag, "host"));    // "localhost"
+Print(call lookup with (bag, "missing")); // nil

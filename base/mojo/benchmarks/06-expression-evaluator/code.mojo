@@ -1,23 +1,13 @@
 from std.collections import List
-
-
-fn is_finite(v: Float64) -> Bool:
+def is_finite(v: Float64) -> Bool:
     return v == v and (v - v) == 0.0
-
-
-fn is_space(b: UInt8) -> Bool:
+def is_space(b: UInt8) -> Bool:
     return b == 32 or b == 9 or b == 10 or b == 13 or b == 11 or b == 12
-
-
-fn is_digit(b: UInt8) -> Bool:
+def is_digit(b: UInt8) -> Bool:
     return b >= 48 and b <= 57
-
-
-fn is_alpha(b: UInt8) -> Bool:
+def is_alpha(b: UInt8) -> Bool:
     return (b >= 65 and b <= 90) or (b >= 97 and b <= 122)
-
-
-fn is_ident(tok: String) -> Bool:
+def is_ident(tok: String) -> Bool:
     var bytes = tok.as_bytes()
     if len(bytes) == 0:
         return False
@@ -29,9 +19,7 @@ fn is_ident(tok: String) -> Bool:
         if not (is_alpha(b) or is_digit(b) or b == 95):
             return False
     return True
-
-
-fn is_number(tok: String) -> Bool:
+def is_number(tok: String) -> Bool:
     var bytes = tok.as_bytes()
     var n = len(bytes)
     if n == 0:
@@ -53,9 +41,7 @@ fn is_number(tok: String) -> Bool:
         if dot_pos == idx or dot_pos == n - 1:
             return False
     return True
-
-
-fn tokenize(line: String) -> List[String]:
+def tokenize(line: String) -> List[String]:
     var bytes = line.as_bytes()
     var n = len(bytes)
     var tokens = List[String]()
@@ -115,18 +101,15 @@ struct Parser:
     var tokens: List[String]
     var pos: Int
     var nodes: List[AstNode]
-
-    fn __init__(out self, var tokens: List[String]):
+def __init__(out self, var tokens: List[String]):
         self.tokens = tokens^
         self.pos = 0
         self.nodes = List[AstNode]()
-
-    fn push_node(mut self, var node: AstNode) -> Int:
+def push_node(mut self, var node: AstNode) -> Int:
         var idx = len(self.nodes)
         self.nodes.append(node^)
         return idx
-
-    fn parse_expr(mut self) -> ParseResult:
+def parse_expr(mut self) -> ParseResult:
         if self.pos >= len(self.tokens):
             return ParseResult(-1, "syntax_error")
         var tok = self.tokens[self.pos]
@@ -230,9 +213,7 @@ struct Parser:
             return ParseResult(idx, String())
 
         return ParseResult(-1, "syntax_error")
-
-
-fn eval_node(
+def eval_node(
     nodes: List[AstNode],
     idx: Int,
     mut env: List[EnvBinding],
@@ -328,9 +309,7 @@ fn eval_node(
     if not is_finite(out):
         return EvalResult(False, 0.0, "division_by_zero")
     return EvalResult(True, out, String())
-
-
-fn eval_line(line: String, mut env: List[EnvBinding]) -> EvalResult:
+def eval_line(line: String, mut env: List[EnvBinding]) -> EvalResult:
     var parser = Parser(tokenize(line))
     var pres = parser.parse_expr()
     if len(pres.err_tag) > 0:

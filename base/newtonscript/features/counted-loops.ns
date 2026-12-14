@@ -1,0 +1,10 @@
+local sumSquares := func(start, stop)
+  begin
+    local total := 0;
+    for i := start to stop by 1 do
+      total := total + (i * i);
+    return total;
+  end;
+
+Print(call sumSquares with (1, 5)); // 55
+Print(call sumSquares with (1, 3)); // 14

@@ -1,0 +1,16 @@
+engine marzano(0.1)
+language js
+
+pattern http_label($label) {
+  or {
+    200 where { $label = "ok" },
+    404 where { $label = "not_found" },
+    500 where { $label = "server_error" },
+    $_ where { $label = "other" }
+  }
+}
+
+`httpLabel($code)` => $label where {
+  $code <: http_label($label)
+}
+// http_label(200) -> "ok", http_label(404) -> "not_found", http_label(418) -> "other"

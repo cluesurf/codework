@@ -1,0 +1,15 @@
+total_chars = proc (words: sequence[string]) returns (int)
+    total: int := 0
+    for word: string in sequence[string]$elements(words) do
+        total := total + string$size(word)
+    end
+    return(total)
+end total_chars
+
+start_up = proc ()
+    po: stream := stream$primary_output()
+    words: sequence[string] := sequence[string]$["ant", "bear", "cat"]
+    empty_words: sequence[string] := sequence[string]$new()
+    stream$putl(po, int$unparse(total_chars(words)))
+    stream$putl(po, int$unparse(total_chars(empty_words)))
+end start_up

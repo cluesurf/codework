@@ -1,0 +1,15 @@
+engine marzano(0.1)
+language js
+
+// Backtick string templates span multiple source lines verbatim.
+function addressLineCount() {
+  $address = `Line 1
+Line 2`
+  $lines = split(string = $address, separator = "\n")
+  return length($lines)
+}
+
+`addressLineCount()` => $count where {
+  $count = addressLineCount()
+}
+// length($lines) -> 2

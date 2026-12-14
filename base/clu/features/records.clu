@@ -1,0 +1,11 @@
+book = struct[title: string, pages: int]
+
+format_book = proc (b: book) returns (string)
+    return(b.title || " (" || int$unparse(b.pages) || " pages)")
+end format_book
+
+start_up = proc ()
+    po: stream := stream$primary_output()
+    sicp: book := book${title: "SICP", pages: 657}
+    stream$putl(po, format_book(sicp))
+end start_up

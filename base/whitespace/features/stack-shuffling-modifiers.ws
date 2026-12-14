@@ -1,0 +1,32 @@
+PUSH_3:   		
+PUSH_4:   	  
+CALL_SUM_SQUARES:
+ 	   	
+IO_OUT:	
+PRINT_25: 	PUSH_NL:   	 	 
+IO_OUT:	
+PRINT_NL:  PUSH_5:   	 	
+PUSH_12:   		  
+CALL_SUM_SQUARES:
+ 	   	
+IO_OUT:	
+PRINT_169: 	PUSH_NL:   	 	 
+IO_OUT:	
+PRINT_NL:  FLOW:
+EXIT:
+HALT:
+MARK_SUM_SQUARES:
+     	
+CALL_SQUARE_B:
+ 	  	 
+SWAP_TO_A: 
+	CALL_SQUARE_A:
+ 	  	 
+ADD_SQUARES:	   RET:
+	
+MARK_SQUARE:
+    	 
+DUP_X: 
+ MUL_X:	  
+RET:
+	

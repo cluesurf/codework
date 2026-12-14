@@ -1,0 +1,17 @@
+local probeCount := 0;
+
+local safeDivides := func(divisor, dividend)
+  (divisor <> 0) and ((dividend mod divisor) = 0);
+
+local probeSideEffect := func()
+  begin
+    probeCount := probeCount + 1;
+    return true;
+  end;
+
+local divisible := call safeDivides with (0, 10);
+local skipped := true or (call probeSideEffect with ());
+
+Print(divisible);  // nil (no divide-by-zero)
+Print(skipped);    // true
+Print(probeCount); // 0

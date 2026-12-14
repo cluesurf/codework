@@ -1,0 +1,19 @@
+engine marzano(0.1)
+language js
+
+predicate isSemver($version) {
+  $version <: r"^[0-9]+\.[0-9]+\.[0-9]+$"
+}
+
+function matches($version) {
+  if (isSemver($version)) {
+    return true
+  } else {
+    return false
+  }
+}
+
+`checkVersion($version)` => $result where {
+  $result = matches($version)
+}
+// matches("1.4.2") -> true, matches("v1.4") -> false

@@ -1,0 +1,16 @@
+// Immediate integers are 30-bit signed; binary objects store exact fixed-width integers.
+local int8Buf := MakeBinary(1, 'int8);
+local uint16Buf := MakeBinary(2, 'uint16);
+local int64Buf := MakeBinary(8, 'int64);
+
+StuffByte(int8Buf, 0, 127);
+StuffWord(uint16Buf, 0, 65535);
+// 1000000000000 = 0x000000E8D4A51000 packed in big-endian 16-bit words
+StuffWord(int64Buf, 0, 0);
+StuffWord(int64Buf, 2, 232);
+StuffWord(int64Buf, 4, 54437);
+StuffWord(int64Buf, 6, 4096);
+
+Print([Length(int8Buf), ExtractByte(int8Buf, 0)]);                 // [1, 127]
+Print([Length(uint16Buf), BAnd(ExtractWord(uint16Buf, 0), 0xFFFF)]); // [2, 65535]
+Print([Length(int64Buf), ExtractWord(int64Buf, 2)]);                // [8, 232]

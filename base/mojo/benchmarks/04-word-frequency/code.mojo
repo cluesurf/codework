@@ -13,15 +13,11 @@ struct WordFrequencyResult(Movable):
     var entries: List[WordEntry]
     var total: Int
     var unique: Int
-
-
-fn cmp_entry(a: WordEntry, b: WordEntry) -> Bool:
+def cmp_entry(a: WordEntry, b: WordEntry) -> Bool:
     if a.count != b.count:
         return a.count > b.count
     return a.word < b.word
-
-
-fn count_words(data: List[UInt8]) raises -> WordFrequencyResult:
+def count_words(data: List[UInt8]) raises -> WordFrequencyResult:
     var counts = Dict[String, Int]()
     var current = String()
     var total = 0

@@ -1,0 +1,20 @@
+local head := {
+  value: "head",
+  next: {
+    value: "middle",
+    next: { value: "tail", next: nil }
+  }
+};
+
+local makeOrphanCycle := func()
+  begin
+    local orphanA := { value: "a", peer: nil };
+    local orphanB := { value: "b", peer: orphanA };
+    orphanA.peer := orphanB;
+    return nil;
+  end;
+
+call makeOrphanCycle with ();
+GC(); // tracing collector reclaims unreachable orphanA <-> orphanB
+
+Print(head.next.next.value); // "tail"

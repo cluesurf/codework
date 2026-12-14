@@ -1,0 +1,10 @@
+line_total = proc (unit_price, quantity: int) returns (int)
+    return(unit_price * quantity)
+end line_total
+
+start_up = proc ()
+    po: stream := stream$primary_output()
+    total: int := line_total(15, 3)
+    stream$putl(po, int$unparse(total)) % 45
+    % Passing a string such as line_total("15", 3) is rejected at compile time
+end start_up

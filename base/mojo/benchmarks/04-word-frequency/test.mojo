@@ -1,9 +1,7 @@
 from std.sys import argv
 from std.collections import List
 from code import count_words
-
-
-fn main() raises:
+def main() raises:
     var args = argv()
     if len(args) < 2:
         raise Error("Usage: program <input_file> [top_n]")

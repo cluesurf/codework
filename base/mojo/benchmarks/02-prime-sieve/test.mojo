@@ -1,8 +1,6 @@
 from std.sys import argv
 from code import sieve_primes
-
-
-fn main() raises:
+def main() raises:
     var args = argv()
     var limit = 1_000_000
     if len(args) > 1:

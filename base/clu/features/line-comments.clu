@@ -1,0 +1,10 @@
+% Returns twice the supplied integer argument.
+double_value = proc (n: int) returns (int)
+    return(2 * n) % Multiply input by 2
+end double_value
+
+start_up = proc ()
+    po: stream := stream$primary_output()
+    stream$putl(po, int$unparse(double_value(6)))
+    stream$putl(po, int$unparse(double_value(-3)))
+end start_up

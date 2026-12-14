@@ -1,0 +1,15 @@
+engine marzano(0.1)
+language js
+
+function connect($host, $port, $tls) {
+  if ($tls == true) {
+    return `https://$host:$port`
+  } else {
+    return `http://$host:$port`
+  }
+}
+
+`defaultEndpoint()` => $url where {
+  $url = connect(tls = true, port = 443, host = "example.com")
+}
+// connect(tls = true, port = 443, host = "example.com") -> "https://example.com:443"

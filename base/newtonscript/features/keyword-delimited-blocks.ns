@@ -1,0 +1,19 @@
+local classifySign := func(n)
+  begin
+    if n > 0 then
+      begin
+        return "positive";
+      end
+    else if n < 0 then
+      begin
+        return "negative";
+      end
+    else
+      begin
+        return "zero";
+      end;
+  end;
+
+Print(call classifySign with (5));  // "positive"
+Print(call classifySign with (-2)); // "negative"
+Print(call classifySign with (0));  // "zero"

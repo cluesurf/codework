@@ -1,0 +1,23 @@
+int_stack = cluster is create, push, pop
+    rep = array[int]
+    create = proc () returns (cvt)
+        return(rep$new())
+    end create
+    push = proc (stack: cvt, value: int)
+        rep$addh(stack, value)
+    end push
+    pop = proc (stack: cvt) returns (int) signals (empty)
+        return(rep$remh(stack))
+            except when bounds: signal empty end
+    end pop
+end int_stack
+
+start_up = proc ()
+    po: stream := stream$primary_output()
+    s: int_stack := int_stack$create()
+    int_stack$push(s, 10)
+    int_stack$push(s, 20)
+    top: int := int_stack$pop(s)
+        except when empty: top := 0 end
+    stream$putl(po, int$unparse(top)) % 20
+end start_up

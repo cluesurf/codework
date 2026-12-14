@@ -1,7 +1,5 @@
 from std.memory import UnsafePointer
-
-
-fn sieve_primes(limit: Int) -> Tuple[UInt64, UInt64, UInt64]:
+def sieve_primes(limit: Int) -> Tuple[UInt64, UInt64, UInt64]:
     if limit < 2:
         return (UInt64(0), UInt64(0), UInt64(0))
 

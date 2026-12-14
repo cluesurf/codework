@@ -1,0 +1,8 @@
+local user := {
+  name: "Ada",
+  role: "admin",
+  Greet: func() "Hello," && self.name
+};
+
+Print(user:Greet()); // "Hello, Ada"
+Print(user.role);    // "admin"

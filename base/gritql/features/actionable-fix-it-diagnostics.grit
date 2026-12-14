@@ -1,0 +1,18 @@
+engine marzano(0.1)
+language js
+
+// Emit an actionable span diagnostic and machine-applicable fix-it rewrite.
+or {
+  `const $name = $initial; $name = $next` => `let $name = $initial; $name = $next` where {
+    register_diagnostic(
+      span = $name,
+      message = "Cannot reassign immutable const binding; change const to let"
+    )
+  },
+  `totalCout` as $typo => `totalCount` where {
+    register_diagnostic(
+      span = $typo,
+      message = "Unknown identifier totalCout; did you mean totalCount"
+    )
+  }
+}

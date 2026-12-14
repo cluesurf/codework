@@ -1,0 +1,12 @@
+engine marzano(0.1)
+language js
+
+// Compiled to WebAssembly by the GritQL WASM engine for browser and host execution.
+function add($first, $second) {
+  return $first + $second
+}
+
+`add($first, $second)` => $sum where {
+  $sum = add($first, $second)
+}
+// wasm.exports.add(20, 22) -> 42

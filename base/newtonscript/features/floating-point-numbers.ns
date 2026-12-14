@@ -1,0 +1,19 @@
+local circleArea := func(radius)
+  3.141592653589793 * radius * radius;
+
+local area := call circleArea with (2.5);
+Print(area);         // 19.634954084936208
+Print(IsReal(area)); // true
+
+local posInf := try
+    1.0 / 0.0
+  onexception |evt.ex.div0| do
+    'div0;
+
+local notANum := try
+    0.0 / 0.0
+  onexception |evt.ex.div0| do
+    'div0;
+
+Print(posInf);
+Print(notANum <> notANum); // true for IEEE NaN, nil if caught as 'div0

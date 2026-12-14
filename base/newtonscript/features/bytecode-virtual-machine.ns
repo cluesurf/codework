@@ -1,0 +1,6 @@
+// Compile() emits a portable NewtonScript bytecode CodeBlock for the VM.
+local source := "Print(\"Hello, Ada!\");";
+local bytecodeFn := Compile(source);
+
+Print(ClassOf(bytecodeFn)); // 'CodeBlock
+call bytecodeFn with ();    // prints "Hello, Ada!"

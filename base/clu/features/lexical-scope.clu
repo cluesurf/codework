@@ -1,0 +1,15 @@
+base = 10
+
+add_base = proc (x: int) returns (int)
+    return(x + base)
+end add_base
+
+call_with_local_base = proc () returns (int)
+    base: int := 100
+    return(add_base(5))
+end call_with_local_base
+
+start_up = proc ()
+    po: stream := stream$primary_output()
+    stream$putl(po, int$unparse(call_with_local_base())) % 15
+end start_up

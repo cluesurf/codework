@@ -1,0 +1,8 @@
+local makeAdder := func(step)
+  func(value) value + step;
+
+local addFive := call makeAdder with (5);
+local addTen := call makeAdder with (10);
+
+Print(call addFive with (7)); // 12
+Print(call addTen with (3));  // 13

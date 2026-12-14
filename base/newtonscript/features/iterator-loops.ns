@@ -1,0 +1,11 @@
+local totalChars := func(words)
+  begin
+    local total := 0;
+    foreach word in words do
+      total := total + StrLen(word);
+    return total;
+  end;
+
+local words := ["ant", "bear", "cat"];
+Print(call totalChars with (words)); // 10
+Print(call totalChars with ([]));    // 0

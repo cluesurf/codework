@@ -1,0 +1,8 @@
+local applyTwice := func(fn, value)
+  begin
+    local first := call fn with (value);
+    return call fn with (first);
+  end;
+
+Print(call applyTwice with (func(x) x + 3, 4)); // 10
+Print(call applyTwice with (func(x) x * 2, 3)); // 12

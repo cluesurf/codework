@@ -1,0 +1,12 @@
+% Portable CLU (pclu) compiles CLU source into portable C source:
+%   pclu -compile greet.clu
+%   cc -O greet.c -lpclu -o greet
+
+greet = proc (name: string) returns (string)
+    return("Hello, " || name || "!")
+end greet
+
+start_up = proc ()
+    po: stream := stream$primary_output()
+    stream$putl(po, greet("Ada"))
+end start_up

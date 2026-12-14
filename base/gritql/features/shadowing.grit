@@ -1,0 +1,19 @@
+engine marzano(0.1)
+language js
+
+// Nested bubble scopes shadow $value cleanly without mutating outer bindings.
+function shadowValue() {
+  $value = "42"
+  42 <: bubble($doubled) $value where {
+    $next = $value * 2,
+    $next <: bubble($doubled) $value where {
+      $doubled = $value
+    }
+  }
+  return $doubled
+}
+
+`shadowValue()` => $result where {
+  $result = shadowValue()
+}
+// final $doubled -> 84 while outer $value remains "42"

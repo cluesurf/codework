@@ -1,0 +1,20 @@
+engine marzano(0.1)
+language js
+
+// GritQL executes on a safe Rust engine with immutable AST nodes and zero GC pauses.
+function sumSlice($values) {
+  $total = 0
+  $values <: some $entry where {
+    $total = $total + $entry
+  }
+  return $total
+}
+
+`borrowAndExtend()` => $summary where {
+  $owned = [2, 4, 6],
+  $sum = sumSlice($owned),
+  $owned += 8,
+  $count = length($owned),
+  $summary = [$sum, $count]
+}
+// sumSlice([2, 4, 6]) -> 12, then append 8 -> length 4

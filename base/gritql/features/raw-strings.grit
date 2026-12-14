@@ -1,0 +1,13 @@
+engine marzano(0.1)
+language js
+
+// Raw backtick literals preserve backslashes verbatim without escaping.
+function rawWindowsPath() {
+  $raw_path = raw`C:\users\ada\notes.txt`
+  return $raw_path
+}
+
+`windowsPath()` => $path where {
+  $path = rawWindowsPath()
+}
+// rawWindowsPath() -> "C:\\users\\ada\\notes.txt"

@@ -1,0 +1,14 @@
+engine marzano(0.1)
+language js
+
+function trackScore() {
+  $score = 10
+  $score = $score + 15
+  $score = 40
+  return $score
+}
+
+`trackScore()` => $final where {
+  $final = trackScore()
+}
+// 10 -> 25 -> 40

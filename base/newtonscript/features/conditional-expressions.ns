@@ -1,0 +1,11 @@
+local classify := func(temp)
+  begin
+    local tier := if temp >= 30 then "hot"
+      else if temp >= 15 then "mild"
+      else "cold";
+    return tier;
+  end;
+
+Print(call classify with (32)); // "hot"
+Print(call classify with (20)); // "mild"
+Print(call classify with (5));  // "cold"

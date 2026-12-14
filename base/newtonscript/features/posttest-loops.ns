@@ -1,0 +1,13 @@
+local countDigits := func(n)
+  begin
+    local value := if n < 0 then -n else n;
+    local digits := 0;
+    repeat
+      value := value div 10;
+      digits := digits + 1
+    until value = 0;
+    return digits;
+  end;
+
+Print(call countDigits with (0));    // 1
+Print(call countDigits with (4096)); // 4

@@ -1,0 +1,28 @@
+engine marzano(0.1)
+language js
+
+// Patterns act as first-class values stored in lists and applied via <:.
+pattern addOne() {
+  $value => $next where {
+    $next = $value + 1
+  }
+}
+
+pattern square() {
+  $value => $next where {
+    $next = $value * $value
+  }
+}
+
+pattern applyAll($steps) {
+  $value where {
+    $steps <: some $step where {
+      $value <: $step
+    }
+  }
+}
+
+`pipeline($value)` where {
+  $value <: applyAll(steps = [addOne(), square()])
+}
+// applyAll([addOne(), square()], 3) -> 3 -> 4 -> 16

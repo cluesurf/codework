@@ -1,0 +1,18 @@
+engine marzano(0.1)
+language js
+
+// GritQL prefixes all metavariables with the $ sigil across scalars, lists, and maps.
+function summarizeSigils() {
+  $count = 2
+  $scores = [10, 20]
+  $meta = { active: 1 }
+  if ($meta.active == 1) {
+    return $count + length($scores)
+  }
+  return $count
+}
+
+`summarizeSigils()` => $total where {
+  $total = summarizeSigils()
+}
+// summarizeSigils() -> 4

@@ -1,0 +1,16 @@
+engine marzano(0.1)
+language js
+
+// GritQL metavariables are dynamically typed and can rebind across types.
+function dynamicSequence() {
+  $slot = 10
+  $added = $slot + 5
+  $slot = "ten"
+  $sized = length($slot)
+  return [$added, $sized]
+}
+
+`dynamicSequence()` => $pair where {
+  $pair = dynamicSequence()
+}
+// dynamicSequence() -> [15, 3]

@@ -1,0 +1,13 @@
+engine marzano(0.1)
+language js
+
+// Reusable pattern fragment shared across both manager and leadEngineer selections.
+pattern personSummary($id, $name) {
+  `{ id: $id, name: $name }`
+}
+
+`{ manager: $manager, leadEngineer: $lead }` where {
+  $manager <: personSummary($manager_id, $manager_name),
+  $lead <: personSummary($lead_id, $lead_name)
+}
+// Expands personSummary for both manager and leadEngineer records

@@ -1,0 +1,14 @@
+local halvings := func(n)
+  begin
+    local value := n;
+    local steps := 0;
+    while value > 1 do
+      begin
+        value := value div 2;
+        steps := steps + 1;
+      end;
+    return steps;
+  end;
+
+Print(call halvings with (16)); // 4
+Print(call halvings with (1));  // 0

@@ -1,0 +1,17 @@
+engine marzano(0.1)
+language js
+
+// Peano addition rewrite rules reduce nested terms to normal form s(s(s(zero))).
+pattern peanoAddStep() {
+  or {
+    `add(zero, $right)` => `$right`,
+    `add(s($left), $right)` => `s(add($left, $right))`
+  }
+}
+
+sequential {
+  bubble file($body) where $body <: contains peanoAddStep(),
+  bubble file($body) where $body <: contains peanoAddStep(),
+  bubble file($body) where $body <: contains peanoAddStep()
+}
+// add(s(s(zero)), s(zero)) -> s(s(s(zero)))

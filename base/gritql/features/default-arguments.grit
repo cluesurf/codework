@@ -1,0 +1,16 @@
+engine marzano(0.1)
+language js
+
+// Omitted GritQL parameters arrive as undefined and fall back cleanly.
+function greet($name, $punctuation) {
+  if ($punctuation <: undefined) {
+    $punctuation = "!"
+  }
+  return `Hello, $name$punctuation`
+}
+
+`greetDefault($name)` => $message where {
+  $message = greet(name = $name)
+}
+// greet(name = "Ada") -> "Hello, Ada!"
+// greet(name = "Ada", punctuation = "?") -> "Hello, Ada?"

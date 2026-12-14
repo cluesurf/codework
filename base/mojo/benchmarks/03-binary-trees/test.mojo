@@ -1,8 +1,6 @@
 from std.sys import argv
 from code import make_tree, check_tree, free_tree, run_depth
-
-
-fn main() raises:
+def main() raises:
     var args = argv()
     var min_depth = 4
     var requested = 14

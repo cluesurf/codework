@@ -1,0 +1,31 @@
+port_error = oneof[empty: null, out_of_range: int]
+
+parse_port = proc (text: string) returns (int) signals (port_error(port_error))
+    if string$empty(text) then
+        signal port_error(port_error$make_empty(nil))
+    end
+    port: int := int$parse(text)
+        except when bad_format, overflow:
+            signal port_error(port_error$make_out_of_range(-1))
+        end
+    if port < 1 cor port > 65535 then
+        signal port_error(port_error$make_out_of_range(port))
+    end
+    return(port)
+end parse_port
+
+format_port = proc (text: string) returns (string)
+    return(int$unparse(parse_port(text)))
+        except when port_error (err: port_error):
+            tagcase err
+                tag empty: return("error: empty")
+                tag out_of_range (v: int): return("error: out of range " || int$unparse(v))
+            end
+        end
+end format_port
+
+start_up = proc ()
+    po: stream := stream$primary_output()
+    stream$putl(po, format_port("8080"))
+    stream$putl(po, format_port(""))
+end start_up

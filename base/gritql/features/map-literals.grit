@@ -1,0 +1,23 @@
+engine marzano(0.1)
+language js
+
+function lookupPort($service) {
+  $ports = {
+    http: 80,
+    https: 443,
+    ssh: 22
+  }
+  if ($service == "http") {
+    return $ports.http
+  } else if ($service == "https") {
+    return $ports.https
+  } else if ($service == "ssh") {
+    return $ports.ssh
+  }
+  return 0
+}
+
+`lookupPort($service)` => $port where {
+  $port = lookupPort($service)
+}
+// lookupPort("https") -> 443, lookupPort("ssh") -> 22

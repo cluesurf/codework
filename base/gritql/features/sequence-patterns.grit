@@ -1,0 +1,22 @@
+engine marzano(0.1)
+language js
+
+// Spread metavariable $... matches zero or more middle elements in a sequence.
+pattern endsSum($total) {
+  or {
+    `[$first, $..., $last]` where {
+      $total = $first + $last
+    },
+    `[$only]` where {
+      $total = $only
+    },
+    `[]` where {
+      $total = 0
+    }
+  }
+}
+
+`endsSum($items)` => $total where {
+  $items <: endsSum($total)
+}
+// endsSum([10, 20, 30, 5]) -> 15, endsSum([9]) -> 9, endsSum([]) -> 0

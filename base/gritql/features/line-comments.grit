@@ -1,0 +1,12 @@
+engine marzano(0.1)
+language js
+
+// Doubles an integer argument inside a custom GritQL function.
+function doubleValue($number) {
+  return $number * 2 // Multiply the input by 2 before returning
+}
+
+`doubleValue($number)` => $doubled where {
+  $doubled = doubleValue($number)
+}
+// doubleValue(6) -> 12, doubleValue(-3) -> -6

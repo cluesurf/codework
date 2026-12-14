@@ -1,0 +1,22 @@
+circle_area = proc (radius: real) returns (real)
+    return(3.141592653589793 * radius * radius)
+end circle_area
+
+describe_ratio = proc (num, den: real) returns (string)
+    ratio: real := num / den
+        except when zero_divide:
+            if num = 0.0 then
+                return("zero_divide (0.0 / 0.0 indeterminate)")
+            else
+                return("zero_divide (1.0 / 0.0 unbounded)")
+            end
+        end
+    return(real$unparse(ratio))
+end describe_ratio
+
+start_up = proc ()
+    po: stream := stream$primary_output()
+    stream$putl(po, real$unparse(circle_area(2.5)))
+    stream$putl(po, describe_ratio(1.0, 0.0))
+    stream$putl(po, describe_ratio(0.0, 0.0))
+end start_up

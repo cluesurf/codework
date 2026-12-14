@@ -1,0 +1,71 @@
+ARR1_LEN_ADDR:   	 	 
+ARR1_LEN:   	  
+STORE:		 ARR1_ADDR_1:   	 		
+ARR1_VAL_1:   	
+STORE:		 ARR1_ADDR_2:   		  
+ARR1_VAL_3:   		
+STORE:		 ARR1_ADDR_3:   		 	
+ARR1_VAL_8:   	   
+STORE:		 ARR1_ADDR_4:   			 
+ARR1_VAL_10:   	 	 
+STORE:		 ARR2_LEN_ADDR:   	 	  
+ARR2_LEN:   		
+STORE:		 ARR2_ADDR_1:   	 	 	
+ARR2_VAL_1:   	
+STORE:		 ARR2_ADDR_2:   	 		 
+ARR2_VAL_3:   		
+STORE:		 ARR2_ADDR_3:   	 			
+ARR2_VAL_5:   	 	
+STORE:		 PASS_ARR1:   	 	 
+CALL_FIRST_EVEN:
+ 	   	
+IO_OUT:	
+PRINT_FIRST: 	PUSH_NL:   	 	 
+IO_OUT:	
+PRINT_NL:  PASS_ARR2:   	 	  
+CALL_FIRST_EVEN:
+ 	   	
+IO_OUT:	
+PRINT_SECOND: 	PUSH_NL:   	 	 
+IO_OUT:	
+PRINT_NL:  FLOW:
+EXIT:
+HALT:
+MARK_FIRST_EVEN:
+     	
+DUP: 
+ BASE_SLOT:    
+SWAP: 
+	SAVE_BASE:		 LOAD_LEN:			LEN_SLOT:   	
+SWAP: 
+	SAVE_LEN:		 IDX_SLOT:   	 
+IDX_INIT:   	
+SAVE_IDX:		 MARK_SCAN_LOOP:
+    	 
+LEN_SLOT:   	
+LOAD_LEN:			IDX_SLOT:   	 
+LOAD_IDX:			CMP_REMAINING:	  	JN_NOT_FOUND:
+		 	  
+BASE_SLOT:    
+LOAD_BASE:			IDX_SLOT:   	 
+LOAD_IDX:			ELEM_ADDR:	   LOAD_ELEM:			DUP: 
+ DIVISOR_2:   	 
+MOD_2:	 		JZ_EARLY_RETURN:
+	   		
+DROP_ODD: 
+
+IDX_SLOT:   	 
+IDX_SLOT:   	 
+LOAD_IDX:			INC_1:   	
+ADD:	   NEXT_IDX:		 JMP_SCAN_LOOP:
+ 
+  	 
+MARK_EARLY_RETURN:
+    		
+EARLY_RET:
+	
+MARK_NOT_FOUND:
+   	  
+PUSH_NEG_1:  		
+FALLBACK_RET:
+	

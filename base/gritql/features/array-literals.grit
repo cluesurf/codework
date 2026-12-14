@@ -1,0 +1,15 @@
+engine marzano(0.1)
+language js
+
+function inspectPrimes() {
+  $primes = [2, 3, 5, 7, 11]
+  $count = length($primes)
+  $first = $primes[0]
+  $last = $primes[-1]
+  return [$count, $first, $last]
+}
+
+`inspectPrimes()` => $summary where {
+  $summary = inspectPrimes()
+}
+// inspectPrimes() -> [5, 2, 11]

@@ -1,0 +1,16 @@
+engine marzano(0.1)
+language js
+
+// Once bound by pattern matching (<:), conflicting match constraints fail,
+// and map entries remain immutable values.
+predicate checkPort($port) {
+  $config = { port: 8080 },
+  $port <: $config.port,
+  $next_port = $port + 1,
+  not $port <: 9090
+}
+
+`const port = $port` where {
+  checkPort($port)
+}
+// port + 1 -> 8081; matching $port <: 9090 fails

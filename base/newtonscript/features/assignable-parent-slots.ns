@@ -1,0 +1,14 @@
+local flyingBehavior := {
+  Move: func() "fly"
+};
+
+local swimmingBehavior := {
+  Move: func() "swim"
+};
+
+// _proto is an assignable parent slot controlling live method delegation.
+local bird := { _proto: flyingBehavior };
+Print(bird:Move()); // "fly"
+
+bird._proto := swimmingBehavior;
+Print(bird:Move()); // "swim"

@@ -1,0 +1,23 @@
+engine marzano(0.1)
+language js
+
+function circleArea($radius) {
+  $pi = 3.141592653589793
+  return $pi * $radius * $radius
+}
+
+function inspectFloatEdges() {
+  $area = circleArea(2.5)
+  $overflow = 1.0 / 0.0
+  $indeterminate = 0.0 / 0.0
+  $is_nan = false
+  if ($indeterminate != $indeterminate) {
+    $is_nan = true
+  }
+  return [$area, $overflow, $is_nan]
+}
+
+`inspectFloats()` => $summary where {
+  $summary = inspectFloatEdges()
+}
+// circleArea(2.5) -> 19.634954084936208, 1.0 / 0.0 -> Infinity, isNaN(0.0 / 0.0) -> true

@@ -1,0 +1,20 @@
+bool_label = proc (flag: bool) returns (string)
+    if flag then
+        return("true")
+    else
+        return("false")
+    end
+end bool_label
+
+start_up = proc ()
+    po: stream := stream$primary_output()
+    is_ready: bool := true
+    has_error: bool := false
+    can_run: bool := is_ready & ~has_error
+    failed: bool := ~is_ready | has_error
+    compared: bool := false | (3 > 5)
+    stream$putl(po, "can_run=" || bool_label(can_run))
+    stream$putl(po, "failed=" || bool_label(failed))
+    stream$putl(po, "compared=" || bool_label(compared))
+    % CLU bool is distinct from int; using 1 where bool is required fails compilation
+end start_up

@@ -1,0 +1,17 @@
+engine marzano(0.1)
+language js
+
+pattern comparePair($label) {
+  `[$first, $second]` where {
+    or {
+      and { $first == $second, $label = "equal" },
+      and { $first > $second, $label = "greater" },
+      and { $first < $second, $label = "less" }
+    }
+  }
+}
+
+`comparePair($pair)` => $label where {
+  $pair <: comparePair($label)
+}
+// comparePair([3, 3]) -> "equal", [5, 2] -> "greater", [1, 4] -> "less"

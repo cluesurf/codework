@@ -1,0 +1,14 @@
+local recordSign := func(n, log)
+  begin
+    if n > 0 then
+      AddArraySlot(log, "pos")
+    else if n = 0 then
+      AddArraySlot(log, "zero")
+    else
+      AddArraySlot(log, "neg");
+    return log;
+  end;
+
+Print(call recordSign with (4, []));  // ["pos"]
+Print(call recordSign with (0, []));  // ["zero"]
+Print(call recordSign with (-9, [])); // ["neg"]

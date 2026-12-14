@@ -2,9 +2,7 @@ from std.sys import argv
 from std.collections import List
 from std.math import floor
 from code import EnvBinding, eval_line
-
-
-fn format_fixed(value: Float64, decimals: Int) -> String:
+def format_fixed(value: Float64, decimals: Int) -> String:
     var neg = value < 0.0
     var mag = -value if neg else value
     var scale = 1
@@ -27,9 +25,7 @@ fn format_fixed(value: Float64, decimals: Int) -> String:
 
     var prefix = "-" if neg else ""
     return prefix + String(int_part) + "." + frac_str
-
-
-fn main() raises:
+def main() raises:
     var args = argv()
     if len(args) < 2:
         raise Error("Usage: program <input_file>")

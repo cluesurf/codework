@@ -1,0 +1,17 @@
+engine marzano(0.1)
+language js
+
+function clamp($value, $low, $high) {
+  if ($value < $low) {
+    return $low
+  } else if ($value > $high) {
+    return $high
+  } else {
+    return $value
+  }
+}
+
+`clamp($value, $low, $high)` => $clamped where {
+  $clamped = clamp($value, $low, $high)
+}
+// clamp(15, 0, 10) -> 10, clamp(-3, 0, 10) -> 0, clamp(7, 0, 10) -> 7

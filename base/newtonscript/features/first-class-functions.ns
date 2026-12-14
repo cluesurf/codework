@@ -1,0 +1,13 @@
+local addOne := func(x) x + 1;
+local square := func(x) x * x;
+
+local applyAll := func(fns, value)
+  begin
+    local result := value;
+    foreach fn in fns do
+      result := call fn with (result);
+    return result;
+  end;
+
+local pipeline := [addOne, square];
+Print(call applyAll with (pipeline, 3)); // 16

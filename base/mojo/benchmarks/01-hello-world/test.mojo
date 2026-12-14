@@ -1,5 +1,3 @@
 from code import greeting
-
-
-fn main():
+def main():
     print(greeting())

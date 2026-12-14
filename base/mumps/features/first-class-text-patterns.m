@@ -1,0 +1,14 @@
+; MUMPS patterns are ordinary strings composed at runtime and applied via ?@ indirection.
+MATCHTOKEN(TEXT,PAT)
+ NEW I,COUNT,WORD,FOUND
+ SET COUNT=$LENGTH(TEXT," "),FOUND=""
+ FOR I=1:1:COUNT SET WORD=$PIECE(TEXT," ",I) IF WORD?@PAT SET FOUND=WORD QUIT
+ QUIT FOUND
+
+MAIN
+ NEW DIGITS,PAIR
+ SET DIGITS="1.N"
+ SET PAIR=DIGITS_"1""x"""_DIGITS
+ WRITE $$MATCHTOKEN("size 1920x1080",PAIR),! ; 1920x1080
+ WRITE $$MATCHTOKEN("size wide",PAIR),! ; no match (empty)
+ QUIT

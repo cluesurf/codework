@@ -1,8 +1,108 @@
+import "math"
+import "raw"
 import "io"
-import "./code.vt" as code
+
+// 05-matrix-multiplication in Vanta
+
+
+struct MatrixSummary {
+    size: int,
+    trace: float,
+    total_sum: float,
+    corner_first: float,
+    corner_middle: float,
+    corner_last: float,
+}
+
+fn split_whitespace(text: string) -> list<string> {
+    let buf = raw.from_string(text)
+    let total = buf.len()
+    let mut tokens: list<string> = []
+    let mut i = 0
+    while i < total {
+        let b = buf.get(i)
+        if b == 32 || b == 9 || b == 10 || b == 13 {
+            i += 1
+            continue
+        }
+        let start = i
+        while i < total {
+            let c = buf.get(i)
+            if c == 32 || c == 9 || c == 10 || c == 13 {
+                break
+            }
+            i += 1
+        }
+        tokens.push(buf.slice(start, i).to_string())
+    }
+    return tokens
+}
+
+fn format_fixed6(value: float) -> string {
+    let scale = 1000000.0
+    let mut negative = false
+    let mut mag = value
+    if mag < 0.0 {
+        negative = true
+        mag = -mag
+    }
+    let scaled = math.round(mag * scale)
+    if scaled == 0 {
+        return "0.000000"
+    }
+    let whole = scaled / 1000000
+    let frac = scaled % 1000000
+    let mut frac_str = str(frac)
+    while frac_str.len() < 6 {
+        frac_str = "0" + frac_str
+    }
+    if negative {
+        return "-${whole}.${frac_str}"
+    }
+    return "${whole}.${frac_str}"
+}
+
+fn multiply_matrices(size: int, matrix_a: &list<float>, matrix_b: &list<float>) -> MatrixSummary {
+    let cell_count = size * size
+    let mut product: list<float> = []
+    for _ in 0..cell_count {
+        product.push(0.0)
+    }
+
+    for row in 0..size {
+        let row_offset = row * size
+        for pivot in 0..size {
+            let factor = matrix_a[row_offset + pivot]
+            let b_offset = pivot * size
+            for column in 0..size {
+                product[row_offset + column] += factor * matrix_b[b_offset + column]
+            }
+        }
+    }
+
+    let mut trace = 0.0
+    for i in 0..size {
+        trace += product[i * size + i]
+    }
+    let mut total_sum = 0.0
+    for i in 0..cell_count {
+        total_sum += product[i]
+    }
+    let middle = size / 2
+
+    return MatrixSummary(
+        size: size,
+        trace: trace,
+        total_sum: total_sum,
+        corner_first: product[0],
+        corner_middle: product[middle * size + middle],
+        corner_last: product[(size - 1) * size + (size - 1)],
+    )
+}
+
 
 let content = io.read_file(args[0])
-let tokens = code.split_whitespace(content)
+let tokens = split_whitespace(content)
 let size = int(tokens[0])
 let cell_count = size * size
 
@@ -14,11 +114,11 @@ let mut matrix_b: list<float> = []
 for i in 0..cell_count {
     matrix_b.push(float(tokens[1 + cell_count + i]))
 }
-let summary = code.multiply_matrices(size, &matrix_a, &matrix_b)
+let summary = multiply_matrices(size, &matrix_a, &matrix_b)
 
 print("size ${summary.size}")
-print("trace ${code.format_fixed6(summary.trace)}")
-print("sum ${code.format_fixed6(summary.total_sum)}")
+print("trace ${format_fixed6(summary.trace)}")
+print("sum ${format_fixed6(summary.total_sum)}")
 print(
-    "corners ${code.format_fixed6(summary.corner_first)} ${code.format_fixed6(summary.corner_middle)} ${code.format_fixed6(summary.corner_last)}"
+    "corners ${format_fixed6(summary.corner_first)} ${format_fixed6(summary.corner_middle)} ${format_fixed6(summary.corner_last)}"
 )

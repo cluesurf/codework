@@ -1,0 +1,17 @@
+; Prefixing an argument with a dot (.) passes the caller's variable by reference.
+SWAPVALUES(LEFT,RIGHT)
+ NEW HOLD
+ SET HOLD=LEFT
+ SET LEFT=RIGHT
+ SET RIGHT=HOLD
+ QUIT
+
+MAIN
+ NEW ALPHA,BETA
+ SET ALPHA=10,BETA=25
+ DO SWAPVALUES(.ALPHA,.BETA)
+ WRITE ALPHA," ",BETA,! ; 25 10
+ SET ALPHA=-1,BETA=4
+ DO SWAPVALUES(.ALPHA,.BETA)
+ WRITE ALPHA," ",BETA,! ; 4 -1
+ QUIT

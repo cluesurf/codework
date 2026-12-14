@@ -1,0 +1,8 @@
+local inspectPrimes := func()
+  begin
+    local primes := [2, 3, 5, 7, 11];
+    local count := Length(primes);
+    return [count, primes[0], primes[count - 1]];
+  end;
+
+Print(call inspectPrimes with ()); // [5, 2, 11]

@@ -1,0 +1,9 @@
+// NewtonScript uses true and nil as boolean values; any non-nil value is truthy.
+local isReady := true;
+local hasError := nil;
+
+Print(isReady and (not hasError));      // true
+Print((not isReady) or hasError);       // nil
+Print(hasError or (3 > 5));             // nil
+Print(ClassOf(true));                   // 'boolean
+Print(if 1 then "truthy" else "falsy"); // "truthy"

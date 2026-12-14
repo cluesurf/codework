@@ -1,0 +1,10 @@
+engine marzano(0.1)
+language js
+
+// Interpreted directly from plain .grit source via `grit apply` with zero build artifacts.
+pattern greetAda() {
+  `hello()` => `"Hello, Ada!"`
+}
+
+greetAda()
+// Running `grit apply source-interpretation.grit` emits "Hello, Ada!" with 0 artifacts written

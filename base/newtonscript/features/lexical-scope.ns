@@ -1,0 +1,14 @@
+local base := 10;
+
+local addBase := func(x)
+  begin
+    return x + base;
+  end;
+
+local caller := func()
+  begin
+    local base := 100;
+    return call addBase with (5);
+  end;
+
+Print(call caller with ()); // 15

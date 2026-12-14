@@ -1,0 +1,16 @@
+classify_sign = proc (n: int) returns (string)
+    if n > 0 then
+        return("positive")
+    elseif n < 0 then
+        return("negative")
+    else
+        return("zero")
+    end
+end classify_sign
+
+start_up = proc ()
+    po: stream := stream$primary_output()
+    stream$putl(po, classify_sign(5))
+    stream$putl(po, classify_sign(-2))
+    stream$putl(po, classify_sign(0))
+end start_up

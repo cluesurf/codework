@@ -1,0 +1,25 @@
+engine marzano(0.1)
+language js
+
+function joinTwo(
+  $first,
+  $second,
+) {
+  $pair = [
+    $first,
+    $second,
+  ]
+  return join(list = $pair, separator = "-")
+}
+
+`palette()` => $summary where {
+  $colors = [
+    "red",
+    "green",
+    "blue",
+  ],
+  $count = length($colors),
+  $joined = joinTwo("red", "blue",),
+  $summary = `$count:$joined`
+}
+// length($colors) -> 3, joinTwo("red", "blue",) -> "red-blue"

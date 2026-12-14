@@ -1,0 +1,13 @@
+local nickname := nil;
+
+local displayName := func(name)
+  begin
+    if name = nil then
+      return "guest"
+    else
+      return name;
+  end;
+
+Print(call displayName with (nickname)); // "guest"
+Print(call displayName with ("Ada"));    // "Ada"
+Print(call displayName with (""));       // ""

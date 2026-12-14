@@ -1,0 +1,10 @@
+swap = proc (a, b: int) returns (int, int)
+    a, b := b, a
+    return(a, b)
+end swap
+
+start_up = proc ()
+    po: stream := stream$primary_output()
+    first, second: int := swap(1, 2)
+    stream$putl(po, int$unparse(first) || ", " || int$unparse(second))
+end start_up

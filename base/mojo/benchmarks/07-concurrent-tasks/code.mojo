@@ -1,7 +1,5 @@
 from std.python import Python, PythonObject
-
-
-fn run_jobs(
+def run_jobs(
     base_url: String,
     content: String,
     concurrency: Int,

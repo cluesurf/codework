@@ -1,0 +1,16 @@
+total = 10
+
+block_scope_demo = proc () returns (int, int)
+    inner_total: int := 0
+    begin
+        total: int := 25
+        inner_total := total
+    end
+    return(inner_total, total)
+end block_scope_demo
+
+start_up = proc ()
+    po: stream := stream$primary_output()
+    inner_val, outer_val: int := block_scope_demo()
+    stream$putl(po, int$unparse(inner_val) || ", " || int$unparse(outer_val))
+end start_up

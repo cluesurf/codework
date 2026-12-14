@@ -1,10 +1,10 @@
 ~ "code.ua" ~ SievePrimes
 
-args ← ↘1 &args
-idx ← ⊗ □"--iterations" args
-iters ← ⨬(1|↥1 ⋕ ⊔ ⊡(+1 idx) args) <⧻args +1 idx
-pos ← ▽ ¬ ↥ (= idx ⇡⧻args) (= (+1 idx) ⇡⧻args) args
-limit ← ⨬(1000000|⋕ ⊔ ⊢ pos) >0 ⧻ pos
+Args ← ↘1 &args
+Idx ← ⊗ □"--iterations" Args
+Iters ← ⨬(1|↥1 ⋕ °□ ⊡(+1 Idx) Args) <⧻Args +1 Idx
+Pos ← ▽ ¬ ↥ (= Idx ⇡⧻Args) (= (+1 Idx) ⇡⧻Args) Args
+Limit ← ⨬(1000000|⋕ °□ ⊢ Pos) >0 ⧻ Pos
 
-res ← ⍥(◌ SievePrimes limit) iters [0 0 0]
-&p $"_ _ _" ⊡0 res ⊡1 res ⊡2 res
+Res ← ⍥(◌ SievePrimes Limit) Iters [0 0 0]
+&p $"_ _ _" ⊡0 Res ⊡1 Res ⊡2 Res

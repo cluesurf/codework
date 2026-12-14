@@ -1,0 +1,12 @@
+engine marzano(0.1)
+language js
+
+// Embedded GritQL runtimes (Marzano Rust crate / Biome) evaluate this pattern in-process.
+function evaluateProduct($left, $right) {
+  return $left * $right
+}
+
+`return $left * $right` => `return $result` where {
+  $result = evaluateProduct($left, $right)
+}
+// Evaluating "return 6 * 7" inside an embedded GritQL host yields 42

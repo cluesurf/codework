@@ -1,0 +1,20 @@
+fibonacci = iter () yields (int)
+    a: int := 0
+    b: int := 1
+    while true do
+        yield(a)
+        a, b := b, a + b
+    end
+end fibonacci
+
+start_up = proc ()
+    po: stream := stream$primary_output()
+    taken: int := 0
+    for value: int in fibonacci() do
+        stream$putl(po, int$unparse(value))
+        taken := taken + 1
+        if taken = 6 then
+            break
+        end
+    end
+end start_up

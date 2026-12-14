@@ -1,0 +1,14 @@
+first_or_default = proc [t: type] (items: sequence[t], fallback: t) returns (t)
+    return(sequence[t]$bottom(items))
+        except when bounds:
+            return(fallback)
+        end
+end first_or_default
+
+start_up = proc ()
+    po: stream := stream$primary_output()
+    first_num: int := first_or_default[int](sequence[int]$[10, 20], 0)
+    first_str: string := first_or_default[string](sequence[string]$new(), "none")
+    stream$putl(po, int$unparse(first_num))
+    stream$putl(po, first_str)
+end start_up

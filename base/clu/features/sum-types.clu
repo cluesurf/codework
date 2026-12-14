@@ -1,0 +1,19 @@
+rect = struct[width, height: real]
+shape = oneof[circle: real, rectangle: rect]
+
+area = proc (s: shape) returns (real)
+    tagcase s
+        tag circle (radius: real):
+            return(3.141592653589793 * radius * radius)
+        tag rectangle (r: rect):
+            return(r.width * r.height)
+    end
+end area
+
+start_up = proc ()
+    po: stream := stream$primary_output()
+    c: shape := shape$make_circle(2.0)
+    r: shape := shape$make_rectangle(rect${width: 3.0, height: 4.0})
+    stream$putl(po, real$unparse(area(c)))
+    stream$putl(po, real$unparse(area(r)))
+end start_up

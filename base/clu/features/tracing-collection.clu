@@ -1,0 +1,27 @@
+maybe_node = oneof[none: null, link: node]
+node = record[value: string, next: maybe_node]
+
+allocate_orphan_cycle = proc ()
+    orphan_a: node := node${value: "orphanA", next: maybe_node$make_none(nil)}
+    orphan_b: node := node${value: "orphanB", next: maybe_node$make_none(nil)}
+    orphan_a.next := maybe_node$make_link(orphan_b)
+    orphan_b.next := maybe_node$make_link(orphan_a)
+end allocate_orphan_cycle
+
+chain_tail = proc (head: node) returns (string)
+    curr: node := head
+    while maybe_node$is_link(curr.next) do
+        curr := maybe_node$value_link(curr.next)
+            except when wrong_tag: end
+    end
+    return(curr.value)
+end chain_tail
+
+start_up = proc ()
+    po: stream := stream$primary_output()
+    tail: node := node${value: "tail", next: maybe_node$make_none(nil)}
+    middle: node := node${value: "middle", next: maybe_node$make_link(tail)}
+    head: node := node${value: "head", next: maybe_node$make_link(middle)}
+    allocate_orphan_cycle()
+    stream$putl(po, chain_tail(head)) % tail
+end start_up

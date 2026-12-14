@@ -1,0 +1,32 @@
+fixed_int = cluster [bits, min_val, max_val: int] is make, value, byte_size
+    rep = int
+    make = proc (v: int) returns (cvt) signals (overflow)
+        if v < min_val cor v > max_val then signal overflow end
+        return(v)
+    end make
+    value = proc (x: cvt) returns (int)
+        return(x)
+    end value
+    byte_size = proc () returns (int)
+        return(bits / 8)
+    end byte_size
+end fixed_int
+
+int8 = fixed_int[8, -128, 127]
+uint16 = fixed_int[16, 0, 65535]
+int64 = fixed_int[64, -9223372036854775807, 9223372036854775807]
+
+start_up = proc ()
+    po: stream := stream$primary_output()
+    begin
+        small: int8 := int8$make(127)
+        port: uint16 := uint16$make(65535)
+        counter: int64 := int64$make(1000000000000)
+        stream$putl(po, "int8=" || int$unparse(int8$value(small)) || " bytes=" || int$unparse(int8$byte_size()))
+        stream$putl(po, "uint16=" || int$unparse(uint16$value(port)) || " bytes=" || int$unparse(uint16$byte_size()))
+        stream$putl(po, "int64=" || int$unparse(int64$value(counter)) || " bytes=" || int$unparse(int64$byte_size()))
+    end
+        except when overflow:
+            stream$putl(po, "overflow")
+        end
+end start_up

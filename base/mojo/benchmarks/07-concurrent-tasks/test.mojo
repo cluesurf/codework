@@ -1,8 +1,6 @@
 from std.sys import argv
 from code import run_jobs
-
-
-fn main() raises:
+def main() raises:
     var args = argv()
     if len(args) < 4:
         raise Error("Usage: program <base_url> <jobs_file> <concurrency>")

@@ -1,0 +1,7 @@
+start_up = proc ()
+    po: stream := stream$primary_output()
+    letter: char := 'A'
+    omega: char := 'Ω'
+    stream$putl(po, int$unparse(char$c2i(letter))) % 65
+    stream$putl(po, int$unparse(char$c2i(omega)))  % 937
+end start_up

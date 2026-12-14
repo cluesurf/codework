@@ -1,0 +1,24 @@
+engine marzano(0.1)
+language js
+
+predicate safeDivides($divisor, $dividend) {
+  and {
+    $divisor != 0,
+    $dividend % $divisor == 0
+  }
+}
+
+predicate probeSideEffect($probe_count) {
+  $probe_count = $probe_count + 1
+}
+
+`checkShortCircuit()` where {
+  $probe_count = 0,
+  not safeDivides(divisor = 0, dividend = 10),
+  or {
+    true,
+    probeSideEffect($probe_count)
+  },
+  $probe_count == 0
+}
+// safeDivides(0, 10) -> false; or short-circuits leaving $probe_count == 0

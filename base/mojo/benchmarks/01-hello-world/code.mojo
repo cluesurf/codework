@@ -1,2 +1,2 @@
-fn greeting() -> String:
+def greeting() -> String:
     return "Hello, world!"

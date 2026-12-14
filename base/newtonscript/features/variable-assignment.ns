@@ -1,0 +1,9 @@
+local updateScore := func()
+  begin
+    local score := 10;
+    score := score + 15;
+    score := 40;
+    return score;
+  end;
+
+Print(call updateScore with ()); // 40

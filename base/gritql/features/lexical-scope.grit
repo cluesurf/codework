@@ -1,0 +1,18 @@
+engine marzano(0.1)
+language js
+
+// Each function and bubble binds its own lexical environment independently of callers.
+function addBase($offset) {
+  $base = 10
+  return $offset + $base
+}
+
+function callWithLocalBase() {
+  $base = 100
+  return addBase(5)
+}
+
+`callWithLocalBase()` => $result where {
+  $result = callWithLocalBase()
+}
+// addBase(5) with caller local $base = 100 -> 15

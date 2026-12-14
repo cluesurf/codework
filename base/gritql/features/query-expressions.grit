@@ -1,0 +1,28 @@
+engine marzano(0.1)
+language js
+
+// Declaratively filter engineering records and order names by descending salary.
+function topEngineers() {
+  $employees = [
+    { name: "Cam", department: "Eng", salary: 110 },
+    { name: "Ben", department: "Ops", salary: 95 },
+    { name: "Ada", department: "Eng", salary: 140 }
+  ]
+  $first_name = ""
+  $second_name = ""
+  $employees <: some $high where {
+    $high.department == "Eng",
+    $employees <: some $low where {
+      $low.department == "Eng",
+      $high.salary > $low.salary,
+      $first_name = $high.name,
+      $second_name = $low.name
+    }
+  }
+  return [$first_name, $second_name]
+}
+
+`topEngineers()` => $names where {
+  $names = topEngineers()
+}
+// Filter department == "Eng", order by salary descending -> ["Ada", "Cam"]

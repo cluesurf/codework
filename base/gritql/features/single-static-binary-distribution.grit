@@ -1,0 +1,12 @@
+engine marzano(0.1)
+language js
+
+// Runs directly inside the standalone static `grit` binary with zero shared runtime libraries.
+function greetStatic($name) {
+  return `Hello, $name!`
+}
+
+`hello()` => $greeting where {
+  $greeting = greetStatic("Ada")
+}
+// grit apply single-static-binary-distribution.grit -> "Hello, Ada!"

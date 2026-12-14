@@ -1,0 +1,21 @@
+engine marzano(0.1)
+language js
+
+function checkFlags() {
+  $is_ready = true
+  $has_error = false
+  $can_proceed = false
+  if (and { $is_ready, not $has_error }) {
+    $can_proceed = true
+  }
+  $blocked = false
+  if (or { not $is_ready, $has_error, 3 > 5 }) {
+    $blocked = true
+  }
+  return [$can_proceed, $blocked]
+}
+
+`checkFlags()` => $pair where {
+  $pair = checkFlags()
+}
+// true && !false -> true, false || (3 > 5) -> false

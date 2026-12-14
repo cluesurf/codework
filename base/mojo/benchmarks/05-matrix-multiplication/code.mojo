@@ -8,9 +8,7 @@ struct MatmulSummary(Copyable, Movable):
     var c00: Float64
     var cmid: Float64
     var clast: Float64
-
-
-fn matmul_and_summarize(
+def matmul_and_summarize(
     n: Int,
     a: UnsafePointer[Float64],
     b: UnsafePointer[Float64],

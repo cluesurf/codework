@@ -1,0 +1,18 @@
+engine marzano(0.1)
+language js
+
+function record_sign($number, $entries) {
+  if ($number > 0) {
+    $entries += "pos"
+  } else if ($number == 0) {
+    $entries += "zero"
+  } else {
+    $entries += "neg"
+  }
+  return $entries
+}
+
+`recordSign($number)` => $recorded where {
+  $recorded = record_sign($number, [])
+}
+// record_sign(4, []) -> ["pos"], record_sign(0, []) -> ["zero"], record_sign(-9, []) -> ["neg"]

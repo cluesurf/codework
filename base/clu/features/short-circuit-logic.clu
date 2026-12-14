@@ -1,0 +1,23 @@
+probe_state = record[count: int]
+
+safe_divides = proc (divisor, dividend: int) returns (bool)
+    return(divisor ~= 0 cand (dividend // divisor = 0))
+end safe_divides
+
+probe_side_effect = proc (state: probe_state) returns (bool)
+    state.count := state.count + 1
+    return(true)
+end probe_side_effect
+
+bool_label = proc (b: bool) returns (string)
+    if b then return("true") else return("false") end
+end bool_label
+
+start_up = proc ()
+    po: stream := stream$primary_output()
+    state: probe_state := probe_state${count: 0}
+    divides: bool := safe_divides(0, 10)
+    shorted: bool := true cor probe_side_effect(state)
+    stream$putl(po, "safe_divides=" || bool_label(divides))
+    stream$putl(po, "shorted=" || bool_label(shorted) || " probe_count=" || int$unparse(state.count))
+end start_up

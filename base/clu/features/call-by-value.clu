@@ -1,0 +1,14 @@
+add_ten_locally = proc (amount: int) returns (int)
+    amount := amount + 10
+    return(amount)
+end add_ten_locally
+
+start_up = proc ()
+    po: stream := stream$primary_output()
+    price: int := 50
+    updated: int := add_ten_locally(price)
+    stream$putl(po, "returned=" || int$unparse(updated) || " price=" || int$unparse(price))
+    zero_price: int := 0
+    zero_updated: int := add_ten_locally(zero_price)
+    stream$putl(po, "returned=" || int$unparse(zero_updated) || " price=" || int$unparse(zero_price))
+end start_up

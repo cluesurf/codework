@@ -1,0 +1,15 @@
+largest = proc [t: type] (first, second: t) returns (t)
+    where t has gt: proctype (t, t) returns (bool)
+    if first > second then
+        return(first)
+    else
+        return(second)
+    end
+end largest
+
+start_up = proc ()
+    po: stream := stream$primary_output()
+    stream$putl(po, int$unparse(largest[int](7, 12)))
+    stream$putl(po, largest[string]("apple", "pear"))
+    % Instantiating largest with a type lacking gt fails at compile time
+end start_up

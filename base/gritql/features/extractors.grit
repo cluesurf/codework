@@ -1,0 +1,20 @@
+engine marzano(0.1)
+language js
+
+// Custom extractor pattern decomposes "user@domain" into $user and $domain.
+pattern emailSplit($user, $domain) {
+  r"^([^@]+)@([^@]+)$"($user, $domain)
+}
+
+function describe($input) {
+  if ($input <: emailSplit($user, $domain)) {
+    return `$user at $domain`
+  } else {
+    return "not an email"
+  }
+}
+
+`describeEmail($input)` => $label where {
+  $label = describe($input)
+}
+// describe("ada@clue.surf") -> "ada at clue.surf", describe("invalid") -> "not an email"

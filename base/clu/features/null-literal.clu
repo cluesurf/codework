@@ -1,0 +1,18 @@
+maybe_name = oneof[absent: null, present: string]
+
+display_name = proc (nickname: maybe_name) returns (string)
+    tagcase nickname
+        tag absent:
+            return("guest")
+        tag present (name: string):
+            return(name)
+    end
+end display_name
+
+start_up = proc ()
+    po: stream := stream$primary_output()
+    nickname: maybe_name := maybe_name$make_absent(nil)
+    named: maybe_name := maybe_name$make_present("Ada")
+    stream$putl(po, display_name(nickname))
+    stream$putl(po, display_name(named))
+end start_up

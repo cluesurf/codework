@@ -1,0 +1,19 @@
+engine marzano(0.1)
+language js
+
+// Regex capture groups bind directly into trailing GritQL metavariables.
+pattern isoDate($year, $month, $day) {
+  r"^(\d{4})-(\d{2})-(\d{2})$"($year, $month, $day)
+}
+
+function reformat($date_text) {
+  if ($date_text <: isoDate($year, $month, $day)) {
+    return `$month/$day/$year`
+  }
+  return $date_text
+}
+
+`reformatDate($date_text)` => $formatted where {
+  $formatted = reformat($date_text)
+}
+// reformat("2026-12-13") -> "12/13/2026", reformat("1999-01-05") -> "01/05/1999"

@@ -2,21 +2,15 @@ from std.collections import List
 from std.memory import UnsafePointer
 from std.algorithm import parallelize
 from std.math import floor, sqrt
-
-
-fn is_pnm_space(b: UInt8) -> Bool:
+def is_pnm_space(b: UInt8) -> Bool:
     return b == 32 or b == 9 or b == 10 or b == 13
-
-
-fn clamp_int(v: Int, lo: Int, hi: Int) -> Int:
+def clamp_int(v: Int, lo: Int, hi: Int) -> Int:
     if v < lo:
         return lo
     if v > hi:
         return hi
     return v
-
-
-fn parse_p6_header(
+def parse_p6_header(
     raw: List[UInt8],
 ) raises -> Tuple[Int, Int, Int]:
     var n = len(raw)
@@ -55,9 +49,7 @@ struct ImageResult(Movable):
     var max_byte: Int
     var mean: Float64
     var pixel_sum: UInt64
-
-
-fn process_image(
+def process_image(
     raw: List[UInt8],
     out_w: Int,
     out_h: Int,
@@ -88,7 +80,7 @@ fn process_image(
     var resized = UnsafePointer[Float64].alloc(out_count)
 
     @parameter
-    fn resize_row(dy: Int):
+def resize_row(dy: Int):
         var sy = (
             Float64(dy) * Float64(in_h - 1) / Float64(out_h - 1)
             if out_h > 1
@@ -129,7 +121,7 @@ fn process_image(
     var max_y = out_h - 1
 
     @parameter
-    fn blur_row(y: Int):
+def blur_row(y: Int):
         var weights: List[Float64] = [1.0, 4.0, 6.0, 4.0, 1.0]
         var row_off = y * out_w
         for x in range(out_w):
@@ -148,7 +140,7 @@ fn process_image(
     var edges = UnsafePointer[Float64].alloc(out_count)
 
     @parameter
-    fn sobel_row(y: Int):
+def sobel_row(y: Int):
         var ym1 = clamp_int(y - 1, 0, max_y) * out_w
         var y0 = y * out_w
         var yp1 = clamp_int(y + 1, 0, max_y) * out_w

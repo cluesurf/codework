@@ -1,0 +1,19 @@
+engine marzano(0.1)
+language js
+
+// Structural constructor patterns unpack Circle(r) and Rect(w, h) payloads directly.
+pattern shapeArea($area) {
+  or {
+    `Circle($radius)` where {
+      $area = 3.141592653589793 * $radius * $radius
+    },
+    `Rect($width, $height)` where {
+      $area = $width * $height
+    }
+  }
+}
+
+`area($shape)` => $result where {
+  $shape <: shapeArea($result)
+}
+// area(Rect(3, 4)) -> 12, area(Circle(2)) -> 12.566

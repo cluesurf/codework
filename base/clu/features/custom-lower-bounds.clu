@@ -1,0 +1,21 @@
+ai = array[int]
+
+sum_extremes = proc () returns (int)
+    temps: ai := ai$[-2: -10, -5, 0, 5, 10]
+    return(temps[-2] + temps[2])
+        except when bounds:
+            return(0)
+        end
+end sum_extremes
+
+start_up = proc ()
+    po: stream := stream$primary_output()
+    temps: ai := ai$[-2: -10, -5, 0, 5, 10]
+    first: int := temps[-2]
+        except when bounds:
+            first := 0
+        end
+    stream$putl(po, "low=" || int$unparse(ai$low(temps)))
+    stream$putl(po, "temps[-2]=" || int$unparse(first))
+    stream$putl(po, "sum=" || int$unparse(sum_extremes()))
+end start_up

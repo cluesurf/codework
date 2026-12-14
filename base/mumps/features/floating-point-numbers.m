@@ -1,0 +1,18 @@
+; ISO MUMPS uses decimal floating-point arithmetic (18 digits in YottaDB) and raises
+; a DIVZERO error (,M9,) on division by zero rather than producing IEEE-754 Infinity/NaN.
+CIRCLEAREA(RADIUS)
+ QUIT 3.141592653589793*RADIUS*RADIUS
+
+SAFEDIV(NUM,DEN)
+ NEW $ESTACK,$ETRAP
+ SET $ETRAP="GOTO:$ESTACK=0 DIVERR QUIT:$QUIT """" QUIT"
+ QUIT NUM/DEN
+DIVERR
+ SET $ECODE=""
+ QUIT $SELECT(NUM=0:"NaN(DIVZERO)",1:"Infinity(DIVZERO)")
+
+MAIN
+ WRITE $$CIRCLEAREA(2.5),! ; 19.6349540849362063
+ WRITE $$SAFEDIV(1,0),! ; Infinity(DIVZERO)
+ WRITE $$SAFEDIV(0,0),! ; NaN(DIVZERO)
+ QUIT

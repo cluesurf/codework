@@ -1,0 +1,15 @@
+// NewtonScript applies binary operators like mod and = in infix position,
+// and dispatches binary frame methods with receiver:Message(arg).
+local divides := func(a, b)
+  (b mod a) = 0;
+
+local protoDivisor := {
+  Divides: func(dividend) (dividend mod self.value) = 0
+};
+
+local three := { _proto: protoDivisor, value: 3 };
+local five := { _proto: protoDivisor, value: 5 };
+
+Print(call divides with (3, 12)); // true
+Print(three:Divides(12));         // true
+Print(five:Divides(12));          // nil

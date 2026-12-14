@@ -1,0 +1,14 @@
+engine marzano(0.1)
+language js
+
+// Allow only explicitly imported `min` and `max` from "stats" and flag `abs`.
+file($body) where {
+  $body <: contains `import { min, max } from "stats"`,
+  $body <: contains `abs($_)` as $forbidden where {
+    register_diagnostic(
+      span = $forbidden,
+      message = "abs is not imported from stats; only min and max are in scope"
+    )
+  }
+}
+// min(3, 7) -> 3, max(3, 7) -> 7, abs(-3) -> diagnostic error

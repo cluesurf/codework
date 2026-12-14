@@ -1,35 +1,43 @@
 MakeTree ← |1 (
   ⨬(
-    □ [MakeTree -1 . MakeTree -1 .]
-  | □ []
+    □ [⊃(MakeTree|MakeTree) -1]
+  | ◌ □ []
   ) ≤0 .
 )
 
 CheckTree ← |1 (
   ⨬(
-    +1 /+ ≡CheckTree ⊔
-  | 1
-  ) =0 ⧻ ⊔ .
+    +1 /+ ≡CheckTree °□
+  | ◌ 1
+  ) =0 ⧻ °□ .
 )
 
-RunBinaryTrees ← (
-  maxDepth ← .
-  minDepth ← 4
-  effMax ← ↥ (+2 minDepth) maxDepth
-  stretchDepth ← +1 effMax
+ItersFor ← |2 (
+  ⁿ : 2 - ⊃(∘|+4 ⋅∘)
+)
 
-  stretchCheck ← CheckTree MakeTree stretchDepth
-  firstLine ← □ $"stretch tree of depth _\t check: _" stretchDepth stretchCheck
+SumDepth ← |2 (
+  ◌ ⍥(⊃(∘|+ CheckTree MakeTree)) ⊃(⋅∘|∘|0)
+)
 
-  longLived ← MakeTree effMax
-  depths ← + minDepth ×2 ⇡ +1 ⌊ ÷2 - minDepth effMax
-  midLines ← ≡(
-    d ← .
-    iters ← ⁿ (- d + effMax minDepth) 2
-    total ← /+ ⍥(+ CheckTree MakeTree d) iters 0
-    □ $"_\t trees of depth _\t check: _" iters d total
-  ) depths
+FormatDepthLine ← |2 (
+  □ $"_\t trees of depth _\t check: _" ⊃(ItersFor|∘|SumDepth ⊃(∘|ItersFor))
+)
 
-  lastLine ← □ $"long lived tree of depth _\t check: _" effMax CheckTree longLived
-  ⊂ firstLine ⊂ midLines lastLine
+StretchLine ← |1 (
+  □ $"stretch tree of depth _\t check: _" ⊃(∘|CheckTree MakeTree) +1
+)
+
+MidLines ← |1 (
+  ≡FormatDepthLine ⊃(+4 ×2 ⇡ +1 ⌊ ÷2 -4|∘)
+)
+
+RunBinaryTrees ← |1 (
+  ⊂ ⊃(
+    StretchLine
+  | ⊂ ⊃(
+      MidLines ⋅∘
+    | □ $"long lived tree of depth _\t check: _" ⊃(⋅∘|CheckTree ∘)
+    ) ⊃(MakeTree|∘)
+  ) ↥6
 )

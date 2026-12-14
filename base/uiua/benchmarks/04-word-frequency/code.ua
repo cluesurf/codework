@@ -1,24 +1,46 @@
-CountWords ← (
-  raw ← .
-  topN ← ∶
-  codes ← - @\0 raw
-  isUpper ← × (≥65 codes) (≤90 codes)
-  lowered ← + codes ×32 isUpper
-  isAlpha ← × (≥97 lowered) (≤122 lowered)
-  chars ← + @\0 lowered
+LowerAscii ← |1 (
+  + @\0 + : ×32 × ⊃(≥65|≤90) . - @\0
+)
+
+IsLower ← |1 (
+  × ⊃(≥@a|≤@z)
+)
+
+ExtractWords ← |1 (
+  ⊜□ ⊃(IsLower|∘) LowerAscii
+)
+
+SortUniqCounts ← |1.2 (
+  ⊃(
+    ⊏ ⊃(⍖ ⋅∘|∘)
+  | ⊏ ⊃(⍖ ⋅∘|⋅∘)
+  ) ⊃(
+    ◴
+  | ⊕⧻ ⊃(⊗ ⊃(∘|◴)|∘)
+  )
+)
+
+TopLines ← |3 (
+  ≡(□ $"_ _" °□) ⊃(
+    ↙ ⊃(↧ ⊃(↥0 ∘|⧻ ⋅∘)|⋅∘)
+  | ↙ ⊃(↧ ⊃(↥0 ∘|⧻ ⋅∘)|⋅⋅∘)
+  )
+)
+
+CountNonEmpty ← |2 (
+  ⊂ ⊃(
+    TopLines ⊃(∘|⋅⋅∘|⋅⋅⋅∘)
+  | □ $"total _ unique _" ⊃(⋅∘|⧻ ⋅⋅∘)
+  ) ⊃(
+    ∘
+  | ⧻ ⋅∘
+  | SortUniqCounts ⊏ ⍏ . ⋅∘
+  )
+)
+
+CountWords ← |2 (
   ⨬(
-    words ← ⊜□ isAlpha chars
-    totalWords ← ⧻ words
-    sorted ← ⊏ ⍏ words words
-    uniq ← ◴ sorted
-    counts ← ⊕⧻ ⊗ uniq sorted
-    ord ← ⍖ counts
-    uniq ← ⊏ ord uniq
-    counts ← ⊏ ord counts
-    limit ← ↧ (↥0 topN) ⧻ uniq
-    topLines ← ≡(□ $"_ _" ⊔ ⊙.) ↙ limit uniq ↙ limit counts
-    summary ← □ $"total _ unique _" totalWords ⧻ uniq
-    ⊂ topLines summary
-  | [□ "total 0 unique 0"]
-  ) =0 /+ isAlpha
+    CountNonEmpty
+  | ◌◌ [□ "total 0 unique 0"]
+  ) ⊃(=0 ⧻ ⋅∘|∘|⋅∘) ⊙ExtractWords
 )

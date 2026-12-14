@@ -1,0 +1,10 @@
+local dynamicSequence := func()
+  begin
+    local slot := 10;
+    local sum := slot + 5;
+    slot := "ten";
+    local textLength := StrLen(slot);
+    return [sum, textLength];
+  end;
+
+Print(call dynamicSequence with ()); // [15, 3]

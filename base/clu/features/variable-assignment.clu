@@ -1,0 +1,11 @@
+final_score = proc () returns (int)
+    score: int := 10
+    score := score + 15
+    score := 40
+    return(score)
+end final_score
+
+start_up = proc ()
+    po: stream := stream$primary_output()
+    stream$putl(po, int$unparse(final_score())) % 40
+end start_up

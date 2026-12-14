@@ -1,0 +1,7 @@
+local left := 'ready;
+local right := Intern("ready");
+local paused := 'paused;
+
+Print(left = right);  // true
+Print(left = paused); // nil
+Print(ClassOf(left)); // 'symbol

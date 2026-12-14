@@ -1,0 +1,22 @@
+ai = array[int]
+
+read_at = proc (nums: ai, index: int) returns (int) signals (bounds)
+    return(nums[index])
+        resignal bounds
+end read_at
+
+start_up = proc ()
+    po: stream := stream$primary_output()
+    nums: ai := ai$[0: 10, 20, 30]
+    valid: int := read_at(nums, 2)
+        except when bounds:
+            valid := -1
+        end
+    stream$putl(po, int$unparse(valid)) % 30
+    oob: int := read_at(nums, 5)
+        except when bounds:
+            stream$putl(po, "bounds error at index 5")
+            oob := -1
+        end
+    stream$putl(po, int$unparse(oob))
+end start_up

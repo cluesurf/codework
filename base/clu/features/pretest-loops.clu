@@ -1,0 +1,14 @@
+halvings = proc (n: int) returns (int)
+    steps: int := 0
+    while n > 1 do
+        n := n / 2
+        steps := steps + 1
+    end
+    return(steps)
+end halvings
+
+start_up = proc ()
+    po: stream := stream$primary_output()
+    stream$putl(po, int$unparse(halvings(16)))
+    stream$putl(po, int$unparse(halvings(1)))
+end start_up

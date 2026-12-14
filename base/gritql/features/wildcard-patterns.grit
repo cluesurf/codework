@@ -1,0 +1,12 @@
+engine marzano(0.1)
+language js
+
+// Anonymous wildcard $_ matches any element without binding an unused variable.
+pattern middle($center) {
+  `[$_, $center, $_]`
+}
+
+`middle($triple)` => $center where {
+  $triple <: middle($center)
+}
+// middle([1, 42, 9]) -> 42, middle(["a", "b", "c"]) -> "b"

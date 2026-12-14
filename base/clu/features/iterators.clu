@@ -1,0 +1,27 @@
+odd_numbers = iter (nums: sequence[int]) yields (int)
+    for n: int in sequence[int]$elements(nums) do
+        if n // 2 ~= 0 then
+            yield(n)
+        end
+    end
+end odd_numbers
+
+odd_squares = iter (nums: sequence[int]) yields (int)
+    for n: int in odd_numbers(nums) do
+        yield(n * n)
+    end
+end odd_squares
+
+odd_square_sum = proc (nums: sequence[int]) returns (int)
+    total: int := 0
+    for sq: int in odd_squares(nums) do
+        total := total + sq
+    end
+    return(total)
+end odd_square_sum
+
+start_up = proc ()
+    po: stream := stream$primary_output()
+    nums: sequence[int] := sequence[int]$[1, 2, 3, 4, 5]
+    stream$putl(po, int$unparse(odd_square_sum(nums))) % 35
+end start_up

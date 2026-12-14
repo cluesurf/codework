@@ -1,0 +1,15 @@
+engine marzano(0.1)
+language js
+
+function is_weekend($day) {
+  if ($day <: or { "Sat", "Sun" }) {
+    return true
+  } else {
+    return false
+  }
+}
+
+`isWeekend($day)` => $flag where {
+  $flag = is_weekend($day)
+}
+// is_weekend("Sat") -> true, is_weekend("Sun") -> true, is_weekend("Mon") -> false

@@ -3,9 +3,7 @@ from std.collections import List
 from std.math import floor
 from std.memory import Span
 from code import process_image
-
-
-fn format_fixed(value: Float64, decimals: Int) -> String:
+def format_fixed(value: Float64, decimals: Int) -> String:
     var neg = value < 0.0
     var mag = -value if neg else value
     var scale = 1
@@ -28,9 +26,7 @@ fn format_fixed(value: Float64, decimals: Int) -> String:
 
     var prefix = "-" if neg else ""
     return prefix + String(int_part) + "." + frac_str
-
-
-fn main() raises:
+def main() raises:
     var args = argv()
     if len(args) < 5:
         raise Error(

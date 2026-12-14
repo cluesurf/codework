@@ -1,0 +1,16 @@
+engine marzano(0.1)
+language js
+
+// bubble($inner_total) isolates inner $total while exporting only $inner_total.
+function blockScopeDemo() {
+  $total = 10
+  25 <: bubble($inner_total) $total where {
+    $inner_total = $total
+  }
+  return [$inner_total, $total]
+}
+
+`blockScopeDemo()` => $pair where {
+  $pair = blockScopeDemo()
+}
+// blockScopeDemo() -> [25, 10]

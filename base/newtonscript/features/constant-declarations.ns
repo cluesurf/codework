@@ -1,0 +1,8 @@
+constant MAX_RETRIES := 3;
+
+local totalAttempts := func(extra)
+  begin
+    return MAX_RETRIES + extra;
+  end;
+
+Print(call totalAttempts with (2)); // 5

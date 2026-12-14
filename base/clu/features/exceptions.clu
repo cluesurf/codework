@@ -1,0 +1,23 @@
+parse_positive = proc (text: string) returns (int) signals (non_positive)
+    value: int := int$parse(text)
+        except when bad_format, overflow:
+            signal non_positive
+        end
+    if value <= 0 then
+        signal non_positive
+    end
+    return(value)
+end parse_positive
+
+safe_positive = proc (text: string) returns (int)
+    return(parse_positive(text))
+        except when non_positive:
+            return(0)
+        end
+end safe_positive
+
+start_up = proc ()
+    po: stream := stream$primary_output()
+    stream$putl(po, int$unparse(safe_positive("12")))
+    stream$putl(po, int$unparse(safe_positive("-4")))
+end start_up

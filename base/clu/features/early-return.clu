@@ -1,0 +1,14 @@
+first_even = proc (nums: sequence[int]) returns (int)
+    for n: int in sequence[int]$elements(nums) do
+        if n // 2 = 0 then
+            return(n)
+        end
+    end
+    return(-1)
+end first_even
+
+start_up = proc ()
+    po: stream := stream$primary_output()
+    stream$putl(po, int$unparse(first_even(sequence[int]$[1, 3, 8, 10])))
+    stream$putl(po, int$unparse(first_even(sequence[int]$[1, 3, 5])))
+end start_up

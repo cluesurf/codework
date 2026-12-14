@@ -1,0 +1,8 @@
+// Doubles a numeric value and returns the product.
+local doubleValue := func(n)
+  begin
+    return 2 * n; // multiply input by two
+  end;
+
+Print(call doubleValue with (6));  // 12
+Print(call doubleValue with (-3)); // -6

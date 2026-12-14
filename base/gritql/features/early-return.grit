@@ -1,0 +1,16 @@
+engine marzano(0.1)
+language js
+
+function first_even($numbers) {
+  $numbers <: some $item where {
+    if ($item % 2 == 0) {
+      return $item
+    }
+  }
+  return -1
+}
+
+`firstEven($numbers)` => $found where {
+  $found = first_even($numbers)
+}
+// first_even([1, 3, 8, 10]) -> 8, first_even([1, 3, 5]) -> -1
