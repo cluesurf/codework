@@ -1,0 +1,254 @@
+load @term/base/channel
+  find channel
+  find make-channel
+
+load @term/base/console
+  find log
+
+load @term/base/file
+  find read, name read-file
+
+load @term/base/hash
+  find hash
+
+load @term/base/list
+  find list
+  find sort
+
+load @term/base/maybe
+  find maybe
+
+load @term/base/network/http
+  find fetch
+
+load @term/base/ordering
+  find ordering
+  find from-texts
+
+load @term/base/task
+  find handle
+  find wait-all
+
+load @term/base/text
+  find split
+  find starts-with
+  find trim
+
+load @term/base/text/number
+  find parse-integer
+
+bind read-arguments
+  like list, like text
+  case node
+    role typescript
+      process.argv.slice(2)
+  case browser
+    role typescript
+      []
+  case rust
+    role rust
+      std::rc::Rc::new(std::cell::RefCell::new(std::env::args().skip(1).collect::<Vec<String>>()))
+  case swift
+    role swift
+      SeedList<String>(Array(CommandLine.arguments.dropFirst()))
+  case kotlin
+    role kotlin
+      mutableListOf<String>()
+
+form job-input
+  link identifier, like text
+  link timeout-milliseconds, like number
+
+form job-outcome
+  case ok
+    link value, like number
+  case http-error
+    link status, like number
+  case timed-out
+
+form job-result
+  link identifier, like text
+  link outcome, like job-outcome
+
+task split-whitespace
+  take line, like text
+  like list, like text
+
+  save raw-parts, split(line, ' ')
+  save cleaned, like list, like text
+    make list
+
+  walk raw-parts
+    take part, like text
+    save trimmed, trim(part)
+    fork test, is-unequal(trimmed, '')
+      hold
+        cleaned.push(trimmed)
+
+  back cleaned
+
+task parse-jobs
+  take content, like text
+  like list, like job-input
+
+  save jobs, like list, like job-input
+    make list
+
+  walk split(content, '\n')
+    take raw-line, like text
+    save line, trim(raw-line)
+    fork test, and(is-unequal(line, ''), not(starts-with(line, '#')))
+      hold
+        save parts, split-whitespace(line)
+        fork test, is-minimum(parts.length, 2)
+          hold
+            jobs.push
+              make job-input
+                bind identifier, parts.0
+                bind timeout-milliseconds, parse-integer(parts.1, 10)
+
+  back jobs
+
+task execute-job
+  mark async
+  mark roam
+  take base-url, like text
+  take job, like job-input
+  like job-result
+
+  save headers, make hash
+  save url, '{base-url}/job/{job.identifier}'
+
+  fork
+    mark unsafe
+    save response, fetch(url, headers, job.timeout-milliseconds, wait true)
+    fork test, is-equal(response.status, 200)
+      hold
+        save parsed, parse-integer(trim(response.body), 10)
+        back
+          make job-result
+            bind identifier, job.identifier
+            bind outcome, make ok, bind value, parsed
+      miss
+        back
+          make job-result
+            bind identifier, job.identifier
+            bind outcome, make http-error, bind status, response.status
+  halt take
+    take problem
+    back
+      make job-result
+        bind identifier, job.identifier
+        bind outcome, make timed-out
+
+task run-worker
+  mark async
+  mark roam
+  take queue, like channel job-input
+  take base-url, like text
+  like list, like job-result
+
+  save collected, like list, like job-result
+    make list
+
+  walk test
+    hook test, true
+    hook hold
+      save next-job, queue.receive-maybe(wait true)
+      sift next-job
+        case some
+          link value
+          save entry, execute-job(base-url, value, wait true)
+          collected.push(entry)
+        case none
+          halt
+
+  back collected
+
+task compare-results
+  take left, like job-result
+  take right, like job-result
+  like ordering
+
+  back from-texts(left.identifier, right.identifier)
+
+task run
+  mark async
+  mark roam
+  like void
+
+  save arguments, read-arguments()
+  save base-url, arguments.0
+  save jobs-path, arguments.1
+  save concurrency, 4
+
+  fork test, is-above(arguments.length, 2)
+    hold
+      save concurrency, parse-integer(arguments.2, 10)
+
+  fork test, is-below(concurrency, 1)
+    hold
+      save concurrency, 1
+
+  save jobs, parse-jobs(read-file(jobs-path, wait true))
+  save worker-count, concurrency
+
+  fork test, is-above(worker-count, jobs.length)
+    hold
+      save worker-count, jobs.length
+
+  fork test, is-below(worker-count, 1)
+    hold
+      save worker-count, 1
+
+  save queue, like channel job-input
+    make-channel()
+
+  walk jobs
+    take job, like job-input
+    queue.send(job, wait true)
+
+  queue.close(wait true)
+
+  save handles, like list, like handle, like list, like job-result
+    make list
+  save worker-index, 0
+
+  walk test
+    hook test, is-below(worker-index, worker-count)
+    hook hold
+      handles.push(tick run-worker(queue, base-url))
+      save worker-index, add(worker-index, 1)
+
+  save batches, wait-all(handles, wait true)
+  save results, like list, like job-result
+    make list
+
+  walk batches
+    take batch, like list, like job-result
+    walk batch
+      take item, like job-result
+      results.push(item)
+
+  save sorted, sort(results, compare-results)
+  save completed, 0
+  save failed, 0
+  save checksum, 0
+
+  walk sorted
+    take entry, like job-result
+    sift entry.outcome
+      case ok
+        link value
+        save completed, add(completed, 1)
+        save checksum, add(checksum, value)
+        log('{entry.identifier} ok {value}')
+      case http-error
+        link status
+        save failed, add(failed, 1)
+        log('{entry.identifier} http_error {status}')
+      case timed-out
+        save failed, add(failed, 1)
+        log('{entry.identifier} timeout')
+
+  log('completed {completed} failed {failed} checksum {checksum}')

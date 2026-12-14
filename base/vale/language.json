@@ -1,0 +1,10 @@
+{
+  "slug": "vale",
+  "name": "Vale",
+  "category": "standard",
+  "tags": ["ownership", "aot", "standard_library"],
+  "entry": "main.vale",
+  "versionCommand": ["valec", "--version"],
+  "buildCommand": ["valec", "build", "{source}", "--output_dir", "{buildDir}"],
+  "runCommand": ["{buildDir}/main"]
+}

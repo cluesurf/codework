@@ -1,0 +1,9 @@
+using System;
+using Microsoft.Axum;
+
+agent MainAgent : channel Microsoft.Axum.Application {
+    public MainAgent() {
+        Console.WriteLine("Hello, World!");
+        PrimaryChannel::Done();
+    }
+}

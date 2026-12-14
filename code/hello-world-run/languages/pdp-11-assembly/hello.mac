@@ -1,0 +1,8 @@
+    .title  hello
+    .mcall  .print,.exit
+start:
+    .print  #msg
+    .exit
+msg:
+    .asciz  /Hello, World!/
+    .end    start

@@ -1,0 +1,15 @@
+{
+  "id": "02-prime-sieve",
+  "slug": "prime-sieve",
+  "version": "1.0.0",
+  "category": "fundamentals",
+  "args": ["limit"],
+  "validation": {
+    "type": "exact_prime_summary",
+    "boundaryLimits": [0, 1, 2, 10, 1000]
+  },
+  "profiles": {
+    "verify": { "limit": 100000 },
+    "bench": { "limit": 1000000 }
+  }
+}

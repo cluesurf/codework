@@ -1,0 +1,24 @@
+{
+  "id": "08-image-processing",
+  "slug": "image-processing",
+  "version": "1.0.0",
+  "category": "application",
+  "args": ["input_ppm", "output_pgm", "out_width", "out_height", "workers"],
+  "validation": {
+    "type": "pgm_pixel_tolerance",
+    "maxPixelDelta": 1,
+    "stages": [
+      "load_p6_ppm",
+      "rec601_grayscale",
+      "bilinear_resize",
+      "gaussian_blur_5x5_clamp",
+      "sobel_edges_3x3_clamp",
+      "normalize_u8_half_up",
+      "save_p5_pgm"
+    ]
+  },
+  "profiles": {
+    "verify": { "inSize": 64, "outSize": 48, "workers": 2 },
+    "bench": { "inSize": 256, "outSize": 128, "workers": 2 }
+  }
+}

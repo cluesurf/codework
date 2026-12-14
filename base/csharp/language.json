@@ -1,0 +1,24 @@
+{
+  "slug": "csharp",
+  "name": "C#",
+  "category": "standard",
+  "tags": ["multithreaded", "garbage_collected", "jit", "standard_library"],
+  "entry": "Program.cs",
+  "artifactFile": "program.dll",
+  "versionCommand": ["dotnet", "--version"],
+  "buildCommand": [
+    "dotnet",
+    "build",
+    "{benchDir}/program.csproj",
+    "-c",
+    "Release",
+    "-o",
+    "{buildDir}",
+    "-p:BaseIntermediateOutputPath={buildDir}/obj/",
+    "-p:MSBuildProjectExtensionsPath={buildDir}/obj/",
+    "--nologo",
+    "-v",
+    "q"
+  ],
+  "runCommand": ["dotnet", "{artifact}"]
+}

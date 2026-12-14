@@ -1,0 +1,11 @@
+{
+  "slug": "kotlin",
+  "name": "Kotlin",
+  "category": "standard",
+  "tags": ["multithreaded", "garbage_collected", "jit", "standard_library"],
+  "entry": "main.kt",
+  "artifactFile": "program.jar",
+  "versionCommand": ["kotlinc", "-version"],
+  "buildCommand": ["kotlinc", "{source}", "-include-runtime", "-d", "{artifact}"],
+  "runCommand": ["java", "-jar", "{artifact}"]
+}

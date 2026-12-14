@@ -1,0 +1,9 @@
+{
+  "slug": "julia",
+  "name": "Julia",
+  "category": "standard",
+  "tags": ["jit", "garbage_collected", "multithreaded", "standard_library"],
+  "entry": "main.jl",
+  "versionCommand": ["julia", "--version"],
+  "runCommand": ["julia", "--startup-file=no", "{source}"]
+}

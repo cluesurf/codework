@@ -1,0 +1,10 @@
+{
+  "slug": "c",
+  "name": "C",
+  "category": "standard",
+  "tags": ["multithreaded", "manual_memory", "aot", "standard_library"],
+  "entry": "main.c",
+  "versionCommand": ["clang", "--version"],
+  "buildCommand": ["clang", "-O3", "-std=c11", "-Wall", "-Wextra", "{source}", "-o", "{artifact}", "-lm", "-pthread"],
+  "runCommand": ["{artifact}"]
+}

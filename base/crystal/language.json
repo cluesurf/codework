@@ -1,0 +1,10 @@
+{
+  "slug": "crystal",
+  "name": "Crystal",
+  "category": "standard",
+  "tags": ["async", "garbage_collected", "aot", "standard_library"],
+  "entry": "main.cr",
+  "versionCommand": ["crystal", "--version"],
+  "buildCommand": ["crystal", "build", "--release", "-o", "{artifact}", "{source}"],
+  "runCommand": ["{artifact}"]
+}

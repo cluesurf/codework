@@ -1,0 +1,145 @@
+load @term/base/bytes
+  find from-byte-list
+  find to-byte-list
+  find to-text
+
+load @term/base/console
+  find log
+
+load @term/base/file
+  find read-bytes
+
+load @term/base/hash
+  find hash
+
+load @term/base/list
+  find list
+  find sort
+
+load @term/base/ordering
+  find ordering
+  find from-numbers
+  find from-texts
+
+load @term/base/text/number
+  find parse-integer
+
+bind read-arguments
+  like list, like text
+  case node
+    role typescript
+      process.argv.slice(2)
+  case browser
+    role typescript
+      []
+  case rust
+    role rust
+      std::rc::Rc::new(std::cell::RefCell::new(std::env::args().skip(1).collect::<Vec<String>>()))
+  case swift
+    role swift
+      SeedList<String>(Array(CommandLine.arguments.dropFirst()))
+  case kotlin
+    role kotlin
+      mutableListOf<String>()
+
+form word-entry
+  link word, like text
+  link count, like number
+
+task compare-word-entries
+  take left, like word-entry
+  take right, like word-entry
+  like ordering
+
+  fork test, is-unequal(left.count, right.count)
+    hold
+      back from-numbers(right.count, left.count)
+
+  back from-texts(left.word, right.word)
+
+task run
+  mark async
+  mark roam
+  like void
+
+  save arguments, read-arguments()
+  save input-path, arguments.0
+  save top-count, 10
+
+  fork test, is-above(arguments.length, 1)
+    hold
+      save top-count, parse-integer(arguments.1, 10)
+
+  save input-bytes, to-byte-list(read-bytes(input-path, wait true))
+  save counts, make hash
+  save total-words, 0
+  save word-bytes, like list, like number
+    make list
+  save index, 0
+  save byte-count, input-bytes.length
+
+  walk test
+    hook test, is-below(index, byte-count)
+    hook hold
+      save octet, input-bytes.{index}
+      save is-upper, and(is-minimum(octet, 65), is-maximum(octet, 90))
+      save is-lower, and(is-minimum(octet, 97), is-maximum(octet, 122))
+
+      fork test, is-upper
+        hold
+          word-bytes.push(add(octet, 32))
+        hook test, is-lower
+        hold
+          word-bytes.push(octet)
+        miss
+          fork test, is-above(word-bytes.length, 0)
+            hold
+              save word, to-text(from-byte-list(word-bytes))
+              word-bytes.clear()
+              save current-count, 0
+              fork test, counts.has(word)
+                hold
+                  save current-count, counts.get(word)
+              counts.set(word, add(current-count, 1))
+              save total-words, add(total-words, 1)
+
+      save index, add(index, 1)
+
+  fork test, is-above(word-bytes.length, 0)
+    hold
+      save word, to-text(from-byte-list(word-bytes))
+      save current-count, 0
+      fork test, counts.has(word)
+        hold
+          save current-count, counts.get(word)
+      counts.set(word, add(current-count, 1))
+      save total-words, add(total-words, 1)
+
+  save entries, like list, like word-entry
+    make list
+
+  walk counts.keys()
+    take key, like text
+    entries.push
+      make word-entry
+        bind word, key
+        bind count, counts.get(key)
+
+  save sorted, sort(entries, compare-word-entries)
+  save unique-words, sorted.length
+  save limit, top-count
+
+  fork test, is-above(limit, unique-words)
+    hold
+      save limit, unique-words
+
+  save output-index, 0
+
+  walk test
+    hook test, is-below(output-index, limit)
+    hook hold
+      save entry, sorted.{output-index}
+      log('{entry.word} {entry.count}')
+      save output-index, add(output-index, 1)
+
+  log('total {total-words} unique {unique-words}')

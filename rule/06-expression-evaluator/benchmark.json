@@ -1,0 +1,22 @@
+{
+  "id": "06-expression-evaluator",
+  "slug": "expression-evaluator",
+  "version": "1.0.0",
+  "category": "abstraction",
+  "args": ["input_file"],
+  "validation": {
+    "type": "sexp_eval_and_errors",
+    "tolerance": 0.00001,
+    "errorKinds": [
+      "syntax_error",
+      "unbound_variable",
+      "unknown_function",
+      "arity_mismatch",
+      "division_by_zero"
+    ]
+  },
+  "profiles": {
+    "verify": { "fixture": "expressions.sexp" },
+    "bench": { "fixture": "expressions.sexp" }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "slug": "java",
+  "name": "Java",
+  "category": "standard",
+  "tags": ["multithreaded", "garbage_collected", "jit", "standard_library"],
+  "entry": "Main.java",
+  "artifactFile": "Main.class",
+  "versionCommand": ["javac", "-version"],
+  "buildCommand": ["javac", "-d", "{buildDir}", "{source}"],
+  "runCommand": ["java", "-cp", "{buildDir}", "Main"]
+}

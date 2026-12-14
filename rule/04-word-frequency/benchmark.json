@@ -1,0 +1,16 @@
+{
+  "id": "04-word-frequency",
+  "slug": "word-frequency",
+  "version": "1.0.0",
+  "category": "text",
+  "args": ["input_file", "top_n"],
+  "validation": {
+    "type": "exact_sorted_word_counts",
+    "tokenization": "ascii_letters_lowercase",
+    "includesEmptyBoundary": true
+  },
+  "profiles": {
+    "verify": { "words": 6000, "topN": 10 },
+    "bench": { "words": 80000, "topN": 10 }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "05-matrix-multiplication",
+  "slug": "matrix-multiplication",
+  "version": "1.0.0",
+  "category": "numerical",
+  "args": ["input_file"],
+  "validation": {
+    "type": "matrix_summary_tolerance",
+    "tolerance": 0.0001
+  },
+  "profiles": {
+    "verify": { "sizes": [16, 64] },
+    "bench": { "sizes": [128] }
+  }
+}

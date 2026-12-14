@@ -1,0 +1,10 @@
+{
+  "slug": "ocaml",
+  "name": "OCaml",
+  "category": "standard",
+  "tags": ["functional", "garbage_collected", "multithreaded", "aot", "standard_library"],
+  "entry": "main.ml",
+  "versionCommand": ["ocamlopt", "-version"],
+  "buildCommand": ["ocamlopt", "-O2", "unix.cmxa", "threads.cmxa", "-I", "+threads", "{source}", "-o", "{artifact}"],
+  "runCommand": ["{artifact}"]
+}

@@ -1,0 +1,10 @@
+{
+  "slug": "swift",
+  "name": "Swift",
+  "category": "standard",
+  "tags": ["multithreaded", "reference_counted", "aot", "standard_library"],
+  "entry": "main.swift",
+  "versionCommand": ["swiftc", "--version"],
+  "buildCommand": ["swiftc", "-O", "{source}", "-o", "{artifact}"],
+  "runCommand": ["{artifact}"]
+}

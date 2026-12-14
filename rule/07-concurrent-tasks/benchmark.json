@@ -1,0 +1,16 @@
+{
+  "id": "07-concurrent-tasks",
+  "slug": "concurrent-tasks",
+  "version": "1.0.0",
+  "category": "concurrency",
+  "args": ["base_url", "jobs_file", "concurrency"],
+  "validation": {
+    "type": "http_jobs_and_observed_concurrency",
+    "requiresMaxInFlightAtMostLimit": true,
+    "requiresObservedOverlapWhenParallel": true
+  },
+  "profiles": {
+    "verify": { "jobs": 12, "concurrency": 4 },
+    "bench": { "jobs": 24, "concurrency": 4 }
+  }
+}

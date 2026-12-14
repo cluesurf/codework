@@ -1,0 +1,10 @@
+{
+  "slug": "odin",
+  "name": "Odin",
+  "category": "standard",
+  "tags": ["multithreaded", "manual_memory", "aot", "standard_library"],
+  "entry": "main.odin",
+  "versionCommand": ["odin", "version"],
+  "buildCommand": ["odin", "build", "{source}", "-file", "-o:speed", "-out:{artifact}"],
+  "runCommand": ["{artifact}"]
+}

@@ -1,0 +1,347 @@
+load @term/base/bytes
+  find from-byte-list
+  find from-text
+  find join-bytes
+  find slice
+  find to-byte-list
+  find to-text
+
+load @term/base/console
+  find log
+
+load @term/base/file
+  find read-bytes
+  find write-bytes
+
+load @term/base/float
+  find hypotenuse
+  find round-down
+  find to-decimal
+  find to-number
+
+load @term/base/list
+  find list
+
+load @term/base/text/number
+  find parse-integer
+  find to-fixed
+
+bind read-arguments
+  like list, like text
+  case node
+    role typescript
+      process.argv.slice(2)
+  case browser
+    role typescript
+      []
+  case rust
+    role rust
+      std::rc::Rc::new(std::cell::RefCell::new(std::env::args().skip(1).collect::<Vec<String>>()))
+  case swift
+    role swift
+      SeedList<String>(Array(CommandLine.arguments.dropFirst()))
+  case kotlin
+    role kotlin
+      mutableListOf<String>()
+
+form image-header
+  link width, like number
+  link height, like number
+  link offset, like number
+
+task is-whitespace-octet
+  take octet, like number
+  like boolean
+
+  back or(or(is-equal(octet, 32), is-equal(octet, 9)), or(is-equal(octet, 10), is-equal(octet, 13)))
+
+task clamp-integer
+  take value, like number
+  take low, like number
+  take high, like number
+  like number
+
+  fork test, is-below(value, low)
+    hold
+      back low
+  fork test, is-above(value, high)
+    hold
+      back high
+  back value
+
+task minimum-integer
+  take left, like number
+  take right, like number
+  like number
+
+  fork test, is-below(left, right)
+    hold
+      back left
+  back right
+
+task parse-ppm-header
+  mark roam
+  take raw, like bytes
+  take input-bytes, like list, like number
+  like image-header
+
+  save total, input-bytes.length
+  save index, 0
+  save tokens, like list, like text
+    make list
+
+  walk test
+    hook test, and(is-below(tokens.length, 4), is-below(index, total))
+    hook hold
+      walk test
+        hook test, and(is-below(index, total), is-whitespace-octet(input-bytes.{index}))
+        hook hold
+          save index, add(index, 1)
+
+      fork test, and(is-below(index, total), is-equal(input-bytes.{index}, 35))
+        hold
+          walk test
+            hook test, and(is-below(index, total), is-unequal(input-bytes.{index}, 10))
+            hook hold
+              save index, add(index, 1)
+          turn next
+
+      save token-start, index
+
+      walk test
+        hook test
+          and is-below(index, total)
+            and(not(is-whitespace-octet(input-bytes.{index})), is-unequal(input-bytes.{index}, 35))
+        hook hold
+          save index, add(index, 1)
+
+      fork test, is-above(index, token-start)
+        hold
+          tokens.push(to-text(slice(raw, token-start, index)))
+
+  back
+    make image-header
+      bind width, parse-integer(tokens.1, 10)
+      bind height, parse-integer(tokens.2, 10)
+      bind offset, add(index, 1)
+
+task run
+  mark async
+  mark roam
+  like void
+
+  save arguments, read-arguments()
+  save input-path, arguments.0
+  save output-path, arguments.1
+  save output-width, parse-integer(arguments.2, 10)
+  save output-height, parse-integer(arguments.3, 10)
+
+  save raw, read-bytes(input-path, wait true)
+  save input-bytes, to-byte-list(raw)
+  save header, parse-ppm-header(raw, input-bytes)
+  save input-width, header.width
+  save input-height, header.height
+  save data-offset, header.offset
+  save input-pixels, multiply(input-width, input-height)
+
+  save grayscale, like list, like float
+    make list
+  save pixel-index, 0
+
+  walk test
+    hook test, is-below(pixel-index, input-pixels)
+    hook hold
+      save byte-position, add(data-offset, multiply(pixel-index, 3))
+      save red, to-decimal(input-bytes.{byte-position})
+      save green, to-decimal(input-bytes.{add(byte-position, 1)})
+      save blue, to-decimal(input-bytes.{add(byte-position, 2)})
+      save luminance, add(add(multiply(0.299, red), multiply(0.587, green)), multiply(0.114, blue))
+      grayscale.push(luminance)
+      save pixel-index, add(pixel-index, 1)
+
+  save resized, like list, like float
+    make list
+  save target-y, 0
+
+  walk test
+    hook test, is-below(target-y, output-height)
+    hook hold
+      save source-y, 0.0
+      fork test, is-above(output-height, 1)
+        hold
+          save source-y, divide(multiply(to-decimal(target-y), to-decimal(subtract(input-height, 1))), to-decimal(subtract(output-height, 1)))
+      save y-low, to-number(round-down(source-y))
+      save y-high, minimum-integer(add(y-low, 1), subtract(input-height, 1))
+      save fraction-y, subtract(source-y, to-decimal(y-low))
+      save inverse-y, subtract(1.0, fraction-y)
+      save target-x, 0
+
+      walk test
+        hook test, is-below(target-x, output-width)
+        hook hold
+          save source-x, 0.0
+          fork test, is-above(output-width, 1)
+            hold
+              save source-x, divide(multiply(to-decimal(target-x), to-decimal(subtract(input-width, 1))), to-decimal(subtract(output-width, 1)))
+          save x-low, to-number(round-down(source-x))
+          save x-high, minimum-integer(add(x-low, 1), subtract(input-width, 1))
+          save fraction-x, subtract(source-x, to-decimal(x-low))
+          save inverse-x, subtract(1.0, fraction-x)
+
+          save top-left, grayscale.{add(multiply(y-low, input-width), x-low)}
+          save top-right, grayscale.{add(multiply(y-low, input-width), x-high)}
+          save bottom-left, grayscale.{add(multiply(y-high, input-width), x-low)}
+          save bottom-right, grayscale.{add(multiply(y-high, input-width), x-high)}
+
+          save blended
+            add
+              add(multiply(multiply(inverse-x, inverse-y), top-left), multiply(multiply(fraction-x, inverse-y), top-right))
+              add(multiply(multiply(inverse-x, fraction-y), bottom-left), multiply(multiply(fraction-x, fraction-y), bottom-right))
+          resized.push(blended)
+          save target-x, add(target-x, 1)
+
+      save target-y, add(target-y, 1)
+
+  save weights, make list, 1.0, 4.0, 6.0, 4.0, 1.0
+  save blurred, like list, like float
+    make list
+  save maximum-x, subtract(output-width, 1)
+  save maximum-y, subtract(output-height, 1)
+  save blur-y, 0
+
+  walk test
+    hook test, is-below(blur-y, output-height)
+    hook hold
+      save blur-x, 0
+
+      walk test
+        hook test, is-below(blur-x, output-width)
+        hook hold
+          save accumulator, 0.0
+          save kernel-y, -2
+
+          walk test
+            hook test, is-maximum(kernel-y, 2)
+            hook hold
+              save sample-y, clamp-integer(add(blur-y, kernel-y), 0, maximum-y)
+              save weight-y, weights.{add(kernel-y, 2)}
+              save row-offset, multiply(sample-y, output-width)
+              save kernel-x, -2
+
+              walk test
+                hook test, is-maximum(kernel-x, 2)
+                hook hold
+                  save sample-x, clamp-integer(add(blur-x, kernel-x), 0, maximum-x)
+                  save weight, multiply(weight-y, weights.{add(kernel-x, 2)})
+                  save accumulator, add(accumulator, multiply(resized.{add(row-offset, sample-x)}, weight))
+                  save kernel-x, add(kernel-x, 1)
+
+              save kernel-y, add(kernel-y, 1)
+
+          blurred.push(divide(accumulator, 256.0))
+          save blur-x, add(blur-x, 1)
+
+      save blur-y, add(blur-y, 1)
+
+  save edges, like list, like float
+    make list
+  save has-edge-bounds, false
+  save minimum-edge, 0.0
+  save maximum-edge, 0.0
+  save edge-y, 0
+
+  walk test
+    hook test, is-below(edge-y, output-height)
+    hook hold
+      save y-previous, clamp-integer(subtract(edge-y, 1), 0, maximum-y)
+      save y-next, clamp-integer(add(edge-y, 1), 0, maximum-y)
+      save row-previous, multiply(y-previous, output-width)
+      save row-current, multiply(edge-y, output-width)
+      save row-next, multiply(y-next, output-width)
+      save edge-x, 0
+
+      walk test
+        hook test, is-below(edge-x, output-width)
+        hook hold
+          save x-previous, clamp-integer(subtract(edge-x, 1), 0, maximum-x)
+          save x-next, clamp-integer(add(edge-x, 1), 0, maximum-x)
+
+          save sample-top-left, blurred.{add(row-previous, x-previous)}
+          save sample-top-center, blurred.{add(row-previous, edge-x)}
+          save sample-top-right, blurred.{add(row-previous, x-next)}
+          save sample-middle-left, blurred.{add(row-current, x-previous)}
+          save sample-middle-right, blurred.{add(row-current, x-next)}
+          save sample-bottom-left, blurred.{add(row-next, x-previous)}
+          save sample-bottom-center, blurred.{add(row-next, edge-x)}
+          save sample-bottom-right, blurred.{add(row-next, x-next)}
+
+          save gradient-x
+            add
+              add(subtract(sample-top-right, sample-top-left), multiply(2.0, subtract(sample-middle-right, sample-middle-left)))
+              subtract(sample-bottom-right, sample-bottom-left)
+          save gradient-y
+            add
+              add(subtract(sample-bottom-left, sample-top-left), multiply(2.0, subtract(sample-bottom-center, sample-top-center)))
+              subtract(sample-bottom-right, sample-top-right)
+          save magnitude, hypotenuse(gradient-x, gradient-y)
+          edges.push(magnitude)
+
+          fork test, not(has-edge-bounds)
+            hold
+              save minimum-edge, magnitude
+              save maximum-edge, magnitude
+              save has-edge-bounds, true
+            miss
+              fork test, is-below(magnitude, minimum-edge)
+                hold
+                  save minimum-edge, magnitude
+              fork test, is-above(magnitude, maximum-edge)
+                hold
+                  save maximum-edge, magnitude
+
+          save edge-x, add(edge-x, 1)
+
+      save edge-y, add(edge-y, 1)
+
+  save output-pixels, multiply(output-width, output-height)
+  save pixels, like list, like number
+    make list
+  save span, subtract(maximum-edge, minimum-edge)
+  save minimum-byte, 255
+  save maximum-byte, 0
+  save pixel-sum, 0
+  save normalize-index, 0
+
+  walk test
+    hook test, is-below(normalize-index, output-pixels)
+    hook hold
+      save quantized, 0
+      fork test, is-minimum(span, 0.000000000001)
+        hold
+          save scaled, divide(multiply(subtract(edges.{normalize-index}, minimum-edge), 255.0), span)
+          save quantized, clamp-integer(to-number(round-down(add(scaled, 0.5))), 0, 255)
+      pixels.push(quantized)
+      fork test, is-below(quantized, minimum-byte)
+        hold
+          save minimum-byte, quantized
+      fork test, is-above(quantized, maximum-byte)
+        hold
+          save maximum-byte, quantized
+      save pixel-sum, add(pixel-sum, quantized)
+      save normalize-index, add(normalize-index, 1)
+
+  save newline, from-byte-list(make list, 10)
+  save header-parts, like list, like bytes
+    make list
+  header-parts.push(from-text('P5'))
+  header-parts.push(newline)
+  header-parts.push(from-text('{output-width} {output-height}'))
+  header-parts.push(newline)
+  header-parts.push(from-text('255'))
+  header-parts.push(newline)
+  header-parts.push(from-byte-list(pixels))
+
+  write-bytes(output-path, join-bytes(header-parts), wait true)
+
+  save mean, divide(to-decimal(pixel-sum), to-decimal(output-pixels))
+  log('dimensions {output-width}x{output-height} min {minimum-byte} max {maximum-byte} mean {to-fixed(mean, 4)} sum {pixel-sum}')

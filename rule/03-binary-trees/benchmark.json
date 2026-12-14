@@ -1,0 +1,15 @@
+{
+  "id": "03-binary-trees",
+  "slug": "binary-trees",
+  "version": "1.0.0",
+  "category": "memory",
+  "args": ["max_depth"],
+  "validation": {
+    "type": "exact_tree_checksums",
+    "boundaryDepths": [6]
+  },
+  "profiles": {
+    "verify": { "maxDepth": 10 },
+    "bench": { "maxDepth": 14 }
+  }
+}

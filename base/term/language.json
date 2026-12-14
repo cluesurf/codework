@@ -1,0 +1,11 @@
+{
+  "slug": "term",
+  "name": "Term",
+  "category": "standard",
+  "tags": ["compiled", "native", "async", "reference_counted", "standard_library"],
+  "entry": "code/main.term",
+  "versionCommand": ["term", "--version"],
+  "buildCommand": ["node", "{rootDir}/base/term/build.ts", "{source}", "{buildDir}", "{artifact}"],
+  "runCommand": ["{artifact}"],
+  "artifactFile": "program"
+}

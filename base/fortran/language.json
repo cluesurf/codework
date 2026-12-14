@@ -1,0 +1,10 @@
+{
+  "slug": "fortran",
+  "name": "Fortran",
+  "category": "standard",
+  "tags": ["event_loop", "manual_memory", "aot", "standard_library"],
+  "entry": "main.f90",
+  "versionCommand": ["gfortran", "--version"],
+  "buildCommand": ["gfortran", "-O3", "{source}", "-o", "{artifact}"],
+  "runCommand": ["{artifact}"]
+}

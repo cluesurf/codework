@@ -1,0 +1,55 @@
+import stdlib.*;
+import stdlib.command.*;
+
+func parseI64OrDefault(s str, fallback i64) i64 {
+  maybeVal = i64(s);
+  if (not maybeVal.isEmpty()) {
+    return maybeVal.get();
+  }
+  return fallback;
+}
+
+exported func main() {
+  limit = 1000000i64;
+  if (numMainArgs() > 1) {
+    set limit = parseI64OrDefault(getMainArg(1), 1000000i64);
+  }
+
+  if (limit < 2i64) {
+    println("0 0 0");
+    return;
+  }
+
+  n = int(limit);
+  is_prime = Array<mut, bool>(n + 1, &!{ true });
+  set is_prime[0] = false;
+  set is_prime[1] = false;
+
+  p = 2i64;
+  while (p * p <= limit) {
+    if (is_prime[int(p)]) {
+      m = p * p;
+      while (m <= limit) {
+        set is_prime[int(m)] = false;
+        set m = m + p;
+      }
+    }
+    set p = p + 1i64;
+  }
+
+  count = 0i64;
+  last_prime = 0i64;
+  sum = 0i64;
+
+  i = 2i64;
+  while (i <= limit) {
+    if (is_prime[int(i)]) {
+      set count = count + 1i64;
+      set last_prime = i;
+      set sum = sum + i;
+    }
+    set i = i + 1i64;
+  }
+
+  println(str(count) + " " + str(last_prime) + " " + str(sum));
+}

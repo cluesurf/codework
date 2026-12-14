@@ -1,0 +1,7 @@
+DIRECTORY
+  String USING [AppendString];
+
+Hello: PROGRAM =
+BEGIN
+  String.AppendString["Hello, World!\n"];
+END.

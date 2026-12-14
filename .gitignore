@@ -1,0 +1,114 @@
+# OS / editor
+.DS_Store
+.AppleDouble
+.LSOverride
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+
+# Scratch / harness outputs
+tmp/
+host/
+.base/
+*.log
+*.profraw
+*.profdata
+
+# Node / TypeScript / JavaScript
+node_modules/
+dist/
+.tsbuildinfo
+*.tsbuildinfo
+
+# C / C++ / Fortran / Zig / Odin / Hare / C3 / Mojo / Swift / Hylo / Vale / Carbon
+*.o
+*.obj
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+*.out
+*.mod
+*.smod
+*.dSYM/
+*.pdb
+*.ilk
+*.ilk
+build/
+.build/
+zig-out/
+zig-cache/
+.zig-cache/
+.swiftpm/
+build-dir/
+
+# Rust / Cargo / MoonBit
+target/
+_build/
+.mooncakes/
+
+# JVM (Java / Kotlin / Scala / Clojure)
+*.class
+*.jar
+*.war
+*.ear
+.scala-build/
+.bsp/
+.bloop/
+.metals/
+.cpcache/
+
+# .NET (C# / F#)
+bin/
+obj/
+*.user
+*.suo
+
+# Python / Julia / Lua / Ruby / PHP / Perl
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+*.jl.cov
+*.jl.mem
+
+# BEAM (Erlang / Elixir / Gleam)
+*.beam
+erl_crash.dump
+_build/
+deps/
+
+# Haskell / OCaml / Lean / Koka / Roc / Unison
+*.hi
+*.dyn_hi
+*.dyn_o
+*.cmi
+*.cmo
+*.cmx
+*.cma
+*.cmxa
+*.annot
+*.olean
+*.ilean
+.lake/
+.koka/
+.unison/
+dist-newstyle/
+.stack-work/
+
+# Nim / Crystal / Dart
+nimcache/
+.crystal/
+.dart_tool/
+.packages
+pubspec.lock
+
+# Compiled benchmark binaries inside base/<lang>/<bench>/
+base/*/*/main
+base/*/*/program
+base/*/*/a.out

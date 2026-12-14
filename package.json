@@ -1,0 +1,14 @@
+{
+  "name": "@cluesurf/codework",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Cross-language benchmark suite and independent verification harness for code.surf",
+  "license": "Apache-2.0",
+  "scripts": {
+    "generate": "node task/generate.ts",
+    "verify": "node task/run.ts",
+    "bench": "node task/run.ts --profile bench --runs 5",
+    "test": "node --test test/harness.test.ts"
+  }
+}

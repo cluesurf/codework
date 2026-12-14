@@ -1,0 +1,11 @@
+{
+  "slug": "gleam",
+  "name": "Gleam",
+  "category": "standard",
+  "tags": ["multithreaded", "garbage_collected", "standard_library"],
+  "entry": "src/main.gleam",
+  "extraFiles": ["gleam.toml"],
+  "versionCommand": ["gleam", "--version"],
+  "buildCommand": ["gleam", "build"],
+  "runCommand": ["gleam", "run", "--"]
+}

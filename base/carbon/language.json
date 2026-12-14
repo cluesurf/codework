@@ -1,0 +1,10 @@
+{
+  "slug": "carbon",
+  "name": "Carbon",
+  "category": "standard",
+  "tags": ["multithreaded", "manual_memory", "aot", "standard_library"],
+  "entry": "main.carbon",
+  "versionCommand": ["carbon", "--version"],
+  "buildCommand": ["carbon", "compile", "{source}", "--output={artifact}"],
+  "runCommand": ["{artifact}"]
+}

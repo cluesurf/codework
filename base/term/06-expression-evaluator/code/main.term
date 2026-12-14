@@ -1,0 +1,629 @@
+load @term/base/bytes
+  find from-text
+  find slice
+  find to-byte-list
+  find to-text
+
+load @term/base/console
+  find log
+
+load @term/base/file
+  find read, name read-file
+
+load @term/base/float
+  find absolute
+  find is-finite
+  find power
+
+load @term/base/list
+  find list
+
+load @term/base/maybe
+  find maybe
+
+load @term/base/text
+  find split
+  find starts-with
+  find trim
+
+load @term/base/text/number
+  find parse-float
+  find to-fixed
+
+bind read-arguments
+  like list, like text
+  case node
+    role typescript
+      process.argv.slice(2)
+  case browser
+    role typescript
+      []
+  case rust
+    role rust
+      std::rc::Rc::new(std::cell::RefCell::new(std::env::args().skip(1).collect::<Vec<String>>()))
+  case swift
+    role swift
+      SeedList<String>(Array(CommandLine.arguments.dropFirst()))
+  case kotlin
+    role kotlin
+      mutableListOf<String>()
+
+form expression
+  case number-literal
+    link value, like float
+  case variable
+    link name, like text
+  case negate
+    link operand, like expression
+  case binary
+    link operator, like text
+    link left, like expression
+    link right, like expression
+  case binding
+    link name, like text
+    link value, like expression
+    link body, like expression
+  case function-call
+    link name, like text
+    link arguments, like list, like expression
+
+form parse-outcome
+  case parsed
+    link node, like expression
+    link next-index, like number
+  case parse-error
+    link code, like text
+
+form environment-frame
+  case empty
+  case entry
+    link name, like text
+    link value, like float
+    link parent, like environment-frame
+
+form evaluate-outcome
+  case evaluated
+    link value, like float
+  case evaluate-error
+    link code, like text
+
+task is-whitespace-octet
+  take octet, like number
+  like boolean
+
+  back or(or(is-equal(octet, 32), is-equal(octet, 9)), or(is-equal(octet, 10), is-equal(octet, 13)))
+
+task is-letter-octet
+  take octet, like number
+  like boolean
+
+  save upper, and(is-minimum(octet, 65), is-maximum(octet, 90))
+  save lower, and(is-minimum(octet, 97), is-maximum(octet, 122))
+  back or(or(upper, lower), is-equal(octet, 95))
+
+task is-digit-octet
+  take octet, like number
+  like boolean
+
+  back and(is-minimum(octet, 48), is-maximum(octet, 57))
+
+task is-identifier-token
+  take token, like text
+  like boolean
+
+  save octets, to-byte-list(from-text(token))
+  save total, octets.length
+
+  fork test, is-equal(total, 0)
+    hold
+      back false
+
+  fork test, not(is-letter-octet(octets.0))
+    hold
+      back false
+
+  save index, 1
+
+  walk test
+    hook test, is-below(index, total)
+    hook hold
+      save octet, octets.{index}
+      fork test, not(or(is-letter-octet(octet), is-digit-octet(octet)))
+        hold
+          back false
+      save index, add(index, 1)
+
+  back true
+
+task is-number-token
+  mark roam
+  take token, like text
+  like boolean
+
+  save octets, to-byte-list(from-text(token))
+  save total, octets.length
+
+  fork test, is-equal(total, 0)
+    hold
+      back false
+
+  save index, 0
+
+  fork test, is-equal(octets.0, 45)
+    hold
+      save index, 1
+
+  save whole-digits, 0
+
+  walk test
+    hook test, and(is-below(index, total), is-digit-octet(octets.{index}))
+    hook hold
+      save whole-digits, add(whole-digits, 1)
+      save index, add(index, 1)
+
+  fork test, is-equal(whole-digits, 0)
+    hold
+      back false
+
+  fork test, is-equal(index, total)
+    hold
+      back true
+
+  fork test, is-unequal(octets.{index}, 46)
+    hold
+      back false
+
+  save index, add(index, 1)
+  save fraction-digits, 0
+
+  walk test
+    hook test, and(is-below(index, total), is-digit-octet(octets.{index}))
+    hook hold
+      save fraction-digits, add(fraction-digits, 1)
+      save index, add(index, 1)
+
+  back and(is-above(fraction-digits, 0), is-equal(index, total))
+
+task tokenize-line
+  mark roam
+  take line, like text
+  like list, like text
+
+  save raw, from-text(line)
+  save octets, to-byte-list(raw)
+  save total, octets.length
+  save tokens, like list, like text
+    make list
+  save index, 0
+
+  walk test
+    hook test, is-below(index, total)
+    hook hold
+      save octet, octets.{index}
+
+      fork test, is-whitespace-octet(octet)
+        hold
+          save index, add(index, 1)
+          turn next
+
+      fork test, is-equal(octet, 40)
+        hold
+          tokens.push('(')
+          save index, add(index, 1)
+          turn next
+
+      fork test, is-equal(octet, 41)
+        hold
+          tokens.push(')')
+          save index, add(index, 1)
+          turn next
+
+      save token-start, index
+
+      walk test
+        hook test
+          and is-below(index, total)
+            and not(is-whitespace-octet(octets.{index}))
+              and(is-unequal(octets.{index}, 40), is-unequal(octets.{index}, 41))
+        hook hold
+          save index, add(index, 1)
+
+      tokens.push(to-text(slice(raw, token-start, index)))
+
+  back tokens
+
+task parse-expression
+  mark roam
+  take tokens, like list, like text
+  take position, like number
+  like parse-outcome
+
+  fork test, is-minimum(position, tokens.length)
+    hold
+      back make parse-error, bind code, 'syntax_error'
+
+  save token, tokens.{position}
+  save next-position, add(position, 1)
+
+  fork test, is-equal(token, ')')
+    hold
+      back make parse-error, bind code, 'syntax_error'
+
+  fork test, is-unequal(token, '(')
+    hold
+      fork test, is-number-token(token)
+        hold
+          back
+            make parsed
+              bind node, make number-literal, bind value, parse-float(token)
+              bind next-index, next-position
+      fork test, is-identifier-token(token)
+        hold
+          back
+            make parsed
+              bind node, make variable, bind name, token
+              bind next-index, next-position
+      back make parse-error, bind code, 'syntax_error'
+
+  fork test, or(is-minimum(next-position, tokens.length), is-equal(tokens.{next-position}, ')'))
+    hold
+      back make parse-error, bind code, 'syntax_error'
+
+  save head-token, tokens.{next-position}
+  save cursor, add(next-position, 1)
+
+  fork test, is-equal(head-token, 'let')
+    hold
+      fork test, is-minimum(cursor, tokens.length)
+        hold
+          back make parse-error, bind code, 'syntax_error'
+
+      save variable-name, tokens.{cursor}
+
+      fork test, not(is-identifier-token(variable-name))
+        hold
+          back make parse-error, bind code, 'syntax_error'
+
+      save value-outcome, parse-expression(tokens, add(cursor, 1))
+
+      sift value-outcome
+        case parse-error
+          link code
+          back make parse-error, bind code, code
+        case parsed
+          link node, name value-node
+          link next-index, name after-value
+          save body-outcome, parse-expression(tokens, after-value)
+
+          sift body-outcome
+            case parse-error
+              link code
+              back make parse-error, bind code, code
+            case parsed
+              link node, name body-node
+              link next-index, name after-body
+              fork test, or(is-minimum(after-body, tokens.length), is-unequal(tokens.{after-body}, ')'))
+                hold
+                  back make parse-error, bind code, 'syntax_error'
+              back
+                make parsed
+                  bind node
+                    make binding
+                      bind name, variable-name
+                      bind value, value-node
+                      bind body, body-node
+                  bind next-index, add(after-body, 1)
+
+  fork test, is-equal(head-token, 'call')
+    hold
+      fork test, is-minimum(cursor, tokens.length)
+        hold
+          back make parse-error, bind code, 'syntax_error'
+
+      save function-name, tokens.{cursor}
+
+      fork test, not(is-identifier-token(function-name))
+        hold
+          back make parse-error, bind code, 'syntax_error'
+
+      save cursor, add(cursor, 1)
+      save call-arguments, like list, like expression
+        make list
+
+      walk test
+        hook test, and(is-below(cursor, tokens.length), is-unequal(tokens.{cursor}, ')'))
+        hook hold
+          save argument-outcome, parse-expression(tokens, cursor)
+          sift argument-outcome
+            case parse-error
+              link code
+              back make parse-error, bind code, code
+            case parsed
+              link node, name argument-node
+              link next-index, name after-argument
+              call-arguments.push(argument-node)
+              save cursor, after-argument
+
+      fork test, or(is-minimum(cursor, tokens.length), is-unequal(tokens.{cursor}, ')'))
+        hold
+          back make parse-error, bind code, 'syntax_error'
+
+      back
+        make parsed
+          bind node
+            make function-call
+              bind name, function-name
+              bind arguments, call-arguments
+          bind next-index, add(cursor, 1)
+
+  save is-operator
+    or is-equal(head-token, 'neg')
+      or or(is-equal(head-token, '+'), is-equal(head-token, '-'))
+        or(is-equal(head-token, '*'), is-equal(head-token, '/'))
+
+  fork test, is-operator
+    hold
+      save operands, like list, like expression
+        make list
+
+      walk test
+        hook test, and(is-below(cursor, tokens.length), is-unequal(tokens.{cursor}, ')'))
+        hook hold
+          save operand-outcome, parse-expression(tokens, cursor)
+          sift operand-outcome
+            case parse-error
+              link code
+              back make parse-error, bind code, code
+            case parsed
+              link node, name operand-node
+              link next-index, name after-operand
+              operands.push(operand-node)
+              save cursor, after-operand
+
+      fork test, or(is-minimum(cursor, tokens.length), is-unequal(tokens.{cursor}, ')'))
+        hold
+          back make parse-error, bind code, 'syntax_error'
+
+      fork test, is-equal(head-token, 'neg')
+        hold
+          fork test, is-unequal(operands.length, 1)
+            hold
+              back make parse-error, bind code, 'arity_mismatch'
+          back
+            make parsed
+              bind node, make negate, bind operand, operands.0
+              bind next-index, add(cursor, 1)
+
+      fork test, is-unequal(operands.length, 2)
+        hold
+          back make parse-error, bind code, 'arity_mismatch'
+
+      back
+        make parsed
+          bind node
+            make binary
+              bind operator, head-token
+              bind left, operands.0
+              bind right, operands.1
+          bind next-index, add(cursor, 1)
+
+  back make parse-error, bind code, 'syntax_error'
+
+task lookup-variable
+  mark roam
+  take environment, like environment-frame
+  take target, like text
+  like maybe, head float
+
+  sift environment
+    case empty
+      back make none
+    case entry
+      link name
+      link value
+      link parent
+      fork test, is-equal(name, target)
+        hold
+          back make some, bind value, value
+      back lookup-variable(parent, target)
+
+task minimum-float
+  take left, like float
+  take right, like float
+  like float
+
+  fork test, is-below(left, right)
+    hold
+      back left
+  back right
+
+task maximum-float
+  take left, like float
+  take right, like float
+  like float
+
+  fork test, is-above(left, right)
+    hold
+      back left
+  back right
+
+task expected-builtin-arity
+  take name, like text
+  like number
+
+  fork test, is-equal(name, 'abs')
+    hold
+      back 1
+  fork test, or(is-equal(name, 'min'), or(is-equal(name, 'max'), is-equal(name, 'pow')))
+    hold
+      back 2
+  fork test, is-equal(name, 'clamp')
+    hold
+      back 3
+  back -1
+
+task evaluate-expression
+  mark roam
+  take node, like expression
+  take environment, like environment-frame
+  like evaluate-outcome
+
+  sift node
+    case number-literal
+      link value
+      back make evaluated, bind value, value
+    case variable
+      link name
+      sift lookup-variable(environment, name)
+        case some
+          link value
+          back make evaluated, bind value, value
+        case none
+          back make evaluate-error, bind code, 'unbound_variable'
+    case negate
+      link operand
+      sift evaluate-expression(operand, environment)
+        case evaluate-error
+          link code
+          back make evaluate-error, bind code, code
+        case evaluated
+          link value
+          back make evaluated, bind value, subtract(0.0, value)
+    case binary
+      link operator
+      link left
+      link right
+      sift evaluate-expression(left, environment)
+        case evaluate-error
+          link code
+          back make evaluate-error, bind code, code
+        case evaluated
+          link value, name left-value
+          sift evaluate-expression(right, environment)
+            case evaluate-error
+              link code
+              back make evaluate-error, bind code, code
+            case evaluated
+              link value, name right-value
+              save answer, 0.0
+              fork test, is-equal(operator, '+')
+                hold
+                  save answer, add(left-value, right-value)
+                hook test, is-equal(operator, '-')
+                hold
+                  save answer, subtract(left-value, right-value)
+                hook test, is-equal(operator, '*')
+                hold
+                  save answer, multiply(left-value, right-value)
+                miss
+                  fork test, is-equal(right-value, 0.0)
+                    hold
+                      back make evaluate-error, bind code, 'division_by_zero'
+                  save answer, divide(left-value, right-value)
+              fork test, not(is-finite(answer))
+                hold
+                  back make evaluate-error, bind code, 'division_by_zero'
+              back make evaluated, bind value, answer
+    case binding
+      link name
+      link value
+      link body
+      sift evaluate-expression(value, environment)
+        case evaluate-error
+          link code
+          back make evaluate-error, bind code, code
+        case evaluated
+          link value, name bound-value
+          save extended
+            make entry
+              bind name, name
+              bind value, bound-value
+              bind parent, environment
+          back evaluate-expression(body, extended)
+    case function-call
+      link name
+      link arguments
+      save expected-arity, expected-builtin-arity(name)
+      fork test, is-below(expected-arity, 0)
+        hold
+          back make evaluate-error, bind code, 'unknown_function'
+      fork test, is-unequal(arguments.length, expected-arity)
+        hold
+          back make evaluate-error, bind code, 'arity_mismatch'
+      save values, like list, like float
+        make list
+      walk arguments
+        take argument-node, like expression
+        sift evaluate-expression(argument-node, environment)
+          case evaluate-error
+            link code
+            back make evaluate-error, bind code, code
+          case evaluated
+            link value, name argument-value
+            values.push(argument-value)
+      save answer, 0.0
+      fork test, is-equal(name, 'abs')
+        hold
+          save answer, absolute(values.0)
+        hook test, is-equal(name, 'min')
+        hold
+          save answer, minimum-float(values.0, values.1)
+        hook test, is-equal(name, 'max')
+        hold
+          save answer, maximum-float(values.0, values.1)
+        hook test, is-equal(name, 'pow')
+        hold
+          save answer, power(values.0, values.1)
+        miss
+          save answer, minimum-float(maximum-float(values.0, values.1), values.2)
+      fork test, not(is-finite(answer))
+        hold
+          back make evaluate-error, bind code, 'division_by_zero'
+      back make evaluated, bind value, answer
+
+task evaluate-line
+  mark roam
+  take line, like text
+  like text
+
+  save tokens, tokenize-line(line)
+  save parsed-result, parse-expression(tokens, 0)
+
+  sift parsed-result
+    case parse-error
+      link code
+      back 'error {code}'
+    case parsed
+      link node
+      link next-index
+      fork test, is-unequal(next-index, tokens.length)
+        hold
+          back 'error syntax_error'
+      save evaluated-result, evaluate-expression(node, make empty)
+      sift evaluated-result
+        case evaluate-error
+          link code
+          back 'error {code}'
+        case evaluated
+          link value
+          save normalized, value
+          fork test, is-below(absolute(normalized), 0.000000000001)
+            hold
+              save normalized, 0.0
+          back 'ok {to-fixed(normalized, 6)}'
+
+task run
+  mark async
+  mark roam
+  like void
+
+  save arguments, read-arguments()
+  save input-path, arguments.0
+  save content, read-file(input-path, wait true)
+
+  walk split(content, '\n')
+    take raw-line, like text
+    save line, trim(raw-line)
+    fork test, and(is-unequal(line, ''), not(starts-with(line, '#')))
+      hold
+        log(evaluate-line(line))

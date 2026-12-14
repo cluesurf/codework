@@ -1,0 +1,10 @@
+{
+  "slug": "go",
+  "name": "Go",
+  "category": "standard",
+  "tags": ["multithreaded", "garbage_collected", "aot", "standard_library"],
+  "entry": "main.go",
+  "versionCommand": ["go", "version"],
+  "buildCommand": ["go", "build", "-o", "{artifact}", "{source}"],
+  "runCommand": ["{artifact}"]
+}

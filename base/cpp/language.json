@@ -1,0 +1,10 @@
+{
+  "slug": "cpp",
+  "name": "C++",
+  "category": "standard",
+  "tags": ["multithreaded", "manual_memory", "aot", "standard_library"],
+  "entry": "main.cpp",
+  "versionCommand": ["clang++", "--version"],
+  "buildCommand": ["clang++", "-O3", "-std=c++20", "-Wall", "-Wextra", "{source}", "-o", "{artifact}", "-pthread"],
+  "runCommand": ["{artifact}"]
+}
