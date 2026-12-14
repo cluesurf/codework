@@ -1,6 +1,18 @@
+load @term/base/bytes
+  find from-byte-list
+  find from-text
+  find slice
+  find to-byte-list
+  find to-text
+
 load @term/base/channel
   find channel
   find make-channel
+
+load @term/base/float
+  find round-down
+  find to-decimal
+  find to-number
 
 load @term/base/hash
   find hash
@@ -46,20 +58,99 @@ form job-result
   link identifier, like text
   link outcome, like job-outcome
 
+task is-whitespace-octet
+  take octet, like number
+  like boolean
+
+  back or(or(is-equal(octet, 32), is-equal(octet, 9)), or(is-equal(octet, 10), is-equal(octet, 13)))
+
+task is-unreserved-octet
+  take octet, like number
+  like boolean
+
+  save is-upper, and(is-minimum(octet, 65), is-maximum(octet, 90))
+  save is-lower, and(is-minimum(octet, 97), is-maximum(octet, 122))
+  save is-digit, and(is-minimum(octet, 48), is-maximum(octet, 57))
+  save is-mark
+    or or(is-equal(octet, 45), is-equal(octet, 95))
+      or(is-equal(octet, 46), is-equal(octet, 126))
+  back or(or(is-upper, is-lower), or(is-digit, is-mark))
+
+task strip-trailing-slashes
+  mark roam
+  take url, like text
+  like text
+
+  save raw, from-text(url)
+  save octets, to-byte-list(raw)
+  save end, octets.length
+
+  walk test
+    hook test, and(is-above(end, 0), is-equal(octets.{subtract(end, 1)}, 47))
+    hook hold
+      save end, subtract(end, 1)
+
+  back to-text(slice(raw, 0, end))
+
+task percent-encode
+  mark roam
+  take value, like text
+  like text
+
+  save hex-digits, make list, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 65, 66, 67, 68, 69, 70
+  save octets, to-byte-list(from-text(value))
+  save encoded, like list, like number
+    make list
+  save index, 0
+  save total, octets.length
+
+  walk test
+    hook test, is-below(index, total)
+    hook hold
+      save octet, octets.{index}
+      fork test, is-unreserved-octet(octet)
+        hold
+          encoded.push(octet)
+        miss
+          save high, to-number(round-down(divide(to-decimal(octet), 16.0)))
+          save low, subtract(octet, multiply(high, 16))
+          encoded.push(37)
+          encoded.push(hex-digits.{high})
+          encoded.push(hex-digits.{low})
+      save index, add(index, 1)
+
+  back to-text(from-byte-list(encoded))
+
 task split-whitespace
+  mark roam
   take line, like text
   like list, like text
 
-  save raw-parts, split(line, ' ')
+  save octets, to-byte-list(from-text(line))
+  save total, octets.length
   save cleaned, like list, like text
     make list
+  save current, like list, like number
+    make list
+  save index, 0
 
-  walk raw-parts
-    take part, like text
-    save trimmed, trim(part)
-    fork test, is-unequal(trimmed, '')
-      hold
-        cleaned.push(trimmed)
+  walk test
+    hook test, is-below(index, total)
+    hook hold
+      save octet, octets.{index}
+      fork test, is-whitespace-octet(octet)
+        hold
+          fork test, is-above(current.length, 0)
+            hold
+              cleaned.push(to-text(from-byte-list(current)))
+              current.clear()
+        miss
+          current.push(octet)
+      save index, add(index, 1)
+
+  fork test, is-above(current.length, 0)
+    hold
+      cleaned.push(to-text(from-byte-list(current)))
 
   back cleaned
 
@@ -93,7 +184,9 @@ task execute-job
   like job-result
 
   save headers, make hash
-  save url, '{base-url}/job/{job.identifier}'
+  save clean-base-url, strip-trailing-slashes(base-url)
+  save encoded-identifier, percent-encode(job.identifier)
+  save url, '{clean-base-url}/job/{encoded-identifier}'
 
   fork
     mark unsafe

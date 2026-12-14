@@ -1,0 +1,12 @@
+{
+  "slug": "protobuf",
+  "name": "Protocol Buffers (.proto)",
+  "category": "standard",
+  "tags": ["schema", "idl", "binary_serialization", "aot"],
+  "entry": "test.proto",
+  "codeEntry": "code.proto",
+  "testEntry": "test.proto",
+  "versionCommand": ["protoc", "--version"],
+  "buildCommand": ["protoc", "-I", "{benchmarkDirectory}", "--descriptor_set_out={buildDirectory}/schema.pb", "{code}", "{source}"],
+  "runCommand": ["protoc", "-I", "{benchmarkDirectory}", "--descriptor_set_out={buildDirectory}/check.pb", "{source}"]
+}

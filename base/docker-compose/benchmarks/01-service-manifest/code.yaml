@@ -1,0 +1,46 @@
+x-service-defaults: &service-defaults
+  image: ghcr.io/example/web-api:v1.4.2
+  ports:
+    - "${APP_PORT:-8080}:${APP_PORT:-8080}"
+  healthcheck:
+    test: ["CMD", "wget", "-qO-", "http://127.0.0.1:${APP_PORT:-8080}${HEALTHCHECK_PATH:-/healthz}"]
+    interval: 10s
+    timeout: 2s
+    retries: 3
+
+services:
+  web-dev:
+    <<: *service-defaults
+    profiles: ["dev"]
+    environment:
+      APP_ENV: dev
+      APP_PORT: "${APP_PORT:-8080}"
+      HEALTHCHECK_PATH: "${HEALTHCHECK_PATH:-/healthz}"
+    deploy:
+      replicas: ${DEV_REPLICAS:-1}
+      resources:
+        limits:
+          memory: ${DEV_MEMORY_LIMIT:-512M}
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:${APP_PORT:-8080}${HEALTHCHECK_PATH:-/healthz}"]
+      interval: 15s
+      timeout: 2s
+      retries: 3
+
+  web-prod:
+    <<: *service-defaults
+    profiles: ["prod"]
+    environment:
+      APP_ENV: prod
+      APP_PORT: "${APP_PORT:-8080}"
+      HEALTHCHECK_PATH: "${HEALTHCHECK_PATH:-/healthz}"
+    deploy:
+      replicas: ${PROD_REPLICAS:-3}
+      resources:
+        limits:
+          memory: ${PROD_MEMORY_LIMIT:-2048M}
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:${APP_PORT:-8080}${HEALTHCHECK_PATH:-/healthz}"]
+      interval: 5s
+      timeout: 2s
+      retries: 5

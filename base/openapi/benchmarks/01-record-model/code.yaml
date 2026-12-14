@@ -1,0 +1,122 @@
+openapi: 3.1.0
+info:
+  title: Codework Benchmark Result Model
+  version: 1.0.0
+paths:
+  /v1/results/{resultId}:
+    get:
+      operationId: getBenchmarkResult
+      summary: Fetch one canonical benchmark result record
+      parameters:
+        - name: resultId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Canonical benchmark result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BenchmarkResult"
+components:
+  schemas:
+    ResultStatus:
+      type: string
+      enum:
+        - pass
+        - build_error
+        - runtime_error
+        - output_mismatch
+        - toolchain_missing
+        - missing_implementation
+    MachineMetadata:
+      type: object
+      additionalProperties: false
+      required:
+        - slug
+        - label
+        - processor
+        - architecture
+        - operating_system
+        - memory_gigabytes
+        - core_count
+      properties:
+        slug:
+          type: string
+          minLength: 1
+        label:
+          type: string
+          minLength: 1
+        processor:
+          type: string
+          minLength: 1
+        architecture:
+          type: string
+          enum: [arm64, x64, riscv64]
+        operating_system:
+          type: string
+          enum: [darwin, linux, windows]
+        memory_gigabytes:
+          type: integer
+          minimum: 1
+        core_count:
+          type: integer
+          minimum: 1
+    BenchmarkResult:
+      type: object
+      additionalProperties: false
+      required:
+        - schema_version
+        - machine
+        - language
+        - benchmark
+        - status
+        - sample_microseconds
+        - error_message
+      properties:
+        schema_version:
+          type: integer
+          const: 1
+        machine:
+          $ref: "#/components/schemas/MachineMetadata"
+        language:
+          type: string
+          pattern: "^[a-z0-9-]+$"
+        benchmark:
+          type: string
+          pattern: "^[0-9]{2}-[a-z0-9-]+$"
+        status:
+          $ref: "#/components/schemas/ResultStatus"
+        toolchain_version:
+          type: ["string", "null"]
+        build_microseconds:
+          type: ["integer", "null"]
+          minimum: 0
+        median_microseconds:
+          type: ["integer", "null"]
+          minimum: 0
+        minimum_microseconds:
+          type: ["integer", "null"]
+          minimum: 0
+        maximum_microseconds:
+          type: ["integer", "null"]
+          minimum: 0
+        mean_microseconds:
+          type: ["integer", "null"]
+          minimum: 0
+        standard_deviation_microseconds:
+          type: ["integer", "null"]
+          minimum: 0
+        sample_microseconds:
+          type: array
+          items:
+            type: integer
+            minimum: 0
+        peak_memory_kilobytes:
+          type: ["integer", "null"]
+          minimum: 0
+        error_message:
+          type: ["string", "null"]

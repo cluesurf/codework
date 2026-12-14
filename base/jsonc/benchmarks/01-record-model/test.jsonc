@@ -1,0 +1,38 @@
+{
+  // Conformance checks for code.jsonc after comment stripping
+  "target": "code.jsonc",
+  "allowed_statuses": [
+    "pass",
+    "build_error",
+    "runtime_error",
+    "output_mismatch",
+    "toolchain_missing",
+    "missing_implementation"
+  ],
+  "expected": {
+    "schema_version": 1,
+    "status": "pass",
+    "sample_count": 5,
+    "median_microseconds": 3369,
+    "error_message": null
+  },
+  /* Secondary record exercising populated optional error_message */
+  "error_record": {
+    "schema_version": 1,
+    "machine": {
+      "slug": "workstation-arm64",
+      "label": "Workstation ARM64",
+      "processor": "Apple M-series",
+      "architecture": "arm64",
+      "operating_system": "darwin",
+      "memory_gigabytes": 64,
+      "core_count": 16
+    },
+    "language": "rust",
+    "benchmark": "02-prime-sieve",
+    "status": "toolchain_missing",
+    "median_microseconds": null,
+    "sample_microseconds": [],
+    "error_message": "rustc not found on PATH"
+  }
+}

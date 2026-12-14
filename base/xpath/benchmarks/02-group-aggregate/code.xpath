@@ -1,0 +1,26 @@
+let $tab := codepoints-to-string(9)
+let $passing := /suite/record[@status = 'pass']
+let $languages := distinct-values($passing/@language)
+let $rows :=
+  for $language in $languages
+  let $durations := sort($passing[@language = $language]/xs:integer(median_microseconds))
+  let $count := count($durations)
+  let $average := avg($durations)
+  let $middle := $count idiv 2
+  let $median :=
+    if ($count mod 2 = 1)
+    then $durations[$middle + 1]
+    else ($durations[$middle] + $durations[$middle + 1]) div 2
+  return map {
+    'language': string($language),
+    'pass_count': $count,
+    'average_microseconds': $average,
+    'median_microseconds': $median
+  }
+for $row in sort($rows, (), function($entry) { ($entry?average_microseconds, $entry?language) })
+return concat(
+  $row?language, $tab,
+  $row?pass_count, $tab,
+  $row?average_microseconds, $tab,
+  $row?median_microseconds
+)

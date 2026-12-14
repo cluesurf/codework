@@ -1,0 +1,12 @@
+{
+  "slug": "terraform-hcl",
+  "name": "Terraform HCL",
+  "category": "standard",
+  "domainPack": "pack-infra-config",
+  "tags": ["declarative", "dataflow", "interpreted", "standard_library"],
+  "entry": "test.tftest.hcl",
+  "codeEntry": "code.tf",
+  "testEntry": "test.tftest.hcl",
+  "versionCommand": ["terraform", "version"],
+  "runCommand": ["terraform", "test", "-test-directory={benchmarkDirectory}"]
+}

@@ -1,0 +1,11 @@
+{
+  "slug": "csv",
+  "name": "CSV",
+  "category": "standard",
+  "tags": ["data_serialization", "tabular", "standard_library"],
+  "entry": "test.csv",
+  "codeEntry": "code.csv",
+  "testEntry": "test.csv",
+  "versionCommand": ["qsv", "--version"],
+  "runCommand": ["qsv", "count", "{code}", "{source}"]
+}

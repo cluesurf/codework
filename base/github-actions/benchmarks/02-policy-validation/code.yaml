@@ -1,0 +1,46 @@
+name: policy-validation
+
+on:
+  workflow_call:
+    inputs:
+      environment:
+        type: string
+        required: true
+      port:
+        type: number
+        required: true
+      replicas:
+        type: number
+        required: true
+      run_as_non_root:
+        type: boolean
+        required: true
+      run_as_user:
+        type: number
+        required: true
+      image_tag:
+        type: string
+        required: true
+
+jobs:
+  validate-policy:
+    runs-on: ubuntu-latest
+    env:
+      APP_ENV: ${{ inputs.environment }}
+      APP_PORT: ${{ inputs.port }}
+      APP_REPLICAS: ${{ inputs.replicas }}
+      RUN_AS_NON_ROOT: ${{ inputs.run_as_non_root }}
+      RUN_AS_USER: ${{ inputs.run_as_user }}
+      IMAGE_TAG: ${{ inputs.image_tag }}
+    steps:
+      - name: Enforce service invariants
+        shell: sh
+        run: |
+          set -eu
+          [ "$APP_PORT" -ge 1 ] && [ "$APP_PORT" -le 65535 ]
+          [ "$APP_REPLICAS" -ge 1 ]
+          if [ "$APP_ENV" = "prod" ]; then
+            [ "$APP_REPLICAS" -ge 2 ]
+          fi
+          [ "$RUN_AS_NON_ROOT" = "true" ] && [ "$RUN_AS_USER" -gt 0 ]
+          [ -n "$IMAGE_TAG" ]

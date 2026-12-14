@@ -1,0 +1,20 @@
+{
+  "slug": "standard-ml",
+  "name": "Standard ML",
+  "category": "standard",
+  "tags": ["functional", "garbage_collected", "aot", "standard_library"],
+  "entry": "test.sml",
+  "codeEntry": "code.sml",
+  "testEntry": "test.sml",
+  "versionCommand": ["mlton"],
+  "buildCommand": [
+    "sh",
+    "-c",
+    "printf '$(SML_LIB)/basis/basis.mlb\\n%s/code.sml\\n%s/test.sml\\n' \"$1\" \"$1\" > \"$2/program.mlb\" && mlton -output \"$3\" \"$2/program.mlb\"",
+    "sh",
+    "{benchmarkDirectory}",
+    "{buildDirectory}",
+    "{artifact}"
+  ],
+  "runCommand": ["{artifact}"]
+}

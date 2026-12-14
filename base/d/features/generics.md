@@ -1,0 +1,11 @@
+# D Generics
+
+Parametric polymorphism constraints variance and type classes.
+
+## Generic type parameters
+
+- Feature slug: `generic-types`
+- Support: built in
+- Reference: https://dlang.org/spec/spec.html
+
+Abstract definitions over types.

@@ -1,0 +1,17 @@
+# Haskell Literals
+
+Source representations for text strings numbers bytes and symbols.
+
+## Extensible literals through traits
+
+- Feature slug: `extensible-literals-through-traits`
+- Support: built in
+
+Choose the meaning of a literal through a conformance or type class.
+
+## Character literals
+
+- Feature slug: `character-literals`
+- Support: built in
+
+Represent one character or code unit as a distinct value.

@@ -1,0 +1,38 @@
+{
+  // Verification expectations for code.json5
+  target: 'code.json5',
+  allowed_statuses: [
+    'pass',
+    'build_error',
+    'runtime_error',
+    'output_mismatch',
+    'toolchain_missing',
+    'missing_implementation',
+  ],
+  assertions: {
+    schema_version: 1,
+    machine_core_count_decimal: 16,
+    status: 'pass',
+    sample_length: 5,
+    median_microseconds: 3369,
+    error_message: null,
+  },
+  failure_fixture: {
+    schema_version: 1,
+    machine: {
+      slug: 'workstation-arm64',
+      label: 'Workstation ARM64',
+      processor: 'Apple M-series',
+      architecture: 'arm64',
+      operating_system: 'darwin',
+      memory_gigabytes: 64,
+      core_count: 16,
+    },
+    language: 'rust',
+    benchmark: '02-prime-sieve',
+    status: 'output_mismatch',
+    median_microseconds: null,
+    sample_microseconds: [],
+    error_message: 'expected 78498 999983 37550402023',
+  },
+}

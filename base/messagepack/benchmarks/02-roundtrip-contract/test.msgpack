@@ -1,0 +1,17 @@
+# Valid and invalid MessagePack roundtrip wire vectors
+
+# CASE 1: valid minimal frame -> {"status": "pass", "median_microseconds": 2400, "error_message": nil}
+# EXPECT: valid
+83 a6 737461747573 a4 70617373 b3 6d656469616e5f6d6963726f7365636f6e6473 cd 0960 ad 6572726f725f6d657373616765 c0
+
+# CASE 2: invalid reserved tag 0xc1 inside map value
+# EXPECT: invalid (reserved unused MessagePack format byte 0xc1)
+81 a6 737461747573 c1
+
+# CASE 3: invalid negative fixint (-5 = 0xfb) for median_microseconds
+# EXPECT: invalid (duration must be non-negative unsigned integer)
+82 a6 737461747573 a4 70617373 b3 6d656469616e5f6d6963726f7365636f6e6473 fb
+
+# CASE 4: invalid truncated uint16 (only 1 payload byte after 0xcd)
+# EXPECT: invalid (unexpected end of buffer)
+81 b3 6d656469616e5f6d6963726f7365636f6e6473 cd 09

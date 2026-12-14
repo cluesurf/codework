@@ -1,0 +1,50 @@
+{
+  // Valid and invalid JSONC roundtrip test vectors
+  "contract": "code.jsonc",
+  "vectors": [
+    {
+      "id": "valid_comment_and_url_string",
+      "expect_valid": true,
+      /* Comment markers inside string literals must remain untouched */
+      "payload": {
+        "schema_version": 1,
+        "machine": {
+          "slug": "linux-arm64",
+          "label": "Linux ARM64",
+          "processor": "Ampere Altra",
+          "architecture": "arm64",
+          "operating_system": "linux",
+          "memory_gigabytes": 64,
+          "core_count": 32
+        },
+        "language": "c",
+        "benchmark": "02-prime-sieve",
+        "status": "pass",
+        "toolchain_version": "clang 19.1.0 (https://llvm.org)",
+        "median_microseconds": 2910,
+        "sample_microseconds": [2890, 2910, 2940],
+        "error_message": null
+      }
+    },
+    {
+      "id": "invalid_unquoted_key",
+      "expect_valid": false,
+      "reason": "JSONC requires double-quoted object keys unlike JSON5",
+      "raw_snippet": "{ language: \"c\", status: \"pass\" }"
+    },
+    {
+      "id": "invalid_float_microseconds",
+      "expect_valid": false,
+      "reason": "microsecond timing fields must be integers",
+      "payload": {
+        "schema_version": 1,
+        "language": "c",
+        "benchmark": "02-prime-sieve",
+        "status": "pass",
+        "median_microseconds": 2910.5,
+        "sample_microseconds": [2910],
+        "error_message": null
+      }
+    }
+  ]
+}

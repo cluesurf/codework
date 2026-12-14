@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package codework.benchmark.v1.test;
+
+import "code.proto";
+
+message RecordModelAssertion {
+  string name = 1;
+  codework.benchmark.v1.BenchmarkResult input = 2;
+  codework.benchmark.v1.ResultStatus expected_status = 3;
+  uint32 expected_sample_count = 4;
+  bool expect_error_present = 5;
+}
+
+message RecordModelSuite {
+  repeated RecordModelAssertion assertions = 1;
+}

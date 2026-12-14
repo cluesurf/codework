@@ -1,0 +1,12 @@
+{
+  "slug": "docker-compose",
+  "name": "Docker Compose",
+  "category": "standard",
+  "domainPack": "pack-infra-config",
+  "tags": ["declarative", "configuration", "interpreted", "standard_library"],
+  "entry": "test.sh",
+  "codeEntry": "code.yaml",
+  "testEntry": "test.sh",
+  "versionCommand": ["docker", "compose", "version"],
+  "runCommand": ["sh", "{source}", "{code}"]
+}

@@ -1,0 +1,12 @@
+{
+  "slug": "asn1",
+  "name": "ASN.1",
+  "category": "standard",
+  "tags": ["schema", "protocol_specification", "binary_serialization", "aot"],
+  "entry": "test.asn",
+  "codeEntry": "code.asn",
+  "testEntry": "test.asn",
+  "versionCommand": ["asn1c", "-v"],
+  "buildCommand": ["asn1c", "-D", "{buildDirectory}", "-no-gen-example", "{code}"],
+  "runCommand": ["asn1c", "-D", "{buildDirectory}", "-no-gen-example", "{code}", "{source}"]
+}

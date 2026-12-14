@@ -1,0 +1,11 @@
+{
+  "slug": "sql",
+  "name": "SQL",
+  "category": "standard",
+  "tags": ["single_threaded", "interpreted", "standard_library"],
+  "entry": "test.sql",
+  "codeEntry": "code.sql",
+  "testEntry": "test.sql",
+  "versionCommand": ["sqlite3", "--version"],
+  "runCommand": ["sqlite3", "-batch", ":memory:", ".read {source}"]
+}

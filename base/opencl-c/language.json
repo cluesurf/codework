@@ -1,0 +1,12 @@
+{
+  "slug": "opencl-c",
+  "name": "OpenCL C",
+  "category": "standard",
+  "tags": ["gpu", "simd", "manual_memory", "jit", "standard_library"],
+  "entry": "test.cl",
+  "codeEntry": "code.cl",
+  "testEntry": "test.cl",
+  "versionCommand": ["clang", "--version"],
+  "buildCommand": ["clang", "-x", "cl", "-cl-std=CL3.0", "-I", "{benchmarkDirectory}", "-fsyntax-only", "{code}"],
+  "runCommand": ["clang", "-x", "cl", "-cl-std=CL3.0", "-I", "{benchmarkDirectory}", "-fsyntax-only", "{source}"]
+}

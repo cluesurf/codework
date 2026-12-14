@@ -1,0 +1,11 @@
+{
+  "slug": "tsql",
+  "name": "T-SQL",
+  "category": "standard",
+  "tags": ["single_threaded", "interpreted", "standard_library"],
+  "entry": "test.sql",
+  "codeEntry": "code.sql",
+  "testEntry": "test.sql",
+  "versionCommand": ["sqlcmd", "--version"],
+  "runCommand": ["sqlcmd", "-b", "-h", "-1", "-W", "-i", "{source}"]
+}

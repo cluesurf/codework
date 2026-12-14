@@ -1,0 +1,41 @@
+services:
+  compile:
+    image: alpine:3.20
+    working_dir: /workspace
+    volumes:
+      - ./:/workspace
+    labels:
+      org.example.stage: compile
+      org.example.inputs: "src/main.c,src/config.h"
+      org.example.outputs: "build/app.bin"
+    command: ["sh", "-eu", "-c", "mkdir -p build && cc -O2 -o build/app.bin src/main.c"]
+
+  test:
+    image: alpine:3.20
+    working_dir: /workspace
+    volumes:
+      - ./:/workspace
+    depends_on:
+      compile:
+        condition: service_completed_successfully
+    labels:
+      org.example.stage: test
+      org.example.inputs: "build/app.bin,tests/suite.json"
+      org.example.outputs: "build/test-report.json"
+    command: ["sh", "-eu", "-c", "./build/app.bin --self-test tests/suite.json > build/test-report.json"]
+
+  package:
+    image: alpine:3.20
+    working_dir: /workspace
+    volumes:
+      - ./:/workspace
+    depends_on:
+      compile:
+        condition: service_completed_successfully
+      test:
+        condition: service_completed_successfully
+    labels:
+      org.example.stage: package
+      org.example.inputs: "build/app.bin,build/test-report.json"
+      org.example.outputs: "dist/service-1.0.0.tar.gz"
+    command: ["sh", "-eu", "-c", "mkdir -p dist && tar -czf dist/service-1.0.0.tar.gz build/app.bin build/test-report.json"]

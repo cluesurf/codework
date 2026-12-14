@@ -1,0 +1,94 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: stage-compile
+  annotations:
+    dag.example.io/stage: compile
+    dag.example.io/depends-on: ""
+    dag.example.io/inputs: "src/main.c,src/config.h"
+    dag.example.io/outputs: "build/app.bin"
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: compile
+          image: alpine:3.20
+          workingDir: /workspace
+          command: ["sh", "-eu", "-c", "mkdir -p build && cc -O2 -o build/app.bin src/main.c"]
+          volumeMounts:
+            - name: workspace
+              mountPath: /workspace
+      volumes:
+        - name: workspace
+          persistentVolumeClaim:
+            claimName: build-workspace
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: stage-test
+  annotations:
+    dag.example.io/stage: test
+    dag.example.io/depends-on: "compile"
+    dag.example.io/inputs: "build/app.bin,tests/suite.json"
+    dag.example.io/outputs: "build/test-report.json"
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      initContainers:
+        - name: require-compile-output
+          image: alpine:3.20
+          command: ["sh", "-eu", "-c", "test -f /workspace/build/app.bin"]
+          volumeMounts:
+            - name: workspace
+              mountPath: /workspace
+      containers:
+        - name: test
+          image: alpine:3.20
+          workingDir: /workspace
+          command: ["sh", "-eu", "-c", "./build/app.bin --self-test tests/suite.json > build/test-report.json"]
+          volumeMounts:
+            - name: workspace
+              mountPath: /workspace
+      volumes:
+        - name: workspace
+          persistentVolumeClaim:
+            claimName: build-workspace
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: stage-package
+  annotations:
+    dag.example.io/stage: package
+    dag.example.io/depends-on: "compile,test"
+    dag.example.io/inputs: "build/app.bin,build/test-report.json"
+    dag.example.io/outputs: "dist/service-1.0.0.tar.gz"
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      initContainers:
+        - name: require-upstream-outputs
+          image: alpine:3.20
+          command: ["sh", "-eu", "-c", "test -f /workspace/build/app.bin && test -f /workspace/build/test-report.json"]
+          volumeMounts:
+            - name: workspace
+              mountPath: /workspace
+      containers:
+        - name: package
+          image: alpine:3.20
+          workingDir: /workspace
+          command: ["sh", "-eu", "-c", "mkdir -p dist && tar -czf dist/service-1.0.0.tar.gz build/app.bin build/test-report.json"]
+          volumeMounts:
+            - name: workspace
+              mountPath: /workspace
+      volumes:
+        - name: workspace
+          persistentVolumeClaim:
+            claimName: build-workspace

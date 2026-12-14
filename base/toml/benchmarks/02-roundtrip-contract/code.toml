@@ -1,0 +1,47 @@
+# Roundtrip and schema validation contract in TOML v1.0.0
+contract_name = "benchmark_result_contract"
+schema_version = 1
+optional_representation = "omit_key"
+
+[enums]
+status = [
+  "pass",
+  "build_error",
+  "runtime_error",
+  "output_mismatch",
+  "toolchain_missing",
+  "missing_implementation",
+]
+architecture = ["arm64", "x64", "riscv64"]
+operating_system = ["darwin", "linux", "windows"]
+
+[fields.schema_version]
+type = "integer"
+required = true
+exact = 1
+
+[fields.language]
+type = "string"
+required = true
+
+[fields.benchmark]
+type = "string"
+required = true
+
+[fields.status]
+type = "enum"
+required = true
+
+[fields.median_microseconds]
+type = "integer"
+required = false
+minimum = 0
+
+[fields.sample_microseconds]
+type = "array_integer"
+required = true
+item_minimum = 0
+
+[fields.error_message]
+type = "string"
+required = false

@@ -1,0 +1,7 @@
+query FilterFastPasses($status: ResultStatus!, $maximumMicroseconds: Int!) {
+  benchmarkResults(status: $status, maximumMicroseconds: $maximumMicroseconds) {
+    language
+    benchmark
+    medianMicroseconds
+  }
+}

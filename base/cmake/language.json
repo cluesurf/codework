@@ -1,0 +1,12 @@
+{
+  "slug": "cmake",
+  "name": "CMake",
+  "category": "standard",
+  "domainPack": "pack-infra-config",
+  "tags": ["declarative", "imperative", "build", "interpreted", "standard_library"],
+  "entry": "test.cmake",
+  "codeEntry": "code.cmake",
+  "testEntry": "test.cmake",
+  "versionCommand": ["cmake", "--version"],
+  "runCommand": ["cmake", "-P", "{source}"]
+}

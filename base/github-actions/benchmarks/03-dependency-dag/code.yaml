@@ -1,0 +1,52 @@
+name: dependency-dag
+
+on:
+  push:
+    branches: [make]
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile binary
+        run: mkdir -p build && cc -O2 -o build/app.bin src/main.c
+      - uses: actions/upload-artifact@v4
+        with:
+          name: compiled-binary
+          path: build/app.bin
+
+  test:
+    runs-on: ubuntu-latest
+    needs: [compile]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: compiled-binary
+          path: build
+      - name: Run self-test suite
+        run: ./build/app.bin --self-test tests/suite.json > build/test-report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: test-report
+          path: build/test-report.json
+
+  package:
+    runs-on: ubuntu-latest
+    needs: [compile, test]
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: compiled-binary
+          path: build
+      - uses: actions/download-artifact@v4
+        with:
+          name: test-report
+          path: build
+      - name: Create release archive
+        run: mkdir -p dist && tar -czf dist/service-1.0.0.tar.gz build/app.bin build/test-report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-archive
+          path: dist/service-1.0.0.tar.gz

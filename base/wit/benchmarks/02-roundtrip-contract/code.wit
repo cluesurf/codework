@@ -1,0 +1,49 @@
+package codework:contract@0.1.0;
+
+interface roundtrip-contract {
+    enum result-status {
+        pass,
+        build-error,
+        runtime-error,
+        output-mismatch,
+        toolchain-missing,
+        missing-implementation,
+    }
+
+    variant validation-error-code {
+        invalid-status(string),
+        missing-machine,
+        empty-samples-on-pass,
+        unexpected-error-on-pass,
+        malformed-wire-bytes(u32),
+    }
+
+    record machine-metadata {
+        slug: string,
+        architecture: string,
+        operating-system: string,
+        memory-gigabytes: u32,
+        core-count: u16,
+    }
+
+    record benchmark-result {
+        schema-version: u16,
+        machine: machine-metadata,
+        language: string,
+        benchmark: string,
+        status: result-status,
+        median-microseconds: option<u64>,
+        sample-microseconds: list<u64>,
+        error-message: option<string>,
+    }
+
+    record validation-issue {
+        code: validation-error-code,
+        field-path: string,
+        detail: string,
+    }
+
+    encode-result: func(record: benchmark-result) -> result<list<u8>, list<validation-issue>>;
+    decode-result: func(wire-bytes: list<u8>) -> result<benchmark-result, list<validation-issue>>;
+    roundtrip-result: func(record: benchmark-result) -> result<benchmark-result, list<validation-issue>>;
+}

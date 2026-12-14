@@ -1,0 +1,42 @@
+stages:
+  - deploy
+
+.service_defaults:
+  stage: deploy
+  image: alpine:3.20
+  variables:
+    SERVICE_NAME: web-api
+    APP_PORT: "8080"
+    REPLICAS: "1"
+    MEMORY_LIMIT_MB: "512"
+    HEALTHCHECK_PATH: /healthz
+    HEALTHCHECK_INTERVAL: "10"
+    HEALTHCHECK_TIMEOUT: "2"
+    HEALTHCHECK_RETRIES: "3"
+  script:
+    - printf '%s env=%s port=%s replicas=%s memory=%s path=%s\n' "$SERVICE_NAME" "$APP_ENV" "$APP_PORT" "$REPLICAS" "$MEMORY_LIMIT_MB" "$HEALTHCHECK_PATH"
+
+deploy_dev:
+  extends: .service_defaults
+  variables:
+    APP_ENV: dev
+    REPLICAS: "1"
+    MEMORY_LIMIT_MB: "512"
+    HEALTHCHECK_INTERVAL: "15"
+
+deploy_prod:
+  extends: .service_defaults
+  variables:
+    APP_ENV: prod
+    REPLICAS: "3"
+    MEMORY_LIMIT_MB: "2048"
+    HEALTHCHECK_INTERVAL: "5"
+    HEALTHCHECK_RETRIES: "5"
+
+deploy_prod_canary:
+  extends: deploy_prod
+  variables:
+    REPLICAS: "5"
+    APP_PORT: "9090"
+    MEMORY_LIMIT_MB: "4096"
+    HEALTHCHECK_PATH: /readyz

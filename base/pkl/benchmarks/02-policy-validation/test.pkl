@@ -1,0 +1,42 @@
+import "code.pkl"
+
+validDev: code.ServicePolicy = new {
+  environment = "dev"
+  port = 8080
+  replicas = 1
+  runAsNonRoot = true
+  runAsUser = 10001
+  imageTag = "v1.4.2"
+}
+
+validProd: code.ServicePolicy = new {
+  environment = "prod"
+  port = 8443
+  replicas = 3
+  runAsNonRoot = true
+  runAsUser = 10001
+  imageTag = "v1.4.2"
+}
+
+hidden rDev = code.validateService("dev", 8080, 1, true, 10001, "v1.4.2")
+hidden rProd = code.validateService("prod", 8443, 3, true, 10001, "v1.4.2")
+hidden rPortLow = code.validateService("prod", 0, 3, true, 10001, "v1.4.2")
+hidden rPortHigh = code.validateService("prod", 70000, 3, true, 10001, "v1.4.2")
+hidden rProdReplicas = code.validateService("prod", 8080, 1, true, 10001, "v1.4.2")
+hidden rRootUid = code.validateService("prod", 8080, 3, true, 0, "v1.4.2")
+hidden rRootFlag = code.validateService("prod", 8080, 3, false, 10001, "v1.4.2")
+hidden rEmptyTag = code.validateService("prod", 8080, 3, true, 10001, "")
+
+hidden checks: Mapping<String, Boolean(this == true)> = new {
+  ["validDev"] = rDev.valid && rDev.violations.isEmpty
+  ["validProd"] = rProd.valid && rProd.violations.isEmpty
+  ["invalidPortLow"] = !rPortLow.valid && rPortLow.violations == List("port_out_of_range")
+  ["invalidPortHigh"] = !rPortHigh.valid && rPortHigh.violations == List("port_out_of_range")
+  ["invalidProdReplicas"] = !rProdReplicas.valid && rProdReplicas.violations == List("prod_replicas_below_minimum")
+  ["invalidRootUid"] = !rRootUid.valid && rRootUid.violations == List("root_user_disallowed")
+  ["invalidRootFlag"] = !rRootFlag.valid && rRootFlag.violations == List("root_user_disallowed")
+  ["invalidEmptyTag"] = !rEmptyTag.valid && rEmptyTag.violations == List("empty_image_tag")
+}
+
+status = "pass"
+checkedCases = 8

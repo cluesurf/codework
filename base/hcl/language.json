@@ -1,0 +1,12 @@
+{
+  "slug": "hcl",
+  "name": "HCL",
+  "category": "standard",
+  "domainPack": "pack-infra-config",
+  "tags": ["declarative", "configuration", "interpreted", "standard_library"],
+  "entry": "test.sh",
+  "codeEntry": "code.hcl",
+  "testEntry": "test.sh",
+  "versionCommand": ["hcl2json", "-version"],
+  "runCommand": ["sh", "{source}", "{code}"]
+}

@@ -1,0 +1,66 @@
+namespace Codework.Contract;
+
+enum ResultStatus : ubyte {
+  Pass = 0,
+  BuildError = 1,
+  RuntimeError = 2,
+  OutputMismatch = 3,
+  ToolchainMissing = 4,
+  MissingImplementation = 5
+}
+
+enum ValidationErrorCode : ubyte {
+  InvalidStatus = 0,
+  MissingMachine = 1,
+  EmptySamplesOnPass = 2,
+  UnexpectedErrorOnPass = 3,
+  BufferVerificationFailed = 4
+}
+
+table MachineMetadata {
+  slug: string (required);
+  label: string (required);
+  processor: string (required);
+  architecture: string (required);
+  operating_system: string (required);
+  memory_gigabytes: uint32;
+  core_count: uint16;
+}
+
+table BenchmarkResult {
+  schema_version: uint16 = 1;
+  machine: MachineMetadata (required);
+  language: string (required);
+  benchmark: string (required);
+  status: ResultStatus = Pass;
+  median_microseconds: uint64;
+  sample_microseconds: [uint64];
+  error_message: string;
+}
+
+table ValidationIssue {
+  code: ValidationErrorCode = InvalidStatus;
+  field_path: string (required);
+  detail: string (required);
+}
+
+table RejectedPayload {
+  issues: [ValidationIssue];
+}
+
+union RoundtripOutcome {
+  BenchmarkResult,
+  RejectedPayload
+}
+
+table RoundtripResponse {
+  valid: bool = false;
+  outcome: RoundtripOutcome;
+}
+
+rpc_service BenchmarkContract {
+  ValidateResult(BenchmarkResult): RoundtripResponse;
+  RoundtripResult(BenchmarkResult): RoundtripResponse;
+}
+
+root_type RoundtripResponse;

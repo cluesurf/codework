@@ -1,0 +1,41 @@
+{{- $env := default "dev" .Values.environment -}}
+{{- $port := int (default 0 .Values.port) -}}
+{{- $replicas := int (default 0 .Values.replicas) -}}
+{{- $runAsNonRoot := .Values.runAsNonRoot -}}
+{{- $runAsUser := int (default 0 .Values.runAsUser) -}}
+{{- $imageTag := trim (toString (default "" .Values.imageTag)) -}}
+
+{{- if or (lt $port 1) (gt $port 65535) -}}
+  {{- fail (printf "port_out_of_range: %d must be between 1 and 65535" $port) -}}
+{{- end -}}
+
+{{- if or (lt $replicas 1) (and (eq $env "prod") (lt $replicas 2)) -}}
+  {{- fail (printf "prod_replicas_below_minimum: %s requires valid replicas (got %d)" $env $replicas) -}}
+{{- end -}}
+
+{{- if or (not $runAsNonRoot) (le $runAsUser 0) -}}
+  {{- fail (printf "root_user_disallowed: runAsNonRoot=%v runAsUser=%d" $runAsNonRoot $runAsUser) -}}
+{{- end -}}
+
+{{- if eq $imageTag "" -}}
+  {{- fail "empty_image_tag: imageTag must be non-empty" -}}
+{{- end -}}
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-api
+  labels:
+    environment: {{ $env }}
+spec:
+  replicas: {{ $replicas }}
+  template:
+    spec:
+      containers:
+        - name: web-api
+          image: {{ printf "ghcr.io/example/web-api:%s" $imageTag }}
+          ports:
+            - containerPort: {{ $port }}
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: {{ $runAsUser }}

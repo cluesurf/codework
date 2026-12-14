@@ -1,0 +1,13 @@
+let $tab := codepoints-to-string(9)
+for $record in sort(
+  /suite/record[@status = 'pass' and xs:integer(median_microseconds) < 50000],
+  (),
+  function($item) {
+    (
+      xs:integer($item/median_microseconds),
+      string($item/@language),
+      string($item/@benchmark)
+    )
+  }
+)
+return concat($record/@language, $tab, $record/@benchmark, $tab, $record/median_microseconds)

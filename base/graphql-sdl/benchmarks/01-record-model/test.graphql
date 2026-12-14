@@ -1,0 +1,27 @@
+query VerifyBenchmarkResultRecord($language: String!, $benchmark: String!) {
+  benchmarkResult(language: $language, benchmark: $benchmark) {
+    schemaVersion
+    machine {
+      slug
+      label
+      processor
+      architecture
+      operatingSystem
+      memoryGigabytes
+      coreCount
+    }
+    language
+    benchmark
+    status
+    toolchainVersion
+    buildMicroseconds
+    medianMicroseconds
+    minimumMicroseconds
+    maximumMicroseconds
+    meanMicroseconds
+    standardDeviationMicroseconds
+    sampleMicroseconds
+    peakMemoryKilobytes
+    errorMessage
+  }
+}

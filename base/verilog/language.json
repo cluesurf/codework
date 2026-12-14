@@ -1,0 +1,12 @@
+{
+  "slug": "verilog",
+  "name": "Verilog",
+  "category": "standard",
+  "tags": ["hardware_description", "aot", "standard_library"],
+  "entry": "test.v",
+  "codeEntry": "code.v",
+  "testEntry": "test.v",
+  "versionCommand": ["iverilog", "-V"],
+  "buildCommand": ["iverilog", "-g2005", "-o", "{artifact}", "{code}", "{source}"],
+  "runCommand": ["vvp", "{artifact}"]
+}

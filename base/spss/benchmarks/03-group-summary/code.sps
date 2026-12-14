@@ -1,0 +1,5 @@
+DEFINE !group_summary ()
+SORT CASES BY category.
+MEANS TABLES=value BY category
+  /CELLS=COUNT MEAN MEDIAN STDDEV.
+!ENDDEFINE.

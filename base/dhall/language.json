@@ -1,0 +1,12 @@
+{
+  "slug": "dhall",
+  "name": "Dhall",
+  "category": "standard",
+  "domainPack": "pack-infra-config",
+  "tags": ["declarative", "functional", "total", "garbage_collected", "interpreted", "standard_library"],
+  "entry": "test.dhall",
+  "codeEntry": "code.dhall",
+  "testEntry": "test.dhall",
+  "versionCommand": ["dhall", "version"],
+  "runCommand": ["dhall", "--file", "{source}"]
+}

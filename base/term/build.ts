@@ -22,8 +22,9 @@ if (result.status !== 0) {
   process.exit(result.status ?? 1)
 }
 
-const directBinary = path.join(buildDir, 'main')
-const cargoBinary = path.join(buildDir, 'main-cargo', 'target', 'release', 'main')
+const stem = path.basename(sourcePath, path.extname(sourcePath))
+const directBinary = path.join(buildDir, stem)
+const cargoBinary = path.join(buildDir, `${stem}-cargo`, 'target', 'release', stem)
 
 let produced: string | null = null
 if (fs.existsSync(cargoBinary) && fs.existsSync(directBinary)) {

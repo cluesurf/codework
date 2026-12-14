@@ -123,8 +123,7 @@ create enc-buf 512 allot
   0 0 2swap >number 2drop drop ;
 
 : parse-sint ( c-addr u -- n ok? )
-  0 0 0 0 { addr len i neg val }
-  to len to addr
+  0 0 0 { addr len i neg val }
   len 0= if 0 false exit then
   0 to i
   false to neg
@@ -144,8 +143,7 @@ create enc-buf 512 allot
   neg if val negate else val then true ;
 
 : parse-base-url ( c-addr u -- )
-  0 0 0 0 0 { addr len pos colon-pos hlen plen }
-  to len to addr
+  0 0 0 0 { addr len pos colon-pos hlen plen }
   len 7 >= if
     addr 7 s" http://" compare 0= if
       addr 7 + to addr
@@ -261,7 +259,7 @@ create enc-buf 512 allot
   res-count res-addr to r
   r 3 cells + !
   r 2 cells + !
-  dup job-addr dup @ r ! cell+ @ r cell+ !
+  job-addr dup @ r ! cell+ @ r cell+ !
   res-count 1+ to res-count ;
 
 : hex-digit ( n -- ch )
@@ -275,7 +273,6 @@ create enc-buf 512 allot
 
 : percent-encode ( c-addr u -- enc-addr enc-len )
   0 0 0 { addr len i out ch }
-  to len to addr
   0 to out
   0 to i
   begin i len < while
@@ -294,14 +291,12 @@ create enc-buf 512 allot
   enc-buf out ;
 
 : append-req ( slot-buf cur-len c-addr u -- new-len )
-  0 0 0 { buf clen addr len }
-  to len to addr to clen to buf
+  { buf clen addr len }
   addr buf clen + len cmove
   clen len + ;
 
 : build-http-request ( job-idx req-buf -- req-len )
-  0 0 0 0 { jidx rbuf len enc-a enc-l }
-  to rbuf to jidx
+  0 0 0 { jidx rbuf len enc-a enc-l }
   jidx job-addr dup @ swap cell+ @ percent-encode to enc-l to enc-a
   0 to len
   rbuf len s" GET /job/" append-req to len
@@ -317,8 +312,8 @@ create enc-buf 512 allot
   len ;
 
 : finish-slot ( s kind detail -- )
-  0 0 { sl kind detail }
-  to detail to kind >slot to sl
+  0 { s kind detail sl }
+  s >slot to sl
   sl @ 0= if exit then
   sl cell+ @ cw-close drop
   sl 2 cells + @ kind detail record-result
@@ -355,8 +350,7 @@ create enc-buf 512 allot
   repeat ;
 
 : find-substr-ci ( hay hlen needle nlen -- idx | -1 )
-  0 0 0 0 0 0 { h hl n nl i j ok c1 c2 }
-  to nl to n to hl to h
+  0 0 0 0 0 { h hl n nl i j ok c1 c2 }
   nl 0= if 0 exit then
   hl nl < if -1 exit then
   0 to i
@@ -376,8 +370,7 @@ create enc-buf 512 allot
   -1 ;
 
 : find-hdr-end ( buf len -- hdr-end body-start ok? )
-  0 0 0 { buf len i }
-  to len to buf
+  0 { buf len i }
   0 to i
   begin i 3 + len < while
     buf i + c@ 13 =
@@ -399,8 +392,7 @@ create enc-buf 512 allot
   0 0 false ;
 
 : decode-chunked ( raw rlen -- dec-addr dec-len ok? )
-  0 0 0 0 0 0 0 { raw rlen dec dlen pos crlf csz ch }
-  to rlen to raw
+  0 0 0 0 0 0 { raw rlen dec dlen pos crlf csz ch }
   rlen 1+ allocate throw to dec
   0 to dlen
   0 to pos
@@ -440,7 +432,6 @@ create enc-buf 512 allot
 
 : parse-http ( buf len -- kind detail )
   0 0 0 0 0 0 0 0 { buf len hend bstart ok sp1 st body blen dec-buf }
-  to len to buf
   buf len find-hdr-end to ok to bstart to hend
   ok 0= if out-timeout 0 exit then
   -1 to sp1
@@ -500,8 +491,8 @@ create enc-buf 512 allot
   then ;
 
 : handle-read ( s -- )
-  0 0 0 0 0 { s sl n rlen rcap kind detail }
-  dup to s >slot to sl
+  0 0 0 0 0 0 { s sl n rlen rcap kind detail }
+  s >slot to sl
   begin
     sl cell+ @ io-scratch 4096 cw-recv to n
     n 0>
@@ -600,45 +591,45 @@ create enc-buf 512 allot
     loop
 
     launch-pending
-    active-count 0= if leave then
+    active-count 0> if
+      0 to npoll
+      concurrency 0 ?do
+        i >slot to sl
+        sl @ 0<> if
+          sl cell+ @ npoll cells poll-fds + !
+          sl 3 cells + @ 1 = if 1 else 0 then npoll cells poll-ww + !
+          0 npoll cells poll-masks + !
+          i npoll cells poll-slots + !
+          npoll 1+ to npoll
+        then
+      loop
 
-    0 to npoll
-    concurrency 0 ?do
-      i >slot to sl
-      sl @ 0<> if
-        sl cell+ @ npoll cells poll-fds + !
-        sl 3 cells + @ 1 = if 1 else 0 then npoll cells poll-ww + !
-        0 npoll cells poll-masks + !
-        i npoll cells poll-slots + !
-        npoll 1+ to npoll
-      then
-    loop
-
-    poll-fds poll-ww poll-masks npoll minrem 1 max 50 min cw-poll-many to prc
-    prc 0> if
-      npoll 0 ?do
-        i cells poll-masks + @ to mask
-        mask 0<> if
-          i cells poll-slots + @ to s
-          s >slot to sl
-          sl @ 0<> if
-            mask 8 and 0<> if
-              s out-timeout 0 finish-slot
-            else
-              sl 3 cells + @ 1 = mask 1 and 0<> and if
-                s handle-write
+      poll-fds poll-ww poll-masks npoll minrem 1 max 50 min cw-poll-many to prc
+      prc 0> if
+        npoll 0 ?do
+          i cells poll-masks + @ to mask
+          mask 0<> if
+            i cells poll-slots + @ to s
+            s >slot to sl
+            sl @ 0<> if
+              mask 8 and 0<> if
+                s out-timeout 0 finish-slot
               else
-                sl 3 cells + @ 2 = mask 6 and 0<> and if
-                  s handle-read
+                sl 3 cells + @ 1 = mask 1 and 0<> and if
+                  s handle-write
+                else
+                  sl 3 cells + @ 2 = mask 6 and 0<> and if
+                    s handle-read
+                  then
                 then
               then
             then
           then
-        then
-      loop
-    then
+        loop
+      then
 
-    launch-pending
+      launch-pending
+    then
   repeat
 
   res-count 0> if

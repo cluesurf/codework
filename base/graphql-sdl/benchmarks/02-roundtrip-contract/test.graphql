@@ -1,0 +1,32 @@
+mutation RoundtripBenchmarkResultCheck($input: BenchmarkResultInput!) {
+  roundtripBenchmarkResult(input: $input) {
+    __typename
+    ... on AcceptedBenchmarkResult {
+      valid
+      payload {
+        schemaVersion
+        language
+        benchmark
+        status
+        medianMicroseconds
+        sampleMicroseconds
+        errorMessage
+        machine {
+          slug
+          architecture
+          operatingSystem
+          memoryGigabytes
+          coreCount
+        }
+      }
+    }
+    ... on RejectedBenchmarkResult {
+      valid
+      issues {
+        code
+        fieldPath
+        detail
+      }
+    }
+  }
+}

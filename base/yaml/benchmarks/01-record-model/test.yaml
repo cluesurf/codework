@@ -1,0 +1,35 @@
+# Verification harness fixtures for code.yaml
+target: code.yaml
+allowed_statuses:
+  - pass
+  - build_error
+  - runtime_error
+  - output_mismatch
+  - toolchain_missing
+  - missing_implementation
+expected:
+  schema_version: 1
+  status: pass
+  sample_count: 5
+  median_microseconds: 3369
+  error_message: null
+shared_machine: &host_arm64
+  slug: workstation-arm64
+  label: Workstation ARM64
+  processor: Apple M-series
+  architecture: arm64
+  operating_system: darwin
+  memory_gigabytes: 64
+  core_count: 16
+error_fixture:
+  schema_version: 1
+  machine: *host_arm64
+  language: rust
+  benchmark: 05-matrix-multiplication
+  status: runtime_error
+  toolchain_version: rustc 1.84.0
+  build_microseconds: 104200
+  median_microseconds: null
+  sample_microseconds: []
+  peak_memory_kilobytes: 1920
+  error_message: input matrix file missing

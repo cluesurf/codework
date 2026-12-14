@@ -1,0 +1,22 @@
+assert(dev_manifest['name'] == 'web-api', 'expected web-api name')
+assert(dev_manifest['environment'] == 'dev', 'expected dev environment')
+assert(dev_manifest['replicas'] == 1, 'expected 1 dev replica')
+assert(dev_manifest['port'] == 8080, 'expected default port 8080')
+assert(dev_manifest['memory_limit_mb'] == 512, 'expected 512 MB dev memory limit')
+assert(dev_manifest['healthcheck']['path'] == '/healthz', 'expected default healthcheck path')
+assert(dev_manifest['healthcheck']['interval_seconds'] == 15, 'expected 15s dev interval')
+assert(dev_manifest['healthcheck']['timeout_seconds'] == 2, 'expected 2s timeout')
+
+assert(prod_manifest['environment'] == 'prod', 'expected prod environment')
+assert(prod_manifest['replicas'] == 3, 'expected 3 prod replicas')
+assert(prod_manifest['memory_limit_mb'] == 2048, 'expected 2048 MB prod memory limit')
+assert(prod_manifest['healthcheck']['interval_seconds'] == 5, 'expected 5s prod interval')
+assert(prod_manifest['healthcheck']['retries'] == 5, 'expected 5 prod retries')
+
+assert(custom_prod_manifest['replicas'] == 5, 'expected overridden replicas')
+assert(custom_prod_manifest['port'] == 9090, 'expected overridden port')
+assert(custom_prod_manifest['memory_limit_mb'] == 4096, 'expected overridden memory limit')
+assert(custom_prod_manifest['healthcheck']['path'] == '/readyz', 'expected overridden healthcheck path')
+assert(custom_prod_manifest['healthcheck']['interval_seconds'] == 5, 'expected preserved prod interval')
+
+message('pass')

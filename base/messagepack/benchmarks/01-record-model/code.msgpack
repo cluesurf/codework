@@ -1,0 +1,46 @@
+# Canonical BenchmarkResult encoded as MessagePack wire bytes (annotated hex)
+8a                                           # fixmap (10 entries)
+  ae 736368656d615f76657273696f6e            # fixstr "schema_version" (14)
+  01                                         # positive fixint 1
+
+  a7 6d616368696e65                          # fixstr "machine" (7)
+  85                                         # fixmap (5 entries)
+    a4 736c7567                              # fixstr "slug" (4)
+    aa 61726d36342d686f7374                  # fixstr "arm64-host" (10)
+    ac 617263686974656374757265              # fixstr "architecture" (12)
+    a5 61726d3634                            # fixstr "arm64" (5)
+    b0 6f7065726174696e675f73797374656d      # fixstr "operating_system" (16)
+    a6 64617277696e                          # fixstr "darwin" (6)
+    b0 6d656d6f72795f676967616279746573      # fixstr "memory_gigabytes" (16)
+    40                                       # positive fixint 64
+    aa 636f72655f636f756e74                  # fixstr "core_count" (10)
+    10                                       # positive fixint 16
+
+  a8 6c616e6775616765                        # fixstr "language" (8)
+  a4 72757374                                # fixstr "rust" (4)
+
+  a9 62656e63686d61726b                      # fixstr "benchmark" (9)
+  ae 30322d7072696d652d7369657665            # fixstr "02-prime-sieve" (14)
+
+  a6 737461747573                            # fixstr "status" (6)
+  a4 70617373                                # fixstr "pass" (4)
+
+  b2 6275696c645f6d6963726f7365636f6e6473    # fixstr "build_microseconds" (18)
+  ce 00017c14                                # uint32 97300
+
+  b3 6d656469616e5f6d6963726f7365636f6e6473  # fixstr "median_microseconds" (19)
+  cd 0d29                                    # uint16 3369
+
+  b3 73616d706c655f6d6963726f7365636f6e6473  # fixstr "sample_microseconds" (19)
+  95                                         # fixarray (5 elements)
+    cd 0d0c                                  # uint16 3340
+    cd 0d21                                  # uint16 3361
+    cd 0d29                                  # uint16 3369
+    cd 0d50                                  # uint16 3408
+    cd 0d72                                  # uint16 3442
+
+  b5 7065616b5f6d656d6f72795f6b696c6f6279746573 # fixstr "peak_memory_kilobytes" (21)
+  cd 0ba0                                    # uint16 2976
+
+  ad 6572726f725f6d657373616765              # fixstr "error_message" (13)
+  c0                                         # nil

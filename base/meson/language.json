@@ -1,0 +1,20 @@
+{
+  "slug": "meson",
+  "name": "Meson",
+  "category": "standard",
+  "domainPack": "pack-infra-config",
+  "tags": ["declarative", "imperative", "build", "garbage_collected", "interpreted", "standard_library"],
+  "entry": "test.build",
+  "codeEntry": "code.build",
+  "testEntry": "test.build",
+  "versionCommand": ["meson", "--version"],
+  "runCommand": [
+    "sh",
+    "-c",
+    "mkdir -p \"$1/src\" && cat \"$2\" \"$3\" > \"$1/src/meson.build\" && if [ -d \"$1/out\" ]; then meson setup --wipe \"$1/out\" \"$1/src\"; else meson setup \"$1/out\" \"$1/src\"; fi",
+    "--",
+    "{buildDirectory}",
+    "{code}",
+    "{source}"
+  ]
+}

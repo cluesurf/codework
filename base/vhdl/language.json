@@ -1,0 +1,12 @@
+{
+  "slug": "vhdl",
+  "name": "VHDL",
+  "category": "standard",
+  "tags": ["hardware_description", "aot", "standard_library"],
+  "entry": "test.vhd",
+  "codeEntry": "code.vhd",
+  "testEntry": "test.vhd",
+  "versionCommand": ["ghdl", "--version"],
+  "buildCommand": ["ghdl", "-a", "--std=08", "--workdir={buildDirectory}", "{code}", "{source}"],
+  "runCommand": ["ghdl", "-r", "--std=08", "--workdir={buildDirectory}", "testbench"]
+}

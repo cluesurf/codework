@@ -1,0 +1,11 @@
+{
+  "slug": "xslt",
+  "name": "XSLT",
+  "category": "standard",
+  "tags": ["single_threaded", "manual_memory", "interpreted", "standard_library"],
+  "entry": "test.sh",
+  "codeEntry": "code.xsl",
+  "testEntry": "test.sh",
+  "versionCommand": ["xsltproc", "--version"],
+  "runCommand": ["sh", "{source}", "{code}"]
+}

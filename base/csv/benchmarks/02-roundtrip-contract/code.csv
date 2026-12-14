@@ -1,0 +1,17 @@
+column_name,data_type,required,nullable,constraint
+schema_version,uint32,true,false,equals:1
+machine_slug,string,true,false,non_empty
+machine_architecture,enum,true,false,arm64|x64|riscv64
+machine_operating_system,enum,true,false,darwin|linux|windows
+machine_memory_gigabytes,uint32,true,false,min:1
+machine_core_count,uint32,true,false,min:1
+language,string,true,false,kebab_case
+benchmark,string,true,false,nn_kebab_case
+status,enum,true,false,pass|build_error|runtime_error|output_mismatch|toolchain_missing|missing_implementation
+build_microseconds,uint64,false,true,min:0
+median_microseconds,uint64,false,true,min:0
+minimum_microseconds,uint64,false,true,min:0
+maximum_microseconds,uint64,false,true,min:0
+sample_microseconds,uint64_csv_list,true,false,items_min:0
+peak_memory_kilobytes,uint64,false,true,min:0
+error_message,string,false,true,rfc4180_quoted_if_special

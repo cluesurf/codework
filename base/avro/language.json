@@ -1,0 +1,11 @@
+{
+  "slug": "avro",
+  "name": "Avro Schema",
+  "category": "standard",
+  "tags": ["schema", "binary_serialization", "streaming"],
+  "entry": "test.avsc",
+  "codeEntry": "code.avsc",
+  "testEntry": "test.avsc",
+  "versionCommand": ["avro-tools", "--version"],
+  "runCommand": ["avro-tools", "compile", "schema", "{code}", "{buildDirectory}"]
+}

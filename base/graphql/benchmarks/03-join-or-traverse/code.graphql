@@ -1,0 +1,19 @@
+fragment MachineFields on Machine {
+  host
+  architecture
+  cpuCount
+  operatingSystem
+}
+
+query TraverseDependenciesWithMachine($startLanguage: String!) {
+  language(name: $startLanguage) {
+    name
+    machine {
+      ...MachineFields
+    }
+    reachableDependencies {
+      targetLanguage
+      minimumDepth
+    }
+  }
+}

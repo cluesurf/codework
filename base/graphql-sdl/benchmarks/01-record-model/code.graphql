@@ -1,0 +1,43 @@
+scalar UInt64
+
+enum ResultStatus {
+  PASS
+  BUILD_ERROR
+  RUNTIME_ERROR
+  OUTPUT_MISMATCH
+  TOOLCHAIN_MISSING
+  MISSING_IMPLEMENTATION
+}
+
+type MachineMetadata {
+  slug: String!
+  label: String!
+  processor: String!
+  architecture: String!
+  operatingSystem: String!
+  memoryGigabytes: Int!
+  coreCount: Int!
+}
+
+type BenchmarkResult {
+  schemaVersion: Int!
+  machine: MachineMetadata!
+  language: String!
+  benchmark: String!
+  status: ResultStatus!
+  toolchainVersion: String
+  buildMicroseconds: UInt64
+  binaryBytes: UInt64
+  medianMicroseconds: UInt64
+  minimumMicroseconds: UInt64
+  maximumMicroseconds: UInt64
+  meanMicroseconds: UInt64
+  standardDeviationMicroseconds: UInt64
+  sampleMicroseconds: [UInt64!]!
+  peakMemoryKilobytes: UInt64
+  errorMessage: String
+}
+
+type Query {
+  benchmarkResult(language: String!, benchmark: String!): BenchmarkResult
+}

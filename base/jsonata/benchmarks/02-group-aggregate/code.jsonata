@@ -1,0 +1,26 @@
+(
+  $median := function($values) {
+    (
+      $sorted := $sort($values, function($left, $right) { $left > $right });
+      $count := $count($sorted);
+      $middle := $floor($count / 2);
+      $count % 2 = 1
+        ? $sorted[$middle]
+        : ($sorted[$middle - 1] + $sorted[$middle]) / 2
+    )
+  };
+  $grouped := results[status = "pass"]{language: [median_microseconds]};
+  $rows := $each($grouped, function($values, $language) {
+    {
+      "language": $language,
+      "pass_count": $count($values),
+      "average_microseconds": $average($values),
+      "median_microseconds": $median($values)
+    }
+  });
+  $sort($rows, function($left, $right) {
+    $left.average_microseconds != $right.average_microseconds
+      ? $left.average_microseconds > $right.average_microseconds
+      : $left.language > $right.language
+  })
+)

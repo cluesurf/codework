@@ -1,0 +1,12 @@
+{
+  "slug": "cuda",
+  "name": "CUDA",
+  "category": "standard",
+  "tags": ["gpu", "simd", "manual_memory", "aot", "standard_library"],
+  "entry": "test.cu",
+  "codeEntry": "code.cu",
+  "testEntry": "test.cu",
+  "versionCommand": ["nvcc", "--version"],
+  "buildCommand": ["nvcc", "-O3", "-I", "{benchmarkDirectory}", "{source}", "-o", "{artifact}"],
+  "runCommand": ["{artifact}"]
+}

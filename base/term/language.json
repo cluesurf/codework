@@ -3,11 +3,11 @@
   "name": "Term",
   "category": "standard",
   "tags": ["compiled", "native", "async", "reference_counted", "standard_library"],
-  "entry": "code/main.term",
+  "entry": "code/test.term",
   "codeEntry": "code/code.term",
   "testEntry": "code/test.term",
   "versionCommand": ["term", "--version"],
-  "buildCommand": ["node", "{rootDir}/base/term/build.ts", "{source}", "{buildDir}", "{artifact}"],
+  "buildCommand": ["node", "{rootDirectory}/base/term/build.ts", "{source}", "{buildDirectory}", "{artifact}"],
   "runCommand": ["{artifact}"],
   "artifactFile": "program"
 }

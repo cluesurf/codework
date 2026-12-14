@@ -1,0 +1,17 @@
+include "code.fbs";
+
+namespace Codework.Benchmark.Test;
+
+table RecordAssertion {
+  name: string (required);
+  record: Codework.Benchmark.BenchmarkResult (required);
+  expected_status: Codework.Benchmark.ResultStatus = Pass;
+  expected_sample_count: uint32;
+  expect_error_present: bool = false;
+}
+
+table RecordModelSuite {
+  assertions: [RecordAssertion];
+}
+
+root_type RecordModelSuite;

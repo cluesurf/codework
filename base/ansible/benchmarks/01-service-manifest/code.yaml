@@ -1,0 +1,35 @@
+- name: Define base service defaults and environment presets
+  ansible.builtin.set_fact:
+    service_defaults:
+      name: web-api
+      port: 8080
+      replicas: 1
+      memory_limit_mb: 512
+      healthcheck:
+        path: /healthz
+        interval_seconds: 10
+        timeout_seconds: 2
+        retries: 3
+    environment_presets:
+      dev:
+        environment: dev
+        replicas: 1
+        memory_limit_mb: 512
+        healthcheck:
+          interval_seconds: 15
+      prod:
+        environment: prod
+        replicas: 3
+        memory_limit_mb: 2048
+        healthcheck:
+          interval_seconds: 5
+          retries: 5
+
+- name: Resolve parameterized service manifest with overrides
+  ansible.builtin.set_fact:
+    service_manifest: >-
+      {{
+        service_defaults
+        | combine(environment_presets[target_environment | default('dev')], recursive=true)
+        | combine(service_overrides | default({}), recursive=true)
+      }}

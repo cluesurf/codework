@@ -1,0 +1,60 @@
+project('dependency-dag', version: '1.0.0')
+
+compile_target = custom_target(
+  'compile',
+  output: 'app.bin',
+  command: ['sh', '-c', 'printf "compiled" > "$1"', '--', '@OUTPUT@'],
+)
+
+test_target = custom_target(
+  'test',
+  input: compile_target,
+  output: 'test-report.json',
+  command: ['sh', '-c', 'printf "{\"status\":\"ok\"}" > "$1"', '--', '@OUTPUT@'],
+)
+
+package_target = custom_target(
+  'package',
+  input: [compile_target, test_target],
+  output: 'service-1.0.0.tar.gz',
+  command: ['tar', '-czf', '@OUTPUT@', '@INPUT@'],
+)
+
+dag_stages = {
+  'compile': {
+    'depends_on': [],
+    'inputs': ['src/main.c', 'src/config.h'],
+    'outputs': ['build/app.bin'],
+  },
+  'test': {
+    'depends_on': ['compile'],
+    'inputs': ['build/app.bin', 'tests/suite.json'],
+    'outputs': ['build/test-report.json'],
+  },
+  'package': {
+    'depends_on': ['compile', 'test'],
+    'inputs': ['build/app.bin', 'build/test-report.json'],
+    'outputs': ['dist/service-1.0.0.tar.gz'],
+  },
+}
+
+execution_order = []
+available = ['src/main.c', 'src/config.h', 'tests/suite.json']
+foreach stage_name : ['compile', 'test', 'package']
+  stage = dag_stages[stage_name]
+  ready = true
+  foreach dep : stage['depends_on']
+    if dep not in execution_order
+      ready = false
+    endif
+  endforeach
+  foreach inp : stage['inputs']
+    if inp not in available
+      ready = false
+    endif
+  endforeach
+  if ready
+    execution_order += [stage_name]
+    available += stage['outputs']
+  endif
+endforeach

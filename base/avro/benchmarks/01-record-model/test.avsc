@@ -1,0 +1,36 @@
+{
+  "type": "record",
+  "name": "BenchmarkResultReaderV2",
+  "namespace": "surf.code.benchmark",
+  "aliases": ["BenchmarkResult"],
+  "doc": "Backward-compatible reader schema exercising Avro default-value resolution and subset projection.",
+  "fields": [
+    { "name": "schema_version", "type": "int", "default": 1 },
+    { "name": "language", "type": "string" },
+    { "name": "benchmark", "type": "string" },
+    {
+      "name": "status",
+      "type": {
+        "type": "enum",
+        "name": "ResultStatus",
+        "symbols": [
+          "PASS",
+          "BUILD_ERROR",
+          "RUNTIME_ERROR",
+          "OUTPUT_MISMATCH",
+          "TOOLCHAIN_MISSING",
+          "MISSING_IMPLEMENTATION"
+        ],
+        "default": "MISSING_IMPLEMENTATION"
+      }
+    },
+    { "name": "median_microseconds", "type": ["null", "long"], "default": null },
+    {
+      "name": "sample_microseconds",
+      "type": { "type": "array", "items": "long" },
+      "default": []
+    },
+    { "name": "error_message", "type": ["null", "string"], "default": null },
+    { "name": "verified_by_reader", "type": "boolean", "default": true }
+  ]
+}

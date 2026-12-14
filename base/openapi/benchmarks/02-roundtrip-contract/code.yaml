@@ -1,0 +1,84 @@
+openapi: 3.1.0
+info:
+  title: Codework Roundtrip Validation Contract
+  version: 1.0.0
+paths:
+  /v1/results/roundtrip:
+    post:
+      operationId: roundtripBenchmarkResult
+      summary: Validate a BenchmarkResult payload and echo its canonical encoding
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BenchmarkResult"
+      responses:
+        "200":
+          description: Valid canonical payload echoed after roundtrip
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RoundtripAccepted"
+        "422":
+          description: Payload rejected due to schema or domain violations
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RoundtripRejected"
+components:
+  schemas:
+    ResultStatus:
+      type: string
+      enum: [pass, build_error, runtime_error, output_mismatch, toolchain_missing, missing_implementation]
+    MachineMetadata:
+      type: object
+      additionalProperties: false
+      required: [slug, label, processor, architecture, operating_system, memory_gigabytes, core_count]
+      properties:
+        slug: { type: string, minLength: 1 }
+        label: { type: string, minLength: 1 }
+        processor: { type: string, minLength: 1 }
+        architecture: { type: string, enum: [arm64, x64, riscv64] }
+        operating_system: { type: string, enum: [darwin, linux, windows] }
+        memory_gigabytes: { type: integer, minimum: 1 }
+        core_count: { type: integer, minimum: 1 }
+    BenchmarkResult:
+      type: object
+      additionalProperties: false
+      required: [schema_version, machine, language, benchmark, status, sample_microseconds, error_message]
+      properties:
+        schema_version: { type: integer, const: 1 }
+        machine: { $ref: "#/components/schemas/MachineMetadata" }
+        language: { type: string, minLength: 1 }
+        benchmark: { type: string, minLength: 1 }
+        status: { $ref: "#/components/schemas/ResultStatus" }
+        median_microseconds: { type: ["integer", "null"], minimum: 0 }
+        sample_microseconds:
+          type: array
+          items: { type: integer, minimum: 0 }
+        error_message: { type: ["string", "null"] }
+    ValidationIssue:
+      type: object
+      required: [code, field_path, detail]
+      properties:
+        code:
+          type: string
+          enum: [invalid_status, negative_duration, missing_machine, empty_samples_on_pass, unexpected_error_on_pass]
+        field_path: { type: string }
+        detail: { type: string }
+    RoundtripAccepted:
+      type: object
+      required: [valid, payload]
+      properties:
+        valid: { type: boolean, const: true }
+        payload: { $ref: "#/components/schemas/BenchmarkResult" }
+    RoundtripRejected:
+      type: object
+      required: [valid, issues]
+      properties:
+        valid: { type: boolean, const: false }
+        issues:
+          type: array
+          minItems: 1
+          items: { $ref: "#/components/schemas/ValidationIssue" }

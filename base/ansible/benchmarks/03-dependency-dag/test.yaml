@@ -1,0 +1,21 @@
+- name: Verify 3-stage build dependency DAG
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  tasks:
+    - name: Evaluate DAG definition
+      ansible.builtin.include_tasks: code.yaml
+
+    - name: Assert deterministic topological order and artifact handoffs
+      ansible.builtin.assert:
+        that:
+          - dag_execution_order == ['compile', 'test', 'package']
+          - dag_stages.compile.depends_on == []
+          - "'build/app.bin' in dag_stages.compile.outputs"
+          - dag_stages.test.depends_on == ['compile']
+          - "'build/app.bin' in dag_stages.test.inputs"
+          - "'build/test-report.json' in dag_stages.test.outputs"
+          - dag_stages.package.depends_on == ['compile', 'test']
+          - "'build/app.bin' in dag_stages.package.inputs"
+          - "'build/test-report.json' in dag_stages.package.inputs"
+          - "'dist/service-1.0.0.tar.gz' in dag_available_artifacts"

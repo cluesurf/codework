@@ -1,0 +1,19 @@
+(
+  $filtered := [results[status = "pass" and median_microseconds < 50000]];
+  $ordered := $sort($filtered, function($left, $right) {
+    $left.median_microseconds != $right.median_microseconds
+      ? $left.median_microseconds > $right.median_microseconds
+      : (
+          $left.language != $right.language
+            ? $left.language > $right.language
+            : $left.benchmark > $right.benchmark
+        )
+  });
+  $map($ordered, function($record) {
+    {
+      "language": $record.language,
+      "benchmark": $record.benchmark,
+      "median_microseconds": $record.median_microseconds
+    }
+  })
+)

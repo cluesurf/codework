@@ -1,0 +1,59 @@
+CodeworkRoundtripContract DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+ResultStatus ::= ENUMERATED {
+    pass                  (0),
+    buildError            (1),
+    runtimeError          (2),
+    outputMismatch        (3),
+    toolchainMissing      (4),
+    missingImplementation (5)
+}
+
+ValidationErrorCode ::= ENUMERATED {
+    invalidStatus         (0),
+    outOfRangeDuration    (1),
+    missingMachine        (2),
+    emptySamplesOnPass    (3),
+    unexpectedErrorOnPass (4),
+    nonCanonicalDer       (5)
+}
+
+MachineMetadata ::= SEQUENCE {
+    slug            UTF8String (SIZE (1..128)),
+    label           UTF8String (SIZE (1..128)),
+    processor       UTF8String (SIZE (1..128)),
+    architecture    UTF8String (SIZE (1..32)),
+    operatingSystem UTF8String (SIZE (1..32)),
+    memoryGigabytes INTEGER (1..65536),
+    coreCount       INTEGER (1..4096)
+}
+
+BenchmarkResult ::= SEQUENCE {
+    schemaVersion      INTEGER (1..1),
+    machine            MachineMetadata,
+    language           UTF8String (SIZE (1..64)),
+    benchmark          UTF8String (SIZE (1..64)),
+    status             ResultStatus,
+    medianMicroseconds INTEGER (0..MAX) OPTIONAL,
+    sampleMicroseconds SEQUENCE OF INTEGER (0..MAX),
+    errorMessage       UTF8String OPTIONAL
+}
+
+ValidationIssue ::= SEQUENCE {
+    code      ValidationErrorCode,
+    fieldPath UTF8String,
+    detail    UTF8String
+}
+
+RoundtripOutcome ::= CHOICE {
+    accepted BenchmarkResult,
+    rejected SEQUENCE OF ValidationIssue
+}
+
+RoundtripEnvelope ::= SEQUENCE {
+    caseId      UTF8String,
+    expectValid BOOLEAN,
+    outcome     RoundtripOutcome
+}
+
+END

@@ -1,0 +1,82 @@
+asyncapi: 3.0.0
+info:
+  title: Codework Benchmark Result Stream
+  version: 1.0.0
+channels:
+  benchmarkResultRecorded:
+    address: codework.benchmark.results.v1
+    messages:
+      benchmarkResult:
+        $ref: "#/components/messages/BenchmarkResultEvent"
+operations:
+  publishBenchmarkResult:
+    action: send
+    channel:
+      $ref: "#/channels/benchmarkResultRecorded"
+    messages:
+      - $ref: "#/channels/benchmarkResultRecorded/messages/benchmarkResult"
+components:
+  messages:
+    BenchmarkResultEvent:
+      name: BenchmarkResultEvent
+      contentType: application/json
+      payload:
+        $ref: "#/components/schemas/BenchmarkResult"
+  schemas:
+    ResultStatus:
+      type: string
+      enum:
+        - pass
+        - build_error
+        - runtime_error
+        - output_mismatch
+        - toolchain_missing
+        - missing_implementation
+    MachineMetadata:
+      type: object
+      additionalProperties: false
+      required:
+        - slug
+        - label
+        - processor
+        - architecture
+        - operating_system
+        - memory_gigabytes
+        - core_count
+      properties:
+        slug: { type: string }
+        label: { type: string }
+        processor: { type: string }
+        architecture: { type: string, enum: [arm64, x64, riscv64] }
+        operating_system: { type: string, enum: [darwin, linux, windows] }
+        memory_gigabytes: { type: integer, minimum: 1 }
+        core_count: { type: integer, minimum: 1 }
+    BenchmarkResult:
+      type: object
+      additionalProperties: false
+      required:
+        - schema_version
+        - machine
+        - language
+        - benchmark
+        - status
+        - sample_microseconds
+        - error_message
+      properties:
+        schema_version: { type: integer, const: 1 }
+        machine: { $ref: "#/components/schemas/MachineMetadata" }
+        language: { type: string }
+        benchmark: { type: string }
+        status: { $ref: "#/components/schemas/ResultStatus" }
+        toolchain_version: { type: ["string", "null"] }
+        build_microseconds: { type: ["integer", "null"], minimum: 0 }
+        median_microseconds: { type: ["integer", "null"], minimum: 0 }
+        minimum_microseconds: { type: ["integer", "null"], minimum: 0 }
+        maximum_microseconds: { type: ["integer", "null"], minimum: 0 }
+        mean_microseconds: { type: ["integer", "null"], minimum: 0 }
+        standard_deviation_microseconds: { type: ["integer", "null"], minimum: 0 }
+        sample_microseconds:
+          type: array
+          items: { type: integer, minimum: 0 }
+        peak_memory_kilobytes: { type: ["integer", "null"], minimum: 0 }
+        error_message: { type: ["string", "null"] }

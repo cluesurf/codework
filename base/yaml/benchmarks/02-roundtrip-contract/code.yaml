@@ -1,0 +1,30 @@
+# YAML 1.2 contract for BenchmarkResult validation and roundtrip fidelity
+contract: benchmark_result_roundtrip
+yaml_version: "1.2"
+strict_schema_rules:
+  reject_yaml_1_1_booleans: true
+  reject_duplicate_keys: true
+  require_integer_microseconds: true
+status_enum:
+  - pass
+  - build_error
+  - runtime_error
+  - output_mismatch
+  - toolchain_missing
+  - missing_implementation
+required_fields:
+  - schema_version
+  - machine
+  - language
+  - benchmark
+  - status
+  - sample_microseconds
+  - error_message
+machine_required_fields:
+  - slug
+  - label
+  - processor
+  - architecture
+  - operating_system
+  - memory_gigabytes
+  - core_count

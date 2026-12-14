@@ -1,0 +1,10 @@
+# R Objects
+
+Classes inheritance traits prototypes and dynamic dispatch.
+
+## Prototype delegation
+
+- Feature slug: `prototype-delegation`
+- Support: built in
+
+Look up missing properties through linked objects.

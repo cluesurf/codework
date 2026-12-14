@@ -1,0 +1,51 @@
+name: service-manifest
+
+on:
+  workflow_call:
+    inputs:
+      environment:
+        type: string
+        default: dev
+      port:
+        type: number
+        default: 8080
+      replicas:
+        type: number
+        required: false
+      memory_limit_mb:
+        type: number
+        required: false
+      healthcheck_path:
+        type: string
+        default: /healthz
+
+env:
+  SERVICE_NAME: web-api
+  DEFAULT_PORT: "8080"
+  DEFAULT_HEALTHCHECK_PATH: /healthz
+  DEFAULT_HEALTHCHECK_TIMEOUT: "2"
+
+jobs:
+  resolve-dev:
+    runs-on: ubuntu-latest
+    env:
+      TARGET_ENV: dev
+      REPLICAS: "1"
+      MEMORY_LIMIT_MB: "512"
+      HEALTHCHECK_INTERVAL: "15"
+      HEALTHCHECK_RETRIES: "3"
+    steps:
+      - name: Emit dev service manifest
+        run: printf '%s env=%s port=%s replicas=%s memory=%s path=%s\n' "$SERVICE_NAME" "$TARGET_ENV" "$DEFAULT_PORT" "$REPLICAS" "$MEMORY_LIMIT_MB" "$DEFAULT_HEALTHCHECK_PATH"
+
+  resolve-prod:
+    runs-on: ubuntu-latest
+    env:
+      TARGET_ENV: prod
+      REPLICAS: "3"
+      MEMORY_LIMIT_MB: "2048"
+      HEALTHCHECK_INTERVAL: "5"
+      HEALTHCHECK_RETRIES: "5"
+    steps:
+      - name: Emit prod service manifest
+        run: printf '%s env=%s port=%s replicas=%s memory=%s path=%s\n' "$SERVICE_NAME" "$TARGET_ENV" "${{ inputs.port }}" "${{ inputs.replicas || env.REPLICAS }}" "${{ inputs.memory_limit_mb || env.MEMORY_LIMIT_MB }}" "${{ inputs.healthcheck_path }}"

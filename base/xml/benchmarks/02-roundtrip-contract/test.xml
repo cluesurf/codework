@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<roundtripContractSuite xmlns="https://code.surf/schema/benchmark/v1" schema="code.xml">
+  <case name="valid_pass_payload" expectValid="true">
+    <benchmarkResult schemaVersion="1">
+      <machine slug="linux-x64">
+        <label>Linux x64</label>
+        <processor>AMD EPYC</processor>
+        <architecture>x64</architecture>
+        <operatingSystem>linux</operatingSystem>
+        <memoryGigabytes>32</memoryGigabytes>
+        <coreCount>8</coreCount>
+      </machine>
+      <language>c</language>
+      <benchmark>02-prime-sieve</benchmark>
+      <status>pass</status>
+      <timings unit="microseconds">
+        <median>2400</median>
+        <samples>
+          <sample>2390</sample>
+          <sample>2400</sample>
+          <sample>2420</sample>
+        </samples>
+      </timings>
+    </benchmarkResult>
+  </case>
+  <case name="invalid_unknown_status" expectValid="false" reason="status not in ResultStatusType enum">
+    <benchmarkResult schemaVersion="1">
+      <machine slug="linux-x64">
+        <label>Linux x64</label>
+        <processor>AMD EPYC</processor>
+        <architecture>x64</architecture>
+        <operatingSystem>linux</operatingSystem>
+        <memoryGigabytes>32</memoryGigabytes>
+        <coreCount>8</coreCount>
+      </machine>
+      <language>c</language>
+      <benchmark>02-prime-sieve</benchmark>
+      <status>timed_out</status>
+      <timings unit="microseconds">
+        <samples/>
+      </timings>
+    </benchmarkResult>
+  </case>
+  <case name="invalid_negative_sample" expectValid="false" reason="sample must satisfy xs:nonNegativeInteger">
+    <benchmarkResult schemaVersion="1">
+      <machine slug="linux-x64">
+        <label>Linux x64</label>
+        <processor>AMD EPYC</processor>
+        <architecture>x64</architecture>
+        <operatingSystem>linux</operatingSystem>
+        <memoryGigabytes>32</memoryGigabytes>
+        <coreCount>8</coreCount>
+      </machine>
+      <language>c</language>
+      <benchmark>02-prime-sieve</benchmark>
+      <status>pass</status>
+      <timings unit="microseconds">
+        <samples>
+          <sample>-15</sample>
+        </samples>
+      </timings>
+    </benchmarkResult>
+  </case>
+</roundtripContractSuite>

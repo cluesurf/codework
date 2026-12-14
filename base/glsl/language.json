@@ -1,0 +1,12 @@
+{
+  "slug": "glsl",
+  "name": "GLSL",
+  "category": "standard",
+  "tags": ["gpu", "simd", "aot", "standard_library"],
+  "entry": "test.glsl",
+  "codeEntry": "code.glsl",
+  "testEntry": "test.glsl",
+  "versionCommand": ["glslangValidator", "--version"],
+  "buildCommand": ["glslangValidator", "-V", "-S", "comp", "{code}", "-o", "{buildDirectory}/code.spv"],
+  "runCommand": ["glslangValidator", "-V", "-S", "comp", "{source}", "-o", "{buildDirectory}/test.spv"]
+}

@@ -1,0 +1,16 @@
+let LanguageWithMachine =
+  LanguageMachines
+  | join kind=inner Machines on machine_id
+  | project language, host, architecture;
+LanguageDependencies
+| make-graph source_language --> target_language with Languages on language
+| graph-match (source)-[edge*1..5]->(target)
+  where source.language == "term"
+  project
+    source_language = source.language,
+    target_language = target.language,
+    depth = array_length(edge)
+| summarize minimum_depth = min(depth) by source_language, target_language
+| join kind=inner LanguageWithMachine on $left.source_language == $right.language
+| project source_language, host, architecture, target_language, minimum_depth
+| order by minimum_depth asc, target_language asc

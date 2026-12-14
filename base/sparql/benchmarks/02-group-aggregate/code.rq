@@ -1,0 +1,13 @@
+PREFIX bench: <https://code.surf/ontology/benchmark#>
+
+SELECT ?language
+       (COUNT(?record) AS ?passCount)
+       (AVG(?medianMicroseconds) AS ?averageMicroseconds)
+WHERE {
+  ?record a bench:BenchmarkResult ;
+          bench:language ?language ;
+          bench:status "pass" ;
+          bench:medianMicroseconds ?medianMicroseconds .
+}
+GROUP BY ?language
+ORDER BY ASC(?averageMicroseconds) ASC(?language)

@@ -1,0 +1,11 @@
+{
+  "slug": "smithy",
+  "name": "Smithy",
+  "category": "standard",
+  "tags": ["api_specification", "schema", "idl", "aot"],
+  "entry": "test.smithy",
+  "codeEntry": "code.smithy",
+  "testEntry": "test.smithy",
+  "versionCommand": ["smithy", "--version"],
+  "runCommand": ["smithy", "validate", "{code}", "{source}"]
+}

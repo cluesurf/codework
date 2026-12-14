@@ -1,0 +1,122 @@
+project('policy-validation', version: '1.0.0')
+
+policy_rules = {
+  'min_tcp_port': 1,
+  'max_tcp_port': 65535,
+  'min_prod_replicas': 2,
+  'require_non_root': true,
+}
+
+policy_cases = [
+  {
+    'name': 'valid_dev',
+    'expect_valid': true,
+    'expect_violations': [],
+    'environment': 'dev',
+    'port': 8080,
+    'replicas': 1,
+    'run_as_non_root': true,
+    'run_as_user': 10001,
+    'image_tag': 'v1.4.2',
+  },
+  {
+    'name': 'valid_prod',
+    'expect_valid': true,
+    'expect_violations': [],
+    'environment': 'prod',
+    'port': 8443,
+    'replicas': 3,
+    'run_as_non_root': true,
+    'run_as_user': 10001,
+    'image_tag': 'v1.4.2',
+  },
+  {
+    'name': 'invalid_port_zero',
+    'expect_valid': false,
+    'expect_violations': ['port_out_of_range'],
+    'environment': 'prod',
+    'port': 0,
+    'replicas': 3,
+    'run_as_non_root': true,
+    'run_as_user': 10001,
+    'image_tag': 'v1.4.2',
+  },
+  {
+    'name': 'invalid_port_high',
+    'expect_valid': false,
+    'expect_violations': ['port_out_of_range'],
+    'environment': 'prod',
+    'port': 70000,
+    'replicas': 3,
+    'run_as_non_root': true,
+    'run_as_user': 10001,
+    'image_tag': 'v1.4.2',
+  },
+  {
+    'name': 'invalid_prod_replicas',
+    'expect_valid': false,
+    'expect_violations': ['prod_replicas_below_minimum'],
+    'environment': 'prod',
+    'port': 8080,
+    'replicas': 1,
+    'run_as_non_root': true,
+    'run_as_user': 10001,
+    'image_tag': 'v1.4.2',
+  },
+  {
+    'name': 'invalid_root_uid',
+    'expect_valid': false,
+    'expect_violations': ['root_user_disallowed'],
+    'environment': 'prod',
+    'port': 8080,
+    'replicas': 3,
+    'run_as_non_root': true,
+    'run_as_user': 0,
+    'image_tag': 'v1.4.2',
+  },
+  {
+    'name': 'invalid_root_flag',
+    'expect_valid': false,
+    'expect_violations': ['root_user_disallowed'],
+    'environment': 'prod',
+    'port': 8080,
+    'replicas': 3,
+    'run_as_non_root': false,
+    'run_as_user': 10001,
+    'image_tag': 'v1.4.2',
+  },
+  {
+    'name': 'invalid_empty_tag',
+    'expect_valid': false,
+    'expect_violations': ['empty_image_tag'],
+    'environment': 'prod',
+    'port': 8080,
+    'replicas': 3,
+    'run_as_non_root': true,
+    'run_as_user': 10001,
+    'image_tag': '',
+  },
+]
+
+policy_results = {}
+foreach c : policy_cases
+  violations = []
+  if c['port'] < policy_rules['min_tcp_port'] or c['port'] > policy_rules['max_tcp_port']
+    violations += ['port_out_of_range']
+  endif
+  if c['replicas'] < 1 or (c['environment'] == 'prod' and c['replicas'] < policy_rules['min_prod_replicas'])
+    violations += ['prod_replicas_below_minimum']
+  endif
+  if not c['run_as_non_root'] or c['run_as_user'] <= 0
+    violations += ['root_user_disallowed']
+  endif
+  if c['image_tag'].strip() == ''
+    violations += ['empty_image_tag']
+  endif
+  policy_results += {
+    c['name']: {
+      'valid': violations.length() == 0,
+      'violations': violations,
+    },
+  }
+endforeach

@@ -1,0 +1,12 @@
+{
+  "slug": "hlsl",
+  "name": "HLSL",
+  "category": "standard",
+  "tags": ["gpu", "simd", "aot", "standard_library"],
+  "entry": "test.hlsl",
+  "codeEntry": "code.hlsl",
+  "testEntry": "test.hlsl",
+  "versionCommand": ["dxc", "--version"],
+  "buildCommand": ["dxc", "-T", "cs_6_0", "-E", "main", "{code}", "-Fo", "{buildDirectory}/code.dxil"],
+  "runCommand": ["dxc", "-T", "cs_6_0", "-E", "main", "{source}", "-Fo", "{buildDirectory}/test.dxil"]
+}

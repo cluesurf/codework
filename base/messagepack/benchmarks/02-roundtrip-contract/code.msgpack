@@ -1,0 +1,25 @@
+# MessagePack canonical roundtrip wire contract (type-tag rules)
+#
+# 1. Container framing:
+#    - Top-level BenchmarkResult MUST encode as fixmap (0x80..0x8f) or map16 (0xde).
+#    - sample_microseconds MUST encode as fixarray (0x90..0x9f), array16 (0xdc), or array32 (0xdd).
+# 2. Integer timing encoding (minimal width, unsigned):
+#    - 0..127            -> positive fixint (0x00..0x7f)
+#    - 128..255          -> uint8  (0xcc + 1 byte)
+#    - 256..65535        -> uint16 (0xcd + 2 big-endian bytes)
+#    - 65536..4294967295 -> uint32 (0xce + 4 big-endian bytes)
+#    - >= 2^32           -> uint64 (0xcf + 8 big-endian bytes)
+#    - Negative fixint (0xe0..0xff) or signed int tags (0xd0..0xd3) MUST be rejected for timings.
+# 3. Optional error_message:
+#    - Absent -> nil (0xc0)
+#    - Present -> valid UTF-8 fixstr (0xa0..0xbf) or str8/str16 (0xd9/0xda)
+# 4. Forbidden byte tag:
+#    - 0xc1 ("never used" reserved MessagePack byte) MUST fail decoding immediately.
+
+83                                           # fixmap (3 entries)
+  a6 737461747573                            # fixstr "status" (6)
+  a4 70617373                                # fixstr "pass" (4)
+  b3 6d656469616e5f6d6963726f7365636f6e6473  # fixstr "median_microseconds" (19)
+  cd 0960                                    # uint16 2400
+  ad 6572726f725f6d657373616765              # fixstr "error_message" (13)
+  c0                                         # nil

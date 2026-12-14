@@ -1,0 +1,12 @@
+assert(execution_order == ['compile', 'test', 'package'], 'expected compile -> test -> package order')
+assert(dag_stages['compile']['depends_on'] == [], 'compile must have no dependencies')
+assert(dag_stages['compile']['outputs'] == ['build/app.bin'], 'compile must emit build/app.bin')
+assert(dag_stages['test']['depends_on'] == ['compile'], 'test must depend on compile')
+assert('build/app.bin' in dag_stages['test']['inputs'], 'test must consume build/app.bin')
+assert(dag_stages['test']['outputs'] == ['build/test-report.json'], 'test must emit build/test-report.json')
+assert(dag_stages['package']['depends_on'] == ['compile', 'test'], 'package must depend on compile and test')
+assert('build/app.bin' in dag_stages['package']['inputs'], 'package must consume build/app.bin')
+assert('build/test-report.json' in dag_stages['package']['inputs'], 'package must consume build/test-report.json')
+assert('dist/service-1.0.0.tar.gz' in available, 'package output must be produced')
+
+message('pass')

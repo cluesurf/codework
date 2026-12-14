@@ -1,0 +1,11 @@
+{
+  "slug": "triton",
+  "name": "Triton",
+  "category": "standard",
+  "tags": ["gpu", "simd", "jit", "external_dependencies"],
+  "entry": "test.py",
+  "codeEntry": "code.py",
+  "testEntry": "test.py",
+  "versionCommand": ["python3", "-c", "import triton; print(triton.__version__)"],
+  "runCommand": ["python3", "{source}"]
+}

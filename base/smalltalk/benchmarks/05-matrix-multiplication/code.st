@@ -161,6 +161,13 @@ Object subclass: MatrixMultiplication [
         cmid := c at: mid * n + mid + 1.
         clast := c at: count.
 
-        ^Array with: n with: trace with: sum with: c00 with: cmid with: clast
+        ^(Array new: 6)
+            at: 1 put: n;
+            at: 2 put: trace;
+            at: 3 put: sum;
+            at: 4 put: c00;
+            at: 5 put: cmid;
+            at: 6 put: clast;
+            yourself
     ]
 ]

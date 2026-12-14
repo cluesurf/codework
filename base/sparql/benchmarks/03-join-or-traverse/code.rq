@@ -1,0 +1,14 @@
+PREFIX bench: <https://code.surf/ontology/benchmark#>
+
+SELECT DISTINCT ?sourceLanguage ?host ?architecture ?targetLanguage
+WHERE {
+  ?sourceNode a bench:Language ;
+              bench:name "term" ;
+              bench:name ?sourceLanguage ;
+              bench:ranOn ?machine ;
+              bench:dependsOn+ ?targetNode .
+  ?machine bench:host ?host ;
+           bench:architecture ?architecture .
+  ?targetNode bench:name ?targetLanguage .
+}
+ORDER BY ASC(?targetLanguage)

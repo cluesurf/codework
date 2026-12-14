@@ -1,0 +1,11 @@
+{
+  "slug": "apl",
+  "name": "APL",
+  "category": "standard",
+  "tags": ["single_threaded", "garbage_collected", "interpreted", "standard_library"],
+  "entry": "test.apl",
+  "codeEntry": "code.apl",
+  "testEntry": "test.apl",
+  "versionCommand": ["apl", "--version"],
+  "runCommand": ["apl", "--OFF", "--silent", "-f", "{code}", "-f", "{source}", "--"]
+}

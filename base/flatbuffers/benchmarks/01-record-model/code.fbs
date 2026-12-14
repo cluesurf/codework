@@ -1,0 +1,41 @@
+namespace Codework.Benchmark;
+
+enum ResultStatus : ubyte {
+  Pass = 0,
+  BuildError = 1,
+  RuntimeError = 2,
+  OutputMismatch = 3,
+  ToolchainMissing = 4,
+  MissingImplementation = 5
+}
+
+table MachineMetadata {
+  slug: string (required);
+  label: string (required);
+  processor: string (required);
+  architecture: string (required);
+  operating_system: string (required);
+  memory_gigabytes: uint32;
+  core_count: uint16;
+}
+
+table BenchmarkResult {
+  schema_version: uint16 = 1;
+  machine: MachineMetadata (required);
+  language: string (required);
+  benchmark: string (required);
+  status: ResultStatus = Pass;
+  toolchain_version: string;
+  build_microseconds: uint64;
+  binary_bytes: uint64;
+  median_microseconds: uint64;
+  minimum_microseconds: uint64;
+  maximum_microseconds: uint64;
+  mean_microseconds: uint64;
+  standard_deviation_microseconds: uint64;
+  sample_microseconds: [uint64];
+  peak_memory_kilobytes: uint64;
+  error_message: string;
+}
+
+root_type BenchmarkResult;

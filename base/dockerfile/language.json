@@ -1,0 +1,12 @@
+{
+  "slug": "dockerfile",
+  "name": "Dockerfile",
+  "category": "standard",
+  "domainPack": "pack-infra-config",
+  "tags": ["declarative", "imperative", "build", "interpreted", "standard_library"],
+  "entry": "test.sh",
+  "codeEntry": "code.dockerfile",
+  "testEntry": "test.sh",
+  "versionCommand": ["docker", "--version"],
+  "runCommand": ["sh", "{source}", "{code}"]
+}

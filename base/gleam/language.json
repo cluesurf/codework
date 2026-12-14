@@ -7,9 +7,9 @@
     "garbage_collected",
     "standard_library"
   ],
-  "entry": "src/main.gleam",
+  "entry": "src/bench/runner.gleam",
   "codeEntry": "src/bench/code.gleam",
-  "testEntry": "src/test.gleam",
+  "testEntry": "src/bench/runner.gleam",
   "extraFiles": [
     "gleam.toml",
     "src/codework_math_ffi.erl",
@@ -27,7 +27,7 @@
     "gleam",
     "run",
     "-m",
-    "test",
+    "bench/runner",
     "--"
   ]
 }

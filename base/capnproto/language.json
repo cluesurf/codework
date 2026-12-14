@@ -1,0 +1,12 @@
+{
+  "slug": "capnproto",
+  "name": "Cap'n Proto",
+  "category": "standard",
+  "tags": ["schema", "idl", "zero_copy", "binary_serialization", "aot"],
+  "entry": "test.capnp",
+  "codeEntry": "code.capnp",
+  "testEntry": "test.capnp",
+  "versionCommand": ["capnp", "--version"],
+  "buildCommand": ["capnp", "compile", "-I", "{benchmarkDirectory}", "-oc++:{buildDirectory}", "{code}"],
+  "runCommand": ["capnp", "compile", "-I", "{benchmarkDirectory}", "-oc++:{buildDirectory}", "{source}"]
+}

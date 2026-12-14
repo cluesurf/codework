@@ -229,9 +229,19 @@ begin
   Width := StrToInt(Tokens[1]);
   Height := StrToInt(Tokens[2]);
   MaxVal := StrToInt(Tokens[3]);
+  if (Width <= 0) or (Height <= 0) then
+  begin
+    WriteLn(StdErr, 'Invalid P6 dimensions: ', Width, 'x', Height);
+    Halt(1);
+  end;
   if MaxVal <> 255 then
   begin
     WriteLn(StdErr, 'Unsupported maxval: ', MaxVal);
+    Halt(1);
+  end;
+  if I >= Len then
+  begin
+    WriteLn(StdErr, 'Truncated P6 header');
     Halt(1);
   end;
   DataOffset := I + 1;
@@ -251,6 +261,12 @@ begin
   FS := DefaultFormatSettings;
   FS.DecimalSeparator := '.';
 
+  if (AOutW <= 0) or (AOutH <= 0) then
+  begin
+    WriteLn(StdErr, 'Invalid output dimensions: ', AOutW, 'x', AOutH);
+    Halt(1);
+  end;
+
   OutW := AOutW;
   OutH := AOutH;
 
@@ -267,6 +283,11 @@ begin
   ParseP6Header(Raw, InW, InH, DataOffset);
 
   InCount := InW * InH;
+  if (DataOffset > FileLen) or (Int64(FileLen - DataOffset) < Int64(InCount) * 3) then
+  begin
+    WriteLn(StdErr, 'Truncated P6 pixel payload');
+    Halt(1);
+  end;
   SetLength(Gray, InCount);
   for I := 0 to InCount - 1 do
   begin

@@ -1,0 +1,34 @@
+import "code.pkl"
+
+dev = code.dev
+prod = code.prod
+customProd = (code.prod) {
+  replicas = 5
+  port = 9090
+  memoryLimitMb = 4096
+  healthcheck {
+    path = "/readyz"
+  }
+}
+
+hidden checks: Mapping<String, Boolean(this == true)> = new {
+  ["devName"] = dev.name == "web-api"
+  ["devEnv"] = dev.environment == "dev"
+  ["devReplicas"] = dev.replicas == 1
+  ["devPort"] = dev.port == 8080
+  ["devMemory"] = dev.memoryLimitMb == 512
+  ["devHealthPath"] = dev.healthcheck.path == "/healthz"
+  ["devHealthInterval"] = dev.healthcheck.intervalSeconds == 15
+  ["prodEnv"] = prod.environment == "prod"
+  ["prodReplicas"] = prod.replicas == 3
+  ["prodMemory"] = prod.memoryLimitMb == 2048
+  ["prodHealthInterval"] = prod.healthcheck.intervalSeconds == 5
+  ["prodHealthRetries"] = prod.healthcheck.retries == 5
+  ["customReplicas"] = customProd.replicas == 5
+  ["customPort"] = customProd.port == 9090
+  ["customMemory"] = customProd.memoryLimitMb == 4096
+  ["customHealthPath"] = customProd.healthcheck.path == "/readyz"
+  ["customHealthInterval"] = customProd.healthcheck.intervalSeconds == 5
+}
+
+status = "pass"

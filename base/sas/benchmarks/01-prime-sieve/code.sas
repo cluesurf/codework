@@ -1,0 +1,45 @@
+%macro prime_sieve(limit=1000000, out_dataset=work.sieve_result);
+    data &out_dataset.;
+        length count last_prime prime_sum 8;
+        if &limit. < 2 then do;
+            count = 0;
+            last_prime = 0;
+            prime_sum = 0;
+            output;
+            stop;
+        end;
+
+        array is_prime[0:&limit.] _temporary_;
+        do i = 2 to &limit.;
+            is_prime[i] = 1;
+        end;
+        is_prime[0] = 0;
+        is_prime[1] = 0;
+
+        p = 2;
+        do while (p * p <= &limit.);
+            if is_prime[p] = 1 then do;
+                m = p * p;
+                do while (m <= &limit.);
+                    is_prime[m] = 0;
+                    m + p;
+                end;
+            end;
+            p + 1;
+        end;
+
+        count = 0;
+        last_prime = 0;
+        prime_sum = 0;
+        do n = 2 to &limit.;
+            if is_prime[n] = 1 then do;
+                count + 1;
+                last_prime = n;
+                prime_sum + n;
+            end;
+        end;
+        keep count last_prime prime_sum;
+        output;
+        stop;
+    run;
+%mend prime_sieve;

@@ -1,0 +1,12 @@
+{
+  "slug": "cue",
+  "name": "CUE",
+  "category": "standard",
+  "domainPack": "pack-infra-config",
+  "tags": ["declarative", "logic", "constraint", "garbage_collected", "interpreted", "standard_library"],
+  "entry": "test.cue",
+  "codeEntry": "code.cue",
+  "testEntry": "test.cue",
+  "versionCommand": ["cue", "version"],
+  "runCommand": ["cue", "export", "{code}", "{source}"]
+}

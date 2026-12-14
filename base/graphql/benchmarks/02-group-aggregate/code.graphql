@@ -1,0 +1,8 @@
+query GroupPassingByLanguage($status: ResultStatus!) {
+  languageSummaries(status: $status) {
+    language
+    passCount
+    averageMicroseconds
+    medianMicroseconds
+  }
+}

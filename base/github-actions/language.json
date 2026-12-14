@@ -1,0 +1,12 @@
+{
+  "slug": "github-actions",
+  "name": "GitHub Actions workflows",
+  "category": "standard",
+  "domainPack": "pack-infra-config",
+  "tags": ["declarative", "event_driven", "interpreted", "standard_library"],
+  "entry": "test.sh",
+  "codeEntry": "code.yaml",
+  "testEntry": "test.sh",
+  "versionCommand": ["actionlint", "-version"],
+  "runCommand": ["sh", "{source}", "{code}"]
+}

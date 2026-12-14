@@ -1,0 +1,45 @@
+project('service-manifest', version: '1.0.0')
+
+default_healthcheck = {
+  'path': '/healthz',
+  'interval_seconds': 10,
+  'timeout_seconds': 2,
+  'retries': 3,
+}
+
+service_defaults = {
+  'name': 'web-api',
+  'environment': 'dev',
+  'port': 8080,
+  'replicas': 1,
+  'memory_limit_mb': 512,
+  'healthcheck': default_healthcheck,
+}
+
+dev_manifest = service_defaults + {
+  'environment': 'dev',
+  'replicas': 1,
+  'memory_limit_mb': 512,
+  'healthcheck': default_healthcheck + {
+    'interval_seconds': 15,
+  },
+}
+
+prod_manifest = service_defaults + {
+  'environment': 'prod',
+  'replicas': 3,
+  'memory_limit_mb': 2048,
+  'healthcheck': default_healthcheck + {
+    'interval_seconds': 5,
+    'retries': 5,
+  },
+}
+
+custom_prod_manifest = prod_manifest + {
+  'replicas': 5,
+  'port': 9090,
+  'memory_limit_mb': 4096,
+  'healthcheck': prod_manifest['healthcheck'] + {
+    'path': '/readyz',
+  },
+}

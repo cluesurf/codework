@@ -2,11 +2,11 @@
   "slug": "cobol",
   "name": "COBOL",
   "category": "standard",
-  "tags": ["event_loop", "manual_memory", "aot", "standard_library"],
-  "entry": "main.cob",
+  "tags": ["manual_memory", "aot", "standard_library", "native_extensions", "unsafe"],
+  "entry": "test.cob",
   "codeEntry": "code.cob",
   "testEntry": "test.cob",
   "versionCommand": ["cobc", "--version"],
-  "buildCommand": ["cobc", "-x", "-O2", "-o", "{artifact}", "{source}"],
+  "buildCommand": ["cobc", "-x", "-O2", "-o", "{artifact}", "{source}", "{code}"],
   "runCommand": ["{artifact}"]
 }

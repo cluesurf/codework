@@ -1,0 +1,31 @@
+evaluation_interval: 1m
+
+tests:
+  - interval: 1m
+    input_series:
+      - series: 'benchmark_median_microseconds{language="rust",benchmark="02-prime-sieve",status="pass"}'
+        values: '12400'
+      - series: 'benchmark_median_microseconds{language="c",benchmark="02-prime-sieve",status="pass"}'
+        values: '9800'
+      - series: 'benchmark_median_microseconds{language="go",benchmark="02-prime-sieve",status="pass"}'
+        values: '24100'
+      - series: 'benchmark_median_microseconds{language="python",benchmark="02-prime-sieve",status="pass"}'
+        values: '84200'
+      - series: 'benchmark_median_microseconds{language="zig",benchmark="02-prime-sieve",status="pass"}'
+        values: '50000'
+      - series: 'benchmark_median_microseconds{language="ruby",benchmark="02-prime-sieve",status="fail"}'
+        values: '15000'
+      - series: 'benchmark_median_microseconds{language="term",benchmark="02-prime-sieve",status="pass"}'
+        values: '18900'
+    promql_expr_test:
+      - expr: 'sort(sum by (language, benchmark) (benchmark_median_microseconds{status="pass"} < 50000))'
+        eval_time: 0m
+        exp_samples:
+          - labels: '{language="c",benchmark="02-prime-sieve"}'
+            value: 9800
+          - labels: '{language="rust",benchmark="02-prime-sieve"}'
+            value: 12400
+          - labels: '{language="term",benchmark="02-prime-sieve"}'
+            value: 18900
+          - labels: '{language="go",benchmark="02-prime-sieve"}'
+            value: 24100

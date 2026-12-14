@@ -1,0 +1,11 @@
+{
+  "slug": "yaml",
+  "name": "YAML",
+  "category": "standard",
+  "tags": ["data_serialization", "configuration", "standard_library"],
+  "entry": "test.yaml",
+  "codeEntry": "code.yaml",
+  "testEntry": "test.yaml",
+  "versionCommand": ["yq", "--version"],
+  "runCommand": ["yq", ".", "{code}", "{source}"]
+}

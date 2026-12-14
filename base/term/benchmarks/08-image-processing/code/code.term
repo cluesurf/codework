@@ -6,6 +6,9 @@ load @term/base/bytes
   find to-byte-list
   find to-text
 
+load @term/base/console
+  find error
+
 load @term/base/float
   find hypotenuse
   find round-down
@@ -14,6 +17,9 @@ load @term/base/float
 
 load @term/base/list
   find list
+
+load @term/base/process
+  find exit
 
 load @term/base/text/number
   find parse-integer
@@ -102,11 +108,42 @@ task parse-ppm-header
         hold
           tokens.push(to-text(slice(raw, token-start, index)))
 
+  fork test, is-below(tokens.length, 4)
+    hold
+      error('Invalid P6 PPM header')
+      exit(1)
+
+  fork test, is-unequal(tokens.0, 'P6')
+    hold
+      error('Expected P6 PPM header')
+      exit(1)
+
+  save width, parse-integer(tokens.1, 10)
+  save height, parse-integer(tokens.2, 10)
+  save maximum-value, parse-integer(tokens.3, 10)
+
+  fork test, is-unequal(maximum-value, 255)
+    hold
+      error('Unsupported PPM maxval')
+      exit(1)
+
+  save offset, add(index, 1)
+
+  fork test, or(is-below(width, 1), is-below(height, 1))
+    hold
+      error('Invalid PPM dimensions')
+      exit(1)
+
+  fork test, is-below(total, add(offset, multiply(multiply(width, height), 3)))
+    hold
+      error('Truncated P6 pixel payload')
+      exit(1)
+
   back
     make image-header
-      bind width, parse-integer(tokens.1, 10)
-      bind height, parse-integer(tokens.2, 10)
-      bind offset, add(index, 1)
+      bind width, width
+      bind height, height
+      bind offset, offset
 
 task process-image
   mark roam

@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+
+code_file="$1"
+
+rg -N -o -r '$language	$benchmark	$median_microseconds' -f "$code_file" <<'EOF' | LC_ALL=C sort -t '	' -k3,3n -k1,1 -k2,2
+language=rust	benchmark=02-prime-sieve	status=pass	median_microseconds=12400
+language=c	benchmark=02-prime-sieve	status=pass	median_microseconds=9800
+language=go	benchmark=02-prime-sieve	status=pass	median_microseconds=24100
+language=python	benchmark=02-prime-sieve	status=pass	median_microseconds=84200
+language=zig	benchmark=02-prime-sieve	status=pass	median_microseconds=50000
+language=ruby	benchmark=02-prime-sieve	status=fail	median_microseconds=15000
+language=term	benchmark=02-prime-sieve	status=pass	median_microseconds=18900
+EOF

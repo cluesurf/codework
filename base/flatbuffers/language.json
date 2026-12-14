@@ -1,0 +1,12 @@
+{
+  "slug": "flatbuffers",
+  "name": "FlatBuffers",
+  "category": "standard",
+  "tags": ["schema", "idl", "zero_copy", "binary_serialization", "aot"],
+  "entry": "test.fbs",
+  "codeEntry": "code.fbs",
+  "testEntry": "test.fbs",
+  "versionCommand": ["flatc", "--version"],
+  "buildCommand": ["flatc", "-I", "{benchmarkDirectory}", "-o", "{buildDirectory}", "--schema", "{code}"],
+  "runCommand": ["flatc", "-I", "{benchmarkDirectory}", "-o", "{buildDirectory}", "--schema", "{source}"]
+}

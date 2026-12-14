@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package codework.contract.v1.test;
+
+import "code.proto";
+
+message RoundtripVector {
+  string case_id = 1;
+  codework.contract.v1.RoundtripRequest request = 2;
+  bool expect_valid = 3;
+  repeated codework.contract.v1.ValidationErrorCode expected_errors = 4;
+  bytes expected_canonical_wire_bytes = 5;
+}
+
+message RoundtripConformanceSuite {
+  repeated RoundtripVector vectors = 1;
+}

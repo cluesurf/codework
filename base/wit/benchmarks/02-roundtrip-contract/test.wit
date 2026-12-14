@@ -1,0 +1,22 @@
+interface roundtrip-conformance {
+    use roundtrip-contract.{benchmark-result, validation-issue};
+
+    record conformance-vector {
+        case-id: string,
+        payload: benchmark-result,
+        expect-valid: bool,
+    }
+
+    record conformance-summary {
+        passed: u32,
+        failed: u32,
+        issues: list<validation-issue>,
+    }
+
+    run-vectors: func(vectors: list<conformance-vector>) -> conformance-summary;
+}
+
+world roundtrip-contract-test {
+    import roundtrip-contract;
+    export roundtrip-conformance;
+}

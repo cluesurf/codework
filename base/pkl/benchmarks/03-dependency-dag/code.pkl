@@ -1,0 +1,39 @@
+class Stage {
+  name: String(!isEmpty)
+  dependsOn: List<String>
+  inputs: List<String>
+  outputs: List<String>(!isEmpty)
+  command: String(!isEmpty)
+}
+
+compile: Stage = new {
+  name = "compile"
+  dependsOn = List()
+  inputs = List("src/main.c", "src/config.h")
+  outputs = List("build/app.bin")
+  command = "cc -O2 -o build/app.bin src/main.c"
+}
+
+testStage: Stage = new {
+  name = "test"
+  dependsOn = List(compile.name)
+  inputs = compile.outputs + List("tests/suite.json")
+  outputs = List("build/test-report.json")
+  command = "./build/app.bin --self-test tests/suite.json > build/test-report.json"
+}
+
+packageStage: Stage = new {
+  name = "package"
+  dependsOn = List(compile.name, testStage.name)
+  inputs = compile.outputs + testStage.outputs
+  outputs = List("dist/service-1.0.0.tar.gz")
+  command = "tar -czf dist/service-1.0.0.tar.gz build/app.bin build/test-report.json"
+}
+
+stages: Mapping<String, Stage> = new {
+  ["compile"] = compile
+  ["test"] = testStage
+  ["package"] = packageStage
+}
+
+executionOrder: List<String> = List(compile.name, testStage.name, packageStage.name)

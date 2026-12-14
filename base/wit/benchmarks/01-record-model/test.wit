@@ -1,0 +1,18 @@
+interface record-model-harness {
+    use model.{benchmark-result, result-status};
+
+    record model-check {
+        expected-status: result-status,
+        expected-sample-count: u32,
+        expect-error-present: bool,
+    }
+
+    verify-record: func(record: benchmark-result, check: model-check) -> result<_, string>;
+    pass-fixture: func() -> benchmark-result;
+    error-fixture: func() -> benchmark-result;
+}
+
+world record-model-test {
+    import model;
+    export record-model-harness;
+}

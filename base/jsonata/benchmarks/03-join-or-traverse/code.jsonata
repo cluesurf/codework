@@ -1,0 +1,33 @@
+(
+  $start := "term";
+  $assignment := language_machines[language = $start][0];
+  $machine := machines[machine_id = $assignment.machine_id][0];
+  $expand := function($frontier, $visited, $depth, $accumulated) {
+    $count($frontier) = 0 ? $accumulated : (
+      $next := [$distinct(
+        dependencies[source_language in $frontier and $not(target_language in $visited)].target_language
+      )];
+      $next_rows := $map($next, function($target) {
+        {
+          "source_language": $start,
+          "host": $machine.host,
+          "architecture": $machine.architecture,
+          "target_language": $target,
+          "minimum_depth": $depth
+        }
+      });
+      $expand(
+        $next,
+        $append($visited, $next),
+        $depth + 1,
+        $append($accumulated, $next_rows)
+      )
+    )
+  };
+  $rows := $expand([$start], [$start], 1, []);
+  $sort($rows, function($left, $right) {
+    $left.minimum_depth != $right.minimum_depth
+      ? $left.minimum_depth > $right.minimum_depth
+      : $left.target_language > $right.target_language
+  })
+)

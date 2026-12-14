@@ -1,0 +1,57 @@
+{
+  "type": "record",
+  "name": "BenchmarkResult",
+  "namespace": "surf.code.benchmark",
+  "doc": "Canonical benchmark verification and timing record.",
+  "fields": [
+    { "name": "schema_version", "type": "int", "default": 1 },
+    {
+      "name": "machine",
+      "type": {
+        "type": "record",
+        "name": "MachineMetadata",
+        "fields": [
+          { "name": "slug", "type": "string" },
+          { "name": "label", "type": "string" },
+          { "name": "processor", "type": "string" },
+          { "name": "architecture", "type": "string" },
+          { "name": "operating_system", "type": "string" },
+          { "name": "memory_gigabytes", "type": "int" },
+          { "name": "core_count", "type": "int" }
+        ]
+      }
+    },
+    { "name": "language", "type": "string" },
+    { "name": "benchmark", "type": "string" },
+    {
+      "name": "status",
+      "type": {
+        "type": "enum",
+        "name": "ResultStatus",
+        "symbols": [
+          "PASS",
+          "BUILD_ERROR",
+          "RUNTIME_ERROR",
+          "OUTPUT_MISMATCH",
+          "TOOLCHAIN_MISSING",
+          "MISSING_IMPLEMENTATION"
+        ]
+      }
+    },
+    { "name": "toolchain_version", "type": ["null", "string"], "default": null },
+    { "name": "build_microseconds", "type": ["null", "long"], "default": null },
+    { "name": "binary_bytes", "type": ["null", "long"], "default": null },
+    { "name": "median_microseconds", "type": ["null", "long"], "default": null },
+    { "name": "minimum_microseconds", "type": ["null", "long"], "default": null },
+    { "name": "maximum_microseconds", "type": ["null", "long"], "default": null },
+    { "name": "mean_microseconds", "type": ["null", "long"], "default": null },
+    { "name": "standard_deviation_microseconds", "type": ["null", "long"], "default": null },
+    {
+      "name": "sample_microseconds",
+      "type": { "type": "array", "items": "long" },
+      "default": []
+    },
+    { "name": "peak_memory_kilobytes", "type": ["null", "long"], "default": null },
+    { "name": "error_message", "type": ["null", "string"], "default": null }
+  ]
+}

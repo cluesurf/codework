@@ -1,0 +1,8 @@
+BenchmarkResults
+| where status == "pass"
+| summarize
+    pass_count = count(),
+    average_microseconds = round(avg(median_microseconds), 2),
+    median_microseconds = round(percentile(median_microseconds, 50), 2)
+  by language
+| order by average_microseconds asc, language asc

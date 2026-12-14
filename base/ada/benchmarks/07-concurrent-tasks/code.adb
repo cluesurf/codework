@@ -491,7 +491,7 @@ begin
          end loop;
 
          declare
-            Worker_Count : constant Natural := Natural'Min (Concurrency, Job_Count);
+            Worker_Count : constant Natural := Natural'Max (1, Natural'Min (Concurrency, Job_Count));
             Host_Hdr     : constant String := To_String (Host_Header);
             Path_Prefix  : constant String := To_String (Base_Path);
 
@@ -541,11 +541,14 @@ begin
                   Work_Queue.Store_Result (Idx, Res);
                end loop;
             end Worker;
-
-            Workers : array (1 .. Worker_Count) of Worker;
-            pragma Unreferenced (Workers);
          begin
-            null;
+            declare
+               Workers : array (1 .. Worker_Count) of Worker;
+               pragma Unreferenced (Workers);
+            begin
+               null;
+            end;
+
             Results := Work_Queue.Snapshot;
          end;
 

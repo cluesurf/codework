@@ -1,0 +1,8 @@
+sort_by(
+  sort_by(languages, &language)[*].{
+    language: language,
+    pass_count: length(results[?status == 'pass']),
+    average_microseconds: avg(results[?status == 'pass'].median_microseconds)
+  },
+  &average_microseconds
+)

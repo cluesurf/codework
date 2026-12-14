@@ -1,0 +1,12 @@
+{
+  "slug": "gradle-dsl",
+  "name": "Gradle DSL",
+  "category": "standard",
+  "domainPack": "pack-infra-config",
+  "tags": ["declarative", "object_oriented", "functional", "build", "garbage_collected", "jit", "standard_library"],
+  "entry": "test.gradle.kts",
+  "codeEntry": "code.gradle.kts",
+  "testEntry": "test.gradle.kts",
+  "versionCommand": ["gradle", "--version"],
+  "runCommand": ["gradle", "--no-daemon", "-q", "-b", "{source}", "verify"]
+}

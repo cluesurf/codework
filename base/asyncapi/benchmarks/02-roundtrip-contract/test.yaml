@@ -1,0 +1,36 @@
+asyncapi: 3.0.0
+info:
+  title: Codework Roundtrip Event Conformance Vectors
+  version: 1.0.0
+channels:
+  conformanceVectors:
+    address: benchmark/conformance
+    messages:
+      validPassRoute:
+        summary: Routes to benchmark/accepted
+        examples:
+          - name: validPassEvent
+            payload:
+              schema_version: 1
+              machine:
+                slug: linux-x64
+                architecture: x64
+                operating_system: linux
+                memory_gigabytes: 32
+                core_count: 8
+              language: c
+              benchmark: 02-prime-sieve
+              status: pass
+              median_microseconds: 2400
+              sample_microseconds: [2390, 2400, 2420]
+              error_message: null
+      invalidStatusRoute:
+        summary: Routes to benchmark/rejected with invalid_status
+        examples:
+          - name: invalidStatusEvent
+            payload:
+              valid: false
+              issues:
+                - code: invalid_status
+                  field_path: $.status
+                  detail: status timed_out is not in ResultStatus enum

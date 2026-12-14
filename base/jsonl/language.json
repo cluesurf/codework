@@ -1,0 +1,11 @@
+{
+  "slug": "jsonl",
+  "name": "JSON Lines (JSONL/NDJSON)",
+  "category": "standard",
+  "tags": ["data_serialization", "streaming", "standard_library"],
+  "entry": "test.jsonl",
+  "codeEntry": "code.jsonl",
+  "testEntry": "test.jsonl",
+  "versionCommand": ["jq", "--version"],
+  "runCommand": ["jq", "-c", ".", "{code}", "{source}"]
+}

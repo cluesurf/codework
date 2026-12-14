@@ -1,0 +1,10 @@
+# Pascal Collections
+
+Sequences maps sets comprehensions slicing and iterators.
+
+## Custom lower bounds
+
+- Feature slug: `custom-lower-bounds`
+- Support: built in
+
+Declare an array whose first index is a chosen value.

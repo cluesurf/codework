@@ -1,0 +1,69 @@
+# Valid and invalid roundtrip conformance vectors for TOML
+contract_file = "code.toml"
+
+[[cases]]
+name = "valid_pass_omits_error_message"
+expect_valid = true
+
+[cases.payload]
+schema_version = 1
+language = "go"
+benchmark = "02-prime-sieve"
+status = "pass"
+median_microseconds = 5120
+sample_microseconds = [5080, 5120, 5210]
+
+[cases.payload.machine]
+slug = "linux-x64"
+label = "Linux x64"
+processor = "AMD EPYC"
+architecture = "x64"
+operating_system = "linux"
+memory_gigabytes = 32
+core_count = 8
+
+[[cases]]
+name = "valid_error_sets_error_message"
+expect_valid = true
+
+[cases.payload]
+schema_version = 1
+language = "go"
+benchmark = "02-prime-sieve"
+status = "build_error"
+sample_microseconds = []
+error_message = "syntax error in code.go"
+
+[cases.payload.machine]
+slug = "linux-x64"
+label = "Linux x64"
+processor = "AMD EPYC"
+architecture = "x64"
+operating_system = "linux"
+memory_gigabytes = 32
+core_count = 8
+
+[[cases]]
+name = "invalid_negative_duration"
+expect_valid = false
+reason = "median_microseconds must be non-negative"
+
+[cases.payload]
+schema_version = 1
+language = "go"
+benchmark = "02-prime-sieve"
+status = "pass"
+median_microseconds = -5
+sample_microseconds = [-5]
+
+[[cases]]
+name = "invalid_status_value"
+expect_valid = false
+reason = "status value must belong to ResultStatus enum"
+
+[cases.payload]
+schema_version = 1
+language = "go"
+benchmark = "02-prime-sieve"
+status = "aborted"
+sample_microseconds = []

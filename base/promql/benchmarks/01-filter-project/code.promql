@@ -1,0 +1,5 @@
+sort(
+  sum by (language, benchmark) (
+    benchmark_median_microseconds{status="pass"} < 50000
+  )
+)

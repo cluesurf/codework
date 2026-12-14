@@ -1,0 +1,52 @@
+# syntax=docker/dockerfile:1.7
+
+ARG BASE_IMAGE=alpine:3.20
+ARG SERVICE_NAME=web-api
+ARG APP_PORT=8080
+ARG HEALTHCHECK_PATH=/healthz
+ARG HEALTHCHECK_TIMEOUT=2s
+
+FROM ${BASE_IMAGE} AS base
+
+ARG SERVICE_NAME
+ARG APP_PORT
+ARG HEALTHCHECK_PATH
+ARG HEALTHCHECK_TIMEOUT
+
+ENV SERVICE_NAME=${SERVICE_NAME}
+ENV APP_PORT=${APP_PORT}
+ENV HEALTHCHECK_PATH=${HEALTHCHECK_PATH}
+
+EXPOSE ${APP_PORT}
+
+HEALTHCHECK --interval=10s --timeout=${HEALTHCHECK_TIMEOUT} --retries=3 \
+  CMD ["wget", "-qO-", "http://127.0.0.1:${APP_PORT}${HEALTHCHECK_PATH}"]
+
+FROM base AS dev
+
+ARG APP_REPLICAS=1
+ARG APP_MEMORY_LIMIT_MB=512
+
+ENV APP_ENV=dev
+ENV APP_REPLICAS=${APP_REPLICAS}
+ENV APP_MEMORY_LIMIT_MB=${APP_MEMORY_LIMIT_MB}
+
+LABEL org.example.environment="dev" \
+      org.example.replicas="${APP_REPLICAS}" \
+      org.example.memory_limit_mb="${APP_MEMORY_LIMIT_MB}"
+
+FROM base AS prod
+
+ARG APP_REPLICAS=3
+ARG APP_MEMORY_LIMIT_MB=2048
+
+ENV APP_ENV=prod
+ENV APP_REPLICAS=${APP_REPLICAS}
+ENV APP_MEMORY_LIMIT_MB=${APP_MEMORY_LIMIT_MB}
+
+LABEL org.example.environment="prod" \
+      org.example.replicas="${APP_REPLICAS}" \
+      org.example.memory_limit_mb="${APP_MEMORY_LIMIT_MB}"
+
+HEALTHCHECK --interval=5s --timeout=2s --retries=5 \
+  CMD ["wget", "-qO-", "http://127.0.0.1:${APP_PORT}${HEALTHCHECK_PATH}"]

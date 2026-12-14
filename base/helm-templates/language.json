@@ -1,0 +1,12 @@
+{
+  "slug": "helm-templates",
+  "name": "Helm templates",
+  "category": "standard",
+  "domainPack": "pack-infra-config",
+  "tags": ["declarative", "templating", "garbage_collected", "interpreted", "standard_library"],
+  "entry": "test.sh",
+  "codeEntry": "code.yaml",
+  "testEntry": "test.sh",
+  "versionCommand": ["helm", "version", "--short"],
+  "runCommand": ["sh", "{source}", "{code}", "{buildDirectory}"]
+}

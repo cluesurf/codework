@@ -1,0 +1,11 @@
+{
+  "slug": "asyncapi",
+  "name": "AsyncAPI",
+  "category": "standard",
+  "tags": ["api_specification", "event_driven", "schema"],
+  "entry": "test.yaml",
+  "codeEntry": "code.yaml",
+  "testEntry": "test.yaml",
+  "versionCommand": ["asyncapi", "--version"],
+  "runCommand": ["asyncapi", "validate", "{code}"]
+}

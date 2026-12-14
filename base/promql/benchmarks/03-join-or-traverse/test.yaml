@@ -1,0 +1,29 @@
+evaluation_interval: 1m
+
+tests:
+  - interval: 1m
+    input_series:
+      - series: 'benchmark_median_microseconds{language="c",benchmark="02-prime-sieve",status="pass",machine_id="m-arm64"}'
+        values: '9800'
+      - series: 'benchmark_median_microseconds{language="rust",benchmark="02-prime-sieve",status="pass",machine_id="m-arm64"}'
+        values: '12400'
+      - series: 'benchmark_median_microseconds{language="term",benchmark="02-prime-sieve",status="pass",machine_id="m-arm64"}'
+        values: '18900'
+      - series: 'benchmark_median_microseconds{language="go",benchmark="02-prime-sieve",status="pass",machine_id="m-x64"}'
+        values: '24100'
+      - series: 'machine_metadata{machine_id="m-arm64",host="host-arm64",architecture="aarch64"}'
+        values: '1'
+      - series: 'machine_metadata{machine_id="m-x64",host="host-x64",architecture="x86_64"}'
+        values: '1'
+    promql_expr_test:
+      - expr: 'sort(benchmark_median_microseconds{status="pass"} * on (machine_id) group_left (host, architecture) machine_metadata)'
+        eval_time: 0m
+        exp_samples:
+          - labels: '{language="c",benchmark="02-prime-sieve",status="pass",machine_id="m-arm64",host="host-arm64",architecture="aarch64"}'
+            value: 9800
+          - labels: '{language="rust",benchmark="02-prime-sieve",status="pass",machine_id="m-arm64",host="host-arm64",architecture="aarch64"}'
+            value: 12400
+          - labels: '{language="term",benchmark="02-prime-sieve",status="pass",machine_id="m-arm64",host="host-arm64",architecture="aarch64"}'
+            value: 18900
+          - labels: '{language="go",benchmark="02-prime-sieve",status="pass",machine_id="m-x64",host="host-x64",architecture="x86_64"}'
+            value: 24100

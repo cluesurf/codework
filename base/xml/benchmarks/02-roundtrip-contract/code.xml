@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema
+  xmlns:xs="http://www.w3.org/2001/XMLSchema"
+  targetNamespace="https://code.surf/schema/benchmark/v1"
+  xmlns:bm="https://code.surf/schema/benchmark/v1"
+  elementFormDefault="qualified">
+  <xs:simpleType name="ResultStatusType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="pass"/>
+      <xs:enumeration value="build_error"/>
+      <xs:enumeration value="runtime_error"/>
+      <xs:enumeration value="output_mismatch"/>
+      <xs:enumeration value="toolchain_missing"/>
+      <xs:enumeration value="missing_implementation"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:complexType name="MachineMetadataType">
+    <xs:sequence>
+      <xs:element name="label" type="xs:string"/>
+      <xs:element name="processor" type="xs:string"/>
+      <xs:element name="architecture" type="xs:string"/>
+      <xs:element name="operatingSystem" type="xs:string"/>
+      <xs:element name="memoryGigabytes" type="xs:positiveInteger"/>
+      <xs:element name="coreCount" type="xs:positiveInteger"/>
+    </xs:sequence>
+    <xs:attribute name="slug" type="xs:string" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="SampleListType">
+    <xs:sequence>
+      <xs:element name="sample" type="xs:nonNegativeInteger" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="TimingSetType">
+    <xs:sequence>
+      <xs:element name="build" type="xs:nonNegativeInteger" minOccurs="0"/>
+      <xs:element name="median" type="xs:nonNegativeInteger" minOccurs="0"/>
+      <xs:element name="minimum" type="xs:nonNegativeInteger" minOccurs="0"/>
+      <xs:element name="maximum" type="xs:nonNegativeInteger" minOccurs="0"/>
+      <xs:element name="mean" type="xs:nonNegativeInteger" minOccurs="0"/>
+      <xs:element name="standardDeviation" type="xs:nonNegativeInteger" minOccurs="0"/>
+      <xs:element name="samples" type="bm:SampleListType"/>
+    </xs:sequence>
+    <xs:attribute name="unit" type="xs:string" fixed="microseconds"/>
+  </xs:complexType>
+
+  <xs:element name="benchmarkResult">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="machine" type="bm:MachineMetadataType"/>
+        <xs:element name="language" type="xs:string"/>
+        <xs:element name="benchmark" type="xs:string"/>
+        <xs:element name="status" type="bm:ResultStatusType"/>
+        <xs:element name="toolchainVersion" type="xs:string" minOccurs="0"/>
+        <xs:element name="timings" type="bm:TimingSetType"/>
+        <xs:element name="peakMemoryKilobytes" type="xs:nonNegativeInteger" minOccurs="0"/>
+        <xs:element name="errorMessage" type="xs:string" minOccurs="0" nillable="true"/>
+      </xs:sequence>
+      <xs:attribute name="schemaVersion" type="xs:positiveInteger" use="required"/>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

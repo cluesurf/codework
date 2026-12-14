@@ -1,0 +1,51 @@
+{{- $stages := list
+  (dict
+    "name" "compile"
+    "weight" "1"
+    "dependsOn" (list)
+    "inputs" (list "src/main.c" "src/config.h")
+    "outputs" (list "build/app.bin")
+    "command" "mkdir -p build && cc -O2 -o build/app.bin src/main.c"
+  )
+  (dict
+    "name" "test"
+    "weight" "2"
+    "dependsOn" (list "compile")
+    "inputs" (list "build/app.bin" "tests/suite.json")
+    "outputs" (list "build/test-report.json")
+    "command" "./build/app.bin --self-test tests/suite.json > build/test-report.json"
+  )
+  (dict
+    "name" "package"
+    "weight" "3"
+    "dependsOn" (list "compile" "test")
+    "inputs" (list "build/app.bin" "build/test-report.json")
+    "outputs" (list "dist/service-1.0.0.tar.gz")
+    "command" "mkdir -p dist && tar -czf dist/service-1.0.0.tar.gz build/app.bin build/test-report.json"
+  )
+-}}
+{{- range $idx, $stage := $stages }}
+{{- if gt $idx 0 }}
+---
+{{- end }}
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ printf "stage-%s" $stage.name }}
+  annotations:
+    helm.sh/hook: pre-install,pre-upgrade
+    helm.sh/hook-weight: {{ quote $stage.weight }}
+    dag.example.io/stage: {{ $stage.name }}
+    dag.example.io/depends-on: {{ join "," $stage.dependsOn | quote }}
+    dag.example.io/inputs: {{ join "," $stage.inputs | quote }}
+    dag.example.io/outputs: {{ join "," $stage.outputs | quote }}
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: {{ $stage.name }}
+          image: alpine:3.20
+          command: ["sh", "-eu", "-c", {{ quote $stage.command }}]
+{{- end }}

@@ -1,0 +1,33 @@
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: service-workload-invariants
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+      - apiGroups: ["apps"]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["deployments"]
+  validations:
+    - expression: "object.spec.template.spec.containers.all(c, c.ports.all(p, p.containerPort >= 1 && p.containerPort <= 65535))"
+      message: "TCP containerPort must be within 1..65535"
+    - expression: "!(has(object.metadata.labels) && object.metadata.labels['environment'] == 'prod') || object.spec.replicas >= 2"
+      message: "prod deployments require at least 2 replicas"
+    - expression: "object.spec.template.spec.containers.all(c, has(c.securityContext) && c.securityContext.runAsNonRoot == true && has(c.securityContext.runAsUser) && c.securityContext.runAsUser > 0)"
+      message: "containers must enforce runAsNonRoot with runAsUser > 0"
+    - expression: "object.spec.template.spec.containers.all(c, c.image.contains(':') && size(c.image.split(':')[1]) > 0)"
+      message: "container image must specify a non-empty tag"
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: service-workload-invariants-binding
+spec:
+  policyName: service-workload-invariants
+  validationActions: ["Deny"]
+  matchResources:
+    namespaceSelector:
+      matchLabels:
+        policy-enforced: "true"

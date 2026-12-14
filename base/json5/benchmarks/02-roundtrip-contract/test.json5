@@ -1,0 +1,45 @@
+{
+  // Roundtrip conformance test vectors for JSON5 parsing and validation
+  contract_file: 'code.json5',
+  valid_vectors: [
+    {
+      name: 'hex_core_count_and_trailing_commas',
+      input: {
+        schema_version: 1,
+        machine: {
+          slug: 'linux-x64',
+          label: 'Linux x64',
+          processor: 'AMD EPYC',
+          architecture: 'x64',
+          operating_system: 'linux',
+          memory_gigabytes: 0x20,
+          core_count: 0x08,
+        },
+        language: 'zig',
+        benchmark: '02-prime-sieve',
+        status: 'pass',
+        median_microseconds: 2890,
+        sample_microseconds: [2870, 2890, 2915,],
+        error_message: null,
+      },
+      expected_canonical_cores: 8,
+    },
+  ],
+  invalid_vectors: [
+    {
+      name: 'nan_timing_rejected',
+      reason: 'JSON5 permits NaN syntax, but microsecond timings must be non-negative integers',
+      input_raw: '{ status: "pass", median_microseconds: NaN, sample_microseconds: [] }',
+    },
+    {
+      name: 'unknown_status_enum',
+      reason: 'status must be one of the six canonical enum strings',
+      input: {
+        schema_version: 1,
+        status: 'timeout',
+        sample_microseconds: [],
+        error_message: 'exceeded limit',
+      },
+    },
+  ],
+}

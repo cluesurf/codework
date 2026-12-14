@@ -1,0 +1,15 @@
+- name: Evaluate service policy invariants
+  ansible.builtin.set_fact:
+    policy_violations: >-
+      {{
+        ([]
+          + (['port_out_of_range'] if not (candidate_service.port is integer and 1 <= candidate_service.port <= 65535) else [])
+          + (['prod_replicas_below_minimum'] if not (candidate_service.replicas is integer and candidate_service.replicas >= 1 and (candidate_service.environment != 'prod' or candidate_service.replicas >= 2)) else [])
+          + (['root_user_disallowed'] if not (candidate_service.run_as_non_root is sameas true and candidate_service.run_as_user is integer and candidate_service.run_as_user > 0) else [])
+          + (['empty_image_tag'] if not (candidate_service.image_tag is string and (candidate_service.image_tag | trim | length) > 0) else [])
+        )
+      }}
+
+- name: Record policy validity flag
+  ansible.builtin.set_fact:
+    policy_valid: "{{ policy_violations | length == 0 }}"

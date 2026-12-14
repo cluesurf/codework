@@ -1,0 +1,12 @@
+PREFIX bench: <https://code.surf/ontology/benchmark#>
+
+SELECT ?language ?benchmark ?medianMicroseconds
+WHERE {
+  ?record a bench:BenchmarkResult ;
+          bench:language ?language ;
+          bench:benchmark ?benchmark ;
+          bench:status "pass" ;
+          bench:medianMicroseconds ?medianMicroseconds .
+  FILTER (?medianMicroseconds < 50000)
+}
+ORDER BY ASC(?medianMicroseconds) ASC(?language) ASC(?benchmark)

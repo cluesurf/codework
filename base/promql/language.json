@@ -1,0 +1,11 @@
+{
+  "slug": "promql",
+  "name": "PromQL",
+  "category": "standard",
+  "tags": ["multithreaded", "garbage_collected", "interpreted", "standard_library"],
+  "entry": "test.yaml",
+  "codeEntry": "code.promql",
+  "testEntry": "test.yaml",
+  "versionCommand": ["promtool", "--version"],
+  "runCommand": ["promtool", "test", "rules", "{source}"]
+}

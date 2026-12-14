@@ -1,0 +1,12 @@
+{
+  "slug": "thrift",
+  "name": "Apache Thrift IDL",
+  "category": "standard",
+  "tags": ["schema", "idl", "binary_serialization", "aot"],
+  "entry": "test.thrift",
+  "codeEntry": "code.thrift",
+  "testEntry": "test.thrift",
+  "versionCommand": ["thrift", "-version"],
+  "buildCommand": ["thrift", "-I", "{benchmarkDirectory}", "-out", "{buildDirectory}", "--gen", "json", "{code}"],
+  "runCommand": ["thrift", "-I", "{benchmarkDirectory}", "-out", "{buildDirectory}", "--gen", "json", "{source}"]
+}

@@ -84,14 +84,13 @@ fvariable cur-omfy
   min 0 max ;
 
 : format-p5-header ( c-addr -- u )
-  0 0 0 { buf pos len }
-  to buf
+  0 0 { buf pos len }
   0 to pos
   s" P5" buf pos + swap cmove 2 to pos
   10 buf pos + c! pos 1+ to pos
-  out-w s>d <# #s #> to len buf pos + swap cmove pos len + to pos
+  out-w s>d <# #s #> dup to len buf pos + swap cmove pos len + to pos
   32 buf pos + c! pos 1+ to pos
-  out-h s>d <# #s #> to len buf pos + swap cmove pos len + to pos
+  out-h s>d <# #s #> dup to len buf pos + swap cmove pos len + to pos
   10 buf pos + c! pos 1+ to pos
   s" 255" buf pos + swap cmove pos 3 + to pos
   10 buf pos + c! pos 1+ to pos
@@ -100,7 +99,7 @@ fvariable cur-omfy
 : run-image ( in-a in-u out-a out-u w h -- )
   to out-h to out-w to out-path-len to out-path-addr
   slurp-file to raw-len to raw-buf
-  0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 { in-pixels out-pixels p dx dy x y x0 x1 y0 y1 xm2 xm1 xp1 xp2 ym2 ym1 yp1 yp2 val min-u8 max-u8 pix-sum fid sx-x0 sx-x1 sx-fx sx-omfx hdr-buf hdr-len }
+  0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 { in-pixels out-pixels p dx dy x y x0 x1 y0 y1 xm2 xm1 xp1 xp2 ym2 ym1 yp1 yp2 val min-u8 max-u8 pix-sum fid sx-x0 sx-x1 sx-fx sx-omfx hdr-buf hdr-len }
 
   parse-p6-header
   in-w in-h * to in-pixels

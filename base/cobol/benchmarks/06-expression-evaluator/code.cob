@@ -71,6 +71,7 @@ MAIN-PARA.
     CALL "fopen" USING BY REFERENCE WS-C-PATH BY REFERENCE WS-MODE-RB RETURNING WS-FP
     IF WS-FP = NULL
         DISPLAY "Failed to open expressions file"
+        MOVE 1 TO RETURN-CODE
         GOBACK
     END-IF
 

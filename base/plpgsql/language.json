@@ -1,0 +1,11 @@
+{
+  "slug": "plpgsql",
+  "name": "PL/pgSQL",
+  "category": "standard",
+  "tags": ["single_threaded", "interpreted", "standard_library"],
+  "entry": "test.sql",
+  "codeEntry": "code.sql",
+  "testEntry": "test.sql",
+  "versionCommand": ["psql", "--version"],
+  "runCommand": ["psql", "-v", "ON_ERROR_STOP=1", "-q", "-t", "-A", "-f", "{source}"]
+}

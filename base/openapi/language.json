@@ -1,0 +1,11 @@
+{
+  "slug": "openapi",
+  "name": "OpenAPI",
+  "category": "standard",
+  "tags": ["api_specification", "schema", "http"],
+  "entry": "test.yaml",
+  "codeEntry": "code.yaml",
+  "testEntry": "test.yaml",
+  "versionCommand": ["redocly", "--version"],
+  "runCommand": ["redocly", "lint", "{code}", "{source}"]
+}

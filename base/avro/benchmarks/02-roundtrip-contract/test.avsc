@@ -1,0 +1,25 @@
+{
+  "type": "record",
+  "name": "RoundtripConformanceSuite",
+  "namespace": "surf.code.contract.test",
+  "doc": "Schema defining valid and invalid roundtrip test cases for Avro serialization.",
+  "fields": [
+    { "name": "suite_name", "type": "string", "default": "avro-roundtrip-v1" },
+    {
+      "name": "vectors",
+      "type": {
+        "type": "array",
+        "items": {
+          "type": "record",
+          "name": "RoundtripVector",
+          "fields": [
+            { "name": "case_id", "type": "string" },
+            { "name": "expect_valid", "type": "boolean" },
+            { "name": "json_payload", "type": "string" },
+            { "name": "expected_error_code", "type": ["null", "string"], "default": null }
+          ]
+        }
+      }
+    }
+  ]
+}

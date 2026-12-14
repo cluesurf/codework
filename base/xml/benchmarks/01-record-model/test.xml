@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<recordModelTestSuite xmlns="https://code.surf/schema/benchmark/v1" target="code.xml">
+  <assertions>
+    <assert xpath="/benchmarkResult/@schemaVersion" expected="1"/>
+    <assert xpath="/benchmarkResult/status/text()" expected="pass"/>
+    <assert xpath="count(/benchmarkResult/timings/samples/sample)" expected="5"/>
+    <assert xpath="/benchmarkResult/timings/median/text()" expected="3369"/>
+  </assertions>
+  <errorRecord schemaVersion="1">
+    <machine slug="workstation-arm64">
+      <label>Workstation ARM64</label>
+      <processor>Apple M-series</processor>
+      <architecture>arm64</architecture>
+      <operatingSystem>darwin</operatingSystem>
+      <memoryGigabytes>64</memoryGigabytes>
+      <coreCount>16</coreCount>
+    </machine>
+    <language>rust</language>
+    <benchmark>05-matrix-multiplication</benchmark>
+    <status>runtime_error</status>
+    <toolchainVersion>rustc 1.84.0</toolchainVersion>
+    <timings unit="microseconds">
+      <build>104200</build>
+      <samples/>
+    </timings>
+    <peakMemoryKilobytes>1920</peakMemoryKilobytes>
+    <errorMessage>input matrix file missing</errorMessage>
+  </errorRecord>
+</recordModelTestSuite>

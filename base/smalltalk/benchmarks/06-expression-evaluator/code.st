@@ -280,9 +280,9 @@ Object subclass: ExpressionEvaluator [
     ]
 
     ExpressionEvaluator class >> evalExpr: anExpr env: anEnv [
-        | kind op l r out val childEnv fnName expectedArity vals |
+        | kind op l r out val childEnv fnName expectedArity vals base exp |
         kind := anExpr kind.
-        kind = #num ifTrue: [ ^anExpr numVal ].
+        kind = #num ifTrue: [ ^self ensureFinite: anExpr numVal ].
         kind = #var ifTrue: [
             ^anEnv at: anExpr name ifAbsent: [ EvalError signalKind: 'unbound_variable' ]
         ].
@@ -293,13 +293,16 @@ Object subclass: ExpressionEvaluator [
             l := self evalExpr: anExpr left env: anEnv.
             r := self evalExpr: anExpr right env: anEnv.
             op := anExpr name.
-            op = '+' ifTrue: [ out := l + r ].
-            op = '-' ifTrue: [ out := l - r ].
-            op = '*' ifTrue: [ out := l * r ].
-            op = '/' ifTrue: [
-                r = 0.0 ifTrue: [ EvalError signalKind: 'division_by_zero' ].
-                out := l / r.
+            (op = '/' and: [ r = 0.0 ]) ifTrue: [
+                EvalError signalKind: 'division_by_zero'.
             ].
+            out := [
+                op = '+' ifTrue: [ l + r ] ifFalse: [
+                op = '-' ifTrue: [ l - r ] ifFalse: [
+                op = '*' ifTrue: [ l * r ] ifFalse: [
+                    l / r
+                ]]]
+            ] on: Error do: [ :ex | EvalError signalKind: 'division_by_zero' ].
             ^self ensureFinite: out
         ].
         kind = #let ifTrue: [
@@ -323,9 +326,13 @@ Object subclass: ExpressionEvaluator [
             fnName = 'min' ifTrue: [ out := (vals at: 1) min: (vals at: 2) ].
             fnName = 'max' ifTrue: [ out := (vals at: 1) max: (vals at: 2) ].
             fnName = 'pow' ifTrue: [
-                out := [ (vals at: 1) raisedTo: (vals at: 2) ]
-                    on: Error
-                    do: [ :ex | EvalError signalKind: 'division_by_zero' ].
+                base := vals at: 1.
+                exp := vals at: 2.
+                out := [
+                    (base < 0.0 and: [ exp = exp truncated asFloat ])
+                        ifTrue: [ (base raisedToInteger: exp truncated) asFloat ]
+                        ifFalse: [ base raisedTo: exp ]
+                ] on: Error do: [ :ex | EvalError signalKind: 'division_by_zero' ].
             ].
             fnName = 'clamp' ifTrue: [
                 out := ((vals at: 1) max: (vals at: 2)) min: (vals at: 3).

@@ -34,9 +34,18 @@ eval_line(Codes) :-
             ),
             format('ok ~6f~n', [Norm])
         ),
-        eval_err(Kind),
-        format('error ~w~n', [Kind])
+        Exception,
+        handle_eval_exception(Exception)
     ).
+
+handle_eval_exception(eval_err(Kind)) :- !,
+    format('error ~w~n', [Kind]).
+handle_eval_exception(error(evaluation_error(_), _)) :- !,
+    format('error division_by_zero~n', []).
+handle_eval_exception(error(_, _)) :- !,
+    format('error syntax_error~n', []).
+handle_eval_exception(_) :-
+    format('error syntax_error~n', []).
 
 trim_ws([], []).
 trim_ws([C | Rest], Out) :-
@@ -101,6 +110,7 @@ parse_expr([tok(TokCodes) | Rest], Expr, Rest) :-
     (   is_number_codes(TokCodes)
     ->  number_codes(Num, TokCodes),
         Val is float(Num),
+        ensure_finite(Val),
         Expr = num(Val)
     ;   is_ident_codes(TokCodes)
     ->  atom_codes(Name, TokCodes),

@@ -1,0 +1,61 @@
+evaluation_interval: 1m
+
+tests:
+  - interval: 1m
+    input_series:
+      - series: 'benchmark_median_microseconds{language="rust",benchmark="02-prime-sieve",status="pass"}'
+        values: '10000'
+      - series: 'benchmark_median_microseconds{language="rust",benchmark="04-word-frequency",status="pass"}'
+        values: '20000'
+      - series: 'benchmark_median_microseconds{language="rust",benchmark="05-matrix-multiplication",status="pass"}'
+        values: '30000'
+      - series: 'benchmark_median_microseconds{language="c",benchmark="02-prime-sieve",status="pass"}'
+        values: '8000'
+      - series: 'benchmark_median_microseconds{language="c",benchmark="04-word-frequency",status="pass"}'
+        values: '16000'
+      - series: 'benchmark_median_microseconds{language="go",benchmark="02-prime-sieve",status="pass"}'
+        values: '15000'
+      - series: 'benchmark_median_microseconds{language="go",benchmark="04-word-frequency",status="pass"}'
+        values: '25000'
+      - series: 'benchmark_median_microseconds{language="go",benchmark="05-matrix-multiplication",status="fail"}'
+        values: '5000'
+      - series: 'benchmark_median_microseconds{language="python",benchmark="02-prime-sieve",status="pass"}'
+        values: '60000'
+      - series: 'benchmark_median_microseconds{language="python",benchmark="04-word-frequency",status="pass"}'
+        values: '90000'
+      - series: 'benchmark_median_microseconds{language="python",benchmark="05-matrix-multiplication",status="pass"}'
+        values: '120000'
+    promql_expr_test:
+      - expr: 'sort(avg by (language) (benchmark_median_microseconds{status="pass"}))'
+        eval_time: 0m
+        exp_samples:
+          - labels: '{language="c"}'
+            value: 12000
+          - labels: '{language="go"}'
+            value: 20000
+          - labels: '{language="rust"}'
+            value: 20000
+          - labels: '{language="python"}'
+            value: 90000
+      - expr: 'count by (language) (benchmark_median_microseconds{status="pass"})'
+        eval_time: 0m
+        exp_samples:
+          - labels: '{language="c"}'
+            value: 2
+          - labels: '{language="go"}'
+            value: 2
+          - labels: '{language="rust"}'
+            value: 3
+          - labels: '{language="python"}'
+            value: 3
+      - expr: 'quantile by (language) (0.5, benchmark_median_microseconds{status="pass"})'
+        eval_time: 0m
+        exp_samples:
+          - labels: '{language="c"}'
+            value: 12000
+          - labels: '{language="go"}'
+            value: 20000
+          - labels: '{language="rust"}'
+            value: 20000
+          - labels: '{language="python"}'
+            value: 90000

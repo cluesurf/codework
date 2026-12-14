@@ -1,0 +1,16 @@
+import "code.pkl"
+
+hidden checks: Mapping<String, Boolean(this == true)> = new {
+  ["order"] = code.executionOrder == List("compile", "test", "package")
+  ["compileDeps"] = code.stages["compile"].dependsOn.isEmpty
+  ["compileOutputs"] = code.stages["compile"].outputs == List("build/app.bin")
+  ["testDeps"] = code.stages["test"].dependsOn == List("compile")
+  ["testInputs"] = code.stages["test"].inputs == List("build/app.bin", "tests/suite.json")
+  ["testOutputs"] = code.stages["test"].outputs == List("build/test-report.json")
+  ["packageDeps"] = code.stages["package"].dependsOn == List("compile", "test")
+  ["packageInputs"] = code.stages["package"].inputs == List("build/app.bin", "build/test-report.json")
+  ["packageOutputs"] = code.stages["package"].outputs == List("dist/service-1.0.0.tar.gz")
+}
+
+status = "pass"
+order = code.executionOrder

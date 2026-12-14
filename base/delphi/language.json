@@ -3,10 +3,10 @@
   "name": "Delphi",
   "category": "standard",
   "tags": ["multithreaded", "manual_memory", "aot", "standard_library"],
-  "entry": "main.dpr",
+  "entry": "test.dpr",
   "codeEntry": "code.pas",
   "testEntry": "test.dpr",
   "versionCommand": ["fpc", "-iV"],
-  "buildCommand": ["fpc", "-Mdelphi", "-O3", "-FE{buildDirectory}", "-o{artifact}", "{source}"],
+  "buildCommand": ["fpc", "-Mdelphi", "-O3", "-FU{buildDirectory}", "-o{artifact}", "{source}"],
   "runCommand": ["{artifact}"]
 }

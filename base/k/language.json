@@ -1,0 +1,21 @@
+{
+  "slug": "k",
+  "name": "K",
+  "category": "standard",
+  "tags": ["single_threaded", "reference_counted", "interpreted", "standard_library"],
+  "entry": "test.k",
+  "codeEntry": "code.k",
+  "testEntry": "test.k",
+  "artifactFile": "program.k",
+  "versionCommand": ["k", "-e", "`0:\"ngn/k\""],
+  "buildCommand": [
+    "sh",
+    "-c",
+    "cat \"$1\" \"$2\" > \"$3\"",
+    "sh",
+    "{code}",
+    "{source}",
+    "{artifact}"
+  ],
+  "runCommand": ["k", "{artifact}"]
+}

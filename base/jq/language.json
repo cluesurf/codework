@@ -1,0 +1,11 @@
+{
+  "slug": "jq",
+  "name": "jq",
+  "category": "standard",
+  "tags": ["single_threaded", "reference_counted", "interpreted", "standard_library"],
+  "entry": "test.jq",
+  "codeEntry": "code.jq",
+  "testEntry": "test.jq",
+  "versionCommand": ["jq", "--version"],
+  "runCommand": ["jq", "-n", "-r", "-L", "{benchmarkDirectory}", "-f", "{source}"]
+}

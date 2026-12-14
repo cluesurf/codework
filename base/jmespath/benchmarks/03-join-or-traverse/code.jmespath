@@ -1,0 +1,11 @@
+languages[?name == 'term'] | [0].{
+  source_language: name,
+  host: machine.host,
+  architecture: machine.architecture,
+  direct_dependencies: sort(dependencies[*].name),
+  transitive_dependencies: sort([
+    dependencies[*].name,
+    dependencies[*].dependencies[*].name[],
+    dependencies[*].dependencies[*].dependencies[*].name[][]
+  ][])
+}

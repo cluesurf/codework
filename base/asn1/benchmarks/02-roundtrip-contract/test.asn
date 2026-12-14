@@ -1,0 +1,46 @@
+CodeworkRoundtripContractTest DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+IMPORTS
+    RoundtripEnvelope
+    FROM CodeworkRoundtripContract;
+
+validPassVector RoundtripEnvelope ::= {
+    caseId      "valid_pass_der_roundtrip",
+    expectValid TRUE,
+    outcome     accepted : {
+        schemaVersion 1,
+        machine {
+            slug            "linux-x64",
+            label           "Linux x64",
+            processor       "AMD EPYC",
+            architecture    "x64",
+            operatingSystem "linux",
+            memoryGigabytes 32,
+            coreCount       8
+        },
+        language           "c",
+        benchmark          "02-prime-sieve",
+        status             pass,
+        medianMicroseconds 2400,
+        sampleMicroseconds { 2390, 2400, 2420 }
+    }
+}
+
+invalidErrorVector RoundtripEnvelope ::= {
+    caseId      "invalid_empty_samples_and_error_on_pass",
+    expectValid FALSE,
+    outcome     rejected : {
+        {
+            code      emptySamplesOnPass,
+            fieldPath "sampleMicroseconds",
+            detail    "passing result requires at least one timing sample"
+        },
+        {
+            code      unexpectedErrorOnPass,
+            fieldPath "errorMessage",
+            detail    "passing result must omit errorMessage"
+        }
+    }
+}
+
+END

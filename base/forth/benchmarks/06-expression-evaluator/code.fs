@@ -415,6 +415,7 @@ create rep-buf 32 allot
   err 0= if
     ." ok " .f6 cr
   else
+    2drop
     begin fdepth 0> while fdrop repeat
     err err-syntax = if ." error syntax_error" cr else
     err err-unbound = if ." error unbound_variable" cr else

@@ -1,0 +1,12 @@
+{
+  "slug": "gitlab-ci",
+  "name": "GitLab CI",
+  "category": "standard",
+  "domainPack": "pack-infra-config",
+  "tags": ["declarative", "event_driven", "interpreted", "standard_library"],
+  "entry": "test.sh",
+  "codeEntry": "code.yaml",
+  "testEntry": "test.sh",
+  "versionCommand": ["gitlab-ci-local", "--version"],
+  "runCommand": ["sh", "{source}", "{code}"]
+}

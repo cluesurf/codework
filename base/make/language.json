@@ -1,0 +1,12 @@
+{
+  "slug": "make",
+  "name": "Make",
+  "category": "standard",
+  "domainPack": "pack-infra-config",
+  "tags": ["declarative", "dataflow", "build", "interpreted", "standard_library"],
+  "entry": "test.mk",
+  "codeEntry": "code.mk",
+  "testEntry": "test.mk",
+  "versionCommand": ["make", "--version"],
+  "runCommand": ["make", "-s", "-f", "{source}", "CODE_MK={code}", "BUILD_DIR={buildDirectory}", "test"]
+}

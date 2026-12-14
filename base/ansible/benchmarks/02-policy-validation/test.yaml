@@ -1,0 +1,152 @@
+- name: Verify service policy validation rules
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  vars:
+    policy_cases:
+      - name: valid_dev
+        expect_valid: true
+        expect_violations: []
+        service:
+          environment: dev
+          port: 8080
+          replicas: 1
+          run_as_non_root: true
+          run_as_user: 10001
+          image_tag: v1.4.2
+      - name: valid_prod
+        expect_valid: true
+        expect_violations: []
+        service:
+          environment: prod
+          port: 8443
+          replicas: 3
+          run_as_non_root: true
+          run_as_user: 10001
+          image_tag: v1.4.2
+      - name: invalid_port_zero
+        expect_valid: false
+        expect_violations: [port_out_of_range]
+        service:
+          environment: prod
+          port: 0
+          replicas: 3
+          run_as_non_root: true
+          run_as_user: 10001
+          image_tag: v1.4.2
+      - name: invalid_port_high
+        expect_valid: false
+        expect_violations: [port_out_of_range]
+        service:
+          environment: prod
+          port: 70000
+          replicas: 3
+          run_as_non_root: true
+          run_as_user: 10001
+          image_tag: v1.4.2
+      - name: invalid_prod_replicas
+        expect_valid: false
+        expect_violations: [prod_replicas_below_minimum]
+        service:
+          environment: prod
+          port: 8080
+          replicas: 1
+          run_as_non_root: true
+          run_as_user: 10001
+          image_tag: v1.4.2
+      - name: invalid_root_uid
+        expect_valid: false
+        expect_violations: [root_user_disallowed]
+        service:
+          environment: prod
+          port: 8080
+          replicas: 3
+          run_as_non_root: true
+          run_as_user: 0
+          image_tag: v1.4.2
+      - name: invalid_empty_tag
+        expect_valid: false
+        expect_violations: [empty_image_tag]
+        service:
+          environment: prod
+          port: 8080
+          replicas: 3
+          run_as_non_root: true
+          run_as_user: 10001
+          image_tag: ""
+  tasks:
+    - name: Check valid_dev
+      ansible.builtin.include_tasks: code.yaml
+      vars:
+        candidate_service: "{{ policy_cases[0].service }}"
+
+    - name: Assert valid_dev passes
+      ansible.builtin.assert:
+        that:
+          - policy_valid is sameas true
+          - policy_violations == []
+
+    - name: Check valid_prod
+      ansible.builtin.include_tasks: code.yaml
+      vars:
+        candidate_service: "{{ policy_cases[1].service }}"
+
+    - name: Assert valid_prod passes
+      ansible.builtin.assert:
+        that:
+          - policy_valid is sameas true
+
+    - name: Check invalid_port_zero
+      ansible.builtin.include_tasks: code.yaml
+      vars:
+        candidate_service: "{{ policy_cases[2].service }}"
+
+    - name: Assert invalid_port_zero fails
+      ansible.builtin.assert:
+        that:
+          - policy_valid is sameas false
+          - "'port_out_of_range' in policy_violations"
+
+    - name: Check invalid_port_high
+      ansible.builtin.include_tasks: code.yaml
+      vars:
+        candidate_service: "{{ policy_cases[3].service }}"
+
+    - name: Assert invalid_port_high fails
+      ansible.builtin.assert:
+        that:
+          - policy_valid is sameas false
+          - "'port_out_of_range' in policy_violations"
+
+    - name: Check invalid_prod_replicas
+      ansible.builtin.include_tasks: code.yaml
+      vars:
+        candidate_service: "{{ policy_cases[4].service }}"
+
+    - name: Assert invalid_prod_replicas fails
+      ansible.builtin.assert:
+        that:
+          - policy_valid is sameas false
+          - "'prod_replicas_below_minimum' in policy_violations"
+
+    - name: Check invalid_root_uid
+      ansible.builtin.include_tasks: code.yaml
+      vars:
+        candidate_service: "{{ policy_cases[5].service }}"
+
+    - name: Assert invalid_root_uid fails
+      ansible.builtin.assert:
+        that:
+          - policy_valid is sameas false
+          - "'root_user_disallowed' in policy_violations"
+
+    - name: Check invalid_empty_tag
+      ansible.builtin.include_tasks: code.yaml
+      vars:
+        candidate_service: "{{ policy_cases[6].service }}"
+
+    - name: Assert invalid_empty_tag fails
+      ansible.builtin.assert:
+        that:
+          - policy_valid is sameas false
+          - "'empty_image_tag' in policy_violations"

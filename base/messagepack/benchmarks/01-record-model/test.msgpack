@@ -1,0 +1,19 @@
+# Test harness vectors verifying code.msgpack and failure-state frame encoding
+# Vector 1: Verify code.msgpack root tag = 0x8a (10 map entries), status = "pass", error_message = 0xc0 (nil)
+
+# Vector 2: Failure record with populated error_message ("io error") and empty sample array (0x90)
+85                                           # fixmap (5 entries)
+  ae 736368656d615f76657273696f6e            # fixstr "schema_version" (14)
+  01                                         # positive fixint 1
+
+  a8 6c616e6775616765                        # fixstr "language" (8)
+  a4 72757374                                # fixstr "rust" (4)
+
+  a6 737461747573                            # fixstr "status" (6)
+  ad 72756e74696d655f6572726f72              # fixstr "runtime_error" (13)
+
+  b3 73616d706c655f6d6963726f7365636f6e6473  # fixstr "sample_microseconds" (19)
+  90                                         # fixarray (0 elements)
+
+  ad 6572726f725f6d657373616765              # fixstr "error_message" (13)
+  a8 696f206572726f72                        # fixstr "io error" (8)

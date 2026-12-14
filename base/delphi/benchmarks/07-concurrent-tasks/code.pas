@@ -9,7 +9,7 @@ procedure RunConcurrentTasks(const BaseUrl, JobsPath: string; Concurrency: SizeI
 implementation
 
 uses
-  SysUtils, Classes, SyncObjs, Math,
+  ctypes, SysUtils, Classes, SyncObjs, Math,
   Sockets, BaseUnix, NetDB;
 
 type
@@ -30,6 +30,7 @@ type
   public
     HostIpNetOrder: cuint32;
     Port: Word;
+    BasePath: string;
     HostHeader: string;
     Jobs: array of TJobSpec;
     Results: array of TJobResult;
@@ -162,9 +163,9 @@ begin
   Result := False;
 end;
 
-procedure ParseBaseUrl(const BaseUrl: string; out Host: string; out Port: Word; out HostHeader: string);
+procedure ParseBaseUrl(const BaseUrl: string; out Host: string; out Port: Word; out BasePath, HostHeader: string);
 var
-  Work, Authority, PortStr: string;
+  Work, Authority, PortStr, RawPath: string;
   SlashPos, ColonPos: SizeInt;
 begin
   Work := BaseUrl;
@@ -172,9 +173,18 @@ begin
     Delete(Work, 1, 7);
   SlashPos := Pos('/', Work);
   if SlashPos > 0 then
-    Authority := Copy(Work, 1, SlashPos - 1)
+  begin
+    Authority := Copy(Work, 1, SlashPos - 1);
+    RawPath := Copy(Work, SlashPos, Length(Work) - SlashPos + 1);
+    while (Length(RawPath) > 0) and (RawPath[Length(RawPath)] = '/') do
+      SetLength(RawPath, Length(RawPath) - 1);
+    BasePath := RawPath;
+  end
   else
+  begin
     Authority := Work;
+    BasePath := '';
+  end;
 
   ColonPos := Pos(':', Authority);
   if ColonPos > 0 then
@@ -312,7 +322,7 @@ begin
         Exit;
     end;
 
-    Req := 'GET /job/' + PercentEncode(Job.Id) + ' HTTP/1.1'#13#10 +
+    Req := 'GET ' + Shared.BasePath + '/job/' + PercentEncode(Job.Id) + ' HTTP/1.1'#13#10 +
            'Host: ' + Shared.HostHeader + #13#10 +
            'Connection: close'#13#10#13#10;
     Sent := 0;
@@ -483,7 +493,7 @@ end;
 
 procedure RunConcurrentTasks(const BaseUrl, JobsPath: string; Concurrency: SizeInt);
 var
-  Host, HostHeader, Line, IdPart, TimeoutPart: string;
+  Host, BasePath, HostHeader, Line, IdPart, TimeoutPart: string;
   Port: Word;
   IpNetOrder: cuint32;
   JobCount, WorkerCount, I, SpPos: SizeInt;
@@ -492,7 +502,7 @@ var
   Workers: array of TJobWorker;
   Completed, Failed, Checksum: Int64;
 begin
-  ParseBaseUrl(BaseUrl, Host, Port, HostHeader);
+  ParseBaseUrl(BaseUrl, Host, Port, BasePath, HostHeader);
   if not ParseIpv4Host(Host, IpNetOrder) then
   begin
     WriteLn(ErrOutput, 'Failed to resolve host: ', Host);
@@ -503,6 +513,7 @@ begin
   try
     Shared.HostIpNetOrder := IpNetOrder;
     Shared.Port := Port;
+    Shared.BasePath := BasePath;
     Shared.HostHeader := HostHeader;
 
     Lines := TStringList.Create;

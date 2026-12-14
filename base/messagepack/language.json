@@ -1,0 +1,11 @@
+{
+  "slug": "messagepack",
+  "name": "MessagePack",
+  "category": "standard",
+  "tags": ["binary_serialization", "data_serialization", "standard_library"],
+  "entry": "test.msgpack",
+  "codeEntry": "code.msgpack",
+  "testEntry": "test.msgpack",
+  "versionCommand": ["msgpack2json", "-v"],
+  "runCommand": ["msgpack2json", "-d", "-i", "{source}"]
+}

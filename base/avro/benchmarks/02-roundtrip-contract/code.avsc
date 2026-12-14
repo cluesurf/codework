@@ -1,0 +1,47 @@
+{
+  "type": "record",
+  "name": "RoundtripContractEnvelope",
+  "namespace": "surf.code.contract",
+  "doc": "Wire contract wrapping a BenchmarkResult submission and validation outcome.",
+  "fields": [
+    { "name": "request_id", "type": "string" },
+    { "name": "schema_fingerprint_sha256", "type": "string" },
+    {
+      "name": "outcome",
+      "type": [
+        {
+          "type": "record",
+          "name": "AcceptedPayload",
+          "fields": [
+            { "name": "language", "type": "string" },
+            { "name": "benchmark", "type": "string" },
+            { "name": "median_microseconds", "type": ["null", "long"], "default": null },
+            { "name": "sample_microseconds", "type": { "type": "array", "items": "long" } },
+            { "name": "error_message", "type": ["null", "string"], "default": null }
+          ]
+        },
+        {
+          "type": "record",
+          "name": "RejectedPayload",
+          "fields": [
+            {
+              "name": "error_code",
+              "type": {
+                "type": "enum",
+                "name": "ValidationErrorCode",
+                "symbols": [
+                  "INVALID_STATUS",
+                  "NEGATIVE_DURATION",
+                  "SCHEMA_MISMATCH",
+                  "MISSING_REQUIRED_FIELD"
+                ]
+              }
+            },
+            { "name": "field_path", "type": "string" },
+            { "name": "detail", "type": "string" }
+          ]
+        }
+      ]
+    }
+  ]
+}

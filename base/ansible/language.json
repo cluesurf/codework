@@ -1,0 +1,12 @@
+{
+  "slug": "ansible",
+  "name": "Ansible",
+  "category": "standard",
+  "domainPack": "pack-infra-config",
+  "tags": ["declarative", "imperative", "interpreted", "standard_library"],
+  "entry": "test.yaml",
+  "codeEntry": "code.yaml",
+  "testEntry": "test.yaml",
+  "versionCommand": ["ansible-playbook", "--version"],
+  "runCommand": ["ansible-playbook", "-i", "localhost,", "-c", "local", "{source}"]
+}

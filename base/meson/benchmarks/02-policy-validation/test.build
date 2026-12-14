@@ -1,0 +1,7 @@
+foreach c : policy_cases
+  res = policy_results[c['name']]
+  assert(res['valid'] == c['expect_valid'], 'unexpected validity for ' + c['name'])
+  assert(res['violations'] == c['expect_violations'], 'unexpected violations for ' + c['name'])
+endforeach
+
+message('pass')

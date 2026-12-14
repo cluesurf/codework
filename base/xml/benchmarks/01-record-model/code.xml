@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<benchmarkResult
+  xmlns="https://code.surf/schema/benchmark/v1"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  schemaVersion="1">
+  <machine slug="workstation-arm64">
+    <label>Workstation ARM64</label>
+    <processor>Apple M-series</processor>
+    <architecture>arm64</architecture>
+    <operatingSystem>darwin</operatingSystem>
+    <memoryGigabytes>64</memoryGigabytes>
+    <coreCount>16</coreCount>
+  </machine>
+  <language>rust</language>
+  <benchmark>02-prime-sieve</benchmark>
+  <status>pass</status>
+  <toolchainVersion>rustc 1.84.0</toolchainVersion>
+  <timings unit="microseconds">
+    <build>97300</build>
+    <median>3369</median>
+    <minimum>3340</minimum>
+    <maximum>3442</maximum>
+    <mean>3384</mean>
+    <standardDeviation>36</standardDeviation>
+    <samples>
+      <sample>3340</sample>
+      <sample>3361</sample>
+      <sample>3369</sample>
+      <sample>3408</sample>
+      <sample>3442</sample>
+    </samples>
+  </timings>
+  <peakMemoryKilobytes>2976</peakMemoryKilobytes>
+  <errorMessage xsi:nil="true"/>
+</benchmarkResult>

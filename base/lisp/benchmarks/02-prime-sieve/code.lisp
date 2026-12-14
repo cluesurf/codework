@@ -1,0 +1,20 @@
+(defun sieve-primes (limit)
+  (if (< limit 2)
+      (values 0 0 0)
+      (let ((is-prime (make-array (1+ limit) :element-type 'bit :initial-element 1)))
+        (setf (sbit is-prime 0) 0)
+        (setf (sbit is-prime 1) 0)
+        (loop for p from 2
+              while (<= (* p p) limit)
+              do (when (= (sbit is-prime p) 1)
+                   (loop for m from (* p p) to limit by p
+                         do (setf (sbit is-prime m) 0))))
+        (let ((count 0)
+              (last-prime 0)
+              (total 0))
+          (loop for n from 2 to limit
+                do (when (= (sbit is-prime n) 1)
+                     (incf count)
+                     (setf last-prime n)
+                     (incf total n)))
+          (values count last-prime total)))))

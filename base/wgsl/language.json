@@ -1,0 +1,12 @@
+{
+  "slug": "wgsl",
+  "name": "WGSL",
+  "category": "standard",
+  "tags": ["gpu", "simd", "aot", "standard_library"],
+  "entry": "test.wgsl",
+  "codeEntry": "code.wgsl",
+  "testEntry": "test.wgsl",
+  "versionCommand": ["naga", "--version"],
+  "buildCommand": ["naga", "{code}", "{buildDirectory}/code.spv"],
+  "runCommand": ["naga", "{source}", "{buildDirectory}/test.spv"]
+}

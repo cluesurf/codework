@@ -1,0 +1,11 @@
+{
+  "slug": "wit",
+  "name": "WebAssembly WIT",
+  "category": "standard",
+  "tags": ["interface_definition", "schema", "webassembly", "aot"],
+  "entry": "test.wit",
+  "codeEntry": "code.wit",
+  "testEntry": "test.wit",
+  "versionCommand": ["wasm-tools", "--version"],
+  "runCommand": ["wasm-tools", "component", "wit", "{benchmarkDirectory}"]
+}

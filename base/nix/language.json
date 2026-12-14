@@ -1,0 +1,12 @@
+{
+  "slug": "nix",
+  "name": "Nix expressions",
+  "category": "standard",
+  "domainPack": "pack-infra-config",
+  "tags": ["declarative", "functional", "lazy", "interpreted", "garbage_collected", "standard_library"],
+  "entry": "test.nix",
+  "codeEntry": "code.nix",
+  "testEntry": "test.nix",
+  "versionCommand": ["nix", "--version"],
+  "runCommand": ["nix-instantiate", "--eval", "--strict", "--json", "{source}"]
+}

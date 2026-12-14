@@ -1,0 +1,11 @@
+{
+  "slug": "xml",
+  "name": "XML",
+  "category": "standard",
+  "tags": ["data_serialization", "markup", "schema", "standard_library"],
+  "entry": "test.xml",
+  "codeEntry": "code.xml",
+  "testEntry": "test.xml",
+  "versionCommand": ["xmllint", "--version"],
+  "runCommand": ["xmllint", "--noout", "{code}", "{source}"]
+}

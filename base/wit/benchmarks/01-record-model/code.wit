@@ -1,0 +1,41 @@
+package codework:benchmark@0.1.0;
+
+interface model {
+    enum result-status {
+        pass,
+        build-error,
+        runtime-error,
+        output-mismatch,
+        toolchain-missing,
+        missing-implementation,
+    }
+
+    record machine-metadata {
+        slug: string,
+        label: string,
+        processor: string,
+        architecture: string,
+        operating-system: string,
+        memory-gigabytes: u32,
+        core-count: u16,
+    }
+
+    record benchmark-result {
+        schema-version: u16,
+        machine: machine-metadata,
+        language: string,
+        benchmark: string,
+        status: result-status,
+        toolchain-version: option<string>,
+        build-microseconds: option<u64>,
+        binary-bytes: option<u64>,
+        median-microseconds: option<u64>,
+        minimum-microseconds: option<u64>,
+        maximum-microseconds: option<u64>,
+        mean-microseconds: option<u64>,
+        standard-deviation-microseconds: option<u64>,
+        sample-microseconds: list<u64>,
+        peak-memory-kilobytes: option<u64>,
+        error-message: option<string>,
+    }
+}

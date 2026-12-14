@@ -1,0 +1,59 @@
+{{- $env := default "dev" .Values.environment -}}
+{{- $defaults := dict
+    "name" "web-api"
+    "port" 8080
+    "replicas" 1
+    "memoryLimitMb" 512
+    "healthcheck" (dict "path" "/healthz" "intervalSeconds" 10 "timeoutSeconds" 2 "retries" 3)
+-}}
+{{- $presets := dict
+    "dev" (dict
+      "replicas" 1
+      "memoryLimitMb" 512
+      "healthcheck" (dict "intervalSeconds" 15 "retries" 3)
+    )
+    "prod" (dict
+      "replicas" 3
+      "memoryLimitMb" 2048
+      "healthcheck" (dict "intervalSeconds" 5 "retries" 5)
+    )
+-}}
+{{- if not (hasKey $presets $env) -}}
+  {{- fail (printf "unknown environment: %s" $env) -}}
+{{- end -}}
+{{- $preset := index $presets $env -}}
+{{- $overrides := default (dict) .Values.overrides -}}
+{{- $resolved := merge (deepCopy $overrides) (deepCopy $preset) (deepCopy $defaults) -}}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $resolved.name }}
+  labels:
+    app: {{ $resolved.name }}
+    environment: {{ $env }}
+spec:
+  replicas: {{ $resolved.replicas }}
+  selector:
+    matchLabels:
+      app: {{ $resolved.name }}
+  template:
+    metadata:
+      labels:
+        app: {{ $resolved.name }}
+        environment: {{ $env }}
+    spec:
+      containers:
+        - name: {{ $resolved.name }}
+          image: ghcr.io/example/web-api:v1.4.2
+          ports:
+            - containerPort: {{ $resolved.port }}
+          resources:
+            limits:
+              memory: {{ printf "%vMi" $resolved.memoryLimitMb }}
+          readinessProbe:
+            httpGet:
+              path: {{ $resolved.healthcheck.path }}
+              port: {{ $resolved.port }}
+            periodSeconds: {{ $resolved.healthcheck.intervalSeconds }}
+            timeoutSeconds: {{ $resolved.healthcheck.timeoutSeconds }}
+            failureThreshold: {{ $resolved.healthcheck.retries }}

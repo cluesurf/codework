@@ -1,0 +1,37 @@
+{
+  // Contract describing JSON5 to canonical JSON roundtrip rules
+  contract: 'benchmark-result-roundtrip',
+  schema_version: 1,
+  normalization_rules: {
+    strip_comments: true,
+    quote_all_keys: true,
+    normalize_hex_integers: true,
+    remove_trailing_commas: true,
+    reject_non_finite_numbers: true,
+  },
+  required_fields: [
+    'schema_version',
+    'machine',
+    'language',
+    'benchmark',
+    'status',
+    'sample_microseconds',
+    'error_message',
+  ],
+  status_enum: [
+    'pass',
+    'build_error',
+    'runtime_error',
+    'output_mismatch',
+    'toolchain_missing',
+    'missing_implementation',
+  ],
+  integer_timing_fields: [
+    'build_microseconds',
+    'median_microseconds',
+    'minimum_microseconds',
+    'maximum_microseconds',
+    'mean_microseconds',
+    'standard_deviation_microseconds',
+  ],
+}

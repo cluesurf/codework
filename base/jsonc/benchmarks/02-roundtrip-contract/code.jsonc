@@ -1,0 +1,30 @@
+{
+  // Roundtrip contract for JSONC comment stripping and schema checking
+  "contract_version": 1,
+  "parser_rules": {
+    "allow_line_comments": true,
+    "allow_block_comments": true,
+    "allow_trailing_commas": false,
+    "require_double_quoted_keys": true,
+    "preserve_string_slashes": true
+  },
+  "record_contract": {
+    "required_keys": [
+      "schema_version",
+      "machine",
+      "language",
+      "benchmark",
+      "status",
+      "sample_microseconds",
+      "error_message"
+    ],
+    "status_values": [
+      "pass",
+      "build_error",
+      "runtime_error",
+      "output_mismatch",
+      "toolchain_missing",
+      "missing_implementation"
+    ]
+  }
+}

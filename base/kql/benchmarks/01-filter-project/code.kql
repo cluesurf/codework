@@ -1,0 +1,4 @@
+BenchmarkResults
+| where status == "pass" and median_microseconds < 50000
+| project language, benchmark, median_microseconds
+| order by median_microseconds asc, language asc, benchmark asc

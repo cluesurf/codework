@@ -1,0 +1,11 @@
+{
+  "slug": "sparql",
+  "name": "SPARQL",
+  "category": "standard",
+  "tags": ["single_threaded", "garbage_collected", "jit", "standard_library"],
+  "entry": "test.sh",
+  "codeEntry": "code.rq",
+  "testEntry": "test.sh",
+  "versionCommand": ["arq", "--version"],
+  "runCommand": ["sh", "{source}", "{code}"]
+}

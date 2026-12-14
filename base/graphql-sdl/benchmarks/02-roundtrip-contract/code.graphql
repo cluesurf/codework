@@ -1,0 +1,86 @@
+scalar UInt64
+
+enum ResultStatus {
+  PASS
+  BUILD_ERROR
+  RUNTIME_ERROR
+  OUTPUT_MISMATCH
+  TOOLCHAIN_MISSING
+  MISSING_IMPLEMENTATION
+}
+
+enum ValidationErrorCode {
+  INVALID_STATUS
+  NEGATIVE_DURATION
+  MISSING_MACHINE
+  EMPTY_SAMPLES_ON_PASS
+  UNEXPECTED_ERROR_ON_PASS
+}
+
+input MachineMetadataInput {
+  slug: String!
+  label: String!
+  processor: String!
+  architecture: String!
+  operatingSystem: String!
+  memoryGigabytes: Int!
+  coreCount: Int!
+}
+
+input BenchmarkResultInput {
+  schemaVersion: Int!
+  machine: MachineMetadataInput!
+  language: String!
+  benchmark: String!
+  status: ResultStatus!
+  medianMicroseconds: UInt64
+  sampleMicroseconds: [UInt64!]!
+  errorMessage: String
+}
+
+type MachineMetadata {
+  slug: String!
+  label: String!
+  processor: String!
+  architecture: String!
+  operatingSystem: String!
+  memoryGigabytes: Int!
+  coreCount: Int!
+}
+
+type BenchmarkResult {
+  schemaVersion: Int!
+  machine: MachineMetadata!
+  language: String!
+  benchmark: String!
+  status: ResultStatus!
+  medianMicroseconds: UInt64
+  sampleMicroseconds: [UInt64!]!
+  errorMessage: String
+}
+
+type ValidationIssue {
+  code: ValidationErrorCode!
+  fieldPath: String!
+  detail: String!
+}
+
+type AcceptedBenchmarkResult {
+  valid: Boolean!
+  payload: BenchmarkResult!
+}
+
+type RejectedBenchmarkResult {
+  valid: Boolean!
+  issues: [ValidationIssue!]!
+}
+
+union RoundtripOutcome = AcceptedBenchmarkResult | RejectedBenchmarkResult
+
+type Query {
+  schemaVersion: Int!
+}
+
+type Mutation {
+  roundtripBenchmarkResult(input: BenchmarkResultInput!): RoundtripOutcome!
+}

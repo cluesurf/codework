@@ -1,0 +1,5 @@
+sort(
+  avg by (language) (
+    benchmark_median_microseconds{status="pass"}
+  )
+)

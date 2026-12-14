@@ -1,0 +1,4 @@
+{"record_type":"contract_header","schema_version":1,"delimiter":"\\n","encoding":"utf-8","allow_blank_lines":false}
+{"record_type":"field_rule","field":"status","type":"enum","values":["pass","build_error","runtime_error","output_mismatch","toolchain_missing","missing_implementation"]}
+{"record_type":"field_rule","field":"sample_microseconds","type":"array<uint64>","required":true}
+{"record_type":"field_rule","field":"error_message","type":"string|null","required":true}

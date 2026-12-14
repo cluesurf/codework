@@ -1,0 +1,108 @@
+{
+  "schema": "code.json",
+  "cases": [
+    {
+      "name": "valid_pass_result",
+      "expect_valid": true,
+      "payload": {
+        "schema_version": 1,
+        "machine": {
+          "slug": "linux-x64-ci",
+          "label": "Linux x64",
+          "processor": "AMD EPYC",
+          "architecture": "x64",
+          "operating_system": "linux",
+          "memory_gigabytes": 32,
+          "core_count": 8
+        },
+        "language": "go",
+        "benchmark": "02-prime-sieve",
+        "status": "pass",
+        "toolchain_version": "go1.23.4",
+        "build_microseconds": 142000,
+        "median_microseconds": 5120,
+        "minimum_microseconds": 5080,
+        "maximum_microseconds": 5210,
+        "mean_microseconds": 5136,
+        "standard_deviation_microseconds": 48,
+        "sample_microseconds": [5080, 5110, 5120, 5160, 5210],
+        "peak_memory_kilobytes": 6400,
+        "error_message": null
+      }
+    },
+    {
+      "name": "valid_error_result",
+      "expect_valid": true,
+      "payload": {
+        "schema_version": 1,
+        "machine": {
+          "slug": "linux-x64-ci",
+          "label": "Linux x64",
+          "processor": "AMD EPYC",
+          "architecture": "x64",
+          "operating_system": "linux",
+          "memory_gigabytes": 32,
+          "core_count": 8
+        },
+        "language": "go",
+        "benchmark": "02-prime-sieve",
+        "status": "build_error",
+        "toolchain_version": "go1.23.4",
+        "build_microseconds": null,
+        "median_microseconds": null,
+        "minimum_microseconds": null,
+        "maximum_microseconds": null,
+        "mean_microseconds": null,
+        "standard_deviation_microseconds": null,
+        "sample_microseconds": [],
+        "peak_memory_kilobytes": null,
+        "error_message": "undefined symbol sievePrimes"
+      }
+    },
+    {
+      "name": "invalid_unknown_status",
+      "expect_valid": false,
+      "reason": "status must belong to ResultStatus enum",
+      "payload": {
+        "schema_version": 1,
+        "machine": {
+          "slug": "linux-x64-ci",
+          "label": "Linux x64",
+          "processor": "AMD EPYC",
+          "architecture": "x64",
+          "operating_system": "linux",
+          "memory_gigabytes": 32,
+          "core_count": 8
+        },
+        "language": "go",
+        "benchmark": "02-prime-sieve",
+        "status": "skipped",
+        "sample_microseconds": [],
+        "error_message": null
+      }
+    },
+    {
+      "name": "invalid_negative_microseconds",
+      "expect_valid": false,
+      "reason": "sample_microseconds entries must be non-negative integers",
+      "payload": {
+        "schema_version": 1,
+        "machine": {
+          "slug": "linux-x64-ci",
+          "label": "Linux x64",
+          "processor": "AMD EPYC",
+          "architecture": "x64",
+          "operating_system": "linux",
+          "memory_gigabytes": 32,
+          "core_count": 8
+        },
+        "language": "go",
+        "benchmark": "02-prime-sieve",
+        "status": "pass",
+        "median_microseconds": -12,
+        "sample_microseconds": [-12],
+        "error_message": null
+      }
+    }
+  ]
+}

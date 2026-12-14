@@ -1,0 +1,34 @@
+let $tab := codepoints-to-string(9)
+let $start := 'term'
+let $edges := /suite/dependencies/edge
+let $machine := /suite/machines/machine[
+  @machine_id = /suite/language_machines/assignment[@language = $start]/@machine_id
+]
+let $initial := map {
+  'frontier': ($start),
+  'depths': map { $start: 0 }
+}
+let $final := fold-left(
+  1 to count($edges),
+  $initial,
+  function($state, $depth) {
+    let $frontier := $state?frontier
+    let $depths := $state?depths
+    let $next := distinct-values(
+      $edges[@source = $frontier]/string(@target)[not(map:contains($depths, .))]
+    )
+    let $updated_depths := fold-left(
+      $next,
+      $depths,
+      function($accumulator, $target) { map:put($accumulator, $target, $depth) }
+    )
+    return map {
+      'frontier': $next,
+      'depths': $updated_depths
+    }
+  }
+)
+let $depths := $final?depths
+let $targets := map:keys($depths)[. != $start]
+for $target in sort($targets, (), function($name) { ($depths($name), $name) })
+return concat($start, $tab, $machine/@host, $tab, $machine/@architecture, $tab, $target, $tab, $depths($target))

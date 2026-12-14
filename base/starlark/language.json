@@ -1,0 +1,12 @@
+{
+  "slug": "starlark",
+  "name": "Bazel Starlark",
+  "category": "standard",
+  "domainPack": "pack-infra-config",
+  "tags": ["declarative", "imperative", "deterministic", "build", "garbage_collected", "interpreted", "standard_library"],
+  "entry": "test.bzl",
+  "codeEntry": "code.bzl",
+  "testEntry": "test.bzl",
+  "versionCommand": ["starlark", "--version"],
+  "runCommand": ["starlark", "{source}"]
+}

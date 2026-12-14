@@ -1,0 +1,11 @@
+{
+  "slug": "plsql",
+  "name": "PL/SQL",
+  "category": "standard",
+  "tags": ["single_threaded", "interpreted", "standard_library"],
+  "entry": "test.sql",
+  "codeEntry": "code.sql",
+  "testEntry": "test.sql",
+  "versionCommand": ["sqlplus", "-V"],
+  "runCommand": ["sqlplus", "-S", "/nolog", "@{source}"]
+}

@@ -1,0 +1,43 @@
+CodeworkBenchmarkModel DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+ResultStatus ::= ENUMERATED {
+    pass                  (0),
+    buildError            (1),
+    runtimeError          (2),
+    outputMismatch        (3),
+    toolchainMissing      (4),
+    missingImplementation (5)
+}
+
+MachineMetadata ::= SEQUENCE {
+    slug              UTF8String (SIZE (1..128)),
+    label             UTF8String (SIZE (1..128)),
+    processor         UTF8String (SIZE (1..128)),
+    architecture      UTF8String (SIZE (1..32)),
+    operatingSystem   UTF8String (SIZE (1..32)),
+    memoryGigabytes   INTEGER (1..65536),
+    coreCount         INTEGER (1..4096)
+}
+
+SampleList ::= SEQUENCE OF INTEGER (0..MAX)
+
+BenchmarkResult ::= SEQUENCE {
+    schemaVersion                INTEGER (1..1),
+    machine                      MachineMetadata,
+    language                     UTF8String (SIZE (1..64)),
+    benchmark                    UTF8String (SIZE (1..64)),
+    status                       ResultStatus,
+    toolchainVersion             UTF8String OPTIONAL,
+    buildMicroseconds            INTEGER (0..MAX) OPTIONAL,
+    binaryBytes                  INTEGER (0..MAX) OPTIONAL,
+    medianMicroseconds           INTEGER (0..MAX) OPTIONAL,
+    minimumMicroseconds          INTEGER (0..MAX) OPTIONAL,
+    maximumMicroseconds          INTEGER (0..MAX) OPTIONAL,
+    meanMicroseconds             INTEGER (0..MAX) OPTIONAL,
+    standardDeviationMicroseconds INTEGER (0..MAX) OPTIONAL,
+    sampleMicroseconds           SampleList,
+    peakMemoryKilobytes          INTEGER (0..MAX) OPTIONAL,
+    errorMessage                 UTF8String OPTIONAL
+}
+
+END

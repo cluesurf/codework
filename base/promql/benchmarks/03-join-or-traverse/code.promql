@@ -1,0 +1,5 @@
+sort(
+  benchmark_median_microseconds{status="pass"}
+  * on (machine_id) group_left (host, architecture)
+  machine_metadata
+)

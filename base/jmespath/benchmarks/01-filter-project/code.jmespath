@@ -1,0 +1,11 @@
+sort_by(
+  sort_by(
+    results[?status == 'pass' && median_microseconds < `50000`],
+    &language
+  ),
+  &median_microseconds
+)[*].{
+  language: language,
+  benchmark: benchmark,
+  median_microseconds: median_microseconds
+}

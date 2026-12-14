@@ -1,0 +1,41 @@
+stages:
+  - compile
+  - test
+  - package
+
+compile:
+  stage: compile
+  image: alpine:3.20
+  script:
+    - mkdir -p build
+    - cc -O2 -o build/app.bin src/main.c
+  artifacts:
+    paths:
+      - build/app.bin
+
+test:
+  stage: test
+  image: alpine:3.20
+  needs:
+    - job: compile
+      artifacts: true
+  script:
+    - ./build/app.bin --self-test tests/suite.json > build/test-report.json
+  artifacts:
+    paths:
+      - build/test-report.json
+
+package:
+  stage: package
+  image: alpine:3.20
+  needs:
+    - job: compile
+      artifacts: true
+    - job: test
+      artifacts: true
+  script:
+    - mkdir -p dist
+    - tar -czf dist/service-1.0.0.tar.gz build/app.bin build/test-report.json
+  artifacts:
+    paths:
+      - dist/service-1.0.0.tar.gz

@@ -1,0 +1,11 @@
+{
+  "slug": "sas",
+  "name": "SAS",
+  "category": "standard",
+  "tags": ["statistical", "interpreted", "standard_library"],
+  "entry": "test.sas",
+  "codeEntry": "code.sas",
+  "testEntry": "test.sas",
+  "versionCommand": ["sas", "-version"],
+  "runCommand": ["sas", "-nodms", "-batch", "-sysin", "{source}"]
+}

@@ -1,0 +1,11 @@
+{
+  "slug": "json",
+  "name": "JSON",
+  "category": "standard",
+  "tags": ["data_serialization", "schema", "standard_library"],
+  "entry": "test.json",
+  "codeEntry": "code.json",
+  "testEntry": "test.json",
+  "versionCommand": ["jq", "--version"],
+  "runCommand": ["jq", "-e", ".", "{code}", "{source}"]
+}

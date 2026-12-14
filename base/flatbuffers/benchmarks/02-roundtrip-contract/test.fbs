@@ -1,0 +1,17 @@
+include "code.fbs";
+
+namespace Codework.Contract.Test;
+
+table RoundtripVector {
+  case_id: string (required);
+  payload: Codework.Contract.BenchmarkResult;
+  expect_valid: bool = true;
+  expected_errors: [Codework.Contract.ValidationErrorCode];
+  raw_corrupt_bytes: [ubyte];
+}
+
+table RoundtripConformanceSuite {
+  vectors: [RoundtripVector];
+}
+
+root_type RoundtripConformanceSuite;

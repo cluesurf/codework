@@ -1,0 +1,65 @@
+syntax = "proto3";
+
+package codework.contract.v1;
+
+enum ResultStatus {
+  RESULT_STATUS_UNSPECIFIED = 0;
+  RESULT_STATUS_PASS = 1;
+  RESULT_STATUS_BUILD_ERROR = 2;
+  RESULT_STATUS_RUNTIME_ERROR = 3;
+  RESULT_STATUS_OUTPUT_MISMATCH = 4;
+  RESULT_STATUS_TOOLCHAIN_MISSING = 5;
+  RESULT_STATUS_MISSING_IMPLEMENTATION = 6;
+}
+
+enum ValidationErrorCode {
+  VALIDATION_ERROR_CODE_UNSPECIFIED = 0;
+  VALIDATION_ERROR_CODE_INVALID_STATUS = 1;
+  VALIDATION_ERROR_CODE_MISSING_MACHINE = 2;
+  VALIDATION_ERROR_CODE_MISSING_LANGUAGE = 3;
+  VALIDATION_ERROR_CODE_EMPTY_SAMPLES_ON_PASS = 4;
+  VALIDATION_ERROR_CODE_UNEXPECTED_ERROR_ON_PASS = 5;
+  VALIDATION_ERROR_CODE_UNKNOWN_SCHEMA_VERSION = 6;
+}
+
+message MachineMetadata {
+  string slug = 1;
+  string label = 2;
+  string processor = 3;
+  string architecture = 4;
+  string operating_system = 5;
+  uint32 memory_gigabytes = 6;
+  uint32 core_count = 7;
+}
+
+message BenchmarkResult {
+  uint32 schema_version = 1;
+  MachineMetadata machine = 2;
+  string language = 3;
+  string benchmark = 4;
+  ResultStatus status = 5;
+  optional uint64 median_microseconds = 6;
+  repeated uint64 sample_microseconds = 7;
+  optional string error_message = 8;
+}
+
+message ValidationIssue {
+  ValidationErrorCode code = 1;
+  string field_path = 2;
+  string detail = 3;
+}
+
+message RoundtripRequest {
+  BenchmarkResult payload = 1;
+}
+
+message RoundtripResponse {
+  bool valid = 1;
+  optional BenchmarkResult canonical_payload = 2;
+  repeated ValidationIssue issues = 3;
+}
+
+service BenchmarkContractService {
+  rpc ValidateResult(RoundtripRequest) returns (RoundtripResponse);
+  rpc RoundtripResult(RoundtripRequest) returns (RoundtripResponse);
+}

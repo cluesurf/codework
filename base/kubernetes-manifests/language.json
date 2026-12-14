@@ -1,0 +1,12 @@
+{
+  "slug": "kubernetes-manifests",
+  "name": "Kubernetes manifests",
+  "category": "standard",
+  "domainPack": "pack-infra-config",
+  "tags": ["declarative", "configuration", "policy", "standard_library"],
+  "entry": "test.sh",
+  "codeEntry": "code.yaml",
+  "testEntry": "test.sh",
+  "versionCommand": ["kubectl", "version", "--client"],
+  "runCommand": ["sh", "{source}", "{code}"]
+}

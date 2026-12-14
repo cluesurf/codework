@@ -1,0 +1,52 @@
+- name: Define deterministic 3-stage build DAG
+  ansible.builtin.set_fact:
+    dag_stages:
+      compile:
+        depends_on: []
+        inputs:
+          - src/main.c
+          - src/config.h
+        outputs:
+          - build/app.bin
+        command: cc -O2 -o build/app.bin src/main.c
+      test:
+        depends_on:
+          - compile
+        inputs:
+          - build/app.bin
+          - tests/suite.json
+        outputs:
+          - build/test-report.json
+        command: ./build/app.bin --self-test tests/suite.json > build/test-report.json
+      package:
+        depends_on:
+          - compile
+          - test
+        inputs:
+          - build/app.bin
+          - build/test-report.json
+        outputs:
+          - dist/service-1.0.0.tar.gz
+        command: tar -czf dist/service-1.0.0.tar.gz build/app.bin build/test-report.json
+
+- name: Initialize topological order accumulator
+  ansible.builtin.set_fact:
+    dag_execution_order: []
+    dag_available_artifacts:
+      - src/main.c
+      - src/config.h
+      - tests/suite.json
+
+- name: Execute stages in dependency order
+  ansible.builtin.set_fact:
+    dag_execution_order: "{{ dag_execution_order + [stage_name] }}"
+    dag_available_artifacts: "{{ dag_available_artifacts + dag_stages[stage_name].outputs }}"
+  when:
+    - dag_stages[stage_name].depends_on | difference(dag_execution_order) | length == 0
+    - dag_stages[stage_name].inputs | difference(dag_available_artifacts) | length == 0
+  loop:
+    - compile
+    - test
+    - package
+  loop_control:
+    loop_var: stage_name

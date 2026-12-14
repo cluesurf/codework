@@ -1,0 +1,11 @@
+{
+  "slug": "stata",
+  "name": "Stata",
+  "category": "standard",
+  "tags": ["statistical", "interpreted", "standard_library"],
+  "entry": "test.do",
+  "codeEntry": "code.do",
+  "testEntry": "test.do",
+  "versionCommand": ["stata-mp", "-q", "-e", "about"],
+  "runCommand": ["stata-mp", "-b", "do", "{source}"]
+}

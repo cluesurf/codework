@@ -1,0 +1,50 @@
+CodeworkBenchmarkModelTest DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+IMPORTS
+    BenchmarkResult,
+    MachineMetadata,
+    ResultStatus
+    FROM CodeworkBenchmarkModel;
+
+defaultMachine MachineMetadata ::= {
+    slug            "workstation-arm64",
+    label           "Workstation ARM64",
+    processor       "Apple M-series",
+    architecture    "arm64",
+    operatingSystem "darwin",
+    memoryGigabytes 64,
+    coreCount       16
+}
+
+passRecord BenchmarkResult ::= {
+    schemaVersion                1,
+    machine                      defaultMachine,
+    language                     "rust",
+    benchmark                    "02-prime-sieve",
+    status                       pass,
+    toolchainVersion             "rustc 1.84.0",
+    buildMicroseconds            97300,
+    binaryBytes                  412672,
+    medianMicroseconds           3369,
+    minimumMicroseconds          3340,
+    maximumMicroseconds          3442,
+    meanMicroseconds             3384,
+    standardDeviationMicroseconds 36,
+    sampleMicroseconds           { 3340, 3361, 3369, 3408, 3442 },
+    peakMemoryKilobytes          2976
+}
+
+errorRecord BenchmarkResult ::= {
+    schemaVersion       1,
+    machine             defaultMachine,
+    language            "rust",
+    benchmark           "05-matrix-multiplication",
+    status              runtimeError,
+    toolchainVersion    "rustc 1.84.0",
+    buildMicroseconds   104200,
+    sampleMicroseconds  {},
+    peakMemoryKilobytes 1920,
+    errorMessage        "input matrix file missing"
+}
+
+END

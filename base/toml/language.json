@@ -1,0 +1,11 @@
+{
+  "slug": "toml",
+  "name": "TOML",
+  "category": "standard",
+  "tags": ["data_serialization", "configuration", "standard_library"],
+  "entry": "test.toml",
+  "codeEntry": "code.toml",
+  "testEntry": "test.toml",
+  "versionCommand": ["taplo", "--version"],
+  "runCommand": ["taplo", "lint", "{code}", "{source}"]
+}

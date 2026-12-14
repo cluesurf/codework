@@ -1,0 +1,11 @@
+{
+  "slug": "gremlin",
+  "name": "Gremlin",
+  "category": "standard",
+  "tags": ["single_threaded", "garbage_collected", "jit", "standard_library"],
+  "entry": "test.groovy",
+  "codeEntry": "code.groovy",
+  "testEntry": "test.groovy",
+  "versionCommand": ["gremlin", "--version"],
+  "runCommand": ["gremlin", "-e", "{source}", "{code}"]
+}

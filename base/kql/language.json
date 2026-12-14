@@ -1,0 +1,11 @@
+{
+  "slug": "kql",
+  "name": "KQL",
+  "category": "standard",
+  "tags": ["distributed", "multithreaded", "interpreted", "standard_library"],
+  "entry": "test.sh",
+  "codeEntry": "code.kql",
+  "testEntry": "test.sh",
+  "versionCommand": ["kusto-cli", "--version"],
+  "runCommand": ["sh", "{source}", "{code}"]
+}
