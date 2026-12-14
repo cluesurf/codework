@@ -1,4 +1,4 @@
-import code
+import bench/code
 import gleam/io
 
 pub fn main() -> Nil {

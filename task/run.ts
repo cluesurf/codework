@@ -54,6 +54,7 @@ export interface BenchmarkReport {
   iterations?: number
   casesPassed?: number
   casesTotal?: number
+  computeMicroseconds?: number | null
   sourceHash?: string
   specHash?: string
   error?: string
@@ -297,6 +298,7 @@ async function runBenchmarkForLanguage(options: {
   let casesPassed = 0
   let casesTotal = 0
   const samplesMs: number[] = []
+  const computeSamplesUs: number[] = []
   let peakRssKb: number | null = null
 
   const checkCase = async (
@@ -316,6 +318,10 @@ async function runBenchmarkForLanguage(options: {
     casesPassed++
     if (recordTiming) {
       samplesMs.push(res.elapsedMs)
+      const computeMatch = /CODEWORK_COMPUTE_US=(\d+)/.exec(res.stderr)
+      if (computeMatch) {
+        computeSamplesUs.push(Number(computeMatch[1]))
+      }
       if (res.peakRssKb !== null) {
         peakRssKb = peakRssKb === null ? res.peakRssKb : Math.max(peakRssKb, res.peakRssKb)
       }
@@ -433,6 +439,11 @@ async function runBenchmarkForLanguage(options: {
     }
   }
 
+  const computeMicroseconds =
+    computeSamplesUs.length > 0
+      ? [...computeSamplesUs].sort((a, b) => a - b)[Math.floor(computeSamplesUs.length / 2)]!
+      : null
+
   return {
     language: manifest.slug,
     benchmark,
@@ -446,6 +457,7 @@ async function runBenchmarkForLanguage(options: {
     iterations,
     casesPassed,
     casesTotal,
+    computeMicroseconds,
     sourceHash,
     specHash,
   }
@@ -621,6 +633,7 @@ async function main() {
           sample_microseconds: report.timing?.samplesMs
             ? report.timing.samplesMs.map(sample => Math.round(sample * 1000))
             : [],
+          compute_microseconds: report.computeMicroseconds ?? null,
           peak_memory_kilobytes: report.timing?.peakRssKb ?? null,
           source_lines: report.codeSource?.nonEmptyLines ?? report.source?.nonEmptyLines ?? null,
           source_bytes: report.codeSource?.bytes ?? report.source?.bytes ?? null,

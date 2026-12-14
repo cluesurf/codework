@@ -1,4 +1,4 @@
-import code
+import bench/code
 import gleam/bit_array
 import gleam/int
 import gleam/io

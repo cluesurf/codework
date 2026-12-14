@@ -1,4 +1,4 @@
-import code
+import bench/code
 import gleam/float
 import gleam/int
 import gleam/io
