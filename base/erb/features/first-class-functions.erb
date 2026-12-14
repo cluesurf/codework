@@ -1,0 +1,7 @@
+<%
+add_one = ->(x) { x + 1 }
+square = ->(x) { x * x }
+pipeline = [add_one, square]
+result = pipeline.reduce(3) { |acc, fn| fn.call(acc) }
+%>
+<p>Result: <%= result %></p>

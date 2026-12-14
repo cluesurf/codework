@@ -1,0 +1,6 @@
+fn formatTag prefix text:
+  prefix + text
+
+export fn main argv:
+  fn text: formatTag "[info] " text => infoLog
+  infoLog "ready" -> print

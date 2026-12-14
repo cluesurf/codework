@@ -1,0 +1,15 @@
+MODULE ArrayLiterals ;
+
+TYPE Triple = RECORD len, first, last : I64 END ;
+
+PROCEDURE PrimeStats () : Triple =
+CONST primes = ARRAY [0 .. 4] OF I64 { 2, 3, 5, 7, 11 } ;
+BEGIN
+  RETURN Triple {
+    len := LEN (primes),
+    first := primes[0],
+    last := primes[LEN (primes) - 1]
+  } (* (5, 2, 11) *)
+END PrimeStats ;
+
+END ArrayLiterals.

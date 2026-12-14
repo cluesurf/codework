@@ -1,0 +1,15 @@
+use fmt
+
+fn inspectScopes() -> (int, int) {
+    let total = 10
+    let innerTotal = {
+        let total = 25
+        total
+    }
+    (innerTotal, total)
+}
+
+fn main() {
+    let (innerVal, outerVal) = inspectScopes()
+    fmt.Println(innerVal, outerVal)
+}

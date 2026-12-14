@@ -1,0 +1,5 @@
+startup-message : () -> <> Str =
+  "ready"
+
+main : () -> <io> () =
+  print(startup-message())

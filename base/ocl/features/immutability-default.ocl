@@ -1,0 +1,9 @@
+context Computation
+def: nextValue(): Integer =
+  let base: Integer = 10 in
+  let next: Integer = base + 5 in
+  next
+
+context Counter::increment()
+post steppedToTwo:
+  self.value = self.value@pre + 1

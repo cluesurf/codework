@@ -1,0 +1,7 @@
+module examples/shared_greet
+
+-- Build once for multiple runtimes:
+--   ailang build --target js examples/shared_greet.ail
+--   ailang build --target wasm examples/shared_greet.ail
+export pure func greet(name: string) -> string =
+  "Hello, " ++ name ++ "!"

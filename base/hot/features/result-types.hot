@@ -1,0 +1,15 @@
+::demo::result-types ns
+
+parsePort
+fn (text: Str): Result<Int, Str> {
+    parsed ::hot::int/parse(text)
+    match parsed {
+        Result.Err(_) => err(`invalid port: ${text}`)
+        Result.Ok(port) => if(between(port, 1, 65535), ok(port), err("port out of range"))
+    }
+}
+
+main
+fn () {
+    println([parsePort("8080"), parsePort("0"), parsePort("abc")])
+}

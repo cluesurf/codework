@@ -1,0 +1,12 @@
+use fmt
+
+fn makeAdder(step: int) -> fn(int) -> int {
+    fn(x: int) -> int {
+        x + step
+    }
+}
+
+fn main() {
+    let addFive = makeAdder(5)
+    fmt.Println(addFive(7))
+}

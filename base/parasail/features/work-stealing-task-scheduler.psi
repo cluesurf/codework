@@ -1,0 +1,8 @@
+func Square(I : Univ_Integer) -> Univ_Integer is
+    return I * I;
+end func Square;
+
+func Sum_Sixteen_Squares() -> Univ_Integer is
+    // Picothreads fan out across ParaSail's work-stealing scheduler and reduce deterministically.
+    return (for I in 1 .. 16 => <0> + Square(I));
+end func Sum_Sixteen_Squares;

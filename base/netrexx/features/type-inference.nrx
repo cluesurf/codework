@@ -1,0 +1,12 @@
+/* Deduce local variable types from initializers without redundant annotations */
+options binary
+
+class TypeInference
+  method main(args=String[]) static
+    numbers = [1, 2, 3]
+    total = 0
+    loop i = 0 to numbers.length - 1
+      doubled = numbers[i] * 2
+      total = total + doubled
+    end
+    say total

@@ -1,0 +1,7 @@
+context MathUtil
+-- OCL operations are strictly pure with zero observable side effects.
+def: squareSum(a: Integer, b: Integer): Integer =
+  a * a + b * b
+
+inv referentiallyTransparent:
+  squareSum(3, 4) = 25 and squareSum(3, 4) = squareSum(3, 4)

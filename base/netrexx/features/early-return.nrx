@@ -1,0 +1,12 @@
+/* Return immediately upon finding the first even integer */
+options binary
+
+class EarlyReturn
+  method first_even(nums=int[]) static returns int
+    loop i = 0 to nums.length - 1
+      if nums[i] // 2 == 0 then return nums[i]
+    end
+    return -1
+
+  method main(args=String[]) static
+    say first_even([3, 7, 8, 10])

@@ -1,0 +1,5 @@
+derives prime_bounds() (Integer, Integer, Integer)
+  ensures result == (5, 2, 11)
+from
+    let primes = [2, 3, 5, 7, 11]
+    (length(primes), primes[0], primes[4])

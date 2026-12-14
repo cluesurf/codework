@@ -1,0 +1,6 @@
+proc echo {text} {
+  return $text
+}
+
+let captured [echo "hello"]
+let greeting "Greeting: $captured"

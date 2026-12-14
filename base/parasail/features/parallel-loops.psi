@@ -1,0 +1,8 @@
+func Square_All() -> Vector<Univ_Integer> is
+    const Xs : Vector<Univ_Integer> := [1, 2, 3, 4, 5, 6];
+    var Ys : Vector<Univ_Integer> := Create(Length(Xs), 0);
+    for I in 1 .. Length(Xs) concurrent loop
+        Ys[I] := Xs[I] * Xs[I];
+    end loop;
+    return Ys;
+end func Square_All;

@@ -1,0 +1,10 @@
+use fmt
+
+fn main() {
+    let isReady: bool = true
+    let hasError: bool = false
+    let canProceed = isReady && !hasError
+    let blocked = !isReady || hasError
+    // Integers such as 1 are rejected where bool is required.
+    fmt.Println(canProceed, blocked)
+}

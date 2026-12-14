@@ -1,0 +1,9 @@
+func halvings(n) {
+  var steps = 0
+  while (n > 1) {
+    setvar n = n // 2
+    setvar steps += 1
+  }
+  return (steps)
+}
+echo "halvings(1)=$[halvings(1)] halvings(16)=$[halvings(16)]"

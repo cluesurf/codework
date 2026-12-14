@@ -1,0 +1,16 @@
+::demo::conditional-expressions ns
+
+classifyTemp
+fn (temp: Int): Str {
+    tier cond {
+        gte(temp, 30) => { "hot" }
+        gte(temp, 15) => { "mild" }
+        => { "cold" }
+    }
+    tier
+}
+
+main
+fn () {
+    println([classifyTemp(34), classifyTemp(20), classifyTemp(5)])
+}

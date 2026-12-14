@@ -1,0 +1,17 @@
+MODULE Floats ;
+
+PROCEDURE CircleArea (radius : F64) : F64 =
+BEGIN
+  RETURN 3.141592653589793 * radius * radius
+END CircleArea ;
+
+PROCEDURE CheckIEEE () : BOOL =
+VAR area, inf, nan : F64 ;
+BEGIN
+  area := CircleArea (2.5) ; (* 19.634954084936208 *)
+  inf := 1.0 / 0.0 ;
+  nan := 0.0 / 0.0 ;
+  RETURN (area > 19.63) AND (inf > 0.0) AND (nan # nan)
+END CheckIEEE ;
+
+END Floats.

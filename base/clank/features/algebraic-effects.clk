@@ -1,0 +1,13 @@
+effect ask {
+  get-name : () -> Str
+}
+
+greet : () -> <ask> Str =
+  "Hello, " ++ perform get-name() ++ "!"
+
+main : () -> <io> () =
+  let msg = handle greet() {
+    return x -> x,
+    get-name _ resume k -> k("Ada")
+  }
+  print(msg)

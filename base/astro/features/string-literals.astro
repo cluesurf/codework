@@ -1,0 +1,6 @@
+---
+const greeting = "Hello, \"world\"\n";
+const hasQuotes = greeting.includes('"world"');
+const endsWithNewline = greeting.endsWith('\n');
+---
+<pre data-quotes={String(hasQuotes)} data-newline={String(endsWithNewline)}>{greeting}</pre>

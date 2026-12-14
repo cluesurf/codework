@@ -1,0 +1,9 @@
+derives positive_ratio(numerator Float, denominator Float) Float
+  requires denominator > 0.0
+from
+    assert denominator > 0.0
+    numerator / denominator
+
+derives demo() Float
+from
+    positive_ratio(9.0, 3.0)

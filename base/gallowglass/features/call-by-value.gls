@@ -1,0 +1,7 @@
+let add_ten_locally : Int -> Int
+  = \ amount ->
+    let amount = amount + 10 in
+    amount
+
+let price : Int = 50
+let outcome : (Int, Int) = (add_ten_locally price, price)

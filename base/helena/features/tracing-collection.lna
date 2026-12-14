@@ -1,0 +1,11 @@
+let tail [dict (name "tail")]
+let middle [dict (name "middle" next $tail)]
+let head [dict (name "head" next $middle)]
+
+# Orphan bindings inside an exited scope become unreachable for GC
+scope {
+  set orphanA [dict (peer "orphanB")]
+  set orphanB [dict (peer $orphanA)]
+}
+
+let survived [dict [dict [dict $head get next] get next] get name]

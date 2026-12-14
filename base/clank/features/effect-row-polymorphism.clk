@@ -1,0 +1,16 @@
+effect log {
+  write : (Str) -> ()
+}
+
+apply-twice : [e](f: (Int) -> <e> Int, x: Int) -> <e> Int =
+  f(f(x))
+
+main : () -> <io> () =
+  let pure-res = apply-twice(fn(n) -> n + 1, 5)
+  let logged = handle apply-twice(fn(n) ->
+    perform write(show(n))
+    n + 1, 5) {
+    return x -> x,
+    write _ resume k -> k(())
+  }
+  print(show((pure-res, logged)))

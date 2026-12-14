@@ -1,0 +1,6 @@
+transforms sum_pair(a Integer, b Integer) Integer
+  ensures result == a + b + 2
+from
+    let left = a + 1
+    let right = b + 1
+    left + right

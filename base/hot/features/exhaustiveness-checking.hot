@@ -1,0 +1,14 @@
+::demo::exhaustiveness ns
+
+TrafficLight enum {
+    Red,
+    Yellow,
+    Green,
+}
+
+nextLight
+fn match (light: TrafficLight): TrafficLight {
+    TrafficLight.Red => TrafficLight.Green
+    TrafficLight.Yellow => TrafficLight.Red
+    TrafficLight.Green => TrafficLight.Yellow
+}

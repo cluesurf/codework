@@ -1,0 +1,8 @@
+export fn main argv:
+  10 => base
+  base + 5 => next
+  -- Plain bindings reject reassignment by default.
+  mut counter = 0
+  counter = counter + 1
+  counter = counter + 1
+  print base next counter

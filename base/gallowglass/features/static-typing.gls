@@ -1,0 +1,5 @@
+let line_total : Int -> Int -> Int
+  = \ unit_price quantity -> unit_price * quantity
+
+-- line_total "15" 3 is rejected statically before PLAN compilation
+let total : Int = line_total 15 3

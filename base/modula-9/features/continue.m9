@@ -1,0 +1,14 @@
+MODULE PositiveSum ;
+
+PROCEDURE SumPositive (RO items : SLICE OF I64) : I64 =
+VAR i, total : I64 ;
+BEGIN
+  total := 0 ;
+  FOR i := 0 TO LEN (items) - 1 DO
+    IF items[i] < 0 THEN CONTINUE END ;
+    total := total + items[i]
+  END ;
+  RETURN total (* 12 for [3, -1, 4, -2, 5] *)
+END SumPositive ;
+
+END PositiveSum.

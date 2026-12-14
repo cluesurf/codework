@@ -1,0 +1,20 @@
+💭 BankAccount class with independent per-instance state
+🐇 🏦 🍇
+  🆕 owner 🔡
+  🖍 🆕 balance 🔢
+  🆕 accountOwner 🔡 opening 🔢 🍇
+    accountOwner ➡️ 🖍owner
+    opening ➡️ 🖍balance
+  🍉
+  🐖 💰 amount 🔢 ➡️ 🔢 🍇
+    balance ➕ amount ➡️ 🖍balance
+    ↩️ balance
+  🍉
+🍉
+
+🏁 🍇
+  🆕🏦 🔤Ada🔤 100 ❗️ ➡️ first
+  🆕🏦 🔤Lin🔤 100 ❗️ ➡️ second
+  💰 first 50 ❗️ ➡️ updated
+  😀 🔤first=🧲🔡 updated 10 ❗️🧲 second=🧲🔡 💰 second 0 ❗️ 10 ❗️🧲🔤 ❗️
+🍉

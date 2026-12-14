@@ -1,0 +1,11 @@
+fn dot<const usize N>(vector<f64, N> a, vector<f64, N> b) -> f64 {
+    return a · b
+}
+
+main {
+    let vector<f64, 2> u <- [1.0, 2.0]
+    let vector<f64, 2> v <- [3.0, 4.0]
+    let f64 res <- dot(u, v)
+    // dot([1.0, 2.0], [3.0, 4.0, 5.0]) is rejected statically by rank-checked types
+    console.out << res
+}

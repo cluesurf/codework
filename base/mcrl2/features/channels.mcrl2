@@ -1,0 +1,8 @@
+act send, recv, comm, out: Int;
+
+proc Producer = send(21) . delta;
+proc Consumer = sum v: Int. recv(v) . out(v * 2) . delta;
+
+init allow({comm, out},
+  comm({send | recv -> comm},
+    Producer || Consumer));

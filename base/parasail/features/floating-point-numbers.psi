@@ -1,0 +1,10 @@
+func Circle_Area(Radius : Univ_Real) -> Univ_Real is
+    return 3.141592653589793 * Radius * Radius;
+end func Circle_Area;
+
+func Main(Args : Basic_Array<Univ_String>) is
+    const Area : Univ_Real := Circle_Area(2.5);
+    const Pos_Inf : Univ_Real := 1.0 / 0.0;
+    const Not_A_Number : Univ_Real := 0.0 / 0.0;
+    Println("area=" | Area | " inf=" | Pos_Inf | " nan_ne_self=" | (Not_A_Number != Not_A_Number));
+end func Main;

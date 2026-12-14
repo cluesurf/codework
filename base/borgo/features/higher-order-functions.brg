@@ -1,0 +1,10 @@
+use fmt
+
+fn applyTwice(f: fn(int) -> int, value: int) -> int {
+    f(f(value))
+}
+
+fn main() {
+    let result = applyTwice(fn(x: int) -> int { x + 3 }, 4)
+    fmt.Println(result)
+}

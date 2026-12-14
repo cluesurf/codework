@@ -1,0 +1,4 @@
+let greeting "Hello, \"world\"\n"
+let size [string $greeting length]
+let lastChar [string $greeting at [- $size 1]]
+let endsWithNewline [== $lastChar "\n"]

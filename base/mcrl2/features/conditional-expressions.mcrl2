@@ -1,0 +1,11 @@
+sort Tier = struct hot | mild | cold;
+
+map classifyTemp: Int -> Tier;
+var temp: Int;
+eqn classifyTemp(temp) =
+  tier whr
+    tier = if(temp >= 30, hot, if(temp >= 15, mild, cold))
+  end;
+
+act out: Tier;
+init out(classifyTemp(22)) . delta;

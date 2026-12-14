@@ -1,0 +1,13 @@
+set probeCount 0
+
+proc probeSideEffect {} {
+  set probeCount [+ $probeCount 1]
+  return true
+}
+
+proc safeDivides {divisor dividend} {
+  return [&& [!= $divisor 0] {== [% $dividend $divisor] 0}]
+}
+
+let safe [safeDivides 0 10]
+let skipped [|| true {probeSideEffect}]

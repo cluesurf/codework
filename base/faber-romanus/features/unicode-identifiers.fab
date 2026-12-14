@@ -1,0 +1,9 @@
+fn circleArea(f64 radius) -> f64 {
+    let f64 π <- 3.14159
+    let f64 δ <- radius * radius
+    return π * δ
+}
+
+main {
+    console.out << circleArea(3.0)
+}

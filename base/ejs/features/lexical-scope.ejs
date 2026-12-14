@@ -1,0 +1,11 @@
+<%
+const base = 10;
+function addBase(x) {
+  return x + base;
+}
+function callWithShadowedBase() {
+  const base = 100;
+  return addBase(5);
+}
+%>
+<p><%= callWithShadowedBase() %></p>

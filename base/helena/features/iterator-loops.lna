@@ -1,0 +1,7 @@
+let words [list ("ant" "bear" "cat")]
+set totalLength 0
+
+list $words foreach word {
+  set totalLength [+ $totalLength [string $word length]]
+}
+let result $totalLength

@@ -1,0 +1,13 @@
+/* Pretest loop while evaluates n > 1 before entering the body */
+class PretestLoops
+  method halvings(n=int) static returns int
+    steps = int 0
+    loop while n > 1
+      n = n % 2
+      steps = steps + 1
+    end
+    return steps
+
+  method main(args=String[]) static
+    say halvings(1)
+    say halvings(16)

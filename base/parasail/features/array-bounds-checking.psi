@@ -1,0 +1,9 @@
+func Read_At(Nums : Basic_Array<Univ_Integer>; Index : Univ_Integer) -> Univ_Integer is
+    return Nums[Index];
+end func Read_At;
+
+func Main(Args : Basic_Array<Univ_String>) is
+    const Nums : Basic_Array<Univ_Integer> := [10, 20, 30];
+    Println(Read_At(Nums, 3));
+    // Read_At(Nums, 5); // trapped by static/runtime bounds check
+end func Main;

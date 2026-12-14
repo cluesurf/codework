@@ -1,0 +1,7 @@
+<%
+const allowedRoles = ["admin", "editor", "viewer"];
+function isAllowedRole(role) {
+  return allowedRoles.includes(role);
+}
+%>
+<p><%= isAllowedRole("editor") %>, <%= isAllowedRole("guest") %></p>

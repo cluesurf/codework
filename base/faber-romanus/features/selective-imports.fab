@@ -1,0 +1,9 @@
+import from "stats" { min, max }
+
+main {
+    let i32 low <- min(3, 7)
+    let i32 high <- max(3, 7)
+    // abs(-3) is an unbound-name error because only min and max were imported
+    console.out << low
+    console.out << high
+}

@@ -1,0 +1,12 @@
+fn first_even(list<i32> nums) -> i32 {
+    for from nums let n {
+        if n % 2 == 0 {
+            return n
+        }
+    }
+    return -1
+}
+
+main {
+    console.out << first_even([3, 7, 8, 10])
+}

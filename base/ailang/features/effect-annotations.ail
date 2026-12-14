@@ -1,0 +1,9 @@
+module examples/effect_annotations
+
+effect RaisesDivZero
+
+export pure func addExact(a: int, b: int) -> int = a + b
+
+export func divideSafe(a: int, b: int) -> int ! {RaisesDivZero} {
+  if b == 0 then raise RaisesDivZero else a / b
+}

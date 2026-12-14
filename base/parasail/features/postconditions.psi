@@ -1,0 +1,8 @@
+func Abs_Val(X : Univ_Integer)
+  -> Result : Univ_Integer {Result >= 0 and then (Result == X or else Result == -X)} is
+    if X < 0 then
+        return -X;
+    else
+        return X;
+    end if;
+end func Abs_Val;

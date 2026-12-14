@@ -1,0 +1,10 @@
+context Directory
+def: findNick(id: Integer): String =
+  if id = 1 then 'ada' else null endif
+
+def: nickLength(id: Integer): Integer =
+  let nick: String = findNick(id) in
+  if nick.oclIsUndefined() then 0 else nick.size() endif
+
+inv explicitNullCheck:
+  nickLength(1) = 3 and nickLength(9) = 0

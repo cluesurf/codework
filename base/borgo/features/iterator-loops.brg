@@ -1,0 +1,14 @@
+use fmt
+
+fn totalLength(words: [string]) -> int {
+    let mut sum = 0
+    for word in words {
+        sum = sum + len(word)
+    }
+    sum
+}
+
+fn main() {
+    let words = ["ant", "bear", "cat"]
+    fmt.Println(totalLength(words))
+}

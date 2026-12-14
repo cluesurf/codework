@@ -1,0 +1,13 @@
+/* Local variables in NetRexx are scoped to the enclosing method body */
+class FunctionScope
+  method pickLabel(flag=boolean) static returns String
+    if flag then do
+      label = 'enabled'
+    end
+    else do
+      label = 'disabled'
+    end
+    return label
+
+  method main(args=String[]) static
+    say pickLabel(1)

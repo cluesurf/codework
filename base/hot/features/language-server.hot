@@ -1,0 +1,13 @@
+::demo::lsp ns
+
+// Hover over greet or invoke go-to-definition in hot-lsp to inspect (Str) -> Str
+greet
+fn (name: Str): Str {
+    `Hello, ${name}!`
+}
+
+main
+fn () {
+    message greet("Ada")
+    println(message)
+}

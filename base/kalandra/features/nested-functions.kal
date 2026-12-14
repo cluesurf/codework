@@ -1,0 +1,7 @@
+fn hypotenuse width height:
+  fn square value:
+    value * value
+  Math.sqrt ((square width) + (square height))
+
+export fn main argv:
+  hypotenuse 3 4 -> print

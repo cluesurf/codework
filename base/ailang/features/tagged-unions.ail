@@ -1,0 +1,18 @@
+module examples/tagged_unions
+
+import std/io (println)
+
+type Shape =
+  | Circle(float)
+  | Rect(float, float)
+
+export pure func area(shape: Shape) -> float =
+  match shape {
+    Circle(radius) => 3.141592653589793 * radius * radius,
+    Rect(width, height) => width * height
+  }
+
+export func main() -> () ! {IO} {
+  println(show(area(Circle(2.0))));
+  println(show(area(Rect(3.0, 4.0))))
+}

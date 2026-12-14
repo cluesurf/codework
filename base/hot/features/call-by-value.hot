@@ -1,0 +1,15 @@
+::demo::call-by-value ns
+
+addTenLocally
+fn (amount: Int): Int {
+    var local amount
+    local = add(local, 10)
+    local
+}
+
+main
+fn () {
+    price 50
+    updated addTenLocally(price)
+    println({updated: updated, price: price})
+}

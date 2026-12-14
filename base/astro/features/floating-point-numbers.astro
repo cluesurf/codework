@@ -1,0 +1,11 @@
+---
+function circleArea(radius: number): number {
+  return 3.141592653589793 * radius * radius;
+}
+
+const area = circleArea(2.5);
+const overflow = 1.0 / 0.0;
+const indeterminate = 0.0 / 0.0;
+const nanNotEqualSelf = indeterminate !== indeterminate;
+---
+<p>area={area}, inf={String(overflow)}, nanSelfDiff={String(nanNotEqualSelf)}</p>

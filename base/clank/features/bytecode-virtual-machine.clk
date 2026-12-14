@@ -1,0 +1,6 @@
+# Compile to Clank VM bytecode and run: clank build hello.clk && clank run hello.clkb
+hello : () -> <> Str =
+  "Hello, Ada!"
+
+main : () -> <io> () =
+  print(hello())

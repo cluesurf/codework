@@ -1,0 +1,7 @@
+<%
+function makeAdder(step) {
+  return (value) => value + step;
+}
+const addFive = makeAdder(5);
+%>
+<p><%= addFive(7) %></p>

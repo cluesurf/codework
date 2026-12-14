@@ -1,0 +1,10 @@
+module bits;
+
+import stdio local;
+
+public fn i32 main() {
+    u8 maskA = 0b1100;
+    u8 maskB = 0b1010;
+    printf("%u %u %u %u\n", maskA & maskB, maskA | maskB, maskA ^ maskB, (~maskA) & 0x0F);
+    return 0;
+}

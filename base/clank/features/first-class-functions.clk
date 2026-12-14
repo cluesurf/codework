@@ -1,0 +1,9 @@
+add-one : (x: Int) -> <> Int = x + 1
+square : (x: Int) -> <> Int = x * x
+
+run-pipeline : (start: Int) -> <> Int =
+  let ops = [add-one, square]
+  fold(ops, start, fn(acc, f) -> f(acc))
+
+main : () -> <io> () =
+  print(show(run-pipeline(3)))

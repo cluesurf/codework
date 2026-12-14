@@ -1,0 +1,23 @@
+module traffic;
+
+import stdio local;
+
+type TrafficLight enum u8 {
+    Red,
+    Yellow,
+    Green,
+}
+
+fn TrafficLight nextLight(TrafficLight light) {
+    switch (light) {
+    case Red:    return TrafficLight.Green;
+    case Green:  return TrafficLight.Yellow;
+    case Yellow: return TrafficLight.Red;
+    }
+}
+
+public fn i32 main() {
+    TrafficLight next = nextLight(TrafficLight.Red);
+    printf("%d\n", next);
+    return 0;
+}

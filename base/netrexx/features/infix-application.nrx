@@ -1,0 +1,8 @@
+/* Apply infix remainder and equality operators directly between operands */
+class InfixApplication
+  method divides(a=int, b=int) static returns boolean
+    return b // a == 0
+
+  method main(args=String[]) static
+    say divides(3, 12)
+    say (12 // 3 == 0)

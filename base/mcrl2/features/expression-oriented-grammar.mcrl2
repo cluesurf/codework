@@ -1,0 +1,11 @@
+sort Parity = struct even | odd;
+
+map parityLabel: Int -> Parity;
+var n: Int;
+eqn parityLabel(n) =
+  label whr
+    label = if(n mod 2 == 0, even, odd)
+  end;
+
+act out: Parity;
+init out(parityLabel(42)) . delta;

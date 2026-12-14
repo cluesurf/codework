@@ -1,0 +1,6 @@
+context Node
+def: reachable: Set(Node) =
+  self->closure(n | n.next)
+
+inv acyclicGraph:
+  Node.allInstances()->forAll(n | not n.reachable->includes(n))

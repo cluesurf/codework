@@ -1,0 +1,25 @@
+#include <cilk/cilk.h>
+#include <stdatomic.h>
+#include <stdbool.h>
+#include <stdio.h>
+
+static int payload = 0;
+static atomic_bool ready = false;
+
+void producer(void) {
+    payload = 42;
+    atomic_store_explicit(&ready, true, memory_order_release);
+}
+
+int consumer(void) {
+    while (!atomic_load_explicit(&ready, memory_order_acquire)) {}
+    return payload;
+}
+
+int main(void) {
+    cilk_spawn producer();
+    int observed = consumer();
+    cilk_sync;
+    printf("%d\n", observed);
+    return 0;
+}

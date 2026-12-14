@@ -1,0 +1,17 @@
+union PortError {
+    InvalidPort,
+    OutOfRange
+}
+
+fn parsePort(string text) -> u16 ⇥ PortError {
+    let i32 value <- text.parse_i32() catch { fail PortError.InvalidPort }
+    if value < 1 || value > 65535 {
+        fail PortError.OutOfRange
+    }
+    return value as u16
+}
+
+main {
+    let u16 port <- parsePort("8080") catch { 80 }
+    console.out << port
+}

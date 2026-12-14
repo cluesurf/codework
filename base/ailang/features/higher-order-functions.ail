@@ -1,0 +1,10 @@
+module examples/higher_order_functions
+
+import std/io (println)
+
+export pure func applyTwice<T>(f: (T) -> T, value: T) -> T =
+  f(f(value))
+
+export func main() -> () ! {IO} {
+  println(show(applyTwice(\x. x + 3, 4)))
+}

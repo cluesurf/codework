@@ -1,0 +1,6 @@
+(define (parity-label n)
+  (let ((label (if (= (modulo n 2) 0) "even" "odd")))
+    label))
+
+(display (list (parity-label 4) (parity-label 7)))
+(newline)

@@ -1,0 +1,7 @@
+(* Compile directly to a standalone native binary: m9c -o hello hello.m9 *)
+MODULE Hello ;
+IMPORT Out ;
+BEGIN
+  Out.String ("Hello, Ada!") ;
+  Out.Ln ()
+END Hello.

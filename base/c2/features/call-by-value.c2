@@ -1,0 +1,15 @@
+module pricing;
+
+import stdio local;
+
+fn i32 addTenLocally(i32 amount) {
+    amount = amount + 10;
+    return amount;
+}
+
+public fn i32 main() {
+    i32 price = 50;
+    i32 updated = addTenLocally(price);
+    printf("updated=%d price=%d\n", updated, price);
+    return 0;
+}

@@ -1,0 +1,9 @@
+validates check_flags() (Boolean, Boolean)
+  ensures result == (true, false)
+from
+    let is_ready Boolean = true
+    let has_error Boolean = false
+    // Integers such as 1 are rejected where Boolean is required
+    let can_run = is_ready and not has_error
+    let failed = not is_ready or has_error
+    (can_run, failed)

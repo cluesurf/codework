@@ -1,0 +1,6 @@
+proc greet {name (?punctuation "!")} {
+  return "Hello, $name$punctuation"
+}
+
+let standard [greet "Ada"]
+let curious [greet "Ada" "?"]

@@ -1,0 +1,22 @@
+MODULE ShortCircuit ;
+VAR probeCount : I64 ;
+
+PROCEDURE SafeDivides (divisor, dividend : I64) : BOOL =
+BEGIN
+  RETURN (divisor # 0) AND ((dividend MOD divisor) = 0)
+END SafeDivides ;
+
+PROCEDURE ProbeSideEffect () : BOOL =
+BEGIN
+  probeCount := probeCount + 1 ; RETURN TRUE
+END ProbeSideEffect ;
+
+PROCEDURE Check () : BOOL =
+VAR ok1, ok2 : BOOL ;
+BEGIN
+  probeCount := 0 ;
+  ok1 := SafeDivides (0, 10) ;
+  ok2 := TRUE OR ProbeSideEffect () ;
+  RETURN (NOT ok1) AND ok2 AND (probeCount = 0)
+END Check ;
+END ShortCircuit.

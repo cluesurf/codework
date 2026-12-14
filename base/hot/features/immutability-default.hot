@@ -1,0 +1,11 @@
+::demo::immutability-default ns
+
+main
+fn () {
+    base 10
+    next add(base, 5)
+    var counter 0
+    counter = add(counter, 1)
+    counter = add(counter, 1)
+    println({base: base, next: next, counter: counter})
+}

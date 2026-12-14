@@ -1,0 +1,7 @@
+% Computes twice the supplied integer.
+map doubleValue: Int -> Int;
+var n: Int;
+eqn doubleValue(n) = 2 * n; % multiply input by 2
+
+act out: Int;
+init out(doubleValue(21)) . delta;

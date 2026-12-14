@@ -1,0 +1,15 @@
+/* Checked exception declared with signals must be caught or redeclared */
+import java.io.IOException
+
+class CheckedExceptions
+  method readPort(text=String) static returns int signals IOException
+    port = Integer.parseInt(text)
+    if port < 1 | port > 65535 then signal IOException('invalid port')
+    return port
+
+  method main(args=String[]) static
+    do
+      say readPort('8080')
+    catch err=IOException
+      say 'caught:' err.getMessage
+    end

@@ -1,0 +1,14 @@
+fn sumSlice(ref list<i32> values) -> i32 {
+    mut i32 acc <- 0
+    for from values let v {
+        acc <- acc + v
+    }
+    return acc
+}
+
+main {
+    mut list<i32> data <- [2, 4, 6]
+    let i32 total <- sumSlice(ref data)
+    data.push(total)
+    console.out << data
+}

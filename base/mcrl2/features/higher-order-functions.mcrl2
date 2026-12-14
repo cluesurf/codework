@@ -1,0 +1,7 @@
+map applyTwice: (Int -> Int) # Int -> Int;
+var fn: Int -> Int;
+    value: Int;
+eqn applyTwice(fn, value) = fn(fn(value));
+
+act out: Int;
+init out(applyTwice(lambda x: Int. x + 3, 4)) . delta;

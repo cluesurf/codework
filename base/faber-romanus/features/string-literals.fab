@@ -1,0 +1,7 @@
+main {
+    let string greeting <- "Hello, \"world\"\n"
+    let bool hasQuote <- greeting.contains("\"world\"")
+    let bool endsWithLf <- greeting.ends_with("\n")
+    console.out << hasQuote
+    console.out << endsWithLf
+}

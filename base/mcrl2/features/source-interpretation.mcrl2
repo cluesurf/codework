@@ -1,0 +1,5 @@
+% Run directly via the mCRL2 interpreter without a separate compile step (mcrl2i / lpssim -rjitty).
+sort Greeting = struct hello_ada;
+
+act say: Greeting;
+init say(hello_ada) . delta;

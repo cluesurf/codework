@@ -1,0 +1,17 @@
+#include <cilk/cilk.h>
+#include <stdio.h>
+
+int compute_left(void) { return 2 * 21; }
+int compute_right(void) { return 1 + 1; }
+
+int run_scoped_group(void) {
+    int left = cilk_spawn compute_left();
+    int right = compute_right();
+    cilk_sync;
+    return left + right;
+}
+
+int main(void) {
+    printf("%d\n", run_scoped_group());
+    return 0;
+}

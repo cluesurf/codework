@@ -1,0 +1,7 @@
+type NonZero = Int{v != 0}
+
+divide : (n: Int, d: NonZero) -> <> Int =
+  n / d
+
+main : () -> <io> () =
+  print(show(divide(20, 4)))

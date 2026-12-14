@@ -1,0 +1,7 @@
+module examples/zero_ambient_io
+
+import std/string (trim, toLower)
+
+-- No IO, FS, Clock, or Net capability exists in scope or signature.
+export pure func normalize_name(s: string) -> string =
+  toLower(trim(s))

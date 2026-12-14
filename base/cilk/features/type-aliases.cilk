@@ -1,0 +1,13 @@
+#include <stdio.h>
+
+typedef double Point2D[2];
+
+double manhattan(Point2D p) {
+    return p[0] + p[1];
+}
+
+int main(void) {
+    double raw_pair[2] = {3.0, 4.0};
+    printf("%.1f\n", manhattan(raw_pair));
+    return 0;
+}

@@ -1,0 +1,7 @@
+<%# ejs.compile(source, { client: true }) transpiles EJS into standalone JS %>
+<%
+function greet(name) {
+  return `Hello, ${name}!`;
+}
+%>
+<%= greet("Ada") %>

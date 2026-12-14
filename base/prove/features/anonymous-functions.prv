@@ -1,0 +1,9 @@
+creates make_adder(step Integer) Function(Integer) -> Integer
+from
+    (x) -> x + step
+
+derives demo() Integer
+  ensures result == 12
+from
+    let add_five = make_adder(5)
+    add_five(7)

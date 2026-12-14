@@ -1,0 +1,11 @@
+/* Define Greeter interface and invoke FriendlyGreeter through the contract */
+class Greeter interface
+  method greet(name=String) returns String
+
+class FriendlyGreeter implements Greeter
+  method greet(name=String) returns String
+    return 'Hello, ' || name || '!'
+
+  method main(args=String[]) static
+    g = Greeter FriendlyGreeter()
+    say g.greet('Ada')

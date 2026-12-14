@@ -1,0 +1,9 @@
+sort TrafficLight = struct Red | Yellow | Green;
+
+map nextLight: TrafficLight -> TrafficLight;
+eqn nextLight(Red) = Green;
+    nextLight(Green) = Yellow;
+    nextLight(Yellow) = Red;
+
+act signal: TrafficLight;
+init signal(nextLight(Red)) . signal(nextLight(Green)) . delta;

@@ -1,0 +1,6 @@
+fn multiply a:
+  fn b: a * b
+
+export fn main argv:
+  multiply 2 => double
+  double 9 -> print

@@ -1,0 +1,13 @@
+::demo::local-inference ns
+
+summarize
+fn () {
+    count 42
+    scores [1.5, 2.5]
+    add(count, length(scores))
+}
+
+main
+fn () {
+    println(summarize())
+}

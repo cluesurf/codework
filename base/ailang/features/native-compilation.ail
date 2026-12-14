@@ -1,0 +1,8 @@
+module examples/native_hello
+
+import std/io (println)
+
+-- Compile to a standalone executable with: ailang build examples/native_hello.ail
+export func main() -> () ! {IO} {
+  println("Hello, Ada!")
+}

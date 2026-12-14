@@ -1,0 +1,18 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+int sum_heap_array(void) {
+    int *values = (int *)malloc(4 * sizeof(int));
+    if (!values) return 0;
+    values[0] = 5; values[1] = 10; values[2] = 15; values[3] = 20;
+    int sum = 0;
+    for (int i = 0; i < 4; i++) sum += values[i];
+    free(values);
+    values = NULL;
+    return sum;
+}
+
+int main(void) {
+    printf("%d\n", sum_heap_array());
+    return 0;
+}

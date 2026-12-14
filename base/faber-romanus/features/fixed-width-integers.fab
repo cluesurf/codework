@@ -1,0 +1,8 @@
+main {
+    let i8 small <- 127
+    let u16 port <- 65535
+    let i64 counter <- 1_000_000_000_000
+    console.out << sizeof(small)
+    console.out << sizeof(port)
+    console.out << sizeof(counter)
+}

@@ -1,0 +1,10 @@
+/* Package namespaces isolate identically named format(x) methods */
+package csv
+
+class Formatter
+  method format(x=String) static returns String
+    return '"' || x || '"'
+
+/* In package tsv, tsv.Formatter.format(x) returns x || '\t'.
+   Callers qualify both cleanly without collision:
+   say csv.Formatter.format('Ada') tsv.Formatter.format('Ada') */

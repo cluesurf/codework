@@ -1,0 +1,8 @@
+context MathOps
+def: sumDoubled(): Integer =
+  let items = Sequence{1, 2, 3} in
+  let doubled = items->collect(n | n * 2) in
+  doubled->sum()
+
+inv inferredTypesSumToTwelve:
+  sumDoubled() = 12

@@ -1,0 +1,6 @@
+;; Analytical symbolic differentiation and algebraic simplification
+(define expr '(+ (expt x 3) (* 2 (expt x 2)) (* -5 x) 1))
+(define deriv (simplify (diff expr 'x)))
+
+(display deriv)
+(newline)

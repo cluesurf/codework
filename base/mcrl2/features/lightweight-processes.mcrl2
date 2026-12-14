@@ -1,0 +1,9 @@
+act sendA, recvA, commA, sendB, recvB, commB, total: Int;
+
+proc WorkerA = sendA(6 * 7) . delta;
+proc WorkerB = sendB(3 * 5) . delta;
+proc Parent = sum a: Int. recvA(a) . sum b: Int. recvB(b) . total(a + b) . delta;
+
+init allow({commA, commB, total},
+  comm({sendA | recvA -> commA, sendB | recvB -> commB},
+    WorkerA || WorkerB || Parent));

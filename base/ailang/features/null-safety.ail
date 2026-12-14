@@ -1,0 +1,15 @@
+module examples/null_safety
+
+import std/io (println)
+import std/option (Option, Some, None, getOrElse)
+
+export pure func findCity(code: string) -> Option<string> =
+  match code {
+    "BKY" => Some("Berkeley"),
+    _ => None
+  }
+
+export func main() -> () ! {IO} {
+  println(getOrElse(findCity("BKY"), "unknown"));
+  println(getOrElse(findCity("ZZZ"), "unknown"))
+}

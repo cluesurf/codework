@@ -1,0 +1,9 @@
+/* Indexed Rexx strings provide built-in string-keyed associative arrays */
+class AssociativeArrays
+  method main(args=String[]) static
+    scores = Rexx 0
+    scores['ada'] = 95
+    scores['lin'] = 88
+    scores['sam'] = 91
+    scores['lin'] = 92
+    say scores['lin']

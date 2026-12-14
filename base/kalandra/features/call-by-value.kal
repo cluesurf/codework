@@ -1,0 +1,9 @@
+fn addTenLocally amount:
+  mut local = amount
+  local = local + 10
+  local
+
+export fn main argv:
+  50 => price
+  addTenLocally price => updated
+  print updated price

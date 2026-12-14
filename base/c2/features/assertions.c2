@@ -1,0 +1,13 @@
+module ratio_demo;
+
+import stdio local;
+
+fn i32 positiveRatio(i32 numerator, i32 denominator) {
+    assert(denominator > 0);
+    return numerator / denominator;
+}
+
+public fn i32 main() {
+    printf("%d\n", positiveRatio(20, 4));
+    return 0;
+}

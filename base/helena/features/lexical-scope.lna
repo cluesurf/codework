@@ -1,0 +1,12 @@
+let base 10
+
+proc addBase {x} {
+  return [+ $x $base]
+}
+
+proc caller {} {
+  let base 100
+  return [addBase 5]
+}
+
+let result [caller]

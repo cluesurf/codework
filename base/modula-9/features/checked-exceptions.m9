@@ -1,0 +1,20 @@
+MODULE PortReader ;
+IMPORT IntConv ;
+EXCEPTION InvalidPort ;
+
+PROCEDURE ReadPort (text : TEXT) : I64 RAISES { InvalidPort } =
+VAR port : I64 ;
+BEGIN
+  port := IntConv.ParseI64 (text) ;
+  IF (port < 1) OR (port > 65535) THEN RAISE InvalidPort END ;
+  RETURN port
+END ReadPort ;
+
+PROCEDURE SafeReadPort (text : TEXT) : I64 =
+BEGIN
+  TRY RETURN ReadPort (text)
+  EXCEPT
+  | InvalidPort => RETURN 8080
+  END
+END SafeReadPort ;
+END PortReader.

@@ -1,0 +1,8 @@
+---
+const configuredTimeout: number | null = 0;
+const missingTimeout: number | null = null;
+
+const activeTimeout = configuredTimeout ?? 30;
+const defaultTimeout = missingTimeout ?? 30;
+---
+<p>Configured: {activeTimeout}s, Default: {defaultTimeout}s</p>

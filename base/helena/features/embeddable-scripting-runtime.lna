@@ -1,0 +1,10 @@
+# Evaluate a script block inside an isolated Helena scope
+let script {return [* 6 7]}
+
+proc runEmbedded {code} {
+  scope {
+    return [eval $code]
+  }
+}
+
+let answer [runEmbedded $script]

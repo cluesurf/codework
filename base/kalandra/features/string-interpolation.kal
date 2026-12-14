@@ -1,0 +1,5 @@
+fn formatStatus name unreadCount:
+  f"Hello, {name} ({unreadCount} unread)"
+
+export fn main argv:
+  formatStatus "Ada" 3 -> print

@@ -1,0 +1,17 @@
+MODULE ByValue ;
+
+PROCEDURE AddTenLocally (amount : I64) : I64 =
+BEGIN
+  amount := amount + 10 ;
+  RETURN amount
+END AddTenLocally ;
+
+PROCEDURE Check () : BOOL =
+VAR price, result : I64 ;
+BEGIN
+  price := 50 ;
+  result := AddTenLocally (price) ;
+  RETURN (result = 60) AND (price = 50)
+END Check ;
+
+END ByValue.

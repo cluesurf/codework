@@ -1,0 +1,16 @@
+MODULE Shapes ;
+
+TYPE Shape = UNION
+  | Circle (radius : F64)
+  | Rectangle (width : F64 ; height : F64)
+END ;
+
+PROCEDURE Area (s : Shape) : F64 =
+BEGIN
+  CASE s OF
+  | Shape.Circle (r) => RETURN 3.141592653589793 * r * r
+  | Shape.Rectangle (w, h) => RETURN w * h
+  END
+END Area ;
+
+END Shapes.

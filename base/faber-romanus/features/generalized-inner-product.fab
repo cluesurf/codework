@@ -1,0 +1,8 @@
+main {
+    let matrix<i32, [2, 2]> a <- [[0, 3], [2, 0]]
+    let matrix<i32, [2, 2]> b <- [[1, 4], [5, 2]]
+    let matrix<i32, [2, 2]> standard <- inner(+, *, a, b)
+    let matrix<i32, [2, 2]> tropical <- inner(min, +, a, b)
+    console.out << standard
+    console.out << tropical
+}

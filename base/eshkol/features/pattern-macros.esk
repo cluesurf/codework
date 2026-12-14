@@ -1,0 +1,10 @@
+(define-syntax unless
+  (syntax-rules ()
+    ((unless condition body)
+     (if (not condition) body))))
+
+(let ((total 0))
+  (unless #f (set! total 99))
+  (unless #t (set! total 0))
+  (display total)
+  (newline))

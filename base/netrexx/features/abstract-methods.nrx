@@ -1,0 +1,19 @@
+/* Abstract Shape declares area() while concrete summary() dispatches to Rectangle */
+options binary
+
+class Shape abstract
+  method area returns double abstract
+  method summary returns String
+    return 'area=' || area()
+
+class Rectangle extends Shape
+  properties private
+    width = double
+    height = double
+  method Rectangle(w=double, h=double)
+    width = w
+    height = h
+  method area returns double
+    return width * height
+  method main(args=String[]) static
+    say Rectangle(4.0, 5.0).summary()

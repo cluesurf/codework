@@ -1,0 +1,21 @@
+module slot_demo;
+
+import stdio local;
+
+i32 callCounter = 0;
+
+fn i32 getIndex() {
+    callCounter++;
+    return 1;
+}
+
+fn void bumpSlot(i32* counts) {
+    counts[getIndex()] += 5;
+}
+
+public fn i32 main() {
+    i32[3] counts = { 10, 20, 30 };
+    bumpSlot(counts);
+    printf("slot=%d calls=%d\n", counts[1], callCounter);
+    return 0;
+}

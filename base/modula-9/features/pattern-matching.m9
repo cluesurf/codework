@@ -1,0 +1,14 @@
+MODULE Grading ;
+
+PROCEDURE ClassifyScore (score : I64) : TEXT =
+BEGIN
+  CASE score OF
+  | 100 => RETURN "perfect"
+  | 80 .. 99 => RETURN "strong"
+  | 60 .. 79 => RETURN "passing"
+  ELSE
+    RETURN "retry"
+  END
+END ClassifyScore ;
+
+END Grading.

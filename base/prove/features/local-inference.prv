@@ -1,0 +1,6 @@
+derives summarize() Integer
+  ensures result == 44
+from
+    let count = 42
+    let scores = [1.5, 2.5]
+    count + length(scores)

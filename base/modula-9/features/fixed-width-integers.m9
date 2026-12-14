@@ -1,0 +1,17 @@
+MODULE FixedInts ;
+IMPORT Out ;
+
+PROCEDURE ReportSizes () =
+VAR small : I8 ;
+    port : U16 ;
+    counter : I64 ;
+BEGIN
+  small := 127 ;
+  port := 65535 ;
+  counter := 1000000000000 ;
+  Out.Int (BYTESIZE (small)) ;  (* 1 *)
+  Out.Int (BYTESIZE (port)) ;   (* 2 *)
+  Out.Int (BYTESIZE (counter))  (* 8 *)
+END ReportSizes ;
+
+END FixedInts.

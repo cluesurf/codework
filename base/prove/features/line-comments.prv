@@ -1,0 +1,5 @@
+// Doubles any integer input with a statically checked postcondition
+transforms double_value(n Integer) Integer
+  ensures result == n * 2
+from
+    n * 2 // multiply input by 2

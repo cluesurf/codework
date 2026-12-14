@@ -1,0 +1,5 @@
+line-total : (unit-price: Int, quantity: Int) -> <> Int =
+  unit-price * quantity
+
+main : () -> <io> () =
+  print(show(line-total(15, 3)))

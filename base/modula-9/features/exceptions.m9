@@ -1,0 +1,20 @@
+MODULE PositiveParse ;
+IMPORT IntConv ;
+EXCEPTION NonPositive ;
+
+PROCEDURE ParsePositive (text : TEXT) : I64 RAISES { NonPositive } =
+VAR n : I64 ;
+BEGIN
+  n := IntConv.ParseI64 (text) ;
+  IF n <= 0 THEN RAISE NonPositive END ;
+  RETURN n
+END ParsePositive ;
+
+PROCEDURE ParseOrZero (text : TEXT) : I64 =
+BEGIN
+  TRY RETURN ParsePositive (text)
+  EXCEPT
+  | NonPositive => RETURN 0
+  END
+END ParseOrZero ;
+END PositiveParse.

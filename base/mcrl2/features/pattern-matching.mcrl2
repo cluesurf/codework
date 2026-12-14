@@ -1,0 +1,11 @@
+sort Grade = struct perfect | strong | passing | retry;
+
+map classifyScore: Nat -> Grade;
+var s: Nat;
+eqn classifyScore(100) = perfect;
+    (s >= 80 && s <= 99) -> classifyScore(s) = strong;
+    (s >= 60 && s <= 79) -> classifyScore(s) = passing;
+    (s < 60) -> classifyScore(s) = retry;
+
+act out: Grade;
+init out(classifyScore(100)) . out(classifyScore(88)) . out(classifyScore(65)) . out(classifyScore(42)) . delta;

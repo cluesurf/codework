@@ -1,0 +1,19 @@
+/* finally executes cleanup on both normal return and signaled error */
+import java.util.ArrayList
+
+class FinallyDemo
+  method runWithCleanup(shouldFail=boolean, log=ArrayList) static
+    do
+      log.add('open')
+      if shouldFail then signal RuntimeException('failed')
+    finally
+      log.add('closed')
+    end
+
+  method main(args=String[]) static
+    log = ArrayList()
+    do
+      runWithCleanup(1, log)
+    catch RuntimeException
+    end
+    say log

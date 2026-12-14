@@ -1,0 +1,21 @@
+::demo::short-circuit-logic ns
+
+var probeCount 0
+
+probeSideEffect
+fn (): Bool {
+    probeCount = add(probeCount, 1)
+    true
+}
+
+safeDivides
+fn (divisor: Int, dividend: Int): Bool {
+    and(ne(divisor, 0), eq(mod(dividend, divisor), 0))
+}
+
+main
+fn () {
+    divOk safeDivides(0, 10)
+    shortOr or(true, probeSideEffect())
+    println({divOk: divOk, shortOr: shortOr, probeCount: probeCount})
+}

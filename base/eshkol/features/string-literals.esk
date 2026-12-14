@@ -1,0 +1,7 @@
+(define greeting "Hello, \"world\"\n")
+
+(define last-char
+  (string-ref greeting (- (string-length greeting) 1)))
+
+(display (list (string-length greeting) (char=? last-char #\newline)))
+(newline)

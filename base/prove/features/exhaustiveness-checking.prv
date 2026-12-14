@@ -1,0 +1,12 @@
+type TrafficLight is
+    Red
+    Yellow
+    Green
+
+transforms next_light(light TrafficLight) TrafficLight
+from
+    // Omitting any variant is rejected by static exhaustiveness checking
+    match light
+        Red -> Green
+        Yellow -> Red
+        Green -> Yellow

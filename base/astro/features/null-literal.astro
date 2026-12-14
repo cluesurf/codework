@@ -1,0 +1,11 @@
+---
+const nickname: string | null = null;
+
+function display_name(name: string | null): string {
+  return name === null ? 'guest' : name;
+}
+
+const label = display_name(nickname);
+const emptyLabel = display_name('');
+---
+<p>{label} | empty: "{emptyLabel}"</p>

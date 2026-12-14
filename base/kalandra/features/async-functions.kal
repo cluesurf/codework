@@ -1,0 +1,9 @@
+async fn resolveName name:
+  await Promise.resolve name
+
+async fn fetchGreeting name:
+  await resolveName name => resolved
+  "Hello, " + resolved + "!"
+
+export fn main argv:
+  await fetchGreeting "Ada" -> print

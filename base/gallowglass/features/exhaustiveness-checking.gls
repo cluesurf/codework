@@ -1,0 +1,12 @@
+type TrafficLight =
+  | Red
+  | Yellow
+  | Green
+
+-- Omitting any constructor causes a compile-time exhaustiveness error
+let next_light : TrafficLight -> TrafficLight
+  = \ light -> match light {
+    | Red -> Green
+    | Yellow -> Red
+    | Green -> Yellow
+  }

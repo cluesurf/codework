@@ -1,0 +1,16 @@
+MODULE TaggedShapes ;
+
+TYPE Shape = UNION
+  | Circle (radius : F64)
+  | Rect (width : F64 ; height : F64)
+END ;
+
+PROCEDURE Area (shape : Shape) : F64 =
+BEGIN
+  CASE shape OF
+  | Shape.Circle (radius) => RETURN 3.141592653589793 * radius * radius
+  | Shape.Rect (width, height) => RETURN width * height
+  END
+END Area ;
+
+END TaggedShapes.

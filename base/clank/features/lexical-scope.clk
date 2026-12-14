@@ -1,0 +1,11 @@
+base : Int = 10
+
+add-base : (x: Int) -> <> Int =
+  x + base
+
+caller : () -> <> Int =
+  let base = 100
+  add-base(5)
+
+main : () -> <io> () =
+  print(show(caller()))

@@ -1,0 +1,18 @@
+module net_header;
+
+import stdio local;
+
+public type PacketHeader struct @(cname="PacketHeader") {
+    u8 tag;
+    u8 flags;
+    u16 length;
+}
+
+public fn i32 main() {
+    printf("size=%zu offsets=%zu,%zu,%zu\n",
+        sizeof(PacketHeader),
+        offsetof(PacketHeader, tag),
+        offsetof(PacketHeader, flags),
+        offsetof(PacketHeader, length));
+    return 0;
+}

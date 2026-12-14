@@ -1,0 +1,15 @@
+MODULE RegionSafety ;
+
+TYPE Node = RECORD value : I64 ; next : OPTION (REF Node) END ;
+
+PROCEDURE SumInRegion () : I64 =
+VAR r : POOL OF Node ;
+    n1, n2 : REF Node IN r ;
+BEGIN
+  NEW (r, n1) ; n1.value := 15 ; n1.next := NONE ;
+  NEW (r, n2) ; n2.value := 27 ; n2.next := SOME (n1) ;
+  (* Returning n2 out of r is statically rejected by pool retention rules *)
+  RETURN n1.value + n2.value
+END SumInRegion ;
+
+END RegionSafety.

@@ -1,0 +1,9 @@
+/* Line breaks terminate clauses so trailing semicolons are optional */
+class OptionalSemicolons
+  method sumPair(a=int, b=int) static returns int
+    left = a + 1
+    right = b + 1
+    return left + right
+
+  method main(args=String[]) static
+    say sumPair(4, 5)

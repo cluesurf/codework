@@ -1,0 +1,11 @@
+module examples/recursive_bindings
+
+import std/io (println)
+
+export pure func computeFactorial() -> int =
+  letrec factorial = \n. if n <= 1 then 1 else n * factorial(n - 1) in
+  factorial(5)
+
+export func main() -> () ! {IO} {
+  println(show(computeFactorial()))
+}

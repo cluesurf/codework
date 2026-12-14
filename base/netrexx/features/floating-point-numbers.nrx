@@ -1,0 +1,12 @@
+/* IEEE-754 double arithmetic with Infinity and NaN != NaN */
+options binary
+
+class FloatNumbers
+  method circleArea(radius=double) static returns double
+    return 3.141592653589793 * radius * radius
+
+  method main(args=String[]) static
+    inf = 1.0 / 0.0
+    nan = 0.0 / 0.0
+    say 'area =' circleArea(2.5)
+    say 'inf =' inf 'nanEq =' (nan == nan)

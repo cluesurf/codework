@@ -1,0 +1,12 @@
+// Each C2 module defines its own namespace (csv.c2 / tsv.c2 -> csv.format / tsv.format)
+module app;
+
+import csv;
+import tsv;
+import stdio local;
+
+public fn i32 main() {
+    printf("%s\n", csv.format("item"));
+    printf("%s\n", tsv.format("item"));
+    return 0;
+}

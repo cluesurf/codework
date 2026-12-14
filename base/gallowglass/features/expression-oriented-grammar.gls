@@ -1,0 +1,6 @@
+let parity_label : Int -> Text
+  = \ nn ->
+    let label = if nn % 2 == 0 then "even" else "odd" in
+    label
+
+let result = (parity_label 4, parity_label 7)

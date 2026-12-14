@@ -1,0 +1,9 @@
+func Line_Total(Unit_Price : Univ_Integer; Quantity : Univ_Integer) -> Univ_Integer is
+    return Unit_Price * Quantity;
+end func Line_Total;
+
+func Main(Args : Basic_Array<Univ_String>) is
+    const Total : Univ_Integer := Line_Total(15, 3);
+    // Line_Total("15", 3); // compile-time type mismatch
+    Println(Total);
+end func Main;

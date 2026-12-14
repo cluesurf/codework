@@ -1,0 +1,13 @@
+matches classify_sign(n Integer) String
+from
+    when
+        n > 0 ->
+            "positive"
+        n == 0 ->
+            "zero"
+        otherwise ->
+            "negative"
+
+derives demo() (String, String, String)
+from
+    (classify_sign(7), classify_sign(0), classify_sign(-3))

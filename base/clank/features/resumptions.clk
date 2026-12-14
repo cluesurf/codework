@@ -1,0 +1,15 @@
+effect flip {
+  toss : () -> Bool
+}
+
+choose-sum : () -> <flip> Int =
+  let a = if perform toss() then 10 else 1
+  let b = if perform toss() then 10 else 1
+  a + b
+
+main : () -> <io> () =
+  let sums = handle choose-sum() {
+    return x -> [x],
+    toss _ resume k -> concat(k(true), k(false))
+  }
+  print(show(sums))

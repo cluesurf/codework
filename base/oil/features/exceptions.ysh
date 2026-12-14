@@ -1,0 +1,17 @@
+proc parsePositive (text, out) {
+  var n = int(text)
+  if (n <= 0) {
+    error "non-positive" (code=1)
+  }
+  call out->setValue(n)
+}
+
+func safeParse(text) {
+  var val = 0
+  try { parsePositive (text, &val) }
+  if (_error.code !== 0) {
+    return (0)
+  }
+  return (val)
+}
+echo "$[safeParse('-4')] $[safeParse('12')]"

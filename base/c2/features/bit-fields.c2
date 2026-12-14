@@ -1,0 +1,15 @@
+module packet;
+
+import stdio local;
+
+type PacketFlags struct {
+    u8 version : 3;
+    u8 priority : 2;
+    u8 active : 1;
+}
+
+public fn i32 main() {
+    PacketFlags flags = { .version = 5, .priority = 3, .active = 1 };
+    printf("v=%u p=%u a=%u size=%zu\n", flags.version, flags.priority, flags.active, sizeof(PacketFlags));
+    return 0;
+}

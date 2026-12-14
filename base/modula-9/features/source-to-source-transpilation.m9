@@ -1,0 +1,14 @@
+(* Transpile Modula-9 to readable C11 and compile with gcc:
+   m9c --emit-c -o greet.c greet.m9 && gcc -std=c11 -O2 greet.c -o greet *)
+MODULE Greet ;
+IMPORT Out ;
+
+PROCEDURE Greet (name : TEXT) : TEXT =
+BEGIN
+  RETURN "Hello, " & name & "!"
+END Greet ;
+
+BEGIN
+  Out.String (Greet ("Ada")) ;
+  Out.Ln ()
+END Greet.

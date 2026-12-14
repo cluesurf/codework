@@ -1,0 +1,8 @@
+fn classifyTemp(i32 temp) -> string {
+    let string tier <- if temp >= 30 { "hot" } else if temp >= 15 { "mild" } else { "cold" }
+    return tier
+}
+
+main {
+    console.out << classifyTemp(22)
+}

@@ -1,0 +1,6 @@
+let next_service_port : Unit -> Int
+  = \ () -> {
+    let port = 8080
+    -- port = 9090 is rejected statically because bindings are immutable
+    port + 1
+  }

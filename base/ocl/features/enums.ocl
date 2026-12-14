@@ -1,0 +1,11 @@
+context TrafficController
+def: nextLight(light: TrafficLight): TrafficLight =
+  if light = TrafficLight::Red then TrafficLight::Green
+  else if light = TrafficLight::Green then TrafficLight::Yellow
+  else TrafficLight::Red
+  endif endif
+
+inv cyclesAllCases:
+  nextLight(TrafficLight::Red) = TrafficLight::Green and
+  nextLight(TrafficLight::Green) = TrafficLight::Yellow and
+  nextLight(TrafficLight::Yellow) = TrafficLight::Red

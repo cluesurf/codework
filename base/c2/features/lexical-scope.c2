@@ -1,0 +1,19 @@
+module scope_demo;
+
+import stdio local;
+
+const i32 base = 10;
+
+fn i32 addBase(i32 x) {
+    return x + base;
+}
+
+fn i32 caller() {
+    i32 base @(unused) = 100;
+    return addBase(5);
+}
+
+public fn i32 main() {
+    printf("%d\n", caller());
+    return 0;
+}

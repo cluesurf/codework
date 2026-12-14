@@ -1,0 +1,10 @@
+sort Account = struct account(accountId: Int);
+     Customer = struct customer(customerId: Int);
+
+map closeAccount: Account -> Int;
+var a: Account;
+eqn closeAccount(a) = accountId(a);
+
+% Passing customer(1) to closeAccount is rejected statically.
+act closed: Int;
+init closed(closeAccount(account(1))) . delta;

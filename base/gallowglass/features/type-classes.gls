@@ -1,0 +1,14 @@
+class Printable a {
+  let render : a -> Text
+}
+
+instance Printable Int {
+  let render = int_to_text
+}
+
+instance Printable Bool {
+  let render = \ bb -> if bb then "true" else "false"
+}
+
+let format_pair : Printable a => Printable b => a -> b -> Text
+  = \ left right -> render left ++ ", " ++ render right

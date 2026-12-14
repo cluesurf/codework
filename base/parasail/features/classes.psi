@@ -1,0 +1,21 @@
+interface Bank_Account<> is
+    func Create(Owner : Univ_String; Balance : Univ_Integer) -> Bank_Account;
+    func Deposit(var Account : Bank_Account; Amount : Univ_Integer) -> Univ_Integer;
+    func Balance(Account : Bank_Account) -> Univ_Integer;
+end interface Bank_Account;
+
+class Bank_Account is
+    const Owner : Univ_String;
+    var Amount_Held : Univ_Integer;
+exports
+    func Create(Owner : Univ_String; Balance : Univ_Integer) -> Bank_Account is
+        return (Owner => Owner, Amount_Held => Balance);
+    end func Create;
+    func Deposit(var Account : Bank_Account; Amount : Univ_Integer) -> Univ_Integer is
+        Account.Amount_Held += Amount;
+        return Account.Amount_Held;
+    end func Deposit;
+    func Balance(Account : Bank_Account) -> Univ_Integer is
+        return Account.Amount_Held;
+    end func Balance;
+end class Bank_Account;

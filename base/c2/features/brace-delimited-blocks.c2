@@ -1,0 +1,18 @@
+module bounds;
+
+import stdio local;
+
+public fn i32 clamp(i32 value, i32 low, i32 high) {
+    if (value < low) {
+        return low;
+    }
+    if (value > high) {
+        return high;
+    }
+    return value;
+}
+
+public fn i32 main() {
+    printf("%d %d %d\n", clamp(-2, 0, 10), clamp(15, 0, 10), clamp(6, 0, 10));
+    return 0;
+}

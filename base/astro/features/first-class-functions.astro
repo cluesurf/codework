@@ -1,0 +1,8 @@
+---
+const addOne = (n: number): number => n + 1;
+const square = (n: number): number => n * n;
+const pipeline = [addOne, square];
+
+const result = pipeline.reduce((acc, fn) => fn(acc), 3);
+---
+<p>Pipeline result: {result}</p>

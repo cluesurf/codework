@@ -1,0 +1,11 @@
+/* Explicit fixed-width JVM primitive integer types with guaranteed byte sizes */
+options binary
+
+class FixedWidthInts
+  method main(args=String[]) static
+    small = byte 127
+    port = char 65535
+    counter = long 1000000000000
+    say small Byte.BYTES 'bytes'
+    say (int port) Character.BYTES 'bytes'
+    say counter Long.BYTES 'bytes'

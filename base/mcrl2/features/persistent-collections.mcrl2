@@ -1,0 +1,7 @@
+map baseList, nextList: List(Nat);
+eqn baseList = [1, 2, 3];
+    nextList = baseList <| 4;
+
+% Lists are immutable values; baseList remains [1, 2, 3] while nextList is [1, 2, 3, 4].
+act lists: List(Nat) # List(Nat);
+init lists(baseList, nextList) . delta;

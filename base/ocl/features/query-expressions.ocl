@@ -1,0 +1,11 @@
+context Company
+def: engNamesBySalary: Sequence(String) =
+  let employees = Sequence{
+    Tuple{name = 'Ada', department = 'Eng', salary = 140},
+    Tuple{name = 'Ben', department = 'Ops', salary = 95},
+    Tuple{name = 'Cam', department = 'Eng', salary = 110}
+  } in
+  employees
+    ->select(e | e.department = 'Eng')
+    ->sortedBy(e | -e.salary)
+    ->collect(e | e.name)

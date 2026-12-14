@@ -1,0 +1,8 @@
+-- Compile the same source to JS or native:
+-- kalandra build --target js greet.kal
+-- kalandra build --target native greet.kal
+export fn greet name:
+  "Hello, " + name + "!"
+
+export fn main argv:
+  greet "Ada" -> print

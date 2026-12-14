@@ -1,0 +1,11 @@
+module examples/anonymous_functions
+
+import std/io (println)
+
+export pure func makeAdder(step: int) -> (int) -> int =
+  \x. x + step
+
+export func main() -> () ! {IO} {
+  let addFive = makeAdder(5);
+  println(show(addFive(7)))
+}

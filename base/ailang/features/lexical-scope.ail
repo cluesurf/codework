@@ -1,0 +1,16 @@
+module examples/lexical_scope
+
+import std/io (println)
+
+let base: int = 10
+
+export pure func addBase(x: int) -> int = x + base
+
+export pure func caller() -> int {
+  let base = 100;
+  addBase(5)
+}
+
+export func main() -> () ! {IO} {
+  println(show(caller()))
+}

@@ -1,0 +1,10 @@
+use fmt
+
+fn secondValue(pair: (string, int)) -> int {
+    let (_, second) = pair
+    second
+}
+
+fn main() {
+    fmt.Println(secondValue(("Ada", 42)))
+}

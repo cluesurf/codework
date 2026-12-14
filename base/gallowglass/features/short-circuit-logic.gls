@@ -1,0 +1,8 @@
+eff Probe { bump : Unit -> Bool }
+
+let safe_divides : Int -> Int -> Bool
+  = \ divisor dividend -> divisor != 0 && (dividend % divisor == 0)
+
+let check_zero : Bool = safe_divides 0 10
+let check_or : Unit -> {Probe} Bool
+  = \ () -> true || bump ()

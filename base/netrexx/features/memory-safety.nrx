@@ -1,0 +1,18 @@
+/* Bounds-checked read-only slice sum followed by safe mutation without raw pointers */
+options binary
+import java.util.ArrayList
+
+class MemorySafety
+  method sumSlice(values=ArrayList) static returns int
+    total = 0
+    loop i = 0 to values.size() - 1
+      total = total + (Integer values.get(i)).intValue()
+    end
+    return total
+
+  method main(args=String[]) static
+    items = ArrayList()
+    items.add(Integer(1)); items.add(Integer(2)); items.add(Integer(3))
+    before = sumSlice(items)
+    items.add(Integer(4))
+    say before sumSlice(items)

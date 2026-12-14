@@ -1,0 +1,8 @@
+proc makeAdder {step} {
+  return [closure {x} {
+    return [+ $x $step]
+  }]
+}
+
+let addFive [makeAdder 5]
+let sum [$addFive 7]

@@ -1,0 +1,9 @@
+derives binding_demo() (Integer, Integer)
+from
+    let base = 10
+    let next = base + 5
+    // base = 20 is rejected because bindings are immutable by default
+    var counter = 0
+    counter = counter + 1
+    counter = counter + 1
+    (next, counter)

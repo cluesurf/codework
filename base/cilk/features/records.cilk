@@ -1,0 +1,14 @@
+#include <stdio.h>
+
+typedef struct {
+    const char *title;
+    int pages;
+} Book;
+
+int main(void) {
+    const Book book = { "SICP", 657 };
+    char summary[64];
+    snprintf(summary, sizeof(summary), "%s (%d pages)", book.title, book.pages);
+    printf("%s\n", summary);
+    return 0;
+}

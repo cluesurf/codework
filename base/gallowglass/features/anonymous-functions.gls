@@ -1,0 +1,5 @@
+let make_adder : Int -> (Int -> Int)
+  = \ step -> (\ xx -> xx + step)
+
+let add_five = make_adder 5
+let total : Int = add_five 7

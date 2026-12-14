@@ -1,0 +1,10 @@
+// Pure verb `transforms` carries zero IO capability; clock, env, and fs are unavailable
+transforms normalize_name(s String) String
+  ensures result == trim(s)
+from
+    trim(s)
+
+derives demo() String
+  ensures result == "Ada"
+from
+    normalize_name(" Ada ")

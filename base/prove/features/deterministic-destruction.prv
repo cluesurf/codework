@@ -1,0 +1,15 @@
+record ScopeGuard
+    name String
+    on drop(log Ref[List[String]]) ->
+        append_in_place(log, "drop:" + name)
+
+transforms guard_order() List[String]
+  ensures result == ["drop:inner", "drop:outer"]
+from
+    region r
+        let log = alloc_in(r, [])
+        block
+            let outer = ScopeGuard(name: "outer")
+            block
+                let inner = ScopeGuard(name: "inner")
+        copy_out(log)

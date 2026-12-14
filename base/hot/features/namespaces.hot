@@ -1,0 +1,20 @@
+::csv ns
+
+format
+fn (x: Str): Str {
+    `"${x}"`
+}
+
+::tsv ns
+
+format
+fn (x: Str): Str {
+    `${x}\t`
+}
+
+::main ns
+
+main
+fn () {
+    println([::csv/format("ada"), ::tsv/format("ada")])
+}

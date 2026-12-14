@@ -1,0 +1,8 @@
+;; Linear FileHandle must be consumed by close-handle exactly once
+(: open-handle (-> String (Linear FileHandle)))
+(: close-handle (-> (Linear FileHandle) Void))
+
+(define (touch-file path)
+  (let ((handle (open-handle path)))
+    (close-handle (move handle))
+    'closed))

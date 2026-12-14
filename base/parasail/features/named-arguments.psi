@@ -1,0 +1,9 @@
+func Connect(Host : Univ_String; Port : Univ_Integer; Tls : Boolean) -> Univ_String is
+    const Scheme : Univ_String := (if Tls then "https" else "http");
+    return Scheme | "://" | Host | ":" | Port;
+end func Connect;
+
+func Main(Args : Basic_Array<Univ_String>) is
+    const Endpoint : Univ_String := Connect(Tls => #true, Port => 443, Host => "example.com");
+    Println(Endpoint);
+end func Main;

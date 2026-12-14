@@ -1,0 +1,12 @@
+::demo::bytecode-vm ns
+
+// Compiled by the Hot bytecode compiler and executed on the Hot VM via `hot run`
+hello
+fn (): Str {
+    "Hello, Ada!"
+}
+
+main
+fn () {
+    println(hello())
+}

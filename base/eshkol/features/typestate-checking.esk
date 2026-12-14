@@ -1,0 +1,11 @@
+;; Socket typestate encodes Open vs Closed protocol transitions
+(: open-socket (-> String (Linear (Socket 'open))))
+(: read-socket (-> (Borrow (Socket 'open)) String))
+(: close-socket (-> (Linear (Socket 'open)) (Socket 'closed)))
+
+(define (fetch-once host)
+  (let* ((sock (open-socket host))
+         (data (borrow sock read-socket))
+         (closed (close-socket (move sock))))
+    ;; (read-socket closed) is rejected at compile time
+    data))

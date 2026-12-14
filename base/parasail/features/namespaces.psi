@@ -1,0 +1,21 @@
+interface CSV is
+    func Format(X : Univ_String) -> Univ_String;
+end interface CSV;
+
+class CSV is
+exports
+    func Format(X : Univ_String) -> Univ_String is return X | ","; end func Format;
+end class CSV;
+
+interface TSV is
+    func Format(X : Univ_String) -> Univ_String;
+end interface TSV;
+
+class TSV is
+exports
+    func Format(X : Univ_String) -> Univ_String is return X | "\t"; end func Format;
+end class TSV;
+
+func Main(Args : Basic_Array<Univ_String>) is
+    Println(CSV::Format("ada") | TSV::Format("lin"));
+end func Main;

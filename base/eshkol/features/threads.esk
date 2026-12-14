@@ -1,0 +1,10 @@
+;; Two OS threads compute partial sums independently and join
+(define (sum-list xs)
+  (fold-left + 0 xs))
+
+(define t1 (thread-spawn (lambda () (sum-list '(1 2 3)))))
+(define t2 (thread-spawn (lambda () (sum-list '(4 5 6)))))
+
+(define total (+ (thread-join t1) (thread-join t2)))
+(display total)
+(newline)

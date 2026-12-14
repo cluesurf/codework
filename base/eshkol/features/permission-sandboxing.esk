@@ -1,0 +1,8 @@
+;; Run with: eshkol-run --allow-read=./config.json sandbox.esk
+;; Reading ./config.json succeeds; network access fails without --allow-net.
+(define config-text (read-file "./config.json"))
+(display (string-length config-text))
+(newline)
+
+(guard (err (#t (display "network denied") (newline)))
+  (http-get "https://example.com"))

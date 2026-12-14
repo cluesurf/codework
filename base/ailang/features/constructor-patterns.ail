@@ -1,0 +1,15 @@
+module examples/constructor_patterns
+
+import std/io (println)
+
+type Shape = Circle(float) | Rect(float, float)
+
+export pure func area(shape: Shape) -> float =
+  match shape {
+    Circle(r) => 3.141592653589793 * r * r,
+    Rect(w, h) => w * h
+  }
+
+export func main() -> () ! {IO} {
+  println(show((area(Circle(2.0)), area(Rect(3.0, 4.0)))))
+}

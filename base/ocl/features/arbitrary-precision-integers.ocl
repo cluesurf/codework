@@ -1,0 +1,10 @@
+context BigMath
+def: pow2(exp: Integer): Integer =
+  Sequence{1..exp}->iterate(i; acc: Integer = 1 | acc * 2)
+
+def: factorial(n: Integer): Integer =
+  Sequence{1..n}->iterate(i; acc: Integer = 1 | acc * i)
+
+inv unboundedExactIntegers:
+  pow2(100) = 1267650600228229401496703205376 and
+  factorial(30) = 265252859812191058636308480000000

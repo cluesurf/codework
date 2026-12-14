@@ -1,0 +1,16 @@
+namespace csv {
+    fn format(list<string> cells) -> string {
+        return cells.join(",")
+    }
+}
+
+namespace tsv {
+    fn format(list<string> cells) -> string {
+        return cells.join("\t")
+    }
+}
+
+main {
+    console.out << csv::format(["a", "b"])
+    console.out << tsv::format(["a", "b"])
+}

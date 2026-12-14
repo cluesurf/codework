@@ -1,0 +1,19 @@
+use fmt
+
+enum TrafficLight {
+    Red,
+    Yellow,
+    Green,
+}
+
+fn nextLight(light: TrafficLight) -> TrafficLight {
+    match light {
+        TrafficLight.Red => TrafficLight.Green,
+        TrafficLight.Green => TrafficLight.Yellow,
+        TrafficLight.Yellow => TrafficLight.Red,
+    }
+}
+
+fn main() {
+    fmt.Println(nextLight(TrafficLight.Green))
+}

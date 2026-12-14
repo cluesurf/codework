@@ -1,0 +1,10 @@
+first-or-default : [T](items: [T], fallback: T) -> <> T =
+  match items
+    [] -> fallback
+    [head, ..] -> head
+
+main : () -> <io> () =
+  let n = first-or-default([10, 20], 0)
+  let s = first-or-default([], "none")
+  print(show(n))
+  print(s)

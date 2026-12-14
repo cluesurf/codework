@@ -1,0 +1,15 @@
+use fmt
+
+struct Book {
+    title: string,
+    pages: int,
+}
+
+fn formatBook(book: Book) -> string {
+    fmt.Sprintf("%s (%d pages)", book.title, book.pages)
+}
+
+fn main() {
+    let sicp = Book { title: "SICP", pages: 657 }
+    fmt.Println(formatBook(sicp))
+}

@@ -1,0 +1,22 @@
+::demo::null-safety ns
+
+findCity
+fn (code: Str): Str? {
+    cond {
+        eq(code, "BKY") => { "Berkeley" }
+        => { null }
+    }
+}
+
+resolveCity
+fn (code: Str): Str {
+    match findCity(code) {
+        null => "unknown"
+        city => city
+    }
+}
+
+main
+fn () {
+    println([resolveCity("BKY"), resolveCity("ZZZ")])
+}

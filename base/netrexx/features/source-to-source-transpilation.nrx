@@ -1,0 +1,7 @@
+/* Transpile to readable Java source via: nrc -keepasjava Greet.nrx */
+class Greet
+  method greet(name=String) static returns String
+    return 'Hello, ' || name || '!'
+
+  method main(args=String[]) static
+    say greet('Ada')

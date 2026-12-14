@@ -1,0 +1,9 @@
+type Shape is
+    Circle(r Float)
+    Rect(w Float, h Float)
+
+derives area(shape Shape) Float
+from
+    match shape
+        Circle(r) -> 3.14159265 * r * r
+        Rect(w, h) -> w * h

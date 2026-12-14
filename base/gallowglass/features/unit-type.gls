@@ -1,0 +1,5 @@
+let record_ping : Unit -> Unit
+  = \ () -> ()
+
+let done : Unit = record_ping ()
+let is_unit : Bool = done == ()

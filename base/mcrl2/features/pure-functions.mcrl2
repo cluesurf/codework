@@ -1,0 +1,7 @@
+% Data equations in mCRL2 are strictly pure with no I/O or global mutation.
+map squareSum: Int # Int -> Int;
+var a, b: Int;
+eqn squareSum(a, b) = a * a + b * b;
+
+act out: Int;
+init out(squareSum(3, 4)) . delta;

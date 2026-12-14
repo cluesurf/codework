@@ -1,0 +1,10 @@
+context Account
+inv positiveAccountId: self.id > 0
+
+context Customer
+inv positiveCustomerId: self.id > 0
+
+context BankService::closeAccount(account: Account): Boolean
+pre onlyAccountType:
+  account.oclIsKindOf(Account) and not account.oclIsKindOf(Customer)
+body: account.id > 0

@@ -1,0 +1,17 @@
+module examples/nominal_compatibility
+
+import std/io (println)
+
+type Account = Account(int)
+type Customer = Customer(int)
+
+export pure func closeAccount(account: Account) -> int =
+  match account {
+    Account(id) => id
+  }
+
+export func main() -> () ! {IO} {
+  let closedId = closeAccount(Account(1));
+  -- closeAccount(Customer(1)) is rejected by nominal type checking.
+  println(show(closedId))
+}

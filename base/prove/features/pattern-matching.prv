@@ -1,0 +1,12 @@
+matches classify_score(score Integer) String
+  requires score >= 0 and score <= 100
+from
+    match score
+        100 -> "perfect"
+        80..99 -> "strong"
+        60..79 -> "passing"
+        _ -> "retry"
+
+derives demo() List[String]
+from
+    map([100, 88, 65, 42], classify_score)

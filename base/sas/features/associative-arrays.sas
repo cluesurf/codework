@@ -1,0 +1,13 @@
+data _null_;
+    length name $ 8 score 8;
+    declare hash scores();
+    scores.defineKey('name');
+    scores.defineData('score');
+    scores.defineDone();
+    scores.add(key: 'ada', data: 95);
+    scores.add(key: 'lin', data: 88);
+    scores.add(key: 'sam', data: 91);
+    scores.replace(key: 'lin', data: 92);
+    scores.find(key: 'lin');
+    put score=;
+run;

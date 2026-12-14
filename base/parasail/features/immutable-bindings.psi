@@ -1,0 +1,6 @@
+func Check_Port() -> Univ_Integer is
+    const Port : Univ_Integer := 8080;
+    const Next_Port : Univ_Integer := Port + 1;
+    // Port := 9090; // compile-time error: cannot assign to const binding
+    return Next_Port;
+end func Check_Port;

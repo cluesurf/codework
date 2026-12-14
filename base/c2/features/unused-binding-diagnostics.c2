@@ -1,0 +1,14 @@
+module area_demo;
+
+import stdio local;
+
+fn i32 computeArea(i32 width, i32 height) {
+    // C2 warns/errors on unread locals unless explicitly marked @(unused)
+    i32 extra = width + height;
+    return width * height;
+}
+
+public fn i32 main() {
+    printf("%d\n", computeArea(4, 5));
+    return 0;
+}

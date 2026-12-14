@@ -1,0 +1,7 @@
+context MathOps
+def: safeDivides(divisor: Integer, dividend: Integer): Boolean =
+  divisor <> 0 and (dividend.mod(divisor) = 0)
+
+inv skipsUnsafeRightOperand:
+  safeDivides(0, 10) = false and
+  (true or (10.div(0) = 1)) = true

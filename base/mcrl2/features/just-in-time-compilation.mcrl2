@@ -1,0 +1,8 @@
+% Execute with compiling rewriter (-rjittyc) to JIT-compile hot rewrite rules to native code.
+map sumStep: Nat # Nat -> Nat;
+var n, acc: Nat;
+eqn sumStep(0, acc) = acc;
+    (n > 0) -> sumStep(n, acc) = sumStep(Int2Nat(n - 1), acc + n);
+
+act done: Nat;
+init done(sumStep(100000, 0)) . delta;

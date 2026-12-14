@@ -1,0 +1,9 @@
+---
+// eslint-plugin-astro flags unused `const temp = 5` and redundant `flag === true`.
+function isEnabled(flag: boolean): boolean {
+  return flag;
+}
+
+const active = isEnabled(true);
+---
+<p>Active: {String(active)}</p>

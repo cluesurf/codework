@@ -1,0 +1,7 @@
+func Main(Args : Basic_Array<Univ_String>) is
+    const Letter : Univ_Character := 'A';
+    const Omega : Univ_Character := 'Ω';
+    const Letter_Code : Univ_Integer := Letter - '\0';
+    const Omega_Code : Univ_Integer := Omega - '\0';
+    Println("A=" | Letter_Code | ", Omega=" | Omega_Code);
+end func Main;

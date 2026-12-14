@@ -1,0 +1,9 @@
+safe-div : (a: Int, b: Int{v != 0}) -> <> Int =
+  a / b
+
+checked-div : (a: Int, b: Int) -> <> Int =
+  if b != 0 then safe-div(a, b) else 0
+
+main : () -> <io> () =
+  print(show(checked-div(20, 4)))
+  print(show(checked-div(20, 0)))

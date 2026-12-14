@@ -1,0 +1,12 @@
+func Safe_Div(A, B : Univ_Integer) {B != 0} -> Univ_Integer is
+    return A / B;
+end func Safe_Div;
+
+func Checked_Div(A, B : Univ_Integer) -> Univ_Integer is
+    if B != 0 then
+        return Safe_Div(A, B);
+    else
+        // Safe_Div(A, 0); // rejected statically: violates precondition B != 0
+        return 0;
+    end if;
+end func Checked_Div;

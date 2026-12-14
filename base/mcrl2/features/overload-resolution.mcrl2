@@ -1,0 +1,14 @@
+sort Text = struct txt_ok;
+     Desc = struct int_desc(Int) | text_desc(Text) | pair_desc(Int);
+
+map describe: Int -> Desc;
+    describe: Text -> Desc;
+    describe: Int # Int -> Desc;
+var v, a, b: Int;
+    t: Text;
+eqn describe(v) = int_desc(v);
+    describe(t) = text_desc(t);
+    describe(a, b) = pair_desc(a + b);
+
+act out: Desc;
+init out(describe(7)) . out(describe(txt_ok)) . out(describe(3, 4)) . delta;

@@ -1,0 +1,17 @@
+effect div-zero {
+  raise-div-zero : () -> Int
+}
+
+add-exact : (a: Int, b: Int) -> <> Int =
+  a + b
+
+divide-safe : (a: Int, b: Int) -> <div-zero> Int =
+  if b == 0 then perform raise-div-zero() else a / b
+
+main : () -> <io> () =
+  let total = add-exact(10, 5)
+  let quotient = handle divide-safe(total, 3) {
+    return x -> x,
+    raise-div-zero _ resume k -> k(0)
+  }
+  print(show(quotient))

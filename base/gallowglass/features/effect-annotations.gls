@@ -1,0 +1,9 @@
+eff RaisesDivZero {
+  div_zero : Unit -> Int
+}
+
+let add_exact : Int -> Int -> {} Int
+  = \ aa bb -> aa + bb
+
+let divide_safe : Int -> Int -> {RaisesDivZero} Int
+  = \ aa bb -> if bb == 0 then div_zero () else aa / bb

@@ -1,0 +1,9 @@
+func Main(Args : Basic_Array<Univ_String>) is
+    type Int8 is Integer<-128 .. 127>;
+    type UInt16 is Integer<0 .. 65535>;
+    type Int64 is Integer<-2**63 + 1 .. 2**63 - 1>;
+    const Small : Int8 := 127;
+    const Port : UInt16 := 65535;
+    const Counter : Int64 := 1_000_000_000_000;
+    Println("Int8=1B(" | Small | ") UInt16=2B(" | Port | ") Int64=8B(" | Counter | ")");
+end func Main;

@@ -1,0 +1,6 @@
+apply-twice : (f: (Int) -> <> Int, value: Int) -> <> Int =
+  f(f(value))
+
+main : () -> <io> () =
+  let result = apply-twice(fn(x) -> x + 3, 4)
+  print(show(result))

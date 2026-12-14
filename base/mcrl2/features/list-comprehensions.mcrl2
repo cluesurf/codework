@@ -1,0 +1,8 @@
+map evenSquares: Nat # Nat -> List(Nat);
+var lo, hi: Nat;
+eqn (lo > hi) -> evenSquares(lo, hi) = [];
+    (lo <= hi && lo mod 2 == 0) -> evenSquares(lo, hi) = (lo * lo) |> evenSquares(lo + 1, hi);
+    (lo <= hi && lo mod 2 != 0) -> evenSquares(lo, hi) = evenSquares(lo + 1, hi);
+
+act out: List(Nat);
+init out(evenSquares(1, 10)) . delta;

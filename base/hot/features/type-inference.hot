@@ -1,0 +1,9 @@
+::demo::type-inference ns
+
+main
+fn () {
+    nums [1, 2, 3]
+    doubled map(nums, fn (n) { mul(n, 2) })
+    total reduce(doubled, 0, fn (acc, n) { add(acc, n) })
+    println(total)
+}

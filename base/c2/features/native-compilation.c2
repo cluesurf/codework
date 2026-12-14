@@ -1,0 +1,9 @@
+// Compiled directly to a standalone native binary via c2c
+module hello;
+
+import stdio local;
+
+public fn i32 main() {
+    printf("Hello, Ada!\n");
+    return 0;
+}

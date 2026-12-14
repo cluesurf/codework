@@ -1,0 +1,7 @@
+% Verify with modal mu-calculus property: [true* . req . tick . tick] <ack> true
+act req, tick, ack;
+
+proc Handshake =
+  req . tick . tick . ack . Handshake;
+
+init Handshake;

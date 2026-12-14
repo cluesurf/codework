@@ -1,0 +1,8 @@
+(* Build a single static executable with zero dynamic library dependencies:
+   m9c --static -o hello hello.m9 && file hello && ldd hello *)
+MODULE Hello ;
+IMPORT Out ;
+BEGIN
+  Out.String ("Hello, Ada!") ;
+  Out.Ln ()
+END Hello.

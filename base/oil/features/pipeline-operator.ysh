@@ -1,0 +1,15 @@
+proc trim-text {
+  read --all (&text)
+  echo $[text.trim()]
+}
+
+proc title-words {
+  read --all (&text)
+  var out = []
+  for word in (text.trim().split()) {
+    call out->append(word[0:1].upper() ++ word[1:])
+  }
+  echo $[out.join(' ')]
+}
+
+echo " ada lovelace " | trim-text | title-words

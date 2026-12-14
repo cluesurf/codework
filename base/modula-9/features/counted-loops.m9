@@ -1,0 +1,13 @@
+MODULE Squares ;
+
+PROCEDURE SumOfSquares () : I64 =
+VAR i, total : I64 ;
+BEGIN
+  total := 0 ;
+  FOR i := 1 TO 5 BY 1 DO
+    total := total + (i * i)
+  END ;
+  RETURN total (* 55 *)
+END SumOfSquares ;
+
+END Squares.

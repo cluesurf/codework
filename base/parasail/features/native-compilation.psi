@@ -1,0 +1,5 @@
+// Compile directly to a standalone native binary via LLVM backend:
+// pslc --llvm hello.psi -o hello && ./hello
+func Main(Args : Basic_Array<Univ_String>) is
+    Println("Hello, Ada!");
+end func Main;

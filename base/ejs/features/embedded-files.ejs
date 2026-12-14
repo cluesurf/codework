@@ -1,0 +1,5 @@
+<%# EJS include() embeds static assets directly into compiled templates %>
+<%
+const version = include("version.txt").trim();
+%>
+<span data-version="<%= version %>"><%= version %></span>

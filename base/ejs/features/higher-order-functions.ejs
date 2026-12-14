@@ -1,0 +1,7 @@
+<%
+function applyTwice(fn, value) {
+  return fn(fn(value));
+}
+const result = applyTwice((x) => x + 3, 4);
+%>
+<p><%= result %></p>

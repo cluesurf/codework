@@ -1,0 +1,6 @@
+/* Escaped quote and line feed inside a NetRexx string literal */
+class StringLiterals
+  method main(args=String[]) static
+    greeting = "Hello, \"world\"\n"
+    say 'length =' greeting.length
+    say 'ends with LF =' (greeting.charAt(greeting.length - 1) == '\n')

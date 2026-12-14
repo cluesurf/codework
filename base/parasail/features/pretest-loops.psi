@@ -1,0 +1,9 @@
+func Halvings(N : Univ_Integer) -> Univ_Integer is
+    var Value : Univ_Integer := N;
+    var Steps : Univ_Integer := 0;
+    while Value > 1 loop
+        Value := Value / 2;
+        Steps += 1;
+    end loop;
+    return Steps;
+end func Halvings;

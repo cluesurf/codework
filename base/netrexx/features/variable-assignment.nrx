@@ -1,0 +1,10 @@
+/* Reassign a mutable local binding across sequential updates */
+class VariableAssignment
+  method computeScore static returns int
+    score = 10
+    score = score + 15
+    score = 40
+    return score
+
+  method main(args=String[]) static
+    say computeScore()

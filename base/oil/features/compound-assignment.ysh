@@ -1,0 +1,15 @@
+var callCounter = 0
+
+func getIndex() {
+  setglobal callCounter += 1
+  return (1)
+}
+
+func bumpSlot(counts, indexFn) {
+  setvar counts[indexFn()] += 5
+  return (counts)
+}
+
+var counts = [10, 20, 30]
+call bumpSlot(counts, getIndex)
+echo "slot=$[counts[1]] calls=$callCounter"

@@ -1,0 +1,13 @@
+#include <stdio.h>
+
+int compute_score(void) {
+    int score = 10;
+    score = score + 15;
+    score = 40;
+    return score;
+}
+
+int main(void) {
+    printf("%d\n", compute_score());
+    return 0;
+}

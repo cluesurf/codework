@@ -1,0 +1,11 @@
+::demo::boolean-values ns
+
+main
+fn () {
+    isReady true
+    hasError false
+    canProceed and(isReady, not(hasError))
+    isBlocked or(not(isReady), hasError)
+    // Strict Bool type rejects integers like 1 in boolean positions
+    println({canProceed: canProceed, isBlocked: isBlocked})
+}

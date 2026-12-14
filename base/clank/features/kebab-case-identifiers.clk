@@ -1,0 +1,5 @@
+compute-net-total : (gross-amount: Int, discount-amount: Int) -> <> Int =
+  gross-amount - discount-amount
+
+main : () -> <io> () =
+  print(show(compute-net-total(120, 25)))

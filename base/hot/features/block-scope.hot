@@ -1,0 +1,16 @@
+::demo::block-scope ns
+
+measureScopes
+fn (): Vec<Int> {
+    total 10
+    innerTotal {
+        total 25
+        total
+    }
+    [innerTotal, total]
+}
+
+main
+fn () {
+    println(measureScopes())
+}

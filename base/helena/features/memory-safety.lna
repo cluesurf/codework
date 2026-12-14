@@ -1,0 +1,12 @@
+proc sumSlice {values} {
+  set acc 0
+  list $values foreach v {
+    set acc [+ $acc $v]
+  }
+  return $acc
+}
+
+# Helena uses immutable value semantics with no raw aliasing
+set owned [list (10 20 30)]
+let total [sumSlice $owned]
+set owned [list $owned append 40]

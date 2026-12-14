@@ -1,0 +1,8 @@
+shadow-demo() = {
+  let total = 10
+  let innerTotal = {
+    let total = 25
+    total
+  }
+  (innerTotal, total)
+}

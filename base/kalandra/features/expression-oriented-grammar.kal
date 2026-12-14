@@ -1,0 +1,8 @@
+fn parityLabel n:
+  if n % 2 == 0: "even"
+  else: "odd"
+  => label
+  label
+
+export fn main argv:
+  [4 7] -> * parityLabel -> print

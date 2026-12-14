@@ -1,0 +1,5 @@
+context TreeCheck
+inv comparesByValue:
+  let left = Tuple{label = 'a', items = Sequence{1, 2}} in
+  let right = Tuple{label = 'a', items = Sequence{1, 2}} in
+  left = right and Sequence{1, 2} = Sequence{1, 2}

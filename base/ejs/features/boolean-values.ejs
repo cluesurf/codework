@@ -1,0 +1,8 @@
+<%
+const isReady = true;
+const hasError = false;
+const canProceed = isReady && !hasError;
+const blocked = !isReady || hasError;
+const intIsBoolean = typeof 1 === "boolean";
+%>
+<p><%= canProceed %>, <%= blocked %>, <%= intIsBoolean %></p>

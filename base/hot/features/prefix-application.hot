@@ -1,0 +1,12 @@
+::demo::prefix-application ns
+
+computeScaled
+fn (a: Int, b: Int, c: Int): Int {
+    mul(add(a, b), c)
+}
+
+main
+fn () {
+    result computeScaled(3, 4, 5)
+    println(result)
+}

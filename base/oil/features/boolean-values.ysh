@@ -1,0 +1,6 @@
+var isReady = true
+var hasError = false
+var canProceed = isReady and (not hasError)
+var blocked = (not isReady) or hasError
+var intIsBool = (1 === true)
+echo "proceed=$canProceed blocked=$blocked strict=$intIsBool"

@@ -1,0 +1,8 @@
+let first_or_default : List a -> a -> a
+  = \ items fallback -> match items {
+    | [] -> fallback
+    | head :: _ -> head
+  }
+
+let num_res : Int = first_or_default [10, 20] 0
+let str_res : Text = first_or_default [] "none"

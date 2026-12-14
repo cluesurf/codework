@@ -1,0 +1,7 @@
+func Sum_Of_Squares() -> Univ_Integer is
+    var Total : Univ_Integer := 0;
+    for I in 1 .. 5 forward loop
+        Total += I * I;
+    end loop;
+    return Total;
+end func Sum_Of_Squares;

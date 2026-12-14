@@ -1,0 +1,10 @@
+MODULE Strings ;
+
+PROCEDURE CheckGreeting () : BOOL =
+VAR greeting : TEXT ;
+BEGIN
+  greeting := "Hello, \"world\"\n" ;
+  RETURN (LEN (greeting) = 15) AND (greeting[14] = '\n')
+END CheckGreeting ;
+
+END Strings.

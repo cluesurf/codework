@@ -1,0 +1,13 @@
+MODULE Csv ;
+PROCEDURE Format (x : TEXT) : TEXT = BEGIN RETURN x & "," END Format ;
+END Csv.
+
+MODULE Tsv ;
+PROCEDURE Format (x : TEXT) : TEXT = BEGIN RETURN x & "\t" END Format ;
+END Tsv.
+
+MODULE Main ;
+IMPORT Csv, Tsv, Out ;
+BEGIN
+  Out.String (Csv.Format ("a") & Tsv.Format ("b"))
+END Main.

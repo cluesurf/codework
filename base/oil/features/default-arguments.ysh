@@ -1,0 +1,6 @@
+func greet(name, punctuation="!") {
+  return ("Hello, $name$punctuation")
+}
+
+echo $[greet("Ada")]
+echo $[greet("Ada", "?")]

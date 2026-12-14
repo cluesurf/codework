@@ -1,0 +1,24 @@
+#include <stdio.h>
+
+enum Role { ROLE_ADMIN, ROLE_EDITOR, ROLE_VIEWER };
+
+int permissions(enum Role role, const char **out) {
+    int n = 0;
+    switch (role) {
+    case ROLE_ADMIN:
+        out[n++] = "delete";
+    case ROLE_EDITOR:
+        out[n++] = "write";
+    case ROLE_VIEWER:
+        out[n++] = "read";
+        break;
+    }
+    return n;
+}
+
+int main(void) {
+    const char *perms[3];
+    int count = permissions(ROLE_ADMIN, perms);
+    printf("%d: %s %s %s\n", count, perms[0], perms[1], perms[2]);
+    return 0;
+}

@@ -1,0 +1,5 @@
+-- Pins the imported module to its normalized content hash before loading
+use "./constants" @sha256:9f86d081884c7d659a2feaa0c55ad015
+
+let scaled : Int -> Int
+  = \ xx -> xx * default_factor

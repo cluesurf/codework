@@ -1,0 +1,18 @@
+MODULE CheckedAdd ;
+
+PROCEDURE AddU8 (a, b : U8) : U8 RAISES { Faults.Overflow } =
+BEGIN
+  (* Mandatory overflow check cannot be disabled *)
+  RETURN a + b
+END AddU8 ;
+
+PROCEDURE SafeAdd (a, b : U8) : OPTION U8 =
+BEGIN
+  TRY
+    RETURN SOME (AddU8 (a, b))
+  EXCEPT
+  | Faults.Overflow => RETURN NONE
+  END
+END SafeAdd ;
+
+END CheckedAdd.

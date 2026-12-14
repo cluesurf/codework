@@ -1,0 +1,18 @@
+mut i32 probeCount <- 0
+
+fn probeSideEffect() -> bool {
+    probeCount <- probeCount + 1
+    return true
+}
+
+fn safeDivides(i32 divisor, i32 dividend) -> bool {
+    return divisor != 0 && (dividend % divisor == 0)
+}
+
+main {
+    let bool divZero <- safeDivides(0, 10)
+    let bool skipped <- true || probeSideEffect()
+    console.out << divZero
+    console.out << skipped
+    console.out << probeCount
+}

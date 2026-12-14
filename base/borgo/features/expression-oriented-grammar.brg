@@ -1,0 +1,14 @@
+use fmt
+
+fn parityLabel(n: int) -> string {
+    let label = if n % 2 == 0 {
+        "even"
+    } else {
+        "odd"
+    }
+    label
+}
+
+fn main() {
+    fmt.Println(parityLabel(4), parityLabel(7))
+}

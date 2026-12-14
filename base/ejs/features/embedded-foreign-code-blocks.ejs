@@ -1,0 +1,9 @@
+<%
+function addFast(a, b) {
+  return (a | 0) + (b | 0);
+}
+const sum = addFast(17, 25);
+%>
+<div data-sum="<%= sum %>">
+  <p>Result: <%= sum %></p>
+</div>

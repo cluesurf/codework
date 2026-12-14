@@ -1,0 +1,12 @@
+module examples/wildcard_patterns
+
+import std/io (println)
+
+export pure func middle<A, B, C>(triple: (A, B, C)) -> B =
+  match triple {
+    (_, y, _) => y
+  }
+
+export func main() -> () ! {IO} {
+  println(show(middle((10, 20, 30))))
+}

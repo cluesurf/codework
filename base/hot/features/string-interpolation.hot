@@ -1,0 +1,11 @@
+::demo::string-interpolation ns
+
+formatStatus
+fn (name: Str, unreadCount: Int): Str {
+    `Hello, ${name} (${unreadCount} unread)`
+}
+
+main
+fn () {
+    println(formatStatus("Ada", 3))
+}

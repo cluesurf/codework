@@ -1,0 +1,16 @@
+---
+---
+<div class="card-shell">
+  <article class="card">
+    <h2>Overview</h2>
+    <p>Adapts to parent container width.</p>
+  </article>
+</div>
+
+<style>
+  .card-shell { container-name: card; container-type: inline-size; }
+  .card { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+  @container card (min-width: 400px) {
+    .card { grid-template-columns: 1fr 1fr; }
+  }
+</style>

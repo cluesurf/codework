@@ -1,0 +1,12 @@
+record Node[r]
+    value Integer
+    next Option[Ref[r, Node[r]]]
+
+derives sum_region() Integer
+  ensures result == 30
+from
+    region r
+        let second = alloc_in(r, Node(value: 20, next: None))
+        let first = alloc_in(r, Node(value: 10, next: Some(second)))
+        // Returning `first` outside `region r` is rejected statically
+        first.value + second.value

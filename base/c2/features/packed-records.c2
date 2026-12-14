@@ -1,0 +1,18 @@
+module wire;
+
+import stdio local;
+
+type Header struct {
+    u8 tag;
+    u32 id;
+}
+
+type PackedHeader struct @(packed) {
+    u8 tag;
+    u32 id;
+}
+
+public fn i32 main() {
+    printf("normal=%zu packed=%zu\n", sizeof(Header), sizeof(PackedHeader));
+    return 0;
+}

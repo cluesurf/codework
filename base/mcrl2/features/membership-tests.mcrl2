@@ -1,0 +1,8 @@
+sort Role = struct admin | editor | viewer | guest;
+
+map isAllowedRole: Role -> Bool;
+var role: Role;
+eqn isAllowedRole(role) = role in [admin, editor, viewer];
+
+act allowed: Bool # Bool;
+init allowed(isAllowedRole(editor), isAllowedRole(guest)) . delta;

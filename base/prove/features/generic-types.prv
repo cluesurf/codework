@@ -1,0 +1,11 @@
+derives first_or_default[T](items List[T], fallback T) T
+from
+    match items
+        [] -> fallback
+        [head, *rest] -> head
+
+derives demo() (Integer, String)
+from
+    let first_num = first_or_default([10, 20], 0)
+    let first_str = first_or_default([], "none")
+    (first_num, first_str)

@@ -1,0 +1,10 @@
+#include <stdio.h>
+#include <string.h>
+
+int main(void) {
+    const char *greeting = "Hello, \"world\"\n";
+    size_t len = strlen(greeting);
+    int ends_with_lf = (len > 0 && greeting[len - 1] == '\n');
+    printf("len=%zu ends_with_lf=%d\n", len, ends_with_lf);
+    return 0;
+}

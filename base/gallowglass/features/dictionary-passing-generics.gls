@@ -1,0 +1,12 @@
+class Showable a {
+  let show : a -> Text
+}
+
+instance Showable Int { let show = int_to_text }
+instance Showable Bool { let show = \ bb -> if bb then "true" else "false" }
+
+-- Elaborates in Glass IR to a single body taking a Showable dictionary argument
+let render_twice : Showable a => a -> Text
+  = \ item -> show item ++ ", " ++ show item
+
+let samples = (render_twice 7, render_twice true)

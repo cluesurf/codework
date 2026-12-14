@@ -1,0 +1,6 @@
+let count 2
+let scores [list (10 20)]
+let meta [dict (active 1)]
+
+# Leading $ sigil resolves scalar, list, and dict values uniformly
+let combined [+ $count [list $scores length]]

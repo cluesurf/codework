@@ -1,0 +1,14 @@
+MODULE Signs ;
+
+PROCEDURE ClassifySign (n : I64) : TEXT =
+BEGIN
+  IF n > 0 THEN
+    RETURN "positive"
+  ELSIF n < 0 THEN
+    RETURN "negative"
+  ELSE
+    RETURN "zero"
+  END
+END ClassifySign ;
+
+END Signs.

@@ -1,0 +1,12 @@
+/* Skip negative numbers with iterate to sum only positives */
+options binary
+
+class ContinueDemo
+  method main(args=String[]) static
+    items = [3, -1, 4, -2, 5]
+    total = 0
+    loop i = 0 to items.length - 1
+      if items[i] < 0 then iterate
+      total = total + items[i]
+    end
+    say total

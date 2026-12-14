@@ -1,0 +1,14 @@
+module retry_demo;
+
+import stdio local;
+
+const i32 MAX_RETRIES = 3;
+
+fn i32 totalAttempts(i32 extra) {
+    return MAX_RETRIES + extra;
+}
+
+public fn i32 main() {
+    printf("%d\n", totalAttempts(2));
+    return 0;
+}

@@ -1,0 +1,6 @@
+# Format canonically with: clank pretty greet.clk (or compact with: clank terse greet.clk)
+greet : (name: Str) -> <> Str =
+  "Hello, " ++ name ++ "!"
+
+main : () -> <io> () =
+  print(greet("Ada"))

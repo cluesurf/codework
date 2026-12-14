@@ -1,0 +1,11 @@
+// C2 declares external C symbols in .c2i interfaces, e.g.:
+//   public fn i32 abs(i32 value) @(cname="abs");
+module ffi_abs;
+
+import stdio local;
+import stdlib;
+
+public fn i32 main() {
+    printf("%d %d\n", stdlib.abs(-42), stdlib.abs(17));
+    return 0;
+}

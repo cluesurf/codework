@@ -1,0 +1,20 @@
+interface Greeter<> is
+    func Greet(G : Greeter; Name : Univ_String) -> Univ_String;
+end interface Greeter;
+
+interface Friendly_Greeter<> implements Greeter is
+    func Create() -> Friendly_Greeter;
+    func Greet(G : Friendly_Greeter; Name : Univ_String) -> Univ_String;
+end interface Friendly_Greeter;
+
+class Friendly_Greeter is
+exports
+    func Create() -> Friendly_Greeter is return (); end func Create;
+    func Greet(G : Friendly_Greeter; Name : Univ_String) -> Univ_String is
+        return "Hello, " | Name | "!";
+    end func Greet;
+end class Friendly_Greeter;
+
+func Say_Hello(G : Greeter+) -> Univ_String is
+    return Greet(G, "Ada");
+end func Say_Hello;

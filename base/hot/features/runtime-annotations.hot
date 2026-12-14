@@ -1,0 +1,15 @@
+::demo::runtime-annotations ns
+
+healthCheck
+meta {
+    route: {path: "/health"},
+}
+fn (): Map {
+    {status: "ok"}
+}
+
+main
+fn () {
+    info ::hot::meta/of(healthCheck)
+    println(info.route.path)
+}

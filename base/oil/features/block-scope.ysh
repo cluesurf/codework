@@ -1,0 +1,10 @@
+var total = 10
+var innerTotal = 0
+
+proc innerBlock (out) {
+  var total = 25
+  call out->setValue(total)
+}
+
+innerBlock (&innerTotal)
+echo "inner=$innerTotal outer=$total"

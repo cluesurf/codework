@@ -1,0 +1,21 @@
+module format_demo;
+
+import stdio local;
+
+const char*[] Colors = {
+    "red",
+    "green",
+    "blue",
+};
+
+fn void joinTwo(
+    const char* first,
+    const char* second,
+) {
+    printf("%s-%s\n", first, second);
+}
+
+public fn i32 main() {
+    joinTwo(Colors[0], Colors[2]);
+    return 0;
+}

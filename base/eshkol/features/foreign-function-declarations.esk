@@ -1,0 +1,5 @@
+;; Foreign function declaration binding libc abs(int32) -> int32
+(extern c-abs "abs" (-> Int32 Int32))
+
+(display (list (c-abs -42) (c-abs 17)))
+(newline)

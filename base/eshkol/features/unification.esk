@@ -1,0 +1,10 @@
+;; Unify structured terms with logic variables ?x, ?y, and ?z
+(define bindings
+  (unify '(pair ?x (node 3 ?y))
+         '(pair 10 (node ?z 20))))
+
+(define mismatch
+  (unify '(pair ?x 1) '(triple 10 1)))
+
+(display (list bindings mismatch))
+(newline)

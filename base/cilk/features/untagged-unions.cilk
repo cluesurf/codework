@@ -1,0 +1,14 @@
+#include <stdint.h>
+#include <stdio.h>
+
+typedef union {
+    float f;
+    uint32_t bits;
+} FloatBits;
+
+int main(void) {
+    FloatBits value;
+    value.f = 1.0f;
+    printf("0x%08X\n", value.bits);
+    return 0;
+}

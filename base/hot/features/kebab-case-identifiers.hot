@@ -1,0 +1,12 @@
+::demo::kebab-case ns
+
+compute-net-total
+fn (gross-amount: Int, discount-amount: Int): Int {
+    sub(gross-amount, discount-amount)
+}
+
+main
+fn () {
+    net-total compute-net-total(120, 25)
+    println(net-total)
+}

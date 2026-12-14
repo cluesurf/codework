@@ -1,0 +1,13 @@
+module examples/floating_point
+
+import std/io (println)
+
+export pure func circleArea(radius: float) -> float =
+  3.141592653589793 * radius * radius
+
+export func main() -> () ! {IO} {
+  let area = circleArea(2.5);
+  let posInf = 1.0 / 0.0;
+  let nanVal = 0.0 / 0.0;
+  println(show((area, posInf, nanVal != nanVal)))
+}

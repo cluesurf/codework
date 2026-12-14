@@ -1,0 +1,16 @@
+/* Mix untyped Rexx helper with statically typed int method across a checked boundary */
+class GradualTyping
+  method loadRaw(flag=boolean) static
+    if flag then return 21
+    return 'bad'
+
+  method doubleCount(n=int) static returns int
+    return n * 2
+
+  method main(args=String[]) static
+    say doubleCount(loadRaw(1))
+    do
+      say doubleCount(loadRaw(0))
+    catch err=NumberFormatException
+      say 'boundary rejected:' err.getMessage
+    end

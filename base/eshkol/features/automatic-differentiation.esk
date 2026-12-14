@@ -1,0 +1,6 @@
+;; Exact compiler-primitive derivative of f(x) = x^3 + 2x at x = 3
+(define (f x)
+  (+ (* x x x) (* 2.0 x)))
+
+(display (derivative f 3.0))
+(newline)

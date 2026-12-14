@@ -1,0 +1,11 @@
+module chars_demo;
+
+import stdio local;
+
+public fn i32 main() {
+    char letter = 'A';
+    u32 letterCode = (u32)letter;
+    u32 omegaCode = 0x03A9; // Unicode scalar value for 'Ω'
+    printf("%u %u\n", letterCode, omegaCode);
+    return 0;
+}

@@ -1,0 +1,11 @@
+bounded-pos : (x: Int{v > 0 && v <= 10}) -> <> Int = x
+
+narrow-value : (x: Int{v > 0}) -> <> Int =
+  if lte(x, 10) then bounded-pos(x) else 10
+
+describe : (value: Str | Int) -> <> Int =
+  if is-str(value) then len(value) else value
+
+main : () -> <io> () =
+  print(show(narrow-value(5)))
+  print(show(describe("hello")))

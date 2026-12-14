@@ -1,0 +1,18 @@
+💭 Deterministic ownership without GC: read list sum, then append safely
+🐇 🧮 🍇
+  🐇🐖 📊 values 🍨🐚🔢🍆 ➡️ 🔢 🍇
+    0 ➡️ 🖍🆕 sum
+    🔂 v values 🍇
+      sum ➕ v ➡️ 🖍sum
+    🍉
+    ↩️ sum
+  🍉
+🍉
+
+🏁 🍇
+  🍿 1 2 3 🍆 ➡️ owned
+  📊 🐇 🧮 owned ❗️ ➡️ before
+  🐻 owned 4 ❗️
+  📊 🐇 🧮 owned ❗️ ➡️ after
+  😀 🔤before=🧲🔡 before 10 ❗️🧲 after=🧲🔡 after 10 ❗️🧲🔤 ❗️
+🍉

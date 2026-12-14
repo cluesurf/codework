@@ -1,0 +1,17 @@
+effect counter {
+  inc : () -> Int
+}
+
+run-demo : () -> <counter> (Int, Int, Int) =
+  let base = 10
+  let next = base + 5
+  let _ = perform inc()
+  let count = perform inc()
+  (base, next, count)
+
+main : () -> <io> () =
+  let result = handle run-demo() {
+    return x -> x,
+    inc _ resume k -> k(2)
+  }
+  print(show(result))

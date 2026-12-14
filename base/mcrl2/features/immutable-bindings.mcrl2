@@ -1,0 +1,7 @@
+map port, nextPort: Nat;
+eqn port = 8080;
+    nextPort = port + 1;
+
+% Reassigning port = 9090 is impossible; map equations define immutable values.
+act listen: Nat;
+init listen(nextPort) . delta;

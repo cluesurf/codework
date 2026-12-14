@@ -1,0 +1,17 @@
+module examples/brace_blocks
+
+import std/io (println)
+
+export pure func clamp(value: int, low: int, high: int) -> int {
+  if value < low {
+    low
+  } else if value > high {
+    high
+  } else {
+    value
+  }
+}
+
+export func main() -> () ! {IO} {
+  println(show(clamp(15, 0, 10)))
+}

@@ -1,0 +1,12 @@
+validates safe_divides(divisor Integer, dividend Integer) Boolean
+from
+    divisor != 0 and (dividend % divisor == 0)
+
+derives short_circuit_demo() (Boolean, Integer)
+from
+    var probe_count = 0
+    let div_zero = safe_divides(0, 10)
+    let skipped = true or block
+        probe_count = probe_count + 1
+        true
+    (div_zero and skipped, probe_count)

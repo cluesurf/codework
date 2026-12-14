@@ -1,0 +1,19 @@
+/* Multi-branch if / else if / else statement appending to log */
+import java.util.ArrayList
+
+class SignLogger
+  method record_sign(n=int, log=ArrayList) static
+    if n > 0 then do
+      log.add('pos')
+    end
+    else if n == 0 then do
+      log.add('zero')
+    end
+    else do
+      log.add('neg')
+    end
+
+  method main(args=String[]) static
+    log = ArrayList()
+    record_sign(-3, log)
+    say log

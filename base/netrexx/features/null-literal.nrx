@@ -1,0 +1,10 @@
+/* Built-in null literal represents an absent reference */
+class NullDemo
+  method display_name(nickname=String) static returns String
+    if nickname == null then return 'guest'
+    return nickname
+
+  method main(args=String[]) static
+    nickname = String null
+    say display_name(nickname)
+    say display_name('')

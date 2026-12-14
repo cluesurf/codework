@@ -1,0 +1,10 @@
+type TrafficLight = Red | Yellow | Green
+
+next-light : (light: TrafficLight) -> <> TrafficLight =
+  match light
+    Red -> Green
+    Yellow -> Red
+    Green -> Yellow
+
+main : () -> <io> () =
+  print(show(next-light(Yellow)))

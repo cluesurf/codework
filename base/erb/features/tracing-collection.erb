@@ -1,0 +1,13 @@
+<%
+Node = Struct.new(:label, :link)
+tail = Node.new(:tail, nil)
+middle = Node.new(:middle, tail)
+head = Node.new(:head, middle)
+lambda do
+  orphan_a = Node.new(:orphan_a, nil)
+  orphan_b = Node.new(:orphan_b, orphan_a)
+  orphan_a.link = orphan_b
+end.call
+GC.start
+%>
+<p>Reachable tail: <%= head.link.link.label %></p>

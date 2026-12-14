@@ -1,0 +1,19 @@
+struct ScopeGuard {
+    string name,
+    ref mut list<string> log
+}
+
+fn drop(mut ScopeGuard guard) {
+    guard.log.push("drop:" + guard.name)
+}
+
+main {
+    mut list<string> log <- []
+    {
+        let ScopeGuard outer <- ScopeGuard { name: "outer", log: ref mut log }
+        {
+            let ScopeGuard inner <- ScopeGuard { name: "inner", log: ref mut log }
+        }
+    }
+    console.out << log
+}

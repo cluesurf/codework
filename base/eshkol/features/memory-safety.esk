@@ -1,0 +1,11 @@
+;; Immutable borrow ends before mutating the owned vector, with zero GC
+(define (sum-then-update)
+  (let ((nums (owned (vector 10 20 30))))
+    (let ((total (borrow nums
+                   (lambda (v)
+                     (+ (vector-ref v 0) (vector-ref v 1) (vector-ref v 2))))))
+      (vector-set! nums 0 99)
+      (list total (vector-ref nums 0)))))
+
+(display (sum-then-update))
+(newline)

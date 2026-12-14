@@ -1,0 +1,6 @@
+export fn main argv:
+  true => isReady
+  false => hasError
+  isReady and (not hasError) => canStart
+  (not isReady) or hasError => failed
+  print canStart failed

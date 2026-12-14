@@ -1,0 +1,7 @@
+<%
+Profile = Struct.new(:city)
+User = Struct.new(:profile)
+guest = User.new(nil)
+member = User.new(Profile.new("Kyoto"))
+%>
+<p><%= guest&.profile&.city || "unknown" %> / <%= member&.profile&.city || "unknown" %></p>

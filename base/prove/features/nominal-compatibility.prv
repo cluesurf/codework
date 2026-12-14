@@ -1,0 +1,14 @@
+record Account
+    id Integer
+
+record Customer
+    id Integer
+
+transforms close_account(account Account) Integer
+from
+    account.id
+
+derives demo() Integer
+from
+    // close_account(Customer(id: 1)) fails static nominal type checking
+    close_account(Account(id: 1))

@@ -1,0 +1,22 @@
+proc filter-large {
+  json read (&rows)
+  var kept = []
+  for row in (rows) {
+    if (row.size > 200) {
+      call kept->append(row)
+    }
+  }
+  json write (kept)
+}
+
+proc project-name {
+  json read (&rows)
+  var names = []
+  for row in (rows) {
+    call names->append(row.name)
+  }
+  json write (names)
+}
+
+var files = [{name: "a.txt", size: 120}, {name: "b.txt", size: 500}]
+json write (files) | filter-large | project-name

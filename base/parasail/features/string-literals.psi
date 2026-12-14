@@ -1,0 +1,5 @@
+func Main(Args : Basic_Array<Univ_String>) is
+    const Greeting : Univ_String := "Hello, \"world\"\n";
+    const Ends_With_Lf : Boolean := Greeting[Length(Greeting)] == '\n';
+    Println(Greeting | "length=" | Length(Greeting) | " lf=" | Ends_With_Lf);
+end func Main;

@@ -1,0 +1,9 @@
+context Guard
+def: fail(message: String): OclInvalid =
+  invalid
+
+def: requirePositive(n: Integer): Integer =
+  if n > 0 then n else fail('must be positive') endif
+
+inv bottomConformsToInteger:
+  requirePositive(7) = 7 and requirePositive(-1).oclIsInvalid()

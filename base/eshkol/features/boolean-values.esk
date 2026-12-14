@@ -1,0 +1,7 @@
+(define is-ready #t)
+(define has-error #f)
+
+(display (list (and is-ready (not has-error))
+               (or (not is-ready) has-error)
+               (boolean? 1)))
+(newline)

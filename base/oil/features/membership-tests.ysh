@@ -1,0 +1,4 @@
+func isAllowedRole(role) {
+  return (role in ["admin", "editor", "viewer"])
+}
+echo "$[isAllowedRole('editor')] $[isAllowedRole('guest')]"

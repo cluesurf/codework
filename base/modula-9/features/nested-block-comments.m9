@@ -1,0 +1,12 @@
+MODULE Comments ;
+
+PROCEDURE ActiveValue () : I64 =
+BEGIN
+  (* Disabled draft calculation:
+     (* nested inner comment: RETURN 10 *)
+     RETURN 20
+  *)
+  RETURN 42
+END ActiveValue ;
+
+END Comments.

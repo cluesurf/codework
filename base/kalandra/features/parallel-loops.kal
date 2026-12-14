@@ -1,0 +1,7 @@
+fn square x:
+  x * x
+
+export fn main argv:
+  [1 2 3 4 5 6] => xs
+  xs -> * |square| => ys
+  print ys

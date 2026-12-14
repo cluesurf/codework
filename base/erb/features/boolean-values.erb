@@ -1,0 +1,8 @@
+<%
+is_ready = true
+has_error = false
+allow = is_ready && !has_error
+blocked = !is_ready || has_error
+strict_bool = 1.is_a?(TrueClass)
+%>
+<p>Allow: <%= allow %>, Blocked: <%= blocked %>, Is 1 TrueClass: <%= strict_bool %></p>

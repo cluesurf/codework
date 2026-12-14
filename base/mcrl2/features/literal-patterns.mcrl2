@@ -1,0 +1,11 @@
+sort Status = struct ok | not_found | server_error | other;
+
+map http_label: Nat -> Status;
+var code: Nat;
+eqn http_label(200) = ok;
+    http_label(404) = not_found;
+    http_label(500) = server_error;
+    (code != 200 && code != 404 && code != 500) -> http_label(code) = other;
+
+act out: Status;
+init out(http_label(200)) . out(http_label(404)) . out(http_label(418)) . delta;

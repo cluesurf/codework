@@ -1,0 +1,13 @@
+effect pick {
+  choose : () -> Int
+}
+
+compute : () -> <pick> Int =
+  10 + perform choose()
+
+main : () -> <io> () =
+  let results = handle compute() {
+    return x -> [x],
+    choose _ resume k -> concat(k(3), k(5))
+  }
+  print(show(results))

@@ -1,0 +1,5 @@
+<%# EJS supports custom tag delimiters and JS backtick literals %>
+<%
+const quoted = `she said "it's #ok#"`;
+%>
+<p data-length="<%= quoted.length %>"><%= quoted %></p>

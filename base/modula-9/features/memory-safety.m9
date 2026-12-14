@@ -1,0 +1,20 @@
+MODULE BorrowSlice ;
+
+PROCEDURE SumSlice (RO xs : SLICE OF I64) : I64 =
+VAR i, total : I64 ;
+BEGIN
+  total := 0 ;
+  FOR i := 0 TO LEN (xs) - 1 DO total := total + xs[i] END ;
+  RETURN total
+END SumSlice ;
+
+PROCEDURE Run () : I64 =
+VAR data : ARRAY [0 .. 2] OF I64 ;
+    before : I64 ;
+BEGIN
+  data := ARRAY [0 .. 2] OF I64 { 10, 20, 30 } ;
+  before := SumSlice (data) ;
+  data[0] := 99 ; (* mutation allowed once read-only borrow ends *)
+  RETURN before
+END Run ;
+END BorrowSlice.

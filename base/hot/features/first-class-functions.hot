@@ -1,0 +1,18 @@
+::demo::first-class-functions ns
+
+addOne
+fn (x: Int): Int {
+    add(x, 1)
+}
+
+square
+fn (x: Int): Int {
+    mul(x, x)
+}
+
+main
+fn () {
+    ops [addOne, square]
+    result reduce(ops, 3, fn (acc, op) { op(acc) })
+    println(result)
+}

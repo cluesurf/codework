@@ -1,0 +1,5 @@
+export fn main argv:
+  channel() => ch
+  spawn |fn: send ch 21|
+  await recv ch => value
+  value * 2 -> print

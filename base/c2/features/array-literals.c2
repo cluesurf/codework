@@ -1,0 +1,10 @@
+module arrays;
+
+import stdio local;
+
+public fn i32 main() {
+    i32[5] primes = { 2, 3, 5, 7, 11 };
+    u32 len = elemsof(primes);
+    printf("(%u, %d, %d)\n", len, primes[0], primes[len - 1]);
+    return 0;
+}

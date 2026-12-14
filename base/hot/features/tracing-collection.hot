@@ -1,0 +1,19 @@
+::demo::tracing-collection ns
+
+buildOrphanCycle
+fn (): Null {
+    var orphanA {name: "a", peer: null}
+    var orphanB {name: "b", peer: orphanA}
+    orphanA = assoc(orphanA, "peer", orphanB)
+    null
+}
+
+main
+fn () {
+    tail {name: "tail", next: null}
+    middle {name: "middle", next: tail}
+    head {name: "head", next: middle}
+    buildOrphanCycle()
+    ::hot::gc/collect()
+    println(head.next.next.name)
+}

@@ -1,0 +1,7 @@
+context Arithmetic::safe_div(a: Integer, b: Integer): Integer
+pre nonZeroDivisor: b <> 0
+body: a.div(b)
+
+context Caller
+def: guardedDivide(a: Integer, b: Integer): Integer =
+  if b <> 0 then Arithmetic.safe_div(a, b) else 0 endif

@@ -1,0 +1,7 @@
+;; Code is an ordinary list transformed with car/cdr and evaluated
+(define expr '(+ 2 3))
+(define op (car expr))
+(define rewritten (cons '* (cdr expr)))
+
+(display (list op rewritten (eval rewritten)))
+(newline)

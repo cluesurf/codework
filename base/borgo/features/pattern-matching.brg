@@ -1,0 +1,18 @@
+use fmt
+
+fn classifyScore(score: int) -> string {
+    match score {
+        100 => "perfect",
+        s => if s >= 80 {
+            "strong"
+        } else if s >= 60 {
+            "passing"
+        } else {
+            "retry"
+        },
+    }
+}
+
+fn main() {
+    fmt.Println(classifyScore(100), classifyScore(88), classifyScore(65), classifyScore(42))
+}

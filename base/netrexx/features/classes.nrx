@@ -1,0 +1,18 @@
+/* BankAccount class with independent per-instance owner and balance state */
+class BankAccount
+  properties public
+    owner = String
+    balance = int
+
+  method BankAccount(accountOwner=String, opening=int)
+    owner = accountOwner
+    balance = opening
+
+  method deposit(amount=int) returns int
+    balance = balance + amount
+    return balance
+
+  method main(args=String[]) static
+    first = BankAccount('Ada', 100)
+    second = BankAccount('Lin', 100)
+    say first.deposit(50) second.balance

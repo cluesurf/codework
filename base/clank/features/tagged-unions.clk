@@ -1,0 +1,12 @@
+type Shape =
+  | Circle(radius: Float)
+  | Rect(width: Float, height: Float)
+
+area : (shape: Shape) -> <> Float =
+  match shape
+    Circle(r) -> 3.14159265 * r * r
+    Rect(w, h) -> w * h
+
+main : () -> <io> () =
+  print(show(area(Circle(2.0))))
+  print(show(area(Rect(3.0, 4.0))))

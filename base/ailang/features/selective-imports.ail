@@ -1,0 +1,11 @@
+module examples/selective_imports
+
+import std/io (println)
+import stats (min, max)
+
+export func main() -> () ! {IO} {
+  let low = min(3, 7);
+  let high = max(3, 7);
+  -- Referencing abs(-3) is an unbound-name error because abs was not imported.
+  println(show((low, high)))
+}

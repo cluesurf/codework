@@ -1,0 +1,14 @@
+/* NetRexx has no reserved words: keywords act as identifiers by position */
+class ContextualDemo
+  method runDemo static returns int
+    loop = 3
+    say = 'step'
+    total = 0
+    loop i = 1 to loop
+      total = total + i
+      say say i
+    end
+    return total
+
+  method main(args=String[]) static
+    say runDemo()

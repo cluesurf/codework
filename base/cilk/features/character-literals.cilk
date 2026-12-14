@@ -1,0 +1,9 @@
+#include <stdio.h>
+#include <uchar.h>
+
+int main(void) {
+    char letter = 'A';
+    char32_t omega = U'Ω';
+    printf("letter=%u omega=%u\n", (unsigned int)letter, (unsigned int)omega);
+    return 0;
+}

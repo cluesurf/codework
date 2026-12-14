@@ -1,0 +1,10 @@
+// `proof emit-c greet.prv` transpiles this typed unit into readable C source
+derives greet(name String) String
+  ensures result == "Hello, " + name + "!"
+from
+    "Hello, " + name + "!"
+
+outputs main() Integer
+from
+    println(greet("Ada"))
+    0

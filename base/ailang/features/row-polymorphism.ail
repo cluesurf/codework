@@ -1,0 +1,11 @@
+module examples/row_polymorphism
+
+import std/io (println)
+
+export pure func addBadge<r>(record: { name: string | r }) -> { name: string, badge: string | r } =
+  { ...record, badge: "vip" }
+
+export func main() -> () ! {IO} {
+  let member = addBadge({ name: "Ada", age: 36 });
+  println(show((member.age, member.badge)))
+}

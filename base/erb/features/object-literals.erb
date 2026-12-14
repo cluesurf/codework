@@ -1,0 +1,9 @@
+<%
+user = Object.new
+class << user
+  def name; "Ada"; end
+  def role; "admin"; end
+  def greet; "Hello, #{name}"; end
+end
+%>
+<p><%= user.greet %> (<%= user.role %>)</p>

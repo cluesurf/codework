@@ -1,0 +1,10 @@
+module examples/unit_type
+
+import std/io (println)
+
+export pure func recordPing() -> () = ()
+
+export func main() -> () ! {IO} {
+  let done = recordPing();
+  println(show(done == ()))
+}

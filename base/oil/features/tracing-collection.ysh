@@ -1,0 +1,12 @@
+var tail = {name: "tail", next: null}
+var middle = {name: "middle", next: tail}
+var head = {name: "head", next: middle}
+
+var orphanA = {name: "orphanA", next: null}
+var orphanB = {name: "orphanB", next: orphanA}
+setvar orphanA["next"] = orphanB
+setvar orphanA = null
+setvar orphanB = null
+
+# Oils mark-and-sweep GC keeps head -> middle -> tail and collects the cycle
+echo $[head.next.next.name]

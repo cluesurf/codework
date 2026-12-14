@@ -1,0 +1,14 @@
+module filter;
+
+import stdio local;
+
+public fn i32 main() {
+    i32[] items = { 3, -1, 4, -2, 5 };
+    i32 total = 0;
+    for (u32 i = 0; i < elemsof(items); i++) {
+        if (items[i] < 0) continue;
+        total += items[i];
+    }
+    printf("%d\n", total);
+    return 0;
+}

@@ -1,0 +1,13 @@
+/* Posttest loop until executes its body at least once before testing */
+class PosttestLoops
+  method count_digits(n=int) static returns int
+    digits = int 0
+    loop until n == 0
+      n = n % 10
+      digits = digits + 1
+    end
+    return digits
+
+  method main(args=String[]) static
+    say count_digits(0)
+    say count_digits(2048)

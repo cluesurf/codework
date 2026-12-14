@@ -1,0 +1,6 @@
+main {
+    let matrix<i32, [2, 2]> grid <- [[1, 2], [3, 4]]
+    let vector<i32, 2> bias <- [10, 20]
+    let matrix<i32, [2, 2]> shifted <- grid + bias
+    console.out << shifted
+}

@@ -1,0 +1,4 @@
+context TagCheck
+inv uniqueSetCardinality:
+  let tags: Set(String) = Set{'red', 'blue', 'red', 'green'} in
+  tags->size() = 3

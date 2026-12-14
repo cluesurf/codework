@@ -1,0 +1,11 @@
+sort Msg = struct ping;
+act send, recv, sync: Msg;
+    sent;
+
+proc Sender = send(ping) . sent . delta;
+proc Receiver = sum m: Msg. recv(m) . delta;
+
+% comm forces synchronous unbuffered rendezvous between Sender and Receiver.
+init allow({sync, sent},
+  comm({send | recv -> sync},
+    Sender || Receiver));

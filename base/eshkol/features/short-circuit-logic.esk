@@ -1,0 +1,13 @@
+(define probe-count 0)
+(define (probe-side-effect)
+  (set! probe-count (+ probe-count 1))
+  #t)
+
+(define (safe-divides divisor dividend)
+  (and (not (= divisor 0))
+       (= (modulo dividend divisor) 0)))
+
+(define first (safe-divides 0 10))
+(define second (or #t (probe-side-effect)))
+(display (list first second probe-count))
+(newline)

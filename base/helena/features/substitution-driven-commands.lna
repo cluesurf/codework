@@ -1,0 +1,7 @@
+proc expr {lhs op rhs} {
+  return [$op $lhs $rhs]
+}
+
+let cmd "expr"
+let op "+"
+let sum [$cmd 6 $op 7]

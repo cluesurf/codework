@@ -1,0 +1,7 @@
+context NameUtil
+-- OCL exposes no clock, filesystem, network, or environment primitives.
+def: normalize_name(s: String): String =
+  s.trim().toLowerCase()
+
+inv pureDeterministicTransform:
+  normalize_name(' Ada ') = 'ada'

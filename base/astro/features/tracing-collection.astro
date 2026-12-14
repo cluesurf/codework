@@ -1,0 +1,17 @@
+---
+interface LinkNode {
+  label: string;
+  next?: LinkNode;
+}
+
+const tail: LinkNode = { label: 'tail' };
+const middle: LinkNode = { label: 'middle', next: tail };
+const head: LinkNode = { label: 'head', next: middle };
+
+{
+  const orphanA: LinkNode = { label: 'orphanA' };
+  const orphanB: LinkNode = { label: 'orphanB', next: orphanA };
+  orphanA.next = orphanB;
+}
+---
+<p>Reachable chain: {head.label} -&gt; {head.next?.label} -&gt; {head.next?.next?.label}</p>

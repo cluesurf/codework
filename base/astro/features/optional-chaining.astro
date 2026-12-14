@@ -1,0 +1,11 @@
+---
+interface User {
+  profile?: { city?: string };
+}
+
+const withCity: User = { profile: { city: 'Berkeley' } };
+const withoutProfile: User = {};
+const firstCity = withCity?.profile?.city ?? 'unknown';
+const fallbackCity = withoutProfile?.profile?.city ?? 'unknown';
+---
+<p>{firstCity} / {fallbackCity}</p>

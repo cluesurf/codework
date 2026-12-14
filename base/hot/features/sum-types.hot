@@ -1,0 +1,16 @@
+::demo::sum-types ns
+
+Circle type {radius: Dec}
+Rectangle type {width: Dec, height: Dec}
+Shape type Circle | Rectangle
+
+area
+fn match (shape: Shape): Dec {
+    Circle => mul(3.14159265, mul(shape.radius, shape.radius))
+    Rectangle => mul(shape.width, shape.height)
+}
+
+main
+fn () {
+    println([area(Circle({radius: 2.0})), area(Rectangle({width: 3.0, height: 4.0}))])
+}

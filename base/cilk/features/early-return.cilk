@@ -1,0 +1,16 @@
+#include <stdio.h>
+
+int first_even(const int *nums, int length) {
+    for (int i = 0; i < length; i++) {
+        if (nums[i] % 2 == 0) {
+            return nums[i];
+        }
+    }
+    return -1;
+}
+
+int main(void) {
+    int nums[] = {3, 7, 10, 14};
+    printf("%d\n", first_even(nums, 4));
+    return 0;
+}

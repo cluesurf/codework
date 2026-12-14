@@ -1,0 +1,9 @@
+func Classify_Sign(N : Univ_Integer) -> Univ_String is
+    if N > 0 then
+        return "positive";
+    elsif N < 0 then
+        return "negative";
+    else
+        return "zero";
+    end if;
+end func Classify_Sign;

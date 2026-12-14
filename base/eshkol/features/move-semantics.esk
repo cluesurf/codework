@@ -1,0 +1,12 @@
+;; Single-owner heap buffer moves once without copying
+(define (consume text)
+  (string-length text))
+
+(define (run-move)
+  (let ((buf (owned (string-copy "eshkol"))))
+    (let ((len (consume (move buf))))
+      ;; Reading buf after move is rejected statically
+      len)))
+
+(display (run-move))
+(newline)

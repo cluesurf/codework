@@ -1,0 +1,17 @@
+fn record_sign(i32 n, mut list<string> log) {
+    if n > 0 {
+        log.push("pos")
+    } else if n == 0 {
+        log.push("zero")
+    } else {
+        log.push("neg")
+    }
+}
+
+main {
+    mut list<string> log <- []
+    record_sign(4, mut log)
+    record_sign(0, mut log)
+    record_sign(-2, mut log)
+    console.out << log
+}

@@ -1,0 +1,17 @@
+<%
+class Counter
+  attr_reader :value
+  def initialize(value)
+    @value = value
+  end
+  def add(delta)
+    @value += delta
+  end
+end
+counter = Counter.new(10)
+counter.instance_eval do
+  add(5)
+  add(3)
+end
+%>
+<p>Value: <%= counter.value %></p>

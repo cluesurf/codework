@@ -1,0 +1,8 @@
+context MathOps
+def: applyOffset(step: Integer, input: Integer): Integer =
+  Sequence{input}->collect(x | x + step)->first()
+
+inv closureCapturesStep:
+  let step: Integer = 5 in
+  Sequence{7}->collect(x | x + step)->first() = 12 and
+  applyOffset(5, 7) = 12

@@ -1,0 +1,14 @@
+func Sum_Slice(Items : Vector<Univ_Integer>) -> Univ_Integer is
+    var Total : Univ_Integer := 0;
+    for each Value of Items loop
+        Total += Value;
+    end loop;
+    return Total;
+end func Sum_Slice;
+
+func Main(Args : Basic_Array<Univ_String>) is
+    var Numbers : Vector<Univ_Integer> := [10, 20, 30];
+    const Sum : Univ_Integer := Sum_Slice(Numbers);
+    Numbers |= 40;
+    Println("sum=" | Sum | " len=" | Length(Numbers));
+end func Main;

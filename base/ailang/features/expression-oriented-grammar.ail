@@ -1,0 +1,13 @@
+module examples/expression_oriented
+
+import std/io (println)
+
+export pure func parity(n: int) -> string {
+  let label = if n % 2 == 0 then "even" else "odd";
+  label
+}
+
+export func main() -> () ! {IO} {
+  println(parity(4));
+  println(parity(7))
+}

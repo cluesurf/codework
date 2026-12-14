@@ -1,0 +1,10 @@
+use fmt
+
+// Transpiled by `borgo build` into readable Go source code.
+fn greet(name: string) -> string {
+    fmt.Sprintf("Hello, %s!", name)
+}
+
+fn main() {
+    fmt.Println(greet("Ada"))
+}

@@ -1,0 +1,10 @@
+module examples/namespaces
+
+import std/io (println)
+import format/csv as csv
+import format/tsv as tsv
+
+export func main() -> () ! {IO} {
+  println(csv.format("ada"));
+  println(tsv.format("ada"))
+}

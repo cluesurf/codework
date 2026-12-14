@@ -1,0 +1,14 @@
+module ieee;
+
+import stdio local;
+
+type FloatBits union {
+    f32 f;
+    u32 bits;
+}
+
+public fn i32 main() {
+    FloatBits fb = { .f = 1.0 };
+    printf("0x%08X\n", fb.bits);
+    return 0;
+}

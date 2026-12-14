@@ -1,0 +1,17 @@
+MODULE Lexical ;
+
+CONST base : I64 = 10 ;
+
+PROCEDURE AddBase (x : I64) : I64 =
+BEGIN
+  RETURN x + base
+END AddBase ;
+
+PROCEDURE Caller () : I64 =
+VAR base : I64 ;
+BEGIN
+  base := 100 ;
+  RETURN AddBase (5) (* returns 15 from enclosing module scope *)
+END Caller ;
+
+END Lexical.

@@ -1,0 +1,15 @@
+use fmt
+
+fn clamp(value: int, low: int, high: int) -> int {
+    if value < low {
+        return low
+    }
+    if value > high {
+        return high
+    }
+    value
+}
+
+fn main() {
+    fmt.Println(clamp(-5, 0, 10), clamp(15, 0, 10), clamp(7, 0, 10))
+}

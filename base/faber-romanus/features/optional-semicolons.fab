@@ -1,0 +1,9 @@
+fn sumPair(i32 a, i32 b) -> i32 {
+    let i32 left <- a + 1
+    let i32 right <- b + 1
+    return left + right
+}
+
+main {
+    console.out << sumPair(4, 5)
+}

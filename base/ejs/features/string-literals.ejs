@@ -1,0 +1,7 @@
+<%
+const greeting = "Hello, \"world\"\n";
+const hasQuote = greeting.includes("\"world\"");
+const endsWithNewline = greeting.endsWith("\n");
+%>
+<pre><%= greeting %></pre>
+<p><%= hasQuote && endsWithNewline %></p>

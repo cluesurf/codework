@@ -1,0 +1,7 @@
+map lineTotal: Int # Int -> Int;
+var unitPrice, quantity: Int;
+eqn lineTotal(unitPrice, quantity) = unitPrice * quantity;
+
+% Passing non-Int arguments is rejected statically by the mCRL2 type checker.
+act out: Int;
+init out(lineTotal(15, 3)) . delta;

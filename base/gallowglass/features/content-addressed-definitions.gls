@@ -1,0 +1,6 @@
+-- `@` creates a BLAKE3-256 content-addressed PLAN pin over normalized AST
+let times_two : Int -> Int = \ xx -> xx * 2
+let quad : Int -> Int = \ xx -> times_two (times_two xx)
+
+@quad_pin = quad
+-- Renaming `double` to `times_two` keeps `@quad_pin`'s structural hash identical

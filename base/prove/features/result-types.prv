@@ -1,0 +1,12 @@
+validates parse_port(text String) Result[Integer, String]
+from
+    match parse_integer(text)
+        Ok(n) ->
+            when
+                n >= 1 and n <= 65535 -> Ok(n)
+                otherwise -> Err("port out of range")
+        Err(_) -> Err("invalid integer")
+
+derives demo() (Result[Integer, String], Result[Integer, String], Result[Integer, String])
+from
+    (parse_port("8080"), parse_port("0"), parse_port("abc"))

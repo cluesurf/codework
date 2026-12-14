@@ -1,0 +1,17 @@
+type Option a =
+  | None
+  | Some a
+
+let find_city : Text -> Option Text
+  = \ code -> match code {
+    | "BKY" -> Some "Berkeley"
+    | _ -> None
+  }
+
+let resolve_city : Text -> Text
+  = \ code -> match (find_city code) {
+    | Some name -> name
+    | None -> "unknown"
+  }
+
+let cities = (resolve_city "BKY", resolve_city "ZZZ")

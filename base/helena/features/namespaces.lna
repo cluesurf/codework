@@ -1,0 +1,10 @@
+namespace csv {
+  export proc format {x} { return "$x," }
+}
+
+namespace tsv {
+  export proc format {x} { return "$x\t" }
+}
+
+let commaLine [csv format "Ada"]
+let tabLine [tsv format "Ada"]

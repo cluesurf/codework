@@ -1,0 +1,14 @@
+proc emitTwo {} {
+  yield "first"
+  yield "second"
+}
+
+proc worker {} {
+  emitTwo
+  return "done"
+}
+
+let co [coroutine worker]
+let step1 [$co]
+let step2 [$co]
+let doneVal [$co]

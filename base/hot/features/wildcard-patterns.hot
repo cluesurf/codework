@@ -1,0 +1,13 @@
+::demo::wildcard-patterns ns
+
+middle
+fn (triple: Vec<Int>): Int {
+    match triple {
+        [_, y, _] => y
+    }
+}
+
+main
+fn () {
+    println(middle([10, 20, 30]))
+}

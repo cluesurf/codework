@@ -1,0 +1,5 @@
+proc formatStatus {name unreadCount} {
+  return "Hello, $name ($unreadCount unread)"
+}
+
+let status [formatStatus "Ada" 3]

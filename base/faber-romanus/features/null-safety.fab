@@ -1,0 +1,13 @@
+fn findCity(string code) -> string? {
+    if code == "BKY" {
+        return "Berkeley"
+    }
+    return null
+}
+
+main {
+    let string found <- findCity("BKY") ?? "unknown"
+    let string missing <- findCity("ZZZ") ?? "unknown"
+    console.out << found
+    console.out << missing
+}

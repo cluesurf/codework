@@ -1,0 +1,5 @@
+func Classify_Temperature(Temp : Univ_Integer) -> Univ_String is
+    const Tier : Univ_String :=
+        (if Temp >= 30 then "hot" elsif Temp >= 15 then "mild" else "cold");
+    return Tier;
+end func Classify_Temperature;

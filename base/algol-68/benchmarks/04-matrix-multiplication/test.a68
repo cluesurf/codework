@@ -20,14 +20,18 @@ BEGIN
 
   STRING input path := "";
   INT iterations := 1;
+  BOOL after dash := FALSE;
   INT idx := 1;
   WHILE idx <= argc DO
     STRING arg = argv(idx);
-    IF arg = "--iterations" AND idx < argc THEN
+    IF NOT after dash THEN
+      IF arg = "--" THEN
+        after dash := TRUE
+      FI;
+      idx +:= 1
+    ELIF arg = "--iterations" AND idx < argc THEN
       iterations := parse int(argv(idx + 1));
       idx +:= 2
-    ELIF arg = "--" THEN
-      idx +:= 1
     ELIF UPB input path = 0 THEN
       input path := arg;
       idx +:= 1

@@ -1,0 +1,6 @@
+let middle : (a, b, c) -> b
+  = \ triple -> match triple {
+    | (_, yy, _) -> yy
+  }
+
+let value : Text = middle (1, "center", true)

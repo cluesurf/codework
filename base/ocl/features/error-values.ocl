@@ -1,0 +1,7 @@
+context Formula
+def: compute(divisor: Real): Real =
+  (10.0 / divisor) + 5.0
+
+inv propagatesInvalidError:
+  compute(5.0) = 7.0 and
+  compute(0.0).oclIsInvalid()

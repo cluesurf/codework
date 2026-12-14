@@ -1,0 +1,17 @@
+module loops;
+
+import stdio local;
+
+fn i32 halvings(i32 n) {
+    i32 steps = 0;
+    while (n > 1) {
+        n /= 2;
+        steps++;
+    }
+    return steps;
+}
+
+public fn i32 main() {
+    printf("%d %d\n", halvings(1), halvings(8));
+    return 0;
+}

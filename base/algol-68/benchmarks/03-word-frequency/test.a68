@@ -36,14 +36,18 @@ BEGIN
   INT top n := 10;
   INT iterations := 1;
   INT pos := 0;
+  BOOL after dash := FALSE;
   INT idx := 1;
   WHILE idx <= argc DO
     STRING arg = argv(idx);
-    IF arg = "--iterations" AND idx < argc THEN
+    IF NOT after dash THEN
+      IF arg = "--" THEN
+        after dash := TRUE
+      FI;
+      idx +:= 1
+    ELIF arg = "--iterations" AND idx < argc THEN
       iterations := parse int(argv(idx + 1));
       idx +:= 2
-    ELIF arg = "--" THEN
-      idx +:= 1
     ELSE
       pos +:= 1;
       IF pos = 1 THEN input path := arg

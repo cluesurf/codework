@@ -1,0 +1,18 @@
+::demo::error-propagation ns
+
+parsePort
+fn (raw: Str): Result<Int, Str> {
+    port ::hot::int/parse(raw)
+    if(between(port, 1, 65535), ok(port), err("port out of range"))
+}
+
+checkPrivileged
+fn (port: Int): Result<Int, Str> {
+    if(lt(port, 1024), err("privileged port denied"), ok(port))
+}
+
+validatePort
+fn (raw: Str): Result<Int, Str> {
+    port parsePort(raw)
+    checkPrivileged(port)
+}

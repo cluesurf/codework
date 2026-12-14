@@ -1,0 +1,11 @@
+module inc_demo;
+
+import stdio local;
+
+public fn i32 main() {
+    i32 counter = 5;
+    i32 before = counter++;
+    i32 after = ++counter;
+    printf("before=%d after=%d counter=%d\n", before, after, counter);
+    return 0;
+}

@@ -1,0 +1,4 @@
+context Counter::bump(delta: Integer)
+pre nonNegativeDelta: delta >= 0
+post incrementedFromPreState:
+  self.value = self.value@pre + delta

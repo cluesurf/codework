@@ -1,0 +1,15 @@
+<%
+colors = [
+  "red",
+  "green",
+  "blue",
+]
+pair = {
+  first: colors[0],
+  second: colors[1],
+}
+def join_two(first:, second:)
+  "#{first}-#{second}"
+end
+%>
+<p><%= join_two(**pair) %></p>

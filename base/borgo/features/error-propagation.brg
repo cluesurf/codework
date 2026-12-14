@@ -1,0 +1,22 @@
+use fmt
+use strconv
+
+fn parsePort(raw: string) -> Result<int, string> {
+    match strconv.Atoi(raw) {
+        Ok(port) => if port >= 1 && port <= 65535 { Ok(port) } else { Err("out of range") },
+        Err(_) => Err("not a number"),
+    }
+}
+
+fn checkPrivileged(port: int) -> Result<int, string> {
+    if port < 1024 { Err("privileged port") } else { Ok(port) }
+}
+
+fn validatePort(raw: string) -> Result<int, string> {
+    let port = parsePort(raw)?
+    checkPrivileged(port)
+}
+
+fn main() {
+    fmt.Println(validatePort("8080"), validatePort("80"))
+}

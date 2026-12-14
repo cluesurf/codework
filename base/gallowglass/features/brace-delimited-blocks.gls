@@ -1,0 +1,8 @@
+let clamp : Int -> Int -> Int -> Int
+  = \ val low high -> {
+    if val < low then { low }
+    else if val > high then { high }
+    else { val }
+  }
+
+let bounded = clamp 120 0 100

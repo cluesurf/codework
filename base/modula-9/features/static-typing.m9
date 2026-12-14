@@ -1,0 +1,11 @@
+MODULE Pricing ;
+
+PROCEDURE LineTotal (unitPrice : I64 ; quantity : I64) : I64 =
+BEGIN
+  RETURN unitPrice * quantity
+END LineTotal ;
+
+VAR total : I64 ;
+BEGIN
+  total := LineTotal (15, 3) (* 45; mismatched argument types fail at compile time *)
+END Pricing.

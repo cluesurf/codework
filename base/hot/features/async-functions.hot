@@ -1,0 +1,18 @@
+::demo::async-functions ns
+
+loadPrefix
+fn async (): Str {
+    "Hello"
+}
+
+fetchGreeting
+fn async (name: Str): Str {
+    prefix await loadPrefix()
+    `${prefix}, ${name}!`
+}
+
+main
+fn async () {
+    msg await fetchGreeting("Ada")
+    println(msg)
+}

@@ -1,0 +1,11 @@
+type TrafficLight =
+  | Red
+  | Yellow
+  | Green
+
+let next_light : TrafficLight -> TrafficLight
+  = \ light -> match light {
+    | Red -> Green
+    | Green -> Yellow
+    | Yellow -> Red
+  }

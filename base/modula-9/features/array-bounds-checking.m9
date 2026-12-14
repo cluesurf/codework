@@ -1,0 +1,15 @@
+MODULE ArrayBounds ;
+
+PROCEDURE ReadAt (RO nums : ARRAY [0 .. 2] OF I64 ; index : I64) : I64 =
+BEGIN
+  (* Returns 30 for index 2; raises deterministic bounds trap for index 5 *)
+  RETURN nums[index]
+END ReadAt ;
+
+PROCEDURE Demo () : I64 =
+CONST nums = ARRAY [0 .. 2] OF I64 { 10, 20, 30 } ;
+BEGIN
+  RETURN ReadAt (nums, 2)
+END Demo ;
+
+END ArrayBounds.

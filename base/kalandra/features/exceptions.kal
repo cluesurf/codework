@@ -1,0 +1,15 @@
+fn parsePositive text:
+  text -> parseInt => n
+  if n <= 0:
+    throw "non-positive input"
+  else:
+    n
+
+fn safeParse text:
+  try:
+    parsePositive text
+  catch err:
+    0
+
+export fn main argv:
+  ["-4" "12"] -> * safeParse -> print

@@ -1,0 +1,10 @@
+/* Reassigning a parameter inside addTenLocally does not alter caller's price */
+class CallByValue
+  method addTenLocally(amount=int) static returns int
+    amount = amount + 10
+    return amount
+
+  method main(args=String[]) static
+    price = int 50
+    result = addTenLocally(price)
+    say 'result =' result 'price =' price

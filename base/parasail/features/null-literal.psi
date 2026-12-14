@@ -1,0 +1,12 @@
+func Display_Name(Nickname : optional Univ_String) -> Univ_String is
+    if Nickname is null then
+        return "guest";
+    else
+        return Nickname;
+    end if;
+end func Display_Name;
+
+func Main(Args : Basic_Array<Univ_String>) is
+    var Nickname : optional Univ_String := null;
+    Println(Display_Name(Nickname));
+end func Main;

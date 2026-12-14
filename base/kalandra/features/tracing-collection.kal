@@ -1,0 +1,11 @@
+fn buildGraph:
+  { value: 1, next: { value: 2, next: { value: 3, next: null } } } => head
+  mut orphanA = { label: "A", peer: null }
+  mut orphanB = { label: "B", peer: orphanA }
+  orphanA.peer = orphanB
+  head
+
+export fn main argv:
+  buildGraph => liveHead
+  -- Unreachable orphanA <-> orphanB cycle is reclaimed by tracing GC.
+  print liveHead.value liveHead.next.value liveHead.next.next.value

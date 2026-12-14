@@ -1,0 +1,11 @@
+module examples/let_polymorphism
+
+import std/io (println)
+
+export pure func demoPair() -> (int, string) =
+  let id = \x. x in
+  (id(42), id("ok"))
+
+export func main() -> () ! {IO} {
+  println(show(demoPair()))
+}

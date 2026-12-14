@@ -1,0 +1,7 @@
+-- Transpiled by Eclipse OCL / Dresden OCL to readable Java or SQL.
+context Greeter
+def: greet(name: String): String =
+  'Hello, '.concat(name).concat('!')
+
+inv transpiledGreeting:
+  greet('Ada') = 'Hello, Ada!'

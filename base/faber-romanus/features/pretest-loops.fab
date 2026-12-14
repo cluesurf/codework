@@ -1,0 +1,13 @@
+fn halvings(mut i32 n) -> i32 {
+    mut i32 count <- 0
+    while n > 1 {
+        n <- n / 2
+        count <- count + 1
+    }
+    return count
+}
+
+main {
+    console.out << halvings(1)
+    console.out << halvings(16)
+}

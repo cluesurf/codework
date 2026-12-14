@@ -1,0 +1,6 @@
+proc connect {(-host host) (-port port) (-tls tls)} {
+  let scheme [if $tls {return "https"} else {return "http"}]
+  return "$scheme://$host:$port"
+}
+
+let url [connect -tls true -port 443 -host "example.com"]

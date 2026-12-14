@@ -1,0 +1,8 @@
+add-ten-locally : (amount: Int) -> <> Int =
+  let amount = amount + 10
+  amount
+
+main : () -> <io> () =
+  let price = 50
+  let updated = add-ten-locally(price)
+  print(show((updated, price)))

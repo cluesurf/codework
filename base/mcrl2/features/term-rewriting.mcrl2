@@ -1,0 +1,9 @@
+sort Peano = struct zero | s(Peano);
+
+map add: Peano # Peano -> Peano;
+var x, y: Peano;
+eqn add(zero, y) = y;
+    add(s(x), y) = s(add(x, y));
+
+act normalized: Peano;
+init normalized(add(s(s(zero)), s(zero))) . delta;

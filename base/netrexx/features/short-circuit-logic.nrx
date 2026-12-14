@@ -1,0 +1,18 @@
+/* Comma-separated conditions in if short-circuit left-to-right */
+class ShortCircuit
+  properties static
+    probeCount = int 0
+
+  method safeDivides(divisor=int, dividend=int) static returns boolean
+    if divisor \= 0, dividend // divisor == 0 then return 1
+    return 0
+
+  method probeSideEffect static returns boolean
+    probeCount = probeCount + 1
+    return 1
+
+  method main(args=String[]) static
+    divOk = safeDivides(0, 10)
+    if 1 then shortOr = boolean 1
+    else shortOr = probeSideEffect()
+    say 'divOk=' || divOk 'shortOr=' || shortOr 'probeCount=' || probeCount

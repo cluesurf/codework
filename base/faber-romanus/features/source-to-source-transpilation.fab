@@ -1,0 +1,8 @@
+fn greet(string name) -> string {
+    return "Hello, " + name + "!"
+}
+
+// Transpile to readable target source: faber emit --target typescript greet.fab
+main {
+    console.out << greet("Ada")
+}

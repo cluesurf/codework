@@ -1,0 +1,8 @@
+func Total_Word_Length() -> Univ_Integer is
+    const Words : Vector<Univ_String> := ["ant", "bear", "cat"];
+    var Total : Univ_Integer := 0;
+    for each Word of Words loop
+        Total += Length(Word);
+    end loop;
+    return Total;
+end func Total_Word_Length;

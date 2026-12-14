@@ -1,0 +1,9 @@
+type Book = {
+  title : Text,
+  pages : Int
+}
+
+let format_book : Book -> Text
+  = \ book -> book.title ++ " (" ++ int_to_text book.pages ++ " pages)"
+
+let summary : Text = format_book { title = "SICP", pages = 657 }

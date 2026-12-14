@@ -1,0 +1,6 @@
+let is_ready : Bool = true
+let has_error : Bool = false
+
+-- Integers such as 1 are rejected where Bool is expected
+let can_run : Bool = is_ready && !has_error
+let failed : Bool = !is_ready || has_error

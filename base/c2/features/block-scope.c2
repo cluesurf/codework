@@ -1,0 +1,14 @@
+module block_demo;
+
+import stdio local;
+
+public fn i32 main() {
+    i32 total = 10;
+    i32 innerTotal = 0;
+    {
+        i32 total = 25;
+        innerTotal = total;
+    }
+    printf("inner=%d outer=%d\n", innerTotal, total);
+    return 0;
+}

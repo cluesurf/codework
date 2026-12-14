@@ -1,0 +1,9 @@
+context Geometry
+def: point: Tuple(x: Integer, y: Integer) =
+  Tuple{x = 3, y = 4}
+
+def: sumCoords(p: Tuple(x: Integer, y: Integer)): Integer =
+  p.x + p.y
+
+inv namedTupleSum:
+  point.x = 3 and point.y = 4 and sumCoords(point) = 7

@@ -1,0 +1,10 @@
+---
+function formatTotal(price: number, tax: number): number {
+  const subtotal = price
+  const total = subtotal + tax
+  return total
+}
+
+const due = formatTotal(40, 5)
+---
+<p>Total due: {due}</p>

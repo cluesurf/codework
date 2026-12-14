@@ -1,0 +1,9 @@
+context BankAccount
+inv validAccount:
+  self.owner.size() > 0 and self.balance >= 0
+
+context BankAccount::deposit(amount: Integer): Integer
+pre positiveDeposit: amount > 0
+post updatesOwnBalance:
+  self.balance = self.balance@pre + amount and
+  result = self.balance

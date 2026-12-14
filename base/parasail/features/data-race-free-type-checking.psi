@@ -1,0 +1,8 @@
+func Parallel_Read_Sum() -> Univ_Integer is
+    const Values : Vector<Univ_Integer> := [2, 4, 6];
+    var Left_Sum : Univ_Integer := 0;
+    var Right_Sum : Univ_Integer := 0;
+    // Parallel branches safely share immutable Values; unsynchronized shared writes fail to compile.
+    Left_Sum := Values[1] + Values[2] || Right_Sum := Values[3];
+    return Left_Sum + Right_Sum;
+end func Parallel_Read_Sum;

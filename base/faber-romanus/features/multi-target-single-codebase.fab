@@ -1,0 +1,10 @@
+export fn greet(string name) -> string {
+    return "Hello, " + name + "!"
+}
+
+// Compile the same HIR to multiple ecosystems:
+// faber build --target typescript greet.fab
+// faber build --target rust greet.fab
+main {
+    console.out << greet("Ada")
+}

@@ -1,0 +1,7 @@
+func connect(; host, port=80, tls=false) {
+  var scheme = "https" if tls else "http"
+  return ("$scheme://$host:$port")
+}
+
+var url = connect(tls=true, port=443, host="example.com")
+echo $url

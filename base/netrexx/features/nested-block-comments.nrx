@@ -1,0 +1,10 @@
+/* Block comments nest so inner delimiters never close the outer comment */
+class NestedComments
+  method activeValue static returns int
+    /* outer comment starts here
+       /* inner comment disables: return 999 */
+       still inside outer comment */
+    return 42
+
+  method main(args=String[]) static
+    say activeValue()

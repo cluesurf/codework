@@ -1,0 +1,6 @@
+proc applyTwice {fn value} {
+  return [$fn [$fn $value]]
+}
+
+let addThree [closure {x} {return [+ $x 3]}]
+let result [applyTwice $addThree 4]

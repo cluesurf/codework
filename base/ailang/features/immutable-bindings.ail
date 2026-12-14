@@ -1,0 +1,10 @@
+module examples/immutable_bindings
+
+import std/io (println)
+
+export func main() -> () ! {IO} {
+  let port = 8080;
+  let nextPort = port + 1;
+  -- Reassigning `port = 9090` is rejected statically by AILANG.
+  println(show((port, nextPort)))
+}

@@ -1,0 +1,5 @@
+let port 8080
+let nextPort [+ $port 1]
+
+# Attempting to redefine an immutable let binding raises an error
+let failed [try {let port 9090} {return true}]

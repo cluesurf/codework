@@ -1,0 +1,12 @@
+struct FixedVec<T, const usize N> {
+    array<T, N> data
+}
+
+fn head<T, const usize N>(FixedVec<T, N> vec) -> T where N > 0 {
+    return vec.data[0]
+}
+
+main {
+    let FixedVec<i32, 3> v <- FixedVec { data: [10, 20, 30] }
+    console.out << head(v)
+}

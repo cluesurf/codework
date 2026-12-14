@@ -1,0 +1,7 @@
+context AccessControl
+def: isAllowedRole(role: String): Boolean =
+  Set{'admin', 'editor', 'viewer'}->includes(role)
+
+inv checksRoleMembership:
+  isAllowedRole('editor') = true and
+  isAllowedRole('guest') = false

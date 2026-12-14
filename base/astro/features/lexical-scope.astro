@@ -1,0 +1,15 @@
+---
+const base = 10;
+
+function addBase(x: number): number {
+  return x + base;
+}
+
+function runCaller(): number {
+  const base = 100;
+  return addBase(5) + (base - base);
+}
+
+const result = runCaller();
+---
+<p>Lexical result: {result}</p>

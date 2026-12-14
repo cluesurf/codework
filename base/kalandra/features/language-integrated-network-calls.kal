@@ -1,0 +1,8 @@
+from "ws:localhost:8080/statusClient" import health
+
+export fn main argv:
+  try:
+    await health "/health" => payload
+    print payload
+  catch err:
+    print "network error"

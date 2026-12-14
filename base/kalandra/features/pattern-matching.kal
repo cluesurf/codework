@@ -1,0 +1,9 @@
+fn classifyScore score:
+  match score:
+    100: "perfect"
+    80..99: "strong"
+    60..79: "passing"
+    _: "retry"
+
+export fn main argv:
+  [100 88 65 42] -> * classifyScore -> print

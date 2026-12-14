@@ -1,0 +1,7 @@
+---
+const untrusted = '<script>alert(1)</script>';
+const rawHref = 'javascript:alert(1)';
+const safeHref = /^https?:\/\//i.test(rawHref) ? rawHref : '#';
+---
+<p>{untrusted}</p>
+<a href={safeHref}>Safe link</a>

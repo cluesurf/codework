@@ -1,0 +1,6 @@
+fn middle triple:
+  match triple:
+    [_, y, _]: y
+
+export fn main argv:
+  middle [10 20 30] -> print

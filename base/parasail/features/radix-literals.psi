@@ -1,0 +1,7 @@
+func Main(Args : Basic_Array<Univ_String>) is
+    const Binary_Value : Univ_Integer := 0b101010;
+    const Octal_Value : Univ_Integer := 8#52#;
+    const Hex_Value : Univ_Integer := 0x2A;
+    const All_Equal : Boolean := (Binary_Value == Octal_Value) and then (Octal_Value == Hex_Value);
+    Println("42 equal = " | All_Equal);
+end func Main;

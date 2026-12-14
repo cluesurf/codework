@@ -1,0 +1,17 @@
+interface Vec2<> is
+    const X : Univ_Integer;
+    const Y : Univ_Integer;
+    op "+"(Left, Right : Vec2) -> Vec2;
+end interface Vec2;
+
+class Vec2 is
+exports
+    op "+"(Left, Right : Vec2) -> Vec2 is
+        return (X => Left.X + Right.X, Y => Left.Y + Right.Y);
+    end op "+";
+end class Vec2;
+
+func Main(Args : Basic_Array<Univ_String>) is
+    const Sum : Vec2 := (X => 1, Y => 2) + (X => 3, Y => 4);
+    Println("(" | Sum.X | ", " | Sum.Y | ")");
+end func Main;

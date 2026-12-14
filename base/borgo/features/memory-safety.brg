@@ -1,0 +1,16 @@
+use fmt
+
+fn sumSlice(view: [int]) -> int {
+    let mut total = 0
+    for v in view {
+        total = total + v
+    }
+    total
+}
+
+fn main() {
+    let mut values = [10, 20, 30]
+    let initial = sumSlice(values[:])
+    values = append(values, 40)
+    fmt.Println(initial, sumSlice(values))
+}

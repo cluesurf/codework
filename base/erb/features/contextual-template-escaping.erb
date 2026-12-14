@@ -1,0 +1,8 @@
+<%
+require "erb"
+untrusted = "<script>alert(1)</script>"
+raw_href = "javascript:alert(1)"
+safe_href = raw_href.match?(/\Ahttps?:\/\//i) ? ERB::Util.html_escape(raw_href) : "#"
+%>
+<p><%= ERB::Util.html_escape(untrusted) %></p>
+<a href="<%= safe_href %>">Link</a>

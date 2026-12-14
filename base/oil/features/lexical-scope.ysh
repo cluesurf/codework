@@ -1,0 +1,11 @@
+var base = 10
+
+func addBase(x) {
+  return (x + base)
+}
+
+func caller() {
+  var base = 100
+  return (addBase(5))
+}
+echo $[caller()]

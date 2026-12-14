@@ -1,0 +1,11 @@
+let base = 10
+
+derives add_base(x Integer) Integer
+  ensures result == x + 10
+from
+    x + base
+
+derives caller() Integer
+from
+    let base = 100
+    add_base(5)

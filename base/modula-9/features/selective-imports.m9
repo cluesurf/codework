@@ -1,0 +1,10 @@
+MODULE SelectiveDemo ;
+FROM Stats IMPORT Min, Max ;
+
+PROCEDURE BoundsCheck () : I64 =
+BEGIN
+  (* Abs (-3) is an unbound-name error because only Min and Max were imported *)
+  RETURN Min (3, 7) + Max (3, 7)
+END BoundsCheck ;
+
+END SelectiveDemo.

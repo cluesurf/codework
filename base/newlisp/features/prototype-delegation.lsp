@@ -1,0 +1,15 @@
+(context 'Vehicle)
+(define (Vehicle:Vehicle (wheels 4))
+  (list (context) wheels))
+(define (Vehicle:describe)
+  (string (self 1) " wheels"))
+(context MAIN)
+
+(new Vehicle 'Bike)
+(define (Bike:Bike (wheels 2))
+  (list (context) wheels))
+
+(set 'vehicle (Vehicle 4))
+(set 'bike (Bike 2))
+(println (:describe vehicle))
+(println (:describe bike))

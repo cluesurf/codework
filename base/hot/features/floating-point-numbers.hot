@@ -1,0 +1,14 @@
+::demo::floating-point ns
+
+circleArea
+fn (radius: Dec): Dec {
+    mul(3.141592653589793, mul(radius, radius))
+}
+
+main
+fn () {
+    area circleArea(2.5)
+    inf div(1.0, 0.0)
+    nanVal div(0.0, 0.0)
+    println({area: area, inf: inf, nanNotEqual: ne(nanVal, nanVal)})
+}

@@ -1,0 +1,19 @@
+MODULE ByReference ;
+
+PROCEDURE SwapValues (VAR left, right : I64) =
+VAR temp : I64 ;
+BEGIN
+  temp := left ;
+  left := right ;
+  right := temp
+END SwapValues ;
+
+PROCEDURE Check () : BOOL =
+VAR alpha, beta : I64 ;
+BEGIN
+  alpha := 10 ; beta := 25 ;
+  SwapValues (alpha, beta) ;
+  RETURN (alpha = 25) AND (beta = 10)
+END Check ;
+
+END ByReference.

@@ -1,0 +1,8 @@
+map multiply: Int -> Int -> Int;
+    double: Int -> Int;
+var a: Int;
+eqn multiply(a) = lambda b: Int. a * b;
+    double = multiply(2);
+
+act out: Int;
+init out(double(9)) . delta;

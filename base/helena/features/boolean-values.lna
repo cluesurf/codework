@@ -1,0 +1,6 @@
+let isReady true
+let hasError false
+
+let canProceed [&& $isReady [! $hasError]]
+let mustStop [|| [! $isReady] $hasError]
+let strictBool [bool $isReady]

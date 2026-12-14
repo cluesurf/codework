@@ -1,0 +1,10 @@
+<%
+const total = 10;
+let innerTotal = 0;
+{
+  const total = 25;
+  innerTotal = total;
+}
+const result = [innerTotal, total];
+%>
+<p><%= result.join(", ") %></p>

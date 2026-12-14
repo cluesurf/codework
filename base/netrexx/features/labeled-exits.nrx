@@ -1,0 +1,19 @@
+/* Break directly out of a nested loop using label outer and leave outer */
+options binary
+
+class LabeledExits
+  method main(args=String[]) static
+    grid = [[1, 2, 3], [4, 5, 6]]
+    target = 5
+    foundRow = -1
+    foundCol = -1
+    loop label outer r = 0 to 1
+      loop c = 0 to 2
+        if grid[r, c] == target then do
+          foundRow = r
+          foundCol = c
+          leave outer
+        end
+      end
+    end outer
+    say foundRow foundCol

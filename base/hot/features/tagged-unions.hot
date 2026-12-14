@@ -1,0 +1,16 @@
+::demo::tagged-unions ns
+
+Circle type {radius: Dec}
+Rect type {width: Dec, height: Dec}
+Shape type Circle | Rect
+
+area
+fn match (shape: Shape): Dec {
+    Circle => mul(3.141592653589793, mul(shape.radius, shape.radius))
+    Rect => mul(shape.width, shape.height)
+}
+
+main
+fn () {
+    println([area(Circle({radius: 2.0})), area(Rect({width: 3.0, height: 4.0}))])
+}

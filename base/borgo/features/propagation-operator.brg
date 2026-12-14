@@ -1,0 +1,25 @@
+use fmt
+
+fn lookupHost(name: string) -> Result<string, string> {
+    match name {
+        "api" => Ok("10.0.0.5"),
+        _ => Err("unknown host"),
+    }
+}
+
+fn lookupPort(host: string) -> Result<int, string> {
+    match host {
+        "10.0.0.5" => Ok(8443),
+        _ => Err("missing port"),
+    }
+}
+
+fn resolveEndpoint(name: string) -> Result<int, string> {
+    let host = lookupHost(name)?
+    let port = lookupPort(host)?
+    Ok(port)
+}
+
+fn main() {
+    fmt.Println(resolveEndpoint("api"), resolveEndpoint("db"))
+}

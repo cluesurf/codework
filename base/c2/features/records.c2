@@ -1,0 +1,14 @@
+module library;
+
+import stdio local;
+
+public type Book struct {
+    const char* title;
+    i32 pages;
+}
+
+public fn i32 main() {
+    const Book book = { .title = "SICP", .pages = 657 };
+    printf("%s (%d pages)\n", book.title, book.pages);
+    return 0;
+}

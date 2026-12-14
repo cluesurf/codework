@@ -1,0 +1,12 @@
+module radix_demo;
+
+import stdio local;
+
+public fn i32 main() {
+    i32 binVal = 0b101010;
+    i32 octVal = 052;
+    i32 hexVal = 0x2A;
+    bool equal = (binVal == octVal) && (octVal == hexVal) && (hexVal == 42);
+    printf("%d\n", equal);
+    return 0;
+}

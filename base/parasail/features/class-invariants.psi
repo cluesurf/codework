@@ -1,0 +1,24 @@
+interface Account<> is
+    func Create(Initial : Univ_Integer) {Initial >= 0} -> Account;
+    func Deposit(var Acc : Account; N : Univ_Integer) {N >= 0};
+    func Withdraw(var Acc : Account; N : Univ_Integer) {N >= 0 and then N <= Balance(Acc)};
+    func Balance(Acc : Account) -> Univ_Integer;
+end interface Account;
+
+class Account is
+    var Balance_Amount : Univ_Integer;
+    {Balance_Amount >= 0}
+exports
+    func Create(Initial : Univ_Integer) -> Account is
+        return (Balance_Amount => Initial);
+    end func Create;
+    func Deposit(var Acc : Account; N : Univ_Integer) is
+        Acc.Balance_Amount += N;
+    end func Deposit;
+    func Withdraw(var Acc : Account; N : Univ_Integer) is
+        Acc.Balance_Amount -= N;
+    end func Withdraw;
+    func Balance(Acc : Account) -> Univ_Integer is
+        return Acc.Balance_Amount;
+    end func Balance;
+end class Account;

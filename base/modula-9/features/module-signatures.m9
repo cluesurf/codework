@@ -1,0 +1,14 @@
+INTERFACE CounterSig ;
+TYPE T ;
+PROCEDURE Zero () : T ;
+PROCEDURE Inc (c : T) : T ;
+PROCEDURE Value (c : T) : I64 ;
+END CounterSig.
+
+MODULE Counter EXPORTS CounterSig ;
+TYPE T = RECORD count : I64 END ;
+PROCEDURE Reset (VAR c : T) = BEGIN c.count := 0 END Reset ;
+PROCEDURE Zero () : T = BEGIN RETURN T { count := 0 } END Zero ;
+PROCEDURE Inc (c : T) : T = BEGIN RETURN T { count := c.count + 1 } END Inc ;
+PROCEDURE Value (c : T) : I64 = BEGIN RETURN c.count END Value ;
+END Counter.

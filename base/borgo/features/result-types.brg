@@ -1,0 +1,17 @@
+use fmt
+use strconv
+
+fn parsePort(text: string) -> Result<int, string> {
+    match strconv.Atoi(text) {
+        Ok(port) => if port >= 1 && port <= 65535 {
+            Ok(port)
+        } else {
+            Err("port out of range")
+        },
+        Err(_) => Err("invalid integer"),
+    }
+}
+
+fn main() {
+    fmt.Println(parsePort("8080"), parsePort("0"), parsePort("abc"))
+}

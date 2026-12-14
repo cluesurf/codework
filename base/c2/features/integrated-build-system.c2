@@ -1,0 +1,14 @@
+// Built with c2c using recipe.txt:
+//   executable greet-cli
+//       $warnings no-unused
+//       $backend c
+//       main.c2
+//   end
+module greet_cli;
+
+import stdio local;
+
+public fn i32 main() {
+    printf("greet-cli ready\n");
+    return 0;
+}

@@ -1,0 +1,7 @@
+export fn main argv:
+  {
+    http: 80,
+    https: 443,
+    ssh: 22,
+  } => ports
+  ports["https"] -> print

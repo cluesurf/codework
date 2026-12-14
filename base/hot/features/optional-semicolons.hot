@@ -1,0 +1,13 @@
+::demo::optional-semicolons ns
+
+sumPair
+fn (a: Int, b: Int): Int {
+    left add(a, 1)
+    right add(b, 1)
+    add(left, right)
+}
+
+main
+fn () {
+    println(sumPair(4, 9))
+}

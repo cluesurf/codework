@@ -1,0 +1,12 @@
+type Node = { label : Text, next : Option Node }
+
+-- PLAN heap tracing keeps `head` alive while reclaiming the orphan cycle
+let build_graph : Unit -> Node
+  = \ () -> {
+    let tail = { label = "tail", next = None }
+    let middle = { label = "middle", next = Some tail }
+    let head = { label = "head", next = Some middle }
+    let rec orphan_a = { label = "orphanA", next = Some orphan_b }
+    and orphan_b = { label = "orphanB", next = Some orphan_a }
+    head
+  }

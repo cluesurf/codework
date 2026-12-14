@@ -1,0 +1,9 @@
+---
+// @astrojs/compiler transpiles .astro components into readable JS render modules.
+export function greet(name: string): string {
+  return `Hello, ${name}!`;
+}
+
+const output = greet('Ada');
+---
+<p>{output}</p>

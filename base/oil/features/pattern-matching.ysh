@@ -1,0 +1,9 @@
+func classifyScore(score) {
+  case ("$score") {
+    / %start '100' %end /       { return ("perfect") }
+    / %start [8 9] digit %end / { return ("strong") }
+    / %start [6 7] digit %end / { return ("passing") }
+    (else)                      { return ("retry") }
+  }
+}
+echo "$[classifyScore(100)] $[classifyScore(88)] $[classifyScore(65)] $[classifyScore(42)]"

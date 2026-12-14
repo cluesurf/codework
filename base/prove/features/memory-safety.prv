@@ -1,0 +1,11 @@
+derives slice_sum(view Borrow[List[Integer]]) Integer
+from
+    reduce(view, 0, (acc, n) -> acc + n)
+
+transforms sum_then_append() (Integer, List[Integer])
+from
+    region buf
+        let owned = alloc_in(buf, [4, 6, 8])
+        let total = slice_sum(borrow(owned))
+        let updated = append(owned, total)
+        (total, copy_out(updated))

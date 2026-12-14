@@ -1,0 +1,12 @@
+func Find_Nick(Id : Univ_Integer) -> optional Univ_String is
+    return (if Id == 1 then "ada" else null);
+end func Find_Nick;
+
+func Nick_Length(Id : Univ_Integer) -> Univ_Integer is
+    const Nick : optional Univ_String := Find_Nick(Id);
+    if Nick not null then
+        return Length(Nick);
+    else
+        return 0;
+    end if;
+end func Nick_Length;

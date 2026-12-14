@@ -1,0 +1,7 @@
+context Integer
+def: divides(other: Integer): Boolean =
+  other.mod(self) = 0
+
+context MathCheck
+inv infixOperations:
+  (12.mod(3) = 0) and 3.divides(12)

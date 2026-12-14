@@ -1,0 +1,8 @@
+<%
+const nickname = null;
+function display_name(name) {
+  return name === null ? "guest" : name;
+}
+%>
+<p><%= display_name(nickname) %></p>
+<p><%= display_name("") %></p>

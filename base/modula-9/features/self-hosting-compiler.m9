@@ -1,0 +1,17 @@
+(* Stage-1 compiles m9c sources to stage-2; stage-2 compiles them to stage-3:
+   stage1/m9c -o stage2/m9c src/M9c.m9
+   stage2/m9c -o stage3/m9c src/M9c.m9
+   cmp stage2/m9c stage3/m9c *)
+MODULE BootstrapCheck ;
+
+PROCEDURE FixpointEqual (RO stage2, stage3 : SLICE OF U8) : BOOL =
+VAR i : I64 ;
+BEGIN
+  IF LEN (stage2) # LEN (stage3) THEN RETURN FALSE END ;
+  FOR i := 0 TO LEN (stage2) - 1 DO
+    IF stage2[i] # stage3[i] THEN RETURN FALSE END
+  END ;
+  RETURN TRUE
+END FixpointEqual ;
+
+END BootstrapCheck.

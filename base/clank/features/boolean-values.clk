@@ -1,0 +1,8 @@
+eval-flags : () -> <> (Bool, Bool) =
+  let is-ready = true
+  let has-error = false
+  # Passing integer 1 where Bool is expected is rejected statically
+  (is-ready && not(has-error), not(is-ready) || has-error)
+
+main : () -> <io> () =
+  print(show(eval-flags()))

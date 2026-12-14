@@ -1,0 +1,9 @@
+fn displayName nickname:
+  if nickname == null:
+    "guest"
+  else:
+    nickname
+
+export fn main argv:
+  null => nickname
+  print (displayName nickname) (displayName "Ada")

@@ -1,0 +1,8 @@
+proc addTenLocally {amount} {
+  set amount [+ $amount 10]
+  return $amount
+}
+
+set price 50
+let updated [addTenLocally $price]
+let pair ($updated $price)

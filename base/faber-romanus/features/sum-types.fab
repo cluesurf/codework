@@ -1,0 +1,18 @@
+union Shape {
+    Circle { f64 radius },
+    Rectangle { f64 width, f64 height }
+}
+
+fn area(Shape shape) -> f64 {
+    match shape {
+        case Circle let { radius } { return 3.141592653589793 * radius * radius }
+        case Rectangle let { width, height } { return width * height }
+    }
+}
+
+main {
+    let f64 a <- area(Shape.Circle { radius: 2.0 })
+    let f64 b <- area(Shape.Rectangle { width: 3.0, height: 4.0 })
+    console.out << a
+    console.out << b
+}

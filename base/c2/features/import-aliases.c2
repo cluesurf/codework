@@ -1,0 +1,12 @@
+module config_loader;
+
+import json_parser as parse_json;
+import toml_parser as parse_toml;
+import stdio local;
+
+public fn i32 main() {
+    i32 a = parse_json.parse("{\"ok\":true}");
+    i32 b = parse_toml.parse("ok = true");
+    printf("%d %d\n", a, b);
+    return 0;
+}

@@ -1,0 +1,4 @@
+;; Compile to portable bytecode and run on Eshkol's 73-opcode VM:
+;;   eshkol-run --emit-bytecode hello.esk -o hello.eskb && eshkol-vm hello.eskb
+(display "Hello, Ada!")
+(newline)

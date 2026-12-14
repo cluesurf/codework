@@ -1,0 +1,9 @@
+let classify_score : Int -> Text
+  = \ score -> match score {
+    | 100 -> "perfect"
+    | nn when nn >= 80 -> "strong"
+    | nn when nn >= 60 -> "passing"
+    | _ -> "retry"
+  }
+
+let grades = map classify_score [100, 88, 65, 42]

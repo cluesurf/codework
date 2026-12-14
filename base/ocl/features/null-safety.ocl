@@ -1,0 +1,10 @@
+context CityLookup
+def: findCity(code: String): String =
+  if code = 'BKY' then 'Berkeley' else null endif
+
+def: resolveCity(code: String): String =
+  let city: String = findCity(code) in
+  if city.oclIsUndefined() then 'unknown' else city endif
+
+inv safeNullResolution:
+  resolveCity('BKY') = 'Berkeley' and resolveCity('ZZZ') = 'unknown'

@@ -1,0 +1,9 @@
+/* Strict boolean values (1 and 0) with logical NOT (\), AND (&), and OR (|) */
+options binary
+
+class BooleanValues
+  method main(args=String[]) static
+    isReady = boolean 1
+    hasError = boolean 0
+    say 'readyAndOk =' (isReady & \hasError)
+    say 'notReadyOrErr =' (\isReady | hasError)

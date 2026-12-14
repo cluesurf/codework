@@ -1,0 +1,15 @@
+fn classifyScore(i32 score) -> string {
+    match score {
+        case 100 { return "perfect" }
+        case 80..=99 { return "strong" }
+        case 60..=79 { return "passing" }
+        case _ { return "retry" }
+    }
+}
+
+main {
+    console.out << classifyScore(100)
+    console.out << classifyScore(88)
+    console.out << classifyScore(65)
+    console.out << classifyScore(42)
+}

@@ -1,0 +1,12 @@
+type Result a b =
+  | Ok a
+  | Err b
+
+let parse_port : Text -> Result Int Text
+  = \ raw -> match (parse_int raw) {
+    | Some nn when nn >= 1 && nn <= 65535 -> Ok nn
+    | Some _ -> Err "port out of range"
+    | None -> Err "invalid integer"
+  }
+
+let checks = (parse_port "8080", parse_port "0", parse_port "abc")

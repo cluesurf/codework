@@ -1,0 +1,16 @@
+module search;
+
+import stdio local;
+
+fn i32 first_even(const i32* nums, u32 len) {
+    for (u32 i = 0; i < len; i++) {
+        if (nums[i] % 2 == 0) return nums[i];
+    }
+    return -1;
+}
+
+public fn i32 main() {
+    i32[] nums = { 3, 7, 4, 8 };
+    printf("%d\n", first_even(nums, elemsof(nums)));
+    return 0;
+}

@@ -1,0 +1,11 @@
+context Account
+inv nonNegativeBalance:
+  self.balance >= 0
+
+context Account::deposit(n: Integer)
+pre positiveAmount: n > 0
+post balanceIncreased: self.balance = self.balance@pre + n
+
+context Account::withdraw(n: Integer)
+pre sufficientFunds: n > 0 and n <= self.balance
+post balanceDecreased: self.balance = self.balance@pre - n

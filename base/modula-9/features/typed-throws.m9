@@ -1,0 +1,22 @@
+MODULE TypedPort ;
+IMPORT IntConv ;
+EXCEPTION PortEmpty ; EXCEPTION PortOutOfRange ;
+
+PROCEDURE ParsePort (text : TEXT) : I64 RAISES { PortEmpty, PortOutOfRange } =
+VAR port : I64 ;
+BEGIN
+  IF LEN (text) = 0 THEN RAISE PortEmpty END ;
+  port := IntConv.ParseI64 (text) ;
+  IF (port < 1) OR (port > 65535) THEN RAISE PortOutOfRange END ;
+  RETURN port
+END ParsePort ;
+
+PROCEDURE HandlePort (text : TEXT) : I64 =
+BEGIN
+  TRY RETURN ParsePort (text)
+  EXCEPT
+  | PortEmpty => RETURN 0
+  | PortOutOfRange => RETURN -1
+  END
+END HandlePort ;
+END TypedPort.

@@ -1,0 +1,8 @@
+context Counter
+-- Attributes and operations resolve implicitly against `self`.
+def: add(delta: Integer): Integer =
+  value + delta
+
+inv implicitReceiverCalls:
+  let afterFirst: Integer = add(5) in
+  afterFirst + 3 = value + 8

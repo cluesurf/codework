@@ -1,0 +1,17 @@
+::demo::records ns
+
+Book type {
+    title: Str,
+    pages: Int,
+}
+
+formatBook
+fn (book: Book): Str {
+    `${book.title} (${book.pages} pages)`
+}
+
+main
+fn () {
+    sicp Book({title: "SICP", pages: 657})
+    println(formatBook(sicp))
+}

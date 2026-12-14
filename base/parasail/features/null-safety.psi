@@ -1,0 +1,12 @@
+func Find_City(Code : Univ_String) -> optional Univ_String is
+    if Code == "BKY" then
+        return "Berkeley";
+    else
+        return null;
+    end if;
+end func Find_City;
+
+func Resolve_City(Code : Univ_String) -> Univ_String is
+    const Found : optional Univ_String := Find_City(Code);
+    return (if Found not null then Found else "unknown");
+end func Resolve_City;

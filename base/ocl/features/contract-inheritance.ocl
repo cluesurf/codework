@@ -1,0 +1,8 @@
+context Queue::push(x: Integer)
+pre positiveInput: x > 0
+post sizeIncreased: self.size = self.size@pre + 1
+
+context ZeroQueue::push(x: Integer)
+pre allowsZero: x >= 0
+post sizeIncreasedAndNonEmpty:
+  self.size = self.size@pre + 1 and self.size >= 1

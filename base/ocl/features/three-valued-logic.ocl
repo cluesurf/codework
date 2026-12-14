@@ -1,0 +1,11 @@
+context LogicCheck
+inv kleeneThreeValuedLogic:
+  (null and false) = false and
+  (null or true) = true and
+  (null and true).oclIsUndefined()
+
+context Employee
+def: nonTenBonus: Set(Employee) =
+  Employee.allInstances()->select(e |
+    not e.bonus.oclIsUndefined() and e.bonus <> 10
+  )

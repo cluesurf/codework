@@ -1,0 +1,11 @@
+module shifts;
+
+import stdio local;
+
+public fn i32 main() {
+    i32 left = 3 << 2;
+    i32 arithRight = -16 >> 2;
+    u32 logicalRight = (u32)(-16) >> 2;
+    printf("%d %d %u\n", left, arithRight, logicalRight);
+    return 0;
+}

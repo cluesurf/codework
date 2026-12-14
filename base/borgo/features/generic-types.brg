@@ -1,0 +1,14 @@
+use fmt
+
+fn firstOrDefault<T>(items: [T], fallback: T) -> T {
+    if len(items) > 0 {
+        return items[0]
+    }
+    fallback
+}
+
+fn main() {
+    let empty: [string] = []
+    fmt.Println(firstOrDefault([10, 20], 0))
+    fmt.Println(firstOrDefault(empty, "none"))
+}

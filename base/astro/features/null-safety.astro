@@ -1,0 +1,12 @@
+---
+function findCity(code: string): string | null {
+  return code === 'BKY' ? 'Berkeley' : null;
+}
+
+const known = findCity('BKY') ?? 'unknown';
+const missing = findCity('ZZZ') ?? 'unknown';
+---
+<dl>
+  <dt>BKY</dt><dd>{known}</dd>
+  <dt>ZZZ</dt><dd>{missing}</dd>
+</dl>

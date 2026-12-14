@@ -1,0 +1,5 @@
+let add_badge : { name : Text | r } -> { name : Text, badge : Text | r }
+  = \ rec -> { rec | badge = "vip" }
+
+let member = add_badge { name = "Ada", age = 36 }
+let preserved = (member.age, member.badge)

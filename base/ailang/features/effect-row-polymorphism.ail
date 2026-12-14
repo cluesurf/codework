@@ -1,0 +1,19 @@
+module examples/effect_row_polymorphism
+
+import std/io (println)
+
+export func applyTwice<T, e>(fn: (T) -> T ! {e}, x: T) -> T ! {e} =
+  fn(fn(x))
+
+pure func inc(n: int) -> int = n + 1
+
+func logInc(n: int) -> int ! {IO} {
+  println(show(n));
+  n + 1
+}
+
+export func main() -> () ! {IO} {
+  let pureResult = applyTwice(inc, 4);
+  let loggedResult = applyTwice(logInc, 4);
+  println(show((pureResult, loggedResult)))
+}

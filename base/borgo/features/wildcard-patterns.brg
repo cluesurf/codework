@@ -1,0 +1,11 @@
+use fmt
+
+fn middle(triple: (int, int, int)) -> int {
+    match triple {
+        (_, y, _) => y,
+    }
+}
+
+fn main() {
+    fmt.Println(middle((10, 20, 30)))
+}

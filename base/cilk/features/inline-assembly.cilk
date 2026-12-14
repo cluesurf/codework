@@ -1,0 +1,12 @@
+#include <stdint.h>
+#include <stdio.h>
+
+uint64_t add_asm(uint64_t a, uint64_t b) {
+    __asm__ ("add %1, %0" : "+r"(a) : "r"(b));
+    return a;
+}
+
+int main(void) {
+    printf("%llu\n", (unsigned long long)add_asm(19, 23));
+    return 0;
+}

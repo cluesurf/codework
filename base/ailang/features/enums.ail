@@ -1,0 +1,16 @@
+module examples/enums
+
+import std/io (println)
+
+type TrafficLight = Red | Yellow | Green
+
+export pure func nextLight(light: TrafficLight) -> TrafficLight =
+  match light {
+    Red => Green,
+    Green => Yellow,
+    Yellow => Red
+  }
+
+export func main() -> () ! {IO} {
+  println(show(nextLight(Red)))
+}

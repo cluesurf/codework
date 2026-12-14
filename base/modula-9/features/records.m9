@@ -1,0 +1,20 @@
+MODULE Books ;
+IMPORT IntConv ;
+
+TYPE Book = RECORD
+  title : TEXT ;
+  pages : I64
+END ;
+
+PROCEDURE FormatSummary (RO b : Book) : TEXT =
+BEGIN
+  RETURN b.title & " (" & IntConv.FromI64 (b.pages) & " pages)"
+END FormatSummary ;
+
+PROCEDURE Demo () : TEXT =
+CONST sicp = Book { title := "SICP", pages := 657 } ;
+BEGIN
+  RETURN FormatSummary (sicp) (* "SICP (657 pages)" *)
+END Demo ;
+
+END Books.

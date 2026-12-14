@@ -1,0 +1,10 @@
+type Book:
+  title: String
+  pages: Number
+
+fn summarize book:
+  f"{book.title} ({book.pages} pages)"
+
+export fn main argv:
+  Book { title: "SICP", pages: 657 } => book
+  book -> summarize -> print

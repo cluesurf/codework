@@ -1,0 +1,22 @@
+use fmt
+use runtime
+
+struct Node {
+    label: string,
+    next: Option<*Node>,
+}
+
+fn makeOrphanCycle() {
+    let mut orphanA = Node { label: "A", next: None }
+    let mut orphanB = Node { label: "B", next: Some(&orphanA) }
+    orphanA.next = Some(&orphanB)
+}
+
+fn main() {
+    let tail = Node { label: "tail", next: None }
+    let middle = Node { label: "middle", next: Some(&tail) }
+    let head = Node { label: "head", next: Some(&middle) }
+    makeOrphanCycle()
+    runtime.GC()
+    fmt.Println(head.label, middle.label, tail.label)
+}

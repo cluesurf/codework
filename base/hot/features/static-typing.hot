@@ -1,0 +1,12 @@
+::demo::static-typing ns
+
+lineTotal
+fn (unitPrice: Int, quantity: Int): Int {
+    mul(unitPrice, quantity)
+}
+
+main
+fn () {
+    total lineTotal(15, 3)
+    println(total)
+}

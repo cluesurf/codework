@@ -1,0 +1,19 @@
+/* Reachable chain survives JVM tracing GC while unreachable cycle is reclaimed */
+class Node
+  properties public
+    label = String
+    next = Node null
+  method Node(name=String)
+    label = name
+  method main(args=String[]) static
+    head = Node('head')
+    head.next = Node('middle')
+    head.next.next = Node('tail')
+    orphanA = Node('a')
+    orphanB = Node('b')
+    orphanA.next = orphanB
+    orphanB.next = orphanA
+    orphanA = null
+    orphanB = null
+    System.gc()
+    say head.label head.next.label head.next.next.label

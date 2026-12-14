@@ -1,0 +1,9 @@
+fn computePipeline:
+  fn workerA:
+    21
+  fn workerB n:
+    n * 2
+  workerA -> |workerB|
+
+export fn main argv:
+  await computePipeline -> print

@@ -1,0 +1,9 @@
+var count = 2
+var scores = [10, 20]
+var meta = {active: 1}
+
+# $ interpolates scalars; @ splices arrays into command arguments
+echo "count=$count active=$[meta.active]"
+write --sep=' ' -- @scores
+var total = count + len(scores)
+echo "total=$total"

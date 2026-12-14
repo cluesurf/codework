@@ -1,0 +1,8 @@
+::demo::string-literals ns
+
+main
+fn () {
+    greeting "Hello, \"world\"\n"
+    ends-with-newline eq(last(greeting), "\n")
+    println({greeting: greeting, length: length(greeting), newline: ends-with-newline})
+}

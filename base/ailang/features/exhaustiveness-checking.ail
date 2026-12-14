@@ -1,0 +1,10 @@
+module examples/exhaustiveness
+
+type TrafficLight = Red | Yellow | Green
+
+export pure func nextLight(light: TrafficLight) -> TrafficLight =
+  match light {
+    Red => Green,
+    Yellow => Red,
+    Green => Yellow
+  }

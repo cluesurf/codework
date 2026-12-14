@@ -1,0 +1,13 @@
+eff Shift {
+  capture : Unit -> Int
+}
+
+let compute : Unit -> {Shift} Int
+  = \ () ->
+    vv <- capture () in
+    vv * 2 + 1
+
+let both : (Int, Int) = handle (compute ()) {
+  | return rr -> (rr, rr)
+  | capture () kk -> (fst (kk 3), snd (kk 5))
+}

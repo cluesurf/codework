@@ -1,0 +1,12 @@
+MODULE Scores ;
+
+PROCEDURE ComputeScore () : I64 =
+VAR score : I64 ;
+BEGIN
+  score := 10 ;
+  score := score + 15 ;
+  score := 40 ;
+  RETURN score
+END ComputeScore ;
+
+END Scores.

@@ -1,0 +1,8 @@
+<%
+probe_count = 0
+safe_divides = ->(divisor, dividend) { divisor != 0 && (dividend % divisor == 0) }
+probe_side_effect = -> { probe_count += 1; true }
+first = safe_divides.call(0, 10)
+second = true || probe_side_effect.call
+%>
+<p>Safe: <%= first %>, Short-circuited: <%= second %>, Probes: <%= probe_count %></p>

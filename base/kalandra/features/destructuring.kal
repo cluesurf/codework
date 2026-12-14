@@ -1,0 +1,6 @@
+export fn main argv:
+  { x: 3, y: 4 } => point
+  { x, y } = point
+  ["Ada" 42] => pair
+  [name, score] = pair
+  print x y name score

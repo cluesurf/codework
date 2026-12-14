@@ -1,0 +1,8 @@
+func Greet(Name : Univ_String; Punctuation : Univ_String := "!") -> Univ_String is
+    return "Hello, " | Name | Punctuation;
+end func Greet;
+
+func Main(Args : Basic_Array<Univ_String>) is
+    Println(Greet("Ada"));
+    Println(Greet("Ada", "?"));
+end func Main;

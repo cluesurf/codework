@@ -1,0 +1,15 @@
+set log [list ()]
+
+proc record_sign {n} {
+  if [> $n 0] {
+    set log [list $log append "pos"]
+  } elseif [== $n 0] {
+    set log [list $log append "zero"]
+  } else {
+    set log [list $log append "neg"]
+  }
+}
+
+record_sign 5
+record_sign 0
+record_sign -3

@@ -1,0 +1,17 @@
+/* Keyword-delimited do/end blocks instead of braces or indentation */
+class SignClassifier
+  method classifySign(n=int) static returns String
+    if n > 0 then do
+      return 'positive'
+    end
+    else if n < 0 then do
+      return 'negative'
+    end
+    else do
+      return 'zero'
+    end
+
+  method main(args=String[]) static
+    say classifySign(-4)
+    say classifySign(0)
+    say classifySign(7)

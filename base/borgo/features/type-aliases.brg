@@ -1,0 +1,13 @@
+use fmt
+
+type Point2D = (float64, float64)
+
+fn manhattan(p: Point2D) -> float64 {
+    let (x, y) = p
+    x + y
+}
+
+fn main() {
+    let coords = (3.0, 4.0)
+    fmt.Println(manhattan(coords))
+}

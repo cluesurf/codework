@@ -1,0 +1,14 @@
+module examples/immutability_default
+
+import std/io (println)
+
+-- AILANG bindings are immutable; state updates thread new values explicitly.
+export pure func increment(counter: int, steps: int) -> int =
+  if steps <= 0 then counter else increment(counter + 1, steps - 1)
+
+export func main() -> () ! {IO} {
+  let base = 10;
+  let next = base + 5;
+  let counter = increment(0, 2);
+  println(show((base, next, counter)))
+}

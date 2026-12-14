@@ -1,0 +1,8 @@
+;; Execute under LLVM JIT tier-up (eshkol-run --jit hot-loop.esk)
+(define (sum-step n acc)
+  (if (= n 0)
+      acc
+      (sum-step (- n 1) (+ acc n))))
+
+(display (sum-step 100000 0))
+(newline)

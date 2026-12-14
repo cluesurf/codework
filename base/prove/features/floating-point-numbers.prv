@@ -1,0 +1,10 @@
+derives circle_area(radius Float) Float
+from
+    3.141592653589793 * radius * radius
+
+derives ieee_inspect() (Float, Boolean, Boolean)
+from
+    let area = circle_area(2.5)
+    let inf = 1.0 / 0.0
+    let nan = 0.0 / 0.0
+    (area, is_infinite(inf), nan != nan)

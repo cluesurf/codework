@@ -1,0 +1,8 @@
+map makeAdder: Int -> (Int -> Int);
+    addFive: Int -> Int;
+var step: Int;
+eqn makeAdder(step) = lambda x: Int. x + step;
+    addFive = makeAdder(5);
+
+act out: Int;
+init out(addFive(7)) . delta;

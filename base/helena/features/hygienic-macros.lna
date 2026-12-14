@@ -1,0 +1,10 @@
+macro swap {a b} {
+  let __swap_tmp [get $a]
+  set $a [get $b]
+  set $b $__swap_tmp
+}
+
+set temp 10
+set other 20
+swap temp other
+let swapped ($temp $other)

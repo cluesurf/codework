@@ -1,0 +1,9 @@
+fn addOne x:
+  x + 1
+
+fn square x:
+  x * x
+
+export fn main argv:
+  [addOne square] => ops
+  ops -> .reduce (fn acc f: f acc) 3 -> print

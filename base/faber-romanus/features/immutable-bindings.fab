@@ -1,0 +1,7 @@
+main {
+    let i32 port <- 8080
+    let i32 nextPort <- port + 1
+    // port <- 9090 fails at compile time because let bindings are immutable
+    console.out << port
+    console.out << nextPort
+}

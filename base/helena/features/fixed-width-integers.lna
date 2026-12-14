@@ -1,0 +1,10 @@
+let small [int 127]
+let port [int 65535]
+let counter [int 1000000000000]
+
+let widths [dict (
+  int8 1
+  uint16 2
+  int64 8
+)]
+let report ([dict $widths get int8] [dict $widths get uint16] [dict $widths get int64])

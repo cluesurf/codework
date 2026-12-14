@@ -1,0 +1,13 @@
+type RaisesDivZero is
+    DivisionByZero
+
+transforms add_exact(a Integer, b Integer) Integer
+  ensures result == a + b
+from
+    a + b
+
+validates divide_safe(a Integer, b Integer) Result[Integer, RaisesDivZero]
+from
+    when
+        b == 0 -> Err(DivisionByZero)
+        otherwise -> Ok(a / b)

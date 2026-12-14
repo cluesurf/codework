@@ -1,0 +1,8 @@
+#include <stdio.h>
+
+int main(void) {
+    int temp = 22;
+    const char *const tier = (temp >= 30) ? "hot" : (temp >= 15) ? "mild" : "cold";
+    printf("%s\n", tier);
+    return 0;
+}

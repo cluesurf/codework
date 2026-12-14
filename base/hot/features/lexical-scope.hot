@@ -1,0 +1,19 @@
+::demo::lexical-scope ns
+
+base 10
+
+addBase
+fn (x: Int): Int {
+    add(x, base)
+}
+
+caller
+fn (): Int {
+    base 100
+    addBase(5)
+}
+
+main
+fn () {
+    println(caller())
+}

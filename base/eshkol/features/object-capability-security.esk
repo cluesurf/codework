@@ -1,0 +1,7 @@
+;; count-lines holds only the granted read-only FileReader capability
+(define (count-lines reader)
+  (length (string-split (reader-read-all reader) #\newline)))
+
+(define data-reader (open-read-capability "/tmp/data.txt"))
+(display (count-lines data-reader))
+(newline)

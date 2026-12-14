@@ -1,0 +1,16 @@
+/* Signal an exception on non-positive input and catch it in the caller */
+class ExceptionDemo
+  method parsePositive(text=String) static returns int
+    value = Integer.parseInt(text)
+    if value <= 0 then signal IllegalArgumentException('must be positive')
+    return value
+
+  method safeParse(text=String) static returns int
+    do
+      return parsePositive(text)
+    catch IllegalArgumentException
+      return 0
+    end
+
+  method main(args=String[]) static
+    say safeParse('-4') safeParse('12')

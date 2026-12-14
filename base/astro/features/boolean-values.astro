@@ -1,0 +1,8 @@
+---
+const isReady: boolean = true;
+const hasError: boolean = false;
+
+const canShip: boolean = isReady && !hasError;
+const isBlocked: boolean = !isReady || hasError;
+---
+<p>canShip={String(canShip)}, isBlocked={String(isBlocked)}</p>

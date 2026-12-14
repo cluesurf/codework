@@ -1,0 +1,8 @@
+let form [list (+ 2 3)]
+let op [list $form at 0]
+let rewritten [list $form replace 0 1 (*)]
+
+let fn [list $rewritten at 0]
+let lhs [list $rewritten at 1]
+let rhs [list $rewritten at 2]
+let product [$fn $lhs $rhs]

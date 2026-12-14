@@ -1,0 +1,5 @@
+(define (apply-twice fn value)
+  (fn (fn value)))
+
+(display (apply-twice (lambda (x) (+ x 3)) 4))
+(newline)

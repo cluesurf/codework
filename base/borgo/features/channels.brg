@@ -1,0 +1,10 @@
+use fmt
+
+fn main() {
+    let (tx, rx) = Channel.new<int>()
+    spawn(fn() {
+        tx.send(21)
+    })
+    let received = rx.recv()
+    fmt.Println(received * 2)
+}

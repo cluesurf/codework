@@ -1,0 +1,9 @@
+sort Label = struct a;
+     Node = struct node(lbl: Label, xs: List(Int));
+
+map leftNode, rightNode: Node;
+eqn leftNode = node(a, [1, 2]);
+    rightNode = node(a, [1, 2]);
+
+act same: Bool;
+init same(leftNode == rightNode) . delta;

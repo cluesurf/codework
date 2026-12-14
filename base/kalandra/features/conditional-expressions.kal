@@ -1,0 +1,9 @@
+fn classifyTemp temp:
+  if temp >= 30: "hot"
+  else if temp >= 15: "mild"
+  else: "cold"
+  => tier
+  tier
+
+export fn main argv:
+  [32 20 8] -> * classifyTemp -> print

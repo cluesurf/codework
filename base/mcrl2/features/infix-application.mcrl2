@@ -1,0 +1,6 @@
+map divides: Int # Int -> Bool;
+var a, b: Int;
+eqn divides(a, b) = (a != 0) && (b mod a == 0);
+
+act check: Bool;
+init check(divides(3, 12) && (12 mod 3 == 0)) . delta;

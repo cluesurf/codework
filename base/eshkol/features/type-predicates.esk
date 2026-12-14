@@ -1,0 +1,16 @@
+(define-record-type <user>
+  (make-user name)
+  user?
+  (name user-name))
+
+(: is-user? (-> Any Boolean : <user>))
+(define (is-user? value)
+  (and (user? value) (string? (user-name value))))
+
+(define (greet-maybe x)
+  (if (is-user? x)
+      (string-append "Hello, " (user-name x))
+      "Hello, guest"))
+
+(display (greet-maybe (make-user "Ada")))
+(newline)

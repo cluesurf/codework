@@ -1,0 +1,11 @@
+type NonZero is Integer where self != 0
+
+derives divide(n Integer, d NonZero) Integer
+  ensures result == n / d
+from
+    n / d
+
+derives demo() Integer
+  ensures result == 5
+from
+    divide(20, 4)

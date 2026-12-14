@@ -1,0 +1,10 @@
+context CollectionUtil
+def: firstOrDefaultInt(items: Sequence(Integer), fallback: Integer): Integer =
+  if items->isEmpty() then fallback else items->first() endif
+
+def: firstOrDefaultStr(items: Sequence(String), fallback: String): String =
+  if items->isEmpty() then fallback else items->first() endif
+
+inv parameterizedCollections:
+  firstOrDefaultInt(Sequence{10, 20}, 0) = 10 and
+  firstOrDefaultStr(Sequence{}, 'none') = 'none'

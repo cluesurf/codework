@@ -1,0 +1,13 @@
+fn shadowDemo() -> record<innerTotal: i32, outerTotal: i32> {
+    let i32 total <- 10
+    mut i32 innerTotal <- 0
+    {
+        let i32 total <- 25
+        innerTotal <- total
+    }
+    return { innerTotal: innerTotal, outerTotal: total }
+}
+
+main {
+    console.out << shadowDemo()
+}

@@ -1,0 +1,11 @@
+// Built with `proof build --target greet-cli` from the standard project manifest
+module greet_cli
+
+derives banner() String
+from
+    "greet-cli ready"
+
+outputs main() Integer
+from
+    println(banner())
+    0

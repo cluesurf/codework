@@ -1,0 +1,9 @@
+fn lineTotal(i32 unitPrice, i32 quantity) -> i32 {
+    return unitPrice * quantity
+}
+
+main {
+    let i32 total <- lineTotal(15, 3)
+    // lineTotal("15", 3) is rejected by the static type checker
+    console.out << total
+}

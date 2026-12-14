@@ -1,0 +1,21 @@
+::demo::orders ns
+
+chargeOrder
+fn (orderId: Str): Str {
+    "charged"
+}
+
+shipOrder
+fn (orderId: Str): Str {
+    "shipped"
+}
+
+chargeAndShip
+meta {
+    workflow: {durable: true},
+}
+fn (orderId: Str): Str {
+    step1 ::hot::workflow/step("charge", fn () { chargeOrder(orderId) })
+    step2 ::hot::workflow/step("ship", fn () { shipOrder(orderId) })
+    `${step1}->${step2}`
+}

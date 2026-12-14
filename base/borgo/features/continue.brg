@@ -1,0 +1,16 @@
+use fmt
+
+fn sumPositive(items: [int]) -> int {
+    let mut total = 0
+    for item in items {
+        if item < 0 {
+            continue
+        }
+        total = total + item
+    }
+    total
+}
+
+fn main() {
+    fmt.Println(sumPositive([3, -1, 4, -2, 5]))
+}

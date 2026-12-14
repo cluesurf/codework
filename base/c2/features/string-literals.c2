@@ -1,0 +1,11 @@
+module text_demo;
+
+import stdio local;
+import string local;
+
+public fn i32 main() {
+    const char* greeting = "Hello, \"world\"\n";
+    usize len = strlen(greeting);
+    printf("len=%zu ends_lf=%d\n", len, greeting[len - 1] == '\n');
+    return 0;
+}

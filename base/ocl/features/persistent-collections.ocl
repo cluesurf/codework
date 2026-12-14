@@ -1,0 +1,6 @@
+context PersistentCheck
+inv structuralSharingPreservesBase:
+  let base: Sequence(Integer) = Sequence{1, 2, 3} in
+  let next: Sequence(Integer) = base->append(4) in
+  base = Sequence{1, 2, 3} and
+  next = Sequence{1, 2, 3, 4}

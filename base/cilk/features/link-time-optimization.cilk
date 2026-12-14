@@ -1,0 +1,13 @@
+// math_unit.cilk compiled with: clang -fopencilk -O2 -flto -c math_unit.cilk
+int double_val(int x) {
+    return x * 2;
+}
+
+// main_unit.cilk linked with: clang -fopencilk -O2 -flto math_unit.o main_unit.o -o app
+#include <stdio.h>
+extern int double_val(int x);
+
+int main(void) {
+    printf("%d\n", double_val(21));
+    return 0;
+}

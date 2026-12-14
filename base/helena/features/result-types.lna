@@ -1,0 +1,11 @@
+proc parsePort {text} {
+  let num [try {return [int $text]} {return -1}]
+  if [&& [>= $num 1] {<= $num 65535}] {
+    return (ok $num)
+  }
+  return (err "invalid port: $text")
+}
+
+let valid [parsePort "8080"]
+let zeroErr [parsePort "0"]
+let badErr [parsePort "abc"]

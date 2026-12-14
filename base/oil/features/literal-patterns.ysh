@@ -1,0 +1,9 @@
+func http_label(code) {
+  case (code) {
+    (200)  { return ("ok") }
+    (404)  { return ("not found") }
+    (500)  { return ("server error") }
+    (else) { return ("other") }
+  }
+}
+echo "$[http_label(200)] $[http_label(404)] $[http_label(418)]"

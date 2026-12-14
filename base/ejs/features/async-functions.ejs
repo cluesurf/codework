@@ -1,0 +1,8 @@
+<%# Render with ejs.render(template, {}, { async: true }) %>
+<%
+async function fetchGreeting(name) {
+  const target = await Promise.resolve(name);
+  return `Hello, ${target}!`;
+}
+%>
+<p><%= await fetchGreeting("Ada") %></p>

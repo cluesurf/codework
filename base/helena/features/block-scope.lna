@@ -1,0 +1,9 @@
+let total 10
+set innerTotal 0
+
+scope {
+  let total 25
+  set innerTotal $total
+}
+
+let pair ($innerTotal $total)

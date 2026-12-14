@@ -1,0 +1,16 @@
+MODULE ShapePatterns ;
+
+TYPE Shape = UNION
+  | Circle (r : F64)
+  | Rect (w : F64 ; h : F64)
+END ;
+
+PROCEDURE Area (shape : Shape) : F64 =
+BEGIN
+  CASE shape OF
+  | Shape.Circle (r) => RETURN 3.141592653589793 * r * r
+  | Shape.Rect (w, h) => RETURN w * h
+  END
+END Area ;
+
+END ShapePatterns.

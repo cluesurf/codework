@@ -1,0 +1,8 @@
+/* Optional parameter default generates both 1-arg and 2-arg call signatures */
+class DefaultArgs
+  method greet(name=String, punctuation='!') static returns String
+    return 'Hello, ' || name || punctuation
+
+  method main(args=String[]) static
+    say greet('Ada')
+    say greet('Ada', '?')

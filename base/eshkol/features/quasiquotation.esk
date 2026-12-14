@@ -1,0 +1,8 @@
+(define scale 3)
+(define expr `(* ,scale x))
+
+(define value
+  (eval `(let ((x 5)) ,expr)))
+
+(display (list expr value))
+(newline)

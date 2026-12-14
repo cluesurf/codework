@@ -1,0 +1,5 @@
+-- Compiles via Glass IR into a PLAN bytecode graph executed on the Reaver VM
+let greet : Text -> Text
+  = \ name -> "Hello, " ++ name ++ "!"
+
+let main : Text = greet "Ada"

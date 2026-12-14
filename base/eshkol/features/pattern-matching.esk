@@ -1,0 +1,9 @@
+(define (classify-score score)
+  (match score
+    (100 "perfect")
+    ((? (lambda (s) (and (>= s 80) (<= s 99)))) "strong")
+    ((? (lambda (s) (and (>= s 60) (<= s 79)))) "passing")
+    (_ "retry")))
+
+(display (map classify-score '(100 88 65 42)))
+(newline)

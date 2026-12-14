@@ -1,0 +1,17 @@
+---
+const colors = [
+  'red',
+  'green',
+  'blue',
+];
+
+function joinTwo(
+  first: string,
+  second: string,
+): string {
+  return `${first}-${second}`;
+}
+
+const label = joinTwo(colors[0], colors[2]);
+---
+<p>{label} ({colors.length} colors)</p>

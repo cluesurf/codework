@@ -1,0 +1,8 @@
+sort Title = struct SICP;
+     Book = struct book(title: Title, pages: Nat);
+
+map sicp: Book;
+eqn sicp = book(SICP, 657);
+
+act describe: Title # Nat;
+init describe(title(sicp), pages(sicp)) . delta;

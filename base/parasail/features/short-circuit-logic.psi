@@ -1,0 +1,15 @@
+func Safe_Divides(Divisor, Dividend : Univ_Integer) -> Boolean is
+    return Divisor != 0 and then (Dividend mod Divisor == 0);
+end func Safe_Divides;
+
+func Probe_Side_Effect(var Probe_Count : Univ_Integer) -> Boolean is
+    Probe_Count += 1;
+    return #true;
+end func Probe_Side_Effect;
+
+func Main(Args : Basic_Array<Univ_String>) is
+    var Probe_Count : Univ_Integer := 0;
+    const Divisible : Boolean := Safe_Divides(0, 10);
+    const Short_Or : Boolean := #true or else Probe_Side_Effect(Probe_Count);
+    Println("divisible=" | Divisible | " or=" | Short_Or | " probes=" | Probe_Count);
+end func Main;

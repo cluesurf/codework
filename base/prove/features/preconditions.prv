@@ -1,0 +1,10 @@
+derives safe_div(a Integer, b Integer) Integer
+  requires b != 0
+from
+    a / b
+
+derives guarded_div(a Integer, b Integer) Option[Integer]
+from
+    when
+        b != 0 -> Some(safe_div(a, b))
+        otherwise -> None

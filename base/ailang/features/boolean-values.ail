@@ -1,0 +1,12 @@
+module examples/boolean_values
+
+import std/io (println)
+
+export func main() -> () ! {IO} {
+  let isReady = true;
+  let hasError = false;
+  let okToRun = isReady && !hasError;
+  let blocked = !isReady || hasError;
+  -- Strict bool typing rejects using integer 1 where bool is required.
+  println(show((okToRun, blocked)))
+}

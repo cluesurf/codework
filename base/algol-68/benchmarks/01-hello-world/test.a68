@@ -1,11 +1,36 @@
 BEGIN
   PR read "code.a68" PR;
+
+  PROC parse int = (STRING s) INT:
+  BEGIN
+    INT val := 0;
+    FOR i FROM LWB s TO UPB s DO
+      INT d = ABS s[i] - ABS "0";
+      IF d >= 0 AND d <= 9 THEN
+        val := val * 10 + d
+      FI
+    OD;
+    val
+  END;
+
   INT iterations := 1;
-  FOR i FROM 1 TO argc DO
-    IF argv(i) = "--iterations" AND i < argc THEN
-      iterations := whole value(argv(i + 1))
+  BOOL after dash := FALSE;
+  INT idx := 1;
+  WHILE idx <= argc DO
+    STRING arg = argv(idx);
+    IF NOT after dash THEN
+      IF arg = "--" THEN
+        after dash := TRUE
+      FI;
+      idx +:= 1
+    ELIF arg = "--iterations" AND idx < argc THEN
+      iterations := parse int(argv(idx + 1));
+      idx +:= 2
+    ELSE
+      idx +:= 1
     FI
   OD;
+  IF iterations < 1 THEN iterations := 1 FI;
   STRING msg := "";
   TO iterations DO
     msg := hello world

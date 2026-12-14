@@ -1,0 +1,15 @@
+module score_demo;
+
+import stdio local;
+
+fn i32 computeScore() {
+    i32 score = 10;
+    score = score + 15;
+    score = 40;
+    return score;
+}
+
+public fn i32 main() {
+    printf("%d\n", computeScore());
+    return 0;
+}

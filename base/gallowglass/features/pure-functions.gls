@@ -1,0 +1,5 @@
+-- Empty effect row `{}` forbids IO and mutable state statically
+let square_sum : Int -> Int -> {} Int
+  = \ aa bb -> aa * aa + bb * bb
+
+let total : Int = square_sum 3 4

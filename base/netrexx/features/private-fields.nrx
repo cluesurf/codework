@@ -1,0 +1,12 @@
+/* Encapsulate count under properties private; external access is rejected */
+class SecretCounter
+  properties private
+    count = int 0
+
+  method next returns int
+    count = count + 1
+    return count
+
+  method main(args=String[]) static
+    counter = SecretCounter()
+    say counter.next() counter.next()

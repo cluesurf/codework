@@ -1,0 +1,18 @@
+::demo::jit-tier ns
+
+// Hot arithmetic loop tiered up to native machine code by the Cranelift JIT
+sum_step
+fn (n: Int): Int {
+    var total 0
+    var i 1
+    while(lte(i, n), fn () {
+        total = add(total, i)
+        i = add(i, 1)
+    })
+    total
+}
+
+main
+fn () {
+    println(sum_step(100000))
+}

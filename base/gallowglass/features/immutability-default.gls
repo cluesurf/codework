@@ -1,0 +1,14 @@
+eff State s {
+  get : Unit -> s
+  put : s -> Unit
+}
+
+let base : Int = 10
+let next : Int = base + 5
+
+let count_two : Unit -> {State Int} Int
+  = \ () ->
+    _ <- put 1 in
+    cc <- get () in
+    _ <- put (cc + 1) in
+    get ()

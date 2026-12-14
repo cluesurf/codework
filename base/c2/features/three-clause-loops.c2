@@ -1,0 +1,12 @@
+module powers;
+
+import stdio local;
+
+public fn i32 main() {
+    i32 sum = 0;
+    for (i32 x = 1; x < 100; x *= 2) {
+        sum += x;
+    }
+    printf("%d\n", sum);
+    return 0;
+}

@@ -1,0 +1,14 @@
+package csv
+  context Formatter
+  def: format(x: String): String = x.concat(',')
+endpackage
+
+package tsv
+  context Formatter
+  def: format(x: String): String = x.concat('\t')
+endpackage
+
+context Main
+inv distinctNamespaces:
+  csv::Formatter.allInstances()->forAll(f | f.format('a') = 'a,') and
+  tsv::Formatter.allInstances()->forAll(f | f.format('a') = 'a\t')

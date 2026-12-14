@@ -1,0 +1,9 @@
+transforms line_total(unit_price Integer, quantity Integer) Integer
+  ensures result == unit_price * quantity
+from
+    unit_price * quantity
+
+derives demo() Integer
+from
+    // line_total("15", 3) is rejected statically before code generation
+    line_total(15, 3)

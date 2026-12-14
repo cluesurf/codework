@@ -1,0 +1,13 @@
+eff Ask {
+  ask : Unit -> Text
+}
+
+let greet : Unit -> {Ask} Text
+  = \ () ->
+    name <- ask () in
+    "Hello, " ++ name ++ "!"
+
+let message : Text = handle (greet ()) {
+  | return val -> val
+  | ask () kk -> kk "Ada"
+}

@@ -1,0 +1,6 @@
+;; Compile to WebAssembly (eshkol-run --target wasm32 add.esk -o add.wasm)
+(export
+  (define (add a b)
+    (+ a b)))
+
+;; Exported add(20, 22) evaluates to 42

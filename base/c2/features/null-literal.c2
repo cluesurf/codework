@@ -1,0 +1,13 @@
+module null_demo;
+
+import stdio local;
+
+fn const char* display_name(const char* nickname) {
+    return nickname == nil ? "guest" : nickname;
+}
+
+public fn i32 main() {
+    const char* nickname = nil;
+    printf("%s %s\n", display_name(nickname), display_name("Ada"));
+    return 0;
+}

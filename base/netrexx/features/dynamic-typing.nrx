@@ -1,0 +1,7 @@
+/* Rexx variables hold dynamically typed values that can switch at runtime */
+class DynamicTyping
+  method main(args=String[]) static
+    slot = Rexx 10
+    sum = slot + 5
+    slot = 'ten'
+    say 'sum =' sum 'length =' slot.length

@@ -1,0 +1,14 @@
+---
+interface Props {
+  a?: number;
+  b?: number;
+}
+const { a = 4, b = 9 } = Astro.props;
+---
+<output id="fast-sum"></output>
+<script define:vars={{ a, b }}>
+  function addFast(x, y) {
+    return x + y;
+  }
+  document.getElementById('fast-sum').textContent = String(addFast(a, b));
+</script>

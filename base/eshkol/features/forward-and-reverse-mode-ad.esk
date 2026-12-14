@@ -1,0 +1,10 @@
+;; Forward-mode directional derivative (JVP) and reverse-mode gradient (VJP)
+(define (f point)
+  (let ((x (vector-ref point 0))
+        (y (vector-ref point 1)))
+    (+ (* x y) (* x x))))
+
+(define jvp (directional-derivative f #(3.0 2.0) #(1.0 0.0)))
+(define grad (gradient f #(3.0 2.0)))
+(display (list jvp grad))
+(newline)

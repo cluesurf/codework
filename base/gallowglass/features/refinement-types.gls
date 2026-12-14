@@ -1,0 +1,8 @@
+-- Refinement predicates are carried in Glass IR under Deferred(NoSolver)
+type NonZero = { xx : Int | xx != 0 }
+
+let divide : Int -> NonZero -> Int
+  | post Deferred(NoSolver) (result == nn / dd)
+  = \ nn dd -> nn / dd
+
+let quotient : Int = divide 20 4

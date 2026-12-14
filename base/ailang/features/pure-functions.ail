@@ -1,0 +1,11 @@
+module examples/pure_functions
+
+import std/io (println)
+
+-- Attempting println or state mutation inside a pure func fails static effect checking.
+export pure func squareSum(a: int, b: int) -> int =
+  a * a + b * b
+
+export func main() -> () ! {IO} {
+  println(show(squareSum(3, 4)))
+}

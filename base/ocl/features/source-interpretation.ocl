@@ -1,0 +1,7 @@
+-- Executed directly by an OCL interpreter (e.g. USE or Eclipse OCL).
+context Greeter
+def: hello(): String =
+  'Hello, Ada!'
+
+inv directInterpretation:
+  hello() = 'Hello, Ada!'

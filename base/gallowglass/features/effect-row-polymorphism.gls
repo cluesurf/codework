@@ -1,0 +1,10 @@
+eff Log {
+  write_log : Text -> Unit
+}
+
+let apply_twice : (a -> {e} a) -> a -> {e} a
+  = \ fn xx -> yy <- fn xx in fn yy
+
+let pure_res : Int = apply_twice (\ nn -> nn + 1) 4
+let logged_res : Unit -> {Log} Int
+  = \ () -> apply_twice (\ nn -> _ <- write_log "step" in nn + 1) 4

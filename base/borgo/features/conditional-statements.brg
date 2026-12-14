@@ -1,0 +1,21 @@
+use fmt
+
+fn record_sign(n: int, log: [string]) -> [string] {
+    let mut out = log
+    if n > 0 {
+        out = append(out, "pos")
+    } else if n == 0 {
+        out = append(out, "zero")
+    } else {
+        out = append(out, "neg")
+    }
+    out
+}
+
+fn main() {
+    let mut log: [string] = []
+    log = record_sign(4, log)
+    log = record_sign(0, log)
+    log = record_sign(-3, log)
+    fmt.Println(log)
+}

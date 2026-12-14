@@ -1,0 +1,6 @@
+-- Postconditions are parsed and emitted in Glass IR with Deferred(NoSolver)
+let abs_val : Int -> Int
+  | post Deferred(NoSolver) (result >= 0 && (result == xx || result == -xx))
+  = \ xx -> if xx < 0 then -xx else xx
+
+let checked = (abs_val (-7), abs_val 4)

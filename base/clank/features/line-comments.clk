@@ -1,0 +1,6 @@
+# Double an integer value
+double-value : (n: Int) -> <> Int =
+  2 * n # multiply input by 2
+
+main : () -> <io> () =
+  print(show(double-value(21)))

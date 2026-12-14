@@ -1,0 +1,6 @@
+<%
+const semver = /^\d+\.\d+\.\d+$/;
+const valid = semver.test("1.4.2");
+const invalid = semver.test("v1.4");
+%>
+<p><%= valid %> / <%= invalid %></p>

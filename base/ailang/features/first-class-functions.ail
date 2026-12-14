@@ -1,0 +1,13 @@
+module examples/first_class_functions
+
+import std/io (println)
+import std/list (foldl)
+
+pure func addOne(x: int) -> int = x + 1
+pure func square(x: int) -> int = x * x
+
+export func main() -> () ! {IO} {
+  let ops = [addOne, square];
+  let result = foldl(\acc f. f(acc), 3, ops);
+  println(show(result))
+}

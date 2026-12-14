@@ -1,0 +1,9 @@
+% Data bindings are immutable by default; state evolves via process parameters.
+act result: Int # Nat;
+
+proc Counter(base: Int, count: Nat) =
+  (count < 2) -> Counter(base, count + 1)
+  <> result(next, count) . delta
+     whr next = base + 5 end;
+
+init Counter(10, 0);

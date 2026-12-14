@@ -1,0 +1,7 @@
+-- Inspected via Eclipse OCL / Xtext LSP for hover types and navigation.
+context Greeter
+def: greet(name: String): String =
+  'Hello, '.concat(name).concat('!')
+
+inv checkGreeting:
+  greet('Ada') = 'Hello, Ada!'

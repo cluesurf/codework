@@ -1,0 +1,9 @@
+sort Shape = struct Circle(radius: Real) | Rectangle(width: Real, height: Real);
+
+map area: Shape -> Real;
+var r, w, h: Real;
+eqn area(Circle(r)) = (31415925 / 10000000) * r * r;
+    area(Rectangle(w, h)) = w * h;
+
+act out: Real;
+init out(area(Circle(2))) . out(area(Rectangle(3, 4))) . delta;

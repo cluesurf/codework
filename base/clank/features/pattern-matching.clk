@@ -1,0 +1,12 @@
+classify-score : (score: Int) -> <> Str =
+  match score
+    100 -> "perfect"
+    s if s >= 80 && s <= 99 -> "strong"
+    s if s >= 60 && s <= 79 -> "passing"
+    _ -> "retry"
+
+main : () -> <io> () =
+  print(classify-score(100))
+  print(classify-score(88))
+  print(classify-score(65))
+  print(classify-score(42))

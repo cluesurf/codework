@@ -1,0 +1,14 @@
+module examples/permission_sandboxing
+
+import std/io (println)
+import std/fs (readFile)
+import std/net (httpGet)
+
+-- Run with: ailang run --caps IO,FS examples/permission_sandboxing.ail
+-- FS read succeeds while httpGet is denied because Net capability is not granted.
+export func main() -> () ! {IO, FS, Net} {
+  let cfg = readFile("./config.json");
+  println(cfg);
+  let body = httpGet("https://example.com");
+  println(body)
+}

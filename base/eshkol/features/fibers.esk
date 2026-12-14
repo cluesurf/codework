@@ -1,0 +1,12 @@
+;; Cooperative fiber suspends at each yield point and resumes on demand
+(define worker
+  (make-fiber
+    (lambda ()
+      (yield "step1")
+      (yield "step2")
+      'done)))
+
+(define first (fiber-resume worker))
+(define second (fiber-resume worker))
+(display (list first second))
+(newline)

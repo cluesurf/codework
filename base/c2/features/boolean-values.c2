@@ -1,0 +1,13 @@
+module bool_demo;
+
+import stdio local;
+
+public fn i32 main() {
+    bool isReady = true;
+    bool hasError = false;
+    bool canRun = isReady && !hasError;
+    bool failed = !isReady || hasError;
+    bool fromInt = (bool)1;
+    printf("canRun=%d failed=%d fromInt=%d\n", canRun, failed, fromInt);
+    return 0;
+}

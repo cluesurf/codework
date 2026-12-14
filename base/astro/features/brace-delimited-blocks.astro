@@ -1,0 +1,14 @@
+---
+function clamp(value: number, low: number, high: number): number {
+  if (value < low) {
+    return low;
+  }
+  if (value > high) {
+    return high;
+  }
+  return value;
+}
+
+const bounded = clamp(120, 0, 100);
+---
+<p>Clamped value: {bounded}</p>

@@ -1,0 +1,18 @@
+::demo::constructor-patterns ns
+
+Circle type {r: Dec}
+Rect type {w: Dec, h: Dec}
+Shape type Circle | Rect
+
+area
+fn (shape: Shape): Dec {
+    match shape {
+        Circle({r}) => mul(3.141592653589793, mul(r, r))
+        Rect({w, h}) => mul(w, h)
+    }
+}
+
+main
+fn () {
+    println([area(Circle({r: 2.0})), area(Rect({w: 3.0, h: 4.0}))])
+}

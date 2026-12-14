@@ -1,0 +1,8 @@
+fn circleArea radius:
+  3.141592653589793 * radius * radius
+
+export fn main argv:
+  circleArea 2.5 => area
+  1.0 / 0.0 => inf
+  0.0 / 0.0 => nan
+  print area inf (nan != nan)

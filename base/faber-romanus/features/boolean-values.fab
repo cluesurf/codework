@@ -1,0 +1,9 @@
+main {
+    let bool isReady <- true
+    let bool hasError <- false
+    let bool ok <- isReady && !hasError
+    let bool failed <- !isReady || hasError
+    // if 1 { ... } is rejected because integers are not booleans
+    console.out << ok
+    console.out << failed
+}

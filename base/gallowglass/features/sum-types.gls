@@ -1,0 +1,11 @@
+type Shape =
+  | Circle Float
+  | Rectangle Float Float
+
+let area : Shape -> Float
+  = \ shape -> match shape {
+    | Circle radius -> 3.14159265 * radius * radius
+    | Rectangle width height -> width * height
+  }
+
+let sample = (area (Circle 2.0), area (Rectangle 3.0 4.0))

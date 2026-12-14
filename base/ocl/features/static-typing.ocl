@@ -1,0 +1,6 @@
+context OrderLine
+def: lineTotal(unitPrice: Integer, quantity: Integer): Integer =
+  unitPrice * quantity
+
+inv verifiedSignature:
+  lineTotal(15, 3) = 45

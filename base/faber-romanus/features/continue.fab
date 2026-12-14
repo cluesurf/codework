@@ -1,0 +1,15 @@
+fn sumPositive() -> i32 {
+    let list<i32> items <- [3, -1, 4, -2, 5]
+    mut i32 total <- 0
+    for from items let x {
+        if x < 0 {
+            continue
+        }
+        total <- total + x
+    }
+    return total
+}
+
+main {
+    console.out << sumPositive()
+}

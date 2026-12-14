@@ -1,0 +1,7 @@
+context GreetingCheck
+def: greeting: String = 'Hello, "world"\n'
+
+inv checkEscapedGreeting:
+  greeting.size() = 15 and
+  greeting.substring(1, 5) = 'Hello' and
+  greeting.at(greeting.size()) = '\n'

@@ -1,0 +1,4 @@
+let greeting : Text = "Hello, \"world\"\n"
+let has_quote : Bool = text_contains greeting "\"world\""
+let ends_with_lf : Bool = text_ends_with greeting "\n"
+let verified : (Bool, Bool) = (has_quote, ends_with_lf)

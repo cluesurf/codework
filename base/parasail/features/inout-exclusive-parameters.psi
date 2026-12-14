@@ -1,0 +1,15 @@
+func Deposit(var Account_Balance : Univ_Integer; Amount : Univ_Integer) is
+    Account_Balance += Amount;
+end func Deposit;
+
+func Transfer(var Source : Univ_Integer; var Target : Univ_Integer; Amount : Univ_Integer) is
+    Source -= Amount;
+    Target += Amount;
+end func Transfer;
+
+func Main(Args : Basic_Array<Univ_String>) is
+    var Balance : Univ_Integer := 100;
+    Deposit(Balance, 40);
+    // Transfer(Balance, Balance, 10); // compile-time error: aliased var parameters
+    Println(Balance);
+end func Main;

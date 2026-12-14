@@ -1,0 +1,9 @@
+temperature-tier : (temp: Int) -> <> Str =
+  let tier =
+    if temp >= 30 then "hot"
+    else if temp >= 15 then "mild"
+    else "cold"
+  tier
+
+main : () -> <io> () =
+  print(temperature-tier(22))

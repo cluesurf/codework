@@ -1,0 +1,15 @@
+proc record_sign (n, log) {
+  if (n > 0) {
+    call log->append("pos")
+  } elif (n === 0) {
+    call log->append("zero")
+  } else {
+    call log->append("neg")
+  }
+}
+
+var log = []
+record_sign (5, log)
+record_sign (0, log)
+record_sign (-2, log)
+json write (log)

@@ -1,0 +1,22 @@
+MODULE PortPipeline ;
+IMPORT IntConv ;
+EXCEPTION BadPort ; EXCEPTION PrivilegedPort ;
+
+PROCEDURE ParsePort (raw : TEXT) : I64 RAISES { BadPort } =
+VAR port : I64 ;
+BEGIN
+  port := IntConv.ParseI64 (raw) ;
+  IF (port < 1) OR (port > 65535) THEN RAISE BadPort END ;
+  RETURN port
+END ParsePort ;
+
+PROCEDURE CheckPrivileged (port : I64) : I64 RAISES { PrivilegedPort } =
+BEGIN
+  IF port < 1024 THEN RAISE PrivilegedPort END ;
+  RETURN port
+END CheckPrivileged ;
+
+PROCEDURE OpenPort (raw : TEXT) : I64 RAISES { BadPort, PrivilegedPort } =
+BEGIN
+  RETURN CheckPrivileged (ParsePort (raw))
+END OpenPort ; END PortPipeline.

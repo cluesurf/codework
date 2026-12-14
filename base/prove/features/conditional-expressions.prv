@@ -1,0 +1,11 @@
+derives climate_tier(temp Integer) String
+from
+    let tier = when
+        temp >= 30 -> "hot"
+        temp >= 15 -> "mild"
+        otherwise -> "cold"
+    tier
+
+derives demo() (String, String, String)
+from
+    (climate_tier(33), climate_tier(20), climate_tier(5))

@@ -1,0 +1,5 @@
+let primes [list (2 3 5 7 11)]
+let count [list $primes length]
+let first [list $primes at 0]
+let last [list $primes at [- $count 1]]
+let summary ($count $first $last)

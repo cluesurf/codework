@@ -1,0 +1,11 @@
+use fmt
+use unsafe
+
+fn main() {
+    let small: int8 = 127
+    let port: uint16 = 65535
+    let counter: int64 = 1000000000000
+    fmt.Println(small, unsafe.Sizeof(small))
+    fmt.Println(port, unsafe.Sizeof(port))
+    fmt.Println(counter, unsafe.Sizeof(counter))
+}

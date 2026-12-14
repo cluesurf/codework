@@ -1,0 +1,14 @@
+module heap_demo;
+
+import stdio local;
+import stdlib local;
+
+public fn i32 main() {
+    i32* nums = malloc(4 * sizeof(i32));
+    nums[0] = 5; nums[1] = 10; nums[2] = 15; nums[3] = 20;
+    i32 sum = nums[0] + nums[1] + nums[2] + nums[3];
+    free(nums);
+    nums = nil;
+    printf("%d\n", sum);
+    return 0;
+}

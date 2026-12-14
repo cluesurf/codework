@@ -1,0 +1,12 @@
+::demo::expression-oriented ns
+
+parityLabel
+fn (n: Int): Str {
+    label if(eq(mod(n, 2), 0), "even", "odd")
+    label
+}
+
+main
+fn () {
+    println([parityLabel(4), parityLabel(7)])
+}

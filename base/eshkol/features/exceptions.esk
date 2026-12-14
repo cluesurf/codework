@@ -1,0 +1,12 @@
+(define (parse-positive text)
+  (let ((n (string->number text)))
+    (if (and n (> n 0))
+        n
+        (raise (error "non-positive input" text)))))
+
+(define (safe-parse text)
+  (guard (err (#t 0))
+    (parse-positive text)))
+
+(display (list (safe-parse "-4") (safe-parse "12")))
+(newline)

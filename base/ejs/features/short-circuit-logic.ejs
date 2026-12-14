@@ -1,0 +1,13 @@
+<%
+let probeCount = 0;
+function safeDivides(divisor, dividend) {
+  return divisor !== 0 && (dividend % divisor === 0);
+}
+function probeSideEffect() {
+  probeCount += 1;
+  return true;
+}
+const divides = safeDivides(0, 10);
+const bypassed = true || probeSideEffect();
+%>
+<p><%= divides %>, <%= bypassed %>, <%= probeCount %></p>

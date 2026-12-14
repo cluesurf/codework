@@ -1,0 +1,5 @@
+context Arithmetic::abs_val(x: Integer): Integer
+body:
+  if x >= 0 then x else -x endif
+post nonNegativeMagnitude:
+  result >= 0 and (result = x or result = -x)

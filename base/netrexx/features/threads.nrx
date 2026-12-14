@@ -1,0 +1,18 @@
+/* Spawn two JVM threads writing partial sums into disjoint slots and join */
+options binary
+
+class PartialSum implements Runnable
+  properties private
+    nums = int[]; slots = int[]; slot = int
+  method PartialSum(a=int[], out=int[], idx=int)
+    nums = a; slots = out; slot = idx
+  method run
+    s = 0
+    loop i = 0 to nums.length - 1; s = s + nums[i]; end
+    slots[slot] = s
+  method main(args=String[]) static
+    slots = int[2]
+    t1 = Thread(PartialSum([1, 2, 3], slots, 0))
+    t2 = Thread(PartialSum([4, 5, 6], slots, 1))
+    t1.start(); t2.start(); t1.join(); t2.join()
+    say slots[0] + slots[1]

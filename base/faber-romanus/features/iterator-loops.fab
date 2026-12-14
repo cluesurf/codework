@@ -1,0 +1,12 @@
+fn totalWordLength() -> i32 {
+    let list<string> words <- ["ant", "bear", "cat"]
+    mut i32 total <- 0
+    for from words let word {
+        total <- total + word.len()
+    }
+    return total
+}
+
+main {
+    console.out << totalWordLength()
+}

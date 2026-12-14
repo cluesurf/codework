@@ -1,0 +1,17 @@
+use fmt
+
+fn joinTwo(
+    first: string,
+    second: string,
+) -> string {
+    first + "-" + second
+}
+
+fn main() {
+    let colors = [
+        "red",
+        "green",
+        "blue",
+    ]
+    fmt.Println(len(colors), joinTwo(colors[0], colors[2]))
+}

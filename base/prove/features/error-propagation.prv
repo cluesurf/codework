@@ -1,0 +1,16 @@
+validates parse_port(raw String) Result[Integer, String]
+from
+    match parse_integer(raw)
+        Ok(n) where n >= 1 and n <= 65535 -> Ok(n)
+        _ -> Err("invalid port")
+
+validates check_privileged(port Integer) Result[Integer, String]
+from
+    when
+        port >= 1024 -> Ok(port)
+        otherwise -> Err("privileged port")
+
+validates open_port(raw String) Result[Integer, String]
+from
+    let port = parse_port(raw)?
+    check_privileged(port)

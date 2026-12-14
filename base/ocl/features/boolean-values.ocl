@@ -1,0 +1,6 @@
+context FlagCheck
+inv strictBooleanAlgebra:
+  let isReady: Boolean = true in
+  let hasError: Boolean = false in
+  (isReady and not hasError) = true and
+  (not isReady or hasError) = false

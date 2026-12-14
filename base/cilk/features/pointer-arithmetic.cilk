@@ -1,0 +1,11 @@
+#include <stddef.h>
+#include <stdio.h>
+
+int main(void) {
+    int values[4] = {10, 20, 30, 40};
+    int *ptr = &values[0];
+    int third = *(ptr + 2);
+    ptrdiff_t distance = (ptr + 3) - ptr;
+    printf("third=%d distance=%td\n", third, distance);
+    return 0;
+}

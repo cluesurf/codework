@@ -1,0 +1,5 @@
+# YSH Int is a guaranteed 64-bit signed integer (8 bytes)
+var small = 127              # fits Int8 (1 byte)
+var port = 65535             # fits UInt16 (2 bytes)
+var counter = 1000000000000  # requires Int64 (8 bytes)
+echo "small=$small port=$port counter=$counter type=$[type(counter)]"

@@ -1,0 +1,7 @@
+map factorial: Nat -> Nat;
+var n: Nat;
+eqn factorial(0) = 1;
+    (n > 0) -> factorial(n) = n * factorial(Int2Nat(n - 1));
+
+act out: Nat;
+init out(factorial(5)) . delta;

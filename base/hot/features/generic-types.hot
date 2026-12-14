@@ -1,0 +1,13 @@
+::demo::generic-types ns
+
+firstOrDefault
+fn <T>(items: Vec<T>, fallback: T): T {
+    if(eq(length(items), 0), fallback, first(items))
+}
+
+main
+fn () {
+    num firstOrDefault([10, 20], 0)
+    label firstOrDefault([], "none")
+    println([num, label])
+}

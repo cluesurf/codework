@@ -1,0 +1,9 @@
+module examples/map_literals
+
+import std/io (println)
+import std/map (get)
+
+export func main() -> () ! {IO} {
+  let ports = #{ "http": 80, "https": 443, "ssh": 22 };
+  println(show(get(ports, "https")))
+}

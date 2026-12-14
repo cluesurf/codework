@@ -1,0 +1,13 @@
+transforms add_one(x Integer) Integer
+from
+    x + 1
+
+transforms square(x Integer) Integer
+from
+    x * x
+
+derives run_pipeline() Integer
+  ensures result == 16
+from
+    let ops = [add_one, square]
+    reduce(ops, 3, (val, op) -> op(val))

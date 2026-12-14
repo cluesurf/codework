@@ -1,0 +1,11 @@
+func Add_Ten_Locally(Amount : Univ_Integer) -> Univ_Integer is
+    var Local_Amount : Univ_Integer := Amount;
+    Local_Amount := Local_Amount + 10;
+    return Local_Amount;
+end func Add_Ten_Locally;
+
+func Main(Args : Basic_Array<Univ_String>) is
+    var Price : Univ_Integer := 50;
+    const Updated : Univ_Integer := Add_Ten_Locally(Price);
+    Println("returned=" | Updated | " price=" | Price);
+end func Main;

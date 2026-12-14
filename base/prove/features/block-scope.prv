@@ -1,0 +1,8 @@
+derives scoped_totals() (Integer, Integer)
+  ensures result == (25, 10)
+from
+    let total = 10
+    let inner_total = block
+        let total = 25
+        total
+    (inner_total, total)

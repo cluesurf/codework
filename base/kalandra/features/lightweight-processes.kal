@@ -1,0 +1,10 @@
+fn leftTask:
+  6 * 7
+
+fn rightTask:
+  3 * 5
+
+export fn main argv:
+  spawn |leftTask| => p1
+  spawn |rightTask| => p2
+  (await p1) + (await p2) -> print

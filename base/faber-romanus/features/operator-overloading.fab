@@ -1,0 +1,13 @@
+struct Vec2 {
+    f64 x,
+    f64 y
+}
+
+fn operator +(Vec2 a, Vec2 b) -> Vec2 {
+    return Vec2 { x: a.x + b.x, y: a.y + b.y }
+}
+
+main {
+    let Vec2 sum <- Vec2 { x: 1.0, y: 2.0 } + Vec2 { x: 3.0, y: 4.0 }
+    console.out << sum
+}

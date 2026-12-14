@@ -1,0 +1,8 @@
+module examples/hello_interpreted
+
+import std/io (println)
+
+-- Execute directly from source: ailang run --caps IO examples/hello_interpreted.ail
+export func main() -> () ! {IO} {
+  println("Hello, Ada!")
+}

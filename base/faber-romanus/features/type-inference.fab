@@ -1,0 +1,13 @@
+fn sumDoubled() -> i32 {
+    let _ nums <- [1, 2, 3]
+    mut _ total <- 0
+    for from nums let n {
+        let _ doubled <- n * 2
+        total <- total + doubled
+    }
+    return total
+}
+
+main {
+    console.out << sumDoubled()
+}

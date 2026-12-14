@@ -1,0 +1,10 @@
+context MathUtil
+def: add(x: Integer, y: Integer): Integer = x + y
+def: mul(x: Integer, y: Integer): Integer = x * y
+
+def: computeScaled(a: Integer, b: Integer, c: Integer): Integer =
+  mul(add(a, b), c)
+
+context MathUtil
+inv prefixEvaluation:
+  computeScaled(3, 4, 5) = 35 and not false

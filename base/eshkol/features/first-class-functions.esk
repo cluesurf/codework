@@ -1,0 +1,9 @@
+(define (add-one x) (+ x 1))
+(define (square x) (* x x))
+
+(define ops (list add-one square))
+(define result
+  (fold-left (lambda (acc fn) (fn acc)) 3 ops))
+
+(display result)
+(newline)

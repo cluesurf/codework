@@ -1,0 +1,10 @@
+parse-port : (text: Str) -> <> Result[Int, Str] =
+  match parse-int(text)
+    Ok(port) if port >= 1 && port <= 65535 -> Ok(port)
+    Ok(_) -> Err("port out of range")
+    Err(_) -> Err("invalid integer")
+
+main : () -> <io> () =
+  print(show(parse-port("8080")))
+  print(show(parse-port("0")))
+  print(show(parse-port("abc")))

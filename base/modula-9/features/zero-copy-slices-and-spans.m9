@@ -1,0 +1,16 @@
+MODULE ZeroCopySlice ;
+
+PROCEDURE SumMiddle () : I64 =
+VAR data : ARRAY [0 .. 4] OF I64 ;
+    middle : SLICE OF I64 ;
+    i, total : I64 ;
+BEGIN
+  data[0] := 10 ; data[1] := 20 ; data[2] := 30 ; data[3] := 40 ; data[4] := 50 ;
+  middle := SUBARRAY (data, 1, 3) ; (* zero-copy view over [20, 30, 40] *)
+  total := 0 ;
+  FOR i := 0 TO LEN (middle) - 1 DO total := total + middle[i] END ;
+  middle[0] := 25 ; (* mutates data[1] in place, proving shared storage *)
+  RETURN total
+END SumMiddle ;
+
+END ZeroCopySlice.

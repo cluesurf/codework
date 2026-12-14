@@ -1,0 +1,8 @@
+---
+import { min, max } from './stats';
+
+const lowest = min(3, 7);
+const highest = max(3, 7);
+// Referencing `abs(-3)` here is an unbound-name error.
+---
+<p>Min: {lowest}, Max: {highest}</p>

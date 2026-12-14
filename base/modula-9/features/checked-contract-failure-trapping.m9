@@ -1,0 +1,16 @@
+MODULE BoundsTrap ;
+
+PROCEDURE ReadElement (RO items : ARRAY [0 .. 2] OF I64 ; index : I64) : I64 =
+BEGIN
+  (* Mandatory bounds check traps deterministically if index = 5 *)
+  RETURN items[index]
+END ReadElement ;
+
+PROCEDURE Demo () : I64 =
+VAR items : ARRAY [0 .. 2] OF I64 ;
+BEGIN
+  items[0] := 10 ; items[1] := 20 ; items[2] := 30 ;
+  RETURN ReadElement (items, 2)
+END Demo ;
+
+END BoundsTrap.

@@ -1,0 +1,21 @@
+union PortError {
+    InvalidPort,
+    OutOfRange,
+    Privileged
+}
+
+fn parsePort(string raw) -> u16 ⇥ PortError {
+    let i32 n <- raw.parse_i32() catch { fail PortError.InvalidPort }
+    if n < 1 || n > 65535 { fail PortError.OutOfRange }
+    return n as u16
+}
+
+fn checkPrivileged(u16 port) -> u16 ⇥ PortError {
+    if port < 1024 { fail PortError.Privileged }
+    return port
+}
+
+fn openServicePort(string raw) -> u16 ⇥ PortError {
+    let u16 port <- try parsePort(raw)
+    return try checkPrivileged(port)
+}

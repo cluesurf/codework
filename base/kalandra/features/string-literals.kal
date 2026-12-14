@@ -1,0 +1,4 @@
+export fn main argv:
+  "Hello, \"world\"\n" => greeting
+  greeting -> .endsWith "\n" => hasLineFeed
+  print greeting hasLineFeed

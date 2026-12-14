@@ -1,0 +1,15 @@
+/* numeric digits 50 preserves 50 significant decimal digits */
+numeric digits 50
+
+class ArbitraryPrecision
+  method sqrt2 static returns Rexx
+    x = Rexx 2
+    g = Rexx 1.5
+    loop 12
+      g = (g + x / g) / 2
+    end
+    return g
+
+  method main(args=String[]) static
+    say '1/7   =' (1 / 7)
+    say 'sqrt2 =' sqrt2()

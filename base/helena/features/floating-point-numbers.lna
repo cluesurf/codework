@@ -1,0 +1,8 @@
+proc circleArea {radius} {
+  return [* 3.141592653589793 [* $radius $radius]]
+}
+
+let area [circleArea 2.5]
+let posInf [/ 1.0 0.0]
+let notANum [/ 0.0 0.0]
+let nanDiffers [!= $notANum $notANum]

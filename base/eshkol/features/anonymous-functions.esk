@@ -1,0 +1,6 @@
+(define (make-adder step)
+  (lambda (x) (+ x step)))
+
+(define add-five (make-adder 5))
+(display (add-five 7))
+(newline)

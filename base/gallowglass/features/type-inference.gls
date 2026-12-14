@@ -1,0 +1,5 @@
+let doubled_sum = {
+  let numbers = [1, 2, 3]
+  let doubled = map (\ nn -> nn * 2) numbers
+  foldl (\ acc nn -> acc + nn) 0 doubled
+}

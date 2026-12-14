@@ -1,0 +1,18 @@
+MODULE Bounded ;
+
+TYPE Percentage = [0 .. 100] ;
+
+PROCEDURE ScaleScore (p : Percentage) : I64 =
+BEGIN
+  RETURN I64 (p) * 10
+END ScaleScore ;
+
+PROCEDURE Demo () : I64 =
+VAR valid : Percentage ;
+BEGIN
+  valid := 85 ;
+  (* valid := 120 ; rejected by range check *)
+  RETURN ScaleScore (valid)
+END Demo ;
+
+END Bounded.

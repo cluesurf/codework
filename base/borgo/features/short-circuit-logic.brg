@@ -1,0 +1,16 @@
+use fmt
+
+fn safeDivides(divisor: int, dividend: int) -> bool {
+    divisor != 0 && (dividend % divisor == 0)
+}
+
+fn main() {
+    let mut probeCount = 0
+    let probeSideEffect = fn() -> bool {
+        probeCount = probeCount + 1
+        true
+    }
+    let safe = safeDivides(0, 10)
+    let skipped = true || probeSideEffect()
+    fmt.Println(safe, skipped, probeCount)
+}

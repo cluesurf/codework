@@ -1,0 +1,9 @@
+func Record_Sign(N : Univ_Integer; var Log : Vector<Univ_String>) is
+    if N > 0 then
+        Log |= "pos";
+    elsif N == 0 then
+        Log |= "zero";
+    else
+        Log |= "neg";
+    end if;
+end func Record_Sign;

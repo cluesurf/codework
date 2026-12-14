@@ -1,0 +1,8 @@
+<%
+function formatTotal(price, tax) {
+  const subtotal = price
+  const total = subtotal + tax
+  return total
+}
+%>
+<p><%= formatTotal(19.5, 1.5) %></p>

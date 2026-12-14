@@ -1,0 +1,19 @@
+use fmt
+
+fn findCity(code: string) -> Option<string> {
+    match code {
+        "BKY" => Some("Berkeley"),
+        _ => None,
+    }
+}
+
+fn resolveCity(code: string) -> string {
+    match findCity(code) {
+        Some(city) => city,
+        None => "unknown",
+    }
+}
+
+fn main() {
+    fmt.Println(resolveCity("BKY"), resolveCity("ZZZ"))
+}

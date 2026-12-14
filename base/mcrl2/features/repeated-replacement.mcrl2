@@ -1,0 +1,10 @@
+sort Expr = struct zero | symA | symB;
+
+map plus: Expr # Expr -> Expr;
+var x: Expr;
+eqn plus(x, zero) = x;
+    plus(zero, x) = x;
+
+% mCRL2 rewrites nested equations repeatedly until fixpoint: plus(symA, symB).
+act out: Expr;
+init out(plus(plus(plus(symA, zero), plus(zero, symB)), zero)) . delta;

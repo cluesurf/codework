@@ -1,0 +1,13 @@
+fn firstOrDefault<T>(list<T> items, T fallback) -> T {
+    if items.len() == 0 {
+        return fallback
+    }
+    return items[0]
+}
+
+main {
+    let i32 firstNum <- firstOrDefault<i32>([10, 20], 0)
+    let string firstWord <- firstOrDefault<string>([], "none")
+    console.out << firstNum
+    console.out << firstWord
+}

@@ -1,0 +1,8 @@
+::demo::array-literals ns
+
+main
+fn () {
+    primes [2, 3, 5, 7, 11]
+    summary [length(primes), first(primes), last(primes)]
+    println(summary)
+}

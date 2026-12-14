@@ -1,0 +1,9 @@
+context ServerConfig
+def: port: Integer = 8080
+def: nextPort: Integer =
+  let current: Integer = port in
+  current + 1
+
+-- OCL bindings cannot be reassigned; port remains 8080.
+inv portStaysConstant:
+  port = 8080 and nextPort = 8081

@@ -1,0 +1,12 @@
+map addOne, square: Int -> Int;
+    applyAll: List(Int -> Int) # Int -> Int;
+var x: Int;
+    f: Int -> Int;
+    fs: List(Int -> Int);
+eqn addOne(x) = x + 1;
+    square(x) = x * x;
+    applyAll([], x) = x;
+    applyAll(f |> fs, x) = applyAll(fs, f(x));
+
+act out: Int;
+init out(applyAll([addOne, square], 3)) . delta;

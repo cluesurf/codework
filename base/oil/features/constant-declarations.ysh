@@ -1,0 +1,6 @@
+const MAX_RETRIES = 3
+
+func totalAttempts(extra) {
+  return (MAX_RETRIES + extra)
+}
+echo $[totalAttempts(2)]

@@ -1,0 +1,9 @@
+result=$(
+  print -r -- " ada lovelace " \
+    | sed 's/^ *//; s/ *$//' \
+    | tr ' ' '\n' \
+    | awk '{ print toupper(substr($0, 1, 1)) substr($0, 2) }' \
+    | paste -sd ' ' -
+)
+
+print -r -- "$result"

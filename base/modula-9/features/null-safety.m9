@@ -1,0 +1,17 @@
+MODULE Cities ;
+
+PROCEDURE FindCity (code : TEXT) : OPTION TEXT =
+BEGIN
+  IF code = "BKY" THEN RETURN SOME ("Berkeley") END ;
+  RETURN NONE
+END FindCity ;
+
+PROCEDURE ResolveCity (code : TEXT) : TEXT =
+BEGIN
+  CASE FindCity (code) OF
+  | SOME (name) => RETURN name
+  | NONE => RETURN "unknown"
+  END
+END ResolveCity ;
+
+END Cities.

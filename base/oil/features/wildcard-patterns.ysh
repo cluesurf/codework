@@ -1,0 +1,12 @@
+func middle(triple) {
+  case (len(triple)) {
+    (3) {
+      var _ = triple[0]
+      var y = triple[1]
+      var _ = triple[2]
+      return (y)
+    }
+    (else) { return (null) }
+  }
+}
+echo $[middle([10, 20, 30])]

@@ -1,0 +1,8 @@
+compute-ports : () -> <> (Int, Int) =
+  let port = 8080
+  let next-port = port + 1
+  # Reassigning port = 9090 is rejected statically
+  (port, next-port)
+
+main : () -> <io> () =
+  print(show(compute-ports()))

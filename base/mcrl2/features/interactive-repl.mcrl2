@@ -1,0 +1,8 @@
+% Run in the mCRL2 interactive evaluator (mcrl2i):
+%   assign x: Int = 21;
+%   eval x * 2;
+map result: Int;
+eqn result = (x * 2) whr x = 21 end;
+
+act out: Int;
+init out(result) . delta;

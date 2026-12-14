@@ -1,0 +1,6 @@
+add-badge : [r](rec: { name: Str | r }) -> <> { name: Str, badge: Str | r } =
+  { ..rec, badge: "vip" }
+
+main : () -> <io> () =
+  let user = add-badge({ name: "Ada", age: 36 })
+  print(show((user.age, user.badge)))

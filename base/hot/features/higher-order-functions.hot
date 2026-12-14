@@ -1,0 +1,12 @@
+::demo::higher-order-functions ns
+
+applyTwice
+fn (f, value: Int): Int {
+    f(f(value))
+}
+
+main
+fn () {
+    result applyTwice(fn (x) { add(x, 3) }, 4)
+    println(result)
+}

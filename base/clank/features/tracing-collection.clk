@@ -1,0 +1,13 @@
+type Node = { label: Str, next: Option[Node] }
+
+build-live-chain : () -> <> Node =
+  let tail = { label: "tail", next: None }
+  let middle = { label: "middle", next: Some(tail) }
+  let head = { label: "head", next: Some(middle) }
+  head
+
+main : () -> <io> () =
+  let head = build-live-chain()
+  # Unreachable temporary graphs and cycles are reclaimed by the tracing GC
+  let _ = { label: "orphan", next: None }
+  print(head.label)

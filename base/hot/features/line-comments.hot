@@ -1,0 +1,12 @@
+::demo::line-comments ns
+
+// Multiplies the input integer by two.
+doubleValue
+fn (n: Int): Int {
+    mul(2, n) // scale n by 2
+}
+
+main
+fn () {
+    println(doubleValue(21))
+}

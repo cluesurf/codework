@@ -1,0 +1,7 @@
+;; Immutable binding read freely; mutating port is rejected
+(define-const port 8080)
+(define next-port (+ port 1))
+;; (set! port 9090) -> rejected on immutable constant
+
+(display (list port next-port))
+(newline)

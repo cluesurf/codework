@@ -1,0 +1,8 @@
+fn sumSlice xs:
+  xs -> .reduce (fn a b: a + b) 0
+
+export fn main argv:
+  mut owned = [10 20 30]
+  sumSlice owned[0:3] => total
+  owned -> .push 40
+  print total owned

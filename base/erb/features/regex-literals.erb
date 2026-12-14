@@ -1,0 +1,6 @@
+<%
+semver = /\A\d+\.\d+\.\d+\z/
+valid = semver.match?("1.4.2")
+invalid = semver.match?("v1.4")
+%>
+<p>1.4.2: <%= valid %>, v1.4: <%= invalid %></p>

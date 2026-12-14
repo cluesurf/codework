@@ -1,0 +1,9 @@
+let addOne [closure {x} {return [+ $x 1]}]
+let square [closure {x} {return [* $x $x]}]
+let ops [list ($addOne $square)]
+
+set value 3
+list $ops foreach fn {
+  set value [$fn $value]
+}
+let result $value

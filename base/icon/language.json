@@ -7,6 +7,14 @@
   "codeEntry": "code.icn",
   "testEntry": "test.icn",
   "versionCommand": ["icont", "-V"],
-  "buildCommand": ["icont", "-s", "-o", "{artifact}", "{source}", "{code}"],
+  "buildCommand": [
+    "sh",
+    "-c",
+    "rm -rf \"$2/project\" && mkdir -p \"$2/project\" && cp \"$1\"/*.icn \"$2/project/\" && cd \"$2/project\" && icont -s -o \"$3\" test.icn code.icn",
+    "sh",
+    "{benchmarkDirectory}",
+    "{buildDirectory}",
+    "{artifact}"
+  ],
   "runCommand": ["{artifact}"]
 }

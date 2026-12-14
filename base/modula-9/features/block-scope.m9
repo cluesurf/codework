@@ -1,0 +1,18 @@
+MODULE BlockScope ;
+
+TYPE Pair = RECORD innerTotal, outerTotal : I64 END ;
+
+PROCEDURE CheckShadowing () : Pair =
+VAR total, saved : I64 ;
+BEGIN
+  total := 10 ;
+  BLOCK
+    VAR total : I64 ;
+  BEGIN
+    total := 25 ;
+    saved := total
+  END ;
+  RETURN Pair { innerTotal := saved, outerTotal := total } (* (25, 10) *)
+END CheckShadowing ;
+
+END BlockScope.

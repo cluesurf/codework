@@ -1,0 +1,11 @@
+use fmt
+
+fn sumPair(a: int, b: int) -> int {
+    let left = a + 1
+    let right = b + 1
+    left + right
+}
+
+fn main() {
+    fmt.Println(sumPair(4, 9))
+}

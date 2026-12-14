@@ -1,0 +1,18 @@
+module cleanup_demo;
+
+import stdio local;
+
+fn i32 process(bool ok1, bool ok2) {
+    i32 status = 0;
+    if (!ok1) { status = -1; goto cleanup; }
+    if (!ok2) { status = -2; goto cleanup; }
+    status = 1;
+cleanup:
+    printf("cleaned status=%d\n", status);
+    return status;
+}
+
+public fn i32 main() {
+    process(true, false);
+    return 0;
+}

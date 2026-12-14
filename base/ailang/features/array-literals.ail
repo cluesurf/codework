@@ -1,0 +1,13 @@
+module examples/array_literals
+
+import std/io (println)
+import std/list (length, head, last)
+
+export pure func inspectPrimes() -> (int, int, int) {
+  let primes = [2, 3, 5, 7, 11];
+  (length(primes), head(primes), last(primes))
+}
+
+export func main() -> () ! {IO} {
+  println(show(inspectPrimes()))
+}

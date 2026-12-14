@@ -1,0 +1,7 @@
+<%
+$count = 2
+@scores = [10, 20]
+meta = { active: 1 }
+total = $count + @scores.length
+%>
+<p>Total: <%= total %> (active: <%= meta[:active] %>)</p>

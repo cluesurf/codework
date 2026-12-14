@@ -1,0 +1,9 @@
+check-greeting : () -> <> (Str, Bool) =
+  let greeting = "Hello, \"world\"\n"
+  let has-newline = ends-with(greeting, "\n")
+  (greeting, has-newline)
+
+main : () -> <io> () =
+  let (greeting, ok) = check-greeting()
+  print(greeting)
+  print(show(ok))

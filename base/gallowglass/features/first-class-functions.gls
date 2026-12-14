@@ -1,0 +1,5 @@
+let add_one : Int -> Int = \ xx -> xx + 1
+let square : Int -> Int = \ xx -> xx * xx
+
+let ops : List (Int -> Int) = [add_one, square]
+let result : Int = foldl (\ val fn -> fn val) 3 ops

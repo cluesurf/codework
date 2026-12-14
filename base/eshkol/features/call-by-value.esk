@@ -1,0 +1,8 @@
+(define (add-ten-locally amount)
+  (set! amount (+ amount 10))
+  amount)
+
+(let ((price 50))
+  (let ((returned (add-ten-locally price)))
+    (display (list returned price))
+    (newline)))

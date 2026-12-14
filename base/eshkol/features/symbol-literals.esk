@@ -1,0 +1,6 @@
+(define left 'ready)
+(define right 'ready)
+(define other 'paused)
+
+(display (list (eq? left right) (eq? left other)))
+(newline)

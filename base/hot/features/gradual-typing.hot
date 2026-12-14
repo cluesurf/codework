@@ -1,0 +1,17 @@
+::demo::gradual-typing ns
+
+loadRaw
+fn (flag) {
+    if(flag, 21, "bad")
+}
+
+doubleCount
+fn (n: Int): Int {
+    mul(n, 2)
+}
+
+main
+fn () {
+    valid doubleCount(loadRaw(true))
+    println(valid)
+}

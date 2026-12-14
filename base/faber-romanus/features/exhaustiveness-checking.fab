@@ -1,0 +1,14 @@
+enum TrafficLight {
+    Red,
+    Yellow,
+    Green
+}
+
+fn nextLight(TrafficLight light) -> TrafficLight {
+    match light {
+        case TrafficLight.Red { return TrafficLight.Green }
+        case TrafficLight.Green { return TrafficLight.Yellow }
+        case TrafficLight.Yellow { return TrafficLight.Red }
+    }
+    // Omitting any variant is a compile-time exhaustiveness error
+}

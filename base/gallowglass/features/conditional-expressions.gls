@@ -1,0 +1,6 @@
+let climate_tier : Int -> Text
+  = \ temp ->
+    let tier = if temp >= 30 then "hot" else if temp >= 15 then "mild" else "cold" in
+    tier
+
+let tiers = (climate_tier 33, climate_tier 20, climate_tier 5)

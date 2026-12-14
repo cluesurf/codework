@@ -1,0 +1,13 @@
+<%
+def parse_positive(text)
+  value = Integer(text)
+  raise ArgumentError, "must be positive" if value <= 0
+  value
+end
+def safe_parse(text)
+  parse_positive(text)
+rescue ArgumentError
+  0
+end
+%>
+<p><%= safe_parse("-4") %>, <%= safe_parse("12") %></p>

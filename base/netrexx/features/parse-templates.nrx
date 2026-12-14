@@ -1,0 +1,6 @@
+/* Split delimited text directly into variables in one parse statement */
+class ParseTemplates
+  method main(args=String[]) static
+    raw = 'Ada:Lovelace:1815'
+    parse raw first ':' last ':' year
+    say first last year

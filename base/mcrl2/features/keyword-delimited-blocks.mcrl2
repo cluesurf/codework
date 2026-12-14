@@ -1,0 +1,11 @@
+sort Sign = struct positive | negative | zero;
+
+map classifySign: Int -> Sign;
+var n: Int;
+eqn classifySign(n) =
+  result whr
+    result = if(n > 0, positive, if(n < 0, negative, zero))
+  end;
+
+act report: Sign;
+init report(classifySign(5)) . report(classifySign(-2)) . report(classifySign(0)) . delta;

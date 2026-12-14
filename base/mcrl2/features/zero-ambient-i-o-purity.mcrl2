@@ -1,0 +1,12 @@
+% Pure data functions have zero access to clock, filesystem, or environment.
+sort Char = struct space | chA | chd | cha;
+
+map trimLead, normalize_name: List(Char) -> List(Char);
+var c: Char; cs: List(Char);
+eqn trimLead([]) = [];
+    trimLead(space |> cs) = trimLead(cs);
+    (c != space) -> trimLead(c |> cs) = c |> cs;
+    normalize_name(cs) = reverse(trimLead(reverse(trimLead(cs))));
+
+act out: List(Char);
+init out(normalize_name([space, chA, chd, cha, space])) . delta;

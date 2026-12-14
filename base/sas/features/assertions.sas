@@ -1,0 +1,10 @@
+data _null_;
+    numerator = 10;
+    denominator = 2;
+    if denominator <= 0 then do;
+        put 'ERROR: Assertion failed: denominator must be > 0';
+        abort cancel;
+    end;
+    ratio = numerator / denominator;
+    put ratio=;
+run;

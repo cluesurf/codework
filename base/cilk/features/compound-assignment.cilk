@@ -1,0 +1,19 @@
+#include <stdio.h>
+
+static int call_counter = 0;
+
+int get_index(void) {
+    call_counter++;
+    return 1;
+}
+
+void bump_slot(int *counts, int (*index_fn)(void)) {
+    counts[index_fn()] += 5;
+}
+
+int main(void) {
+    int counts[3] = {10, 20, 30};
+    bump_slot(counts, get_index);
+    printf("slot=%d calls=%d\n", counts[1], call_counter);
+    return 0;
+}

@@ -1,0 +1,7 @@
+/* Dedicated ** exponentiation operator and unary minus precedence */
+class Exponentiation
+  method main(args=String[]) static
+    rightGrouped = 2 ** (3 ** 2)
+    leftAssociative = 2 ** 3 ** 2
+    negBase = -2 ** 2
+    say '2**(3**2) =' rightGrouped '2**3**2 =' leftAssociative '-2**2 =' negBase

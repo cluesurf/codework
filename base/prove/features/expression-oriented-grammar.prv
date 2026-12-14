@@ -1,0 +1,10 @@
+derives parity_label(n Integer) String
+from
+    let label = when
+        n % 2 == 0 -> "even"
+        otherwise -> "odd"
+    label
+
+derives demo() (String, String)
+from
+    (parity_label(4), parity_label(7))

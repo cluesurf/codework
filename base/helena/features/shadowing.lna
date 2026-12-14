@@ -1,0 +1,8 @@
+let value "42"
+scope {
+  let value [int $value]
+  scope {
+    let value [* $value 2]
+    let doubled $value
+  }
+}

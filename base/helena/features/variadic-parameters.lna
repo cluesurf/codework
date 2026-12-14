@@ -1,0 +1,9 @@
+proc sumAll {*values} {
+  set total 0
+  list $values foreach n {
+    set total [+ $total $n]
+  }
+  return $total
+}
+
+let total [sumAll 1 2 3 4]

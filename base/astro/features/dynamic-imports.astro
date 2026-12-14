@@ -1,0 +1,11 @@
+---
+async function format_value(kind: 'json' | 'yaml', x: unknown): Promise<string> {
+  const formatter = kind === 'json'
+    ? await import('./json')
+    : await import('./yaml');
+  return formatter.render(x);
+}
+
+const formatted = await format_value('json', { user: 'Ada' });
+---
+<pre>{formatted}</pre>

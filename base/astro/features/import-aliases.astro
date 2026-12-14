@@ -1,0 +1,8 @@
+---
+import { parse as parse_json } from './json_parser';
+import { parse as parse_toml } from './toml_parser';
+
+const jsonDoc = parse_json('{"name":"Ada"}');
+const tomlDoc = parse_toml('name = "Ada"');
+---
+<p>{jsonDoc.name} / {tomlDoc.name}</p>

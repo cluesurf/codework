@@ -1,0 +1,11 @@
+10 => base
+
+fn addBase x:
+  x + base
+
+fn caller:
+  100 => base
+  addBase 5
+
+export fn main argv:
+  caller -> print

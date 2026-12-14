@@ -1,0 +1,19 @@
+module coords;
+
+import stdio local;
+
+type Point2D f64[2];
+
+fn f64 absVal(f64 v) {
+    return v < 0.0 ? -v : v;
+}
+
+fn f64 manhattan(Point2D p) {
+    return absVal(p[0]) + absVal(p[1]);
+}
+
+public fn i32 main() {
+    f64[2] raw = { 3.0, 4.0 };
+    printf("%.1f\n", manhattan(raw));
+    return 0;
+}

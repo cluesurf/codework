@@ -1,0 +1,14 @@
+module examples/call_by_value
+
+import std/io (println)
+
+export pure func addTenLocally(amount: int) -> int {
+  let amount = amount + 10;
+  amount
+}
+
+export func main() -> () ! {IO} {
+  let price = 50;
+  let updated = addTenLocally(price);
+  println(show((updated, price)))
+}

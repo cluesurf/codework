@@ -1,0 +1,6 @@
+prime-summary : () -> <> (Int, Int, Int) =
+  let primes = [2, 3, 5, 7, 11]
+  (len(primes), primes[0], primes[4])
+
+main : () -> <io> () =
+  print(show(prime-summary()))

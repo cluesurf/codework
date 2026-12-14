@@ -1,0 +1,21 @@
+use fmt
+
+interface Greeter {
+    fn greet(self, name: string) -> string
+}
+
+struct FriendlyGreeter {}
+
+impl FriendlyGreeter {
+    fn greet(self, name: string) -> string {
+        fmt.Sprintf("Hello, %s!", name)
+    }
+}
+
+fn welcome(g: Greeter, name: string) -> string {
+    g.greet(name)
+}
+
+fn main() {
+    fmt.Println(welcome(FriendlyGreeter {}, "Ada"))
+}

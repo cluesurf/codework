@@ -1,0 +1,15 @@
+// Transpiled by c2c ($backend c) into readable C source
+module transpile_demo;
+
+import stdio local;
+
+public fn void greet(const char* name, char* out, usize size) {
+    snprintf(out, size, "Hello, %s!", name);
+}
+
+public fn i32 main() {
+    char[32] buf;
+    greet("Ada", buf, sizeof(buf));
+    printf("%s\n", buf);
+    return 0;
+}

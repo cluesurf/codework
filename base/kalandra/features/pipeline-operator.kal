@@ -1,0 +1,10 @@
+fn capitalize word:
+  (word[0] -> .toUpperCase) + word[1:]
+
+export fn main argv:
+  " ada lovelace "
+    -> .trim
+    -> .split " "
+    -> * capitalize
+    -> .join " "
+    -> print

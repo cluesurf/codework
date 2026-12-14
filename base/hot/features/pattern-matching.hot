@@ -1,0 +1,17 @@
+::demo::pattern-matching ns
+
+classifyScore
+fn (score: Int): Str {
+    cond {
+        eq(score, 100) => { "perfect" }
+        between(score, 80, 99) => { "strong" }
+        between(score, 60, 79) => { "passing" }
+        => { "retry" }
+    }
+}
+
+main
+fn () {
+    results map([100, 88, 65, 42], classifyScore)
+    println(results)
+}

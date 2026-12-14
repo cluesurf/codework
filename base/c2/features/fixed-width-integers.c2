@@ -1,0 +1,11 @@
+module widths;
+
+import stdio local;
+
+public fn i32 main() {
+    i8 small = 127;
+    u16 port = 65535;
+    i64 counter = 1000000000000;
+    printf("%zu %zu %zu\n", sizeof(small), sizeof(port), sizeof(counter));
+    return 0;
+}

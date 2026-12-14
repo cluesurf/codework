@@ -1,0 +1,8 @@
+func First_Even(Nums : Vector<Univ_Integer>) -> Univ_Integer is
+    for each Number of Nums forward loop
+        if Number mod 2 == 0 then
+            return Number;
+        end if;
+    end loop;
+    return -1;
+end func First_Even;

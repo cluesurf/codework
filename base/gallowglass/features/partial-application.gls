@@ -1,0 +1,5 @@
+let format_tag : Text -> Text -> Text
+  = \ prefix body -> prefix ++ body
+
+let info_log : Text -> Text = format_tag "[info] "
+let line : Text = info_log "ready"

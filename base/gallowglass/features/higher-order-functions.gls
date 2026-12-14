@@ -1,0 +1,4 @@
+let apply_twice : (a -> a) -> a -> a
+  = \ fn val -> fn (fn val)
+
+let result : Int = apply_twice (\ xx -> xx + 3) 4

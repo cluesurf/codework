@@ -1,0 +1,8 @@
+context CircleMath
+def: circleArea(radius: Real): Real =
+  3.141592653589793 * radius * radius
+
+inv checksRealAndZeroDivision:
+  (circleArea(2.5) - 19.634954084936208).abs() < 0.0000001 and
+  (1.0 / 0.0).oclIsInvalid() and
+  (0.0 / 0.0).oclIsInvalid()

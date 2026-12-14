@@ -1,0 +1,8 @@
+func addTenLocally(amount) {
+  setvar amount = amount + 10
+  return (amount)
+}
+
+var price = 50
+var result = addTenLocally(price)
+echo "result=$result price=$price"

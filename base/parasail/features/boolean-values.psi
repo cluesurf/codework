@@ -1,0 +1,8 @@
+func Main(Args : Basic_Array<Univ_String>) is
+    const Is_Ready : Boolean := #true;
+    const Has_Error : Boolean := #false;
+    const Can_Proceed : Boolean := Is_Ready and then not Has_Error;
+    const Failed : Boolean := (not Is_Ready) or else Has_Error;
+    // const Invalid : Boolean := 1; // compile-time error: integers are not booleans
+    Println("proceed=" | Can_Proceed | " failed=" | Failed);
+end func Main;

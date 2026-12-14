@@ -1,0 +1,8 @@
+type Book = { title: Str, pages: Int }
+
+format-book : (book: Book) -> <> Str =
+  book.title ++ " (" ++ show(book.pages) ++ " pages)"
+
+main : () -> <io> () =
+  let sicp = { title: "SICP", pages: 657 }
+  print(format-book(sicp))

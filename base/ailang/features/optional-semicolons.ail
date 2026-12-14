@@ -1,0 +1,13 @@
+module examples/optional_semicolons
+
+import std/io (println)
+
+export pure func sumPair(a: int, b: int) -> int {
+  let left = a + 1
+  let right = b + 1
+  left + right
+}
+
+export func main() -> () ! {IO} {
+  println(show(sumPair(4, 9)))
+}

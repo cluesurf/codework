@@ -1,0 +1,9 @@
+---
+function makeAdder(step: number): (value: number) => number {
+  return (value: number) => value + step;
+}
+
+const addFive = makeAdder(5);
+const result = addFive(7);
+---
+<p>Result: {result}</p>

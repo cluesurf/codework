@@ -1,0 +1,17 @@
+module examples/result_types
+
+import std/io (println)
+import std/result (Result, Ok, Err)
+import std/int (parseInt)
+
+export pure func parsePort(text: string) -> Result<int, string> =
+  match parseInt(text) {
+    Err(_) => Err("not an integer"),
+    Ok(port) => if port >= 1 && port <= 65535 then Ok(port) else Err("out of range")
+  }
+
+export func main() -> () ! {IO} {
+  println(show(parsePort("8080")));
+  println(show(parsePort("0")));
+  println(show(parsePort("abc")))
+}

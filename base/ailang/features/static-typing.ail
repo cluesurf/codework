@@ -1,0 +1,10 @@
+module examples/static_typing
+
+import std/io (println)
+
+export pure func lineTotal(unitPrice: int, quantity: int) -> int =
+  unitPrice * quantity
+
+export func main() -> () ! {IO} {
+  println(show(lineTotal(15, 3)))
+}

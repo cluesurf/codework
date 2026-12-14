@@ -1,0 +1,12 @@
+module examples/line_comments
+
+import std/io (println)
+
+-- Doubles the input integer by multiplying by two.
+export pure func doubleValue(n: int) -> int {
+  2 * n -- multiply n by 2
+}
+
+export func main() -> () ! {IO} {
+  println(show(doubleValue(21)))
+}

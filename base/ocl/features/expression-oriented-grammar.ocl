@@ -1,0 +1,5 @@
+context MathUtil
+def: parityLabel(n: Integer): String =
+  let label: String =
+    if n.mod(2) = 0 then 'even' else 'odd' endif
+  in label

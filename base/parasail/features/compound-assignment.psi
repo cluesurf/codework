@@ -1,0 +1,8 @@
+func Bump_Slot(var Counts : Vector<Univ_Integer>; var Call_Counter : Univ_Integer) is
+    func Get_Index(var Counter : Univ_Integer) -> Univ_Integer is
+        Counter += 1;
+        return 2;
+    end func Get_Index;
+
+    Counts[Get_Index(Call_Counter)] += 5;
+end func Bump_Slot;

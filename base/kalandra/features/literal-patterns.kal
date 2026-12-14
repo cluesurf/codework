@@ -1,0 +1,9 @@
+fn httpLabel code:
+  match code:
+    200: "ok"
+    404: "not found"
+    500: "server error"
+    _: "other"
+
+export fn main argv:
+  [200 404 500 418] -> * httpLabel -> print

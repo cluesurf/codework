@@ -1,0 +1,6 @@
+make-adder : (step: Int) -> <> ((Int) -> <> Int) =
+  fn(x) -> x + step
+
+main : () -> <io> () =
+  let add-five = make-adder(5)
+  print(show(add-five(7)))

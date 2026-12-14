@@ -1,0 +1,18 @@
+/* Non-final methods dispatch dynamically to each subclass override */
+class Animal
+  method sound returns String
+    return '...'
+
+class Dog extends Animal
+  method sound returns String
+    return 'woof'
+
+class Cat extends Animal
+  method sound returns String
+    return 'meow'
+
+  method main(args=String[]) static
+    animals = [Animal Dog(), Cat()]
+    loop i = 0 to animals.length - 1
+      say animals[i].sound()
+    end

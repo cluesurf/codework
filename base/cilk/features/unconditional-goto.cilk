@@ -1,0 +1,18 @@
+#include <stdbool.h>
+#include <stdio.h>
+
+int process(bool ok1, bool ok2) {
+    int status = 0;
+    if (!ok1) {
+        status = -1;
+        goto cleanup;
+    }
+    if (!ok2) {
+        status = -2;
+        goto cleanup;
+    }
+    status = 1;
+cleanup:
+    printf("cleanup ran (status=%d)\n", status);
+    return status;
+}

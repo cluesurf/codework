@@ -1,0 +1,8 @@
+func Divides(A, B : Univ_Integer) -> Boolean is
+    return B mod A == 0;
+end func Divides;
+
+func Main(Args : Basic_Array<Univ_String>) is
+    const Result : Boolean := 3.Divides(12);
+    Println(Result);
+end func Main;

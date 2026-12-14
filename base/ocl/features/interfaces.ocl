@@ -1,0 +1,10 @@
+context Greeter::greet(name: String): String
+pre nonEmptyName: name.size() > 0
+post returnsGreeting: result.size() > 0
+
+context FriendlyGreeter::greet(name: String): String
+body: 'Hello, '.concat(name).concat('!')
+
+context GreeterClient
+inv dependsOnInterface:
+  self.greeter.greet('Ada') = 'Hello, Ada!'

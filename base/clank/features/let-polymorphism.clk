@@ -1,0 +1,6 @@
+pair-id : () -> <> (Int, Str) =
+  let id = fn(x) -> x
+  (id(42), id("ok"))
+
+main : () -> <io> () =
+  print(show(pair-id()))

@@ -1,0 +1,8 @@
+context Profile
+def: nickname: String = null
+
+def: display_name(name: String): String =
+  if name.oclIsUndefined() then 'guest' else name endif
+
+inv nullDistinctFromEmpty:
+  display_name(nickname) = 'guest' and display_name('') = ''

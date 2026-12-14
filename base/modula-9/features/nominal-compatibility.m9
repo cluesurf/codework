@@ -1,0 +1,19 @@
+MODULE NominalTypes ;
+
+TYPE Account = RECORD id : I64 END ;
+TYPE Customer = RECORD id : I64 END ;
+
+PROCEDURE CloseAccount (account : Account) : I64 =
+BEGIN
+  RETURN account.id
+END CloseAccount ;
+
+PROCEDURE Run () : I64 =
+VAR acc : Account ;
+BEGIN
+  acc := Account { id := 1 } ;
+  (* CloseAccount (Customer { id := 1 }) is rejected at compile time *)
+  RETURN CloseAccount (acc)
+END Run ;
+
+END NominalTypes.

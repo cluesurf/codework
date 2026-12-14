@@ -1,0 +1,7 @@
+<%
+nickname = nil
+def display_name(name)
+  name.nil? ? "guest" : name
+end
+%>
+<p>User: <%= display_name(nickname) %></p>

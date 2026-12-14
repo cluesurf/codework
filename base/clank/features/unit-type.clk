@@ -1,0 +1,6 @@
+record-ping : () -> <> () =
+  ()
+
+main : () -> <io> () =
+  let done = record-ping()
+  print(show(done == ()))

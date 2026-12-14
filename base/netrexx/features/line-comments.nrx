@@ -1,0 +1,8 @@
+-- Doubles the supplied integer value
+class LineComments
+  -- Full-line comment above method declaration
+  method doubleValue(n=int) static returns int
+    return 2 * n -- trailing line comment explaining multiplication by 2
+
+  method main(args=String[]) static
+    say doubleValue(7)

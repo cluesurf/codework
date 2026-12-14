@@ -1,0 +1,14 @@
+module mmio;
+
+import stdio local;
+
+public fn i32 main() {
+    u32 hardwareReg = 0;
+    volatile u32* statusRegister = &hardwareReg;
+    *statusRegister = 0x1;
+    *statusRegister = 0x2;
+    u32 first = *statusRegister;
+    u32 second = *statusRegister;
+    printf("%u %u\n", first, second);
+    return 0;
+}

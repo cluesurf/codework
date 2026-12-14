@@ -1,0 +1,20 @@
+module examples/tracing_collection
+
+import std/io (println)
+import std/runtime (gcCollect)
+
+type Node = { name: string, peer: () -> Node }
+
+pure func makeOrphanCycle() -> () =
+  letrec orphanA = { name: "orphanA", peer: \_. orphanB }
+  and orphanB = { name: "orphanB", peer: \_. orphanA } in
+  ()
+
+export func main() -> () ! {IO} {
+  let tail = { name: "tail", peer: \_. tail };
+  let middle = { name: "middle", peer: \_. tail };
+  let head = { name: "head", peer: \_. middle };
+  let _ = makeOrphanCycle();
+  gcCollect();
+  println((head.peer()).peer().name)
+}

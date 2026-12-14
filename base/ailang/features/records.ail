@@ -1,0 +1,13 @@
+module examples/records
+
+import std/io (println)
+
+type Book = { title: string, pages: int }
+
+export pure func formatBook(book: Book) -> string =
+  "${book.title} (${show(book.pages)} pages)"
+
+export func main() -> () ! {IO} {
+  let sicp = { title: "SICP", pages: 657 };
+  println(formatBook(sicp))
+}

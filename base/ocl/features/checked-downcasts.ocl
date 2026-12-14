@@ -1,0 +1,11 @@
+context CastCheck
+def: stringLengthOrMinusOne(value: OclAny): Integer =
+  if value.oclIsKindOf(String) then
+    value.oclAsType(String).size()
+  else
+    -1
+  endif
+
+inv runtimeCheckedNarrowing:
+  stringLengthOrMinusOne('Ada') = 3 and
+  stringLengthOrMinusOne(42) = -1

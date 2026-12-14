@@ -1,0 +1,8 @@
+transforms apply_twice(fn Function(Integer) -> Integer, value Integer) Integer
+from
+    fn(fn(value))
+
+derives demo() Integer
+  ensures result == 10
+from
+    apply_twice((x) -> x + 3, 4)

@@ -1,0 +1,15 @@
+/* Compiler selects matching overload by parameter types and arity */
+class OverloadResolution
+  method describe(value=int) static returns String
+    return 'int: ' || value
+
+  method describe(value=String) static returns String
+    return 'text: ' || value
+
+  method describe(first=int, second=int) static returns String
+    return 'pair: ' || (first + second)
+
+  method main(args=String[]) static
+    say describe(7)
+    say describe('Ada')
+    say describe(3, 4)

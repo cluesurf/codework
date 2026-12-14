@@ -1,0 +1,6 @@
+fn makeAdder step:
+  fn x: x + step
+
+export fn main argv:
+  makeAdder 5 => addFive
+  addFive 7 -> print

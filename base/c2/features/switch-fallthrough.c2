@@ -1,0 +1,26 @@
+module perms;
+
+import stdio local;
+
+fn i32 permissions(const char* role, const char** out) {
+    i32 count = 0;
+    sswitch (role) {
+    case "admin":
+        out[count++] = "delete";
+        fallthrough;
+    case "editor":
+        out[count++] = "write";
+        fallthrough;
+    case "viewer":
+        out[count++] = "read";
+    default:
+    }
+    return count;
+}
+
+public fn i32 main() {
+    const char*[3] out;
+    i32 n = permissions("admin", out);
+    printf("%d: %s %s %s\n", n, out[0], out[1], out[2]);
+    return 0;
+}

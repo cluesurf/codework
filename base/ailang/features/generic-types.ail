@@ -1,0 +1,14 @@
+module examples/generic_types
+
+import std/io (println)
+
+export pure func firstOrDefault<T>(items: [T], fallback: T) -> T =
+  match items {
+    x :: _ => x,
+    [] => fallback
+  }
+
+export func main() -> () ! {IO} {
+  println(show(firstOrDefault([10, 20], 0)));
+  println(firstOrDefault([], "none"))
+}

@@ -1,0 +1,5 @@
+module examples/wasm_add
+
+-- Compile to WebAssembly with: ailang build --target wasm examples/wasm_add.ail
+export pure func add(a: int, b: int) -> int =
+  a + b

@@ -1,0 +1,13 @@
+module math_demo;
+
+import stdio local;
+
+// Return twice the input integer
+public fn i32 doubleValue(i32 n) {
+    return 2 * n; // multiply n by 2
+}
+
+public fn i32 main() {
+    printf("%d\n", doubleValue(21));
+    return 0;
+}

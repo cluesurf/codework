@@ -1,0 +1,14 @@
+type Shape is
+    Circle(radius Float)
+    Rectangle(width Float, height Float)
+
+derives area(shape Shape) Float
+  ensures result >= 0.0
+from
+    match shape
+        Circle(radius) -> 3.14159265 * radius * radius
+        Rectangle(width, height) -> width * height
+
+derives demo() (Float, Float)
+from
+    (area(Circle(2.0)), area(Rectangle(3.0, 4.0)))

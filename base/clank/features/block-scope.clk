@@ -1,0 +1,9 @@
+scope-demo : () -> <> (Int, Int) =
+  let total = 10
+  let inner-total =
+    let total = 25
+    total
+  (inner-total, total)
+
+main : () -> <io> () =
+  print(show(scope-demo()))

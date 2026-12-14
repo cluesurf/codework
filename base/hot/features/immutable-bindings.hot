@@ -1,0 +1,9 @@
+::demo::immutable-bindings ns
+
+main
+fn () {
+    port 8080
+    nextPort add(port, 1)
+    // Reassigning immutable binding fails check: port = 9090
+    println({port: port, nextPort: nextPort})
+}

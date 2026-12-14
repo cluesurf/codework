@@ -1,0 +1,11 @@
+fn increment x:
+  x + 1
+
+fn square x:
+  x * x
+
+fn incThenSquare x:
+  x -> increment -> square
+
+export fn main argv:
+  4 -> incThenSquare -> print

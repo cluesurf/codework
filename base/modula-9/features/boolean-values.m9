@@ -1,0 +1,14 @@
+MODULE Booleans ;
+
+PROCEDURE CheckFlags () : BOOL =
+VAR isReady, hasError, ok, bad : BOOL ;
+BEGIN
+  isReady := TRUE ;
+  hasError := FALSE ;
+  ok := isReady AND (NOT hasError) ; (* TRUE *)
+  bad := (NOT isReady) OR hasError ; (* FALSE *)
+  (* IF 1 THEN ... is rejected at compile time: BOOL is distinct from integers *)
+  RETURN ok AND (NOT bad)
+END CheckFlags ;
+
+END Booleans.

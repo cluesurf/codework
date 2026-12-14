@@ -1,0 +1,5 @@
+-- Executed directly by the Gallowglass evaluator without a prior build step
+let greet : Text -> Text
+  = \ name -> "Hello, " ++ name ++ "!"
+
+let main : Text = greet "Ada"

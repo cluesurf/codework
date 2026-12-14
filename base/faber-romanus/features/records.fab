@@ -1,0 +1,10 @@
+type Book = record<title: string, pages: i32>
+
+fn summarize(Book book) -> string {
+    return book.title + " (" + book.pages.to_string() + " pages)"
+}
+
+main {
+    let Book sicp <- { title: "SICP", pages: 657 }
+    console.out << summarize(sicp)
+}

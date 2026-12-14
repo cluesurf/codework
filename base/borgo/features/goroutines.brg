@@ -1,0 +1,18 @@
+use fmt
+
+fn rangeSum(start: int, end: int) -> int {
+    let mut total = 0
+    let mut i = start
+    while i <= end {
+        total = total + i
+        i = i + 1
+    }
+    total
+}
+
+fn main() {
+    let (tx, rx) = Channel.new<int>()
+    spawn(fn() { tx.send(rangeSum(1, 5)) })
+    spawn(fn() { tx.send(rangeSum(6, 10)) })
+    fmt.Println(rx.recv() + rx.recv())
+}

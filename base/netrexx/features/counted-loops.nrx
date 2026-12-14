@@ -1,0 +1,8 @@
+/* Counted loop from 1 to 5 by 1 summing squares to 55 */
+class CountedLoops
+  method main(args=String[]) static
+    total = int 0
+    loop i = 1 to 5 by 1
+      total = total + i * i
+    end
+    say total

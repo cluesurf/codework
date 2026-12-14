@@ -1,0 +1,14 @@
+module cache_line;
+
+import stdio local;
+
+type CacheLineCounter struct @(aligned=64) {
+    i64 count;
+}
+
+public fn i32 main() {
+    CacheLineCounter counter = { .count = 0 };
+    usize addr = (usize)&counter;
+    printf("size=%zu mod64=%zu\n", sizeof(CacheLineCounter), addr % 64);
+    return 0;
+}

@@ -1,0 +1,15 @@
+---
+function loadRaw(flag: boolean): any {
+  return flag ? 21 : 'bad';
+}
+
+function doubleCount(n: number): number {
+  if (typeof n !== 'number') {
+    throw new TypeError('Boundary contract violation: expected number');
+  }
+  return n * 2;
+}
+
+const safeValue = doubleCount(loadRaw(true));
+---
+<p>Boundary result: {safeValue}</p>

@@ -1,0 +1,13 @@
+mut probeCount = 0
+
+fn probeSideEffect:
+  probeCount = probeCount + 1
+  true
+
+fn safeDivides divisor dividend:
+  (divisor != 0) and (dividend % divisor == 0)
+
+export fn main argv:
+  safeDivides 0 10 => divides
+  true or (probeSideEffect) => shortCut
+  print divides shortCut probeCount

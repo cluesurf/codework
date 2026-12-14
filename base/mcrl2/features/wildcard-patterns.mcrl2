@@ -1,0 +1,8 @@
+sort Triple = struct triple(first: Int, second: Int, third: Int);
+
+map middle: Triple -> Int;
+var _a, y, _c: Int;
+eqn middle(triple(_a, y, _c)) = y;
+
+act out: Int;
+init out(middle(triple(10, 20, 30))) . delta;

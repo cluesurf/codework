@@ -1,0 +1,6 @@
+export fn main argv:
+  8080 => port
+  port + 1 => nextPort
+  -- Reassigning an immutable binding is rejected:
+  -- 9090 => port
+  print port nextPort

@@ -1,0 +1,9 @@
+use fmt
+use strings
+
+fn main() {
+    let greeting = "Hello, \"world\"\n"
+    let hasQuotes = strings.Contains(greeting, "\"world\"")
+    let endsWithNewline = strings.HasSuffix(greeting, "\n")
+    fmt.Println(hasQuotes, endsWithNewline, len(greeting))
+}

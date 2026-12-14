@@ -1,0 +1,8 @@
+derives middle[A, B, C](triple (A, B, C)) B
+from
+    match triple
+        (_, y, _) -> y
+
+derives demo() String
+from
+    middle((1, "center", true))

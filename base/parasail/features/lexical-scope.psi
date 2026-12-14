@@ -1,0 +1,14 @@
+func Outer_Scope() -> Univ_Integer is
+    const Base : Univ_Integer := 10;
+
+    func Add_Base(X : Univ_Integer) -> Univ_Integer is
+        return X + Base;
+    end func Add_Base;
+
+    func Caller() -> Univ_Integer is
+        const Base : Univ_Integer := 100;
+        return Add_Base(5);
+    end func Caller;
+
+    return Caller();
+end func Outer_Scope;

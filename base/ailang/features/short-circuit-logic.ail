@@ -1,0 +1,17 @@
+module examples/short_circuit_logic
+
+import std/io (println)
+
+export pure func safeDivides(divisor: int, dividend: int) -> bool =
+  divisor != 0 && (dividend % divisor == 0)
+
+func probeSideEffect() -> bool ! {IO} {
+  println("probe ran");
+  true
+}
+
+export func main() -> () ! {IO} {
+  let zeroCheck = safeDivides(0, 10);
+  let skipped = true || probeSideEffect();
+  println(show((zeroCheck, skipped)))
+}

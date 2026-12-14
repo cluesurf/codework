@@ -1,0 +1,14 @@
+/* addBase resolves its enclosing class property base = 10, not caller's local 100 */
+class LexicalScope
+  properties constant
+    base = int 10
+
+  method addBase(x=int) static returns int
+    return x + base
+
+  method caller static returns int
+    base = int 100
+    return addBase(5)
+
+  method main(args=String[]) static
+    say caller()

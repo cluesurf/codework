@@ -1,0 +1,6 @@
+;; Hyphenated identifiers tokenize cleanly alongside the minus operator
+(define (compute-net-total gross-amount discount-amount)
+  (- gross-amount discount-amount))
+
+(display (compute-net-total 120 25))
+(newline)

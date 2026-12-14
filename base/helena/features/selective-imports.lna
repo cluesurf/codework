@@ -1,0 +1,9 @@
+module stats {
+  export proc min {a b} { if [< $a $b] {return $a} else {return $b} }
+  export proc max {a b} { if [> $a $b] {return $a} else {return $b} }
+  export proc abs {x} { if [< $x 0] {return [- 0 $x]} else {return $x} }
+}
+
+import stats (min max)
+let lowest [min 3 7]
+let highest [max 3 7]

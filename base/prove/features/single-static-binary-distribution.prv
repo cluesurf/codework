@@ -1,0 +1,10 @@
+// Built via `proof build --static hello.prv -o hello` with zero external shared libraries
+derives message() String
+  ensures result == "Hello, Ada!"
+from
+    "Hello, Ada!"
+
+outputs main() Integer
+from
+    println(message())
+    0

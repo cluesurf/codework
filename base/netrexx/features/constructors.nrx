@@ -1,0 +1,16 @@
+/* Validating constructor checks positive dimensions and initializes area */
+class Rectangle
+  properties public
+    width = int
+    height = int
+    area = int
+
+  method Rectangle(w=int, h=int)
+    if w <= 0 | h <= 0 then signal IllegalArgumentException('dimensions must be positive')
+    width = w
+    height = h
+    area = w * h
+
+  method main(args=String[]) static
+    r = Rectangle(3, 6)
+    say r.area

@@ -1,0 +1,13 @@
+func Swap_And_Scale(var Left : Univ_Integer; var Right : Univ_Integer; Factor : Univ_Integer) is
+    Left <=> Right;
+    Left *= Factor;
+    Right *= Factor;
+end func Swap_And_Scale;
+
+func Main(Args : Basic_Array<Univ_String>) is
+    var First : Univ_Integer := 2;
+    var Second : Univ_Integer := 5;
+    Swap_And_Scale(First, Second, 3);
+    // Swap_And_Scale(First, First, 3); // rejected statically: overlapping mutable aliases
+    Println(First | ", " | Second);
+end func Main;

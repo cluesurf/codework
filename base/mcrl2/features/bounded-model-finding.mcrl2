@@ -1,0 +1,12 @@
+% 4-node directed graph; pbes2bool -c on [true*] nu X. [step] X finds a cyclic counterexample.
+sort Node = struct n0 | n1 | n2 | n3;
+
+map next: Node -> FSet(Node);
+eqn next(n0) = {n1};
+    next(n1) = {n2};
+    next(n2) = {n0, n3};
+    next(n3) = {};
+
+act edge: Node # Node;
+proc Walk(u: Node) = sum v: Node. (v in next(u)) -> edge(u, v) . Walk(v);
+init Walk(n0);

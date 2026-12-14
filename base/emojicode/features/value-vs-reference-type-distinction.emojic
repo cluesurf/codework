@@ -1,0 +1,23 @@
+💭 Value type 🕊 copies independently while class 🐇 aliases by reference
+🕊 📍 🍇
+  🖍 🆕 x 🔢
+  🆕 initX 🔢 🍇 initX ➡️ 🖍x 🍉
+  ☣️ 🐖 ✏️ nextX 🔢 🍇 nextX ➡️ 🖍x 🍉
+  🐖 🔍 ➡️ 🔢 🍇 ↩️ x 🍉
+🍉
+🐇 📌 🍇
+  🖍 🆕 x 🔢
+  🆕 initX 🔢 🍇 initX ➡️ 🖍x 🍉
+  🐖 ✏️ nextX 🔢 🍇 nextX ➡️ 🖍x 🍉
+  🐖 🔍 ➡️ 🔢 🍇 ↩️ x 🍉
+🍉
+
+🏁 🍇
+  🆕📍 1 ❗️ ➡️ originalStruct
+  originalStruct ➡️ 🖍🆕 copyStruct
+  ✏️ copyStruct 99 ❗️
+  🆕📌 1 ❗️ ➡️ originalClass
+  originalClass ➡️ copyClass
+  ✏️ copyClass 99 ❗️
+  😀 🔤struct=🧲🔡 🔍 originalStruct ❗️ 10 ❗️🧲 class=🧲🔡 🔍 originalClass ❗️ 10 ❗️🧲🔤 ❗️
+🍉

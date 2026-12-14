@@ -1,0 +1,6 @@
+context MathOps
+def: applyTwiceAddThree(value: Integer): Integer =
+  Sequence{1, 2}->iterate(step; acc: Integer = value | acc + 3)
+
+inv appliesOperationTwice:
+  applyTwiceAddThree(4) = 10

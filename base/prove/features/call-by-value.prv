@@ -1,0 +1,11 @@
+transforms add_ten_locally(amount Integer) Integer
+  ensures result == amount + 10
+from
+    let updated = amount + 10
+    updated
+
+derives demo() (Integer, Integer)
+from
+    let price = 50
+    let raised = add_ten_locally(price)
+    (raised, price)

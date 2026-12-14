@@ -1,0 +1,8 @@
+circle-area : (radius: Float) -> <> Float =
+  3.141592653589793 * radius * radius
+
+main : () -> <io> () =
+  let area = circle-area(2.5)
+  let inf = 1.0 / 0.0
+  let nan = 0.0 / 0.0
+  print(show((area, inf, nan != nan)))

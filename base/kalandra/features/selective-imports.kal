@@ -1,0 +1,5 @@
+from "stats" import min, max
+
+export fn main argv:
+  -- Only min and max are bound; referencing abs(-3) fails as unbound.
+  print (min 3 7) (max 3 7)

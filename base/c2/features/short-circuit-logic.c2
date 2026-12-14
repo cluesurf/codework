@@ -1,0 +1,21 @@
+module logic_demo;
+
+import stdio local;
+
+i32 probeCount = 0;
+
+fn bool safeDivides(i32 divisor, i32 dividend) {
+    return divisor != 0 && (dividend % divisor == 0);
+}
+
+fn bool probeSideEffect() {
+    probeCount++;
+    return true;
+}
+
+public fn i32 main() {
+    bool a = safeDivides(0, 10);
+    bool b = true || probeSideEffect();
+    printf("a=%d b=%d probes=%d\n", a, b, probeCount);
+    return 0;
+}

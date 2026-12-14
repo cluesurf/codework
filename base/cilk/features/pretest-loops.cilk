@@ -1,0 +1,15 @@
+#include <stdio.h>
+
+int halvings(int n) {
+    int steps = 0;
+    while (n > 1) {
+        n /= 2;
+        steps++;
+    }
+    return steps;
+}
+
+int main(void) {
+    printf("halvings(1)=%d halvings(16)=%d\n", halvings(1), halvings(16));
+    return 0;
+}

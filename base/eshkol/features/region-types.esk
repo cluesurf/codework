@@ -1,0 +1,10 @@
+;; Nodes allocated in lexical region r cannot escape when r closes
+(define (sum-region-nodes)
+  (with-region r
+    (let* ((tail (region-alloc r (cons 12 '())))
+           (head (region-alloc r (cons 30 tail))))
+      ;; Returning head out of region r is rejected statically
+      (+ (car head) (car (cdr head))))))
+
+(display (sum-region-nodes))
+(newline)

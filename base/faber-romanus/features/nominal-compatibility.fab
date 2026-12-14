@@ -1,0 +1,18 @@
+struct Account {
+    i32 id
+}
+
+struct Customer {
+    i32 id
+}
+
+fn closeAccount(Account account) -> i32 {
+    return account.id
+}
+
+main {
+    let Account acc <- Account { id: 1 }
+    let Customer cust <- Customer { id: 1 }
+    console.out << closeAccount(acc)
+    // closeAccount(cust) is rejected because Account and Customer are distinct nominal types
+}

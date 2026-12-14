@@ -1,0 +1,5 @@
+derives greeting_report() (String, Boolean)
+from
+    let greeting = "Hello, \"world\"\n"
+    let ends_with_lf = ends_with(greeting, "\n")
+    (greeting, ends_with_lf)

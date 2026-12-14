@@ -1,0 +1,13 @@
+proc fcmp outlib=work.funcs.sign;
+    function classifySign(n) $ 10;
+        if n > 0 then do;
+            return('positive');
+        end;
+        else if n < 0 then do;
+            return('negative');
+        end;
+        else do;
+            return('zero');
+        end;
+    endsub;
+run;

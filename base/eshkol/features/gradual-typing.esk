@@ -1,0 +1,11 @@
+;; Untyped helper crossing into a statically typed function
+(define (load-raw flag)
+  (if flag 21 "bad"))
+
+(: double-count (-> Integer Integer))
+(define (double-count n)
+  (* n 2))
+
+;; Boundary check accepts 21 -> 42 and raises a contract error on "bad"
+(display (double-count (load-raw #t)))
+(newline)

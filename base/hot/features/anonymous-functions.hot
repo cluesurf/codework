@@ -1,0 +1,14 @@
+::demo::anonymous-functions ns
+
+makeAdder
+fn (step: Int) {
+    fn (value: Int): Int {
+        add(value, step)
+    }
+}
+
+main
+fn () {
+    addFive makeAdder(5)
+    println(addFive(7))
+}

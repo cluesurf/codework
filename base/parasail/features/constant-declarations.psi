@@ -1,0 +1,9 @@
+const Max_Retries : Univ_Integer := 3;
+
+func Total_Attempts(Extra : Univ_Integer) -> Univ_Integer is
+    return Max_Retries + Extra;
+end func Total_Attempts;
+
+func Main(Args : Basic_Array<Univ_String>) is
+    Println(Total_Attempts(2));
+end func Main;

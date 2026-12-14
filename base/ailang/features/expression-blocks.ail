@@ -1,0 +1,12 @@
+module examples/expression_blocks
+
+import std/io (println)
+
+export func main() -> () ! {IO} {
+  let area = {
+    let width = 6;
+    let height = 7;
+    width * height
+  };
+  println(show(area))
+}

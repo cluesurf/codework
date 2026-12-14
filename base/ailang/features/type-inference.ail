@@ -1,0 +1,13 @@
+module examples/type_inference
+
+import std/io (println)
+import std/list (map, foldl)
+
+export pure func sumDoubled() -> int =
+  let nums = [1, 2, 3] in
+  let doubled = map(\x. x * 2, nums) in
+  foldl(\acc x. acc + x, 0, doubled)
+
+export func main() -> () ! {IO} {
+  println(show(sumDoubled()))
+}

@@ -1,0 +1,10 @@
+#include <stdint.h>
+#include <stdio.h>
+
+int main(void) {
+    int32_t left = 3 << 2;
+    int32_t arith = -16 >> 2;
+    uint32_t logical = ((uint32_t)(int32_t)-16) >> 2;
+    printf("left=%d arith=%d logical=%u\n", left, arith, logical);
+    return 0;
+}

@@ -1,0 +1,8 @@
+func sumAll(...values) {
+  var total = 0
+  for n in (values) {
+    setvar total += n
+  }
+  return (total)
+}
+echo $[sumAll(1, 2, 3, 4)]

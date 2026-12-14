@@ -1,0 +1,14 @@
+use fmt
+
+fn http_label(code: int) -> string {
+    match code {
+        200 => "ok",
+        404 => "not found",
+        500 => "server error",
+        _ => "other",
+    }
+}
+
+fn main() {
+    fmt.Println(http_label(200), http_label(404), http_label(418))
+}

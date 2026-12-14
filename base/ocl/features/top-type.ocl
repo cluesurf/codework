@@ -1,0 +1,12 @@
+context Inspector
+def: describeAny(value: OclAny): String =
+  if value.oclIsTypeOf(Integer) then 'integer'
+  else if value.oclIsTypeOf(String) then 'string'
+  else if value.oclIsTypeOf(Boolean) then 'boolean'
+  else 'other'
+  endif endif endif
+
+inv acceptsAnyValue:
+  describeAny(42) = 'integer' and
+  describeAny('ok') = 'string' and
+  describeAny(true) = 'boolean'

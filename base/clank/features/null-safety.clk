@@ -1,0 +1,11 @@
+find-city : (code: Str) -> <> Option[Str] =
+  if code == "BKY" then Some("Berkeley") else None
+
+resolve-city : (code: Str) -> <> Str =
+  match find-city(code)
+    Some(city) -> city
+    None -> "unknown"
+
+main : () -> <io> () =
+  print(resolve-city("BKY"))
+  print(resolve-city("ZZZ"))

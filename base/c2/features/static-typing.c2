@@ -1,0 +1,13 @@
+module billing;
+
+import stdio local;
+
+public fn i32 lineTotal(i32 unitPrice, i32 quantity) {
+    return unitPrice * quantity;
+}
+
+public fn i32 main() {
+    i32 total = lineTotal(15, 3);
+    printf("%d\n", total);
+    return 0;
+}

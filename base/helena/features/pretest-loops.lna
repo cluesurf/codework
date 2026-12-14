@@ -1,0 +1,12 @@
+proc halvings {n} {
+  set value $n
+  set steps 0
+  while {> $value 1} {
+    set value [/ $value 2]
+    set steps [+ $steps 1]
+  }
+  return $steps
+}
+
+let zero [halvings 1]
+let three [halvings 8]

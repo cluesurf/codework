@@ -1,0 +1,9 @@
+(define (classify-temp temp)
+  (let ((tier (cond
+                ((>= temp 30) "hot")
+                ((>= temp 15) "mild")
+                (else "cold"))))
+    tier))
+
+(display (classify-temp 22))
+(newline)

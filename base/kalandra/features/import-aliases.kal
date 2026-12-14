@@ -1,0 +1,7 @@
+from "json_parser" import parse as parseJson
+from "toml_parser" import parse as parseToml
+
+export fn main argv:
+  parseJson "{\"ok\":true}" => jsonDoc
+  parseToml "ok = true" => tomlDoc
+  print jsonDoc tomlDoc

@@ -1,0 +1,6 @@
+export fn add(i32 a, i32 b) -> i32 {
+    return a + b
+}
+
+// Compile to WebAssembly: faber build --target wasm add.fab
+// Host invocation of exported add(20, 22) returns 42

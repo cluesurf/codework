@@ -1,0 +1,15 @@
+MODULE SignLog ;
+
+PROCEDURE RecordSign (n : I64 ; VAR log : SLICE OF TEXT ; VAR count : I64) =
+BEGIN
+  IF n > 0 THEN
+    log[count] := "pos"
+  ELSIF n = 0 THEN
+    log[count] := "zero"
+  ELSE
+    log[count] := "neg"
+  END ;
+  count := count + 1
+END RecordSign ;
+
+END SignLog.

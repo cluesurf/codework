@@ -1,0 +1,12 @@
+<%# Run erb_lint / rubocop to flag unused `temp` and redundant `flag == true` %>
+<%
+def status_label(flag)
+  temp = 5
+  if flag == true
+    "enabled"
+  else
+    "disabled"
+  end
+end
+%>
+<p><%= status_label(true) %></p>

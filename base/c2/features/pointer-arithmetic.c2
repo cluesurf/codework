@@ -1,0 +1,12 @@
+module ptr_arith;
+
+import stdio local;
+
+public fn i32 main() {
+    i32[4] values = { 10, 20, 30, 40 };
+    i32* ptr = &values[0];
+    i32 third = *(ptr + 2);
+    isize diff = (ptr + 3) - ptr;
+    printf("third=%d diff=%zd\n", third, diff);
+    return 0;
+}

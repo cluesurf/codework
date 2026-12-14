@@ -1,0 +1,5 @@
+// Compile to ParaSail Virtual Machine bytecode (.psl) and run via psli:
+// pslc hello.psi && psli hello.psl -command Main
+func Main(Args : Basic_Array<Univ_String>) is
+    Println("Hello, Ada!");
+end func Main;

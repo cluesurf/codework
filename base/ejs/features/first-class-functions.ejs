@@ -1,0 +1,10 @@
+<%
+const addOne = (x) => x + 1;
+const square = (x) => x * x;
+const operations = [addOne, square];
+let value = 3;
+for (const fn of operations) {
+  value = fn(value);
+}
+%>
+<p><%= value %></p>

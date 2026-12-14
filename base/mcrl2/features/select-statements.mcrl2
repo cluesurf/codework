@@ -1,0 +1,11 @@
+sort Msg = struct readyA | readyB;
+act sendA, recvA, chA, sendB, recvB, chB, chosen: Msg;
+
+proc SenderA = sendA(readyA) . delta;
+proc Multiplexer =
+  sum m: Msg. recvA(m) . chosen(m) . delta
+  + sum m: Msg. recvB(m) . chosen(m) . delta;
+
+init allow({chA, chB, chosen},
+  comm({sendA | recvA -> chA, sendB | recvB -> chB},
+    SenderA || Multiplexer));

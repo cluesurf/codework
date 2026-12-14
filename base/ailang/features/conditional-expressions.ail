@@ -1,0 +1,12 @@
+module examples/conditional_expressions
+
+import std/io (println)
+
+export pure func classifyTemp(temp: int) -> string {
+  let tier = if temp >= 30 then "hot" else if temp >= 15 then "mild" else "cold";
+  tier
+}
+
+export func main() -> () ! {IO} {
+  println(classifyTemp(22))
+}

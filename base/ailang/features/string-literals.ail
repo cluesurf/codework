@@ -1,0 +1,10 @@
+module examples/string_literals
+
+import std/io (println)
+import std/string (endsWith, length)
+
+export func main() -> () ! {IO} {
+  let greeting = "Hello, \"world\"\n";
+  println(show(length(greeting)));
+  println(show(endsWith(greeting, "\n")))
+}

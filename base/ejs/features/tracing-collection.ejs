@@ -1,0 +1,14 @@
+<%
+const head = { name: "head", next: { name: "middle", next: { name: "tail", next: null } } };
+const orphanRef = (() => {
+  const orphanA = { name: "a", peer: null };
+  const orphanB = { name: "b", peer: orphanA };
+  orphanA.peer = orphanB;
+  return new WeakRef(orphanA);
+})();
+if (typeof globalThis.gc === "function") {
+  globalThis.gc();
+}
+const tailName = head.next.next.name;
+%>
+<p>Tail: <%= tailName %>, orphan live: <%= Boolean(orphanRef.deref()) %></p>

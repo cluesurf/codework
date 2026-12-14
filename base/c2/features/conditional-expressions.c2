@@ -1,0 +1,10 @@
+module weather;
+
+import stdio local;
+
+public fn i32 main() {
+    i32 temp = 22;
+    const char* tier = temp >= 30 ? "hot" : (temp >= 15 ? "mild" : "cold");
+    printf("%s\n", tier);
+    return 0;
+}

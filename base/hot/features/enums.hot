@@ -1,0 +1,19 @@
+::demo::enums ns
+
+TrafficLight enum {
+    Red,
+    Yellow,
+    Green,
+}
+
+nextLight
+fn match (light: TrafficLight): TrafficLight {
+    TrafficLight.Red => TrafficLight.Green
+    TrafficLight.Green => TrafficLight.Yellow
+    TrafficLight.Yellow => TrafficLight.Red
+}
+
+main
+fn () {
+    println(nextLight(TrafficLight.Red))
+}

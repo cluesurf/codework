@@ -1,0 +1,6 @@
+;; Prefix operator-before-operand evaluation without precedence ambiguity
+(define (compute-scaled a b c)
+  (* (+ a b) c))
+
+(display (compute-scaled 3 4 5))
+(newline)

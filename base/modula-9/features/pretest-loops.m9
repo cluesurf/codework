@@ -1,0 +1,14 @@
+MODULE Halve ;
+
+PROCEDURE Halvings (n : I64) : I64 =
+VAR steps : I64 ;
+BEGIN
+  steps := 0 ;
+  WHILE n > 1 DO
+    n := n DIV 2 ;
+    steps := steps + 1
+  END ;
+  RETURN steps (* 0 for n = 1 *)
+END Halvings ;
+
+END Halve.

@@ -1,0 +1,6 @@
+square-sum : (a: Int, b: Int) -> <> Int =
+  # Calling print(...) inside <> is rejected statically
+  a * a + b * b
+
+main : () -> <io> () =
+  print(show(square-sum(3, 4)))

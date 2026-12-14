@@ -1,0 +1,14 @@
+var probeCount = 0
+
+func probeSideEffect() {
+  setglobal probeCount += 1
+  return (true)
+}
+
+func safeDivides(divisor, dividend) {
+  return (divisor !== 0 and (dividend % divisor === 0))
+}
+
+var a = safeDivides(0, 10)
+var b = true or probeSideEffect()
+echo "a=$a b=$b probes=$probeCount"

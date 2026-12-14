@@ -1,0 +1,19 @@
+::demo::trailing-commas ns
+
+joinTwo
+fn (
+    first: Str,
+    second: Str,
+): Str {
+    `${first}-${second}`
+}
+
+main
+fn () {
+    colors [
+        "red",
+        "green",
+        "blue",
+    ]
+    println(joinTwo(colors[0], colors[2],))
+}

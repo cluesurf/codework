@@ -1,0 +1,9 @@
+map add, mul: Int # Int -> Int;
+    computeScaled: Int # Int # Int -> Int;
+var a, b, c: Int;
+eqn add(a, b) = a + b;
+    mul(a, b) = a * b;
+    computeScaled(a, b, c) = mul(add(a, b), c);
+
+act out: Int;
+init out(computeScaled(3, 4, 5)) . delta;

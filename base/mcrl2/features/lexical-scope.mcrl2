@@ -1,0 +1,10 @@
+map base: Int;
+    addBase: Int -> Int;
+    caller: Int;
+var x: Int;
+eqn base = 10;
+    addBase(x) = x + base;
+    caller = addBase(5) whr base = 100 end;
+
+act out: Int;
+init out(caller) . delta;

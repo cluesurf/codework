@@ -1,0 +1,13 @@
+MODULE Ports ;
+
+CONST port : I64 = 8080 ;
+
+PROCEDURE NextPort () : I64 =
+VAR nextPort : I64 ;
+BEGIN
+  nextPort := port + 1 ;
+  (* port := 9090 ; rejected at compile time: CONST is immutable *)
+  RETURN nextPort
+END NextPort ;
+
+END Ports.

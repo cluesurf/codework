@@ -1,0 +1,6 @@
+context AuthorRecord
+def: pioneer: Tuple(name: String, year: Integer) =
+  Tuple{name = 'Ada', year = 1843}
+
+inv readTupleElements:
+  pioneer.name = 'Ada' and pioneer.year = 1843

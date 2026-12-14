@@ -1,0 +1,12 @@
+fn circleArea(f64 radius) -> f64 {
+    return 3.141592653589793 * radius * radius
+}
+
+main {
+    let f64 area <- circleArea(2.5)
+    let f64 inf <- 1.0 / 0.0
+    let f64 nan <- 0.0 / 0.0
+    console.out << area
+    console.out << inf
+    console.out << (nan != nan)
+}

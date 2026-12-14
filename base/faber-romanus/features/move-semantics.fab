@@ -1,0 +1,9 @@
+fn consume(string text) {
+    console.out << text.len()
+}
+
+main {
+    let string buffer <- string.from("owned-payload")
+    consume(move buffer)
+    // console.out << buffer is rejected statically after ownership moves
+}

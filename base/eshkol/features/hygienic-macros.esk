@@ -1,0 +1,12 @@
+(define-syntax swap!
+  (syntax-rules ()
+    ((swap! a b)
+     (let ((temp a))
+       (set! a b)
+       (set! b temp)))))
+
+;; Caller's temp binding does not collide with the macro's internal temp
+(let ((temp 1) (other 2))
+  (swap! temp other)
+  (display (list temp other))
+  (newline))

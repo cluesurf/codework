@@ -1,0 +1,17 @@
+---
+const catalog: Record<string, number> = { book: 15, pen: 3 };
+function lookupPrice(sku: string): number {
+  return catalog[sku] ?? 0;
+}
+const unitPrice = lookupPrice('book');
+---
+<p id="total" data-price={unitPrice} data-qty="2"></p>
+<script>
+  function displayTotal(unitPrice: number, qty: number): number {
+    return unitPrice * qty;
+  }
+  const el = document.getElementById('total');
+  if (el) {
+    el.textContent = String(displayTotal(Number(el.dataset.price), Number(el.dataset.qty)));
+  }
+</script>

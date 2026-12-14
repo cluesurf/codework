@@ -1,0 +1,19 @@
+interface List_Ops<Element_Type is Assignable<>> is
+    func First_Or_Default(Items : Vector<Element_Type>; Fallback : Element_Type) -> Element_Type;
+end interface List_Ops;
+
+class List_Ops is
+exports
+    func First_Or_Default(Items : Vector<Element_Type>; Fallback : Element_Type) -> Element_Type is
+        if Length(Items) > 0 then
+            return Items[1];
+        else
+            return Fallback;
+        end if;
+    end func First_Or_Default;
+end class List_Ops;
+
+func Main(Args : Basic_Array<Univ_String>) is
+    Println(List_Ops<Univ_Integer>::First_Or_Default([10, 20], 0));
+    Println(List_Ops<Univ_String>::First_Or_Default([], "none"));
+end func Main;

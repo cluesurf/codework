@@ -1,0 +1,5 @@
+map primes: List(Nat);
+eqn primes = [2, 3, 5, 7, 11];
+
+act summary: Nat # Nat # Nat;
+init summary(#primes, head(primes), rhead(primes)) . delta;

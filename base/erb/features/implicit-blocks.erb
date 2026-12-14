@@ -1,0 +1,6 @@
+<%
+def with_banner(title)
+  "[#{yield(title.upcase)}]"
+end
+%>
+<p><%= with_banner("alert") { |upper| "** #{upper} **" } %></p>

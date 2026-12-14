@@ -1,0 +1,18 @@
+effect probe {
+  bump : () -> Bool
+}
+
+safe-divides : (divisor: Int, dividend: Int) -> <> Bool =
+  divisor != 0 && (dividend % divisor == 0)
+
+check-short-circuit : () -> <probe> (Bool, Bool) =
+  let a = safe-divides(0, 10)
+  let b = true || perform bump()
+  (a, b)
+
+main : () -> <io> () =
+  let res = handle check-short-circuit() {
+    return x -> x,
+    bump _ resume k -> k(true)
+  }
+  print(show(res))

@@ -1,0 +1,8 @@
+<%
+require "erb"
+source = '<% def greet(name); "Hello, #{name}!"; end %><%= greet("Ada") %>'
+compiled_ruby = ERB.new(source).src
+rendered = ERB.new(source).result
+%>
+<p><%= rendered %></p>
+<pre><%= compiled_ruby.lines.first.strip %></pre>

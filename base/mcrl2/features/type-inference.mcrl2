@@ -1,0 +1,13 @@
+% Top-level maps require explicit signatures; local whr bindings infer types from initializers.
+map doubleAll: List(Int) -> List(Int);
+    sumList: List(Int) -> Int;
+    doubledSum: Int;
+var x: Int; xs: List(Int);
+eqn doubleAll([]) = [];
+    doubleAll(x |> xs) = (x * 2) |> doubleAll(xs);
+    sumList([]) = 0;
+    sumList(x |> xs) = x + sumList(xs);
+    doubledSum = sumList(ys) whr nums = [1, 2, 3], ys = doubleAll(nums) end;
+
+act out: Int;
+init out(doubledSum) . delta;

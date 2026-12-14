@@ -1,0 +1,18 @@
+module examples/error_propagation
+
+import std/result (Result, Ok, Err)
+import std/int (parseInt)
+
+pure func parsePort(raw: string) -> Result<int, string> =
+  match parseInt(raw) {
+    Err(_) => Err("invalid integer"),
+    Ok(port) => if port >= 1 && port <= 65535 then Ok(port) else Err("out of range")
+  }
+
+pure func checkPrivileged(port: int) -> Result<int, string> =
+  if port < 1024 then Err("privileged port") else Ok(port)
+
+export pure func validatePort(raw: string) -> Result<int, string> {
+  let port = parsePort(raw)?;
+  checkPrivileged(port)
+}

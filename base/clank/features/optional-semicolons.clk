@@ -1,0 +1,7 @@
+sum-pair : (a: Int, b: Int) -> <> Int =
+  let left = a + 1
+  let right = b + 1
+  left + right
+
+main : () -> <io> () =
+  print(show(sum-pair(4, 5)))

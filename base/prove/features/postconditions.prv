@@ -1,0 +1,10 @@
+derives abs_val(x Integer) Integer
+  ensures result >= 0 and (result == x or result == -x)
+from
+    when
+        x < 0 -> -x
+        otherwise -> x
+
+derives demo() (Integer, Integer)
+from
+    (abs_val(-7), abs_val(4))

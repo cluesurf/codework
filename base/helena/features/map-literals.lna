@@ -1,0 +1,6 @@
+let ports [dict (
+  http 80
+  https 443
+  ssh 22
+)]
+let httpsPort [dict $ports get https]

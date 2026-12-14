@@ -1,0 +1,11 @@
+---
+// Formatted deterministically with prettier-plugin-astro.
+function greet(name: string): string {
+  return `Hello, ${name}!`;
+}
+
+const message = greet('Ada');
+---
+<section>
+  <p>{message}</p>
+</section>

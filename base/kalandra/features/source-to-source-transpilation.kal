@@ -1,0 +1,6 @@
+-- Transpile to JS with: kalandra build --target js greet.kal
+export fn greet name:
+  "Hello, " + name + "!"
+
+export fn main argv:
+  greet "Ada" -> print

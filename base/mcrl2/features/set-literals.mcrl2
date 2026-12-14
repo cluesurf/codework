@@ -1,0 +1,7 @@
+sort Tag = struct red | blue | green;
+
+map tags: FSet(Tag);
+eqn tags = {red, blue, red, green};
+
+act cardinality: Nat;
+init cardinality(#tags) . delta;

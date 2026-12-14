@@ -1,0 +1,8 @@
+---
+function applyTwice(fn: (value: number) => number, value: number): number {
+  return fn(fn(value));
+}
+
+const result = applyTwice((x) => x + 3, 4);
+---
+<p>Applied twice: {result}</p>

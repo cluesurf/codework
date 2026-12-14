@@ -1,0 +1,12 @@
+::demo::anonymous-records ns
+
+formatSummary
+fn (entry: Map): Str {
+    `${entry.name}: ${entry.score}`
+}
+
+main
+fn () {
+    entry {name: "Ada", score: 95}
+    println(formatSummary(entry))
+}

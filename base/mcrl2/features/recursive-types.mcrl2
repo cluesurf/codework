@@ -1,0 +1,10 @@
+sort IntList = struct Empty | Cons(hd: Int, tl: IntList);
+
+map sumList: IntList -> Int;
+var h: Int;
+    t: IntList;
+eqn sumList(Empty) = 0;
+    sumList(Cons(h, t)) = h + sumList(t);
+
+act out: Int;
+init out(sumList(Cons(1, Cons(2, Cons(3, Empty))))) . delta;

@@ -1,0 +1,17 @@
+use fmt
+
+let base = 10
+
+fn addBase(x: int) -> int {
+    x + base
+}
+
+fn caller() -> int {
+    let base = 100
+    let _ = base
+    addBase(5)
+}
+
+fn main() {
+    fmt.Println(caller())
+}

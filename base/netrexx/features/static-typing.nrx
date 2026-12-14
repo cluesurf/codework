@@ -1,0 +1,9 @@
+/* Explicit static int parameter and return types checked at compile time */
+options binary
+
+class StaticTyping
+  method lineTotal(unitPrice=int, quantity=int) static returns int
+    return unitPrice * quantity
+
+  method main(args=String[]) static
+    say lineTotal(15, 3)

@@ -1,0 +1,18 @@
+MODULE BumpArena ;
+
+TYPE Node = RECORD value : I64 END ;
+
+PROCEDURE BuildTokens () : I64 =
+VAR arena : POOL OF Node ;
+    a, b, c : REF Node IN arena ;
+    total : I64 ;
+BEGIN
+  NEW (arena, a) ; a.value := 10 ;
+  NEW (arena, b) ; b.value := 20 ;
+  NEW (arena, c) ; c.value := 30 ;
+  total := a.value + b.value + c.value ;
+  DISPOSE (arena) ; (* O(1) bulk reclaim of all three nodes *)
+  RETURN total
+END BuildTokens ;
+
+END BumpArena.

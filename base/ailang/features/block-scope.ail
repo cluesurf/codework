@@ -1,0 +1,16 @@
+module examples/block_scope
+
+import std/io (println)
+
+export pure func measureScopes() -> (int, int) {
+  let total = 10;
+  let innerTotal = {
+    let total = 25;
+    total
+  };
+  (innerTotal, total)
+}
+
+export func main() -> () ! {IO} {
+  println(show(measureScopes()))
+}

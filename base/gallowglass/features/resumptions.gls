@@ -1,0 +1,14 @@
+eff Flip {
+  flip : Unit -> Bool
+}
+
+let choose_sum : Unit -> {Flip} Int
+  = \ () ->
+    first <- flip () in
+    second <- flip () in
+    (if first then 10 else 1) + (if second then 10 else 1)
+
+let all_sums : List Int = handle (choose_sum ()) {
+  | return val -> [val]
+  | flip () kk -> kk true ++ kk false
+}

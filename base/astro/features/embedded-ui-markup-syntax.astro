@@ -1,0 +1,11 @@
+---
+interface Props {
+  name: string;
+  active: boolean;
+}
+
+const { name = 'Ada', active = true } = Astro.props;
+---
+<div class="badge" data-active={String(active)}>
+  <span>{name}</span>
+</div>

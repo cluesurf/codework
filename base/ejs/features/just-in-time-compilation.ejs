@@ -1,0 +1,11 @@
+<%
+function sum_step(n) {
+  let total = 0;
+  for (let i = 1; i <= n; i += 1) {
+    total += i;
+  }
+  return total;
+}
+const total = sum_step(100000);
+%>
+<output><%= total %></output>

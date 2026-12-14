@@ -1,0 +1,13 @@
+use fmt
+
+fn addTenLocally(amount: int) -> int {
+    let mut local = amount
+    local = local + 10
+    local
+}
+
+fn main() {
+    let price = 50
+    let updated = addTenLocally(price)
+    fmt.Println(updated, price)
+}

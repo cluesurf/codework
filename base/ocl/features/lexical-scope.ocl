@@ -1,0 +1,12 @@
+context ScopeExample
+def: base: Integer = 10
+
+def: addBase(x: Integer): Integer =
+  x + self.base
+
+def: callerResult(): Integer =
+  let base: Integer = 100 in
+  addBase(5)
+
+inv resolvesSurroundingBase:
+  callerResult() = 15

@@ -1,0 +1,11 @@
+fn addTenLocally(mut i32 amount) -> i32 {
+    amount <- amount + 10
+    return amount
+}
+
+main {
+    let i32 price <- 50
+    let i32 raised <- addTenLocally(price)
+    console.out << raised
+    console.out << price
+}

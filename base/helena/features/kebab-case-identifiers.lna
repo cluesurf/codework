@@ -1,0 +1,5 @@
+proc compute-net-total {gross-amount discount-amount} {
+  return [- $gross-amount $discount-amount]
+}
+
+let net-total [compute-net-total 120 25]

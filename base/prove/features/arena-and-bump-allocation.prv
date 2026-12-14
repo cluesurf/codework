@@ -1,0 +1,12 @@
+record Node
+    token Integer
+
+derives build_tokens() Integer
+  ensures result == 6
+from
+    region arena with capacity 1024
+        let a = alloc_in(arena, Node(token: 1))
+        let b = alloc_in(arena, Node(token: 2))
+        let c = alloc_in(arena, Node(token: 3))
+        // All three nodes are reclaimed in O(1) when arena closes
+        a.token + b.token + c.token

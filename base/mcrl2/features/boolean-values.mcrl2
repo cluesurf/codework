@@ -1,0 +1,9 @@
+map isReady, hasError, canProceed, failed: Bool;
+eqn isReady = true;
+    hasError = false;
+    canProceed = isReady && !hasError;
+    failed = !isReady || hasError;
+
+% Using integer 1 where Bool is expected is rejected statically.
+act status: Bool # Bool;
+init status(canProceed, failed) . delta;

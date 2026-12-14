@@ -1,0 +1,11 @@
+affine type Ticket = Ticket(Int)
+
+redeem : (ticket: Ticket) -> <> Str =
+  match ticket
+    Ticket(id) -> "redeemed-" ++ show(id)
+
+main : () -> <io> () =
+  let used = Ticket(1)
+  let unused = Ticket(2)
+  # Dropping unused is permitted; calling redeem(used) twice fails to compile
+  print(redeem(used))

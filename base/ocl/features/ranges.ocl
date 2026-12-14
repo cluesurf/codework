@@ -1,0 +1,5 @@
+context RangeCheck
+inv steppedRangeSum:
+  let evens: Sequence(Integer) =
+    Sequence{2..10}->select(n | n.mod(2) = 0)
+  in evens->sum() = 30

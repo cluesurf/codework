@@ -1,0 +1,13 @@
+use fmt
+use math
+
+fn circleArea(radius: float64) -> float64 {
+    3.141592653589793 * radius * radius
+}
+
+fn main() {
+    let zero: float64 = 0.0
+    let inf = 1.0 / zero
+    let nan = zero / zero
+    fmt.Println(circleArea(2.5), math.IsInf(inf, 1), nan != nan)
+}

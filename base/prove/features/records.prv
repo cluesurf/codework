@@ -1,0 +1,13 @@
+record Book
+    title String
+    pages Integer
+
+derives format_book(book Book) String
+from
+    book.title + " (" + to_string(book.pages) + " pages)"
+
+derives demo() String
+  ensures result == "SICP (657 pages)"
+from
+    let sicp = Book(title: "SICP", pages: 657)
+    format_book(sicp)

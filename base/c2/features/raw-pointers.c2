@@ -1,0 +1,11 @@
+module ptr_demo;
+
+import stdio local;
+
+public fn i32 main() {
+    i32 count = 10;
+    i32* ptr = &count;
+    *ptr = 25;
+    printf("%d\n", count);
+    return 0;
+}
