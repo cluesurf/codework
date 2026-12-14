@@ -1,0 +1,25 @@
+{
+  "slug": "beef",
+  "name": "Beef",
+  "category": "standard",
+  "tags": [
+    "multithreaded",
+    "manual_memory",
+    "aot",
+    "standard_library"
+  ],
+  "entry": "src/Program.bf",
+  "codeEntry": "src/Code.bf",
+  "testEntry": "src/Program.bf",
+  "versionCommand": [
+    "BeefBuild",
+    "-version"
+  ],
+  "buildCommand": [
+    "BeefBuild",
+    "-config=Release"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

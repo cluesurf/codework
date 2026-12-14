@@ -1,0 +1,28 @@
+{
+  "slug": "genie",
+  "name": "Genie",
+  "category": "standard",
+  "tags": [
+    "multithreaded",
+    "reference_counted",
+    "aot",
+    "standard_library"
+  ],
+  "entry": "test.gs",
+  "codeEntry": "code.gs",
+  "testEntry": "test.gs",
+  "versionCommand": [
+    "valac",
+    "--version"
+  ],
+  "buildCommand": [
+    "valac",
+    "-O2",
+    "{source}",
+    "-o",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

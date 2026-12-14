@@ -1,0 +1,28 @@
+{
+  "slug": "checked-c",
+  "name": "Checked C",
+  "category": "standard",
+  "tags": [
+    "multithreaded",
+    "manual_memory",
+    "aot",
+    "standard_library"
+  ],
+  "entry": "test.c",
+  "codeEntry": "code.c",
+  "testEntry": "test.c",
+  "versionCommand": [
+    "clang",
+    "--version"
+  ],
+  "buildCommand": [
+    "clang",
+    "-O2",
+    "{source}",
+    "-o",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "slug": "x10",
+  "name": "X10",
+  "category": "standard",
+  "tags": [
+    "multithreaded",
+    "garbage_collected",
+    "jit",
+    "standard_library"
+  ],
+  "entry": "Test.x10",
+  "codeEntry": "Code.x10",
+  "testEntry": "Test.x10",
+  "versionCommand": [
+    "x10c",
+    "-version"
+  ],
+  "buildCommand": [
+    "x10c",
+    "-d",
+    "{buildDirectory}",
+    "{source}"
+  ],
+  "runCommand": [
+    "x10",
+    "-cp",
+    "{buildDirectory}",
+    "Test"
+  ]
+}

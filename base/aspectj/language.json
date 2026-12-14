@@ -1,0 +1,31 @@
+{
+  "slug": "aspectj",
+  "name": "AspectJ",
+  "category": "standard",
+  "tags": [
+    "multithreaded",
+    "garbage_collected",
+    "jit",
+    "standard_library"
+  ],
+  "entry": "Test.aj",
+  "codeEntry": "Code.aj",
+  "testEntry": "Test.aj",
+  "artifactFile": "Test.class",
+  "versionCommand": [
+    "ajc",
+    "-version"
+  ],
+  "buildCommand": [
+    "ajc",
+    "-d",
+    "{buildDirectory}",
+    "{source}"
+  ],
+  "runCommand": [
+    "java",
+    "-cp",
+    "{buildDirectory}",
+    "Test"
+  ]
+}

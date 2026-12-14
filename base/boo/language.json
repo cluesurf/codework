@@ -1,0 +1,27 @@
+{
+  "slug": "boo",
+  "name": "Boo",
+  "category": "standard",
+  "tags": [
+    "multithreaded",
+    "garbage_collected",
+    "jit",
+    "standard_library"
+  ],
+  "entry": "test.boo",
+  "codeEntry": "code.boo",
+  "testEntry": "test.boo",
+  "versionCommand": [
+    "booc",
+    "-version"
+  ],
+  "buildCommand": [
+    "booc",
+    "-o:{artifact}",
+    "{source}"
+  ],
+  "runCommand": [
+    "mono",
+    "{artifact}"
+  ]
+}

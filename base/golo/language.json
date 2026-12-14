@@ -1,0 +1,24 @@
+{
+  "slug": "golo",
+  "name": "Golo",
+  "category": "standard",
+  "tags": [
+    "multithreaded",
+    "garbage_collected",
+    "jit",
+    "standard_library"
+  ],
+  "entry": "test.golo",
+  "codeEntry": "code.golo",
+  "testEntry": "test.golo",
+  "versionCommand": [
+    "golo",
+    "version"
+  ],
+  "runCommand": [
+    "golo",
+    "golo",
+    "--files",
+    "{source}"
+  ]
+}

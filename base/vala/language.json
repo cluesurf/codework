@@ -1,0 +1,28 @@
+{
+  "slug": "vala",
+  "name": "Vala",
+  "category": "standard",
+  "tags": [
+    "multithreaded",
+    "reference_counted",
+    "aot",
+    "standard_library"
+  ],
+  "entry": "test.vala",
+  "codeEntry": "code.vala",
+  "testEntry": "test.vala",
+  "versionCommand": [
+    "valac",
+    "--version"
+  ],
+  "buildCommand": [
+    "valac",
+    "-O2",
+    "{source}",
+    "-o",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "slug": "austral",
+  "name": "Austral",
+  "category": "standard",
+  "tags": [
+    "single_threaded",
+    "linear",
+    "aot",
+    "standard_library"
+  ],
+  "entry": "Test.aum",
+  "codeEntry": "Code.aum",
+  "testEntry": "Test.aum",
+  "versionCommand": [
+    "austral",
+    "version"
+  ],
+  "buildCommand": [
+    "austral",
+    "compile",
+    "{source}",
+    "--entrypoint=Test:main",
+    "--output={artifact}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

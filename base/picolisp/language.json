@@ -1,0 +1,26 @@
+{
+  "slug": "picolisp",
+  "name": "PicoLisp",
+  "category": "standard",
+  "tags": [
+    "functional",
+    "lisp",
+    "garbage_collected",
+    "interpreted",
+    "standard_library"
+  ],
+  "entry": "test.l",
+  "codeEntry": "code.l",
+  "testEntry": "test.l",
+  "versionCommand": [
+    "pil",
+    "-version",
+    "+",
+    "-bye"
+  ],
+  "runCommand": [
+    "pil",
+    "{source}",
+    "+"
+  ]
+}

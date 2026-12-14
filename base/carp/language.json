@@ -1,0 +1,26 @@
+{
+  "slug": "carp",
+  "name": "Carp",
+  "category": "standard",
+  "tags": [
+    "single_threaded",
+    "ownership",
+    "aot",
+    "standard_library"
+  ],
+  "entry": "test.carp",
+  "codeEntry": "code.carp",
+  "testEntry": "test.carp",
+  "versionCommand": [
+    "carp",
+    "--version"
+  ],
+  "buildCommand": [
+    "carp",
+    "-b",
+    "{source}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

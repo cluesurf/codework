@@ -1,0 +1,31 @@
+{
+  "slug": "cython",
+  "name": "Cython",
+  "category": "standard",
+  "tags": [
+    "aot",
+    "native",
+    "python",
+    "reference_counted",
+    "multithreaded",
+    "standard_library"
+  ],
+  "entry": "test.pyx",
+  "codeEntry": "code.pyx",
+  "testEntry": "test.pyx",
+  "versionCommand": [
+    "cython",
+    "--version"
+  ],
+  "buildCommand": [
+    "cython",
+    "-3",
+    "--embed",
+    "-o",
+    "{buildDirectory}/program.c",
+    "{source}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

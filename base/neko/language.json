@@ -1,0 +1,29 @@
+{
+  "slug": "neko",
+  "name": "Neko",
+  "category": "standard",
+  "tags": [
+    "single_threaded",
+    "garbage_collected",
+    "jit",
+    "standard_library"
+  ],
+  "entry": "test.neko",
+  "codeEntry": "code.neko",
+  "testEntry": "test.neko",
+  "artifactFile": "test.n",
+  "versionCommand": [
+    "neko",
+    "-version"
+  ],
+  "buildCommand": [
+    "nekoc",
+    "-o",
+    "{buildDirectory}",
+    "{source}"
+  ],
+  "runCommand": [
+    "neko",
+    "{artifact}"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "slug": "vim-script",
+  "name": "Vim script",
+  "category": "specialized",
+  "tags": [
+    "single_threaded",
+    "interpreted",
+    "bytecode_vm",
+    "reference_counted",
+    "editor"
+  ],
+  "entry": "test.vim",
+  "codeEntry": "code.vim",
+  "testEntry": "test.vim",
+  "versionCommand": [
+    "vim",
+    "--version"
+  ],
+  "runCommand": [
+    "vim",
+    "-Nu",
+    "NONE",
+    "-es",
+    "-S",
+    "{source}",
+    "-c",
+    "qall!"
+  ]
+}

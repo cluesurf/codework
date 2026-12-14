@@ -1,0 +1,30 @@
+{
+  "slug": "lfe",
+  "name": "LFE",
+  "category": "standard",
+  "tags": [
+    "functional",
+    "lisp",
+    "beam",
+    "erlang",
+    "multithreaded",
+    "garbage_collected",
+    "standard_library"
+  ],
+  "entry": "test.lfe",
+  "codeEntry": "code.lfe",
+  "testEntry": "test.lfe",
+  "versionCommand": [
+    "lfe",
+    "-eval",
+    "(io:format \"~s~n\" (list (lfe_io:format1 \"~p\" (list (application:get_key 'lfe 'vsn)))))",
+    "-noshell",
+    "-s",
+    "init",
+    "stop"
+  ],
+  "runCommand": [
+    "lfescript",
+    "{source}"
+  ]
+}

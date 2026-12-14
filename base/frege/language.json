@@ -1,0 +1,35 @@
+{
+  "slug": "frege",
+  "name": "Frege",
+  "category": "standard",
+  "tags": [
+    "functional",
+    "garbage_collected",
+    "multithreaded",
+    "jit",
+    "standard_library"
+  ],
+  "entry": "Test.fr",
+  "codeEntry": "Code.fr",
+  "testEntry": "Test.fr",
+  "versionCommand": [
+    "java",
+    "-jar",
+    "fregec.jar",
+    "-version"
+  ],
+  "buildCommand": [
+    "java",
+    "-jar",
+    "fregec.jar",
+    "-d",
+    "{buildDirectory}",
+    "{source}"
+  ],
+  "runCommand": [
+    "java",
+    "-cp",
+    "{buildDirectory}:fregec.jar",
+    "Test"
+  ]
+}

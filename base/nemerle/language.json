@@ -1,0 +1,27 @@
+{
+  "slug": "nemerle",
+  "name": "Nemerle",
+  "category": "standard",
+  "tags": [
+    "multithreaded",
+    "garbage_collected",
+    "jit",
+    "standard_library"
+  ],
+  "entry": "test.n",
+  "codeEntry": "code.n",
+  "testEntry": "test.n",
+  "versionCommand": [
+    "ncc",
+    "-version"
+  ],
+  "buildCommand": [
+    "ncc",
+    "{source}",
+    "-out:{artifact}"
+  ],
+  "runCommand": [
+    "mono",
+    "{artifact}"
+  ]
+}
