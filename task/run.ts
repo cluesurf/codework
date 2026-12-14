@@ -2,7 +2,7 @@
  * Unified verification and benchmark runner for deck/codework/.
  *
  * Usage:
- *   node task/run.ts [--lang <slug>] [--bench <id>] [--profile verify|bench] [--runs <n>] [--out <json>]
+ *   node task/run.ts [--language <slug>] [--benchmark <id>] [--profile verify|bench] [--runs <n>] [--iterations <k>] [--output <json>]
  */
 
 import fs from 'node:fs'
@@ -30,6 +30,8 @@ export interface LanguageManifest {
   category: 'standard' | 'idiomatic' | 'optimized'
   tags: string[]
   entry: string
+  codeEntry?: string
+  testEntry?: string
   extraFiles?: string[]
   versionCommand: string[]
   buildCommand?: string[]
@@ -45,7 +47,9 @@ export interface BenchmarkReport {
   buildMs?: number
   artifactBytes?: number
   source?: SourceMetrics
+  codeSource?: SourceMetrics
   timing?: TimingStats
+  iterations?: number
   casesPassed?: number
   casesTotal?: number
   error?: string
@@ -137,18 +141,29 @@ async function execCommand(
   })
 }
 
-async function runBenchmarkForLanguage(opts: {
-  rootDir: string
+async function runBenchmarkForLanguage(options: {
+  rootDirectory: string
   manifest: LanguageManifest
   toolchainVersion: string
   benchmark: BenchmarkId
   fixtures: GeneratedFixtures
   profile: 'verify' | 'bench'
   runs: number
+  iterations: number
 }): Promise<BenchmarkReport> {
-  const { rootDir, manifest, toolchainVersion, benchmark, fixtures, profile, runs } = opts
-  const benchDir = path.join(rootDir, 'base', manifest.slug, benchmark)
-  const sourcePath = path.join(benchDir, manifest.entry)
+  const { rootDirectory, manifest, toolchainVersion, benchmark, fixtures, profile, runs, iterations } = options
+  const benchmarkDirectory = path.join(rootDirectory, 'base', manifest.slug, benchmark)
+  const testEntryPath = manifest.testEntry
+    ? path.join(benchmarkDirectory, manifest.testEntry)
+    : null
+  const codeEntryPath = manifest.codeEntry
+    ? path.join(benchmarkDirectory, manifest.codeEntry)
+    : null
+  const legacyEntryPath = path.join(benchmarkDirectory, manifest.entry)
+  const sourcePath =
+    testEntryPath && fs.existsSync(testEntryPath) ? testEntryPath : legacyEntryPath
+  const pureCodePath =
+    codeEntryPath && fs.existsSync(codeEntryPath) ? codeEntryPath : null
 
   if (!fs.existsSync(sourcePath)) {
     return {
@@ -160,28 +175,37 @@ async function runBenchmarkForLanguage(opts: {
     }
   }
 
-  const buildDir = path.join(rootDir, 'tmp', 'build', manifest.slug, benchmark)
-  fs.mkdirSync(buildDir, { recursive: true })
+  const buildDirectory = path.join(rootDirectory, 'tmp', 'build', manifest.slug, benchmark)
+  fs.mkdirSync(buildDirectory, { recursive: true })
 
-  const artifactPath = path.join(buildDir, manifest.artifactFile ?? 'program')
+  const artifactPath = path.join(buildDirectory, manifest.artifactFile ?? 'program')
   const templateVars: Record<string, string> = {
     source: sourcePath,
-    benchDir,
-    buildDir,
+    code: pureCodePath ?? sourcePath,
+    benchDir: benchmarkDirectory,
+    benchmarkDirectory,
+    buildDir: buildDirectory,
+    buildDirectory,
     artifact: artifactPath,
-    rootDir,
+    rootDir: rootDirectory,
+    rootDirectory,
   }
 
   const sourceFiles = [
+    ...(pureCodePath ? [pureCodePath] : []),
     sourcePath,
-    ...(manifest.extraFiles ?? []).map(f => path.join(benchDir, f)).filter(p => fs.existsSync(p)),
+    ...(manifest.extraFiles ?? [])
+      .map(file => path.join(benchmarkDirectory, file))
+      .filter(filePath => fs.existsSync(filePath)),
   ]
-  const sourceMetrics = measureSource(sourceFiles)
+  const uniqueSourceFiles = [...new Set(sourceFiles)]
+  const sourceMetrics = measureSource(uniqueSourceFiles)
+  const codeSourceMetrics = pureCodePath ? measureSource([pureCodePath]) : undefined
 
   let buildMs = 0
   if (manifest.buildCommand && manifest.buildCommand.length > 0) {
     const cmd = expandTemplate(manifest.buildCommand, templateVars)
-    const buildRes = await execCommand(cmd, benchDir, 90_000, false)
+    const buildRes = await execCommand(cmd, benchmarkDirectory, 90_000, false)
     buildMs = Number(buildRes.elapsedMs.toFixed(2))
     if (buildRes.status !== 0) {
       return {
@@ -191,6 +215,7 @@ async function runBenchmarkForLanguage(opts: {
         toolchainVersion,
         buildMs,
         source: sourceMetrics,
+        codeSource: codeSourceMetrics,
         error: `Build failed (exit ${buildRes.status}): ${buildRes.stderr.slice(0, 600)}`,
       }
     }
@@ -200,7 +225,8 @@ async function runBenchmarkForLanguage(opts: {
   const baseRunCmd = expandTemplate(manifest.runCommand, templateVars)
 
   const runOnce = async (args: string[], measureRss: boolean) => {
-    return await execCommand([...baseRunCmd, ...args], benchDir, 45_000, measureRss)
+    const extraArgs = iterations > 1 && pureCodePath ? ['--iterations', String(iterations)] : []
+    return await execCommand([...baseRunCmd, ...args, ...extraArgs], benchmarkDirectory, 45_000, measureRss)
   }
 
   let casesPassed = 0
@@ -331,7 +357,7 @@ async function runBenchmarkForLanguage(opts: {
     const inputPath = profile === 'bench' ? fixtures.imageBenchPath : fixtures.imageVerifyPath
     const outW = profile === 'bench' ? 128 : 48
     const outH = profile === 'bench' ? 128 : 48
-    const outputPgm = path.join(buildDir, 'output.pgm')
+    const outputPgm = path.join(buildDirectory, 'output.pgm')
     for (let r = 0; r < runs; r++) {
       const err = await checkCase(
         [inputPath, outputPgm, String(outW), String(outH), '2'],
@@ -350,72 +376,86 @@ async function runBenchmarkForLanguage(opts: {
     buildMs,
     artifactBytes,
     source: sourceMetrics,
+    codeSource: codeSourceMetrics,
     timing: summarizeTimings(samplesMs, peakRssKb),
+    iterations,
     casesPassed,
     casesTotal,
   }
 }
 
-function parseCliArgs(argv: readonly string[]) {
-  let langFilter: string | null = null
-  let benchFilter: string | null = null
+function parseCliArguments(argv: readonly string[]) {
+  let languageFilter: string | null = null
+  let benchmarkFilter: string | null = null
   let profile: 'verify' | 'bench' = 'verify'
   let runs = 1
-  let outPath: string | null = null
+  let iterations = 1
+  let outputPath: string | null = null
 
   for (let i = 0; i < argv.length; i++) {
-    const arg = argv[i]!
-    if (arg === '--lang' && argv[i + 1]) langFilter = argv[++i]!
-    else if (arg === '--bench' && argv[i + 1]) benchFilter = argv[++i]!
-    else if (arg === '--profile' && (argv[i + 1] === 'verify' || argv[i + 1] === 'bench')) {
+    const argument = argv[i]!
+    if (argument === '--language' && argv[i + 1]) languageFilter = argv[++i]!
+    else if (argument === '--benchmark' && argv[i + 1]) benchmarkFilter = argv[++i]!
+    else if (argument === '--profile' && (argv[i + 1] === 'verify' || argv[i + 1] === 'bench')) {
       profile = argv[++i] as 'verify' | 'bench'
-    } else if (arg === '--runs' && argv[i + 1]) {
+    } else if (argument === '--runs' && argv[i + 1]) {
       runs = Math.max(1, Number(argv[++i]))
-    } else if (arg === '--out' && argv[i + 1]) {
-      outPath = argv[++i]!
+    } else if (argument === '--iterations' && argv[i + 1]) {
+      iterations = Math.max(1, Number(argv[++i]))
+    } else if (argument === '--output' && argv[i + 1]) {
+      outputPath = argv[++i]!
     }
   }
-  return { langFilter, benchFilter, profile, runs, outPath }
+  return { languageFilter, benchmarkFilter, profile, runs, iterations, outputPath }
 }
 
 async function main() {
-  const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-  const { langFilter, benchFilter, profile, runs, outPath } = parseCliArgs(process.argv.slice(2))
-  const fixtures = ensureFixtures(rootDir)
+  const rootDirectory = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+  const { languageFilter, benchmarkFilter, profile, runs, iterations, outputPath } =
+    parseCliArguments(process.argv.slice(2))
+  const fixtures = ensureFixtures(rootDirectory)
 
-  const baseDir = path.join(rootDir, 'base')
-  if (!fs.existsSync(baseDir)) {
-    console.error(`No language directories found at ${baseDir}`)
+  const baseDirectory = path.join(rootDirectory, 'base')
+  if (!fs.existsSync(baseDirectory)) {
+    console.error(`No language directories found at ${baseDirectory}`)
     process.exit(1)
   }
 
-  const languageDirs = fs
-    .readdirSync(baseDir)
-    .filter(name => fs.existsSync(path.join(baseDir, name, 'language.json')))
-    .filter(name => !langFilter || name === langFilter)
+  const languageDirectories = fs
+    .readdirSync(baseDirectory)
+    .filter(name => fs.existsSync(path.join(baseDirectory, name, 'language.json')))
+    .filter(name => !languageFilter || name === languageFilter)
     .sort()
 
-  const selectedBenchmarks = BENCHMARKS.filter(b => !benchFilter || b === benchFilter)
+  const selectedBenchmarks = BENCHMARKS.filter(b => !benchmarkFilter || b === benchmarkFilter)
   const reports: BenchmarkReport[] = []
   let failures = 0
   let passed = 0
   let missingToolchains = 0
 
-  for (const lang of languageDirs) {
-    const manifestPath = path.join(baseDir, lang, 'language.json')
+  for (const language of languageDirectories) {
+    const manifestPath = path.join(baseDirectory, language, 'language.json')
     const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8')) as LanguageManifest
     const probe = probeToolchain(manifest.versionCommand)
 
     if (!probe.ok) {
       missingToolchains++
-      console.log(`[${lang}] toolchain_missing (${manifest.versionCommand.join(' ')})`)
+      console.log(`[${language}] toolchain_missing (${manifest.versionCommand.join(' ')})`)
       for (const benchmark of selectedBenchmarks) {
-        const sourcePath = path.join(baseDir, lang, benchmark, manifest.entry)
+        const testPath = manifest.testEntry
+          ? path.join(baseDirectory, language, benchmark, manifest.testEntry)
+          : null
+        const codePath = manifest.codeEntry
+          ? path.join(baseDirectory, language, benchmark, manifest.codeEntry)
+          : null
+        const legacyPath = path.join(baseDirectory, language, benchmark, manifest.entry)
+        const sourcePath = testPath && fs.existsSync(testPath) ? testPath : legacyPath
         reports.push({
-          language: lang,
+          language,
           benchmark,
           status: fs.existsSync(sourcePath) ? 'toolchain_missing' : 'missing_implementation',
           source: fs.existsSync(sourcePath) ? measureSource([sourcePath]) : undefined,
+          codeSource: codePath && fs.existsSync(codePath) ? measureSource([codePath]) : undefined,
         })
       }
       continue
@@ -424,21 +464,23 @@ async function main() {
     console.log(`\n=== ${manifest.name} (${probe.version}) ===`)
     for (const benchmark of selectedBenchmarks) {
       const report = await runBenchmarkForLanguage({
-        rootDir,
+        rootDirectory,
         manifest,
         toolchainVersion: probe.version,
         benchmark,
         fixtures,
         profile,
         runs,
+        iterations,
       })
       reports.push(report)
       if (report.status === 'pass') {
         passed++
         const buildStr = report.buildMs ? `build ${report.buildMs}ms` : 'no-build'
         const rssStr = report.timing?.peakRssKb ? `${report.timing.peakRssKb}KB` : '-'
+        const lineCount = report.codeSource?.nonEmptyLines ?? report.source?.nonEmptyLines ?? 0
         console.log(
-          `  PASS  ${benchmark.padEnd(26)} ${String(report.timing?.medianMs ?? 0).padStart(7)}ms  ${buildStr.padEnd(14)} rss ${rssStr.padStart(8)}  lines ${String(report.source?.nonEmptyLines ?? 0).padStart(4)}`,
+          `  PASS  ${benchmark.padEnd(26)} ${String(report.timing?.medianMs ?? 0).padStart(7)}ms  ${buildStr.padEnd(14)} rss ${rssStr.padStart(8)}  lines ${String(lineCount).padStart(4)}`,
         )
       } else {
         failures++
@@ -449,16 +491,17 @@ async function main() {
 
   console.log(`\nSummary: ${passed} passed, ${failures} failed, ${missingToolchains} toolchain(s) not installed locally`)
 
-  if (outPath) {
-    fs.mkdirSync(path.dirname(outPath), { recursive: true })
+  if (outputPath) {
+    fs.mkdirSync(path.dirname(outputPath), { recursive: true })
     fs.writeFileSync(
-      outPath,
+      outputPath,
       JSON.stringify(
         {
           generatedAt: new Date().toISOString(),
           platform: `${process.platform}-${process.arch}`,
           profile,
           runs,
+          iterations,
           reports,
         },
         null,
@@ -466,7 +509,7 @@ async function main() {
       ) + '\n',
       'utf8',
     )
-    console.log(`Report written: ${outPath}`)
+    console.log(`Report written: ${outputPath}`)
   }
 
   if (failures > 0) process.exit(1)

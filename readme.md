@@ -23,7 +23,7 @@ Eight benchmarks cover the major capability axes of modern programming languages
 
 All top-level directories follow ClueSurf 4-letter naming:
 
-- `base/<lang>/` — One directory per language containing `language.json` and the 8 benchmark folders (`01-hello-world/` through `08-image-processing/`).
+- `base/<language>/` — One directory per language containing `language.json` and the 8 benchmark folders (`01-hello-world/` through `08-image-processing/`). Each benchmark folder separates the pure algorithm (`code.<ext>`, displayed on `code.surf` and measured separately in `codeSource`) from the runnable CLI harness (`test.<ext>`, which imports `code.<ext>`, parses arguments, supports `--iterations <k>`, and prints verified output). Legacy single-file `main.<ext>` entries remain supported during migration.
 - `code/hello-world/` — Cross-language Hello World corpus (1,000+ languages) with deterministic `index.json` manifest for syntax testing and `code.surf` catalog seeding.
 - `code/hello-world-run/` — Cross-language Hello World corpus with per-language `extension` and `run_command` metadata.
 - `code/polyglot-code/` — Compact 27-language side-by-side comparison solving the same three tasks (greeting, Fibonacci, recursive factorial).
@@ -37,15 +37,15 @@ All top-level directories follow ClueSurf 4-letter naming:
 Requires Node 24+ (or `tsx`) and whichever language toolchains you want to verify locally. Missing toolchains are reported honestly as `toolchain_missing`.
 
 ```bash
-# Verify correctness across every installed toolchain on default validation sizes
+# Verify correctness on a reserved build host (never run timed benchmarks on the laptop)
 node /Users/lancepollard/base/crew/cluesurf/deck/codework/task/run.ts
 
 # Verify one language or one benchmark
-node /Users/lancepollard/base/crew/cluesurf/deck/codework/task/run.ts --lang rust
-node /Users/lancepollard/base/crew/cluesurf/deck/codework/task/run.ts --lang typescript --bench 08-image-processing
+node /Users/lancepollard/base/crew/cluesurf/deck/codework/task/run.ts --language rust
+node /Users/lancepollard/base/crew/cluesurf/deck/codework/task/run.ts --language typescript --benchmark 08-image-processing
 
-# Run timed repetitions and write JSON report into tmp/
-node /Users/lancepollard/base/crew/cluesurf/deck/codework/task/run.ts --runs 5 --profile bench --out /Users/lancepollard/base/crew/cluesurf/deck/codework/tmp/report.json
+# Run timed repetitions (optionally with steady-state --iterations) and write JSON report into tmp/
+node /Users/lancepollard/base/crew/cluesurf/deck/codework/task/run.ts --runs 5 --iterations 10 --profile bench --output /Users/lancepollard/base/crew/cluesurf/deck/codework/tmp/report.json
 ```
 
 ## Acknowledgments
