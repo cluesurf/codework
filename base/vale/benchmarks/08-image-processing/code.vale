@@ -1,0 +1,201 @@
+import stdlib.*;
+import stdlib.collections.list.*;
+import stdlib.math.*;
+
+struct P6Header {
+  width int;
+  height int;
+  offset int;
+}
+
+struct ImageResult {
+  width int;
+  height int;
+  min_byte int;
+  max_byte int;
+  mean float;
+  sum i64;
+  pixels Array<mut, int>;
+}
+
+func clampInt(v int, lo int, hi int) int {
+  if (v < lo) {
+    return lo;
+  }
+  if (v > hi) {
+    return hi;
+  }
+  return v;
+}
+
+func isPpmSpace(b int) bool {
+  return b == 32 or b == 9 or b == 10 or b == 13;
+}
+
+func parseP6Header(raw &List<int>) P6Header {
+  n = raw.len();
+  i = 0;
+  tokens = List<str>();
+
+  while (tokens.len() < 4 and i < n) {
+    while (i < n and isPpmSpace(raw.get(i))) {
+      set i = i + 1;
+    }
+    if (i < n and raw.get(i) == 35) {
+      while (i < n and raw.get(i) != 10) {
+        set i = i + 1;
+      }
+      continue;
+    }
+    tok = "";
+    while (i < n and not isPpmSpace(raw.get(i)) and raw.get(i) != 35) {
+      set tok = tok + str(fromAscii(raw.get(i)));
+      set i = i + 1;
+    }
+    if (tok.len() > 0) {
+      tokens.add(tok);
+    }
+  }
+
+  w = int(tokens.get(1)).get();
+  h = int(tokens.get(2)).get();
+  return P6Header(w, h, i + 1);
+}
+
+func processImage(raw &List<int>, out_w int, out_h int) ImageResult {
+  header = parseP6Header(raw);
+  in_w = header.width;
+  in_h = header.height;
+  in_count = in_w * in_h;
+
+  gray = Array<mut, float>(in_count, &!{ 0.0 });
+  i = 0;
+  while (i < in_count) {
+    p = header.offset + i * 3;
+    r = float(raw.get(p));
+    g = float(raw.get(p + 1));
+    b = float(raw.get(p + 2));
+    set gray[i] = 0.299 * r + 0.587 * g + 0.114 * b;
+    set i = i + 1;
+  }
+
+  out_count = out_w * out_h;
+  resized = Array<mut, float>(out_count, &!{ 0.0 });
+
+  dy = 0;
+  while (dy < out_h) {
+    sy = if (out_h > 1) { float(dy * (in_h - 1)) / float(out_h - 1) } else { 0.0 };
+    y0 = int(floor(sy));
+    y1 = if (y0 + 1 < in_h - 1) { y0 + 1 } else { in_h - 1 };
+    fy = sy - float(y0);
+    dx = 0;
+    while (dx < out_w) {
+      sx = if (out_w > 1) { float(dx * (in_w - 1)) / float(out_w - 1) } else { 0.0 };
+      x0 = int(floor(sx));
+      x1 = if (x0 + 1 < in_w - 1) { x0 + 1 } else { in_w - 1 };
+      fx = sx - float(x0);
+
+      v00 = gray[y0 * in_w + x0];
+      v10 = gray[y0 * in_w + x1];
+      v01 = gray[y1 * in_w + x0];
+      v11 = gray[y1 * in_w + x1];
+
+      set resized[dy * out_w + dx] =
+        (1.0 - fx) * (1.0 - fy) * v00 +
+        fx * (1.0 - fy) * v10 +
+        (1.0 - fx) * fy * v01 +
+        fx * fy * v11;
+      set dx = dx + 1;
+    }
+    set dy = dy + 1;
+  }
+
+  weights = [#5](1.0, 4.0, 6.0, 4.0, 1.0);
+  blurred = Array<mut, float>(out_count, &!{ 0.0 });
+  max_x = out_w - 1;
+  max_y = out_h - 1;
+
+  y = 0;
+  while (y < out_h) {
+    x = 0;
+    while (x < out_w) {
+      acc = 0.0;
+      ky = -2;
+      while (ky <= 2) {
+        sy = clampInt(y + ky, 0, max_y);
+        wy = weights[ky + 2];
+        kx = -2;
+        while (kx <= 2) {
+          sx = clampInt(x + kx, 0, max_x);
+          set acc = acc + resized[sy * out_w + sx] * wy * weights[kx + 2];
+          set kx = kx + 1;
+        }
+        set ky = ky + 1;
+      }
+      set blurred[y * out_w + x] = acc / 256.0;
+      set x = x + 1;
+    }
+    set y = y + 1;
+  }
+
+  edges = Array<mut, float>(out_count, &!{ 0.0 });
+  min_val = 1.0e300;
+  max_val = -1.0e300;
+
+  set y = 0;
+  while (y < out_h) {
+    ym1 = clampInt(y - 1, 0, max_y) * out_w;
+    y0 = y * out_w;
+    yp1 = clampInt(y + 1, 0, max_y) * out_w;
+    x = 0;
+    while (x < out_w) {
+      xm1 = clampInt(x - 1, 0, max_x);
+      xp1 = clampInt(x + 1, 0, max_x);
+
+      gx =
+        -blurred[ym1 + xm1] + blurred[ym1 + xp1] -
+        2.0 * blurred[y0 + xm1] + 2.0 * blurred[y0 + xp1] -
+        blurred[yp1 + xm1] + blurred[yp1 + xp1];
+      gy =
+        -blurred[ym1 + xm1] - 2.0 * blurred[ym1 + x] - blurred[ym1 + xp1] +
+        blurred[yp1 + xm1] + 2.0 * blurred[yp1 + x] + blurred[yp1 + xp1];
+
+      mag = fsqrt(gx * gx + gy * gy);
+      set edges[y0 + x] = mag;
+      if (mag < min_val) {
+        set min_val = mag;
+      }
+      if (mag > max_val) {
+        set max_val = mag;
+      }
+      set x = x + 1;
+    }
+    set y = y + 1;
+  }
+
+  span = max_val - min_val;
+  pixels = Array<mut, int>(out_count, &!{ 0 });
+  min_byte = 255;
+  max_byte = 0;
+  sum = 0i64;
+
+  set i = 0;
+  while (i < out_count) {
+    val = 0;
+    if (span >= 1.0e-12) {
+      set val = clampInt(int(floor((edges[i] - min_val) * 255.0 / span + 0.5)), 0, 255);
+    }
+    set pixels[i] = val;
+    if (val < min_byte) {
+      set min_byte = val;
+    }
+    if (val > max_byte) {
+      set max_byte = val;
+    }
+    set sum = sum + i64(val);
+    set i = i + 1;
+  }
+
+  mean = float(sum) / float(out_count);
+  return ImageResult(out_w, out_h, min_byte, max_byte, mean, sum, pixels);
+}

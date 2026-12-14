@@ -1,0 +1,207 @@
+type JobInput = JobInput Text Nat
+
+type Outcome
+  = JOk Int
+  | JHttpError Nat
+  | JTimeout
+
+type JobResult = JobResult Text Outcome
+
+isWsChar : Char -> Boolean
+isWsChar c = c == ?  || c == ?\t || c == ?\n || c == ?\r
+
+splitWhitespace : Text -> [Text]
+splitWhitespace s =
+  go cs cur acc = match cs with
+    [] ->
+      res = match cur with
+        [] -> acc
+        _ -> fromCharList (List.reverse cur) +: acc
+      List.reverse res
+    c +: rest ->
+      if isWsChar c then
+        nextAcc = match cur with
+          [] -> acc
+          _ -> fromCharList (List.reverse cur) +: acc
+        go rest [] nextAcc
+      else
+        go rest (c +: cur) acc
+  go (toCharList s) [] []
+
+parseJobs : Text -> [JobInput]
+parseJobs text =
+  go lines acc = match lines with
+    [] -> List.reverse acc
+    raw +: rest ->
+      line = Text.trim raw
+      isComment = match toCharList line with
+        ?# +: _ -> true
+        _ -> false
+      if Text.isEmpty line || isComment then go rest acc
+      else
+        match splitWhitespace line with
+          jid +: tRaw +: _ ->
+            match Nat.fromText tRaw with
+              Some t -> go rest (JobInput.JobInput jid t +: acc)
+              None -> go rest acc
+          _ -> go rest acc
+  go (Text.split ?\n text) []
+
+percentEncode : Text -> Text
+percentEncode s =
+  hexDigit n =
+    if n < 10 then Char.fromNat (48 + n)
+    else Char.fromNat (55 + n)
+  isSafe b =
+    (b >= 65 && b <= 90) || (b >= 97 && b <= 122) ||
+    (b >= 48 && b <= 57) || b == 45 || b == 95 || b == 46 || b == 126
+  go bs acc = match bs with
+    [] -> fromCharList (List.reverse acc)
+    b +: rest ->
+      if isSafe b then go rest (Char.fromNat b +: acc)
+      else
+        hi = hexDigit (b / 16)
+        lo = hexDigit (Nat.mod b 16)
+        go rest (lo +: hi +: ?% +: acc)
+  go (Bytes.toList (Text.toUtf8 s)) []
+
+parseBaseUrl : Text -> (Text, Text, Text)
+parseBaseUrl raw =
+  noScheme =
+    if Text.take 7 raw == "http://" then Text.drop 7 raw
+    else raw
+  (hostPort, basePath) = match Text.split ?/ noScheme with
+    [] -> ("127.0.0.1", "")
+    hp +: pathParts ->
+      nonEmpty = List.filter (p -> not (Text.isEmpty p)) pathParts
+      bp = if List.isEmpty nonEmpty then "" else "/" ++ Text.join "/" nonEmpty
+      (hp, bp)
+  (host, port) = match Text.split ?: hostPort with
+    [h, p] -> (h, p)
+    [h] -> (h, "80")
+    _ -> ("127.0.0.1", "80")
+  (host, port, basePath)
+
+findHeaderEnd : [Nat] -> Nat -> Optional (Nat, Nat)
+findHeaderEnd bs idx = match bs with
+  13 +: 10 +: 13 +: 10 +: _ -> Some (idx, 4)
+  10 +: 10 +: _ -> Some (idx, 2)
+  _ +: rest -> findHeaderEnd rest (idx + 1)
+  [] -> None
+
+parseHttpStatus : Text -> Optional Nat
+parseHttpStatus header =
+  firstLine = match Text.split ?\n header with
+    h +: _ -> Text.trim h
+    [] -> ""
+  match splitWhitespace firstLine with
+    _ +: codeText +: _ -> Nat.fromText codeText
+    _ -> None
+
+executeHttpJob : Text -> Text -> Text -> JobInput ->{IO} JobResult
+executeHttpJob host port basePath (JobInput.JobInput jid _) =
+  attempt = do
+    sock = IO.clientSocket (HostName.HostName host) (ServiceName.ServiceName port)
+    path = basePath ++ "/job/" ++ percentEncode jid
+    req =
+      "GET " ++ path ++ " HTTP/1.1\r\n" ++
+      "Host: " ++ host ++ ":" ++ port ++ "\r\n" ++
+      "Connection: close\r\n\r\n"
+    Socket.send sock (Text.toUtf8 req)
+    readLoop acc =
+      chunk = Socket.receive sock
+      if Bytes.size chunk == 0 then acc
+      else readLoop (acc Bytes.++ chunk)
+    raw = readLoop Bytes.empty
+    Socket.close sock
+    rawBytes = Bytes.toList raw
+    match findHeaderEnd rawBytes 0 with
+      None -> JobResult.JobResult jid Outcome.JTimeout
+      Some (hdrLen, sepLen) ->
+        hdrText = Text.fromUtf8 (Bytes.fromList (List.take hdrLen rawBytes))
+        bodyText = Text.trim (Text.fromUtf8 (Bytes.fromList (List.drop (hdrLen + sepLen) rawBytes)))
+        match parseHttpStatus hdrText with
+          None -> JobResult.JobResult jid Outcome.JTimeout
+          Some 200 ->
+            match Int.fromText bodyText with
+              Some v -> JobResult.JobResult jid (Outcome.JOk v)
+              None -> JobResult.JobResult jid Outcome.JTimeout
+          Some code -> JobResult.JobResult jid (Outcome.JHttpError code)
+  match catch attempt with
+    Left _ -> JobResult.JobResult jid Outcome.JTimeout
+    Right r -> r
+
+runJobWithTimeout : Text -> Text -> Text -> JobInput ->{IO} JobResult
+runJobWithTimeout host port basePath job =
+  (JobInput.JobInput jid timeoutMs) = job
+  outVar = MVar.newEmpty ()
+  _ = IO.forkComp do
+    res = executeHttpJob host port basePath job
+    _ = MVar.tryPut outVar res
+    ()
+  _ = IO.forkComp do
+    sleepMicroseconds (timeoutMs * 1000)
+    _ = MVar.tryPut outVar (JobResult.JobResult jid Outcome.JTimeout)
+    ()
+  MVar.take outVar
+
+mergeResults : [JobResult] -> [JobResult] -> [JobResult]
+mergeResults xs ys = match (xs, ys) with
+  ([], _) -> ys
+  (_, []) -> xs
+  (x +: xr, y +: yr) ->
+    (JobResult.JobResult xid _) = x
+    (JobResult.JobResult yid _) = y
+    if xid <= yid then x +: mergeResults xr ys
+    else y +: mergeResults xs yr
+
+sortResults : [JobResult] -> [JobResult]
+sortResults xs =
+  n = List.size xs
+  if n <= 1 then xs
+  else
+    half = n / 2
+    mergeResults (sortResults (List.take half xs)) (sortResults (List.drop half xs))
+
+runConcurrentBatch : Text -> [JobInput] -> Nat ->{IO} [JobResult]
+runConcurrentBatch baseUrl jobs conc =
+  (host, port, basePath) = parseBaseUrl baseUrl
+  workerCount = Nat.min conc (List.size jobs)
+
+  results =
+    if workerCount == 0 then []
+    else
+      queueVar = MVar.new jobs
+      resultsVar = MVar.new []
+      doneVar = MVar.newEmpty ()
+
+      workerLoop _ =
+        q = MVar.take queueVar
+        match q with
+          [] ->
+            MVar.put queueVar []
+            MVar.put doneVar ()
+          job +: rest ->
+            MVar.put queueVar rest
+            r = runJobWithTimeout host port basePath job
+            rs = MVar.take resultsVar
+            MVar.put resultsVar (r +: rs)
+            workerLoop ()
+
+      spawnWorkers remaining =
+        if remaining == 0 then ()
+        else
+          _ = IO.forkComp do workerLoop ()
+          spawnWorkers (Nat.drop remaining 1)
+
+      waitWorkers remaining =
+        if remaining == 0 then ()
+        else
+          _ = MVar.take doneVar
+          waitWorkers (Nat.drop remaining 1)
+
+      spawnWorkers workerCount
+      waitWorkers workerCount
+      MVar.take resultsVar
+
+  sortResults results

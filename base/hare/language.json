@@ -4,6 +4,8 @@
   "category": "standard",
   "tags": ["event_loop", "manual_memory", "aot", "standard_library"],
   "entry": "main.ha",
+  "codeEntry": "code.ha",
+  "testEntry": "test.ha",
   "versionCommand": ["hare", "version"],
   "buildCommand": ["hare", "build", "-R", "-o", "{artifact}", "{source}"],
   "runCommand": ["{artifact}"]

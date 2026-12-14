@@ -1,0 +1,36 @@
+-- Requires code.u loaded in the same codebase namespace.
+
+readAllBytes : Text ->{IO, Exception} Bytes
+readAllBytes pathText =
+  hdl = open (FilePath.FilePath pathText) FileMode.Read
+  go acc =
+    if Handle.isEOF hdl then acc
+    else
+      chunk = Handle.getSomeBytes hdl 65536
+      go (acc Bytes.++ chunk)
+  res = catch '(go Bytes.empty)
+  Handle.close hdl
+  match res with
+    Left failure -> Exception.raise failure
+    Right bs -> bs
+
+main : '{IO, Exception} ()
+main = do
+  args = !getArgs
+  (filePath, topN) = match args with
+    p +: t +: _ -> (p, Optional.getOrElse 10 (Nat.fromText (Text.trim t)))
+    p +: _ -> (p, 10)
+    [] -> Exception.raise (Generic.failure "Usage: program <input_file> [top_n]" ())
+
+  raw = readAllBytes filePath
+  (topEntries, totalWords, uniqueWords) = countWords raw topN
+
+  printEntries : [(Text, Nat)] ->{IO, Exception} ()
+  printEntries = cases
+    [] -> ()
+    (w, c) +: rest ->
+      printLine (w ++ " " ++ Nat.toText c)
+      printEntries rest
+
+  printEntries topEntries
+  printLine ("total " ++ Nat.toText totalWords ++ " unique " ++ Nat.toText uniqueWords)

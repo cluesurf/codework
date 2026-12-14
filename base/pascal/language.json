@@ -4,6 +4,8 @@
   "category": "standard",
   "tags": ["multithreaded", "manual_memory", "aot", "standard_library"],
   "entry": "main.pas",
+  "codeEntry": "code.pas",
+  "testEntry": "test.pas",
   "versionCommand": ["fpc", "-iV"],
   "buildCommand": ["fpc", "-O3", "-FE{buildDirectory}", "-o{artifact}", "{source}"],
   "runCommand": ["{artifact}"]

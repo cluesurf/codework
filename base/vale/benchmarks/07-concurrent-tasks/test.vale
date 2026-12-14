@@ -1,0 +1,59 @@
+import stdlib.*;
+import stdlib.command.*;
+import stdlib.collections.list.*;
+import stdlib.path.*;
+import code.*;
+
+exported func main() {
+  if (numMainArgs() < 4) {
+    println("Usage: program <base_url> <jobs_file> <concurrency>");
+    return;
+  }
+
+  base_url = getMainArg(1);
+  jobs_path = getMainArg(2);
+  concurrency = int(getMainArg(3)).get();
+  if (concurrency < 1) {
+    set concurrency = 1;
+  }
+
+  content = Path(jobs_path).readAsString();
+  jobs = List<Job>();
+  foreach raw in content.split("\n") {
+    line = trimStr(raw);
+    if (line.len() == 0 or line.charAt(0).toAscii() == 35) {
+      continue;
+    }
+    sp = line.find(" ");
+    if (not sp.isEmpty()) {
+      idx = sp.get();
+      jid = trimStr(line.slice(0, idx));
+      t_str = trimStr(line.slice(idx + 1, line.len()));
+      maybe_t = i64(t_str);
+      if (not maybe_t.isEmpty()) {
+        jobs.add(Job(jid, maybe_t.get()));
+      }
+    }
+  }
+
+  results = runConcurrentJobs(base_url, &jobs, concurrency);
+
+  completed = 0i64;
+  failed = 0i64;
+  checksum = 0i64;
+
+  foreach res in results {
+    if (res.kind == "ok") {
+      set completed = completed + 1i64;
+      set checksum = checksum + res.detail;
+      println(res.id + " ok " + str(res.detail));
+    } else if (res.kind == "http_error") {
+      set failed = failed + 1i64;
+      println(res.id + " http_error " + str(res.detail));
+    } else {
+      set failed = failed + 1i64;
+      println(res.id + " timeout");
+    }
+  }
+  println("completed " + str(completed) + " failed " + str(failed) + " checksum " + str(checksum));
+}

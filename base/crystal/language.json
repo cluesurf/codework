@@ -4,6 +4,8 @@
   "category": "standard",
   "tags": ["async", "garbage_collected", "aot", "standard_library"],
   "entry": "main.cr",
+  "codeEntry": "code.cr",
+  "testEntry": "test.cr",
   "versionCommand": ["crystal", "--version"],
   "buildCommand": ["crystal", "build", "--release", "-o", "{artifact}", "{source}"],
   "runCommand": ["{artifact}"]

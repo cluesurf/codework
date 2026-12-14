@@ -1,0 +1,182 @@
+isWsByte : Nat -> Boolean
+isWsByte b = b == 32 || b == 9 || b == 10 || b == 13
+
+parseP6Header : Bytes ->{Exception} (Nat, Nat, Nat)
+parseP6Header buf =
+  len = Bytes.size buf
+  byteAt i = Optional.getOrElse 0 (Bytes.at i buf)
+  skipWs i =
+    if i < len && isWsByte (byteAt i) then skipWs (i + 1) else i
+  skipComment i =
+    if i < len && byteAt i != 10 then skipComment (i + 1) else i
+  readTok i acc =
+    if i < len && not (isWsByte (byteAt i)) && byteAt i != 35 then
+      readTok (i + 1) (Char.fromNat (byteAt i) +: acc)
+    else (i, fromCharList (List.reverse acc))
+  nextTokens i toks =
+    if List.size toks >= 4 || i >= len then (i, List.reverse toks)
+    else
+      j = skipWs i
+      if j >= len then (j, List.reverse toks)
+      else if byteAt j == 35 then nextTokens (skipComment j) toks
+      else
+        (k, tok) = readTok j []
+        nextTokens k (tok +: toks)
+  (endIdx, tokens) = nextTokens 0 []
+  match tokens with
+    ["P6", wStr, hStr, maxStr] ->
+      w = Optional.getOrElse 0 (Nat.fromText wStr)
+      h = Optional.getOrElse 0 (Nat.fromText hStr)
+      maxVal = Optional.getOrElse 0 (Nat.fromText maxStr)
+      if w == 0 || h == 0 || maxVal != 255 then
+        Exception.raise (Generic.failure "Invalid P6 PPM header" tokens)
+      else (w, h, endIdx + 1)
+    _ -> Exception.raise (Generic.failure "Invalid P6 PPM magic" tokens)
+
+clampIntNat : Int -> Nat -> Nat
+clampIntNat v hi =
+  if v < +0 then 0
+  else Nat.min (Int.abs v) hi
+
+processImage : Bytes -> Nat -> Nat ->{Exception} ([Nat], Nat, Nat, Nat)
+processImage raw outW outH =
+  (inW, inH, dataOffset) = parseP6Header raw
+  inCount = inW * inH
+  if Bytes.size raw < dataOffset + inCount * 3 then
+    Exception.raise (Generic.failure "Truncated P6 pixel payload" ())
+  else ()
+
+  outCount = outW * outH
+
+  Scope.run do
+    gray = mutable.Array.of 0.0 inCount
+    fillGray i =
+      if i < inCount then
+        p = dataOffset + i * 3
+        r = Nat.toFloat (Optional.getOrElse 0 (Bytes.at p raw))
+        g = Nat.toFloat (Optional.getOrElse 0 (Bytes.at (p + 1) raw))
+        b = Nat.toFloat (Optional.getOrElse 0 (Bytes.at (p + 2) raw))
+        mutable.Array.write gray i (0.299 * r + 0.587 * g + 0.114 * b)
+        fillGray (i + 1)
+      else ()
+    fillGray 0
+
+    resized = mutable.Array.of 0.0 outCount
+    inWf = Nat.toFloat (Nat.drop inW 1)
+    inHf = Nat.toFloat (Nat.drop inH 1)
+    outWf = Nat.toFloat (Nat.drop outW 1)
+    outHf = Nat.toFloat (Nat.drop outH 1)
+
+    fillResizedX dy y0 y1 fy row0 row1 dx =
+      if dx < outW then
+        sx = if outW > 1 then Nat.toFloat dx * inWf / outWf else 0.0
+        x0 = Int.abs (Float.truncate (Float.floor sx))
+        x1 = Nat.min (x0 + 1) (Nat.drop inW 1)
+        fx = sx - Nat.toFloat x0
+        v00 = mutable.Array.read gray (row0 + x0)
+        v10 = mutable.Array.read gray (row0 + x1)
+        v01 = mutable.Array.read gray (row1 + x0)
+        v11 = mutable.Array.read gray (row1 + x1)
+        val = (1.0 - fx) * (1.0 - fy) * v00 +
+              fx * (1.0 - fy) * v10 +
+              (1.0 - fx) * fy * v01 +
+              fx * fy * v11
+        mutable.Array.write resized (dy * outW + dx) val
+        fillResizedX dy y0 y1 fy row0 row1 (dx + 1)
+      else ()
+
+    fillResizedY dy =
+      if dy < outH then
+        sy = if outH > 1 then Nat.toFloat dy * inHf / outHf else 0.0
+        y0 = Int.abs (Float.truncate (Float.floor sy))
+        y1 = Nat.min (y0 + 1) (Nat.drop inH 1)
+        fy = sy - Nat.toFloat y0
+        fillResizedX dy y0 y1 fy (y0 * inW) (y1 * inW) 0
+        fillResizedY (dy + 1)
+      else ()
+    fillResizedY 0
+
+    maxX = Nat.drop outW 1
+    maxY = Nat.drop outH 1
+    weightFor = cases
+      0 -> 1.0
+      1 -> 4.0
+      2 -> 6.0
+      3 -> 4.0
+      _ -> 1.0
+
+    blurred = mutable.Array.of 0.0 outCount
+
+    blurKernelX xi yi ky wy kx acc =
+      if kx < 5 then
+        sx = clampIntNat (xi + Int.fromNat kx - +2) maxX
+        v = mutable.Array.read resized (clampIntNat (yi + Int.fromNat ky - +2) maxY * outW + sx)
+        blurKernelX xi yi ky wy (kx + 1) (acc + v * wy * weightFor kx)
+      else acc
+
+    blurKernelY xi yi ky acc =
+      if ky < 5 then
+        wy = weightFor ky
+        nextAcc = blurKernelX xi yi ky wy 0 acc
+        blurKernelY xi yi (ky + 1) nextAcc
+      else acc
+
+    blurX y x =
+      if x < outW then
+        acc = blurKernelY (Int.fromNat x) (Int.fromNat y) 0 0.0
+        mutable.Array.write blurred (y * outW + x) (acc / 256.0)
+        blurX y (x + 1)
+      else ()
+
+    blurY y =
+      if y < outH then
+        blurX y 0
+        blurY (y + 1)
+      else ()
+    blurY 0
+
+    edges = mutable.Array.of 0.0 outCount
+
+    sobelX y ym1 y0 yp1 x minV maxV =
+      if x < outW then
+        xi = Int.fromNat x
+        xm1 = clampIntNat (xi - +1) maxX
+        xp1 = clampIntNat (xi + +1) maxX
+        gx = 0.0 - mutable.Array.read blurred (ym1 + xm1) + mutable.Array.read blurred (ym1 + xp1)
+             - 2.0 * mutable.Array.read blurred (y0 + xm1) + 2.0 * mutable.Array.read blurred (y0 + xp1)
+             - mutable.Array.read blurred (yp1 + xm1) + mutable.Array.read blurred (yp1 + xp1)
+        gy = 0.0 - mutable.Array.read blurred (ym1 + xm1) - 2.0 * mutable.Array.read blurred (ym1 + x) - mutable.Array.read blurred (ym1 + xp1)
+             + mutable.Array.read blurred (yp1 + xm1) + 2.0 * mutable.Array.read blurred (yp1 + x) + mutable.Array.read blurred (yp1 + xp1)
+        mag = Float.sqrt (gx * gx + gy * gy)
+        mutable.Array.write edges (y0 + x) mag
+        nextMin = if mag < minV then mag else minV
+        nextMax = if mag > maxV then mag else maxV
+        sobelX y ym1 y0 yp1 (x + 1) nextMin nextMax
+      else (minV, maxV)
+
+    sobelY y minV maxV =
+      if y < outH then
+        yi = Int.fromNat y
+        ym1 = clampIntNat (yi - +1) maxY * outW
+        y0 = y * outW
+        yp1 = clampIntNat (yi + +1) maxY * outW
+        (nMin, nMax) = sobelX y ym1 y0 yp1 0 minV maxV
+        sobelY (y + 1) nMin nMax
+      else (minV, maxV)
+
+    (minV, maxV) = sobelY 0 1.0e308 (0.0 - 1.0e308)
+    span = maxV - minV
+
+    collectOut i minB maxB sumAcc revBytes =
+      if i >= outCount then (List.reverse revBytes, minB, maxB, sumAcc)
+      else
+        u8 =
+          if span < 1.0e-12 then 0
+          else
+            scaled = Float.floor ((mutable.Array.read edges i - minV) * 255.0 / span + 0.5)
+            clampIntNat (Float.truncate scaled) 255
+        nMin = if u8 < minB then u8 else minB
+        nMax = if u8 > maxB then u8 else maxB
+        collectOut (i + 1) nMin nMax (sumAcc + u8) (u8 +: revBytes)
+
+    collectOut 0 255 0 0 []

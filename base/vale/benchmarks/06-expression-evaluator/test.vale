@@ -1,0 +1,60 @@
+import stdlib.*;
+import stdlib.command.*;
+import stdlib.math.*;
+import stdlib.path.*;
+import code.*;
+
+func trimStr(s str) str {
+  n = s.len();
+  start = 0;
+  while (start < n and isSpace(s.charAt(start).toAscii())) {
+    set start = start + 1;
+  }
+  stop = n;
+  while (stop > start and isSpace(s.charAt(stop - 1).toAscii())) {
+    set stop = stop - 1;
+  }
+  return s.slice(start, stop);
+}
+
+func formatFixed6(value float) str {
+  if (abs(value) < 0.000000000001) {
+    return "0.000000";
+  }
+  negative = value < 0.0;
+  mag = if (negative) { -value } else { value };
+  scaled = floor(mag * 1000000.0 + 0.5);
+  whole = floor(scaled / 1000000.0);
+  frac = i64(scaled - whole * 1000000.0);
+
+  frac_str = str(frac);
+  while (frac_str.len() < 6) {
+    set frac_str = "0" + frac_str;
+  }
+
+  prefix = if (negative and (whole > 0.0 or frac > 0i64)) { "-" } else { "" };
+  return prefix + str(i64(whole)) + "." + frac_str;
+}
+
+exported func main() {
+  if (numMainArgs() < 2) {
+    println("Usage: program <input_file>");
+    return;
+  }
+
+  content = Path(getMainArg(1)).readAsString();
+  lines = content.split("\n");
+
+  foreach raw in lines {
+    line = trimStr(raw);
+    if (line.len() == 0 or line.charAt(0).toAscii() == 35) {
+      continue;
+    }
+    evaluated = evaluateLine(line);
+    if (evaluated.ok) {
+      println("ok " + formatFixed6(evaluated.value));
+    } else {
+      println("error " + evaluated.err);
+    }
+  }
+}

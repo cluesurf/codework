@@ -4,8 +4,10 @@
   "category": "standard",
   "tags": ["multithreaded", "garbage_collected", "standard_library"],
   "entry": "src/main.gleam",
+  "codeEntry": "src/code.gleam",
+  "testEntry": "src/test.gleam",
   "extraFiles": ["gleam.toml"],
   "versionCommand": ["gleam", "--version"],
   "buildCommand": ["gleam", "build"],
-  "runCommand": ["gleam", "run", "--"]
+  "runCommand": ["gleam", "run", "-m", "test", "--"]
 }

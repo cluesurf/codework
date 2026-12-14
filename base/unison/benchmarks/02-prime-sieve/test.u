@@ -1,0 +1,10 @@
+-- Requires code.u loaded in the same codebase namespace.
+
+main : '{IO, Exception} ()
+main = do
+  args = !getArgs
+  limit = match args with
+    s +: _ -> Optional.getOrElse 1000000 (Nat.fromText (Text.trim s))
+    [] -> 1000000
+  (count, lastPrime, totalSum) = sieve limit
+  printLine (Nat.toText count ++ " " ++ Nat.toText lastPrime ++ " " ++ Nat.toText totalSum)

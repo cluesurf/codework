@@ -4,6 +4,8 @@
   "category": "standard",
   "tags": ["ownership", "aot", "standard_library"],
   "entry": "main.vale",
+  "codeEntry": "code.vale",
+  "testEntry": "test.vale",
   "versionCommand": ["valec", "--version"],
   "buildCommand": ["valec", "build", "{source}", "--output_dir", "{buildDir}"],
   "runCommand": ["{buildDir}/main"]

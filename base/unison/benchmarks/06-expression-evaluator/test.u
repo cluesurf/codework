@@ -1,0 +1,56 @@
+-- Requires code.u loaded in the same codebase namespace.
+
+pow10 : Nat -> Nat
+pow10 n =
+  if n == 0 then 1
+  else 10 * pow10 (Nat.drop n 1)
+
+zeroPad : Nat -> Text
+zeroPad n =
+  if n == 0 then ""
+  else "0" ++ zeroPad (Nat.drop n 1)
+
+padLeftZero : Text -> Nat -> Text
+padLeftZero s width =
+  len = Text.size s
+  if len >= width then s
+  else zeroPad (Nat.drop width len) ++ s
+
+formatFixed : Float -> Nat -> Text
+formatFixed x decimals =
+  scaleNat = pow10 decimals
+  scale = Nat.toFloat scaleNat
+  neg = x < 0.0
+  absX = if neg then 0.0 - x else x
+  scaled = Int.abs (Float.truncate (Float.floor (absX * scale + 0.5)))
+  intPart = scaled / scaleNat
+  fracPart = Nat.mod scaled scaleNat
+  sign = if neg && scaled != 0 then "-" else ""
+  sign ++ Nat.toText intPart ++ "." ++ padLeftZero (Nat.toText fracPart) decimals
+
+processLines : [Text] ->{IO, Exception} ()
+processLines = cases
+  [] -> ()
+  raw +: rest ->
+    line = Text.trim raw
+    isComment = match toCharList line with
+      ?# +: _ -> true
+      _ -> false
+    if Text.isEmpty line || isComment then ()
+    else
+      match evalLine line with
+        Left tag -> printLine ("error " ++ tag)
+        Right val ->
+          norm = if Float.abs val < 1.0e-12 then 0.0 else val
+          printLine ("ok " ++ formatFixed norm 6)
+    processLines rest
+
+main : '{IO, Exception} ()
+main = do
+  args = !getArgs
+  filePath = match args with
+    p +: _ -> p
+    [] -> Exception.raise (Generic.failure "Usage: program <input_file>" ())
+
+  content = readFileUtf8 (FilePath.FilePath filePath)
+  processLines (Text.split ?\n content)

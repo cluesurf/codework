@@ -1,0 +1,74 @@
+import stdlib.*;
+import stdlib.collections.list.*;
+import stdlib.math.*;
+
+struct MatrixSummary {
+  n int;
+  trace float;
+  sum float;
+  c00 float;
+  cmid float;
+  cend float;
+}
+
+func isWhitespace(code int) bool {
+  return code == 32 or code == 9 or code == 10 or code == 13;
+}
+
+func splitWhitespace(content str) List<str> {
+  tokens = List<str>();
+  n = content.len();
+  i = 0;
+  while (i < n) {
+    while (i < n and isWhitespace(content.charAt(i).toAscii())) {
+      set i = i + 1;
+    }
+    start = i;
+    while (i < n and not isWhitespace(content.charAt(i).toAscii())) {
+      set i = i + 1;
+    }
+    if (i > start) {
+      tokens.add(content.slice(start, i));
+    }
+  }
+  return tokens;
+}
+
+func multiplyMatrices(n int, a &Array<mut, float>, b &Array<mut, float>) MatrixSummary {
+  count = n * n;
+  c = Array<mut, float>(count, &!{ 0.0 });
+
+  row = 0;
+  while (row < n) {
+    row_offset = row * n;
+    k = 0;
+    while (k < n) {
+      aik = a[row_offset + k];
+      k_offset = k * n;
+      col = 0;
+      while (col < n) {
+        set c[row_offset + col] = c[row_offset + col] + aik * b[k_offset + col];
+        set col = col + 1;
+      }
+      set k = k + 1;
+    }
+    set row = row + 1;
+  }
+
+  trace = 0.0;
+  i = 0;
+  while (i < n) {
+    set trace = trace + c[i * n + i];
+    set i = i + 1;
+  }
+
+  sum = 0.0;
+  set i = 0;
+  while (i < count) {
+    set sum = sum + c[i];
+    set i = i + 1;
+  }
+
+  mid = n / 2;
+  return MatrixSummary(n, trace, sum, c[0], c[mid * n + mid], c[count - 1]);
+}

@@ -4,7 +4,9 @@
   "category": "standard",
   "tags": ["functional", "garbage_collected", "multithreaded", "aot", "standard_library"],
   "entry": "main.ml",
+  "codeEntry": "code.ml",
+  "testEntry": "test.ml",
   "versionCommand": ["ocamlopt", "-version"],
-  "buildCommand": ["ocamlopt", "-O2", "unix.cmxa", "threads.cmxa", "-I", "+threads", "{source}", "-o", "{artifact}"],
+  "buildCommand": ["ocamlopt", "-O2", "unix.cmxa", "threads.cmxa", "-I", "+threads", "-I", "{benchDir}", "{benchDir}/code.ml", "{benchDir}/test.ml", "-o", "{artifact}"],
   "runCommand": ["{artifact}"]
 }

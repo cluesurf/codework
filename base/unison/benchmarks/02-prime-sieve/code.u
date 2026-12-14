@@ -1,0 +1,36 @@
+sieve : Nat -> (Nat, Nat, Nat)
+sieve limit =
+  if limit < 2 then (0, 0, 0)
+  else
+    Scope.run do
+      isPrime = mutable.Array.of true (limit + 1)
+      mutable.Array.write isPrime 0 false
+      mutable.Array.write isPrime 1 false
+
+      markMultiples : Nat -> Nat -> ()
+      markMultiples m step =
+        if m <= limit then
+          mutable.Array.write isPrime m false
+          markMultiples (m + step) step
+        else ()
+
+      markPrimes : Nat -> ()
+      markPrimes p =
+        if p * p <= limit then
+          if mutable.Array.read isPrime p then
+            markMultiples (p * p) p
+          else ()
+          markPrimes (p + 1)
+        else ()
+
+      markPrimes 2
+
+      summarize : Nat -> Nat -> Nat -> Nat -> (Nat, Nat, Nat)
+      summarize i count lastPrime totalSum =
+        if i > limit then (count, lastPrime, totalSum)
+        else if mutable.Array.read isPrime i then
+          summarize (i + 1) (count + 1) i (totalSum + i)
+        else
+          summarize (i + 1) count lastPrime totalSum
+
+      summarize 2 0 0 0

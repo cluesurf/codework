@@ -1,0 +1,31 @@
+-- Requires code.u loaded in the same codebase namespace.
+
+main : '{IO, Exception} ()
+main = do
+  args = !getArgs
+  (baseUrl, jobsPath, conc) = match args with
+    u +: p +: c +: _ -> (u, p, Nat.max 1 (Optional.getOrElse 4 (Nat.fromText (Text.trim c))))
+    u +: p +: _ -> (u, p, 4)
+    _ -> Exception.raise (Generic.failure "Usage: program <base_url> <jobs_file> <concurrency>" ())
+
+  content = readFileUtf8 (FilePath.FilePath jobsPath)
+  jobs = parseJobs content
+  sorted = runConcurrentBatch baseUrl jobs conc
+
+  emitAll : [JobResult] -> Nat -> Nat -> Int ->{IO, Exception} ()
+  emitAll xs completed failed checksum = match xs with
+    [] ->
+      printLine ("completed " ++ Nat.toText completed ++ " failed " ++ Nat.toText failed ++ " checksum " ++ Int.toText checksum)
+    JobResult.JobResult jid outcome +: rest ->
+      match outcome with
+        Outcome.JOk v ->
+          printLine (jid ++ " ok " ++ Int.toText v)
+          emitAll rest (completed + 1) failed (checksum + v)
+        Outcome.JHttpError code ->
+          printLine (jid ++ " http_error " ++ Nat.toText code)
+          emitAll rest completed (failed + 1) checksum
+        Outcome.JTimeout ->
+          printLine (jid ++ " timeout")
+          emitAll rest completed (failed + 1) checksum
+
+  emitAll sorted 0 0 +0

@@ -1,0 +1,27 @@
+(let* ((dir (path-parent (car (command-line))))
+       (code-path (if (string=? dir "") "code.scm" (string-append dir "/code.scm"))))
+  (load code-path))
+
+(define (run-eval path)
+  (let ((port (open-file-input-port
+               path
+               (file-options)
+               (buffer-mode block)
+               (make-transcoder (utf-8-codec)))))
+    (let loop ()
+      (let ((raw (get-line port)))
+        (unless (eof-object? raw)
+          (let ((line (trim-ws raw)))
+            (when (and (> (string-length line) 0)
+                       (not (char=? (string-ref line 0) #\#)))
+              (display (evaluate-line line))
+              (newline)))
+          (loop))))
+    (close-port port)))
+
+(let ((args (cdr (command-line))))
+  (when (null? args)
+    (display "Usage: test.scm <input_file>\n" (current-error-port))
+    (exit 1))
+  (run-eval (car args))
+  (flush-output-port (current-output-port)))

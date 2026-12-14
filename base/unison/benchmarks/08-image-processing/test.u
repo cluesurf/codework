@@ -1,0 +1,74 @@
+-- Requires code.u loaded in the same codebase namespace.
+
+readAllBytes : Text ->{IO, Exception} Bytes
+readAllBytes pathText =
+  hdl = open (FilePath.FilePath pathText) FileMode.Read
+  go acc =
+    if Handle.isEOF hdl then acc
+    else
+      chunk = Handle.getSomeBytes hdl 65536
+      go (acc Bytes.++ chunk)
+  res = catch '(go Bytes.empty)
+  Handle.close hdl
+  match res with
+    Left failure -> Exception.raise failure
+    Right bs -> bs
+
+writeAllBytes : Text -> Bytes ->{IO, Exception} ()
+writeAllBytes pathText bs =
+  hdl = open (FilePath.FilePath pathText) FileMode.Write
+  res = catch '(Handle.putBytes hdl bs)
+  Handle.close hdl
+  match res with
+    Left failure -> Exception.raise failure
+    Right _ -> ()
+
+pow10 : Nat -> Nat
+pow10 n =
+  if n == 0 then 1
+  else 10 * pow10 (Nat.drop n 1)
+
+zeroPad : Nat -> Text
+zeroPad n =
+  if n == 0 then ""
+  else "0" ++ zeroPad (Nat.drop n 1)
+
+padLeftZero : Text -> Nat -> Text
+padLeftZero s width =
+  len = Text.size s
+  if len >= width then s
+  else zeroPad (Nat.drop width len) ++ s
+
+formatFixed : Float -> Nat -> Text
+formatFixed x decimals =
+  scaleNat = pow10 decimals
+  scale = Nat.toFloat scaleNat
+  neg = x < 0.0
+  absX = if neg then 0.0 - x else x
+  scaled = Int.abs (Float.truncate (Float.floor (absX * scale + 0.5)))
+  intPart = scaled / scaleNat
+  fracPart = Nat.mod scaled scaleNat
+  sign = if neg && scaled != 0 then "-" else ""
+  sign ++ Nat.toText intPart ++ "." ++ padLeftZero (Nat.toText fracPart) decimals
+
+main : '{IO, Exception} ()
+main = do
+  args = !getArgs
+  (inPath, outPath, outW, outH) = match args with
+    ip +: op +: ws +: hs +: _ ->
+      w = Optional.getOrElse 0 (Nat.fromText (Text.trim ws))
+      h = Optional.getOrElse 0 (Nat.fromText (Text.trim hs))
+      if w == 0 || h == 0 then
+        Exception.raise (Generic.failure "Invalid output dimensions" ())
+      else (ip, op, w, h)
+    _ -> Exception.raise (Generic.failure "Usage: program <input_ppm> <output_pgm> <out_width> <out_height> [workers]" ())
+
+  raw = readAllBytes inPath
+  (outBytesList, minByte, maxByte, totalSum) = processImage raw outW outH
+
+  header = Text.toUtf8 ("P5\n" ++ Nat.toText outW ++ " " ++ Nat.toText outH ++ "\n255\n")
+  writeAllBytes outPath (header Bytes.++ Bytes.fromList outBytesList)
+
+  outCount = outW * outH
+  mean = Nat.toFloat totalSum / Nat.toFloat outCount
+  printLine ("dimensions " ++ Nat.toText outW ++ "x" ++ Nat.toText outH ++ " min " ++ Nat.toText minByte ++ " max " ++ Nat.toText maxByte ++ " mean " ++ formatFixed mean 4 ++ " sum " ++ Nat.toText totalSum)

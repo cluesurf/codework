@@ -4,7 +4,9 @@
   "category": "standard",
   "tags": ["functional", "garbage_collected", "multithreaded", "aot", "standard_library"],
   "entry": "Main.hs",
+  "codeEntry": "Code.hs",
+  "testEntry": "Test.hs",
   "versionCommand": ["ghc", "--version"],
-  "buildCommand": ["ghc", "-O2", "-threaded", "-outputdir", "{buildDir}", "{source}", "-o", "{artifact}"],
+  "buildCommand": ["ghc", "-O2", "-threaded", "-i{benchDir}", "-outputdir", "{buildDir}", "{source}", "-o", "{artifact}"],
   "runCommand": ["{artifact}", "+RTS", "-N", "-RTS"]
 }

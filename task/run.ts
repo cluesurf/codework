@@ -8,7 +8,7 @@
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-import { randomUUID } from 'node:crypto'
+import { createHash, randomUUID } from 'node:crypto'
 import { spawn, spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { ensureFixtures, type GeneratedFixtures } from './generate.ts'
@@ -54,6 +54,8 @@ export interface BenchmarkReport {
   iterations?: number
   casesPassed?: number
   casesTotal?: number
+  sourceHash?: string
+  specHash?: string
   error?: string
 }
 
