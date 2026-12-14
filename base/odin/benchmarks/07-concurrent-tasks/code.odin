@@ -139,9 +139,6 @@ execute_job :: proc(endpoint: net.Endpoint, host_header: string, job: Job) -> Jo
 			append(&response, ..buf[:n])
 		}
 		if recv_err != nil {
-			if n == 0 && len(response) > 0 {
-				break
-			}
 			return Job_Result{id = job.id, kind = .Timeout}
 		}
 		if n == 0 {
@@ -232,7 +229,10 @@ run_jobs :: proc(endpoint: net.Endpoint, host_header: string, jobs: []Job, concu
 		next_index  = 0,
 	}
 
-	worker_count := min(concurrency, len(jobs))
+	if len(jobs) == 0 {
+		return results
+	}
+	worker_count := min(max(1, concurrency), len(jobs))
 	threads := make([]^thread.Thread, worker_count)
 	defer delete(threads)
 

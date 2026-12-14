@@ -4,6 +4,7 @@ import "core:fmt"
 import "core:math"
 import "core:os"
 import "core:strconv"
+import "core:thread"
 
 Processed_Image :: struct {
 	width:    int,
@@ -13,6 +14,37 @@ Processed_Image :: struct {
 	max_byte: u8,
 	mean:     f64,
 	sum:      u64,
+}
+
+Resize_Stripe :: struct {
+	gray:    []f64,
+	resized: []f64,
+	in_w:    int,
+	in_h:    int,
+	out_w:   int,
+	out_h:   int,
+	y_start: int,
+	y_end:   int,
+}
+
+Blur_Stripe :: struct {
+	resized: []f64,
+	blurred: []f64,
+	out_w:   int,
+	out_h:   int,
+	y_start: int,
+	y_end:   int,
+}
+
+Sobel_Stripe :: struct {
+	blurred: []f64,
+	edges:   []f64,
+	out_w:   int,
+	out_h:   int,
+	y_start: int,
+	y_end:   int,
+	min_v:   f64,
+	max_v:   f64,
 }
 
 clamp_int :: proc(v, lo, hi: int) -> int {
@@ -56,19 +88,115 @@ parse_p6_header :: proc(buf: []u8) -> (width: int, height: int, data_offset: int
 	w, w_ok := strconv.parse_int(tokens[1])
 	h, h_ok := strconv.parse_int(tokens[2])
 	max_val, m_ok := strconv.parse_int(tokens[3])
-	if !w_ok || !h_ok || !m_ok || max_val != 255 {
+	if !w_ok || !h_ok || !m_ok || w <= 0 || h <= 0 || max_val != 255 {
 		return 0, 0, 0, false
 	}
 	return w, h, i + 1, true
 }
 
-process_image :: proc(raw: []u8, out_w: int, out_h: int) -> (Processed_Image, bool) {
+resize_range :: proc(s: ^Resize_Stripe) {
+	for dy := s.y_start; dy < s.y_end; dy += 1 {
+		sy: f64 = 0.0
+		if s.out_h > 1 {
+			sy = f64(dy) * f64(s.in_h - 1) / f64(s.out_h - 1)
+		}
+		y0 := int(math.floor(sy))
+		y1 := min(y0 + 1, s.in_h - 1)
+		fy := sy - f64(y0)
+		for dx := 0; dx < s.out_w; dx += 1 {
+			sx: f64 = 0.0
+			if s.out_w > 1 {
+				sx = f64(dx) * f64(s.in_w - 1) / f64(s.out_w - 1)
+			}
+			x0 := int(math.floor(sx))
+			x1 := min(x0 + 1, s.in_w - 1)
+			fx := sx - f64(x0)
+			v00 := s.gray[y0 * s.in_w + x0]
+			v10 := s.gray[y0 * s.in_w + x1]
+			v01 := s.gray[y1 * s.in_w + x0]
+			v11 := s.gray[y1 * s.in_w + x1]
+			s.resized[dy * s.out_w + dx] = (1.0 - fx) * (1.0 - fy) * v00 +
+				fx * (1.0 - fy) * v10 +
+				(1.0 - fx) * fy * v01 +
+				fx * fy * v11
+		}
+	}
+}
+
+resize_worker :: proc(t: ^thread.Thread) {
+	resize_range(cast(^Resize_Stripe)t.data)
+}
+
+blur_range :: proc(s: ^Blur_Stripe) {
+	weights := [5]f64{1.0, 4.0, 6.0, 4.0, 1.0}
+	max_x := s.out_w - 1
+	max_y := s.out_h - 1
+	for y := s.y_start; y < s.y_end; y += 1 {
+		for x := 0; x < s.out_w; x += 1 {
+			acc: f64 = 0.0
+			for ky := -2; ky <= 2; ky += 1 {
+				sy := clamp_int(y + ky, 0, max_y)
+				wy := weights[ky + 2]
+				row := sy * s.out_w
+				for kx := -2; kx <= 2; kx += 1 {
+					sx := clamp_int(x + kx, 0, max_x)
+					acc += s.resized[row + sx] * wy * weights[kx + 2]
+				}
+			}
+			s.blurred[y * s.out_w + x] = acc / 256.0
+		}
+	}
+}
+
+blur_worker :: proc(t: ^thread.Thread) {
+	blur_range(cast(^Blur_Stripe)t.data)
+}
+
+sobel_range :: proc(s: ^Sobel_Stripe) {
+	max_x := s.out_w - 1
+	max_y := s.out_h - 1
+	local_min := math.inf_f64(1)
+	local_max := math.inf_f64(-1)
+	for y := s.y_start; y < s.y_end; y += 1 {
+		ym1 := clamp_int(y - 1, 0, max_y) * s.out_w
+		y0 := y * s.out_w
+		yp1 := clamp_int(y + 1, 0, max_y) * s.out_w
+		for x := 0; x < s.out_w; x += 1 {
+			xm1 := clamp_int(x - 1, 0, max_x)
+			xp1 := clamp_int(x + 1, 0, max_x)
+			gx := -s.blurred[ym1 + xm1] + s.blurred[ym1 + xp1] -
+				2.0 * s.blurred[y0 + xm1] + 2.0 * s.blurred[y0 + xp1] -
+				s.blurred[yp1 + xm1] + s.blurred[yp1 + xp1]
+			gy := -s.blurred[ym1 + xm1] - 2.0 * s.blurred[ym1 + x] - s.blurred[ym1 + xp1] +
+				s.blurred[yp1 + xm1] + 2.0 * s.blurred[yp1 + x] + s.blurred[yp1 + xp1]
+			mag := math.hypot(gx, gy)
+			s.edges[y * s.out_w + x] = mag
+			if mag < local_min {
+				local_min = mag
+			}
+			if mag > local_max {
+				local_max = mag
+			}
+		}
+	}
+	s.min_v = local_min
+	s.max_v = local_max
+}
+
+sobel_worker :: proc(t: ^thread.Thread) {
+	sobel_range(cast(^Sobel_Stripe)t.data)
+}
+
+process_image :: proc(raw: []u8, out_w: int, out_h: int, workers: int = 1) -> (Processed_Image, bool) {
+	if out_w <= 0 || out_h <= 0 {
+		return Processed_Image{}, false
+	}
 	in_w, in_h, data_offset, hdr_ok := parse_p6_header(raw)
 	if !hdr_ok {
 		return Processed_Image{}, false
 	}
 	in_count := in_w * in_h
-	if len(raw) < data_offset + in_count * 3 {
+	if data_offset > len(raw) || len(raw) - data_offset < in_count * 3 {
 		return Processed_Image{}, false
 	}
 
@@ -80,55 +208,96 @@ process_image :: proc(raw: []u8, out_w: int, out_h: int) -> (Processed_Image, bo
 	}
 
 	out_count := out_w * out_h
+	thread_count := min(max(1, workers), out_h)
+	rows_per_worker := (out_h + thread_count - 1) / thread_count
+
 	resized := make([]f64, out_count)
 	defer delete(resized)
 
-	for dy := 0; dy < out_h; dy += 1 {
-		sy: f64 = 0.0
-		if out_h > 1 {
-			sy = f64(dy) * f64(in_h - 1) / f64(out_h - 1)
+	if thread_count <= 1 {
+		stripe := Resize_Stripe{
+			gray    = gray,
+			resized = resized,
+			in_w    = in_w,
+			in_h    = in_h,
+			out_w   = out_w,
+			out_h   = out_h,
+			y_start = 0,
+			y_end   = out_h,
 		}
-		y0 := int(math.floor(sy))
-		y1 := min(y0 + 1, in_h - 1)
-		fy := sy - f64(y0)
-		for dx := 0; dx < out_w; dx += 1 {
-			sx: f64 = 0.0
-			if out_w > 1 {
-				sx = f64(dx) * f64(in_w - 1) / f64(out_w - 1)
+		resize_range(&stripe)
+	} else {
+		stripes := make([]Resize_Stripe, thread_count)
+		defer delete(stripes)
+		threads := make([dynamic]^thread.Thread, 0, thread_count)
+		defer delete(threads)
+		for i := 0; i < thread_count; i += 1 {
+			y_start := i * rows_per_worker
+			if y_start >= out_h {
+				break
 			}
-			x0 := int(math.floor(sx))
-			x1 := min(x0 + 1, in_w - 1)
-			fx := sx - f64(x0)
-			v00 := gray[y0 * in_w + x0]
-			v10 := gray[y0 * in_w + x1]
-			v01 := gray[y1 * in_w + x0]
-			v11 := gray[y1 * in_w + x1]
-			resized[dy * out_w + dx] = (1.0 - fx) * (1.0 - fy) * v00 +
-				fx * (1.0 - fy) * v10 +
-				(1.0 - fx) * fy * v01 +
-				fx * fy * v11
+			y_end := min(out_h, y_start + rows_per_worker)
+			stripes[i] = Resize_Stripe{
+				gray    = gray,
+				resized = resized,
+				in_w    = in_w,
+				in_h    = in_h,
+				out_w   = out_w,
+				out_h   = out_h,
+				y_start = y_start,
+				y_end   = y_end,
+			}
+			t := thread.create(resize_worker)
+			t.data = &stripes[i]
+			append(&threads, t)
+			thread.start(t)
+		}
+		for t in threads {
+			thread.join(t)
+			thread.destroy(t)
 		}
 	}
 
-	weights := [5]f64{1.0, 4.0, 6.0, 4.0, 1.0}
 	blurred := make([]f64, out_count)
 	defer delete(blurred)
-	max_x := out_w - 1
-	max_y := out_h - 1
 
-	for y := 0; y < out_h; y += 1 {
-		for x := 0; x < out_w; x += 1 {
-			acc: f64 = 0.0
-			for ky := -2; ky <= 2; ky += 1 {
-				sy := clamp_int(y + ky, 0, max_y)
-				wy := weights[ky + 2]
-				row := sy * out_w
-				for kx := -2; kx <= 2; kx += 1 {
-					sx := clamp_int(x + kx, 0, max_x)
-					acc += resized[row + sx] * wy * weights[kx + 2]
-				}
+	if thread_count <= 1 {
+		stripe := Blur_Stripe{
+			resized = resized,
+			blurred = blurred,
+			out_w   = out_w,
+			out_h   = out_h,
+			y_start = 0,
+			y_end   = out_h,
+		}
+		blur_range(&stripe)
+	} else {
+		stripes := make([]Blur_Stripe, thread_count)
+		defer delete(stripes)
+		threads := make([dynamic]^thread.Thread, 0, thread_count)
+		defer delete(threads)
+		for i := 0; i < thread_count; i += 1 {
+			y_start := i * rows_per_worker
+			if y_start >= out_h {
+				break
 			}
-			blurred[y * out_w + x] = acc / 256.0
+			y_end := min(out_h, y_start + rows_per_worker)
+			stripes[i] = Blur_Stripe{
+				resized = resized,
+				blurred = blurred,
+				out_w   = out_w,
+				out_h   = out_h,
+				y_start = y_start,
+				y_end   = y_end,
+			}
+			t := thread.create(blur_worker)
+			t.data = &stripes[i]
+			append(&threads, t)
+			thread.start(t)
+		}
+		for t in threads {
+			thread.join(t)
+			thread.destroy(t)
 		}
 	}
 
@@ -137,25 +306,52 @@ process_image :: proc(raw: []u8, out_w: int, out_h: int) -> (Processed_Image, bo
 	min_v := math.inf_f64(1)
 	max_v := math.inf_f64(-1)
 
-	for y := 0; y < out_h; y += 1 {
-		ym1 := clamp_int(y - 1, 0, max_y) * out_w
-		y0 := y * out_w
-		yp1 := clamp_int(y + 1, 0, max_y) * out_w
-		for x := 0; x < out_w; x += 1 {
-			xm1 := clamp_int(x - 1, 0, max_x)
-			xp1 := clamp_int(x + 1, 0, max_x)
-			gx := -blurred[ym1 + xm1] + blurred[ym1 + xp1] -
-				2.0 * blurred[y0 + xm1] + 2.0 * blurred[y0 + xp1] -
-				blurred[yp1 + xm1] + blurred[yp1 + xp1]
-			gy := -blurred[ym1 + xm1] - 2.0 * blurred[ym1 + x] - blurred[ym1 + xp1] +
-				blurred[yp1 + xm1] + 2.0 * blurred[yp1 + x] + blurred[yp1 + xp1]
-			mag := math.hypot(gx, gy)
-			edges[y * out_w + x] = mag
-			if mag < min_v {
-				min_v = mag
+	if thread_count <= 1 {
+		stripe := Sobel_Stripe{
+			blurred = blurred,
+			edges   = edges,
+			out_w   = out_w,
+			out_h   = out_h,
+			y_start = 0,
+			y_end   = out_h,
+		}
+		sobel_range(&stripe)
+		min_v = stripe.min_v
+		max_v = stripe.max_v
+	} else {
+		stripes := make([]Sobel_Stripe, thread_count)
+		defer delete(stripes)
+		threads := make([dynamic]^thread.Thread, 0, thread_count)
+		defer delete(threads)
+		for i := 0; i < thread_count; i += 1 {
+			y_start := i * rows_per_worker
+			if y_start >= out_h {
+				break
 			}
-			if mag > max_v {
-				max_v = mag
+			y_end := min(out_h, y_start + rows_per_worker)
+			stripes[i] = Sobel_Stripe{
+				blurred = blurred,
+				edges   = edges,
+				out_w   = out_w,
+				out_h   = out_h,
+				y_start = y_start,
+				y_end   = y_end,
+			}
+			t := thread.create(sobel_worker)
+			t.data = &stripes[i]
+			append(&threads, t)
+			thread.start(t)
+		}
+		for t in threads {
+			thread.join(t)
+			thread.destroy(t)
+		}
+		for i := 0; i < len(threads); i += 1 {
+			if stripes[i].min_v < min_v {
+				min_v = stripes[i].min_v
+			}
+			if stripes[i].max_v > max_v {
+				max_v = stripes[i].max_v
 			}
 		}
 	}
@@ -214,6 +410,12 @@ main :: proc() {
 		fmt.eprintln("Invalid output dimensions")
 		os.exit(1)
 	}
+	workers := 1
+	if len(os.args) > 5 {
+		if parsed, ok := strconv.parse_int(os.args[5]); ok && parsed > 1 {
+			workers = parsed
+		}
+	}
 
 	raw, read_err := os.read_entire_file(input_path, context.allocator)
 	if read_err != nil {
@@ -222,7 +424,7 @@ main :: proc() {
 	}
 	defer delete(raw)
 
-	image, ok := process_image(raw, out_w, out_h)
+	image, ok := process_image(raw, out_w, out_h, workers)
 	if !ok {
 		fmt.eprintln("Invalid P6 PPM input")
 		os.exit(1)

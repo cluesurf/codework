@@ -45,7 +45,7 @@ check_depth :: proc(depth: int, iterations: int) -> int {
 }
 
 main :: proc() {
-	max_depth := 10
+	max_depth := 14
 	if len(os.args) > 1 {
 		if parsed, ok := strconv.parse_int(os.args[1]); ok {
 			max_depth = parsed

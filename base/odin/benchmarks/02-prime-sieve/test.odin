@@ -45,7 +45,7 @@ sieve :: proc(limit: int) -> Sieve_Result {
 }
 
 main :: proc() {
-	limit := 100000
+	limit := 1000000
 	if len(os.args) > 1 {
 		if parsed, ok := strconv.parse_int(os.args[1]); ok {
 			limit = parsed

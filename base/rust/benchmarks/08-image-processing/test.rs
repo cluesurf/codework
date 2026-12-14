@@ -19,6 +19,10 @@ fn main() {
         .next()
         .and_then(|s| s.parse().ok())
         .unwrap_or_else(|| process::exit(1));
+    if out_w == 0 || out_h == 0 {
+        eprintln!("Invalid output dimensions");
+        process::exit(1);
+    }
     let workers: usize = args
         .next()
         .and_then(|s| s.parse().ok())
