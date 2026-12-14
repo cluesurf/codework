@@ -1,0 +1,17 @@
+MODULE NatAdd(a, b)
+VAR
+  rem : 0..6;
+  acc : 0..12;
+ASSIGN
+  init(rem) := a;
+  init(acc) := b;
+  next(rem) := case
+    rem > 0 : rem - 1;
+    TRUE    : 0;
+  esac;
+  next(acc) := case
+    rem > 0 & acc < 12 : acc + 1;
+    TRUE               : acc;
+  esac;
+DEFINE
+  done := (rem = 0);

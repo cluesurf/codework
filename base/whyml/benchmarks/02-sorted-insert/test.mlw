@@ -1,0 +1,17 @@
+module Test
+
+  use int.Int
+  use list.List
+  use list.Mem
+  use code.Code
+
+  let verify () : list int
+    ensures { is_sorted result }
+    ensures { mem 5 result /\ mem 4 result }
+  = let sample = Cons 1 (Cons 4 (Cons 7 Nil)) in
+    assert { is_sorted sample };
+    let updated = insert_sorted 5 sample in
+    assert { updated = Cons 1 (Cons 4 (Cons 5 (Cons 7 Nil))) };
+    updated
+
+end

@@ -1,0 +1,19 @@
+<section class="run-panel" data-theme="{{theme}}" data-state="{{#hasRuns}}populated{{/hasRuns}}{{^hasRuns}}empty{{/hasRuns}}">
+{{#hasRuns}}
+  <ul class="run-list">
+{{#runs}}
+    <li class="run-item">
+      <span>{{language}}</span>
+      <span class="numeric">{{medianFormatted}} us</span>
+      {{> statusBadge}}
+    </li>
+{{/runs}}
+  </ul>
+{{/hasRuns}}
+{{^hasRuns}}
+  <div class="empty-state">
+    <span>No benchmark runs recorded</span>
+    {{> statusBadge}}
+  </div>
+{{/hasRuns}}
+</section>

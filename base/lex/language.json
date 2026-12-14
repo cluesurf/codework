@@ -1,0 +1,22 @@
+{
+  "slug": "lex",
+  "name": "Lex",
+  "category": "standard",
+  "domainPack": "pack-grammar-logic",
+  "tags": ["declarative", "lexer", "dfa", "aot", "manual_memory", "single_threaded", "standard_library"],
+  "entry": "test.c",
+  "codeEntry": "code.l",
+  "testEntry": "test.c",
+  "versionCommand": ["lex", "-V"],
+  "buildCommand": [
+    "sh",
+    "-c",
+    "lex -t \"$2\" > \"$1/lex.yy.c\" && cc -O2 \"$1/lex.yy.c\" \"$3\" -o \"$4\"",
+    "sh",
+    "{buildDirectory}",
+    "{code}",
+    "{source}",
+    "{artifact}"
+  ],
+  "runCommand": ["{artifact}"]
+}

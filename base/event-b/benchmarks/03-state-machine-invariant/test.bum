@@ -1,0 +1,36 @@
+machine test refines code
+
+variables
+  flag1
+  flag2
+  turn
+  loc1
+  loc2
+
+invariants
+  theorem @thm_safety ¬(loc1 = 2 ∧ loc2 = 2)
+  theorem @thm_turn_valid turn = 1 ∨ turn = 2
+
+events
+  event INITIALISATION extends INITIALISATION
+  end
+
+  event request1 extends request1
+  end
+
+  event enter1 extends enter1
+  end
+
+  event exit1 extends exit1
+  end
+
+  event request2 extends request2
+  end
+
+  event enter2 extends enter2
+  end
+
+  event exit2 extends exit2
+  end
+
+end

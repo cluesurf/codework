@@ -1,0 +1,11 @@
+\begin{zsection}
+  \SECTION test \parents code
+\end{zsection}
+
+\begin{theorem}{InitSatisfiesMutex}
+  \vdash? \exists MutexState' @ InitMutex
+\end{theorem}
+
+\begin{theorem}{MutexSafetyInvariant}
+  \vdash? \forall MutexState @ \lnot (loc1 = cs \land loc2 = cs)
+\end{theorem}

@@ -1,0 +1,12 @@
+{
+  "slug": "informix-4gl",
+  "name": "Informix-4GL",
+  "category": "standard",
+  "tags": ["single_threaded", "manual_memory", "aot", "standard_library"],
+  "entry": "test.4gl",
+  "codeEntry": "code.4gl",
+  "testEntry": "test.4gl",
+  "versionCommand": ["4glpc", "--version"],
+  "buildCommand": ["4glpc", "-o", "{artifact}", "{code}", "{source}"],
+  "runCommand": ["{artifact}"]
+}

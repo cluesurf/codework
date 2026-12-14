@@ -1,0 +1,6 @@
+include "code.csp"
+
+assert MUTEX_SPEC [T= SYSTEM
+assert SYSTEM [T= MUTEX_SPEC
+assert SYSTEM :[deadlock free [F]]
+assert SYSTEM :[divergence free]

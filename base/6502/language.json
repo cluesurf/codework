@@ -1,0 +1,13 @@
+{
+  "slug": "6502",
+  "name": "6502",
+  "category": "standard",
+  "domainPack": "pack-assembly",
+  "tags": ["assembly", "embedded", "single_threaded", "manual_memory", "aot"],
+  "entry": "test.s",
+  "codeEntry": "code.s",
+  "testEntry": "test.s",
+  "versionCommand": ["ca65", "--version"],
+  "buildCommand": ["cl65", "-t", "sim6502", "-o", "{artifact}", "{code}", "{source}"],
+  "runCommand": ["sim65", "{artifact}"]
+}

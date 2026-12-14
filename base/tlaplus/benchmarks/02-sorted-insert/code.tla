@@ -13,11 +13,11 @@ InsertSorted(seq, key) ==
     ELSE IF key <= Head(seq) THEN <<key>> \o seq
     ELSE <<Head(seq)>> \o InsertSorted(Tail(seq), key)
 
+RangeSet(seq) ==
+    {seq[i] : i \in 1..Len(seq)}
+
 PreservesMembership(seq, key, result) ==
     /\ Len(result) = Len(seq) + 1
     /\ \A v \in (RangeSet(result) \cup {key}) :
          CountOf(result, v) = CountOf(seq, v) + (IF v = key THEN 1 ELSE 0)
-
-RangeSet(seq) ==
-    {seq[i] : i \in 1..Len(seq)}
 ====

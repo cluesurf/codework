@@ -1,0 +1,21 @@
+{
+  "slug": "oberon",
+  "name": "Oberon",
+  "category": "standard",
+  "tags": ["single_threaded", "garbage_collected", "aot", "standard_library"],
+  "entry": "test.obn",
+  "codeEntry": "code.obn",
+  "testEntry": "test.obn",
+  "versionCommand": ["obnc", "-V"],
+  "buildCommand": [
+    "sh",
+    "-c",
+    "cp \"$2\" \"$1/code.obn\" && cp \"$3\" \"$1/test.obn\" && cd \"$1\" && obnc -o \"$4\" test.obn",
+    "sh",
+    "{buildDirectory}",
+    "{code}",
+    "{source}",
+    "{artifact}"
+  ],
+  "runCommand": ["{artifact}"]
+}

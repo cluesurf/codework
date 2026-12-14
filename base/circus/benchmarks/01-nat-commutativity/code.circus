@@ -1,0 +1,25 @@
+\begin{zsection}
+  \SECTION code \parents circus\_toolkit
+\end{zsection}
+
+\begin{axdef}
+  add : \nat \cross \nat \fun \nat
+\where
+  \forall b : \nat @ add(0, b) = b \\
+  \forall a, b : \nat @ add(a + 1, b) = add(a, b) + 1
+\end{axdef}
+
+\begin{circus}
+  \circchannel pair : \nat \cross \nat \\
+  \circchannel sum : \nat
+\end{circus}
+
+\begin{circus}
+  \circprocess NatAdder \circdef \circbegin
+\end{circus}
+\begin{circusaction}
+  \circspot \circmu X \circspot pair?(a, b) \then sum!(add(a, b)) \then X
+\end{circusaction}
+\begin{circus}
+  \circend
+\end{circus}

@@ -1,0 +1,52 @@
+%!PS-Adobe-3.0
+% Harness for PostScript matrix multiplication
+CODE run
+
+/input_path () def
+/iterations 1 def
+/i 0 def
+{
+  i ARGUMENTS length ge { exit } if
+  /arg ARGUMENTS i get def
+  arg (--iterations) eq {
+    i 1 add ARGUMENTS length lt {
+      /iterations ARGUMENTS i 1 add get cvi def
+      /i i 2 add def
+    } {
+      /i i 1 add def
+    } ifelse
+  } {
+    input_path length 0 eq { /input_path arg def } if
+    /i i 1 add def
+  } ifelse
+} loop
+iterations 1 lt { /iterations 1 def } if
+
+/fh input_path (r) file def
+/n fh token pop cvi def
+/total n n mul def
+/a total array def
+/b total array def
+0 1 total 1 sub {
+  /idx exch def
+  a idx fh token pop cvr put
+} for
+0 1 total 1 sub {
+  /idx exch def
+  b idx fh token pop cvr put
+} for
+fh closefile
+
+/res [] def
+iterations {
+  /res n a b multiply_matrices def
+} repeat
+
+(size ) print res 0 get 32 string cvs print (\n) print
+(trace ) print res 1 get format_fixed6 print (\n) print
+(sum ) print res 2 get format_fixed6 print (\n) print
+(corners ) print
+res 3 get format_fixed6 print ( ) print
+res 4 get format_fixed6 print ( ) print
+res 5 get format_fixed6 print (\n) print
+flush

@@ -1,0 +1,14 @@
+{
+  "slug": "mcrl2",
+  "name": "mCRL2",
+  "category": "standard",
+  "domainPack": "pack-formal",
+  "tags": ["process_calculus", "algebraic_specification", "model_checking", "concurrent", "standard_library"],
+  "entry": "test.mcf",
+  "codeEntry": "code.mcrl2",
+  "testEntry": "test.mcf",
+  "artifactFile": "model.lps",
+  "versionCommand": ["mcrl22lps", "--version"],
+  "buildCommand": ["mcrl22lps", "{code}", "{artifact}"],
+  "runCommand": ["lps2pbes", "-f", "{source}", "{artifact}", "{buildDirectory}/model.pbes"]
+}

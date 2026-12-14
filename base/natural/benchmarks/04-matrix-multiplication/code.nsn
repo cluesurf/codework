@@ -1,0 +1,56 @@
+* Dense IEEE-754 F8 i-k-j matrix multiplication subprogram in Natural
+DEFINE DATA
+PARAMETER
+  1 #N     (I4) BY VALUE
+  1 #A     (F8/1:*)
+  1 #B     (F8/1:*)
+  1 #TRACE (F8)
+  1 #SUM   (F8)
+  1 #C00   (F8)
+  1 #CMID  (F8)
+  1 #CNN   (F8)
+LOCAL
+  1 #C     (F8/1:*)
+  1 #TOTAL (I4)
+  1 #I     (I4)
+  1 #J     (I4)
+  1 #K     (I4)
+  1 #ROW-I (I4)
+  1 #ROW-K (I4)
+  1 #MID   (I4)
+  1 #AIK   (F8)
+END-DEFINE
+*
+#TOTAL := #N * #N
+EXPAND ARRAY #C TO (1:#TOTAL)
+FOR #I := 1 TO #TOTAL
+  #C(#I) := 0
+END-FOR
+*
+FOR #I := 0 TO #N - 1
+  #ROW-I := #I * #N
+  FOR #K := 0 TO #N - 1
+    #AIK := #A(#ROW-I + #K + 1)
+    #ROW-K := #K * #N
+    FOR #J := 0 TO #N - 1
+      #C(#ROW-I + #J + 1) := #C(#ROW-I + #J + 1) + #AIK * #B(#ROW-K + #J + 1)
+    END-FOR
+  END-FOR
+END-FOR
+*
+#TRACE := 0
+#SUM := 0
+FOR #I := 0 TO #N - 1
+  #TRACE := #TRACE + #C(#I * #N + #I + 1)
+  #ROW-I := #I * #N
+  FOR #J := 0 TO #N - 1
+    #SUM := #SUM + #C(#ROW-I + #J + 1)
+  END-FOR
+END-FOR
+*
+COMPUTE #MID = #N / 2
+#C00 := #C(1)
+#CMID := #C(#MID * #N + #MID + 1)
+#CNN := #C(#TOTAL)
+REDUCE ARRAY #C TO 0
+END

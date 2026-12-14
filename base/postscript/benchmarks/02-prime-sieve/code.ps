@@ -1,0 +1,79 @@
+%!PS-Adobe-3.0
+% Chunked byte-string Sieve of Eratosthenes with exact split 64-bit sum
+/sieve_primes {
+  20 dict begin
+    /limit exch def
+    limit 2 lt {
+      [ 0 0 0 0 ]
+    } {
+      /chunk_size 65536 def
+      /num_chunks limit chunk_size idiv 1 add def
+      /chunks num_chunks array def
+      0 1 num_chunks 1 sub {
+        /ci exch def
+        /buf chunk_size string def
+        0 1 chunk_size 1 sub { buf exch 1 put } for
+        chunks ci buf put
+      } for
+
+      chunks 0 get 0 0 put
+      chunks 0 get 1 0 put
+
+      /p 2 def
+      {
+        p dup mul limit gt { exit } if
+        chunks p chunk_size idiv get p chunk_size mod get 0 ne {
+          /m p dup mul def
+          {
+            m limit gt { exit } if
+            chunks m chunk_size idiv get m chunk_size mod 0 put
+            /m m p add def
+          } loop
+        } if
+        /p p 1 add def
+      } loop
+
+      /base 1000000000 def
+      /count 0 def
+      /last_prime 0 def
+      /sum_hi 0 def
+      /sum_lo 0 def
+
+      2 1 limit {
+        /n exch def
+        chunks n chunk_size idiv get n chunk_size mod get 0 ne {
+          /count count 1 add def
+          /last_prime n def
+          /sum_lo sum_lo n add def
+          sum_lo base ge {
+            /sum_lo sum_lo base sub def
+            /sum_hi sum_hi 1 add def
+          } if
+        } if
+      } for
+
+      [ count last_prime sum_hi sum_lo ]
+    } ifelse
+  end
+} def
+
+/format_split_sum {
+  4 dict begin
+    /lo exch def
+    /hi exch def
+    hi 0 eq {
+      lo 32 string cvs
+    } {
+      /hi_s hi 32 string cvs def
+      /lo_s lo 32 string cvs def
+      /pad 9 lo_s length sub def
+      /out hi_s length 9 add string def
+      out 0 hi_s putinterval
+      0 1 pad 1 sub {
+        out exch hi_s length add 48 put
+      } for
+      out hi_s length pad add lo_s putinterval
+      out
+    } ifelse
+  end
+} def

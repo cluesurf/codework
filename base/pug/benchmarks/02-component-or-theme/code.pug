@@ -1,0 +1,15 @@
+mixin statusBadge(status)
+  span.status-badge(data-status=status)= status
+
+section.run-panel(data-theme=theme data-state=runs.length === 0 ? "empty" : "populated")
+  if runs.length === 0
+    .empty-state
+      span No benchmark runs recorded
+      +statusBadge("empty")
+  else
+    ul.run-list
+      each run in runs
+        li.run-item
+          span= run.language
+          span.numeric= `${run.medianMicroseconds.toLocaleString("en-US")} us`
+          +statusBadge(run.status)

@@ -1,0 +1,26 @@
+machine test refines code
+
+variables
+  items
+  length
+  lastItems
+  lastLength
+  lastKey
+  hasInserted
+
+invariants
+  theorem @thm_sorted ∀i· i ∈ 1‥(length − 1) ⇒ items(i) ≤ items(i + 1)
+  theorem @thm_length hasInserted = TRUE ⇒ length = lastLength + 1
+  theorem @thm_membership hasInserted = TRUE ⇒
+    (∀v· v ∈ 0‥6 ⇒
+      (v = lastKey ⇒ card({i ∣ i ∈ 1‥length ∧ items(i) = v}) = card({j ∣ j ∈ 1‥lastLength ∧ lastItems(j) = v}) + 1) ∧
+      (v ≠ lastKey ⇒ card({i ∣ i ∈ 1‥length ∧ items(i) = v}) = card({j ∣ j ∈ 1‥lastLength ∧ lastItems(j) = v})))
+
+events
+  event INITIALISATION extends INITIALISATION
+  end
+
+  event insert extends insert
+  end
+
+end

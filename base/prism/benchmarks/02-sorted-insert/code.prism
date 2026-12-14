@@ -1,0 +1,49 @@
+mdp
+
+module sorted_insert
+  x0      : [0..3] init 0;
+  x1      : [0..3] init 0;
+  x2      : [0..3] init 0;
+  key     : [0..3] init 0;
+  y0      : [0..3] init 0;
+  y1      : [0..3] init 0;
+  y2      : [0..3] init 0;
+  y3      : [0..3] init 0;
+  checked : bool init false;
+
+  [] !checked & x0<x1 -> (x0'=x0+1);
+  [] !checked & x1<x2 -> (x1'=x1+1);
+  [] !checked & x2<3  -> (x2'=x2+1);
+  [] !checked & key<3 -> (key'=key+1);
+
+  [] !checked & key<=x0 ->
+     (y0'=key) & (y1'=x0) & (y2'=x1) & (y3'=x2) & (checked'=true);
+  [] !checked & key>x0 & key<=x1 ->
+     (y0'=x0) & (y1'=key) & (y2'=x1) & (y3'=x2) & (checked'=true);
+  [] !checked & key>x1 & key<=x2 ->
+     (y0'=x0) & (y1'=x1) & (y2'=key) & (y3'=x2) & (checked'=true);
+  [] !checked & key>x2 ->
+     (y0'=x0) & (y1'=x1) & (y2'=x2) & (y3'=key) & (checked'=true);
+
+  [] checked -> (checked'=true);
+endmodule
+
+formula is_sorted = (y0<=y1) & (y1<=y2) & (y2<=y3);
+
+formula count_0_ok =
+  ((y0=0?1:0) + (y1=0?1:0) + (y2=0?1:0) + (y3=0?1:0)) =
+  ((x0=0?1:0) + (x1=0?1:0) + (x2=0?1:0) + (key=0?1:0));
+
+formula count_1_ok =
+  ((y0=1?1:0) + (y1=1?1:0) + (y2=1?1:0) + (y3=1?1:0)) =
+  ((x0=1?1:0) + (x1=1?1:0) + (x2=1?1:0) + (key=1?1:0));
+
+formula count_2_ok =
+  ((y0=2?1:0) + (y1=2?1:0) + (y2=2?1:0) + (y3=2?1:0)) =
+  ((x0=2?1:0) + (x1=2?1:0) + (x2=2?1:0) + (key=2?1:0));
+
+formula count_3_ok =
+  ((y0=3?1:0) + (y1=3?1:0) + (y2=3?1:0) + (y3=3?1:0)) =
+  ((x0=3?1:0) + (x1=3?1:0) + (x2=3?1:0) + (key=3?1:0));
+
+formula count_preserved = count_0_ok & count_1_ok & count_2_ok & count_3_ok;

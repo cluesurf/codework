@@ -1,0 +1,37 @@
+process NatArithHarness;
+  dcl curA, curB, expectedA, sumAB, sumBA, sumZero Integer := 0;
+  dcl bound Integer := 6;
+
+  start;
+    task curA := 0, curB := 0;
+    output CheckPair(curA, curB);
+    nextstate Waiting;
+
+  state Waiting;
+    input PairResult(expectedA, sumAB, sumBA, sumZero);
+      decision (sumAB = sumBA) and (sumZero = expectedA);
+        (false):
+          output Violation;
+          nextstate Failed;
+        (true):
+          decision curB < bound;
+            (true):
+              task curB := curB + 1;
+              output CheckPair(curA, curB);
+              nextstate Waiting;
+            (false):
+              decision curA < bound;
+                (true):
+                  task curA := curA + 1, curB := 0;
+                  output CheckPair(curA, curB);
+                  nextstate Waiting;
+                (false):
+                  output Verified;
+                  nextstate Passed;
+              enddecision;
+          enddecision;
+      enddecision;
+
+  state Passed;
+  state Failed;
+endprocess NatArithHarness;

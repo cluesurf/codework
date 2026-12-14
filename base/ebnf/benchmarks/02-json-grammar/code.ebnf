@@ -1,0 +1,53 @@
+(* ISO/IEC 14977 EBNF for RFC 8259 JSON *)
+
+json = optional_whitespace , value , optional_whitespace ;
+
+value = object
+      | array
+      | string
+      | number
+      | "true"
+      | "false"
+      | "null" ;
+
+object = "{" , optional_whitespace , [ member , { optional_whitespace , "," , optional_whitespace , member } , optional_whitespace ] , "}" ;
+
+member = string , optional_whitespace , ":" , optional_whitespace , value ;
+
+array = "[" , optional_whitespace , [ value , { optional_whitespace , "," , optional_whitespace , value } , optional_whitespace ] , "]" ;
+
+string = "\"" , { character } , "\"" ;
+
+character = unescaped_character
+          | "\\" , escape_sequence ;
+
+unescaped_character = " " | "!" | "#" | "$" | "%" | "&" | "'" | "(" | ")"
+                    | "*" | "+" | "," | "-" | "." | "/" | digit | ":" | ";"
+                    | "<" | "=" | ">" | "?" | "@" | letter | "[" | "]" | "^"
+                    | "_" | "`" | "{" | "|" | "}" | "~" ;
+
+escape_sequence = "\"" | "\\" | "/" | "b" | "f" | "n" | "r" | "t"
+                | "u" , hex_digit , hex_digit , hex_digit , hex_digit ;
+
+number = [ "-" ] , integer_part , [ fraction_part ] , [ exponent_part ] ;
+
+integer_part = "0" | ( non_zero_digit , { digit } ) ;
+
+fraction_part = "." , digit , { digit } ;
+
+exponent_part = ( "e" | "E" ) , [ "+" | "-" ] , digit , { digit } ;
+
+hex_digit = digit | "A" | "B" | "C" | "D" | "E" | "F" | "a" | "b" | "c" | "d" | "e" | "f" ;
+
+non_zero_digit = "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
+
+digit = "0" | non_zero_digit ;
+
+letter = "A" | "B" | "C" | "D" | "E" | "F" | "G" | "H" | "I" | "J"
+       | "K" | "L" | "M" | "N" | "O" | "P" | "Q" | "R" | "S" | "T"
+       | "U" | "V" | "W" | "X" | "Y" | "Z"
+       | "a" | "b" | "c" | "d" | "e" | "f" | "g" | "h" | "i" | "j"
+       | "k" | "l" | "m" | "n" | "o" | "p" | "q" | "r" | "s" | "t"
+       | "u" | "v" | "w" | "x" | "y" | "z" ;
+
+optional_whitespace = { " " | "\t" | "\r" | "\n" } ;

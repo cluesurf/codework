@@ -1,0 +1,15 @@
+language Essence 1.3
+$ Parameterized 0/1 Knapsack specification over a decision set
+
+given itemCount : int(1..)
+given capacity : int(0..)
+given weights : function (total) int(1..itemCount) --> int(1..)
+given values : function (total) int(1..itemCount) --> int(0..)
+
+find chosen : set of int(1..itemCount)
+
+such that
+  (sum item in chosen . weights(item)) <= capacity
+
+maximising
+  sum item in chosen . values(item)

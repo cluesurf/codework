@@ -1,0 +1,4 @@
+include "code.csp"
+
+assert STOP [T= CHECK_ARITH \ {ok}
+assert CHECK_ARITH :[deadlock free [F]]

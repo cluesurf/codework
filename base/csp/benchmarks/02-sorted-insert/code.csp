@@ -1,0 +1,35 @@
+isSorted(<>) = true
+isSorted(<x>) = true
+isSorted(<x, y> ^ rest) = (x <= y) and isSorted(<y> ^ rest)
+
+countOf(target, <>) = 0
+countOf(target, <x> ^ rest) =
+    (if x == target then 1 else 0) + countOf(target, rest)
+
+insertSorted(key, <>) = <key>
+insertSorted(key, <x> ^ rest) =
+    if key <= x
+    then <key, x> ^ rest
+    else <x> ^ insertSorted(key, rest)
+
+allValues(xs, key) = union(set(xs), {key})
+
+preservesMembership(xs, key, ys) =
+    (#ys == #xs + 1) and
+    empty({v | v <- allValues(ys, key),
+               countOf(v, ys) != countOf(v, xs) + (if v == key then 1 else 0)})
+
+Samples = {<>, <2>, <1, 3, 5>, <1, 2, 2, 4>}
+Keys = {0, 1, 2, 3, 5, 6}
+
+channel ok
+channel fail
+
+CHECK_ONE(xs, key) =
+    let ys = insertSorted(key, xs) within
+    if isSorted(xs) and isSorted(ys) and preservesMembership(xs, key, ys)
+    then ok -> CHECK_ONE(xs, key)
+    else fail -> STOP
+
+CHECK_INSERT =
+    [] xs : Samples @ [] key : Keys @ CHECK_ONE(xs, key)

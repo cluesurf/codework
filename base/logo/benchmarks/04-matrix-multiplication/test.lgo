@@ -1,0 +1,64 @@
+LOAD "code.lgo
+
+TO read.numbers :path
+  LOCALMAKE "nums []
+  OPENREAD :path
+  SETREAD :path
+  WHILE [NOT EOF?] [
+    LOCALMAKE "ln READLIST
+    IF LIST? :ln [
+      FOREACH :ln [MAKE "nums LPUT ? :nums]
+    ]
+  ]
+  SETREAD []
+  CLOSE :path
+  OUTPUT :nums
+END
+
+TO run.matmul :args
+  LOCALMAKE "input.path "
+  LOCALMAKE "iterations 1
+  LOCALMAKE "rest :args
+  WHILE [NOT EMPTY? :rest] [
+    LOCALMAKE "tok FIRST :rest
+    MAKE "rest BUTFIRST :rest
+    IFELSE EQUAL? :tok "--iterations [
+      IF NOT EMPTY? :rest [
+        MAKE "iterations FIRST :rest
+        MAKE "rest BUTFIRST :rest
+      ]
+    ] [
+      IF EMPTY? :input.path [MAKE "input.path :tok]
+    ]
+  ]
+  IF :iterations < 1 [MAKE "iterations 1]
+  LOCALMAKE "nums read.numbers :input.path
+  LOCALMAKE "n FIRST :nums
+  LOCALMAKE "rest.nums BUTFIRST :nums
+  LOCALMAKE "total :n * :n
+  LOCALMAKE "a (ARRAY :total 0)
+  LOCALMAKE "b (ARRAY :total 0)
+  FOR [i 0 (:total - 1)] [
+    SETITEM :i :a FIRST :rest.nums
+    MAKE "rest.nums BUTFIRST :rest.nums
+  ]
+  FOR [i 0 (:total - 1)] [
+    SETITEM :i :b FIRST :rest.nums
+    MAKE "rest.nums BUTFIRST :rest.nums
+  ]
+
+  LOCALMAKE "res []
+  REPEAT :iterations [
+    MAKE "res multiply.matrices :n :a :b
+  ]
+
+  PRINT (SENTENCE "size (FORM ITEM 1 :res 0 0))
+  PRINT (SENTENCE "trace (FORM ITEM 2 :res 0 6))
+  PRINT (SENTENCE "sum (FORM ITEM 3 :res 0 6))
+  PRINT (SENTENCE "corners (FORM ITEM 4 :res 0 6) (FORM ITEM 5 :res 0 6) (FORM ITEM 6 :res 0 6))
+END
+
+LOCALMAKE "cli []
+IF NAME? "command.line [MAKE "cli :command.line]
+run.matmul :cli
+BYE

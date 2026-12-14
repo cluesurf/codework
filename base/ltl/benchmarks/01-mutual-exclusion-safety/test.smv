@@ -1,0 +1,35 @@
+-- NuSMV Kripke model for two-process mutual exclusion and request-response
+MODULE main
+VAR
+  owner : {0, 1, 2};
+  req_pending : boolean;
+  granted : boolean;
+
+ASSIGN
+  init(owner) := 0;
+  init(req_pending) := FALSE;
+  init(granted) := FALSE;
+
+  next(owner) := case
+    owner = 0 & !req_pending & !granted : {0, 1, 2};
+    owner = 1 : 0;
+    owner = 2 : 0;
+    TRUE : 0;
+  esac;
+
+  next(req_pending) := case
+    owner = 0 & !req_pending & !granted : {FALSE, TRUE};
+    owner = 0 & req_pending : FALSE;
+    TRUE : req_pending;
+  esac;
+
+  next(granted) := case
+    owner = 0 & req_pending : TRUE;
+    TRUE : FALSE;
+  esac;
+
+DEFINE
+  cs1 := (owner = 1);
+  cs2 := (owner = 2);
+  req := req_pending;
+  grant := granted;

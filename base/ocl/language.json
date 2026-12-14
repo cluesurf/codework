@@ -1,0 +1,12 @@
+{
+  "slug": "ocl",
+  "name": "OCL",
+  "category": "standard",
+  "domainPack": "pack-formal",
+  "tags": ["declarative", "design_by_contract", "formal_specification", "standard_library"],
+  "entry": "test.ocl",
+  "codeEntry": "code.ocl",
+  "testEntry": "test.ocl",
+  "versionCommand": ["ocl", "--version"],
+  "runCommand": ["ocl", "validate", "{code}", "{source}"]
+}

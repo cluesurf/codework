@@ -1,0 +1,9 @@
+#include "code.smv"
+
+MODULE main
+VAR
+  proto : PetersonMutex;
+
+INVARSPEC !(proto.pc1 = cs & proto.pc2 = cs);
+CTLSPEC AG !(proto.pc1 = cs & proto.pc2 = cs);
+LTLSPEC G !(proto.pc1 = cs & proto.pc2 = cs);

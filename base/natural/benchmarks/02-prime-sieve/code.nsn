@@ -1,0 +1,52 @@
+* Sieve of Eratosthenes subprogram using X-ARRAY and packed decimal P15 sum
+DEFINE DATA
+PARAMETER
+  1 #LIMIT      (I4) BY VALUE
+  1 #COUNT      (P15)
+  1 #LAST-PRIME (P15)
+  1 #PRIME-SUM  (P15)
+LOCAL
+  1 #IS-PRIME   (L/1:*)
+  1 #P          (P15)
+  1 #M          (P15)
+  1 #N          (I4)
+  1 #IDX        (I4)
+END-DEFINE
+*
+#COUNT := 0
+#LAST-PRIME := 0
+#PRIME-SUM := 0
+IF #LIMIT < 2
+  ESCAPE ROUTINE
+END-IF
+*
+EXPAND ARRAY #IS-PRIME TO (1:#LIMIT)
+FOR #N := 2 TO #LIMIT
+  #IS-PRIME(#N) := TRUE
+END-FOR
+#IS-PRIME(1) := FALSE
+*
+#P := 2
+REPEAT WHILE #P * #P <= #LIMIT
+  #IDX := #P
+  IF #IS-PRIME(#IDX)
+    #M := #P * #P
+    REPEAT WHILE #M <= #LIMIT
+      #IDX := #M
+      #IS-PRIME(#IDX) := FALSE
+      ADD #P TO #M
+    END-REPEAT
+  END-IF
+  ADD 1 TO #P
+END-REPEAT
+*
+FOR #N := 2 TO #LIMIT
+  IF #IS-PRIME(#N)
+    ADD 1 TO #COUNT
+    #LAST-PRIME := #N
+    ADD #N TO #PRIME-SUM
+  END-IF
+END-FOR
+*
+REDUCE ARRAY #IS-PRIME TO 0
+END

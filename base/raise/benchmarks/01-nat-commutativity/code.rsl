@@ -1,0 +1,27 @@
+scheme code =
+  class
+    type
+      UNat == zero | succ(pred_of : UNat)
+
+    value
+      add : UNat >< UNat -> UNat
+      add(a, b) is
+        case a of
+          zero -> b,
+          succ(p) -> succ(add(p, b))
+        end,
+
+      from_nat : Nat -> UNat
+      from_nat(n) is
+        if n = 0 then zero
+        else succ(from_nat(n - 1))
+        end,
+
+      right_identity : UNat -> Bool
+      right_identity(a) is
+        add(a, zero) = a,
+
+      commutative : UNat >< UNat -> Bool
+      commutative(a, b) is
+        add(a, b) = add(b, a)
+  end

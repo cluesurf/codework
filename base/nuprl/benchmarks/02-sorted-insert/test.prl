@@ -1,0 +1,19 @@
+*I code
+
+*D sample_list
+  sample_list == 1 :: 4 :: 7 :: nil
+
+*T verify_insert_sorted
+  ⊢ is_sorted(insert_sorted(5; sample_list)) = tt ∈ 𝔹
+  BY InstLemma `insert_preserves_sorted` [5; sample_list] THEN Auto
+
+*T verify_insert_value
+  ⊢ insert_sorted(5; sample_list) = (1 :: 4 :: 5 :: 7 :: nil) ∈ ℤ List
+  BY Reduce 0 THEN Auto
+
+*T verify_insert_membership
+  ⊢ (member(5; insert_sorted(5; sample_list)) = tt ∈ 𝔹) ∧
+    (member(4; insert_sorted(5; sample_list)) = tt ∈ 𝔹)
+  BY InstLemma `insert_membership` [5; 5; sample_list]
+     THEN InstLemma `insert_membership` [5; 4; sample_list]
+     THEN Auto

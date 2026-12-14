@@ -1,0 +1,20 @@
+{
+  "slug": "postscript",
+  "name": "PostScript",
+  "category": "standard",
+  "tags": ["single_threaded", "garbage_collected", "interpreted", "standard_library"],
+  "entry": "test.ps",
+  "codeEntry": "code.ps",
+  "testEntry": "test.ps",
+  "versionCommand": ["gs", "--version"],
+  "runCommand": [
+    "gs",
+    "-q",
+    "-dNODISPLAY",
+    "-dNOSAFER",
+    "-dBATCH",
+    "-sCODE={code}",
+    "--",
+    "{source}"
+  ]
+}

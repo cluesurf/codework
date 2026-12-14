@@ -1,0 +1,83 @@
+false : type.
+
+phase : type.
+idle : phase.
+waiting : phase.
+critical : phase.
+
+owner : type.
+nobody : owner.
+first : owner.
+second : owner.
+
+state : type.
+st : phase -> phase -> owner -> state.
+
+one-ok : phase -> owner -> type.
+one-ok/idle : one-ok idle O.
+one-ok/wait : one-ok waiting O.
+one-ok/crit : one-ok critical first.
+
+two-ok : phase -> owner -> type.
+two-ok/idle : two-ok idle O.
+two-ok/wait : two-ok waiting O.
+two-ok/crit : two-ok critical second.
+
+safe : state -> type.
+safe/ok : safe (st P1 P2 O) <- one-ok P1 O <- two-ok P2 O.
+
+step : state -> state -> type.
+step/req1 : step (st idle P2 O) (st waiting P2 O).
+step/ent1 : step (st waiting P2 nobody) (st critical P2 first).
+step/lv1  : step (st critical P2 first) (st idle P2 nobody).
+step/req2 : step (st P1 idle O) (st P1 waiting O).
+step/ent2 : step (st P1 waiting nobody) (st P1 critical second).
+step/lv2  : step (st P1 critical second) (st P1 idle nobody).
+
+reachable : state -> type.
+reach/init : reachable (st idle idle nobody).
+reach/step : reachable S' <- reachable S <- step S S'.
+
+safe-not-both-critical : safe (st critical critical O) -> false -> type.
+%mode safe-not-both-critical +Ds -Df.
+
+%worlds () (safe-not-both-critical _ _).
+%total Ds (safe-not-both-critical Ds _).
+
+step-preserves-safe : safe S -> step S S' -> safe S' -> type.
+%mode step-preserves-safe +Ds +Dst -Ds'.
+
+sps/req1 : step-preserves-safe (safe/ok D2 _) step/req1 (safe/ok D2 one-ok/wait).
+sps/ent1-i : step-preserves-safe (safe/ok two-ok/idle _) step/ent1 (safe/ok two-ok/idle one-ok/crit).
+sps/ent1-w : step-preserves-safe (safe/ok two-ok/wait _) step/ent1 (safe/ok two-ok/wait one-ok/crit).
+sps/lv1-i  : step-preserves-safe (safe/ok two-ok/idle _) step/lv1 (safe/ok two-ok/idle one-ok/idle).
+sps/lv1-w  : step-preserves-safe (safe/ok two-ok/wait _) step/lv1 (safe/ok two-ok/wait one-ok/idle).
+sps/req2 : step-preserves-safe (safe/ok _ D1) step/req2 (safe/ok two-ok/wait D1).
+sps/ent2-i : step-preserves-safe (safe/ok _ one-ok/idle) step/ent2 (safe/ok two-ok/crit one-ok/idle).
+sps/ent2-w : step-preserves-safe (safe/ok _ one-ok/wait) step/ent2 (safe/ok two-ok/crit one-ok/wait).
+sps/lv2-i  : step-preserves-safe (safe/ok _ one-ok/idle) step/lv2 (safe/ok two-ok/idle one-ok/idle).
+sps/lv2-w  : step-preserves-safe (safe/ok _ one-ok/wait) step/lv2 (safe/ok two-ok/idle one-ok/wait).
+
+%worlds () (step-preserves-safe _ _ _).
+%total Dst (step-preserves-safe _ Dst _).
+
+reachable-safe : reachable S -> safe S -> type.
+%mode reachable-safe +Dr -Ds.
+
+rs/init : reachable-safe reach/init (safe/ok two-ok/idle one-ok/idle).
+rs/step : reachable-safe (reach/step Dst Dr) Ds'
+  <- reachable-safe Dr Ds
+  <- step-preserves-safe Ds Dst Ds'.
+
+%worlds () (reachable-safe _ _).
+%total Dr (reachable-safe Dr _).
+
+reachable-mutex : reachable (st critical critical O) -> false -> type.
+%mode reachable-mutex +Dr -Df.
+
+rm/proof : reachable-mutex Dr Df
+  <- reachable-safe Dr Ds
+  <- safe-not-both-critical Ds Df.
+
+%worlds () (reachable-mutex _ _).
+%total Dr (reachable-mutex Dr _).

@@ -1,0 +1,34 @@
+library UnaryNatLibrary
+
+type Boolean is
+  sorts Bool
+  opns
+    true, false : -> Bool
+    and : Bool, Bool -> Bool
+  eqns
+    forall b : Bool
+    ofsort Bool
+      and(true, b) = b;
+      and(false, b) = false;
+endtype
+
+type UnaryNat is Boolean
+  sorts Nat
+  opns
+    zero : -> Nat
+    succ : Nat -> Nat
+    add : Nat, Nat -> Nat
+    eq : Nat, Nat -> Bool
+  eqns
+    forall x, y : Nat
+    ofsort Nat
+      add(zero, y) = y;
+      add(succ(x), y) = succ(add(x, y));
+    ofsort Bool
+      eq(zero, zero) = true;
+      eq(zero, succ(y)) = false;
+      eq(succ(x), zero) = false;
+      eq(succ(x), succ(y)) = eq(x, y);
+endtype
+
+endlib

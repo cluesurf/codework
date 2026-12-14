@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  x:Class="Codework.BenchmarkRunPanel">
+  <UserControl.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="SurfaceBackgroundBrush" Color="#FFFFFF"/>
+          <SolidColorBrush x:Key="SurfaceSubtleBrush" Color="#F4F4F5"/>
+          <SolidColorBrush x:Key="InkPrimaryBrush" Color="#18181B"/>
+          <SolidColorBrush x:Key="BadgePassBrush" Color="#D1FAE5"/>
+          <SolidColorBrush x:Key="BadgeFailBrush" Color="#FFE4E6"/>
+          <SolidColorBrush x:Key="BadgeEmptyBrush" Color="#E4E4E7"/>
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+          <SolidColorBrush x:Key="SurfaceBackgroundBrush" Color="#09090B"/>
+          <SolidColorBrush x:Key="SurfaceSubtleBrush" Color="#18181B"/>
+          <SolidColorBrush x:Key="InkPrimaryBrush" Color="#FAFAFA"/>
+          <SolidColorBrush x:Key="BadgePassBrush" Color="#064E3B"/>
+          <SolidColorBrush x:Key="BadgeFailBrush" Color="#881337"/>
+          <SolidColorBrush x:Key="BadgeEmptyBrush" Color="#27272A"/>
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+
+      <Style x:Key="StatusBadgeStyle" TargetType="Border">
+        <Setter Property="CornerRadius" Value="4"/>
+        <Setter Property="Padding" Value="8,2"/>
+        <Setter Property="Background" Value="{DynamicResource BadgeEmptyBrush}"/>
+        <Style.Triggers>
+          <DataTrigger Binding="{Binding Status}" Value="pass">
+            <Setter Property="Background" Value="{DynamicResource BadgePassBrush}"/>
+          </DataTrigger>
+          <DataTrigger Binding="{Binding Status}" Value="fail">
+            <Setter Property="Background" Value="{DynamicResource BadgeFailBrush}"/>
+          </DataTrigger>
+        </Style.Triggers>
+      </Style>
+
+      <Style x:Key="EmptyStateStyle" TargetType="Border">
+        <Setter Property="Visibility" Value="Collapsed"/>
+        <Style.Triggers>
+          <DataTrigger Binding="{Binding Runs.Count}" Value="0">
+            <Setter Property="Visibility" Value="Visible"/>
+          </DataTrigger>
+        </Style.Triggers>
+      </Style>
+
+      <Style x:Key="PopulatedListStyle" TargetType="ItemsControl">
+        <Setter Property="Visibility" Value="Visible"/>
+        <Style.Triggers>
+          <DataTrigger Binding="{Binding Runs.Count}" Value="0">
+            <Setter Property="Visibility" Value="Collapsed"/>
+          </DataTrigger>
+        </Style.Triggers>
+      </Style>
+    </ResourceDictionary>
+  </UserControl.Resources>
+
+  <Border Padding="16" Background="{DynamicResource SurfaceBackgroundBrush}">
+    <Grid>
+      <Border Style="{StaticResource EmptyStateStyle}" Padding="12" Background="{DynamicResource SurfaceSubtleBrush}">
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <TextBlock Text="No benchmark runs recorded" Foreground="{DynamicResource InkPrimaryBrush}"/>
+          <Border Style="{StaticResource StatusBadgeStyle}">
+            <TextBlock Text="empty" FontWeight="SemiBold"/>
+          </Border>
+        </StackPanel>
+      </Border>
+
+      <ItemsControl ItemsSource="{Binding Runs}" Style="{StaticResource PopulatedListStyle}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate>
+            <Border Margin="0,0,0,6" Padding="8" Background="{DynamicResource SurfaceSubtleBrush}">
+              <DockPanel>
+                <TextBlock Text="{Binding Language}" Foreground="{DynamicResource InkPrimaryBrush}"/>
+                <Border DockPanel.Dock="Right" Style="{StaticResource StatusBadgeStyle}">
+                  <TextBlock Text="{Binding Status}" FontWeight="SemiBold"/>
+                </Border>
+              </DockPanel>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </Grid>
+  </Border>
+</UserControl>

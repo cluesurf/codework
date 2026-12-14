@@ -1,0 +1,40 @@
+procedure main(args)
+    local input_path, top_n, iterations, pos, i, f, chunks, line, content, res, entries, total, unique, limit
+    input_path := ""
+    top_n := 10
+    iterations := 1
+    pos := 0
+    i := 1
+    while i <= *args do {
+        if args[i] == "--iterations" & i < *args then {
+            iterations := integer(args[i + 1]) | 1
+            i +:= 2
+        } else {
+            pos +:= 1
+            if pos = 1 then input_path := args[i]
+            else if pos = 2 then top_n := integer(args[i]) | 10
+            i +:= 1
+        }
+    }
+    if iterations < 1 then iterations := 1
+
+    content := ""
+    if f := open(input_path, "r") then {
+        chunks := []
+        while line := reads(f, 65536) do
+            put(chunks, line)
+        close(f)
+        every content ||:= !chunks
+    }
+
+    every 1 to iterations do
+        res := count_words(content)
+
+    entries := res[1]
+    total := res[2]
+    unique := res[3]
+    limit := if top_n < unique then top_n else unique
+    every i := 1 to limit do
+        write(entries[i][1], " ", entries[i][2])
+    write("total ", total, " unique ", unique)
+end

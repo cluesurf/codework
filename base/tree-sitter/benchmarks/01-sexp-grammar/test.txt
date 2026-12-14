@@ -1,0 +1,87 @@
+==================
+Number literal
+==================
+
+-3.14
+
+---
+
+(program
+  (number))
+
+==================
+Identifier with keyword prefix
+==================
+
+letter
+
+---
+
+(program
+  (identifier))
+
+==================
+Nested let and arithmetic
+==================
+
+(let x 10 (let y (+ x 5) (/ y 3)))
+
+---
+
+(program
+  (let_expression
+    name: (identifier)
+    value: (number)
+    body: (let_expression
+      name: (identifier)
+      value: (binary_expression
+        operator: (binary_operator)
+        left: (identifier)
+        right: (number))
+      body: (binary_expression
+        operator: (binary_operator)
+        left: (identifier)
+        right: (number)))))
+
+==================
+Builtin call and negation
+==================
+
+(call clamp (neg 7.5) 0 100)
+
+---
+
+(program
+  (call_expression
+    callee: (identifier)
+    argument: (neg_expression
+      operand: (number))
+    argument: (number)
+    argument: (number)))
+
+==================
+Reject empty list
+:error
+==================
+
+()
+
+---
+
+==================
+Reject non-identifier let binding
+:error
+==================
+
+(let 123 4 5)
+
+---
+
+==================
+Reject wrong neg arity
+:error
+==================
+
+(neg 1 2)
+
+---

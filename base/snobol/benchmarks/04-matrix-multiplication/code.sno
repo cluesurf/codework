@@ -1,0 +1,53 @@
+* Dense i-k-j matrix multiplication in SNOBOL4
+        DEFINE('FORMAT_FIXED6(VAL)NEG,AV,WP,FP,FS')
+        DEFINE('MULTIPLY_MATRICES(N,A,B)C,I,J,K,AIK,TRACE,SUM,MID,RES')
++                                                       :(MAT_END)
+
+FORMAT_FIXED6
+        NEG = ''
+        AV = VAL + 0.0
+        LT(AV, 0.0)                                     :F(F6_POS)
+        NEG = '-'
+        AV = -AV
+F6_POS  AV = AV + 0.0000005
+        WP = CONVERT(AV, 'INTEGER')
+        FP = CONVERT((AV - WP) * 1000000.0, 'INTEGER')
+        FS = LPAD(FP, 6, '0')
+        FORMAT_FIXED6 = NEG WP '.' FS                   :(RETURN)
+
+MULTIPLY_MATRICES
+        C = ARRAY('1:' N ',1:' N, 0.0)
+        I = 1
+MM_I    GT(I, N)                                        :S(MM_SUM)
+        K = 1
+MM_K    GT(K, N)                                        :S(MM_NEXTI)
+        AIK = A<I, K>
+        J = 1
+MM_J    GT(J, N)                                        :S(MM_NEXTK)
+        C<I, J> = C<I, J> + AIK * B<K, J>
+        J = J + 1                                       :(MM_J)
+MM_NEXTK
+        K = K + 1                                       :(MM_K)
+MM_NEXTI
+        I = I + 1                                       :(MM_I)
+MM_SUM  TRACE = 0.0
+        SUM = 0.0
+        I = 1
+MS_I    GT(I, N)                                        :S(MM_DONE)
+        TRACE = TRACE + C<I, I>
+        J = 1
+MS_J    GT(J, N)                                        :S(MS_NEXTI)
+        SUM = SUM + C<I, J>
+        J = J + 1                                       :(MS_J)
+MS_NEXTI
+        I = I + 1                                       :(MS_I)
+MM_DONE MID = (N / 2) + 1
+        RES = ARRAY(6)
+        RES<1> = N
+        RES<2> = TRACE
+        RES<3> = SUM
+        RES<4> = C<1, 1>
+        RES<5> = C<MID, MID>
+        RES<6> = C<N, N>
+        MULTIPLY_MATRICES = RES                         :(RETURN)
+MAT_END

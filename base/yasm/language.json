@@ -1,0 +1,13 @@
+{
+  "slug": "yasm",
+  "name": "YASM",
+  "category": "standard",
+  "domainPack": "pack-assembly",
+  "tags": ["assembly", "macro", "single_threaded", "manual_memory", "aot"],
+  "entry": "test.asm",
+  "codeEntry": "code.asm",
+  "testEntry": "test.asm",
+  "versionCommand": ["yasm", "--version"],
+  "buildCommand": ["sh", "-c", "yasm -f elf64 -p nasm -o '{buildDirectory}/code.o' '{code}' && yasm -f elf64 -p nasm -o '{buildDirectory}/test.o' '{source}' && ld -o '{artifact}' '{buildDirectory}/code.o' '{buildDirectory}/test.o'"],
+  "runCommand": ["{artifact}"]
+}

@@ -1,0 +1,41 @@
+specification MutexSafetyTest [enter1, exit1, enter2, exit2, violation] : noexit
+
+behaviour
+  (
+    (Worker [enter1, exit1] ||| Worker [enter2, exit2])
+    |[enter1, exit1, enter2, exit2]|
+    Lock [enter1, exit1, enter2, exit2]
+  )
+  |[enter1, exit1, enter2, exit2]|
+  SafetyObserver [enter1, exit1, enter2, exit2, violation]
+
+where
+  process Worker [enter, exit] : noexit :=
+    enter; exit; Worker [enter, exit]
+  endproc
+
+  process Lock [enter1, exit1, enter2, exit2] : noexit :=
+    enter1; exit1; Lock [enter1, exit1, enter2, exit2]
+    []
+    enter2; exit2; Lock [enter1, exit1, enter2, exit2]
+  endproc
+
+  process SafetyObserver [enter1, exit1, enter2, exit2, violation] : noexit :=
+    enter1; InCS1 [enter1, exit1, enter2, exit2, violation]
+    []
+    enter2; InCS2 [enter1, exit1, enter2, exit2, violation]
+  endproc
+
+  process InCS1 [enter1, exit1, enter2, exit2, violation] : noexit :=
+    exit1; SafetyObserver [enter1, exit1, enter2, exit2, violation]
+    []
+    enter2; violation; stop
+  endproc
+
+  process InCS2 [enter1, exit1, enter2, exit2, violation] : noexit :=
+    exit2; SafetyObserver [enter1, exit1, enter2, exit2, violation]
+    []
+    enter1; violation; stop
+  endproc
+
+endspec

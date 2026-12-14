@@ -1,0 +1,46 @@
+* Dense i-k-j matrix multiplication procedure in CA Easytrieve
+MULTIPLY-MATRICES. PROC
+  WS-TOTAL = WS-N * WS-N
+  WS-I = 1
+  DO WHILE WS-I <= WS-TOTAL
+    WS-MC(WS-I) = 0
+    WS-I = WS-I + 1
+  END-DO
+
+  WS-I = 0
+  DO WHILE WS-I < WS-N
+    WS-ROW-I = WS-I * WS-N
+    WS-K = 0
+    DO WHILE WS-K < WS-N
+      WS-AIK = WS-MA(WS-ROW-I + WS-K + 1)
+      WS-ROW-K = WS-K * WS-N
+      WS-J = 0
+      DO WHILE WS-J < WS-N
+        WS-POS = WS-ROW-I + WS-J + 1
+        WS-MC(WS-POS) = WS-MC(WS-POS) + WS-AIK * WS-MB(WS-ROW-K + WS-J + 1)
+        WS-J = WS-J + 1
+      END-DO
+      WS-K = WS-K + 1
+    END-DO
+    WS-I = WS-I + 1
+  END-DO
+
+  WS-TRACE = 0
+  WS-SUM = 0
+  WS-I = 0
+  DO WHILE WS-I < WS-N
+    WS-TRACE = WS-TRACE + WS-MC(WS-I * WS-N + WS-I + 1)
+    WS-ROW-I = WS-I * WS-N
+    WS-J = 0
+    DO WHILE WS-J < WS-N
+      WS-SUM = WS-SUM + WS-MC(WS-ROW-I + WS-J + 1)
+      WS-J = WS-J + 1
+    END-DO
+    WS-I = WS-I + 1
+  END-DO
+
+  WS-MID = WS-N / 2
+  WS-C00 = WS-MC(1)
+  WS-CMID = WS-MC(WS-MID * WS-N + WS-MID + 1)
+  WS-CNN = WS-MC(WS-TOTAL)
+END-PROC

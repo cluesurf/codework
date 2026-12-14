@@ -1,0 +1,19 @@
+% mCRL2 labeled transition system for strong-fairness starvation-freedom
+act step, try, enabled, cs, taken;
+
+proc Protocol(phase: Nat, took: Bool) =
+    (phase == 1) -> try . Protocol(phase, took)
+  + (phase == 1) -> enabled . Protocol(phase, took)
+  + (phase == 2) -> cs . Protocol(phase, took)
+  + took         -> taken . Protocol(phase, took)
+  + (phase == 0) -> (
+        step . Protocol(0, false)
+      + step . Protocol(1, false)
+    )
+  + (phase == 1) -> (
+        step . Protocol(1, false)
+      + step . Protocol(2, true)
+    )
+  + (phase == 2) -> step . Protocol(0, false);
+
+init Protocol(0, false);

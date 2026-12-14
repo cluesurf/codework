@@ -1,0 +1,31 @@
+TO sieve.primes :limit
+  IF :limit < 2 [OUTPUT [0 0 0]]
+  LOCALMAKE "is.prime (ARRAY (:limit + 1) 0)
+  SETITEM 0 :is.prime 0
+  SETITEM 1 :is.prime 0
+  FOR [n 2 :limit] [SETITEM :n :is.prime 1]
+
+  LOCALMAKE "p 2
+  WHILE [:p * :p <= :limit] [
+    IF (ITEM :p :is.prime) = 1 [
+      LOCALMAKE "m :p * :p
+      WHILE [:m <= :limit] [
+        SETITEM :m :is.prime 0
+        MAKE "m :m + :p
+      ]
+    ]
+    MAKE "p :p + 1
+  ]
+
+  LOCALMAKE "count 0
+  LOCALMAKE "last.prime 0
+  LOCALMAKE "total 0
+  FOR [n 2 :limit] [
+    IF (ITEM :n :is.prime) = 1 [
+      MAKE "count :count + 1
+      MAKE "last.prime :n
+      MAKE "total :total + :n
+    ]
+  ]
+  OUTPUT (LIST :count :last.prime :total)
+END

@@ -1,0 +1,19 @@
+{{#*inline "statusBadge"}}<span class="status-badge" data-status="{{status}}">{{status}}</span>{{/inline}}
+<section class="run-panel" data-theme="{{theme}}" data-state="{{#if runs.length}}populated{{else}}empty{{/if}}">
+{{#if runs.length}}
+  <ul class="run-list">
+{{#each runs}}
+    <li class="run-item">
+      <span>{{language}}</span>
+      <span class="numeric">{{medianFormatted}} us</span>
+      {{> statusBadge status=status}}
+    </li>
+{{/each}}
+  </ul>
+{{else}}
+  <div class="empty-state">
+    <span>No benchmark runs recorded</span>
+    {{> statusBadge status="empty"}}
+  </div>
+{{/if}}
+</section>

@@ -1,0 +1,13 @@
+{
+  "slug": "lotos",
+  "name": "LOTOS",
+  "category": "standard",
+  "domainPack": "pack-formal",
+  "tags": ["process_calculus", "algebraic_specification", "concurrent", "formal_specification", "standard_library"],
+  "entry": "test.lotos",
+  "codeEntry": "code.lotos",
+  "testEntry": "test.lotos",
+  "versionCommand": ["caesar", "-version"],
+  "buildCommand": ["caesar.adt", "{code}"],
+  "runCommand": ["caesar", "{source}"]
+}

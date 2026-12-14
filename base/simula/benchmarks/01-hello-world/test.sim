@@ -1,0 +1,7 @@
+Begin
+  External Class HelloWorld;
+  Ref(HelloWorld) app;
+  app :- New HelloWorld;
+  OutText(app.Greeting);
+  OutImage;
+End;

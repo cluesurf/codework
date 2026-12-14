@@ -1,0 +1,16 @@
+module test.
+
+import code.
+
+two : Nat = succ (succ zero).
+
+three : Nat = succ (succ (succ zero)).
+
+verifyZeroLeft : { add cZero three.1 ≃ three.1 }
+  = addZeroLeft three.1.
+
+verifyZeroRight : { add three.1 cZero ≃ three.1 }
+  = addZeroRight three.
+
+verifyCommutativity : { add two.1 three.1 ≃ add three.1 two.1 }
+  = addCommutativity two three.

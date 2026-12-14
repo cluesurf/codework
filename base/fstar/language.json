@@ -1,0 +1,12 @@
+{
+  "slug": "fstar",
+  "name": "F*",
+  "category": "standard",
+  "domainPack": "pack-formal",
+  "tags": ["functional", "dependently_typed", "program_verification", "smt", "standard_library"],
+  "entry": "Test.fst",
+  "codeEntry": "Code.fst",
+  "testEntry": "Test.fst",
+  "versionCommand": ["fstar.exe", "--version"],
+  "runCommand": ["fstar.exe", "--include", "{benchmarkDirectory}", "{source}"]
+}

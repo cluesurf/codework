@@ -1,0 +1,12 @@
+%section.run-panel{data: {theme: theme, state: runs.empty? ? "empty" : "populated"}}
+  - if runs.empty?
+    .empty-state
+      %span No benchmark runs recorded
+      %span.status-badge{data: {status: "empty"}} empty
+  - else
+    %ul.run-list
+      - runs.each do |run|
+        %li.run-item
+          %span= run[:language]
+          %span.numeric= "#{format_integer(run[:median_microseconds])} us"
+          %span.status-badge{data: {status: run[:status]}}= run[:status]

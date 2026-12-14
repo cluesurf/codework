@@ -1,0 +1,120 @@
+%!PS-Adobe-3.0
+% ASCII word frequency counter using PostScript dictionaries and mergesort
+/entry_less {
+  2 dict begin
+    /b exch def
+    /a exch def
+    a 1 get b 1 get ne {
+      a 1 get b 1 get gt
+    } {
+      a 0 get b 0 get lt
+    } ifelse
+  end
+} def
+
+/merge_sort {
+  10 dict begin
+    /hi exch def
+    /lo exch def
+    /scratch exch def
+    /arr exch def
+    lo hi lt {
+      /mid lo hi add 2 idiv def
+      arr scratch lo mid merge_sort
+      arr scratch mid 1 add hi merge_sort
+      /left lo def
+      /right mid 1 add def
+      /dst lo def
+      {
+        left mid gt right hi gt or { exit } if
+        arr left get arr right get entry_less {
+          scratch dst arr left get put
+          /left left 1 add def
+        } {
+          scratch dst arr right get put
+          /right right 1 add def
+        } ifelse
+        /dst dst 1 add def
+      } loop
+      {
+        left mid gt { exit } if
+        scratch dst arr left get put
+        /left left 1 add def
+        /dst dst 1 add def
+      } loop
+      {
+        right hi gt { exit } if
+        scratch dst arr right get put
+        /right right 1 add def
+        /dst dst 1 add def
+      } loop
+      lo 1 hi {
+        /idx exch def
+        arr idx scratch idx get put
+      } for
+    } if
+  end
+} def
+
+/count_words {
+  16 dict begin
+    /chunks exch def
+    /counts 1024 dict def
+    /total 0 def
+    /wbuf 256 string def
+    /wlen 0 def
+
+    /flush_word {
+      wlen 0 gt {
+        /word wbuf 0 wlen getinterval dup length string copy def
+        /total total 1 add def
+        counts word known {
+          counts word counts word get 1 add put
+        } {
+          counts word 1 put
+        } ifelse
+        /wlen 0 def
+      } if
+    } def
+
+    chunks {
+      /chunk exch def
+      0 1 chunk length 1 sub {
+        chunk exch get /ch exch def
+        ch 65 ge ch 90 le and {
+          wlen 256 lt {
+            wbuf wlen ch 32 add put
+            /wlen wlen 1 add def
+          } if
+        } {
+          ch 97 ge ch 122 le and {
+            wlen 256 lt {
+              wbuf wlen ch put
+              /wlen wlen 1 add def
+            } if
+          } {
+            flush_word
+          } ifelse
+        } ifelse
+      } for
+    } forall
+    flush_word
+
+    /unique counts length def
+    /entries unique array def
+    /idx 0 def
+    counts {
+      /cnt exch def
+      /key exch def
+      entries idx [ key 256 string cvs cnt ] put
+      /idx idx 1 add def
+    } forall
+
+    unique 1 gt {
+      /scratch unique array def
+      entries scratch 0 unique 1 sub merge_sort
+    } if
+
+    [ entries total unique ]
+  end
+} def

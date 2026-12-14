@@ -1,0 +1,13 @@
+{
+  "slug": "risc-v",
+  "name": "RISC-V",
+  "category": "standard",
+  "domainPack": "pack-assembly",
+  "tags": ["assembly", "single_threaded", "manual_memory", "aot"],
+  "entry": "test.s",
+  "codeEntry": "code.s",
+  "testEntry": "test.s",
+  "versionCommand": ["riscv64-linux-gnu-gcc", "--version"],
+  "buildCommand": ["riscv64-linux-gnu-gcc", "-march=rv64im", "-mabi=lp64", "-nostdlib", "-static", "-o", "{artifact}", "{code}", "{source}"],
+  "runCommand": ["qemu-riscv64", "{artifact}"]
+}

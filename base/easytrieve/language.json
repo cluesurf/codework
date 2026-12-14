@@ -1,0 +1,21 @@
+{
+  "slug": "easytrieve",
+  "name": "Easytrieve",
+  "category": "standard",
+  "tags": ["single_threaded", "manual_memory", "interpreted", "standard_library"],
+  "entry": "test.ezt",
+  "codeEntry": "code.ezt",
+  "testEntry": "test.ezt",
+  "versionCommand": ["eztpa00", "--version"],
+  "buildCommand": [
+    "sh",
+    "-c",
+    "cat \"$2\" \"$1\" > \"$3\"",
+    "sh",
+    "{code}",
+    "{source}",
+    "{artifact}"
+  ],
+  "artifactFile": "program.ezt",
+  "runCommand": ["eztpa00", "{artifact}"]
+}

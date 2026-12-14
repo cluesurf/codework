@@ -1,0 +1,18 @@
+Proc = {1, 2}
+
+channel enter : Proc
+channel exit : Proc
+
+WORKER(p) =
+    enter.p -> exit.p -> WORKER(p)
+
+LOCK =
+    enter?p -> exit.p -> LOCK
+
+SYSTEM =
+    (WORKER(1) ||| WORKER(2)) [| {| enter, exit |} |] LOCK
+
+MUTEX_SPEC =
+    enter.1 -> exit.1 -> MUTEX_SPEC
+    []
+    enter.2 -> exit.2 -> MUTEX_SPEC

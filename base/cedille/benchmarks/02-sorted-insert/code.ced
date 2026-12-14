@@ -1,0 +1,83 @@
+module code.
+
+cBool : ★ = ∀ X : ★ . X ➔ X ➔ X.
+cTrue : cBool = Λ X . λ t . λ f . t.
+cFalse : cBool = Λ X . λ t . λ f . f.
+
+IndBool : cBool ➔ ★ = λ b . ∀ P : cBool ➔ ★ . P cTrue ➔ P cFalse ➔ P b.
+Bool : ★ = ι b : cBool . IndBool b.
+
+true : Bool = [ cTrue , Λ P . λ t . λ f . t ].
+false : Bool = [ cFalse , Λ P . λ t . λ f . f ].
+
+andBool : cBool ➔ cBool ➔ cBool = λ a . λ b . a b cFalse.
+orBool : cBool ➔ cBool ➔ cBool = λ a . λ b . a cTrue b.
+
+data Nat : ★ =
+  | zero : Nat
+  | succ : Nat ➔ Nat.
+
+data NatList : ★ =
+  | nil : NatList
+  | cons : Nat ➔ NatList ➔ NatList.
+
+natEq : Nat ➔ Nat ➔ cBool
+  = λ x . μ rec . x {
+    | zero ➔ λ y . μ _ . y {
+      | zero ➔ cTrue
+      | succ _ ➔ cFalse
+    }
+    | succ xp ➔ λ y . μ _ . y {
+      | zero ➔ cFalse
+      | succ yp ➔ rec xp yp
+    }
+  }.
+
+lessOrEqual : Nat ➔ Nat ➔ cBool
+  = λ x . μ rec . x {
+    | zero ➔ λ _ . cTrue
+    | succ xp ➔ λ y . μ _ . y {
+      | zero ➔ cFalse
+      | succ yp ➔ rec xp yp
+    }
+  }.
+
+isSorted : NatList ➔ cBool
+  = λ xs . μ rec . xs {
+    | nil ➔ cTrue
+    | cons head tail ➔ μ _ . tail {
+      | nil ➔ cTrue
+      | cons next rest ➔ andBool (lessOrEqual head next) (rec (cons next rest))
+    }
+  }.
+
+insertSorted : Nat ➔ NatList ➔ NatList
+  = λ x . λ xs . μ rec . xs {
+    | nil ➔ cons x nil
+    | cons head tail ➔
+        (lessOrEqual x head) (cons x (cons head tail)) (cons head (rec tail))
+  }.
+
+member : Nat ➔ NatList ➔ cBool
+  = λ y . λ xs . μ rec . xs {
+    | nil ➔ cFalse
+    | cons head tail ➔ orBool (natEq y head) (rec tail)
+  }.
+
+orAssoc : Π a : Bool . Π b : cBool . Π c : cBool .
+  { orBool a.1 (orBool b c) ≃ orBool (orBool a.1 b) c }
+  = λ a . λ b . λ c . a.2 · (λ x . { orBool x (orBool b c) ≃ orBool (orBool x b) c }) β β.
+
+orSwap : Π a : Bool . Π b : Bool . Π c : cBool .
+  { orBool a.1 (orBool b.1 c) ≃ orBool b.1 (orBool a.1 c) }
+  = λ a . λ b . λ c .
+      a.2 · (λ x . { orBool x (orBool b.1 c) ≃ orBool b.1 (orBool x c) })
+        (b.2 · (λ y . { cTrue ≃ orBool y cTrue }) β β)
+        β.
+
+insertNilSorted : Π x : Nat . { isSorted (insertSorted x nil) ≃ cTrue }
+  = λ x . β.
+
+insertNilMember : Π x : Nat . Π y : Nat .
+  { member y (insertSorted x nil) ≃ orBool (natEq y x) (member y nil) }
+  = λ x . λ y . β.

@@ -1,0 +1,23 @@
+specification NatCommutativityTest [ok, fail] : noexit
+
+library UnaryNatLibrary endlib
+
+behaviour
+  CheckPair [ok, fail] (zero, zero)
+  []
+  CheckPair [ok, fail] (succ(zero), succ(succ(zero)))
+  []
+  CheckPair [ok, fail] (succ(succ(zero)), succ(succ(succ(zero))))
+  []
+  CheckPair [ok, fail] (succ(succ(succ(zero))), zero)
+
+where
+  process CheckPair [ok, fail] (a, b : Nat) : noexit :=
+    [and(eq(add(a, zero), a), eq(add(a, b), add(b, a)))] ->
+      ok; CheckPair [ok, fail] (a, b)
+    []
+    [eq(and(eq(add(a, zero), a), eq(add(a, b), add(b, a))), false)] ->
+      fail; stop
+  endproc
+
+endspec

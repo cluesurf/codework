@@ -1,0 +1,29 @@
+process NatArith;
+  dcl a, b, sumAB, sumBA, sumZero Integer := 0;
+
+  procedure AddNat;
+    fpar in leftVal Integer, in rightVal Integer;
+    returns Integer;
+    dcl rem, acc Integer := 0;
+    start;
+      task rem := leftVal, acc := rightVal;
+      nextstate Loop;
+    state Loop;
+      provided rem > 0;
+        task acc := acc + 1, rem := rem - 1;
+        nextstate Loop;
+      provided rem = 0;
+        return acc;
+  endprocedure AddNat;
+
+  start;
+    nextstate Ready;
+
+  state Ready;
+    input CheckPair(a, b);
+      task sumAB := call AddNat(a, b);
+      task sumBA := call AddNat(b, a);
+      task sumZero := call AddNat(a, 0);
+      output PairResult(a, sumAB, sumBA, sumZero);
+      nextstate Ready;
+endprocess NatArith;

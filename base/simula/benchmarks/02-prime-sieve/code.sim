@@ -1,0 +1,49 @@
+Class PrimeSieve;
+Begin
+  Integer Count;
+  Integer LastPrime;
+  Long Real PrimeSum;
+
+  Procedure Run(Limit);
+  Integer Limit;
+  Begin
+    Integer p, m, n;
+    Count := 0;
+    LastPrime := 0;
+    PrimeSum := 0.0&&0;
+
+    If Limit >= 2 Then
+    Begin
+      Boolean Array IsPrime(0:Limit);
+      IsPrime(0) := False;
+      IsPrime(1) := False;
+      For n := 2 Step 1 Until Limit Do
+        IsPrime(n) := True;
+
+      p := 2;
+      While p * p <= Limit Do
+      Begin
+        If IsPrime(p) Then
+        Begin
+          m := p * p;
+          While m <= Limit Do
+          Begin
+            IsPrime(m) := False;
+            m := m + p;
+          End;
+        End;
+        p := p + 1;
+      End;
+
+      For n := 2 Step 1 Until Limit Do
+      Begin
+        If IsPrime(n) Then
+        Begin
+          Count := Count + 1;
+          LastPrime := n;
+          PrimeSum := PrimeSum + n;
+        End;
+      End;
+    End;
+  End;
+End;

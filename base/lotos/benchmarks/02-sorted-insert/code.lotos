@@ -1,0 +1,49 @@
+library SortedListLibrary
+
+type OrderedNat is
+  sorts Bool, Nat
+  opns
+    true, false : -> Bool
+    and : Bool, Bool -> Bool
+    zero : -> Nat
+    succ : Nat -> Nat
+    eq, le : Nat, Nat -> Bool
+  eqns
+    forall b : Bool, x, y : Nat
+    ofsort Bool
+      and(true, b) = b;
+      and(false, b) = false;
+      eq(zero, zero) = true;
+      eq(zero, succ(y)) = false;
+      eq(succ(x), zero) = false;
+      eq(succ(x), succ(y)) = eq(x, y);
+      le(zero, y) = true;
+      le(succ(x), zero) = false;
+      le(succ(x), succ(y)) = le(x, y);
+endtype
+
+type SortedNatList is OrderedNat
+  sorts NatList
+  opns
+    nil : -> NatList
+    cons : Nat, NatList -> NatList
+    insert : Nat, NatList -> NatList
+    isSorted : NatList -> Bool
+    countOf : Nat, NatList -> Nat
+  eqns
+    forall x, y, k : Nat, xs : NatList
+    ofsort NatList
+      insert(k, nil) = cons(k, nil);
+      le(k, x) = true => insert(k, cons(x, xs)) = cons(k, cons(x, xs));
+      le(k, x) = false => insert(k, cons(x, xs)) = cons(x, insert(k, xs));
+    ofsort Bool
+      isSorted(nil) = true;
+      isSorted(cons(x, nil)) = true;
+      isSorted(cons(x, cons(y, xs))) = and(le(x, y), isSorted(cons(y, xs)));
+    ofsort Nat
+      countOf(k, nil) = zero;
+      eq(k, x) = true => countOf(k, cons(x, xs)) = succ(countOf(k, xs));
+      eq(k, x) = false => countOf(k, cons(x, xs)) = countOf(k, xs);
+endtype
+
+endlib

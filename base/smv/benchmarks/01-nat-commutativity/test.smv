@@ -1,0 +1,15 @@
+#include "code.smv"
+
+MODULE main
+VAR
+  a  : 0..6;
+  b  : 0..6;
+  ab : unary_add(a, b);
+  ba : unary_add(b, a);
+  az : unary_add(a, 0);
+ASSIGN
+  next(a) := a;
+  next(b) := b;
+
+SPEC AG ((ab.done & ba.done) -> (ab.acc = ba.acc))
+SPEC AG (az.done -> (az.acc = a))

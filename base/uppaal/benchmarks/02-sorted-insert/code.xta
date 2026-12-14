@@ -1,0 +1,85 @@
+const int MAX_LEN = 6;
+const int MAX_VAL = 6;
+
+int items[MAX_LEN] = {0, 0, 0, 0, 0, 0};
+int length = 0;
+bool sorted_ok = true;
+bool membership_ok = true;
+
+bool is_sorted() {
+  int i;
+  for (i = 0; i + 1 < length; i++) {
+    if (items[i] > items[i + 1]) {
+      return false;
+    }
+  }
+  return true;
+}
+
+int count_of(int target) {
+  int i;
+  int total = 0;
+  for (i = 0; i < length; i++) {
+    if (items[i] == target) {
+      total++;
+    }
+  }
+  return total;
+}
+
+void insert_and_check(int key) {
+  int before_counts[MAX_VAL + 1];
+  int v;
+  int pos;
+  int expected;
+
+  for (v = 0; v <= MAX_VAL; v++) {
+    before_counts[v] = count_of(v);
+  }
+
+  pos = length;
+  while (pos > 0 && items[pos - 1] > key) {
+    items[pos] = items[pos - 1];
+    pos--;
+  }
+  items[pos] = key;
+  length++;
+
+  sorted_ok = is_sorted();
+  membership_ok = true;
+  for (v = 0; v <= MAX_VAL; v++) {
+    expected = before_counts[v] + (v == key ? 1 : 0);
+    if (count_of(v) != expected) {
+      membership_ok = false;
+    }
+  }
+}
+
+process InsertModel() {
+  const int keys[MAX_LEN] = {3, 1, 5, 2, 2, 0};
+  int step = 0;
+
+  state
+    Ready,
+    Checked,
+    Done;
+
+  init Ready;
+
+  trans
+    Ready -> Checked {
+      guard step < MAX_LEN;
+      assign insert_and_check(keys[step]), step++;
+    },
+    Checked -> Checked {
+      guard step < MAX_LEN;
+      assign insert_and_check(keys[step]), step++;
+    },
+    Checked -> Done {
+      guard step == MAX_LEN;
+    };
+}
+
+Model = InsertModel();
+
+system Model;

@@ -1,0 +1,17 @@
+procedure main(args)
+    local iterations, i, message
+    iterations := 1
+    i := 1
+    while i <= *args do {
+        if args[i] == "--iterations" & i < *args then {
+            iterations := integer(args[i + 1]) | 1
+            i +:= 2
+        } else {
+            i +:= 1
+        }
+    }
+    if iterations < 1 then iterations := 1
+    every 1 to iterations do
+        message := hello_world()
+    write(message)
+end

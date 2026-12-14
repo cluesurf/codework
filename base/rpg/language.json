@@ -1,0 +1,19 @@
+{
+  "slug": "rpg",
+  "name": "RPG",
+  "category": "standard",
+  "tags": ["single_threaded", "manual_memory", "aot", "standard_library"],
+  "entry": "test.rpgle",
+  "codeEntry": "code.rpgle",
+  "testEntry": "test.rpgle",
+  "versionCommand": ["system", "DSPDTAARA QUSRSYS/QSS1MRI"],
+  "buildCommand": [
+    "sh",
+    "-c",
+    "system \"CRTRPGMOD MODULE(QTEMP/CODE) SRCSTMF('$1') OPTIMIZE(*FULL)\" && system \"CRTRPGMOD MODULE(QTEMP/TEST) SRCSTMF('$2') OPTIMIZE(*FULL)\" && system \"CRTPGM PGM(QTEMP/PROGRAM) MODULE(QTEMP/TEST QTEMP/CODE)\"",
+    "sh",
+    "{code}",
+    "{source}"
+  ],
+  "runCommand": ["system", "CALL PGM(QTEMP/PROGRAM)"]
+}

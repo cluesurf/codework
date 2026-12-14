@@ -1,0 +1,11 @@
+let verify_zero_left : [ |- plus z (s (s (s z))) (s (s (s z)))] =
+  plus_z_left [ |- s (s (s z))];
+
+let verify_zero_right : [ |- plus (s (s (s z))) z (s (s (s z)))] =
+  plus_z_right [ |- s (s (s z))];
+
+let two_plus_three : [ |- plus (s (s z)) (s (s (s z))) (s (s (s (s (s z)))))] =
+  [ |- plus_s (plus_s plus_z)];
+
+let verify_commutativity : [ |- plus (s (s (s z))) (s (s z)) (s (s (s (s (s z)))))] =
+  plus_comm two_plus_three;

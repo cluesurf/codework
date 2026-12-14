@@ -1,0 +1,20 @@
+DEFINITION MODULE code;
+
+TYPE
+  MatrixSummary = RECORD
+    size: CARDINAL;
+    trace: LONGREAL;
+    sum: LONGREAL;
+    c00: LONGREAL;
+    cmid: LONGREAL;
+    cnn: LONGREAL;
+  END;
+
+PROCEDURE MultiplyMatrices (
+  n: CARDINAL;
+  VAR a: ARRAY OF LONGREAL;
+  VAR b: ARRAY OF LONGREAL;
+  VAR summary: MatrixSummary
+);
+
+END code.

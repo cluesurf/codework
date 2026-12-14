@@ -1,0 +1,9 @@
+// Mutual exclusion safety on all paths
+A [ G !(cs1 & cs2) ]
+
+// Request-response progress on all paths
+A [ G (req => F grant) ]
+
+// Branching reachability confirming critical sections are non-vacuously reachable
+E [ F cs1 ]
+E [ F cs2 ]

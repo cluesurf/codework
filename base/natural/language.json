@@ -1,0 +1,16 @@
+{
+  "slug": "natural",
+  "name": "Natural",
+  "category": "standard",
+  "tags": ["single_threaded", "manual_memory", "bytecode", "standard_library"],
+  "entry": "test.nsp",
+  "codeEntry": "code.nsn",
+  "testEntry": "test.nsp",
+  "versionCommand": ["natural", "parm=batch", "etid=off", "stack=(SYSPROF;FIN)"],
+  "runCommand": [
+    "natural",
+    "batchmode",
+    "parm=batch",
+    "stack=(LOGON CODEWORK;RUN {source};FIN)"
+  ]
+}

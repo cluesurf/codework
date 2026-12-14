@@ -1,0 +1,38 @@
+mod PETERSON-MUTEX is
+  protecting BOOL .
+  protecting NAT .
+
+  sorts Loc State .
+  ops idle wait cs : -> Loc [ctor] .
+  op state : Bool Bool Nat Loc Loc -> State [ctor] .
+  op initState : -> State .
+  op bothInCS : State -> Bool .
+
+  vars F1 F2 : Bool .
+  var T : Nat .
+  vars L1 L2 : Loc .
+
+  eq initState = state(false, false, 1, idle, idle) .
+  eq bothInCS(state(F1, F2, T, cs, cs)) = true .
+  eq bothInCS(state(F1, F2, T, L1, L2)) = false [owise] .
+
+  rl [req1] :
+    state(F1, F2, T, idle, L2) => state(true, F2, 2, wait, L2) .
+
+  crl [enter1] :
+    state(F1, F2, T, wait, L2) => state(F1, F2, T, cs, L2)
+    if (F2 == false) or (T == 1) .
+
+  rl [exit1] :
+    state(F1, F2, T, cs, L2) => state(false, F2, T, idle, L2) .
+
+  rl [req2] :
+    state(F1, F2, T, L1, idle) => state(F1, true, 1, L1, wait) .
+
+  crl [enter2] :
+    state(F1, F2, T, L1, wait) => state(F1, F2, T, L1, cs)
+    if (F1 == false) or (T == 2) .
+
+  rl [exit2] :
+    state(F1, F2, T, L1, cs) => state(F1, false, T, L1, idle) .
+endm

@@ -1,0 +1,12 @@
+{
+  "slug": "vdm-sl",
+  "name": "VDM-SL",
+  "category": "standard",
+  "domainPack": "pack-formal",
+  "tags": ["formal_specification", "model_oriented", "functional", "declarative", "standard_library"],
+  "entry": "test.vdmsl",
+  "codeEntry": "code.vdmsl",
+  "testEntry": "test.vdmsl",
+  "versionCommand": ["vdmj", "-version"],
+  "runCommand": ["vdmj", "-vdmsl", "-e", "test`Run()", "{code}", "{source}"]
+}

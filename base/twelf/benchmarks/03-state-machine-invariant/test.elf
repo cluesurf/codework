@@ -1,0 +1,7 @@
+%solve verify-init-safe : safe (st idle idle nobody).
+
+%solve verify-trace-reachable :
+  reachable (st idle critical second).
+
+%solve verify-trace-safe :
+  safe (st idle critical second).

@@ -1,0 +1,19 @@
+{
+  "slug": "metamath",
+  "name": "Metamath",
+  "category": "standard",
+  "domainPack": "pack-formal",
+  "tags": ["theorem_proving", "symbolic_substitution", "declarative", "standard_library"],
+  "entry": "test.mm",
+  "codeEntry": "code.mm",
+  "testEntry": "test.mm",
+  "versionCommand": ["sh", "-c", "printf 'exit\\n' | metamath"],
+  "runCommand": [
+    "sh",
+    "-c",
+    "cd \"$1\" && printf 'read %s\\nverify proof *\\nexit\\n' \"$2\" | metamath",
+    "sh",
+    "{benchmarkDirectory}",
+    "{source}"
+  ]
+}

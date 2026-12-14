@@ -1,0 +1,21 @@
+{
+  "slug": "mu-calculus",
+  "name": "Modal Mu-Calculus",
+  "category": "standard",
+  "domainPack": "pack-grammar-logic",
+  "tags": ["declarative", "logic", "temporal", "fixpoint", "model_checking", "single_threaded", "standard_library"],
+  "entry": "test.mcrl2",
+  "codeEntry": "code.mcf",
+  "testEntry": "test.mcrl2",
+  "versionCommand": ["pbes2bool", "--version"],
+  "buildCommand": [
+    "sh",
+    "-c",
+    "mcrl22lps \"$3\" \"$1/model.lps\" && lps2pbes -f \"$2\" \"$1/model.lps\" \"$1/check.pbes\"",
+    "sh",
+    "{buildDirectory}",
+    "{code}",
+    "{source}"
+  ],
+  "runCommand": ["pbes2bool", "{buildDirectory}/check.pbes"]
+}

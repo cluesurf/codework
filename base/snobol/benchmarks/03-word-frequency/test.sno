@@ -1,0 +1,41 @@
+* Harness for SNOBOL4 word frequency
+-INCLUDE 'code.sno'
+        INPATH = ''
+        TOPN = 10
+        ITERS = 1
+        POS = 0
+        I = HOST(3)
+ARGLP   ARG = HOST(2, I)                                :F(READF)
+        IDENT(ARG, '--iterations')                      :F(POSARG)
+        ITERS = +HOST(2, I + 1)                         :F(NEXTA)
+        I = I + 2                                       :(ARGLP)
+POSARG  POS = POS + 1
+        EQ(POS, 1)                                      :F(CHK2)
+        INPATH = ARG                                    :(NEXTA)
+CHK2    EQ(POS, 2)                                      :F(NEXTA)
+        TOPN = +ARG
+NEXTA   I = I + 1                                       :(ARGLP)
+
+READF   CONTENT = ''
+        INPUT(.INFILE, 21, , INPATH)                    :F(RUN)
+RDL     LINE = INFILE                                   :F(RDEND)
+        CONTENT = CONTENT LINE ' '                      :(RDL)
+RDEND   ENDFILE(21)
+
+RUN     ITERS = LT(ITERS, 1) 1
+        K = 0
+LOOP    K = LT(K, ITERS) K + 1                          :F(EMIT)
+        RES = COUNT_WORDS(CONTENT)                      :(LOOP)
+
+EMIT    PAIRS = RES<1>
+        TOTAL = RES<2>
+        UNIQUE = RES<3>
+        LIM = LT(TOPN, UNIQUE) TOPN
+        LIM = GE(TOPN, UNIQUE) UNIQUE
+        J = 1
+OUTLP   GT(J, LIM)                                      :S(SUMM)
+        PAIR = PAIRS<J>
+        OUTPUT = PAIR<1> ' ' PAIR<2>
+        J = J + 1                                       :(OUTLP)
+SUMM    OUTPUT = 'total ' TOTAL ' unique ' UNIQUE
+END

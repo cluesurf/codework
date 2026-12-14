@@ -1,0 +1,61 @@
+code: THEORY
+BEGIN
+  process_phase: TYPE = {Idle, Waiting, Critical}
+  lock_owner: TYPE = {Nobody, First, Second}
+
+  protocol_state: TYPE = [#
+    process_one: process_phase,
+    process_two: process_phase,
+    lock_owner: lock_owner
+  #]
+
+  initial_state: protocol_state = (#
+    process_one := Idle,
+    process_two := Idle,
+    lock_owner := Nobody
+  #)
+
+  safety_invariant(s: protocol_state): bool =
+    (s`process_one = Critical IMPLIES s`lock_owner = First) AND
+    (s`process_two = Critical IMPLIES s`lock_owner = Second)
+
+  mutual_exclusion(s: protocol_state): bool =
+    NOT (s`process_one = Critical AND s`process_two = Critical)
+
+  step(s, s_next: protocol_state): bool =
+    (s`process_one = Idle AND s_next = s WITH [process_one := Waiting]) OR
+    (s`process_one = Waiting AND s`lock_owner = Nobody AND
+     s_next = s WITH [process_one := Critical, lock_owner := First]) OR
+    (s`process_one = Critical AND s`lock_owner = First AND
+     s_next = s WITH [process_one := Idle, lock_owner := Nobody]) OR
+    (s`process_two = Idle AND s_next = s WITH [process_two := Waiting]) OR
+    (s`process_two = Waiting AND s`lock_owner = Nobody AND
+     s_next = s WITH [process_two := Critical, lock_owner := Second]) OR
+    (s`process_two = Critical AND s`lock_owner = Second AND
+     s_next = s WITH [process_two := Idle, lock_owner := Nobody])
+
+  reachable_in(steps: nat, s: protocol_state): RECURSIVE bool =
+    IF steps = 0 THEN s = initial_state
+    ELSE EXISTS (prev: protocol_state): reachable_in(steps - 1, prev) AND step(prev, s)
+    ENDIF
+  MEASURE steps
+
+  invariant_implies_mutex: LEMMA
+    FORALL (s: protocol_state): safety_invariant(s) IMPLIES mutual_exclusion(s)
+
+  initial_invariant: LEMMA
+    safety_invariant(initial_state)
+
+  step_preserves_invariant: LEMMA
+    FORALL (s, s_next: protocol_state):
+      safety_invariant(s) AND step(s, s_next) IMPLIES safety_invariant(s_next)
+
+  reachable_invariant: THEOREM
+    FORALL (steps: nat, s: protocol_state):
+      reachable_in(steps, s) IMPLIES safety_invariant(s)
+
+  reachable_mutual_exclusion: THEOREM
+    FORALL (steps: nat, s: protocol_state):
+      reachable_in(steps, s) IMPLIES mutual_exclusion(s)
+
+END code

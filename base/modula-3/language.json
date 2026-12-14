@@ -1,0 +1,23 @@
+{
+  "slug": "modula-3",
+  "name": "Modula-3",
+  "category": "standard",
+  "tags": ["single_threaded", "garbage_collected", "aot", "standard_library"],
+  "entry": "test.m3",
+  "codeEntry": "code.m3",
+  "testEntry": "test.m3",
+  "extraFiles": ["code.i3"],
+  "versionCommand": ["cm3", "-version"],
+  "buildCommand": [
+    "sh",
+    "-c",
+    "mkdir -p \"$1/src\" && cp \"$2\" \"$1/src/Code.m3\" && cp \"$3/code.i3\" \"$1/src/Code.i3\" && cp \"$4\" \"$1/src/Main.m3\" && printf 'import(\"libm3\")\\ninterface(\"Code\")\\nimplementation(\"Code\")\\nimplementation(\"Main\")\\nprogram(\"program\")\\n' > \"$1/src/m3makefile\" && cd \"$1\" && cm3 && cp \"$1\"/*/program \"$5\"",
+    "sh",
+    "{buildDirectory}",
+    "{code}",
+    "{benchmarkDirectory}",
+    "{source}",
+    "{artifact}"
+  ],
+  "runCommand": ["{artifact}"]
+}

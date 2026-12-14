@@ -1,0 +1,56 @@
+scheme code =
+  class
+    type
+      Loc == idle | wait | cs
+
+    variable
+      flag1 : Bool := false,
+      flag2 : Bool := false,
+      turn  : Nat  := 1,
+      loc1  : Loc  := idle,
+      loc2  : Loc  := idle
+
+    value
+      safe : Unit -> read flag1, flag2, turn, loc1, loc2 Bool
+      safe() is
+        (turn = 1 \/ turn = 2) /\
+        (loc1 ~= idle => flag1) /\
+        (loc2 ~= idle => flag2) /\
+        ~(loc1 = cs /\ loc2 = cs),
+
+      request1 : Unit -~-> write flag1, turn, loc1 Unit
+      request1() is
+        flag1 := true ;
+        turn := 2 ;
+        loc1 := wait
+      pre loc1 = idle,
+
+      enter1 : Unit -~-> read flag2, turn write loc1 Unit
+      enter1() is
+        loc1 := cs
+      pre loc1 = wait /\ (~flag2 \/ turn = 1),
+
+      exit1 : Unit -~-> write flag1, loc1 Unit
+      exit1() is
+        flag1 := false ;
+        loc1 := idle
+      pre loc1 = cs,
+
+      request2 : Unit -~-> write flag2, turn, loc2 Unit
+      request2() is
+        flag2 := true ;
+        turn := 1 ;
+        loc2 := wait
+      pre loc2 = idle,
+
+      enter2 : Unit -~-> read flag1, turn write loc2 Unit
+      enter2() is
+        loc2 := cs
+      pre loc2 = wait /\ (~flag1 \/ turn = 2),
+
+      exit2 : Unit -~-> write flag2, loc2 Unit
+      exit2() is
+        flag2 := false ;
+        loc2 := idle
+      pre loc2 = cs
+  end

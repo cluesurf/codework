@@ -1,0 +1,53 @@
+<program> ::= <expression>
+
+<expression> ::= <number>
+               | <identifier>
+               | <list-expression>
+
+<list-expression> ::= "(" <optional-whitespace> <list-form> <optional-whitespace> ")"
+
+<list-form> ::= "neg" <whitespace> <expression>
+              | <binary-operator> <whitespace> <expression> <whitespace> <expression>
+              | "let" <whitespace> <identifier> <whitespace> <expression> <whitespace> <expression>
+              | "call" <whitespace> <identifier> <whitespace> <argument-list>
+
+<binary-operator> ::= "+" | "-" | "*" | "/"
+
+<argument-list> ::= <expression>
+                  | <expression> <whitespace> <argument-list>
+
+<number> ::= <unsigned-number>
+           | "-" <unsigned-number>
+
+<unsigned-number> ::= <digits>
+                    | <digits> "." <digits>
+
+<digits> ::= <digit>
+           | <digit> <digits>
+
+<digit> ::= "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9"
+
+<identifier> ::= <identifier-start>
+               | <identifier-start> <identifier-tail>
+
+<identifier-tail> ::= <identifier-continue>
+                    | <identifier-continue> <identifier-tail>
+
+<identifier-start> ::= <letter> | "_"
+
+<identifier-continue> ::= <letter> | <digit> | "_"
+
+<letter> ::= "A" | "B" | "C" | "D" | "E" | "F" | "G" | "H" | "I" | "J"
+           | "K" | "L" | "M" | "N" | "O" | "P" | "Q" | "R" | "S" | "T"
+           | "U" | "V" | "W" | "X" | "Y" | "Z"
+           | "a" | "b" | "c" | "d" | "e" | "f" | "g" | "h" | "i" | "j"
+           | "k" | "l" | "m" | "n" | "o" | "p" | "q" | "r" | "s" | "t"
+           | "u" | "v" | "w" | "x" | "y" | "z"
+
+<optional-whitespace> ::= ""
+                        | <whitespace>
+
+<whitespace> ::= <whitespace-character>
+               | <whitespace-character> <whitespace>
+
+<whitespace-character> ::= " " | "\t" | "\r" | "\n"

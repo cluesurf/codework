@@ -1,0 +1,79 @@
+module code
+exports all
+definitions
+
+types
+
+  Loc = <IDLE> | <WAIT> | <CS>;
+
+state Mutex of
+  flag1: bool
+  flag2: bool
+  turn: nat1
+  loc1: Loc
+  loc2: Loc
+inv mk_Mutex(f1, f2, t, l1, l2) ==
+  (t = 1 or t = 2) and
+  (l1 <> <IDLE> => f1) and
+  (l2 <> <IDLE> => f2) and
+  not (l1 = <CS> and l2 = <CS>)
+init m ==
+  m = mk_Mutex(false, false, 1, <IDLE>, <IDLE>)
+end
+
+operations
+
+  Reset: () ==> ()
+  Reset() == (
+    flag1 := false;
+    flag2 := false;
+    turn := 1;
+    loc1 := <IDLE>;
+    loc2 := <IDLE>;
+  );
+
+  Request1: () ==> ()
+  Request1() == (
+    flag1 := true;
+    turn := 2;
+    loc1 := <WAIT>;
+  )
+  pre loc1 = <IDLE>;
+
+  Enter1: () ==> ()
+  Enter1() ==
+    loc1 := <CS>
+  pre loc1 = <WAIT> and (not flag2 or turn = 1);
+
+  Exit1: () ==> ()
+  Exit1() == (
+    flag1 := false;
+    loc1 := <IDLE>;
+  )
+  pre loc1 = <CS>;
+
+  Request2: () ==> ()
+  Request2() == (
+    flag2 := true;
+    turn := 1;
+    loc2 := <WAIT>;
+  )
+  pre loc2 = <IDLE>;
+
+  Enter2: () ==> ()
+  Enter2() ==
+    loc2 := <CS>
+  pre loc2 = <WAIT> and (not flag1 or turn = 2);
+
+  Exit2: () ==> ()
+  Exit2() == (
+    flag2 := false;
+    loc2 := <IDLE>;
+  )
+  pre loc2 = <CS>;
+
+  IsSafe: () ==> bool
+  IsSafe() ==
+    return not (loc1 = <CS> and loc2 = <CS>);
+
+end code

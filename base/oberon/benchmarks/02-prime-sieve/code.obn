@@ -1,0 +1,52 @@
+MODULE code;
+
+CONST
+  MaxLimit* = 4000000;
+
+TYPE
+  SieveResult* = RECORD
+    count*: INTEGER;
+    lastPrime*: INTEGER;
+    sum*: INTEGER
+  END;
+
+VAR
+  isPrime: ARRAY MaxLimit + 1 OF BOOLEAN;
+
+PROCEDURE SievePrimes* (limit: INTEGER; VAR result: SieveResult);
+VAR
+  p, m, n: INTEGER;
+BEGIN
+  result.count := 0;
+  result.lastPrime := 0;
+  result.sum := 0;
+  IF (limit < 2) OR (limit > MaxLimit) THEN RETURN END;
+
+  isPrime[0] := FALSE;
+  isPrime[1] := FALSE;
+  FOR n := 2 TO limit DO
+    isPrime[n] := TRUE
+  END;
+
+  p := 2;
+  WHILE p * p <= limit DO
+    IF isPrime[p] THEN
+      m := p * p;
+      WHILE m <= limit DO
+        isPrime[m] := FALSE;
+        INC(m, p)
+      END
+    END;
+    INC(p)
+  END;
+
+  FOR n := 2 TO limit DO
+    IF isPrime[n] THEN
+      INC(result.count);
+      result.lastPrime := n;
+      result.sum := result.sum + n
+    END
+  END
+END SievePrimes;
+
+END code.

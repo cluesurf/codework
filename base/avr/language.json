@@ -1,0 +1,13 @@
+{
+  "slug": "avr",
+  "name": "AVR",
+  "category": "standard",
+  "domainPack": "pack-assembly",
+  "tags": ["assembly", "embedded", "single_threaded", "manual_memory", "aot"],
+  "entry": "test.s",
+  "codeEntry": "code.s",
+  "testEntry": "test.s",
+  "versionCommand": ["avr-gcc", "--version"],
+  "buildCommand": ["avr-gcc", "-mmcu=atmega328p", "-nostdlib", "-o", "{artifact}", "{code}", "{source}"],
+  "runCommand": ["run_avr", "-m", "atmega328p", "-f", "16000000", "{artifact}"]
+}

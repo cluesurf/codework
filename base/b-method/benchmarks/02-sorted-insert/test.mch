@@ -7,9 +7,12 @@ ASSERTIONS
     inserted = TRUE => size(items) = size(last_items) + 1;
     inserted = TRUE =>
         !(v).(v : VALS =>
-            card({i | i : 1..size(items) & items(i) = v}) =
-            card({j | j : 1..size(last_items) & last_items(j) = v}) +
-            bool(v = last_key) - 0)
+            (v = last_key =>
+                card({i | i : 1..size(items) & items(i) = v}) =
+                card({j | j : 1..size(last_items) & last_items(j) = v}) + 1) &
+            (v /= last_key =>
+                card({i | i : 1..size(items) & items(i) = v}) =
+                card({j | j : 1..size(last_items) & last_items(j) = v})))
 
 OPERATIONS
     run_insert(key) =

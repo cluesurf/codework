@@ -1,0 +1,34 @@
+* Sieve of Eratosthenes in SNOBOL4
+        DEFINE('SIEVE_PRIMES(LIMIT)FLAGS,P,M,N,CNT,LASTP,SUM') :(SIEVE_END)
+SIEVE_PRIMES
+        LT(LIMIT, 2)                                    :F(SIEVE_INIT)
+        SIEVE_PRIMES = '0 0 0'                          :(RETURN)
+SIEVE_INIT
+        FLAGS = ARRAY('0:' LIMIT, 1)
+        FLAGS<0> = 0
+        FLAGS<1> = 0
+        P = 2
+SIEVE_P GT(P * P, LIMIT)                                :S(SIEVE_SUM)
+        EQ(FLAGS<P>, 0)                                 :S(SIEVE_NEXTP)
+        M = P * P
+SIEVE_M GT(M, LIMIT)                                    :S(SIEVE_NEXTP)
+        FLAGS<M> = 0
+        M = M + P                                       :(SIEVE_M)
+SIEVE_NEXTP
+        P = P + 1                                       :(SIEVE_P)
+SIEVE_SUM
+        CNT = 0
+        LASTP = 0
+        SUM = 0
+        N = 2
+SIEVE_SCAN
+        GT(N, LIMIT)                                    :S(SIEVE_RET)
+        EQ(FLAGS<N>, 0)                                 :S(SIEVE_NEXTN)
+        CNT = CNT + 1
+        LASTP = N
+        SUM = SUM + N
+SIEVE_NEXTN
+        N = N + 1                                       :(SIEVE_SCAN)
+SIEVE_RET
+        SIEVE_PRIMES = CNT ' ' LASTP ' ' SUM            :(RETURN)
+SIEVE_END

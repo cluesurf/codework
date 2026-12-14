@@ -1,0 +1,24 @@
+specification SortedInsertTest [ok, fail] : noexit
+
+library SortedListLibrary endlib
+
+behaviour
+  CheckInsert [ok, fail] (nil, succ(zero))
+  []
+  CheckInsert [ok, fail] (cons(zero, cons(succ(succ(zero)), nil)), succ(zero))
+  []
+  CheckInsert [ok, fail] (cons(succ(zero), cons(succ(zero), nil)), succ(zero))
+  []
+  CheckInsert [ok, fail] (cons(zero, cons(succ(zero), nil)), succ(succ(zero)))
+
+where
+  process CheckInsert [ok, fail] (xs : NatList, key : Nat) : noexit :=
+    let ys : NatList = insert(key, xs) in
+      [and(isSorted(ys), eq(countOf(key, ys), succ(countOf(key, xs))))] ->
+        ok; CheckInsert [ok, fail] (xs, key)
+      []
+      [eq(and(isSorted(ys), eq(countOf(key, ys), succ(countOf(key, xs)))), false)] ->
+        fail; stop
+  endproc
+
+endspec

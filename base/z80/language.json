@@ -1,0 +1,13 @@
+{
+  "slug": "z80",
+  "name": "Z80",
+  "category": "standard",
+  "domainPack": "pack-assembly",
+  "tags": ["assembly", "embedded", "single_threaded", "manual_memory", "aot"],
+  "entry": "test.asm",
+  "codeEntry": "code.asm",
+  "testEntry": "test.asm",
+  "versionCommand": ["z80asm", "--version"],
+  "buildCommand": ["z80asm", "-b", "-o={artifact}", "{source}", "{code}"],
+  "runCommand": ["z88dk-ticks", "{artifact}"]
+}

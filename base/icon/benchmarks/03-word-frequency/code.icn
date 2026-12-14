@@ -1,0 +1,65 @@
+procedure entry_less(a, b)
+    if a[2] ~= b[2] then
+        return a[2] > b[2]
+    return a[1] << b[1]
+end
+
+procedure merge_sort(entries, scratch, lo, hi)
+    local mid, left, right, dst, i
+    if lo >= hi then return
+    mid := (lo + hi) / 2
+    merge_sort(entries, scratch, lo, mid)
+    merge_sort(entries, scratch, mid + 1, hi)
+    left := lo
+    right := mid + 1
+    dst := lo
+    while left <= mid & right <= hi do {
+        if entry_less(entries[left], entries[right]) then {
+            scratch[dst] := entries[left]
+            left +:= 1
+        } else {
+            scratch[dst] := entries[right]
+            right +:= 1
+        }
+        dst +:= 1
+    }
+    while left <= mid do {
+        scratch[dst] := entries[left]
+        left +:= 1
+        dst +:= 1
+    }
+    while right <= hi do {
+        scratch[dst] := entries[right]
+        right +:= 1
+        dst +:= 1
+    }
+    every i := lo to hi do
+        entries[i] := scratch[i]
+end
+
+procedure count_words(content)
+    local counts, total, word, entries, scratch, unique
+    counts := table(0)
+    total := 0
+    content ? {
+        while tab(upto(&letters)) do {
+            word := map(tab(many(&letters)), &ucase, &lcase)
+            counts[word] +:= 1
+            total +:= 1
+        }
+    }
+    entries := sort(counts, 3)
+    unique := *entries / 2
+    if unique = 0 then
+        return [[], 0, 0]
+
+    scratch := list(unique)
+    entries := []
+    every word := key(counts) do
+        put(entries, [word, counts[word]])
+
+    if unique > 1 then
+        merge_sort(entries, scratch, 1, unique)
+
+    return [entries, total, unique]
+end

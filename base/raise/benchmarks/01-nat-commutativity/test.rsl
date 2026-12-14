@@ -1,0 +1,19 @@
+code
+
+scheme test =
+  extend code with
+  class
+    axiom
+      [add_right_identity]
+        all a : UNat :- right_identity(a),
+
+      [add_commutative]
+        all a, b : UNat :- commutative(a, b)
+
+    test_case
+      [bounded_identity]
+        all n : Nat :- n <= 6 => right_identity(from_nat(n)),
+
+      [bounded_commutativity]
+        all a, b : Nat :- a <= 6 /\ b <= 6 => commutative(from_nat(a), from_nat(b))
+  end

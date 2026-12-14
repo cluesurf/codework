@@ -1,0 +1,41 @@
+* Sieve of Eratosthenes procedure in CA Easytrieve
+SIEVE-PRIMES. PROC
+  WS-COUNT = 0
+  WS-LAST-PRIME = 0
+  WS-PRIME-SUM = 0
+
+  IF WS-LIMIT < 2
+    GOTO SIEVE-DONE
+  END-IF
+
+  WS-IS-PRIME(1) = 0
+  WS-N = 2
+  DO WHILE WS-N <= WS-LIMIT
+    WS-IS-PRIME(WS-N) = 1
+    WS-N = WS-N + 1
+  END-DO
+
+  WS-P = 2
+  DO WHILE WS-P * WS-P <= WS-LIMIT
+    IF WS-IS-PRIME(WS-P) NE 0
+      WS-M = WS-P * WS-P
+      DO WHILE WS-M <= WS-LIMIT
+        WS-IS-PRIME(WS-M) = 0
+        WS-M = WS-M + WS-P
+      END-DO
+    END-IF
+    WS-P = WS-P + 1
+  END-DO
+
+  WS-N = 2
+  DO WHILE WS-N <= WS-LIMIT
+    IF WS-IS-PRIME(WS-N) NE 0
+      WS-COUNT = WS-COUNT + 1
+      WS-LAST-PRIME = WS-N
+      WS-PRIME-SUM = WS-PRIME-SUM + WS-N
+    END-IF
+    WS-N = WS-N + 1
+  END-DO
+
+SIEVE-DONE.
+END-PROC

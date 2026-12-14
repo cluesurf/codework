@@ -1,0 +1,21 @@
+{
+  "slug": "modula-2",
+  "name": "Modula-2",
+  "category": "standard",
+  "tags": ["single_threaded", "manual_memory", "aot", "standard_library"],
+  "entry": "test.mod",
+  "codeEntry": "code.mod",
+  "testEntry": "test.mod",
+  "extraFiles": ["code.def"],
+  "versionCommand": ["gm2", "--version"],
+  "buildCommand": [
+    "gm2",
+    "-fiso",
+    "-O2",
+    "-I{benchmarkDirectory}",
+    "-o",
+    "{artifact}",
+    "{source}"
+  ],
+  "runCommand": ["{artifact}"]
+}

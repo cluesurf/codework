@@ -1,0 +1,13 @@
+{
+  "slug": "ats",
+  "name": "ATS",
+  "category": "standard",
+  "domainPack": "pack-formal",
+  "tags": ["functional", "systems", "dependently_typed", "linear_types", "manual_memory", "aot", "standard_library"],
+  "entry": "test.dats",
+  "codeEntry": "code.dats",
+  "testEntry": "test.dats",
+  "versionCommand": ["patscc", "--version"],
+  "buildCommand": ["patscc", "-O2", "-I", "{benchmarkDirectory}", "{source}", "-o", "{artifact}"],
+  "runCommand": ["{artifact}"]
+}

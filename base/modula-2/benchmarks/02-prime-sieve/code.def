@@ -1,0 +1,12 @@
+DEFINITION MODULE code;
+
+TYPE
+  SieveResult = RECORD
+    count: LONGCARD;
+    lastPrime: LONGCARD;
+    sum: LONGCARD;
+  END;
+
+PROCEDURE SievePrimes (limit: CARDINAL; VAR result: SieveResult);
+
+END code.

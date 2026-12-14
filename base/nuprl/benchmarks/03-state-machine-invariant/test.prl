@@ -1,0 +1,16 @@
+*I code
+
+*D sample_trace
+  sample_trace == 0 :: 1 :: 3 :: 2 :: 4 :: nil
+
+*T verify_initial_mutex
+  ⊢ mutual_exclusion(initial_state)
+  BY InstLemma `reachable_mutual_exclusion` [nil] THEN Auto
+
+*T verify_trace_state
+  ⊢ run_trace(initial_state; sample_trace) = <0, 2, 2> ∈ ProtocolState
+  BY Reduce 0 THEN Auto
+
+*T verify_trace_mutex
+  ⊢ mutual_exclusion(run_trace(initial_state; sample_trace))
+  BY InstLemma `reachable_mutual_exclusion` [sample_trace] THEN Auto

@@ -1,0 +1,12 @@
+{
+  "slug": "event-b",
+  "name": "Event-B",
+  "category": "standard",
+  "domainPack": "pack-formal",
+  "tags": ["formal_specification", "refinement", "event_driven", "model_checking", "standard_library"],
+  "entry": "test.bum",
+  "codeEntry": "code.bum",
+  "testEntry": "test.bum",
+  "versionCommand": ["probcli", "-version"],
+  "runCommand": ["probcli", "-model_check", "-check_assertions", "{source}"]
+}

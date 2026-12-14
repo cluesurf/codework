@@ -1,0 +1,6 @@
+% Mutual exclusion safety G !(cs1 && cs2) and request-response G (req -> F grant)
+% expressed as explicit greatest (nu) and least (mu) fixpoints over step transitions
+
+(nu X. (!(<cs1>true && <cs2>true) && [step]X))
+&&
+(nu X. ((<req>true => mu Y. (<grant>true || (<step>true && [step]Y))) && [step]X))

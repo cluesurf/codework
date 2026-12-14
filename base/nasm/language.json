@@ -1,0 +1,13 @@
+{
+  "slug": "nasm",
+  "name": "NASM",
+  "category": "standard",
+  "domainPack": "pack-assembly",
+  "tags": ["assembly", "macro", "single_threaded", "manual_memory", "aot"],
+  "entry": "test.asm",
+  "codeEntry": "code.asm",
+  "testEntry": "test.asm",
+  "versionCommand": ["nasm", "--version"],
+  "buildCommand": ["sh", "-c", "nasm -f elf64 -o '{buildDirectory}/code.o' '{code}' && nasm -f elf64 -o '{buildDirectory}/test.o' '{source}' && ld -o '{artifact}' '{buildDirectory}/code.o' '{buildDirectory}/test.o'"],
+  "runCommand": ["{artifact}"]
+}

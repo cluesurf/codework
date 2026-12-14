@@ -1,0 +1,12 @@
+{
+  "slug": "why3",
+  "name": "Why3",
+  "category": "standard",
+  "domainPack": "pack-formal",
+  "tags": ["deductive_verification", "first_order_logic", "smt", "standard_library"],
+  "entry": "test.why",
+  "codeEntry": "code.why",
+  "testEntry": "test.why",
+  "versionCommand": ["why3", "--version"],
+  "runCommand": ["why3", "prove", "-L", "{benchmarkDirectory}", "-P", "z3", "{source}"]
+}

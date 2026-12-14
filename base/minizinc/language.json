@@ -1,0 +1,12 @@
+{
+  "slug": "minizinc",
+  "name": "MiniZinc",
+  "category": "standard",
+  "domainPack": "pack-grammar-logic",
+  "tags": ["declarative", "constraint", "logic", "single_threaded", "aot", "standard_library"],
+  "entry": "test.mzn",
+  "codeEntry": "code.mzn",
+  "testEntry": "test.mzn",
+  "versionCommand": ["minizinc", "--version"],
+  "runCommand": ["minizinc", "--solver", "gecode", "-I", "{benchmarkDirectory}", "{source}"]
+}

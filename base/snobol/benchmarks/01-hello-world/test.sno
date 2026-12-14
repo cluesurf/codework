@@ -1,0 +1,15 @@
+* Harness invoking HELLO_WORLD from code.sno
+-INCLUDE 'code.sno'
+        ITERS = 1
+        I = HOST(3)
+ARGLP   ARG = HOST(2, I)                                :F(RUN)
+        IDENT(ARG, '--iterations')                      :F(NEXTA)
+        ITERS = +HOST(2, I + 1)                         :F(NEXTA)
+        I = I + 2                                       :(ARGLP)
+NEXTA   I = I + 1                                       :(ARGLP)
+RUN     ITERS = LT(ITERS, 1) 1
+        K = 0
+LOOP    K = LT(K, ITERS) K + 1                          :F(DONE)
+        MSG = HELLO_WORLD()                             :(LOOP)
+DONE    OUTPUT = MSG
+END

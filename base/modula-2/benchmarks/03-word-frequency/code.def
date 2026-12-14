@@ -1,0 +1,24 @@
+DEFINITION MODULE code;
+
+CONST
+  MaxWordLen = 128;
+
+TYPE
+  WordText = ARRAY [0..MaxWordLen] OF CHAR;
+  WordEntry = RECORD
+    word: WordText;
+    length: CARDINAL;
+    count: LONGCARD;
+  END;
+
+PROCEDURE CountWords (
+  VAR content: ARRAY OF CHAR;
+  contentLen: CARDINAL;
+  topN: CARDINAL;
+  VAR totalWords: LONGCARD;
+  VAR uniqueWords: CARDINAL;
+  VAR outWords: ARRAY OF WordEntry;
+  VAR outCount: CARDINAL
+);
+
+END code.

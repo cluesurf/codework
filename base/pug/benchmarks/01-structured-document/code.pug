@@ -1,0 +1,23 @@
+article.benchmark-card
+  header
+    h1= title
+    p.constraint= constraint
+  table.benchmark-table
+    thead
+      tr
+        th Language
+        th.numeric(style="text-align: right") Median (us)
+        th.numeric(style="text-align: right") Peak Memory (KB)
+        th Status
+    tbody
+      each row in rows
+        tr
+          td= row.language
+          td.numeric(style="text-align: right")= row.medianMicroseconds.toLocaleString("en-US")
+          td.numeric(style="text-align: right")= row.peakMemoryKilobytes.toLocaleString("en-US")
+          td= row.status
+  pre.benchmark-code
+    code= codeSnippet
+  p.benchmark-math
+    math(display="block")
+      mtext= formula

@@ -1,0 +1,12 @@
+{
+  "slug": "isabelle-isar",
+  "name": "Isabelle/Isar",
+  "category": "standard",
+  "domainPack": "pack-formal",
+  "tags": ["theorem_proving", "declarative", "higher_order_logic", "garbage_collected", "standard_library"],
+  "entry": "Test.thy",
+  "codeEntry": "Code.thy",
+  "testEntry": "Test.thy",
+  "versionCommand": ["isabelle", "version"],
+  "runCommand": ["isabelle", "process", "-l", "HOL", "-e", "Thy_Info.use_thy \"{benchmarkDirectory}/Test\";"]
+}

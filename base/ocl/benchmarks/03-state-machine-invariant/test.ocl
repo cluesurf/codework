@@ -1,0 +1,17 @@
+import 'code.ocl'
+
+package formal
+
+context MutexProtocol
+inv safetyAlwaysHolds:
+  not (self.loc1 = 'cs' and self.loc2 = 'cs')
+
+inv atMostOneCritical:
+  (if self.loc1 = 'cs' then 1 else 0 endif) +
+  (if self.loc2 = 'cs' then 1 else 0 endif) <= 1
+
+inv waitingCanProgress:
+  (self.loc1 = 'wait' and self.loc2 = 'wait') implies
+    ((not self.flag2 or self.turn = 1) or (not self.flag1 or self.turn = 2))
+
+endpackage

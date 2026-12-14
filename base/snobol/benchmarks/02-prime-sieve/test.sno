@@ -1,0 +1,20 @@
+* Harness for SNOBOL4 prime sieve
+-INCLUDE 'code.sno'
+        LIMIT = 1000000
+        ITERS = 1
+        SAW = 0
+        I = HOST(3)
+ARGLP   ARG = HOST(2, I)                                :F(RUN)
+        IDENT(ARG, '--iterations')                      :F(POSARG)
+        ITERS = +HOST(2, I + 1)                         :F(NEXTA)
+        I = I + 2                                       :(ARGLP)
+POSARG  EQ(SAW, 0)                                      :F(NEXTA)
+        LIMIT = +ARG
+        SAW = 1
+NEXTA   I = I + 1                                       :(ARGLP)
+RUN     ITERS = LT(ITERS, 1) 1
+        K = 0
+LOOP    K = LT(K, ITERS) K + 1                          :F(DONE)
+        RES = SIEVE_PRIMES(LIMIT)                       :(LOOP)
+DONE    OUTPUT = RES
+END

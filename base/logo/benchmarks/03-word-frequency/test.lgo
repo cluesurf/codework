@@ -1,0 +1,58 @@
+LOAD "code.lgo
+
+TO read.all.lines :path
+  LOCALMAKE "lines []
+  OPENREAD :path
+  SETREAD :path
+  WHILE [NOT EOF?] [
+    LOCALMAKE "ln READRAWLINE
+    IF WORD? :ln [MAKE "lines LPUT :ln :lines]
+  ]
+  SETREAD []
+  CLOSE :path
+  OUTPUT :lines
+END
+
+TO run.word.freq :args
+  LOCALMAKE "input.path "
+  LOCALMAKE "top.n 10
+  LOCALMAKE "iterations 1
+  LOCALMAKE "pos 0
+  LOCALMAKE "rest :args
+  WHILE [NOT EMPTY? :rest] [
+    LOCALMAKE "tok FIRST :rest
+    MAKE "rest BUTFIRST :rest
+    IFELSE EQUAL? :tok "--iterations [
+      IF NOT EMPTY? :rest [
+        MAKE "iterations FIRST :rest
+        MAKE "rest BUTFIRST :rest
+      ]
+    ] [
+      MAKE "pos :pos + 1
+      IF :pos = 1 [MAKE "input.path :tok]
+      IF :pos = 2 [MAKE "top.n :tok]
+    ]
+  ]
+  IF :iterations < 1 [MAKE "iterations 1]
+  LOCALMAKE "lines read.all.lines :input.path
+  LOCALMAKE "res [[] 0 0]
+  REPEAT :iterations [
+    MAKE "res count.words.in.text :lines
+  ]
+  LOCALMAKE "sorted ITEM 1 :res
+  LOCALMAKE "total ITEM 2 :res
+  LOCALMAKE "unique ITEM 3 :res
+  LOCALMAKE "shown IFELSE :top.n < :unique [:top.n] [:unique]
+  LOCALMAKE "cur :sorted
+  REPEAT :shown [
+    LOCALMAKE "pair FIRST :cur
+    PRINT (SENTENCE (ITEM 1 :pair) (FORM ITEM 2 :pair 0 0))
+    MAKE "cur BUTFIRST :cur
+  ]
+  PRINT (SENTENCE "total (FORM :total 0 0) "unique (FORM :unique 0 0))
+END
+
+LOCALMAKE "cli []
+IF NAME? "command.line [MAKE "cli :command.line]
+run.word.freq :cli
+BYE

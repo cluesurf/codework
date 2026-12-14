@@ -1,0 +1,47 @@
+/* Harness for PL/I word frequency */
+TEST_MAIN: PROCEDURE(PARM) OPTIONS(MAIN);
+  DECLARE PARM CHARACTER(512) VARYING;
+  DECLARE INPATH CHARACTER(512) VARYING INIT('');
+  DECLARE REST CHARACTER(512) VARYING;
+  DECLARE TOK CHARACTER(512) VARYING;
+  DECLARE (TOPN, ITERS, POS, PPOS, I) FIXED BINARY(31);
+
+  %INCLUDE 'code.pli';
+
+  TOPN = 10;
+  ITERS = 1;
+  POS = 0;
+  REST = TRIM(PARM);
+  DO WHILE (LENGTH(REST) > 0);
+    PPOS = INDEX(REST, ' ');
+    IF PPOS > 0 THEN DO;
+      TOK = SUBSTR(REST, 1, PPOS - 1);
+      REST = TRIM(SUBSTR(REST, PPOS + 1));
+    END;
+    ELSE DO;
+      TOK = REST;
+      REST = '';
+    END;
+    IF TOK = '--iterations' & LENGTH(REST) > 0 THEN DO;
+      PPOS = INDEX(REST, ' ');
+      IF PPOS > 0 THEN DO;
+        ITERS = FIXED(SUBSTR(REST, 1, PPOS - 1), 31);
+        REST = TRIM(SUBSTR(REST, PPOS + 1));
+      END;
+      ELSE DO;
+        ITERS = FIXED(REST, 31);
+        REST = '';
+      END;
+    END;
+    ELSE DO;
+      POS = POS + 1;
+      IF POS = 1 THEN INPATH = TOK;
+      ELSE IF POS = 2 THEN TOPN = FIXED(TOK, 31);
+    END;
+  END;
+
+  IF ITERS < 1 THEN ITERS = 1;
+  DO I = 1 TO ITERS;
+    CALL COUNT_WORDS(INPATH, TOPN);
+  END;
+END TEST_MAIN;

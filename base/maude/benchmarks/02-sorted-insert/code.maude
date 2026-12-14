@@ -1,0 +1,44 @@
+fmod SORTED-INSERT is
+  protecting INT .
+
+  sorts IntList .
+  op nil : -> IntList [ctor] .
+  op _::_ : Int IntList -> IntList [ctor] .
+
+  op length : IntList -> Int .
+  op isSorted : IntList -> Bool .
+  op countOf : Int IntList -> Int .
+  op insertSorted : Int IntList -> IntList .
+  op countsMatch : IntList Int IntList Int -> Bool .
+  op verifyInsert : Int IntList -> Bool .
+
+  vars X Y K V : Int .
+  vars XS YS : IntList .
+
+  eq length(nil) = 0 .
+  eq length(X :: XS) = 1 + length(XS) .
+
+  eq isSorted(nil) = true .
+  eq isSorted(X :: nil) = true .
+  eq isSorted(X :: Y :: XS) = (X <= Y) and isSorted(Y :: XS) .
+
+  eq countOf(K, nil) = 0 .
+  eq countOf(K, X :: XS) = (if K == X then 1 else 0 fi) + countOf(K, XS) .
+
+  eq insertSorted(K, nil) = K :: nil .
+  eq insertSorted(K, X :: XS) =
+    if K <= X then K :: X :: XS else X :: insertSorted(K, XS) fi .
+
+  eq countsMatch(XS, K, YS, V) =
+    if V < 0 then true
+    else
+      (countOf(V, YS) == countOf(V, XS) + (if V == K then 1 else 0 fi))
+      and countsMatch(XS, K, YS, V - 1)
+    fi .
+
+  eq verifyInsert(K, XS) =
+    isSorted(XS) and
+    isSorted(insertSorted(K, XS)) and
+    (length(insertSorted(K, XS)) == length(XS) + 1) and
+    countsMatch(XS, K, insertSorted(K, XS), 6) .
+endfm

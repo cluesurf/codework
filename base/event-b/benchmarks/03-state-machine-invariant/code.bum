@@ -1,0 +1,80 @@
+machine code
+
+variables
+  flag1
+  flag2
+  turn
+  loc1
+  loc2
+
+invariants
+  @inv_f1 flag1 ∈ BOOL
+  @inv_f2 flag2 ∈ BOOL
+  @inv_turn turn ∈ {1, 2}
+  @inv_loc1 loc1 ∈ {0, 1, 2}
+  @inv_loc2 loc2 ∈ {0, 1, 2}
+  @inv_f1_rel loc1 ∈ {1, 2} ⇒ flag1 = TRUE
+  @inv_f2_rel loc2 ∈ {1, 2} ⇒ flag2 = TRUE
+  @inv_mutex ¬(loc1 = 2 ∧ loc2 = 2)
+
+events
+  event INITIALISATION
+  then
+    @act1 flag1 := FALSE
+    @act2 flag2 := FALSE
+    @act3 turn := 1
+    @act4 loc1 := 0
+    @act5 loc2 := 0
+  end
+
+  event request1
+  where
+    @grd1 loc1 = 0
+  then
+    @act1 flag1 := TRUE
+    @act2 turn := 2
+    @act3 loc1 := 1
+  end
+
+  event enter1
+  where
+    @grd1 loc1 = 1
+    @grd2 flag2 = FALSE ∨ turn = 1
+  then
+    @act1 loc1 := 2
+  end
+
+  event exit1
+  where
+    @grd1 loc1 = 2
+  then
+    @act1 flag1 := FALSE
+    @act2 loc1 := 0
+  end
+
+  event request2
+  where
+    @grd1 loc2 = 0
+  then
+    @act1 flag2 := TRUE
+    @act2 turn := 1
+    @act3 loc2 := 1
+  end
+
+  event enter2
+  where
+    @grd1 loc2 = 1
+    @grd2 flag1 = FALSE ∨ turn = 2
+  then
+    @act1 loc2 := 2
+  end
+
+  event exit2
+  where
+    @grd1 loc2 = 2
+  then
+    @act1 flag2 := FALSE
+    @act2 loc2 := 0
+  end
+
+end

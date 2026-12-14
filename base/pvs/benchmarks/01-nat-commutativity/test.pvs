@@ -1,0 +1,14 @@
+test: THEORY
+BEGIN
+  IMPORTING code
+
+  two: unary = succ(succ(zero))
+  three: unary = succ(succ(succ(zero)))
+
+  verify_identity: LEMMA
+    add_unary(three, zero) = three
+
+  verify_commutativity: LEMMA
+    add_unary(two, three) = add_unary(three, two)
+
+END test

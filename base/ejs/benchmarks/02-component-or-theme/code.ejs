@@ -1,0 +1,18 @@
+<section class="run-panel" data-theme="<%= theme %>" data-state="<%= runs.length === 0 ? "empty" : "populated" %>">
+<% if (runs.length === 0) { -%>
+  <div class="empty-state">
+    <span>No benchmark runs recorded</span>
+    <span class="status-badge" data-status="empty">empty</span>
+  </div>
+<% } else { -%>
+  <ul class="run-list">
+<% runs.forEach((run) => { -%>
+    <li class="run-item">
+      <span><%= run.language %></span>
+      <span class="numeric"><%= run.medianMicroseconds.toLocaleString("en-US") %> us</span>
+      <span class="status-badge" data-status="<%= run.status %>"><%= run.status %></span>
+    </li>
+<% }); -%>
+  </ul>
+<% } -%>
+</section>

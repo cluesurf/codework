@@ -1,0 +1,12 @@
+LOAD "code.lgo
+
+TO run.hello :iterations
+  LOCALMAKE "msg "
+  REPEAT :iterations [
+    MAKE "msg hello.world
+  ]
+  PRINT :msg
+END
+
+run.hello 1
+BYE

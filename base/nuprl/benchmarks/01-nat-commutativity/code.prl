@@ -1,0 +1,18 @@
+*D add_unary
+  add_unary(a; b) == ind(a; b; n, rec. rec + 1)
+
+*T add_zero_left
+  ⊢ ∀a:ℕ. add_unary(0; a) = a ∈ ℕ
+  BY D 0 THEN Reduce 0 THEN Auto
+
+*T add_zero_right
+  ⊢ ∀a:ℕ. add_unary(a; 0) = a ∈ ℕ
+  BY NatInd 1 THEN Auto
+
+*T add_succ_right
+  ⊢ ∀a:ℕ. ∀b:ℕ. add_unary(a; b + 1) = add_unary(a; b) + 1 ∈ ℕ
+  BY NatInd 1 THEN Auto
+
+*T add_commutativity
+  ⊢ ∀a:ℕ. ∀b:ℕ. add_unary(a; b) = add_unary(b; a) ∈ ℕ
+  BY NatInd 1 THENA [InstLemma `add_zero_right` [2]; InstLemma `add_succ_right` [2; 1]] THEN Auto

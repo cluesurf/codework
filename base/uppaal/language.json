@@ -1,0 +1,12 @@
+{
+  "slug": "uppaal",
+  "name": "UPPAAL",
+  "category": "standard",
+  "domainPack": "pack-formal",
+  "tags": ["timed_automata", "model_checking", "real_time", "concurrent", "standard_library"],
+  "entry": "test.q",
+  "codeEntry": "code.xta",
+  "testEntry": "test.q",
+  "versionCommand": ["verifyta", "-v"],
+  "runCommand": ["verifyta", "{code}", "{source}"]
+}

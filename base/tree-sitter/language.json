@@ -1,0 +1,21 @@
+{
+  "slug": "tree-sitter",
+  "name": "Tree-sitter",
+  "category": "standard",
+  "domainPack": "pack-grammar-logic",
+  "tags": ["declarative", "grammar", "glr", "incremental", "aot", "manual_memory", "single_threaded", "standard_library"],
+  "entry": "test.txt",
+  "codeEntry": "code.js",
+  "testEntry": "test.txt",
+  "versionCommand": ["tree-sitter", "--version"],
+  "buildCommand": [
+    "sh",
+    "-c",
+    "mkdir -p \"$1/test/corpus\" && cp \"$2\" \"$1/grammar.js\" && cp \"$3\" \"$1/test/corpus/corpus.txt\" && cd \"$1\" && tree-sitter generate",
+    "sh",
+    "{buildDirectory}",
+    "{code}",
+    "{source}"
+  ],
+  "runCommand": ["sh", "-c", "cd \"$1\" && tree-sitter test", "sh", "{buildDirectory}"]
+}

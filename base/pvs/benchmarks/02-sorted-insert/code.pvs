@@ -1,0 +1,40 @@
+code: THEORY
+BEGIN
+  is_sorted(xs: list[nat]): RECURSIVE bool =
+    CASES xs OF
+      null: TRUE,
+      cons(head, tail):
+        CASES tail OF
+          null: TRUE,
+          cons(next_val, rest): head <= next_val AND is_sorted(tail)
+        ENDCASES
+    ENDCASES
+  MEASURE length(xs)
+
+  sorted_list: TYPE = {xs: list[nat] | is_sorted(xs)}
+
+  insert_sorted(x: nat, xs: list[nat]): RECURSIVE list[nat] =
+    CASES xs OF
+      null: cons(x, null),
+      cons(head, tail):
+        IF x <= head THEN cons(x, cons(head, tail))
+        ELSE cons(head, insert_sorted(x, tail))
+        ENDIF
+    ENDCASES
+  MEASURE length(xs)
+
+  member_list(x: nat, xs: list[nat]): RECURSIVE bool =
+    CASES xs OF
+      null: FALSE,
+      cons(head, tail): x = head OR member_list(x, tail)
+    ENDCASES
+  MEASURE length(xs)
+
+  insert_preserves_sorted: THEOREM
+    FORALL (x: nat, xs: sorted_list): is_sorted(insert_sorted(x, xs))
+
+  insert_membership: THEOREM
+    FORALL (x, y: nat, xs: list[nat]):
+      member_list(y, insert_sorted(x, xs)) IFF (y = x OR member_list(y, xs))
+
+END code

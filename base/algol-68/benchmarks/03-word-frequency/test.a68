@@ -1,0 +1,68 @@
+BEGIN
+  PR read "code.a68" PR;
+
+  PROC parse int = (STRING s) INT:
+  BEGIN
+    INT val := 0;
+    FOR i FROM LWB s TO UPB s DO
+      INT d = ABS s[i] - ABS "0";
+      IF d >= 0 AND d <= 9 THEN val := val * 10 + d FI
+    OD;
+    val
+  END;
+
+  PROC read file all = (STRING path) STRING:
+  BEGIN
+    FILE f;
+    IF open(f, path, stand in channel) /= 0 THEN
+      ""
+    ELSE
+      STRING acc := "";
+      BOOL eof := FALSE;
+      on logical file end(f, (REF FILE skip) BOOL: (eof := TRUE; TRUE));
+      WHILE NOT eof DO
+        STRING line;
+        get(f, (line, new line));
+        IF NOT eof OR UPB line > 0 THEN
+          acc +:= line + " "
+        FI
+      OD;
+      close(f);
+      acc
+    FI
+  END;
+
+  STRING input path := "";
+  INT top n := 10;
+  INT iterations := 1;
+  INT pos := 0;
+  INT idx := 1;
+  WHILE idx <= argc DO
+    STRING arg = argv(idx);
+    IF arg = "--iterations" AND idx < argc THEN
+      iterations := parse int(argv(idx + 1));
+      idx +:= 2
+    ELIF arg = "--" THEN
+      idx +:= 1
+    ELSE
+      pos +:= 1;
+      IF pos = 1 THEN input path := arg
+      ELIF pos = 2 THEN top n := parse int(arg)
+      FI;
+      idx +:= 1
+    FI
+  OD;
+
+  IF iterations < 1 THEN iterations := 1 FI;
+  STRING content = read file all(input path);
+  FREQ RESULT res := (HEAP[1:0]WORD ENTRY, 0, 0);
+  TO iterations DO
+    res := count word frequencies(content)
+  OD;
+
+  INT limit = IF top n < unique words OF res THEN top n ELSE unique words OF res FI;
+  FOR i TO limit DO
+    print((word OF (entries OF res)[i], " ", whole(count OF (entries OF res)[i], 0), new line))
+  OD;
+  print(("total ", whole(total words OF res, 0), " unique ", whole(unique words OF res, 0), new line))
+END

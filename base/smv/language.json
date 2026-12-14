@@ -1,0 +1,14 @@
+{
+  "slug": "smv",
+  "name": "SMV",
+  "category": "standard",
+  "domainPack": "pack-formal",
+  "tags": ["model_checking", "symbolic_execution", "temporal_logic", "declarative", "standard_library"],
+  "entry": "test.smv",
+  "codeEntry": "code.smv",
+  "testEntry": "test.smv",
+  "artifactFile": "model.smv",
+  "versionCommand": ["smv", "-h"],
+  "buildCommand": ["cpp", "-P", "-I", "{benchmarkDirectory}", "{source}", "{artifact}"],
+  "runCommand": ["smv", "{artifact}"]
+}

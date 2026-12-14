@@ -1,0 +1,30 @@
+unary: DATATYPE
+BEGIN
+  zero: zero?
+  succ(predecessor: unary): succ?
+END unary
+
+code: THEORY
+BEGIN
+  IMPORTING unary
+
+  add_unary(a, b: unary): RECURSIVE unary =
+    CASES a OF
+      zero: b,
+      succ(p): succ(add_unary(p, b))
+    ENDCASES
+  MEASURE a BY <<
+
+  add_zero_left: LEMMA
+    FORALL (a: unary): add_unary(zero, a) = a
+
+  add_zero_right: LEMMA
+    FORALL (a: unary): add_unary(a, zero) = a
+
+  add_succ_right: LEMMA
+    FORALL (a, b: unary): add_unary(a, succ(b)) = succ(add_unary(a, b))
+
+  add_commutativity: THEOREM
+    FORALL (a, b: unary): add_unary(a, b) = add_unary(b, a)
+
+END code

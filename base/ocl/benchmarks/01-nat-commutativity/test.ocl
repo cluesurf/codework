@@ -1,0 +1,14 @@
+import 'code.ocl'
+
+package formal
+
+context NatArith
+inv boundedRightIdentity:
+  Sequence{0..8}->forAll(a | self.rightIdentity(a))
+
+inv boundedCommutativity:
+  Sequence{0..8}->forAll(a |
+    Sequence{0..8}->forAll(b | self.commutative(a, b))
+  )
+
+endpackage

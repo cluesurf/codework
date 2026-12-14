@@ -1,0 +1,21 @@
+{
+  "slug": "simula",
+  "name": "Simula",
+  "category": "standard",
+  "tags": ["single_threaded", "garbage_collected", "aot", "standard_library"],
+  "entry": "test.sim",
+  "codeEntry": "code.sim",
+  "testEntry": "test.sim",
+  "versionCommand": ["cim", "--version"],
+  "buildCommand": [
+    "sh",
+    "-c",
+    "cp \"$2\" \"$1/code.sim\" && cp \"$3\" \"$1/test.sim\" && cd \"$1\" && cim -c code.sim && cim -o \"$4\" test.sim code.o",
+    "sh",
+    "{buildDirectory}",
+    "{code}",
+    "{source}",
+    "{artifact}"
+  ],
+  "runCommand": ["{artifact}"]
+}

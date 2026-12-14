@@ -1,0 +1,87 @@
+LF nat : type =
+  | z : nat
+  | s : nat -> nat;
+
+LF leq : nat -> nat -> type =
+  | leq_z : leq z Y
+  | leq_s : leq X Y -> leq (s X) (s Y);
+
+LF natlist : type =
+  | nil : natlist
+  | cons : nat -> natlist -> natlist;
+
+LF sorted : natlist -> type =
+  | sorted_nil : sorted nil
+  | sorted_single : sorted (cons X nil)
+  | sorted_cons : leq X Y -> sorted (cons Y Rest) -> sorted (cons X (cons Y Rest));
+
+LF insert : nat -> natlist -> natlist -> type =
+  | insert_nil : insert X nil (cons X nil)
+  | insert_le : leq X Head -> insert X (cons Head Tail) (cons X (cons Head Tail))
+  | insert_gt : leq Head X -> insert X Tail Out -> insert X (cons Head Tail) (cons Head Out);
+
+LF member : nat -> natlist -> type =
+  | mem_here : member X (cons X Tail)
+  | mem_there : member X Tail -> member X (cons Head Tail);
+
+LF or_mem : nat -> nat -> natlist -> type =
+  | or_eq : or_mem X X Xs
+  | or_old : member Y Xs -> or_mem X Y Xs;
+
+rec insert_preserves_sorted :
+  [ |- sorted Xs] -> [ |- insert X Xs Out] -> [ |- sorted Out] =
+/ total di (insert_preserves_sorted _ di) /
+fn ds, di => case di of
+| [ |- insert_nil] => [ |- sorted_single]
+| [ |- insert_le Dle] => [ |- sorted_cons Dle] (case ds of
+    | [ |- sorted_single] => [ |- sorted_single]
+    | [ |- sorted_cons Dxy Drest] => [ |- sorted_cons Dxy Drest])
+| [ |- insert_gt Dax Di'] =>
+    (case ds of
+    | [ |- sorted_single] =>
+        let [ |- insert_nil] = [ |- Di'] in
+        [ |- sorted_cons Dax sorted_single]
+    | [ |- sorted_cons Dxy Drest] =>
+        (case [ |- Di'] of
+        | [ |- insert_le Dxb] =>
+            [ |- sorted_cons Dax (sorted_cons Dxb Drest)]
+        | [ |- insert_gt Dbx Di''] =>
+            let [ |- Do] = insert_preserves_sorted [ |- Drest] [ |- insert_gt Dbx Di''] in
+            [ |- sorted_cons Dxy Do]));
+
+rec insert_member_self : [ |- insert X Xs Out] -> [ |- member X Out] =
+/ total di (insert_member_self di) /
+fn di => case di of
+| [ |- insert_nil] => [ |- mem_here]
+| [ |- insert_le _] => [ |- mem_here]
+| [ |- insert_gt _ Di'] =>
+    let [ |- Dm] = insert_member_self [ |- Di'] in
+    [ |- mem_there Dm];
+
+rec insert_member_old : [ |- insert X Xs Out] -> [ |- member Y Xs] -> [ |- member Y Out] =
+/ total di (insert_member_old di _) /
+fn di, dm => case di of
+| [ |- insert_le _] => let [ |- Dm] = dm in [ |- mem_there Dm]
+| [ |- insert_gt _ Di'] =>
+    (case dm of
+    | [ |- mem_here] => [ |- mem_here]
+    | [ |- mem_there Dm'] =>
+        let [ |- Do] = insert_member_old [ |- Di'] [ |- Dm'] in
+        [ |- mem_there Do]);
+
+rec insert_member_inv : [ |- insert X Xs Out] -> [ |- member Y Out] -> [ |- or_mem X Y Xs] =
+/ total di (insert_member_inv di _) /
+fn di, dm => case di of
+| [ |- insert_nil] =>
+    let [ |- mem_here] = dm in [ |- or_eq]
+| [ |- insert_le _] =>
+    (case dm of
+    | [ |- mem_here] => [ |- or_eq]
+    | [ |- mem_there Dm'] => [ |- or_old Dm'])
+| [ |- insert_gt _ Di'] =>
+    (case dm of
+    | [ |- mem_here] => [ |- or_old mem_here]
+    | [ |- mem_there Dm'] =>
+        (case insert_member_inv [ |- Di'] [ |- Dm'] of
+        | [ |- or_eq] => [ |- or_eq]
+        | [ |- or_old Dold] => [ |- or_old (mem_there Dold)]));

@@ -1,0 +1,51 @@
+MODULE SortedInsert(x0, x1, x2, key)
+DEFINE
+  pos := case
+    key <= x0 : 0;
+    key <= x1 : 1;
+    key <= x2 : 2;
+    TRUE      : 3;
+  esac;
+
+  y0 := case
+    pos = 0 : key;
+    TRUE    : x0;
+  esac;
+
+  y1 := case
+    pos = 0 : x0;
+    pos = 1 : key;
+    TRUE    : x1;
+  esac;
+
+  y2 := case
+    pos <= 1 : x1;
+    pos = 2  : key;
+    TRUE     : x2;
+  esac;
+
+  y3 := case
+    pos <= 2 : x2;
+    TRUE     : key;
+  esac;
+
+  is_sorted := (y0 <= y1) & (y1 <= y2) & (y2 <= y3);
+
+  c_in_0  := (x0 = 0 ? 1 : 0) + (x1 = 0 ? 1 : 0) + (x2 = 0 ? 1 : 0);
+  c_in_1  := (x0 = 1 ? 1 : 0) + (x1 = 1 ? 1 : 0) + (x2 = 1 ? 1 : 0);
+  c_in_2  := (x0 = 2 ? 1 : 0) + (x1 = 2 ? 1 : 0) + (x2 = 2 ? 1 : 0);
+  c_in_3  := (x0 = 3 ? 1 : 0) + (x1 = 3 ? 1 : 0) + (x2 = 3 ? 1 : 0);
+  c_in_4  := (x0 = 4 ? 1 : 0) + (x1 = 4 ? 1 : 0) + (x2 = 4 ? 1 : 0);
+
+  c_out_0 := (y0 = 0 ? 1 : 0) + (y1 = 0 ? 1 : 0) + (y2 = 0 ? 1 : 0) + (y3 = 0 ? 1 : 0);
+  c_out_1 := (y0 = 1 ? 1 : 0) + (y1 = 1 ? 1 : 0) + (y2 = 1 ? 1 : 0) + (y3 = 1 ? 1 : 0);
+  c_out_2 := (y0 = 2 ? 1 : 0) + (y1 = 2 ? 1 : 0) + (y2 = 2 ? 1 : 0) + (y3 = 2 ? 1 : 0);
+  c_out_3 := (y0 = 3 ? 1 : 0) + (y1 = 3 ? 1 : 0) + (y2 = 3 ? 1 : 0) + (y3 = 3 ? 1 : 0);
+  c_out_4 := (y0 = 4 ? 1 : 0) + (y1 = 4 ? 1 : 0) + (y2 = 4 ? 1 : 0) + (y3 = 4 ? 1 : 0);
+
+  count_preserved :=
+    (c_out_0 = c_in_0 + (key = 0 ? 1 : 0)) &
+    (c_out_1 = c_in_1 + (key = 1 ? 1 : 0)) &
+    (c_out_2 = c_in_2 + (key = 2 ? 1 : 0)) &
+    (c_out_3 = c_in_3 + (key = 3 ? 1 : 0)) &
+    (c_out_4 = c_in_4 + (key = 4 ? 1 : 0));

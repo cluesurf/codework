@@ -1,0 +1,19 @@
+specification MutexProtocol [enter1, exit1, enter2, exit2] : noexit
+
+behaviour
+  (Worker [enter1, exit1] ||| Worker [enter2, exit2])
+  |[enter1, exit1, enter2, exit2]|
+  Lock [enter1, exit1, enter2, exit2]
+
+where
+  process Worker [enter, exit] : noexit :=
+    enter; exit; Worker [enter, exit]
+  endproc
+
+  process Lock [enter1, exit1, enter2, exit2] : noexit :=
+    enter1; exit1; Lock [enter1, exit1, enter2, exit2]
+    []
+    enter2; exit2; Lock [enter1, exit1, enter2, exit2]
+  endproc
+
+endspec

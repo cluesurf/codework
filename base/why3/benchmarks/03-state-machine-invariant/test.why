@@ -1,0 +1,20 @@
+theory Test
+
+  use code.Code
+
+  constant final_state : protocol_state = {
+    process_one = Idle;
+    process_two = Critical;
+    lock_owner  = Second;
+  }
+
+  goal verify_trace_reachable :
+    reachable final_state
+
+  goal verify_trace_mutex :
+    mutual_exclusion final_state
+
+  goal verify_initial_mutex :
+    mutual_exclusion initial_state
+
+end

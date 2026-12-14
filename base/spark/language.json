@@ -1,0 +1,20 @@
+{
+  "slug": "spark",
+  "name": "SPARK",
+  "category": "standard",
+  "domainPack": "pack-formal",
+  "tags": ["imperative", "deductive_verification", "manual_memory", "smt", "aot", "standard_library"],
+  "entry": "test.adb",
+  "codeEntry": "code.adb",
+  "testEntry": "test.adb",
+  "extraFiles": ["code.ads"],
+  "versionCommand": ["gnatprove", "--version"],
+  "runCommand": [
+    "sh",
+    "-c",
+    "printf 'project Bench is\\n  for Source_Dirs use (\"%s\");\\n  for Object_Dir use \"%s\";\\n  for Main use (\"test.adb\");\\nend Bench;\\n' \"$1\" \"$2\" > \"$2/bench.gpr\" && gnatprove -P \"$2/bench.gpr\" --mode=prove --level=2",
+    "sh",
+    "{benchmarkDirectory}",
+    "{buildDirectory}"
+  ]
+}

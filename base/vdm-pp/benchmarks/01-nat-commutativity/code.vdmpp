@@ -1,0 +1,19 @@
+class Code
+
+functions
+
+  public static Add: nat * nat -> nat
+  Add(a, b) ==
+    if a = 0 then b
+    else 1 + Add(a - 1, b)
+  measure a;
+
+  public static RightIdentity: nat -> bool
+  RightIdentity(a) ==
+    Add(a, 0) = a;
+
+  public static Commutative: nat * nat -> bool
+  Commutative(a, b) ==
+    Add(a, b) = Add(b, a);
+
+end Code

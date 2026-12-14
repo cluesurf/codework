@@ -1,0 +1,21 @@
+act
+  acq_s, acq_r, enter : Pos;
+  rel_s, rel_r, exit : Pos;
+
+proc
+  Worker(id : Pos) =
+    acq_s(id) . rel_s(id) . Worker(id);
+
+  Lock =
+    acq_r(1) . rel_r(1) . Lock
+    +
+    acq_r(2) . rel_r(2) . Lock;
+
+init
+  allow(
+    { enter, exit },
+    comm(
+      { acq_s | acq_r -> enter, rel_s | rel_r -> exit },
+      Worker(1) || Worker(2) || Lock
+    )
+  );

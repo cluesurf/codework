@@ -1,0 +1,48 @@
+procedure main(args)
+    local input_path, iterations, i, f, text, chunk, tokens, tok, n, total, a, b, idx, res, ws
+    input_path := ""
+    iterations := 1
+    i := 1
+    while i <= *args do {
+        if args[i] == "--iterations" & i < *args then {
+            iterations := integer(args[i + 1]) | 1
+            i +:= 2
+        } else if input_path == "" then {
+            input_path := args[i]
+            i +:= 1
+        } else {
+            i +:= 1
+        }
+    }
+    if iterations < 1 then iterations := 1
+
+    f := open(input_path, "r") | fail
+    text := ""
+    while chunk := reads(f, 65536) do
+        text ||:= chunk
+    close(f)
+
+    ws := ' \t\r\n'
+    tokens := []
+    text ? {
+        while tab(upto(~ws)) do
+            put(tokens, tab(many(~ws)))
+    }
+
+    n := integer(tokens[1])
+    total := n * n
+    a := list(total, 0.0)
+    b := list(total, 0.0)
+    every idx := 1 to total do
+        a[idx] := real(tokens[1 + idx])
+    every idx := 1 to total do
+        b[idx] := real(tokens[1 + total + idx])
+
+    every 1 to iterations do
+        res := multiply_matrices(n, a, b)
+
+    write("size ", res[1])
+    write("trace ", format_fixed6(res[2]))
+    write("sum ", format_fixed6(res[3]))
+    write("corners ", format_fixed6(res[4]), " ", format_fixed6(res[5]), " ", format_fixed6(res[6]))
+end

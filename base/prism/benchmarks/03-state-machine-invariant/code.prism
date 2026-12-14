@@ -1,0 +1,21 @@
+mdp
+
+global turn : [1..2] init 1;
+
+module proc1
+  flag1 : bool init false;
+  s1    : [0..2] init 0;
+
+  [] s1=0 -> (flag1'=true) & (turn'=2) & (s1'=1);
+  [] s1=1 & (!flag2 | turn=1) -> (s1'=2);
+  [] s1=2 -> (flag1'=false) & (s1'=0);
+endmodule
+
+module proc2
+  flag2 : bool init false;
+  s2    : [0..2] init 0;
+
+  [] s2=0 -> (flag2'=true) & (turn'=1) & (s2'=1);
+  [] s2=1 & (!flag1 | turn=2) -> (s2'=2);
+  [] s2=2 -> (flag2'=false) & (s2'=0);
+endmodule

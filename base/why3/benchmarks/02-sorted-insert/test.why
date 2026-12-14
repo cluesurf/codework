@@ -1,0 +1,22 @@
+theory Test
+
+  use int.Int
+  use list.List
+  use list.Mem
+  use code.Code
+
+  constant sample : list int = Cons 1 (Cons 4 (Cons 7 Nil))
+
+  goal verify_sample_sorted :
+    is_sorted sample
+
+  goal verify_insert_sorted :
+    is_sorted (insert_sorted 5 sample)
+
+  goal verify_insert_value :
+    insert_sorted 5 sample = Cons 1 (Cons 4 (Cons 5 (Cons 7 Nil)))
+
+  goal verify_insert_membership :
+    mem 5 (insert_sorted 5 sample) /\ mem 4 (insert_sorted 5 sample)
+
+end

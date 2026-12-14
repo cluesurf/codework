@@ -1,0 +1,45 @@
+Begin
+  External Class MatrixMultiplier;
+  Ref(MatrixMultiplier) mm;
+  Ref(InFile) f;
+  Text inputPath;
+  Integer n, i, j;
+
+  SysIn.InImage;
+  inputPath :- SysIn.Image.Strip;
+
+  f :- New InFile(inputPath);
+  f.Open(Blanks(4096));
+  n := f.InInt;
+
+  Begin
+    Long Real Array a(1:n, 1:n), b(1:n, 1:n);
+    For i := 1 Step 1 Until n Do
+      For j := 1 Step 1 Until n Do
+        a(i, j) := f.InReal;
+    For i := 1 Step 1 Until n Do
+      For j := 1 Step 1 Until n Do
+        b(i, j) := f.InReal;
+    f.Close;
+
+    mm :- New MatrixMultiplier;
+    mm.Multiply(n, a, b);
+
+    OutText("size ");
+    OutInt(n, 0);
+    OutImage;
+    OutText("trace ");
+    OutFix(mm.TraceVal, 6, 0);
+    OutImage;
+    OutText("sum ");
+    OutFix(mm.SumVal, 6, 0);
+    OutImage;
+    OutText("corners ");
+    OutFix(mm.CornerStart, 6, 0);
+    OutText(" ");
+    OutFix(mm.CornerMid, 6, 0);
+    OutText(" ");
+    OutFix(mm.CornerEnd, 6, 0);
+    OutImage;
+  End;
+End;

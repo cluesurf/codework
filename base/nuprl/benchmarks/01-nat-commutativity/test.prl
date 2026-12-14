@@ -1,0 +1,9 @@
+*I code
+
+*T verify_identity
+  ⊢ add_unary(3; 0) = 3 ∈ ℕ
+  BY InstLemma `add_zero_right` [3] THEN Auto
+
+*T verify_commutativity
+  ⊢ add_unary(2; 3) = add_unary(3; 2) ∈ ℕ
+  BY InstLemma `add_commutativity` [2; 3] THEN Auto

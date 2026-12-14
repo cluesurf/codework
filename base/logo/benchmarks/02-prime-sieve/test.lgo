@@ -1,0 +1,34 @@
+LOAD "code.lgo
+
+TO parse.cli :args
+  LOCALMAKE "limit 1000000
+  LOCALMAKE "iterations 1
+  LOCALMAKE "saw.limit "false
+  LOCALMAKE "rest :args
+  WHILE [NOT EMPTY? :rest] [
+    LOCALMAKE "tok FIRST :rest
+    MAKE "rest BUTFIRST :rest
+    IFELSE EQUAL? :tok "--iterations [
+      IF NOT EMPTY? :rest [
+        MAKE "iterations FIRST :rest
+        MAKE "rest BUTFIRST :rest
+      ]
+    ] [
+      IF NOT :saw.limit [
+        MAKE "limit :tok
+        MAKE "saw.limit "true
+      ]
+    ]
+  ]
+  IF :iterations < 1 [MAKE "iterations 1]
+  LOCALMAKE "res [0 0 0]
+  REPEAT :iterations [
+    MAKE "res sieve.primes :limit
+  ]
+  PRINT (SENTENCE (FORM ITEM 1 :res 0 0) (FORM ITEM 2 :res 0 0) (FORM ITEM 3 :res 0 0))
+END
+
+LOCALMAKE "cli []
+IF NAME? "command.line [MAKE "cli :command.line]
+parse.cli :cli
+BYE

@@ -1,0 +1,26 @@
+# Parsing Expression Grammar for Codework Benchmark 06 S-expressions
+
+Program       <- OptWs Expr OptWs !.
+
+Expr          <- Number
+               / ListExpr
+               / Identifier
+
+ListExpr      <- '(' OptWs ListForm OptWs ')'
+
+ListForm      <- 'neg'  !IdentContinue ReqWs Expr
+               / BinOp  ReqWs Expr ReqWs Expr
+               / 'let'  !IdentContinue ReqWs Identifier ReqWs Expr ReqWs Expr
+               / 'call' !IdentContinue ReqWs Identifier (ReqWs Expr)+
+
+BinOp         <- '+' / '-' / '*' / '/'
+
+Number        <- '-'? Digit+ ('.' Digit+)?
+
+Identifier    <- IdentStart IdentContinue*
+IdentStart    <- [A-Za-z_]
+IdentContinue <- [A-Za-z0-9_]
+Digit         <- [0-9]
+
+OptWs         <- [ \t\r\n]*
+ReqWs         <- [ \t\r\n]+

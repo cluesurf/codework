@@ -1,0 +1,12 @@
+{
+  "slug": "jml",
+  "name": "JML",
+  "category": "standard",
+  "domainPack": "pack-formal",
+  "tags": ["design_by_contract", "deductive_verification", "object_oriented", "garbage_collected", "standard_library"],
+  "entry": "test.java",
+  "codeEntry": "code.java",
+  "testEntry": "test.java",
+  "versionCommand": ["openjml", "--version"],
+  "runCommand": ["openjml", "--esc", "{code}", "{source}"]
+}

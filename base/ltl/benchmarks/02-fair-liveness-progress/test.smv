@@ -1,0 +1,26 @@
+-- NuSMV Kripke model for a protocol that satisfies progress on all strongly fair paths
+MODULE main
+VAR
+  phase : {idle, trying, critical};
+  took : boolean;
+
+ASSIGN
+  init(phase) := idle;
+  init(took) := FALSE;
+
+  next(phase) := case
+    phase = idle : {idle, trying};
+    phase = trying : {trying, critical};
+    phase = critical : idle;
+  esac;
+
+  next(took) := case
+    phase = trying & next(phase) = critical : TRUE;
+    TRUE : FALSE;
+  esac;
+
+DEFINE
+  try := (phase = trying);
+  enabled := (phase = trying);
+  cs := (phase = critical);
+  taken := took;

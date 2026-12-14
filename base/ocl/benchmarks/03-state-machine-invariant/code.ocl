@@ -1,0 +1,72 @@
+package formal
+
+context MutexProtocol
+inv validTurn:
+  self.turn = 1 or self.turn = 2
+
+inv validLocations:
+  Set{'idle', 'wait', 'cs'}->includes(self.loc1) and
+  Set{'idle', 'wait', 'cs'}->includes(self.loc2)
+
+inv flagConsistency:
+  (self.loc1 <> 'idle' implies self.flag1) and
+  (self.loc2 <> 'idle' implies self.flag2)
+
+inv mutualExclusion:
+  not (self.loc1 = 'cs' and self.loc2 = 'cs')
+
+context MutexProtocol::request1()
+pre isIdle: self.loc1 = 'idle'
+post waiting:
+  self.flag1 = true and
+  self.turn = 2 and
+  self.loc1 = 'wait' and
+  self.flag2 = self.flag2@pre and
+  self.loc2 = self.loc2@pre
+
+context MutexProtocol::enter1()
+pre canEnter: self.loc1 = 'wait' and (not self.flag2 or self.turn = 1)
+post inCriticalSection:
+  self.loc1 = 'cs' and
+  self.flag1 = self.flag1@pre and
+  self.flag2 = self.flag2@pre and
+  self.turn = self.turn@pre and
+  self.loc2 = self.loc2@pre
+
+context MutexProtocol::exit1()
+pre isInCS: self.loc1 = 'cs'
+post released:
+  self.flag1 = false and
+  self.loc1 = 'idle' and
+  self.flag2 = self.flag2@pre and
+  self.turn = self.turn@pre and
+  self.loc2 = self.loc2@pre
+
+context MutexProtocol::request2()
+pre isIdle: self.loc2 = 'idle'
+post waiting:
+  self.flag2 = true and
+  self.turn = 1 and
+  self.loc2 = 'wait' and
+  self.flag1 = self.flag1@pre and
+  self.loc1 = self.loc1@pre
+
+context MutexProtocol::enter2()
+pre canEnter: self.loc2 = 'wait' and (not self.flag1 or self.turn = 2)
+post inCriticalSection:
+  self.loc2 = 'cs' and
+  self.flag1 = self.flag1@pre and
+  self.flag2 = self.flag2@pre and
+  self.turn = self.turn@pre and
+  self.loc1 = self.loc1@pre
+
+context MutexProtocol::exit2()
+pre isInCS: self.loc2 = 'cs'
+post released:
+  self.flag2 = false and
+  self.loc2 = 'idle' and
+  self.flag1 = self.flag1@pre and
+  self.turn = self.turn@pre and
+  self.loc1 = self.loc1@pre
+
+endpackage

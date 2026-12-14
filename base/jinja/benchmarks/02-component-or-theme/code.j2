@@ -1,0 +1,21 @@
+{%- macro status_badge(status) -%}
+<span class="status-badge" data-status="{{ status }}">{{ status }}</span>
+{%- endmacro -%}
+<section class="run-panel" data-theme="{{ theme }}" data-state="{{ 'empty' if runs|length == 0 else 'populated' }}">
+{%- if runs %}
+  <ul class="run-list">
+{%- for run in runs %}
+    <li class="run-item">
+      <span>{{ run.language }}</span>
+      <span class="numeric">{{ "{:,}".format(run.median_microseconds) }} us</span>
+      {{ status_badge(run.status) }}
+    </li>
+{%- endfor %}
+  </ul>
+{%- else %}
+  <div class="empty-state">
+    <span>No benchmark runs recorded</span>
+    {{ status_badge("empty") }}
+  </div>
+{%- endif %}
+</section>

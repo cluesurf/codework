@@ -1,0 +1,21 @@
+fmod UNARY-NAT is
+  protecting BOOL .
+
+  sorts UNat .
+  op zero : -> UNat [ctor] .
+  op s : UNat -> UNat [ctor] .
+  op add : UNat UNat -> UNat .
+  op checkRow : UNat UNat -> Bool .
+  op checkGrid : UNat UNat -> Bool .
+
+  vars X Y Limit : UNat .
+
+  eq add(zero, Y) = Y .
+  eq add(s(X), Y) = s(add(X, Y)) .
+
+  eq checkRow(X, zero) = (add(X, zero) == X) and (add(X, zero) == add(zero, X)) .
+  eq checkRow(X, s(Y)) = (add(X, s(Y)) == add(s(Y), X)) and checkRow(X, Y) .
+
+  eq checkGrid(zero, Limit) = checkRow(zero, Limit) .
+  eq checkGrid(s(X), Limit) = checkRow(s(X), Limit) and checkGrid(X, Limit) .
+endfm

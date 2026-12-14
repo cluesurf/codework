@@ -1,0 +1,22 @@
+{
+  "slug": "bison",
+  "name": "Bison",
+  "category": "standard",
+  "domainPack": "pack-grammar-logic",
+  "tags": ["declarative", "grammar", "lalr", "aot", "manual_memory", "single_threaded", "standard_library"],
+  "entry": "test.c",
+  "codeEntry": "code.y",
+  "testEntry": "test.c",
+  "versionCommand": ["bison", "--version"],
+  "buildCommand": [
+    "sh",
+    "-c",
+    "bison --defines=\"$1/parser.tab.h\" -o \"$1/parser.tab.c\" \"$2\" && cc -O2 -I\"$1\" \"$1/parser.tab.c\" \"$3\" -o \"$4\"",
+    "sh",
+    "{buildDirectory}",
+    "{code}",
+    "{source}",
+    "{artifact}"
+  ],
+  "runCommand": ["{artifact}"]
+}

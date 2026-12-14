@@ -1,0 +1,17 @@
+\begin{zsection}
+  \SECTION test \parents code
+\end{zsection}
+
+\begin{theorem}{InsertPreservesSorted}
+  \vdash? \forall InsertOp @ items' \in IsSorted
+\end{theorem}
+
+\begin{theorem}{InsertPreservesLength}
+  \vdash? \forall InsertOp @ \# items' = \# items + 1
+\end{theorem}
+
+\begin{theorem}{InsertPreservesMembership}
+  \vdash? \forall InsertOp; v : \arithmos @
+    (v = key? \implies CountOf(items', v) = CountOf(items, v) + 1) \land
+    (v \neq key? \implies CountOf(items', v) = CountOf(items, v))
+\end{theorem}

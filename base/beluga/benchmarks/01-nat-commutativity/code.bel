@@ -1,0 +1,36 @@
+LF nat : type =
+  | z : nat
+  | s : nat -> nat;
+
+LF plus : nat -> nat -> nat -> type =
+  | plus_z : plus z B B
+  | plus_s : plus A B C -> plus (s A) B (s C);
+
+rec plus_z_left : {A : [ |- nat]} [ |- plus z A A] =
+/ total a (plus_z_left a) /
+mlam A => [ |- plus_z];
+
+rec plus_z_right : {A : [ |- nat]} [ |- plus A z A] =
+/ total a (plus_z_right a) /
+mlam A => case [ |- A] of
+| [ |- z] => [ |- plus_z]
+| [ |- s N] =>
+    let [ |- D] = plus_z_right [ |- N] in
+    [ |- plus_s D];
+
+rec plus_s_right : [ |- plus A B C] -> [ |- plus A (s B) (s C)] =
+/ total d (plus_s_right d) /
+fn d => case d of
+| [ |- plus_z] => [ |- plus_z]
+| [ |- plus_s D] =>
+    let [ |- D'] = plus_s_right [ |- D] in
+    [ |- plus_s D'];
+
+rec plus_comm : [ |- plus A B C] -> [ |- plus B A C] =
+/ total d (plus_comm d) /
+fn d => case d of
+| [ |- plus_z] : [ |- plus z B B] =>
+    plus_z_right [ |- B]
+| [ |- plus_s D] =>
+    let [ |- D1] = plus_comm [ |- D] in
+    plus_s_right [ |- D1];

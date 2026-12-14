@@ -1,0 +1,30 @@
+theory Code
+
+  use int.Int
+  use list.List
+  use list.Mem
+
+  predicate is_sorted (xs : list int) =
+    match xs with
+    | Nil -> true
+    | Cons _ Nil -> true
+    | Cons x (Cons y rest) -> x <= y /\ is_sorted (Cons y rest)
+    end
+
+  function insert_sorted (x : int) (xs : list int) : list int =
+    match xs with
+    | Nil -> Cons x Nil
+    | Cons head tail ->
+        if x <= head then Cons x (Cons head tail)
+        else Cons head (insert_sorted x tail)
+    end
+
+  lemma insert_preserves_sorted :
+    forall x : int, xs : list int.
+      is_sorted xs -> is_sorted (insert_sorted x xs)
+
+  lemma insert_membership :
+    forall x y : int, xs : list int.
+      mem y (insert_sorted x xs) <-> (y = x \/ mem y xs)
+
+end

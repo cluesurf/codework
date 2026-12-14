@@ -1,0 +1,33 @@
+TO multiply.matrices :n :a :b
+  LOCALMAKE "total :n * :n
+  LOCALMAKE "c (ARRAY :total 0)
+  FOR [idx 0 (:total - 1)] [SETITEM :idx :c 0]
+
+  FOR [i 0 (:n - 1)] [
+    LOCALMAKE "row.i :i * :n
+    FOR [k 0 (:n - 1)] [
+      LOCALMAKE "aik ITEM (:row.i + :k) :a
+      LOCALMAKE "row.k :k * :n
+      FOR [j 0 (:n - 1)] [
+        LOCALMAKE "pos :row.i + :j
+        SETITEM :pos :c ((ITEM :pos :c) + :aik * (ITEM (:row.k + :j) :b))
+      ]
+    ]
+  ]
+
+  LOCALMAKE "trace.val 0
+  LOCALMAKE "sum.val 0
+  FOR [i 0 (:n - 1)] [
+    MAKE "trace.val :trace.val + (ITEM (:i * :n + :i) :c)
+    LOCALMAKE "row.i :i * :n
+    FOR [j 0 (:n - 1)] [
+      MAKE "sum.val :sum.val + (ITEM (:row.i + :j) :c)
+    ]
+  ]
+
+  LOCALMAKE "mid INT (:n / 2)
+  LOCALMAKE "c00 ITEM 0 :c
+  LOCALMAKE "cmid ITEM (:mid * :n + :mid) :c
+  LOCALMAKE "cnn ITEM (:total - 1) :c
+  OUTPUT (LIST :n :trace.val :sum.val :c00 :cmid :cnn)
+END

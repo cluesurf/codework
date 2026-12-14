@@ -1,0 +1,70 @@
+class Code
+
+types
+
+  public Loc = <IDLE> | <WAIT> | <CS>;
+
+instance variables
+
+  private flag1: bool := false;
+  private flag2: bool := false;
+  private turn: nat1 := 1;
+  private loc1: Loc := <IDLE>;
+  private loc2: Loc := <IDLE>;
+
+  inv (turn = 1 or turn = 2) and
+      (loc1 <> <IDLE> => flag1) and
+      (loc2 <> <IDLE> => flag2) and
+      not (loc1 = <CS> and loc2 = <CS>);
+
+operations
+
+  public Request1: () ==> ()
+  Request1() == (
+    flag1 := true;
+    turn := 2;
+    loc1 := <WAIT>;
+  )
+  pre loc1 = <IDLE>;
+
+  public Enter1: () ==> ()
+  Enter1() ==
+    loc1 := <CS>
+  pre loc1 = <WAIT> and (not flag2 or turn = 1);
+
+  public Exit1: () ==> ()
+  Exit1() == (
+    flag1 := false;
+    loc1 := <IDLE>;
+  )
+  pre loc1 = <CS>;
+
+  public Request2: () ==> ()
+  Request2() == (
+    flag2 := true;
+    turn := 1;
+    loc2 := <WAIT>;
+  )
+  pre loc2 = <IDLE>;
+
+  public Enter2: () ==> ()
+  Enter2() ==
+    loc2 := <CS>
+  pre loc2 = <WAIT> and (not flag1 or turn = 2);
+
+  public Exit2: () ==> ()
+  Exit2() == (
+    flag2 := false;
+    loc2 := <IDLE>;
+  )
+  pre loc2 = <CS>;
+
+  public IsSafe: () ==> bool
+  IsSafe() ==
+    return not (loc1 = <CS> and loc2 = <CS>);
+
+sync
+
+  mutex(Enter1, Enter2);
+
+end Code

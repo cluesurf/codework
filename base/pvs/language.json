@@ -1,0 +1,12 @@
+{
+  "slug": "pvs",
+  "name": "PVS",
+  "category": "standard",
+  "domainPack": "pack-formal",
+  "tags": ["theorem_proving", "higher_order_logic", "dependently_typed", "specification", "garbage_collected", "standard_library"],
+  "entry": "test.pvs",
+  "codeEntry": "code.pvs",
+  "testEntry": "test.pvs",
+  "versionCommand": ["pvs", "-version"],
+  "runCommand": ["proveit", "-C", "{benchmarkDirectory}", "{source}"]
+}

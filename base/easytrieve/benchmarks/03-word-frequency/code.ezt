@@ -1,0 +1,121 @@
+* ASCII word frequency procedures using open-addressed hash table and Shell sort
+SCAN-LINE. PROC
+  WS-CUR = ' '
+  WS-CURLEN = 0
+  WS-I = 1
+  DO WHILE WS-I <= 256
+    WS-CH = IN-LINE-CHAR(WS-I)
+    IF WS-CH >= 'A' AND WS-CH <= 'Z'
+      PERFORM LOWER-CHAR
+      IF WS-CURLEN < 32
+        WS-CURLEN = WS-CURLEN + 1
+        WS-CUR-CHAR(WS-CURLEN) = WS-LCH
+      END-IF
+    ELSE
+      IF WS-CH >= 'a' AND WS-CH <= 'z'
+        IF WS-CURLEN < 32
+          WS-CURLEN = WS-CURLEN + 1
+          WS-CUR-CHAR(WS-CURLEN) = WS-CH
+        END-IF
+      ELSE
+        IF WS-CURLEN > 0
+          PERFORM RECORD-WORD
+          WS-CUR = ' '
+          WS-CURLEN = 0
+        END-IF
+      END-IF
+    END-IF
+    WS-I = WS-I + 1
+  END-DO
+  IF WS-CURLEN > 0
+    PERFORM RECORD-WORD
+    WS-CUR = ' '
+    WS-CURLEN = 0
+  END-IF
+END-PROC
+
+LOWER-CHAR. PROC
+  WS-LCH = WS-CH
+  WS-K = 1
+  DO WHILE WS-K <= 26
+    IF WS-CH = WS-UPPER-CHAR(WS-K)
+      WS-LCH = WS-LOWER-CHAR(WS-K)
+      GOTO LOWER-DONE
+    END-IF
+    WS-K = WS-K + 1
+  END-DO
+LOWER-DONE.
+END-PROC
+
+RECORD-WORD. PROC
+  WS-TOTAL-WORDS = WS-TOTAL-WORDS + 1
+  WS-HASH = 5381
+  WS-K = 1
+  DO WHILE WS-K <= WS-CURLEN
+    WS-HASH = WS-HASH * 33 + WS-CUR-BYTE(WS-K)
+    DO WHILE WS-HASH >= 16384
+      WS-HASH = WS-HASH - 16384
+    END-DO
+    WS-K = WS-K + 1
+  END-DO
+  WS-IDX = WS-HASH + 1
+  WS-PLACED = 0
+  DO WHILE WS-PLACED = 0
+    WS-SLOT = WS-SLOTS(WS-IDX)
+    IF WS-SLOT = 0
+      WS-UNIQUE-WORDS = WS-UNIQUE-WORDS + 1
+      WS-WORDS(WS-UNIQUE-WORDS) = WS-CUR
+      WS-COUNTS(WS-UNIQUE-WORDS) = 1
+      WS-SLOTS(WS-IDX) = WS-UNIQUE-WORDS
+      WS-PLACED = 1
+    ELSE
+      IF WS-WORDS(WS-SLOT) = WS-CUR
+        WS-COUNTS(WS-SLOT) = WS-COUNTS(WS-SLOT) + 1
+        WS-PLACED = 1
+      ELSE
+        WS-IDX = WS-IDX + 1
+        IF WS-IDX > 16384
+          WS-IDX = 1
+        END-IF
+      END-IF
+    END-IF
+  END-DO
+END-PROC
+
+SORT-WORDS. PROC
+  WS-I = 1
+  DO WHILE WS-I <= WS-UNIQUE-WORDS
+    WS-ORD(WS-I) = WS-I
+    WS-I = WS-I + 1
+  END-DO
+  WS-GAP = WS-UNIQUE-WORDS / 2
+  DO WHILE WS-GAP >= 1
+    WS-I = WS-GAP + 1
+    DO WHILE WS-I <= WS-UNIQUE-WORDS
+      WS-V = WS-ORD(WS-I)
+      WS-J = WS-I
+      WS-DONE = 0
+      DO WHILE WS-J > WS-GAP AND WS-DONE = 0
+        WS-A = WS-ORD(WS-J - WS-GAP)
+        WS-B = WS-V
+        WS-SWAP = 0
+        IF WS-COUNTS(WS-A) < WS-COUNTS(WS-B)
+          WS-SWAP = 1
+        ELSE
+          IF WS-COUNTS(WS-A) = WS-COUNTS(WS-B) AND WS-WORDS(WS-A) > WS-WORDS(WS-B)
+            WS-SWAP = 1
+          END-IF
+        END-IF
+        IF WS-SWAP = 1
+          WS-ORD(WS-J) = WS-ORD(WS-J - WS-GAP)
+          WS-J = WS-J - WS-GAP
+        ELSE
+          WS-DONE = 1
+        END-IF
+      END-DO
+      WS-ORD(WS-J) = WS-V
+      WS-I = WS-I + 1
+    END-DO
+    WS-GAP = WS-GAP / 2
+  END-DO
+END-PROC

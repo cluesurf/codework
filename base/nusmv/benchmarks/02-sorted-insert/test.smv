@@ -1,0 +1,19 @@
+#include "code.smv"
+
+MODULE main
+VAR
+  x0  : 0..4;
+  x1  : 0..4;
+  x2  : 0..4;
+  key : 0..4;
+  ins : SortedInsert(x0, x1, x2, key);
+INIT
+  (x0 <= x1) & (x1 <= x2);
+ASSIGN
+  next(x0)  := x0;
+  next(x1)  := x1;
+  next(x2)  := x2;
+  next(key) := key;
+
+INVARSPEC ins.is_sorted & ins.count_preserved;
+CTLSPEC AG (ins.is_sorted & ins.count_preserved);

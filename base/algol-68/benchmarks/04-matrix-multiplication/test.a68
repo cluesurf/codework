@@ -1,0 +1,72 @@
+BEGIN
+  PR read "code.a68" PR;
+
+  PROC parse int = (STRING s) INT:
+  BEGIN
+    INT val := 0;
+    FOR i FROM LWB s TO UPB s DO
+      INT d = ABS s[i] - ABS "0";
+      IF d >= 0 AND d <= 9 THEN val := val * 10 + d FI
+    OD;
+    val
+  END;
+
+  PROC trim left = (STRING s) STRING:
+  BEGIN
+    INT p := LWB s;
+    WHILE p <= UPB s AND s[p] = " " DO p +:= 1 OD;
+    IF p > UPB s THEN "" ELSE s[p:] FI
+  END;
+
+  STRING input path := "";
+  INT iterations := 1;
+  INT idx := 1;
+  WHILE idx <= argc DO
+    STRING arg = argv(idx);
+    IF arg = "--iterations" AND idx < argc THEN
+      iterations := parse int(argv(idx + 1));
+      idx +:= 2
+    ELIF arg = "--" THEN
+      idx +:= 1
+    ELIF UPB input path = 0 THEN
+      input path := arg;
+      idx +:= 1
+    ELSE
+      idx +:= 1
+    FI
+  OD;
+
+  IF iterations < 1 THEN iterations := 1 FI;
+  FILE f;
+  open(f, input path, stand in channel);
+  INT n := 0;
+  get(f, n);
+  [1:n, 1:n]REAL a;
+  [1:n, 1:n]REAL b;
+  FOR i TO n DO
+    FOR j TO n DO
+      get(f, a[i, j])
+    OD
+  OD;
+  FOR i TO n DO
+    FOR j TO n DO
+      get(f, b[i, j])
+    OD
+  OD;
+  close(f);
+
+  MAT SUMMARY res := (0, 0.0, 0.0, 0.0, 0.0, 0.0);
+  TO iterations DO
+    res := multiply matrices(n, a, b)
+  OD;
+
+  print(("size ", whole(size OF res, 0), new line));
+  print(("trace ", trim left(fixed(trace OF res, 0, 6)), new line));
+  print(("sum ", trim left(fixed(total sum OF res, 0, 6)), new line));
+  print((
+    "corners ",
+    trim left(fixed(c00 OF res, 0, 6)), " ",
+    trim left(fixed(cmid OF res, 0, 6)), " ",
+    trim left(fixed(cnn OF res, 0, 6)), new line
+  ))
+END

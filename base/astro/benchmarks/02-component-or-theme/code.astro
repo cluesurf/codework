@@ -1,0 +1,64 @@
+---
+export interface BenchmarkRun {
+  language: string;
+  medianMicroseconds: number;
+  status: "pass" | "fail";
+}
+
+export interface Props {
+  runs?: BenchmarkRun[];
+  theme?: "light" | "dark";
+}
+
+const { runs = [], theme = "light" } = Astro.props;
+const state = runs.length === 0 ? "empty" : "populated";
+---
+
+<section class="run-panel" data-theme={theme} data-state={state}>
+  {runs.length === 0 ? (
+    <div class="empty-state">
+      <span>No benchmark runs recorded</span>
+      <span class="status-badge" data-status="empty">empty</span>
+    </div>
+  ) : (
+    <ul class="run-list">
+      {runs.map((run) => (
+        <li class="run-item">
+          <span>{run.language}</span>
+          <span class="numeric">{run.medianMicroseconds.toLocaleString("en-US")} us</span>
+          <span class="status-badge" data-status={run.status}>{run.status}</span>
+        </li>
+      ))}
+    </ul>
+  )}
+</section>
+
+<style>
+  .run-panel {
+    --surface-background: #ffffff;
+    --surface-subtle: #f4f4f5;
+    --ink-primary: #18181b;
+    --panel-padding: 1rem;
+    background: var(--surface-background);
+    color: var(--ink-primary);
+    padding: var(--panel-padding);
+  }
+
+  .run-panel[data-theme="dark"] {
+    --surface-background: #09090b;
+    --surface-subtle: #18181b;
+    --ink-primary: #fafafa;
+  }
+
+  @media (min-width: 48rem) {
+    .run-panel {
+      --panel-padding: 1.5rem;
+    }
+  }
+
+  .status-badge {
+    padding: 0.125rem 0.5rem;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+</style>

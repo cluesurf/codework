@@ -1,0 +1,48 @@
+\begin{zsection}
+  \SECTION code \parents circus\_toolkit
+\end{zsection}
+
+\begin{zed}
+  Loc ::= idle | wait | cs \\
+  Bool ::= bfalse | btrue
+\end{zed}
+
+\begin{circus}
+  \circchannel req1, enter1, exit1, req2, enter2, exit2
+\end{circus}
+
+\begin{circus}
+  \circprocess MutexProtocol \circdef \circbegin
+\end{circus}
+\begin{schema}{MutexState}
+  flag1, flag2 : Bool \\
+  turn : \{ 1, 2 \} \\
+  loc1, loc2 : Loc
+\where
+  (loc1 \in \{ wait, cs \} \implies flag1 = btrue) \\
+  (loc2 \in \{ wait, cs \} \implies flag2 = btrue) \\
+  \lnot (loc1 = cs \land loc2 = cs)
+\end{schema}
+\begin{schema}{InitMutex}
+  MutexState'
+\where
+  flag1' = bfalse \land flag2' = bfalse \land turn' = 1 \land loc1' = idle \land loc2' = idle
+\end{schema}
+\begin{circusaction}
+  Step1 \circdef
+    (loc1 = idle) \circguard req1 \then flag1, turn, loc1 := btrue, 2, wait
+    \extchoice
+    (loc1 = wait \land (flag2 = bfalse \lor turn = 1)) \circguard enter1 \then loc1 := cs
+    \extchoice
+    (loc1 = cs) \circguard exit1 \then flag1, loc1 := bfalse, idle \\
+  Step2 \circdef
+    (loc2 = idle) \circguard req2 \then flag2, turn, loc2 := btrue, 1, wait
+    \extchoice
+    (loc2 = wait \land (flag1 = bfalse \lor turn = 2)) \circguard enter2 \then loc2 := cs
+    \extchoice
+    (loc2 = cs) \circguard exit2 \then flag2, loc2 := bfalse, idle \\
+  \circspot InitMutex \circseq (\circmu X \circspot (Step1 \extchoice Step2) \circseq X)
+\end{circusaction}
+\begin{circus}
+  \circend
+\end{circus}

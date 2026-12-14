@@ -1,0 +1,12 @@
+{
+  "slug": "cedille",
+  "name": "Cedille",
+  "category": "standard",
+  "domainPack": "pack-formal",
+  "tags": ["functional", "dependently_typed", "theorem_proving", "garbage_collected", "standard_library"],
+  "entry": "test.ced",
+  "codeEntry": "code.ced",
+  "testEntry": "test.ced",
+  "versionCommand": ["cedille", "--version"],
+  "runCommand": ["cedille", "--include", "{benchmarkDirectory}", "{source}"]
+}

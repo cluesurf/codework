@@ -1,0 +1,12 @@
+{
+  "slug": "nusmv",
+  "name": "NuSMV",
+  "category": "standard",
+  "domainPack": "pack-formal",
+  "tags": ["model_checking", "symbolic_execution", "temporal_logic", "declarative", "standard_library"],
+  "entry": "test.smv",
+  "codeEntry": "code.smv",
+  "testEntry": "test.smv",
+  "versionCommand": ["NuSMV", "-h"],
+  "runCommand": ["NuSMV", "-pre", "cpp", "{source}"]
+}

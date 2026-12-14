@@ -1,0 +1,19 @@
+{
+  "slug": "hol-light",
+  "name": "HOL Light",
+  "category": "standard",
+  "domainPack": "pack-formal",
+  "tags": ["theorem_proving", "higher_order_logic", "functional", "garbage_collected", "standard_library"],
+  "entry": "test.ml",
+  "codeEntry": "code.ml",
+  "testEntry": "test.ml",
+  "versionCommand": ["ocaml", "-version"],
+  "runCommand": [
+    "sh",
+    "-c",
+    "cd \"$1\" && hol.sh < \"$2\"",
+    "sh",
+    "{benchmarkDirectory}",
+    "{source}"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "slug": "tptp",
+  "name": "TPTP",
+  "category": "standard",
+  "domainPack": "pack-grammar-logic",
+  "tags": ["declarative", "logic", "first_order", "theorem_prover", "single_threaded", "standard_library"],
+  "entry": "test.p",
+  "codeEntry": "code.p",
+  "testEntry": "test.p",
+  "versionCommand": ["vampire", "--version"],
+  "runCommand": ["vampire", "--input_syntax", "tptp", "--include", "{benchmarkDirectory}", "{source}"]
+}

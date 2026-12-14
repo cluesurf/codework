@@ -1,0 +1,23 @@
+theory Code
+
+  type unary = Zero | Succ unary
+
+  function add_unary (a b : unary) : unary =
+    match a with
+    | Zero -> b
+    | Succ p -> Succ (add_unary p b)
+    end
+
+  lemma add_zero_left :
+    forall a : unary. add_unary Zero a = a
+
+  lemma add_zero_right :
+    forall a : unary. add_unary a Zero = a
+
+  lemma add_succ_right :
+    forall a b : unary. add_unary a (Succ b) = Succ (add_unary a b)
+
+  lemma add_commutativity :
+    forall a b : unary. add_unary a b = add_unary b a
+
+end

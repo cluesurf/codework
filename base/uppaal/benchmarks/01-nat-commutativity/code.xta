@@ -1,0 +1,58 @@
+const int BOUND = 6;
+
+int cur_a = 0;
+int cur_b = 0;
+int sum_ab = 0;
+int sum_ba = 0;
+int sum_zero = 0;
+
+int add_nat(int left_val, int right_val) {
+  int rem = left_val;
+  int acc = right_val;
+  while (rem > 0) {
+    acc = acc + 1;
+    rem = rem - 1;
+  }
+  return acc;
+}
+
+void evaluate_pair(int a, int b) {
+  cur_a = a;
+  cur_b = b;
+  sum_ab = add_nat(a, b);
+  sum_ba = add_nat(b, a);
+  sum_zero = add_nat(a, 0);
+}
+
+process ArithChecker() {
+  clock t;
+  int next_a = 0;
+  int next_b = 0;
+
+  state
+    Init,
+    Checked { t <= 1 },
+    Done;
+
+  init Init;
+
+  trans
+    Init -> Checked {
+      assign evaluate_pair(0, 0), next_a = 0, next_b = 1, t = 0;
+    },
+    Checked -> Checked {
+      guard next_a <= BOUND;
+      assign
+        evaluate_pair(next_a, next_b),
+        next_a = (next_b == BOUND ? next_a + 1 : next_a),
+        next_b = (next_b == BOUND ? 0 : next_b + 1),
+        t = 0;
+    },
+    Checked -> Done {
+      guard next_a > BOUND;
+    };
+}
+
+Checker = ArithChecker();
+
+system Checker;

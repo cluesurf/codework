@@ -1,0 +1,28 @@
+%!PS-Adobe-3.0
+% Harness loading code.ps and emitting greeting
+CODE run
+
+/iterations 1 def
+/i 0 def
+{
+  i ARGUMENTS length ge { exit } if
+  ARGUMENTS i get (--iterations) eq {
+    i 1 add ARGUMENTS length lt {
+      /iterations ARGUMENTS i 1 add get cvi def
+      /i i 2 add def
+    } {
+      /i i 1 add def
+    } ifelse
+  } {
+    /i i 1 add def
+  } ifelse
+} loop
+iterations 1 lt { /iterations 1 def } if
+
+/message () def
+iterations {
+  /message hello_world def
+} repeat
+
+message print (\n) print
+flush

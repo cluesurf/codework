@@ -1,0 +1,24 @@
+*D is_sorted
+  is_sorted(xs) ==
+    list_ind(xs; tt; head, tail, rec.
+      list_ind(tail; tt; next_val, rest, _.
+        (head ≤b next_val) ∧b rec))
+
+*D insert_sorted
+  insert_sorted(x; xs) ==
+    list_ind(xs; x :: nil; head, tail, rec.
+      if x ≤b head then x :: head :: tail else head :: rec)
+
+*D member
+  member(x; xs) ==
+    list_ind(xs; ff; head, tail, rec.
+      (x =z head) ∨b rec)
+
+*T insert_preserves_sorted
+  ⊢ ∀x:ℤ. ∀xs:ℤ List. is_sorted(xs) = tt ∈ 𝔹 ⇒ is_sorted(insert_sorted(x; xs)) = tt ∈ 𝔹
+  BY D 0 THEN ListInd 2 THEN Decide (`x ≤ head`) THEN Auto
+
+*T insert_membership
+  ⊢ ∀x:ℤ. ∀y:ℤ. ∀xs:ℤ List.
+      member(y; insert_sorted(x; xs)) = ((y =z x) ∨b member(y; xs)) ∈ 𝔹
+  BY D 0 THEN D 0 THEN ListInd 3 THEN Decide (`x ≤ head`) THEN Auto

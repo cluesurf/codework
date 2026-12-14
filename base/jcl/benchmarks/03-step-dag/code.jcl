@@ -1,0 +1,39 @@
+//*--------------------------------------------------------------------*
+//* REUSABLE JCL PROCEDURE: 3-STAGE COMPILE -> TEST -> PACKAGE DAG     *
+//*--------------------------------------------------------------------*
+//DAG03    PROC HLQ='CODEWORK',ENV='PROD',MEMLIM='256M'
+//COMPILE  EXEC PGM=IEBGENER,REGION=&MEMLIM
+//SYSPRINT DD   SYSOUT=*
+//SYSIN    DD   DUMMY
+//SYSUT1   DD   DSN=&HLQ..&ENV..SOURCE,DISP=SHR
+//SYSUT2   DD   DSN=&&OBJMOD,DISP=(NEW,PASS),
+//              UNIT=SYSDA,SPACE=(TRK,(5,2)),
+//              DCB=(RECFM=FB,LRECL=80,BLKSIZE=0)
+//*
+//GATE1    IF   (COMPILE.RC = 0) THEN
+//TEST     EXEC PGM=IEBGENER,REGION=&MEMLIM
+//SYSPRINT DD   SYSOUT=*
+//SYSIN    DD   DUMMY
+//SYSUT1   DD   DSN=&&OBJMOD,DISP=(OLD,PASS)
+//SYSUT2   DD   DSN=&&TESTLOG,DISP=(NEW,PASS),
+//              UNIT=SYSDA,SPACE=(TRK,(2,1)),
+//              DCB=(RECFM=FB,LRECL=80,BLKSIZE=0)
+//         ENDIF
+//*
+//GATE2    IF   (COMPILE.RC = 0 & TEST.RC = 0) THEN
+//PACKAGE  EXEC PGM=IEBGENER,REGION=&MEMLIM
+//SYSPRINT DD   SYSOUT=*
+//SYSIN    DD   DUMMY
+//SYSUT1   DD   DSN=&&OBJMOD,DISP=(OLD,DELETE)
+//SYSUT2   DD   DSN=&HLQ..&ENV..ARTIFACT,
+//              DISP=(NEW,CATLG,DELETE),
+//              UNIT=SYSDA,SPACE=(TRK,(5,2),RLSE),
+//              DCB=(RECFM=FB,LRECL=80,BLKSIZE=0)
+//         ELSE
+//FAILSTEP EXEC PGM=IDCAMS
+//SYSPRINT DD   SYSOUT=*
+//SYSIN    DD   *
+  SET MAXCC = 16
+/*
+//         ENDIF
+//         PEND

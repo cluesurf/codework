@@ -1,0 +1,13 @@
+{
+  "slug": "ibm-z",
+  "name": "IBM Z",
+  "category": "standard",
+  "domainPack": "pack-assembly",
+  "tags": ["assembly", "single_threaded", "manual_memory", "aot"],
+  "entry": "test.s",
+  "codeEntry": "code.s",
+  "testEntry": "test.s",
+  "versionCommand": ["s390x-linux-gnu-gcc", "--version"],
+  "buildCommand": ["s390x-linux-gnu-gcc", "-nostdlib", "-static", "-o", "{artifact}", "{code}", "{source}"],
+  "runCommand": ["qemu-s390x", "{artifact}"]
+}

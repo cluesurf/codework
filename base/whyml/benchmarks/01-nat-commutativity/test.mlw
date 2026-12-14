@@ -1,0 +1,15 @@
+module Test
+
+  use code.Code
+
+  let verify () : unit =
+    let two = Succ (Succ Zero) in
+    let three = Succ (Succ (Succ Zero)) in
+    add_zero_left three;
+    assert { add_unary Zero three = three };
+    add_zero_right three;
+    assert { add_unary three Zero = three };
+    add_commutativity two three;
+    assert { add_unary two three = add_unary three two }
+
+end

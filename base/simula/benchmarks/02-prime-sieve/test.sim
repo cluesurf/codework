@@ -1,0 +1,21 @@
+Begin
+  External Class PrimeSieve;
+  Ref(PrimeSieve) sieve;
+  Integer limit;
+
+  limit := 1000000;
+  If Not SysIn.EndFile Then
+  Begin
+    If SysIn.More Then limit := InInt;
+  End;
+
+  sieve :- New PrimeSieve;
+  sieve.Run(limit);
+
+  OutInt(sieve.Count, 0);
+  OutText(" ");
+  OutInt(sieve.LastPrime, 0);
+  OutText(" ");
+  OutFix(sieve.PrimeSum, 0, 0);
+  OutImage;
+End;

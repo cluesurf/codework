@@ -1,0 +1,59 @@
+%!PS-Adobe-3.0
+% Harness for PostScript word frequency
+CODE run
+
+/input_path () def
+/top_n 10 def
+/iterations 1 def
+/pos 0 def
+/i 0 def
+{
+  i ARGUMENTS length ge { exit } if
+  /arg ARGUMENTS i get def
+  arg (--iterations) eq {
+    i 1 add ARGUMENTS length lt {
+      /iterations ARGUMENTS i 1 add get cvi def
+      /i i 2 add def
+    } {
+      /i i 1 add def
+    } ifelse
+  } {
+    /pos pos 1 add def
+    pos 1 eq { /input_path arg def } if
+    pos 2 eq { /top_n arg cvi def } if
+    /i i 1 add def
+  } ifelse
+} loop
+iterations 1 lt { /iterations 1 def } if
+
+/chunks [
+  input_path length 0 gt {
+    /fh input_path (r) file def
+    {
+      /buf 32768 string def
+      fh buf readstring
+      exch
+      dup length 0 gt { dup length string copy } { pop } ifelse
+      not { exit } if
+    } loop
+    fh closefile
+  } if
+] def
+
+/res [ [] 0 0 ] def
+iterations {
+  /res chunks count_words def
+} repeat
+
+/entries res 0 get def
+/total res 1 get def
+/unique res 2 get def
+/limit top_n unique lt { top_n } { unique } ifelse def
+
+0 1 limit 1 sub {
+  /k exch def
+  /pair entries k get def
+  pair 0 get print ( ) print pair 1 get 32 string cvs print (\n) print
+} for
+(total ) print total 32 string cvs print ( unique ) print unique 32 string cvs print (\n) print
+flush

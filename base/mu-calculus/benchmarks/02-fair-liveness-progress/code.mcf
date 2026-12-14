@@ -1,0 +1,13 @@
+% Starvation-freedom under strong fairness: (GF enabled -> GF taken) -> G (try -> F cs)
+% Dualizes both fair counterexample shapes:
+%   1. G !cs && FG !enabled  (negated via nu W / mu Z)
+%   2. G !cs && GF taken     (negated via alternation-depth-2 mu Z / nu Y)
+
+nu X. (
+  (<try>true => (
+    (nu W. (<cs>true || ((mu Z. (<cs>true || <enabled>true || [step]Z)) && [step]W)))
+    &&
+    (mu Z. nu Y. (<cs>true || ((!<taken>true || [step]Z) && [step]Y)))
+  ))
+  && [step]X
+)

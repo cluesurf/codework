@@ -1,0 +1,47 @@
+nat : type.
+z : nat.
+s : nat -> nat.
+
+plus : nat -> nat -> nat -> type.
+plus/z : plus z B B.
+plus/s : plus (s A) B (s C) <- plus A B C.
+
+plus-z-left : {A : nat} plus z A A -> type.
+%mode plus-z-left +A -D.
+
+plus-z-left/i : plus-z-left A plus/z.
+
+%worlds () (plus-z-left _ _).
+%total A (plus-z-left A _).
+
+plus-z-right : {A : nat} plus A z A -> type.
+%mode plus-z-right +A -D.
+
+plus-z-right/z : plus-z-right z plus/z.
+plus-z-right/s : plus-z-right (s A) (plus/s D)
+  <- plus-z-right A D.
+
+%worlds () (plus-z-right _ _).
+%total A (plus-z-right A _).
+
+plus-s-right : plus A B C -> plus A (s B) (s C) -> type.
+%mode plus-s-right +D1 -D2.
+
+plus-s-right/z : plus-s-right plus/z plus/z.
+plus-s-right/s : plus-s-right (plus/s D1) (plus/s D2)
+  <- plus-s-right D1 D2.
+
+%worlds () (plus-s-right _ _).
+%total D (plus-s-right D _).
+
+plus-comm : plus A B C -> plus B A C -> type.
+%mode plus-comm +D1 -D2.
+
+plus-comm/z : plus-comm (plus/z : plus z B B) D
+  <- plus-z-right B D.
+plus-comm/s : plus-comm (plus/s D1) D3
+  <- plus-comm D1 D2
+  <- plus-s-right D2 D3.
+
+%worlds () (plus-comm _ _).
+%total D (plus-comm D _).

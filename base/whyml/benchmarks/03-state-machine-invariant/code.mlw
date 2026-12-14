@@ -1,0 +1,62 @@
+module Code
+
+  type process_phase = Idle | Waiting | Critical
+  type lock_owner = Nobody | First | Second
+
+  type protocol_state = {
+    mutable process_one : process_phase;
+    mutable process_two : process_phase;
+    mutable lock_owner  : lock_owner;
+  } invariant {
+    (process_one = Critical -> lock_owner = First) /\
+    (process_two = Critical -> lock_owner = Second)
+  } by {
+    process_one = Idle;
+    process_two = Idle;
+    lock_owner  = Nobody;
+  }
+
+  predicate mutual_exclusion (s : protocol_state) =
+    not (s.process_one = Critical /\ s.process_two = Critical)
+
+  let create_initial () : protocol_state
+    ensures { mutual_exclusion result }
+  = { process_one = Idle; process_two = Idle; lock_owner = Nobody }
+
+  let request_one (s : protocol_state) : unit
+    ensures { mutual_exclusion s }
+  = if s.process_one = Idle then s.process_one <- Waiting
+
+  let enter_one (s : protocol_state) : unit
+    ensures { mutual_exclusion s }
+  = if s.process_one = Waiting && s.lock_owner = Nobody then begin
+      s.process_one <- Critical;
+      s.lock_owner <- First
+    end
+
+  let leave_one (s : protocol_state) : unit
+    ensures { mutual_exclusion s }
+  = if s.process_one = Critical && s.lock_owner = First then begin
+      s.process_one <- Idle;
+      s.lock_owner <- Nobody
+    end
+
+  let request_two (s : protocol_state) : unit
+    ensures { mutual_exclusion s }
+  = if s.process_two = Idle then s.process_two <- Waiting
+
+  let enter_two (s : protocol_state) : unit
+    ensures { mutual_exclusion s }
+  = if s.process_two = Waiting && s.lock_owner = Nobody then begin
+      s.process_two <- Critical;
+      s.lock_owner <- Second
+    end
+
+  let leave_two (s : protocol_state) : unit
+    ensures { mutual_exclusion s }
+  = if s.process_two = Critical && s.lock_owner = Second then begin
+      s.process_two <- Idle;
+      s.lock_owner <- Nobody
+    end
+
+end

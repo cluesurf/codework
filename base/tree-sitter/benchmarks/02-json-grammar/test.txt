@@ -1,0 +1,75 @@
+==================
+Structured JSON document with escapes and numbers
+==================
+
+{"language":"rust","passed":true,"error":null,"timings":[12.5,-0.25e+2,0],"note":"a\n\u0041"}
+
+---
+
+(document
+  (object
+    (pair
+      key: (string (string_content))
+      value: (string (string_content)))
+    (pair
+      key: (string (string_content))
+      value: (true))
+    (pair
+      key: (string (string_content))
+      value: (null))
+    (pair
+      key: (string (string_content))
+      value: (array
+        (number)
+        (number)
+        (number)))
+    (pair
+      key: (string (string_content))
+      value: (string
+        (string_content)
+        (escape_sequence)
+        (escape_sequence)))))
+
+==================
+Empty containers
+==================
+
+{"empty_array": [], "empty_object": {}}
+
+---
+
+(document
+  (object
+    (pair
+      key: (string (string_content))
+      value: (array))
+    (pair
+      key: (string (string_content))
+      value: (object))))
+
+==================
+Reject trailing comma
+:error
+==================
+
+{"a": 1,}
+
+---
+
+==================
+Reject leading zero number
+:error
+==================
+
+[01]
+
+---
+
+==================
+Reject invalid escape
+:error
+==================
+
+"\x41"
+
+---

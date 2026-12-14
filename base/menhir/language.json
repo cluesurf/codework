@@ -1,0 +1,22 @@
+{
+  "slug": "menhir",
+  "name": "Menhir",
+  "category": "standard",
+  "domainPack": "pack-grammar-logic",
+  "tags": ["declarative", "grammar", "lr1", "functional", "garbage_collected", "aot", "single_threaded", "standard_library"],
+  "entry": "test.ml",
+  "codeEntry": "code.mly",
+  "testEntry": "test.ml",
+  "versionCommand": ["menhir", "--version"],
+  "buildCommand": [
+    "sh",
+    "-c",
+    "cp \"$2\" \"$1/code.mly\" && cp \"$3\" \"$1/test.ml\" && menhir --base \"$1/code\" \"$1/code.mly\" && ocamlopt -O2 -I \"$1\" \"$1/code.mli\" \"$1/code.ml\" \"$1/test.ml\" -o \"$4\"",
+    "sh",
+    "{buildDirectory}",
+    "{code}",
+    "{source}",
+    "{artifact}"
+  ],
+  "runCommand": ["{artifact}"]
+}

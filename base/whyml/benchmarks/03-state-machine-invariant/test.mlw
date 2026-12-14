@@ -1,0 +1,17 @@
+module Test
+
+  use code.Code
+
+  let verify () : unit =
+    let s = create_initial () in
+    request_one s;
+    enter_one s;
+    request_two s;
+    assert { mutual_exclusion s };
+    leave_one s;
+    enter_two s;
+    assert { s.process_one = Idle };
+    assert { s.process_two = Critical };
+    assert { mutual_exclusion s }
+
+end

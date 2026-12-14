@@ -1,0 +1,12 @@
+{
+  "slug": "essence",
+  "name": "Essence",
+  "category": "standard",
+  "domainPack": "pack-grammar-logic",
+  "tags": ["declarative", "constraint", "logic", "single_threaded", "aot", "standard_library"],
+  "entry": "test.param",
+  "codeEntry": "code.essence",
+  "testEntry": "test.param",
+  "versionCommand": ["conjure", "--version"],
+  "runCommand": ["conjure", "solve", "--output-directory={buildDirectory}", "{code}", "{source}"]
+}

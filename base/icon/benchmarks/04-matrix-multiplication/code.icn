@@ -1,0 +1,42 @@
+procedure multiply_matrices(n, a, b)
+    local total, c, i, j, k, row_i, row_k, aik, trace_val, sum_val, mid
+    total := n * n
+    c := list(total, 0.0)
+
+    every i := 0 to n - 1 do {
+        row_i := i * n
+        every k := 0 to n - 1 do {
+            aik := a[row_i + k + 1]
+            row_k := k * n
+            every j := 0 to n - 1 do
+                c[row_i + j + 1] +:= aik * b[row_k + j + 1]
+        }
+    }
+
+    trace_val := 0.0
+    sum_val := 0.0
+    every i := 0 to n - 1 do {
+        trace_val +:= c[i * n + i + 1]
+        row_i := i * n
+        every j := 0 to n - 1 do
+            sum_val +:= c[row_i + j + 1]
+    }
+
+    mid := n / 2
+    return [n, trace_val, sum_val, c[1], c[mid * n + mid + 1], c[total]]
+end
+
+procedure format_fixed6(val)
+    local neg, av, wp, fp, fs
+    neg := ""
+    av := real(val)
+    if av < 0.0 then {
+        neg := "-"
+        av := -av
+    }
+    av +:= 0.0000005
+    wp := integer(av)
+    fp := integer((av - wp) * 1000000.0)
+    fs := right(string(fp), 6, "0")
+    return neg || string(wp) || "." || fs
+end

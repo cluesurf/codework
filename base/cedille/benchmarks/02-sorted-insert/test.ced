@@ -1,0 +1,19 @@
+module test.
+
+import code.
+
+n1 : Nat = succ zero.
+n3 : Nat = succ (succ (succ zero)).
+n5 : Nat = succ (succ (succ (succ (succ zero)))).
+
+sample : NatList = cons n1 (cons n5 nil).
+
+verifySampleSorted : { isSorted sample ≃ cTrue } = β.
+
+verifyInsertSorted : { isSorted (insertSorted n3 sample) ≃ cTrue } = β.
+
+verifyInsertValue : { insertSorted n3 sample ≃ cons n1 (cons n3 (cons n5 nil)) } = β.
+
+verifyInsertMemberNew : { member n3 (insertSorted n3 sample) ≃ cTrue } = β.
+
+verifyInsertMemberOld : { member n5 (insertSorted n3 sample) ≃ cTrue } = β.

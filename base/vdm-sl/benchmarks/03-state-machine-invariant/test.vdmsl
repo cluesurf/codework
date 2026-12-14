@@ -1,0 +1,28 @@
+module test
+imports from code all
+exports all
+definitions
+
+operations
+
+  Run: () ==> bool
+  Run() == (
+    dcl ok: bool := true;
+    code`Reset();
+    ok := ok and code`IsSafe();
+    code`Request1();
+    ok := ok and code`IsSafe();
+    code`Request2();
+    ok := ok and code`IsSafe();
+    code`Enter2();
+    ok := ok and code`IsSafe();
+    code`Exit2();
+    ok := ok and code`IsSafe();
+    code`Enter1();
+    ok := ok and code`IsSafe();
+    code`Exit1();
+    ok := ok and code`IsSafe();
+    return ok;
+  );
+
+end test

@@ -1,0 +1,39 @@
+const int K = 2;
+int lock_id = 0;
+
+process Worker(const int pid) {
+  clock x;
+
+  state
+    Idle,
+    Req { x <= K },
+    Wait,
+    CS;
+
+  init Idle;
+
+  trans
+    Idle -> Req {
+      guard lock_id == 0;
+      assign x = 0;
+    },
+    Req -> Wait {
+      guard x <= K;
+      assign x = 0, lock_id = pid;
+    },
+    Wait -> Req {
+      guard lock_id == 0;
+      assign x = 0;
+    },
+    Wait -> CS {
+      guard x > K && lock_id == pid;
+    },
+    CS -> Idle {
+      assign lock_id = 0;
+    };
+}
+
+P1 = Worker(1);
+P2 = Worker(2);
+
+system P1, P2;

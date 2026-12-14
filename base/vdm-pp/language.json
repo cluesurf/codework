@@ -1,0 +1,12 @@
+{
+  "slug": "vdm-pp",
+  "name": "VDM++",
+  "category": "standard",
+  "domainPack": "pack-formal",
+  "tags": ["formal_specification", "object_oriented", "concurrent", "declarative", "standard_library"],
+  "entry": "test.vdmpp",
+  "codeEntry": "code.vdmpp",
+  "testEntry": "test.vdmpp",
+  "versionCommand": ["vdmj", "-version"],
+  "runCommand": ["vdmj", "-vdmpp", "-e", "new Test().Run()", "{code}", "{source}"]
+}

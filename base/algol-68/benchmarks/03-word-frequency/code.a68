@@ -1,0 +1,119 @@
+MODE WORD ENTRY = STRUCT(STRING word, INT count);
+MODE FREQ RESULT = STRUCT(REF[]WORD ENTRY entries, INT total words, INT unique words);
+
+PROC hash word = (STRING w, INT cap) INT:
+BEGIN
+  LONG INT h := LENG 5381;
+  FOR i FROM LWB w TO UPB w DO
+    h := (h * LENG 33 + LENG ABS w[i]) MOD LENG 2147483647
+  OD;
+  SHORTEN(h MOD LENG cap) + 1
+END;
+
+PROC entry less = (WORD ENTRY a, WORD ENTRY b) BOOL:
+  IF count OF a /= count OF b THEN
+    count OF a > count OF b
+  ELSE
+    word OF a < word OF b
+  FI;
+
+PROC merge sort entries = (REF[]WORD ENTRY arr, REF[]WORD ENTRY scratch, INT lo, INT hi) VOID:
+BEGIN
+  IF lo < hi THEN
+    INT mid = (lo + hi) OVER 2;
+    merge sort entries(arr, scratch, lo, mid);
+    merge sort entries(arr, scratch, mid + 1, hi);
+    INT i := lo, j := mid + 1, k := lo;
+    WHILE i <= mid AND j <= hi DO
+      IF entry less(arr[i], arr[j]) THEN
+        scratch[k] := arr[i]; i +:= 1
+      ELSE
+        scratch[k] := arr[j]; j +:= 1
+      FI;
+      k +:= 1
+    OD;
+    WHILE i <= mid DO scratch[k] := arr[i]; i +:= 1; k +:= 1 OD;
+    WHILE j <= hi DO scratch[k] := arr[j]; j +:= 1; k +:= 1 OD;
+    FOR p FROM lo TO hi DO arr[p] := scratch[p] OD
+  FI
+END;
+
+PROC count word frequencies = (STRING content) FREQ RESULT:
+BEGIN
+  INT cap := 4096;
+  REF[]INT slots := HEAP[1:cap]INT;
+  FOR i TO cap DO slots[i] := 0 OD;
+  INT entry cap := 2048;
+  REF[]WORD ENTRY entries := HEAP[1:entry cap]WORD ENTRY;
+  INT unique := 0;
+  INT total := 0;
+
+  PROC grow slots = VOID:
+  BEGIN
+    INT new cap = cap * 2;
+    REF[]INT new slots := HEAP[1:new cap]INT;
+    FOR i TO new cap DO new slots[i] := 0 OD;
+    FOR e TO unique DO
+      INT idx := hash word(word OF entries[e], new cap);
+      WHILE new slots[idx] /= 0 DO
+        idx := IF idx = new cap THEN 1 ELSE idx + 1 FI
+      OD;
+      new slots[idx] := e
+    OD;
+    slots := new slots;
+    cap := new cap
+  END;
+
+  PROC add word = (STRING w) VOID:
+  BEGIN
+    total +:= 1;
+    IF unique * 2 >= cap THEN grow slots FI;
+    INT idx := hash word(w, cap);
+    BOOL placed := FALSE;
+    WHILE NOT placed DO
+      INT s = slots[idx];
+      IF s = 0 THEN
+        IF unique >= entry cap THEN
+          INT new ecap = entry cap * 2;
+          REF[]WORD ENTRY next entries := HEAP[1:new ecap]WORD ENTRY;
+          FOR i TO unique DO next entries[i] := entries[i] OD;
+          entries := next entries;
+          entry cap := new ecap
+        FI;
+        unique +:= 1;
+        entries[unique] := (w, 1);
+        slots[idx] := unique;
+        placed := TRUE
+      ELIF word OF entries[s] = w THEN
+        count OF entries[s] +:= 1;
+        placed := TRUE
+      ELSE
+        idx := IF idx = cap THEN 1 ELSE idx + 1 FI
+      FI
+    OD
+  END;
+
+  STRING current := "";
+  FOR i FROM LWB content TO UPB content DO
+    INT code = ABS content[i];
+    IF code >= 65 AND code <= 90 THEN
+      current +:= REPR(code + 32)
+    ELIF code >= 97 AND code <= 122 THEN
+      current +:= content[i]
+    ELIF UPB current > 0 THEN
+      add word(current);
+      current := ""
+    FI
+  OD;
+  IF UPB current > 0 THEN
+    add word(current)
+  FI;
+
+  REF[]WORD ENTRY trimmed := HEAP[1:unique]WORD ENTRY;
+  FOR i TO unique DO trimmed[i] := entries[i] OD;
+  IF unique > 1 THEN
+    REF[]WORD ENTRY scratch := HEAP[1:unique]WORD ENTRY;
+    merge sort entries(trimmed, scratch, 1, unique)
+  FI;
+  (trimmed, total, unique)
+END

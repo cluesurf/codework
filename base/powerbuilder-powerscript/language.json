@@ -1,0 +1,19 @@
+{
+  "slug": "powerbuilder-powerscript",
+  "name": "PowerBuilder PowerScript",
+  "category": "standard",
+  "tags": ["single_threaded", "garbage_collected", "bytecode", "standard_library"],
+  "entry": "test.sru",
+  "codeEntry": "code.sru",
+  "testEntry": "test.sru",
+  "versionCommand": ["pbc220", "/v"],
+  "buildCommand": [
+    "pbc220",
+    "/d",
+    "{benchmarkDirectory}",
+    "/o",
+    "{artifact}",
+    "{source}"
+  ],
+  "runCommand": ["{artifact}"]
+}

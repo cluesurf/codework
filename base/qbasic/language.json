@@ -1,0 +1,21 @@
+{
+  "slug": "qbasic",
+  "name": "QBasic",
+  "category": "standard",
+  "tags": ["single_threaded", "manual_memory", "aot", "standard_library"],
+  "entry": "test.bas",
+  "codeEntry": "code.bas",
+  "testEntry": "test.bas",
+  "versionCommand": ["qb64pe", "--version"],
+  "buildCommand": [
+    "sh",
+    "-c",
+    "cp \"$2\" \"$1/code.bas\" && cp \"$3\" \"$1/test.bas\" && qb64pe -c -o \"$4\" \"$1/test.bas\"",
+    "sh",
+    "{buildDirectory}",
+    "{code}",
+    "{source}",
+    "{artifact}"
+  ],
+  "runCommand": ["{artifact}"]
+}

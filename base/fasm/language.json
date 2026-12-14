@@ -1,0 +1,13 @@
+{
+  "slug": "fasm",
+  "name": "FASM",
+  "category": "standard",
+  "domainPack": "pack-assembly",
+  "tags": ["assembly", "macro", "single_threaded", "manual_memory", "aot"],
+  "entry": "test.asm",
+  "codeEntry": "code.asm",
+  "testEntry": "test.asm",
+  "versionCommand": ["sh", "-c", "command -v fasm >/dev/null && (fasm 2>&1 || true) | head -n 1"],
+  "buildCommand": ["fasm", "{source}", "{artifact}"],
+  "runCommand": ["{artifact}"]
+}

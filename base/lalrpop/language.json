@@ -1,0 +1,22 @@
+{
+  "slug": "lalrpop",
+  "name": "LALRPOP",
+  "category": "standard",
+  "domainPack": "pack-grammar-logic",
+  "tags": ["declarative", "grammar", "lr1", "ownership", "aot", "single_threaded", "external_dependencies"],
+  "entry": "test.rs",
+  "codeEntry": "code.lalrpop",
+  "testEntry": "test.rs",
+  "versionCommand": ["lalrpop", "--version"],
+  "buildCommand": [
+    "sh",
+    "-c",
+    "mkdir -p \"$1/src\" && lalrpop -o \"$1/src\" \"$2\" && cp \"$3\" \"$1/src/main.rs\" && printf '[package]\\nname = \"bench\"\\nversion = \"0.1.0\"\\nedition = \"2021\"\\n[dependencies]\\nlalrpop-util = { version = \"0.20\", features = [\"lexer\"] }\\nregex = \"1\"\\n' > \"$1/Cargo.toml\" && cargo build --release --manifest-path \"$1/Cargo.toml\" && cp \"$1/target/release/bench\" \"$4\"",
+    "sh",
+    "{buildDirectory}",
+    "{code}",
+    "{source}",
+    "{artifact}"
+  ],
+  "runCommand": ["{artifact}"]
+}

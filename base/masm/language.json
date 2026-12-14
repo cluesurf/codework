@@ -1,0 +1,14 @@
+{
+  "slug": "masm",
+  "name": "MASM",
+  "category": "standard",
+  "domainPack": "pack-assembly",
+  "tags": ["assembly", "macro", "single_threaded", "manual_memory", "aot"],
+  "entry": "test.asm",
+  "codeEntry": "code.asm",
+  "testEntry": "test.asm",
+  "artifactFile": "program.exe",
+  "versionCommand": ["ml64", "/?"],
+  "buildCommand": ["ml64", "/nologo", "/I", "{benchmarkDirectory}", "/Fo", "{buildDirectory}/test.obj", "/Fe", "{artifact}", "{source}", "/link", "/subsystem:console", "/entry:main", "kernel32.lib"],
+  "runCommand": ["{artifact}"]
+}

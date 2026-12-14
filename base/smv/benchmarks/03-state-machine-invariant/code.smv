@@ -1,0 +1,22 @@
+MODULE worker(id, other_id, my_flag, other_flag, turn)
+VAR
+  loc : {idle, wait, cs};
+ASSIGN
+  init(loc) := idle;
+  next(loc) := case
+    loc = idle                            : wait;
+    loc = wait & (!other_flag | turn = id) : cs;
+    loc = cs                              : idle;
+    1                                     : loc;
+  esac;
+  next(my_flag) := case
+    loc = idle : 1;
+    loc = cs   : 0;
+    1          : my_flag;
+  esac;
+  next(turn) := case
+    loc = idle : other_id;
+    1          : turn;
+  esac;
+FAIRNESS
+  running

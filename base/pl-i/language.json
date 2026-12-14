@@ -1,0 +1,21 @@
+{
+  "slug": "pl-i",
+  "name": "PL/I",
+  "category": "standard",
+  "tags": ["single_threaded", "manual_memory", "aot", "standard_library"],
+  "entry": "test.pli",
+  "codeEntry": "code.pli",
+  "testEntry": "test.pli",
+  "versionCommand": ["plic", "-V"],
+  "buildCommand": [
+    "sh",
+    "-c",
+    "plic -C -i\"$1\" -o \"$2/program.o\" \"$3\" && ld -m elf_i386 -z muldefs -o \"$4\" \"$2/program.o\" -lprf",
+    "sh",
+    "{benchmarkDirectory}",
+    "{buildDirectory}",
+    "{source}",
+    "{artifact}"
+  ],
+  "runCommand": ["{artifact}"]
+}

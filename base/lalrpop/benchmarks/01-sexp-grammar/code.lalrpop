@@ -1,0 +1,46 @@
+use crate::ast::{BinaryOperator, Expression};
+
+grammar;
+
+match {
+    r"[ \t\r\n]+" => { },
+    r"#[^\r\n]*" => { },
+    "(",
+    ")",
+    "let",
+    "call",
+    "neg",
+    "+",
+    "-",
+    "*",
+    "/",
+    r"-?[0-9]+(\.[0-9]+)?" => NUMBER,
+} else {
+    r"[A-Za-z_][A-Za-z0-9_]*" => IDENT,
+}
+
+pub Program: Expression = {
+    <Expression>,
+};
+
+Expression: Expression = {
+    <text:NUMBER> => Expression::Number(text.parse::<f64>().unwrap()),
+    <name:IDENT> => Expression::Identifier(name.to_string()),
+    "(" "neg" <operand:Expression> ")" => Expression::Neg(Box::new(operand)),
+    "(" <operator:BinaryOperator> <left:Expression> <right:Expression> ")" => {
+        Expression::Binary(operator, Box::new(left), Box::new(right))
+    },
+    "(" "let" <name:IDENT> <value:Expression> <body:Expression> ")" => {
+        Expression::Let(name.to_string(), Box::new(value), Box::new(body))
+    },
+    "(" "call" <callee:IDENT> <arguments:Expression+> ")" => {
+        Expression::Call(callee.to_string(), arguments)
+    },
+};
+
+BinaryOperator: BinaryOperator = {
+    "+" => BinaryOperator::Add,
+    "-" => BinaryOperator::Sub,
+    "*" => BinaryOperator::Mul,
+    "/" => BinaryOperator::Div,
+};

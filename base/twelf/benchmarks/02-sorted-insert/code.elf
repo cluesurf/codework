@@ -1,0 +1,94 @@
+nat : type.
+z : nat.
+s : nat -> nat.
+
+leq : nat -> nat -> type.
+leq/z : leq z Y.
+leq/s : leq (s X) (s Y) <- leq X Y.
+
+natlist : type.
+nil : natlist.
+cons : nat -> natlist -> natlist.
+
+sorted : natlist -> type.
+sorted/nil : sorted nil.
+sorted/single : sorted (cons X nil).
+sorted/cons : sorted (cons X (cons Y Rest))
+  <- leq X Y
+  <- sorted (cons Y Rest).
+
+insert : nat -> natlist -> natlist -> type.
+insert/nil : insert X nil (cons X nil).
+insert/le : insert X (cons Head Tail) (cons X (cons Head Tail))
+  <- leq X Head.
+insert/gt : insert X (cons Head Tail) (cons Head Out)
+  <- leq Head X
+  <- insert X Tail Out.
+
+member : nat -> natlist -> type.
+member/here : member X (cons X Tail).
+member/there : member X (cons Head Tail) <- member X Tail.
+
+or-mem : nat -> nat -> natlist -> type.
+or-mem/eq : or-mem X X Xs.
+or-mem/old : or-mem X Y Xs <- member Y Xs.
+
+insert-preserves-sorted :
+  sorted Xs -> insert X Xs Out -> sorted Out -> type.
+%mode insert-preserves-sorted +Ds +Di -Do.
+
+ips/nil : insert-preserves-sorted sorted/nil insert/nil sorted/single.
+ips/single-le :
+  insert-preserves-sorted sorted/single (insert/le Dle) (sorted/cons sorted/single Dle).
+ips/single-gt :
+  insert-preserves-sorted sorted/single (insert/gt insert/nil Dge) (sorted/cons sorted/single Dge).
+ips/cons-le :
+  insert-preserves-sorted (sorted/cons Drest Dxy) (insert/le Dle)
+    (sorted/cons (sorted/cons Drest Dxy) Dle).
+ips/cons-gt-le :
+  insert-preserves-sorted (sorted/cons Drest Dxy) (insert/gt (insert/le Dxb) Dax)
+    (sorted/cons (sorted/cons Drest Dxb) Dax).
+ips/cons-gt-gt :
+  insert-preserves-sorted (sorted/cons Drest Dxy) (insert/gt (insert/gt Di Dbx) Dax)
+    (sorted/cons Do Dxy)
+  <- insert-preserves-sorted Drest (insert/gt Di Dbx) Do.
+
+%worlds () (insert-preserves-sorted _ _ _).
+%total Di (insert-preserves-sorted _ Di _).
+
+insert-member-self : insert X Xs Out -> member X Out -> type.
+%mode insert-member-self +Di -Dm.
+
+ims/nil : insert-member-self insert/nil member/here.
+ims/le : insert-member-self (insert/le _) member/here.
+ims/gt : insert-member-self (insert/gt Di _) (member/there Dm)
+  <- insert-member-self Di Dm.
+
+%worlds () (insert-member-self _ _).
+%total Di (insert-member-self Di _).
+
+insert-member-old : insert X Xs Out -> member Y Xs -> member Y Out -> type.
+%mode insert-member-old +Di +Dm -Dm'.
+
+imo/le : insert-member-old (insert/le _) Dm (member/there Dm).
+imo/gt-here : insert-member-old (insert/gt _ _) member/here member/here.
+imo/gt-there : insert-member-old (insert/gt Di _) (member/there Dm) (member/there Dm')
+  <- insert-member-old Di Dm Dm'.
+
+%worlds () (insert-member-old _ _ _).
+%total Di (insert-member-old Di _ _).
+
+insert-member-inv : insert X Xs Out -> member Y Out -> or-mem X Y Xs -> type.
+%mode insert-member-inv +Di +Dm -Do.
+
+imi/nil : insert-member-inv insert/nil member/here or-mem/eq.
+imi/le-here : insert-member-inv (insert/le _) member/here or-mem/eq.
+imi/le-there : insert-member-inv (insert/le _) (member/there Dm) (or-mem/old Dm).
+imi/gt-here : insert-member-inv (insert/gt _ _) member/here (or-mem/old member/here).
+imi/gt-there-eq : insert-member-inv (insert/gt Di _) (member/there Dm) or-mem/eq
+  <- insert-member-inv Di Dm or-mem/eq.
+imi/gt-there-old : insert-member-inv (insert/gt Di _) (member/there Dm) (or-mem/old (member/there Dm'))
+  <- insert-member-inv Di Dm (or-mem/old Dm').
+
+%worlds () (insert-member-inv _ _ _).
+%total Di (insert-member-inv Di _ _).

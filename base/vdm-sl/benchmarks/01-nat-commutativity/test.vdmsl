@@ -1,0 +1,13 @@
+module test
+imports from code all
+exports all
+definitions
+
+functions
+
+  Run: () -> bool
+  Run() ==
+    (forall a in set {0,...,8} & code`RightIdentity(a)) and
+    (forall a in set {0,...,8}, b in set {0,...,8} & code`Commutative(a, b));
+
+end test

@@ -1,0 +1,28 @@
+module Code
+
+  use int.Int
+  use list.List
+  use list.Mem
+
+  predicate is_sorted (xs : list int) =
+    match xs with
+    | Nil -> true
+    | Cons _ Nil -> true
+    | Cons x (Cons y rest) -> x <= y /\ is_sorted (Cons y rest)
+    end
+
+  let rec insert_sorted (x : int) (xs : list int) : list int
+    requires { is_sorted xs }
+    variant  { xs }
+    ensures  { is_sorted result }
+    ensures  { forall y : int. mem y result <-> (y = x \/ mem y xs) }
+  = match xs with
+    | Nil -> Cons x Nil
+    | Cons head tail ->
+        if x <= head then
+          Cons x (Cons head tail)
+        else
+          Cons head (insert_sorted x tail)
+    end
+
+end

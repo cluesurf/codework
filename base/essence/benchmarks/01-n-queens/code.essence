@@ -1,0 +1,10 @@
+language Essence 1.3
+$ Parameterized N-Queens specification using a bijective row-to-column function
+
+given boardSize : int(1..)
+
+find queens : function (total, bijective) int(1..boardSize) --> int(1..boardSize)
+
+such that
+  forAll row1, row2 : int(1..boardSize) .
+    row1 < row2 -> |queens(row1) - queens(row2)| != row2 - row1

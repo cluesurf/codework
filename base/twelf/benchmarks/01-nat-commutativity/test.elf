@@ -1,0 +1,7 @@
+two : nat = s (s z).
+three : nat = s (s (s z)).
+five : nat = s (s (s (s (s z)))).
+
+%solve verify-zero-right : plus-z-right three D.
+%solve verify-two-plus-three : plus two three five.
+%solve verify-commutativity : plus-comm (plus/s (plus/s plus/z)) D.

@@ -1,0 +1,41 @@
+machine test refines code
+
+variables
+  a
+  b
+  rem
+  sumAB
+  sumBA
+  sumZero
+  phase
+
+invariants
+  theorem @thm_commutativity phase = 4 ⇒ sumAB = sumBA
+  theorem @thm_right_identity phase = 4 ⇒ sumZero = a
+
+events
+  event INITIALISATION extends INITIALISATION
+  end
+
+  event choose extends choose
+  end
+
+  event step_ab extends step_ab
+  end
+
+  event start_ba extends start_ba
+  end
+
+  event step_ba extends step_ba
+  end
+
+  event start_zero extends start_zero
+  end
+
+  event step_zero extends step_zero
+  end
+
+  event finish extends finish
+  end
+
+end

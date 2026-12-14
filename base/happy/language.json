@@ -1,0 +1,22 @@
+{
+  "slug": "happy",
+  "name": "Happy",
+  "category": "standard",
+  "domainPack": "pack-grammar-logic",
+  "tags": ["declarative", "grammar", "lalr", "functional", "garbage_collected", "aot", "single_threaded", "standard_library"],
+  "entry": "test.hs",
+  "codeEntry": "code.y",
+  "testEntry": "test.hs",
+  "versionCommand": ["happy", "--version"],
+  "buildCommand": [
+    "sh",
+    "-c",
+    "happy -o \"$1/Code.hs\" \"$2\" && ghc -O2 -i\"$1\" -outputdir \"$1\" \"$1/Code.hs\" \"$3\" -o \"$4\"",
+    "sh",
+    "{buildDirectory}",
+    "{code}",
+    "{source}",
+    "{artifact}"
+  ],
+  "runCommand": ["{artifact}"]
+}

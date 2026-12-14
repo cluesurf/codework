@@ -1,0 +1,39 @@
+process SortedInsertHarness;
+  dcl step, newLen, keyCount Integer := 0;
+  dcl sortedOk Boolean := true;
+
+  start;
+    task step := 0;
+    output Insert(3);
+    nextstate CheckStep;
+
+  state CheckStep;
+    input Inserted(newLen, sortedOk, keyCount);
+      decision sortedOk and (newLen = step + 1) and (keyCount >= 1);
+        (false):
+          output Violation;
+          nextstate Failed;
+        (true):
+          task step := step + 1;
+          decision step;
+            (1):
+              output Insert(1);
+              nextstate CheckStep;
+            (2):
+              output Insert(2);
+              nextstate CheckStep;
+            (3):
+              output Insert(2);
+              nextstate CheckStep;
+            (4):
+              output Insert(5);
+              nextstate CheckStep;
+            else:
+              output Verified;
+              nextstate Passed;
+          enddecision;
+      enddecision;
+
+  state Passed;
+  state Failed;
+endprocess SortedInsertHarness;

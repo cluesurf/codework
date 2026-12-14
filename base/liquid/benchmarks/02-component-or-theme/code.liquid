@@ -1,0 +1,23 @@
+<section class="run-panel" data-theme="{{ theme | escape }}" data-state="{% if runs.size == 0 %}empty{% else %}populated{% endif %}">
+{%- if runs.size == 0 %}
+  <div class="empty-state">
+    <span>No benchmark runs recorded</span>
+    <span class="status-badge" data-status="empty">empty</span>
+  </div>
+{%- else %}
+  <ul class="run-list">
+{%- for run in runs %}
+    {%- case run.status -%}
+      {%- when "pass" -%}{%- assign normalized_status = "pass" -%}
+      {%- when "fail" -%}{%- assign normalized_status = "fail" -%}
+      {%- else -%}{%- assign normalized_status = "empty" -%}
+    {%- endcase %}
+    <li class="run-item">
+      <span>{{ run.language | escape }}</span>
+      <span class="numeric">{{ run.median_microseconds | escape }} us</span>
+      <span class="status-badge" data-status="{{ normalized_status }}">{{ normalized_status }}</span>
+    </li>
+{%- endfor %}
+  </ul>
+{%- endif %}
+</section>

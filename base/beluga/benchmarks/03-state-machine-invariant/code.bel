@@ -1,0 +1,79 @@
+LF false : type = ;
+
+LF phase : type =
+  | idle : phase
+  | waiting : phase
+  | critical : phase;
+
+LF owner : type =
+  | nobody : owner
+  | first : owner
+  | second : owner;
+
+LF state : type =
+  | st : phase -> phase -> owner -> state;
+
+LF one_ok : phase -> owner -> type =
+  | one_idle : one_ok idle O
+  | one_wait : one_ok waiting O
+  | one_crit : one_ok critical first;
+
+LF two_ok : phase -> owner -> type =
+  | two_idle : two_ok idle O
+  | two_wait : two_ok waiting O
+  | two_crit : two_ok critical second;
+
+LF safe : state -> type =
+  | safe_ok : one_ok P1 O -> two_ok P2 O -> safe (st P1 P2 O);
+
+LF step : state -> state -> type =
+  | step_req1 : step (st idle P2 O) (st waiting P2 O)
+  | step_ent1 : step (st waiting P2 nobody) (st critical P2 first)
+  | step_lv1  : step (st critical P2 first) (st idle P2 nobody)
+  | step_req2 : step (st P1 idle O) (st P1 waiting O)
+  | step_ent2 : step (st P1 waiting nobody) (st P1 critical second)
+  | step_lv2  : step (st P1 critical second) (st P1 idle nobody);
+
+LF reachable : state -> type =
+  | reach_init : reachable (st idle idle nobody)
+  | reach_step : reachable S -> step S S' -> reachable S';
+
+rec safe_not_both_critical : [ |- safe (st critical critical O)] -> [ |- false] =
+/ total ds (safe_not_both_critical ds) /
+fn ds => impossible ds;
+
+rec step_preserves_safe : [ |- safe S] -> [ |- step S S'] -> [ |- safe S'] =
+/ total dst (step_preserves_safe _ dst) /
+fn ds, dst => case dst of
+| [ |- step_req1] =>
+    let [ |- safe_ok _ D2] = ds in [ |- safe_ok one_wait D2]
+| [ |- step_ent1] =>
+    (case ds of
+    | [ |- safe_ok _ two_idle] => [ |- safe_ok one_crit two_idle]
+    | [ |- safe_ok _ two_wait] => [ |- safe_ok one_crit two_wait])
+| [ |- step_lv1] =>
+    (case ds of
+    | [ |- safe_ok _ two_idle] => [ |- safe_ok one_idle two_idle]
+    | [ |- safe_ok _ two_wait] => [ |- safe_ok one_idle two_wait])
+| [ |- step_req2] =>
+    let [ |- safe_ok D1 _] = ds in [ |- safe_ok D1 two_wait]
+| [ |- step_ent2] =>
+    (case ds of
+    | [ |- safe_ok one_idle _] => [ |- safe_ok one_idle two_crit]
+    | [ |- safe_ok one_wait _] => [ |- safe_ok one_wait two_crit])
+| [ |- step_lv2] =>
+    (case ds of
+    | [ |- safe_ok one_idle _] => [ |- safe_ok one_idle two_idle]
+    | [ |- safe_ok one_wait _] => [ |- safe_ok one_wait two_idle]);
+
+rec reachable_safe : [ |- reachable S] -> [ |- safe S] =
+/ total dr (reachable_safe dr) /
+fn dr => case dr of
+| [ |- reach_init] => [ |- safe_ok one_idle two_idle]
+| [ |- reach_step Dr Dst] =>
+    let [ |- Ds] = reachable_safe [ |- Dr] in
+    step_preserves_safe [ |- Ds] [ |- Dst];
+
+rec reachable_mutex : [ |- reachable (st critical critical O)] -> [ |- false] =
+/ total dr (reachable_mutex dr) /
+fn dr => safe_not_both_critical (reachable_safe dr);

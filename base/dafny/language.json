@@ -1,0 +1,12 @@
+{
+  "slug": "dafny",
+  "name": "Dafny",
+  "category": "standard",
+  "domainPack": "pack-formal",
+  "tags": ["imperative", "functional", "program_verification", "smt", "garbage_collected", "standard_library"],
+  "entry": "test.dfy",
+  "codeEntry": "code.dfy",
+  "testEntry": "test.dfy",
+  "versionCommand": ["dafny", "--version"],
+  "runCommand": ["dafny", "verify", "{source}"]
+}

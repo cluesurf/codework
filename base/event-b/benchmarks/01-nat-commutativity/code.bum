@@ -1,0 +1,108 @@
+machine code
+
+variables
+  a
+  b
+  rem
+  sumAB
+  sumBA
+  sumZero
+  phase
+
+invariants
+  @inv_a a ∈ 0‥6
+  @inv_b b ∈ 0‥6
+  @inv_rem rem ∈ 0‥6
+  @inv_sumAB sumAB ∈ 0‥12
+  @inv_sumBA sumBA ∈ 0‥12
+  @inv_sumZero sumZero ∈ 0‥6
+  @inv_phase phase ∈ 0‥4
+  @inv_ab_prog phase = 1 ⇒ sumAB + rem = a + b
+  @inv_ba_prog phase = 2 ⇒ sumBA + rem = b + a ∧ sumAB = a + b
+  @inv_zero_prog phase = 3 ⇒ sumZero + rem = a ∧ sumAB = a + b ∧ sumBA = b + a
+  @inv_done phase = 4 ⇒ sumAB = a + b ∧ sumBA = b + a ∧ sumZero = a
+
+events
+  event INITIALISATION
+  then
+    @act1 a := 0
+    @act2 b := 0
+    @act3 rem := 0
+    @act4 sumAB := 0
+    @act5 sumBA := 0
+    @act6 sumZero := 0
+    @act7 phase := 0
+  end
+
+  event choose
+  any x y
+  where
+    @grd1 phase = 0
+    @grd2 x ∈ 0‥6
+    @grd3 y ∈ 0‥6
+  then
+    @act1 a := x
+    @act2 b := y
+    @act3 rem := x
+    @act4 sumAB := y
+    @act5 sumBA := 0
+    @act6 sumZero := 0
+    @act7 phase := 1
+  end
+
+  event step_ab
+  where
+    @grd1 phase = 1
+    @grd2 rem > 0
+  then
+    @act1 sumAB := sumAB + 1
+    @act2 rem := rem − 1
+  end
+
+  event start_ba
+  where
+    @grd1 phase = 1
+    @grd2 rem = 0
+  then
+    @act1 rem := b
+    @act2 sumBA := a
+    @act3 phase := 2
+  end
+
+  event step_ba
+  where
+    @grd1 phase = 2
+    @grd2 rem > 0
+  then
+    @act1 sumBA := sumBA + 1
+    @act2 rem := rem − 1
+  end
+
+  event start_zero
+  where
+    @grd1 phase = 2
+    @grd2 rem = 0
+  then
+    @act1 rem := a
+    @act2 sumZero := 0
+    @act3 phase := 3
+  end
+
+  event step_zero
+  where
+    @grd1 phase = 3
+    @grd2 rem > 0
+  then
+    @act1 sumZero := sumZero + 1
+    @act2 rem := rem − 1
+  end
+
+  event finish
+  where
+    @grd1 phase = 3
+    @grd2 rem = 0
+  then
+    @act1 phase := 4
+  end
+
+end

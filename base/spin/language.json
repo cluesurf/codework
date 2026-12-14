@@ -1,0 +1,12 @@
+{
+  "slug": "spin",
+  "name": "Spin",
+  "category": "standard",
+  "domainPack": "pack-formal",
+  "tags": ["model_checking", "temporal_logic", "concurrent", "aot", "standard_library"],
+  "entry": "test.pml",
+  "codeEntry": "code.pml",
+  "testEntry": "test.pml",
+  "versionCommand": ["spin", "-V"],
+  "runCommand": ["spin", "-run", "-a", "-ltl", "safety", "{source}"]
+}

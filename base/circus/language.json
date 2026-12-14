@@ -1,0 +1,12 @@
+{
+  "slug": "circus",
+  "name": "Circus",
+  "category": "standard",
+  "domainPack": "pack-formal",
+  "tags": ["formal_specification", "concurrent", "refinement", "process_calculus", "standard_library"],
+  "entry": "test.circus",
+  "codeEntry": "code.circus",
+  "testEntry": "test.circus",
+  "versionCommand": ["czt", "--version"],
+  "runCommand": ["czt", "typecheck", "-d", "circus", "{code}", "{source}"]
+}

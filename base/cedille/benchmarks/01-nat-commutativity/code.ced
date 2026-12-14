@@ -1,0 +1,33 @@
+module code.
+
+cNat : ★ = ∀ X : ★ . X ➔ (X ➔ X) ➔ X.
+
+cZero : cNat = Λ X . λ z . λ s . z.
+
+cSucc : cNat ➔ cNat = λ n . Λ X . λ z . λ s . s (n z s).
+
+IndNat : cNat ➔ ★ =
+  λ n . ∀ P : cNat ➔ ★ . P cZero ➔ (Π m : cNat . P m ➔ P (cSucc m)) ➔ P n.
+
+Nat : ★ = ι n : cNat . IndNat n.
+
+zero : Nat = [ cZero , Λ P . λ z . λ s . z ].
+
+succ : Nat ➔ Nat = λ n . [ cSucc n.1 , Λ P . λ z . λ s . s n.1 (n.2 z s) ].
+
+add : cNat ➔ cNat ➔ cNat = λ a . λ b . a b cSucc.
+
+addZeroLeft : Π a : cNat . { add cZero a ≃ a }
+  = λ a . β.
+
+addZeroRight : Π a : Nat . { add a.1 cZero ≃ a.1 }
+  = λ a . a.2 · (λ x . { add x cZero ≃ x }) β (λ m . λ ih . ρ ih - β).
+
+addSuccRight : Π a : Nat . Π b : cNat . { add a.1 (cSucc b) ≃ cSucc (add a.1 b) }
+  = λ a . λ b . a.2 · (λ x . { add x (cSucc b) ≃ cSucc (add x b) }) β (λ m . λ ih . ρ ih - β).
+
+addCommutativity : Π a : Nat . Π b : Nat . { add a.1 b.1 ≃ add b.1 a.1 }
+  = λ a . λ b .
+      a.2 · (λ x . { add x b.1 ≃ add b.1 x })
+        (ρ (addZeroRight b) - β)
+        (λ m . λ ih . ρ ih - ρ (addSuccRight b m) - β).

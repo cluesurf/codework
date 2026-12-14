@@ -1,0 +1,50 @@
+# frozen_string_literal: true
+
+require "erb"
+
+class StructuredDocumentContext
+  include ERB::Util
+
+  attr_reader :title, :constraint, :rows, :code_snippet, :formula
+
+  def initialize(title:, constraint:, rows:, code_snippet:, formula:)
+    @title = title
+    @constraint = constraint
+    @rows = rows
+    @code_snippet = code_snippet
+    @formula = formula
+  end
+
+  def format_integer(value)
+    value.to_s.reverse.gsub(/(\d{3})(?=\d)/, '\\1,').reverse
+  end
+
+  def template_binding
+    binding
+  end
+end
+
+code_path = ARGV[0]
+source = File.read(code_path, encoding: "UTF-8")
+
+context = StructuredDocumentContext.new(
+  title: "Prime Sieve Summary",
+  constraint: "Bounds: 2 <= n < 1000000 & limit > 1",
+  rows: [
+    { language: "Rust", median_microseconds: 3369, peak_memory_kilobytes: 2976, status: "pass" },
+    { language: "Go", median_microseconds: 7840, peak_memory_kilobytes: 6144, status: "pass" },
+    { language: "Python", median_microseconds: 84210, peak_memory_kilobytes: 14336, status: "pass" }
+  ],
+  code_snippet: "for prime in 2..limit { if prime * prime <= limit && limit > 1 { mark(prime) } }",
+  formula: "T(n) = O(n log log n)"
+)
+
+rendered_html = ERB.new(source, trim_mode: "-").result(context.template_binding)
+
+raise "missing heading" unless rendered_html.include?("<h1>Prime Sieve Summary</h1>")
+raise "missing escaped constraint" unless rendered_html.include?("2 &lt;= n &lt; 1000000 &amp; limit &gt; 1")
+raise "missing escaped code" unless rendered_html.include?("prime * prime &lt;= limit &amp;&amp; limit &gt; 1")
+raise "missing aligned numeric values" unless rendered_html.include?("3,369") && rendered_html.include?("84,210")
+raise "missing math block" unless rendered_html.include?("<math display=\"block\">")
+
+puts "pass"

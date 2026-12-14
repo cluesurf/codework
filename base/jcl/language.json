@@ -1,0 +1,28 @@
+{
+  "slug": "jcl",
+  "name": "JCL",
+  "category": "standard",
+  "tags": ["declarative", "batch", "mainframe", "interpreted", "standard_library"],
+  "entry": "test.jcl",
+  "codeEntry": "code.jcl",
+  "testEntry": "test.jcl",
+  "artifactFile": "job.jcl",
+  "versionCommand": ["zowe", "--version"],
+  "buildCommand": [
+    "sh",
+    "-c",
+    "head -n 1 \"$2\" > \"$3\" && cat \"$1\" >> \"$3\" && tail -n +2 \"$2\" >> \"$3\"",
+    "sh",
+    "{code}",
+    "{source}",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "zowe",
+    "zos-jobs",
+    "submit",
+    "local-file",
+    "{artifact}",
+    "--wait-for-output"
+  ]
+}

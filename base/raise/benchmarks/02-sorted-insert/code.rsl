@@ -1,0 +1,29 @@
+scheme code =
+  class
+    value
+      is_sorted : Int* -> Bool
+      is_sorted(xs) is
+        all i : Nat :- i >= 1 /\ i < len xs => xs(i) <= xs(i + 1),
+
+      count_of : Int >< Int* -> Nat
+      count_of(target, xs) is
+        if xs = <. .> then 0
+        elsif hd xs = target then 1 + count_of(target, tl xs)
+        else count_of(target, tl xs)
+        end,
+
+      insert_sorted : Int >< Int* -~-> Int*
+      insert_sorted(key, xs) is
+        if xs = <. .> then <. key .>
+        elsif key <= hd xs then <. key .> ^ xs
+        else <. hd xs .> ^ insert_sorted(key, tl xs)
+        end
+      pre is_sorted(xs),
+
+      preserves_membership : Int* >< Int >< Int* -> Bool
+      preserves_membership(xs, key, ys) is
+        len ys = len xs + 1 /\
+        (all v : Int :-
+          (v = key => count_of(v, ys) = count_of(v, xs) + 1) /\
+          (v ~= key => count_of(v, ys) = count_of(v, xs)))
+  end

@@ -1,0 +1,22 @@
+{
+  "slug": "peg",
+  "name": "PEG",
+  "category": "standard",
+  "domainPack": "pack-grammar-logic",
+  "tags": ["declarative", "grammar", "packrat", "aot", "manual_memory", "single_threaded", "standard_library"],
+  "entry": "test.c",
+  "codeEntry": "code.peg",
+  "testEntry": "test.c",
+  "versionCommand": ["peg", "-V"],
+  "buildCommand": [
+    "sh",
+    "-c",
+    "peg -o \"$1/parser.c\" \"$2\" && cc -O2 -I\"$1\" \"$3\" -o \"$4\"",
+    "sh",
+    "{buildDirectory}",
+    "{code}",
+    "{source}",
+    "{artifact}"
+  ],
+  "runCommand": ["{artifact}"]
+}

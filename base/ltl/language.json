@@ -1,0 +1,21 @@
+{
+  "slug": "ltl",
+  "name": "LTL",
+  "category": "standard",
+  "domainPack": "pack-grammar-logic",
+  "tags": ["declarative", "logic", "temporal", "model_checking", "single_threaded", "standard_library"],
+  "entry": "test.smv",
+  "codeEntry": "code.ltl",
+  "testEntry": "test.smv",
+  "versionCommand": ["NuSMV", "-source", "/dev/null"],
+  "buildCommand": [
+    "sh",
+    "-c",
+    "awk 'NR==FNR { print; next } /^[[:space:]]*($|--)/ { next } { print \"LTLSPEC \" $0 \";\" }' \"$2\" \"$1\" > \"$3\"",
+    "sh",
+    "{code}",
+    "{source}",
+    "{buildDirectory}/model.smv"
+  ],
+  "runCommand": ["NuSMV", "{buildDirectory}/model.smv"]
+}

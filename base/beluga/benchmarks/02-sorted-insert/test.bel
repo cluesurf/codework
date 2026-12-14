@@ -1,0 +1,22 @@
+let sample_sorted : [ |- sorted (cons (s z) (cons (s (s (s (s (s z))))) nil))] =
+  [ |- sorted_cons (leq_s leq_z) sorted_single];
+
+let sample_insert :
+  [ |- insert (s (s (s z)))
+              (cons (s z) (cons (s (s (s (s (s z))))) nil))
+              (cons (s z) (cons (s (s (s z))) (cons (s (s (s (s (s z))))) nil)))] =
+  [ |- insert_gt (leq_s leq_z) (insert_le (leq_s (leq_s (leq_s leq_z))))];
+
+let verify_sorted :
+  [ |- sorted (cons (s z) (cons (s (s (s z))) (cons (s (s (s (s (s z))))) nil)))] =
+  insert_preserves_sorted sample_sorted sample_insert;
+
+let verify_member_new :
+  [ |- member (s (s (s z)))
+              (cons (s z) (cons (s (s (s z))) (cons (s (s (s (s (s z))))) nil)))] =
+  insert_member_self sample_insert;
+
+let verify_member_old :
+  [ |- member (s (s (s (s (s z)))))
+              (cons (s z) (cons (s (s (s z))) (cons (s (s (s (s (s z))))) nil)))] =
+  insert_member_old sample_insert [ |- mem_there mem_here];

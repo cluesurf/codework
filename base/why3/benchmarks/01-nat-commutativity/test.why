@@ -1,0 +1,14 @@
+theory Test
+
+  use code.Code
+
+  constant two : unary = Succ (Succ Zero)
+  constant three : unary = Succ (Succ (Succ Zero))
+
+  goal verify_identity :
+    add_unary three Zero = three
+
+  goal verify_commutativity :
+    add_unary two three = add_unary three two
+
+end

@@ -1,0 +1,17 @@
+#include "code.smv"
+
+MODULE main
+VAR
+  a  : 0..6;
+  b  : 0..6;
+  ab : NatAdd(a, b);
+  ba : NatAdd(b, a);
+  az : NatAdd(a, 0);
+ASSIGN
+  next(a) := a;
+  next(b) := b;
+
+INVARSPEC (ab.done & ba.done) -> (ab.acc = ba.acc);
+INVARSPEC az.done -> (az.acc = a);
+LTLSPEC G ((ab.done & ba.done) -> (ab.acc = ba.acc));
+LTLSPEC G (az.done -> (az.acc = a));

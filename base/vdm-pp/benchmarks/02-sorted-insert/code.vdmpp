@@ -1,0 +1,30 @@
+class Code
+
+types
+
+  public SortedSeq = seq of int
+  inv s == forall i in set {1,...,len s - 1} & s(i) <= s(i + 1);
+
+functions
+
+  public static IsSorted: seq of int -> bool
+  IsSorted(s) ==
+    forall i in set {1,...,len s - 1} & s(i) <= s(i + 1);
+
+  public static CountOf: seq of int * int -> nat
+  CountOf(s, target) ==
+    card {i | i in set inds s & s(i) = target};
+
+  public static InsertSorted: int * SortedSeq -> SortedSeq
+  InsertSorted(key, s) ==
+    if s = [] then [key]
+    elseif key <= hd s then [key] ^ s
+    else [hd s] ^ InsertSorted(key, tl s)
+  post
+    IsSorted(RESULT) and
+    len RESULT = len s + 1 and
+    forall v in set (elems RESULT union {key}) &
+      CountOf(RESULT, v) = CountOf(s, v) + (if v = key then 1 else 0)
+  measure len s;
+
+end Code

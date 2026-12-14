@@ -1,0 +1,18 @@
+Bound = {0..6}
+
+add(0, b) = b
+add(a, b) = 1 + add(a - 1, b)
+
+rightIdentity(a) = add(a, 0) == a
+commutative(a, b) = add(a, b) == add(b, a)
+
+channel ok
+channel fail
+
+CHECK_PAIR(a, b) =
+    if rightIdentity(a) and commutative(a, b)
+    then ok -> CHECK_PAIR(a, b)
+    else fail -> STOP
+
+CHECK_ARITH =
+    [] a : Bound @ [] b : Bound @ CHECK_PAIR(a, b)

@@ -1,0 +1,5 @@
+-- Mutual exclusion safety: processes 1 and 2 never hold the critical section together
+G !(cs1 & cs2)
+
+-- Request-response liveness: every request is eventually granted
+G (req -> F grant)

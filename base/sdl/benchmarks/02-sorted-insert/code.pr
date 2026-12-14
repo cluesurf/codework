@@ -1,0 +1,74 @@
+process SortedStore;
+  dcl items IntegerArray;
+  dcl length Integer := 0;
+  dcl key Integer := 0;
+  dcl sortedOk Boolean := true;
+
+  procedure IsSorted;
+    returns Boolean;
+    dcl idx Integer := 0;
+    dcl ok Boolean := true;
+    start;
+      task idx := 0, ok := true;
+      nextstate CheckLoop;
+    state CheckLoop;
+      provided idx + 1 < length;
+        decision items(idx) <= items(idx + 1);
+          (false):
+            task ok := false;
+          (true):
+        enddecision;
+        task idx := idx + 1;
+        nextstate CheckLoop;
+      provided idx + 1 >= length;
+        return ok;
+  endprocedure IsSorted;
+
+  procedure CountOf;
+    fpar in target Integer;
+    returns Integer;
+    dcl idx, total Integer := 0;
+    start;
+      task idx := 0, total := 0;
+      nextstate CountLoop;
+    state CountLoop;
+      provided idx < length;
+        decision items(idx) = target;
+          (true):
+            task total := total + 1;
+          (false):
+        enddecision;
+        task idx := idx + 1;
+        nextstate CountLoop;
+      provided idx >= length;
+        return total;
+  endprocedure CountOf;
+
+  procedure InsertSorted;
+    fpar in value Integer;
+    dcl pos Integer := 0;
+    start;
+      task pos := length;
+      nextstate ShiftLoop;
+    state ShiftLoop;
+      provided (pos > 0) and (items(pos - 1) > value);
+        task items(pos) := items(pos - 1);
+        task pos := pos - 1;
+        nextstate ShiftLoop;
+      provided (pos = 0) or (items(pos - 1) <= value);
+        task items(pos) := value;
+        task length := length + 1;
+        return;
+  endprocedure InsertSorted;
+
+  start;
+    task length := 0;
+    nextstate Ready;
+
+  state Ready;
+    input Insert(key);
+      call InsertSorted(key);
+      task sortedOk := call IsSorted;
+      output Inserted(length, sortedOk, call CountOf(key));
+      nextstate Ready;
+endprocess SortedStore;

@@ -1,0 +1,166 @@
+MODULE test;
+
+IMPORT code, Args, Files, Out;
+
+VAR
+  inputPath, arg: ARRAY 512 OF CHAR;
+  a, b: ARRAY code.MaxCells OF REAL;
+  iterations, i, res, n, total: INTEGER;
+  f: Files.File;
+  r: Files.Rider;
+  summary: code.MatrixSummary;
+
+PROCEDURE ParseInt (s: ARRAY OF CHAR): INTEGER;
+VAR
+  idx, val, d: INTEGER;
+BEGIN
+  val := 0;
+  idx := 0;
+  WHILE s[idx] # 0X DO
+    d := ORD(s[idx]) - ORD("0");
+    IF (d >= 0) & (d <= 9) THEN val := val * 10 + d END;
+    INC(idx)
+  END;
+  RETURN val
+END ParseInt;
+
+PROCEDURE ReadToken (VAR rd: Files.Rider; VAR tok: ARRAY OF CHAR): BOOLEAN;
+VAR
+  b: BYTE;
+  ch: CHAR;
+  len: INTEGER;
+BEGIN
+  Files.ReadByte(rd, b);
+  WHILE ~rd.eof & ((b <= 32)) DO
+    Files.ReadByte(rd, b)
+  END;
+  len := 0;
+  WHILE ~rd.eof & (b > 32) DO
+    ch := CHR(b);
+    IF len < LEN(tok) - 1 THEN
+      tok[len] := ch;
+      INC(len)
+    END;
+    Files.ReadByte(rd, b)
+  END;
+  tok[len] := 0X;
+  RETURN len > 0
+END ReadToken;
+
+PROCEDURE ParseReal (s: ARRAY OF CHAR): REAL;
+VAR
+  idx, expSign, expVal: INTEGER;
+  neg: BOOLEAN;
+  val, frac, scale: REAL;
+BEGIN
+  idx := 0;
+  neg := FALSE;
+  IF s[idx] = "-" THEN neg := TRUE; INC(idx)
+  ELSIF s[idx] = "+" THEN INC(idx)
+  END;
+  val := 0.0;
+  WHILE (s[idx] >= "0") & (s[idx] <= "9") DO
+    val := val * 10.0 + FLT(ORD(s[idx]) - ORD("0"));
+    INC(idx)
+  END;
+  IF s[idx] = "." THEN
+    INC(idx);
+    frac := 0.0;
+    scale := 0.1;
+    WHILE (s[idx] >= "0") & (s[idx] <= "9") DO
+      frac := frac + FLT(ORD(s[idx]) - ORD("0")) * scale;
+      scale := scale * 0.1;
+      INC(idx)
+    END;
+    val := val + frac
+  END;
+  IF (s[idx] = "e") OR (s[idx] = "E") THEN
+    INC(idx);
+    expSign := 1;
+    IF s[idx] = "-" THEN expSign := -1; INC(idx)
+    ELSIF s[idx] = "+" THEN INC(idx)
+    END;
+    expVal := 0;
+    WHILE (s[idx] >= "0") & (s[idx] <= "9") DO
+      expVal := expVal * 10 + (ORD(s[idx]) - ORD("0"));
+      INC(idx)
+    END;
+    WHILE expVal > 0 DO
+      IF expSign > 0 THEN val := val * 10.0 ELSE val := val * 0.1 END;
+      DEC(expVal)
+    END
+  END;
+  IF neg THEN val := -val END;
+  RETURN val
+END ParseReal;
+
+PROCEDURE WriteFixed6 (val: REAL);
+VAR
+  scaled: REAL;
+  intPart, fracPart, div, d: INTEGER;
+BEGIN
+  IF val < 0.0 THEN
+    Out.Char("-");
+    val := -val
+  END;
+  scaled := val + 0.0000005;
+  intPart := FLOOR(scaled);
+  fracPart := FLOOR((scaled - FLT(intPart)) * 1000000.0);
+  Out.Int(intPart, 0);
+  Out.Char(".");
+  div := 100000;
+  WHILE div >= 1 DO
+    d := fracPart DIV div;
+    Out.Char(CHR(ORD("0") + d));
+    fracPart := fracPart MOD div;
+    div := div DIV 10
+  END
+END WriteFixed6;
+
+VAR
+  tok: ARRAY 64 OF CHAR;
+
+BEGIN
+  inputPath := "";
+  iterations := 1;
+  i := 0;
+  WHILE i < Args.count DO
+    Args.Get(i, arg, res);
+    IF (arg = "--iterations") & (i + 1 < Args.count) THEN
+      Args.Get(i + 1, arg, res);
+      iterations := ParseInt(arg);
+      IF iterations < 1 THEN iterations := 1 END;
+      INC(i, 2)
+    ELSIF inputPath = "" THEN
+      inputPath := arg;
+      INC(i)
+    ELSE
+      INC(i)
+    END
+  END;
+
+  f := Files.Old(inputPath);
+  IF f = NIL THEN RETURN END;
+  Files.Set(r, f, 0);
+  IF ~ReadToken(r, tok) THEN RETURN END;
+  n := ParseInt(tok);
+  total := n * n;
+  FOR i := 0 TO total - 1 DO
+    IF ReadToken(r, tok) THEN a[i] := ParseReal(tok) END
+  END;
+  FOR i := 0 TO total - 1 DO
+    IF ReadToken(r, tok) THEN b[i] := ParseReal(tok) END
+  END;
+
+  FOR i := 1 TO iterations DO
+    code.MultiplyMatrices(n, a, b, summary)
+  END;
+
+  Out.String("size "); Out.Int(summary.size, 0); Out.Ln;
+  Out.String("trace "); WriteFixed6(summary.trace); Out.Ln;
+  Out.String("sum "); WriteFixed6(summary.sum); Out.Ln;
+  Out.String("corners ");
+  WriteFixed6(summary.c00); Out.Char(" ");
+  WriteFixed6(summary.cmid); Out.Char(" ");
+  WriteFixed6(summary.cnn); Out.Ln
+END test.

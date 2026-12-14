@@ -1,0 +1,19 @@
+test: THEORY
+BEGIN
+  IMPORTING code
+
+  sample: list[nat] = cons(1, cons(4, cons(7, null)))
+
+  sample_is_sorted: LEMMA
+    is_sorted(sample)
+
+  verify_insert_sorted: LEMMA
+    is_sorted(insert_sorted(5, sample))
+
+  verify_insert_value: LEMMA
+    insert_sorted(5, sample) = cons(1, cons(4, cons(5, cons(7, null))))
+
+  verify_insert_membership: LEMMA
+    member_list(5, insert_sorted(5, sample)) AND member_list(4, insert_sorted(5, sample))
+
+END test

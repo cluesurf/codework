@@ -1,0 +1,21 @@
+{
+  "slug": "algol-60",
+  "name": "ALGOL 60",
+  "category": "standard",
+  "tags": ["single_threaded", "manual_memory", "aot", "standard_library"],
+  "entry": "test.alg",
+  "codeEntry": "code.alg",
+  "testEntry": "test.alg",
+  "versionCommand": ["marst", "--version"],
+  "buildCommand": [
+    "sh",
+    "-c",
+    "printf 'begin\\n' > \"$1/program.alg\" && cat \"$2\" \"$3\" >> \"$1/program.alg\" && printf '\\nend\\n' >> \"$1/program.alg\" && marst \"$1/program.alg\" -o \"$1/program.c\" && gcc -O2 \"$1/program.c\" -lalgol -lm -o \"$4\"",
+    "sh",
+    "{buildDirectory}",
+    "{code}",
+    "{source}",
+    "{artifact}"
+  ],
+  "runCommand": ["{artifact}"]
+}

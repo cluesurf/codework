@@ -1,0 +1,19 @@
+{
+  "slug": "acl2",
+  "name": "ACL2",
+  "category": "standard",
+  "domainPack": "pack-formal",
+  "tags": ["functional", "theorem_proving", "first_order_logic", "garbage_collected", "standard_library"],
+  "entry": "test.lisp",
+  "codeEntry": "code.lisp",
+  "testEntry": "test.lisp",
+  "versionCommand": ["sh", "-c", "printf ':q\\n' | acl2"],
+  "runCommand": [
+    "sh",
+    "-c",
+    "cd \"$1\" && acl2 < \"$2\"",
+    "sh",
+    "{benchmarkDirectory}",
+    "{source}"
+  ]
+}

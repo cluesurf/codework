@@ -1,0 +1,20 @@
+% mCRL2 labeled transition system for mutual exclusion and request-response
+act step, cs1, cs2, req, grant;
+
+proc Arbiter(owner: Nat, req_pending: Bool, granted: Bool) =
+    (owner == 1) -> cs1 . Arbiter(owner, req_pending, granted)
+  + (owner == 2) -> cs2 . Arbiter(owner, req_pending, granted)
+  + req_pending  -> req . Arbiter(owner, req_pending, granted)
+  + granted      -> grant . Arbiter(owner, req_pending, granted)
+  + (owner == 0 && !req_pending && !granted) -> (
+        step . Arbiter(0, false, false)
+      + step . Arbiter(1, false, false)
+      + step . Arbiter(2, false, false)
+      + step . Arbiter(0, true, false)
+    )
+  + (owner == 1) -> step . Arbiter(0, req_pending, false)
+  + (owner == 2) -> step . Arbiter(0, req_pending, false)
+  + (owner == 0 && req_pending) -> step . Arbiter(0, false, true)
+  + (owner == 0 && !req_pending && granted) -> step . Arbiter(0, false, false);
+
+init Arbiter(0, false, false);

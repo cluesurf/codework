@@ -1,0 +1,16 @@
+let trace_reachable : [ |- reachable (st idle critical second)] =
+  [ |- reach_step
+         (reach_step
+            (reach_step
+               (reach_step
+                  (reach_step reach_init step_req1)
+                  step_ent1)
+               step_req2)
+            step_lv1)
+         step_ent2];
+
+let verify_trace_safe : [ |- safe (st idle critical second)] =
+  reachable_safe trace_reachable;
+
+let verify_init_safe : [ |- safe (st idle idle nobody)] =
+  reachable_safe [ |- reach_init];

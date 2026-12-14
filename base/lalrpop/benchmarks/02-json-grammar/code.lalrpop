@@ -1,0 +1,44 @@
+use crate::ast::JsonValue;
+
+grammar;
+
+match {
+    r"[ \t\r\n]+" => { },
+    "{",
+    "}",
+    "[",
+    "]",
+    ":",
+    ",",
+    "true",
+    "false",
+    "null",
+    r#""([^"\\\x00-\x1f]|\\(["\\/bfnrt]|u[0-9a-fA-F]{4}))*""# => STRING,
+    r"-?(0|[1-9][0-9]*)(\.[0-9]+)?([eE][+-]?[0-9]+)?" => NUMBER,
+}
+
+pub Document: JsonValue = {
+    <JsonValue>,
+};
+
+JsonValue: JsonValue = {
+    "{" <members:Comma<Member>> "}" => JsonValue::Object(members),
+    "[" <elements:Comma<JsonValue>> "]" => JsonValue::Array(elements),
+    <text:STRING> => JsonValue::String(text[1..text.len() - 1].to_string()),
+    <text:NUMBER> => JsonValue::Number(text.parse::<f64>().unwrap()),
+    "true" => JsonValue::Bool(true),
+    "false" => JsonValue::Bool(false),
+    "null" => JsonValue::Null,
+};
+
+Member: (String, JsonValue) = {
+    <key:STRING> ":" <value:JsonValue> => (key[1..key.len() - 1].to_string(), value),
+};
+
+Comma<T>: Vec<T> = {
+    <mut items:(<T> ",")*> <last:T> => {
+        items.push(last);
+        items
+    },
+    => Vec::new(),
+};

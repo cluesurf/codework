@@ -1,0 +1,13 @@
+{
+  "slug": "msp430",
+  "name": "MSP430",
+  "category": "standard",
+  "domainPack": "pack-assembly",
+  "tags": ["assembly", "embedded", "single_threaded", "manual_memory", "aot"],
+  "entry": "test.s",
+  "codeEntry": "code.s",
+  "testEntry": "test.s",
+  "versionCommand": ["msp430-elf-gcc", "--version"],
+  "buildCommand": ["msp430-elf-gcc", "-msim", "-mmcu=msp430f5529", "-o", "{artifact}", "{code}", "{source}"],
+  "runCommand": ["msp430-elf-run", "{artifact}"]
+}

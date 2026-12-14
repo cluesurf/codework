@@ -1,0 +1,32 @@
+//ALLOCJOB JOB  (CODEWORK),'DATASET PIPELINE',CLASS=A,MSGCLASS=H
+//*--------------------------------------------------------------------*
+//* HARNESS STAGING INSTREAM RECORDS AND VERIFYING ALLOC02 EXECUTION   *
+//*--------------------------------------------------------------------*
+//STAGE    EXEC PGM=IEBGENER
+//SYSPRINT DD   SYSOUT=*
+//SYSIN    DD   DUMMY
+//SYSUT2   DD   DSN=&&RAWDATA,DISP=(NEW,PASS),
+//              UNIT=SYSDA,SPACE=(TRK,(1,1)),
+//              DCB=(RECFM=FB,LRECL=80,BLKSIZE=0)
+//SYSUT1   DD   *
+ACTV BETA             00000120
+INAC SKIP             00000999
+ACTV ALPHA            00000250
+ACTV ALPHA            00000040
+/*
+//PIPE02   EXEC ALLOC02,HLQ='CODEWORK',ENV='TEST'
+//VERIFY   IF   (PIPE02.SORTSTEP.RC = 0) THEN
+//PRINTDS  EXEC PGM=IDCAMS
+//SYSPRINT DD   SYSOUT=*
+//INDD     DD   DSN=CODEWORK.TEST.SORTED.DATA,DISP=SHR
+//SYSIN    DD   *
+  PRINT INFILE(INDD) CHARACTER
+/*
+//         ELSE
+//ABORT02  EXEC PGM=IDCAMS
+//SYSPRINT DD   SYSOUT=*
+//SYSIN    DD   *
+  SET MAXCC = 12
+/*
+//         ENDIF
+//

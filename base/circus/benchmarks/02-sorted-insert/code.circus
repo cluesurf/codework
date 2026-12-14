@@ -1,0 +1,49 @@
+\begin{zsection}
+  \SECTION code \parents circus\_toolkit
+\end{zsection}
+
+\begin{axdef}
+  IsSorted : \power (\seq \arithmos) \\
+  CountOf : (\seq \arithmos \cross \arithmos) \fun \nat
+\where
+  \forall s : \seq \arithmos @ s \in IsSorted \iff
+    (\forall i : 1 \upto (\# s - 1) @ s(i) \leq s(i + 1)) \\
+  \forall s : \seq \arithmos; v : \arithmos @
+    CountOf(s, v) = \# \{ i : \dom s | s(i) = v \}
+\end{axdef}
+
+\begin{circus}
+  \circchannel insert : \arithmos \\
+  \circchannel snapshot : \seq \arithmos
+\end{circus}
+
+\begin{circus}
+  \circprocess SortedStore \circdef \circbegin
+\end{circus}
+\begin{schema}{StoreState}
+  items : \seq \arithmos
+\where
+  items \in IsSorted
+\end{schema}
+\begin{schema}{InitStore}
+  StoreState'
+\where
+  items' = \langle \rangle
+\end{schema}
+\begin{schema}{InsertOp}
+  \Delta StoreState \\
+  key? : \arithmos
+\where
+  \exists prefix, suffix : \seq \arithmos @
+    items = prefix \cat suffix \land
+    items' = prefix \cat \langle key? \rangle \cat suffix \land
+    (\forall x : \ran prefix @ x \leq key?) \land
+    (\forall y : \ran suffix @ key? \leq y)
+\end{schema}
+\begin{circusaction}
+  \circspot InitStore \circseq
+    (\circmu X \circspot (insert?k \then InsertOp(k) \circseq X) \extchoice (snapshot!items \then X))
+\end{circusaction}
+\begin{circus}
+  \circend
+\end{circus}

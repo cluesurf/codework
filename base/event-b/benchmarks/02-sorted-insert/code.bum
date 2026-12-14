@@ -1,0 +1,52 @@
+machine code
+
+variables
+  items
+  length
+  lastItems
+  lastLength
+  lastKey
+  hasInserted
+
+invariants
+  @inv_len length ∈ 0‥4
+  @inv_last_len lastLength ∈ 0‥4
+  @inv_items items ∈ 1‥length → 0‥6
+  @inv_last_items lastItems ∈ 1‥lastLength → 0‥6
+  @inv_key lastKey ∈ 0‥6
+  @inv_flag hasInserted ∈ BOOL
+  @inv_sorted ∀i· i ∈ 1‥(length − 1) ⇒ items(i) ≤ items(i + 1)
+
+events
+  event INITIALISATION
+  then
+    @act1 items := ∅
+    @act2 length := 0
+    @act3 lastItems := ∅
+    @act4 lastLength := 0
+    @act5 lastKey := 0
+    @act6 hasInserted := FALSE
+  end
+
+  event insert
+  any key position nextItems
+  where
+    @grd1 key ∈ 0‥6
+    @grd2 length < 4
+    @grd3 position ∈ 1‥(length + 1)
+    @grd4 ∀i· i ∈ 1‥(position − 1) ⇒ items(i) ≤ key
+    @grd5 ∀j· j ∈ position‥length ⇒ key ≤ items(j)
+    @grd6 nextItems ∈ 1‥(length + 1) → 0‥6
+    @grd7 ∀i· i ∈ 1‥(position − 1) ⇒ nextItems(i) = items(i)
+    @grd8 nextItems(position) = key
+    @grd9 ∀j· j ∈ position‥length ⇒ nextItems(j + 1) = items(j)
+  then
+    @act1 lastItems := items
+    @act2 lastLength := length
+    @act3 lastKey := key
+    @act4 items := nextItems
+    @act5 length := length + 1
+    @act6 hasInserted := TRUE
+  end
+
+end

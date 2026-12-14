@@ -1,0 +1,36 @@
+process MutexSafetyObserver;
+  dcl inCS1, inCS2 Boolean := false;
+  dcl step Integer := 0;
+
+  start;
+    task step := 0;
+    output Request1;
+    nextstate Observing;
+
+  state Observing;
+    input StateReport(inCS1, inCS2);
+      decision not (inCS1 and inCS2);
+        (false):
+          output SafetyViolation;
+          nextstate Failed;
+        (true):
+          task step := step + 1;
+          decision step;
+            (1):
+              output Request2;
+              nextstate Observing;
+            (2):
+              output Release1;
+              nextstate Observing;
+            (3):
+              output Release2;
+              nextstate Observing;
+            else:
+              output Verified;
+              nextstate Passed;
+          enddecision;
+      enddecision;
+
+  state Passed;
+  state Failed;
+endprocess MutexSafetyObserver;

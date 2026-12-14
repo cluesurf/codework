@@ -1,0 +1,152 @@
+module code.
+
+cBool : ★ = ∀ X : ★ . X ➔ X ➔ X.
+cTrue : cBool = Λ X . λ t . λ f . t.
+cFalse : cBool = Λ X . λ t . λ f . f.
+
+andBool : cBool ➔ cBool ➔ cBool = λ a . λ b . a b cFalse.
+
+data ProcessPhase : ★ =
+  | idle : ProcessPhase
+  | waiting : ProcessPhase
+  | critical : ProcessPhase.
+
+data LockOwner : ★ =
+  | nobody : LockOwner
+  | first : LockOwner
+  | second : LockOwner.
+
+data ProtocolState : ★ =
+  | mkState : ProcessPhase ➔ ProcessPhase ➔ LockOwner ➔ ProtocolState.
+
+data Action : ★ =
+  | requestOne : Action
+  | enterOne : Action
+  | leaveOne : Action
+  | requestTwo : Action
+  | enterTwo : Action
+  | leaveTwo : Action.
+
+data ActionList : ★ =
+  | endTrace : ActionList
+  | actCons : Action ➔ ActionList ➔ ActionList.
+
+initialState : ProtocolState = mkState idle idle nobody.
+
+oneOk : ProcessPhase ➔ LockOwner ➔ cBool
+  = λ p1 . λ o . μ _ . p1 {
+    | idle ➔ cTrue
+    | waiting ➔ cTrue
+    | critical ➔ μ _ . o {
+      | nobody ➔ cFalse
+      | first ➔ cTrue
+      | second ➔ cFalse
+    }
+  }.
+
+twoOk : ProcessPhase ➔ LockOwner ➔ cBool
+  = λ p2 . λ o . μ _ . p2 {
+    | idle ➔ cTrue
+    | waiting ➔ cTrue
+    | critical ➔ μ _ . o {
+      | nobody ➔ cFalse
+      | first ➔ cFalse
+      | second ➔ cTrue
+    }
+  }.
+
+safetyInvariant : ProtocolState ➔ cBool
+  = λ s . μ _ . s {
+    | mkState p1 p2 o ➔ andBool (oneOk p1 o) (twoOk p2 o)
+  }.
+
+mutualExclusion : ProtocolState ➔ cBool
+  = λ s . μ _ . s {
+    | mkState p1 p2 _ ➔ μ _ . p1 {
+      | idle ➔ cTrue
+      | waiting ➔ cTrue
+      | critical ➔ μ _ . p2 {
+        | idle ➔ cTrue
+        | waiting ➔ cTrue
+        | critical ➔ cFalse
+      }
+    }
+  }.
+
+stepAction : ProtocolState ➔ Action ➔ ProtocolState
+  = λ s . λ a . μ _ . s {
+    | mkState p1 p2 o ➔ μ _ . a {
+      | requestOne ➔ μ _ . p1 {
+        | idle ➔ mkState waiting p2 o
+        | waiting ➔ mkState waiting p2 o
+        | critical ➔ mkState critical p2 o
+      }
+      | enterOne ➔ μ _ . p1 {
+        | idle ➔ mkState idle p2 o
+        | waiting ➔ μ _ . o {
+          | nobody ➔ mkState critical p2 first
+          | first ➔ mkState waiting p2 first
+          | second ➔ mkState waiting p2 second
+        }
+        | critical ➔ mkState critical p2 o
+      }
+      | leaveOne ➔ μ _ . p1 {
+        | idle ➔ mkState idle p2 o
+        | waiting ➔ mkState waiting p2 o
+        | critical ➔ μ _ . o {
+          | nobody ➔ mkState critical p2 nobody
+          | first ➔ mkState idle p2 nobody
+          | second ➔ mkState critical p2 second
+        }
+      }
+      | requestTwo ➔ μ _ . p2 {
+        | idle ➔ mkState p1 waiting o
+        | waiting ➔ mkState p1 waiting o
+        | critical ➔ mkState p1 critical o
+      }
+      | enterTwo ➔ μ _ . p2 {
+        | idle ➔ mkState p1 idle o
+        | waiting ➔ μ _ . o {
+          | nobody ➔ mkState p1 critical second
+          | first ➔ mkState p1 waiting first
+          | second ➔ mkState p1 waiting second
+        }
+        | critical ➔ mkState p1 critical o
+      }
+      | leaveTwo ➔ μ _ . p2 {
+        | idle ➔ mkState p1 idle o
+        | waiting ➔ mkState p1 waiting o
+        | critical ➔ μ _ . o {
+          | nobody ➔ mkState p1 critical nobody
+          | first ➔ mkState p1 critical first
+          | second ➔ mkState p1 idle nobody
+        }
+      }
+    }
+  }.
+
+runTrace : ProtocolState ➔ ActionList ➔ ProtocolState
+  = λ s . λ actions . μ rec . actions {
+    | endTrace ➔ s
+    | actCons action rest ➔ rec (stepAction s action) rest
+  }.
+
+initialInvariant : { safetyInvariant initialState ≃ cTrue } = β.
+
+invariantImpliesMutex : Π s : ProtocolState .
+  { safetyInvariant s ≃ cTrue } ➔ { mutualExclusion s ≃ cTrue }
+  = λ s . μ _ . s {
+    | mkState p1 p2 o ➔ λ h . μ _ . p1 {
+      | idle ➔ β
+      | waiting ➔ β
+      | critical ➔ μ _ . p2 {
+        | idle ➔ β
+        | waiting ➔ β
+        | critical ➔ μ _ . o {
+          | nobody ➔ δ - h
+          | first ➔ δ - h
+          | second ➔ δ - h
+        }
+      }
+    }
+  }.

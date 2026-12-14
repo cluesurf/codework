@@ -1,0 +1,160 @@
+* ASCII word frequency counter subprogram with open-addressed hash table
+DEFINE DATA
+PARAMETER
+  1 #CONTENT      (A) DYNAMIC
+  1 #TOP-N        (I4) BY VALUE
+  1 #TOTAL-WORDS  (P15)
+  1 #UNIQUE-WORDS (I4)
+  1 #OUT-WORDS    (A64/1:*)
+  1 #OUT-COUNTS   (I4/1:*)
+  1 #OUT-LEN      (I4)
+LOCAL
+  1 #TABLE-CAP    (I4) CONST <131072>
+  1 #MAX-ENTRIES  (I4) CONST <65536>
+  1 #UPPER        (A26) CONST <'ABCDEFGHIJKLMNOPQRSTUVWXYZ'>
+  1 #LOWER        (A26) CONST <'abcdefghijklmnopqrstuvwxyz'>
+  1 #SLOTS        (I4/1:131072)
+  1 #WORDS        (A64/1:65536)
+  1 #COUNTS       (I4/1:65536)
+  1 #ORD          (I4/1:65536)
+  1 #LEN          (I4)
+  1 #I            (I4)
+  1 #J            (I4)
+  1 #GAP          (I4)
+  1 #POS          (I4)
+  1 #CH           (A1)
+  1 #CUR          (A64)
+  1 #CURLEN       (I4)
+  1 #HASH         (P15)
+  1 #IDX          (I4)
+  1 #SLOT         (I4)
+  1 #PLACED       (L)
+  1 #V            (I4)
+  1 #A            (I4)
+  1 #B            (I4)
+  1 #SWAP         (L)
+  1 #LIM          (I4)
+END-DEFINE
+*
+#TOTAL-WORDS := 0
+#UNIQUE-WORDS := 0
+#OUT-LEN := 0
+RESET #SLOTS(*)
+#LEN := *LENGTH(#CONTENT)
+IF #LEN = 0
+  ESCAPE ROUTINE
+END-IF
+*
+#CUR := ' '
+#CURLEN := 0
+FOR #I := 1 TO #LEN
+  #CH := SUBSTR(#CONTENT, #I, 1)
+  EXAMINE #UPPER FOR #CH GIVING POSITION #POS
+  IF #POS > 0
+    IF #CURLEN < 64
+      ADD 1 TO #CURLEN
+      SUBSTR(#CUR, #CURLEN, 1) := SUBSTR(#LOWER, #POS, 1)
+    END-IF
+  ELSE
+    EXAMINE #LOWER FOR #CH GIVING POSITION #POS
+    IF #POS > 0
+      IF #CURLEN < 64
+        ADD 1 TO #CURLEN
+        SUBSTR(#CUR, #CURLEN, 1) := #CH
+      END-IF
+    ELSE
+      IF #CURLEN > 0
+        PERFORM RECORD-WORD
+        #CUR := ' '
+        #CURLEN := 0
+      END-IF
+    END-IF
+  END-IF
+END-FOR
+IF #CURLEN > 0
+  PERFORM RECORD-WORD
+END-IF
+*
+IF #UNIQUE-WORDS > 0
+  FOR #I := 1 TO #UNIQUE-WORDS
+    #ORD(#I) := #I
+  END-FOR
+  COMPUTE #GAP = #UNIQUE-WORDS / 2
+  REPEAT WHILE #GAP >= 1
+    FOR #I := #GAP + 1 TO #UNIQUE-WORDS
+      #V := #ORD(#I)
+      #J := #I
+      REPEAT WHILE #J > #GAP
+        #A := #ORD(#J - #GAP)
+        #B := #V
+        #SWAP := FALSE
+        IF #COUNTS(#A) < #COUNTS(#B)
+          #SWAP := TRUE
+        ELSE
+          IF #COUNTS(#A) = #COUNTS(#B) AND #WORDS(#A) > #WORDS(#B)
+            #SWAP := TRUE
+          END-IF
+        END-IF
+        IF NOT #SWAP
+          ESCAPE BOTTOM
+        END-IF
+        #ORD(#J) := #ORD(#J - #GAP)
+        SUBTRACT #GAP FROM #J
+      END-REPEAT
+      #ORD(#J) := #V
+    END-FOR
+    COMPUTE #GAP = #GAP / 2
+  END-REPEAT
+*
+  #LIM := #TOP-N
+  IF #UNIQUE-WORDS < #LIM
+    #LIM := #UNIQUE-WORDS
+  END-IF
+  IF #LIM > 0
+    EXPAND ARRAY #OUT-WORDS TO (1:#LIM)
+    EXPAND ARRAY #OUT-COUNTS TO (1:#LIM)
+    FOR #I := 1 TO #LIM
+      #OUT-WORDS(#I) := #WORDS(#ORD(#I))
+      #OUT-COUNTS(#I) := #COUNTS(#ORD(#I))
+    END-FOR
+    #OUT-LEN := #LIM
+  END-IF
+END-IF
+*
+DEFINE SUBROUTINE RECORD-WORD
+  ADD 1 TO #TOTAL-WORDS
+  #HASH := 5381
+  FOR #J := 1 TO #CURLEN
+    #CH := SUBSTR(#CUR, #J, 1)
+    EXAMINE #LOWER FOR #CH GIVING POSITION #POS
+    COMPUTE #HASH = #HASH * 33 + #POS + 96
+    IF #HASH >= 2147483647
+      DIVIDE 2147483647 INTO #HASH REMAINDER #HASH
+    END-IF
+  END-FOR
+  DIVIDE #TABLE-CAP INTO #HASH REMAINDER #IDX
+  ADD 1 TO #IDX
+  #PLACED := FALSE
+  REPEAT WHILE NOT #PLACED
+    #SLOT := #SLOTS(#IDX)
+    IF #SLOT = 0
+      ADD 1 TO #UNIQUE-WORDS
+      #WORDS(#UNIQUE-WORDS) := #CUR
+      #COUNTS(#UNIQUE-WORDS) := 1
+      #SLOTS(#IDX) := #UNIQUE-WORDS
+      #PLACED := TRUE
+    ELSE
+      IF #WORDS(#SLOT) = #CUR
+        ADD 1 TO #COUNTS(#SLOT)
+        #PLACED := TRUE
+      ELSE
+        ADD 1 TO #IDX
+        IF #IDX > #TABLE-CAP
+          #IDX := 1
+        END-IF
+      END-IF
+    END-IF
+  END-REPEAT
+END-SUBROUTINE
+*
+END

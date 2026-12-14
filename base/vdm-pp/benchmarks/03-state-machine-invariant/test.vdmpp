@@ -1,0 +1,24 @@
+class Test
+
+operations
+
+  public Run: () ==> bool
+  Run() == (
+    dcl proto: Code := new Code();
+    dcl ok: bool := proto.IsSafe();
+    proto.Request1();
+    ok := ok and proto.IsSafe();
+    proto.Request2();
+    ok := ok and proto.IsSafe();
+    proto.Enter2();
+    ok := ok and proto.IsSafe();
+    proto.Exit2();
+    ok := ok and proto.IsSafe();
+    proto.Enter1();
+    ok := ok and proto.IsSafe();
+    proto.Exit1();
+    ok := ok and proto.IsSafe();
+    return ok;
+  );
+
+end Test

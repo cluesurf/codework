@@ -1,0 +1,46 @@
+MODULE PetersonMutex
+VAR
+  flag1 : boolean;
+  flag2 : boolean;
+  turn  : {1, 2};
+  pc1   : {idle, wait, cs};
+  pc2   : {idle, wait, cs};
+  sel   : {1, 2};
+ASSIGN
+  init(flag1) := FALSE;
+  init(flag2) := FALSE;
+  init(turn)  := 1;
+  init(pc1)   := idle;
+  init(pc2)   := idle;
+
+  next(flag1) := case
+    sel = 1 & pc1 = idle : TRUE;
+    sel = 1 & pc1 = cs   : FALSE;
+    TRUE                 : flag1;
+  esac;
+
+  next(flag2) := case
+    sel = 2 & pc2 = idle : TRUE;
+    sel = 2 & pc2 = cs   : FALSE;
+    TRUE                 : flag2;
+  esac;
+
+  next(turn) := case
+    sel = 1 & pc1 = idle : 2;
+    sel = 2 & pc2 = idle : 1;
+    TRUE                 : turn;
+  esac;
+
+  next(pc1) := case
+    sel = 1 & pc1 = idle                       : wait;
+    sel = 1 & pc1 = wait & (!flag2 | turn = 1) : cs;
+    sel = 1 & pc1 = cs                         : idle;
+    TRUE                                       : pc1;
+  esac;
+
+  next(pc2) := case
+    sel = 2 & pc2 = idle                       : wait;
+    sel = 2 & pc2 = wait & (!flag1 | turn = 2) : cs;
+    sel = 2 & pc2 = cs                         : idle;
+    TRUE                                       : pc2;
+  esac;

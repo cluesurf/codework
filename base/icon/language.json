@@ -1,0 +1,12 @@
+{
+  "slug": "icon",
+  "name": "Icon",
+  "category": "standard",
+  "tags": ["single_threaded", "garbage_collected", "bytecode", "standard_library"],
+  "entry": "test.icn",
+  "codeEntry": "code.icn",
+  "testEntry": "test.icn",
+  "versionCommand": ["icont", "-V"],
+  "buildCommand": ["icont", "-s", "-o", "{artifact}", "{source}", "{code}"],
+  "runCommand": ["{artifact}"]
+}

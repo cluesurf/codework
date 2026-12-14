@@ -1,0 +1,21 @@
+{
+  "slug": "dartmouth-basic",
+  "name": "Dartmouth BASIC",
+  "category": "standard",
+  "tags": ["single_threaded", "manual_memory", "interpreted", "standard_library"],
+  "entry": "test.bas",
+  "codeEntry": "code.bas",
+  "testEntry": "test.bas",
+  "artifactFile": "program.bas",
+  "versionCommand": ["vintage-basic", "--version"],
+  "buildCommand": [
+    "sh",
+    "-c",
+    "cat \"$1\" \"$2\" > \"$3\"",
+    "sh",
+    "{source}",
+    "{code}",
+    "{artifact}"
+  ],
+  "runCommand": ["vintage-basic", "{artifact}"]
+}

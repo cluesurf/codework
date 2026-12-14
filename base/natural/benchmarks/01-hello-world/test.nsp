@@ -1,0 +1,14 @@
+* Harness program invoking CODE subprogram
+DEFINE DATA
+LOCAL
+  1 #MESSAGE    (A32)
+  1 #ITERATIONS (I4) INIT <1>
+  1 #I          (I4)
+END-DEFINE
+*
+FOR #I := 1 TO #ITERATIONS
+  CALLNAT 'CODE' #MESSAGE
+END-FOR
+*
+WRITE NOTITLE NOHDR #MESSAGE
+END

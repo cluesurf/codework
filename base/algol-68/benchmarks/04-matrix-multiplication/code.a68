@@ -1,0 +1,31 @@
+MODE MAT SUMMARY = STRUCT(INT size, REAL trace, REAL total sum, REAL c00, REAL cmid, REAL cnn);
+
+PROC multiply matrices = (INT n, [,]REAL a, [,]REAL b) MAT SUMMARY:
+BEGIN
+  [1:n, 1:n]REAL c;
+  FOR i TO n DO
+    FOR j TO n DO
+      c[i, j] := 0.0
+    OD
+  OD;
+
+  FOR i TO n DO
+    FOR k TO n DO
+      REAL aik = a[i, k];
+      FOR j TO n DO
+        c[i, j] +:= aik * b[k, j]
+      OD
+    OD
+  OD;
+
+  REAL trace val := 0.0;
+  REAL total sum := 0.0;
+  FOR i TO n DO
+    trace val +:= c[i, i];
+    FOR j TO n DO
+      total sum +:= c[i, j]
+    OD
+  OD;
+  INT mid = (n OVER 2) + 1;
+  (n, trace val, total sum, c[1, 1], c[mid, mid], c[n, n])
+END

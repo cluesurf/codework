@@ -1,0 +1,4 @@
+include "code.csp"
+
+assert STOP [T= CHECK_INSERT \ {ok}
+assert CHECK_INSERT :[deadlock free [F]]

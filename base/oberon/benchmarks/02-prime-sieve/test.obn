@@ -1,0 +1,58 @@
+MODULE test;
+
+IMPORT code, Args, Out;
+
+VAR
+  arg: ARRAY 64 OF CHAR;
+  limit, iterations, i, res: INTEGER;
+  sawLimit: BOOLEAN;
+  result: code.SieveResult;
+
+PROCEDURE ParseInt (s: ARRAY OF CHAR): INTEGER;
+VAR
+  idx, val, d: INTEGER;
+BEGIN
+  val := 0;
+  idx := 0;
+  WHILE s[idx] # 0X DO
+    d := ORD(s[idx]) - ORD("0");
+    IF (d >= 0) & (d <= 9) THEN
+      val := val * 10 + d
+    END;
+    INC(idx)
+  END;
+  RETURN val
+END ParseInt;
+
+BEGIN
+  limit := 1000000;
+  iterations := 1;
+  sawLimit := FALSE;
+  i := 0;
+  WHILE i < Args.count DO
+    Args.Get(i, arg, res);
+    IF (arg = "--iterations") & (i + 1 < Args.count) THEN
+      Args.Get(i + 1, arg, res);
+      iterations := ParseInt(arg);
+      IF iterations < 1 THEN iterations := 1 END;
+      INC(i, 2)
+    ELSIF ~sawLimit THEN
+      limit := ParseInt(arg);
+      sawLimit := TRUE;
+      INC(i)
+    ELSE
+      INC(i)
+    END
+  END;
+
+  FOR i := 1 TO iterations DO
+    code.SievePrimes(limit, result)
+  END;
+
+  Out.Int(result.count, 0);
+  Out.Char(" ");
+  Out.Int(result.lastPrime, 0);
+  Out.Char(" ");
+  Out.Int(result.sum, 0);
+  Out.Ln
+END test.

@@ -1,0 +1,179 @@
+Class WordFrequency;
+Begin
+  Integer TotalWords;
+  Integer UniqueWords;
+  Integer TableCap;
+  Integer MaxEntries;
+
+  Integer Procedure HashText(t, cap);
+  Text t;
+  Integer cap;
+  Begin
+    Integer h, i;
+    h := 5381;
+    t.SetPos(1);
+    For i := 1 Step 1 Until t.Length Do
+    Begin
+      h := Mod(Abs(h * 33 + Rank(t.GetChar)), cap);
+    End;
+    HashText := h;
+  End;
+
+  Procedure AnalyzeFile(path, topN);
+  Text path;
+  Integer topN;
+  Begin
+    Ref(InFile) f;
+    Text line, current;
+    Integer i, j, k, ch, code, limit;
+    TableCap := 131072;
+    MaxEntries := 65536;
+    TotalWords := 0;
+    UniqueWords := 0;
+
+    Begin
+      Integer Array slots(0:TableCap - 1);
+      Text Array words(1:MaxEntries);
+      Integer Array counts(1:MaxEntries);
+      Integer Array order(1:MaxEntries);
+      Integer Array scratch(1:MaxEntries);
+
+      Boolean Procedure LessEntry(a, b);
+      Integer a, b;
+      Begin
+        If counts(a) <> counts(b) Then
+          LessEntry := counts(a) > counts(b)
+        Else
+          LessEntry := words(a) < words(b);
+      End;
+
+      Procedure MergeSort(lo, hi);
+      Integer lo, hi;
+      Begin
+        Integer mid, left, right, dst, idx;
+        If lo < hi Then
+        Begin
+          mid := (lo + hi) // 2;
+          MergeSort(lo, mid);
+          MergeSort(mid + 1, hi);
+          left := lo;
+          right := mid + 1;
+          dst := lo;
+          While left <= mid And right <= hi Do
+          Begin
+            If LessEntry(order(left), order(right)) Then
+            Begin
+              scratch(dst) := order(left);
+              left := left + 1;
+            End
+            Else
+            Begin
+              scratch(dst) := order(right);
+              right := right + 1;
+            End;
+            dst := dst + 1;
+          End;
+          While left <= mid Do
+          Begin
+            scratch(dst) := order(left);
+            left := left + 1;
+            dst := dst + 1;
+          End;
+          While right <= hi Do
+          Begin
+            scratch(dst) := order(right);
+            right := right + 1;
+            dst := dst + 1;
+          End;
+          For idx := lo Step 1 Until hi Do
+            order(idx) := scratch(idx);
+        End;
+      End;
+
+      Procedure RecordWord(w);
+      Text w;
+      Begin
+        Integer idx, s;
+        Boolean placed;
+        TotalWords := TotalWords + 1;
+        idx := HashText(w, TableCap);
+        placed := False;
+        While Not placed Do
+        Begin
+          s := slots(idx);
+          If s = 0 Then
+          Begin
+            UniqueWords := UniqueWords + 1;
+            words(UniqueWords) :- Copy(w);
+            counts(UniqueWords) := 1;
+            slots(idx) := UniqueWords;
+            placed := True;
+          End
+          Else If words(s) = w Then
+          Begin
+            counts(s) := counts(s) + 1;
+            placed := True;
+          End
+          Else
+          Begin
+            idx := idx + 1;
+            If idx >= TableCap Then idx := 0;
+          End;
+        End;
+      End;
+
+      For i := 0 Step 1 Until TableCap - 1 Do
+        slots(i) := 0;
+
+      f :- New InFile(path);
+      f.Open(Blanks(4096));
+      While Not f.EndFile Do
+      Begin
+        f.InImage;
+        line :- f.Image.Strip;
+        current :- Notext;
+        line.SetPos(1);
+        While line.More Do
+        Begin
+          code := Rank(line.GetChar);
+          If code >= 65 And code <= 90 Then
+            current :- current & Char(code + 32)
+          Else If code >= 97 And code <= 122 Then
+            current :- current & Char(code)
+          Else If current.Length > 0 Then
+          Begin
+            RecordWord(current);
+            current :- Notext;
+          End;
+        End;
+        If current.Length > 0 Then
+          RecordWord(current);
+      End;
+      f.Close;
+
+      If UniqueWords > 0 Then
+      Begin
+        For i := 1 Step 1 Until UniqueWords Do
+          order(i) := i;
+        If UniqueWords > 1 Then
+          MergeSort(1, UniqueWords);
+
+        limit := If topN < UniqueWords Then topN Else UniqueWords;
+        For i := 1 Step 1 Until limit Do
+        Begin
+          j := order(i);
+          OutText(words(j));
+          OutText(" ");
+          OutInt(counts(j), 0);
+          OutImage;
+        End;
+      End;
+
+      OutText("total ");
+      OutInt(TotalWords, 0);
+      OutText(" unique ");
+      OutInt(UniqueWords, 0);
+      OutImage;
+    End;
+  End;
+End;

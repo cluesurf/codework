@@ -1,0 +1,69 @@
+(* Phase encoding: 0 = Idle, 1 = Waiting, 2 = Critical *)
+(* Owner encoding: 0 = Nobody, 1 = First, 2 = Second *)
+
+*D Phase
+  Phase == {p:ℕ | p < 3}
+
+*D Owner
+  Owner == {o:ℕ | o < 3}
+
+*D ProtocolState
+  ProtocolState == Phase × Phase × Owner
+
+*D Action
+  Action == {a:ℕ | a < 6}
+
+*D initial_state
+  initial_state == <0, 0, 0>
+
+*D safety_invariant
+  safety_invariant(s) ==
+    let <p1, p2, owner> = s in
+      (p1 = 2 ⇒ owner = 1) ∧ (p2 = 2 ⇒ owner = 2)
+
+*D mutual_exclusion
+  mutual_exclusion(s) ==
+    let <p1, p2, owner> = s in
+      ¬(p1 = 2 ∧ p2 = 2)
+
+*D step_action
+  step_action(s; action) ==
+    let <p1, p2, owner> = s in
+      if action =z 0 then (if p1 =z 0 then <1, p2, owner> else s)
+      else if action =z 1 then (if (p1 =z 1) ∧b (owner =z 0) then <2, p2, 1> else s)
+      else if action =z 2 then (if (p1 =z 2) ∧b (owner =z 1) then <0, p2, 0> else s)
+      else if action =z 3 then (if p2 =z 0 then <p1, 1, owner> else s)
+      else if action =z 4 then (if (p2 =z 1) ∧b (owner =z 0) then <p1, 2, 2> else s)
+      else if action =z 5 then (if (p2 =z 2) ∧b (owner =z 2) then <p1, 0, 0> else s)
+      else s
+
+*D run_trace
+  run_trace(s; actions) ==
+    (list_ind(actions; λst. st; action, rest, rec.
+      λst. rec(step_action(st; action))))(s)
+
+*T invariant_implies_mutex
+  ⊢ ∀s:ProtocolState. safety_invariant(s) ⇒ mutual_exclusion(s)
+  BY D 0 THEN Unfold `safety_invariant` 0 THEN Unfold `mutual_exclusion` 0 THEN Auto
+
+*T initial_invariant
+  ⊢ safety_invariant(initial_state)
+  BY Unfold `initial_state` 0 THEN Unfold `safety_invariant` 0 THEN Auto
+
+*T step_preserves_invariant
+  ⊢ ∀s:ProtocolState. ∀a:Action.
+      safety_invariant(s) ⇒ safety_invariant(step_action(s; a))
+  BY D 0 THEN D 0 THEN CasesOn `a` THEN Unfold `step_action` 0 THEN Auto
+
+*T trace_preserves_invariant
+  ⊢ ∀actions:Action List. ∀s:ProtocolState.
+      safety_invariant(s) ⇒ safety_invariant(run_trace(s; actions))
+  BY ListInd 1 THENA [Auto; InstLemma `step_preserves_invariant` [2; 1] THEN Auto]
+
+*T reachable_mutual_exclusion
+  ⊢ ∀actions:Action List. mutual_exclusion(run_trace(initial_state; actions))
+  BY D 0
+     THEN InstLemma `initial_invariant` []
+     THEN InstLemma `trace_preserves_invariant` [1; initial_state]
+     THEN InstLemma `invariant_implies_mutex` [run_trace(initial_state; 1)]
+     THEN Auto

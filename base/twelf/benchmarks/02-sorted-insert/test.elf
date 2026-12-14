@@ -1,0 +1,11 @@
+n1 : nat = s z.
+n3 : nat = s (s (s z)).
+n5 : nat = s (s (s (s (s z)))).
+
+sample : natlist = cons n1 (cons n5 nil).
+
+%solve sample-sorted : sorted sample.
+%solve verify-insert : insert n3 sample (cons n1 (cons n3 (cons n5 nil))).
+%solve verify-sorted-out : sorted (cons n1 (cons n3 (cons n5 nil))).
+%solve verify-member-new : member n3 (cons n1 (cons n3 (cons n5 nil))).
+%solve verify-member-old : member n5 (cons n1 (cons n3 (cons n5 nil))).

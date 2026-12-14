@@ -1,0 +1,31 @@
+# Parsing Expression Grammar for RFC 8259 JSON
+
+Json      <- Ws Value Ws !.
+
+Value     <- Object
+           / Array
+           / String
+           / Number
+           / 'true'
+           / 'false'
+           / 'null'
+
+Object    <- '{' Ws (Member (Ws ',' Ws Member)* Ws)? '}'
+Member    <- String Ws ':' Ws Value
+
+Array     <- '[' Ws (Value (Ws ',' Ws Value)* Ws)? ']'
+
+String    <- '"' Char* '"'
+Char      <- '\\' Escape
+           / !["\\\000-\037] .
+Escape    <- ["\\/bfnrt]
+           / 'u' Hex Hex Hex Hex
+
+Number    <- '-'? IntPart FracPart? ExpPart?
+IntPart   <- '0' !Digit / [1-9] Digit*
+FracPart  <- '.' Digit+
+ExpPart   <- [eE] [+-]? Digit+
+
+Digit     <- [0-9]
+Hex       <- [0-9A-Fa-f]
+Ws        <- [ \t\r\n]*

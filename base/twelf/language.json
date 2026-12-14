@@ -1,0 +1,19 @@
+{
+  "slug": "twelf",
+  "name": "Twelf",
+  "category": "standard",
+  "domainPack": "pack-formal",
+  "tags": ["logical_framework", "logic", "dependently_typed", "theorem_proving", "garbage_collected", "standard_library"],
+  "entry": "test.elf",
+  "codeEntry": "code.elf",
+  "testEntry": "test.elf",
+  "versionCommand": ["sh", "-c", "printf 'version\\nquit\\n' | twelf-server"],
+  "runCommand": [
+    "sh",
+    "-c",
+    "cp \"$1/code.elf\" \"$1/test.elf\" \"$2/\" && printf 'code.elf\\ntest.elf\\n' > \"$2/sources.cfg\" && printf 'Config.read %s/sources.cfg\\nConfig.load\\nquit\\n' \"$2\" | twelf-server",
+    "sh",
+    "{benchmarkDirectory}",
+    "{buildDirectory}"
+  ]
+}

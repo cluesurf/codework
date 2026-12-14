@@ -1,0 +1,12 @@
+{
+  "slug": "nuprl",
+  "name": "Nuprl",
+  "category": "standard",
+  "domainPack": "pack-formal",
+  "tags": ["theorem_proving", "constructive_type_theory", "dependently_typed", "refinement", "garbage_collected", "standard_library"],
+  "entry": "test.prl",
+  "codeEntry": "code.prl",
+  "testEntry": "test.prl",
+  "versionCommand": ["nuprl", "--version"],
+  "runCommand": ["nuprl", "--check", "{code}", "{source}"]
+}

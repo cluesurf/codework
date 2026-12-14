@@ -1,0 +1,65 @@
+process MutexArbiter;
+  dcl flag1, flag2 Boolean := false;
+  dcl inCS1, inCS2 Boolean := false;
+  dcl turn Integer := 1;
+
+  start;
+    task flag1 := false, flag2 := false, inCS1 := false, inCS2 := false, turn := 1;
+    nextstate Idle;
+
+  state Idle;
+    input Request1;
+      task flag1 := true, turn := 2;
+      decision (not flag2) or (turn = 1);
+        (true):
+          task inCS1 := true;
+          output StateReport(inCS1, inCS2);
+          nextstate Owner1;
+        (false):
+          nextstate Idle;
+      enddecision;
+    input Request2;
+      task flag2 := true, turn := 1;
+      decision (not flag1) or (turn = 2);
+        (true):
+          task inCS2 := true;
+          output StateReport(inCS1, inCS2);
+          nextstate Owner2;
+        (false):
+          nextstate Idle;
+      enddecision;
+
+  state Owner1;
+    input Request2;
+      task flag2 := true, turn := 1;
+      output StateReport(inCS1, inCS2);
+      nextstate Owner1;
+    input Release1;
+      task inCS1 := false, flag1 := false;
+      decision flag2;
+        (true):
+          task inCS2 := true;
+          output StateReport(inCS1, inCS2);
+          nextstate Owner2;
+        (false):
+          output StateReport(inCS1, inCS2);
+          nextstate Idle;
+      enddecision;
+
+  state Owner2;
+    input Request1;
+      task flag1 := true, turn := 2;
+      output StateReport(inCS1, inCS2);
+      nextstate Owner2;
+    input Release2;
+      task inCS2 := false, flag2 := false;
+      decision flag1;
+        (true):
+          task inCS1 := true;
+          output StateReport(inCS1, inCS2);
+          nextstate Owner1;
+        (false):
+          output StateReport(inCS1, inCS2);
+          nextstate Idle;
+      enddecision;
+endprocess MutexArbiter;

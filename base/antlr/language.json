@@ -1,0 +1,12 @@
+{
+  "slug": "antlr",
+  "name": "ANTLR",
+  "category": "standard",
+  "domainPack": "pack-grammar-logic",
+  "tags": ["declarative", "grammar", "all_star", "garbage_collected", "jit", "single_threaded", "external_dependencies"],
+  "entry": "test.sh",
+  "codeEntry": "code.g4",
+  "testEntry": "test.sh",
+  "versionCommand": ["antlr4", "-version"],
+  "runCommand": ["sh", "{source}", "{code}", "{buildDirectory}"]
+}

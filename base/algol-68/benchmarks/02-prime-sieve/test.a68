@@ -1,0 +1,43 @@
+BEGIN
+  PR read "code.a68" PR;
+
+  PROC parse int = (STRING s) INT:
+  BEGIN
+    INT val := 0;
+    FOR i FROM LWB s TO UPB s DO
+      INT d = ABS s[i] - ABS "0";
+      IF d >= 0 AND d <= 9 THEN
+        val := val * 10 + d
+      FI
+    OD;
+    val
+  END;
+
+  INT limit := 1000000;
+  INT iterations := 1;
+  BOOL saw limit := FALSE;
+  INT idx := 1;
+  WHILE idx <= argc DO
+    STRING arg = argv(idx);
+    IF arg = "--iterations" AND idx < argc THEN
+      iterations := parse int(argv(idx + 1));
+      idx +:= 2
+    ELIF arg = "--" THEN
+      idx +:= 1
+    ELIF NOT saw limit THEN
+      limit := parse int(arg);
+      saw limit := TRUE;
+      idx +:= 1
+    ELSE
+      idx +:= 1
+    FI
+  OD;
+
+  IF iterations < 1 THEN iterations := 1 FI;
+  SIEVE RESULT res := (LENG 0, LENG 0, LENG 0);
+  TO iterations DO
+    res := sieve primes(limit)
+  OD;
+
+  print((whole(count OF res, 0), " ", whole(last prime OF res, 0), " ", whole(sum OF res, 0), new line))
+END

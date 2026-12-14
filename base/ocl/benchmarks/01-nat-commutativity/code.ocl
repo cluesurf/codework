@@ -1,0 +1,17 @@
+package formal
+
+context NatArith
+def: addNat(a : Integer, b : Integer) : Integer =
+  if a <= 0 then
+    b
+  else
+    1 + addNat(a - 1, b)
+  endif
+
+def: rightIdentity(a : Integer) : Boolean =
+  addNat(a, 0) = a
+
+def: commutative(a : Integer, b : Integer) : Boolean =
+  addNat(a, b) = addNat(b, a)
+
+endpackage

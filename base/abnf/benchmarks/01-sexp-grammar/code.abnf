@@ -1,0 +1,27 @@
+; RFC 5234 ABNF for Codework Benchmark 06 S-expressions
+
+program = opt-ws expr opt-ws
+
+expr = number / identifier / list-expr
+
+list-expr = %x28 opt-ws list-form opt-ws %x29
+
+list-form = kw-neg req-ws expr
+          / bin-op req-ws expr req-ws expr
+          / kw-let req-ws identifier req-ws expr req-ws expr
+          / kw-call req-ws identifier 1*( req-ws expr )
+
+; Case-sensitive keywords per RFC 5234 hex encoding
+kw-neg = %x6e.65.67
+kw-let = %x6c.65.74
+kw-call = %x63.61.6c.6c
+
+bin-op = %x2b / %x2d / %x2a / %x2f
+
+number = [ %x2d ] 1*DIGIT [ %x2e 1*DIGIT ]
+
+identifier = ( ALPHA / %x5f ) *( ALPHA / DIGIT / %x5f )
+
+opt-ws = *( SP / HTAB / CR / LF )
+
+req-ws = 1*( SP / HTAB / CR / LF )

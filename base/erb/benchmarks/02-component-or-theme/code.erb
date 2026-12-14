@@ -1,0 +1,18 @@
+<section class="run-panel" data-theme="<%= h(theme) %>" data-state="<%= runs.empty? ? "empty" : "populated" %>">
+<% if runs.empty? -%>
+  <div class="empty-state">
+    <span>No benchmark runs recorded</span>
+    <span class="status-badge" data-status="empty">empty</span>
+  </div>
+<% else -%>
+  <ul class="run-list">
+<% runs.each do |run| -%>
+    <li class="run-item">
+      <span><%= h(run[:language]) %></span>
+      <span class="numeric"><%= format_integer(run[:median_microseconds]) %> us</span>
+      <span class="status-badge" data-status="<%= h(run[:status]) %>"><%= h(run[:status]) %></span>
+    </li>
+<% end -%>
+  </ul>
+<% end -%>
+</section>

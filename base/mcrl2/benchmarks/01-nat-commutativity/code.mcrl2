@@ -1,0 +1,34 @@
+sort UNat = struct zero | succ(UNat);
+
+map
+  add : UNat # UNat -> UNat;
+  toUNat : Nat -> UNat;
+
+var
+  x, y : UNat;
+  n : Nat;
+
+eqn
+  add(zero, y) = y;
+  add(succ(x), y) = succ(add(x, y));
+  toUNat(0) = zero;
+  (n > 0) -> toUNat(n) = succ(toUNat(Int2Nat(n - 1)));
+
+act
+  ok, bad;
+
+proc
+  CheckPairs(a, b : Nat) =
+    (a <= 6 && b <= 6) ->
+      (
+        (add(toUNat(a), zero) == toUNat(a) &&
+         add(toUNat(a), toUNat(b)) == add(toUNat(b), toUNat(a)))
+          -> ok . (
+               (b < 6) -> CheckPairs(a, b + 1)
+                       <> ((a < 6) -> CheckPairs(a + 1, 0) <> ok . delta)
+             )
+          <> bad . delta
+      );
+
+init
+  CheckPairs(0, 0);

@@ -1,0 +1,22 @@
+{
+  "slug": "flex",
+  "name": "Flex",
+  "category": "standard",
+  "domainPack": "pack-grammar-logic",
+  "tags": ["declarative", "lexer", "dfa", "aot", "manual_memory", "single_threaded", "standard_library"],
+  "entry": "test.c",
+  "codeEntry": "code.l",
+  "testEntry": "test.c",
+  "versionCommand": ["flex", "--version"],
+  "buildCommand": [
+    "sh",
+    "-c",
+    "flex --header-file=\"$1/lexer.h\" -o \"$1/lexer.c\" \"$2\" && cc -O2 -I\"$1\" \"$1/lexer.c\" \"$3\" -o \"$4\"",
+    "sh",
+    "{buildDirectory}",
+    "{code}",
+    "{source}",
+    "{artifact}"
+  ],
+  "runCommand": ["{artifact}"]
+}

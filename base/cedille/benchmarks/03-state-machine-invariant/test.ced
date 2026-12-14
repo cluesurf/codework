@@ -1,0 +1,19 @@
+module test.
+
+import code.
+
+sampleTrace : ActionList =
+  actCons requestOne
+    (actCons enterOne
+      (actCons requestTwo
+        (actCons leaveOne
+          (actCons enterTwo endTrace)))).
+
+finalState : ProtocolState = runTrace initialState sampleTrace.
+
+verifyFinalState : { finalState ≃ mkState idle critical second } = β.
+
+verifyFinalInvariant : { safetyInvariant finalState ≃ cTrue } = β.
+
+verifyFinalMutex : { mutualExclusion finalState ≃ cTrue }
+  = invariantImpliesMutex finalState verifyFinalInvariant.

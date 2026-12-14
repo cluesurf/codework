@@ -1,0 +1,11 @@
+class Test
+
+operations
+
+  public Run: () ==> bool
+  Run() ==
+    return
+      (forall a in set {0,...,8} & Code`RightIdentity(a)) and
+      (forall a in set {0,...,8}, b in set {0,...,8} & Code`Commutative(a, b));
+
+end Test

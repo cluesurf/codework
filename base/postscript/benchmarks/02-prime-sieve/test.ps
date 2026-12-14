@@ -1,0 +1,37 @@
+%!PS-Adobe-3.0
+% Harness for PostScript prime sieve
+CODE run
+
+/limit 1000000 def
+/iterations 1 def
+/saw_limit false def
+/i 0 def
+{
+  i ARGUMENTS length ge { exit } if
+  /arg ARGUMENTS i get def
+  arg (--iterations) eq {
+    i 1 add ARGUMENTS length lt {
+      /iterations ARGUMENTS i 1 add get cvi def
+      /i i 2 add def
+    } {
+      /i i 1 add def
+    } ifelse
+  } {
+    saw_limit not {
+      /limit arg cvi def
+      /saw_limit true def
+    } if
+    /i i 1 add def
+  } ifelse
+} loop
+iterations 1 lt { /iterations 1 def } if
+
+/res [ 0 0 0 0 ] def
+iterations {
+  /res limit sieve_primes def
+} repeat
+
+res 0 get 32 string cvs print ( ) print
+res 1 get 32 string cvs print ( ) print
+res 2 get res 3 get format_split_sum print (\n) print
+flush

@@ -1,0 +1,18 @@
+#include "code.smv"
+
+MODULE main
+VAR
+  x0  : 0..3;
+  x1  : 0..3;
+  x2  : 0..3;
+  key : 0..3;
+  ins : sorted_insert(x0, x1, x2, key);
+INIT
+  (x0 <= x1) & (x1 <= x2)
+ASSIGN
+  next(x0)  := x0;
+  next(x1)  := x1;
+  next(x2)  := x2;
+  next(key) := key;
+
+SPEC AG (ins.is_sorted & ins.count_preserved)

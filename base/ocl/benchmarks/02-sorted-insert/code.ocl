@@ -1,0 +1,46 @@
+package formal
+
+context SortedList
+def: isSorted(xs : Sequence(Integer)) : Boolean =
+  if xs->size() <= 1 then
+    true
+  else
+    Sequence{1..(xs->size() - 1)}->forAll(i | xs->at(i) <= xs->at(i + 1))
+  endif
+
+def: countOf(xs : Sequence(Integer), target : Integer) : Integer =
+  xs->count(target)
+
+def: insertSorted(xs : Sequence(Integer), key : Integer) : Sequence(Integer) =
+  if xs->isEmpty() then
+    Sequence{key}
+  else
+    if key <= xs->first() then
+      xs->prepend(key)
+    else
+      insertSorted(xs->subSequence(2, xs->size()), key)->prepend(xs->first())
+    endif
+  endif
+
+def: preservesMembership(
+  xs : Sequence(Integer),
+  key : Integer,
+  ys : Sequence(Integer)
+) : Boolean =
+  ys->size() = xs->size() + 1 and
+  ys->asBag() = xs->asBag()->including(key)
+
+inv itemsSorted:
+  self.isSorted(self.items)
+
+context SortedList::insert(key : Integer)
+pre inputSorted:
+  self.isSorted(self.items)
+post outputSorted:
+  self.isSorted(self.items)
+post outputLength:
+  self.items->size() = self.items@pre->size() + 1
+post outputMembership:
+  self.items->asBag() = self.items@pre->asBag()->including(key)
+
+endpackage

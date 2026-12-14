@@ -1,0 +1,22 @@
+{
+  "slug": "ragel",
+  "name": "Ragel",
+  "category": "standard",
+  "domainPack": "pack-grammar-logic",
+  "tags": ["declarative", "state_machine", "dfa", "aot", "manual_memory", "single_threaded", "standard_library"],
+  "entry": "test.c",
+  "codeEntry": "code.rl",
+  "testEntry": "test.c",
+  "versionCommand": ["ragel", "--version"],
+  "buildCommand": [
+    "sh",
+    "-c",
+    "ragel -C -o \"$1/code.c\" \"$2\" && cc -O2 \"$1/code.c\" \"$3\" -o \"$4\"",
+    "sh",
+    "{buildDirectory}",
+    "{code}",
+    "{source}",
+    "{artifact}"
+  ],
+  "runCommand": ["{artifact}"]
+}

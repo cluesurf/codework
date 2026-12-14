@@ -1,0 +1,74 @@
+%!PS-Adobe-3.0
+% Dense i-k-j matrix multiplication in PostScript
+/multiply_matrices {
+  16 dict begin
+    /b exch def
+    /a exch def
+    /n exch def
+    /total n n mul def
+    /c total array def
+    0 1 total 1 sub { c exch 0.0 put } for
+
+    0 1 n 1 sub {
+      /i exch def
+      /row_i i n mul def
+      0 1 n 1 sub {
+        /k exch def
+        /aik a row_i k add get def
+        /row_k k n mul def
+        0 1 n 1 sub {
+          /j exch def
+          /pos row_i j add def
+          c pos c pos get aik b row_k j add get mul add put
+        } for
+      } for
+    } for
+
+    /trace_val 0.0 def
+    /sum_val 0.0 def
+    0 1 n 1 sub {
+      /i exch def
+      /trace_val trace_val c i n mul i add get add def
+      /row_i i n mul def
+      0 1 n 1 sub {
+        /j exch def
+        /sum_val sum_val c row_i j add get add def
+      } for
+    } for
+
+    /mid n 2 idiv def
+    [ n trace_val sum_val c 0 get c mid n mul mid add get c total 1 sub get ]
+  end
+} def
+
+/format_fixed6 {
+  8 dict begin
+    /val exch def
+    /sign_str () def
+    val 0.0 lt {
+      /sign_str (-) def
+      /val val neg def
+    } if
+    /scaled val 0.0000005 add def
+    /wp scaled truncate cvi def
+    /fp scaled wp sub 1000000.0 mul truncate cvi def
+    /ws wp 32 string cvs def
+    /fs fp 32 string cvs def
+    /pad 6 fs length sub def
+    /out sign_str length ws length add 1 add 6 add string def
+    /cursor 0 def
+    out cursor sign_str putinterval
+    /cursor cursor sign_str length add def
+    out cursor ws putinterval
+    /cursor cursor ws length add def
+    out cursor 46 put
+    /cursor cursor 1 add def
+    0 1 pad 1 sub {
+      pop
+      out cursor 48 put
+      /cursor cursor 1 add def
+    } for
+    out cursor fs putinterval
+    out
+  end
+} def

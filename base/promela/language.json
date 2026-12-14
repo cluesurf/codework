@@ -1,0 +1,12 @@
+{
+  "slug": "promela",
+  "name": "Promela",
+  "category": "standard",
+  "domainPack": "pack-formal",
+  "tags": ["formal_specification", "concurrent", "model_checking", "imperative", "standard_library"],
+  "entry": "test.pml",
+  "codeEntry": "code.pml",
+  "testEntry": "test.pml",
+  "versionCommand": ["spin", "-V"],
+  "runCommand": ["spin", "-run", "-safety", "{source}"]
+}

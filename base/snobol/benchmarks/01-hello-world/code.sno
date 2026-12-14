@@ -1,0 +1,5 @@
+* Pure hello-world function in SNOBOL4
+        DEFINE('HELLO_WORLD()')                         :(HELLO_END)
+HELLO_WORLD
+        HELLO_WORLD = 'Hello, world!'                   :(RETURN)
+HELLO_END

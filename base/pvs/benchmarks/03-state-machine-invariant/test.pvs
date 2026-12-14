@@ -1,0 +1,20 @@
+test: THEORY
+BEGIN
+  IMPORTING code
+
+  final_state: protocol_state = (#
+    process_one := Idle,
+    process_two := Critical,
+    lock_owner := Second
+  #)
+
+  verify_trace_reachable: LEMMA
+    reachable_in(5, final_state)
+
+  verify_trace_mutex: LEMMA
+    mutual_exclusion(final_state)
+
+  verify_initial_mutex: LEMMA
+    mutual_exclusion(initial_state)
+
+END test

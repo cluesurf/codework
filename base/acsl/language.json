@@ -1,0 +1,12 @@
+{
+  "slug": "acsl",
+  "name": "ACSL",
+  "category": "standard",
+  "domainPack": "pack-formal",
+  "tags": ["design_by_contract", "deductive_verification", "systems", "manual_memory", "standard_library"],
+  "entry": "test.c",
+  "codeEntry": "code.h",
+  "testEntry": "test.c",
+  "versionCommand": ["frama-c", "-version"],
+  "runCommand": ["frama-c", "-wp", "-wp-rte", "{source}"]
+}

@@ -1,0 +1,23 @@
+%article.benchmark-card
+  %header
+    %h1= title
+    %p.constraint= constraint
+  %table.benchmark-table
+    %thead
+      %tr
+        %th Language
+        %th.numeric{style: "text-align: right"} Median (us)
+        %th.numeric{style: "text-align: right"} Peak Memory (KB)
+        %th Status
+    %tbody
+      - rows.each do |row|
+        %tr
+          %td= row[:language]
+          %td.numeric{style: "text-align: right"}= format_integer(row[:median_microseconds])
+          %td.numeric{style: "text-align: right"}= format_integer(row[:peak_memory_kilobytes])
+          %td= row[:status]
+  %pre.benchmark-code
+    %code= code_snippet
+  %p.benchmark-math
+    %math{display: "block"}
+      %mtext= formula

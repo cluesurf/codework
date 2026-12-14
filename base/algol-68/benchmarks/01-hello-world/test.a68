@@ -1,0 +1,14 @@
+BEGIN
+  PR read "code.a68" PR;
+  INT iterations := 1;
+  FOR i FROM 1 TO argc DO
+    IF argv(i) = "--iterations" AND i < argc THEN
+      iterations := whole value(argv(i + 1))
+    FI
+  OD;
+  STRING msg := "";
+  TO iterations DO
+    msg := hello world
+  OD;
+  print((msg, new line))
+END

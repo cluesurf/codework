@@ -1,0 +1,39 @@
+MODE SIEVE RESULT = STRUCT(LONG INT count, LONG INT last prime, LONG INT sum);
+
+PROC sieve primes = (INT limit) SIEVE RESULT:
+BEGIN
+  IF limit < 2 THEN
+    (LENG 0, LENG 0, LENG 0)
+  ELSE
+    [0:limit]BOOL is prime;
+    is prime[0] := FALSE;
+    is prime[1] := FALSE;
+    FOR n FROM 2 TO limit DO
+      is prime[n] := TRUE
+    OD;
+
+    INT p := 2;
+    WHILE p * p <= limit DO
+      IF is prime[p] THEN
+        INT m := p * p;
+        WHILE m <= limit DO
+          is prime[m] := FALSE;
+          m +:= p
+        OD
+      FI;
+      p +:= 1
+    OD;
+
+    LONG INT count := LENG 0;
+    LONG INT last prime := LENG 0;
+    LONG INT total := LENG 0;
+    FOR n FROM 2 TO limit DO
+      IF is prime[n] THEN
+        count +:= LENG 1;
+        last prime := LENG n;
+        total +:= LENG n
+      FI
+    OD;
+    (count, last prime, total)
+  FI
+END
