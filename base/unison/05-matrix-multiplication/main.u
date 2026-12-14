@@ -1,0 +1,135 @@
+pow10 : Nat -> Nat
+pow10 n =
+  if n == 0 then 1
+  else 10 * pow10 (Nat.drop n 1)
+
+zeroPad : Nat -> Text
+zeroPad n =
+  if n == 0 then ""
+  else "0" ++ zeroPad (Nat.drop n 1)
+
+padLeftZero : Text -> Nat -> Text
+padLeftZero s width =
+  len = Text.size s
+  if len >= width then s
+  else zeroPad (Nat.drop width len) ++ s
+
+formatFixed : Float -> Nat -> Text
+formatFixed x decimals =
+  scaleNat = pow10 decimals
+  scale = Nat.toFloat scaleNat
+  neg = x < 0.0
+  absX = if neg then 0.0 - x else x
+  scaled = Int.abs (Float.truncate (Float.floor (absX * scale + 0.5)))
+  intPart = scaled / scaleNat
+  fracPart = Nat.mod scaled scaleNat
+  sign = if neg && scaled != 0 then "-" else ""
+  sign ++ Nat.toText intPart ++ "." ++ padLeftZero (Nat.toText fracPart) decimals
+
+isWsChar : Char -> Boolean
+isWsChar c = c == ?  || c == ?\t || c == ?\n || c == ?\r
+
+splitWhitespace : Text -> [Text]
+splitWhitespace s =
+  go cs cur acc = match cs with
+    [] ->
+      res = match cur with
+        [] -> acc
+        _ -> fromCharList (List.reverse cur) +: acc
+      List.reverse res
+    c +: rest ->
+      if isWsChar c then
+        nextAcc = match cur with
+          [] -> acc
+          _ -> fromCharList (List.reverse cur) +: acc
+        go rest [] nextAcc
+      else
+        go rest (c +: cur) acc
+  go (toCharList s) [] []
+
+main : '{IO, Exception} ()
+main = do
+  args = !getArgs
+  filePath = match args with
+    p +: _ -> p
+    [] -> Exception.raise (Generic.failure "Usage: program <input_file>" ())
+
+  content = readFileUtf8 (FilePath.FilePath filePath)
+  tokens = splitWhitespace content
+  (nText, restTokens) = match tokens with
+    h +: t -> (h, t)
+    [] -> Exception.raise (Generic.failure "Empty matrix file" ())
+
+  n = match Nat.fromText nText with
+    Some v | v >= 1 -> v
+    _ -> Exception.raise (Generic.failure "Invalid matrix size" ())
+
+  count = n * n
+  aTokens = List.take count restTokens
+  bTokens = List.take count (List.drop count restTokens)
+
+  if List.size aTokens < count || List.size bTokens < count then
+    Exception.raise (Generic.failure "Insufficient matrix entries" ())
+  else ()
+
+  (trace, totalSum, c00, cmid, clast) = Scope.run do
+    a = mutable.Array.of 0.0 count
+    b = mutable.Array.of 0.0 count
+    c = mutable.Array.of 0.0 count
+
+    fillArr arr idx xs = match xs with
+      [] -> ()
+      t +: rest ->
+        v = match Float.fromText t with
+          Some f -> f
+          None -> Exception.raise (Generic.failure "Invalid float" t)
+        mutable.Array.write arr idx v
+        fillArr arr (idx + 1) rest
+
+    fillArr a 0 aTokens
+    fillArr b 0 bTokens
+
+    loopJ iRow kRow aik j =
+      if j < n then
+        idx = iRow + j
+        prev = mutable.Array.read c idx
+        bkj = mutable.Array.read b (kRow + j)
+        mutable.Array.write c idx (prev + aik * bkj)
+        loopJ iRow kRow aik (j + 1)
+      else ()
+
+    loopK iRow k =
+      if k < n then
+        aik = mutable.Array.read a (iRow + k)
+        loopJ iRow (k * n) aik 0
+        loopK iRow (k + 1)
+      else ()
+
+    loopI i =
+      if i < n then
+        loopK (i * n) 0
+        loopI (i + 1)
+      else ()
+
+    loopI 0
+
+    sumTrace i acc =
+      if i >= n then acc
+      else sumTrace (i + 1) (acc + mutable.Array.read c (i * n + i))
+
+    sumAll i acc =
+      if i >= count then acc
+      else sumAll (i + 1) (acc + mutable.Array.read c i)
+
+    mid = n / 2
+    ( sumTrace 0 0.0
+    , sumAll 0 0.0
+    , mutable.Array.read c 0
+    , mutable.Array.read c (mid * n + mid)
+    , mutable.Array.read c (Nat.drop count 1)
+    )
+
+  printLine ("size " ++ Nat.toText n)
+  printLine ("trace " ++ formatFixed trace 6)
+  printLine ("sum " ++ formatFixed totalSum 6)
+  printLine ("corners " ++ formatFixed c00 6 ++ " " ++ formatFixed cmid 6 ++ " " ++ formatFixed clast 6)

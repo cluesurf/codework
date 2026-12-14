@@ -1,0 +1,10 @@
+{
+  "slug": "c3",
+  "name": "C3",
+  "category": "standard",
+  "tags": ["multithreaded", "manual_memory", "aot", "standard_library"],
+  "entry": "main.c3",
+  "versionCommand": ["c3c", "--version"],
+  "buildCommand": ["c3c", "compile", "-O3", "-o", "{artifact}", "{source}"],
+  "runCommand": ["{artifact}"]
+}

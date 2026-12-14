@@ -1,0 +1,82 @@
+readAllBytes : Text ->{IO, Exception} Bytes
+readAllBytes pathText =
+  hdl = open (FilePath.FilePath pathText) FileMode.Read
+  go acc =
+    if Handle.isEOF hdl then acc
+    else
+      chunk = Handle.getSomeBytes hdl 65536
+      go (acc Bytes.++ chunk)
+  res = catch '(go Bytes.empty)
+  Handle.close hdl
+  match res with
+    Left failure -> Exception.raise failure
+    Right bs -> bs
+
+mergeEntries : [(Text, Nat)] -> [(Text, Nat)] -> [(Text, Nat)]
+mergeEntries xs ys = match (xs, ys) with
+  ([], _) -> ys
+  (_, []) -> xs
+  (x +: xr, y +: yr) ->
+    (wx, cx) = x
+    (wy, cy) = y
+    before = if cx != cy then cx > cy else wx < wy
+    if before then x +: mergeEntries xr ys
+    else y +: mergeEntries xs yr
+
+sortEntries : [(Text, Nat)] -> [(Text, Nat)]
+sortEntries xs =
+  n = List.size xs
+  if n <= 1 then xs
+  else
+    half = n / 2
+    left = List.take half xs
+    right = List.drop half xs
+    mergeEntries (sortEntries left) (sortEntries right)
+
+main : '{IO, Exception} ()
+main = do
+  args = !getArgs
+  (filePath, topN) = match args with
+    p +: t +: _ -> (p, Optional.getOrElse 10 (Nat.fromText (Text.trim t)))
+    p +: _ -> (p, 10)
+    [] -> Exception.raise (Generic.failure "Usage: program <input_file> [top_n]" ())
+
+  raw = readAllBytes filePath
+  len = Bytes.size raw
+
+  scan : Nat -> [Char] -> Map Text Nat -> Nat -> (Map Text Nat, Nat)
+  scan idx revChars counts total =
+    flush currentCounts currentTotal =
+      match revChars with
+        [] -> (currentCounts, currentTotal)
+        _ ->
+          word = fromCharList (List.reverse revChars)
+          prev = Optional.getOrElse 0 (Map.get word currentCounts)
+          (Map.insert word (prev + 1) currentCounts, currentTotal + 1)
+    if idx >= len then flush counts total
+    else
+      b = Optional.getOrElse 0 (Bytes.at idx raw)
+      if b >= 65 && b <= 90 then
+        c = Char.fromNat (b + 32)
+        scan (idx + 1) (c +: revChars) counts total
+      else if b >= 97 && b <= 122 then
+        c = Char.fromNat b
+        scan (idx + 1) (c +: revChars) counts total
+      else
+        (nextCounts, nextTotal) = flush counts total
+        scan (idx + 1) [] nextCounts nextTotal
+
+  (counts, totalWords) = scan 0 [] Map.empty 0
+  uniqueWords = Map.size counts
+  sorted = sortEntries (Map.toList counts)
+  limit = Nat.min topN uniqueWords
+
+  printEntries : [(Text, Nat)] ->{IO, Exception} ()
+  printEntries = cases
+    [] -> ()
+    (w, c) +: rest ->
+      printLine (w ++ " " ++ Nat.toText c)
+      printEntries rest
+
+  printEntries (List.take limit sorted)
+  printLine ("total " ++ Nat.toText totalWords ++ " unique " ++ Nat.toText uniqueWords)
