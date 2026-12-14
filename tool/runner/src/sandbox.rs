@@ -294,6 +294,32 @@ pub fn build_scrubbed_environment(scratch_directory: &Path) -> Vec<String> {
         }
     }
 
+    // Because HOME is redirected to an empty ephemeral scratch directory,
+    // point read-only toolchain managers (rustup, cargo, elan, bun, deno, opam)
+    // explicitly to their existing read-only subdirectories under the real HOME
+    // without ever exposing the real HOME root or sensitive dotfiles.
+    if let Ok(real_home) = std::env::var("HOME") {
+        let home_path = Path::new(&real_home);
+        for (env_key, subfolder) in [
+            ("RUSTUP_HOME", ".rustup"),
+            ("CARGO_HOME", ".cargo"),
+            ("ELAN_HOME", ".elan"),
+            ("BUN_INSTALL", ".bun"),
+            ("DENO_INSTALL", ".deno"),
+            ("OPAMROOT", ".opam"),
+            ("DOTNET_ROOT", ".dotnet"),
+        ] {
+            if seen_keys.contains(env_key) {
+                continue;
+            }
+            let candidate = home_path.join(subfolder);
+            if candidate.is_dir() {
+                entries.push(format!("{env_key}={}", candidate.to_string_lossy()));
+                seen_keys.insert(env_key);
+            }
+        }
+    }
+
     entries
 }
 
