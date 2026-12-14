@@ -1,0 +1,10 @@
+func totalChars(words []string) int {
+	total := 0
+	for word in words {
+		total += len(word)
+	}
+	return total
+}
+
+println totalChars(["ant", "bear", "cat"])
+println totalChars([]string{})

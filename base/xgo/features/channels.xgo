@@ -1,0 +1,8 @@
+channel := make(chan int)
+
+go func() {
+	channel <- 21
+}()
+
+received := <-channel
+println received * 2

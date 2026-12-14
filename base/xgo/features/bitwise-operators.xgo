@@ -1,0 +1,9 @@
+maskA := 0b1100
+maskB := 0b1010
+
+andResult := maskA & maskB
+orResult := maskA | maskB
+xorResult := maskA ^ maskB
+notResult := (^maskA) & 0b1111
+
+println andResult, orResult, xorResult, notResult

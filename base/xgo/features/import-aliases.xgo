@@ -1,0 +1,11 @@
+import (
+	jsonParser "demo/json/parser"
+	tomlParser "demo/toml/parser"
+)
+
+// Both imported packages declare package parser and export Parse(input string) string.
+parseJson := jsonParser.Parse
+parseToml := tomlParser.Parse
+
+println parseJson("{}")
+println parseToml("a = 1")

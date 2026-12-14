@@ -1,0 +1,9 @@
+numbers := [1, 2, 3]
+doubled := [value * 2 for value <- numbers]
+total := 0
+for value in doubled {
+	total += value
+}
+
+println doubled
+println total

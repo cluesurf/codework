@@ -1,0 +1,7 @@
+// Cross-compile with zero external sysroot:
+// GOOS=linux GOARCH=amd64 xgo build -o hello-linux .
+// GOOS=darwin GOARCH=arm64 xgo build -o hello-macos .
+
+const greeting = "Hello, Ada!"
+
+println greeting

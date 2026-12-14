@@ -1,0 +1,13 @@
+import "math/big"
+
+const precisionBits = 200
+
+numerator := new(big.Float).SetPrec(precisionBits).SetInt64(1)
+denominator := new(big.Float).SetPrec(precisionBits).SetInt64(7)
+quotient := new(big.Float).SetPrec(precisionBits).Quo(numerator, denominator)
+
+two := new(big.Float).SetPrec(precisionBits).SetInt64(2)
+rootTwo := new(big.Float).SetPrec(precisionBits).Sqrt(two)
+
+println quotient.Text('f', 50)
+println rootTwo.Text('f', 30)

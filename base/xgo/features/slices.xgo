@@ -1,0 +1,12 @@
+func sumSlice(values []int) int {
+	total := 0
+	for value in values {
+		total += value
+	}
+	return total
+}
+
+items := [10, 20, 30, 40, 50]
+middle := items[1:4]
+println middle
+println sumSlice(middle)

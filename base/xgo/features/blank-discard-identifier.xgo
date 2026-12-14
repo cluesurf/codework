@@ -1,0 +1,11 @@
+func splitPair[A any, B any](pair (A, B)) (A, B) {
+	return pair.0, pair.1
+}
+
+func secondValue[A any, B any](pair (A, B)) B {
+	_, kept := splitPair(pair)
+	return kept
+}
+
+println secondValue((10, 42))
+println secondValue(("skip", "keep"))

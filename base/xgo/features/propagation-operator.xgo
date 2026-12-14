@@ -1,0 +1,21 @@
+import (
+	"errors"
+	"strconv"
+)
+
+func parsePort(raw string) (int, error) {
+	port, failure := strconv.Atoi(raw)
+	if failure != nil {
+		return 0, errors.New("invalid port")
+	}
+	return port, nil
+}
+
+func sumPorts(first string, second string) (int, error) {
+	return parsePort(first)? + parsePort(second)?, nil
+}
+
+total, failure := sumPorts("8000", "80")
+println total, failure
+total, failure = sumPorts("bad", "80")
+println total, failure

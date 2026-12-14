@@ -1,0 +1,10 @@
+func sumAll(values ...int) int {
+	total := 0
+	for value in values {
+		total += value
+	}
+	return total
+}
+
+println sumAll(1, 2, 3, 4)
+println sumAll()

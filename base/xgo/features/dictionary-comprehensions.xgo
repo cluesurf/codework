@@ -1,0 +1,6 @@
+func oddSquares(numbers []int) map[int]int {
+	return {value: value * value for value <- numbers, value%2 != 0}
+}
+
+squares := oddSquares([1, 2, 3, 4, 5])
+println squares

@@ -1,0 +1,15 @@
+func recordSign(value int, log *[]string) {
+	if value > 0 {
+		*log = append(*log, "pos")
+	} else if value == 0 {
+		*log = append(*log, "zero")
+	} else {
+		*log = append(*log, "neg")
+	}
+}
+
+var log []string
+recordSign(4, &log)
+recordSign(0, &log)
+recordSign(-9, &log)
+println log

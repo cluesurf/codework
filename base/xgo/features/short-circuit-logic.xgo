@@ -1,0 +1,14 @@
+probeCount := 0
+
+func safeDivides(divisor int, dividend int) bool {
+	return divisor != 0 && dividend%divisor == 0
+}
+
+func probeSideEffect() bool {
+	probeCount++
+	return true
+}
+
+println safeDivides(0, 10)
+println true || probeSideEffect()
+println probeCount

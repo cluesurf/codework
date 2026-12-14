@@ -1,0 +1,18 @@
+func find(grid [][]int, target int) (int, int) {
+	foundRow, foundColumn := -1, -1
+outer:
+	for row, line := range grid {
+		for column, value := range line {
+			if value == target {
+				foundRow, foundColumn = row, column
+				break outer
+			}
+		}
+	}
+	return foundRow, foundColumn
+}
+
+row, column := find([[1, 2, 3], [4, 5, 6]], 5)
+println row, column
+row, column = find([[1, 2], [3, 4]], 9)
+println row, column

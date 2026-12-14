@@ -1,0 +1,17 @@
+import "fmt"
+
+func safeCall(triggerPanic bool) (status string) {
+	status = "ok"
+	defer func() {
+		if recovered := recover(); recovered != nil {
+			status = fmt.Sprintf("recovered: %v", recovered)
+		}
+	}()
+	if triggerPanic {
+		panic("boom")
+	}
+	return status
+}
+
+println safeCall(false)
+println safeCall(true)

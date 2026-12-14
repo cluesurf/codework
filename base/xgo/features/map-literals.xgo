@@ -1,0 +1,12 @@
+ports := {
+	"http":  80,
+	"https": 443,
+	"ssh":   22,
+}
+
+func lookupPort(service string) int {
+	return ports[service]
+}
+
+println lookupPort("https")
+println lookupPort("ssh")

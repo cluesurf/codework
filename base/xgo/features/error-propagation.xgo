@@ -1,0 +1,25 @@
+import (
+	"errors"
+	"strconv"
+)
+
+func parsePort(raw string) (int, error) {
+	return strconv.Atoi(raw)
+}
+
+func checkPrivileged(port int) (int, error) {
+	if port < 1024 {
+		return 0, errors.New("privileged port")
+	}
+	return port, nil
+}
+
+func openPort(raw string) (int, error) {
+	port := parsePort(raw)?
+	return checkPrivileged(port)
+}
+
+port, failure := openPort("8080")
+println port, failure
+port, failure = openPort("80")
+println port, failure

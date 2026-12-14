@@ -1,0 +1,7 @@
+func inspectPrimes() (int, int, int) {
+	primes := [2, 3, 5, 7, 11]
+	return len(primes), primes[0], primes[len(primes)-1]
+}
+
+count, first, last := inspectPrimes()
+println count, first, last

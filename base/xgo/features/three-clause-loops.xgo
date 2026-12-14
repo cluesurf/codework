@@ -1,0 +1,10 @@
+func sumPowersBelow(limit int) int {
+	total := 0
+	for power := 1; power < limit; power *= 2 {
+		total += power
+	}
+	return total
+}
+
+println sumPowersBelow(100)
+println sumPowersBelow(10)

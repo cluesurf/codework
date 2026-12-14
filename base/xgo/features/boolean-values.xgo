@@ -1,0 +1,11 @@
+import "fmt"
+
+isReady := true
+hasError := false
+
+canProceed := isReady && !hasError
+isBlocked := !isReady || hasError
+// Passing an integer like 1 where a bool is required is a compile-time type error.
+println canProceed, isBlocked
+println false || (3 > 5)
+println fmt.Sprintf("%T", isReady)

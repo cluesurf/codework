@@ -1,0 +1,14 @@
+func selectReadyChannel() string {
+	channelA := make(chan string, 1)
+	channelB := make(chan string, 1)
+	channelA <- "readyA"
+
+	select {
+	case message := <-channelA:
+		return message
+	case message := <-channelB:
+		return message
+	}
+}
+
+println selectReadyChannel()

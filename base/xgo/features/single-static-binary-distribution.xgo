@@ -1,0 +1,7 @@
+// Build a statically linked executable with zero shared-library dependencies:
+// CGO_ENABLED=0 xgo build -o hello .
+// ldd ./hello
+
+const greeting = "Hello, Ada!"
+
+println greeting

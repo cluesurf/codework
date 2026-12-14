@@ -1,0 +1,17 @@
+func addOne(value int) int {
+	return value + 1
+}
+
+func square(value int) int {
+	return value * value
+}
+
+func applyAll(steps []func(int) int, initial int) int {
+	current := initial
+	for step in steps {
+		current = step(current)
+	}
+	return current
+}
+
+println applyAll([addOne, square], 3)

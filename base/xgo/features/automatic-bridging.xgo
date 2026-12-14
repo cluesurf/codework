@@ -1,0 +1,16 @@
+import "c"
+
+func bridgedLength(text string) int {
+	return int(c.Strlen(c.AllocaCStr(text)))
+}
+
+func bridgedUpper(text string) string {
+	result := make([]byte, len(text))
+	for index := 0; index < len(text); index++ {
+		result[index] = byte(c.Toupper(c.Int(text[index])))
+	}
+	return string(result)
+}
+
+println bridgedLength("hello")
+println bridgedUpper("hello")

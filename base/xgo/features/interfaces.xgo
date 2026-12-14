@@ -1,0 +1,12 @@
+type Greeter interface {
+	greet(name string) string
+}
+
+type FriendlyGreeter struct{}
+
+func (FriendlyGreeter) greet(name string) string {
+	return "Hello, " + name + "!"
+}
+
+var greeter Greeter = FriendlyGreeter{}
+println greeter.greet("Ada")

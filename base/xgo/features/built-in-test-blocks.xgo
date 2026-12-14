@@ -1,0 +1,11 @@
+// Run with: xgo test (XGo test classfiles *_test.xgo expose t directly).
+func add(first int, second int) int {
+	return first + second
+}
+
+t.run "adds integers", t => {
+	result := add(2, 3)
+	if result != 5 {
+		t.fatal "expected 5, got", result
+	}
+}

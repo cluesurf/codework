@@ -1,0 +1,10 @@
+import "math"
+
+type Point2D = (float64, float64)
+
+func manhattan(point Point2D) float64 {
+	return math.Abs(point.0) + math.Abs(point.1)
+}
+
+raw := (3.0, 4.0)
+println manhattan(raw)

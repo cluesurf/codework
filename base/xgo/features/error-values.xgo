@@ -1,0 +1,20 @@
+import "errors"
+
+var errDivByZero = errors.New("#DIV/0!")
+
+func divide(numerator int, denominator int) (int, error) {
+	if denominator == 0 {
+		return 0, errDivByZero
+	}
+	return numerator / denominator, nil
+}
+
+func evaluate(divisor int) (int, error) {
+	quotient := divide(10, divisor)?
+	return quotient + 5, nil
+}
+
+value, failure := evaluate(5)
+println value, failure
+value, failure = evaluate(0)
+println value, failure

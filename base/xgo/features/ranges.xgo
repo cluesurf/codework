@@ -1,0 +1,9 @@
+func sumEvenRange(start int, stop int, step int) int {
+	total := 0
+	for value in start:stop+1:step {
+		total += value
+	}
+	return total
+}
+
+println sumEvenRange(2, 10, 2)

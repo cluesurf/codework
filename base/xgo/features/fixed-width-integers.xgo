@@ -1,0 +1,9 @@
+import "unsafe"
+
+var small int8 = 127
+var port uint16 = 65535
+var counter int64 = 1_000_000_000_000
+
+println small, unsafe.Sizeof(small)
+println port, unsafe.Sizeof(port)
+println counter, unsafe.Sizeof(counter)

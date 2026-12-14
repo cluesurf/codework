@@ -1,0 +1,13 @@
+var base = 10
+
+func addBase(value int) int {
+	return value + base
+}
+
+func callWithLocalBase() int {
+	base := 100
+	_ = base
+	return addBase(5)
+}
+
+println callWithLocalBase()

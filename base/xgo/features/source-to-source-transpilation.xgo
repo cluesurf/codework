@@ -1,0 +1,9 @@
+// Transpile XGo into readable Go source (xgo_autogen.go) and execute it:
+// xgo go .
+// go run .
+
+func greet(name string) string {
+	return "Hello, " + name + "!"
+}
+
+println greet("Ada")

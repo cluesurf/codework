@@ -1,0 +1,17 @@
+type Counter struct {
+	count int
+}
+
+func (counter Counter) incrementCopy() {
+	counter.count++
+}
+
+func (counter *Counter) incrementInPlace() {
+	counter.count++
+}
+
+counter := Counter{count: 0}
+counter.incrementCopy()
+println counter.count
+counter.incrementInPlace()
+println counter.count

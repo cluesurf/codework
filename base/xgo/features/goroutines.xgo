@@ -1,0 +1,14 @@
+func partialSum(start int, end int, results chan<- int) {
+	total := 0
+	for value := start; value <= end; value++ {
+		total += value
+	}
+	results <- total
+}
+
+results := make(chan int, 2)
+go partialSum(1, 5, results)
+go partialSum(6, 10, results)
+
+combined := <-results + <-results
+println combined

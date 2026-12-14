@@ -1,0 +1,11 @@
+func halvings(value int) int {
+	steps := 0
+	for value > 1 {
+		value /= 2
+		steps++
+	}
+	return steps
+}
+
+println halvings(16)
+println halvings(1)

@@ -1,0 +1,18 @@
+type Labeled interface {
+	Label() string
+}
+
+type Product struct {
+	label string
+	price int
+}
+
+func (product Product) Label() string {
+	return product.label
+}
+
+func printLabel(item Labeled) string {
+	return "Label is " + item.Label()
+}
+
+println printLabel(Product{label: "Tea", price: 5})

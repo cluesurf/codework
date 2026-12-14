@@ -1,0 +1,7 @@
+func swap(first int, second int) (int, int) {
+	first, second = second, first
+	return first, second
+}
+
+left, right := swap(1, 2)
+println left, right

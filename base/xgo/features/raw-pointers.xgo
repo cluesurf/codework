@@ -1,0 +1,7 @@
+import "unsafe"
+
+count := 10
+rawPointer := unsafe.Pointer(&count)
+*(*int)(rawPointer) = 25
+
+println count

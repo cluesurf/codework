@@ -1,0 +1,7 @@
+// The official XGo language server (xgolsp) reports hover signature:
+// func greet(name string) string
+func greet(name string) string {
+	return "Hello, " + name + "!"
+}
+
+println greet("Ada")

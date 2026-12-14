@@ -1,0 +1,25 @@
+import "sync/atomic"
+
+type Session struct {
+	id int
+}
+
+var ticks atomic.Int64
+done := make(chan struct{})
+
+go func() {
+	for {
+		select {
+		case <-done:
+			return
+		default:
+			ticks.Add(1)
+		}
+	}
+}()
+
+for index := 0; index < 100000; index++ {
+	_ = &Session{id: index}
+}
+close(done)
+println ticks.Load() >= 0

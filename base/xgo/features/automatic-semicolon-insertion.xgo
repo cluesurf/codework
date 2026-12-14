@@ -1,0 +1,8 @@
+func formatTotal(price int, tax int) int {
+	subtotal := price
+	total := subtotal + tax
+	return total
+}
+
+println formatTotal(100, 8)
+println formatTotal(25, 0)

@@ -1,0 +1,15 @@
+func readAt(numbers [3]int, index int) int {
+	return numbers[index]
+}
+
+func safeReadAt(numbers [3]int, index int) (value int, trapped any) {
+	defer func() {
+		trapped = recover()
+	}()
+	return readAt(numbers, index), nil
+}
+
+numbers := [3]int{10, 20, 30}
+println readAt(numbers, 2)
+_, boundsError := safeReadAt(numbers, 5)
+println boundsError

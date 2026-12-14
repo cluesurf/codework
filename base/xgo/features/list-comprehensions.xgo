@@ -1,0 +1,5 @@
+func evenSquares(limit int) []int {
+	return [value * value for value <- 1:limit+1, value%2 == 0]
+}
+
+println evenSquares(10)

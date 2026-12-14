@@ -1,0 +1,11 @@
+func factorial(limit int) bigint {
+	var result bigint = 1r
+	for factor := 2; factor <= limit; factor++ {
+		result *= bigint(factor)
+	}
+	return result
+}
+
+var power bigint = 1r << 100
+println power
+println factorial(30)

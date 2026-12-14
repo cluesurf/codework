@@ -1,0 +1,24 @@
+import "runtime"
+
+type Node struct {
+	value string
+	next  *Node
+}
+
+func makeOrphanCycle() {
+	orphanA := &Node{value: "orphanA"}
+	orphanB := &Node{value: "orphanB", next: orphanA}
+	orphanA.next = orphanB
+}
+
+head := &Node{
+	value: "head",
+	next: &Node{
+		value: "middle",
+		next:  &Node{value: "tail"},
+	},
+}
+
+makeOrphanCycle()
+runtime.GC()
+println head.next.next.value

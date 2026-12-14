@@ -1,0 +1,13 @@
+import "fmt"
+
+type Book struct {
+	title string
+	pages int
+}
+
+func summarize(book Book) string {
+	return fmt.Sprintf("%s (%d pages)", book.title, book.pages)
+}
+
+book := Book{title: "SICP", pages: 657}
+println summarize(book)

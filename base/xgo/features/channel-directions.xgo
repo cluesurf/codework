@@ -1,0 +1,15 @@
+func produce(sendOnly chan<- int, value int) {
+	sendOnly <- value
+}
+
+func consume(receiveOnly <-chan int) int {
+	return <-receiveOnly
+}
+
+func transferDirected(value int) int {
+	channel := make(chan int, 1)
+	produce(channel, value)
+	return consume(channel)
+}
+
+println transferDirected(42)

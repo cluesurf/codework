@@ -1,0 +1,9 @@
+func greet(name string, punctuation string?) string {
+	if punctuation == "" {
+		punctuation = "!"
+	}
+	return "Hello, " + name + punctuation
+}
+
+println greet("Ada")
+println greet("Ada", "?")

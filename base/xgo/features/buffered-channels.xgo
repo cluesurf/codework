@@ -1,0 +1,10 @@
+func sendAndDrainBuffered() []int {
+	channel := make(chan int, 2)
+	channel <- 10
+	channel <- 20
+	first := <-channel
+	second := <-channel
+	return [first, second]
+}
+
+println sendAndDrainBuffered()

@@ -1,0 +1,8 @@
+import "strings"
+
+address := `Line 1
+Line 2`
+
+lines := strings.Split(address, "\n")
+println len(lines)
+println address

@@ -1,0 +1,9 @@
+// Compile to WebAssembly:
+// GOOS=wasip1 GOARCH=wasm xgo build -buildmode=c-shared -o add.wasm .
+
+//go:wasmexport add
+func add(first int32, second int32) int32 {
+	return first + second
+}
+
+println add(20, 22)

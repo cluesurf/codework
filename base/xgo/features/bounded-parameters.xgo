@@ -1,0 +1,15 @@
+import "cmp"
+
+type Token struct{}
+
+func largest[T cmp.Ordered](first T, second T) T {
+	if first >= second {
+		return first
+	}
+	return second
+}
+
+println largest(7, 12)
+println largest("apple", "pear")
+// largest(Token{}, Token{}) fails at compile time: Token does not satisfy cmp.Ordered.
+_ = Token{}

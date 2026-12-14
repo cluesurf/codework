@@ -1,0 +1,12 @@
+import "math/cmplx"
+
+first := 3 + 4i
+second := 1 - 2i
+
+sum := first + second
+product := first * second
+magnitude := cmplx.Abs(first)
+
+println sum
+println product
+println magnitude

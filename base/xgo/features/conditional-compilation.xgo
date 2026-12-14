@@ -1,0 +1,8 @@
+//go:build !windows
+
+// Compiled on Unix targets; a sibling file tagged //go:build windows returns "\\".
+func platformSeparator() string {
+	return "/"
+}
+
+println platformSeparator()

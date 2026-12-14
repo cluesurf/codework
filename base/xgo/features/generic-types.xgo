@@ -1,0 +1,9 @@
+func firstOrDefault[T any](items []T, fallback T) T {
+	if len(items) == 0 {
+		return fallback
+	}
+	return items[0]
+}
+
+println firstOrDefault([10, 20], 0)
+println firstOrDefault([]string{}, "none")

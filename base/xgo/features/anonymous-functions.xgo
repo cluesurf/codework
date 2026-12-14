@@ -1,0 +1,9 @@
+func makeAdder(step int) func(int) int {
+	return func(value int) int {
+		return value + step
+	}
+}
+
+addFive := makeAdder(5)
+println addFive(7)
+println makeAdder(10)(3)

@@ -1,0 +1,13 @@
+func displayName(nickname *string) string {
+	if nickname == nil {
+		return "guest"
+	}
+	return *nickname
+}
+
+var nickname *string = nil
+println displayName(nickname)
+name := "Ada"
+println displayName(&name)
+empty := ""
+println displayName(&empty)
