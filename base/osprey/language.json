@@ -1,0 +1,30 @@
+{
+  "slug": "osprey",
+  "name": "Osprey",
+  "category": "standard",
+  "tags": [
+    "single_threaded",
+    "reference_counted",
+    "aot",
+    "native",
+    "functional",
+    "standard_library"
+  ],
+  "entry": "test.osp",
+  "codeEntry": "code.osp",
+  "testEntry": "test.osp",
+  "versionCommand": [
+    "osprey",
+    "--version"
+  ],
+  "buildCommand": [
+    "osprey",
+    "{source}",
+    "--compile",
+    "-o",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

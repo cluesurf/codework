@@ -1,0 +1,30 @@
+{
+  "slug": "sober",
+  "name": "Sober",
+  "category": "standard",
+  "tags": [
+    "multithreaded",
+    "arena_region",
+    "aot",
+    "native",
+    "deterministic",
+    "standard_library"
+  ],
+  "entry": "test.sober",
+  "codeEntry": "code.sober",
+  "testEntry": "test.sober",
+  "versionCommand": [
+    "sober",
+    "version"
+  ],
+  "buildCommand": [
+    "sober",
+    "build",
+    "-o",
+    "{artifact}",
+    "{source}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

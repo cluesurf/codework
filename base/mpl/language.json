@@ -1,0 +1,31 @@
+{
+  "slug": "mpl",
+  "name": "MPL",
+  "category": "dsl",
+  "tags": [
+    "single_threaded",
+    "declarative",
+    "deterministic",
+    "aot",
+    "native"
+  ],
+  "entry": "test.mpl",
+  "codeEntry": "code.mpl",
+  "testEntry": "test.mpl",
+  "versionCommand": [
+    "mplc",
+    "--version"
+  ],
+  "buildCommand": [
+    "mplc",
+    "build",
+    "{source}",
+    "-o",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "mplc",
+    "check",
+    "{source}"
+  ]
+}

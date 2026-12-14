@@ -1,0 +1,30 @@
+{
+  "slug": "rinzu",
+  "name": "Rinzu",
+  "category": "standard",
+  "tags": [
+    "multithreaded",
+    "garbage_collected",
+    "aot",
+    "jit",
+    "native",
+    "standard_library"
+  ],
+  "entry": "test.rinzu",
+  "codeEntry": "code.rinzu",
+  "testEntry": "test.rinzu",
+  "versionCommand": [
+    "rinzu",
+    "--version"
+  ],
+  "buildCommand": [
+    "rinzu",
+    "build",
+    "{source}",
+    "--output",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "slug": "neo",
+  "name": "Neo",
+  "category": "standard",
+  "tags": [
+    "multithreaded",
+    "ownership",
+    "aot",
+    "native",
+    "llvm",
+    "refinement_types"
+  ],
+  "entry": "test.neo",
+  "codeEntry": "code.neo",
+  "testEntry": "test.neo",
+  "versionCommand": [
+    "neo",
+    "--version"
+  ],
+  "buildCommand": [
+    "neo",
+    "build",
+    "{source}",
+    "-o",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "slug": "lux",
+  "name": "Lux",
+  "category": "specialized",
+  "tags": [
+    "gpu",
+    "shader",
+    "spirv",
+    "wgsl",
+    "autodiff"
+  ],
+  "entry": "test.lux",
+  "codeEntry": "code.lux",
+  "testEntry": "test.lux",
+  "versionCommand": [
+    "luxc",
+    "--version"
+  ],
+  "buildCommand": [
+    "luxc",
+    "{source}",
+    "-o",
+    "{buildDirectory}"
+  ],
+  "runCommand": [
+    "luxc",
+    "--debug-run",
+    "{source}"
+  ]
+}

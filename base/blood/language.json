@@ -1,0 +1,31 @@
+{
+  "slug": "blood",
+  "name": "Blood",
+  "category": "standard",
+  "tags": [
+    "systems",
+    "ownership",
+    "effects",
+    "refinement_types",
+    "aot",
+    "native",
+    "webassembly"
+  ],
+  "entry": "test.blood",
+  "codeEntry": "code.blood",
+  "testEntry": "test.blood",
+  "versionCommand": [
+    "blood",
+    "--version"
+  ],
+  "buildCommand": [
+    "blood",
+    "build",
+    "{source}",
+    "-o",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

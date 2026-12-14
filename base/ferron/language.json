@@ -1,0 +1,32 @@
+{
+  "slug": "ferron",
+  "name": "Ferron",
+  "category": "standard",
+  "tags": [
+    "reference_counted",
+    "actors",
+    "capabilities",
+    "aot",
+    "native",
+    "llvm",
+    "webassembly",
+    "self_hosting"
+  ],
+  "entry": "test.fer",
+  "codeEntry": "code.fer",
+  "testEntry": "test.fer",
+  "versionCommand": [
+    "ferron",
+    "--version"
+  ],
+  "buildCommand": [
+    "ferron",
+    "build",
+    "{source}",
+    "-o",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

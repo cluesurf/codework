@@ -1,0 +1,29 @@
+{
+  "slug": "crown",
+  "name": "Crown",
+  "category": "standard",
+  "tags": [
+    "multithreaded",
+    "ownership",
+    "aot",
+    "native",
+    "standard_library"
+  ],
+  "entry": "test.cwn",
+  "codeEntry": "code.cwn",
+  "testEntry": "test.cwn",
+  "versionCommand": [
+    "crown",
+    "--version"
+  ],
+  "buildCommand": [
+    "crown",
+    "build",
+    "{source}",
+    "-o",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "slug": "eshkol",
+  "name": "Eshkol",
+  "category": "standard",
+  "tags": [
+    "multithreaded",
+    "arena_region",
+    "aot",
+    "jit",
+    "native",
+    "functional",
+    "standard_library"
+  ],
+  "entry": "test.esk",
+  "codeEntry": "code.esk",
+  "testEntry": "test.esk",
+  "versionCommand": [
+    "eshkol-run",
+    "--version"
+  ],
+  "buildCommand": [
+    "eshkol-run",
+    "{source}",
+    "-o",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

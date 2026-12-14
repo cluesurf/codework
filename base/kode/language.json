@@ -1,0 +1,30 @@
+{
+  "slug": "kode",
+  "name": "Kode",
+  "category": "standard",
+  "tags": [
+    "multithreaded",
+    "reference_counted",
+    "aot",
+    "native",
+    "standard_library"
+  ],
+  "entry": "test.kode",
+  "codeEntry": "code.kode",
+  "testEntry": "test.kode",
+  "versionCommand": [
+    "kode",
+    "--version"
+  ],
+  "buildCommand": [
+    "kode",
+    "build",
+    "{source}",
+    "-o",
+    "{artifact}",
+    "--release"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

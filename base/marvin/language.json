@@ -1,0 +1,30 @@
+{
+  "slug": "marvin",
+  "name": "Marvin",
+  "category": "standard",
+  "tags": [
+    "multithreaded",
+    "arena_region",
+    "aot",
+    "native",
+    "deterministic",
+    "standard_library"
+  ],
+  "entry": "test.marv",
+  "codeEntry": "code.marv",
+  "testEntry": "test.marv",
+  "versionCommand": [
+    "marvin",
+    "--version"
+  ],
+  "buildCommand": [
+    "marvin",
+    "build",
+    "{source}",
+    "-o",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

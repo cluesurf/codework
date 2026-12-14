@@ -1,0 +1,24 @@
+{
+  "slug": "cql",
+  "name": "CQL",
+  "category": "dsl",
+  "tags": [
+    "single_threaded",
+    "declarative",
+    "deterministic",
+    "interpreted"
+  ],
+  "entry": "test.cql",
+  "codeEntry": "code.cql",
+  "testEntry": "test.cql",
+  "versionCommand": [
+    "java",
+    "-version"
+  ],
+  "runCommand": [
+    "java",
+    "-jar",
+    "cql.jar",
+    "{source}"
+  ]
+}

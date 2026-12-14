@@ -1,0 +1,31 @@
+{
+  "slug": "cocytus",
+  "name": "Cocytus",
+  "category": "esoteric",
+  "tags": [
+    "esolang",
+    "bytecode_vm",
+    "deterministic",
+    "self_hosting"
+  ],
+  "entry": "test.coc",
+  "codeEntry": "code.coc",
+  "testEntry": "test.coc",
+  "versionCommand": [
+    "cocytus",
+    "--version"
+  ],
+  "buildCommand": [
+    "cocytus",
+    "compile",
+    "{source}",
+    "-o",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "cocytus",
+    "run",
+    "{artifact}"
+  ],
+  "artifactFile": "program.cob"
+}

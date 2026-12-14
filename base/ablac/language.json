@@ -1,0 +1,29 @@
+{
+  "slug": "ablac",
+  "name": "Abla",
+  "category": "standard",
+  "tags": [
+    "multithreaded",
+    "ownership",
+    "aot",
+    "native",
+    "standard_library"
+  ],
+  "entry": "test.ab",
+  "codeEntry": "code.ab",
+  "testEntry": "test.ab",
+  "versionCommand": [
+    "ablac",
+    "--version"
+  ],
+  "buildCommand": [
+    "ablac",
+    "build",
+    "{source}",
+    "-o",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

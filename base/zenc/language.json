@@ -1,0 +1,30 @@
+{
+  "slug": "zenc",
+  "name": "Zen C",
+  "category": "standard",
+  "tags": [
+    "multithreaded",
+    "manual_memory",
+    "aot",
+    "jit",
+    "native",
+    "standard_library"
+  ],
+  "entry": "test.zc",
+  "codeEntry": "code.zc",
+  "testEntry": "test.zc",
+  "versionCommand": [
+    "zc",
+    "--version"
+  ],
+  "buildCommand": [
+    "zc",
+    "build",
+    "{source}",
+    "-o",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

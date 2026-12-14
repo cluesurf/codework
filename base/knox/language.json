@@ -1,0 +1,30 @@
+{
+  "slug": "knox",
+  "name": "Knox",
+  "category": "standard",
+  "tags": [
+    "webassembly",
+    "wasi",
+    "wasmtime",
+    "static"
+  ],
+  "entry": "test.kx",
+  "codeEntry": "code.kx",
+  "testEntry": "test.kx",
+  "versionCommand": [
+    "knox",
+    "--help"
+  ],
+  "buildCommand": [
+    "knox",
+    "build",
+    "--target",
+    "wasm-wasi",
+    "{source}"
+  ],
+  "runCommand": [
+    "knox",
+    "run",
+    "{source}"
+  ]
+}

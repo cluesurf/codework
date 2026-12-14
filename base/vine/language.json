@@ -1,0 +1,29 @@
+{
+  "slug": "vine",
+  "name": "Vine",
+  "category": "standard",
+  "tags": [
+    "interaction_nets",
+    "linear_types",
+    "vm",
+    "functional"
+  ],
+  "entry": "test.vi",
+  "codeEntry": "code.vi",
+  "testEntry": "test.vi",
+  "versionCommand": [
+    "vine",
+    "--version"
+  ],
+  "buildCommand": [
+    "vine",
+    "build",
+    "{source}"
+  ],
+  "runCommand": [
+    "vine",
+    "run",
+    "{source}",
+    "--no-stats"
+  ]
+}

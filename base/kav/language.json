@@ -1,0 +1,30 @@
+{
+  "slug": "kav",
+  "name": "Kav",
+  "category": "standard",
+  "tags": [
+    "functional",
+    "systems",
+    "linear_types",
+    "indexed_types",
+    "aot",
+    "native",
+    "qbe"
+  ],
+  "entry": "test.kav",
+  "codeEntry": "code.kav",
+  "testEntry": "test.kav",
+  "versionCommand": [
+    "kav",
+    "-h"
+  ],
+  "buildCommand": [
+    "kav",
+    "-o",
+    "{artifact}",
+    "{source}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

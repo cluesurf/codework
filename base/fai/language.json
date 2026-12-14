@@ -1,0 +1,30 @@
+{
+  "slug": "fai",
+  "name": "Fai",
+  "category": "standard",
+  "tags": [
+    "single_threaded",
+    "reference_counted",
+    "aot",
+    "native",
+    "functional",
+    "standard_library"
+  ],
+  "entry": "test.fai",
+  "codeEntry": "code.fai",
+  "testEntry": "test.fai",
+  "versionCommand": [
+    "fai",
+    "--version"
+  ],
+  "buildCommand": [
+    "fai",
+    "build",
+    "{source}",
+    "-o",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

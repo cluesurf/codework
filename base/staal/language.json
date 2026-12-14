@@ -1,0 +1,29 @@
+{
+  "slug": "staal",
+  "name": "Staal",
+  "category": "standard",
+  "tags": [
+    "capability_based",
+    "interpreter",
+    "cranelift",
+    "native",
+    "agent_oriented"
+  ],
+  "entry": "test.staal",
+  "codeEntry": "code.staal",
+  "testEntry": "test.staal",
+  "versionCommand": [
+    "staalc",
+    "--version"
+  ],
+  "buildCommand": [
+    "staalc",
+    "check",
+    "{source}"
+  ],
+  "runCommand": [
+    "staalc",
+    "run",
+    "{source}"
+  ]
+}

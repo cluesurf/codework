@@ -1,0 +1,29 @@
+{
+  "slug": "egg",
+  "name": "Egg",
+  "category": "standard",
+  "tags": [
+    "multithreaded",
+    "ownership",
+    "aot",
+    "native",
+    "standard_library"
+  ],
+  "entry": "test.egg",
+  "codeEntry": "code.egg",
+  "testEntry": "test.egg",
+  "versionCommand": [
+    "eggc",
+    "--version"
+  ],
+  "buildCommand": [
+    "eggc",
+    "build",
+    "{source}",
+    "-o",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

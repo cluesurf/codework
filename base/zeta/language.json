@@ -1,0 +1,29 @@
+{
+  "slug": "zeta",
+  "name": "Zeta",
+  "category": "standard",
+  "tags": [
+    "single_threaded",
+    "manual_memory",
+    "aot",
+    "jit",
+    "native"
+  ],
+  "entry": "test.z",
+  "codeEntry": "code.z",
+  "testEntry": "test.z",
+  "versionCommand": [
+    "zetac",
+    "--version"
+  ],
+  "buildCommand": [
+    "zetac",
+    "build",
+    "{source}",
+    "-o",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

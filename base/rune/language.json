@@ -1,0 +1,27 @@
+{
+  "slug": "rune",
+  "name": "Rune",
+  "category": "standard",
+  "tags": [
+    "cli",
+    "aot",
+    "native",
+    "llvm",
+    "zig"
+  ],
+  "entry": "test.rn",
+  "codeEntry": "code.rn",
+  "testEntry": "test.rn",
+  "versionCommand": [
+    "rune",
+    "--help"
+  ],
+  "buildCommand": [
+    "rune",
+    "build",
+    "{source}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

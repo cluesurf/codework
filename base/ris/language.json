@@ -1,0 +1,30 @@
+{
+  "slug": "ris",
+  "name": "Ris",
+  "category": "standard",
+  "tags": [
+    "arena_region",
+    "aot",
+    "native",
+    "llvm",
+    "fibers"
+  ],
+  "entry": "test.ri",
+  "codeEntry": "code.ri",
+  "testEntry": "test.ri",
+  "versionCommand": [
+    "ris",
+    "--version"
+  ],
+  "buildCommand": [
+    "ris",
+    "build",
+    "--release",
+    "{source}",
+    "-o",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

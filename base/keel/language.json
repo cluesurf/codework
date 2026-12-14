@@ -1,0 +1,31 @@
+{
+  "slug": "keel",
+  "name": "Keel",
+  "category": "standard",
+  "tags": [
+    "arena_region",
+    "aot",
+    "native",
+    "c",
+    "fibers",
+    "self_hosting"
+  ],
+  "entry": "test.keel",
+  "codeEntry": "code.keel",
+  "testEntry": "test.keel",
+  "versionCommand": [
+    "keel",
+    "--help"
+  ],
+  "buildCommand": [
+    "keel",
+    "build",
+    "--release",
+    "{source}",
+    "-o",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

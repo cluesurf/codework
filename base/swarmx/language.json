@@ -1,0 +1,33 @@
+{
+  "slug": "swarmx",
+  "name": "SwarmX",
+  "category": "standard",
+  "tags": [
+    "webassembly",
+    "capability_based",
+    "contracts",
+    "agent_oriented"
+  ],
+  "entry": "test.sw",
+  "codeEntry": "code.sw",
+  "testEntry": "test.sw",
+  "versionCommand": [
+    "swarmx",
+    "--version"
+  ],
+  "buildCommand": [
+    "swarmx",
+    "build",
+    "{source}",
+    "-o",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "swarmx",
+    "run",
+    "{source}",
+    "--allow",
+    "io"
+  ],
+  "artifactFile": "program.wasm"
+}

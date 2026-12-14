@@ -1,0 +1,27 @@
+{
+  "slug": "wap",
+  "name": "Wap",
+  "category": "standard",
+  "tags": [
+    "webassembly",
+    "wasm_gc",
+    "self_hosting",
+    "garbage_collected"
+  ],
+  "entry": "test.wap",
+  "codeEntry": "code.wap",
+  "testEntry": "test.wap",
+  "versionCommand": [
+    "wap",
+    "help"
+  ],
+  "buildCommand": [
+    "wap",
+    "build",
+    "{source}"
+  ],
+  "runCommand": [
+    "wap",
+    "{source}"
+  ]
+}

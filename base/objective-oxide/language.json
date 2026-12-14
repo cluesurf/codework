@@ -1,0 +1,28 @@
+{
+  "slug": "objective-oxide",
+  "name": "Objective Oxide",
+  "category": "standard",
+  "tags": [
+    "ownership",
+    "object_oriented",
+    "bytecode_vm",
+    "self_hosting"
+  ],
+  "entry": "test.oox",
+  "codeEntry": "code.oox",
+  "testEntry": "test.oox",
+  "versionCommand": [
+    "oox",
+    "doctor"
+  ],
+  "buildCommand": [
+    "oox",
+    "compile",
+    "{source}"
+  ],
+  "runCommand": [
+    "oox",
+    "vm",
+    "{source}"
+  ]
+}

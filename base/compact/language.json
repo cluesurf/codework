@@ -1,0 +1,28 @@
+{
+  "slug": "compact",
+  "name": "Compact",
+  "category": "dsl",
+  "tags": [
+    "single_threaded",
+    "declarative",
+    "deterministic",
+    "sandboxed"
+  ],
+  "entry": "test.compact",
+  "codeEntry": "code.compact",
+  "testEntry": "test.compact",
+  "versionCommand": [
+    "compactc",
+    "--version"
+  ],
+  "buildCommand": [
+    "compactc",
+    "{source}",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "compactc",
+    "{source}",
+    "{artifact}"
+  ]
+}
