@@ -2,14 +2,6 @@
 
 Static and dynamic typing inference narrowing and type computation.
 
-## Capture checking
-
-- Feature slug: `capture-checking`
-- Support: built in
-- Reference: https://docs.scala-lang.org/scala3/reference/experimental/cc.html
-
-Track captured capabilities and resource references statically in function and value types.
-
 ## Match types
 
 - Feature slug: `match-types`
@@ -32,12 +24,33 @@ Make a member type depend on the particular enclosing value.
 
 Constrain the receiver required by a reusable trait.
 
+## Bidirectional checking
+
+- Feature slug: `bidirectional-checking`
+- Support: built in
+
+Alternate between synthesizing types and checking expected types.
+
 ## Bottom type
 
 - Feature slug: `bottom-type`
 - Support: built in
 
 Classify expressions that never produce a normal value.
+
+## Checked downcasts
+
+- Feature slug: `checked-downcasts`
+- Support: built in
+
+Test runtime compatibility with a narrower type.
+
+## Flow narrowing
+
+- Feature slug: `flow-narrowing`
+- Support: built in
+
+Refine known types along branches of control flow.
 
 ## Implicit conversions
 
@@ -60,13 +73,33 @@ Require several type constraints simultaneously.
 
 Use a particular literal as a type.
 
+## Local inference
+
+- Feature slug: `local-inference`
+- Support: built in
+
+Infer a binding type from its initializer and context.
+
+## Nominal compatibility
+
+- Feature slug: `nominal-compatibility`
+- Support: built in
+
+Use declared type identity to determine compatibility.
+
 ## Null safety
 
 - Feature slug: `null-safety`
 - Support: built in
-- Reference: https://docs.scala-lang.org/
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.
+
+## Nullable types
+
+- Feature slug: `nullable-types`
+- Support: built in
+
+Distinguish references that permit null.
 
 ## Opaque aliases
 
@@ -87,9 +120,15 @@ Identify a particular stable value in a type.
 
 - Feature slug: `static-typing`
 - Support: built in
-- Reference: https://docs.scala-lang.org/
 
 Check expression types before execution.
+
+## Structural compatibility
+
+- Feature slug: `structural-compatibility`
+- Support: built in
+
+Compare available members to decide compatibility.
 
 ## Top type
 
@@ -98,11 +137,24 @@ Check expression types before execution.
 
 Provide a common supertype for all values in a domain.
 
+## Type aliases
+
+- Feature slug: `type-aliases`
+- Support: built in
+
+Give another name to an existing type.
+
+## Type erasure
+
+- Feature slug: `type-erasure`
+- Support: built in
+
+Remove selected static type information during translation.
+
 ## Type inference
 
 - Feature slug: `type-inference`
 - Support: built in
-- Reference: https://docs.scala-lang.org/
 
 Deduce expression and declaration types without explicit annotations.
 
@@ -112,3 +164,18 @@ Deduce expression and declaration types without explicit annotations.
 - Support: built in
 
 Accept values from any listed alternative.
+
+## Unit type
+
+- Feature slug: `unit-type`
+- Support: built in
+
+Represent completion with one uninformative value.
+
+## Capture checking
+
+- Feature slug: `capture-checking`
+- Support: workaround
+- Reference: https://docs.scala-lang.org/scala3/reference/experimental/cc.html
+
+Track captured capabilities and resource references statically in function and value types.

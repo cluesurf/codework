@@ -6,7 +6,6 @@ Processes actors channels async tasks transactions and distribution.
 
 - Feature slug: `buffered-channels`
 - Support: built in
-- Reference: https://github.com/xulang-org/xu#readme
 
 Queue a bounded number of sends without a waiting receiver.
 
@@ -14,7 +13,6 @@ Queue a bounded number of sends without a waiting receiver.
 
 - Feature slug: `channels`
 - Support: built in
-- Reference: https://github.com/xulang-org/xu#readme
 
 Send typed values between concurrent computations.
 
@@ -22,7 +20,6 @@ Send typed values between concurrent computations.
 
 - Feature slug: `fibers`
 - Support: built in
-- Reference: https://github.com/xulang-org/xu#readme
 
 Explicitly suspend and resume cooperating execution contexts.
 
@@ -30,7 +27,6 @@ Explicitly suspend and resume cooperating execution contexts.
 
 - Feature slug: `rendezvous-channels`
 - Support: built in
-- Reference: https://github.com/xulang-org/xu#readme
 
 Require a sender and receiver to meet for transfer.
 
@@ -38,6 +34,5 @@ Require a sender and receiver to meet for transfer.
 
 - Feature slug: `structured-concurrency`
 - Support: built in
-- Reference: https://github.com/xulang-org/xu#readme
 
 Tie child tasks to a lexical parent lifetime.

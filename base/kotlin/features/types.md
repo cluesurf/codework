@@ -2,6 +2,20 @@
 
 Static and dynamic typing inference narrowing and type computation.
 
+## Bottom type
+
+- Feature slug: `bottom-type`
+- Support: built in
+
+Classify expressions that never produce a normal value.
+
+## Checked downcasts
+
+- Feature slug: `checked-downcasts`
+- Support: built in
+
+Test runtime compatibility with a narrower type.
+
 ## Flow narrowing
 
 - Feature slug: `flow-narrowing`
@@ -9,12 +23,33 @@ Static and dynamic typing inference narrowing and type computation.
 
 Refine known types along branches of control flow.
 
+## Local inference
+
+- Feature slug: `local-inference`
+- Support: built in
+
+Infer a binding type from its initializer and context.
+
+## Nominal compatibility
+
+- Feature slug: `nominal-compatibility`
+- Support: built in
+
+Use declared type identity to determine compatibility.
+
 ## Non-null assertions
 
 - Feature slug: `non-null-assertions`
 - Support: built in
 
 Treat an optional value as present at an explicit use.
+
+## Null coalescing
+
+- Feature slug: `null-coalescing`
+- Support: built in
+
+Provide a fallback specifically for absence.
 
 ## Null safety
 
@@ -72,6 +107,20 @@ fun formatEndpoint(host: String, port: Int): String =
 
 Provide a common supertype for all values in a domain.
 
+## Type aliases
+
+- Feature slug: `type-aliases`
+- Support: built in
+
+Give another name to an existing type.
+
+## Type erasure
+
+- Feature slug: `type-erasure`
+- Support: built in
+
+Remove selected static type information during translation.
+
 ## Type inference
 
 - Feature slug: `type-inference`
@@ -91,3 +140,17 @@ val secure = ports.filter { it == 443 }
 - Support: built in
 
 Represent completion with one uninformative value.
+
+## Implicit conversions
+
+- Feature slug: `implicit-conversions`
+- Support: unsupported
+
+Insert a conversion selected by typing rules.
+
+## Union types
+
+- Feature slug: `union-types`
+- Support: unsupported
+
+Accept values from any listed alternative.

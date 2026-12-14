@@ -2,10 +2,16 @@
 
 Composite structures algebraic sums memory layouts and properties.
 
+## Structural equality
+
+- Feature slug: `structural-equality`
+- Support: built in
+
+Compare values by recursively comparing components.
+
 ## Algebraic sum types
 
 - Feature slug: `sum-types`
 - Support: unsupported
-- Reference: https://www.w3.org/TR/xpath-31/
 
 Combine sums products and recursion into data definitions.

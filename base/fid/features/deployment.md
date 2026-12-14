@@ -2,11 +2,24 @@
 
 Compilation strategies virtual machines targets and binary distribution.
 
+## Built in cross compilation
+
+- Feature slug: `built-in-cross-compilation`
+- Support: built in
+
+Target foreign operating systems and CPU architectures from one host toolchain.
+
+## Multi target single codebase
+
+- Feature slug: `multi-target-single-codebase`
+- Support: built in
+
+Compile one shared source tree cleanly to multiple distinct runtime ecosystems.
+
 ## Freestanding bare metal mode
 
 - Feature slug: `freestanding-bare-metal-mode`
 - Support: built in
-- Reference: https://fid-lang.org/docs
 
 Compile without an operating system allocator or standard library runtime.
 
@@ -14,7 +27,6 @@ Compile without an operating system allocator or standard library runtime.
 
 - Feature slug: `native-compilation`
 - Support: built in
-- Reference: https://fid-lang.org/docs
 
 Compile source code ahead of time into standalone native machine-code executables.
 
@@ -22,7 +34,6 @@ Compile source code ahead of time into standalone native machine-code executable
 
 - Feature slug: `reproducible-deterministic-binaries`
 - Support: built in
-- Reference: https://fid-lang.org/docs
 
 Produce bit-for-bit identical output artifacts from identical source inputs.
 
@@ -30,15 +41,20 @@ Produce bit-for-bit identical output artifacts from identical source inputs.
 
 - Feature slug: `self-hosting-compiler`
 - Support: built in
-- Reference: https://fid-lang.org/docs
 
 Write and bootstrap the language compiler in the language itself.
+
+## Single static binary distribution
+
+- Feature slug: `single-static-binary-distribution`
+- Support: built in
+
+Ship a self-contained executable requiring no external runtime or shared libraries.
 
 ## Source interpretation
 
 - Feature slug: `source-interpretation`
 - Support: built in
-- Reference: https://fid-lang.org/docs
 
 Execute scripts directly from source text or syntax trees without an explicit build step.
 
@@ -46,7 +62,6 @@ Execute scripts directly from source text or syntax trees without an explicit bu
 
 - Feature slug: `source-to-source-transpilation`
 - Support: built in
-- Reference: https://fid-lang.org/docs
 
 Compile into another high-level target language such as JavaScript C or Rust.
 
@@ -54,6 +69,5 @@ Compile into another high-level target language such as JavaScript C or Rust.
 
 - Feature slug: `webassembly-target`
 - Support: built in
-- Reference: https://fid-lang.org/docs
 
 Compile modules directly to portable WebAssembly binaries for browsers and WASI.

@@ -2,6 +2,13 @@
 
 Static and dynamic typing inference narrowing and type computation.
 
+## Dynamic typing
+
+- Feature slug: `dynamic-typing`
+- Support: built in
+
+Determine applicable operations from values during execution.
+
 ## Gradual typing
 
 - Feature slug: `gradual-typing`
@@ -9,11 +16,17 @@ Static and dynamic typing inference narrowing and type computation.
 
 Mix annotated and dynamically checked regions.
 
+## Local inference
+
+- Feature slug: `local-inference`
+- Support: built in
+
+Infer a binding type from its initializer and context.
+
 ## Type inference
 
 - Feature slug: `type-inference`
 - Support: built in
-- Reference: https://github.com/brettinhere/Codong/blob/main/SPEC_FOR_AI.md
 
 Deduce expression and declaration types without explicit annotations.
 
@@ -21,7 +34,6 @@ Deduce expression and declaration types without explicit annotations.
 
 - Feature slug: `null-safety`
 - Support: workaround
-- Reference: https://github.com/brettinhere/Codong/blob/main/SPEC_FOR_AI.md
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.
 
@@ -29,6 +41,5 @@ Prevent unchecked null dereferences through non-null types or explicit optionals
 
 - Feature slug: `static-typing`
 - Support: workaround
-- Reference: https://github.com/brettinhere/Codong/blob/main/SPEC_FOR_AI.md
 
 Check expression types before execution.

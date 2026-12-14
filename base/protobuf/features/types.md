@@ -2,26 +2,58 @@
 
 Static and dynamic typing inference narrowing and type computation.
 
+## Nominal compatibility
+
+- Feature slug: `nominal-compatibility`
+- Support: built in
+
+Use declared type identity to determine compatibility.
+
+## Recursive types
+
+- Feature slug: `recursive-types`
+- Support: built in
+
+Refer to a type inside its own definition.
+
 ## Static typing
 
 - Feature slug: `static-typing`
 - Support: built in
-- Reference: https://protobuf.dev/programming-guides/proto3/
 
 Check expression types before execution.
+
+## Top type
+
+- Feature slug: `top-type`
+- Support: library
+
+Provide a common supertype for all values in a domain.
+
+## Unit type
+
+- Feature slug: `unit-type`
+- Support: library
+
+Represent completion with one uninformative value.
 
 ## Null safety
 
 - Feature slug: `null-safety`
 - Support: workaround
-- Reference: https://protobuf.dev/programming-guides/proto3/
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.
+
+## Nullable types
+
+- Feature slug: `nullable-types`
+- Support: workaround
+
+Distinguish references that permit null.
 
 ## Type inference
 
 - Feature slug: `type-inference`
 - Support: unsupported
-- Reference: https://protobuf.dev/programming-guides/proto3/
 
 Deduce expression and declaration types without explicit annotations.

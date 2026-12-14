@@ -2,11 +2,17 @@
 
 Source representations for text strings numbers bytes and symbols.
 
+## Character literals
+
+- Feature slug: `character-literals`
+- Support: built in
+
+Represent one character or code unit as a distinct value.
+
 ## Radix literals
 
 - Feature slug: `radix-literals`
 - Support: built in
-- Reference: https://github.com/Krev3tka/Violette#readme
 
 Write integers in a selected base.
 
@@ -14,7 +20,6 @@ Write integers in a selected base.
 
 - Feature slug: `string-concatenation-operator`
 - Support: built in
-- Reference: https://github.com/Krev3tka/Violette#readme
 
 Join text using operator syntax.
 
@@ -22,6 +27,12 @@ Join text using operator syntax.
 
 - Feature slug: `string-literals`
 - Support: built in
-- Reference: https://github.com/Krev3tka/Violette#readme
 
 Write text directly in a program.
+
+## Null literal
+
+- Feature slug: `null-literal`
+- Support: unsupported
+
+Express absence through a dedicated literal.

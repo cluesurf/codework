@@ -2,10 +2,16 @@
 
 Allocation lifetimes ownership borrowing garbage collection and pointers.
 
+## Value vs reference type distinction
+
+- Feature slug: `value-vs-reference-type-distinction`
+- Support: built in
+
+Separate inline stack-copied value types from heap-referenced identity types in declarations.
+
 ## Memory safety without GC
 
 - Feature slug: `memory-safety`
 - Support: unsupported
-- Reference: https://flatbuffers.dev/flatbuffers_guide_writing_schema.html
 
 Guarantee spatial and temporal memory safety statically without tracing collection.

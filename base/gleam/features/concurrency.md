@@ -5,9 +5,44 @@ Processes actors channels async tasks transactions and distribution.
 ## Supervision trees
 
 - Feature slug: `supervision-trees`
-- Support: built in
+- Support: library
 
 Restart failed concurrent processes automatically under declarative fault-tolerance hierarchies.
+
+## Actor isolation
+
+- Feature slug: `actor-isolation`
+- Support: library
+
+Restrict direct access to state across actor boundaries.
+
+## Actors
+
+- Feature slug: `actors`
+- Support: library
+
+Encapsulate state behind independently processed messages.
+
+## Channels
+
+- Feature slug: `channels`
+- Support: library
+
+Send typed values between concurrent computations.
+
+## Lightweight processes
+
+- Feature slug: `lightweight-processes`
+- Support: library
+
+Spawn runtime scheduled isolated computations.
+
+## Mailboxes
+
+- Feature slug: `mailboxes`
+- Support: library
+
+Queue messages addressed to a process.
 
 ## Structured concurrency
 

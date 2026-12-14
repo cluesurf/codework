@@ -44,3 +44,17 @@ Compile native modules as C-callable shared libraries for consumption by other h
 - Support: built in
 
 Include external file contents as compile time data.
+
+## Foreign function declarations
+
+- Feature slug: `foreign-function-declarations`
+- Support: library
+
+Declare procedures supplied using an external calling convention.
+
+## Top level statements
+
+- Feature slug: `top-level-statements`
+- Support: unsupported
+
+Execute file level instructions without a user written entry function.

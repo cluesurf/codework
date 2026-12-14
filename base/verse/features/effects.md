@@ -31,3 +31,10 @@ Undo transactional changes when a speculative computation fails.
 - Support: built in
 
 Describe permitted effects in a signature.
+
+## Pure functions
+
+- Feature slug: `pure-functions`
+- Support: built in
+
+Restrict observable effects through the type system.

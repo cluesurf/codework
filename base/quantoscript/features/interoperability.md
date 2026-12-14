@@ -6,7 +6,6 @@ FFI calling conventions ABI compatibility reflection and runtime hosting.
 
 - Feature slug: `embeddable-scripting-runtime`
 - Support: built in
-- Reference: https://github.com/PySudo/QuantoScript#readme
 
 Embed the language interpreter directly inside a host application with a small C API.
 
@@ -14,7 +13,6 @@ Embed the language interpreter directly inside a host application with a small C
 
 - Feature slug: `top-level-statements`
 - Support: built in
-- Reference: https://github.com/PySudo/QuantoScript#readme
 
 Execute file level instructions without a user written entry function.
 
@@ -22,6 +20,5 @@ Execute file level instructions without a user written entry function.
 
 - Feature slug: `foreign-function-declarations`
 - Support: library
-- Reference: https://github.com/PySudo/QuantoScript#readme
 
 Declare procedures supplied using an external calling convention.

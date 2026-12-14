@@ -13,7 +13,6 @@ Determine applicable operations from values during execution.
 
 - Feature slug: `static-typing`
 - Support: workaround
-- Reference: https://www.mathworks.com/help/matlab/
 
 Check expression types before execution.
 
@@ -21,7 +20,6 @@ Check expression types before execution.
 
 - Feature slug: `null-safety`
 - Support: unsupported
-- Reference: https://www.mathworks.com/help/matlab/
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.
 
@@ -29,6 +27,5 @@ Prevent unchecked null dereferences through non-null types or explicit optionals
 
 - Feature slug: `type-inference`
 - Support: unsupported
-- Reference: https://www.mathworks.com/help/matlab/
 
 Deduce expression and declaration types without explicit annotations.

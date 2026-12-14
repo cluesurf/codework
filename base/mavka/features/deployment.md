@@ -2,10 +2,23 @@
 
 Compilation strategies virtual machines targets and binary distribution.
 
+## Bytecode virtual machine
+
+- Feature slug: `bytecode-virtual-machine`
+- Support: built in
+
+Execute portable instruction bytecode inside a managed runtime engine.
+
+## Source to source transpilation
+
+- Feature slug: `source-to-source-transpilation`
+- Support: built in
+
+Compile into another high-level target language such as JavaScript C or Rust.
+
 ## Native compilation
 
 - Feature slug: `native-compilation`
 - Support: unsupported
-- Reference: https://mavka.ukr/docs/
 
 Compile source code ahead of time into standalone native machine-code executables.

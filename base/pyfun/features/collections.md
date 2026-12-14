@@ -6,6 +6,12 @@ Sequences maps sets comprehensions slicing and iterators.
 
 - Feature slug: `array-literals`
 - Support: built in
-- Reference: https://simontreanor.github.io/Pyfun/
 
 Construct a sequence of elements in source.
+
+## Map literals
+
+- Feature slug: `map-literals`
+- Support: built in
+
+List keys and their values inside a single expression.

@@ -6,6 +6,5 @@ Composite structures algebraic sums memory layouts and properties.
 
 - Feature slug: `sum-types`
 - Support: unsupported
-- Reference: https://cmake.org/cmake/help/latest/
 
 Combine sums products and recursion into data definitions.

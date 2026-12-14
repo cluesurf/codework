@@ -1,0 +1,17 @@
+# HOL4 Control flow
+
+Branching loops early exits generators coroutines and continuations.
+
+## Conditional expressions
+
+- Feature slug: `conditional-expressions`
+- Support: built in
+
+Select a branch that yields a value.
+
+## Expression blocks
+
+- Feature slug: `expression-blocks`
+- Support: built in
+
+Use a sequence of statements with a final result as an expression.

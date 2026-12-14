@@ -30,6 +30,20 @@ Represent one character or code unit as a distinct value.
 
 Group digits without changing the value.
 
+## Format specifiers
+
+- Feature slug: `format-specifiers`
+- Support: built in
+
+Control precision and alignment at an interpolation site.
+
+## Multiline strings
+
+- Feature slug: `multiline-strings`
+- Support: built in
+
+Include literal line breaks inside a string.
+
 ## Numeric suffixes
 
 - Feature slug: `numeric-suffixes`
@@ -51,9 +65,30 @@ Write integers in a selected base.
 
 Suppress ordinary backslash processing in text.
 
+## String literals
+
+- Feature slug: `string-literals`
+- Support: built in
+
+Write text directly in a program.
+
 ## Unicode code point escapes
 
 - Feature slug: `unicode-code-point-escapes`
 - Support: built in
 
 Spell arbitrary Unicode scalar values inside text literals by code point.
+
+## String interpolation
+
+- Feature slug: `string-interpolation`
+- Support: workaround
+
+Evaluate expressions inside text.
+
+## Null literal
+
+- Feature slug: `null-literal`
+- Support: unsupported
+
+Express absence through a dedicated literal.

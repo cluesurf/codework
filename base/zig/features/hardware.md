@@ -64,3 +64,10 @@ Declare bit-exact volatile register overlays for bare-metal peripheral I/O.
 - Support: built in
 
 Express fixed or scalable data-parallel vector arithmetic independently of CPU ISA.
+
+## Vector swizzles
+
+- Feature slug: `vector-swizzles`
+- Support: built in
+
+Select or reorder vector components using field syntax.

@@ -16,6 +16,13 @@ Compare adjacent operands with shared middle expressions.
 
 Reserve a word only in specific syntactic positions.
 
+## Documentation comments
+
+- Feature slug: `documentation-comments`
+- Support: built in
+
+Associate structured documentation with a declaration.
+
 ## Empty statements
 
 - Feature slug: `empty-statements`
@@ -84,3 +91,17 @@ Permit a final comma after the last item in lists parameters and records.
 - Support: built in
 
 Allow letters outside ASCII in names.
+
+## Brace delimited blocks
+
+- Feature slug: `brace-delimited-blocks`
+- Support: unsupported
+
+Group statements and declarations with explicit curly braces.
+
+## Keyword delimited blocks
+
+- Feature slug: `keyword-delimited-blocks`
+- Support: unsupported
+
+Close compound blocks with explicit end keywords instead of braces or indentation.

@@ -6,15 +6,34 @@ Variable scoping assignment destructuring and lexical visibility.
 
 - Feature slug: `block-scope`
 - Support: built in
-- Reference: https://github.com/richiemcilroy/Tov#readme
 
 Limit a binding to a syntactic block.
+
+## Compound assignment
+
+- Feature slug: `compound-assignment`
+- Support: built in
+
+Combine an operation and assignment with a single evaluation of the target location.
+
+## Constant declarations
+
+- Feature slug: `constant-declarations`
+- Support: built in
+
+Associate a name with a compile time constant.
+
+## Destructuring
+
+- Feature slug: `destructuring`
+- Support: built in
+
+Bind component names from a structured value.
 
 ## Immutable bindings
 
 - Feature slug: `immutable-bindings`
 - Support: built in
-- Reference: https://github.com/richiemcilroy/Tov#readme
 
 Forbid reassignment of a bound name.
 
@@ -22,7 +41,6 @@ Forbid reassignment of a bound name.
 
 - Feature slug: `lexical-scope`
 - Support: built in
-- Reference: https://github.com/richiemcilroy/Tov#readme
 
 Resolve free names using surrounding source scopes.
 
@@ -30,6 +48,12 @@ Resolve free names using surrounding source scopes.
 
 - Feature slug: `variable-assignment`
 - Support: built in
-- Reference: https://github.com/richiemcilroy/Tov#readme
 
 Replace the current value of a mutable binding.
+
+## Immutable bindings by default
+
+- Feature slug: `immutability-default`
+- Support: unsupported
+
+Make declared variables read-only unless mutability is requested explicitly.

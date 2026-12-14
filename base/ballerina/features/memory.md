@@ -2,13 +2,19 @@
 
 Allocation lifetimes ownership borrowing garbage collection and pointers.
 
-## Memory safety without GC
+## Isolated references
 
-- Feature slug: `memory-safety`
+- Feature slug: `isolated-references`
 - Support: built in
-- Reference: https://ballerina.io/learn/
 
-Guarantee spatial and temporal memory safety statically without tracing collection.
+Prevent competing aliases from reading or writing an isolated object.
+
+## Sendable types
+
+- Feature slug: `sendable-types`
+- Support: built in
+
+Restrict which values can cross concurrency boundaries.
 
 ## Tracing collection
 
@@ -16,3 +22,10 @@ Guarantee spatial and temporal memory safety statically without tracing collecti
 - Support: built in
 
 Reclaim objects unreachable from runtime roots.
+
+## Memory safety without GC
+
+- Feature slug: `memory-safety`
+- Support: unsupported
+
+Guarantee spatial and temporal memory safety statically without tracing collection.

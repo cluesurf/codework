@@ -2,19 +2,38 @@
 
 Static and dynamic typing inference narrowing and type computation.
 
+## Bidirectional checking
+
+- Feature slug: `bidirectional-checking`
+- Support: built in
+
+Alternate between synthesizing types and checking expected types.
+
+## Nominal compatibility
+
+- Feature slug: `nominal-compatibility`
+- Support: built in
+
+Use declared type identity to determine compatibility.
+
 ## Null safety
 
 - Feature slug: `null-safety`
 - Support: built in
-- Reference: https://beluga-lang.readthedocs.io
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.
+
+## Recursive types
+
+- Feature slug: `recursive-types`
+- Support: built in
+
+Refer to a type inside its own definition.
 
 ## Static typing
 
 - Feature slug: `static-typing`
 - Support: built in
-- Reference: https://beluga-lang.readthedocs.io
 
 Check expression types before execution.
 
@@ -22,6 +41,5 @@ Check expression types before execution.
 
 - Feature slug: `type-inference`
 - Support: built in
-- Reference: https://beluga-lang.readthedocs.io
 
 Deduce expression and declaration types without explicit annotations.

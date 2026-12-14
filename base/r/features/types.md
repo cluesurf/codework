@@ -2,6 +2,13 @@
 
 Static and dynamic typing inference narrowing and type computation.
 
+## Duck typing
+
+- Feature slug: `duck-typing`
+- Support: built in
+
+Attempt an operation without requiring declared conformance.
+
 ## Dynamic typing
 
 - Feature slug: `dynamic-typing`
@@ -13,7 +20,6 @@ Determine applicable operations from values during execution.
 
 - Feature slug: `null-safety`
 - Support: unsupported
-- Reference: https://cran.r-project.org/manuals.html
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.
 
@@ -21,7 +27,6 @@ Prevent unchecked null dereferences through non-null types or explicit optionals
 
 - Feature slug: `static-typing`
 - Support: unsupported
-- Reference: https://cran.r-project.org/manuals.html
 
 Check expression types before execution.
 
@@ -29,6 +34,5 @@ Check expression types before execution.
 
 - Feature slug: `type-inference`
 - Support: unsupported
-- Reference: https://cran.r-project.org/manuals.html
 
 Deduce expression and declaration types without explicit annotations.

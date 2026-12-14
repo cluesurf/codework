@@ -14,7 +14,6 @@ Define operations whose interpretations are supplied by surrounding handlers.
 
 - Feature slug: `effect-row-polymorphism`
 - Support: built in
-- Reference: https://github.com/dawnop/dawn-lang#readme
 
 Abstract over additional effects of a callback.
 
@@ -22,7 +21,6 @@ Abstract over additional effects of a callback.
 
 - Feature slug: `effect-annotations`
 - Support: built in
-- Reference: https://github.com/dawnop/dawn-lang#readme
 
 Describe permitted effects in a signature.
 
@@ -30,6 +28,5 @@ Describe permitted effects in a signature.
 
 - Feature slug: `pure-functions`
 - Support: built in
-- Reference: https://github.com/dawnop/dawn-lang#readme
 
 Restrict observable effects through the type system.

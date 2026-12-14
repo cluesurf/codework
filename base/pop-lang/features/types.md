@@ -6,15 +6,20 @@ Static and dynamic typing inference narrowing and type computation.
 
 - Feature slug: `local-inference`
 - Support: built in
-- Reference: https://github.com/poplanguage/pop#readme
 
 Infer a binding type from its initializer and context.
+
+## Nominal compatibility
+
+- Feature slug: `nominal-compatibility`
+- Support: built in
+
+Use declared type identity to determine compatibility.
 
 ## Null coalescing
 
 - Feature slug: `null-coalescing`
 - Support: built in
-- Reference: https://github.com/poplanguage/pop#readme
 
 Provide a fallback specifically for absence.
 
@@ -22,23 +27,34 @@ Provide a fallback specifically for absence.
 
 - Feature slug: `null-safety`
 - Support: built in
-- Reference: https://github.com/poplanguage/pop#readme
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.
+
+## Nullable types
+
+- Feature slug: `nullable-types`
+- Support: built in
+
+Distinguish references that permit null.
 
 ## Static typing
 
 - Feature slug: `static-typing`
 - Support: built in
-- Reference: https://github.com/poplanguage/pop#readme
 
 Check expression types before execution.
+
+## Type aliases
+
+- Feature slug: `type-aliases`
+- Support: built in
+
+Give another name to an existing type.
 
 ## Type inference
 
 - Feature slug: `type-inference`
 - Support: built in
-- Reference: https://github.com/poplanguage/pop#readme
 
 Deduce expression and declaration types without explicit annotations.
 
@@ -46,7 +62,6 @@ Deduce expression and declaration types without explicit annotations.
 
 - Feature slug: `dynamic-typing`
 - Support: unsupported
-- Reference: https://github.com/poplanguage/pop#readme
 
 Determine applicable operations from values during execution.
 
@@ -54,6 +69,5 @@ Determine applicable operations from values during execution.
 
 - Feature slug: `gradual-typing`
 - Support: unsupported
-- Reference: https://github.com/poplanguage/pop#readme
 
 Mix annotated and dynamically checked regions.

@@ -2,13 +2,19 @@
 
 Compilation strategies virtual machines targets and binary distribution.
 
-## Native compilation
+## Bytecode virtual machine
 
-- Feature slug: `native-compilation`
+- Feature slug: `bytecode-virtual-machine`
 - Support: built in
-- Reference: https://docs.micropython.org/
 
-Compile source code ahead of time into standalone native machine-code executables.
+Execute portable instruction bytecode inside a managed runtime engine.
+
+## Freestanding bare metal mode
+
+- Feature slug: `freestanding-bare-metal-mode`
+- Support: built in
+
+Compile without an operating system allocator or standard library runtime.
 
 ## WebAssembly compilation
 
@@ -16,3 +22,10 @@ Compile source code ahead of time into standalone native machine-code executable
 - Support: built in
 
 Compile modules directly to portable WebAssembly binaries for browsers and WASI.
+
+## Native compilation
+
+- Feature slug: `native-compilation`
+- Support: workaround
+
+Compile source code ahead of time into standalone native machine-code executables.

@@ -22,7 +22,6 @@ Require a resource to be consumed exactly once on relevant paths.
 
 - Feature slug: `resumptions`
 - Support: built in
-- Reference: https://fid-lang.org/docs
 
 Give an operation handler access to the suspended computation.
 
@@ -30,7 +29,6 @@ Give an operation handler access to the suspended computation.
 
 - Feature slug: `effect-annotations`
 - Support: built in
-- Reference: https://fid-lang.org/docs
 
 Describe permitted effects in a signature.
 
@@ -38,6 +36,5 @@ Describe permitted effects in a signature.
 
 - Feature slug: `pure-functions`
 - Support: built in
-- Reference: https://fid-lang.org/docs
 
 Restrict observable effects through the type system.

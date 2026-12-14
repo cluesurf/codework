@@ -14,7 +14,6 @@ Group style rules into ordered precedence levels.
 
 - Feature slug: `selector-specificity`
 - Support: built in
-- Reference: https://www.gss-lang.dev/docs
 
 Rank competing rules using selector structure.
 
@@ -22,7 +21,6 @@ Rank competing rules using selector structure.
 
 - Feature slug: `container-and-media-queries`
 - Support: built in
-- Reference: https://www.gss-lang.dev/docs
 
 Adapt layout rules conditionally based on parent container or viewport dimensions.
 
@@ -30,7 +28,6 @@ Adapt layout rules conditionally based on parent container or viewport dimension
 
 - Feature slug: `custom-css-properties-and-variables`
 - Support: built in
-- Reference: https://www.gss-lang.dev/docs
 
 Propagate dynamically scoped style tokens through the cascade tree.
 
@@ -38,6 +35,5 @@ Propagate dynamically scoped style tokens through the cascade tree.
 
 - Feature slug: `hierarchical-element-trees`
 - Support: built in
-- Reference: https://www.gss-lang.dev/docs
 
 Represent structured documents as nested tagged elements with named attributes.

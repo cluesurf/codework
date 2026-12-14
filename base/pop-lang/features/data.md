@@ -6,7 +6,6 @@ Composite structures algebraic sums memory layouts and properties.
 
 - Feature slug: `sum-types`
 - Support: built in
-- Reference: https://github.com/poplanguage/pop#readme
 
 Combine sums products and recursion into data definitions.
 
@@ -14,15 +13,20 @@ Combine sums products and recursion into data definitions.
 
 - Feature slug: `default-field-values`
 - Support: built in
-- Reference: https://github.com/poplanguage/pop#readme
 
 Supply automatic initial values for omitted fields in struct or record literals.
+
+## Enums
+
+- Feature slug: `enums`
+- Support: built in
+
+Declare named alternatives.
 
 ## Record update
 
 - Feature slug: `record-update`
 - Support: built in
-- Reference: https://github.com/poplanguage/pop#readme
 
 Copy a record replacing selected fields.
 
@@ -30,7 +34,6 @@ Copy a record replacing selected fields.
 
 - Feature slug: `records`
 - Support: built in
-- Reference: https://github.com/poplanguage/pop#readme
 
 Group named fields in one value.
 
@@ -38,6 +41,12 @@ Group named fields in one value.
 
 - Feature slug: `tagged-unions`
 - Support: built in
-- Reference: https://github.com/poplanguage/pop#readme
 
 Associate alternative specific payloads with tags.
+
+## Tuples
+
+- Feature slug: `tuples`
+- Support: built in
+
+Group positional values of potentially different types.

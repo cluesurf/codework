@@ -9,10 +9,37 @@ Allocation lifetimes ownership borrowing garbage collection and pointers.
 
 Explicitly release allocated storage.
 
+## Pointer arithmetic
+
+- Feature slug: `pointer-arithmetic`
+- Support: built in
+
+Advance a pointer by a number of elements.
+
+## Raw pointers
+
+- Feature slug: `raw-pointers`
+- Support: built in
+
+Expose address based access without ordinary reference checks.
+
 ## Memory safety without GC
 
 - Feature slug: `memory-safety`
-- Support: workaround
-- Reference: https://github.com/h0lang/h0/blob/main/CORE.md
+- Support: unsupported
 
 Guarantee spatial and temporal memory safety statically without tracing collection.
+
+## Automatic reference counting
+
+- Feature slug: `automatic-reference-counting`
+- Support: unsupported
+
+Insert retains and releases for object lifetimes.
+
+## Tracing collection
+
+- Feature slug: `tracing-collection`
+- Support: unsupported
+
+Reclaim objects unreachable from runtime roots.

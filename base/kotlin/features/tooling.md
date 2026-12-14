@@ -2,6 +2,13 @@
 
 Formatters language servers package managers testing and diagnostics.
 
+## Interactive REPL
+
+- Feature slug: `interactive-repl`
+- Support: built in
+
+Evaluate expressions and inspect live definitions interactively in a shell.
+
 ## Language server protocol
 
 - Feature slug: `language-server`
@@ -9,6 +16,13 @@ Formatters language servers package managers testing and diagnostics.
 - Reference: https://kotlinlang.org/docs/home.html
 
 JetBrains K2 analysis engine and official kotlin-lsp.
+
+## Built in documentation generator
+
+- Feature slug: `built-in-documentation-generator`
+- Support: library
+
+Build searchable API reference sites directly from source documentation comments.
 
 ## Built in package manager
 

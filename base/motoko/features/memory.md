@@ -2,13 +2,12 @@
 
 Allocation lifetimes ownership borrowing garbage collection and pointers.
 
-## Memory safety without GC
+## Sendable types
 
-- Feature slug: `memory-safety`
+- Feature slug: `sendable-types`
 - Support: built in
-- Reference: https://internetcomputer.org/docs/motoko/main/base/
 
-Guarantee spatial and temporal memory safety statically without tracing collection.
+Restrict which values can cross concurrency boundaries.
 
 ## Tracing collection
 
@@ -16,3 +15,10 @@ Guarantee spatial and temporal memory safety statically without tracing collecti
 - Support: built in
 
 Reclaim objects unreachable from runtime roots.
+
+## Memory safety without GC
+
+- Feature slug: `memory-safety`
+- Support: unsupported
+
+Guarantee spatial and temporal memory safety statically without tracing collection.

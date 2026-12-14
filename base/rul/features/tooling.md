@@ -6,7 +6,6 @@ Formatters language servers package managers testing and diagnostics.
 
 - Feature slug: `integrated-profiler-and-tracer`
 - Support: built in
-- Reference: https://github.com/rul-lang/rul#readme
 
 Inspect CPU flamegraphs memory allocations and scheduler traces with standard tools.
 
@@ -14,6 +13,5 @@ Inspect CPU flamegraphs memory allocations and scheduler traces with standard to
 
 - Feature slug: `interactive-repl`
 - Support: unsupported
-- Reference: https://github.com/rul-lang/rul#readme
 
 Evaluate expressions and inspect live definitions interactively in a shell.

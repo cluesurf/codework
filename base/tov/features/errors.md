@@ -2,6 +2,13 @@
 
 Failure representation propagation cleanup and recovery protocols.
 
+## Assertions
+
+- Feature slug: `assertions`
+- Support: built in
+
+Check a condition at a program point.
+
 ## Exceptions
 
 - Feature slug: `exceptions`
@@ -9,11 +16,17 @@ Failure representation propagation cleanup and recovery protocols.
 
 Transfer a failure to a dynamically enclosing handler.
 
+## Finally blocks
+
+- Feature slug: `finally-blocks`
+- Support: built in
+
+Run cleanup on normal and exceptional exits.
+
 ## Typed error propagation
 
 - Feature slug: `error-propagation`
 - Support: built in
-- Reference: https://github.com/richiemcilroy/Tov#readme
 
 Track recoverable failure types explicitly across function call boundaries.
 
@@ -21,6 +34,5 @@ Track recoverable failure types explicitly across function call boundaries.
 
 - Feature slug: `typed-throws`
 - Support: built in
-- Reference: https://github.com/richiemcilroy/Tov#readme
 
 Restrict the type of thrown errors in a signature.

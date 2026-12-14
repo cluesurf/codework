@@ -2,11 +2,24 @@
 
 Static and dynamic typing inference narrowing and type computation.
 
+## Checked downcasts
+
+- Feature slug: `checked-downcasts`
+- Support: built in
+
+Test runtime compatibility with a narrower type.
+
+## Nominal compatibility
+
+- Feature slug: `nominal-compatibility`
+- Support: built in
+
+Use declared type identity to determine compatibility.
+
 ## Static typing
 
 - Feature slug: `static-typing`
 - Support: built in
-- Reference: https://www.gnu.org/software/cim/manual/cim.html
 
 Check expression types before execution.
 
@@ -14,7 +27,6 @@ Check expression types before execution.
 
 - Feature slug: `null-safety`
 - Support: unsupported
-- Reference: https://www.gnu.org/software/cim/manual/cim.html
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.
 
@@ -22,6 +34,5 @@ Prevent unchecked null dereferences through non-null types or explicit optionals
 
 - Feature slug: `type-inference`
 - Support: unsupported
-- Reference: https://www.gnu.org/software/cim/manual/cim.html
 
 Deduce expression and declaration types without explicit annotations.

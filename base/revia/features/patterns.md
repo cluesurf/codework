@@ -6,15 +6,20 @@ Structural matching guards exhaustiveness and custom recognizers.
 
 - Feature slug: `constructor-patterns`
 - Support: built in
-- Reference: https://github.com/regrevia/Revia#readme
 
 Select an alternative and unpack its arguments.
+
+## Exhaustiveness checking
+
+- Feature slug: `exhaustiveness-checking`
+- Support: built in
+
+Diagnose missing cases in a match.
 
 ## Pattern matching
 
 - Feature slug: `pattern-matching`
 - Support: built in
-- Reference: https://github.com/regrevia/Revia#readme
 
 Decompose structured values and branch exhaustively over data shapes.
 
@@ -22,6 +27,5 @@ Decompose structured values and branch exhaustively over data shapes.
 
 - Feature slug: `wildcard-patterns`
 - Support: built in
-- Reference: https://github.com/regrevia/Revia#readme
 
 Accept any input and discard it.

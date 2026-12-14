@@ -9,10 +9,16 @@ Allocation lifetimes ownership borrowing garbage collection and pointers.
 
 Explicitly release allocated storage.
 
+## Raw pointers
+
+- Feature slug: `raw-pointers`
+- Support: built in
+
+Expose address based access without ordinary reference checks.
+
 ## Memory safety without GC
 
 - Feature slug: `memory-safety`
 - Support: unsupported
-- Reference: https://pubs.opengroup.org/onlinepubs/9699919799/utilities/yacc.html
 
 Guarantee spatial and temporal memory safety statically without tracing collection.

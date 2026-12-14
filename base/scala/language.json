@@ -8,6 +8,14 @@
   "testEntry": "test.scala",
   "artifactFile": "program.jar",
   "versionCommand": ["scala-cli", "version"],
-  "buildCommand": ["scala-cli", "package", "{benchDir}/code.scala", "{benchDir}/test.scala", "-o", "{artifact}", "--assembly", "--force"],
+  "buildCommand": [
+    "sh",
+    "-c",
+    "cp \"$1/code.scala\" \"$2/code.scala\" && cp \"$1/test.scala\" \"$2/test.scala\" && cd \"$2\" && scala-cli package --server=false \"$2/code.scala\" \"$2/test.scala\" -o \"$3\" --assembly --force",
+    "sh",
+    "{benchmarkDirectory}",
+    "{buildDirectory}",
+    "{artifact}"
+  ],
   "runCommand": ["java", "-jar", "{artifact}"]
 }

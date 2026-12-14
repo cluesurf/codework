@@ -8,3 +8,10 @@ Relational algebra graph traversal record streams and query plans.
 - Support: built in
 
 Select nodes by structural relation to a context node.
+
+## Declarative joins
+
+- Feature slug: `declarative-joins`
+- Support: built in
+
+Combine rows using matching conditions.

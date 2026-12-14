@@ -1,0 +1,38 @@
+# Hare Collections
+
+Sequences maps sets comprehensions slicing and iterators.
+
+## Array bounds checking
+
+- Feature slug: `array-bounds-checking`
+- Support: built in
+
+Detect indexing outside a valid range.
+
+## Array literals
+
+- Feature slug: `array-literals`
+- Support: built in
+
+Construct a sequence of elements in source.
+
+## Slices
+
+- Feature slug: `slices`
+- Support: built in
+
+Address contiguous subsequences through bounds.
+
+## Associative arrays
+
+- Feature slug: `associative-arrays`
+- Support: unsupported
+
+Index values by keys from a nonpositional domain.
+
+## Map literals
+
+- Feature slug: `map-literals`
+- Support: unsupported
+
+List keys and their values inside a single expression.

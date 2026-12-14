@@ -2,11 +2,24 @@
 
 Source representations for text strings numbers bytes and symbols.
 
+## Character literals
+
+- Feature slug: `character-literals`
+- Support: built in
+
+Represent one character or code unit as a distinct value.
+
+## Null literal
+
+- Feature slug: `null-literal`
+- Support: built in
+
+Express absence through a dedicated literal.
+
 ## String concatenation operator
 
 - Feature slug: `string-concatenation-operator`
 - Support: built in
-- Reference: https://whim.sh/usage/getting-started.html
 
 Join text using operator syntax.
 
@@ -14,6 +27,5 @@ Join text using operator syntax.
 
 - Feature slug: `string-literals`
 - Support: built in
-- Reference: https://whim.sh/usage/getting-started.html
 
 Write text directly in a program.

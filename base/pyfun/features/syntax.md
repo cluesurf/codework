@@ -2,19 +2,31 @@
 
 Source grammar delimiters identifiers operators and notation.
 
+## Expression oriented grammar
+
+- Feature slug: `expression-oriented-grammar`
+- Support: built in
+
+Allow blocks conditionals and loops to produce values without statement barriers.
+
 ## Line comments
 
 - Feature slug: `line-comments`
 - Support: built in
-- Reference: https://simontreanor.github.io/Pyfun/
 
 Ignore text through the end of a line.
+
+## Optional semicolons
+
+- Feature slug: `optional-semicolons`
+- Support: built in
+
+Allow statement terminators to be omitted at line boundaries.
 
 ## Pipeline operator
 
 - Feature slug: `pipeline-operator`
 - Support: built in
-- Reference: https://simontreanor.github.io/Pyfun/
 
 Feed a result into the next call.
 
@@ -22,6 +34,12 @@ Feed a result into the next call.
 
 - Feature slug: `significant-indentation`
 - Support: built in
-- Reference: https://simontreanor.github.io/Pyfun/
 
 Use indentation to delimit blocks.
+
+## Brace delimited blocks
+
+- Feature slug: `brace-delimited-blocks`
+- Support: unsupported
+
+Group statements and declarations with explicit curly braces.

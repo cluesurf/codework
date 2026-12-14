@@ -2,11 +2,24 @@
 
 Sequences maps sets comprehensions slicing and iterators.
 
+## Array bounds checking
+
+- Feature slug: `array-bounds-checking`
+- Support: built in
+
+Detect indexing outside a valid range.
+
+## Array literals
+
+- Feature slug: `array-literals`
+- Support: built in
+
+Construct a sequence of elements in source.
+
 ## Ranges
 
 - Feature slug: `ranges`
 - Support: built in
-- Reference: https://github.com/aardappel/goose#readme
 
 Describe a sequence through bounds and possibly a step.
 
@@ -14,6 +27,5 @@ Describe a sequence through bounds and possibly a step.
 
 - Feature slug: `slices`
 - Support: built in
-- Reference: https://github.com/aardappel/goose#readme
 
 Address contiguous subsequences through bounds.

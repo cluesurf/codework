@@ -10,10 +10,23 @@ Numeric types precision overflow modes arithmetic and units.
 
 Check dimensional consistency through static annotations.
 
+## Boolean values
+
+- Feature slug: `boolean-values`
+- Support: built in
+
+Represent truth and falsity as distinct values.
+
+## Fixed width integers
+
+- Feature slug: `fixed-width-integers`
+- Support: built in
+
+Choose an integer type with a fixed representation width.
+
 ## Floating point numbers
 
 - Feature slug: `floating-point-numbers`
 - Support: built in
-- Reference: https://archlang.uk/
 
 Represent approximate values with a significand and exponent.

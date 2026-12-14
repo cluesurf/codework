@@ -6,7 +6,6 @@ Processes actors channels async tasks transactions and distribution.
 
 - Feature slug: `data-race-free-type-checking`
 - Support: built in
-- Reference: https://github.com/egoist/gojo#readme
 
 Reject unsynchronized concurrent mutations across threads statically at compile time.
 
@@ -14,7 +13,6 @@ Reject unsynchronized concurrent mutations across threads statically at compile 
 
 - Feature slug: `channels`
 - Support: built in
-- Reference: https://github.com/egoist/gojo#readme
 
 Send typed values between concurrent computations.
 
@@ -22,6 +20,5 @@ Send typed values between concurrent computations.
 
 - Feature slug: `structured-concurrency`
 - Support: built in
-- Reference: https://github.com/egoist/gojo#readme
 
 Tie child tasks to a lexical parent lifetime.

@@ -6,7 +6,6 @@ Formatters language servers package managers testing and diagnostics.
 
 - Feature slug: `language-server`
 - Support: built in
-- Reference: https://archlang.uk/
 
 Provide official IDE completion navigation refactoring and live diagnostics via LSP.
 
@@ -14,7 +13,6 @@ Provide official IDE completion navigation refactoring and live diagnostics via 
 
 - Feature slug: `official-static-linter`
 - Support: built in
-- Reference: https://archlang.uk/
 
 Ship idiomatic bug and style lint checks maintained alongside the compiler.
 
@@ -22,6 +20,5 @@ Ship idiomatic bug and style lint checks maintained alongside the compiler.
 
 - Feature slug: `package-manager`
 - Support: library
-- Reference: https://archlang.uk/
 
 Ship dependency resolution manifests and registry publishing with the core toolchain.

@@ -8,3 +8,10 @@ Failure representation propagation cleanup and recovery protocols.
 - Support: built in
 
 Transfer a failure to a dynamically enclosing handler.
+
+## Finally blocks
+
+- Feature slug: `finally-blocks`
+- Support: built in
+
+Run cleanup on normal and exceptional exits.

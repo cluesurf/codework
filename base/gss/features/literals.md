@@ -6,7 +6,6 @@ Source representations for text strings numbers bytes and symbols.
 
 - Feature slug: `duration-and-unit-literals`
 - Support: built in
-- Reference: https://www.gss-lang.dev/docs
 
 Write time or physical quantities directly as typed literals in source.
 
@@ -14,6 +13,12 @@ Write time or physical quantities directly as typed literals in source.
 
 - Feature slug: `string-literals`
 - Support: built in
-- Reference: https://www.gss-lang.dev/docs
 
 Write text directly in a program.
+
+## Null literal
+
+- Feature slug: `null-literal`
+- Support: unsupported
+
+Express absence through a dedicated literal.

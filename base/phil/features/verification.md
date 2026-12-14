@@ -2,11 +2,17 @@
 
 Contracts dependent proofs totality and model checking.
 
+## Definitional equality
+
+- Feature slug: `definitional-equality`
+- Support: built in
+
+Treat terms related by computation as equal during checking.
+
 ## Dependent functions
 
 - Feature slug: `dependent-functions`
 - Support: built in
-- Reference: https://github.com/abiggerhammer/phil#readme
 
 Let the result type mention an argument value.
 
@@ -14,7 +20,6 @@ Let the result type mention an argument value.
 
 - Feature slug: `dependent-pairs`
 - Support: built in
-- Reference: https://github.com/abiggerhammer/phil#readme
 
 Let the second component type depend on the first value.
 
@@ -22,7 +27,6 @@ Let the second component type depend on the first value.
 
 - Feature slug: `postconditions`
 - Support: built in
-- Reference: https://github.com/abiggerhammer/phil#readme
 
 Specify guarantees about successful results.
 
@@ -30,7 +34,6 @@ Specify guarantees about successful results.
 
 - Feature slug: `preconditions`
 - Support: built in
-- Reference: https://github.com/abiggerhammer/phil#readme
 
 Specify obligations that callers must establish.
 
@@ -38,7 +41,6 @@ Specify obligations that callers must establish.
 
 - Feature slug: `proof-extraction`
 - Support: built in
-- Reference: https://github.com/abiggerhammer/phil#readme
 
 Translate computational content into another programming language.
 

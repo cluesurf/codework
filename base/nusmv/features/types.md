@@ -2,11 +2,17 @@
 
 Static and dynamic typing inference narrowing and type computation.
 
+## Non-empty and bounded numeric types
+
+- Feature slug: `non-empty-and-bounded-numeric-types`
+- Support: built in
+
+Constrain integer ranges or non-empty intervals directly within declared types.
+
 ## Static typing
 
 - Feature slug: `static-typing`
 - Support: built in
-- Reference: https://nusmv.fbk.eu/NuSMV/userman/v26/nusmv.pdf
 
 Check expression types before execution.
 
@@ -14,7 +20,6 @@ Check expression types before execution.
 
 - Feature slug: `null-safety`
 - Support: unsupported
-- Reference: https://nusmv.fbk.eu/NuSMV/userman/v26/nusmv.pdf
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.
 
@@ -22,6 +27,5 @@ Prevent unchecked null dereferences through non-null types or explicit optionals
 
 - Feature slug: `type-inference`
 - Support: unsupported
-- Reference: https://nusmv.fbk.eu/NuSMV/userman/v26/nusmv.pdf
 
 Deduce expression and declaration types without explicit annotations.

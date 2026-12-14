@@ -1,0 +1,17 @@
+# Cypher Tooling
+
+Formatters language servers package managers testing and diagnostics.
+
+## Interactive REPL
+
+- Feature slug: `interactive-repl`
+- Support: library
+
+Evaluate expressions and inspect live definitions interactively in a shell.
+
+## Language server protocol
+
+- Feature slug: `language-server`
+- Support: library
+
+Provide official IDE completion navigation refactoring and live diagnostics via LSP.

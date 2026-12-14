@@ -5,14 +5,14 @@ Allocation lifetimes ownership borrowing garbage collection and pointers.
 ## Memory safety without GC
 
 - Feature slug: `memory-safety`
-- Support: built in
+- Support: unsupported
 - Reference: https://term.surf/guides
 
-Usage-checked ownership before code generation to Rust and Swift.
+Memory management is delegated to each target runtime (TypeScript and Kotlin GC, Swift ARC, Rust backend).
 
-```tree
-task inspect-entry
-  take entry, like cache-entry text, number
-  like text
-  back entry.key
-```
+## Manual deallocation
+
+- Feature slug: `manual-deallocation`
+- Support: unsupported
+
+Explicitly release allocated storage.

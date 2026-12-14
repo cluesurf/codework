@@ -2,19 +2,52 @@
 
 Static and dynamic typing inference narrowing and type computation.
 
+## Bottom type
+
+- Feature slug: `bottom-type`
+- Support: built in
+
+Classify expressions that never produce a normal value.
+
+## Checked downcasts
+
+- Feature slug: `checked-downcasts`
+- Support: built in
+
+Test runtime compatibility with a narrower type.
+
+## Nominal compatibility
+
+- Feature slug: `nominal-compatibility`
+- Support: built in
+
+Use declared type identity to determine compatibility.
+
+## Nullable types
+
+- Feature slug: `nullable-types`
+- Support: built in
+
+Distinguish references that permit null.
+
 ## Static typing
 
 - Feature slug: `static-typing`
 - Support: built in
-- Reference: https://www.omg.org/spec/OCL/2.4/
 
 Check expression types before execution.
+
+## Top type
+
+- Feature slug: `top-type`
+- Support: built in
+
+Provide a common supertype for all values in a domain.
 
 ## Type inference
 
 - Feature slug: `type-inference`
 - Support: built in
-- Reference: https://www.omg.org/spec/OCL/2.4/
 
 Deduce expression and declaration types without explicit annotations.
 
@@ -22,6 +55,5 @@ Deduce expression and declaration types without explicit annotations.
 
 - Feature slug: `null-safety`
 - Support: workaround
-- Reference: https://www.omg.org/spec/OCL/2.4/
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.

@@ -2,13 +2,12 @@
 
 Allocation lifetimes ownership borrowing garbage collection and pointers.
 
-## Memory safety without GC
+## Tagged pointers and NaN boxing
 
-- Feature slug: `memory-safety`
+- Feature slug: `tagged-pointers-and-nan-boxing`
 - Support: built in
-- Reference: https://developer.mozilla.org/en-US/docs/Web/JavaScript
 
-Guarantee spatial and temporal memory safety statically without tracing collection.
+Pack dynamic type tags into spare pointer or floating-point bit patterns.
 
 ## Tracing collection
 
@@ -16,3 +15,38 @@ Guarantee spatial and temporal memory safety statically without tracing collecti
 - Support: built in
 
 Reclaim objects unreachable from runtime roots.
+
+## Atomic memory ordering
+
+- Feature slug: `atomic-memory-ordering`
+- Support: library
+
+Specify ordering constraints on concurrent atomic operations.
+
+## Memory safety without GC
+
+- Feature slug: `memory-safety`
+- Support: unsupported
+
+Guarantee spatial and temporal memory safety statically without tracing collection.
+
+## Manual deallocation
+
+- Feature slug: `manual-deallocation`
+- Support: unsupported
+
+Explicitly release allocated storage.
+
+## Pointer arithmetic
+
+- Feature slug: `pointer-arithmetic`
+- Support: unsupported
+
+Advance a pointer by a number of elements.
+
+## Raw pointers
+
+- Feature slug: `raw-pointers`
+- Support: unsupported
+
+Expose address based access without ordinary reference checks.

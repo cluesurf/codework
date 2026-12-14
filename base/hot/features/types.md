@@ -2,6 +2,13 @@
 
 Static and dynamic typing inference narrowing and type computation.
 
+## Dynamic typing
+
+- Feature slug: `dynamic-typing`
+- Support: built in
+
+Determine applicable operations from values during execution.
+
 ## Gradual typing
 
 - Feature slug: `gradual-typing`
@@ -9,11 +16,17 @@ Static and dynamic typing inference narrowing and type computation.
 
 Mix annotated and dynamically checked regions.
 
+## Local inference
+
+- Feature slug: `local-inference`
+- Support: built in
+
+Infer a binding type from its initializer and context.
+
 ## Null safety
 
 - Feature slug: `null-safety`
 - Support: built in
-- Reference: https://hot.dev/llms.txt
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.
 
@@ -21,7 +34,6 @@ Prevent unchecked null dereferences through non-null types or explicit optionals
 
 - Feature slug: `type-inference`
 - Support: built in
-- Reference: https://hot.dev/llms.txt
 
 Deduce expression and declaration types without explicit annotations.
 
@@ -29,6 +41,5 @@ Deduce expression and declaration types without explicit annotations.
 
 - Feature slug: `static-typing`
 - Support: workaround
-- Reference: https://hot.dev/llms.txt
 
 Check expression types before execution.

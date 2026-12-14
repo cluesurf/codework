@@ -6,6 +6,5 @@ Composite structures algebraic sums memory layouts and properties.
 
 - Feature slug: `sum-types`
 - Support: unsupported
-- Reference: https://spinroot.com/spin/Man/ltl.html
 
 Combine sums products and recursion into data definitions.

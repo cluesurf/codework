@@ -6,7 +6,6 @@ Parametric polymorphism constraints variance and type classes.
 
 - Feature slug: `const-generics`
 - Support: built in
-- Reference: https://vxlang.org/docs/
 
 Pass compile time values as generic arguments.
 
@@ -14,6 +13,5 @@ Pass compile time values as generic arguments.
 
 - Feature slug: `generic-types`
 - Support: built in
-- Reference: https://vxlang.org/docs/
 
 Abstract definitions over types.

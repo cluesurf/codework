@@ -6,14 +6,19 @@ Composite structures algebraic sums memory layouts and properties.
 
 - Feature slug: `sum-types`
 - Support: built in
-- Reference: https://github.com/ant-src/ant#readme
 
 Combine sums products and recursion into data definitions.
+
+## Anonymous records
+
+- Feature slug: `anonymous-records`
+- Support: built in
+
+Construct a structural record without declaring a named type.
 
 ## Records
 
 - Feature slug: `records`
 - Support: built in
-- Reference: https://github.com/ant-src/ant#readme
 
 Group named fields in one value.

@@ -6,7 +6,6 @@ Capabilities sandboxing taint tracking constant-time code and metering.
 
 - Feature slug: `constant-time-secret-types`
 - Support: built in
-- Reference: https://github.com/cleverlang/cleverlang#readme
 
 Prevent timing side channels by forbidding secret-dependent branches and memory indexing.
 
@@ -14,7 +13,6 @@ Prevent timing side channels by forbidding secret-dependent branches and memory 
 
 - Feature slug: `information-flow-security-labels`
 - Support: built in
-- Reference: https://github.com/cleverlang/cleverlang#readme
 
 Track confidentiality and integrity lattices statically across variable assignments.
 
@@ -22,7 +20,6 @@ Track confidentiality and integrity lattices statically across variable assignme
 
 - Feature slug: `object-capability-security`
 - Support: built in
-- Reference: https://github.com/cleverlang/cleverlang#readme
 
 Restrict authority strictly to unforgeable references explicitly passed to a component.
 
@@ -30,7 +27,6 @@ Restrict authority strictly to unforgeable references explicitly passed to a com
 
 - Feature slug: `zero-ambient-i-o-purity`
 - Support: built in
-- Reference: https://github.com/cleverlang/cleverlang#readme
 
 Forbid hidden filesystem network or clock access anywhere outside explicit host boundaries.
 
@@ -38,6 +34,5 @@ Forbid hidden filesystem network or clock access anywhere outside explicit host 
 
 - Feature slug: `permission-sandboxing`
 - Support: built in
-- Reference: https://github.com/cleverlang/cleverlang#readme
 
 Gate file network environment and subprocess access through runtime capability flags.

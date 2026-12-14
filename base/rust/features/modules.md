@@ -16,12 +16,33 @@ Select definitions using build time predicates.
 
 Choose a local name for an imported binding.
 
+## Namespaces
+
+- Feature slug: `namespaces`
+- Support: built in
+
+Group names under a qualification path.
+
+## Recursive modules
+
+- Feature slug: `recursive-modules`
+- Support: built in
+
+Allow module definitions to depend on each other.
+
 ## Reexports
 
 - Feature slug: `reexports`
 - Support: built in
 
 Expose imported definitions through another module.
+
+## Selective imports
+
+- Feature slug: `selective-imports`
+- Support: built in
+
+Bring selected exported names into scope.
 
 ## Submodules
 

@@ -6,7 +6,6 @@ Processes actors channels async tasks transactions and distribution.
 
 - Feature slug: `data-race-free-type-checking`
 - Support: built in
-- Reference: https://github.com/swordlang/sword#readme
 
 Reject unsynchronized concurrent mutations across threads statically at compile time.
 
@@ -14,7 +13,6 @@ Reject unsynchronized concurrent mutations across threads statically at compile 
 
 - Feature slug: `channels`
 - Support: built in
-- Reference: https://github.com/swordlang/sword#readme
 
 Send typed values between concurrent computations.
 
@@ -22,7 +20,6 @@ Send typed values between concurrent computations.
 
 - Feature slug: `structured-concurrency`
 - Support: built in
-- Reference: https://github.com/swordlang/sword#readme
 
 Tie child tasks to a lexical parent lifetime.
 
@@ -30,6 +27,5 @@ Tie child tasks to a lexical parent lifetime.
 
 - Feature slug: `work-stealing-task-scheduler`
 - Support: built in
-- Reference: https://github.com/swordlang/sword#readme
 
 Balance lightweight tasks dynamically across CPU cores using per-worker deques.

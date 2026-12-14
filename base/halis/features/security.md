@@ -6,7 +6,6 @@ Capabilities sandboxing taint tracking constant-time code and metering.
 
 - Feature slug: `taint-tracking`
 - Support: built in
-- Reference: https://github.com/mhieuhonda/halis-lang#readme
 
 Mark untrusted external inputs and block their flow into sensitive sinks until sanitized.
 
@@ -14,6 +13,5 @@ Mark untrusted external inputs and block their flow into sensitive sinks until s
 
 - Feature slug: `zero-ambient-i-o-purity`
 - Support: built in
-- Reference: https://github.com/mhieuhonda/halis-lang#readme
 
 Forbid hidden filesystem network or clock access anywhere outside explicit host boundaries.

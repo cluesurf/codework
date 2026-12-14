@@ -2,11 +2,17 @@
 
 FFI calling conventions ABI compatibility reflection and runtime hosting.
 
+## Designated entry point
+
+- Feature slug: `designated-entry-point`
+- Support: built in
+
+Begin ordinary executable programs at a named function.
+
 ## Dynamic shared library export
 
 - Feature slug: `dynamic-shared-library-export`
 - Support: built in
-- Reference: https://calxlang.com
 
 Compile native modules as C-callable shared libraries for consumption by other hosts.
 
@@ -14,6 +20,5 @@ Compile native modules as C-callable shared libraries for consumption by other h
 
 - Feature slug: `foreign-function-declarations`
 - Support: built in
-- Reference: https://calxlang.com
 
 Declare procedures supplied using an external calling convention.

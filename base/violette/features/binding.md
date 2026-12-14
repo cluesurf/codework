@@ -6,15 +6,20 @@ Variable scoping assignment destructuring and lexical visibility.
 
 - Feature slug: `block-scope`
 - Support: built in
-- Reference: https://github.com/Krev3tka/Violette#readme
 
 Limit a binding to a syntactic block.
+
+## Constant declarations
+
+- Feature slug: `constant-declarations`
+- Support: built in
+
+Associate a name with a compile time constant.
 
 ## Immutable bindings
 
 - Feature slug: `immutable-bindings`
 - Support: built in
-- Reference: https://github.com/Krev3tka/Violette#readme
 
 Forbid reassignment of a bound name.
 
@@ -22,7 +27,6 @@ Forbid reassignment of a bound name.
 
 - Feature slug: `immutability-default`
 - Support: built in
-- Reference: https://github.com/Krev3tka/Violette#readme
 
 Make declared variables read-only unless mutability is requested explicitly.
 
@@ -30,6 +34,12 @@ Make declared variables read-only unless mutability is requested explicitly.
 
 - Feature slug: `lexical-scope`
 - Support: built in
-- Reference: https://github.com/Krev3tka/Violette#readme
 
 Resolve free names using surrounding source scopes.
+
+## Variable assignment
+
+- Feature slug: `variable-assignment`
+- Support: built in
+
+Replace the current value of a mutable binding.

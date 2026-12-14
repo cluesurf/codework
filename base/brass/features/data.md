@@ -6,7 +6,6 @@ Composite structures algebraic sums memory layouts and properties.
 
 - Feature slug: `sum-types`
 - Support: built in
-- Reference: https://brass-cz.org
 
 Combine sums products and recursion into data definitions.
 
@@ -14,15 +13,20 @@ Combine sums products and recursion into data definitions.
 
 - Feature slug: `anonymous-records`
 - Support: built in
-- Reference: https://brass-cz.org
 
 Construct a structural record without declaring a named type.
+
+## Enums
+
+- Feature slug: `enums`
+- Support: built in
+
+Declare named alternatives.
 
 ## Record punning
 
 - Feature slug: `record-punning`
 - Support: built in
-- Reference: https://brass-cz.org
 
 Infer field bindings from matching names.
 
@@ -30,14 +34,19 @@ Infer field bindings from matching names.
 
 - Feature slug: `records`
 - Support: built in
-- Reference: https://brass-cz.org
 
 Group named fields in one value.
+
+## Tagged unions
+
+- Feature slug: `tagged-unions`
+- Support: built in
+
+Associate alternative specific payloads with tags.
 
 ## Tuples
 
 - Feature slug: `tuples`
 - Support: built in
-- Reference: https://brass-cz.org
 
 Group positional values of potentially different types.

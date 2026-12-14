@@ -6,6 +6,12 @@ Composite structures algebraic sums memory layouts and properties.
 
 - Feature slug: `sum-types`
 - Support: unsupported
-- Reference: https://github.com/h0lang/h0/blob/main/CORE.md
 
 Combine sums products and recursion into data definitions.
+
+## Records
+
+- Feature slug: `records`
+- Support: unsupported
+
+Group named fields in one value.

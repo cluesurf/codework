@@ -6,6 +6,5 @@ Formatters language servers package managers testing and diagnostics.
 
 - Feature slug: `incremental-query-compilation`
 - Support: built in
-- Reference: https://github.com/lxsmnsyc/narra#readme
 
 Recompute only invalidated syntax and type queries after edits for rapid feedback.

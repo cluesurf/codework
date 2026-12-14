@@ -6,15 +6,20 @@ Compilation strategies virtual machines targets and binary distribution.
 
 - Feature slug: `multi-target-single-codebase`
 - Support: built in
-- Reference: https://github.com/davidtemkin/declarelang#readme
 
 Compile one shared source tree cleanly to multiple distinct runtime ecosystems.
+
+## Source interpretation
+
+- Feature slug: `source-interpretation`
+- Support: built in
+
+Execute scripts directly from source text or syntax trees without an explicit build step.
 
 ## Source to source transpilation
 
 - Feature slug: `source-to-source-transpilation`
 - Support: built in
-- Reference: https://github.com/davidtemkin/declarelang#readme
 
 Compile into another high-level target language such as JavaScript C or Rust.
 
@@ -22,6 +27,12 @@ Compile into another high-level target language such as JavaScript C or Rust.
 
 - Feature slug: `native-compilation`
 - Support: unsupported
-- Reference: https://github.com/davidtemkin/declarelang#readme
 
 Compile source code ahead of time into standalone native machine-code executables.
+
+## WebAssembly compilation
+
+- Feature slug: `webassembly-target`
+- Support: unsupported
+
+Compile modules directly to portable WebAssembly binaries for browsers and WASI.

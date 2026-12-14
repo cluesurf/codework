@@ -6,6 +6,5 @@ Macros staging compile-time execution and syntax extension.
 
 - Feature slug: `derive-macros`
 - Support: built in
-- Reference: https://docs.emela.dev
 
 Generate implementations from a type declaration.

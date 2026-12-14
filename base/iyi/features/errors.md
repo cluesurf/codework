@@ -6,6 +6,19 @@ Failure representation propagation cleanup and recovery protocols.
 
 - Feature slug: `exceptions`
 - Support: built in
-- Reference: https://github.com/iyilang/iyi#readme
 
 Transfer a failure to a dynamically enclosing handler.
+
+## Finally blocks
+
+- Feature slug: `finally-blocks`
+- Support: built in
+
+Run cleanup on normal and exceptional exits.
+
+## Typed error propagation
+
+- Feature slug: `error-propagation`
+- Support: unsupported
+
+Track recoverable failure types explicitly across function call boundaries.

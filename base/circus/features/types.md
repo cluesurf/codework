@@ -6,15 +6,20 @@ Static and dynamic typing inference narrowing and type computation.
 
 - Feature slug: `static-typing`
 - Support: built in
-- Reference: https://www.cs.york.ac.uk/circus/mc/research.html
 
 Check expression types before execution.
+
+## Structural compatibility
+
+- Feature slug: `structural-compatibility`
+- Support: built in
+
+Compare available members to decide compatibility.
 
 ## Type inference
 
 - Feature slug: `type-inference`
 - Support: workaround
-- Reference: https://www.cs.york.ac.uk/circus/mc/research.html
 
 Deduce expression and declaration types without explicit annotations.
 
@@ -22,6 +27,5 @@ Deduce expression and declaration types without explicit annotations.
 
 - Feature slug: `null-safety`
 - Support: unsupported
-- Reference: https://www.cs.york.ac.uk/circus/mc/research.html
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.

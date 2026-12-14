@@ -6,15 +6,27 @@ Static and dynamic typing inference narrowing and type computation.
 
 - Feature slug: `static-typing`
 - Support: built in
-- Reference: https://archlang.uk/
 
 Check expression types before execution.
+
+## Dynamic typing
+
+- Feature slug: `dynamic-typing`
+- Support: unsupported
+
+Determine applicable operations from values during execution.
+
+## Gradual typing
+
+- Feature slug: `gradual-typing`
+- Support: unsupported
+
+Mix annotated and dynamically checked regions.
 
 ## Null safety
 
 - Feature slug: `null-safety`
 - Support: unsupported
-- Reference: https://archlang.uk/
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.
 
@@ -22,6 +34,5 @@ Prevent unchecked null dereferences through non-null types or explicit optionals
 
 - Feature slug: `type-inference`
 - Support: unsupported
-- Reference: https://archlang.uk/
 
 Deduce expression and declaration types without explicit annotations.

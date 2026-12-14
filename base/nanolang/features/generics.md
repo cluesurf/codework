@@ -6,6 +6,5 @@ Parametric polymorphism constraints variance and type classes.
 
 - Feature slug: `generic-types`
 - Support: built in
-- Reference: https://jordanhubbard.github.io/nanolang
 
 Abstract definitions over types.

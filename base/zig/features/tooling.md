@@ -60,6 +60,13 @@ Define build graphs targets and compilation steps directly inside the standard t
 
 zig fmt built into compiler.
 
+## Source location macros
+
+- Feature slug: `source-location-macros`
+- Support: built in
+
+Expand to the current source file line or column.
+
 ## Language server protocol
 
 - Feature slug: `language-server`

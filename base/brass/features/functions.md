@@ -6,7 +6,6 @@ Call protocols closures parameter passing and evaluation order.
 
 - Feature slug: `anonymous-functions`
 - Support: built in
-- Reference: https://brass-cz.org
 
 Define a function directly inside an expression.
 
@@ -14,14 +13,40 @@ Define a function directly inside an expression.
 
 - Feature slug: `call-by-reference`
 - Support: built in
-- Reference: https://brass-cz.org
 
 Bind a parameter to a caller storage location.
+
+## Call by value
+
+- Feature slug: `call-by-value`
+- Support: built in
+
+Evaluate an argument and pass its value.
+
+## Extension functions
+
+- Feature slug: `extension-functions`
+- Support: built in
+
+Add call syntax to a type outside its definition.
+
+## First class functions
+
+- Feature slug: `first-class-functions`
+- Support: built in
+
+Store pass and return callable values.
 
 ## Higher order functions
 
 - Feature slug: `higher-order-functions`
 - Support: built in
-- Reference: https://brass-cz.org
 
 Accept or return functions.
+
+## Short circuit logic
+
+- Feature slug: `short-circuit-logic`
+- Support: built in
+
+Skip the right operand when the left decides the result.

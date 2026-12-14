@@ -2,6 +2,13 @@
 
 Compilation strategies virtual machines targets and binary distribution.
 
+## Bytecode virtual machine
+
+- Feature slug: `bytecode-virtual-machine`
+- Support: built in
+
+Execute portable instruction bytecode inside a managed runtime engine.
+
 ## Just in time compilation
 
 - Feature slug: `just-in-time-compilation`
@@ -9,17 +16,23 @@ Compilation strategies virtual machines targets and binary distribution.
 
 Compile hot execution paths dynamically to native machine code at runtime.
 
-## WebAssembly compilation
+## Source interpretation
 
-- Feature slug: `webassembly-target`
+- Feature slug: `source-interpretation`
 - Support: built in
 
-Compile modules directly to portable WebAssembly binaries for browsers and WASI.
+Execute scripts directly from source text or syntax trees without an explicit build step.
 
 ## Native compilation
 
 - Feature slug: `native-compilation`
 - Support: workaround
-- Reference: https://developer.mozilla.org/en-US/docs/Web/JavaScript
 
 Compile source code ahead of time into standalone native machine-code executables.
+
+## WebAssembly compilation
+
+- Feature slug: `webassembly-target`
+- Support: unsupported
+
+Compile modules directly to portable WebAssembly binaries for browsers and WASI.

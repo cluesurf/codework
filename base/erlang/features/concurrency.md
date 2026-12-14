@@ -80,9 +80,23 @@ Spawn runtime scheduled isolated computations.
 
 Queue messages addressed to a process.
 
+## Structured concurrency
+
+- Feature slug: `structured-concurrency`
+- Support: built in
+
+Tie child tasks to a lexical parent lifetime.
+
 ## Work stealing task scheduler
 
 - Feature slug: `work-stealing-task-scheduler`
 - Support: built in
 
 Balance lightweight tasks dynamically across CPU cores using per-worker deques.
+
+## Threads
+
+- Feature slug: `threads`
+- Support: unsupported
+
+Create independently scheduled execution streams sharing memory.

@@ -23,3 +23,10 @@ Allow a captured continuation to be consumed at most once.
 - Support: built in
 
 Give an operation handler access to the suspended computation.
+
+## Pure functions
+
+- Feature slug: `pure-functions`
+- Support: unsupported
+
+Restrict observable effects through the type system.

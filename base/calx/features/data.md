@@ -6,7 +6,6 @@ Composite structures algebraic sums memory layouts and properties.
 
 - Feature slug: `sum-types`
 - Support: built in
-- Reference: https://calxlang.com
 
 Combine sums products and recursion into data definitions.
 
@@ -14,7 +13,6 @@ Combine sums products and recursion into data definitions.
 
 - Feature slug: `enums`
 - Support: built in
-- Reference: https://calxlang.com
 
 Declare named alternatives.
 
@@ -22,14 +20,19 @@ Declare named alternatives.
 
 - Feature slug: `records`
 - Support: built in
-- Reference: https://calxlang.com
 
 Group named fields in one value.
+
+## Tagged unions
+
+- Feature slug: `tagged-unions`
+- Support: built in
+
+Associate alternative specific payloads with tags.
 
 ## Tuples
 
 - Feature slug: `tuples`
 - Support: built in
-- Reference: https://calxlang.com
 
 Group positional values of potentially different types.

@@ -6,6 +6,5 @@ Parametric polymorphism constraints variance and type classes.
 
 - Feature slug: `generic-types`
 - Support: unsupported
-- Reference: https://shopify.github.io/liquid/basics/introduction/
 
 Abstract definitions over types.

@@ -53,12 +53,26 @@ Insert retains and releases for object lifetimes.
 
 Share backing storage until a mutation requires separation.
 
+## Deterministic destruction
+
+- Feature slug: `deterministic-destruction`
+- Support: built in
+
+Run destruction logic when an owned value leaves its lifetime.
+
 ## Escape analysis stack promotion
 
 - Feature slug: `escape-analysis-stack-promotion`
 - Support: built in
 
 Allocate objects on the stack automatically when the compiler proves they cannot escape.
+
+## Move semantics
+
+- Feature slug: `move-semantics`
+- Support: built in
+
+Transfer a resource through a value operation.
 
 ## Unowned references
 
@@ -73,3 +87,38 @@ Refer without retention under an assumed lifetime relationship.
 - Support: built in
 
 Separate inline stack-copied value types from heap-referenced identity types in declarations.
+
+## Zero copy slices and spans
+
+- Feature slug: `zero-copy-slices-and-spans`
+- Support: built in
+
+View contiguous memory buffers with bounds safety and zero copying.
+
+## Raw pointers
+
+- Feature slug: `raw-pointers`
+- Support: library
+
+Expose address based access without ordinary reference checks.
+
+## Unsafe blocks
+
+- Feature slug: `unsafe-blocks`
+- Support: library
+
+Mark code allowed to perform operations outside static guarantees.
+
+## Manual deallocation
+
+- Feature slug: `manual-deallocation`
+- Support: unsupported
+
+Explicitly release allocated storage.
+
+## Tracing collection
+
+- Feature slug: `tracing-collection`
+- Support: unsupported
+
+Reclaim objects unreachable from runtime roots.

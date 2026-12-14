@@ -9,11 +9,17 @@ Static and dynamic typing inference narrowing and type computation.
 
 Determine applicable operations from values during execution.
 
+## Null coalescing
+
+- Feature slug: `null-coalescing`
+- Support: built in
+
+Provide a fallback specifically for absence.
+
 ## Null safety
 
 - Feature slug: `null-safety`
 - Support: unsupported
-- Reference: https://tinkerpop.apache.org/docs/current/reference/
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.
 
@@ -21,7 +27,6 @@ Prevent unchecked null dereferences through non-null types or explicit optionals
 
 - Feature slug: `static-typing`
 - Support: unsupported
-- Reference: https://tinkerpop.apache.org/docs/current/reference/
 
 Check expression types before execution.
 
@@ -29,6 +34,5 @@ Check expression types before execution.
 
 - Feature slug: `type-inference`
 - Support: unsupported
-- Reference: https://tinkerpop.apache.org/docs/current/reference/
 
 Deduce expression and declaration types without explicit annotations.

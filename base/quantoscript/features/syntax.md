@@ -6,7 +6,6 @@ Source grammar delimiters identifiers operators and notation.
 
 - Feature slug: `brace-delimited-blocks`
 - Support: built in
-- Reference: https://github.com/PySudo/QuantoScript#readme
 
 Group statements and declarations with explicit curly braces.
 
@@ -14,7 +13,6 @@ Group statements and declarations with explicit curly braces.
 
 - Feature slug: `line-comments`
 - Support: built in
-- Reference: https://github.com/PySudo/QuantoScript#readme
 
 Ignore text through the end of a line.
 
@@ -22,14 +20,19 @@ Ignore text through the end of a line.
 
 - Feature slug: `optional-semicolons`
 - Support: built in
-- Reference: https://github.com/PySudo/QuantoScript#readme
 
 Allow statement terminators to be omitted at line boundaries.
+
+## Expression oriented grammar
+
+- Feature slug: `expression-oriented-grammar`
+- Support: unsupported
+
+Allow blocks conditionals and loops to produce values without statement barriers.
 
 ## Significant indentation
 
 - Feature slug: `significant-indentation`
 - Support: unsupported
-- Reference: https://github.com/PySudo/QuantoScript#readme
 
 Use indentation to delimit blocks.

@@ -2,11 +2,17 @@
 
 Static and dynamic typing inference narrowing and type computation.
 
+## Nominal compatibility
+
+- Feature slug: `nominal-compatibility`
+- Support: built in
+
+Use declared type identity to determine compatibility.
+
 ## Static typing
 
 - Feature slug: `static-typing`
 - Support: built in
-- Reference: https://github.com/h0lang/h0/blob/main/CORE.md
 
 Check expression types before execution.
 
@@ -14,14 +20,19 @@ Check expression types before execution.
 
 - Feature slug: `type-inference`
 - Support: workaround
-- Reference: https://github.com/h0lang/h0/blob/main/CORE.md
 
 Deduce expression and declaration types without explicit annotations.
+
+## Dynamic typing
+
+- Feature slug: `dynamic-typing`
+- Support: unsupported
+
+Determine applicable operations from values during execution.
 
 ## Null safety
 
 - Feature slug: `null-safety`
 - Support: unsupported
-- Reference: https://github.com/h0lang/h0/blob/main/CORE.md
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.

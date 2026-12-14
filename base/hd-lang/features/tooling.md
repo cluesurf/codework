@@ -6,7 +6,6 @@ Formatters language servers package managers testing and diagnostics.
 
 - Feature slug: `built-in-test-blocks`
 - Support: built in
-- Reference: https://github.com/HerringtonDarkholme/hd-lang#readme
 
 Declare tests directly alongside definitions with dedicated syntax.
 
@@ -14,7 +13,6 @@ Declare tests directly alongside definitions with dedicated syntax.
 
 - Feature slug: `incremental-query-compilation`
 - Support: built in
-- Reference: https://github.com/HerringtonDarkholme/hd-lang#readme
 
 Recompute only invalidated syntax and type queries after edits for rapid feedback.
 
@@ -22,6 +20,5 @@ Recompute only invalidated syntax and type queries after edits for rapid feedbac
 
 - Feature slug: `property-based-testing`
 - Support: built in
-- Reference: https://github.com/HerringtonDarkholme/hd-lang#readme
 
 Verify invariants across automatically generated and shrunk random inputs.

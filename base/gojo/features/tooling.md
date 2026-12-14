@@ -6,7 +6,6 @@ Formatters language servers package managers testing and diagnostics.
 
 - Feature slug: `actionable-fix-it-diagnostics`
 - Support: built in
-- Reference: https://github.com/egoist/gojo#readme
 
 Emit rich compiler error spans with machine-applicable source repair suggestions.
 
@@ -14,7 +13,6 @@ Emit rich compiler error spans with machine-applicable source repair suggestions
 
 - Feature slug: `built-in-documentation-generator`
 - Support: built in
-- Reference: https://github.com/egoist/gojo#readme
 
 Build searchable API reference sites directly from source documentation comments.
 
@@ -22,7 +20,6 @@ Build searchable API reference sites directly from source documentation comments
 
 - Feature slug: `built-in-test-blocks`
 - Support: built in
-- Reference: https://github.com/egoist/gojo#readme
 
 Declare tests directly alongside definitions with dedicated syntax.
 
@@ -30,6 +27,5 @@ Declare tests directly alongside definitions with dedicated syntax.
 
 - Feature slug: `formatter`
 - Support: built in
-- Reference: https://github.com/egoist/gojo#readme
 
 Ship one canonical opinionated code formatter as part of the standard toolchain.

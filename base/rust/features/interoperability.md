@@ -2,13 +2,12 @@
 
 FFI calling conventions ABI compatibility reflection and runtime hosting.
 
-## WebAssembly Component Model WIT
+## Link name injection
 
-- Feature slug: `webassembly-component-model-wit`
+- Feature slug: `link-name-injection`
 - Support: built in
-- Reference: https://component-model.bytecodealliance.org/design/wit.html
 
-Share rich high-level types and virtualized capabilities across languages via WIT interfaces.
+Redirect a declaration to a specific linker symbol via a compiler directive.
 
 ## Calling convention selection
 
@@ -65,3 +64,11 @@ Request a record layout compatible with a foreign ABI.
 - Support: built in
 
 Invoke native C functions directly without marshaling wrappers or runtime locks.
+
+## WebAssembly Component Model WIT
+
+- Feature slug: `webassembly-component-model-wit`
+- Support: library
+- Reference: https://component-model.bytecodealliance.org/design/wit.html
+
+Share rich high-level types and virtualized capabilities across languages via WIT interfaces.

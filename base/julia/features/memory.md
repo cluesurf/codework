@@ -2,13 +2,12 @@
 
 Allocation lifetimes ownership borrowing garbage collection and pointers.
 
-## Memory safety without GC
+## Atomic memory ordering
 
-- Feature slug: `memory-safety`
+- Feature slug: `atomic-memory-ordering`
 - Support: built in
-- Reference: https://docs.julialang.org/
 
-Guarantee spatial and temporal memory safety statically without tracing collection.
+Specify ordering constraints on concurrent atomic operations.
 
 ## Escape analysis stack promotion
 
@@ -17,9 +16,44 @@ Guarantee spatial and temporal memory safety statically without tracing collecti
 
 Allocate objects on the stack automatically when the compiler proves they cannot escape.
 
+## Raw pointers
+
+- Feature slug: `raw-pointers`
+- Support: built in
+
+Expose address based access without ordinary reference checks.
+
 ## Tracing collection
 
 - Feature slug: `tracing-collection`
 - Support: built in
 
 Reclaim objects unreachable from runtime roots.
+
+## Value vs reference type distinction
+
+- Feature slug: `value-vs-reference-type-distinction`
+- Support: built in
+
+Separate inline stack-copied value types from heap-referenced identity types in declarations.
+
+## Unsafe blocks
+
+- Feature slug: `unsafe-blocks`
+- Support: library
+
+Mark code allowed to perform operations outside static guarantees.
+
+## Memory safety without GC
+
+- Feature slug: `memory-safety`
+- Support: unsupported
+
+Guarantee spatial and temporal memory safety statically without tracing collection.
+
+## Manual deallocation
+
+- Feature slug: `manual-deallocation`
+- Support: unsupported
+
+Explicitly release allocated storage.

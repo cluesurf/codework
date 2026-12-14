@@ -23,6 +23,27 @@ Assign a specific bit width to a stored member.
 
 Supply automatic initial values for omitted fields in struct or record literals.
 
+## Enums
+
+- Feature slug: `enums`
+- Support: built in
+
+Declare named alternatives.
+
+## Records
+
+- Feature slug: `records`
+- Support: built in
+
+Group named fields in one value.
+
+## Structural equality
+
+- Feature slug: `structural-equality`
+- Support: built in
+
+Compare values by recursively comparing components.
+
 ## Untagged unions
 
 - Feature slug: `untagged-unions`
@@ -34,6 +55,26 @@ Overlay several representations in the same storage.
 
 - Feature slug: `sum-types`
 - Support: library
-- Reference: https://en.cppreference.com/w/
 
 Combine sums products and recursion into data definitions.
+
+## Tagged unions
+
+- Feature slug: `tagged-unions`
+- Support: library
+
+Associate alternative specific payloads with tags.
+
+## Tuples
+
+- Feature slug: `tuples`
+- Support: library
+
+Group positional values of potentially different types.
+
+## Weak references
+
+- Feature slug: `weak-references`
+- Support: library
+
+Refer to an object without keeping it alive.

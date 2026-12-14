@@ -9,6 +9,13 @@ Sequences maps sets comprehensions slicing and iterators.
 
 Use a yield callback protocol as a loop source.
 
+## Array bounds checking
+
+- Feature slug: `array-bounds-checking`
+- Support: built in
+
+Detect indexing outside a valid range.
+
 ## Array literals
 
 - Feature slug: `array-literals`
@@ -36,3 +43,17 @@ List keys and their values inside a single expression.
 - Support: built in
 
 Address contiguous subsequences through bounds.
+
+## Iterators
+
+- Feature slug: `iterators`
+- Support: library
+
+Expose a protocol for obtaining successive elements.
+
+## List comprehensions
+
+- Feature slug: `list-comprehensions`
+- Support: unsupported
+
+Construct elements through generators and filters.

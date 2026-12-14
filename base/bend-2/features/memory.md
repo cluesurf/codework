@@ -5,7 +5,20 @@ Allocation lifetimes ownership borrowing garbage collection and pointers.
 ## Memory safety without GC
 
 - Feature slug: `memory-safety`
-- Support: built in
-- Reference: https://bend2.dev
+- Support: workaround
 
 Guarantee spatial and temporal memory safety statically without tracing collection.
+
+## Manual deallocation
+
+- Feature slug: `manual-deallocation`
+- Support: unsupported
+
+Explicitly release allocated storage.
+
+## Tracing collection
+
+- Feature slug: `tracing-collection`
+- Support: unsupported
+
+Reclaim objects unreachable from runtime roots.

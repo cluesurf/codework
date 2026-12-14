@@ -2,6 +2,13 @@
 
 Document trees schemas stylesheets configuration and build rules.
 
+## Dependency rules
+
+- Feature slug: `dependency-rules`
+- Support: built in
+
+Specify target recipes in terms of prerequisites.
+
 ## Hermetic configuration evaluation
 
 - Feature slug: `hermetic-configuration-evaluation`

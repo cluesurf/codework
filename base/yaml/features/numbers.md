@@ -8,3 +8,17 @@ Numeric types precision overflow modes arithmetic and units.
 - Support: built in
 
 Represent truth and falsity as distinct values.
+
+## Floating point numbers
+
+- Feature slug: `floating-point-numbers`
+- Support: built in
+
+Represent approximate values with a significand and exponent.
+
+## Arbitrary precision integers
+
+- Feature slug: `arbitrary-precision-integers`
+- Support: library
+
+Grow integer storage to preserve exact results.

@@ -15,3 +15,17 @@ Define computations that may suspend while awaiting results.
 - Support: built in
 
 Request successive stream elements asynchronously.
+
+## Threads
+
+- Feature slug: `threads`
+- Support: library
+
+Create independently scheduled execution streams sharing memory.
+
+## Structured concurrency
+
+- Feature slug: `structured-concurrency`
+- Support: unsupported
+
+Tie child tasks to a lexical parent lifetime.

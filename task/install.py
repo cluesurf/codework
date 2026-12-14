@@ -13,13 +13,22 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import gzip
+import json
 import os
 from pathlib import Path
 import platform
+import re
 import shlex
 import shutil
+import stat
 import subprocess
 import sys
+import tarfile
+import tempfile
+import urllib.error
+import urllib.request
+import zipfile
 
 if sys.version_info < (3, 11):
     sys.exit("Python 3.11+ is required (uses standard library tomllib).")
@@ -27,6 +36,10 @@ if sys.version_info < (3, 11):
 import tomllib
 
 TOOLCHAINS_PATH = Path(__file__).resolve().parent.parent / "base" / "toolchains.toml"
+TOOLCHAIN_ROOT = Path(os.environ.get("CODEWORK_TOOLCHAIN_ROOT", "/opt/toolchains"))
+LOCAL_BIN_DIRECTORY = Path("/usr/local/bin")
+HTTP_USER_AGENT = "codework-installer/1.0"
+
 SYSTEM_MANAGERS = {
     "darwin": ["brew"],
     "linux": ["apt", "dnf", "pacman"],
@@ -36,9 +49,20 @@ LANGUAGE_MANAGERS = ["rustup", "ghcup", "elan"]
 ECOSYSTEM_MANAGERS = ["cargo", "npm", "pipx", "pip", "opam", "dotnet"]
 MANAGER_BINARIES = {"apt": "apt-get", "pip": "pip3"}
 
+APT_UPDATED = False
+
 
 def has_command(name: str) -> bool:
     return shutil.which(MANAGER_BINARIES.get(name, name)) is not None
+
+
+def detect_architecture() -> str:
+    machine = platform.machine().lower()
+    if machine in ("aarch64", "arm64"):
+        return "arm64"
+    if machine in ("x86_64", "amd64"):
+        return "x64"
+    return machine
 
 
 def detect_manager(operating_system: str, requested: str) -> str:
@@ -52,7 +76,22 @@ def detect_manager(operating_system: str, requested: str) -> str:
     return "none"
 
 
-def pick_recipe(entry: dict, operating_system: str, system_manager: str) -> tuple[str, str | list[str]]:
+def pick_recipe(
+    entry: dict,
+    operating_system: str,
+    architecture: str,
+    system_manager: str,
+) -> tuple[str, str | list[str]]:
+    if operating_system == "linux":
+        if architecture == "arm64" and entry.get("linux_arm64_command"):
+            return "command", entry["linux_arm64_command"]
+        if architecture == "x64" and entry.get("linux_x64_command"):
+            return "command", entry["linux_x64_command"]
+        if entry.get("linux_command"):
+            return "command", entry["linux_command"]
+        if entry.get("linux_installer"):
+            return "linux_installer", entry["linux_installer"]
+
     if system_manager != "none":
         if system_manager in entry:
             return system_manager, entry[system_manager]
@@ -107,27 +146,871 @@ def build_command(manager: str, target: str | list[str], accept_prompts: bool) -
     return commands.get(manager)
 
 
-def run_command(command: list[str], dry_run: bool, needs_sudo: bool = False, noninteractive: bool = False) -> None:
-    is_root = getattr(os, "geteuid", lambda: 0)() == 0
+def is_root_user() -> bool:
+    return getattr(os, "geteuid", lambda: 0)() == 0
+
+
+def run_command(
+    command: list[str],
+    dry_run: bool,
+    needs_sudo: bool = False,
+    noninteractive: bool = False,
+    environment: dict[str, str] | None = None,
+    working_directory: Path | None = None,
+) -> None:
     prefix: list[str] = []
-    if needs_sudo and not is_root and has_command("sudo"):
+    if needs_sudo and not is_root_user() and has_command("sudo"):
         prefix.append("sudo")
     if noninteractive:
         prefix.extend(["env", "DEBIAN_FRONTEND=noninteractive"])
     full_command = [*prefix, *command]
     print(f"  $ {shlex.join(full_command)}")
-    if not dry_run:
-        resolved = shutil.which(full_command[0]) or full_command[0]
-        subprocess.run([resolved, *full_command[1:]], check=True)
+    if dry_run:
+        return
+    resolved = shutil.which(full_command[0]) or full_command[0]
+    merged_environment = None
+    if environment is not None:
+        merged_environment = os.environ.copy()
+        merged_environment.update(environment)
+    subprocess.run(
+        [resolved, *full_command[1:]],
+        check=True,
+        env=merged_environment,
+        cwd=str(working_directory) if working_directory else None,
+    )
 
 
-def run_install_script(url: str, dry_run: bool) -> None:
+def ensure_apt_packages(packages: list[str], accept_prompts: bool, dry_run: bool) -> None:
+    global APT_UPDATED
+    if not has_command("apt-get") or not packages:
+        return
+    yes_flag = ["-y"] if accept_prompts else []
+    if not APT_UPDATED:
+        APT_UPDATED = True
+        run_command(["apt-get", "update"], dry_run, needs_sudo=True, noninteractive=accept_prompts)
+    run_command(
+        ["apt-get", "install", *yes_flag, *packages],
+        dry_run,
+        needs_sudo=True,
+        noninteractive=accept_prompts,
+    )
+
+
+def run_install_script(url: str, script_arguments: list[str], dry_run: bool) -> None:
+    shell = "bash" if has_command("bash") else "sh"
     curl = ["curl", "--proto", "=https", "--tlsv1.2", "-fsSL", url]
-    print(f"  $ {shlex.join(curl)} | sh")
+    suffix = f" -s -- {shlex.join(script_arguments)}" if script_arguments else ""
+    print(f"  $ {shlex.join(curl)} | {shell}{suffix}")
     if dry_run:
         return
     downloaded = subprocess.run(curl, check=True, capture_output=True)
-    subprocess.run(["sh"], input=downloaded.stdout, check=True)
+    shell_command = [shell, "-s", "--", *script_arguments] if script_arguments else [shell]
+    subprocess.run(shell_command, input=downloaded.stdout, check=True)
+
+
+def http_headers(for_github_api: bool = False) -> dict[str, str]:
+    headers = {"User-Agent": HTTP_USER_AGENT}
+    if for_github_api:
+        headers["Accept"] = "application/vnd.github+json"
+        token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+        if token:
+            headers["Authorization"] = f"Bearer {token}"
+    return headers
+
+
+def fetch_text(url: str, for_github_api: bool = False) -> str:
+    request = urllib.request.Request(url, headers=http_headers(for_github_api=for_github_api))
+    with urllib.request.urlopen(request, timeout=30) as response:
+        return response.read().decode("utf-8", errors="replace")
+
+
+def download_file(url: str, destination: Path) -> None:
+    print(f"  download  {url}")
+    request = urllib.request.Request(url, headers=http_headers())
+    with urllib.request.urlopen(request, timeout=180) as response, destination.open("wb") as handle:
+        shutil.copyfileobj(response, handle)
+
+
+def list_github_release_assets(repository: str) -> tuple[str, list[tuple[str, str]]]:
+    """Return (tag, [(asset_name, download_url), ...]) with rate-limit-free fallback."""
+    api_url = f"https://api.github.com/repos/{repository}/releases/latest"
+    try:
+        payload = json.loads(fetch_text(api_url, for_github_api=True))
+        tag = str(payload.get("tag_name", ""))
+        assets = [
+            (str(asset["name"]), str(asset["browser_download_url"]))
+            for asset in payload.get("assets", [])
+            if asset.get("name") and asset.get("browser_download_url")
+        ]
+        if assets:
+            return tag, assets
+    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, KeyError):
+        pass
+
+    latest_request = urllib.request.Request(
+        f"https://github.com/{repository}/releases/latest",
+        headers=http_headers(),
+    )
+    with urllib.request.urlopen(latest_request, timeout=30) as response:
+        final_url = response.url
+    tag = final_url.rstrip("/").rsplit("/", 1)[-1]
+    expanded_html = fetch_text(f"https://github.com/{repository}/releases/expanded_assets/{tag}")
+    assets: list[tuple[str, str]] = []
+    seen: set[str] = set()
+    for match in re.findall(r'href="([^"]+/releases/download/[^"]+)"', expanded_html):
+        if match in seen:
+            continue
+        seen.add(match)
+        name = match.rsplit("/", 1)[-1]
+        assets.append((name, f"https://github.com{match}"))
+    return tag, assets
+
+
+def select_github_asset(
+    repository: str,
+    matcher,
+    description: str,
+) -> tuple[str, str, str]:
+    tag, assets = list_github_release_assets(repository)
+    for name, url in assets:
+        if matcher(name):
+            return tag, name, url
+    raise RuntimeError(f"no {description} asset found in {repository} release {tag}")
+
+
+def ensure_toolchain_root(dry_run: bool) -> None:
+    if dry_run:
+        return
+    if TOOLCHAIN_ROOT.exists() and os.access(TOOLCHAIN_ROOT, os.W_OK):
+        (TOOLCHAIN_ROOT / "bin").mkdir(parents=True, exist_ok=True)
+        return
+    run_command(["mkdir", "-p", str(TOOLCHAIN_ROOT), str(TOOLCHAIN_ROOT / "bin")], dry_run=False, needs_sudo=True)
+    if not is_root_user() and hasattr(os, "getuid"):
+        owner = f"{os.getuid()}:{os.getgid()}"
+        run_command(["chown", "-R", owner, str(TOOLCHAIN_ROOT)], dry_run=False, needs_sudo=True)
+
+
+def make_world_readable(directory: Path, dry_run: bool) -> None:
+    if dry_run or not directory.exists():
+        return
+    needs_sudo = not os.access(directory, os.W_OK)
+    run_command(["chmod", "-R", "a+rX,go-w", str(directory)], dry_run=False, needs_sudo=needs_sudo)
+
+
+def install_symlink(target: Path, link_name: str, dry_run: bool) -> None:
+    destination = LOCAL_BIN_DIRECTORY / link_name
+    print(f"  link      {destination} -> {target}")
+    if dry_run:
+        return
+    needs_sudo = not os.access(LOCAL_BIN_DIRECTORY, os.W_OK)
+    run_command(["ln", "-sfn", str(target), str(destination)], dry_run=False, needs_sudo=needs_sudo)
+
+
+def install_exec_wrapper(target: Path, link_name: str, dry_run: bool) -> None:
+    destination = LOCAL_BIN_DIRECTORY / link_name
+    print(f"  wrapper   {destination} -> {target}")
+    if dry_run:
+        return
+    script_text = f"#!/bin/sh\nexec {shlex.quote(str(target))} \"$@\"\n"
+    with tempfile.NamedTemporaryFile("w", delete=False, encoding="utf-8") as handle:
+        handle.write(script_text)
+        temporary_path = Path(handle.name)
+    try:
+        os.chmod(temporary_path, 0o755)
+        needs_sudo = not os.access(LOCAL_BIN_DIRECTORY, os.W_OK)
+        run_command(["install", "-m", "755", str(temporary_path), str(destination)], dry_run=False, needs_sudo=needs_sudo)
+    finally:
+        if temporary_path.exists():
+            temporary_path.unlink()
+
+
+def extract_zip_with_permissions(archive_path: Path, destination: Path) -> None:
+    with zipfile.ZipFile(archive_path) as archive:
+        for member in archive.infolist():
+            extracted_path = Path(archive.extract(member, destination))
+            unix_mode = (member.external_attr >> 16) & 0o777
+            if unix_mode and extracted_path.exists() and not extracted_path.is_symlink():
+                os.chmod(extracted_path, unix_mode)
+
+
+def extract_archive(archive_path: Path, target_directory: Path) -> None:
+    with tempfile.TemporaryDirectory() as stage:
+        stage_path = Path(stage)
+        lower_name = archive_path.name.lower()
+        if lower_name.endswith(".zip"):
+            extract_zip_with_permissions(archive_path, stage_path)
+        else:
+            with tarfile.open(archive_path, "r:*") as archive:
+                if sys.version_info >= (3, 12):
+                    archive.extractall(stage_path, filter="tar")
+                else:
+                    archive.extractall(stage_path)
+
+        entries = list(stage_path.iterdir())
+        source_root = entries[0] if len(entries) == 1 and entries[0].is_dir() else stage_path
+        if target_directory.exists():
+            shutil.rmtree(target_directory)
+        shutil.copytree(source_root, target_directory, symlinks=True)
+
+
+def find_executable(root_directory: Path, binary_name: str, preferred_paths: list[str] | None = None) -> Path:
+    for relative in preferred_paths or [f"bin/{binary_name}", f"usr/bin/{binary_name}", binary_name]:
+        candidate = root_directory / relative
+        if candidate.is_file():
+            mode = candidate.stat().st_mode
+            if not (mode & stat.S_IXUSR):
+                os.chmod(candidate, mode | 0o755)
+            return candidate
+    for candidate in root_directory.rglob(binary_name):
+        if candidate.is_file():
+            mode = candidate.stat().st_mode
+            if not (mode & stat.S_IXUSR):
+                os.chmod(candidate, mode | 0o755)
+            return candidate
+    raise RuntimeError(f"could not locate {binary_name} inside {root_directory}")
+
+
+def install_archive_toolchain(
+    slug: str,
+    url: str,
+    archive_filename: str,
+    binaries: list[tuple[str, str]],
+    dry_run: bool,
+    use_wrapper: bool = False,
+) -> Path:
+    target_directory = TOOLCHAIN_ROOT / slug
+    if dry_run:
+        print(f"  [dry-run] download {url} -> {target_directory}")
+        for binary_name, link_name in binaries:
+            print(f"  [dry-run] expose {link_name} ({binary_name})")
+        return target_directory
+    ensure_toolchain_root(dry_run=False)
+    with tempfile.TemporaryDirectory() as temporary:
+        archive_path = Path(temporary) / archive_filename
+        download_file(url, archive_path)
+        extract_archive(archive_path, target_directory)
+    make_world_readable(target_directory, dry_run=False)
+    for binary_name, link_name in binaries:
+        executable = find_executable(target_directory, binary_name)
+        if use_wrapper:
+            install_exec_wrapper(executable, link_name, dry_run=False)
+        else:
+            install_symlink(executable, link_name, dry_run=False)
+    return target_directory
+
+
+def detect_swift_platform_tag() -> tuple[str, str]:
+    """Return (swift_release_name, tarball_platform_slug) for the current Linux distro."""
+    os_release_path = Path("/etc/os-release")
+    fields: dict[str, str] = {}
+    if os_release_path.exists():
+        for line in os_release_path.read_text(encoding="utf-8", errors="ignore").splitlines():
+            if "=" in line:
+                key, value = line.split("=", 1)
+                fields[key.strip()] = value.strip().strip('"')
+    distro_id = fields.get("ID", "").lower()
+    version_id = fields.get("VERSION_ID", "")
+    if distro_id == "debian":
+        major = version_id.split(".")[0]
+        if major == "13":
+            return "Debian 13", "debian13"
+        return "Debian 12", "debian12"
+    if distro_id == "ubuntu":
+        if version_id.startswith("24.04"):
+            return "Ubuntu 24.04", "ubuntu24.04"
+        if version_id.startswith("22.04"):
+            return "Ubuntu 22.04", "ubuntu22.04"
+    return "Debian 13", "debian13"
+
+
+def run_linux_installer(
+    installer: str,
+    architecture: str,
+    accept_prompts: bool,
+    dry_run: bool,
+) -> None:
+    if architecture not in ("arm64", "x64"):
+        raise RuntimeError(f"unsupported Linux architecture for {installer}: {architecture}")
+
+    if installer == "zig":
+        if dry_run:
+            print(f"  [dry-run] fetch https://ziglang.org/download/index.json ({architecture}) -> {TOOLCHAIN_ROOT / 'zig'}")
+            return
+        index = json.loads(fetch_text("https://ziglang.org/download/index.json"))
+        stable_versions = [version for version in index.keys() if version != "master"]
+        latest_version = stable_versions[0] if stable_versions else "master"
+        zig_arch = "aarch64-linux" if architecture == "arm64" else "x86_64-linux"
+        tarball_url = index[latest_version][zig_arch]["tarball"]
+        install_archive_toolchain("zig", tarball_url, tarball_url.rsplit("/", 1)[-1], [("zig", "zig")], dry_run=False)
+        return
+
+    if installer == "gleam":
+        triple = "aarch64-unknown-linux-musl" if architecture == "arm64" else "x86_64-unknown-linux-musl"
+        if dry_run:
+            print(f"  [dry-run] fetch gleam-lang/gleam latest ({triple}) -> {TOOLCHAIN_ROOT / 'gleam'}")
+            return
+        _, name, url = select_github_asset(
+            "gleam-lang/gleam",
+            lambda asset: asset.endswith(f"-{triple}.tar.gz"),
+            triple,
+        )
+        install_archive_toolchain("gleam", url, name, [("gleam", "gleam")], dry_run=False)
+        return
+
+    if installer == "dart":
+        dart_arch = "arm64" if architecture == "arm64" else "x64"
+        url = f"https://storage.googleapis.com/dart-archive/channels/stable/release/latest/sdk/dartsdk-linux-{dart_arch}-release.zip"
+        install_archive_toolchain(
+            "dart-sdk",
+            url,
+            f"dartsdk-linux-{dart_arch}-release.zip",
+            [("dart", "dart"), ("dartaotruntime", "dartaotruntime")],
+            dry_run=dry_run,
+        )
+        return
+
+    if installer == "kotlin":
+        if dry_run:
+            print(f"  [dry-run] fetch JetBrains/kotlin latest kotlin-compiler-*.zip -> {TOOLCHAIN_ROOT / 'kotlinc'}")
+            return
+        _, name, url = select_github_asset(
+            "JetBrains/kotlin",
+            lambda asset: asset.startswith("kotlin-compiler-") and asset.endswith(".zip"),
+            "kotlin-compiler zip",
+        )
+        install_archive_toolchain(
+            "kotlinc",
+            url,
+            name,
+            [("kotlinc", "kotlinc"), ("kotlin", "kotlin")],
+            dry_run=False,
+        )
+        return
+
+    if installer == "scala":
+        scala_arch = "aarch64" if architecture == "arm64" else "x86_64"
+        asset_name = f"scala-cli-{scala_arch}-pc-linux.gz"
+        if dry_run:
+            print(f"  [dry-run] fetch VirtusLab/scala-cli latest ({asset_name}) -> {TOOLCHAIN_ROOT / 'scala'}")
+            return
+        _, _, url = select_github_asset(
+            "VirtusLab/scala-cli",
+            lambda asset: asset == asset_name,
+            asset_name,
+        )
+        ensure_toolchain_root(dry_run=False)
+        target_directory = TOOLCHAIN_ROOT / "scala"
+        target_directory.mkdir(parents=True, exist_ok=True)
+        binary_path = target_directory / "scala-cli"
+        with tempfile.TemporaryDirectory() as temporary:
+            compressed = Path(temporary) / asset_name
+            download_file(url, compressed)
+            with gzip.open(compressed, "rb") as source, binary_path.open("wb") as output:
+                shutil.copyfileobj(source, output)
+        os.chmod(binary_path, 0o755)
+        make_world_readable(target_directory, dry_run=False)
+        install_symlink(binary_path, "scala-cli", dry_run=False)
+        # Pre-warm Scala 3 compiler and stdlib into shared Coursier cache for offline benchmark sandboxes.
+        coursier_cache = TOOLCHAIN_ROOT / "coursier-cache"
+        coursier_cache.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory() as warmup_directory:
+            warmup_root = Path(warmup_directory)
+            (warmup_root / "Hello.scala").write_text(
+                'object Hello { def main(args: Array[String]): Unit = println("ok") }\n',
+                encoding="utf-8",
+            )
+            warmup_environment = {
+                "COURSIER_CACHE": str(coursier_cache),
+                "SCALA_CLI_HOME": str(warmup_root / "scala-cli-home"),
+            }
+            run_command(
+                [
+                    str(binary_path),
+                    "package",
+                    "--server=false",
+                    str(warmup_root / "Hello.scala"),
+                    "-o",
+                    str(warmup_root / "hello.jar"),
+                    "--assembly",
+                    "--force",
+                ],
+                dry_run=False,
+                environment=warmup_environment,
+                working_directory=warmup_root,
+            )
+        make_world_readable(coursier_cache, dry_run=False)
+        return
+
+    if installer == "groovy":
+        if dry_run:
+            print(f"  [dry-run] fetch latest Apache Groovy 4.0 binary zip -> {TOOLCHAIN_ROOT / 'groovy'}")
+            return
+        version = "4.0.33"
+        try:
+            index_html = fetch_text("https://downloads.apache.org/groovy/")
+            versions = sorted(
+                set(re.findall(r'href="(4\.0\.\d+)/"', index_html)),
+                key=lambda item: [int(part) for part in item.split(".")],
+            )
+            if versions:
+                version = versions[-1]
+        except (urllib.error.URLError, TimeoutError):
+            pass
+        filename = f"apache-groovy-binary-{version}.zip"
+        url = f"https://downloads.apache.org/groovy/{version}/distribution/{filename}"
+        install_archive_toolchain(
+            "groovy",
+            url,
+            filename,
+            [("groovy", "groovy"), ("groovyc", "groovyc")],
+            dry_run=False,
+        )
+        return
+
+    if installer == "clojure":
+        prefix_directory = TOOLCHAIN_ROOT / "clojure"
+        url = "https://github.com/clojure/brew-install/releases/latest/download/linux-install.sh"
+        if dry_run:
+            print(f"  [dry-run] install Clojure CLI from {url} -> {prefix_directory}")
+            return
+        ensure_toolchain_root(dry_run=False)
+        with tempfile.TemporaryDirectory() as temporary:
+            script_path = Path(temporary) / "linux-install.sh"
+            download_file(url, script_path)
+            os.chmod(script_path, 0o755)
+            run_command(["bash", str(script_path), "--prefix", str(prefix_directory)], dry_run=False)
+        make_world_readable(prefix_directory, dry_run=False)
+        install_symlink(prefix_directory / "bin" / "clojure", "clojure", dry_run=False)
+        install_symlink(prefix_directory / "bin" / "clj", "clj", dry_run=False)
+        # Pre-warm default Clojure runtime jars into ~/.m2 for offline execution.
+        with tempfile.TemporaryDirectory() as warmup_directory:
+            run_command(
+                [str(prefix_directory / "bin" / "clojure"), "-e", "(+ 1 1)"],
+                dry_run=False,
+                environment={"CLJ_CACHE": warmup_directory},
+            )
+        return
+
+    if installer == "dotnet":
+        dotnet_directory = TOOLCHAIN_ROOT / "dotnet"
+        nuget_directory = TOOLCHAIN_ROOT / "nuget"
+        if dry_run:
+            print(f"  [dry-run] install .NET 9.0 SDK via dotnet-install.sh -> {dotnet_directory}")
+            return
+        ensure_apt_packages(["libicu-dev", "ca-certificates"], accept_prompts, dry_run=False)
+        ensure_toolchain_root(dry_run=False)
+        with tempfile.TemporaryDirectory() as temporary:
+            script_path = Path(temporary) / "dotnet-install.sh"
+            download_file("https://dot.net/v1/dotnet-install.sh", script_path)
+            os.chmod(script_path, 0o755)
+            run_command(
+                ["bash", str(script_path), "--channel", "9.0", "--install-dir", str(dotnet_directory)],
+                dry_run=False,
+            )
+        install_symlink(dotnet_directory / "dotnet", "dotnet", dry_run=False)
+        # Pre-warm C# and F# targeting packs and FSharp.Core into shared NuGet cache for offline sandboxes.
+        nuget_directory.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory() as warmup_directory:
+            warmup_root = Path(warmup_directory)
+            dotnet_environment = {
+                "DOTNET_ROOT": str(dotnet_directory),
+                "DOTNET_CLI_HOME": str(warmup_root / "home"),
+                "NUGET_PACKAGES": str(nuget_directory),
+                "DOTNET_SKIP_FIRST_TIME_EXPERIENCE": "1",
+                "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+                "DOTNET_NOLOGO": "1",
+            }
+            fs_directory = warmup_root / "fs"
+            fs_directory.mkdir()
+            (fs_directory / "warmup.fsproj").write_text(
+                '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType>'
+                '<TargetFramework>net9.0</TargetFramework></PropertyGroup>'
+                '<ItemGroup><Compile Include="Program.fs" /></ItemGroup></Project>\n',
+                encoding="utf-8",
+            )
+            (fs_directory / "Program.fs").write_text('printfn "ok"\n', encoding="utf-8")
+            run_command(
+                [str(dotnet_directory / "dotnet"), "build", str(fs_directory / "warmup.fsproj"), "-c", "Release", "--nologo", "-v", "q"],
+                dry_run=False,
+                environment=dotnet_environment,
+            )
+        make_world_readable(dotnet_directory, dry_run=False)
+        make_world_readable(nuget_directory, dry_run=False)
+        return
+
+    if installer == "julia":
+        julia_arch = "aarch64" if architecture == "arm64" else "x86_64"
+        if dry_run:
+            print(f"  [dry-run] fetch official Julia stable archive ({julia_arch}) -> {TOOLCHAIN_ROOT / 'julia'}")
+            return
+        versions = json.loads(fetch_text("https://julialang-s3.julialang.org/bin/versions.json"))
+        stable = [ver for ver, meta in versions.items() if meta.get("stable")]
+        stable.sort(key=lambda item: [int(part) for part in item.split(".")])
+        latest = stable[-1]
+        tarball_url = None
+        for file_entry in versions[latest].get("files", []):
+            if (
+                file_entry.get("os") == "linux"
+                and file_entry.get("arch") == julia_arch
+                and file_entry.get("kind") == "archive"
+            ):
+                tarball_url = str(file_entry["url"])
+                break
+        if not tarball_url:
+            raise RuntimeError(f"no official Julia Linux {julia_arch} archive found for {latest}")
+        install_archive_toolchain("julia", tarball_url, tarball_url.rsplit("/", 1)[-1], [("julia", "julia")], dry_run=False)
+        return
+
+    if installer == "lean":
+        suffix = "-linux_aarch64.zip" if architecture == "arm64" else "-linux.zip"
+        if dry_run:
+            print(f"  [dry-run] fetch leanprover/lean4 latest (*{suffix}) -> {TOOLCHAIN_ROOT / 'lean'}")
+            return
+        _, name, url = select_github_asset(
+            "leanprover/lean4",
+            lambda asset: asset.startswith("lean-") and asset.endswith(suffix),
+            f"lean4 {suffix}",
+        )
+        install_archive_toolchain(
+            "lean",
+            url,
+            name,
+            [("lean", "lean"), ("leanc", "leanc"), ("lake", "lake")],
+            dry_run=False,
+        )
+        return
+
+    if installer == "nim":
+        nim_arch = "arm64" if architecture == "arm64" else "x64"
+        if dry_run:
+            print(f"  [dry-run] fetch official Nim Linux {nim_arch} tarball -> {TOOLCHAIN_ROOT / 'nim'}")
+            return
+        url = f"https://nim-lang.org/download/nim-2.4.2-linux_{nim_arch}.tar.xz"
+        try:
+            html = fetch_text("https://nim-lang.org/install_unix.html")
+            matches = re.findall(
+                rf'https://nim-lang\.org/download/nim-[0-9.]+-linux_{nim_arch}\.tar\.xz',
+                html,
+            )
+            if matches:
+                url = matches[0]
+        except (urllib.error.URLError, TimeoutError):
+            pass
+        install_archive_toolchain(
+            "nim",
+            url,
+            url.rsplit("/", 1)[-1],
+            [("nim", "nim"), ("nimble", "nimble")],
+            dry_run=False,
+        )
+        return
+
+    if installer == "mlton":
+        pattern = "arm64-linux.ubuntu-24.04-arm_static.tgz" if architecture == "arm64" else "amd64-linux.ubuntu-24.04_static.tgz"
+        if dry_run:
+            print(f"  [dry-run] fetch MLton/mlton latest (*{pattern}) -> {TOOLCHAIN_ROOT / 'mlton'}")
+            return
+        _, name, url = select_github_asset(
+            "MLton/mlton",
+            lambda asset: asset.endswith(pattern),
+            pattern,
+        )
+        install_archive_toolchain("mlton", url, name, [("mlton", "mlton")], dry_run=False, use_wrapper=True)
+        return
+
+    if installer == "chezscheme":
+        if has_command("apt-get"):
+            ensure_apt_packages(["chezscheme"], accept_prompts, dry_run=dry_run)
+        elif has_command("dnf"):
+            run_command(["dnf", "install", *(["-y"] if accept_prompts else []), "chez-scheme"], dry_run, needs_sudo=True)
+        elif has_command("pacman"):
+            run_command(["pacman", "-S", *(["--noconfirm"] if accept_prompts else []), "chez-scheme"], dry_run, needs_sudo=True)
+        if not dry_run and not has_command("chez"):
+            chez_binary = shutil.which("chezscheme") or shutil.which("scheme")
+            if chez_binary:
+                install_symlink(Path(chez_binary), "chez", dry_run=False)
+        return
+
+    if installer == "haxe":
+        if has_command("apt-get"):
+            ensure_apt_packages(["haxe", "neko"], accept_prompts, dry_run=dry_run)
+        elif has_command("dnf"):
+            run_command(["dnf", "install", *(["-y"] if accept_prompts else []), "haxe", "neko"], dry_run, needs_sudo=True)
+        elif has_command("pacman"):
+            run_command(["pacman", "-S", *(["--noconfirm"] if accept_prompts else []), "haxe", "neko"], dry_run, needs_sudo=True)
+        haxelib_directory = TOOLCHAIN_ROOT / "haxelib"
+        if dry_run:
+            print(f"  [dry-run] configure haxelib at {haxelib_directory} with hxcpp and hxjava")
+            return
+        ensure_toolchain_root(dry_run=False)
+        haxelib_directory.mkdir(parents=True, exist_ok=True)
+        haxelib_environment = {"HAXELIB_PATH": str(haxelib_directory)}
+        if has_command("haxelib"):
+            run_command(["haxelib", "setup", str(haxelib_directory)], dry_run=False, environment=haxelib_environment)
+            for library in ("hxcpp", "hxjava"):
+                try:
+                    run_command(
+                        ["haxelib", "install", library, "--always", "--quiet"],
+                        dry_run=False,
+                        environment=haxelib_environment,
+                    )
+                except subprocess.CalledProcessError as error:
+                    print(f"  WARN      haxelib install {library} failed (exit {error.returncode})", file=sys.stderr)
+            make_world_readable(haxelib_directory, dry_run=False)
+        return
+
+    if installer == "crystal":
+        crystal_arch = "aarch64" if architecture == "arm64" else "x86_64"
+        if dry_run:
+            print(f"  [dry-run] fetch crystal-lang/crystal latest (linux-{crystal_arch}-bundled) -> {TOOLCHAIN_ROOT / 'crystal'}")
+            return
+        ensure_apt_packages(["libgc-dev", "libevent-dev", "libpcre2-dev", "pkg-config"], accept_prompts, dry_run=False)
+        _, name, url = select_github_asset(
+            "crystal-lang/crystal",
+            lambda asset: asset.endswith(f"-linux-{crystal_arch}-bundled.tar.gz"),
+            f"crystal linux-{crystal_arch}-bundled",
+        )
+        install_archive_toolchain("crystal", url, name, [("crystal", "crystal")], dry_run=False, use_wrapper=True)
+        return
+
+    if installer == "odin":
+        odin_arch = "arm64" if architecture == "arm64" else "amd64"
+        if dry_run:
+            print(f"  [dry-run] fetch odin-lang/Odin latest (linux-{odin_arch}) -> {TOOLCHAIN_ROOT / 'odin'}")
+            return
+        if not has_command("clang"):
+            ensure_apt_packages(["clang"], accept_prompts, dry_run=False)
+        _, name, url = select_github_asset(
+            "odin-lang/Odin",
+            lambda asset: asset.startswith(f"odin-linux-{odin_arch}-") and asset.endswith(".tar.gz"),
+            f"odin linux-{odin_arch}",
+        )
+        install_archive_toolchain("odin", url, name, [("odin", "odin")], dry_run=False)
+        return
+
+    if installer == "v":
+        asset_name = "v_linux_arm64.zip" if architecture == "arm64" else "v_linux.zip"
+        if dry_run:
+            print(f"  [dry-run] fetch vlang/v latest ({asset_name}) -> {TOOLCHAIN_ROOT / 'v'}")
+            return
+        _, name, url = select_github_asset(
+            "vlang/v",
+            lambda asset: asset == asset_name,
+            asset_name,
+        )
+        install_archive_toolchain("v", url, name, [("v", "v")], dry_run=False)
+        return
+
+    if installer == "koka":
+        koka_arch = "arm64" if architecture == "arm64" else "x64"
+        if dry_run:
+            print(f"  [dry-run] fetch koka-lang/koka latest (linux-{koka_arch}) -> {TOOLCHAIN_ROOT / 'koka'}")
+            return
+        _, name, url = select_github_asset(
+            "koka-lang/koka",
+            lambda asset: asset.startswith("koka-") and asset.endswith(f"-linux-{koka_arch}.tar.gz"),
+            f"koka linux-{koka_arch}",
+        )
+        install_archive_toolchain("koka", url, name, [("koka", "koka")], dry_run=False, use_wrapper=True)
+        return
+
+    if installer == "roc":
+        roc_arch = "arm64" if architecture == "arm64" else "x86_64"
+        if dry_run:
+            print(f"  [dry-run] fetch roc-lang/roc latest (linux_{roc_arch}) -> {TOOLCHAIN_ROOT / 'roc'}")
+            return
+        _, name, url = select_github_asset(
+            "roc-lang/roc",
+            lambda asset: asset.startswith(f"roc-linux_{roc_arch}-") and asset.endswith(".tar.gz"),
+            f"roc linux_{roc_arch}",
+        )
+        install_archive_toolchain("roc", url, name, [("roc", "roc")], dry_run=False)
+        return
+
+    if installer == "janet":
+        if dry_run:
+            print(f"  [dry-run] install janet-lang/janet latest ({architecture}) -> {TOOLCHAIN_ROOT / 'janet'}")
+            return
+        tag, assets = list_github_release_assets("janet-lang/janet")
+        asset_map = dict(assets)
+        if architecture == "x64":
+            for name, url in assets:
+                if name.endswith("-linux-x64.tar.gz"):
+                    install_archive_toolchain("janet", url, name, [("janet", "janet")], dry_run=False)
+                    return
+        # Official Janet releases ship amalgamated janet.c + janet.h + shell.c (compiles in ~2s on arm64).
+        if not all(required in asset_map for required in ("janet.c", "janet.h", "shell.c")):
+            raise RuntimeError(f"missing Janet amalgamation assets in release {tag}")
+        ensure_toolchain_root(dry_run=False)
+        target_directory = TOOLCHAIN_ROOT / "janet" / "bin"
+        target_directory.mkdir(parents=True, exist_ok=True)
+        binary_path = target_directory / "janet"
+        compiler = shutil.which("cc") or shutil.which("gcc") or shutil.which("clang")
+        if not compiler:
+            ensure_apt_packages(["gcc", "libc6-dev"], accept_prompts, dry_run=False)
+            compiler = shutil.which("cc") or shutil.which("gcc") or "cc"
+        with tempfile.TemporaryDirectory() as temporary:
+            temp_root = Path(temporary)
+            for filename in ("janet.c", "janet.h", "shell.c"):
+                download_file(asset_map[filename], temp_root / filename)
+            run_command(
+                [compiler, "-O2", "-pthread", str(temp_root / "janet.c"), str(temp_root / "shell.c"), "-lm", "-ldl", "-o", str(binary_path)],
+                dry_run=False,
+            )
+        make_world_readable(TOOLCHAIN_ROOT / "janet", dry_run=False)
+        install_symlink(binary_path, "janet", dry_run=False)
+        return
+
+    if installer == "pony":
+        pony_arch = "arm64" if architecture == "arm64" else "x86-64"
+        asset_name = f"ponyc-{pony_arch}-unknown-linux-ubuntu24.04.tar.gz"
+        if dry_run:
+            print(f"  [dry-run] fetch ponylang/ponyc latest ({asset_name}) -> {TOOLCHAIN_ROOT / 'ponyc'}")
+            return
+        _, name, url = select_github_asset(
+            "ponylang/ponyc",
+            lambda asset: asset == asset_name,
+            asset_name,
+        )
+        install_archive_toolchain("ponyc", url, name, [("ponyc", "ponyc")], dry_run=False, use_wrapper=True)
+        return
+
+    if installer == "unison":
+        asset_name = "ucm-linux-arm64.tar.gz" if architecture == "arm64" else "ucm-linux-x64.tar.gz"
+        if dry_run:
+            print(f"  [dry-run] fetch unisonweb/unison latest ({asset_name}) -> {TOOLCHAIN_ROOT / 'unison'}")
+            return
+        _, name, url = select_github_asset(
+            "unisonweb/unison",
+            lambda asset: asset == asset_name,
+            asset_name,
+        )
+        install_archive_toolchain("unison", url, name, [("ucm", "ucm")], dry_run=False)
+        return
+
+    if installer == "c3":
+        if architecture != "x64":
+            print("  SKIP      c3 upstream releases currently publish Linux x64 prebuilt binaries only")
+            return
+        if dry_run:
+            print(f"  [dry-run] fetch c3lang/c3c latest (c3-linux.tar.gz) -> {TOOLCHAIN_ROOT / 'c3'}")
+            return
+        _, name, url = select_github_asset(
+            "c3lang/c3c",
+            lambda asset: asset == "c3-linux.tar.gz",
+            "c3-linux.tar.gz",
+        )
+        install_archive_toolchain("c3", url, name, [("c3c", "c3c")], dry_run=False)
+        return
+
+    if installer == "bun":
+        asset_name = "bun-linux-aarch64.zip" if architecture == "arm64" else "bun-linux-x64.zip"
+        if dry_run:
+            print(f"  [dry-run] fetch oven-sh/bun latest ({asset_name}) -> {TOOLCHAIN_ROOT / 'bun'}")
+            return
+        _, name, url = select_github_asset(
+            "oven-sh/bun",
+            lambda asset: asset == asset_name,
+            asset_name,
+        )
+        install_archive_toolchain("bun", url, name, [("bun", "bun")], dry_run=False)
+        return
+
+    if installer == "deno":
+        asset_name = "deno-aarch64-unknown-linux-gnu.zip" if architecture == "arm64" else "deno-x86_64-unknown-linux-gnu.zip"
+        if dry_run:
+            print(f"  [dry-run] fetch denoland/deno latest ({asset_name}) -> {TOOLCHAIN_ROOT / 'deno'}")
+            return
+        _, name, url = select_github_asset(
+            "denoland/deno",
+            lambda asset: asset == asset_name,
+            asset_name,
+        )
+        install_archive_toolchain("deno", url, name, [("deno", "deno")], dry_run=False)
+        return
+
+    if installer == "swift":
+        platform_name, tarball_slug = detect_swift_platform_tag()
+        if dry_run:
+            print(f"  [dry-run] fetch official Swift release for {platform_name} ({architecture}) -> {TOOLCHAIN_ROOT / 'swift'}")
+            return
+        ensure_apt_packages(
+            [
+                "binutils",
+                "git",
+                "libcurl4-openssl-dev",
+                "libedit-dev",
+                "libicu-dev",
+                "libncurses-dev",
+                "libpython3-dev",
+                "libsqlite3-dev",
+                "libxml2-dev",
+                "pkg-config",
+                "tzdata",
+                "uuid-dev",
+                "zlib1g-dev",
+            ],
+            accept_prompts,
+            dry_run=False,
+        )
+        releases = json.loads(fetch_text("https://www.swift.org/api/v1/install/releases.json"))
+        swift_arch = "aarch64" if architecture == "arm64" else "x86_64"
+        selected_release = None
+        for release in reversed(releases):
+            platforms = release.get("platforms", [])
+            if any(
+                item.get("name") == platform_name and swift_arch in item.get("archs", [])
+                for item in platforms
+            ):
+                selected_release = release
+                break
+        if not selected_release:
+            raise RuntimeError(f"no official Swift release found for {platform_name} ({swift_arch})")
+        version = selected_release["name"]
+        tag = selected_release["tag"]
+        directory_slug = tarball_slug.replace(".", "")
+        if architecture == "arm64":
+            url = f"https://download.swift.org/swift-{version}-release/{directory_slug}-aarch64/{tag}/{tag}-{tarball_slug}-aarch64.tar.gz"
+        else:
+            url = f"https://download.swift.org/swift-{version}-release/{directory_slug}/{tag}/{tag}-{tarball_slug}.tar.gz"
+        install_archive_toolchain(
+            "swift",
+            url,
+            url.rsplit("/", 1)[-1],
+            [("swiftc", "swiftc"), ("swift", "swift")],
+            dry_run=False,
+        )
+        return
+
+    raise RuntimeError(f"unknown linux_installer recipe: {installer}")
+
+
+def expand_selected_slugs(
+    toolchains: dict,
+    names: set[str],
+    families: set[str],
+    select_all: bool,
+) -> list[str]:
+    """Return requested slugs with companions ordered before their dependents."""
+    initial = [
+        slug
+        for slug, entry in toolchains.items()
+        if select_all or slug in names or entry.get("family", "") in families
+    ]
+    ordered: list[str] = []
+    visited: set[str] = set()
+
+    def visit(slug: str) -> None:
+        if slug in visited or slug not in toolchains:
+            return
+        visited.add(slug)
+        for companion in toolchains[slug].get("companions", []):
+            visit(companion)
+        ordered.append(slug)
+
+    for slug in initial:
+        visit(slug)
+    return ordered
 
 
 def split_values(raw_values: list[str]) -> set[str]:
@@ -155,6 +1038,7 @@ def parse_arguments() -> argparse.Namespace:
 
 
 def main() -> int:
+    global APT_UPDATED
     arguments = parse_arguments()
     names = split_values(arguments.names)
     families = split_values(arguments.families)
@@ -171,19 +1055,27 @@ def main() -> int:
         return 2
 
     operating_system = platform.system().lower()
+    architecture = detect_architecture()
     system_manager = detect_manager(operating_system, arguments.manager.lower())
-    apt_updated = False
 
-    print(f"Platform: {operating_system} | Manager: {system_manager}\n")
+    print(f"Platform: {operating_system} ({architecture}) | Manager: {system_manager}\n")
 
-    for slug, entry in toolchains.items():
+    selected_slugs = (
+        [
+            slug
+            for slug, entry in toolchains.items()
+            if select_all or slug in names or entry.get("family", "") in families
+        ]
+        if arguments.list
+        else expand_selected_slugs(toolchains, names, families, select_all)
+    )
+
+    for slug in selected_slugs:
+        entry = toolchains[slug]
         family = entry.get("family", "")
-        if not select_all and slug not in names and family not in families:
-            continue
-
         probe = entry.get("probe", [])
         probe_binary = probe[0] if probe else ""
-        manager, target = pick_recipe(entry, operating_system, system_manager)
+        manager, target = pick_recipe(entry, operating_system, architecture, system_manager)
         summary = " ".join(target) if isinstance(target, list) else target
 
         if arguments.list:
@@ -202,23 +1094,26 @@ def main() -> int:
         try:
             if manager == "manual":
                 print(f"  MANUAL    {summary}")
+            elif manager == "linux_installer":
+                run_linux_installer(summary, architecture, arguments.yes, arguments.dry_run)
             elif manager == "script":
-                run_install_script(summary, arguments.dry_run)
+                script_arguments = entry.get("unix_script_arguments", [])
+                run_install_script(summary, script_arguments, arguments.dry_run)
             else:
                 command = build_command(manager, target, arguments.yes)
                 if not command:
                     print(f"  SKIP      unavailable on {system_manager}")
                     continue
-                needs_sudo = operating_system == "linux" and manager in ("apt", "dnf", "pacman")
+                needs_sudo = operating_system == "linux" and manager in ("apt", "dnf", "pacman", "npm")
                 noninteractive = operating_system == "linux" and manager == "apt" and arguments.yes
-                if manager == "apt" and not apt_updated:
-                    apt_updated = True
+                if manager == "apt" and not APT_UPDATED:
+                    APT_UPDATED = True
                     run_command(["apt-get", "update"], arguments.dry_run, needs_sudo=needs_sudo, noninteractive=noninteractive)
                 run_command(command, arguments.dry_run, needs_sudo=needs_sudo, noninteractive=noninteractive)
-        except subprocess.CalledProcessError as error:
+        except (subprocess.CalledProcessError, urllib.error.URLError, RuntimeError, OSError) as error:
             if not arguments.continue_on_error:
                 raise
-            print(f"  FAILED    {slug} (exit {error.returncode})", file=sys.stderr)
+            print(f"  FAILED    {slug} ({error})", file=sys.stderr)
 
     return 0
 

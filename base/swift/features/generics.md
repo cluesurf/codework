@@ -16,6 +16,13 @@ Temporarily expose the hidden concrete type of a packaged value.
 
 Let an implementation choose a member type.
 
+## Bounded parameters
+
+- Feature slug: `bounded-parameters`
+- Support: built in
+
+Require a type argument to meet stated constraints.
+
 ## Conditional conformance
 
 - Feature slug: `conditional-conformance`
@@ -83,9 +90,30 @@ Generate one expression or type per pack element.
 
 Abstract over a variable length sequence of arguments.
 
+## Recursive bounds
+
+- Feature slug: `recursive-bounds`
+- Support: built in
+
+Refer to a type parameter inside its own bound.
+
+## Reified parameters
+
+- Feature slug: `reified-parameters`
+- Support: built in
+
+Make generic argument information available to executing code.
+
 ## Sealed traits and type classes
 
 - Feature slug: `sealed-traits-and-type-classes`
 - Support: built in
 
 Restrict trait implementations to the defining module while keeping usage public.
+
+## Type classes
+
+- Feature slug: `type-classes`
+- Support: built in
+
+Resolve overloaded operations through instances.

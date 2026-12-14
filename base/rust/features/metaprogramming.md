@@ -9,6 +9,13 @@ Macros staging compile-time execution and syntax extension.
 
 Transform an annotated declaration.
 
+## Compile time execution
+
+- Feature slug: `compile-time-execution`
+- Support: built in
+
+Run ordinary language computations during compilation.
+
 ## Derive macros
 
 - Feature slug: `derive-macros`

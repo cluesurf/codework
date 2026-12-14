@@ -2,6 +2,21 @@
 
 Contracts dependent proofs totality and model checking.
 
+## Decreases clauses
+
+- Feature slug: `decreases-clauses`
+- Support: built in
+- Reference: https://dafny.org/dafny/OnlineTutorial/Termination
+
+Provide a well founded measure for recursion or loops.
+
+## Ghost state
+
+- Feature slug: `ghost-state`
+- Support: built in
+
+Store verification information omitted from executable behavior.
+
 ## Definitional equality
 
 - Feature slug: `definitional-equality`
@@ -44,6 +59,13 @@ Make constructor availability depend on index values.
 
 Restrict recursive occurrences in inductive declarations.
 
+## Proof extraction
+
+- Feature slug: `proof-extraction`
+- Support: built in
+
+Translate computational content into another programming language.
+
 ## Proof irrelevance
 
 - Feature slug: `proof-irrelevance`
@@ -52,12 +74,34 @@ Restrict recursive occurrences in inductive declarations.
 
 Treat proofs of the same proposition as indistinguishable by conversion.
 
+## Refinement types
+
+- Feature slug: `refinement-types`
+- Support: built in
+
+Restrict values using predicates checked by verification.
+
 ## Tactic scripts
 
 - Feature slug: `tactic-scripts`
 - Support: built in
 
 Construct proofs through operations on goals.
+
+## Totality checking
+
+- Feature slug: `totality-checking`
+- Support: built in
+- Reference: https://idris2.readthedocs.io/en/latest/tutorial/theorems.html
+
+Check coverage and termination of definitions.
+
+## Typed holes
+
+- Feature slug: `typed-holes`
+- Support: built in
+
+Report a missing term with its expected type and context.
 
 ## Universe polymorphism
 

@@ -6,22 +6,40 @@ Composite structures algebraic sums memory layouts and properties.
 
 - Feature slug: `sum-types`
 - Support: built in
-- Reference: https://zerodayokay.github.io/Mk-Lang/reference/
 
 Combine sums products and recursion into data definitions.
+
+## Enums
+
+- Feature slug: `enums`
+- Support: built in
+
+Declare named alternatives.
 
 ## Named tuples
 
 - Feature slug: `named-tuples`
 - Support: built in
-- Reference: https://zerodayokay.github.io/Mk-Lang/reference/
 
 Provide field names alongside positional structure.
+
+## Records
+
+- Feature slug: `records`
+- Support: built in
+
+Group named fields in one value.
+
+## Tagged unions
+
+- Feature slug: `tagged-unions`
+- Support: built in
+
+Associate alternative specific payloads with tags.
 
 ## Tuples
 
 - Feature slug: `tuples`
 - Support: built in
-- Reference: https://zerodayokay.github.io/Mk-Lang/reference/
 
 Group positional values of potentially different types.

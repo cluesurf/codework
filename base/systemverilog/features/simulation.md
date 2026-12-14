@@ -2,6 +2,48 @@
 
 Synchronous clocks physical equations RTL hardware and reactivity.
 
+## Clocked sampling
+
+- Feature slug: `clocked-sampling`
+- Support: built in
+
+Restrict a stream to instants selected by another stream.
+
+## Delta cycles
+
+- Feature slug: `delta-cycles`
+- Support: built in
+
+Order simulation updates without advancing simulated time.
+
+## Hardware elaboration
+
+- Feature slug: `hardware-elaboration`
+- Support: built in
+
+Execute a host program to construct a circuit representation.
+
+## Inertial delay
+
+- Feature slug: `inertial-delay`
+- Support: built in
+
+Model rejection of sufficiently short signal pulses.
+
+## Synchronous instants
+
+- Feature slug: `synchronous-instants`
+- Support: built in
+
+Treat reactions within a logical tick as simultaneous.
+
+## Transport delay
+
+- Feature slug: `transport-delay`
+- Support: built in
+
+Schedule signal changes without inertial pulse rejection.
+
 ## Constrained randomization
 
 - Feature slug: `constrained-randomization`

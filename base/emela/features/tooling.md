@@ -6,7 +6,6 @@ Formatters language servers package managers testing and diagnostics.
 
 - Feature slug: `built-in-documentation-generator`
 - Support: built in
-- Reference: https://docs.emela.dev
 
 Build searchable API reference sites directly from source documentation comments.
 
@@ -14,7 +13,6 @@ Build searchable API reference sites directly from source documentation comments
 
 - Feature slug: `package-manager`
 - Support: built in
-- Reference: https://docs.emela.dev
 
 Ship dependency resolution manifests and registry publishing with the core toolchain.
 
@@ -22,7 +20,6 @@ Ship dependency resolution manifests and registry publishing with the core toolc
 
 - Feature slug: `built-in-test-blocks`
 - Support: built in
-- Reference: https://docs.emela.dev
 
 Declare tests directly alongside definitions with dedicated syntax.
 
@@ -30,6 +27,5 @@ Declare tests directly alongside definitions with dedicated syntax.
 
 - Feature slug: `language-server`
 - Support: built in
-- Reference: https://docs.emela.dev
 
 Provide official IDE completion navigation refactoring and live diagnostics via LSP.

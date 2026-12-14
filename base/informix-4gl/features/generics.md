@@ -6,6 +6,5 @@ Parametric polymorphism constraints variance and type classes.
 
 - Feature slug: `generic-types`
 - Support: unsupported
-- Reference: https://www.ibm.com/docs/en/informix-4gl
 
 Abstract definitions over types.

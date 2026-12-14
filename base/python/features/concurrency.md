@@ -2,6 +2,13 @@
 
 Processes actors channels async tasks transactions and distribution.
 
+## Async functions
+
+- Feature slug: `async-functions`
+- Support: built in
+
+Define computations that may suspend while awaiting results.
+
 ## Async iteration
 
 - Feature slug: `async-iteration`
@@ -25,3 +32,10 @@ async def fetch_all(urls: list[str]) -> list[str]:
         tasks = [group.create_task(fetch_one(url)) for url in urls]
     return [task.result() for task in tasks]
 ```
+
+## Threads
+
+- Feature slug: `threads`
+- Support: library
+
+Create independently scheduled execution streams sharing memory.

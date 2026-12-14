@@ -6,7 +6,6 @@ Allocation lifetimes ownership borrowing garbage collection and pointers.
 
 - Feature slug: `memory-safety`
 - Support: built in
-- Reference: https://calxlang.com
 
 Guarantee spatial and temporal memory safety statically without tracing collection.
 
@@ -14,15 +13,34 @@ Guarantee spatial and temporal memory safety statically without tracing collecti
 
 - Feature slug: `deterministic-destruction`
 - Support: built in
-- Reference: https://calxlang.com
 
 Run destruction logic when an owned value leaves its lifetime.
+
+## Exclusive borrowing
+
+- Feature slug: `exclusive-borrowing`
+- Support: built in
+
+Require unique access for the duration of a mutable loan.
+
+## Move semantics
+
+- Feature slug: `move-semantics`
+- Support: built in
+
+Transfer a resource through a value operation.
+
+## Shared borrowing
+
+- Feature slug: `shared-borrowing`
+- Support: built in
+
+Lend read access while preventing conflicting writes.
 
 ## Unsafe blocks
 
 - Feature slug: `unsafe-blocks`
 - Support: built in
-- Reference: https://calxlang.com
 
 Mark code allowed to perform operations outside static guarantees.
 
@@ -30,14 +48,19 @@ Mark code allowed to perform operations outside static guarantees.
 
 - Feature slug: `automatic-reference-counting`
 - Support: unsupported
-- Reference: https://calxlang.com
 
 Insert retains and releases for object lifetimes.
+
+## Manual deallocation
+
+- Feature slug: `manual-deallocation`
+- Support: unsupported
+
+Explicitly release allocated storage.
 
 ## Tracing collection
 
 - Feature slug: `tracing-collection`
 - Support: unsupported
-- Reference: https://calxlang.com
 
 Reclaim objects unreachable from runtime roots.

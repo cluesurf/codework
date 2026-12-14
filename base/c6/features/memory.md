@@ -6,7 +6,6 @@ Allocation lifetimes ownership borrowing garbage collection and pointers.
 
 - Feature slug: `automatic-reference-counting`
 - Support: built in
-- Reference: https://github.com/c6lang/c6#readme
 
 Insert retains and releases for object lifetimes.
 
@@ -14,7 +13,6 @@ Insert retains and releases for object lifetimes.
 
 - Feature slug: `manual-deallocation`
 - Support: built in
-- Reference: https://github.com/c6lang/c6#readme
 
 Explicitly release allocated storage.
 
@@ -22,7 +20,6 @@ Explicitly release allocated storage.
 
 - Feature slug: `pointer-arithmetic`
 - Support: built in
-- Reference: https://github.com/c6lang/c6#readme
 
 Advance a pointer by a number of elements.
 
@@ -30,15 +27,20 @@ Advance a pointer by a number of elements.
 
 - Feature slug: `raw-pointers`
 - Support: built in
-- Reference: https://github.com/c6lang/c6#readme
 
 Expose address based access without ordinary reference checks.
+
+## Zero copy slices and spans
+
+- Feature slug: `zero-copy-slices-and-spans`
+- Support: built in
+
+View contiguous memory buffers with bounds safety and zero copying.
 
 ## Memory safety without GC
 
 - Feature slug: `memory-safety`
 - Support: workaround
-- Reference: https://github.com/c6lang/c6#readme
 
 Guarantee spatial and temporal memory safety statically without tracing collection.
 
@@ -46,6 +48,5 @@ Guarantee spatial and temporal memory safety statically without tracing collecti
 
 - Feature slug: `tracing-collection`
 - Support: unsupported
-- Reference: https://github.com/c6lang/c6#readme
 
 Reclaim objects unreachable from runtime roots.

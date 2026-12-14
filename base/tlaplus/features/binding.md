@@ -1,0 +1,52 @@
+# TLA+ Binding
+
+Variable scoping assignment destructuring and lexical visibility.
+
+## Constant declarations
+
+- Feature slug: `constant-declarations`
+- Support: built in
+
+Associate a name with a compile time constant.
+
+## Destructuring
+
+- Feature slug: `destructuring`
+- Support: built in
+
+Bind component names from a structured value.
+
+## Immutable bindings
+
+- Feature slug: `immutable-bindings`
+- Support: built in
+
+Forbid reassignment of a bound name.
+
+## Immutable bindings by default
+
+- Feature slug: `immutability-default`
+- Support: built in
+
+Make declared variables read-only unless mutability is requested explicitly.
+
+## Lexical scope
+
+- Feature slug: `lexical-scope`
+- Support: built in
+
+Resolve free names using surrounding source scopes.
+
+## Recursive bindings
+
+- Feature slug: `recursive-bindings`
+- Support: built in
+
+Make definitions visible within their own initializers.
+
+## Shadowing
+
+- Feature slug: `shadowing`
+- Support: built in
+
+Introduce a new binding with an existing spelling.

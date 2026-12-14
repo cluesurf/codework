@@ -6,7 +6,6 @@ Composite structures algebraic sums memory layouts and properties.
 
 - Feature slug: `anonymous-records`
 - Support: built in
-- Reference: https://github.com/Towow-ai/jpp#readme
 
 Construct a structural record without declaring a named type.
 
@@ -14,14 +13,19 @@ Construct a structural record without declaring a named type.
 
 - Feature slug: `object-literals`
 - Support: built in
-- Reference: https://github.com/Towow-ai/jpp#readme
 
 Construct an object by listing properties inline.
+
+## Records
+
+- Feature slug: `records`
+- Support: built in
+
+Group named fields in one value.
 
 ## Algebraic sum types
 
 - Feature slug: `sum-types`
 - Support: library
-- Reference: https://github.com/Towow-ai/jpp#readme
 
 Combine sums products and recursion into data definitions.

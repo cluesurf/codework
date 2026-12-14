@@ -2,10 +2,16 @@
 
 Branching loops early exits generators coroutines and continuations.
 
+## Conditional expressions
+
+- Feature slug: `conditional-expressions`
+- Support: built in
+
+Select a branch that yields a value.
+
 ## Delimited continuations
 
 - Feature slug: `delimited-continuations`
 - Support: built in
-- Reference: https://sdiehl.github.io/prism/spec.html
 
 Capture execution only up to a prompt.

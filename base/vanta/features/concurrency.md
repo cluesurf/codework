@@ -6,7 +6,6 @@ Processes actors channels async tasks transactions and distribution.
 
 - Feature slug: `channels`
 - Support: built in
-- Reference: https://github.com/vantamaxx/vanta#readme
 
 Send typed values between concurrent computations.
 
@@ -14,6 +13,12 @@ Send typed values between concurrent computations.
 
 - Feature slug: `fibers`
 - Support: built in
-- Reference: https://github.com/vantamaxx/vanta#readme
 
 Explicitly suspend and resume cooperating execution contexts.
+
+## Structured concurrency
+
+- Feature slug: `structured-concurrency`
+- Support: built in
+
+Tie child tasks to a lexical parent lifetime.

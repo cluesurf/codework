@@ -6,7 +6,6 @@ Failure representation propagation cleanup and recovery protocols.
 
 - Feature slug: `deferred-statements`
 - Support: built in
-- Reference: https://github.com/c6lang/c6#readme
 
 Schedule cleanup for scope or function exit.
 
@@ -22,15 +21,27 @@ Schedule cleanup only when returning an error.
 
 - Feature slug: `error-unions`
 - Support: built in
-- Reference: https://github.com/c6lang/c6#readme
 
 Pair a payload type with a set of possible errors.
+
+## Error values
+
+- Feature slug: `error-values`
+- Support: built in
+
+Propagate failures through ordinary formula values.
+
+## Propagation operator
+
+- Feature slug: `propagation-operator`
+- Support: built in
+
+Unwrap success or return a failure early.
 
 ## Structured error codes
 
 - Feature slug: `structured-error-codes`
 - Support: built in
-- Reference: https://github.com/c6lang/c6#readme
 
 Assign stable documented identifiers to compiler and runtime diagnostics.
 
@@ -38,7 +49,6 @@ Assign stable documented identifiers to compiler and runtime diagnostics.
 
 - Feature slug: `error-propagation`
 - Support: built in
-- Reference: https://github.com/c6lang/c6#readme
 
 Track recoverable failure types explicitly across function call boundaries.
 
@@ -46,6 +56,5 @@ Track recoverable failure types explicitly across function call boundaries.
 
 - Feature slug: `exceptions`
 - Support: unsupported
-- Reference: https://github.com/c6lang/c6#readme
 
 Transfer a failure to a dynamically enclosing handler.

@@ -27,7 +27,6 @@ Compile managed virtual-machine applications ahead of time into instant-start bi
 
 - Feature slug: `native-compilation`
 - Support: built in
-- Reference: https://learn.microsoft.com/en-us/dotnet/csharp/
 
 Compile source code ahead of time into standalone native machine-code executables.
 
@@ -37,6 +36,20 @@ Compile source code ahead of time into standalone native machine-code executable
 - Support: built in
 
 Guide compiler inlining and branch layout using real production execution profiles.
+
+## Self hosting compiler
+
+- Feature slug: `self-hosting-compiler`
+- Support: built in
+
+Write and bootstrap the language compiler in the language itself.
+
+## Single static binary distribution
+
+- Feature slug: `single-static-binary-distribution`
+- Support: built in
+
+Ship a self-contained executable requiring no external runtime or shared libraries.
 
 ## WebAssembly compilation
 

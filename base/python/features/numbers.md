@@ -57,3 +57,38 @@ Represent approximate values with a significand and exponent.
 - Support: built in
 
 Divide and round the quotient toward negative infinity.
+
+## Shift operators
+
+- Feature slug: `shift-operators`
+- Support: built in
+
+Move bits by a specified number of positions.
+
+## Decimal arithmetic
+
+- Feature slug: `decimal-arithmetic`
+- Support: library
+
+Compute using decimal place values.
+
+## Exact rationals
+
+- Feature slug: `exact-rationals`
+- Support: library
+
+Represent fractions with integer numerator and denominator.
+
+## Fixed width integers
+
+- Feature slug: `fixed-width-integers`
+- Support: unsupported
+
+Choose an integer type with a fixed representation width.
+
+## Increment operators
+
+- Feature slug: `increment-operators`
+- Support: unsupported
+
+Increase a target and optionally select its old or new value.

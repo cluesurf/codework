@@ -6,6 +6,5 @@ Parametric polymorphism constraints variance and type classes.
 
 - Feature slug: `generic-types`
 - Support: unsupported
-- Reference: https://sourceware.org/binutils/docs/as/i386_002dSyntax.html
 
 Abstract definitions over types.

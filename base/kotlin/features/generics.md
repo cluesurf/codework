@@ -2,6 +2,13 @@
 
 Parametric polymorphism constraints variance and type classes.
 
+## Bounded parameters
+
+- Feature slug: `bounded-parameters`
+- Support: built in
+
+Require a type argument to meet stated constraints.
+
 ## Declaration site variance
 
 - Feature slug: `declaration-site-variance`
@@ -26,6 +33,13 @@ data class CacheEntry<K, V>(
 ```
 
 Tradeoff: JVM type erasure hides generic type arguments at runtime unless marked reified on inline functions.
+
+## Recursive bounds
+
+- Feature slug: `recursive-bounds`
+- Support: built in
+
+Refer to a type parameter inside its own bound.
 
 ## Reified parameters
 

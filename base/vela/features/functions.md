@@ -2,10 +2,30 @@
 
 Call protocols closures parameter passing and evaluation order.
 
+## Call by value
+
+- Feature slug: `call-by-value`
+- Support: built in
+
+Evaluate an argument and pass its value.
+
+## Default arguments
+
+- Feature slug: `default-arguments`
+- Support: built in
+
+Supply a value for an omitted parameter.
+
 ## Short circuit logic
 
 - Feature slug: `short-circuit-logic`
 - Support: built in
-- Reference: https://github.com/Vela-Language/Vela#readme
 
 Skip the right operand when the left decides the result.
+
+## Named arguments
+
+- Feature slug: `named-arguments`
+- Support: workaround
+
+Identify arguments by parameter name.

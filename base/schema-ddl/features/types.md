@@ -6,7 +6,6 @@ Static and dynamic typing inference narrowing and type computation.
 
 - Feature slug: `zero-sized-types`
 - Support: built in
-- Reference: https://github.com/mas-bandwidth/schema#readme
 
 Represent compile-time markers and unit payloads with zero runtime storage footprint.
 
@@ -14,7 +13,6 @@ Represent compile-time markers and unit payloads with zero runtime storage footp
 
 - Feature slug: `non-empty-and-bounded-numeric-types`
 - Support: built in
-- Reference: https://github.com/mas-bandwidth/schema#readme
 
 Constrain integer ranges or non-empty intervals directly within declared types.
 
@@ -22,15 +20,20 @@ Constrain integer ranges or non-empty intervals directly within declared types.
 
 - Feature slug: `static-typing`
 - Support: built in
-- Reference: https://github.com/mas-bandwidth/schema#readme
 
 Check expression types before execution.
+
+## Type aliases
+
+- Feature slug: `type-aliases`
+- Support: built in
+
+Give another name to an existing type.
 
 ## Null safety
 
 - Feature slug: `null-safety`
 - Support: workaround
-- Reference: https://github.com/mas-bandwidth/schema#readme
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.
 
@@ -38,14 +41,19 @@ Prevent unchecked null dereferences through non-null types or explicit optionals
 
 - Feature slug: `dynamic-typing`
 - Support: unsupported
-- Reference: https://github.com/mas-bandwidth/schema#readme
 
 Determine applicable operations from values during execution.
+
+## Gradual typing
+
+- Feature slug: `gradual-typing`
+- Support: unsupported
+
+Mix annotated and dynamically checked regions.
 
 ## Type inference
 
 - Feature slug: `type-inference`
 - Support: unsupported
-- Reference: https://github.com/mas-bandwidth/schema#readme
 
 Deduce expression and declaration types without explicit annotations.

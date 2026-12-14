@@ -6,6 +6,5 @@ Macros staging compile-time execution and syntax extension.
 
 - Feature slug: `attribute-macros`
 - Support: built in
-- Reference: https://docs.entropykit.com
 
 Transform an annotated declaration.

@@ -6,6 +6,5 @@ Structural matching guards exhaustiveness and custom recognizers.
 
 - Feature slug: `pattern-matching`
 - Support: unsupported
-- Reference: https://triton-lang.org/main/index.html
 
 Decompose structured values and branch exhaustively over data shapes.

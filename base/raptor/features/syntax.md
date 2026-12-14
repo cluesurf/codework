@@ -8,3 +8,31 @@ Source grammar delimiters identifiers operators and notation.
 - Support: built in
 
 Group statements and declarations with explicit curly braces.
+
+## Line comments
+
+- Feature slug: `line-comments`
+- Support: built in
+
+Ignore text through the end of a line.
+
+## Literate source
+
+- Feature slug: `literate-source`
+- Support: built in
+
+Select executable regions from a prose document.
+
+## Sigils
+
+- Feature slug: `sigils`
+- Support: built in
+
+Mark a variable category directly on its name.
+
+## Significant indentation
+
+- Feature slug: `significant-indentation`
+- Support: unsupported
+
+Use indentation to delimit blocks.

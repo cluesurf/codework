@@ -13,7 +13,6 @@ Require a type argument to meet stated constraints.
 
 - Feature slug: `generic-types`
 - Support: built in
-- Reference: https://docs.oracle.com/en/java/
 
 Abstract definitions over types.
 
@@ -30,3 +29,10 @@ Refer to a type parameter inside its own bound.
 - Support: built in
 
 Restrict reads or writes at a particular generic use.
+
+## Reified parameters
+
+- Feature slug: `reified-parameters`
+- Support: unsupported
+
+Make generic argument information available to executing code.

@@ -2,12 +2,26 @@
 
 Static and dynamic typing inference narrowing and type computation.
 
+## Duck typing
+
+- Feature slug: `duck-typing`
+- Support: built in
+
+Attempt an operation without requiring declared conformance.
+
 ## Dynamic typing
 
 - Feature slug: `dynamic-typing`
 - Support: built in
 
 Determine applicable operations from values during execution.
+
+## Implicit conversions
+
+- Feature slug: `implicit-conversions`
+- Support: built in
+
+Insert a conversion selected by typing rules.
 
 ## Null coalescing
 
@@ -27,7 +41,6 @@ Skip a member access when its receiver is absent.
 
 - Feature slug: `null-safety`
 - Support: workaround
-- Reference: https://developer.mozilla.org/en-US/docs/Web/JavaScript
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.
 
@@ -35,7 +48,6 @@ Prevent unchecked null dereferences through non-null types or explicit optionals
 
 - Feature slug: `static-typing`
 - Support: unsupported
-- Reference: https://developer.mozilla.org/en-US/docs/Web/JavaScript
 
 Check expression types before execution.
 
@@ -43,6 +55,5 @@ Check expression types before execution.
 
 - Feature slug: `type-inference`
 - Support: unsupported
-- Reference: https://developer.mozilla.org/en-US/docs/Web/JavaScript
 
 Deduce expression and declaration types without explicit annotations.

@@ -10,7 +10,7 @@
   "buildCommand": [
     "sh",
     "-c",
-    "cp \"$1/code.ml\" \"$2/code.ml\" && cp \"$1/test.ml\" \"$2/test.ml\" && ocamlopt -O2 -I +unix -I +threads -I \"$2\" unix.cmxa threads.cmxa \"$2/code.ml\" \"$2/test.ml\" -o \"$3\"",
+    "cp \"$1/code.ml\" \"$2/code.ml\" && cp \"$1/test.ml\" \"$2/test.ml\" && ocamlopt -I +unix -I +threads -I \"$2\" unix.cmxa threads.cmxa \"$2/code.ml\" \"$2/test.ml\" -o \"$3\"",
     "sh",
     "{benchmarkDirectory}",
     "{buildDirectory}",

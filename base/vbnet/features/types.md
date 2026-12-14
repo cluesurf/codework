@@ -2,19 +2,80 @@
 
 Static and dynamic typing inference narrowing and type computation.
 
+## Checked downcasts
+
+- Feature slug: `checked-downcasts`
+- Support: built in
+
+Test runtime compatibility with a narrower type.
+
+## Gradual typing
+
+- Feature slug: `gradual-typing`
+- Support: built in
+
+Mix annotated and dynamically checked regions.
+
+## Implicit conversions
+
+- Feature slug: `implicit-conversions`
+- Support: built in
+
+Insert a conversion selected by typing rules.
+
+## Local inference
+
+- Feature slug: `local-inference`
+- Support: built in
+
+Infer a binding type from its initializer and context.
+
+## Nominal compatibility
+
+- Feature slug: `nominal-compatibility`
+- Support: built in
+
+Use declared type identity to determine compatibility.
+
+## Null coalescing
+
+- Feature slug: `null-coalescing`
+- Support: built in
+
+Provide a fallback specifically for absence.
+
+## Nullable types
+
+- Feature slug: `nullable-types`
+- Support: built in
+
+Distinguish references that permit null.
+
+## Optional chaining
+
+- Feature slug: `optional-chaining`
+- Support: built in
+
+Skip a member access when its receiver is absent.
+
 ## Static typing
 
 - Feature slug: `static-typing`
 - Support: built in
-- Reference: https://learn.microsoft.com/en-us/dotnet/visual-basic/language-reference/
 
 Check expression types before execution.
+
+## Top type
+
+- Feature slug: `top-type`
+- Support: built in
+
+Provide a common supertype for all values in a domain.
 
 ## Type inference
 
 - Feature slug: `type-inference`
 - Support: built in
-- Reference: https://learn.microsoft.com/en-us/dotnet/visual-basic/language-reference/
 
 Deduce expression and declaration types without explicit annotations.
 
@@ -22,6 +83,5 @@ Deduce expression and declaration types without explicit annotations.
 
 - Feature slug: `null-safety`
 - Support: unsupported
-- Reference: https://learn.microsoft.com/en-us/dotnet/visual-basic/language-reference/
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.

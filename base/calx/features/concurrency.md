@@ -6,15 +6,20 @@ Processes actors channels async tasks transactions and distribution.
 
 - Feature slug: `data-race-free-type-checking`
 - Support: built in
-- Reference: https://calxlang.com
 
 Reject unsynchronized concurrent mutations across threads statically at compile time.
+
+## Structured concurrency
+
+- Feature slug: `structured-concurrency`
+- Support: built in
+
+Tie child tasks to a lexical parent lifetime.
 
 ## Actors
 
 - Feature slug: `actors`
 - Support: library
-- Reference: https://calxlang.com
 
 Encapsulate state behind independently processed messages.
 
@@ -22,6 +27,5 @@ Encapsulate state behind independently processed messages.
 
 - Feature slug: `threads`
 - Support: library
-- Reference: https://calxlang.com
 
 Create independently scheduled execution streams sharing memory.

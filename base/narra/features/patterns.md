@@ -2,11 +2,17 @@
 
 Structural matching guards exhaustiveness and custom recognizers.
 
+## Constructor patterns
+
+- Feature slug: `constructor-patterns`
+- Support: built in
+
+Select an alternative and unpack its arguments.
+
 ## Exhaustiveness checking
 
 - Feature slug: `exhaustiveness-checking`
 - Support: built in
-- Reference: https://github.com/lxsmnsyc/narra#readme
 
 Diagnose missing cases in a match.
 
@@ -14,6 +20,12 @@ Diagnose missing cases in a match.
 
 - Feature slug: `pattern-matching`
 - Support: built in
-- Reference: https://github.com/lxsmnsyc/narra#readme
 
 Decompose structured values and branch exhaustively over data shapes.
+
+## Wildcard patterns
+
+- Feature slug: `wildcard-patterns`
+- Support: built in
+
+Accept any input and discard it.

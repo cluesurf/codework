@@ -2,6 +2,13 @@
 
 Static and dynamic typing inference narrowing and type computation.
 
+## Dynamic typing
+
+- Feature slug: `dynamic-typing`
+- Support: built in
+
+Determine applicable operations from values during execution.
+
 ## Gradual typing
 
 - Feature slug: `gradual-typing`
@@ -9,11 +16,17 @@ Static and dynamic typing inference narrowing and type computation.
 
 Mix annotated and dynamically checked regions.
 
+## Let polymorphism
+
+- Feature slug: `let-polymorphism`
+- Support: built in
+
+Generalize eligible local definitions for use at several types.
+
 ## Null safety
 
 - Feature slug: `null-safety`
 - Support: built in
-- Reference: https://nickel-lang.org/user-manual/introduction/
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.
 
@@ -21,14 +34,33 @@ Prevent unchecked null dereferences through non-null types or explicit optionals
 
 - Feature slug: `static-typing`
 - Support: built in
-- Reference: https://nickel-lang.org/user-manual/introduction/
 
 Check expression types before execution.
+
+## Structural compatibility
+
+- Feature slug: `structural-compatibility`
+- Support: built in
+
+Compare available members to decide compatibility.
+
+## Top type
+
+- Feature slug: `top-type`
+- Support: built in
+
+Provide a common supertype for all values in a domain.
+
+## Type aliases
+
+- Feature slug: `type-aliases`
+- Support: built in
+
+Give another name to an existing type.
 
 ## Type inference
 
 - Feature slug: `type-inference`
 - Support: built in
-- Reference: https://nickel-lang.org/user-manual/introduction/
 
 Deduce expression and declaration types without explicit annotations.

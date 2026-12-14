@@ -6,7 +6,6 @@ Compilation strategies virtual machines targets and binary distribution.
 
 - Feature slug: `multi-target-single-codebase`
 - Support: built in
-- Reference: https://github.com/dawnop/dawn-lang#readme
 
 Compile one shared source tree cleanly to multiple distinct runtime ecosystems.
 
@@ -14,7 +13,6 @@ Compile one shared source tree cleanly to multiple distinct runtime ecosystems.
 
 - Feature slug: `bytecode-virtual-machine`
 - Support: built in
-- Reference: https://github.com/dawnop/dawn-lang#readme
 
 Execute portable instruction bytecode inside a managed runtime engine.
 
@@ -22,7 +20,6 @@ Execute portable instruction bytecode inside a managed runtime engine.
 
 - Feature slug: `native-compilation`
 - Support: built in
-- Reference: https://github.com/dawnop/dawn-lang#readme
 
 Compile source code ahead of time into standalone native machine-code executables.
 
@@ -30,7 +27,6 @@ Compile source code ahead of time into standalone native machine-code executable
 
 - Feature slug: `self-hosting-compiler`
 - Support: built in
-- Reference: https://github.com/dawnop/dawn-lang#readme
 
 Write and bootstrap the language compiler in the language itself.
 
@@ -38,7 +34,6 @@ Write and bootstrap the language compiler in the language itself.
 
 - Feature slug: `source-to-source-transpilation`
 - Support: built in
-- Reference: https://github.com/dawnop/dawn-lang#readme
 
 Compile into another high-level target language such as JavaScript C or Rust.
 
@@ -46,6 +41,5 @@ Compile into another high-level target language such as JavaScript C or Rust.
 
 - Feature slug: `webassembly-target`
 - Support: built in
-- Reference: https://github.com/dawnop/dawn-lang#readme
 
 Compile modules directly to portable WebAssembly binaries for browsers and WASI.

@@ -6,6 +6,5 @@ Composite structures algebraic sums memory layouts and properties.
 
 - Feature slug: `sum-types`
 - Support: unsupported
-- Reference: https://github.com/vercel-labs/zerolang#readme
 
 Combine sums products and recursion into data definitions.

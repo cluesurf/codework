@@ -2,11 +2,17 @@
 
 Numeric types precision overflow modes arithmetic and units.
 
+## Bitwise operators
+
+- Feature slug: `bitwise-operators`
+- Support: built in
+
+Combine or transform the bits of integer operands.
+
 ## Boolean values
 
 - Feature slug: `boolean-values`
 - Support: built in
-- Reference: https://fid-lang.org/docs
 
 Represent truth and falsity as distinct values.
 
@@ -14,7 +20,6 @@ Represent truth and falsity as distinct values.
 
 - Feature slug: `checked-arithmetic`
 - Support: built in
-- Reference: https://fid-lang.org/docs
 
 Detect overflow and signal failure.
 
@@ -22,7 +27,6 @@ Detect overflow and signal failure.
 
 - Feature slug: `fixed-width-integers`
 - Support: built in
-- Reference: https://fid-lang.org/docs
 
 Choose an integer type with a fixed representation width.
 
@@ -30,6 +34,5 @@ Choose an integer type with a fixed representation width.
 
 - Feature slug: `floating-point-numbers`
 - Support: built in
-- Reference: https://fid-lang.org/docs
 
 Represent approximate values with a significand and exponent.

@@ -6,6 +6,12 @@ Processes actors channels async tasks transactions and distribution.
 
 - Feature slug: `durable-resumable-workflows`
 - Support: built in
-- Reference: https://github.com/Towow-ai/jpp#readme
 
 Persist long-running execution state across crashes and restarts transparently.
+
+## Structured concurrency
+
+- Feature slug: `structured-concurrency`
+- Support: unsupported
+
+Tie child tasks to a lexical parent lifetime.

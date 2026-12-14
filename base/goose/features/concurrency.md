@@ -6,7 +6,6 @@ Processes actors channels async tasks transactions and distribution.
 
 - Feature slug: `data-race-free-type-checking`
 - Support: built in
-- Reference: https://github.com/aardappel/goose#readme
 
 Reject unsynchronized concurrent mutations across threads statically at compile time.
 
@@ -14,6 +13,19 @@ Reject unsynchronized concurrent mutations across threads statically at compile 
 
 - Feature slug: `workers-as-language-constructs`
 - Support: built in
-- Reference: https://github.com/aardappel/goose#readme
 
 Declare cooperating message exchanging routines inside functions.
+
+## Structured concurrency
+
+- Feature slug: `structured-concurrency`
+- Support: built in
+
+Tie child tasks to a lexical parent lifetime.
+
+## Threads
+
+- Feature slug: `threads`
+- Support: unsupported
+
+Create independently scheduled execution streams sharing memory.

@@ -6,7 +6,6 @@ Composite structures algebraic sums memory layouts and properties.
 
 - Feature slug: `sum-types`
 - Support: built in
-- Reference: https://github.com/mas-bandwidth/schema#readme
 
 Combine sums products and recursion into data definitions.
 
@@ -14,7 +13,6 @@ Combine sums products and recursion into data definitions.
 
 - Feature slug: `bit-fields`
 - Support: built in
-- Reference: https://github.com/mas-bandwidth/schema#readme
 
 Assign a specific bit width to a stored member.
 
@@ -22,7 +20,6 @@ Assign a specific bit width to a stored member.
 
 - Feature slug: `default-field-values`
 - Support: built in
-- Reference: https://github.com/mas-bandwidth/schema#readme
 
 Supply automatic initial values for omitted fields in struct or record literals.
 
@@ -30,7 +27,6 @@ Supply automatic initial values for omitted fields in struct or record literals.
 
 - Feature slug: `enums`
 - Support: built in
-- Reference: https://github.com/mas-bandwidth/schema#readme
 
 Declare named alternatives.
 
@@ -38,7 +34,6 @@ Declare named alternatives.
 
 - Feature slug: `packed-records`
 - Support: built in
-- Reference: https://github.com/mas-bandwidth/schema#readme
 
 Reduce automatic padding between fields.
 
@@ -46,7 +41,6 @@ Reduce automatic padding between fields.
 
 - Feature slug: `records`
 - Support: built in
-- Reference: https://github.com/mas-bandwidth/schema#readme
 
 Group named fields in one value.
 
@@ -54,6 +48,5 @@ Group named fields in one value.
 
 - Feature slug: `tagged-unions`
 - Support: built in
-- Reference: https://github.com/mas-bandwidth/schema#readme
 
 Associate alternative specific payloads with tags.

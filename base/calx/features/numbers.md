@@ -2,11 +2,31 @@
 
 Numeric types precision overflow modes arithmetic and units.
 
+## Bitwise operators
+
+- Feature slug: `bitwise-operators`
+- Support: built in
+
+Combine or transform the bits of integer operands.
+
+## Boolean values
+
+- Feature slug: `boolean-values`
+- Support: built in
+
+Represent truth and falsity as distinct values.
+
+## Fixed width integers
+
+- Feature slug: `fixed-width-integers`
+- Support: built in
+
+Choose an integer type with a fixed representation width.
+
 ## Floating point numbers
 
 - Feature slug: `floating-point-numbers`
 - Support: built in
-- Reference: https://calxlang.com
 
 Represent approximate values with a significand and exponent.
 
@@ -14,7 +34,6 @@ Represent approximate values with a significand and exponent.
 
 - Feature slug: `arbitrary-precision-integers`
 - Support: library
-- Reference: https://calxlang.com
 
 Grow integer storage to preserve exact results.
 
@@ -22,6 +41,5 @@ Grow integer storage to preserve exact results.
 
 - Feature slug: `decimal-arithmetic`
 - Support: library
-- Reference: https://calxlang.com
 
 Compute using decimal place values.

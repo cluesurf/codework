@@ -2,11 +2,24 @@
 
 Compilation strategies virtual machines targets and binary distribution.
 
+## Built in cross compilation
+
+- Feature slug: `built-in-cross-compilation`
+- Support: built in
+
+Target foreign operating systems and CPU architectures from one host toolchain.
+
+## Multi target single codebase
+
+- Feature slug: `multi-target-single-codebase`
+- Support: built in
+
+Compile one shared source tree cleanly to multiple distinct runtime ecosystems.
+
 ## Freestanding bare metal mode
 
 - Feature slug: `freestanding-bare-metal-mode`
 - Support: built in
-- Reference: https://github.com/xulang-org/xu#readme
 
 Compile without an operating system allocator or standard library runtime.
 
@@ -14,7 +27,6 @@ Compile without an operating system allocator or standard library runtime.
 
 - Feature slug: `native-compilation`
 - Support: built in
-- Reference: https://github.com/xulang-org/xu#readme
 
 Compile source code ahead of time into standalone native machine-code executables.
 
@@ -22,7 +34,6 @@ Compile source code ahead of time into standalone native machine-code executable
 
 - Feature slug: `profile-guided-optimization`
 - Support: built in
-- Reference: https://github.com/xulang-org/xu#readme
 
 Guide compiler inlining and branch layout using real production execution profiles.
 
@@ -30,14 +41,19 @@ Guide compiler inlining and branch layout using real production execution profil
 
 - Feature slug: `self-hosting-compiler`
 - Support: built in
-- Reference: https://github.com/xulang-org/xu#readme
 
 Write and bootstrap the language compiler in the language itself.
+
+## Single static binary distribution
+
+- Feature slug: `single-static-binary-distribution`
+- Support: built in
+
+Ship a self-contained executable requiring no external runtime or shared libraries.
 
 ## WebAssembly compilation
 
 - Feature slug: `webassembly-target`
 - Support: built in
-- Reference: https://github.com/xulang-org/xu#readme
 
 Compile modules directly to portable WebAssembly binaries for browsers and WASI.

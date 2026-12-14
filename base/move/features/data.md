@@ -6,6 +6,47 @@ Composite structures algebraic sums memory layouts and properties.
 
 - Feature slug: `sum-types`
 - Support: built in
-- Reference: https://move-book.com/
 
 Combine sums products and recursion into data definitions.
+
+## Enums
+
+- Feature slug: `enums`
+- Support: built in
+
+Declare named alternatives.
+
+## Record punning
+
+- Feature slug: `record-punning`
+- Support: built in
+
+Infer field bindings from matching names.
+
+## Records
+
+- Feature slug: `records`
+- Support: built in
+
+Group named fields in one value.
+
+## Structural equality
+
+- Feature slug: `structural-equality`
+- Support: built in
+
+Compare values by recursively comparing components.
+
+## Tagged unions
+
+- Feature slug: `tagged-unions`
+- Support: built in
+
+Associate alternative specific payloads with tags.
+
+## Tuples
+
+- Feature slug: `tuples`
+- Support: built in
+
+Group positional values of potentially different types.

@@ -6,7 +6,6 @@ Classes inheritance traits prototypes and dynamic dispatch.
 
 - Feature slug: `classes`
 - Support: built in
-- Reference: https://whim.sh/usage/getting-started.html
 
 Define a shared blueprint for instances.
 
@@ -14,14 +13,26 @@ Define a shared blueprint for instances.
 
 - Feature slug: `constructors`
 - Support: built in
-- Reference: https://whim.sh/usage/getting-started.html
 
 Establish initial object state at creation.
+
+## Final methods
+
+- Feature slug: `final-methods`
+- Support: built in
+
+Prevent further overrides.
 
 ## Interfaces
 
 - Feature slug: `interfaces`
 - Support: built in
-- Reference: https://whim.sh/usage/getting-started.html
 
 Declare a contract implemented by concrete types.
+
+## Private fields
+
+- Feature slug: `private-fields`
+- Support: built in
+
+Limit field access to a declaring context.

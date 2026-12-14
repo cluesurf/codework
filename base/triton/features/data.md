@@ -6,6 +6,5 @@ Composite structures algebraic sums memory layouts and properties.
 
 - Feature slug: `sum-types`
 - Support: unsupported
-- Reference: https://triton-lang.org/main/index.html
 
 Combine sums products and recursion into data definitions.

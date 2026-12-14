@@ -16,11 +16,17 @@ Attempt an operation without requiring declared conformance.
 
 Determine applicable operations from values during execution.
 
+## Optional chaining
+
+- Feature slug: `optional-chaining`
+- Support: built in
+
+Skip a member access when its receiver is absent.
+
 ## Null safety
 
 - Feature slug: `null-safety`
 - Support: workaround
-- Reference: https://docs.ruby-lang.org/
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.
 
@@ -28,7 +34,6 @@ Prevent unchecked null dereferences through non-null types or explicit optionals
 
 - Feature slug: `static-typing`
 - Support: workaround
-- Reference: https://docs.ruby-lang.org/
 
 Check expression types before execution.
 
@@ -36,6 +41,5 @@ Check expression types before execution.
 
 - Feature slug: `type-inference`
 - Support: workaround
-- Reference: https://docs.ruby-lang.org/
 
 Deduce expression and declaration types without explicit annotations.

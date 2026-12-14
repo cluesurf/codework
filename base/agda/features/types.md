@@ -9,26 +9,73 @@ Static and dynamic typing inference narrowing and type computation.
 
 Alternate between synthesizing types and checking expected types.
 
+## Bottom type
+
+- Feature slug: `bottom-type`
+- Support: built in
+
+Classify expressions that never produce a normal value.
+
+## Nominal compatibility
+
+- Feature slug: `nominal-compatibility`
+- Support: built in
+
+Use declared type identity to determine compatibility.
+
 ## Null safety
 
 - Feature slug: `null-safety`
 - Support: built in
-- Reference: https://agda.readthedocs.io
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.
+
+## Opaque aliases
+
+- Feature slug: `opaque-aliases`
+- Support: built in
+- Reference: https://docs.scala-lang.org/scala3/book/types-opaque-types.html
+
+Expose abstract identity outside a defining scope.
+
+## Recursive types
+
+- Feature slug: `recursive-types`
+- Support: built in
+
+Refer to a type inside its own definition.
+
+## Singleton types
+
+- Feature slug: `singleton-types`
+- Support: built in
+
+Identify a particular stable value in a type.
 
 ## Static typing
 
 - Feature slug: `static-typing`
 - Support: built in
-- Reference: https://agda.readthedocs.io
 
 Check expression types before execution.
+
+## Type erasure
+
+- Feature slug: `type-erasure`
+- Support: built in
+
+Remove selected static type information during translation.
 
 ## Type inference
 
 - Feature slug: `type-inference`
 - Support: built in
-- Reference: https://agda.readthedocs.io
 
 Deduce expression and declaration types without explicit annotations.
+
+## Unit type
+
+- Feature slug: `unit-type`
+- Support: built in
+
+Represent completion with one uninformative value.

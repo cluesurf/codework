@@ -9,11 +9,17 @@ Static and dynamic typing inference narrowing and type computation.
 
 Determine applicable operations from values during execution.
 
+## Structural compatibility
+
+- Feature slug: `structural-compatibility`
+- Support: built in
+
+Compare available members to decide compatibility.
+
 ## Null safety
 
 - Feature slug: `null-safety`
 - Support: unsupported
-- Reference: https://toml.io/en/v1.0.0
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.
 
@@ -21,7 +27,6 @@ Prevent unchecked null dereferences through non-null types or explicit optionals
 
 - Feature slug: `static-typing`
 - Support: unsupported
-- Reference: https://toml.io/en/v1.0.0
 
 Check expression types before execution.
 
@@ -29,6 +34,5 @@ Check expression types before execution.
 
 - Feature slug: `type-inference`
 - Support: unsupported
-- Reference: https://toml.io/en/v1.0.0
 
 Deduce expression and declaration types without explicit annotations.

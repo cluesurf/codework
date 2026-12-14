@@ -6,6 +6,5 @@ Classes inheritance traits prototypes and dynamic dispatch.
 
 - Feature slug: `traits`
 - Support: built in
-- Reference: https://github.com/HerringtonDarkholme/hd-lang#readme
 
 Package behavior and requirements for composition.

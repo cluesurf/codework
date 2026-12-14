@@ -2,6 +2,34 @@
 
 Allocation lifetimes ownership borrowing garbage collection and pointers.
 
+## Non-copyable move only types
+
+- Feature slug: `non-copyable-move-only-types`
+- Support: built in
+
+Prevent implicit copying of resource-owning values statically in the type system.
+
+## Atomic memory ordering
+
+- Feature slug: `atomic-memory-ordering`
+- Support: built in
+
+Specify ordering constraints on concurrent atomic operations.
+
+## Deterministic destruction
+
+- Feature slug: `deterministic-destruction`
+- Support: built in
+
+Run destruction logic when an owned value leaves its lifetime.
+
+## Explicit uninitialized memory
+
+- Feature slug: `explicit-uninitialized-memory`
+- Support: built in
+
+Opt out of initialization deliberately for performance-critical buffers.
+
 ## Manual deallocation
 
 - Feature slug: `manual-deallocation`
@@ -9,10 +37,44 @@ Allocation lifetimes ownership borrowing garbage collection and pointers.
 
 Explicitly release allocated storage.
 
+## Move semantics
+
+- Feature slug: `move-semantics`
+- Support: built in
+
+Transfer a resource through a value operation.
+
+## Pointer arithmetic
+
+- Feature slug: `pointer-arithmetic`
+- Support: built in
+
+Advance a pointer by a number of elements.
+
+## Raw pointers
+
+- Feature slug: `raw-pointers`
+- Support: built in
+
+Expose address based access without ordinary reference checks.
+
+## Restrict qualifiers
+
+- Feature slug: `restrict-qualifiers`
+- Support: built in
+
+Promise access discipline for potentially aliased storage.
+
+## Volatile access
+
+- Feature slug: `volatile-access`
+- Support: built in
+
+Designate accesses requiring implementation defined observable treatment.
+
 ## Memory safety without GC
 
 - Feature slug: `memory-safety`
 - Support: unsupported
-- Reference: https://docs.nvidia.com/cuda/
 
 Guarantee spatial and temporal memory safety statically without tracing collection.

@@ -23,6 +23,20 @@ Exchange register values directly across GPU threads in one warp without shared 
 
 Annotate pointers and variables with global shared uniform or local memory spaces.
 
+## Architecture intrinsics
+
+- Feature slug: `architecture-intrinsics`
+- Support: built in
+
+Invoke target-specific CPU or GPU instructions directly through typed compiler intrinsics.
+
+## Bit manipulation intrinsics
+
+- Feature slug: `bit-manipulation-intrinsics`
+- Support: built in
+
+Expose hardware popcount leading-zero bit-reverse and rotate operations natively.
+
 ## Block shared memory
 
 - Feature slug: `block-shared-memory`
@@ -30,12 +44,40 @@ Annotate pointers and variables with global shared uniform or local memory space
 
 Declare storage shared among threads within a block.
 
+## Branch prediction and prefetch hints
+
+- Feature slug: `branch-prediction-and-prefetch-hints`
+- Support: built in
+
+Guide CPU pipelines and caches using likelihood and memory prefetch annotations.
+
+## Inline assembly
+
+- Feature slug: `inline-assembly`
+- Support: built in
+
+Embed target instructions with explicit inputs and outputs.
+
 ## Kernel launches
 
 - Feature slug: `kernel-launches`
 - Support: built in
 
 Invoke parallel device code with a grid and block shape.
+
+## Portable SIMD vector types
+
+- Feature slug: `portable-simd-vector-types`
+- Support: built in
+
+Express fixed or scalable data-parallel vector arithmetic independently of CPU ISA.
+
+## Texture and sampler builtins
+
+- Feature slug: `texture-and-sampler-builtins`
+- Support: built in
+
+Sample filtered mipmapped images directly through dedicated shader hardware types.
 
 ## Workgroup barriers
 

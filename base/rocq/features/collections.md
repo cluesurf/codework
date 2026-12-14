@@ -1,0 +1,17 @@
+# Rocq (formerly Coq) Collections
+
+Sequences maps sets comprehensions slicing and iterators.
+
+## Array bounds checking
+
+- Feature slug: `array-bounds-checking`
+- Support: built in
+
+Detect indexing outside a valid range.
+
+## Persistent collections
+
+- Feature slug: `persistent-collections`
+- Support: built in
+
+Share structure across immutable versions.

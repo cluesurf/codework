@@ -2,11 +2,17 @@
 
 Static and dynamic typing inference narrowing and type computation.
 
+## Local inference
+
+- Feature slug: `local-inference`
+- Support: built in
+
+Infer a binding type from its initializer and context.
+
 ## Null safety
 
 - Feature slug: `null-safety`
 - Support: built in
-- Reference: https://calxlang.com
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.
 
@@ -14,7 +20,6 @@ Prevent unchecked null dereferences through non-null types or explicit optionals
 
 - Feature slug: `nullable-types`
 - Support: built in
-- Reference: https://calxlang.com
 
 Distinguish references that permit null.
 
@@ -22,7 +27,6 @@ Distinguish references that permit null.
 
 - Feature slug: `static-typing`
 - Support: built in
-- Reference: https://calxlang.com
 
 Check expression types before execution.
 
@@ -30,7 +34,6 @@ Check expression types before execution.
 
 - Feature slug: `type-aliases`
 - Support: built in
-- Reference: https://calxlang.com
 
 Give another name to an existing type.
 
@@ -38,14 +41,26 @@ Give another name to an existing type.
 
 - Feature slug: `type-inference`
 - Support: built in
-- Reference: https://calxlang.com
 
 Deduce expression and declaration types without explicit annotations.
+
+## Dynamic typing
+
+- Feature slug: `dynamic-typing`
+- Support: unsupported
+
+Determine applicable operations from values during execution.
+
+## Gradual typing
+
+- Feature slug: `gradual-typing`
+- Support: unsupported
+
+Mix annotated and dynamically checked regions.
 
 ## Implicit conversions
 
 - Feature slug: `implicit-conversions`
 - Support: unsupported
-- Reference: https://calxlang.com
 
 Insert a conversion selected by typing rules.

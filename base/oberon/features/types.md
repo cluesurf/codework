@@ -2,19 +2,38 @@
 
 Static and dynamic typing inference narrowing and type computation.
 
+## Checked downcasts
+
+- Feature slug: `checked-downcasts`
+- Support: built in
+
+Test runtime compatibility with a narrower type.
+
+## Nominal compatibility
+
+- Feature slug: `nominal-compatibility`
+- Support: built in
+
+Use declared type identity to determine compatibility.
+
 ## Static typing
 
 - Feature slug: `static-typing`
 - Support: built in
-- Reference: https://people.inf.ethz.ch/wirth/Oberon/Oberon07.Report.pdf
 
 Check expression types before execution.
+
+## Type aliases
+
+- Feature slug: `type-aliases`
+- Support: built in
+
+Give another name to an existing type.
 
 ## Null safety
 
 - Feature slug: `null-safety`
 - Support: unsupported
-- Reference: https://people.inf.ethz.ch/wirth/Oberon/Oberon07.Report.pdf
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.
 
@@ -22,6 +41,5 @@ Prevent unchecked null dereferences through non-null types or explicit optionals
 
 - Feature slug: `type-inference`
 - Support: unsupported
-- Reference: https://people.inf.ethz.ch/wirth/Oberon/Oberon07.Report.pdf
 
 Deduce expression and declaration types without explicit annotations.

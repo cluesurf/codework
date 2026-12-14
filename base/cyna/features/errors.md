@@ -6,15 +6,20 @@ Failure representation propagation cleanup and recovery protocols.
 
 - Feature slug: `error-unions`
 - Support: built in
-- Reference: https://github.com/neucine/cyna#readme
 
 Pair a payload type with a set of possible errors.
+
+## Error values
+
+- Feature slug: `error-values`
+- Support: built in
+
+Propagate failures through ordinary formula values.
 
 ## Typed error propagation
 
 - Feature slug: `error-propagation`
 - Support: built in
-- Reference: https://github.com/neucine/cyna#readme
 
 Track recoverable failure types explicitly across function call boundaries.
 
@@ -22,6 +27,12 @@ Track recoverable failure types explicitly across function call boundaries.
 
 - Feature slug: `typed-throws`
 - Support: built in
-- Reference: https://github.com/neucine/cyna#readme
 
 Restrict the type of thrown errors in a signature.
+
+## Exceptions
+
+- Feature slug: `exceptions`
+- Support: unsupported
+
+Transfer a failure to a dynamically enclosing handler.

@@ -19,16 +19,9 @@ Define computations that may suspend while awaiting results.
 ## Channels
 
 - Feature slug: `channels`
-- Support: built in
+- Support: library
 
 Send typed values between concurrent computations.
-
-## Work stealing task scheduler
-
-- Feature slug: `work-stealing-task-scheduler`
-- Support: built in
-
-Balance lightweight tasks dynamically across CPU cores using per-worker deques.
 
 ## Structured concurrency
 
@@ -46,3 +39,17 @@ async fn fetch_status(url: &str) -> Result<u16, Error> {
 ```
 
 Tradeoff: No single built-in executor ships in std, so libraries sometimes specialize for one async runtime.
+
+## Threads
+
+- Feature slug: `threads`
+- Support: library
+
+Create independently scheduled execution streams sharing memory.
+
+## Work stealing task scheduler
+
+- Feature slug: `work-stealing-task-scheduler`
+- Support: library
+
+Balance lightweight tasks dynamically across CPU cores using per-worker deques.

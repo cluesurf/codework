@@ -6,6 +6,5 @@ Parametric polymorphism constraints variance and type classes.
 
 - Feature slug: `generic-types`
 - Support: built in
-- Reference: https://component-model.bytecodealliance.org/design/wit.html
 
 Abstract definitions over types.

@@ -6,7 +6,6 @@ Numeric types precision overflow modes arithmetic and units.
 
 - Feature slug: `arbitrary-bit-width-integers`
 - Support: built in
-- Reference: https://github.com/mas-bandwidth/schema#readme
 
 Choose integer widths beyond standard machine sizes.
 
@@ -14,7 +13,6 @@ Choose integer widths beyond standard machine sizes.
 
 - Feature slug: `boolean-values`
 - Support: built in
-- Reference: https://github.com/mas-bandwidth/schema#readme
 
 Represent truth and falsity as distinct values.
 
@@ -22,7 +20,6 @@ Represent truth and falsity as distinct values.
 
 - Feature slug: `fixed-width-integers`
 - Support: built in
-- Reference: https://github.com/mas-bandwidth/schema#readme
 
 Choose an integer type with a fixed representation width.
 
@@ -30,6 +27,5 @@ Choose an integer type with a fixed representation width.
 
 - Feature slug: `floating-point-numbers`
 - Support: built in
-- Reference: https://github.com/mas-bandwidth/schema#readme
 
 Represent approximate values with a significand and exponent.

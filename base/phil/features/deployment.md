@@ -6,7 +6,6 @@ Compilation strategies virtual machines targets and binary distribution.
 
 - Feature slug: `native-compilation`
 - Support: built in
-- Reference: https://github.com/abiggerhammer/phil#readme
 
 Compile source code ahead of time into standalone native machine-code executables.
 
@@ -14,7 +13,6 @@ Compile source code ahead of time into standalone native machine-code executable
 
 - Feature slug: `reproducible-deterministic-binaries`
 - Support: built in
-- Reference: https://github.com/abiggerhammer/phil#readme
 
 Produce bit-for-bit identical output artifacts from identical source inputs.
 
@@ -22,7 +20,6 @@ Produce bit-for-bit identical output artifacts from identical source inputs.
 
 - Feature slug: `self-hosting-compiler`
 - Support: unsupported
-- Reference: https://github.com/abiggerhammer/phil#readme
 
 Write and bootstrap the language compiler in the language itself.
 
@@ -30,6 +27,12 @@ Write and bootstrap the language compiler in the language itself.
 
 - Feature slug: `source-to-source-transpilation`
 - Support: unsupported
-- Reference: https://github.com/abiggerhammer/phil#readme
 
 Compile into another high-level target language such as JavaScript C or Rust.
+
+## WebAssembly compilation
+
+- Feature slug: `webassembly-target`
+- Support: unsupported
+
+Compile modules directly to portable WebAssembly binaries for browsers and WASI.

@@ -6,7 +6,6 @@ Synchronous clocks physical equations RTL hardware and reactivity.
 
 - Feature slug: `subscriptions`
 - Support: built in
-- Reference: https://github.com/davidtemkin/declarelang#readme
 
 Derive active event sources from application state.
 
@@ -14,6 +13,5 @@ Derive active event sources from application state.
 
 - Feature slug: `reactive-declarations`
 - Support: built in
-- Reference: https://github.com/davidtemkin/declarelang#readme
 
 Recompute derived values when observed dependencies change.

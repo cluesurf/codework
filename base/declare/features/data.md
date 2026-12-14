@@ -6,7 +6,6 @@ Composite structures algebraic sums memory layouts and properties.
 
 - Feature slug: `object-literals`
 - Support: built in
-- Reference: https://github.com/davidtemkin/declarelang#readme
 
 Construct an object by listing properties inline.
 
@@ -14,6 +13,5 @@ Construct an object by listing properties inline.
 
 - Feature slug: `sum-types`
 - Support: workaround
-- Reference: https://github.com/davidtemkin/declarelang#readme
 
 Combine sums products and recursion into data definitions.

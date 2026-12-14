@@ -6,6 +6,19 @@ Branching loops early exits generators coroutines and continuations.
 
 - Feature slug: `conditional-expressions`
 - Support: built in
-- Reference: https://github.com/davidtemkin/declarelang#readme
 
 Select a branch that yields a value.
+
+## Conditional statements
+
+- Feature slug: `conditional-statements`
+- Support: built in
+
+Select a statement block based on a test.
+
+## Early return
+
+- Feature slug: `early-return`
+- Support: built in
+
+Leave a function before the final statement.

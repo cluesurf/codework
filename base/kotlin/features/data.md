@@ -40,12 +40,26 @@ Automatically synthesize equality hashing copying and formatting for value recor
 
 Supply automatic initial values for omitted fields in struct or record literals.
 
+## Enums
+
+- Feature slug: `enums`
+- Support: built in
+
+Declare named alternatives.
+
 ## Inline value classes
 
 - Feature slug: `inline-value-classes`
 - Support: built in
 
 Wrap a value with opportunities to avoid allocation.
+
+## Lazy fields
+
+- Feature slug: `lazy-fields`
+- Support: built in
+
+Compute and cache a field on first demand.
 
 ## Property delegates
 
@@ -54,9 +68,37 @@ Wrap a value with opportunities to avoid allocation.
 
 Route reads and writes through a separate object.
 
+## Records
+
+- Feature slug: `records`
+- Support: built in
+
+Group named fields in one value.
+
 ## Sealed hierarchies
 
 - Feature slug: `sealed-hierarchies`
 - Support: built in
 
 Restrict which declarations may directly extend a type.
+
+## Structural equality
+
+- Feature slug: `structural-equality`
+- Support: built in
+
+Compare values by recursively comparing components.
+
+## Property observers
+
+- Feature slug: `property-observers`
+- Support: library
+
+Run code around changes to a stored property.
+
+## Tuples
+
+- Feature slug: `tuples`
+- Support: library
+
+Group positional values of potentially different types.

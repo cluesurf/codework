@@ -37,6 +37,13 @@ Send typed values between concurrent computations.
 
 Launch a function as a concurrent task with a go statement.
 
+## Lightweight processes
+
+- Feature slug: `lightweight-processes`
+- Support: built in
+
+Spawn runtime scheduled isolated computations.
+
 ## Rendezvous channels
 
 - Feature slug: `rendezvous-channels`
@@ -51,13 +58,20 @@ Require a sender and receiver to meet for transfer.
 
 Choose among ready communication operations.
 
+## Work stealing task scheduler
+
+- Feature slug: `work-stealing-task-scheduler`
+- Support: built in
+
+Balance lightweight tasks dynamically across CPU cores using per-worker deques.
+
 ## Structured concurrency
 
 - Feature slug: `structured-concurrency`
-- Support: built in
+- Support: library
 - Reference: https://go.dev/doc/
 
-Built-in goroutines, channels, select, and context cancellation.
+Built-in goroutines and channels paired with context and errgroup for scoped cancellation.
 
 ```go
 results := make(chan int, 2)
@@ -66,9 +80,9 @@ go func() { results <- 7 }()
 first, second := <-results, <-results
 ```
 
-## Work stealing task scheduler
+## Async functions
 
-- Feature slug: `work-stealing-task-scheduler`
-- Support: built in
+- Feature slug: `async-functions`
+- Support: unsupported
 
-Balance lightweight tasks dynamically across CPU cores using per-worker deques.
+Define computations that may suspend while awaiting results.

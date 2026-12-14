@@ -6,15 +6,20 @@ Failure representation propagation cleanup and recovery protocols.
 
 - Feature slug: `deferred-statements`
 - Support: built in
-- Reference: https://github.com/HerringtonDarkholme/hd-lang#readme
 
 Schedule cleanup for scope or function exit.
+
+## Error values
+
+- Feature slug: `error-values`
+- Support: built in
+
+Propagate failures through ordinary formula values.
 
 ## Propagation operator
 
 - Feature slug: `propagation-operator`
 - Support: built in
-- Reference: https://github.com/HerringtonDarkholme/hd-lang#readme
 
 Unwrap success or return a failure early.
 
@@ -22,7 +27,6 @@ Unwrap success or return a failure early.
 
 - Feature slug: `result-types`
 - Support: built in
-- Reference: https://github.com/HerringtonDarkholme/hd-lang#readme
 
 Represent success and failure as tagged alternatives.
 
@@ -30,6 +34,12 @@ Represent success and failure as tagged alternatives.
 
 - Feature slug: `error-propagation`
 - Support: built in
-- Reference: https://github.com/HerringtonDarkholme/hd-lang#readme
 
 Track recoverable failure types explicitly across function call boundaries.
+
+## Exceptions
+
+- Feature slug: `exceptions`
+- Support: unsupported
+
+Transfer a failure to a dynamically enclosing handler.

@@ -9,6 +9,13 @@ Capabilities sandboxing taint tracking constant-time code and metering.
 
 Prove statically before loading that every execution path terminates safely in memory bounds.
 
+## Zero ambient I/O purity
+
+- Feature slug: `zero-ambient-i-o-purity`
+- Support: built in
+
+Forbid hidden filesystem network or clock access anywhere outside explicit host boundaries.
+
 ## Validated structured control flow
 
 - Feature slug: `validated-structured-control-flow`

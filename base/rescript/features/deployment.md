@@ -13,6 +13,5 @@ Compile into another high-level target language such as JavaScript C or Rust.
 
 - Feature slug: `native-compilation`
 - Support: unsupported
-- Reference: https://rescript-lang.org/docs/manual/latest/introduction
 
 Compile source code ahead of time into standalone native machine-code executables.

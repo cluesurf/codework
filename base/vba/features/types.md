@@ -2,6 +2,13 @@
 
 Static and dynamic typing inference narrowing and type computation.
 
+## Dynamic typing
+
+- Feature slug: `dynamic-typing`
+- Support: built in
+
+Determine applicable operations from values during execution.
+
 ## Gradual typing
 
 - Feature slug: `gradual-typing`
@@ -9,11 +16,17 @@ Static and dynamic typing inference narrowing and type computation.
 
 Mix annotated and dynamically checked regions.
 
+## Implicit conversions
+
+- Feature slug: `implicit-conversions`
+- Support: built in
+
+Insert a conversion selected by typing rules.
+
 ## Static typing
 
 - Feature slug: `static-typing`
 - Support: built in
-- Reference: https://learn.microsoft.com/en-us/office/vba/language/reference/user-interface-help/visual-basic-language-reference
 
 Check expression types before execution.
 
@@ -21,7 +34,6 @@ Check expression types before execution.
 
 - Feature slug: `null-safety`
 - Support: unsupported
-- Reference: https://learn.microsoft.com/en-us/office/vba/language/reference/user-interface-help/visual-basic-language-reference
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.
 
@@ -29,6 +41,5 @@ Prevent unchecked null dereferences through non-null types or explicit optionals
 
 - Feature slug: `type-inference`
 - Support: unsupported
-- Reference: https://learn.microsoft.com/en-us/office/vba/language/reference/user-interface-help/visual-basic-language-reference
 
 Deduce expression and declaration types without explicit annotations.

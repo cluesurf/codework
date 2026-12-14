@@ -9,11 +9,17 @@ Compilation strategies virtual machines targets and binary distribution.
 
 Compile one shared source tree cleanly to multiple distinct runtime ecosystems.
 
+## Bytecode virtual machine
+
+- Feature slug: `bytecode-virtual-machine`
+- Support: built in
+
+Execute portable instruction bytecode inside a managed runtime engine.
+
 ## Native compilation
 
 - Feature slug: `native-compilation`
 - Support: built in
-- Reference: https://haxe.org/manual/introduction.html
 
 Compile source code ahead of time into standalone native machine-code executables.
 

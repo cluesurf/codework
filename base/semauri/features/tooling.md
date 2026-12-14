@@ -6,7 +6,6 @@ Formatters language servers package managers testing and diagnostics.
 
 - Feature slug: `built-in-test-blocks`
 - Support: built in
-- Reference: https://github.com/edujbarrios/semauri#readme
 
 Declare tests directly alongside definitions with dedicated syntax.
 
@@ -14,6 +13,5 @@ Declare tests directly alongside definitions with dedicated syntax.
 
 - Feature slug: `formatter`
 - Support: built in
-- Reference: https://github.com/edujbarrios/semauri#readme
 
 Ship one canonical opinionated code formatter as part of the standard toolchain.

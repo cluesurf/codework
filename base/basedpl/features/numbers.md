@@ -6,7 +6,6 @@ Numeric types precision overflow modes arithmetic and units.
 
 - Feature slug: `exactness-annotations`
 - Support: built in
-- Reference: https://bpl.fast.ai/
 
 Request exact or inexact interpretation of a numeral.
 
@@ -14,15 +13,20 @@ Request exact or inexact interpretation of a numeral.
 
 - Feature slug: `arbitrary-precision-integers`
 - Support: built in
-- Reference: https://bpl.fast.ai/
 
 Grow integer storage to preserve exact results.
+
+## Boolean values
+
+- Feature slug: `boolean-values`
+- Support: built in
+
+Represent truth and falsity as distinct values.
 
 ## Complex numbers
 
 - Feature slug: `complex-numbers`
 - Support: built in
-- Reference: https://bpl.fast.ai/
 
 Support arithmetic over real and imaginary components.
 
@@ -30,7 +34,6 @@ Support arithmetic over real and imaginary components.
 
 - Feature slug: `exact-rationals`
 - Support: built in
-- Reference: https://bpl.fast.ai/
 
 Represent fractions with integer numerator and denominator.
 
@@ -38,7 +41,6 @@ Represent fractions with integer numerator and denominator.
 
 - Feature slug: `fixed-width-integers`
 - Support: built in
-- Reference: https://bpl.fast.ai/
 
 Choose an integer type with a fixed representation width.
 
@@ -46,6 +48,5 @@ Choose an integer type with a fixed representation width.
 
 - Feature slug: `floating-point-numbers`
 - Support: built in
-- Reference: https://bpl.fast.ai/
 
 Represent approximate values with a significand and exponent.

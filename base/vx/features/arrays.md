@@ -6,7 +6,6 @@ Multidimensional arrays tensors broadcasting and automatic differentiation.
 
 - Feature slug: `compute-placement`
 - Support: built in
-- Reference: https://vxlang.org/docs/
 
 Select where a producer is evaluated within consumer loops.
 
@@ -22,6 +21,12 @@ Refer to dimension variables in array types.
 
 - Feature slug: `generalized-inner-product`
 - Support: built in
-- Reference: https://vxlang.org/docs/
 
 Combine pairwise operations with a chosen reduction.
+
+## Parallel loops
+
+- Feature slug: `parallel-loops`
+- Support: built in
+
+Specify iterations eligible for simultaneous execution.

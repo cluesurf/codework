@@ -1,0 +1,10 @@
+# Zed Interoperability
+
+FFI calling conventions ABI compatibility reflection and runtime hosting.
+
+## Dynamic shared library export
+
+- Feature slug: `dynamic-shared-library-export`
+- Support: built in
+
+Compile native modules as C-callable shared libraries for consumption by other hosts.

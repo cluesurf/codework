@@ -6,6 +6,12 @@ Failure representation propagation cleanup and recovery protocols.
 
 - Feature slug: `exceptions`
 - Support: built in
-- Reference: https://github.com/1hachem/lisptc#readme
 
 Transfer a failure to a dynamically enclosing handler.
+
+## Typed error propagation
+
+- Feature slug: `error-propagation`
+- Support: unsupported
+
+Track recoverable failure types explicitly across function call boundaries.

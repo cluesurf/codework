@@ -13,7 +13,6 @@ Determine applicable operations from values during execution.
 
 - Feature slug: `null-safety`
 - Support: unsupported
-- Reference: https://www.uiua.org/docs
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.
 
@@ -21,7 +20,6 @@ Prevent unchecked null dereferences through non-null types or explicit optionals
 
 - Feature slug: `static-typing`
 - Support: unsupported
-- Reference: https://www.uiua.org/docs
 
 Check expression types before execution.
 
@@ -29,6 +27,5 @@ Check expression types before execution.
 
 - Feature slug: `type-inference`
 - Support: unsupported
-- Reference: https://www.uiua.org/docs
 
 Deduce expression and declaration types without explicit annotations.

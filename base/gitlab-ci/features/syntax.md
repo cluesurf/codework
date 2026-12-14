@@ -2,6 +2,27 @@
 
 Source grammar delimiters identifiers operators and notation.
 
+## Embedded foreign code blocks
+
+- Feature slug: `embedded-foreign-code-blocks`
+- Support: built in
+
+Embed verbatim target-language blocks inside host declarations.
+
+## Line comments
+
+- Feature slug: `line-comments`
+- Support: built in
+
+Ignore text through the end of a line.
+
+## Sigils
+
+- Feature slug: `sigils`
+- Support: built in
+
+Mark a variable category directly on its name.
+
 ## Significant indentation
 
 - Feature slug: `significant-indentation`

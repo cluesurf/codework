@@ -2,10 +2,16 @@
 
 Allocation lifetimes ownership borrowing garbage collection and pointers.
 
+## Tracing collection
+
+- Feature slug: `tracing-collection`
+- Support: workaround
+
+Reclaim objects unreachable from runtime roots.
+
 ## Memory safety without GC
 
 - Feature slug: `memory-safety`
-- Support: built in
-- Reference: https://ieeexplore.ieee.org/document/10458102
+- Support: unsupported
 
 Guarantee spatial and temporal memory safety statically without tracing collection.

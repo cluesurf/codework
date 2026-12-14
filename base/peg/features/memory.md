@@ -6,6 +6,5 @@ Allocation lifetimes ownership borrowing garbage collection and pointers.
 
 - Feature slug: `memory-safety`
 - Support: unsupported
-- Reference: https://bford.info/pub/lang/peg.pdf
 
 Guarantee spatial and temporal memory safety statically without tracing collection.

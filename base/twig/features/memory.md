@@ -2,13 +2,12 @@
 
 Allocation lifetimes ownership borrowing garbage collection and pointers.
 
-## Memory safety without GC
+## Cycle detecting reference counting
 
-- Feature slug: `memory-safety`
+- Feature slug: `cycle-detecting-reference-counting`
 - Support: built in
-- Reference: https://twig.symfony.com/doc/3.x/
 
-Guarantee spatial and temporal memory safety statically without tracing collection.
+Combine deterministic reference counting with automatic cycle reclamation.
 
 ## Tracing collection
 
@@ -16,3 +15,10 @@ Guarantee spatial and temporal memory safety statically without tracing collecti
 - Support: built in
 
 Reclaim objects unreachable from runtime roots.
+
+## Memory safety without GC
+
+- Feature slug: `memory-safety`
+- Support: unsupported
+
+Guarantee spatial and temporal memory safety statically without tracing collection.

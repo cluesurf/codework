@@ -14,7 +14,6 @@ Distinguish gang shared values from per-instance values.
 
 - Feature slug: `shader-pipeline-stages`
 - Support: built in
-- Reference: https://www.gss-lang.dev/docs
 
 Declare vertex fragment compute mesh or ray-generation entry points in shader code.
 
@@ -22,7 +21,6 @@ Declare vertex fragment compute mesh or ray-generation entry points in shader co
 
 - Feature slug: `texture-and-sampler-builtins`
 - Support: built in
-- Reference: https://www.gss-lang.dev/docs
 
 Sample filtered mipmapped images directly through dedicated shader hardware types.
 
@@ -30,6 +28,5 @@ Sample filtered mipmapped images directly through dedicated shader hardware type
 
 - Feature slug: `inline-assembly`
 - Support: unsupported
-- Reference: https://www.gss-lang.dev/docs
 
 Embed target instructions with explicit inputs and outputs.

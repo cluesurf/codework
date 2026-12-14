@@ -6,6 +6,12 @@ Compilation strategies virtual machines targets and binary distribution.
 
 - Feature slug: `native-compilation`
 - Support: built in
-- Reference: https://www.ibm.com/docs/en/i/7.5?topic=languages-ile-rpg
 
 Compile source code ahead of time into standalone native machine-code executables.
+
+## WebAssembly compilation
+
+- Feature slug: `webassembly-target`
+- Support: unsupported
+
+Compile modules directly to portable WebAssembly binaries for browsers and WASI.

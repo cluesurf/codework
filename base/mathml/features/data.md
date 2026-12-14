@@ -6,6 +6,5 @@ Composite structures algebraic sums memory layouts and properties.
 
 - Feature slug: `sum-types`
 - Support: unsupported
-- Reference: https://w3c.github.io/mathml-core/
 
 Combine sums products and recursion into data definitions.

@@ -9,11 +9,24 @@ Static and dynamic typing inference narrowing and type computation.
 
 Determine applicable operations from values during execution.
 
+## Null coalescing
+
+- Feature slug: `null-coalescing`
+- Support: built in
+
+Provide a fallback specifically for absence.
+
+## Optional chaining
+
+- Feature slug: `optional-chaining`
+- Support: built in
+
+Skip a member access when its receiver is absent.
+
 ## Null safety
 
 - Feature slug: `null-safety`
-- Support: built in
-- Reference: https://docs.jsonata.org/overview.html
+- Support: workaround
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.
 
@@ -21,7 +34,6 @@ Prevent unchecked null dereferences through non-null types or explicit optionals
 
 - Feature slug: `static-typing`
 - Support: unsupported
-- Reference: https://docs.jsonata.org/overview.html
 
 Check expression types before execution.
 
@@ -29,6 +41,5 @@ Check expression types before execution.
 
 - Feature slug: `type-inference`
 - Support: unsupported
-- Reference: https://docs.jsonata.org/overview.html
 
 Deduce expression and declaration types without explicit annotations.

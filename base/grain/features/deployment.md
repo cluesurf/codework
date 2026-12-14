@@ -13,6 +13,5 @@ Compile modules directly to portable WebAssembly binaries for browsers and WASI.
 
 - Feature slug: `native-compilation`
 - Support: unsupported
-- Reference: https://grain-lang.org/docs/
 
 Compile source code ahead of time into standalone native machine-code executables.

@@ -6,7 +6,6 @@ Namespaces imports module functors and code identity.
 
 - Feature slug: `import-aliases`
 - Support: built in
-- Reference: https://github.com/poplanguage/pop#readme
 
 Choose a local name for an imported binding.
 
@@ -14,6 +13,5 @@ Choose a local name for an imported binding.
 
 - Feature slug: `namespaces`
 - Support: built in
-- Reference: https://github.com/poplanguage/pop#readme
 
 Group names under a qualification path.

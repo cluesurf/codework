@@ -6,6 +6,12 @@ Compilation strategies virtual machines targets and binary distribution.
 
 - Feature slug: `native-compilation`
 - Support: built in
-- Reference: https://github.com/voltropy/mog/blob/main/docs/context.md
 
 Compile source code ahead of time into standalone native machine-code executables.
+
+## Bytecode virtual machine
+
+- Feature slug: `bytecode-virtual-machine`
+- Support: unsupported
+
+Execute portable instruction bytecode inside a managed runtime engine.

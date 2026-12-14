@@ -25,6 +25,20 @@ Abstract polymorphic code over boxed unboxed and different-sized memory represen
 
 Annotate types with locality uniqueness contention modes and unboxed register layouts.
 
+## Self types
+
+- Feature slug: `self-types`
+- Support: built in
+
+Constrain the receiver required by a reusable trait.
+
+## Bottom type
+
+- Feature slug: `bottom-type`
+- Support: built in
+
+Classify expressions that never produce a normal value.
+
 ## Let polymorphism
 
 - Feature slug: `let-polymorphism`
@@ -32,13 +46,27 @@ Annotate types with locality uniqueness contention modes and unboxed register la
 
 Generalize eligible local definitions for use at several types.
 
+## Nominal compatibility
+
+- Feature slug: `nominal-compatibility`
+- Support: built in
+
+Use declared type identity to determine compatibility.
+
 ## Null safety
 
 - Feature slug: `null-safety`
 - Support: built in
-- Reference: https://ocaml.org/docs
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.
+
+## Opaque aliases
+
+- Feature slug: `opaque-aliases`
+- Support: built in
+- Reference: https://docs.scala-lang.org/scala3/book/types-opaque-types.html
+
+Expose abstract identity outside a defining scope.
 
 ## Recursive types
 
@@ -51,17 +79,43 @@ Refer to a type inside its own definition.
 
 - Feature slug: `static-typing`
 - Support: built in
-- Reference: https://ocaml.org/docs
 
 Check expression types before execution.
+
+## Structural compatibility
+
+- Feature slug: `structural-compatibility`
+- Support: built in
+
+Compare available members to decide compatibility.
+
+## Type aliases
+
+- Feature slug: `type-aliases`
+- Support: built in
+
+Give another name to an existing type.
+
+## Type erasure
+
+- Feature slug: `type-erasure`
+- Support: built in
+
+Remove selected static type information during translation.
 
 ## Type inference
 
 - Feature slug: `type-inference`
 - Support: built in
-- Reference: https://ocaml.org/docs
 
 Deduce expression and declaration types without explicit annotations.
+
+## Unit type
+
+- Feature slug: `unit-type`
+- Support: built in
+
+Represent completion with one uninformative value.
 
 ## Value restriction
 
@@ -69,3 +123,10 @@ Deduce expression and declaration types without explicit annotations.
 - Support: built in
 
 Limit generalization of potentially effectful expressions.
+
+## Literal coercion by target type
+
+- Feature slug: `literal-coercion-by-target-type`
+- Support: unsupported
+
+Resolve untyped numeric constants using their destination type.

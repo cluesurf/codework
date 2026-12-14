@@ -2,6 +2,20 @@
 
 Static and dynamic typing inference narrowing and type computation.
 
+## Checked downcasts
+
+- Feature slug: `checked-downcasts`
+- Support: built in
+
+Test runtime compatibility with a narrower type.
+
+## Dynamic typing
+
+- Feature slug: `dynamic-typing`
+- Support: built in
+
+Determine applicable operations from values during execution.
+
 ## Gradual typing
 
 - Feature slug: `gradual-typing`
@@ -9,19 +23,31 @@ Static and dynamic typing inference narrowing and type computation.
 
 Mix annotated and dynamically checked regions.
 
+## Implicit conversions
+
+- Feature slug: `implicit-conversions`
+- Support: built in
+
+Insert a conversion selected by typing rules.
+
 ## Null safety
 
 - Feature slug: `null-safety`
 - Support: built in
-- Reference: https://www.w3.org/TR/xquery-31/
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.
+
+## Nullable types
+
+- Feature slug: `nullable-types`
+- Support: built in
+
+Distinguish references that permit null.
 
 ## Static typing
 
 - Feature slug: `static-typing`
 - Support: library
-- Reference: https://www.w3.org/TR/xquery-31/
 
 Check expression types before execution.
 
@@ -29,6 +55,5 @@ Check expression types before execution.
 
 - Feature slug: `type-inference`
 - Support: workaround
-- Reference: https://www.w3.org/TR/xquery-31/
 
 Deduce expression and declaration types without explicit annotations.

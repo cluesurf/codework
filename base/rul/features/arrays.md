@@ -6,7 +6,6 @@ Multidimensional arrays tensors broadcasting and automatic differentiation.
 
 - Feature slug: `explicit-schedules`
 - Support: built in
-- Reference: https://github.com/rul-lang/rul#readme
 
 Describe tiling fusion and placement separately from algorithm definitions.
 
@@ -14,6 +13,5 @@ Describe tiling fusion and placement separately from algorithm definitions.
 
 - Feature slug: `reduction`
 - Support: built in
-- Reference: https://github.com/rul-lang/rul#readme
 
 Combine array elements using a reducing function.

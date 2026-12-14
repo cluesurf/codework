@@ -6,7 +6,6 @@ Numeric types precision overflow modes arithmetic and units.
 
 - Feature slug: `boolean-values`
 - Support: built in
-- Reference: https://github.com/dawnop/dawn-lang#readme
 
 Represent truth and falsity as distinct values.
 
@@ -14,7 +13,6 @@ Represent truth and falsity as distinct values.
 
 - Feature slug: `fixed-width-integers`
 - Support: built in
-- Reference: https://github.com/dawnop/dawn-lang#readme
 
 Choose an integer type with a fixed representation width.
 
@@ -22,6 +20,5 @@ Choose an integer type with a fixed representation width.
 
 - Feature slug: `floating-point-numbers`
 - Support: built in
-- Reference: https://github.com/dawnop/dawn-lang#readme
 
 Represent approximate values with a significand and exponent.

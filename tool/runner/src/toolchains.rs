@@ -43,9 +43,15 @@ pub struct ToolchainSpec {
     pub runtime: bool,
     pub probe: Vec<String>,
     pub probe_allow_nonzero: bool,
+    pub companions: Vec<String>,
     pub managers: BTreeMap<String, Vec<String>>,
     pub macos_command: Vec<String>,
+    pub linux_command: Vec<String>,
+    pub linux_arm64_command: Vec<String>,
+    pub linux_x64_command: Vec<String>,
+    pub linux_installer: Option<String>,
     pub unix_script: Option<String>,
+    pub unix_script_arguments: Vec<String>,
     pub manual: Option<String>,
 }
 
@@ -161,8 +167,22 @@ pub fn load_toolchains(root_directory: &Path) -> Result<Vec<ToolchainSpec>, Stri
             "runtime" => entry.runtime = value == "true",
             "probe" => entry.probe = parse_toml_string_array(value, line_number)?,
             "probe_allow_nonzero" => entry.probe_allow_nonzero = value == "true",
+            "companions" => entry.companions = parse_toml_string_array(value, line_number)?,
             "macos_command" => entry.macos_command = parse_toml_string_array(value, line_number)?,
+            "linux_command" => entry.linux_command = parse_toml_string_array(value, line_number)?,
+            "linux_arm64_command" => {
+                entry.linux_arm64_command = parse_toml_string_array(value, line_number)?;
+            }
+            "linux_x64_command" => {
+                entry.linux_x64_command = parse_toml_string_array(value, line_number)?;
+            }
+            "linux_installer" => {
+                entry.linux_installer = Some(unescape_toml_string(value, line_number)?);
+            }
             "unix_script" => entry.unix_script = Some(unescape_toml_string(value, line_number)?),
+            "unix_script_arguments" => {
+                entry.unix_script_arguments = parse_toml_string_array(value, line_number)?;
+            }
             "manual" => entry.manual = Some(unescape_toml_string(value, line_number)?),
             other if ALLOWED_MANAGER_KEYS.contains(&other) => {
                 let packages = if value.starts_with('[') {
@@ -217,6 +237,10 @@ pub fn validate_toolchains(entries: &[ToolchainSpec], base_directory: &Path) -> 
         }
         if entry.managers.is_empty()
             && entry.macos_command.is_empty()
+            && entry.linux_command.is_empty()
+            && entry.linux_arm64_command.is_empty()
+            && entry.linux_x64_command.is_empty()
+            && entry.linux_installer.is_none()
             && entry.unix_script.is_none()
             && entry.manual.as_deref().unwrap_or("").trim().is_empty()
         {
@@ -235,10 +259,26 @@ pub fn validate_toolchains(entries: &[ToolchainSpec], base_directory: &Path) -> 
                 }
             }
         }
-        for part in &entry.macos_command {
-            if part.trim().is_empty() || part.contains(forbidden_shell_chars) {
-                return Err(format!("invalid macos_command element \"{part}\" for \"{}\"", entry.slug));
+        for (label, command_parts) in [
+            ("macos_command", &entry.macos_command),
+            ("linux_command", &entry.linux_command),
+            ("linux_arm64_command", &entry.linux_arm64_command),
+            ("linux_x64_command", &entry.linux_x64_command),
+            ("unix_script_arguments", &entry.unix_script_arguments),
+        ] {
+            for part in command_parts {
+                if part.trim().is_empty() || part.contains(forbidden_shell_chars) {
+                    return Err(format!("invalid {label} element \"{part}\" for \"{}\"", entry.slug));
+                }
             }
+        }
+        if let Some(installer) = &entry.linux_installer
+            && (installer.trim().is_empty()
+                || !installer
+                    .bytes()
+                    .all(|byte| byte.is_ascii_lowercase() || byte.is_ascii_digit() || byte == b'-'))
+        {
+            return Err(format!("invalid linux_installer \"{installer}\" for \"{}\"", entry.slug));
         }
         if let Some(script_url) = &entry.unix_script
             && (!script_url.starts_with("https://")
@@ -246,6 +286,16 @@ pub fn validate_toolchains(entries: &[ToolchainSpec], base_directory: &Path) -> 
                 || script_url.contains(forbidden_shell_chars))
         {
             return Err(format!("invalid unix_script URL \"{script_url}\" for \"{}\"", entry.slug));
+        }
+    }
+    for entry in entries {
+        for companion in &entry.companions {
+            if !seen_slugs.contains(companion) {
+                return Err(format!(
+                    "toolchain \"{}\" references unknown companion \"{}\"",
+                    entry.slug, companion
+                ));
+            }
         }
     }
     Ok(())

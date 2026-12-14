@@ -2,11 +2,24 @@
 
 Static and dynamic typing inference narrowing and type computation.
 
+## Distinct wrappers
+
+- Feature slug: `distinct-wrappers`
+- Support: built in
+
+Give a representation a new static identity.
+
+## Nominal compatibility
+
+- Feature slug: `nominal-compatibility`
+- Support: built in
+
+Use declared type identity to determine compatibility.
+
 ## Static typing
 
 - Feature slug: `static-typing`
 - Support: built in
-- Reference: https://docs.soliditylang.org/
 
 Check expression types before execution.
 
@@ -14,7 +27,6 @@ Check expression types before execution.
 
 - Feature slug: `null-safety`
 - Support: unsupported
-- Reference: https://docs.soliditylang.org/
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.
 
@@ -22,6 +34,5 @@ Prevent unchecked null dereferences through non-null types or explicit optionals
 
 - Feature slug: `type-inference`
 - Support: unsupported
-- Reference: https://docs.soliditylang.org/
 
 Deduce expression and declaration types without explicit annotations.

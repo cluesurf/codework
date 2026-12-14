@@ -6,6 +6,5 @@ Contracts dependent proofs totality and model checking.
 
 - Feature slug: `preconditions`
 - Support: built in
-- Reference: https://github.com/egoist/gojo#readme
 
 Specify obligations that callers must establish.

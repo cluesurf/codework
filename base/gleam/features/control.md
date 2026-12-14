@@ -2,6 +2,13 @@
 
 Branching loops early exits generators coroutines and continuations.
 
+## Conditional expressions
+
+- Feature slug: `conditional-expressions`
+- Support: built in
+
+Select a branch that yields a value.
+
 ## Use expressions
 
 - Feature slug: `use-expressions`
@@ -9,3 +16,45 @@ Branching loops early exits generators coroutines and continuations.
 - Reference: https://tour.gleam.run/advanced-features/use/
 
 Move the rest of a block into a callback argument.
+
+## Conditional statements
+
+- Feature slug: `conditional-statements`
+- Support: unsupported
+
+Select a statement block based on a test.
+
+## Continue
+
+- Feature slug: `continue`
+- Support: unsupported
+
+Skip the remainder of the current iteration.
+
+## Counted loops
+
+- Feature slug: `counted-loops`
+- Support: unsupported
+
+Iterate a control variable through numeric bounds.
+
+## Early return
+
+- Feature slug: `early-return`
+- Support: unsupported
+
+Leave a function before the final statement.
+
+## Iterator loops
+
+- Feature slug: `iterator-loops`
+- Support: unsupported
+
+Consume elements through an iteration protocol.
+
+## Pretest loops
+
+- Feature slug: `pretest-loops`
+- Support: unsupported
+
+Check the condition before each iteration.

@@ -6,14 +6,26 @@ Structural matching guards exhaustiveness and custom recognizers.
 
 - Feature slug: `constructor-patterns`
 - Support: built in
-- Reference: https://github.com/kannamma-labs/nirdosha/wiki
 
 Select an alternative and unpack its arguments.
+
+## Exhaustiveness checking
+
+- Feature slug: `exhaustiveness-checking`
+- Support: built in
+
+Diagnose missing cases in a match.
 
 ## Pattern matching
 
 - Feature slug: `pattern-matching`
 - Support: built in
-- Reference: https://github.com/kannamma-labs/nirdosha/wiki
 
 Decompose structured values and branch exhaustively over data shapes.
+
+## Wildcard patterns
+
+- Feature slug: `wildcard-patterns`
+- Support: built in
+
+Accept any input and discard it.

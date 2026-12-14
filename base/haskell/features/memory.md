@@ -2,13 +2,12 @@
 
 Allocation lifetimes ownership borrowing garbage collection and pointers.
 
-## Memory safety without GC
+## Pointer arithmetic
 
-- Feature slug: `memory-safety`
+- Feature slug: `pointer-arithmetic`
 - Support: built in
-- Reference: https://www.haskell.org/documentation/
 
-Guarantee spatial and temporal memory safety statically without tracing collection.
+Advance a pointer by a number of elements.
 
 ## Tracing collection
 
@@ -16,3 +15,31 @@ Guarantee spatial and temporal memory safety statically without tracing collecti
 - Support: built in
 
 Reclaim objects unreachable from runtime roots.
+
+## Raw pointers
+
+- Feature slug: `raw-pointers`
+- Support: library
+
+Expose address based access without ordinary reference checks.
+
+## Zero copy slices and spans
+
+- Feature slug: `zero-copy-slices-and-spans`
+- Support: library
+
+View contiguous memory buffers with bounds safety and zero copying.
+
+## Unsafe blocks
+
+- Feature slug: `unsafe-blocks`
+- Support: workaround
+
+Mark code allowed to perform operations outside static guarantees.
+
+## Memory safety without GC
+
+- Feature slug: `memory-safety`
+- Support: unsupported
+
+Guarantee spatial and temporal memory safety statically without tracing collection.

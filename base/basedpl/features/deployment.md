@@ -6,7 +6,6 @@ Compilation strategies virtual machines targets and binary distribution.
 
 - Feature slug: `just-in-time-compilation`
 - Support: built in
-- Reference: https://bpl.fast.ai/
 
 Compile hot execution paths dynamically to native machine code at runtime.
 
@@ -14,7 +13,6 @@ Compile hot execution paths dynamically to native machine code at runtime.
 
 - Feature slug: `source-interpretation`
 - Support: built in
-- Reference: https://bpl.fast.ai/
 
 Execute scripts directly from source text or syntax trees without an explicit build step.
 
@@ -22,6 +20,12 @@ Execute scripts directly from source text or syntax trees without an explicit bu
 
 - Feature slug: `native-compilation`
 - Support: unsupported
-- Reference: https://bpl.fast.ai/
 
 Compile source code ahead of time into standalone native machine-code executables.
+
+## WebAssembly compilation
+
+- Feature slug: `webassembly-target`
+- Support: unsupported
+
+Compile modules directly to portable WebAssembly binaries for browsers and WASI.

@@ -6,6 +6,5 @@ Parametric polymorphism constraints variance and type classes.
 
 - Feature slug: `generic-types`
 - Support: workaround
-- Reference: https://github.com/voltropy/mog/blob/main/docs/context.md
 
 Abstract definitions over types.

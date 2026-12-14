@@ -14,7 +14,6 @@ Require a resource to be consumed exactly once on relevant paths.
 
 - Feature slug: `session-types`
 - Support: built in
-- Reference: https://github.com/abiggerhammer/phil#readme
 
 Track the remaining communication protocol in an endpoint type.
 
@@ -22,7 +21,6 @@ Track the remaining communication protocol in an endpoint type.
 
 - Feature slug: `affine-ownership`
 - Support: built in
-- Reference: https://github.com/abiggerhammer/phil#readme
 
 Permit discarding a resource while preventing implicit duplication.
 
@@ -30,6 +28,12 @@ Permit discarding a resource while preventing implicit duplication.
 
 - Feature slug: `effect-annotations`
 - Support: built in
-- Reference: https://github.com/abiggerhammer/phil#readme
 
 Describe permitted effects in a signature.
+
+## Pure functions
+
+- Feature slug: `pure-functions`
+- Support: built in
+
+Restrict observable effects through the type system.

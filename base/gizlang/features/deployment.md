@@ -6,7 +6,6 @@ Compilation strategies virtual machines targets and binary distribution.
 
 - Feature slug: `built-in-cross-compilation`
 - Support: built in
-- Reference: https://gizstack.com/docs
 
 Target foreign operating systems and CPU architectures from one host toolchain.
 
@@ -14,7 +13,6 @@ Target foreign operating systems and CPU architectures from one host toolchain.
 
 - Feature slug: `multi-target-single-codebase`
 - Support: built in
-- Reference: https://gizstack.com/docs
 
 Compile one shared source tree cleanly to multiple distinct runtime ecosystems.
 
@@ -22,7 +20,6 @@ Compile one shared source tree cleanly to multiple distinct runtime ecosystems.
 
 - Feature slug: `freestanding-bare-metal-mode`
 - Support: built in
-- Reference: https://gizstack.com/docs
 
 Compile without an operating system allocator or standard library runtime.
 
@@ -30,14 +27,19 @@ Compile without an operating system allocator or standard library runtime.
 
 - Feature slug: `native-compilation`
 - Support: built in
-- Reference: https://gizstack.com/docs
 
 Compile source code ahead of time into standalone native machine-code executables.
+
+## Single static binary distribution
+
+- Feature slug: `single-static-binary-distribution`
+- Support: built in
+
+Ship a self-contained executable requiring no external runtime or shared libraries.
 
 ## WebAssembly compilation
 
 - Feature slug: `webassembly-target`
 - Support: built in
-- Reference: https://gizstack.com/docs
 
 Compile modules directly to portable WebAssembly binaries for browsers and WASI.

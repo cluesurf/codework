@@ -10,6 +10,20 @@ Parametric polymorphism constraints variance and type classes.
 
 Discard an overload when substitution in the immediate context fails.
 
+## Associated types
+
+- Feature slug: `associated-types`
+- Support: built in
+
+Let an implementation choose a member type.
+
+## Bounded parameters
+
+- Feature slug: `bounded-parameters`
+- Support: built in
+
+Require a type argument to meet stated constraints.
+
 ## Concepts
 
 - Feature slug: `concepts`
@@ -43,7 +57,6 @@ Reduce a parameter pack with an operator.
 
 - Feature slug: `generic-types`
 - Support: built in
-- Reference: https://en.cppreference.com/w/
 
 Abstract definitions over types.
 
@@ -74,3 +87,10 @@ Abstract over a variable length sequence of arguments.
 - Support: built in
 
 Replace a generic implementation for a pattern of arguments.
+
+## Recursive bounds
+
+- Feature slug: `recursive-bounds`
+- Support: built in
+
+Refer to a type parameter inside its own bound.

@@ -1,0 +1,52 @@
+# IDL Literals
+
+Source representations for text strings numbers bytes and symbols.
+
+## Format specifiers
+
+- Feature slug: `format-specifiers`
+- Support: built in
+
+Control precision and alignment at an interpolation site.
+
+## Null literal
+
+- Feature slug: `null-literal`
+- Support: built in
+
+Express absence through a dedicated literal.
+
+## Numeric suffixes
+
+- Feature slug: `numeric-suffixes`
+- Support: built in
+
+Choose a numeric type at the literal site.
+
+## Radix literals
+
+- Feature slug: `radix-literals`
+- Support: built in
+
+Write integers in a selected base.
+
+## String concatenation operator
+
+- Feature slug: `string-concatenation-operator`
+- Support: built in
+
+Join text using operator syntax.
+
+## String interpolation
+
+- Feature slug: `string-interpolation`
+- Support: built in
+
+Evaluate expressions inside text.
+
+## String literals
+
+- Feature slug: `string-literals`
+- Support: built in
+
+Write text directly in a program.

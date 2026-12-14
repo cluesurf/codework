@@ -6,6 +6,12 @@ Purity algebraic effects handlers linear and substructural resources.
 
 - Feature slug: `effect-annotations`
 - Support: built in
-- Reference: https://github.com/lxsmnsyc/narra#readme
 
 Describe permitted effects in a signature.
+
+## Pure functions
+
+- Feature slug: `pure-functions`
+- Support: built in
+
+Restrict observable effects through the type system.

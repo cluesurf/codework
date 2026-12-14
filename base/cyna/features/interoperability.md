@@ -2,11 +2,24 @@
 
 FFI calling conventions ABI compatibility reflection and runtime hosting.
 
+## Calling convention selection
+
+- Feature slug: `calling-convention-selection`
+- Support: built in
+
+Specify how arguments and results cross a binary boundary.
+
+## Dynamic shared library export
+
+- Feature slug: `dynamic-shared-library-export`
+- Support: built in
+
+Compile native modules as C-callable shared libraries for consumption by other hosts.
+
 ## External symbol naming
 
 - Feature slug: `external-symbol-naming`
 - Support: built in
-- Reference: https://github.com/neucine/cyna#readme
 
 Choose a binary symbol independently of a source identifier.
 
@@ -14,7 +27,6 @@ Choose a binary symbol independently of a source identifier.
 
 - Feature slug: `foreign-function-declarations`
 - Support: built in
-- Reference: https://github.com/neucine/cyna#readme
 
 Declare procedures supplied using an external calling convention.
 
@@ -22,7 +34,6 @@ Declare procedures supplied using an external calling convention.
 
 - Feature slug: `layout-compatibility`
 - Support: built in
-- Reference: https://github.com/neucine/cyna#readme
 
 Request a record layout compatible with a foreign ABI.
 
@@ -30,7 +41,6 @@ Request a record layout compatible with a foreign ABI.
 
 - Feature slug: `stable-native-abi`
 - Support: built in
-- Reference: https://github.com/neucine/cyna#readme
 
 Guarantee binary compatibility across compiler versions and dynamically linked libraries.
 
@@ -38,6 +48,5 @@ Guarantee binary compatibility across compiler versions and dynamically linked l
 
 - Feature slug: `zero-overhead-ffi`
 - Support: built in
-- Reference: https://github.com/neucine/cyna#readme
 
 Invoke native C functions directly without marshaling wrappers or runtime locks.

@@ -85,3 +85,17 @@ Tradeoff: Error payloads cannot carry rich structured fields directly inside the
 - Support: built in
 
 Mark a control path as impossible.
+
+## Assertions
+
+- Feature slug: `assertions`
+- Support: library
+
+Check a condition at a program point.
+
+## Exceptions
+
+- Feature slug: `exceptions`
+- Support: unsupported
+
+Transfer a failure to a dynamically enclosing handler.

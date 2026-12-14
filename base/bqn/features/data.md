@@ -9,10 +9,23 @@ Composite structures algebraic sums memory layouts and properties.
 
 Compose reusable getters and immutable setters over deeply nested data structures.
 
+## Records
+
+- Feature slug: `records`
+- Support: built in
+
+Group named fields in one value.
+
+## Structural equality
+
+- Feature slug: `structural-equality`
+- Support: built in
+
+Compare values by recursively comparing components.
+
 ## Algebraic sum types
 
 - Feature slug: `sum-types`
 - Support: unsupported
-- Reference: https://mlochbaum.github.io/BQN/doc/index.html
 
 Combine sums products and recursion into data definitions.

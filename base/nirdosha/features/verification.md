@@ -6,7 +6,6 @@ Contracts dependent proofs totality and model checking.
 
 - Feature slug: `proof-carrying-views`
 - Support: built in
-- Reference: https://github.com/kannamma-labs/nirdosha/wiki
 
 Represent rights to memory using linear propositions.
 
@@ -14,7 +13,6 @@ Represent rights to memory using linear propositions.
 
 - Feature slug: `postconditions`
 - Support: built in
-- Reference: https://github.com/kannamma-labs/nirdosha/wiki
 
 Specify guarantees about successful results.
 
@@ -22,6 +20,5 @@ Specify guarantees about successful results.
 
 - Feature slug: `preconditions`
 - Support: built in
-- Reference: https://github.com/kannamma-labs/nirdosha/wiki
 
 Specify obligations that callers must establish.

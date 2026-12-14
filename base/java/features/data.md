@@ -6,7 +6,6 @@ Composite structures algebraic sums memory layouts and properties.
 
 - Feature slug: `sum-types`
 - Support: built in
-- Reference: https://docs.oracle.com/en/java/
 
 Combine sums products and recursion into data definitions.
 
@@ -24,6 +23,13 @@ Automatically synthesize equality hashing copying and formatting for value recor
 
 Declare named alternatives.
 
+## Records
+
+- Feature slug: `records`
+- Support: built in
+
+Group named fields in one value.
+
 ## Sealed hierarchies
 
 - Feature slug: `sealed-hierarchies`
@@ -31,9 +37,23 @@ Declare named alternatives.
 
 Restrict which declarations may directly extend a type.
 
+## Structural equality
+
+- Feature slug: `structural-equality`
+- Support: built in
+
+Compare values by recursively comparing components.
+
 ## Weak references
 
 - Feature slug: `weak-references`
-- Support: built in
+- Support: library
 
 Refer to an object without keeping it alive.
+
+## Tuples
+
+- Feature slug: `tuples`
+- Support: unsupported
+
+Group positional values of potentially different types.

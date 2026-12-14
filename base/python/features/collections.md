@@ -2,6 +2,27 @@
 
 Sequences maps sets comprehensions slicing and iterators.
 
+## Array bounds checking
+
+- Feature slug: `array-bounds-checking`
+- Support: built in
+
+Detect indexing outside a valid range.
+
+## Array literals
+
+- Feature slug: `array-literals`
+- Support: built in
+
+Construct a sequence of elements in source.
+
+## Associative arrays
+
+- Feature slug: `associative-arrays`
+- Support: built in
+
+Index values by keys from a nonpositional domain.
+
 ## Dictionary comprehensions
 
 - Feature slug: `dictionary-comprehensions`
@@ -51,6 +72,13 @@ Test whether a collection contains a value or key.
 
 Count backwards from the end of a collection.
 
+## Ranges
+
+- Feature slug: `ranges`
+- Support: built in
+
+Describe a sequence through bounds and possibly a step.
+
 ## Set literals
 
 - Feature slug: `set-literals`
@@ -71,3 +99,17 @@ Address contiguous subsequences through bounds.
 - Support: built in
 
 Select regularly spaced elements using a step.
+
+## Typed memory views
+
+- Feature slug: `typed-memory-views`
+- Support: built in
+
+Access array buffers using declared element and layout constraints.
+
+## Default missing key behavior
+
+- Feature slug: `default-missing-key-behavior`
+- Support: library
+
+Compute or supply a value on absent key lookup.

@@ -2,26 +2,86 @@
 
 Static and dynamic typing inference narrowing and type computation.
 
+## Bidirectional checking
+
+- Feature slug: `bidirectional-checking`
+- Support: built in
+
+Alternate between synthesizing types and checking expected types.
+
+## Bottom type
+
+- Feature slug: `bottom-type`
+- Support: built in
+
+Classify expressions that never produce a normal value.
+
+## Local inference
+
+- Feature slug: `local-inference`
+- Support: built in
+
+Infer a binding type from its initializer and context.
+
 ## Null safety
 
 - Feature slug: `null-safety`
 - Support: built in
-- Reference: https://internetcomputer.org/docs/motoko/main/base/
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.
+
+## Nullable types
+
+- Feature slug: `nullable-types`
+- Support: built in
+
+Distinguish references that permit null.
+
+## Recursive types
+
+- Feature slug: `recursive-types`
+- Support: built in
+
+Refer to a type inside its own definition.
 
 ## Static typing
 
 - Feature slug: `static-typing`
 - Support: built in
-- Reference: https://internetcomputer.org/docs/motoko/main/base/
 
 Check expression types before execution.
+
+## Structural compatibility
+
+- Feature slug: `structural-compatibility`
+- Support: built in
+
+Compare available members to decide compatibility.
+
+## Top type
+
+- Feature slug: `top-type`
+- Support: built in
+
+Provide a common supertype for all values in a domain.
+
+## Type aliases
+
+- Feature slug: `type-aliases`
+- Support: built in
+
+Give another name to an existing type.
 
 ## Type inference
 
 - Feature slug: `type-inference`
 - Support: built in
-- Reference: https://internetcomputer.org/docs/motoko/main/base/
 
 Deduce expression and declaration types without explicit annotations.
+
+## Unit type
+
+- Feature slug: `unit-type`
+- Support: built in
+
+Represent completion with one uninformative value.

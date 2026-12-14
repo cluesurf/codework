@@ -6,6 +6,12 @@ Compilation strategies virtual machines targets and binary distribution.
 
 - Feature slug: `native-compilation`
 - Support: unsupported
-- Reference: https://wiki.event-b.org/index.php/Rodin_User%27s_Handbook
 
 Compile source code ahead of time into standalone native machine-code executables.
+
+## WebAssembly compilation
+
+- Feature slug: `webassembly-target`
+- Support: unsupported
+
+Compile modules directly to portable WebAssembly binaries for browsers and WASI.

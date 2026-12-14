@@ -6,23 +6,34 @@ Static and dynamic typing inference narrowing and type computation.
 
 - Feature slug: `null-safety`
 - Support: built in
-- Reference: https://github.com/kannamma-labs/nirdosha/wiki
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.
+
+## Nullable types
+
+- Feature slug: `nullable-types`
+- Support: built in
+
+Distinguish references that permit null.
 
 ## Static typing
 
 - Feature slug: `static-typing`
 - Support: built in
-- Reference: https://github.com/kannamma-labs/nirdosha/wiki
 
 Check expression types before execution.
+
+## Local inference
+
+- Feature slug: `local-inference`
+- Support: workaround
+
+Infer a binding type from its initializer and context.
 
 ## Type inference
 
 - Feature slug: `type-inference`
 - Support: workaround
-- Reference: https://github.com/kannamma-labs/nirdosha/wiki
 
 Deduce expression and declaration types without explicit annotations.
 
@@ -30,6 +41,12 @@ Deduce expression and declaration types without explicit annotations.
 
 - Feature slug: `dynamic-typing`
 - Support: unsupported
-- Reference: https://github.com/kannamma-labs/nirdosha/wiki
 
 Determine applicable operations from values during execution.
+
+## Gradual typing
+
+- Feature slug: `gradual-typing`
+- Support: unsupported
+
+Mix annotated and dynamically checked regions.

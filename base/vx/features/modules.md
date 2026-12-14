@@ -6,6 +6,5 @@ Namespaces imports module functors and code identity.
 
 - Feature slug: `namespaces`
 - Support: built in
-- Reference: https://vxlang.org/docs/
 
 Group names under a qualification path.

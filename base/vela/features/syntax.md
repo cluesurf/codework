@@ -6,14 +6,26 @@ Source grammar delimiters identifiers operators and notation.
 
 - Feature slug: `line-comments`
 - Support: built in
-- Reference: https://github.com/Vela-Language/Vela#readme
 
 Ignore text through the end of a line.
+
+## Optional semicolons
+
+- Feature slug: `optional-semicolons`
+- Support: built in
+
+Allow statement terminators to be omitted at line boundaries.
 
 ## Significant indentation
 
 - Feature slug: `significant-indentation`
 - Support: built in
-- Reference: https://github.com/Vela-Language/Vela#readme
 
 Use indentation to delimit blocks.
+
+## Brace delimited blocks
+
+- Feature slug: `brace-delimited-blocks`
+- Support: unsupported
+
+Group statements and declarations with explicit curly braces.

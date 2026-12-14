@@ -2,11 +2,31 @@
 
 Sequences maps sets comprehensions slicing and iterators.
 
+## Array bounds checking
+
+- Feature slug: `array-bounds-checking`
+- Support: built in
+
+Detect indexing outside a valid range.
+
+## Array literals
+
+- Feature slug: `array-literals`
+- Support: built in
+
+Construct a sequence of elements in source.
+
+## Map literals
+
+- Feature slug: `map-literals`
+- Support: built in
+
+List keys and their values inside a single expression.
+
 ## Ranges
 
 - Feature slug: `ranges`
 - Support: built in
-- Reference: https://github.com/swordlang/sword#readme
 
 Describe a sequence through bounds and possibly a step.
 
@@ -14,6 +34,5 @@ Describe a sequence through bounds and possibly a step.
 
 - Feature slug: `slices`
 - Support: built in
-- Reference: https://github.com/swordlang/sword#readme
 
 Address contiguous subsequences through bounds.

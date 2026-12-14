@@ -6,6 +6,26 @@ Failure representation propagation cleanup and recovery protocols.
 
 - Feature slug: `assertions`
 - Support: built in
-- Reference: https://whim.sh/usage/getting-started.html
 
 Check a condition at a program point.
+
+## Error values
+
+- Feature slug: `error-values`
+- Support: built in
+
+Propagate failures through ordinary formula values.
+
+## Result types
+
+- Feature slug: `result-types`
+- Support: built in
+
+Represent success and failure as tagged alternatives.
+
+## Typed error propagation
+
+- Feature slug: `error-propagation`
+- Support: built in
+
+Track recoverable failure types explicitly across function call boundaries.

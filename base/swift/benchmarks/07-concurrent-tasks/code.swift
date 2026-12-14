@@ -1,5 +1,21 @@
+#if canImport(Darwin)
 import Darwin
+#elseif canImport(Glibc)
+import Glibc
+import Dispatch
+#elseif canImport(Musl)
+import Musl
+import Dispatch
+#endif
 import Foundation
+
+#if canImport(Darwin)
+private let streamSocketType: Int32 = SOCK_STREAM
+private let sendFlags: Int32 = 0
+#else
+private let streamSocketType: Int32 = Int32(SOCK_STREAM.rawValue)
+private let sendFlags: Int32 = Int32(MSG_NOSIGNAL)
+#endif
 
 struct JobInput {
     let id: String
@@ -39,7 +55,7 @@ func resolveEndpoint(baseUrl: String) -> ResolvedEndpoint? {
 
     var hints = addrinfo()
     hints.ai_family = AF_UNSPEC
-    hints.ai_socktype = SOCK_STREAM
+    hints.ai_socktype = streamSocketType
     var res: UnsafeMutablePointer<addrinfo>?
     let portStr = String(port)
     let status = getaddrinfo(host, portStr, &hints, &res)
@@ -122,8 +138,10 @@ func runJob(_ job: JobInput, endpoint: ResolvedEndpoint) -> JobResult {
         close(fd)
     }
 
+    #if canImport(Darwin)
     var noSigPipe: Int32 = 1
     setsockopt(fd, SOL_SOCKET, SO_NOSIGPIPE, &noSigPipe, socklen_t(MemoryLayout<Int32>.size))
+    #endif
 
     let flags = fcntl(fd, F_GETFL, 0)
     if flags >= 0 {
@@ -162,7 +180,7 @@ func runJob(_ job: JobInput, endpoint: ResolvedEndpoint) -> JobResult {
         }
         let n = reqBytes.withUnsafeBytes { buf -> Int in
             guard let base = buf.baseAddress else { return -1 }
-            return send(fd, base.advanced(by: sent), reqBytes.count - sent, 0)
+            return send(fd, base.advanced(by: sent), reqBytes.count - sent, sendFlags)
         }
         if n > 0 {
             sent += n

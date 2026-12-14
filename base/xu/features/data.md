@@ -6,7 +6,6 @@ Composite structures algebraic sums memory layouts and properties.
 
 - Feature slug: `sum-types`
 - Support: built in
-- Reference: https://github.com/xulang-org/xu#readme
 
 Combine sums products and recursion into data definitions.
 
@@ -14,14 +13,40 @@ Combine sums products and recursion into data definitions.
 
 - Feature slug: `alignment-controls`
 - Support: built in
-- Reference: https://github.com/xulang-org/xu#readme
 
 Specify a required storage alignment.
+
+## Enums
+
+- Feature slug: `enums`
+- Support: built in
+
+Declare named alternatives.
 
 ## Packed records
 
 - Feature slug: `packed-records`
 - Support: built in
-- Reference: https://github.com/xulang-org/xu#readme
 
 Reduce automatic padding between fields.
+
+## Records
+
+- Feature slug: `records`
+- Support: built in
+
+Group named fields in one value.
+
+## Tagged unions
+
+- Feature slug: `tagged-unions`
+- Support: built in
+
+Associate alternative specific payloads with tags.
+
+## Tuples
+
+- Feature slug: `tuples`
+- Support: built in
+
+Group positional values of potentially different types.

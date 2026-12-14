@@ -2,10 +2,16 @@
 
 Allocation lifetimes ownership borrowing garbage collection and pointers.
 
+## Region types
+
+- Feature slug: `region-types`
+- Support: built in
+
+Track groups of allocations with a shared lifetime.
+
 ## Memory safety without GC
 
 - Feature slug: `memory-safety`
-- Support: built in
-- Reference: https://www.why3.org/doc/
+- Support: unsupported
 
 Guarantee spatial and temporal memory safety statically without tracing collection.

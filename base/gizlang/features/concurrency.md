@@ -6,6 +6,12 @@ Processes actors channels async tasks transactions and distribution.
 
 - Feature slug: `hot-code-replacement`
 - Support: built in
-- Reference: https://gizstack.com/docs
 
 Load new module code while existing processes continue.
+
+## Structured concurrency
+
+- Feature slug: `structured-concurrency`
+- Support: unsupported
+
+Tie child tasks to a lexical parent lifetime.

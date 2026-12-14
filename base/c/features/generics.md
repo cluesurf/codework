@@ -6,6 +6,5 @@ Parametric polymorphism constraints variance and type classes.
 
 - Feature slug: `generic-types`
 - Support: workaround
-- Reference: https://en.cppreference.com/w/c
 
 Abstract definitions over types.

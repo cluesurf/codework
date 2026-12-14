@@ -2,10 +2,16 @@
 
 Structural matching guards exhaustiveness and custom recognizers.
 
+## Range patterns
+
+- Feature slug: `range-patterns`
+- Support: built in
+
+Select values in a compile time interval.
+
 ## Pattern matching
 
 - Feature slug: `pattern-matching`
 - Support: unsupported
-- Reference: https://qb64phoenix.com/qb64wiki/index.php/Main_Page
 
 Decompose structured values and branch exhaustively over data shapes.

@@ -2,13 +2,12 @@
 
 Allocation lifetimes ownership borrowing garbage collection and pointers.
 
-## Memory safety without GC
+## Atomic memory ordering
 
-- Feature slug: `memory-safety`
+- Feature slug: `atomic-memory-ordering`
 - Support: built in
-- Reference: https://ocaml.org/docs
 
-Guarantee spatial and temporal memory safety statically without tracing collection.
+Specify ordering constraints on concurrent atomic operations.
 
 ## Concurrent low pause GC
 
@@ -37,3 +36,17 @@ Pack dynamic type tags into spare pointer or floating-point bit patterns.
 - Support: built in
 
 Reclaim objects unreachable from runtime roots.
+
+## Zero copy slices and spans
+
+- Feature slug: `zero-copy-slices-and-spans`
+- Support: built in
+
+View contiguous memory buffers with bounds safety and zero copying.
+
+## Memory safety without GC
+
+- Feature slug: `memory-safety`
+- Support: unsupported
+
+Guarantee spatial and temporal memory safety statically without tracing collection.

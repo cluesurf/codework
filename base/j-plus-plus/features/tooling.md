@@ -6,6 +6,5 @@ Formatters language servers package managers testing and diagnostics.
 
 - Feature slug: `documentation-tests`
 - Support: built in
-- Reference: https://github.com/Towow-ai/jpp#readme
 
 Extract and execute examples from documentation.

@@ -2,14 +2,6 @@
 
 Allocation lifetimes ownership borrowing garbage collection and pointers.
 
-## Memory safety without GC
-
-- Feature slug: `memory-safety`
-- Support: built in
-- Reference: https://clojure.org/guides/getting_started
-
-Guarantee spatial and temporal memory safety statically without tracing collection.
-
 ## Transient collections
 
 - Feature slug: `transient-collections`
@@ -24,3 +16,17 @@ Allow scoped mutation while building a persistent result.
 - Support: built in
 
 Reclaim objects unreachable from runtime roots.
+
+## Memory safety without GC
+
+- Feature slug: `memory-safety`
+- Support: unsupported
+
+Guarantee spatial and temporal memory safety statically without tracing collection.
+
+## Manual deallocation
+
+- Feature slug: `manual-deallocation`
+- Support: unsupported
+
+Explicitly release allocated storage.

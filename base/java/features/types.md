@@ -9,6 +9,20 @@ Static and dynamic typing inference narrowing and type computation.
 
 Test runtime compatibility with a narrower type.
 
+## Implicit conversions
+
+- Feature slug: `implicit-conversions`
+- Support: built in
+
+Insert a conversion selected by typing rules.
+
+## Local inference
+
+- Feature slug: `local-inference`
+- Support: built in
+
+Infer a binding type from its initializer and context.
+
 ## Nominal compatibility
 
 - Feature slug: `nominal-compatibility`
@@ -20,9 +34,15 @@ Use declared type identity to determine compatibility.
 
 - Feature slug: `static-typing`
 - Support: built in
-- Reference: https://docs.oracle.com/en/java/
 
 Check expression types before execution.
+
+## Top type
+
+- Feature slug: `top-type`
+- Support: built in
+
+Provide a common supertype for all values in a domain.
 
 ## Type erasure
 
@@ -35,14 +55,40 @@ Remove selected static type information during translation.
 
 - Feature slug: `type-inference`
 - Support: built in
-- Reference: https://docs.oracle.com/en/java/
 
 Deduce expression and declaration types without explicit annotations.
+
+## Unit type
+
+- Feature slug: `unit-type`
+- Support: built in
+
+Represent completion with one uninformative value.
 
 ## Null safety
 
 - Feature slug: `null-safety`
 - Support: library
-- Reference: https://docs.oracle.com/en/java/
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.
+
+## Nullable types
+
+- Feature slug: `nullable-types`
+- Support: unsupported
+
+Distinguish references that permit null.
+
+## Type aliases
+
+- Feature slug: `type-aliases`
+- Support: unsupported
+
+Give another name to an existing type.
+
+## Union types
+
+- Feature slug: `union-types`
+- Support: unsupported
+
+Accept values from any listed alternative.

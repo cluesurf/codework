@@ -22,3 +22,31 @@ Queue functions that update independent state asynchronously.
 - Support: built in
 
 Commit coordinated updates to shared references atomically.
+
+## Channels
+
+- Feature slug: `channels`
+- Support: library
+
+Send typed values between concurrent computations.
+
+## Select statements
+
+- Feature slug: `select-statements`
+- Support: library
+
+Choose among ready communication operations.
+
+## Threads
+
+- Feature slug: `threads`
+- Support: library
+
+Create independently scheduled execution streams sharing memory.
+
+## Structured concurrency
+
+- Feature slug: `structured-concurrency`
+- Support: unsupported
+
+Tie child tasks to a lexical parent lifetime.

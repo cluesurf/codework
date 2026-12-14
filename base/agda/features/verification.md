@@ -66,6 +66,21 @@ Make constructor availability depend on index values.
 
 Restrict recursive occurrences in inductive declarations.
 
+## Proof extraction
+
+- Feature slug: `proof-extraction`
+- Support: built in
+
+Translate computational content into another programming language.
+
+## Proof irrelevance
+
+- Feature slug: `proof-irrelevance`
+- Support: built in
+- Reference: https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/
+
+Treat proofs of the same proposition as indistinguishable by conversion.
+
 ## Totality checking
 
 - Feature slug: `totality-checking`
@@ -87,3 +102,10 @@ Report a missing term with its expected type and context.
 - Support: built in
 
 Abstract a definition over type universe levels.
+
+## Tactic scripts
+
+- Feature slug: `tactic-scripts`
+- Support: library
+
+Construct proofs through operations on goals.

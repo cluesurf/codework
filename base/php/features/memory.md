@@ -2,13 +2,12 @@
 
 Allocation lifetimes ownership borrowing garbage collection and pointers.
 
-## Memory safety without GC
+## Automatic reference counting
 
-- Feature slug: `memory-safety`
+- Feature slug: `automatic-reference-counting`
 - Support: built in
-- Reference: https://www.php.net/docs.php
 
-Guarantee spatial and temporal memory safety statically without tracing collection.
+Insert retains and releases for object lifetimes.
 
 ## Copy on write
 
@@ -23,3 +22,24 @@ Share backing storage until a mutation requires separation.
 - Support: built in
 
 Combine deterministic reference counting with automatic cycle reclamation.
+
+## Tracing collection
+
+- Feature slug: `tracing-collection`
+- Support: built in
+
+Reclaim objects unreachable from runtime roots.
+
+## Memory safety without GC
+
+- Feature slug: `memory-safety`
+- Support: unsupported
+
+Guarantee spatial and temporal memory safety statically without tracing collection.
+
+## Manual deallocation
+
+- Feature slug: `manual-deallocation`
+- Support: unsupported
+
+Explicitly release allocated storage.

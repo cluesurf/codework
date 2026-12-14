@@ -2,10 +2,37 @@
 
 Compilation strategies virtual machines targets and binary distribution.
 
+## Link time optimization
+
+- Feature slug: `link-time-optimization`
+- Support: built in
+
+Inline and optimize machine code across separate compilation units during linking.
+
 ## Native compilation
 
 - Feature slug: `native-compilation`
 - Support: built in
-- Reference: https://crystal-lang.org/reference/
 
 Compile source code ahead of time into standalone native machine-code executables.
+
+## Self hosting compiler
+
+- Feature slug: `self-hosting-compiler`
+- Support: built in
+
+Write and bootstrap the language compiler in the language itself.
+
+## Single static binary distribution
+
+- Feature slug: `single-static-binary-distribution`
+- Support: built in
+
+Ship a self-contained executable requiring no external runtime or shared libraries.
+
+## WebAssembly compilation
+
+- Feature slug: `webassembly-target`
+- Support: workaround
+
+Compile modules directly to portable WebAssembly binaries for browsers and WASI.

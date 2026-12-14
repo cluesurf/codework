@@ -6,15 +6,20 @@ Source grammar delimiters identifiers operators and notation.
 
 - Feature slug: `brace-delimited-blocks`
 - Support: built in
-- Reference: https://github.com/Krev3tka/Violette#readme
 
 Group statements and declarations with explicit curly braces.
+
+## Expression oriented grammar
+
+- Feature slug: `expression-oriented-grammar`
+- Support: built in
+
+Allow blocks conditionals and loops to produce values without statement barriers.
 
 ## Line comments
 
 - Feature slug: `line-comments`
 - Support: built in
-- Reference: https://github.com/Krev3tka/Violette#readme
 
 Ignore text through the end of a line.
 
@@ -22,7 +27,6 @@ Ignore text through the end of a line.
 
 - Feature slug: `optional-semicolons`
 - Support: built in
-- Reference: https://github.com/Krev3tka/Violette#readme
 
 Allow statement terminators to be omitted at line boundaries.
 
@@ -30,7 +34,6 @@ Allow statement terminators to be omitted at line boundaries.
 
 - Feature slug: `pipeline-operator`
 - Support: built in
-- Reference: https://github.com/Krev3tka/Violette#readme
 
 Feed a result into the next call.
 
@@ -38,6 +41,12 @@ Feed a result into the next call.
 
 - Feature slug: `trailing-commas`
 - Support: built in
-- Reference: https://github.com/Krev3tka/Violette#readme
 
 Permit a final comma after the last item in lists parameters and records.
+
+## Significant indentation
+
+- Feature slug: `significant-indentation`
+- Support: unsupported
+
+Use indentation to delimit blocks.

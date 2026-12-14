@@ -30,6 +30,20 @@ Restrict direct access to state across actor boundaries.
 
 Encapsulate state behind independently processed messages.
 
+## Async functions
+
+- Feature slug: `async-functions`
+- Support: built in
+
+Define computations that may suspend while awaiting results.
+
+## Async iteration
+
+- Feature slug: `async-iteration`
+- Support: built in
+
+Request successive stream elements asynchronously.
+
 ## Structured concurrency
 
 - Feature slug: `structured-concurrency`

@@ -6,15 +6,20 @@ Sequences maps sets comprehensions slicing and iterators.
 
 - Feature slug: `array-literals`
 - Support: built in
-- Reference: https://github.com/Krev3tka/Violette#readme
 
 Construct a sequence of elements in source.
+
+## Map literals
+
+- Feature slug: `map-literals`
+- Support: built in
+
+List keys and their values inside a single expression.
 
 ## Ranges
 
 - Feature slug: `ranges`
 - Support: built in
-- Reference: https://github.com/Krev3tka/Violette#readme
 
 Describe a sequence through bounds and possibly a step.
 
@@ -22,6 +27,5 @@ Describe a sequence through bounds and possibly a step.
 
 - Feature slug: `slices`
 - Support: built in
-- Reference: https://github.com/Krev3tka/Violette#readme
 
 Address contiguous subsequences through bounds.

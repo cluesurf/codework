@@ -2,6 +2,13 @@
 
 Failure representation propagation cleanup and recovery protocols.
 
+## Deferred statements
+
+- Feature slug: `deferred-statements`
+- Support: built in
+
+Schedule cleanup for scope or function exit.
+
 ## Error only defer
 
 - Feature slug: `error-only-defer`
@@ -14,7 +21,6 @@ Schedule cleanup only when returning an error.
 
 - Feature slug: `error-unions`
 - Support: built in
-- Reference: https://github.com/egoist/gojo#readme
 
 Pair a payload type with a set of possible errors.
 
@@ -22,14 +28,26 @@ Pair a payload type with a set of possible errors.
 
 - Feature slug: `error-values`
 - Support: built in
-- Reference: https://github.com/egoist/gojo#readme
 
 Propagate failures through ordinary formula values.
+
+## Propagation operator
+
+- Feature slug: `propagation-operator`
+- Support: built in
+
+Unwrap success or return a failure early.
 
 ## Typed error propagation
 
 - Feature slug: `error-propagation`
 - Support: built in
-- Reference: https://github.com/egoist/gojo#readme
 
 Track recoverable failure types explicitly across function call boundaries.
+
+## Exceptions
+
+- Feature slug: `exceptions`
+- Support: unsupported
+
+Transfer a failure to a dynamically enclosing handler.

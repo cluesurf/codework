@@ -9,12 +9,33 @@ Regex grammars term rewriting and symbolic evaluation rules.
 
 Associate evaluation rules with an expression head.
 
+## First class text patterns
+
+- Feature slug: `first-class-text-patterns`
+- Support: built in
+
+Build reusable matching objects using ordinary expressions.
+
 ## Hold attributes
 
 - Feature slug: `hold-attributes`
 - Support: built in
 
 Suppress normal argument evaluation for designated positions.
+
+## Matching modulo axioms
+
+- Feature slug: `matching-modulo-axioms`
+- Support: built in
+
+Match while accounting for associativity or commutativity.
+
+## Nonstandard evaluation
+
+- Feature slug: `nonstandard-evaluation`
+- Support: built in
+
+Capture and inspect an argument expression before forcing it.
 
 ## Repeated replacement
 

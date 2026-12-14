@@ -9,6 +9,13 @@ Source representations for text strings numbers bytes and symbols.
 
 Read a text body up to a chosen marker line.
 
+## Indent stripping
+
+- Feature slug: `indent-stripping`
+- Support: built in
+
+Remove incidental source indentation from multiline text.
+
 ## Multiline strings
 
 - Feature slug: `multiline-strings`
@@ -36,3 +43,10 @@ Evaluate expressions inside text.
 - Support: built in
 
 Write text directly in a program.
+
+## Unicode code point escapes
+
+- Feature slug: `unicode-code-point-escapes`
+- Support: built in
+
+Spell arbitrary Unicode scalar values inside text literals by code point.

@@ -2,11 +2,17 @@
 
 Numeric types precision overflow modes arithmetic and units.
 
+## Bitwise operators
+
+- Feature slug: `bitwise-operators`
+- Support: built in
+
+Combine or transform the bits of integer operands.
+
 ## Boolean values
 
 - Feature slug: `boolean-values`
 - Support: built in
-- Reference: https://github.com/manishthatte/maniTC#readme
 
 Represent truth and falsity as distinct values.
 
@@ -14,7 +20,6 @@ Represent truth and falsity as distinct values.
 
 - Feature slug: `fixed-width-integers`
 - Support: built in
-- Reference: https://github.com/manishthatte/maniTC#readme
 
 Choose an integer type with a fixed representation width.
 
@@ -22,6 +27,5 @@ Choose an integer type with a fixed representation width.
 
 - Feature slug: `floating-point-numbers`
 - Support: built in
-- Reference: https://github.com/manishthatte/maniTC#readme
 
 Represent approximate values with a significand and exponent.

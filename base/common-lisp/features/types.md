@@ -2,6 +2,20 @@
 
 Static and dynamic typing inference narrowing and type computation.
 
+## Bottom type
+
+- Feature slug: `bottom-type`
+- Support: built in
+
+Classify expressions that never produce a normal value.
+
+## Checked downcasts
+
+- Feature slug: `checked-downcasts`
+- Support: built in
+
+Test runtime compatibility with a narrower type.
+
 ## Dynamic typing
 
 - Feature slug: `dynamic-typing`
@@ -9,11 +23,45 @@ Static and dynamic typing inference narrowing and type computation.
 
 Determine applicable operations from values during execution.
 
+## Intersection types
+
+- Feature slug: `intersection-types`
+- Support: built in
+
+Require several type constraints simultaneously.
+
+## Literal types
+
+- Feature slug: `literal-types`
+- Support: built in
+
+Use a particular literal as a type.
+
+## Top type
+
+- Feature slug: `top-type`
+- Support: built in
+
+Provide a common supertype for all values in a domain.
+
+## Type aliases
+
+- Feature slug: `type-aliases`
+- Support: built in
+
+Give another name to an existing type.
+
+## Union types
+
+- Feature slug: `union-types`
+- Support: built in
+
+Accept values from any listed alternative.
+
 ## Static typing
 
 - Feature slug: `static-typing`
 - Support: workaround
-- Reference: https://www.lispworks.com/documentation/HyperSpec/Front/
 
 Check expression types before execution.
 
@@ -21,7 +69,6 @@ Check expression types before execution.
 
 - Feature slug: `type-inference`
 - Support: workaround
-- Reference: https://www.lispworks.com/documentation/HyperSpec/Front/
 
 Deduce expression and declaration types without explicit annotations.
 
@@ -29,6 +76,5 @@ Deduce expression and declaration types without explicit annotations.
 
 - Feature slug: `null-safety`
 - Support: unsupported
-- Reference: https://www.lispworks.com/documentation/HyperSpec/Front/
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.

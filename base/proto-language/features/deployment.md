@@ -6,7 +6,6 @@ Compilation strategies virtual machines targets and binary distribution.
 
 - Feature slug: `source-interpretation`
 - Support: built in
-- Reference: https://proto.evodesign.org/docs/language/introduction
 
 Execute scripts directly from source text or syntax trees without an explicit build step.
 
@@ -14,6 +13,12 @@ Execute scripts directly from source text or syntax trees without an explicit bu
 
 - Feature slug: `native-compilation`
 - Support: unsupported
-- Reference: https://proto.evodesign.org/docs/language/introduction
 
 Compile source code ahead of time into standalone native machine-code executables.
+
+## WebAssembly compilation
+
+- Feature slug: `webassembly-target`
+- Support: unsupported
+
+Compile modules directly to portable WebAssembly binaries for browsers and WASI.

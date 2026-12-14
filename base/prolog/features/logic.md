@@ -31,13 +31,6 @@ Translate grammar rules into predicates over remaining input.
 
 Suspend a predicate until a variable becomes sufficiently instantiated.
 
-## Finite domain constraints
-
-- Feature slug: `finite-domain-constraints`
-- Support: built in
-
-Restrict integer variables and propagate consistency before enumeration.
-
 ## Logic variables
 
 - Feature slug: `logic-variables`
@@ -65,3 +58,38 @@ Memoize subgoals and share discovered answers.
 - Support: built in
 
 Find compatible bindings that make terms equal.
+
+## Constraint propagation
+
+- Feature slug: `constraint-propagation`
+- Support: library
+
+Add implied constraints while keeping matched constraints.
+
+## Constraint simplification
+
+- Feature slug: `constraint-simplification`
+- Support: library
+
+Replace matched constraints with an equivalent simpler body.
+
+## Simpagation
+
+- Feature slug: `simpagation`
+- Support: library
+
+Keep some matched constraints while replacing others.
+
+## Finite domain constraints
+
+- Feature slug: `finite-domain-constraints`
+- Support: library
+
+Restrict integer variables and propagate consistency before enumeration.
+
+## Mode declarations
+
+- Feature slug: `mode-declarations`
+- Support: workaround
+
+Specify required and resulting instantiation of predicate arguments.

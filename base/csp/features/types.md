@@ -2,11 +2,24 @@
 
 Static and dynamic typing inference narrowing and type computation.
 
+## Let polymorphism
+
+- Feature slug: `let-polymorphism`
+- Support: built in
+
+Generalize eligible local definitions for use at several types.
+
+## Nominal compatibility
+
+- Feature slug: `nominal-compatibility`
+- Support: built in
+
+Use declared type identity to determine compatibility.
+
 ## Static typing
 
 - Feature slug: `static-typing`
 - Support: built in
-- Reference: https://cocotec.io/fdr/manual/cspm.html
 
 Check expression types before execution.
 
@@ -14,7 +27,6 @@ Check expression types before execution.
 
 - Feature slug: `type-inference`
 - Support: built in
-- Reference: https://cocotec.io/fdr/manual/cspm.html
 
 Deduce expression and declaration types without explicit annotations.
 
@@ -22,6 +34,5 @@ Deduce expression and declaration types without explicit annotations.
 
 - Feature slug: `null-safety`
 - Support: unsupported
-- Reference: https://cocotec.io/fdr/manual/cspm.html
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.

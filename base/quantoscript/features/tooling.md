@@ -6,6 +6,5 @@ Formatters language servers package managers testing and diagnostics.
 
 - Feature slug: `interactive-repl`
 - Support: built in
-- Reference: https://github.com/PySudo/QuantoScript#readme
 
 Evaluate expressions and inspect live definitions interactively in a shell.

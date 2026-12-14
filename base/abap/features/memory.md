@@ -2,13 +2,12 @@
 
 Allocation lifetimes ownership borrowing garbage collection and pointers.
 
-## Memory safety without GC
+## Copy on write
 
-- Feature slug: `memory-safety`
+- Feature slug: `copy-on-write`
 - Support: built in
-- Reference: https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/index.htm
 
-Guarantee spatial and temporal memory safety statically without tracing collection.
+Share backing storage until a mutation requires separation.
 
 ## Tracing collection
 
@@ -16,3 +15,17 @@ Guarantee spatial and temporal memory safety statically without tracing collecti
 - Support: built in
 
 Reclaim objects unreachable from runtime roots.
+
+## Zero initialization by default
+
+- Feature slug: `zero-initialization-by-default`
+- Support: built in
+
+Initialize every variable to a deterministic zero value unless explicitly assigned.
+
+## Memory safety without GC
+
+- Feature slug: `memory-safety`
+- Support: unsupported
+
+Guarantee spatial and temporal memory safety statically without tracing collection.

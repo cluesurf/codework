@@ -16,9 +16,30 @@ Load a module as an expression at runtime.
 
 Choose a local name for an imported binding.
 
+## Namespaces
+
+- Feature slug: `namespaces`
+- Support: built in
+
+Group names under a qualification path.
+
+## Reexports
+
+- Feature slug: `reexports`
+- Support: built in
+
+Expose imported definitions through another module.
+
 ## Selective imports
 
 - Feature slug: `selective-imports`
 - Support: built in
 
 Bring selected exported names into scope.
+
+## Submodules
+
+- Feature slug: `submodules`
+- Support: built in
+
+Nest separately addressable modules inside a module.

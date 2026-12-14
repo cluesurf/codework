@@ -16,6 +16,27 @@ Use priority rules to choose among inferred instances.
 
 Constrain a generic parameter to types that explicitly do not implement a trait.
 
+## Polymorphic recursion
+
+- Feature slug: `polymorphic-recursion`
+- Support: built in
+
+Call a recursive definition at a different instantiation of its type.
+
+## Associated types
+
+- Feature slug: `associated-types`
+- Support: built in
+
+Let an implementation choose a member type.
+
+## Bounded parameters
+
+- Feature slug: `bounded-parameters`
+- Support: built in
+
+Require a type argument to meet stated constraints.
+
 ## Contextual parameters
 
 - Feature slug: `contextual-parameters`
@@ -30,11 +51,17 @@ Resolve omitted arguments by searching contextual values.
 
 Specify allowed subtyping directions on a generic declaration.
 
+## Existential packaging
+
+- Feature slug: `existential-packaging`
+- Support: built in
+
+Hide a chosen implementation type behind available operations.
+
 ## Generic type parameters
 
 - Feature slug: `generic-types`
 - Support: built in
-- Reference: https://docs.scala-lang.org/
 
 Abstract definitions over types.
 
@@ -65,3 +92,17 @@ Refer to a type parameter inside its own bound.
 - Support: built in
 
 Restrict trait implementations to the defining module while keeping usage public.
+
+## Type classes
+
+- Feature slug: `type-classes`
+- Support: built in
+
+Resolve overloaded operations through instances.
+
+## Use site variance
+
+- Feature slug: `use-site-variance`
+- Support: built in
+
+Restrict reads or writes at a particular generic use.

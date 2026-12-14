@@ -2,13 +2,12 @@
 
 Allocation lifetimes ownership borrowing garbage collection and pointers.
 
-## Memory safety without GC
+## Copy on write
 
-- Feature slug: `memory-safety`
+- Feature slug: `copy-on-write`
 - Support: built in
-- Reference: https://www.dyalog.com/documentation.htm
 
-Guarantee spatial and temporal memory safety statically without tracing collection.
+Share backing storage until a mutation requires separation.
 
 ## Tracing collection
 
@@ -16,3 +15,10 @@ Guarantee spatial and temporal memory safety statically without tracing collecti
 - Support: built in
 
 Reclaim objects unreachable from runtime roots.
+
+## Memory safety without GC
+
+- Feature slug: `memory-safety`
+- Support: unsupported
+
+Guarantee spatial and temporal memory safety statically without tracing collection.

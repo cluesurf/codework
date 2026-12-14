@@ -6,14 +6,33 @@ Source grammar delimiters identifiers operators and notation.
 
 - Feature slug: `line-comments`
 - Support: built in
-- Reference: https://github.com/HerringtonDarkholme/hd-lang#readme
 
 Ignore text through the end of a line.
+
+## Optional semicolons
+
+- Feature slug: `optional-semicolons`
+- Support: built in
+
+Allow statement terminators to be omitted at line boundaries.
 
 ## Significant indentation
 
 - Feature slug: `significant-indentation`
 - Support: built in
-- Reference: https://github.com/HerringtonDarkholme/hd-lang#readme
 
 Use indentation to delimit blocks.
+
+## Trailing commas
+
+- Feature slug: `trailing-commas`
+- Support: built in
+
+Permit a final comma after the last item in lists parameters and records.
+
+## Brace delimited blocks
+
+- Feature slug: `brace-delimited-blocks`
+- Support: unsupported
+
+Group statements and declarations with explicit curly braces.

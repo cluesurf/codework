@@ -6,6 +6,5 @@ Parametric polymorphism constraints variance and type classes.
 
 - Feature slug: `generic-types`
 - Support: unsupported
-- Reference: https://docs.gitlab.com/ee/ci/
 
 Abstract definitions over types.

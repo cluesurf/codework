@@ -6,7 +6,6 @@ Composite structures algebraic sums memory layouts and properties.
 
 - Feature slug: `sum-types`
 - Support: built in
-- Reference: https://whim.sh/usage/getting-started.html
 
 Combine sums products and recursion into data definitions.
 
@@ -14,7 +13,6 @@ Combine sums products and recursion into data definitions.
 
 - Feature slug: `enums`
 - Support: built in
-- Reference: https://whim.sh/usage/getting-started.html
 
 Declare named alternatives.
 
@@ -22,6 +20,5 @@ Declare named alternatives.
 
 - Feature slug: `tuples`
 - Support: built in
-- Reference: https://whim.sh/usage/getting-started.html
 
 Group positional values of potentially different types.

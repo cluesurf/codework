@@ -2,6 +2,13 @@
 
 Static and dynamic typing inference narrowing and type computation.
 
+## Dynamic typing
+
+- Feature slug: `dynamic-typing`
+- Support: built in
+
+Determine applicable operations from values during execution.
+
 ## Gradual typing
 
 - Feature slug: `gradual-typing`
@@ -9,11 +16,24 @@ Static and dynamic typing inference narrowing and type computation.
 
 Mix annotated and dynamically checked regions.
 
+## Null coalescing
+
+- Feature slug: `null-coalescing`
+- Support: built in
+
+Provide a fallback specifically for absence.
+
+## Optional chaining
+
+- Feature slug: `optional-chaining`
+- Support: built in
+
+Skip a member access when its receiver is absent.
+
 ## Null safety
 
 - Feature slug: `null-safety`
 - Support: library
-- Reference: https://vuejs.org/api/sfc-spec.html
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.
 
@@ -21,7 +41,6 @@ Prevent unchecked null dereferences through non-null types or explicit optionals
 
 - Feature slug: `static-typing`
 - Support: library
-- Reference: https://vuejs.org/api/sfc-spec.html
 
 Check expression types before execution.
 
@@ -29,6 +48,5 @@ Check expression types before execution.
 
 - Feature slug: `type-inference`
 - Support: library
-- Reference: https://vuejs.org/api/sfc-spec.html
 
 Deduce expression and declaration types without explicit annotations.

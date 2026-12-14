@@ -6,6 +6,5 @@ Parametric polymorphism constraints variance and type classes.
 
 - Feature slug: `generic-types`
 - Support: built in
-- Reference: https://github.com/richiemcilroy/Tov#readme
 
 Abstract definitions over types.

@@ -6,7 +6,6 @@ Assembly registers SIMD vectors GPU shaders and bare-metal control.
 
 - Feature slug: `explicit-register-operands`
 - Support: built in
-- Reference: https://docs.entropykit.com
 
 Address named CPU registers directly in instruction syntax.
 
@@ -14,6 +13,5 @@ Address named CPU registers directly in instruction syntax.
 
 - Feature slug: `inline-assembly`
 - Support: built in
-- Reference: https://docs.entropykit.com
 
 Embed target instructions with explicit inputs and outputs.

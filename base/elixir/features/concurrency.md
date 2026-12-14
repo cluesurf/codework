@@ -2,12 +2,12 @@
 
 Processes actors channels async tasks transactions and distribution.
 
-## Conflict free replicated types
+## Hot code replacement
 
-- Feature slug: `conflict-free-replicated-types`
+- Feature slug: `hot-code-replacement`
 - Support: built in
 
-Synchronize concurrent distributed state automatically using convergent merge semantics.
+Load new module code while existing processes continue.
 
 ## Location transparent messaging
 
@@ -45,6 +45,27 @@ Remove a matching message while leaving earlier unmatched messages queued.
 
 Restart failed concurrent processes automatically under declarative fault-tolerance hierarchies.
 
+## Actor isolation
+
+- Feature slug: `actor-isolation`
+- Support: built in
+
+Restrict direct access to state across actor boundaries.
+
+## Actors
+
+- Feature slug: `actors`
+- Support: built in
+
+Encapsulate state behind independently processed messages.
+
+## Agents
+
+- Feature slug: `agents`
+- Support: built in
+
+Queue functions that update independent state asynchronously.
+
 ## Lightweight processes
 
 - Feature slug: `lightweight-processes`
@@ -58,3 +79,24 @@ Spawn runtime scheduled isolated computations.
 - Support: built in
 
 Queue messages addressed to a process.
+
+## Structured concurrency
+
+- Feature slug: `structured-concurrency`
+- Support: built in
+
+Tie child tasks to a lexical parent lifetime.
+
+## Work stealing task scheduler
+
+- Feature slug: `work-stealing-task-scheduler`
+- Support: built in
+
+Balance lightweight tasks dynamically across CPU cores using per-worker deques.
+
+## Conflict free replicated types
+
+- Feature slug: `conflict-free-replicated-types`
+- Support: library
+
+Synchronize concurrent distributed state automatically using convergent merge semantics.

@@ -6,23 +6,34 @@ Contracts dependent proofs totality and model checking.
 
 - Feature slug: `bounded-model-finding`
 - Support: built in
-- Reference: https://github.com/cleverlang/cleverlang#readme
 
 Search finite scopes for witnesses or counterexamples.
+
+## Class invariants
+
+- Feature slug: `class-invariants`
+- Support: built in
+
+Require consistency at defined object boundaries.
 
 ## Postconditions
 
 - Feature slug: `postconditions`
 - Support: built in
-- Reference: https://github.com/cleverlang/cleverlang#readme
 
 Specify guarantees about successful results.
+
+## Preconditions
+
+- Feature slug: `preconditions`
+- Support: built in
+
+Specify obligations that callers must establish.
 
 ## Proof extraction
 
 - Feature slug: `proof-extraction`
 - Support: built in
-- Reference: https://github.com/cleverlang/cleverlang#readme
 
 Translate computational content into another programming language.
 
@@ -30,6 +41,5 @@ Translate computational content into another programming language.
 
 - Feature slug: `tactic-scripts`
 - Support: built in
-- Reference: https://github.com/cleverlang/cleverlang#readme
 
 Construct proofs through operations on goals.

@@ -6,7 +6,6 @@ Sequences maps sets comprehensions slicing and iterators.
 
 - Feature slug: `array-literals`
 - Support: built in
-- Reference: https://github.com/iyilang/iyi#readme
 
 Construct a sequence of elements in source.
 
@@ -14,6 +13,26 @@ Construct a sequence of elements in source.
 
 - Feature slug: `associative-arrays`
 - Support: built in
-- Reference: https://github.com/iyilang/iyi#readme
 
 Index values by keys from a nonpositional domain.
+
+## Map literals
+
+- Feature slug: `map-literals`
+- Support: built in
+
+List keys and their values inside a single expression.
+
+## Ranges
+
+- Feature slug: `ranges`
+- Support: built in
+
+Describe a sequence through bounds and possibly a step.
+
+## Slices
+
+- Feature slug: `slices`
+- Support: built in
+
+Address contiguous subsequences through bounds.

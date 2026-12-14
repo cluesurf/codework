@@ -2,11 +2,17 @@
 
 Classes inheritance traits prototypes and dynamic dispatch.
 
+## Abstract methods
+
+- Feature slug: `abstract-methods`
+- Support: built in
+
+Require subclasses to implement a declared operation.
+
 ## Classes
 
 - Feature slug: `classes`
 - Support: built in
-- Reference: https://github.com/ironwood-lang/ironwood#readme
 
 Define a shared blueprint for instances.
 
@@ -14,15 +20,20 @@ Define a shared blueprint for instances.
 
 - Feature slug: `constructors`
 - Support: built in
-- Reference: https://github.com/ironwood-lang/ironwood#readme
 
 Establish initial object state at creation.
+
+## Final methods
+
+- Feature slug: `final-methods`
+- Support: built in
+
+Prevent further overrides.
 
 ## Interfaces
 
 - Feature slug: `interfaces`
 - Support: built in
-- Reference: https://github.com/ironwood-lang/ironwood#readme
 
 Declare a contract implemented by concrete types.
 
@@ -30,7 +41,6 @@ Declare a contract implemented by concrete types.
 
 - Feature slug: `private-fields`
 - Support: built in
-- Reference: https://github.com/ironwood-lang/ironwood#readme
 
 Limit field access to a declaring context.
 
@@ -38,6 +48,5 @@ Limit field access to a declaring context.
 
 - Feature slug: `virtual-methods`
 - Support: built in
-- Reference: https://github.com/ironwood-lang/ironwood#readme
 
 Select a method using the runtime receiver.

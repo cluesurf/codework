@@ -16,14 +16,6 @@ Regain stronger reference permissions in a restricted scope.
 
 Prevent competing aliases from reading or writing an isolated object.
 
-## Memory safety without GC
-
-- Feature slug: `memory-safety`
-- Support: built in
-- Reference: https://tutorial.ponylang.io/
-
-Guarantee spatial and temporal memory safety statically without tracing collection.
-
 ## Per process isolated heaps
 
 - Feature slug: `per-process-isolated-heaps`
@@ -54,9 +46,30 @@ Restrict which values can cross concurrency boundaries.
 
 Derive field access permissions from receiver and field capabilities.
 
+## Raw pointers
+
+- Feature slug: `raw-pointers`
+- Support: built in
+
+Expose address based access without ordinary reference checks.
+
 ## Tracing collection
 
 - Feature slug: `tracing-collection`
 - Support: built in
 
 Reclaim objects unreachable from runtime roots.
+
+## Memory safety without GC
+
+- Feature slug: `memory-safety`
+- Support: unsupported
+
+Guarantee spatial and temporal memory safety statically without tracing collection.
+
+## Manual deallocation
+
+- Feature slug: `manual-deallocation`
+- Support: unsupported
+
+Explicitly release allocated storage.

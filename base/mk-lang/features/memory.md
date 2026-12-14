@@ -6,7 +6,6 @@ Allocation lifetimes ownership borrowing garbage collection and pointers.
 
 - Feature slug: `explicit-allocator-parameters`
 - Support: built in
-- Reference: https://zerodayokay.github.io/Mk-Lang/reference/
 
 Pass memory allocation strategies explicitly into data structures and functions.
 
@@ -14,7 +13,6 @@ Pass memory allocation strategies explicitly into data structures and functions.
 
 - Feature slug: `memory-safety`
 - Support: built in
-- Reference: https://zerodayokay.github.io/Mk-Lang/reference/
 
 Guarantee spatial and temporal memory safety statically without tracing collection.
 
@@ -22,7 +20,6 @@ Guarantee spatial and temporal memory safety statically without tracing collecti
 
 - Feature slug: `deterministic-destruction`
 - Support: built in
-- Reference: https://zerodayokay.github.io/Mk-Lang/reference/
 
 Run destruction logic when an owned value leaves its lifetime.
 
@@ -30,15 +27,20 @@ Run destruction logic when an owned value leaves its lifetime.
 
 - Feature slug: `exclusive-borrowing`
 - Support: built in
-- Reference: https://zerodayokay.github.io/Mk-Lang/reference/
 
 Require unique access for the duration of a mutable loan.
+
+## Manual deallocation
+
+- Feature slug: `manual-deallocation`
+- Support: built in
+
+Explicitly release allocated storage.
 
 ## Move semantics
 
 - Feature slug: `move-semantics`
 - Support: built in
-- Reference: https://zerodayokay.github.io/Mk-Lang/reference/
 
 Transfer a resource through a value operation.
 
@@ -46,15 +48,27 @@ Transfer a resource through a value operation.
 
 - Feature slug: `shared-borrowing`
 - Support: built in
-- Reference: https://zerodayokay.github.io/Mk-Lang/reference/
 
 Lend read access while preventing conflicting writes.
+
+## Zero copy slices and spans
+
+- Feature slug: `zero-copy-slices-and-spans`
+- Support: built in
+
+View contiguous memory buffers with bounds safety and zero copying.
+
+## Automatic reference counting
+
+- Feature slug: `automatic-reference-counting`
+- Support: unsupported
+
+Insert retains and releases for object lifetimes.
 
 ## Lifetime parameters
 
 - Feature slug: `lifetime-parameters`
 - Support: unsupported
-- Reference: https://zerodayokay.github.io/Mk-Lang/reference/
 
 Express relationships between validity periods in signatures.
 
@@ -62,6 +76,5 @@ Express relationships between validity periods in signatures.
 
 - Feature slug: `tracing-collection`
 - Support: unsupported
-- Reference: https://zerodayokay.github.io/Mk-Lang/reference/
 
 Reclaim objects unreachable from runtime roots.

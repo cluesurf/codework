@@ -6,7 +6,6 @@ Composite structures algebraic sums memory layouts and properties.
 
 - Feature slug: `structure-of-arrays-layout`
 - Support: built in
-- Reference: https://github.com/rul-lang/rul#readme
 
 Store arrays of records as separate contiguous field columns directly in language syntax.
 
@@ -14,7 +13,6 @@ Store arrays of records as separate contiguous field columns directly in languag
 
 - Feature slug: `alignment-controls`
 - Support: built in
-- Reference: https://github.com/rul-lang/rul#readme
 
 Specify a required storage alignment.
 
@@ -22,6 +20,5 @@ Specify a required storage alignment.
 
 - Feature slug: `sum-types`
 - Support: unsupported
-- Reference: https://github.com/rul-lang/rul#readme
 
 Combine sums products and recursion into data definitions.

@@ -6,6 +6,5 @@ Namespaces imports module functors and code identity.
 
 - Feature slug: `selective-imports`
 - Support: built in
-- Reference: https://github.com/Krev3tka/Violette#readme
 
 Bring selected exported names into scope.

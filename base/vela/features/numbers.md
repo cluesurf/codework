@@ -6,7 +6,6 @@ Numeric types precision overflow modes arithmetic and units.
 
 - Feature slug: `bitwise-operators`
 - Support: built in
-- Reference: https://github.com/Vela-Language/Vela#readme
 
 Combine or transform the bits of integer operands.
 
@@ -14,7 +13,6 @@ Combine or transform the bits of integer operands.
 
 - Feature slug: `boolean-values`
 - Support: built in
-- Reference: https://github.com/Vela-Language/Vela#readme
 
 Represent truth and falsity as distinct values.
 
@@ -22,7 +20,6 @@ Represent truth and falsity as distinct values.
 
 - Feature slug: `checked-arithmetic`
 - Support: built in
-- Reference: https://github.com/Vela-Language/Vela#readme
 
 Detect overflow and signal failure.
 
@@ -30,7 +27,6 @@ Detect overflow and signal failure.
 
 - Feature slug: `exponentiation-operator`
 - Support: built in
-- Reference: https://github.com/Vela-Language/Vela#readme
 
 Raise a base to a power with dedicated syntax.
 
@@ -38,7 +34,6 @@ Raise a base to a power with dedicated syntax.
 
 - Feature slug: `fixed-width-integers`
 - Support: built in
-- Reference: https://github.com/Vela-Language/Vela#readme
 
 Choose an integer type with a fixed representation width.
 
@@ -46,7 +41,6 @@ Choose an integer type with a fixed representation width.
 
 - Feature slug: `floating-point-numbers`
 - Support: built in
-- Reference: https://github.com/Vela-Language/Vela#readme
 
 Represent approximate values with a significand and exponent.
 
@@ -54,6 +48,5 @@ Represent approximate values with a significand and exponent.
 
 - Feature slug: `floor-division`
 - Support: built in
-- Reference: https://github.com/Vela-Language/Vela#readme
 
 Divide and round the quotient toward negative infinity.

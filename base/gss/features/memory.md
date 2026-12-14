@@ -5,8 +5,7 @@ Allocation lifetimes ownership borrowing garbage collection and pointers.
 ## Memory safety without GC
 
 - Feature slug: `memory-safety`
-- Support: built in
-- Reference: https://www.gss-lang.dev/docs
+- Support: unsupported
 
 Guarantee spatial and temporal memory safety statically without tracing collection.
 
@@ -14,7 +13,6 @@ Guarantee spatial and temporal memory safety statically without tracing collecti
 
 - Feature slug: `manual-deallocation`
 - Support: unsupported
-- Reference: https://www.gss-lang.dev/docs
 
 Explicitly release allocated storage.
 
@@ -22,6 +20,12 @@ Explicitly release allocated storage.
 
 - Feature slug: `raw-pointers`
 - Support: unsupported
-- Reference: https://www.gss-lang.dev/docs
 
 Expose address based access without ordinary reference checks.
+
+## Tracing collection
+
+- Feature slug: `tracing-collection`
+- Support: unsupported
+
+Reclaim objects unreachable from runtime roots.

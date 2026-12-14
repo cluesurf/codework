@@ -2,6 +2,13 @@
 
 Allocation lifetimes ownership borrowing garbage collection and pointers.
 
+## Explicit uninitialized memory
+
+- Feature slug: `explicit-uninitialized-memory`
+- Support: built in
+
+Opt out of initialization deliberately for performance-critical buffers.
+
 ## Manual deallocation
 
 - Feature slug: `manual-deallocation`
@@ -9,10 +16,37 @@ Allocation lifetimes ownership borrowing garbage collection and pointers.
 
 Explicitly release allocated storage.
 
+## Pointer arithmetic
+
+- Feature slug: `pointer-arithmetic`
+- Support: built in
+
+Advance a pointer by a number of elements.
+
+## Raw pointers
+
+- Feature slug: `raw-pointers`
+- Support: built in
+
+Expose address based access without ordinary reference checks.
+
+## Volatile access
+
+- Feature slug: `volatile-access`
+- Support: built in
+
+Designate accesses requiring implementation defined observable treatment.
+
 ## Memory safety without GC
 
 - Feature slug: `memory-safety`
 - Support: unsupported
-- Reference: https://www.ti.com/lit/ug/slau144k/slau144k.pdf
 
 Guarantee spatial and temporal memory safety statically without tracing collection.
+
+## Atomic memory ordering
+
+- Feature slug: `atomic-memory-ordering`
+- Support: unsupported
+
+Specify ordering constraints on concurrent atomic operations.

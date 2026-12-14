@@ -2,19 +2,66 @@
 
 Static and dynamic typing inference narrowing and type computation.
 
+## Flow narrowing
+
+- Feature slug: `flow-narrowing`
+- Support: built in
+
+Refine known types along branches of control flow.
+
+## Gradual typing
+
+- Feature slug: `gradual-typing`
+- Support: built in
+
+Mix annotated and dynamically checked regions.
+
+## Literal types
+
+- Feature slug: `literal-types`
+- Support: built in
+
+Use a particular literal as a type.
+
+## Local inference
+
+- Feature slug: `local-inference`
+- Support: built in
+
+Infer a binding type from its initializer and context.
+
+## Null coalescing
+
+- Feature slug: `null-coalescing`
+- Support: built in
+
+Provide a fallback specifically for absence.
+
 ## Null safety
 
 - Feature slug: `null-safety`
 - Support: built in
-- Reference: https://tsrx.dev/specification
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.
+
+## Nullable types
+
+- Feature slug: `nullable-types`
+- Support: built in
+
+Distinguish references that permit null.
+
+## Optional chaining
+
+- Feature slug: `optional-chaining`
+- Support: built in
+
+Skip a member access when its receiver is absent.
 
 ## Static typing
 
 - Feature slug: `static-typing`
 - Support: built in
-- Reference: https://tsrx.dev/specification
 
 Check expression types before execution.
 
@@ -22,7 +69,6 @@ Check expression types before execution.
 
 - Feature slug: `structural-compatibility`
 - Support: built in
-- Reference: https://tsrx.dev/specification
 
 Compare available members to decide compatibility.
 
@@ -30,7 +76,6 @@ Compare available members to decide compatibility.
 
 - Feature slug: `type-aliases`
 - Support: built in
-- Reference: https://tsrx.dev/specification
 
 Give another name to an existing type.
 
@@ -38,6 +83,19 @@ Give another name to an existing type.
 
 - Feature slug: `type-inference`
 - Support: built in
-- Reference: https://tsrx.dev/specification
 
 Deduce expression and declaration types without explicit annotations.
+
+## Union types
+
+- Feature slug: `union-types`
+- Support: built in
+
+Accept values from any listed alternative.
+
+## Dynamic typing
+
+- Feature slug: `dynamic-typing`
+- Support: unsupported
+
+Determine applicable operations from values during execution.

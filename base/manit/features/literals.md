@@ -6,7 +6,6 @@ Source representations for text strings numbers bytes and symbols.
 
 - Feature slug: `radix-literals`
 - Support: built in
-- Reference: https://github.com/manishthatte/maniTC#readme
 
 Write integers in a selected base.
 
@@ -14,6 +13,12 @@ Write integers in a selected base.
 
 - Feature slug: `string-literals`
 - Support: built in
-- Reference: https://github.com/manishthatte/maniTC#readme
 
 Write text directly in a program.
+
+## Null literal
+
+- Feature slug: `null-literal`
+- Support: unsupported
+
+Express absence through a dedicated literal.

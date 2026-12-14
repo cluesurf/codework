@@ -2,11 +2,17 @@
 
 Source representations for text strings numbers bytes and symbols.
 
+## Character literals
+
+- Feature slug: `character-literals`
+- Support: built in
+
+Represent one character or code unit as a distinct value.
+
 ## Null literal
 
 - Feature slug: `null-literal`
 - Support: built in
-- Reference: https://github.com/echolang/echo#readme
 
 Express absence through a dedicated literal.
 
@@ -14,7 +20,6 @@ Express absence through a dedicated literal.
 
 - Feature slug: `string-interpolation`
 - Support: built in
-- Reference: https://github.com/echolang/echo#readme
 
 Evaluate expressions inside text.
 
@@ -22,7 +27,6 @@ Evaluate expressions inside text.
 
 - Feature slug: `string-literals`
 - Support: built in
-- Reference: https://github.com/echolang/echo#readme
 
 Write text directly in a program.
 
@@ -30,6 +34,5 @@ Write text directly in a program.
 
 - Feature slug: `user-defined-literals`
 - Support: built in
-- Reference: https://github.com/echolang/echo#readme
 
 Dispatch a literal suffix to user code.

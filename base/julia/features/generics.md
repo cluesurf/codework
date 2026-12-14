@@ -2,11 +2,24 @@
 
 Parametric polymorphism constraints variance and type classes.
 
+## Bounded parameters
+
+- Feature slug: `bounded-parameters`
+- Support: built in
+
+Require a type argument to meet stated constraints.
+
+## Const generics
+
+- Feature slug: `const-generics`
+- Support: built in
+
+Pass compile time values as generic arguments.
+
 ## Generic type parameters
 
 - Feature slug: `generic-types`
 - Support: built in
-- Reference: https://docs.julialang.org/
 
 Abstract definitions over types.
 
@@ -16,3 +29,10 @@ Abstract definitions over types.
 - Support: built in
 
 Compile generic code into specialized machine code for each concrete type argument.
+
+## Reified parameters
+
+- Feature slug: `reified-parameters`
+- Support: built in
+
+Make generic argument information available to executing code.

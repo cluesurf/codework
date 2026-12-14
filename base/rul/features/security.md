@@ -6,7 +6,6 @@ Capabilities sandboxing taint tracking constant-time code and metering.
 
 - Feature slug: `hardware-capability-bounds`
 - Support: built in
-- Reference: https://github.com/rul-lang/rul#readme
 
 Enforce pointer bounds and permissions directly in hardware-tagged fat capabilities.
 
@@ -14,7 +13,6 @@ Enforce pointer bounds and permissions directly in hardware-tagged fat capabilit
 
 - Feature slug: `verified-bounded-execution`
 - Support: built in
-- Reference: https://github.com/rul-lang/rul#readme
 
 Prove statically before loading that every execution path terminates safely in memory bounds.
 
@@ -22,7 +20,6 @@ Prove statically before loading that every execution path terminates safely in m
 
 - Feature slug: `zero-ambient-i-o-purity`
 - Support: built in
-- Reference: https://github.com/rul-lang/rul#readme
 
 Forbid hidden filesystem network or clock access anywhere outside explicit host boundaries.
 
@@ -30,6 +27,5 @@ Forbid hidden filesystem network or clock access anywhere outside explicit host 
 
 - Feature slug: `permission-sandboxing`
 - Support: built in
-- Reference: https://github.com/rul-lang/rul#readme
 
 Gate file network environment and subprocess access through runtime capability flags.

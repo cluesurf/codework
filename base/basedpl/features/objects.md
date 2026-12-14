@@ -6,6 +6,5 @@ Classes inheritance traits prototypes and dynamic dispatch.
 
 - Feature slug: `classes`
 - Support: unsupported
-- Reference: https://bpl.fast.ai/
 
 Define a shared blueprint for instances.

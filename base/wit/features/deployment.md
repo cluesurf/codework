@@ -2,6 +2,20 @@
 
 Compilation strategies virtual machines targets and binary distribution.
 
+## Multi target single codebase
+
+- Feature slug: `multi-target-single-codebase`
+- Support: built in
+
+Compile one shared source tree cleanly to multiple distinct runtime ecosystems.
+
+## Source to source transpilation
+
+- Feature slug: `source-to-source-transpilation`
+- Support: built in
+
+Compile into another high-level target language such as JavaScript C or Rust.
+
 ## WebAssembly compilation
 
 - Feature slug: `webassembly-target`
@@ -13,6 +27,5 @@ Compile modules directly to portable WebAssembly binaries for browsers and WASI.
 
 - Feature slug: `native-compilation`
 - Support: unsupported
-- Reference: https://component-model.bytecodealliance.org/design/wit.html
 
 Compile source code ahead of time into standalone native machine-code executables.

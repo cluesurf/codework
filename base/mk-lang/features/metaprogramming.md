@@ -6,6 +6,5 @@ Macros staging compile-time execution and syntax extension.
 
 - Feature slug: `compile-time-execution`
 - Support: built in
-- Reference: https://zerodayokay.github.io/Mk-Lang/reference/
 
 Run ordinary language computations during compilation.

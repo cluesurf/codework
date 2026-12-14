@@ -16,6 +16,13 @@ Define a function directly inside an expression.
 
 Expand a collection into argument positions.
 
+## Call by value
+
+- Feature slug: `call-by-value`
+- Support: built in
+
+Evaluate an argument and pass its value.
+
 ## Callable objects
 
 - Feature slug: `callable-objects`
@@ -36,6 +43,13 @@ Supply a value for an omitted parameter.
 - Support: built in
 
 Store pass and return callable values.
+
+## Higher order functions
+
+- Feature slug: `higher-order-functions`
+- Support: built in
+
+Accept or return functions.
 
 ## Keyword only parameters
 
@@ -90,3 +104,24 @@ Hide parameter names from callers.
 - Support: built in
 
 Skip the right operand when the left decides the result.
+
+## Variadic parameters
+
+- Feature slug: `variadic-parameters`
+- Support: built in
+
+Accept an arbitrary number of trailing arguments.
+
+## Multiple results
+
+- Feature slug: `multiple-results`
+- Support: workaround
+
+Return several results through the call protocol.
+
+## Proper tail recursion
+
+- Feature slug: `proper-tail-recursion`
+- Support: unsupported
+
+Guarantee bounded continuation space for tail calls.

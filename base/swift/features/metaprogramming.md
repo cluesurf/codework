@@ -15,3 +15,17 @@ Transform statements inside a closure into builder calls.
 - Support: built in
 
 Transform an annotated declaration.
+
+## Hygienic macros
+
+- Feature slug: `hygienic-macros`
+- Support: built in
+
+Preserve binding relationships across expansion.
+
+## Procedural macros
+
+- Feature slug: `procedural-macros`
+- Support: built in
+
+Execute code over syntax to produce replacement syntax.

@@ -2,11 +2,31 @@
 
 Branching loops early exits generators coroutines and continuations.
 
+## Conditional expressions
+
+- Feature slug: `conditional-expressions`
+- Support: built in
+
+Select a branch that yields a value.
+
+## Conditional statements
+
+- Feature slug: `conditional-statements`
+- Support: built in
+
+Select a statement block based on a test.
+
+## Continue
+
+- Feature slug: `continue`
+- Support: built in
+
+Skip the remainder of the current iteration.
+
 ## Early return
 
 - Feature slug: `early-return`
 - Support: built in
-- Reference: https://brass-cz.org
 
 Leave a function before the final statement.
 
@@ -14,7 +34,6 @@ Leave a function before the final statement.
 
 - Feature slug: `iterator-loops`
 - Support: built in
-- Reference: https://brass-cz.org
 
 Consume elements through an iteration protocol.
 
@@ -22,6 +41,12 @@ Consume elements through an iteration protocol.
 
 - Feature slug: `pattern-binding-conditionals`
 - Support: built in
-- Reference: https://brass-cz.org
 
 Unwrap an optional or pattern directly inside an if or while condition.
+
+## Pretest loops
+
+- Feature slug: `pretest-loops`
+- Support: built in
+
+Check the condition before each iteration.

@@ -6,7 +6,6 @@ Sequences maps sets comprehensions slicing and iterators.
 
 - Feature slug: `array-literals`
 - Support: built in
-- Reference: https://github.com/PySudo/QuantoScript#readme
 
 Construct a sequence of elements in source.
 
@@ -14,7 +13,6 @@ Construct a sequence of elements in source.
 
 - Feature slug: `associative-arrays`
 - Support: built in
-- Reference: https://github.com/PySudo/QuantoScript#readme
 
 Index values by keys from a nonpositional domain.
 
@@ -22,6 +20,5 @@ Index values by keys from a nonpositional domain.
 
 - Feature slug: `map-literals`
 - Support: built in
-- Reference: https://github.com/PySudo/QuantoScript#readme
 
 List keys and their values inside a single expression.

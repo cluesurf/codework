@@ -13,14 +13,19 @@ Explicitly release allocated storage.
 
 - Feature slug: `memory-safety`
 - Support: workaround
-- Reference: https://github.com/manishthatte/maniTC#readme
 
 Guarantee spatial and temporal memory safety statically without tracing collection.
+
+## Automatic reference counting
+
+- Feature slug: `automatic-reference-counting`
+- Support: unsupported
+
+Insert retains and releases for object lifetimes.
 
 ## Tracing collection
 
 - Feature slug: `tracing-collection`
 - Support: unsupported
-- Reference: https://github.com/manishthatte/maniTC#readme
 
 Reclaim objects unreachable from runtime roots.

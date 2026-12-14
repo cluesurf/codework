@@ -6,6 +6,5 @@ Classes inheritance traits prototypes and dynamic dispatch.
 
 - Feature slug: `interfaces`
 - Support: built in
-- Reference: https://github.com/c6lang/c6#readme
 
 Declare a contract implemented by concrete types.

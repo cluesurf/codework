@@ -51,3 +51,10 @@ Select an interpreter through a leading script line on supporting hosts.
 - Support: built in
 
 Execute file level instructions without a user written entry function.
+
+## Foreign function declarations
+
+- Feature slug: `foreign-function-declarations`
+- Support: library
+
+Declare procedures supplied using an external calling convention.

@@ -6,6 +6,5 @@ Composite structures algebraic sums memory layouts and properties.
 
 - Feature slug: `sum-types`
 - Support: unsupported
-- Reference: https://www.latex-project.org/help/documentation/
 
 Combine sums products and recursion into data definitions.

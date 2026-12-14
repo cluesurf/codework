@@ -6,7 +6,6 @@ Processes actors channels async tasks transactions and distribution.
 
 - Feature slug: `durable-resumable-workflows`
 - Support: built in
-- Reference: https://github.com/Cattmonkey/ChaosIntelligence#readme
 
 Persist long-running execution state across crashes and restarts transparently.
 
@@ -14,7 +13,6 @@ Persist long-running execution state across crashes and restarts transparently.
 
 - Feature slug: `agents`
 - Support: built in
-- Reference: https://github.com/Cattmonkey/ChaosIntelligence#readme
 
 Queue functions that update independent state asynchronously.
 
@@ -22,6 +20,12 @@ Queue functions that update independent state asynchronously.
 
 - Feature slug: `async-functions`
 - Support: built in
-- Reference: https://github.com/Cattmonkey/ChaosIntelligence#readme
 
 Define computations that may suspend while awaiting results.
+
+## Structured concurrency
+
+- Feature slug: `structured-concurrency`
+- Support: unsupported
+
+Tie child tasks to a lexical parent lifetime.

@@ -2,11 +2,24 @@
 
 Static and dynamic typing inference narrowing and type computation.
 
+## Dynamic typing
+
+- Feature slug: `dynamic-typing`
+- Support: unsupported
+
+Determine applicable operations from values during execution.
+
+## Gradual typing
+
+- Feature slug: `gradual-typing`
+- Support: unsupported
+
+Mix annotated and dynamically checked regions.
+
 ## Null safety
 
 - Feature slug: `null-safety`
 - Support: unsupported
-- Reference: https://www.gss-lang.dev/docs
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.
 
@@ -14,7 +27,6 @@ Prevent unchecked null dereferences through non-null types or explicit optionals
 
 - Feature slug: `static-typing`
 - Support: unsupported
-- Reference: https://www.gss-lang.dev/docs
 
 Check expression types before execution.
 
@@ -22,6 +34,5 @@ Check expression types before execution.
 
 - Feature slug: `type-inference`
 - Support: unsupported
-- Reference: https://www.gss-lang.dev/docs
 
 Deduce expression and declaration types without explicit annotations.

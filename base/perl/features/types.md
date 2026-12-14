@@ -2,6 +2,13 @@
 
 Static and dynamic typing inference narrowing and type computation.
 
+## Duck typing
+
+- Feature slug: `duck-typing`
+- Support: built in
+
+Attempt an operation without requiring declared conformance.
+
 ## Dynamic typing
 
 - Feature slug: `dynamic-typing`
@@ -9,11 +16,24 @@ Static and dynamic typing inference narrowing and type computation.
 
 Determine applicable operations from values during execution.
 
+## Implicit conversions
+
+- Feature slug: `implicit-conversions`
+- Support: built in
+
+Insert a conversion selected by typing rules.
+
+## Null coalescing
+
+- Feature slug: `null-coalescing`
+- Support: built in
+
+Provide a fallback specifically for absence.
+
 ## Null safety
 
 - Feature slug: `null-safety`
 - Support: unsupported
-- Reference: https://perldoc.perl.org/
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.
 
@@ -21,7 +41,6 @@ Prevent unchecked null dereferences through non-null types or explicit optionals
 
 - Feature slug: `static-typing`
 - Support: unsupported
-- Reference: https://perldoc.perl.org/
 
 Check expression types before execution.
 
@@ -29,6 +48,5 @@ Check expression types before execution.
 
 - Feature slug: `type-inference`
 - Support: unsupported
-- Reference: https://perldoc.perl.org/
 
 Deduce expression and declaration types without explicit annotations.

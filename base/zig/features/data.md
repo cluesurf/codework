@@ -9,13 +9,6 @@ Composite structures algebraic sums memory layouts and properties.
 
 Reuse invalid bit patterns of inner types to store enum discriminants with zero extra bytes.
 
-## Structure of arrays layout
-
-- Feature slug: `structure-of-arrays-layout`
-- Support: built in
-
-Store arrays of records as separate contiguous field columns directly in language syntax.
-
 ## Algebraic sum types
 
 - Feature slug: `sum-types`
@@ -41,6 +34,13 @@ fn PatchField(comptime T: type) type {
 
 Specify a required storage alignment.
 
+## Anonymous records
+
+- Feature slug: `anonymous-records`
+- Support: built in
+
+Construct a structural record without declaring a named type.
+
 ## Bit fields
 
 - Feature slug: `bit-fields`
@@ -55,6 +55,13 @@ Assign a specific bit width to a stored member.
 
 Supply automatic initial values for omitted fields in struct or record literals.
 
+## Enums
+
+- Feature slug: `enums`
+- Support: built in
+
+Declare named alternatives.
+
 ## Packed records
 
 - Feature slug: `packed-records`
@@ -62,9 +69,37 @@ Supply automatic initial values for omitted fields in struct or record literals.
 
 Reduce automatic padding between fields.
 
+## Records
+
+- Feature slug: `records`
+- Support: built in
+
+Group named fields in one value.
+
+## Tagged unions
+
+- Feature slug: `tagged-unions`
+- Support: built in
+
+Associate alternative specific payloads with tags.
+
+## Tuples
+
+- Feature slug: `tuples`
+- Support: built in
+
+Group positional values of potentially different types.
+
 ## Untagged unions
 
 - Feature slug: `untagged-unions`
 - Support: built in
 
 Overlay several representations in the same storage.
+
+## Structure of arrays layout
+
+- Feature slug: `structure-of-arrays-layout`
+- Support: library
+
+Store arrays of records as separate contiguous field columns directly in language syntax.

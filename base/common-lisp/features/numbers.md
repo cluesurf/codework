@@ -9,9 +9,58 @@ Numeric types precision overflow modes arithmetic and units.
 
 Grow integer storage to preserve exact results.
 
+## Bitwise operators
+
+- Feature slug: `bitwise-operators`
+- Support: built in
+
+Combine or transform the bits of integer operands.
+
+## Boolean values
+
+- Feature slug: `boolean-values`
+- Support: built in
+
+Represent truth and falsity as distinct values.
+
+## Complex numbers
+
+- Feature slug: `complex-numbers`
+- Support: built in
+
+Support arithmetic over real and imaginary components.
+
 ## Exact rationals
 
 - Feature slug: `exact-rationals`
 - Support: built in
 
 Represent fractions with integer numerator and denominator.
+
+## Fixed width integers
+
+- Feature slug: `fixed-width-integers`
+- Support: built in
+
+Choose an integer type with a fixed representation width.
+
+## Floating point numbers
+
+- Feature slug: `floating-point-numbers`
+- Support: built in
+
+Represent approximate values with a significand and exponent.
+
+## Floor division
+
+- Feature slug: `floor-division`
+- Support: built in
+
+Divide and round the quotient toward negative infinity.
+
+## Shift operators
+
+- Feature slug: `shift-operators`
+- Support: built in
+
+Move bits by a specified number of positions.

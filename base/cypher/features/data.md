@@ -2,10 +2,23 @@
 
 Composite structures algebraic sums memory layouts and properties.
 
+## Records
+
+- Feature slug: `records`
+- Support: built in
+
+Group named fields in one value.
+
+## Structural equality
+
+- Feature slug: `structural-equality`
+- Support: built in
+
+Compare values by recursively comparing components.
+
 ## Algebraic sum types
 
 - Feature slug: `sum-types`
 - Support: unsupported
-- Reference: https://neo4j.com/docs/cypher-manual/current/
 
 Combine sums products and recursion into data definitions.

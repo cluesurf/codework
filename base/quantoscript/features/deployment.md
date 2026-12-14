@@ -6,7 +6,6 @@ Compilation strategies virtual machines targets and binary distribution.
 
 - Feature slug: `multi-target-single-codebase`
 - Support: built in
-- Reference: https://github.com/PySudo/QuantoScript#readme
 
 Compile one shared source tree cleanly to multiple distinct runtime ecosystems.
 
@@ -14,15 +13,20 @@ Compile one shared source tree cleanly to multiple distinct runtime ecosystems.
 
 - Feature slug: `bytecode-virtual-machine`
 - Support: built in
-- Reference: https://github.com/PySudo/QuantoScript#readme
 
 Execute portable instruction bytecode inside a managed runtime engine.
+
+## Single static binary distribution
+
+- Feature slug: `single-static-binary-distribution`
+- Support: built in
+
+Ship a self-contained executable requiring no external runtime or shared libraries.
 
 ## Source interpretation
 
 - Feature slug: `source-interpretation`
 - Support: built in
-- Reference: https://github.com/PySudo/QuantoScript#readme
 
 Execute scripts directly from source text or syntax trees without an explicit build step.
 
@@ -30,7 +34,6 @@ Execute scripts directly from source text or syntax trees without an explicit bu
 
 - Feature slug: `source-to-source-transpilation`
 - Support: built in
-- Reference: https://github.com/PySudo/QuantoScript#readme
 
 Compile into another high-level target language such as JavaScript C or Rust.
 
@@ -38,7 +41,6 @@ Compile into another high-level target language such as JavaScript C or Rust.
 
 - Feature slug: `webassembly-target`
 - Support: built in
-- Reference: https://github.com/PySudo/QuantoScript#readme
 
 Compile modules directly to portable WebAssembly binaries for browsers and WASI.
 
@@ -46,6 +48,5 @@ Compile modules directly to portable WebAssembly binaries for browsers and WASI.
 
 - Feature slug: `native-compilation`
 - Support: workaround
-- Reference: https://github.com/PySudo/QuantoScript#readme
 
 Compile source code ahead of time into standalone native machine-code executables.

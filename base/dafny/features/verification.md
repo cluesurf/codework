@@ -2,6 +2,13 @@
 
 Contracts dependent proofs totality and model checking.
 
+## Contract inheritance
+
+- Feature slug: `contract-inheritance`
+- Support: built in
+
+Combine inherited obligations and guarantees across overrides.
+
 ## Decreases clauses
 
 - Feature slug: `decreases-clauses`
@@ -31,6 +38,13 @@ Store verification information omitted from executable behavior.
 
 Specify which heap locations a function may observe.
 
+## Guarded corecursion
+
+- Feature slug: `guarded-corecursion`
+- Support: built in
+
+Restrict production of infinite structures to ensure progress.
+
 ## Loop invariants
 
 - Feature slug: `loop-invariants`
@@ -45,6 +59,13 @@ State properties preserved at each iteration boundary.
 
 Refer to the entry state in a postcondition.
 
+## Positivity checking
+
+- Feature slug: `positivity-checking`
+- Support: built in
+
+Restrict recursive occurrences in inductive declarations.
+
 ## Postconditions
 
 - Feature slug: `postconditions`
@@ -58,3 +79,32 @@ Specify guarantees about successful results.
 - Support: built in
 
 Specify obligations that callers must establish.
+
+## Refinement types
+
+- Feature slug: `refinement-types`
+- Support: built in
+
+Restrict values using predicates checked by verification.
+
+## Totality checking
+
+- Feature slug: `totality-checking`
+- Support: built in
+- Reference: https://idris2.readthedocs.io/en/latest/tutorial/theorems.html
+
+Check coverage and termination of definitions.
+
+## Class invariants
+
+- Feature slug: `class-invariants`
+- Support: workaround
+
+Require consistency at defined object boundaries.
+
+## Proof extraction
+
+- Feature slug: `proof-extraction`
+- Support: workaround
+
+Translate computational content into another programming language.

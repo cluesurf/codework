@@ -6,7 +6,6 @@ Processes actors channels async tasks transactions and distribution.
 
 - Feature slug: `channels`
 - Support: built in
-- Reference: https://github.com/ant-src/ant#readme
 
 Send typed values between concurrent computations.
 
@@ -14,7 +13,6 @@ Send typed values between concurrent computations.
 
 - Feature slug: `goroutines`
 - Support: built in
-- Reference: https://github.com/ant-src/ant#readme
 
 Launch a function as a concurrent task with a go statement.
 
@@ -22,6 +20,12 @@ Launch a function as a concurrent task with a go statement.
 
 - Feature slug: `select-statements`
 - Support: built in
-- Reference: https://github.com/ant-src/ant#readme
 
 Choose among ready communication operations.
+
+## Structured concurrency
+
+- Feature slug: `structured-concurrency`
+- Support: built in
+
+Tie child tasks to a lexical parent lifetime.

@@ -2,11 +2,17 @@
 
 Source representations for text strings numbers bytes and symbols.
 
+## String interpolation
+
+- Feature slug: `string-interpolation`
+- Support: built in
+
+Evaluate expressions inside text.
+
 ## String literals
 
 - Feature slug: `string-literals`
 - Support: built in
-- Reference: https://github.com/lxsmnsyc/narra#readme
 
 Write text directly in a program.
 
@@ -14,6 +20,5 @@ Write text directly in a program.
 
 - Feature slug: `null-literal`
 - Support: unsupported
-- Reference: https://github.com/lxsmnsyc/narra#readme
 
 Express absence through a dedicated literal.

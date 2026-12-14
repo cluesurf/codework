@@ -2,11 +2,17 @@
 
 Composite structures algebraic sums memory layouts and properties.
 
+## Enums
+
+- Feature slug: `enums`
+- Support: built in
+
+Declare named alternatives.
+
 ## Records
 
 - Feature slug: `records`
 - Support: built in
-- Reference: https://github.com/c6lang/c6#readme
 
 Group named fields in one value.
 
@@ -14,15 +20,20 @@ Group named fields in one value.
 
 - Feature slug: `tuples`
 - Support: built in
-- Reference: https://github.com/c6lang/c6#readme
 
 Group positional values of potentially different types.
+
+## Untagged unions
+
+- Feature slug: `untagged-unions`
+- Support: built in
+
+Overlay several representations in the same storage.
 
 ## Weak references
 
 - Feature slug: `weak-references`
 - Support: built in
-- Reference: https://github.com/c6lang/c6#readme
 
 Refer to an object without keeping it alive.
 
@@ -30,6 +41,5 @@ Refer to an object without keeping it alive.
 
 - Feature slug: `sum-types`
 - Support: workaround
-- Reference: https://github.com/c6lang/c6#readme
 
 Combine sums products and recursion into data definitions.

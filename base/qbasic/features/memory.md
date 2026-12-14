@@ -2,17 +2,30 @@
 
 Allocation lifetimes ownership borrowing garbage collection and pointers.
 
-## Manual deallocation
+## Raw pointers
 
-- Feature slug: `manual-deallocation`
-- Support: built in
+- Feature slug: `raw-pointers`
+- Support: workaround
 
-Explicitly release allocated storage.
+Expose address based access without ordinary reference checks.
+
+## Tracing collection
+
+- Feature slug: `tracing-collection`
+- Support: workaround
+
+Reclaim objects unreachable from runtime roots.
 
 ## Memory safety without GC
 
 - Feature slug: `memory-safety`
 - Support: unsupported
-- Reference: https://qb64phoenix.com/qb64wiki/index.php/Main_Page
 
 Guarantee spatial and temporal memory safety statically without tracing collection.
+
+## Manual deallocation
+
+- Feature slug: `manual-deallocation`
+- Support: unsupported
+
+Explicitly release allocated storage.

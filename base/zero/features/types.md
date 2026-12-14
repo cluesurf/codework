@@ -6,15 +6,20 @@ Static and dynamic typing inference narrowing and type computation.
 
 - Feature slug: `static-typing`
 - Support: workaround
-- Reference: https://github.com/vercel-labs/zerolang#readme
 
 Check expression types before execution.
+
+## Dynamic typing
+
+- Feature slug: `dynamic-typing`
+- Support: unsupported
+
+Determine applicable operations from values during execution.
 
 ## Null safety
 
 - Feature slug: `null-safety`
 - Support: unsupported
-- Reference: https://github.com/vercel-labs/zerolang#readme
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.
 
@@ -22,6 +27,5 @@ Prevent unchecked null dereferences through non-null types or explicit optionals
 
 - Feature slug: `type-inference`
 - Support: unsupported
-- Reference: https://github.com/vercel-labs/zerolang#readme
 
 Deduce expression and declaration types without explicit annotations.

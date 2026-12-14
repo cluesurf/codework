@@ -6,6 +6,5 @@ Parametric polymorphism constraints variance and type classes.
 
 - Feature slug: `generic-types`
 - Support: workaround
-- Reference: https://x07lang.org/agent
 
 Abstract definitions over types.

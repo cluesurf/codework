@@ -2,6 +2,20 @@
 
 Structural matching guards exhaustiveness and custom recognizers.
 
+## Alias patterns
+
+- Feature slug: `alias-patterns`
+- Support: built in
+
+Bind an entire matched value alongside its parts.
+
+## Constructor patterns
+
+- Feature slug: `constructor-patterns`
+- Support: built in
+
+Select an alternative and unpack its arguments.
+
 ## Literal patterns
 
 - Feature slug: `literal-patterns`
@@ -39,11 +53,13 @@ Add a boolean condition after structural matching.
 Structural match/case statements over sequences, mappings, and classes.
 
 ```python
-def parse_port(raw: str) -> int:
-    port = int(raw)
-    if not (1 <= port <= 65535):
-        raise ValueError("port out of range")
-    return port
+match event:
+    case {"type": "resize", "width": w, "height": h} if w > 0:
+        resize(w, h)
+    case {"type": "close"}:
+        shutdown()
+    case _:
+        pass
 ```
 
 ## Sequence patterns
@@ -59,3 +75,10 @@ Match ordered components with optional variable length parts.
 - Support: built in
 
 Accept any input and discard it.
+
+## Exhaustiveness checking
+
+- Feature slug: `exhaustiveness-checking`
+- Support: workaround
+
+Diagnose missing cases in a match.

@@ -8,3 +8,24 @@ Failure representation propagation cleanup and recovery protocols.
 - Support: built in
 
 Transfer a failure to a dynamically enclosing handler.
+
+## Finally blocks
+
+- Feature slug: `finally-blocks`
+- Support: built in
+
+Run cleanup on normal and exceptional exits.
+
+## Result types
+
+- Feature slug: `result-types`
+- Support: unsupported
+
+Represent success and failure as tagged alternatives.
+
+## Typed error propagation
+
+- Feature slug: `error-propagation`
+- Support: unsupported
+
+Track recoverable failure types explicitly across function call boundaries.

@@ -9,6 +9,20 @@ Static and dynamic typing inference narrowing and type computation.
 
 Abstract polymorphic code over boxed unboxed and different-sized memory representations.
 
+## Literal coercion by target type
+
+- Feature slug: `literal-coercion-by-target-type`
+- Support: built in
+
+Resolve untyped numeric constants using their destination type.
+
+## Self types
+
+- Feature slug: `self-types`
+- Support: built in
+
+Constrain the receiver required by a reusable trait.
+
 ## Typestate checking
 
 - Feature slug: `typestate-checking`
@@ -23,6 +37,13 @@ Encode valid protocol state transitions directly in static object or value types
 
 Represent compile-time markers and unit payloads with zero runtime storage footprint.
 
+## Bidirectional checking
+
+- Feature slug: `bidirectional-checking`
+- Support: built in
+
+Alternate between synthesizing types and checking expected types.
+
 ## Bottom type
 
 - Feature slug: `bottom-type`
@@ -36,13 +57,6 @@ Classify expressions that never produce a normal value.
 - Support: built in
 
 Distinguish structurally identical primitives through zero-cost nominal tags.
-
-## Distinct wrappers
-
-- Feature slug: `distinct-wrappers`
-- Support: built in
-
-Give a representation a new static identity.
 
 ## Local inference
 
@@ -77,6 +91,13 @@ struct UserPatch {
     nickname: PatchField<String>,
 }
 ```
+
+## Recursive types
+
+- Feature slug: `recursive-types`
+- Support: built in
+
+Refer to a type inside its own definition.
 
 ## Static typing
 
@@ -125,3 +146,31 @@ Tradeoff: Ambiguous generic targets such as collect() occasionally need a turbof
 - Support: built in
 
 Represent completion with one uninformative value.
+
+## Distinct wrappers
+
+- Feature slug: `distinct-wrappers`
+- Support: workaround
+
+Give a representation a new static identity.
+
+## Implicit conversions
+
+- Feature slug: `implicit-conversions`
+- Support: unsupported
+
+Insert a conversion selected by typing rules.
+
+## Nullable types
+
+- Feature slug: `nullable-types`
+- Support: unsupported
+
+Distinguish references that permit null.
+
+## Union types
+
+- Feature slug: `union-types`
+- Support: unsupported
+
+Accept values from any listed alternative.

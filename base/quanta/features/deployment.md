@@ -6,7 +6,6 @@ Compilation strategies virtual machines targets and binary distribution.
 
 - Feature slug: `bytecode-virtual-machine`
 - Support: built in
-- Reference: https://github.com/Quantova/Quanta-Smart-Contract-language#readme
 
 Execute portable instruction bytecode inside a managed runtime engine.
 
@@ -14,7 +13,6 @@ Execute portable instruction bytecode inside a managed runtime engine.
 
 - Feature slug: `reproducible-deterministic-binaries`
 - Support: built in
-- Reference: https://github.com/Quantova/Quanta-Smart-Contract-language#readme
 
 Produce bit-for-bit identical output artifacts from identical source inputs.
 
@@ -22,7 +20,6 @@ Produce bit-for-bit identical output artifacts from identical source inputs.
 
 - Feature slug: `webassembly-target`
 - Support: built in
-- Reference: https://github.com/Quantova/Quanta-Smart-Contract-language#readme
 
 Compile modules directly to portable WebAssembly binaries for browsers and WASI.
 
@@ -30,6 +27,5 @@ Compile modules directly to portable WebAssembly binaries for browsers and WASI.
 
 - Feature slug: `native-compilation`
 - Support: unsupported
-- Reference: https://github.com/Quantova/Quanta-Smart-Contract-language#readme
 
 Compile source code ahead of time into standalone native machine-code executables.

@@ -2,19 +2,31 @@
 
 Static and dynamic typing inference narrowing and type computation.
 
+## Implicit conversions
+
+- Feature slug: `implicit-conversions`
+- Support: built in
+
+Insert a conversion selected by typing rules.
+
 ## Static typing
 
 - Feature slug: `static-typing`
 - Support: built in
-- Reference: https://www.ibm.com/docs/en/epfz
 
 Check expression types before execution.
+
+## Type aliases
+
+- Feature slug: `type-aliases`
+- Support: built in
+
+Give another name to an existing type.
 
 ## Null safety
 
 - Feature slug: `null-safety`
 - Support: unsupported
-- Reference: https://www.ibm.com/docs/en/epfz
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.
 
@@ -22,6 +34,5 @@ Prevent unchecked null dereferences through non-null types or explicit optionals
 
 - Feature slug: `type-inference`
 - Support: unsupported
-- Reference: https://www.ibm.com/docs/en/epfz
 
 Deduce expression and declaration types without explicit annotations.

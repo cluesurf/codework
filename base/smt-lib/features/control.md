@@ -1,0 +1,10 @@
+# SMT-LIB Control flow
+
+Branching loops early exits generators coroutines and continuations.
+
+## Conditional expressions
+
+- Feature slug: `conditional-expressions`
+- Support: built in
+
+Select a branch that yields a value.

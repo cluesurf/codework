@@ -6,7 +6,6 @@ Call protocols closures parameter passing and evaluation order.
 
 - Feature slug: `anonymous-functions`
 - Support: built in
-- Reference: https://gizstack.com/docs
 
 Define a function directly inside an expression.
 
@@ -14,14 +13,47 @@ Define a function directly inside an expression.
 
 - Feature slug: `argument-spreading`
 - Support: built in
-- Reference: https://gizstack.com/docs
 
 Expand a collection into argument positions.
+
+## Call by value
+
+- Feature slug: `call-by-value`
+- Support: built in
+
+Evaluate an argument and pass its value.
+
+## Default arguments
+
+- Feature slug: `default-arguments`
+- Support: built in
+
+Supply a value for an omitted parameter.
+
+## First class functions
+
+- Feature slug: `first-class-functions`
+- Support: built in
+
+Store pass and return callable values.
+
+## Higher order functions
+
+- Feature slug: `higher-order-functions`
+- Support: built in
+
+Accept or return functions.
 
 ## Inout exclusive parameters
 
 - Feature slug: `inout-exclusive-parameters`
 - Support: built in
-- Reference: https://gizstack.com/docs
 
 Mutate a caller value in place through an explicit exclusive parameter mode.
+
+## Short circuit logic
+
+- Feature slug: `short-circuit-logic`
+- Support: built in
+
+Skip the right operand when the left decides the result.

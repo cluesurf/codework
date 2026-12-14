@@ -6,7 +6,6 @@ Source representations for text strings numbers bytes and symbols.
 
 - Feature slug: `string-interpolation`
 - Support: built in
-- Reference: https://github.com/davidtemkin/declarelang#readme
 
 Evaluate expressions inside text.
 
@@ -14,6 +13,5 @@ Evaluate expressions inside text.
 
 - Feature slug: `string-literals`
 - Support: built in
-- Reference: https://github.com/davidtemkin/declarelang#readme
 
 Write text directly in a program.

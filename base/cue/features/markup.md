@@ -9,6 +9,20 @@ Document trees schemas stylesheets configuration and build rules.
 
 Guarantee reproducible configuration output by disallowing network or ambient I/O.
 
+## Hidden fields
+
+- Feature slug: `hidden-fields`
+- Support: built in
+
+Keep inherited configuration members out of ordinary output.
+
+## Recursive attribute sets
+
+- Feature slug: `recursive-attribute-sets`
+- Support: built in
+
+Allow fields to refer to sibling definitions directly.
+
 ## Document schema validation
 
 - Feature slug: `document-schema-validation`

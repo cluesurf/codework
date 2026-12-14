@@ -37,6 +37,20 @@ Transfer a failure to a dynamically enclosing handler.
 
 Run cleanup on normal and exceptional exits.
 
+## Checked exceptions
+
+- Feature slug: `checked-exceptions`
+- Support: unsupported
+
+Require selected exceptions to be declared or handled.
+
+## Result types
+
+- Feature slug: `result-types`
+- Support: unsupported
+
+Represent success and failure as tagged alternatives.
+
 ## Typed error propagation
 
 - Feature slug: `error-propagation`

@@ -6,7 +6,6 @@ Formatters language servers package managers testing and diagnostics.
 
 - Feature slug: `package-manager`
 - Support: built in
-- Reference: https://sdiehl.github.io/prism/spec.html
 
 Ship dependency resolution manifests and registry publishing with the core toolchain.
 
@@ -14,7 +13,6 @@ Ship dependency resolution manifests and registry publishing with the core toolc
 
 - Feature slug: `integrated-build-system`
 - Support: built in
-- Reference: https://sdiehl.github.io/prism/spec.html
 
 Define build graphs targets and compilation steps directly inside the standard toolchain.
 
@@ -22,7 +20,6 @@ Define build graphs targets and compilation steps directly inside the standard t
 
 - Feature slug: `interactive-repl`
 - Support: built in
-- Reference: https://sdiehl.github.io/prism/spec.html
 
 Evaluate expressions and inspect live definitions interactively in a shell.
 
@@ -30,6 +27,5 @@ Evaluate expressions and inspect live definitions interactively in a shell.
 
 - Feature slug: `formatter`
 - Support: built in
-- Reference: https://sdiehl.github.io/prism/spec.html
 
 Ship one canonical opinionated code formatter as part of the standard toolchain.

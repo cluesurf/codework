@@ -2,6 +2,13 @@
 
 Static and dynamic typing inference narrowing and type computation.
 
+## Duck typing
+
+- Feature slug: `duck-typing`
+- Support: built in
+
+Attempt an operation without requiring declared conformance.
+
 ## Dynamic typing
 
 - Feature slug: `dynamic-typing`
@@ -9,11 +16,17 @@ Static and dynamic typing inference narrowing and type computation.
 
 Determine applicable operations from values during execution.
 
+## Optional chaining
+
+- Feature slug: `optional-chaining`
+- Support: built in
+
+Skip a member access when its receiver is absent.
+
 ## Null safety
 
 - Feature slug: `null-safety`
 - Support: unsupported
-- Reference: https://docs.ruby-lang.org/en/master/ERB.html
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.
 
@@ -21,7 +34,6 @@ Prevent unchecked null dereferences through non-null types or explicit optionals
 
 - Feature slug: `static-typing`
 - Support: unsupported
-- Reference: https://docs.ruby-lang.org/en/master/ERB.html
 
 Check expression types before execution.
 
@@ -29,6 +41,5 @@ Check expression types before execution.
 
 - Feature slug: `type-inference`
 - Support: unsupported
-- Reference: https://docs.ruby-lang.org/en/master/ERB.html
 
 Deduce expression and declaration types without explicit annotations.

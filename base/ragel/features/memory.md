@@ -9,10 +9,16 @@ Allocation lifetimes ownership borrowing garbage collection and pointers.
 
 Explicitly release allocated storage.
 
+## Zero copy slices and spans
+
+- Feature slug: `zero-copy-slices-and-spans`
+- Support: built in
+
+View contiguous memory buffers with bounds safety and zero copying.
+
 ## Memory safety without GC
 
 - Feature slug: `memory-safety`
 - Support: unsupported
-- Reference: https://www.colm.net/files/ragel/ragel-guide-6.10.pdf
 
 Guarantee spatial and temporal memory safety statically without tracing collection.

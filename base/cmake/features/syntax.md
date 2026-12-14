@@ -2,6 +2,13 @@
 
 Source grammar delimiters identifiers operators and notation.
 
+## Case folding
+
+- Feature slug: `case-folding`
+- Support: built in
+
+Treat upper and lower case spellings as the same identifier.
+
 ## Keyword delimited blocks
 
 - Feature slug: `keyword-delimited-blocks`
@@ -15,3 +22,10 @@ Close compound blocks with explicit end keywords instead of braces or indentatio
 - Support: built in
 
 Ignore text through the end of a line.
+
+## Sigils
+
+- Feature slug: `sigils`
+- Support: built in
+
+Mark a variable category directly on its name.

@@ -6,6 +6,5 @@ Allocation lifetimes ownership borrowing garbage collection and pointers.
 
 - Feature slug: `memory-safety`
 - Support: unsupported
-- Reference: https://spinroot.com/spin/Man/ltl.html
 
 Guarantee spatial and temporal memory safety statically without tracing collection.

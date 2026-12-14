@@ -58,6 +58,13 @@ Pass compile time values as generic arguments.
 
 Use a fallback type when an argument is omitted.
 
+## Existential packaging
+
+- Feature slug: `existential-packaging`
+- Support: built in
+
+Hide a chosen implementation type behind available operations.
+
 ## Generic type parameters
 
 - Feature slug: `generic-types`
@@ -75,6 +82,13 @@ struct CacheEntry<K, V> {
 ```
 
 Tradeoff: Monomorphization increases binary size and compile time when instantiated over many concrete types.
+
+## Higher rank types
+
+- Feature slug: `higher-rank-types`
+- Support: built in
+
+Place universal quantifiers inside argument types.
 
 ## Monomorphization
 
@@ -97,16 +111,37 @@ Hide one concrete return type behind a constraint.
 
 Restrict where implementations for external types can be defined.
 
+## Recursive bounds
+
+- Feature slug: `recursive-bounds`
+- Support: built in
+
+Refer to a type parameter inside its own bound.
+
+## Type classes
+
+- Feature slug: `type-classes`
+- Support: built in
+
+Resolve overloaded operations through instances.
+
 ## Phantom parameters
 
 - Feature slug: `phantom-parameters`
-- Support: built in
+- Support: library
 
 Distinguish types using parameters absent from stored data.
 
 ## Sealed traits and type classes
 
 - Feature slug: `sealed-traits-and-type-classes`
-- Support: built in
+- Support: workaround
 
 Restrict trait implementations to the defining module while keeping usage public.
+
+## Higher kinded parameters
+
+- Feature slug: `higher-kinded-parameters`
+- Support: unsupported
+
+Quantify over type constructors.

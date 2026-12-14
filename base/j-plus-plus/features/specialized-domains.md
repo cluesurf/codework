@@ -6,6 +6,5 @@ Probabilistic quantum reversible packet smart-contract and creative primitives.
 
 - Feature slug: `inference-queries`
 - Support: built in
-- Reference: https://github.com/Towow-ai/jpp#readme
 
 Compute or approximate distributions over returned results.

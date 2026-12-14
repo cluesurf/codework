@@ -2,11 +2,17 @@
 
 Formatters language servers package managers testing and diagnostics.
 
+## Built in documentation generator
+
+- Feature slug: `built-in-documentation-generator`
+- Support: built in
+
+Build searchable API reference sites directly from source documentation comments.
+
 ## Built in package manager
 
 - Feature slug: `package-manager`
 - Support: built in
-- Reference: https://github.com/ant-src/ant#readme
 
 Ship dependency resolution manifests and registry publishing with the core toolchain.
 
@@ -14,7 +20,6 @@ Ship dependency resolution manifests and registry publishing with the core toolc
 
 - Feature slug: `interactive-repl`
 - Support: built in
-- Reference: https://github.com/ant-src/ant#readme
 
 Evaluate expressions and inspect live definitions interactively in a shell.
 
@@ -22,7 +27,6 @@ Evaluate expressions and inspect live definitions interactively in a shell.
 
 - Feature slug: `language-server`
 - Support: built in
-- Reference: https://github.com/ant-src/ant#readme
 
 Provide official IDE completion navigation refactoring and live diagnostics via LSP.
 
@@ -30,7 +34,6 @@ Provide official IDE completion navigation refactoring and live diagnostics via 
 
 - Feature slug: `lockfile-reproducible-resolution`
 - Support: built in
-- Reference: https://github.com/ant-src/ant#readme
 
 Pin exact transitive dependency versions and integrity hashes for deterministic builds.
 
@@ -38,6 +41,5 @@ Pin exact transitive dependency versions and integrity hashes for deterministic 
 
 - Feature slug: `formatter`
 - Support: built in
-- Reference: https://github.com/ant-src/ant#readme
 
 Ship one canonical opinionated code formatter as part of the standard toolchain.

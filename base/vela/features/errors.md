@@ -6,6 +6,12 @@ Failure representation propagation cleanup and recovery protocols.
 
 - Feature slug: `exceptions`
 - Support: unsupported
-- Reference: https://github.com/Vela-Language/Vela#readme
 
 Transfer a failure to a dynamically enclosing handler.
+
+## Typed error propagation
+
+- Feature slug: `error-propagation`
+- Support: unsupported
+
+Track recoverable failure types explicitly across function call boundaries.

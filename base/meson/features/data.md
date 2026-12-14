@@ -6,6 +6,5 @@ Composite structures algebraic sums memory layouts and properties.
 
 - Feature slug: `sum-types`
 - Support: unsupported
-- Reference: https://mesonbuild.com/Manual.html
 
 Combine sums products and recursion into data definitions.

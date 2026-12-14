@@ -23,13 +23,20 @@ Define computations that may suspend while awaiting results.
 
 Request successive stream elements asynchronously.
 
+## Threads
+
+- Feature slug: `threads`
+- Support: library
+
+Create independently scheduled execution streams sharing memory.
+
 ## Structured concurrency
 
 - Feature slug: `structured-concurrency`
-- Support: built in
+- Support: workaround
 - Reference: https://www.typescriptlang.org/docs/
 
-Event-loop Promises and async/await built into the host runtime.
+Event-loop async/await and Promise combinators without automatic sibling cancellation.
 
 ```typescript
 async function loadCatalog(urls: string[]): Promise<Response[]> {

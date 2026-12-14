@@ -6,7 +6,6 @@ Compilation strategies virtual machines targets and binary distribution.
 
 - Feature slug: `webassembly-target`
 - Support: built in
-- Reference: https://github.com/HerringtonDarkholme/hd-lang#readme
 
 Compile modules directly to portable WebAssembly binaries for browsers and WASI.
 
@@ -14,6 +13,5 @@ Compile modules directly to portable WebAssembly binaries for browsers and WASI.
 
 - Feature slug: `native-compilation`
 - Support: unsupported
-- Reference: https://github.com/HerringtonDarkholme/hd-lang#readme
 
 Compile source code ahead of time into standalone native machine-code executables.

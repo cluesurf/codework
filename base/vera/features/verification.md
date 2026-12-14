@@ -1,0 +1,40 @@
+# Vera Verification
+
+Contracts dependent proofs totality and model checking.
+
+## Decreases clauses
+
+- Feature slug: `decreases-clauses`
+- Support: built in
+- Reference: https://dafny.org/dafny/OnlineTutorial/Termination
+
+Provide a well founded measure for recursion or loops.
+
+## Bounded model finding
+
+- Feature slug: `bounded-model-finding`
+- Support: built in
+
+Search finite scopes for witnesses or counterexamples.
+
+## Postconditions
+
+- Feature slug: `postconditions`
+- Support: built in
+
+Specify guarantees about successful results.
+
+## Preconditions
+
+- Feature slug: `preconditions`
+- Support: built in
+
+Specify obligations that callers must establish.
+
+## Totality checking
+
+- Feature slug: `totality-checking`
+- Support: built in
+- Reference: https://idris2.readthedocs.io/en/latest/tutorial/theorems.html
+
+Check coverage and termination of definitions.

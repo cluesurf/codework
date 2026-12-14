@@ -5,7 +5,6 @@ Allocation lifetimes ownership borrowing garbage collection and pointers.
 ## Memory safety without GC
 
 - Feature slug: `memory-safety`
-- Support: built in
-- Reference: https://neo4j.com/docs/cypher-manual/current/
+- Support: unsupported
 
 Guarantee spatial and temporal memory safety statically without tracing collection.

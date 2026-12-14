@@ -2,10 +2,23 @@
 
 Parametric polymorphism constraints variance and type classes.
 
+## Bounded parameters
+
+- Feature slug: `bounded-parameters`
+- Support: built in
+
+Require a type argument to meet stated constraints.
+
+## Const generics
+
+- Feature slug: `const-generics`
+- Support: built in
+
+Pass compile time values as generic arguments.
+
 ## Generic type parameters
 
 - Feature slug: `generic-types`
 - Support: built in
-- Reference: https://pvs.csl.sri.com/documentation.html
 
 Abstract definitions over types.

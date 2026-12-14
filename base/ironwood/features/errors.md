@@ -6,7 +6,6 @@ Failure representation propagation cleanup and recovery protocols.
 
 - Feature slug: `checked-exceptions`
 - Support: built in
-- Reference: https://github.com/ironwood-lang/ironwood#readme
 
 Require selected exceptions to be declared or handled.
 
@@ -14,7 +13,6 @@ Require selected exceptions to be declared or handled.
 
 - Feature slug: `deferred-statements`
 - Support: built in
-- Reference: https://github.com/ironwood-lang/ironwood#readme
 
 Schedule cleanup for scope or function exit.
 
@@ -22,7 +20,6 @@ Schedule cleanup for scope or function exit.
 
 - Feature slug: `exceptions`
 - Support: built in
-- Reference: https://github.com/ironwood-lang/ironwood#readme
 
 Transfer a failure to a dynamically enclosing handler.
 
@@ -30,6 +27,12 @@ Transfer a failure to a dynamically enclosing handler.
 
 - Feature slug: `finally-blocks`
 - Support: built in
-- Reference: https://github.com/ironwood-lang/ironwood#readme
 
 Run cleanup on normal and exceptional exits.
+
+## Typed error propagation
+
+- Feature slug: `error-propagation`
+- Support: built in
+
+Track recoverable failure types explicitly across function call boundaries.

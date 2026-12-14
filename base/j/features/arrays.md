@@ -45,6 +45,13 @@ Apply a verb to cells of chosen dimensionality.
 
 Repeat each element according to a corresponding count.
 
+## Stencil operator
+
+- Feature slug: `stencil-operator`
+- Support: built in
+
+Apply a function over moving neighborhoods of an array.
+
 ## Trains
 
 - Feature slug: `trains`
@@ -52,12 +59,69 @@ Repeat each element according to a corresponding count.
 
 Combine adjacent functions using implicit argument routing.
 
+## Under
+
+- Feature slug: `under`
+- Support: built in
+- Reference: https://mlochbaum.github.io/BQN/doc/under.html
+
+Transform a selected view and reconstruct the surrounding value.
+
+## Array broadcasting
+
+- Feature slug: `array-broadcasting`
+- Support: built in
+
+Expand compatible dimensions while applying elementwise operations.
+
+## Axis permutation
+
+- Feature slug: `axis-permutation`
+- Support: built in
+
+Reorder dimensions of an array.
+
+## Boolean compression
+
+- Feature slug: `boolean-compression`
+- Support: built in
+
+Select elements by an aligned truth mask.
+
+## Generalized inner product
+
+- Feature slug: `generalized-inner-product`
+- Support: built in
+
+Combine pairwise operations with a chosen reduction.
+
 ## Outer product
 
 - Feature slug: `outer-product`
 - Support: built in
 
 Apply an operation to every cross pair of elements.
+
+## Parallel loops
+
+- Feature slug: `parallel-loops`
+- Support: built in
+
+Specify iterations eligible for simultaneous execution.
+
+## Prefix scan
+
+- Feature slug: `prefix-scan`
+- Support: built in
+
+Compute cumulative reductions across an array.
+
+## Reduction
+
+- Feature slug: `reduction`
+- Support: built in
+
+Combine array elements using a reducing function.
 
 ## Reshape
 

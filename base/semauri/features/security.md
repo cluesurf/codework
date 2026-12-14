@@ -6,7 +6,6 @@ Capabilities sandboxing taint tracking constant-time code and metering.
 
 - Feature slug: `object-capability-security`
 - Support: built in
-- Reference: https://github.com/edujbarrios/semauri#readme
 
 Restrict authority strictly to unforgeable references explicitly passed to a component.
 
@@ -14,6 +13,12 @@ Restrict authority strictly to unforgeable references explicitly passed to a com
 
 - Feature slug: `permission-sandboxing`
 - Support: built in
-- Reference: https://github.com/edujbarrios/semauri#readme
 
 Gate file network environment and subprocess access through runtime capability flags.
+
+## Zero ambient I/O purity
+
+- Feature slug: `zero-ambient-i-o-purity`
+- Support: workaround
+
+Forbid hidden filesystem network or clock access anywhere outside explicit host boundaries.

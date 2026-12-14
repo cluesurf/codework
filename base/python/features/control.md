@@ -23,6 +23,13 @@ Select a branch that yields a value.
 
 Select a statement block based on a test.
 
+## Continue
+
+- Feature slug: `continue`
+- Support: built in
+
+Skip the remainder of the current iteration.
+
 ## Early return
 
 - Feature slug: `early-return`
@@ -65,3 +72,45 @@ Run a clause when a loop finishes without break.
 - Support: built in
 
 Check the condition before each iteration.
+
+## Structured cancellation
+
+- Feature slug: `structured-cancellation`
+- Support: library
+
+Propagate cooperative cancellation deadlines and signals down a task tree.
+
+## Counted loops
+
+- Feature slug: `counted-loops`
+- Support: unsupported
+
+Iterate a control variable through numeric bounds.
+
+## Labeled exits
+
+- Feature slug: `labeled-exits`
+- Support: unsupported
+
+Leave a chosen enclosing loop or block.
+
+## Posttest loops
+
+- Feature slug: `posttest-loops`
+- Support: unsupported
+
+Run a body before testing continuation.
+
+## Three clause loops
+
+- Feature slug: `three-clause-loops`
+- Support: unsupported
+
+Separate initialization condition and update in a loop header.
+
+## Unconditional goto
+
+- Feature slug: `unconditional-goto`
+- Support: unsupported
+
+Transfer directly to a named label.

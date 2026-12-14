@@ -6,7 +6,6 @@ Purity algebraic effects handlers linear and substructural resources.
 
 - Feature slug: `resource-abilities`
 - Support: built in
-- Reference: https://github.com/regrevia/Revia#readme
 
 Control which values can be copied dropped stored or used as keys.
 
@@ -14,6 +13,5 @@ Control which values can be copied dropped stored or used as keys.
 
 - Feature slug: `effect-annotations`
 - Support: built in
-- Reference: https://github.com/regrevia/Revia#readme
 
 Describe permitted effects in a signature.

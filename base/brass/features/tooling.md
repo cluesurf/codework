@@ -6,7 +6,6 @@ Formatters language servers package managers testing and diagnostics.
 
 - Feature slug: `package-manager`
 - Support: built in
-- Reference: https://brass-cz.org
 
 Ship dependency resolution manifests and registry publishing with the core toolchain.
 
@@ -14,7 +13,6 @@ Ship dependency resolution manifests and registry publishing with the core toolc
 
 - Feature slug: `interactive-repl`
 - Support: built in
-- Reference: https://brass-cz.org
 
 Evaluate expressions and inspect live definitions interactively in a shell.
 
@@ -22,6 +20,5 @@ Evaluate expressions and inspect live definitions interactively in a shell.
 
 - Feature slug: `language-server`
 - Support: built in
-- Reference: https://brass-cz.org
 
 Provide official IDE completion navigation refactoring and live diagnostics via LSP.

@@ -2,10 +2,23 @@
 
 Compilation strategies virtual machines targets and binary distribution.
 
+## Bytecode virtual machine
+
+- Feature slug: `bytecode-virtual-machine`
+- Support: built in
+
+Execute portable instruction bytecode inside a managed runtime engine.
+
+## WebAssembly compilation
+
+- Feature slug: `webassembly-target`
+- Support: built in
+
+Compile modules directly to portable WebAssembly binaries for browsers and WASI.
+
 ## Native compilation
 
 - Feature slug: `native-compilation`
 - Support: workaround
-- Reference: https://learn.microsoft.com/en-us/azure/quantum/user-guide/
 
 Compile source code ahead of time into standalone native machine-code executables.

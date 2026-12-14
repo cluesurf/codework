@@ -6,7 +6,6 @@ Failure representation propagation cleanup and recovery protocols.
 
 - Feature slug: `deferred-statements`
 - Support: built in
-- Reference: https://github.com/swordlang/sword#readme
 
 Schedule cleanup for scope or function exit.
 
@@ -14,14 +13,33 @@ Schedule cleanup for scope or function exit.
 
 - Feature slug: `error-unions`
 - Support: built in
-- Reference: https://github.com/swordlang/sword#readme
 
 Pair a payload type with a set of possible errors.
+
+## Error values
+
+- Feature slug: `error-values`
+- Support: built in
+
+Propagate failures through ordinary formula values.
+
+## Propagation operator
+
+- Feature slug: `propagation-operator`
+- Support: built in
+
+Unwrap success or return a failure early.
 
 ## Typed error propagation
 
 - Feature slug: `error-propagation`
 - Support: built in
-- Reference: https://github.com/swordlang/sword#readme
 
 Track recoverable failure types explicitly across function call boundaries.
+
+## Exceptions
+
+- Feature slug: `exceptions`
+- Support: unsupported
+
+Transfer a failure to a dynamically enclosing handler.

@@ -6,7 +6,6 @@ Processes actors channels async tasks transactions and distribution.
 
 - Feature slug: `data-race-free-type-checking`
 - Support: built in
-- Reference: https://vxlang.org/docs/
 
 Reject unsynchronized concurrent mutations across threads statically at compile time.
 
@@ -14,7 +13,6 @@ Reject unsynchronized concurrent mutations across threads statically at compile 
 
 - Feature slug: `locales`
 - Support: built in
-- Reference: https://vxlang.org/docs/
 
 Express computation placement relative to machine resources.
 
@@ -22,6 +20,12 @@ Express computation placement relative to machine resources.
 
 - Feature slug: `places`
 - Support: built in
-- Reference: https://vxlang.org/docs/
 
 Name execution locations with local memory and explicit remote execution.
+
+## Structured concurrency
+
+- Feature slug: `structured-concurrency`
+- Support: built in
+
+Tie child tasks to a lexical parent lifetime.

@@ -9,19 +9,17 @@ Static and dynamic typing inference narrowing and type computation.
 
 Determine applicable operations from values during execution.
 
-## Null safety
+## Implicit conversions
 
-- Feature slug: `null-safety`
+- Feature slug: `implicit-conversions`
 - Support: built in
-- Reference: https://github.com/hashicorp/hcl/blob/main/hclsyntax/spec.md
 
-Prevent unchecked null dereferences through non-null types or explicit optionals.
+Insert a conversion selected by typing rules.
 
 ## Static typing
 
 - Feature slug: `static-typing`
 - Support: library
-- Reference: https://github.com/hashicorp/hcl/blob/main/hclsyntax/spec.md
 
 Check expression types before execution.
 
@@ -29,6 +27,12 @@ Check expression types before execution.
 
 - Feature slug: `type-inference`
 - Support: library
-- Reference: https://github.com/hashicorp/hcl/blob/main/hclsyntax/spec.md
 
 Deduce expression and declaration types without explicit annotations.
+
+## Null safety
+
+- Feature slug: `null-safety`
+- Support: workaround
+
+Prevent unchecked null dereferences through non-null types or explicit optionals.

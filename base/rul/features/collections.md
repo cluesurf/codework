@@ -6,6 +6,5 @@ Sequences maps sets comprehensions slicing and iterators.
 
 - Feature slug: `array-bounds-checking`
 - Support: built in
-- Reference: https://github.com/rul-lang/rul#readme
 
 Detect indexing outside a valid range.

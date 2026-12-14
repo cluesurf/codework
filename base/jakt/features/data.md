@@ -6,6 +6,47 @@ Composite structures algebraic sums memory layouts and properties.
 
 - Feature slug: `sum-types`
 - Support: built in
-- Reference: https://github.com/SerenityOS/jakt/tree/main/documentation
 
 Combine sums products and recursion into data definitions.
+
+## Default field values
+
+- Feature slug: `default-field-values`
+- Support: built in
+
+Supply automatic initial values for omitted fields in struct or record literals.
+
+## Enums
+
+- Feature slug: `enums`
+- Support: built in
+
+Declare named alternatives.
+
+## Records
+
+- Feature slug: `records`
+- Support: built in
+
+Group named fields in one value.
+
+## Tagged unions
+
+- Feature slug: `tagged-unions`
+- Support: built in
+
+Associate alternative specific payloads with tags.
+
+## Tuples
+
+- Feature slug: `tuples`
+- Support: built in
+
+Group positional values of potentially different types.
+
+## Weak references
+
+- Feature slug: `weak-references`
+- Support: built in
+
+Refer to an object without keeping it alive.

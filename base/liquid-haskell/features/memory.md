@@ -2,13 +2,12 @@
 
 Allocation lifetimes ownership borrowing garbage collection and pointers.
 
-## Memory safety without GC
+## Concurrent low pause GC
 
-- Feature slug: `memory-safety`
+- Feature slug: `concurrent-low-pause-gc`
 - Support: built in
-- Reference: https://ucsd-progsys.github.io/liquidhaskell-tutorial/
 
-Guarantee spatial and temporal memory safety statically without tracing collection.
+Reclaim heap memory concurrently with running mutator threads for sub-millisecond pauses.
 
 ## Tracing collection
 
@@ -16,3 +15,10 @@ Guarantee spatial and temporal memory safety statically without tracing collecti
 - Support: built in
 
 Reclaim objects unreachable from runtime roots.
+
+## Memory safety without GC
+
+- Feature slug: `memory-safety`
+- Support: unsupported
+
+Guarantee spatial and temporal memory safety statically without tracing collection.

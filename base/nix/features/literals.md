@@ -9,6 +9,13 @@ Source representations for text strings numbers bytes and symbols.
 
 Write time or physical quantities directly as typed literals in source.
 
+## Indent stripping
+
+- Feature slug: `indent-stripping`
+- Support: built in
+
+Remove incidental source indentation from multiline text.
+
 ## Multiline strings
 
 - Feature slug: `multiline-strings`
@@ -22,6 +29,13 @@ Include literal line breaks inside a string.
 - Support: built in
 
 Express absence through a dedicated literal.
+
+## String concatenation operator
+
+- Feature slug: `string-concatenation-operator`
+- Support: built in
+
+Join text using operator syntax.
 
 ## String interpolation
 

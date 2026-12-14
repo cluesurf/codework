@@ -31,9 +31,30 @@ Compute a module from module arguments.
 
 Describe a module interface independently of implementation.
 
+## Namespaces
+
+- Feature slug: `namespaces`
+- Support: built in
+
+Group names under a qualification path.
+
 ## Opaque ascription
 
 - Feature slug: `opaque-ascription`
 - Support: built in
 
 Seal representation equalities behind a signature.
+
+## Reexports
+
+- Feature slug: `reexports`
+- Support: built in
+
+Expose imported definitions through another module.
+
+## Submodules
+
+- Feature slug: `submodules`
+- Support: built in
+
+Nest separately addressable modules inside a module.

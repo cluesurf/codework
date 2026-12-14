@@ -6,6 +6,5 @@ Parametric polymorphism constraints variance and type classes.
 
 - Feature slug: `generic-types`
 - Support: workaround
-- Reference: https://www.postgresql.org/docs/current/plpgsql.html
 
 Abstract definitions over types.

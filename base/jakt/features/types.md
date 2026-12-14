@@ -2,19 +2,73 @@
 
 Static and dynamic typing inference narrowing and type computation.
 
+## Bottom type
+
+- Feature slug: `bottom-type`
+- Support: built in
+
+Classify expressions that never produce a normal value.
+
+## Checked downcasts
+
+- Feature slug: `checked-downcasts`
+- Support: built in
+
+Test runtime compatibility with a narrower type.
+
+## Local inference
+
+- Feature slug: `local-inference`
+- Support: built in
+
+Infer a binding type from its initializer and context.
+
+## Nominal compatibility
+
+- Feature slug: `nominal-compatibility`
+- Support: built in
+
+Use declared type identity to determine compatibility.
+
+## Non-null assertions
+
+- Feature slug: `non-null-assertions`
+- Support: built in
+
+Treat an optional value as present at an explicit use.
+
+## Null coalescing
+
+- Feature slug: `null-coalescing`
+- Support: built in
+
+Provide a fallback specifically for absence.
+
 ## Null safety
 
 - Feature slug: `null-safety`
 - Support: built in
-- Reference: https://github.com/SerenityOS/jakt/tree/main/documentation
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.
+
+## Nullable types
+
+- Feature slug: `nullable-types`
+- Support: built in
+
+Distinguish references that permit null.
+
+## Optional chaining
+
+- Feature slug: `optional-chaining`
+- Support: built in
+
+Skip a member access when its receiver is absent.
 
 ## Static typing
 
 - Feature slug: `static-typing`
 - Support: built in
-- Reference: https://github.com/SerenityOS/jakt/tree/main/documentation
 
 Check expression types before execution.
 
@@ -22,6 +76,12 @@ Check expression types before execution.
 
 - Feature slug: `type-inference`
 - Support: built in
-- Reference: https://github.com/SerenityOS/jakt/tree/main/documentation
 
 Deduce expression and declaration types without explicit annotations.
+
+## Unit type
+
+- Feature slug: `unit-type`
+- Support: built in
+
+Represent completion with one uninformative value.

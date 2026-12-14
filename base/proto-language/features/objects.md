@@ -6,7 +6,6 @@ Classes inheritance traits prototypes and dynamic dispatch.
 
 - Feature slug: `classes`
 - Support: built in
-- Reference: https://proto.evodesign.org/docs/language/introduction
 
 Define a shared blueprint for instances.
 
@@ -14,6 +13,5 @@ Define a shared blueprint for instances.
 
 - Feature slug: `constructors`
 - Support: built in
-- Reference: https://proto.evodesign.org/docs/language/introduction
 
 Establish initial object state at creation.

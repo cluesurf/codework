@@ -2,6 +2,13 @@
 
 Structural matching guards exhaustiveness and custom recognizers.
 
+## Exhaustiveness checking
+
+- Feature slug: `exhaustiveness-checking`
+- Support: workaround
+
+Diagnose missing cases in a match.
+
 ## Pattern matching
 
 - Feature slug: `pattern-matching`

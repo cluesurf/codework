@@ -2,11 +2,31 @@
 
 Static and dynamic typing inference narrowing and type computation.
 
+## Flow narrowing
+
+- Feature slug: `flow-narrowing`
+- Support: built in
+
+Refine known types along branches of control flow.
+
+## Local inference
+
+- Feature slug: `local-inference`
+- Support: built in
+
+Infer a binding type from its initializer and context.
+
+## Nominal compatibility
+
+- Feature slug: `nominal-compatibility`
+- Support: built in
+
+Use declared type identity to determine compatibility.
+
 ## Null safety
 
 - Feature slug: `null-safety`
 - Support: built in
-- Reference: https://github.com/iyilang/iyi#readme
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.
 
@@ -14,7 +34,6 @@ Prevent unchecked null dereferences through non-null types or explicit optionals
 
 - Feature slug: `nullable-types`
 - Support: built in
-- Reference: https://github.com/iyilang/iyi#readme
 
 Distinguish references that permit null.
 
@@ -22,15 +41,20 @@ Distinguish references that permit null.
 
 - Feature slug: `static-typing`
 - Support: built in
-- Reference: https://github.com/iyilang/iyi#readme
 
 Check expression types before execution.
+
+## Type aliases
+
+- Feature slug: `type-aliases`
+- Support: built in
+
+Give another name to an existing type.
 
 ## Type inference
 
 - Feature slug: `type-inference`
 - Support: built in
-- Reference: https://github.com/iyilang/iyi#readme
 
 Deduce expression and declaration types without explicit annotations.
 
@@ -38,6 +62,19 @@ Deduce expression and declaration types without explicit annotations.
 
 - Feature slug: `union-types`
 - Support: built in
-- Reference: https://github.com/iyilang/iyi#readme
 
 Accept values from any listed alternative.
+
+## Dynamic typing
+
+- Feature slug: `dynamic-typing`
+- Support: unsupported
+
+Determine applicable operations from values during execution.
+
+## Gradual typing
+
+- Feature slug: `gradual-typing`
+- Support: unsupported
+
+Mix annotated and dynamically checked regions.

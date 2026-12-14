@@ -14,7 +14,6 @@ Define operations whose interpretations are supplied by surrounding handlers.
 
 - Feature slug: `one-shot-continuations`
 - Support: built in
-- Reference: https://github.com/HerringtonDarkholme/hd-lang#readme
 
 Allow a captured continuation to be consumed at most once.
 
@@ -22,7 +21,6 @@ Allow a captured continuation to be consumed at most once.
 
 - Feature slug: `effect-annotations`
 - Support: built in
-- Reference: https://github.com/HerringtonDarkholme/hd-lang#readme
 
 Describe permitted effects in a signature.
 
@@ -30,6 +28,5 @@ Describe permitted effects in a signature.
 
 - Feature slug: `pure-functions`
 - Support: built in
-- Reference: https://github.com/HerringtonDarkholme/hd-lang#readme
 
 Restrict observable effects through the type system.

@@ -2,11 +2,24 @@
 
 Static and dynamic typing inference narrowing and type computation.
 
+## Flow narrowing
+
+- Feature slug: `flow-narrowing`
+- Support: built in
+
+Refine known types along branches of control flow.
+
+## Let polymorphism
+
+- Feature slug: `let-polymorphism`
+- Support: built in
+
+Generalize eligible local definitions for use at several types.
+
 ## Null safety
 
 - Feature slug: `null-safety`
 - Support: built in
-- Reference: https://github.com/dalurness/clank#readme
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.
 
@@ -14,7 +27,6 @@ Prevent unchecked null dereferences through non-null types or explicit optionals
 
 - Feature slug: `static-typing`
 - Support: built in
-- Reference: https://github.com/dalurness/clank#readme
 
 Check expression types before execution.
 
@@ -22,6 +34,19 @@ Check expression types before execution.
 
 - Feature slug: `type-inference`
 - Support: built in
-- Reference: https://github.com/dalurness/clank#readme
 
 Deduce expression and declaration types without explicit annotations.
+
+## Unit type
+
+- Feature slug: `unit-type`
+- Support: built in
+
+Represent completion with one uninformative value.
+
+## Dynamic typing
+
+- Feature slug: `dynamic-typing`
+- Support: unsupported
+
+Determine applicable operations from values during execution.

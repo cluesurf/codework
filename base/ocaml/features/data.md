@@ -20,9 +20,22 @@ Use tagged alternatives without one shared nominal declaration.
 
 - Feature slug: `sum-types`
 - Support: built in
-- Reference: https://ocaml.org/docs
 
 Combine sums products and recursion into data definitions.
+
+## Enums
+
+- Feature slug: `enums`
+- Support: built in
+
+Declare named alternatives.
+
+## Lazy fields
+
+- Feature slug: `lazy-fields`
+- Support: built in
+
+Compute and cache a field on first demand.
 
 ## Mutable references
 
@@ -45,6 +58,13 @@ Extend a declared variant with new constructors.
 
 Infer field bindings from matching names.
 
+## Record update
+
+- Feature slug: `record-update`
+- Support: built in
+
+Copy a record replacing selected fields.
+
 ## Records
 
 - Feature slug: `records`
@@ -65,3 +85,17 @@ Compare values by recursively comparing components.
 - Support: built in
 
 Associate alternative specific payloads with tags.
+
+## Tuples
+
+- Feature slug: `tuples`
+- Support: built in
+
+Group positional values of potentially different types.
+
+## Weak references
+
+- Feature slug: `weak-references`
+- Support: built in
+
+Refer to an object without keeping it alive.

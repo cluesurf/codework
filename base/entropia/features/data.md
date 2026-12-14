@@ -6,7 +6,6 @@ Composite structures algebraic sums memory layouts and properties.
 
 - Feature slug: `enums`
 - Support: built in
-- Reference: https://docs.entropykit.com
 
 Declare named alternatives.
 
@@ -14,7 +13,6 @@ Declare named alternatives.
 
 - Feature slug: `records`
 - Support: built in
-- Reference: https://docs.entropykit.com
 
 Group named fields in one value.
 
@@ -22,6 +20,5 @@ Group named fields in one value.
 
 - Feature slug: `sum-types`
 - Support: unsupported
-- Reference: https://docs.entropykit.com
 
 Combine sums products and recursion into data definitions.

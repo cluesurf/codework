@@ -9,13 +9,6 @@ Allocation lifetimes ownership borrowing garbage collection and pointers.
 
 Pass memory allocation strategies explicitly into data structures and functions.
 
-## Arena and bump allocation
-
-- Feature slug: `arena-and-bump-allocation`
-- Support: built in
-
-Allocate many temporary objects linearly and reclaim them together in constant time.
-
 ## Explicit uninitialized memory
 
 - Feature slug: `explicit-uninitialized-memory`
@@ -30,6 +23,27 @@ Opt out of initialization deliberately for performance-critical buffers.
 
 Explicitly release allocated storage.
 
+## Pointer arithmetic
+
+- Feature slug: `pointer-arithmetic`
+- Support: built in
+
+Advance a pointer by a number of elements.
+
+## Raw pointers
+
+- Feature slug: `raw-pointers`
+- Support: built in
+
+Expose address based access without ordinary reference checks.
+
+## Zero copy slices and spans
+
+- Feature slug: `zero-copy-slices-and-spans`
+- Support: built in
+
+View contiguous memory buffers with bounds safety and zero copying.
+
 ## Zero initialization by default
 
 - Feature slug: `zero-initialization-by-default`
@@ -37,10 +51,37 @@ Explicitly release allocated storage.
 
 Initialize every variable to a deterministic zero value unless explicitly assigned.
 
+## Arena and bump allocation
+
+- Feature slug: `arena-and-bump-allocation`
+- Support: library
+
+Allocate many temporary objects linearly and reclaim them together in constant time.
+
+## Atomic memory ordering
+
+- Feature slug: `atomic-memory-ordering`
+- Support: library
+
+Specify ordering constraints on concurrent atomic operations.
+
+## Volatile access
+
+- Feature slug: `volatile-access`
+- Support: library
+
+Designate accesses requiring implementation defined observable treatment.
+
 ## Memory safety without GC
 
 - Feature slug: `memory-safety`
 - Support: unsupported
-- Reference: https://odin-lang.org/docs/
 
 Guarantee spatial and temporal memory safety statically without tracing collection.
+
+## Tracing collection
+
+- Feature slug: `tracing-collection`
+- Support: unsupported
+
+Reclaim objects unreachable from runtime roots.

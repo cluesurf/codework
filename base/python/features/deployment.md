@@ -24,6 +24,13 @@ Execute scripts directly from source text or syntax trees without an explicit bu
 
 Runs in browser via Pyodide or WASI builds of CPython.
 
+## Just in time compilation
+
+- Feature slug: `just-in-time-compilation`
+- Support: workaround
+
+Compile hot execution paths dynamically to native machine code at runtime.
+
 ## Native compilation
 
 - Feature slug: `native-compilation`

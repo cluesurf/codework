@@ -6,7 +6,6 @@ Compilation strategies virtual machines targets and binary distribution.
 
 - Feature slug: `bytecode-virtual-machine`
 - Support: built in
-- Reference: https://github.com/neucine/cyna#readme
 
 Execute portable instruction bytecode inside a managed runtime engine.
 
@@ -14,6 +13,19 @@ Execute portable instruction bytecode inside a managed runtime engine.
 
 - Feature slug: `native-compilation`
 - Support: built in
-- Reference: https://github.com/neucine/cyna#readme
 
 Compile source code ahead of time into standalone native machine-code executables.
+
+## Single static binary distribution
+
+- Feature slug: `single-static-binary-distribution`
+- Support: built in
+
+Ship a self-contained executable requiring no external runtime or shared libraries.
+
+## WebAssembly compilation
+
+- Feature slug: `webassembly-target`
+- Support: unsupported
+
+Compile modules directly to portable WebAssembly binaries for browsers and WASI.

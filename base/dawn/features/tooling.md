@@ -2,11 +2,17 @@
 
 Formatters language servers package managers testing and diagnostics.
 
+## Built in test blocks
+
+- Feature slug: `built-in-test-blocks`
+- Support: built in
+
+Declare tests directly alongside definitions with dedicated syntax.
+
 ## Integrated build system
 
 - Feature slug: `integrated-build-system`
 - Support: built in
-- Reference: https://github.com/dawnop/dawn-lang#readme
 
 Define build graphs targets and compilation steps directly inside the standard toolchain.
 
@@ -14,6 +20,5 @@ Define build graphs targets and compilation steps directly inside the standard t
 
 - Feature slug: `language-server`
 - Support: built in
-- Reference: https://github.com/dawnop/dawn-lang#readme
 
 Provide official IDE completion navigation refactoring and live diagnostics via LSP.

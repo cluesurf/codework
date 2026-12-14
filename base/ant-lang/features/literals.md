@@ -6,7 +6,6 @@ Source representations for text strings numbers bytes and symbols.
 
 - Feature slug: `null-literal`
 - Support: built in
-- Reference: https://github.com/ant-src/ant#readme
 
 Express absence through a dedicated literal.
 
@@ -14,7 +13,6 @@ Express absence through a dedicated literal.
 
 - Feature slug: `string-interpolation`
 - Support: built in
-- Reference: https://github.com/ant-src/ant#readme
 
 Evaluate expressions inside text.
 
@@ -22,6 +20,5 @@ Evaluate expressions inside text.
 
 - Feature slug: `string-literals`
 - Support: built in
-- Reference: https://github.com/ant-src/ant#readme
 
 Write text directly in a program.

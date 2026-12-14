@@ -1,0 +1,5 @@
+greeting() -> Utf8String = "Hello, world!";
+
+main(m: MainArgs) {
+  m.stdout <- [greeting()];
+}

@@ -6,6 +6,5 @@ Unification backtracking constraint solving and nondeterminism.
 
 - Feature slug: `optimization-goals`
 - Support: built in
-- Reference: https://proto.evodesign.org/docs/language/introduction
 
 Select satisfying assignments minimizing or maximizing an expression.

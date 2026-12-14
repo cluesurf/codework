@@ -8,3 +8,17 @@ Source grammar delimiters identifiers operators and notation.
 - Support: built in
 
 Group statements and declarations with explicit curly braces.
+
+## Documentation comments
+
+- Feature slug: `documentation-comments`
+- Support: built in
+
+Associate structured documentation with a declaration.
+
+## Line comments
+
+- Feature slug: `line-comments`
+- Support: built in
+
+Ignore text through the end of a line.

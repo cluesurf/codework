@@ -2,13 +2,6 @@
 
 Allocation lifetimes ownership borrowing garbage collection and pointers.
 
-## Explicit allocator parameters
-
-- Feature slug: `explicit-allocator-parameters`
-- Support: built in
-
-Pass memory allocation strategies explicitly into data structures and functions.
-
 ## Non-copyable move only types
 
 - Feature slug: `non-copyable-move-only-types`
@@ -29,6 +22,13 @@ Specify ordering constraints on concurrent atomic operations.
 - Support: built in
 
 Run destruction logic when an owned value leaves its lifetime.
+
+## Explicit uninitialized memory
+
+- Feature slug: `explicit-uninitialized-memory`
+- Support: built in
+
+Opt out of initialization deliberately for performance-critical buffers.
 
 ## Manual deallocation
 
@@ -51,6 +51,20 @@ Transfer a resource through a value operation.
 
 Advance a pointer by a number of elements.
 
+## Raw pointers
+
+- Feature slug: `raw-pointers`
+- Support: built in
+
+Expose address based access without ordinary reference checks.
+
+## Resource scopes
+
+- Feature slug: `resource-scopes`
+- Support: built in
+
+Tie acquisition and release to a lexical construct.
+
 ## Volatile access
 
 - Feature slug: `volatile-access`
@@ -58,10 +72,24 @@ Advance a pointer by a number of elements.
 
 Designate accesses requiring implementation defined observable treatment.
 
+## Explicit allocator parameters
+
+- Feature slug: `explicit-allocator-parameters`
+- Support: library
+
+Pass memory allocation strategies explicitly into data structures and functions.
+
+## Automatic reference counting
+
+- Feature slug: `automatic-reference-counting`
+- Support: library
+
+Insert retains and releases for object lifetimes.
+
 ## Zero copy slices and spans
 
 - Feature slug: `zero-copy-slices-and-spans`
-- Support: built in
+- Support: library
 
 View contiguous memory buffers with bounds safety and zero copying.
 
@@ -69,6 +97,12 @@ View contiguous memory buffers with bounds safety and zero copying.
 
 - Feature slug: `memory-safety`
 - Support: workaround
-- Reference: https://en.cppreference.com/w/
 
 Guarantee spatial and temporal memory safety statically without tracing collection.
+
+## Tracing collection
+
+- Feature slug: `tracing-collection`
+- Support: unsupported
+
+Reclaim objects unreachable from runtime roots.

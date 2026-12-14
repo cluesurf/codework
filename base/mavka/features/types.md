@@ -2,6 +2,13 @@
 
 Static and dynamic typing inference narrowing and type computation.
 
+## Dynamic typing
+
+- Feature slug: `dynamic-typing`
+- Support: built in
+
+Determine applicable operations from values during execution.
+
 ## Gradual typing
 
 - Feature slug: `gradual-typing`
@@ -9,11 +16,17 @@ Static and dynamic typing inference narrowing and type computation.
 
 Mix annotated and dynamically checked regions.
 
+## Union types
+
+- Feature slug: `union-types`
+- Support: built in
+
+Accept values from any listed alternative.
+
 ## Static typing
 
 - Feature slug: `static-typing`
 - Support: workaround
-- Reference: https://mavka.ukr/docs/
 
 Check expression types before execution.
 
@@ -21,7 +34,6 @@ Check expression types before execution.
 
 - Feature slug: `type-inference`
 - Support: workaround
-- Reference: https://mavka.ukr/docs/
 
 Deduce expression and declaration types without explicit annotations.
 
@@ -29,6 +41,5 @@ Deduce expression and declaration types without explicit annotations.
 
 - Feature slug: `null-safety`
 - Support: unsupported
-- Reference: https://mavka.ukr/docs/
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.

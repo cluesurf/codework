@@ -16,6 +16,13 @@ Group statements and declarations with explicit curly braces.
 
 Associate structured documentation with a declaration.
 
+## Empty statements
+
+- Feature slug: `empty-statements`
+- Support: built in
+
+Explicitly perform no action where a statement is required.
+
 ## Escaped identifiers
 
 - Feature slug: `escaped-identifiers`
@@ -50,6 +57,27 @@ Balance opening and closing comment delimiters inside comments.
 - Support: built in
 
 Permit a final comma after the last item in lists parameters and records.
+
+## Unicode identifiers
+
+- Feature slug: `unicode-identifiers`
+- Support: built in
+
+Allow letters outside ASCII in names.
+
+## Keyword delimited blocks
+
+- Feature slug: `keyword-delimited-blocks`
+- Support: unsupported
+
+Close compound blocks with explicit end keywords instead of braces or indentation.
+
+## Optional semicolons
+
+- Feature slug: `optional-semicolons`
+- Support: unsupported
+
+Allow statement terminators to be omitted at line boundaries.
 
 ## Significant indentation
 

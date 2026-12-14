@@ -6,7 +6,6 @@ Formatters language servers package managers testing and diagnostics.
 
 - Feature slug: `built-in-test-blocks`
 - Support: built in
-- Reference: https://calxlang.com
 
 Declare tests directly alongside definitions with dedicated syntax.
 
@@ -14,6 +13,5 @@ Declare tests directly alongside definitions with dedicated syntax.
 
 - Feature slug: `integrated-build-system`
 - Support: built in
-- Reference: https://calxlang.com
 
 Define build graphs targets and compilation steps directly inside the standard toolchain.

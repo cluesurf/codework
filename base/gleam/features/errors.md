@@ -2,6 +2,13 @@
 
 Failure representation propagation cleanup and recovery protocols.
 
+## Assertions
+
+- Feature slug: `assertions`
+- Support: built in
+
+Check a condition at a program point.
+
 ## Result types
 
 - Feature slug: `result-types`
@@ -33,3 +40,17 @@ pub fn parse_port(raw: String) -> Result(Int, String) {
 ```
 
 Tradeoff: Readers unfamiliar with use need to recognize that the rest of the block becomes a callback.
+
+## Unreachable expressions
+
+- Feature slug: `unreachable-expressions`
+- Support: built in
+
+Mark a control path as impossible.
+
+## Exceptions
+
+- Feature slug: `exceptions`
+- Support: unsupported
+
+Transfer a failure to a dynamically enclosing handler.

@@ -57,6 +57,13 @@ Declare named alternatives.
 
 Compute and cache a field on first demand.
 
+## Named tuples
+
+- Feature slug: `named-tuples`
+- Support: built in
+
+Provide field names alongside positional structure.
+
 ## Property observers
 
 - Feature slug: `property-observers`
@@ -71,6 +78,20 @@ Run code around changes to a stored property.
 - Reference: https://docs.swift.org/latest/documentation/the-swift-programming-language/attributes/
 
 Attach reusable storage behavior to a property declaration.
+
+## Records
+
+- Feature slug: `records`
+- Support: built in
+
+Group named fields in one value.
+
+## Structural equality
+
+- Feature slug: `structural-equality`
+- Support: built in
+
+Compare values by recursively comparing components.
 
 ## Tagged unions
 

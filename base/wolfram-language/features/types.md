@@ -13,7 +13,6 @@ Determine applicable operations from values during execution.
 
 - Feature slug: `type-inference`
 - Support: workaround
-- Reference: https://reference.wolfram.com/language/
 
 Deduce expression and declaration types without explicit annotations.
 
@@ -21,7 +20,6 @@ Deduce expression and declaration types without explicit annotations.
 
 - Feature slug: `null-safety`
 - Support: unsupported
-- Reference: https://reference.wolfram.com/language/
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.
 
@@ -29,6 +27,5 @@ Prevent unchecked null dereferences through non-null types or explicit optionals
 
 - Feature slug: `static-typing`
 - Support: unsupported
-- Reference: https://reference.wolfram.com/language/
 
 Check expression types before execution.

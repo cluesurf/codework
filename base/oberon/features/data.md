@@ -2,10 +2,23 @@
 
 Composite structures algebraic sums memory layouts and properties.
 
+## Records
+
+- Feature slug: `records`
+- Support: built in
+
+Group named fields in one value.
+
 ## Algebraic sum types
 
 - Feature slug: `sum-types`
 - Support: unsupported
-- Reference: https://people.inf.ethz.ch/wirth/Oberon/Oberon07.Report.pdf
 
 Combine sums products and recursion into data definitions.
+
+## Enums
+
+- Feature slug: `enums`
+- Support: unsupported
+
+Declare named alternatives.

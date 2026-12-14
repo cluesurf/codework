@@ -13,6 +13,5 @@ Execute scripts directly from source text or syntax trees without an explicit bu
 
 - Feature slug: `native-compilation`
 - Support: unsupported
-- Reference: https://pubs.opengroup.org/onlinepubs/9699919799/utilities/V3_chap02.html
 
 Compile source code ahead of time into standalone native machine-code executables.

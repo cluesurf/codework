@@ -6,6 +6,5 @@ Contracts dependent proofs totality and model checking.
 
 - Feature slug: `proof-carrying-views`
 - Support: built in
-- Reference: https://github.com/rul-lang/rul#readme
 
 Represent rights to memory using linear propositions.

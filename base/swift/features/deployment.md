@@ -2,6 +2,13 @@
 
 Compilation strategies virtual machines targets and binary distribution.
 
+## Freestanding bare metal mode
+
+- Feature slug: `freestanding-bare-metal-mode`
+- Support: built in
+
+Compile without an operating system allocator or standard library runtime.
+
 ## Link time optimization
 
 - Feature slug: `link-time-optimization`
@@ -16,6 +23,13 @@ Inline and optimize machine code across separate compilation units during linkin
 - Reference: https://docs.swift.org/swift-book/
 
 LLVM native executables.
+
+## Single static binary distribution
+
+- Feature slug: `single-static-binary-distribution`
+- Support: built in
+
+Ship a self-contained executable requiring no external runtime or shared libraries.
 
 ## WebAssembly compilation
 

@@ -9,12 +9,12 @@ Allocation lifetimes ownership borrowing garbage collection and pointers.
 
 Track allocation identity alongside raw addresses to eliminate pointer-integer aliasing bugs.
 
-## Arena and bump allocation
+## Atomic memory ordering
 
-- Feature slug: `arena-and-bump-allocation`
+- Feature slug: `atomic-memory-ordering`
 - Support: built in
 
-Allocate many temporary objects linearly and reclaim them together in constant time.
+Specify ordering constraints on concurrent atomic operations.
 
 ## Explicit uninitialized memory
 
@@ -58,10 +58,23 @@ Promise access discipline for potentially aliased storage.
 
 Designate accesses requiring implementation defined observable treatment.
 
+## Arena and bump allocation
+
+- Feature slug: `arena-and-bump-allocation`
+- Support: library
+
+Allocate many temporary objects linearly and reclaim them together in constant time.
+
 ## Memory safety without GC
 
 - Feature slug: `memory-safety`
 - Support: unsupported
-- Reference: https://en.cppreference.com/w/c
 
 Guarantee spatial and temporal memory safety statically without tracing collection.
+
+## Tracing collection
+
+- Feature slug: `tracing-collection`
+- Support: unsupported
+
+Reclaim objects unreachable from runtime roots.

@@ -2,6 +2,13 @@
 
 Static and dynamic typing inference narrowing and type computation.
 
+## Dynamic typing
+
+- Feature slug: `dynamic-typing`
+- Support: built in
+
+Determine applicable operations from values during execution.
+
 ## Gradual typing
 
 - Feature slug: `gradual-typing`
@@ -13,7 +20,6 @@ Mix annotated and dynamically checked regions.
 
 - Feature slug: `null-safety`
 - Support: built in
-- Reference: https://docs.racket-lang.org
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.
 
@@ -24,11 +30,31 @@ Prevent unchecked null dereferences through non-null types or explicit optionals
 
 Associate predicate outcomes with propositions about tested values.
 
+## Intersection types
+
+- Feature slug: `intersection-types`
+- Support: library
+
+Require several type constraints simultaneously.
+
+## Literal types
+
+- Feature slug: `literal-types`
+- Support: library
+
+Use a particular literal as a type.
+
+## Recursive types
+
+- Feature slug: `recursive-types`
+- Support: library
+
+Refer to a type inside its own definition.
+
 ## Static typing
 
 - Feature slug: `static-typing`
 - Support: library
-- Reference: https://docs.racket-lang.org
 
 Check expression types before execution.
 
@@ -36,6 +62,12 @@ Check expression types before execution.
 
 - Feature slug: `type-inference`
 - Support: library
-- Reference: https://docs.racket-lang.org
 
 Deduce expression and declaration types without explicit annotations.
+
+## Union types
+
+- Feature slug: `union-types`
+- Support: library
+
+Accept values from any listed alternative.

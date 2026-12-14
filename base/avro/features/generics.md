@@ -6,6 +6,5 @@ Parametric polymorphism constraints variance and type classes.
 
 - Feature slug: `generic-types`
 - Support: unsupported
-- Reference: https://avro.apache.org/docs/current/specification/
 
 Abstract definitions over types.

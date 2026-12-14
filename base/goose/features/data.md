@@ -6,7 +6,6 @@ Composite structures algebraic sums memory layouts and properties.
 
 - Feature slug: `sum-types`
 - Support: built in
-- Reference: https://github.com/aardappel/goose#readme
 
 Combine sums products and recursion into data definitions.
 
@@ -14,14 +13,26 @@ Combine sums products and recursion into data definitions.
 
 - Feature slug: `enums`
 - Support: built in
-- Reference: https://github.com/aardappel/goose#readme
 
 Declare named alternatives.
+
+## Record punning
+
+- Feature slug: `record-punning`
+- Support: built in
+
+Infer field bindings from matching names.
 
 ## Records
 
 - Feature slug: `records`
 - Support: built in
-- Reference: https://github.com/aardappel/goose#readme
 
 Group named fields in one value.
+
+## Tagged unions
+
+- Feature slug: `tagged-unions`
+- Support: built in
+
+Associate alternative specific payloads with tags.

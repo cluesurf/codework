@@ -2,11 +2,17 @@
 
 FFI calling conventions ABI compatibility reflection and runtime hosting.
 
+## Designated entry point
+
+- Feature slug: `designated-entry-point`
+- Support: built in
+
+Begin ordinary executable programs at a named function.
+
 ## Foreign function declarations
 
 - Feature slug: `foreign-function-declarations`
 - Support: built in
-- Reference: https://gizstack.com/docs
 
 Declare procedures supplied using an external calling convention.
 
@@ -14,6 +20,5 @@ Declare procedures supplied using an external calling convention.
 
 - Feature slug: `shared-polyglot-vm-hosting`
 - Support: built in
-- Reference: https://gizstack.com/docs
 
 Interoperate directly with sibling languages running on the same virtual machine runtime.

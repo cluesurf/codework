@@ -43,3 +43,24 @@ Suppress ordinary backslash processing in text.
 - Support: built in
 
 Write text directly in a program.
+
+## Unicode code point escapes
+
+- Feature slug: `unicode-code-point-escapes`
+- Support: built in
+
+Spell arbitrary Unicode scalar values inside text literals by code point.
+
+## Verbatim raw block literals
+
+- Feature slug: `verbatim-raw-block-literals`
+- Support: built in
+
+Embed unescaped multi-line text blocks without delimiter escaping.
+
+## Null literal
+
+- Feature slug: `null-literal`
+- Support: unsupported
+
+Express absence through a dedicated literal.

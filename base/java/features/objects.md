@@ -64,3 +64,10 @@ Limit field access to a declaring context.
 - Support: built in
 
 Select a method using the runtime receiver.
+
+## Multiple inheritance
+
+- Feature slug: `multiple-inheritance`
+- Support: unsupported
+
+Derive a class from several bases.

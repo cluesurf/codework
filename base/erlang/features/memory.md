@@ -2,14 +2,6 @@
 
 Allocation lifetimes ownership borrowing garbage collection and pointers.
 
-## Memory safety without GC
-
-- Feature slug: `memory-safety`
-- Support: built in
-- Reference: https://www.erlang.org/doc/
-
-Guarantee spatial and temporal memory safety statically without tracing collection.
-
 ## Per process isolated heaps
 
 - Feature slug: `per-process-isolated-heaps`
@@ -30,3 +22,17 @@ Pack dynamic type tags into spare pointer or floating-point bit patterns.
 - Support: built in
 
 Reclaim objects unreachable from runtime roots.
+
+## Memory safety without GC
+
+- Feature slug: `memory-safety`
+- Support: unsupported
+
+Guarantee spatial and temporal memory safety statically without tracing collection.
+
+## Manual deallocation
+
+- Feature slug: `manual-deallocation`
+- Support: unsupported
+
+Explicitly release allocated storage.

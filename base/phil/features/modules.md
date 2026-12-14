@@ -14,6 +14,19 @@ Identify code by hashes of structure and dependencies.
 
 - Feature slug: `module-signatures`
 - Support: built in
-- Reference: https://github.com/abiggerhammer/phil#readme
 
 Describe a module interface independently of implementation.
+
+## Opaque ascription
+
+- Feature slug: `opaque-ascription`
+- Support: built in
+
+Seal representation equalities behind a signature.
+
+## Selective imports
+
+- Feature slug: `selective-imports`
+- Support: built in
+
+Bring selected exported names into scope.

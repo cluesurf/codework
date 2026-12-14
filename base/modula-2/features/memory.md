@@ -9,10 +9,30 @@ Allocation lifetimes ownership borrowing garbage collection and pointers.
 
 Explicitly release allocated storage.
 
+## Raw pointers
+
+- Feature slug: `raw-pointers`
+- Support: built in
+
+Expose address based access without ordinary reference checks.
+
+## Unsafe blocks
+
+- Feature slug: `unsafe-blocks`
+- Support: workaround
+
+Mark code allowed to perform operations outside static guarantees.
+
 ## Memory safety without GC
 
 - Feature slug: `memory-safety`
 - Support: unsupported
-- Reference: https://gcc.gnu.org/onlinedocs/gm2/
 
 Guarantee spatial and temporal memory safety statically without tracing collection.
+
+## Tracing collection
+
+- Feature slug: `tracing-collection`
+- Support: unsupported
+
+Reclaim objects unreachable from runtime roots.

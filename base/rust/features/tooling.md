@@ -30,13 +30,6 @@ Emit rich compiler error spans with machine-applicable source repair suggestions
 
 Build searchable API reference sites directly from source documentation comments.
 
-## Built in fuzz testing
-
-- Feature slug: `built-in-fuzz-testing`
-- Support: built in
-
-Generate coverage-guided adversarial inputs natively through the language test toolchain.
-
 ## Built in package manager
 
 - Feature slug: `package-manager`
@@ -44,6 +37,13 @@ Generate coverage-guided adversarial inputs natively through the language test t
 - Reference: https://doc.rust-lang.org/book/
 
 Cargo manifest, lockfile, and crates.io registry built in.
+
+## Built in test blocks
+
+- Feature slug: `built-in-test-blocks`
+- Support: built in
+
+Declare tests directly alongside definitions with dedicated syntax.
 
 ## Coverage instrumentation
 
@@ -110,13 +110,6 @@ rustfmt shipped via rustup.
 
 Ship idiomatic bug and style lint checks maintained alongside the compiler.
 
-## Property based testing
-
-- Feature slug: `property-based-testing`
-- Support: built in
-
-Verify invariants across automatically generated and shrunk random inputs.
-
 ## Source location macros
 
 - Feature slug: `source-location-macros`
@@ -130,3 +123,17 @@ Expand to the current source file line or column.
 - Support: built in
 
 Coordinate multi-package repositories with shared lockfiles and cross-package builds.
+
+## Built in fuzz testing
+
+- Feature slug: `built-in-fuzz-testing`
+- Support: library
+
+Generate coverage-guided adversarial inputs natively through the language test toolchain.
+
+## Property based testing
+
+- Feature slug: `property-based-testing`
+- Support: library
+
+Verify invariants across automatically generated and shrunk random inputs.

@@ -6,22 +6,33 @@ Namespaces imports module functors and code identity.
 
 - Feature slug: `no-ambient-global-namespace`
 - Support: built in
-- Reference: https://github.com/iyilang/iyi#readme
 
 Resolve external dependencies through enclosing objects or parameters.
+
+## Import aliases
+
+- Feature slug: `import-aliases`
+- Support: built in
+
+Choose a local name for an imported binding.
 
 ## Module signatures
 
 - Feature slug: `module-signatures`
 - Support: built in
-- Reference: https://github.com/iyilang/iyi#readme
 
 Describe a module interface independently of implementation.
+
+## Namespaces
+
+- Feature slug: `namespaces`
+- Support: built in
+
+Group names under a qualification path.
 
 ## Selective imports
 
 - Feature slug: `selective-imports`
 - Support: built in
-- Reference: https://github.com/iyilang/iyi#readme
 
 Bring selected exported names into scope.

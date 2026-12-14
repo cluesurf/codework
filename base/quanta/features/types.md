@@ -2,11 +2,17 @@
 
 Static and dynamic typing inference narrowing and type computation.
 
+## Nominal compatibility
+
+- Feature slug: `nominal-compatibility`
+- Support: built in
+
+Use declared type identity to determine compatibility.
+
 ## Non-empty and bounded numeric types
 
 - Feature slug: `non-empty-and-bounded-numeric-types`
 - Support: built in
-- Reference: https://github.com/Quantova/Quanta-Smart-Contract-language#readme
 
 Constrain integer ranges or non-empty intervals directly within declared types.
 
@@ -14,7 +20,6 @@ Constrain integer ranges or non-empty intervals directly within declared types.
 
 - Feature slug: `null-safety`
 - Support: built in
-- Reference: https://github.com/Quantova/Quanta-Smart-Contract-language#readme
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.
 
@@ -22,7 +27,6 @@ Prevent unchecked null dereferences through non-null types or explicit optionals
 
 - Feature slug: `static-typing`
 - Support: built in
-- Reference: https://github.com/Quantova/Quanta-Smart-Contract-language#readme
 
 Check expression types before execution.
 
@@ -30,7 +34,6 @@ Check expression types before execution.
 
 - Feature slug: `type-inference`
 - Support: workaround
-- Reference: https://github.com/Quantova/Quanta-Smart-Contract-language#readme
 
 Deduce expression and declaration types without explicit annotations.
 
@@ -38,14 +41,19 @@ Deduce expression and declaration types without explicit annotations.
 
 - Feature slug: `dynamic-typing`
 - Support: unsupported
-- Reference: https://github.com/Quantova/Quanta-Smart-Contract-language#readme
 
 Determine applicable operations from values during execution.
+
+## Gradual typing
+
+- Feature slug: `gradual-typing`
+- Support: unsupported
+
+Mix annotated and dynamically checked regions.
 
 ## Nullable types
 
 - Feature slug: `nullable-types`
 - Support: unsupported
-- Reference: https://github.com/Quantova/Quanta-Smart-Contract-language#readme
 
 Distinguish references that permit null.

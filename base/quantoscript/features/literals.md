@@ -6,7 +6,6 @@ Source representations for text strings numbers bytes and symbols.
 
 - Feature slug: `null-literal`
 - Support: built in
-- Reference: https://github.com/PySudo/QuantoScript#readme
 
 Express absence through a dedicated literal.
 
@@ -14,7 +13,6 @@ Express absence through a dedicated literal.
 
 - Feature slug: `string-concatenation-operator`
 - Support: built in
-- Reference: https://github.com/PySudo/QuantoScript#readme
 
 Join text using operator syntax.
 
@@ -22,6 +20,5 @@ Join text using operator syntax.
 
 - Feature slug: `string-literals`
 - Support: built in
-- Reference: https://github.com/PySudo/QuantoScript#readme
 
 Write text directly in a program.

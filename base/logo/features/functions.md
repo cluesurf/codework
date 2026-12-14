@@ -1,0 +1,66 @@
+# Logo Functions
+
+Call protocols closures parameter passing and evaluation order.
+
+## Anonymous functions
+
+- Feature slug: `anonymous-functions`
+- Support: built in
+
+Define a function directly inside an expression.
+
+## Call by value
+
+- Feature slug: `call-by-value`
+- Support: built in
+
+Evaluate an argument and pass its value.
+
+## Default arguments
+
+- Feature slug: `default-arguments`
+- Support: built in
+
+Supply a value for an omitted parameter.
+
+## Higher order functions
+
+- Feature slug: `higher-order-functions`
+- Support: built in
+
+Accept or return functions.
+
+## Proper tail recursion
+
+- Feature slug: `proper-tail-recursion`
+- Support: built in
+
+Guarantee bounded continuation space for tail calls.
+
+## Variadic parameters
+
+- Feature slug: `variadic-parameters`
+- Support: built in
+
+Accept an arbitrary number of trailing arguments.
+
+## First class functions
+
+- Feature slug: `first-class-functions`
+- Support: workaround
+
+Store pass and return callable values.
+
+## Short circuit logic
+
+- Feature slug: `short-circuit-logic`
+- Support: workaround
+
+Skip the right operand when the left decides the result.
+
+## Named arguments
+
+- Feature slug: `named-arguments`
+- Support: unsupported
+
+Identify arguments by parameter name.

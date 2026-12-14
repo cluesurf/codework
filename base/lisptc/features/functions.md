@@ -6,15 +6,27 @@ Call protocols closures parameter passing and evaluation order.
 
 - Feature slug: `anonymous-functions`
 - Support: built in
-- Reference: https://github.com/1hachem/lisptc#readme
 
 Define a function directly inside an expression.
+
+## Call by value
+
+- Feature slug: `call-by-value`
+- Support: built in
+
+Evaluate an argument and pass its value.
+
+## Default arguments
+
+- Feature slug: `default-arguments`
+- Support: built in
+
+Supply a value for an omitted parameter.
 
 ## First class functions
 
 - Feature slug: `first-class-functions`
 - Support: built in
-- Reference: https://github.com/1hachem/lisptc#readme
 
 Store pass and return callable values.
 
@@ -22,7 +34,6 @@ Store pass and return callable values.
 
 - Feature slug: `higher-order-functions`
 - Support: built in
-- Reference: https://github.com/1hachem/lisptc#readme
 
 Accept or return functions.
 
@@ -30,22 +41,40 @@ Accept or return functions.
 
 - Feature slug: `named-arguments`
 - Support: built in
-- Reference: https://github.com/1hachem/lisptc#readme
 
 Identify arguments by parameter name.
+
+## Nested functions
+
+- Feature slug: `nested-functions`
+- Support: built in
+
+Declare a named function within another function.
 
 ## Proper tail recursion
 
 - Feature slug: `proper-tail-recursion`
 - Support: built in
-- Reference: https://github.com/1hachem/lisptc#readme
 
 Guarantee bounded continuation space for tail calls.
+
+## Short circuit logic
+
+- Feature slug: `short-circuit-logic`
+- Support: built in
+
+Skip the right operand when the left decides the result.
+
+## Variadic parameters
+
+- Feature slug: `variadic-parameters`
+- Support: built in
+
+Accept an arbitrary number of trailing arguments.
 
 ## Explicit promises
 
 - Feature slug: `explicit-promises`
 - Support: library
-- Reference: https://github.com/1hachem/lisptc#readme
 
 Delay an expression until forced and cache its value.

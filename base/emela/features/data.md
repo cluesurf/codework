@@ -6,15 +6,20 @@ Composite structures algebraic sums memory layouts and properties.
 
 - Feature slug: `sum-types`
 - Support: built in
-- Reference: https://docs.emela.dev
 
 Combine sums products and recursion into data definitions.
+
+## Enums
+
+- Feature slug: `enums`
+- Support: built in
+
+Declare named alternatives.
 
 ## Record punning
 
 - Feature slug: `record-punning`
 - Support: built in
-- Reference: https://docs.emela.dev
 
 Infer field bindings from matching names.
 
@@ -22,7 +27,6 @@ Infer field bindings from matching names.
 
 - Feature slug: `record-update`
 - Support: built in
-- Reference: https://docs.emela.dev
 
 Copy a record replacing selected fields.
 
@@ -30,14 +34,19 @@ Copy a record replacing selected fields.
 
 - Feature slug: `records`
 - Support: built in
-- Reference: https://docs.emela.dev
 
 Group named fields in one value.
+
+## Tagged unions
+
+- Feature slug: `tagged-unions`
+- Support: built in
+
+Associate alternative specific payloads with tags.
 
 ## Tuples
 
 - Feature slug: `tuples`
 - Support: built in
-- Reference: https://docs.emela.dev
 
 Group positional values of potentially different types.

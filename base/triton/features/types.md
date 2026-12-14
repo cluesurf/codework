@@ -2,11 +2,24 @@
 
 Static and dynamic typing inference narrowing and type computation.
 
+## Local inference
+
+- Feature slug: `local-inference`
+- Support: built in
+
+Infer a binding type from its initializer and context.
+
+## Nominal compatibility
+
+- Feature slug: `nominal-compatibility`
+- Support: built in
+
+Use declared type identity to determine compatibility.
+
 ## Static typing
 
 - Feature slug: `static-typing`
 - Support: built in
-- Reference: https://triton-lang.org/main/index.html
 
 Check expression types before execution.
 
@@ -14,7 +27,6 @@ Check expression types before execution.
 
 - Feature slug: `type-inference`
 - Support: built in
-- Reference: https://triton-lang.org/main/index.html
 
 Deduce expression and declaration types without explicit annotations.
 
@@ -22,6 +34,5 @@ Deduce expression and declaration types without explicit annotations.
 
 - Feature slug: `null-safety`
 - Support: unsupported
-- Reference: https://triton-lang.org/main/index.html
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.

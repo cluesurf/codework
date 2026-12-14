@@ -2,12 +2,26 @@
 
 Parametric polymorphism constraints variance and type classes.
 
+## Existential opening
+
+- Feature slug: `existential-opening`
+- Support: built in
+
+Temporarily expose the hidden concrete type of a packaged value.
+
 ## Functional dependencies
 
 - Feature slug: `functional-dependencies`
 - Support: built in
 
 Declare which class parameters determine other parameters.
+
+## Instance search priorities
+
+- Feature slug: `instance-search-priorities`
+- Support: built in
+
+Use priority rules to choose among inferred instances.
 
 ## Polymorphic recursion
 
@@ -22,6 +36,41 @@ Call a recursive definition at a different instantiation of its type.
 - Support: built in
 
 Define equations that compute types from types.
+
+## Associated types
+
+- Feature slug: `associated-types`
+- Support: built in
+
+Let an implementation choose a member type.
+
+## Bounded parameters
+
+- Feature slug: `bounded-parameters`
+- Support: built in
+
+Require a type argument to meet stated constraints.
+
+## Coherence checks
+
+- Feature slug: `coherence-checks`
+- Support: built in
+
+Reject conflicting implementations for the same inputs.
+
+## Conditional conformance
+
+- Feature slug: `conditional-conformance`
+- Support: built in
+
+Provide an implementation only for qualifying parameters.
+
+## Const generics
+
+- Feature slug: `const-generics`
+- Support: built in
+
+Pass compile time values as generic arguments.
 
 ## Dictionary passing generics
 
@@ -41,7 +90,6 @@ Hide a chosen implementation type behind available operations.
 
 - Feature slug: `generic-types`
 - Support: built in
-- Reference: https://www.haskell.org/documentation/
 
 Abstract definitions over types.
 
@@ -59,6 +107,13 @@ Quantify over type constructors.
 
 Place universal quantifiers inside argument types.
 
+## Orphan rules
+
+- Feature slug: `orphan-rules`
+- Support: built in
+
+Restrict where implementations for external types can be defined.
+
 ## Phantom parameters
 
 - Feature slug: `phantom-parameters`
@@ -72,3 +127,10 @@ Distinguish types using parameters absent from stored data.
 - Support: built in
 
 Resolve overloaded operations through instances.
+
+## Sealed traits and type classes
+
+- Feature slug: `sealed-traits-and-type-classes`
+- Support: workaround
+
+Restrict trait implementations to the defining module while keeping usage public.

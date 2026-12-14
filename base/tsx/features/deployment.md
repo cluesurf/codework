@@ -2,10 +2,23 @@
 
 Compilation strategies virtual machines targets and binary distribution.
 
+## Just in time compilation
+
+- Feature slug: `just-in-time-compilation`
+- Support: built in
+
+Compile hot execution paths dynamically to native machine code at runtime.
+
+## Source to source transpilation
+
+- Feature slug: `source-to-source-transpilation`
+- Support: built in
+
+Compile into another high-level target language such as JavaScript C or Rust.
+
 ## Native compilation
 
 - Feature slug: `native-compilation`
 - Support: unsupported
-- Reference: https://www.typescriptlang.org/docs/handbook/jsx.html
 
 Compile source code ahead of time into standalone native machine-code executables.

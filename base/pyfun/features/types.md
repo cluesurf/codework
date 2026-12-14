@@ -6,15 +6,20 @@ Static and dynamic typing inference narrowing and type computation.
 
 - Feature slug: `let-polymorphism`
 - Support: built in
-- Reference: https://simontreanor.github.io/Pyfun/
 
 Generalize eligible local definitions for use at several types.
+
+## Local inference
+
+- Feature slug: `local-inference`
+- Support: built in
+
+Infer a binding type from its initializer and context.
 
 ## Null safety
 
 - Feature slug: `null-safety`
 - Support: built in
-- Reference: https://simontreanor.github.io/Pyfun/
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.
 
@@ -22,15 +27,20 @@ Prevent unchecked null dereferences through non-null types or explicit optionals
 
 - Feature slug: `static-typing`
 - Support: built in
-- Reference: https://simontreanor.github.io/Pyfun/
 
 Check expression types before execution.
+
+## Type aliases
+
+- Feature slug: `type-aliases`
+- Support: built in
+
+Give another name to an existing type.
 
 ## Type erasure
 
 - Feature slug: `type-erasure`
 - Support: built in
-- Reference: https://simontreanor.github.io/Pyfun/
 
 Remove selected static type information during translation.
 
@@ -38,7 +48,6 @@ Remove selected static type information during translation.
 
 - Feature slug: `type-inference`
 - Support: built in
-- Reference: https://simontreanor.github.io/Pyfun/
 
 Deduce expression and declaration types without explicit annotations.
 
@@ -46,14 +55,19 @@ Deduce expression and declaration types without explicit annotations.
 
 - Feature slug: `dynamic-typing`
 - Support: unsupported
-- Reference: https://simontreanor.github.io/Pyfun/
 
 Determine applicable operations from values during execution.
+
+## Gradual typing
+
+- Feature slug: `gradual-typing`
+- Support: unsupported
+
+Mix annotated and dynamically checked regions.
 
 ## Nullable types
 
 - Feature slug: `nullable-types`
 - Support: unsupported
-- Reference: https://simontreanor.github.io/Pyfun/
 
 Distinguish references that permit null.

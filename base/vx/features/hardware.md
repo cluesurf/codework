@@ -6,7 +6,6 @@ Assembly registers SIMD vectors GPU shaders and bare-metal control.
 
 - Feature slug: `address-space-qualifiers`
 - Support: built in
-- Reference: https://vxlang.org/docs/
 
 Annotate pointers and variables with global shared uniform or local memory spaces.
 
@@ -14,6 +13,5 @@ Annotate pointers and variables with global shared uniform or local memory space
 
 - Feature slug: `kernel-launches`
 - Support: built in
-- Reference: https://vxlang.org/docs/
 
 Invoke parallel device code with a grid and block shape.

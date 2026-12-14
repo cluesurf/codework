@@ -16,6 +16,13 @@ Parse C headers directly inside the compiler without writing manual FFI bindings
 
 Specify how arguments and results cross a binary boundary.
 
+## Designated entry point
+
+- Feature slug: `designated-entry-point`
+- Support: built in
+
+Begin ordinary executable programs at a named function.
+
 ## Dynamic shared library export
 
 - Feature slug: `dynamic-shared-library-export`
@@ -29,6 +36,13 @@ Compile native modules as C-callable shared libraries for consumption by other h
 - Support: built in
 
 Include external file contents as compile time data.
+
+## External symbol naming
+
+- Feature slug: `external-symbol-naming`
+- Support: built in
+
+Choose a binary symbol independently of a source identifier.
 
 ## Foreign function declarations
 

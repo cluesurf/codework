@@ -6,6 +6,5 @@ Composite structures algebraic sums memory layouts and properties.
 
 - Feature slug: `sum-types`
 - Support: unsupported
-- Reference: https://nusmv.fbk.eu/NuSMV/userman/v26/nusmv.pdf
 
 Combine sums products and recursion into data definitions.

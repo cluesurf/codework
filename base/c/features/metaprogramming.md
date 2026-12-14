@@ -22,3 +22,10 @@ Replace token sequences before ordinary parsing.
 - Support: built in
 
 Combine macro arguments into a new token.
+
+## Hygienic macros
+
+- Feature slug: `hygienic-macros`
+- Support: unsupported
+
+Preserve binding relationships across expansion.

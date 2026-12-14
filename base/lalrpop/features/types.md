@@ -2,11 +2,17 @@
 
 Static and dynamic typing inference narrowing and type computation.
 
+## Local inference
+
+- Feature slug: `local-inference`
+- Support: built in
+
+Infer a binding type from its initializer and context.
+
 ## Null safety
 
 - Feature slug: `null-safety`
 - Support: built in
-- Reference: https://lalrpop.github.io/lalrpop/
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.
 
@@ -14,7 +20,6 @@ Prevent unchecked null dereferences through non-null types or explicit optionals
 
 - Feature slug: `static-typing`
 - Support: built in
-- Reference: https://lalrpop.github.io/lalrpop/
 
 Check expression types before execution.
 
@@ -22,6 +27,5 @@ Check expression types before execution.
 
 - Feature slug: `type-inference`
 - Support: built in
-- Reference: https://lalrpop.github.io/lalrpop/
 
 Deduce expression and declaration types without explicit annotations.

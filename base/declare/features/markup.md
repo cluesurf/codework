@@ -14,7 +14,6 @@ Switch smoothly between prose markup mode and scripting code mode in one file.
 
 - Feature slug: `constraint-and-box-page-layout`
 - Support: built in
-- Reference: https://github.com/davidtemkin/declarelang#readme
 
 Compute line breaks pagination and spatial alignment through formal box-and-glue engines.
 
@@ -22,7 +21,6 @@ Compute line breaks pagination and spatial alignment through formal box-and-glue
 
 - Feature slug: `embedded-ui-markup-syntax`
 - Support: built in
-- Reference: https://github.com/davidtemkin/declarelang#readme
 
 Author declarative view trees inline inside general-purpose application code.
 
@@ -30,6 +28,5 @@ Author declarative view trees inline inside general-purpose application code.
 
 - Feature slug: `hierarchical-element-trees`
 - Support: built in
-- Reference: https://github.com/davidtemkin/declarelang#readme
 
 Represent structured documents as nested tagged elements with named attributes.

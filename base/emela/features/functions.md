@@ -6,15 +6,20 @@ Call protocols closures parameter passing and evaluation order.
 
 - Feature slug: `anonymous-functions`
 - Support: built in
-- Reference: https://docs.emela.dev
 
 Define a function directly inside an expression.
+
+## Call by value
+
+- Feature slug: `call-by-value`
+- Support: built in
+
+Evaluate an argument and pass its value.
 
 ## First class functions
 
 - Feature slug: `first-class-functions`
 - Support: built in
-- Reference: https://docs.emela.dev
 
 Store pass and return callable values.
 
@@ -22,7 +27,6 @@ Store pass and return callable values.
 
 - Feature slug: `higher-order-functions`
 - Support: built in
-- Reference: https://docs.emela.dev
 
 Accept or return functions.
 
@@ -30,7 +34,6 @@ Accept or return functions.
 
 - Feature slug: `named-arguments`
 - Support: built in
-- Reference: https://docs.emela.dev
 
 Identify arguments by parameter name.
 
@@ -38,7 +41,6 @@ Identify arguments by parameter name.
 
 - Feature slug: `nested-functions`
 - Support: built in
-- Reference: https://docs.emela.dev
 
 Declare a named function within another function.
 
@@ -46,6 +48,12 @@ Declare a named function within another function.
 
 - Feature slug: `proper-tail-recursion`
 - Support: built in
-- Reference: https://docs.emela.dev
 
 Guarantee bounded continuation space for tail calls.
+
+## Short circuit logic
+
+- Feature slug: `short-circuit-logic`
+- Support: built in
+
+Skip the right operand when the left decides the result.

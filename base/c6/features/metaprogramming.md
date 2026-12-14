@@ -6,6 +6,5 @@ Macros staging compile-time execution and syntax extension.
 
 - Feature slug: `hygienic-macros`
 - Support: built in
-- Reference: https://github.com/c6lang/c6#readme
 
 Preserve binding relationships across expansion.

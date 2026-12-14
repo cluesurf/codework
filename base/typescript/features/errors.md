@@ -2,6 +2,13 @@
 
 Failure representation propagation cleanup and recovery protocols.
 
+## Exception chaining
+
+- Feature slug: `exception-chaining`
+- Support: built in
+
+Retain the triggering exception on a new failure.
+
 ## Exceptions
 
 - Feature slug: `exceptions`
@@ -9,12 +16,26 @@ Failure representation propagation cleanup and recovery protocols.
 
 Transfer a failure to a dynamically enclosing handler.
 
+## Finally blocks
+
+- Feature slug: `finally-blocks`
+- Support: built in
+
+Run cleanup on normal and exceptional exits.
+
 ## Structured error codes
 
 - Feature slug: `structured-error-codes`
 - Support: built in
 
 Assign stable documented identifiers to compiler and runtime diagnostics.
+
+## Assertions
+
+- Feature slug: `assertions`
+- Support: library
+
+Check a condition at a program point.
 
 ## Typed error propagation
 
@@ -36,3 +57,17 @@ function parsePort(raw: string): PortResult {
   return { ok: true, value: port }
 }
 ```
+
+## Checked exceptions
+
+- Feature slug: `checked-exceptions`
+- Support: unsupported
+
+Require selected exceptions to be declared or handled.
+
+## Result types
+
+- Feature slug: `result-types`
+- Support: unsupported
+
+Represent success and failure as tagged alternatives.

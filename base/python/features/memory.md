@@ -2,6 +2,13 @@
 
 Allocation lifetimes ownership borrowing garbage collection and pointers.
 
+## Automatic reference counting
+
+- Feature slug: `automatic-reference-counting`
+- Support: built in
+
+Insert retains and releases for object lifetimes.
+
 ## Cycle detecting reference counting
 
 - Feature slug: `cycle-detecting-reference-counting`
@@ -35,3 +42,24 @@ Reference counting plus cycle-detecting garbage collector.
 cache: dict[str, int] = {"http": 80, "https": 443}
 # Objects reclaim when reference count reaches zero
 ```
+
+## Manual deallocation
+
+- Feature slug: `manual-deallocation`
+- Support: unsupported
+
+Explicitly release allocated storage.
+
+## Pointer arithmetic
+
+- Feature slug: `pointer-arithmetic`
+- Support: unsupported
+
+Advance a pointer by a number of elements.
+
+## Raw pointers
+
+- Feature slug: `raw-pointers`
+- Support: unsupported
+
+Expose address based access without ordinary reference checks.

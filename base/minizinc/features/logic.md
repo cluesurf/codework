@@ -2,6 +2,13 @@
 
 Unification backtracking constraint solving and nondeterminism.
 
+## Constraint propagation
+
+- Feature slug: `constraint-propagation`
+- Support: built in
+
+Add implied constraints while keeping matched constraints.
+
 ## Decision variables
 
 - Feature slug: `decision-variables`

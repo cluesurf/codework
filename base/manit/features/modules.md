@@ -6,6 +6,12 @@ Namespaces imports module functors and code identity.
 
 - Feature slug: `namespaces`
 - Support: built in
-- Reference: https://github.com/manishthatte/maniTC#readme
 
 Group names under a qualification path.
+
+## Selective imports
+
+- Feature slug: `selective-imports`
+- Support: built in
+
+Bring selected exported names into scope.

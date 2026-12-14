@@ -55,8 +55,9 @@ manual = "https://www.freebasic.net/"
 name = "C"
 family = "systems"
 probe = ["clang", "--version"]
+companions = ["gcc"]
 brew = "llvm"
-apt = "clang"
+apt = ["clang", "gcc"]
 dnf = "clang"
 pacman = "clang"
 winget = "LLVM.LLVM"
@@ -70,6 +71,7 @@ family = "systems"
 probe = ["c3c", "--version"]
 brew = "c3c"
 scoop = "c3"
+linux_installer = "c3"
 manual = "https://c3-lang.org/getting-started/prebuilt-binaries/"
 
 [carbon]
@@ -117,6 +119,7 @@ probe = ["crystal", "--version"]
 brew = "crystal"
 pacman = "crystal"
 scoop = "crystal"
+linux_installer = "crystal"
 manual = "https://crystal-lang.org/install/"
 
 [d]
@@ -135,7 +138,7 @@ name = "Delphi (Free Pascal)"
 family = "systems"
 probe = ["fpc", "-iV"]
 brew = "fpc"
-apt = "fp-compiler"
+apt = "fpc"
 dnf = "fpc"
 pacman = "fpc"
 scoop = "fpc"
@@ -198,6 +201,18 @@ scoop = "gcc"
 choco = "mingw"
 macos_command = ["xcode-select", "--install"]
 
+[gcc]
+name = "GCC"
+family = "systems"
+runtime = true
+probe = ["gcc", "--version"]
+brew = "gcc"
+apt = "gcc"
+dnf = "gcc"
+pacman = "gcc"
+scoop = "gcc"
+choco = "mingw"
+
 [go]
 name = "Go"
 family = "systems"
@@ -230,13 +245,15 @@ manual = "https://harelang.org/installation/"
 name = "Haxe"
 family = "systems"
 probe = ["haxe", "--version"]
+companions = ["java"]
 brew = "haxe"
-apt = "haxe"
+apt = ["haxe", "neko"]
 dnf = "haxe"
 pacman = "haxe"
 winget = "HaxeFoundation.Haxe"
 scoop = "haxe"
 choco = "haxe"
+linux_installer = "haxe"
 
 [inko]
 name = "Inko"
@@ -273,6 +290,7 @@ dnf = "nim"
 pacman = "nim"
 scoop = "nim"
 choco = "nim"
+linux_installer = "nim"
 
 [objective-c]
 name = "Objective-C"
@@ -294,13 +312,14 @@ brew = "odin"
 pacman = "odin"
 winget = "OdinLang.Odin"
 scoop = "odin"
+linux_installer = "odin"
 
 [pascal]
 name = "Pascal (Free Pascal)"
 family = "systems"
 probe = ["fpc", "-iV"]
 brew = "fpc"
-apt = "fp-compiler"
+apt = "fpc"
 dnf = "fpc"
 pacman = "fpc"
 scoop = "fpc"
@@ -319,6 +338,7 @@ winget = "Rustlang.Rustup"
 scoop = "rustup"
 choco = "rustup.install"
 unix_script = "https://sh.rustup.rs"
+unix_script_arguments = ["-y", "--profile", "minimal", "--default-toolchain", "stable"]
 
 [smalltalk]
 name = "Smalltalk (GNU Smalltalk)"
@@ -337,6 +357,7 @@ brew = "swift"
 winget = "Swift.Toolchain"
 scoop = "swift"
 macos_command = ["xcode-select", "--install"]
+linux_installer = "swift"
 manual = "https://www.swift.org/install/"
 
 [term]
@@ -355,6 +376,7 @@ probe = ["v", "version"]
 brew = "vlang"
 pacman = "vlang"
 scoop = "v"
+linux_installer = "v"
 manual = "https://github.com/vlang/v"
 
 [vale]
@@ -403,6 +425,7 @@ pacman = "zig"
 winget = "zig.zig"
 scoop = "zig"
 choco = "zig"
+linux_installer = "zig"
 
 # ==============================================================================
 # managed
@@ -420,11 +443,13 @@ manual = "https://ballerina.io/downloads/"
 name = "Clojure"
 family = "managed"
 probe = ["clojure", "--version"]
+companions = ["java"]
 brew = "clojure"
 apt = "clojure"
 pacman = "clojure"
 scoop = "clojure"
 choco = "clojure"
+linux_installer = "clojure"
 
 [csharp]
 name = "C# (.NET)"
@@ -437,6 +462,7 @@ pacman = "dotnet-sdk"
 winget = "Microsoft.DotNet.SDK.9"
 scoop = "dotnet-sdk"
 choco = "dotnet-sdk"
+linux_installer = "dotnet"
 
 [dart]
 name = "Dart"
@@ -446,6 +472,7 @@ brew = "dart-sdk"
 winget = "Google.DartSDK"
 scoop = "dart"
 choco = "dart-sdk"
+linux_installer = "dart"
 manual = "https://dart.dev/get-dart"
 
 [elixir]
@@ -483,6 +510,7 @@ pacman = "dotnet-sdk"
 winget = "Microsoft.DotNet.SDK.9"
 scoop = "dotnet-sdk"
 choco = "dotnet-sdk"
+linux_installer = "dotnet"
 
 [gdscript]
 name = "GDScript (Godot)"
@@ -499,11 +527,13 @@ choco = "godot"
 name = "Gleam"
 family = "managed"
 probe = ["gleam", "--version"]
+companions = ["erlang"]
 brew = "gleam"
 pacman = "gleam"
 scoop = "gleam"
 choco = "gleam"
 cargo = "gleam"
+linux_installer = "gleam"
 
 [gradle-dsl]
 name = "Gradle DSL"
@@ -520,11 +550,13 @@ choco = "gradle"
 name = "Groovy"
 family = "managed"
 probe = ["groovy", "--version"]
+companions = ["java"]
 brew = "groovy"
 apt = "groovy"
 pacman = "groovy"
 scoop = "groovy"
 choco = "groovy"
+linux_installer = "groovy"
 
 [java]
 name = "Java"
@@ -549,31 +581,38 @@ pacman = "julia"
 winget = "Julialang.Julia"
 scoop = "julia"
 choco = "julia"
+linux_installer = "julia"
 unix_script = "https://install.julialang.org"
+unix_script_arguments = ["-y"]
 
 [kotlin]
 name = "Kotlin"
 family = "managed"
 probe = ["kotlinc", "-version"]
+companions = ["java"]
 brew = "kotlin"
 pacman = "kotlin"
 scoop = "kotlin"
 choco = "kotlinc"
+linux_installer = "kotlin"
 
 [pony]
 name = "Pony"
 family = "managed"
 probe = ["ponyc", "--version"]
 brew = "ponyc"
+linux_installer = "pony"
 manual = "https://github.com/ponylang/ponyup"
 
 [scala]
 name = "Scala (scala-cli)"
 family = "managed"
 probe = ["scala-cli", "version"]
+companions = ["java"]
 brew = "scala-cli"
 winget = "VirtusLab.ScalaCLI"
 scoop = "scala-cli"
+linux_installer = "scala"
 manual = "https://scala-cli.virtuslab.org/install"
 
 [vbnet]
@@ -587,6 +626,7 @@ pacman = "dotnet-sdk"
 winget = "Microsoft.DotNet.SDK.9"
 scoop = "dotnet-sdk"
 choco = "dotnet-sdk"
+linux_installer = "dotnet"
 
 # ==============================================================================
 # scripting
@@ -606,6 +646,7 @@ probe = ["bun", "--version"]
 brew = "oven-sh/bun/bun"
 winget = "Oven-sh.Bun"
 scoop = "bun"
+linux_installer = "bun"
 unix_script = "https://bun.sh/install"
 
 [deno]
@@ -618,7 +659,9 @@ pacman = "deno"
 winget = "DenoLand.Deno"
 scoop = "deno"
 choco = "deno"
+linux_installer = "deno"
 unix_script = "https://deno.land/install.sh"
+unix_script_arguments = ["-y"]
 
 [elm]
 name = "Elm"
@@ -662,11 +705,13 @@ brew = "janet"
 dnf = "janet"
 pacman = "janet-lang"
 scoop = "janet"
+linux_installer = "janet"
 
 [javascript]
 name = "JavaScript (Node.js)"
 family = "scripting"
 probe = ["node", "-v"]
+companions = ["bun", "deno"]
 brew = "node"
 apt = "nodejs"
 dnf = "nodejs"
@@ -770,10 +815,22 @@ probe = ["purs", "--version"]
 brew = "purescript"
 npm = "purescript"
 
+[pypy]
+name = "PyPy (Python 3)"
+family = "scripting"
+runtime = true
+probe = ["pypy3", "--version"]
+brew = "pypy3.10"
+apt = "pypy3"
+dnf = "pypy3"
+pacman = "pypy3"
+scoop = "pypy"
+
 [python]
 name = "Python"
 family = "scripting"
 probe = ["python3", "--version"]
+companions = ["pypy"]
 brew = "python"
 apt = "python3"
 dnf = "python3"
@@ -938,7 +995,7 @@ name = "Forth (Gforth)"
 family = "functional"
 probe = ["gforth", "--version"]
 brew = "gforth"
-apt = "gforth"
+apt = ["gforth", "libtool-bin", "libffi-dev"]
 dnf = "gforth"
 pacman = "gforth"
 scoop = "gforth"
@@ -975,6 +1032,7 @@ name = "Koka"
 family = "functional"
 probe = ["koka", "--version"]
 brew = "koka"
+linux_installer = "koka"
 manual = "https://koka-lang.github.io/koka/doc/book.html#install"
 
 [lisp]
@@ -1056,6 +1114,7 @@ choco = "racket"
 name = "Roc"
 family = "functional"
 probe = ["roc", "version"]
+linux_installer = "roc"
 manual = "https://www.roc-lang.org/install"
 
 [scheme]
@@ -1067,6 +1126,7 @@ apt = "chezscheme"
 dnf = "chez-scheme"
 pacman = "chez-scheme"
 scoop = "chezscheme"
+linux_installer = "chezscheme"
 
 [standard-ml]
 name = "Standard ML (MLton)"
@@ -1074,6 +1134,7 @@ family = "functional"
 probe = ["mlton"]
 brew = "mlton"
 apt = "mlton"
+linux_installer = "mlton"
 manual = "http://mlton.org/Download"
 
 [uiua]
@@ -1087,6 +1148,7 @@ name = "Unison"
 family = "functional"
 probe = ["ucm", "version"]
 brew = "unison"
+linux_installer = "unison"
 manual = "https://www.unison-lang.org/docs/install-instructions/"
 
 # ==============================================================================
@@ -1154,7 +1216,9 @@ brew = "elan-init"
 pacman = "elan-lean"
 winget = "LeanProver.elan"
 scoop = "elan"
-unix_script = "https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh"
+linux_installer = "lean"
+unix_script = "https://elan.lean-lang.org/elan-init.sh"
+unix_script_arguments = ["-y", "--default-toolchain", "leanprover/lean4:stable"]
 
 [maude]
 name = "Maude"
@@ -1938,3 +2002,9 @@ family = "contracts"
 probe = ["vyper", "--version"]
 pipx = "vyper"
 pip = "vyper"
+
+[zed]
+name = "Zed"
+family = "functional"
+probe = ["zedc", "--version"]
+manual = "https://github.com/ZedPL/zedc"

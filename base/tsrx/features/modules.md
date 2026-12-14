@@ -6,14 +6,26 @@ Namespaces imports module functors and code identity.
 
 - Feature slug: `conditional-compilation`
 - Support: built in
-- Reference: https://tsrx.dev/specification
 
 Select definitions using build time predicates.
+
+## Import aliases
+
+- Feature slug: `import-aliases`
+- Support: built in
+
+Choose a local name for an imported binding.
+
+## Reexports
+
+- Feature slug: `reexports`
+- Support: built in
+
+Expose imported definitions through another module.
 
 ## Selective imports
 
 - Feature slug: `selective-imports`
 - Support: built in
-- Reference: https://tsrx.dev/specification
 
 Bring selected exported names into scope.

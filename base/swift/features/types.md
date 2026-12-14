@@ -2,6 +2,27 @@
 
 Static and dynamic typing inference narrowing and type computation.
 
+## Self types
+
+- Feature slug: `self-types`
+- Support: built in
+
+Constrain the receiver required by a reusable trait.
+
+## Bidirectional checking
+
+- Feature slug: `bidirectional-checking`
+- Support: built in
+
+Alternate between synthesizing types and checking expected types.
+
+## Bottom type
+
+- Feature slug: `bottom-type`
+- Support: built in
+
+Classify expressions that never produce a normal value.
+
 ## Checked downcasts
 
 - Feature slug: `checked-downcasts`
@@ -15,6 +36,13 @@ Test runtime compatibility with a narrower type.
 - Support: built in
 
 Infer a binding type from its initializer and context.
+
+## Nominal compatibility
+
+- Feature slug: `nominal-compatibility`
+- Support: built in
+
+Use declared type identity to determine compatibility.
 
 ## Non-null assertions
 
@@ -50,12 +78,26 @@ struct UserPatch {
 }
 ```
 
+## Nullable types
+
+- Feature slug: `nullable-types`
+- Support: built in
+
+Distinguish references that permit null.
+
 ## Optional chaining
 
 - Feature slug: `optional-chaining`
 - Support: built in
 
 Skip a member access when its receiver is absent.
+
+## Recursive types
+
+- Feature slug: `recursive-types`
+- Support: built in
+
+Refer to a type inside its own definition.
 
 ## Static typing
 
@@ -76,6 +118,20 @@ func format(_ target: Endpoint) -> String {
 }
 ```
 
+## Top type
+
+- Feature slug: `top-type`
+- Support: built in
+
+Provide a common supertype for all values in a domain.
+
+## Type aliases
+
+- Feature slug: `type-aliases`
+- Support: built in
+
+Give another name to an existing type.
+
 ## Type inference
 
 - Feature slug: `type-inference`
@@ -88,3 +144,24 @@ Expression and closure type inference with explicit function signatures.
 let ports = [80, 443, 8080]
 let field: PatchField<String> = .set("ada")
 ```
+
+## Unit type
+
+- Feature slug: `unit-type`
+- Support: built in
+
+Represent completion with one uninformative value.
+
+## Implicit conversions
+
+- Feature slug: `implicit-conversions`
+- Support: unsupported
+
+Insert a conversion selected by typing rules.
+
+## Union types
+
+- Feature slug: `union-types`
+- Support: unsupported
+
+Accept values from any listed alternative.

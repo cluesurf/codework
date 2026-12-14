@@ -2,26 +2,79 @@
 
 Static and dynamic typing inference narrowing and type computation.
 
+## Zero sized types
+
+- Feature slug: `zero-sized-types`
+- Support: built in
+
+Represent compile-time markers and unit payloads with zero runtime storage footprint.
+
+## Bottom type
+
+- Feature slug: `bottom-type`
+- Support: built in
+
+Classify expressions that never produce a normal value.
+
+## Implicit conversions
+
+- Feature slug: `implicit-conversions`
+- Support: built in
+
+Insert a conversion selected by typing rules.
+
+## Local inference
+
+- Feature slug: `local-inference`
+- Support: built in
+
+Infer a binding type from its initializer and context.
+
+## Nominal compatibility
+
+- Feature slug: `nominal-compatibility`
+- Support: built in
+
+Use declared type identity to determine compatibility.
+
+## Recursive types
+
+- Feature slug: `recursive-types`
+- Support: built in
+
+Refer to a type inside its own definition.
+
 ## Static typing
 
 - Feature slug: `static-typing`
 - Support: built in
-- Reference: https://docs.modular.com/mojo/manual/
 
 Check expression types before execution.
+
+## Type aliases
+
+- Feature slug: `type-aliases`
+- Support: built in
+
+Give another name to an existing type.
 
 ## Type inference
 
 - Feature slug: `type-inference`
 - Support: built in
-- Reference: https://docs.modular.com/mojo/manual/
 
 Deduce expression and declaration types without explicit annotations.
+
+## Unit type
+
+- Feature slug: `unit-type`
+- Support: built in
+
+Represent completion with one uninformative value.
 
 ## Null safety
 
 - Feature slug: `null-safety`
 - Support: library
-- Reference: https://docs.modular.com/mojo/manual/
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.

@@ -16,3 +16,10 @@ Compute exact program derivatives automatically through compiler-generated trans
 - Support: built in
 
 Generate reverse-mode gradient kernels directly inside graphics and compute shaders.
+
+## Parallel loops
+
+- Feature slug: `parallel-loops`
+- Support: library
+
+Specify iterations eligible for simultaneous execution.

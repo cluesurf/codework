@@ -1,0 +1,24 @@
+# Jakt Interoperability
+
+FFI calling conventions ABI compatibility reflection and runtime hosting.
+
+## Direct C header import
+
+- Feature slug: `direct-c-header-import`
+- Support: built in
+
+Parse C headers directly inside the compiler without writing manual FFI bindings.
+
+## Designated entry point
+
+- Feature slug: `designated-entry-point`
+- Support: built in
+
+Begin ordinary executable programs at a named function.
+
+## Foreign function declarations
+
+- Feature slug: `foreign-function-declarations`
+- Support: built in
+
+Declare procedures supplied using an external calling convention.

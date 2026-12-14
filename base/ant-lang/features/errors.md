@@ -6,7 +6,6 @@ Failure representation propagation cleanup and recovery protocols.
 
 - Feature slug: `deferred-statements`
 - Support: built in
-- Reference: https://github.com/ant-src/ant#readme
 
 Schedule cleanup for scope or function exit.
 
@@ -14,15 +13,20 @@ Schedule cleanup for scope or function exit.
 
 - Feature slug: `error-values`
 - Support: built in
-- Reference: https://github.com/ant-src/ant#readme
 
 Propagate failures through ordinary formula values.
+
+## Propagation operator
+
+- Feature slug: `propagation-operator`
+- Support: built in
+
+Unwrap success or return a failure early.
 
 ## Result types
 
 - Feature slug: `result-types`
 - Support: built in
-- Reference: https://github.com/ant-src/ant#readme
 
 Represent success and failure as tagged alternatives.
 
@@ -30,6 +34,12 @@ Represent success and failure as tagged alternatives.
 
 - Feature slug: `error-propagation`
 - Support: built in
-- Reference: https://github.com/ant-src/ant#readme
 
 Track recoverable failure types explicitly across function call boundaries.
+
+## Exceptions
+
+- Feature slug: `exceptions`
+- Support: unsupported
+
+Transfer a failure to a dynamically enclosing handler.

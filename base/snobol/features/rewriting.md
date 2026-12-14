@@ -16,9 +16,30 @@ Commit captured text only if the larger match succeeds.
 
 Build reusable matching objects using ordinary expressions.
 
+## Nonstandard evaluation
+
+- Feature slug: `nonstandard-evaluation`
+- Support: built in
+
+Capture and inspect an argument expression before forcing it.
+
 ## Pattern fences
 
 - Feature slug: `pattern-fences`
 - Support: built in
 
 Block reconsideration of earlier matching choices.
+
+## Capture groups
+
+- Feature slug: `capture-groups`
+- Support: built in
+
+Bind parts of a text match for later use.
+
+## Recursive regexes
+
+- Feature slug: `recursive-regexes`
+- Support: built in
+
+Invoke a regex subpattern recursively.

@@ -6,14 +6,26 @@ Classes inheritance traits prototypes and dynamic dispatch.
 
 - Feature slug: `classes`
 - Support: built in
-- Reference: https://github.com/echolang/echo#readme
 
 Define a shared blueprint for instances.
+
+## Constructors
+
+- Feature slug: `constructors`
+- Support: built in
+
+Establish initial object state at creation.
 
 ## Interfaces
 
 - Feature slug: `interfaces`
 - Support: built in
-- Reference: https://github.com/echolang/echo#readme
 
 Declare a contract implemented by concrete types.
+
+## Private fields
+
+- Feature slug: `private-fields`
+- Support: built in
+
+Limit field access to a declaring context.

@@ -54,6 +54,13 @@ Construct string types by interpolating other types.
 
 Represent a variable sequence of types in tuple positions.
 
+## Bidirectional checking
+
+- Feature slug: `bidirectional-checking`
+- Support: built in
+
+Alternate between synthesizing types and checking expected types.
+
 ## Bottom type
 
 - Feature slug: `bottom-type`
@@ -61,12 +68,12 @@ Represent a variable sequence of types in tuple positions.
 
 Classify expressions that never produce a normal value.
 
-## Branded nominal types
+## Duck typing
 
-- Feature slug: `branded-nominal-types`
+- Feature slug: `duck-typing`
 - Support: built in
 
-Distinguish structurally identical primitives through zero-cost nominal tags.
+Attempt an operation without requiring declared conformance.
 
 ## Exact closed record types
 
@@ -81,6 +88,20 @@ Reject unexpected extra fields when matching structural record types.
 - Support: built in
 
 Refine known types along branches of control flow.
+
+## Gradual typing
+
+- Feature slug: `gradual-typing`
+- Support: built in
+
+Mix annotated and dynamically checked regions.
+
+## Implicit conversions
+
+- Feature slug: `implicit-conversions`
+- Support: built in
+
+Insert a conversion selected by typing rules.
 
 ## Indexed access types
 
@@ -102,6 +123,20 @@ Require several type constraints simultaneously.
 - Support: built in
 
 Use a particular literal as a type.
+
+## Local inference
+
+- Feature slug: `local-inference`
+- Support: built in
+
+Infer a binding type from its initializer and context.
+
+## Non-null assertions
+
+- Feature slug: `non-null-assertions`
+- Support: built in
+
+Treat an optional value as present at an explicit use.
 
 ## Null coalescing
 
@@ -130,6 +165,13 @@ type UserPatch = {
 ```
 
 Tradeoff: Requires enabling exactOptionalPropertyTypes in tsconfig because default mode blurs missing and undefined.
+
+## Nullable types
+
+- Feature slug: `nullable-types`
+- Support: built in
+
+Distinguish references that permit null.
 
 ## Optional chaining
 
@@ -224,3 +266,17 @@ Let a user defined test narrow a value in callers.
 - Support: built in
 
 Accept values from any listed alternative.
+
+## Unit type
+
+- Feature slug: `unit-type`
+- Support: built in
+
+Represent completion with one uninformative value.
+
+## Branded nominal types
+
+- Feature slug: `branded-nominal-types`
+- Support: workaround
+
+Distinguish structurally identical primitives through zero-cost nominal tags.

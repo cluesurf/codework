@@ -2,11 +2,17 @@
 
 Static and dynamic typing inference narrowing and type computation.
 
+## Nominal compatibility
+
+- Feature slug: `nominal-compatibility`
+- Support: built in
+
+Use declared type identity to determine compatibility.
+
 ## Null safety
 
 - Feature slug: `null-safety`
 - Support: built in
-- Reference: https://veralang.dev/llms.txt
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.
 
@@ -14,14 +20,26 @@ Prevent unchecked null dereferences through non-null types or explicit optionals
 
 - Feature slug: `static-typing`
 - Support: built in
-- Reference: https://veralang.dev/llms.txt
 
 Check expression types before execution.
+
+## Unit type
+
+- Feature slug: `unit-type`
+- Support: built in
+
+Represent completion with one uninformative value.
 
 ## Type inference
 
 - Feature slug: `type-inference`
 - Support: workaround
-- Reference: https://veralang.dev/llms.txt
 
 Deduce expression and declaration types without explicit annotations.
+
+## Dynamic typing
+
+- Feature slug: `dynamic-typing`
+- Support: unsupported
+
+Determine applicable operations from values during execution.

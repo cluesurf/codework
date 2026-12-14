@@ -6,14 +6,19 @@ Namespaces imports module functors and code identity.
 
 - Feature slug: `import-aliases`
 - Support: built in
-- Reference: https://github.com/richiemcilroy/Tov#readme
 
 Choose a local name for an imported binding.
+
+## Reexports
+
+- Feature slug: `reexports`
+- Support: built in
+
+Expose imported definitions through another module.
 
 ## Selective imports
 
 - Feature slug: `selective-imports`
 - Support: built in
-- Reference: https://github.com/richiemcilroy/Tov#readme
 
 Bring selected exported names into scope.

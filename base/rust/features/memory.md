@@ -85,13 +85,6 @@ Track allocation identity alongside raw addresses to eliminate pointer-integer a
 
 Reserve some mutable borrows before activating exclusive access.
 
-## Arena and bump allocation
-
-- Feature slug: `arena-and-bump-allocation`
-- Support: built in
-
-Allocate many temporary objects linearly and reclaim them together in constant time.
-
 ## Atomic memory ordering
 
 - Feature slug: `atomic-memory-ordering`
@@ -141,12 +134,26 @@ Transfer a resource through a value operation.
 
 End loans according to control flow and actual uses.
 
+## Pointer arithmetic
+
+- Feature slug: `pointer-arithmetic`
+- Support: built in
+
+Advance a pointer by a number of elements.
+
 ## Raw pointers
 
 - Feature slug: `raw-pointers`
 - Support: built in
 
 Expose address based access without ordinary reference checks.
+
+## Resource scopes
+
+- Feature slug: `resource-scopes`
+- Support: built in
+
+Tie acquisition and release to a lexical construct.
 
 ## Shared borrowing
 
@@ -169,9 +176,51 @@ Borrow disjoint fields of one struct mutably at the same time.
 
 Mark code allowed to perform operations outside static guarantees.
 
+## Volatile access
+
+- Feature slug: `volatile-access`
+- Support: built in
+
+Designate accesses requiring implementation defined observable treatment.
+
 ## Zero copy slices and spans
 
 - Feature slug: `zero-copy-slices-and-spans`
 - Support: built in
 
 View contiguous memory buffers with bounds safety and zero copying.
+
+## Arena and bump allocation
+
+- Feature slug: `arena-and-bump-allocation`
+- Support: library
+
+Allocate many temporary objects linearly and reclaim them together in constant time.
+
+## Automatic reference counting
+
+- Feature slug: `automatic-reference-counting`
+- Support: library
+
+Insert retains and releases for object lifetimes.
+
+## Copy on write
+
+- Feature slug: `copy-on-write`
+- Support: library
+
+Share backing storage until a mutation requires separation.
+
+## Manual deallocation
+
+- Feature slug: `manual-deallocation`
+- Support: unsupported
+
+Explicitly release allocated storage.
+
+## Tracing collection
+
+- Feature slug: `tracing-collection`
+- Support: unsupported
+
+Reclaim objects unreachable from runtime roots.

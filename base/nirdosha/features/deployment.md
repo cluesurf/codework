@@ -6,7 +6,6 @@ Compilation strategies virtual machines targets and binary distribution.
 
 - Feature slug: `native-compilation`
 - Support: built in
-- Reference: https://github.com/kannamma-labs/nirdosha/wiki
 
 Compile source code ahead of time into standalone native machine-code executables.
 
@@ -14,6 +13,12 @@ Compile source code ahead of time into standalone native machine-code executable
 
 - Feature slug: `single-static-binary-distribution`
 - Support: built in
-- Reference: https://github.com/kannamma-labs/nirdosha/wiki
 
 Ship a self-contained executable requiring no external runtime or shared libraries.
+
+## WebAssembly compilation
+
+- Feature slug: `webassembly-target`
+- Support: unsupported
+
+Compile modules directly to portable WebAssembly binaries for browsers and WASI.

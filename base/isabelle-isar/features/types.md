@@ -2,11 +2,24 @@
 
 Static and dynamic typing inference narrowing and type computation.
 
+## Let polymorphism
+
+- Feature slug: `let-polymorphism`
+- Support: built in
+
+Generalize eligible local definitions for use at several types.
+
+## Nominal compatibility
+
+- Feature slug: `nominal-compatibility`
+- Support: built in
+
+Use declared type identity to determine compatibility.
+
 ## Null safety
 
 - Feature slug: `null-safety`
 - Support: built in
-- Reference: https://isabelle.in.tum.de/doc/isar-ref.pdf
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.
 
@@ -14,7 +27,6 @@ Prevent unchecked null dereferences through non-null types or explicit optionals
 
 - Feature slug: `static-typing`
 - Support: built in
-- Reference: https://isabelle.in.tum.de/doc/isar-ref.pdf
 
 Check expression types before execution.
 
@@ -22,6 +34,5 @@ Check expression types before execution.
 
 - Feature slug: `type-inference`
 - Support: built in
-- Reference: https://isabelle.in.tum.de/doc/isar-ref.pdf
 
 Deduce expression and declaration types without explicit annotations.

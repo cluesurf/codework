@@ -2,6 +2,20 @@
 
 Classes inheritance traits prototypes and dynamic dispatch.
 
+## Classes
+
+- Feature slug: `classes`
+- Support: built in
+
+Define a shared blueprint for instances.
+
+## Constructors
+
+- Feature slug: `constructors`
+- Support: built in
+
+Establish initial object state at creation.
+
 ## Descriptors
 
 - Feature slug: `descriptors`
@@ -37,9 +51,30 @@ Linearize ancestors to determine lookup precedence.
 
 Derive a class from several bases.
 
+## Open classes
+
+- Feature slug: `open-classes`
+- Support: built in
+
+Add methods to an existing class after its definition.
+
 ## Property interception
 
 - Feature slug: `property-interception`
 - Support: built in
 
 Customize dynamic field lookup or assignment.
+
+## Abstract methods
+
+- Feature slug: `abstract-methods`
+- Support: library
+
+Require subclasses to implement a declared operation.
+
+## Private fields
+
+- Feature slug: `private-fields`
+- Support: workaround
+
+Limit field access to a declaring context.

@@ -1,0 +1,24 @@
+# Inko Interoperability
+
+FFI calling conventions ABI compatibility reflection and runtime hosting.
+
+## Designated entry point
+
+- Feature slug: `designated-entry-point`
+- Support: built in
+
+Begin ordinary executable programs at a named function.
+
+## Foreign function declarations
+
+- Feature slug: `foreign-function-declarations`
+- Support: built in
+
+Declare procedures supplied using an external calling convention.
+
+## Layout compatibility
+
+- Feature slug: `layout-compatibility`
+- Support: built in
+
+Request a record layout compatible with a foreign ABI.

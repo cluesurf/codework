@@ -6,6 +6,12 @@ Namespaces imports module functors and code identity.
 
 - Feature slug: `reexports`
 - Support: built in
-- Reference: https://github.com/lxsmnsyc/narra#readme
 
 Expose imported definitions through another module.
+
+## Selective imports
+
+- Feature slug: `selective-imports`
+- Support: built in
+
+Bring selected exported names into scope.

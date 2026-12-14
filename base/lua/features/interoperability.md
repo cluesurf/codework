@@ -15,3 +15,24 @@ Arrange execution of cleanup logic when objects become collectible.
 - Support: built in
 
 Embed the language interpreter directly inside a host application with a small C API.
+
+## Shebang convention
+
+- Feature slug: `shebang-convention`
+- Support: built in
+
+Select an interpreter through a leading script line on supporting hosts.
+
+## Top level statements
+
+- Feature slug: `top-level-statements`
+- Support: built in
+
+Execute file level instructions without a user written entry function.
+
+## Foreign function declarations
+
+- Feature slug: `foreign-function-declarations`
+- Support: library
+
+Declare procedures supplied using an external calling convention.

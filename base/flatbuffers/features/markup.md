@@ -16,6 +16,13 @@ Read structured binary messages directly from memory buffers with no parsing ste
 
 Define compact typed message encodings with generated multi-language serializers.
 
+## Document schema validation
+
+- Feature slug: `document-schema-validation`
+- Support: built in
+
+Validate tree structure element order and value types against formal grammars.
+
 ## Forward compatible schema evolution
 
 - Feature slug: `forward-compatible-schema-evolution`

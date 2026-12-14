@@ -2,17 +2,23 @@
 
 Allocation lifetimes ownership borrowing garbage collection and pointers.
 
-## Memory safety without GC
-
-- Feature slug: `memory-safety`
-- Support: built in
-- Reference: https://people.inf.ethz.ch/wirth/Oberon/Oberon07.Report.pdf
-
-Guarantee spatial and temporal memory safety statically without tracing collection.
-
 ## Tracing collection
 
 - Feature slug: `tracing-collection`
 - Support: built in
 
 Reclaim objects unreachable from runtime roots.
+
+## Unsafe blocks
+
+- Feature slug: `unsafe-blocks`
+- Support: workaround
+
+Mark code allowed to perform operations outside static guarantees.
+
+## Memory safety without GC
+
+- Feature slug: `memory-safety`
+- Support: unsupported
+
+Guarantee spatial and temporal memory safety statically without tracing collection.

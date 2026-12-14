@@ -2,6 +2,13 @@
 
 Allocation lifetimes ownership borrowing garbage collection and pointers.
 
+## Deterministic destruction
+
+- Feature slug: `deterministic-destruction`
+- Support: built in
+
+Run destruction logic when an owned value leaves its lifetime.
+
 ## Manual deallocation
 
 - Feature slug: `manual-deallocation`
@@ -9,10 +16,16 @@ Allocation lifetimes ownership borrowing garbage collection and pointers.
 
 Explicitly release allocated storage.
 
+## Raw pointers
+
+- Feature slug: `raw-pointers`
+- Support: built in
+
+Expose address based access without ordinary reference checks.
+
 ## Memory safety without GC
 
 - Feature slug: `memory-safety`
 - Support: unsupported
-- Reference: https://www.gnu.org/software/bison/manual/
 
 Guarantee spatial and temporal memory safety statically without tracing collection.

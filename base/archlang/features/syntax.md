@@ -6,7 +6,6 @@ Source grammar delimiters identifiers operators and notation.
 
 - Feature slug: `brace-delimited-blocks`
 - Support: built in
-- Reference: https://archlang.uk/
 
 Group statements and declarations with explicit curly braces.
 
@@ -14,7 +13,6 @@ Group statements and declarations with explicit curly braces.
 
 - Feature slug: `contextual-keywords`
 - Support: built in
-- Reference: https://archlang.uk/
 
 Reserve a word only in specific syntactic positions.
 
@@ -22,7 +20,6 @@ Reserve a word only in specific syntactic positions.
 
 - Feature slug: `line-comments`
 - Support: built in
-- Reference: https://archlang.uk/
 
 Ignore text through the end of a line.
 
@@ -30,6 +27,12 @@ Ignore text through the end of a line.
 
 - Feature slug: `optional-semicolons`
 - Support: built in
-- Reference: https://archlang.uk/
 
 Allow statement terminators to be omitted at line boundaries.
+
+## Significant indentation
+
+- Feature slug: `significant-indentation`
+- Support: unsupported
+
+Use indentation to delimit blocks.

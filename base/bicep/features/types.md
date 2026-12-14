@@ -2,26 +2,93 @@
 
 Static and dynamic typing inference narrowing and type computation.
 
+## Exact closed record types
+
+- Feature slug: `exact-closed-record-types`
+- Support: built in
+
+Reject unexpected extra fields when matching structural record types.
+
+## Literal types
+
+- Feature slug: `literal-types`
+- Support: built in
+
+Use a particular literal as a type.
+
+## Non-empty and bounded numeric types
+
+- Feature slug: `non-empty-and-bounded-numeric-types`
+- Support: built in
+
+Constrain integer ranges or non-empty intervals directly within declared types.
+
+## Non-null assertions
+
+- Feature slug: `non-null-assertions`
+- Support: built in
+
+Treat an optional value as present at an explicit use.
+
+## Null coalescing
+
+- Feature slug: `null-coalescing`
+- Support: built in
+
+Provide a fallback specifically for absence.
+
 ## Null safety
 
 - Feature slug: `null-safety`
 - Support: built in
-- Reference: https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.
+
+## Nullable types
+
+- Feature slug: `nullable-types`
+- Support: built in
+
+Distinguish references that permit null.
+
+## Optional chaining
+
+- Feature slug: `optional-chaining`
+- Support: built in
+
+Skip a member access when its receiver is absent.
 
 ## Static typing
 
 - Feature slug: `static-typing`
 - Support: built in
-- Reference: https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/
 
 Check expression types before execution.
+
+## Structural compatibility
+
+- Feature slug: `structural-compatibility`
+- Support: built in
+
+Compare available members to decide compatibility.
+
+## Type aliases
+
+- Feature slug: `type-aliases`
+- Support: built in
+
+Give another name to an existing type.
 
 ## Type inference
 
 - Feature slug: `type-inference`
 - Support: built in
-- Reference: https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/
 
 Deduce expression and declaration types without explicit annotations.
+
+## Union types
+
+- Feature slug: `union-types`
+- Support: built in
+
+Accept values from any listed alternative.

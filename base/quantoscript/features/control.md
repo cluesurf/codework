@@ -6,15 +6,20 @@ Branching loops early exits generators coroutines and continuations.
 
 - Feature slug: `conditional-statements`
 - Support: built in
-- Reference: https://github.com/PySudo/QuantoScript#readme
 
 Select a statement block based on a test.
+
+## Continue
+
+- Feature slug: `continue`
+- Support: built in
+
+Skip the remainder of the current iteration.
 
 ## Counted loops
 
 - Feature slug: `counted-loops`
 - Support: built in
-- Reference: https://github.com/PySudo/QuantoScript#readme
 
 Iterate a control variable through numeric bounds.
 
@@ -22,14 +27,19 @@ Iterate a control variable through numeric bounds.
 
 - Feature slug: `early-return`
 - Support: built in
-- Reference: https://github.com/PySudo/QuantoScript#readme
 
 Leave a function before the final statement.
+
+## Iterator loops
+
+- Feature slug: `iterator-loops`
+- Support: built in
+
+Consume elements through an iteration protocol.
 
 ## Pretest loops
 
 - Feature slug: `pretest-loops`
 - Support: built in
-- Reference: https://github.com/PySudo/QuantoScript#readme
 
 Check the condition before each iteration.

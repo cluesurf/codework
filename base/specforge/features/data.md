@@ -6,7 +6,6 @@ Composite structures algebraic sums memory layouts and properties.
 
 - Feature slug: `records`
 - Support: built in
-- Reference: https://github.com/leaderiop/SpecForge#readme
 
 Group named fields in one value.
 
@@ -14,7 +13,6 @@ Group named fields in one value.
 
 - Feature slug: `sum-types`
 - Support: unsupported
-- Reference: https://github.com/leaderiop/SpecForge#readme
 
 Combine sums products and recursion into data definitions.
 
@@ -22,6 +20,5 @@ Combine sums products and recursion into data definitions.
 
 - Feature slug: `mutable-references`
 - Support: unsupported
-- Reference: https://github.com/leaderiop/SpecForge#readme
 
 Store replaceable data in an explicit cell.

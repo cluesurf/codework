@@ -2,12 +2,19 @@
 
 Source grammar delimiters identifiers operators and notation.
 
-## Brace delimited blocks
+## Escaped identifiers
 
-- Feature slug: `brace-delimited-blocks`
+- Feature slug: `escaped-identifiers`
 - Support: built in
 
-Group statements and declarations with explicit curly braces.
+Allow keywords to serve as names using special delimiters.
+
+## Explicit line continuation
+
+- Feature slug: `explicit-line-continuation`
+- Support: built in
+
+Escape a newline to keep reading the statement.
 
 ## Line comments
 
@@ -15,3 +22,24 @@ Group statements and declarations with explicit curly braces.
 - Support: built in
 
 Ignore text through the end of a line.
+
+## Trailing commas
+
+- Feature slug: `trailing-commas`
+- Support: built in
+
+Permit a final comma after the last item in lists parameters and records.
+
+## Unicode identifiers
+
+- Feature slug: `unicode-identifiers`
+- Support: built in
+
+Allow letters outside ASCII in names.
+
+## Brace delimited blocks
+
+- Feature slug: `brace-delimited-blocks`
+- Support: unsupported
+
+Group statements and declarations with explicit curly braces.

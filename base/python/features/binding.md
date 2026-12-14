@@ -16,6 +16,13 @@ Bind a result within a larger expression.
 
 Ignore an unused value or binding explicitly with a dedicated placeholder name.
 
+## Compound assignment
+
+- Feature slug: `compound-assignment`
+- Support: built in
+
+Combine an operation and assignment with a single evaluation of the target location.
+
 ## Destructuring
 
 - Feature slug: `destructuring`
@@ -29,6 +36,13 @@ Bind component names from a structured value.
 - Support: built in
 
 Share a local binding across blocks of a function.
+
+## Lexical scope
+
+- Feature slug: `lexical-scope`
+- Support: built in
+
+Resolve free names using surrounding source scopes.
 
 ## Nonlocal rebinding
 
@@ -51,12 +65,40 @@ Evaluate right sides before writing multiple destinations.
 
 Collect unmatched elements in one binding.
 
+## Scope extrusion by closure
+
+- Feature slug: `scope-extrusion-by-closure`
+- Support: built in
+
+Keep captured bindings reachable after their defining call returns.
+
 ## Variable assignment
 
 - Feature slug: `variable-assignment`
 - Support: built in
 
 Replace the current value of a mutable binding.
+
+## Block scope
+
+- Feature slug: `block-scope`
+- Support: unsupported
+
+Limit a binding to a syntactic block.
+
+## Constant declarations
+
+- Feature slug: `constant-declarations`
+- Support: unsupported
+
+Associate a name with a compile time constant.
+
+## Immutable bindings
+
+- Feature slug: `immutable-bindings`
+- Support: unsupported
+
+Forbid reassignment of a bound name.
 
 ## Immutable bindings by default
 

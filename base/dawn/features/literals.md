@@ -2,11 +2,17 @@
 
 Source representations for text strings numbers bytes and symbols.
 
+## Character literals
+
+- Feature slug: `character-literals`
+- Support: built in
+
+Represent one character or code unit as a distinct value.
+
 ## String interpolation
 
 - Feature slug: `string-interpolation`
 - Support: built in
-- Reference: https://github.com/dawnop/dawn-lang#readme
 
 Evaluate expressions inside text.
 
@@ -14,6 +20,12 @@ Evaluate expressions inside text.
 
 - Feature slug: `string-literals`
 - Support: built in
-- Reference: https://github.com/dawnop/dawn-lang#readme
 
 Write text directly in a program.
+
+## Null literal
+
+- Feature slug: `null-literal`
+- Support: unsupported
+
+Express absence through a dedicated literal.

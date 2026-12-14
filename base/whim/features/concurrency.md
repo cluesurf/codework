@@ -6,7 +6,6 @@ Processes actors channels async tasks transactions and distribution.
 
 - Feature slug: `async-functions`
 - Support: built in
-- Reference: https://whim.sh/usage/getting-started.html
 
 Define computations that may suspend while awaiting results.
 
@@ -14,6 +13,12 @@ Define computations that may suspend while awaiting results.
 
 - Feature slug: `fibers`
 - Support: built in
-- Reference: https://whim.sh/usage/getting-started.html
 
 Explicitly suspend and resume cooperating execution contexts.
+
+## Structured concurrency
+
+- Feature slug: `structured-concurrency`
+- Support: built in
+
+Tie child tasks to a lexical parent lifetime.

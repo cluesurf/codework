@@ -6,7 +6,6 @@ Failure representation propagation cleanup and recovery protocols.
 
 - Feature slug: `error-values`
 - Support: built in
-- Reference: https://github.com/regrevia/Revia#readme
 
 Propagate failures through ordinary formula values.
 
@@ -14,6 +13,19 @@ Propagate failures through ordinary formula values.
 
 - Feature slug: `result-types`
 - Support: built in
-- Reference: https://github.com/regrevia/Revia#readme
 
 Represent success and failure as tagged alternatives.
+
+## Typed error propagation
+
+- Feature slug: `error-propagation`
+- Support: built in
+
+Track recoverable failure types explicitly across function call boundaries.
+
+## Exceptions
+
+- Feature slug: `exceptions`
+- Support: unsupported
+
+Transfer a failure to a dynamically enclosing handler.

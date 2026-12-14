@@ -13,7 +13,6 @@ Determine applicable operations from values during execution.
 
 - Feature slug: `null-safety`
 - Support: workaround
-- Reference: https://www.cs.utexas.edu/~moore/acl2/manuals/current/manual/
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.
 
@@ -21,7 +20,6 @@ Prevent unchecked null dereferences through non-null types or explicit optionals
 
 - Feature slug: `static-typing`
 - Support: workaround
-- Reference: https://www.cs.utexas.edu/~moore/acl2/manuals/current/manual/
 
 Check expression types before execution.
 
@@ -29,6 +27,5 @@ Check expression types before execution.
 
 - Feature slug: `type-inference`
 - Support: unsupported
-- Reference: https://www.cs.utexas.edu/~moore/acl2/manuals/current/manual/
 
 Deduce expression and declaration types without explicit annotations.

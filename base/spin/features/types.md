@@ -2,11 +2,17 @@
 
 Static and dynamic typing inference narrowing and type computation.
 
+## Nominal compatibility
+
+- Feature slug: `nominal-compatibility`
+- Support: built in
+
+Use declared type identity to determine compatibility.
+
 ## Static typing
 
 - Feature slug: `static-typing`
 - Support: built in
-- Reference: https://spinroot.com/spin/Man/index.html
 
 Check expression types before execution.
 
@@ -14,7 +20,6 @@ Check expression types before execution.
 
 - Feature slug: `null-safety`
 - Support: unsupported
-- Reference: https://spinroot.com/spin/Man/index.html
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.
 
@@ -22,6 +27,5 @@ Prevent unchecked null dereferences through non-null types or explicit optionals
 
 - Feature slug: `type-inference`
 - Support: unsupported
-- Reference: https://spinroot.com/spin/Man/index.html
 
 Deduce expression and declaration types without explicit annotations.

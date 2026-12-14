@@ -10,11 +10,17 @@ Numeric types precision overflow modes arithmetic and units.
 
 Check dimensional consistency through static annotations.
 
+## Arbitrary precision integers
+
+- Feature slug: `arbitrary-precision-integers`
+- Support: built in
+
+Grow integer storage to preserve exact results.
+
 ## Boolean values
 
 - Feature slug: `boolean-values`
 - Support: built in
-- Reference: https://simontreanor.github.io/Pyfun/
 
 Represent truth and falsity as distinct values.
 
@@ -22,6 +28,5 @@ Represent truth and falsity as distinct values.
 
 - Feature slug: `floating-point-numbers`
 - Support: built in
-- Reference: https://simontreanor.github.io/Pyfun/
 
 Represent approximate values with a significand and exponent.

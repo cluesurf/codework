@@ -13,7 +13,6 @@ Determine applicable operations from values during execution.
 
 - Feature slug: `static-typing`
 - Support: workaround
-- Reference: https://www.erlang.org/doc/
 
 Check expression types before execution.
 
@@ -21,14 +20,19 @@ Check expression types before execution.
 
 - Feature slug: `type-inference`
 - Support: workaround
-- Reference: https://www.erlang.org/doc/
 
 Deduce expression and declaration types without explicit annotations.
+
+## Union types
+
+- Feature slug: `union-types`
+- Support: workaround
+
+Accept values from any listed alternative.
 
 ## Null safety
 
 - Feature slug: `null-safety`
 - Support: unsupported
-- Reference: https://www.erlang.org/doc/
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.

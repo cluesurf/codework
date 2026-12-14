@@ -51,6 +51,27 @@ View contiguous memory buffers with bounds safety and zero copying.
 
 Initialize every variable to a deterministic zero value unless explicitly assigned.
 
+## Atomic memory ordering
+
+- Feature slug: `atomic-memory-ordering`
+- Support: library
+
+Specify ordering constraints on concurrent atomic operations.
+
+## Raw pointers
+
+- Feature slug: `raw-pointers`
+- Support: library
+
+Expose address based access without ordinary reference checks.
+
+## Unsafe blocks
+
+- Feature slug: `unsafe-blocks`
+- Support: library
+
+Mark code allowed to perform operations outside static guarantees.
+
 ## Memory safety without GC
 
 - Feature slug: `memory-safety`
@@ -64,3 +85,17 @@ func newEntry(key string) *CacheEntry[string, int] {
 	return &CacheEntry[string, int]{Key: key, Value: 1}
 }
 ```
+
+## Manual deallocation
+
+- Feature slug: `manual-deallocation`
+- Support: unsupported
+
+Explicitly release allocated storage.
+
+## Pointer arithmetic
+
+- Feature slug: `pointer-arithmetic`
+- Support: unsupported
+
+Advance a pointer by a number of elements.

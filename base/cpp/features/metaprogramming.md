@@ -9,6 +9,13 @@ Macros staging compile-time execution and syntax extension.
 
 Discard a branch before checking dependent operations in a specialization.
 
+## Compile time execution
+
+- Feature slug: `compile-time-execution`
+- Support: built in
+
+Run ordinary language computations during compilation.
+
 ## Stringification
 
 - Feature slug: `stringification`
@@ -29,3 +36,10 @@ Replace token sequences before ordinary parsing.
 - Support: built in
 
 Combine macro arguments into a new token.
+
+## Hygienic macros
+
+- Feature slug: `hygienic-macros`
+- Support: unsupported
+
+Preserve binding relationships across expansion.

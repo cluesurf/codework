@@ -6,7 +6,6 @@ Source grammar delimiters identifiers operators and notation.
 
 - Feature slug: `brace-delimited-blocks`
 - Support: built in
-- Reference: https://www.gss-lang.dev/docs
 
 Group statements and declarations with explicit curly braces.
 
@@ -14,7 +13,6 @@ Group statements and declarations with explicit curly braces.
 
 - Feature slug: `kebab-case-identifiers`
 - Support: built in
-- Reference: https://www.gss-lang.dev/docs
 
 Permit hyphens inside ordinary identifier names without confusion with subtraction.
 
@@ -22,7 +20,6 @@ Permit hyphens inside ordinary identifier names without confusion with subtracti
 
 - Feature slug: `line-comments`
 - Support: unsupported
-- Reference: https://www.gss-lang.dev/docs
 
 Ignore text through the end of a line.
 
@@ -30,6 +27,12 @@ Ignore text through the end of a line.
 
 - Feature slug: `nested-block-comments`
 - Support: unsupported
-- Reference: https://www.gss-lang.dev/docs
 
 Balance opening and closing comment delimiters inside comments.
+
+## Significant indentation
+
+- Feature slug: `significant-indentation`
+- Support: unsupported
+
+Use indentation to delimit blocks.

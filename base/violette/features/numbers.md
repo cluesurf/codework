@@ -6,7 +6,6 @@ Numeric types precision overflow modes arithmetic and units.
 
 - Feature slug: `bitwise-operators`
 - Support: built in
-- Reference: https://github.com/Krev3tka/Violette#readme
 
 Combine or transform the bits of integer operands.
 
@@ -14,7 +13,6 @@ Combine or transform the bits of integer operands.
 
 - Feature slug: `boolean-values`
 - Support: built in
-- Reference: https://github.com/Krev3tka/Violette#readme
 
 Represent truth and falsity as distinct values.
 
@@ -22,7 +20,6 @@ Represent truth and falsity as distinct values.
 
 - Feature slug: `fixed-width-integers`
 - Support: built in
-- Reference: https://github.com/Krev3tka/Violette#readme
 
 Choose an integer type with a fixed representation width.
 
@@ -30,6 +27,5 @@ Choose an integer type with a fixed representation width.
 
 - Feature slug: `floating-point-numbers`
 - Support: built in
-- Reference: https://github.com/Krev3tka/Violette#readme
 
 Represent approximate values with a significand and exponent.

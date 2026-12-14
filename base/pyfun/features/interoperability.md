@@ -6,7 +6,6 @@ FFI calling conventions ABI compatibility reflection and runtime hosting.
 
 - Feature slug: `foreign-function-declarations`
 - Support: built in
-- Reference: https://simontreanor.github.io/Pyfun/
 
 Declare procedures supplied using an external calling convention.
 
@@ -14,6 +13,5 @@ Declare procedures supplied using an external calling convention.
 
 - Feature slug: `top-level-statements`
 - Support: built in
-- Reference: https://simontreanor.github.io/Pyfun/
 
 Execute file level instructions without a user written entry function.

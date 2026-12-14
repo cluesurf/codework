@@ -6,7 +6,6 @@ Processes actors channels async tasks transactions and distribution.
 
 - Feature slug: `data-race-free-type-checking`
 - Support: built in
-- Reference: https://github.com/iyilang/iyi#readme
 
 Reject unsynchronized concurrent mutations across threads statically at compile time.
 
@@ -14,7 +13,6 @@ Reject unsynchronized concurrent mutations across threads statically at compile 
 
 - Feature slug: `channels`
 - Support: built in
-- Reference: https://github.com/iyilang/iyi#readme
 
 Send typed values between concurrent computations.
 
@@ -22,7 +20,6 @@ Send typed values between concurrent computations.
 
 - Feature slug: `fibers`
 - Support: built in
-- Reference: https://github.com/iyilang/iyi#readme
 
 Explicitly suspend and resume cooperating execution contexts.
 
@@ -30,7 +27,6 @@ Explicitly suspend and resume cooperating execution contexts.
 
 - Feature slug: `structured-concurrency`
 - Support: built in
-- Reference: https://github.com/iyilang/iyi#readme
 
 Tie child tasks to a lexical parent lifetime.
 
@@ -38,6 +34,5 @@ Tie child tasks to a lexical parent lifetime.
 
 - Feature slug: `work-stealing-task-scheduler`
 - Support: built in
-- Reference: https://github.com/iyilang/iyi#readme
 
 Balance lightweight tasks dynamically across CPU cores using per-worker deques.

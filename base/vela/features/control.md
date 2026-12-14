@@ -6,7 +6,6 @@ Branching loops early exits generators coroutines and continuations.
 
 - Feature slug: `conditional-expressions`
 - Support: built in
-- Reference: https://github.com/Vela-Language/Vela#readme
 
 Select a branch that yields a value.
 
@@ -14,7 +13,6 @@ Select a branch that yields a value.
 
 - Feature slug: `conditional-statements`
 - Support: built in
-- Reference: https://github.com/Vela-Language/Vela#readme
 
 Select a statement block based on a test.
 
@@ -22,7 +20,6 @@ Select a statement block based on a test.
 
 - Feature slug: `continue`
 - Support: built in
-- Reference: https://github.com/Vela-Language/Vela#readme
 
 Skip the remainder of the current iteration.
 
@@ -30,7 +27,6 @@ Skip the remainder of the current iteration.
 
 - Feature slug: `counted-loops`
 - Support: built in
-- Reference: https://github.com/Vela-Language/Vela#readme
 
 Iterate a control variable through numeric bounds.
 
@@ -38,15 +34,20 @@ Iterate a control variable through numeric bounds.
 
 - Feature slug: `early-return`
 - Support: built in
-- Reference: https://github.com/Vela-Language/Vela#readme
 
 Leave a function before the final statement.
+
+## Iterator loops
+
+- Feature slug: `iterator-loops`
+- Support: built in
+
+Consume elements through an iteration protocol.
 
 ## Pretest loops
 
 - Feature slug: `pretest-loops`
 - Support: built in
-- Reference: https://github.com/Vela-Language/Vela#readme
 
 Check the condition before each iteration.
 
@@ -54,6 +55,5 @@ Check the condition before each iteration.
 
 - Feature slug: `generators`
 - Support: unsupported
-- Reference: https://github.com/Vela-Language/Vela#readme
 
 Suspend execution after yielding each element.

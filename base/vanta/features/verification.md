@@ -6,7 +6,6 @@ Contracts dependent proofs totality and model checking.
 
 - Feature slug: `postconditions`
 - Support: built in
-- Reference: https://github.com/vantamaxx/vanta#readme
 
 Specify guarantees about successful results.
 
@@ -14,6 +13,5 @@ Specify guarantees about successful results.
 
 - Feature slug: `preconditions`
 - Support: built in
-- Reference: https://github.com/vantamaxx/vanta#readme
 
 Specify obligations that callers must establish.

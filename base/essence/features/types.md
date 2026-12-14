@@ -2,19 +2,31 @@
 
 Static and dynamic typing inference narrowing and type computation.
 
+## Non-empty and bounded numeric types
+
+- Feature slug: `non-empty-and-bounded-numeric-types`
+- Support: built in
+
+Constrain integer ranges or non-empty intervals directly within declared types.
+
 ## Static typing
 
 - Feature slug: `static-typing`
 - Support: built in
-- Reference: https://conjure.readthedocs.io/en/latest/essence.html
 
 Check expression types before execution.
+
+## Type aliases
+
+- Feature slug: `type-aliases`
+- Support: built in
+
+Give another name to an existing type.
 
 ## Null safety
 
 - Feature slug: `null-safety`
 - Support: unsupported
-- Reference: https://conjure.readthedocs.io/en/latest/essence.html
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.
 
@@ -22,6 +34,5 @@ Prevent unchecked null dereferences through non-null types or explicit optionals
 
 - Feature slug: `type-inference`
 - Support: unsupported
-- Reference: https://conjure.readthedocs.io/en/latest/essence.html
 
 Deduce expression and declaration types without explicit annotations.

@@ -12,7 +12,13 @@ Reclaim objects unreachable from runtime roots.
 ## Memory safety without GC
 
 - Feature slug: `memory-safety`
-- Support: workaround
-- Reference: https://xyzzyapps.github.io/raptor/
+- Support: unsupported
 
 Guarantee spatial and temporal memory safety statically without tracing collection.
+
+## Manual deallocation
+
+- Feature slug: `manual-deallocation`
+- Support: unsupported
+
+Explicitly release allocated storage.

@@ -6,7 +6,6 @@ Compilation strategies virtual machines targets and binary distribution.
 
 - Feature slug: `native-compilation`
 - Support: built in
-- Reference: https://github.com/Vela-Language/Vela#readme
 
 Compile source code ahead of time into standalone native machine-code executables.
 
@@ -14,7 +13,6 @@ Compile source code ahead of time into standalone native machine-code executable
 
 - Feature slug: `single-static-binary-distribution`
 - Support: built in
-- Reference: https://github.com/Vela-Language/Vela#readme
 
 Ship a self-contained executable requiring no external runtime or shared libraries.
 
@@ -22,6 +20,12 @@ Ship a self-contained executable requiring no external runtime or shared librari
 
 - Feature slug: `source-interpretation`
 - Support: workaround
-- Reference: https://github.com/Vela-Language/Vela#readme
 
 Execute scripts directly from source text or syntax trees without an explicit build step.
+
+## WebAssembly compilation
+
+- Feature slug: `webassembly-target`
+- Support: unsupported
+
+Compile modules directly to portable WebAssembly binaries for browsers and WASI.

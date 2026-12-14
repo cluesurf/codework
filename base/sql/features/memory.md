@@ -5,7 +5,6 @@ Allocation lifetimes ownership borrowing garbage collection and pointers.
 ## Memory safety without GC
 
 - Feature slug: `memory-safety`
-- Support: built in
-- Reference: https://www.postgresql.org/docs/current/sql.html
+- Support: unsupported
 
 Guarantee spatial and temporal memory safety statically without tracing collection.

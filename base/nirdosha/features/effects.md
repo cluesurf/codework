@@ -6,7 +6,6 @@ Purity algebraic effects handlers linear and substructural resources.
 
 - Feature slug: `affine-ownership`
 - Support: built in
-- Reference: https://github.com/kannamma-labs/nirdosha/wiki
 
 Permit discarding a resource while preventing implicit duplication.
 
@@ -14,7 +13,6 @@ Permit discarding a resource while preventing implicit duplication.
 
 - Feature slug: `effect-annotations`
 - Support: built in
-- Reference: https://github.com/kannamma-labs/nirdosha/wiki
 
 Describe permitted effects in a signature.
 
@@ -22,6 +20,5 @@ Describe permitted effects in a signature.
 
 - Feature slug: `pure-functions`
 - Support: built in
-- Reference: https://github.com/kannamma-labs/nirdosha/wiki
 
 Restrict observable effects through the type system.

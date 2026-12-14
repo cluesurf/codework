@@ -6,7 +6,6 @@ Parametric polymorphism constraints variance and type classes.
 
 - Feature slug: `const-generics`
 - Support: built in
-- Reference: https://github.com/cleverlang/cleverlang#readme
 
 Pass compile time values as generic arguments.
 
@@ -14,6 +13,5 @@ Pass compile time values as generic arguments.
 
 - Feature slug: `generic-types`
 - Support: built in
-- Reference: https://github.com/cleverlang/cleverlang#readme
 
 Abstract definitions over types.

@@ -9,6 +9,13 @@ Formatters language servers package managers testing and diagnostics.
 
 Emit rich compiler error spans with machine-applicable source repair suggestions.
 
+## Built in documentation generator
+
+- Feature slug: `built-in-documentation-generator`
+- Support: built in
+
+Build searchable API reference sites directly from source documentation comments.
+
 ## Built in package manager
 
 - Feature slug: `package-manager`
@@ -46,3 +53,10 @@ Pin exact transitive dependency versions and integrity hashes for deterministic 
 - Reference: https://tour.gleam.run
 
 gleam format built into single binary.
+
+## Interactive REPL
+
+- Feature slug: `interactive-repl`
+- Support: unsupported
+
+Evaluate expressions and inspect live definitions interactively in a shell.

@@ -9,6 +9,13 @@ Failure representation propagation cleanup and recovery protocols.
 
 Record lightweight error return traces along propagation paths without unwinding overhead.
 
+## Assertions
+
+- Feature slug: `assertions`
+- Support: built in
+
+Check a condition at a program point.
+
 ## Checked contract failure trapping
 
 - Feature slug: `checked-contract-failure-trapping`
@@ -75,3 +82,31 @@ Tradeoff: Requires designing error enums or adopting helper crates when combinin
 - Support: built in
 
 Mark a control path as impossible.
+
+## Panic recovery
+
+- Feature slug: `panic-recovery`
+- Support: library
+
+Intercept an unwinding panic from deferred code.
+
+## Checked exceptions
+
+- Feature slug: `checked-exceptions`
+- Support: unsupported
+
+Require selected exceptions to be declared or handled.
+
+## Exceptions
+
+- Feature slug: `exceptions`
+- Support: unsupported
+
+Transfer a failure to a dynamically enclosing handler.
+
+## Finally blocks
+
+- Feature slug: `finally-blocks`
+- Support: unsupported
+
+Run cleanup on normal and exceptional exits.

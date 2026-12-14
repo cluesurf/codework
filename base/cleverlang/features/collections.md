@@ -6,14 +6,19 @@ Sequences maps sets comprehensions slicing and iterators.
 
 - Feature slug: `array-bounds-checking`
 - Support: built in
-- Reference: https://github.com/cleverlang/cleverlang#readme
 
 Detect indexing outside a valid range.
+
+## Array literals
+
+- Feature slug: `array-literals`
+- Support: built in
+
+Construct a sequence of elements in source.
 
 ## Ranges
 
 - Feature slug: `ranges`
 - Support: built in
-- Reference: https://github.com/cleverlang/cleverlang#readme
 
 Describe a sequence through bounds and possibly a step.

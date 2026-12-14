@@ -6,6 +6,12 @@ Namespaces imports module functors and code identity.
 
 - Feature slug: `no-ambient-global-namespace`
 - Support: built in
-- Reference: https://github.com/mhieuhonda/halis-lang#readme
 
 Resolve external dependencies through enclosing objects or parameters.
+
+## Selective imports
+
+- Feature slug: `selective-imports`
+- Support: built in
+
+Bring selected exported names into scope.

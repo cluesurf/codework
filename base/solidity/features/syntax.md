@@ -2,9 +2,58 @@
 
 Source grammar delimiters identifiers operators and notation.
 
+## Embedded foreign code blocks
+
+- Feature slug: `embedded-foreign-code-blocks`
+- Support: built in
+
+Embed verbatim target-language blocks inside host declarations.
+
 ## Brace delimited blocks
 
 - Feature slug: `brace-delimited-blocks`
 - Support: built in
 
 Group statements and declarations with explicit curly braces.
+
+## Documentation comments
+
+- Feature slug: `documentation-comments`
+- Support: built in
+
+Associate structured documentation with a declaration.
+
+## Empty statements
+
+- Feature slug: `empty-statements`
+- Support: built in
+
+Explicitly perform no action where a statement is required.
+
+## Line comments
+
+- Feature slug: `line-comments`
+- Support: built in
+
+Ignore text through the end of a line.
+
+## Keyword delimited blocks
+
+- Feature slug: `keyword-delimited-blocks`
+- Support: unsupported
+
+Close compound blocks with explicit end keywords instead of braces or indentation.
+
+## Optional semicolons
+
+- Feature slug: `optional-semicolons`
+- Support: unsupported
+
+Allow statement terminators to be omitted at line boundaries.
+
+## Significant indentation
+
+- Feature slug: `significant-indentation`
+- Support: unsupported
+
+Use indentation to delimit blocks.

@@ -13,6 +13,5 @@ Resolve variable tails to construct indexed names.
 
 - Feature slug: `sum-types`
 - Support: unsupported
-- Reference: https://www.oorexx.org/docs/
 
 Combine sums products and recursion into data definitions.

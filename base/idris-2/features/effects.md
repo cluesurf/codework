@@ -2,6 +2,14 @@
 
 Purity algebraic effects handlers linear and substructural resources.
 
+## Graded modalities
+
+- Feature slug: `graded-modalities`
+- Support: built in
+- Reference: https://granule-project.github.io/
+
+Index use permissions by a quantity or other grade.
+
 ## Linear types
 
 - Feature slug: `linear-types`
@@ -17,3 +25,24 @@ Require a resource to be consumed exactly once on relevant paths.
 - Reference: https://idris2.readthedocs.io/en/latest/tutorial/multiplicities.html
 
 Specify erased single use or unrestricted parameters.
+
+## World token
+
+- Feature slug: `world-token`
+- Support: built in
+
+Thread a unique representation of external state through pure code.
+
+## Pure functions
+
+- Feature slug: `pure-functions`
+- Support: built in
+
+Restrict observable effects through the type system.
+
+## Uniqueness types
+
+- Feature slug: `uniqueness-types`
+- Support: workaround
+
+Prove a value is unshared to permit destructive update.

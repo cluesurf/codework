@@ -24,3 +24,32 @@ Execute selected dictionary entries while compiling other words.
 - Reference: https://forth-standard.org/standard/core/POSTPONE
 
 Compile the compilation semantics of another word.
+
+## Stack effect signatures
+
+- Feature slug: `stack-effect-signatures`
+- Support: built in
+- Reference: https://docs.factorcode.org/content/article-effects.html
+
+Describe consumed and produced stack items.
+
+## Compile time execution
+
+- Feature slug: `compile-time-execution`
+- Support: built in
+
+Run ordinary language computations during compilation.
+
+## Runtime evaluation
+
+- Feature slug: `runtime-evaluation`
+- Support: built in
+
+Evaluate language text or forms during execution.
+
+## Syntax extensions
+
+- Feature slug: `syntax-extensions`
+- Support: built in
+
+Introduce new grammar productions linked to expansion code.

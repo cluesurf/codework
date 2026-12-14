@@ -6,6 +6,5 @@ Parametric polymorphism constraints variance and type classes.
 
 - Feature slug: `generic-types`
 - Support: unsupported
-- Reference: https://github.com/PySudo/QuantoScript#readme
 
 Abstract definitions over types.

@@ -36,6 +36,20 @@ struct UserPatch {
 
 Specify a required storage alignment.
 
+## Data classes and derived records
+
+- Feature slug: `data-classes-and-derived-records`
+- Support: built in
+
+Automatically synthesize equality hashing copying and formatting for value records.
+
+## Enums
+
+- Feature slug: `enums`
+- Support: built in
+
+Declare named alternatives.
+
 ## Packed records
 
 - Feature slug: `packed-records`
@@ -57,6 +71,20 @@ Infer field bindings from matching names.
 
 Copy a record replacing selected fields.
 
+## Records
+
+- Feature slug: `records`
+- Support: built in
+
+Group named fields in one value.
+
+## Structural equality
+
+- Feature slug: `structural-equality`
+- Support: built in
+
+Compare values by recursively comparing components.
+
 ## Tagged unions
 
 - Feature slug: `tagged-unions`
@@ -70,3 +98,17 @@ Associate alternative specific payloads with tags.
 - Support: built in
 
 Group positional values of potentially different types.
+
+## Untagged unions
+
+- Feature slug: `untagged-unions`
+- Support: built in
+
+Overlay several representations in the same storage.
+
+## Weak references
+
+- Feature slug: `weak-references`
+- Support: library
+
+Refer to an object without keeping it alive.

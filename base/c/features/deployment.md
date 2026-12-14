@@ -20,9 +20,15 @@ Inline and optimize machine code across separate compilation units during linkin
 
 - Feature slug: `native-compilation`
 - Support: built in
-- Reference: https://en.cppreference.com/w/c
 
 Compile source code ahead of time into standalone native machine-code executables.
+
+## Profile guided optimization
+
+- Feature slug: `profile-guided-optimization`
+- Support: built in
+
+Guide compiler inlining and branch layout using real production execution profiles.
 
 ## Self hosting compiler
 
@@ -31,9 +37,16 @@ Compile source code ahead of time into standalone native machine-code executable
 
 Write and bootstrap the language compiler in the language itself.
 
+## Single static binary distribution
+
+- Feature slug: `single-static-binary-distribution`
+- Support: built in
+
+Ship a self-contained executable requiring no external runtime or shared libraries.
+
 ## WebAssembly compilation
 
 - Feature slug: `webassembly-target`
-- Support: built in
+- Support: library
 
 Compile modules directly to portable WebAssembly binaries for browsers and WASI.

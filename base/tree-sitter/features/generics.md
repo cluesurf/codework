@@ -6,6 +6,5 @@ Parametric polymorphism constraints variance and type classes.
 
 - Feature slug: `generic-types`
 - Support: unsupported
-- Reference: https://tree-sitter.github.io/tree-sitter/creating-parsers
 
 Abstract definitions over types.

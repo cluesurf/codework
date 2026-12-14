@@ -46,6 +46,13 @@ Coordinate multi-package repositories with shared lockfiles and cross-package bu
 
 External package managers (pnpm, npm, bun, deno).
 
+## Interactive REPL
+
+- Feature slug: `interactive-repl`
+- Support: library
+
+Evaluate expressions and inspect live definitions interactively in a shell.
+
 ## Official code formatter
 
 - Feature slug: `formatter`

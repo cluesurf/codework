@@ -8,3 +8,24 @@ Source grammar delimiters identifiers operators and notation.
 - Support: built in
 
 Group statements and declarations with explicit curly braces.
+
+## Empty statements
+
+- Feature slug: `empty-statements`
+- Support: built in
+
+Explicitly perform no action where a statement is required.
+
+## Infix application
+
+- Feature slug: `infix-application`
+- Support: built in
+
+Place a function between two operands.
+
+## Line comments
+
+- Feature slug: `line-comments`
+- Support: built in
+
+Ignore text through the end of a line.

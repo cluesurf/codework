@@ -2,11 +2,24 @@
 
 Static and dynamic typing inference narrowing and type computation.
 
+## Checked downcasts
+
+- Feature slug: `checked-downcasts`
+- Support: built in
+
+Test runtime compatibility with a narrower type.
+
+## Nominal compatibility
+
+- Feature slug: `nominal-compatibility`
+- Support: built in
+
+Use declared type identity to determine compatibility.
+
 ## Nullable types
 
 - Feature slug: `nullable-types`
 - Support: built in
-- Reference: https://github.com/ironwood-lang/ironwood#readme
 
 Distinguish references that permit null.
 
@@ -14,15 +27,27 @@ Distinguish references that permit null.
 
 - Feature slug: `static-typing`
 - Support: built in
-- Reference: https://github.com/ironwood-lang/ironwood#readme
 
 Check expression types before execution.
+
+## Dynamic typing
+
+- Feature slug: `dynamic-typing`
+- Support: unsupported
+
+Determine applicable operations from values during execution.
+
+## Gradual typing
+
+- Feature slug: `gradual-typing`
+- Support: unsupported
+
+Mix annotated and dynamically checked regions.
 
 ## Null safety
 
 - Feature slug: `null-safety`
 - Support: unsupported
-- Reference: https://github.com/ironwood-lang/ironwood#readme
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.
 
@@ -30,6 +55,5 @@ Prevent unchecked null dereferences through non-null types or explicit optionals
 
 - Feature slug: `type-inference`
 - Support: unsupported
-- Reference: https://github.com/ironwood-lang/ironwood#readme
 
 Deduce expression and declaration types without explicit annotations.

@@ -2,11 +2,31 @@
 
 Source representations for text strings numbers bytes and symbols.
 
+## Multiline strings
+
+- Feature slug: `multiline-strings`
+- Support: built in
+
+Include literal line breaks inside a string.
+
+## Null literal
+
+- Feature slug: `null-literal`
+- Support: built in
+
+Express absence through a dedicated literal.
+
+## String concatenation operator
+
+- Feature slug: `string-concatenation-operator`
+- Support: built in
+
+Join text using operator syntax.
+
 ## String interpolation
 
 - Feature slug: `string-interpolation`
 - Support: built in
-- Reference: https://github.com/richiemcilroy/Tov#readme
 
 Evaluate expressions inside text.
 
@@ -14,6 +34,5 @@ Evaluate expressions inside text.
 
 - Feature slug: `string-literals`
 - Support: built in
-- Reference: https://github.com/richiemcilroy/Tov#readme
 
 Write text directly in a program.

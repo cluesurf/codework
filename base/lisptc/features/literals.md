@@ -6,15 +6,20 @@ Source representations for text strings numbers bytes and symbols.
 
 - Feature slug: `keyword-values`
 - Support: built in
-- Reference: https://github.com/1hachem/lisptc#readme
 
 Use self evaluating named tokens as keys.
+
+## Null literal
+
+- Feature slug: `null-literal`
+- Support: built in
+
+Express absence through a dedicated literal.
 
 ## String literals
 
 - Feature slug: `string-literals`
 - Support: built in
-- Reference: https://github.com/1hachem/lisptc#readme
 
 Write text directly in a program.
 
@@ -22,6 +27,5 @@ Write text directly in a program.
 
 - Feature slug: `symbol-literals`
 - Support: built in
-- Reference: https://github.com/1hachem/lisptc#readme
 
 Denote interned names as data.

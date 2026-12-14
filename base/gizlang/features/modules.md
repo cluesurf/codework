@@ -6,7 +6,6 @@ Namespaces imports module functors and code identity.
 
 - Feature slug: `import-aliases`
 - Support: built in
-- Reference: https://gizstack.com/docs
 
 Choose a local name for an imported binding.
 
@@ -14,6 +13,5 @@ Choose a local name for an imported binding.
 
 - Feature slug: `selective-imports`
 - Support: built in
-- Reference: https://gizstack.com/docs
 
 Bring selected exported names into scope.

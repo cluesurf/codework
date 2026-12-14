@@ -6,7 +6,6 @@ Compilation strategies virtual machines targets and binary distribution.
 
 - Feature slug: `just-in-time-compilation`
 - Support: built in
-- Reference: https://github.com/aardappel/goose#readme
 
 Compile hot execution paths dynamically to native machine code at runtime.
 
@@ -14,14 +13,26 @@ Compile hot execution paths dynamically to native machine code at runtime.
 
 - Feature slug: `native-compilation`
 - Support: built in
-- Reference: https://github.com/aardappel/goose#readme
 
 Compile source code ahead of time into standalone native machine-code executables.
+
+## Single static binary distribution
+
+- Feature slug: `single-static-binary-distribution`
+- Support: built in
+
+Ship a self-contained executable requiring no external runtime or shared libraries.
 
 ## Source to source transpilation
 
 - Feature slug: `source-to-source-transpilation`
 - Support: built in
-- Reference: https://github.com/aardappel/goose#readme
 
 Compile into another high-level target language such as JavaScript C or Rust.
+
+## WebAssembly compilation
+
+- Feature slug: `webassembly-target`
+- Support: unsupported
+
+Compile modules directly to portable WebAssembly binaries for browsers and WASI.

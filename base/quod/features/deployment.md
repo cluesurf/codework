@@ -2,6 +2,27 @@
 
 Compilation strategies virtual machines targets and binary distribution.
 
+## Multi target single codebase
+
+- Feature slug: `multi-target-single-codebase`
+- Support: built in
+
+Compile one shared source tree cleanly to multiple distinct runtime ecosystems.
+
+## Self hosting compiler
+
+- Feature slug: `self-hosting-compiler`
+- Support: built in
+
+Write and bootstrap the language compiler in the language itself.
+
+## Source to source transpilation
+
+- Feature slug: `source-to-source-transpilation`
+- Support: built in
+
+Compile into another high-level target language such as JavaScript C or Rust.
+
 ## WebAssembly compilation
 
 - Feature slug: `webassembly-target`
@@ -13,6 +34,5 @@ Compile modules directly to portable WebAssembly binaries for browsers and WASI.
 
 - Feature slug: `native-compilation`
 - Support: workaround
-- Reference: https://quod-lang.github.io/quodlang/
 
 Compile source code ahead of time into standalone native machine-code executables.

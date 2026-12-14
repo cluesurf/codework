@@ -6,6 +6,5 @@ Composite structures algebraic sums memory layouts and properties.
 
 - Feature slug: `sum-types`
 - Support: unsupported
-- Reference: https://prometheus.io/docs/prometheus/latest/querying/basics/
 
 Combine sums products and recursion into data definitions.

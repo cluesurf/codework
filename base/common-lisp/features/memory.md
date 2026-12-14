@@ -2,13 +2,12 @@
 
 Allocation lifetimes ownership borrowing garbage collection and pointers.
 
-## Memory safety without GC
+## Tagged pointers and NaN boxing
 
-- Feature slug: `memory-safety`
+- Feature slug: `tagged-pointers-and-nan-boxing`
 - Support: built in
-- Reference: https://www.lispworks.com/documentation/HyperSpec/Front/
 
-Guarantee spatial and temporal memory safety statically without tracing collection.
+Pack dynamic type tags into spare pointer or floating-point bit patterns.
 
 ## Tracing collection
 
@@ -16,3 +15,10 @@ Guarantee spatial and temporal memory safety statically without tracing collecti
 - Support: built in
 
 Reclaim objects unreachable from runtime roots.
+
+## Memory safety without GC
+
+- Feature slug: `memory-safety`
+- Support: unsupported
+
+Guarantee spatial and temporal memory safety statically without tracing collection.

@@ -6,7 +6,6 @@ Multidimensional arrays tensors broadcasting and automatic differentiation.
 
 - Feature slug: `fork`
 - Support: built in
-- Reference: https://bpl.fast.ai/
 
 Apply two functions to shared input then combine both results.
 
@@ -14,7 +13,6 @@ Apply two functions to shared input then combine both results.
 
 - Feature slug: `inferred-inverses`
 - Support: built in
-- Reference: https://bpl.fast.ai/
 
 Derive an undo operation for supported function compositions.
 
@@ -22,7 +20,6 @@ Derive an undo operation for supported function compositions.
 
 - Feature slug: `named-tensor-dimensions`
 - Support: built in
-- Reference: https://bpl.fast.ai/
 
 Index and type-check tensor axes by semantic names instead of fragile positional integers.
 
@@ -30,7 +27,6 @@ Index and type-check tensor axes by semantic names instead of fragile positional
 
 - Feature slug: `stencil-operator`
 - Support: built in
-- Reference: https://bpl.fast.ai/
 
 Apply a function over moving neighborhoods of an array.
 
@@ -38,7 +34,6 @@ Apply a function over moving neighborhoods of an array.
 
 - Feature slug: `trains`
 - Support: built in
-- Reference: https://bpl.fast.ai/
 
 Combine adjacent functions using implicit argument routing.
 
@@ -54,7 +49,6 @@ Transform a selected view and reconstruct the surrounding value.
 
 - Feature slug: `array-broadcasting`
 - Support: built in
-- Reference: https://bpl.fast.ai/
 
 Expand compatible dimensions while applying elementwise operations.
 
@@ -62,7 +56,6 @@ Expand compatible dimensions while applying elementwise operations.
 
 - Feature slug: `axis-permutation`
 - Support: built in
-- Reference: https://bpl.fast.ai/
 
 Reorder dimensions of an array.
 
@@ -70,7 +63,6 @@ Reorder dimensions of an array.
 
 - Feature slug: `outer-product`
 - Support: built in
-- Reference: https://bpl.fast.ai/
 
 Apply an operation to every cross pair of elements.
 
@@ -78,7 +70,6 @@ Apply an operation to every cross pair of elements.
 
 - Feature slug: `reduction`
 - Support: built in
-- Reference: https://bpl.fast.ai/
 
 Combine array elements using a reducing function.
 
@@ -86,6 +77,5 @@ Combine array elements using a reducing function.
 
 - Feature slug: `reshape`
 - Support: built in
-- Reference: https://bpl.fast.ai/
 
 Construct an array with specified dimensions from existing elements.

@@ -6,6 +6,5 @@ Parametric polymorphism constraints variance and type classes.
 
 - Feature slug: `generic-types`
 - Support: unsupported
-- Reference: https://learn.microsoft.com/en-us/sql/t-sql/language-reference
 
 Abstract definitions over types.

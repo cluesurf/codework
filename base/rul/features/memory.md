@@ -6,15 +6,20 @@ Allocation lifetimes ownership borrowing garbage collection and pointers.
 
 - Feature slug: `memory-safety`
 - Support: built in
-- Reference: https://github.com/rul-lang/rul#readme
 
 Guarantee spatial and temporal memory safety statically without tracing collection.
+
+## Region types
+
+- Feature slug: `region-types`
+- Support: built in
+
+Track groups of allocations with a shared lifetime.
 
 ## Arena and bump allocation
 
 - Feature slug: `arena-and-bump-allocation`
 - Support: built in
-- Reference: https://github.com/rul-lang/rul#readme
 
 Allocate many temporary objects linearly and reclaim them together in constant time.
 
@@ -22,22 +27,33 @@ Allocate many temporary objects linearly and reclaim them together in constant t
 
 - Feature slug: `shared-borrowing`
 - Support: built in
-- Reference: https://github.com/rul-lang/rul#readme
 
 Lend read access while preventing conflicting writes.
+
+## Automatic reference counting
+
+- Feature slug: `automatic-reference-counting`
+- Support: unsupported
+
+Insert retains and releases for object lifetimes.
 
 ## Manual deallocation
 
 - Feature slug: `manual-deallocation`
 - Support: unsupported
-- Reference: https://github.com/rul-lang/rul#readme
 
 Explicitly release allocated storage.
+
+## Raw pointers
+
+- Feature slug: `raw-pointers`
+- Support: unsupported
+
+Expose address based access without ordinary reference checks.
 
 ## Tracing collection
 
 - Feature slug: `tracing-collection`
 - Support: unsupported
-- Reference: https://github.com/rul-lang/rul#readme
 
 Reclaim objects unreachable from runtime roots.

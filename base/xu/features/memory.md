@@ -6,15 +6,20 @@ Allocation lifetimes ownership borrowing garbage collection and pointers.
 
 - Feature slug: `memory-safety`
 - Support: built in
-- Reference: https://github.com/xulang-org/xu#readme
 
 Guarantee spatial and temporal memory safety statically without tracing collection.
+
+## Non-copyable move only types
+
+- Feature slug: `non-copyable-move-only-types`
+- Support: built in
+
+Prevent implicit copying of resource-owning values statically in the type system.
 
 ## Deterministic destruction
 
 - Feature slug: `deterministic-destruction`
 - Support: built in
-- Reference: https://github.com/xulang-org/xu#readme
 
 Run destruction logic when an owned value leaves its lifetime.
 
@@ -22,15 +27,20 @@ Run destruction logic when an owned value leaves its lifetime.
 
 - Feature slug: `exclusive-borrowing`
 - Support: built in
-- Reference: https://github.com/xulang-org/xu#readme
 
 Require unique access for the duration of a mutable loan.
+
+## Move semantics
+
+- Feature slug: `move-semantics`
+- Support: built in
+
+Transfer a resource through a value operation.
 
 ## Raw pointers
 
 - Feature slug: `raw-pointers`
 - Support: built in
-- Reference: https://github.com/xulang-org/xu#readme
 
 Expose address based access without ordinary reference checks.
 
@@ -38,7 +48,6 @@ Expose address based access without ordinary reference checks.
 
 - Feature slug: `shared-borrowing`
 - Support: built in
-- Reference: https://github.com/xulang-org/xu#readme
 
 Lend read access while preventing conflicting writes.
 
@@ -46,7 +55,6 @@ Lend read access while preventing conflicting writes.
 
 - Feature slug: `split-field-borrowing`
 - Support: built in
-- Reference: https://github.com/xulang-org/xu#readme
 
 Borrow disjoint fields of one struct mutably at the same time.
 
@@ -54,7 +62,6 @@ Borrow disjoint fields of one struct mutably at the same time.
 
 - Feature slug: `unsafe-blocks`
 - Support: built in
-- Reference: https://github.com/xulang-org/xu#readme
 
 Mark code allowed to perform operations outside static guarantees.
 
@@ -62,7 +69,6 @@ Mark code allowed to perform operations outside static guarantees.
 
 - Feature slug: `volatile-access`
 - Support: built in
-- Reference: https://github.com/xulang-org/xu#readme
 
 Designate accesses requiring implementation defined observable treatment.
 
@@ -70,6 +76,33 @@ Designate accesses requiring implementation defined observable treatment.
 
 - Feature slug: `zero-copy-slices-and-spans`
 - Support: built in
-- Reference: https://github.com/xulang-org/xu#readme
 
 View contiguous memory buffers with bounds safety and zero copying.
+
+## Automatic reference counting
+
+- Feature slug: `automatic-reference-counting`
+- Support: unsupported
+
+Insert retains and releases for object lifetimes.
+
+## Lifetime parameters
+
+- Feature slug: `lifetime-parameters`
+- Support: unsupported
+
+Express relationships between validity periods in signatures.
+
+## Manual deallocation
+
+- Feature slug: `manual-deallocation`
+- Support: unsupported
+
+Explicitly release allocated storage.
+
+## Tracing collection
+
+- Feature slug: `tracing-collection`
+- Support: unsupported
+
+Reclaim objects unreachable from runtime roots.

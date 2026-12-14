@@ -6,6 +6,5 @@ Composite structures algebraic sums memory layouts and properties.
 
 - Feature slug: `sum-types`
 - Support: unsupported
-- Reference: https://stylus-lang.com/docs/
 
 Combine sums products and recursion into data definitions.

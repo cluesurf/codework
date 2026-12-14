@@ -6,7 +6,6 @@ Source grammar delimiters identifiers operators and notation.
 
 - Feature slug: `keyword-delimited-blocks`
 - Support: built in
-- Reference: https://github.com/poplanguage/pop#readme
 
 Close compound blocks with explicit end keywords instead of braces or indentation.
 
@@ -14,7 +13,6 @@ Close compound blocks with explicit end keywords instead of braces or indentatio
 
 - Feature slug: `line-comments`
 - Support: built in
-- Reference: https://github.com/poplanguage/pop#readme
 
 Ignore text through the end of a line.
 
@@ -22,7 +20,6 @@ Ignore text through the end of a line.
 
 - Feature slug: `optional-semicolons`
 - Support: built in
-- Reference: https://github.com/poplanguage/pop#readme
 
 Allow statement terminators to be omitted at line boundaries.
 
@@ -30,7 +27,6 @@ Allow statement terminators to be omitted at line boundaries.
 
 - Feature slug: `trailing-commas`
 - Support: built in
-- Reference: https://github.com/poplanguage/pop#readme
 
 Permit a final comma after the last item in lists parameters and records.
 
@@ -38,6 +34,12 @@ Permit a final comma after the last item in lists parameters and records.
 
 - Feature slug: `brace-delimited-blocks`
 - Support: unsupported
-- Reference: https://github.com/poplanguage/pop#readme
 
 Group statements and declarations with explicit curly braces.
+
+## Significant indentation
+
+- Feature slug: `significant-indentation`
+- Support: unsupported
+
+Use indentation to delimit blocks.

@@ -2,10 +2,23 @@
 
 Parametric polymorphism constraints variance and type classes.
 
+## Const generics
+
+- Feature slug: `const-generics`
+- Support: built in
+
+Pass compile time values as generic arguments.
+
 ## Generic type parameters
 
 - Feature slug: `generic-types`
 - Support: built in
-- Reference: https://futhark.readthedocs.io
 
 Abstract definitions over types.
+
+## Monomorphization
+
+- Feature slug: `monomorphization`
+- Support: built in
+
+Compile generic code into specialized machine code for each concrete type argument.

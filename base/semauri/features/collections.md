@@ -6,7 +6,6 @@ Sequences maps sets comprehensions slicing and iterators.
 
 - Feature slug: `array-literals`
 - Support: built in
-- Reference: https://github.com/edujbarrios/semauri#readme
 
 Construct a sequence of elements in source.
 
@@ -14,6 +13,12 @@ Construct a sequence of elements in source.
 
 - Feature slug: `associative-arrays`
 - Support: built in
-- Reference: https://github.com/edujbarrios/semauri#readme
 
 Index values by keys from a nonpositional domain.
+
+## Map literals
+
+- Feature slug: `map-literals`
+- Support: built in
+
+List keys and their values inside a single expression.

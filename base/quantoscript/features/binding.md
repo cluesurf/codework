@@ -6,7 +6,6 @@ Variable scoping assignment destructuring and lexical visibility.
 
 - Feature slug: `block-scope`
 - Support: built in
-- Reference: https://github.com/PySudo/QuantoScript#readme
 
 Limit a binding to a syntactic block.
 
@@ -14,7 +13,6 @@ Limit a binding to a syntactic block.
 
 - Feature slug: `lexical-scope`
 - Support: built in
-- Reference: https://github.com/PySudo/QuantoScript#readme
 
 Resolve free names using surrounding source scopes.
 
@@ -22,6 +20,19 @@ Resolve free names using surrounding source scopes.
 
 - Feature slug: `variable-assignment`
 - Support: built in
-- Reference: https://github.com/PySudo/QuantoScript#readme
 
 Replace the current value of a mutable binding.
+
+## Immutable bindings
+
+- Feature slug: `immutable-bindings`
+- Support: unsupported
+
+Forbid reassignment of a bound name.
+
+## Immutable bindings by default
+
+- Feature slug: `immutability-default`
+- Support: unsupported
+
+Make declared variables read-only unless mutability is requested explicitly.

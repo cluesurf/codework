@@ -2,11 +2,17 @@
 
 Static and dynamic typing inference narrowing and type computation.
 
+## Implicit conversions
+
+- Feature slug: `implicit-conversions`
+- Support: built in
+
+Insert a conversion selected by typing rules.
+
 ## Static typing
 
 - Feature slug: `static-typing`
 - Support: built in
-- Reference: https://qb64phoenix.com/qb64wiki/index.php/Main_Page
 
 Check expression types before execution.
 
@@ -14,7 +20,6 @@ Check expression types before execution.
 
 - Feature slug: `null-safety`
 - Support: unsupported
-- Reference: https://qb64phoenix.com/qb64wiki/index.php/Main_Page
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.
 
@@ -22,6 +27,5 @@ Prevent unchecked null dereferences through non-null types or explicit optionals
 
 - Feature slug: `type-inference`
 - Support: unsupported
-- Reference: https://qb64phoenix.com/qb64wiki/index.php/Main_Page
 
 Deduce expression and declaration types without explicit annotations.

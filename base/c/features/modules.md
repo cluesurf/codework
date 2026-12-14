@@ -8,3 +8,17 @@ Namespaces imports module functors and code identity.
 - Support: built in
 
 Select definitions using build time predicates.
+
+## Namespaces
+
+- Feature slug: `namespaces`
+- Support: unsupported
+
+Group names under a qualification path.
+
+## Selective imports
+
+- Feature slug: `selective-imports`
+- Support: unsupported
+
+Bring selected exported names into scope.

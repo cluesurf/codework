@@ -6,7 +6,6 @@ Parametric polymorphism constraints variance and type classes.
 
 - Feature slug: `contextual-parameters`
 - Support: built in
-- Reference: https://sdiehl.github.io/prism/spec.html
 
 Resolve omitted arguments by searching contextual values.
 
@@ -14,7 +13,6 @@ Resolve omitted arguments by searching contextual values.
 
 - Feature slug: `generic-types`
 - Support: built in
-- Reference: https://sdiehl.github.io/prism/spec.html
 
 Abstract definitions over types.
 
@@ -22,7 +20,6 @@ Abstract definitions over types.
 
 - Feature slug: `higher-kinded-parameters`
 - Support: built in
-- Reference: https://sdiehl.github.io/prism/spec.html
 
 Quantify over type constructors.
 
@@ -30,7 +27,6 @@ Quantify over type constructors.
 
 - Feature slug: `higher-rank-types`
 - Support: built in
-- Reference: https://sdiehl.github.io/prism/spec.html
 
 Place universal quantifiers inside argument types.
 
@@ -38,6 +34,5 @@ Place universal quantifiers inside argument types.
 
 - Feature slug: `type-classes`
 - Support: built in
-- Reference: https://sdiehl.github.io/prism/spec.html
 
 Resolve overloaded operations through instances.

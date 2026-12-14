@@ -6,7 +6,6 @@ Source grammar delimiters identifiers operators and notation.
 
 - Feature slug: `expression-oriented-grammar`
 - Support: built in
-- Reference: https://sdiehl.github.io/prism/spec.html
 
 Allow blocks conditionals and loops to produce values without statement barriers.
 
@@ -14,14 +13,26 @@ Allow blocks conditionals and loops to produce values without statement barriers
 
 - Feature slug: `line-comments`
 - Support: built in
-- Reference: https://sdiehl.github.io/prism/spec.html
 
 Ignore text through the end of a line.
+
+## Optional semicolons
+
+- Feature slug: `optional-semicolons`
+- Support: built in
+
+Allow statement terminators to be omitted at line boundaries.
 
 ## Significant indentation
 
 - Feature slug: `significant-indentation`
 - Support: built in
-- Reference: https://sdiehl.github.io/prism/spec.html
 
 Use indentation to delimit blocks.
+
+## Brace delimited blocks
+
+- Feature slug: `brace-delimited-blocks`
+- Support: unsupported
+
+Group statements and declarations with explicit curly braces.

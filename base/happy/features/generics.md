@@ -6,6 +6,12 @@ Parametric polymorphism constraints variance and type classes.
 
 - Feature slug: `generic-types`
 - Support: built in
-- Reference: https://haskell-happy.readthedocs.io/en/latest/
 
 Abstract definitions over types.
+
+## Type classes
+
+- Feature slug: `type-classes`
+- Support: built in
+
+Resolve overloaded operations through instances.

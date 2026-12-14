@@ -6,7 +6,6 @@ Source representations for text strings numbers bytes and symbols.
 
 - Feature slug: `string-interpolation`
 - Support: built in
-- Reference: https://simontreanor.github.io/Pyfun/
 
 Evaluate expressions inside text.
 
@@ -14,6 +13,12 @@ Evaluate expressions inside text.
 
 - Feature slug: `string-literals`
 - Support: built in
-- Reference: https://simontreanor.github.io/Pyfun/
 
 Write text directly in a program.
+
+## Null literal
+
+- Feature slug: `null-literal`
+- Support: unsupported
+
+Express absence through a dedicated literal.

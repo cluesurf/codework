@@ -2,11 +2,17 @@
 
 Numeric types precision overflow modes arithmetic and units.
 
+## Bitwise operators
+
+- Feature slug: `bitwise-operators`
+- Support: built in
+
+Combine or transform the bits of integer operands.
+
 ## Boolean values
 
 - Feature slug: `boolean-values`
 - Support: built in
-- Reference: https://github.com/ironwood-lang/ironwood#readme
 
 Represent truth and falsity as distinct values.
 
@@ -14,7 +20,6 @@ Represent truth and falsity as distinct values.
 
 - Feature slug: `fixed-width-integers`
 - Support: built in
-- Reference: https://github.com/ironwood-lang/ironwood#readme
 
 Choose an integer type with a fixed representation width.
 
@@ -22,7 +27,6 @@ Choose an integer type with a fixed representation width.
 
 - Feature slug: `floating-point-numbers`
 - Support: built in
-- Reference: https://github.com/ironwood-lang/ironwood#readme
 
 Represent approximate values with a significand and exponent.
 
@@ -30,6 +34,12 @@ Represent approximate values with a significand and exponent.
 
 - Feature slug: `increment-operators`
 - Support: built in
-- Reference: https://github.com/ironwood-lang/ironwood#readme
 
 Increase a target and optionally select its old or new value.
+
+## Shift operators
+
+- Feature slug: `shift-operators`
+- Support: built in
+
+Move bits by a specified number of positions.

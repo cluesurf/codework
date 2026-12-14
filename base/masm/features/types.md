@@ -2,11 +2,17 @@
 
 Static and dynamic typing inference narrowing and type computation.
 
+## Type aliases
+
+- Feature slug: `type-aliases`
+- Support: built in
+
+Give another name to an existing type.
+
 ## Static typing
 
 - Feature slug: `static-typing`
 - Support: workaround
-- Reference: https://learn.microsoft.com/en-us/cpp/assembler/masm/microsoft-macro-assembler-reference
 
 Check expression types before execution.
 
@@ -14,7 +20,6 @@ Check expression types before execution.
 
 - Feature slug: `null-safety`
 - Support: unsupported
-- Reference: https://learn.microsoft.com/en-us/cpp/assembler/masm/microsoft-macro-assembler-reference
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.
 
@@ -22,6 +27,5 @@ Prevent unchecked null dereferences through non-null types or explicit optionals
 
 - Feature slug: `type-inference`
 - Support: unsupported
-- Reference: https://learn.microsoft.com/en-us/cpp/assembler/masm/microsoft-macro-assembler-reference
 
 Deduce expression and declaration types without explicit annotations.

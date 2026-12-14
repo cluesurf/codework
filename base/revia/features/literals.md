@@ -6,6 +6,12 @@ Source representations for text strings numbers bytes and symbols.
 
 - Feature slug: `string-literals`
 - Support: built in
-- Reference: https://github.com/regrevia/Revia#readme
 
 Write text directly in a program.
+
+## Null literal
+
+- Feature slug: `null-literal`
+- Support: unsupported
+
+Express absence through a dedicated literal.

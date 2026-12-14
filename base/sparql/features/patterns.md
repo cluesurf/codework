@@ -6,6 +6,19 @@ Structural matching guards exhaustiveness and custom recognizers.
 
 - Feature slug: `pattern-matching`
 - Support: built in
-- Reference: https://www.w3.org/TR/sparql11-overview/
 
 Decompose structured values and branch exhaustively over data shapes.
+
+## Repeated variables
+
+- Feature slug: `repeated-variables`
+- Support: built in
+
+Require multiple occurrences to match consistently.
+
+## Wildcard patterns
+
+- Feature slug: `wildcard-patterns`
+- Support: built in
+
+Accept any input and discard it.

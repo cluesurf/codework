@@ -23,13 +23,6 @@ Attempt an operation without requiring declared conformance.
 
 Determine applicable operations from values during execution.
 
-## Gradual typing
-
-- Feature slug: `gradual-typing`
-- Support: built in
-
-Mix annotated and dynamically checked regions.
-
 ## Null safety
 
 - Feature slug: `null-safety`
@@ -79,3 +72,10 @@ Inferred by external static checkers rather than enforced at runtime.
 ports = [80, 443, 8080]
 secure = [port for port in ports if port == 443]
 ```
+
+## Gradual typing
+
+- Feature slug: `gradual-typing`
+- Support: workaround
+
+Mix annotated and dynamically checked regions.

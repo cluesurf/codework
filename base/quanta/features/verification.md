@@ -6,7 +6,6 @@ Contracts dependent proofs totality and model checking.
 
 - Feature slug: `frame-conditions`
 - Support: built in
-- Reference: https://github.com/Quantova/Quanta-Smart-Contract-language#readme
 
 Bound the locations a routine may change.
 
@@ -14,7 +13,6 @@ Bound the locations a routine may change.
 
 - Feature slug: `read-frames`
 - Support: built in
-- Reference: https://github.com/Quantova/Quanta-Smart-Contract-language#readme
 
 Specify which heap locations a function may observe.
 
@@ -22,6 +20,19 @@ Specify which heap locations a function may observe.
 
 - Feature slug: `class-invariants`
 - Support: built in
-- Reference: https://github.com/Quantova/Quanta-Smart-Contract-language#readme
 
 Require consistency at defined object boundaries.
+
+## Postconditions
+
+- Feature slug: `postconditions`
+- Support: built in
+
+Specify guarantees about successful results.
+
+## Preconditions
+
+- Feature slug: `preconditions`
+- Support: built in
+
+Specify obligations that callers must establish.

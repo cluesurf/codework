@@ -6,7 +6,6 @@ Formatters language servers package managers testing and diagnostics.
 
 - Feature slug: `language-server`
 - Support: built in
-- Reference: https://tsrx.dev/specification
 
 Provide official IDE completion navigation refactoring and live diagnostics via LSP.
 
@@ -14,7 +13,6 @@ Provide official IDE completion navigation refactoring and live diagnostics via 
 
 - Feature slug: `formatter`
 - Support: library
-- Reference: https://tsrx.dev/specification
 
 Ship one canonical opinionated code formatter as part of the standard toolchain.
 
@@ -22,6 +20,5 @@ Ship one canonical opinionated code formatter as part of the standard toolchain.
 
 - Feature slug: `official-static-linter`
 - Support: library
-- Reference: https://tsrx.dev/specification
 
 Ship idiomatic bug and style lint checks maintained alongside the compiler.

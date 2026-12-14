@@ -6,7 +6,6 @@ Source grammar delimiters identifiers operators and notation.
 
 - Feature slug: `brace-delimited-blocks`
 - Support: built in
-- Reference: https://github.com/cleverlang/cleverlang#readme
 
 Group statements and declarations with explicit curly braces.
 
@@ -14,6 +13,33 @@ Group statements and declarations with explicit curly braces.
 
 - Feature slug: `expression-oriented-grammar`
 - Support: built in
-- Reference: https://github.com/cleverlang/cleverlang#readme
 
 Allow blocks conditionals and loops to produce values without statement barriers.
+
+## Line comments
+
+- Feature slug: `line-comments`
+- Support: built in
+
+Ignore text through the end of a line.
+
+## Optional semicolons
+
+- Feature slug: `optional-semicolons`
+- Support: built in
+
+Allow statement terminators to be omitted at line boundaries.
+
+## Trailing commas
+
+- Feature slug: `trailing-commas`
+- Support: built in
+
+Permit a final comma after the last item in lists parameters and records.
+
+## Significant indentation
+
+- Feature slug: `significant-indentation`
+- Support: unsupported
+
+Use indentation to delimit blocks.

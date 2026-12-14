@@ -15,3 +15,17 @@ Express absence through a dedicated literal.
 - Support: built in
 
 Write text directly in a program.
+
+## Unicode code point escapes
+
+- Feature slug: `unicode-code-point-escapes`
+- Support: built in
+
+Spell arbitrary Unicode scalar values inside text literals by code point.
+
+## Multiline strings
+
+- Feature slug: `multiline-strings`
+- Support: unsupported
+
+Include literal line breaks inside a string.

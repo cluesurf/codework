@@ -2,10 +2,16 @@
 
 Structural matching guards exhaustiveness and custom recognizers.
 
+## Literal patterns
+
+- Feature slug: `literal-patterns`
+- Support: built in
+
+Select a branch by a constant value.
+
 ## Pattern matching
 
 - Feature slug: `pattern-matching`
 - Support: library
-- Reference: https://www.cs.utexas.edu/~moore/acl2/manuals/current/manual/
 
 Decompose structured values and branch exhaustively over data shapes.

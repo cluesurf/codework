@@ -6,7 +6,6 @@ Processes actors channels async tasks transactions and distribution.
 
 - Feature slug: `data-race-free-type-checking`
 - Support: built in
-- Reference: https://github.com/kannamma-labs/nirdosha/wiki
 
 Reject unsynchronized concurrent mutations across threads statically at compile time.
 
@@ -14,14 +13,19 @@ Reject unsynchronized concurrent mutations across threads statically at compile 
 
 - Feature slug: `channels`
 - Support: built in
-- Reference: https://github.com/kannamma-labs/nirdosha/wiki
 
 Send typed values between concurrent computations.
+
+## Structured concurrency
+
+- Feature slug: `structured-concurrency`
+- Support: built in
+
+Tie child tasks to a lexical parent lifetime.
 
 ## Threads
 
 - Feature slug: `threads`
 - Support: built in
-- Reference: https://github.com/kannamma-labs/nirdosha/wiki
 
 Create independently scheduled execution streams sharing memory.

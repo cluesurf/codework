@@ -6,7 +6,6 @@ Static and dynamic typing inference narrowing and type computation.
 
 - Feature slug: `dynamic-typing`
 - Support: built in
-- Reference: https://github.com/Cattmonkey/ChaosIntelligence#readme
 
 Determine applicable operations from values during execution.
 
@@ -14,15 +13,27 @@ Determine applicable operations from values during execution.
 
 - Feature slug: `gradual-typing`
 - Support: built in
-- Reference: https://github.com/Cattmonkey/ChaosIntelligence#readme
 
 Mix annotated and dynamically checked regions.
+
+## Local inference
+
+- Feature slug: `local-inference`
+- Support: workaround
+
+Infer a binding type from its initializer and context.
+
+## Nullable types
+
+- Feature slug: `nullable-types`
+- Support: workaround
+
+Distinguish references that permit null.
 
 ## Type inference
 
 - Feature slug: `type-inference`
 - Support: workaround
-- Reference: https://github.com/Cattmonkey/ChaosIntelligence#readme
 
 Deduce expression and declaration types without explicit annotations.
 
@@ -30,7 +41,6 @@ Deduce expression and declaration types without explicit annotations.
 
 - Feature slug: `null-safety`
 - Support: unsupported
-- Reference: https://github.com/Cattmonkey/ChaosIntelligence#readme
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.
 
@@ -38,6 +48,5 @@ Prevent unchecked null dereferences through non-null types or explicit optionals
 
 - Feature slug: `static-typing`
 - Support: unsupported
-- Reference: https://github.com/Cattmonkey/ChaosIntelligence#readme
 
 Check expression types before execution.

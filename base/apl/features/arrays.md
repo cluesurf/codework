@@ -17,6 +17,13 @@ Apply two functions to shared input then combine both results.
 
 Return indices that would order the input.
 
+## Inferred inverses
+
+- Feature slug: `inferred-inverses`
+- Support: built in
+
+Derive an undo operation for supported function compositions.
+
 ## Rank operator
 
 - Feature slug: `rank-operator`
@@ -45,6 +52,21 @@ Apply a function over moving neighborhoods of an array.
 
 Combine adjacent functions using implicit argument routing.
 
+## Under
+
+- Feature slug: `under`
+- Support: built in
+- Reference: https://mlochbaum.github.io/BQN/doc/under.html
+
+Transform a selected view and reconstruct the surrounding value.
+
+## Array broadcasting
+
+- Feature slug: `array-broadcasting`
+- Support: built in
+
+Expand compatible dimensions while applying elementwise operations.
+
 ## Axis permutation
 
 - Feature slug: `axis-permutation`
@@ -58,13 +80,6 @@ Reorder dimensions of an array.
 - Support: built in
 
 Select elements by an aligned truth mask.
-
-## Einstein summation notation
-
-- Feature slug: `einstein-summation-notation`
-- Support: built in
-
-Express multi-axis tensor contractions and transpositions through compact index labels.
 
 ## Generalized inner product
 
@@ -100,3 +115,17 @@ Combine array elements using a reducing function.
 - Support: built in
 
 Construct an array with specified dimensions from existing elements.
+
+## Parallel loops
+
+- Feature slug: `parallel-loops`
+- Support: library
+
+Specify iterations eligible for simultaneous execution.
+
+## Einstein summation notation
+
+- Feature slug: `einstein-summation-notation`
+- Support: workaround
+
+Express multi-axis tensor contractions and transpositions through compact index labels.

@@ -6,6 +6,5 @@ Compilation strategies virtual machines targets and binary distribution.
 
 - Feature slug: `native-compilation`
 - Support: unsupported
-- Reference: https://standards.ieee.org/ieee/1364/3699/
 
 Compile source code ahead of time into standalone native machine-code executables.

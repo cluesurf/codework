@@ -2,6 +2,13 @@
 
 Formatters language servers package managers testing and diagnostics.
 
+## Caller location tracking
+
+- Feature slug: `caller-location-tracking`
+- Support: built in
+
+Propagate a caller location through marked functions.
+
 ## Compatibility editions
 
 - Feature slug: `compatibility-editions`
@@ -52,6 +59,13 @@ Recompute only invalidated syntax and type queries after edits for rapid feedbac
 
 Define build graphs targets and compilation steps directly inside the standard toolchain.
 
+## Interactive REPL
+
+- Feature slug: `interactive-repl`
+- Support: built in
+
+Evaluate expressions and inspect live definitions interactively in a shell.
+
 ## Language server protocol
 
 - Feature slug: `language-server`
@@ -59,6 +73,13 @@ Define build graphs targets and compilation steps directly inside the standard t
 - Reference: https://docs.swift.org/swift-book/
 
 sourcekit-lsp bundled in toolchain.
+
+## Lockfile reproducible resolution
+
+- Feature slug: `lockfile-reproducible-resolution`
+- Support: built in
+
+Pin exact transitive dependency versions and integrity hashes for deterministic builds.
 
 ## Official code formatter
 
@@ -68,9 +89,23 @@ sourcekit-lsp bundled in toolchain.
 
 swift-format bundled with Swift 6.
 
+## Source location macros
+
+- Feature slug: `source-location-macros`
+- Support: built in
+
+Expand to the current source file line or column.
+
 ## Workspace and monorepo manifests
 
 - Feature slug: `workspace-and-monorepo-manifests`
 - Support: built in
 
 Coordinate multi-package repositories with shared lockfiles and cross-package builds.
+
+## Built in test blocks
+
+- Feature slug: `built-in-test-blocks`
+- Support: library
+
+Declare tests directly alongside definitions with dedicated syntax.

@@ -6,7 +6,6 @@ Static and dynamic typing inference narrowing and type computation.
 
 - Feature slug: `typestate-checking`
 - Support: built in
-- Reference: https://github.com/abiggerhammer/phil#readme
 
 Encode valid protocol state transitions directly in static object or value types.
 
@@ -14,7 +13,6 @@ Encode valid protocol state transitions directly in static object or value types
 
 - Feature slug: `null-safety`
 - Support: built in
-- Reference: https://github.com/abiggerhammer/phil#readme
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.
 
@@ -22,7 +20,6 @@ Prevent unchecked null dereferences through non-null types or explicit optionals
 
 - Feature slug: `static-typing`
 - Support: built in
-- Reference: https://github.com/abiggerhammer/phil#readme
 
 Check expression types before execution.
 
@@ -30,14 +27,47 @@ Check expression types before execution.
 
 - Feature slug: `structural-compatibility`
 - Support: built in
-- Reference: https://github.com/abiggerhammer/phil#readme
 
 Compare available members to decide compatibility.
+
+## Type aliases
+
+- Feature slug: `type-aliases`
+- Support: built in
+
+Give another name to an existing type.
+
+## Type erasure
+
+- Feature slug: `type-erasure`
+- Support: built in
+
+Remove selected static type information during translation.
+
+## Unit type
+
+- Feature slug: `unit-type`
+- Support: built in
+
+Represent completion with one uninformative value.
 
 ## Type inference
 
 - Feature slug: `type-inference`
 - Support: workaround
-- Reference: https://github.com/abiggerhammer/phil#readme
 
 Deduce expression and declaration types without explicit annotations.
+
+## Dynamic typing
+
+- Feature slug: `dynamic-typing`
+- Support: unsupported
+
+Determine applicable operations from values during execution.
+
+## Gradual typing
+
+- Feature slug: `gradual-typing`
+- Support: unsupported
+
+Mix annotated and dynamically checked regions.

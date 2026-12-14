@@ -6,6 +6,5 @@ FFI calling conventions ABI compatibility reflection and runtime hosting.
 
 - Feature slug: `designated-entry-point`
 - Support: built in
-- Reference: https://vxlang.org/docs/
 
 Begin ordinary executable programs at a named function.

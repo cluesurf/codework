@@ -5,7 +5,6 @@ Parametric polymorphism constraints variance and type classes.
 ## Generic type parameters
 
 - Feature slug: `generic-types`
-- Support: unsupported
-- Reference: https://frama-c.com/download/frama-c-acsl-implementation.pdf
+- Support: workaround
 
 Abstract definitions over types.

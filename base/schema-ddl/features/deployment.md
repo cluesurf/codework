@@ -6,15 +6,20 @@ Compilation strategies virtual machines targets and binary distribution.
 
 - Feature slug: `multi-target-single-codebase`
 - Support: built in
-- Reference: https://github.com/mas-bandwidth/schema#readme
 
 Compile one shared source tree cleanly to multiple distinct runtime ecosystems.
+
+## Reproducible deterministic binaries
+
+- Feature slug: `reproducible-deterministic-binaries`
+- Support: built in
+
+Produce bit-for-bit identical output artifacts from identical source inputs.
 
 ## Source to source transpilation
 
 - Feature slug: `source-to-source-transpilation`
 - Support: built in
-- Reference: https://github.com/mas-bandwidth/schema#readme
 
 Compile into another high-level target language such as JavaScript C or Rust.
 
@@ -22,6 +27,12 @@ Compile into another high-level target language such as JavaScript C or Rust.
 
 - Feature slug: `native-compilation`
 - Support: unsupported
-- Reference: https://github.com/mas-bandwidth/schema#readme
 
 Compile source code ahead of time into standalone native machine-code executables.
+
+## WebAssembly compilation
+
+- Feature slug: `webassembly-target`
+- Support: unsupported
+
+Compile modules directly to portable WebAssembly binaries for browsers and WASI.

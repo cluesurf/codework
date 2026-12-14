@@ -9,6 +9,13 @@ Parametric polymorphism constraints variance and type classes.
 
 Unify modules and core language types so generic abstraction uses one mechanism.
 
+## Const generics
+
+- Feature slug: `const-generics`
+- Support: built in
+
+Pass compile time values as generic arguments.
+
 ## Generic type parameters
 
 - Feature slug: `generic-types`
@@ -35,3 +42,10 @@ Tradeoff: Type checking of generic bodies happens upon instantiation rather than
 - Support: built in
 
 Compile generic code into specialized machine code for each concrete type argument.
+
+## Type classes
+
+- Feature slug: `type-classes`
+- Support: unsupported
+
+Resolve overloaded operations through instances.

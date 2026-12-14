@@ -2,17 +2,23 @@
 
 Allocation lifetimes ownership borrowing garbage collection and pointers.
 
-## Manual deallocation
+## Zero initialization by default
 
-- Feature slug: `manual-deallocation`
+- Feature slug: `zero-initialization-by-default`
 - Support: built in
 
-Explicitly release allocated storage.
+Initialize every variable to a deterministic zero value unless explicitly assigned.
 
 ## Memory safety without GC
 
 - Feature slug: `memory-safety`
 - Support: unsupported
-- Reference: https://spinroot.com/spin/Man/index.html
 
 Guarantee spatial and temporal memory safety statically without tracing collection.
+
+## Manual deallocation
+
+- Feature slug: `manual-deallocation`
+- Support: unsupported
+
+Explicitly release allocated storage.

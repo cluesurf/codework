@@ -9,3 +9,10 @@ Namespaces imports module functors and code identity.
 - Reference: https://www.unison-lang.org/docs/language-reference/hashes/
 
 Rename definitions without changing their underlying references.
+
+## Namespaces
+
+- Feature slug: `namespaces`
+- Support: built in
+
+Group names under a qualification path.

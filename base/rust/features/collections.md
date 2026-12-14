@@ -36,3 +36,17 @@ Describe a sequence through bounds and possibly a step.
 - Support: built in
 
 Address contiguous subsequences through bounds.
+
+## Associative arrays
+
+- Feature slug: `associative-arrays`
+- Support: library
+
+Index values by keys from a nonpositional domain.
+
+## Map literals
+
+- Feature slug: `map-literals`
+- Support: unsupported
+
+List keys and their values inside a single expression.

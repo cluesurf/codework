@@ -6,23 +6,35 @@ Allocation lifetimes ownership borrowing garbage collection and pointers.
 
 - Feature slug: `memory-safety`
 - Support: built in
-- Reference: https://github.com/neucine/cyna#readme
 
 Guarantee spatial and temporal memory safety statically without tracing collection.
+
+## Mutable value semantics
+
+- Feature slug: `mutable-value-semantics`
+- Support: built in
+- Reference: https://www.hylo-lang.org/
+
+Provide in-place mutation with local value reasoning and zero hidden aliasing.
 
 ## Deterministic destruction
 
 - Feature slug: `deterministic-destruction`
 - Support: built in
-- Reference: https://github.com/neucine/cyna#readme
 
 Run destruction logic when an owned value leaves its lifetime.
+
+## Exclusive borrowing
+
+- Feature slug: `exclusive-borrowing`
+- Support: built in
+
+Require unique access for the duration of a mutable loan.
 
 ## Move semantics
 
 - Feature slug: `move-semantics`
 - Support: built in
-- Reference: https://github.com/neucine/cyna#readme
 
 Transfer a resource through a value operation.
 
@@ -30,7 +42,6 @@ Transfer a resource through a value operation.
 
 - Feature slug: `raw-pointers`
 - Support: built in
-- Reference: https://github.com/neucine/cyna#readme
 
 Expose address based access without ordinary reference checks.
 
@@ -38,7 +49,6 @@ Expose address based access without ordinary reference checks.
 
 - Feature slug: `shared-borrowing`
 - Support: built in
-- Reference: https://github.com/neucine/cyna#readme
 
 Lend read access while preventing conflicting writes.
 
@@ -46,14 +56,19 @@ Lend read access while preventing conflicting writes.
 
 - Feature slug: `unsafe-blocks`
 - Support: built in
-- Reference: https://github.com/neucine/cyna#readme
 
 Mark code allowed to perform operations outside static guarantees.
+
+## Automatic reference counting
+
+- Feature slug: `automatic-reference-counting`
+- Support: unsupported
+
+Insert retains and releases for object lifetimes.
 
 ## Tracing collection
 
 - Feature slug: `tracing-collection`
 - Support: unsupported
-- Reference: https://github.com/neucine/cyna#readme
 
 Reclaim objects unreachable from runtime roots.

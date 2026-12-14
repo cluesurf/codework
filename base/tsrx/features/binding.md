@@ -6,15 +6,27 @@ Variable scoping assignment destructuring and lexical visibility.
 
 - Feature slug: `block-scope`
 - Support: built in
-- Reference: https://tsrx.dev/specification
 
 Limit a binding to a syntactic block.
+
+## Compound assignment
+
+- Feature slug: `compound-assignment`
+- Support: built in
+
+Combine an operation and assignment with a single evaluation of the target location.
+
+## Constant declarations
+
+- Feature slug: `constant-declarations`
+- Support: built in
+
+Associate a name with a compile time constant.
 
 ## Destructuring
 
 - Feature slug: `destructuring`
 - Support: built in
-- Reference: https://tsrx.dev/specification
 
 Bind component names from a structured value.
 
@@ -22,7 +34,6 @@ Bind component names from a structured value.
 
 - Feature slug: `immutable-bindings`
 - Support: built in
-- Reference: https://tsrx.dev/specification
 
 Forbid reassignment of a bound name.
 
@@ -30,7 +41,6 @@ Forbid reassignment of a bound name.
 
 - Feature slug: `lexical-scope`
 - Support: built in
-- Reference: https://tsrx.dev/specification
 
 Resolve free names using surrounding source scopes.
 
@@ -38,6 +48,19 @@ Resolve free names using surrounding source scopes.
 
 - Feature slug: `parameter-destructuring`
 - Support: built in
-- Reference: https://tsrx.dev/specification
 
 Unpack records tuples or arrays directly inside function parameter lists.
+
+## Variable assignment
+
+- Feature slug: `variable-assignment`
+- Support: built in
+
+Replace the current value of a mutable binding.
+
+## Immutable bindings by default
+
+- Feature slug: `immutability-default`
+- Support: unsupported
+
+Make declared variables read-only unless mutability is requested explicitly.

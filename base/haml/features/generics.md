@@ -6,6 +6,5 @@ Parametric polymorphism constraints variance and type classes.
 
 - Feature slug: `generic-types`
 - Support: unsupported
-- Reference: https://haml.info/docs/yardoc/file.REFERENCE.html
 
 Abstract definitions over types.

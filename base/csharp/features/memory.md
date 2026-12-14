@@ -2,13 +2,33 @@
 
 Allocation lifetimes ownership borrowing garbage collection and pointers.
 
-## Memory safety without GC
+## Pinning
 
-- Feature slug: `memory-safety`
+- Feature slug: `pinning`
 - Support: built in
-- Reference: https://learn.microsoft.com/en-us/dotnet/csharp/
 
-Guarantee spatial and temporal memory safety statically without tracing collection.
+Restrict moving a value through a pointer interface.
+
+## Concurrent low pause GC
+
+- Feature slug: `concurrent-low-pause-gc`
+- Support: built in
+
+Reclaim heap memory concurrently with running mutator threads for sub-millisecond pauses.
+
+## Pointer arithmetic
+
+- Feature slug: `pointer-arithmetic`
+- Support: built in
+
+Advance a pointer by a number of elements.
+
+## Raw pointers
+
+- Feature slug: `raw-pointers`
+- Support: built in
+
+Expose address based access without ordinary reference checks.
 
 ## Resource scopes
 
@@ -58,3 +78,17 @@ View contiguous memory buffers with bounds safety and zero copying.
 - Support: built in
 
 Initialize every variable to a deterministic zero value unless explicitly assigned.
+
+## Memory safety without GC
+
+- Feature slug: `memory-safety`
+- Support: unsupported
+
+Guarantee spatial and temporal memory safety statically without tracing collection.
+
+## Manual deallocation
+
+- Feature slug: `manual-deallocation`
+- Support: unsupported
+
+Explicitly release allocated storage.

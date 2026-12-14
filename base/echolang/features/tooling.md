@@ -6,6 +6,5 @@ Formatters language servers package managers testing and diagnostics.
 
 - Feature slug: `package-manager`
 - Support: built in
-- Reference: https://github.com/echolang/echo#readme
 
 Ship dependency resolution manifests and registry publishing with the core toolchain.

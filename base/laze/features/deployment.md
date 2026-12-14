@@ -6,6 +6,19 @@ Compilation strategies virtual machines targets and binary distribution.
 
 - Feature slug: `native-compilation`
 - Support: built in
-- Reference: https://github.com/kerv/laze#readme
 
 Compile source code ahead of time into standalone native machine-code executables.
+
+## Single static binary distribution
+
+- Feature slug: `single-static-binary-distribution`
+- Support: built in
+
+Ship a self-contained executable requiring no external runtime or shared libraries.
+
+## Source to source transpilation
+
+- Feature slug: `source-to-source-transpilation`
+- Support: built in
+
+Compile into another high-level target language such as JavaScript C or Rust.
