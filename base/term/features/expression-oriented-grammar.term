@@ -1,0 +1,15 @@
+# Conditional branches evaluate directly to a value without mutable temporaries.
+task parity
+  take value, like number
+  like text
+
+  firm label
+    fork test, is-equal(modulo(value, 2), 0)
+      hold 'even'
+      miss 'odd'
+
+  back label
+
+test 'binds parity directly from conditional expression'
+  want hold, is-equal(parity(4), 'even')
+  want hold, is-equal(parity(7), 'odd')

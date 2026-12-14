@@ -1,0 +1,19 @@
+# Indentation alone defines block structure with zero braces or end keywords.
+task classify-sign
+  take value, like number
+  like text
+
+  fork test
+    hook test, is-above(value, 0)
+    hold
+      back 'positive'
+    hook test, is-below(value, 0)
+    hold
+      back 'negative'
+    miss
+      back 'zero'
+
+test 'classifies sign by indentation blocks'
+  want hold, is-equal(classify-sign(5), 'positive')
+  want hold, is-equal(classify-sign(0), 'zero')
+  want hold, is-equal(classify-sign(-2), 'negative')

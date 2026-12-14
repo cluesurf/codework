@@ -187,7 +187,9 @@ choco = "mingw"
 name = "Futhark"
 family = "systems"
 probe = ["futhark", "--version"]
+companions = ["c"]
 brew = "futhark"
+linux_installer = "futhark"
 manual = "https://futhark-lang.org/releases.html"
 
 [gas]
@@ -237,6 +239,7 @@ manual = "https://grain-lang.org/docs/getting_grain"
 name = "Hare"
 family = "systems"
 probe = ["hare", "version"]
+apt = "hare"
 dnf = "hare"
 pacman = "hare"
 manual = "https://harelang.org/installation/"
@@ -364,8 +367,10 @@ manual = "https://www.swift.org/install/"
 name = "Term"
 family = "systems"
 probe = ["term", "--version"]
+companions = ["rust", "javascript"]
 brew = "cluesurf/tool/term"
 winget = "ClueSurf.Term"
+linux_installer = "term"
 unix_script = "https://term.surf/load"
 manual = "https://term.surf/guides/basics/install"
 
@@ -435,8 +440,10 @@ linux_installer = "zig"
 name = "Ballerina"
 family = "managed"
 probe = ["bal", "version"]
+companions = ["java"]
 brew = "ballerina"
 winget = "WSO2.Ballerina"
+linux_installer = "ballerina"
 manual = "https://ballerina.io/downloads/"
 
 [clojure]
@@ -522,12 +529,13 @@ pacman = "godot"
 winget = "GodotEngine.GodotEngine"
 scoop = "godot"
 choco = "godot"
+linux_installer = "godot"
 
 [gleam]
 name = "Gleam"
 family = "managed"
 probe = ["gleam", "--version"]
-companions = ["erlang"]
+companions = ["erlang", "javascript"]
 brew = "gleam"
 pacman = "gleam"
 scoop = "gleam"
@@ -758,6 +766,7 @@ scoop = "micropython"
 name = "MoonBit"
 family = "scripting"
 probe = ["moon", "version"]
+linux_installer = "moonbit"
 unix_script = "https://cli.moonbitlang.com/install/unix.sh"
 manual = "https://www.moonbitlang.com/download/"
 
@@ -812,8 +821,10 @@ choco = "ghostscript"
 name = "PureScript"
 family = "scripting"
 probe = ["purs", "--version"]
+companions = ["javascript"]
 brew = "purescript"
 npm = "purescript"
+linux_installer = "purescript"
 
 [pypy]
 name = "PyPy (Python 3)"
@@ -865,6 +876,7 @@ choco = "rakudostar"
 name = "ReScript"
 family = "scripting"
 probe = ["rescript", "--version"]
+companions = ["javascript"]
 npm = "rescript"
 
 [rexx]
@@ -999,6 +1011,7 @@ apt = ["gforth", "libtool-bin", "libffi-dev"]
 dnf = "gforth"
 pacman = "gforth"
 scoop = "gforth"
+linux_installer = "gforth"
 
 [haskell]
 name = "Haskell (GHC)"
@@ -1071,6 +1084,7 @@ brew = "polyml"
 apt = "polyml"
 dnf = "polyml"
 pacman = "polyml"
+linux_installer = "polyml"
 manual = "https://polyml.org/"
 
 [ocaml]

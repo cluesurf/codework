@@ -1,0 +1,20 @@
+# Inside a walk loop, turn next skips straight to the following iteration.
+load @term/base/list
+  find list
+
+task sum-positive
+  take items, like list, like number
+  like number
+
+  flex total, 0
+  walk items
+    take item
+    fork test, is-below(item, 0)
+      hold
+        turn next
+    save total, add(total, item)
+  back total
+
+test 'skips negative entries with turn next'
+  want hold, is-equal(sum-positive(make list, 3, -1, 4, -2, 5), 12)
+  want hold, is-equal(sum-positive(make list, -5, -1), 0)

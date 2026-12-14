@@ -1,0 +1,19 @@
+# Indented role code blocks keep quotes, backslashes, and newlines verbatim.
+load @term/base/text
+  find contains
+
+task build-json-snippet
+  like text
+
+  firm snippet
+    role code
+      {
+        "path": "C:\bin\app"
+      }
+
+  back snippet
+
+test 'preserves quotes and backslashes verbatim in multi-line raw block'
+  firm snippet, build-json-snippet()
+  want hold, contains(snippet, 'C:\\bin\\app')
+  want hold, contains(snippet, '"path"')

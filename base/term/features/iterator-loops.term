@@ -1,0 +1,22 @@
+# Walk traverses any list element by element without manual index arithmetic.
+load @term/base/list
+  find list
+
+load @term/base/text
+  find rune-count
+
+task total-characters
+  take words, like list, like text
+  like number
+
+  flex total, 0
+  walk words
+    take word
+    save total, add(total, rune-count(word))
+  back total
+
+test 'sums word lengths through collection walk protocol'
+  want hold, is-equal(total-characters(make list, 'ant', 'bear', 'cat'), 10)
+  firm empty-words, like list, like text
+    make list
+  want hold, is-equal(total-characters(empty-words), 0)

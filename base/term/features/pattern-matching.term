@@ -1,0 +1,21 @@
+# Sift matches exact literals and delegates ordered intervals cleanly.
+task classify-score
+  take score, like number
+  like text
+
+  sift score
+    case 100
+      back 'perfect'
+    miss
+      fork test
+        hook test, is-minimum(score, 80)
+        hold back 'strong'
+        hook test, is-minimum(score, 60)
+        hold back 'passing'
+        miss back 'retry'
+
+test 'classifies scores across exact and range tiers'
+  want hold, is-equal(classify-score(100), 'perfect')
+  want hold, is-equal(classify-score(88), 'strong')
+  want hold, is-equal(classify-score(65), 'passing')
+  want hold, is-equal(classify-score(42), 'retry')

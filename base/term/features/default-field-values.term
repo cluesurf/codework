@@ -1,0 +1,18 @@
+# Record fields specify default values with fall so callers override only what changes.
+form server-options
+  link host, like text, fall 'localhost'
+  link port, like number, fall 8080
+  link tls, like boolean, fall false
+
+task custom-options
+  like server-options
+
+  back
+    make server-options
+      bind port, 9000
+
+test 'fills omitted host and tls fields from defaults'
+  firm options, custom-options()
+  want hold, is-equal(options.host, 'localhost')
+  want hold, is-equal(options.port, 9000)
+  want miss, options.tls

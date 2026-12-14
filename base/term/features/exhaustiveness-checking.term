@@ -1,0 +1,23 @@
+# Sift checks every variant of a closed form at compile time without a wildcard arm.
+form traffic-light
+  case red
+  case yellow
+  case green
+
+task next-light
+  take current, like traffic-light
+  like traffic-light
+
+  # Omitting any case variant is rejected statically by the exhaustiveness checker.
+  sift current
+    case red
+      back make green
+    case green
+      back make yellow
+    case yellow
+      back make red
+
+test 'proves all three traffic-light cases are handled exhaustively'
+  want hold, is-equal(next-light(make red), make green)
+  want hold, is-equal(next-light(make green), make yellow)
+  want hold, is-equal(next-light(make yellow), make red)

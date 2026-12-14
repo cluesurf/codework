@@ -1,0 +1,27 @@
+# Form namespaces qualify identically named format methods cleanly without collision.
+load @term/base/list
+  find list
+  find join
+
+form csv-namespace
+  task format
+    take self
+    take columns, like list, like text
+    like text
+
+    back join(columns, ',')
+
+form tsv-namespace
+  task format
+    take self
+    take columns, like list, like text
+    like text
+
+    back join(columns, '\t')
+
+test 'calls qualified csv and tsv formatters without ambiguity'
+  firm csv, make csv-namespace
+  firm tsv, make tsv-namespace
+  firm row, make list, 'a', 'b'
+  want hold, is-equal(csv.format(row), 'a,b')
+  want hold, is-equal(tsv.format(row), 'a\tb')

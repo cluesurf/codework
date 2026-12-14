@@ -1,0 +1,23 @@
+# Mark hide encapsulates form construction and private state transitions to the defining module.
+form secret-counter
+  mark hide
+  mark shared
+  link count, like number
+
+  task next
+    take self
+    like number
+
+    save self.count, add(self.count, 1)
+    back self.count
+
+task make-secret-counter
+  like secret-counter
+
+  back make secret-counter, bind count, 0
+
+test 'encapsulates counter state behind public next method'
+  firm counter, make-secret-counter()
+  # Outside this module, constructing secret-counter fails with hidden-make.
+  want hold, is-equal(counter.next(), 1)
+  want hold, is-equal(counter.next(), 2)

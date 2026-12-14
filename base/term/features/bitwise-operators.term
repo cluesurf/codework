@@ -1,0 +1,15 @@
+# Uniform 64-bit bitwise operations live in @term/base/bit across all four backends.
+load @term/base/bit
+  find bitwise-and
+  find bitwise-or
+  find bitwise-exclusive-or
+  find bitwise-not
+
+test 'evaluates bitwise AND, OR, XOR, and 4-bit masked NOT'
+  firm mask-a, 0b1100
+  firm mask-b, 0b1010
+
+  want hold, is-equal(bitwise-and(mask-a, mask-b), 8)
+  want hold, is-equal(bitwise-or(mask-a, mask-b), 14)
+  want hold, is-equal(bitwise-exclusive-or(mask-a, mask-b), 6)
+  want hold, is-equal(bitwise-and(bitwise-not(mask-a), 0b1111), 3)

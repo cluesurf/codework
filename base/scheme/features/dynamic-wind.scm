@@ -1,0 +1,30 @@
+(import (scheme base)
+        (scheme write))
+
+(define (single-pass)
+  (let ((events '()))
+    (define (record label) (set! events (append events (list label))))
+    (dynamic-wind
+      (lambda () (record "enter"))
+      (lambda () (record "body"))
+      (lambda () (record "exit")))
+    events))
+
+(define (reenter-once)
+  (let ((events '()) (saved #f) (reentered #f))
+    (define (record label) (set! events (append events (list label))))
+    (dynamic-wind
+      (lambda () (record "enter"))
+      (lambda ()
+        (call/cc (lambda (k) (set! saved k) (record "body")))
+        (when reentered (record "resume")))
+      (lambda () (record "exit")))
+    (when (not reentered)
+      (set! reentered #t)
+      (saved #f))
+    events))
+
+(display (single-pass))
+(newline)
+(display (reenter-once))
+(newline)

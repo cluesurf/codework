@@ -8,6 +8,14 @@
   "testEntry": "test.bal",
   "artifactFile": "program.jar",
   "versionCommand": ["bal", "version"],
-  "buildCommand": ["bal", "build", "--offline", "-o", "{artifact}", "{benchmarkDirectory}"],
+  "buildCommand": [
+    "sh",
+    "-c",
+    "mkdir -p \"$2/project\" && cp -R \"$1/.\" \"$2/project/\" && bal build --offline -o \"$3\" \"$2/project\"",
+    "sh",
+    "{benchmarkDirectory}",
+    "{buildDirectory}",
+    "{artifact}"
+  ],
   "runCommand": ["java", "-jar", "{artifact}"]
 }

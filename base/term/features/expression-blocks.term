@@ -1,0 +1,17 @@
+# A scoped task block isolates temporary width and height bindings and yields 42.
+task compute-area
+  like number
+
+  firm block
+    task
+      like number
+      firm width, 6
+      firm height, 7
+      back multiply(width, height)
+
+  firm area, block()
+  # Reading width or height outside block is a compile-time unknown-name error.
+  back area
+
+test 'evaluates scoped expression block cleanly'
+  want hold, is-equal(compute-area(), 42)

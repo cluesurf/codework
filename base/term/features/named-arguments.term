@@ -1,0 +1,25 @@
+# Explicit bind clauses pass arguments by parameter name in any order.
+task connect
+  take host, like text
+  take port, like number
+  take tls, like boolean
+  like text
+
+  firm scheme
+    fork test, tls
+      hold 'https'
+      miss 'http'
+
+  back '{scheme}://{host}:{port}'
+
+task build-secure-endpoint
+  like text
+
+  back
+    connect
+      bind tls, true
+      bind port, 443
+      bind host, 'example.com'
+
+test 'binds reordered named arguments to exact parameters'
+  want hold, is-equal(build-secure-endpoint(), 'https://example.com:443')

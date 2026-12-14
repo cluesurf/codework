@@ -1,0 +1,9 @@
+# Whole numbers accept comma thousand-separators without spaces for readability.
+task verify-million
+  like boolean
+
+  firm one-million, 1,000,000
+  back is-equal(one-million, 1000000)
+
+test 'thousand-separated integer equals plain literal'
+  want hold, verify-million()

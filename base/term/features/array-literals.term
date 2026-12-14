@@ -1,0 +1,26 @@
+# Make list constructs ordered literal arrays directly in source.
+load @term/base/list
+  find list
+
+form prime-summary
+  link count, like number
+  link first, like number
+  link last, like number
+
+task inspect-primes
+  like prime-summary
+
+  firm primes, make list, 2, 3, 5, 7, 11
+  firm last-index, subtract(primes.length, 1)
+
+  back
+    make prime-summary
+      bind count, primes.length
+      bind first, primes.0
+      bind last, primes.{last-index}
+
+test 'builds literal array of primes and reports length, first, and last'
+  firm summary, inspect-primes()
+  want hold, is-equal(summary.count, 5)
+  want hold, is-equal(summary.first, 2)
+  want hold, is-equal(summary.last, 11)

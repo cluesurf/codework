@@ -1,0 +1,31 @@
+# Self-referential algebraic forms model recursive structures like linked integer lists.
+form integer-list
+  case empty
+  case cons
+    link head-value, like number
+    link tail-list, like integer-list
+
+task sum-list
+  take items, like integer-list
+  like number
+
+  sift items
+    case empty
+      back 0
+    case cons
+      link head-value, tail-list
+      back add(head-value, sum-list(tail-list))
+
+test 'sums recursive integer-list nodes to 6'
+  firm sample
+    make cons
+      bind head-value, 1
+      bind tail-list
+        make cons
+          bind head-value, 2
+          bind tail-list
+            make cons
+              bind head-value, 3
+              bind tail-list, make empty
+  want hold, is-equal(sum-list(sample), 6)
+  want hold, is-equal(sum-list(make empty), 0)

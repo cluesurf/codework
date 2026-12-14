@@ -1,0 +1,10 @@
+# Constant expressions and verified compile-time rules fold statically with zero runtime loop.
+task factorial-six
+  like integer
+
+  back multiply(multiply(multiply(multiply(multiply(1, 2), 3), 4), 5), 6)
+
+firm fact-6, 720
+
+rule factorial-six-is-720
+  show hold, is-equal(factorial-six(), 720)

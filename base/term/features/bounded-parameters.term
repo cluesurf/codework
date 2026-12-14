@@ -1,0 +1,50 @@
+# Generic parameters constrain type arguments with need <mask> bounds.
+load @term/base/ordering
+  find from-texts
+  find is-greater
+
+mask ordered
+  task is-greater-than
+    take self
+    take other, like self
+    like boolean
+
+form numeric-key
+  link value, like number
+  wear ordered
+    task is-greater-than
+      take self
+      take other, like numeric-key
+      like boolean
+      back is-above(self.value, other.value)
+
+form text-key
+  link value, like text
+  wear ordered
+    task is-greater-than
+      take self
+      take other, like text-key
+      like boolean
+      back is-greater(from-texts(self.value, other.value))
+
+task largest
+  suit item-type, need ordered
+  take first, like item-type
+  take second, like item-type
+  like item-type
+
+  fork test, is-greater-than(first, second)
+    hold back first
+    miss back second
+
+test 'accepts ordered types and returns the larger element'
+  firm big-number
+    largest
+      make numeric-key, bind value, 7
+      make numeric-key, bind value, 12
+  firm big-word
+    largest
+      make text-key, bind value, 'apple'
+      make text-key, bind value, 'pear'
+  want hold, is-equal(big-number.value, 12)
+  want hold, is-equal(big-word.value, 'pear')

@@ -1,0 +1,21 @@
+# A form containing only a like declaration defines a transparent type alias.
+load @term/base/pair
+  find pair
+
+form point-2d
+  like pair
+    like float
+    like float
+
+task manhattan
+  take point, like point-2d
+  like float
+
+  back add(point.get-first(), point.get-second())
+
+test 'interchanges transparent alias point-2d with pair of floats'
+  firm origin-step
+    make pair
+      bind first, 3.0
+      bind second, 4.0
+  want hold, is-equal(manhattan(origin-step), 7.0)

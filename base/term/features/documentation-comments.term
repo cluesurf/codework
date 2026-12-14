@@ -1,0 +1,12 @@
+# Compute twice the given whole number.
+#
+# - `value`: the input integer to double
+# - returns: `value` multiplied by two
+task double
+  take value, like number
+  like number
+
+  back multiply(value, 2)
+
+test 'documented double task computes twice its input'
+  want hold, is-equal(double(6), 12)

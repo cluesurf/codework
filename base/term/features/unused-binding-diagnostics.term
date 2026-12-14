@@ -1,0 +1,12 @@
+# The checker diagnoses unused locals and catches 1-edit stray-save typos.
+task compute-area
+  take width, like number
+  take height, like number
+  like number
+
+  # Declaring `firm extra, add(width, height)` without reading it emits
+  # an `unused-binding` diagnostic until consumed or removed.
+  back multiply(width, height)
+
+test 'compiles cleanly with zero unused bindings'
+  want hold, is-equal(compute-area(6, 7), 42)

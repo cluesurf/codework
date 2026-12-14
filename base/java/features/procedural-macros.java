@@ -1,11 +1,8 @@
 import java.io.IOException;
 import java.io.Writer;
 import java.util.Set;
-import javax.annotation.processing.AbstractProcessor;
-import javax.annotation.processing.RoundEnvironment;
-import javax.annotation.processing.SupportedAnnotationTypes;
-import javax.lang.model.element.TypeElement;
-import javax.lang.model.element.VariableElement;
+import javax.annotation.processing.*;
+import javax.lang.model.element.*;
 import javax.lang.model.util.ElementFilter;
 
 @SupportedAnnotationTypes("GenerateGetters")

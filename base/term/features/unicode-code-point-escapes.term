@@ -1,0 +1,15 @@
+# Text escapes decode BMP and supplementary-plane Unicode scalars via \u(hex).
+load @term/base/text/unicode
+  find to-runes
+
+task build-badge
+  like text
+
+  firm badge, '\u(03bb) \u(1f680)'
+  back badge
+
+test 'decodes BMP lambda and astral rocket scalars cleanly'
+  firm scalars, to-runes(build-badge())
+  want hold, is-equal(scalars.0, 0x03bb)
+  want hold, is-equal(scalars.1, 0x0020)
+  want hold, is-equal(scalars.2, 0x1f680)

@@ -1,0 +1,12 @@
+# Bindings created with firm are immutable; save on a firm name fails compilation.
+task next-server-port
+  like number
+
+  firm port, 8080
+  firm next-port, add(port, 1)
+  # save port, 9090 -> compile-time error: port is immutable (firm)
+
+  back next-port
+
+test 'reads immutable firm binding safely'
+  want hold, is-equal(next-server-port(), 8081)

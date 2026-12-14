@@ -1,0 +1,24 @@
+# Higher-order tasks accept typed task parameters and apply them to values.
+task apply-twice
+  take transform
+    like task
+      take input, like number
+      like number
+  take value, like number
+  like number
+
+  back transform(transform(value))
+
+test 'applies supplied closure twice to input value'
+  firm plus-three
+    task
+      take value, like number
+      like number
+      back add(value, 3)
+  firm times-two
+    task
+      take value, like number
+      like number
+      back multiply(value, 2)
+  want hold, is-equal(apply-twice(plus-three, 4), 10)
+  want hold, is-equal(apply-twice(times-two, 3), 12)

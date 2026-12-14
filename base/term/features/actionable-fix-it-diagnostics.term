@@ -1,0 +1,14 @@
+# `term check --format json --fix` reports exact spans and machine-applicable sure edits.
+task compute-total
+  take subtotal, like number
+  take shipping, like number
+  like number
+
+  flex total-count, add(subtotal, shipping)
+  # Misspelling `save total-cout, 10` triggers `stray-save` naming `total-count`,
+  # and mutating a `firm` binding suggests switching to `flex` with an exact edit span.
+  save total-count, add(total-count, 1)
+  back total-count
+
+test 'verifies clean mutable update after fix-it resolution'
+  want hold, is-equal(compute-total(10, 5), 16)

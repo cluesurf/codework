@@ -1,0 +1,24 @@
+# Structural variant matching pairs with fork test boolean guards over unpacked fields.
+form number-pair
+  case pair
+    link left, like number
+    link right, like number
+
+task compare-pair
+  take entry, like number-pair
+  like text
+
+  sift entry
+    case pair
+      link left, right
+      fork test
+        hook test, is-equal(left, right)
+        hold back 'equal'
+        hook test, is-above(left, right)
+        hold back 'greater'
+        miss back 'less'
+
+test 'distinguishes equal, greater, and less with guarded branches'
+  want hold, is-equal(compare-pair(make pair, bind(left, 3), bind(right, 3)), 'equal')
+  want hold, is-equal(compare-pair(make pair, bind(left, 5), bind(right, 2)), 'greater')
+  want hold, is-equal(compare-pair(make pair, bind(left, 1), bind(right, 4)), 'less')

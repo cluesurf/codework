@@ -1,0 +1,16 @@
+# Calculate final price after applying a fractional tax rate.
+#
+# - `price`: pre-tax item price in currency units
+# - `rate`: fractional tax rate such as 0.08 for 8 percent
+# - returns: total price including tax
+#
+# Inspect and export with `term show symbol add-tax --format json`.
+task add-tax
+  take price, like float
+  take rate, like float
+  like float
+
+  back multiply(price, add(1.0, rate))
+
+test 'computes taxed price accurately'
+  want hold, is-equal(add-tax(100.0, 0.08), 108.0)

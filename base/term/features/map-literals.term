@@ -1,0 +1,21 @@
+# Make hash with save entries builds inline key-value map literals cleanly.
+load @term/base/hash
+  find hash
+
+task lookup-port
+  take service, like text
+  like number
+
+  firm ports
+    make hash
+      save 'http', 80
+      save 'https', 443
+      save 'ssh', 22
+
+  fork test, ports.has(service)
+    hold back ports.get(service)
+    miss back 0
+
+test 'looks up ports from inline hash literal'
+  want hold, is-equal(lookup-port('https'), 443)
+  want hold, is-equal(lookup-port('ssh'), 22)

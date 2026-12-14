@@ -1,0 +1,10 @@
+# Inline test blocks live beside definitions and run directly via `term test`.
+task add-integers
+  take left, like number
+  take right, like number
+  like number
+
+  back add(left, right)
+
+test 'adds integers'
+  want hold, is-equal(add-integers(2, 3), 5)

@@ -1,0 +1,23 @@
+# Value forms compare recursively by fields and nested collections via is-equal.
+load @term/base/list
+  find list
+
+form tree-node
+  link label, like text
+  link children, like list, like number
+
+test 'compares independently allocated nested structures by value'
+  firm first
+    make tree-node
+      bind label, 'a'
+      bind children, make list, 1, 2
+  firm second
+    make tree-node
+      bind label, 'a'
+      bind children, make list, 1, 2
+  firm third
+    make tree-node
+      bind label, 'a'
+      bind children, make list, 1, 3
+  want hold, is-equal(first, second)
+  want miss, is-equal(first, third)

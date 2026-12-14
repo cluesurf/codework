@@ -1,0 +1,10 @@
+# Workaround: emit pure Term numeric modules to wasm32-wasip1 via `term build --emit wasm`.
+task add-numbers
+  take first, like number
+  take second, like number
+  like number
+
+  back add(first, second)
+
+test 'computes exported WebAssembly sum 20 + 22 -> 42'
+  want hold, is-equal(add-numbers(20, 22), 42)

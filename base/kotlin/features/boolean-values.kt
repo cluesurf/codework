@@ -4,6 +4,6 @@ fun main() {
     println(isReady && !hasError)
     println(!isReady || hasError)
     println(false || (3 > 5))
-    println(isReady is Boolean)
+    println(isReady::class == Boolean::class)
     // if (1) {} // compile error: Int is not implicitly convertible to Boolean
 }

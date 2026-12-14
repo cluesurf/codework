@@ -1,0 +1,28 @@
+# Sift matches each variant constructor and unpacks only that constructor's fields.
+form shape
+  case circle
+    link radius, like float
+  case rect
+    link width, like float
+    link height, like float
+
+task area
+  take figure, like shape
+  like float
+
+  sift figure
+    case circle
+      link radius
+      back multiply(3.14159, multiply(radius, radius))
+    case rect
+      link width, height
+      back multiply(width, height)
+
+test 'unpacks constructor payloads safely per matched variant'
+  firm rect-value
+    make rect
+      bind width, 3.0
+      bind height, 4.0
+  want hold, is-equal(area(rect-value), 12.0)
+  firm circle-value, make circle, bind radius, 2.0
+  want hold, and(is-above(area(circle-value), 12.56), is-below(area(circle-value), 12.57))

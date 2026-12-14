@@ -1,0 +1,20 @@
+# Generic tasks declare type parameters with suit for full parametric type safety.
+load @term/base/list
+  find list
+
+task first-or-default
+  suit element-type
+  take items, like list, like element-type
+  take fallback, like element-type
+  like element-type
+
+  fork test, is-above(items.length, 0)
+    hold back items.0
+    miss back fallback
+
+test 'works uniformly across integer and text lists'
+  firm numbers, make list, 10, 20
+  firm empty-texts, like list, like text
+    make list
+  want hold, is-equal(first-or-default(numbers, 0), 10)
+  want hold, is-equal(first-or-default(empty-texts, 'none'), 'none')

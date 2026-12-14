@@ -1,0 +1,19 @@
+# Fork branches evaluate directly into an immutable firm binding with zero pre-declaration.
+task classify-temperature
+  take temperature, like number
+  like text
+
+  firm tier
+    fork test
+      hook test, is-minimum(temperature, 30)
+      hold 'hot'
+      hook test, is-minimum(temperature, 15)
+      hold 'mild'
+      miss 'cold'
+
+  back tier
+
+test 'selects temperature tier directly as an expression'
+  want hold, is-equal(classify-temperature(32), 'hot')
+  want hold, is-equal(classify-temperature(20), 'mild')
+  want hold, is-equal(classify-temperature(5), 'cold')

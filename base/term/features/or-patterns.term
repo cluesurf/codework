@@ -1,0 +1,16 @@
+# Flat variadic or shares one branch cleanly across alternative literal matches.
+task is-weekend
+  take day, like text
+  like boolean
+
+  fork test
+    or
+      is-equal(day, 'Sat')
+      is-equal(day, 'Sun')
+    hold back true
+    miss back false
+
+test 'matches Saturday and Sunday in one shared branch'
+  want hold, is-weekend('Sat')
+  want hold, is-weekend('Sun')
+  want miss, is-weekend('Mon')

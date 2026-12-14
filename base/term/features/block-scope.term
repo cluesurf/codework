@@ -1,0 +1,16 @@
+# An inner task scope shadows total without mutating the enclosing binding.
+task block-scope-demo
+  like text
+
+  firm total, 10
+  firm inner-block
+    task
+      like number
+      firm total, 25
+      back total
+  firm inner-total, inner-block()
+
+  back '{inner-total}, {total}'
+
+test 'confines inner total binding to its nested lexical scope'
+  want hold, is-equal(block-scope-demo(), '25, 10')

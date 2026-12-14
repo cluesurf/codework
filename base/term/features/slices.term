@@ -1,0 +1,18 @@
+# List slice extracts the contiguous sub-range [start, end) cleanly for summation.
+load @term/base/list
+  find list
+
+task sum-middle-slice
+  take items, like list, like number
+  like number
+
+  firm middle, items.slice(1, 4)
+  flex total, 0
+  walk middle
+    take value
+    save total, add(total, value)
+  back total
+
+test 'sums elements from index 1 to 4 yielding 90'
+  firm items, make list, 10, 20, 30, 40, 50
+  want hold, is-equal(sum-middle-slice(items), 90)

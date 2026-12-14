@@ -1,0 +1,35 @@
+# Lexicographic structural termination and explicit down measures prove recursion and loops end.
+form natural
+  case zero
+  case succ
+    link prior, like natural
+
+task ackermann
+  take first, like natural
+  take second, like natural
+  like natural
+
+  sift first
+    case zero
+      back make succ, bind prior, second
+    case succ
+      link prior, name previous-first
+      sift second
+        case zero
+          back ackermann(previous-first, make succ, bind prior, make zero)
+        case succ
+          link prior, name previous-second
+          back ackermann(previous-first, ackermann(first, previous-second))
+
+task countdown
+  take start, like integer
+  have is-minimum(start, 0)
+  like integer
+
+  flex remaining, start
+  walk test
+    down remaining
+    hook test, is-above(remaining, 0)
+    hold
+      save remaining, subtract(remaining, 1)
+  back remaining

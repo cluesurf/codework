@@ -1,0 +1,30 @@
+# Structurally recursive functions over closed inductive forms verify as total automatically.
+form number-list
+  case empty
+  case cons
+    link head-item, like number
+    link tail-items, like number-list
+
+task list-length
+  take items, like number-list
+  like number
+
+  sift items
+    case empty
+      back 0
+    case cons
+      link tail-items
+      back add(1, list-length(tail-items))
+
+test 'accepts structurally recursive list-length as total'
+  firm sample
+    make cons
+      bind head-item, 1
+      bind tail-items
+        make cons
+          bind head-item, 2
+          bind tail-items
+            make cons
+              bind head-item, 3
+              bind tail-items, make empty
+  want hold, is-equal(list-length(sample), 3)

@@ -1,0 +1,12 @@
+# Binary, octal, and hexadecimal integer literals parse to identical numbers.
+task verify-radices
+  like boolean
+
+  firm binary-value, 0b101010
+  firm octal-value, 0o52
+  firm hex-value, 0x2a
+
+  back and(is-equal(binary-value, 42), and(is-equal(octal-value, 42), is-equal(hex-value, 42)))
+
+test 'parses binary, octal, and hex literals identically'
+  want hold, verify-radices()

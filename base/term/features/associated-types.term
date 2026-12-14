@@ -1,0 +1,21 @@
+# Masks declare associated member types via link <name>, like type and project self.<name>.
+mask container
+  link item, like type
+  task read-item
+    take self
+    like self.item
+
+form integer-box
+  link value, like number
+
+suit integer-box
+  wear container
+    like number
+    task read-item
+      take self
+      like number
+      back self.value
+
+test 'resolves associated item type directly from container implementation'
+  firm box, make integer-box, bind value, 42
+  want hold, is-equal(box.read-item(), 42)

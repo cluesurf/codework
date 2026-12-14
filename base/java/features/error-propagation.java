@@ -23,7 +23,6 @@ public class ErrorPropagation {
     }
 
     public static void main(String[] args) {
-        System.out.println(openPort("8080"));
-        System.out.println(openPort("80"));
+        System.out.println(openPort("8080") + " | " + openPort("80"));
     }
 }

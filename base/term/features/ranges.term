@@ -1,0 +1,18 @@
+# Walk size generates stepped progressions without materializing intermediate arrays.
+task sum-even-range
+  take start, like number
+  take finish, like number
+  like number
+
+  flex total, 0
+  walk size
+    take value
+    bind base, start
+    bind head, add(finish, 1)
+    bind step, 2
+    hook next
+      save total, add(total, value)
+  back total
+
+test 'sums stepped progression 2, 4, 6, 8, 10 to 30'
+  want hold, is-equal(sum-even-range(2, 10), 30)

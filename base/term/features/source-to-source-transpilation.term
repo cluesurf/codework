@@ -1,0 +1,9 @@
+# `term build --emit node` transpiles typed Term source into readable TypeScript/JavaScript.
+task greet
+  take name, like text
+  like text
+
+  back 'Hello, {name}!'
+
+test 'emitted target module returns identical greeting'
+  want hold, is-equal(greet('Ada'), 'Hello, Ada!')

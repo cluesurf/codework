@@ -1,0 +1,34 @@
+# Tasks are first-class values that can be stored in lists and invoked in sequence.
+load @term/base/list
+  find list
+
+task add-one
+  take value, like number
+  like number
+
+  back add(value, 1)
+
+task square
+  take value, like number
+  like number
+
+  back multiply(value, value)
+
+task apply-all
+  take operations
+    like list
+      like task
+        take input, like number
+        like number
+  take initial, like number
+  like number
+
+  flex current, initial
+  walk operations
+    take operation
+    save current, operation(current)
+  back current
+
+test 'stores tasks in a list and applies them in sequence'
+  firm pipeline, make list, add-one, square
+  want hold, is-equal(apply-all(pipeline, 3), 16)

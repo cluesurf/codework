@@ -1,0 +1,18 @@
+# Heterogeneous pairs pack mixed types cleanly via @term/base/pair.
+load @term/base/pair
+  find pair
+
+task make-pioneer
+  like pair
+    like text
+    like number
+
+  back
+    make pair
+      bind first, 'Ada'
+      bind second, 1843
+
+test 'reads heterogeneous pair elements by position'
+  firm pioneer, make-pioneer()
+  want hold, is-equal(pioneer.get-first(), 'Ada')
+  want hold, is-equal(pioneer.get-second(), 1843)

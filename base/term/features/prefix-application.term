@@ -1,0 +1,12 @@
+# Every operation applies prefix-first before its operands without precedence traps.
+task compute-scaled
+  take first, like number
+  take second, like number
+  take factor, like number
+  like number
+
+  back multiply(add(first, second), factor)
+
+test 'evaluates nested prefix applications cleanly'
+  want hold, is-equal(compute-scaled(3, 4, 5), 35)
+  want hold, is-equal(compute-scaled(2, 6, 3), 24)

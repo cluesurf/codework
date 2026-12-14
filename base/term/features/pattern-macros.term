@@ -1,0 +1,20 @@
+# Declarative tree and fuse templates rewrite invocations into clean Term syntax at compile time.
+tree define-unless
+  take task-name, like name
+  hook fuse
+    task {task-name}
+      take condition, like boolean
+      take fallback, like number
+      take replacement, like number
+      like number
+      fork test, not(condition)
+        hold back replacement
+        miss back fallback
+
+fuse define-unless, apply-unless
+
+test 'expands declarative pattern template unless cleanly'
+  flex total, 0
+  save total, apply-unless(false, total, 99)
+  save total, apply-unless(true, total, 0)
+  want hold, is-equal(total, 99)

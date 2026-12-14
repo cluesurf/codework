@@ -1,0 +1,11 @@
+# Parameters declare optional defaults with fall so callers may omit them.
+task greet
+  take name, like text
+  take punctuation, like text, fall '!'
+  like text
+
+  back 'Hello, {name}{punctuation}'
+
+test 'uses default punctuation when omitted and accepts explicit override'
+  want hold, is-equal(greet('Ada'), 'Hello, Ada!')
+  want hold, is-equal(greet('Ada', '?'), 'Hello, Ada?')

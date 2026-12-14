@@ -1,0 +1,15 @@
+# Must clauses check return guarantees statically at every back statement.
+task absolute-value
+  take input, like integer
+  must is-minimum(back, 0)
+  must is-minimum(back, input)
+  must is-minimum(back, subtract(0, input))
+  like integer
+
+  fork test, is-below(input, 0)
+    hold back subtract(0, input)
+    miss back input
+
+test 'verifies nonnegative postcondition on both branches'
+  want hold, is-equal(absolute-value(-7), 7)
+  want hold, is-equal(absolute-value(4), 4)

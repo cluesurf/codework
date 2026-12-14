@@ -1,0 +1,16 @@
+# Float implements 64-bit IEEE-754 arithmetic including Infinity and NaN checks.
+load @term/base/float
+  find is-infinite
+  find is-not-a-number
+
+task circle-area
+  take radius, like float
+  like float
+
+  back multiply(3.141592653589793, multiply(radius, radius))
+
+test 'computes IEEE-754 float area and special Infinity/NaN values'
+  firm area, circle-area(2.5)
+  want hold, and(is-above(area, 19.63495), is-below(area, 19.63496))
+  want hold, is-infinite(divide(1.0, 0.0))
+  want hold, is-not-a-number(divide(0.0, 0.0))

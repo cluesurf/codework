@@ -1,0 +1,38 @@
+# Tree-structured expressions live as ordinary data forms that programs inspect and rewrite.
+form expression-form
+  link operator, like text
+  link left, like number
+  link right, like number
+
+task replace-operator
+  take form-node, like expression-form
+  take next-operator, like text
+  like expression-form
+
+  back
+    make expression-form
+      bind operator, next-operator
+      bind left, form-node.left
+      bind right, form-node.right
+
+task evaluate-form
+  take form-node, like expression-form
+  like number
+
+  sift form-node.operator
+    case '+'
+      back add(form-node.left, form-node.right)
+    case '*'
+      back multiply(form-node.left, form-node.right)
+    miss
+      back 0
+
+test 'inspects head symbol and rewrites (+ 2 3) into (* 2 3) evaluating to 6'
+  firm addition
+    make expression-form
+      bind operator, '+'
+      bind left, 2
+      bind right, 3
+  firm rewritten, replace-operator(addition, '*')
+  want hold, is-equal(addition.operator, '+')
+  want hold, is-equal(evaluate-form(rewritten), 6)

@@ -1,0 +1,17 @@
+# Unicode Greek math symbols work natively inside typed math grammar scopes.
+load @term/grammar/text/math
+  find math
+
+task circle-area
+  take radius, like float
+  like float
+
+  firm squared, multiply(radius, radius)
+  firm area, like float
+    math(π * squared)
+
+  back area
+
+test 'computes circle area with Unicode pi symbol'
+  firm computed, circle-area(2.0)
+  want hold, and(is-above(computed, 12.56), is-below(computed, 12.57))

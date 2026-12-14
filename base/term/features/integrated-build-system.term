@@ -1,0 +1,10 @@
+# Standard deck.term build manifest declaring the greet-cli command target.
+#
+# Compile natively with `term build --emit rust --compile` or run via `term run`.
+deck @demo/greet-cli
+  head 'Standalone CLI target built by the integrated Term toolchain'
+  mark '0.1.0'
+  lock mit
+  line ./code/line
+  boot ./code/boot
+  need @term/code, mark '3.6.x'

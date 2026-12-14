@@ -1,0 +1,6 @@
+(let ((left-shifted  (ash 3 2))
+      (arith-right   (ash -16 -2))
+      (logical-right (ash (ldb (byte 32 0) -16) -2)))
+  (format t "3 << 2:          ~D~%" left-shifted)
+  (format t "-16 >> 2:        ~D~%" arith-right)
+  (format t "-16 >>> 2 (32b): ~D~%" logical-right))

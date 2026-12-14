@@ -20,15 +20,19 @@
     "--version"
   ],
   "buildCommand": [
-    "gleam",
-    "build"
+    "sh",
+    "-c",
+    "mkdir -p \"$2/project\" && cp -R \"$1/.\" \"$2/project/\" && cd \"$2/project\" && gleam build",
+    "sh",
+    "{benchmarkDirectory}",
+    "{buildDirectory}"
   ],
   "runCommand": [
-    "gleam",
-    "run",
-    "-m",
-    "bench/runner",
-    "--"
+    "sh",
+    "-c",
+    "cd \"$1/project\" && exec gleam run --no-print-progress -m bench/runner -- \"$@\"",
+    "sh",
+    "{buildDirectory}"
   ],
   "defaultConfiguration": "erlang",
   "configurations": [
@@ -40,19 +44,19 @@
         "--version"
       ],
       "buildCommand": [
-        "gleam",
-        "build",
-        "--target",
-        "erlang"
+        "sh",
+        "-c",
+        "mkdir -p \"$2/project\" && cp -R \"$1/.\" \"$2/project/\" && cd \"$2/project\" && gleam build --target erlang",
+        "sh",
+        "{benchmarkDirectory}",
+        "{buildDirectory}"
       ],
       "runCommand": [
-        "gleam",
-        "run",
-        "--target",
-        "erlang",
-        "-m",
-        "bench/runner",
-        "--"
+        "sh",
+        "-c",
+        "cd \"$1/project\" && exec gleam run --no-print-progress --target erlang -m bench/runner -- \"$@\"",
+        "sh",
+        "{buildDirectory}"
       ],
       "tags": [
         "beam",
@@ -69,19 +73,19 @@
         "--version"
       ],
       "buildCommand": [
-        "gleam",
-        "build",
-        "--target",
-        "javascript"
+        "sh",
+        "-c",
+        "mkdir -p \"$2/project\" && cp -R \"$1/.\" \"$2/project/\" && cd \"$2/project\" && gleam build --target javascript",
+        "sh",
+        "{benchmarkDirectory}",
+        "{buildDirectory}"
       ],
       "runCommand": [
-        "gleam",
-        "run",
-        "--target",
-        "javascript",
-        "-m",
-        "bench/runner",
-        "--"
+        "sh",
+        "-c",
+        "cd \"$1/project\" && exec gleam run --no-print-progress --target javascript -m bench/runner -- \"$@\"",
+        "sh",
+        "{buildDirectory}"
       ],
       "tags": [
         "transpiled",

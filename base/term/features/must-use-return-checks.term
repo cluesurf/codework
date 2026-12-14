@@ -1,0 +1,29 @@
+# Result values are explicit tagged forms that callers inspect rather than silently ignore.
+load @term/base/result
+  find result
+
+task save-record
+  take record-id, like number
+  like result
+    like boolean
+    like text
+
+  fork test, is-above(record-id, 0)
+    hold back make okay, bind value, true
+    miss back make error, bind value, 'invalid record identifier'
+
+task persist-and-verify
+  take record-id, like number
+  like boolean
+
+  firm status, save-record(record-id)
+  sift status
+    case okay
+      link value
+      back value
+    case error
+      back false
+
+test 'requires checking returned result outcome'
+  want hold, persist-and-verify(1)
+  want miss, persist-and-verify(0)

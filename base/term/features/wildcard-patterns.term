@@ -1,0 +1,31 @@
+# Sift selects only needed fields by name and uses miss as the catch-all wildcard arm.
+form triple
+  suit element-type
+  case triple-entry
+    link first, like element-type
+    link second, like element-type
+    link third, like element-type
+
+task middle
+  suit element-type
+  take entry, like triple, like element-type
+  like element-type
+
+  sift entry
+    case triple-entry
+      link second
+      back second
+
+test 'extracts middle component while ignoring unused slots cleanly'
+  firm numeric
+    make triple-entry
+      bind first, 1
+      bind second, 42
+      bind third, 9
+  firm textual
+    make triple-entry
+      bind first, 'a'
+      bind second, 'b'
+      bind third, 'c'
+  want hold, is-equal(middle(numeric), 42)
+  want hold, is-equal(middle(textual), 'b')

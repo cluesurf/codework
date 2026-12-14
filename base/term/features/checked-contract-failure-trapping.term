@@ -1,0 +1,16 @@
+# Indexed list access checks bounds statically via term prove and traps deterministically at runtime.
+load @term/base/list
+  find list
+
+task read-element
+  take items, like list, like number
+  take index, like number
+  have is-minimum(index, 0)
+  have is-below(index, items.length)
+  like number
+
+  back items.{index}
+
+test 'reads valid elements under checked bounds enforcement'
+  firm values, make list, 10, 20, 30
+  want hold, is-equal(read-element(values, 1), 20)

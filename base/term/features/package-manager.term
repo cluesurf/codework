@@ -1,0 +1,7 @@
+# Minimal deck.term package manifest built with `term build` and resolved via `term install`.
+deck @demo/hello-demo
+  head 'Minimal hello-demo package'
+  mark '0.1.0'
+  lock mit
+  boot ./code/boot
+  need @term/code, mark '3.6.x'

@@ -1,0 +1,20 @@
+# Local helper tasks stay scoped inside their enclosing function body.
+load @term/base/float
+  find square-root
+
+task hypotenuse
+  take width, like float
+  take height, like float
+  like float
+
+  firm square
+    task
+      take value, like float
+      like float
+      back multiply(value, value)
+
+  back square-root(add(square(width), square(height)))
+
+test 'computes hypotenuse with locally scoped square helper'
+  want hold, is-equal(hypotenuse(3.0, 4.0), 5.0)
+  want hold, is-equal(hypotenuse(5.0, 12.0), 13.0)

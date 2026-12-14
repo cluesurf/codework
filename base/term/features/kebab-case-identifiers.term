@@ -1,0 +1,11 @@
+# Hyphenated identifiers tokenize as single names distinct from subtract().
+task compute-net-total
+  take gross-amount, like number
+  take discount-amount, like number
+  like number
+
+  back subtract(gross-amount, discount-amount)
+
+test 'subtracts discount from gross amount'
+  want hold, is-equal(compute-net-total(100, 15), 85)
+  want hold, is-equal(compute-net-total(40, 0), 40)

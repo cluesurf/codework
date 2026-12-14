@@ -1,0 +1,15 @@
+# Preconditions (have) and explicit runtime guards enforce denominator > 0.
+task positive-ratio
+  take numerator, like number
+  take denominator, like number
+  have is-above(denominator, 0)
+  like number
+
+  fork test, is-maximum(denominator, 0)
+    hold
+      halt 'assertion failed: denominator must be positive'
+
+  back divide(numerator, denominator)
+
+test 'enforces positive denominator contract before dividing'
+  want hold, is-equal(positive-ratio(10, 2), 5)

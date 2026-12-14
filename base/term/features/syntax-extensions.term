@@ -1,0 +1,22 @@
+# Compile-time tree templates introduce domain syntax constructs expanded before type checking.
+tree define-repeater
+  take task-name, like name
+  take step-amount, like number
+  hook fuse
+    task {task-name}
+      take times, like number
+      like number
+      flex total, 0
+      walk size
+        take index
+        bind base, 0
+        bind head, times
+        hook next
+          save total, add(total, code {step-amount})
+      back total
+
+fuse define-repeater, repeat-increment, 1
+
+test 'expands custom repeat syntax extension into counted loop'
+  want hold, is-equal(repeat-increment(3), 3)
+  want hold, is-equal(repeat-increment(0), 0)

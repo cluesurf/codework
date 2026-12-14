@@ -22,8 +22,6 @@ public class TypedThrows {
     }
 
     public static void main(String[] args) {
-        System.out.println(describePort("8080"));
-        System.out.println(describePort(""));
-        System.out.println(describePort("70000"));
+        System.out.println(describePort("8080") + " | " + describePort("") + " | " + describePort("70000"));
     }
 }

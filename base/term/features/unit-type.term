@@ -1,0 +1,14 @@
+# Void is Term's single-inhabitant unit type returned by effectful procedures.
+task record-ping
+  like void
+
+  back
+
+task verify-unit
+  like boolean
+
+  record-ping()
+  back true
+
+test 'completes void unit task cleanly'
+  want hold, verify-unit()

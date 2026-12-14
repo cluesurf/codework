@@ -1,0 +1,16 @@
+# Expression-valued fork requires both hold and miss arms before reading status.
+task classify-score
+  take score, like number
+  like text
+
+  # Omitting the miss arm is rejected statically before status can be read.
+  firm status
+    fork test, is-minimum(score, 50)
+      hold 'high'
+      miss 'low'
+
+  back status
+
+test 'guarantees status is initialized on every control path'
+  want hold, is-equal(classify-score(72), 'high')
+  want hold, is-equal(classify-score(30), 'low')

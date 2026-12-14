@@ -30,7 +30,7 @@ bind read-arguments
       SeedList<String>(Array(CommandLine.arguments.dropFirst()))
   case kotlin
     role kotlin
-      mutableListOf<String>()
+      run { val words = (System.getProperty("sun.java.command") ?: "").split(" ").filter { it.isNotEmpty() }; val main = words.firstOrNull(); val raw = ProcessHandle.current().info().arguments().orElse(null); val at = if (main != null && raw != null) raw.indexOf(main) else -1; if (at >= 0) raw!!.drop(at + 1).toMutableList() else words.drop(1).toMutableList() }
 
 task run
   mark async
@@ -42,7 +42,13 @@ task run
   save input-bytes, to-byte-list(read-bytes(input-path, wait true))
   save summary, multiply-matrices-from-bytes(input-bytes)
 
+  save trace-text, to-fixed(summary.trace-sum, 6)
+  save sum-text, to-fixed(summary.total-sum, 6)
+  save first-text, to-fixed(summary.corner-first, 6)
+  save middle-text, to-fixed(summary.corner-middle, 6)
+  save last-text, to-fixed(summary.corner-last, 6)
+
   log('size {summary.dimension}')
-  log('trace {to-fixed(summary.trace-sum, 6)}')
-  log('sum {to-fixed(summary.total-sum, 6)}')
-  log('corners {to-fixed(summary.corner-first, 6)} {to-fixed(summary.corner-middle, 6)} {to-fixed(summary.corner-last, 6)}')
+  log('trace {trace-text}')
+  log('sum {sum-text}')
+  log('corners {first-text} {middle-text} {last-text}')

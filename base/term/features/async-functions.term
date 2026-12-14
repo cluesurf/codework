@@ -1,0 +1,14 @@
+# Mark async functions suspend cooperatively and await other async Term tasks automatically.
+task fetch-prefix
+  mark async
+  like text
+
+  back 'Hello'
+
+task fetch-greeting
+  mark async
+  take name, like text
+  like text
+
+  firm prefix, fetch-prefix()
+  back '{prefix}, {name}!'

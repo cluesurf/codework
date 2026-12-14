@@ -1,0 +1,17 @@
+# Distinct named forms never interchange even when their field shapes are identical.
+form account
+  link identifier, like number
+
+form customer
+  link identifier, like number
+
+task close-account
+  take target, like account
+  like text
+
+  back 'closed-{target.identifier}'
+
+test 'accepts account and rejects distinct customer form statically'
+  firm target, make account, bind identifier, 1
+  # Calling close-account(make customer, bind identifier, 1) fails type checking.
+  want hold, is-equal(close-account(target), 'closed-1')

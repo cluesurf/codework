@@ -1,0 +1,44 @@
+# Typed result values compose fallible steps with explicit short-circuit propagation.
+load @term/base/result
+  find result
+
+load @term/base/text/number
+  find parse-integer
+
+task parse-port
+  take raw, like text
+  like result
+    like number
+    like text
+
+  fork
+    mark unsafe
+    firm parsed, parse-integer(raw)
+    fork test, and(is-minimum(parsed, 1), is-maximum(parsed, 65535))
+      hold back make okay, bind value, parsed
+      miss back make error, bind value, 'out of range'
+  halt take
+    take problem
+    back make error, bind value, 'invalid port: {problem.note}'
+
+task check-privileged
+  take port, like number
+  like result
+    like number
+    like text
+
+  fork test, is-below(port, 1024)
+    hold back make error, bind value, 'privileged port'
+    miss back make okay, bind value, port
+
+task open-port
+  take raw, like text
+  like result
+    like number
+    like text
+
+  back parse-port(raw).and-then(check-privileged)
+
+test 'propagates typed errors cleanly across composed tasks'
+  want hold, is-equal(open-port('8080').unwrap-or(0), 8080)
+  want hold, open-port('80').is-error()

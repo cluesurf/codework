@@ -1,0 +1,20 @@
+# Walk test evaluates its guard before every iteration, executing zero times when false.
+task halvings
+  mark roam
+  take start, like number
+  like number
+
+  flex current, start
+  flex steps, 0
+  walk test
+    hook test, is-above(current, 1)
+    hook hold
+      save current, divide(current, 2)
+      save steps, add(steps, 1)
+  back steps
+
+task check-halvings
+  mark roam
+  like boolean
+
+  back and(is-equal(halvings(16), 4), is-equal(halvings(1), 0))

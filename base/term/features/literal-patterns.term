@@ -1,0 +1,19 @@
+# Sift matches constant integer literals directly with a miss fallback arm.
+task http-label
+  take status-code, like number
+  like text
+
+  sift status-code
+    case 200
+      back 'ok'
+    case 404
+      back 'not_found'
+    case 500
+      back 'server_error'
+    miss
+      back 'other'
+
+test 'dispatches status codes against constant integer patterns'
+  want hold, is-equal(http-label(200), 'ok')
+  want hold, is-equal(http-label(404), 'not_found')
+  want hold, is-equal(http-label(418), 'other')

@@ -1,6 +1,6 @@
 import std/num/float64
 
-pub fun multiply-and-summarize(n : int, a : vector<float64>, b : vector<float64>) : exn (float64, float64, float64, float64, float64)
+pub noinline fun multiply-and-summarize(n : int, a : vector<float64>, b : vector<float64>) : exn (float64, float64, float64, float64, float64)
   val count = n * n
   var c := vector(count, 0.0)
   for(0, n - 1) fn(i)

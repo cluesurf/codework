@@ -1,0 +1,14 @@
+# Nested submodule paths load selectively while inline test blocks run only under term test.
+load @term/base/text/number
+  find parse-integer
+
+task square
+  take value, like number
+  like number
+
+  back multiply(value, value)
+
+# Inline test blocks live beside code and execute only when running `term test`.
+test 'math submodule checks square and nested text/number submodule'
+  want hold, is-equal(square(5), 25)
+  want hold, is-equal(parse-integer('25'), 25)

@@ -27,6 +27,7 @@ import sys
 import tarfile
 import tempfile
 import urllib.error
+import urllib.parse
 import urllib.request
 import zipfile
 
@@ -35,7 +36,8 @@ if sys.version_info < (3, 11):
 
 import tomllib
 
-TOOLCHAINS_PATH = Path(__file__).resolve().parent.parent / "base" / "toolchains.toml"
+CODEWORK_ROOT = Path(__file__).resolve().parent.parent
+TOOLCHAINS_PATH = CODEWORK_ROOT / "base" / "toolchains.toml"
 TOOLCHAIN_ROOT = Path(os.environ.get("CODEWORK_TOOLCHAIN_ROOT", "/opt/toolchains"))
 LOCAL_BIN_DIRECTORY = Path("/usr/local/bin")
 HTTP_USER_AGENT = "codework-installer/1.0"
@@ -231,6 +233,20 @@ def download_file(url: str, destination: Path) -> None:
         shutil.copyfileobj(response, handle)
 
 
+def extract_expanded_github_assets(repository: str, tag: str) -> list[tuple[str, str]]:
+    encoded_tag = urllib.parse.quote(tag, safe="/")
+    expanded_html = fetch_text(f"https://github.com/{repository}/releases/expanded_assets/{encoded_tag}")
+    assets: list[tuple[str, str]] = []
+    seen: set[str] = set()
+    for match in re.findall(r'href="([^"]+/releases/download/[^"]+)"', expanded_html):
+        if match in seen:
+            continue
+        seen.add(match)
+        name = match.rsplit("/", 1)[-1]
+        assets.append((name, f"https://github.com{match}"))
+    return assets
+
+
 def list_github_release_assets(repository: str) -> tuple[str, list[tuple[str, str]]]:
     """Return (tag, [(asset_name, download_url), ...]) with rate-limit-free fallback."""
     api_url = f"https://api.github.com/repos/{repository}/releases/latest"
@@ -247,23 +263,43 @@ def list_github_release_assets(repository: str) -> tuple[str, list[tuple[str, st
     except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, KeyError):
         pass
 
-    latest_request = urllib.request.Request(
-        f"https://github.com/{repository}/releases/latest",
-        headers=http_headers(),
-    )
-    with urllib.request.urlopen(latest_request, timeout=30) as response:
-        final_url = response.url
-    tag = final_url.rstrip("/").rsplit("/", 1)[-1]
-    expanded_html = fetch_text(f"https://github.com/{repository}/releases/expanded_assets/{tag}")
-    assets: list[tuple[str, str]] = []
-    seen: set[str] = set()
-    for match in re.findall(r'href="([^"]+/releases/download/[^"]+)"', expanded_html):
-        if match in seen:
+    try:
+        latest_request = urllib.request.Request(
+            f"https://github.com/{repository}/releases/latest",
+            headers=http_headers(),
+        )
+        with urllib.request.urlopen(latest_request, timeout=30) as response:
+            final_url = response.url
+        if "/releases/tag/" in final_url:
+            tag = urllib.parse.unquote(final_url.split("/releases/tag/", 1)[1].rstrip("/"))
+            assets = extract_expanded_github_assets(repository, tag)
+            if assets:
+                return tag, assets
+    except (urllib.error.URLError, TimeoutError):
+        pass
+
+    # Fallback for repositories without a release marked "Latest" (for example unisonweb/unison).
+    releases_html = fetch_text(f"https://github.com/{repository}/releases")
+    raw_tags = re.findall(rf'href="/{re.escape(repository)}/releases/tag/([^"]+)"', releases_html)
+    decoded_tags: list[str] = []
+    seen_tags: set[str] = set()
+    for raw_tag in raw_tags:
+        decoded = urllib.parse.unquote(raw_tag)
+        if decoded not in seen_tags:
+            seen_tags.add(decoded)
+            decoded_tags.append(decoded)
+    prerelease_markers = ("trunk", "nightly", "canary", "alpha", "beta", "rc")
+    preferred_tags = [
+        tag for tag in decoded_tags if not any(marker in tag.lower() for marker in prerelease_markers)
+    ]
+    for candidate_tag in [*preferred_tags, *[tag for tag in decoded_tags if tag not in preferred_tags]]:
+        try:
+            assets = extract_expanded_github_assets(repository, candidate_tag)
+            if assets:
+                return candidate_tag, assets
+        except (urllib.error.URLError, TimeoutError):
             continue
-        seen.add(match)
-        name = match.rsplit("/", 1)[-1]
-        assets.append((name, f"https://github.com{match}"))
-    return tag, assets
+    raise RuntimeError(f"could not discover GitHub release assets for {repository}")
 
 
 def select_github_asset(
@@ -306,19 +342,45 @@ def install_symlink(target: Path, link_name: str, dry_run: bool) -> None:
     run_command(["ln", "-sfn", str(target), str(destination)], dry_run=False, needs_sudo=needs_sudo)
 
 
-def install_exec_wrapper(target: Path, link_name: str, dry_run: bool) -> None:
-    destination = LOCAL_BIN_DIRECTORY / link_name
-    print(f"  wrapper   {destination} -> {target}")
+def install_exec_wrapper(
+    target: Path,
+    link_name: str,
+    dry_run: bool,
+    environment: dict[str, str] | None = None,
+    default_environment: dict[str, str] | None = None,
+    extra_directories: list[Path] | None = None,
+    prepend_path: Path | None = None,
+) -> None:
+    destinations = [LOCAL_BIN_DIRECTORY / link_name]
+    if extra_directories:
+        for directory in extra_directories:
+            destinations.append(directory / link_name)
+    for destination in destinations:
+        print(f"  wrapper   {destination} -> {target}")
     if dry_run:
         return
-    script_text = f"#!/bin/sh\nexec {shlex.quote(str(target))} \"$@\"\n"
+    lines = ["#!/bin/sh"]
+    if prepend_path is not None:
+        lines.append(f'export PATH={shlex.quote(str(prepend_path))}:"$PATH"')
+    if environment:
+        for key, value in environment.items():
+            lines.append(f"export {key}={shlex.quote(value)}")
+    if default_environment:
+        for key, value in default_environment.items():
+            lines.append(f'if [ -z "${{{key}:-}}" ]; then export {key}={shlex.quote(value)}; fi')
+    lines.append(f'exec {shlex.quote(str(target))} "$@"')
+    script_text = "\n".join(lines) + "\n"
     with tempfile.NamedTemporaryFile("w", delete=False, encoding="utf-8") as handle:
         handle.write(script_text)
         temporary_path = Path(handle.name)
     try:
         os.chmod(temporary_path, 0o755)
-        needs_sudo = not os.access(LOCAL_BIN_DIRECTORY, os.W_OK)
-        run_command(["install", "-m", "755", str(temporary_path), str(destination)], dry_run=False, needs_sudo=needs_sudo)
+        for destination in destinations:
+            destination_directory = destination.parent
+            needs_sudo = not destination_directory.exists() or not os.access(destination_directory, os.W_OK)
+            if not destination_directory.exists():
+                run_command(["mkdir", "-p", str(destination_directory)], dry_run=False, needs_sudo=needs_sudo)
+            run_command(["install", "-m", "755", str(temporary_path), str(destination)], dry_run=False, needs_sudo=needs_sudo)
     finally:
         if temporary_path.exists():
             temporary_path.unlink()
@@ -472,6 +534,10 @@ def run_linux_installer(
     if installer == "kotlin":
         if dry_run:
             print(f"  [dry-run] fetch JetBrains/kotlin latest kotlin-compiler-*.zip -> {TOOLCHAIN_ROOT / 'kotlinc'}")
+            if architecture == "x64":
+                print(
+                    f"  [dry-run] fetch JetBrains/kotlin latest kotlin-native-prebuilt-linux-x86_64-*.tar.gz -> {TOOLCHAIN_ROOT / 'kotlin-native'}"
+                )
             return
         _, name, url = select_github_asset(
             "JetBrains/kotlin",
@@ -485,6 +551,52 @@ def run_linux_installer(
             [("kotlinc", "kotlinc"), ("kotlin", "kotlin")],
             dry_run=False,
         )
+        if architecture == "x64":
+            # Upstream JetBrains/kotlin publishes Linux x86_64 Kotlin/Native prebuilts only (no Linux arm64 host).
+            try:
+                _, native_name, native_url = select_github_asset(
+                    "JetBrains/kotlin",
+                    lambda asset: (
+                        asset.startswith("kotlin-native-prebuilt-linux-x86_64-")
+                        and asset.endswith(".tar.gz")
+                    ),
+                    "kotlin-native linux-x86_64",
+                )
+                native_directory = TOOLCHAIN_ROOT / "kotlin-native"
+                konan_directory = TOOLCHAIN_ROOT / "konan"
+                ensure_toolchain_root(dry_run=False)
+                with tempfile.TemporaryDirectory() as temporary:
+                    archive_path = Path(temporary) / native_name
+                    download_file(native_url, archive_path)
+                    extract_archive(archive_path, native_directory)
+                native_executable = find_executable(native_directory, "kotlinc-native")
+                konan_directory.mkdir(parents=True, exist_ok=True)
+                with tempfile.TemporaryDirectory() as warmup_directory:
+                    warmup_root = Path(warmup_directory)
+                    (warmup_root / "Hello.kt").write_text('fun main() { println("ok") }\n', encoding="utf-8")
+                    run_command(
+                        [
+                            str(native_executable),
+                            "-opt",
+                            str(warmup_root / "Hello.kt"),
+                            "-o",
+                            str(warmup_root / "hello"),
+                        ],
+                        dry_run=False,
+                        environment={"KONAN_DATA_DIR": str(konan_directory)},
+                        working_directory=warmup_root,
+                    )
+                make_world_readable(native_directory, dry_run=False)
+                make_world_readable(konan_directory, dry_run=False)
+                install_exec_wrapper(
+                    native_executable,
+                    "kotlinc-native",
+                    dry_run=False,
+                    environment={"KONAN_DATA_DIR": str(konan_directory)},
+                    extra_directories=[TOOLCHAIN_ROOT / "bin"],
+                )
+            except (subprocess.CalledProcessError, urllib.error.URLError, RuntimeError, OSError) as error:
+                print(f"  WARN      kotlin-native x64 setup failed ({error})", file=sys.stderr)
         return
 
     if installer == "scala":
@@ -526,6 +638,7 @@ def run_linux_installer(
             run_command(
                 [
                     str(binary_path),
+                    "--power",
                     "package",
                     "--server=false",
                     str(warmup_root / "Hello.scala"),
@@ -607,19 +720,54 @@ def run_linux_installer(
                 ["bash", str(script_path), "--channel", "9.0", "--install-dir", str(dotnet_directory)],
                 dry_run=False,
             )
-        install_symlink(dotnet_directory / "dotnet", "dotnet", dry_run=False)
-        # Pre-warm C# and F# targeting packs and FSharp.Core into shared NuGet cache for offline sandboxes.
+            install_location_temporary = Path(temporary) / "install_location"
+            install_location_temporary.write_text(f"{dotnet_directory}\n", encoding="utf-8")
+            run_command(["mkdir", "-p", "/etc/dotnet"], dry_run=False, needs_sudo=True)
+            run_command(
+                ["install", "-m", "644", str(install_location_temporary), "/etc/dotnet/install_location"],
+                dry_run=False,
+                needs_sudo=True,
+            )
+        dotnet_wrapper_environment = {
+            "DOTNET_ROOT": str(dotnet_directory),
+            "DOTNET_EnableDiagnostics": "0",
+            "DOTNET_SKIP_FIRST_TIME_EXPERIENCE": "1",
+            "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+            "DOTNET_NOLOGO": "1",
+            "RestoreIgnoreFailedSources": "true",
+        }
+        install_exec_wrapper(
+            dotnet_directory / "dotnet",
+            "dotnet",
+            dry_run=False,
+            environment=dotnet_wrapper_environment,
+            default_environment={"NUGET_PACKAGES": str(nuget_directory)},
+            extra_directories=[TOOLCHAIN_ROOT / "bin"],
+        )
+        # Pre-warm C#, F#, and VB.NET targeting packs and FSharp.Core into shared NuGet cache for offline sandboxes.
         nuget_directory.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory() as warmup_directory:
             warmup_root = Path(warmup_directory)
             dotnet_environment = {
-                "DOTNET_ROOT": str(dotnet_directory),
-                "DOTNET_CLI_HOME": str(warmup_root / "home"),
+                **dotnet_wrapper_environment,
                 "NUGET_PACKAGES": str(nuget_directory),
-                "DOTNET_SKIP_FIRST_TIME_EXPERIENCE": "1",
-                "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
-                "DOTNET_NOLOGO": "1",
+                "DOTNET_CLI_HOME": str(warmup_root / "home"),
             }
+            cs_directory = warmup_root / "cs"
+            cs_directory.mkdir()
+            (cs_directory / "warmup.csproj").write_text(
+                '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType>'
+                '<TargetFramework>net9.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings>'
+                '<Nullable>enable</Nullable></PropertyGroup></Project>\n',
+                encoding="utf-8",
+            )
+            (cs_directory / "Program.cs").write_text('Console.WriteLine("ok");\n', encoding="utf-8")
+            run_command(
+                [str(dotnet_directory / "dotnet"), "build", str(cs_directory / "warmup.csproj"), "-c", "Release", "--nologo", "-v", "q"],
+                dry_run=False,
+                environment=dotnet_environment,
+            )
+
             fs_directory = warmup_root / "fs"
             fs_directory.mkdir()
             (fs_directory / "warmup.fsproj").write_text(
@@ -634,8 +782,32 @@ def run_linux_installer(
                 dry_run=False,
                 environment=dotnet_environment,
             )
+
+            vb_directory = warmup_root / "vb"
+            vb_directory.mkdir()
+            (vb_directory / "warmup.vbproj").write_text(
+                '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType>'
+                '<TargetFramework>net9.0</TargetFramework><OptionStrict>On</OptionStrict></PropertyGroup></Project>\n',
+                encoding="utf-8",
+            )
+            (vb_directory / "Program.vb").write_text(
+                'Module Program\n  Sub Main()\n    Console.WriteLine("ok")\n  End Sub\nEnd Module\n',
+                encoding="utf-8",
+            )
+            run_command(
+                [str(dotnet_directory / "dotnet"), "build", str(vb_directory / "warmup.vbproj"), "-c", "Release", "--nologo", "-v", "q"],
+                dry_run=False,
+                environment=dotnet_environment,
+            )
         make_world_readable(dotnet_directory, dry_run=False)
         make_world_readable(nuget_directory, dry_run=False)
+        make_world_readable(TOOLCHAIN_ROOT / "bin", dry_run=False)
+        with tempfile.TemporaryDirectory() as smoke_home:
+            run_command(
+                [str(LOCAL_BIN_DIRECTORY / "dotnet"), "--version"],
+                dry_run=False,
+                environment={"HOME": smoke_home, "DOTNET_ROOT": ""},
+            )
         return
 
     if installer == "julia":
@@ -728,7 +900,7 @@ def run_linux_installer(
         if not dry_run and not has_command("chez"):
             chez_binary = shutil.which("chezscheme") or shutil.which("scheme")
             if chez_binary:
-                install_symlink(Path(chez_binary), "chez", dry_run=False)
+                install_exec_wrapper(Path(chez_binary), "chez", dry_run=False)
         return
 
     if installer == "haxe":
@@ -850,11 +1022,24 @@ def run_linux_installer(
             ensure_apt_packages(["gcc", "libc6-dev"], accept_prompts, dry_run=False)
             compiler = shutil.which("cc") or shutil.which("gcc") or "cc"
         with tempfile.TemporaryDirectory() as temporary:
-            temp_root = Path(temporary)
+            temporary_root = Path(temporary)
             for filename in ("janet.c", "janet.h", "shell.c"):
-                download_file(asset_map[filename], temp_root / filename)
+                download_file(asset_map[filename], temporary_root / filename)
             run_command(
-                [compiler, "-O2", "-pthread", str(temp_root / "janet.c"), str(temp_root / "shell.c"), "-lm", "-ldl", "-o", str(binary_path)],
+                [
+                    compiler,
+                    "-std=c99",
+                    "-O2",
+                    "-pthread",
+                    "-I",
+                    str(temporary_root),
+                    str(temporary_root / "janet.c"),
+                    str(temporary_root / "shell.c"),
+                    "-lm",
+                    "-ldl",
+                    "-o",
+                    str(binary_path),
+                ],
                 dry_run=False,
             )
         make_world_readable(TOOLCHAIN_ROOT / "janet", dry_run=False)
@@ -867,6 +1052,7 @@ def run_linux_installer(
         if dry_run:
             print(f"  [dry-run] fetch ponylang/ponyc latest ({asset_name}) -> {TOOLCHAIN_ROOT / 'ponyc'}")
             return
+        ensure_apt_packages(["libssl-dev"], accept_prompts, dry_run=False)
         _, name, url = select_github_asset(
             "ponylang/ponyc",
             lambda asset: asset == asset_name,
@@ -980,6 +1166,353 @@ def run_linux_installer(
             [("swiftc", "swiftc"), ("swift", "swift")],
             dry_run=False,
         )
+        return
+
+    if installer == "gforth":
+        prefix_directory = TOOLCHAIN_ROOT / "gforth"
+        if dry_run:
+            print(f"  [dry-run] install gforth via apt or build from source -> {prefix_directory}")
+            return
+        if has_command("apt-get"):
+            try:
+                ensure_apt_packages(["gforth", "libtool-bin", "libffi-dev"], accept_prompts, dry_run=False)
+            except subprocess.CalledProcessError:
+                pass
+        if has_command("gforth"):
+            return
+        ensure_apt_packages(
+            [
+                "build-essential",
+                "autoconf",
+                "automake",
+                "autotools-dev",
+                "libtool",
+                "libtool-bin",
+                "libltdl-dev",
+                "libffi-dev",
+                "m4",
+                "xz-utils",
+            ],
+            accept_prompts,
+            dry_run=False,
+        )
+        ensure_toolchain_root(dry_run=False)
+        source_urls = [
+            "https://www.complang.tuwien.ac.at/forth/gforth/Snapshots/current/gforth.tar.xz",
+            "https://ftp.gnu.org/gnu/gforth/gforth-0.7.3.tar.gz",
+        ]
+        last_error: Exception | None = None
+        for source_url in source_urls:
+            try:
+                with tempfile.TemporaryDirectory() as temporary:
+                    temporary_root = Path(temporary)
+                    archive_path = temporary_root / source_url.rsplit("/", 1)[-1]
+                    source_directory = temporary_root / "src"
+                    download_file(source_url, archive_path)
+                    extract_archive(archive_path, source_directory)
+                    for config_name in ("config.guess", "config.sub"):
+                        system_config = Path("/usr/share/misc") / config_name
+                        if system_config.is_file():
+                            shutil.copy2(system_config, source_directory / config_name)
+                    build_environment = {
+                        "CFLAGS": "-O2 -Wno-implicit-function-declaration -Wno-incompatible-pointer-types -Wno-int-conversion",
+                    }
+                    configure_command = ["./configure", f"--prefix={prefix_directory}"]
+                    if architecture == "arm64":
+                        configure_command.append("--build=aarch64-unknown-linux-gnu")
+                    run_command(
+                        configure_command,
+                        dry_run=False,
+                        environment=build_environment,
+                        working_directory=source_directory,
+                    )
+                    job_count = str(max(1, os.cpu_count() or 2))
+                    try:
+                        run_command(
+                            ["make", f"-j{job_count}"],
+                            dry_run=False,
+                            environment=build_environment,
+                            working_directory=source_directory,
+                        )
+                    except subprocess.CalledProcessError:
+                        run_command(
+                            ["make"],
+                            dry_run=False,
+                            environment=build_environment,
+                            working_directory=source_directory,
+                        )
+                    run_command(
+                        ["make", "install"],
+                        dry_run=False,
+                        environment=build_environment,
+                        working_directory=source_directory,
+                    )
+                last_error = None
+                break
+            except (subprocess.CalledProcessError, urllib.error.URLError, OSError) as error:
+                last_error = error
+        if last_error is not None:
+            raise RuntimeError(f"failed to build gforth from source: {last_error}") from last_error
+        make_world_readable(prefix_directory, dry_run=False)
+        gforth_binary = find_executable(prefix_directory, "gforth")
+        install_symlink(gforth_binary, "gforth", dry_run=False)
+        fast_candidate = prefix_directory / "bin" / "gforth-fast"
+        if fast_candidate.is_file():
+            install_symlink(fast_candidate, "gforth-fast", dry_run=False)
+        return
+
+    if installer == "polyml":
+        prefix_directory = TOOLCHAIN_ROOT / "polyml"
+        if dry_run:
+            print(f"  [dry-run] install polyml via apt or build polyml/polyml from source -> {prefix_directory}")
+            return
+        if has_command("apt-get"):
+            try:
+                ensure_apt_packages(["polyml"], accept_prompts, dry_run=False)
+            except subprocess.CalledProcessError:
+                pass
+        if has_command("polyc"):
+            return
+        ensure_apt_packages(
+            ["build-essential", "g++", "make", "libffi-dev", "libgmp-dev"],
+            accept_prompts,
+            dry_run=False,
+        )
+        ensure_toolchain_root(dry_run=False)
+        tag = "v5.9.2"
+        try:
+            tags_payload = json.loads(
+                fetch_text("https://api.github.com/repos/polyml/polyml/tags?per_page=10", for_github_api=True)
+            )
+            for item in tags_payload:
+                candidate = str(item.get("name", ""))
+                if candidate.startswith("v") and candidate[1:2].isdigit():
+                    tag = candidate
+                    break
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, KeyError):
+            pass
+        source_url = f"https://github.com/polyml/polyml/archive/refs/tags/{tag}.tar.gz"
+        with tempfile.TemporaryDirectory() as temporary:
+            temporary_root = Path(temporary)
+            archive_path = temporary_root / f"polyml-{tag}.tar.gz"
+            source_directory = temporary_root / "src"
+            download_file(source_url, archive_path)
+            extract_archive(archive_path, source_directory)
+            run_command(
+                ["./configure", f"--prefix={prefix_directory}", "--with-gmp", "--disable-shared"],
+                dry_run=False,
+                working_directory=source_directory,
+            )
+            job_count = str(max(1, os.cpu_count() or 2))
+            run_command(["make", f"-j{job_count}"], dry_run=False, working_directory=source_directory)
+            run_command(["make", "install"], dry_run=False, working_directory=source_directory)
+        make_world_readable(prefix_directory, dry_run=False)
+        for binary_name in ("poly", "polyc", "polyimport"):
+            candidate = prefix_directory / "bin" / binary_name
+            if candidate.is_file():
+                install_symlink(candidate, binary_name, dry_run=False)
+        return
+
+    if installer == "term":
+        term_directory = TOOLCHAIN_ROOT / "term"
+        bundler_directory = TOOLCHAIN_ROOT / "term-bundler"
+        vendor_directory = TOOLCHAIN_ROOT / "term-cargo-vendor"
+        if dry_run:
+            print(f"  [dry-run] install Term via https://term.surf/load -> {term_directory}")
+            print(f"  [dry-run] pre-warm Term esbuild bundler -> {bundler_directory}")
+            print(f"  [dry-run] pre-warm Term Rust crates via cargo vendor -> {vendor_directory}")
+            return
+        ensure_toolchain_root(dry_run=False)
+        home_term_root = Path.home() / ".base" / "@term"
+        call_binary = home_term_root / "code" / "call" / "term"
+        if not call_binary.exists():
+            run_install_script("https://term.surf/load", [], dry_run=False)
+        if not home_term_root.is_dir():
+            raise RuntimeError(f"Term installer did not populate {home_term_root}")
+        if term_directory.exists():
+            shutil.rmtree(term_directory)
+        shutil.copytree(home_term_root, term_directory, symlinks=True)
+        resolved_binary = (term_directory / "code" / "call" / "term").resolve()
+        if not resolved_binary.is_file():
+            resolved_binary = find_executable(term_directory, "term")
+        make_world_readable(term_directory, dry_run=False)
+        if (Path.home() / ".base").is_dir():
+            make_world_readable(Path.home() / ".base", dry_run=False)
+        install_exec_wrapper(
+            resolved_binary,
+            "term",
+            dry_run=False,
+            extra_directories=[TOOLCHAIN_ROOT / "bin"],
+        )
+        make_world_readable(TOOLCHAIN_ROOT / "bin", dry_run=False)
+        # Pre-warm TypeScript bundler (esbuild) so sandboxed offline builds never hit npmjs.org.
+        hello_source = CODEWORK_ROOT / "base" / "term" / "benchmarks" / "01-hello-world" / "code" / "test.term"
+        if hello_source.is_file():
+            with tempfile.TemporaryDirectory() as warmup_directory:
+                warmup_root = Path(warmup_directory)
+                warmup_home = warmup_root / "home"
+                warmup_output = warmup_root / "node-out"
+                warmup_home.mkdir()
+                warmup_output.mkdir()
+                run_command(
+                    [
+                        str(resolved_binary),
+                        "build",
+                        "--emit",
+                        "node",
+                        "--compile",
+                        "--output",
+                        str(warmup_output),
+                        str(hello_source),
+                    ],
+                    dry_run=False,
+                    environment={"HOME": str(warmup_home)},
+                )
+                cached_bundler = warmup_home / ".base" / "@term" / "code" / "bundler"
+                if cached_bundler.is_dir():
+                    if bundler_directory.exists():
+                        shutil.rmtree(bundler_directory)
+                    shutil.copytree(cached_bundler, bundler_directory, symlinks=True)
+                    make_world_readable(bundler_directory, dry_run=False)
+        # Pre-warm Rust Cargo crates (superset from 07-concurrent-tasks: uuid, reqwest, tokio, notify, libc).
+        concurrent_source = CODEWORK_ROOT / "base" / "term" / "benchmarks" / "07-concurrent-tasks" / "code" / "test.term"
+        cargo_binary = shutil.which("cargo") or str(Path.home() / ".cargo" / "bin" / "cargo")
+        if concurrent_source.is_file() and Path(cargo_binary).is_file():
+            with tempfile.TemporaryDirectory() as warmup_directory:
+                warmup_root = Path(warmup_directory)
+                rust_output = warmup_root / "rust-out"
+                rust_output.mkdir()
+                warmup_path = f"{Path(cargo_binary).parent}:{os.environ.get('PATH', '')}"
+                run_command(
+                    [
+                        str(resolved_binary),
+                        "build",
+                        "--emit",
+                        "rust",
+                        "--compile",
+                        "--release",
+                        "--output",
+                        str(rust_output),
+                        str(concurrent_source),
+                    ],
+                    dry_run=False,
+                    environment={"PATH": warmup_path},
+                )
+                cargo_manifest = rust_output / "test-cargo" / "Cargo.toml"
+                if cargo_manifest.is_file():
+                    if vendor_directory.exists():
+                        shutil.rmtree(vendor_directory)
+                    run_command(
+                        [
+                            cargo_binary,
+                            "vendor",
+                            "--manifest-path",
+                            str(cargo_manifest),
+                            str(vendor_directory),
+                        ],
+                        dry_run=False,
+                        environment={"PATH": warmup_path},
+                    )
+                    make_world_readable(vendor_directory, dry_run=False)
+        return
+
+    if installer == "ballerina":
+        suffix = "-swan-lake-linux-arm.zip" if architecture == "arm64" else "-swan-lake-linux.zip"
+        if dry_run:
+            print(f"  [dry-run] fetch ballerina-platform/ballerina-distribution latest (*{suffix}) -> {TOOLCHAIN_ROOT / 'ballerina'}")
+            return
+        _, name, url = select_github_asset(
+            "ballerina-platform/ballerina-distribution",
+            lambda asset: asset.startswith("ballerina-") and asset.endswith(suffix),
+            f"ballerina {suffix}",
+        )
+        install_archive_toolchain("ballerina", url, name, [("bal", "bal")], dry_run=False, use_wrapper=True)
+        return
+
+    if installer == "futhark":
+        futhark_arch = "aarch64" if architecture == "arm64" else "x86_64"
+        if dry_run:
+            print(f"  [dry-run] fetch diku-dk/futhark latest (linux-{futhark_arch}) -> {TOOLCHAIN_ROOT / 'futhark'}")
+            return
+        _, name, url = select_github_asset(
+            "diku-dk/futhark",
+            lambda asset: asset.startswith("futhark-") and asset.endswith(f"-linux-{futhark_arch}.tar.xz"),
+            f"futhark linux-{futhark_arch}",
+        )
+        install_archive_toolchain("futhark", url, name, [("futhark", "futhark")], dry_run=False)
+        return
+
+    if installer == "godot":
+        godot_arch = "arm64" if architecture == "arm64" else "x86_64"
+        if dry_run:
+            print(f"  [dry-run] fetch godotengine/godot latest (linux.{godot_arch}) -> {TOOLCHAIN_ROOT / 'godot'}")
+            return
+        _, name, url = select_github_asset(
+            "godotengine/godot",
+            lambda asset: (
+                asset.startswith("Godot_v")
+                and "_mono_" not in asset
+                and asset.endswith(f"_linux.{godot_arch}.zip")
+            ),
+            f"godot linux.{godot_arch}",
+        )
+        target_directory = TOOLCHAIN_ROOT / "godot"
+        ensure_toolchain_root(dry_run=False)
+        with tempfile.TemporaryDirectory() as temporary:
+            archive_path = Path(temporary) / name
+            download_file(url, archive_path)
+            extract_archive(archive_path, target_directory)
+        binary_candidates = [
+            path
+            for path in target_directory.rglob("Godot_v*")
+            if path.is_file() and f"linux.{godot_arch}" in path.name
+        ]
+        if not binary_candidates:
+            raise RuntimeError(f"could not locate Godot executable inside {target_directory}")
+        godot_binary = binary_candidates[0]
+        os.chmod(godot_binary, 0o755)
+        make_world_readable(target_directory, dry_run=False)
+        install_symlink(godot_binary, "godot", dry_run=False)
+        return
+
+    if installer == "moonbit":
+        moon_directory = TOOLCHAIN_ROOT / "moon"
+        if dry_run:
+            print(f"  [dry-run] install MoonBit via https://cli.moonbitlang.com/install/unix.sh -> {moon_directory}")
+            return
+        ensure_toolchain_root(dry_run=False)
+        home_moon = Path.home() / ".moon"
+        if not (home_moon / "bin" / "moon").is_file():
+            run_install_script("https://cli.moonbitlang.com/install/unix.sh", [], dry_run=False)
+        if not (home_moon / "bin" / "moon").is_file():
+            raise RuntimeError(f"MoonBit installer did not populate {home_moon / 'bin' / 'moon'}")
+        if moon_directory.exists():
+            shutil.rmtree(moon_directory)
+        shutil.copytree(home_moon, moon_directory, symlinks=True)
+        make_world_readable(moon_directory, dry_run=False)
+        install_exec_wrapper(
+            moon_directory / "bin" / "moon",
+            "moon",
+            dry_run=False,
+            environment={"MOON_HOME": str(moon_directory)},
+            extra_directories=[TOOLCHAIN_ROOT / "bin"],
+            prepend_path=moon_directory / "bin",
+        )
+        return
+
+    if installer == "purescript":
+        asset_name = "linux-arm64.tar.gz" if architecture == "arm64" else "linux64.tar.gz"
+        if dry_run:
+            print(f"  [dry-run] fetch purescript/purescript latest ({asset_name}) -> {TOOLCHAIN_ROOT / 'purescript'}")
+            return
+        _, name, url = select_github_asset(
+            "purescript/purescript",
+            lambda asset: asset == asset_name,
+            asset_name,
+        )
+        install_archive_toolchain("purescript", url, name, [("purs", "purs")], dry_run=False)
+        if has_command("npm") and not has_command("spago"):
+            run_command(["npm", "install", "-g", "spago"], dry_run=False, needs_sudo=True)
         return
 
     raise RuntimeError(f"unknown linux_installer recipe: {installer}")

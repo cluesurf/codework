@@ -1,0 +1,18 @@
+# A trailing parameter marked rest collects any number of integer arguments into a list.
+load @term/base/list
+  find list
+
+task sum-all
+  take values, like list, like number
+    rest true
+  like number
+
+  flex total, 0
+  walk values
+    take value
+    save total, add(total, value)
+  back total
+
+test 'packs trailing arguments into a list and sums them'
+  want hold, is-equal(sum-all(make list, 1, 2, 3, 4), 10)
+  want hold, is-equal(sum-all(make list), 0)

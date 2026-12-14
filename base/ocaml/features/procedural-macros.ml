@@ -11,8 +11,8 @@ let generate_getters ~loc ~path:_ (_rec_flag, type_declarations) =
             (fun field ->
               let field_name = field.pld_name.txt in
               let getter = Builder.pvar ("get_" ^ field_name) in
-              let access = Builder.pexp_field (Builder.evar "record") (Located.lident ~loc field_name) in
-              [%stri let [%p getter] record = [%e access]])
+              let access = Builder.pexp_field (Builder.evar "record") (Builder.Located.lident field_name) in
+              [%stri let [%p getter] = fun record -> [%e access]])
             fields
       | _ -> [])
     type_declarations

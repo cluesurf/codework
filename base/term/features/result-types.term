@@ -1,0 +1,27 @@
+# Standard @term/base/result models success (okay) and failure (error) without throwing.
+load @term/base/result
+  find result
+
+load @term/base/text/number
+  find parse-integer
+
+task parse-port
+  take raw, like text
+  like result
+    like number
+    like text
+
+  fork
+    mark unsafe
+    firm port, parse-integer(raw)
+    fork test, and(is-minimum(port, 1), is-maximum(port, 65535))
+      hold back make okay, bind value, port
+      miss back make error, bind value, 'out of range'
+  halt take
+    take problem
+    back make error, bind value, 'invalid port: {problem.note}'
+
+test 'returns tagged okay or error results without exceptions'
+  want hold, is-equal(parse-port('8080').unwrap-or(0), 8080)
+  want hold, parse-port('0').is-error()
+  want hold, parse-port('abc').is-error()

@@ -1,0 +1,25 @@
+# Have preconditions force callers to establish denominator != 0 before entry.
+task safe-divide
+  take numerator, like number
+  take denominator, like number
+  have is-unequal(denominator, 0)
+  like number
+
+  back divide(numerator, denominator)
+
+task checked-divide
+  take numerator, like number
+  take denominator, like number
+  like number
+
+  fork test
+    hook test, is-above(denominator, 0)
+    hold back safe-divide(numerator, denominator)
+    hook test, is-below(denominator, 0)
+    hold back safe-divide(numerator, denominator)
+    miss back 0
+
+test 'satisfies precondition at guarded call site'
+  want hold, is-equal(checked-divide(10, 2), 5)
+  want hold, is-equal(checked-divide(10, -2), -5)
+  want hold, is-equal(checked-divide(10, 0), 0)

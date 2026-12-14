@@ -82,11 +82,11 @@ task strip-trailing-slashes
   like text
 
   save raw, from-text(url)
-  save octets, to-byte-list(raw)
-  save end, octets.length
+  save byte-list, to-byte-list(raw)
+  save end, byte-list.length
 
   walk test
-    hook test, and(is-above(end, 0), is-equal(octets.{subtract(end, 1)}, 47))
+    hook test, and(is-above(end, 0), is-equal(byte-list.{subtract(end, 1)}, 47))
     hook hold
       save end, subtract(end, 1)
 
@@ -98,16 +98,16 @@ task percent-encode
   like text
 
   save hex-digits, make list, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 65, 66, 67, 68, 69, 70
-  save octets, to-byte-list(from-text(value))
+  save byte-list, to-byte-list(from-text(value))
   save encoded, like list, like number
     make list
   save index, 0
-  save total, octets.length
+  save total, byte-list.length
 
   walk test
     hook test, is-below(index, total)
     hook hold
-      save octet, octets.{index}
+      save octet, byte-list.{index}
       fork test, is-unreserved-octet(octet)
         hold
           encoded.push(octet)
@@ -126,8 +126,8 @@ task split-whitespace
   take line, like text
   like list, like text
 
-  save octets, to-byte-list(from-text(line))
-  save total, octets.length
+  save byte-list, to-byte-list(from-text(line))
+  save total, byte-list.length
   save cleaned, like list, like text
     make list
   save current, like list, like number
@@ -137,7 +137,7 @@ task split-whitespace
   walk test
     hook test, is-below(index, total)
     hook hold
-      save octet, octets.{index}
+      save octet, byte-list.{index}
       fork test, is-whitespace-octet(octet)
         hold
           fork test, is-above(current.length, 0)
@@ -241,6 +241,21 @@ task compare-results
 
   back from-texts(left.identifier, right.identifier)
 
+task append-results
+  mark roam
+  take target, like list, like job-result
+  take batch, like list, like job-result
+  like void
+
+  save item-index, 0
+  save batch-length, batch.length
+
+  walk test
+    hook test, is-below(item-index, batch-length)
+    hook hold
+      target.push(batch.{item-index})
+      save item-index, add(item-index, 1)
+
 task run-concurrent-jobs
   mark async
   mark roam
@@ -284,8 +299,6 @@ task run-concurrent-jobs
 
   walk batches
     take batch, like list, like job-result
-    walk batch
-      take item, like job-result
-      results.push(item)
+    append-results(results, batch)
 
   back sort(results, compare-results)

@@ -20,6 +20,23 @@ executable="no"
 
 case "$target" in
   rust)
+    vendor_directory="${TERM_CARGO_VENDOR:-/opt/toolchains/term-cargo-vendor}"
+    if [ -d "$vendor_directory" ]; then
+      cargo_home="$build_directory/cargo-home"
+      mkdir -p "$cargo_home"
+      printf '%s\n' \
+        '[net]' \
+        'offline = true' \
+        '' \
+        '[source.crates-io]' \
+        'replace-with = "vendored-sources"' \
+        '' \
+        '[source.vendored-sources]' \
+        "directory = \"$vendor_directory\"" \
+        > "$cargo_home/config.toml"
+      export CARGO_HOME="$cargo_home"
+      export CARGO_NET_OFFLINE=true
+    fi
     term build --emit rust --compile --release --output "$build_directory" "$source_path"
     direct_binary="$build_directory/$stem"
     cargo_binary="$build_directory/${stem}-cargo/target/release/$stem"
@@ -37,6 +54,11 @@ case "$target" in
     executable="yes"
     ;;
   typescript|node)
+    bundler_directory="${TERM_BUNDLER_DIRECTORY:-/opt/toolchains/term-bundler}"
+    if [ -d "$bundler_directory" ] && [ -n "${HOME:-}" ] && [ ! -e "$HOME/.base/@term/code/bundler" ]; then
+      mkdir -p "$HOME/.base/@term/code"
+      ln -s "$bundler_directory" "$HOME/.base/@term/code/bundler"
+    fi
     term build --emit node --compile --output "$build_directory" "$source_path"
     candidate="$build_directory/${stem}.mjs"
     if [ -f "$candidate" ]; then
@@ -44,7 +66,17 @@ case "$target" in
     fi
     ;;
   swift)
-    term build --emit swift --compile --output "$build_directory" "$source_path"
+    if ! term build --emit swift --compile --output "$build_directory" "$source_path"; then
+      emitted_swift="$build_directory/${stem}.swift"
+      if [ "$(uname -s)" = "Linux" ] && [ -f "$emitted_swift" ] && grep -q 'URLSession' "$emitted_swift" && ! grep -q 'FoundationNetworking' "$emitted_swift"; then
+        patched_swift="$build_directory/${stem}-linux.swift"
+        printf '%s\n' '#if canImport(FoundationNetworking)' 'import FoundationNetworking' '#endif' > "$patched_swift"
+        cat "$emitted_swift" >> "$patched_swift"
+        swiftc -O "$patched_swift" -o "$build_directory/$stem"
+      else
+        exit 1
+      fi
+    fi
     candidate="$build_directory/$stem"
     if [ -f "$candidate" ]; then
       produced="$candidate"

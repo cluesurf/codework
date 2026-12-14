@@ -1,0 +1,8 @@
+export function makeAdder(step: number): (value: number) => number {
+  return (value: number) => value + step;
+}
+
+const addFive = makeAdder(5);
+
+console.log(addFive(7));
+console.log(makeAdder(10)(3));

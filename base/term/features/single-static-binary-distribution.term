@@ -1,0 +1,8 @@
+# `term build --emit rust --compile` bundles the runtime into one self-contained executable.
+load @term/base/console
+  find log
+
+task boot
+  like void
+
+  log 'Hello, Ada!'

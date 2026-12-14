@@ -1,0 +1,16 @@
+# Term's own compiler is written in Term and verified via stage-2 vs stage-3 fixpoint hashes.
+load @term/base/cryptography/digest
+  find digest-sha256-text
+
+task verify-bootstrap-fixpoint
+  take stage-two-artifact, like text
+  take stage-three-artifact, like text
+  like boolean
+
+  firm stage-two-hash, digest-sha256-text(stage-two-artifact)
+  firm stage-three-hash, digest-sha256-text(stage-three-artifact)
+  back is-equal(stage-two-hash, stage-three-hash)
+
+test 'confirms stage-2 and stage-3 self-hosted artifacts hash identically'
+  want hold, verify-bootstrap-fixpoint('emitted-compiler-ir', 'emitted-compiler-ir')
+  want miss, verify-bootstrap-fixpoint('emitted-compiler-ir-a', 'emitted-compiler-ir-b')

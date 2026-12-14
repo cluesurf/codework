@@ -1,0 +1,14 @@
+# Scalar parameters pass by value so local updates leave the caller untouched.
+task add-ten-locally
+  take amount, like number
+  like number
+
+  flex adjusted, amount
+  save adjusted, add(adjusted, 10)
+  back adjusted
+
+test 'leaves caller variable unchanged after call'
+  firm price, 50
+  firm raised, add-ten-locally(price)
+  want hold, is-equal(raised, 60)
+  want hold, is-equal(price, 50)

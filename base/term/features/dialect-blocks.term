@@ -1,0 +1,33 @@
+# Custom data dialects interpret structured operation blocks under task-specific rules.
+load @term/base/list
+  find list
+
+form ledger-command
+  case credit
+    link amount, like number
+  case debit
+    link amount, like number
+
+task run-ledger
+  take commands, like list, like ledger-command
+  like number
+
+  flex balance, 0
+  walk commands
+    take command
+    sift command
+      case credit
+        link amount
+        save balance, add(balance, amount)
+      case debit
+        link amount
+        save balance, subtract(balance, amount)
+  back balance
+
+test 'interprets custom ledger dialect blocks into final balance'
+  firm block
+    make list
+      make credit, bind amount, 10
+      make debit, bind amount, 3
+      make credit, bind amount, 5
+  want hold, is-equal(run-ledger(block), 12)

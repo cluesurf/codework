@@ -1,0 +1,17 @@
+fn record_sign(n : Int, log : Array[String]) -> Unit {
+  if n > 0 {
+    log.push("pos")
+  } else if n == 0 {
+    log.push("zero")
+  } else {
+    log.push("neg")
+  }
+}
+
+fn main {
+  let log : Array[String] = []
+  record_sign(4, log)
+  record_sign(0, log)
+  record_sign(-9, log)
+  println(log)
+}

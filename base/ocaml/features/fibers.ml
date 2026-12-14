@@ -14,15 +14,13 @@ let run_two_step_fiber () =
     {
       retc = Fun.id;
       exnc = raise;
-      effc =
-        (fun (type a) (eff : a Effect.t) ->
-          match eff with
-          | Yield label ->
-              Some
-                (fun (k : (a, _) continuation) ->
-                  collected := !collected @ [ label ];
-                  continue k ())
-          | _ -> None);
+      effc = (fun (type a) (eff : a Effect.t) ->
+        match eff with
+        | Yield label ->
+            Some (fun (k : (a, _) continuation) ->
+              collected := !collected @ [ label ];
+              continue k ())
+        | _ -> None);
     };
   !collected
 

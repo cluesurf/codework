@@ -1,0 +1,28 @@
+# Scoped task groups guarantee every child task finishes or cancels before the scope exits.
+load @term/base/concurrency/scope
+  find with-scope
+  find group-spawn
+
+task scoped-sum
+  mark async
+  like number
+
+  back
+    with-scope
+      task
+        mark async
+        take group
+        like number
+        firm first
+          group-spawn group
+            task
+              mark async
+              like number
+              back multiply(2, 21)
+        firm second
+          group-spawn group
+            task
+              mark async
+              like number
+              back add(1, 1)
+        back add(first.wait(), second.wait())

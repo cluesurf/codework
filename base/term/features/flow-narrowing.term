@@ -1,0 +1,21 @@
+# Sifting an unknown value narrows its static type along each concrete case arm.
+load @term/base/text
+  find rune-count
+
+task measure
+  take value, like unknown
+  like number
+
+  sift value
+    case text
+      link label
+      back rune-count(label)
+    case number
+      link amount
+      back amount
+    miss
+      back 0
+
+test 'narrows unknown values to text or number per control branch'
+  want hold, is-equal(measure('ada'), 3)
+  want hold, is-equal(measure(42), 42)

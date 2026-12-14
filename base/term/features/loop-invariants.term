@@ -1,0 +1,22 @@
+# Walk test verifies must invariants on entry, every turn, and exit alongside a down measure.
+task sum-up-to
+  take limit, like integer
+  have is-minimum(limit, 0)
+  must is-minimum(back, 0)
+  like integer
+
+  flex index, 0
+  flex total, 0
+  walk test
+    must is-minimum(index, 0)
+    must is-maximum(index, limit)
+    must is-minimum(total, 0)
+    down subtract(limit, index)
+    hook test, is-below(index, limit)
+    hold
+      save total, add(total, index)
+      save index, add(index, 1)
+  back total
+
+test 'verifies loop invariants and returns sum of 0..limit'
+  want hold, is-equal(sum-up-to(5), 10)

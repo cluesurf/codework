@@ -1,0 +1,6 @@
+(let* ((form '(+ 2 3))
+       (operator (first form))
+       (transformed (cons '* (rest form))))
+  (format t "operator:    ~A~%" operator)
+  (format t "transformed: ~A~%" transformed)
+  (format t "evaluated:   ~A~%" (eval transformed)))

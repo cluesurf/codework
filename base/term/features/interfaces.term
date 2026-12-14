@@ -1,0 +1,27 @@
+# Nominal masks declare behavioral contracts implemented via wear and invoked polymorphically.
+mask greeter
+  task greet
+    take self
+    take name, like text
+    like text
+
+form friendly-greeter
+  link prefix, like text
+  wear greeter
+    task greet
+      take self
+      take name, like text
+      like text
+      back '{self.prefix}, {name}!'
+
+task run-greeter
+  suit greeter-type, need greeter
+  take target, like greeter-type
+  take name, like text
+  like text
+
+  back greet(target, name)
+
+test 'invokes friendly-greeter through greeter mask contract'
+  firm speaker, make friendly-greeter, bind prefix, 'Hello'
+  want hold, is-equal(run-greeter(speaker, 'Ada'), 'Hello, Ada!')

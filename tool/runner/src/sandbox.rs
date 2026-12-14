@@ -185,10 +185,14 @@ const ALLOWED_PASSTHROUGH_ENVIRONMENT_KEYS: &[&str] = &[
     "ELAN_HOME",
     "DOTNET_ROOT",
     "DOTNET_CLI_HOME",
+    "DOTNET_EnableDiagnostics",
     "DOTNET_SKIP_FIRST_TIME_EXPERIENCE",
     "DOTNET_CLI_TELEMETRY_OPTOUT",
     "DOTNET_NOLOGO",
+    "RestoreIgnoreFailedSources",
     "NUGET_PACKAGES",
+    "KONAN_DATA_DIR",
+    "MOON_HOME",
     "BUN_INSTALL",
     "DENO_INSTALL",
     "NPM_CONFIG_CACHE",
@@ -571,9 +575,8 @@ fn build_macos_seatbelt_profile(policy: &SandboxPolicy) -> String {
 // Linux pure-Rust seccomp-bpf filter (`aarch64` & `x86_64`) + `bwrap` wrapper
 // ---------------------------------------------------------------------------
 
-#[cfg(target_os = "linux")]
 #[repr(C)]
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct SockFilter {
     code: u16,
     jt: u8,
@@ -588,33 +591,20 @@ pub struct SockFprog {
     filter: *const SockFilter,
 }
 
-#[cfg(target_os = "linux")]
 const BPF_LD: u16 = 0x00;
-#[cfg(target_os = "linux")]
 const BPF_W: u16 = 0x00;
-#[cfg(target_os = "linux")]
 const BPF_ABS: u16 = 0x20;
-#[cfg(target_os = "linux")]
 const BPF_JMP: u16 = 0x05;
-#[cfg(target_os = "linux")]
 const BPF_JEQ: u16 = 0x10;
-#[cfg(target_os = "linux")]
 const BPF_K: u16 = 0x00;
-#[cfg(target_os = "linux")]
 const BPF_RET: u16 = 0x06;
 
-#[cfg(target_os = "linux")]
 const SECCOMP_RET_ALLOW: u32 = 0x7fff_0000;
-#[cfg(target_os = "linux")]
 const SECCOMP_RET_ERRNO: u32 = 0x0005_0000;
-#[cfg(target_os = "linux")]
 const SECCOMP_RET_KILL_PROCESS: u32 = 0x8000_0000;
 
-#[cfg(target_os = "linux")]
 const OFFSET_SYSCALL_NUMBER: u32 = 0;
-#[cfg(target_os = "linux")]
 const OFFSET_AUDIT_ARCHITECTURE: u32 = 4;
-#[cfg(target_os = "linux")]
 const OFFSET_ARGUMENT_ZERO_LOW: u32 = 16;
 
 #[cfg(all(target_os = "linux", target_arch = "x86_64"))]
@@ -622,7 +612,6 @@ const EXPECTED_AUDIT_ARCHITECTURE: u32 = 0xC000_003E;
 #[cfg(all(target_os = "linux", target_arch = "aarch64"))]
 const EXPECTED_AUDIT_ARCHITECTURE: u32 = 0xC000_00B7;
 
-#[cfg(target_os = "linux")]
 const fn bpf_statement(code: u16, k: u32) -> SockFilter {
     SockFilter {
         code,
@@ -632,9 +621,82 @@ const fn bpf_statement(code: u16, k: u32) -> SockFilter {
     }
 }
 
-#[cfg(target_os = "linux")]
 const fn bpf_jump(code: u16, k: u32, jt: u8, jf: u8) -> SockFilter {
     SockFilter { code, jt, jf, k }
+}
+
+/// Core pure-Rust classic BPF seccomp program builder (compiled cross-platform
+/// so unit tests verify every jump offset against Linux's classic BPF verifier
+/// on macOS before deploying to Linux bare metal).
+pub fn build_seccomp_program_for(
+    expected_architecture: u32,
+    blocked_syscalls: &[u32],
+    socket_syscall: u32,
+    af_netlink: u32,
+    af_packet: u32,
+    eperm_errno: u32,
+) -> Vec<SockFilter> {
+    let deny_errno = SECCOMP_RET_ERRNO | (eperm_errno & 0x0000_ffff);
+    let mut program = Vec::with_capacity(blocked_syscalls.len() + 10);
+
+    // 1. Validate architecture matches host ABI (blocks 32-bit compat syscall bypass).
+    program.push(bpf_statement(BPF_LD | BPF_W | BPF_ABS, OFFSET_AUDIT_ARCHITECTURE));
+    program.push(bpf_jump(
+        BPF_JMP | BPF_JEQ | BPF_K,
+        expected_architecture,
+        1,
+        0,
+    ));
+    program.push(bpf_statement(BPF_RET | BPF_K, SECCOMP_RET_KILL_PROCESS));
+
+    // 2. Load syscall number.
+    program.push(bpf_statement(BPF_LD | BPF_W | BPF_ABS, OFFSET_SYSCALL_NUMBER));
+
+    // 3. Reject every blocked syscall with EPERM.
+    // Layout after loop:
+    //   [socket check: 4 instructions (JEQ socket, LD arg0, JEQ AF_NETLINK, JEQ AF_PACKET)]
+    //   [allow: 1 instruction]
+    //   [deny_eperm: 1 instruction]
+    let total_blocked = blocked_syscalls.len();
+    for (index, &syscall_number) in blocked_syscalls.iter().enumerate() {
+        let remaining_checks = (total_blocked - 1 - index) as u8;
+        // Jump to deny_eperm: skip remaining checks + 4 socket instructions + 1 allow instruction.
+        let jump_to_deny = remaining_checks + 5;
+        program.push(bpf_jump(
+            BPF_JMP | BPF_JEQ | BPF_K,
+            syscall_number,
+            jump_to_deny,
+            0,
+        ));
+    }
+
+    // 4. For socket(domain, ...), block AF_NETLINK and AF_PACKET.
+    program.push(bpf_jump(
+        BPF_JMP | BPF_JEQ | BPF_K,
+        socket_syscall,
+        0,
+        3,
+    ));
+    program.push(bpf_statement(BPF_LD | BPF_W | BPF_ABS, OFFSET_ARGUMENT_ZERO_LOW));
+    program.push(bpf_jump(
+        BPF_JMP | BPF_JEQ | BPF_K,
+        af_netlink,
+        2,
+        0,
+    ));
+    program.push(bpf_jump(
+        BPF_JMP | BPF_JEQ | BPF_K,
+        af_packet,
+        1,
+        0,
+    ));
+
+    // 5. Default allow.
+    program.push(bpf_statement(BPF_RET | BPF_K, SECCOMP_RET_ALLOW));
+    // 6. Deny with EPERM.
+    program.push(bpf_statement(BPF_RET | BPF_K, deny_errno));
+
+    program
 }
 
 /// Builds a classic BPF seccomp filter blocking high-risk Linux kernel attack
@@ -677,67 +739,14 @@ pub fn build_linux_seccomp_program() -> Vec<SockFilter> {
         libc::SYS_setns as u32,
     ];
 
-    let deny_errno = SECCOMP_RET_ERRNO | (libc::EPERM as u32);
-    let mut program = Vec::with_capacity(blocked_syscalls.len() + 16);
-
-    // 1. Validate architecture matches host ABI (blocks 32-bit compat syscall bypass).
-    program.push(bpf_statement(BPF_LD | BPF_W | BPF_ABS, OFFSET_AUDIT_ARCHITECTURE));
-    program.push(bpf_jump(
-        BPF_JMP | BPF_JEQ | BPF_K,
+    build_seccomp_program_for(
         EXPECTED_AUDIT_ARCHITECTURE,
-        1,
-        0,
-    ));
-    program.push(bpf_statement(BPF_RET | BPF_K, SECCOMP_RET_KILL_PROCESS));
-
-    // 2. Load syscall number.
-    program.push(bpf_statement(BPF_LD | BPF_W | BPF_ABS, OFFSET_SYSCALL_NUMBER));
-
-    // 3. Reject every blocked syscall with EPERM.
-    // Layout after loop:
-    //   [socket check: 5 instructions]
-    //   [allow: 1 instruction]
-    //   [deny_eperm: 1 instruction]
-    let total_blocked = blocked_syscalls.len();
-    for (index, &syscall_number) in blocked_syscalls.iter().enumerate() {
-        let remaining_checks = (total_blocked - 1 - index) as u8;
-        // Jump to deny_eperm: skip remaining checks + 5 socket instructions + 1 allow instruction.
-        let jump_to_deny = remaining_checks + 6;
-        program.push(bpf_jump(
-            BPF_JMP | BPF_JEQ | BPF_K,
-            syscall_number,
-            jump_to_deny,
-            0,
-        ));
-    }
-
-    // 4. For socket(domain, ...), block AF_NETLINK (16) and AF_PACKET (17).
-    program.push(bpf_jump(
-        BPF_JMP | BPF_JEQ | BPF_K,
+        blocked_syscalls,
         libc::SYS_socket as u32,
-        0,
-        3,
-    ));
-    program.push(bpf_statement(BPF_LD | BPF_W | BPF_ABS, OFFSET_ARGUMENT_ZERO_LOW));
-    program.push(bpf_jump(
-        BPF_JMP | BPF_JEQ | BPF_K,
         libc::AF_NETLINK as u32,
-        2,
-        0,
-    ));
-    program.push(bpf_jump(
-        BPF_JMP | BPF_JEQ | BPF_K,
         libc::AF_PACKET as u32,
-        1,
-        0,
-    ));
-
-    // 5. Default allow.
-    program.push(bpf_statement(BPF_RET | BPF_K, SECCOMP_RET_ALLOW));
-    // 6. Deny with EPERM.
-    program.push(bpf_statement(BPF_RET | BPF_K, deny_errno));
-
-    program
+        libc::EPERM as u32,
+    )
 }
 
 /// Applies `PR_SET_NO_NEW_PRIVS` and installs the classic BPF seccomp filter
@@ -1860,5 +1869,83 @@ pub fn run_sandbox_selftest_command(arguments: &[String]) -> ExitCode {
         ExitCode::SUCCESS
     } else {
         ExitCode::from(1)
+    }
+}
+
+#[cfg(test)]
+mod seccomp_tests {
+    use super::*;
+
+    fn eval_classic_bpf(program: &[SockFilter], arch: u32, nr: u32, arg0: u32) -> u32 {
+        assert!(!program.is_empty());
+        assert_eq!(std::mem::size_of::<SockFilter>(), 8);
+        let len = program.len();
+        // Verify Linux classic BPF invariants (`bpf_check_classic`).
+        for (pc, insn) in program.iter().enumerate() {
+            match insn.code {
+                c if c == (BPF_LD | BPF_W | BPF_ABS) => {
+                    assert!(insn.k < 64 && insn.k % 4 == 0, "invalid seccomp_data offset at pc={pc}");
+                    assert!(pc + 1 < len, "LD cannot be final instruction");
+                }
+                c if c == (BPF_JMP | BPF_JEQ | BPF_K) => {
+                    assert!(pc + 1 + (insn.jt as usize) < len, "jt out of bounds at pc={pc} (jt={}, len={len})", insn.jt);
+                    assert!(pc + 1 + (insn.jf as usize) < len, "jf out of bounds at pc={pc} (jf={}, len={len})", insn.jf);
+                }
+                c if c == (BPF_RET | BPF_K) => {}
+                other => panic!("unexpected opcode {other:#x} at pc={pc}"),
+            }
+        }
+        assert_eq!(program[len - 1].code, BPF_RET | BPF_K);
+
+        let mut pc = 0usize;
+        let mut acc = 0u32;
+        loop {
+            let insn = program[pc];
+            match insn.code {
+                c if c == (BPF_LD | BPF_W | BPF_ABS) => {
+                    acc = match insn.k {
+                        OFFSET_SYSCALL_NUMBER => nr,
+                        OFFSET_AUDIT_ARCHITECTURE => arch,
+                        OFFSET_ARGUMENT_ZERO_LOW => arg0,
+                        other => panic!("unexpected offset {other}"),
+                    };
+                    pc += 1;
+                }
+                c if c == (BPF_JMP | BPF_JEQ | BPF_K) => {
+                    pc += 1 + if acc == insn.k { insn.jt as usize } else { insn.jf as usize };
+                }
+                c if c == (BPF_RET | BPF_K) => return insn.k,
+                other => panic!("unexpected opcode {other:#x}"),
+            }
+        }
+    }
+
+    #[test]
+    fn seccomp_bpf_program_passes_classic_verifier_and_policy() {
+        let arch_aarch64 = 0xC000_00B7;
+        let blocked: Vec<u32> = (100..128).collect();
+        let socket_nr = 198u32;
+        let af_netlink = 16u32;
+        let af_packet = 17u32;
+        let eperm = 1u32;
+        let program = build_seccomp_program_for(
+            arch_aarch64,
+            &blocked,
+            socket_nr,
+            af_netlink,
+            af_packet,
+            eperm,
+        );
+        let expected_deny = SECCOMP_RET_ERRNO | eperm;
+
+        assert_eq!(eval_classic_bpf(&program, 0x4000_0028, 63, 0), SECCOMP_RET_KILL_PROCESS);
+        for &nr in &blocked {
+            assert_eq!(eval_classic_bpf(&program, arch_aarch64, nr, 0), expected_deny, "syscall {nr} must be denied");
+        }
+        assert_eq!(eval_classic_bpf(&program, arch_aarch64, socket_nr, af_netlink), expected_deny);
+        assert_eq!(eval_classic_bpf(&program, arch_aarch64, socket_nr, af_packet), expected_deny);
+        assert_eq!(eval_classic_bpf(&program, arch_aarch64, socket_nr, 2), SECCOMP_RET_ALLOW); // AF_INET
+        assert_eq!(eval_classic_bpf(&program, arch_aarch64, socket_nr, 1), SECCOMP_RET_ALLOW); // AF_UNIX
+        assert_eq!(eval_classic_bpf(&program, arch_aarch64, 63, 0), SECCOMP_RET_ALLOW); // read
     }
 }

@@ -1,0 +1,13 @@
+# Arithmetic and unsigned logical shifts behave uniformly across all backends.
+load @term/base/bit
+  find bitwise-and
+  find shift-left
+  find shift-right
+  find unsigned-shift-right
+
+test 'computes left shift, signed right shift, and 32-bit unsigned right shift'
+  firm masked-negative, bitwise-and(-16, 0xffffffff)
+
+  want hold, is-equal(shift-left(3, 2), 12)
+  want hold, is-equal(shift-right(-16, 2), -4)
+  want hold, is-equal(unsigned-shift-right(masked-negative, 2), 1073741820)

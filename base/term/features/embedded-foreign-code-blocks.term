@@ -1,0 +1,24 @@
+# Verbatim host blocks embed typed foreign code per target with zero escaping.
+bind add-fast
+  take first, like number
+  take second, like number
+  like number
+  case node
+    role typescript
+      ({first} + {second})
+  case browser
+    role typescript
+      ({first} + {second})
+  case rust
+    role rust
+      ({first} + {second})
+  case swift
+    role swift
+      ({first} + {second})
+  case kotlin
+    role kotlin
+      ({first} + {second})
+
+test 'evaluates embedded target arithmetic'
+  want hold, is-equal(add-fast(7, 5), 12)
+  want hold, is-equal(add-fast(-3, 9), 6)

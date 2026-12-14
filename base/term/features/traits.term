@@ -1,0 +1,24 @@
+# Masks and wear provide composable trait dispatch without class inheritance.
+mask summarizable
+  task summary
+    take self
+    like text
+
+form article
+  link title, like text
+  wear summarizable
+    task summary
+      take self
+      like text
+      back 'Article: {self.title}'
+
+task format-summary
+  suit item-type, need summarizable
+  take item, like item-type
+  like text
+
+  back summary(item)
+
+test 'dispatches trait summary method through need bound'
+  firm entry, make article, bind title, 'Notes'
+  want hold, is-equal(format-summary(entry), 'Article: Notes')

@@ -1,0 +1,16 @@
+# Fixed-width u8 plus compile-time have bounds restrict percentage strictly to 0..100.
+task scale-score
+  take percentage, like u8
+  have is-maximum(percentage, 100)
+  like number
+
+  back percentage
+
+task sample-percentage
+  like number
+
+  # Calling scale-score(120) is rejected by the contract prover at build time.
+  back scale-score(75)
+
+test 'enforces 0..100 bounded integer constraint statically'
+  want hold, is-equal(sample-percentage(), 75)

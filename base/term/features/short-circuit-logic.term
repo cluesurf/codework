@@ -1,0 +1,25 @@
+# Logical and/or skip evaluating their right operand once the left decides the result.
+form probe-counter
+  mark shared
+  link hits, like number
+
+task probe-side-effect
+  take counter, like probe-counter
+  like boolean
+
+  save counter.hits, add(counter.hits, 1)
+  back true
+
+task safe-divides
+  take divisor, like number
+  take dividend, like number
+  like boolean
+
+  back and(is-unequal(divisor, 0), is-equal(modulo(dividend, divisor), 0))
+
+test 'short-circuits division by zero and skipped right-hand side effects'
+  firm counter, make probe-counter, bind hits, 0
+  want miss, safe-divides(0, 10)
+  want hold, safe-divides(5, 10)
+  want hold, or(true, probe-side-effect(counter))
+  want hold, is-equal(counter.hits, 0)

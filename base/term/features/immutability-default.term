@@ -1,0 +1,26 @@
+# Workaround: use firm for immutable defaults and flex + save explicitly for mutation.
+form binding-summary
+  link base-value, like number
+  link derived-value, like number
+  link count, like number
+
+task demonstrate-bindings
+  like binding-summary
+
+  firm base-value, 10
+  firm derived-value, add(base-value, 5)
+  flex count, 0
+  save count, add(count, 1)
+  save count, add(count, 1)
+
+  back
+    make binding-summary
+      bind base-value, base-value
+      bind derived-value, derived-value
+      bind count, count
+
+test 'keeps firm immutable while updating explicit flex counter to 2'
+  firm result, demonstrate-bindings()
+  want hold, is-equal(result.base-value, 10)
+  want hold, is-equal(result.derived-value, 15)
+  want hold, is-equal(result.count, 2)

@@ -1,6 +1,6 @@
 (* Build as a C-embeddable object with [ocamlopt -output-complete-obj -o eval.o ...].
    A host C program initializes the runtime with [caml_startup(argv)], invokes
-   [Int_val(caml_callback(*caml_named_value("eval_snippet"), caml_copy_string("return 6 * 7")))],
+   [Int_val(caml_callback( *caml_named_value("eval_snippet"), caml_copy_string("return 6 * 7") ))],
    and shuts down cleanly with [caml_shutdown()]. *)
 let eval_snippet source =
   match String.trim source with

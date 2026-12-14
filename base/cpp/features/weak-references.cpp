@@ -10,11 +10,14 @@ int main() {
     auto strong = std::make_shared<Node>(Node{"cache"});
     std::weak_ptr<Node> weakNode = strong;
 
-    auto alive = weakNode.lock();
+    std::string before = "none";
+    if (auto alive = weakNode.lock()) {
+        before = alive->name;
+    }
+
     strong.reset();
-    auto expired = weakNode.lock();
+    bool stillAlive = weakNode.lock() != nullptr;
 
     std::cout << std::boolalpha
-              << "before=" << (alive != nullptr ? alive->name : "none")
-              << " after=" << (expired != nullptr) << '\n';
+              << "before=" << before << " after=" << stillAlive << '\n';
 }

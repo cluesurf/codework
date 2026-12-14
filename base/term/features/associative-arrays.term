@@ -1,0 +1,22 @@
+# Insertion-ordered hash maps index values by text keys and support in-place updates.
+load @term/base/hash
+  find hash
+
+task lookup-updated-score
+  take student, like text
+  like number
+
+  flex scores
+    make hash
+      save 'ada', 95
+      save 'lin', 88
+      save 'sam', 91
+
+  scores.set('lin', 92)
+  fork test, scores.has(student)
+    hold back scores.get(student)
+    miss back 0
+
+test 'updates lin score to 92 and preserves ada score'
+  want hold, is-equal(lookup-updated-score('lin'), 92)
+  want hold, is-equal(lookup-updated-score('ada'), 95)

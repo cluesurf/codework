@@ -1,0 +1,11 @@
+# Keywords like match, get, and text stay usable as local names by position.
+task contextual-demo
+  take value, like number
+  like number
+
+  firm match, multiply(value, 2)
+  firm get, 0
+  back add(match, get)
+
+test 'uses contextual keywords as ordinary locals'
+  want hold, is-equal(contextual-demo(5), 10)

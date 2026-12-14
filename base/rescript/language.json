@@ -8,6 +8,13 @@
   "testEntry": "Test.res",
   "artifactFile": "Test.res.mjs",
   "versionCommand": ["rescript", "--version"],
-  "buildCommand": ["rescript", "build", "-C", "{benchmarkDirectory}"],
-  "runCommand": ["node", "{benchmarkDirectory}/Test.res.mjs"]
+  "buildCommand": [
+    "sh",
+    "-c",
+    "mkdir -p \"$2/project\" && cp -R \"$1/.\" \"$2/project/\" && rescript build -C \"$2/project\"",
+    "sh",
+    "{benchmarkDirectory}",
+    "{buildDirectory}"
+  ],
+  "runCommand": ["node", "{buildDirectory}/project/Test.res.mjs"]
 }

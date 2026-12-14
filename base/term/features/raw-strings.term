@@ -1,0 +1,9 @@
+# Verbatim role code scopes preserve every backslash without escaping.
+task windows-path
+  like text
+
+  firm raw-path, role code(C:\users\ada\notes.txt)
+  back raw-path
+
+test 'keeps Windows backslashes verbatim without doubling'
+  want hold, is-equal(windows-path(), 'C:\\users\\ada\\notes.txt')

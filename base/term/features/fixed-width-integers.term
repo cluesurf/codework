@@ -1,0 +1,35 @@
+# Fixed-width types i8, u16, and i64 enforce exact range bounds at compile time.
+form width-summary
+  link small, like i8
+  link port, like u16
+  link counter, like i64
+  link small-bytes, like number
+  link port-bytes, like number
+  link counter-bytes, like number
+
+task inspect-fixed-widths
+  like width-summary
+
+  firm small, like i8
+    127
+  firm port, like u16
+    65535
+  firm counter, like i64
+    1,000,000,000,000
+
+  back
+    make width-summary
+      bind small, small
+      bind port, port
+      bind counter, counter
+      bind small-bytes, 1
+      bind port-bytes, 2
+      bind counter-bytes, 8
+
+test 'stores exact guaranteed fixed-width integers and byte sizes'
+  firm summary, inspect-fixed-widths()
+  want hold, is-equal(summary.small, 127)
+  want hold, is-equal(summary.port, 65535)
+  want hold, is-equal(summary.small-bytes, 1)
+  want hold, is-equal(summary.port-bytes, 2)
+  want hold, is-equal(summary.counter-bytes, 8)

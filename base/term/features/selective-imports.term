@@ -1,0 +1,17 @@
+# Explicit find clauses import only minimum and maximum, keeping other exports out of scope.
+load @term/base/math
+  find minimum
+  find maximum
+
+task range-span
+  take first, like number
+  take second, like number
+  like number
+
+  # Calling absolute(-3) fails with unknown-name because absolute was not imported.
+  back subtract(maximum(first, second), minimum(first, second))
+
+test 'imports strictly selected symbols from @term/base/math'
+  want hold, is-equal(minimum(3, 7), 3)
+  want hold, is-equal(maximum(3, 7), 7)
+  want hold, is-equal(range-span(3, 7), 4)

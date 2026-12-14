@@ -1,0 +1,8 @@
+# Executable Term programs start at their designated boot or main entry task.
+load @term/base/console
+  find log
+
+task main
+  like void
+
+  log 'ready'

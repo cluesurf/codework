@@ -1,0 +1,10 @@
+# Multiply an integer by two using line comments above and beside code.
+task double-value
+  take value, like number
+  like number
+
+  back multiply(value, 2)  # scale input by a factor of two
+
+test 'ignores full-line and trailing comments'
+  want hold, is-equal(double-value(6), 12)
+  want hold, is-equal(double-value(-3), -6)

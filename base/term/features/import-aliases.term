@@ -1,0 +1,15 @@
+# Find binds conflicting imported names to local aliases via comma-name syntax.
+load @term/base/json
+  find parse, name parse-json
+  find is-object
+
+load @term/base/csv
+  find parse, name parse-csv
+
+task parse-both
+  mark roam
+  like boolean
+
+  firm json-value, parse-json('{}')
+  firm csv-rows, parse-csv('a,b')
+  back and(is-object(json-value), is-equal(csv-rows.length, 1))

@@ -1,0 +1,17 @@
+# Predicate contracts and natural-number refinements eliminate division by zero statically.
+task divide-nonzero
+  take numerator, like number
+  take denominator, like number
+  have is-unequal(denominator, 0)
+  like number
+
+  back divide(numerator, denominator)
+
+task compute-quotient
+  like number
+
+  # Calling divide-nonzero(20, 0) fails static verification before emission.
+  back divide-nonzero(20, 4)
+
+test 'verifies nonzero divisor refinement statically'
+  want hold, is-equal(compute-quotient(), 5)

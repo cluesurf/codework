@@ -1,0 +1,14 @@
+# Deterministic lock.term pinning exact versions, SHA-256 digests, and Ed25519 keys.
+#
+# Rebuild offline with `term install --offline` to enforce exact checksum verification.
+lock '1'
+
+need @term/code
+  code '3.6.0'
+  hash 'sha256:15b82c51ab61513e6c19e370ff4a57dda24309b2f270443fa7ded431821b8318'
+
+deck @demo/helper-lib
+  code '1.2.0'
+  hash 'sha256:8f4e2a91c3d0b5e7a1428c90f6b3d2e1a4c5b6d7e8f90123456789abcdef0123'
+  site 'oci://ghcr.io/demo/helper-lib'
+  key 'ed25519:3b6a27bcceb6a42d62a3a8d02a6f0d73653215771de243a63ac048a18b59da29'

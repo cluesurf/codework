@@ -1,0 +1,29 @@
+# Tagged sum forms declare distinct payload variants dispatched via exhaustive sift.
+form shape
+  case circle
+    link radius, like float
+  case rectangle
+    link width, like float
+    link height, like float
+
+task area
+  take figure, like shape
+  like float
+
+  sift figure
+    case circle
+      link radius
+      back multiply(3.14159265, multiply(radius, radius))
+    case rectangle
+      link width, height
+      back multiply(width, height)
+
+test 'computes area across circle and rectangle variants'
+  firm circle-area, area(make circle, bind radius, 2.0)
+  firm rect-area
+    area
+      make rectangle
+        bind width, 3.0
+        bind height, 4.0
+  want hold, and(is-above(circle-area, 12.566), is-below(circle-area, 12.567))
+  want hold, is-equal(rect-area, 12.0)

@@ -1,0 +1,8 @@
+# Compile directly to a standalone native binary via `term build --emit rust --compile`.
+load @term/base/console
+  find log
+
+task boot
+  like void
+
+  log 'Hello, Ada!'

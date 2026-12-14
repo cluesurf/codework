@@ -1,0 +1,21 @@
+# Term eliminates unchecked null via explicit @term/base/maybe values and fallbacks.
+load @term/base/maybe
+  find maybe
+
+task find-city
+  take code, like text
+  like maybe, like text
+
+  fork test, is-equal(code, 'BKY')
+    hold back make some, bind value, 'Berkeley'
+    miss back make none
+
+task city-or-unknown
+  take code, like text
+  like text
+
+  back find-city(code).unwrap-or('unknown')
+
+test 'resolves present and absent optional cities safely'
+  want hold, is-equal(city-or-unknown('BKY'), 'Berkeley')
+  want hold, is-equal(city-or-unknown('ZZZ'), 'unknown')

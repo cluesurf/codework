@@ -1,0 +1,11 @@
+# One shared Term module compiles cleanly to TypeScript, Rust, Swift, and Kotlin.
+#
+# Emit for Node with `term build --emit node` and native Rust with `term build --emit rust`.
+task greet
+  take name, like text
+  like text
+
+  back 'Hello, {name}!'
+
+test 'produces identical greeting across all compilation targets'
+  want hold, is-equal(greet('Ada'), 'Hello, Ada!')

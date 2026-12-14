@@ -1,0 +1,27 @@
+# Foreign bindings declare typed FFI boundaries across native Rust libc, Swift, Kotlin, and Node.
+bind c-abs
+  take value, like i32
+  like i32
+  case node
+    role typescript
+      Math.abs({value})
+  case browser
+    role typescript
+      Math.abs({value})
+  case rust
+    role rust
+      unsafe { libc::abs({value} as i32) as i64 }
+  case swift
+    role swift
+      Int(abs(Int32({value})))
+  case kotlin
+    role kotlin
+      kotlin.math.abs({value})
+
+test 'invokes foreign abs binding on negative and positive values'
+  firm negative, like i32
+    -42
+  firm positive, like i32
+    17
+  want hold, is-equal(c-abs(negative), 42)
+  want hold, is-equal(c-abs(positive), 17)

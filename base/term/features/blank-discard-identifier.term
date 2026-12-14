@@ -1,0 +1,26 @@
+# Discard unwanted unpacked fields by omitting them from link selection.
+load @term/base/pair
+  find pair
+
+task second-value
+  suit first-type
+  suit second-type
+  take entry
+    like pair
+      like first-type
+      like second-type
+  like second-type
+
+  back entry.get-second()
+
+test 'reads only the second element with zero unused-binding warnings'
+  firm numbers
+    make pair
+      bind first, 10
+      bind second, 42
+  firm words
+    make pair
+      bind first, 'skip'
+      bind second, 'keep'
+  want hold, is-equal(second-value(numbers), 42)
+  want hold, is-equal(second-value(words), 'keep')

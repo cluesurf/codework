@@ -1,0 +1,37 @@
+# Lazy @term/base/walk pipelines compose filter, map, and fold without intermediate lists.
+load @term/base/list
+  find list
+
+load @term/base/walk
+  find from-list
+
+task odd-square-sum
+  mark roam
+  take numbers, like list, like number
+  like number
+
+  firm odds
+    from-list(numbers).filter
+      task
+        take value, like number
+        like boolean
+        back is-unequal(modulo(value, 2), 0)
+
+  firm squares
+    odds.map
+      task
+        take value, like number
+        like number
+        back multiply(value, value)
+
+  back
+    squares.fold 0
+      task
+        take total, like number
+        take item, like number
+        like number
+        back add(total, item)
+
+test 'sums squares of odd numbers lazily to 35'
+  mark roam
+  want hold, is-equal(odd-square-sum(make list, 1, 2, 3, 4, 5), 35)

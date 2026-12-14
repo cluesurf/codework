@@ -1,0 +1,19 @@
+# Indented text blocks span multiple lines natively without manual newline escapes.
+load @term/base/text
+  find split
+
+task build-address
+  like text
+
+  firm address
+    text
+      Line 1
+      Line 2
+
+  back address
+
+test 'preserves embedded line break across two lines'
+  firm lines, split(build-address(), '\n')
+  want hold, is-equal(lines.length, 2)
+  want hold, is-equal(lines.0, 'Line 1')
+  want hold, is-equal(lines.1, 'Line 2')

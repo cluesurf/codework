@@ -1,0 +1,17 @@
+# The bottom type never is a subtype of every type for diverging halt paths.
+task fail-now
+  take message, like text
+  like never
+
+  halt '{message}'
+
+task require-positive
+  take value, like number
+  like number
+
+  fork test, is-above(value, 0)
+    hold back value
+    miss back fail-now('value must be positive')
+
+test 'allows diverging never branch inside integer-returning task'
+  want hold, is-equal(require-positive(8), 8)

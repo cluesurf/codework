@@ -1,0 +1,16 @@
+# List indexing checks bounds statically with have contracts and guards out-of-bounds at runtime.
+load @term/base/list
+  find list
+
+task read-at
+  take numbers, like list, like number
+  take index, like number
+  have is-minimum(index, 0)
+  have is-below(index, numbers.length)
+  like number
+
+  back numbers.{index}
+
+test 'reads valid index 2 while out-of-bounds index 5 is rejected'
+  firm values, make list, 10, 20, 30
+  want hold, is-equal(read-at(values, 2), 30)

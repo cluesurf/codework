@@ -1,0 +1,10 @@
+# Single-quoted text literals interpolate expressions directly with curly braces.
+task format-status
+  take name, like text
+  take unread-count, like number
+  like text
+
+  back 'Hello, {name} ({unread-count} unread)'
+
+test 'embeds name and count expressions directly in text'
+  want hold, is-equal(format-status('Ada', 3), 'Hello, Ada (3 unread)')

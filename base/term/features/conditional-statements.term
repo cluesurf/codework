@@ -1,0 +1,29 @@
+# Multi-branch fork test statements execute strictly one matching block.
+load @term/base/list
+  find list
+
+task record-sign
+  take value, like number
+  take entries, like list, like text
+  like list, like text
+
+  fork test
+    hook test, is-above(value, 0)
+    hold
+      entries.push('pos')
+    hook test, is-below(value, 0)
+    hold
+      entries.push('neg')
+    miss
+      entries.push('zero')
+  back entries
+
+test 'appends exactly one sign label matching value'
+  flex entries, like list, like text
+    make list
+  save entries, record-sign(4, entries)
+  save entries, record-sign(0, entries)
+  save entries, record-sign(-9, entries)
+  want hold, is-equal(entries.0, 'pos')
+  want hold, is-equal(entries.1, 'zero')
+  want hold, is-equal(entries.2, 'neg')

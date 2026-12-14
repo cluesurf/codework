@@ -1,0 +1,11 @@
+# `term format` rewrites indentation, spacing, and wrapping into canonical 2-space style.
+#
+# Run `term format --check` in CI to verify deterministic formatting with exit 0.
+task greet
+  take name, like text
+  like text
+
+  back 'Hello, {name}!'
+
+test 'canonical formatted greet task produces expected text'
+  want hold, is-equal(greet('Ada'), 'Hello, Ada!')

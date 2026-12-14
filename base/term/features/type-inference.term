@@ -1,0 +1,17 @@
+# Local bindings deduce list, element, and accumulator types from initializers.
+load @term/base/list
+  find list
+
+task doubled-sum
+  like number
+
+  firm numbers, make list, 1, 2, 3
+  flex total, 0
+  walk numbers
+    take value
+    firm doubled, multiply(value, 2)
+    save total, add(total, doubled)
+  back total
+
+test 'infers list and local binding types without redundant annotations'
+  want hold, is-equal(doubled-sum(), 12)

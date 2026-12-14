@@ -1,0 +1,18 @@
+# Verified rules and must contracts check at build time and erase completely before emission.
+task max-natural
+  take left, like integer
+  take right, like integer
+  have is-minimum(left, 0)
+  have is-minimum(right, 0)
+  must is-minimum(back, left)
+  must is-minimum(back, right)
+  like integer
+
+  fork test, is-minimum(left, right)
+    hold back left
+    miss back right
+
+rule max-preserves-nonnegative
+  seat value, like integer
+  have non-negative, is-minimum(value, 0)
+  show hold, is-minimum(add(value, 1), 1)

@@ -1,0 +1,13 @@
+# Every compiler diagnostic carries a stable name and hex code (term show diagnostic 0007).
+task verify-typed-port
+  like number
+
+  # Assigning text to a number binding (e.g. `firm port, like number` with `'abc'`)
+  # emits diagnostic code `0007` (`type-mismatch`) with file, span, and fix hint.
+  firm port, like number
+    8080
+
+  back port
+
+test 'verifies clean integer binding matching diagnostic rules'
+  want hold, is-equal(verify-typed-port(), 8080)

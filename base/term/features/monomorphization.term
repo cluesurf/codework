@@ -1,0 +1,44 @@
+# Generic tasks bound by a mask specialize to unboxed concrete types per target.
+mask addable
+  task combine
+    take self
+    take other, like self
+    like self
+
+form int32-value
+  link amount, like i32
+  wear addable
+    task combine
+      take self
+      take other, like int32-value
+      like int32-value
+      back make int32-value, bind amount, add(self.amount, other.amount)
+
+form float64-value
+  link amount, like float
+  wear addable
+    task combine
+      take self
+      take other, like float64-value
+      like float64-value
+      back make float64-value, bind amount, add(self.amount, other.amount)
+
+task add-pair
+  suit numeric-type, need addable
+  take left, like numeric-type
+  take right, like numeric-type
+  like numeric-type
+
+  back combine(left, right)
+
+test 'specializes add-pair cleanly for 32-bit integers and 64-bit floats'
+  firm whole-sum
+    add-pair
+      make int32-value, bind amount, 4
+      make int32-value, bind amount, 7
+  firm float-sum
+    add-pair
+      make float64-value, bind amount, 1.5
+      make float64-value, bind amount, 3.0
+  want hold, is-equal(whole-sum.amount, 11)
+  want hold, is-equal(float-sum.amount, 4.5)

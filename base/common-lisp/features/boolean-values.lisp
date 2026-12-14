@@ -1,0 +1,7 @@
+(let ((is-ready t)
+      (has-error nil))
+  (format t "ready and no error: ~A~%" (and is-ready (not has-error)))
+  (format t "not ready or error: ~A~%" (or (not is-ready) has-error))
+  (format t "false or (3 > 5):   ~A~%" (or nil (> 3 5)))
+  (format t "t is boolean:       ~A~%" (typep t 'boolean))
+  (format t "1 is boolean:       ~A~%" (typep 1 'boolean)))

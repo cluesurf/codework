@@ -1,0 +1,11 @@
+(import (scheme base)
+        (scheme write))
+
+(display (floor-quotient 7 2))
+(newline)
+(display (floor-quotient -7 2))
+(newline)
+(display (floor-quotient -7 -2))
+(newline)
+(display (truncate-quotient -7 2))
+(newline)

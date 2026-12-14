@@ -1,0 +1,15 @@
+# Unicode scalar values (runes) use 0uXXXX code-point literals and form rune.
+load @term/base/rune
+  find rune
+  find make-rune
+
+task scalar-code-points
+  like boolean
+
+  firm letter, make-rune(0u0041)
+  firm omega, make-rune(0u03a9)
+
+  back and(is-equal(letter.code, 65), is-equal(omega.code, 937))
+
+test 'exposes distinct Unicode scalar code points'
+  want hold, scalar-code-points()

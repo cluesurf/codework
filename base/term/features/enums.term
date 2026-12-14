@@ -1,0 +1,22 @@
+# Closed enum forms enumerate fixed alternatives switched exhaustively with sift.
+form traffic-light
+  case red
+  case yellow
+  case green
+
+task next-light
+  take current, like traffic-light
+  like traffic-light
+
+  sift current
+    case red
+      back make green
+    case green
+      back make yellow
+    case yellow
+      back make red
+
+test 'cycles traffic light states cleanly'
+  want hold, is-equal(next-light(make red), make green)
+  want hold, is-equal(next-light(make green), make yellow)
+  want hold, is-equal(next-light(make yellow), make red)

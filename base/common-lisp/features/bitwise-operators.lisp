@@ -1,0 +1,6 @@
+(let ((mask-a #b1100)
+      (mask-b #b1010))
+  (format t "and: ~D~%" (logand mask-a mask-b))
+  (format t "or:  ~D~%" (logior mask-a mask-b))
+  (format t "xor: ~D~%" (logxor mask-a mask-b))
+  (format t "not: ~D~%" (logand #b1111 (lognot mask-a))))

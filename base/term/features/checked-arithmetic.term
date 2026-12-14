@@ -1,0 +1,19 @@
+# Checked u8 arithmetic succeeds within 0..255 and returns none on overflow.
+load @term/base/maybe
+  find maybe
+
+task checked-add-u8
+  take left, like u8
+  take right, like u8
+  like maybe, like u8
+
+  firm total, add(left, right)
+  fork test, is-above(total, 255)
+    hold back make none
+    miss back make some, bind value, total
+
+test 'returns some(250) in range and none when u8 overflows past 255'
+  firm valid, checked-add-u8(200, 50)
+  firm overflowed, checked-add-u8(250, 10)
+  want hold, is-equal(valid.unwrap-or(0), 250)
+  want hold, overflowed.is-none()

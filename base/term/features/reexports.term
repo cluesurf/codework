@@ -1,0 +1,16 @@
+# Facade modules expose internal helpers cleanly (and re-export whole submodules via bear).
+load @term/base/math
+  find clamp, name internal-clamp
+
+# In a multi-file package, `bear ./math-internal` re-exports every public symbol directly.
+task clamp
+  take value, like number
+  take low, like number
+  take high, like number
+  like number
+
+  back internal-clamp(value, low, high)
+
+test 'exposes clamped helper through facade module'
+  want hold, is-equal(clamp(15, 0, 10), 10)
+  want hold, is-equal(clamp(-2, 0, 10), 0)

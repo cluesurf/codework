@@ -1,0 +1,20 @@
+# Indented text blocks strip common leading whitespace while keeping relative indent.
+load @term/base/text
+  find split
+  find starts-with
+
+task build-poem
+  like text
+
+  firm poem
+    text
+      first
+        second
+
+  back poem
+
+test 'strips shared block indentation while preserving nested spacing'
+  firm lines, split(build-poem(), '\n')
+  want hold, starts-with(build-poem(), 'first')
+  want hold, is-equal(lines.0, 'first')
+  want hold, is-equal(lines.1, '  second')

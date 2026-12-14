@@ -1,0 +1,18 @@
+# Free names resolve statically against their enclosing definition scope.
+firm base-offset, 10
+
+task add-base
+  take value, like number
+  like number
+
+  back add(value, base-offset)
+
+task caller-with-local-shadow
+  like number
+
+  firm base-offset, 100
+  firm ignored-shadow, subtract(base-offset, base-offset)
+  back add(add-base(5), ignored-shadow)
+
+test 'resolves base-offset lexically to 10 rather than caller local 100'
+  want hold, is-equal(caller-with-local-shadow(), 15)

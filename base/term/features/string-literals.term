@@ -1,0 +1,12 @@
+# Single-quoted text interprets standard escape sequences cleanly.
+load @term/base/text
+  find rune-count
+
+task make-greeting
+  like text
+
+  firm greeting, 'Hello, "world"\n'
+  back greeting
+
+test 'interprets escaped quotes and trailing line feed'
+  want hold, is-equal(rune-count(make-greeting()), 15)

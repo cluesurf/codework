@@ -1,0 +1,11 @@
+(let ((small 127)
+      (port 65535)
+      (counter 1000000000000))
+  (declare (type (signed-byte 8) small)
+           (type (unsigned-byte 16) port)
+           (type (signed-byte 64) counter))
+  (check-type small (signed-byte 8))
+  (check-type port (unsigned-byte 16))
+  (check-type counter (signed-byte 64))
+  (format t "int8=~D (1 byte) uint16=~D (2 bytes) int64=~D (8 bytes)~%"
+          small port counter))

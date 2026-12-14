@@ -1,0 +1,41 @@
+# Mark hide plus natural-number field and have contracts preserve balance >= 0 on every transition.
+form account
+  mark hide
+  link balance, like natural-number
+
+task open-account
+  take initial, like natural-number
+  like account
+
+  back make account, bind balance, initial
+
+task deposit
+  take holder, like account
+  take amount, like natural-number
+  like account
+
+  back make account, bind balance, add(holder.balance, amount)
+
+task withdraw
+  take holder, like account
+  take amount, like natural-number
+  have is-minimum(holder.balance, amount)
+  like account
+
+  back make account, bind balance, subtract(holder.balance, amount)
+
+task try-withdraw
+  take holder, like account
+  take amount, like natural-number
+  like account
+
+  fork test, is-minimum(holder.balance, amount)
+    hold back withdraw(holder, amount)
+    miss back holder
+
+test 'preserves non-negative account balance across deposit and withdraw'
+  firm opened, open-account(10)
+  firm updated, try-withdraw(opened, 4)
+  firm funded, deposit(updated, 5)
+  want hold, is-equal(updated.balance, 6)
+  want hold, is-equal(funded.balance, 11)

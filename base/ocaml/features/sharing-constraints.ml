@@ -1,13 +1,11 @@
 module type NODE = sig
   type id
-
   val lookup : id -> string
 end
 
 module type EDGE = sig
   type t
   type node_id
-
   val source : t -> node_id
 end
 
@@ -17,14 +15,12 @@ end
 
 module Int_node = struct
   type id = int
-
   let lookup id = Printf.sprintf "node-%d" id
 end
 
 module Int_edge = struct
   type t = int * int
   type node_id = int
-
   let source (src, _) = src
 end
 

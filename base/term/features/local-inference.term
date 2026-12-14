@@ -1,0 +1,13 @@
+# Local firm bindings infer concrete static scalar and list types automatically.
+load @term/base/list
+  find list
+
+task summarize
+  like number
+
+  firm count, 42
+  firm scores, make list, 1.5, 2.5
+  back add(count, scores.length)
+
+test 'infers local integer and float-list types cleanly'
+  want hold, is-equal(summarize(), 44)

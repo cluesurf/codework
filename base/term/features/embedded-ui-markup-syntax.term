@@ -1,0 +1,18 @@
+# Declarative view blocks compile typed UI trees with auto-escaped text interpolation.
+load @term/application/dom/dom
+  find view
+
+view user-badge
+  take host, like view
+  take name, like text
+  take active, like boolean
+
+  firm badge-class
+    fork test, active
+      hold 'badge'
+      miss 'badge inactive'
+
+  view div
+    bind class, badge-class
+    view span
+      read name

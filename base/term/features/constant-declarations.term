@@ -1,0 +1,11 @@
+# Top-level firm declares an immutable compile-time constant folded at build time.
+firm maximum-retries, 3
+
+task total-attempts
+  take extra, like number
+  like number
+
+  back add(maximum-retries, extra)
+
+test 'computes total attempts from compile-time constant'
+  want hold, is-equal(total-attempts(2), 5)

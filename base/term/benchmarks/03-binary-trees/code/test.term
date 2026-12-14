@@ -29,7 +29,7 @@ bind read-arguments
       SeedList<String>(Array(CommandLine.arguments.dropFirst()))
   case kotlin
     role kotlin
-      mutableListOf<String>()
+      run { val words = (System.getProperty("sun.java.command") ?: "").split(" ").filter { it.isNotEmpty() }; val main = words.firstOrNull(); val raw = ProcessHandle.current().info().arguments().orElse(null); val at = if (main != null && raw != null) raw.indexOf(main) else -1; if (at >= 0) raw!!.drop(at + 1).toMutableList() else words.drop(1).toMutableList() }
 
 task run
   mark roam

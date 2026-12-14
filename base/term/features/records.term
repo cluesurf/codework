@@ -1,0 +1,17 @@
+# Record forms declare named typed fields constructed with make and bind.
+form book
+  link title, like text
+  link pages, like number
+
+task format-summary
+  take entry, like book
+  like text
+
+  back '{entry.title} ({entry.pages} pages)'
+
+test 'constructs record and reads named fields'
+  firm classic
+    make book
+      bind title, 'SICP'
+      bind pages, 657
+  want hold, is-equal(format-summary(classic), 'SICP (657 pages)')

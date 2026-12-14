@@ -1,0 +1,10 @@
+(defun positive-ratio (numerator denominator)
+  (assert (> denominator 0)
+          (denominator)
+          "Denominator must be positive, got ~A." denominator)
+  (/ numerator denominator))
+
+(format t "~A~%" (positive-ratio 10 2))
+(handler-case (positive-ratio 10 0)
+  (error (err)
+    (format t "assertion failed: ~A~%" err)))

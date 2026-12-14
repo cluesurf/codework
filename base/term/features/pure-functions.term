@@ -1,0 +1,12 @@
+# Mark pure guarantees zero file, network, or ambient side effects statically.
+task square-sum
+  mark pure
+  take first, like number
+  take second, like number
+  like number
+
+  # Calling console log or file/read inside a mark pure task is rejected statically.
+  back add(multiply(first, first), multiply(second, second))
+
+test 'verifies pure arithmetic function compiles and evaluates cleanly'
+  want hold, is-equal(square-sum(3, 4), 25)

@@ -1,0 +1,12 @@
+# Mutable locals declare with flex and update cleanly with save.
+task update-score
+  like number
+
+  flex score, 10
+  save score, add(score, 15)
+  save score, 40
+
+  back score
+
+test 'updates mutable flex binding through sequential save assignments'
+  want hold, is-equal(update-score(), 40)

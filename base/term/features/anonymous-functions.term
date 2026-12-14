@@ -1,0 +1,18 @@
+# Inline unnamed task blocks capture enclosing bindings as lexical closures.
+task make-adder
+  take step, like number
+  like task
+    take value, like number
+    like number
+
+  back
+    task
+      take value, like number
+      like number
+      back add(value, step)
+
+test 'captures step inside returned anonymous closure'
+  firm add-five, make-adder(5)
+  firm add-ten, make-adder(10)
+  want hold, is-equal(add-five(7), 12)
+  want hold, is-equal(add-ten(3), 13)

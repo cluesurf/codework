@@ -1,0 +1,32 @@
+# Variant sift arms unpack multiple fields by name in a single link declaration.
+form shape-entry
+  case point
+    link x, like number
+    link y, like number
+  case record-pair
+    link name, like text
+    link score, like number
+
+task describe-entry
+  take item, like shape-entry
+  like text
+
+  sift item
+    case point
+      link x, y
+      back 'point({x}, {y})'
+    case record-pair
+      link name, score
+      back '{name}: {score}'
+
+test 'unpacks point and pair fields directly by structure'
+  firm coordinates
+    make point
+      bind x, 3
+      bind y, 4
+  firm player
+    make record-pair
+      bind name, 'Ada'
+      bind score, 42
+  want hold, is-equal(describe-entry(coordinates), 'point(3, 4)')
+  want hold, is-equal(describe-entry(player), 'Ada: 42')

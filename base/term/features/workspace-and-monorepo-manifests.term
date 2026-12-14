@@ -1,0 +1,10 @@
+# Root workspace deck.term coordinating member packages under one shared lockfile.
+#
+# Run `term build` and `term test` at the workspace root to build and verify all members.
+deck @demo/workspace
+  head 'Monorepo workspace coordinating math-lib and app-bin'
+  mark '0.1.0'
+  need @term/code, mark '3.6.x'
+
+  deck ./math-lib
+  deck ./app-bin

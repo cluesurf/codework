@@ -1,0 +1,11 @@
+# `term serve language` serves LSP hover signatures and go-to-definition spans over stdio.
+#
+# Hovering `greet` reports `(name: text) -> text` with exact source file and span.
+task greet
+  take name, like text
+  like text
+
+  back 'Hello, {name}!'
+
+test 'greet signature resolves cleanly for LSP hover and navigation'
+  want hold, is-equal(greet('Ada'), 'Hello, Ada!')

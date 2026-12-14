@@ -1,0 +1,37 @@
+# Masks and wear instances provide static ad-hoc polymorphism across distinct types.
+mask printable
+  task render
+    take self
+    like text
+
+form integer-item
+  link value, like number
+  wear printable
+    task render
+      take self
+      like text
+      back '{self.value}'
+
+form boolean-item
+  link value, like boolean
+  wear printable
+    task render
+      take self
+      like text
+      fork test, self.value
+        hold back 'true'
+        miss back 'false'
+
+task format-pair
+  suit first-type, need printable
+  suit second-type, need printable
+  take first, like first-type
+  take second, like second-type
+  like text
+
+  back '{render(first)}, {render(second)}'
+
+test 'dispatches printable instances statically for integer and boolean items'
+  firm left, make integer-item, bind value, 7
+  firm right, make boolean-item, bind value, true
+  want hold, is-equal(format-pair(left, right), '7, true')

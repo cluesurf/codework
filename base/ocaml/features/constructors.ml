@@ -1,8 +1,9 @@
-class rectangle width height =
+class rectangle initial_width initial_height =
+  let computed_area = initial_width * initial_height in
   object
-    val width : int = width
-    val height : int = height
-    val area : int = width * height
+    val width : int = initial_width
+    val height : int = initial_height
+    val area : int = computed_area
     initializer
       if width <= 0 || height <= 0 then
         invalid_arg "dimensions must be positive"

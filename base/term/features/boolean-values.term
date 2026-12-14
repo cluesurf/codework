@@ -1,0 +1,15 @@
+# Booleans are a strict distinct type; integers never coerce silently to boolean.
+task evaluate-flags
+  take is-ready, like boolean
+  take has-error, like boolean
+  like boolean
+
+  back and(is-ready, not(has-error))
+
+test 'evaluates strict logical NOT, AND, and OR over booleans'
+  firm is-ready, true
+  firm has-error, false
+
+  want hold, evaluate-flags(is-ready, has-error)
+  want miss, or(not(is-ready), has-error)
+  want miss, or(false, is-above(3, 5))

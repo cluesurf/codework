@@ -1,0 +1,22 @@
+# Typed channels pass messages cleanly between concurrent tasks via @term/base/channel.
+load @term/base/channel
+  find make-channel
+
+load @term/base/task
+  find spawn
+
+task channel-round-trip
+  mark async
+  like number
+
+  firm pipe, make-channel()
+  firm producer
+    spawn
+      task
+        mark async
+        like void
+        pipe.send(21)
+
+  firm received, pipe.receive()
+  producer.wait()
+  back multiply(received, 2)

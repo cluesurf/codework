@@ -1,0 +1,25 @@
+# Target-specific bind arms select only the active backend branch before code generation.
+bind platform-separator
+  like text
+  case node
+    role typescript
+      (process.platform === "win32" ? "\\" : "/")
+  case browser
+    '/'
+  case rust
+    role rust
+      std::path::MAIN_SEPARATOR.to_string()
+  case swift
+    '/'
+  case kotlin
+    role kotlin
+      java.io.File.separator
+
+task active-separator
+  like text
+
+  back platform-separator()
+
+test 'returns non-empty target path separator'
+  firm separator, active-separator()
+  want hold, or(is-equal(separator, '/'), is-equal(separator, '\\'))
