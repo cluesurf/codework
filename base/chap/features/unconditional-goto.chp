@@ -1,0 +1,9 @@
+true -> $ok1
+false -> $ok2
+"aborted" -> $status
+@cleanup, $ok1 -> jump_if_not
+@cleanup, $ok2 -> jump_if_not
+"completed" -> $status
+@cleanup
+"cleanup executed" -> print
+$status -> print

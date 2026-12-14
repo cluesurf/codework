@@ -1,0 +1,11 @@
+#COMPILE EXE
+#DIM ALL
+
+FUNCTION PBMAIN() AS LONG
+  LOCAL count AS LONG
+  LOCAL ptr AS LONG PTR
+  count = 10
+  ptr = VARPTR(count)
+  @ptr = 25
+  STDOUT FORMAT$(count)
+END FUNCTION

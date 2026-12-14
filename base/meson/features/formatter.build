@@ -1,0 +1,7 @@
+# Formatted deterministically with `meson format -i meson.build`
+project('greet-demo', 'c', version : '0.1.0')
+greet_exe = executable(
+  'greet',
+  'src/greet.c',
+  install : true,
+)

@@ -1,0 +1,8 @@
+let multiply (a : Nat) (b : Nat) : Nat
+  multiply a b => mult a b
+
+let double : Nat -> Nat
+  double => multiply 2
+
+let eighteen : Nat
+  eighteen => double 9

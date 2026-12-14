@@ -1,0 +1,8 @@
+pub fn main() -> bool {
+    let is_ready: bool = true;
+    let has_error: bool = false;
+    let ok = is_ready && !has_error;
+    let failed = !is_ready || has_error;
+    // Non-boolean integers like 1 cannot be used where a bool is required.
+    ok && !failed
+}

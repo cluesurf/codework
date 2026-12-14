@@ -1,0 +1,14 @@
+; Postfix before = counter++ (5), then prefix after = ++counter (7)
+inc_demo:
+    ld hl, counter
+    ld a, (hl)
+    ld (before), a      ; before = 5
+    inc (hl)            ; counter = 6
+    inc (hl)            ; counter = 7
+    ld a, (hl)
+    ld (after), a       ; after = 7
+    ret
+
+counter: db 5
+before:  db 0
+after:   db 0

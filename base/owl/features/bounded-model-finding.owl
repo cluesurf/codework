@@ -1,0 +1,13 @@
+Prefix(:=<https://example.org/graph#>)
+
+Ontology(<https://example.org/graph>
+  Declaration(Class(:Node))
+  Declaration(ObjectProperty(:next))
+  Declaration(ObjectProperty(:reachable))
+  SubObjectPropertyOf(:next :reachable)
+  TransitiveObjectProperty(:reachable)
+  # Irreflexive reachability forbids cycles; solver detects any cyclic witness
+  IrreflexiveObjectProperty(:reachable)
+  ObjectPropertyAssertion(:next :N1 :N2)
+  ObjectPropertyAssertion(:next :N2 :N3)
+)

@@ -1,0 +1,10 @@
+RawPointerDemo: PROGRAM =
+BEGIN
+  UpdateThroughPointer: PUBLIC PROCEDURE RETURNS [INTEGER] =
+  BEGIN
+    count: INTEGER <- 10;
+    ptr: POINTER TO INTEGER <- @count;
+    ptr^ <- 25;
+    RETURN [count]; -- 25
+  END;
+END.

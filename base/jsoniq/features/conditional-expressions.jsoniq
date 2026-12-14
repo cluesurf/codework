@@ -1,0 +1,7 @@
+(: Inline if/then/else expression initializes immutable $tier directly :)
+let $temp := 22
+let $tier :=
+  if ($temp ge 30) then "hot"
+  else if ($temp ge 15) then "mild"
+  else "cold"
+return $tier

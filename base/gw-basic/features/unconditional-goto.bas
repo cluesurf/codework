@@ -1,0 +1,9 @@
+10 OK1 = 1 : OK2 = 0
+20 STATUS$ = "step1"
+30 IF OK1 = 0 THEN GOTO 100
+40 STATUS$ = STATUS$ + "->step2"
+50 IF OK2 = 0 THEN GOTO 100
+60 STATUS$ = STATUS$ + "->done"
+100 STATUS$ = STATUS$ + "->cleaned"
+110 PRINT STATUS$
+120 END

@@ -1,0 +1,9 @@
+{
+  "objscript": "0.2",
+  "description": "Inline key-value map literal and lookup of ports['https']",
+  "returns": "int",
+  "body": [
+    { "let": "ports", "value": { "obj": { "http": 80, "https": 443, "ssh": 22 } } },
+    { "return": { "get": { "ref": "ports" }, "at": "https" } }
+  ]
+}

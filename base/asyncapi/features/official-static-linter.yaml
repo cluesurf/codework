@@ -1,0 +1,13 @@
+asyncapi: 3.0.0
+info:
+  title: Lint-Clean Event API
+  version: 1.0.0
+  description: Validated by AsyncAPI CLI and Spectral rules.
+channels:
+  health:
+    address: system/health
+    description: Emits service readiness checks.
+    messages:
+      status:
+        summary: Service readiness state
+        payload: { type: boolean, examples: [true] }

@@ -1,0 +1,12 @@
+MODULE NestedComments;
+PROCEDURE ActiveValue(): INTEGER;
+BEGIN
+  (* Outer disabled block
+     (* Inner disabled expression: RETURN 99; *)
+     still inside the outer comment *)
+  RETURN 42
+END ActiveValue;
+BEGIN
+  WRITE(ActiveValue());
+  WRITELN
+END NestedComments.

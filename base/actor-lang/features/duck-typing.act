@@ -1,0 +1,12 @@
+inherit(Object, #Dog, nil, 2, nil)!!
+now(Dog)!!
+Def speak(self) { ^"woof"; }!!
+
+inherit(Object, #Robot, nil, 2, nil)!!
+now(Robot)!!
+Def speak(self) { ^"beep"; }!!
+
+Def announce(self, speaker)
+{
+  ^speak(speaker);
+}

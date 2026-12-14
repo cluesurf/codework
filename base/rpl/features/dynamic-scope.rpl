@@ -1,0 +1,19 @@
+@ Dynamic variable lookup through active directory/global state
+2 'SCALE' STO
+<< -> val << val SCALE * >> >> 'SCALED' STO
+
+<<
+  -> val
+  <<
+    SCALE -> prev
+    <<
+      10 'SCALE' STO
+      val SCALED
+      prev 'SCALE' STO
+    >>
+  >>
+>>
+'WITHSCALETEN' STO
+
+4 SCALED       @ 8
+4 WITHSCALETEN @ 40

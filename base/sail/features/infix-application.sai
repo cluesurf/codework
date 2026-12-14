@@ -1,0 +1,10 @@
+BEGIN "infix"
+  BOOLEAN PROCEDURE divides(INTEGER a, b);
+    RETURN((b MOD a) = 0);
+
+  INTEGER ITEM dividesRel, three, twelve;
+  BOOLEAN ok;
+  ok <- divides(3, 12);
+  MAKE dividesRel XOR three EQV twelve;
+  PRINT(ok, " ", (dividesRel XOR three EQV twelve), '15&'12);
+END "infix";

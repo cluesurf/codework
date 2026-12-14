@@ -1,0 +1,13 @@
+language Essence 1.3
+
+letting Shape be domain variant {
+  Circle : int(1..100),
+  Rectangle : (int(1..100), int(1..100))
+}
+given shape : Shape
+
+find areaTimes100 : int(0..4000000)
+such that
+  areaTimes100 = if active(shape, Circle)
+    then 314 * shape[Circle] * shape[Circle]
+    else 100 * shape[Rectangle][1] * shape[Rectangle][2]

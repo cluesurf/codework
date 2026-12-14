@@ -1,0 +1,5 @@
+* Store reusable pattern on shelf 1 and match size 1920x1080
+INIT   $ = SIZE + 1920 + X + 1080  // *S1 0     MATCH
+MATCH  $ + $1 + X + $1 = 2 + 3 + 4 // *WOT1 *   DONE
+DONE   $ = 0                       //           *
+       END

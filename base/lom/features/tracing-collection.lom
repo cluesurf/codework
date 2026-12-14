@@ -1,0 +1,14 @@
+fn buildOrphanCycle() -> Unit
+    var orphanA = {"name": "A", "peer": null}
+    var orphanB = {"name": "B", "peer": orphanA}
+    orphanA["peer"] = orphanB
+end
+
+fn main() -> Unit
+    let tail = {"name": "tail", "next": null}
+    let middle = {"name": "middle", "next": tail}
+    let head = {"name": "head", "next": middle}
+    buildOrphanCycle()
+    # Tracing GC reclaims orphanA <-> orphanB while head -> middle -> tail survives
+    println(head["next"]["next"]["name"])
+end

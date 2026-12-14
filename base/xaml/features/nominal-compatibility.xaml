@@ -1,0 +1,11 @@
+<StackPanel
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:local="clr-namespace:LedgerApp">
+  <StackPanel.Resources>
+    <local:Account x:Key="PrimaryAccount" Id="1" />
+    <local:Customer x:Key="PrimaryCustomer" Id="1" />
+  </StackPanel.Resources>
+  <!-- TargetAccount accepts only local:Account; binding PrimaryCustomer fails XAML type checking -->
+  <local:AccountCloser TargetAccount="{StaticResource PrimaryAccount}" />
+</StackPanel>

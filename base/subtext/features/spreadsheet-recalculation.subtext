@@ -1,0 +1,8 @@
+# Reactive spreadsheet cells recalculated in topological order
+node Sheet
+  cell A1 = 4
+  cell B1 = A1 * 2
+  cell C1 = B1 + 10
+  edit A1 = 7
+  output checkB1 = B1
+  output checkC1 = C1

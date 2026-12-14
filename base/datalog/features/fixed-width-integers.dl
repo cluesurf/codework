@@ -1,0 +1,13 @@
+// Explicit fixed-width integer domains in Souffle Datalog
+.type Int8 <: number
+.type UInt16 <: unsigned
+
+.decl values(small: Int8, port: UInt16, counter: number)
+.decl byte_size(kind: symbol, bytes: number)
+.output values
+.output byte_size
+
+values(127, 65535, 1000000000).
+byte_size("Int8", 1).
+byte_size("UInt16", 2).
+byte_size("Int64", 8).

@@ -1,0 +1,3 @@
+let temp = 22;
+let tier = iff(temp >= 30, "hot", iff(temp >= 15, "mild", "cold"));
+print tier

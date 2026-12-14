@@ -1,0 +1,7 @@
+// LabVIEW G SubVI Connector Pane: static I32 wire types
+// Wiring a String terminal into unitPrice breaks the wire at edit time
+SubVI lineTotal(Control(I32) unitPrice, Control(I32) quantity) -> Indicator(I32) total {
+    total = Multiply(unitPrice, quantity);
+}
+
+Indicator(I32) result = lineTotal(15, 3); // 45

@@ -1,0 +1,7 @@
+# foreach pulls each element in order without manual index arithmetic
+let words = ["ant", "bear", "cat"]
+| var total = 0
+| foreach (word, words):
+    total += len(word)
+  end
+| total

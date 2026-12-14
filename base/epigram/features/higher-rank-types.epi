@@ -1,0 +1,7 @@
+let applyToBoth
+    (transform : (A : *) -> List A -> Nat)
+    (numbers : List Nat)
+    (words : List String) : Pair Nat Nat
+  applyToBoth transform numbers words =>
+    mkPair (transform Nat numbers) (transform String words)
+-- Instantiates polymorphic length at both Nat and String -> mkPair 3 2

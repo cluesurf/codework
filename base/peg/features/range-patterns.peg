@@ -1,0 +1,5 @@
+# Character range classes match inclusive numeric intervals directly
+Grade  <- GradeA / GradeB / GradeC
+GradeA <- ("100" / "9" [0-9]) ![0-9]
+GradeB <- "8" [0-9] ![0-9]
+GradeC <- ([0-7] [0-9] / [0-9]) ![0-9]

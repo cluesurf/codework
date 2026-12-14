@@ -1,0 +1,12 @@
+type Bounds {
+  low: Int!
+  high: Int!
+}
+
+type Query {
+  clamp(value: Int!, low: Int!, high: Int!): Int!
+}
+
+query ClampSample {
+  clamp(value: 15, low: 0, high: 10)
+}

@@ -1,0 +1,9 @@
+// Rendered inside WebAssembly via @hpcc-js/wasm-graphviz
+digraph WasmAdd {
+  rankdir=LR;
+  a [label="20"];
+  b [label="22"];
+  add [shape=box, label="add(a, b) = 42"];
+  a -> add;
+  b -> add;
+}

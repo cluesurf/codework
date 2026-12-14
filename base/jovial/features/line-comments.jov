@@ -1,0 +1,11 @@
+START
+  PROGRAM DOUBLE'DEMO;
+  BEGIN
+    % Double an integer argument and return the product %
+    PROC DOUBLE'VALUE (N) S 32;
+    BEGIN
+      ITEM N S 32;
+      DOUBLE'VALUE = 2 * N; % multiplies N by 2 %
+    END
+  END
+TERM

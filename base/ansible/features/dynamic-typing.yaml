@@ -1,0 +1,21 @@
+- name: Rebind one fact from integer to string at runtime
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Bind slot to integer 10 and add 5
+      ansible.builtin.set_fact:
+        slot: 10
+
+    - name: Compute arithmetic on integer slot
+      ansible.builtin.set_fact:
+        sum_result: "{{ (slot | int) + 5 }}"
+
+    - name: Rebind slot to string "ten" and inspect length
+      ansible.builtin.set_fact:
+        slot: ten
+
+    - name: Verify both runtime operations succeeded
+      ansible.builtin.assert:
+        that:
+          - sum_result | int == 15
+          - slot | length == 3

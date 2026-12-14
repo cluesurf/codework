@@ -1,0 +1,6 @@
+// Graph model for doubleValue(n) multiplying its input by 2
+digraph DoubleValue {
+  input [label="n"];
+  output [label="2 * n"];
+  input -> output [label="* 2"]; // scales input by factor 2
+}

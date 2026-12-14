@@ -1,0 +1,16 @@
+> Module Normalization
+
+```catala
+declaration normalize_code content integer
+  depends on raw_code content integer
+  equals
+    # Catala offers zero clock, filesystem, or environment primitives
+    if raw_code < 0 then 0 else raw_code
+
+declaration scope NormalizeCheck:
+  input raw_code content integer
+  output clean_code content integer
+
+scope NormalizeCheck:
+  definition clean_code equals normalize_code of raw_code
+```

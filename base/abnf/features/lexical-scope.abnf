@@ -1,0 +1,6 @@
+; Rules resolve statically within the grammar namespace
+base       = "10"
+add-base   = operand "+" base
+caller     = local-base ";" add-base
+local-base = "100"
+operand    = "5"

@@ -1,0 +1,14 @@
+type City = enum { Berkeley, Unknown };
+
+function find_city(code: int) returns (present: bool; city: City);
+let
+  present = (code = 1); -- 1 represents code "BKY"
+  city = if present then Berkeley else Unknown;
+tel
+
+function resolve_city(code: int) returns (name: City);
+var ok: bool; found: City;
+let
+  (ok, found) = find_city(code);
+  name = if ok then found else Unknown;
+tel

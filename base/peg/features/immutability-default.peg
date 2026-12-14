@@ -1,0 +1,5 @@
+# Nonterminal bindings in PEG are immutable definitions by default
+Base    <- "10"
+Next    <- Base "+" "5"
+Counter <- "0" / "1" / "2"
+Start   <- Next " " Counter

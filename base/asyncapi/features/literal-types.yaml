@@ -1,0 +1,12 @@
+asyncapi: 3.0.0
+info:
+  title: Compass Events
+  version: 1.0.0
+channels:
+  directionMoved:
+    address: nav/direction
+    messages:
+      move:
+        payload:
+          type: string
+          enum: [north, south, east, west]

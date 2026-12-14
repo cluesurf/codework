@@ -1,0 +1,10 @@
+@scene {
+  label#greet;
+}
+
+#greet {
+  --name: "Ada";
+  content: "Hello, " var(--name) "!";
+  translate: 0 1.2 0;
+  color: #ff5a36;
+}

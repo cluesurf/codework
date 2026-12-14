@@ -1,0 +1,7 @@
+type Greeting = packed array 1..15 of Char
+
+function CheckGreeting returns ok: Boolean =
+begin
+  const greeting: Greeting := 'Hello, "world"$N'
+  ok := greeting(1) = 'H' and greeting(15) = '$N'
+end CheckGreeting

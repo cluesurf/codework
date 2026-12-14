@@ -1,0 +1,14 @@
+%begin
+  %routine swapValues(%integername left, right)
+    %integer temp
+    temp = left
+    left = right
+    right = temp
+  %end
+
+  %integer alpha, beta
+  alpha = 10; beta = 25
+  swapValues(alpha, beta)
+  write(alpha, 1); write(beta, 4)
+  newline
+%endofprogram

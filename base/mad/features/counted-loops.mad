@@ -1,0 +1,7 @@
+      INTEGER I, SUM
+      SUM = 0
+      THROUGH SUMSQ, FOR I = 1, 1, I .G. 5
+SUMSQ   SUM = SUM + I * I
+      PRINT FORMAT FMT, SUM
+      VECTOR VALUES FMT = $I6*$
+      END OF PROGRAM

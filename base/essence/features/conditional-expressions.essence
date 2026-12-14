@@ -1,0 +1,12 @@
+language Essence 1.3
+
+letting Tier be new type enum { Hot, Mild, Cold }
+given temp : int(-50..60)
+letting tier be
+  if temp >= 30 then Hot
+  else if temp >= 15 then Mild
+  else Cold
+
+find out : Tier
+such that
+  out = tier

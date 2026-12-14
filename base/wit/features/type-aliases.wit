@@ -1,0 +1,11 @@
+package example:geometry@0.1.0;
+
+interface plane {
+  type point2d = tuple<f64, f64>;
+
+  manhattan: func(p: point2d) -> f64;
+}
+
+world plane-math {
+  export plane;
+}

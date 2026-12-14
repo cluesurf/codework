@@ -1,0 +1,10 @@
+cc = clang
+
+rule compile
+  command = $cc -O2 -c $in -o $out
+
+build obj/math.o: compile src/math.c
+
+# Load isolated test submodule with its own lexical scope
+subninja math_test.ninja
+default obj/math.o

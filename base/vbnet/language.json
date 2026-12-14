@@ -19,6 +19,7 @@
     "{buildDirectory}",
     "-p:BaseIntermediateOutputPath={buildDirectory}/obj/",
     "-p:MSBuildProjectExtensionsPath={buildDirectory}/obj/",
+    "-p:StartupObject=program.TestHarness",
     "-p:UseSharedCompilation=false",
     "-p:NuGetAudit=false",
     "-p:RestoreIgnoreFailedSources=true",

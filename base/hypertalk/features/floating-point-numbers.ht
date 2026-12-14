@@ -1,0 +1,10 @@
+function circleArea radius
+  return 3.141592653589793 * radius * radius
+end circleArea
+
+on testFloat
+  put circleArea(2.5) into area
+  put 1.0 / 0.0 into posInf
+  put 0.0 / 0.0 into notANum
+  put area && posInf && (notANum <> notANum) into msg
+end testFloat

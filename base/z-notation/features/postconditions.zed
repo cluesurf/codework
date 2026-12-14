@@ -1,0 +1,7 @@
+\begin{schema}{AbsVal}
+  x? : \num \\
+  result! : \num
+\where
+  result! = \IF x? \geq 0 \THEN x? \ELSE -x? \\
+  result! \geq 0 \land (result! = x? \lor result! = -x?)
+\end{schema}

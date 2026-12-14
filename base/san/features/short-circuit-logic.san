@@ -1,0 +1,16 @@
+dec probeCount = 0
+
+func safeDivides(divisor, dividend) {
+    return divisor != 0 && (dividend % divisor == 0)
+}
+
+func probeSideEffect() {
+    flux probeCount = probeCount + 1
+    return true
+}
+
+dec first = safeDivides(0, 10)
+dec second = true || probeSideEffect()
+stdout(first)
+stdout(second)
+stdout(probeCount)

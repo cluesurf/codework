@@ -1,0 +1,8 @@
+maskA = 0b1100
+maskB = 0b1010
+
+bitAnd = maskA & maskB
+bitOr = maskA | maskB
+bitXor = maskA ^ maskB
+bitNot = (~maskA) & 0b1111
+print(bitAnd, bitOr, bitXor, bitNot)

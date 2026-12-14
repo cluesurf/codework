@@ -1,0 +1,10 @@
+|| Local helper square is visible only inside hypotenuse
+def hypotenuse width height = sqrtApprox (square width + square height)
+  where
+    square value = value * value
+    sqrtApprox s = iter 8 (s / 2.0)
+      where
+        iter 0 g = g
+        iter k g = iter (k - 1) (0.5 * (g + s / g))
+
+hypotenuse 3.0 4.0 ?

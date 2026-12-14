@@ -1,0 +1,7 @@
+contract SafeMemory {
+  func sumThree(a int, b int, c int) int {
+    int total = a + b + c
+    int updated = total + 10
+    return updated
+  }
+}

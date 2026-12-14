@@ -1,0 +1,14 @@
+function sumItems listText
+  put 0 into total
+  repeat with i = 1 to the number of items of listText
+    add item i of listText to total
+  end repeat
+  return total
+end sumItems
+
+on safeUpdate
+  put "10,20,30" into nums
+  put sumItems(nums) into beforeSum
+  put ",40" after nums
+  put beforeSum & " -> " & nums into msg
+end safeUpdate

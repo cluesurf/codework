@@ -1,0 +1,18 @@
+{
+  "schema_version": "x07.x07ast@0.4.0",
+  "kind": "entry",
+  "module_id": "main",
+  "imports": [],
+  "decls": [
+    { "kind": "record", "name": "main.Account", "fields": [{ "name": "id", "ty": "i32" }] },
+    { "kind": "record", "name": "main.Customer", "fields": [{ "name": "id", "ty": "i32" }] },
+    {
+      "kind": "defn",
+      "name": "main.close_account",
+      "params": [{ "name": "account", "ty": "main.Account" }],
+      "result": "i32",
+      "body": ["field.get", "account", "id"]
+    }
+  ],
+  "solve": ["main.close_account", ["main.Account", 1]]
+}

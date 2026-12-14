@@ -1,0 +1,19 @@
+#COMPILE EXE
+#DIM ALL
+
+FUNCTION FirstEven(nums() AS LONG) AS LONG
+  LOCAL i AS LONG
+  FOR i = LBOUND(nums) TO UBOUND(nums)
+    IF (nums(i) MOD 2) = 0 THEN
+      FUNCTION = nums(i)
+      EXIT FUNCTION
+    END IF
+  NEXT i
+  FUNCTION = -1
+END FUNCTION
+
+FUNCTION PBMAIN() AS LONG
+  DIM nums(0 TO 3) AS LONG
+  ARRAY ASSIGN nums() = 3, 7, 12, 9
+  STDOUT FORMAT$(FirstEven(nums()))
+END FUNCTION

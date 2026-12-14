@@ -1,0 +1,13 @@
+export struct Book {
+  title: string @pub(get),
+  pages: int @pub(get),
+}
+
+fn formatBook(book: Book) -> string {
+  return book.title() + " (" + to_string(book.pages()) + " pages)";
+}
+
+fn main() -> () {
+  let sicp = Book { title: "SICP", pages: 657 };
+  print(formatBook(sicp));
+}

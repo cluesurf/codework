@@ -1,0 +1,15 @@
+/* Maxima supports user-defined postfix operators and RPN evaluation */
+postfix("sq")$
+"sq"(x) := x * x;
+
+compute_scaled(tokens) := block(
+    [stack : []],
+    for tok in tokens do (
+        if numberp(tok) then stack : cons(tok, stack)
+        else if tok = "+" then stack : cons(second(stack) + first(stack), rest(stack, 2))
+        else if tok = "*" then stack : cons(second(stack) * first(stack), rest(stack, 2))
+    ),
+    first(stack)
+);
+
+disp(compute_scaled([3, 4, "+", 5, "*"]), 6 sq);

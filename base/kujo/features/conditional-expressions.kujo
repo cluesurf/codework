@@ -1,0 +1,12 @@
+func classifyTemp(temp) {
+    let tier := if temp >= 30 {
+        "hot"
+    } else if temp >= 15 {
+        "mild"
+    } else {
+        "cold"
+    }
+    return tier
+}
+
+print(classifyTemp(22))

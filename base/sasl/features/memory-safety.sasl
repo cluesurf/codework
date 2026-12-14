@@ -1,0 +1,9 @@
+|| Pure immutable lists eliminate dangling references and data races
+def sum () = 0
+    sum (x : xs) = x + sum xs
+
+def base = (10, 20, 30)
+def total = sum base
+def extended = 40 : base
+
+(total, base, extended) ?

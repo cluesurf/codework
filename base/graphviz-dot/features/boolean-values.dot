@@ -1,0 +1,7 @@
+digraph Flags {
+  compound=true;
+  splines=true;
+  isReady [shape=box, fixedsize=false, label="isReady = true"];
+  hasError [shape=box, fixedsize=false, label="hasError = false"];
+  isReady -> hasError [constraint=true, label="isReady && !hasError = true"];
+}

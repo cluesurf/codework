@@ -1,0 +1,10 @@
+program slices_demo;
+    nums := [10, 20, 30, 40, 50];
+    $ SETL tuples are 1-based inclusive: 2..4 selects [20, 30, 40]
+    middle := nums(2..4);
+    total := 0;
+    for n in middle loop
+        total +:= n;
+    end loop;
+    print(total);  $ prints 90
+end program slices_demo;

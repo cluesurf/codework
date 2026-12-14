@@ -1,0 +1,11 @@
+\begin{zed}
+  \relation (\_~divides~\_)
+\end{zed}
+\begin{axdef}
+  \_~divides~\_ : \num \rel \num
+\where
+  \forall a, b : \num @ a~divides~b \iff (a \neq 0 \land b \mod a = 0)
+\end{axdef}
+\begin{zed}
+  checkDivides == (3~divides~12)
+\end{zed}

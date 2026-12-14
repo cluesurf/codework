@@ -1,0 +1,9 @@
+package release
+
+// Deterministic bit-packed layout with zero embedded timestamps or build paths
+const Greeting = "Hello, Ada!"
+
+type HelloArtifact
+{
+    message string(32) | default = Greeting
+}

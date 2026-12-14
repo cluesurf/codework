@@ -1,0 +1,14 @@
+MODULE fixed_int_mod (IDENT = '1.0') =
+BEGIN
+  GLOBAL ROUTINE report_sizes (s1, s2, s3) =
+  BEGIN
+    LOCAL small   : BYTE SIGNED INITIAL(127);
+    LOCAL port    : WORD UNSIGNED INITIAL(65535);
+    LOCAL counter : QUAD SIGNED INITIAL(1000000000000);
+    .s1 = %ALLOCATION(small);
+    .s2 = %ALLOCATION(port);
+    .s3 = %ALLOCATION(counter);
+    ..s1 + ..s2 + ..s3
+  END;
+END
+ELUDOM

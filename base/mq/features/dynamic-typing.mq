@@ -1,0 +1,6 @@
+# Values carry their runtime type tags so a variable can hold int then string
+var slot = 10
+| let sum = slot + 5
+| slot = "ten"
+| let size = len(slot)
+| [sum, size]

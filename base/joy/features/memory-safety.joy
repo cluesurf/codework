@@ -1,0 +1,6 @@
+# Persistent value lists prevent dangling references without manual frees
+DEFINE
+    sumSlice == 0 [+] fold;
+    values == [10 20 30] .
+
+values dup sumSlice swap [40] concat .

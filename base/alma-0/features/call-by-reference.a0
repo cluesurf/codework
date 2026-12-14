@@ -1,0 +1,17 @@
+MODULE CallByReference;
+PROCEDURE SwapValues(VAR left, right: INTEGER);
+VAR
+  hold: INTEGER;
+BEGIN
+  hold := left;
+  left := right;
+  right := hold
+END SwapValues;
+VAR
+  alpha, beta: INTEGER;
+BEGIN
+  alpha := 10;
+  beta := 25;
+  SwapValues(alpha, beta);
+  WRITE(alpha); WRITE(beta); WRITELN
+END CallByReference.

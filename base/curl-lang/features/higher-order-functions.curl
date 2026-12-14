@@ -1,0 +1,7 @@
+{curl 8.0 applet}
+
+{define-proc {apply-twice fn:{proc-type {int}:int}, value:int}:int
+    {return {fn {fn value}}}
+}
+
+{value {apply-twice {proc {x:int}:int {return x + 3}}, 4}}

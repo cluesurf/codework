@@ -1,0 +1,11 @@
+package example:shapes@0.1.0;
+
+interface rectangles {
+  resource rectangle {
+    constructor(width: s32, height: s32);
+    width: func() -> s32;
+    height: func() -> s32;
+    area: func() -> s32;
+    create-checked: static func(width: s32, height: s32) -> result<rectangle, string>;
+  }
+}

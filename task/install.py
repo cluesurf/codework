@@ -761,57 +761,82 @@ def run_linux_installer(
 
     if installer == "scala":
         scala_arch = "aarch64" if architecture == "arm64" else "x86_64"
-        asset_name = f"scala-cli-{scala_arch}-pc-linux.gz"
+        asset_suffix = f"-{scala_arch}-pc-linux.tar.gz"
         if dry_run:
-            print(f"  [dry-run] fetch VirtusLab/scala-cli latest ({asset_name}) -> {TOOLCHAIN_ROOT / 'scala'}")
+            print(f"  [dry-run] fetch scala/scala3 latest (scala3-*{asset_suffix}) -> {TOOLCHAIN_ROOT / 'scala3'}")
             return
-        _, _, url = select_github_asset(
-            "VirtusLab/scala-cli",
-            lambda asset: asset == asset_name,
-            asset_name,
+        tag, asset_name, url = select_github_asset(
+            "scala/scala3",
+            lambda asset: asset.startswith("scala3-") and asset.endswith(asset_suffix),
+            f"scala3 {asset_suffix}",
         )
         ensure_toolchain_root(dry_run=False)
-        target_directory = TOOLCHAIN_ROOT / "scala"
-        target_directory.mkdir(parents=True, exist_ok=True)
-        binary_path = target_directory / "scala-cli"
+        target_directory = TOOLCHAIN_ROOT / "scala3"
+        if target_directory.exists():
+            shutil.rmtree(target_directory)
         with tempfile.TemporaryDirectory() as temporary:
-            compressed = Path(temporary) / asset_name
-            download_file(url, compressed)
-            with gzip.open(compressed, "rb") as source, binary_path.open("wb") as output:
-                shutil.copyfileobj(source, output)
-        os.chmod(binary_path, 0o755)
+            archive_path = Path(temporary) / asset_name
+            download_file(url, archive_path)
+            extract_archive(archive_path, target_directory)
+        runtime_lib_directory = target_directory / "runtime-lib"
+        runtime_lib_directory.mkdir(parents=True, exist_ok=True)
+        copied_jars = 0
+        for jar_path in sorted(target_directory.rglob("*.jar")):
+            name = jar_path.name
+            if name.endswith(("-sources.jar", "-javadoc.jar")):
+                continue
+            if name.startswith(("scala3-library_3-", "scala-library-")):
+                shutil.copy2(jar_path, runtime_lib_directory / name)
+                copied_jars += 1
+        if copied_jars == 0:
+            raise RuntimeError(f"no Scala runtime library jars found inside {target_directory} ({tag})")
+        scalac_binary = target_directory / "bin" / "scalac"
+        scala_binary = target_directory / "bin" / "scala"
+        if not scalac_binary.is_file():
+            raise RuntimeError(f"scalac not found inside {target_directory}/bin ({tag})")
+        os.chmod(scalac_binary, 0o755)
+        if scala_binary.is_file():
+            os.chmod(scala_binary, 0o755)
         make_world_readable(target_directory, dry_run=False)
-        install_symlink(binary_path, "scala-cli", dry_run=False)
-        # Pre-warm Scala 3 compiler and stdlib into shared Coursier cache for offline benchmark sandboxes.
-        coursier_cache = TOOLCHAIN_ROOT / "coursier-cache"
-        coursier_cache.mkdir(parents=True, exist_ok=True)
+        install_exec_wrapper(
+            scalac_binary,
+            "scalac",
+            dry_run=False,
+            extra_directories=[TOOLCHAIN_ROOT / "bin"],
+        )
+        if scala_binary.is_file():
+            install_exec_wrapper(
+                scala_binary,
+                "scala",
+                dry_run=False,
+                extra_directories=[TOOLCHAIN_ROOT / "bin"],
+            )
+        make_world_readable(TOOLCHAIN_ROOT / "bin", dry_run=False)
+        # Smoke-test completely offline scalac + jar + java execution with zero Coursier cache.
         with tempfile.TemporaryDirectory() as warmup_directory:
             warmup_root = Path(warmup_directory)
-            (warmup_root / "Hello.scala").write_text(
-                'object Hello { def main(args: Array[String]): Unit = println("ok") }\n',
+            classes_directory = warmup_root / "classes"
+            classes_directory.mkdir()
+            (warmup_root / "Test.scala").write_text(
+                'object Test { def main(args: Array[String]): Unit = println("ok") }\n',
                 encoding="utf-8",
             )
-            warmup_environment = {
-                "COURSIER_CACHE": str(coursier_cache),
-                "SCALA_CLI_HOME": str(warmup_root / "scala-cli-home"),
-            }
             run_command(
-                [
-                    str(binary_path),
-                    "--power",
-                    "package",
-                    "--server=false",
-                    str(warmup_root / "Hello.scala"),
-                    "-o",
-                    str(warmup_root / "hello.jar"),
-                    "--assembly",
-                    "--force",
-                ],
+                [str(LOCAL_BIN_DIRECTORY / "scalac"), "-d", str(classes_directory), str(warmup_root / "Test.scala")],
                 dry_run=False,
-                environment=warmup_environment,
                 working_directory=warmup_root,
             )
-        make_world_readable(coursier_cache, dry_run=False)
+            jar_path = warmup_root / "program.jar"
+            run_command(
+                ["jar", "cf", str(jar_path), "-C", str(classes_directory), "."],
+                dry_run=False,
+                working_directory=warmup_root,
+            )
+            run_command(
+                ["java", "-cp", f"{jar_path}:{runtime_lib_directory}/*", "Test"],
+                dry_run=False,
+                working_directory=warmup_root,
+            )
         return
 
     if installer == "groovy":
@@ -883,6 +908,7 @@ def run_linux_installer(
             install_location_temporary = Path(temporary) / "install_location"
             install_location_temporary.write_text(f"{dotnet_directory}\n", encoding="utf-8")
             run_command(["mkdir", "-p", "/etc/dotnet"], dry_run=False, needs_sudo=True)
+            run_command(["chmod", "755", "/etc/dotnet"], dry_run=False, needs_sudo=True)
             run_command(
                 ["install", "-m", "644", str(install_location_temporary), "/etc/dotnet/install_location"],
                 dry_run=False,
@@ -890,22 +916,60 @@ def run_linux_installer(
             )
         dotnet_wrapper_environment = {
             "DOTNET_ROOT": str(dotnet_directory),
+            "DOTNET_MULTILEVEL_LOOKUP": "0",
             "DOTNET_EnableDiagnostics": "0",
+            "COMPlus_EnableDiagnostics": "0",
+            "DOTNET_EnableWriteXorExecute": "0",
             "DOTNET_SKIP_FIRST_TIME_EXPERIENCE": "1",
             "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
             "DOTNET_NOLOGO": "1",
             "RestoreIgnoreFailedSources": "true",
         }
-        install_exec_wrapper(
-            dotnet_directory / "dotnet",
+        # Disable W^X DoubleMapper (DOTNET_EnableWriteXorExecute=0) so dotnet does not ftruncate a
+        # multi-GB sparse file under RLIMIT_FSIZE (ulimit -f 4194304 = 2 GiB) in sandboxed runs,
+        # and ensure DOTNET_CLI_HOME / DOTNET_BUNDLE_EXTRACT_BASE_DIR always point to writable scratch.
+        dotnet_wrapper_script = "\n".join(
+            [
+                f"export DOTNET_ROOT={shlex.quote(str(dotnet_directory))}",
+                "export DOTNET_MULTILEVEL_LOOKUP=0",
+                "export DOTNET_EnableDiagnostics=0",
+                "export COMPlus_EnableDiagnostics=0",
+                "export DOTNET_EnableWriteXorExecute=0",
+                "export DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1",
+                "export DOTNET_CLI_TELEMETRY_OPTOUT=1",
+                "export DOTNET_NOLOGO=1",
+                "export RestoreIgnoreFailedSources=true",
+                'if [ -z "${DOTNET_CLI_HOME:-}" ] || [ ! -w "${DOTNET_CLI_HOME}" ]; then',
+                '  export DOTNET_CLI_HOME="${TMPDIR:-/tmp}/dotnet-home"',
+                '  mkdir -p "$DOTNET_CLI_HOME" 2>/dev/null || true',
+                "fi",
+                'if [ -z "${DOTNET_BUNDLE_EXTRACT_BASE_DIR:-}" ]; then',
+                '  export DOTNET_BUNDLE_EXTRACT_BASE_DIR="${TMPDIR:-/tmp}/dotnet-bundle"',
+                '  mkdir -p "$DOTNET_BUNDLE_EXTRACT_BASE_DIR" 2>/dev/null || true',
+                "fi",
+                f'if [ -z "${{NUGET_PACKAGES:-}}" ]; then export NUGET_PACKAGES={shlex.quote(str(nuget_directory))}; fi',
+                f'exec {shlex.quote(str(dotnet_directory / "dotnet"))} "$@"',
+            ]
+        )
+        install_shell_wrapper(
+            dotnet_wrapper_script,
             "dotnet",
             dry_run=False,
-            environment=dotnet_wrapper_environment,
-            default_environment={"NUGET_PACKAGES": str(nuget_directory)},
             extra_directories=[TOOLCHAIN_ROOT / "bin"],
         )
         # Pre-warm C#, F#, and VB.NET targeting packs and FSharp.Core into shared NuGet cache for offline sandboxes.
         nuget_directory.mkdir(parents=True, exist_ok=True)
+        offline_msbuild_flags = [
+            "-c",
+            "Release",
+            "-p:UseSharedCompilation=false",
+            "-p:NuGetAudit=false",
+            "-p:RestoreIgnoreFailedSources=true",
+            "--disable-build-servers",
+            "--nologo",
+            "-v",
+            "q",
+        ]
         with tempfile.TemporaryDirectory() as warmup_directory:
             warmup_root = Path(warmup_directory)
             dotnet_environment = {
@@ -923,7 +987,7 @@ def run_linux_installer(
             )
             (cs_directory / "Program.cs").write_text('Console.WriteLine("ok");\n', encoding="utf-8")
             run_command(
-                [str(dotnet_directory / "dotnet"), "build", str(cs_directory / "warmup.csproj"), "-c", "Release", "--nologo", "-v", "q"],
+                [str(dotnet_directory / "dotnet"), "build", str(cs_directory / "warmup.csproj"), *offline_msbuild_flags],
                 dry_run=False,
                 environment=dotnet_environment,
             )
@@ -938,7 +1002,7 @@ def run_linux_installer(
             )
             (fs_directory / "Program.fs").write_text('printfn "ok"\n', encoding="utf-8")
             run_command(
-                [str(dotnet_directory / "dotnet"), "build", str(fs_directory / "warmup.fsproj"), "-c", "Release", "--nologo", "-v", "q"],
+                [str(dotnet_directory / "dotnet"), "build", str(fs_directory / "warmup.fsproj"), *offline_msbuild_flags],
                 dry_run=False,
                 environment=dotnet_environment,
             )
@@ -955,19 +1019,42 @@ def run_linux_installer(
                 encoding="utf-8",
             )
             run_command(
-                [str(dotnet_directory / "dotnet"), "build", str(vb_directory / "warmup.vbproj"), "-c", "Release", "--nologo", "-v", "q"],
+                [str(dotnet_directory / "dotnet"), "build", str(vb_directory / "warmup.vbproj"), *offline_msbuild_flags],
                 dry_run=False,
                 environment=dotnet_environment,
             )
+        run_command(["chmod", "755", str(TOOLCHAIN_ROOT)], dry_run=False, needs_sudo=not os.access(TOOLCHAIN_ROOT, os.W_OK))
         make_world_readable(dotnet_directory, dry_run=False)
         make_world_readable(nuget_directory, dry_run=False)
         make_world_readable(TOOLCHAIN_ROOT / "bin", dry_run=False)
+        os.chmod(dotnet_directory / "dotnet", 0o755)
         with tempfile.TemporaryDirectory() as smoke_home:
             run_command(
                 [str(LOCAL_BIN_DIRECTORY / "dotnet"), "--version"],
                 dry_run=False,
                 environment={"HOME": smoke_home, "DOTNET_ROOT": ""},
             )
+        if has_command("runuser"):
+            probe = subprocess.run(
+                [
+                    "sudo",
+                    "runuser",
+                    "-u",
+                    "nobody",
+                    "--",
+                    "sh",
+                    "-c",
+                    f"ulimit -f 4194304 && HOME=/tmp TMPDIR=/tmp DOTNET_ROOT= {shlex.quote(str(TOOLCHAIN_ROOT / 'bin' / 'dotnet'))} --version",
+                ],
+                capture_output=True,
+                text=True,
+            )
+            if probe.returncode != 0:
+                print(
+                    f"  WARN      unprivileged dotnet --version check exited {probe.returncode}: "
+                    f"stdout={probe.stdout.strip()!r} stderr={probe.stderr.strip()!r}",
+                    file=sys.stderr,
+                )
         return
 
     if installer == "julia":
@@ -1173,8 +1260,7 @@ def run_linux_installer(
                         [
                             roc_binary,
                             "build",
-                            "--output",
-                            str(project_directory / "hello"),
+                            f"--output={project_directory / 'hello'}",
                             str(project_directory / "test.roc"),
                         ],
                         dry_run=False,
@@ -2100,9 +2186,21 @@ def run_linux_installer(
             if bundled_z3.is_file() and bundled_z3.parent.name == "bin":
                 os.chmod(bundled_z3, bundled_z3.stat().st_mode | 0o755)
         make_world_readable(target_directory, dry_run=False)
-        install_exec_wrapper(
-            dafny_binary,
+        install_shell_wrapper(
             "dafny",
+            (
+                "#!/bin/sh\n"
+                "export DOTNET_ROOT=/opt/toolchains/dotnet\n"
+                "export DOTNET_MULTILEVEL_LOOKUP=0\n"
+                "export DOTNET_EnableWriteXorExecute=0\n"
+                "export DOTNET_EnableDiagnostics=0\n"
+                "export COMPlus_EnableDiagnostics=0\n"
+                "export DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1\n"
+                "export DOTNET_CLI_TELEMETRY_OPTOUT=1\n"
+                "export DOTNET_NOLOGO=1\n"
+                "export DOTNET_BUNDLE_EXTRACT_BASE_DIR=\"${DOTNET_BUNDLE_EXTRACT_BASE_DIR:-${TMPDIR:-/tmp}/dotnet-bundle}\"\n"
+                f"exec {shlex.quote(str(dafny_binary))} \"$@\"\n"
+            ),
             dry_run=False,
             extra_directories=[TOOLCHAIN_ROOT / "bin"],
         )
@@ -2291,6 +2389,7 @@ def run_linux_installer(
         if dry_run:
             print(f"  [dry-run] fetch MiniZinc/MiniZincIDE latest (x86_64-linux-gnu.tgz) -> {TOOLCHAIN_ROOT / 'minizinc'}")
             return
+        ensure_apt_packages(["libegl1", "libgl1", "libopengl0"], accept_prompts, dry_run=False)
         _, name, url = select_github_asset(
             "MiniZinc/MiniZincIDE",
             lambda asset: asset.startswith("MiniZincIDE-") and asset.endswith("-x86_64-linux-gnu.tgz"),
@@ -2612,6 +2711,152 @@ def run_linux_installer(
             install_symlink(hvm_candidate, "hvm", dry_run=False)
         return
 
+    if installer == "apl":
+        prefix_directory = TOOLCHAIN_ROOT / "apl"
+        if dry_run:
+            print(f"  [dry-run] install gnu-apl via apt or build GNU APL from source -> {prefix_directory}")
+            return
+        if has_command("apt-get"):
+            try:
+                ensure_apt_packages(["gnu-apl"], accept_prompts, dry_run=False)
+            except subprocess.CalledProcessError:
+                pass
+        if has_command("apl"):
+            return
+        ensure_apt_packages(
+            ["build-essential", "g++", "make", "libncurses-dev", "libsqlite3-dev", "gettext"],
+            accept_prompts,
+            dry_run=False,
+        )
+        ensure_toolchain_root(dry_run=False)
+        archive_name = "apl-2.0.tar.gz"
+        try:
+            index_html = fetch_text("https://ftp.gnu.org/gnu/apl/")
+            candidates = sorted(
+                set(re.findall(r'href="(apl-\d+\.\d+(?:\.\d+)?\.tar\.gz)"', index_html)),
+                key=lambda item: [int(part) for part in re.findall(r"\d+", item)],
+            )
+            if candidates:
+                archive_name = candidates[-1]
+        except (urllib.error.URLError, TimeoutError):
+            pass
+        source_url = f"https://ftp.gnu.org/gnu/apl/{archive_name}"
+        with tempfile.TemporaryDirectory() as temporary:
+            temporary_root = Path(temporary)
+            archive_path = temporary_root / archive_name
+            source_directory = temporary_root / "src"
+            download_file(source_url, archive_path)
+            extract_archive(archive_path, source_directory)
+            build_environment = {
+                "CFLAGS": "-O2 -Wno-error",
+                "CXXFLAGS": "-O2 -Wno-error",
+            }
+            run_command(
+                ["./configure", f"--prefix={prefix_directory}"],
+                dry_run=False,
+                environment=build_environment,
+                working_directory=source_directory,
+            )
+            job_count = str(max(1, os.cpu_count() or 2))
+            run_command(
+                ["make", f"-j{job_count}"],
+                dry_run=False,
+                environment=build_environment,
+                working_directory=source_directory,
+            )
+            run_command(
+                ["make", "install"],
+                dry_run=False,
+                environment=build_environment,
+                working_directory=source_directory,
+            )
+        make_world_readable(prefix_directory, dry_run=False)
+        apl_binary = prefix_directory / "bin" / "apl"
+        if not apl_binary.is_file():
+            raise RuntimeError(f"GNU APL binary not found at {apl_binary}")
+        install_symlink(apl_binary, "apl", dry_run=False)
+        return
+
+    if installer == "smalltalk":
+        prefix_directory = TOOLCHAIN_ROOT / "smalltalk"
+        if dry_run:
+            print(f"  [dry-run] install gnu-smalltalk via apt or build GNU Smalltalk 3.2.5 from source -> {prefix_directory}")
+            return
+        if has_command("apt-get"):
+            try:
+                ensure_apt_packages(["gnu-smalltalk"], accept_prompts, dry_run=False)
+            except subprocess.CalledProcessError:
+                pass
+        if has_command("gst"):
+            return
+        ensure_apt_packages(
+            [
+                "build-essential",
+                "gcc",
+                "make",
+                "libffi-dev",
+                "libltdl-dev",
+                "libsigsegv-dev",
+                "libgmp-dev",
+                "zip",
+                "gawk",
+                "bison",
+                "flex",
+            ],
+            accept_prompts,
+            dry_run=False,
+        )
+        ensure_toolchain_root(dry_run=False)
+        archive_name = "smalltalk-3.2.5.tar.xz"
+        source_url = f"https://ftp.gnu.org/gnu/smalltalk/{archive_name}"
+        with tempfile.TemporaryDirectory() as temporary:
+            temporary_root = Path(temporary)
+            archive_path = temporary_root / archive_name
+            source_directory = temporary_root / "src"
+            download_file(source_url, archive_path)
+            extract_archive(archive_path, source_directory)
+            build_environment = {
+                "CFLAGS": (
+                    "-O2 -std=gnu11 -Wno-error "
+                    "-Wno-implicit-function-declaration "
+                    "-Wno-incompatible-pointer-types "
+                    "-Wno-int-conversion"
+                ),
+            }
+            run_command(
+                [
+                    "./configure",
+                    f"--prefix={prefix_directory}",
+                    "--disable-gtk",
+                    "--without-tcl",
+                    "--without-tk",
+                    "--without-x",
+                    "--disable-generational-gc",
+                ],
+                dry_run=False,
+                environment=build_environment,
+                working_directory=source_directory,
+            )
+            job_count = str(max(1, os.cpu_count() or 2))
+            run_command(
+                ["make", f"-j{job_count}"],
+                dry_run=False,
+                environment=build_environment,
+                working_directory=source_directory,
+            )
+            run_command(
+                ["make", "install"],
+                dry_run=False,
+                environment=build_environment,
+                working_directory=source_directory,
+            )
+        make_world_readable(prefix_directory, dry_run=False)
+        gst_binary = prefix_directory / "bin" / "gst"
+        if not gst_binary.is_file():
+            raise RuntimeError(f"GNU Smalltalk binary not found at {gst_binary}")
+        install_symlink(gst_binary, "gst", dry_run=False)
+        return
+
     raise RuntimeError(f"unknown linux_installer recipe: {installer}")
 
 
@@ -2712,7 +2957,9 @@ def main() -> int:
             print(f"  {slug:<18} {family:<10} {manager} {summary}".rstrip())
             continue
 
-        if probe_binary and has_command(probe_binary):
+        if probe_binary and has_command(probe_binary) and not (
+            operating_system == "linux" and slug == "objective-c" and not has_command("gnustep-config")
+        ):
             print(f"  INSTALLED {slug:<18} ({probe_binary})")
             continue
 

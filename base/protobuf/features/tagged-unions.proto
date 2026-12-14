@@ -1,0 +1,18 @@
+syntax = "proto3";
+package shapes.v1;
+
+message Circle {
+  double radius = 1;
+}
+
+message Rect {
+  double width = 1;
+  double height = 2;
+}
+
+message Shape {
+  oneof variant {
+    Circle circle = 1;
+    Rect rect = 2;
+  }
+}

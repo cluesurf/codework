@@ -1,0 +1,18 @@
+-- Compose lazy Sather iterators (`!`) without intermediate array allocations
+class LAZY_PIPELINE is
+   odds!(once items: ARRAY{INT}): INT is
+      loop
+         x: INT := items.elt!;
+         if x.mod(2) /= 0 then yield x; end;
+      end;
+   end;
+
+   main is
+      total: INT := 0;
+      loop
+         n: INT := odds!(|1, 2, 3, 4, 5|);
+         total := total + n * n;
+      end;
+      #OUT + total + "\n"; -- prints 35
+   end;
+end;

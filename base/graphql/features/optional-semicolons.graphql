@@ -1,0 +1,17 @@
+type PairSum {
+  left: Int!
+  right: Int!
+  total: Int!
+}
+
+type Query {
+  sumPair(a: Int!, b: Int!): PairSum!
+}
+
+query AddPair {
+  sumPair(a: 4, b: 6) {
+    left
+    right
+    total
+  }
+}

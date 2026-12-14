@@ -1,0 +1,7 @@
+; P'' source interpreted directly on the tape with no compilation step
+; Write non-blank greeting symbols across three adjacent tape cells
+r'r'r'R
+r'r'R
+r'R
+; Rewind back to the start of the word
+L(L)R

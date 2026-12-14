@@ -1,0 +1,12 @@
+digraph FormatNamespaces {
+  subgraph cluster_csv {
+    label="csv";
+    csv_format [label="csv::format(x)"];
+  }
+  subgraph cluster_tsv {
+    label="tsv";
+    tsv_format [label="tsv::format(x)"];
+  }
+  main -> csv_format;
+  main -> tsv_format;
+}

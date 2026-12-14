@@ -1,0 +1,6 @@
+# Reading an immutable binding works anywhere while reassignment is rejected
+╭─ serverPorts : () → ⟨I64, I64⟩
+╰─ let port = 8080
+   in let nextPort = port + 1
+   # port = 9090 is rejected because bindings cannot be reassigned
+   in ⟨port, nextPort⟩

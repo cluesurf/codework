@@ -1,0 +1,22 @@
+View ParsePositiveView [
+    width = 260,
+    height = 48,
+
+    parsePositive(text: string): number {
+        const value = Number(text)
+        if (value <= 0) {
+            throw new Error("Expected positive number")
+        }
+        return value
+    },
+
+    safeParse(text: string): number {
+        try {
+            return parsePositive(text)
+        } catch {
+            return 0
+        }
+    },
+
+    Text [ x = center, y = center, text = { `${safeParse("-4")} / ${safeParse("12")}` } ]
+]

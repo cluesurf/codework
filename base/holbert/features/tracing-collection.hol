@@ -1,0 +1,8 @@
+-- Reachable terms stay live while unreachable subterms are reclaimed
+def tail = "tail"
+def middle = pair "middle" tail
+def head = pair "head" middle
+
+theorem live_chain:
+  |- fst head = "head" /\ snd (snd head) = "tail"
+  by conjI refl refl

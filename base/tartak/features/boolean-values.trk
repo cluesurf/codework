@@ -1,0 +1,5 @@
+let isReady: boolean = true
+let hasError: boolean = false
+
+let canProceed: boolean = isReady && !hasError
+let isBlocked: boolean = !isReady || hasError

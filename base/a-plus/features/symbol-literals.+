@@ -1,0 +1,7 @@
+@ Interned symbol literals compared by identity
+left := `ready
+right := `ready
+other := `paused
+same := left = right
+different := left ~= other
+(same; different)

@@ -1,0 +1,8 @@
+fn add_ten_locally(amount) {
+    amount = amount + 10
+    return amount
+}
+
+price = 50
+updated = add_ten_locally(price)
+print([updated, price])

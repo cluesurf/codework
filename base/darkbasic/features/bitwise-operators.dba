@@ -1,0 +1,8 @@
+maskA = %1100
+maskB = %1010
+bitAnd = maskA && maskB
+bitOr = maskA || maskB
+bitXor = maskA ~~ maskB
+bitNot = (..maskA) && %1111
+print bitAnd : print bitOr : print bitXor : print bitNot
+end

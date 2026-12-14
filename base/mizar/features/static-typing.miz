@@ -1,0 +1,17 @@
+:: Explicit static types on functor parameters and return value
+environ
+ vocabularies NUMBERS, INT_1, ARYTM_3;
+ notations INT_1, XCMPLX_0;
+ requirements NUMERALS, ARITHM;
+
+begin
+
+definition
+  let unitPrice, quantity be Integer;
+  func lineTotal(unitPrice, quantity) -> Integer equals
+    unitPrice * quantity;
+  coherence;
+end;
+
+theorem
+  lineTotal(15, 3) = 45;

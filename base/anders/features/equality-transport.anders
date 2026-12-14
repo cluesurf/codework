@@ -1,0 +1,4 @@
+module equality_transport where
+
+def transportVec (n m : Nat) (eq : Path Nat n m) (v : Vec Int n) : Vec Int m :=
+  transp (<i> Vec Int (eq @ i)) 0 v

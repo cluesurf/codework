@@ -1,0 +1,14 @@
+\begin{zed}
+  base == 10 \\
+  next == base + 5
+\end{zed}
+
+\begin{schema}{Counter}
+  count : \nat
+\end{schema}
+
+\begin{schema}{Increment}
+  \Delta Counter
+\where
+  count' = count + 1
+\end{schema}

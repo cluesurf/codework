@@ -1,0 +1,5 @@
+-- Declarative KV operations access storage safely without raw pointers
+SELECT SUM(value) AS before_sum
+FROM kv
+WHERE key ^= "vec:";
+PUT "vec:3" = 40;

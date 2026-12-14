@@ -1,0 +1,7 @@
+module higher_order_functions where
+
+def applyTwice (f : Nat -> Nat) (value : Nat) : Nat :=
+  f (f value)
+
+def result : Nat :=
+  applyTwice (\(x : Nat) -> add x 3) 4

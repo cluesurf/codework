@@ -1,0 +1,17 @@
+procedure ProcessSteps;
+  fpar in ok1 Boolean, in ok2 Boolean;
+  returns Boolean;
+  dcl cleaned Boolean := false;
+  start;
+    decision not ok1;
+      (true): join cleanup;
+      (false):
+        decision not ok2;
+          (true): join cleanup;
+          (false): join cleanup;
+        enddecision;
+    enddecision;
+  cleanup:
+    task cleaned := true;
+    return cleaned;
+endprocedure ProcessSteps;

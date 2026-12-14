@@ -1,0 +1,13 @@
+dtmc
+
+const int temp = 22;
+// 2 = hot, 1 = mild, 0 = cold
+formula tier = temp >= 30 ? 2 : (temp >= 15 ? 1 : 0);
+
+label "hot"  = tier = 2;
+label "mild" = tier = 1;
+label "cold" = tier = 0;
+
+module weather
+  state : [0..2] init tier;
+endmodule

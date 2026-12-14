@@ -1,0 +1,7 @@
+Public Function LineTotal(unitPrice As Integer, quantity As Integer) As Integer
+  Return unitPrice * quantity
+End
+
+Public Sub Main()
+  Print LineTotal(15, 3)
+End

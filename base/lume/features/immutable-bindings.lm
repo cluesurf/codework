@@ -1,0 +1,12 @@
+fn nextServerPort() -> int
+{
+    port = 8080
+    nextPort = port + 1
+    // Direct mutation of an immutable binding is rejected by the compiler.
+    nextPort
+}
+
+fn main()
+{
+    print(nextServerPort())
+}

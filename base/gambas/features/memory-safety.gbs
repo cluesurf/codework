@@ -1,0 +1,15 @@
+Public Function SumValues(nums As Integer[]) As Integer
+  Dim total As Integer = 0
+  Dim value As Integer
+  For Each value In nums
+    total += value
+  Next
+  Return total
+End
+
+Public Sub Main()
+  Dim nums As Integer[] = [4, 6, 10]
+  Dim initial As Integer = SumValues(nums)
+  nums.Add(5)
+  Print initial; nums.Count
+End

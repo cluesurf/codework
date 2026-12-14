@@ -1,0 +1,4 @@
+-- Bounded acyclicity check over finite paths up to depth 4 (scope 4)
+A G (at_n0 -> !E (X at_n0 || X X at_n0 || X X X at_n0 || X X X X at_n0))
+-- Concrete cyclic counterexample witness within 4 transitions
+E F (at_n0 && X (at_n1 && X (at_n2 && X at_n0)))

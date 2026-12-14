@@ -1,0 +1,16 @@
+{
+  "objscript": "0.2",
+  "description": "Deterministic step-fuel limit traps runaway loops safely",
+  "limits": { "fuel": 500, "max_call_depth": 16 },
+  "params": { "n": "int" },
+  "returns": "int",
+  "body": [
+    { "let": "i", "mut": true, "value": 0 },
+    { "let": "total", "mut": true, "value": 0 },
+    { "while": { "op": "<", "left": { "ref": "i" }, "right": { "ref": "n" } }, "body": [
+      { "set": "total", "value": { "op": "+", "left": { "ref": "total" }, "right": { "ref": "i" } } },
+      { "set": "i", "value": { "op": "+", "left": { "ref": "i" }, "right": 1 } }
+    ] },
+    { "return": { "ref": "total" } }
+  ]
+}

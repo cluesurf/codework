@@ -1,0 +1,9 @@
+@prefix ex: <https://example.org/math/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Full-line comment describing the doubleValue function resource
+ex:doubleValue a ex:Function ;
+    ex:parameter "n" ;
+    ex:formula "2 * n" ; # Trailing line comment explaining multiplication by 2
+    ex:sampleInput 21 ;
+    ex:sampleOutput 42 . # Returns 2 * n = 42

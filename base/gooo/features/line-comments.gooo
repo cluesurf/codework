@@ -1,0 +1,9 @@
+// DoubleValue multiplies an integer by two using Gooo line comments
+activity DoubleValue(Integer) -> Integer
+  computes "return input * 2" // multiply input by 2
+  assembling {
+    choice "scale-factor" literal_select at "1"
+      intent "Return twice the input value."
+    case "7" -> "14"
+    attempts "2"
+}

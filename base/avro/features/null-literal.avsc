@@ -1,0 +1,9 @@
+{
+  "type": "record",
+  "name": "DisplayProfile",
+  "namespace": "users",
+  "fields": [
+    { "name": "nickname", "type": ["null", "string"], "default": null },
+    { "name": "guestFallback", "type": "string", "default": "guest" }
+  ]
+}

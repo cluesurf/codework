@@ -1,0 +1,7 @@
+nums = [10, 20, 30]
+valid = nums[2]
+assert(valid == 30)
+# Indexing nums[5] halts configuration with an index-out-of-bounds error
+index = 5
+safe_read = index < nums.length() ? nums[index] : -1
+assert(safe_read == -1)

@@ -1,0 +1,15 @@
+// Group salaries by department and filter groups with totalSalary > 200
+let salaries = [
+  { department: "Eng", salary: 100 },
+  { department: "Eng", salary: 140 },
+  { department: "Ops", salary: 90 },
+  { department: "Ops", salary: 110 }
+]
+let grouped = {
+  (salaries.*i.department): {
+    department: salaries.*i.department,
+    headcount: count(salaries.*i),
+    totalSalary: sum(salaries.*i.salary)
+  }
+}
+array(if (grouped.*d.totalSalary > 200) grouped.*d)

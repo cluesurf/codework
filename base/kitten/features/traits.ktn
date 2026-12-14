@@ -1,0 +1,15 @@
+type Article:
+  case article (List<Char>, Int32)
+
+trait summary<T> (T -> List<Char>)
+
+instance summary (Article -> List<Char>):
+  match:
+    case article (title, words):
+      title " (" cat words show cat " words)" cat
+
+define print_summary<T> (T -> +IO):
+  summary say
+
+define main (-> +IO):
+  "Concatenative Effects" 1200 article print_summary

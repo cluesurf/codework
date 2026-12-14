@@ -1,0 +1,13 @@
+procedure CircleArea;
+  fpar in radius Real;
+  returns Real;
+  start;
+    return 3.141592653589793 * radius * radius;
+endprocedure CircleArea;
+
+procedure FloatCheck;
+  dcl area Real;
+  start;
+    task area := call CircleArea(2.5);
+    return;
+endprocedure FloatCheck;

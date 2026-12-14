@@ -1,0 +1,11 @@
+Def recordSign(self, n, log)
+{
+  if n > 0 then
+    add(log, "pos");
+  elseif n = 0 then
+    add(log, "zero");
+  else
+    add(log, "neg");
+  endif;
+  ^log;
+}

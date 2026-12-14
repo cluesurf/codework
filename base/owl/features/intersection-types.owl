@@ -1,0 +1,16 @@
+Prefix(:=<https://example.org/people#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(<https://example.org/people>
+  Declaration(Class(:Named))
+  Declaration(Class(:Aged))
+  Declaration(Class(:BadgePerson))
+  Declaration(DataProperty(:name))
+  Declaration(DataProperty(:age))
+  EquivalentClasses(:BadgePerson ObjectIntersectionOf(:Named :Aged))
+  SubClassOf(:Named DataSomeValuesFrom(:name xsd:string))
+  SubClassOf(:Aged DataSomeValuesFrom(:age xsd:integer))
+  ClassAssertion(:BadgePerson :Ada)
+  DataPropertyAssertion(:name :Ada "Ada"^^xsd:string)
+  DataPropertyAssertion(:age :Ada "36"^^xsd:integer)
+)

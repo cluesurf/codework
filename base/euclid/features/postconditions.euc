@@ -1,0 +1,9 @@
+function AbsVal(x: SignedInt) returns result: SignedInt =
+  post result >= 0 and (result = x or result = -x)
+begin
+  if x < 0 then
+    result := -x
+  else
+    result := x
+  end if
+end AbsVal

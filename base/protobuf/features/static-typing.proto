@@ -1,0 +1,15 @@
+syntax = "proto3";
+package billing.v1;
+
+message LineTotalRequest {
+  int32 unit_price = 1;
+  int32 quantity = 2;
+}
+
+message LineTotalResponse {
+  int32 total = 1;
+}
+
+service BillingService {
+  rpc LineTotal(LineTotalRequest) returns (LineTotalResponse);
+}

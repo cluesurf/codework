@@ -1,0 +1,6 @@
+-- Clocked temporal assertion: ack must hold exactly 2 cycles after req
+A G (req -> A (X (X ack)))
+-- Passing trace witness: req rises and ack rises two cycles later
+E F (req && X (!ack && X ack))
+-- Failing trace witness: req rises while ack remains false two cycles later
+E F (req && X (X !ack))

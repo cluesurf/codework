@@ -1,0 +1,8 @@
+#(ds,SCALE,2)'
+#(ds,SCALED,(#(ml,V,#(cl,SCALE))))'
+#(ss,SCALED,V)'
+#(ds,WITH_SCALE_TEN,(#(ds,SAVED,#(cl,SCALE))#(ds,SCALE,10)#(ds,OUT,#(cl,SCALED,V))#(ds,SCALE,#(cl,SAVED))#(cl,OUT)))'
+#(ss,WITH_SCALE_TEN,V)'
+#(ps,#(cl,WITH_SCALE_TEN,4))'
+#(ps, and )'
+#(ps,#(cl,SCALED,4))'

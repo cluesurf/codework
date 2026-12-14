@@ -1,0 +1,8 @@
+program iterator_loops_demo;
+    words := ["ant", "bear", "cat"];
+    total := 0;
+    for word in words loop
+        total +:= #word;
+    end loop;
+    print(total);  $ prints 10
+end program iterator_loops_demo;

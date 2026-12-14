@@ -1,0 +1,4 @@
+# Quoted string literal with escaped quotes and trailing newline
+node GreetingText
+  output greeting = "Hello, \"world\"\n"
+  output hasLineFeed = endsWith(greeting, "\n")

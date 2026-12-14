@@ -1,0 +1,7 @@
+app Adder
+When
+  scenario add(a: int, b: int) -> int by=members
+    do return a + b
+  examples add
+    | a | b | expect |
+    | 2 | 3 | 5      |

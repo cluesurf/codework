@@ -1,0 +1,6 @@
+{% assign ok_divisor = 5 %}
+{% assign ok_value = 10 | divided_by: ok_divisor | plus: 5 %}
+{{ ok_value }}
+{% assign zero_divisor = 0 %}
+{% comment %}division by zero yields an inline Liquid error value{% endcomment %}
+{{ 10 | divided_by: zero_divisor | plus: 5 }}

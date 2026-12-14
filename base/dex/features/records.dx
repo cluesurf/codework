@@ -1,0 +1,9 @@
+struct Book =
+  title : String
+  pages : Int
+
+def formatBook (book: Book) : String =
+  book.title <> " (" <> show book.pages <> " pages)"
+
+sicp = Book "SICP" 657
+formatBook sicp

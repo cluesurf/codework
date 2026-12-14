@@ -1,0 +1,8 @@
+#lang attalambda
+
+; The leading #lang directive selects AttaLambda's custom reader and expander
+(def double-num x = (mul x 2))
+
+(def result = (double-num 7))
+(stdout (string-append (int-to-string result) "\n"))
+; prints 14

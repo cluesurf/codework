@@ -1,0 +1,9 @@
+SAGA chargeAndShip orderId UUID
+  STEP charge
+    LET status "charged"
+    CHECKPOINT status
+    COMPENSATE refund_order orderId
+  STEP ship
+    # Resumes directly here after a restart without re-running charge
+    LET finalStatus CONCAT charge.status "->shipped"
+    RETURN finalStatus

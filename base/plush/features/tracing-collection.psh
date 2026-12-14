@@ -1,0 +1,19 @@
+class Node {
+    init(self, label, next) {
+        self.label = label;
+        self.next = next;
+    }
+}
+
+fun build_chain() {
+    let tail = Node("tail", nil);
+    let middle = Node("middle", tail);
+    let orphan_a = Node("orphanA", nil);
+    let orphan_b = Node("orphanB", orphan_a);
+    orphan_a.next = orphan_b;
+    // orphan_a <-> orphan_b becomes unreachable on return and is reclaimed by GC
+    return Node("head", middle);
+}
+
+let head = build_chain();
+$println(head.label + " -> " + head.next.label + " -> " + head.next.next.label);

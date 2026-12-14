@@ -1,0 +1,6 @@
+def parityLabel n =
+  if (n mod 2 = 0) then "even" else "odd"
+
+theorem even_label:
+  |- parityLabel 8 = "even"
+  by refl

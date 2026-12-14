@@ -1,0 +1,7 @@
+* Classify numeric score into perfect, strong, passing, or retry
+CLASS  100 = PERFECT               // *WOT1 *   DONE
+       $1/HIGH = STRONG            // *WOT1 *   DONE
+       $1/PASS = PASSING           // *WOT1 *   DONE
+       $ = RETRY                   // *WOT1 *   DONE
+DONE   $ = 0                       //           *
+       END

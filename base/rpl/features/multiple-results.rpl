@@ -1,0 +1,11 @@
+@ Leave both quotient and remainder on the stack in one call
+<<
+  -> dividend divisor
+  <<
+    dividend divisor / IP  @ stack level 2: quotient (3)
+    dividend divisor MOD   @ stack level 1: remainder (2)
+  >>
+>>
+'DIVMOD' STO
+
+17 5 DIVMOD @ leaves 3 and 2 on the stack

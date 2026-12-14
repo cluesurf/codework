@@ -1,0 +1,12 @@
+#include "Halide.h"
+#include <cstdio>
+using namespace Halide;
+
+int main() {
+    Func hello("hello");
+    Var x("x");
+    hello(x) = print(x, "Hello, Ada!");
+    hello.compile_to_static_library("hello_native", {}, "hello_native");
+    std::puts("Hello, Ada!");
+    return 0;
+}

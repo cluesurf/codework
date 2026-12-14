@@ -1,0 +1,10 @@
+name: String Literals
+on: workflow_dispatch
+jobs:
+  check-greeting:
+    runs-on: ubuntu-latest
+    env:
+      GREETING: "Hello, \"world\"\n"
+    steps:
+      - name: Verify escaped quote and trailing newline
+        run: printf '%s' "$GREETING"

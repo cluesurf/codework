@@ -1,0 +1,13 @@
+-- Pass a bound routine into `apply_twice` and invoke it twice
+class HOF_DEMO is
+   add_three(x: INT): INT is return x + 3; end;
+
+   apply_twice(fn: ROUT{INT}: INT, value: INT): INT is
+      return fn.call(fn.call(value));
+   end;
+
+   main is
+      result: INT := apply_twice(bind(add_three(_)), 4);
+      #OUT + result + "\n"; -- prints 10
+   end;
+end;

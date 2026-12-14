@@ -1,0 +1,8 @@
+fn make_adder(step) {
+    return fn(x) {
+        return x + step
+    }
+}
+
+add_five = make_adder(5)
+print(add_five(7))

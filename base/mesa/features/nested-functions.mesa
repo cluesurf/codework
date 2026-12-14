@@ -1,0 +1,11 @@
+NestedDemo: PROGRAM =
+BEGIN
+  Hypotenuse: PUBLIC PROCEDURE [width, height: REAL] RETURNS [REAL] =
+  BEGIN
+    Square: PROCEDURE [value: REAL] RETURNS [REAL] =
+    BEGIN
+      RETURN [value * value];
+    END;
+    RETURN [RealFns.SqRt[Square[width] + Square[height]]];
+  END;
+END.

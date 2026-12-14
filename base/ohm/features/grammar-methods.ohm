@@ -1,0 +1,7 @@
+// Inheritable grammar rules parsing "host=localhost" into a match tree
+KeyVal {
+  TOP = pair
+  pair = key "=" value
+  key = letter alnum*
+  value = (~space any)+
+}

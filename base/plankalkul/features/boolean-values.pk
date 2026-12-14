@@ -1,0 +1,6 @@
+P1 checkFlags () => (R0[:0], R1[:0])
+  L => Z0[:0]   // isReady = true
+  0 => Z1[:0]   // hasError = false
+  Z0 & !Z1 => R0
+  !Z0 | Z1 => R1
+END

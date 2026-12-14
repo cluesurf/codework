@@ -1,0 +1,10 @@
+\documentclass{article}
+\newcommand{\DeclareCounter}[1]{%
+  \expandafter\newcount\csname counter_#1\endcsname
+  \csname counter_#1\endcsname=0
+}
+\DeclareCounter{hits}
+\advance\csname counter_hits\endcsname by 1
+\begin{document}
+Hits: \the\csname counter_hits\endcsname
+\end{document}

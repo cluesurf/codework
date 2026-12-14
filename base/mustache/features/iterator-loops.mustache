@@ -1,0 +1,7 @@
+{{! Iterate over words = ["ant", "bear", "cat"] using implicit {{.}} }}
+<ul>
+{{#words}}
+  <li>{{.}} ({{length}})</li>
+{{/words}}
+</ul>
+<p>Total length: {{totalLength}}</p>

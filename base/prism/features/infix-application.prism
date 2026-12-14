@@ -1,0 +1,12 @@
+dtmc
+
+const int a = 3;
+const int b = 12;
+
+// Infix arithmetic and relational operators alongside built-in mod
+formula divides = (mod(b, a) = 0);
+
+module divisibility
+  ok : bool init false;
+  [] !ok -> (ok' = divides);
+endmodule

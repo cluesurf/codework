@@ -1,0 +1,10 @@
+(: Fixed-width XML Schema integer types: 1-byte byte, 2-byte unsignedShort, 8-byte long :)
+declare variable $small as byte := byte(127);
+declare variable $port as unsignedShort := unsignedShort(65535);
+declare variable $counter as long := long(1000000000000);
+
+{
+  "small": { "value": $small, "bytes": 1 },
+  "port": { "value": $port, "bytes": 2 },
+  "counter": { "value": $counter, "bytes": 8 }
+}

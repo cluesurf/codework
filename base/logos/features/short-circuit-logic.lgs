@@ -1,0 +1,14 @@
+let probeCount = 0
+
+fn probeSideEffect() {
+  probeCount++
+  return true
+}
+
+fn safeDivides(divisor, dividend) {
+  return divisor != 0 && (dividend % divisor == 0)
+}
+
+let divides = safeDivides(0, 10)
+let skipped = true || probeSideEffect()
+print("${divides}, ${skipped}, ${probeCount}")

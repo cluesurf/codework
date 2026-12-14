@@ -1,0 +1,10 @@
+Def lexicalScopeDemo(self | base, addBase, caller)
+{
+  base := 10;
+  addBase := { using(x) x + base };
+  caller := { using(v | base)
+    base := 100;
+    eval(addBase, v);
+  };
+  ^eval(caller, 5);
+}

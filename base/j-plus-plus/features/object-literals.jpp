@@ -1,0 +1,8 @@
+let user = {
+    name: "Ada",
+    role: "admin",
+    greet: fn() { "Hello, Ada" }
+};
+
+let message = user.greet();
+{name: user.name, role: user.role, message: message}

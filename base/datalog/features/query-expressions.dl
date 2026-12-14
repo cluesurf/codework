@@ -1,0 +1,14 @@
+% Declarative relational query filtering department "Eng"
+employee("Ada", "Eng", 140).
+employee("Ben", "Ops", 95).
+employee("Cam", "Eng", 110).
+
+eng_employee(Name, Salary) :-
+    employee(Name, "Eng", Salary).
+
+outranks(HighName, LowName) :-
+    eng_employee(HighName, HighSal),
+    eng_employee(LowName, LowSal),
+    HighSal > LowSal.
+
+?- eng_employee(Name, Salary).

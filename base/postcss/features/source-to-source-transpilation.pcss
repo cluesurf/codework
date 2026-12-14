@@ -1,0 +1,12 @@
+/* Transpiled by postcss-preset-env to standard backwards-compatible CSS */
+@custom-media --compact (max-width: 48rem);
+
+.greet {
+  --name: "Ada";
+  &::after {
+    content: "Hello, " var(--name) "!";
+  }
+  @media (--compact) {
+    font-size: 0.95rem;
+  }
+}

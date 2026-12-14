@@ -1,0 +1,9 @@
+package example:net@0.1.0;
+
+interface ports {
+  parse-port: func(text: string) -> result<u16, string>;
+}
+
+world net-tools {
+  export ports;
+}

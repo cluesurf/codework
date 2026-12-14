@@ -1,0 +1,9 @@
+package packet
+
+// Packs version (3 bits), priority (2 bits), and active (1 bit) into 6 bits
+type PacketFlags
+{
+    version  bits(3)
+    priority bits(2)
+    active   bits(1)
+}

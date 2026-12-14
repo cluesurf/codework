@@ -1,0 +1,10 @@
+// LabVIEW G Block Diagram: bounds-checked array indexing
+SubVI readAt(Control(I32[]) nums, Control(I32) index) -> (Indicator(I32) value, Indicator(Bool) outOfBounds) {
+    I32 n = ArraySize(nums);
+    outOfBounds = Or(Less(index, 0), GreaterOrEqual(index, n));
+    // IndexArray returns default 0 on out-of-bounds; never reads invalid memory
+    value = IndexArray(nums, index);
+}
+
+(I32 ok, Bool err1)  = readAt([10, 20, 30], 2); // (30, FALSE)
+(I32 bad, Bool err2) = readAt([10, 20, 30], 5); // (0, TRUE)

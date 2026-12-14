@@ -1,0 +1,6 @@
+(: Stepped range progression 2, 4, 6, 8, 10 summed to 30 :)
+let $stepped := for $n in 1 to 5 return $n * 2
+return {
+  "values": [ $stepped ],
+  "sum": sum($stepped)
+}

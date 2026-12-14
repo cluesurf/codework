@@ -1,0 +1,12 @@
+Option Public
+Option Declare
+
+Function FirstEven(nums() As Long) As Long
+  ForAll item In nums
+    If (item Mod 2) = 0 Then
+      FirstEven = item
+      Exit Function
+    End If
+  End ForAll
+  FirstEven = -1
+End Function

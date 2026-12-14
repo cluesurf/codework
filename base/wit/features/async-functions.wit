@@ -1,0 +1,9 @@
+package example:async-demo@0.3.0;
+
+interface greetings {
+  fetch-greeting: async func(name: string) -> string;
+}
+
+world async-greeter {
+  export greetings;
+}

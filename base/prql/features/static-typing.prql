@@ -1,0 +1,6 @@
+let line_total = unit_price<int> quantity<int> -> unit_price * quantity
+
+from [{ unit_price = 15, quantity = 3 }]
+select {
+  total = line_total unit_price quantity,
+}

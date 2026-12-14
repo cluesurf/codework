@@ -1,0 +1,10 @@
+{curl 8.0 applet}
+
+{define-proc {make-adder step:int}:{proc-type {int}:int}
+    {return {proc {value:int}:int
+        {return value + step}
+    }}
+}
+
+{let add-five:{proc-type {int}:int} = {make-adder 5}}
+{value {add-five 7}}

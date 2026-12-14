@@ -1,0 +1,14 @@
+! Binary predicate using infix MOD and relational comparison
+DECLARE DEF divides
+
+PRINT divides(3, 12)
+PRINT divides(5, 12)
+END
+
+EXTERNAL FUNCTION divides(a, b)
+  IF MOD(b, a) = 0 THEN
+    LET divides = 1
+  ELSE
+    LET divides = 0
+  END IF
+END FUNCTION

@@ -1,0 +1,9 @@
+// Embeds verbatim Go statements inside the computes block bound to typed inputs
+activity AddFast(Integer, Integer) -> Integer
+  computes "sum := a + b; return sum"
+  assembling {
+    choice "sum-order" operand_order at "1"
+      intent "Add host integer parameters a and b inside embedded Go block."
+    case "19, 23" -> "42"
+    attempts "4"
+}

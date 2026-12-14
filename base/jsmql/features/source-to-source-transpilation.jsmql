@@ -1,0 +1,6 @@
+// JSMQL source transpiles directly to MongoDB MQL JSON:
+// [{ "$project": { "greeting": { "$concat": ["Hello, ", "$name", "!"] } } }]
+const greet = name => "Hello, " + name + "!";
+$$ = $$$.users
+  .filter({ name: "Ada" })
+  .map(u => ({ greeting: greet(u.name) }));

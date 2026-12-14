@@ -1,0 +1,11 @@
+/* Transpiled by gss-lang into target GLSL/WGSL shader source */
+@scene {
+  label#greet;
+}
+
+#greet {
+  --name: "Ada";
+  content: "Hello, " var(--name) "!";
+  translate: 0 1 0;
+  color: #e4e4e7;
+}

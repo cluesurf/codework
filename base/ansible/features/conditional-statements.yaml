@@ -1,0 +1,21 @@
+- name: Record sign into log using mutually exclusive when branches
+  hosts: localhost
+  gather_facts: false
+  vars:
+    n: 5
+    log: []
+  tasks:
+    - name: Append pos when n > 0
+      ansible.builtin.set_fact:
+        log: "{{ log + ['pos'] }}"
+      when: n > 0
+
+    - name: Append zero when n == 0
+      ansible.builtin.set_fact:
+        log: "{{ log + ['zero'] }}"
+      when: n == 0
+
+    - name: Append neg when n < 0
+      ansible.builtin.set_fact:
+        log: "{{ log + ['neg'] }}"
+      when: n < 0

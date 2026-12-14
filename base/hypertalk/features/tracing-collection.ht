@@ -1,0 +1,7 @@
+function buildReachable
+  put "head -> middle -> tail" into chain
+  put "orphanB" into orphanA
+  put "orphanA" into orphanB
+  -- Local unreachable bindings are reclaimed when the handler returns
+  return chain
+end buildReachable

@@ -1,0 +1,16 @@
+{
+  "schema_version": "x07.x07ast@0.4.0",
+  "kind": "entry",
+  "module_id": "main",
+  "imports": [],
+  "decls": [
+    {
+      "kind": "defn",
+      "name": "main.compute_scaled",
+      "params": [{ "name": "a", "ty": "i32" }, { "name": "b", "ty": "i32" }, { "name": "c", "ty": "i32" }],
+      "result": "i32",
+      "body": ["*", ["+", "a", "b"], "c"]
+    }
+  ],
+  "solve": ["main.compute_scaled", 3, 4, 5]
+}

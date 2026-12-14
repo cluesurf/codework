@@ -1,0 +1,8 @@
+# Plain bindings stay immutable while mutable state is explicit
+node BindingDemo
+  base = 10
+  next = base + 5
+  mutable counter = 0
+  update counter = counter + 1
+  update counter = counter + 1
+  output summary = [base, next, counter]

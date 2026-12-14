@@ -1,0 +1,4 @@
+# Canonical formatting emitted deterministically by `promtool promql format`
+sum by (route) (
+  rate(http_requests_total{handler="greet"}[5m])
+)

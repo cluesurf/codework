@@ -1,0 +1,10 @@
+declaration scope PositiveRatio:
+  input numerator content integer
+  input denominator content integer
+  output quotient content decimal
+
+scope PositiveRatio:
+  # Aborts execution with an assertion error if denominator <= 0
+  assertion denominator > 0
+  definition quotient equals
+    decimal of numerator / decimal of denominator

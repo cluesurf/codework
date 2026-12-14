@@ -1,0 +1,17 @@
+\documentclass{article}
+\ExplSyntaxOn
+\keys_define:nn { connect }
+  {
+    host .tl_set:N = \l_conn_host_tl,
+    port .tl_set:N = \l_conn_port_tl,
+    tls  .bool_set:N = \l_conn_tls_bool,
+  }
+\NewDocumentCommand{\connect}{ m }
+  {
+    \keys_set:nn { connect } { #1 }
+    \bool_if:NTF \l_conn_tls_bool { https } { http } ://\l_conn_host_tl :\l_conn_port_tl
+  }
+\ExplSyntaxOff
+\begin{document}
+\connect{tls=true, port=443, host=example.com}
+\end{document}

@@ -1,0 +1,16 @@
+syntax = "proto3";
+package lists.v1;
+
+message Empty {}
+
+message Cons {
+  int32 head = 1;
+  IntList tail = 2;
+}
+
+message IntList {
+  oneof node {
+    Empty empty = 1;
+    Cons cons = 2;
+  }
+}

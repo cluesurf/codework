@@ -1,0 +1,9 @@
+* Single-quoted string with doubled quote escape and hex line feed
+DEFINE WS-GREETING W 16 A VALUE 'Hello, "world"'
+DEFINE WS-LF       W 1 A  VALUE X'0A'
+DEFINE WS-LINE     W 17 A
+
+JOB INPUT NULL
+  WS-LINE = WS-GREETING
+  DISPLAY WS-GREETING WS-LF
+  STOP

@@ -1,0 +1,10 @@
+# Inspected by OWL language servers for IRI hover, axiom diagnostics, and jump-to-definition
+Prefix(:=<https://example.org/greet#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(<https://example.org/greet>
+  Declaration(DataProperty(:greet))
+  AnnotationAssertion(rdfs:label :greet "greet(name)"^^xsd:string)
+  DataPropertyRange(:greet xsd:string)
+)

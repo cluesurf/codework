@@ -1,0 +1,9 @@
+Def halvings(self, n | steps)
+{
+  steps := 0;
+  loop while n > 1;
+    n := n / 2;
+    steps := steps + 1;
+  endloop;
+  ^steps;
+}

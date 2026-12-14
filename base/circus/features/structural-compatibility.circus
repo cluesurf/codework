@@ -1,0 +1,15 @@
+\begin{schema}{Labeled}
+  label : \seq \CHAR
+\end{schema}
+\begin{schema}{Product}
+  label : \seq \CHAR \\
+  price : \nat
+\end{schema}
+\begin{axdef}
+  printLabel : Labeled \fun \seq \CHAR
+\where
+  \forall item : Labeled @ printLabel(item) = item.label
+\end{axdef}
+\begin{zed}
+  teaLabel == printLabel(\lblot label == "Tea", price == 5 \rblot \hide (price))
+\end{zed}

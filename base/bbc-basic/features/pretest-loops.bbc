@@ -1,0 +1,12 @@
+PRINT FNhalvings(16)
+PRINT FNhalvings(1)
+END
+
+DEF FNhalvings(n%)
+LOCAL count%
+count% = 0
+WHILE n% > 1
+  n% = n% DIV 2
+  count% = count% + 1
+ENDWHILE
+=count%

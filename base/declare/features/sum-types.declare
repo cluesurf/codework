@@ -1,0 +1,16 @@
+View ShapeAreaView [
+    width = 300,
+    height = 48,
+
+    area(shape: { kind: "circle"; radius: number } | { kind: "rectangle"; width: number; height: number }): number {
+        if (shape.kind === "circle") {
+            return Math.PI * shape.radius * shape.radius
+        }
+        return shape.width * shape.height
+    },
+
+    cArea: number = { area({ kind: "circle", radius: 2.0 }) },
+    rArea: number = { area({ kind: "rectangle", width: 3.0, height: 4.0 }) },
+
+    Text [ x = center, y = center, text = { `${cArea.toFixed(5)} / ${rArea.toFixed(1)}` } ]
+]

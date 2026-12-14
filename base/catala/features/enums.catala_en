@@ -1,0 +1,12 @@
+declaration enumeration TrafficLight:
+  -- Red
+  -- Yellow
+  -- Green
+
+declaration next_light content TrafficLight
+  depends on light content TrafficLight
+  equals
+    match light with pattern
+    -- Red: Green
+    -- Green: Yellow
+    -- Yellow: Red

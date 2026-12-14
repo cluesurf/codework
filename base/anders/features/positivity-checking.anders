@@ -1,0 +1,8 @@
+module positivity_checking where
+
+-- Strictly positive inductive definition: accepted
+data Tree (A : U) : U :=
+  | node (x : A) (children : List (Tree A))
+
+-- Contravariant self-reference is rejected by positivity checking:
+-- data Bad : U := wrap (f : Bad -> Bool)

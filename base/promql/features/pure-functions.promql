@@ -1,0 +1,6 @@
+# PromQL queries are strictly pure and read-only with zero side effects
+(
+  (input_a * input_a)
+  +
+  (input_b * input_b)
+)

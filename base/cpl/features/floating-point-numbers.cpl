@@ -1,0 +1,10 @@
+real function CircleArea[real radius] =
+  3.141592653589793 * radius * radius
+
+let Start() be
+§
+  real area = CircleArea[2.5] || 19.634954084936208
+  real overflow = 1.0 / 0.0
+  real invalid = 0.0 / 0.0
+  Boolean nanSelf = (invalid = invalid) || false
+§

@@ -1,0 +1,9 @@
+syntax if _ then _ else _
+
+rule ifTrue:
+  ----------------------------
+  |- if true then x else y = x
+
+theorem mixfix_cond:
+  |- if true then 10 else 20 = 10
+  by ifTrue

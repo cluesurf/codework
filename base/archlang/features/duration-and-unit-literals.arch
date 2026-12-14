@@ -1,0 +1,10 @@
+# Physical length unit declaration governs every coordinate and dimension
+plan "Unit Scale Studio" {
+  units mm
+  grid 50
+  scale 1:50
+
+  wall exterior thickness 200 { (0,0) (5000,0) (5000,4000) (0,4000) close }
+  room id=r_main at (0,0) size 5000x4000 label "5000mm x 4000mm" uses studio
+  dim (0,4100)->(5000,4100) offset 400 text "5000 mm"
+}

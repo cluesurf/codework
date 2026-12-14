@@ -1,0 +1,9 @@
+StringDemo: PROGRAM =
+BEGIN
+  Main: PROCEDURE =
+  BEGIN
+    greeting: STRING <- "Hello, \"world\"\n";
+    len: CARDINAL <- greeting.length;
+    lastChar: CHARACTER <- greeting[len - 1];
+  END;
+END.

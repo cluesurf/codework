@@ -1,0 +1,6 @@
+# Explicit fixed-width integer encodings (1, 2, and 8 byte payloads)
+83                               # fixmap (3 entries)
+  a5 736d616c6c  d0 7f           # "small":   int 8  = 127 (1-byte payload)
+  a4 706f7274    cd ffff         # "port":    uint 16 = 65535 (2-byte payload)
+  a7 636f756e746572
+    d3 000000e8d4a51000          # "counter": int 64  = 1000000000000 (8-byte payload)

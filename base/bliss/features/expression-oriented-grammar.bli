@@ -1,0 +1,11 @@
+MODULE expr_mod (IDENT = '1.0') =
+BEGIN
+  GLOBAL ROUTINE parity_label (n) =
+  BEGIN
+    BIND label = IF (.n MOD 2) EQL 0
+                 THEN UPLIT(%ASCIZ 'even')
+                 ELSE UPLIT(%ASCIZ 'odd');
+    label
+  END;
+END
+ELUDOM

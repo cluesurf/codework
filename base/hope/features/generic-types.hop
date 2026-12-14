@@ -1,0 +1,10 @@
+typevar alpha;
+dec first_or_default : list alpha # alpha -> alpha;
+--- first_or_default ([], fallback) <= fallback;
+--- first_or_default (head :: _, _) <= head;
+
+dec first_num : num;
+--- first_num <= first_or_default ([10, 20], 0);
+
+dec first_str : list char;
+--- first_str <= first_or_default ([], "none");

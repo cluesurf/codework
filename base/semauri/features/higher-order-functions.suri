@@ -1,0 +1,9 @@
+# Pass a unary function into a higher-order helper.
+define function apply_twice taking fn as function(integer) to integer, value as integer returning integer:
+  let once be invoke fn to value.
+  return invoke fn to once.
+end.
+
+let add_three be function taking x as integer to (x plus 3).
+let result be invoke apply_twice to (add_three, 4).
+assert result is equal to 10.

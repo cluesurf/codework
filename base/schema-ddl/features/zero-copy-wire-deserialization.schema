@@ -1,0 +1,8 @@
+package telemetry
+
+// Fixed-width record layout for direct offset reads over a byte slice
+type MetricSample
+{
+    id    uint64
+    value float64
+}

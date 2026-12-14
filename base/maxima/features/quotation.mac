@@ -1,0 +1,5 @@
+form : '(1 + 2);
+operator_sym : op(form);
+operands : args(form);
+element_count : 1 + length(operands);
+disp(form, operator_sym, element_count);

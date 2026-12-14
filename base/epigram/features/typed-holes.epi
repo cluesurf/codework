@@ -1,0 +1,4 @@
+-- Leaving a typed hole `?hole` reports expected type Nat and context f, x
+let applyTwice (f : Nat -> Nat) (x : Nat) : Nat
+  applyTwice f x => f ?hole
+-- Elaborator goal: ?hole : Nat  with  f : Nat -> Nat, x : Nat

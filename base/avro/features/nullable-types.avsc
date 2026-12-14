@@ -1,0 +1,14 @@
+{
+  "protocol": "Directory",
+  "namespace": "users",
+  "messages": {
+    "findNick": {
+      "request": [{ "name": "id", "type": "int" }],
+      "response": ["null", "string"]
+    },
+    "nickLength": {
+      "request": [{ "name": "id", "type": "int" }],
+      "response": "int"
+    }
+  }
+}

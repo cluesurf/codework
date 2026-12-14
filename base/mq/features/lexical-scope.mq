@@ -1,0 +1,8 @@
+# add_base resolves `base` from its defining scope rather than the caller's scope
+let base = 10
+| def add_base(x): x + base end
+| def caller():
+    let base = 100
+    | add_base(5)
+  end
+| caller()

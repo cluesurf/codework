@@ -1,0 +1,7 @@
+@ First-class program quotation pushed as data and invoked with EVAL
+<<
+  6
+  << 2 * 1 + >>
+  EVAL @ executes quotation against 6 -> leaves 13
+>>
+EVAL

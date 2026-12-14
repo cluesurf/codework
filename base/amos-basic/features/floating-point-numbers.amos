@@ -1,0 +1,10 @@
+Rem Floating-point (#) arithmetic and division-by-zero trapping
+CIRCLE_AREA[2.5]
+Print Param#
+Trap Inf#=1.0/0.0
+If Errtrap Then Print "overflow error";Errtrap
+End
+
+Procedure CIRCLE_AREA[Radius#]
+   Area#=3.141592653589793*Radius#*Radius#
+End Proc[Area#]

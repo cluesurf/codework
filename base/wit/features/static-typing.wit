@@ -1,0 +1,9 @@
+package example:billing@0.1.0;
+
+interface pricing {
+  line-total: func(unit-price: s32, quantity: s32) -> s32;
+}
+
+world calculator {
+  export pricing;
+}

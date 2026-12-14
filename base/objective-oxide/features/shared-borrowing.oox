@@ -1,0 +1,11 @@
+fn addShared(left: &Int, right: &Int) -> Int {
+    return *left + *right;
+}
+
+fn main() {
+    let mut score = 10;
+    let refA = &score;
+    let refB = &score;
+    let doubled = addShared(refA, refB);
+    println(doubled);
+}

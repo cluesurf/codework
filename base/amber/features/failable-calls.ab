@@ -1,0 +1,16 @@
+fun find_score(keys: [Text], values: [Num], target: Text): Num? {
+    for idx, key in keys {
+        if key == target {
+            return values[idx]
+        }
+    }
+    fail 1
+}
+
+main {
+    let score = find_score(["ada", "grace"], [98, 99], "ada") failed {
+        echo "Score missing"
+        exit 1
+    }
+    echo score
+}

@@ -1,0 +1,6 @@
+module universe_polymorphism where
+
+def id (l : Level) (A : U l) (x : A) : A := x
+
+def onNat : Nat := id 0 Nat 42
+def onType : U 0 := id 1 (U 0) Nat

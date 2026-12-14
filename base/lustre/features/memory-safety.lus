@@ -1,0 +1,5 @@
+-- Fixed-size static arrays require zero pointers and zero GC
+function sum_four(values: int^4) returns (total: int);
+let
+  total = values[0] + values[1] + values[2] + values[3];
+tel

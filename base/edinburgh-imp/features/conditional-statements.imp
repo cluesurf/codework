@@ -1,0 +1,17 @@
+%begin
+  %routine recordSign(%integer n, %string(63)%name log)
+    %if n > 0 %then %start
+      log = log . "pos "
+    %finish %else %if n = 0 %then %start
+      log = log . "zero "
+    %finish %else %start
+      log = log . "neg "
+    %finish
+  %end
+
+  %string(63) log
+  log = ""
+  recordSign(5, log); recordSign(0, log); recordSign(-3, log)
+  printstring(log)
+  newline
+%endofprogram

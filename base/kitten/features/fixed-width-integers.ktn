@@ -1,0 +1,8 @@
+define main (-> +IO):
+  127i8 -> small;
+  65535u16 -> port;
+  1000000000000i64 -> counter;
+  small show say
+  port show say
+  counter show say
+  // Guaranteed widths: Int8 = 1 byte, UInt16 = 2 bytes, Int64 = 8 bytes.

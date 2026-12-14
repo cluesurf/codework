@@ -1,0 +1,6 @@
+#(ds,ITEMS,(10,20,30,))'
+#(ds,SUM_REST,(#(ds,H,#(in,ITEMS,(,),done))#(eq,#(cl,H),done,0,(#(ad,#(cl,H),#(cl,SUM_REST))))))'
+#(ds,TOTAL,#(cl,SUM_REST))'
+#(cr,ITEMS)'
+#(ds,ITEMS,(10,20,30,40,))'
+#(ps,#(cl,TOTAL))'

@@ -1,0 +1,6 @@
+import CompactStandardLibrary;
+
+export pure circuit positiveRatio(numerator: Uint<64>, denominator: Uint<64>): Uint<64> {
+  assert(denominator > 0, "denominator must be positive");
+  return numerator / denominator;
+}

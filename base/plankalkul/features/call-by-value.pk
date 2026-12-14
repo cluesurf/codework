@@ -1,0 +1,10 @@
+P1 addTenLocally (V0[:32.0]) => R0[:32.0]
+  V0 + 10 => V0
+  V0 => R0
+END
+
+P2 caller () => (R0[:32.0], R1[:32.0])
+  50 => Z0[:32.0]
+  addTenLocally(Z0) => R0
+  Z0 => R1
+END

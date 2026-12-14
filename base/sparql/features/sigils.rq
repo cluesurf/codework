@@ -1,0 +1,7 @@
+SELECT ($count + COUNT(?score) AS ?total) WHERE {
+  VALUES $count { 2 }
+  VALUES ?score { 10 20 }
+  VALUES $active { 1 }
+  FILTER($active = 1)
+}
+GROUP BY $count

@@ -1,0 +1,6 @@
+\begin{zed}
+  port == 8080 \\
+  nextPort == port + 1
+\end{zed}
+
+% Redeclaring port == 9090 in the same section is rejected by the Z typechecker.

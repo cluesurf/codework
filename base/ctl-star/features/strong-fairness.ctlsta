@@ -1,0 +1,6 @@
+-- Strong fairness SF(Enter): if Enter is enabled infinitely often, it eventually executes
+A (
+  (G F enabled_Enter -> G F taken_Enter)
+  -> F (state = in_cs)
+)
+A G (waiting -> A ((G F enabled_Enter -> G F taken_Enter) -> F (state = in_cs)))

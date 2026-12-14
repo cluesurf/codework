@@ -1,0 +1,5 @@
+module cubical_paths where
+
+def funExt (A B : U) (f g : A -> B)
+  (h : (x : A) -> Path B (f x) (g x)) : Path (A -> B) f g :=
+  <i> \(x : A) -> (h x) @ i

@@ -1,0 +1,8 @@
+* Easytrieve identifiers fold case to the same storage field
+DEFINE TotalCount W 4 B 0 VALUE 0
+
+JOB INPUT NULL
+  totalcount = totalcount + 1
+  totalcount = totalcount + 1
+  DISPLAY TOTALCOUNT
+  STOP

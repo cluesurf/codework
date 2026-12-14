@@ -1,0 +1,11 @@
+pub fn main() -> i64 {
+    let values = [1, 2, 3];
+    let mut total = 0;
+    let mut i: usize = 0;
+    while i < 3 {
+        let doubled = values[i] * 2;
+        total += doubled;
+        i += 1;
+    }
+    total
+}

@@ -1,0 +1,12 @@
+syntype Int8 = Integer constants -128:127 endsyntype;
+syntype UInt16 = Integer constants 0:65535 endsyntype;
+syntype Int64 = Integer constants -9223372036854775808:9223372036854775807 endsyntype;
+
+procedure FixedWidths;
+  dcl small Int8 := 127;
+  dcl port UInt16 := 65535;
+  dcl counter Int64 := 1000000000000;
+  dcl bytes8 Integer := 1, bytes16 Integer := 2, bytes64 Integer := 8;
+  start;
+    return;
+endprocedure FixedWidths;

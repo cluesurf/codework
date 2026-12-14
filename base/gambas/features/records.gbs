@@ -1,0 +1,15 @@
+Public Struct Book
+  Title As String
+  Pages As Integer
+End Struct
+
+Public Function Summarize(item As Book) As String
+  Return item.Title & " (" & CStr(item.Pages) & " pages)"
+End
+
+Public Sub Main()
+  Dim book As New Book
+  book.Title = "SICP"
+  book.Pages = 657
+  Print Summarize(book)
+End

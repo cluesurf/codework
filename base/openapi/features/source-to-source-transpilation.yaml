@@ -1,0 +1,19 @@
+openapi: 3.1.0
+info:
+  title: Greeter Transpilation Spec
+  version: 1.0.0
+paths:
+  /greet:
+    get:
+      operationId: greet
+      parameters:
+        - name: name
+          in: query
+          required: true
+          schema: { type: string, example: Ada }
+      responses:
+        "200":
+          description: Transpiled into typed TypeScript or C client code
+          content:
+            text/plain:
+              schema: { type: string, example: "Hello, Ada!" }

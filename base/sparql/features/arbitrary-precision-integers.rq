@@ -1,0 +1,6 @@
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?twoTo100 ?fact30 WHERE {
+  BIND(1024 * 1024 * 1024 * 1024 * 1024 AS ?twoTo50)
+  BIND(?twoTo50 * ?twoTo50 AS ?twoTo100)
+  BIND(2432902008176640000 * 21 * 22 * 23 * 24 * 25 * 26 * 27 * 28 * 29 * 30 AS ?fact30)
+}

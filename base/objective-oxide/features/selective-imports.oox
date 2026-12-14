@@ -1,0 +1,9 @@
+import { min, max } from stats;
+
+fn main() {
+    let lowest = min(3, 7);
+    let highest = max(3, 7);
+    // abs(-3) is not imported and produces an unbound-name error
+    println(lowest);
+    println(highest);
+}

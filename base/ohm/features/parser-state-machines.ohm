@@ -1,0 +1,11 @@
+// Packet header state transitions branching on EtherType 0x0800
+PacketParser {
+  Start = MacAddr MacAddr NextState
+  NextState
+    = "0x0800" ParseIpv4  -- toIpv4
+    | EtherType Accept    -- toAccept
+  ParseIpv4 = "ipv4(" hexDigit+ ")"
+  Accept = (~end any)*
+  EtherType = "0x" hexDigit hexDigit hexDigit hexDigit
+  MacAddr = hexDigit+
+}

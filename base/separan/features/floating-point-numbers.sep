@@ -1,0 +1,10 @@
+SEP:float_demo
+  func circleArea(radius) :area_fn
+    return 3.141592653589793 * radius * radius
+  endfunc:area_fn
+
+  area = circleArea(2.5)
+  posInf = 1.0 / 0.0
+  notNum = 0.0 / 0.0
+  print [area, posInf, notNum != notNum]
+END_SEP:float_demo

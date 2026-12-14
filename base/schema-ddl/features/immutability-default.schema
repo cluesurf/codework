@@ -1,0 +1,12 @@
+package bindings
+
+// Schema constants and field bounds are immutable compile-time declarations
+const Base = 10
+const Next = 15
+
+type CounterState
+{
+    base    int32  | min = Base, max = Base
+    next    int32  | min = Next, max = Next
+    counter uint32 | min = 0, max = 100
+}

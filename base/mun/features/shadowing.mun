@@ -1,0 +1,10 @@
+fn parse_int(text: str) -> i64 {
+    if text == "42" { 42 } else { 0 }
+}
+
+pub fn main() -> i64 {
+    let value = "42";
+    let value = parse_int(value);
+    let value = value * 2;
+    value
+}

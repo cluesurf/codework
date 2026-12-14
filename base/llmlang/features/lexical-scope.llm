@@ -1,0 +1,9 @@
+// addBase captures outer lexical binding base = 10
+= base 10
+
+: addBase x:i64 -> i64
+    + $ ^0 $ base
+
+: main
+    = base 100
+    @ addBase 5

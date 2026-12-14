@@ -1,0 +1,6 @@
+{% capture nl %}
+{% endcapture %}
+{% assign greeting = 'Hello, "world"' | append: nl %}
+{% assign has_quote = greeting | split: '"' | size %}
+{{ greeting }}
+length={{ greeting.size }} quotes={{ has_quote | minus: 1 }}

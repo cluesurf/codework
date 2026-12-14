@@ -1,0 +1,10 @@
+# Object types may reference themselves directly for recursive trees and lists.
+type IntList {
+  head: Int!
+  tail: IntList
+}
+
+type Query {
+  sampleList: IntList
+  sumList(root: ID!): Int!
+}

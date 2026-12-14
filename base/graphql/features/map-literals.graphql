@@ -1,0 +1,13 @@
+input PortMap {
+  http: Int!
+  https: Int!
+  ssh: Int!
+}
+
+type Query {
+  lookupPort(ports: PortMap!, key: String!): Int!
+}
+
+query LookupHttps {
+  lookupPort(ports: { http: 80, https: 443, ssh: 22 }, key: "https")
+}

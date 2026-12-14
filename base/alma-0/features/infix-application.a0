@@ -1,0 +1,10 @@
+MODULE InfixApplication;
+PROCEDURE Divides(a, b: INTEGER): BOOLEAN;
+BEGIN
+  RETURN (b MOD a) = 0
+END Divides;
+BEGIN
+  WRITE((12 MOD 3) = 0);
+  WRITE(Divides(3, 12));
+  WRITELN
+END InfixApplication.

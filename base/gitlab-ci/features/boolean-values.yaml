@@ -1,0 +1,14 @@
+spec:
+  inputs:
+    is_ready:
+      type: boolean
+      default: true
+    has_error:
+      type: boolean
+      default: false
+---
+check-flags:
+  rules:
+    - if: '"$[[ inputs.is_ready ]]" == "true" && "$[[ inputs.has_error ]]" == "false"'
+  script:
+    - echo "ready"

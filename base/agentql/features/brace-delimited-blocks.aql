@@ -1,0 +1,10 @@
+{
+  clamp_widget {
+    value
+    bounds {
+      low
+      high
+    }
+    clamped_value(low when value < low, high when value > high, else value)
+  }
+}

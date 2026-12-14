@@ -1,0 +1,4 @@
+# Declarative inner join matching people and departments on department_id
+person_info
+  * on(department_id) group_left(department_name)
+department_info

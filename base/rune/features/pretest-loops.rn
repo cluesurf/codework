@@ -1,0 +1,14 @@
+fn halvings(n: int) -> int {
+  let value = n;
+  let steps = 0;
+  while (value > 1) {
+    value = value / 2;
+    steps = steps + 1;
+  }
+  return steps;
+}
+
+export fn main() -> int {
+  println("{} {}", halvings(1), halvings(16));
+  return 0;
+}

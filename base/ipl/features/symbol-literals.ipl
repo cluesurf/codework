@@ -1,0 +1,12 @@
+; Interned regional symbols compared by identity via J2
+R1    10  SRDY  0000   ; left = ready
+      20  W0    0000
+      10  SRDY  0000   ; right = ready
+      20  W1    0000
+      11  W0    0000
+      11  W1    0000
+      J2        0000   ; Identity test: H5 = +
+      11  W0    0000
+      10  SPSD  0000   ; Compare against distinct symbol paused
+      J2        0000   ; Identity test: H5 = -
+      J0        0000

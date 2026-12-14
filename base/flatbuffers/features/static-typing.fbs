@@ -1,0 +1,14 @@
+namespace Billing;
+
+table LineTotalRequest {
+  unit_price: int32;
+  quantity: int32;
+}
+
+table LineTotalResponse {
+  total: int64;
+}
+
+rpc_service Calculator {
+  LineTotal(LineTotalRequest): LineTotalResponse;
+}

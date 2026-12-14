@@ -1,0 +1,11 @@
+extern _abs
+
+; Invoke external libc abs(-42) -> 42 and abs(17) -> 17
+call_abs_demo:
+    ld hl, -42
+    call _abs           ; HL = 42
+    push hl
+    ld hl, 17
+    call _abs           ; HL = 17
+    pop de              ; DE = 42, HL = 17
+    ret

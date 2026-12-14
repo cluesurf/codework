@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:sh="http://www.w3.org/ns/shacl#"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+    xmlns:ex="https://example.org/invoice#">
+  <sh:NodeShape rdf:about="https://example.org/invoice#InvoiceShape">
+    <sh:targetClass rdf:resource="https://example.org/invoice#Invoice"/>
+    <sh:property>
+      <sh:PropertyShape sh:path="https://example.org/invoice#id" sh:datatype="http://www.w3.org/2001/XMLSchema#string" sh:minCount="1"/>
+    </sh:property>
+    <sh:property>
+      <sh:PropertyShape sh:path="https://example.org/invoice#item" sh:datatype="http://www.w3.org/2001/XMLSchema#decimal" sh:minCount="1"/>
+    </sh:property>
+  </sh:NodeShape>
+</rdf:RDF>

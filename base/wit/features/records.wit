@@ -1,0 +1,14 @@
+package example:library@0.1.0;
+
+interface books {
+  record book {
+    title: string,
+    pages: u32,
+  }
+
+  summarize: func(item: book) -> string;
+}
+
+world library-service {
+  export books;
+}

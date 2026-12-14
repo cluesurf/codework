@@ -1,0 +1,12 @@
+declaration square_sum content integer
+  depends on
+    a content integer,
+    b content integer
+  equals a * a + b * b
+
+declaration scope PureCheck:
+  output result content integer
+
+scope PureCheck:
+  # Catala has no I/O or global mutation; identical inputs always match
+  definition result equals square_sum of (3, 4)

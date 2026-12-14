@@ -1,0 +1,22 @@
+{
+  "objscript": "0.2",
+  "description": "Anonymous closure returned by makeAdder captures step",
+  "functions": {
+    "makeAdder": {
+      "params": { "step": "int" },
+      "returns": "fn(int) -> int",
+      "body": [
+        { "return": { "fn": {
+          "params": { "x": "int" },
+          "returns": "int",
+          "body": [{ "return": { "op": "+", "left": { "ref": "x" }, "right": { "ref": "step" } } }]
+        } } }
+      ]
+    }
+  },
+  "returns": "int",
+  "body": [
+    { "let": "addFive", "value": { "call": "makeAdder", "args": { "step": 5 } } },
+    { "return": { "apply": { "ref": "addFive" }, "args": { "x": 7 } } }
+  ]
+}

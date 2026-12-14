@@ -1,0 +1,13 @@
+# Built and validated via npm CLI package @chanmeng666/archlang
+plan "hello-demo" {
+  units mm
+  grid 50
+  scale 1:50
+
+  wall exterior thickness 200 { (0,0) (4000,0) (4000,3000) (0,3000) close }
+  room id=r_demo at (0,0) size 4000x3000 label "hello-demo" uses studio
+  title {
+    project "hello-demo"
+    drawn_by "Ada"
+  }
+}

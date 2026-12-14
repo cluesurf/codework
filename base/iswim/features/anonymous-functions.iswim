@@ -1,0 +1,7 @@
+let
+  makeAdder step =
+    \x. x + step
+in
+  let addFive = makeAdder 5
+  in
+    addFive 7

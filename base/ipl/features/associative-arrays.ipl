@@ -1,0 +1,17 @@
+; IPL-V description list (associative table) via J11 and J10
+R1    10  N95   0000
+      10  SADA  0000
+      10  D1    0000
+      J11       0000   ; scores["ada"] = 95
+      10  N88   0000
+      10  SLIN  0000
+      10  D1    0000
+      J11       0000   ; scores["lin"] = 88
+      10  N92   0000
+      10  SLIN  0000
+      10  D1    0000
+      J11       0000   ; Update scores["lin"] = 92
+      10  SLIN  0000
+      10  D1    0000
+      J10       0000   ; Lookup scores["lin"] -> 92
+      J0        0000

@@ -1,0 +1,8 @@
+(: Inline JSON object literal holding data fields and a callable method :)
+let $user := {
+  "name": "Ada",
+  "role": "admin",
+  "greet": function() as string { "Hello, Ada" }
+}
+let $greet := $user.greet
+return $greet()

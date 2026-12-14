@@ -1,0 +1,13 @@
+func sumNonZero(items) {
+    dec total = 0
+    for item in items {
+        if (item == 0) {
+            ;
+        } else {
+            flux total = total + item
+        }
+    }
+    return total
+}
+
+stdout(sumNonZero([3, 0, 4, 0, 5]))

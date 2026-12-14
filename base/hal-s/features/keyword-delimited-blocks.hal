@@ -1,0 +1,17 @@
+C Keyword-delimited function and conditional blocks in HAL/S
+  CLASSIFY_SIGN:
+  FUNCTION(N) CHARACTER(10);
+    DECLARE N INTEGER;
+    IF N > 0 THEN
+      DO;
+        RETURN 'positive';
+      END;
+    ELSE IF N < 0 THEN
+      DO;
+        RETURN 'negative';
+      END;
+    ELSE
+      DO;
+        RETURN 'zero';
+      END;
+  CLOSE CLASSIFY_SIGN;

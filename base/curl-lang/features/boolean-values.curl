@@ -1,0 +1,8 @@
+{curl 8.0 applet}
+
+{let is-ready:bool = true}
+{let has-error:bool = false}
+{let ok:bool = is-ready and not has-error}
+{let bad:bool = not is-ready or has-error}
+|| Using an int like 1 where bool is required is a compile-time type error
+{text ok={value ok}, bad={value bad}}

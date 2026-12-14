@@ -1,0 +1,10 @@
+BEGIN "block_scope"
+  INTEGER total, innerTotal;
+  total <- 10;
+  BEGIN
+    INTEGER total;
+    total <- 25;
+    innerTotal <- total;
+  END;
+  PRINT(innerTotal, " ", total, '15&'12);
+END "block_scope";

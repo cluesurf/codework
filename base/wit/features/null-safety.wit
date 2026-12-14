@@ -1,0 +1,10 @@
+package example:directory@0.1.0;
+
+interface cities {
+  find-city: func(code: string) -> option<string>;
+  resolve-city: func(code: string, fallback: string) -> string;
+}
+
+world lookup-service {
+  export cities;
+}

@@ -1,0 +1,17 @@
+Option Public
+Option Declare
+
+Function ProcessSteps(ByVal ok1 As Boolean, ByVal ok2 As Boolean) As String
+  Dim status As String
+  status = "ok"
+  If Not ok1 Then
+    status = "failed-step-1"
+    GoTo Cleanup
+  End If
+  If Not ok2 Then
+    status = "failed-step-2"
+    GoTo Cleanup
+  End If
+Cleanup:
+  ProcessSteps = status & ":cleaned"
+End Function

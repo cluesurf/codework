@@ -1,0 +1,19 @@
+=encoding UTF-8
+
+=head1 NAME
+
+Billing - Tax helpers documented for C<pod2html> and C<perldoc>
+
+=head1 FUNCTIONS
+
+=head2 addTax($price, $rate)
+
+Returns C<$price> increased by C<$rate>.
+Build HTML with C<pod2html Billing.pm --outfile=Billing.html>.
+
+=cut
+
+sub addTax {
+    my ($price, $rate) = @_;
+    return $price * (1 + $rate);
+}

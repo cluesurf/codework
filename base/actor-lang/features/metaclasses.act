@@ -1,0 +1,11 @@
+ClassRegistry := new(OrderedCollection);
+
+Def registerClass(self, superCls, nameSym)
+{
+  inherit(superCls, nameSym, nil, 2, nil);
+  add(ClassRegistry, asString(nameSym));
+  ^class(nameSym);
+}
+
+registerClass(self, Object, #PluginA);
+registerClass(self, Object, #PluginB);

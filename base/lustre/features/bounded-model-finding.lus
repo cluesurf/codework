@@ -1,0 +1,11 @@
+-- Kind 2 checks acyclicity over 4-node graph next[0..3] and returns a cycle witness
+node check_acyclic(next: int^4; start: int) returns (acyclic: bool);
+var cur: int;
+let
+  assert start >= 0 and start < 4;
+  assert next[0] >= 0 and next[0] < 4 and next[1] >= 0 and next[1] < 4;
+  assert next[2] >= 0 and next[2] < 4 and next[3] >= 0 and next[3] < 4;
+  cur = start -> next[pre(cur)];
+  acyclic = true -> (cur <> start);
+  --%PROPERTY acyclic;
+tel

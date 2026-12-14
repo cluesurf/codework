@@ -1,0 +1,5 @@
+function PositiveRatio(numerator, denominator: SignedInt) returns quotient: SignedInt =
+begin
+  assert denominator > 0
+  quotient := numerator div denominator
+end PositiveRatio

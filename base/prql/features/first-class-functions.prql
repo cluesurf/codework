@@ -1,0 +1,10 @@
+let add_one = x -> x + 1
+let square = x -> x * x
+let operations = [add_one, square]
+
+from [{ start = 3 }]
+derive {
+  after_first = (start | add_one),
+  after_second = (start | add_one | square),
+}
+select { after_first, after_second }

@@ -1,0 +1,12 @@
+Prefix(:=<https://example.org/arith#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(<https://example.org/arith>
+  Declaration(Datatype(:NonZero))
+  Declaration(DataProperty(:divisor))
+  Declaration(DataProperty(:quotient))
+  DatatypeDefinition(:NonZero DataIntersectionOf(xsd:integer DataComplementOf(DataOneOf("0"^^xsd:integer))))
+  DataPropertyRange(:divisor :NonZero)
+  DataPropertyAssertion(:divisor :Div20By4 "4"^^xsd:integer)
+  DataPropertyAssertion(:quotient :Div20By4 "5"^^xsd:integer)
+)

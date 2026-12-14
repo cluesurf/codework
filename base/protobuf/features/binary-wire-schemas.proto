@@ -1,0 +1,8 @@
+syntax = "proto3";
+package orders.v1;
+
+message OrderEvent {
+  uint64 order_id = 1;
+  string sku = 2;
+  uint32 quantity = 3;
+}

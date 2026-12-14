@@ -1,0 +1,13 @@
+namespace loops
+
+fun halvings(n: int) -> int:
+    var #steps = 0
+    while n > 1:
+        n = n / 2
+        #steps = #steps + 1
+    return #steps
+
+mcfun main:
+    var #zeroSteps = halvings(1)
+    var #threeSteps = halvings(8)
+    /tellraw @a {{[text(#zeroSteps), " ", text(#threeSteps)]}}

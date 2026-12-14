@@ -1,0 +1,11 @@
+import CompactStandardLibrary;
+
+export pure circuit clamp(value: Uint<64>, low: Uint<64>, high: Uint<64>): Uint<64> {
+  if (value < low) {
+    return low;
+  }
+  if (value > high) {
+    return high;
+  }
+  return value;
+}

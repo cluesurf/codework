@@ -1,0 +1,13 @@
+// Dedicated null literal distinct from empty string or zero
+let nickname = null
+fn displayName(value) {
+  if (value == null) {
+    "guest"
+  } else {
+    value
+  }
+}
+{
+  absent: displayName(nickname),
+  present: displayName("Ada")
+}

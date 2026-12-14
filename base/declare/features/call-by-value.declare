@@ -1,0 +1,17 @@
+View CallByValueView [
+    width = 240,
+    height = 48,
+
+    addTenLocally(amount: number): number {
+        amount = amount + 10
+        return amount
+    },
+
+    checkPrice(): string {
+        const price = 50
+        const updated = addTenLocally(price)
+        return `${updated}, ${price}`
+    },
+
+    Text [ x = center, y = center, text = { checkPrice() } ]
+]

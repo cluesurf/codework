@@ -1,0 +1,11 @@
+\begin{axdef}
+  addOne, square : \num \fun \num
+\where
+  \forall x : \num @ addOne(x) = x + 1 \\
+  \forall x : \num @ square(x) = x * x
+\end{axdef}
+
+\begin{zed}
+  operations == \langle addOne, square \rangle \\
+  result == (operations~2)((operations~1)~3)
+\end{zed}

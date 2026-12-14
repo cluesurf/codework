@@ -1,0 +1,5 @@
+headers[0:8][?protocol == 'ipv4'].{
+  offset: offset,
+  length: length,
+  bounded: length <= `60`
+}

@@ -1,0 +1,8 @@
+fn first_even(nums: int[5]) -> int {
+    for (let i: int = 0; i < 5; i += 1) {
+        if (nums[i] % 2 == 0) {
+            return nums[i];
+        }
+    }
+    return -1;
+}

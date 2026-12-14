@@ -1,0 +1,11 @@
+# Transpile to readable OCaml, Python, or C via `catala python` / `catala c`
+declaration double_fee content money
+  depends on amount content money
+  equals amount * 2.0
+
+declaration scope TranspileDemo:
+  input fee content money
+  output total content money
+
+scope TranspileDemo:
+  definition total equals double_fee of fee

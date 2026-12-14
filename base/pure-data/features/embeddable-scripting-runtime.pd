@@ -1,0 +1,9 @@
+#N canvas 100 100 500 280 12;
+#X obj 40 30 receive host_eval;
+#X obj 40 90 expr 6 * 7;
+#X obj 40 150 send host_result;
+#X obj 40 210 print result;
+#X text 200 90 Embedded via libpd: libpd_bang("host_eval") yields 42;
+#X connect 0 0 1 0;
+#X connect 1 0 2 0;
+#X connect 1 0 3 0;

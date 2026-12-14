@@ -1,0 +1,5 @@
+$head = mapOf(
+  value, 1,
+  next, mapOf(value, 2, next, mapOf(value, 3))
+)
+$head.next.next.value

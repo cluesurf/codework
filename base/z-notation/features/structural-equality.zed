@@ -1,0 +1,9 @@
+\begin{zed}
+  Node ::= mkNode \ldata STRING \cross \seq \num \rdata \\
+  left == mkNode("a", \langle 1, 2 \rangle) \\
+  right == mkNode("a", \langle 1, 2 \rangle)
+\end{zed}
+
+\begin{zed}
+  \vdash? left = right
+\end{zed}

@@ -1,0 +1,8 @@
+procedure ScoreDemo;
+  returns Integer;
+  dcl score Integer := 10;
+  start;
+    task score := score + 15;
+    task score := 40;
+    return score;
+endprocedure ScoreDemo;

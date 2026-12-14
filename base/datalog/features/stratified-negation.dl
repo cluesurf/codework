@@ -1,0 +1,12 @@
+% Stratum 0 settles manager/1 before Stratum 1 evaluates not manager/1
+employee("Ada").
+employee("Ben").
+employee("Cam").
+manager("Ada").
+
+non_manager(X) :-
+    employee(X),
+    not manager(X).
+
+% Cyclic negation self(X) :- employee(X), not self(X) fails stratification
+?- non_manager(Name).

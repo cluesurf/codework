@@ -1,0 +1,10 @@
+\begin{zed}
+  allowedRoles == \{ "admin", "editor", "viewer" \}
+\end{zed}
+
+\begin{axdef}
+  isAllowedRole : \power STRING
+\where
+  \forall role : STRING @
+    role \in isAllowedRole \iff role \in allowedRoles
+\end{axdef}

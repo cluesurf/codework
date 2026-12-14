@@ -1,0 +1,9 @@
+|| Combinator graph reduction reclaims unreachable cyclic graphs automatically
+def keepChain = ("head", "middle", "tail")
+
+def dropCycle x = x
+  where
+    orphanA = "A" : orphanB
+    orphanB = "B" : orphanA
+
+dropCycle keepChain ?

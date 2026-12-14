@@ -1,0 +1,6 @@
+; Tagged union encoded via ABNF alternation
+shape     = circle / rectangle
+circle    = "Circle(" number ")"
+rectangle = "Rectangle(" number "," number ")"
+number    = 1*DIGIT [ "." 1*DIGIT ]
+DIGIT     = %x30-39

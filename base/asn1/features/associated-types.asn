@@ -1,0 +1,18 @@
+ContainerClassModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+  CONTAINER ::= CLASS {
+    &id   INTEGER UNIQUE,
+    &Item
+  } WITH SYNTAX {
+    ITEM &Item IDENTIFIED BY &id
+  }
+
+  intBox CONTAINER ::= { ITEM INTEGER IDENTIFIED BY 1 }
+  ContainerSet CONTAINER ::= { intBox }
+
+  BoxEnvelope ::= SEQUENCE {
+    containerId CONTAINER.&id ({ContainerSet}),
+    storedValue CONTAINER.&Item ({ContainerSet}{@containerId})
+  }
+
+  sampleBox BoxEnvelope ::= { containerId 1, storedValue 42 }
+END

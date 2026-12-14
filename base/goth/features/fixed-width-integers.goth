@@ -1,0 +1,6 @@
+# Explicit bit-width integer types preserve exact byte sizes
+╭─ main : () → ⟨I64, I64, I64⟩
+╰─ let small : I8 = 127
+   in let port : U16 = 65535
+   in let counter : I64 = 1000000000000
+   in ⟨sizeOf small, sizeOf port, sizeOf counter⟩  # ⟨1, 2, 8⟩

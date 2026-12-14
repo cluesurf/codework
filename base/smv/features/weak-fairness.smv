@@ -1,0 +1,10 @@
+MODULE main
+VAR
+  x   : 0..3;
+  inc : boolean;
+ASSIGN
+  init(x) := 0;
+  next(x) := (inc & x < 3) ? x + 1 : x;
+-- Weak fairness forbids infinite stuttering while x < 3
+FAIRNESS inc
+SPEC AF (x = 3)

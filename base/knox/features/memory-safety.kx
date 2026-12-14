@@ -1,0 +1,17 @@
+fn sumSlice(values: &[int]) -> int {
+  let mut total = 0;
+  let mut i = 0;
+  while i < values.len() {
+    total = total + values[i];
+    i = i + 1;
+  }
+  return total;
+}
+
+fn main() -> () {
+  let mut data = [1, 2, 3];
+  let before = sumSlice(&data);
+  data.push(4);
+  print(before);
+  print(data.len());
+}

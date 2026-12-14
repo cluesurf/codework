@@ -1,0 +1,7 @@
+@prefix ex: <https://example.org/vocab/> .
+
+# Reserved local characters are escaped with backslashes in Turtle prefixed names
+ex:binding a ex:Record ;
+    ex:type\.name "widget" ;
+    ex:class\-label "widget" ;
+    <https://example.org/vocab/a> "widget" .

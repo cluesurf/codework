@@ -1,0 +1,7 @@
+@ Compute a^2 + b^2 purely via stack combinators with no locals
+<<
+  SQ SWAP SQ +
+>>
+'SUMOFSQUARES' STO
+
+3 4 SUMOFSQUARES @ 25

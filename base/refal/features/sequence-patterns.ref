@@ -1,0 +1,11 @@
+$ENTRY Go {
+    = <Prout <EndsSum 10 20 30 40>>
+      <Prout <EndsSum 7>>
+      <Prout <EndsSum>>;
+}
+
+EndsSum {
+    = 0;
+    s.Only = s.Only;
+    s.First e.Middle s.Last = <Add s.First s.Last>;
+}

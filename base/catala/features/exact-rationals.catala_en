@@ -1,0 +1,11 @@
+declaration scope ExactRationals:
+  output sum_fraction content decimal
+  output product_fraction content decimal
+  output exact_checks content boolean
+
+scope ExactRationals:
+  # Catala decimals are exact arbitrary-precision rationals in lowest terms
+  definition sum_fraction equals (1.0 / 3.0) + (1.0 / 6.0)
+  definition product_fraction equals (2.0 / 3.0) * (9.0 / 4.0)
+  definition exact_checks equals
+    sum_fraction = 0.5 and product_fraction = 1.5

@@ -1,0 +1,16 @@
+fn addOne(x)
+    x + 1
+end
+
+fn square(x)
+    x * x
+end
+
+fn main() -> Unit
+    let operations = [addOne, square]
+    var value = 3
+    for op in operations
+        value = op(value)
+    end
+    println(value)
+end

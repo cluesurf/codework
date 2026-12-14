@@ -1,0 +1,14 @@
+canvas {
+  width = 240
+  height = 120
+}
+
+forall Score s {
+  s.value = 10
+  override s.value = s.value + 15
+  override s.value = 40
+  shape s.bar = Rectangle {
+    width : s.value * 3
+    height : 20
+  }
+}

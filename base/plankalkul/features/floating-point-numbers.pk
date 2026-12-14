@@ -1,0 +1,7 @@
+P1 circleArea (V0[:float]) => R0[:float]
+  3.141592653589793 * V0 * V0 => R0
+END
+
+P2 main () => R0[:float]
+  circleArea(2.5) => R0
+END

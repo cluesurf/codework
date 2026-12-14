@@ -1,0 +1,25 @@
+@ Throw user error with DOERR and catch with IFERR/THEN/END
+<<
+  -> text
+  <<
+    text STR-> -> val
+    <<
+      IF val 0 <= THEN
+        "Non-positive input" DOERR
+      END
+      val
+    >>
+  >>
+>>
+'PARSEPOSITIVE' STO
+
+<<
+  -> text
+  <<
+    IFERR text PARSEPOSITIVE THEN DROP 0 END
+  >>
+>>
+'SAFEPARSE' STO
+
+"-4" SAFEPARSE @ 0
+"12" SAFEPARSE @ 12

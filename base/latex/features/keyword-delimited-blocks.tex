@@ -1,0 +1,13 @@
+\documentclass{article}
+\newcommand{\classifySign}[1]{%
+  \ifnum#1>0
+    positive%
+  \else\ifnum#1<0
+    negative%
+  \else
+    zero%
+  \fi\fi
+}
+\begin{document}
+\classifySign{5}, \classifySign{-2}, \classifySign{0}
+\end{document}

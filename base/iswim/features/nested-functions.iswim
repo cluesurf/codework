@@ -1,0 +1,7 @@
+let
+  hypotenuse width height =
+    sqrt (square width + square height)
+    where
+      square value = value * value
+in
+  hypotenuse 3 4

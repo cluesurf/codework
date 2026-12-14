@@ -1,0 +1,11 @@
+; Assemble directly to a standalone Z80 native CP/M executable
+    org 0x0100
+
+start:
+    ld de, msg
+    ld c, 9
+    call 0x0005
+    ret
+
+msg:
+    db "Hello, Ada!$"

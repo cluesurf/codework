@@ -1,0 +1,6 @@
+import CompactStandardLibrary;
+
+// `pure circuit` statically rejects ledger writes and witness I/O
+export pure circuit squareSum(a: Uint<64>, b: Uint<64>): Uint<128> {
+  return a * a + b * b;
+}

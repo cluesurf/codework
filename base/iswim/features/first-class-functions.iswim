@@ -1,0 +1,9 @@
+letrec
+  applyAll fs x =
+    if null fs then x
+    else applyAll (tl fs) ((hd fs) x)
+in
+  applyAll [addOne, square] 3
+  where
+    addOne n = n + 1
+    square n = n * n

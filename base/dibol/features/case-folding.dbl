@@ -1,0 +1,12 @@
+; Case-insensitive identifiers resolve to one storage slot
+MAIN CASE_DEMO
+RECORD
+  TotalCount ,D4 ,0
+PROC
+  OPEN(1, O, 'TT:')
+  INCR totalcount
+  INCR totalcount
+  WRITES(1, %STRING(TOTALCOUNT))
+  CLOSE 1
+  STOP
+END

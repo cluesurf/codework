@@ -1,0 +1,20 @@
+SHAPE Circle
+  kind STRING DEFAULT "circle"
+  radius FLOAT REQUIRED
+
+SHAPE Rectangle
+  kind STRING DEFAULT "rectangle"
+  width FLOAT REQUIRED
+  height FLOAT REQUIRED
+
+FUNC area shape UNION Circle Rectangle -> FLOAT
+  MATCH shape.kind
+    CASE "circle"
+      RETURN MUL 3.14159265 (MUL shape.radius shape.radius)
+    CASE "rectangle"
+      RETURN MUL shape.width shape.height
+
+FLOW sample_areas get /areas
+  LET circleArea area Circle radius 2.0
+  LET rectArea area Rectangle width 3.0 height 4.0
+  RETURN 200 [circleArea, rectArea]

@@ -1,0 +1,10 @@
+UART_CTRL  equ 0x4000
+ENABLE_BIT equ 0x01
+BAUD_DIV   equ 12
+
+; Pack (12 << 1) | 1 = 0x19 into MMIO control register and read back
+init_uart:
+    ld a, (BAUD_DIV << 1) | ENABLE_BIT
+    ld (UART_CTRL), a
+    ld a, (UART_CTRL)   ; A = 0x19
+    ret

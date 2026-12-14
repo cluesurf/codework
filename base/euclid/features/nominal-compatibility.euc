@@ -1,0 +1,12 @@
+type Account = record
+  var id: SignedInt
+end record
+
+type Customer = record
+  var id: SignedInt
+end record
+
+function CloseAccount(account: Account) returns closedId: SignedInt =
+begin
+  closedId := account.id
+end CloseAccount

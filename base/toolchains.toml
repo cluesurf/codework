@@ -304,7 +304,7 @@ name = "Objective-C"
 family = "systems"
 probe = ["clang", "--version"]
 brew = "llvm"
-apt = "clang"
+apt = ["clang", "gobjc", "libgnustep-base-dev", "gnustep-make"]
 dnf = "clang"
 pacman = "clang"
 winget = "LLVM.LLVM"
@@ -354,6 +354,7 @@ probe = ["gst", "--version"]
 brew = "gnu-smalltalk"
 apt = "gnu-smalltalk"
 dnf = "gnu-smalltalk"
+linux_installer = "smalltalk"
 manual = "https://www.gnu.org/software/smalltalk/"
 
 [swift]
@@ -635,15 +636,15 @@ linux_installer = "pony"
 manual = "https://github.com/ponylang/ponyup"
 
 [scala]
-name = "Scala (scala-cli)"
+name = "Scala"
 family = "managed"
-probe = ["scala-cli", "version"]
+probe = ["scalac", "-version"]
 companions = ["java"]
-brew = "scala-cli"
+brew = "scala"
 winget = "VirtusLab.ScalaCLI"
 scoop = "scala-cli"
 linux_installer = "scala"
-manual = "https://scala-cli.virtuslab.org/install"
+manual = "https://www.scala-lang.org/download/"
 
 [vbnet]
 name = "Visual Basic .NET"
@@ -998,6 +999,7 @@ probe = ["apl", "--version"]
 brew = "gnu-apl"
 apt = "gnu-apl"
 dnf = "gnu-apl"
+linux_installer = "apl"
 manual = "https://www.gnu.org/software/apl/"
 
 [bend-1]

@@ -1,0 +1,8 @@
+\documentclass{article}
+% Compute twice the integer argument using TeX's numeric expression engine.
+\newcommand{\doubleValue}[1]{%
+  \the\numexpr 2 * #1\relax % multiply input by 2
+}
+\begin{document}
+\doubleValue{21}
+\end{document}

@@ -1,0 +1,17 @@
+interface Greeter {
+  greet(name: String!): String!
+}
+
+type FriendlyGreeter implements Greeter {
+  greet(name: String!): String!
+}
+
+type Query {
+  greeter: Greeter!
+}
+
+query CallGreeter {
+  greeter {
+    greet(name: "Ada")
+  }
+}

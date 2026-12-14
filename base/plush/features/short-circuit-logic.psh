@@ -1,0 +1,14 @@
+let var probe_count = 0;
+
+fun safe_divides(divisor, dividend) {
+    return divisor != 0 && (dividend % divisor == 0);
+}
+
+fun probe_side_effect() {
+    probe_count = probe_count + 1;
+    return true;
+}
+
+let first = safe_divides(0, 10);
+let second = true || probe_side_effect();
+$assert(!first && second && probe_count == 0);

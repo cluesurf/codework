@@ -1,0 +1,15 @@
+BoundsDemo: PROGRAM =
+BEGIN
+  Triple: TYPE = ARRAY [0..3) OF INTEGER;
+
+  ReadAt: PUBLIC PROCEDURE [nums: Triple, index: CARDINAL] RETURNS [INTEGER] =
+  BEGIN
+    RETURN [nums[index]]; -- traps with BoundsFault if index >= 3
+  END;
+
+  Main: PROCEDURE =
+  BEGIN
+    nums: Triple <- [10, 20, 30];
+    valid: INTEGER <- ReadAt[nums, 2]; -- 30
+  END;
+END.

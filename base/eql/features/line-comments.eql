@@ -1,0 +1,4 @@
+-- Query block gas usage and double the target block span
+GET number, timestamp, gas_used
+FROM block 19000000:19000002 -- trailing comment explaining the block range
+ON eth;

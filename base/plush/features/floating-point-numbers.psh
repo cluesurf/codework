@@ -1,0 +1,9 @@
+fun circle_area(radius) {
+    return 3.141592653589793 * radius * radius;
+}
+
+let area = circle_area(2.5);
+let inf = 1.0 / 0.0;
+let nan = 0.0 / 0.0;
+$assert(nan != nan);
+$println(area.to_s() + ", " + inf.to_s());

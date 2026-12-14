@@ -1,0 +1,13 @@
+{
+  "objscript": "0.2",
+  "description": "Default immutable let bindings versus explicit mutable counter",
+  "returns": "json",
+  "body": [
+    { "let": "base", "value": 10 },
+    { "let": "next", "value": { "op": "+", "left": { "ref": "base" }, "right": 5 } },
+    { "let": "counter", "mut": true, "value": 0 },
+    { "set": "counter", "value": { "op": "+", "left": { "ref": "counter" }, "right": 1 } },
+    { "set": "counter", "value": { "op": "+", "left": { "ref": "counter" }, "right": 1 } },
+    { "return": { "obj": { "base": { "ref": "base" }, "next": { "ref": "next" }, "counter": { "ref": "counter" } } } }
+  ]
+}

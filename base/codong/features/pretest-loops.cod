@@ -1,0 +1,10 @@
+fn halvings(n) {
+    steps = 0
+    while n > 1 {
+        n = n / 2
+        steps = steps + 1
+    }
+    return steps
+}
+
+print([halvings(1), halvings(16)])

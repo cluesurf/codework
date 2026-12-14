@@ -1,0 +1,4 @@
+# PEG ordered choice is atomic: "bc" commits and never backtracks to "b"
+AtomicMatch   <- "a" ("bc" / "b") "c"
+OrdinaryOrder <- "a" ("b" / "bc") "c"
+SampleInput   <- "abc"

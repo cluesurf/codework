@@ -1,0 +1,8 @@
+fn square_sum(a: Int, b: Int) -> Int needs {} {
+    // Performing Console.print or mutating global state here fails effect checking
+    a * a + b * b
+}
+
+fn main() {
+    assert(square_sum(3, 4) == 25)
+}

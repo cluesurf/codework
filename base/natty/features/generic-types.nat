@@ -1,0 +1,4 @@
+Definition: For any type T, list items : List T, and fallback : T, firstOrDefault(items, fallback) = head(items) if items is nonempty else fallback.
+
+Theorem: firstOrDefault([10, 20], 0) = 10 and firstOrDefault([], "none") = "none".
+Proof: By definition of firstOrDefault.

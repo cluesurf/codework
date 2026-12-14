@@ -1,0 +1,7 @@
+|| Offside-rule indentation structures nested clauses
+def classifySign n =
+    n > 0 -> "positive"
+    n < 0 -> "negative"
+    "zero"
+
+(classifySign 5, classifySign 0, classifySign (-3)) ?

@@ -1,0 +1,5 @@
+// Pure Tartak modules expose zero ambient clock, filesystem, or env primitives
+export fn normalizeName(s: string): string =
+  toLower(trim(s))
+
+let clean = normalizeName(" Ada ")

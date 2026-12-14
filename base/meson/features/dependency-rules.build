@@ -1,0 +1,13 @@
+project('reports', 'c')
+summary = custom_target(
+  'summary',
+  input : 'raw.csv',
+  output : 'summary.json',
+  command : ['python3', 'tools/summarize.py', '@INPUT@', '@OUTPUT@'],
+)
+report = custom_target(
+  'report',
+  input : summary,
+  output : 'report.html',
+  command : ['python3', 'tools/render.py', '@INPUT@', '@OUTPUT@'],
+)

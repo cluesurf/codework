@@ -1,0 +1,12 @@
+// NekoVM JIT compiles hot bytecode loops to native machine code at runtime.
+var sum_step = function(n) {
+    var total = 0;
+    var i = 1;
+    while (i <= n) {
+        total += i;
+        i += 1;
+    }
+    return total;
+};
+
+$print(sum_step(100000), "\n");

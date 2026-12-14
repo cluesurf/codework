@@ -1,0 +1,11 @@
+object type BankAccount;
+  dcl owner Charstring;
+  dcl balance Integer := 0;
+  procedure Deposit;
+    fpar in amount Integer;
+    returns Integer;
+    start;
+      task balance := balance + amount;
+      return balance;
+  endprocedure Deposit;
+endobject type BankAccount;

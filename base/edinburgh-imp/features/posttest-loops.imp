@@ -1,0 +1,15 @@
+%begin
+  %integerfn countDigits(%integer n)
+    %integer digits
+    digits = 0
+    %cycle
+      digits = digits + 1
+      n = n // 10
+    %repeat %until n = 0
+    %result = digits
+  %end
+
+  write(countDigits(0), 1)
+  write(countDigits(420), 3)
+  newline
+%endofprogram

@@ -1,0 +1,15 @@
+Option Public
+Option Declare
+
+Function AddTenLocally(ByVal amount As Long) As Long
+  amount = amount + 10
+  AddTenLocally = amount
+End Function
+
+Sub Initialize
+  Dim price As Long
+  Dim updated As Long
+  price = 50
+  updated = AddTenLocally(price)
+  Print Cstr(updated) & ", " & Cstr(price) ' 60, 50
+End Sub

@@ -1,0 +1,5 @@
+@ Prefix function application without operator precedence ambiguity
+add{x; y}: x + y
+mul{x; y}: x * y
+computeScaled{a; b; c}: mul{add{a; b}; c}
+computeScaled{3; 4; 5}

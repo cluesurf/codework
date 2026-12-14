@@ -1,0 +1,11 @@
+app Totals
+Given
+  Summary { total: int }
+  policy Summary read=members
+When
+  scenario doubled_sum() by=members
+    do
+      let nums = [1, 2, 3]
+      let doubled = [nums[0] * 2, nums[1] * 2, nums[2] * 2]
+      let total = doubled[0] + doubled[1] + doubled[2]
+      return total

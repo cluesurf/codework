@@ -1,0 +1,10 @@
+* Typed fullword integer savevalues and arithmetic VARIABLE
+LINETOT  VARIABLE  XF$UNITPR*XF$QTY
+         SIMULATE
+         INITIAL   XF$UNITPR,15
+         INITIAL   XF$QTY,3
+         GENERATE  1
+         SAVEVALUE TOTAL,V$LINETOT,XF
+         TERMINATE 1
+         START     1
+         END

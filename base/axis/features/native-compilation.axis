@@ -1,0 +1,6 @@
+# Build standalone native binary via: axis build --target rust hello.axis
+FUNC greet -> STRING
+  RETURN "Hello, Ada!"
+
+FLOW hello get /hello
+  RETURN 200 greet

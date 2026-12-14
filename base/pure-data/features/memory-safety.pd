@@ -1,0 +1,8 @@
+#N canvas 100 100 520 300 12;
+#X obj 40 30 table buf 3;
+#X msg 40 80 \; buf 0 10 20 30;
+#X obj 40 130 tabread buf;
+#X obj 180 130 tabwrite buf;
+#X text 40 200 Bounded table indexing clamps out-of-range reads without GC pauses;
+#X msg 40 170 2;
+#X connect 5 0 2 0;

@@ -1,0 +1,6 @@
+// Canonical spacing and indentation enforced by pest_fmt
+WHITESPACE = _{ " " }
+name = @{ ASCII_ALPHA+ }
+greet = { "greet(" ~ name ~ ")" }
+
+program = { SOI ~ greet ~ EOI }

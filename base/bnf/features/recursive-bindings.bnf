@@ -1,0 +1,5 @@
+<fact-call> ::= "factorial(" <nat> ")"
+<fact-expr> ::= <fact-base> | <nat> " * " <fact-call>
+<fact-base> ::= "1"
+<nat>       ::= <digit> <nat> | <digit>
+<digit>     ::= "0" | "1" | "2" | "3" | "4" | "5"

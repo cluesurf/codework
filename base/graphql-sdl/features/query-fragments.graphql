@@ -1,0 +1,13 @@
+fragment PersonSummary on Person {
+  id
+  name
+}
+
+query TeamLeads {
+  manager {
+    ...PersonSummary
+  }
+  leadEngineer {
+    ...PersonSummary
+  }
+}

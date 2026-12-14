@@ -1,0 +1,11 @@
+namespace sigils
+
+// Scoreboard global (#), selector/collection (@), and storage ($) sigils
+var #count = 2
+var $scores = [10, 20]
+var $meta = { active: 1 }
+
+mcfun main:
+    var #total = #count + len($scores)
+    if $meta.active == 1:
+        /tellraw @a {{["Total: ", text(#total)]}}

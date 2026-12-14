@@ -1,0 +1,14 @@
+0010 // Bounds-checked arrays and CLOSED scope prevent dangling pointers
+0020 DIM values(1:3)
+0030 values(1) := 10; values(2) := 20; values(3) := 30
+0040 total := sumSlice(values, 3)
+0050 values(1) := 15
+0060 PRINT total; " "; values(1)
+0070 END
+0080 FUNC sumSlice(arr(), len) CLOSED
+0090   acc := 0
+0100   FOR i := 1 TO len DO
+0110     acc := acc + arr(i)
+0120   ENDFOR i
+0130   RETURN acc
+0140 ENDFUNC sumSlice

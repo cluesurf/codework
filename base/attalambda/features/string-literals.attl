@@ -1,0 +1,6 @@
+#lang attalambda
+
+(def greeting = "Hello, \"world\"\n")
+(def has-quote = (string-contains greeting "\"world\""))
+(def ends-lf = (eq (string-last greeting) "\n"))
+(def valid = (and has-quote ends-lf))

@@ -1,0 +1,13 @@
+BEGIN "gc_records"
+  RECORD_CLASS node (STRING label; RECORD_POINTER(node) next);
+  RECORD_POINTER(node) head, middle, tail, orphanA, orphanB;
+
+  head <- NEW_RECORD(node); middle <- NEW_RECORD(node); tail <- NEW_RECORD(node);
+  node:next[head] <- middle; node:next[middle] <- tail; node:label[tail] <- "tail";
+
+  orphanA <- NEW_RECORD(node); orphanB <- NEW_RECORD(node);
+  node:next[orphanA] <- orphanB; node:next[orphanB] <- orphanA;
+  orphanA <- NULL_RECORD; orphanB <- NULL_RECORD;
+
+  PRINT(node:label[node:next[node:next[head]]], '15&'12);
+END "gc_records";

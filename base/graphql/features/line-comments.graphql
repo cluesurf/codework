@@ -1,0 +1,8 @@
+# Schema field that doubles an integer input.
+type Query {
+  doubleValue(n: Int!): Int! # returns 2 * n
+}
+
+query RunDouble {
+  doubleValue(n: 21) # evaluates to 42
+}

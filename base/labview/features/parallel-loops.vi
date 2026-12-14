@@ -1,0 +1,9 @@
+// LabVIEW G Block Diagram: Parallel For Loop with auto-indexing tunnels
+Control(I32[]) xs = [1, 2, 3, 4, 5, 6];
+
+// Configure For Loop -> Enable Loop Iteration Parallelism (P = 4 workers)
+ParallelForLoop (P = 4, auto-index x in xs) {
+    I32 sq = Multiply(x, x);
+} -> auto-index ys;
+
+Indicator(I32[]) output = ys; // [1, 4, 9, 16, 25, 36]

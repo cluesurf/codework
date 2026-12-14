@@ -1,0 +1,8 @@
+node single_assign() returns (answer: int; consistent: bool);
+let
+  -- Every stream variable has exactly one defining equation
+  answer = 42;
+  consistent = (answer = 42);
+  -- A second equation 'answer = 99;' is rejected statically at compile time
+  assert consistent;
+tel

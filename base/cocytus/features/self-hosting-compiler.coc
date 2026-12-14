@@ -1,0 +1,16 @@
+# Verify stage-2 and stage-3 compiler digests match identically
+judecca 2 2
+judecca 3 2
+push 2 0
+push 4096 0
+mstore
+push 3 0
+push 4096 0
+mstore
+push 2 0
+mload
+push 3 0
+mload
+eq
+print
+halt

@@ -1,0 +1,4 @@
+; Define double-value production for doubling an integer token
+double-value = "2" SP "*" SP number ; multiplies input by 2
+number       = 1*DIGIT              ; unsigned decimal digits
+SP           = %x20

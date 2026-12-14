@@ -1,0 +1,11 @@
+newtype IntSeq inherits String(Integer) endnewtype;
+
+procedure PrimeSummary;
+  dcl primes IntSeq := (. 2, 3, 5, 7, 11 .);
+  dcl count Integer, headVal Integer, tailVal Integer;
+  start;
+    task count := length(primes);
+    task headVal := first(primes);
+    task tailVal := last(primes);
+    return;
+endprocedure PrimeSummary;

@@ -1,0 +1,5 @@
+# PromQL evaluates arguments by value; item_price itself remains 50
+clamp_min(
+  item_price + 10,
+  0
+)

@@ -1,0 +1,16 @@
+{
+  "schema_version": "x07.x07ast@0.4.0",
+  "kind": "module",
+  "module_id": "shared.greet",
+  "targets": ["c-native", "wasm32"],
+  "imports": ["std.str"],
+  "decls": [
+    {
+      "kind": "defn",
+      "name": "shared.greet.greet",
+      "params": [{ "name": "name", "ty": "str" }],
+      "result": "str",
+      "body": ["std.str.concat", "Hello, ", ["std.str.concat", "name", "!"]]
+    }
+  ]
+}

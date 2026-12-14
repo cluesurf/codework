@@ -1,0 +1,9 @@
+activity LineTotal(Integer, Integer) -> Integer
+  computes "return unitPrice * quantity"
+  assembling {
+    choice "multiply-operands" operand_order at "1"
+      intent "Multiply unitPrice by quantity with explicit integer types."
+    case "15, 3" -> "45"
+    case "0, 9" -> "0"
+    attempts "4"
+}

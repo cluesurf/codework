@@ -1,0 +1,7 @@
+function firstEven nums
+  repeat with i = 1 to the number of items of nums
+    put item i of nums into val
+    if val mod 2 = 0 then return val
+  end repeat
+  return -1
+end firstEven

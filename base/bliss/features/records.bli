@@ -1,0 +1,18 @@
+MODULE record_mod (IDENT = '1.0') =
+BEGIN
+  EXTERNAL ROUTINE sprintf;
+  FIELD book_fields = SET
+    book_title = [0, 0, 32, 0],
+    book_pages = [4, 0, 32, 0]
+  TES;
+
+  GLOBAL ROUTINE format_book (buf) =
+  BEGIN
+    LOCAL b : BLOCK[8, BYTE] FIELD(book_fields);
+    b[book_title] = UPLIT(%ASCIZ 'SICP');
+    b[book_pages] = 657;
+    sprintf(.buf, UPLIT(%ASCIZ '%s (%d pages)'), .b[book_title], .b[book_pages]);
+    .buf
+  END;
+END
+ELUDOM

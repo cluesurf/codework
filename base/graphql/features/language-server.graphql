@@ -1,0 +1,8 @@
+# graphql-language-service-server provides hover types and go-to-definition for `greet`.
+type Query {
+  greet(name: String!): String!
+}
+
+query SayHello {
+  greet(name: "Ada")
+}

@@ -1,0 +1,6 @@
+; Pretest loop (body) checks current cell != blank before entering
+; Starting on a blank cell executes zero iterations
+(r'R)
+; Starting on a non-blank cell clears each cell until blank
+r'r'
+((r')R)

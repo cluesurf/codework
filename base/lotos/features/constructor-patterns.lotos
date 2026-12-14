@@ -1,0 +1,10 @@
+type ShapeMatch is Real
+  sorts Shape
+  opns
+    Circle : Real -> Shape
+    Rect : Real, Real -> Shape
+    area : Shape -> Real
+  eqns forall r, w, h : Real ofsort Real
+    area(Circle(r)) = 3.141592653589793 * r * r;
+    area(Rect(w, h)) = w * h;
+endtype

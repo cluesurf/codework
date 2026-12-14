@@ -1,0 +1,8 @@
+lastElem [x] = x
+lastElem (x:xs) = lastElem xs
+
+endsSum [] = 0
+endsSum [only] = only
+endsSum (first:rest) = first + lastElem rest
+
+samples = [endsSum [], endsSum [7], endsSum [10, 20, 30, 40]]

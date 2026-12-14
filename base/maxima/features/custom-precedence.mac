@@ -1,0 +1,6 @@
+/* '+' has binding power 100 in Maxima; 110 binds tighter than '+' */
+infix("+++", 110, 110)$
+"+++"(a, b) := a * b + 1;
+
+result : 1 + 2 +++ 3;
+disp(result);

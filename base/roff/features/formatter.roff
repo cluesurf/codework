@@ -1,0 +1,9 @@
+.\" Canonical roff layout with one sentence per line
+.de greet
+.ds who \\$1
+.if !'\\*[who]'' \{\
+Hello, \\*[who]!
+.br
+.\}
+..
+.greet Ada

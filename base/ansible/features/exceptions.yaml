@@ -1,0 +1,20 @@
+- name: Fail on non-positive input and rescue with fallback
+  hosts: localhost
+  gather_facts: false
+  vars:
+    text: "-4"
+  tasks:
+    - name: Parse positive integer with rescue fallback
+      block:
+        - name: Reject non-positive value
+          ansible.builtin.fail:
+            msg: "Expected positive integer"
+          when: (text | int) <= 0
+
+        - name: Accept parsed positive value
+          ansible.builtin.set_fact:
+            parsed: "{{ text | int }}"
+      rescue:
+        - name: Fall back to 0 on failure
+          ansible.builtin.set_fact:
+            parsed: 0

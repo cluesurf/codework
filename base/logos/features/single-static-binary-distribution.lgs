@@ -1,0 +1,8 @@
+// Package into a single standalone static executable:
+// lgs build hello.lgs -o hello
+// file hello && ldd hello
+fn hello() {
+  print("Hello, Ada!")
+}
+
+hello()

@@ -1,0 +1,9 @@
+-- Fixed-width external/platform integer types with explicit byte widths
+class FIXED_WIDTH_DEMO is
+   main is
+      small: C_SIGNED_CHAR := 127.c_signed_char;
+      port: C_UNSIGNED_SHORT := 65535.c_unsigned_short;
+      counter: INTI := #INTI("1000000000000");
+      #OUT + "Int8=1 byte UInt16=2 bytes Int64=8 bytes: " + counter + "\n";
+   end;
+end;

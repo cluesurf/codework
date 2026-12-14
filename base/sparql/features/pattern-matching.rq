@@ -1,0 +1,9 @@
+SELECT ?score ?label WHERE {
+  VALUES ?score { 100 88 65 42 }
+  BIND(
+    IF(?score = 100, "perfect",
+    IF(?score >= 80, "strong",
+    IF(?score >= 60, "passing", "retry")))
+    AS ?label
+  )
+}

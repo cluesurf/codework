@@ -1,0 +1,15 @@
+View MemberList [
+    width = 240,
+    height = 100,
+    items: string[] = ["Ada", "Lin"],
+
+    Text [ x = 12, y = 8, fontWeight = 600, text = "Team" ],
+
+    for (item, index) in { items } [
+        Text [
+            x = 16,
+            y = { 34 + index * 24 },
+            text = { `- ${item}` }
+        ]
+    ]
+]

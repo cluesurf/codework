@@ -1,0 +1,8 @@
+fn main() -> Int {
+    let ports: Map<String, Int> = {
+        "http": 80,
+        "https": 443,
+        "ssh": 22,
+    }
+    ports["https"]
+}

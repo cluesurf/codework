@@ -1,0 +1,5 @@
+def makeAdder (step: Int) : Int -> Int =
+  \x. x + step
+
+addFive = makeAdder 5
+addFive 7

@@ -1,0 +1,6 @@
+# Sum reduction Σ folds rows and scalars cleanly across tensor axes
+╭─ main : () → ⟨[2]I64, I64⟩
+╰─ let matrix = [[1, 2, 3], [4, 5, 6]]
+   in let rowSums = matrix ↦ (λ→ ₀ Σ)
+   in let total = rowSums Σ
+   in ⟨rowSums, total⟩  # ⟨[6, 15], 21⟩

@@ -1,0 +1,5 @@
+/* Maxima manages lists safely with no raw pointers or manual frees */
+owned : [10, 20, 30]$
+slice_sum : lsum(x, x, copylist(owned));
+owned[1] : 99$
+disp(slice_sum, owned);

@@ -1,0 +1,9 @@
+@startuml
+' LSP hover and go-to-definition resolve symbols and signatures
+class Greeter {
+  +greet(name: string): string
+}
+
+class App
+App --> Greeter : calls greet("Ada")
+@enduml

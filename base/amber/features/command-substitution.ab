@@ -1,0 +1,8 @@
+main {
+    let word = $echo hello$ failed {
+        echo "Command failed with status {status}"
+        exit 1
+    }
+    let greeting = "Captured: {word}"
+    echo greeting
+}

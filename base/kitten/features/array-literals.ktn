@@ -1,0 +1,5 @@
+define main (-> +IO):
+  [2, 3, 5, 7, 11] -> primes;
+  primes length show say
+  primes head 0 from_optional show say
+  primes last 0 from_optional show say

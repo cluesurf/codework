@@ -1,0 +1,8 @@
+@prefix ex: <https://example.org/text/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Escaped double quotes and line feed inside a Turtle string literal
+ex:sample a ex:Message ;
+    ex:greeting "Hello, \"world\"\n" ;
+    ex:endsWithLineFeed true ;
+    ex:charLength 15 .

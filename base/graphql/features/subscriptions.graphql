@@ -1,0 +1,15 @@
+type TimerTick {
+  elapsedSeconds: Int!
+  running: Boolean!
+}
+
+type Subscription {
+  timerTick(running: Boolean!): TimerTick!
+}
+
+subscription WatchTimer($running: Boolean!) {
+  timerTick(running: $running) {
+    elapsedSeconds
+    running
+  }
+}

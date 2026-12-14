@@ -1,0 +1,11 @@
+dec base : num;
+--- base <= 10;
+
+dec add_base : num -> num;
+--- add_base (x) <= x + base;
+
+dec caller : num;
+--- caller <=
+  let base == 100 in
+  add_base (5);
+! Evaluates to 15 using the lexical definition base = 10

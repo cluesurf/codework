@@ -1,0 +1,26 @@
+:: Indexed predicate Even(n) inhabited for 4 and uninhabited for 3
+environ
+ vocabularies NUMBERS, NAT_1, ARYTM_3;
+ notations NAT_1, XCMPLX_0;
+ requirements NUMERALS, ARITHM;
+
+begin
+
+definition
+  let n be Nat;
+  pred Even n means
+    ex k being Nat st n = 2 * k;
+end;
+
+theorem EvZero: Even 0;
+
+theorem EvStep:
+  for n being Nat st Even n holds Even (n + 2)
+proof
+  let n be Nat;
+  given k being Nat such that A1: n = 2 * k;
+  take k + 1;
+  thus n + 2 = 2 * (k + 1) by A1;
+end;
+
+theorem Even4: Even 4 by EvZero, EvStep;

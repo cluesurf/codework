@@ -1,0 +1,5 @@
+def greet {h} (askName: Ref h String) : {Reader h} String =
+  "Hello, " <> ask askName <> "!"
+
+with_reader "Ada" \askName.
+  greet askName

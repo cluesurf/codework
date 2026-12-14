@@ -1,0 +1,15 @@
+* Compare padded 8-byte layout against tightly packed 5-byte layout
+DEFINE HEADER        W 8 A
+  HDR-TAG    HEADER  1 1 U
+  HDR-ID     HEADER  5 4 U
+DEFINE PACKED-HEADER W 5 A
+  PKD-TAG    PACKED-HEADER 1 1 U
+  PKD-ID     PACKED-HEADER 2 4 U
+
+JOB INPUT NULL
+  HDR-TAG = 1
+  HDR-ID  = 42
+  PKD-TAG = 1
+  PKD-ID  = 42
+  DISPLAY 'HEADER=8 PACKED=5 TAG=' PKD-TAG ' ID=' PKD-ID
+  STOP

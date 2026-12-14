@@ -1,0 +1,11 @@
+(* Transpiled to C via CADP: caesar.adt greeter.lotos && caesar greeter.lotos *)
+specification Greeter [out] : exit
+library String endlib
+type Greeting is String
+  opns greet : String -> String
+  eqns forall name : String ofsort String
+    greet(name) = "Hello, " ++ name ++ "!";
+endtype
+behaviour
+  out !greet("Ada"); exit
+endspec

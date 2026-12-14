@@ -1,0 +1,11 @@
+{
+  "objscript": "0.2",
+  "description": "Mutable variable initialization and sequential reassignment",
+  "returns": "int",
+  "body": [
+    { "let": "score", "mut": true, "value": 10 },
+    { "set": "score", "value": { "op": "+", "left": { "ref": "score" }, "right": 15 } },
+    { "set": "score", "value": 40 },
+    { "return": { "ref": "score" } }
+  ]
+}

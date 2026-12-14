@@ -1,0 +1,12 @@
+Public Function SumAll(...) As Integer
+  Dim total As Integer = 0
+  Dim value As Variant
+  For Each value In Param.All
+    total += CInt(value)
+  Next
+  Return total
+End
+
+Public Sub Main()
+  Print SumAll(1, 2, 3, 4)
+End

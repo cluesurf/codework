@@ -1,0 +1,20 @@
+# Greeting Specification
+
+A Catala source file weaves legislative prose with fenced executable blocks.
+Only the marked `catala` block below is compiled and evaluated.
+
+```catala
+declaration enumeration Person:
+  -- Ada
+  -- Guest
+
+declaration scope Greet:
+  input person content Person
+  output greeting_code content integer
+
+scope Greet:
+  definition greeting_code equals
+    match person with pattern
+    -- Ada: 1
+    -- Guest: 0
+```

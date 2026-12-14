@@ -1,0 +1,8 @@
+app Inbox
+When
+  scenario format_status(name: text, unread_count: int) -> text by=members
+    do
+      return "Hello, {name} ({unread_count} unread)"
+  examples format_status
+    | name | unread_count | expect                  |
+    | Ada  | 3            | Hello, Ada (3 unread)   |

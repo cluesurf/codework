@@ -1,0 +1,10 @@
+language Essence 1.3
+
+letting Name be new type enum { Ada }
+letting pair : (Name, int(1800..2000)) be (Ada, 1843)
+
+find first : Name
+find second : int(1800..2000)
+such that
+  first = pair[1],
+  second = pair[2]

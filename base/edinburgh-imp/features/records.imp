@@ -1,0 +1,11 @@
+%begin
+  %recordformat bookFm(%string(63) title, %integer pages)
+  %record(bookFm) book
+  %string(95) summary
+
+  book_title = "SICP"
+  book_pages = 657
+  summary = book_title . " (" . itos(book_pages, 0) . " pages)"
+  printstring(summary)
+  newline
+%endofprogram

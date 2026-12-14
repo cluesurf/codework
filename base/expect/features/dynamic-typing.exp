@@ -1,0 +1,6 @@
+#!/usr/bin/env expect
+set slot 10
+set sum [expr {$slot + 5}]
+set slot "ten"
+set len [string length $slot]
+puts "sum=$sum length=$len"

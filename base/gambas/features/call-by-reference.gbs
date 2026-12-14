@@ -1,0 +1,12 @@
+Public Sub SwapValues(ByRef leftVal As Integer, ByRef rightVal As Integer)
+  Dim held As Integer = leftVal
+  leftVal = rightVal
+  rightVal = held
+End
+
+Public Sub Main()
+  Dim alpha As Integer = 10
+  Dim beta As Integer = 25
+  SwapValues(ByRef alpha, ByRef beta)
+  Print alpha; beta
+End

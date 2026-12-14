@@ -1,0 +1,9 @@
+fn checkHealth
+  let statusClient "https://api.local"
+  let response http get "/health" from statusClient
+  ret response
+done
+
+fn main
+  out call checkHealth
+done

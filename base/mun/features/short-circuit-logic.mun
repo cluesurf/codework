@@ -1,0 +1,19 @@
+pub struct(gc) Probe {
+    count: i64,
+}
+
+pub fn safe_divides(divisor: i64, dividend: i64) -> bool {
+    divisor != 0 && (dividend % divisor == 0)
+}
+
+pub fn probe_side_effect(probe: Probe) -> bool {
+    probe.count += 1;
+    true
+}
+
+pub fn main() -> bool {
+    let probe = Probe { count: 0 };
+    let divided = safe_divides(0, 10);
+    let skipped = true || probe_side_effect(probe);
+    !divided && skipped && probe.count == 0
+}

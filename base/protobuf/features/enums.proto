@@ -1,0 +1,17 @@
+syntax = "proto3";
+package traffic.v1;
+
+enum TrafficLight {
+  TRAFFIC_LIGHT_UNSPECIFIED = 0;
+  TRAFFIC_LIGHT_RED = 1;
+  TRAFFIC_LIGHT_YELLOW = 2;
+  TRAFFIC_LIGHT_GREEN = 3;
+}
+
+message LightState {
+  TrafficLight current = 1;
+}
+
+service SignalService {
+  rpc NextLight(LightState) returns (LightState);
+}

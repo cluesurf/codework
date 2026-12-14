@@ -1,0 +1,15 @@
+@scene {
+  sphere#beacon;
+}
+
+#beacon {
+  --timeout: calc(2m + 30s);
+  --timeout-ms: 150000ms;
+  radius: 0.4;
+  animation: pulse var(--timeout) linear infinite;
+}
+
+@keyframes pulse {
+  from { opacity: 1.0; }
+  to   { opacity: 0.2; }
+}

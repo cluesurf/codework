@@ -1,0 +1,4 @@
+(: Execute directly via interpreter: rumble-cli --query-path hello.jsoniq :)
+let $name := "Ada"
+let $greeting := concat("Hello, ", $name, "!")
+return $greeting

@@ -1,0 +1,4 @@
+let nums = datatable(n: int) [1, 2, 3];
+nums
+| extend doubled = n * 2
+| summarize total = sum(doubled)

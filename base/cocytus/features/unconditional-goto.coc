@@ -1,0 +1,13 @@
+# Jump directly to cleanup if either check fails
+process:
+push 1 0
+jz cleanup
+push 0 0
+jz cleanup
+push 99 0
+print
+jmp cleanup
+cleanup:
+push 1 0
+print
+halt

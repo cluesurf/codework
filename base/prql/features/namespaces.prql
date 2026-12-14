@@ -1,0 +1,13 @@
+module csv {
+  let format = x -> f"{x},"
+}
+
+module tsv {
+  let format = x -> f"{x}\t"
+}
+
+from [{ item = "Ada" }]
+select {
+  csv_value = csv.format item,
+  tsv_value = tsv.format item,
+}

@@ -1,0 +1,8 @@
+C Fixed-column HAL/S program: col 1 indicator, cols 2-72 code
+  FIXED_DEMO:
+  PROGRAM;
+    DECLARE TOTAL INTEGER;
+  L10:
+    TOTAL = 42;
+    WRITE(6) TOTAL;
+  CLOSE FIXED_DEMO;

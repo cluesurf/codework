@@ -1,0 +1,13 @@
+View ScoreTracker [
+    width = 220,
+    height = 48,
+
+    computeFinalScore(): number {
+        let score = 10
+        score = score + 15
+        score = 40
+        return score
+    },
+
+    Text [ x = center, y = center, text = { `${computeFinalScore()}` } ]
+]

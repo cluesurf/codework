@@ -1,0 +1,12 @@
+let employees = datatable(name: string, department: string, salary: long)[
+    "Ada", "Eng", 140,
+    "Cam", "Eng", 110,
+    "Ben", "Ops", 95
+];
+employees
+| partition by department (
+    order by salary desc
+    | serialize
+    | extend salaryRank = row_rank_dense(salary)
+)
+| order by department asc, salaryRank asc

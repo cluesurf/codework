@@ -1,0 +1,14 @@
+# Blocks open with keywords and close with explicit end markers.
+define function classify_sign taking n as integer returning text:
+  if n is greater than 0 then
+    return "positive".
+  else if n is less than 0 then
+    return "negative".
+  else
+    return "zero".
+  end.
+end.
+
+assert invoke classify_sign to 4 is equal to "positive".
+assert invoke classify_sign to -2 is equal to "negative".
+assert invoke classify_sign to 0 is equal to "zero".

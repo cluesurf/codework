@@ -1,0 +1,9 @@
+#N canvas 100 100 480 300 12;
+#X msg 40 30 1;
+#X msg 100 30 0;
+#X obj 40 90 metro 1000;
+#X obj 40 150 print tick;
+#X text 180 90 Toggle 1 subscribes to 1s timer and 0 unsubscribes;
+#X connect 0 0 2 0;
+#X connect 1 0 2 0;
+#X connect 2 0 3 0;

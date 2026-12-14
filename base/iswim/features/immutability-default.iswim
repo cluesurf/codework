@@ -1,0 +1,9 @@
+-- Plain let bindings are immutable by default
+let
+  base = 10
+  next = base + 5
+  counter = ref 0
+in
+  counter := !counter + 1;
+  counter := !counter + 1;
+  (base, next, !counter)

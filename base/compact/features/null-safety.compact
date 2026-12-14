@@ -1,0 +1,13 @@
+import CompactStandardLibrary;
+
+pure circuit findCity(code: Bytes<3>): Maybe<Opaque<"string">> {
+  if (code == "BKY") {
+    return some<Opaque<"string">>("Berkeley");
+  }
+  return none<Opaque<"string">>();
+}
+
+export pure circuit cityOrUnknown(code: Bytes<3>): Opaque<"string"> {
+  const found: Maybe<Opaque<"string">> = findCity(code);
+  return found.is_some ? found.value : "unknown";
+}

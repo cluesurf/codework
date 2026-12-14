@@ -1,0 +1,7 @@
+-- Top-level and local let bindings are permanently immutable
+let port : Nat
+  port => 8080
+
+let nextPort : Nat
+  nextPort => suc port
+-- Reassigning `port => 9090` is rejected statically by Epigram

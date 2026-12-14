@@ -1,0 +1,15 @@
+\begin{zed}
+  \function 50 (\_~plusFour) \\
+  \function 50 (\_~timesFive)
+\end{zed}
+
+\begin{axdef}
+  \_~plusFour, \_~timesFive : \num \fun \num
+\where
+  \forall x : \num @ x~plusFour = x + 4 \\
+  \forall x : \num @ x~timesFive = x * 5
+\end{axdef}
+
+\begin{zed}
+  computeScaled == (3~plusFour)~timesFive
+\end{zed}

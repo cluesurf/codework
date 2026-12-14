@@ -1,0 +1,10 @@
+(: Infinite lazy sequence of naturals filtered for evens and bounded to 4 items :)
+declare function local:naturals($n as integer) as integer* {
+  ($n, local:naturals($n + 1))
+};
+
+let $evens :=
+  for $x in local:naturals(1)
+  where $x mod 2 eq 0
+  return $x
+return [ subsequence($evens, 1, 4) ]

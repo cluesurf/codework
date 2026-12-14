@@ -1,0 +1,8 @@
+|| Arbitrary-precision integer arithmetic without 64-bit overflow
+def pow b 0 = 1
+    pow b e = b * pow b (e - 1)
+
+def fact 0 = 1
+    fact n = n * fact (n - 1)
+
+(pow 2 100, fact 30) ?

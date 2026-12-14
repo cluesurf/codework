@@ -1,0 +1,16 @@
+procedure SwapValues;
+  fpar in/out left Integer, in/out right Integer;
+  dcl hold Integer;
+  start;
+    task hold := left;
+    task left := right;
+    task right := hold;
+    return;
+endprocedure SwapValues;
+
+procedure TestSwap;
+  dcl alpha Integer := 10, beta Integer := 25;
+  start;
+    call SwapValues(alpha, beta);
+    return;
+endprocedure TestSwap;

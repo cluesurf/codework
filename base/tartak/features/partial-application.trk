@@ -1,0 +1,5 @@
+fn formatTag(prefix: string, text: string): string =
+  prefix + text
+
+let infoLog = (text: string) => formatTag("[info] ", text)
+let message = infoLog("ready")

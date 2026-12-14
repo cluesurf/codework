@@ -1,0 +1,12 @@
+// Shadowed inner block variable does not overwrite the outer binding
+measureScope() {
+  total = 10
+  innerTotal = 0
+  {
+    total = 25
+    innerTotal = total
+  }
+  (innerTotal, total)
+}
+
+assert measureScope() == (25, 10)

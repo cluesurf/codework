@@ -1,0 +1,13 @@
+program boolean_values;
+
+procedure boolean_values();
+var
+  isReady  : boolean = true;
+  hasError : boolean = false;
+  canRun   : boolean;
+  blocked  : boolean;
+begin
+  canRun := isReady & !hasError;
+  blocked := !isReady | hasError;
+  writeln(canRun, " ", blocked);
+end;

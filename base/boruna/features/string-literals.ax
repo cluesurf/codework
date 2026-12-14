@@ -1,0 +1,5 @@
+fn main() -> (String, Bool) {
+    let greeting: String = "Hello, \"world\"\n"
+    let ends_with_newline: Bool = greeting.ends_with("\n")
+    (greeting, ends_with_newline)
+}

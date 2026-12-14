@@ -1,0 +1,11 @@
+Prefix(csv:=<https://example.org/csv#>)
+Prefix(tsv:=<https://example.org/tsv#>)
+Prefix(:=<https://example.org/main#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(<https://example.org/main>
+  Declaration(DataProperty(csv:format))
+  Declaration(DataProperty(tsv:format))
+  DataPropertyAssertion(csv:format :Row "a,b"^^xsd:string)
+  DataPropertyAssertion(tsv:format :Row "a\tb"^^xsd:string)
+)

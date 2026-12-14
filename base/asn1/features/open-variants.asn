@@ -1,0 +1,10 @@
+OpenEventModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+  Event ::= CHOICE {
+    click  INTEGER,
+    ...,
+    resize SEQUENCE { width INTEGER, height INTEGER }
+  }
+
+  clickEvent  Event ::= click  : 1
+  resizeEvent Event ::= resize : { width 1280, height 720 }
+END

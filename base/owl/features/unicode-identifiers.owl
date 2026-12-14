@@ -1,0 +1,11 @@
+Prefix(:=<https://example.org/geometry#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(<https://example.org/geometry>
+  Declaration(DataProperty(:π))
+  Declaration(DataProperty(:δ))
+  Declaration(DataProperty(:circleArea))
+  DataPropertyAssertion(:π :Circle1 "3.14159"^^xsd:double)
+  DataPropertyAssertion(:δ :Circle1 "6.25"^^xsd:double)
+  DataPropertyAssertion(:circleArea :Circle1 "19.6349375"^^xsd:double)
+)

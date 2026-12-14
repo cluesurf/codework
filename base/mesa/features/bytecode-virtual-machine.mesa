@@ -1,0 +1,10 @@
+-- Compiled to PrincOps Mesa bytecode (.bcd) for the Pilot Mesa VM
+HelloVM: PROGRAM IMPORTS Put =
+BEGIN
+  Main: PROCEDURE =
+  BEGIN
+    Put.Line[NIL, "Hello, Ada!"];
+  END;
+
+  Main[];
+END.

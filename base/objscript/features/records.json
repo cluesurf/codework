@@ -1,0 +1,16 @@
+{
+  "objscript": "0.2",
+  "description": "Immutable Book record with named fields and formatted summary",
+  "types": {
+    "Book": { "title": "string", "pages": "int" }
+  },
+  "returns": "string",
+  "body": [
+    { "let": "book", "type": "Book", "value": { "obj": { "title": "SICP", "pages": 657 } } },
+    { "return": { "call": "str/format", "args": {
+      "template": "{title} ({pages} pages)",
+      "title": { "get": { "ref": "book" }, "at": "title" },
+      "pages": { "get": { "ref": "book" }, "at": "pages" }
+    } } }
+  ]
+}

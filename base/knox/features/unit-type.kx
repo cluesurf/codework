@@ -1,0 +1,9 @@
+fn recordPing() -> () {
+  print("ping");
+}
+
+fn main() -> () {
+  let done: () = recordPing();
+  let isUnit: bool = done == ();
+  print(isUnit);
+}

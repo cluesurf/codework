@@ -1,0 +1,7 @@
+fn half_float_demo() -> vec2 {
+    let a: f16 = f16(1.5);        // 2-byte binary16
+    let b: f16 = f16(2.25);       // 2-byte binary16
+    let sum: f16 = a + b;         // 3.75
+    let quant: f16 = f16(1000.5); // 10-bit significand rounding
+    return vec2(scalar(sum), scalar(quant));
+}

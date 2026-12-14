@@ -1,0 +1,9 @@
+module higher_inductive_types where
+
+data S1 : U :=
+  | base
+  | loop <i> [(i=0) -> base, (i=1) -> base]
+
+def invertCircle : S1 -> S1 := split
+  | base -> base
+  | loop @ i -> loop @ -i

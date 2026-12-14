@@ -1,0 +1,10 @@
+DEFINE !divides (a=!TOKENS(1) /b=!TOKENS(1))
+  (MOD(!b, !a) EQ 0)
+!ENDDEFINE.
+INPUT PROGRAM.
+  COMPUTE result = !divides a=3 b=12.
+  END CASE.
+  END FILE.
+END INPUT PROGRAM.
+LIST VARIABLES=result.
+EXECUTE.

@@ -1,0 +1,12 @@
+{curl 8.0 applet}
+
+{define-proc {display-name nickname:#String}:String
+    {if-non-null name = nickname then
+        {return name}
+     else
+        {return "guest"}
+    }
+}
+
+{let nickname:#String = null}
+{value {display-name nickname}}

@@ -1,0 +1,15 @@
+Rem Keyword-delimited Procedure and If/End If blocks in AMOS BASIC
+CLASSIFY_SIGN[7] : Print Param$
+CLASSIFY_SIGN[0] : Print Param$
+CLASSIFY_SIGN[-3] : Print Param$
+End
+
+Procedure CLASSIFY_SIGN[N]
+   If N>0
+      Res$="positive"
+   Else If N<0
+      Res$="negative"
+   Else
+      Res$="zero"
+   End If
+End Proc[Res$]

@@ -1,0 +1,11 @@
+define  widths
+        segment, small = n1, 8
+        segment, port  = n2, 16
+        integer  counter
+unit    showWidths
+calc    small(1) := 127
+calc    port(1) := 65535
+calc    counter := 1000000000000
+show    small(1)
+show    port(1)
+show    counter

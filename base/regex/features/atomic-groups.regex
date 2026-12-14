@@ -1,0 +1,6 @@
+(?x)
+# Atomic group locks in 'bc' so matching "abc" fails without backtracking:
+#   a(?>bc|b)c
+# Ordinary alternation backtracks to 'b' and succeeds on "abc":
+#   a(bc|b)c
+^a(?>bc|b)c$

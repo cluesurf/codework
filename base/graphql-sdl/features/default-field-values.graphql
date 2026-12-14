@@ -1,0 +1,9 @@
+input ServerOptions {
+  host: String! = "localhost"
+  port: Int! = 8080
+  tls: Boolean! = false
+}
+
+type Query {
+  startServer(options: ServerOptions! = { port: 9000 }): String!
+}

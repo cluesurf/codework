@@ -1,0 +1,13 @@
+define base (-> Int32):
+  10
+
+define add_base (Int32 -> Int32):
+  -> x;
+  x + base
+
+define caller (-> Int32):
+  100 -> base;
+  5 add_base
+
+define main (-> +IO):
+  caller show say

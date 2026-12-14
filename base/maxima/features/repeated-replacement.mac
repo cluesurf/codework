@@ -1,0 +1,8 @@
+simp : false$
+matchdeclare(x, true)$
+defrule(r_right, x + 0, x)$
+defrule(r_left, 0 + x, x)$
+
+reduced : applyb1(((a + 0) + (0 + b)) + 0, r_right, r_left);
+simp : true$
+disp(reduced);

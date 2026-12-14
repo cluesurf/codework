@@ -1,0 +1,13 @@
+OrderWireModule DEFINITIONS IMPLICIT TAGS ::= BEGIN
+  OrderEvent ::= SEQUENCE {
+    orderId  [1] INTEGER (0..18446744073709551615),
+    sku      [2] UTF8String,
+    quantity [3] INTEGER (0..4294967295)
+  }
+
+  sampleOrder OrderEvent ::= {
+    orderId  9001,
+    sku      "WIDGET-A",
+    quantity 4
+  }
+END

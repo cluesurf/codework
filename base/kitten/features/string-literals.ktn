@@ -1,0 +1,9 @@
+define main (-> +IO):
+  "Hello, \"world\"\n" -> greeting;
+  greeting length show say
+  greeting last
+  match:
+    case some (ch):
+      (ch == '\n') show say
+    case none:
+      false show say

@@ -1,0 +1,12 @@
+language Essence 1.3
+
+letting base be 10
+letting addBase5 be 5 + base
+
+$ A local binder named base inside a comprehension does not affect addBase5
+letting callerVals be [base | base : int(100..100)]
+
+find result : int(0..200)
+such that
+  result = addBase5,
+  |callerVals| = 1

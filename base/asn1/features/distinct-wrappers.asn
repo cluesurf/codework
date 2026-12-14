@@ -1,0 +1,14 @@
+TemperatureModule DEFINITIONS EXPLICIT TAGS ::= BEGIN
+  Celsius    ::= [APPLICATION 10] REAL
+  Fahrenheit ::= [APPLICATION 11] REAL
+
+  BoilingCheck ::= SEQUENCE {
+    temperature Celsius,
+    isBoiling   BOOLEAN
+  }
+
+  waterBoiling BoilingCheck ::= {
+    temperature { mantissa 100, base 10, exponent 0 },
+    isBoiling   TRUE
+  }
+END

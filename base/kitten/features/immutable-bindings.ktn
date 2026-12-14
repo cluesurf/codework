@@ -1,0 +1,6 @@
+define main (-> +IO):
+  8080 -> port;
+  port + 1 -> next_port;
+  // Bindings in Kitten are immutable; port cannot be reassigned to 9090.
+  port show say
+  next_port show say

@@ -1,0 +1,13 @@
+namespace Grading;
+
+table ScoreEntry {
+  name: string (key);
+  score: int32;
+}
+
+table ScoreBoard {
+  // Sorted by key for O(log n) lookup by name such as "lin"
+  scores: [ScoreEntry];
+}
+
+root_type ScoreBoard;

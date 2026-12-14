@@ -1,0 +1,10 @@
+package example:greet@0.1.0;
+
+interface greeter {
+  /// Greets a caller by name for LSP hover and go-to-definition.
+  greet: func(name: string) -> string;
+}
+
+world editor-target {
+  export greeter;
+}

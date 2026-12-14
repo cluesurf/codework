@@ -1,0 +1,12 @@
+class Connector {
+    msg connect host: String port: Int tls: Bool -> String {
+        let scheme = if tls { "https" } else { "http" };
+        return scheme + "://" + host + ":" + port.toString();
+    }
+}
+
+fn main() {
+    let client = Connector;
+    let url = [client connect tls: true port: 443 host: "example.com"];
+    println(url);
+}

@@ -1,0 +1,4 @@
+# Doubles a matched numeric expression by prefixing factor 2
+DoubleValue <- "2" WS* "*" WS* Number # multiplies input by 2
+Number      <- [0-9]+
+WS          <- [ \t]

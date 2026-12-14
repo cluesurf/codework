@@ -1,0 +1,12 @@
+-- HyperCard 2.0 JIT-compiles hot script handlers on first execution
+function sumStep n
+  put 0 into total
+  repeat with i = 1 to n
+    add i to total
+  end repeat
+  return total
+end sumStep
+
+on runHot
+  put sumStep(100000) into msg
+end runHot

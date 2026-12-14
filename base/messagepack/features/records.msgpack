@@ -1,0 +1,6 @@
+# Binary layout (hex) for Book record {"title": "SICP", "pages": 657}
+82                   # fixmap (2 entries)
+  a5 7469746c65      # fixstr "title"
+  a4 53494350        # fixstr "SICP"
+  a5 7061676573      # fixstr "pages"
+  cd 0291            # uint 16 big-endian 657 (0x0291)

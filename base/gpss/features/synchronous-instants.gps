@@ -1,0 +1,11 @@
+* Two parallel branches react via READY -> DONE at tick 0
+         SIMULATE
+         GENERATE  0,,,1
+         SPLIT     1,BRANCHB
+         LOGIC S   READY         ; Branch A emits READY at tick 0
+         TERMINATE 0
+BRANCHB  GATE LS   READY         ; Branch B reacts in same instant
+         LOGIC S   DONE
+         TERMINATE 1
+         START     1
+         END

@@ -1,0 +1,12 @@
+fn buildOrphanCycle() {
+  let orphanA = table{label: "orphanA", next: null}
+  let orphanB = table{label: "orphanB", next: orphanA}
+  orphanA.next = orphanB
+}
+
+let tail = table{label: "tail", next: null}
+let middle = table{label: "middle", next: tail}
+let head = table{label: "head", next: middle}
+buildOrphanCycle()
+// Go's tracing GC reclaims the unreachable cycle while keeping head's chain live.
+print("${head.label} -> ${head.next.label} -> ${head.next.next.label}")

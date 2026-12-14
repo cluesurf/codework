@@ -1,0 +1,8 @@
+fun make_adder(step) {
+    return fun (value) {
+        return value + step;
+    };
+}
+
+let add_five = make_adder(5);
+$println(add_five(7).to_s());

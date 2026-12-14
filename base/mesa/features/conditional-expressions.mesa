@@ -1,0 +1,10 @@
+CondExprDemo: PROGRAM =
+BEGIN
+  ClassifyTemp: PUBLIC PROCEDURE [temp: INTEGER] RETURNS [STRING] =
+  BEGIN
+    tier: STRING = IF temp >= 30 THEN "hot"
+      ELSE IF temp >= 15 THEN "mild"
+      ELSE "cold";
+    RETURN [tier];
+  END;
+END.

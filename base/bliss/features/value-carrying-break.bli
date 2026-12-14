@@ -1,0 +1,15 @@
+MODULE leave_val_mod (IDENT = '1.0') =
+BEGIN
+  GLOBAL ROUTINE first_doubled_over_ten =
+  BEGIN
+    LOCAL nums : VECTOR[4] INITIAL(3, 7, 12, 19);
+    search:
+    BEGIN
+      INCR i FROM 0 TO 3 DO
+        IF .nums[.i] GTR 10
+        THEN LEAVE search WITH .nums[.i] * 2;
+      -1
+    END
+  END;
+END
+ELUDOM

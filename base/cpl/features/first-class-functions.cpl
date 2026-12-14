@@ -1,0 +1,11 @@
+let AddOne(x) = x + 1
+let Square(x) = x * x
+
+let RunPipeline() = result of
+§
+  array ops = [AddOne, Square]
+  integer value = 3
+  for i = 1 to 2 do
+    value := ops[i](value)
+  result is value || 3 -> 4 -> 16
+§

@@ -1,0 +1,9 @@
+// Chap distinguishes $variables from @labels via leading sigils
+2 -> $count
+[10, 20] -> $scores
+1 -> $meta_active
+$scores -> length -> $score_len
+$count, $score_len -> add -> $total
+@done -> jump
+@done
+$total -> print

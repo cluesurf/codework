@@ -1,0 +1,8 @@
+|| Strict boolean values with ~ (not), & (and), and | (or)
+def isReady = true
+def hasError = false
+
+def canProceed = isReady & (~hasError)
+def blocked = (~isReady) | hasError
+
+(canProceed, blocked, bool isReady, bool 1) ?

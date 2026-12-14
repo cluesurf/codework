@@ -1,0 +1,9 @@
+dec format_tag : list char -> list char -> list char;
+--- format_tag (prefix) <= lambda text => prefix <> text;
+
+dec info_log : list char -> list char;
+--- info_log <= format_tag ("[info] ");
+
+dec message : list char;
+--- message <= info_log ("ready");
+! Evaluates to "[info] ready"

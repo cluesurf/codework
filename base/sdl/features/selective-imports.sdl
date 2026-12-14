@@ -1,0 +1,14 @@
+package Stats;
+  procedure Min; fpar in a Integer, in b Integer; returns Integer;
+    start; decision a < b; (true): return a; (false): return b; enddecision;
+  endprocedure Min;
+  procedure Max; fpar in a Integer, in b Integer; returns Integer;
+    start; decision a > b; (true): return a; (false): return b; enddecision;
+  endprocedure Max;
+  procedure Abs; fpar in x Integer; returns Integer;
+    start; decision x < 0; (true): return -x; (false): return x; enddecision;
+  endprocedure Abs;
+endpackage Stats;
+
+use Stats / Min, Max;
+procedure Demo; returns Integer; start; return call Min(3, 7); endprocedure;

@@ -1,0 +1,14 @@
+name: Render Team Summary
+on: workflow_dispatch
+jobs:
+  render-list:
+    runs-on: ubuntu-latest
+    env:
+      ITEMS: '["Ada", "Lin"]'
+    steps:
+      - name: Emit Markdown heading and bullet list
+        run: |
+          echo "## Members" >> "$GITHUB_STEP_SUMMARY"
+          for item in $(echo "$ITEMS" | jq -r '.[]'); do
+            echo "- $item" >> "$GITHUB_STEP_SUMMARY"
+          done

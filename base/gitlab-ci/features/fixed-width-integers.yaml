@@ -1,0 +1,15 @@
+spec:
+  inputs:
+    small:
+      type: number
+      default: 127
+    port:
+      type: number
+      default: 65535
+    counter:
+      type: number
+      default: 1000000000000
+---
+inspect-widths:
+  script:
+    - echo "i8=$[[ inputs.small ]] u16=$[[ inputs.port ]] i64=$[[ inputs.counter ]]"

@@ -1,0 +1,10 @@
+0010 PRINT countDigits(0); " "; countDigits(2048)
+0020 END
+0030 FUNC countDigits(n) CLOSED
+0040   digits := 0
+0050   REPEAT
+0060     n := n DIV 10
+0070     digits := digits + 1
+0080   UNTIL n = 0
+0090   RETURN digits
+0100 ENDFUNC countDigits

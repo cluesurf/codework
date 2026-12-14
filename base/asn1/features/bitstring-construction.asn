@@ -1,0 +1,11 @@
+BitHeaderModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+  VersionBits ::= BIT STRING (SIZE (4))
+  FlagsBits   ::= BIT STRING (SIZE (4))
+  LengthBits  ::= BIT STRING (SIZE (8))
+  HeaderBits  ::= BIT STRING (SIZE (16))
+
+  version VersionBits ::= '0110'B
+  flags   FlagsBits   ::= '0011'B
+  length  LengthBits  ::= '00101010'B
+  header  HeaderBits  ::= '632A'H
+END

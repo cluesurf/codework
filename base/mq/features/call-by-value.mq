@@ -1,0 +1,10 @@
+# Scalar arguments are copied into the callee without mutating the caller's binding
+def add_ten_locally(amount):
+  var local_amount = amount
+  | local_amount = local_amount + 10
+  | local_amount
+end
+
+let price = 50
+| let updated = add_ten_locally(price)
+| [updated, price]

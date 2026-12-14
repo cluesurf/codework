@@ -1,0 +1,12 @@
+import CompactStandardLibrary;
+
+export ledger scores: Vector<3, Uint<64>>;
+
+export circuit updatePersistent(): [] {
+  scores = [99, scores[1], scores[2]];
+}
+
+export pure circuit previewCopy(input: Uint<64>): Uint<64> {
+  const scoresCopy: Vector<3, Uint<64>> = [50, input, 0];
+  return scoresCopy[0];
+}

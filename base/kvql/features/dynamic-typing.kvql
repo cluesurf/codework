@@ -1,0 +1,4 @@
+PUT "slot" = 10;
+SELECT value + 5 AS added FROM kv WHERE key = "slot";
+PUT "slot" = "ten";
+SELECT LENGTH(value) AS char_len FROM kv WHERE key = "slot";

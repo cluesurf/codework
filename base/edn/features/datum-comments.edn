@@ -1,0 +1,4 @@
+;; Discard the nested (+ 100 200) form while keeping 1 and 2
+{:expr (+ 1 #_(+ 100 200) 2)
+ :values [1 #_(+ 100 200) 2]
+ :sum 3}

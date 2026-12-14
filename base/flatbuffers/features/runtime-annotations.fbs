@@ -1,0 +1,14 @@
+namespace Api;
+
+attribute "route";
+
+table Empty {}
+
+table HealthReply {
+  status: string;
+}
+
+rpc_service HealthService {
+  // Preserved in .bfbs reflection schema for runtime metadata lookup
+  HealthCheck(Empty): HealthReply (route: "/health");
+}

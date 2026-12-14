@@ -1,0 +1,8 @@
+# Read-only view finishes before owned collection is updated
+node OwnedList
+  own items = [4, 6, 8]
+  view slice = items
+  output initialSum = sum(slice)
+  release slice
+  update items = append(items, 10)
+  output finalCount = length(items)

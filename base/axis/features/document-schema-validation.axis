@@ -1,0 +1,8 @@
+SHAPE Invoice
+  id STRING 1..64 REQUIRED
+  items LIST FLOAT MIN 1 REQUIRED
+
+FLOW validate_invoice post /invoices/validate
+  # Rejects payloads missing id or containing non-numeric items before body runs
+  LET invoice BODY Invoice
+  RETURN 200 { valid true, id invoice.id, count LENGTH invoice.items }

@@ -1,0 +1,11 @@
+class RangeCopier {
+    msg copyRange from startIndex: Int to endIndex: Int -> Int {
+        return endIndex - startIndex;
+    }
+}
+
+fn main() {
+    let copier = RangeCopier;
+    let span = [copier copyRange from: 3 to: 10];
+    println(span);
+}

@@ -1,0 +1,9 @@
+define add_one (Int32 -> Int32):
+  1 (+)
+
+define apply_twice<A, +P> (A, (A -> A +P) -> A +P):
+  -> x, quot;
+  x quot call quot call
+
+define main (-> +IO):
+  3 { add_one } apply_twice show say

@@ -1,0 +1,5 @@
+let tailPair = (items: dynamic) {
+    pack("last", items[-1], "secondLast", items[-2])
+};
+let pair = tailPair(dynamic([10, 20, 30, 40, 50]));
+print Last = tolong(pair.last), SecondLast = tolong(pair.secondLast)

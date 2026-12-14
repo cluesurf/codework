@@ -1,0 +1,4 @@
+MAIN
+  DISPLAY "ready"
+  EXIT PROGRAM 0
+END MAIN

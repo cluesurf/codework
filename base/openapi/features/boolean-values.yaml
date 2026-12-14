@@ -1,0 +1,12 @@
+openapi: 3.1.0
+info:
+  title: Status Flags API
+  version: 1.0.0
+components:
+  schemas:
+    ReadinessFlags:
+      type: object
+      required: [isReady, hasError]
+      properties:
+        isReady: { type: boolean, example: true }
+        hasError: { type: boolean, example: false }

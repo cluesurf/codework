@@ -1,0 +1,14 @@
+%begin
+  %string(16)%fn classifySign(%integer n)
+    %if n > 0 %then %start
+      %result = "positive"
+    %finish %else %if n < 0 %then %start
+      %result = "negative"
+    %finish %else %start
+      %result = "zero"
+    %finish
+  %end
+
+  printstring(classifySign(7))
+  newline
+%endofprogram

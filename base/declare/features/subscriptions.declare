@@ -1,0 +1,13 @@
+View ClockSubscriptions [
+    width = 260,
+    height = 64,
+    running: boolean = true,
+
+    subscriptions(): string {
+        return running ? "timer:1000ms" : "Sub.none"
+    },
+
+    onClick() { running = !running },
+
+    Text [ x = center, y = center, text = { subscriptions() } ]
+]

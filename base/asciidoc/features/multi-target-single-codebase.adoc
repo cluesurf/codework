@@ -1,0 +1,13 @@
+// Build HTML5, PDF, and manpage from one .adoc source
+= Greeting
+:name: Ada
+
+ifdef::backend-html5[]
+Hello, {name}! (HTML5 target)
+endif::[]
+ifdef::backend-pdf[]
+Hello, {name}! (PDF target)
+endif::[]
+ifndef::backend-html5,backend-pdf[]
+Hello, {name}!
+endif::[]

@@ -1,0 +1,13 @@
+@scene {
+  sphere#thermostat;
+}
+
+#thermostat {
+  --temp: 22;
+  --tier: if(
+    style(--temp >= 30): "hot";
+    style(--temp >= 15): "mild";
+    else: "cold"
+  );
+  content: var(--tier);
+}

@@ -1,0 +1,12 @@
+let base = 10
+
+fn addBase(x) {
+  return x + base
+}
+
+fn caller() {
+  let base = 100
+  return addBase(5)
+}
+
+print(caller())

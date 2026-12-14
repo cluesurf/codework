@@ -1,0 +1,15 @@
+$ENTRY Go {
+    = <Prout <Clamp 15 0 10>>
+      <Prout <Clamp -3 0 10>>
+      <Prout <Clamp 6 0 10>>;
+}
+
+Clamp {
+    s.Value s.Low s.High, <Compare s.Value s.Low> : {
+        '-' = s.Low;
+        s.Ord, <Compare s.Value s.High> : {
+            '+' = s.High;
+            s.Ord2 = s.Value;
+        };
+    };
+}

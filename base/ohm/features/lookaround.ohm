@@ -1,0 +1,5 @@
+// Positive lookahead asserts " USD" without consuming it in amount
+UsdAmount {
+  Token = "$" amount &" USD"
+  amount = digit+
+}

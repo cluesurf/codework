@@ -1,0 +1,10 @@
+{{#*inline "display_name"}}
+  {{#if (eq nickname null)}}
+    guest
+  {{else}}
+    {{nickname}}
+  {{/if}}
+{{/inline}}
+
+<p>{{> display_name nickname=null}}</p>
+<p>{{> display_name nickname=""}}</p>

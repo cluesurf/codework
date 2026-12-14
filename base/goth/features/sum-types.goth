@@ -1,0 +1,10 @@
+# Algebraic sum type with variants and exhaustive area dispatch
+enum Shape where Circle F64 | Rectangle F64 F64
+
+╭─ area : Shape → F64
+╰─ match ₀
+     ⟨Circle r⟩ → 3.14159265 × r × r
+     ⟨Rectangle w h⟩ → w × h
+
+╭─ main : () → ⟨F64, F64⟩
+╰─ ⟨area ⟨Circle 2.0⟩, area ⟨Rectangle 3.0 4.0⟩⟩

@@ -1,0 +1,4 @@
+# promql-langserver provides hover docs and metric metadata for this query
+sum by (handler) (
+  rate(http_requests_total{handler="greet"}[5m])
+)

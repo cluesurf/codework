@@ -1,0 +1,8 @@
+active_value() := block(
+    /* Outer block comment
+       /* Inner nested block comment: return(0), */
+       outer comment remains open until here */
+    return(42)
+);
+
+disp(active_value());

@@ -1,0 +1,8 @@
+define square (Int32 -> Int32):
+  dup (*)
+
+define sum_of_squares (List<Int32> -> Int32):
+  { square } map 0 { (+) } foldl
+
+define main (-> +IO):
+  [1, 2, 3, 4] sum_of_squares show say

@@ -1,0 +1,7 @@
+# Joy's runtime reclaims unreachable cells during a tracing gc pass
+DEFINE
+    head == [1 [2 [3]]];
+    orphanCycle == [[10 20] [20 10]] pop .
+
+orphanCycle gc
+head .

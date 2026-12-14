@@ -1,0 +1,10 @@
+import CompactStandardLibrary;
+
+export pure circuit firstEven(nums: Vector<5, Uint<64>>): Maybe<Uint<64>> {
+  for (const n of nums) {
+    if ((n & 1) == 0) {
+      return some<Uint<64>>(n);
+    }
+  }
+  return none<Uint<64>>();
+}

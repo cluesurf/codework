@@ -1,0 +1,17 @@
+asyncapi: 3.0.0
+info:
+  title: Directional Integer Channel
+  version: 1.0.0
+channels:
+  sharedInts:
+    address: pipe/ints
+    messages:
+      item:
+        payload: { type: integer, examples: [42] }
+operations:
+  produce:
+    action: send
+    channel: { $ref: "#/channels/sharedInts" }
+  consume:
+    action: receive
+    channel: { $ref: "#/channels/sharedInts" }

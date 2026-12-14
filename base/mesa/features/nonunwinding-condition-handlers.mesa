@@ -1,0 +1,17 @@
+SignalDemo: PROGRAM =
+BEGIN
+  LowDiskCondition: SIGNAL [freeMegabytes: CARDINAL] = CODE;
+  lastWarn: CARDINAL <- 0;
+
+  CheckDisk: PROCEDURE [freeMegabytes: CARDINAL] RETURNS [BOOLEAN] =
+  BEGIN
+    IF freeMegabytes < 20 THEN SIGNAL LowDiskCondition[freeMegabytes];
+    RETURN [TRUE]; -- execution resumes here without unwinding the stack
+  END;
+
+  Run: PUBLIC PROCEDURE RETURNS [BOOLEAN] =
+  BEGIN
+    ENABLE LowDiskCondition => BEGIN lastWarn <- freeMegabytes; RESUME; END;
+    RETURN [CheckDisk[12]];
+  END;
+END.

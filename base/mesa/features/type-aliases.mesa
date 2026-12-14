@@ -1,0 +1,15 @@
+AliasDemo: PROGRAM =
+BEGIN
+  Pair: TYPE = RECORD [x, y: REAL];
+  Point2D: TYPE = Pair;
+
+  Manhattan: PUBLIC PROCEDURE [p: Point2D] RETURNS [REAL] =
+  BEGIN
+    RETURN [ABS[p.x] + ABS[p.y]];
+  END;
+
+  Main: PROCEDURE =
+  BEGIN
+    dist: REAL <- Manhattan[[3.0, 4.0]]; -- 7.0
+  END;
+END.

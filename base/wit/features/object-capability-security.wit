@@ -1,0 +1,13 @@
+package example:ocap@0.1.0;
+
+interface reader-cap {
+  resource file-reader {
+    read-line: func() -> option<string>;
+  }
+
+  count-lines: func(reader: borrow<file-reader>) -> u32;
+}
+
+world isolated-counter {
+  export reader-cap;
+}

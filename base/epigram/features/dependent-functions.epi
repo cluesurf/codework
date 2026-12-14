@@ -1,0 +1,9 @@
+data (n : Nat) => Vec (A : *) (n : Nat) : * where
+  vnil : Vec A zero
+  vcons (x : A) (xs : Vec A n) : Vec A (suc n)
+
+let head (A : *) (n : Nat) (xs : Vec A (suc n)) : A
+  head A n (vcons x xs) => x
+
+let firstTen : Nat
+  firstTen => head Nat 1 (vcons 10 (vcons 20 vnil))

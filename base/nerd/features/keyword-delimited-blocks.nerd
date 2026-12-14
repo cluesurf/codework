@@ -1,0 +1,15 @@
+fn classifySign n
+  if n gt zero
+    ret "positive"
+  else if n lt zero
+    ret "negative"
+  else
+    ret "zero"
+  done
+done
+
+fn main
+  out call classifySign 5
+  out call classifySign -2
+  out call classifySign zero
+done

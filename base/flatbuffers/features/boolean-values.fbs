@@ -1,0 +1,8 @@
+namespace Status;
+
+table Readiness {
+  is_ready: bool = true;
+  has_error: bool = false;
+}
+
+root_type Readiness;

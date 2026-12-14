@@ -1,0 +1,15 @@
+=encoding UTF-8
+
+=head1 TEAM
+
+Bindings created in Perl code mode drive generated Pod markup.
+
+=cut
+
+my @items = ("Ada", "Lin");
+
+print "=head2 Members\n\n=over 4\n\n";
+for my $name (@items) {
+    print "=item * $name\n\n";
+}
+print "=back\n\n=cut\n";

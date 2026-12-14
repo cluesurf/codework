@@ -1,0 +1,8 @@
+; Jump directly to shared cleanup routine at 0020 if ok1 (0100) or ok2 (0101) fails
+0010 SUB 008  ARG 0100  ARG 0000  RES 0020
+0011 SUB 008  ARG 0101  ARG 0000  RES 0020
+0012 SUB 000  ARG 0001  RES 0102
+0013 JMP 0020
+; Shared cleanup at 0020 executes once
+0020 SUB 000  ARG 0000  RES 0103
+0021 END 000

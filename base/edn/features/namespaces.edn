@@ -1,0 +1,5 @@
+;; Namespaced symbols and keywords prevent collisions across csv and tsv
+{:functions {csv/format {:delimiter ","}
+             tsv/format {:delimiter "\t"}}
+ :calls [(csv/format ["a" "b"])
+         (tsv/format ["a" "b"])]}

@@ -1,0 +1,8 @@
+#lang attalambda
+
+; Multi-parameter definitions curry into nested single-argument lambdas
+(def multiply a b = (mul a b))
+
+(def double = (multiply 2))
+(def result = (double 9))
+; result evaluates to 18

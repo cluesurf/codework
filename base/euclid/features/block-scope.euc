@@ -1,0 +1,9 @@
+procedure ShadowTotals(var innerTotal, outerTotal: SignedInt) =
+begin
+  var total: SignedInt := 10
+  begin
+    var total: SignedInt := 25
+    innerTotal := total
+  end
+  outerTotal := total
+end ShadowTotals

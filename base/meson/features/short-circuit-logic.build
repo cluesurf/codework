@@ -1,0 +1,6 @@
+divisor = 0
+dividend = 10
+safe_divides = divisor != 0 and (dividend % divisor == 0)
+# Right operand is skipped when left determines the boolean outcome
+short_or = true or (dividend / divisor == 0)
+assert(not safe_divides and short_or)

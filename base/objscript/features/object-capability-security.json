@@ -1,0 +1,11 @@
+{
+  "objscript": "0.2",
+  "description": "Count lines using only an explicitly granted read-only file capability",
+  "imports": { "reader": "cap/fs/read_only:/tmp/data.txt" },
+  "returns": "int",
+  "body": [
+    { "let": "text", "value": { "call": "reader", "args": {} } },
+    { "let": "lines", "value": { "call": "str/split", "args": { "text": { "ref": "text" }, "sep": "\n" } } },
+    { "return": { "call": "list/len", "args": { "list": { "ref": "lines" } } } }
+  ]
+}

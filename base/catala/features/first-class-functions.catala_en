@@ -1,0 +1,16 @@
+declaration add_one content integer
+  depends on x content integer
+  equals x + 1
+
+declaration square content integer
+  depends on x content integer
+  equals x * x
+
+declaration scope Pipeline:
+  output operations content list of (integer depends on integer)
+  output result content integer
+
+scope Pipeline:
+  definition operations equals [add_one; square]
+  definition result equals
+    combine all fn among operations in acc initially 3 with fn of acc

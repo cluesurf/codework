@@ -1,0 +1,11 @@
+type Direction = "north" | "south" | "east" | "west"
+
+fn stepHeading(direction: Direction): string =
+  match direction {
+    "north" => "N",
+    "south" => "S",
+    "east" => "E",
+    "west" => "W"
+  }
+
+let ok = stepHeading("north")

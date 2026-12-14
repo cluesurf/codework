@@ -1,0 +1,21 @@
+Public Log As New String[]
+
+Class TrackedBuffer
+  Private $label As String
+
+  Public Sub _new(label As String)
+    $label = label
+  End
+
+  Public Sub _free()
+    Log.Add($label)
+  End
+End Class
+
+Public Sub Main()
+  Dim first As TrackedBuffer = New TrackedBuffer("alpha")
+  Dim second As TrackedBuffer = first
+  first = Null
+  second = Null
+  Print Log.Join(",")
+End

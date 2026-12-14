@@ -1,0 +1,15 @@
+#!/usr/bin/env expect
+set scale 2
+
+proc scaled {value} {
+    upvar 1 scale activeScale
+    return [expr {$value * $activeScale}]
+}
+
+proc withScaleTen {value} {
+    set scale 10
+    return [scaled $value]
+}
+
+puts [scaled 4]
+puts [withScaleTen 4]

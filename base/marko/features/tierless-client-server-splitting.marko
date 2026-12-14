@@ -1,0 +1,11 @@
+// Server-only pricing table stays on the server; client hydrates only qty updates
+static const catalog = { book: 15, pen: 3 };
+static function lookupPrice(sku) {
+  return catalog[sku] ?? 0;
+}
+
+<const/unitPrice=lookupPrice("book")/>
+<let/qty=2/>
+
+<p>Total: ${unitPrice * qty}</p>
+<button onClick() { qty++ }>Add one</button>

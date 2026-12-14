@@ -1,0 +1,14 @@
+# Commas are insignificant lexical punctuation in GraphQL, so trailing commas are valid.
+type Query {
+  joinTwo(
+    first: String!,
+    second: String!,
+  ): String!
+  palette(
+    colors: [String!]! = [
+      "red",
+      "green",
+      "blue",
+    ],
+  ): [String!]!
+}

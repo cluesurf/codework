@@ -1,0 +1,11 @@
+.\" Classify the numeric sign of n and append to log
+.ds log ""
+.de record_sign
+.ie (\\$1 > 0) .as log "pos "
+.el .ie (\\$1 == 0) .as log "zero "
+.el .as log "neg "
+..
+.record_sign 5
+.record_sign 0
+.record_sign -3
+\*[log]

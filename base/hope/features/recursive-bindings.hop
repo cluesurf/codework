@@ -1,0 +1,8 @@
+dec compute_factorial : num -> num;
+--- compute_factorial (n) <=
+  fact (n)
+  where fact == lambda k => if k <= 1 then 1 else k * fact (k - 1);
+
+dec result : num;
+--- result <= compute_factorial (5);
+! Evaluates to 120

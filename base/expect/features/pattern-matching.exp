@@ -1,0 +1,13 @@
+#!/usr/bin/env expect
+proc classifyScore {score} {
+    switch -regexp -- $score {
+        {^100$}      { return "perfect" }
+        {^[89][0-9]$} { return "strong" }
+        {^[67][0-9]$} { return "passing" }
+        default      { return "retry" }
+    }
+}
+
+foreach s {100 88 65 42} {
+    puts "$s -> [classifyScore $s]"
+}

@@ -1,0 +1,11 @@
+; C ABI (__sdcccall(1)): first 16-bit arg in HL, second in DE, return in HL
+    public _add_integers
+
+_add_integers:
+    add hl, de
+    ret
+
+call_c_abi:
+    ld hl, 19
+    ld de, 23
+    jp _add_integers    ; returns 42 in HL

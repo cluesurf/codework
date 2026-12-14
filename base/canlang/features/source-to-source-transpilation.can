@@ -1,0 +1,8 @@
+app Greeter
+## Compiled by `can build` into readable JavaScript for workerd
+When
+  scenario greet(name: text) -> text by=members
+    do return "Hello, {name}!"
+  examples greet
+    | name | expect       |
+    | Ada  | Hello, Ada!  |

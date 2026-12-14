@@ -1,0 +1,5 @@
+# Quoted string with escaped quote and trailing line feed
+╭─ main : () → ⟨String, Bool⟩
+╰─ let greeting = "Hello, \"world\"\n"
+   in let hasNewline = endsWith greeting "\n"
+   in ⟨greeting, hasNewline⟩

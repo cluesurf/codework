@@ -1,0 +1,8 @@
+// LabVIEW G Fixed-Point (FXP) deterministic scaled arithmetic
+// Signed FXP with word length 24 bits, integer word length 14 bits (delta = 0.01)
+Control(FXP<+24,14>) a = ToFixedPoint(12.50);
+Control(FXP<+24,14>) b = ToFixedPoint(3.75);
+Control(FXP<+24,14>) base = ToFixedPoint(10.00);
+
+Indicator(FXP<+25,15>) total   = Add(a, b);           // 16.25
+Indicator(FXP<+26,16>) doubled = Multiply(base, 2);   // 20.00

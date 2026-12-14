@@ -1,0 +1,4 @@
+# Group salaries by department and filter to groups with totalSalary > 200
+sum by (department) (
+  employee_salary
+) > 200

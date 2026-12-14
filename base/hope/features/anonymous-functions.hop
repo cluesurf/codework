@@ -1,0 +1,9 @@
+dec make_adder : num -> num -> num;
+--- make_adder (step) <= lambda x => x + step;
+
+dec add_five : num -> num;
+--- add_five <= make_adder (5);
+
+dec result : num;
+--- result <= add_five (7);
+! Evaluates to 12

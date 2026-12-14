@@ -1,0 +1,13 @@
+stages:
+  - check
+
+variables:
+  COUNT: "2"
+  SCORES: "10 20"
+  META_ACTIVE: "1"
+
+sigil-expansion:
+  stage: check
+  script:
+    - set -- $SCORES
+    - echo $((COUNT + $#))

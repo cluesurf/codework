@@ -1,0 +1,11 @@
+\begin{schema}{SigilDemo}
+  count? : \nat \\
+  scores? : \seq \nat \\
+  meta? : STRING \pfun \nat \\
+  total! : \nat
+\where
+  count? = 2 \\
+  scores? = \langle 10, 20 \rangle \\
+  meta? = \{ "active" \mapsto 1 \} \\
+  total! = count? + \# scores?
+\end{schema}

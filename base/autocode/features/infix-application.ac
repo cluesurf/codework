@@ -1,0 +1,11 @@
+TITLE INFIX APPLICATION
+  INTEGERFN divides(INTEGER a, INTEGER b)
+    INTEGER q, rem
+    q = b // a
+    rem = b - a * q
+    IF rem = 0 THEN RESULT = 1
+    RESULT = 0
+  END
+  PRINT(divides(3, 12), 2, 0)
+  STOP
+CLOSE

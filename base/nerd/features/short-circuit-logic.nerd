@@ -1,0 +1,16 @@
+let probeCount zero
+
+fn probeSideEffect
+  set probeCount probeCount plus one
+  ret true
+done
+
+fn safeDivides divisor dividend
+  ret divisor neq zero and dividend mod divisor eq zero
+done
+
+fn main
+  out call safeDivides zero 10
+  out true or call probeSideEffect
+  out probeCount
+done

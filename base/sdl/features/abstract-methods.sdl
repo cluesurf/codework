@@ -1,0 +1,17 @@
+abstract object type Shape;
+  virtual abstract procedure Area;
+    returns Real;
+  procedure Summary;
+    returns Charstring;
+    start;
+      return 'area=' // mkstring(call Area);
+  endprocedure Summary;
+endobject type Shape;
+
+object type Rectangle inherits Shape;
+  dcl width Real := 4.0, height Real := 5.0;
+  redefined procedure Area;
+    returns Real;
+    start; return width * height;
+  endprocedure Area;
+endobject type Rectangle;

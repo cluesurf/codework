@@ -1,0 +1,11 @@
+@startuml
+!function $formatStatus($name, $unreadCount)
+  !return "Hello, " + $name + " (" + $unreadCount + " unread)"
+!endfunction
+
+!$name = "Ada"
+!$unreadCount = 3
+note as Banner
+  $formatStatus($name, $unreadCount)
+end note
+@enduml

@@ -1,0 +1,10 @@
+# Inspected by ansible-language-server for FQCN schema hover and go-to-definition
+- name: Greet user with typed module options
+  hosts: localhost
+  gather_facts: false
+  vars:
+    greet_name: Ada
+  tasks:
+    - name: Emit greeting message
+      ansible.builtin.debug:
+        msg: "Hello, {{ greet_name }}!"

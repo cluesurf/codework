@@ -1,0 +1,13 @@
+{curl 8.0 applet}
+
+{define-proc {active-value}:int
+    |# Disabled legacy path:
+       |# nested comment around old result:
+          {return 13}
+       #|
+       {return 0}
+    #|
+    {return 42}
+}
+
+{value {active-value}}

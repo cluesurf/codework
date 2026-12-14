@@ -1,0 +1,12 @@
+{
+  "objscript": "0.2",
+  "description": "Sandbox grants config.json read capability while denying undeclared network access",
+  "permissions": { "allow_read": ["./config.json"], "allow_net": [] },
+  "imports": { "readFile": "std/fs/read", "fetch": "std/http/fetch" },
+  "returns": "json",
+  "body": [
+    { "let": "cfg", "value": { "call": "readFile", "args": { "path": "./config.json" } } },
+    { "let": "remote", "value": { "try": { "call": "fetch", "args": { "url": "https://example.com" } }, "catch": "permission_denied" } },
+    { "return": { "obj": { "config": { "ref": "cfg" }, "network": { "ref": "remote" } } } }
+  ]
+}

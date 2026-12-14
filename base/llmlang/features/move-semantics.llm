@@ -1,0 +1,9 @@
+// Move ownership (>) without copying the backing string buffer
+: consume text:str -> i64
+    @ len > ^0
+
+: main
+    = buffer "hello"
+    = size @ consume > buffer
+    // Reading `$ buffer` after move fails compile-time affine checking
+    > size

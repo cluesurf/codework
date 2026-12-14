@@ -1,0 +1,8 @@
+# Full-line comment introducing the doubleValue ontology
+Prefix(:=<https://example.org/math#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(<https://example.org/math>
+  Declaration(DataProperty(:doubleValue))
+  DataPropertyAssertion(:doubleValue :Input21 "42"^^xsd:integer) # 2 * 21
+)

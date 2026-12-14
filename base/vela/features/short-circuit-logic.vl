@@ -1,0 +1,11 @@
+probeCount = 0
+
+def probeSideEffect() -> bool:
+    global probeCount
+    probeCount += 1
+    return True
+
+def safeDivides(divisor: int, dividend: int) -> bool:
+    return divisor != 0 and (dividend % divisor == 0)
+
+print(safeDivides(0, 10), True or probeSideEffect(), probeCount)

@@ -1,0 +1,9 @@
+# Full-line comment declaring input and doubled value
+n = 6
+# Multiply n by 2 for emitted build output
+double_value = 12
+
+rule emit_double
+  command = printf '%s\n' "$double_value" > $out
+
+build doubled.txt: emit_double

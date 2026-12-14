@@ -1,0 +1,11 @@
+Prefix(:=<https://example.org/pure#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(<https://example.org/pure>
+  # Pure description-logic axioms have zero filesystem, clock, or network primitives
+  Declaration(DataProperty(:rawName))
+  Declaration(DataProperty(:normalizedName))
+  FunctionalDataProperty(:normalizedName)
+  DataPropertyAssertion(:rawName :User1 " Ada "^^xsd:string)
+  DataPropertyAssertion(:normalizedName :User1 "Ada"^^xsd:string)
+)

@@ -1,0 +1,15 @@
+\documentclass{article}
+\makeatletter
+\def\sumTo#1#2{%
+  \ifnum#1=0
+    #2%
+  \else
+    \expandafter\@firstoftwo
+  \fi
+  {\expandafter\sumTo\expandafter{\the\numexpr#1-1\expandafter}\expandafter{\fpeval{#2+#1}}}%
+  {}%
+}
+\makeatother
+\begin{document}
+\sumTo{100000}{0}
+\end{document}

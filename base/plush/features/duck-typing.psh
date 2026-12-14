@@ -1,0 +1,17 @@
+class Dog {
+    speak(self) {
+        return "woof";
+    }
+}
+
+class Robot {
+    speak(self) {
+        return "beep";
+    }
+}
+
+fun announce(speaker) {
+    return speaker.speak();
+}
+
+$println(announce(Dog()) + ", " + announce(Robot()));

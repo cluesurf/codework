@@ -1,0 +1,13 @@
+#COMPILE EXE
+#DIM ALL
+
+UNION FloatBits
+  f AS SINGLE
+  bits AS DWORD
+END UNION
+
+FUNCTION PBMAIN() AS LONG
+  LOCAL u AS FloatBits
+  u.f = 1.0!
+  STDOUT "0x" & HEX$(u.bits, 8)
+END FUNCTION

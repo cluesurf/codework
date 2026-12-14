@@ -1,0 +1,4 @@
+# Self-recursive rule references itself directly inside its own body
+Factorial <- "factorial(" (Factorial / Number) ")"
+Product   <- Number ("*" Product)?
+Number    <- [0-9]+

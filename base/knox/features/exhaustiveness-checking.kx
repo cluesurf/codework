@@ -1,0 +1,18 @@
+enum TrafficLight {
+  Red,
+  Yellow,
+  Green,
+}
+
+fn nextLight(light: TrafficLight) -> TrafficLight {
+  return match light {
+    TrafficLight::Red => TrafficLight::Green,
+    TrafficLight::Yellow => TrafficLight::Red,
+    TrafficLight::Green => TrafficLight::Yellow,
+  };
+}
+
+fn main() -> () {
+  let next = nextLight(TrafficLight::Red);
+  print(next);
+}

@@ -1,0 +1,6 @@
+-- Parameter type Nat flows inward into the unannotated lambda
+let applyToTen (f : Nat -> Nat) : Nat
+  applyToTen f => f 10
+
+-- Return type Nat synthesizes outward from applyToTen
+let eleven => applyToTen (\ x => suc x)

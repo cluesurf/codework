@@ -1,0 +1,13 @@
+declaration scope BindingRules:
+  output base content integer
+  output next content integer
+  output step_two content integer
+
+scope BindingRules:
+  # All bindings in Catala are immutable by default
+  definition base equals 10
+  definition next equals base + 5
+  # Sequential derivation replaces in-place mutation
+  definition step_two equals
+    let counter_one equals 1 in
+    counter_one + 1

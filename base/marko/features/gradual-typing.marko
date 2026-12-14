@@ -1,0 +1,12 @@
+static function loadRaw(flag: boolean): any {
+  return flag ? 21 : "bad";
+}
+
+static function doubleCount(n: number): number {
+  if (typeof n !== "number") {
+    throw new TypeError("Expected number across gradual boundary");
+  }
+  return n * 2;
+}
+
+<p>${doubleCount(loadRaw(true))}</p>

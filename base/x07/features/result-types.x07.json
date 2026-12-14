@@ -1,0 +1,16 @@
+{
+  "schema_version": "x07.x07ast@0.4.0",
+  "kind": "entry",
+  "module_id": "main",
+  "imports": ["std.int", "std.result"],
+  "decls": [
+    {
+      "kind": "defn",
+      "name": "main.parse_port",
+      "params": [{ "name": "text", "ty": "str" }],
+      "result": "result<i32, str>",
+      "body": ["match", ["std.int.parse", "text"], [["ok", "p"], ["if", ["&&", [">=", "p", 1], ["<=", "p", 65535]], ["result.ok", "p"], ["result.err", "out of range"]]], [["err", "e"], ["result.err", "e"]]]
+    }
+  ],
+  "solve": ["tuple", ["main.parse_port", "8080"], ["main.parse_port", "0"], ["main.parse_port", "abc"]]
+}

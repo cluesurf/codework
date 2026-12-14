@@ -1,0 +1,18 @@
+# Typed result values propagate failures statically across callers.
+define function parse_port taking raw as text returning result of integer or text:
+  if raw is equal to "8080" then return ok 8080. end.
+  if raw is equal to "80" then return ok 80. end.
+  return error "invalid port".
+end.
+
+define function check_privileged taking port as integer returning result of integer or text:
+  if port is less than 1024 then return error "privileged port". end.
+  return ok port.
+end.
+
+define function validate_port taking raw as text returning result of integer or text:
+  let port be try invoke parse_port to raw.
+  return invoke check_privileged to port.
+end.
+
+assert invoke validate_port to "8080" is equal to ok 8080.

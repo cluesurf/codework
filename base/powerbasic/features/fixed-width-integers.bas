@@ -1,0 +1,12 @@
+#COMPILE EXE
+#DIM ALL
+
+FUNCTION PBMAIN() AS LONG
+  LOCAL small AS BYTE
+  LOCAL port AS WORD
+  LOCAL counter AS QUAD
+  small = 127
+  port = 65535
+  counter = 1000000000000&&
+  STDOUT FORMAT$(SIZEOF(small)) & " " & FORMAT$(SIZEOF(port)) & " " & FORMAT$(SIZEOF(counter))
+END FUNCTION

@@ -1,0 +1,12 @@
+(: IEEE-754 double arithmetic with INF and NaN != NaN :)
+declare function local:circle-area($radius as double) as double {
+  3.141592653589793e0 * $radius * $radius
+};
+
+let $inf := 1.0e0 div 0.0e0
+let $nan := 0.0e0 div 0.0e0
+return {
+  "area": local:circle-area(2.5e0),
+  "inf": $inf,
+  "nanNotEqual": $nan ne $nan
+}

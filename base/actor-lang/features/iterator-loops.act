@@ -1,0 +1,9 @@
+Def sumWordLengths(self | words, total)
+{
+  words := #("ant" "bear" "cat");
+  total := 0;
+  do(words, { using(word)
+    total := total + size(word);
+  });
+  ^total;
+}

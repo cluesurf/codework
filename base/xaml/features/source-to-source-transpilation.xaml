@@ -1,0 +1,10 @@
+<UserControl
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  x:Class="GreetingApp.GreeterControl">
+  <!-- XAML compiler transpiles this markup into GreeterControl.g.cs with InitializeComponent -->
+  <x:Code><![CDATA[
+    public string Greet(string name) => "Hello, " + name + "!";
+  ]]></x:Code>
+  <TextBlock x:Name="OutputText" Text="Hello, Ada!" />
+</UserControl>

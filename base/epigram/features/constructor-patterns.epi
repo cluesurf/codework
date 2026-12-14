@@ -1,0 +1,9 @@
+data Shape : * where
+  circle (r : Nat) : Shape
+  rect (w : Nat) (h : Nat) : Shape
+
+let areaApprox (shape : Shape) : Nat
+  areaApprox shape <= case shape {
+    areaApprox (circle r) => mult 3 (mult r r)
+    areaApprox (rect w h) => mult w h
+  }

@@ -1,0 +1,8 @@
+var announce = function(speaker) {
+    return speaker.speak();
+};
+
+var dog = { speak => function() { return "woof"; } };
+var robot = { speak => function() { return "beep"; } };
+
+$print(announce(dog), " ", announce(robot), "\n");

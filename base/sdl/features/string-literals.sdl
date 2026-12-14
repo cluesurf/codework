@@ -1,0 +1,7 @@
+procedure GreetingDemo;
+  returns Charstring;
+  dcl greeting Charstring;
+  start;
+    task greeting := 'Hello, "world"' // mkstring(chr(10));
+    return greeting;
+endprocedure GreetingDemo;

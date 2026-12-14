@@ -1,0 +1,11 @@
+namespace scores
+
+fun updateScore() -> int:
+    var #score = 10
+    #score = #score + 15
+    #score = 40
+    return #score
+
+mcfun main:
+    var #finalScore = updateScore()
+    /tellraw @a {{text(#finalScore)}}

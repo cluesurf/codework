@@ -1,0 +1,11 @@
+// Immutable Book record with named fields in Souffle Datalog
+.type Book = [title: symbol, pages: number]
+
+.decl catalog(book: Book)
+.decl summary(text: symbol)
+.output summary
+
+catalog(["SICP", 657]).
+
+summary(cat(title, " (", to_string(pages), " pages)")) :-
+    catalog([title, pages]).

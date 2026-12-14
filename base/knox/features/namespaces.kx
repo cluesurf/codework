@@ -1,0 +1,9 @@
+// Module csv defines: export fn format(x: string) -> string { return "csv:" + x; }
+// Module tsv defines: export fn format(x: string) -> string { return "tsv:" + x; }
+import csv;
+import tsv;
+
+fn main() -> () {
+  print(csv::format("a,b"));
+  print(tsv::format("a\tb"));
+}

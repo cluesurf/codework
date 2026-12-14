@@ -1,0 +1,9 @@
+MODULE normalize_name(raw_code)
+DEFINE
+  -- Pure state relation with zero filesystem, clock, or environment I/O
+  normalized := raw_code;
+
+MODULE main
+VAR
+  norm : normalize_name(42);
+SPEC AG (norm.normalized = 42)

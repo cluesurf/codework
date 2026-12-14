@@ -1,0 +1,12 @@
+const COLORS: vec3[3] = [
+    vec3(1.0, 0.0, 0.0), // red
+    vec3(0.0, 1.0, 0.0), // green
+    vec3(0.0, 0.0, 1.0), // blue
+];
+
+fn join_two(
+    first: scalar,
+    second: scalar,
+) -> vec2 {
+    return vec2(first, second,);
+}

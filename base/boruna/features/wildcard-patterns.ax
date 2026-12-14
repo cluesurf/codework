@@ -1,0 +1,9 @@
+fn middle(triple: (Int, String, Bool)) -> String {
+    match triple {
+        (_, y, _) => y,
+    }
+}
+
+fn main() -> String {
+    middle((1, "center", true))
+}

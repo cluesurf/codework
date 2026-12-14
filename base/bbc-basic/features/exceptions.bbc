@@ -1,0 +1,13 @@
+PRINT FNsafeParse("-4")
+PRINT FNsafeParse("12")
+END
+
+DEF FNparsePositive(text$)
+LOCAL v%
+v% = VAL(text$)
+IF v% <= 0 THEN ERROR 100, "non-positive input"
+=v%
+
+DEF FNsafeParse(text$)
+ON ERROR LOCAL RESTORE ERROR : =0
+=FNparsePositive(text$)

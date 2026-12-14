@@ -1,0 +1,12 @@
+% Bounded cycle search up to 4 hops violating graph acyclicity
+exists start: Nat . (
+  val(start <= 4) &&
+  mu Cycle(curr: Nat = start, depth: Nat = 0) . (
+    val(depth < 4) && (
+      <next(curr, start)> true ||
+      exists mid: Nat . (
+        val(mid <= 4) && <next(curr, mid)> Cycle(mid, depth + 1)
+      )
+    )
+  )
+)

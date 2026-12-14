@@ -1,0 +1,10 @@
+|| Values carry runtime type tags without static type annotations
+def inspect slot =
+    number slot -> slot + 5
+    string slot -> length slot
+    0
+  where
+    length () = 0
+    length (x : xs) = 1 + length xs
+
+(inspect 10, inspect "ten") ?

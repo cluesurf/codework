@@ -1,0 +1,10 @@
+def activeValue =
+  {- outer block comment
+     {- inner disabled expression: 100 + 200 -}
+     outer comment continues cleanly
+  -}
+  42
+
+theorem active_value_eq:
+  |- activeValue = 42
+  by refl

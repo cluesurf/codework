@@ -1,0 +1,10 @@
+import CompactStandardLibrary;
+
+export pure circuit runBlockScope(): [Uint<64>, Uint<64>] {
+  const total: Uint<64> = 10;
+  const innerTotal: Uint<64> = (() => {
+    const total: Uint<64> = 25;
+    return total;
+  })();
+  return [innerTotal, total];
+}

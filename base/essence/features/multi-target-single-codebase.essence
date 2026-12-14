@@ -1,0 +1,10 @@
+language Essence 1.3
+
+$ One Essence model compiles to Minion, Chuffed, OR-Tools, or Kissat SAT
+$ conjure solve --solver=minion greet.essence
+$ conjure solve --solver=kissat greet.essence
+letting Name be new type enum { Ada }
+
+find greeted : Name
+such that
+  greeted = Ada

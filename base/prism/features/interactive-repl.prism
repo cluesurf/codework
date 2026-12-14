@@ -1,0 +1,10 @@
+dtmc
+
+// Run interactively via prism -sim or GUI simulator with constant overrides
+const int x = 21;
+formula doubled = x * 2;
+
+module repl_probe
+  out : [0..100] init 0;
+  [] out = 0 -> (out' = doubled);
+endmodule

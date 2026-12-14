@@ -1,0 +1,13 @@
+openapi: 3.1.0
+info:
+  title: Ports API
+  version: 1.0.0
+components:
+  schemas:
+    PortMap:
+      type: object
+      additionalProperties: { type: integer }
+      example:
+        http: 80
+        https: 443
+        ssh: 22

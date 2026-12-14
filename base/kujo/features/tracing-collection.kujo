@@ -1,0 +1,12 @@
+func buildOrphanCycle() {
+    let mut orphanA := { "name": "A", "peer": null }
+    let mut orphanB := { "name": "B", "peer": orphanA }
+    orphanA["peer"] = orphanB
+}
+
+let tail := { "name": "tail", "next": null }
+let middle := { "name": "middle", "next": tail }
+let head := { "name": "head", "next": middle }
+buildOrphanCycle()
+// Tracing GC reclaims orphanA <-> orphanB while head -> middle -> tail survives
+print(head["next"]["next"]["name"])

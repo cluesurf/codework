@@ -1,0 +1,12 @@
+#include "Halide.h"
+using namespace Halide;
+
+Func make_bright(Func input) {
+    Var x("x"), y("y"), xo("xo"), yo("yo"), xi("xi"), yi("yi");
+    Func bright("bright");
+    bright(x, y) = input(x, y) * 2;
+
+    // Explicit schedule decoupled from algorithm
+    bright.tile(x, y, xo, yo, xi, yi, 4, 4).vectorize(xi, 4);
+    return bright;
+}

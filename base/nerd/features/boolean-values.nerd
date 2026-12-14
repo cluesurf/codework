@@ -1,0 +1,8 @@
+fn main
+  let isReady true
+  let hasError false
+  let canRun isReady and not hasError
+  let blocked not isReady or hasError
+  out canRun
+  out blocked
+done

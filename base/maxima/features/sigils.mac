@@ -1,0 +1,8 @@
+/* Maxima uses '%' for system constants and '?' for Common Lisp symbols */
+count : 2$
+scores : [10, 20]$
+meta["active"] : 1$
+
+total : ?+(count, length(scores));
+pi_approx : float(%pi);
+disp(total, meta["active"], pi_approx);

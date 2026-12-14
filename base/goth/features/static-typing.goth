@@ -1,0 +1,6 @@
+# Explicit integer parameter and return types checked against callers
+╭─ lineTotal : I64 → I64 → I64
+╰─ ₁ × ₀
+
+╭─ main : () → I64
+╰─ lineTotal 15 3  # 45; passing non-integer arguments is rejected

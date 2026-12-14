@@ -1,0 +1,14 @@
+MODULE BookRecords;
+TYPE
+  Book = RECORD
+    title: ARRAY [0..15] OF CHAR;
+    pages: INTEGER
+  END;
+VAR
+  book: Book;
+BEGIN
+  book.title := "SICP";
+  book.pages := 657;
+  WRITE(book.title); WRITE(" ("); WRITE(book.pages); WRITE(" pages)");
+  WRITELN
+END BookRecords.

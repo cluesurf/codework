@@ -1,0 +1,15 @@
+MODULE main
+VAR
+  step  : 0..2;
+  score : 0..100;
+ASSIGN
+  init(step)  := 0;
+  next(step)  := step < 2 ? step + 1 : 2;
+  init(score) := 10;
+  next(score) :=
+    case
+      step = 0 : score + 15;
+      step = 1 : 40;
+      TRUE     : score;
+    esac;
+SPEC AG (step = 2 -> score = 40)

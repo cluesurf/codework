@@ -1,0 +1,12 @@
+View EmbeddedTsAdder [
+    width = 240,
+    height = 48,
+    a: number = 19,
+    b: number = 23,
+
+    addFast(left: number, right: number): number {
+        return left + right
+    },
+
+    Text [ x = center, y = center, text = { `${addFast(a, b)}` } ]
+]

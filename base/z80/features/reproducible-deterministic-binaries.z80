@@ -1,0 +1,9 @@
+; Fixed origin and pure static bytes with no build timestamps or paths
+    org 0x8000
+
+hello:
+    ld hl, msg
+    ret
+
+msg:
+    db "Hello, Ada!", 0

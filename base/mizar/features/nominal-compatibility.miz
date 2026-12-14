@@ -1,0 +1,18 @@
+:: Nominal struct types separate Account from Customer despite matching fields
+environ
+ vocabularies STRUCT_0, NUMBERS, NAT_1;
+ notations STRUCT_0, NAT_1;
+
+begin
+
+definition
+  struct Account (# accountId -> Nat #);
+  struct Customer (# customerId -> Nat #);
+end;
+
+definition
+  let a be Account;
+  func closeAccount(a) -> Nat equals
+    the accountId of a;
+  coherence;
+end;

@@ -1,0 +1,4 @@
+allowed_roles = ['admin', 'editor', 'viewer']
+is_editor_allowed = 'editor' in allowed_roles
+is_guest_allowed = 'guest' in allowed_roles
+assert(is_editor_allowed and not is_guest_allowed)

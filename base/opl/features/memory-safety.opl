@@ -1,0 +1,11 @@
+PROC sumSlice&:(count%)
+  LOCAL items&(4), i%, total&
+  items&(1) = 10 : items&(2) = 20 : items&(3) = 30 : items&(4) = 0
+  i% = 1 : total& = 0
+  WHILE i% <= count%
+    total& = total& + items&(i%)
+    i% = i% + 1
+  ENDWH
+  items&(4) = 40
+  RETURN total& + items&(4)
+ENDP

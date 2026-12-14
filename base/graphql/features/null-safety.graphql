@@ -1,0 +1,11 @@
+type Query {
+  # Returns String (nullable) when absent; callers explicitly handle missing cities.
+  findCity(code: String!): String
+  cityOrFallback(code: String!, fallback: String! = "unknown"): String!
+}
+
+query LookupCities {
+  known: findCity(code: "BKY")
+  missing: findCity(code: "ZZZ")
+  resolved: cityOrFallback(code: "ZZZ", fallback: "unknown")
+}

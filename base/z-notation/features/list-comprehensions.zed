@@ -1,0 +1,7 @@
+\begin{zed}
+  evenSquares == squash(\{ n : 1 \upto 10 | n \mod 2 = 0 @ n \mapsto n * n \})
+\end{zed}
+
+\begin{zed}
+  \vdash? evenSquares = \langle 4, 16, 36, 64, 100 \rangle
+\end{zed}

@@ -1,0 +1,13 @@
+MODULE nested_mod (IDENT = '1.0') =
+BEGIN
+  EXTERNAL ROUTINE isqrt;
+
+  GLOBAL ROUTINE hypotenuse (width, height) =
+  BEGIN
+    ROUTINE square (value) =
+      .value * .value;
+
+    isqrt(square(.width) + square(.height))
+  END;
+END
+ELUDOM

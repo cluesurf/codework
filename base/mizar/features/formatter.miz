@@ -1,0 +1,13 @@
+:: Canonically indented and spaced Mizar article
+environ
+ vocabularies FINSEQ_1, NAT_1;
+ notations FINSEQ_1, NAT_1;
+
+begin
+
+definition
+  let name be FinSequence of NAT;
+  func greet(name) -> FinSequence of NAT equals
+    name;
+  coherence;
+end;

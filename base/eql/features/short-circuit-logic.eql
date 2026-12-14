@@ -1,0 +1,5 @@
+-- Left operand guards against zero gas_limit before division
+GET number, gas_used, gas_limit
+FROM block 19000000:19000010
+ON eth
+WHERE gas_limit != 0 AND (gas_used * 100 / gas_limit) > 50;

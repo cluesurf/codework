@@ -1,0 +1,14 @@
+Prefix(:=<https://example.org/coins#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(<https://example.org/coins>
+  Declaration(Class(:CoinOutcome))
+  Declaration(Class(:HeadA))
+  Declaration(Class(:HeadB))
+  Declaration(Class(:AtLeastOneHead))
+  EquivalentClasses(:AtLeastOneHead ObjectUnionOf(:HeadA :HeadB))
+  # Conditioned outcomes: (H,H), (H,T), (T,H) => P(HeadA | AtLeastOneHead) = 2/3
+  ClassAssertion(ObjectIntersectionOf(:HeadA :HeadB) :HH)
+  ClassAssertion(ObjectIntersectionOf(:HeadA ObjectComplementOf(:HeadB)) :HT)
+  ClassAssertion(ObjectIntersectionOf(ObjectComplementOf(:HeadA) :HeadB) :TH)
+)

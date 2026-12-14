@@ -1,0 +1,12 @@
+fn addTenLocally(amount: int) -> int {
+  let mut localAmount = amount;
+  localAmount = localAmount + 10;
+  return localAmount;
+}
+
+fn main() -> () {
+  let price: int = 50;
+  let updated = addTenLocally(price);
+  print(updated);
+  print(price);
+}

@@ -1,0 +1,13 @@
+data Band : * where
+  perfect : Band
+  strong : Band
+  passing : Band
+  retry : Band
+
+let classifyBand (b : Band) : String
+  classifyBand b <= case b {
+    classifyBand perfect => "perfect"
+    classifyBand strong => "strong"
+    classifyBand passing => "passing"
+    classifyBand retry => "retry"
+  }

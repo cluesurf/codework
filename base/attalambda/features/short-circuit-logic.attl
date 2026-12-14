@@ -1,0 +1,8 @@
+#lang attalambda
+
+(def safe-divides divisor dividend =
+  (and (not (eq divisor 0))
+       (eq (mod dividend divisor) 0)))
+
+(def zero-safe = (safe-divides 0 10))       ; FALSE without dividing by 0
+(def short-or = (or TRUE (eq (div 1 0) 0))) ; TRUE without forcing right

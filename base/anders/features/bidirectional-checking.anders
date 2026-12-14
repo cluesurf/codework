@@ -1,0 +1,8 @@
+module bidirectional_checking where
+
+def applyToTen (f : Nat -> Nat) : Nat :=
+  f 10
+
+-- Parameter type flows inward to `x`; call result synthesizes `Nat`
+def result : Nat :=
+  applyToTen (\x -> add x 1)

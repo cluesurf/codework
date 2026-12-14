@@ -1,0 +1,9 @@
+|| Structural list patterns for empty, singleton, and multi-element lists
+def endsSum () = 0
+    endsSum (only : ()) = only
+    endsSum (first : rest) = first + last rest
+      where
+        last (x : ()) = x
+        last (x : xs) = last xs
+
+(endsSum (10, 20, 30, 40), endsSum (7), endsSum ()) ?

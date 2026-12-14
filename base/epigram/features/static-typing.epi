@@ -1,0 +1,6 @@
+let lineTotal (unitPrice : Nat) (quantity : Nat) : Nat
+  lineTotal unitPrice quantity => mult unitPrice quantity
+
+let cost : Nat
+  cost => lineTotal 15 3
+-- Type checker verifies Nat inputs and produces 45

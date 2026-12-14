@@ -1,0 +1,8 @@
+* Group record with named title and page-count subfields
+DEFINE BOOK       W 24 A
+  BOOK-TITLE BOOK 1 20 A VALUE 'SICP'
+  BOOK-PAGES BOOK 21 4 B 0 VALUE 657
+
+JOB INPUT NULL
+  DISPLAY BOOK-TITLE ' (' BOOK-PAGES ' pages)'
+  STOP

@@ -1,0 +1,13 @@
+<StackPanel
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:local="clr-namespace:DirectoryApp">
+  <StackPanel.Resources>
+    <PropertyPath x:Key="namePath">Name</PropertyPath>
+    <x:Array x:Key="Users" Type="{x:Type local:User}">
+      <local:User Name="Ada" Age="36" />
+      <local:User Name="Grace" Age="85" />
+    </x:Array>
+  </StackPanel.Resources>
+  <ItemsControl ItemsSource="{StaticResource Users}" DisplayMemberPath="Name" />
+</StackPanel>

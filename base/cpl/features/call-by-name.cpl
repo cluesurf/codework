@@ -1,0 +1,12 @@
+integer ticks = 0
+
+let NextTick() = result of
+§
+  ticks := ticks + 1
+  result is ticks
+§
+
+let RepeatTwice(subst valueExpression) =
+  valueExpression + valueExpression
+
+let total = RepeatTwice(NextTick()) || 1 + 2 = 3

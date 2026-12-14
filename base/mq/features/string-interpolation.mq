@@ -1,0 +1,6 @@
+# Interpolate expressions directly inside s"..." templates
+def format_status(name, unread_count):
+  s"Hello, ${name} (${unread_count} unread)"
+end
+
+format_status("Ada", 3)

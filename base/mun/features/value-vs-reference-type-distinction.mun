@@ -1,0 +1,19 @@
+pub struct(value) PointStruct {
+    x: i64,
+}
+
+pub struct(gc) PointClass {
+    x: i64,
+}
+
+pub fn main() -> bool {
+    let original_struct = PointStruct { x: 1 };
+    let mut copy_struct = original_struct;
+    copy_struct.x = 99;
+
+    let original_class = PointClass { x: 1 };
+    let copy_class = original_class;
+    copy_class.x = 99;
+
+    original_struct.x == 1 && original_class.x == 99
+}

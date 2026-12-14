@@ -1,0 +1,4 @@
+G (req -> X X ack)
+(req && !ack) && X (!req && !ack) && X X ack
+F (req && X X !ack)
+G (req -> (true U (X ack)))

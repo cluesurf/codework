@@ -1,0 +1,11 @@
+MODULE assign_mod (IDENT = '1.0') =
+BEGIN
+  GLOBAL ROUTINE final_score =
+  BEGIN
+    LOCAL score : INITIAL(10);
+    score = .score + 15;
+    score = 40;
+    .score
+  END;
+END
+ELUDOM

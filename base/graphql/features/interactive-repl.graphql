@@ -1,0 +1,4 @@
+# Executed interactively in GraphiQL or Sandbox against a live GraphQL endpoint.
+query ComputeDouble($x: Int! = 21) {
+  doubled: multiply(value: $x, factor: 2)
+}

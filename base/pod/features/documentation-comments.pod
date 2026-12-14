@@ -1,0 +1,24 @@
+=encoding UTF-8
+
+=head2 double($n)
+
+Doubles numeric argument C<$n> and returns C<2 * $n>.
+
+=over 4
+
+=item Parameters
+
+C<$n> - Numeric input value.
+
+=item Returns
+
+Numeric product; C<double(6)> returns C<12>.
+
+=back
+
+=cut
+
+sub double {
+    my ($n) = @_;
+    return $n * 2;
+}

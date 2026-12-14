@@ -1,0 +1,5 @@
+// Explicit parameter and return types are verified at compile time
+lineTotal(unitPrice: int, quantity: int): int := unitPrice * quantity
+
+assert lineTotal(15, 3) == 45
+// lineTotal("15", 3) is rejected by the static type checker

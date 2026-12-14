@@ -1,0 +1,10 @@
+VAL INT base IS 10:
+
+INT FUNCTION add.base (VAL INT x) IS x + base :
+
+INT FUNCTION call.with.local ()
+  INT base:
+  VALOF
+    base := 100
+    RESULT add.base (5)
+:

@@ -1,0 +1,16 @@
+program book_record;
+
+type
+  Book = record
+    title : string;
+    pages : integer;
+  end;
+
+procedure book_record();
+var
+  item : Book;
+begin
+  item.title := "SICP";
+  item.pages := 657;
+  writeln(item.title, " (", item.pages, " pages)");
+end;

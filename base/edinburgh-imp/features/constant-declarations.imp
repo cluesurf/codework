@@ -1,0 +1,10 @@
+%begin
+  %constinteger maxRetries = 3
+
+  %integerfn totalAttempts(%integer extra)
+    %result = maxRetries + extra
+  %end
+
+  write(totalAttempts(2), 1)
+  newline
+%endofprogram

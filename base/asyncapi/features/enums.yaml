@@ -1,0 +1,15 @@
+asyncapi: 3.0.0
+info:
+  title: Traffic Light Events
+  version: 1.0.0
+channels:
+  lightChanged:
+    address: traffic/light-changed
+    messages:
+      nextLight:
+        payload: { $ref: "#/components/schemas/TrafficLight" }
+components:
+  schemas:
+    TrafficLight:
+      type: string
+      enum: [Red, Yellow, Green]

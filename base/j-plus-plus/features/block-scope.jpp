@@ -1,0 +1,7 @@
+let total = 10;
+let inner_total = {
+    let total = 25;
+    total
+};
+
+{inner_total: inner_total, outer_total: total}

@@ -1,0 +1,14 @@
+Prefix(:=<https://example.org/nums#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(<https://example.org/nums>
+  Declaration(Class(:DoubledInteger))
+  Declaration(DataProperty(:value))
+  DataPropertyDomain(:value :DoubledInteger)
+  DataPropertyRange(:value xsd:integer)
+  # Reasoner infers :Item1, :Item2, :Item3 belong to :DoubledInteger
+  DataPropertyAssertion(:value :Item1 "2"^^xsd:integer)
+  DataPropertyAssertion(:value :Item2 "4"^^xsd:integer)
+  DataPropertyAssertion(:value :Item3 "6"^^xsd:integer)
+  DataPropertyAssertion(:value :Total "12"^^xsd:integer)
+)

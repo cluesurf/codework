@@ -1,0 +1,19 @@
+- name: Declare and validate fixed-width integer values and byte sizes
+  hosts: localhost
+  gather_facts: false
+  vars:
+    small_int8: 127
+    port_uint16: 65535
+    counter_int64: 1000000000000
+    byte_sizes:
+      int8: 1
+      uint16: 2
+      int64: 8
+  tasks:
+    - name: Verify fixed-width bounds and byte widths
+      ansible.builtin.assert:
+        that:
+          - small_int8 >= -128 and small_int8 <= 127
+          - port_uint16 >= 0 and port_uint16 <= 65535
+          - counter_int64 >= -9223372036854775808 and counter_int64 <= 9223372036854775807
+          - "byte_sizes == {'int8': 1, 'uint16': 2, 'int64': 8}"

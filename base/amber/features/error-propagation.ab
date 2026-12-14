@@ -1,0 +1,20 @@
+fun parse_port(raw: Text): Num? {
+    let port = parse_number(raw)?
+    if port < 1 or port > 65535 {
+        fail 1
+    }
+    return port
+}
+
+fun check_privileged(raw: Text): Bool? {
+    let port = parse_port(raw)?
+    return port < 1024
+}
+
+main {
+    let priv = check_privileged("443") failed {
+        echo "Invalid port (code {status})"
+        exit 1
+    }
+    echo priv
+}

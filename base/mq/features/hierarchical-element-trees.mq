@@ -1,0 +1,8 @@
+# Parse and query nested hierarchical document nodes and attributes
+let catalog = {
+  "tag": "catalog",
+  "version": "1",
+  "books": [{"id": "b1", "title": "Signals"}]
+}
+| let book = first(catalog["books"])
+| [book["id"], book["title"]]

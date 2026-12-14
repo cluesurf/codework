@@ -1,0 +1,16 @@
+fn firstEven(nums: &List<Int>) -> Int {
+    let mut index = 0;
+    while index < nums.length {
+        let current = nums[index];
+        if current % 2 == 0 {
+            return current;
+        }
+        index = index + 1;
+    }
+    return -1;
+}
+
+fn main() {
+    let sample = [3, 7, 10, 14];
+    println(firstEven(&sample));
+}

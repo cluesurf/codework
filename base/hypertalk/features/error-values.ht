@@ -1,0 +1,10 @@
+function safeDivide a, b
+  if b = 0 then return "#DIV/0!"
+  return a / b
+end safeDivide
+
+function formula divisor
+  put safeDivide(10, divisor) into quotient
+  if quotient is "#DIV/0!" then return "#DIV/0!"
+  return quotient + 5
+end formula

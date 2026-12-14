@@ -1,0 +1,18 @@
+View PaletteView [
+    width = 280,
+    height = 48,
+    colors: string[] = [
+        "red",
+        "green",
+        "blue",
+    ],
+
+    joinTwo(
+        first: string,
+        second: string,
+    ): string {
+        return `${first}-${second}`
+    },
+
+    Text [ x = center, y = center, text = { joinTwo(colors[0], colors[2]) } ]
+]

@@ -1,0 +1,6 @@
+define apply_twice<A, +P> (A, (A -> A +P) -> A +P):
+  -> value, fn;
+  value fn call fn call
+
+define main (-> +IO):
+  4 { -> x; x + 3 } apply_twice show say

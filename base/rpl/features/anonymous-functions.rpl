@@ -1,0 +1,11 @@
+@ Build an anonymous program object capturing step
+<<
+  -> step
+  <<
+    << step + >>
+  >>
+>>
+'MAKEADDER' STO
+
+5 MAKEADDER 'ADDFIVE' STO
+7 ADDFIVE EVAL @ 12

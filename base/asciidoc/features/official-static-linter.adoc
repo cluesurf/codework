@@ -1,0 +1,7 @@
+// Run: asciidoctor --failure-level=WARN lint.adoc
+:temp: 5
+:flag: true
+
+ifeval::["{flag}" == "true"]
+Flag is active.
+endif::[]

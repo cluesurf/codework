@@ -1,0 +1,8 @@
+// Cross-compile from one host using built-in LLVM target flags:
+//   mun build hello.mun --target x86_64-unknown-linux-gnu
+//   mun build hello.mun --target aarch64-apple-darwin
+extern fn puts(message: str) -> i32;
+
+pub fn main() -> i32 {
+    puts("Hello, Ada!")
+}

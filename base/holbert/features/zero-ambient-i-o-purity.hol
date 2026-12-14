@@ -1,0 +1,6 @@
+-- Pure logical module with no IO, clock, or filesystem primitives
+def normalizeName s = trim s
+
+theorem pure_normalize:
+  |- normalizeName " Ada " = "Ada"
+  by refl

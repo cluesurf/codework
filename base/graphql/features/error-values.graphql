@@ -1,0 +1,14 @@
+type DivisionOutcome {
+  value: Int
+  errorCode: String
+}
+
+type Query {
+  compute(divisor: Int!): DivisionOutcome!
+}
+
+# Division by zero returns a GraphQL error entry alongside null data or an error code.
+query DivideValues {
+  ok: compute(divisor: 5) { value errorCode }
+  zero: compute(divisor: 0) { value errorCode }
+}

@@ -1,0 +1,12 @@
+dtmc
+
+// Action label [ping] synchronizes sender and receiver at a zero-buffer rendezvous
+module sender
+  sent : bool init false;
+  [ping] !sent -> (sent' = true);
+endmodule
+
+module receiver
+  received : bool init false;
+  [ping] !received -> (received' = true);
+endmodule

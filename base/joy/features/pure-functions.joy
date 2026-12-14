@@ -1,0 +1,6 @@
+# Pure stack-to-stack function with zero side effects or mutable globals
+DEFINE
+    square == dup *;
+    squareSum == [square] app2 + .
+
+3 4 squareSum .

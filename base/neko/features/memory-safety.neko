@@ -1,0 +1,15 @@
+var sum_slice = function(slice) {
+    var total = 0;
+    var i = 0;
+    while (i < $asize(slice)) {
+        total += slice[i];
+        i += 1;
+    }
+    return total;
+};
+
+var values = $array(1, 2, 3);
+var view = $asub(values, 0, $asize(values));
+var before = sum_slice(view);
+values = $aconcat($array(values, $array(4)));
+$print(before, " ", $asize(values), "\n");

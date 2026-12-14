@@ -1,0 +1,22 @@
+:: Immutable Book record using Mizar struct with named field selectors
+environ
+ vocabularies STRUCT_0, FINSEQ_1, NAT_1;
+ notations STRUCT_0, FINSEQ_1, NAT_1;
+ requirements NUMERALS;
+
+begin
+
+definition
+  struct Book (# title -> FinSequence, pages -> Nat #);
+end;
+
+definition
+  let t be FinSequence;
+  func sicpBook(t) -> Book equals
+    Book(# t, 657 #);
+  coherence;
+  let b be Book;
+  func pageCount(b) -> Nat equals
+    the pages of b;
+  coherence;
+end;

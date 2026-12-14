@@ -1,0 +1,8 @@
+intList: !Cons
+  head: 1
+  tail: !Cons
+    head: 2
+    tail: !Cons
+      head: 3
+      tail: !Empty {}
+expectedSum: 6

@@ -1,0 +1,10 @@
+SHAPE Book
+  title STRING REQUIRED
+  pages INT REQUIRED
+
+FUNC formatBook book Book -> STRING
+  RETURN CONCAT book.title (CONCAT " (" (CONCAT (TO_STRING book.pages) " pages)"))
+
+FLOW book_summary get /book
+  LET book Book title "SICP" pages 657
+  RETURN 200 formatBook book

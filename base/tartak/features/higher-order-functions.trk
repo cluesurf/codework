@@ -1,0 +1,4 @@
+fn applyTwice(f, value) =
+  f(f(value))
+
+let result = applyTwice((x) => x + 3, 4)

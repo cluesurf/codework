@@ -1,0 +1,9 @@
+# Inspect fix-it plan with: lom fix --dry-run typo.lom
+# Reports exact file:line:col span and a confidence-graded edit suggestion.
+fn main() -> Unit
+    let totalCount = 1
+    let count = 1
+    # count = 2 emits a suggestion to change let -> var
+    # println(totalCout) emits a rename suggestion to totalCount
+    println(totalCount + count)
+end

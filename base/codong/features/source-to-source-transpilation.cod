@@ -1,0 +1,6 @@
+// Transpile to Go source: codong transpile greet.cod -o greet.go && go run greet.go
+fn greet(name: string) -> string {
+    return "Hello, {name}!"
+}
+
+print(greet("Ada"))

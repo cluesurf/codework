@@ -1,0 +1,9 @@
+DIM layout{small&, port_lo&, port_hi&, counter%%}
+layout.small& = 127
+layout.port_lo& = &FF
+layout.port_hi& = &FF
+layout.counter%% = 1000000000000
+port% = layout.port_lo& + (layout.port_hi& << 8)
+PRINT layout.small&, "(1 byte)"
+PRINT port%, "(2 bytes)"
+PRINT layout.counter%%, "(8 bytes)"

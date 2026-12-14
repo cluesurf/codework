@@ -1,0 +1,14 @@
+// Unify nested structured records in Souffle Datalog
+.type Node = [left: number, right: number]
+.type Pair = [first: number, second: Node]
+
+.decl sample(p: Pair)
+.decl unpacked(x: number, y: number, z: number)
+.output unpacked
+
+sample([10, [3, 20]]).
+
+// Structural unification binds x = 10, z = 3, and y = 20 simultaneously
+unpacked(x, y, z) :-
+    sample([x, [z, y]]),
+    z = 3.

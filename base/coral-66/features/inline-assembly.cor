@@ -1,0 +1,15 @@
+'CORAL' ASM DEMO;
+'BEGIN'
+  'INTEGER' 'PROCEDURE' ADD ASM ('VALUE' 'INTEGER' A, B);
+  'BEGIN'
+    'INTEGER' RES;
+    'CODE' 'BEGIN'
+      LD A, R0;
+      ADD B, R0;
+      ST R0, RES;
+    'END';
+    'ANSWER' (RES);
+  'END';
+  'INTEGER' OUT;
+  OUT := ADD ASM(19, 23);
+'END'

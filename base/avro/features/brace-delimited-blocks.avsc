@@ -1,0 +1,18 @@
+{
+  "protocol": "Bounds",
+  "namespace": "math.bounds",
+  "types": [
+    {
+      "type": "record",
+      "name": "ClampRange",
+      "fields": [
+        { "name": "value", "type": "double" },
+        { "name": "low", "type": "double" },
+        { "name": "high", "type": "double" }
+      ]
+    }
+  ],
+  "messages": {
+    "clamp": { "request": [{ "name": "range", "type": "ClampRange" }], "response": "double" }
+  }
+}

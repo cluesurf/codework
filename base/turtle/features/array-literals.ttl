@@ -1,0 +1,8 @@
+@prefix ex: <https://example.org/lists/> .
+
+# RDF collection syntax (...) constructs an ordered rdf:first/rdf:rest list
+ex:dataset a ex:Sequence ;
+    ex:primes ( 2 3 5 7 11 ) ;
+    ex:length 5 ;
+    ex:first 2 ;
+    ex:last 11 .

@@ -1,0 +1,20 @@
+BoundedSlot: MONITOR =
+BEGIN
+  slot: INTEGER <- 0;
+  full: BOOLEAN <- FALSE;
+  available: CONDITION;
+
+  Put: PUBLIC ENTRY PROCEDURE [value: INTEGER] =
+  BEGIN
+    slot <- value;
+    full <- TRUE;
+    NOTIFY available;
+  END;
+
+  Take: PUBLIC ENTRY PROCEDURE RETURNS [INTEGER] =
+  BEGIN
+    WHILE NOT full DO WAIT available; ENDLOOP;
+    full <- FALSE;
+    RETURN [slot];
+  END;
+END.

@@ -1,0 +1,11 @@
+compute {
+    in tid: uint;
+    in input: scalar[4];
+    out output: scalar[4];
+    fn main() {
+        let shared buf: scalar[4];
+        buf[tid] = input[tid];
+        barrier();
+        output[tid] = buf[(tid + 1u) % 4u] + buf[tid];
+    }
+}

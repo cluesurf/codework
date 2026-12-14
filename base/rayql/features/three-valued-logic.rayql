@@ -1,0 +1,17 @@
+table bonuses {
+  name: text
+  bonus: int?
+}
+
+query three_valued_predicates() {
+  select
+    (null == null) as eq_unknown,
+    (null && false) as and_false,
+    (null || true) as or_true
+}
+
+query bonus_not_ten() {
+  from bonuses
+  where bonus != 10
+  select name
+}

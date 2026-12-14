@@ -1,0 +1,9 @@
+import CompactStandardLibrary;
+
+export pure circuit sumOfSquares(): Uint<64> {
+  let total: Uint<64> = 0;
+  for (const i of 1..6) {
+    total = (total + (i * i)) as Uint<64>;
+  }
+  return total;
+}

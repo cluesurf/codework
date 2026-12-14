@@ -1,0 +1,9 @@
+# addBase resolves base from its enclosing node rather than caller
+node ScopeExample
+  base = 10
+  node addBase
+    input x = 5
+    output value = x + base
+  node caller
+    base = 100
+    output result = addBase(x = 5)

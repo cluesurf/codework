@@ -1,0 +1,13 @@
+View UserGreeting [
+    width = 260,
+    height = 48,
+    user = {
+        name: "Ada",
+        role: "admin",
+        greet(): string {
+            return `Hello, ${this.name}`
+        }
+    },
+
+    Text [ x = center, y = center, text = { user.greet() } ]
+]

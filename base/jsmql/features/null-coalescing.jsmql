@@ -1,0 +1,5 @@
+const explicitZero = 0;
+const absentTimeout = null;
+
+const timeoutA = explicitZero ?? 30;  // 0
+const timeoutB = absentTimeout ?? 30; // 30

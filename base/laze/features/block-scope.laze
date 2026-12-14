@@ -1,0 +1,8 @@
+fn main()
+  total := 10
+  mut innerTotal := 0
+  if true
+    total := 25
+    innerTotal = total
+  # innerTotal == 25 and outer total == 10
+  exit((innerTotal - 25) + (total - 10))

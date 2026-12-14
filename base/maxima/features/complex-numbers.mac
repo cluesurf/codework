@@ -1,0 +1,7 @@
+first_z : 3 + 4 * %i$
+second_z : 1 - 2 * %i$
+
+z_sum : rectform(first_z + second_z);
+z_prod : rectform(first_z * second_z);
+z_mag : float(cabs(first_z));
+disp(z_sum, z_prod, z_mag);

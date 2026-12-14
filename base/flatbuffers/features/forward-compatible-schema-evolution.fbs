@@ -1,0 +1,9 @@
+namespace Accounts;
+
+table UserProfile {
+  name: string (id: 0);
+  // Added in v2; v1 readers skip unknown vtable slot 1 safely
+  role: string (id: 1);
+}
+
+root_type UserProfile;

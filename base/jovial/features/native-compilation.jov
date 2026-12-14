@@ -1,0 +1,11 @@
+START
+  PROGRAM HELLO;
+  BEGIN
+    ITEM MSG C 11 = 'Hello, Ada!';
+    PROC WRITE'LINE (TEXT);
+    BEGIN
+      ITEM TEXT C 11;
+    END
+    WRITE'LINE (MSG);
+  END
+TERM

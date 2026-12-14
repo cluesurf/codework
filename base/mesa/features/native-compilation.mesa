@@ -1,0 +1,10 @@
+-- Compiled directly to native machine code by the Cedar/Mesa code generator
+HelloNative: PROGRAM IMPORTS IO =
+BEGIN
+  Main: PROCEDURE =
+  BEGIN
+    IO.PutRope[IO.noWhereStream, "Hello, Ada!\n"];
+  END;
+
+  Main[];
+END.

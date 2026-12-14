@@ -1,0 +1,22 @@
+- name: Demonstrate dynamic variable rebinding across task scopes
+  hosts: localhost
+  gather_facts: false
+  vars:
+    scale: 2
+    value: 4
+  tasks:
+    - name: Evaluate at play scope (4 * 2 = 8)
+      ansible.builtin.set_fact:
+        top_scaled: "{{ value * scale }}"
+
+    - name: Evaluate with dynamically rebound scale = 10 (4 * 10 = 40)
+      ansible.builtin.set_fact:
+        inner_scaled: "{{ value * scale }}"
+      vars:
+        scale: 10
+
+    - name: Verify both results
+      ansible.builtin.assert:
+        that:
+          - top_scaled | int == 8
+          - inner_scaled | int == 40

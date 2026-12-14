@@ -1,0 +1,20 @@
+# Bounded 8-step header scan enforced by judecca access budget
+judecca 0 8
+push 0 0
+push 8 0
+mstore
+scan:
+push 0 0
+mload
+jz done
+push 0 0
+push 0 0
+mload
+push 1 0
+sub
+mstore
+jmp scan
+done:
+push 8 0
+print
+halt

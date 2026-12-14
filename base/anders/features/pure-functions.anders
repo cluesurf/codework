@@ -1,0 +1,7 @@
+module pure_functions where
+
+-- Referentially transparent by construction; no side effects exist
+def squareSum (a b : Nat) : Nat :=
+  add (mul a a) (mul b b)
+
+def total : Nat := squareSum 3 4

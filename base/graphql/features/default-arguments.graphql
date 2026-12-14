@@ -1,0 +1,8 @@
+type Query {
+  greet(name: String!, punctuation: String! = "!"): String!
+}
+
+query GreetBoth {
+  defaulted: greet(name: "Ada")
+  custom: greet(name: "Ada", punctuation: "?")
+}

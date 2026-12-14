@@ -1,0 +1,21 @@
+-- `immutable class` copies by value while regular `class` aliases by reference
+immutable class POINT_STRUCT is
+   readonly attr x: INT;
+   create(nx: INT): SAME is return x(nx); end;
+end;
+
+class POINT_CLASS is
+   attr x: INT;
+   create(nx: INT): SAME is res ::= new; res.x := nx; return res; end;
+end;
+
+class MAIN is
+   main is
+      orig_s: POINT_STRUCT := #(1);
+      copy_s: POINT_STRUCT := orig_s.x(99);
+      orig_c: POINT_CLASS := #(1);
+      copy_c: POINT_CLASS := orig_c;
+      copy_c.x := 99;
+      #OUT + orig_s.x + " " + copy_s.x + " " + orig_c.x + "\n";
+   end;
+end;

@@ -1,0 +1,19 @@
+fn parse_port(raw: String) -> Result<Int, String> {
+    match int_parse(raw) {
+        Ok(port) if port >= 1 && port <= 65535 => Ok(port),
+        _ => Err("invalid port"),
+    }
+}
+
+fn check_privileged(port: Int) -> Result<Int, String> {
+    if port < 1024 {
+        Err("privileged port")
+    } else {
+        Ok(port)
+    }
+}
+
+fn resolve_port(raw: String) -> Result<Int, String> {
+    let port = parse_port(raw)?
+    check_privileged(port)
+}

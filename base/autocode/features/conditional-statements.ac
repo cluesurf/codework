@@ -1,0 +1,14 @@
+TITLE CONDITIONAL STATEMENTS
+  ROUTINE recordSign(INTEGER n)
+    IF n > 0 THEN START
+      CAPTION pos
+    FINISH ELSE IF n = 0 THEN START
+      CAPTION zero
+    FINISH ELSE START
+      CAPTION neg
+    FINISH
+    NEWLINE
+  END
+  recordSign(7)
+  STOP
+CLOSE

@@ -1,0 +1,8 @@
+export fn main() -> int {
+  let isReady: bool = true;
+  let hasError: bool = false;
+  let ok = isReady && !hasError;
+  let blocked = !isReady || hasError;
+  println("ok = {}, blocked = {}", ok, blocked);
+  return 0;
+}

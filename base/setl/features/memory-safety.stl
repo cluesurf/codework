@@ -1,0 +1,14 @@
+program memory_safety_demo;
+    nums := [10, 20, 30];
+    total := sum_slice(nums(1..#nums));
+    nums with:= 40;
+    print(total, nums);  $ 60 [10 20 30 40]
+
+    proc sum_slice(rd items);
+        acc := 0;
+        for v in items loop
+            acc +:= v;
+        end loop;
+        return acc;
+    end proc sum_slice;
+end program memory_safety_demo;

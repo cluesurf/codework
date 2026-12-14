@@ -1,0 +1,9 @@
+#lang attalambda
+
+; Rational literals stay exact and reduced to lowest terms
+(def sum-frac = (add 1/3 1/6))   ; 1/2
+(def prod-frac = (mul 2/3 9/4))  ; 3/2
+
+(def verified =
+  (and (eq sum-frac 1/2)
+       (eq prod-frac 3/2)))

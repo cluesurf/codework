@@ -1,0 +1,19 @@
+BEGIN
+  STRING(4) ARRAY LOG (1 :: 3);
+  INTEGER COUNT;
+
+  PROCEDURE RECORDSIGN (INTEGER VALUE N);
+  BEGIN
+    COUNT := COUNT + 1;
+    IF N > 0 THEN
+      LOG(COUNT) := "pos "
+    ELSE IF N = 0 THEN
+      LOG(COUNT) := "zero"
+    ELSE
+      LOG(COUNT) := "neg "
+  END;
+
+  COUNT := 0;
+  RECORDSIGN(5); RECORDSIGN(0); RECORDSIGN(-3);
+  WRITE(LOG(1), LOG(2), LOG(3))
+END.

@@ -1,0 +1,10 @@
+// LabVIEW G Block Diagram: Error Cluster dataflow propagation
+Control(DBL) divisor = 0.0;
+Cluster ErrorIn = { status: FALSE, code: 0, source: "" };
+
+(DBL quotient, Cluster err1) = SafeDivide(10.0, divisor, ErrorIn);
+// When divisor == 0, err1 = { status: TRUE, code: -20001, source: "DIV/0" }
+// Downstream node checks err1.status and propagates the error cluster unchanged
+(DBL result, Cluster errOut) = AddWithError(quotient, 5.0, err1);
+Indicator(DBL) value = result;
+Indicator(ErrorCluster) errorOut = errOut;

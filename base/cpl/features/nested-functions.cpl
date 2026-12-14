@@ -1,0 +1,7 @@
+let Hypotenuse(width, height) = result of
+§
+  let Square(v) = v * v
+  result is Sqrt(Square(width) + Square(height))
+§
+
+let diagonal = Hypotenuse(3.0, 4.0) || 5.0

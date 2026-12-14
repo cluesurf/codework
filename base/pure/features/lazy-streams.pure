@@ -1,0 +1,4 @@
+naturals n = n : naturals (n + 1) &;
+
+let evens = filter (\x -> x mod 2 == 0) (naturals 1);
+let firstFour = take 4 evens; // [2, 4, 6, 8]

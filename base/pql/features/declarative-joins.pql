@@ -1,0 +1,13 @@
+let people = datatable(id: int, person_name: string, department_id: int) [
+    1, "Ada", 10,
+    2, "Ben", 20,
+    3, "Cam", 10
+];
+let departments = datatable(department_id: int, department_name: string) [
+    10, "Eng",
+    20, "Ops"
+];
+people
+| join kind=inner (departments) on department_id
+| sort by id asc
+| project person_name, department_name

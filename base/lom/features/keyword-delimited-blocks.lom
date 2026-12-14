@@ -1,0 +1,15 @@
+fn classifySign(n) -> String
+    if n > 0
+        "positive"
+    elif n < 0
+        "negative"
+    else
+        "zero"
+    end
+end
+
+fn main() -> Unit
+    println(classifySign(7))
+    println(classifySign(-3))
+    println(classifySign(0))
+end

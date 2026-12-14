@@ -1,0 +1,9 @@
+#lang attalambda
+
+(def is-ready = TRUE)
+(def has-error = FALSE)
+
+(def can-run = (and is-ready (not has-error))) ; TRUE
+(def failed = (or (not is-ready) has-error))   ; FALSE
+; Booleans are distinct Church encodings, separate from integers like 1
+(def verified = (and can-run (not failed)))

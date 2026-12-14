@@ -1,0 +1,7 @@
+@startuml
+actor User
+participant Greeter
+
+User -> Greeter : greet("Ada")
+Greeter --> User : "Hello, Ada!"
+@enduml

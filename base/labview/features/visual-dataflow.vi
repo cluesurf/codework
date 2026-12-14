@@ -1,0 +1,8 @@
+// LabVIEW G Block Diagram: parallel Add and Multiply wired into Subtract
+Control(I32) a = 6;
+Control(I32) b = 4;
+
+Wire w_sum  = Add(a, b);           // fires once a and b arrive -> 10
+Wire w_prod = Multiply(a, b);      // executes in parallel with Add -> 24
+Wire w_diff = Subtract(w_prod, w_sum); // fires once both wires arrive -> 14
+Indicator(I32) output = w_diff;

@@ -1,0 +1,9 @@
+static function safeHref(raw) {
+  return /^https?:\/\//i.test(raw) ? raw : "#";
+}
+
+<const/untrusted='<script>alert(1)</script>'/>
+<const/unsafeLink="javascript:alert(1)"/>
+
+<p>${untrusted}</p>
+<a href=safeHref(unsafeLink)>Link</a>

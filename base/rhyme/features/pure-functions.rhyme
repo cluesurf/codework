@@ -1,0 +1,5 @@
+// Pure function forbids I/O and global mutation statically
+pure fn squareSum(a: int, b: int): int {
+  a * a + b * b
+}
+squareSum(3, 4)

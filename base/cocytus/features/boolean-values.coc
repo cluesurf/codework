@@ -1,0 +1,16 @@
+# Encode boolean flags as 1 (true) and 0 (false)
+# isReady = 1, hasError = 0 -> isReady && !hasError = 1
+push 1 0
+push 1 0
+push 0 0
+sub
+mul
+print
+# !isReady || hasError = 0
+push 1 0
+push 1 0
+sub
+push 0 0
+add
+print
+halt

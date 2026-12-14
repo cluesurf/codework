@@ -1,0 +1,15 @@
+newtype LogSeq inherits String(Charstring) endnewtype;
+
+procedure RecordSign;
+  fpar in n Integer, in/out log LogSeq;
+  start;
+    decision n > 0;
+      (true): task log := log // mkstring('pos');
+      (false):
+        decision n = 0;
+          (true): task log := log // mkstring('zero');
+          (false): task log := log // mkstring('neg');
+        enddecision;
+    enddecision;
+    return;
+endprocedure RecordSign;

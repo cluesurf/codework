@@ -1,0 +1,10 @@
+namespace Directory;
+
+table NickLookup {
+  id: int32;
+  // Nullable string field: readers must check presence before reading length
+  nick: string;
+  length_override: int32 = null;
+}
+
+root_type NickLookup;

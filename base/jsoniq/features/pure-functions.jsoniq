@@ -1,0 +1,7 @@
+(: JSONiq functions are statically pure and referentially transparent :)
+declare function local:square-sum($a as integer, $b as integer) as integer {
+  $a * $a + $b * $b
+};
+
+(: Side-effecting updates or I/O statements are rejected inside pure functions :)
+local:square-sum(3, 4)

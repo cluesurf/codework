@@ -1,0 +1,13 @@
+# Grid-aligned horizontal zones place flush-left and flush-right bays cleanly
+plan "Horizontal Box Strip" {
+  units mm
+  grid 50
+  scale 1:50
+
+  wall exterior  thickness 200 { (0,0) (6000,0) (6000,2000) (0,2000) close }
+  wall partition thickness 100 { (2000,0) (2000,2000) }
+  wall partition thickness 100 { (4000,0) (4000,2000) }
+  room id=r_left  at (0,0)    size 2000x2000 label "Item"  uses hall
+  room id=r_flex  at (2000,0) size 2000x2000 label "Flex"  uses hall
+  room id=r_right at (4000,0) size 2000x2000 label "$12"   uses hall
+}

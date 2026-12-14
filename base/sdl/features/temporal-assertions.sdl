@@ -1,0 +1,16 @@
+signal Tick, Req, Ack, AssertFail;
+
+process ReqAckObserver;
+  start; nextstate Idle;
+  state Idle;
+    input Req; nextstate WaitCycle1;
+  state WaitCycle1;
+    input Tick; nextstate WaitCycle2;
+  state WaitCycle2;
+    input Tick; nextstate ExpectAck;
+  state ExpectAck;
+    input Ack; nextstate Idle;
+    input Tick;
+      output AssertFail;
+      stop;
+endprocess ReqAckObserver;

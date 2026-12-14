@@ -1,0 +1,10 @@
+package example:arithmetic@0.1.0;
+
+interface doubling {
+  // Doubles the input integer by multiplying by 2
+  double-value: func(n: s32) -> s32; // Returns 2 * n
+}
+
+world arithmetic-service {
+  export doubling;
+}

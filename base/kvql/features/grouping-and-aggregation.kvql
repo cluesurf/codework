@@ -1,0 +1,7 @@
+SELECT
+  department,
+  COUNT(*) AS headcount,
+  SUM(salary) AS total_salary
+FROM salaries
+GROUP BY department
+HAVING SUM(salary) > 200;

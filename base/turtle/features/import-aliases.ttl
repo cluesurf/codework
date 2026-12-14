@@ -1,0 +1,11 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix parse_json: <https://example.org/json_parser#> .
+@prefix parse_toml: <https://example.org/toml_parser#> .
+@prefix app: <https://example.org/app#> .
+
+# Prefix aliases bind colliding vocabulary terms from two imported graphs
+<https://example.org/app> a owl:Ontology ;
+    owl:imports <https://example.org/json_parser> , <https://example.org/toml_parser> .
+
+app:pipeline app:jsonStep parse_json:parse ;
+    app:tomlStep parse_toml:parse .

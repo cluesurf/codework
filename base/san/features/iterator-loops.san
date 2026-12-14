@@ -1,0 +1,8 @@
+dec words = ["ant", "bear", "cat"]
+dec total = 0
+
+for word in words {
+    flux total = total + len(word)
+}
+
+stdout(total)

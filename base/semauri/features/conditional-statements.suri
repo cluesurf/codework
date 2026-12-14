@@ -1,0 +1,16 @@
+# Conditional branches select exactly one block for the sign of n.
+define function record_sign taking n as integer, log as mutable list of text:
+  if n is greater than 0 then
+    append "pos" to log.
+  else if n is equal to 0 then
+    append "zero" to log.
+  else
+    append "neg" to log.
+  end.
+end.
+
+let mutable entries be an empty list of text.
+invoke record_sign to (5, entries).
+invoke record_sign to (0, entries).
+invoke record_sign to (-3, entries).
+assert entries is equal to a list of "pos", "zero", "neg".

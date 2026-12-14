@@ -1,0 +1,10 @@
+@ Separate identically named functions into distinct A+ contexts
+$cx csv
+format{x}: "csv:", x
+
+$cx tsv
+format{x}: "tsv:", x
+
+$cx _
+main{}: (csv.format{"42"}; tsv.format{"42"})
+main{}

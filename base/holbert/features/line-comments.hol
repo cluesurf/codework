@@ -1,0 +1,7 @@
+-- Doubles its natural-number argument
+def doubleValue n =
+  2 * n -- multiply n by 2
+
+theorem double_value_check:
+  |- doubleValue 6 = 12
+  by refl

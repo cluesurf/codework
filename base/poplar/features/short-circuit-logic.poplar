@@ -1,0 +1,15 @@
+namespace logic
+
+var #probeCount = 0
+
+fun safeDivides(divisor: int, dividend: int) -> bool:
+    return divisor != 0 && (dividend % divisor == 0)
+
+fun probeSideEffect() -> bool:
+    #probeCount = #probeCount + 1
+    return true
+
+mcfun main:
+    var ok = safeDivides(0, 10)
+    var skipped = true || probeSideEffect()
+    /tellraw @a {{["Divides: ", text(ok), ", probes: ", text(#probeCount)]}}

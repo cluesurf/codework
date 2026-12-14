@@ -1,0 +1,15 @@
+procedure SwapValues(var left, right: SignedInt) =
+  post left = right' and right = left'
+begin
+  var temp: SignedInt := left
+  left := right
+  right := temp
+end SwapValues
+
+procedure Demo(var alpha, beta: SignedInt) =
+  imports (SwapValues)
+begin
+  alpha := 10
+  beta := 25
+  SwapValues(alpha, beta)
+end Demo

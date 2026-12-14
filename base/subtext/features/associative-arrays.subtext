@@ -1,0 +1,5 @@
+# String-keyed score table updated for lin
+node ScoreBoard
+  scores = { "ada": 95, "lin": 88, "sam": 91 }
+  updated = set(scores, "lin", 92)
+  output linScore = updated["lin"]

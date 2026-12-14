@@ -1,0 +1,10 @@
+# YAML uses & (anchor), * (alias), and ! (tag) sigils to mark nodes
+count: &count !!int 2
+scores: &scores !!seq [10, 20]
+meta: &meta !!map { active: 1 }
+
+summary:
+  count: *count
+  scores: *scores
+  meta: *meta
+  combinedTotal: 4

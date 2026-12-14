@@ -1,0 +1,15 @@
+-- Design-by-contract `pre` clause checks `b /= 0` before entering `safe_div`
+class CONTRACT_PRE is
+   safe_div(a, b: INT): INT
+      pre b /= 0
+   is
+      return a / b;
+   end;
+
+   main is
+      b: INT := 3;
+      if b /= 0 then
+         #OUT + safe_div(12, b) + "\n";
+      end;
+   end;
+end;

@@ -1,0 +1,9 @@
+dec multiply : num -> num -> num;
+--- multiply (a) <= lambda b => a * b;
+
+dec double : num -> num;
+--- double <= multiply (2);
+
+dec result : num;
+--- result <= double (9);
+! Evaluates to 18

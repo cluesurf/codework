@@ -1,0 +1,16 @@
+fun first_even_or_fail(nums: [Num]): Num? {
+    for item in nums {
+        if item % 2 == 0 {
+            return item
+        }
+    }
+    fail 1
+}
+
+main {
+    let first_even = first_even_or_fail([1, 3, 5]) failed {
+        echo 0
+        exit 0
+    }
+    echo first_even
+}

@@ -1,0 +1,10 @@
+#N canvas 100 100 500 300 12;
+#X obj 40 30 loadbang;
+#X msg 40 80 2 10 20;
+#X obj 40 140 expr $f1 + 2;
+#X obj 200 140 value $0-count;
+#X obj 40 200 print total;
+#X text 200 80 $0-scopes patch locals and $1/$f1 bind message slots;
+#X connect 0 0 1 0;
+#X connect 1 0 2 0;
+#X connect 2 0 4 0;

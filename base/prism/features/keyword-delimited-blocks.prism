@@ -1,0 +1,13 @@
+dtmc
+
+const int n = 5;
+
+module sign_classifier
+  // 0 = negative, 1 = zero, 2 = positive
+  sign : [0..2] init 1;
+  done : bool init false;
+
+  [] !done & n > 0 -> (sign' = 2) & (done' = true);
+  [] !done & n < 0 -> (sign' = 0) & (done' = true);
+  [] !done & n = 0 -> (sign' = 1) & (done' = true);
+endmodule

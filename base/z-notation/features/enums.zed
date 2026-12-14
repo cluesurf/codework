@@ -1,0 +1,11 @@
+\begin{zed}
+  TrafficLight ::= Red | Yellow | Green
+\end{zed}
+
+\begin{axdef}
+  nextLight : TrafficLight \fun TrafficLight
+\where
+  nextLight(Red) = Green \\
+  nextLight(Green) = Yellow \\
+  nextLight(Yellow) = Red
+\end{axdef}

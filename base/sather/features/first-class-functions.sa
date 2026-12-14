@@ -1,0 +1,12 @@
+-- Bound routines (`ROUT{INT}: INT`) are first-class values stored in arrays
+class PIPELINE_DEMO is
+   add_one(x: INT): INT is return x + 1; end;
+   square(x: INT): INT is return x * x; end;
+
+   main is
+      ops: ARRAY{ROUT{INT}: INT} := |bind(add_one(_)), bind(square(_))|;
+      value: INT := 3;
+      loop value := ops.elt!.call(value); end;
+      #OUT + value + "\n"; -- prints 16
+   end;
+end;

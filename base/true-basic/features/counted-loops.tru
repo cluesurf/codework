@@ -1,0 +1,7 @@
+! Counted FOR loop accumulating 1^2 + 2^2 + 3^2 + 4^2 + 5^2
+LET total = 0
+FOR i = 1 TO 5 STEP 1
+  LET total = total + i * i
+NEXT i
+PRINT total
+END

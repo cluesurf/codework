@@ -1,0 +1,11 @@
+// Dynamic slot syntax accepts either integers or strings at parse time
+DynamicSlot {
+  Program = Statement+
+  Statement
+    = "slot" "=" Value      -- bind
+    | "slot" "+" number     -- add
+    | "slot" "." "length"   -- length
+  Value = number | stringLiteral
+  number = digit+
+  stringLiteral = "\"" (~"\"" any)* "\""
+}

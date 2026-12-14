@@ -1,0 +1,7 @@
+#N canvas 100 100 420 240 12;
+#X obj 40 30 loadbang;
+#X msg 40 90 Hello\, Ada!;
+#X obj 40 150 print;
+#X text 170 90 Run directly via: pd -nogui -open hello.pd;
+#X connect 0 0 1 0;
+#X connect 1 0 2 0;

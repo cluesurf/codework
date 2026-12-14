@@ -1,0 +1,5 @@
+# AddBase always resolves the enclosing grammar's Base rule (10)
+Base      <- "10"
+AddBase   <- Number "+" Base
+Caller    <- "local:" "100" ";" AddBase
+Number    <- [0-9]+

@@ -1,0 +1,4 @@
+{"name": "a.txt", "size": 120}
+{"name": "b.txt", "size": 500}
+{"pipeline": "select(.size > 200) | .name"}
+{"output": ["b.txt"]}

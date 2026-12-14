@@ -1,0 +1,17 @@
+! Keyword-delimited function and conditional blocks in True BASIC
+DECLARE DEF classifySign$
+
+PRINT classifySign$(7)
+PRINT classifySign$(0)
+PRINT classifySign$(-3)
+END
+
+EXTERNAL FUNCTION classifySign$(n)
+  IF n > 0 THEN
+    LET classifySign$ = "positive"
+  ELSEIF n < 0 THEN
+    LET classifySign$ = "negative"
+  ELSE
+    LET classifySign$ = "zero"
+  END IF
+END FUNCTION

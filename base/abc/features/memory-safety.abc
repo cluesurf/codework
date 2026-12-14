@@ -1,0 +1,11 @@
+\ Value semantics eliminate aliasing and dangling pointers without raw pointers
+HOW TO RETURN sum.list xs:
+  PUT 0 IN s
+  FOR v IN xs:
+    PUT s + v IN s
+  RETURN s
+
+PUT {10; 20; 30} IN values
+PUT sum.list values IN before
+INSERT 40 IN values
+WRITE before, sum.list values /

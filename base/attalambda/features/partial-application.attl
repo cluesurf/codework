@@ -1,0 +1,8 @@
+#lang attalambda
+
+(def format-tag prefix text =
+  (string-append prefix text))
+
+(def info-log = (format-tag "[info] "))
+(def message = (info-log "ready"))
+; message evaluates to "[info] ready"

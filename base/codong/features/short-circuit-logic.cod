@@ -1,0 +1,14 @@
+probe_count = 0
+
+fn probe_side_effect() {
+    probe_count = probe_count + 1
+    return true
+}
+
+fn safe_divides(divisor, dividend) {
+    return divisor != 0 && (dividend % divisor == 0)
+}
+
+zero_ok = safe_divides(0, 10)
+skipped = true || probe_side_effect()
+print([zero_ok, skipped, probe_count])

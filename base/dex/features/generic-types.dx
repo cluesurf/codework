@@ -1,0 +1,7 @@
+def firstOrDefault {a} (items: List a) (fallback: a) : a =
+  (AsList n tab) = items
+  if n == 0
+    then fallback
+    else tab.(unsafe_from_ordinal 0)
+
+(firstOrDefault (to_list [10, 20]) 0, firstOrDefault (to_list ([] : Fin 0 => String)) "none")

@@ -1,0 +1,7 @@
+export fn main() -> int {
+  let small: i8 = 127;
+  let port: u16 = 65535;
+  let counter: i64 = 1000000000000;
+  println("small={} (1B), port={} (2B), counter={} (8B)", small, port, counter);
+  return 0;
+}

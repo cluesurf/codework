@@ -1,0 +1,5 @@
+function SquareSum(a, b: SignedInt) returns sum: SignedInt =
+begin
+  % Euclid functions cannot import var state or perform I/O
+  sum := a * a + b * b
+end SquareSum

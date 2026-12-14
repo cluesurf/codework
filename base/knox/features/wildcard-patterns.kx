@@ -1,0 +1,9 @@
+fn middle(triple: (int, int, int)) -> int {
+  return match triple {
+    (_, y, _) => y,
+  };
+}
+
+fn main() -> () {
+  print(middle((10, 20, 30)));
+}

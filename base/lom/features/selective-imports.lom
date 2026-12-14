@@ -1,0 +1,7 @@
+from stats import {min, max}
+
+fn main() -> Unit
+    println(min(3, 7))
+    println(max(3, 7))
+    # abs(-3) fails with an unbound-name error because abs was not imported
+end

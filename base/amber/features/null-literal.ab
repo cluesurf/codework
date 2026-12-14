@@ -1,0 +1,20 @@
+fun display_name(nickname: Text): Text {
+    if nickname == "" {
+        return "empty"
+    }
+    return nickname
+}
+
+fun resolve_nickname(has_value: Bool, nickname: Text): Text {
+    let absent = null
+    if not has_value {
+        echo absent
+        return "guest"
+    }
+    return display_name(nickname)
+}
+
+main {
+    echo resolve_nickname(false, "")
+    echo resolve_nickname(true, "Ada")
+}

@@ -1,0 +1,11 @@
+- name: Bind a double-quoted string with escaped quotes and newline
+  hosts: localhost
+  gather_facts: false
+  vars:
+    greeting: "Hello, \"world\"\n"
+  tasks:
+    - name: Verify escaped characters and trailing line feed
+      ansible.builtin.assert:
+        that:
+          - "greeting.endswith('\n')"
+          - "'\"world\"' in greeting"

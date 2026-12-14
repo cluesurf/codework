@@ -1,0 +1,9 @@
+%begin
+  %integer i, sum
+  sum = 0
+  %for i = 1, 1, 5 %cycle
+    sum = sum + i * i
+  %repeat
+  write(sum, 1)
+  newline
+%endofprogram

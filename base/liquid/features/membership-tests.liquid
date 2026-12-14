@@ -1,0 +1,7 @@
+{% assign allowed = "admin,editor,viewer" | split: "," %}
+{% assign role = "editor" %}
+{% if allowed contains role %}
+  true
+{% else %}
+  false
+{% endif %}

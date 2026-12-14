@@ -1,0 +1,17 @@
+MODULE cbv_mod (IDENT = '1.0') =
+BEGIN
+  ROUTINE add_ten_locally (amount) =
+  BEGIN
+    amount = .amount + 10;
+    .amount
+  END;
+
+  GLOBAL ROUTINE check_price (out_result, out_price) =
+  BEGIN
+    LOCAL price : INITIAL(50);
+    .out_result = add_ten_locally(.price);
+    .out_price = .price;
+    .price
+  END;
+END
+ELUDOM

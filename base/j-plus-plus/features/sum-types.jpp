@@ -1,0 +1,16 @@
+fn circle(radius) { {tag: "Circle", radius: radius} }
+fn rectangle(width, height) { {tag: "Rectangle", width: width, height: height} }
+
+fn area(shape) {
+    if shape.tag == "Circle" {
+        3.141592653589793 * shape.radius * shape.radius
+    } else if shape.tag == "Rectangle" {
+        shape.width * shape.height
+    } else {
+        0.0
+    }
+}
+
+let c = area(circle(2.0));
+let r = area(rectangle(3.0, 4.0));
+{circle_area: c, rect_area: r}

@@ -1,0 +1,9 @@
+Public Sub Main()
+  Dim words As String[] = ["ant", "bear", "cat"]
+  Dim total As Integer = 0
+  Dim word As String
+  For Each word In words
+    total += Len(word)
+  Next
+  Print total
+End

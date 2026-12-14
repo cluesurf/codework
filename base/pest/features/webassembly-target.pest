@@ -1,0 +1,4 @@
+// no_std pest grammar compiles cleanly to wasm32-unknown-unknown
+WHITESPACE = _{ " " }
+number = @{ "-"? ~ ASCII_DIGIT+ }
+add_call = { SOI ~ "add(" ~ number ~ "," ~ number ~ ")" ~ EOI }

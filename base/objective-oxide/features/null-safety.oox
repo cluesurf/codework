@@ -1,0 +1,13 @@
+fn findCity(code: String) -> Option<String> {
+    if code == "BKY" {
+        return Some("Berkeley");
+    }
+    return None;
+}
+
+fn main() {
+    let found = findCity("BKY").unwrapOr("unknown");
+    let missing = findCity("ZZZ").unwrapOr("unknown");
+    println(found);
+    println(missing);
+}

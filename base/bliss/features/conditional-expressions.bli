@@ -1,0 +1,11 @@
+MODULE cond_expr_mod (IDENT = '1.0') =
+BEGIN
+  GLOBAL ROUTINE temp_tier (temp) =
+  BEGIN
+    BIND tier = IF .temp GEQ 30 THEN UPLIT(%ASCIZ 'hot')
+                ELSE IF .temp GEQ 15 THEN UPLIT(%ASCIZ 'mild')
+                ELSE UPLIT(%ASCIZ 'cold');
+    tier
+  END;
+END
+ELUDOM

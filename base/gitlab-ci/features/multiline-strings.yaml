@@ -1,0 +1,12 @@
+stages:
+  - print
+
+variables:
+  ADDRESS: |
+    Line 1
+    Line 2
+
+show-address:
+  stage: print
+  script:
+    - printf '%s' "$ADDRESS"

@@ -1,0 +1,11 @@
+def classifySign n =
+  if n > 0 then
+    "positive"
+  else if n < 0 then
+    "negative"
+  else
+    "zero"
+
+theorem sign_zero:
+  |- classifySign 0 = "zero"
+  by refl

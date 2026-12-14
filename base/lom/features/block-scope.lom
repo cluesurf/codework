@@ -1,0 +1,13 @@
+fn scopeDemo()
+    let total = 10
+    var innerTotal = 0
+    if true
+        let total = 25
+        innerTotal = total
+    end
+    [innerTotal, total]
+end
+
+fn main() -> Unit
+    println(scopeDemo())
+end

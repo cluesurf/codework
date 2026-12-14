@@ -1,0 +1,6 @@
+// Inner join people with departments on departmentId ordered by person id
+$$ = $$$.people
+  .toSorted({ id: 1 })
+  .join($$$.departments, { localField: "departmentId", foreignField: "id", as: "dept" })
+  .map(p => ({ name: p.name, department: p.dept.name }));
+// Result: [("Ada", "Eng"), ("Ben", "Ops"), ("Cam", "Eng")]

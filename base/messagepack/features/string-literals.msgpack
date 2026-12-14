@@ -1,0 +1,4 @@
+# Binary layout (hex) for {"greeting": "Hello, \"world\"\n"}
+81                                      # fixmap (1 entry)
+  a8 6772656574696e67                   # fixstr "greeting" (8 bytes)
+  af 48656c6c6f2c2022776f726c64220a     # fixstr "Hello, \"world\"\n" (15 bytes)

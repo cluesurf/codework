@@ -1,0 +1,11 @@
+# Immutable record declaration with named fields.
+define record Book with
+  title as text,
+  pages as integer.
+
+define function format_book taking book as Book returning text:
+  return (title of book) joined with " (" joined with (text of pages of book) joined with " pages)".
+end.
+
+let sicp be a Book with title "SICP", pages 657.
+assert invoke format_book to sicp is equal to "SICP (657 pages)".

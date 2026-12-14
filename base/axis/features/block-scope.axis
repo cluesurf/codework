@@ -1,0 +1,11 @@
+FUNC scopedTotals -> LIST INT
+  LET total 10
+  LET innerTotal 0
+  IF EQ total 10
+    LET total 25
+    LET captured total
+    RETURN [captured, 10]
+  RETURN [innerTotal, total]
+
+FLOW block_scope_demo get /block-scope
+  RETURN 200 scopedTotals

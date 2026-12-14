@@ -1,0 +1,12 @@
+dtmc
+
+const int base = 10;
+formula addBase = 5 + base;
+
+module caller
+  local_base : [0..100] init 100;
+  result     : [0..200] init 0;
+
+  // addBase resolves the top-level const base (10), not caller.local_base
+  [] result = 0 -> (result' = addBase);
+endmodule

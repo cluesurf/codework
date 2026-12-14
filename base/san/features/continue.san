@@ -1,0 +1,11 @@
+dec items = [3, -1, 4, -2, 5]
+dec total = 0
+
+for item in items {
+    if (item < 0) {
+        continue
+    }
+    flux total = total + item
+}
+
+stdout(total)

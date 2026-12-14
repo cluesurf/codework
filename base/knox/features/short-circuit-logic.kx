@@ -1,0 +1,17 @@
+fn safeDivides(divisor: int, dividend: int) -> bool {
+  return divisor != 0 && (dividend % divisor == 0);
+}
+
+fn probeSideEffect(count: &mut int) -> bool {
+  *count = *count + 1;
+  return true;
+}
+
+fn main() -> () {
+  let mut probeCount = 0;
+  let divides = safeDivides(0, 10);
+  let skipped = true || probeSideEffect(&mut probeCount);
+  print(divides);
+  print(skipped);
+  print(probeCount);
+}

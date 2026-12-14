@@ -1,0 +1,7 @@
+fn first_even(nums: *i32, count: i32) -> i32
+  mut i := 0
+  while i < count
+    if nums[i] % 2 == 0
+      return nums[i]
+    i = i + 1
+  return -1

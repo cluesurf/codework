@@ -1,0 +1,9 @@
+START
+  PROGRAM STRING'DEMO;
+  BEGIN
+    ITEM GREETING C 15 = 'Hello, "world" ';
+    BYTE(GREETING, 14) = 10; % append ASCII line feed %
+    ITEM LAST'BYTE U 8;
+    LAST'BYTE = BYTE(GREETING, 14);
+  END
+TERM

@@ -1,0 +1,11 @@
+INT FUNCTION sum.middle ()
+  VAL [5]INT nums IS [10, 20, 30, 40, 50]:
+  VAL []INT mid IS [nums FROM 1 FOR 3]:
+  INT total:
+  VALOF
+    SEQ
+      total := 0
+      SEQ i = 0 FOR SIZE mid
+        total := total + mid[i]
+    RESULT total
+:

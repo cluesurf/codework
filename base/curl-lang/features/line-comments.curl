@@ -1,0 +1,8 @@
+{curl 8.0 applet}
+
+|| Compute twice the input integer.
+{define-proc {double-value n:int}:int
+    {return 2 * n} || multiply n by 2
+}
+
+{value {double-value 21}}

@@ -1,0 +1,12 @@
+# GraphQL input and object types are strictly nominal.
+input Account {
+  id: Int!
+}
+
+input Customer {
+  id: Int!
+}
+
+type Mutation {
+  closeAccount(account: Account!): Boolean!
+}

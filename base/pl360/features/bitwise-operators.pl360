@@ -1,0 +1,13 @@
+BEGIN
+  INTEGER BITAND, BITOR, BITXOR, BITNOT;
+  R1 := #C;
+  R2 := #A;
+  R3 := R1 AND R2;
+  R4 := R1 OR R2;
+  R5 := R1 XOR R2;
+  R6 := R1 XOR #F;
+  BITAND := R3;
+  BITOR := R4;
+  BITXOR := R5;
+  BITNOT := R6;
+END.

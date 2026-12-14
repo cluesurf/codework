@@ -1,0 +1,16 @@
+View BlockScopeView [
+    width = 240,
+    height = 48,
+
+    measureScopes(): string {
+        const total = 10
+        let innerTotal = 0
+        {
+            const total = 25
+            innerTotal = total
+        }
+        return `${innerTotal}, ${total}`
+    },
+
+    Text [ x = center, y = center, text = { measureScopes() } ]
+]

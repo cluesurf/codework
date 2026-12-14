@@ -1,0 +1,18 @@
+asyncapi: 3.0.0
+info:
+  title: Tax Events Reference
+  version: 1.0.0
+  description: Rendered to static HTML via @asyncapi/html-template.
+channels:
+  addTax:
+    address: billing/add-tax
+    description: Emits tax-inclusive prices for incoming price and rate pairs.
+    messages:
+      taxRequest:
+        summary: Add sales tax to base price
+        payload:
+          type: object
+          required: [price, rate]
+          properties:
+            price: { type: number, description: Base price before tax }
+            rate: { type: number, description: Decimal tax rate }

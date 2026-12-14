@@ -1,0 +1,14 @@
+MODULE GoalDirected;
+VAR
+  items: ARRAY [1..4] OF INTEGER;
+  i, x: INTEGER;
+BEGIN
+  items[1] := 3; items[2] := 5; items[3] := 8; items[4] := 9;
+  COMMIT
+    SOME i := 1 TO 4 DO
+      x := items[i];
+      x MOD 2 = 0
+    END
+  END;
+  WRITE(x); WRITELN
+END GoalDirected.

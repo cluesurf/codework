@@ -1,0 +1,7 @@
+% Pure modal predicate: deterministic with zero side effects
+forall a: Int, b: Int . (
+  forall result: Int . (
+    val(result == a * a + b * b) =>
+      nu Pure . ([square_sum(a, b, result)] true && [.] Pure)
+  )
+)

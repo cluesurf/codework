@@ -1,0 +1,12 @@
+app Guards
+Given
+  Counter { probes: int = 0 }
+When
+  scenario safe_divides(divisor: int, dividend: int) -> bool by=members
+    do
+      return divisor != 0 and (dividend % divisor == 0)
+  scenario check_short_circuit(counter: Counter) -> bool by=members
+    do
+      let zero_ok = call safe_divides(divisor=0, dividend=10)
+      let skipped = true or (call probe_side_effect(counter=counter))
+      return not zero_ok and skipped

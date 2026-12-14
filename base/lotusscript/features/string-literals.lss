@@ -1,0 +1,9 @@
+Option Public
+Option Declare
+
+Sub CheckGreeting()
+  Dim greeting As String
+  greeting = "Hello, ""world""" & Chr$(10)
+  Print greeting
+  Print (Right$(greeting, 1) = Chr$(10))
+End Sub

@@ -1,0 +1,5 @@
+def applyTwice f value = f (f value)
+
+theorem apply_twice_ten:
+  |- applyTwice (\x. x + 3) 4 = 10
+  by refl

@@ -1,0 +1,17 @@
+* Macro expansion substitutes parameters before statement parsing
+MACRO MAX-VALUE &A &B &OUT
+  IF &A > &B
+    &OUT = &A
+  ELSE
+    &OUT = &B
+  END-IF
+MEND
+
+DEFINE WS-M1 W 4 B 0 VALUE 0
+DEFINE WS-M2 W 4 B 0 VALUE 0
+
+JOB INPUT NULL
+  %MAX-VALUE 10 25 WS-M1
+  %MAX-VALUE 7 6 WS-M2
+  DISPLAY WS-M1 ' ' WS-M2
+  STOP

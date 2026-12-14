@@ -1,0 +1,6 @@
+module type_inference where
+
+def doubledSum : Nat :=
+  let xs := cons 1 (cons 2 (cons 3 nil)) in
+  let doubled := map (\x -> mul x 2) xs in
+  foldl (\acc x -> add acc x) 0 doubled

@@ -1,0 +1,11 @@
+const PI: real = 3.141592653589793;
+
+function circle_area(radius: real) returns (area: real);
+let
+  area = PI * radius * radius;
+tel
+
+node demo_area() returns (a: real);
+let
+  a = circle_area(2.5); -- 19.634954084936208
+tel

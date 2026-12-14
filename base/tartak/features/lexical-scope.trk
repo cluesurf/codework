@@ -1,0 +1,8 @@
+let base = 10
+
+fn addBase(x: number): number = x + base
+
+fn caller(): number = {
+  let base = 100
+  addBase(5)
+}

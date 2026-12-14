@@ -1,0 +1,9 @@
+fn recordSign n
+  if n gt zero out "pos" else if n eq zero out "zero" else out "neg"
+done
+
+fn main
+  call recordSign 7
+  call recordSign zero
+  call recordSign -4
+done

@@ -1,0 +1,9 @@
+(* Transpiles cleanly to readable C via alma0c greet.a0 *)
+MODULE Greet;
+PROCEDURE Greet(name: ARRAY OF CHAR);
+BEGIN
+  WRITE("Hello, "); WRITE(name); WRITE("!"); WRITELN
+END Greet;
+BEGIN
+  Greet("Ada")
+END Greet.

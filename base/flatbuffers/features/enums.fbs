@@ -1,0 +1,14 @@
+namespace Signals;
+
+enum TrafficLight : byte {
+  Red = 0,
+  Yellow = 1,
+  Green = 2
+}
+
+table SignalState {
+  current: TrafficLight = Red;
+  next: TrafficLight = Green;
+}
+
+root_type SignalState;

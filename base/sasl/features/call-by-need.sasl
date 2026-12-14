@@ -1,0 +1,7 @@
+|| Graph reduction shares lazy thunks and skips unused arguments
+def addSelf lazyValue = lazyValue + lazyValue
+def ignoreFirst lazyValue fallback = fallback
+
+def computeScore = 21
+
+(ignoreFirst (1 / 0) 99, addSelf computeScore) ?

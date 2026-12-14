@@ -1,0 +1,12 @@
+Rem Procedure-local variables remain accessible after nested If blocks
+PICK_LABEL[1] : Print Param$
+PICK_LABEL[0] : Print Param$
+End
+
+Procedure PICK_LABEL[Flag]
+   If Flag<>0
+      Label$="active"
+   Else
+      Label$="idle"
+   End If
+End Proc[Label$]

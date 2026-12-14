@@ -1,0 +1,7 @@
+<const/isReady=true/>
+<const/hasError=false/>
+<const/canRun=(isReady && !hasError)/>
+<const/blocked=(!isReady || hasError)/>
+<const/strictBool=(typeof isReady === "boolean" && typeof 1 !== "boolean")/>
+
+<p>${canRun} ${blocked} ${strictBool}</p>

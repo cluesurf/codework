@@ -1,0 +1,13 @@
+let split_words = value -> s"STRING_TO_ARRAY({value}, ' ')"
+let capitalize_join = words -> s"INITCAP(ARRAY_TO_STRING({words}, ' '))"
+
+from [{ raw = " ada lovelace " }]
+derive {
+  formatted = (
+    raw
+    | text.trim
+    | split_words
+    | capitalize_join
+  ),
+}
+select { formatted }

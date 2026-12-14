@@ -1,0 +1,17 @@
+% Declarative relations eliminate manual pointers and dangling references
+vec_elem(0, 10).
+vec_elem(1, 20).
+vec_elem(2, 30).
+
+prefix_sum(0, Val) :- vec_elem(0, Val).
+prefix_sum(Idx, Sum) :-
+    vec_elem(Idx, Val),
+    Prev = Idx - 1,
+    prefix_sum(Prev, PrevSum),
+    Sum = PrevSum + Val.
+
+% Deriving an extended relation produces a safe immutable copy
+vec_extended(Idx, Val) :- vec_elem(Idx, Val).
+vec_extended(3, 40).
+
+?- prefix_sum(2, Total), vec_extended(3, Added).

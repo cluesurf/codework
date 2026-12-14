@@ -1,0 +1,9 @@
+// Gooo resolves construction choices during synthesis and replays a constant table at zero runtime cost
+activity FactorialSix(Integer) -> Integer
+  computes "const table6 = 720; return table6"
+  assembling {
+    choice "precomputed-factorial" constant_fold at "1"
+      intent "Embed factorial(6) = 720 directly into the compiled binary."
+    case "6" -> "720"
+    attempts "2"
+}

@@ -1,0 +1,13 @@
+# Checked with: ansible-lint playbook.yaml
+- name: Playbook audited by ansible-lint
+  hosts: localhost
+  gather_facts: false
+  vars:
+    temp: 5
+    flag: true
+  tasks:
+    - name: Flag redundant boolean comparison and unused variable
+      ansible.builtin.debug:
+        msg: "active"
+      # ansible-lint flags `flag == true` and recommends simplifying to `when: flag`
+      when: flag == true

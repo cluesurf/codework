@@ -1,0 +1,5 @@
+-- Lustre functions are statically pure: no state, no pre(), no I/O
+function square_sum(a, b: int) returns (total: int);
+let
+  total = a * a + b * b;
+tel

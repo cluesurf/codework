@@ -1,0 +1,7 @@
+# Reactive total updates automatically when quantity changes
+node CartTotal
+  state price = 10
+  state quantity = 3
+  derive total = price * quantity
+  update quantity = 5
+  output updatedTotal = total

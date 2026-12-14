@@ -1,0 +1,8 @@
+let find_nick = (id: int) {
+    iff(id == 1, "ada", string(null))
+};
+let nick_length = (id: int) {
+    let nick = find_nick(id);
+    iff(isnull(nick), 0, strlen(nick))
+};
+print len_ada = nick_length(1), len_missing = nick_length(9)

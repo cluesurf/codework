@@ -1,0 +1,10 @@
+namespace widths
+
+// NBT integer widths: 1-byte byte, 2-byte ushort, 8-byte long
+var small: int8 = 127
+var port: uint16 = 65535
+var counter: int64 = 1000000000000
+
+mcfun main:
+    var sizes = [sizeof(int8), sizeof(uint16), sizeof(int64)]
+    /tellraw @a {{["Bytes: ", text(sizes)]}}

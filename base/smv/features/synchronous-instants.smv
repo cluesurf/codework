@@ -1,0 +1,10 @@
+MODULE main
+VAR
+  ready : boolean;
+DEFINE
+  -- Combinational reaction fires in the exact same logical instant as ready
+  done := ready;
+ASSIGN
+  init(ready) := TRUE;
+  next(ready) := ready;
+SPEC (ready & done)

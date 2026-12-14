@@ -1,0 +1,9 @@
+namespace analysis
+
+from stats import min, max
+
+mcfun main:
+    var #low = min(3, 7)
+    var #high = max(3, 7)
+    // Calling abs(-3) is rejected because abs was not imported
+    /tellraw @a {{[text(#low), "..", text(#high)]}}

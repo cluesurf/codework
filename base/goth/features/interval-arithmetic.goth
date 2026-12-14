@@ -1,0 +1,7 @@
+# Uncertainty intervals propagate guaranteed error bounds across operations
+╭─ main : () → ⟨F64 ± F64, F64 ± F64⟩
+╰─ let a = 1.5 ± 0.5  # encloses [1.0, 2.0]
+   in let b = 3.5 ± 0.5  # encloses [3.0, 4.0]
+   in let sum = a + b
+   in let expr = a × b - a
+   in ⟨sum, expr⟩

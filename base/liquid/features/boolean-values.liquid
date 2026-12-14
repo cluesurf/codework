@@ -1,0 +1,6 @@
+{% assign is_ready = true %}
+{% assign has_error = false %}
+{% if is_ready and has_error == false %}can_run=true{% else %}can_run=false{% endif %}
+{% if is_ready == false or has_error %}blocked=true{% else %}blocked=false{% endif %}
+{% assign num = 1 %}
+{% if num == true %}strict_equal=true{% else %}strict_equal=false{% endif %}

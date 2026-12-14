@@ -1,0 +1,12 @@
+#include "Halide.h"
+using namespace Halide;
+
+Buffer<int> square_parallel() {
+    Buffer<int> xs(6);
+    for (int i = 0; i < 6; ++i) xs(i) = i + 1;
+    Var x("x");
+    Func ys("ys");
+    ys(x) = xs(x) * xs(x);
+    ys.parallel(x);
+    return ys.realize({6}); // [1, 4, 9, 16, 25, 36]
+}

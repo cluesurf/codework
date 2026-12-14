@@ -1,0 +1,11 @@
+DEFINE !MAX_VALUE (a=!TOKENS(1) /b=!TOKENS(1))
+  MAX((!a), (!b))
+!ENDDEFINE.
+INPUT PROGRAM.
+  COMPUTE first_max = !MAX_VALUE a=10 b=25.
+  COMPUTE second_max = !MAX_VALUE a=(3 + 4) b=6.
+  END CASE.
+  END FILE.
+END INPUT PROGRAM.
+LIST VARIABLES=first_max second_max.
+EXECUTE.

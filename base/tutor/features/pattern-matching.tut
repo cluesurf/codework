@@ -1,0 +1,12 @@
+define  grades
+        integer score
+unit    classifyScore
+if      score = 100
+        write   perfect
+elseif  score >= 80
+        write   strong
+elseif  score >= 60
+        write   passing
+else
+        write   retry
+endif

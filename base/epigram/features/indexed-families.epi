@@ -1,0 +1,7 @@
+data (n : Nat) => Even (n : Nat) : * where
+  evZero : Even zero
+  evStep (p : Even n) : Even (suc (suc n))
+
+-- Even 4 is inhabited; Even 3 has no constructor witness
+let fourIsEven : Even (suc (suc (suc (suc zero))))
+  fourIsEven => evStep (evStep evZero)

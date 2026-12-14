@@ -1,0 +1,15 @@
+PROC filter.sample (VAL []BYTE raw, BYTE out)
+  [32]BYTE scratch:
+  SEQ
+    SEQ i = 0 FOR 32
+      scratch[i] := raw[i]
+    out := scratch[0]
+:
+
+PROC sensor.step (BYTE reading)
+  [64]BYTE frame:
+  SEQ
+    SEQ i = 0 FOR 64
+      frame[i] := BYTE i
+    filter.sample (frame, reading)
+:

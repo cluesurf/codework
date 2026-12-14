@@ -1,0 +1,8 @@
+project('greet-cli', 'c', version : '0.1.0')
+# Built directly with `meson setup build && meson compile -C build`
+executable(
+  'greet-cli',
+  'src/main.c',
+  c_args : ['-O2', '-Wall'],
+  install : true,
+)

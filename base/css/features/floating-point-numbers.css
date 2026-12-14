@@ -1,0 +1,11 @@
+.circle-area {
+  --radius: 2.5;
+  --area: calc(3.141592653589793 * var(--radius) * var(--radius));
+  width: calc(var(--area) * 1px);
+  z-index: calc(1 / 0);
+}
+
+.indeterminate {
+  --nan-ratio: calc(0 / 0);
+  opacity: clamp(0, var(--nan-ratio), 1);
+}

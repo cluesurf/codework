@@ -1,0 +1,14 @@
+maan probe_count = 0;
+
+banao probe_side_effect() {
+    probe_count = probe_count + 1;
+    wapas sach;
+}
+
+banao safe_divides(divisor, dividend) {
+    wapas divisor != 0 aur (dividend % divisor == 0);
+}
+
+maan div_ok = safe_divides(0, 10);
+maan short_ok = sach ya probe_side_effect();
+dikhao [div_ok, short_ok, probe_count];

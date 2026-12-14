@@ -1,0 +1,14 @@
+contract ScoreLedger {
+  int persistentScore = 10
+
+  func updatePersistent() int {
+    persistentScore = 99
+    return persistentScore
+  }
+
+  func previewCopy(input int) int {
+    int localCopy = persistentScore
+    localCopy = 50 + input
+    return localCopy
+  }
+}

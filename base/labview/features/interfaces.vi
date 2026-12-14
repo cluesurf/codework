@@ -1,0 +1,13 @@
+// LabVIEW Interface (.lvclass interface): Greeter contract
+Interface Greeter {
+    DynamicDispatch Method greet(Greeter self, String name) -> String;
+}
+
+Class FriendlyGreeter implements Greeter {
+    Override Method greet(FriendlyGreeter self, String name) -> String {
+        return ConcatenateStrings("Hello, ", name, "!");
+    }
+}
+
+Greeter g = New(FriendlyGreeter);
+Indicator(String) out = g.greet("Ada"); // "Hello, Ada!"

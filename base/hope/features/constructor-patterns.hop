@@ -1,0 +1,8 @@
+data shape == circle (num) ++ rect (num # num);
+
+dec area : shape -> num;
+--- area (circle (r)) <= 3.141592653589793 * r * r;
+--- area (rect (w, h)) <= w * h;
+
+dec areas : num # num;
+--- areas <= (area (circle (2.0)), area (rect (3.0, 4.0)));

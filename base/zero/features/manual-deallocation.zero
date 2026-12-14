@@ -1,0 +1,25 @@
+; mmap 4 ints [5, 10, 15, 20], sum to 50, munmap, clear ptr to null
+0000: 31 ff                ; xor edi, edi          ; addr = NULL
+0002: be 00 10 00 00       ; mov esi, 4096         ; size = 4096
+0007: ba 03 00 00 00       ; mov edx, 3            ; PROT_READ|PROT_WRITE
+000c: 41 ba 22 00 00 00    ; mov r10d, 0x22        ; MAP_PRIVATE|MAP_ANON
+0012: 49 c7 c0 ff ff ff ff ; mov r8, -1            ; fd = -1
+0019: 45 31 c9             ; xor r9d, r9d          ; offset = 0
+001c: b8 09 00 00 00       ; mov eax, 9            ; SYS_mmap
+0021: 0f 05                ; syscall               ; rax = heap ptr
+0023: 48 89 c3             ; mov rbx, rax          ; ptr = rax
+0026: c7 03 05 00 00 00    ; mov dword [rbx], 5
+002c: c7 43 04 0a 00 00 00 ; mov dword [rbx+4], 10
+0033: c7 43 08 0f 00 00 00 ; mov dword [rbx+8], 15
+003a: c7 43 0c 14 00 00 00 ; mov dword [rbx+12], 20
+0041: 44 8b 23             ; mov r12d, [rbx]
+0044: 44 03 63 04          ; add r12d, [rbx+4]
+0048: 44 03 63 08          ; add r12d, [rbx+8]
+004c: 44 03 63 0c          ; add r12d, [rbx+12]    ; sum = 50
+0050: 48 89 df             ; mov rdi, rbx          ; addr = ptr
+0053: be 00 10 00 00       ; mov esi, 4096
+0058: b8 0b 00 00 00       ; mov eax, 11           ; SYS_munmap
+005d: 0f 05                ; syscall               ; free block
+005f: 31 db                ; xor ebx, ebx          ; ptr = NULL
+0061: 44 89 e0             ; mov eax, r12d         ; return 50
+0064: c3                   ; ret

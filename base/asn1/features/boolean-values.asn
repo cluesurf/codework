@@ -1,0 +1,16 @@
+BooleanFlagsModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+  SystemFlags ::= SEQUENCE {
+    isReady     BOOLEAN,
+    hasError    BOOLEAN,
+    canProceed  BOOLEAN,
+    shouldAbort BOOLEAN
+  }
+
+  -- ASN.1 BOOLEAN strictly accepts TRUE or FALSE, never integers
+  currentFlags SystemFlags ::= {
+    isReady     TRUE,
+    hasError    FALSE,
+    canProceed  TRUE,
+    shouldAbort FALSE
+  }
+END

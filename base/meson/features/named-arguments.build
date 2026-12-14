@@ -1,0 +1,15 @@
+# Keyword arguments bind by name regardless of call-site order
+project(
+  'net-demo',
+  'c',
+  license : 'MIT',
+  version : '1.0.0',
+)
+cfg = configuration_data({
+  'tls' : true,
+  'port' : 443,
+  'host' : 'example.com',
+})
+scheme = cfg.get('tls') ? 'https' : 'http'
+url = '@0@://@1@:@2@'.format(scheme, cfg.get('host'), cfg.get('port'))
+assert(url == 'https://example.com:443')

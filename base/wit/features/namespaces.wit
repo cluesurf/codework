@@ -1,0 +1,14 @@
+package example:tabular@0.1.0;
+
+interface csv {
+  format: func(x: string) -> string;
+}
+
+interface tsv {
+  format: func(x: string) -> string;
+}
+
+world formatter-app {
+  import csv;
+  import tsv;
+}

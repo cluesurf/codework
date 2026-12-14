@@ -1,0 +1,10 @@
+const base: int = 10;
+
+fn add_base(x: int) -> int {
+    return x + base;
+}
+
+fn caller() -> int {
+    let base: int = 100;
+    return add_base(5); // 15 from enclosing lexical base = 10
+}

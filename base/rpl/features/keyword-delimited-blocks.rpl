@@ -1,0 +1,18 @@
+@ Keyword-delimited IF/THEN/ELSE/END blocks in User RPL
+<<
+  -> n
+  <<
+    IF n 0 > THEN
+      "positive"
+    ELSE
+      IF n 0 < THEN
+        "negative"
+      ELSE
+        "zero"
+      END
+    END
+  >>
+>>
+'CLASSIFYSIGN' STO
+
+5 CLASSIFYSIGN @ "positive"

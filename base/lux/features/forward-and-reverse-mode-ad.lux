@@ -1,0 +1,12 @@
+@differentiable
+fn quad_mix(x: scalar, y: scalar) -> scalar {
+    return x * y + x * x;
+}
+
+fn compute_grads() -> vec3 {
+    // Forward-mode JVP along tangent (1.0, 0.0) -> 8.0
+    let jvp: scalar = jvp_quad_mix(3.0, 2.0, 1.0, 0.0);
+    // Reverse-mode VJP with cotangent 1.0 -> (8.0, 3.0)
+    let vjp: vec2 = vjp_quad_mix(3.0, 2.0, 1.0);
+    return vec3(jvp, vjp.x, vjp.y);
+}

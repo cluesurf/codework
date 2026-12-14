@@ -1,0 +1,16 @@
+REAL64 FUNCTION circle.area (VAL REAL64 radius)
+  VAL REAL64 pi IS 3.141592653589793 (REAL64):
+  VALOF
+    SKIP
+    RESULT (pi * radius) * radius
+:
+
+PROC demo (REAL64 area, BOOL is.pos.inf, BOOL is.nan.val)
+  VAL REAL64 zero IS 0.0 (REAL64):
+  VAL REAL64 inf.val IS 1.0 (REAL64) / zero:
+  VAL REAL64 nan.val IS zero / zero:
+  SEQ
+    area := circle.area (2.5 (REAL64))
+    is.pos.inf := NOT FINITE (inf.val)
+    is.nan.val := ISNAN (nan.val)
+:

@@ -1,0 +1,12 @@
+#lang attalambda
+
+(def circle radius = (lambda on-circle on-rect (on-circle radius)))
+(def rectangle width height = (lambda on-circle on-rect (on-rect width height)))
+
+(def area shape =
+  (shape
+    (lambda r (mul 3.14159265 (mul r r)))
+    (lambda w h (mul w h))))
+
+(def circle-area = (area (circle 2)))       ; 12.56637
+(def rect-area = (area (rectangle 3 4)))    ; 12

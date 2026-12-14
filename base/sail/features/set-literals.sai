@@ -1,0 +1,6 @@
+BEGIN "sets"
+  STRING ITEM red, blue, green;
+  SET tags;
+  tags <- {red, blue, red, green};
+  PRINT("cardinality = ", LENGTH(tags), '15&'12);
+END "sets";

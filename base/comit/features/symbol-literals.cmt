@@ -1,0 +1,5 @@
+* Compare symbolic constituents LEFT/READY and RIGHT/READY by identity
+START  $ = LEFT/READY + RIGHT/READY + OTHER/PAUSED // CHECK
+CHECK  LEFT/READY + RIGHT/READY = SAME             // *WOT1 * DONE
+DONE   $ = 0                                       // *
+       END

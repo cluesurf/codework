@@ -1,0 +1,14 @@
+input ServerOptions {
+  host: String! = "localhost"
+  port: Int! = 8080
+  tls: Boolean! = false
+}
+
+type Mutation {
+  startServer(options: ServerOptions!): String!
+}
+
+mutation BootServer {
+  # Omitted host and tls take their declared default values.
+  startServer(options: { port: 9000 })
+}

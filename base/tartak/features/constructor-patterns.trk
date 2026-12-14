@@ -1,0 +1,7 @@
+type Shape = Circle number | Rect (number, number)
+
+fn area(shape: Shape): number =
+  match shape {
+    Circle(r) => 3.14159265 * r * r,
+    Rect((w, h)) => w * h
+  }

@@ -1,0 +1,10 @@
+; process(ok1: edi, ok2: esi) -> eax; jumps to cleanup on failure
+0000: 31 c0          ; xor eax, eax          ; status = 0
+0002: 85 ff          ; test edi, edi         ; check ok1
+0004: 74 06          ; jz 000c               ; goto cleanup
+0006: 85 f6          ; test esi, esi         ; check ok2
+0008: 74 02          ; jz 000c               ; goto cleanup
+000a: b0 01          ; mov al, 1             ; both steps ok
+; cleanup:
+000c: 83 c8 02       ; or eax, 2             ; mark cleanup executed
+000f: c3             ; ret

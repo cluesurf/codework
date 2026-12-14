@@ -1,0 +1,11 @@
+#include "Halide.h"
+using namespace Halide;
+
+bool check_half_float() {
+    float16_t a(1.5f);
+    float16_t b(2.25f);
+    float16_t sum = a + b;        // 3.75
+    float16_t quantized(1000.5f); // 10-bit significand rounding
+    static_assert(sizeof(float16_t) == 2, "float16_t is 2 bytes");
+    return float(sum) == 3.75f && float(quantized) == 1000.5f;
+}

@@ -1,0 +1,6 @@
+-- Returns 7 for divisor=5 and propagates division-by-zero error for divisor=0
+SELECT
+  key,
+  (10 / divisor) + 5 AS adjusted
+FROM kv
+WHERE key ^= "ratio:";

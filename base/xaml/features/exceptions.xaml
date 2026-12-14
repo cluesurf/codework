@@ -1,0 +1,17 @@
+<StackPanel
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:local="clr-namespace:ParseApp">
+  <TextBox>
+    <TextBox.Text>
+      <Binding Path="PositiveValue" FallbackValue="0" ValidatesOnExceptions="True">
+        <Binding.Converter>
+          <local:ParsePositiveConverter />
+        </Binding.Converter>
+        <Binding.ValidationRules>
+          <ExceptionValidationRule />
+        </Binding.ValidationRules>
+      </Binding>
+    </TextBox.Text>
+  </TextBox>
+</StackPanel>

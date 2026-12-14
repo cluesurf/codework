@@ -1,0 +1,11 @@
+#lang attalambda
+
+(def classify-temp temp =
+  (let tier =
+    (if (ge temp 30)
+        "hot"
+        (if (ge temp 15) "mild" "cold"))
+    tier))
+
+(def label = (classify-temp 22))
+; label evaluates to "mild"

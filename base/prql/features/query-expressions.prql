@@ -1,0 +1,10 @@
+let employees = [
+  { name = "Ada", department = "Eng", salary = 140 },
+  { name = "Ben", department = "Ops", salary = 95 },
+  { name = "Cam", department = "Eng", salary = 110 },
+]
+
+from employees
+filter department == "Eng"
+sort {-salary}
+select { name }

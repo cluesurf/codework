@@ -1,0 +1,14 @@
+ByValueDemo: PROGRAM =
+BEGIN
+  AddTenLocally: PROCEDURE [amount: INTEGER] RETURNS [INTEGER] =
+  BEGIN
+    amount <- amount + 10;
+    RETURN [amount];
+  END;
+
+  Main: PROCEDURE =
+  BEGIN
+    price: INTEGER <- 50;
+    updated: INTEGER <- AddTenLocally[price]; -- updated = 60, price remains 50
+  END;
+END.

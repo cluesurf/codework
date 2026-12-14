@@ -1,0 +1,4 @@
+# Pure path pattern matching with zero ambient clock or filesystem I/O
+# Matches trimmed capitalized names deterministically
+names/[A-Z][a-z]*
+!names/*\ *

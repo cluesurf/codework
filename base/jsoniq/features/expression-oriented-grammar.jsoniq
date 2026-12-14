@@ -1,0 +1,4 @@
+(: Conditional expression yields "even" or "odd" directly into $label :)
+let $n := 7
+let $label := if ($n mod 2 eq 0) then "even" else "odd"
+return $label

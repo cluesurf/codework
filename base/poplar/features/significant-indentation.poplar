@@ -1,0 +1,13 @@
+namespace sign
+
+fun classifySign(n: int) -> str:
+    if n > 0:
+        return "positive"
+    elif n == 0:
+        return "zero"
+    else:
+        return "negative"
+
+mcfun main:
+    var label = classifySign(-4)
+    /tellraw @a {{text(label)}}

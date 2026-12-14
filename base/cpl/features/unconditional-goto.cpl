@@ -1,0 +1,8 @@
+let Process(ok1, ok2) be
+§
+  unless ok1 do goto cleanup
+  unless ok2 do goto cleanup
+  WriteString("committed")
+cleanup:
+  WriteString("cleaned")
+§

@@ -1,0 +1,12 @@
+var make_json_bag = function(pairs) {
+    var bag = $new(null);
+    var i = 0;
+    while (i < $asize(pairs)) {
+        $objset(bag, $hash(pairs[i][0]), pairs[i][1]);
+        i += 1;
+    }
+    return bag;
+};
+
+var bag = make_json_bag($array($array("host", "localhost")));
+$print(bag.host, " ", bag.missing, "\n");

@@ -1,0 +1,6 @@
+matchdeclare([x, y], true)$
+defrule(r_zero, add(zero, y), y)$
+defrule(r_succ, add(s(x), y), s(add(x, y)))$
+
+normal_form : apply1(add(s(s(zero)), s(zero)), r_zero, r_succ);
+disp(normal_form);

@@ -1,0 +1,8 @@
+/* Pure ground-term rewriting without I/O or buried-table mutations */
+SquareSum {
+    s.A s.B = <Add <Mul s.A s.A> <Mul s.B s.B>>;
+}
+
+$ENTRY Go {
+    = <Prout <SquareSum 3 4>>;
+}

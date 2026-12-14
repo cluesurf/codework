@@ -1,0 +1,15 @@
+#COMPILE EXE
+#DIM ALL
+
+FUNCTION Halvings(BYVAL n AS LONG) AS LONG
+  LOCAL count AS LONG
+  WHILE n > 1
+    n = n \ 2
+    INCR count
+  WEND
+  FUNCTION = count
+END FUNCTION
+
+FUNCTION PBMAIN() AS LONG
+  STDOUT FORMAT$(Halvings(1)) & " " & FORMAT$(Halvings(16))
+END FUNCTION

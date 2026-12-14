@@ -1,0 +1,8 @@
+let is_ready = true;
+let has_error = false;
+
+let can_proceed = is_ready && !has_error;
+let failed = !is_ready || has_error;
+let strict_bool = if is_ready { "boolean required" } else { "blocked" };
+
+{can_proceed: can_proceed, failed: failed, note: strict_bool}

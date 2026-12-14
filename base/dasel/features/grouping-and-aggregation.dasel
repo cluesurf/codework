@@ -1,0 +1,7 @@
+departments.all()
+  .mapOf(
+    department, name,
+    headcount, salaries.count(),
+    totalSalary, salaries.all().sum()
+  )
+  .filter(greaterThan(totalSalary, 200))

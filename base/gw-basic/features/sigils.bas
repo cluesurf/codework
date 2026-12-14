@@ -1,0 +1,6 @@
+10 COUNT% = 2
+20 DIM SCORES%(2)
+30 SCORES%(1) = 10 : SCORES%(2) = 20
+40 META$ = "active=1"
+50 PRINT COUNT% + 2
+60 END

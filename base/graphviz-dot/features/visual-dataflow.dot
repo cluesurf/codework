@@ -1,0 +1,14 @@
+digraph Dataflow {
+  rankdir=LR;
+  a [label="a = 6"];
+  b [label="b = 4"];
+  add [label="Add (10)"];
+  mul [label="Multiply (24)"];
+  sub [label="Subtract (14)"];
+  a -> add;
+  b -> add;
+  a -> mul;
+  b -> mul;
+  mul -> sub;
+  add -> sub;
+}

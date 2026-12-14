@@ -1,0 +1,6 @@
+// Pure function without I/O or global mutation effects
+: squareSum a:i64 b:i64 -> i64
+    + * $ ^1 $ ^1 * $ ^0 $ ^0
+
+: main
+    @ squareSum 3 4

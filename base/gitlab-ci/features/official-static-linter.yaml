@@ -1,0 +1,13 @@
+# Validated with `glab ci lint .gitlab-ci.yml` against GitLab CI schema
+stages:
+  - lint
+
+check-config:
+  stage: lint
+  variables:
+    TEMP: "5"
+    FLAG: "true"
+  rules:
+    - if: '$FLAG == "true"'
+  script:
+    - echo "linted"

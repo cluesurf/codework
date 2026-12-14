@@ -1,0 +1,11 @@
+function Divides(a, b: SignedInt) returns ok: Boolean =
+  pre a not= 0
+begin
+  ok := (b mod a) = 0
+end Divides
+
+function Check returns result: Boolean =
+  imports (Divides)
+begin
+  result := ((12 mod 3) = 0) and Divides(3, 12)
+end Check

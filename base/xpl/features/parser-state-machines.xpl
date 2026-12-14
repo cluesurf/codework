@@ -1,0 +1,14 @@
+/* State machine parsing Ethernet header and optional IPv4 header */
+DECLARE (STATE, ETHER_TYPE, IPV4_PARSED) FIXED;
+STATE = 0;
+ETHER_TYPE = "(4)0800";
+IPV4_PARSED = 0;
+
+DO WHILE STATE < 2;
+  DO CASE STATE;
+    IF ETHER_TYPE = "(4)0800" THEN STATE = 1; ELSE STATE = 2;
+    DO; IPV4_PARSED = 1; STATE = 2; END;
+  END;
+END;
+OUTPUT = 'IPV4_PARSED=' || IPV4_PARSED;
+EOF

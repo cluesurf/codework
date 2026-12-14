@@ -1,0 +1,6 @@
+{
+  sandbox_check {
+    config_read(file "./config.json", permitted via allow-read)
+    network_request(url "https://example.com", blocked without allow-net)
+  }
+}

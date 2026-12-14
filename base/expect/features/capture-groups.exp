@@ -1,0 +1,5 @@
+#!/usr/bin/env expect
+set isoDate "2026-12-13"
+if {[regexp {(\d{4})-(\d{2})-(\d{2})} $isoDate _ year month day]} {
+    puts "$month/$day/$year"
+}

@@ -1,0 +1,9 @@
+* Continue one logical arithmetic statement across three lines with -
+DEFINE WS-TOTAL W 4 B 0 VALUE 0
+
+JOB INPUT NULL
+  WS-TOTAL = 10 + -
+             20 + -
+             30
+  DISPLAY WS-TOTAL
+  STOP

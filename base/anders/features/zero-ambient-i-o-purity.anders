@@ -1,0 +1,7 @@
+module zero_ambient_io where
+
+-- Pure type theory: no ambient clock, filesystem, or environment I/O
+def normalizeName (s : String) : String :=
+  trim s
+
+def cleaned : String := normalizeName " Ada "

@@ -1,0 +1,9 @@
+; Modulo-256 unsigned 8-bit wrapping addition and subtraction
+wrap_ops:
+    ld a, 250
+    add a, 10           ; A = 4 (wraps mod 256, Carry set)
+    ld b, a
+    ld a, 2
+    sub 5               ; A = 253 (wraps mod 256, Carry set)
+    ld c, a
+    ret

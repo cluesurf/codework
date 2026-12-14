@@ -1,0 +1,10 @@
+syntax = "proto3";
+package users.v1;
+
+// v1 readers decode tag 1 (name) and safely skip unknown tag 2 (role) via wire framing.
+message UserProfile {
+  string name = 1;
+  optional string role = 2;
+  reserved 3;
+  reserved "legacy_level";
+}

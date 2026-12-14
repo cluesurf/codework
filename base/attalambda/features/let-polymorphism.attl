@@ -1,0 +1,8 @@
+#lang attalambda
+
+(def both =
+  (let id = (lambda x x)
+    (pair (id 42) (id "ok"))))
+
+; Local let-binding id generalizes cleanly to both Int and String
+; both evaluates to (42, "ok")

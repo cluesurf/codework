@@ -1,0 +1,10 @@
+Public Function AddTenLocally(amount As Integer) As Integer
+  amount = amount + 10
+  Return amount
+End
+
+Public Sub Main()
+  Dim price As Integer = 50
+  Dim updated As Integer = AddTenLocally(price)
+  Print updated; price
+End

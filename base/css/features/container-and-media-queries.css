@@ -1,0 +1,16 @@
+.panel {
+  container-name: card-host;
+  container-type: inline-size;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@container card-host (min-width: 400px) {
+  .card {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

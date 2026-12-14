@@ -1,0 +1,11 @@
+{
+  "schema_version": "x07.x07ast@0.4.0",
+  "kind": "entry",
+  "module_id": "main",
+  "imports": ["csv", "tsv"],
+  "decls": [
+    { "kind": "defn", "name": "csv.format", "params": [{ "name": "x", "ty": "str" }], "result": "str", "body": ["str.concat", "x", ","] },
+    { "kind": "defn", "name": "tsv.format", "params": [{ "name": "x", "ty": "str" }], "result": "str", "body": ["str.concat", "x", "\t"] }
+  ],
+  "solve": ["tuple", ["csv.format", "a"], ["tsv.format", "b"]]
+}

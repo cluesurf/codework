@@ -1,0 +1,6 @@
+// Case-insensitive literal ^"totalcount" folds TotalCount, totalcount, and TOTALCOUNT
+WHITESPACE = _{ " " }
+total_count = { ^"totalcount" }
+increment = { total_count ~ "+=" ~ ASCII_DIGIT+ }
+
+program = { SOI ~ (increment ~ NEWLINE?)+ ~ EOI }

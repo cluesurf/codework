@@ -1,0 +1,9 @@
+; Verified packet filter: strictly bounded to 8 header bytes at [rdi..rdi+8]
+0000: 31 c0          ; xor eax, eax          ; checksum = 0
+0002: 31 c9          ; xor ecx, ecx          ; i = 0
+0004: 0f b6 14 0f    ; movzx edx, byte [rdi+rcx]
+0008: 01 d0          ; add eax, edx
+000a: ff c1          ; inc ecx
+000c: 83 f9 08       ; cmp ecx, 8            ; static upper bound 8
+000f: 72 f3          ; jb 0004               ; terminates in 8 iterations
+0011: c3             ; ret                   ; unbounded loops fail verification

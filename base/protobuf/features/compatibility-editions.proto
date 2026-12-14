@@ -1,0 +1,10 @@
+edition = "2023";
+package app.v1;
+
+import "legacy_library.proto";
+
+option features.field_presence = EXPLICIT;
+
+message AppGreeting {
+  legacy.v1.GreetResponse response = 1;
+}

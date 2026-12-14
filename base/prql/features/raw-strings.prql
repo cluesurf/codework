@@ -1,0 +1,7 @@
+let windows_path = r"C:\users\ada\notes.txt"
+
+from [{ file_path = windows_path }]
+select {
+  file_path,
+  has_backslash = text.contains r"\" file_path,
+}

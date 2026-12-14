@@ -1,0 +1,11 @@
+data Unit : * where
+  unit : Unit
+
+let recordPing : Unit
+  recordPing => unit
+
+let done : Unit
+  done => recordPing
+
+let unitProof : Eq Unit done unit
+  unitProof => refl

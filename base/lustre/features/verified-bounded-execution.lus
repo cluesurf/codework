@@ -1,0 +1,5 @@
+-- No unbounded loops exist; fixed-width array scan always terminates
+function filter_header(hdr: int^8) returns (accepted: bool);
+let
+  accepted = (hdr[0] = 69) and (hdr[1] >= 0) and (hdr[7] < 256);
+tel

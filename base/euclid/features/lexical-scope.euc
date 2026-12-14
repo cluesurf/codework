@@ -1,0 +1,17 @@
+type ScopeDemo = module
+  exports (Caller)
+  const base: SignedInt := 10
+
+  function AddBase(x: SignedInt) returns sum: SignedInt =
+    imports (base)
+  begin
+    sum := x + base
+  end AddBase
+
+  function Caller returns result: SignedInt =
+    imports (AddBase)
+  begin
+    var base: SignedInt := 100
+    result := AddBase(5)
+  end Caller
+end ScopeDemo

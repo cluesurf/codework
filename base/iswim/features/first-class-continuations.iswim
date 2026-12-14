@@ -1,0 +1,8 @@
+-- Landin's J operator captures the enclosing continuation
+let
+  callcc f =
+    let k = J (\x. x)
+    in
+      f k
+in
+  10 + callcc (\k. k 5 + 100)

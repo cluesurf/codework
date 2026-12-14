@@ -1,0 +1,5 @@
+# Postfix RPN grammar matching 3 4 + 5 * plus native PEG postfix *, +, ?
+ComputeScaled <- Number (WS+ Number WS+ Op)+
+Op            <- "+" / "*"
+Number        <- [0-9]+
+WS            <- [ \t]

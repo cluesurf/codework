@@ -1,0 +1,14 @@
+type NumericId {
+  value: Int!
+}
+
+type HandleId {
+  value: String!
+}
+
+union Identifier = NumericId | HandleId
+
+type Query {
+  lookupId(raw: String!): Identifier!
+  formatId(raw: String!): String!
+}

@@ -1,0 +1,8 @@
+; Single-character ASCII and Unicode scalar values
+load_chars:
+    ld a, (letter)      ; A = 0x41 (65)
+    ld hl, (omega)      ; HL = 0x03A9 (937)
+    ret
+
+letter: db 'A'
+omega:  dw 0x03A9

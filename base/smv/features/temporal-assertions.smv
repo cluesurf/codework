@@ -1,0 +1,12 @@
+MODULE main
+VAR
+  req   : boolean;
+  pipe1 : boolean;
+  ack   : boolean;
+ASSIGN
+  init(pipe1) := FALSE;
+  init(ack)   := FALSE;
+  next(pipe1) := req;
+  next(ack)   := pipe1;
+-- Clocked temporal assertion: ack rises exactly 2 cycles after req
+SPEC AG (req -> AX AX ack)

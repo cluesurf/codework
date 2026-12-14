@@ -1,0 +1,13 @@
+NullableNicknameModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+  Nickname ::= CHOICE {
+    present UTF8String,
+    absent  NULL
+  }
+
+  DisplayProfile ::= SEQUENCE {
+    nickname Nickname,
+    fallback UTF8String DEFAULT "guest"
+  }
+
+  guestProfile DisplayProfile ::= { nickname absent : NULL }
+END

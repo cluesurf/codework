@@ -1,0 +1,9 @@
+name: Lint Workflows
+on: [push, pull_request]
+jobs:
+  actionlint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run actionlint static checks on workflow files
+        run: actionlint -color .github/workflows/*.yaml

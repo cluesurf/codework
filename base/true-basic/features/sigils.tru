@@ -1,0 +1,11 @@
+! Trailing $ sigil separates string bindings from numeric bindings
+LET count = 2
+DIM scores(1 TO 2)
+LET scores(1) = 10
+LET scores(2) = 20
+LET meta_key$ = "active"
+LET meta_val = 1
+
+LET total = count + UBOUND(scores)
+PRINT meta_key$; "="; meta_val; " total="; total
+END

@@ -1,0 +1,6 @@
+query circle_area(radius: real) {
+  let area = 3.141592653589793 * radius * radius
+  let inf_val = 1.0 / 0.0
+  let nan_val = 0.0 / 0.0
+  select area, inf_val, nan_val != nan_val as is_nan
+}

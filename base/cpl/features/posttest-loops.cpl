@@ -1,0 +1,11 @@
+let CountDigits(value n) = result of
+§
+  integer digits = 0
+  repeat
+  §
+    digits := digits + 1
+    n := n / 10
+  §
+  while n > 0
+  result is digits || returns 1 when n = 0
+§

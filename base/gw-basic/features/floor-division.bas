@@ -1,0 +1,4 @@
+10 PRINT INT(7 / 2)
+20 PRINT INT(-7 / 2)
+30 PRINT -7 \ 2
+40 END

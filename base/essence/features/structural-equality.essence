@@ -1,0 +1,10 @@
+language Essence 1.3
+
+letting Tag be new type enum { A }
+letting Node be domain record { label : Tag, values : sequence of int(1..10) }
+letting left : Node be record { label = A, values = sequence(1, 2) }
+letting right : Node be record { label = A, values = sequence(1, 2) }
+
+find equal : bool
+such that
+  equal = (left = right)

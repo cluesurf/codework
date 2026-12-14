@@ -1,0 +1,16 @@
+pub fn join_two(
+    first: str,
+    second: str,
+) -> [str] {
+    [first, second,]
+}
+
+pub fn main() -> [str] {
+    let colors = [
+        "red",
+        "green",
+        "blue",
+    ];
+    let _pair = join_two("red", "blue",);
+    colors
+}

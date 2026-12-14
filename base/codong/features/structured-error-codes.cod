@@ -1,0 +1,6 @@
+// Compiling a type mismatch emits a structured JSON repair envelope:
+// { "code": "COD_E0308", "message": "expected int, got string", "fix": "use int.parse(\"abc\")", "retry": true }
+fn bad_count() -> int {
+    count: int = "abc"
+    return count
+}

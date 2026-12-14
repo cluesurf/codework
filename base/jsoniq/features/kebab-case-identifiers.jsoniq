@@ -1,0 +1,6 @@
+(: Hyphens are valid identifier characters; spaces separate binary subtraction :)
+declare function local:compute-net-total($gross-amount as decimal, $discount-amount as decimal) as decimal {
+  $gross-amount - $discount-amount
+};
+
+local:compute-net-total(125.50, 20.25)

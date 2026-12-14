@@ -1,0 +1,10 @@
+namespace Orders;
+
+table OrderEvent {
+  order_id: uint64 (id: 0);
+  sku: string (id: 1);
+  quantity: uint32 (id: 2);
+}
+
+file_identifier "ORDR";
+root_type OrderEvent;

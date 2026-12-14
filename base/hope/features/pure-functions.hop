@@ -1,0 +1,9 @@
+! HOPE functions are pure by construction; I/O cannot appear in equations
+dec square_sum : num # num -> num;
+--- square_sum (a, b) <= a * a + b * b;
+
+dec first_call : num;
+--- first_call <= square_sum (3, 4);
+
+dec second_call : num;
+--- second_call <= square_sum (3, 4);

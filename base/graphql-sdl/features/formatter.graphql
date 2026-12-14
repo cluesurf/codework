@@ -1,0 +1,8 @@
+# Deterministically formatted with canonical 2-space indentation (`prettier`).
+type Query {
+  greet(name: String!): String!
+}
+
+query GreetUser {
+  greet(name: "Ada")
+}

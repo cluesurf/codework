@@ -1,0 +1,14 @@
+type DivisionByZeroError {
+  code: String!
+  message: String!
+}
+
+type NumericValue {
+  value: Float!
+}
+
+union FormulaResult = NumericValue | DivisionByZeroError
+
+type Query {
+  computeFormula(divisor: Float!): FormulaResult!
+}

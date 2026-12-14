@@ -1,0 +1,6 @@
+-- IEEE-754 floating-point arithmetic; 1.0 / 0.0 -> Infinity, 0.0 / 0.0 -> NaN
+SELECT
+  2.5 AS radius,
+  3.141592653589793 * 2.5 * 2.5 AS circle_area
+FROM kv
+LIMIT 1;

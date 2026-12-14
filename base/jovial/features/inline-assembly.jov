@@ -1,0 +1,17 @@
+START
+  PROGRAM INLINE'ADD;
+  BEGIN
+    PROC ADD'ASM (A, B) U 64;
+    BEGIN
+      ITEM A   U 64;
+      ITEM B   U 64;
+      ITEM RES U 64;
+      DIRECT
+        MOV R0, A
+        ADD R0, B
+        MOV RES, R0
+      JOVIAL
+      ADD'ASM = RES;
+    END
+  END
+TERM

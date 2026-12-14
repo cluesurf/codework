@@ -1,0 +1,9 @@
+/* Mutable variable reassignment via postcss-simple-vars */
+$score: 10;
+$score: calc($score + 15);
+$score: 40;
+
+.scoreboard {
+  --final-score: $score;
+  counter-reset: score var(--final-score);
+}

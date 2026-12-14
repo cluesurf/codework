@@ -1,0 +1,6 @@
+procedure LineTotal;
+  fpar in unitPrice Integer, in quantity Integer;
+  returns Integer;
+  start;
+    return unitPrice * quantity;
+endprocedure LineTotal;

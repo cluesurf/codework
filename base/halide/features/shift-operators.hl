@@ -1,0 +1,14 @@
+#include "Halide.h"
+using namespace Halide;
+
+Func shift_demo() {
+    Var i("i");
+    Expr left = Expr(3) << 2;                          // 12
+    Expr arith_right = Expr(-16) >> 2;                 // -4
+    Expr logic_right = cast<uint32_t>(Expr(-16)) >> 2; // 1073741820
+    Func out("out");
+    out(i) = select(i == 0, cast<int64_t>(left),
+                    i == 1, cast<int64_t>(arith_right),
+                    cast<int64_t>(logic_right));
+    return out;
+}

@@ -1,0 +1,21 @@
+#alphabet<en>
+13 partials = [0, 0]
+
+m void sumLeft(13 nums) {
+  int s = 0
+  l (int n : nums) { s = s + n }
+  partials[0] = s
+}
+
+m void sumRight(13 nums) {
+  int s = 0
+  l (int n : nums) { s = s + n }
+  partials[1] = s
+}
+
+13 workers = [
+  z.thread(sumLeft, [1, 2, 3]),
+  z.thread(sumRight, [4, 5, 6])
+]
+z.join_all(workers)
+z.o(partials[0] + partials[1])

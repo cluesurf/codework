@@ -1,0 +1,7 @@
+# Multi-argument functions curry naturally so one argument returns a closure
+╭─ multiply : I64 → I64 → I64
+╰─ ₁ × ₀
+
+╭─ main : () → I64
+╰─ let double = multiply 2
+   in double 9  # 18

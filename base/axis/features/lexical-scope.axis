@@ -1,0 +1,11 @@
+LET base 10
+
+FUNC addBase x INT -> INT
+  RETURN ADD x base
+
+FUNC callWithShadow -> INT
+  LET base 100
+  RETURN addBase 5
+
+FLOW lexical_demo get /lexical
+  RETURN 200 callWithShadow

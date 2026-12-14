@@ -1,0 +1,13 @@
+type PortText = packed array 1..4 of Char
+
+procedure TryParsePort(text: PortText, var port: SignedInt, var ok: Boolean) =
+  post (ok and port > 0) or (not ok and port = 0)
+begin
+  if text = '8080' then
+    port := 8080
+    ok := true
+  else
+    port := 0
+    ok := false
+  end if
+end TryParsePort

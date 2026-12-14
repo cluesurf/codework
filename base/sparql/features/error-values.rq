@@ -1,0 +1,3 @@
+SELECT ?divisor ((10 / ?divisor) + 5 AS ?result) WHERE {
+  VALUES ?divisor { 5 0 }
+}

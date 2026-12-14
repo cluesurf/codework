@@ -1,0 +1,10 @@
+-- Strict `BOOL` type with `and`, `or`, and unary `~` (integers are not booleans)
+class BOOL_DEMO is
+   main is
+      is_ready: BOOL := true;
+      has_error: BOOL := false;
+      can_run: BOOL := is_ready and ~has_error;
+      failed: BOOL := ~is_ready or has_error;
+      #OUT + can_run + " " + failed + "\n";
+   end;
+end;

@@ -1,0 +1,14 @@
+fn clamp(value: int, low: int, high: int) -> int {
+  if (value < low) {
+    return low;
+  } else if (value > high) {
+    return high;
+  } else {
+    return value;
+  }
+}
+
+export fn main() -> int {
+  println("{}", clamp(120, 0, 100));
+  return 0;
+}

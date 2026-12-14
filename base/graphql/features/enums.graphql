@@ -1,0 +1,15 @@
+enum TrafficLight {
+  RED
+  YELLOW
+  GREEN
+}
+
+type Query {
+  nextLight(light: TrafficLight!): TrafficLight!
+}
+
+query CycleLights {
+  fromRed: nextLight(light: RED)
+  fromGreen: nextLight(light: GREEN)
+  fromYellow: nextLight(light: YELLOW)
+}

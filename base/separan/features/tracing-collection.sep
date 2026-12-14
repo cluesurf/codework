@@ -1,0 +1,10 @@
+SEP:gc_demo
+  head = { value: 1, next: { value: 2, next: { value: 3, next: null } } }
+  if true :orphan_scope
+    orphanA = { name: "A", peer: null }
+    orphanB = { name: "B", peer: orphanA }
+    orphanA.peer = orphanB
+  endif:orphan_scope
+  # Tracing collector reclaims orphanA <-> orphanB while keeping head reachable
+  print head.next.next.value
+END_SEP:gc_demo

@@ -1,0 +1,11 @@
+contract StructuredFlow {
+  func boundedStep(x int) int {
+    int acc = 0
+    if x > 0 {
+      acc = x + 1
+    } else {
+      acc = 1
+    }
+    return acc
+  }
+}

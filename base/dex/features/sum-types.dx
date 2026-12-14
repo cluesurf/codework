@@ -1,0 +1,10 @@
+data Shape =
+  Circle Float
+  Rectangle Float Float
+
+def area (shape: Shape) : Float =
+  case shape of
+    Circle r      -> 3.141592653589793 * r * r
+    Rectangle w h -> w * h
+
+(area (Circle 2.0), area (Rectangle 3.0 4.0))

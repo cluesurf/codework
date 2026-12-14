@@ -1,0 +1,5 @@
+// FilterQL evaluates strictly inside host-supplied field allowlists
+// Only permitted config fields are exposed; network primitives do not exist
+config.path == "./config.json"
+  and config.allowRead == true
+  and config.allowNet == false

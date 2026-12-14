@@ -1,0 +1,10 @@
+specification SelectDemo [out] : noexit
+library String endlib
+behaviour
+  hide chA, chB in
+    (chA !"readyA"; stop)
+    |[chA, chB]|
+    (chA ?msg : String; out !msg; stop
+     []
+     chB ?msg : String; out !msg; stop)
+endspec

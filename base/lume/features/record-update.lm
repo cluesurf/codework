@@ -1,0 +1,13 @@
+cl Profile
+{
+    name: str
+    role: str
+    active: bool
+}
+
+fn main()
+{
+    member = Profile(name = "Ada", role = "member", active = true)
+    promoted = member.with(role = "admin")
+    print("${member.role} -> ${promoted.role}")
+}

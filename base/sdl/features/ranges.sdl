@@ -1,0 +1,15 @@
+syntype StepBound = Integer constants 2:10 endsyntype;
+
+procedure SumEvens;
+  returns Integer;
+  dcl i Integer := 2, total Integer := 0;
+  start;
+  loopHead:
+    decision i <= 10;
+      (true):
+        task total := total + i;
+        task i := i + 2;
+        join loopHead;
+      (false): return total;
+    enddecision;
+endprocedure SumEvens;

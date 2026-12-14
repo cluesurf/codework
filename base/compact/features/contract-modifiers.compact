@@ -1,0 +1,15 @@
+import CompactStandardLibrary;
+
+export ledger owner: Bytes<32>;
+export ledger fee: Uint<16>;
+
+witness callerKey(): Bytes<32>;
+
+circuit onlyOwner(): [] {
+  assert(persistentHash<Bytes<32>>(callerKey()) == owner, "only owner");
+}
+
+export circuit setFee(newFee: Uint<16>): [] {
+  onlyOwner();
+  fee = disclose(newFee);
+}

@@ -1,0 +1,10 @@
+let bonuses = datatable(name: string, bonus: int) [
+    "Ada", 10,
+    "Ben", int(null)
+];
+let filtered = bonuses | where bonus != 10;
+print
+    null_eq = (int(null) == int(null)),
+    null_and_false = (bool(null) and false),
+    null_or_true = (bool(null) or true),
+    filtered_count = toscalar(filtered | count)

@@ -1,0 +1,7 @@
+type PureMath is Integer
+  opns
+    squareSum : Int, Int -> Int
+  eqns forall a, b : Int ofsort Int
+    (* ACT ONE equations are strictly referentially transparent with no I/O *)
+    squareSum(a, b) = (a * a) + (b * b);
+endtype

@@ -1,0 +1,6 @@
+// Named inner rules capture year, month, and day from "2026-12-13"
+year = @{ ASCII_DIGIT{4} }
+month = @{ ASCII_DIGIT{2} }
+day = @{ ASCII_DIGIT{2} }
+
+iso_date = { SOI ~ year ~ "-" ~ month ~ "-" ~ day ~ EOI }

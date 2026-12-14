@@ -1,0 +1,9 @@
+0010 // COMAL runtime automatically reclaims unreferenced string buffers
+0020 head$ := "head->middle->tail"
+0030 EXEC buildTempStrings
+0040 PRINT head$
+0050 END
+0060 PROC buildTempStrings CLOSED
+0070   orphanA$ := "alpha"
+0080   orphanB$ := orphanA$ + "-beta"
+0090 ENDPROC buildTempStrings

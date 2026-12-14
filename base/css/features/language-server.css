@@ -1,0 +1,10 @@
+/* CSS Language Server provides hover docs, specificity, and var() go-to-definition */
+:root {
+  --greet-name: "Ada";
+}
+
+.greet::before {
+  content: "Hello, " var(--greet-name);
+  font-weight: 600;
+  color: #18181b;
+}

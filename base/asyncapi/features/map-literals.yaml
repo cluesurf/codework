@@ -1,0 +1,11 @@
+asyncapi: 3.0.0
+info:
+  title: Ports Events
+  version: 1.0.0
+components:
+  schemas:
+    PortMap:
+      type: object
+      additionalProperties: { type: integer }
+      examples:
+        - { http: 80, https: 443, ssh: 22 }

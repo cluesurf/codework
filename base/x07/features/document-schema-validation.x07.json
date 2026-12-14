@@ -1,0 +1,19 @@
+{
+  "schema_version": "x07.x07ast@0.4.0",
+  "kind": "entry",
+  "module_id": "main",
+  "imports": ["std.schema"],
+  "decls": [
+    {
+      "kind": "const",
+      "name": "main.invoice_schema",
+      "ty": "json",
+      "value": { "type": "object", "required": ["id", "items"], "properties": { "id": { "type": "string" }, "items": { "type": "array", "minItems": 1, "items": { "type": "number" } } } }
+    }
+  ],
+  "solve": [
+    "tuple",
+    ["std.schema.validate", "main.invoice_schema", { "id": "INV-1", "items": [12, 8] }],
+    ["std.schema.validate", "main.invoice_schema", { "items": ["bad"] }]
+  ]
+}

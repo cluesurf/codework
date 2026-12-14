@@ -1,0 +1,10 @@
+# Chain string transformations without nested parentheses
+╭─ titleCase : String → String
+╰─ ₀
+   |> trim
+   |> splitWords
+   |> (λ→ ₀ ↦ capitalize)
+   |> join " "
+
+╭─ main : () → String
+╰─ titleCase " ada lovelace "  # "Ada Lovelace"

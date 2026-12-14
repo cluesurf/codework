@@ -1,0 +1,17 @@
+; Input: A = signed 8-bit integer; Output: HL = sign label
+record_sign:
+    or a
+    jp z, sign_zero
+    jp m, sign_neg
+    ld hl, lbl_pos
+    ret
+sign_zero:
+    ld hl, lbl_zero
+    ret
+sign_neg:
+    ld hl, lbl_neg
+    ret
+
+lbl_pos:  db "pos", 0
+lbl_zero: db "zero", 0
+lbl_neg:  db "neg", 0

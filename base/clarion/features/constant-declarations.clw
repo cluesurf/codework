@@ -1,0 +1,12 @@
+  PROGRAM
+MAX_RETRIES EQUATE(3)
+  MAP
+TotalAttempts PROCEDURE(LONG extra),LONG
+  END
+
+  CODE
+  MESSAGE(TotalAttempts(2))
+
+TotalAttempts PROCEDURE(LONG extra)
+  CODE
+  RETURN MAX_RETRIES + extra

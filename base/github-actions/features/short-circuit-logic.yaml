@@ -1,0 +1,15 @@
+name: Short Circuit Logic
+on: workflow_dispatch
+jobs:
+  safe-divides:
+    runs-on: ubuntu-latest
+    env:
+      DIVISOR: 0
+      DIVIDEND: 10
+    steps:
+      - id: guard
+        if: ${{ fromJSON(env.DIVISOR) != 0 && (fromJSON(env.DIVIDEND) / fromJSON(env.DIVISOR)) > 0 }}
+        run: echo "divisible=true" >> "$GITHUB_OUTPUT"
+      - name: Short-circuit OR skips right-hand branch
+        if: ${{ true || failure() }}
+        run: echo "guarded=${{ steps.guard.outcome }}"

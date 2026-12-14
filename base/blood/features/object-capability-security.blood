@@ -1,0 +1,14 @@
+trait FileReader {
+    fn read_text(self) -> Text fails { IoErr }
+}
+
+fn count_lines(reader: FileReader) -> Int fails { IoErr } {
+    let content = reader.read_text()
+    content.lines().count()
+}
+
+fn main(fs: Fs) fails { IoErr } {
+    let reader = fs.open_read_only("/tmp/data.txt")
+    let lines = count_lines(reader)
+    assert(lines >= 0)
+}

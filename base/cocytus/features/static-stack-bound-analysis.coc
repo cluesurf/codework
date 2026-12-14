@@ -1,0 +1,22 @@
+# Non-recursive sensor_step -> filter_sample with fixed buffers
+judecca 10 4
+judecca 20 4
+push 10 0
+push 64 0
+mstore
+call sensor_step
+print
+halt
+sensor_step:
+call filter_sample
+push 10 0
+mload
+add
+ret
+filter_sample:
+push 20 0
+push 32 0
+mstore
+push 20 0
+mload
+ret

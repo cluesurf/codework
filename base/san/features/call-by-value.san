@@ -1,0 +1,9 @@
+func addTenLocally(amount) {
+    flux amount = amount + 10
+    return amount
+}
+
+dec price = 50
+dec updated = addTenLocally(price)
+stdout(updated)
+stdout(price)

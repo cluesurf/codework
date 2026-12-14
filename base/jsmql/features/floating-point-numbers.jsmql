@@ -1,0 +1,6 @@
+const circleArea = radius => 3.141592653589793 * radius * radius;
+
+const area = circleArea(2.5);   // 19.634954084936208
+const overflow = 1.0 / 0.0;     // Infinity
+const invalid = 0.0 / 0.0;      // NaN
+const nanSelfCheck = invalid !== invalid; // true

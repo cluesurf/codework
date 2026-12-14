@@ -1,0 +1,15 @@
+openapi: 3.1.0
+info:
+  title: Formatters API
+  version: 1.0.0
+paths:
+  /csv/format:
+    post:
+      operationId: csv.format
+      responses:
+        "200": { description: CSV formatted output }
+  /tsv/format:
+    post:
+      operationId: tsv.format
+      responses:
+        "200": { description: TSV formatted output }

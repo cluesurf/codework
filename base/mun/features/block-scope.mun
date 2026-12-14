@@ -1,0 +1,16 @@
+pub struct(value) Totals {
+    inner_total: i64,
+    outer_total: i64,
+}
+
+pub fn main() -> Totals {
+    let total = 10;
+    let inner_total = {
+        let total = 25;
+        total
+    };
+    Totals {
+        inner_total: inner_total,
+        outer_total: total,
+    }
+}

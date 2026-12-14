@@ -1,0 +1,12 @@
+// Affine move (>): at-most-once consumption, unused values drop cleanly
+S Ticket
+    id: i64
+
+: redeem ticket:Ticket -> i64
+    > ^0.id
+
+: main
+    = ticket Ticket { id: 7 }
+    = unused Ticket { id: 8 }
+    // Reusing `> ticket` a second time is rejected statically
+    @ redeem > ticket

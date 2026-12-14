@@ -1,0 +1,12 @@
+; maskA = 0b1100 (12), maskB = 0b1010 (10) -> AND=8, OR=14, XOR=6, NOT4=3
+0000: b8 0c 00 00 00 ; mov eax, 12           ; maskA = 0b1100
+0005: ba 0a 00 00 00 ; mov edx, 10           ; maskB = 0b1010
+000a: 89 c1          ; mov ecx, eax
+000c: 21 d1          ; and ecx, edx          ; 0b1000 (8)
+000e: 89 c6          ; mov esi, eax
+0010: 09 d6          ; or  esi, edx          ; 0b1110 (14)
+0012: 89 c7          ; mov edi, eax
+0014: 31 d7          ; xor edi, edx          ; 0b0110 (6)
+0016: f7 d0          ; not eax               ; ~maskA
+0018: 83 e0 0f       ; and eax, 15           ; 4-bit mask -> 0b0011 (3)
+001b: c3             ; ret

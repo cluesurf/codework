@@ -1,0 +1,10 @@
+halvings(n) := block(
+    [count : 0],
+    while n > 1 do (
+        n : quotient(n, 2),
+        count : count + 1
+    ),
+    count
+);
+
+disp(halvings(1), halvings(16));

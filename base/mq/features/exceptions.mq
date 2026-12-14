@@ -1,0 +1,11 @@
+# Raise an error on non-positive input and recover with a fallback in catch
+def parse_positive(text):
+  let n = to_number(text)
+  | if (n <= 0): error("expected positive number") else: n end
+end
+
+def parse_or_zero(text):
+  try: parse_positive(text) catch: 0
+end
+
+[parse_or_zero("-4"), parse_or_zero("12")]

@@ -1,0 +1,17 @@
+Option Public
+Option Declare
+
+Function FetchWithRetry(ByVal failOnce As Boolean) As Long
+  Dim attempts As Long
+  attempts = 0
+  On Error GoTo Rescue
+RetryPoint:
+  If failOnce And attempts = 0 Then
+    Error 1002, "Transient failure"
+  End If
+  FetchWithRetry = attempts
+  Exit Function
+Rescue:
+  attempts = attempts + 1
+  Resume RetryPoint
+End Function

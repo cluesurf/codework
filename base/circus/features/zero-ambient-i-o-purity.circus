@@ -1,0 +1,11 @@
+\begin{zed}
+  \section~PureText~\parents~standard\_toolkit
+\end{zed}
+\begin{axdef}
+  normalizeName : \seq \CHAR \fun \seq \CHAR
+\where
+  \forall s : \seq \CHAR @ normalizeName(s) = s \filter (\CHAR \setminus \{ ' ' \})
+\end{axdef}
+\begin{zed}
+  cleanAda == normalizeName(" Ada ")
+\end{zed}

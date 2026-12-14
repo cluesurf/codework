@@ -1,0 +1,11 @@
+#lang attalambda
+
+; Immutable lambda encodings prevent dangling pointers and data races
+(def sum-list xs =
+  (list-case xs 0 (lambda head tail (add head (sum-list tail)))))
+
+(let base = (cons 1 (cons 2 (cons 3 NIL)))
+  (let total = (sum-list base)
+    (let extended = (cons 4 base)
+      (pair total (sum-list extended)))))
+; evaluates to (6, 10) safely without raw pointers

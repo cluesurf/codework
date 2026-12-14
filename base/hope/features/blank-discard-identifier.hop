@@ -1,0 +1,6 @@
+typevar alpha, beta;
+dec second_value : alpha # beta -> beta;
+--- second_value (_, second) <= second;
+
+dec result : num;
+--- result <= second_value ("ignored", 42);

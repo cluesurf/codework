@@ -1,0 +1,8 @@
+C Sequential updates to a mutable integer variable
+  SCORE_DEMO:
+  FUNCTION INTEGER;
+    DECLARE SCORE INTEGER INITIAL(10);
+    SCORE = SCORE + 15;
+    SCORE = 40;
+    RETURN SCORE;
+  CLOSE SCORE_DEMO;

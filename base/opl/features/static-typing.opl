@@ -1,0 +1,9 @@
+PROC lineTotal&:(unitPrice&, quantity&)
+  RETURN unitPrice& * quantity&
+ENDP
+
+PROC main:
+  LOCAL total&
+  total& = lineTotal&:(15, 3)
+  PRINT total&
+ENDP

@@ -1,0 +1,10 @@
+type TrafficLightType is
+  sorts TrafficLight
+  opns
+    Red, Yellow, Green : -> TrafficLight
+    nextLight : TrafficLight -> TrafficLight
+  eqns ofsort TrafficLight
+    nextLight(Red) = Green;
+    nextLight(Green) = Yellow;
+    nextLight(Yellow) = Red;
+endtype

@@ -1,0 +1,17 @@
+:: Mizar contains zero clock, filesystem, or host I/O primitives
+environ
+ vocabularies FINSEQ_1, NAT_1;
+ notations FINSEQ_1, NAT_1;
+
+begin
+
+definition
+  let s be FinSequence of NAT;
+  func normalizeName(s) -> FinSequence of NAT equals
+    s;
+  coherence;
+end;
+
+theorem
+  for s being FinSequence of NAT holds
+    normalizeName(s) = normalizeName(s);

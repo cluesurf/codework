@@ -1,0 +1,6 @@
+\documentclass{article}
+\usepackage{siunitx}
+\newcommand{\timeoutMs}{\fpeval{(2 * 60 + 30) * 1000}}
+\begin{document}
+Timeout: \qty{2}{\minute} + \qty{30}{\second} = \qty{\timeoutMs}{\milli\second}.
+\end{document}

@@ -1,0 +1,19 @@
+program stencil_operator;
+
+region
+  Pad = [0..6];
+  R   = [1..5];
+direction
+  left  = [-1];
+  right = [1];
+
+procedure stencil_operator();
+var
+  A   : [Pad] integer;
+  Out : [R] integer;
+begin
+  [Pad] A := 0;
+  [R] A := Index1;
+  [R] Out := A@left + A + A@right;
+  [R] writeln(Out);
+end;

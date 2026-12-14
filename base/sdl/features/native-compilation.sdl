@@ -1,0 +1,11 @@
+-- Compiled via SDL-to-C code generator and native C compiler
+system HelloNative;
+  signal Print(Charstring);
+  block MainBlock;
+    process Main;
+      start;
+        output Print('Hello, Ada!');
+        stop;
+    endprocess Main;
+  endblock MainBlock;
+endsystem HelloNative;

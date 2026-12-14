@@ -1,0 +1,9 @@
+CondStmtDemo: PROGRAM =
+BEGIN
+  RecordSign: PUBLIC PROCEDURE [n: INTEGER, log: LONG POINTER TO STRING] =
+  BEGIN
+    IF n > 0 THEN log^ <- "pos"
+    ELSE IF n = 0 THEN log^ <- "zero"
+    ELSE log^ <- "neg";
+  END;
+END.

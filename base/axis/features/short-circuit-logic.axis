@@ -1,0 +1,11 @@
+FUNC safeDivides divisor INT dividend INT -> BOOL
+  RETURN AND (NEQ divisor 0) (EQ (MOD dividend divisor) 0)
+
+FUNC probeSideEffect count INT -> BOOL
+  RETURN GT (ADD count 1) 0
+
+FLOW check_short_circuit get /short-circuit
+  LET probeCount 0
+  LET zeroSafe safeDivides 0 10
+  LET skipped OR true (probeSideEffect probeCount)
+  RETURN 200 { zeroSafe zeroSafe, skipped skipped, probeCount probeCount }

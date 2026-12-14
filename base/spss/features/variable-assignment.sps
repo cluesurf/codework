@@ -1,0 +1,9 @@
+INPUT PROGRAM.
+  COMPUTE score = 10.
+  COMPUTE score = score + 15.
+  COMPUTE score = 40.
+  END CASE.
+  END FILE.
+END INPUT PROGRAM.
+LIST VARIABLES=score.
+EXECUTE.

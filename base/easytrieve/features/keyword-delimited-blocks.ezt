@@ -1,0 +1,18 @@
+* Explicit END-IF and END-PROC close conditional and procedure blocks
+DEFINE WS-N     W 4 B 0 VALUE -5
+DEFINE WS-LABEL W 8 A
+
+JOB INPUT NULL
+  PERFORM CLASSIFY-SIGN
+  DISPLAY WS-LABEL
+  STOP
+
+CLASSIFY-SIGN. PROC
+  IF WS-N > 0
+    WS-LABEL = 'positive'
+  ELSE-IF WS-N < 0
+    WS-LABEL = 'negative'
+  ELSE
+    WS-LABEL = 'zero'
+  END-IF
+END-PROC

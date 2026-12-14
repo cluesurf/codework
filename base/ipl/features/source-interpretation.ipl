@@ -1,0 +1,5 @@
+; Print Hello, Ada! directly via IPL-V interpreter
+R1    10  S1    0000   ; Push alphanumeric data term S1
+      J154      0000   ; Print data term
+      J0        0000   ; Halt and return
+S1    21  HELLO, ADA!

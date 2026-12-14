@@ -1,0 +1,9 @@
+// Computational maxNat is extracted to Wasm while proof terms are erased
+maxNat(a: int, b: int): int := if a >= b then a else b
+
+proof maxGeLeft(a: int, b: int) {
+  assert maxNat(a, b) >= a
+}
+
+// Extracted Wasm module contains only executable maxNat
+assert maxNat(7, 4) == 7

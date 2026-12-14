@@ -1,0 +1,12 @@
+function process(ok1 as integer, ok2 as integer)
+    status$ = "started"
+    if ok1 = 0 then goto cleanup
+    if ok2 = 0 then goto cleanup
+    status$ = "completed"
+cleanup:
+    status$ = status$ + ":cleaned"
+endfunction status$
+
+print process(1, 0)
+print process(1, 1)
+end

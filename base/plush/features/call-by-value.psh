@@ -1,0 +1,9 @@
+fun add_ten_locally(amount) {
+    let var local_amount = amount;
+    local_amount = local_amount + 10;
+    return local_amount;
+}
+
+let price = 50;
+let updated = add_ten_locally(price);
+$println(updated.to_s() + ", " + price.to_s());

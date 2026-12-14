@@ -1,0 +1,7 @@
+let ApplyTwice(fn, value) = fn(fn(value))
+
+let Start() be
+§
+  integer answer = ApplyTwice(λ x . x + 3, 4)
+  WriteInt(answer) || 10
+§

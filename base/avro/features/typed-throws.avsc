@@ -1,0 +1,23 @@
+{
+  "protocol": "PortParser",
+  "namespace": "net.port",
+  "types": [
+    {
+      "type": "enum",
+      "name": "PortErrorKind",
+      "symbols": ["EMPTY", "OUT_OF_RANGE"]
+    },
+    {
+      "type": "error",
+      "name": "PortError",
+      "fields": [{ "name": "kind", "type": "PortErrorKind" }]
+    }
+  ],
+  "messages": {
+    "parsePort": {
+      "request": [{ "name": "text", "type": "string" }],
+      "response": "int",
+      "errors": ["PortError"]
+    }
+  }
+}

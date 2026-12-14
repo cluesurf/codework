@@ -1,0 +1,10 @@
+\begin{axdef}
+  add, mul : \num \cross \num \fun \num \\
+  computeScaled : \num \cross \num \cross \num \fun \num
+\where
+  \forall x, y : \num @ add(x, y) = x + y \land mul(x, y) = x * y \\
+  \forall a, b, c : \num @ computeScaled(a, b, c) = mul(add(a, b), c)
+\end{axdef}
+\begin{zed}
+  scaledResult == computeScaled(3, 4, 5)
+\end{zed}

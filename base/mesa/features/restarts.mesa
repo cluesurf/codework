@@ -1,0 +1,21 @@
+RestartDemo: PROGRAM =
+BEGIN
+  Recovery: TYPE = {useZero, skipEntry};
+  BadCell: SIGNAL [raw: STRING] RETURNS [action: Recovery] = CODE;
+
+  ParseRow: PROCEDURE [a, b: STRING] RETURNS [sum: INTEGER] =
+  BEGIN
+    sum <- 10;
+    IF b = "bad" THEN
+      SELECT SIGNAL BadCell[b] FROM
+        useZero => sum <- sum + 0;
+        skipEntry => NULL;
+      ENDCASE;
+  END;
+
+  Run: PUBLIC PROCEDURE RETURNS [INTEGER] =
+  BEGIN
+    ENABLE BadCell => RESUME [useZero];
+    RETURN [ParseRow["10", "bad"]]; -- 10
+  END;
+END.

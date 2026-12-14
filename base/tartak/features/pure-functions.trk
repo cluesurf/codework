@@ -1,0 +1,6 @@
+// Every Tartak function compiles to a pure TypeScript type-level expression
+// Console I/O and global mutation are statically impossible
+fn squareSum(a: number, b: number): number =
+  a * a + b * b
+
+let result = squareSum(3, 4)

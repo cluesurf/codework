@@ -1,0 +1,4 @@
+project('bench-demo', 'c', version : '0.1.0')
+sum_bench = executable('bench_sum_100', 'bench/sum100.c')
+# Executed natively via `meson test --benchmark`
+benchmark('BenchmarkSum100', sum_bench, timeout : 30)

@@ -1,0 +1,17 @@
+table departments {
+  id: int primary_key
+  name: text
+}
+
+table people {
+  id: int primary_key
+  name: text
+  department_id: int references departments(id)
+}
+
+query people_departments() {
+  from people
+  join departments on people.department_id == departments.id
+  order by people.id asc
+  select people.name, departments.name as department
+}

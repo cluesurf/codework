@@ -1,0 +1,14 @@
+$ENTRY Go {
+    = <Prout <Caller>>;
+}
+
+Base { = 10; }
+
+AddBase {
+    s.X = <Add s.X <Base>>;
+}
+
+Caller {
+    , 100 : s.Base
+    = <AddBase 5>;
+}

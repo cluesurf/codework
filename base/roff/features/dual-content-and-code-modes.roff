@@ -1,0 +1,11 @@
+.\" Bind items in request mode, switch to markup, and loop
+.ds item1 Ada
+.ds item2 Lin
+.nr count 2
+.SH Members
+.nr idx 1
+.while (\n[idx] <= \n[count]) \{\
+.IP \[bu] 2
+\*[item\n[idx]]
+.nr idx +1
+.\}

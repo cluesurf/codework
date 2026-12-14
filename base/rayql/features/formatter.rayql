@@ -1,0 +1,4 @@
+// Canonical formatting enforced deterministically by `rayql fmt`
+query greet(name: text) -> text {
+  select "Hello, " || name || "!"
+}

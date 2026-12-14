@@ -1,0 +1,21 @@
+:: Complex arithmetic with imaginary unit <i> and modulus |. z .|
+environ
+ vocabularies NUMBERS, XCMPLX_0, COMPLEX1, ARYTM_3, ARYTM_1;
+ notations XCMPLX_0, COMPLEX1;
+ requirements NUMERALS, REAL, ARITHM;
+
+begin
+
+theorem
+  for first, second being Complex st
+    first = 3 + 4 * <i> & second = 1 - 2 * <i> holds
+    first + second = 4 + 2 * <i> &
+    first * second = 11 - 2 * <i> &
+    |. first .| = 5
+proof
+  let first, second be Complex;
+  assume A1: first = 3 + 4 * <i> & second = 1 - 2 * <i>;
+  thus first + second = 4 + 2 * <i> by A1;
+  thus first * second = 11 - 2 * <i> by A1;
+  thus |. first .| = 5 by A1, COMPLEX1:70;
+end;

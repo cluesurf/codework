@@ -1,0 +1,19 @@
+:: All Mizar bindings (let, set) are immutable by default
+environ
+ vocabularies NUMBERS, NAT_1, ARYTM_3;
+ notations NAT_1, XCMPLX_0;
+ requirements NUMERALS, ARITHM;
+
+begin
+
+theorem
+  ex next, counter2 being Nat st next = 15 & counter2 = 2
+proof
+  set base = 10;
+  set next = base + 5;
+  set counter0 = 0;
+  set counter1 = counter0 + 1;
+  set counter2 = counter1 + 1;
+  take next, counter2;
+  thus thesis;
+end;

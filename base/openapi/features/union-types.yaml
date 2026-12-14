@@ -1,0 +1,21 @@
+openapi: 3.1.0
+info:
+  title: Identifier Formatter API
+  version: 1.0.0
+paths:
+  /format-id:
+    post:
+      operationId: formatId
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: [integer, string]
+              examples: [42, "ada"]
+      responses:
+        "200":
+          description: Normalized string identifier
+          content:
+            application/json:
+              schema: { type: string, examples: ["#42", "@ada"] }

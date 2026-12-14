@@ -1,0 +1,17 @@
+name: Invoice Schema
+on:
+  workflow_call:
+    inputs:
+      invoice_id:
+        description: Required invoice identifier
+        type: string
+        required: true
+      item_total:
+        description: Required numeric item amount
+        type: number
+        required: true
+jobs:
+  accept-invoice:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "invoice=${{ inputs.invoice_id }} total=${{ inputs.item_total }}"

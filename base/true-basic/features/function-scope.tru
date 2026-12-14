@@ -1,0 +1,15 @@
+! Variables assigned inside nested IF blocks stay visible across the function
+DECLARE DEF pickLabel$
+
+PRINT pickLabel$(1)
+PRINT pickLabel$(0)
+END
+
+EXTERNAL FUNCTION pickLabel$(flag)
+  IF flag <> 0 THEN
+    LET label$ = "active"
+  ELSE
+    LET label$ = "idle"
+  END IF
+  LET pickLabel$ = label$
+END FUNCTION

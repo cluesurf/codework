@@ -1,0 +1,9 @@
+Rem Live string chain survives AMOS string heap garbage collection via Free
+Head$="head"
+Middle$=Head$+"->middle"
+Tail$=Middle$+"->tail"
+OrphanA$="cycleA"
+OrphanB$=OrphanA$+"<->cycleB"
+OrphanA$="" : OrphanB$=""
+Avail=Free
+Print Tail$;" free=";Avail

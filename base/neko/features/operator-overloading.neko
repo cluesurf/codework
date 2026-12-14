@@ -1,0 +1,15 @@
+var vec2_proto = null;
+var make_vec2 = function(x, y) {
+    var v = { x => x, y => y };
+    $objsetproto(v, vec2_proto);
+    return v;
+};
+
+vec2_proto = {
+    __add => function(other) {
+        return make_vec2(this.x + other.x, this.y + other.y);
+    }
+};
+
+var sum = make_vec2(1, 2) + make_vec2(3, 4);
+$print(sum.x, ",", sum.y, "\n");

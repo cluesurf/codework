@@ -1,0 +1,16 @@
+let probe_count = 0
+
+fun probe_side_effect(): Bool {
+    probe_count += 1
+    return true
+}
+
+fun safe_divides(divisor: Num, dividend: Num): Bool {
+    return divisor != 0 and (dividend % divisor == 0)
+}
+
+main {
+    let divides = safe_divides(0, 10)
+    let skipped = true or probe_side_effect()
+    echo "divides={divides}, skipped={skipped}, probes={probe_count}"
+}

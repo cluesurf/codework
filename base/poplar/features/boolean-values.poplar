@@ -1,0 +1,11 @@
+namespace flags
+
+const isReady: bool = true
+const hasError: bool = false
+
+mcfun main:
+    var canRun: bool = isReady && !hasError
+    var blocked: bool = !isReady || hasError
+    // Integers like 1 are rejected where bool is required
+    if canRun && !blocked:
+        /tellraw @a "System ready"

@@ -1,0 +1,10 @@
+# Every room, wall, and dimension declaration is immutable once specified
+plan "Immutable Layout" {
+  units mm
+  grid 50
+  scale 1:50
+
+  wall exterior thickness 200 { (0,0) (6000,0) (6000,4000) (0,4000) close }
+  room id=r_base at (0,0)    size 4000x4000 label "Base 10" uses office
+  room id=r_next at (4000,0) size 2000x4000 label "Next 15" uses study
+}

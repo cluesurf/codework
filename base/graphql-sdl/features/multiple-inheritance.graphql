@@ -1,0 +1,13 @@
+interface Printable {
+  printLabel: String!
+}
+
+interface Serializable {
+  toBytes: [Int!]!
+}
+
+# A GraphQL type may implement multiple interfaces separated by `&`.
+type Document implements Printable & Serializable {
+  printLabel: String!
+  toBytes: [Int!]!
+}

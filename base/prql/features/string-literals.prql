@@ -1,0 +1,8 @@
+let greeting = "Hello, \"world\"\n"
+
+from [{ message = greeting }]
+select {
+  message,
+  char_count = text.length message,
+  has_quote = text.contains "\"" message,
+}

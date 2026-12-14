@@ -1,0 +1,9 @@
+{curl 8.0 package}
+{package APP}
+{import CSV}
+{import TSV}
+
+|| CSV and TSV each export format(x:String):String in their own package
+{define-proc public {main}:String
+    {return {CSV.format "ada"} & " | " & {TSV.format "ada"}}
+}

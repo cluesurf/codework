@@ -1,0 +1,12 @@
+namespace iteration
+
+fun totalWordLength() -> int:
+    var words = ["ant", "bear", "cat"]
+    var #total = 0
+    for word in words:
+        #total = #total + len(word)
+    return #total
+
+mcfun main:
+    var #chars = totalWordLength()
+    /tellraw @a {{text(#chars)}}

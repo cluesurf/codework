@@ -1,0 +1,6 @@
+SELECT ?value ?clamped WHERE {
+  VALUES (?value ?low ?high) { (15 0 10) (-3 0 10) (7 0 10) }
+  {
+    BIND(IF(?value < ?low, ?low, IF(?value > ?high, ?high, ?value)) AS ?clamped)
+  }
+}

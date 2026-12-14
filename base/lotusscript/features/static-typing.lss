@@ -1,0 +1,12 @@
+Option Public
+Option Declare
+
+Function LineTotal(ByVal unitPrice As Long, ByVal quantity As Long) As Long
+  LineTotal = unitPrice * quantity
+End Function
+
+Sub Initialize
+  Dim total As Long
+  total = LineTotal(15, 3)
+  Print total ' 45; Option Declare rejects undeclared or mismatched types
+End Sub

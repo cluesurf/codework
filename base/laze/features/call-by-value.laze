@@ -1,0 +1,9 @@
+fn addTenLocally(mut amount: i32) -> i32
+  amount = amount + 10
+  return amount
+
+fn main()
+  price := 50
+  updated := addTenLocally(price)
+  # updated == 60 while price remains 50
+  exit((updated - 60) + (price - 50))

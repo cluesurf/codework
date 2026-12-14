@@ -1,0 +1,7 @@
+let pioneer = {"Ada", 1843}
+
+from [{
+  name = pioneer.0,
+  year = pioneer.1,
+}]
+select { name, year }

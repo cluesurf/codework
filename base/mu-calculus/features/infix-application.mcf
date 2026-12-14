@@ -1,0 +1,5 @@
+% Infix arithmetic, relational, and logical operators
+forall a: Nat, b: Nat . (
+  val(a == 3 && b == 12) =>
+    (val(b mod a == 0) && nu Safe . ([divides(a, b)] true && [.] Safe))
+)

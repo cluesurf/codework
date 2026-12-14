@@ -1,0 +1,20 @@
+@scene {
+  group.container {
+    group.highlight {
+      sphere.badge;
+    }
+    sphere.badge;
+  }
+}
+
+.container {
+  --accent: blue;
+}
+
+.highlight {
+  --accent: emerald;
+}
+
+.badge {
+  color: var(--accent);
+}

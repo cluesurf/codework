@@ -1,0 +1,11 @@
+function countDigits(n as integer)
+    digits = 0
+    repeat
+        n = n / 10
+        inc digits
+    until n = 0
+endfunction digits
+
+print countDigits(0)
+print countDigits(2025)
+end

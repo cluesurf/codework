@@ -1,0 +1,9 @@
+The \texttt{addTax} function applies a fractional tax rate to a base price.
+Typecheck and render this literate specification with \texttt{fuzz -t} and \texttt{pdflatex}.
+
+\begin{axdef}
+  addTax : \real \cross \real \fun \real
+\where
+  \forall price, rate : \real @
+    addTax(price, rate) = price * (1 + rate)
+\end{axdef}

@@ -1,0 +1,5 @@
+# Reduce a 2x3 labeled matrix across columns to per-row sums [6, 15]
+# Omitting `by (row)` reduces all elements to scalar total 21
+sum by (row) (
+  matrix_cell_value
+)

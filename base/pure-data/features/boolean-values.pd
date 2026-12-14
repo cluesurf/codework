@@ -1,0 +1,12 @@
+#N canvas 100 100 500 300 12;
+#X obj 40 30 loadbang;
+#X msg 40 80 1 0;
+#X obj 40 140 expr $i1 && !$i2;
+#X obj 200 140 expr !$i1 || $i2;
+#X obj 40 200 print ready_ok;
+#X obj 200 200 print failed;
+#X connect 0 0 1 0;
+#X connect 1 0 2 0;
+#X connect 1 0 3 0;
+#X connect 2 0 4 0;
+#X connect 3 0 5 0;

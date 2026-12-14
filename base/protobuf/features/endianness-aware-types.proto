@@ -1,0 +1,9 @@
+syntax = "proto3";
+package net.v1;
+
+message NetworkHeader {
+  // Protobuf fixed32/fixed64 always serialize in deterministic little-endian wire order.
+  fixed32 host_tag_le = 1;
+  // Raw network-order big-endian 16-bit port bytes (0x1F, 0x90 for 8080).
+  bytes port_be = 2;
+}

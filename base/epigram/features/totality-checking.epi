@@ -1,0 +1,7 @@
+-- Structural recursion via `<= rec` proves termination and coverage
+let length (A : *) (xs : List A) : Nat
+  length A xs <= rec xs {
+    length A nil => zero
+    length A (cons x rest) => suc (length A rest)
+  }
+-- length Nat (cons 1 (cons 2 (cons 3 nil))) => 3

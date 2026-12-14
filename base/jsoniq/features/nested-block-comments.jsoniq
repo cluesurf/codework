@@ -1,0 +1,10 @@
+(: Outer comment enclosing a nested block comment around disabled code :)
+declare function local:active-value() as integer {
+  (: disabled calculation:
+     (: nested inner comment: let $x := 99 return $x :)
+     0
+  :)
+  42
+};
+
+local:active-value()

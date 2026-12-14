@@ -1,0 +1,12 @@
+specification SignSpec [out] : noexit
+library Integer, String endlib
+type SignClass is Integer, String
+  opns classifySign : Int -> String
+  eqns forall n : Int ofsort String
+    n > 0 => classifySign(n) = "positive";
+    n < 0 => classifySign(n) = "negative";
+    n eq 0 => classifySign(n) = "zero";
+endtype
+behaviour
+  out !classifySign(5); stop
+endspec

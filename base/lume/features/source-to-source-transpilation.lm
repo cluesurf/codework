@@ -1,0 +1,10 @@
+// Transpiled from Lume (.lm) into readable Go source before `go build`.
+fn greet(name: str) -> str
+{
+    "Hello, ${name}!"
+}
+
+fn main()
+{
+    print(greet("Ada"))
+}

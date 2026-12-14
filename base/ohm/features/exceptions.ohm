@@ -1,0 +1,8 @@
+// Rejects zero and negative numbers with a descriptive parse failure
+PositiveInt {
+  Positive (a positive integer)
+    = ~"-" ~"0" digit+
+  Parse
+    = Positive     -- valid
+    | "-"? digit+  -- invalid
+}

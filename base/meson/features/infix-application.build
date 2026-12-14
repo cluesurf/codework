@@ -1,0 +1,6 @@
+# Meson applies binary operators in infix position between operands
+a = 3
+b = 12
+divides = (b % a) == 0
+assert(divides, '3 should divide 12')
+message('3 divides 12:', divides)

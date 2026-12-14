@@ -1,0 +1,4 @@
+// Literal array allocation with length, first, and last access
+: main
+    = primes [2, 3, 5, 7, 11]
+    ( @ len $ primes, $ primes[0], $ primes[4] )

@@ -1,0 +1,4 @@
+const temp = 22;
+const tier = temp >= 30 ? "hot" : temp >= 15 ? "mild" : "cold";
+assert(tier === "mild", "Expected mild temperature tier");
+$$.map(doc => ({ temp: doc.temp, tier: doc.temp >= 30 ? "hot" : doc.temp >= 15 ? "mild" : "cold" }));

@@ -1,0 +1,12 @@
+program parallel_loops;
+
+region R = [1..6];
+
+procedure parallel_loops();
+var
+  xs, ys : [R] integer;
+begin
+  [R] xs := Index1;
+  [R] ys := xs * xs;
+  [R] writeln(ys);
+end;

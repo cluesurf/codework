@@ -1,0 +1,15 @@
+asyncapi: 3.0.0
+info:
+  title: Geometry Events
+  version: 1.0.0
+components:
+  schemas:
+    Point2D:
+      type: object
+      required: [x, y]
+      additionalProperties: false
+      properties:
+        x: { type: integer }
+        y: { type: integer }
+      examples:
+        - { x: 3, y: 4 }

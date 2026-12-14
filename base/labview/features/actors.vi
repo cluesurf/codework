@@ -1,0 +1,15 @@
+// LabVIEW Actor Framework: Counter Actor processing messages sequentially
+Class CounterActor inherits Actor {
+    PrivateData Cluster { I32 count = 0; }
+    Method increment(CounterActor self) -> CounterActor {
+        return BundleByName(self, count = self.count + 1);
+    }
+    Method getCount(CounterActor self, NotifierRef(I32) reply) -> CounterActor {
+        SendNotification(reply, self.count);
+        return self;
+    }
+}
+
+Enqueuer q = LaunchRootActor(New(CounterActor));
+Send(q, IncrementMsg); Send(q, IncrementMsg);
+I32 total = SendAndWait(q, GetCountMsg); // 2

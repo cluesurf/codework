@@ -1,0 +1,5 @@
+|| Pass a function as an argument and apply it twice
+def applyTwice fn value = fn (fn value)
+def addThree x = x + 3
+
+applyTwice addThree 4 ?

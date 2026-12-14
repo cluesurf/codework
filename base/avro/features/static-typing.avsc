@@ -1,0 +1,13 @@
+{
+  "protocol": "Billing",
+  "namespace": "shop.pricing",
+  "messages": {
+    "lineTotal": {
+      "request": [
+        { "name": "unitPrice", "type": "int" },
+        { "name": "quantity", "type": "int" }
+      ],
+      "response": "int"
+    }
+  }
+}

@@ -1,0 +1,5 @@
+module tuples where
+
+def pioneer : Σ (_ : String), Nat := ("Ada", 1843)
+def name : String := pioneer.1
+def year : Nat := pioneer.2

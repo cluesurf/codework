@@ -1,0 +1,11 @@
+%begin
+  %integer maskA, maskB, bitAnd, bitOr, bitXor, bitNot
+  maskA = 2_1100
+  maskB = 2_1010
+  bitAnd = maskA & maskB
+  bitOr = maskA ! maskB
+  bitXor = maskA !! maskB
+  bitNot = (~maskA) & 2_1111
+  write(bitAnd, 1); write(bitOr, 3); write(bitXor, 3); write(bitNot, 3)
+  newline
+%endofprogram

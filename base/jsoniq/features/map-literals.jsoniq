@@ -1,0 +1,7 @@
+(: Inline JSON object map literal and key lookup :)
+let $ports := {
+  "http": 80,
+  "https": 443,
+  "ssh": 22
+}
+return $ports("https")

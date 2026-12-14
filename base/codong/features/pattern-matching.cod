@@ -1,0 +1,13 @@
+fn classify_score(score) {
+    if score == 100 {
+        return "perfect"
+    } else if score >= 80 && score <= 99 {
+        return "strong"
+    } else if score >= 60 && score <= 79 {
+        return "passing"
+    } else {
+        return "retry"
+    }
+}
+
+print([classify_score(100), classify_score(88), classify_score(65), classify_score(42)])

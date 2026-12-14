@@ -1,0 +1,9 @@
+! Compile-time distinction between numeric and string ($) signatures
+DECLARE DEF lineTotal
+
+PRINT lineTotal(15, 3)
+END
+
+EXTERNAL FUNCTION lineTotal(unitPrice, quantity)
+  LET lineTotal = unitPrice * quantity
+END FUNCTION

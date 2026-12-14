@@ -1,0 +1,4 @@
+# PEG production paired with semantic actions computing the sum bottom-up
+Top    <- a:Number WS* "+" WS* b:Number { return a + b; }
+Number <- digits:[0-9]+                  { return parseInt(digits.join(""), 10); }
+WS     <- [ \t]

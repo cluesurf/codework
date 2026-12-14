@@ -1,0 +1,8 @@
+/* Actor explicit fixed-width numeric types: Byte (1), Int (2), Long (4) */
+Def fixedWidths(self | small, port, counter)
+{
+  small := asByte(127);
+  port := asInt(32767);
+  counter := asLong(1000000000);
+  ^Array(byteSize(small), byteSize(port), byteSize(counter));
+}

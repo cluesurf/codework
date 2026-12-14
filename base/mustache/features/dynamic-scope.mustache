@@ -1,0 +1,7 @@
+{{! Mustache resolves {{scale}} dynamically from the active caller context }}
+{{#topLevel}}
+  {{> scaled}}
+{{/topLevel}}
+{{#withScaleTen}}
+  {{> scaled}}
+{{/withScaleTen}}

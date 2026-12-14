@@ -1,0 +1,12 @@
+type UserId = strict int;
+type OrderId = strict int;
+
+fn fetch_order(order_id: OrderId) -> int {
+    return int(order_id);
+}
+
+fn lookup_order() -> int {
+    let order: OrderId = OrderId(7);
+    // Passing UserId(7) is statically rejected with zero runtime overhead
+    return fetch_order(order);
+}

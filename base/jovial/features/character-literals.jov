@@ -1,0 +1,9 @@
+START
+  PROGRAM CHAR'CODES;
+  BEGIN
+    ITEM LETTER     C 1 = 'A';
+    ITEM LETTER'NUM U 8;
+    ITEM OMEGA'NUM  U 16 = 937; % Unicode U+03A9 for 'Ω' %
+    LETTER'NUM = BIT(LETTER, 0, 8);
+  END
+TERM

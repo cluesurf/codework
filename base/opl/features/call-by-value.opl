@@ -1,0 +1,11 @@
+PROC addTenLocally&:(amount&)
+  amount& = amount& + 10
+  RETURN amount&
+ENDP
+
+PROC main:
+  LOCAL price&, updated&
+  price& = 50
+  updated& = addTenLocally&:(price&)
+  PRINT updated&, price&
+ENDP

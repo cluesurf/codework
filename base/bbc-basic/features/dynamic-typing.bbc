@@ -1,0 +1,5 @@
+REM Runtime evaluation resolves dynamic expression types at runtime
+expr$ = "10 + 5"
+PRINT EVAL(expr$)
+expr$ = """ten"""
+PRINT LEN(EVAL(expr$))

@@ -1,0 +1,4 @@
+{{!-- Reachable object chain renders while unreferenced cyclic graphs are freed by host GC --}}
+{{#with head}}
+  <p>{{label}} -&gt; {{middle.label}} -&gt; {{middle.tail.label}}</p>
+{{/with}}

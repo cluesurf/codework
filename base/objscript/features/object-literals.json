@@ -1,0 +1,14 @@
+{
+  "objscript": "0.2",
+  "description": "Inline object literal with data fields and attached greet function",
+  "returns": "string",
+  "body": [
+    { "let": "user", "value": { "obj": {
+      "name": "Ada",
+      "role": "admin",
+      "greet": { "fn": { "params": {}, "returns": "string", "body": [{ "return": "Hello, Ada" }] } }
+    } } },
+    { "let": "greetFn", "value": { "get": { "ref": "user" }, "at": "greet" } },
+    { "return": { "apply": { "ref": "greetFn" }, "args": {} } }
+  ]
+}

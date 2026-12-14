@@ -1,0 +1,12 @@
+#include "Halide.h"
+using namespace Halide;
+
+Func typed_literals() {
+    Var x("x");
+    Expr small = cast<uint8_t>(255u);
+    Expr wide = cast<int64_t>(1000LL);
+    Expr ratio = 0.5f;
+    Func out("out");
+    out(x) = cast<float>(small) + cast<float>(wide) * ratio;
+    return out;
+}

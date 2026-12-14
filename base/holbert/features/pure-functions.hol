@@ -1,0 +1,6 @@
+-- Referentially transparent definition free of side effects
+def squareSum a b = a * a + b * b
+
+theorem square_sum_check:
+  |- squareSum 3 4 = 25
+  by refl

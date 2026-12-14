@@ -1,0 +1,10 @@
+10 LOG$ = ""
+20 N = 5 : GOSUB 100
+30 N = 0 : GOSUB 100
+40 N = -2 : GOSUB 100
+50 PRINT LOG$
+60 END
+100 IF N > 0 THEN LOG$ = LOG$ + "pos " : RETURN
+110 IF N = 0 THEN LOG$ = LOG$ + "zero " : RETURN
+120 LOG$ = LOG$ + "neg "
+130 RETURN

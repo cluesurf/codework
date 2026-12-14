@@ -1,0 +1,16 @@
+fn firstEven(nums: []int, count: int) -> int {
+  let i = 0;
+  while (i < count) {
+    if (nums[i] % 2 == 0) {
+      return nums[i];
+    }
+    i = i + 1;
+  }
+  return -1;
+}
+
+export fn main() -> int {
+  let values = [3, 5, 8, 10];
+  println("{}", firstEven(values, 4));
+  return 0;
+}

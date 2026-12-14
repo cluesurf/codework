@@ -1,0 +1,15 @@
+MODULE BlockScope;
+VAR
+  total, innerTotal: INTEGER;
+PROCEDURE Inner(): INTEGER;
+VAR
+  total: INTEGER;
+BEGIN
+  total := 25;
+  RETURN total
+END Inner;
+BEGIN
+  total := 10;
+  innerTotal := Inner();
+  WRITE(innerTotal); WRITE(total); WRITELN
+END BlockScope.

@@ -1,0 +1,13 @@
+MODULE macro_mod (IDENT = '1.0') =
+BEGIN
+  MACRO max_value (a, b) =
+    (IF (a) GTR (b) THEN (a) ELSE (b)) %;
+
+  GLOBAL ROUTINE test_macros (out_a, out_b) =
+  BEGIN
+    .out_a = max_value(10, 25);
+    .out_b = max_value(3 + 4, 6);
+    ..out_a + ..out_b
+  END;
+END
+ELUDOM

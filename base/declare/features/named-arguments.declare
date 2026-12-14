@@ -1,0 +1,13 @@
+View ConnectionBanner [
+    width = 320,
+    height = 48,
+
+    connect(params: { host: string; port: number; tls: boolean }): string {
+        const scheme = params.tls ? "https" : "http"
+        return `${scheme}://${params.host}:${params.port}`
+    },
+
+    url: string = { connect({ tls: true, port: 443, host: "example.com" }) },
+
+    Text [ x = center, y = center, text = { url } ]
+]

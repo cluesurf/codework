@@ -1,0 +1,7 @@
+$isReady = true
+$hasError = false
+mapOf(
+  canRun, and($isReady, not($hasError)),
+  blocked, or(not($isReady), $hasError),
+  strictBool, equal(typeOf($isReady), "bool")
+)

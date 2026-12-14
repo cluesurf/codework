@@ -1,0 +1,7 @@
+type EventName = "click" | "focus"
+type EventKey<T extends string> = `on${Capitalize<T>}`
+
+fn registerEvent(key: EventKey<EventName>): string =
+  key
+
+let valid = registerEvent("onClick")

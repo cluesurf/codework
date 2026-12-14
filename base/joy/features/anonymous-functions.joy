@@ -1,0 +1,6 @@
+# Build an anonymous quotation capturing step via cons
+DEFINE
+    makeAdder == [+] cons;
+    addFive == 5 makeAdder .
+
+7 addFive i .

@@ -1,0 +1,16 @@
+@startuml
+!procedure $record_sign($n, $log)
+  !if ($n > 0)
+    $log : "pos"
+  !elseif ($n == 0)
+    $log : "zero"
+  !else
+    $log : "neg"
+  !endif
+!endprocedure
+
+object Log
+$record_sign(7, Log)
+$record_sign(0, Log)
+$record_sign(-3, Log)
+@enduml

@@ -1,0 +1,19 @@
+@layer reset, theme;
+
+@scene {
+  box#card {
+    label.title;
+  }
+}
+
+@layer reset {
+  #card .title {
+    color: red;
+  }
+}
+
+@layer theme {
+  .title {
+    color: blue;
+  }
+}

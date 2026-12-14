@@ -1,0 +1,7 @@
+\documentclass{article}
+\newcommand{\ShowExpr}[1]{%
+  \texttt{\detokenize{#1}} = \the\numexpr#1\relax
+}
+\begin{document}
+\ShowExpr{2 + 3}
+\end{document}

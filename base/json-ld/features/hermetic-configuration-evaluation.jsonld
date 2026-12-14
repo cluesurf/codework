@@ -1,0 +1,15 @@
+{
+  "@context": {
+    "cfg": "https://example.org/config#",
+    "serviceConfig": "cfg:serviceConfig",
+    "host": "cfg:host",
+    "port": "cfg:port",
+    "workers": "cfg:workers"
+  },
+  "@id": "https://example.org/deploy/api",
+  "serviceConfig": {
+    "host": "api.local",
+    "port": 8080,
+    "workers": 4
+  }
+}

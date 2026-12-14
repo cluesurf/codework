@@ -1,0 +1,12 @@
+-- Pure value semantics eliminate raw pointers and aliasing races
+letrec
+  sumList xs =
+    if null xs then 0
+    else hd xs + sumList (tl xs)
+in
+  let
+    values = [10, 20, 30]
+    total = sumList values
+    updated = cons 40 values
+  in
+    (total, sumList updated)

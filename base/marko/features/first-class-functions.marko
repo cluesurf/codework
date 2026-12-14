@@ -1,0 +1,6 @@
+static const addOne = (x) => x + 1;
+static const square = (x) => x * x;
+static const pipeline = [addOne, square];
+<const/result=pipeline.reduce((acc, fn) => fn(acc), 3)/>
+
+<p>${result}</p>

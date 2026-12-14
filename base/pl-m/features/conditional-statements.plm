@@ -1,0 +1,25 @@
+COND$DEMO: DO;
+  DECLARE LOG (4) BYTE;
+  DECLARE LOG$LEN BYTE;
+
+  RECORD$SIGN: PROCEDURE (N);
+    DECLARE N INTEGER;
+    IF N > 0 THEN DO;
+      LOG(LOG$LEN) = 'P';
+      LOG$LEN = LOG$LEN + 1;
+    END;
+    ELSE IF N = 0 THEN DO;
+      LOG(LOG$LEN) = 'Z';
+      LOG$LEN = LOG$LEN + 1;
+    END;
+    ELSE DO;
+      LOG(LOG$LEN) = 'N';
+      LOG$LEN = LOG$LEN + 1;
+    END;
+  END RECORD$SIGN;
+
+  LOG$LEN = 0;
+  CALL RECORD$SIGN(5);
+  CALL RECORD$SIGN(0);
+  CALL RECORD$SIGN(-3);
+END COND$DEMO;

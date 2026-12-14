@@ -1,0 +1,10 @@
+FUNC classifySign n INT -> STRING
+  IF GT n 0
+    RETURN "positive"
+  ELIF EQ n 0
+    RETURN "zero"
+  ELSE
+    RETURN "negative"
+
+FLOW sign_label get /sign/:n
+  RETURN 200 classifySign path.n

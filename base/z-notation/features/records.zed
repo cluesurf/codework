@@ -1,0 +1,9 @@
+\begin{schema}{Book}
+  title : STRING \\
+  pages : \nat
+\end{schema}
+
+\begin{zed}
+  sicp == \lblot title == "SICP", pages == 657 \rblot \\
+  summary == sicp.title \cat " (" \cat formatNat(sicp.pages) \cat " pages)"
+\end{zed}

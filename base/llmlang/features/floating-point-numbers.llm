@@ -1,0 +1,9 @@
+// IEEE-754 double-precision arithmetic with Infinity and NaN
+: circleArea radius:f64 -> f64
+    * 3.141592653589793 * $ ^0 $ ^0
+
+: main
+    = area @ circleArea 2.5
+    = inf / 1.0 0.0
+    = nan / 0.0 0.0
+    ( > area, > inf, != $ nan $ nan )

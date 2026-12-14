@@ -1,0 +1,8 @@
+type FactorialType is NaturalNumber
+  opns
+    factorial : Nat -> Nat
+  eqns forall n : Nat ofsort Nat
+    factorial(0) = 1;
+    factorial(succ(n)) = succ(n) * factorial(n);
+endtype
+(* factorial(5) evaluates to 120 *)

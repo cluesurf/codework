@@ -1,0 +1,19 @@
+:: Finite set literal deduplicates repeated elements automatically
+environ
+ vocabularies ENUMSET1, CARD_1, NUMBERS;
+ notations ENUMSET1, CARD_1;
+ theorems ENUMSET1, CARD_2;
+ requirements NUMERALS, SUBSET;
+
+begin
+
+theorem
+  for red, blue, green being object st
+    red <> blue & blue <> green & red <> green holds
+    card { red, blue, red, green } = 3
+proof
+  let red, blue, green be object;
+  assume A1: red <> blue & blue <> green & red <> green;
+  { red, blue, red, green } = { red, blue, green } by ENUMSET1:69;
+  hence card { red, blue, red, green } = 3 by A1, CARD_2:58;
+end;

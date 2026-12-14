@@ -1,0 +1,13 @@
+(: Structural XPath axis navigation over XML nodes in JSONiq :)
+let $doc :=
+  <company>
+    <department name="Eng">
+      <person>Ada</person>
+      <person>Ben</person>
+    </department>
+  </company>
+let $ben := $doc//person[. eq "Ben"]
+return {
+  "department": string($ben/parent::department/@name),
+  "preceding": string($ben/preceding-sibling::person[1])
+}

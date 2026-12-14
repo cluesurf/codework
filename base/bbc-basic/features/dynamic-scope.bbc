@@ -1,0 +1,13 @@
+scale% = 2
+PRINT FNscaled(4)
+PRINT FNwithScaleTen(4)
+PRINT FNscaled(4)
+END
+
+DEF FNscaled(value%)
+=value% * scale%
+
+DEF FNwithScaleTen(value%)
+LOCAL scale%
+scale% = 10
+=FNscaled(value%)

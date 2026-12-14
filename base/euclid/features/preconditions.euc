@@ -1,0 +1,15 @@
+function SafeDiv(a, b: SignedInt) returns quotient: SignedInt =
+  pre b not= 0
+begin
+  quotient := a div b
+end SafeDiv
+
+function CheckedDiv(a, b: SignedInt) returns result: SignedInt =
+  imports (SafeDiv)
+begin
+  if b not= 0 then
+    result := SafeDiv(a, b)
+  else
+    result := 0
+  end if
+end CheckedDiv

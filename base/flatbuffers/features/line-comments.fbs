@@ -1,0 +1,10 @@
+namespace Math;
+
+// Request payload for doubling an input integer
+table DoubleRequest {
+  n: int32; // value multiplied by 2
+}
+
+table DoubleResponse {
+  result: int32; // returns 2 * n
+}

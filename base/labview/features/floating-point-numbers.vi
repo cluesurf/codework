@@ -1,0 +1,8 @@
+// LabVIEW G Formula Node: IEEE-754 float64 arithmetic and special values
+float64 radius = 2.5;
+float64 piVal = 3.141592653589793;
+float64 area = piVal * radius * radius; // 19.634954084936208
+
+float64 posInf = 1.0 / 0.0;             // +Inf
+float64 notNum = 0.0 / 0.0;             // NaN
+int32 nanDiffers = (notNum != notNum);  // 1 (TRUE)

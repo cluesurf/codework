@@ -1,0 +1,7 @@
+.request-timer {
+  --two-minutes: calc(2 * 60s);
+  --thirty-seconds: 30s;
+  --timeout: calc(var(--two-minutes) + var(--thirty-seconds));
+  transition-duration: var(--timeout);
+  animation-duration: 150000ms;
+}

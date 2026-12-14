@@ -1,0 +1,11 @@
+// LabVIEW G In Place Element Structure: safe value-semantics buffer reuse
+Control(I32[]) values = [10, 20, 30];
+
+// Pure dataflow wires prevent aliasing; In Place Element mutates uniquely owned buffer
+I32 total = AddArrayElements(values); // 60
+InPlaceElement (values) {
+    // Append without garbage collection or dangling pointers
+    values = BuildArray(values, 40);
+}
+Indicator(I32) sumOut = total;
+Indicator(I32[]) updated = values; // [10, 20, 30, 40]

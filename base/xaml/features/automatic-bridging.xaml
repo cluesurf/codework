@@ -1,0 +1,10 @@
+<StackPanel
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+  <!-- XAML bridges native string literals directly to WinRT / CLR System.String -->
+  <StackPanel.Resources>
+    <sys:String x:Key="Word">hello</sys:String>
+  </StackPanel.Resources>
+  <TextBlock Text="{Binding Length, Source={StaticResource Word}}" />
+</StackPanel>

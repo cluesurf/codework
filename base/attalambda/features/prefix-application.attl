@@ -1,0 +1,7 @@
+#lang attalambda
+
+(def compute-scaled a b c =
+  (* (+ a b) c))
+
+(def result = (compute-scaled 3 4 5))
+; evaluates (+ 3 4) => 7, then (* 7 5) => 35

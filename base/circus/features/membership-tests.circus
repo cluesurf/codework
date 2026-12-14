@@ -1,0 +1,8 @@
+\begin{zed}
+  allowedRoles == \{ "admin", "editor", "viewer" \}
+\end{zed}
+\begin{axdef}
+  isAllowedRole : \seq \CHAR \rel \{ 0 \}
+\where
+  \forall role : \seq \CHAR @ (role, 0) \in isAllowedRole \iff role \in allowedRoles
+\end{axdef}

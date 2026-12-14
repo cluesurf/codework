@@ -1,0 +1,7 @@
+// Nested prefix conditional expressions yield directly into tier
+: classify temp:i64 -> str
+    = tier ? >= $ ^0 30 "hot" ? >= $ ^0 15 "mild" "cold"
+    > tier
+
+: main
+    @ classify 22

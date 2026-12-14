@@ -1,0 +1,5 @@
+-- Transpile with lv6 -c hello.lus and link with cc into a native binary
+node hello_ada(tick: bool) returns (print_hello: bool);
+let
+  print_hello = tick;
+tel

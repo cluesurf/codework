@@ -1,0 +1,12 @@
+INT FUNCTION add.ten.locally (VAL INT amount)
+  INT local.amount:
+  VALOF
+    local.amount := amount + 10
+    RESULT local.amount
+:
+
+PROC demo (INT returned, INT price)
+  SEQ
+    price := 50
+    returned := add.ten.locally (price)
+:

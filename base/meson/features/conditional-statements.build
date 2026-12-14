@@ -1,0 +1,11 @@
+log = []
+foreach n : [5, 0, -2]
+  if n > 0
+    log += ['pos']
+  elif n == 0
+    log += ['zero']
+  else
+    log += ['neg']
+  endif
+endforeach
+assert(log == ['pos', 'zero', 'neg'])

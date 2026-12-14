@@ -1,0 +1,16 @@
+// Compound += evaluates the target index expression exactly once
+callCounter = 0
+
+getIndex(): int {
+  callCounter += 1
+  1
+}
+
+bumpSlot(counts: list, indexFn) {
+  counts[indexFn()] += 5
+}
+
+values = [10, 20, 30]
+bumpSlot(values, getIndex)
+assert values[1] == 25
+assert callCounter == 1

@@ -1,0 +1,11 @@
+% Logic variables are single-assignment: consistent unification succeeds
+consistent_answer(Answer) :-
+    Answer = 42,
+    Answer = 42.
+
+% Binding the already-bound variable to 99 fails unification cleanly
+conflicting_answer(Answer) :-
+    Answer = 42,
+    Answer = 99.
+
+?- consistent_answer(Answer).

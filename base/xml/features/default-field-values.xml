@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:complexType name="ServerOptions">
+    <xs:attribute name="host" type="xs:string" default="localhost"/>
+    <xs:attribute name="port" type="xs:integer" default="8080"/>
+    <xs:attribute name="tls" type="xs:boolean" default="false"/>
+  </xs:complexType>
+  <xs:element name="server" type="ServerOptions"/>
+</xs:schema>

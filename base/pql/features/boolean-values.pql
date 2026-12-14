@@ -1,0 +1,5 @@
+let is_ready = true;
+let has_error = false;
+print
+    can_proceed = is_ready and not(has_error),
+    has_failure = not(is_ready) or has_error

@@ -1,0 +1,5 @@
+is_ready = true
+has_error = false
+assert(is_ready and not has_error)
+assert(not (not is_ready or has_error))
+# Conditions require strict booleans; `if 1` is a configure-time error

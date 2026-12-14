@@ -1,0 +1,13 @@
+fun worker_b() {
+    let received = $actor_recv();
+    $println("workerB kept len=" + received.len.to_s());
+}
+
+fun worker_a(target) {
+    let data = [1, 2, 3];
+    $actor_send(target, data);
+    data.push(99);
+}
+
+let b = $actor_spawn(worker_b);
+$actor_spawn(fun () { worker_a(b); });

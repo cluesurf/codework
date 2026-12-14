@@ -1,0 +1,23 @@
+{
+  "objscript": "0.2",
+  "description": "Nullable binding initialized to null with fallback display_name",
+  "functions": {
+    "display_name": {
+      "params": { "nickname": "string?" },
+      "returns": "string",
+      "body": [
+        { "if": { "op": "==", "left": { "ref": "nickname" }, "right": null },
+          "then": [{ "return": "guest" }],
+          "else": [{ "return": { "ref": "nickname" } }] }
+      ]
+    }
+  },
+  "returns": "json",
+  "body": [
+    { "let": "nickname", "type": "string?", "value": null },
+    { "return": { "obj": {
+      "absent": { "call": "display_name", "args": { "nickname": { "ref": "nickname" } } },
+      "empty": { "call": "display_name", "args": { "nickname": "" } }
+    } } }
+  ]
+}

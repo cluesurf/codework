@@ -1,0 +1,13 @@
+asyncapi: 3.0.0
+info:
+  title: Primes Events
+  version: 1.0.0
+components:
+  schemas:
+    Primes:
+      type: array
+      items: { type: integer }
+      minItems: 5
+      maxItems: 5
+      examples:
+        - [2, 3, 5, 7, 11]

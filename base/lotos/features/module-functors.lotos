@@ -1,0 +1,15 @@
+type MakeCounter is NaturalNumber
+  formalsorts Step
+  formalopns delta : -> Nat
+  opns increment : Nat -> Nat
+  eqns forall n : Nat ofsort Nat
+    increment(n) = n + delta;
+endtype
+type StepFive is NaturalNumber
+  opns five : -> Nat
+  eqns ofsort Nat five = 5;
+endtype
+type CounterFive is MakeCounter actualizedby StepFive using
+  sortnames Nat for Step
+  opnnames five for delta
+endtype

@@ -1,0 +1,11 @@
+INT FUNCTION read.at (VAL [3]INT nums, VAL INT index)
+  VALOF
+    SKIP
+    RESULT nums[index]
+:
+
+PROC demo (INT valid.val)
+  VAL [3]INT nums IS [10, 20, 30]:
+  -- read.at (nums, 5) halts with a bounds check fault
+  valid.val := read.at (nums, 2)
+:

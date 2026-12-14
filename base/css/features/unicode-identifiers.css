@@ -1,0 +1,7 @@
+.circleArea {
+  --radius: 2.5;
+  --π: 3.14159;
+  --δ: calc(var(--radius) * var(--radius));
+  --area: calc(var(--π) * var(--δ));
+  width: calc(var(--area) * 1px);
+}

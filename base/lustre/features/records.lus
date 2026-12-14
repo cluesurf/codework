@@ -1,0 +1,11 @@
+type Book = struct {
+  title_id: int;
+  pages: int;
+};
+
+function book_pages() returns (b: Book; pages: int);
+let
+  -- title_id = 1 represents "SICP"
+  b = Book { title_id = 1; pages = 657 };
+  pages = b.pages;
+tel

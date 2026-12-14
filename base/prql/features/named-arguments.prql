@@ -1,0 +1,9 @@
+let connect = host:"localhost" port:80 tls:false -> (
+  let scheme = case [tls => "https", true => "http"]
+  f"{scheme}://{host}:{port}"
+)
+
+from [{
+  url = connect tls:true port:443 host:"example.com",
+}]
+select { url }

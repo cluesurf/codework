@@ -1,0 +1,11 @@
+define  vals
+        integer price, updated
+unit    main
+calc    price := 50
+do      addTen((price))
+show    price
+
+unit    addTen(amount)
+calc    amount := amount + 10
+calc    updated := amount
+show    updated

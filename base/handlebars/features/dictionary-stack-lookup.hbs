@@ -1,0 +1,7 @@
+{{!-- Base context binds rate = 2 --}}
+<p>Base rate: {{rate}}</p>
+{{#with overlay}}
+  {{!-- Overlay context pushes rate = 5 onto the lookup stack --}}
+  <p>Overlay rate: {{rate}} (parent: {{../rate}})</p>
+{{/with}}
+<p>Restored rate: {{rate}}</p>

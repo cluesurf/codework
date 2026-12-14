@@ -1,0 +1,11 @@
+\documentclass{article}
+\def\MaxValue#1#2{%
+  \ifnum\numexpr(#1)>\numexpr(#2)\relax
+    \the\numexpr(#1)\relax
+  \else
+    \the\numexpr(#2)\relax
+  \fi
+}
+\begin{document}
+\MaxValue{10}{25}, \MaxValue{3 + 4}{6}
+\end{document}

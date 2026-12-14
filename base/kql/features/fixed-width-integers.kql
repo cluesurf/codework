@@ -1,0 +1,7 @@
+let small = int(127);
+let port = int(65535);
+let counter = long(1000000000000);
+print
+    Small = small, SmallBytes = estimate_data_size(small),
+    Port = port, PortBytes = estimate_data_size(port),
+    Counter = counter, CounterBytes = estimate_data_size(counter)

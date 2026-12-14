@@ -1,0 +1,12 @@
+@ Real floating-point arithmetic and symbolic overflow/indeterminate
+<<
+  -> radius
+  <<
+    3.141592653589793 radius * radius *
+  >>
+>>
+'CIRCLEAREA' STO
+
+2.5 CIRCLEAREA @ 19.634954084936208
+1. 0. /        @ infinity (with flag -22 set)
+0. 0. /        @ ? (indeterminate / NaN)

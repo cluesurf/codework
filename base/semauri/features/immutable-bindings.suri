@@ -1,0 +1,7 @@
+# Plain let bindings remain read-only after initialization.
+let port be 8080.
+let next_port be port plus 1.
+
+assert port is equal to 8080.
+assert next_port is equal to 8081.
+# Attempting `set port to 9090.` fails static immutability checks.

@@ -1,0 +1,10 @@
+let rows = datatable(name: string, bonus: int)[
+    "Ada", 10,
+    "Ben", int(null)
+];
+print
+    NullAndTrue = (bool(null) and true),
+    NullAndFalse = (bool(null) and false),
+    NullOrTrue = (bool(null) or true);
+rows
+| where isnotnull(bonus) and bonus != 10

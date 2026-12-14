@@ -1,0 +1,10 @@
+fn add_lanes() -> simd.f32x4 {
+    let left = simd.f32x4(1.0, 2.0, 3.0, 4.0)
+    let right = simd.f32x4(5.0, 6.0, 7.0, 8.0)
+    left + right
+}
+
+fn main() {
+    let result = add_lanes()
+    assert(result.to_array() == [6.0, 8.0, 10.0, 12.0])
+}

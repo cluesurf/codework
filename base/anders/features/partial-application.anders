@@ -1,0 +1,7 @@
+module partial_application where
+
+def formatTag (prefix text : String) : String :=
+  concat prefix text
+
+def infoLog : String -> String := formatTag "[info] "
+def readyMsg : String := infoLog "ready"

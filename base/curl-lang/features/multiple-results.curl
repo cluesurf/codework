@@ -1,0 +1,8 @@
+{curl 8.0 applet}
+
+{define-proc {divmod dividend:int, divisor:int}:(int, int)
+    {return dividend div divisor, dividend rem divisor}
+}
+
+{let (quotient:int, remainder:int) = {divmod 17, 5}}
+{text q={value quotient}, r={value remainder}}

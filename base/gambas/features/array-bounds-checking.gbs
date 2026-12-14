@@ -1,0 +1,10 @@
+Public Function ReadAt(nums As Integer[], index As Integer) As Integer
+  Return nums[index]
+End
+
+Public Sub Main()
+  Dim nums As Integer[] = [10, 20, 30]
+  Print ReadAt(nums, 2)
+  Try Print ReadAt(nums, 5)
+  If Error Then Print "Bounds error: " & Error.Text
+End

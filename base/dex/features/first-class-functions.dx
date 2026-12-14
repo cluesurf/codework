@@ -1,0 +1,7 @@
+def addOne (x: Int) : Int = x + 1
+def square (x: Int) : Int = x * x
+
+ops : Fin 2 => (Int -> Int) = [addOne, square]
+result = yield_state 3 \acc.
+  for i. acc := (ops.i) (get acc)
+result

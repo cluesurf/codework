@@ -1,0 +1,10 @@
+TITLE EARLY RETURN
+  INTEGERFN firstEven(INTEGERARRAY nums(1:4))
+    INTEGER i
+    CYCLE i = 1, 1, 4
+      IF nums(i) - 2 * (nums(i) // 2) = 0 THEN RESULT = nums(i)
+    REPEAT
+    RESULT = -1
+  END
+  STOP
+CLOSE

@@ -1,0 +1,14 @@
+\begin{zed}
+  \function 10 (if~\_~then~\_~else~\_)
+\end{zed}
+
+\begin{gendef}[X]
+  if~\_~then~\_~else~\_ : Bool \cross X \cross X \fun X
+\where
+  \forall t, f : X @ if~btrue~then~t~else~f = t \\
+  \forall t, f : X @ if~bfalse~then~t~else~f = f
+\end{gendef}
+
+\begin{zed}
+  chosen == if~btrue~then~10~else~20
+\end{zed}

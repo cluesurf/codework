@@ -1,0 +1,12 @@
+$ENTRY Go {
+    , 10 : s.Base
+    , <Add s.Base 5> : s.Next
+    = <Br Counter '=' 0>
+      <Increment Counter>
+      <Increment Counter>
+      <Prout s.Base s.Next <Dg Counter>>;
+}
+
+Increment {
+    s.Key, <Dg s.Key> : s.Cur = <Br s.Key '=' <Add s.Cur 1>>;
+}

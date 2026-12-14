@@ -1,0 +1,13 @@
+START
+  PROGRAM HEAP'ARRAY;
+  BEGIN
+    TYPE INT4 TABLE (0:3) S 32;
+    ITEM PTR P INT4;
+    ITEM SUM S 32;
+    NEW(PTR);
+    (@PTR)(0) = 5; (@PTR)(1) = 10; (@PTR)(2) = 15; (@PTR)(3) = 20;
+    SUM = (@PTR)(0) + (@PTR)(1) + (@PTR)(2) + (@PTR)(3);
+    FREE(PTR);
+    PTR = NULL;
+  END
+TERM

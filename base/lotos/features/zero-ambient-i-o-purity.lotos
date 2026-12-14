@@ -1,0 +1,8 @@
+type PureNameUtil is String
+  opns
+    trimSpaces : String -> String
+    normalize_name : String -> String
+  eqns forall s : String ofsort String
+    (* Pure algebraic module: LOTOS provides no ambient clock, fs, or env primitives *)
+    normalize_name(s) = trimSpaces(s);
+endtype

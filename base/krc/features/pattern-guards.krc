@@ -1,0 +1,5 @@
+comparePair [x, y] = "equal", x = y
+comparePair [x, y] = "greater", x > y
+comparePair [x, y] = "less"
+
+samples = [comparePair [4, 4], comparePair [7, 2], comparePair [1, 9]]

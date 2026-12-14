@@ -1,0 +1,14 @@
+specification LexicalSpec [out] : noexit
+library NaturalNumber endlib
+behaviour
+  let base : Nat = 10 in
+    Caller [out] (5)
+  where
+    process AddBase [out] (x : Nat) : noexit :=
+      out !(x + base); stop
+    endproc
+    process Caller [out] (x : Nat) : noexit :=
+      let base : Nat = 100 in
+        AddBase [out] (x)
+    endproc
+endspec

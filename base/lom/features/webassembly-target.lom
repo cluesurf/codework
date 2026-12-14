@@ -1,0 +1,9 @@
+# Compile to WebAssembly: lom build --target wasm add.lom
+# Exported add(20, 22) evaluates to 42 in any Wasm host.
+fn add(a, b)
+    a + b
+end
+
+fn main() -> Unit
+    println(add(20, 22))
+end

@@ -1,0 +1,13 @@
+fn bright(pixel: vec4) -> vec4 {
+    return pixel * 2.0;
+}
+
+schedule Tile4x4 {
+    tile: ivec2(4, 4),
+    vectorize: x,
+}
+
+pipeline BrightPass {
+    compute: bright,
+    schedule: Tile4x4,
+}

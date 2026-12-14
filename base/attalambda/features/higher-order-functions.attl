@@ -1,0 +1,8 @@
+#lang attalambda
+
+(def apply-twice fn value =
+  (fn (fn value)))
+
+(def result =
+  (apply-twice (lambda x (add x 3)) 4))
+; result evaluates to 10

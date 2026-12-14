@@ -1,0 +1,8 @@
+import CompactStandardLibrary;
+
+export pure circuit nextServicePort(): Uint<16> {
+  const port: Uint<16> = 8080;
+  const nextPort: Uint<16> = (port + 1) as Uint<16>;
+  // Reassigning `port = 9090;` is rejected at compile time
+  return nextPort;
+}

@@ -1,0 +1,11 @@
+#include "Halide.h"
+#include <string>
+#include <tuple>
+using namespace Halide;
+
+std::pair<std::string, int> unpack_tuple() {
+    std::tuple<std::string, int> entry("Ada", 1843);
+    std::string name = std::get<0>(entry);
+    int year = std::get<1>(entry);
+    return {name, year};
+}

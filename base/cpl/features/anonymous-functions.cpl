@@ -1,0 +1,7 @@
+let MakeAdder(step) = λ x . x + step
+
+let Start() be
+§
+  let addFive = MakeAdder(5)
+  WriteInt(addFive(7)) || 12
+§

@@ -1,0 +1,13 @@
+define  safe
+        integer values(3), idx, total
+unit    sumAndUpdate
+calc    values(1) := 4
+calc    values(2) := 8
+calc    values(3) := 12
+calc    total := 0
+do      addCell, idx := 1, 3, 1
+calc    values(1) := 10
+show    total
+
+unit    addCell
+calc    total := total + values(idx)

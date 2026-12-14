@@ -1,0 +1,11 @@
+#include "Halide.h"
+using namespace Halide;
+
+Func scale_array(Buffer<float> data, float factor) {
+    Var x("x"), bx("bx"), tx("tx");
+    Func out("out");
+    out(x) = data(x) * factor;
+    out.split(x, bx, tx, 4).gpu_blocks(bx).gpu_threads(tx);
+    // Realizing over 8 elements launches 2 blocks x 4 threads
+    return out;
+}

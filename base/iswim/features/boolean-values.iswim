@@ -1,0 +1,8 @@
+let
+  isReady = true
+  hasError = false
+  canProceed = isReady and (not hasError)
+  isBlocked = (not isReady) or hasError
+in
+  -- Booleans are distinct from integers such as 1
+  (canProceed, isBlocked)

@@ -1,0 +1,15 @@
+#include "Halide.h"
+#include <stdexcept>
+#include <string>
+using namespace Halide;
+
+int parsePositive(const std::string &text) {
+    int val = std::stoi(text);
+    if (val <= 0) throw std::invalid_argument("must be positive");
+    return val;
+}
+
+int safeParse(const std::string &text) {
+    try { return parsePositive(text); }
+    catch (const std::exception &) { return 0; }
+}

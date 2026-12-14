@@ -1,0 +1,9 @@
+// Non-ASCII Greek letters are valid variable names
+circleArea(radius: float): float {
+  π = 3.14159
+  δ = radius * radius
+  π * δ
+}
+
+area = circleArea(2.0)
+assert area > 12.56

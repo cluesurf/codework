@@ -1,0 +1,16 @@
+START
+  PROGRAM SCOPE'DEMO;
+  BEGIN
+    ITEM BASE S 32 = 10;
+    PROC ADD'BASE (X) S 32;
+    BEGIN
+      ITEM X S 32;
+      ADD'BASE = X + BASE;
+    END
+    PROC CALLER () S 32;
+    BEGIN
+      ITEM BASE S 32 = 100;
+      CALLER = ADD'BASE (5);
+    END
+  END
+TERM

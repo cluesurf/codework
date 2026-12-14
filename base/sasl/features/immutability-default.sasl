@@ -1,0 +1,9 @@
+|| All bindings in SASL are immutable by default
+def base = 10
+def next = base + 5
+
+|| State transitions return new values instead of mutating
+def increment c = c + 1
+def counter = increment (increment 0)
+
+(base, next, counter) ?

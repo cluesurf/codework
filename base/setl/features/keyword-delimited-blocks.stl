@@ -1,0 +1,15 @@
+program sign_demo;
+    print(classify_sign(7));
+    print(classify_sign(-3));
+    print(classify_sign(0));
+
+    proc classify_sign(n);
+        if n > 0 then
+            return "positive";
+        elseif n < 0 then
+            return "negative";
+        else
+            return "zero";
+        end if;
+    end proc classify_sign;
+end program sign_demo;

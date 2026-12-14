@@ -1,0 +1,11 @@
+define increment_counter (Int32 -> Int32):
+  -> counter;
+  counter + 1
+
+define main (-> +IO):
+  10 -> base;
+  base + 5 -> next;
+  // Local bindings are immutable by default; reassignment is disallowed.
+  0 increment_counter increment_counter -> counter;
+  next show say
+  counter show say

@@ -1,0 +1,6 @@
+type Query {
+  # Omitting `!` makes the return value nullable when a code is absent.
+  findCity(code: String!): String
+  # Non-null `!` guarantees callers always receive a String.
+  cityOrFallback(code: String!, fallback: String! = "unknown"): String!
+}

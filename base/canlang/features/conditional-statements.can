@@ -1,0 +1,12 @@
+app SignLogger
+Given
+  SignLog { entries: list<text> }
+When
+  scenario record_sign(n: int, log: SignLog) by=members
+    do
+      if n > 0
+        set log { entries = log.entries + ["pos"] }
+      else if n == 0
+        set log { entries = log.entries + ["zero"] }
+      else
+        set log { entries = log.entries + ["neg"] }

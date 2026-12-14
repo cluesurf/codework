@@ -1,0 +1,17 @@
+MODULE Backtracking;
+TYPE
+  Color = (Red, Green, Blue);
+VAR
+  c: Color;
+PROCEDURE PickColor(VAR col: Color);
+BEGIN
+  EITHER col := Red
+  ORELSE col := Green
+  ORELSE col := Blue
+  END
+END PickColor;
+BEGIN
+  PickColor(c);
+  c = Blue;
+  WRITE(c); WRITELN
+END Backtracking.

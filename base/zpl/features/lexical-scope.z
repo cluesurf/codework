@@ -1,0 +1,19 @@
+program lexical_scope;
+
+var base : integer = 10;
+
+procedure addBase(x : integer) : integer;
+begin
+  return x + base;
+end;
+
+procedure caller() : integer;
+var base : integer = 100;
+begin
+  return addBase(5);
+end;
+
+procedure lexical_scope();
+begin
+  writeln(caller());
+end;

@@ -1,0 +1,17 @@
+=encoding UTF-8
+
+=head1 INDENTED VERBATIM BLOCK
+
+Ordinary paragraphs start at column 1. Leading indentation
+creates a verbatim block with no closing brace or end keyword:
+
+    sub classifySign {
+        my ($n) = @_;
+        return "positive" if $n > 0;
+        return "negative" if $n < 0;
+        return "zero";
+    }
+
+Returning to column 1 closes the verbatim block automatically.
+
+=cut

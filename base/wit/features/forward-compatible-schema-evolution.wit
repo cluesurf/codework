@@ -1,0 +1,16 @@
+package example:profiles@0.2.0;
+
+@since(version = 0.1.0)
+interface users {
+  @since(version = 0.1.0)
+  record user-profile {
+    name: string,
+    role: option<string>,
+  }
+
+  @since(version = 0.1.0)
+  decode-name: func(profile: user-profile) -> string;
+
+  @since(version = 0.2.0)
+  decode-role: func(profile: user-profile) -> option<string>;
+}

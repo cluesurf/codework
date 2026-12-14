@@ -1,0 +1,9 @@
+language Essence 1.3
+
+given unitPrice : int(0..10000)
+given quantity : int(0..10000)
+
+find lineTotal : int(0..100000000)
+such that
+  lineTotal = unitPrice * quantity
+  $ Statically checks integer domains; lineTotal(15, 3) = 45

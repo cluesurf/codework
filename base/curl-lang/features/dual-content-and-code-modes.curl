@@ -1,0 +1,10 @@
+{curl 8.0 applet}
+
+{let items:{Array-of String} = {{Array-of String} "Ada", "Lin"}}
+
+{VBox
+    {heading Team}
+    {for name in items do
+        {paragraph • {value name}}
+    }
+}

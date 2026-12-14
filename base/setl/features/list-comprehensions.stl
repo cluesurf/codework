@@ -1,0 +1,4 @@
+program list_comprehensions_demo;
+    evens_squared := [n * n : n in [1 .. 10] | n mod 2 = 0];
+    print(evens_squared);  $ prints [4 16 36 64 100]
+end program list_comprehensions_demo;

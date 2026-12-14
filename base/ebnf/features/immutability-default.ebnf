@@ -1,0 +1,5 @@
+(* EBNF nonterminals are immutable declarative bindings by default *)
+base    = "10" ;
+next    = base , " + 5" ;
+counter = "0" | "1" | "2" ;
+program = base , ";" , next , ";" , counter ;

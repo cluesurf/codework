@@ -1,0 +1,9 @@
+main {
+    let total = 10
+    let inner_total = 0
+    if true {
+        let total = 25
+        inner_total = total
+    }
+    echo "({inner_total}, {total})"
+}

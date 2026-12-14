@@ -1,0 +1,18 @@
+inherit(Object, #BankAccount, #(owner balance), 2, nil)!!
+now(BankAccount)!!
+Def init(self, ownerName, initialBalance)
+{
+  owner := ownerName;
+  balance := initialBalance;
+  ^self;
+}!!
+Def deposit(self, amount)
+{
+  balance := balance + amount;
+  ^balance;
+}!!
+
+/* Two independent instances */
+ada := init(new(BankAccount), "Ada", 100);
+lin := init(new(BankAccount), "Lin", 100);
+deposit(ada, 50);

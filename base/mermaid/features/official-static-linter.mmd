@@ -1,0 +1,4 @@
+%% Validated with no unreachable nodes or redundant branches
+flowchart LR
+    Flag{flag} -->|true| Active[Proceed]
+    Flag -->|false| Skip[Bypass]

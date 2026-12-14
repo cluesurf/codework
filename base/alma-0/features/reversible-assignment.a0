@@ -1,0 +1,13 @@
+MODULE ReversibleAssignment;
+VAR
+  state: ARRAY [0..15] OF CHAR;
+BEGIN
+  state := "initial";
+  EITHER
+    state := "tentative";
+    FALSE
+  ORELSE
+    WRITE(state);
+    WRITELN
+  END
+END ReversibleAssignment.

@@ -1,0 +1,10 @@
+// LabVIEW Malleable VI (.vim): compile-time type-adaptive generic SubVI
+MalleableVI firstOrDefault(Control(T[]) items, Control(T) fallback) -> Indicator(T) out {
+    CaseStructure (Greater(ArraySize(items), 0)) {
+        TRUE:  out = IndexArray(items, 0);
+        FALSE: out = fallback;
+    }
+}
+
+Indicator(I32)    numOut = firstOrDefault([10, 20], 0);      // 10
+Indicator(String) strOut = firstOrDefault([], "none");       // "none"

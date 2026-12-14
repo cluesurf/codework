@@ -1,0 +1,12 @@
+function(pickLabel flag outVar)
+  if(flag)
+    set(label "enabled")
+  else()
+    set(label "disabled")
+  endif()
+  # label persists throughout pickLabel after endif()
+  set(${outVar} "${label}" PARENT_SCOPE)
+endfunction()
+
+pickLabel(TRUE chosen)
+message(STATUS "${chosen}")

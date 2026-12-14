@@ -1,0 +1,5 @@
+let lineTotal = (unitPrice: long, quantity: long) {
+    unitPrice * quantity
+};
+// Type mismatches such as lineTotal("15", 3) fail static type checking
+print Result = lineTotal(15, 3)

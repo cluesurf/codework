@@ -1,0 +1,12 @@
+# && and || skip evaluating their right-hand operand once the outcome is known
+var probe_count = 0
+| def probe_side_effect():
+    probe_count += 1
+    | true
+  end
+| def safe_divides(divisor, dividend):
+    divisor != 0 && (dividend % divisor == 0)
+  end
+| let div_check = safe_divides(0, 10)
+| let or_check = true || probe_side_effect()
+| [div_check, or_check, probe_count]

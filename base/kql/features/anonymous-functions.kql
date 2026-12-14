@@ -1,0 +1,6 @@
+let applyStep = (step: long, x: long) {
+    let addStep = (n: long) { n + step };
+    addStep(x)
+};
+let addFive = (n: long) { applyStep(5, n) };
+print Result = addFive(7)

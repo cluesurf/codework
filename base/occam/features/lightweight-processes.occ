@@ -1,0 +1,12 @@
+PROC parallel.workers (INT total)
+  CHAN OF INT ch.a, ch.b:
+  INT a, b:
+  SEQ
+    PAR
+      ch.a ! (6 * 7)
+      ch.b ! (3 * 5)
+      SEQ
+        ch.a ? a
+        ch.b ? b
+    total := a + b
+:

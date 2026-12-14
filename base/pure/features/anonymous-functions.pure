@@ -1,0 +1,4 @@
+makeAdder step = \x -> x + step;
+
+let addFive = makeAdder 5;
+let result = addFive 7; // 12

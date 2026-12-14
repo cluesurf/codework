@@ -1,0 +1,9 @@
+import CompactStandardLibrary;
+
+export pure circuit verifyRadix(): Uint<8> {
+  const bin: Uint<8> = 0b101010;
+  const oct: Uint<8> = 0o52;
+  const hex: Uint<8> = 0x2A;
+  assert(bin == 42 && oct == 42 && hex == 42, "radix literals must equal 42");
+  return hex;
+}

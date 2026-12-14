@@ -1,0 +1,13 @@
+\begin{zed}
+  Shape ::= circle \ldata \real \rdata | rectangle \ldata \real \cross \real \rdata
+\end{zed}
+\begin{axdef}
+  area : Shape \fun \real
+\where
+  \forall r : \real @ area(circle(r)) = 3.14159265 * r * r \\
+  \forall w, h : \real @ area(rectangle(w, h)) = w * h
+\end{axdef}
+\begin{zed}
+  circleArea == area(circle(2.0)) \\
+  rectArea == area(rectangle(3.0, 4.0))
+\end{zed}

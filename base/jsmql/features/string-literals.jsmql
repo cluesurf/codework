@@ -1,0 +1,4 @@
+const greeting = "Hello, \"world\"\n";
+const hasEscapedQuote = greeting.includes("\"world\"");
+const endsWithNewline = greeting.endsWith("\n");
+assert(hasEscapedQuote && endsWithNewline, "Invalid greeting literal");

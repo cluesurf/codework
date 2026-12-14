@@ -1,0 +1,10 @@
+@ Full-line comment: doubles the numeric value on the stack
+<<
+  -> n
+  <<
+    n 2 * @ trailing comment: multiply n by 2
+  >>
+>>
+'DOUBLEVALUE' STO
+
+21 DOUBLEVALUE @ 42

@@ -1,0 +1,7 @@
+// LabVIEW G Complex Double (CDB) native arithmetic
+Control(CDB) first  = ReImToComplex(3.0, 4.0);   // 3 + 4i
+Control(CDB) second = ReImToComplex(1.0, -2.0);  // 1 - 2i
+
+Indicator(CDB) sum  = Add(first, second);        // 4 + 2i
+Indicator(CDB) prod = Multiply(first, second);   // 11 - 2i
+(DBL mag, DBL phase) = ComplexToPolar(first);    // mag = 5.0

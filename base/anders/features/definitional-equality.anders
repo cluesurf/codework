@@ -1,0 +1,9 @@
+module definitional_equality where
+
+def refl (A : U) (a : A) : Path A a a := <i> a
+
+def twoPlusThree : Path Nat (add 2 3) 5 :=
+  refl Nat 5
+
+def appendCheck : Path (List Nat) (append (cons 1 (cons 2 nil)) (cons 3 nil)) (cons 1 (cons 2 (cons 3 nil))) :=
+  refl (List Nat) (cons 1 (cons 2 (cons 3 nil)))

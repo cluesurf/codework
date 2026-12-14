@@ -1,0 +1,8 @@
+type Query {
+  renderBadge(badge: String!): String!
+}
+
+query UnicodeEscapes {
+  # U+03BB (lambda) and U+1F680 (rocket) via GraphQL Unicode scalar escapes.
+  renderBadge(badge: "\u03BB \u{1F680}")
+}

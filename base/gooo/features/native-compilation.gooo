@@ -1,0 +1,9 @@
+// Projected to Go and compiled directly with `go build` into a standalone binary
+activity Hello(String) -> String
+  computes "return \"Hello, \" + input + \"!\""
+  assembling {
+    choice "greeting-format" literal_select at "1"
+      intent "Emit standalone native binary greeting."
+    case "Ada" -> "Hello, Ada!"
+    attempts "2"
+}

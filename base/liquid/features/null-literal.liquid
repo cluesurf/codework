@@ -1,0 +1,7 @@
+{% assign nickname = nil %}
+{% capture display_name %}
+  {% if nickname == nil %}guest{% else %}{{ nickname }}{% endif %}
+{% endcapture %}
+{{ display_name | strip }}
+{% assign empty_str = "" %}
+{% if empty_str == nil %}nil{% else %}not-nil{% endif %}

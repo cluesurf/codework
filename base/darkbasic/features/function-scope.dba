@@ -1,0 +1,11 @@
+function pickLabel(flag as integer)
+    if flag = 1
+        label$ = "ready"
+    else
+        label$ = "idle"
+    endif
+endfunction label$
+
+print pickLabel(1)
+print pickLabel(0)
+end

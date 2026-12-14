@@ -1,0 +1,8 @@
+package greeting
+
+// One shared .schema file generates serializers for Go, Rust, C++, TypeScript, and 14 more targets
+type GreetingMessage
+{
+    name    string(64)
+    message string(96)
+}

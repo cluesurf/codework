@@ -1,0 +1,15 @@
+-- Sather uses `void` for absent object references
+class VOID_DEMO is
+   display_name(nickname: STR): STR is
+      if void(nickname) then
+         return "guest";
+      else
+         return nickname;
+      end;
+   end;
+
+   main is
+      nickname: STR := void;
+      #OUT + display_name(nickname) + "\n";
+   end;
+end;

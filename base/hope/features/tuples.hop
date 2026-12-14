@@ -1,0 +1,11 @@
+dec pioneer : list char # num;
+--- pioneer <= ("Ada", 1843);
+
+dec first_part : list char # num -> list char;
+--- first_part (name, _) <= name;
+
+dec second_part : list char # num -> num;
+--- second_part (_, year) <= year;
+
+dec summary : list char # num;
+--- summary <= (first_part (pioneer), second_part (pioneer));

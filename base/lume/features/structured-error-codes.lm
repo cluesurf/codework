@@ -1,0 +1,12 @@
+// Lume reports cataloged semantic diagnostics (indexed in `lume kb pack`),
+// such as type mismatch errors when assigning a str to an int parameter.
+fn requireCount(n: int) -> int
+{
+    n + 1
+}
+
+fn main()
+{
+    // Calling requireCount("abc") triggers a stable type-mismatch error code.
+    print(requireCount(41))
+}

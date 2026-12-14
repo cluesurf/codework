@@ -1,0 +1,7 @@
+|| Direct pattern matching against integer constants
+def httpLabel 200 = "OK"
+    httpLabel 404 = "Not Found"
+    httpLabel 500 = "Internal Server Error"
+    httpLabel code = "other"
+
+(httpLabel 200, httpLabel 404, httpLabel 500, httpLabel 418) ?

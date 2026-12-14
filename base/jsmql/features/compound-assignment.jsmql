@@ -1,0 +1,9 @@
+let callCounter = 0;
+const counts = [10, 20, 30];
+
+function bumpSlot(arr, getIndex) {
+  arr[getIndex()] += 5;
+}
+
+bumpSlot(counts, () => { callCounter += 1; return 1; });
+// counts[1] === 25 and callCounter === 1

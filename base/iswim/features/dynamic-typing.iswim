@@ -1,0 +1,7 @@
+-- Runtime values carry dynamic type tags in ISWIM
+let
+  slot = ref 10
+  sum = !slot + 5
+in
+  slot := "ten";
+  (sum, length (!slot))

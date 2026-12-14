@@ -1,0 +1,17 @@
+#alphabet<en>
+int probeCount = 0
+
+m bool safeDivides(int divisor, int dividend) {
+  r divisor != 0 && (dividend % divisor == 0)
+}
+
+m bool probeSideEffect() {
+  probeCount = probeCount + 1
+  r true
+}
+
+bool a = safeDivides(0, 10)
+bool b = true || probeSideEffect()
+z.o(a)
+z.o(b)
+z.o(probeCount)

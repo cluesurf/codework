@@ -1,0 +1,10 @@
+activity Clamp(Integer, Integer, Integer) -> Integer
+  computes "if value < low { return low } else if value > high { return high } else { return value }"
+  assembling {
+    choice "upper-bound" operand_order at "1"
+      intent "Enforce low and high bounds inside explicit brace-delimited blocks."
+    case "-4, 0, 10" -> "0"
+    case "5, 0, 10" -> "5"
+    case "14, 0, 10" -> "10"
+    attempts "6"
+}

@@ -1,0 +1,10 @@
+program mutable_value_semantics_demo;
+    x := 3;
+    y := 5;
+    swap_and_scale(x, y, 2);
+    print(x, y);  $ prints 10 6
+
+    proc swap_and_scale(rw left, rw right, factor);
+        [left, right] := [right * factor, left * factor];
+    end proc swap_and_scale;
+end program mutable_value_semantics_demo;

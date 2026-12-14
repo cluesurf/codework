@@ -1,0 +1,7 @@
+VAL INT max.retries IS 3:
+
+INT FUNCTION total.attempts (VAL INT extra) IS max.retries + extra :
+
+PROC demo (INT result)
+  result := total.attempts (2)
+:

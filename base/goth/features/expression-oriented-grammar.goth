@@ -1,0 +1,7 @@
+# Conditional expressions directly produce values for bindings
+╭─ parityLabel : I64 → String
+╰─ let label = if ₀ % 2 == 0 then "even" else "odd"
+   in label
+
+╭─ main : I64 → String
+╰─ parityLabel ₀

@@ -1,0 +1,12 @@
+table employees {
+  name: text
+  department: text
+  salary: int
+}
+
+query engineering_names() {
+  from employees
+  where department == "Eng"
+  order by salary desc
+  select name
+}

@@ -1,0 +1,13 @@
+/* GNU bc passes arrays by reference with *name[] */
+define swap_values(*left[], *right[]) {
+    auto saved
+    saved = left[0]
+    left[0] = right[0]
+    right[0] = saved
+    return 0
+}
+
+alpha[0] = 10
+beta[0] = 25
+ignored = swap_values(alpha[], beta[])
+print alpha[0], " ", beta[0], "\n"

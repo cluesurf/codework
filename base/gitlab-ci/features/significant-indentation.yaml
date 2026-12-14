@@ -1,0 +1,16 @@
+stages:
+  - classify
+
+classify-sign:
+  stage: classify
+  variables:
+    VALUE: "4"
+  script:
+    - |
+      if [ "$VALUE" -gt 0 ]; then
+        echo "positive"
+      elif [ "$VALUE" -eq 0 ]; then
+        echo "zero"
+      else
+        echo "negative"
+      fi

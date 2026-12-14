@@ -1,0 +1,4 @@
+# Infix operator application between left and right numeric operands
+DividesExpr <- Number WS+ "divides" WS+ Number
+Number      <- [0-9]+
+WS          <- [ \t]

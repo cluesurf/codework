@@ -1,0 +1,17 @@
+signal HealthChanged(Integer);
+
+block PlayerBlock;
+  channel HudChan from Player to Observer with HealthChanged; endchannel;
+  process Player;
+    start;
+      output HealthChanged(80) via HudChan;
+      stop;
+  endprocess Player;
+  process Observer;
+    dcl observed Integer := 100;
+    start; nextstate Listen;
+    state Listen;
+      input HealthChanged(observed);
+        nextstate Listen;
+  endprocess Observer;
+endblock PlayerBlock;

@@ -1,0 +1,3 @@
+applyTwice fn value = fn (fn value);
+
+let result = applyTwice (\x -> x + 3) 4; // 10

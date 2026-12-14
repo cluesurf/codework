@@ -1,0 +1,7 @@
+PREFIX : <http://example.org/graph#>
+SELECT ?reachable WHERE {
+  :A :next+ ?reachable .
+  FILTER NOT EXISTS {
+    ?node :next+ ?node .
+  }
+}

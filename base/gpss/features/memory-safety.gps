@@ -1,0 +1,10 @@
+* Kernel-owned transaction parameters without raw pointers or GC
+         SIMULATE
+         GENERATE  1
+         ASSIGN    1,10
+         ASSIGN    2,20
+         SAVEVALUE SUM,P1+P2
+         ASSIGN    1,15
+         TERMINATE 1
+         START     1
+         END

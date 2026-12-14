@@ -1,0 +1,6 @@
+let format_status = name unread_count -> f"Hello, {name} ({unread_count} unread)"
+
+from [{ name = "Ada", unread_count = 3 }]
+select {
+  status = format_status name unread_count,
+}

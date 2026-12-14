@@ -1,0 +1,11 @@
+asyncapi: 3.0.0
+info:
+  title: Scores Events
+  version: 1.0.0
+components:
+  schemas:
+    Scores:
+      type: object
+      additionalProperties: { type: integer }
+      examples:
+        - { ada: 95, lin: 92, sam: 91 }

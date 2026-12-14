@@ -1,0 +1,12 @@
+ServerOptionsModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+  ServerOptions ::= SEQUENCE {
+    host UTF8String DEFAULT "localhost",
+    port INTEGER (1..65535) DEFAULT 8080,
+    tls  BOOLEAN DEFAULT FALSE
+  }
+
+  -- Omitting host and tls applies their declared defaults
+  customPort ServerOptions ::= {
+    port 9000
+  }
+END

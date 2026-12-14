@@ -1,0 +1,9 @@
+Def applyPipeline(self | ops, current)
+{
+  ops := Array({ using(x) x + 1 }, { using(x) x * x });
+  current := 3;
+  do(ops, { using(fn)
+    current := eval(fn, current);
+  });
+  ^current;
+}

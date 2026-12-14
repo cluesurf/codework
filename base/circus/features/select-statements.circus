@@ -1,0 +1,8 @@
+\begin{circus}
+  \circchannel~chA, chB, out : \seq \CHAR \\
+  \circprocess~SelectDemo \circdef \circbegin
+    \circaction~Mux \circdef
+      (chA?m \then out!m \then \Skip) \extchoice (chB?m \then out!m \then \Skip) \\
+    \circspot (chA!"readyA" \then \Skip) \lpar \{| chA, chB |\} \rpar Mux
+  \circend
+\end{circus}

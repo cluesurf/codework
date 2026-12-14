@@ -1,0 +1,9 @@
+:: Verify a plain Mizar source article directly via: mizf hello.miz
+environ
+ vocabularies XBOOLE_0, TARSKI;
+ notations TARSKI;
+
+begin
+
+theorem HelloAda:
+  for x being set holds x = x;

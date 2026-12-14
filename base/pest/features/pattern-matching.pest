@@ -1,0 +1,7 @@
+// Structural ordered branches classify scores into exact intervals
+perfect = { "100" }
+strong = { ("8" | "9") ~ ASCII_DIGIT }
+passing = { ("6" | "7") ~ ASCII_DIGIT }
+retry = { ('0'..'5' ~ ASCII_DIGIT) | ASCII_DIGIT }
+
+classify_score = { SOI ~ (perfect | strong | passing | retry) ~ EOI }

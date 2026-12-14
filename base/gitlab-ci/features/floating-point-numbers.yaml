@@ -1,0 +1,10 @@
+stages:
+  - math
+
+circle-area:
+  stage: math
+  image: node:22-alpine
+  variables:
+    RADIUS: "2.5"
+  script:
+    - node -e 'const r = Number(process.env.RADIUS); console.log(3.141592653589793 * r * r, 1/0, Number.isNaN(0/0))'

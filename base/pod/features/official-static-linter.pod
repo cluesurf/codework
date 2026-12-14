@@ -1,0 +1,16 @@
+=encoding UTF-8
+
+=head1 STATIC LINTING
+
+Run C<podchecker file.pod> to verify balanced C<=over>/C<=back>
+regions, valid heading levels, and well-formed formatting codes.
+
+=over 4
+
+=item * Remove unused C<my $temp = 5;>
+
+=item * Simplify C<$flag == 1> to C<$flag>
+
+=back
+
+=cut

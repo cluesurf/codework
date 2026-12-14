@@ -1,0 +1,12 @@
+TITLE CALL BY VALUE
+  INTEGERFN addTenLocally(INTEGER amount)
+    amount = amount + 10
+    RESULT = amount
+  END
+  INTEGER price, updated
+  price = 50
+  updated = addTenLocally(price)
+  PRINT(updated, 4, 0)
+  PRINT(price, 4, 0)
+  STOP
+CLOSE

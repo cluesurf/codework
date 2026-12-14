@@ -1,0 +1,6 @@
+// Discard first and third tuple positions cleanly with wildcards
+middle(triple) := match triple {
+  (_, y, _) => y
+}
+
+assert middle((10, 20, 30)) == 20

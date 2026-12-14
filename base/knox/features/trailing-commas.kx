@@ -1,0 +1,15 @@
+fn joinTwo(
+  first: string,
+  second: string,
+) -> string {
+  return first + "-" + second;
+}
+
+fn main() -> () {
+  let colors = [
+    "red",
+    "green",
+    "blue",
+  ];
+  print(joinTwo(colors[0], colors[2]));
+}

@@ -1,0 +1,8 @@
+@ Mutable global variable updates using STO and RCL
+<<
+  10 'SCORE' STO
+  SCORE 15 + 'SCORE' STO
+  40 'SCORE' STO
+  SCORE @ returns 40
+>>
+EVAL

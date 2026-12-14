@@ -1,0 +1,11 @@
+# Plan references explicit room IDs and wall layers cleanly without global bleed
+plan "Selective Zones" {
+  units mm
+  grid 50
+  scale 1:50
+
+  wall exterior  thickness 200 { (0,0) (6000,0) (6000,3000) (0,3000) close }
+  wall partition thickness 100 { (3000,0) (3000,3000) }
+  room id=r_min at (0,0)    size 3000x3000 label "Min Bay" uses office
+  room id=r_max at (3000,0) size 3000x3000 label "Max Bay" uses office
+}

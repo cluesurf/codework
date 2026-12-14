@@ -1,0 +1,8 @@
+program membership_tests_demo;
+    print(is_allowed_role("editor"));  $ true
+    print(is_allowed_role("guest"));   $ false
+
+    proc is_allowed_role(role);
+        return role in ["admin", "editor", "viewer"];
+    end proc is_allowed_role;
+end program membership_tests_demo;

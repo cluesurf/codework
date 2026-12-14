@@ -1,0 +1,12 @@
+# Greeting Module
+
+Prose explains `greet(name)` while literate tools tangle only the code fence:
+
+```python
+def greet(name: str) -> str:
+    return f"Hello, {name}!"
+
+print(greet("Ada"))
+```
+
+Running the extracted block prints `Hello, Ada!`.

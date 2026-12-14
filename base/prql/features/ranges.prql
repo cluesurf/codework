@@ -1,0 +1,7 @@
+from [
+  { n = 1 }, { n = 2 }, { n = 3 }, { n = 4 }, { n = 5 },
+  { n = 6 }, { n = 7 }, { n = 8 }, { n = 9 }, { n = 10 },
+]
+filter (n | in 2..10)
+filter n % 2 == 0
+aggregate { total = sum n }

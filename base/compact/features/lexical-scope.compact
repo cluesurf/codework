@@ -1,0 +1,12 @@
+import CompactStandardLibrary;
+
+const base: Uint<64> = 10;
+
+pure circuit addBase(x: Uint<64>): Uint<64> {
+  return (x + base) as Uint<64>;
+}
+
+export pure circuit runLexical(): Uint<64> {
+  const base: Uint<64> = 100;
+  return addBase(5);
+}

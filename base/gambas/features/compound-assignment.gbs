@@ -1,0 +1,16 @@
+Private $callCounter As Integer = 0
+
+Public Function GetIndex() As Integer
+  $callCounter += 1
+  Return 1
+End
+
+Public Sub BumpSlot(counts As Integer[])
+  counts[GetIndex()] += 5
+End
+
+Public Sub Main()
+  Dim counts As Integer[] = [10, 20, 30]
+  BumpSlot(counts)
+  Print counts[1]; $callCounter
+End

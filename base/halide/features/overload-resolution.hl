@@ -1,0 +1,13 @@
+#include "Halide.h"
+#include <string>
+using namespace Halide;
+
+std::string describe(int value) {
+    return "int: " + std::to_string(value);
+}
+std::string describe(const std::string &value) {
+    return "text: " + value;
+}
+std::string describe(int first, int second) {
+    return "pair: " + std::to_string(first + second);
+}

@@ -1,0 +1,8 @@
+@ Values carry runtime type tags; variables accept any object
+<<
+  10 'SLOT' STO
+  SLOT 5 +      @ 15 (real/integer arithmetic)
+  "ten" 'SLOT' STO
+  SLOT SIZE     @ 3 (string length)
+>>
+EVAL

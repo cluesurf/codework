@@ -1,0 +1,5 @@
+{{#*inline "applyTwice"}}
+  {{call fn (call fn value)}}
+{{/inline}}
+
+<p>{{> applyTwice fn=(lookup helpers "addThree") value=4}}</p>

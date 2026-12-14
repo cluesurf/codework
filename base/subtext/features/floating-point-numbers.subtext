@@ -1,0 +1,7 @@
+# IEEE-754 circle area plus Infinity and NaN checks
+node CircleMetrics
+  input radius = 2.5
+  output circleArea = 3.141592653589793 * radius * radius
+  output overflow = 1.0 / 0.0
+  output indeterminate = 0.0 / 0.0
+  output nanDistinct = indeterminate != indeterminate

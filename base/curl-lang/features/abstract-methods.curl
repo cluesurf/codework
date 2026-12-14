@@ -1,0 +1,19 @@
+{curl 8.0 applet}
+
+{define-class abstract public Shape
+    {method abstract public {area}:double}
+    {method public {summary}:String
+        {return "area=" & {self.area}}
+    }
+}
+{define-class public Rectangle {inherits Shape}
+    field public width:double
+    field public height:double
+    {constructor public {default width:double, height:double}
+        {set self.width = width}
+        {set self.height = height}
+    }
+    {method public {area}:double {return self.width * self.height}}
+}
+
+{value {{Rectangle 4.0, 5.0}.summary}}

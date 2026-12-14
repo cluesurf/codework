@@ -1,0 +1,6 @@
+syntax = "proto2";
+package text.v1;
+
+message Greeting {
+  optional string greeting = 1 [default = "Hello, \"world\"\n"];
+}

@@ -1,0 +1,11 @@
+var base = 10;
+var addBase = function(x) {
+    return x + base;
+};
+
+var caller = function() {
+    var base = 100;
+    return addBase(5);
+};
+
+$print(caller(), "\n");

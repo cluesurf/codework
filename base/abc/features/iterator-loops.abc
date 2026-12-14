@@ -1,0 +1,6 @@
+\ FOR ... IN iterates directly over any sorted list or text
+PUT {"ant"; "bear"; "cat"} IN words
+PUT 0 IN total
+FOR word IN words:
+  PUT total + #word IN total
+WRITE total /

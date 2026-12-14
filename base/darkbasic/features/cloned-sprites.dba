@@ -1,0 +1,10 @@
+create bitmap 1, 8, 8 : cls rgb(255, 255, 255) : get image 1, 0, 0, 8, 8 : set current bitmap 0
+dim speed(2)
+sprite 1, 0, 50, 1
+clone sprite 1, 2
+speed(1) = 5 : speed(2) = 10
+for id = 1 to 2
+    sprite id, sprite x(id) + speed(id), sprite y(id), 1
+next id
+print sprite x(1) : print sprite x(2)
+end

@@ -1,0 +1,18 @@
+type Circle {
+  radius: Float!
+}
+
+type Rect {
+  width: Float!
+  height: Float!
+}
+
+union Shape = Circle | Rect
+
+query InspectShape {
+  shape {
+    __typename
+    ... on Circle { radius }
+    ... on Rect { width height }
+  }
+}

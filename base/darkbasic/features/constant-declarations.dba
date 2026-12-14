@@ -1,0 +1,8 @@
+#constant MAX_RETRIES 3
+
+function totalAttempts(extra as integer)
+    result = MAX_RETRIES + extra
+endfunction result
+
+print totalAttempts(2)
+end

@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+  <body>
+    <section data-element="catalog" data-version="1">
+      <article id="b1" data-element="book">
+        <h1 class="title">Signals</h1>
+      </article>
+    </section>
+    <script>
+      const book = document.querySelector("[data-element='book']");
+      console.log(book.id, book.querySelector(".title").textContent);
+    </script>
+  </body>
+</html>

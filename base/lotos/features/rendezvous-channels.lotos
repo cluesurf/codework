@@ -1,0 +1,8 @@
+specification RendezvousDemo [sent, out] : noexit
+library String endlib
+behaviour
+  hide ch in
+    (ch !"ping"; sent; stop)
+    |[ch]|
+    (ch ?msg : String; out !msg; stop)
+endspec

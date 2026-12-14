@@ -1,0 +1,7 @@
+app Pairs
+When
+  scenario sum_pair(a: int, b: int) -> int by=members
+    do
+      let left = a + 1
+      let right = b + 1
+      return left + right

@@ -1,0 +1,6 @@
+{{!-- Outer context binds total = 10 --}}
+{{#with (hash total=25) as |inner|}}
+  <p>Inner total: {{inner.total}}</p>
+  <p>Outer total: {{../total}}</p>
+{{/with}}
+<p>After block: {{total}}</p>

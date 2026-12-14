@@ -1,0 +1,11 @@
+Def firstEven(self, nums | i)
+{
+  i := 0;
+  loop while i < size(nums);
+    if (nums[i] mod 2) = 0 then
+      ^nums[i];
+    endif;
+    i := i + 1;
+  endloop;
+  ^-1;
+}

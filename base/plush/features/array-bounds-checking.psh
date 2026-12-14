@@ -1,0 +1,11 @@
+fun read_at(nums, index) {
+    return nums[index];
+}
+
+let nums = [10, 20, 30];
+$println(read_at(nums, 2).to_s());
+try {
+    read_at(nums, 5);
+} catch (err) {
+    $println("out of bounds");
+}

@@ -1,0 +1,12 @@
+// IEEE-754 floating-point arithmetic and special values
+fn circleArea(radius) {
+  3.141592653589793 * radius * radius
+}
+let area = circleArea(2.5)
+let posInf = 1.0 / 0.0
+let notNum = 0.0 / 0.0
+{
+  area: area,
+  posInf: posInf,
+  nanDiffers: notNum != notNum
+}

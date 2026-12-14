@@ -1,0 +1,9 @@
+fun sum_powers() {
+    let var total = 0;
+    for (let var x = 1; x < 100; x = x * 2) {
+        total = total + x;
+    }
+    return total;
+}
+
+$println(sum_powers().to_s());

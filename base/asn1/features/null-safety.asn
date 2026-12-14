@@ -1,0 +1,12 @@
+CityLookupModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+  CityCode ::= IA5String (SIZE (3))
+
+  CityLookupResult ::= SEQUENCE {
+    code CityCode,
+    city UTF8String OPTIONAL,
+    fallback UTF8String DEFAULT "unknown"
+  }
+
+  foundBerkeley CityLookupResult ::= { code "BKY", city "Berkeley" }
+  missingCity   CityLookupResult ::= { code "ZZZ" }
+END

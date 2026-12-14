@@ -1,0 +1,6 @@
+fn fixed_width_values() -> int64 {
+    let small: int8 = 127;              // 1 byte
+    let port: uint16 = 65535;           // 2 bytes
+    let counter: int64 = 1000000000000; // 8 bytes
+    return counter + int64(port) + int64(small);
+}

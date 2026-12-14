@@ -1,0 +1,13 @@
+MODULE csv(x)
+DEFINE
+  format := x + 1;
+
+MODULE tsv(x)
+DEFINE
+  format := x + 2;
+
+MODULE main
+VAR
+  c : csv(10);
+  t : tsv(10);
+SPEC AG (c.format = 11 & t.format = 12)

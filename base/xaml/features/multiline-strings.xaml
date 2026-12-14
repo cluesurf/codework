@@ -1,0 +1,10 @@
+<StackPanel
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:sys="clr-namespace:System;assembly=mscorlib">
+  <StackPanel.Resources>
+    <sys:String x:Key="address" xml:space="preserve">Line 1
+Line 2</sys:String>
+  </StackPanel.Resources>
+  <TextBlock Text="{StaticResource address}" />
+</StackPanel>

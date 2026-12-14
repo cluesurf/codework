@@ -1,0 +1,15 @@
+type BookTitle = packed array 1..4 of Char
+type Book = record
+  const title: BookTitle
+  const pages: SignedInt
+end record
+
+procedure PrintBookSummary =
+  imports (WriteString, WriteInt)
+begin
+  const book: Book := Book('SICP', 657)
+  WriteString(book.title)
+  WriteString(' (')
+  WriteInt(book.pages)
+  WriteString(' pages)')
+end PrintBookSummary

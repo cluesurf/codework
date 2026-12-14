@@ -1,0 +1,20 @@
+type IntList {
+  head: Int!
+  tail: IntList
+}
+
+type Query {
+  sampleList: IntList!
+  sumList: Int!
+}
+
+query ReadIntList {
+  sumList
+  sampleList {
+    head
+    tail {
+      head
+      tail { head }
+    }
+  }
+}

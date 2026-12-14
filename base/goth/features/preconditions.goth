@@ -1,0 +1,9 @@
+# Precondition ⊢ enforces a nonzero divisor before entering safeDiv
+╭─ safeDiv : I64 → I64 → I64
+│ ⊢ ₀ ≠ 0
+╰─ ₁ ÷ ₀
+
+╭─ guardedDiv : I64 → I64 → I64
+╰─ if ₀ ≠ 0 then safeDiv ₁ ₀ else 0
+
+# safeDiv 10 0 triggers a precondition failure

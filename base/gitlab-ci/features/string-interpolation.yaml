@@ -1,0 +1,12 @@
+stages:
+  - notify
+
+variables:
+  NAME: "Ada"
+  UNREAD_COUNT: "3"
+  STATUS_TEXT: "Hello, $NAME ($UNREAD_COUNT unread)"
+
+format-status:
+  stage: notify
+  script:
+    - echo "$STATUS_TEXT"

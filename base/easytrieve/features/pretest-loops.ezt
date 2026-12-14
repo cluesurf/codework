@@ -1,0 +1,16 @@
+* DO WHILE evaluates before entry so halvings(1) executes zero iterations
+DEFINE WS-N     W 4 B 0 VALUE 1
+DEFINE WS-STEPS W 4 B 0 VALUE 0
+
+JOB INPUT NULL
+  PERFORM HALVINGS
+  DISPLAY WS-STEPS
+  STOP
+
+HALVINGS. PROC
+  WS-STEPS = 0
+  DO WHILE WS-N > 1
+    WS-N = WS-N / 2
+    WS-STEPS = WS-STEPS + 1
+  END-DO
+END-PROC

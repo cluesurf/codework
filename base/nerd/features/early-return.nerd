@@ -1,0 +1,14 @@
+fn firstEven nums count
+  repeat count times as i
+    let item nums at i
+    if item mod 2 eq zero
+      ret item
+    done
+  done
+  ret -1
+done
+
+fn main
+  let nums list 3 7 8 11
+  out call firstEven nums 4
+done

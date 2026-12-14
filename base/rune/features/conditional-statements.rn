@@ -1,0 +1,14 @@
+fn recordSign(n: int) -> string {
+  if (n > 0) {
+    return "pos";
+  } else if (n == 0) {
+    return "zero";
+  } else {
+    return "neg";
+  }
+}
+
+export fn main() -> int {
+  println("{}", recordSign(-3));
+  return 0;
+}

@@ -1,0 +1,13 @@
+DoubleValueModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+  -- Declares a doubled integer record with input and result
+  DoubleRecord ::= SEQUENCE {
+    input  INTEGER,
+    result INTEGER -- holds 2 * input
+  }
+
+  -- Example multiplying 21 by 2
+  sampleDouble DoubleRecord ::= {
+    input  21,
+    result 42 -- 2 * 21
+  }
+END

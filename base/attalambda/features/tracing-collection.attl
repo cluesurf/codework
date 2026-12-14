@@ -1,0 +1,11 @@
+#lang attalambda
+
+; Reachable chains stay alive; unreachable allocations are reclaimed by GC
+(def build-live-chain =
+  (let orphan = (cons 99 (cons 100 NIL))
+    (let tail = (cons "tail" NIL)
+      (let middle = (cons "middle" tail)
+        (cons "head" middle)))))
+
+; Racket CS tracing collector retains head -> middle -> tail and frees orphan
+(def head = build-live-chain)

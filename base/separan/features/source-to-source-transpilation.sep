@@ -1,0 +1,10 @@
+# Transpile to readable JS or C: separan transpile --target js greet.sep
+SEP:greet
+  func greet(name: string): string :greet_body
+    return "Hello, " + name + "!"
+  endfunc:greet_body
+END_SEP:greet
+
+SEP:main
+  print greet("Ada")
+END_SEP:main

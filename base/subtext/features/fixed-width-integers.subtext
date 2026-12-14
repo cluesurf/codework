@@ -1,0 +1,6 @@
+# Explicit fixed-width integer slots and byte sizes
+node FixedWidths
+  field small : Int8 = 127
+  field port : UInt16 = 65535
+  field counter : Int64 = 1000000000000
+  output byteSizes = [sizeOf(small), sizeOf(port), sizeOf(counter)]

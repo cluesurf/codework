@@ -1,0 +1,7 @@
+{curl 8.0 applet}
+
+{define-proc {compute-net-total gross-amount:int, discount-amount:int}:int
+    {return gross-amount - discount-amount}
+}
+
+{value {compute-net-total 120, 25}}

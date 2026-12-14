@@ -1,0 +1,5 @@
+def middle {a b c} (triple: (a & b & c)) : b =
+  case triple of
+    (_, y, _) -> y
+
+middle ("first", 42, True)

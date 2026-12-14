@@ -1,0 +1,18 @@
+function clamp(value, low, high) {
+  if (value < low) {
+    return low;
+  }
+  if (value > high) {
+    return high;
+  }
+  return value;
+}
+
+module.exports = grammar({
+  name: 'clamped_block',
+  rules: {
+    source_file: $ => $.block,
+    block: $ => seq('{', repeat($.number), '}'),
+    number: $ => token(String(clamp(12, 0, 10))),
+  },
+});

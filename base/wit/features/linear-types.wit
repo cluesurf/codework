@@ -1,0 +1,10 @@
+package example:linear@0.1.0;
+
+interface file-tokens {
+  resource file-handle {
+    constructor(fd: s32);
+    descriptor: func() -> s32;
+  }
+
+  close-handle: func(handle: file-handle) -> result<_, string>;
+}

@@ -1,0 +1,10 @@
+\begin{axdef}
+  addOne, square : \num \fun \num \\
+  ops : \seq (\num \fun \num)
+\where
+  \forall x : \num @ addOne(x) = x + 1 \land square(x) = x * x \\
+  ops = \langle addOne, square \rangle
+\end{axdef}
+\begin{zed}
+  result == ops(2)(ops(1)(3))
+\end{zed}

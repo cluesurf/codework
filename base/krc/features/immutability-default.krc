@@ -1,0 +1,7 @@
+|| KRC bindings are immutable equations by default
+base = 10
+next = base + 5
+
+|| State updates derive new values rather than mutating variables
+inc n = n + 1
+counter = inc (inc 0)

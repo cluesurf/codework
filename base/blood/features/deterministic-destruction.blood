@@ -1,0 +1,21 @@
+struct ScopeGuard {
+    name: Text,
+    log: inout Vec<Text>,
+}
+
+impl Drop for ScopeGuard {
+    fn drop(inout self) {
+        self.log.push("drop:" + self.name)
+    }
+}
+
+fn main() {
+    let mut log = Vec.new()
+    {
+        let _outer = ScopeGuard { name: "outer", log: inout log }
+        {
+            let _inner = ScopeGuard { name: "inner", log: inout log }
+        }
+    }
+    assert(log == ["drop:inner", "drop:outer"])
+}

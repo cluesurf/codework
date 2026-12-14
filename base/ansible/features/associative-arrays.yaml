@@ -1,0 +1,17 @@
+- name: Populate, update, and read an associative mapping by string key
+  hosts: localhost
+  gather_facts: false
+  vars:
+    scores:
+      ada: 95
+      lin: 88
+      sam: 91
+  tasks:
+    - name: Update lin's score to 92
+      ansible.builtin.set_fact:
+        scores: "{{ scores | combine({'lin': 92}) }}"
+
+    - name: Verify updated entry
+      ansible.builtin.assert:
+        that:
+          - scores['lin'] == 92

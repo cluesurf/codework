@@ -1,0 +1,12 @@
+SharedGreeterModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+  -- Single abstract schema generating C, Rust, Java, and JS codecs
+  GreetInput ::= SEQUENCE {
+    name UTF8String (SIZE (1..128))
+  }
+
+  GreetOutput ::= SEQUENCE {
+    greeting UTF8String
+  }
+
+  sampleOutput GreetOutput ::= { greeting "Hello, Ada!" }
+END

@@ -1,0 +1,9 @@
+def π = 3.14159
+
+def circleArea radius =
+  let δ = radius * radius in
+  π * δ
+
+theorem area_formula:
+  |- circleArea 2.0 = π * 4.0
+  by refl

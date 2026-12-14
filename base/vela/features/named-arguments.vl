@@ -1,0 +1,5 @@
+def connect(host: str, port: int, tls: bool) -> str:
+    scheme = "https" if tls else "http"
+    return scheme + "://" + host + ":" + str(port)
+
+print(connect(tls=True, port=443, host="example.com"))

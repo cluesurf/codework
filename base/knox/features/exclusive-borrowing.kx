@@ -1,0 +1,9 @@
+fn appendValue(list: &mut [int], value: int) -> () {
+  list.push(value);
+}
+
+fn main() -> () {
+  let mut items = [1, 2, 3];
+  appendValue(&mut items, 9);
+  print(items);
+}

@@ -1,0 +1,8 @@
+@prefix ex: <https://example.org/greet/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Canonically formatted Turtle (rapper -i turtle -o turtle / riot --formatted=turtle)
+ex:greet a ex:Procedure ;
+    rdfs:label "greet" ;
+    ex:parameter "name" ;
+    ex:returns "Hello, Ada!" .

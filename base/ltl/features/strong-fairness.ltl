@@ -1,0 +1,4 @@
+(G F enter_enabled -> G F enter_taken) -> F in_cs
+G !(in_cs_1 && in_cs_2)
+G (enter_taken -> X in_cs)
+G (want_cs -> F enter_enabled)

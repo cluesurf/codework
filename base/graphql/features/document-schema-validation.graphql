@@ -1,0 +1,13 @@
+input Invoice {
+  id: String!
+  items: [Float!]!
+}
+
+type Mutation {
+  validateInvoice(invoice: Invoice!): Boolean!
+}
+
+mutation SubmitValidInvoice {
+  # Omitting `id` or passing a string item fails GraphQL validation before execution.
+  validateInvoice(invoice: { id: "INV-001", items: [12.5, 8.0] })
+}

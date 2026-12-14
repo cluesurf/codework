@@ -1,0 +1,8 @@
+activity CallByValueCheck(Integer) -> String
+  computes "addTen := func(amount int) int { amount = amount + 10; return amount }; price := 50; updated := addTen(price); return fmt.Sprintf(\"%d,%d\", updated, price)"
+  assembling {
+    choice "value-copy" parameter_mode at "1"
+      intent "Pass a copy of price so caller variable stays 50."
+    case "50" -> "60,50"
+    attempts "4"
+}

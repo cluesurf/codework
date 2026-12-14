@@ -1,0 +1,9 @@
+contract Flags {
+  func checkFlags() bool {
+    bool isReady = true
+    bool hasError = false
+    bool canProceed = isReady && !hasError
+    bool blocked = !isReady || hasError
+    return canProceed && !blocked
+  }
+}

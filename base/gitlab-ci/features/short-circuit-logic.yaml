@@ -1,0 +1,17 @@
+stages:
+  - verify
+
+variables:
+  DIVISOR: "0"
+  DIVIDEND: "10"
+  ALWAYS_OK: "true"
+
+short-circuit-check:
+  stage: verify
+  rules:
+    - if: '$DIVISOR != "0" && $DIVIDEND != ""'
+      when: on_success
+    - if: '$ALWAYS_OK == "true" || $PROBE_SIDE_EFFECT == "1"'
+      when: always
+  script:
+    - echo "short-circuited safely"

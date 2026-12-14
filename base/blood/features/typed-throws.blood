@@ -1,0 +1,19 @@
+enum PortError {
+    Empty,
+    OutOfRange,
+}
+
+fn parse_port(text: Text) -> Int fails { PortError } {
+    if text.len() == 0 { fail PortError.Empty }
+    let value = text.parse_int().unwrap_or(-1)
+    if value < 1 || value > 65535 { fail PortError.OutOfRange }
+    value
+}
+
+fn resolve_port(text: Text) -> Int {
+    match try parse_port(text) {
+        Ok(port) => port,
+        Err(PortError.Empty) => 80,
+        Err(PortError.OutOfRange) => 8080,
+    }
+}

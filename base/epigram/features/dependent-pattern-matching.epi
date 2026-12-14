@@ -1,0 +1,7 @@
+data (n : Nat) => Vec (A : *) (n : Nat) : * where
+  vnil : Vec A zero
+  vcons (x : A) (xs : Vec A n) : Vec A (suc n)
+
+-- vnil is statically impossible for index (suc k)
+let safeHead (A : *) (k : Nat) (v : Vec A (suc k)) : A
+  safeHead A k (vcons x xs) => x

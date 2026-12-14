@@ -1,0 +1,9 @@
+-- Session prompt 1: inspect the latest block header
+GET number, timestamp
+FROM block latest
+ON eth;
+
+-- Session prompt 2: inspect transactions in that block
+GET hash, from, value
+FROM tx latest
+ON eth;

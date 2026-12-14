@@ -1,0 +1,13 @@
+package example:banking@0.1.0;
+
+interface accounts {
+  record account {
+    id: u64,
+  }
+
+  record customer {
+    id: u64,
+  }
+
+  close-account: func(target: account) -> bool;
+}

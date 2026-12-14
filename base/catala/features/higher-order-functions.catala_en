@@ -1,0 +1,16 @@
+declaration apply_twice content integer
+  depends on
+    fn content integer depends on integer,
+    value content integer
+  equals fn of (fn of value)
+
+declaration add_three content integer
+  depends on x content integer
+  equals x + 3
+
+declaration scope HigherOrderDemo:
+  output result content integer
+
+scope HigherOrderDemo:
+  # Applying add_three twice to 4 yields 10
+  definition result equals apply_twice of (add_three, 4)

@@ -1,0 +1,14 @@
+DivModDemo: PROGRAM =
+BEGIN
+  DivMod: PUBLIC PROCEDURE [dividend, divisor: CARDINAL]
+    RETURNS [quotient, remainder: CARDINAL] =
+  BEGIN
+    RETURN [dividend / divisor, dividend MOD divisor];
+  END;
+
+  Main: PROCEDURE =
+  BEGIN
+    q, r: CARDINAL;
+    [q, r] <- DivMod[17, 5]; -- q = 3, r = 2
+  END;
+END.

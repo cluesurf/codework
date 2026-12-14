@@ -1,0 +1,14 @@
+// LabVIEW G FPGA Single-Cycle Timed Loop: clocked sampling with hold
+Control(I32[]) data = [10, 20, 30, 40];
+Control(Bool[]) mask = [TRUE, FALSE, TRUE, FALSE];
+
+ShiftRegister(I32) held = 0;
+I32[] subClocked = [];
+I32[] baseRate = [];
+ForLoop (auto-index d in data, m in mask) {
+    CaseStructure (m) {
+        TRUE:  held = d; subClocked.Append(d);
+        FALSE: held = held;
+    }
+    baseRate.Append(held); // subClocked = [10, 30], baseRate = [10, 10, 30, 30]
+}

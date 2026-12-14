@@ -1,0 +1,15 @@
+* csv
+#+NAME: csv::format
+#+BEGIN_SRC python :var x="ada"
+return f"csv:{x}"
+#+END_SRC
+
+* tsv
+#+NAME: tsv::format
+#+BEGIN_SRC python :var x="ada"
+return f"tsv:{x}"
+#+END_SRC
+
+* main
+#+CALL: csv::format(x="row")
+#+CALL: tsv::format(x="row")

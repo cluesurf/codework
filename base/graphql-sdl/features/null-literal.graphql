@@ -1,0 +1,7 @@
+type Query {
+  displayName(nickname: String = null): String!
+}
+
+query GuestDisplayName {
+  displayName(nickname: null)
+}

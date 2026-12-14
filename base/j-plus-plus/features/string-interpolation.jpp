@@ -1,0 +1,6 @@
+fn format_status(name, unread_count) {
+    "Hello, ${name} (${unread_count} unread)"
+}
+
+let status = format_status("Ada", 3);
+{status: status}

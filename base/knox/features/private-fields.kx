@@ -1,0 +1,17 @@
+export struct SecretCounter {
+  count: int,
+}
+
+impl SecretCounter {
+  pub fn next(&mut self) -> int {
+    self.count = self.count + 1;
+    return self.count;
+  }
+}
+
+fn main() -> () {
+  let mut counter = SecretCounter { count: 0 };
+  print(counter.next());
+  print(counter.next());
+  // Direct external access to counter.count is rejected
+}

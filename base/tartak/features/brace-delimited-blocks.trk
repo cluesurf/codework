@@ -1,0 +1,9 @@
+fn clamp(value: number, low: number, high: number): number = {
+  if value < low {
+    low
+  } else if value > high {
+    high
+  } else {
+    value
+  }
+}

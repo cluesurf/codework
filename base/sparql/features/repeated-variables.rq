@@ -1,0 +1,9 @@
+PREFIX ex: <http://example.org/>
+SELECT ?pair (BOUND(?same) AS ?isEqual) WHERE {
+  ?pair a ex:Pair .
+  OPTIONAL {
+    ?pair ex:first ?x ;
+          ex:second ?x .
+    BIND(true AS ?same)
+  }
+}

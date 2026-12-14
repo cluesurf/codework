@@ -1,0 +1,10 @@
+type Accounts is NaturalNumber, Boolean
+  sorts Account, Customer
+  opns
+    mkAccount : Nat -> Account
+    mkCustomer : Nat -> Customer
+    closeAccount : Account -> Bool
+  eqns forall id : Nat ofsort Bool
+    closeAccount(mkAccount(id)) = true;
+endtype
+(* closeAccount(mkAccount(1)) is valid; closeAccount(mkCustomer(1)) is a sort error *)

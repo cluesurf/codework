@@ -1,0 +1,14 @@
+Option Public
+Option Declare
+
+Function TotalWordLength() As Long
+  Dim words(2) As String
+  Dim total As Long
+  words(0) = "ant"
+  words(1) = "bear"
+  words(2) = "cat"
+  ForAll word In words
+    total = total + Len(word)
+  End ForAll
+  TotalWordLength = total
+End Function

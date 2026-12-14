@@ -1,0 +1,20 @@
+import CompactStandardLibrary;
+
+module Csv {
+  export pure circuit format(x: Bytes<8>): Bytes<8> {
+    return x;
+  }
+}
+
+module Tsv {
+  export pure circuit format(x: Bytes<8>): Bytes<8> {
+    return x;
+  }
+}
+
+import Csv prefix csv_;
+import Tsv prefix tsv_;
+
+export pure circuit main(x: Bytes<8>): [Bytes<8>, Bytes<8>] {
+  return [csv_format(x), tsv_format(x)];
+}

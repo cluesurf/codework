@@ -1,0 +1,13 @@
+{
+  "protocol": "MathOps",
+  "doc": "Arithmetic service exposing documented operations.",
+  "messages": {
+    "double": {
+      "doc": "Doubles the supplied integer n and returns 2 * n.",
+      "request": [
+        { "name": "n", "type": "int", "doc": "Input integer to double." }
+      ],
+      "response": "int"
+    }
+  }
+}

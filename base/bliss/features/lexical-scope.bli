@@ -1,0 +1,14 @@
+MODULE lexical_mod (IDENT = '1.0') =
+BEGIN
+  OWN base : INITIAL(10);
+
+  ROUTINE add_base (x) =
+    .x + .base;
+
+  GLOBAL ROUTINE run_caller =
+  BEGIN
+    LOCAL base : INITIAL(100);
+    add_base(5)
+  END;
+END
+ELUDOM

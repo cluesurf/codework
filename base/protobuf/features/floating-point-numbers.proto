@@ -1,0 +1,9 @@
+syntax = "proto2";
+package geometry.v1;
+
+message CircleMetrics {
+  optional double radius = 1 [default = 2.5];
+  optional double area = 2 [default = 19.634954084936208];
+  optional double overflow_sample = 3 [default = inf];
+  optional double indeterminate_sample = 4 [default = nan];
+}

@@ -1,0 +1,9 @@
+fn clamp_value(value: scalar, low: scalar, high: scalar) -> scalar {
+    if (value < low) {
+        return low;
+    } else if (value > high) {
+        return high;
+    } else {
+        return value;
+    }
+}

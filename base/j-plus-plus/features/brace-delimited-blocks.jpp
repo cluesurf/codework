@@ -1,0 +1,15 @@
+fn clamp(value, low, high) {
+    if value < low {
+        low
+    } else if value > high {
+        high
+    } else {
+        value
+    }
+}
+
+{
+    below: clamp(2, 5, 10),
+    within: clamp(7, 5, 10),
+    above: clamp(15, 5, 10)
+}

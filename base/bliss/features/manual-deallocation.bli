@@ -1,0 +1,16 @@
+MODULE heap_mod (IDENT = '1.0') =
+BEGIN
+  EXTERNAL ROUTINE lib$get_vm, lib$free_vm;
+
+  GLOBAL ROUTINE sum_and_free =
+  BEGIN
+    LOCAL bytes : INITIAL(4 * %UPVAL), ptr : INITIAL(0), total : INITIAL(0);
+    lib$get_vm(bytes, ptr);
+    (.ptr)[0] = 5; (.ptr)[1] = 10; (.ptr)[2] = 15; (.ptr)[3] = 20;
+    INCR i FROM 0 TO 3 DO total = .total + .(.ptr + .i * %UPVAL);
+    lib$free_vm(bytes, ptr);
+    ptr = 0;
+    .total
+  END;
+END
+ELUDOM

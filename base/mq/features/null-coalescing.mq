@@ -1,0 +1,6 @@
+# Replace none with 30 while preserving explicit falsy values like 0
+def resolve_timeout(setting):
+  setting ?? 30
+end
+
+[resolve_timeout(none), resolve_timeout(0), resolve_timeout(45)]

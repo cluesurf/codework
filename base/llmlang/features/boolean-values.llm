@@ -1,0 +1,8 @@
+// Strict boolean flags with prefix logical NOT, AND, and OR
+: main
+    = isReady true
+    = hasError false
+    = ok && $ isReady ! $ hasError
+    = failed || ! $ isReady $ hasError
+    // Using integer 1 as bool is rejected statically
+    ( > ok, > failed )

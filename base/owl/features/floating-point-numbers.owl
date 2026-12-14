@@ -1,0 +1,13 @@
+Prefix(:=<https://example.org/floats#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(<https://example.org/floats>
+  Declaration(DataProperty(:radius))
+  Declaration(DataProperty(:area))
+  Declaration(DataProperty(:overflow))
+  Declaration(DataProperty(:indeterminate))
+  DataPropertyAssertion(:radius :Disk "2.5"^^xsd:double)
+  DataPropertyAssertion(:area :Disk "19.634954084936208"^^xsd:double)
+  DataPropertyAssertion(:overflow :Disk "INF"^^xsd:double)
+  DataPropertyAssertion(:indeterminate :Disk "NaN"^^xsd:double)
+)

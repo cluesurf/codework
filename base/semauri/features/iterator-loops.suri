@@ -1,0 +1,9 @@
+# Iterate directly over collection elements without manual index variables.
+let words be a list of "ant", "bear", "cat".
+let mutable total_length be 0.
+
+for each word in words do
+  set total_length to total_length plus length of word.
+end.
+
+assert total_length is equal to 10.

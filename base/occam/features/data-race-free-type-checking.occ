@@ -1,0 +1,12 @@
+PROC read.shared.slice (INT sum.a, INT sum.b)
+  VAL [3]INT data IS [2, 4, 6]:
+  PAR
+    SEQ
+      sum.a := 0
+      SEQ i = 0 FOR SIZE data
+        sum.a := sum.a + data[i]
+    SEQ
+      sum.b := 0
+      SEQ i = 0 FOR SIZE data
+        sum.b := sum.b + data[i]
+:

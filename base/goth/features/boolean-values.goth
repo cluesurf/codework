@@ -1,0 +1,8 @@
+# Strict Bool literals with Unicode logical operators ¬, ∧, and ∨
+╭─ main : () → ⟨Bool, Bool⟩
+╰─ let isReady = true
+   in let hasError = false
+   in let canRun = isReady ∧ ¬hasError
+   in let failed = ¬isReady ∨ hasError
+   # Integer 1 is rejected where Bool is expected
+   in ⟨canRun, failed⟩  # ⟨true, false⟩

@@ -1,0 +1,8 @@
+// Pure module with no IO, Fs, or Clock effects in scope
+pub fn normalize_name(s: Text) -> Text needs {} {
+    s.trim()
+}
+
+fn main() {
+    assert(normalize_name(" Ada ") == "Ada")
+}

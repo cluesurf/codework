@@ -1,0 +1,7 @@
+# Service that doubles its configured numeric input
+services:
+  double-value:
+    image: alpine:3.20
+    environment:
+      INPUT: "21"
+    command: ["sh", "-c", "echo $((INPUT * 2))"] # Multiply INPUT by 2

@@ -1,0 +1,12 @@
+; Initialize score = 10, add 15, assign 40, return final score in A
+update_score:
+    ld a, 10
+    ld (score), a
+    add a, 15
+    ld (score), a
+    ld a, 40
+    ld (score), a
+    ld a, (score)
+    ret
+
+score: db 0

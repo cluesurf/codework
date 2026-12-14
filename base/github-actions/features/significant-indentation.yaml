@@ -1,0 +1,17 @@
+name: Classify Sign
+on:
+  workflow_dispatch:
+    inputs:
+      n:
+        type: number
+        required: true
+jobs:
+  classify-sign:
+    runs-on: ubuntu-latest
+    steps:
+      - if: ${{ inputs.n > 0 }}
+        run: echo "positive"
+      - if: ${{ inputs.n == 0 }}
+        run: echo "zero"
+      - if: ${{ inputs.n < 0 }}
+        run: echo "negative"

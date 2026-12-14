@@ -1,0 +1,11 @@
+type BigNatMath is NaturalNumber
+  opns
+    pow : Nat, Nat -> Nat
+    factorial : Nat -> Nat
+  eqns forall b, n : Nat ofsort Nat
+    pow(b, 0) = 1;
+    pow(b, succ(n)) = b * pow(b, n);
+    factorial(0) = 1;
+    factorial(succ(n)) = succ(n) * factorial(n);
+endtype
+(* Unbounded algebraic Nat computes pow(2, 100) and factorial(30) without overflow *)

@@ -1,0 +1,8 @@
+#lang attalambda
+
+; Pure definitions compile to pure lambda calculus with zero I/O or mutation
+(def square-sum a b =
+  (add (mul a a) (mul b b)))
+
+; Host I/O is excluded from pure functions and confined to host boundaries
+(def result = (square-sum 3 4)) ; always 25

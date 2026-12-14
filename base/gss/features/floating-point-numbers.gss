@@ -1,0 +1,13 @@
+@scene {
+  cylinder#disc;
+}
+
+#disc {
+  --pi: 3.141592653589793;
+  --radius: 2.5;
+  --circle-area: calc(var(--pi) * var(--radius) * var(--radius));
+  --overflow-val: calc(1.0 / 0.0);
+  --indeterminate-val: calc(0.0 / 0.0);
+  radius: var(--radius);
+  height: 0.05;
+}

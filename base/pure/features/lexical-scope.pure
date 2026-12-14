@@ -1,0 +1,9 @@
+let base = 10;
+
+addBase x = x + base;
+
+caller _ = addBase 5 when
+  base = 100;
+end;
+
+let result = caller (); // 15

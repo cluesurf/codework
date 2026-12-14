@@ -1,0 +1,6 @@
+fn format_summary(entry) {
+    return "{entry.name}: {entry.score}"
+}
+
+record = {name: "Ada", score: 95}
+print(format_summary(record))

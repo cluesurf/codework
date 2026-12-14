@@ -1,0 +1,7 @@
+-- Definitions in Holbert are immutable logical constants
+def port = 8080
+def nextPort = port + 1
+
+theorem next_port_eq:
+  |- nextPort = 8081
+  by refl

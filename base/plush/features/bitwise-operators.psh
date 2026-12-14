@@ -1,0 +1,8 @@
+let mask_a = 12; // 0b1100
+let mask_b = 10; // 0b1010
+let both = mask_a & mask_b;
+let either = mask_a | mask_b;
+let diff = mask_a ^ mask_b;
+let inv = (~mask_a) & 15;
+$assert(both == 8 && either == 14 && diff == 6 && inv == 3);
+$println(both.to_s() + ", " + either.to_s() + ", " + diff.to_s() + ", " + inv.to_s());

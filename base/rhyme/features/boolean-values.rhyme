@@ -1,0 +1,7 @@
+// Strict boolean logic on true and false values
+let isReady = true
+let hasError = false
+{
+  canProceed: isReady && !hasError,
+  isBlocked: !isReady || hasError
+}

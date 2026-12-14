@@ -1,0 +1,9 @@
+@ Logical operators on RPL truth flags (1 = true, 0 = false)
+<<
+  1 'ISREADY' STO
+  0 'HASERROR' STO
+  ISREADY HASERROR NOT AND @ 1 (true)
+  ISREADY NOT HASERROR OR  @ 0 (false)
+  IF 1 THEN "truthy" ELSE "falsy" END
+>>
+EVAL

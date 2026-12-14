@@ -1,0 +1,13 @@
+; Alphanumeric string literal with embedded double quotes and LF
+MAIN GREETING_DEMO
+RECORD
+  GREETING ,A32
+  LF       ,A1
+PROC
+  OPEN(1, O, 'TT:')
+  LF = %CHAR(10)
+  GREETING = 'Hello, "world"' + LF
+  WRITES(1, %ATRIM(GREETING))
+  CLOSE 1
+  STOP
+END

@@ -1,0 +1,4 @@
+query greeting_check() {
+  let greeting: text = "Hello, \"world\"\n"
+  select greeting, length(greeting) as chars
+}

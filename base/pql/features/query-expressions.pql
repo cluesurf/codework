@@ -1,0 +1,9 @@
+let employees = datatable(name: string, department: string, salary: int) [
+    "Ada", "Eng", 140,
+    "Ben", "Ops", 95,
+    "Cam", "Eng", 110
+];
+employees
+| where department == "Eng"
+| sort by salary desc
+| project name

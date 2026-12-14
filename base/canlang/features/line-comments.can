@@ -1,0 +1,6 @@
+app MathHelpers
+When
+  ## Return twice the supplied integer value
+  scenario double_value(n: int) -> int by=members
+    do
+      return n * 2 ## multiply by 2

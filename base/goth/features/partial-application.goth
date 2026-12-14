@@ -1,0 +1,7 @@
+# Specialize a two-argument formatter by supplying its prefix up front
+╭─ formatTag : String → String → String
+╰─ ₁ ++ ₀
+
+╭─ main : () → String
+╰─ let infoLog = formatTag "[info] "
+   in infoLog "ready"  # "[info] ready"

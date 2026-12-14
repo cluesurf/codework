@@ -1,0 +1,9 @@
+// Prefix sigils: $ shared borrow, > move, ~ mut borrow, @ call, ^0 De Bruijn index
+: combine count:i64 scores:$[i64] -> i64
+    + $ ^1 @ len $ ^0
+
+: main
+    = count 2
+    = scores [10, 20]
+    = meta { active: 1 }
+    @ combine > count $ scores

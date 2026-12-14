@@ -1,0 +1,10 @@
+using system;
+
+parsePositive text = if n > 0 then n else throw "non_positive" when
+  n = val text;
+end;
+
+safeParse text = catch (\_ -> 0) (parsePositive text);
+
+let a = safeParse "-4"; // 0
+let b = safeParse "12"; // 12

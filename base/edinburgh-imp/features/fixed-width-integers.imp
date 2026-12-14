@@ -1,0 +1,13 @@
+%begin
+  %byteinteger small
+  %shortinteger port
+  %longinteger counter
+
+  small = 127
+  port = 65535
+  counter = 1000000000000
+  write(sizeof(small), 1)
+  write(sizeof(port), 2)
+  write(sizeof(counter), 2)
+  newline
+%endofprogram

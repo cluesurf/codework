@@ -1,0 +1,14 @@
+{curl 8.0 applet}
+
+{let base:int = 10}
+
+{define-proc {add-base x:int}:int
+    {return x + base}
+}
+
+{define-proc {run-caller}:int
+    {let base:int = 100}
+    {return {add-base 5}}
+}
+
+{value {run-caller}}

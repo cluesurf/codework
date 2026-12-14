@@ -1,0 +1,13 @@
+program pretest_loops_demo;
+    print(halvings(1));   $ prints 0
+    print(halvings(16));  $ prints 4
+
+    proc halvings(n);
+        steps := 0;
+        while n > 1 loop
+            n := n div 2;
+            steps +:= 1;
+        end loop;
+        return steps;
+    end proc halvings;
+end program pretest_loops_demo;

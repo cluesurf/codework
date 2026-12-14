@@ -1,0 +1,13 @@
+\begin{zed}
+  base == 10
+\end{zed}
+
+\begin{axdef}
+  addBase : \num \fun \num
+\where
+  \forall x : \num @ addBase(x) = x + base
+\end{axdef}
+
+\begin{zed}
+  callerResult == (\LET base == 100 @ addBase(5))
+\end{zed}

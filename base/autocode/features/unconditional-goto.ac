@@ -1,0 +1,12 @@
+TITLE UNCONDITIONAL GOTO
+  ROUTINE process(INTEGER ok1, INTEGER ok2)
+    IF ok1 = 0 -> 90
+    IF ok2 = 0 -> 90
+    CAPTION ok
+    NEWLINE
+90: CAPTION cleanup
+    NEWLINE
+  END
+  process(1, 0)
+  STOP
+CLOSE

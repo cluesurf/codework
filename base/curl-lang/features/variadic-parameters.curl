@@ -1,0 +1,11 @@
+{curl 8.0 applet}
+
+{define-proc {sum-all ...:int}:int
+    {let total:int = 0}
+    {for item:int in ... do
+        {set total = total + item}
+    }
+    {return total}
+}
+
+{value {sum-all 1, 2, 3, 4}}

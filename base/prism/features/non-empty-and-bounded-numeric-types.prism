@@ -1,0 +1,10 @@
+dtmc
+
+// Every PRISM integer state variable declares an explicit closed range
+module bounded_score
+  percentage : [0..100] init 75;
+  scaled     : [0..200] init 0;
+
+  // Out-of-range updates (such as 120 into [0..100]) fail model validation
+  [] scaled = 0 -> (scaled' = percentage * 2);
+endmodule

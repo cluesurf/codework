@@ -1,0 +1,4 @@
+# Conditional expressions evaluate directly to a value for let bindings
+let n = 4
+| let label = if (n % 2 == 0): "even" else: "odd" end
+| label

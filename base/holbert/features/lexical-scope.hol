@@ -1,0 +1,10 @@
+def base = 10
+def addBase x = x + base
+
+def caller =
+  let base = 100 in
+  addBase 5
+
+theorem lexical_base:
+  |- caller = 15
+  by refl

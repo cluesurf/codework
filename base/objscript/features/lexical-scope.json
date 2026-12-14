@@ -1,0 +1,22 @@
+{
+  "objscript": "0.2",
+  "description": "Lexical resolution of base inside addBase over caller local shadow",
+  "constants": { "base": 10 },
+  "functions": {
+    "addBase": {
+      "params": { "x": "int" },
+      "returns": "int",
+      "body": [{ "return": { "op": "+", "left": { "ref": "x" }, "right": { "ref": "base" } } }]
+    },
+    "caller": {
+      "params": {},
+      "returns": "int",
+      "body": [
+        { "let": "base", "value": 100 },
+        { "return": { "call": "addBase", "args": { "x": 5 } } }
+      ]
+    }
+  },
+  "returns": "int",
+  "body": [{ "return": { "call": "caller", "args": {} } }]
+}

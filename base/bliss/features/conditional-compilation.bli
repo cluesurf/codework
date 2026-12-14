@@ -1,0 +1,13 @@
+MODULE cond_comp_mod (IDENT = '1.0') =
+BEGIN
+  GLOBAL ROUTINE platform_sep =
+  BEGIN
+    %IF %VARIANT EQL 1
+    %THEN
+      UPLIT(%ASCIZ '\')
+    %ELSE
+      UPLIT(%ASCIZ '/')
+    %FI
+  END;
+END
+ELUDOM

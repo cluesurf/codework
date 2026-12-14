@@ -1,0 +1,13 @@
+Rem End Proc exits immediately on the first even element
+Dim Nums(4)
+Nums(0)=3 : Nums(1)=7 : Nums(2)=12 : Nums(3)=8 : Nums(4)=5
+FIRST_EVEN[5]
+Print Param
+End
+
+Procedure FIRST_EVEN[Count]
+   Shared Nums()
+   For I=0 To Count-1
+      If Nums(I) Mod 2=0 Then End Proc[Nums(I)]
+   Next I
+End Proc[-1]

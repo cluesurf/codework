@@ -1,0 +1,5 @@
+def f (x: Float) : Float =
+  x * x * x + 2.0 * x
+
+df = grad f 3.0
+df

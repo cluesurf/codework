@@ -1,0 +1,14 @@
+vars: {
+  score: 10
+}
+
+status: "score = ${score}"
+
+steps: {
+  update: {
+    vars.score: 25
+  }
+  final: {
+    vars.score: 40
+  }
+}

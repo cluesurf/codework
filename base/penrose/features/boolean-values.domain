@@ -1,0 +1,13 @@
+canvas {
+  width = 240
+  height = 120
+}
+
+forall Status s {
+  isReady = true
+  hasError = false
+  shape s.badge = Circle {
+    ensureOnCanvas : isReady
+    r : 24
+  }
+}

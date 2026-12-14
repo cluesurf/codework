@@ -1,0 +1,19 @@
+global dim log$(10)
+global logCount = 0
+
+function recordSign(n as integer)
+    if n > 0
+        log$(logCount) = "pos"
+    else
+        if n = 0
+            log$(logCount) = "zero"
+        else
+            log$(logCount) = "neg"
+        endif
+    endif
+    inc logCount
+endfunction
+
+recordSign(4) : recordSign(0) : recordSign(-3)
+print log$(0) + "," + log$(1) + "," + log$(2)
+end

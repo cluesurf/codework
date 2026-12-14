@@ -1,0 +1,11 @@
+<StackPanel
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:local="clr-namespace:CounterApp">
+  <StackPanel.DataContext>
+    <local:Counter Value="10" />
+  </StackPanel.DataContext>
+  <Button Content="Add 5" Command="{Binding AddCommand}" CommandParameter="5" />
+  <Button Content="Add 3" Command="{Binding AddCommand}" CommandParameter="3" />
+  <TextBlock Text="{Binding Value}" />
+</StackPanel>

@@ -1,0 +1,6 @@
+(* Compiled to a native executable via CADP caesar + C compiler *)
+specification HelloAda [out] : exit
+library String endlib
+behaviour
+  out !"Hello, Ada!"; exit
+endspec

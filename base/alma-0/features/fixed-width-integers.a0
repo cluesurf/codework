@@ -1,0 +1,12 @@
+MODULE FixedWidthIntegers;
+VAR
+  small: SHORTINT;
+  port: CARDINAL;
+  counter: LONGINT;
+BEGIN
+  small := 127;
+  port := 65535;
+  counter := 1000000000000;
+  WRITE(SIZE(small)); WRITE(SIZE(port)); WRITE(SIZE(counter));
+  WRITELN
+END FixedWidthIntegers.

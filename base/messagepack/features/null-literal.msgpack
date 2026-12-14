@@ -1,0 +1,6 @@
+# Binary layout (hex) for {"nickname": nil, "fallback": "guest"}
+82                         # fixmap (2 entries)
+  a8 6e69636b6e616d65      # fixstr "nickname"
+  c0                       # nil (distinct from "" = a0 and 0 = 00)
+  a8 66616c6c6261636b      # fixstr "fallback"
+  a5 6775657374            # fixstr "guest"

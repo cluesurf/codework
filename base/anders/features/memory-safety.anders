@@ -1,0 +1,9 @@
+module memory_safety where
+
+-- Immutable data and static type checking prevent dangling references
+def sumVec (n : Nat) : Vec Nat n -> Nat := split
+  | vnil -> zero
+  | vcons _ x xs -> add x (sumVec _ xs)
+
+def prepend (n : Nat) (x : Nat) (xs : Vec Nat n) : Vec Nat (succ n) :=
+  vcons n x xs

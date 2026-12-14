@@ -1,0 +1,16 @@
+\begin{zed}
+  \section~csv~\parents~standard\_toolkit
+\end{zed}
+\begin{axdef}
+  csvFormat : \seq \CHAR \fun \seq \CHAR
+\where
+  \forall x : \seq \CHAR @ csvFormat(x) = x \cat ","
+\end{axdef}
+\begin{zed}
+  \section~tsv~\parents~standard\_toolkit
+\end{zed}
+\begin{axdef}
+  tsvFormat : \seq \CHAR \fun \seq \CHAR
+\where
+  \forall x : \seq \CHAR @ tsvFormat(x) = x \cat "\t"
+\end{axdef}

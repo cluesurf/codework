@@ -1,0 +1,8 @@
+apiVersion: users.example.io/v2
+kind: UserProfile
+metadata:
+  name: ada
+spec:
+  # v1 readers keep field name and safely prune unknown v2 field role
+  name: "Ada"
+  role: "admin"

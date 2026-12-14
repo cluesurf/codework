@@ -1,0 +1,12 @@
+{
+  "schema_version": "x07.x07ast@0.4.0",
+  "kind": "entry",
+  "module_id": "main",
+  "imports": ["std.bytes"],
+  "decls": [],
+  "solve": [
+    "begin",
+    ["let", "magic", ["bytes.concat", ["bytes.lit", "PNG"], ["bytes.u8", 10]]],
+    ["tuple", ["bytes.len", "magic"], ["bytes.get_u8", "magic", 0], ["bytes.get_u8", "magic", 3]]
+  ]
+}

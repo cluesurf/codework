@@ -1,0 +1,7 @@
+{% assign items = "10,20,30,40,50" | split: "," %}
+{% assign middle = items | slice: 1, 3 %}
+{% assign total = 0 %}
+{% for raw in middle %}
+  {% assign total = total | plus: raw %}
+{% endfor %}
+{{ total }}

@@ -1,0 +1,4 @@
+let inputs = datatable(divisor: real) [5.0, 0.0];
+inputs
+| extend result = (10.0 / divisor) + 5.0
+| project divisor, result

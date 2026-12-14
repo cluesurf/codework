@@ -1,0 +1,16 @@
+type Query {
+  """
+  Computes `price * (1 + rate)` for a taxable item.
+  Exposed automatically via GraphQL schema introspection and doc generators.
+  """
+  addTax(price: Float!, rate: Float!): Float!
+}
+
+query IntrospectDocs {
+  __type(name: "Query") {
+    fields {
+      name
+      description
+    }
+  }
+}

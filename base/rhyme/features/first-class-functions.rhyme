@@ -1,0 +1,7 @@
+// Store functions inside a list and apply each sequentially to 3
+let addOne = (x) => x + 1
+let square = (x) => x * x
+let ops = [addOne, square]
+let step1 = ops[0](3)
+let step2 = ops[1](step1)
+step2

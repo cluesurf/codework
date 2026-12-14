@@ -1,0 +1,11 @@
+banao clamp(value, low, high) {
+    agar (value < low) {
+        wapas low;
+    }
+    agar (value > high) {
+        wapas high;
+    }
+    wapas value;
+}
+
+dikhao clamp(15, 0, 10);

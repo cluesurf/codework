@@ -1,0 +1,11 @@
+@property --radius {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 2.5;
+}
+
+.circle-metrics {
+  --circle-area: calc(3.141592653589793 * var(--radius) * var(--radius));
+  --pos-infinity: calc(1.0 / 0.0);
+  --indeterminate: calc(0.0 / 0.0);
+}

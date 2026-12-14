@@ -1,0 +1,10 @@
+// Host Go embedding via the Logos runtime package:
+// vm := logos.New(logos.WithSandbox())
+// res, err := vm.Eval("return 6 * 7") // 42
+// vm.Close()
+
+fn embeddedEntry() {
+  return 6 * 7
+}
+
+print(embeddedEntry())

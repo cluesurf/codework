@@ -1,0 +1,10 @@
+namespace pricing
+
+fun addTenLocally(amount: int) -> int:
+    amount = amount + 10
+    return amount
+
+mcfun main:
+    var #price = 50
+    var #adjusted = addTenLocally(#price)
+    /tellraw @a {{["Returned: ", text(#adjusted), ", price: ", text(#price)]}}

@@ -1,0 +1,5 @@
+Definition: For any vector xs : List Int, sumSlice(xs) = fold(+, 0, xs).
+Definition: Let updated = append([10, 20, 30], 40).
+
+Theorem: sumSlice([10, 20, 30]) = 60 and sumSlice(updated) = 100.
+Proof: By definition without mutable pointers.

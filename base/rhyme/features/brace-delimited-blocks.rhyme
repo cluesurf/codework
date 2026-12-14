@@ -1,0 +1,10 @@
+fn clamp(value, low, high) {
+  if (value < low) {
+    return low
+  }
+  if (value > high) {
+    return high
+  }
+  return value
+}
+clamp(12, 0, 10)

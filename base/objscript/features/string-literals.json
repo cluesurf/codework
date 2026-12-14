@@ -1,0 +1,11 @@
+{
+  "objscript": "0.2",
+  "description": "Quoted string literal with escaped quote and newline",
+  "returns": "json",
+  "body": [
+    { "let": "greeting", "value": "Hello, \"world\"\n" },
+    { "let": "endsWithLf", "value": { "call": "str/ends_with", "args": { "text": { "ref": "greeting" }, "suffix": "\n" } } },
+    { "let": "length", "value": { "call": "str/len", "args": { "text": { "ref": "greeting" } } } },
+    { "return": { "obj": { "greeting": { "ref": "greeting" }, "length": { "ref": "length" }, "endsWithLf": { "ref": "endsWithLf" } } } }
+  ]
+}

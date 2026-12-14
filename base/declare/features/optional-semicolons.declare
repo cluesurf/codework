@@ -1,0 +1,12 @@
+View SumPairView [
+    width = 220,
+    height = 48,
+
+    sumPair(a: number, b: number): number {
+        const left = a + 1
+        const right = b + 1
+        return left + right
+    },
+
+    Text [ x = center, y = center, text = { `${sumPair(4, 6)}` } ]
+]

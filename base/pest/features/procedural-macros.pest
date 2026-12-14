@@ -1,0 +1,7 @@
+// Compiled at build time by #[derive(Parser)] procedural macro over this grammar
+WHITESPACE = _{ " " | "\n" }
+ident = @{ ASCII_ALPHA ~ (ASCII_ALPHANUMERIC | "_")* }
+field = { ident ~ ":" ~ ident }
+point_struct = { "struct" ~ ident ~ "{" ~ field ~ ("," ~ field)* ~ "}" }
+
+file = { SOI ~ point_struct ~ EOI }

@@ -1,0 +1,11 @@
+INFIX$DEMO: DO;
+  DECLARE RESULT BYTE;
+
+  DIVIDES: PROCEDURE (A, B) BYTE;
+    DECLARE (A, B) WORD;
+    RETURN (B MOD A) = 0;
+  END DIVIDES;
+
+  /* Built-in word operators like MOD apply in infix position */
+  RESULT = ((12 MOD 3) = 0) AND DIVIDES(3, 12);
+END INFIX$DEMO;

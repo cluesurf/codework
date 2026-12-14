@@ -1,0 +1,8 @@
+function walkDistance meters
+  -- HyperTalk implicitly converts numbers and numeric strings
+  return (meters + 0) & "m"
+end walkDistance
+
+on testWalk
+  put walkDistance(5) into msg
+end testWalk

@@ -1,0 +1,7 @@
+% Anonymous wildcard _ discards the first component without binding a name
+pair("first", 42).
+
+second_value(Second) :-
+    pair(_, Second).
+
+?- second_value(Second).

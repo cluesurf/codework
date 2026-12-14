@@ -1,0 +1,16 @@
+%begin
+  %integerfn process(%integer ok1, ok2)
+    %integer status
+    status = 0
+    %if ok1 = 0 %then -> cleanup
+    %if ok2 = 0 %then -> cleanup
+    status = 1
+  cleanup:
+    printstring("cleaned")
+    newline
+    %result = status
+  %end
+
+  write(process(1, 0), 1)
+  newline
+%endofprogram

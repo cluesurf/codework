@@ -1,0 +1,16 @@
+type Platform = record
+  const clockTick: SignedInt
+end record
+
+type App(platform: Platform) = module
+  exports (Greeter)
+  type Greeter = module
+    exports (Timestamp)
+    imports (platform)
+    function Timestamp returns now: SignedInt =
+      imports (platform)
+    begin
+      now := platform.clockTick
+    end Timestamp
+  end Greeter
+end App

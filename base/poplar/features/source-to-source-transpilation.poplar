@@ -1,0 +1,9 @@
+namespace transpiler
+
+fun greet(name: str) -> str:
+    return "Hello, {{name}}!"
+
+// Compiles into data/transpiler/function/load.mcfunction
+mcfun load:
+    var message = greet("Ada")
+    /tellraw @a {{text(message)}}

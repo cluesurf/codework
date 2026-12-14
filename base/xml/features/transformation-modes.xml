@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+  <xsl:template match="/">
+    <report>
+      <summary><xsl:apply-templates select="//person" mode="summary"/></summary>
+      <detail><xsl:apply-templates select="//person" mode="detail"/></detail>
+    </report>
+  </xsl:template>
+  <xsl:template match="person" mode="summary">
+    <xsl:value-of select="@name"/>
+  </xsl:template>
+  <xsl:template match="person" mode="detail">
+    <xsl:value-of select="concat(@name, ' (', @role, ')')"/>
+  </xsl:template>
+</xsl:stylesheet>

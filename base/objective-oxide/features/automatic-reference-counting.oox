@@ -1,0 +1,19 @@
+class TrackedBuffer {
+    var label: String;
+
+    init label: String {
+        self.label = label;
+    }
+
+    deinit {
+        println("released:" + self.label);
+    }
+}
+
+fn main() {
+    let mut first: Option<TrackedBuffer> = Some(TrackedBuffer label: "alpha");
+    let mut second = first;
+    first = None;
+    // Object stays alive until second releases the final reference
+    second = None;
+}

@@ -1,0 +1,10 @@
+#include "Halide.h"
+using namespace Halide;
+
+Func saturating_ops(Func a, Func b) {
+    Var x("x");
+    Func sat_add("sat_add"), sat_sub("sat_sub");
+    sat_add(x) = saturating_cast<uint8_t>(cast<int16_t>(a(x)) + cast<int16_t>(b(x))); // 250 +| 20 = 255
+    sat_sub(x) = saturating_cast<uint8_t>(cast<int16_t>(a(x)) - cast<int16_t>(b(x))); // 5 -| 12 = 0
+    return sat_add;
+}

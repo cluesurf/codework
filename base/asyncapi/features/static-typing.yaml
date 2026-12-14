@@ -1,0 +1,17 @@
+asyncapi: 3.0.0
+info:
+  title: Line Total Events
+  version: 1.0.0
+channels:
+  lineTotal:
+    address: billing/line-total
+    messages:
+      request:
+        payload:
+          type: object
+          required: [unitPrice, quantity]
+          properties:
+            unitPrice: { type: integer, example: 15 }
+            quantity: { type: integer, example: 3 }
+      result:
+        payload: { type: integer, example: 45 }

@@ -1,0 +1,6 @@
+PROC build.greeting (INT length, BYTE last.byte)
+  VAL []BYTE greeting IS "Hello, *"world*"*n":
+  SEQ
+    length := SIZE greeting
+    last.byte := greeting[length - 1]
+:

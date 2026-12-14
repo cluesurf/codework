@@ -1,0 +1,5 @@
+.greeting::before {
+  --greeting: "Hello, \"world\"\A";
+  content: var(--greeting);
+  white-space: pre;
+}

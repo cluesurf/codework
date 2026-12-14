@@ -1,0 +1,7 @@
+small : Int8 = i32_to_i8 127
+port : Word16 = i32_to_w16 65535
+counter : Int64 = i32_to_i64 1000000 * i32_to_i64 1000000
+-- Fixed bit widths: Int8 (1 byte), Word16 (2 bytes), Int64 (8 bytes).
+byteWidths = (1, 2, 8)
+
+(small, port, counter, byteWidths)

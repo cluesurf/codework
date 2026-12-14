@@ -1,0 +1,16 @@
+{curl 8.0 applet}
+
+{define-class public open Animal
+    {method public open {sound}:String {return "..."}}
+}
+{define-class public Dog {inherits Animal}
+    {method public open {sound}:String {return "woof"}}
+}
+{define-class public Cat {inherits Animal}
+    {method public open {sound}:String {return "meow"}}
+}
+
+{let pets:{Array-of Animal} = {{Array-of Animal} {Dog}, {Cat}}}
+{let sounds:{Array-of String} = {{Array-of String}}}
+{for pet in pets do {sounds.append {pet.sound}}}
+{text {value sounds[0]}, {value sounds[1]}}

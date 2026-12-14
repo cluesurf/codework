@@ -1,0 +1,6 @@
+! String literal with escaped quotes ("") and trailing line feed
+LET greeting$ = "Hello, ""world""" & CHR$(10)
+LET last_code = ORD(greeting$[LEN(greeting$):LEN(greeting$)])
+PRINT greeting$;
+PRINT "length="; LEN(greeting$); " ends_with_lf="; last_code
+END

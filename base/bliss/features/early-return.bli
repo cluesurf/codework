@@ -1,0 +1,12 @@
+MODULE early_ret_mod (IDENT = '1.0') =
+BEGIN
+  GLOBAL ROUTINE first_even (nums, count) =
+  BEGIN
+    MAP nums : REF VECTOR;
+    INCR i FROM 0 TO .count - 1 DO
+      IF (.nums[.i] MOD 2) EQL 0
+      THEN RETURN .nums[.i];
+    -1
+  END;
+END
+ELUDOM

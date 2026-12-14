@@ -1,0 +1,13 @@
+syntax = "proto3";
+package math.v1;
+
+;
+
+message SumNonZeroRequest {
+  repeated int32 items = 1;
+  ;
+}
+
+message SumNonZeroResponse {
+  int32 total = 1;
+}

@@ -1,0 +1,12 @@
+// Distinct named Gooo domain types prevent mixing Customer into Account
+entity Account { id: Integer }
+entity Customer { id: Integer }
+
+activity CloseAccount(Account) -> Integer
+  computes "return account.id"
+  assembling {
+    choice "nominal-check" type_guard at "1"
+      intent "Accept Account(1) and reject Customer(1) by nominal type name."
+    case "Account(1)" -> "1"
+    attempts "2"
+}

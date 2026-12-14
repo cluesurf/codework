@@ -1,0 +1,10 @@
+services:
+  geometry:
+    image: alpine:3.20
+    cpus: 2.5
+    labels:
+      radius: 2.5
+      circle_area: 19.634954084936208
+      overflow_value: .inf
+      indeterminate_value: .nan
+    command: ["echo", "19.634954084936208"]

@@ -1,0 +1,10 @@
+namespace Text;
+
+attribute "greeting";
+
+table Banner (greeting: "Hello, \"world\"\n") {
+  message: string;
+}
+
+file_identifier "GRTN";
+root_type Banner;

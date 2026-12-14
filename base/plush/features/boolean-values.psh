@@ -1,0 +1,6 @@
+let is_ready = true;
+let has_error = false;
+let ok = is_ready && !has_error;
+let failed = !is_ready || has_error;
+$assert(ok == true && failed == false);
+$println(ok.to_s() + ", " + failed.to_s());

@@ -1,0 +1,10 @@
+# Declares a workload scaling policy that doubles the base replica count
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: double-value
+spec:
+  replicas: 4 # 2 * n for base n = 2
+  selector:
+    matchLabels:
+      app: double-value

@@ -1,0 +1,8 @@
+; Sandbox permits SYS_openat (257) on ./config.json; denies SYS_socket (41)
+0000: b8 01 01 00 00       ; mov eax, 257          ; SYS_openat (allowed)
+0005: bf 9c ff ff ff       ; mov edi, -100         ; AT_FDCWD
+000a: 48 8d 35 05 00 00 00 ; lea rsi, [rip+5]      ; "./config.json"
+0011: 31 d2                ; xor edx, edx          ; O_RDONLY
+0013: 0f 05                ; syscall               ; succeeds under allow-read
+0015: c3                   ; ret                   ; network syscall denied
+0016: 2e 2f 63 6f 6e 66 69 67 2e 6a 73 6f 6e 00    ; "./config.json\0"

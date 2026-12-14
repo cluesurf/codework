@@ -1,0 +1,6 @@
+let factorial (n : Nat) : Nat
+  factorial n <= rec n {
+    factorial zero => suc zero
+    factorial (suc k) => mult (suc k) (factorial k)
+  }
+-- factorial 5 reduces to 120

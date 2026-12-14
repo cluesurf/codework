@@ -1,0 +1,8 @@
+(: Curly braces delimit function bodies and JSON object constructors :)
+declare function local:clamp($value as integer, $low as integer, $high as integer) as integer {
+  if ($value lt $low) then $low
+  else if ($value gt $high) then $high
+  else $value
+};
+
+{ "clamped": local:clamp(15, 0, 10) }

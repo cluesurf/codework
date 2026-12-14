@@ -1,0 +1,10 @@
+function %wrapping_u8() -> i8, i8 fast {
+block0:
+    v0 = iconst.i8 250
+    v1 = iconst.i8 10
+    v2 = iadd v0, v1
+    v3 = iconst.i8 2
+    v4 = iconst.i8 5
+    v5 = isub v3, v4
+    return v2, v5
+}

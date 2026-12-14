@@ -1,0 +1,10 @@
+import CompactStandardLibrary;
+
+// Bounded 8-step loop unrolls into a verified finite ZK circuit; unbounded while loops are rejected
+export pure circuit filterPacket(header: Vector<8, Uint<8>>): Uint<16> {
+  let checksum: Uint<16> = 0;
+  for (const i of 0..8) {
+    checksum = (checksum + header[i]) as Uint<16>;
+  }
+  return checksum;
+}

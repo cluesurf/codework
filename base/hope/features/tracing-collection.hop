@@ -1,0 +1,13 @@
+data node == leaf (list char) ++ link (list char # node);
+
+dec head_name : node -> list char;
+--- head_name (leaf (name)) <= name;
+--- head_name (link (name, _)) <= name;
+
+! Reachable chain survives tracing GC while unreachable local cycle is reclaimed
+dec run_graph : list char;
+--- run_graph <=
+  let head == link ("head", link ("middle", leaf ("tail"))) in
+  let _ == (orphan_a where orphan_a == link ("a", orphan_b)
+                     where orphan_b == link ("b", orphan_a)) in
+  head_name (head);

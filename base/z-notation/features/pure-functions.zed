@@ -1,0 +1,6 @@
+% All Z functions are pure mathematical relations with zero I/O or mutation.
+\begin{axdef}
+  squareSum : \num \cross \num \fun \num
+\where
+  \forall a, b : \num @ squareSum(a, b) = a * a + b * b
+\end{axdef}

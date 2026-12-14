@@ -1,0 +1,9 @@
+define  squares
+        integer i, total
+unit    sumSquares
+calc    total := 0
+do      addSquare, i := 1, 5, 1
+show    total
+
+unit    addSquare
+calc    total := total + i * i

@@ -1,0 +1,8 @@
+\ Formal parameters receive copies so caller bindings stay unchanged
+HOW TO RETURN add.ten.locally amount:
+  PUT amount + 10 IN amount
+  RETURN amount
+
+PUT 50 IN price
+PUT add.ten.locally price IN updated
+WRITE updated, price /

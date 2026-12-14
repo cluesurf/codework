@@ -1,0 +1,18 @@
+fn addOne(x: Int) -> Int {
+    return x + 1;
+}
+
+fn square(x: Int) -> Int {
+    return x * x;
+}
+
+fn main() {
+    let ops: List<Function> = [addOne, square];
+    let mut value = 3;
+    let mut index = 0;
+    while index < ops.length {
+        value = ops[index](value);
+        index = index + 1;
+    }
+    println(value);
+}

@@ -1,0 +1,13 @@
+openapi: 3.1.0
+info:
+  title: Fixed Width Integers API
+  version: 1.0.0
+components:
+  schemas:
+    WidthSamples:
+      type: object
+      required: [small, port, counter]
+      properties:
+        small: { type: integer, format: int8, minimum: -128, maximum: 127, example: 127 }
+        port: { type: integer, format: uint16, minimum: 0, maximum: 65535, example: 65535 }
+        counter: { type: integer, format: int64, example: 1000000000000 }

@@ -1,0 +1,15 @@
+services:
+  summary:
+    image: alpine:3.20
+    command: ["sh", "-c", "echo '{\"rows\":3}' > /work/summary.json"]
+    volumes: ["build-data:/work"]
+  report:
+    image: alpine:3.20
+    depends_on:
+      summary:
+        condition: service_completed_successfully
+    command: ["sh", "-c", "cat /work/summary.json > /work/report.html"]
+    volumes: ["build-data:/work"]
+
+volumes:
+  build-data:

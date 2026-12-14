@@ -1,0 +1,22 @@
+=encoding UTF-8
+
+=head1 PURE SPECIFICATION
+
+=head2 normalize_name($s)
+
+Pod markup exposes no ambient I/O, clock, or filesystem primitives.
+Formatting produces identical output from identical source text.
+
+=over 4
+
+=item Input
+
+C<" Ada ">
+
+=item Output
+
+C<"Ada">
+
+=back
+
+=cut

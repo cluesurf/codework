@@ -1,0 +1,6 @@
+0010 isReady := TRUE
+0020 hasError := FALSE
+0030 canProceed := isReady AND NOT hasError
+0040 blocked := NOT isReady OR hasError
+0050 PRINT canProceed; " "; blocked
+0060 END

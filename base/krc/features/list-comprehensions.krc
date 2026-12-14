@@ -1,0 +1,3 @@
+|| ZF list comprehension over 1..10 keeping even numbers and squaring each
+evenSquares = [x * x; x <- [1..10]; x % 2 = 0]
+count = #evenSquares

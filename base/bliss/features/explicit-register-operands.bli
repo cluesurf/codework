@@ -1,0 +1,12 @@
+MODULE reg_mod (IDENT = '1.0') =
+BEGIN
+  LINKAGE reg_pair = CALL (REGISTER = 0, REGISTER = 1) : LINKAGE_REGS(0, 0, 0);
+
+  GLOBAL ROUTINE add_registers (a, b) : reg_pair =
+  BEGIN
+    REGISTER r0 = 0, r1 = 1;
+    r0 = .r0 + .r1;
+    .r0
+  END;
+END
+ELUDOM

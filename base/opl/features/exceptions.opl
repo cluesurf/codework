@@ -1,0 +1,19 @@
+PROC parsePositive&:(text$)
+  LOCAL value&
+  value& = VAL(text$)
+  IF value& <= 0
+    RAISE -2
+  ENDIF
+  RETURN value&
+ENDP
+
+PROC safeParse&:(text$)
+  LOCAL result&
+  ONERR fail
+  result& = parsePositive&:(text$)
+  ONERR OFF
+  RETURN result&
+fail::
+  ONERR OFF
+  RETURN 0
+ENDP

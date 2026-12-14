@@ -1,0 +1,17 @@
+fn safeDivides(divisor: int, dividend: int) -> bool
+{
+    divisor != 0 && (dividend % divisor == 0)
+}
+
+fn probeSideEffect(count: int) -> bool
+{
+    print("probed ${count + 1}")
+    false
+}
+
+fn main()
+{
+    a = safeDivides(0, 10)
+    b = true || probeSideEffect(0)
+    print("${a} ${b}")
+}

@@ -1,0 +1,16 @@
+SignClassifierModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+  SignLabel ::= ENUMERATED {
+    positive (1),
+    zero     (0),
+    negative (-1)
+  }
+
+  SignReport ::= SEQUENCE {
+    input INTEGER,
+    label SignLabel
+  }
+
+  positiveCase SignReport ::= { input 7, label positive }
+  zeroCase     SignReport ::= { input 0, label zero }
+  negativeCase SignReport ::= { input -3, label negative }
+END

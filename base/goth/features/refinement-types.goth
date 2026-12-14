@@ -1,0 +1,7 @@
+# NonZero refinement enforced via predicate contract on divisor
+╭─ divide : I64 → I64 → I64
+│ ⊢ ₀ ≠ 0
+╰─ ₁ ÷ ₀
+
+╭─ main : () → I64
+╰─ divide 20 4  # 5; divide 20 0 violates the nonzero refinement

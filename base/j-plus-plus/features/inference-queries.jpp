@@ -1,0 +1,22 @@
+let worlds = [
+    {a: true, b: true},
+    {a: true, b: false},
+    {a: false, b: true},
+    {a: false, b: false}
+];
+
+fn count_worlds(ws, idx, matched, a_true) {
+    if idx >= len(ws) {
+        {p_true: a_true / matched, p_false: (matched - a_true) / matched}
+    } else {
+        let w = ws[idx];
+        if w.a || w.b {
+            let next_a = if w.a { a_true + 1.0 } else { a_true };
+            count_worlds(ws, idx + 1, matched + 1.0, next_a)
+        } else {
+            count_worlds(ws, idx + 1, matched, a_true)
+        }
+    }
+}
+
+count_worlds(worlds, 0, 0.0, 0.0)

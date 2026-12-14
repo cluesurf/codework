@@ -1,0 +1,18 @@
+#alphabet<en>
+c BankAccount {
+  12 owner
+  int balance
+  m init(12 owner, int balance) {
+    this.owner = owner
+    this.balance = balance
+  }
+  m int deposit(int amount) {
+    this.balance = this.balance + amount
+    r this.balance
+  }
+}
+
+15 ada = n BankAccount("Ada", 100)
+15 lin = n BankAccount("Lin", 200)
+z.o(ada.deposit(50))
+z.o(lin.balance)

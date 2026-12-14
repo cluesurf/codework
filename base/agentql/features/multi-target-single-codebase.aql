@@ -1,0 +1,6 @@
+# One .aql query runs unchanged across Python and JavaScript SDKs
+{
+  greet(name: "Ada") {
+    message(formatted as "Hello, <name>!")
+  }
+}

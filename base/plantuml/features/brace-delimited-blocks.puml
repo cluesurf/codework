@@ -1,0 +1,13 @@
+@startuml
+package "clamp(value, low, high)" {
+  rectangle "value < low" as LowBranch {
+    card "return low"
+  }
+  rectangle "value > high" as HighBranch {
+    card "return high"
+  }
+  rectangle "otherwise" as InRange {
+    card "return value"
+  }
+}
+@enduml

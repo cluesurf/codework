@@ -1,0 +1,12 @@
+# Parametric element types preserve static checking across integer and text lists.
+define function first_or_default of T taking items as list of T, fallback as T returning T:
+  if length of items is equal to 0 then
+    return fallback.
+  end.
+  return first of items.
+end.
+
+let nums be a list of 10, 20.
+let empty_words be an empty list of text.
+assert invoke first_or_default to (nums, 0) is equal to 10.
+assert invoke first_or_default to (empty_words, "none") is equal to "none".

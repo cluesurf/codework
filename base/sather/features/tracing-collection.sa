@@ -1,0 +1,22 @@
+-- Sather uses a tracing collector (Boehm GC) that reclaims unreachable cycles
+class NODE is
+   attr label: STR;
+   attr next: NODE;
+   create(l: STR): SAME is res ::= new; res.label := l; return res; end;
+end;
+
+class MAIN is
+   make_orphan_cycle is
+      a: NODE := #("orphanA");
+      b: NODE := #("orphanB");
+      a.next := b; b.next := a;
+   end;
+
+   main is
+      head: NODE := #("head");
+      head.next := #("middle");
+      head.next.next := #("tail");
+      make_orphan_cycle;
+      #OUT + head.label + "->" + head.next.next.label + "\n";
+   end;
+end;

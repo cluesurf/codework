@@ -1,0 +1,16 @@
+asyncapi: 3.0.0
+info:
+  title: Nickname Events
+  version: 1.0.0
+channels:
+  nickLookup:
+    address: users/nick-lookup
+    messages:
+      nickReply:
+        payload:
+          type: object
+          required: [id, nickname, length]
+          properties:
+            id: { type: integer, examples: [1, 9] }
+            nickname: { type: [string, "null"], examples: [ada, null] }
+            length: { type: integer, minimum: 0, examples: [3, 0] }

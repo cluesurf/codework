@@ -1,0 +1,9 @@
+function countDigits n
+  put 0 into digits
+  repeat
+    put n div 10 into n
+    add 1 to digits
+    if n = 0 then exit repeat
+  end repeat
+  return digits
+end countDigits

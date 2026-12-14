@@ -1,0 +1,7 @@
+let apply_twice = fn value -> fn (fn value)
+let add_three = x -> x + 3
+
+from [{ start = 4 }]
+select {
+  result = apply_twice add_three start,
+}

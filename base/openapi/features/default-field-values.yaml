@@ -1,0 +1,14 @@
+openapi: 3.1.0
+info:
+  title: Server Options API
+  version: 1.0.0
+components:
+  schemas:
+    ServerOptions:
+      type: object
+      properties:
+        host: { type: string, default: localhost }
+        port: { type: integer, default: 8080 }
+        tls: { type: boolean, default: false }
+      example:
+        port: 9000

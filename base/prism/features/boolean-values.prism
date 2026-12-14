@@ -1,0 +1,12 @@
+dtmc
+
+const bool isReady = true;
+const bool hasError = false;
+formula canRun = isReady & !hasError;
+formula isBlocked = !isReady | hasError;
+
+// Integers like 1 cannot appear where bool is expected
+module flags
+  ok : bool init canRun;
+  err : bool init isBlocked;
+endmodule

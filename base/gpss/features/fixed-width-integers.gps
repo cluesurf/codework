@@ -1,0 +1,9 @@
+* Fixed-width byte (XB), halfword (XH), and fullword (XF) savevalues
+         SIMULATE
+         INITIAL   XB$SMALL,127
+         INITIAL   XH$PORT,32767
+         INITIAL   XF$COUNTER,1000000000
+         GENERATE  1
+         TERMINATE 1
+         START     1
+         END

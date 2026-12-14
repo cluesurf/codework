@@ -1,0 +1,4 @@
+# Valid invoice {"id": "inv-1", "items": [10, 25]} vs invalid invoice
+82 a2 6964 a5 696e762d31         # valid: required string "id" = "inv-1"
+   a5 6974656d73 92 0a 19        # valid: numeric array "items" = [10, 25]
+81 a5 6974656d73 91 a3 626164    # invalid: missing "id" and string item "bad"

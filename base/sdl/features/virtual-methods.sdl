@@ -1,0 +1,20 @@
+object type Animal;
+  virtual procedure Sound;
+    returns Charstring;
+    start; return '...';
+  endprocedure Sound;
+endobject type Animal;
+
+object type Dog inherits Animal;
+  redefined procedure Sound;
+    returns Charstring;
+    start; return 'woof';
+  endprocedure Sound;
+endobject type Dog;
+
+object type Cat inherits Animal;
+  redefined procedure Sound;
+    returns Charstring;
+    start; return 'meow';
+  endprocedure Sound;
+endobject type Cat;

@@ -1,0 +1,7 @@
+% JCircus transpiles Circus specifications to executable Java/C code.
+\begin{circus}
+  \circchannel~req, res : \seq \CHAR \\
+  \circprocess~Greeter \circdef \circbegin
+    \circspot req?name \then res!("Hello, " \cat name \cat "!") \then \Skip
+  \circend
+\end{circus}

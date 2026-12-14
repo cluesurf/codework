@@ -1,0 +1,6 @@
+syntax = "proto3";
+package grading.v1;
+
+message Scoreboard {
+  map<string, int32> scores = 1;
+}

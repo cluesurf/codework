@@ -1,0 +1,11 @@
+* Mutable Variable Assignment
+#+NAME: score-update
+#+BEGIN_SRC emacs-lisp
+(let ((score 10))
+  (setq score (+ score 15))
+  (setq score 40)
+  score)
+#+END_SRC
+
+#+RESULTS: score-update
+: 40

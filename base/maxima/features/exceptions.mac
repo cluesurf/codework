@@ -1,0 +1,11 @@
+parse_positive(text) := block(
+    [n : parse_string(text)],
+    if not integerp(n) or n <= 0 then throw("non-positive") else n
+);
+
+safe_parse(text) := block(
+    [res : catch(parse_positive(text))],
+    if stringp(res) then 0 else res
+);
+
+disp(safe_parse("-4"), safe_parse("12"));

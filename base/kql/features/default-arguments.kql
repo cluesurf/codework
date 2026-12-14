@@ -1,0 +1,6 @@
+let greet = (name: string, punctuation: string = "!") {
+    strcat("Hello, ", name, punctuation)
+};
+print
+    DefaultCall = greet("Ada"),
+    CustomCall = greet("Ada", "?")

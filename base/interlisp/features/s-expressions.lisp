@@ -1,0 +1,7 @@
+(DEFINEQ
+  (FACTORIAL (LAMBDA (N)
+    (COND
+      ((ILEQ N 1) 1)
+      (T (ITIMES N (FACTORIAL (IDIFFERENCE N 1))))))))
+
+(PRINT (FACTORIAL 5))

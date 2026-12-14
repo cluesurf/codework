@@ -1,0 +1,10 @@
+PROC swap.values (INT left, INT right)
+  left, right := right, left
+:
+
+PROC demo (INT alpha, INT beta)
+  SEQ
+    alpha := 10
+    beta := 25
+    swap.values (alpha, beta)
+:

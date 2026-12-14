@@ -1,0 +1,13 @@
+# Store operations as node values and apply in sequence
+node AddOne
+  input x = 3
+  output value = x + 1
+
+node Square
+  input x = 4
+  output value = x * x
+
+node ApplyPipeline
+  steps = [AddOne, Square]
+  output step1 = apply(steps[0], 3)
+  output step2 = apply(steps[1], step1)

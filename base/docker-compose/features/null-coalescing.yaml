@@ -1,0 +1,7 @@
+services:
+  gateway:
+    image: alpine:3.20
+    environment:
+      # Uses 30 when TIMEOUT is unset, while preserving explicit 0
+      TIMEOUT_SECONDS: "${TIMEOUT-30}"
+    command: ["sh", "-c", "echo $TIMEOUT_SECONDS"]

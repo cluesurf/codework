@@ -1,0 +1,21 @@
+MODULE bitfield_mod (IDENT = '1.0') =
+BEGIN
+  FIELD packet_fields = SET
+    pkt_version  = [0, 0, 3, 0],
+    pkt_priority = [0, 3, 2, 0],
+    pkt_active   = [0, 5, 1, 0]
+  TES;
+
+  GLOBAL ROUTINE test_packet =
+  BEGIN
+    LOCAL flags : BLOCK[1, BYTE] FIELD(packet_fields);
+    flags[pkt_version] = 5;
+    flags[pkt_priority] = 3;
+    flags[pkt_active] = 1;
+    (.flags[pkt_version] EQL 5) AND
+    (.flags[pkt_priority] EQL 3) AND
+    (.flags[pkt_active] EQL 1) AND
+    (%ALLOCATION(flags) EQL 1)
+  END;
+END
+ELUDOM

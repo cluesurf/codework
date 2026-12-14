@@ -1,0 +1,10 @@
+// LabVIEW G Cluster Type Def (.ctl): immutable Book record
+TypeDef Cluster Book {
+    String title;
+    I32 pages;
+}
+
+Book book = BundleByName(Book, title = "SICP", pages = 657);
+(String t, I32 p) = UnbundleByName(book, title, pages);
+Indicator(String) summary = FormatIntoString("%s (%d pages)", t, p);
+// "SICP (657 pages)"

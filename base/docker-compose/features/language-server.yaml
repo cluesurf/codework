@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/compose-spec/compose-spec/master/schema/compose-spec.json
+x-greet: &greet
+  image: alpine:3.20
+  environment:
+    NAME: "Ada"
+
+services:
+  hello:
+    <<: *greet
+    command: ["sh", "-c", "echo Hello, $NAME!"]

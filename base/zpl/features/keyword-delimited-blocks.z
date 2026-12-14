@@ -1,0 +1,17 @@
+program classify_sign;
+
+procedure classifySign(n : integer) : string;
+begin
+  if n > 0 then
+    return "positive";
+  elsif n < 0 then
+    return "negative";
+  else
+    return "zero";
+  end;
+end;
+
+procedure classify_sign();
+begin
+  writeln(classifySign(7), " ", classifySign(-3), " ", classifySign(0));
+end;

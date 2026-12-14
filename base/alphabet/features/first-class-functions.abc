@@ -1,0 +1,10 @@
+#alphabet<en>
+m int addOne(int x) { r x + 1 }
+m int square(int x) { r x * x }
+
+13 ops = [addOne, square]
+int value = 3
+l (fn : ops) {
+  value = fn(value)
+}
+z.o(value)

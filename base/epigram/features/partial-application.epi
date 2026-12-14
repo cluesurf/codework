@@ -1,0 +1,9 @@
+let formatTag (prefix : String) (text : String) : String
+  formatTag prefix text => appendStr prefix text
+
+let infoLog : String -> String
+  infoLog => formatTag "[info] "
+
+let message : String
+  message => infoLog "ready"
+-- evaluates to "[info] ready"

@@ -1,0 +1,14 @@
+function %saturating_u8() -> i8x16, i8x16 fast {
+block0:
+    v0 = iconst.i8 250
+    v1 = iconst.i8 20
+    v2 = splat.i8x16 v0
+    v3 = splat.i8x16 v1
+    v4 = uadd_sat v2, v3
+    v5 = iconst.i8 5
+    v6 = iconst.i8 12
+    v7 = splat.i8x16 v5
+    v8 = splat.i8x16 v6
+    v9 = usub_sat v7, v8
+    return v4, v9
+}

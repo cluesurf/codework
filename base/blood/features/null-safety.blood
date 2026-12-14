@@ -1,0 +1,13 @@
+fn find_city(code: Text) -> Option<Text> {
+    if code == "BKY" {
+        Some("Berkeley")
+    } else {
+        None
+    }
+}
+
+fn main() {
+    let known = find_city("BKY").unwrap_or("unknown")
+    let missing = find_city("ZZZ").unwrap_or("unknown")
+    assert(known == "Berkeley" && missing == "unknown")
+}

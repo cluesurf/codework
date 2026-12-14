@@ -1,0 +1,12 @@
+#!/usr/bin/env expect
+proc halvings {n} {
+    set steps 0
+    while {$n > 1} {
+        set n [expr {$n / 2}]
+        incr steps
+    }
+    return $steps
+}
+
+puts [halvings 1]
+puts [halvings 16]

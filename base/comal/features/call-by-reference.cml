@@ -1,0 +1,10 @@
+0010 alpha := 10
+0020 beta := 25
+0030 EXEC swapValues(alpha, beta)
+0040 PRINT alpha; " "; beta
+0050 END
+0060 PROC swapValues(REF left, REF right) CLOSED
+0070   temp := left
+0080   left := right
+0090   right := temp
+0100 ENDPROC swapValues

@@ -1,0 +1,22 @@
+-- `private attr` blocks direct external reads or writes outside SECRET_COUNTER
+class SECRET_COUNTER is
+   private attr count: INT;
+
+   create: SAME is
+      res: SAME := new;
+      res.count := 0;
+      return res;
+   end;
+
+   next: INT is
+      count := count + 1;
+      return count;
+   end;
+end;
+
+class MAIN is
+   main is
+      c: SECRET_COUNTER := #;
+      #OUT + c.next + " " + c.next + "\n";
+   end;
+end;

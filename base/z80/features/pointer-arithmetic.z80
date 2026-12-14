@@ -1,0 +1,17 @@
+; 16-bit elements: read *(ptr + 2) into BC and compute (ptr + 3) - ptr in HL
+test_ptr_arith:
+    ld hl, values
+    ld de, 4            ; 2 elements * 2 bytes
+    add hl, de
+    ld c, (hl)
+    inc hl
+    ld b, (hl)          ; BC = 30
+    ld hl, values + 6   ; ptr + 3 elements
+    ld de, values
+    or a
+    sbc hl, de
+    srl h
+    rr l                ; HL = 3 elements
+    ret
+
+values: dw 10, 20, 30, 40

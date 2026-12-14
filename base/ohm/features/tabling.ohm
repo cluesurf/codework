@@ -1,0 +1,7 @@
+// Left-recursive reachability terminates via Ohm packrat memoization
+CyclicReach {
+  Reach
+    = Reach "->" Node  -- step
+    | Node             -- base
+  Node = "a" | "b" | "c"
+}

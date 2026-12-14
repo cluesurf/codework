@@ -1,0 +1,14 @@
+#alphabet<en>
+m 12 classifyScore(int score) {
+  q (score) {
+    100: r "perfect"
+    80..99: r "strong"
+    60..79: r "passing"
+    _: r "retry"
+  }
+}
+
+z.o(classifyScore(100))
+z.o(classifyScore(88))
+z.o(classifyScore(65))
+z.o(classifyScore(42))

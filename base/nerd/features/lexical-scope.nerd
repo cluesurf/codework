@@ -1,0 +1,14 @@
+let base 10
+
+fn addBase x
+  ret x plus base
+done
+
+fn runCaller
+  let base 100
+  ret call addBase 5
+done
+
+fn main
+  out call runCaller
+done

@@ -1,0 +1,8 @@
+$ENTRY Go {
+    = <Prout <AddPeano (S (S Zero)) (S Zero)>>;
+}
+
+AddPeano {
+    Zero t.Y = t.Y;
+    (S t.X) t.Y = (S <AddPeano t.X t.Y>);
+}

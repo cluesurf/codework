@@ -1,0 +1,9 @@
+{{#*inline "greet"}}
+  {{#if name}}
+    Hello, {{name}}!
+  {{else}}
+    Hello, guest!
+  {{/if}}
+{{/inline}}
+
+<p>{{> greet name="Ada"}}</p>

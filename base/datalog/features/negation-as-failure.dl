@@ -1,0 +1,12 @@
+% Negation as failure succeeds when the negated predicate has no proof
+bird(robin).
+bird(penguin).
+flightless(penguin).
+
+can_fly(X) :-
+    bird(X),
+    not flightless(X).
+
+% Succeeds for robin and fails for penguin
+?- can_fly(robin).
+?- can_fly(penguin).

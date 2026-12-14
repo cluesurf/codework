@@ -1,0 +1,17 @@
+var parsePositive = function(text) {
+    var n = $int(text);
+    if (n == null || n <= 0) {
+        $throw("must be positive");
+    }
+    return n;
+};
+
+var safeParse = function(text) {
+    try {
+        return parsePositive(text);
+    } catch e {
+        return 0;
+    }
+};
+
+$print(safeParse("-4"), " ", safeParse("12"), "\n");

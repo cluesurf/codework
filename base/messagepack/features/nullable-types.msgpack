@@ -1,0 +1,4 @@
+# Binary layout (hex) for [findNick(1), findNick(9)] -> ["ada", nil]
+92                # fixarray (2 elements)
+  a3 616461       # fixstr "ada" (length 3)
+  c0              # nil (absent value; caller checks 0xc0 before length)

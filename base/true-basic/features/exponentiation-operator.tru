@@ -1,0 +1,8 @@
+! True BASIC ^ power operator precedence and grouping
+LET right_grouped = 2 ^ (3 ^ 2)
+LET left_assoc = 2 ^ 3 ^ 2
+LET negated = -2 ^ 2
+PRINT "2^(3^2)="; right_grouped
+PRINT "2^3^2="; left_assoc
+PRINT "-2^2="; negated
+END

@@ -1,0 +1,8 @@
+def sumSlice {n} [Ix n] (xs: n=>Int) : Int =
+  sum xs
+
+(total, updated) = with_state [10, 20, 30] \vecRef.
+  s = sumSlice (get vecRef)
+  vecRef!0 := 99
+  s
+(total, updated)

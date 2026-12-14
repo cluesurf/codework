@@ -1,0 +1,8 @@
+fn positive_ratio(numerator: scalar, denominator: scalar) -> scalar {
+    assert(denominator > 0.0);
+    return numerator / denominator;
+}
+
+fn run_ratio() -> scalar {
+    return positive_ratio(12.0, 4.0); // 3.0
+}

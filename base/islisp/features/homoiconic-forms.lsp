@@ -1,0 +1,7 @@
+(let* ((form '(+ 2 3))
+       (op (car form))
+       (args (cdr form))
+       (transformed (cons '* args))
+       (result (apply (if (eq (car transformed) '*) (function *) (function +))
+                      (cdr transformed))))
+  (format (standard-output) "op=~A form=~S result=~D~%" op transformed result))

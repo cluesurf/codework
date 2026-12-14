@@ -1,0 +1,6 @@
+{
+  user_profile {
+    nickname(nullable string, null when absent)
+    display_name(nickname when present, otherwise "guest")
+  }
+}

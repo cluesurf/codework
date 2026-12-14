@@ -1,0 +1,13 @@
+/* Nested cascade layer submodule math.test inside math */
+@layer math {
+  .square-op {
+    --square-result: calc(var(--x) * var(--x));
+  }
+}
+
+@layer math.test {
+  .square-op[data-test="true"] {
+    --x: 5;
+    --expected: 25;
+  }
+}

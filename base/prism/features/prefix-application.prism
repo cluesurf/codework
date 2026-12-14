@@ -1,0 +1,14 @@
+dtmc
+
+const int a = 3;
+const int b = 4;
+const int c = 5;
+
+// Prefix built-in function calls compose without precedence ambiguity
+formula sumAB = func(min, a + b, a + b);
+formula computeScaled = func(max, sumAB * c, 0);
+
+module scaled
+  result : [0..100] init 0;
+  [] result = 0 -> (result' = computeScaled);
+endmodule

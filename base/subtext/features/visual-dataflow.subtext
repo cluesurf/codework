@@ -1,0 +1,8 @@
+# Parallel Add and Multiply nodes wired into Subtract
+node ArithmeticFlow
+  input a = 6
+  input b = 4
+  node add = a + b
+  node multiply = a * b
+  node subtract = multiply - add
+  output result = subtract

@@ -1,0 +1,21 @@
+{
+  "objscript": "0.2",
+  "description": "Arguments are passed by value so callee reassignment leaves caller unchanged",
+  "functions": {
+    "addTenLocally": {
+      "params": { "amount": "int" },
+      "returns": "int",
+      "body": [
+        { "let": "localAmount", "mut": true, "value": { "ref": "amount" } },
+        { "set": "localAmount", "value": { "op": "+", "left": { "ref": "localAmount" }, "right": 10 } },
+        { "return": { "ref": "localAmount" } }
+      ]
+    }
+  },
+  "returns": "json",
+  "body": [
+    { "let": "price", "value": 50 },
+    { "let": "updated", "value": { "call": "addTenLocally", "args": { "amount": { "ref": "price" } } } },
+    { "return": { "obj": { "returned": { "ref": "updated" }, "price": { "ref": "price" } } } }
+  ]
+}

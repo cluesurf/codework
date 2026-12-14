@@ -1,0 +1,10 @@
+apiVersion: example.io/v1
+kind: PricingRule
+metadata:
+  name: compute-net-total
+  labels:
+    rule-group: billing-engine
+spec:
+  gross-amount: 120
+  discount-amount: 15
+  net-total: 105

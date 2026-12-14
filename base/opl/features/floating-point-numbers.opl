@@ -1,0 +1,14 @@
+PROC circleArea:(radius)
+  RETURN 3.141592653589793 * radius * radius
+ENDP
+
+PROC main:
+  PRINT circleArea:(2.5)
+  ONERR fpErr
+  PRINT 1.0 / 0.0
+  ONERR OFF
+  RETURN
+fpErr::
+  ONERR OFF
+  PRINT "Floating-point trap:", ERR$(ERR)
+ENDP

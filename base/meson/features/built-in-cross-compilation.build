@@ -1,0 +1,6 @@
+project('hello', 'c', version : '0.1.0')
+# Configured via `meson setup build-linux --cross-file x86_64-linux.ini`
+# and `meson setup build-macos --cross-file aarch64-macos.ini`
+target_triplet = '@0@-@1@'.format(host_machine.cpu_family(), host_machine.system())
+message('Building hello for', target_triplet)
+executable('hello', 'src/hello.c')

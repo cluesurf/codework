@@ -1,0 +1,19 @@
+{curl 8.0 applet}
+
+{define-proc {parse-positive text:String}:int
+    {let parsed:int = {text.to-int}}
+    {if parsed <= 0 then
+        {throw {Exception "value must be positive"}}
+    }
+    {return parsed}
+}
+
+{define-proc {safe-parse text:String}:int
+    {try
+        {return {parse-positive text}}
+     catch err:Exception do
+        {return 0}
+    }
+}
+
+{text {value {safe-parse "-4"}}, {value {safe-parse "12"}}}

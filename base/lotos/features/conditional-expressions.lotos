@@ -1,0 +1,12 @@
+specification WeatherSpec [out] : noexit
+library Integer, String endlib
+behaviour
+  TierFor [out] (22)
+where
+  process TierFor [out] (temp : Int) : noexit :=
+    ([temp >= 30] -> exit("hot")
+     [] [temp >= 15 and temp < 30] -> exit("mild")
+     [] [temp < 15] -> exit("cold"))
+    >> accept tier : String in out !tier; stop
+  endproc
+endspec

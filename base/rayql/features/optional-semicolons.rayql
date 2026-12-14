@@ -1,0 +1,5 @@
+query sum_pair(a: int, b: int) -> int {
+  let left = a + 1
+  let right = b + 1
+  select left + right
+}

@@ -1,0 +1,18 @@
+=encoding UTF-8
+
+=head1 ADJUSTABLE DELIMITERS
+
+Pod widens angle-bracket delimiters so inner quotes, hashes,
+and angle brackets need no backslash escapes:
+
+=over 4
+
+=item C<quoted>
+
+C<< she said "it's #ok#" >>
+
+C<<< quoted => <she said "it's #ok#"> >>>
+
+=back
+
+=cut

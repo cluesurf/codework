@@ -1,0 +1,13 @@
+-- Mutable local variables update via `:=`
+class SCORE_DEMO is
+   compute_score: INT is
+      score: INT := 10;
+      score := score + 15;
+      score := 40;
+      return score;
+   end;
+
+   main is
+      #OUT + compute_score + "\n";
+   end;
+end;

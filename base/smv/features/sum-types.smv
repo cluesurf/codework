@@ -1,0 +1,14 @@
+MODULE main
+VAR
+  kind   : {circle, rectangle};
+  radius : 1..5;
+  width  : 1..5;
+  height : 1..5;
+DEFINE
+  -- Approximate integer area (pi ~= 3) branched exhaustively over tag
+  area :=
+    case
+      kind = circle    : 3 * radius * radius;
+      kind = rectangle : width * height;
+    esac;
+SPEC AG (kind = rectangle -> area = width * height)

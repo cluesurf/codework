@@ -1,0 +1,10 @@
+\begin{zed}
+  Shape ::= Circle \ldata \real \rdata | Rectangle \ldata \real \cross \real \rdata
+\end{zed}
+
+\begin{axdef}
+  area : Shape \fun \real
+\where
+  \forall r : \real @ area(Circle(r)) = 3.14159265 * r * r \\
+  \forall w, h : \real @ area(Rectangle(w, h)) = w * h
+\end{axdef}

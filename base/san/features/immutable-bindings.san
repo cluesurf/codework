@@ -1,0 +1,5 @@
+const port = 8080
+dec nextPort = port + 1
+// Reassigning with `flux port = 9090` is rejected because port is const
+stdout(port)
+stdout(nextPort)

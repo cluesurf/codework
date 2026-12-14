@@ -1,0 +1,20 @@
+-- Sather supports multiple code inclusion via `include` clauses
+class PRINTABLE is
+   print_label: STR is return "label"; end;
+end;
+
+class SERIALIZABLE is
+   to_bytes: ARRAY{INT} is return |1, 2|; end;
+end;
+
+class DOCUMENT is
+   include PRINTABLE;
+   include SERIALIZABLE;
+end;
+
+class MAIN is
+   main is
+      doc: DOCUMENT := #;
+      #OUT + doc.print_label + " " + doc.to_bytes.size + "\n";
+   end;
+end;

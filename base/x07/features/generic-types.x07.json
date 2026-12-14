@@ -1,0 +1,17 @@
+{
+  "schema_version": "x07.x07ast@0.4.0",
+  "kind": "entry",
+  "module_id": "main",
+  "imports": ["std.vec"],
+  "decls": [
+    {
+      "kind": "defn",
+      "name": "main.first_or_default",
+      "type_params": ["T"],
+      "params": [{ "name": "items", "ty": "vec<T>" }, { "name": "fallback", "ty": "T" }],
+      "result": "T",
+      "body": ["if", ["==", ["vec.len", "items"], 0], "fallback", ["vec.get", "items", 0]]
+    }
+  ],
+  "solve": ["tuple", ["main.first_or_default", ["vec.lit", 10, 20], 0], ["main.first_or_default", ["vec.lit"], "none"]]
+}

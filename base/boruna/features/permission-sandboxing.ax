@@ -1,0 +1,14 @@
+fn load_config() -> String !{fs_read} {
+    fs_read("./config.json")
+}
+
+fn fetch_remote() -> String !{net} {
+    http_get("https://example.com")
+}
+
+fn main() -> Result<String, String> !{fs_read, net} {
+    // Gateway policy grants fs_read(./config.json) and denies net
+    let config = load_config()
+    let _blocked = fetch_remote()
+    Ok(config)
+}

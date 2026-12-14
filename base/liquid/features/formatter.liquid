@@ -1,0 +1,6 @@
+{% assign name = 'Ada' %}
+{% if name != blank %}
+  <p>Hello, {{ name | escape }}!</p>
+{% else %}
+  <p>Hello, guest!</p>
+{% endif %}

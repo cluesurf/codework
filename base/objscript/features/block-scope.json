@@ -1,0 +1,14 @@
+{
+  "objscript": "0.2",
+  "description": "Nested block confines shadowed total binding to inner scope",
+  "returns": "int[]",
+  "body": [
+    { "let": "total", "value": 10 },
+    { "let": "innerTotal", "mut": true, "value": 0 },
+    { "block": [
+      { "let": "total", "value": 25 },
+      { "set": "innerTotal", "value": { "ref": "total" } }
+    ] },
+    { "return": [{ "ref": "innerTotal" }, { "ref": "total" }] }
+  ]
+}

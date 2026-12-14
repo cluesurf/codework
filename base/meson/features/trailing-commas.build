@@ -1,0 +1,15 @@
+colors = [
+  'red',
+  'green',
+  'blue',
+]
+joined = '-'.join([
+  'first',
+  'second',
+])
+message(
+  'joined:',
+  joined,
+)
+assert(colors.length() == 3)
+assert(joined == 'first-second')

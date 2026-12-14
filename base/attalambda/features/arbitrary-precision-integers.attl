@@ -1,0 +1,10 @@
+#lang attalambda
+
+(def pow base exp =
+  (if (eq exp 0) 1 (mul base (pow base (sub exp 1)))))
+
+(def factorial n =
+  (if (le n 1) 1 (mul n (factorial (sub n 1)))))
+
+(def two-100 = (pow 2 100))   ; 1267650600228229401496703205376
+(def fact-30 = (factorial 30)) ; 265252859812191058636308480000000

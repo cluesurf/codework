@@ -1,0 +1,10 @@
+#+TITLE: Billing API Reference
+#+OPTIONS: toc:t num:t
+#+EXPORT_FILE_NAME: billing-api.html
+
+* =addTax(price, rate)=
+  Computes total price including tax rate as a decimal fraction.
+
+#+BEGIN_SRC python :var price=100 :var rate=0.08
+return price * (1 + rate)
+#+END_SRC

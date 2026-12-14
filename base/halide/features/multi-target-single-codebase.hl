@@ -1,0 +1,11 @@
+#include "Halide.h"
+using namespace Halide;
+
+void build_multi_target() {
+    Param<int> scale("scale");
+    Var x("x");
+    Func pipeline("pipeline");
+    pipeline(x) = x * scale;
+    pipeline.compile_to_static_library("pipe_x86", {scale}, "pipe", Target("x86-64-linux"));
+    pipeline.compile_to_static_library("pipe_wasm", {scale}, "pipe", Target("wasm-32-wasmrt"));
+}

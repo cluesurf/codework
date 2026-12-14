@@ -1,0 +1,12 @@
+#include "Halide.h"
+using namespace Halide;
+
+Buffer<int> stencil_sum() {
+    Buffer<int> input(5);
+    for (int i = 0; i < 5; ++i) input(i) = i + 1;
+    Func padded = BoundaryConditions::constant_exterior(input, 0);
+    Var x("x");
+    Func out("out");
+    out(x) = padded(x - 1) + padded(x) + padded(x + 1);
+    return out.realize({5}); // [3, 6, 9, 12, 9]
+}

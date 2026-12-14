@@ -1,0 +1,14 @@
+fun add_one(x) {
+    return x + 1;
+}
+
+fun square(x) {
+    return x * x;
+}
+
+let ops = [add_one, square];
+let var value = 3;
+for (let var i = 0; i < ops.len; ++i) {
+    value = ops[i](value);
+}
+$println(value.to_s());

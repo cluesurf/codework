@@ -1,0 +1,5 @@
+#lang attalambda
+
+(def total = (mul 6 7))
+(stdout (string-append (int-to-string total) "\n"))
+; executes top-to-bottom without declaring a main function and prints 42

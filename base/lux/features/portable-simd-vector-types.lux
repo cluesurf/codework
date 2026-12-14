@@ -1,0 +1,5 @@
+fn add_four_lanes() -> vec4 {
+    let a: vec4 = vec4(1.0, 2.0, 3.0, 4.0);
+    let b: vec4 = vec4(5.0, 6.0, 7.0, 8.0);
+    return a + b; // vec4(6.0, 8.0, 10.0, 12.0)
+}

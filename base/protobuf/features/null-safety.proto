@@ -1,0 +1,15 @@
+syntax = "proto3";
+package directory.v1;
+
+message FindCityRequest {
+  string code = 1;
+}
+
+message FindCityResponse {
+  // Explicit presence forces callers to test has_city() before falling back to "unknown".
+  optional string city = 1;
+}
+
+service DirectoryService {
+  rpc FindCity(FindCityRequest) returns (FindCityResponse);
+}

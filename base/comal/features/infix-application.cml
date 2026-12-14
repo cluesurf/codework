@@ -1,0 +1,6 @@
+0010 // Infix MOD operator wrapped in a named predicate
+0020 PRINT divides(3, 12); " "; (12 MOD 3 = 0)
+0030 END
+0040 FUNC divides(a, b) CLOSED
+0050   RETURN b MOD a = 0
+0060 ENDFUNC divides

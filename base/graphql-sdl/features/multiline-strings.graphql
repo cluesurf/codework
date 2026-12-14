@@ -1,0 +1,8 @@
+type Query {
+  address(
+    value: String! = """
+    Line 1
+    Line 2
+    """
+  ): String!
+}

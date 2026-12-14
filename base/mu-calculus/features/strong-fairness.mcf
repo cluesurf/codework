@@ -1,0 +1,9 @@
+% Strong fairness SF(enter): infinitely-often enabled enter must occur
+mu Reach . (
+  in_cs ||
+  nu NoEnter . (
+    mu CanEnable . (<enter> true || [!enter] CanEnable) &&
+    [!enter] NoEnter
+  ) ||
+  [.] Reach
+)

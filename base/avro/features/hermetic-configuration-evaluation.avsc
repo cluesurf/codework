@@ -1,0 +1,10 @@
+{
+  "type": "record",
+  "name": "ServiceConfig",
+  "namespace": "infra.config",
+  "fields": [
+    { "name": "host", "type": "string", "default": "api.local" },
+    { "name": "port", "type": "int", "default": 8080 },
+    { "name": "workers", "type": "int", "default": 4 }
+  ]
+}

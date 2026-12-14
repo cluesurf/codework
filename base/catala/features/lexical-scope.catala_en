@@ -1,0 +1,15 @@
+declaration base content integer
+  equals 10
+
+declaration add_base content integer
+  depends on x content integer
+  equals x + base
+
+declaration scope Caller:
+  output result content integer
+
+scope Caller:
+  definition result equals
+    let base equals 100 in
+    # Resolves base from add_base's lexical definition (10), yielding 15
+    add_base of 5

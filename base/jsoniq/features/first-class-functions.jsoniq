@@ -1,0 +1,5 @@
+(: Store function items inside an array and apply each in sequence to 3 :)
+let $add-one := function($x as integer) as integer { $x + 1 }
+let $square := function($x as integer) as integer { $x * $x }
+let $ops := [ $add-one, $square ]
+return fold-left($ops[], 3, function($acc, $fn) { $fn($acc) })

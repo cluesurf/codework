@@ -1,0 +1,8 @@
+{curl 8.0 applet}
+
+{let slot:any = 10}
+{let added:int = (slot asa int) + 5}
+{set slot = "ten"}
+{let len:int = slot.size}
+
+{text sum={value added}, len={value len}}

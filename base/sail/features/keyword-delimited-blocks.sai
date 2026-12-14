@@ -1,0 +1,13 @@
+BEGIN "classify"
+  STRING PROCEDURE classifySign(INTEGER n);
+  BEGIN
+    IF n > 0 THEN
+      RETURN("positive")
+    ELSE IF n < 0 THEN
+      RETURN("negative")
+    ELSE
+      RETURN("zero");
+  END;
+
+  PRINT(classifySign(5), " ", classifySign(-2), " ", classifySign(0), '15&'12);
+END "classify";

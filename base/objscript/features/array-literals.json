@@ -1,0 +1,12 @@
+{
+  "objscript": "0.2",
+  "description": "Construct literal array of primes and return length, first, and last",
+  "returns": "int[]",
+  "body": [
+    { "let": "primes", "value": [2, 3, 5, 7, 11] },
+    { "let": "count", "value": { "call": "list/len", "args": { "list": { "ref": "primes" } } } },
+    { "let": "first", "value": { "index": { "ref": "primes" }, "at": 0 } },
+    { "let": "last", "value": { "index": { "ref": "primes" }, "at": { "op": "-", "left": { "ref": "count" }, "right": 1 } } },
+    { "return": [{ "ref": "count" }, { "ref": "first" }, { "ref": "last" }] }
+  ]
+}

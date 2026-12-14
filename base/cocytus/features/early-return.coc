@@ -1,0 +1,22 @@
+# Return first even integer immediately or -1
+first_even:
+push 3 0
+dup
+push 2 0
+mod
+jz found
+pop
+push 8 0
+dup
+push 2 0
+mod
+jz found
+pop
+push -1 0
+ret
+found:
+ret
+
+call first_even
+print
+halt

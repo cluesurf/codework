@@ -1,0 +1,13 @@
+; Z80 interrupt service routine preserving registers and ending with RETI
+timer_interrupt_handler:
+    push af
+    push hl
+    ld hl, (tick_count)
+    inc hl
+    ld (tick_count), hl
+    pop hl
+    pop af
+    ei
+    reti
+
+tick_count: dw 0

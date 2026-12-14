@@ -1,0 +1,12 @@
+maan base = 10;
+
+banao add_base(x) {
+    wapas x + base;
+}
+
+banao caller() {
+    maan base = 100;
+    wapas add_base(5);
+}
+
+dikhao caller();

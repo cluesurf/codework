@@ -1,0 +1,7 @@
+-- Quoted string literal interpreting escaped quotes and newline
+class STRING_DEMO is
+   main is
+      greeting: STR := "Hello, \"world\"\n";
+      #OUT + greeting + "length=" + greeting.size + "\n";
+   end;
+end;

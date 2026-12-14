@@ -1,0 +1,10 @@
+name: Map Literals
+on: workflow_dispatch
+jobs:
+  port-lookup:
+    runs-on: ubuntu-latest
+    env:
+      PORTS: '{"http": 80, "https": 443, "ssh": 22}'
+    steps:
+      - name: Look up https port from inline map
+        run: echo "${{ fromJSON(env.PORTS)['https'] }}"

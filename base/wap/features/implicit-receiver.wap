@@ -1,0 +1,12 @@
+// Implicit receiver resolves unqualified method calls against the target object
+class Counter {
+  value: int
+  add(delta: int) { value += delta }
+}
+
+counter = Counter { value: 10 }
+with counter {
+  add(5)
+  add(3)
+}
+assert counter.value == 18

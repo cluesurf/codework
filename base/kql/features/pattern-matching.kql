@@ -1,0 +1,10 @@
+let classifyScore = (score: long) {
+    case(
+        score == 100, "perfect",
+        score between (80 .. 99), "strong",
+        score between (60 .. 79), "passing",
+        "retry"
+    )
+};
+datatable(Score: long)[100, 88, 65, 42]
+| extend Label = classifyScore(Score)

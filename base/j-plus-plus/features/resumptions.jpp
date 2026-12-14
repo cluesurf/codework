@@ -1,0 +1,19 @@
+fn concat_lists(xs, ys, i) {
+    if i >= len(ys) { xs } else { concat_lists(append(xs, ys[i]), ys, i + 1) }
+}
+
+fn handle_flip(k) {
+    concat_lists(k(true), k(false), 0)
+}
+
+fn choose_sum() {
+    handle_flip(fn(a) {
+        handle_flip(fn(b) {
+            let x = if a { 10 } else { 1 };
+            let y = if b { 10 } else { 1 };
+            [x + y]
+        })
+    })
+}
+
+{sums: choose_sum()}

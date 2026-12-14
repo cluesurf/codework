@@ -1,0 +1,8 @@
+/* Unicode scalar escapes: U+03BB (lambda) and U+1F680 (rocket) */
+:root {
+  --badge: "\03bb \0020 \1f680";
+}
+
+.badge::before {
+  content: var(--badge);
+}

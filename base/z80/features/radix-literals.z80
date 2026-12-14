@@ -1,0 +1,9 @@
+; Compare binary, octal, and hexadecimal representations of 42
+check_radices:
+    ld a, 0b101010
+    ld b, 52o
+    ld c, 0x2A
+    cp b
+    ret nz
+    cp c
+    ret

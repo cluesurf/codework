@@ -1,0 +1,16 @@
+syntax = "proto2";
+package numbers.v1;
+
+enum Answer {
+  option allow_alias = true;
+  ANSWER_UNSPECIFIED = 0;
+  ANSWER_DECIMAL = 42;
+  ANSWER_OCTAL = 052;
+  ANSWER_HEX = 0x2A;
+}
+
+message RadixSample {
+  optional int32 dec_val = 1 [default = 42];
+  optional int32 oct_val = 2 [default = 052];
+  optional int32 hex_val = 3 [default = 0x2A];
+}

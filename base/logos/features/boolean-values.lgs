@@ -1,0 +1,8 @@
+let isReady = true
+let hasError = false
+
+let canRun = isReady && !hasError
+let blocked = !isReady || hasError
+let strictBool = (1 == true)
+
+print("${canRun}, ${blocked}, ${strictBool}")

@@ -1,0 +1,14 @@
+{
+  "objscript": "0.2",
+  "description": "Static checker reports JSON path and fix-it suggestion for unknown ref totalCout",
+  "returns": "int",
+  "body": [
+    { "let": "totalCount", "value": 10 },
+    { "return": { "op": "+", "left": { "ref": "totalCount" }, "right": 1 } }
+  ],
+  "diagnostic_example": {
+    "invalid_ref": "totalCout",
+    "path": "/body/1/return/left/ref",
+    "suggestion": "totalCount"
+  }
+}

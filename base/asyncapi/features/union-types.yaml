@@ -1,0 +1,16 @@
+asyncapi: 3.0.0
+info:
+  title: Identifier Events
+  version: 1.0.0
+channels:
+  formatId:
+    address: ids/format
+    messages:
+      rawId:
+        payload:
+          type: [integer, string]
+          examples: [42, "ada"]
+      formattedId:
+        payload:
+          type: string
+          examples: ["#42", "@ada"]

@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: classify-sign
+  labels:
+    app: sign-classifier
+data:
+  positive: "n > 0"
+  zero: "n == 0"
+  negative: "n < 0"

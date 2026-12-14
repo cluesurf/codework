@@ -1,0 +1,12 @@
+SEP:sumPair
+  func sumPair(a, b) :sum_body
+    left = a + 1
+    right = b + 1
+    return left + right
+  endfunc:sum_body
+END_SEP:sumPair
+
+SEP:main
+  result = sumPair(4, 5)
+  print result
+END_SEP:main

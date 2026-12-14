@@ -1,0 +1,5 @@
+10 FIRST$ = "Ada"
+20 LAST$ = "Lovelace"
+30 FULLNAME$ = FIRST$ + " " + LAST$
+40 PRINT FULLNAME$
+50 END

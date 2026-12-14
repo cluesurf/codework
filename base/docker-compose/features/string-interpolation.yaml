@@ -1,0 +1,6 @@
+services:
+  notifier:
+    image: alpine:3.20
+    environment:
+      STATUS: "Hello, ${NAME:-Ada} (${UNREAD_COUNT:-3} unread)"
+    command: ["sh", "-c", "printf '%s\n' \"$STATUS\""]

@@ -1,0 +1,20 @@
+openapi: 3.1.0
+info:
+  title: Shared Greeter Contract
+  description: Single OpenAPI source generating TypeScript, Rust, and JVM SDKs.
+  version: 1.0.0
+paths:
+  /greet:
+    get:
+      operationId: greet
+      parameters:
+        - name: name
+          in: query
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Greeting string matching across every generated target
+          content:
+            application/json:
+              schema: { type: string, example: "Hello, Ada!" }

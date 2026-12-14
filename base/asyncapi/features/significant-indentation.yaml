@@ -1,0 +1,15 @@
+asyncapi: 3.0.0
+info:
+  title: Sign Classifier Events
+  version: 1.0.0
+channels:
+  classifySign:
+    address: math/classify-sign
+    messages:
+      signResult:
+        payload:
+          type: string
+          enum:
+            - positive
+            - zero
+            - negative

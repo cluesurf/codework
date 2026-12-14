@@ -1,0 +1,7 @@
+@ Quoted string literal with escaped quote and line feed
+<<
+  "Hello, " 34 CHR + "world" + 34 CHR + 10 CHR +
+  'GREETING' STO
+  GREETING SIZE @ 15 characters ending with LF (0x0A)
+>>
+EVAL

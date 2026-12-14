@@ -1,0 +1,9 @@
+/// Doubles an integer value.
+/// ```jpp
+/// assert(double(4) == 8);
+/// ```
+fn double(n) {
+    n * 2
+}
+
+{checked: double(4) == 8, value: double(4)}

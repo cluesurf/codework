@@ -1,0 +1,14 @@
+inherit(Object, #Rectangle, #(width height area), 2, nil)!!
+now(Rectangle)!!
+Def init(self, w, h)
+{
+  if w <= 0 or h <= 0 then
+    error("Dimensions must be positive");
+  endif;
+  width := w;
+  height := h;
+  area := w * h;
+  ^self;
+}!!
+
+rect := init(new(Rectangle), 3, 6);

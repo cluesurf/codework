@@ -1,0 +1,8 @@
+\begin{axdef}
+  π : \real \\
+  circleArea : \real \fun \real
+\where
+  π = 3.14159 \\
+  \forall radius : \real @
+    (\let δ == radius * radius @ circleArea(radius) = π * δ)
+\end{axdef}

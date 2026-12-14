@@ -1,0 +1,5 @@
+fn updateThroughPointer() -> i32
+  mut count: i32 = 10
+  ptr: *i32 = &count
+  *ptr = 25
+  return count

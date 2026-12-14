@@ -1,0 +1,6 @@
+-- Weak fairness WF(Inc): if Inc remains continuously enabled, it executes infinitely often
+A (
+  (F G (x < 3 && enabled_Inc) -> G F taken_Inc)
+  -> F (x = 3)
+)
+A G (x < 3 -> E F (x = 3))

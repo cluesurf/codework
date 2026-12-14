@@ -1,0 +1,6 @@
+let applyTwice (fn : Nat -> Nat) (value : Nat) : Nat
+  applyTwice fn value => fn (fn value)
+
+let result : Nat
+  result => applyTwice (\ x => plus x 3) 4
+-- result reduces to 10

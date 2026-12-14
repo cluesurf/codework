@@ -1,0 +1,6 @@
+# Pure numeric function has deterministic output with zero side effects
+╭─ squareSum : I64 → I64 → I64
+╰─ ₁ × ₁ + ₀ × ₀
+
+╭─ main : () → I64
+╰─ squareSum 3 4  # 25; console I/O or global mutation is disallowed here

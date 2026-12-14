@@ -1,0 +1,8 @@
+#N canvas 100 100 480 260 12;
+#X obj 40 30 declare -path hello-demo -stdlib extra;
+#X obj 40 90 loadbang;
+#X msg 40 140 Hello\, Ada!;
+#X obj 40 190 print hello-demo;
+#X text 40 230 Deken resolves declared external packages automatically;
+#X connect 1 0 2 0;
+#X connect 2 0 3 0;

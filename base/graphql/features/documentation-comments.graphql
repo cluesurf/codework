@@ -1,0 +1,12 @@
+type Query {
+  """
+  Returns twice the given integer `n`.
+  Param `n`: input integer to double.
+  Returns: non-null integer equal to `2 * n`.
+  """
+  double(n: Int!): Int!
+}
+
+query DoubleSix {
+  double(n: 6)
+}

@@ -1,0 +1,14 @@
+let colors = [
+    "red",
+    "green",
+    "blue",
+];
+
+fn join_two(
+    first,
+    second,
+) {
+    "${first}-${second}"
+}
+
+{count: len(colors), pair: join_two(colors[0], colors[2])}

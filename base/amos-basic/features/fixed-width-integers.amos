@@ -1,0 +1,8 @@
+Rem Exact 1-byte (Poke), 2-byte (Doke), and 4-byte (Loke) memory widths
+Reserve As Work 10,16
+BaseAddr=Start(10)
+Poke BaseAddr,127
+Doke BaseAddr+2,65535
+Loke BaseAddr+4,1000000
+Print "byte=";Peek(BaseAddr);" word=";Deek(BaseAddr+2);" long=";Leek(BaseAddr+4)
+Erase 10

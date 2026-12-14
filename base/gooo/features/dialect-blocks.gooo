@@ -1,0 +1,9 @@
+// Gooo assembling blocks form a custom declarative choice-and-case dialect
+activity RunLedger(String) -> Integer
+  computes "balance := 0; ops := []int{10, -3, 5}; for _, d := range ops { balance += d }; return balance"
+  assembling {
+    choice "ledger-op" operand_order at "1"
+      intent "Interpret [add 10 subtract 3 add 5] into final balance 12."
+    case "add 10 subtract 3 add 5" -> "12"
+    attempts "6"
+}

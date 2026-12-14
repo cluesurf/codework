@@ -1,0 +1,18 @@
+* Branch on the sign of WS-N and record one label
+DEFINE WS-N   W 4 B 0 VALUE 0
+DEFINE WS-LOG W 4 A
+
+JOB INPUT NULL
+  PERFORM RECORD-SIGN
+  DISPLAY WS-LOG
+  STOP
+
+RECORD-SIGN. PROC
+  IF WS-N > 0
+    WS-LOG = 'pos'
+  ELSE-IF WS-N = 0
+    WS-LOG = 'zero'
+  ELSE
+    WS-LOG = 'neg'
+  END-IF
+END-PROC

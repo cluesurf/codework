@@ -1,0 +1,19 @@
+fn parse_port(raw) {
+    let n = parse_int(raw);
+    if n >= 1 && n <= 65535 {
+        {ok: true, value: n}
+    } else {
+        {ok: false, error: "invalid_port"}
+    }
+}
+
+fn check_privileged(port) {
+    if port < 1024 { {ok: false, error: "privileged_port"} } else { {ok: true, value: port} }
+}
+
+fn validate_port(raw) {
+    let parsed = parse_port(raw);
+    if !parsed.ok { parsed } else { check_privileged(parsed.value) }
+}
+
+{ok: validate_port("8080"), priv: validate_port("80"), bad: validate_port("abc")}

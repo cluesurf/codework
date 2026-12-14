@@ -1,0 +1,16 @@
+{
+  "schema_version": "x07.x07ast@0.4.0",
+  "kind": "entry",
+  "module_id": "main",
+  "imports": [],
+  "decls": [
+    {
+      "kind": "defn",
+      "name": "main.apply_twice",
+      "params": [{ "name": "op", "ty": "fn(i32)->i32" }, { "name": "value", "ty": "i32" }],
+      "result": "i32",
+      "body": ["call", "op", ["call", "op", "value"]]
+    }
+  ],
+  "solve": ["main.apply_twice", ["fn", ["x"], ["+", "x", 3]], 4]
+}

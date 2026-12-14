@@ -1,0 +1,14 @@
+let base: Int = 10
+
+fn add_base(x: Int) -> Int {
+    x + base
+}
+
+fn caller() -> Int {
+    let base: Int = 100
+    add_base(5)
+}
+
+fn main() -> Int {
+    caller()
+}

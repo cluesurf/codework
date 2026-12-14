@@ -1,0 +1,13 @@
+SEP:pretest_demo
+  func halvings(n) :halve_fn
+    steps = 0
+    while n > 1 :halve_loop
+      n = n / 2
+      steps = steps + 1
+    endwhile:halve_loop
+    return steps
+  endfunc:halve_fn
+
+  print halvings(1)
+  print halvings(16)
+END_SEP:pretest_demo

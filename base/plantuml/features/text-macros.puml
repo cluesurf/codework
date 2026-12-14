@@ -1,0 +1,16 @@
+@startuml
+!define MAX_VALUE(a, b) (((a) > (b)) ? (a) : (b))
+
+!function $evalMax($a, $b)
+  !if ($a > $b)
+    !return $a
+  !else
+    !return $b
+  !endif
+!endfunction
+
+note as Results
+  MAX_VALUE(10, 25) = $evalMax(10, 25)
+  MAX_VALUE(3 + 4, 6) = $evalMax(3 + 4, 6)
+end note
+@enduml

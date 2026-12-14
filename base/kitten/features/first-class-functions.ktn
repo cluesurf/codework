@@ -1,0 +1,9 @@
+define add_one (Int32 -> Int32):
+  (+ 1)
+
+define square (Int32 -> Int32):
+  dup (*)
+
+define main (-> +IO):
+  [{ add_one }, { square }] -> ops;
+  ops 3 { call } foldl show say

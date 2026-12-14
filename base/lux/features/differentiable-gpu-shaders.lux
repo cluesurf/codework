@@ -1,0 +1,14 @@
+@differentiable
+fn loss(x: scalar, y: scalar) -> scalar {
+    return x * x + 3.0 * y;
+}
+
+compute {
+    in x: scalar;
+    in y: scalar;
+    out grad: vec2;
+    fn main() {
+        // Reverse-mode adjoint pass at (4.0, 2.0) with seed 1.0 -> (8.0, 3.0)
+        grad = bwd_loss(4.0, 2.0, 1.0);
+    }
+}

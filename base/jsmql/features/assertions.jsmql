@@ -1,0 +1,6 @@
+function positiveRatio(numerator, denominator) {
+  assert(denominator > 0, "denominator must be positive");
+  return numerator / denominator;
+}
+
+const ratio = positiveRatio(10, 4); // 2.5

@@ -1,0 +1,8 @@
+fn applyTwice(transform, value)
+    transform(transform(value))
+end
+
+fn main() -> Unit
+    let result = applyTwice(fn(x) x + 3 end, 4)
+    println(result)
+end

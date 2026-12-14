@@ -1,0 +1,18 @@
+=encoding UTF-8
+
+=head1 ENTITIES AND VERBATIM DATA
+
+Named Pod entity escape renders as A E<amp> B.
+
+Verbatim blocks preserve angle brackets like CDATA:
+
+    x < y && y > 0
+
+=begin xml
+
+<title>A &amp; B</title>
+<expr><![CDATA[x < y && y > 0]]></expr>
+
+=end xml
+
+=cut

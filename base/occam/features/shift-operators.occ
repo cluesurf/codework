@@ -1,0 +1,7 @@
+PROC shift.demo (INT32 left.val, INT32 arith.val, INT32 logic.val)
+  VAL INT32 neg IS -16 (INT32):
+  SEQ
+    left.val := 3 (INT32) << 2
+    arith.val := neg / 4 (INT32)
+    logic.val := neg >> 2
+:

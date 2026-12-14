@@ -1,0 +1,8 @@
+// Measure shader iterations via: luxc --debug-run --benchmark sum.lux
+fn benchmark_sum_100() -> int {
+    let total: int = 0;
+    for (let i: int = 1; i <= 100; i += 1) {
+        total += i;
+    }
+    return total; // 5050
+}

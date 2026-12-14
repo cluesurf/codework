@@ -1,0 +1,5 @@
+infixl 2300 +++ ;
+a +++ b = a * b + 1;
+
+// Higher precedence than + (2200), so 1 + (2 +++ 3) = 8
+let result = 1 + 2 +++ 3;

@@ -1,0 +1,11 @@
+module dependent_functions where
+
+data Vec (A : U) : Nat -> U :=
+  | vnil : Vec A zero
+  | vcons (n : Nat) (x : A) (xs : Vec A n) : Vec A (succ n)
+
+def head (A : U) (n : Nat) : Vec A (succ n) -> A := split
+  | vcons _ x _ -> x
+
+def firstItem : Nat :=
+  head Nat (succ zero) (vcons (succ zero) 10 (vcons zero 20 vnil))

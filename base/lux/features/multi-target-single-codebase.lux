@@ -1,0 +1,11 @@
+// Compile one shader tree to both SPIR-V (Vulkan) and WGSL (WebGPU):
+// luxc --target spirv,wgsl copper.lux -o dist/
+import brdf;
+
+surface CopperMetal {
+    brdf: pbr(vec3(0.95, 0.64, 0.54), 0.3, 0.9),
+}
+
+pipeline ForwardPass {
+    surface: CopperMetal,
+}

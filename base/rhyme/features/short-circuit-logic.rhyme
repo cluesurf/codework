@@ -1,0 +1,16 @@
+// Right operand skipped once left operand determines boolean result
+var probeCount = 0
+fn probeSideEffect() {
+  probeCount = probeCount + 1
+  true
+}
+fn safeDivides(divisor, dividend) {
+  divisor != 0 && (dividend % divisor == 0)
+}
+let safe = safeDivides(0, 10)
+let skipped = true || probeSideEffect()
+{
+  safe: safe,
+  skipped: skipped,
+  probeCount: probeCount
+}

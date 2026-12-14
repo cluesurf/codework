@@ -1,0 +1,10 @@
+\begin{axdef}
+  sumSeq : \seq \nat \fun \nat
+\where
+  sumSeq(\langle \rangle) = 0 \\
+  \forall x : \nat; xs : \seq \nat @ sumSeq(\langle x \rangle \cat xs) = x + sumSeq(xs)
+\end{axdef}
+\begin{zed}
+  evenRange == \{ x : 2 \upto 10 | x \mod 2 = 0 \} \\
+  total == sumSeq(\langle 2, 4, 6, 8, 10 \rangle)
+\end{zed}

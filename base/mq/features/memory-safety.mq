@@ -1,0 +1,5 @@
+# mq executes inside Rust's ownership-checked runtime with no tracing GC pauses
+let items = [10, 20, 30]
+| let total = items | reduce(0, fn(acc, x): acc + x;)
+| let extended = push(items, 40)
+| [total, extended]

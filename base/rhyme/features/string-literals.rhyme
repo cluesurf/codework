@@ -1,0 +1,7 @@
+// Escaped quote and newline inside a string literal
+let greeting = "Hello, \"world\"\n"
+{
+  text: greeting,
+  length: greeting.length,
+  endsWithNewline: greeting[greeting.length - 1] == "\n"
+}

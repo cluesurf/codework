@@ -1,0 +1,16 @@
+\begin{schema}{PointStore}
+  xs : ID \pfun \num
+\end{schema}
+
+\begin{schema}{SetX}
+  \Delta PointStore \\
+  p? : ID \\
+  v? : \num
+\where
+  p? \in \dom xs \\
+  xs' = xs \oplus \{ p? \mapsto v? \}
+\end{schema}
+
+\begin{zed}
+  \vdash? \forall SetX; q : \dom xs @ q \neq p? \implies xs'(q) = xs(q)
+\end{zed}

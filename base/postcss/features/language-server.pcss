@@ -1,0 +1,12 @@
+/* Typed custom property and selector metadata inspected by CSS/PostCSS LSP */
+@property --greet-scale {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+@custom-selector :--greet-heading .greet h1, .greet h2;
+
+:--greet-heading {
+  transform: scale(var(--greet-scale));
+}

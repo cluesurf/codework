@@ -1,0 +1,13 @@
+namespace Sizes;
+
+struct FixedIntegers {
+  small: int8;
+  port: uint16;
+  counter: int64;
+}
+
+table Snapshot {
+  values: FixedIntegers;
+}
+
+root_type Snapshot;

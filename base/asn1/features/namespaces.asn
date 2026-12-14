@@ -1,0 +1,17 @@
+CsvFormatModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+  EXPORTS Format;
+  Format ::= SEQUENCE { delimiter IA5String DEFAULT ",", value UTF8String }
+END
+
+TsvFormatModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+  EXPORTS Format;
+  tab IA5String ::= { 0, 9 }
+  Format ::= SEQUENCE { delimiter IA5String DEFAULT tab, value UTF8String }
+END
+
+MainFormatModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+  ReportRow ::= SEQUENCE {
+    csvRow CsvFormatModule.Format,
+    tsvRow TsvFormatModule.Format
+  }
+END

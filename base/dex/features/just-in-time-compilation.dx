@@ -1,0 +1,5 @@
+-- Dex JIT-compiles hot loops directly to native LLVM machine code.
+def sumStep (n: Int) : Int =
+  sum for i:(Fin n). ordinal i + 1
+
+sumStep 100000

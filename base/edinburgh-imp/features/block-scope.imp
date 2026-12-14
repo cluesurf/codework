@@ -1,0 +1,13 @@
+%begin
+  %integer total, innerTotal
+  total = 10
+  %begin
+    %integer total
+    total = 25
+    innerTotal = total
+  %end
+  write(innerTotal, 1)
+  printsymbol(' ')
+  write(total, 1)
+  newline
+%endofprogram

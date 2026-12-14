@@ -1,0 +1,6 @@
+Local $buf = DllStructCreate("byte small;ushort port;int64 counter")
+DllStructSetData($buf, "small", 127)
+DllStructSetData($buf, "port", 65535)
+DllStructSetData($buf, "counter", 1000000000000)
+ConsoleWrite("small=1 byte, port=2 bytes, counter=8 bytes, total=" & DllStructGetSize($buf) & @CRLF)
+ConsoleWrite(DllStructGetData($buf, "counter") & @CRLF)

@@ -1,0 +1,10 @@
+\begin{zsection}
+  \SECTION Normalize \parents standard\_toolkit
+\end{zsection}
+
+% Z has no ambient clock, filesystem, or environment primitives.
+\begin{axdef}
+  normalize\_name : STRING \fun STRING
+\where
+  normalize\_name(" Ada ") = "Ada"
+\end{axdef}

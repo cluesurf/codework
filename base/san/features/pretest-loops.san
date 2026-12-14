@@ -1,0 +1,11 @@
+func halvings(n) {
+    dec steps = 0
+    while (n > 1) {
+        flux n = (n - (n % 2)) / 2
+        flux steps = steps + 1
+    }
+    return steps
+}
+
+stdout(halvings(1))
+stdout(halvings(16))

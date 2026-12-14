@@ -1,0 +1,14 @@
+; Counted FOR loop accumulating sum of squares from 1 to 5
+MAIN SQUARES_DEMO
+RECORD
+  I     ,D4
+  TOTAL ,D6
+PROC
+  OPEN(1, O, 'TT:')
+  TOTAL = 0
+  FOR I FROM 1 THRU 5 BY 1
+    TOTAL = TOTAL + (I * I)
+  WRITES(1, %STRING(TOTAL))
+  CLOSE 1
+  STOP
+END

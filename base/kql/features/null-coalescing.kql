@@ -1,0 +1,7 @@
+let resolveTimeout = (setting: int) {
+    coalesce(setting, 30)
+};
+print
+    WhenNull = resolveTimeout(int(null)),
+    WhenZero = resolveTimeout(0),
+    WhenSet = resolveTimeout(15)

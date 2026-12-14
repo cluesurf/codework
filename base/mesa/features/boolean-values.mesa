@@ -1,0 +1,11 @@
+BoolDemo: PROGRAM =
+BEGIN
+  Main: PROCEDURE =
+  BEGIN
+    isReady: BOOLEAN <- TRUE;
+    hasError: BOOLEAN <- FALSE;
+    canRun: BOOLEAN <- isReady AND NOT hasError; -- TRUE
+    blocked: BOOLEAN <- NOT isReady OR hasError; -- FALSE
+    -- Mesa strictly forbids integers like 1 where BOOLEAN is required
+  END;
+END.

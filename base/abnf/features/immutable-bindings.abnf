@@ -1,0 +1,5 @@
+; Declarative rule bindings cannot be overwritten in place
+port      = "8080"
+next-port = "8081"
+endpoint  = "localhost:" port
+backup    = "localhost:" next-port

@@ -1,0 +1,11 @@
+spec:
+  inputs:
+    invoice_id:
+      type: string
+    items:
+      type: array
+      default: [10, 25]
+---
+validate-invoice:
+  script:
+    - echo "invoice=$[[ inputs.invoice_id ]] items=$[[ inputs.items ]]"

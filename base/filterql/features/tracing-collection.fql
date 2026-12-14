@@ -1,0 +1,3 @@
+// Evaluated on managed GC runtime: reachable chain persists, orphans drop
+head.next.next.name == "tail"
+  and not (nodeId in ["orphanA", "orphanB"])

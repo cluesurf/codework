@@ -1,0 +1,9 @@
+@prefix ex: <https://example.org/history/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Typed xsd:date and Gregorian component literals represent July 20, 1969 natively
+ex:landing a ex:Event ;
+    ex:date "1969-07-20"^^xsd:date ;
+    ex:year "1969"^^xsd:gYear ;
+    ex:month "--07"^^xsd:gMonth ;
+    ex:day "---20"^^xsd:gDay .

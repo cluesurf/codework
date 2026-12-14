@@ -1,0 +1,7 @@
+// Bootstrap fixpoint verification:
+// blood-stage1 build compiler/main.blood -o blood-stage2
+// ./blood-stage2 build compiler/main.blood -o blood-stage3
+// cmp blood-stage2 blood-stage3
+fn verify_fixpoint(stage2_hash: Bytes, stage3_hash: Bytes) -> bool needs {} {
+    stage2_hash == stage3_hash
+}

@@ -1,0 +1,15 @@
+import time
+
+def benchmarkSum100(iterations: int) -> int:
+    checksum = 0
+    for _ in range(iterations):
+        total = 0
+        for i in range(1, 101):
+            total += i
+        checksum += total
+    return checksum
+
+start = time.perf_counter()
+result = benchmarkSum100(1000)
+elapsed = time.perf_counter() - start
+print(result, elapsed)

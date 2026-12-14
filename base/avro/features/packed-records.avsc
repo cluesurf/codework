@@ -1,0 +1,23 @@
+{
+  "type": "record",
+  "name": "WireHeaders",
+  "namespace": "wire",
+  "fields": [
+    {
+      "name": "packedHeader",
+      "doc": "Exact 5-byte packed frame: 1-byte tag + 4-byte id with zero padding.",
+      "type": { "type": "fixed", "name": "PackedHeader", "size": 5 }
+    },
+    {
+      "name": "header",
+      "type": {
+        "type": "record",
+        "name": "Header",
+        "fields": [
+          { "name": "tag", "type": "int" },
+          { "name": "id", "type": "int" }
+        ]
+      }
+    }
+  ]
+}

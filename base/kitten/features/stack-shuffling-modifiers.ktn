@@ -1,0 +1,9 @@
+define sum_of_squares (Int32, Int32 -> Int32):
+  { dup (*) } both (+)
+
+define sum_via_dip (Int32, Int32 -> Int32):
+  { dup (*) } dip dup (*) (+)
+
+define main (-> +IO):
+  3 4 sum_of_squares show say
+  3 4 sum_via_dip show say

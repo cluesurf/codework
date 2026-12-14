@@ -1,0 +1,14 @@
+HAI 1.2
+  HOW IZ I CLASSIFY_SIGN YR N
+    BOTH SAEM N AN BIGGR OF N AN 1
+    O RLY?
+      YA RLY
+        FOUND YR "positive"
+      MEBBE BOTH SAEM N AN SMALLR OF N AN -1
+        FOUND YR "negative"
+      NO WAI
+        FOUND YR "zero"
+    OIC
+  IF U SAY SO
+  VISIBLE I IZ CLASSIFY_SIGN YR -4 MKAY
+KTHXBYE

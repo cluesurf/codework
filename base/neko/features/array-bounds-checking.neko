@@ -1,0 +1,14 @@
+var readAt = function(nums, index) {
+    if (index < 0 || index >= $asize(nums)) {
+        $throw("index out of bounds");
+    }
+    return nums[index];
+};
+
+var nums = $array(10, 20, 30);
+$print(readAt(nums, 2), "\n");
+try {
+    readAt(nums, 5);
+} catch e {
+    $print(e, "\n");
+}

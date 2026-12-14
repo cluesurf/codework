@@ -1,0 +1,17 @@
+MODULE PretestLoops;
+PROCEDURE Halvings(n: INTEGER): INTEGER;
+VAR
+  steps: INTEGER;
+BEGIN
+  steps := 0;
+  WHILE n > 1 DO
+    n := n DIV 2;
+    steps := steps + 1
+  END;
+  RETURN steps
+END Halvings;
+BEGIN
+  WRITE(Halvings(1));
+  WRITE(Halvings(8));
+  WRITELN
+END PretestLoops.

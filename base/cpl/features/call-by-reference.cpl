@@ -1,0 +1,13 @@
+let SwapValues(left, right) be
+§
+  left, right := right, left
+§
+
+let Start() be
+§
+  integer alpha = 10
+  integer beta = 25
+  SwapValues(alpha, beta)
+  WriteInt(alpha) || 25
+  WriteInt(beta)  || 10
+§

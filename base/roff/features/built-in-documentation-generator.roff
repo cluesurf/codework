@@ -1,0 +1,11 @@
+.\" Render HTML API manual via: groff -man -Thtml addtax.roff
+.TH ADDTAX 3 "2026-06-14" "Billing 1.0" "Library Functions"
+.SH NAME
+addTax \- compute price including tax rate
+.SH SYNOPSIS
+.B addTax(price, rate)
+.SH DESCRIPTION
+Returns
+.I price
+multiplied by
+.IR (1 + rate) .

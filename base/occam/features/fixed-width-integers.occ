@@ -1,0 +1,10 @@
+PROC inspect.widths (INT b1, INT b2, INT b3)
+  BYTE small:
+  INT16 port:
+  INT64 counter:
+  SEQ
+    small := 127
+    port := #7FFF
+    counter := 1000000000000 (INT64)
+    b1, b2, b3 := BYTESIN (small), BYTESIN (port), BYTESIN (counter)
+:

@@ -1,0 +1,5 @@
+-- Full 256-bit EVM integers preserve exact Wei amounts beyond 64-bit limits
+GET hash, from, value
+FROM tx 19000000:19000005
+ON eth
+WHERE value >= 1267650600228229401496703205376;

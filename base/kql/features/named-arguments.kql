@@ -1,0 +1,4 @@
+let connect = (host: string, port: long, tls: bool) {
+    strcat(iff(tls, "https", "http"), "://", host, ":", port)
+};
+print Url = connect(tls=true, port=443, host="example.com")

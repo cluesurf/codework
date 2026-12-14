@@ -1,0 +1,14 @@
+- name: Compute tier directly from an inline Jinja conditional expression
+  hosts: localhost
+  gather_facts: false
+  vars:
+    temp: 22
+  tasks:
+    - name: Select temperature tier in one expression
+      ansible.builtin.set_fact:
+        tier: "{{ 'hot' if temp >= 30 else ('mild' if temp >= 15 else 'cold') }}"
+
+    - name: Verify selected tier
+      ansible.builtin.assert:
+        that:
+          - tier == 'mild'

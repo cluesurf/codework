@@ -1,0 +1,11 @@
+; Fixed-width machine-word integer data terms (tag 01)
+R1    10  NSM   0000   ; small = 127
+      J154      0000
+      10  NPRT  0000   ; port = 65535
+      J154      0000
+      10  NCNT  0000   ; counter word
+      J154      0000
+      J0        0000
+NSM   01  +127  0000
+NPRT  01  +65535 0000
+NCNT  01  +1000000 0000

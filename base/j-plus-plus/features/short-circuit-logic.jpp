@@ -1,0 +1,13 @@
+fn safe_divides(divisor, dividend) {
+    divisor != 0 && (dividend % divisor == 0)
+}
+
+fn probe_side_effect(count) {
+    {count: count + 1, value: true}
+}
+
+let probe_count = 0;
+let div_check = safe_divides(0, 10);
+let or_check = true || probe_side_effect(probe_count).value;
+
+{div_check: div_check, or_check: or_check, probe_count: probe_count}

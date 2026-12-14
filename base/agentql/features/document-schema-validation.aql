@@ -1,0 +1,8 @@
+{
+  invoice {
+    id(required string attribute)
+    items(one or more numeric items)[] {
+      amount(required number)
+    }
+  }
+}

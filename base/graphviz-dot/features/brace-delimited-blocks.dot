@@ -1,0 +1,13 @@
+digraph Clamp {
+  subgraph cluster_low {
+    label="value < low";
+    return_low [label="return low"];
+  }
+  subgraph cluster_high {
+    label="value > high";
+    return_high [label="return high"];
+  }
+  check -> return_low;
+  check -> return_high;
+  check -> return_value;
+}

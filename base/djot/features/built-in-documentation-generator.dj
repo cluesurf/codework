@@ -1,0 +1,16 @@
+{#addTax .api-fn}
+## `addTax(price, rate)`
+
+Computes the tax-inclusive total for a price and tax rate.
+
+: `price`
+
+  Base monetary amount before tax.
+
+: `rate`
+
+  Fractional tax rate such as `0.08`.
+
+``` djot
+addTax(100, 0.08) => 108
+```

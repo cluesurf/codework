@@ -1,0 +1,12 @@
+type Query {
+  """
+    first
+      second
+  """
+  poem: String!
+}
+
+# GraphQL block strings strip common leading indentation while keeping the 2-space indent on `second`.
+query ReadPoem {
+  poem
+}

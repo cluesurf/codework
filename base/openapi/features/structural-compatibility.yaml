@@ -1,0 +1,15 @@
+openapi: 3.1.0
+info:
+  title: Labels API
+  version: 1.0.0
+components:
+  schemas:
+    Labeled:
+      type: object
+      required: [label]
+      additionalProperties: true
+      properties:
+        label: { type: string }
+      example:
+        label: Tea
+        price: 5

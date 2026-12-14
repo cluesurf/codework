@@ -1,0 +1,12 @@
+-- Penrose compiles its layout and autodiff engine to WebAssembly (@penrose/core)
+canvas {
+  width = 240
+  height = 120
+}
+
+forall Pair p {
+  p.sum = 20 + 22
+  shape p.out = Text {
+    string : "42"
+  }
+}

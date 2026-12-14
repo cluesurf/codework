@@ -1,0 +1,7 @@
+// Pure declarative graph language with zero I/O or host-effect primitives
+digraph NormalizeName {
+  raw [label="\" Ada \""];
+  normalize_name [shape=box, label="normalize_name(s)"];
+  clean [label="\"Ada\""];
+  raw -> normalize_name -> clean;
+}

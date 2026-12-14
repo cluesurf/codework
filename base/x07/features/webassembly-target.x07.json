@@ -1,0 +1,16 @@
+{
+  "schema_version": "x07.x07ast@0.4.0",
+  "kind": "module",
+  "module_id": "math.wasm",
+  "target": "wasm32",
+  "imports": [],
+  "decls": [
+    {
+      "kind": "export",
+      "name": "add",
+      "params": [{ "name": "a", "ty": "i32" }, { "name": "b", "ty": "i32" }],
+      "result": "i32",
+      "body": ["+", "a", "b"]
+    }
+  ]
+}

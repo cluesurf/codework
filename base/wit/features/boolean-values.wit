@@ -1,0 +1,9 @@
+package example:logic@0.1.0;
+
+interface flags-check {
+  evaluate: func(is-ready: bool, has-error: bool) -> tuple<bool, bool>;
+}
+
+world logic-service {
+  export flags-check;
+}

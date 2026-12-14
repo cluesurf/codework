@@ -1,0 +1,14 @@
+cl Counter
+{
+    value: int
+}
+
+fn main()
+{
+    base = 10
+    next = base + 5
+    c0 = Counter(value = 0)
+    c1 = c0.with(value = c0.value + 1)
+    c2 = c1.with(value = c1.value + 1)
+    print("${next} ${c2.value}")
+}

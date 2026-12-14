@@ -1,0 +1,25 @@
+#!/usr/bin/env expect
+array set refCount {}
+set log {}
+
+proc retainBuffer {varName label} {
+    global refCount
+    upvar 1 $varName handle
+    set handle $label
+    incr refCount($label)
+    trace add variable handle unset [list releaseBuffer $label]
+}
+
+proc releaseBuffer {label args} {
+    global refCount log
+    incr refCount($label) -1
+    if {$refCount($label) == 0} {
+        lappend log $label
+    }
+}
+
+retainBuffer first "alpha"
+retainBuffer second "alpha"
+unset first
+unset second
+puts $log

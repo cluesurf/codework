@@ -1,0 +1,15 @@
+@ Signal an exception on non-positive input and catch via protected do
+parsePositive{text}: {
+  n := eval text;
+  if (n <= 0) signal `nonpositive;
+  n
+}
+safeParse{text}: {
+  out := 0;
+  status := do {
+    out := parsePositive{text};
+    `ok
+  };
+  if (status = `ok) out else 0
+}
+(safeParse{"-4"}; safeParse{"12"})

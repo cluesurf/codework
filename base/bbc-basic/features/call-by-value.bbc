@@ -1,0 +1,8 @@
+price% = 50
+updated% = FNaddTenLocally(price%)
+PRINT "Returned: "; updated%; " Caller price: "; price%
+END
+
+DEF FNaddTenLocally(amount%)
+amount% = amount% + 10
+=amount%

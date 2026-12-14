@@ -1,0 +1,9 @@
+query safe_divides(divisor: int, dividend: int) -> bool {
+  select divisor != 0 && (dividend % divisor == 0)
+}
+
+query short_circuit_check() {
+  select
+    safe_divides(0, 10) as zero_safe,
+    true || (1 / 0 == 1) as skipped_rhs
+}

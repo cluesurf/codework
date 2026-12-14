@@ -1,0 +1,22 @@
+openapi: 3.1.0
+info: { title: Shapes API, version: 1.0.0 }
+components:
+  schemas:
+    Shape:
+      oneOf:
+        - $ref: "#/components/schemas/Circle"
+        - $ref: "#/components/schemas/Rectangle"
+      discriminator: { propertyName: kind }
+    Circle:
+      type: object
+      required: [kind, radius]
+      properties:
+        kind: { const: Circle }
+        radius: { type: number, example: 2.0 }
+    Rectangle:
+      type: object
+      required: [kind, width, height]
+      properties:
+        kind: { const: Rectangle }
+        width: { type: number, example: 3.0 }
+        height: { type: number, example: 4.0 }

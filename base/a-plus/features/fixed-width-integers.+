@@ -1,0 +1,6 @@
+@ Fixed-width numeric values with explicit byte sizes
+small := 127
+port := 65535
+counter := 1000000000000.0
+widths := (`int8; 1; `uint16; 2; `int64; 8)
+(small; port; counter; widths)

@@ -1,0 +1,8 @@
+// Character range patterns classifying numeric score intervals
+GradeRanges {
+  Grade
+    = "100"            -- gradeA100
+    | "9" "0".."9"     -- gradeA
+    | "8" "0".."9"     -- gradeB
+    | "0".."7" digit?  -- gradeC
+}

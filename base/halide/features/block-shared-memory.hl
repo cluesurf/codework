@@ -1,0 +1,13 @@
+#include "Halide.h"
+using namespace Halide;
+
+Func reverse_block(Buffer<int> input) {
+    Var x("x"), bx("bx"), tx("tx");
+    Func scratch("scratch"), out("out");
+    scratch(x) = input(x);
+    out(x) = scratch((x / 4) * 4 + (3 - (x % 4)));
+    out.split(x, bx, tx, 4).gpu_blocks(bx).gpu_threads(tx);
+    // Allocates scratch in GPU block shared memory with barrier sync
+    scratch.compute_at(out, bx).gpu_threads(x);
+    return out;
+}

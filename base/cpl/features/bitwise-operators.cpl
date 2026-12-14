@@ -1,0 +1,9 @@
+let Start() be
+§
+  logical maskA = 2r1100
+  logical maskB = 2r1010
+  logical both = maskA & maskB         || 2r1000 (8)
+  logical either = maskA | maskB       || 2r1110 (14)
+  logical diff = maskA neqv maskB      || 2r0110 (6)
+  logical inv = (¬maskA) & 2r1111      || 2r0011 (3)
+§

@@ -1,0 +1,9 @@
+#include "Halide.h"
+#include <string>
+using namespace Halide;
+
+bool check_greeting() {
+    const std::string greeting = "Hello, \"world\"\n";
+    return greeting.find("\"world\"") != std::string::npos
+        && greeting.back() == '\n';
+}

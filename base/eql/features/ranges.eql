@@ -1,0 +1,5 @@
+-- Select an inclusive range of blocks without listing each block
+GET number, timestamp, gas_used
+FROM block 2:10
+ON eth
+DUMP "range_blocks.json";

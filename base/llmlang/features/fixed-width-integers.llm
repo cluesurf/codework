@@ -1,0 +1,6 @@
+// Guaranteed platform-independent fixed-width integer types
+: main
+    = small:i8 127
+    = port:u16 65535
+    = counter:i64 1000000000000
+    ( @ sizeof small, @ sizeof port, @ sizeof counter )

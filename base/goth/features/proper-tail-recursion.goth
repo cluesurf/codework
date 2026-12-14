@@ -1,0 +1,8 @@
+# Accumulator-passing tail recursion runs in constant stack space
+╭─ sumTo : I64 → I64 → I64
+╰─ if ₁ ≤ 0
+   then ₀
+   else sumTo (₁ - 1) (₀ + ₁)
+
+╭─ main : () → I64
+╰─ sumTo 100000 0  # 5000050000

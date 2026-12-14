@@ -1,0 +1,12 @@
+function circleArea(radius as double float)
+    area as double float
+    area = 3.141592653589793 * radius * radius
+endfunction area
+
+zero# = 0.0
+infVal# = 1.0 / zero#
+nanVal# = zero# / zero#
+print circleArea(2.5)
+print infVal#
+print (nanVal# <> nanVal#)
+end

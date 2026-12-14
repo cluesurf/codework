@@ -1,0 +1,12 @@
+app Geometry
+Given
+  choice Shape
+    Circle { radius: decimal }
+    Rectangle { width: decimal, height: decimal }
+When
+  scenario area(shape: Shape) -> decimal by=members
+    do
+      if shape is Circle
+        return 3.14159265 * shape.radius * shape.radius
+      else
+        return shape.width * shape.height

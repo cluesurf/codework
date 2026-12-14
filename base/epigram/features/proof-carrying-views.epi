@@ -1,0 +1,9 @@
+-- Indexed proof-carrying view pairing memory locations with their values
+data At (l : Loc) (v : Nat) : * where
+  atProof (val : Nat) : At l val
+
+data Swapped (l1 : Loc) (l2 : Loc) (a : Nat) (b : Nat) : * where
+  mkSwapped (p1 : At l1 b) (p2 : At l2 a) : Swapped l1 l2 a b
+
+let swapPtr (pf1 : At l1 a) (pf2 : At l2 b) : Swapped l1 l2 a b
+  swapPtr (atProof a) (atProof b) => mkSwapped (atProof b) (atProof a)

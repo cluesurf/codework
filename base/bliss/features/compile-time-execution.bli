@@ -1,0 +1,12 @@
+MODULE comptime_mod (IDENT = '1.0') =
+BEGIN
+  MACRO ct_fact (n) =
+    %IF n LEQ 1 %THEN 1 %ELSE (n) * ct_fact(n - 1) %FI %;
+
+  LITERAL FACT_6 = ct_fact(6);
+  BIND fact_table = UPLIT(FACT_6);
+
+  GLOBAL ROUTINE get_fact6 =
+    .fact_table[0];
+END
+ELUDOM

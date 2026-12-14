@@ -1,0 +1,10 @@
+declaration scope PioneerRecord:
+  output pioneer content (integer, integer)
+  output identifier content integer
+  output publication_year content integer
+
+scope PioneerRecord:
+  # Heterogeneous fixed-arity tuple with 1-based positional access
+  definition pioneer equals (1, 1843)
+  definition identifier equals pioneer.1
+  definition publication_year equals pioneer.2

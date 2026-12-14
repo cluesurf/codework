@@ -1,0 +1,13 @@
+PROC pickLabel$:(flag%)
+  LOCAL label$(16)
+  IF flag% <> 0
+    label$ = "enabled"
+  ELSE
+    label$ = "disabled"
+  ENDIF
+  RETURN label$
+ENDP
+
+PROC main:
+  PRINT pickLabel$:(-1)
+ENDP

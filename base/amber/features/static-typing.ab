@@ -1,0 +1,8 @@
+fun line_total(unit_price: Num, quantity: Num): Num {
+    return unit_price * quantity
+}
+
+main {
+    let total: Num = line_total(15, 3)
+    echo total
+}

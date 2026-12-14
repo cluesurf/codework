@@ -1,0 +1,5 @@
+// Match single Unicode scalar characters 'A' and 'Ω'
+letter = { 'A'..'A' }
+omega = { 'Ω'..'Ω' }
+
+pair = { SOI ~ letter ~ " " ~ omega ~ EOI }

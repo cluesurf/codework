@@ -1,0 +1,8 @@
+# GraphQL Float represents double-precision IEEE-754 floating-point numbers.
+type Query {
+  circleArea(radius: Float! = 2.5): Float!
+}
+
+query AreaSample {
+  circleArea(radius: 2.5)
+}

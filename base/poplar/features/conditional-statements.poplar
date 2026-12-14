@@ -1,0 +1,15 @@
+namespace signs
+
+fun record_sign(n: int, log: list<str>):
+    if n > 0:
+        log.push("pos")
+    elif n == 0:
+        log.push("zero")
+    else:
+        log.push("neg")
+
+mcfun main:
+    var entries: list<str> = []
+    record_sign(5, entries)
+    record_sign(0, entries)
+    record_sign(-2, entries)

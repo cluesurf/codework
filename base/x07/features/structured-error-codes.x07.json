@@ -1,0 +1,17 @@
+{
+  "schema_version": "x07.x07ast@0.4.0",
+  "kind": "entry",
+  "module_id": "main",
+  "imports": [],
+  "decls": [
+    {
+      "kind": "defn",
+      "name": "main.expected_i32",
+      "params": [],
+      "result": "i32",
+      "body": ["str.lit", "abc"]
+    }
+  ],
+  "expected_diagnostic": { "code": "X07-E0308", "pointer": "/decls/0/body", "expected": "i32", "found": "str" },
+  "solve": ["main.expected_i32"]
+}

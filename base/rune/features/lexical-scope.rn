@@ -1,0 +1,12 @@
+let base = 10;
+
+fn addBase(x: int) -> int {
+  return x + base;
+}
+
+export fn main() -> int {
+  let base = 100;
+  let result = addBase(5);
+  println("{}", result);
+  return 0;
+}

@@ -1,0 +1,8 @@
+fn add_one(x) { x + 1 }
+fn square(x) { x * x }
+
+let ops = [add_one, square];
+let step1 = ops[0](3);
+let step2 = ops[1](step1);
+
+{after_add: step1, after_square: step2}

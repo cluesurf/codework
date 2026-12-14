@@ -1,0 +1,8 @@
+# Emit static executable: python3 laze/lazec.py --static hello.laze hello
+extern _write
+extern _exit
+
+fn main()
+  msg := "Hello, Ada!\n"
+  write(1, msg, 12)
+  exit(0)

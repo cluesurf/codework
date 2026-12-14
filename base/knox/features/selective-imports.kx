@@ -1,0 +1,7 @@
+import stats::{min, max};
+
+fn main() -> () {
+  print(min(3, 7));
+  print(max(3, 7));
+  // abs(-3) fails with an unbound-name error because abs was not imported
+}

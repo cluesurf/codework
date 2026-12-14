@@ -1,0 +1,12 @@
+! Runtime string and dynamic array memory reclamation
+LET head$ = "head"
+LET middle$ = head$ & "->middle"
+LET tail$ = middle$ & "->tail"
+
+LET orphanA$ = "cycleA"
+LET orphanB$ = orphanA$ & "<->cycleB"
+LET orphanA$ = ""
+LET orphanB$ = ""
+
+PRINT tail$
+END

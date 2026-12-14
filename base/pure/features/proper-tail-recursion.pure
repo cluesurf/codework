@@ -1,0 +1,4 @@
+sumTo 0 acc = acc;
+sumTo n acc = sumTo (n - 1) (acc + n);
+
+let total = sumTo 100000 0L; // 5000050000L

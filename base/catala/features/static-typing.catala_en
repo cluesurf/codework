@@ -1,0 +1,12 @@
+declaration line_total content integer
+  depends on
+    unit_price content integer,
+    quantity content integer
+  equals unit_price * quantity
+
+declaration scope OrderLine:
+  output total content integer
+
+scope OrderLine:
+  # Static type checker verifies integer arguments and yields 45
+  definition total equals line_total of (15, 3)

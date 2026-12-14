@@ -1,0 +1,11 @@
+@startuml
+!$words = { "items": ["ant", "bear", "cat"] }
+!$total = 0
+!foreach $word in $words.items
+  !$total = $total + %strlen($word)
+!endfor
+
+note as LengthSum
+  total = $total
+end note
+@enduml

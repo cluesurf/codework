@@ -1,0 +1,7 @@
+defaults: &defaults
+  workers: 4
+
+serviceConfig:
+  <<: *defaults
+  host: "api.local"
+  port: 8080

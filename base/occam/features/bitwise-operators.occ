@@ -1,0 +1,9 @@
+PROC bit.ops (INT r.and, INT r.or, INT r.xor, INT r.not)
+  VAL INT mask.a IS #0C:
+  VAL INT mask.b IS #0A:
+  SEQ
+    r.and := mask.a /\ mask.b
+    r.or := mask.a \/ mask.b
+    r.xor := mask.a >< mask.b
+    r.not := (~mask.a) /\ #0F
+:

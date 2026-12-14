@@ -1,0 +1,11 @@
+<UserControl
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:local="clr-namespace:GameApp"
+  x:Class="GameApp.HudView">
+  <StackPanel>
+    <local:Player x:Name="Hero" Health="100" HealthChanged="OnHealthChanged" />
+    <Button Content="Take 20 Damage" Command="{Binding SetHealthCommand, ElementName=Hero}" CommandParameter="80" />
+    <TextBlock Text="{Binding LastObservedHealth}" />
+  </StackPanel>
+</UserControl>

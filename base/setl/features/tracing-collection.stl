@@ -1,0 +1,6 @@
+program tracing_collection_demo;
+    head := ["head", ["middle", ["tail", om]]];
+    orphan_graph := {["orphanA", "orphanB"], ["orphanB", "orphanA"]};
+    orphan_graph := om;  $ unreachable cycle reclaimed by tracing GC
+    print(head(1), head(2)(1), head(2)(2)(1));
+end program tracing_collection_demo;

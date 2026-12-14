@@ -1,0 +1,11 @@
+\ Indentation determines every block in ABC with no end keywords
+HOW TO RETURN classify.sign n:
+  SELECT:
+    n > 0:
+      RETURN "positive"
+    n < 0:
+      RETURN "negative"
+    ELSE:
+      RETURN "zero"
+
+WRITE classify.sign 7, classify.sign 0, classify.sign -3 /

@@ -1,0 +1,11 @@
+dtmc
+
+const int stepFive = 5;
+
+module StepCounter
+  count : [0..50] init 10;
+  [inc] count + stepFive <= 50 -> (count' = count + stepFive);
+endmodule
+
+// Instantiate a renamed copy parameterized over its variables and actions
+module CounterFive = StepCounter [ count = count5, inc = inc5 ] endmodule

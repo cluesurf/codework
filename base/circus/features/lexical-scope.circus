@@ -1,0 +1,13 @@
+\begin{axdef}
+  base : \num \\
+  addBase : \num \fun \num
+\where
+  base = 10 \\
+  \forall x : \num @ addBase(x) = x + base
+\end{axdef}
+\begin{circus}
+  \circchannel~out : \num \\
+  \circprocess~Caller \circdef \circbegin
+    \circspot \circvar base : \num @ base := 100 \circseq out!(addBase(5)) \then \Skip
+  \circend
+\end{circus}

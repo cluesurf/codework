@@ -1,0 +1,15 @@
+syntax = "proto3";
+package math.v1;
+
+message Math {
+  message Test {
+    message SquareRequest {
+      int32 x = 1;
+    }
+    message SquareResponse {
+      int32 result = 1;
+    }
+  }
+
+  Test.SquareRequest sample = 1;
+}

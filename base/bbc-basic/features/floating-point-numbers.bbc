@@ -1,0 +1,5 @@
+radius# = 2.5
+area# = 3.141592653589793 * radius# * radius#
+PRINT area#
+ON ERROR LOCAL PRINT "Trapped IEEE exception: "; REPORT$ : END
+PRINT 1.0 / 0.0

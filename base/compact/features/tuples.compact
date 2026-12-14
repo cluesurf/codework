@@ -1,0 +1,8 @@
+import CompactStandardLibrary;
+
+export pure circuit pioneerInfo(): [Opaque<"string">, Uint<16>] {
+  const pioneer: [Opaque<"string">, Uint<16>] = ["Ada", 1843];
+  const name: Opaque<"string"> = pioneer[0];
+  const year: Uint<16> = pioneer[1];
+  return [name, year];
+}

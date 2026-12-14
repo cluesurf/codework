@@ -1,0 +1,7 @@
+PREFIX csv: <http://example.org/csv#>
+PREFIX tsv: <http://example.org/tsv#>
+SELECT ?x ?csvOut ?tsvOut WHERE {
+  VALUES ?x { "Ada" }
+  BIND(csv:format(?x) AS ?csvOut)
+  BIND(tsv:format(?x) AS ?tsvOut)
+}

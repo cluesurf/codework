@@ -1,0 +1,12 @@
+// Optional result checked statically before dereferencing
+: findCity code:str -> opt str
+    ? == $ ^0 "BKY" Some "Berkeley" None
+
+: resolve code:str -> str
+    = found @ findCity > ^0
+    ? @ is_some $ found @ unwrap > found "unknown"
+
+: main
+    . ) 1 @ resolve "BKY"
+    . ) 1 @ resolve "ZZZ"
+    0

@@ -1,0 +1,21 @@
+MODULE classify_mod (IDENT = '1.0') =
+BEGIN
+  GLOBAL ROUTINE classify_sign (n) =
+  BEGIN
+    IF .n GTR 0
+    THEN
+      BEGIN
+        UPLIT(%ASCIZ 'positive')
+      END
+    ELSE IF .n LSS 0
+    THEN
+      BEGIN
+        UPLIT(%ASCIZ 'negative')
+      END
+    ELSE
+      BEGIN
+        UPLIT(%ASCIZ 'zero')
+      END
+  END;
+END
+ELUDOM

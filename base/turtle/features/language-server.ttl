@@ -1,0 +1,12 @@
+@prefix ex: <https://example.org/api/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# RDF metadata supplies hover docs and go-to-definition spans in Turtle LSP editors
+ex:greet a ex:Function ;
+    rdfs:label "greet(name: xsd:string) -> xsd:string" ;
+    rdfs:comment "Returns a greeting string for the given person name." ;
+    ex:paramType xsd:string ;
+    ex:returnType xsd:string .
+
+ex:callSite ex:invokes ex:greet .

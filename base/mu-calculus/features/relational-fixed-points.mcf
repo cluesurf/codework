@@ -1,0 +1,7 @@
+% Least fixed-point transitive closure (path) over directed edges
+mu Path(src: Nat = 1, dst: Nat) . (
+  <edge(src, dst)> true ||
+  exists mid: Nat . (
+    <edge(src, mid)> Path(mid, dst)
+  )
+)

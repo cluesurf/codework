@@ -1,0 +1,18 @@
+(defglobal trace-log nil)
+(defclass <base-record> () ())
+(defclass <checked-record> (<base-record>) ())
+
+(defgeneric validate (item))
+(defmethod validate :before ((item <checked-record>))
+  (setq trace-log (append trace-log '("checked:before"))))
+(defmethod validate :before ((item <base-record>))
+  (setq trace-log (append trace-log '("base:before"))))
+(defmethod validate ((item <base-record>))
+  (setq trace-log (append trace-log '("base:primary"))))
+(defmethod validate :after ((item <base-record>))
+  (setq trace-log (append trace-log '("base:after"))))
+(defmethod validate :after ((item <checked-record>))
+  (setq trace-log (append trace-log '("checked:after"))))
+
+(validate (create (class <checked-record>)))
+(format (standard-output) "~S~%" trace-log)

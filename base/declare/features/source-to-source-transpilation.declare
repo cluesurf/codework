@@ -1,0 +1,10 @@
+App [
+    width = 260,
+    height = 64,
+
+    greet(name: string): string {
+        return `Hello, ${name}!`
+    },
+
+    Text [ x = center, y = center, text = { greet("Ada") } ]
+]

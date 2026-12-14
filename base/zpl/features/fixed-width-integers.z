@@ -1,0 +1,12 @@
+program fixed_width_integers;
+
+procedure fixed_width_integers();
+var
+  small   : sbyte = 127;
+  port    : ushortint = 65535;
+  counter : longint = 1000000000000;
+begin
+  writeln(small, " (1 byte)");
+  writeln(port, " (2 bytes)");
+  writeln(counter, " (8 bytes)");
+end;

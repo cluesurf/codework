@@ -1,0 +1,11 @@
+app Discounts
+When
+  scenario add_ten_locally(amount: int) -> int by=members
+    do
+      let adjusted = amount + 10
+      return adjusted
+  scenario check_price() -> list<int> by=members
+    do
+      let price = 50
+      let updated = call add_ten_locally(amount=price)
+      return [updated, price]

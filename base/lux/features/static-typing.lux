@@ -1,0 +1,9 @@
+fn line_total(unit_price: int, quantity: int) -> int {
+    return unit_price * quantity;
+}
+
+fn check_total() -> int {
+    let total: int = line_total(15, 3); // 45
+    // Mismatched types such as line_total(15.0, 3) fail static type checking
+    return total;
+}

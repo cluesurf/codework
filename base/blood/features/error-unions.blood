@@ -1,0 +1,10 @@
+enum InvalidPort { BadSyntax }
+enum OutOfRange { TooHigh }
+
+fn parse_port(text: Text) -> u16 fails { InvalidPort, OutOfRange } {
+    let raw = text.parse_int().or_fail(InvalidPort.BadSyntax)
+    if raw < 0 || raw > 65535 {
+        fail OutOfRange.TooHigh
+    }
+    raw as u16
+}

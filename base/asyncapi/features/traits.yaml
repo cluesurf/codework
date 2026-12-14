@@ -1,0 +1,21 @@
+asyncapi: 3.0.0
+info: { title: Article Summary Events, version: 1.0.0 }
+channels:
+  articles:
+    address: content/articles
+    messages:
+      article:
+        traits:
+          - $ref: "#/components/messageTraits/summarizable"
+        payload:
+          type: object
+          properties:
+            title: { type: string }
+components:
+  messageTraits:
+    summarizable:
+      headers:
+        type: object
+        required: [summary]
+        properties:
+          summary: { type: string }

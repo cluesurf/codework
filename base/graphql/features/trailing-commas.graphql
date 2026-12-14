@@ -1,0 +1,21 @@
+type Query {
+  joinTwo(
+    first: String!,
+    second: String!,
+  ): String!
+  palette(
+    colors: [String!]!,
+  ): [String!]!
+}
+
+query FormatColors {
+  palette(colors: [
+    "red",
+    "green",
+    "blue",
+  ])
+  joinTwo(
+    first: "red",
+    second: "blue",
+  )
+}

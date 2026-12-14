@@ -1,0 +1,11 @@
+#include "Halide.h"
+using namespace Halide;
+
+bool check_booleans() {
+    bool isReady = true;
+    bool hasError = false;
+    bool ok = isReady && !hasError;     // true
+    bool failed = !isReady || hasError; // false
+    Expr halide_ok = Expr(isReady) && !Expr(hasError);
+    return ok && !failed && halide_ok.type().is_bool();
+}

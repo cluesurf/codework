@@ -1,0 +1,8 @@
+# Binary layout (hex) using distinct boolean tags 0xc3 (true) and 0xc2 (false)
+83                         # fixmap (3 entries)
+  a7 69735265616479        # fixstr "isReady"
+  c3                       # true (distinct from fixint 0x01)
+  a8 6861734572726f72      # fixstr "hasError"
+  c2                       # false (distinct from fixint 0x00)
+  aa 7265616479416e644f6b  # fixstr "readyAndOk"
+  c3                       # true

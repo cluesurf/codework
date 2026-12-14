@@ -1,0 +1,8 @@
+// Reachable chain survives GC while unreachable cycle is reclaimed
+let tail = { label: "tail", next: null }
+let middle = { label: "middle", next: tail }
+let head = { label: "head", next: middle }
+let orphanA = { label: "A", peer: null }
+let orphanB = { label: "B", peer: orphanA }
+orphanA.peer = orphanB
+head.next.next.label

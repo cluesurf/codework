@@ -1,0 +1,16 @@
+{
+  "schema_version": "x07.x07ast@0.4.0",
+  "kind": "entry",
+  "module_id": "main",
+  "imports": ["std.io"],
+  "decls": [
+    {
+      "kind": "defn",
+      "name": "main.main",
+      "params": [],
+      "result": "i32",
+      "body": ["begin", ["std.io.println", "ready"], 0]
+    }
+  ],
+  "solve": ["main.main"]
+}

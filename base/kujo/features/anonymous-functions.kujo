@@ -1,0 +1,8 @@
+func makeAdder(step) {
+    return func(x) {
+        return x + step
+    }
+}
+
+let addFive := makeAdder(5)
+print(addFive(7))

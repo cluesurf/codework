@@ -1,0 +1,7 @@
+# Concatenation composes functions directly from left to right
+DEFINE
+    increment == 1 +;
+    square == dup *;
+    composed == increment square .
+
+4 composed .

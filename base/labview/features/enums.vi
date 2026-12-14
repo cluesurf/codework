@@ -1,0 +1,10 @@
+// LabVIEW G Enum Type Def (.ctl) with exhaustive Case Structure
+TypeDef Enum TrafficLight { Red = 0, Yellow = 1, Green = 2 }
+
+SubVI nextLight(Control(TrafficLight) light) -> Indicator(TrafficLight) next {
+    CaseStructure (light) {
+        TrafficLight.Red:    next = TrafficLight.Green;
+        TrafficLight.Green:  next = TrafficLight.Yellow;
+        TrafficLight.Yellow: next = TrafficLight.Red;
+    }
+}

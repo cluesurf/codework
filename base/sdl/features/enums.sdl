@@ -1,0 +1,14 @@
+newtype TrafficLight
+  literals Red, Yellow, Green;
+endnewtype TrafficLight;
+
+procedure NextLight;
+  fpar in light TrafficLight;
+  returns TrafficLight;
+  start;
+    decision light;
+      (Red): return Green;
+      (Green): return Yellow;
+      (Yellow): return Red;
+    enddecision;
+endprocedure NextLight;

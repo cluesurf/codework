@@ -1,0 +1,8 @@
+/* Reopen built-in Int class in the live image */
+now(Int)!!
+Def isEvenNumber(self)
+{
+  ^((self mod 2) = 0);
+}!!
+
+results := Array(isEvenNumber(4), isEvenNumber(7));

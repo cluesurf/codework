@@ -1,0 +1,9 @@
+using system;
+
+let probeCount = ref 0;
+safeDivides divisor dividend = divisor ~= 0 && dividend mod divisor == 0;
+probeSideEffect _ = (put probeCount (get probeCount + 1); 1);
+
+let first = safeDivides 0 10;
+let second = 1 || probeSideEffect ();
+let count = get probeCount; // 0

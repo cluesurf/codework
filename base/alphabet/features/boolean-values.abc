@@ -1,0 +1,7 @@
+#alphabet<en>
+bool isReady = true
+bool hasError = false
+bool proceed = isReady && !hasError
+bool failed = !isReady || hasError
+z.o(proceed)
+z.o(failed)

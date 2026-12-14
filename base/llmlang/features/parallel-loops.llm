@@ -1,0 +1,5 @@
+// Pure map asserts iteration independence for parallel execution
+: main
+    = xs [1, 2, 3, 4, 5, 6]
+    = ys map \ x * $ ^0 $ ^0 $ xs
+    > ys

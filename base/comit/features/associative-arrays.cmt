@@ -1,0 +1,6 @@
+* Key-value constituent table mapping names to scores
+INIT   $ = ADA/.95 + LIN/.88 + SAM/.91 // UPDATE
+UPDATE $ + LIN/.88 + $ = 1 + LIN/.92 + 3 // LOOKUP
+LOOKUP $ + LIN/.92 + $ = 2         // *WOT1 *   DONE
+DONE   $ = 0                       //           *
+       END

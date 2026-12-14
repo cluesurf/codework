@@ -1,0 +1,20 @@
+\begin{circus}
+  \circprocess~Account \circdef \circbegin
+    \begin{schema}{State}
+      balance : \num
+    \where
+      balance \geq 0
+    \end{schema}
+    \begin{schema}{Deposit}
+      \Delta State; n? : \nat
+    \where
+      balance' = balance + n?
+    \end{schema}
+    \begin{schema}{Withdraw}
+      \Delta State; n? : \nat
+    \where
+      n? \leq balance \land balance' = balance - n?
+    \end{schema}
+    \circspot balance := 0 \circseq Deposit
+  \circend
+\end{circus}

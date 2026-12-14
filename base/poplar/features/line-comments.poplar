@@ -1,0 +1,9 @@
+namespace math
+
+// Compute twice the given integer input
+fun doubleValue(n: int) -> int:
+    return 2 * n // multiply input by 2
+
+mcfun main:
+    var #result = doubleValue(21)
+    /tellraw @a {{text(#result)}}

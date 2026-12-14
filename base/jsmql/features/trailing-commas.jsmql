@@ -1,0 +1,14 @@
+const colors = [
+  "red",
+  "green",
+  "blue",
+];
+
+function joinTwo(
+  first,
+  second,
+) {
+  return first + "-" + second;
+}
+
+const label = joinTwo(colors[0], colors[2]); // "red-blue"

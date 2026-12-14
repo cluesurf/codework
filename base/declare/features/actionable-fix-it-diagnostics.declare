@@ -1,0 +1,13 @@
+View FixItExample [
+    width = 260,
+    height = 48,
+    totalCount: number = 1,
+
+    // Referencing misspelled `totalCout` triggers a span diagnostic:
+    // error TS2552: Cannot find name 'totalCout'. Did you mean 'totalCount'?
+    readTotal(): number {
+        return totalCount
+    },
+
+    Text [ x = center, y = center, text = { `${readTotal()}` } ]
+]

@@ -1,0 +1,18 @@
+func parsePositive(text) {
+    let value := int(text)
+    if value <= 0 {
+        throw "expected positive integer"
+    }
+    return value
+}
+
+func safeParse(text) {
+    try {
+        return parsePositive(text)
+    } except err {
+        return 0
+    }
+}
+
+print(safeParse("-4"))
+print(safeParse("12"))

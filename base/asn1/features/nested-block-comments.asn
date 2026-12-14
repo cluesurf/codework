@@ -1,0 +1,11 @@
+ActiveValueModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+  /* Outer block comment disabling legacy value:
+     /* Inner block comment around deprecated fallback:
+        legacyValue INTEGER ::= 10
+     */
+     retiredValue INTEGER ::= 20
+  */
+  ActiveValue ::= INTEGER (42)
+
+  activeValue ActiveValue ::= 42
+END

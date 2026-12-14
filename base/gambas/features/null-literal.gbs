@@ -1,0 +1,10 @@
+Public Function DisplayName(nickname As String) As String
+  If IsNull(nickname) Then Return "guest"
+  Return nickname
+End
+
+Public Sub Main()
+  Dim nickname As String = Null
+  Print DisplayName(nickname)
+  Print DisplayName("")
+End

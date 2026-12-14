@@ -1,0 +1,6 @@
+% Prefix modal, negation, and fixed-point operators
+nu Always . (
+  !error &&
+  [compute(3, 4, 5)] val((3 + 4) * 5 == 35) &&
+  [.] Always
+)

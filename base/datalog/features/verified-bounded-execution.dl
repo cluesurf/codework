@@ -1,0 +1,16 @@
+% Bounded header scan guaranteed to terminate within 8 steps
+packet_byte(0, 69).
+packet_byte(1, 0).
+packet_byte(2, 40).
+
+valid_step(0).
+valid_step(Next) :-
+    valid_step(Step),
+    Step < 7,
+    Next = Step + 1.
+
+inspected(Step, Byte) :-
+    valid_step(Step),
+    packet_byte(Step, Byte).
+
+?- inspected(Step, Byte).

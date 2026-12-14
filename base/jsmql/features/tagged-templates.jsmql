@@ -1,0 +1,9 @@
+function escapeHtml(parts, ...values) {
+  const escape = s => String(s).replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  return parts.reduce((acc, part, idx) =>
+    acc + part + (idx < values.length ? escape(values[idx]) : ""), ""
+  );
+}
+
+const raw = "<script>alert(1)</script>";
+const safe = escapeHtml`<p>${raw}</p>`;

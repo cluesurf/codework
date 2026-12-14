@@ -1,0 +1,12 @@
+fn build_graphs() {
+    tail = {name: "tail", next: null}
+    middle = {name: "middle", next: tail}
+    head = {name: "head", next: middle}
+    // Unreachable cycle reclaimed automatically by Go's tracing GC:
+    orphan_a = {name: "a", peer: null}
+    orphan_b = {name: "b", peer: orphan_a}
+    orphan_a.peer = orphan_b
+    return head
+}
+
+print(build_graphs().name)

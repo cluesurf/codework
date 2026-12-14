@@ -1,0 +1,11 @@
+MODULE hello_mod (IDENT = '1.0', MAIN = main_entry) =
+BEGIN
+  EXTERNAL ROUTINE puts;
+
+  GLOBAL ROUTINE main_entry =
+  BEGIN
+    puts(UPLIT(%ASCIZ 'Hello, Ada!'));
+    0
+  END;
+END
+ELUDOM

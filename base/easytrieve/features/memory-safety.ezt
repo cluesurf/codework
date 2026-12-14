@@ -1,0 +1,22 @@
+* Fixed-bound static storage avoids heap pointers and GC
+DEFINE WS-ITEMS W 4 B 0 OCCURS 4
+DEFINE WS-SUM   W 4 B 0 VALUE 0
+DEFINE WS-I     W 4 B 0 VALUE 1
+
+JOB INPUT NULL
+  WS-ITEMS(1) = 10
+  WS-ITEMS(2) = 20
+  WS-ITEMS(3) = 30
+  WS-ITEMS(4) = 40
+  PERFORM SUM-SLICE
+  WS-ITEMS(2) = 99
+  DISPLAY WS-SUM ' ' WS-ITEMS(2)
+  STOP
+
+SUM-SLICE. PROC
+  WS-I = 1
+  DO WHILE WS-I <= 3
+    WS-SUM = WS-SUM + WS-ITEMS(WS-I)
+    WS-I = WS-I + 1
+  END-DO
+END-PROC

@@ -1,0 +1,11 @@
+// Module manifest (buf.yaml) declares module name hello-demo and builds with: buf build
+syntax = "proto3";
+package hello.demo.v1;
+
+message HelloRequest {
+  string name = 1;
+}
+
+message HelloResponse {
+  string message = 1;
+}

@@ -1,0 +1,9 @@
+let items = [
+  { n = 1 },
+  { n = 2 },
+  { n = 3 },
+]
+
+from items
+derive { doubled = n * 2 }
+aggregate { total = sum doubled }

@@ -1,0 +1,15 @@
+@prefix ex: <https://example.org/prob/> .
+
+# Two fair coins conditioned on (a || b) yield exact posteriors P(a=true)=2/3, P(a=false)=1/3
+ex:coinModel a ex:DiscreteModel ;
+    ex:variable ex:coinA , ex:coinB ;
+    ex:condition "coinA || coinB" ;
+    ex:posterior [
+        ex:target ex:coinA ;
+        ex:probTrue 0.6666666667 ;
+        ex:probFalse 0.3333333333 ;
+        ex:exactRatio "2/3 vs 1/3"
+    ] .
+
+ex:coinA ex:priorTrue 0.5 .
+ex:coinB ex:priorTrue 0.5 .

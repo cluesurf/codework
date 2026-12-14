@@ -1,0 +1,13 @@
+program null_literal_demo;
+    nickname := om;
+    print(display_name(nickname));  $ guest
+    print(display_name(""));        $ empty string is not om
+
+    proc display_name(name);
+        if name = om then
+            return "guest";
+        else
+            return name;
+        end if;
+    end proc display_name;
+end program null_literal_demo;

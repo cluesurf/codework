@@ -1,0 +1,10 @@
+host = api.local
+port = 8080
+workers = 4
+
+rule emit_config
+  command = printf '{"host":"%s","port":%s,"workers":%s}\n' "$host" "$port" "$workers" > $out
+  description = CONFIG $out
+
+build service-config.json: emit_config
+default service-config.json

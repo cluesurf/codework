@@ -1,0 +1,13 @@
+{curl 8.0 applet}
+
+{define-proc {user-badge name:String, active:bool}:Graphic
+    {return
+        {HBox
+            style-class = "badge",
+            background = {if active then "#d1fae5" else "#e4e4e7"},
+            {text {value name}}
+        }
+    }
+}
+
+{user-badge "Ada", true}

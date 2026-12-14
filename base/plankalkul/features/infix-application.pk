@@ -1,0 +1,7 @@
+P1 divides (V0[:32.0], V1[:32.0]) => R0[:0]
+  V1 % V0 == 0 => R0
+END
+
+P2 main () => R0[:0]
+  3 `divides` 12 => R0
+END

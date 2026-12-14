@@ -1,0 +1,10 @@
+// Functions capture bindings from their defining lexical scope
+base = 10
+addBase(x: int): int := x + base
+
+caller(): int {
+  base = 100
+  addBase(5)
+}
+
+assert caller() == 15

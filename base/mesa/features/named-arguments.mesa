@@ -1,0 +1,13 @@
+NamedArgsDemo: PROGRAM =
+BEGIN
+  Connect: PROCEDURE [host: STRING, port: CARDINAL, tls: BOOLEAN] RETURNS [STRING] =
+  BEGIN
+    IF tls THEN RETURN ["https://example.com:443"]
+    ELSE RETURN ["http://example.com:80"];
+  END;
+
+  Main: PROCEDURE =
+  BEGIN
+    endpoint: STRING <- Connect[tls: TRUE, port: 443, host: "example.com"];
+  END;
+END.

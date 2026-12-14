@@ -1,0 +1,13 @@
+MODULE CallByValue;
+PROCEDURE AddTenLocally(amount: INTEGER): INTEGER;
+BEGIN
+  amount := amount + 10;
+  RETURN amount
+END AddTenLocally;
+VAR
+  price, updated: INTEGER;
+BEGIN
+  price := 50;
+  updated := AddTenLocally(price);
+  WRITE(updated); WRITE(price); WRITELN
+END CallByValue.

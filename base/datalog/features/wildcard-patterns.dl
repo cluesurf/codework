@@ -1,0 +1,7 @@
+% Wildcard _ matches and discards unused slots without lint warnings
+triple(10, "center", 30).
+
+middle(Y) :-
+    triple(_, Y, _).
+
+?- middle(Y).

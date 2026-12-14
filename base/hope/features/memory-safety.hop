@@ -1,0 +1,12 @@
+! HOPE eliminates manual pointers and dangling aliases through immutable values
+dec sum_list : list num -> num;
+--- sum_list ([]) <= 0;
+--- sum_list (x :: xs) <= x + sum_list (xs);
+
+dec safe_update : list num -> num # list num;
+--- safe_update (values) <=
+  let total == sum_list (values) in
+  (total, values <> [total]);
+
+dec result : num # list num;
+--- result <= safe_update ([2, 4, 6]);

@@ -1,0 +1,14 @@
+\begin{zed}
+  MAX\_RETRIES == 3
+\end{zed}
+
+\begin{axdef}
+  totalAttempts : \nat \fun \nat
+\where
+  \forall extra : \nat @
+    totalAttempts(extra) = MAX\_RETRIES + extra
+\end{axdef}
+
+\begin{zed}
+  attempts == totalAttempts(2)
+\end{zed}

@@ -1,0 +1,11 @@
+dtmc
+
+// Constant bindings are immutable throughout model construction
+const int port = 8080;
+formula nextPort = port + 1;
+
+// Attempting to assign port' inside a module is rejected statically
+module server
+  active : [8080..8085] init port;
+  [] active = port -> (active' = nextPort);
+endmodule

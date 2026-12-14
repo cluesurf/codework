@@ -1,0 +1,14 @@
+define  flags
+        integer ok1, ok2, cleaned
+unit    process
+calc    cleaned := 0
+if      ok1 = 0
+        jump    cleanup
+endif
+if      ok2 = 0
+        jump    cleanup
+endif
+write   steps ok
+unit    cleanup
+calc    cleaned := 1
+show    cleaned

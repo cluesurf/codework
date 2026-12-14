@@ -1,0 +1,7 @@
+// Return an anonymous closure capturing step via De Bruijn index ^1
+: makeAdder step:i64 -> (i64 -> i64)
+    \ x + $ ^0 $ ^1
+
+: main
+    = addFive @ makeAdder 5
+    @ addFive 7

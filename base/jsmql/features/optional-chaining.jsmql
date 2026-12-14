@@ -1,0 +1,5 @@
+const userWithCity = { profile: { city: "Berkeley" } };
+const userWithoutProfile = {};
+
+const cityA = userWithCity?.profile?.city ?? "unknown";       // "Berkeley"
+const cityB = userWithoutProfile?.profile?.city ?? "unknown"; // "unknown"

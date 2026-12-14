@@ -1,0 +1,10 @@
+.compute-net-total {
+  --gross-amount: 120;
+  --discount-amount: 25;
+  --net-total: calc(var(--gross-amount) - var(--discount-amount));
+  counter-reset: net-total var(--net-total);
+}
+
+.compute-net-total::after {
+  content: counter(net-total);
+}

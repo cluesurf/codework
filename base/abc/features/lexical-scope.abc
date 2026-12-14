@@ -1,0 +1,12 @@
+\ SHARE binds base from the workspace rather than the caller's local base
+PUT 10 IN base
+
+HOW TO RETURN add.base x:
+  SHARE base
+  RETURN x + base
+
+HOW TO run.caller:
+  PUT 100 IN base
+  WRITE add.base 5 /
+
+run.caller

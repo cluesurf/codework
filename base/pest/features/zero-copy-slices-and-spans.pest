@@ -1,0 +1,5 @@
+// Each rule yields a zero-copy Span referencing the original input buffer
+WHITESPACE = _{ " " }
+item = @{ ASCII_DIGIT+ }
+middle = { item ~ "," ~ item ~ "," ~ item }
+data = { SOI ~ "[" ~ item ~ "," ~ middle ~ "," ~ item ~ "]" ~ EOI }

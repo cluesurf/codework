@@ -1,0 +1,15 @@
+asyncapi: 3.0.0
+info:
+  title: Circle Area Events
+  version: 1.0.0
+channels:
+  circleArea:
+    address: math/circle-area
+    messages:
+      areaResult:
+        payload:
+          type: object
+          required: [radius, area]
+          properties:
+            radius: { type: number, format: double, examples: [2.5] }
+            area: { type: number, format: double, examples: [19.634954084936208] }

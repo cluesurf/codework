@@ -1,0 +1,15 @@
+View NickLengthView [
+    width = 240,
+    height = 48,
+
+    findNick(id: number): string | null {
+        return id === 1 ? "ada" : null
+    },
+
+    nickLength(id: number): number {
+        const nick = findNick(id)
+        return nick !== null ? nick.length : 0
+    },
+
+    Text [ x = center, y = center, text = { `${nickLength(1)} / ${nickLength(9)}` } ]
+]

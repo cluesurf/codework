@@ -1,0 +1,15 @@
+fn sumPositives(items)
+    var total = 0
+    for item in items
+        if item < 0
+            continue
+        end
+        total = total + item
+    end
+    total
+end
+
+fn main() -> Unit
+    let items = [3, -1, 4, -2, 5]
+    println(sumPositives(items))
+end

@@ -1,0 +1,8 @@
+FUNC computeNextPort -> INT
+  LET port 8080
+  LET nextPort ADD port 1
+  # Reassigning port to 9090 is rejected because LET bindings are immutable
+  RETURN nextPort
+
+FLOW next_port get /next-port
+  RETURN 200 computeNextPort

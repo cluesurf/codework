@@ -1,0 +1,7 @@
+#lang attalambda
+
+(def record-ping = UNIT)
+
+(let done = record-ping
+  (let same = (eq done UNIT)
+    (stdout (if same "unit ok\n" "mismatch\n"))))

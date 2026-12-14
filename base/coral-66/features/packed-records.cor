@@ -1,0 +1,9 @@
+'CORAL' HEADERS;
+'BEGIN'
+  'TABLE' PACKED HEADER [1, 2] [
+    TAG 'INTEGER' 0 : 'BITS'[8, 0];
+    ID 'INTEGER' 0 : 'BITS'[24, 8]
+  ];
+  TAG[0] := 1;
+  ID[0] := 4096;
+'END'

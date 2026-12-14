@@ -1,0 +1,13 @@
+# While loops evaluate the condition before the first iteration.
+define function halvings taking start as integer returning integer:
+  let mutable n be start.
+  let mutable steps be 0.
+  while n is greater than 1 do
+    set n to n divided by 2.
+    set steps to steps plus 1.
+  end.
+  return steps.
+end.
+
+assert invoke halvings to 1 is equal to 0.
+assert invoke halvings to 8 is equal to 3.

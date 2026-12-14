@@ -1,0 +1,17 @@
+asyncapi: 3.0.0
+info:
+  title: Typed Integer Channel
+  version: 1.0.0
+channels:
+  numbers:
+    address: stream/numbers
+    messages:
+      value:
+        payload: { type: integer, examples: [21, 42] }
+operations:
+  sendNumber:
+    action: send
+    channel: { $ref: "#/channels/numbers" }
+  receiveNumber:
+    action: receive
+    channel: { $ref: "#/channels/numbers" }

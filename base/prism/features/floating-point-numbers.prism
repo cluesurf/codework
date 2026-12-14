@@ -1,0 +1,14 @@
+dtmc
+
+const double pi = 3.141592653589793;
+const double radius = 2.5;
+const double area = pi * radius * radius;
+
+// Transition probabilities and rewards use IEEE-754 double precision
+rewards "circle_area"
+  true : area;
+endrewards
+
+module geometry
+  done : bool init true;
+endmodule

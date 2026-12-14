@@ -1,0 +1,9 @@
+\documentclass{article}
+\newcommand{\scale}{2}
+\newcommand{\scaled}[1]{\the\numexpr #1 * \scale\relax}
+\newcommand{\withScaleTen}[1]{%
+  {\renewcommand{\scale}{10}\scaled{#1}}%
+}
+\begin{document}
+Inner: \withScaleTen{4}, Outer: \scaled{4}
+\end{document}

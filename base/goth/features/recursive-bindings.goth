@@ -1,0 +1,5 @@
+# Local recursive binding brings factorial into scope inside its own body
+╭─ main : () → I64
+╰─ let rec factorial = λ→
+     if ₀ < 2 then 1 else ₀ × factorial (₀ - 1)
+   in factorial 5  # 120

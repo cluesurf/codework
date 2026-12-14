@@ -1,0 +1,13 @@
+declaration scope ApolloLanding:
+  output landing content date
+  output year_number content integer
+  output after_ten_days content date
+
+scope ApolloLanding:
+  # Native pipe-delimited ISO calendar date literal
+  definition landing equals |1969-07-20|
+  definition after_ten_days equals landing + 10 day
+  definition year_number equals
+    if landing >= |1969-01-01| and landing <= |1969-12-31|
+    then 1969
+    else 0

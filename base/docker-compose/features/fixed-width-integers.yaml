@@ -1,0 +1,10 @@
+services:
+  limits:
+    image: alpine:3.20
+    ports:
+      - "65535:65535"
+    labels:
+      small_int8: 127
+      port_uint16: 65535
+      counter_int64: 1000000000000
+    command: ["echo", "1 2 8"]

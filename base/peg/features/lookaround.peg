@@ -1,0 +1,4 @@
+# Syntactic predicates assert suffix without consuming " USD"
+DollarAmount <- "$" Amount &" USD"
+Amount       <- [0-9]+
+NotEuro      <- !" EUR"

@@ -1,0 +1,13 @@
+package example:math@0.1.0;
+
+/// Arithmetic helpers exported across the component boundary.
+interface math {
+  /// Doubles the given 32-bit signed integer.
+  /// Parameter `n`: input value.
+  /// Returns `2 * n` (for example, `double(6)` returns `12`).
+  double: func(n: s32) -> s32;
+}
+
+world math-docs {
+  export math;
+}

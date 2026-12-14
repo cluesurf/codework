@@ -1,0 +1,10 @@
+// Built directly with `lume build greet-cli.lm -o greet-cli`.
+fn greet(name: str) -> str
+{
+    "Hello, ${name}!"
+}
+
+fn main()
+{
+    print(greet("Ada"))
+}

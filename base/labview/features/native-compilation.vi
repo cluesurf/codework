@@ -1,0 +1,8 @@
+// LabVIEW G VI compiled to standalone native executable via Application Builder
+SubVI HelloAda {
+    Indicator(String) out = "Hello, Ada!";
+    WriteToStandardOutput(out);
+}
+
+// Build native binary from CLI:
+// LabVIEWCLI -OperationName ExecuteBuildSpec -ProjectPath hello.lvproj -BuildSpecName HelloAdaExe

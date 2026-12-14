@@ -1,0 +1,13 @@
+(: Functions resolve free variables from their lexical definition site :)
+declare variable $base as integer := 10;
+
+declare function local:add-base($x as integer) as integer {
+  $x + $base
+};
+
+declare function local:caller() as integer {
+  let $base := 100
+  return local:add-base(5)
+};
+
+local:caller()

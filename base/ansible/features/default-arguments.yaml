@@ -1,0 +1,22 @@
+- name: Apply default parameter values with Jinja default filter
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Call greeting omitting punctuation (defaults to '!')
+      ansible.builtin.set_fact:
+        default_greeting: "Hello, {{ name }}{{ punctuation | default('!') }}"
+      vars:
+        name: Ada
+
+    - name: Call greeting overriding punctuation with '?'
+      ansible.builtin.set_fact:
+        custom_greeting: "Hello, {{ name }}{{ punctuation | default('!') }}"
+      vars:
+        name: Ada
+        punctuation: "?"
+
+    - name: Verify both greetings
+      ansible.builtin.assert:
+        that:
+          - default_greeting == 'Hello, Ada!'
+          - custom_greeting == 'Hello, Ada?'

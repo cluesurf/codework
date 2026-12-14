@@ -1,0 +1,5 @@
+@ Bind external C abs(int) -> int from libc via _dyld
+('/usr/lib/libc.so'; 'abs'; 'c_abs'; 0 0) _dyld 0
+first := c_abs{-42}
+second := c_abs{17}
+(first; second)

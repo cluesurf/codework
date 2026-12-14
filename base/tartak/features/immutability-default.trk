@@ -1,0 +1,6 @@
+let base = 10
+let next = base + 5
+
+// Tartak bindings are pure and immutable by default; state advances via pure transitions
+fn stepCounter(counter: number): number = counter + 1
+let finalCount = stepCounter(stepCounter(0))

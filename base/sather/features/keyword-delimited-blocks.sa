@@ -1,0 +1,16 @@
+-- Keyword-delimited class, routine, and conditional blocks closed with `end;`
+class SIGN_CHECK is
+   classify_sign(n: INT): STR is
+      if n > 0 then
+         return "positive";
+      elsif n < 0 then
+         return "negative";
+      else
+         return "zero";
+      end;
+   end;
+
+   main is
+      #OUT + classify_sign(5) + " " + classify_sign(-2) + " " + classify_sign(0) + "\n";
+   end;
+end;

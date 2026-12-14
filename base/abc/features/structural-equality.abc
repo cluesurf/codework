@@ -1,0 +1,5 @@
+\ Built-in = compares compounds and nested lists deeply by value
+PUT ("a", {1; 2}) IN left
+PUT ("a", {1; 2}) IN right
+IF left = right:
+  WRITE "equal" /

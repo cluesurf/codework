@@ -1,0 +1,12 @@
+let departments = datatable(id: int, name: string, budget: int, email: string) [
+    10, "Eng", 500000, "eng@example.com"
+];
+let members = datatable(department_id: int, member_name: string, email: string) [
+    10, "Ada", "ada@example.com",
+    10, "Cam", "cam@example.com"
+];
+departments
+| where id == 10
+| join kind=inner (members) on $left.id == $right.department_id
+| summarize members = make_list(pack("name", member_name)) by name
+| project name, members

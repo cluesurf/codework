@@ -1,0 +1,4 @@
+// Quoted string literal with escaped double quotes and line feed
+greeting = { "Hello, \"world\"\n" }
+
+file = { SOI ~ greeting ~ EOI }

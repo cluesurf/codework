@@ -1,0 +1,16 @@
+@property --counter {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@scene {
+  box#meter;
+}
+
+#meter {
+  --base: 10;
+  --next: calc(var(--base) + 5);
+  --counter: 2;
+  width: calc(var(--next) * 1px);
+}

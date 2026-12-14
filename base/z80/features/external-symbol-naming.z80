@@ -1,0 +1,7 @@
+; Export binary symbol math_sum_v1 independently of local routine label
+    public math_sum_v1
+
+math_sum_v1:
+compute_total:
+    add hl, de
+    ret

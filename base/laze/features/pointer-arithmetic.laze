@@ -1,0 +1,6 @@
+fn inspectOffsets() -> i32
+  values := [10, 20, 30, 40]
+  ptr: *i32 = &values[0]
+  third := *(ptr + 2)
+  diff := (ptr + 3) - ptr
+  return third + diff

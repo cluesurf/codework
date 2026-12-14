@@ -1,0 +1,5 @@
+-- Pure signature omits {IO} and {State}, so side effects are rejected statically.
+def squareSum (a: Int) (b: Int) : Int =
+  a * a + b * b
+
+squareSum 3 4

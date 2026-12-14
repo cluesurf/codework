@@ -1,0 +1,7 @@
+let base = 10;
+let next = base + 5;
+// KQL let bindings are immutable; stateful counters are derived via row_cumsum
+range step from 1 to 2 step 1
+| serialize
+| extend counter = row_cumsum(1)
+| summarize Base = max(base), Next = max(next), Counter = max(counter)

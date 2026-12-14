@@ -1,0 +1,8 @@
+#lang attalambda
+
+(def make-adder step =
+  (lambda x (add x step)))
+
+(def add-five = (make-adder 5))
+(def result = (add-five 7))
+; result evaluates to 12

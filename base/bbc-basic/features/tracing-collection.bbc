@@ -1,0 +1,7 @@
+head$ = "head" + "->" + "middle" + "->" + "tail"
+orphanA$ = "orphanA"
+orphanB$ = "orphanB"
+orphanA$ = ""
+orphanB$ = ""
+REM BBC BASIC's string heap collector reclaims unreachable string allocations
+PRINT head$

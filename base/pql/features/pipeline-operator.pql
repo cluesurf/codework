@@ -1,0 +1,9 @@
+print raw = " ada lovelace "
+| extend trimmed = trim(" ", raw)
+| extend parts = split(trimmed, " ")
+| extend full_name = strcat(
+    toupper(substring(parts[0], 0, 1)), substring(parts[0], 1),
+    " ",
+    toupper(substring(parts[1], 0, 1)), substring(parts[1], 1)
+)
+| project full_name

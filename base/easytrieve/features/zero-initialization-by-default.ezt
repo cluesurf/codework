@@ -1,0 +1,10 @@
+* Working-storage fields initialize deterministically to zero or blank
+DEFINE METRICS        W 26 A
+  MET-COUNT  METRICS  1  4 B 0
+  MET-RATIO  METRICS  5  4 P 2
+  MET-ACTIVE METRICS  9  1 N 0
+  MET-LABEL  METRICS  10 16 A
+
+JOB INPUT NULL
+  DISPLAY MET-COUNT ' ' MET-RATIO ' ' MET-ACTIVE ' [' MET-LABEL ']'
+  STOP

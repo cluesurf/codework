@@ -1,0 +1,13 @@
+NetTotalModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+  Compute-net-total ::= SEQUENCE {
+    gross-amount    INTEGER,
+    discount-amount INTEGER,
+    net-total       INTEGER
+  }
+
+  sample-net-total Compute-net-total ::= {
+    gross-amount    100,
+    discount-amount 15,
+    net-total       85
+  }
+END

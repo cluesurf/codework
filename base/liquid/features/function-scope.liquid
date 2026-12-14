@@ -1,0 +1,6 @@
+{% assign flag = true %}
+{% if flag %}
+  {% assign label = "active" %}
+{% endif %}
+{% comment %}assign stays visible across the enclosing template scope{% endcomment %}
+{{ label }}

@@ -1,0 +1,10 @@
+View StatusBanner [
+    width = 300,
+    height = 48,
+
+    formatStatus(name: string, unreadCount: number): string {
+        return `Hello, ${name} (${unreadCount} unread)`
+    },
+
+    Text [ x = center, y = center, text = { formatStatus("Ada", 3) } ]
+]

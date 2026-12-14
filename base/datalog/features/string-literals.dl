@@ -1,0 +1,8 @@
+% Quoted string literal with escaped quotes and newline
+greeting("Hello, \"world\"\n").
+
+has_greeting(Text) :-
+    greeting(Text),
+    Text = "Hello, \"world\"\n".
+
+?- has_greeting(Text).

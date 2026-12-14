@@ -1,0 +1,4 @@
+// Read-only expression evaluation over immutable record slices without pointers
+sum(values) > 0
+  and length(values) >= 1
+  and all(values, item >= 0)

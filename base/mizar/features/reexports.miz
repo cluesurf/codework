@@ -1,0 +1,14 @@
+:: Facade article PRELUDE re-exposes clamp from internal MATH_INT
+environ
+ vocabularies MATH_INT, NUMBERS, REAL_1;
+ notations MATH_INT;
+ definitions MATH_INT;
+ theorems MATH_INT;
+
+begin
+
+:: Callers importing PRELUDE use clamp without referencing MATH_INT
+theorem ClampBounds:
+  for x, lo, hi being Real st lo <= hi holds
+    lo <= clamp(x, lo, hi) & clamp(x, lo, hi) <= hi
+  by MATH_INT:1;

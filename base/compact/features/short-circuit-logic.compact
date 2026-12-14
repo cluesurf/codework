@@ -1,0 +1,18 @@
+import CompactStandardLibrary;
+
+export ledger probeCount: Uint<64>;
+
+circuit probeSideEffect(): Boolean {
+  probeCount = (probeCount + 1) as Uint<64>;
+  return true;
+}
+
+export pure circuit safeDivides(divisor: Uint<64>, dividend: Uint<64>): Boolean {
+  return divisor != 0 && (dividend == divisor * (dividend / divisor));
+}
+
+export circuit checkShortCircuit(): [Boolean, Boolean] {
+  const divOk: Boolean = safeDivides(0, 10);
+  const skipped: Boolean = true || probeSideEffect();
+  return [divOk, skipped];
+}

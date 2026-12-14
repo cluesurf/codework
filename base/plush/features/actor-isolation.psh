@@ -1,0 +1,18 @@
+fun counter_loop() {
+    let var value = 0;
+    while (true) {
+        let msg = $actor_recv();
+        if (msg.kind == "increment") {
+            value = value + msg.delta;
+        } else if (msg.kind == "current") {
+            $actor_send(msg.reply_to, value);
+            return;
+        }
+    }
+}
+
+let actor_id = $actor_spawn(counter_loop);
+$actor_send(actor_id, { kind: "increment", delta: 3 });
+$actor_send(actor_id, { kind: "increment", delta: 4 });
+$actor_send(actor_id, { kind: "current", reply_to: $actor_id() });
+$println($actor_recv().to_s());

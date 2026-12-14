@@ -1,0 +1,11 @@
+$ENTRY Go {
+    , 10 : t.Slot
+    , <Add t.Slot 5> : s.Sum
+    , ('ten') : t.Slot2
+    , <Length t.Slot2> : s.Len
+    = <Prout s.Sum s.Len>;
+}
+
+Length {
+    (e.Text), <Lenw e.Text> : s.Count e.Rest = s.Count;
+}

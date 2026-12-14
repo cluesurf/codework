@@ -1,0 +1,8 @@
+# Executed directly by gitlab-runner without a separate compilation step
+stages:
+  - run
+
+hello:
+  stage: run
+  script:
+    - echo "Hello, Ada!"

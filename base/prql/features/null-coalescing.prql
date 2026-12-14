@@ -1,0 +1,11 @@
+let resolve_timeout = timeout -> timeout ?? 30
+
+from [
+  { label = "absent", timeout = null },
+  { label = "zero", timeout = 0 },
+  { label = "custom", timeout = 12 },
+]
+select {
+  label,
+  seconds = resolve_timeout timeout,
+}

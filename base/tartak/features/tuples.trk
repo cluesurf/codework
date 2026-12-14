@@ -1,0 +1,7 @@
+let pair: (string, number) = ("Ada", 1843)
+
+fn firstOf(p: (string, number)): string =
+  match p { (name, _) => name }
+
+fn secondOf(p: (string, number)): number =
+  match p { (_, year) => year }

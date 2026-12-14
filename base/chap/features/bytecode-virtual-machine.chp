@@ -1,0 +1,5 @@
+// Compiled into Chap VM instructions and executed by the managed VM
+"Hello, " -> $prefix
+"Ada!" -> $name
+$prefix, $name -> concat -> $message
+$message -> print

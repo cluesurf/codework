@@ -1,0 +1,9 @@
+banao display_name(nickname) {
+    agar (nickname == kuch_nahi) {
+        wapas "guest";
+    }
+    wapas nickname;
+}
+
+maan nickname = kuch_nahi;
+dikhao display_name(nickname);

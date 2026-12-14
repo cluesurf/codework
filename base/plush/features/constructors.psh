@@ -1,0 +1,11 @@
+class Rectangle {
+    init(self, width, height) {
+        $assert(width > 0 && height > 0);
+        self.width = width;
+        self.height = height;
+        self.area = width * height;
+    }
+}
+
+let rect = Rectangle(3, 6);
+$println(rect.area.to_s());

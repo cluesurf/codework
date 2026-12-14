@@ -1,0 +1,23 @@
+interface Printable {
+  printLabel: String!
+}
+
+interface Serializable {
+  toBytes: [Int!]!
+}
+
+type Document implements Printable & Serializable {
+  printLabel: String!
+  toBytes: [Int!]!
+}
+
+type Query {
+  document: Document!
+}
+
+query ReadDocument {
+  document {
+    printLabel
+    toBytes
+  }
+}

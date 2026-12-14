@@ -1,0 +1,8 @@
+.\" Interpolate string and register values inside one template
+.de formatStatus
+.ds name \\$1
+.nr unreadCount \\$2
+Hello, \\*[name] (\\n[unreadCount] unread)
+.br
+..
+.formatStatus Ada 3

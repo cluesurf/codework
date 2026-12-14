@@ -1,0 +1,7 @@
+@ IEEE-754 double precision area and special float results
+circleArea{radius}: 3.141592653589793 * radius * radius
+area := circleArea{2.5}
+posInf := 1.0 % 0.0
+notNum := 0.0 % 0.0
+nanDiffers := notNum ~= notNum
+(area; posInf; nanDiffers)

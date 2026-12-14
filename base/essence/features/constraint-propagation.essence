@@ -1,0 +1,10 @@
+language Essence 1.3
+
+letting Node be new type enum { A, B, C }
+find leq : relation of (Node * Node)
+
+such that
+  (A, B) in leq,
+  (B, C) in leq,
+  forAll x, y, z : Node .
+    ((x, y) in leq /\ (y, z) in leq) -> (x, z) in leq

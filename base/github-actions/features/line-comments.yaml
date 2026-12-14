@@ -1,0 +1,11 @@
+name: Double Value
+on: workflow_dispatch
+jobs:
+  # Doubles the input number passed through the environment
+  double-value:
+    runs-on: ubuntu-latest
+    env:
+      N: 21
+    steps:
+      - name: Multiply input by two
+        run: echo $(( N * 2 )) # returns 2 * n (42)

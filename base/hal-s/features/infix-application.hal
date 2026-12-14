@@ -1,0 +1,13 @@
+C Binary divisibility check and native infix vector dot product
+  INFIX_DEMO:
+  PROGRAM;
+    DECLARE U VECTOR(2) INITIAL(3.0, 4.0);
+    DECLARE V VECTOR(2) INITIAL(2.0, 1.0);
+    DIVIDES:
+    FUNCTION(A, B) BOOLEAN;
+      DECLARE A INTEGER;
+      DECLARE B INTEGER;
+      RETURN MOD(B, A) = 0;
+    CLOSE DIVIDES;
+    WRITE(6) DIVIDES(3, 12), U . V;
+  CLOSE INFIX_DEMO;

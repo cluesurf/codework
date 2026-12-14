@@ -1,0 +1,14 @@
+TaggedUnionModule DEFINITIONS EXPLICIT TAGS ::= BEGIN
+  Shape ::= CHOICE {
+    circle [0] SEQUENCE { radius REAL },
+    rect   [1] SEQUENCE { width REAL, height REAL }
+  }
+
+  unitCircle Shape ::= circle : {
+    radius { mantissa 2, base 10, exponent 0 }
+  }
+  sampleRect Shape ::= rect : {
+    width  { mantissa 3, base 10, exponent 0 },
+    height { mantissa 4, base 10, exponent 0 }
+  }
+END

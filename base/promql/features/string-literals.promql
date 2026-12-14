@@ -1,0 +1,4 @@
+# Double-quoted strings interpret escape sequences like \" and \n
+count(
+  service_banner_info{greeting="Hello, \"world\"\n"}
+)

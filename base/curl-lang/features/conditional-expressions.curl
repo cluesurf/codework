@@ -1,0 +1,12 @@
+{curl 8.0 applet}
+
+{define-proc {classify-temp temp:int}:String
+    {let constant tier:String =
+        {if temp >= 30 then "hot"
+         elseif temp >= 15 then "mild"
+         else "cold"}
+    }
+    {return tier}
+}
+
+{value {classify-temp 22}}

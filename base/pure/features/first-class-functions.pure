@@ -1,0 +1,5 @@
+addOne x = x + 1;
+square x = x * x;
+
+let ops = [addOne, square];
+let result = foldl (\acc fn -> fn acc) 3 ops; // 16

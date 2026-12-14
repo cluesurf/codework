@@ -1,0 +1,4 @@
+project('math-demo', 'c', version : '0.1.0')
+add_exe = executable('add_test', 'tests/add_test.c')
+# Discovered and executed natively via `meson test`
+test('add 2 + 3 == 5', add_exe, args : ['2', '3', '5'])

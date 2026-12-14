@@ -1,0 +1,14 @@
+clamp value=15 low=0 high=10 {
+    branch "below-low" {
+        condition "value < low"
+        output 0
+    }
+    branch "above-high" {
+        condition "value > high"
+        output 10
+    }
+    branch "in-range" {
+        output 15
+    }
+    result 10
+}

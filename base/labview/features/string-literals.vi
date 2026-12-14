@@ -1,0 +1,6 @@
+// LabVIEW G Block Diagram: backslash-codes display string constant
+// Backslash Codes Display interprets \" and \n escapes
+Constant(String, mode = BackslashCodes) greeting = "Hello, \"world\"\n";
+
+Indicator(I32) length = StringLength(greeting);           // 15
+Indicator(Bool) endsWithLF = Equal(ByteAt(greeting, 14), 10); // TRUE

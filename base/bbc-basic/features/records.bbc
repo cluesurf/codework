@@ -1,0 +1,5 @@
+DIM Book{title$, pages%}
+Book.title$ = "SICP"
+Book.pages% = 657
+summary$ = Book.title$ + " (" + STR$(Book.pages%) + " pages)"
+PRINT summary$

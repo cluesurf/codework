@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:owl="http://www.w3.org/2002/07/owl#"
+    xmlns:ex="https://example.org/org#">
+  <owl:TransitiveProperty rdf:about="https://example.org/org#manages"/>
+  <rdf:Description rdf:about="https://example.org/org#Ada">
+    <ex:manages rdf:resource="https://example.org/org#Ben"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/org#Ben">
+    <ex:manages rdf:resource="https://example.org/org#Cam"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/org#Cam">
+    <ex:manages rdf:resource="https://example.org/org#Dee"/>
+  </rdf:Description>
+</rdf:RDF>

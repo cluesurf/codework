@@ -1,0 +1,8 @@
+# Bounds precondition traps deterministically on out-of-range indices
+╭─ readElement : [3]I64 → I64 → I64
+│ ⊢ ₀ ≥ 0 ∧ ₀ < len ₁
+╰─ ₁[₀]
+
+╭─ main : () → I64
+╰─ let items = [10, 20, 30]
+   in readElement items 1  # 20; readElement items 5 traps deterministically

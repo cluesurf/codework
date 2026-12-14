@@ -1,0 +1,12 @@
+# Adding nullable fields and deprecating old ones preserves v1 query compatibility.
+type UserProfile {
+  name: String!
+  role: String
+  legacyTag: String @deprecated(reason: "Use role instead.")
+}
+
+query ReadProfileV1 {
+  userProfile {
+    name
+  }
+}

@@ -1,0 +1,11 @@
+Prefix(book:=<http://example.com/book#>)
+Prefix(ui:=<http://example.com/ui#>)
+Prefix(:=<http://example.com/doc#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(<http://example.com/doc>
+  Declaration(DataProperty(book:title))
+  Declaration(DataProperty(ui:title))
+  DataPropertyAssertion(book:title :Entry "Signals"^^xsd:string)
+  DataPropertyAssertion(ui:title :Entry "Catalog View"^^xsd:string)
+)

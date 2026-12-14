@@ -1,0 +1,4 @@
+G (input_padded_ada -> normalized_ada)
+G (normalized_ada <-> deterministic_out)
+G !(reads_clock || reads_fs || reads_env)
+G (input_padded_ada -> X normalized_ada)

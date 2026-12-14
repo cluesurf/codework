@@ -1,0 +1,18 @@
+syntax = "proto3";
+package greet.v1;
+
+option go_package = "example.com/greet/v1;greetv1";
+option java_package = "com.example.greet.v1";
+option csharp_namespace = "Example.Greet.V1";
+
+message GreetRequest {
+  string name = 1;
+}
+
+message GreetResponse {
+  string greeting = 1;
+}
+
+service Greeter {
+  rpc Greet(GreetRequest) returns (GreetResponse);
+}

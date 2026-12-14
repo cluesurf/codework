@@ -1,0 +1,5 @@
+-- Every Epigram function is pure and referentially transparent
+let squareSum (a : Nat) (b : Nat) : Nat
+  squareSum a b => plus (mult a a) (mult b b)
+
+-- Console I/O or global mutation cannot appear inside pure terms

@@ -1,0 +1,15 @@
+{{#*inline "record_sign"}}
+  {{#if (gt n 0)}}
+    <li>pos</li>
+  {{else if (eq n 0)}}
+    <li>zero</li>
+  {{else}}
+    <li>neg</li>
+  {{/if}}
+{{/inline}}
+
+<ul class="log">
+  {{> record_sign n=4}}
+  {{> record_sign n=0}}
+  {{> record_sign n=-3}}
+</ul>

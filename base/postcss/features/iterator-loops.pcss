@@ -1,0 +1,10 @@
+/* Iterator loop over words via postcss-each */
+@each $word, $len in (ant, bear, cat), (3, 4, 3) {
+  .word-$(word) {
+    --word-length: $(len);
+  }
+}
+
+.word-summary {
+  --total-length: calc(3 + 4 + 3);
+}

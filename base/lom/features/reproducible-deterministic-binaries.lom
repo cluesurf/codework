@@ -1,0 +1,7 @@
+# Build identically from two directories and timestamps:
+#   lom build --reproducible --target wasm hello.lom -o build_a/hello.wasm
+#   lom build --reproducible --target wasm hello.lom -o build_b/hello.wasm
+# Both artifacts share the exact same SHA-256 digest.
+fn main() -> Unit
+    println("Hello, Ada!")
+end

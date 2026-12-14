@@ -1,0 +1,4 @@
+# Generate bounded progression 2..10 stepped by 2 and sum all elements
+2..10
+  | select(fn(n): n % 2 == 0;)
+  | reduce(0, fn(acc, n): acc + n;)

@@ -1,0 +1,10 @@
+MODULE main
+VAR
+  step_val : {2, 4, 6, 8, 10};
+  total    : 0..30;
+ASSIGN
+  init(step_val) := 2;
+  next(step_val) := step_val < 10 ? step_val + 2 : 10;
+  init(total)    := 2;
+  next(total)    := total < 30 ? total + next(step_val) : 30;
+SPEC AF (total = 30)

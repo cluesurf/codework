@@ -1,0 +1,6 @@
+const isReady = true;
+const hasError = false;
+
+const canProceed = isReady && !hasError; // true
+const failed = !isReady || hasError;     // false
+const strictEqual = (1 === true);        // false

@@ -1,0 +1,9 @@
+rem Allocate raw memory pointer and dereference via *ptr
+ptr as dword
+ptr = make memory(4)
+*ptr = 10
+*ptr = 25
+count = *ptr
+delete memory ptr
+print count
+end

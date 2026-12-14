@@ -1,0 +1,9 @@
+function %bool_ops(i8, i8) -> i8, i8 fast {
+block0(v0: i8, v1: i8):
+    v2 = iconst.i8 1
+    v3 = bxor v1, v2
+    v4 = band v0, v3
+    v5 = bxor v0, v2
+    v6 = bor v5, v1
+    return v4, v6
+}

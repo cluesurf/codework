@@ -1,0 +1,8 @@
+FUNC addTenLocally amount INT -> INT
+  LET localAmount ADD amount 10
+  RETURN localAmount
+
+FLOW check_price get /price
+  LET price 50
+  LET adjusted addTenLocally price
+  RETURN 200 { adjusted adjusted, price price }

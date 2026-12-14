@@ -1,0 +1,12 @@
+-- Canonical Penrose Style formatting with 2-space indentation
+canvas {
+  width = 240
+  height = 120
+}
+
+forall Person p {
+  shape p.label = Text {
+    string : "Hello, Ada!"
+    center : (0, 0)
+  }
+}

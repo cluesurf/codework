@@ -1,0 +1,5 @@
+// Integrated filter expression over employee records (name, department, salary)
+// Matches Ada (140) and Cam (110) in Eng while excluding Ben (Ops, 95)
+department == "Eng"
+  and salary >= 110
+  and name in ["Ada", "Cam"]

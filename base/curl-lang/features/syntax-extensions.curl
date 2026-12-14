@@ -1,0 +1,15 @@
+{curl 8.0 applet}
+
+{define-macro {repeat ?count:expression times do ?body:expressions}
+    {return {expand-template
+        {for _step:int = 0 below ?count do
+            ?body
+        }
+    }}
+}
+
+{let total:int = 0}
+{repeat 3 times do
+    {set total = total + 1}
+}
+{value total}

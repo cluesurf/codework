@@ -1,0 +1,5 @@
+{{! Double braces auto-escape HTML entities in body and attribute contexts }}
+<p>{{untrusted}}</p>
+<a href="{{safeUrl}}">Profile</a>
+{{! Triple braces explicitly opt out only for trusted markup }}
+<div>{{{trustedHtml}}}</div>

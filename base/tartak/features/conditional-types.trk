@@ -1,0 +1,5 @@
+type Unwrap<T> =
+  T extends Array<infer U> ? U : T
+
+type ElementType = Unwrap<string[]>
+type PlainType = Unwrap<number>

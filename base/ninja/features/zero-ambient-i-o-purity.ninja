@@ -1,0 +1,9 @@
+# Graph evaluation is purely static with zero ambient clock or network reads
+raw_name = Ada
+normalized_name = ada
+
+rule emit_normalized
+  command = printf '%s\n' "$normalized_name" > $out
+
+build normalized.txt: emit_normalized
+default normalized.txt

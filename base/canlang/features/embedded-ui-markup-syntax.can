@@ -1,0 +1,8 @@
+app Directory
+Given
+  Member { name: text trim, active: bool = true }
+  policy Member read=members
+Then
+  component UserBadge(name: text, active: bool)
+    div class="badge"
+      span "{name}"

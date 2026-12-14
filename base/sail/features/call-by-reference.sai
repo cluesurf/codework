@@ -1,0 +1,15 @@
+BEGIN "by_ref"
+  PROCEDURE swapValues(REFERENCE INTEGER left, right);
+  BEGIN
+    INTEGER hold;
+    hold <- left;
+    left <- right;
+    right <- hold;
+  END;
+
+  INTEGER alpha, beta;
+  alpha <- 10;
+  beta <- 25;
+  swapValues(alpha, beta);
+  PRINT(alpha, " ", beta, '15&'12);
+END "by_ref";

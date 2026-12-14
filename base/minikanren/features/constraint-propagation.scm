@@ -1,0 +1,15 @@
+; Propagate transitive <=fd constraints across the constraint store
+(define (propagate-leqo a b c)
+  (fresh ()
+    (<=fd a b)
+    (<=fd b c)
+    (<=fd a c)))
+
+(run* (q)
+  (fresh (a b c)
+    (infd a b c (range 1 3))
+    (propagate-leqo a b c)
+    (== a 1)
+    (== c 2)
+    (== q (list a b c))))
+; => ((1 1 2) (1 2 2))

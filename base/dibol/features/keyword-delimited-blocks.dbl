@@ -1,0 +1,17 @@
+; Keyword-delimited BEGIN / END and ENDFUNCTION blocks
+FUNCTION CLASSIFYSIGN, A10
+  N ,D4
+PROC
+  IF (N .GT. 0) THEN
+  BEGIN
+    FRETURN 'positive'
+  END
+  ELSE IF (N .LT. 0) THEN
+  BEGIN
+    FRETURN 'negative'
+  END
+  ELSE
+  BEGIN
+    FRETURN 'zero'
+  END
+ENDFUNCTION

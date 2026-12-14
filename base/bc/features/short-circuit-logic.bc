@@ -1,0 +1,14 @@
+probe_count = 0
+
+define probe_side_effect() {
+    probe_count += 1
+    return 1
+}
+
+define safe_divides(divisor, dividend) {
+    return divisor != 0 && (dividend % divisor == 0)
+}
+
+div_ok = safe_divides(0, 10)
+or_ok = 1 || probe_side_effect()
+print div_ok, " ", or_ok, " ", probe_count, "\n"

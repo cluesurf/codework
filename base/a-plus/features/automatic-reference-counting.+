@@ -1,0 +1,14 @@
+@ Deterministic release when the last reference to a tracked buffer drops
+releaseLog := ()
+makeBuffer{label}: (`label; label; `refs; 1)
+retain{buf}: { buf[3] := buf[3] + 1; buf }
+release{buf}: {
+  buf[3] := buf[3] - 1;
+  if (buf[3] = 0) releaseLog := releaseLog, <buf[1];
+  ()
+}
+first := makeBuffer{"alpha"}
+second := retain{first}
+first := release{first}
+second := release{second}
+releaseLog

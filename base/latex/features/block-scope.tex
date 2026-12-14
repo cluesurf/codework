@@ -1,0 +1,10 @@
+\documentclass{article}
+\newcount\total
+\total=10
+\begin{document}
+{
+  \total=25
+  \xdef\innerTotal{\the\total}%
+}
+(\innerTotal, \the\total)
+\end{document}

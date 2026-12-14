@@ -1,0 +1,15 @@
+! Pretest DO WHILE loop runs zero iterations when n starts at 1
+DECLARE DEF halvings
+
+PRINT halvings(1)
+PRINT halvings(16)
+END
+
+EXTERNAL FUNCTION halvings(n)
+  LET steps = 0
+  DO WHILE n > 1
+    LET n = INT(n / 2)
+    LET steps = steps + 1
+  LOOP
+  LET halvings = steps
+END FUNCTION

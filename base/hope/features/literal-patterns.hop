@@ -1,0 +1,8 @@
+dec http_label : num -> list char;
+--- http_label (200) <= "ok";
+--- http_label (404) <= "not found";
+--- http_label (500) <= "server error";
+--- http_label (_) <= "other";
+
+dec sample : list char;
+--- sample <= http_label (404);

@@ -1,0 +1,10 @@
+fn makeAdder(step)
+    fn(x)
+        x + step
+    end
+end
+
+fn main() -> Unit
+    let addFive = makeAdder(5)
+    println(addFive(7))
+end

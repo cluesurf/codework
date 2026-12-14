@@ -1,0 +1,12 @@
+set(isReady TRUE)
+set(hasError FALSE)
+
+if(isReady AND NOT hasError)
+  set(canProceed TRUE)
+endif()
+if(NOT isReady OR hasError)
+  set(blocked TRUE)
+else()
+  set(blocked FALSE)
+endif()
+message(STATUS "canProceed=${canProceed} blocked=${blocked}")

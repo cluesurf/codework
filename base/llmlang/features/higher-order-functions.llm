@@ -1,0 +1,6 @@
+// Apply a unary function twice to an integer argument
+: applyTwice fn:(i64 -> i64) value:i64 -> i64
+    @ $ ^1 @ $ ^1 > ^0
+
+: main
+    @ applyTwice \ x + $ ^0 3 4

@@ -1,0 +1,6 @@
+fn classify_temp(temp) {
+    const tier = if temp >= 30 { "hot" } else if temp >= 15 { "mild" } else { "cold" }
+    return tier
+}
+
+print([classify_temp(32), classify_temp(22), classify_temp(8)])

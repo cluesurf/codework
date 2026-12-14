@@ -1,0 +1,5 @@
+// Escaped quote and newline interpreted inside string literal
+: main
+    = greeting "Hello, \"world\"\n"
+    . ) 1 $ greeting
+    @ len $ greeting

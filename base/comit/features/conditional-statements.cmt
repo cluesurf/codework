@@ -1,0 +1,6 @@
+* Match numeric sign tag and append pos, zero, or neg to log
+RECSGN N/POS = LOG + POS           // *WOT1 *   DONE
+       N/ZERO = LOG + ZERO         // *WOT1 *   DONE
+       N/NEG = LOG + NEG           // *WOT1 *   DONE
+DONE   $ = 0                       //           *
+       END

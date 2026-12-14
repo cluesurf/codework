@@ -1,0 +1,12 @@
+namespace foreign
+
+// Embed verbatim Minecraft datapack commands alongside Poplar bindings
+fun addFast(a: int, b: int) -> int:
+    var #sum = a
+    /scoreboard players set #rhs foreign {{b}}
+    /scoreboard players operation #sum foreign += #rhs foreign
+    return #sum
+
+mcfun main:
+    var #out = addFast(17, 25)
+    /tellraw @a {{text(#out)}}

@@ -1,0 +1,7 @@
+type Query {
+  lineTotal(unitPrice: Int!, quantity: Int!): Int!
+}
+
+query ComputeLineTotal {
+  lineTotal(unitPrice: 15, quantity: 3)
+}

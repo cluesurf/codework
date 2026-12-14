@@ -1,0 +1,11 @@
+#include "Halide.h"
+using namespace Halide;
+
+float differentiate_cubic() {
+    Func x("x"), f("f");
+    x() = 3.0f;
+    f() = x() * x() * x() + 2.0f * x();
+    Derivative d = propagate_adjoints(f);
+    Buffer<float> res = d(x).realize();
+    return res(); // 3 * 3^2 + 2 = 29.0f
+}

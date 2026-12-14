@@ -1,0 +1,12 @@
+Option Public
+Option Declare
+
+Sub FixedWidthDemo()
+  Dim small As Byte
+  Dim port As Long
+  Dim counter As Double
+  small = 127              ' 8-bit unsigned (1 byte)
+  port = 65535             ' 32-bit signed Long (4 bytes; Integer is 2 bytes)
+  counter = 1000000000000# ' 64-bit IEEE-754 Double (8 bytes)
+  Print Cstr(Len(small)) & ", " & Cstr(Len(port)) & ", " & Cstr(Len(counter))
+End Sub

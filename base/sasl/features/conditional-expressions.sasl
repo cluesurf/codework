@@ -1,0 +1,8 @@
+|| Inline conditional expression initializes tier directly
+def temp = 22
+def tier =
+    temp >= 30 -> "hot"
+    temp >= 15 -> "mild"
+    "cold"
+
+tier ?

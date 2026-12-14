@@ -1,0 +1,4 @@
+query display_name(nickname: text?) -> text {
+  let absent: text? = null
+  select coalesce(nickname, absent, "guest")
+}

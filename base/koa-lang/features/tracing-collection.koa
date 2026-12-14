@@ -1,0 +1,8 @@
+contract HeapSafe {
+  func liveChain() string {
+    string tail = "tail"
+    string middle = "middle->" + tail
+    string head = "head->" + middle
+    return head
+  }
+}

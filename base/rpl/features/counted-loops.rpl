@@ -1,0 +1,10 @@
+@ Counted FOR/NEXT loop accumulating sum of squares 1..5
+<<
+  0
+  1 5 FOR i
+    i SQ +
+  NEXT
+>>
+'SUMSQUARES' STO
+
+SUMSQUARES @ 55

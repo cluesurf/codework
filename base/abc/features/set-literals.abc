@@ -1,0 +1,6 @@
+\ Deduplicate tags into a unique sorted collection and read cardinality #
+PUT {} IN tags
+FOR tag IN {"red"; "blue"; "red"; "green"}:
+  IF tag not.in tags:
+    INSERT tag IN tags
+WRITE #tags /

@@ -1,0 +1,17 @@
+:: Immutable local binding via set; reassignment is disallowed
+environ
+ vocabularies NUMBERS, NAT_1, ARYTM_3;
+ notations NAT_1, XCMPLX_0;
+ requirements NUMERALS, ARITHM;
+
+begin
+
+theorem
+  ex nextPort being Nat st nextPort = 8081
+proof
+  set port = 8080;
+  set nextPort = port + 1;
+  :: Reassigning port = 9090 is statically rejected by Mizar
+  take nextPort;
+  thus nextPort = 8081;
+end;

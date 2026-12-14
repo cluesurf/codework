@@ -1,0 +1,10 @@
+fn add_ten_locally(amount: int) -> int {
+    amount = amount + 10;
+    return amount;
+}
+
+fn check_price() -> ivec2 {
+    let price: int = 50;
+    let result: int = add_ten_locally(price);
+    return ivec2(result, price); // (60, 50)
+}

@@ -1,0 +1,3 @@
+SELECT ?role (?role IN ("admin", "editor", "viewer") AS ?isAllowed) WHERE {
+  VALUES ?role { "admin" "guest" "viewer" }
+}

@@ -1,0 +1,7 @@
+// Strict boolean values with logical NOT, AND, and OR
+isReady = true
+hasError = false
+
+assert (isReady && !hasError) == true
+assert (!isReady || hasError) == false
+// Integer 1 is not accepted where a bool is required

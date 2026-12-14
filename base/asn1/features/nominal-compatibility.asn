@@ -1,0 +1,15 @@
+NominalTypesModule DEFINITIONS EXPLICIT TAGS ::= BEGIN
+  Account ::= [APPLICATION 1] SEQUENCE {
+    id INTEGER
+  }
+
+  Customer ::= [APPLICATION 2] SEQUENCE {
+    id INTEGER
+  }
+
+  CloseAccountRequest ::= SEQUENCE {
+    account Account
+  }
+
+  validClose CloseAccountRequest ::= { account { id 1 } }
+END

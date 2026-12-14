@@ -1,0 +1,12 @@
+; first_even(nums: *i32 in rdi, len: u64 in rsi) -> i32 in eax
+0000: 31 d2          ; xor edx, edx          ; i = 0
+0002: 48 39 f2       ; cmp rdx, rsi
+0005: 73 0d          ; jae 0014              ; end of array
+0007: 8b 04 97       ; mov eax, [rdi+rdx*4]  ; load nums[i]
+000a: a8 01          ; test al, 1            ; odd bit
+000c: 74 05          ; jz 0013               ; even -> early return
+000e: 48 ff c2       ; inc rdx
+0011: eb ef          ; jmp 0002
+0013: c3             ; ret                   ; return first even
+0014: b8 ff ff ff ff ; mov eax, -1           ; not found
+0019: c3             ; ret

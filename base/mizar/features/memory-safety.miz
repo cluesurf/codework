@@ -1,0 +1,16 @@
+:: Immutable mathematical values prevent pointers, aliasing, and races
+environ
+ vocabularies FINSEQ_1, FINSEQ_2, RVSUM_1, NUMBERS, NAT_1;
+ notations FINSEQ_1, FINSEQ_2, RVSUM_1, NAT_1;
+ requirements NUMERALS, ARITHM;
+
+begin
+
+theorem
+  ex total being Real, extended being FinSequence of REAL st
+    total = Sum <* 10, 20, 30 *> & extended = <* 10, 20, 30 *> ^ <* 40 *>
+proof
+  set vec = <* 10, 20, 30 *>;
+  take Sum vec, vec ^ <* 40 *>;
+  thus thesis;
+end;

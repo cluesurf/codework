@@ -1,0 +1,4 @@
+G ((a_eq_3 && b_eq_4) -> square_sum_eq_25)
+G (square_sum_eq_25 <-> same_output)
+G !(side_effect || global_mutation)
+G (pure_eval -> X pure_eval)

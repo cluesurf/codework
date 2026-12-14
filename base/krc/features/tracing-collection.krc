@@ -1,0 +1,6 @@
+|| Graph-reduction heap cells are reclaimed automatically by tracing GC
+reachableChain = ["head", ["middle", ["tail", []]]]
+
+|| Unreachable intermediate lists are traced and freed automatically
+buildTemp n = [x * 2; x <- [1..n]]
+surviving = reachableChain

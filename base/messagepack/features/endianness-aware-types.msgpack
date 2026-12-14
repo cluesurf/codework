@@ -1,0 +1,4 @@
+# MessagePack mandates big-endian (network byte order) across all CPU architectures
+81                   # fixmap (1 entry)
+  a4 706f7274        # fixstr "port"
+  cd 1f 90           # uint 16 big-endian 0x1F90 (8080) -> raw bytes [0x1F, 0x90]

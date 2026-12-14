@@ -1,0 +1,14 @@
+declaration structure RectDim:
+  data width content decimal
+  data height content decimal
+
+declaration enumeration Shape:
+  -- Circle content decimal
+  -- Rectangle content RectDim
+
+declaration area content decimal
+  depends on shape content Shape
+  equals
+    match shape with pattern
+    -- Circle content radius: 3.14159265 * radius * radius
+    -- Rectangle content rect: rect.width * rect.height

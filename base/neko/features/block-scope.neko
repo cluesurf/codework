@@ -1,0 +1,11 @@
+var scopedTotals = function() {
+    var total = 10;
+    var innerTotal = {
+        var total = 25;
+        total;
+    };
+    return $array(innerTotal, total);
+};
+
+var pair = scopedTotals();
+$print(pair[0], " ", pair[1], "\n");

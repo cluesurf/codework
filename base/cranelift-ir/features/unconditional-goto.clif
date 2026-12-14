@@ -1,0 +1,16 @@
+function %process(i8, i8) -> i32 fast {
+block0(v0: i8, v1: i8):
+    v2 = iconst.i32 1
+    brif v0, block1, block3(v2)
+
+block1:
+    v3 = iconst.i32 2
+    brif v1, block2, block3(v3)
+
+block2:
+    v4 = iconst.i32 0
+    jump block3(v4)
+
+block3(v5: i32):
+    return v5
+}

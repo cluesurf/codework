@@ -1,0 +1,4 @@
+let port = 8080;
+let next_port = port + 1;
+// port = 9090; fails because port is an immutable let binding
+$println(next_port.to_s());

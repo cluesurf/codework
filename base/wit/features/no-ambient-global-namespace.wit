@@ -1,0 +1,19 @@
+package example:sandbox@0.1.0;
+
+interface clock {
+  now-millis: func() -> u64;
+}
+
+interface io {
+  write-line: func(message: string);
+}
+
+interface greeter {
+  greet: func(name: string) -> string;
+}
+
+world app {
+  import clock;
+  import io;
+  export greeter;
+}

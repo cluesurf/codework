@@ -1,0 +1,11 @@
+x-book:
+  title: "SICP"
+  pages: 657
+
+services:
+  catalog:
+    image: alpine:3.20
+    labels:
+      book.title: "SICP"
+      book.pages: "657"
+    command: ["echo", "SICP (657 pages)"]

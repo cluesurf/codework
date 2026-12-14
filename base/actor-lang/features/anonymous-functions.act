@@ -1,0 +1,10 @@
+Def makeAdder(self, step)
+{
+  ^{ using(x) x + step };
+}
+
+Def testAdder(self | addFive)
+{
+  addFive := makeAdder(self, 5);
+  ^eval(addFive, 7);
+}

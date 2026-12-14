@@ -1,0 +1,12 @@
+Def circleArea(self, radius)
+{
+  ^(3.141592653589793 * radius * radius);
+}
+
+Def floatDemo(self | area, posInf, nanVal)
+{
+  area := circleArea(self, 2.5);
+  posInf := onError({ 1.0 / 0.0 }, { using(e) #Infinity });
+  nanVal := onError({ 0.0 / 0.0 }, { using(e) #NaN });
+  ^Array(area, posInf, nanVal);
+}

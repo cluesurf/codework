@@ -1,0 +1,16 @@
+{
+  "schema_version": "x07.x07ast@0.4.0",
+  "kind": "entry",
+  "module_id": "main",
+  "imports": [],
+  "decls": [
+    {
+      "kind": "defn",
+      "name": "main.classify_score",
+      "params": [{ "name": "score", "ty": "i32" }],
+      "result": "str",
+      "body": ["match", "score", [100, "perfect"], [["range", 80, 99], "strong"], [["range", 60, 79], "passing"], ["_", "retry"]]
+    }
+  ],
+  "solve": ["vec.lit", ["main.classify_score", 100], ["main.classify_score", 88], ["main.classify_score", 65], ["main.classify_score", 42]]
+}

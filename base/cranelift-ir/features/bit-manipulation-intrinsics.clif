@@ -1,0 +1,8 @@
+function %inspect_bits(i32) -> i32, i32, i32 fast {
+block0(v0: i32):
+    v1 = popcnt v0
+    v2 = clz v0
+    v3 = iconst.i32 4
+    v4 = rotl v0, v3
+    return v1, v2, v4
+}

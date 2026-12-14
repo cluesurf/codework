@@ -1,0 +1,19 @@
+Option Public
+Option Declare
+
+Function ParsePositive(ByVal text As String) As Long
+  Dim n As Long
+  n = Clng(text)
+  If n <= 0 Then Error 1001, "Expected positive integer"
+  ParsePositive = n
+End Function
+
+Function ParseOrZero(ByVal text As String) As Long
+  On Error GoTo HandleErr
+  ParseOrZero = ParsePositive(text)
+  Exit Function
+HandleErr:
+  ParseOrZero = 0
+  Resume Done
+Done:
+End Function

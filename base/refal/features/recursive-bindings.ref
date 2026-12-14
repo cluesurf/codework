@@ -1,0 +1,8 @@
+$ENTRY Go {
+    = <Prout <Factorial 5>>;
+}
+
+Factorial {
+    0 = 1;
+    s.N = <Mul s.N <Factorial <Sub s.N 1>>>;
+}

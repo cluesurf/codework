@@ -1,0 +1,9 @@
+# Execute directly without a build step via:
+#   catala interpret hello.catala_en --scope=Hello
+declaration scope Hello:
+  output status_code content integer
+  output amount content money
+
+scope Hello:
+  definition status_code equals 200
+  definition amount equals $42

@@ -1,0 +1,12 @@
+\documentclass{article}
+\newdimen\moneySum
+\moneySum=12.50pt
+\advance\moneySum by 3.75pt
+\newdimen\moneyDoubled
+\moneyDoubled=10.00pt
+\multiply\moneyDoubled by 2
+\makeatletter
+\begin{document}
+Sum: \strip@pt\moneySum, Doubled: \strip@pt\moneyDoubled
+\end{document}
+\makeatother

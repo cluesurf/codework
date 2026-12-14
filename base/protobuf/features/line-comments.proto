@@ -1,0 +1,15 @@
+syntax = "proto3";
+package math.v1;
+
+// Request carrying the integer to double.
+message DoubleRequest {
+  int32 n = 1; // input operand multiplied by 2
+}
+
+message DoubleResponse {
+  int32 result = 1; // equals 2 * n
+}
+
+service MathService {
+  rpc DoubleValue(DoubleRequest) returns (DoubleResponse);
+}

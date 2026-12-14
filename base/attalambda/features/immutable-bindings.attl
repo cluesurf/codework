@@ -1,0 +1,8 @@
+#lang attalambda
+
+(def port = 8080)
+(def next-port = (add port 1))
+
+; Reassigning port is rejected because all bindings are immutable
+(def ports = (pair port next-port))
+; ports evaluates to (8080, 8081)

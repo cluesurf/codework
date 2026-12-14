@@ -1,0 +1,13 @@
+namespace Math;
+
+/// Doubles an input integer `n` and returns `2 * n`.
+table DoubleRequest {
+  /// The input integer to double.
+  n: int32;
+}
+
+/// Result container returned by the double operation.
+table DoubleResponse {
+  /// Computed product equal to `2 * n`.
+  value: int32;
+}

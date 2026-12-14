@@ -1,0 +1,17 @@
+canvas {
+  width = 300
+  height = 140
+}
+
+forall Endpoint e {
+  shape e.box = Rectangle {
+    strokeWidth : 2
+    height : 40
+    width : 180
+    center : (0, 0)
+  }
+  shape e.label = Text {
+    string : "https://example.com:443"
+    center : e.box.center
+  }
+}

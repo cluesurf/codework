@@ -1,0 +1,6 @@
+MODULE main
+VAR
+  temp : 0..40;
+DEFINE
+  tier := temp >= 30 ? hot : (temp >= 15 ? mild : cold);
+SPEC AG (temp >= 30 -> tier = hot)

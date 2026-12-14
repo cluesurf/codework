@@ -1,0 +1,12 @@
+% Rule heads and range guards branch exhaustively over score values
+sample_score(100).
+sample_score(88).
+sample_score(65).
+sample_score(42).
+
+classify_score(100, "perfect") :- sample_score(100).
+classify_score(Score, "strong") :- sample_score(Score), Score >= 80, Score =< 99.
+classify_score(Score, "passing") :- sample_score(Score), Score >= 60, Score =< 79.
+classify_score(Score, "retry") :- sample_score(Score), Score < 60.
+
+?- classify_score(Score, Label).

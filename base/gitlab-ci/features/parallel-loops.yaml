@@ -1,0 +1,10 @@
+stages:
+  - compute
+
+square-elements:
+  stage: compute
+  parallel:
+    matrix:
+      - VALUE: [1, 2, 3, 4, 5, 6]
+  script:
+    - echo $((VALUE * VALUE))

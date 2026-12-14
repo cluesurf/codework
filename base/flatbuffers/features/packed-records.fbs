@@ -1,0 +1,13 @@
+namespace Wire;
+
+// Naturally aligned struct: 1 + 3 pad + 4 = 8 bytes
+struct Header {
+  tag: ubyte;
+  id: uint32;
+}
+
+// Byte-packed layout with zero alignment padding: 1 + 4 = 5 bytes
+struct PackedHeader {
+  tag: ubyte;
+  id_bytes: [ubyte:4];
+}

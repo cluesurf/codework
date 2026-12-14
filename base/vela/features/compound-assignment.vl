@@ -1,0 +1,13 @@
+callCounter = 0
+
+def getIndex() -> int:
+    global callCounter
+    callCounter += 1
+    return 1
+
+def bumpSlot(counts: list[int]) -> None:
+    counts[getIndex()] += 5
+
+slots = [10, 20, 30]
+bumpSlot(slots)
+print(slots[1], callCounter)

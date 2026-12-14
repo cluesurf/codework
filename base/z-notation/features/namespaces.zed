@@ -1,0 +1,25 @@
+\begin{zsection}
+  \SECTION csv \parents standard\_toolkit
+\end{zsection}
+\begin{axdef}
+  format : STRING \fun STRING
+\where
+  \forall x : STRING @ format(x) = x \cat ","
+\end{axdef}
+
+\begin{zsection}
+  \SECTION tsv \parents standard\_toolkit
+\end{zsection}
+\begin{axdef}
+  format : STRING \fun STRING
+\where
+  \forall x : STRING @ format(x) = x \cat "\t"
+\end{axdef}
+
+\begin{zsection}
+  \SECTION main \parents csv, tsv
+\end{zsection}
+\begin{zed}
+  csvOut == csv.format("Ada") \\
+  tsvOut == tsv.format("Ada")
+\end{zed}

@@ -1,0 +1,9 @@
+.\" Check warnings with: groff -ww -Tutf8 lint-demo.roff
+.nr temp 5 \" flagged when unused in strict audit
+.nr flag 1
+.de checkFlag
+.if (\\n[flag] == 1) \{\
+Active
+.\}
+..
+.checkFlag

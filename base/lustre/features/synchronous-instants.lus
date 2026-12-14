@@ -1,0 +1,7 @@
+node parallel_instant(trigger: bool) returns (ready, done: bool);
+let
+  -- Branch A emits ready and Branch B reacts in the exact same tick 0
+  ready = trigger;
+  done = ready;
+  --%PROPERTY ready => done;
+tel

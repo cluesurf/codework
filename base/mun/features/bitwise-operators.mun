@@ -1,0 +1,17 @@
+pub struct(value) BitResults {
+    and_val: u8,
+    or_val: u8,
+    xor_val: u8,
+    not_val: u8,
+}
+
+pub fn main() -> BitResults {
+    let mask_a: u8 = 0b1100;
+    let mask_b: u8 = 0b1010;
+    BitResults {
+        and_val: mask_a & mask_b,
+        or_val: mask_a | mask_b,
+        xor_val: mask_a ^ mask_b,
+        not_val: (!mask_a) & 0b1111,
+    }
+}

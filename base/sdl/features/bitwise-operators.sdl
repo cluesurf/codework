@@ -1,0 +1,11 @@
+procedure BitwiseDemo;
+  dcl maskA Bit_string := '1100'B;
+  dcl maskB Bit_string := '1010'B;
+  dcl bAnd, bOr, bXor, bNot Bit_string;
+  start;
+    task bAnd := maskA and maskB;
+    task bOr  := maskA or maskB;
+    task bXor := maskA xor maskB;
+    task bNot := not maskA;
+    return;
+endprocedure BitwiseDemo;

@@ -1,0 +1,5 @@
+# OrderEvent encoded with compact integer field tags {1: 42, 2: "TEA-01", 3: 5}
+83                               # fixmap (3 tagged fields)
+  01  cf 000000000000002a        # tag 1 (order_id: uint64) = 42
+  02  a6 5445412d3031            # tag 2 (sku: string)      = "TEA-01"
+  03  ce 00000005                # tag 3 (quantity: uint32) = 5

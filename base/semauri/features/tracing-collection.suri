@@ -1,0 +1,18 @@
+# Reachable chains survive tracing GC while unreachable cycles are reclaimed.
+define record Node with
+  label as text,
+  next as optional Node.
+
+let tail be a Node with label "tail", next none.
+let middle be a Node with label "middle", next some tail.
+let head be a Node with label "head", next some middle.
+
+# Unreachable cycle allocated inside a nested scope is freed by the tracing collector.
+do
+  let mutable orphan_a be a Node with label "a", next none.
+  let orphan_b be a Node with label "b", next some orphan_a.
+  set next of orphan_a to some orphan_b.
+end.
+
+collect garbage.
+assert label of head is equal to "head".

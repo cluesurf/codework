@@ -1,0 +1,7 @@
+#!/usr/bin/env expect
+proc middle {triple} {
+    lassign $triple _ y _
+    return $y
+}
+
+puts [middle {10 20 30}]

@@ -1,0 +1,9 @@
+# Dollar sign at line end joins physical lines into one logical assignment
+expr = 10 + $
+  20 + $
+  30
+
+rule eval_total
+  command = expr $expr > $out
+
+build total.txt: eval_total

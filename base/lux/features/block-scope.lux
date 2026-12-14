@@ -1,0 +1,9 @@
+fn scoped_totals() -> ivec2 {
+    let total: int = 10;
+    let inner_total: int = 0;
+    {
+        let total: int = 25;
+        inner_total = total;
+    }
+    return ivec2(inner_total, total); // (25, 10)
+}

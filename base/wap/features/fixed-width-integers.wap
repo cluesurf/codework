@@ -1,0 +1,7 @@
+// Fixed-width integer annotations guarantee exact byte sizes
+small: i8 = 127
+port: u16 = 65535
+counter: i64 = 1000000000000
+
+sizes = (sizeof(small), sizeof(port), sizeof(counter))
+assert sizes == (1, 2, 8)

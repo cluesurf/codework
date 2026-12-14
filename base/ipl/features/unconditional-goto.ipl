@@ -1,0 +1,10 @@
+; Jump directly to CLNP if step 1 or step 2 fails
+R1    11  W0    0000   ; Test ok1
+      70  CLNP  0000   ; Branch to cleanup if H5 is minus
+      11  W1    0000   ; Test ok2
+      70  CLNP  0000   ; Branch to cleanup if H5 is minus
+      J154      CLNP   ; Execute work then transfer unconditionally to CLNP
+CLNP  10  SOK   0000   ; Shared cleanup runs once
+      J154      0000
+      J0        0000
+SOK   21  CLEAN 0000

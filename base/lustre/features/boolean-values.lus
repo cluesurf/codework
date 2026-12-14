@@ -1,0 +1,8 @@
+function check_flags() returns (ok, failed: bool);
+var is_ready, has_error: bool;
+let
+  is_ready = true;
+  has_error = false;
+  ok = is_ready and (not has_error);
+  failed = (not is_ready) or has_error;
+tel

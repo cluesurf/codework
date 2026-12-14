@@ -1,0 +1,6 @@
+// Character range intervals classify 90..=100, 80..=89, and 0..=79
+grade_a = @{ "100" | ("9" ~ '0'..'9') }
+grade_b = @{ "8" ~ '0'..'9' }
+grade_c = @{ ('0'..'7' ~ '0'..'9') | '0'..'9' }
+
+grade = { SOI ~ (grade_a | grade_b | grade_c) ~ EOI }

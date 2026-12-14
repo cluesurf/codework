@@ -1,0 +1,9 @@
+language Essence 1.3
+
+letting Role be new type enum { Admin, Editor, Viewer, Guest }
+letting allowed be {Admin, Editor, Viewer}
+given role : Role
+
+find isAllowedRole : bool
+such that
+  isAllowedRole = (role in allowed)

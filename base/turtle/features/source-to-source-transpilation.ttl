@@ -1,0 +1,10 @@
+@prefix ex: <https://example.org/emit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Turtle graph transpiles losslessly to N-Triples, RDF/XML, or JSON-LD via riot/rapper
+ex:greet a ex:TypedFunction ;
+    ex:paramName "name" ;
+    ex:paramType xsd:string ;
+    ex:returnType xsd:string ;
+    ex:sampleCall "greet(\"Ada\")" ;
+    ex:expectedOutput "Hello, Ada!" .

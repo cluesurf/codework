@@ -1,0 +1,9 @@
+$ROM
+$NODEBUG
+BARE$METAL: DO;
+  /* Freestanding firmware module with zero OS or libc linkage */
+  ADD$MMIO: PROCEDURE (A, B) DWORD PUBLIC;
+    DECLARE (A, B) DWORD;
+    RETURN A + B;
+  END ADD$MMIO;
+END BARE$METAL;

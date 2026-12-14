@@ -1,0 +1,7 @@
+# Quoted text interprets escaped quotes and newline sequences.
+let greeting be "Hello, \"world\"\n".
+
+assert length of greeting is equal to 15.
+assert greeting starts with "Hello, \"world\"".
+assert greeting ends with "\n".
+print greeting.

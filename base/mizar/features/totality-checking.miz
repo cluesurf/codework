@@ -1,0 +1,18 @@
+:: Every Mizar functor requires a total coherence proof over its domain
+environ
+ vocabularies FINSEQ_1, NUMBERS, NAT_1;
+ notations FINSEQ_1, NAT_1;
+ theorems FINSEQ_1;
+ requirements NUMERALS, SUBSET;
+
+begin
+
+definition
+  let xs be FinSequence;
+  func listLength(xs) -> Nat equals
+    len xs;
+  coherence;
+end;
+
+theorem
+  listLength(<* 1, 2, 3 *>) = 3 by FINSEQ_1:45;

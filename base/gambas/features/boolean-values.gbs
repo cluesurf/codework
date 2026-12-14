@@ -1,0 +1,7 @@
+Public Sub Main()
+  Dim isReady As Boolean = True
+  Dim hasError As Boolean = False
+  Dim readyOk As Boolean = isReady And (Not hasError)
+  Dim failed As Boolean = (Not isReady) Or hasError
+  Print readyOk; failed
+End

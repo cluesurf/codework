@@ -1,0 +1,7 @@
+fn main() {
+    let port = 8080;
+    let nextPort = port + 1;
+    // Reassigning port = 9090 fails compile-time immutability checks
+    println(port);
+    println(nextPort);
+}

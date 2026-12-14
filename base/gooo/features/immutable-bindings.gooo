@@ -1,0 +1,8 @@
+activity NextPort(Integer) -> Integer
+  computes "const port = 8080; nextPort := port + 1; return nextPort"
+  assembling {
+    choice "const-port" binding_kind at "1"
+      intent "Bind port as an immutable constant; reassigning port = 9090 fails compilation."
+    case "0" -> "8081"
+    attempts "2"
+}

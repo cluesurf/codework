@@ -1,0 +1,11 @@
+inherit(Object, #DynamicProxy, nil, 2, nil)!!
+now(DynamicProxy)!!
+Def doesNotUnderstand(self, msg | name, argText)
+{
+  name := asString(selector(msg));
+  argText := asString(arguments(msg)[0]);
+  ^("called:" + name + "(" + argText + ")");
+}!!
+
+proxy := new(DynamicProxy);
+reply := fetchUser(proxy, 42);

@@ -1,0 +1,15 @@
+Class SecretCounter
+  Private $count As Integer = 0
+
+  Public Function NextValue() As Integer
+    $count += 1
+    Return $count
+  End
+End Class
+
+Public Sub Main()
+  Dim counter As New SecretCounter
+  Print counter.NextValue()
+  Print counter.NextValue()
+  ' External access to counter.$count is rejected by Gambas.
+End

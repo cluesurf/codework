@@ -1,0 +1,9 @@
+dtmc
+
+// Bounded progression 2, 4, 6, 8, 10 summed to 30
+module stepped_range
+  val   : [2..12] init 2;
+  total : [0..40] init 0;
+
+  [] val <= 10 -> (total' = total + val) & (val' = val + 2);
+endmodule

@@ -1,0 +1,13 @@
+InvoiceSchemaModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+  InvoiceItem ::= INTEGER (0..MAX)
+
+  Invoice ::= SEQUENCE {
+    id    UTF8String (SIZE (1..64)),
+    items SEQUENCE (SIZE (1..MAX)) OF InvoiceItem
+  }
+
+  validInvoice Invoice ::= {
+    id    "INV-2026-01",
+    items { 1200, 350 }
+  }
+END

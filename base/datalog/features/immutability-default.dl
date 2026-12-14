@@ -1,0 +1,15 @@
+% All facts and logic variables in Datalog are immutable by default
+base_value(10).
+next_value(Next) :-
+    base_value(Base),
+    Next = Base + 5.
+
+% State updates are modeled as new versioned facts rather than mutation
+counter(0, 0).
+counter(Step, Next) :-
+    counter(Prev, Value),
+    Prev < 2,
+    Step = Prev + 1,
+    Next = Value + 1.
+
+?- next_value(Next), counter(2, FinalCount).

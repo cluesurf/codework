@@ -1,0 +1,14 @@
+inherit(Object, #Animal, nil, 2, nil)!!
+now(Animal)!!
+Def sound(self) { ^"..."; }!!
+
+inherit(Animal, #Dog, nil, 2, nil)!!
+now(Dog)!!
+Def sound(self) { ^"woof"; }!!
+
+inherit(Animal, #Cat, nil, 2, nil)!!
+now(Cat)!!
+Def sound(self) { ^"meow"; }!!
+
+animals := Array(new(Dog), new(Cat));
+sounds := collect(animals, { using(a) sound(a) });

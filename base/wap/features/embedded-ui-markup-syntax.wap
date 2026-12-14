@@ -1,0 +1,6 @@
+// Declarative UI markup embedded directly inside a Wap component function
+UserBadge(name: text, active: bool) :=
+  <div class="badge"><span>{name}</span></div>
+
+badge = UserBadge("Ada", true)
+assert badge.tag == "div"

@@ -1,0 +1,19 @@
+program call_by_reference;
+
+procedure swapValues(var left : integer; var right : integer);
+var
+  temp : integer;
+begin
+  temp := left;
+  left := right;
+  right := temp;
+end;
+
+procedure call_by_reference();
+var
+  alpha : integer = 10;
+  beta : integer = 25;
+begin
+  swapValues(alpha, beta);
+  writeln(alpha, " ", beta);
+end;

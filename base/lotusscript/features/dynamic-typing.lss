@@ -1,0 +1,10 @@
+Option Public
+Option Declare
+
+Sub DynamicSlotDemo()
+  Dim slot As Variant
+  slot = 10
+  Print slot + 5       ' 15
+  slot = "ten"
+  Print Len(slot)      ' 3
+End Sub

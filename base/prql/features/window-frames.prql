@@ -1,0 +1,13 @@
+let daily_sales = [
+  { day = 1, amount = 10 },
+  { day = 2, amount = 20 },
+  { day = 3, amount = 30 },
+  { day = 4, amount = 40 },
+]
+
+from daily_sales
+sort {day}
+window rows:-1..0 (
+  derive { trailing_sum = sum amount }
+)
+select { day, trailing_sum }

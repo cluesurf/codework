@@ -1,0 +1,6 @@
+let isReady := true
+let hasError := false
+let canRun := isReady && !hasError
+let blocked := !isReady || hasError
+// Strict boolean checks distinguish true/false from integers such as 1
+print([canRun, blocked])

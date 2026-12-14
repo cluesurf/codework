@@ -1,0 +1,13 @@
+* Apollo 11 Landing
+  :PROPERTIES:
+  :LANDING: <1969-07-20 Sun>
+  :END:
+
+#+NAME: extract-date
+#+BEGIN_SRC emacs-lisp :var ts="<1969-07-20 Sun>"
+(let ((d (org-parse-time-string ts)))
+  (list :year (nth 5 d) :month (nth 4 d) :day (nth 3 d)))
+#+END_SRC
+
+#+RESULTS: extract-date
+| :year | 1969 | :month | 7 | :day | 20 |

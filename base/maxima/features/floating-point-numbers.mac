@@ -1,0 +1,6 @@
+circle_area(radius) := 3.141592653589793 * radius * radius;
+
+area : circle_area(2.5);
+inf_val : limit(1.0 / x, x, 0, plus);
+indet_val : limit(x / x, x, 0);
+disp(area, inf_val, und, is(und = und));

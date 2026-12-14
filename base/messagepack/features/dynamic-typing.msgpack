@@ -1,0 +1,5 @@
+# Self-describing MessagePack frames carrying different runtime tags for "slot"
+81                   # frame 1: fixmap (1 entry)
+  a4 736c6f74  0a    # "slot" -> positive fixint 10 (slot + 5 = 15)
+81                   # frame 2: fixmap (1 entry)
+  a4 736c6f74  a3 74656e  # "slot" -> fixstr "ten" (length 3)

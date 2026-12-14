@@ -1,0 +1,4 @@
+greeting = "Hello, \"world\"\n"
+(AsList n bytes) = greeting
+endsWithLf = bytes.(unsafe_from_ordinal (n - 1)) == 10
+(greeting, n, endsWithLf)

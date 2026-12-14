@@ -1,0 +1,8 @@
+fn main() -> Unit
+    let isReady = true
+    let hasError = false
+    let canRun = isReady && !hasError
+    let blocked = !isReady || hasError
+    # Integers such as 1 are distinct from Booleans in strict conditions
+    println([canRun, blocked])
+end

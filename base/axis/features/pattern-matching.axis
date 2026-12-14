@@ -1,0 +1,13 @@
+FUNC classifyScore score INT -> STRING
+  MATCH score
+    CASE 100
+      RETURN "perfect"
+    CASE 80..99
+      RETURN "strong"
+    CASE 60..79
+      RETURN "passing"
+    CASE _
+      RETURN "retry"
+
+FLOW score_grade get /grades/:score
+  RETURN 200 classifyScore path.score

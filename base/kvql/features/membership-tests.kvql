@@ -1,0 +1,5 @@
+SELECT
+  key,
+  value IN ("admin", "editor", "viewer") AS is_allowed_role
+FROM kv
+WHERE key ^= "role:";

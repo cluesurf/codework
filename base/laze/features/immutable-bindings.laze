@@ -1,0 +1,5 @@
+fn nextServicePort() -> i32
+  port := 8080
+  nextPort := port + 1
+  # Reassigning `port = 9090` is rejected because `port` is immutable
+  return nextPort

@@ -1,0 +1,8 @@
+RetryLimitsModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+  maxRetries INTEGER ::= 3
+  extraTries INTEGER ::= 2
+
+  AttemptLimit ::= INTEGER (maxRetries..100)
+
+  totalAttempts AttemptLimit ::= 5
+END

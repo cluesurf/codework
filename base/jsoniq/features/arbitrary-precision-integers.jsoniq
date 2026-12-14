@@ -1,0 +1,10 @@
+(: Arbitrary-precision integer arithmetic for 2^100 and 30! without overflow :)
+declare function local:pow($base as integer, $exp as integer) as integer {
+  if ($exp eq 0) then 1 else $base * local:pow($base, $exp - 1)
+};
+
+declare function local:factorial($n as integer) as integer {
+  if ($n le 1) then 1 else $n * local:factorial($n - 1)
+};
+
+{ "twoPow100": local:pow(2, 100), "fact30": local:factorial(30) }

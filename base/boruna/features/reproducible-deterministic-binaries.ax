@@ -1,0 +1,7 @@
+// Build 1: boruna build --reproducible /dir-a/hello.ax -o build-a.axb
+// Build 2: boruna build --reproducible /dir-b/hello.ax -o build-b.axb
+// Both artifacts yield identical SHA-256 digests and replay bundle roots.
+fn main() -> Int !{io} {
+    println("Hello, Ada!")
+    0
+}

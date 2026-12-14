@@ -1,0 +1,15 @@
+type Circle {
+  radius: Float!
+}
+
+type Rectangle {
+  width: Float!
+  height: Float!
+}
+
+union Shape = Circle | Rectangle
+
+type Query {
+  shape(id: ID!): Shape!
+  area(id: ID!): Float!
+}

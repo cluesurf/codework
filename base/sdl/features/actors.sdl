@@ -1,0 +1,14 @@
+signal Increment, GetCount, CountReply(Integer);
+
+process Counter;
+  dcl count Integer := 0;
+  start;
+    nextstate Ready;
+  state Ready;
+    input Increment;
+      task count := count + 1;
+      nextstate Ready;
+    input GetCount;
+      output CountReply(count) to sender;
+      nextstate Ready;
+endprocess Counter;

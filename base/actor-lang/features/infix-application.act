@@ -1,0 +1,8 @@
+/* Binary divisibility method and infix arithmetic operators in Actor */
+now(Int)!!
+Def divides(self, target)
+{
+  ^((target mod self) = 0);
+}!!
+
+result := divides(3, 12);

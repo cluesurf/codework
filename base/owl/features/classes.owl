@@ -1,0 +1,14 @@
+Prefix(:=<https://example.org/bank#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(<https://example.org/bank>
+  Declaration(Class(:BankAccount))
+  Declaration(DataProperty(:owner))
+  Declaration(DataProperty(:balance))
+  ClassAssertion(:BankAccount :AccountA)
+  DataPropertyAssertion(:owner :AccountA "Ada"^^xsd:string)
+  DataPropertyAssertion(:balance :AccountA "150"^^xsd:integer)
+  ClassAssertion(:BankAccount :AccountB)
+  DataPropertyAssertion(:owner :AccountB "Grace"^^xsd:string)
+  DataPropertyAssertion(:balance :AccountB "100"^^xsd:integer)
+)

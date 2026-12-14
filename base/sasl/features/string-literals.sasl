@@ -1,0 +1,7 @@
+|| Quoted string literal with escaped quotes and newline
+def greeting = "Hello, \"world\"\n"
+
+def lastChar (c : ()) = c
+    lastChar (c : cs) = lastChar cs
+
+(greeting, lastChar greeting = '\n') ?

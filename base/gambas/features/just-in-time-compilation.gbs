@@ -1,0 +1,12 @@
+Fast Public Function SumStep(n As Long) As Long
+  Dim total As Long = 0
+  Dim i As Long
+  For i = 1 To n
+    total += i
+  Next
+  Return total
+End
+
+Public Sub Main()
+  Print SumStep(100000)
+End

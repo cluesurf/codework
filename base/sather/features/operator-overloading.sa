@@ -1,0 +1,19 @@
+-- Overloading `+` in Sather by defining the `plus` routine on an immutable value class
+immutable class VEC2 is
+   readonly attr x, y: INT;
+
+   create(nx, ny: INT): SAME is
+      return x(nx).y(ny);
+   end;
+
+   plus(other: SAME): SAME is
+      return #SAME(x + other.x, y + other.y);
+   end;
+end;
+
+class MAIN is
+   main is
+      sum: VEC2 := #VEC2(1, 2) + #VEC2(3, 4);
+      #OUT + "(" + sum.x + ", " + sum.y + ")\n";
+   end;
+end;

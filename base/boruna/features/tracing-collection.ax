@@ -1,0 +1,18 @@
+record Node {
+    label: String,
+    next: Option<Node>,
+}
+
+fn build_reachable() -> Node {
+    let tail = Node { label: "tail", next: None }
+    let middle = Node { label: "middle", next: Some(tail) }
+    let _orphan_a = Node { label: "orphanA", next: None }
+    let _orphan_b = Node { label: "orphanB", next: Some(_orphan_a) }
+    // _orphan_a and _orphan_b become unreachable on return and are reclaimed by tracing GC
+    Node { label: "head", next: Some(middle) }
+}
+
+fn main() -> String {
+    let head = build_reachable()
+    head.label
+}

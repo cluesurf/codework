@@ -1,0 +1,7 @@
+# Static signatures are verified before execution.
+define function line_total taking unit_price as integer, quantity as integer returning integer to (unit_price times quantity).
+
+let total be invoke line_total to (15, 3).
+assert total is equal to 45.
+print total.
+# Mismatched argument types such as ("15", 3) are rejected by the type checker.

@@ -1,0 +1,17 @@
+BEGIN "coroutines"
+  STRING ITEMVAR worker;
+  STRING PROCEDURE emitSteps;
+  BEGIN
+    PROCEDURE yieldBoth;
+    BEGIN
+      RESUME(CALLER, NEW("first"), 0);
+      RESUME(CALLER, NEW("second"), 0);
+    END;
+
+    yieldBoth;
+    RETURN("done");
+  END;
+
+  SPROUT(worker, emitSteps);
+  PRINT(DATUM(RESUME(worker, NIL, 0)), " ", DATUM(RESUME(worker, NIL, 0)), '15&'12);
+END "coroutines";

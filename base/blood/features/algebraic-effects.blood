@@ -1,0 +1,17 @@
+effect Ask {
+    op name() -> Text
+}
+
+fn greet() -> Text needs { Ask } {
+    let target = perform Ask.name()
+    "Hello, " + target + "!"
+}
+
+deep handler StaticAda for Ask {
+    op name() { resume("Ada") }
+}
+
+fn main() {
+    let greeting = with StaticAda handle { greet() }
+    assert(greeting == "Hello, Ada!")
+}

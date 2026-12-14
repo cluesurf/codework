@@ -1,0 +1,9 @@
+dtmc
+
+// PRISM compiles models on the JVM into MTBDD / explicit transition engines
+module hello_ada
+  greeted : bool init false;
+  [hello] !greeted -> (greeted' = true);
+endmodule
+
+label "hello_ada" = greeted;

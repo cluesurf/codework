@@ -1,0 +1,16 @@
+! Built-in MAT multiplication (+.*) and min-plus tropical product
+DIM a(2, 2), b(2, 2), prod(2, 2), trop(2, 2)
+MAT READ a
+MAT READ b
+DATA 0, 3, 2, 0
+DATA 1, 4, 5, 2
+
+MAT prod = a * b
+FOR i = 1 TO 2
+  FOR j = 1 TO 2
+    LET trop(i, j) = MIN(a(i, 1) + b(1, j), a(i, 2) + b(2, j))
+  NEXT j
+NEXT i
+MAT PRINT prod;
+MAT PRINT trop;
+END

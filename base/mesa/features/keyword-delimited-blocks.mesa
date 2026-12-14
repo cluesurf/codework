@@ -1,0 +1,9 @@
+SignClassifier: PROGRAM =
+BEGIN
+  ClassifySign: PUBLIC PROCEDURE [n: INTEGER] RETURNS [label: STRING] =
+  BEGIN
+    IF n > 0 THEN RETURN ["positive"]
+    ELSE IF n < 0 THEN RETURN ["negative"]
+    ELSE RETURN ["zero"];
+  END;
+END.

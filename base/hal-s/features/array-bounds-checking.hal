@@ -1,0 +1,14 @@
+C Runtime subscript bounds check trapping out-of-range index
+  BOUNDS_DEMO:
+  PROGRAM;
+    DECLARE NUMS ARRAY(3) INTEGER INITIAL(10, 20, 30);
+    READ_AT:
+    FUNCTION(IDX) INTEGER;
+      DECLARE IDX INTEGER;
+      RETURN NUMS$(IDX);
+    CLOSE READ_AT;
+    ON ERROR$(2:1) DO;
+      WRITE(6) 'OUT OF BOUNDS';
+    END;
+    WRITE(6) READ_AT(3), READ_AT(5);
+  CLOSE BOUNDS_DEMO;

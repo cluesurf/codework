@@ -1,0 +1,6 @@
+fun apply_twice(fn, value) {
+    return fn(fn(value));
+}
+
+let result = apply_twice(fun (x) { return x + 3; }, 4);
+$println(result.to_s());

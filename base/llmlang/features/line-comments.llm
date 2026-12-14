@@ -1,0 +1,6 @@
+// Double the input integer using De Bruijn index ^0
+: doubleValue n:i64 -> i64
+    * $ ^0 2 // multiply parameter by 2
+
+: main
+    @ doubleValue 21

@@ -1,0 +1,5 @@
+# Local bindings omit explicit annotations while inferring list and sum types
+╭─ main : () → I64
+╰─ let nums = [1, 2, 3]
+   in let doubled = nums ↦ (λ→ ₀ × 2)
+   in doubled Σ  # 12

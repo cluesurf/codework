@@ -1,0 +1,8 @@
+let safeDivides = (divisor: long, dividend: long) {
+    divisor != 0 and (dividend % divisor == 0)
+};
+let probeCount = 0;
+print
+    ZeroSafe = safeDivides(0, 10),
+    ShortOr = true or (1 / 0 == 0),
+    ProbeCount = probeCount

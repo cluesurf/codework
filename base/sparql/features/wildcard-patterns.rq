@@ -1,0 +1,6 @@
+PREFIX ex: <http://example.org/>
+SELECT ?y WHERE {
+  ?triple ex:first [] ;
+          ex:second ?y ;
+          ex:third [] .
+}

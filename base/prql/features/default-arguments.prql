@@ -1,0 +1,7 @@
+let greet = name punctuation:"!" -> f"Hello, {name}{punctuation}"
+
+from [{
+  default_call = greet "Ada",
+  custom_call = greet "Ada" punctuation:"?",
+}]
+select { default_call, custom_call }

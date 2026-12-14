@@ -1,0 +1,18 @@
+; Inspect 0x000000F5: popcount (6), leading zeros (24), rotate left 4 (0xF50)
+inspect_bits:
+    ld a, 0xF5
+    ld b, 8
+    ld c, 0
+pop_loop:
+    srl a
+    jr nc, pop_skip
+    inc c               ; C = 6 set bits
+pop_skip:
+    djnz pop_loop
+    ld a, 0xF5
+    ld hl, 0x00F5
+    add hl, hl
+    add hl, hl
+    add hl, hl
+    add hl, hl          ; HL = 0x0F50 (rotl 4), clz = 24
+    ret

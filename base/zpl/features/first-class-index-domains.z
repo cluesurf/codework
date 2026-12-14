@@ -1,0 +1,13 @@
+program index_domains;
+
+config var n : integer = 3;
+region Grid = [1..n, 1..n];
+
+procedure index_domains();
+var
+  A, B : [Grid] integer;
+begin
+  [Grid] A := Index1 + Index2;
+  [Grid] B := A * 2;
+  writeln(+<<[Grid] B);
+end;

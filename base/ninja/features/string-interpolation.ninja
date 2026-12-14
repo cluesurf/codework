@@ -1,0 +1,9 @@
+name = Ada
+unread_count = 3
+status = Hello, $name (${unread_count} unread)
+
+rule format_status
+  command = printf '%s\n' "$status" > $out
+  description = STATUS $name
+
+build status.txt: format_status

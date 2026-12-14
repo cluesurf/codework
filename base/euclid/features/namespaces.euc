@@ -1,0 +1,20 @@
+type Csv = module
+  exports (Format)
+  function Format(x: SignedInt) returns tag: Char =
+  begin tag := ',' end Format
+end Csv
+
+type Tsv = module
+  exports (Format)
+  function Format(x: SignedInt) returns tag: Char =
+  begin tag := '$T' end Format
+end Tsv
+
+procedure Main =
+  imports (Csv, Tsv)
+begin
+  var csv: Csv
+  var tsv: Tsv
+  const c: Char := csv.Format(42)
+  const t: Char := tsv.Format(42)
+end Main

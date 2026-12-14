@@ -1,0 +1,9 @@
+SEP:boolean_demo
+  isReady = true
+  hasError = false
+  canProceed = isReady && !hasError
+  isBlocked = !isReady || hasError
+  if canProceed :ready_branch
+    print [canProceed, isBlocked]
+  endif:ready_branch
+END_SEP:boolean_demo

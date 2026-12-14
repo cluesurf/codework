@@ -1,0 +1,8 @@
+namespace arrays
+
+fun primeSummary():
+    var primes = [2, 3, 5, 7, 11]
+    var #count = len(primes)
+    var #first = primes[0]
+    var #last = primes[#count - 1]
+    /tellraw @a {{[text(#count), ", ", text(#first), ", ", text(#last)]}}

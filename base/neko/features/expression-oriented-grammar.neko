@@ -1,0 +1,6 @@
+var parityLabel = function(n) {
+    var label = if (n % 2 == 0) "even" else "odd";
+    return label;
+};
+
+$print(parityLabel(4), " ", parityLabel(7), "\n");

@@ -1,0 +1,10 @@
+* Case-insensitive savevalue resolution across mixed spellings
+         SIMULATE
+         INITIAL   X$TotalCount,0
+         GENERATE  1
+         SAVEVALUE totalcount+,1
+         SAVEVALUE totalcount+,1
+         PUTPIC    (X$TOTALCOUNT)
+         TERMINATE 1
+         START     1
+         END

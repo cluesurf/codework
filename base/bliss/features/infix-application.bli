@@ -1,0 +1,15 @@
+MODULE infix_mod (IDENT = '1.0') =
+BEGIN
+  ROUTINE divides (a, b) =
+    (.b MOD .a) EQL 0;
+
+  MACRO divides_mod = MOD %;
+
+  GLOBAL ROUTINE check_divides =
+  BEGIN
+    LOCAL via_call : INITIAL(divides(3, 12));
+    LOCAL via_infix : INITIAL((12 divides_mod 3) EQL 0);
+    .via_call AND .via_infix
+  END;
+END
+ELUDOM

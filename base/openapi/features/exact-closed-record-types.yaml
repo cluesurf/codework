@@ -1,0 +1,14 @@
+openapi: 3.1.0
+info:
+  title: Geometry API
+  version: 1.0.0
+components:
+  schemas:
+    Point2D:
+      type: object
+      required: [x, y]
+      additionalProperties: false
+      properties:
+        x: { type: integer }
+        y: { type: integer }
+      example: { x: 3, y: 4 }

@@ -1,0 +1,9 @@
+activity Add(Integer, Integer) -> Integer
+  computes "return a + b"
+  assembling {
+    choice "add-operands" operand_order at "1"
+      intent "Inline case declarations act as built-in verification tests."
+    case "2, 3" -> "5"
+    case "0, 0" -> "0"
+    attempts "2"
+}

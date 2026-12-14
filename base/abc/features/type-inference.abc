@@ -1,0 +1,6 @@
+\ Types of nums, item, and total are inferred without annotations
+PUT {1; 2; 3} IN nums
+PUT 0 IN total
+FOR item IN nums:
+  PUT total + item * 2 IN total
+WRITE total /

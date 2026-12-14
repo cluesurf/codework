@@ -1,0 +1,20 @@
+# Tax Calculation Module
+
+Run `catala html tax.catala_en` or `catala latex tax.catala_en` to render
+literate statutory prose alongside verified code blocks.
+
+```catala
+declaration add_tax content money
+  depends on
+    price content money,
+    rate content decimal
+  equals price + price * rate
+
+declaration scope TaxDemo:
+  input price content money
+  input rate content decimal
+  output total content money
+
+scope TaxDemo:
+  definition total equals add_tax of (price, rate)
+```

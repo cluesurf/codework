@@ -1,0 +1,10 @@
+# GraphQL separates definitions and fields with newlines and requires no semicolons.
+type PairSum {
+  left: Int!
+  right: Int!
+  total: Int!
+}
+
+type Query {
+  sumPair(a: Int!, b: Int!): PairSum!
+}

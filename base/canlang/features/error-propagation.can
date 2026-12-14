@@ -1,0 +1,12 @@
+app ServiceConfig
+When
+  scenario parse_port(raw: text) -> Result<int, text> by=members
+    do
+      let port = int.parse(raw)
+      require port != null and port >= 1 and port <= 65535 else "invalid port"
+      return Ok(port)
+  scenario check_privileged(raw: text) -> Result<bool, text> by=members
+    do
+      let port = call parse_port(raw=raw)?
+      require port >= 1024 else "privileged port"
+      return Ok(true)

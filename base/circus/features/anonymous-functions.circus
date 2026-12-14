@@ -1,0 +1,9 @@
+\begin{axdef}
+  makeAdder : \num \fun (\num \fun \num)
+\where
+  \forall step : \num @ makeAdder(step) = (\lambda x : \num @ x + step)
+\end{axdef}
+\begin{zed}
+  addFive == makeAdder(5) \\
+  result == addFive(7)
+\end{zed}

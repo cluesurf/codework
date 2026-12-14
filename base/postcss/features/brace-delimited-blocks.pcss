@@ -1,0 +1,15 @@
+/* Explicit curly-brace blocks for bounds checks via postcss-conditionals */
+@define-mixin clamp $value, $low, $high {
+  @if $value < $low {
+    --clamped: $low;
+  } @else if $value > $high {
+    --clamped: $high;
+  } @else {
+    --clamped: $value;
+  }
+}
+
+.meter {
+  @mixin clamp 120, 0, 100;
+  width: clamp(0px, calc(var(--clamped) * 1px), 100px);
+}

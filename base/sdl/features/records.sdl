@@ -1,0 +1,11 @@
+newtype Book struct
+  title Charstring;
+  pages Integer;
+endnewtype Book;
+
+procedure FormatBook;
+  returns Charstring;
+  dcl book Book := (. 'SICP', 657 .);
+  start;
+    return book!title // ' (657 pages)';
+endprocedure FormatBook;

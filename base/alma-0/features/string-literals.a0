@@ -1,0 +1,10 @@
+MODULE StringLiterals;
+CONST
+  Quote = 42C;
+  LineFeed = 12C;
+VAR
+  greeting: ARRAY [0..15] OF CHAR;
+BEGIN
+  greeting := "Hello, ";
+  WRITE(greeting); WRITE(Quote); WRITE("world"); WRITE(Quote); WRITE(LineFeed)
+END StringLiterals.

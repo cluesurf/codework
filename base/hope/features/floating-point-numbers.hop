@@ -1,0 +1,11 @@
+dec circle_area : num -> num;
+--- circle_area (radius) <= 3.141592653589793 * radius * radius;
+
+dec area_val : num;
+--- area_val <= circle_area (2.5);
+
+dec inf_val : num;
+--- inf_val <= 1.0 / 0.0;
+
+dec nan_val : num;
+--- nan_val <= 0.0 / 0.0;

@@ -1,0 +1,10 @@
+dec parity_label : num -> list char;
+--- parity_label (n) <=
+  let label == if n mod 2 = 0 then "even" else "odd" in
+  label;
+
+dec sample_even : list char;
+--- sample_even <= parity_label (4);
+
+dec sample_odd : list char;
+--- sample_odd <= parity_label (7);

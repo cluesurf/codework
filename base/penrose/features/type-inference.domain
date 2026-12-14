@@ -1,0 +1,14 @@
+canvas {
+  width = 240
+  height = 120
+}
+
+forall Series s {
+  nums = [1, 2, 3]
+  doubled = [2 * nums[0], 2 * nums[1], 2 * nums[2]]
+  total = doubled[0] + doubled[1] + doubled[2]
+  shape s.box = Rectangle {
+    width : total * 10
+    height : 24
+  }
+}

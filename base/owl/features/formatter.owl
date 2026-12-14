@@ -1,0 +1,8 @@
+# Canonical formatted OWL 2 Functional Syntax (formatted via: robot convert --format ofn)
+Prefix(:=<https://example.org/greet#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(<https://example.org/greet>
+  Declaration(DataProperty(:greet))
+  DataPropertyAssertion(:greet :Ada "Hello, Ada!"^^xsd:string)
+)

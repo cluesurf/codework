@@ -1,0 +1,13 @@
+namespace Constants;
+
+enum Answer : int32 {
+  Decimal = 42,
+  Hex = 0x2A
+}
+
+table Sample {
+  dec_val: int32 = 42;
+  hex_val: int32 = 0x2A;
+}
+
+root_type Sample;

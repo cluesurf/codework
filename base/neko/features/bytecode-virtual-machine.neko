@@ -1,0 +1,6 @@
+// Compile with `nekoc hello.neko` -> portable `hello.n` bytecode, then run `neko hello.n`.
+var hello = function() {
+    $print("Hello, Ada!\n");
+};
+
+hello();

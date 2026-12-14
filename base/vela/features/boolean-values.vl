@@ -1,0 +1,6 @@
+isReady: bool = True
+hasError: bool = False
+
+canProceed: bool = isReady and not hasError
+failed: bool = (not isReady) or hasError
+print(canProceed, failed)

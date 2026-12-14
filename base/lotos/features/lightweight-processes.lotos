@@ -1,0 +1,12 @@
+specification ParallelWorkers [out] : noexit
+library NaturalNumber endlib
+behaviour
+  hide r1, r2 in
+    (Worker [r1] (6, 7) ||| Worker [r2] (3, 5))
+    |[r1, r2]|
+    (r1 ?a : Nat; r2 ?b : Nat; out !(a + b); stop)
+where
+  process Worker [res] (x : Nat, y : Nat) : noexit :=
+    res !(x * y); stop
+  endproc
+endspec

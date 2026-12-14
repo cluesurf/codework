@@ -1,0 +1,11 @@
+\documentclass{article}
+\newcount\total \total=0
+\newcount\repIdx
+\def\repeat#1 times do #2\endrepeat{%
+  \repIdx=0
+  \loop\ifnum\repIdx<#1 #2\advance\repIdx by 1 \repeat
+}
+\begin{document}
+\repeat 3 times do \advance\total by 1 \endrepeat
+Total: \the\total
+\end{document}

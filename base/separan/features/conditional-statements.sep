@@ -1,0 +1,17 @@
+SEP:conditional_demo
+  func record_sign(n, log) :sign_fn
+    if n > 0 :sign_check
+      log.push("pos")
+    elif n == 0
+      log.push("zero")
+    else
+      log.push("neg")
+    endif:sign_check
+  endfunc:sign_fn
+
+  entries = []
+  record_sign(5, entries)
+  record_sign(0, entries)
+  record_sign(-2, entries)
+  print entries
+END_SEP:conditional_demo

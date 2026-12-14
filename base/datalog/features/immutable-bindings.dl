@@ -1,0 +1,13 @@
+% Once bound in a rule body, a logic variable cannot be reassigned
+port_setting(8080).
+
+next_port(NextPort) :-
+    port_setting(Port),
+    NextPort = Port + 1.
+
+% Attempting to rebind Port to 9090 fails unification instead of mutating
+conflicting_port(Port) :-
+    port_setting(Port),
+    Port = 9090.
+
+?- next_port(NextPort).

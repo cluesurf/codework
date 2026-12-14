@@ -1,0 +1,5 @@
+invoice = "<invoice id=" DQUOTE 1*ALPHA DQUOTE ">" 1*item "</invoice>"
+item    = "<item>" 1*DIGIT "</item>"
+DQUOTE  = %x22
+ALPHA   = %x41-5A / %x61-7A
+DIGIT   = %x30-39

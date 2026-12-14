@@ -1,0 +1,4 @@
+// Run with: kujo check --format json mismatch.kujo
+// Emits a stable cataloged diagnostic code on type mismatch.
+let count: int := "abc"
+print(count)

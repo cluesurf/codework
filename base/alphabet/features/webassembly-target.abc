@@ -1,0 +1,7 @@
+#alphabet<en>
+// Compile to WebAssembly: alphabetc --target wasm add.abc -o add.wasm
+export m int add(int a, int b) {
+  r a + b
+}
+
+z.o(add(20, 22))

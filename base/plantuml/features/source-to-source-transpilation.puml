@@ -1,0 +1,8 @@
+@startuml
+' Transpile with: plantuml -tsvg greet.puml
+!function $greet($name)
+  !return "Hello, " + $name + "!"
+!endfunction
+
+rectangle "$greet('Ada')" as Output
+@enduml

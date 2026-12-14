@@ -1,0 +1,11 @@
+-- Sather `loop ... end;` drives `.elt!` lazily with zero index arithmetic
+class ITER_LOOP_DEMO is
+   main is
+      words: ARRAY{STR} := |"ant", "bear", "cat"|;
+      total: INT := 0;
+      loop
+         total := total + words.elt!.size;
+      end;
+      #OUT + total + "\n"; -- prints 10
+   end;
+end;

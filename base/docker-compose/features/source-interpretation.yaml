@@ -1,0 +1,5 @@
+# Execute directly from source YAML with: docker compose up
+services:
+  hello:
+    image: alpine:3.20
+    command: ["echo", "Hello, Ada!"]

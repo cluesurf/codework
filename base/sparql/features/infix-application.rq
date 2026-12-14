@@ -1,0 +1,6 @@
+PREFIX ex: <http://example.org/>
+SELECT ?a ?b ?divides WHERE {
+  VALUES (?a ?b) { (3 12) (5 12) }
+  OPTIONAL { ?a ex:divides ?b }
+  BIND((?b - ?a * FLOOR(?b / ?a)) = 0 AS ?divides)
+}

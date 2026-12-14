@@ -1,0 +1,12 @@
+{
+  "type": "record",
+  "name": "ServicePorts",
+  "namespace": "net",
+  "fields": [
+    {
+      "name": "ports",
+      "type": { "type": "map", "values": "int" },
+      "default": { "http": 80, "https": 443, "ssh": 22 }
+    }
+  ]
+}

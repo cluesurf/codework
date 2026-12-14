@@ -1,0 +1,7 @@
+-- Strictly positive recursive occurrence is accepted
+data Tree : * where
+  node (children : List Tree) : Tree
+
+-- Contravariant negative occurrence is rejected to keep logic consistent:
+-- data Bad : * where
+--   wrap (f : Bad -> Bool) : Bad

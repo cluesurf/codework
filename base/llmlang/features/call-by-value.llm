@@ -1,0 +1,9 @@
+// Receiving a copied value leaves caller binding price unchanged at 50
+: addTenLocally amount:i64 -> i64
+    = amount + > ^0 10
+    > amount
+
+: main
+    = price 50
+    = updated @ addTenLocally $ price
+    ( > updated, > price )

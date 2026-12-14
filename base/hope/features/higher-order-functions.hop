@@ -1,0 +1,6 @@
+dec apply_twice : (num -> num) # num -> num;
+--- apply_twice (fn, value) <= fn (fn (value));
+
+dec result : num;
+--- result <= apply_twice (lambda x => x + 3, 4);
+! Evaluates to 10

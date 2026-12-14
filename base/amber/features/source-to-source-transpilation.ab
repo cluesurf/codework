@@ -1,0 +1,8 @@
+// Compiled to portable Bash via: amber build greet.ab greet.sh
+fun greet(name: Text): Text {
+    return "Hello, {name}!"
+}
+
+main {
+    echo greet("Ada")
+}

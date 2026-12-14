@@ -1,0 +1,13 @@
+function AddTenLocally(amount: SignedInt) returns updated: SignedInt =
+begin
+  var localCopy: SignedInt := amount
+  localCopy := localCopy + 10
+  updated := localCopy
+end AddTenLocally
+
+procedure CheckByValue(var returned, price: SignedInt) =
+  imports (AddTenLocally)
+begin
+  price := 50
+  returned := AddTenLocally(price)
+end CheckByValue

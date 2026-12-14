@@ -1,0 +1,8 @@
+\begin{zed}
+  Node ::= node \ldata (\seq \CHAR) \cross (\seq \num) \rdata
+\end{zed}
+\begin{zed}
+  left == node("a", \langle 1, 2 \rangle) \\
+  right == node("a", \langle 1, 2 \rangle) \\
+  equalValues == (left = right)
+\end{zed}

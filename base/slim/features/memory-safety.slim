@@ -1,0 +1,7 @@
+ruby:
+  owned = [10, 20, 30]
+  read_only_slice = owned.dup.freeze
+  slice_sum = read_only_slice.sum
+  owned << 40
+
+p = "sum=#{slice_sum}, len=#{owned.length}"

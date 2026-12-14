@@ -1,0 +1,10 @@
+BEGIN "bitwise"
+  INTEGER maskA, maskB, rAnd, rOr, rXor, rNot;
+  maskA <- '14; ! 0b1100 (12);
+  maskB <- '12; ! 0b1010 (10);
+  rAnd <- maskA LAND maskB;
+  rOr  <- maskA LOR maskB;
+  rXor <- maskA XOR maskB;
+  rNot <- (LNOT maskA) LAND '17;
+  PRINT(rAnd, " ", rOr, " ", rXor, " ", rNot, '15&'12);
+END "bitwise";

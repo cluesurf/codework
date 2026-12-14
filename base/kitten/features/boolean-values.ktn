@@ -1,0 +1,6 @@
+define main (-> +IO):
+  true -> is_ready;
+  false -> has_error;
+  (is_ready && (has_error not)) show say
+  ((is_ready not) || has_error) show say
+  // Int32 (such as 1) is a distinct type and cannot substitute for Bool.

@@ -1,0 +1,3 @@
+SELECT ?greeting (STRLEN(?greeting) AS ?len) (STRENDS(?greeting, "\n") AS ?endsWithLf) WHERE {
+  BIND("Hello, \"world\"\n" AS ?greeting)
+}

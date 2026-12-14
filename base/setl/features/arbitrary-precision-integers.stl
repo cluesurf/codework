@@ -1,0 +1,9 @@
+program arbitrary_precision_demo;
+    big_power := 2 ** 100;
+    fact := 1;
+    for k in [2 .. 30] loop
+        fact *:= k;
+    end loop;
+    print(big_power);
+    print(fact);
+end program arbitrary_precision_demo;

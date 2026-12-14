@@ -1,0 +1,11 @@
+let loadRaw = (flag: bool) {
+    iff(flag, dynamic(21), dynamic("bad"))
+};
+let doubleCount = (n: long) {
+    n * 2
+};
+let checkedDouble = (raw: dynamic) {
+    let parsed = tolong(raw);
+    iff(gettype(raw) == "long", doubleCount(parsed), long(null))
+};
+print Ok = checkedDouble(loadRaw(true)), Bad = checkedDouble(loadRaw(false))

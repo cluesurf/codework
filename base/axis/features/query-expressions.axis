@@ -1,0 +1,15 @@
+SHAPE Employee
+  name STRING REQUIRED
+  department STRING REQUIRED
+  salary INT REQUIRED
+
+SOURCE employees MEMORY
+  SHAPE Employee
+
+FLOW eng_employees get /employees/eng
+  LET names
+    FETCH employees
+      FILTER department EQ "Eng"
+      ORDER salary DESC
+      SELECT name
+  RETURN 200 names

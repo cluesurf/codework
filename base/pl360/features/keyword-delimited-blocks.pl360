@@ -1,0 +1,21 @@
+BEGIN
+  INTEGER N;
+  ARRAY 8 BYTE LABEL;
+  PROCEDURE CLASSIFYSIGN(R14);
+  BEGIN
+    IF R1 > 0 THEN
+    BEGIN
+      LABEL := "positive";
+    END
+    ELSE IF R1 < 0 THEN
+    BEGIN
+      LABEL := "negative";
+    END
+    ELSE
+    BEGIN
+      LABEL := "zero    ";
+    END;
+  END;
+  R1 := -3;
+  CLASSIFYSIGN;
+END.

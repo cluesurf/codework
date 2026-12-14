@@ -1,0 +1,5 @@
+// PQL functions are purely declarative expressions with zero side effects
+let square_sum = (a: int, b: int) {
+    a * a + b * b
+};
+print result = square_sum(3, 4)

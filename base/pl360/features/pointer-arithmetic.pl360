@@ -1,0 +1,11 @@
+BEGIN
+  ARRAY 4 INTEGER VALUES := (10, 20, 30, 40);
+  INTEGER ELEM2, DIFF;
+  R3 := @VALUES;
+  R4 := R3 + 8;
+  INTEGER SLOT BASED R4;
+  ELEM2 := SLOT;
+  R5 := R3 + 12;
+  R5 := R5 - R3;
+  DIFF := R5 SHRA 2;
+END.

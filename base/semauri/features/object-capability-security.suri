@@ -1,0 +1,9 @@
+# Untrusted code receives only a scoped FileReader capability with no ambient I/O.
+define function count_lines taking reader as FileReader returning integer:
+  let lines be read lines from reader.
+  return length of lines.
+end.
+
+let data_reader be open read capability for "/tmp/data.txt".
+let total_lines be invoke count_lines to data_reader.
+print total_lines.

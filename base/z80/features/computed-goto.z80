@@ -1,0 +1,24 @@
+; Input: A = opcode (1..3); Output: HL = pointer to op name
+dispatch_opcode:
+    dec a
+    add a, a
+    ld e, a
+    ld d, 0
+    ld hl, jump_table
+    add hl, de
+    ld e, (hl)
+    inc hl
+    ld d, (hl)
+    ex de, hl
+    jp (hl)
+
+jump_table: dw L1, L2, L3
+L1: ld hl, s_add
+    ret
+L2: ld hl, s_sub
+    ret
+L3: ld hl, s_mul
+    ret
+s_add: db "add", 0
+s_sub: db "sub", 0
+s_mul: db "mul", 0

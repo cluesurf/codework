@@ -1,0 +1,3 @@
+SELECT ?rawTimeout (COALESCE(?rawTimeout, 30) AS ?effectiveTimeout) WHERE {
+  VALUES ?rawTimeout { 0 UNDEF 45 }
+}

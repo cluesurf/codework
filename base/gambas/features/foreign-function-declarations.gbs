@@ -1,0 +1,5 @@
+Private Extern C_Abs(value As Integer) As Integer In "libc:6" Exec "abs"
+
+Public Sub Main()
+  Print C_Abs(-42); C_Abs(17)
+End

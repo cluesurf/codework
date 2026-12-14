@@ -1,0 +1,7 @@
+FUNC computeScaled a INT b INT c INT -> INT
+  LET combined ADD a b
+  RETURN MUL combined c
+
+FLOW scaled_value get /scaled
+  LET result computeScaled 3 4 5
+  RETURN 200 result

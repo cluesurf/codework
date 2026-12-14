@@ -1,0 +1,14 @@
+let people = [
+  { id = 1, name = "Ada", department_id = 10 },
+  { id = 2, name = "Ben", department_id = 20 },
+  { id = 3, name = "Cam", department_id = 10 },
+]
+let departments = [
+  { department_id = 10, department_name = "Eng" },
+  { department_id = 20, department_name = "Ops" },
+]
+
+from people
+join departments (==department_id)
+sort {people.id}
+select { people.name, departments.department_name }

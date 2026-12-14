@@ -1,0 +1,9 @@
+compute {
+    uniform scale: scalar;
+    in offset: scalar;
+    out scaled: scalar;
+    fn main() {
+        // uniform scale is shared across lanes; offset varies per invocation
+        scaled = offset * scale;
+    }
+}

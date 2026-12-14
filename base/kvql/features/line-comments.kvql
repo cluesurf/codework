@@ -1,0 +1,4 @@
+-- Doubles the numeric value stored under each counter key
+SELECT key, value * 2 AS doubled -- multiply by 2
+FROM kv
+WHERE key ^= "num:";

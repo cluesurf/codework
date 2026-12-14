@@ -1,0 +1,5 @@
+// Generated parser implements the pest::Parser<Rule> trait for Article summaries
+WHITESPACE = _{ " " }
+title = @{ (!NEWLINE ~ ANY)+ }
+article = { "Article:" ~ title }
+summarizable = { SOI ~ article ~ EOI }

@@ -1,0 +1,16 @@
+program array_broadcasting;
+
+region
+  M   = [1..2, 1..2];
+  Row = [*, 1..2];
+
+procedure array_broadcasting();
+var
+  A, Out : [M] integer;
+  Bias   : [Row] integer;
+begin
+  [M] A := (Index1 - 1) * 2 + Index2;
+  [Row] Bias := Index2 * 10;
+  [M] Out := A + >>[Row] Bias;
+  [M] writeln(Out);
+end;

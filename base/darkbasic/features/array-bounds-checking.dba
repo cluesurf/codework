@@ -1,0 +1,10 @@
+global dim nums(2) as integer
+nums(0) = 10 : nums(1) = 20 : nums(2) = 30
+
+function readAt(index as integer)
+    value = nums(index)
+endfunction value
+
+print readAt(2)
+rem Calling readAt(5) triggers a runtime array-bounds trap
+end

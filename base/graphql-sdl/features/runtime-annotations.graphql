@@ -1,0 +1,6 @@
+# Directives attach inspectable metadata directly onto schema definitions.
+directive @route(path: String!) on FIELD_DEFINITION
+
+type Query {
+  healthCheck: String! @route(path: "/health")
+}

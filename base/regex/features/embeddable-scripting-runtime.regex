@@ -1,0 +1,3 @@
+(?x)
+# Pattern evaluated inside an embedded C regex runtime (PCRE2 / Oniguruma)
+^return\s+(?<lhs>\d+)\s*(?<op>[+\-*/])\s*(?<rhs>\d+)$

@@ -1,0 +1,12 @@
+program greet_transpile;
+-- Compiled with zc greet_transpile.z to portable ANSI C and linked natively
+
+procedure greet(name : string) : string;
+begin
+  return "Hello, " + name + "!";
+end;
+
+procedure greet_transpile();
+begin
+  writeln(greet("Ada"));
+end;

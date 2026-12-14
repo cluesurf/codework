@@ -1,0 +1,10 @@
+// Language-level struct-of-arrays layout with contiguous x column
+soa Particle
+    x: f32
+    y: f32
+    mass: f32
+
+: main
+    = swarm [Particle { x: 1.0, y: 0.0, mass: 1.0 }, Particle { x: 2.0, y: 0.0, mass: 1.0 }, Particle { x: 3.0, y: 0.0, mass: 1.0 }, Particle { x: 4.0, y: 0.0, mass: 1.0 }]
+    = shifted map \ p Particle { x: + $ ^0.x 5.0, y: $ ^0.y, mass: $ ^0.mass } > swarm
+    $ shifted[2].x

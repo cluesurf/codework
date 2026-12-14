@@ -1,0 +1,7 @@
+# Traverse structural tree axes from a selected node to its parent and preceding sibling
+let doc = to_markdown("# Eng\n\n- Ada\n- Ben\n")
+| let items = doc | .list
+| let target = items[1]
+| let parent_heading = doc | .h | first | to_text()
+| let prev_person = items[0] | to_text()
+| [parent_heading, prev_person, to_text(target)]

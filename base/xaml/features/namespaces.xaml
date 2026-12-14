@@ -1,0 +1,8 @@
+<StackPanel
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:csv="clr-namespace:Export.Csv"
+  xmlns:tsv="clr-namespace:Export.Tsv">
+  <csv:Format Input="alpha,beta" />
+  <tsv:Format Input="alpha,beta" />
+</StackPanel>

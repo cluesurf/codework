@@ -1,0 +1,8 @@
+[2, 3, 5, 7, 11] -> $primes
+$primes -> length -> $count
+$primes, 0 -> get -> $first
+$count, 1 -> minus -> $last_index
+$primes, $last_index -> get -> $last
+$count -> print
+$first -> print
+$last -> print

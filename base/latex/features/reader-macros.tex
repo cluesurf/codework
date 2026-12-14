@@ -1,0 +1,10 @@
+\documentclass{article}
+\ExplSyntaxOn
+\cs_new_protected:Npn \vec_second:w #1~#2~#3]
+  { #2 }
+\char_set_catcode_active:N [
+\cs_set_protected:Npn [ { \vec_second:w }
+\ExplSyntaxOff
+\begin{document}
+Second element: [10 20 30]
+\end{document}

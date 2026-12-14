@@ -1,0 +1,4 @@
+{"schema": "invoice", "required": ["id", "items"], "properties": {"id": "string", "items": "number[]"}}
+{"invoice": {"id": "INV-100", "items": [12.5, 7.5]}, "valid": true}
+{"invoice": {"items": [12.5]}, "valid": false, "error": "missing required field id"}
+{"invoice": {"id": "INV-101", "items": ["bad"]}, "valid": false, "error": "item must be numeric"}

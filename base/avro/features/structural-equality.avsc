@@ -1,0 +1,9 @@
+{
+  "type": "record",
+  "name": "Node",
+  "namespace": "tree",
+  "fields": [
+    { "name": "label", "type": "string", "order": "ascending" },
+    { "name": "items", "type": { "type": "array", "items": "int" }, "order": "ascending" }
+  ]
+}

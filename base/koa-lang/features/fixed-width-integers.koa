@@ -1,0 +1,11 @@
+contract Widths {
+  func reportWidths() int {
+    int8 small = 127
+    uint16 port = 65535
+    int64 counter = 1000000000000
+    if small == 127 && port == 65535 && counter > 0 {
+      return 1 + 2 + 8
+    }
+    return 0
+  }
+}

@@ -1,0 +1,8 @@
+integer function LineTotal[integer unitPrice, integer quantity] =
+  unitPrice * quantity
+
+let Start() be
+§
+  integer total = LineTotal[15, 3]
+  WriteInt(total) || 45
+§

@@ -1,0 +1,7 @@
+#include "Halide.h"
+using namespace Halide;
+
+// Doubles a Halide expression by multiplying it by 2.
+Expr doubleValue(Expr n) {
+    return 2 * n; // returns 2 * n
+}

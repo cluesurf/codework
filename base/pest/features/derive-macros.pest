@@ -1,0 +1,8 @@
+// Pair with #[derive(Parser)] and #[grammar = "user.pest"] in Rust
+WHITESPACE = _{ " " | "\n" }
+ident = @{ ASCII_ALPHA ~ (ASCII_ALPHANUMERIC | "_")* }
+value = @{ "\"" ~ (!"\"" ~ ANY)* ~ "\"" | ASCII_DIGIT+ }
+field = { ident ~ ":" ~ value }
+user_record = { "User" ~ "{" ~ field ~ ("," ~ field)* ~ "}" }
+
+file = { SOI ~ user_record ~ EOI }

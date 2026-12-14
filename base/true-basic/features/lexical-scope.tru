@@ -1,0 +1,13 @@
+! Internal DEF resolves base from its enclosing program scope
+LET base = 10
+
+DEF addBase(x) = x + base
+
+CALL runCaller
+END
+
+SUB runCaller
+  LOCAL base
+  LET base = 100
+  PRINT addBase(5)
+END SUB

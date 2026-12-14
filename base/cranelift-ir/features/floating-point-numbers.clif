@@ -1,0 +1,12 @@
+function %circle_and_ieee(f64) -> f64, f64, i8 fast {
+block0(v0: f64):
+    v1 = f64const 0x1.921fb54442d18p1
+    v2 = fmul v0, v0
+    v3 = fmul v1, v2
+    v4 = f64const 0x1.0p0
+    v5 = f64const 0x0.0p0
+    v6 = fdiv v4, v5
+    v7 = fdiv v5, v5
+    v8 = fcmp ne v7, v7
+    return v3, v6, v8
+}

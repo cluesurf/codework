@@ -1,0 +1,18 @@
+{
+  "objscript": "0.2",
+  "description": "Function invocation binds arguments by explicit parameter name in any order",
+  "functions": {
+    "connect": {
+      "params": { "host": "string", "port": "int", "tls": "bool" },
+      "returns": "string",
+      "body": [
+        { "let": "scheme", "value": { "if": { "ref": "tls" }, "then": "https", "else": "http" } },
+        { "return": { "call": "str/format", "args": { "template": "{scheme}://{host}:{port}", "scheme": { "ref": "scheme" }, "host": { "ref": "host" }, "port": { "ref": "port" } } } }
+      ]
+    }
+  },
+  "returns": "string",
+  "body": [
+    { "return": { "call": "connect", "args": { "tls": true, "port": 443, "host": "example.com" } } }
+  ]
+}

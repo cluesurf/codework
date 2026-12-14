@@ -1,0 +1,9 @@
+; Bare-metal Z80 object with zero OS or libc dependencies
+    org 0x0000
+    public add_mmio
+
+add_mmio:
+    add hl, de          ; add low 16 bits
+    ex de, hl
+    adc hl, bc          ; add high 16 bits with carry
+    ret

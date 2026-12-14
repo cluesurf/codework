@@ -1,0 +1,10 @@
+#lang attalambda
+
+(def compute-score tag = (add 20 1))
+(def add-self lazy-value = (add lazy-value lazy-value))
+(def ignore-first lazy-value fallback = fallback)
+
+; Call-by-need skips unused arguments and caches forced thunks once
+(def skipped = (ignore-first (div 1 0) 99))
+(def shared = (add-self (compute-score 1)))
+; skipped is 99 without forcing (div 1 0); shared is 42

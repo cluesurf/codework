@@ -1,0 +1,21 @@
+Class BankAccount
+  Public Owner As String
+  Public Balance As Integer
+
+  Public Sub _new(owner As String, balance As Integer)
+    Me.Owner = owner
+    Me.Balance = balance
+  End
+
+  Public Function Deposit(amount As Integer) As Integer
+    Me.Balance += amount
+    Return Me.Balance
+  End
+End Class
+
+Public Sub Main()
+  Dim ada As New BankAccount("Ada", 100)
+  Dim lin As New BankAccount("Lin", 100)
+  ada.Deposit(50)
+  Print ada.Balance; lin.Balance
+End

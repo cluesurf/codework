@@ -1,0 +1,8 @@
+package orders
+
+type OrderEvent
+{
+    order_id uint64
+    sku      string(64)
+    quantity uint32 | min = 1, max = 100000
+}

@@ -1,0 +1,7 @@
+import CompactStandardLibrary;
+
+export pure circuit sumMiddleSlice(): Uint<32> {
+  const nums: Vector<5, Uint<16>> = [10, 20, 30, 40, 50];
+  const mid: Vector<3, Uint<16>> = slice<3>(nums, 1);
+  return (mid[0] + mid[1] + mid[2]) as Uint<32>;
+}

@@ -1,0 +1,12 @@
+{
+  "objscript": "0.2",
+  "description": "Strict boolean values with logical NOT, AND, and OR",
+  "returns": "json",
+  "body": [
+    { "let": "isReady", "type": "bool", "value": true },
+    { "let": "hasError", "type": "bool", "value": false },
+    { "let": "canProceed", "value": { "op": "&&", "left": { "ref": "isReady" }, "right": { "op": "!", "arg": { "ref": "hasError" } } } },
+    { "let": "blocked", "value": { "op": "||", "left": { "op": "!", "arg": { "ref": "isReady" } }, "right": { "ref": "hasError" } } },
+    { "return": { "obj": { "canProceed": { "ref": "canProceed" }, "blocked": { "ref": "blocked" } } } }
+  ]
+}

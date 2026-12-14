@@ -1,0 +1,14 @@
+MODULE ArrayBounds;
+TYPE
+  Triplet = ARRAY [0..2] OF INTEGER;
+PROCEDURE ReadAt(nums: Triplet; index: INTEGER): INTEGER;
+BEGIN
+  RETURN nums[index]
+END ReadAt;
+VAR
+  nums: Triplet;
+BEGIN
+  nums[0] := 10; nums[1] := 20; nums[2] := 30;
+  WRITE(ReadAt(nums, 2)); WRITELN
+  (* ReadAt(nums, 5) raises a runtime bounds violation *)
+END ArrayBounds.

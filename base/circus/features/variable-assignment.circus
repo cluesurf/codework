@@ -1,0 +1,9 @@
+\begin{circus}
+  \circchannel~out : \nat \\
+  \circprocess~ScoreTracker \circdef \circbegin
+    \begin{schema}{State}
+      score : \nat
+    \end{schema}
+    \circspot score := 10 \circseq score := score + 15 \circseq score := 40 \circseq out!score \then \Skip
+  \circend
+\end{circus}

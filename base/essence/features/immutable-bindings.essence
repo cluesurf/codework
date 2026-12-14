@@ -1,0 +1,9 @@
+language Essence 1.3
+
+letting port be 8080
+letting nextPort be port + 1
+
+$ Redeclaring letting port be 9090 is rejected at compile time
+find activePort : int(1..65535)
+such that
+  activePort = nextPort

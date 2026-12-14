@@ -1,0 +1,14 @@
+asyncapi: 3.0.0
+info:
+  title: Service Config Events
+  version: 1.0.0
+components:
+  schemas:
+    ServiceConfig:
+      type: object
+      required: [host, port, workers]
+      additionalProperties: false
+      properties:
+        host: { const: api.local }
+        port: { const: 8080 }
+        workers: { const: 4 }

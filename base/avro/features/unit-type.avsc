@@ -1,0 +1,14 @@
+{
+  "protocol": "Health",
+  "namespace": "ops",
+  "types": [
+    {
+      "type": "record",
+      "name": "PingResult",
+      "fields": [{ "name": "done", "type": "null", "default": null }]
+    }
+  ],
+  "messages": {
+    "recordPing": { "request": [], "response": "null" }
+  }
+}

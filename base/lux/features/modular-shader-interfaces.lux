@@ -1,0 +1,17 @@
+import brdf;
+
+surface MatteMaterial {
+    brdf: lambert(vec3(0.8, 0.2, 0.2)),
+}
+
+surface GlossyMaterial {
+    brdf: pbr(vec3(0.95, 0.64, 0.54), 0.15, 0.9),
+}
+
+pipeline RenderMatte {
+    surface: MatteMaterial,
+}
+
+pipeline RenderGlossy {
+    surface: GlossyMaterial,
+}

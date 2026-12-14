@@ -1,0 +1,10 @@
+#+TITLE: Clean Org Document Verified by org-lint
+#+OPTIONS: toc:nil
+
+* Check Flag
+#+NAME: check-flag
+#+BEGIN_SRC python :var flag=1
+return bool(flag)
+#+END_SRC
+
+# Run M-x org-lint to detect malformed links, duplicate names, or invalid keywords

@@ -1,0 +1,10 @@
+shadow_demo() := block(
+    [total : 10, inner_total],
+    inner_total : block(
+        [total : 25],
+        total
+    ),
+    [inner_total, total]
+);
+
+disp(shadow_demo());

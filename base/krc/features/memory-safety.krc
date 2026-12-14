@@ -1,0 +1,7 @@
+|| KRC has no manual memory management or raw pointers
+sumList [] = 0
+sumList (x:xs) = x + sumList xs
+
+base = [2, 4, 6, 8]
+total = sumList base
+updated = base ++ [10]

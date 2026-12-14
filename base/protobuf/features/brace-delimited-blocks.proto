@@ -1,0 +1,16 @@
+syntax = "proto3";
+package math.v1;
+
+message ClampRequest {
+  int32 value = 1;
+  int32 low = 2;
+  int32 high = 3;
+}
+
+message ClampResponse {
+  int32 clamped = 1;
+}
+
+service BoundsService {
+  rpc Clamp(ClampRequest) returns (ClampResponse);
+}

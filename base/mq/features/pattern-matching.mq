@@ -1,0 +1,11 @@
+# Match score ranges structurally with guards and a fallback arm
+def classify_score(score):
+  match (score):
+    | 100: "perfect"
+    | s if (s >= 80 && s <= 99): "strong"
+    | s if (s >= 60 && s <= 79): "passing"
+    | _: "retry"
+  end
+end
+
+[classify_score(100), classify_score(88), classify_score(65), classify_score(42)]

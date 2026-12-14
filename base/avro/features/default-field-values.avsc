@@ -1,0 +1,10 @@
+{
+  "type": "record",
+  "name": "ServerOptions",
+  "namespace": "net.http",
+  "fields": [
+    { "name": "host", "type": "string", "default": "localhost" },
+    { "name": "port", "type": "int", "default": 8080 },
+    { "name": "tls", "type": "boolean", "default": false }
+  ]
+}

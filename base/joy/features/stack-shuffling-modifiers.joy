@@ -1,0 +1,6 @@
+# Compute a^2 + b^2 for stacked 3 and 4 via Joy's app2 combinator
+DEFINE
+    square == dup *;
+    sumOfSquares == [square] app2 + .
+
+3 4 sumOfSquares .

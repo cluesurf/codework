@@ -1,0 +1,13 @@
+package service
+
+// Purely declarative static configuration with zero ambient I/O or clock reads
+const DefaultHost = "api.local"
+const DefaultPort = 8080
+const DefaultWorkers = 4
+
+type ServiceConfig
+{
+    host    string(64) | default = DefaultHost
+    port    uint16     | default = DefaultPort
+    workers uint32     | min = 1, max = 64, default = DefaultWorkers
+}

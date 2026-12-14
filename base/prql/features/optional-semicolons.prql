@@ -1,0 +1,8 @@
+let sum_pair = a b -> (
+  let left = a + 1
+  let right = b + 1
+  left + right
+)
+
+from [{ a = 4, b = 5 }]
+select { total = sum_pair a b }

@@ -1,0 +1,9 @@
+/// Compute the total price after applying the fractional tax rate.
+/// Generate reference docs with: oox doc
+fn addTax(price: Float, rate: Float) -> Float {
+    return price + price * rate;
+}
+
+fn main() {
+    println(addTax(100.0, 0.08));
+}

@@ -1,0 +1,8 @@
+// Borrowed slice read completes before owned buffer mutation in C output
+var values = [10, 20, 30]
+let sliceSum = sum(values.*i)
+values = [10, 20, 30, 40]
+{
+  sliceSum: sliceSum,
+  updatedTotal: sum(values.*i)
+}

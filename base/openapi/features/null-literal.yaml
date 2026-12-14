@@ -1,0 +1,16 @@
+openapi: 3.1.0
+info:
+  title: Profile API
+  version: 1.0.0
+components:
+  schemas:
+    DisplayNameInput:
+      type: object
+      required: [nickname]
+      properties:
+        nickname:
+          type: [string, "null"]
+          example: null
+        fallback:
+          type: string
+          default: guest

@@ -1,0 +1,18 @@
+@ Posttest DO/UNTIL/END loop executing at least once
+<<
+  -> n
+  <<
+    0 -> digits
+    <<
+      DO
+        n 10 / IP 'n' STO
+        digits 1 + 'digits' STO
+      UNTIL n 0 == END
+      digits
+    >>
+  >>
+>>
+'COUNTDIGITS' STO
+
+0 COUNTDIGITS   @ 1
+402 COUNTDIGITS @ 3

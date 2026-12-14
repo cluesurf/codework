@@ -1,0 +1,10 @@
+dec classify_score : num -> list char;
+--- classify_score (100) <= "perfect";
+--- classify_score (score) <=
+  if score >= 80 then "strong"
+  else if score >= 60 then "passing"
+  else "retry";
+
+dec grades : list (list char);
+--- grades <= [classify_score (100), classify_score (88),
+               classify_score (65), classify_score (42)];

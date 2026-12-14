@@ -1,0 +1,13 @@
+Prefix(:=<https://example.org/config#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(<https://example.org/config>
+  Declaration(Class(:ServiceConfig))
+  Declaration(DataProperty(:host))
+  Declaration(DataProperty(:port))
+  Declaration(DataProperty(:workers))
+  ClassAssertion(:ServiceConfig :PrimaryService)
+  DataPropertyAssertion(:host :PrimaryService "api.local"^^xsd:string)
+  DataPropertyAssertion(:port :PrimaryService "8080"^^xsd:integer)
+  DataPropertyAssertion(:workers :PrimaryService "4"^^xsd:integer)
+)

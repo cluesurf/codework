@@ -1,0 +1,8 @@
+x-ports: { http: 80, https: 443, ssh: 22 }
+
+services:
+  proxy:
+    image: alpine:3.20
+    labels: { http: "80", https: "443", ssh: "22" }
+    ports:
+      - "443:443"

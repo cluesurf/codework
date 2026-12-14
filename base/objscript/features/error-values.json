@@ -1,0 +1,23 @@
+{
+  "objscript": "0.2",
+  "description": "First-class error value from division by zero propagates through addition",
+  "functions": {
+    "safeEval": {
+      "params": { "divisor": "float" },
+      "returns": "result<float, string>",
+      "body": [
+        { "let": "quotient", "value": { "if": { "op": "==", "left": { "ref": "divisor" }, "right": 0.0 },
+          "then": { "err": "#DIV/0!" },
+          "else": { "ok": { "op": "/", "left": 10.0, "right": { "ref": "divisor" } } } } },
+        { "return": { "map_ok": { "ref": "quotient" }, "as": "q", "body": { "op": "+", "left": { "ref": "q" }, "right": 5.0 } } }
+      ]
+    }
+  },
+  "returns": "json",
+  "body": [
+    { "return": { "obj": {
+      "valid": { "call": "safeEval", "args": { "divisor": 5.0 } },
+      "zero": { "call": "safeEval", "args": { "divisor": 0.0 } }
+    } } }
+  ]
+}

@@ -1,0 +1,14 @@
+static class BankAccount {
+  constructor(owner, balance) {
+    this.owner = owner;
+    this.balance = balance;
+  }
+  deposit(amount) {
+    this.balance += amount;
+    return this.balance;
+  }
+}
+
+static const ada = new BankAccount("Ada", 100);
+static const grace = new BankAccount("Grace", 200);
+<p>${ada.deposit(50)} / ${grace.balance}</p>

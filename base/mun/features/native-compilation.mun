@@ -1,0 +1,6 @@
+// Compiled ahead-of-time via LLVM with `mun build hello.mun`.
+extern fn puts(message: str) -> i32;
+
+pub fn main() -> i32 {
+    puts("Hello, Ada!")
+}

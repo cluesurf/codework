@@ -1,0 +1,17 @@
+Stats: DEFINITIONS =
+BEGIN
+  Min: PROCEDURE [a, b: INTEGER] RETURNS [INTEGER];
+  Max: PROCEDURE [a, b: INTEGER] RETURNS [INTEGER];
+  Abs: PROCEDURE [a: INTEGER] RETURNS [INTEGER];
+END.
+
+SelectiveClient: PROGRAM IMPORTS Stats =
+BEGIN
+  Min: PROCEDURE [a, b: INTEGER] RETURNS [INTEGER] = Stats.Min;
+  Max: PROCEDURE [a, b: INTEGER] RETURNS [INTEGER] = Stats.Max;
+
+  Main: PROCEDURE =
+  BEGIN
+    low: INTEGER <- Min[3, 7]; -- Abs is not bound in this local scope
+  END;
+END.

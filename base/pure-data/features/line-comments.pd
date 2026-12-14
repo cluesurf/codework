@@ -1,0 +1,8 @@
+#N canvas 100 100 480 260 12;
+#X text 40 25 Double the incoming number by 2;
+#X obj 40 70 inlet;
+#X obj 40 120 * 2;
+#X text 120 120 Multiply input by 2;
+#X obj 40 170 outlet;
+#X connect 1 0 2 0;
+#X connect 2 0 4 0;

@@ -1,0 +1,18 @@
+protocol Greeter {
+    msg greet name: String -> String;
+}
+
+class FriendlyGreeter: Greeter {
+    msg greet name: String -> String {
+        return "Hello, " + name + "!";
+    }
+}
+
+fn runGreeting(greeter: &Greeter) -> String {
+    return [greeter greet: "Ada"];
+}
+
+fn main() {
+    let greeter = FriendlyGreeter;
+    println(runGreeting(&greeter));
+}

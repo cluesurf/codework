@@ -1,0 +1,18 @@
+namespace Csv;
+
+table FormatRecord {
+  row: string;
+}
+
+namespace Tsv;
+
+table FormatRecord {
+  row: string;
+}
+
+namespace Main;
+
+table ExportJob {
+  as_csv: Csv.FormatRecord;
+  as_tsv: Tsv.FormatRecord;
+}

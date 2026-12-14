@@ -1,0 +1,14 @@
+namespace Net;
+
+enum PacketFlags : ubyte (bit_flags) {
+  Active = 0,
+  PriorityBit0 = 1,
+  PriorityBit1 = 2,
+  VersionBit0 = 3,
+  VersionBit1 = 4,
+  VersionBit2 = 5
+}
+
+struct PacketHeader {
+  flags: PacketFlags;
+}

@@ -1,0 +1,14 @@
+fn scopedTotals() -> str
+{
+    total = 10
+    innerTotal = {
+        total = 25
+        total
+    }
+    "${innerTotal}, ${total}"
+}
+
+fn main()
+{
+    print(scopedTotals())
+}

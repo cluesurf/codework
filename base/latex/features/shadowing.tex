@@ -1,0 +1,7 @@
+\documentclass{article}
+\def\val{"42"}
+\def\val{42}
+\edef\val{\the\numexpr \val * 2\relax}
+\begin{document}
+Result: \val
+\end{document}

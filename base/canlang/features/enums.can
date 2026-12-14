@@ -1,0 +1,12 @@
+app Signals
+Given
+  Signal { light: enum(Red, Yellow, Green) = Red }
+When
+  scenario next_light(light: enum(Red, Yellow, Green)) -> enum(Red, Yellow, Green) by=members
+    do
+      if light == Red
+        return Green
+      else if light == Green
+        return Yellow
+      else
+        return Red

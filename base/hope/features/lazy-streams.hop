@@ -1,0 +1,15 @@
+dec naturals_from : num -> list num;
+--- naturals_from (n) <= n :: naturals_from (n + 1);
+
+dec filter_even : list num -> list num;
+--- filter_even ([]) <= [];
+--- filter_even (x :: xs) <=
+  if x mod 2 = 0 then x :: filter_even (xs) else filter_even (xs);
+
+dec take : num # list num -> list num;
+--- take (0, _) <= [];
+--- take (_, []) <= [];
+--- take (n, x :: xs) <= x :: take (n - 1, xs);
+
+dec first_four_evens : list num;
+--- first_four_evens <= take (4, filter_even (naturals_from (1)));

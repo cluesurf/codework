@@ -1,0 +1,14 @@
+* Branch on sign of X$N using TEST blocks
+         SIMULATE
+         INITIAL   X$N,-5
+         GENERATE  1
+         TEST G    X$N,0,NOTPOS
+         SAVEVALUE SIGN,1        ; Positive
+         TRANSFER  ,DONE
+NOTPOS   TEST E    X$N,0,ISNEG
+         SAVEVALUE SIGN,0        ; Zero
+         TRANSFER  ,DONE
+ISNEG    SAVEVALUE SIGN,-1       ; Negative
+DONE     TERMINATE 1
+         START     1
+         END

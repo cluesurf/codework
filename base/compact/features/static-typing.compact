@@ -1,0 +1,9 @@
+import CompactStandardLibrary;
+
+export pure circuit lineTotal(unitPrice: Uint<64>, quantity: Uint<64>): Uint<128> {
+  return unitPrice * quantity;
+}
+
+export pure circuit sampleTotal(): Uint<128> {
+  return lineTotal(15, 3);
+}

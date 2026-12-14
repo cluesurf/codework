@@ -1,0 +1,12 @@
+declaration scope FlagLogic:
+  output is_ready content boolean
+  output has_error content boolean
+  output can_proceed content boolean
+  output is_blocked content boolean
+
+scope FlagLogic:
+  definition is_ready equals true
+  definition has_error equals false
+  # Strict boolean type: integers like 1 cannot replace boolean flags
+  definition can_proceed equals is_ready and (not has_error)
+  definition is_blocked equals (not is_ready) or has_error

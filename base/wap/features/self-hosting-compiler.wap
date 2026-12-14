@@ -1,0 +1,5 @@
+// Bootstrap stage-2 and stage-3 Wasm compilers and verify fixpoint equality
+stage2 = compileSelf("compiler/main.wap", "build/wap-stage2.wasm")
+stage3 = runCompiler(stage2, "compiler/main.wap", "build/wap-stage3.wasm")
+
+assert bytesEqual(stage2, stage3)

@@ -1,0 +1,10 @@
+package widths
+
+// Exact 5-bit unsigned (0..31) and 12-bit signed (-2048..2047) bit-packed fields
+type CustomWidths
+{
+    u5_left  bits(5)
+    u5_right bits(5)
+    u5_sum   bits(5)
+    i12_val  int16 | min = -2048, max = 2047
+}

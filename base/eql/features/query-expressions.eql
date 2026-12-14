@@ -1,0 +1,6 @@
+GET hash, from, value
+FROM tx 19000000:19000010
+ON eth
+WHERE to = 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48
+  AND value > 1000000000000000000
+DUMP "high_value_txs.json";

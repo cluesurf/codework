@@ -1,0 +1,7 @@
+def addExact (a: Int) (b: Int) : Int =
+  a + b
+
+def divideSafe (a: Int) (b: Int) : {Except} Int =
+  if b == 0 then throw () else idiv a b
+
+(addExact 10 5, catch \(). divideSafe 10 2, catch \(). divideSafe 10 0)

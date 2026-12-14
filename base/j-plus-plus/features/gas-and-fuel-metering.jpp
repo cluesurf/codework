@@ -1,0 +1,13 @@
+budget {calls: 500, cost: 0.01, depth: 512};
+
+fn spin(n, acc) {
+    if n <= 0 {
+        acc
+    } else {
+        spin(n - 1, acc + 1)
+    }
+}
+
+// Succeeds within the 500-call budget; spin(100000, 0) halts on budget exhaustion.
+let ok_run = spin(5, 0);
+{ok_run: ok_run}

@@ -1,0 +1,6 @@
+typevar alpha, beta, gamma;
+dec middle : alpha # beta # gamma -> beta;
+--- middle (_, y, _) <= y;
+
+dec picked : num;
+--- picked <= middle ("first", 99, true);

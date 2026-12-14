@@ -1,0 +1,4 @@
+summarize (whole@(x, y)) = (x + y, whole);
+
+let pair = (3, 7);
+let result = summarize pair; // (10, (3, 7))

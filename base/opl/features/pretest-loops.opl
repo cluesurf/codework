@@ -1,0 +1,13 @@
+PROC halvings&:(n&)
+  LOCAL steps&
+  steps& = 0
+  WHILE n& > 1
+    n& = n& / 2
+    steps& = steps& + 1
+  ENDWH
+  RETURN steps&
+ENDP
+
+PROC main:
+  PRINT halvings&:(1), halvings&:(16)
+ENDP

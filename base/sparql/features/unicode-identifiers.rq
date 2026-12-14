@@ -1,0 +1,5 @@
+SELECT ?radius (?π * ?δ AS ?area) WHERE {
+  VALUES ?radius { 2.5 }
+  BIND(3.14159 AS ?π)
+  BIND(?radius * ?radius AS ?δ)
+}

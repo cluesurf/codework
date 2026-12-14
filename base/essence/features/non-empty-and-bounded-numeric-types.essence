@@ -1,0 +1,9 @@
+language Essence 1.3
+
+letting Percentage be domain int(0..100)
+given p : Percentage
+
+$ Out-of-range values such as 120 are rejected against Percentage
+find scaleScore : int(0..1000)
+such that
+  scaleScore = p * 10

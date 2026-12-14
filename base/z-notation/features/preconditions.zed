@@ -1,0 +1,11 @@
+\begin{schema}{SafeDiv}
+  a?, b? : \num \\
+  quotient! : \num
+\where
+  b? \neq 0 \\
+  quotient! = a? \div b?
+\end{schema}
+
+\begin{zed}
+  \vdash? \forall a?, b? : \num @ (\pre SafeDiv) \iff b? \neq 0
+\end{zed}

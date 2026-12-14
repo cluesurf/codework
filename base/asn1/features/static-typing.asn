@@ -1,0 +1,11 @@
+LineTotalModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+  LineTotalInput ::= SEQUENCE {
+    unitPrice INTEGER,
+    quantity  INTEGER
+  }
+
+  LineTotalResult ::= INTEGER
+
+  sampleInput LineTotalInput ::= { unitPrice 15, quantity 3 }
+  sampleTotal LineTotalResult ::= 45
+END

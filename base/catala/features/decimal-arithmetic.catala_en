@@ -1,0 +1,8 @@
+declaration scope ExactDecimal:
+  output sum_exact content boolean
+  output line_cost content money
+
+scope ExactDecimal:
+  # Base-10 decimals and money values avoid binary floating-point drift
+  definition sum_exact equals (0.1 + 0.2) = 0.3
+  definition line_cost equals $19.99 * 3.0

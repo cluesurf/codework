@@ -1,0 +1,14 @@
+{
+  "type": "record",
+  "name": "ShapeEnvelope",
+  "namespace": "geom",
+  "fields": [
+    {
+      "name": "shape",
+      "type": [
+        { "type": "record", "name": "Circle", "fields": [{ "name": "radius", "type": "double" }] },
+        { "type": "record", "name": "Rectangle", "fields": [{ "name": "width", "type": "double" }, { "name": "height", "type": "double" }] }
+      ]
+    }
+  ]
+}

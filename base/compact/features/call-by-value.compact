@@ -1,0 +1,12 @@
+import CompactStandardLibrary;
+
+pure circuit addTenLocally(amount: Uint<64>): Uint<64> {
+  const adjusted: Uint<64> = (amount + 10) as Uint<64>;
+  return adjusted;
+}
+
+export pure circuit checkCallByValue(): [Uint<64>, Uint<64>] {
+  const price: Uint<64> = 50;
+  const returned: Uint<64> = addTenLocally(price);
+  return [returned, price];
+}

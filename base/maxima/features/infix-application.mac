@@ -1,0 +1,5 @@
+infix("divides")$
+divides(a, b) := is(mod(b, a) = 0);
+
+result : 3 divides 12;
+disp(result);

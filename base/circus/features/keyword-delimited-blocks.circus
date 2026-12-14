@@ -1,0 +1,14 @@
+\begin{circus}
+  \circchannel~in : \num \\
+  \circchannel~out : \seq \CHAR
+\end{circus}
+\begin{circus}
+  \circprocess~ClassifySign \circdef \circbegin
+    \circaction~Run \circdef in?n \then
+      \circif n > 0 \circthen out!"positive" \then \Skip
+      \circelse n < 0 \circthen out!"negative" \then \Skip
+      \circelse n = 0 \circthen out!"zero" \then \Skip
+      \circfi \\
+    \circspot Run
+  \circend
+\end{circus}

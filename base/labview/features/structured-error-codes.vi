@@ -1,0 +1,8 @@
+// LabVIEW G Edit-Time Broken Wire Diagnostic & Error Code List
+Control(String) text = "abc";
+Indicator(I32) number;
+
+// Direct wire text -> number fails compilation with structured Error List entry:
+// Error: "You have connected two terminals of different types"
+// Wire source: String | Wire sink: long [32-bit integer] (LabVIEW Wire Error 1055)
+Wire broken = Connect(text, number);

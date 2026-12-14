@@ -1,0 +1,9 @@
+procedure CharDemo;
+  dcl letter Character := 'A';
+  dcl omega Character := 'Ω';
+  dcl codeA, codeOmega Integer;
+  start;
+    task codeA := num(letter);
+    task codeOmega := num(omega);
+    return;
+endprocedure CharDemo;

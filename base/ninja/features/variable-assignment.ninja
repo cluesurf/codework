@@ -1,0 +1,8 @@
+score = 10
+score = 25
+score = 40
+
+rule emit_score
+  command = printf '%s\n' "$score" > $out
+
+build score.txt: emit_score

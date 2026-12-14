@@ -1,0 +1,16 @@
+asyncapi: 3.0.0
+info:
+  title: Greeter Codegen Spec
+  version: 1.0.0
+channels:
+  greet:
+    address: chat/greet
+    messages:
+      request:
+        payload:
+          type: object
+          required: [name]
+          properties:
+            name: { type: string, examples: [Ada] }
+      response:
+        payload: { type: string, examples: ["Hello, Ada!"] }

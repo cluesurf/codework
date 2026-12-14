@@ -1,0 +1,7 @@
+fn httpLabel(code: number): string =
+  match code {
+    200 => "ok",
+    404 => "not_found",
+    500 => "server_error",
+    _ => "other"
+  }

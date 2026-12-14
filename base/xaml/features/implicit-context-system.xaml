@@ -1,0 +1,12 @@
+<StackPanel
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:local="clr-namespace:AllocApp">
+  <StackPanel.Resources>
+    <local:CountingAllocator x:Key="CountingAllocator" />
+  </StackPanel.Resources>
+  <Border local:AllocatorContext.Current="{StaticResource CountingAllocator}">
+    <local:TagControl TagName="scoped-tag" />
+  </Border>
+  <local:TagControl TagName="default-tag" />
+</StackPanel>

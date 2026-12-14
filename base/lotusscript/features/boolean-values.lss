@@ -1,0 +1,15 @@
+Option Public
+Option Declare
+
+Sub CheckBooleans()
+  Dim isReady As Boolean
+  Dim hasError As Boolean
+  isReady = True
+  hasError = False
+  Print (isReady And Not hasError) ' True
+  Print (Not isReady Or hasError)  ' False
+  ' LotusScript coerces non-zero integers to True when assigned to Boolean
+  Dim fromInt As Boolean
+  fromInt = 1
+  Print fromInt
+End Sub

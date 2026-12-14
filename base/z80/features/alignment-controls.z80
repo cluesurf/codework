@@ -1,0 +1,10 @@
+; Align storage on a 64-byte boundary
+    align 64
+cache_line_counter:
+    ds 8
+
+check_align:
+    ld hl, cache_line_counter
+    ld a, l
+    and 0x3F            ; A == 0 confirms 64-byte alignment
+    ret

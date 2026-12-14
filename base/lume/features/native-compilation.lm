@@ -1,0 +1,10 @@
+// Compile to a standalone native binary via: lume build hello.lm -o hello
+fn greeting() -> str
+{
+    "Hello, Ada!"
+}
+
+fn main()
+{
+    print(greeting())
+}

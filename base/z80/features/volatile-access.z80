@@ -1,0 +1,13 @@
+STATUS_REG equ 0x4000
+
+; Every hardware store and load is emitted verbatim without coalescing
+poll_status:
+    ld a, 0x01
+    ld (STATUS_REG), a
+    ld a, 0x02
+    ld (STATUS_REG), a
+    ld a, (STATUS_REG)
+    ld b, a
+    ld a, (STATUS_REG)
+    ld c, a
+    ret

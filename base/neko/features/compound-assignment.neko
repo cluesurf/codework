@@ -1,0 +1,13 @@
+var callCounter = 0;
+var getIndex = function() {
+    callCounter += 1;
+    return 1;
+};
+
+var bumpSlot = function(counts, pickIndex) {
+    counts[pickIndex()] += 5;
+};
+
+var counts = $array(10, 20, 30);
+bumpSlot(counts, getIndex);
+$print(counts[1], " calls=", callCounter, "\n");

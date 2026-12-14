@@ -1,0 +1,23 @@
+type NumericId {
+  value: Int!
+}
+
+type HandleId {
+  value: String!
+}
+
+union Identifier = NumericId | HandleId
+
+type Query {
+  formatId(raw: String!): String!
+  inspectId(raw: String!): Identifier!
+}
+
+query CheckId {
+  num: formatId(raw: "42")
+  handle: formatId(raw: "ada")
+  inspectId(raw: "42") {
+    ... on NumericId { value }
+    ... on HandleId { value }
+  }
+}

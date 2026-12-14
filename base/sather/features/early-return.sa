@@ -1,0 +1,16 @@
+-- `return` exits immediately upon encountering the first even integer
+class EARLY_RETURN_DEMO is
+   first_even(nums: ARRAY{INT}): INT is
+      loop
+         n: INT := nums.elt!;
+         if n.mod(2) = 0 then
+            return n;
+         end;
+      end;
+      return -1;
+   end;
+
+   main is
+      #OUT + first_even(|3, 7, 4, 8|) + " " + first_even(|1, 3, 5|) + "\n";
+   end;
+end;

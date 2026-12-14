@@ -1,0 +1,10 @@
+! Compute twice the given number
+DECLARE DEF doubleValue
+
+PRINT doubleValue(21)
+END
+
+! Returns n multiplied by 2
+EXTERNAL FUNCTION doubleValue(n)
+  LET doubleValue = 2 * n ! multiply input by 2
+END FUNCTION

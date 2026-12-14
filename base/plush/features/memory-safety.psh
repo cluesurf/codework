@@ -1,0 +1,13 @@
+fun sum_slice(values) {
+    let var total = 0;
+    for (let var i = 0; i < values.len; ++i) {
+        total = total + values[i];
+    }
+    return total;
+}
+
+let data = [4, 5, 6];
+let before = sum_slice(data);
+data.push(7);
+let after = sum_slice(data);
+$println(before.to_s() + " -> " + after.to_s());

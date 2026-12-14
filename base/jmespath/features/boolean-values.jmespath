@@ -1,0 +1,5 @@
+{
+  ready_and_ok: `true` && !`false`,
+  not_ready_or_err: !`true` || `false`,
+  int_is_boolean: type(`1`) == 'boolean'
+}

@@ -1,0 +1,14 @@
+0010 PRINT safeParse("-4"); " "; safeParse("12")
+0020 END
+0030 FUNC parsePositive(text$) CLOSED
+0040   val := VAL(text$)
+0050   IF val <= 0 THEN REPORT 100
+0060   RETURN val
+0070 ENDFUNC parsePositive
+0080 FUNC safeParse(text$) CLOSED
+0090   TRAP
+0100     RETURN parsePositive(text$)
+0110   HANDLER
+0120     RETURN 0
+0130   ENDTRAP
+0140 ENDFUNC safeParse

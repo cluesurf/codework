@@ -1,0 +1,10 @@
+// LabVIEW G Call Library Function Node (CLFN) binding to libc abs
+CallLibraryFunction libcAbs {
+    Library: "libc.so.6";
+    Function: "abs";
+    CallingConvention: C;
+    Parameter(I32 value) -> Return(I32);
+}
+
+Indicator(I32) r1 = libcAbs(-42); // 42
+Indicator(I32) r2 = libcAbs(17);  // 17

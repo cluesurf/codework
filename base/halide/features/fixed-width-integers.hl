@@ -1,0 +1,12 @@
+#include "Halide.h"
+#include <cstdint>
+using namespace Halide;
+
+void fixed_widths() {
+    int8_t small = 127;
+    uint16_t port = 65535;
+    int64_t counter = 1000000000000LL;
+    static_assert(sizeof(small) == 1, "Int8 is 1 byte");
+    static_assert(sizeof(port) == 2, "UInt16 is 2 bytes");
+    static_assert(sizeof(counter) == 8, "Int64 is 8 bytes");
+}

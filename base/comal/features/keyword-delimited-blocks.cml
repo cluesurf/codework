@@ -1,0 +1,11 @@
+0010 PRINT classifySign$(7); " "; classifySign$(0); " "; classifySign$(-2)
+0020 END
+0030 FUNC classifySign$(n) CLOSED
+0040   IF n > 0 THEN
+0050     RETURN "positive"
+0060   ELIF n < 0 THEN
+0070     RETURN "negative"
+0080   ELSE
+0090     RETURN "zero"
+0100   ENDIF
+0110 ENDFUNC classifySign$

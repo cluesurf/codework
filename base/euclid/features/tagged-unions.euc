@@ -1,0 +1,15 @@
+type ShapeKind = (CircleKind, RectKind)
+type Shape(kind: ShapeKind) = record
+  case kind of
+    CircleKind => var radius: Real
+    RectKind => var width, height: Real
+  end case
+end record
+
+function Area(s: Shape(any)) returns a: Real =
+begin
+  case s.kind of
+    CircleKind => a := 3.14159265 * s.radius * s.radius
+    RectKind => a := s.width * s.height
+  end case
+end Area

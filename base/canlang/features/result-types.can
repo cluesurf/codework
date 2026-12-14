@@ -1,0 +1,12 @@
+app Network
+Given
+  choice PortResult
+    Ok { port: int }
+    Err { message: text }
+When
+  scenario parse_port(raw: text) -> PortResult by=members
+    do
+      let parsed = int.parse(raw)
+      if parsed == null or parsed < 1 or parsed > 65535
+        return Err { message = "invalid port" }
+      return Ok { port = parsed }

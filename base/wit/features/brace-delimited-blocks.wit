@@ -1,0 +1,14 @@
+package example:math@0.1.0;
+
+interface bounds {
+  record limits {
+    low: s32,
+    high: s32,
+  }
+
+  clamp: func(value: s32, low: s32, high: s32) -> s32;
+}
+
+world math-component {
+  export bounds;
+}

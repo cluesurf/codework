@@ -1,0 +1,17 @@
+record Account {
+    id: Int,
+}
+
+record Customer {
+    id: Int,
+}
+
+fn close_account(account: Account) -> Int {
+    account.id
+}
+
+fn main() -> Int {
+    let account = Account { id: 1 }
+    // close_account(Customer { id: 1 }) is rejected by nominal typing
+    close_account(account)
+}

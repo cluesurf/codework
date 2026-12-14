@@ -1,0 +1,5 @@
+# Adding a 1D row bias vector broadcasts across each row of a 2x2 matrix
+╭─ main : () → [2, 2]I64
+╰─ let matrix = [[1, 2], [3, 4]]
+   in let bias = [10, 20]
+   in matrix + bias  # [[11, 22], [13, 24]]

@@ -1,0 +1,8 @@
+node sample_and_hold(data: int; mask: bool) returns (held: int);
+var sampled: int when mask;
+let
+  sampled = data when mask;
+  held = merge mask
+    (true  -> sampled)
+    (false -> (0 -> pre(held)) when not mask);
+tel

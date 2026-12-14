@@ -1,0 +1,11 @@
+; Deterministic machine code: zero timestamps or embedded build paths
+; Independent builds emit identical SHA-256 digests
+0000: b8 01 00 00 00       ; mov eax, 1            ; SYS_write
+0005: bf 01 00 00 00       ; mov edi, 1            ; stdout
+000a: 48 8d 35 10 00 00 00 ; lea rsi, [rip+16]     ; &"Hello, Ada!\n"
+0011: ba 0c 00 00 00       ; mov edx, 12
+0016: 0f 05                ; syscall
+0018: b8 3c 00 00 00       ; mov eax, 60           ; SYS_exit
+001d: 31 ff                ; xor edi, edi
+001f: 0f 05                ; syscall
+0021: 48 65 6c 6c 6f 2c 20 41 64 61 21 0a ; "Hello, Ada!\n"

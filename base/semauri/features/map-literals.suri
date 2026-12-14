@@ -1,0 +1,6 @@
+# Inline map literal mapping protocol names to port numbers.
+let ports be a map of "http" to 80, "https" to 443, "ssh" to 22.
+let https_port be entry "https" of ports.
+
+assert https_port is equal to 443.
+print https_port.

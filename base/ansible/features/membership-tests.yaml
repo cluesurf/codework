@@ -1,0 +1,16 @@
+- name: Check role membership using Jinja in operator
+  hosts: localhost
+  gather_facts: false
+  vars:
+    allowed_roles: [admin, editor, viewer]
+    role: editor
+  tasks:
+    - name: Evaluate membership test
+      ansible.builtin.set_fact:
+        is_allowed_role: "{{ role in allowed_roles }}"
+
+    - name: Verify membership result
+      ansible.builtin.assert:
+        that:
+          - is_allowed_role | bool
+          - "'guest' not in allowed_roles"

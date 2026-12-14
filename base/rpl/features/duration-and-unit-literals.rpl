@@ -1,0 +1,6 @@
+@ Built-in unit literals for duration arithmetic and conversion
+<<
+  2_min 30_s + 'TIMEOUT' STO
+  TIMEOUT 1_ms CONVERT @ 150000_ms
+>>
+EVAL

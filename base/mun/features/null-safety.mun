@@ -1,0 +1,21 @@
+pub struct(value) OptionalCity {
+    has_value: bool,
+    value: str,
+}
+
+pub fn find_city(code: str) -> OptionalCity {
+    if code == "BKY" {
+        OptionalCity { has_value: true, value: "Berkeley" }
+    } else {
+        OptionalCity { has_value: false, value: "" }
+    }
+}
+
+pub fn resolve_city(code: str) -> str {
+    let found = find_city(code);
+    if found.has_value { found.value } else { "unknown" }
+}
+
+pub fn main() -> bool {
+    resolve_city("BKY") == "Berkeley" && resolve_city("ZZZ") == "unknown"
+}

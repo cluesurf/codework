@@ -1,0 +1,10 @@
+MAX_RETRIES equ 3
+
+; Input: A = extra; Output: A = MAX_RETRIES + extra
+total_attempts:
+    add a, MAX_RETRIES
+    ret
+
+run_sample:
+    ld a, 2
+    jp total_attempts   ; returns 5 in A

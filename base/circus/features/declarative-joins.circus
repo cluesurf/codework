@@ -1,0 +1,6 @@
+\begin{zed}
+  people == \{ (1, "Ada", 10), (2, "Ben", 20), (3, "Cam", 10) \} \\
+  departments == \{ (10, "Eng"), (20, "Ops") \} \\
+  joined == \{ id : \nat; name, dept : \seq \CHAR; dId : \nat |
+    (id, name, dId) \in people \land (dId, dept) \in departments @ (id, name, dept) \}
+\end{zed}

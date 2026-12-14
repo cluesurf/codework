@@ -1,0 +1,7 @@
+# Hover and go-to-definition metadata served by prql-lsp
+let greet = name<text> -> f"Hello, {name}!"
+
+from [{ name = "Ada" }]
+select {
+  message = greet name,
+}

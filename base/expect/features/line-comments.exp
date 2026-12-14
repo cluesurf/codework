@@ -1,0 +1,7 @@
+#!/usr/bin/env expect
+# Return twice the input integer
+proc doubleValue {n} {
+    return [expr {$n * 2}] ;# multiply n by 2
+}
+
+puts [doubleValue 21]

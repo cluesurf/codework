@@ -1,0 +1,10 @@
+namespace Users;
+
+table UserDisplay {
+  // Explicit scalar optional defaults to null when omitted
+  user_id: int32 = null;
+  // String fields are nullable by default (absent -> "guest")
+  nickname: string;
+}
+
+root_type UserDisplay;

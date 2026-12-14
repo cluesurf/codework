@@ -1,0 +1,9 @@
+fn main() {
+    let total = 10
+    let inner_total = {
+        let total = 25
+        total
+    }
+    let pair = (inner_total, total)
+    assert(pair == (25, 10))
+}

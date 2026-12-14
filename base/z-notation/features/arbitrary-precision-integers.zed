@@ -1,0 +1,13 @@
+\begin{axdef}
+  pow2, factorial : \nat \fun \nat
+\where
+  pow2(0) = 1 \\
+  \forall n : \nat @ pow2(n + 1) = 2 * pow2(n) \\
+  factorial(0) = 1 \\
+  \forall n : \nat @ factorial(n + 1) = (n + 1) * factorial(n)
+\end{axdef}
+
+\begin{zed}
+  bigPow == pow2(100) \\
+  bigFact == factorial(30)
+\end{zed}

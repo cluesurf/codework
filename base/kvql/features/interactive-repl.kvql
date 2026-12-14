@@ -1,0 +1,5 @@
+-- Interactive KVQL session
+PUT "x" = 21;
+SELECT value * 2 AS answer
+FROM kv
+WHERE key = "x";

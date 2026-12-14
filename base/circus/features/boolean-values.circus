@@ -1,0 +1,11 @@
+\begin{zed}
+  Bool ::= btrue | bfalse
+\end{zed}
+\begin{axdef}
+  isReady, hasError : Bool
+\where
+  isReady = btrue \\
+  hasError = bfalse \\
+  (isReady = btrue \land \lnot (hasError = btrue)) \\
+  \lnot (\lnot (isReady = btrue) \lor hasError = btrue)
+\end{axdef}

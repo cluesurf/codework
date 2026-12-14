@@ -1,0 +1,10 @@
+Prefix(:=<https://example.org/docs#>)
+
+Ontology(<https://example.org/docs>
+  Declaration(Class(:Printable))
+  Declaration(Class(:Serializable))
+  Declaration(Class(:Document))
+  SubClassOf(:Document :Printable)
+  SubClassOf(:Document :Serializable)
+  ClassAssertion(:Document :Report)
+)

@@ -1,0 +1,9 @@
+type Query {
+  """
+  Multiplies the supplied integer `n` by 2 and returns the doubled result.
+  """
+  double(
+    "The input integer to double."
+    n: Int!
+  ): Int!
+}

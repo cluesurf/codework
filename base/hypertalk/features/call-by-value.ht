@@ -1,0 +1,10 @@
+function addTenLocally amount
+  put amount + 10 into amount
+  return amount
+end addTenLocally
+
+on testPrice
+  put 50 into price
+  put addTenLocally(price) into updated
+  put updated & ", " & price into msg
+end testPrice

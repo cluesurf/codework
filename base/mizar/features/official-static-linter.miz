@@ -1,0 +1,17 @@
+:: Official Mizar static analyzers (relprem, relinfer, irrvoc) flag unused items
+environ
+ vocabularies NUMBERS, NAT_1, XBOOLEAN;
+ notations NAT_1, XBOOLEAN;
+ requirements NUMERALS, BOOLE;
+
+begin
+
+theorem
+  for flag being Element of BOOLEAN holds
+    flag = TRUE implies flag = TRUE
+proof
+  let flag be Element of BOOLEAN;
+  set temp = 5; :: unused local binding flagged by static checker
+  assume A1: flag = TRUE;
+  thus flag = TRUE by A1;
+end;

@@ -1,0 +1,21 @@
+ShapeModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+  CircleData ::= SEQUENCE {
+    radius REAL
+  }
+
+  RectangleData ::= SEQUENCE {
+    width  REAL,
+    height REAL
+  }
+
+  Shape ::= CHOICE {
+    circle    CircleData,
+    rectangle RectangleData
+  }
+
+  sampleCircle Shape ::= circle : { radius { mantissa 2, base 10, exponent 0 } }
+  sampleRect   Shape ::= rectangle : {
+    width  { mantissa 3, base 10, exponent 0 },
+    height { mantissa 4, base 10, exponent 0 }
+  }
+END

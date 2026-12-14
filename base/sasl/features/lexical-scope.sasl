@@ -1,0 +1,9 @@
+|| Free variables resolve to their enclosing definition site
+def base = 10
+def addBase x = x + base
+
+def caller u = addBase 5
+  where
+    base = 100
+
+caller 0 ?

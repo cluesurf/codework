@@ -1,0 +1,10 @@
+language Essence 1.3
+
+$ Conjure transpiles this Essence model to Essence Prime (.eprime)
+$ conjure modelling greet.essence
+letting Name be new type enum { Ada }
+given name : Name
+
+find greeted : Name
+such that
+  greeted = name

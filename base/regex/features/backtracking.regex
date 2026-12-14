@@ -1,0 +1,3 @@
+(?x)
+# Tries red and green, fails the allowed constraint, and backtracks to blue
+^(?=(?:blue)$)(?<color>red|green|blue)$

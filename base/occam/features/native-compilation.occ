@@ -1,0 +1,6 @@
+-- Compile natively with: kroc hello.occ -o hello
+PROC main (CHAN OF BYTE keyboard, screen, error)
+  VAL []BYTE msg IS "Hello, Ada!*n":
+  SEQ i = 0 FOR SIZE msg
+    screen ! msg[i]
+:

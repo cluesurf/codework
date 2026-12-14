@@ -1,0 +1,6 @@
+func applyTwice(transform, value) {
+    return transform(transform(value))
+}
+
+let result := applyTwice(func(x) { return x + 3 }, 4)
+print(result)

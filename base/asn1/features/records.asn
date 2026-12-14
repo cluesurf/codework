@@ -1,0 +1,13 @@
+BookRecordModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+  Book ::= SEQUENCE {
+    title UTF8String,
+    pages INTEGER (1..MAX)
+  }
+
+  sicp Book ::= {
+    title "SICP",
+    pages 657
+  }
+
+  bookSummary UTF8String ::= "SICP (657 pages)"
+END

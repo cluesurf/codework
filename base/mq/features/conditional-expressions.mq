@@ -1,0 +1,4 @@
+# Initialize immutable `tier` directly from an inline conditional expression
+let temp = 22
+| let tier = if (temp >= 30): "hot" elif (temp >= 15): "mild" else: "cold" end
+| tier

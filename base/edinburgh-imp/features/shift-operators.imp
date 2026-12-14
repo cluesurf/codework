@@ -1,0 +1,10 @@
+%begin
+  %integer leftShift, arithRight, logicRight
+  leftShift = 3 << 2
+  arithRight = -16 // 4
+  logicRight = (-16 >> 2) & 16_3FFFFFFF
+  write(leftShift, 1)
+  write(arithRight, 4)
+  write(logicRight, 12)
+  newline
+%endofprogram

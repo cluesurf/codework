@@ -1,0 +1,13 @@
+% Transitive closure of relation next with cycle detection
+next(a, b).
+next(b, c).
+next(c, d).
+
+reach(X, Y) :- next(X, Y).
+reach(X, Z) :- reach(X, Y), next(Y, Z).
+
+cycle_node(N) :- reach(N, N).
+
+% Yields b, c, d reachable from a; cycle_node is empty for acyclic graphs
+?- reach(a, Target).
+?- cycle_node(N).

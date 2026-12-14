@@ -1,0 +1,15 @@
+#+TITLE: Literate Greeting Module
+
+This prose explains the greeting helper and is ignored during tangling.
+Only the marked Babel source block is extracted into =greet.py=.
+
+#+NAME: greet
+#+BEGIN_SRC python :tangle greet.py :results output
+def greet(name):
+    return f"Hello, {name}!"
+
+print(greet("Ada"))
+#+END_SRC
+
+#+RESULTS: greet
+: Hello, Ada!

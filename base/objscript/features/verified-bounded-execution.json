@@ -1,0 +1,17 @@
+{
+  "objscript": "0.2",
+  "description": "Static verifier accepts bounded 8-step header scan and rejects unbounded loops",
+  "limits": { "max_loop_iterations": 8 },
+  "params": { "header": "int[]" },
+  "returns": "int",
+  "body": [
+    { "let": "checksum", "mut": true, "value": 0 },
+    { "let": "limit", "value": { "call": "math/min", "args": { "a": 8, "b": { "call": "list/len", "args": { "list": { "ref": "header" } } } } } },
+    { "let": "i", "mut": true, "value": 0 },
+    { "while": { "op": "<", "left": { "ref": "i" }, "right": { "ref": "limit" } }, "bound": 8, "body": [
+      { "set": "checksum", "value": { "op": "+", "left": { "ref": "checksum" }, "right": { "index": { "ref": "header" }, "at": { "ref": "i" } } } },
+      { "set": "i", "value": { "op": "+", "left": { "ref": "i" }, "right": 1 } }
+    ] },
+    { "return": { "ref": "checksum" } }
+  ]
+}

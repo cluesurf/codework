@@ -1,0 +1,10 @@
+#alphabet<en>
+i8 small = 127
+u16 port = 65535
+i64 counter = 1000000000000
+
+// Guaranteed byte widths across targets: 1, 2, and 8 bytes.
+z.o(small)
+z.o(port)
+z.o(counter)
+z.o([1, 2, 8])

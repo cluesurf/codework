@@ -1,0 +1,8 @@
+type IntegerBox {
+  value: Int!
+}
+
+# `extend type` reopens an existing GraphQL type to attach additional fields.
+extend type IntegerBox {
+  isEvenNumber: Boolean!
+}

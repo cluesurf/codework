@@ -1,0 +1,8 @@
+activity Greeting(String) -> String
+  computes "greeting := \"Hello, \\\"world\\\"\\n\"; return greeting"
+  assembling {
+    choice "escape-sequence" literal_select at "1"
+      intent "Preserve escaped quotes and trailing line feed inside string literal."
+    case "run" -> "Hello, \"world\"\n"
+    attempts "2"
+}

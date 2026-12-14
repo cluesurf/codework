@@ -1,0 +1,16 @@
+name: Format Status
+on:
+  workflow_dispatch:
+    inputs:
+      name:
+        type: string
+        default: Ada
+      unreadCount:
+        type: number
+        default: 3
+jobs:
+  format-status:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Interpolate name and unread count
+        run: echo "Hello, ${{ inputs.name }} (${{ inputs.unreadCount }} unread)"

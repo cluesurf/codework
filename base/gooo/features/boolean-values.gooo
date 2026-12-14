@@ -1,0 +1,8 @@
+activity CheckFlags(Boolean, Boolean) -> String
+  computes "a := isReady && !hasError; b := !isReady || hasError; return fmt.Sprintf(\"%t,%t\", a, b)"
+  assembling {
+    choice "bool-ops" logical_op at "1"
+      intent "Evaluate strict Boolean values without implicit integer coercion."
+    case "true, false" -> "true,false"
+    attempts "4"
+}

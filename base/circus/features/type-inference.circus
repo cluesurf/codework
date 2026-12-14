@@ -1,0 +1,11 @@
+\begin{axdef}
+  sum : \seq \num \fun \num
+\where
+  sum(\langle \rangle) = 0 \\
+  \forall h : \num; t : \seq \num @ sum(\langle h \rangle \cat t) = h + sum(t)
+\end{axdef}
+\begin{zed}
+  doubledSum == (\let nums == \langle 1, 2, 3 \rangle @
+    \let doubled == \langle 2 * nums(1), 2 * nums(2), 2 * nums(3) \rangle @
+      sum(doubled))
+\end{zed}

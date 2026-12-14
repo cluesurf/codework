@@ -1,0 +1,26 @@
+syntax = "proto3";
+package geometry.v1;
+
+message Circle {
+  double radius = 1;
+}
+
+message Rectangle {
+  double width = 1;
+  double height = 2;
+}
+
+message Shape {
+  oneof kind {
+    Circle circle = 1;
+    Rectangle rectangle = 2;
+  }
+}
+
+message AreaResponse {
+  double area = 1;
+}
+
+service GeometryService {
+  rpc Area(Shape) returns (AreaResponse);
+}

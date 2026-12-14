@@ -1,0 +1,7 @@
+function %fixed_widths() -> i8, i16, i64 fast {
+block0:
+    v0 = iconst.i8 127
+    v1 = iconst.i16 65535
+    v2 = iconst.i64 1000000000000
+    return v0, v1, v2
+}

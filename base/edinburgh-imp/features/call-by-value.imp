@@ -1,0 +1,13 @@
+%begin
+  %integerfn addTenLocally(%integer amount)
+    amount = amount + 10
+    %result = amount
+  %end
+
+  %integer price, updated
+  price = 50
+  updated = addTenLocally(price)
+  write(updated, 1)
+  write(price, 4)
+  newline
+%endofprogram

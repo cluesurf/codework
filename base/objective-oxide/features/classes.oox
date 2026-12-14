@@ -1,0 +1,21 @@
+class BankAccount {
+    var owner: String;
+    var balance: Int;
+
+    init owner: String balance: Int {
+        self.owner = owner;
+        self.balance = balance;
+    }
+
+    msg deposit amount: Int -> Int {
+        self.balance = self.balance + amount;
+        return self.balance;
+    }
+}
+
+fn main() {
+    let ada = BankAccount owner: "Ada" balance: 100;
+    let bob = BankAccount owner: "Bob" balance: 100;
+    println([ada deposit: 50]);
+    println(bob.balance);
+}

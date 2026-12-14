@@ -1,0 +1,8 @@
+/* Maxima macros (::=) defer evaluation so arguments re-evaluate on each use */
+ticks : 0$
+next_tick() := (ticks : ticks + 1, ticks);
+
+repeat_twice(value_expr) ::= buildq([e : value_expr], (e) + (e));
+
+result : repeat_twice(next_tick());
+disp(result, ticks);

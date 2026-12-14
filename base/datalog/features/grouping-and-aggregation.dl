@@ -1,0 +1,15 @@
+// Grouping and aggregation in Souffle Datalog
+.decl salary(dept: symbol, amount: number)
+.decl high_budget(dept: symbol, headcount: number, total: number)
+.output high_budget
+
+salary("Eng", 100).
+salary("Eng", 140).
+salary("Ops", 90).
+salary("Ops", 110).
+
+high_budget(dept, headcount, total) :-
+    salary(dept, _),
+    headcount = count : { salary(dept, _) },
+    total = sum amount : { salary(dept, amount) },
+    total > 200.

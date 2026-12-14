@@ -1,0 +1,6 @@
+fn checkFlags() -> bool
+  isReady: bool = true
+  hasError: bool = false
+  canRun := isReady && !hasError
+  blocked := !isReady || hasError
+  return canRun && !blocked

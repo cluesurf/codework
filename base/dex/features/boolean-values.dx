@@ -1,0 +1,7 @@
+isReady = True
+hasError = False
+
+proceed = isReady && not hasError
+failed = not isReady || hasError
+-- Using an integer like 1 where Bool is expected is rejected by the type checker.
+(proceed, failed)

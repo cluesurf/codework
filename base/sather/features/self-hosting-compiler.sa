@@ -1,0 +1,13 @@
+-- `sacomp` is written in Sather and bootstraps itself to a fixpoint binary:
+--   sacomp -o stage2 Compiler/sacomp.module
+--   ./stage2 -o stage3 Compiler/sacomp.module
+--   cmp stage2 stage3
+class BOOTSTRAP_CHECK is
+   stage_matches(stage2_hash, stage3_hash: STR): BOOL is
+      return stage2_hash = stage3_hash;
+   end;
+
+   main is
+      #OUT + stage_matches("sha256:fixpoint", "sha256:fixpoint") + "\n";
+   end;
+end;

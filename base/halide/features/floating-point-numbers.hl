@@ -1,0 +1,15 @@
+#include "Halide.h"
+#include <cmath>
+using namespace Halide;
+
+double circleArea(double radius) {
+    return 3.141592653589793 * radius * radius;
+}
+
+bool check_ieee() {
+    double area = circleArea(2.5); // 19.634954084936208
+    double zero = 0.0;
+    double pos_inf = 1.0 / zero;
+    double nan_val = zero / zero;
+    return area > 19.63 && std::isinf(pos_inf) && (nan_val != nan_val);
+}

@@ -1,0 +1,10 @@
+{curl 8.0 applet}
+
+{define-proc {final-score}:int
+    {let score:int = 10}
+    {set score = score + 15}
+    {set score = 40}
+    {return score}
+}
+
+{value {final-score}}

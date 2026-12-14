@@ -1,0 +1,10 @@
+-- `sacomp -C greet.sa` transpiles typed Sather into portable C source code
+class GREET is
+   greet(name: STR): STR is
+      return "Hello, " + name + "!";
+   end;
+
+   main is
+      #OUT + greet("Ada") + "\n";
+   end;
+end;

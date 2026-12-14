@@ -1,0 +1,11 @@
+\begin{axdef}
+  sumSeq : \seq \nat \fun \nat
+\where
+  sumSeq(\langle \rangle) = 0 \\
+  \forall s : \seq_1 \nat @ sumSeq(s) = head~s + sumSeq(tail~s)
+\end{axdef}
+
+\begin{zed}
+  stepped == squash(\{ n : 2 \upto 10 | (n - 2) \mod 2 = 0 @ n \mapsto n \}) \\
+  total == sumSeq(stepped)
+\end{zed}

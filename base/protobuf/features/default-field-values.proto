@@ -1,0 +1,8 @@
+syntax = "proto2";
+package server.v1;
+
+message ServerOptions {
+  optional string host = 1 [default = "localhost"];
+  optional uint32 port = 2 [default = 8080];
+  optional bool tls = 3 [default = false];
+}

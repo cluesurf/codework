@@ -1,0 +1,16 @@
+View LexicalScopeDemo [
+    width = 220,
+    height = 48,
+    base: number = 10,
+
+    addBase(x: number): number {
+        return x + base
+    },
+
+    callFromInner(): number {
+        const base = 100
+        return addBase(5)
+    },
+
+    Text [ x = center, y = center, text = { `${callFromInner()}` } ]
+]

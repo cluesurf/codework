@@ -1,0 +1,12 @@
+% Engine explores candidate facts for C until allowed(C) succeeds
+color(red).
+color(green).
+color(blue).
+allowed(blue).
+
+chosen_color(C) :-
+    color(C),
+    allowed(C).
+
+% Rejects red and green, satisfying both goals with C = blue
+?- chosen_color(C).

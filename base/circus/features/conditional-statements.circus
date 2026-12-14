@@ -1,0 +1,13 @@
+\begin{circus}
+  \circprocess~SignLogger \circdef \circbegin
+    \begin{schema}{State}
+      log : \seq (\seq \CHAR)
+    \end{schema}
+    \circaction~RecordSign \circdef \circval n : \num @
+      \circif n > 0 \circthen log := log \cat \langle "pos" \rangle
+      \circelse n = 0 \circthen log := log \cat \langle "zero" \rangle
+      \circelse n < 0 \circthen log := log \cat \langle "neg" \rangle
+      \circfi \\
+    \circspot log := \langle \rangle \circseq RecordSign(3)
+  \circend
+\end{circus}

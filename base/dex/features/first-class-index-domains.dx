@@ -1,0 +1,7 @@
+-- Changing Grid (e.g. to Fin 2 & Fin 2) updates both arrays together.
+Grid = (Fin 3 & Fin 3)
+
+a : Grid => Int = for (i, j). ordinal i * 3 + ordinal j + 1
+b : Grid => Int = for idx. a.idx * 2
+
+(size Grid, sum a, sum b)

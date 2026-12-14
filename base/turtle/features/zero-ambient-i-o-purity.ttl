@@ -1,0 +1,8 @@
+@prefix ex: <https://example.org/pure/> .
+
+# Turtle is a pure data description language with no I/O or host effect primitives
+ex:normalize_name a ex:PureTransform ;
+    ex:input " Ada " ;
+    ex:output "Ada" ;
+    ex:sideEffects false ;
+    ex:deterministic true .

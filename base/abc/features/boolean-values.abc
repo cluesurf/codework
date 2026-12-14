@@ -1,0 +1,11 @@
+\ Tests (HOW TO REPORT) are distinct from numbers and combine via AND, OR, NOT
+HOW TO REPORT is.ready:
+  SUCCEED
+
+HOW TO REPORT has.error:
+  FAIL
+
+IF is.ready AND NOT has.error:
+  WRITE "ok" /
+IF NOT is.ready OR has.error:
+  WRITE "bad" /

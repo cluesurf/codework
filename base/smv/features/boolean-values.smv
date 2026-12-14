@@ -1,0 +1,13 @@
+MODULE main
+VAR
+  is_ready  : boolean;
+  has_error : boolean;
+ASSIGN
+  init(is_ready)  := TRUE;
+  init(has_error) := FALSE;
+  next(is_ready)  := is_ready;
+  next(has_error) := has_error;
+DEFINE
+  ok  := is_ready & !has_error;
+  bad := !is_ready | has_error;
+SPEC AG (ok & !bad)

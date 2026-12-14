@@ -1,0 +1,11 @@
+// Transpile to WebGPU WGSL source: luxc --target wgsl shade.lux -o build/
+fn tint(base_color: vec3, factor: scalar) -> vec3 {
+    return base_color * factor;
+}
+
+fragment {
+    out color: vec4;
+    fn main() {
+        color = vec4(tint(vec3(0.4, 0.8, 1.0), 0.5), 1.0);
+    }
+}

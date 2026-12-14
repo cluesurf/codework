@@ -1,0 +1,12 @@
+dec is_ready : truval;
+--- is_ready <= true;
+
+dec has_error : truval;
+--- has_error <= false;
+
+dec can_proceed : truval;
+--- can_proceed <= is_ready and not has_error;
+
+dec is_blocked : truval;
+--- is_blocked <= not is_ready or has_error;
+! Using integer 1 where truval is expected fails static type checking

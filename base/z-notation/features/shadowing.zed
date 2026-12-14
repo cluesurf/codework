@@ -1,0 +1,13 @@
+\begin{axdef}
+  parseInt : STRING \fun \num
+\where
+  parseInt("42") = 42
+\end{axdef}
+
+\begin{zed}
+  shadowedResult ==
+    \LET value == "42" @
+      \LET value == parseInt(value) @
+        \LET value == value * 2 @
+          value
+\end{zed}

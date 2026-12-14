@@ -1,0 +1,22 @@
+signal Product(Integer);
+
+process Worker;
+  fpar a Integer, b Integer;
+  start;
+    output Product(a * b) to parent;
+    stop;
+endprocess Worker;
+
+process Coordinator;
+  dcl first Integer, second Integer, total Integer;
+  start;
+    create Worker(6, 7);
+    create Worker(3, 5);
+    nextstate WaitFirst;
+  state WaitFirst;
+    input Product(first); nextstate WaitSecond;
+  state WaitSecond;
+    input Product(second);
+      task total := first + second;
+      stop;
+endprocess Coordinator;

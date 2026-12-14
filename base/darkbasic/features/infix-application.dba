@@ -1,0 +1,9 @@
+function divides(a as integer, b as integer)
+    result as boolean
+    result = ((b mod a) = 0)
+endfunction result
+
+rem Apply binary mod operator in infix position and via divides(3, 12)
+print ((12 mod 3) = 0)
+print divides(3, 12)
+end

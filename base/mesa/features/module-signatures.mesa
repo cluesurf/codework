@@ -1,0 +1,15 @@
+CounterSig: DEFINITIONS =
+BEGIN
+  T: TYPE = CARDINAL;
+  Zero: PROCEDURE RETURNS [T];
+  Inc: PROCEDURE [c: T] RETURNS [T];
+  Value: PROCEDURE [c: T] RETURNS [CARDINAL];
+END.
+
+Counter: PROGRAM EXPORTS CounterSig =
+BEGIN
+  Zero: PUBLIC PROCEDURE RETURNS [CounterSig.T] = BEGIN RETURN [0]; END;
+  Inc: PUBLIC PROCEDURE [c: CounterSig.T] RETURNS [CounterSig.T] = BEGIN RETURN [c + 1]; END;
+  Value: PUBLIC PROCEDURE [c: CounterSig.T] RETURNS [CARDINAL] = BEGIN RETURN [c]; END;
+  Reset: PROCEDURE [c: POINTER TO CounterSig.T] = BEGIN c^ <- 0; END; -- private
+END.

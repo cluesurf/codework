@@ -1,0 +1,12 @@
+#include "Halide.h"
+using namespace Halide;
+
+void reduce_matrix(Buffer<int> mat) {
+    Var y("y");
+    RDom rx(0, 3), rall(0, 3, 0, 2);
+    Func row_sums("row_sums"), total("total");
+    row_sums(y) = sum(mat(rx, y));      // [6, 15]
+    total() = sum(mat(rall.x, rall.y)); // 21
+    row_sums.realize({2});
+    total.realize();
+}

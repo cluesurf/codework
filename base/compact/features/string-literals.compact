@@ -1,0 +1,6 @@
+import CompactStandardLibrary;
+
+export pure circuit buildGreeting(): Opaque<"string"> {
+  const greeting: Opaque<"string"> = "Hello, \"world\"\n";
+  return greeting;
+}

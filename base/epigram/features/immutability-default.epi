@@ -1,0 +1,9 @@
+-- All bindings in Epigram are immutable values; updates produce new values
+let base : Nat
+  base => 10
+
+let next : Nat
+  next => plus base 5
+
+let stepCounter (c : Nat) : Nat
+  stepCounter c => suc (suc c)

@@ -1,0 +1,15 @@
+BEGIN "pretest"
+  INTEGER PROCEDURE halvings(INTEGER n);
+  BEGIN
+    INTEGER steps;
+    steps <- 0;
+    WHILE n > 1 DO
+    BEGIN
+      n <- n DIV 2;
+      steps <- steps + 1;
+    END;
+    RETURN(steps);
+  END;
+
+  PRINT(halvings(1), " ", halvings(16), '15&'12);
+END "pretest";

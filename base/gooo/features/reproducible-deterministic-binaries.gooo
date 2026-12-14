@@ -1,0 +1,9 @@
+// Replay mode emits identical Go source; `go build -trimpath` produces identical SHA-256 hashes
+activity HelloReproducible(String) -> String
+  computes "return \"Hello, \" + name + \"!\""
+  assembling {
+    choice "replay-seed" deterministic_replay at "1"
+      intent "Replay saved receipt with zero nondeterminism across directories."
+    case "Ada" -> "Hello, Ada!"
+    attempts "1"
+}

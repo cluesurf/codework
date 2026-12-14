@@ -1,0 +1,6 @@
+MODULE main
+VAR
+  role : {admin, editor, viewer, guest};
+DEFINE
+  is_allowed_role := role in {admin, editor, viewer};
+SPEC AG ((role = guest) -> !is_allowed_role)

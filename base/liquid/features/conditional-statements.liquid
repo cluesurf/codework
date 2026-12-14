@@ -1,0 +1,10 @@
+{% assign n = -4 %}
+{% assign log = '' %}
+{% if n > 0 %}
+  {% assign log = log | append: 'pos,' %}
+{% elsif n == 0 %}
+  {% assign log = log | append: 'zero,' %}
+{% else %}
+  {% assign log = log | append: 'neg,' %}
+{% endif %}
+{{ log | split: ',' | join: ', ' }}

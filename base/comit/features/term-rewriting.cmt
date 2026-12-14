@@ -1,0 +1,7 @@
+* Peano addition rewrite rules: add(zero,y) => y and add(s(x),y) => s(add(x,y))
+INIT   $ = ADD + ( + S + ( + S + ( + ZERO + ) + ) + , + S + ( + ZERO + ) + ) // REW
+REW    ADD + ( + ZERO + , + $ + ) = 5                                        // REW
+       ADD + ( + S + ( + $ + ) + , + $ + ) = S + ( + ADD + ( + 5 + , + 8 + ) + ) // REW
+       $ = $                                                                 // *WOT1 * DONE
+DONE   $ = 0                                                                 // *
+       END

@@ -1,0 +1,25 @@
+type Account = module
+  exports (Deposit, Withdraw, Balance)
+  var balance: SignedInt := 0
+  invariant balance >= 0
+
+  procedure Deposit(n: SignedInt) =
+    imports (var balance)
+    pre n >= 0
+  begin
+    balance := balance + n
+  end Deposit
+
+  procedure Withdraw(n: SignedInt) =
+    imports (var balance)
+    pre n >= 0 and n <= balance
+  begin
+    balance := balance - n
+  end Withdraw
+
+  function Balance returns b: SignedInt =
+    imports (balance)
+  begin
+    b := balance
+  end Balance
+end Account

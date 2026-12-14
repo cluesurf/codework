@@ -1,0 +1,5 @@
+let port = 8080;
+let next_port = port + 1;
+// Reassigning `port = 9090` is rejected because `let` bindings are immutable.
+
+{port: port, next_port: next_port}

@@ -1,0 +1,5 @@
+; Rule names and plain strings fold ASCII case in ABNF
+TotalCount = "0"
+totalcount =/ "1"
+TOTALCOUNT =/ "2"
+fold-text  = "hello" ; matches HELLO, Hello, and hello

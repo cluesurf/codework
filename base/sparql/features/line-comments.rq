@@ -1,0 +1,5 @@
+# Double an integer input using SPARQL line comments
+SELECT ?n ?doubled WHERE {
+  VALUES ?n { 21 }
+  BIND(2 * ?n AS ?doubled) # multiply n by 2
+}

@@ -1,0 +1,9 @@
+# Compose increment and square directly with the ∘ operator
+╭─ increment : I64 → I64
+╰─ ₀ + 1
+
+╭─ square : I64 → I64
+╰─ ₀ × ₀
+
+╭─ main : () → I64
+╰─ (square ∘ increment) 4  # 25

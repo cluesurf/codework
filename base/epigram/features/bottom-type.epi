@@ -1,0 +1,8 @@
+data Zero : * where
+
+let absurd (A : *) (z : Zero) : A
+  absurd A z <= case z {}
+
+let requirePositive (n : Nat) (nz : NotZero n) : Nat
+  requirePositive zero nz => absurd Nat nz
+  requirePositive (suc k) nz => suc k

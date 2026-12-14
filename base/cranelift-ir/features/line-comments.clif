@@ -1,0 +1,6 @@
+; Double an input integer by multiplying by two
+function %double_value(i32) -> i32 fast {
+block0(v0: i32):
+    v1 = imul_imm v0, 2 ; multiply input by 2
+    return v1           ; return doubled value
+}

@@ -1,0 +1,15 @@
+START
+  PROGRAM BITMASK'OPS;
+  BEGIN
+    ITEM MASK'A B 4 = B'1100';
+    ITEM MASK'B B 4 = B'1010';
+    ITEM R'AND  B 4;
+    ITEM R'OR   B 4;
+    ITEM R'XOR  B 4;
+    ITEM R'NOT  B 4;
+    R'AND = MASK'A AND MASK'B;
+    R'OR  = MASK'A OR  MASK'B;
+    R'XOR = MASK'A XOR MASK'B;
+    R'NOT = NOT MASK'A;
+  END
+TERM

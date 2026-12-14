@@ -1,0 +1,9 @@
+// Compile with `mun build` into answer.munlib and invoke from a C/Rust host via
+// mun_runtime_create / mun_runtime_invoke("eval_answer") / mun_runtime_destroy.
+pub fn eval_answer() -> i64 {
+    6 * 7
+}
+
+pub fn main() -> i64 {
+    eval_answer()
+}

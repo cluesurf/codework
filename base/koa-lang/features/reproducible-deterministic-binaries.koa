@@ -1,0 +1,6 @@
+contract DeterministicBuild {
+  // Compiling with koa-compile emits identical bytecode across hosts
+  func hello() string {
+    return "Hello, Ada!"
+  }
+}

@@ -1,0 +1,8 @@
+@ Modifying a parameter inside a function leaves the caller unchanged
+addTenLocally{amount}: {
+  amount := amount + 10;
+  amount
+}
+price := 50
+returned := addTenLocally{price}
+(returned; price)

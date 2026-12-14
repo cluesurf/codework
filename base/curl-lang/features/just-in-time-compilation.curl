@@ -1,0 +1,12 @@
+{curl 8.0 applet}
+
+|| The Curl RTE JIT-compiles typed numeric loops directly to native machine code
+{define-proc {sum-step n:int}:int64
+    {let total:int64 = 0}
+    {for i:int = 1 to n do
+        {set total = total + i}
+    }
+    {return total}
+}
+
+{value {sum-step 100000}}

@@ -1,0 +1,14 @@
+TITLE ASSIGNED LABELS
+  SWITCH target(1:2)
+  INTEGER mode, result
+  mode = 2
+  -> target(mode)
+target(1):
+  result = 200
+  -> 90
+target(2):
+  result = 300
+90:
+  PRINT(result, 4, 0)
+  STOP
+CLOSE

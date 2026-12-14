@@ -1,0 +1,8 @@
+fn main() {
+    let is_ready: bool = true
+    let has_error: bool = false
+    let ok = is_ready && !has_error
+    let fail_flag = !is_ready || has_error
+    // Using an integer like `if 1` is rejected statically; booleans are distinct
+    assert(ok == true && fail_flag == false)
+}

@@ -1,0 +1,12 @@
+* Jump directly to shared CLEANUP block via TRANSFER
+         SIMULATE
+         INITIAL   X$OK1,1
+         INITIAL   X$OK2,0
+         GENERATE  1
+         TEST NE   X$OK1,0,CLEANUP
+         TEST NE   X$OK2,0,CLEANUP
+         SAVEVALUE STATUS,1
+CLEANUP  SAVEVALUE CLEANED,1
+         TERMINATE 1
+         START     1
+         END

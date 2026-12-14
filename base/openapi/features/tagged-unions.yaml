@@ -1,0 +1,22 @@
+openapi: 3.1.0
+info: { title: Tagged Shape API, version: 1.0.0 }
+components:
+  schemas:
+    Shape:
+      oneOf:
+        - $ref: "#/components/schemas/Circle"
+        - $ref: "#/components/schemas/Rect"
+      discriminator: { propertyName: tag }
+    Circle:
+      type: object
+      required: [tag, radius]
+      properties:
+        tag: { const: Circle }
+        radius: { type: number, format: double }
+    Rect:
+      type: object
+      required: [tag, width, height]
+      properties:
+        tag: { const: Rect }
+        width: { type: number, format: double }
+        height: { type: number, format: double }

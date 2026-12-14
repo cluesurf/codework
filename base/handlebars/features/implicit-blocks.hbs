@@ -1,0 +1,7 @@
+{{#*inline "withBanner"}}
+  [{{> @partial-block (uppercase title)}}]
+{{/inline}}
+
+{{#> withBanner title="alert"}}
+  {{this}}
+{{/withBanner}}

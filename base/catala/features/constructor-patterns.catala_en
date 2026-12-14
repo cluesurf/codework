@@ -1,0 +1,14 @@
+declaration structure Dimensions:
+  data w content decimal
+  data h content decimal
+
+declaration enumeration Shape:
+  -- Circle content decimal
+  -- Rect content Dimensions
+
+declaration area content decimal
+  depends on shape content Shape
+  equals
+    match shape with pattern
+    -- Circle content r: 3.14159265 * r * r
+    -- Rect content d: d.w * d.h

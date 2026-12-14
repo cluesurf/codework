@@ -1,0 +1,16 @@
+START
+  PROGRAM HALVE'LOOP;
+  BEGIN
+    PROC HALVINGS (N) S 32;
+    BEGIN
+      ITEM N     S 32;
+      ITEM STEPS S 32 = 0;
+      WHILE N > 1;
+      BEGIN
+        N = N / 2;
+        STEPS = STEPS + 1;
+      END
+      HALVINGS = STEPS;
+    END
+  END
+TERM

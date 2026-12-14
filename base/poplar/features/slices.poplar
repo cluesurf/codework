@@ -1,0 +1,12 @@
+namespace slicing
+
+fun sumMiddle() -> int:
+    var elements = [10, 20, 30, 40, 50]
+    var middle = elements[1..4]
+    var #total = 0
+    for v in middle:
+        #total = #total + v
+    return #total
+
+mcfun main:
+    /tellraw @a {{text(sumMiddle())}}

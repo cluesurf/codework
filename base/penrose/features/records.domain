@@ -1,0 +1,13 @@
+canvas {
+  width = 320
+  height = 120
+}
+
+forall Book b {
+  b.title = "SICP"
+  b.pages = 657
+  shape b.card = Text {
+    string : "SICP (657 pages)"
+    center : (0, 0)
+  }
+}

@@ -1,0 +1,13 @@
+define  refs
+        integer alpha, beta, saved
+unit    main
+calc    alpha := 10
+calc    beta := 25
+do      swapValues(alpha, beta)
+show    alpha
+show    beta
+
+unit    swapValues(left, right)
+calc    saved := left
+calc    left := right
+calc    right := saved

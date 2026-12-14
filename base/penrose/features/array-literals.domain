@@ -1,0 +1,15 @@
+canvas {
+  width = 320
+  height = 120
+}
+
+forall PrimeList p {
+  primes = [2, 3, 5, 7, 11]
+  count = 5
+  first = primes[0]
+  last = primes[4]
+  shape p.span = Line {
+    start : (first * 10, 0)
+    end : (last * 10, 0)
+  }
+}

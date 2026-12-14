@@ -1,0 +1,13 @@
+/* Custom PostCSS at-rule plugin grammar: @repeat N times { ... } */
+$total: 0;
+
+@repeat 3 times {
+  $total: calc($total + 1);
+  .step-$(i) {
+    --step-total: $total;
+  }
+}
+
+.counter-final {
+  --total: $total;
+}

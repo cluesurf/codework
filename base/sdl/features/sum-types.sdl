@@ -1,0 +1,20 @@
+newtype Rect struct
+  width Real;
+  height Real;
+endnewtype Rect;
+
+value type Shape;
+  choice
+    circle Real;
+    rectangle Rect;
+endvalue type Shape;
+
+procedure Area;
+  fpar in s Shape;
+  returns Real;
+  start;
+    decision s!circlePresent;
+      (true): return 3.14159265 * s!circle * s!circle;
+      (false): return s!rectangle!width * s!rectangle!height;
+    enddecision;
+endprocedure Area;

@@ -1,0 +1,11 @@
+// Pretest while loop checks n > 1 before entering the loop body
+16 -> $n
+0 -> $steps
+@while_head
+    $n, 1 -> gt -> $more
+    @while_end, $more -> jump_if_not
+    $n, 2 -> divide -> $n
+    $steps -> increase
+    @while_head -> jump
+@while_end
+$steps -> print

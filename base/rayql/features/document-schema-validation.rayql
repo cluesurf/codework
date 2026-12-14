@@ -1,0 +1,14 @@
+table invoices {
+  id: text primary_key
+}
+
+table invoice_items {
+  invoice_id: text references invoices(id)
+  amount: real check (amount >= 0.0)
+}
+
+query valid_invoices() {
+  from invoices
+  join invoice_items on invoice_items.invoice_id == invoices.id
+  select invoices.id, invoice_items.amount
+}

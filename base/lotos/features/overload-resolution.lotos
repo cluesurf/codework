@@ -1,0 +1,10 @@
+type DescribeOverloads is Integer, String
+  opns
+    describe : Int -> String
+    describe : String -> String
+    describe : Int, Int -> String
+  eqns forall v, a, b : Int, s : String ofsort String
+    describe(v) = "int: " ++ intToStr(v);
+    describe(s) = "text: " ++ s;
+    describe(a, b) = "pair: " ++ intToStr(a + b);
+endtype

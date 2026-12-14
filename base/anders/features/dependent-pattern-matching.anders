@@ -1,0 +1,9 @@
+module dependent_pattern_matching where
+
+data Vec (A : U) : Nat -> U :=
+  | vnil : Vec A zero
+  | vcons (k : Nat) (x : A) (xs : Vec A k) : Vec A (succ k)
+
+-- Index (succ k) makes vnil impossible, so only vcons is needed
+def safeHead (A : U) (k : Nat) : Vec A (succ k) -> A := split
+  | vcons _ x _ -> x

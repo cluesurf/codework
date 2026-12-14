@@ -1,0 +1,7 @@
+fn classifyScore(score: number): string =
+  match score {
+    100 => "perfect",
+    80..99 => "strong",
+    60..79 => "passing",
+    _ => "retry"
+  }

@@ -1,0 +1,13 @@
+fn swap_and_scale(left: inout Int, right: inout Int, factor: Int) {
+    let saved = left
+    left = right * factor
+    right = saved * factor
+}
+
+fn main() {
+    let mut a = 3
+    let mut b = 5
+    swap_and_scale(inout a, inout b, 2)
+    // Passing (inout a, inout a, 2) is rejected statically
+    assert(a == 10 && b == 6)
+}

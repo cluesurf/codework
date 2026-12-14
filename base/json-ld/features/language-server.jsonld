@@ -1,0 +1,13 @@
+{
+  "@context": {
+    "schema": "https://schema.org/",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "greet": "https://example.org/api#greet",
+    "name": { "@id": "schema:name", "@type": "xsd:string" },
+    "result": { "@id": "schema:result", "@type": "xsd:string" }
+  },
+  "@id": "https://example.org/api#greetCall",
+  "@type": "greet",
+  "name": "Ada",
+  "result": "Hello, Ada!"
+}

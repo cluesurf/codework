@@ -1,0 +1,20 @@
+; Reserve 4 uninitialized bytes, populate [1, 2, 3, 4], return sum 10 in A
+fill_and_sum:
+    ld hl, scratch
+    ld (hl), 1
+    inc hl
+    ld (hl), 2
+    inc hl
+    ld (hl), 3
+    inc hl
+    ld (hl), 4
+    ld hl, scratch
+    ld b, 4
+    xor a
+acc_loop:
+    add a, (hl)
+    inc hl
+    djnz acc_loop       ; A = 10
+    ret
+
+scratch: ds 4

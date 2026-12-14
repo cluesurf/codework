@@ -1,0 +1,15 @@
+fun clamp(value: Num, low: Num, high: Num): Num {
+    if value < low {
+        return low
+    }
+    if value > high {
+        return high
+    }
+    return value
+}
+
+main {
+    echo clamp(15, 0, 10)
+    echo clamp(-3, 0, 10)
+    echo clamp(7, 0, 10)
+}

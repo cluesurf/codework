@@ -1,0 +1,7 @@
+# Double an integer input for downstream query stages
+let double_value = n -> (
+  n * 2 # multiply by 2
+)
+
+from [{ value = 21 }]
+select { doubled = double_value value }

@@ -1,0 +1,14 @@
+#include "Halide.h"
+using namespace Halide;
+
+void ad_modes() {
+    Func x("x"), y("y"), f("f");
+    x() = 3.0f;
+    y() = 2.0f;
+    f() = x() * y() + x() * x();
+    Derivative d = propagate_adjoints(f);
+    float gx = Buffer<float>(d(x).realize())(); // 8.0f
+    float gy = Buffer<float>(d(y).realize())(); // 3.0f
+    float jvp = gx * 1.0f + gy * 0.0f;          // 8.0f
+    (void)jvp;
+}

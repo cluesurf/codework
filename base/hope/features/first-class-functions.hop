@@ -1,0 +1,12 @@
+dec add_one : num -> num;
+--- add_one (x) <= x + 1;
+
+dec square : num -> num;
+--- square (x) <= x * x;
+
+dec apply_pipeline : list (num -> num) # num -> num;
+--- apply_pipeline ([], value) <= value;
+--- apply_pipeline (fn :: rest, value) <= apply_pipeline (rest, fn (value));
+
+dec result : num;
+--- result <= apply_pipeline ([add_one, square], 3);

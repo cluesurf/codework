@@ -1,0 +1,9 @@
+type HttpLabels is NaturalNumber, String
+  opns
+    http_label : Nat -> String
+  eqns forall code : Nat ofsort String
+    http_label(200) = "OK";
+    http_label(404) = "Not Found";
+    http_label(500) = "Server Error";
+    code ne 200 and code ne 404 and code ne 500 => http_label(code) = "other";
+endtype

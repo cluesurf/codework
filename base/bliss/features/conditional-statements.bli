@@ -1,0 +1,15 @@
+MODULE cond_stmt_mod (IDENT = '1.0') =
+BEGIN
+  EXTERNAL ROUTINE log_append;
+
+  GLOBAL ROUTINE record_sign (n, log_ptr) =
+  BEGIN
+    IF .n GTR 0
+    THEN log_append(.log_ptr, UPLIT(%ASCIZ 'pos'))
+    ELSE IF .n EQL 0
+    THEN log_append(.log_ptr, UPLIT(%ASCIZ 'zero'))
+    ELSE log_append(.log_ptr, UPLIT(%ASCIZ 'neg'));
+    0
+  END;
+END
+ELUDOM

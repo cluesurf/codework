@@ -1,0 +1,15 @@
+data Maybe (A : *) : * where
+  nothing : Maybe A
+  just (a : A) : Maybe A
+
+let findCity (code : String) : Maybe String
+  findCity code | eqStr code "BKY" <= case (eqStr code "BKY") {
+    findCity code | true => just "Berkeley"
+    findCity code | false => nothing
+  }
+
+let cityOrUnknown (m : Maybe String) : String
+  cityOrUnknown m <= case m {
+    cityOrUnknown (just name) => name
+    cityOrUnknown nothing => "unknown"
+  }

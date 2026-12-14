@@ -1,0 +1,7 @@
+{curl 8.0 applet}
+
+{let distance:Distance = 100.0m}
+{let elapsed:Time = 10.0s}
+{let speed:Velocity = distance / elapsed}
+|| Adding 5.0m + 2.0s is rejected at compile time by dimensional typing
+{text speed={value speed}}

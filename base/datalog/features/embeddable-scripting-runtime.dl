@@ -1,0 +1,7 @@
+// Datalog program evaluated via the embedded C++ runtime API
+.decl factor(left: number, right: number)
+.decl product(result: number)
+.output product
+
+factor(6, 7).
+product(left * right) :- factor(left, right).

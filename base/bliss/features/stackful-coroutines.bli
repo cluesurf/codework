@@ -1,0 +1,28 @@
+MODULE coro_mod (IDENT = '1.0') =
+BEGIN
+  OWN main_ctx, worker_ctx;
+  OWN worker_stack : VECTOR[64];
+
+  ROUTINE yield_two =
+  BEGIN
+    EXCHJ(.main_ctx, 10);
+    EXCHJ(.main_ctx, 20);
+  END;
+
+  ROUTINE worker =
+  BEGIN
+    yield_two();
+    EXCHJ(.main_ctx, UPLIT(%ASCIZ 'done'))
+  END;
+
+  GLOBAL ROUTINE run_coro =
+  BEGIN
+    LOCAL first, second, final_msg;
+    worker_ctx = CREATE worker() AT worker_stack LENGTH 64 THEN 0;
+    first = EXCHJ(.worker_ctx, 0);
+    second = EXCHJ(.worker_ctx, 0);
+    final_msg = EXCHJ(.worker_ctx, 0);
+    .final_msg
+  END;
+END
+ELUDOM

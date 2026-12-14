@@ -1,0 +1,12 @@
+declaration scope StatutoryTimeout:
+  output grace_period content duration
+  output extension content duration
+  output total_window content duration
+  output deadline content date
+
+scope StatutoryTimeout:
+  # Catala provides strongly typed calendar duration literals
+  definition grace_period equals 2 month
+  definition extension equals 30 day
+  definition total_window equals grace_period + extension
+  definition deadline equals |2026-01-01| + total_window

@@ -1,0 +1,16 @@
+let call_counter = 0
+
+fun get_index(): Num {
+    call_counter += 1
+    return 1
+}
+
+fun bump_slot(ref counts: [Num]): Null {
+    counts[get_index()] += 5
+}
+
+main {
+    let counts = [10, 20, 30]
+    bump_slot(counts)
+    echo "{counts[1]} (calls={call_counter})"
+}

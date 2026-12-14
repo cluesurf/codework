@@ -1,0 +1,9 @@
+let base = 10;
+let next = base + 5;
+
+fn step_counter(n) {
+    if n >= 2 { n } else { step_counter(n + 1) }
+}
+
+let counter = step_counter(0);
+{base: base, next: next, counter: counter}

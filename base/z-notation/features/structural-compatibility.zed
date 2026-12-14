@@ -1,0 +1,19 @@
+\begin{schema}{Labeled}
+  label : STRING
+\end{schema}
+
+\begin{schema}{Product}
+  label : STRING \\
+  price : \nat
+\end{schema}
+
+\begin{axdef}
+  printLabel : Labeled \fun STRING
+\where
+  \forall item : Labeled @ printLabel(item) = item.label
+\end{axdef}
+
+\begin{zed}
+  tea == \lblot label == "Tea", price == 5 \rblot \\
+  shown == printLabel(tea \filter Labeled)
+\end{zed}

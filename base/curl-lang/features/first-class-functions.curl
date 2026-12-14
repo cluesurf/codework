@@ -1,0 +1,13 @@
+{curl 8.0 applet}
+
+{define-proc {add-one x:int}:int {return x + 1}}
+{define-proc {square x:int}:int {return x * x}}
+
+{let ops:{Array-of {proc-type {int}:int}} =
+    {{Array-of {proc-type {int}:int}} add-one, square}
+}
+{let current:int = 3}
+{for fn in ops do
+    {set current = {fn current}}
+}
+{value current}

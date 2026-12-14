@@ -1,0 +1,9 @@
+static function sumAndAppend() {
+  const owned = [10, 20, 30];
+  const view: ReadonlyArray<number> = owned.slice();
+  const total = view.reduce((a, b) => a + b, 0);
+  owned.push(40);
+  return `${total}, len=${owned.length}`;
+}
+
+<p>${sumAndAppend()}</p>

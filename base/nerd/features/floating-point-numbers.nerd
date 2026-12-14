@@ -1,0 +1,12 @@
+fn circleArea radius
+  ret 3.141592653589793 times radius times radius
+done
+
+fn main
+  let area call circleArea 2.5
+  let infVal 1.0 over 0.0
+  let nanVal 0.0 over 0.0
+  out area
+  out infVal
+  out nanVal neq nanVal
+done

@@ -1,0 +1,6 @@
+def sumMutably {n} [Ix n] (items: n=>Int) : Int =
+  yield_state 0 \acc.
+    for i.
+      acc := get acc + items.i
+
+sumMutably [10, 20, 30, 40]

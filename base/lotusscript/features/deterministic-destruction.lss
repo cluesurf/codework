@@ -1,0 +1,19 @@
+Option Public
+Option Declare
+Dim dropLog As String
+Class ScopeGuard
+  Private name As String
+  Sub New(ByVal label As String)
+    Me.name = label
+  End Sub
+  Sub Delete
+    dropLog = dropLog & "drop:" & Me.name & ";"
+  End Sub
+End Class
+Sub InnerScope()
+  Dim innerGuard As New ScopeGuard("inner")
+End Sub
+Sub OuterScope()
+  Dim outerGuard As New ScopeGuard("outer")
+  Call InnerScope()
+End Sub

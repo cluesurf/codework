@@ -1,0 +1,17 @@
+START
+  PROGRAM BY'REF;
+  BEGIN
+    PROC SWAP'VALUES (: LEFT, RIGHT);
+    BEGIN
+      ITEM LEFT  S 32;
+      ITEM RIGHT S 32;
+      ITEM TMP   S 32;
+      TMP = LEFT;
+      LEFT = RIGHT;
+      RIGHT = TMP;
+    END
+    ITEM ALPHA S 32 = 10;
+    ITEM BETA  S 32 = 25;
+    SWAP'VALUES (: ALPHA, BETA);
+  END
+TERM

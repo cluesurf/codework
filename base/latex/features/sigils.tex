@@ -1,0 +1,15 @@
+\documentclass{article}
+\ExplSyntaxOn
+\int_new:N \l_count_int
+\seq_new:N \l_scores_seq
+\prop_new:N \l_meta_prop
+\int_set:Nn \l_count_int { 2 }
+\seq_set_from_clist:Nn \l_scores_seq { 10, 20 }
+\prop_put:Nnn \l_meta_prop { active } { 1 }
+\newcommand{\combinedTotal}{%
+  \int_eval:n { \l_count_int + \seq_count:N \l_scores_seq }%
+}
+\ExplSyntaxOff
+\begin{document}
+Total: \combinedTotal
+\end{document}

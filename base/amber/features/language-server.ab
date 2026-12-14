@@ -1,0 +1,9 @@
+// Amber LSP (amber-lsp) provides hover types and go-to-definition for greet.
+fun greet(name: Text): Text {
+    return "Hello, {name}!"
+}
+
+main {
+    let message = greet("Ada")
+    echo message
+}

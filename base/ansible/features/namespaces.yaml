@@ -1,0 +1,17 @@
+- name: Call identically named modules across collection namespaces
+  hosts: localhost
+  gather_facts: false
+  vars:
+    row:
+      - Ada
+      - Lovelace
+  tasks:
+    - name: Invoke csv namespace formatter
+      acme.csv.format:
+        fields: "{{ row }}"
+      register: csv_out
+
+    - name: Invoke tsv namespace formatter
+      acme.tsv.format:
+        fields: "{{ row }}"
+      register: tsv_out

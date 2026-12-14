@@ -1,0 +1,7 @@
+<invoice> ::= "<invoice id=\"" <id-str> "\">" <items> "</invoice>"
+<items>   ::= <item> <items> | <item>
+<item>    ::= "<item>" <number> "</item>"
+<id-str>  ::= <letter> <id-str> | <letter>
+<number>  ::= <digit> <number> | <digit>
+<letter>  ::= "A" | "B" | "C" | "0" | "1" | "2"
+<digit>   ::= "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9"

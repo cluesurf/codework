@@ -1,0 +1,12 @@
+fun swap_values(ref left: Num, ref right: Num): Null {
+    let saved = left
+    left = right
+    right = saved
+}
+
+main {
+    let alpha = 10
+    let beta = 25
+    swap_values(alpha, beta)
+    echo "alpha={alpha}, beta={beta}"
+}

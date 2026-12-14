@@ -1,0 +1,17 @@
+function %indirect_branch(i32) -> i32 fast {
+block0(v0: i32):
+    v1 = iadd_imm v0, -1
+    br_table v1, block3, [block1, block2]
+
+block1:
+    v2 = iconst.i32 200
+    return v2
+
+block2:
+    v3 = iconst.i32 300
+    return v3
+
+block3:
+    v4 = iconst.i32 0
+    return v4
+}

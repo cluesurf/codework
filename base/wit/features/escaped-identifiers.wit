@@ -1,0 +1,14 @@
+package example:widgets@0.1.0;
+
+interface catalog {
+  record widget-info {
+    %type: string,
+    %resource: string,
+  }
+
+  get-widget-kind: func(%type: string) -> string;
+}
+
+world catalog-service {
+  export catalog;
+}

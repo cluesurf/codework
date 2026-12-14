@@ -1,0 +1,10 @@
+\begin{axdef}
+  applyTwice : (\num \fun \num) \cross \num \fun \num
+\where
+  \forall fn : \num \fun \num; value : \num @
+    applyTwice(fn, value) = fn(fn(value))
+\end{axdef}
+
+\begin{zed}
+  result == applyTwice((\lambda x : \num @ x + 3), 4)
+\end{zed}

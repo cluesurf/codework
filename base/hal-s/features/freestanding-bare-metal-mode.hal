@@ -1,0 +1,7 @@
+C Reentrant freestanding flight routine with no OS or heap dependency
+  ADD_MMIO:
+  FUNCTION(A, B) INTEGER DOUBLE REENTRANT;
+    DECLARE A INTEGER DOUBLE;
+    DECLARE B INTEGER DOUBLE;
+    RETURN A + B;
+  CLOSE ADD_MMIO;

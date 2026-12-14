@@ -1,0 +1,24 @@
+View SignLogger [
+    width = 260,
+    height = 48,
+
+    recordSign(n: number, log: string[]): void {
+        if (n > 0) {
+            log.push("pos")
+        } else if (n === 0) {
+            log.push("zero")
+        } else {
+            log.push("neg")
+        }
+    },
+
+    summary(): string {
+        const log: string[] = []
+        recordSign(-2, log)
+        recordSign(0, log)
+        recordSign(5, log)
+        return log.join(",")
+    },
+
+    Text [ x = center, y = center, text = { summary() } ]
+]

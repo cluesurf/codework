@@ -1,0 +1,6 @@
+pub struct(value) Pair(str, i64);
+
+pub fn main() -> bool {
+    let author = Pair("Ada", 1843);
+    author.0 == "Ada" && author.1 == 1843
+}

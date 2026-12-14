@@ -1,0 +1,8 @@
+BEGIN "macros"
+  DEFINE MAX_VALUE(a, b) = "(IF (a) > (b) THEN (a) ELSE (b))";
+
+  INTEGER r1, r2;
+  r1 <- MAX_VALUE(10, 25);
+  r2 <- MAX_VALUE(3 + 4, 6);
+  PRINT(r1, " ", r2, '15&'12);
+END "macros";

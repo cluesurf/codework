@@ -1,0 +1,7 @@
+{% comment %}snippet connect.liquid renders scheme://host:port{% endcomment %}
+{% assign scheme = 'http' %}
+{% if tls %}{% assign scheme = 'https' %}{% endif %}
+{{ scheme }}://{{ host }}:{{ port }}
+
+{% comment %}caller binds parameters by name in any order{% endcomment %}
+{% render 'connect', tls: true, port: 443, host: 'example.com' %}

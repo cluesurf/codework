@@ -1,0 +1,9 @@
+package example:transpile@0.1.0;
+
+interface greeter {
+  greet: func(name: string) -> string;
+}
+
+world host-bindings {
+  export greeter;
+}

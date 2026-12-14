@@ -1,0 +1,11 @@
+data List (T : *) : * where
+  nil : List T
+  cons (x : T) (xs : List T) : List T
+
+let firstOrDefault (T : *) (items : List T) (fallback : T) : T
+  firstOrDefault T items fallback <= case items {
+    firstOrDefault T nil fallback => fallback
+    firstOrDefault T (cons x xs) fallback => x
+  }
+-- firstOrDefault Nat (cons 10 (cons 20 nil)) 0 => 10
+-- firstOrDefault String nil "none" => "none"

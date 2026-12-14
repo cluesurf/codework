@@ -1,0 +1,12 @@
+module sum_types where
+
+data Shape : U :=
+  | circle (radius : Float)
+  | rectangle (width height : Float)
+
+def area : Shape -> Float := split
+  | circle r -> mul 3.14159265 (mul r r)
+  | rectangle w h -> mul w h
+
+def circleArea : Float := area (circle 2.0)
+def rectArea : Float := area (rectangle 3.0 4.0)

@@ -1,0 +1,10 @@
+fn circleArea(radius: f64) -> f64
+  return 3.141592653589793 * radius * radius
+
+fn main()
+  area := circleArea(2.5)
+  posInf := 1.0 / 0.0
+  notANum := 0.0 / 0.0
+  isNan := notANum != notANum
+  if area > 19.6 && posInf > 0.0 && isNan
+    exit(0)

@@ -1,0 +1,11 @@
+contract BlockDemo {
+  func run() int {
+    int total = 10
+    int innerTotal = 0
+    if total > 0 {
+      int total = 25
+      innerTotal = total
+    }
+    return innerTotal * 100 + total
+  }
+}

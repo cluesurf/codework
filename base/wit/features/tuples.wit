@@ -1,0 +1,9 @@
+package example:records@0.1.0;
+
+interface entries {
+  type author-entry = tuple<string, u32>;
+
+  ada-entry: func() -> author-entry;
+  entry-name: func(pair: author-entry) -> string;
+  entry-year: func(pair: author-entry) -> u32;
+}

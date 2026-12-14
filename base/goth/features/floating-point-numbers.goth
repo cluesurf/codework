@@ -1,0 +1,9 @@
+# IEEE-754 floating-point arithmetic with Infinity and NaN semantics
+╭─ circleArea : F64 → F64
+╰─ 3.141592653589793 × ₀ × ₀
+
+╭─ main : () → ⟨F64, F64, Bool⟩
+╰─ let area = circleArea 2.5
+   in let inf = 1.0 ÷ 0.0
+   in let nan = 0.0 ÷ 0.0
+   in ⟨area, inf, nan ≠ nan⟩  # ⟨19.634954084936208, Inf, true⟩

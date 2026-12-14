@@ -1,0 +1,8 @@
+let nickname = dynamic(null);
+let display_name = (nick: dynamic) {
+    iff(isnull(nick), "guest", tostring(nick))
+};
+print
+    Absent = display_name(nickname),
+    Empty = display_name(dynamic("")),
+    Zero = display_name(dynamic(0))

@@ -1,0 +1,19 @@
+program conditional_statements;
+
+procedure record_sign(n : integer; var log : string);
+begin
+  if n > 0 then
+    log := "pos";
+  elsif n = 0 then
+    log := "zero";
+  else
+    log := "neg";
+  end;
+end;
+
+procedure conditional_statements();
+var entry : string;
+begin
+  record_sign(-4, entry);
+  writeln(entry);
+end;

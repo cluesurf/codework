@@ -1,0 +1,6 @@
+var isReady = true;
+var hasError = false;
+
+var ok = isReady && !hasError;
+var bad = !isReady || hasError;
+$print(ok, " ", bad, " is_bool=", $typeof(1) == $tbool, "\n");

@@ -1,0 +1,15 @@
+{
+  "objscript": "0.2",
+  "description": "Store functions in a list and apply each operation sequentially to 3",
+  "returns": "int",
+  "body": [
+    { "let": "addOne", "value": { "fn": { "params": { "n": "int" }, "returns": "int", "body": [{ "return": { "op": "+", "left": { "ref": "n" }, "right": 1 } }] } } },
+    { "let": "square", "value": { "fn": { "params": { "n": "int" }, "returns": "int", "body": [{ "return": { "op": "*", "left": { "ref": "n" }, "right": { "ref": "n" } } }] } } },
+    { "let": "ops", "value": [{ "ref": "addOne" }, { "ref": "square" }] },
+    { "let": "acc", "mut": true, "value": 3 },
+    { "for": "op", "in": { "ref": "ops" }, "body": [
+      { "set": "acc", "value": { "apply": { "ref": "op" }, "args": { "n": { "ref": "acc" } } } }
+    ] },
+    { "return": { "ref": "acc" } }
+  ]
+}

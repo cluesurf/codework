@@ -1,0 +1,8 @@
+# Semauri uses periods or newlines without requiring semicolons between statements.
+define function sum_pair taking a as integer, b as integer returning integer:
+  let left be a plus 1.
+  let right be b plus 1.
+  return left plus right.
+end.
+
+assert invoke sum_pair to (4, 5) is equal to 11.

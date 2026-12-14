@@ -1,0 +1,14 @@
+$ENTRY Go {
+    = <Prout <FindAllowed Red Green Blue>>;
+}
+
+/* Open e-variable backtracks left-to-right until Allowed succeeds */
+FindAllowed {
+    e.Before s.Color e.After, <Allowed s.Color> : True = s.Color;
+    e.None = NoMatch;
+}
+
+Allowed {
+    Blue = True;
+    s.Other = False;
+}

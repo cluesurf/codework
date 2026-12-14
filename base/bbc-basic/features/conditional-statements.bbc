@@ -1,0 +1,18 @@
+log$ = ""
+PROCrecord_sign(5, log$)
+PROCrecord_sign(0, log$)
+PROCrecord_sign(-2, log$)
+PRINT log$
+END
+
+DEF PROCrecord_sign(n%, RETURN log$)
+IF n% > 0 THEN
+  log$ = log$ + "pos "
+ELSE
+  IF n% = 0 THEN
+    log$ = log$ + "zero "
+  ELSE
+    log$ = log$ + "neg "
+  ENDIF
+ENDIF
+ENDPROC

@@ -1,0 +1,12 @@
+rule subst:
+  (|- n = m)
+  (|- P n)
+  ----------
+  |- P m
+
+theorem transport_vec:
+  (|- n = m)
+  (|- v : Vec n Int)
+  ------------------
+  |- v : Vec m Int
+  by subst

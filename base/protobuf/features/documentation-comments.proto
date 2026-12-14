@@ -1,0 +1,19 @@
+syntax = "proto3";
+package math.v1;
+
+/** Request containing a single integer operand `n`. */
+message DoubleRequest {
+  // The integer value to multiply by two.
+  int32 n = 1;
+}
+
+/** Response returning `2 * n` (for example 12 when `n` is 6). */
+message DoubleResponse {
+  int32 value = 1;
+}
+
+/** Computes arithmetic transforms over integers. */
+service MathService {
+  /** Returns twice the input integer `n`. */
+  rpc Double(DoubleRequest) returns (DoubleResponse);
+}

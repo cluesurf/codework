@@ -1,0 +1,16 @@
+:: Ordered pair construction and positional projections (`1 and `2)
+environ
+ vocabularies XTUPLE_0, MCART_1, NUMBERS, NAT_1;
+ notations XTUPLE_0, MCART_1, NAT_1;
+ requirements NUMERALS;
+
+begin
+
+theorem
+  for name being set holds
+    [name, 1843]`1 = name & [name, 1843]`2 = 1843
+proof
+  let name be set;
+  thus [name, 1843]`1 = name;
+  thus [name, 1843]`2 = 1843;
+end;

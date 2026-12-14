@@ -1,0 +1,6 @@
+.\" Double an integer and emit the result
+.de doubleValue
+.nr result (\\$1 * 2) \" multiply input by 2
+.tm \\n[result]
+..
+.doubleValue 21

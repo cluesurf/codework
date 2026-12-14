@@ -1,0 +1,25 @@
+MODULE cond_mod (IDENT = '1.0') =
+BEGIN
+  LITERAL BAD_POSITIVE = %X'08008001';
+
+  ROUTINE fallback_handler (sig, mech) =
+  BEGIN
+    MAP sig : REF VECTOR, mech : REF VECTOR;
+    IF .sig[1] EQL BAD_POSITIVE
+    THEN (mech[1] = 0; SETUNWIND());
+    0
+  END;
+
+  ROUTINE parse_positive (value) =
+  BEGIN
+    IF .value LEQ 0 THEN SIGNAL(BAD_POSITIVE);
+    .value
+  END;
+
+  GLOBAL ROUTINE safe_parse (value) =
+  BEGIN
+    ENABLE fallback_handler;
+    parse_positive(.value)
+  END;
+END
+ELUDOM

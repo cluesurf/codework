@@ -1,0 +1,7 @@
+(?x)
+# Match inclusive integer intervals 90..=100, 80..=89, and 0..=79
+^(?:
+    (?<grade_A>100|9[0-9])
+  | (?<grade_B>8[0-9])
+  | (?<grade_C>[0-7]?[0-9])
+)$

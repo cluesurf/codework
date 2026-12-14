@@ -1,0 +1,11 @@
+#+TITLE: Transpiled Greeting
+
+#+BEGIN_SRC typescript :tangle greet.ts :results output
+function greet(name: string): string {
+  return `Hello, ${name}!`;
+}
+console.log(greet("Ada"));
+#+END_SRC
+
+#+RESULTS:
+: Hello, Ada!

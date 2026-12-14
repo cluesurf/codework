@@ -1,0 +1,6 @@
+10 N = -3
+20 GOSUB 100
+30 PRINT RES$
+40 END
+100 IF N > 0 THEN RES$ = "positive" ELSE IF N < 0 THEN RES$ = "negative" ELSE RES$ = "zero"
+110 RETURN

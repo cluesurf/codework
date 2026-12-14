@@ -1,0 +1,8 @@
+lhs = 6
+rhs = 7
+
+rule multiply
+  command = expr $lhs \* $rhs
+
+build answer: multiply
+default answer

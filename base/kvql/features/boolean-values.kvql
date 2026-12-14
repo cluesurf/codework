@@ -1,0 +1,7 @@
+SELECT
+  true AS is_ready,
+  false AS has_error,
+  (true AND NOT false) AS ready_ok,
+  (NOT true OR false) AS failed
+FROM kv
+LIMIT 1;

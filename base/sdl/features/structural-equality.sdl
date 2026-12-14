@@ -1,0 +1,14 @@
+newtype IntList inherits String(Integer) endnewtype;
+
+newtype Node struct
+  label Charstring;
+  values IntList;
+endnewtype Node;
+
+procedure SameNodes;
+  returns Boolean;
+  dcl a Node := (. 'a', (. 1, 2 .) .);
+  dcl b Node := (. 'a', (. 1, 2 .) .);
+  start;
+    return a = b;
+endprocedure SameNodes;

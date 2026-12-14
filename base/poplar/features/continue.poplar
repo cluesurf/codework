@@ -1,0 +1,14 @@
+namespace filtering
+
+fun sumPositives() -> int:
+    var items = [3, -1, 4, -2, 5]
+    var #sum = 0
+    for x in items:
+        if x < 0:
+            continue
+        #sum = #sum + x
+    return #sum
+
+mcfun main:
+    var #total = sumPositives()
+    /tellraw @a {{text(#total)}}

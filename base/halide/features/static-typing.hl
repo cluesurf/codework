@@ -1,0 +1,11 @@
+#include "Halide.h"
+#include <cstdint>
+using namespace Halide;
+
+int32_t lineTotal(int32_t unitPrice, int32_t quantity) {
+    return unitPrice * quantity;
+}
+
+int32_t sampleTotal() {
+    return lineTotal(15, 3); // 45
+}

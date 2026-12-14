@@ -1,0 +1,5 @@
+// Escaped quotes and newline characters inside quoted text
+greeting = "Hello, \"world\"\n"
+
+assert greeting.contains("\"world\"")
+assert greeting.endsWith("\n")

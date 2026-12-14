@@ -1,0 +1,15 @@
+// module_a.blood (unchanged; type and IR queries remain cached across rebuilds)
+mod module_a {
+    pub fn base_rate() -> Int { 10 }
+}
+
+// module_b.blood (editing this body invalidates only module_b queries)
+mod module_b {
+    pub fn scaled(n: Int) -> Int {
+        super.module_a.base_rate() * n
+    }
+}
+
+fn main() {
+    assert(module_b.scaled(4) == 40)
+}

@@ -1,0 +1,15 @@
+name: Least Privilege Sandbox
+on: push
+permissions:
+  contents: read
+jobs:
+  read-config:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: none
+      id-token: none
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read local config under read-only token scope
+        run: cat ./config.json

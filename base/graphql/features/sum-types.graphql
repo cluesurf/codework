@@ -1,0 +1,23 @@
+type Circle {
+  radius: Float!
+}
+
+type Rectangle {
+  width: Float!
+  height: Float!
+}
+
+union Shape = Circle | Rectangle
+
+type Query {
+  area(shapeId: ID!): Float!
+  shape(shapeId: ID!): Shape!
+}
+
+query InspectShape($id: ID!) {
+  area(shapeId: $id)
+  shape(shapeId: $id) {
+    ... on Circle { radius }
+    ... on Rectangle { width height }
+  }
+}

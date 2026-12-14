@@ -1,0 +1,13 @@
+MODULE inline_asm_mod (IDENT = '1.0') =
+BEGIN
+  BUILTIN MACHOP;
+  LITERAL OPC_ADDL3 = %X'C1';
+
+  GLOBAL ROUTINE add_asm (a, b) =
+  BEGIN
+    LOCAL result;
+    MACHOP(OPC_ADDL3, .a, .b, result);
+    .result
+  END;
+END
+ELUDOM

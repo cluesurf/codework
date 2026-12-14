@@ -1,0 +1,7 @@
+-- ISWIM let bindings are immutable values
+let
+  port = 8080
+  nextPort = port + 1
+in
+  -- Reassigning port := 9090 is rejected on non-assignable bindings
+  (port, nextPort)

@@ -1,0 +1,8 @@
+.base-ports:
+  variables:
+    BASE_PORT: "8000"
+
+service-ports:
+  extends: .base-ports
+  script:
+    - echo "http=$((BASE_PORT + 80)) metrics=$((BASE_PORT + 90))"

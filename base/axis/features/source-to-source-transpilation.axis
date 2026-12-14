@@ -1,0 +1,6 @@
+# Transpile to Rust or TypeScript via: axis build --target typescript greet.axis
+FUNC greet name STRING -> STRING
+  RETURN CONCAT "Hello, " (CONCAT name "!")
+
+FLOW greet_ada get /greet
+  RETURN 200 greet "Ada"

@@ -1,0 +1,12 @@
+dtmc
+
+// PRISM uses exact signed 32-bit integers bounded by explicit ranges
+const int small = 127;
+const int port = 65535;
+const int smallBytes = 1;
+const int portBytes = 2;
+
+module widths
+  s : [0..127] init small;
+  p : [0..65535] init port;
+endmodule

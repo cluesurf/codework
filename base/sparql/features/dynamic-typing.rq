@@ -1,0 +1,4 @@
+SELECT ?slot ?computed WHERE {
+  VALUES ?slot { 10 "ten" }
+  BIND(IF(isNumeric(?slot), ?slot + 5, STRLEN(?slot)) AS ?computed)
+}

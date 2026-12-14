@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:simpleType name="Identifier">
+    <xs:union memberTypes="xs:integer xs:string"/>
+  </xs:simpleType>
+  <xs:element name="formatId">
+    <xs:complexType>
+      <xs:attribute name="id" type="Identifier" use="required"/>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

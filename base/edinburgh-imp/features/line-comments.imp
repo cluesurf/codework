@@ -1,0 +1,9 @@
+%begin
+  ! Double an integer input
+  %integerfn doubleValue(%integer n)
+    %result = 2 * n  ! multiply n by 2
+  %end
+
+  write(doubleValue(21), 1)
+  newline
+%endofprogram

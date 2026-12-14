@@ -1,0 +1,12 @@
+dtmc
+
+// Distinct module scopes isolate identically structured local variables
+module csv
+  csv_out : [0..10] init 0;
+  [emit] csv_out = 0 -> (csv_out' = 1);
+endmodule
+
+module tsv
+  tsv_out : [0..10] init 0;
+  [emit] tsv_out = 0 -> (tsv_out' = 2);
+endmodule

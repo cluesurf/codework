@@ -1,0 +1,9 @@
+START
+  PROGRAM RAW'PTR;
+  BEGIN
+    ITEM COUNT S 32 = 10;
+    ITEM PTR   P S 32;
+    PTR = LOC(COUNT);
+    @PTR = 25;
+  END
+TERM

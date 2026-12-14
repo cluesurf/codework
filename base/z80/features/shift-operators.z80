@@ -1,0 +1,19 @@
+; Left shift 3 << 2 (12), arithmetic -16 >> 2 (-4), logical 32-bit >> 2
+shift_ops:
+    ld a, 3
+    sla a
+    sla a               ; A = 12
+    ld b, -16
+    sra b
+    sra b               ; B = -4 (sign preserved)
+    ld hl, 0xFFFF       ; upper 16 bits of -16
+    ld de, 0xFFF0       ; lower 16 bits of -16
+    srl h
+    rr l
+    rr d
+    rr e
+    srl h
+    rr l
+    rr d
+    rr e                ; HL:DE = 0x3FFFFFFC (1073741820)
+    ret

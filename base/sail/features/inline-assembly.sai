@@ -1,0 +1,14 @@
+BEGIN "inline_asm"
+  INTEGER PROCEDURE addAsm(INTEGER a, b);
+  BEGIN
+    INTEGER result;
+    START_CODE
+      MOVE 1, a;
+      ADD  1, b;
+      MOVEM 1, result;
+    END;
+    RETURN(result);
+  END;
+
+  PRINT(addAsm(19, 23), '15&'12);
+END "inline_asm";

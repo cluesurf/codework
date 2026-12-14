@@ -1,0 +1,10 @@
+%begin
+  %integerfn lineTotal(%integer unitPrice, quantity)
+    %result = unitPrice * quantity
+  %end
+
+  %integer total
+  total = lineTotal(15, 3)
+  write(total, 1)
+  newline
+%endofprogram

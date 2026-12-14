@@ -1,0 +1,4 @@
+// Deterministic static graph with zero clock, env, or network reads
+digraph ServiceConfig {
+  service [shape=record, label="host: api.local | port: 8080 | workers: 4"];
+}

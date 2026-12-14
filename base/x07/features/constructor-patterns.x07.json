@@ -1,0 +1,24 @@
+{
+  "schema_version": "x07.x07ast@0.4.0",
+  "kind": "entry",
+  "module_id": "main",
+  "imports": [],
+  "decls": [
+    {
+      "kind": "enum",
+      "name": "main.Shape",
+      "variants": [
+        { "name": "Circle", "fields": [{ "name": "r", "ty": "f64" }] },
+        { "name": "Rect", "fields": [{ "name": "w", "ty": "f64" }, { "name": "h", "ty": "f64" }] }
+      ]
+    },
+    {
+      "kind": "defn",
+      "name": "main.area",
+      "params": [{ "name": "shape", "ty": "main.Shape" }],
+      "result": "f64",
+      "body": ["match", "shape", [["Circle", "r"], ["*", 3.141592653589793, ["*", "r", "r"]]], [["Rect", "w", "h"], ["*", "w", "h"]]]
+    }
+  ],
+  "solve": ["main.area", ["main.Shape.Circle", 2.0]]
+}

@@ -1,0 +1,4 @@
+def applyTwice (f: Int -> Int) (value: Int) : Int =
+  f (f value)
+
+applyTwice (\x. x + 3) 4

@@ -1,0 +1,14 @@
+{
+  "protocol": "Accounts",
+  "namespace": "crm",
+  "types": [
+    { "type": "record", "name": "Account", "fields": [{ "name": "id", "type": "int" }] },
+    { "type": "record", "name": "Customer", "fields": [{ "name": "id", "type": "int" }] }
+  ],
+  "messages": {
+    "closeAccount": {
+      "request": [{ "name": "account", "type": "Account" }],
+      "response": "null"
+    }
+  }
+}

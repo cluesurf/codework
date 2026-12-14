@@ -1,0 +1,5 @@
+<define/Connect|{ host, port, tls }|>
+  <span>${tls ? "https" : "http"}://${host}:${port}</span>
+</define>
+
+<Connect tls=true port=443 host="example.com"/>

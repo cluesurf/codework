@@ -1,0 +1,9 @@
+# Compile one shared .axis source to Rust/axum and TypeScript SDKs
+SERVICE Greeter
+  TARGETS rust typescript
+
+FUNC greet name STRING -> STRING
+  RETURN CONCAT "Hello, " (CONCAT name "!")
+
+FLOW greet_user get /greet/:name
+  RETURN 200 greet path.name

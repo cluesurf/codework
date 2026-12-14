@@ -1,0 +1,11 @@
+type Book
+    title as string
+    pages as integer
+endtype
+
+book as Book
+book.title = "SICP"
+book.pages = 657
+summary$ = book.title + " (" + str$(book.pages) + " pages)"
+print summary$
+end

@@ -1,0 +1,7 @@
+# Full-line comment describing the pure doubling helper.
+define function double_value taking n as integer returning integer:
+  return n times 2. # Multiply the input integer by 2.
+end.
+
+let result be invoke double_value to 21.
+assert result is equal to 42.

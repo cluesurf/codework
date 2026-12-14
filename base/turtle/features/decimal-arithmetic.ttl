@@ -1,0 +1,12 @@
+@prefix ex: <https://example.org/money/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Unquoted decimal literals in Turtle carry exact base-10 xsd:decimal semantics
+ex:ledger a ex:Calculation ;
+    ex:left 0.1 ;
+    ex:right 0.2 ;
+    ex:exactSum 0.3 ;
+    ex:unitPrice 19.99 ;
+    ex:quantity 3 ;
+    ex:total 59.97 ;
+    ex:matchesExactThird true .

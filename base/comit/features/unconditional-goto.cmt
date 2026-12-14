@@ -1,0 +1,7 @@
+* Jump directly to CLEANUP if either check fails
+PROC   OK1/FAIL = 0                //           CLEANUP
+       OK2/FAIL = 0                //           CLEANUP
+WORK   $ = WORKED                  //           CLEANUP
+CLEANUP $ = CLEANED                // *WOT1 *   DONE
+DONE   $ = 0                       //           *
+       END

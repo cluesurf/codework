@@ -1,0 +1,6 @@
+def formatTag prefix text = concat prefix text
+def infoLog = formatTag "[info] "
+
+theorem partial_log:
+  |- infoLog "ready" = "[info] ready"
+  by refl

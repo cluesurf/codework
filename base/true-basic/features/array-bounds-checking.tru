@@ -1,0 +1,17 @@
+! Runtime array bounds checking traps out-of-bounds subscripting
+DECLARE DEF readAt
+DIM nums(0 TO 2)
+MAT READ nums
+DATA 10, 20, 30
+
+PRINT readAt(nums, 2)
+WHEN EXCEPTION IN
+  PRINT readAt(nums, 5)
+USE
+  PRINT "bounds error:"; EXTYPE; EXTEXT$
+END WHEN
+END
+
+EXTERNAL FUNCTION readAt(nums(), index)
+  LET readAt = nums(index)
+END FUNCTION

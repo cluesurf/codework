@@ -1,0 +1,15 @@
+BEGIN
+  INTEGER BASE, RESULT;
+  PROCEDURE ADDBASE(R14);
+  BEGIN
+    R0 := R1 + BASE;
+  END;
+  BASE := 10;
+  BEGIN
+    INTEGER BASE;
+    BASE := 100;
+    R1 := 5;
+    ADDBASE;
+    RESULT := R0;
+  END;
+END.

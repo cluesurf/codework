@@ -1,0 +1,13 @@
+dtmc
+
+// Two fair coins; exact PCTL query P=? [ F a=1 | F (a=1 | b=1) ] yields 2/3
+module two_coins
+  step : [0..2] init 0;
+  a    : [0..1] init 0;
+  b    : [0..1] init 0;
+
+  [] step = 0 -> 0.5 : (a' = 1) & (step' = 1) + 0.5 : (a' = 0) & (step' = 1);
+  [] step = 1 -> 0.5 : (b' = 1) & (step' = 2) + 0.5 : (b' = 0) & (step' = 2);
+endmodule
+
+label "at_least_one" = step = 2 & (a = 1 | b = 1);

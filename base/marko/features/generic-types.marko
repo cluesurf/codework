@@ -1,0 +1,5 @@
+static function firstOrDefault<T>(items: T[], fallback: T): T {
+  return items.length > 0 ? items[0] : fallback;
+}
+
+<p>${firstOrDefault([10, 20], 0)} / ${firstOrDefault([] as string[], "none")}</p>

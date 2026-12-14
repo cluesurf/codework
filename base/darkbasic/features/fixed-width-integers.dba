@@ -1,0 +1,12 @@
+small as byte
+port as word
+counter as double integer
+
+small = 127
+port = 65535
+counter = 1000000000000
+
+print "Int8 bytes: 1, value: " + str$(small)
+print "UInt16 bytes: 2, value: " + str$(port)
+print "Int64 bytes: 8, value: " + str$(counter)
+end

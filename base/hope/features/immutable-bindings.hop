@@ -1,0 +1,7 @@
+dec port : num;
+--- port <= 8080;
+
+dec next_port : num;
+--- next_port <= port + 1;
+
+! Reassigning port <= 9090 is rejected at compile time because bindings are immutable

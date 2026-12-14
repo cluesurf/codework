@@ -1,0 +1,4 @@
+# Binary layout (hex) for Shape variants via MessagePack ext type tags
+92                                              # fixarray (2 Shape values)
+  d7 01 4000000000000000                        # fixext 8, tag 1 = Circle(2.0)
+  d8 02 4008000000000000 4010000000000000       # fixext 16, tag 2 = Rect(3.0, 4.0)

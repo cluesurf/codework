@@ -1,0 +1,14 @@
+Public Sub RunWithCleanup(shouldFail As Boolean, log As String[])
+  log.Add("open")
+  If shouldFail Then Error.Raise("failure")
+Finally
+  log.Add("closed")
+Catch
+  ' Cleanup already ran in Finally
+End
+
+Public Sub Main()
+  Dim log As New String[]
+  RunWithCleanup(True, log)
+  Print log.Join(", ")
+End

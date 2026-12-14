@@ -1,0 +1,10 @@
+type UserId = number | string
+
+fn formatId(id: UserId): string =
+  match id {
+    n: number => "#" + toString(n),
+    s: string => "@" + s
+  }
+
+let a = formatId(42)
+let b = formatId("ada")

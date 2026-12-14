@@ -1,0 +1,4 @@
+@ Permute axes of a 2x3x2 tensor to shape 3x2x2 via axis order 1 0 2
+cube := 2 3 2 rho 1 + iota 12
+permuted := 1 0 2 trans cube
+(rho permuted; permuted[2; 1; 0] = cube[1; 2; 0])

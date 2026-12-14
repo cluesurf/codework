@@ -1,0 +1,5 @@
+FROM alpine:3.20
+ENV SCORE=10
+ENV SCORE=25
+ENV SCORE=40
+CMD ["sh", "-c", "echo $SCORE"]

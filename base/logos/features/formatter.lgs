@@ -1,0 +1,7 @@
+// Format deterministically into canonical Logos style:
+// lgs fmt greet.lgs
+fn greet(name) {
+  return "Hello, ${name}!"
+}
+
+print(greet("Ada"))

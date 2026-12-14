@@ -1,0 +1,22 @@
+openapi: 3.1.0
+info:
+  title: Sign Classifier API
+  version: 1.0.0
+paths:
+  /classify-sign:
+    get:
+      operationId: classifySign
+      parameters:
+        - name: n
+          in: query
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Sign label delimited strictly by indentation
+          content:
+            application/json:
+              schema:
+                type: string
+                enum: [positive, zero, negative]

@@ -1,0 +1,15 @@
+FloatDemo: PROGRAM =
+BEGIN
+  CircleArea: PUBLIC PROCEDURE [radius: REAL] RETURNS [REAL] =
+  BEGIN
+    RETURN [3.141592653589793 * radius * radius];
+  END;
+
+  Main: PROCEDURE =
+  BEGIN
+    area: REAL <- CircleArea[2.5]; -- ~19.634954
+    posInf: REAL <- 1.0 / 0.0;
+    nanVal: REAL <- 0.0 / 0.0;
+    isNan: BOOLEAN <- (nanVal # nanVal);
+  END;
+END.

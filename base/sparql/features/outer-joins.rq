@@ -1,0 +1,13 @@
+SELECT ?deptName ?personName WHERE {
+  VALUES (?deptId ?deptName) {
+    (10 "Eng")
+    (20 "Ops")
+    (30 "Legal")
+  }
+  OPTIONAL {
+    VALUES (?personId ?personName ?deptId) {
+      (1 "Ada" 10)
+      (2 "Ben" 20)
+    }
+  }
+}

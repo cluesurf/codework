@@ -1,0 +1,18 @@
+var record_sign = function(n, log) {
+    var label = null;
+    if (n > 0) {
+        label = "pos";
+    } else if (n == 0) {
+        label = "zero";
+    } else {
+        label = "neg";
+    }
+    log.items[log.count] = label;
+    log.count += 1;
+};
+
+var log = { items => $amake(3), count => 0 };
+record_sign(4, log);
+record_sign(0, log);
+record_sign(-2, log);
+$print(log.items[0], " ", log.items[1], " ", log.items[2], "\n");

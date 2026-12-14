@@ -1,0 +1,8 @@
+type Query {
+  connect(host: String!, port: Int!, tls: Boolean!): String!
+}
+
+# GraphQL arguments always bind by name and may be passed in any order.
+query OpenConnection {
+  connect(tls: true, port: 443, host: "example.com")
+}

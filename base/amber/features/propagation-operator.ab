@@ -1,0 +1,20 @@
+fun lookup_host(env_name: Text): Text? {
+    if env_name == "prod" {
+        return "api.example.com"
+    }
+    fail 1
+}
+
+fun lookup_url(env_name: Text): Text? {
+    let host = lookup_host(env_name)?
+    let body = $curl -s "https://{host}/health"$?
+    return body
+}
+
+main {
+    let res = lookup_url("prod") failed {
+        echo "Lookup failed: {status}"
+        exit 1
+    }
+    echo res
+}

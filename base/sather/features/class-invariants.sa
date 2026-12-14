@@ -1,0 +1,18 @@
+-- `invariant` method is checked automatically around every public method
+class ACCOUNT is
+   attr balance: INT;
+
+   invariant: BOOL is return balance >= 0; end;
+   create(opening: INT): SAME pre opening >= 0 is res ::= new; res.balance := opening; return res; end;
+   deposit(n: INT) pre n >= 0 is balance := balance + n; end;
+   withdraw(n: INT) pre n >= 0 and n <= balance is balance := balance - n; end;
+end;
+
+class MAIN is
+   main is
+      acct: ACCOUNT := #(100);
+      acct.deposit(25);
+      acct.withdraw(40);
+      #OUT + acct.balance + "\n";
+   end;
+end;

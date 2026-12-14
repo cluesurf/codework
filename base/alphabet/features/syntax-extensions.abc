@@ -1,0 +1,17 @@
+#alphabet<en>
+// Forge grammar rule: repeat <count> times do { <body> }
+forge syntax repeat_stmt {
+  rule "repeat" count:expr "times" "do" body:block => {
+    int _i = 0
+    l (_i < count) {
+      body
+      _i = _i + 1
+    }
+  }
+}
+
+int total = 0
+repeat 3 times do {
+  total = total + 1
+}
+z.o(total)

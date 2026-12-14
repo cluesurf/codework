@@ -1,0 +1,7 @@
+# Postcondition ⊨ verifies the returned value is nonnegative and matches ±x
+╭─ absVal : I64 → I64
+│ ⊨ ₀ ≥ 0 ∧ (₀ == ₁ ∨ ₀ == -₁)
+╰─ if ₀ < 0 then -₀ else ₀
+
+╭─ main : () → ⟨I64, I64⟩
+╰─ ⟨absVal (-7), absVal 4⟩  # ⟨7, 4⟩

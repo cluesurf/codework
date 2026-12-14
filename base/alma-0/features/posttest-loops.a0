@@ -1,0 +1,17 @@
+MODULE PosttestLoops;
+PROCEDURE CountDigits(n: INTEGER): INTEGER;
+VAR
+  digits: INTEGER;
+BEGIN
+  digits := 0;
+  REPEAT
+    n := n DIV 10;
+    digits := digits + 1
+  UNTIL n = 0;
+  RETURN digits
+END CountDigits;
+BEGIN
+  WRITE(CountDigits(0));
+  WRITE(CountDigits(2025));
+  WRITELN
+END PosttestLoops.

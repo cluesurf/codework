@@ -1,0 +1,13 @@
+dec scale = 2
+
+func scaled(value) {
+    return value * scale
+}
+
+func withScaleTen(value) {
+    dec scale = 10
+    return scaled(value)
+}
+
+stdout(withScaleTen(4))
+stdout(scaled(4))

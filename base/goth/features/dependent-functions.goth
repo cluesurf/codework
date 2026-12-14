@@ -1,0 +1,7 @@
+# Length-indexed vector signature with non-empty precondition n > 0
+╭─ head : [n]I64 → I64
+│ ⊢ len ₀ > 0
+╰─ ₀[0]
+
+╭─ main : () → I64
+╰─ head [10, 20]  # 10; head [] is rejected by length constraint

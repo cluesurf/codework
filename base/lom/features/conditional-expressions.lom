@@ -1,0 +1,14 @@
+fn temperatureTier(temp) -> String
+    let tier = if temp >= 30
+        "hot"
+    elif temp >= 15
+        "mild"
+    else
+        "cold"
+    end
+    tier
+end
+
+fn main() -> Unit
+    println(temperatureTier(22))
+end

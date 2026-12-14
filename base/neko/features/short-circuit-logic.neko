@@ -1,0 +1,12 @@
+var probeCount = 0;
+var safeDivides = function(divisor, dividend) {
+    return divisor != 0 && (dividend % divisor == 0);
+};
+var probeSideEffect = function() {
+    probeCount += 1;
+    return true;
+};
+
+var divided = safeDivides(0, 10);
+var skipped = true || probeSideEffect();
+$print(divided, " ", skipped, " ", probeCount, "\n");

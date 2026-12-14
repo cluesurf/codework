@@ -1,0 +1,9 @@
+// Embedded Neko module invoked from a host C program via neko_vm_alloc + val_callEx:
+//   neko_vm *vm = neko_vm_alloc(NULL);
+//   neko_vm_select(vm);
+//   value result = val_call0(val_field(module, val_id("eval_script")));
+$exports.eval_script = function() {
+    return 6 * 7;
+};
+
+$print($exports.eval_script(), "\n");

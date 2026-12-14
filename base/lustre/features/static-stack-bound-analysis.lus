@@ -1,0 +1,12 @@
+-- Non-recursive call graph with fixed-size arrays yields static stack bound
+function filter_sample(win: int^8) returns (avg: int);
+let
+  avg = (win[0] + win[1] + win[2] + win[3]
+       + win[4] + win[5] + win[6] + win[7]) div 8;
+tel
+
+function sensor_step(buf: int^16) returns (out: int);
+let
+  out = filter_sample([buf[0], buf[1], buf[2], buf[3],
+                       buf[4], buf[5], buf[6], buf[7]]);
+tel

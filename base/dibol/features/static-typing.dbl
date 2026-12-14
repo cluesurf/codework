@@ -1,0 +1,18 @@
+; Static decimal parameter and return types checked at compile time
+FUNCTION LINETOTAL, D8
+  UNITPRICE ,D4
+  QUANTITY  ,D4
+PROC
+  FRETURN UNITPRICE * QUANTITY
+ENDFUNCTION
+
+MAIN DEMO
+RECORD
+  TOTAL ,D8
+PROC
+  OPEN(1, O, 'TT:')
+  TOTAL = %LINETOTAL(15, 3)
+  WRITES(1, %STRING(TOTAL))
+  CLOSE 1
+  STOP
+END

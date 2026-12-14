@@ -1,0 +1,7 @@
+MODULE main
+DEFINE
+  a := 3;
+  b := 12;
+  -- Infix modulo and equality operators check whether 3 divides 12
+  divides := (b mod a) = 0;
+SPEC AG divides

@@ -1,0 +1,9 @@
+syntype Index3 = Integer constants 0:2 endsyntype;
+newtype Vec3 inherits Array(Index3, Integer) endnewtype;
+
+procedure ReadAt;
+  fpar in nums Vec3, in idx Index3;
+  returns Integer;
+  start;
+    return nums(idx);
+endprocedure ReadAt;

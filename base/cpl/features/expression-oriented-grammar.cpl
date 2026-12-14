@@ -1,0 +1,4 @@
+let ParityLabel(n) =
+  (n rem 2 = 0) -> "even", "odd"
+
+let label = ParityLabel(42) || "even"

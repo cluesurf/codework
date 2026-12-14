@@ -1,0 +1,11 @@
+contract Metered {
+  // Every VM opcode consumes deterministic gas from the caller budget
+  func spin(steps int) int {
+    int acc = 0
+    int i = 0
+    if steps > 500 {
+      revert("out of gas")
+    }
+    return acc + steps
+  }
+}

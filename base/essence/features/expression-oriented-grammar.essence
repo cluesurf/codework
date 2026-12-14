@@ -1,0 +1,9 @@
+language Essence 1.3
+
+letting Parity be new type enum { Even, Odd }
+given n : int(-1000..1000)
+letting label be if n % 2 = 0 then Even else Odd
+
+find parity : Parity
+such that
+  parity = label

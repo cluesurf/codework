@@ -1,0 +1,17 @@
+program pretest_loops;
+
+procedure halvings(n : integer) : integer;
+var
+  steps : integer = 0;
+begin
+  while n > 1 do
+    n := n / 2;
+    steps := steps + 1;
+  end;
+  return steps;
+end;
+
+procedure pretest_loops();
+begin
+  writeln(halvings(1), " ", halvings(16));
+end;

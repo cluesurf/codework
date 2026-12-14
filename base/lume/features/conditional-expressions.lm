@@ -1,0 +1,10 @@
+fn classifyTemp(temp: int) -> str
+{
+    tier = if temp >= 30 { "hot" } else if temp >= 15 { "mild" } else { "cold" }
+    tier
+}
+
+fn main()
+{
+    print(classifyTemp(22))
+}

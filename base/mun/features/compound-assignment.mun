@@ -1,0 +1,20 @@
+pub struct(gc) IndexTracker {
+    calls: usize,
+}
+
+fn get_index(tracker: IndexTracker) -> usize {
+    tracker.calls += 1;
+    1
+}
+
+pub fn bump_slot(mut counts: [i64], tracker: IndexTracker) -> i64 {
+    counts[get_index(tracker)] += 5;
+    counts[1]
+}
+
+pub fn main() -> bool {
+    let tracker = IndexTracker { calls: 0 };
+    let counts = [10, 20, 30];
+    let updated = bump_slot(counts, tracker);
+    updated == 25 && tracker.calls == 1
+}

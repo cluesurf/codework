@@ -1,0 +1,12 @@
+name: Parallel Matrix Loop
+on: workflow_dispatch
+jobs:
+  square-items:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        x: [1, 2, 3, 4, 5, 6]
+    steps:
+      - name: Square element concurrently
+        run: echo $(( ${{ matrix.x }} * ${{ matrix.x }} ))

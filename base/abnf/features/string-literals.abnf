@@ -1,0 +1,4 @@
+; Quoted strings combine with explicit byte literals for quotes and LF
+greeting = "Hello, " DQUOTE "world" DQUOTE LF
+DQUOTE   = %x22
+LF       = %x0A

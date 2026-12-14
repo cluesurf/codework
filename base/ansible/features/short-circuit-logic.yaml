@@ -1,0 +1,19 @@
+- name: Guard division and skip right operand with short-circuit logic
+  hosts: localhost
+  gather_facts: false
+  vars:
+    divisor: 0
+    dividend: 10
+    probe_count: 0
+  tasks:
+    - name: Evaluate safe division without dividing by zero
+      ansible.builtin.set_fact:
+        safe_divides: "{{ divisor != 0 and (dividend % divisor == 0) }}"
+        or_result: "{{ true or (1 / 0 == 0) }}"
+
+    - name: Verify short-circuit results and untouched probe_count
+      ansible.builtin.assert:
+        that:
+          - not (safe_divides | bool)
+          - or_result | bool
+          - probe_count == 0

@@ -1,0 +1,20 @@
+cl Account
+{
+    id: int
+}
+
+cl Customer
+{
+    id: int
+}
+
+fn closeAccount(account: Account) -> int
+{
+    account.id
+}
+
+fn main()
+{
+    acc = Account(id = 1)
+    print(closeAccount(acc))
+}

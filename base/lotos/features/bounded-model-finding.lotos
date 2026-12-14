@@ -1,0 +1,12 @@
+specification AcyclicCheck [edge, cycle_found] : noexit
+(* Bounded state-space check up to 4 nodes detects cyclic paths *)
+type NodeId is sorts Node opns n1, n2, n3, n4 : -> Node endtype
+behaviour
+  Walk [edge, cycle_found] (n1)
+where
+  process Walk [edge, cycle_found] (cur : Node) : noexit :=
+    [cur eq n1] -> edge !n1 !n2; Walk [edge, cycle_found] (n2)
+    [] [cur eq n2] -> edge !n2 !n3; Walk [edge, cycle_found] (n3)
+    [] [cur eq n3] -> edge !n3 !n1; cycle_found !n1; stop
+  endproc
+endspec

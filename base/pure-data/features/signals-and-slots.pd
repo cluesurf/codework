@@ -1,0 +1,8 @@
+#N canvas 100 100 480 300 12;
+#X msg 40 30 80;
+#X obj 40 90 send healthChanged;
+#X obj 220 90 receive healthChanged;
+#X obj 220 150 print onHealthChanged;
+#X text 40 180 Named send/receive buses connect signal emitters to observer slots;
+#X connect 0 0 1 0;
+#X connect 2 0 3 0;

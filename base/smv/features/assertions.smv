@@ -1,0 +1,8 @@
+MODULE main
+VAR
+  numerator   : 0..100;
+  denominator : 1..10;
+DEFINE
+  positive_ratio := numerator / denominator;
+-- Assert denominator > 0 as a global invariant across all reachable states
+INVARSPEC denominator > 0

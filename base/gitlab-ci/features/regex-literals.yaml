@@ -1,0 +1,14 @@
+stages:
+  - release
+
+variables:
+  VERSION: "1.4.2"
+
+validate-semver:
+  stage: release
+  rules:
+    - if: '$VERSION =~ /^[0-9]+\.[0-9]+\.[0-9]+$/'
+      when: always
+    - when: never
+  script:
+    - echo "valid semver $VERSION"

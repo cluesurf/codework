@@ -1,0 +1,9 @@
+SEP:block_scope_demo
+  total = 10
+  innerTotal = 0
+  if true :inner_scope
+    local total = 25
+    innerTotal = total
+  endif:inner_scope
+  print [innerTotal, total]
+END_SEP:block_scope_demo

@@ -1,0 +1,8 @@
+{
+  flags {
+    is_ready(boolean true)
+    has_error(boolean false)
+    can_proceed(boolean: is_ready and not has_error)
+    is_blocked(boolean: not is_ready or has_error)
+  }
+}

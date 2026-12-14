@@ -1,0 +1,11 @@
+module dependent_pairs where
+
+data Vec (A : U) : Nat -> U :=
+  | vnil : Vec A zero
+  | vcons (n : Nat) (x : A) (xs : Vec A n) : Vec A (succ n)
+
+def filterPos : List Int -> Σ (k : Nat), Vec Int k := split
+  | nil -> (zero, vnil)
+  | cons x xs ->
+    let rest : Σ (k : Nat), Vec Int k := filterPos xs in
+    if gtInt x 0 then (succ rest.1, vcons rest.1 x rest.2) else rest

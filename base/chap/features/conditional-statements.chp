@@ -1,0 +1,14 @@
+// Conditional branching emulated via labeled jumps
+-4 -> $n
+[] -> $log
+@check_zero, $n, 0 -> jump_if_not_gt
+$log, "pos" -> push
+@done -> jump
+@check_zero
+@is_neg, $n, 0 -> jump_if_not_equal
+$log, "zero" -> push
+@done -> jump
+@is_neg
+$log, "neg" -> push
+@done
+$log -> print

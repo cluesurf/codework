@@ -1,0 +1,10 @@
+import CompactStandardLibrary;
+
+struct FixedVec<T, #N> {
+  items: Vector<N, T>;
+}
+
+export pure circuit head<T, #N>(vec: FixedVec<T, N>): T {
+  assert(N > 0, "FixedVec must be non-empty");
+  return vec.items[0];
+}

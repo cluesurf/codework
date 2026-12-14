@@ -1,0 +1,12 @@
+type Shape =
+  | Circle number
+  | Rectangle (number, number)
+
+fn area(shape: Shape): number =
+  match shape {
+    Circle(r) => 3.14159265 * r * r,
+    Rectangle((w, h)) => w * h
+  }
+
+let circleArea = area(Circle(2.0))
+let rectArea = area(Rectangle((3.0, 4.0)))

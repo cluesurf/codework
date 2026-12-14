@@ -1,0 +1,5 @@
+@ Broadcast a 1D row bias vector across both rows of a 2x2 matrix
+matrix := 2 2 rho 1 2 3 4
+bias := 10 20
+shifted := matrix (+ rank 1) bias
+shifted

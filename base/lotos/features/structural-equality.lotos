@@ -1,0 +1,13 @@
+type TreeEquality is String, NaturalNumber, Boolean
+  sorts NatList, Node
+  opns
+    nil : -> NatList
+    cons : Nat, NatList -> NatList
+    Node : String, NatList -> Node
+    _ eq _ : NatList, NatList -> Bool
+    _ eq _ : Node, Node -> Bool
+  eqns forall a, b : Nat, xs, ys : NatList, s1, s2 : String ofsort Bool
+    nil eq nil = true;
+    cons(a, xs) eq cons(b, ys) = (a eq b) and (xs eq ys);
+    Node(s1, xs) eq Node(s2, ys) = (s1 eq s2) and (xs eq ys);
+endtype

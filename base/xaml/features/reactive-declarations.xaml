@@ -1,0 +1,17 @@
+<StackPanel
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:local="clr-namespace:CartApp">
+  <StackPanel.DataContext>
+    <local:CartModel Price="10" Quantity="3" />
+  </StackPanel.DataContext>
+  <TextBox Text="{Binding Quantity, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+  <TextBlock>
+    <TextBlock.Text>
+      <MultiBinding Converter="{StaticResource MultiplyConverter}">
+        <Binding Path="Price" />
+        <Binding Path="Quantity" />
+      </MultiBinding>
+    </TextBlock.Text>
+  </TextBlock>
+</StackPanel>

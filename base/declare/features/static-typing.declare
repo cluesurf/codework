@@ -1,0 +1,14 @@
+View LineTotalView [
+    width = 240,
+    height = 48,
+
+    lineTotal(unitPrice: number, quantity: number): number {
+        return unitPrice * quantity
+    },
+
+    Text [
+        x = center,
+        y = center,
+        text = { `${lineTotal(15, 3)}` }
+    ]
+]

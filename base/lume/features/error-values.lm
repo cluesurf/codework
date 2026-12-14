@@ -1,0 +1,23 @@
+cl DivResult
+{
+    value: int
+    err: str
+}
+
+fn safeDivide(dividend: int, divisor: int) -> DivResult
+{
+    if divisor == 0
+    {
+        DivResult(value = 0, err = "#DIV/0!")
+    }
+    else
+    {
+        DivResult(value = dividend / divisor, err = "")
+    }
+}
+
+fn addFive(divisor: int) -> DivResult
+{
+    q = safeDivide(10, divisor)
+    if q.err != "" { q } else { q.with(value = q.value + 5) }
+}

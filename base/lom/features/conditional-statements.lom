@@ -1,0 +1,17 @@
+fn record_sign(n, log) -> Unit
+    if n > 0
+        log.push("pos")
+    elif n == 0
+        log.push("zero")
+    else
+        log.push("neg")
+    end
+end
+
+fn main() -> Unit
+    var log = []
+    record_sign(5, log)
+    record_sign(0, log)
+    record_sign(-2, log)
+    println(log)
+end

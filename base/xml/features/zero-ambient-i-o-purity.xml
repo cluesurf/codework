@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!-- Pure standalone XSLT stylesheet with zero external I/O primitives -->
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+  <xsl:template match="name">
+    <normalized><xsl:value-of select="normalize-space(.)"/></normalized>
+  </xsl:template>
+</xsl:stylesheet>

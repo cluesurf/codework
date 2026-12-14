@@ -1,0 +1,14 @@
+BEGIN
+  ARRAY 4 BYTE LOG;
+  PROCEDURE RECORDSIGN(R14);
+  BEGIN
+    IF R1 > 0 THEN
+      LOG := "pos "
+    ELSE IF R1 = 0 THEN
+      LOG := "zero"
+    ELSE
+      LOG := "neg ";
+  END;
+  R1 := 0;
+  RECORDSIGN;
+END.

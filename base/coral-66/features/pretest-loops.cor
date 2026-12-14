@@ -1,0 +1,16 @@
+'CORAL' HALVE;
+'BEGIN'
+  'INTEGER' 'PROCEDURE' HALVINGS ('VALUE' 'INTEGER' N);
+  'BEGIN'
+    'INTEGER' COUNT;
+    COUNT := 0;
+    'FOR' N := N 'WHILE' N > 1 'DO'
+    'BEGIN'
+      N := N / 2;
+      COUNT := COUNT + 1;
+    'END';
+    'ANSWER' (COUNT);
+  'END';
+  'INTEGER' STEPS;
+  STEPS := HALVINGS(1);
+'END'

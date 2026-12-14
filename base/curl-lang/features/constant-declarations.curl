@@ -1,0 +1,9 @@
+{curl 8.0 applet}
+
+{let constant max-retries:int = 3}
+
+{define-proc {total-attempts extra:int}:int
+    {return max-retries + extra}
+}
+
+{value {total-attempts 2}}

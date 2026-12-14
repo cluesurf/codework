@@ -1,0 +1,6 @@
+let isReady = true;
+let hasError = false;
+// KQL rejects integer 1 in boolean context (e.g. `1 and true` fails type checking)
+print
+    CanRun = isReady and not(hasError),
+    Blocked = not(isReady) or hasError

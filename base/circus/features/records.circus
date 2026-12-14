@@ -1,0 +1,9 @@
+\begin{schema}{Book}
+  title : \seq \CHAR \\
+  pages : \nat
+\end{schema}
+\begin{zed}
+  sicp == \lblot title == "SICP", pages == 657 \rblot \\
+  bookTitle == sicp.title \\
+  bookPages == sicp.pages
+\end{zed}

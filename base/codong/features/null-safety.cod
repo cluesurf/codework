@@ -1,0 +1,13 @@
+fn find_city(code) {
+    if code == "BKY" {
+        return ok("Berkeley")
+    }
+    return err("unknown city")
+}
+
+fn city_or_unknown(code) {
+    return find_city(code).unwrap_or("unknown")
+}
+
+print(city_or_unknown("BKY"))
+print(city_or_unknown("ZZZ"))

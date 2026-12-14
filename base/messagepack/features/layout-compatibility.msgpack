@@ -1,0 +1,5 @@
+# PacketHeader { tag: u8, flags: u8, length: u16 } packed in 4-byte fixext 4
+d6 10                # fixext 4 (type 0x10 = PacketHeader, exact 4-byte payload)
+  01                 # offset 0: tag    = 0x01 (uint8)
+  02                 # offset 1: flags  = 0x02 (uint8)
+  00 10              # offset 2: length = 0x0010 (uint16, total size 4 bytes)

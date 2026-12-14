@@ -1,0 +1,11 @@
+data (T : *) => Expr (T : *) : * where
+  intLit (n : Nat) : Expr Nat
+  boolLit (b : Bool) : Expr Bool
+  addExpr (a : Expr Nat) (b : Expr Nat) : Expr Nat
+
+let eval (T : *) (e : Expr T) : T
+  eval T e <= rec e {
+    eval Nat (intLit n) => n
+    eval Bool (boolLit b) => b
+    eval Nat (addExpr a b) => plus (eval Nat a) (eval Nat b)
+  }

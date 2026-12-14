@@ -1,0 +1,10 @@
+let
+  addTenLocally amount =
+    let local = amount + 10
+    in
+      local
+  price = 50
+  updated = addTenLocally price
+in
+  -- Call-by-value returns 60 while price stays 50
+  (updated, price)

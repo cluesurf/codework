@@ -1,0 +1,8 @@
+SHAPE ServerOptions
+  host STRING DEFAULT "localhost"
+  port INT DEFAULT 8080
+  tls BOOL DEFAULT false
+
+FLOW server_options get /options
+  LET options ServerOptions port 9000
+  RETURN 200 { host options.host, port options.port, tls options.tls }

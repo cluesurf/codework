@@ -1,0 +1,6 @@
+;; Non-ASCII Unicode symbols lexed directly as valid identifiers
+{:fn circle-area
+ :params [radius]
+ :bindings {π 3.14159
+            δ (* radius radius)}
+ :return (* π δ)}

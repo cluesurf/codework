@@ -1,0 +1,11 @@
+App [
+    width = 280,
+    height = 80,
+    price: number = 10,
+    quantity: number = 3,
+    total: number = { price * quantity },
+
+    onClick() { quantity = 5 },
+
+    Text [ x = center, y = center, text = { `Total: ${total}` } ]
+]

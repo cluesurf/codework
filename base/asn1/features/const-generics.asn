@@ -1,0 +1,12 @@
+FixedVecModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+  FixedVec { ElementType, INTEGER: length } ::= SEQUENCE (SIZE (length)) OF ElementType
+
+  NonEmptyVec { ElementType, INTEGER: length } ::= SEQUENCE {
+    elements FixedVec { ElementType, length },
+    head     ElementType
+  }
+
+  Vec3Int ::= NonEmptyVec { INTEGER, 3 }
+
+  sampleVec Vec3Int ::= { elements { 10, 20, 30 }, head 10 }
+END

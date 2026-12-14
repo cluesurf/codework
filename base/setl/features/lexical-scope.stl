@@ -1,0 +1,13 @@
+program lexical_scope_demo;
+    base := 10;
+    print(caller());  $ prints 15, using outer base = 10
+
+    proc add_base(x);
+        return x + base;
+    end proc add_base;
+
+    proc caller();
+        var base := 100;
+        return add_base(5);
+    end proc caller;
+end program lexical_scope_demo;

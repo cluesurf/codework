@@ -1,0 +1,13 @@
+% Relational constraints solve for the unbound logic variable Target
+combined_elem(0, 1).
+combined_elem(1, 2).
+combined_elem(2, 3).
+combined_elem(3, 4).
+
+% Deduce the suffix elements after prefix [1, 2], yielding (0, 3) and (1, 4)
+suffix_elem(Idx, Target) :-
+    combined_elem(Pos, Target),
+    Pos >= 2,
+    Idx = Pos - 2.
+
+?- suffix_elem(Idx, Target).

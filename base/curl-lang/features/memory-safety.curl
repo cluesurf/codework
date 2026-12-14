@@ -1,0 +1,14 @@
+{curl 8.0 applet}
+
+{define-proc {sum-slice values:{Array-of int}}:int
+    {let total:int = 0}
+    {for v in values do
+        {set total = total + v}
+    }
+    {return total}
+}
+
+{let numbers:{Array-of int} = {{Array-of int} 10, 20, 30}}
+{let total:int = {sum-slice numbers}}
+{set numbers[1] = 25}
+{text total={value total}, updated={value numbers[1]}}

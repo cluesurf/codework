@@ -1,0 +1,14 @@
+* Exact base-10 packed decimal arithmetic avoids binary float drift
+DEFINE WS-A    W 4 P 2 VALUE 0.10
+DEFINE WS-B    W 4 P 2 VALUE 0.20
+DEFINE WS-SUM  W 4 P 2 VALUE 0
+DEFINE WS-UNIT W 5 P 2 VALUE 19.99
+DEFINE WS-EXT  W 6 P 2 VALUE 0
+
+JOB INPUT NULL
+  WS-SUM = WS-A + WS-B
+  WS-EXT = WS-UNIT * 3
+  IF WS-SUM = 0.30
+    DISPLAY 'EXACT ' WS-SUM ' ' WS-EXT
+  END-IF
+  STOP

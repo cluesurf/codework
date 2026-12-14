@@ -1,0 +1,11 @@
+# Free variables resolve in their defining lexical scope, not the caller's scope.
+let base be 10.
+
+define function add_base taking x as integer returning integer to (x plus base).
+
+define function call_with_shadow taking x as integer returning integer:
+  let base be 100.
+  return invoke add_base to x.
+end.
+
+assert invoke call_with_shadow to 5 is equal to 15.

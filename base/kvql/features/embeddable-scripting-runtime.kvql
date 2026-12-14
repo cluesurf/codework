@@ -1,0 +1,4 @@
+-- Evaluated inside a host C/Go process via the embedded KVQL engine
+SELECT 6 * 7 AS answer
+FROM kv
+LIMIT 1;

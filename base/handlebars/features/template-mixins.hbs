@@ -1,0 +1,9 @@
+{{#*inline "GreetMixin"}}
+  <span class="label">{{tag}}</span>
+{{/inline}}
+
+{{#with card}}
+  <article class="card">
+    {{> GreetMixin}}
+  </article>
+{{/with}}

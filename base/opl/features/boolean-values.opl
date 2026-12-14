@@ -1,0 +1,9 @@
+REM OPL uses integer truth values: -1 (true) and 0 (false)
+PROC main:
+  LOCAL isReady%, hasError%, canRun%, blocked%
+  isReady% = -1
+  hasError% = 0
+  canRun% = isReady% AND (NOT hasError%)
+  blocked% = (NOT isReady%) OR hasError%
+  PRINT canRun%, blocked%
+ENDP

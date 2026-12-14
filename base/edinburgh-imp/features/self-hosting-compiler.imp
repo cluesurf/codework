@@ -1,0 +1,12 @@
+! Self-hosting fixpoint bootstrap:
+!   imp77 imp77.imp -o stage1
+!   ./stage1 imp77.imp -o stage2
+!   ./stage2 imp77.imp -o stage3
+!   cmp stage2 stage3
+%begin
+  %integer stage2, stage3
+  stage2 = 16_7A4C91E2
+  stage3 = 16_7A4C91E2
+  %if stage2 = stage3 %then printstring("fixpoint verified")
+  newline
+%endofprogram

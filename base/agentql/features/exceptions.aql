@@ -1,0 +1,6 @@
+{
+  parse_positive(text: "-4") {
+    parsed(positive integer, raises error on non-positive input)
+    fallback(0 when exception is caught)
+  }
+}

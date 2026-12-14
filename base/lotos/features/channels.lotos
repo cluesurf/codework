@@ -1,0 +1,8 @@
+specification ChannelDemo [out] : noexit
+library NaturalNumber endlib
+behaviour
+  hide ch in
+    (ch !21; stop)
+    |[ch]|
+    (ch ?v : Nat; out !(v * 2); stop)
+endspec

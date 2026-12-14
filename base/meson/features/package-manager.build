@@ -1,0 +1,4 @@
+project('hello-demo', 'c', version : '0.1.0')
+# Resolved via Meson WrapDB (`meson wrap install zlib`) and built with `meson compile`
+zlib_dep = dependency('zlib', fallback : ['zlib', 'zlib_dep'])
+executable('hello-demo', 'src/main.c', dependencies : zlib_dep)

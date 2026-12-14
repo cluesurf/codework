@@ -1,0 +1,13 @@
+contract SignLogger {
+  func recordSign(n int) string {
+    string entry = ""
+    if n > 0 {
+      entry = "pos"
+    } else if n == 0 {
+      entry = "zero"
+    } else {
+      entry = "neg"
+    }
+    return entry
+  }
+}

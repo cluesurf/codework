@@ -1,0 +1,8 @@
+Rem Pack bitfields and write volatile 32-bit MMIO register via Loke/Leek
+UartAddr=$40001000
+Enable=1
+BaudDivider=12
+Raw=(BaudDivider*2) Or Enable
+Loke UartAddr,Raw
+ReadBack=Leek(UartAddr)
+Print Hex$(ReadBack)

@@ -1,0 +1,13 @@
+BEGIN
+  STRING(8) PROCEDURE CLASSIFYSIGN (INTEGER VALUE N);
+  BEGIN
+    IF N > 0 THEN
+      "positive"
+    ELSE IF N < 0 THEN
+      "negative"
+    ELSE
+      "zero    "
+  END;
+
+  WRITE(CLASSIFYSIGN(7), CLASSIFYSIGN(-2), CLASSIFYSIGN(0))
+END.

@@ -1,0 +1,11 @@
+// Immutable record definition with named fields
+S Book
+    title: str
+    pages: i64
+
+: summarize b:$Book -> str
+    @ fmt "{0} ({1} pages)" $ ^0.title $ ^0.pages
+
+: main
+    = book Book { title: "SICP", pages: 657 }
+    @ summarize $ book

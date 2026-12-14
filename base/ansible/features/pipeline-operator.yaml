@@ -1,0 +1,14 @@
+- name: Transform text with chained Jinja filter pipelines
+  hosts: localhost
+  gather_facts: false
+  vars:
+    raw_name: " ada lovelace "
+  tasks:
+    - name: Trim, split words, capitalize each word, and join
+      ansible.builtin.set_fact:
+        formatted: "{{ raw_name | trim | split(' ') | map('capitalize') | join(' ') }}"
+
+    - name: Verify pipeline output
+      ansible.builtin.assert:
+        that:
+          - formatted == 'Ada Lovelace'

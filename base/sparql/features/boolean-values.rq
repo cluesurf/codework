@@ -1,0 +1,8 @@
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?readyOk ?blocked ?isBool WHERE {
+  BIND(true AS ?isReady)
+  BIND(false AS ?hasError)
+  BIND(?isReady && !?hasError AS ?readyOk)
+  BIND(!?isReady || ?hasError AS ?blocked)
+  BIND(DATATYPE(1) = xsd:boolean AS ?isBool)
+}

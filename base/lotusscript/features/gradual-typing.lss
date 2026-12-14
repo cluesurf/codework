@@ -1,0 +1,14 @@
+Option Public
+Option Declare
+
+Function LoadRaw(ByVal flag As Boolean) As Variant
+  If flag Then LoadRaw = 21 Else LoadRaw = "bad"
+End Function
+
+Function DoubleCount(ByVal n As Long) As Long
+  DoubleCount = n * 2
+End Function
+
+Sub Initialize
+  Print DoubleCount(LoadRaw(True)) ' 42; LoadRaw(False) raises Type Mismatch
+End Sub

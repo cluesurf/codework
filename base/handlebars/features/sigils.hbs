@@ -1,0 +1,12 @@
+{{!-- @-sigils reference Handlebars data frame variables --}}
+<section data-total="{{add @root.count scores.length}}">
+  <p>Count: {{@root.count}}</p>
+  <ul>
+    {{#each scores}}
+      <li data-index="{{@index}}">{{this}}</li>
+    {{/each}}
+  </ul>
+  {{#each meta}}
+    <span data-key="{{@key}}">{{this}}</span>
+  {{/each}}
+</section>

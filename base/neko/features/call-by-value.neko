@@ -1,0 +1,8 @@
+var addTenLocally = function(amount) {
+    amount = amount + 10;
+    return amount;
+};
+
+var price = 50;
+var updated = addTenLocally(price);
+$print(updated, " ", price, "\n");

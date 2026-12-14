@@ -1,0 +1,6 @@
+company.department.person.all()
+  .filter(equal(this, "Ben"))
+  .mapOf(
+    department, parent().name,
+    preceding, parent().person.index(0)
+  )

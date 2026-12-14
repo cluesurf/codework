@@ -1,0 +1,12 @@
+// Algebraic sum type with tagged variants and area dispatch
+enum Shape {
+  Circle(radius: float)
+  Rectangle(width: float, height: float)
+}
+
+area(shape: Shape): float := match shape {
+  Circle(r) => 3.14159265 * r * r
+  Rectangle(w, h) => w * h
+}
+
+assert area(Rectangle(3.0, 4.0)) == 12.0

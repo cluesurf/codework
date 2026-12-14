@@ -1,0 +1,16 @@
+type Stats = module
+  exports (Min, Max, Abs)
+  function Min(a, b: SignedInt) returns r: SignedInt =
+  begin if a < b then r := a else r := b end if end Min
+  function Max(a, b: SignedInt) returns r: SignedInt =
+  begin if a > b then r := a else r := b end if end Max
+  function Abs(x: SignedInt) returns r: SignedInt =
+  begin if x < 0 then r := -x else r := x end if end Abs
+end Stats
+
+function Best(stats: Stats) returns low: SignedInt =
+  imports (stats.Min, stats.Max)
+begin
+  low := stats.Min(3, 7)
+  % stats.Abs(-3) is rejected because Abs is not imported
+end Best

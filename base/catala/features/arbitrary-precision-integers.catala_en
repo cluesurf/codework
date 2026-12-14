@@ -1,0 +1,12 @@
+declaration power_two_100 content integer
+  equals
+    combine all step among [1; 2; 3; 4; 5; 6; 7; 8; 9; 10]
+    in acc initially 1
+    with acc * 1024
+
+declaration scope BigIntegers:
+  output two_to_100 content integer
+
+scope BigIntegers:
+  # Arbitrary-precision Zarith integers compute 2^100 with zero overflow
+  definition two_to_100 equals power_two_100

@@ -1,0 +1,7 @@
+fn formatStatus(name, unreadCount) -> String
+    "Hello, {name} ({unreadCount} unread)"
+end
+
+fn main() -> Unit
+    println(formatStatus("Ada", 3))
+end

@@ -1,0 +1,14 @@
+// Declarative inner join of people with departments on departmentId
+let people = [
+  { id: 1, name: "Ada", departmentId: 10 },
+  { id: 2, name: "Ben", departmentId: 20 },
+  { id: 3, name: "Cam", departmentId: 10 }
+]
+let departments = {
+  10: { name: "Eng" },
+  20: { name: "Ops" }
+}
+array({
+  name: people.*i.name,
+  department: departments[people.*i.departmentId].name
+})

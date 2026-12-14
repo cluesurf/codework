@@ -1,0 +1,8 @@
+program conditional_expressions_demo;
+    temp := 22;
+    tier := if temp >= 30 then "hot"
+            elseif temp >= 15 then "mild"
+            else "cold"
+            end if;
+    print(tier);  $ prints mild
+end program conditional_expressions_demo;

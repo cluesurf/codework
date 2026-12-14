@@ -1,0 +1,10 @@
+-- Full-line comment documenting the doubling routine
+class MATH_UTIL is
+   double_value(n: INT): INT is
+      return n * 2; -- Multiply the integer argument by 2
+   end;
+
+   main is
+      #OUT + double_value(21) + "\n";
+   end;
+end;

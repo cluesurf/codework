@@ -1,0 +1,15 @@
+ninja_required_version = 1.11
+cc = clang
+cflags = -O2 -Wall
+
+rule compile
+  command = $cc $cflags -c $in -o $out
+  description = CC $out
+
+rule link
+  command = $cc $in -o $out
+  description = LINK $out
+
+build obj/greet.o: compile src/greet.c
+build greet-cli: link obj/greet.o
+default greet-cli

@@ -1,0 +1,4 @@
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?landing (YEAR(?landing) AS ?year) (MONTH(?landing) AS ?month) (DAY(?landing) AS ?day) WHERE {
+  BIND("1969-07-20"^^xsd:date AS ?landing)
+}

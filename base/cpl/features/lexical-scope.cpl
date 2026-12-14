@@ -1,0 +1,9 @@
+integer base = 10
+
+let AddBase(x) = x + base
+
+let Caller() = result of
+§
+  integer base = 100
+  result is AddBase(5) || 15 (resolves surrounding base = 10)
+§

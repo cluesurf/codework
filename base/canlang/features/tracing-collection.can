@@ -1,0 +1,15 @@
+app GraphMemory
+Given
+  Node { label: text, next: Node? = null }
+When
+  scenario keep_reachable() -> text by=members
+    do
+      let tail = Node { label = "tail" }
+      let middle = Node { label = "middle", next = tail }
+      let head = Node { label = "head", next = middle }
+      if true
+        let orphan_a = Node { label = "orphan-a" }
+        let orphan_b = Node { label = "orphan-b", next = orphan_a }
+        set orphan_a { next = orphan_b }
+      ## Reachable head -> middle -> tail survives while unreachable orphan cycle is reclaimed by tracing GC
+      return head.label

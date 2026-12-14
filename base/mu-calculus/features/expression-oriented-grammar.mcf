@@ -1,0 +1,5 @@
+% Every formula evaluates directly to a state predicate
+forall n: Nat . (
+  (val(n mod 2 == 0) => <emit_even> true) &&
+  (val(n mod 2 != 0) => <emit_odd> true)
+)

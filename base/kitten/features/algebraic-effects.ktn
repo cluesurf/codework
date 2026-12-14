@@ -1,0 +1,11 @@
+permission Ask (-> List<Char>)
+
+define greet (-> List<Char> +Ask):
+  "Hello, " ask cat "!" cat
+
+define with_ada<R, +P> ((-> R +Ask +P) -> R +P):
+  with (+Ask):
+    "Ada"
+
+define main (-> +IO):
+  { greet } with_ada say

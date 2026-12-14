@@ -1,0 +1,7 @@
+// Transpile to C++ with the Kitten compiler: kitten compile greet.ktn -o greet.cpp
+define greet (List<Char> -> List<Char>):
+  -> name;
+  "Hello, " name cat "!" cat
+
+define main (-> +IO):
+  "Ada" greet say

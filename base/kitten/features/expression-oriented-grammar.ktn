@@ -1,0 +1,12 @@
+define parity_label (Int32 -> List<Char>):
+  -> n;
+  if (n % 2 == 0):
+    "even"
+  else:
+    "odd"
+  -> label;
+  label
+
+define main (-> +IO):
+  7 parity_label say
+  8 parity_label say

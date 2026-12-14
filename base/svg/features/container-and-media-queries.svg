@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 120">
+  <style>
+    .card-group { container-type: inline-size; container-name: card; }
+    .col-two { transform: translate(0px, 60px); }
+    @container card (min-width: 400px) {
+      .col-two { transform: translate(220px, 0px); }
+    }
+    @media (min-width: 400px) {
+      .col-two { transform: translate(220px, 0px); }
+    }
+  </style>
+  <g class="card-group">
+    <rect class="col-one" x="16" y="16" width="188" height="44" fill="#18181b" />
+    <rect class="col-two" x="16" y="16" width="188" height="44" fill="#10b981" />
+  </g>
+</svg>

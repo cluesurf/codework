@@ -1,0 +1,7 @@
+module nested_block_comments where
+
+def activeValue : Nat :=
+  {- Outer block comment
+     {- Disabled inner expression: 99 -}
+     Outer comment remains active -}
+  42

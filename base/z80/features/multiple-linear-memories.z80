@@ -1,0 +1,21 @@
+BANK_PORT equ 0x7FFD
+BANK_BASE equ 0xC000
+
+; Isolate bank 0 offset 0 (0x11) from bank 1 offset 0 (0x22)
+bank_isolation:
+    xor a
+    out (BANK_PORT), a  ; select memory bank 0
+    ld a, 0x11
+    ld (BANK_BASE), a
+    ld a, 1
+    out (BANK_PORT), a  ; select memory bank 1
+    ld a, 0x22
+    ld (BANK_BASE), a
+    xor a
+    out (BANK_PORT), a
+    ld a, (BANK_BASE)   ; A = 0x11
+    ld b, a
+    ld a, 1
+    out (BANK_PORT), a
+    ld a, (BANK_BASE)   ; A = 0x22
+    ret

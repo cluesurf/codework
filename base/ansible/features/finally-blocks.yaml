@@ -1,0 +1,24 @@
+- name: Run guaranteed cleanup in an always block
+  hosts: localhost
+  gather_facts: false
+  vars:
+    should_fail: true
+    log: []
+  tasks:
+    - name: Open resource, handle failure, and always close
+      block:
+        - name: Record open
+          ansible.builtin.set_fact:
+            log: "{{ log + ['open'] }}"
+        - name: Trigger error when requested
+          ansible.builtin.fail:
+            msg: "simulated failure"
+          when: should_fail
+      rescue:
+        - name: Record failure handled
+          ansible.builtin.debug:
+            msg: "caught failure"
+      always:
+        - name: Always record closed
+          ansible.builtin.set_fact:
+            log: "{{ log + ['closed'] }}"

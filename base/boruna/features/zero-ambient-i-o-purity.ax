@@ -1,0 +1,8 @@
+fn normalize_name(s: String) -> String {
+    // Pure signature carries no !{io}, !{time}, or !{fs_read} capability
+    s.trim()
+}
+
+fn main() -> String {
+    normalize_name(" Ada ")
+}

@@ -1,0 +1,10 @@
+math: {
+  square: "square(x) = x * x"
+}
+
+layers: {
+  test: {
+    check: "square(5) == 25"
+    check -> math.square
+  }
+}

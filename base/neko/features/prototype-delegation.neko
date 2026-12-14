@@ -1,0 +1,11 @@
+var vehicle = {
+    wheels => 4,
+    describe => function() {
+        return this.wheels + " wheels";
+    }
+};
+
+var bike = { wheels => 2 };
+$objsetproto(bike, vehicle);
+
+$print(vehicle.describe(), " | ", bike.describe(), "\n");

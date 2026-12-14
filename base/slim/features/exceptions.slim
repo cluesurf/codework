@@ -1,0 +1,13 @@
+ruby:
+  def parse_positive(text)
+    value = Integer(text)
+    raise ArgumentError, "non-positive" if value <= 0
+    value
+  end
+
+- begin
+  - first = parse_positive("-4")
+- rescue ArgumentError
+  - first = 0
+- second = parse_positive("12")
+p = "#{first}, #{second}"

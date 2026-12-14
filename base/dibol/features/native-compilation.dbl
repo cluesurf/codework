@@ -1,0 +1,8 @@
+; Native OpenVMS build: DIBOL HELLO.DBL && LINK HELLO && RUN HELLO
+MAIN HELLO
+PROC
+  OPEN(1, O, 'TT:')
+  WRITES(1, 'Hello, Ada!')
+  CLOSE 1
+  STOP
+END

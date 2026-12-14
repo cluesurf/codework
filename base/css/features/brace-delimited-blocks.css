@@ -1,0 +1,13 @@
+.clamped {
+  --low: 0px;
+  --high: 100px;
+  --value: 140px;
+  width: clamp(var(--low), var(--value), var(--high));
+}
+
+@supports (width: clamp(0px, 50px, 100px)) {
+  .clamped.underflow {
+    --value: -10px;
+    width: clamp(var(--low), var(--value), var(--high));
+  }
+}

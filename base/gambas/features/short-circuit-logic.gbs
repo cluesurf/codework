@@ -1,0 +1,16 @@
+Private $probeCount As Integer = 0
+
+Public Function SafeDivides(divisor As Integer, dividend As Integer) As Boolean
+  Return divisor <> 0 And If (dividend Mod divisor = 0)
+End
+
+Public Function ProbeSideEffect() As Boolean
+  $probeCount += 1
+  Return True
+End
+
+Public Sub Main()
+  Dim divided As Boolean = SafeDivides(0, 10)
+  Dim skipped As Boolean = True Or Else ProbeSideEffect()
+  Print divided; skipped; $probeCount
+End

@@ -1,0 +1,15 @@
+NullableNickModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+  OptionalNick ::= CHOICE {
+    nick   UTF8String,
+    absent NULL
+  }
+
+  NickLookup ::= SEQUENCE {
+    id     INTEGER,
+    result OptionalNick,
+    length INTEGER (0..MAX)
+  }
+
+  adaEntry     NickLookup ::= { id 1, result nick : "ada", length 3 }
+  missingEntry NickLookup ::= { id 9, result absent : NULL, length 0 }
+END

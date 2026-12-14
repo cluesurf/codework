@@ -1,0 +1,9 @@
+// Enclosing Math grammar and independent MathTest sub-grammar in one file
+Math {
+  Square = "square" "(" number ")"
+  number = digit+
+}
+
+MathTest <: Math {
+  TestCase = "assert" Square "==" number
+}

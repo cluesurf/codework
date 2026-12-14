@@ -1,0 +1,16 @@
+typevar ok_val, err_val;
+data result (ok_val, err_val) == ok (ok_val) ++ err (err_val);
+
+dec parse_digits : list char # num -> result (num, list char);
+--- parse_digits ([], acc) <= ok (acc);
+--- parse_digits (c :: cs, acc) <=
+  if ord (c) >= ord ('0') and ord (c) <= ord ('9')
+  then parse_digits (cs, acc * 10 + ord (c) - ord ('0'))
+  else err ("invalid digit");
+
+dec parse_port : list char -> result (num, list char);
+--- parse_port ([]) <= err ("empty port");
+--- parse_port (text) <=
+  check (parse_digits (text, 0))
+  where check == lambda ok (p) => if p >= 1 and p <= 65535 then ok (p) else err ("out of range")
+                      | err (msg) => err (msg);

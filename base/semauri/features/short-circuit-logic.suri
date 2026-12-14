@@ -1,0 +1,16 @@
+# Logical and/or stop evaluating once the left operand decides the result.
+let mutable probe_count be 0.
+
+define function probe_side_effect taking nothing returning boolean:
+  set probe_count to probe_count plus 1.
+  return true.
+end.
+
+define function safe_divides taking divisor as integer, dividend as integer returning boolean:
+  return (divisor is not equal to 0) and ((dividend modulo divisor) is equal to 0).
+end.
+
+assert invoke safe_divides to (0, 10) is equal to false.
+let skipped be true or (invoke probe_side_effect to nothing).
+assert skipped is equal to true.
+assert probe_count is equal to 0.

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GreetingDocument",
+  "type": "object",
+  "required": ["greet"],
+  "properties": {
+    "greet": {
+      "description": "Target name exposed in JSON language server hover info",
+      "type": "string",
+      "default": "Ada"
+    }
+  }
+}

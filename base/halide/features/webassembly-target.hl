@@ -1,0 +1,10 @@
+#include "Halide.h"
+using namespace Halide;
+
+void compile_wasm_add() {
+    Param<int> a("a"), b("b");
+    Func add("add");
+    add() = a + b;
+    Target wasm_target("wasm-32-wasmrt");
+    add.compile_to_object("add.o", {a, b}, "add", wasm_target);
+}

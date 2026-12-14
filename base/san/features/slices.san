@@ -1,0 +1,7 @@
+dec items = [10, 20, 30, 40, 50]
+dec middle = items[1:4]
+dec total = 0
+for value in middle {
+    flux total = total + value
+}
+stdout(total)

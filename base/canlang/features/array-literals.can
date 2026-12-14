@@ -1,0 +1,6 @@
+app Primes
+When
+  scenario inspect_primes() -> list<int> by=members
+    do
+      let primes = [2, 3, 5, 7, 11]
+      return [primes.length, primes[0], primes[4]]

@@ -1,0 +1,8 @@
+\ RETURN exits immediately upon matching the first even number
+HOW TO RETURN first.even nums:
+  FOR n IN nums:
+    IF n mod 2 = 0:
+      RETURN n
+  RETURN -1
+
+WRITE first.even {3; 7; 12; 8; 5} /

@@ -1,0 +1,10 @@
+#lang attalambda
+
+(def base = 10)
+(def add-base x = (add x base))
+
+(def caller =
+  (let base = 100
+    (add-base 5)))
+
+; caller evaluates to 15 from the enclosing definition base = 10

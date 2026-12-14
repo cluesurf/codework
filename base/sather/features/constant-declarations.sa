@@ -1,0 +1,12 @@
+-- Compile-time constant declaration using `const`
+class RETRY_POLICY is
+   const MAX_RETRIES: INT := 3;
+
+   total_attempts(extra: INT): INT is
+      return MAX_RETRIES + extra;
+   end;
+
+   main is
+      #OUT + total_attempts(2) + "\n"; -- prints 5
+   end;
+end;

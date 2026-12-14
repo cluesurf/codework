@@ -1,0 +1,15 @@
+$ENTRY Go {
+    = <Prout <ClassifyScore 100>>
+      <Prout <ClassifyScore 88>>
+      <Prout <ClassifyScore 65>>
+      <Prout <ClassifyScore 42>>;
+}
+
+ClassifyScore {
+    100 = 'perfect';
+    s.S, <Compare s.S 80> : { '-' = <LowScore s.S>; s.O = 'strong'; };
+}
+
+LowScore {
+    s.S, <Compare s.S 60> : { '-' = 'retry'; s.O = 'passing'; };
+}

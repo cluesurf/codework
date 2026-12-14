@@ -1,0 +1,4 @@
+G ((is_even -> label_even) && (!is_even -> label_odd))
+G !(label_even && label_odd)
+G (label_even || label_odd)
+F (label_even || label_odd)

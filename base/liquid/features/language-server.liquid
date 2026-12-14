@@ -1,0 +1,6 @@
+{% doc %}
+  Renders a greeting for a user.
+  @param {string} name - Display name to greet
+{% enddoc %}
+{% assign greeting = 'Hello, ' | append: name | append: '!' %}
+{{ greeting }}

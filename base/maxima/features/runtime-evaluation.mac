@@ -1,0 +1,3 @@
+expr_text : sconcat("6", " * ", "7")$
+result : eval_string(expr_text);
+disp(result);

@@ -1,0 +1,5 @@
+node positive_ratio(numerator, denominator: real) returns (ratio: real);
+let
+  assert denominator > 0.0;
+  ratio = numerator / denominator;
+tel

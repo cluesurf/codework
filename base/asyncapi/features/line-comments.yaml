@@ -1,0 +1,12 @@
+asyncapi: 3.0.0
+info:
+  title: Double Value Events
+  version: 1.0.0
+channels:
+  # Doubles the integer value carried on this channel
+  doubleValue:
+    address: math/double
+    messages:
+      doubled:
+        payload:
+          type: integer # returns 2 * n

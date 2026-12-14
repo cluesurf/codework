@@ -1,0 +1,13 @@
+{curl 8.0 applet}
+
+{define-proc {clamp value:int, low:int, high:int}:int
+    {if value < low then
+        {return low}
+     elseif value > high then
+        {return high}
+     else
+        {return value}
+    }
+}
+
+{value {clamp 15, 0, 10}}

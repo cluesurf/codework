@@ -1,0 +1,13 @@
+InfixDemo: PROGRAM =
+BEGIN
+  Divides: PUBLIC PROCEDURE [a, b: INTEGER] RETURNS [BOOLEAN] =
+  BEGIN
+    RETURN [b MOD a = 0];
+  END;
+
+  Main: PROCEDURE =
+  BEGIN
+    -- Mesa dot-prefix notation applies Divides between left and right operands
+    ok: BOOLEAN <- 3.Divides[12]; -- TRUE
+  END;
+END.

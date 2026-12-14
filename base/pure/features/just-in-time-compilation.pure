@@ -1,0 +1,8 @@
+using system;
+
+// Pure LLVM JIT compiles hot rewrite rules to native machine code
+sum_step 0 acc = acc;
+sum_step n acc = sum_step (n - 1) (acc + n);
+
+let total = sum_step 100000 0L;
+puts (str total);

@@ -1,0 +1,7 @@
+define sum_doubled (-> Int32):
+  [1, 2, 3] -> items;
+  items { -> n; n * 2 } map -> doubled;
+  doubled 0 { -> acc, x; acc + x } foldl
+
+define main (-> +IO):
+  sum_doubled show say

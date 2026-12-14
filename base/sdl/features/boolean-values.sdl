@@ -1,0 +1,10 @@
+procedure BoolDemo;
+  dcl isReady Boolean := true;
+  dcl hasError Boolean := false;
+  dcl canProceed Boolean;
+  dcl blocked Boolean;
+  start;
+    task canProceed := isReady and (not hasError);
+    task blocked := (not isReady) or hasError;
+    return;
+endprocedure BoolDemo;

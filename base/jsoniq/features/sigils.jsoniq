@@ -1,0 +1,8 @@
+(: Every JSONiq variable uses the leading $ sigil :)
+let $count := 2
+let $scores := [10, 20]
+let $meta := { "active": 1 }
+return {
+  "total": $count + size($scores),
+  "meta": $meta
+}

@@ -1,0 +1,15 @@
+package example:color@1.0.0;
+
+interface palette {
+  record color {
+    red: u8,
+    green: u8,
+    blue: u8,
+  }
+
+  luminance: func(value: color) -> u8;
+}
+
+world stable-abi {
+  export palette;
+}

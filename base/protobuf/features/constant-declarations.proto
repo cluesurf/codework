@@ -1,0 +1,12 @@
+syntax = "proto3";
+package retry.v1;
+
+enum RetryDefaults {
+  RETRY_DEFAULTS_UNSPECIFIED = 0;
+  MAX_RETRIES = 3;
+}
+
+message RetryBudget {
+  uint32 base_retries = 1;
+  uint32 extra_attempts = 2;
+}

@@ -1,0 +1,13 @@
+Public Function ClassifySign(n As Integer) As String
+  If n > 0 Then
+    Return "positive"
+  Else If n < 0 Then
+    Return "negative"
+  Else
+    Return "zero"
+  Endif
+End
+
+Public Sub Main()
+  Print ClassifySign(5); ClassifySign(-2); ClassifySign(0)
+End

@@ -1,0 +1,14 @@
+classDiagram
+    namespace csv {
+        class CsvWriter {
+            +format(x) string
+        }
+    }
+    namespace tsv {
+        class TsvWriter {
+            +format(x) string
+        }
+    }
+    class Main
+    Main --> CsvWriter
+    Main --> TsvWriter

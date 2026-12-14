@@ -1,0 +1,11 @@
+View DoubleView [
+    width = 200,
+    height = 48,
+
+    // Doubles the supplied numeric input
+    doubleValue(n: number): number {
+        return n * 2 // multiply by 2
+    },
+
+    Text [ x = center, y = center, text = { `${doubleValue(21)}` } ]
+]

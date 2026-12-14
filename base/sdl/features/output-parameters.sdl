@@ -1,0 +1,13 @@
+procedure TryParsePort;
+  fpar in text Charstring, out port Integer;
+  returns Boolean;
+  start;
+    decision text = '8080';
+      (true):
+        task port := 8080;
+        return true;
+      (false):
+        task port := 0;
+        return false;
+    enddecision;
+endprocedure TryParsePort;

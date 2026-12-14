@@ -1,0 +1,11 @@
+# Double an input value using YAML line comments
+- name: Compute doubleValue
+  hosts: localhost
+  gather_facts: false
+  vars:
+    n: 21
+  tasks:
+    # Multiply the input value by two
+    - name: Compute doubled result
+      ansible.builtin.set_fact:
+        doubled: "{{ 2 * n }}"  # returns 42

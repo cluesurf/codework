@@ -1,0 +1,14 @@
+'CORAL' SCOPE;
+'BEGIN'
+  'INTEGER' BASE;
+  'INTEGER' 'PROCEDURE' ADD BASE ('VALUE' 'INTEGER' X);
+  'BEGIN'
+    'ANSWER' (X + BASE);
+  'END';
+  BASE := 10;
+  'BEGIN'
+    'INTEGER' BASE, RESULT;
+    BASE := 100;
+    RESULT := ADD BASE(5);
+  'END';
+'END'

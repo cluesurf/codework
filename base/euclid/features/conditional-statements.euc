@@ -1,0 +1,17 @@
+type SignTag = packed array 1..4 of Char
+type SignLog = record
+  var entries: array 1..16 of SignTag
+  var count: SignedInt
+end record
+
+procedure RecordSign(n: SignedInt, var log: SignLog) =
+begin
+  log.count := log.count + 1
+  if n > 0 then
+    log.entries(log.count) := 'pos '
+  elsif n = 0 then
+    log.entries(log.count) := 'zero'
+  else
+    log.entries(log.count) := 'neg '
+  end if
+end RecordSign

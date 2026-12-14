@@ -1,0 +1,8 @@
+fun active_value() {
+    /* Outer comment block
+       /* Inner disabled expression: return 99; */
+       still inside the outer comment */
+    return 42;
+}
+
+$println(active_value().to_s());

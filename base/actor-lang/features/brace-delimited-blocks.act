@@ -1,0 +1,10 @@
+Def clamp(self, value, low, high)
+{
+  if value < low then
+    ^low;
+  endif;
+  if value > high then
+    ^high;
+  endif;
+  ^value;
+}

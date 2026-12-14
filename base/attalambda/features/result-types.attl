@@ -1,0 +1,12 @@
+#lang attalambda
+
+(def ok value = (lambda on-ok on-err (on-ok value)))
+(def err message = (lambda on-ok on-err (on-err message)))
+
+(def parse-port port =
+  (if (and (ge port 1) (le port 65535))
+      (ok port)
+      (err "invalid port")))
+
+(def good = (parse-port 8080)) ; Ok(8080)
+(def bad = (parse-port 0))     ; Err("invalid port")

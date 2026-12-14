@@ -1,0 +1,8 @@
+let findNick = (id: long) {
+    iff(id == 1, dynamic("ada"), dynamic(null))
+};
+let nickLength = (id: long) {
+    let nick = findNick(id);
+    iff(isnull(nick), 0, strlen(tostring(nick)))
+};
+print AdaLen = nickLength(1), MissingLen = nickLength(9)

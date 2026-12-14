@@ -1,0 +1,5 @@
+// Compose reusable pattern rules into higher-level text matchers
+digits = @{ ASCII_DIGIT+ }
+pair = { digits ~ "x" ~ digits }
+
+size_text = { SOI ~ "size " ~ pair ~ EOI }

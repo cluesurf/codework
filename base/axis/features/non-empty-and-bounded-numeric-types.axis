@@ -1,0 +1,10 @@
+SHAPE Percentage
+  value INT 0..100 REQUIRED
+
+FUNC scaleScore p Percentage -> INT
+  RETURN MUL p.value 10
+
+FLOW score_percent post /scale
+  LET valid Percentage value 85
+  # Percentage value 120 fails static and boundary validation
+  RETURN 200 scaleScore valid

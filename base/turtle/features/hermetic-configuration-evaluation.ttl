@@ -1,0 +1,9 @@
+@prefix cfg: <https://example.org/config/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Pure static RDF configuration graph with zero ambient clock or network reads
+cfg:serviceConfig a cfg:Service ;
+    cfg:host "api.local" ;
+    cfg:port 8080 ;
+    cfg:workers 4 ;
+    cfg:hermetic true .

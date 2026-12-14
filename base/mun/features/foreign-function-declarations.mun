@@ -1,0 +1,7 @@
+extern fn abs(value: i32) -> i32;
+
+pub fn main() -> bool {
+    let first = abs(-42);
+    let second = abs(17);
+    first == 42 && second == 17
+}

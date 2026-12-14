@@ -1,0 +1,5 @@
+// Optional ? rules return Option<Pair> so absence is checked statically
+city_code = { "BKY" }
+optional_city = { city_code? }
+
+lookup = { SOI ~ optional_city ~ EOI }

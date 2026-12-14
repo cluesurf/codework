@@ -1,0 +1,8 @@
+// Rule descriptions surface in hover info and diagnostics in Ohm editors
+Greeter {
+  Program = Greet
+  Greet (a greeting call)
+    = "greet" "(" Name ")"
+  Name (a quoted person name)
+    = "\"" letter+ "\""
+}

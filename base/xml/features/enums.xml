@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:simpleType name="TrafficLight">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Red"/>
+      <xs:enumeration value="Yellow"/>
+      <xs:enumeration value="Green"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="signal" type="TrafficLight"/>
+</xs:schema>

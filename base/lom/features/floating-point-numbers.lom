@@ -1,0 +1,10 @@
+fn circleArea(radius)
+    3.141592653589793 * radius * radius
+end
+
+fn main() -> Unit
+    let area = circleArea(2.5)
+    let posInf = 1.0 / 0.0
+    let notANum = 0.0 / 0.0
+    println([area, posInf, notANum != notANum])
+end

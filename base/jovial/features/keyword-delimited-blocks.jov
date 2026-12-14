@@ -1,0 +1,15 @@
+START
+  PROGRAM SIGN'CHECK;
+  BEGIN
+    PROC CLASSIFY'SIGN (N) C 8;
+    BEGIN
+      ITEM N S 32;
+      IF N > 0;
+        CLASSIFY'SIGN = 'positive';
+      ELSE IF N < 0;
+        CLASSIFY'SIGN = 'negative';
+      ELSE
+        CLASSIFY'SIGN = 'zero';
+    END
+  END
+TERM

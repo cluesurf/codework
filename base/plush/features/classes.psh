@@ -1,0 +1,15 @@
+class BankAccount {
+    init(self, owner, balance) {
+        self.owner = owner;
+        self.balance = balance;
+    }
+    deposit(self, amount) {
+        self.balance = self.balance + amount;
+        return self.balance;
+    }
+}
+
+let ada = BankAccount("Ada", 100);
+let lin = BankAccount("Lin", 100);
+ada.deposit(50);
+$println(ada.balance.to_s() + ", " + lin.balance.to_s());

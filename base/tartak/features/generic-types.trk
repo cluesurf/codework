@@ -1,0 +1,8 @@
+fn firstOrDefault<T>(items: T[], fallback: T): T =
+  match items {
+    [head, ..._] => head,
+    [] => fallback
+  }
+
+let numResult = firstOrDefault([10, 20], 0)
+let strResult = firstOrDefault([], "none")

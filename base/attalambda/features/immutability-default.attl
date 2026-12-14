@@ -1,0 +1,9 @@
+#lang attalambda
+
+(let base = 10
+  (let next = (add base 5)
+    ; Bindings are immutable by default; state advances via new bindings
+    (let counter-1 = (add 0 1)
+      (let counter-2 = (add counter-1 1)
+        (pair next counter-2)))))
+; evaluates to (15, 2) while base stays 10

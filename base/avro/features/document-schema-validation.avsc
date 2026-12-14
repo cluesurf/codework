@@ -1,0 +1,9 @@
+{
+  "type": "record",
+  "name": "Invoice",
+  "namespace": "billing",
+  "fields": [
+    { "name": "id", "type": "string" },
+    { "name": "items", "type": { "type": "array", "items": "double" } }
+  ]
+}

@@ -1,0 +1,7 @@
+; Unsigned 8-bit checked addition: Carry clear = sum in A, Carry set = overflow
+checked_add_u8:
+    add a, b
+    ret nc              ; no overflow: (200, 50) -> A = 250, C = 0
+    ld a, 0xFF          ; overflow sentinel for (250, 10) with C = 1
+    scf
+    ret

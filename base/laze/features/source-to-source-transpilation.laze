@@ -1,0 +1,8 @@
+# Transpiles to readable C via lazec.py before compiling with cc
+extern _printf
+
+fn greet(name: *u8) -> *u8
+  return "Hello, Ada!"
+
+fn main()
+  printf("%s\n", greet("Ada"))

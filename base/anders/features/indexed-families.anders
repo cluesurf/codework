@@ -1,0 +1,10 @@
+module indexed_families where
+
+data Nat : U := zero | succ (n : Nat)
+
+data Even : Nat -> U :=
+  | evZero : Even zero
+  | evStep (n : Nat) (e : Even n) : Even (succ (succ n))
+
+def evenFour : Even (succ (succ (succ (succ zero)))) :=
+  evStep (succ (succ zero)) (evStep zero evZero)

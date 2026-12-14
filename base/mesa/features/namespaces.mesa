@@ -1,0 +1,11 @@
+Csv: DEFINITIONS = BEGIN Format: PROCEDURE [x: STRING] RETURNS [STRING]; END.
+Tsv: DEFINITIONS = BEGIN Format: PROCEDURE [x: STRING] RETURNS [STRING]; END.
+
+NamespaceMain: PROGRAM IMPORTS Csv, Tsv =
+BEGIN
+  Main: PROCEDURE =
+  BEGIN
+    a: STRING <- Csv.Format["Ada"];
+    b: STRING <- Tsv.Format["Ada"];
+  END;
+END.

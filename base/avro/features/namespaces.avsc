@@ -1,0 +1,21 @@
+{
+  "protocol": "Formatters",
+  "types": [
+    {
+      "type": "record",
+      "name": "Record",
+      "namespace": "csv",
+      "fields": [{ "name": "line", "type": "string" }]
+    },
+    {
+      "type": "record",
+      "name": "Record",
+      "namespace": "tsv",
+      "fields": [{ "name": "line", "type": "string" }]
+    }
+  ],
+  "messages": {
+    "formatCsv": { "request": [{ "name": "x", "type": "csv.Record" }], "response": "string" },
+    "formatTsv": { "request": [{ "name": "x", "type": "tsv.Record" }], "response": "string" }
+  }
+}

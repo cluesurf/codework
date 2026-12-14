@@ -1,0 +1,9 @@
+fn appendValue(list: &mut List<Int>, item: Int) {
+    [list push: item];
+}
+
+fn main() {
+    let mut items = [1, 2, 3];
+    appendValue(&mut items, 9);
+    println(items.length);
+}

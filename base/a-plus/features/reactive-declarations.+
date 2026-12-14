@@ -1,0 +1,8 @@
+@ Reactive dependency recomputes automatically on dependency updates
+price := 10
+quantity := 3
+total: price * quantity
+before := total
+quantity := 5
+after := total
+(before; after)

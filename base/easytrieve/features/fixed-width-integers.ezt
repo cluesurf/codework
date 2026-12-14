@@ -1,0 +1,10 @@
+* Exact byte-width binary integer fields (1, 2, and 8 bytes)
+DEFINE WS-SMALL   W 1 B 0 VALUE 127
+DEFINE WS-PORT    W 2 U   VALUE 65535
+DEFINE WS-COUNTER W 8 B 0 VALUE 1000000000000
+
+JOB INPUT NULL
+  DISPLAY WS-SMALL ' (1 byte)'
+  DISPLAY WS-PORT ' (2 bytes)'
+  DISPLAY WS-COUNTER ' (8 bytes)'
+  STOP

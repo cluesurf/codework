@@ -1,0 +1,9 @@
+@differentiable
+fn cubic(x: scalar) -> scalar {
+    return x * x * x + 2.0 * x;
+}
+
+fn slope_at_three() -> scalar {
+    // Built-in automatic differentiation evaluates f'(3.0) = 29.0
+    return d_cubic(3.0, 1.0);
+}

@@ -1,0 +1,9 @@
+@ Quoted global names act as interned symbols in User RPL
+<<
+  'READY' 'LEFT' STO
+  'READY' 'RIGHT' STO
+  'PAUSED' 'OTHER' STO
+  LEFT RIGHT SAME @ 1 (true: identical symbol)
+  LEFT OTHER SAME @ 0 (false: distinct symbol)
+>>
+EVAL

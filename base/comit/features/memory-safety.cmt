@@ -1,0 +1,6 @@
+* Copy workspace slice onto shelf 1, read sum, then mutate safely
+START  $ = N5 + N10 + N15          // *Q1 0     SUM
+SUM    $ = SUM/.30                 // *WOT1 *   MUTATE
+MUTATE $ = N20 + N10 + N15         // *WOT1 *   DONE
+DONE   $ = 0                       //           *
+       END

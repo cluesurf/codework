@@ -1,0 +1,5 @@
+; Pure declarative syntax specification with zero I/O primitives
+normalize-name = *WSP clean-name *WSP
+clean-name     = 1*ALPHA
+WSP            = %x20 / %x09
+ALPHA          = %x41-5A / %x61-7A

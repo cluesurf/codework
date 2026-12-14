@@ -1,0 +1,16 @@
+{
+  "objscript": "0.2",
+  "description": "Inline test cases declared directly alongside add(a, b)",
+  "functions": {
+    "add": {
+      "params": { "a": "int", "b": "int" },
+      "returns": "int",
+      "body": [{ "return": { "op": "+", "left": { "ref": "a" }, "right": { "ref": "b" } } }]
+    }
+  },
+  "tests": [
+    { "name": "add_two_and_three", "call": "add", "args": { "a": 2, "b": 3 }, "expect": 5 }
+  ],
+  "returns": "int",
+  "body": [{ "return": { "call": "add", "args": { "a": 2, "b": 3 } } }]
+}

@@ -1,0 +1,11 @@
+// LabVIEW G Formula Node: record_sign(n, log) via if / else if / else
+int32 n = -3;
+int32 signCode;
+
+if (n > 0) {
+    signCode = 1;  // append "pos" to log
+} else if (n == 0) {
+    signCode = 0;  // append "zero" to log
+} else {
+    signCode = -1; // append "neg" to log
+}

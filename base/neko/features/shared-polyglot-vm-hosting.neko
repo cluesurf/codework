@@ -1,0 +1,7 @@
+// Load a Haxe-compiled .n module directly on the shared NekoVM heap without serialization.
+var haxe_mod = $loader.loadmodule("haxe_list", $loader);
+var list = haxe_mod.new_list();
+list.add("alpha");
+list.add("beta");
+
+$print(list.length, "\n");

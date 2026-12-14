@@ -1,0 +1,11 @@
+% Repeating X in a clause enforces equality across both tuple slots
+pair_input(1, 5, 5).
+pair_input(2, 5, 9).
+
+same_pair(Id, true) :-
+    pair_input(Id, X, X).
+same_pair(Id, false) :-
+    pair_input(Id, X, Y),
+    X != Y.
+
+?- same_pair(Id, Result).

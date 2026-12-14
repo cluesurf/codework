@@ -1,0 +1,6 @@
+app Messages
+When
+  scenario check_greeting() -> bool by=members
+    do
+      let greeting = "Hello, \"world\"\n"
+      return greeting.ends_with("\n")

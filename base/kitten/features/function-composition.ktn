@@ -1,0 +1,11 @@
+define increment (Int32 -> Int32):
+  (+ 1)
+
+define square (Int32 -> Int32):
+  dup (*)
+
+define increment_then_square (Int32 -> Int32):
+  increment square
+
+define main (-> +IO):
+  4 increment_then_square show say

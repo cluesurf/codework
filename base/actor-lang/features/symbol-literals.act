@@ -1,0 +1,7 @@
+Def symbolIdentity(self | left, right, other)
+{
+  left := #ready;
+  right := #ready;
+  other := #paused;
+  ^Array(left == right, left == other);
+}

@@ -1,0 +1,12 @@
+@namespace csv url("https://example.org/ns/csv");
+@namespace tsv url("https://example.org/ns/tsv");
+
+csv|format {
+  --delimiter: ",";
+  white-space: pre;
+}
+
+tsv|format {
+  --delimiter: "\09";
+  white-space: pre;
+}

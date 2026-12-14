@@ -1,0 +1,17 @@
+name: Report Pipeline
+on: workflow_dispatch
+jobs:
+  summary-json:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/summarize.py raw.csv > summary.json
+      - uses: actions/upload-artifact@v4
+        with: { name: summary, path: summary.json }
+  report-html:
+    needs: summary-json
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: summary }
+      - run: python3 scripts/render.py summary.json > report.html

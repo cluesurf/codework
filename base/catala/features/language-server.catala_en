@@ -1,0 +1,11 @@
+# Official LSP (`catala-lsp`) provides hover types and go-to-definition
+declaration greet_score content integer
+  depends on visitor_id content integer
+  equals visitor_id * 10
+
+declaration scope EditorHover:
+  input visitor_id content integer
+  output score content integer
+
+scope EditorHover:
+  definition score equals greet_score of visitor_id

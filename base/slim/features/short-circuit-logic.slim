@@ -1,0 +1,8 @@
+ruby:
+  probe_count = 0
+  safe_divides = ->(divisor, dividend) { divisor != 0 && (dividend % divisor == 0) }
+  probe_side_effect = -> { probe_count += 1; true }
+  div_result = safe_divides.call(0, 10)
+  or_result = true || probe_side_effect.call
+
+p = "div=#{div_result}, or=#{or_result}, probes=#{probe_count}"

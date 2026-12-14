@@ -1,0 +1,7 @@
+// LabVIEW G Block Diagram: strict Boolean wires (separate from numeric wires)
+Control(Bool) isReady = TRUE;
+Control(Bool) hasError = FALSE;
+
+// Wiring I32(1) into a Boolean And gate produces a compile-time broken wire
+Indicator(Bool) canRun  = And(isReady, Not(hasError)); // TRUE
+Indicator(Bool) blocked = Or(Not(isReady), hasError);  // FALSE

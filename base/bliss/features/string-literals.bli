@@ -1,0 +1,11 @@
+MODULE string_mod (IDENT = '1.0') =
+BEGIN
+  GLOBAL ROUTINE greeting_info =
+  BEGIN
+    BIND greeting = UPLIT(%ASCII 'Hello, "world"', %CHAR(10), %CHAR(0));
+    LOCAL len : INITIAL(15);
+    ! Check last character before NUL is line feed (10)
+    CH$RCHAR(CH$PLUS(greeting, .len - 1)) EQL 10
+  END;
+END
+ELUDOM

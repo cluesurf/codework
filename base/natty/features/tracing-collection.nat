@@ -1,0 +1,6 @@
+Axiom: edge(head, middle) and edge(middle, tail).
+Axiom: edge(orphanA, orphanB) and edge(orphanB, orphanA).
+Axiom: For all x, y, z, if edge(x, y) then reachable(x, y); if reachable(x, y) and edge(y, z) then reachable(x, z).
+
+Theorem: reachable(head, tail) and not reachable(head, orphanA).
+Proof: By reachability closure from head.

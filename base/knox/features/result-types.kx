@@ -1,0 +1,16 @@
+fn parsePort(text: string) -> Result<int, string> {
+  let port = match parse_int(text) {
+    Ok(value) => value,
+    Err(_) => return Err("invalid integer"),
+  };
+  if port < 1 || port > 65535 {
+    return Err("port out of range");
+  }
+  return Ok(port);
+}
+
+fn main() -> () {
+  print(parsePort("8080"));
+  print(parsePort("0"));
+  print(parsePort("abc"));
+}

@@ -1,0 +1,9 @@
+var user = {
+    name => "Ada",
+    role => "admin",
+    greet => function() {
+        return "Hello, " + this.name;
+    }
+};
+
+$print(user.greet(), "\n");

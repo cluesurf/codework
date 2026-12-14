@@ -1,0 +1,14 @@
+/* Conditional branches via postcss-conditionals */
+@define-mixin record-sign $n {
+  @if $n > 0 {
+    --sign-log: "pos";
+  } @else if $n == 0 {
+    --sign-log: "zero";
+  } @else {
+    --sign-log: "neg";
+  }
+}
+
+.sample-pos {
+  @mixin record-sign 7;
+}

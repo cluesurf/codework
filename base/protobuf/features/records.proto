@@ -1,0 +1,11 @@
+syntax = "proto3";
+package library.v1;
+
+message Book {
+  string title = 1;
+  uint32 pages = 2;
+}
+
+message BookSummary {
+  string formatted = 1;
+}

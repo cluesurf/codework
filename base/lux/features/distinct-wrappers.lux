@@ -1,0 +1,12 @@
+type Celsius = strict scalar;
+type Fahrenheit = strict scalar;
+
+fn is_boiling(temp: Celsius) -> bool {
+    return scalar(temp) >= 100.0;
+}
+
+fn test_water() -> bool {
+    let boiling: Celsius = Celsius(100.0);
+    // Raw 100.0 and Fahrenheit(100.0) are rejected at compile time
+    return is_boiling(boiling);
+}

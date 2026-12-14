@@ -1,0 +1,5 @@
+node order_summary(price, quantity: int) returns (total: int);
+let
+  -- Recomputes immediately: (10, 3) -> 30, then (10, 5) -> 50
+  total = price * quantity;
+tel

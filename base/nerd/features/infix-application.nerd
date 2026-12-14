@@ -1,0 +1,9 @@
+fn divides a b
+  ret b mod a eq zero
+done
+
+fn main
+  let check 3 divides 12
+  out check
+  out 12 mod 3 eq zero
+done

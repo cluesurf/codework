@@ -1,0 +1,15 @@
+{
+  "type": "record",
+  "name": "MoneyLedger",
+  "namespace": "finance",
+  "fields": [
+    {
+      "name": "subtotal",
+      "type": { "type": "bytes", "logicalType": "decimal", "precision": 6, "scale": 2 }
+    },
+    {
+      "name": "tax",
+      "type": { "type": "bytes", "logicalType": "decimal", "precision": 6, "scale": 2 }
+    }
+  ]
+}

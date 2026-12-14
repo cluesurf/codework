@@ -1,0 +1,14 @@
+{
+  "schema_version": "x07.x07ast@0.4.0",
+  "kind": "entry",
+  "world": "run-os-sandboxed",
+  "policy": { "fs_read": ["./config.json"], "net": [] },
+  "module_id": "main",
+  "imports": ["std.fs", "std.net"],
+  "decls": [],
+  "solve": [
+    "tuple",
+    ["std.fs.read_file", "./config.json"],
+    ["std.net.http_get", "https://example.com"]
+  ]
+}

@@ -1,0 +1,10 @@
+# IEEE-754 binary floating-point arithmetic and special values.
+define function circle_area taking radius as number returning number to (3.141592653589793 times radius times radius).
+
+let area be invoke circle_area to 2.5.
+let overflow be 1.0 divided by 0.0.
+let indeterminate be 0.0 divided by 0.0.
+
+assert area is greater than 19.63 and area is less than 19.64.
+assert overflow is infinite.
+assert indeterminate is not equal to indeterminate.

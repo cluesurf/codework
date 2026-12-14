@@ -1,0 +1,13 @@
+{
+  "schema_version": "x07.x07ast@0.4.0",
+  "kind": "entry",
+  "module_id": "main",
+  "imports": [],
+  "decls": [],
+  "solve": [
+    "begin",
+    ["let", "temp", 22],
+    ["let", "tier", ["if", [">=", "temp", 30], "hot", ["if", [">=", "temp", 15], "mild", "cold"]]],
+    "tier"
+  ]
+}

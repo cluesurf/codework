@@ -1,0 +1,10 @@
+type TrafficLight = (Red, Yellow, Green)
+
+function NextLight(light: TrafficLight) returns next: TrafficLight =
+begin
+  case light of
+    Red => next := Green
+    Yellow => next := Red
+    Green => next := Yellow
+  end case
+end NextLight

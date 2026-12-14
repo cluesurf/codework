@@ -1,0 +1,16 @@
+* DO UNTIL runs the body at least once so count_digits(0) yields 1
+DEFINE WS-N      W 4 B 0 VALUE 0
+DEFINE WS-DIGITS W 4 B 0 VALUE 0
+
+JOB INPUT NULL
+  PERFORM COUNT-DIGITS
+  DISPLAY WS-DIGITS
+  STOP
+
+COUNT-DIGITS. PROC
+  WS-DIGITS = 0
+  DO UNTIL WS-N = 0
+    WS-N = WS-N / 10
+    WS-DIGITS = WS-DIGITS + 1
+  END-DO
+END-PROC

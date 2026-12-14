@@ -1,0 +1,9 @@
+type ScoreGrading is NaturalNumber, String
+  opns
+    classifyScore : Nat -> String
+  eqns forall s : Nat ofsort String
+    classifyScore(100) = "perfect";
+    s >= 80 and s <= 99 => classifyScore(s) = "strong";
+    s >= 60 and s <= 79 => classifyScore(s) = "passing";
+    s < 60 => classifyScore(s) = "retry";
+endtype

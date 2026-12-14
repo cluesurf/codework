@@ -1,0 +1,9 @@
+Rem Embed 68000 machine code (ADD.L D1,D0 ; RTS) and invoke via Call
+Reserve As Work 10,8
+Code=Start(10)
+Doke Code,$D081 ' ADD.L D1,D0
+Doke Code+2,$4E75 ' RTS
+Dreg(0)=17 : Dreg(1)=25
+Call Code
+Print Dreg(0)
+Erase 10

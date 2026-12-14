@@ -1,0 +1,7 @@
+'CORAL' MACRO DEMO;
+'BEGIN'
+  'DEFINE' MAX VALUE(A, B) "('IF' (A) > (B) 'THEN' (A) 'ELSE' (B))";
+  'INTEGER' FIRST, SECOND;
+  FIRST := MAX VALUE(10, 25);
+  SECOND := MAX VALUE(3 + 4, 6);
+'END'

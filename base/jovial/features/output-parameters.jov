@@ -1,0 +1,20 @@
+START
+  PROGRAM PARSE'PORT;
+  BEGIN
+    PROC TRY'PARSE'PORT (TEXT : PORT) B;
+    BEGIN
+      ITEM TEXT C 4;
+      ITEM PORT S 32;
+      IF TEXT = '8080';
+      BEGIN
+        PORT = 8080;
+        TRY'PARSE'PORT = TRUE;
+      END
+      ELSE
+      BEGIN
+        PORT = 0;
+        TRY'PARSE'PORT = FALSE;
+      END
+    END
+  END
+TERM

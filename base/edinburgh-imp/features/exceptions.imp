@@ -1,0 +1,18 @@
+%begin
+  %integerfn parsePositive(%string(16) text)
+    %integer value
+    value = stoi(text)
+    %if value <= 0 %then %signal 9, 1
+    %result = value
+  %end
+
+  %integerfn safeParse(%string(16) text)
+    %on %event 9 %start
+      %result = 0
+    %finish
+    %result = parsePositive(text)
+  %end
+
+  write(safeParse("-4"), 1); write(safeParse("12"), 4)
+  newline
+%endofprogram

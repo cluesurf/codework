@@ -1,0 +1,6 @@
+fn main() {
+    let safe_sum: Option<u8> = (200 as u8).checked_add(50)
+    let overflow_sum: Option<u8> = (250 as u8).checked_add(10)
+    assert(safe_sum == Some(250))
+    assert(overflow_sum == None)
+}

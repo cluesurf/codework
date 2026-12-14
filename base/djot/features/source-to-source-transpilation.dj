@@ -1,0 +1,12 @@
+{#greet .transpile target="html"}
+# Greeting Module
+
+Function `greet(name: string): string` returns `"Hello, Ada!"`.
+
+``` ts
+function greet(name: string): string {
+  return `Hello, ${name}!`;
+}
+```
+
+Compiled with `djot greet.dj` into semantic HTML.

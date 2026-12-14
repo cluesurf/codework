@@ -1,0 +1,9 @@
+// Gooo receipt locks resolved choices alongside Go go.sum dependency checksums
+activity PinnedHelper(Integer) -> Integer
+  computes "return helper.Scale(input)"
+  assembling {
+    choice "helper-version" dependency_pin at "1"
+      intent "Pin helper-lib ^1.0 to locked receipt and verified SHA-256 digest."
+    case "4" -> "8"
+    attempts "1"
+}

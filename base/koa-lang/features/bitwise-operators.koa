@@ -1,0 +1,11 @@
+contract BitMask {
+  func computeMasks() int {
+    int maskA = 12
+    int maskB = 10
+    int bitAnd = maskA & maskB
+    int bitOr = maskA | maskB
+    int bitXor = maskA ^ maskB
+    int bitNot = (~maskA) & 15
+    return bitAnd + bitOr + bitXor + bitNot
+  }
+}

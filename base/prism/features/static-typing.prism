@@ -1,0 +1,10 @@
+dtmc
+
+const int unitPrice = 15;
+const int quantity = 3;
+formula lineTotal = unitPrice * quantity;
+
+module invoice
+  total : [0..100] init 0;
+  [] total = 0 -> (total' = lineTotal);
+endmodule

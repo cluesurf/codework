@@ -1,0 +1,9 @@
+let items = [3, -1, 4, -2, 5];
+let var total = 0;
+for (let var i = 0; i < items.len; ++i) {
+    if (items[i] < 0) {
+        continue;
+    }
+    total = total + items[i];
+}
+$println(total.to_s());

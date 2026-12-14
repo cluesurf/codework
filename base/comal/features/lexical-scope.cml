@@ -1,0 +1,11 @@
+0010 base := 10
+0020 PRINT caller
+0030 END
+0040 FUNC addBase(x) CLOSED
+0050   IMPORT base
+0060   RETURN x + base
+0070 ENDFUNC addBase
+0080 FUNC caller CLOSED
+0090   base := 100
+0100   RETURN addBase(5)
+0110 ENDFUNC caller

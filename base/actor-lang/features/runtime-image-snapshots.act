@@ -1,0 +1,6 @@
+/* Persist live global object state into an Actor .IMA workspace snapshot */
+SessionCounter := 42;
+snapshot("session.ima");
+
+/* After relaunching Actor with session.ima, SessionCounter reads 42 */
+print(SessionCounter);

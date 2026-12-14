@@ -1,0 +1,8 @@
+// Structural pattern matching over score bands using ordered choice
+ScoreClassifier {
+  Score
+    = "100" end       -- perfect
+    | "8".."9" digit  -- strong
+    | "6".."7" digit  -- passing
+    | digit+          -- retry
+}

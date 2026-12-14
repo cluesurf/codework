@@ -1,0 +1,16 @@
+// KDL Schema requiring invoice id (string) and one or more numeric items
+document {
+    node "invoice" {
+        prop "id" {
+            type "string"
+            min 1
+        }
+        children {
+            node "item" min=1 {
+                value {
+                    type "number"
+                }
+            }
+        }
+    }
+}

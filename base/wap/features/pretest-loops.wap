@@ -1,0 +1,12 @@
+// Pretest while loop checks n > 1 before entering the loop body
+halvings(n: int): int {
+  steps = 0
+  while n > 1 {
+    n = n / 2
+    steps += 1
+  }
+  steps
+}
+
+assert halvings(1) == 0
+assert halvings(8) == 3

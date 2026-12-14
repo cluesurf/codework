@@ -1,0 +1,21 @@
+openapi: 3.1.0
+info: { title: City Lookup API, version: 1.0.0 }
+paths:
+  /cities/{code}:
+    get:
+      operationId: findCity
+      parameters:
+        - name: code
+          in: path
+          required: true
+          schema: { type: string, examples: [BKY, ZZZ] }
+      responses:
+        "200":
+          description: Optional city with explicit nullability
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [city]
+                properties:
+                  city: { type: [string, "null"], default: unknown }

@@ -1,0 +1,6 @@
+// Embedded Rhyme query module invoked from a host C runtime
+export fn computeAnswer(): int {
+  6 * 7
+}
+// Host C invokes rhyme_eval("computeAnswer()") -> 42 and closes state
+computeAnswer()

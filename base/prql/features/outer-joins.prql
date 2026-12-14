@@ -1,0 +1,14 @@
+let departments = [
+  { department_id = 10, department_name = "Eng" },
+  { department_id = 20, department_name = "Ops" },
+  { department_id = 30, department_name = "Legal" },
+]
+let people = [
+  { id = 1, name = "Ada", department_id = 10 },
+  { id = 2, name = "Ben", department_id = 20 },
+]
+
+from departments
+join side:left people (==department_id)
+sort {departments.department_id}
+select { departments.department_name, employee = people.name }

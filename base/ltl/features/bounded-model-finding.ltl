@@ -1,0 +1,4 @@
+G (at_n0 -> X (at_n1 || at_n2))
+G (at_n1 -> X at_n2)
+G (at_n2 -> X at_n3)
+F (at_n0 && X (at_n1 && X (at_n2 && X at_n0)))

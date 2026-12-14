@@ -1,0 +1,10 @@
+View FormatIdView [
+    width = 260,
+    height = 48,
+
+    formatId(id: number | string): string {
+        return typeof id === "number" ? `#${id}` : `@${id}`
+    },
+
+    Text [ x = center, y = center, text = { `${formatId(42)} ${formatId("ada")}` } ]
+]

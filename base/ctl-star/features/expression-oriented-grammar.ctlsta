@@ -1,0 +1,6 @@
+-- Every CTL* formula is an expression evaluating directly to truth over states and paths
+A G (
+  (n % 2 = 0 -> label = even) &&
+  (n % 2 != 0 -> label = odd)
+)
+E F (label = even || label = odd)

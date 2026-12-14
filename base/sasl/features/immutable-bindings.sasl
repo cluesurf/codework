@@ -1,0 +1,6 @@
+|| Bindings cannot be reassigned once defined
+def port = 8080
+def nextPort = port + 1
+
+|| Rebinding port in the same scope is rejected statically
+(port, nextPort) ?

@@ -1,0 +1,9 @@
+\documentclass{article}
+\newcommand{\scale}{3}
+\newcommand{\mul}[2]{\the\numexpr #1 * #2\relax}
+\edef\quotedForm{\noexpand\mul{\scale}{\noexpand\x}}
+\newcommand{\x}{5}
+\begin{document}
+Form: \texttt{\meaning\quotedForm}\\
+Value: \quotedForm
+\end{document}

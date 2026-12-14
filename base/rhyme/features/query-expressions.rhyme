@@ -1,0 +1,9 @@
+// Filter Engineering employees, sort by salary descending, select names
+let employees = [
+  { name: "Ada", department: "Eng", salary: 140 },
+  { name: "Ben", department: "Ops", salary: 95 },
+  { name: "Cam", department: "Eng", salary: 110 }
+]
+let eng = array(if (employees.*i.department == "Eng") employees.*i)
+let ordered = sort(eng, (a, b) => b.salary - a.salary)
+array(ordered.*j.name)

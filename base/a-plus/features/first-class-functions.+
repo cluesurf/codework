@@ -1,0 +1,15 @@
+@ Store functions in a nested vector and apply them sequentially
+addOne{x}: x + 1
+square{x}: x * x
+ops := (<addOne; <square)
+applyAll{fns; start}: {
+  acc := start;
+  i := 0;
+  while (i < #fns) {
+    fn := >fns[i];
+    acc := fn{acc};
+    i := i + 1
+  };
+  acc
+}
+applyAll{ops; 3}

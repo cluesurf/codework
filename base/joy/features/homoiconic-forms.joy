@@ -1,0 +1,6 @@
+# Inspect the operator of [2 3 +], swap it for *, and execute to get 6
+DEFINE
+    replaceOp == reverse rest reverse [*] concat .
+
+[2 3 +] dup reverse first put newline
+replaceOp i .

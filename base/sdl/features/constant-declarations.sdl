@@ -1,0 +1,8 @@
+synonym MAX_RETRIES Integer = 3;
+
+procedure TotalAttempts;
+  fpar in extra Integer;
+  returns Integer;
+  start;
+    return MAX_RETRIES + extra;
+endprocedure TotalAttempts;

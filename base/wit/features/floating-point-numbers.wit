@@ -1,0 +1,10 @@
+package example:ieee754@0.1.0;
+
+interface math {
+  circle-area: func(radius: f64) -> f64;
+  inspect-specials: func(num: f64, den: f64) -> tuple<f64, bool>;
+}
+
+world float-service {
+  export math;
+}

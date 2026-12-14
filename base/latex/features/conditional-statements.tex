@@ -1,0 +1,18 @@
+\documentclass{article}
+\ExplSyntaxOn
+\clist_new:N \l_log_clist
+\NewDocumentCommand{\recordSign}{ m }
+  {
+    \int_compare:nNnTF { #1 } > { 0 }
+      { \clist_put_right:Nn \l_log_clist { pos } }
+      {
+        \int_compare:nNnTF { #1 } = { 0 }
+          { \clist_put_right:Nn \l_log_clist { zero } }
+          { \clist_put_right:Nn \l_log_clist { neg } }
+      }
+  }
+\NewDocumentCommand{\showLog}{}{\clist_use:Nn \l_log_clist {,~}}
+\ExplSyntaxOff
+\begin{document}
+\recordSign{4}\recordSign{0}\recordSign{-3}\showLog
+\end{document}

@@ -1,0 +1,4 @@
+#!/usr/bin/env expect
+set captured [exec echo hello]
+set greeting "Captured: $captured"
+puts $greeting

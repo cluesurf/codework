@@ -1,0 +1,10 @@
+services:
+  compute-net-total:
+    image: alpine:3.20
+    labels:
+      gross-amount: "120"
+      discount-amount: "25"
+    environment:
+      GROSS_AMOUNT: "120"
+      DISCOUNT_AMOUNT: "25"
+    command: ["sh", "-c", "echo $((GROSS_AMOUNT - DISCOUNT_AMOUNT))"]

@@ -1,0 +1,8 @@
+% Datalog rules are referentially transparent with zero side effects
+pair_nums(3, 4).
+
+square_sum(A, B, Sum) :-
+    pair_nums(A, B),
+    Sum = A * A + B * B.
+
+?- square_sum(3, 4, Sum).

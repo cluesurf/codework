@@ -1,0 +1,5 @@
+// Pest validates rules and builds static match tables at compile time
+number = @{ ASCII_DIGIT+ }
+factorial_const = { "factorial(" ~ number ~ ")" }
+
+program = { SOI ~ factorial_const ~ EOI }

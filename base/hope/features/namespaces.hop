@@ -1,0 +1,15 @@
+module csv;
+pub format;
+dec format : list char -> list char;
+--- format (x) <= x <> ",";
+end;
+
+module tsv;
+pub format;
+dec format : list char -> list char;
+--- format (x) <= x <> "\t";
+end;
+
+uses csv, tsv;
+dec main_output : list char # list char;
+--- main_output <= (csv$format ("item"), tsv$format ("item"));

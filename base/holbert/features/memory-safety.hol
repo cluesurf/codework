@@ -1,0 +1,11 @@
+-- Immutable value terms prevent aliasing and dangling references
+def sumList nil = 0
+def sumList (cons x xs) = x + sumList xs
+
+def baseVec = [10, 20, 30]
+def total = sumList baseVec
+def grown = append baseVec [40]
+
+theorem safe_sums:
+  |- total = 60 /\ sumList grown = 100
+  by conjI refl refl

@@ -1,0 +1,6 @@
+# Inline conditional expressions initialize an immutable binding directly.
+let temp be 22.
+let tier be if temp is at least 30 then "hot" else if temp is at least 15 then "mild" else "cold".
+
+assert tier is equal to "mild".
+print tier.

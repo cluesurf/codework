@@ -1,0 +1,13 @@
+dtmc
+
+module handshake
+  cycle : [0..3] init 0;
+  req   : bool init false;
+  ack   : bool init false;
+
+  [] cycle = 0 -> (req' = true) & (cycle' = 1);
+  [] cycle = 1 -> (req' = false) & (cycle' = 2);
+  [] cycle = 2 -> (ack' = true) & (cycle' = 3);
+endmodule
+
+// Paired PCTL/LTL property: P>=1 [ G (req => X X ack) ]

@@ -1,0 +1,6 @@
+fn makeAdder(step) {
+  return fn(x) -> x + step
+}
+
+let addFive = makeAdder(5)
+print(addFive(7))

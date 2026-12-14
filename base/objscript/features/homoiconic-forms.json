@@ -1,0 +1,13 @@
+{
+  "objscript": "0.2",
+  "description": "Code AST node is ordinary JSON data that can be inspected and rewritten",
+  "imports": { "eval_ast": "std/meta/eval" },
+  "returns": "json",
+  "body": [
+    { "let": "expr", "value": { "obj": { "op": "+", "left": 2, "right": 3 } } },
+    { "let": "head", "value": { "get": { "ref": "expr" }, "at": "op" } },
+    { "let": "rewritten", "value": { "call": "obj/set", "args": { "object": { "ref": "expr" }, "key": "op", "value": "*" } } },
+    { "let": "result", "value": { "call": "eval_ast", "args": { "node": { "ref": "rewritten" } } } },
+    { "return": { "obj": { "originalOp": { "ref": "head" }, "result": { "ref": "result" } } } }
+  ]
+}

@@ -1,0 +1,9 @@
+let makeAdder (step : Nat) : Nat -> Nat
+  makeAdder step => \ x => plus x step
+
+let addFive : Nat -> Nat
+  addFive => makeAdder 5
+
+let total : Nat
+  total => addFive 7
+-- total reduces to 12

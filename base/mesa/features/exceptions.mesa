@@ -1,0 +1,15 @@
+ExceptionDemo: PROGRAM =
+BEGIN
+  NonPositive: ERROR = CODE;
+
+  ParsePositive: PROCEDURE [value: INTEGER] RETURNS [INTEGER] =
+  BEGIN
+    IF value <= 0 THEN ERROR NonPositive;
+    RETURN [value];
+  END;
+
+  SafeParse: PUBLIC PROCEDURE [value: INTEGER] RETURNS [INTEGER] =
+  BEGIN
+    RETURN [ParsePositive[value] ! NonPositive => CONTINUE];
+  END;
+END.

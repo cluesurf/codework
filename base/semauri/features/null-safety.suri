@@ -1,0 +1,12 @@
+# Optional values must be checked or unwrapped with a fallback.
+define function find_city taking code as text returning optional text:
+  if code is equal to "BKY" then
+    return some "Berkeley".
+  end.
+  return none.
+end.
+
+let found be invoke find_city to "BKY" otherwise "unknown".
+let missing be invoke find_city to "ZZZ" otherwise "unknown".
+assert found is equal to "Berkeley".
+assert missing is equal to "unknown".

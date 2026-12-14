@@ -1,0 +1,13 @@
+# Sign Classification
+
+- Check input `n`
+  - When `n > 0`
+    - Return `"positive"`
+  - When `n == 0`
+    - Return `"zero"`
+  - Otherwise
+    - Return `"negative"`
+
+    function classifySign(n) {
+      return n > 0 ? "positive" : n < 0 ? "negative" : "zero";
+    }

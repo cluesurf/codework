@@ -1,0 +1,13 @@
+; Concatenate alphanumeric fields with the + string operator
+MAIN CONCAT_DEMO
+RECORD
+  FIRST     ,A10 ,'Ada'
+  LAST      ,A10 ,'Lovelace'
+  FULL_NAME ,A32
+PROC
+  OPEN(1, O, 'TT:')
+  FULL_NAME = %ATRIM(FIRST) + ' ' + %ATRIM(LAST)
+  WRITES(1, %ATRIM(FULL_NAME))
+  CLOSE 1
+  STOP
+END

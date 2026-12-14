@@ -1,0 +1,17 @@
+{
+  "objscript": "0.2",
+  "description": "Explicitly typed integer parameters and return signature checked before execution",
+  "functions": {
+    "lineTotal": {
+      "params": { "unitPrice": "int", "quantity": "int" },
+      "returns": "int",
+      "body": [
+        { "return": { "op": "*", "left": { "ref": "unitPrice" }, "right": { "ref": "quantity" } } }
+      ]
+    }
+  },
+  "returns": "int",
+  "body": [
+    { "return": { "call": "lineTotal", "args": { "unitPrice": 15, "quantity": 3 } } }
+  ]
+}

@@ -1,0 +1,16 @@
+View TracingGcDemo [
+    width = 260,
+    height = 48,
+
+    runGraph(): string {
+        const tail = { label: "tail", next: null as unknown }
+        const middle = { label: "middle", next: tail }
+        const head = { label: "head", next: middle }
+        const orphanA: { peer: unknown } = { peer: null }
+        const orphanB: { peer: unknown } = { peer: orphanA }
+        orphanA.peer = orphanB
+        return `${head.label}->${head.next.label}->${tail.label}`
+    },
+
+    Text [ x = center, y = center, text = { runGraph() } ]
+]

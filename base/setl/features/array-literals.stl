@@ -1,0 +1,5 @@
+program array_literals_demo;
+    primes := [2, 3, 5, 7, 11];
+    summary := [#primes, primes(1), primes(#primes)];
+    print(summary);  $ prints [5 2 11]
+end program array_literals_demo;

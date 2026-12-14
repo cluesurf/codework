@@ -1,0 +1,8 @@
+// Compiled with: dot -Tsvg greet.dot -o greet.svg
+digraph Greet {
+  rankdir=LR;
+  input [label="name: string"];
+  greet [shape=box, label="greet(name): string"];
+  output [label="\"Hello, Ada!\""];
+  input -> greet -> output;
+}

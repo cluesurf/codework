@@ -1,0 +1,7 @@
+import CompactStandardLibrary;
+
+type Percentage = Uint<0..100>;
+
+export pure circuit scaleScore(p: Percentage): Uint<0..1000> {
+  return (p * 10) as Uint<0..1000>;
+}

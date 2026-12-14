@@ -1,0 +1,8 @@
+{% assign untrusted = '<script>alert(1)</script>' %}
+{% assign raw_href = 'javascript:alert(1)' %}
+{% assign safe_href = '#' %}
+{% if raw_href contains 'https://' or raw_href contains 'http://' %}
+  {% assign safe_href = raw_href %}
+{% endif %}
+<p>{{ untrusted | escape }}</p>
+<a href="{{ safe_href | escape }}">Link</a>

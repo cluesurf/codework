@@ -1,0 +1,3 @@
+let nums = [1, 2, 3]
+let doubled = map(nums, (n) => n * 2)
+let total = fold(doubled, 0, (acc, n) => acc + n)

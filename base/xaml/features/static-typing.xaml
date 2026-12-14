@@ -1,0 +1,17 @@
+<UserControl
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:sys="clr-namespace:System;assembly=mscorlib"
+  xmlns:local="clr-namespace:StoreApp"
+  x:Class="StoreApp.OrderLineView"
+  x:DataType="local:OrderCalculator">
+  <UserControl.Resources>
+    <ObjectDataProvider x:Key="LineTotalResult" ObjectType="{x:Type local:OrderCalculator}" MethodName="LineTotal">
+      <ObjectDataProvider.MethodParameters>
+        <sys:Int32>15</sys:Int32>
+        <sys:Int32>3</sys:Int32>
+      </ObjectDataProvider.MethodParameters>
+    </ObjectDataProvider>
+  </UserControl.Resources>
+  <TextBlock Text="{Binding Source={StaticResource LineTotalResult}}" />
+</UserControl>

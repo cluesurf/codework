@@ -1,0 +1,5 @@
+Definition: For any string code, findCity(code) : Option String = Some("Berkeley") if code = "BKY" else None.
+Definition: For any optional string opt, withFallback(opt) : String = s if opt = Some(s) else "unknown".
+
+Theorem: withFallback(findCity("BKY")) = "Berkeley" and withFallback(findCity("ZZZ")) = "unknown".
+Proof: By case analysis on findCity.

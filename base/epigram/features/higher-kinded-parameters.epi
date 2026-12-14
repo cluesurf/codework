@@ -1,0 +1,11 @@
+data Functor (F : * -> *) : * where
+  mkFunctor (fmap : (A : *) -> (B : *) -> (A -> B) -> F A -> F B) : Functor F
+
+let mapMaybe (A : *) (B : *) (f : A -> B) (m : Maybe A) : Maybe B
+  mapMaybe A B f m <= case m {
+    mapMaybe A B f nothing => nothing
+    mapMaybe A B f (just a) => just (f a)
+  }
+
+let maybeFunctor : Functor Maybe
+  maybeFunctor => mkFunctor mapMaybe

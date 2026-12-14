@@ -1,0 +1,7 @@
+# Execute directly without precompilation via: ninja -f hello.ninja
+rule say_hello
+  command = printf 'Hello, Ada!\n'
+  description = HELLO
+
+build hello: say_hello
+default hello

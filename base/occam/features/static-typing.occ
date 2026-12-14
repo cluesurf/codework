@@ -1,0 +1,9 @@
+INT FUNCTION line.total (VAL INT unit.price, VAL INT quantity)
+  VALOF
+    SKIP
+    RESULT unit.price * quantity
+:
+
+PROC demo (INT total)
+  total := line.total (15, 3)
+:

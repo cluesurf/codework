@@ -1,0 +1,16 @@
+stages:
+  - sign
+
+record-sign:
+  stage: sign
+  variables:
+    N: "-3"
+  script:
+    - |
+      if [ "$N" -gt 0 ]; then
+        echo "pos"
+      elif [ "$N" -eq 0 ]; then
+        echo "zero"
+      else
+        echo "neg"
+      fi

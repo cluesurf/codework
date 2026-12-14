@@ -1,0 +1,8 @@
+#lang attalambda
+
+(def parity-label n =
+  (let label = (if (eq (mod n 2) 0) "even" "odd")
+    label))
+
+(def result = (parity-label 14))
+; result evaluates to "even"

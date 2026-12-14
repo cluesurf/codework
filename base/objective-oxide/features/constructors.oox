@@ -1,0 +1,19 @@
+class Rectangle {
+    var width: Int;
+    var height: Int;
+    var area: Int;
+
+    init width: Int height: Int {
+        if width <= 0 || height <= 0 {
+            panic("dimensions must be positive");
+        }
+        self.width = width;
+        self.height = height;
+        self.area = width * height;
+    }
+}
+
+fn main() {
+    let box = Rectangle width: 3 height: 6;
+    println(box.area);
+}

@@ -1,0 +1,10 @@
+# Bindings are immutable by default; state advances by deriving new values
+╭─ advanceCounter : I64 → I64
+╰─ let base = 10
+   in let next = base + 5
+   in let step1 = ₀ + 1
+   in let step2 = step1 + 1
+   in next + step2  # 17; plain bindings reject reassignment
+
+╭─ main : () → I64
+╰─ advanceCounter 0

@@ -1,0 +1,8 @@
+type Divisibility is NaturalNumber, Boolean
+  opns
+    _ divides _ : Nat, Nat -> Bool
+  eqns forall a, b : Nat ofsort Bool
+    a divides b = ((b mod a) eq 0);
+endtype
+
+(* Infix application: 3 divides 12 evaluates to true *)

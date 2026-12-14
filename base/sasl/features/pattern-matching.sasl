@@ -1,0 +1,8 @@
+|| Pattern matching combined with guard clauses
+def classifyScore 100 = "perfect"
+    classifyScore s =
+        s >= 80 -> "strong"
+        s >= 60 -> "passing"
+        "retry"
+
+(classifyScore 100, classifyScore 88, classifyScore 65, classifyScore 42) ?

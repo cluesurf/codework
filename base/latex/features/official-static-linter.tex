@@ -1,0 +1,10 @@
+% Checked with ChkTeX: chktex lint-demo.tex
+\documentclass{article}
+\newcount\temp \temp=5
+\newif\ifflag \flagtrue
+\newcommand{\checkFlag}{%
+  \ifflag true\else false\fi
+}
+\begin{document}
+\checkFlag
+\end{document}

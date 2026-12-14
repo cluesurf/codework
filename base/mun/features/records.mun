@@ -1,0 +1,13 @@
+pub struct(value) Book {
+    title: str,
+    pages: i64,
+}
+
+pub fn main() -> Book {
+    let book = Book {
+        title: "SICP",
+        pages: 657,
+    };
+    // Named field access: book.title -> "SICP", book.pages -> 657 ("SICP (657 pages)")
+    book
+}

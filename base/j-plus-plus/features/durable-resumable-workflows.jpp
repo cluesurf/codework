@@ -1,0 +1,16 @@
+import "../lib/outcome.jpp";
+budget {calls: 10, cost: 0.01, depth: 256};
+
+fn charge_and_ship(order_id, ledger) {
+    let step1 = if has(ledger, "step1") {
+        ledger.step1
+    } else {
+        "charged"
+    };
+    let step2 = "shipped";
+    {order: order_id, result: "${step1}->${step2}", replayed_step1: has(ledger, "step1")}
+}
+
+// Resume from checkpointed ledger after restart without re-running step 1.
+let checkpoint = {step1: "charged"};
+charge_and_ship("ord-42", checkpoint)

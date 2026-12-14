@@ -1,0 +1,12 @@
+\begin{schema}{SafeDiv}
+  a?, b?, res! : \num
+\where
+  b? \neq 0 \\
+  res! = a? \div b?
+\end{schema}
+\begin{circus}
+  \circprocess~Divider \circdef \circbegin
+    \circaction~Guarded \circdef \circval a, b : \num @ b \neq 0 \circguard SafeDiv \\
+    \circspot Guarded(20, 4)
+  \circend
+\end{circus}

@@ -1,0 +1,13 @@
+MODULE account
+VAR
+  balance : 0..100;
+  action  : {deposit, withdraw, idle};
+ASSIGN
+  init(balance) := 20;
+  next(balance) :=
+    case
+      action = deposit  & balance <= 90 : balance + 10;
+      action = withdraw & balance >= 10 : balance - 10;
+      TRUE                              : balance;
+    esac;
+INVARSPEC balance >= 0

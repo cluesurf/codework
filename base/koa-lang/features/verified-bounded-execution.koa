@@ -1,0 +1,12 @@
+contract PacketFilter {
+  // Static analyzer verifies bounded control flow with no unbounded loops
+  func checkHeader(version int, length int) bool {
+    if version != 4 {
+      return false
+    }
+    if length < 20 || length > 1500 {
+      return false
+    }
+    return true
+  }
+}

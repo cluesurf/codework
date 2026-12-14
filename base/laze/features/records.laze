@@ -1,0 +1,9 @@
+extern _printf
+
+struct Book
+  title: *u8
+  pages: i32
+
+fn main()
+  book := Book { title: "SICP", pages: 657 }
+  printf("%s (%d pages)\n", book.title, book.pages)

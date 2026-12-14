@@ -1,0 +1,5 @@
+node running_total(input: int) returns (total: int);
+let
+  -- For input [2, 5, 3], produces [2, 7, 10]
+  total = input -> (pre(total) + input);
+tel

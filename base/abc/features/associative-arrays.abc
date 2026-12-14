@@ -1,0 +1,4 @@
+\ Tables index arbitrary values by text keys
+PUT {["ada"]: 95; ["lin"]: 88; ["sam"]: 91} IN scores
+PUT 92 IN scores["lin"]
+WRITE scores["lin"] /

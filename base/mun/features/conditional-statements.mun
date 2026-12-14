@@ -1,0 +1,21 @@
+pub struct(gc) SignLog {
+    last: str,
+    entries: i64,
+}
+
+pub fn record_sign(n: i64, log: SignLog) {
+    if n > 0 {
+        log.last = "pos";
+    } else if n == 0 {
+        log.last = "zero";
+    } else {
+        log.last = "neg";
+    }
+    log.entries += 1;
+}
+
+pub fn main() -> str {
+    let log = SignLog { last: "", entries: 0 };
+    record_sign(-7, log);
+    log.last
+}

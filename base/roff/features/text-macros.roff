@@ -1,0 +1,9 @@
+.\" Pre-parse macro selecting the larger of two expressions
+.de MAX_VALUE
+.ie (\\$1 > \\$2) .nr max_res (\\$1)
+.el .nr max_res (\\$2)
+\\n[max_res]
+.br
+..
+.MAX_VALUE 10 25
+.MAX_VALUE 3+4 6

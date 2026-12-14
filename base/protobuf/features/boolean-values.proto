@@ -1,0 +1,7 @@
+syntax = "proto2";
+package flags.v1;
+
+message Readiness {
+  optional bool is_ready = 1 [default = true];
+  optional bool has_error = 2 [default = false];
+}

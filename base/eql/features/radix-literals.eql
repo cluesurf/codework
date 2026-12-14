@@ -1,0 +1,5 @@
+-- Hexadecimal block and address literals alongside decimal values
+GET number, hash, miner
+FROM block 0x2A
+ON eth
+WHERE number = 42;

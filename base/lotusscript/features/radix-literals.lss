@@ -1,0 +1,12 @@
+Option Public
+Option Declare
+
+Sub VerifyRadix()
+  Dim binVal As Integer
+  Dim octVal As Integer
+  Dim hexVal As Integer
+  binVal = &B101010
+  octVal = &O52
+  hexVal = &H2A
+  Print (binVal = 42 And octVal = 42 And hexVal = 42)
+End Sub

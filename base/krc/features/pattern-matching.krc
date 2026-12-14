@@ -1,0 +1,6 @@
+classifyScore 100 = "perfect"
+classifyScore n = "strong", n >= 80 & n <= 99
+classifyScore n = "passing", n >= 60 & n <= 79
+classifyScore n = "retry"
+
+results = [classifyScore 100, classifyScore 88, classifyScore 65, classifyScore 42]

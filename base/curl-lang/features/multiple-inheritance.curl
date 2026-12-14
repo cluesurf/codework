@@ -1,0 +1,14 @@
+{curl 8.0 applet}
+
+{define-class public open Printable
+    {method public {print-label}:String {return "label"}}
+}
+{define-class public open Serializable
+    {method public {to-bytes}:{Array-of uint8}
+        {return {{Array-of uint8} 1, 2}}
+    }
+}
+{define-class public Document {inherits Printable, Serializable}}
+
+{let doc = {Document}}
+{text {value {doc.print-label}} ({value {doc.to-bytes}.size})}

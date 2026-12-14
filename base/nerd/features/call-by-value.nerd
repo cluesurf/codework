@@ -1,0 +1,11 @@
+fn addTenLocally amount
+  set amount amount plus 10
+  ret amount
+done
+
+fn main
+  let price 50
+  let updated call addTenLocally price
+  out updated
+  out price
+done

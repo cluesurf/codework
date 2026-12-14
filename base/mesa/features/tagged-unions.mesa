@@ -1,0 +1,17 @@
+VariantDemo: PROGRAM =
+BEGIN
+  ShapeKind: TYPE = {circle, rect};
+  Shape: TYPE = RECORD [
+    body: SELECT tag: ShapeKind FROM
+      circle => [radius: REAL],
+      rect => [width, height: REAL],
+    ENDCASE];
+
+  Area: PUBLIC PROCEDURE [s: Shape] RETURNS [REAL] =
+  BEGIN
+    WITH s SELECT FROM
+      circle => RETURN [3.14159265 * radius * radius];
+      rect => RETURN [width * height];
+    ENDCASE;
+  END;
+END.

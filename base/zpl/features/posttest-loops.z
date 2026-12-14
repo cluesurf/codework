@@ -1,0 +1,17 @@
+program posttest_loops;
+
+procedure count_digits(n : integer) : integer;
+var
+  digits : integer = 0;
+begin
+  repeat
+    n := n / 10;
+    digits := digits + 1;
+  until n = 0;
+  return digits;
+end;
+
+procedure posttest_loops();
+begin
+  writeln(count_digits(0), " ", count_digits(4096));
+end;

@@ -1,0 +1,7 @@
+{% assign radius = 2.5 %}
+{% assign pi = 3.141592653589793 %}
+{% assign area = pi | times: radius | times: radius %}
+area={{ area }}
+{% assign inf = 1.0 | divided_by: 0.0 %}
+{% assign nan_val = 0.0 | divided_by: 0.0 %}
+inf={{ inf }} nan_self_eq={% if nan_val == nan_val %}true{% else %}false{% endif %}

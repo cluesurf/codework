@@ -1,0 +1,18 @@
+\documentclass{article}
+\ExplSyntaxOn
+\tl_set:Nn \l_expr_tl { ((a + 0) + (0 + b)) + 0 }
+\tl_new:N \l_prev_tl
+\bool_until_do:nn { \tl_if_eq_p:NN \l_expr_tl \l_prev_tl }
+  {
+    \tl_set_eq:NN \l_prev_tl \l_expr_tl
+    \tl_replace_all:Nnn \l_expr_tl { + 0 } { }
+    \tl_replace_all:Nnn \l_expr_tl { 0 + } { }
+    \tl_replace_all:Nnn \l_expr_tl { (a) } { a }
+    \tl_replace_all:Nnn \l_expr_tl { (b) } { b }
+    \tl_replace_all:Nnn \l_expr_tl { (a + b) } { a + b }
+  }
+\NewDocumentCommand{\simplified}{}{\tl_use:N \l_expr_tl}
+\ExplSyntaxOff
+\begin{document}
+\simplified
+\end{document}

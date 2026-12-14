@@ -1,0 +1,10 @@
+fn make_book(title, pages) {
+    {title: title, pages: pages}
+}
+
+fn summarize(book) {
+    "${book.title} (${book.pages} pages)"
+}
+
+let sicp = make_book("SICP", 657);
+{summary: summarize(sicp)}

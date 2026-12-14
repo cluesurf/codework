@@ -1,0 +1,11 @@
+# Plan-wide units enforce consistent physical dimensions across geometry
+plan "Metric Pavilion" {
+  units mm
+  grid 100
+  scale 1:100
+  north up
+
+  wall exterior thickness 250 { (0,0) (10000,0) (10000,6000) (0,6000) close }
+  room id=r_track at (0,0) size 10000x6000 label "10m Span" uses gallery
+  dim (0,6200)->(10000,6200) offset 500 text "10000 mm"
+}

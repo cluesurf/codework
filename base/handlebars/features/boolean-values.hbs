@@ -1,0 +1,8 @@
+<dl>
+  <dt>ready and ok</dt>
+  <dd>{{#if (and isReady (not hasError))}}true{{else}}false{{/if}}</dd>
+  <dt>not ready or error</dt>
+  <dd>{{#if (or (not isReady) hasError)}}true{{else}}false{{/if}}</dd>
+  <dt>strict boolean check</dt>
+  <dd>{{#if (eq flag true)}}true{{else}}false{{/if}}</dd>
+</dl>

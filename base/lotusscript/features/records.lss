@@ -1,0 +1,18 @@
+Option Public
+Option Declare
+
+Type Book
+  title As String
+  pages As Long
+End Type
+
+Function FormatBook(item As Book) As String
+  FormatBook = item.title & " (" & Cstr(item.pages) & " pages)"
+End Function
+
+Sub Initialize
+  Dim b As Book
+  b.title = "SICP"
+  b.pages = 657
+  Print FormatBook(b)
+End Sub

@@ -1,0 +1,12 @@
+(: JSONiq provides the dedicated JSON null literal distinct from "" and 0 :)
+declare function local:display-name($nickname) as string {
+  if ($nickname instance of null) then "guest"
+  else string($nickname)
+};
+
+let $nickname := null
+return [
+  local:display-name($nickname),
+  local:display-name(""),
+  local:display-name(0)
+]

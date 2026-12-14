@@ -1,0 +1,3 @@
+// Pure FilterQL expressions have zero clock, filesystem, or env primitives
+trim(name) == "Ada"
+  and lower(trim(" Ada ")) == "ada"

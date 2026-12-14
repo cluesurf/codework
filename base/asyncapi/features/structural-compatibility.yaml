@@ -1,0 +1,14 @@
+asyncapi: 3.0.0
+info:
+  title: Label Events
+  version: 1.0.0
+components:
+  schemas:
+    Labeled:
+      type: object
+      required: [label]
+      additionalProperties: true
+      properties:
+        label: { type: string }
+      examples:
+        - { label: Tea, price: 5 }

@@ -1,0 +1,16 @@
+BEGIN "posttest"
+  INTEGER PROCEDURE countDigits(INTEGER n);
+  BEGIN
+    INTEGER digits;
+    digits <- 0;
+    DO
+    BEGIN
+      n <- n DIV 10;
+      digits <- digits + 1;
+    END
+    UNTIL n = 0;
+    RETURN(digits);
+  END;
+
+  PRINT(countDigits(0), " ", countDigits(4096), '15&'12);
+END "posttest";

@@ -1,0 +1,20 @@
+type Member {
+  name: String!
+  email: String!
+}
+
+type Department {
+  id: Int!
+  name: String!
+  budget: Int!
+  members: [Member!]!
+}
+
+query DepartmentNames {
+  department(id: 10) {
+    name
+    members {
+      name
+    }
+  }
+}

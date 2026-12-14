@@ -1,0 +1,13 @@
+#lang attalambda
+
+(def add-one x = (add x 1))
+(def square x = (mul x x))
+
+(def apply-all fns value =
+  (list-case fns
+    value
+    (lambda head tail (apply-all tail (head value)))))
+
+(def ops = (cons add-one (cons square NIL)))
+(def result = (apply-all ops 3))
+; transforms 3 -> 4 -> 16

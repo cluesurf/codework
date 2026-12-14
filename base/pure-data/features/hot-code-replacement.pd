@@ -1,0 +1,11 @@
+#N canvas 100 100 500 300 12;
+#X obj 40 30 value count;
+#X msg 40 80 5;
+#X obj 40 130 r step_request;
+#X obj 40 180 + 10;
+#X obj 40 230 print next_count;
+#X text 180 180 Live-editing + 1 to + 10 keeps stored value count = 5;
+#X connect 1 0 0 0;
+#X connect 2 0 0 0;
+#X connect 0 0 3 0;
+#X connect 3 0 4 0;

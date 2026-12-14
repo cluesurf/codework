@@ -1,0 +1,16 @@
+:: Classical Mizar propositions are proof-irrelevant formulas
+environ
+ vocabularies XBOOLE_0, TARSKI;
+ notations TARSKI;
+
+begin
+
+scheme ProofIrrelevance { P[] }:
+  for A being set st P[] holds A = A
+provided
+  A1: P[]
+proof
+  let A be set;
+  assume P[];
+  thus A = A;
+end;

@@ -1,0 +1,9 @@
+* Full-line comment above the DoubleValue declaration
+DoubleValue {
+    s.N = <Mul s.N 2>; /* trailing comment explaining multiplication by 2 */
+}
+
+* Entry point printing DoubleValue(21)
+$ENTRY Go {
+    = <Prout <DoubleValue 21>>;
+}

@@ -1,0 +1,7 @@
+{{#*inline "compute-net-total"}}
+  {{subtract gross-amount discount-amount}}
+{{/inline}}
+
+<p class="net-total">
+  {{> compute-net-total gross-amount=gross-amount discount-amount=discount-amount}}
+</p>

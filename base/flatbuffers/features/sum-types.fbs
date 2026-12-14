@@ -1,0 +1,18 @@
+namespace Geometry;
+
+table Circle {
+  radius: float64;
+}
+
+table Rectangle {
+  width: float64;
+  height: float64;
+}
+
+union Shape { Circle, Rectangle }
+
+table AreaRequest {
+  shape: Shape;
+}
+
+root_type AreaRequest;

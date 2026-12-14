@@ -1,0 +1,8 @@
+let sumDoubled (xs : List Nat) : Nat
+  sumDoubled xs <= rec xs {
+    sumDoubled nil => zero
+    sumDoubled (cons x rest) => plus (mult 2 x) (sumDoubled rest)
+  }
+
+-- Element and accumulator types are inferred from constructors
+let total => sumDoubled (cons 1 (cons 2 (cons 3 nil)))

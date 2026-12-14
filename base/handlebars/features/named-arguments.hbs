@@ -1,0 +1,7 @@
+{{#*inline "connect"}}
+  {{#if tls}}https{{else}}http{{/if}}://{{host}}:{{port}}
+{{/inline}}
+
+<a href="{{> connect tls=true port=443 host="example.com"}}">
+  {{> connect tls=true port=443 host="example.com"}}
+</a>

@@ -1,0 +1,11 @@
+@startuml
+!$isReady = %true()
+!$hasError = %false()
+!$canRun = $isReady && %not($hasError)
+!$blocked = %not($isReady) || $hasError
+
+note as Flags
+  isReady && !hasError = $canRun
+  !isReady || hasError = $blocked
+end note
+@enduml

@@ -1,0 +1,8 @@
+BEGIN "fixed_widths"
+  INTEGER small, port;
+  LONG INTEGER counter;
+  small <- 127;             ! 8-bit signed range (1 byte);
+  port <- 65535;            ! 16-bit unsigned range (2 bytes);
+  counter <- 1000000000000; ! 72-bit double-word integer storage;
+  PRINT("small=", small, " port=", port, " counter=", counter, '15&'12);
+END "fixed_widths";

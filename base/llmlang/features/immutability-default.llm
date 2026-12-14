@@ -1,0 +1,8 @@
+// Plain bindings are immutable by default; ~ grants explicit mutation
+: main
+    = base 10
+    = next + $ base 5
+    = counter 0
+    . @ inc ~ counter
+    . @ inc ~ counter
+    + > next > counter

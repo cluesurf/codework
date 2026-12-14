@@ -1,0 +1,8 @@
+Prefix(:=<https://example.org/text#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(<https://example.org/text>
+  Declaration(DataProperty(:greeting))
+  Declaration(NamedIndividual(:Banner))
+  DataPropertyAssertion(:greeting :Banner "Hello, \"world\"\n"^^xsd:string)
+)

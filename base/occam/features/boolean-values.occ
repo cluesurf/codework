@@ -1,0 +1,7 @@
+BOOL, BOOL FUNCTION check.flags ()
+  VAL BOOL is.ready IS TRUE:
+  VAL BOOL has.error IS FALSE:
+  VALOF
+    SKIP
+    RESULT is.ready AND (NOT has.error), (NOT is.ready) OR has.error
+:

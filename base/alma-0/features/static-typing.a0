@@ -1,0 +1,12 @@
+MODULE StaticTyping;
+PROCEDURE LineTotal(unitPrice, quantity: INTEGER): INTEGER;
+BEGIN
+  RETURN unitPrice * quantity
+END LineTotal;
+VAR
+  total: INTEGER;
+BEGIN
+  total := LineTotal(15, 3);
+  WRITE(total);
+  WRITELN
+END StaticTyping.

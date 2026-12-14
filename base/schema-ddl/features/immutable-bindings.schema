@@ -1,0 +1,10 @@
+package network
+
+const Port = 8080
+const NextPort = 8081
+
+type Endpoint
+{
+    port      uint16 | min = Port, max = Port
+    next_port uint16 | min = NextPort, max = NextPort
+}

@@ -1,0 +1,9 @@
+package example:shared@0.1.0;
+
+interface greetings {
+  greet: func(name: string) -> string;
+}
+
+world multi-target {
+  export greetings;
+}

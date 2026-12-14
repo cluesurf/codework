@@ -1,0 +1,10 @@
+table ledger {
+  id: int primary_key
+  amount: int
+}
+
+query read_then_append(next_amount: int) {
+  let total = (from ledger select sum(amount))
+  insert into ledger { amount: next_amount }
+  select total
+}

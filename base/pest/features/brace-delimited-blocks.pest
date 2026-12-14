@@ -1,0 +1,12 @@
+// Every pest rule body is delimited by explicit curly braces
+number = @{ "-"? ~ ASCII_DIGIT+ }
+
+clamp_call = {
+    "clamp(" ~ number ~ "," ~ number ~ "," ~ number ~ ")"
+}
+
+bounds_branch = {
+    "low" | "high" | "value"
+}
+
+program = { SOI ~ clamp_call ~ EOI }

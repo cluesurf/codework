@@ -1,0 +1,6 @@
+fn apply_twice(op, value) {
+    return op(op(value))
+}
+
+result = apply_twice(fn(x) { return x + 3 }, 4)
+print(result)

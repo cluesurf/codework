@@ -1,0 +1,11 @@
+package example:collections@0.1.0;
+
+interface lookup {
+  first-int: func(items: list<s32>) -> option<s32>;
+  first-or-default-int: func(items: list<s32>, fallback: s32) -> s32;
+  first-or-default-string: func(items: list<string>, fallback: string) -> string;
+}
+
+world app {
+  export lookup;
+}

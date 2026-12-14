@@ -1,0 +1,11 @@
+Prefix(:=<https://example.org/flags#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(<https://example.org/flags>
+  Declaration(DataProperty(:isReady))
+  Declaration(DataProperty(:hasError))
+  DataPropertyRange(:isReady xsd:boolean)
+  DataPropertyRange(:hasError xsd:boolean)
+  DataPropertyAssertion(:isReady :System "true"^^xsd:boolean)
+  DataPropertyAssertion(:hasError :System "false"^^xsd:boolean)
+)

@@ -1,0 +1,9 @@
+# GraphQL block strings strip common leading indentation while keeping relative indent.
+type Query {
+  poem(
+    lines: String! = """
+      first
+        second
+    """
+  ): String!
+}

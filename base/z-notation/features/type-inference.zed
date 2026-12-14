@@ -1,0 +1,10 @@
+\begin{zed}
+  doubledSum ==
+    \LET xs == \langle 1, 2, 3 \rangle @
+      \LET doubled == \lambda i : 1 \upto \# xs @ 2 * xs(i) @
+        sumSeq(doubled)
+\end{zed}
+
+\begin{zed}
+  \vdash? doubledSum = 12
+\end{zed}

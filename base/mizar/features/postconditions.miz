@@ -1,0 +1,23 @@
+:: Verified postcondition ensuring result >= 0 and result = x or -x
+environ
+ vocabularies NUMBERS, INT_1, XXREAL_0, ARYTM_1;
+ notations INT_1, XXREAL_0;
+ requirements NUMERALS, REAL, ARITHM;
+
+begin
+
+theorem AbsPostcondition:
+  for x being Integer ex result being Integer st
+    result >= 0 & (result = x or result = -x)
+proof
+  let x be Integer;
+  per cases;
+  suppose x >= 0;
+    take x;
+    thus thesis;
+  end;
+  suppose x < 0;
+    take -x;
+    thus thesis;
+  end;
+end;

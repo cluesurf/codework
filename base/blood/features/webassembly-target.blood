@@ -1,0 +1,5 @@
+// Compile to WebAssembly: blood build --target wasm32 add.blood -o add.wasm
+#[export("add")]
+pub fn add(a: i32, b: i32) -> i32 needs {} {
+    a + b
+}

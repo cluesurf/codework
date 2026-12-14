@@ -1,0 +1,11 @@
+// Omitted fields inherit their declared defaults on construction
+class ServerOptions {
+  host: text = "localhost"
+  port: int = 8080
+  tls: bool = false
+}
+
+options = ServerOptions { port: 9000 }
+assert options.host == "localhost"
+assert options.port == 9000
+assert options.tls == false

@@ -1,0 +1,16 @@
+defstruct(node(id, next))$
+
+build_graph() := block(
+    [tail, middle, head, orphan_a, orphan_b],
+    tail : new(node(3, false)),
+    middle : new(node(2, tail)),
+    head : new(node(1, middle)),
+    orphan_a : new(node(10, false)),
+    orphan_b : new(node(11, orphan_a)),
+    orphan_a@next : orphan_b,
+    head
+);
+
+reachable : build_graph()$
+/* Underlying Common Lisp tracing GC reclaims unreachable orphan cycles */
+disp(reachable@id, reachable@next@id);

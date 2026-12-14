@@ -1,0 +1,8 @@
+BEGIN "constants"
+  DEFINE MAX_RETRIES = "3";
+
+  INTEGER PROCEDURE totalAttempts(INTEGER extra);
+    RETURN(MAX_RETRIES + extra);
+
+  PRINT(totalAttempts(2), '15&'12);
+END "constants";

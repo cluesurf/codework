@@ -1,0 +1,6 @@
+# Runtime value tags allow rebinding slot from integer to text
+node DynamicSlot
+  slot = 10
+  output numericSum = slot + 5
+  rebind slot = "ten"
+  output textLength = length(slot)

@@ -1,0 +1,14 @@
+namespace scoping
+
+const base = 10
+
+fun addBase(x: int) -> int:
+    return x + base
+
+fun runCaller() -> int:
+    var base = 100
+    return addBase(5)
+
+mcfun main:
+    var #value = runCaller()
+    /tellraw @a {{text(#value)}}

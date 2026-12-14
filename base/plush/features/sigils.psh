@@ -1,0 +1,11 @@
+// Plush uses the $ sigil to identify built-in host functions.
+fun total_items() {
+    let count = 2;
+    let scores = [10, 20];
+    let meta = { active: 1 };
+    let sum = count + scores.len;
+    $println("active=" + meta.active.to_s() + " total=" + sum.to_s());
+    return sum;
+}
+
+total_items();

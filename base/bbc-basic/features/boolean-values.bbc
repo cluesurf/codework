@@ -1,0 +1,5 @@
+isReady% = TRUE
+hasError% = FALSE
+PRINT (isReady% AND NOT hasError%)
+PRINT (NOT isReady% OR hasError%)
+IF 1 THEN PRINT "Non-zero integers are truthy in BBC BASIC"

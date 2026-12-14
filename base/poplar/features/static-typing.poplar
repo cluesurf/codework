@@ -1,0 +1,8 @@
+namespace billing
+
+fun lineTotal(unitPrice: int, quantity: int) -> int:
+    return unitPrice * quantity
+
+mcfun main:
+    var #total: int = lineTotal(15, 3)
+    /tellraw @a {{text(#total)}}

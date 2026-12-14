@@ -1,0 +1,8 @@
+BEGIN "static_types"
+  INTEGER PROCEDURE lineTotal(INTEGER unitPrice, quantity);
+    RETURN(unitPrice * quantity);
+
+  INTEGER total;
+  total <- lineTotal(15, 3);
+  PRINT(total, '15&'12);
+END "static_types";

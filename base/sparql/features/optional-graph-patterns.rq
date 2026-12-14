@@ -1,0 +1,7 @@
+PREFIX : <http://example.org/>
+SELECT ?person ?email WHERE {
+  ?person a :Person .
+  OPTIONAL {
+    ?person :email ?email .
+  }
+}

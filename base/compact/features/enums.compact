@@ -1,0 +1,13 @@
+import CompactStandardLibrary;
+
+enum TrafficLight { Red, Yellow, Green }
+
+export pure circuit nextLight(light: TrafficLight): TrafficLight {
+  if (light == TrafficLight.Red) {
+    return TrafficLight.Green;
+  } else if (light == TrafficLight.Green) {
+    return TrafficLight.Yellow;
+  } else {
+    return TrafficLight.Red;
+  }
+}

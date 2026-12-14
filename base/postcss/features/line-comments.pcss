@@ -1,0 +1,10 @@
+// PostCSS with postcss-scss supports single-line comments
+// Compute twice a numeric value via custom property and calc()
+:root {
+  --input-n: 6;
+  --double-value: calc(var(--input-n) * 2); // multiply n by 2
+}
+
+.scaled-box {
+  width: calc(var(--double-value) * 1rem);
+}

@@ -1,0 +1,8 @@
+# Pure functions declare no host capabilities and cannot read clock, env, or disk.
+define function normalize_name taking raw as text returning text:
+  return trim of raw.
+end.
+
+let clean be invoke normalize_name to " Ada ".
+assert clean is equal to "Ada".
+# Verify with `semauri effects zero-ambient-i-o-purity.suri` -> zero host effects required.

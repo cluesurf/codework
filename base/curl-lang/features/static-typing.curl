@@ -1,0 +1,8 @@
+{curl 8.0 applet}
+
+{define-proc {line-total unit-price:int, quantity:int}:int
+    {return unit-price * quantity}
+}
+
+{let total:int = {line-total 15, 3}}
+{value total}

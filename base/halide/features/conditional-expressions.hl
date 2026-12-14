@@ -1,0 +1,12 @@
+#include "Halide.h"
+#include <string>
+using namespace Halide;
+
+std::string temp_tier(int temp) {
+    const std::string tier = (temp >= 30) ? "hot" : (temp >= 15 ? "mild" : "cold");
+    return tier;
+}
+
+Expr temp_tier_code(Expr temp) {
+    return select(temp >= 30, 2, temp >= 15, 1, 0);
+}

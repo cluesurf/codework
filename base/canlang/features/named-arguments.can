@@ -1,0 +1,9 @@
+app Endpoints
+When
+  scenario connect(host: text, port: int, tls: bool) -> text by=members
+    do
+      let scheme = if tls then "https" else "http"
+      return "{scheme}://{host}:{port}"
+  scenario open_default() -> text by=members
+    do
+      return call connect(tls=true, port=443, host="example.com")

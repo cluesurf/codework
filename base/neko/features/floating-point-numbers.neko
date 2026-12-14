@@ -1,0 +1,8 @@
+var circleArea = function(radius) {
+    return 3.141592653589793 * radius * radius;
+};
+
+var area = circleArea(2.5);
+var inf = 1.0 / 0.0;
+var nan = 0.0 / 0.0;
+$print(area, " inf=", $isinfinite(inf), " nan_neq=", nan != nan, "\n");

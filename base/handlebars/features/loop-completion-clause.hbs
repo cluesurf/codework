@@ -1,0 +1,12 @@
+{{#*inline "find_divisor"}}
+  {{#each nums as |n|}}
+    {{#if (eq (mod n ../d) 0)}}
+      <span>{{n}}</span>
+    {{/if}}
+  {{else}}
+    <span>none</span>
+  {{/each}}
+{{/inline}}
+
+{{> find_divisor nums=nonDivisible d=2}}
+{{> find_divisor nums=emptyList d=2}}

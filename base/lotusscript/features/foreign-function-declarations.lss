@@ -1,0 +1,8 @@
+Option Public
+Option Declare
+
+Declare Function c_abs Lib "libc.so.6" Alias "abs" (ByVal value As Long) As Long
+
+Sub Initialize
+  Print Cstr(c_abs(-42)) & ", " & Cstr(c_abs(17)) ' 42, 17
+End Sub

@@ -1,0 +1,13 @@
+(SETQ WORKER-COUNT 5)
+
+(* Version 1: increments by 1 *)
+(DEFINEQ
+  (STEP-WORKER (LAMBDA ()
+    (SETQ WORKER-COUNT (IPLUS WORKER-COUNT 1)))))
+
+(* Hot-replace STEP-WORKER with version 2 while keeping WORKER-COUNT = 5 *)
+(DEFINEQ
+  (STEP-WORKER (LAMBDA ()
+    (SETQ WORKER-COUNT (IPLUS WORKER-COUNT 10)))))
+
+(PRINT (STEP-WORKER))

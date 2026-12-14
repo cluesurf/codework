@@ -1,0 +1,11 @@
+<Grid
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  Width="200">
+  <Grid.ColumnDefinitions>
+    <ColumnDefinition Width="Auto" />
+    <ColumnDefinition Width="*" />
+    <ColumnDefinition Width="Auto" />
+  </Grid.ColumnDefinitions>
+  <TextBlock Grid.Column="0" Text="Item" HorizontalAlignment="Left" />
+  <TextBlock Grid.Column="2" Text="$12" HorizontalAlignment="Right" />
+</Grid>

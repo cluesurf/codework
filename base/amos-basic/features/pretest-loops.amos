@@ -1,0 +1,12 @@
+Rem Pretest While/Wend loop skips body when N starts at 1
+HALVINGS[1] : Print Param
+HALVINGS[16] : Print Param
+End
+
+Procedure HALVINGS[N]
+   Steps=0
+   While N>1
+      N=N/2
+      Inc Steps
+   Wend
+End Proc[Steps]

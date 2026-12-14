@@ -1,0 +1,8 @@
+// Bind label directly from an inline conditional expression
+parityLabel(n: int): text {
+  label = if n % 2 == 0 then "even" else "odd"
+  label
+}
+
+assert parityLabel(4) == "even"
+assert parityLabel(7) == "odd"

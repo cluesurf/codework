@@ -1,0 +1,9 @@
+\ WHILE checks n > 1 before entering the body
+HOW TO RETURN halvings n:
+  PUT 0 IN steps
+  WHILE n > 1:
+    PUT floor (n / 2) IN n
+    PUT steps + 1 IN steps
+  RETURN steps
+
+WRITE halvings 1, halvings 16 /

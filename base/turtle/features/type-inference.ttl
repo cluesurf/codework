@@ -1,0 +1,12 @@
+@prefix ex: <https://example.org/calc/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# RDFS domain and range axioms allow reasoners to infer types without repetition
+ex:values rdfs:range rdf:List .
+ex:doubledSum rdfs:range xsd:integer .
+
+ex:run1 ex:values ( 1 2 3 ) ;
+    ex:doubled ( 2 4 6 ) ;
+    ex:doubledSum 12 .

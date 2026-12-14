@@ -1,0 +1,7 @@
+# Anonymous closure captures `step` from its enclosing scope
+def make_adder(step):
+  fn(x): x + step;
+end
+
+let add_five = make_adder(5)
+| add_five(7)

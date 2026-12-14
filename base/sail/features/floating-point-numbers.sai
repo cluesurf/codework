@@ -1,0 +1,8 @@
+BEGIN "floats"
+  LONG REAL PROCEDURE circleArea(LONG REAL radius);
+    RETURN(3.141592653589793 * radius * radius);
+
+  LONG REAL area;
+  area <- circleArea(2.5);
+  PRINT("area = ", area, '15&'12);
+END "floats";

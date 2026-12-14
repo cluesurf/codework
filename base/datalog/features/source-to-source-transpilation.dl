@@ -1,0 +1,9 @@
+// Transpile to readable C++ source: souffle -g greet.cpp greet.dl
+.decl person(name: symbol)
+.decl greet(message: symbol)
+.output greet
+
+person("Ada").
+
+greet(cat("Hello, ", name, "!")) :-
+    person(name).

@@ -1,0 +1,6 @@
+// Emit a zero-dependency static Go binary: codong build --static hello.cod -o hello
+fn greet(name) {
+    return "Hello, {name}!"
+}
+
+print(greet("Ada"))

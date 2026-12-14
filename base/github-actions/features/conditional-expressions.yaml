@@ -1,0 +1,15 @@
+name: Temperature Tier
+on:
+  workflow_dispatch:
+    inputs:
+      temp:
+        type: number
+        default: 22
+jobs:
+  classify-tier:
+    runs-on: ubuntu-latest
+    env:
+      TIER: ${{ inputs.temp >= 30 && 'hot' || (inputs.temp >= 15 && 'mild' || 'cold') }}
+    steps:
+      - name: Output computed tier
+        run: echo "$TIER"

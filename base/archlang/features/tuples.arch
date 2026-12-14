@@ -1,0 +1,10 @@
+# Coordinate pairs (x,y) act as built-in positional 2-tuples across geometry
+plan "Coordinate Tuples" {
+  units mm
+  grid 50
+  scale 1:50
+
+  wall exterior thickness 200 { (0,0) (4000,0) (4000,1843) (0,1843) close }
+  room id=r_ada at (0,0) size 4000x1843 label "Ada (1843)" uses study
+  dim (0,1843)->(4000,1843) offset 300 text "4000"
+}

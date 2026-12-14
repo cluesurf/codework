@@ -1,0 +1,5 @@
+-- Strict boolean constants and logical connectives (!, &&, ||)
+isReady <-> true
+hasError <-> false
+A G ((isReady && !hasError) <-> true)
+A G ((!isReady || hasError) <-> false)

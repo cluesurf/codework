@@ -1,0 +1,14 @@
+BEGIN "goto_demo"
+  INTEGER PROCEDURE process(BOOLEAN ok1, ok2);
+  BEGIN
+    INTEGER status;
+    status <- 0;
+    IF NOT ok1 THEN GO TO cleanup;
+    IF NOT ok2 THEN GO TO cleanup;
+    status <- 1;
+  cleanup:
+    RETURN(status);
+  END;
+
+  PRINT(process(TRUE, FALSE), '15&'12);
+END "goto_demo";

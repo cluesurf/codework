@@ -1,0 +1,16 @@
+View ClampView [
+    width = 220,
+    height = 48,
+
+    clamp(value: number, low: number, high: number): number {
+        if (value < low) {
+            return low
+        }
+        if (value > high) {
+            return high
+        }
+        return value
+    },
+
+    Text [ x = center, y = center, text = { `${clamp(120, 0, 100)}` } ]
+]

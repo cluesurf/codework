@@ -1,0 +1,18 @@
+package shapes
+
+type Circle
+{
+    radius float64
+}
+
+type Rect
+{
+    width  float64
+    height float64
+}
+
+union Shape
+{
+    circle Circle
+    rect   Rect
+}

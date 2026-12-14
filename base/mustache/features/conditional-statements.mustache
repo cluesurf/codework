@@ -1,0 +1,8 @@
+{{! Emulate if / else if / else using positive and inverted sections }}
+{{#recordSign}}
+  {{#isPositive}}pos{{/isPositive}}
+  {{^isPositive}}
+    {{#isZero}}zero{{/isZero}}
+    {{^isZero}}neg{{/isZero}}
+  {{/isPositive}}
+{{/recordSign}}

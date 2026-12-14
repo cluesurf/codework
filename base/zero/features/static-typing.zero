@@ -1,0 +1,5 @@
+; lineTotal(unitPrice: i64 in rdi, quantity: i64 in rsi) -> i64 in rax
+0000: 48 89 f8       ; mov rax, rdi
+0003: 48 0f af c6    ; imul rax, rsi
+0007: c3             ; ret
+; Verified call: lineTotal(15, 3) -> rax = 45

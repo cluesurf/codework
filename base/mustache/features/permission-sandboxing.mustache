@@ -1,0 +1,6 @@
+{{! Templates can read only keys explicitly supplied in the render context }}
+{{#config}}
+host: {{host}}
+port: {{port}}
+{{/config}}
+{{^networkAccess}}network denied{{/networkAccess}}

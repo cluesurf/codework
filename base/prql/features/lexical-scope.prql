@@ -1,0 +1,10 @@
+let base = 10
+let add_base = x -> x + base
+
+let caller = (
+  let base = 100
+  add_base 5
+)
+
+from [{ result = caller }]
+select { result }

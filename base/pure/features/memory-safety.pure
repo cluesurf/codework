@@ -1,0 +1,6 @@
+// Pure uses reference-counted immutable values without manual free
+sumSlice xs = foldl (+) 0 xs;
+
+let owned = [10, 20, 30];
+let total = sumSlice (owned!!(0..2));
+let updated = owned + [total];

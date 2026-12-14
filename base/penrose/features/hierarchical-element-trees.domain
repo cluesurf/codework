@@ -1,0 +1,12 @@
+canvas {
+  width = 320
+  height = 160
+}
+
+forall Catalog c; Book b where Contains(c, b) {
+  shape b.frame = Rectangle { width : 180, height : 60 }
+  shape b.title = Text { string : "Signals", center : b.frame.center }
+  shape c.tree = Group {
+    shapes : [b.frame, b.title]
+  }
+}

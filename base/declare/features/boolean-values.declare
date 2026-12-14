@@ -1,0 +1,10 @@
+View BooleanChecks [
+    width = 260,
+    height = 48,
+    isReady: boolean = true,
+    hasError: boolean = false,
+    ok: boolean = { isReady && !hasError },
+    failed: boolean = { !isReady || hasError },
+
+    Text [ x = center, y = center, text = { `${ok} / ${failed}` } ]
+]

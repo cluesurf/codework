@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en">
+  <body>
+    <SECTION ID="counter" data-TotalCount="2">
+      <P>HTML folds tag and attribute names to lowercase.</P>
+    </SECTION>
+    <script>
+      const el = document.querySelector("section[data-totalcount]");
+      console.log(el.getAttribute("DATA-TOTALCOUNT"));
+    </script>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+scale : 2$
+scaled(value) := value * scale;
+
+with_scale_ten(value) := block(
+    [scale : 10],
+    scaled(value)
+);
+
+disp(with_scale_ten(4), scaled(4));

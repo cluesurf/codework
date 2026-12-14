@@ -1,0 +1,7 @@
+BEGIN "cond_expr"
+  INTEGER temp;
+  STRING tier;
+  temp <- 22;
+  tier <- IF temp >= 30 THEN "hot" ELSE IF temp >= 15 THEN "mild" ELSE "cold";
+  PRINT(tier, '15&'12);
+END "cond_expr";

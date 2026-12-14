@@ -1,0 +1,5 @@
+(* Pure declarative grammar with zero ambient I/O primitives *)
+trimmed_name = { space } , name , { space } ;
+name         = letter , { letter } ;
+letter       = "A" | "d" | "a" | "G" | "r" | "c" | "e" ;
+space        = " " ;

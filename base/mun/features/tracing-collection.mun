@@ -1,0 +1,17 @@
+pub struct(gc) Node {
+    id: i64,
+    links: [Node],
+}
+
+pub fn build_graph() -> Node {
+    let tail = Node { id: 3, links: [] };
+    let middle = Node { id: 2, links: [tail] };
+    let head = Node { id: 1, links: [middle] };
+
+    // Unreachable cycle reclaimed by Mun's tracing garbage collector
+    let orphan_a = Node { id: 10, links: [] };
+    let orphan_b = Node { id: 11, links: [orphan_a] };
+    orphan_a.links = [orphan_b];
+
+    head
+}

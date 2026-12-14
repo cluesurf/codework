@@ -1,0 +1,16 @@
+openapi: 3.1.0
+info:
+  title: Compass API
+  version: 1.0.0
+paths:
+  /move:
+    get:
+      parameters:
+        - name: direction
+          in: query
+          required: true
+          schema:
+            type: string
+            enum: [north, south, east, west]
+      responses:
+        "200": { description: Accepted compass direction }

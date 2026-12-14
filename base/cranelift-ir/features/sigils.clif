@@ -1,0 +1,13 @@
+; Cranelift entity sigils: %function, ss stack slot, v SSA value
+function %combine_sigils() -> i32 fast {
+    ss0 = explicit_slot 8
+block0:
+    v0 = iconst.i32 2
+    v1 = iconst.i32 10
+    v2 = iconst.i32 20
+    stack_store v1, ss0
+    stack_store v2, ss0+4
+    v3 = iconst.i32 2
+    v4 = iadd v0, v3
+    return v4
+}

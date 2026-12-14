@@ -1,0 +1,7 @@
+function checkFlags
+  put true into isReady
+  put false into hasError
+  put (isReady and not hasError) into canRun
+  put (not isReady or hasError) into blocked
+  return canRun & ", " & blocked
+end checkFlags

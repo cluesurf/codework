@@ -1,0 +1,14 @@
+SHAPE Person
+  name STRING REQUIRED
+  department STRING REQUIRED
+
+SOURCE people POSTGRES
+  SHAPE Person
+  INDEX department
+
+FLOW engineering_names get /people/eng
+  LET names
+    FETCH people
+      FILTER department EQ "Eng"
+      SELECT name
+  RETURN 200 names

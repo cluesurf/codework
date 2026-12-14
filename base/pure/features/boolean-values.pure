@@ -1,0 +1,7 @@
+const true = 1;
+const false = 0;
+
+let isReady = true;
+let hasError = false;
+let ok = isReady && ~hasError;      // 1
+let blocked = ~isReady || hasError; // 0

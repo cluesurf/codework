@@ -1,0 +1,10 @@
+# Unpack variant payloads safely by matching each constructor tag
+enum Shape where Circle F64 | Rect F64 F64
+
+╭─ area : Shape → F64
+╰─ match ₀
+     ⟨Circle r⟩ → 3.14159265 × r × r
+     ⟨Rect w h⟩ → w × h
+
+╭─ main : () → F64
+╰─ area ⟨Rect 3.0 4.0⟩  # 12.0

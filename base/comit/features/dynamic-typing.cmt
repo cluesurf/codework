@@ -1,0 +1,6 @@
+* Rebind SLOT from numeric subscript 10 (+5 -> 15) to string TEN
+START  $ = SLOT/.10                //           ADD5
+ADD5   SLOT/.10 = SLOT/.15         // *WOT1 *   REBIND
+REBIND SLOT = TEN/.3               // *WOT1 *   DONE
+DONE   $ = 0                       //           *
+       END

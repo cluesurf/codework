@@ -1,0 +1,14 @@
+trait render<T> (T -> List<Char>)
+
+instance render (Int32 -> List<Char>):
+  show
+
+instance render (Bool -> List<Char>):
+  if: "true" else: "false"
+
+define format_pair<A, B> (A, B -> List<Char>):
+  -> a, b;
+  a render ", " cat b render cat
+
+define main (-> +IO):
+  42 true format_pair say

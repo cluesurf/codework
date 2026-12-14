@@ -1,0 +1,8 @@
+FUNC first_even nums LIST INT -> INT
+  FOR value IN nums
+    IF EQ (MOD value 2) 0
+      RETURN value
+  RETURN -1
+
+FLOW find_first_even get /first-even
+  RETURN 200 first_even [3, 7, 8, 12]

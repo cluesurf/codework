@@ -1,0 +1,6 @@
+// Match an expression that doubles an integer input
+double_value = {
+    "doubleValue(" ~ ASCII_DIGIT+ ~ ")" // captures numeric argument to multiply by 2
+}
+
+program = { SOI ~ double_value ~ EOI }

@@ -1,0 +1,13 @@
+BEGIN "early_return"
+  INTEGER PROCEDURE firstEven(INTEGER ARRAY nums; INTEGER low, high);
+  BEGIN
+    INTEGER i;
+    FOR i <- low STEP 1 UNTIL high DO
+      IF (nums[i] MOD 2) = 0 THEN RETURN(nums[i]);
+    RETURN(-1);
+  END;
+
+  PRESET_WITH 3, 7, 8, 12;
+  INTEGER ARRAY nums[1:4];
+  PRINT(firstEven(nums, 1, 4), '15&'12);
+END "early_return";

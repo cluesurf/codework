@@ -1,0 +1,6 @@
+type ReadOnly<T> = {
+  readonly [K in keyof T]: T[K]
+}
+
+type Settings = { host: string, port: number }
+type FrozenSettings = ReadOnly<Settings>

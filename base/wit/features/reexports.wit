@@ -1,0 +1,15 @@
+package example:prelude-demo@0.1.0;
+
+interface math-internal {
+  type clamp-range = tuple<s32, s32>;
+  clamp: func(x: s32, lo: s32, hi: s32) -> s32;
+}
+
+interface prelude {
+  use math-internal.{clamp-range};
+  clamp: func(x: s32, bounds: clamp-range) -> s32;
+}
+
+world main {
+  import prelude;
+}

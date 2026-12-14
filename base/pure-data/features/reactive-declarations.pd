@@ -1,0 +1,12 @@
+#N canvas 100 100 460 300 12;
+#X msg 40 30 10;
+#X msg 140 30 5;
+#X obj 140 80 t b f;
+#X obj 40 140 * 3;
+#X obj 40 200 print total;
+#X text 200 140 Updating quantity retriggers hot inlet to compute 50;
+#X connect 0 0 3 0;
+#X connect 1 0 2 0;
+#X connect 2 1 3 1;
+#X connect 2 0 3 0;
+#X connect 3 0 4 0;

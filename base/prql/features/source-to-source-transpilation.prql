@@ -1,0 +1,7 @@
+prql target:sql.postgres
+
+# Transpiles to standard PostgreSQL via `prqlc compile`
+let greet = name<text> -> f"Hello, {name}!"
+
+from [{ name = "Ada" }]
+select { greeting = greet name }

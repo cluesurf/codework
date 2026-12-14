@@ -1,0 +1,8 @@
+# Pipe typed record rows through a filter and column projection without text splitting
+let files = [
+  {"name": "a.txt", "size": 120},
+  {"name": "b.txt", "size": 500}
+]
+| files
+  | select(fn(row): row["size"] > 200;)
+  | map(fn(row): row["name"];)

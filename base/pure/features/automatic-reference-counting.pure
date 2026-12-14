@@ -1,0 +1,11 @@
+using system;
+
+let log = ref [];
+trackedBuffer label = sentry (\_ -> put log (get log + [label])) (box label);
+
+run _ = get log when
+  first = trackedBuffer "alpha";
+  second = first;
+  first = ();
+  second = ();
+end;

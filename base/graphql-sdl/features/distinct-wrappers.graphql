@@ -1,0 +1,7 @@
+# Custom scalars declare distinct nominal types over underlying primitives.
+scalar Celsius
+scalar Fahrenheit
+
+type Query {
+  isBoiling(temp: Celsius!): Boolean!
+}

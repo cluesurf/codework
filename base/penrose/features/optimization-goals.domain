@@ -1,0 +1,13 @@
+canvas {
+  width = 300
+  height = 200
+}
+
+forall Solution s {
+  s.x = ?
+  s.y = ?
+  ensure inRange(s.x, 0, 10)
+  ensure inRange(s.y, 0, 10)
+  ensure greaterThanOrEqual(s.x + 2 * s.y, 10)
+  encourage minimal(3 * s.x + 4 * s.y)
+}

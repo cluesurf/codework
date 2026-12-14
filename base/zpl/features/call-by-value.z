@@ -1,0 +1,16 @@
+program call_by_value;
+
+procedure addTenLocally(amount : integer) : integer;
+begin
+  amount := amount + 10;
+  return amount;
+end;
+
+procedure call_by_value();
+var
+  price : integer = 50;
+  updated : integer;
+begin
+  updated := addTenLocally(price);
+  writeln(updated, " ", price);
+end;

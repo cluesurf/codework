@@ -1,0 +1,16 @@
+fn parsePort(text: String) -> Result<Int, String> {
+    let parsed = Int::parse(text);
+    if parsed.isErr() {
+        return Err("invalid integer");
+    }
+    let value = parsed.unwrap();
+    if value < 1 || value > 65535 {
+        return Err("port out of range");
+    }
+    return Ok(value);
+}
+
+fn main() {
+    println(parsePort("8080"));
+    println(parsePort("0"));
+}

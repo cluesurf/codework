@@ -1,0 +1,13 @@
+services:
+  mailer:
+    image: alpine:3.20
+    configs:
+      - source: address_txt
+        target: /app/address.txt
+    command: ["cat", "/app/address.txt"]
+
+configs:
+  address_txt:
+    content: |
+      Line 1
+      Line 2

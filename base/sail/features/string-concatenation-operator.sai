@@ -1,0 +1,7 @@
+BEGIN "concat"
+  STRING first, last, fullName;
+  first <- "Ada";
+  last <- "Lovelace";
+  fullName <- first & " " & last;
+  PRINT(fullName, '15&'12);
+END "concat";

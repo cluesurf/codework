@@ -1,0 +1,11 @@
+fn addTenLocally(amount)
+    var localAmount = amount
+    localAmount = localAmount + 10
+    localAmount
+end
+
+fn main() -> Unit
+    var price = 50
+    let updated = addTenLocally(price)
+    println([updated, price])
+end

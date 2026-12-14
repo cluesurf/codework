@@ -1,0 +1,13 @@
+name: Membership Tests
+on:
+  workflow_dispatch:
+    inputs:
+      role:
+        type: string
+        default: editor
+jobs:
+  check-role:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check role membership
+        run: echo "${{ contains(fromJSON('["admin", "editor", "viewer"]'), inputs.role) }}"

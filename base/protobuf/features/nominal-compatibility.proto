@@ -1,0 +1,19 @@
+syntax = "proto3";
+package accounts.v1;
+
+message Account {
+  int32 id = 1;
+}
+
+message Customer {
+  int32 id = 1;
+}
+
+message CloseAccountResponse {
+  bool closed = 1;
+}
+
+// Accepts only Account; Customer is a distinct nominal type despite identical fields.
+service AccountService {
+  rpc CloseAccount(Account) returns (CloseAccountResponse);
+}

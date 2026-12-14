@@ -1,0 +1,16 @@
+fn parsePort(raw: String) -> Result<Int, String> {
+    let value = try Int::parse(raw);
+    if value < 1 || value > 65535 {
+        return Err("out of range");
+    }
+    return Ok(value);
+}
+
+fn checkPrivileged(raw: String) -> Result<Bool, String> {
+    let port = try parsePort(raw);
+    return Ok(port < 1024);
+}
+
+fn main() {
+    println(checkPrivileged("443"));
+}

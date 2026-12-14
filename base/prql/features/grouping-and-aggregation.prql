@@ -1,0 +1,15 @@
+let salaries = [
+  { department = "Eng", salary = 100 },
+  { department = "Eng", salary = 140 },
+  { department = "Ops", salary = 90 },
+  { department = "Ops", salary = 110 },
+]
+
+from salaries
+group department (
+  aggregate {
+    headcount = count this,
+    total_salary = sum salary,
+  }
+)
+filter total_salary > 200

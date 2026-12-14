@@ -1,0 +1,15 @@
+function %sum_to(i64, i64) -> i64 tail {
+    fn0 = %sum_to(i64, i64) -> i64 tail
+block0(v0: i64, v1: i64):
+    v2 = iconst.i64 0
+    v3 = icmp sle v0, v2
+    brif v3, block1, block2
+
+block1:
+    return v1
+
+block2:
+    v4 = iadd v1, v0
+    v5 = iadd_imm v0, -1
+    return_call fn0(v5, v4)
+}

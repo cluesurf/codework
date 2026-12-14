@@ -1,0 +1,11 @@
+classifySign:
+  branches:
+    positive:
+      condition: "n > 0"
+      result: positive
+    zero:
+      condition: "n == 0"
+      result: zero
+    negative:
+      condition: "n < 0"
+      result: negative

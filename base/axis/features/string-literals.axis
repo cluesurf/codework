@@ -1,0 +1,8 @@
+FUNC buildGreeting -> STRING
+  LET greeting "Hello, \"world\"\n"
+  RETURN greeting
+
+FLOW check_greeting get /greeting
+  LET greeting buildGreeting
+  LET endsWithNewline ENDS_WITH greeting "\n"
+  RETURN 200 { text greeting, endsWithNewline endsWithNewline }

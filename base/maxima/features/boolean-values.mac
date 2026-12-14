@@ -1,0 +1,7 @@
+is_ready : true$
+has_error : false$
+
+ok : is_ready and not has_error;
+failed : not is_ready or has_error;
+strict_check : is(equal(1, true));
+disp(ok, failed, strict_check);

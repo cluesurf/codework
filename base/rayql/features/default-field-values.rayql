@@ -1,0 +1,10 @@
+table server_options {
+  host: text default "localhost"
+  port: int default 8080
+  tls: bool default false
+}
+
+query create_api_options() {
+  insert into server_options { port: 9000 }
+  returning host, port, tls
+}

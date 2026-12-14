@@ -1,0 +1,9 @@
+\begin{axdef}
+  lineTotal : \num \cross \num \fun \num
+\where
+  \forall unitPrice, quantity : \num @
+    lineTotal(unitPrice, quantity) = unitPrice * quantity
+\end{axdef}
+\begin{zed}
+  invoiceLine == lineTotal(15, 3)
+\end{zed}

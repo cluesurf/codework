@@ -1,0 +1,9 @@
+C Quoted text literal with embedded quotes and line feed
+  STRING_DEMO:
+  PROGRAM;
+    DECLARE GREETING CHARACTER(20);
+    DECLARE LAST_CHAR CHARACTER(1);
+    GREETING = 'Hello, "world"' || HEX'0A';
+    LAST_CHAR = GREETING$(LENGTH(GREETING));
+    WRITE(6) LENGTH(GREETING), LAST_CHAR = HEX'0A';
+  CLOSE STRING_DEMO;

@@ -1,0 +1,12 @@
+# Compound += evaluates the target slot expression once while updating in place
+var call_counter = 0
+| def get_index():
+    call_counter += 1
+    | 1
+  end
+| def bump_slot(counts):
+    counts[get_index()] += 5
+    | counts
+  end
+| let updated = bump_slot([10, 20, 30])
+| [updated, call_counter]

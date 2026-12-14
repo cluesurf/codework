@@ -1,0 +1,16 @@
+let colors = [
+  "red",
+  "green",
+  "blue",
+]
+
+let join_two = first second -> f"{first}-{second}"
+
+from [{
+  first = "red",
+  second = "blue",
+}]
+select {
+  joined = join_two first second,
+  palette_count = 3,
+}

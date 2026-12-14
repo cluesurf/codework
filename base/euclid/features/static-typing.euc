@@ -1,0 +1,6 @@
+function LineTotal(unitPrice, quantity: SignedInt) returns total: SignedInt =
+begin
+  total := unitPrice * quantity
+end LineTotal
+
+const sampleTotal: SignedInt := LineTotal(15, 3)

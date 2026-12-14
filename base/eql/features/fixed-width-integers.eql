@@ -1,0 +1,5 @@
+-- Typed EVM fixed-width integer parameters in ABI event decoding
+GET small, port, counter
+FROM log Metrics(int8 small, uint16 port, int64 counter)
+WHERE address = 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48
+ON eth;

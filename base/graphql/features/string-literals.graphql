@@ -1,0 +1,7 @@
+type Query {
+  echoGreeting(greeting: String!): String!
+}
+
+query EscapedString {
+  echoGreeting(greeting: "Hello, \"world\"\n")
+}

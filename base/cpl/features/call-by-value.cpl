@@ -1,0 +1,13 @@
+let AddTenLocally(value amount) = result of
+§
+  amount := amount + 10
+  result is amount
+§
+
+let Start() be
+§
+  integer price = 50
+  integer updated = AddTenLocally(price)
+  WriteInt(updated) || 60
+  WriteInt(price)   || 50
+§

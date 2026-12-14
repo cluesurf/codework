@@ -1,0 +1,17 @@
+- name: Coalesce absent or null timeout to 30 while preserving 0
+  hosts: localhost
+  gather_facts: false
+  vars:
+    absent_timeout: null
+    zero_timeout: 0
+  tasks:
+    - name: Resolve effective timeout settings
+      ansible.builtin.set_fact:
+        from_null: "{{ absent_timeout if absent_timeout is not none else 30 }}"
+        from_zero: "{{ zero_timeout if zero_timeout is not none else 30 }}"
+
+    - name: Verify null becomes 30 and explicit 0 stays 0
+      ansible.builtin.assert:
+        that:
+          - from_null | int == 30
+          - from_zero | int == 0

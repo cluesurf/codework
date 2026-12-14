@@ -1,0 +1,8 @@
+fn main() -> (Bool, Bool) {
+    let is_ready: Bool = true
+    let has_error: Bool = false
+    // Integers like 1 are not implicitly coerced to Bool
+    let can_proceed: Bool = is_ready && !has_error
+    let blocked: Bool = !is_ready || has_error
+    (can_proceed, blocked)
+}

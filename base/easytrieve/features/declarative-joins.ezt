@@ -1,0 +1,13 @@
+* Synchronized file-matching inner join on department key
+FILE PEOPLE
+  P-ID      1 3 N
+  P-NAME    4 10 A
+  P-DEPT-ID 14 3 N
+FILE DEPTS
+  D-DEPT-ID 1 3 N
+  D-NAME    4 10 A
+
+JOB INPUT (PEOPLE KEY(P-DEPT-ID) DEPTS KEY(D-DEPT-ID))
+  IF MATCHED
+    DISPLAY P-NAME ' ' D-NAME
+  END-IF

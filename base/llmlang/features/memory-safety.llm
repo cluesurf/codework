@@ -1,0 +1,9 @@
+// Immutable borrow ($) ends before exclusive mutable borrow (~)
+: sumVec xs:$[i64] -> i64
+    fold \ acc x + $ ^1 $ ^0 0 $ ^0
+
+: main
+    = nums [10, 20, 30]
+    = total @ sumVec $ nums
+    . @ push ~ nums 40
+    + > total @ len $ nums

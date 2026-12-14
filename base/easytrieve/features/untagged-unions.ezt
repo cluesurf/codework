@@ -1,0 +1,8 @@
+* Overlay raw 4-byte float pattern and unsigned integer at byte offset 1
+DEFINE FLOAT-BITS W 4 A
+  FB-RAW  FLOAT-BITS 1 4 A VALUE X'3F800000'
+  FB-BITS FLOAT-BITS 1 4 U
+
+JOB INPUT NULL
+  DISPLAY HEX FB-RAW ' ' FB-BITS
+  STOP

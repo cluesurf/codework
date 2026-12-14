@@ -1,0 +1,19 @@
+{
+  "objscript": "0.2",
+  "description": "Validate invoice documents against a required schema",
+  "imports": { "validate": "std/schema/validate" },
+  "returns": "json",
+  "body": [
+    { "let": "invoiceSchema", "value": { "obj": {
+      "type": "object",
+      "required": ["id", "items"],
+      "properties": { "id": { "type": "string" }, "items": { "type": "array", "minItems": 1, "items": { "type": "number" } } }
+    } } },
+    { "let": "good", "value": { "obj": { "id": "INV-101", "items": [19.5, 42.0] } } },
+    { "let": "bad", "value": { "obj": { "items": ["not-a-number"] } } },
+    { "return": { "obj": {
+      "validOk": { "call": "validate", "args": { "schema": { "ref": "invoiceSchema" }, "doc": { "ref": "good" } } },
+      "invalidOk": { "call": "validate", "args": { "schema": { "ref": "invoiceSchema" }, "doc": { "ref": "bad" } } }
+    } } }
+  ]
+}

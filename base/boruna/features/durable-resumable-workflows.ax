@@ -1,0 +1,18 @@
+fn charge_step(order_id: String) -> String !{checkpoint, payment} {
+    "charged"
+}
+
+fn ship_step(order_id: String) -> String !{checkpoint, shipping} {
+    "shipped"
+}
+
+fn charge_and_ship(order_id: String) -> String !{checkpoint, payment, shipping} {
+    // Replay log restores step 1 from its Merkle hash-chained evidence bundle after restart
+    let first = checkpoint("charge", || charge_step(order_id))
+    let second = checkpoint("ship", || ship_step(order_id))
+    first + "->" + second
+}
+
+fn main() -> String !{checkpoint, payment, shipping} {
+    charge_and_ship("ord-42")
+}

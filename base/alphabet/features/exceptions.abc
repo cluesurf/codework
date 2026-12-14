@@ -1,0 +1,19 @@
+#alphabet<en>
+m int parsePositive(12 text) {
+  int n = z.int(text)
+  i (n <= 0) {
+    z.assert(false, "value must be positive")
+  }
+  r n
+}
+
+m int safeParse(12 text) {
+  t {
+    r parsePositive(text)
+  } h (15 err) {
+    r 0
+  }
+}
+
+z.o(safeParse("-4"))
+z.o(safeParse("12"))

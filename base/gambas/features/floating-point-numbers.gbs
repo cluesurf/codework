@@ -1,0 +1,10 @@
+Public Function CircleArea(radius As Float) As Float
+  Return 3.141592653589793 * radius * radius
+End
+
+Public Sub Main()
+  Dim area As Float = CircleArea(2.5)
+  Dim infVal As Float = Exp(1000)
+  Dim nanVal As Float = infVal - infVal
+  Print area; IsInf(infVal); IsNan(nanVal); nanVal <> nanVal
+End

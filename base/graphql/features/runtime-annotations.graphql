@@ -1,0 +1,15 @@
+directive @route(path: String!) on FIELD_DEFINITION
+
+type Query {
+  healthCheck: String! @route(path: "/health")
+}
+
+# Introspection exposes directives and field metadata at runtime.
+query IntrospectRoute {
+  __schema {
+    directives {
+      name
+      locations
+    }
+  }
+}

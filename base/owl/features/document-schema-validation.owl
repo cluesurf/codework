@@ -1,0 +1,13 @@
+Prefix(:=<https://example.org/invoice#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(<https://example.org/invoice>
+  Declaration(Class(:Invoice))
+  Declaration(DataProperty(:id))
+  Declaration(DataProperty(:item))
+  SubClassOf(:Invoice DataExactCardinality(1 :id xsd:string))
+  SubClassOf(:Invoice DataMinCardinality(1 :item xsd:decimal))
+  ClassAssertion(:Invoice :ValidInvoice)
+  DataPropertyAssertion(:id :ValidInvoice "INV-100"^^xsd:string)
+  DataPropertyAssertion(:item :ValidInvoice "49.50"^^xsd:decimal)
+)

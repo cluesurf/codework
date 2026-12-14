@@ -1,0 +1,14 @@
+namespace Geo;
+
+table CityLookupRequest {
+  code: string (required);
+}
+
+table CityLookupResponse {
+  // Absent when code is not found; readers supply "unknown"
+  city: string;
+}
+
+rpc_service Directory {
+  FindCity(CityLookupRequest): CityLookupResponse;
+}

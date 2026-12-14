@@ -1,0 +1,16 @@
+- name: Represent absent values with YAML null
+  hosts: localhost
+  gather_facts: false
+  vars:
+    nickname: null
+  tasks:
+    - name: Resolve display name distinguishing null from empty string or zero
+      ansible.builtin.set_fact:
+        display_name: "{{ 'guest' if nickname is none else nickname }}"
+        empty_kept: "{{ 'guest' if '' is none else '' }}"
+
+    - name: Verify null handling
+      ansible.builtin.assert:
+        that:
+          - display_name == 'guest'
+          - empty_kept == ''

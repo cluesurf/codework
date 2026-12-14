@@ -1,0 +1,15 @@
+MODULE block_scope_mod (IDENT = '1.0') =
+BEGIN
+  GLOBAL ROUTINE check_shadow (out_inner, out_outer) =
+  BEGIN
+    LOCAL total : INITIAL(10), inner_total;
+    BEGIN
+      LOCAL total : INITIAL(25);
+      inner_total = .total;
+    END;
+    .out_inner = .inner_total;
+    .out_outer = .total;
+    .total
+  END;
+END
+ELUDOM

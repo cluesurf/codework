@@ -1,0 +1,7 @@
+PREFIX ex: <http://example.org/>
+SELECT ?bird WHERE {
+  ?bird a ex:Bird .
+  FILTER NOT EXISTS {
+    ?bird a ex:Flightless .
+  }
+}

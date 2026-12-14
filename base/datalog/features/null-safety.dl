@@ -1,0 +1,14 @@
+% Missing entries are represented relationally rather than via nulls
+city_entry("BKY", "Berkeley").
+
+lookup_code("BKY").
+lookup_code("ZZZ").
+
+find_city(Code, City) :-
+    lookup_code(Code),
+    city_entry(Code, City).
+find_city(Code, "unknown") :-
+    lookup_code(Code),
+    not city_entry(Code, _).
+
+?- find_city(Code, City).

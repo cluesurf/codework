@@ -1,0 +1,12 @@
+fn load_raw(flag) {
+    if flag {
+        return 21
+    }
+    return "bad"
+}
+
+fn double_count(n: int) -> int {
+    return n * 2
+}
+
+print(double_count(load_raw(true)))

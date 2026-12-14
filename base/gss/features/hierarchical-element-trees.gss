@@ -1,0 +1,19 @@
+@scene {
+  catalog#main {
+    book#b1 {
+      title#t1;
+    }
+  }
+}
+
+catalog#main {
+  --version: "1";
+}
+
+catalog > book#b1 {
+  --id: "b1";
+}
+
+catalog > book#b1 > title {
+  content: "Signals";
+}

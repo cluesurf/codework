@@ -1,0 +1,20 @@
+openapi: 3.1.0
+info:
+  title: Person Badge API
+  version: 1.0.0
+components:
+  schemas:
+    Named:
+      type: object
+      required: [name]
+      properties:
+        name: { type: string }
+    Aged:
+      type: object
+      required: [age]
+      properties:
+        age: { type: integer }
+    BadgePerson:
+      allOf:
+        - $ref: "#/components/schemas/Named"
+        - $ref: "#/components/schemas/Aged"

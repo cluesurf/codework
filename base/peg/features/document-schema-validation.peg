@@ -1,0 +1,5 @@
+# Structural schema requiring root invoice with string id and 1+ numeric items
+Invoice <- "<invoice id=\"" Id "\">" Item+ "</invoice>"
+Id      <- [A-Za-z0-9_-]+
+Item    <- "<item>" Number "</item>"
+Number  <- [0-9]+ ("." [0-9]+)?

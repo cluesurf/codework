@@ -1,0 +1,13 @@
+{curl 8.0 applet}
+
+{define-proc {halvings start:int}:int
+    {let n:int = start}
+    {let steps:int = 0}
+    {while n > 1 do
+        {set n = n div 2}
+        {set steps = steps + 1}
+    }
+    {return steps}
+}
+
+{text 1->{value {halvings 1}}, 16->{value {halvings 16}}}

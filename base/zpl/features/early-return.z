@@ -1,0 +1,21 @@
+program early_return;
+
+region R = [1..5];
+
+procedure first_even(nums : [R] integer) : integer;
+var i : integer;
+begin
+  for i := 1 to 5 do
+    if nums[i] % 2 = 0 then
+      return nums[i];
+    end;
+  end;
+  return -1;
+end;
+
+procedure early_return();
+var data : [R] integer;
+begin
+  [R] data := Index1 * 3;
+  writeln(first_even(data));
+end;

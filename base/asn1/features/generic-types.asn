@@ -1,0 +1,12 @@
+FirstOrDefaultModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+  FirstOrDefault { ElementType } ::= SEQUENCE {
+    items    SEQUENCE OF ElementType,
+    fallback ElementType
+  }
+
+  IntFirst    ::= FirstOrDefault { INTEGER }
+  StringFirst ::= FirstOrDefault { UTF8String }
+
+  intExample    IntFirst    ::= { items { 10, 20 }, fallback 0 }
+  stringExample StringFirst ::= { items {}, fallback "none" }
+END

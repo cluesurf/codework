@@ -1,0 +1,20 @@
+inherit(Object, #Node, #(label next), 2, nil)!!
+now(Node)!!
+Def init(self, name) { label := name; next := nil; ^self; }!!
+Def setNext(self, target) { next := target; ^self; }!!
+Def nextNode(self) { ^next; }!!
+Def nodeLabel(self) { ^label; }!!
+
+Def testTracingGc(self | head, mid, tail, orphanA, orphanB)
+{
+  head := init(new(Node), "head");
+  mid := init(new(Node), "middle");
+  tail := init(new(Node), "tail");
+  setNext(head, mid); setNext(mid, tail);
+  orphanA := init(new(Node), "a");
+  orphanB := init(new(Node), "b");
+  setNext(orphanA, orphanB); setNext(orphanB, orphanA);
+  orphanA := nil; orphanB := nil;
+  gc(System);
+  ^nodeLabel(nextNode(nextNode(head)));
+}

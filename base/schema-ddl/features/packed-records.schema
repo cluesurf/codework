@@ -1,0 +1,8 @@
+package header
+
+// Schema bit-packs fields tightly with zero alignment padding (5 bytes total)
+type PackedHeader
+{
+    tag uint8
+    id  uint32
+}

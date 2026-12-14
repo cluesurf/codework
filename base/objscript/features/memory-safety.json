@@ -1,0 +1,24 @@
+{
+  "objscript": "0.2",
+  "description": "Value-scoped borrow sums a list before owned mutation without manual memory management",
+  "functions": {
+    "sumSlice": {
+      "params": { "items": "int[]" },
+      "returns": "int",
+      "body": [
+        { "let": "acc", "mut": true, "value": 0 },
+        { "for": "x", "in": { "ref": "items" }, "body": [
+          { "set": "acc", "value": { "op": "+", "left": { "ref": "acc" }, "right": { "ref": "x" } } }
+        ] },
+        { "return": { "ref": "acc" } }
+      ]
+    }
+  },
+  "returns": "json",
+  "body": [
+    { "let": "values", "mut": true, "value": [10, 20, 30] },
+    { "let": "total", "value": { "call": "sumSlice", "args": { "items": { "ref": "values" } } } },
+    { "set": "values", "value": { "call": "list/append", "args": { "list": { "ref": "values" }, "item": 40 } } },
+    { "return": { "obj": { "total": { "ref": "total" }, "values": { "ref": "values" } } } }
+  ]
+}

@@ -1,0 +1,9 @@
+# Static linting and schema rules checked by `taplo check`
+include = ["**/*.toml"]
+
+[[rule]]
+include = ["config/*.toml"]
+
+[rule.schema]
+path = "schemas/service.schema.json"
+enabled = true

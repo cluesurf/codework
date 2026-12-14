@@ -1,0 +1,16 @@
+{
+  "schema_version": "x07.x07ast@0.4.0",
+  "kind": "entry",
+  "module_id": "main",
+  "imports": [],
+  "decls": [
+    {
+      "kind": "defn",
+      "name": "main.safe_divides",
+      "params": [{ "name": "divisor", "ty": "i32" }, { "name": "dividend", "ty": "i32" }],
+      "result": "bool",
+      "body": ["&&", ["!=", "divisor", 0], ["==", ["%", "dividend", "divisor"], 0]]
+    }
+  ],
+  "solve": ["tuple", ["main.safe_divides", 0, 10], ["||", true, ["==", ["/", 1, 0], 0]]]
+}

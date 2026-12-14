@@ -1,0 +1,10 @@
+.total-banner {
+  --total: calc(10 + 20 + 30);
+  counter-reset: sum var(--total);
+}
+
+.total-banner::after {
+  content: "total = 10 + \
+20 + \
+30 = " counter(sum);
+}

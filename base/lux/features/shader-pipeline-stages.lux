@@ -1,0 +1,15 @@
+vertex {
+    in position: vec2;
+    out clip_pos: vec4;
+    fn main() {
+        clip_pos = vec4(position, 0.0, 1.0);
+    }
+}
+
+fragment {
+    in clip_pos: vec4;
+    out color: vec4;
+    fn main() {
+        color = vec4(1.0, 0.5, 0.0, 1.0);
+    }
+}

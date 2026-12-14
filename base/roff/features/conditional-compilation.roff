@@ -1,0 +1,8 @@
+.\" Select path separator at formatting time from active target string
+.ds target_os unix
+.de platform_sep
+.ie '\*[target_os]'windows' .ds sep \\
+.el .ds sep /
+\*[sep]
+..
+.platform_sep

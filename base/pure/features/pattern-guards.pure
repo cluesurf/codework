@@ -1,0 +1,5 @@
+comparePair (x, y) = "equal"   if x == y;
+comparePair (x, y) = "greater" if x > y;
+comparePair (x, y) = "less"    if x < y;
+
+let results = map comparePair [(3, 3), (5, 2), (1, 4)];

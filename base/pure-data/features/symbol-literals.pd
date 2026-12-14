@@ -1,0 +1,13 @@
+#N canvas 100 100 480 300 12;
+#X msg 40 30 symbol ready;
+#X msg 160 30 symbol paused;
+#X obj 40 100 select ready;
+#X msg 40 160 same;
+#X msg 160 160 different;
+#X obj 40 220 print match;
+#X connect 0 0 2 0;
+#X connect 1 0 2 0;
+#X connect 2 0 3 0;
+#X connect 2 1 4 0;
+#X connect 3 0 5 0;
+#X connect 4 0 5 0;

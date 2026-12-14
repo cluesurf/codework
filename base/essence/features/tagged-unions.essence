@@ -1,0 +1,12 @@
+language Essence 1.3
+
+letting Shape be domain variant {
+  Circle : int(1..100),
+  Rect : (int(1..100), int(1..100))
+}
+letting s : Shape be variant { Rect = (3, 4) }
+
+find area : int(0..10000)
+such that
+  active(s, Rect) -> area = s[Rect][1] * s[Rect][2],
+  active(s, Circle) -> area = 3 * s[Circle] * s[Circle]

@@ -1,0 +1,11 @@
+Prefix(:=<https://example.org/ids#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(<https://example.org/ids>
+  Declaration(Datatype(:FormatId))
+  Declaration(DataProperty(:identifier))
+  DatatypeDefinition(:FormatId DataUnionOf(xsd:integer xsd:string))
+  DataPropertyRange(:identifier :FormatId)
+  DataPropertyAssertion(:identifier :Record1 "42"^^xsd:integer)
+  DataPropertyAssertion(:identifier :Record2 "ada"^^xsd:string)
+)

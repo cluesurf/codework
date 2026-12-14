@@ -1,0 +1,11 @@
+namespace Counters;
+
+struct CacheLineCounter (force_align: 64) {
+  count: int64;
+}
+
+table Metrics {
+  counter: CacheLineCounter;
+}
+
+root_type Metrics;

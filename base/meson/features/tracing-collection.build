@@ -1,0 +1,7 @@
+# Meson's interpreter reclaims unreachable values via tracing GC
+tail = {'name' : 'tail'}
+middle = {'name' : 'middle', 'next' : tail}
+head = {'name' : 'head', 'next' : middle}
+orphan = {'a' : 'temp'}
+orphan = {}
+assert(head['next']['next']['name'] == 'tail')

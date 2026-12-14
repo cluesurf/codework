@@ -1,0 +1,6 @@
+(: Higher-order function accepting a unary function item and applying it twice :)
+declare function local:apply-twice($fn as function(integer) as integer, $value as integer) as integer {
+  $fn($fn($value))
+};
+
+local:apply-twice(function($x as integer) as integer { $x + 3 }, 4)

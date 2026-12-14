@@ -1,0 +1,13 @@
+! Logical AND, OR, and NOT evaluated on boolean predicates
+LET isReady = 1
+LET hasError = 0
+
+IF isReady = 1 AND NOT (hasError = 1) THEN
+  PRINT "ready: true"
+END IF
+IF NOT (isReady = 1) OR hasError = 1 THEN
+  PRINT "failed: true"
+ELSE
+  PRINT "failed: false"
+END IF
+END

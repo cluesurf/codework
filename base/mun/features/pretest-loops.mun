@@ -1,0 +1,12 @@
+pub fn halvings(mut n: i64) -> i64 {
+    let mut steps = 0;
+    while n > 1 {
+        n = n / 2;
+        steps += 1;
+    }
+    steps
+}
+
+pub fn main() -> bool {
+    halvings(1) == 0 && halvings(16) == 4
+}

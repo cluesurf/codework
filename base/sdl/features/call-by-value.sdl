@@ -1,0 +1,15 @@
+procedure AddTenLocally;
+  fpar in amount Integer;
+  returns Integer;
+  start;
+    task amount := amount + 10;
+    return amount;
+endprocedure AddTenLocally;
+
+procedure TestValue;
+  dcl price Integer := 50;
+  dcl updated Integer;
+  start;
+    task updated := call AddTenLocally(price);
+    return;
+endprocedure TestValue;

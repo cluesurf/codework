@@ -1,0 +1,9 @@
+language Essence 1.3
+
+letting MAX_RETRIES be 3
+given extra : int(0..10)
+
+find totalAttempts : int(0..20)
+such that
+  totalAttempts = MAX_RETRIES + extra
+  $ For extra = 2, totalAttempts = 5

@@ -1,0 +1,10 @@
+fn circle_area(radius: scalar) -> scalar {
+    return 3.141592653589793 * radius * radius;
+}
+
+fn check_ieee() -> vec3 {
+    let area: scalar = circle_area(2.5); // 19.634954
+    let pos_inf: scalar = 1.0 / 0.0;
+    let nan_val: scalar = 0.0 / 0.0;
+    return vec3(area, pos_inf, (nan_val != nan_val) ? 1.0 : 0.0);
+}

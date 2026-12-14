@@ -1,0 +1,13 @@
+{curl 8.0 applet}
+
+{define-class public {ListPick-of T:Type}
+    {method public {first-or-default items:{Array-of T}, fallback:T}:T
+        {return {if items.empty? then fallback else items[0]}}
+    }
+}
+
+{let int-pick = {{ListPick-of int}}}
+{let str-pick = {{ListPick-of String}}}
+{let a:int = {int-pick.first-or-default {{Array-of int} 10, 20}, 0}}
+{let b:String = {str-pick.first-or-default {{Array-of String}}, "none"}}
+{text {value a}, {value b}}

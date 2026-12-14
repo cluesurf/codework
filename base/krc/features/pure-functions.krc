@@ -1,0 +1,6 @@
+|| All KRC functions are pure and referentially transparent
+squareSum a b = a * a + b * b
+
+first = squareSum 3 4
+second = squareSum 3 4
+equalResults = first = second

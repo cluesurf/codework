@@ -1,0 +1,13 @@
+{
+  "objscript": "0.2",
+  "description": "Portable ObjScript module executed on the WebAssembly runtime target",
+  "target": "wasm32",
+  "params": { "a": "int", "b": "int" },
+  "returns": "int",
+  "body": [
+    { "return": { "op": "+", "left": { "ref": "a" }, "right": { "ref": "b" } } }
+  ],
+  "tests": [
+    { "name": "wasm_add", "args": { "a": 20, "b": 22 }, "expect": 42 }
+  ]
+}

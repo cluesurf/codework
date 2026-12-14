@@ -1,0 +1,10 @@
+fun add_ten_locally(amount: Num): Num {
+    amount = amount + 10
+    return amount
+}
+
+main {
+    let price = 50
+    let returned = add_ten_locally(price)
+    echo "returned={returned}, price={price}"
+}

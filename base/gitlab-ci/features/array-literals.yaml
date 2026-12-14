@@ -1,0 +1,8 @@
+stages:
+  - list
+
+inspect-primes:
+  stage: list
+  image: node:22-alpine
+  script:
+    - node -e 'const primes = [2, 3, 5, 7, 11]; console.log(primes.length, primes[0], primes[primes.length - 1])'

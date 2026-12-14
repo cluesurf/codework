@@ -1,0 +1,13 @@
+function SumUpTo(n: SignedInt) returns total: SignedInt =
+  pre n >= 0
+  post total = n * (n - 1) div 2
+begin
+  var i: SignedInt := 0
+  total := 0
+  loop
+    invariant 0 <= i and i <= n and total = i * (i - 1) div 2
+    exit when i = n
+    total := total + i
+    i := i + 1
+  end loop
+end SumUpTo

@@ -1,0 +1,11 @@
+def checkedAddU8(a: int, b: int) -> int:
+    result = a + b
+    if result > 255:
+        raise OverflowError("u8 overflow")
+    return result
+
+print(checkedAddU8(200, 50))
+try:
+    print(checkedAddU8(250, 10))
+except OverflowError:
+    print("overflow")

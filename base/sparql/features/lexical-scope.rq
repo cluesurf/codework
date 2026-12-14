@@ -1,0 +1,10 @@
+SELECT ?result ?outerBase WHERE {
+  BIND(100 AS ?outerBase)
+  {
+    SELECT ?result WHERE {
+      BIND(10 AS ?base)
+      VALUES ?x { 5 }
+      BIND(?x + ?base AS ?result)
+    }
+  }
+}

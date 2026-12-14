@@ -1,0 +1,12 @@
+namespace Billing;
+
+table InvoiceItem {
+  amount: float64;
+}
+
+table Invoice {
+  id: string (required);
+  items: [InvoiceItem] (required);
+}
+
+root_type Invoice;

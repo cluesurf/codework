@@ -1,0 +1,15 @@
+@startuml
+!ifdef WINDOWS
+  !function $platform_sep()
+    !return "\\"
+  !endfunction
+!else
+  !function $platform_sep()
+    !return "/"
+  !endfunction
+!endif
+
+note as Sep
+  platform_sep() = $platform_sep()
+end note
+@enduml

@@ -1,0 +1,8 @@
+# Compile to standalone native binary: python3 laze/lazec.py hello.laze hello
+extern _write
+extern _exit
+
+fn main()
+  msg := "Hello, Ada!\n"
+  write(1, msg, 12)
+  exit(0)

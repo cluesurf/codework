@@ -1,0 +1,5 @@
+sumList [] = 0
+sumList (x:xs) = x + sumList xs
+
+stepped = [2, 4..10]
+total = sumList stepped

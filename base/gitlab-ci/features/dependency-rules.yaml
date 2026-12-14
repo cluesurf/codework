@@ -1,0 +1,18 @@
+stages:
+  - summarize
+  - report
+
+summary-json:
+  stage: summarize
+  script:
+    - echo '{"rows": 12}' > summary.json
+  artifacts:
+    paths: [summary.json]
+
+report-html:
+  stage: report
+  needs: [summary-json]
+  script:
+    - printf '<pre>%s</pre>\n' "$(cat summary.json)" > report.html
+  artifacts:
+    paths: [report.html]

@@ -1,0 +1,10 @@
+program operator_overloading_demo;
+    a := [1, 2];
+    b := [3, 4];
+    sum_vec := a .vadd b;
+    print(sum_vec);  $ prints [4 6]
+
+    op vadd(u, v);
+        return [u(1) + v(1), u(2) + v(2)];
+    end op vadd;
+end program operator_overloading_demo;

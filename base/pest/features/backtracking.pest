@@ -1,0 +1,9 @@
+// Ordered choice tries red and green, fails the predicate, and backtracks to blue
+allowed = { "blue" }
+color = {
+    ("red" ~ &allowed)
+    | ("green" ~ &allowed)
+    | "blue"
+}
+
+query = { SOI ~ color ~ EOI }

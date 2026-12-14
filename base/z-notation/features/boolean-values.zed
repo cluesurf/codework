@@ -1,0 +1,19 @@
+\begin{zed}
+  Bool ::= btrue | bfalse \\
+  isReady == btrue \\
+  hasError == bfalse
+\end{zed}
+
+\begin{axdef}
+  bnot : Bool \fun Bool \\
+  band, bor : Bool \cross Bool \fun Bool
+\where
+  bnot(btrue) = bfalse \land bnot(bfalse) = btrue \\
+  \forall x, y : Bool @ band(x, y) = \IF x = btrue \THEN y \ELSE bfalse \\
+  \forall x, y : Bool @ bor(x, y) = \IF x = btrue \THEN btrue \ELSE y
+\end{axdef}
+
+\begin{zed}
+  canRun == band(isReady, bnot(hasError)) \\
+  blocked == bor(bnot(isReady), hasError)
+\end{zed}

@@ -1,0 +1,11 @@
+namespace profiles
+
+fun display_name(nickname: str?) -> str:
+    if nickname == null:
+        return "guest"
+    return nickname
+
+mcfun main:
+    var nickname: str? = null
+    var shown = display_name(nickname)
+    /tellraw @a {{text(shown)}}

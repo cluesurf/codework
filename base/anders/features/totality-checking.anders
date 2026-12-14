@@ -1,0 +1,12 @@
+module totality_checking where
+
+data List (A : U) : U :=
+  | nil
+  | cons (x : A) (xs : List A)
+
+-- Structurally recursive and exhaustive, accepted as total
+def length (A : U) : List A -> Nat := split
+  | nil -> zero
+  | cons _ xs -> succ (length A xs)
+
+def count : Nat := length Nat (cons 1 (cons 2 (cons 3 nil)))

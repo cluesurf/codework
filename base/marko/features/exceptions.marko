@@ -1,0 +1,17 @@
+static function parsePositive(text) {
+  const value = Number.parseInt(text, 10);
+  if (!Number.isInteger(value) || value <= 0) {
+    throw new Error(`Expected positive integer, got ${text}`);
+  }
+  return value;
+}
+
+static function safeParse(text) {
+  try {
+    return parsePositive(text);
+  } catch {
+    return 0;
+  }
+}
+
+<p>${safeParse("-4")}, ${safeParse("12")}</p>

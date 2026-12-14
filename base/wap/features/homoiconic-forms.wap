@@ -1,0 +1,7 @@
+// Code is represented as ordinary list data that can be rewritten and evaluated
+form = '(+ 2 3)
+assert form[0] == '+
+
+rewritten = ['*, form[1], form[2]]
+result = eval(rewritten)
+assert result == 6

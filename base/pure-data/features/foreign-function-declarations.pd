@@ -1,0 +1,10 @@
+#N canvas 100 100 480 300 12;
+#X obj 40 30 declare -lib cmath_ext;
+#X msg 40 80 -42;
+#X msg 120 80 17;
+#X obj 40 140 abs;
+#X obj 40 200 print result;
+#X text 180 140 External C shared objects bind directly as Pd object boxes;
+#X connect 1 0 3 0;
+#X connect 2 0 3 0;
+#X connect 3 0 4 0;

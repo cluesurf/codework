@@ -1,0 +1,15 @@
+PROC classify.sign (VAL INT n, [8]BYTE label, INT length)
+  IF
+    n > 0
+      SEQ
+        [label FROM 0 FOR 8] := "positive"
+        length := 8
+    n = 0
+      SEQ
+        [label FROM 0 FOR 4] := "zero"
+        length := 4
+    TRUE
+      SEQ
+        [label FROM 0 FOR 8] := "negative"
+        length := 8
+:

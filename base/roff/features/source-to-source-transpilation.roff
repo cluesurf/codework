@@ -1,0 +1,7 @@
+.\" Transpile to HTML or PostScript via: groff -Thtml greet.roff
+.de greet
+.ds target \\$1
+Hello, \\*[target]!
+.br
+..
+.greet Ada

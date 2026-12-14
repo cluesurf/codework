@@ -1,0 +1,8 @@
+\begin{theorem}{add\_zero}
+  \forall n : \nat @ n + 0 = n
+\end{theorem}
+% Interactive Circus/Isabelle-UTP proof tactic script:
+% proof (induct n)
+%   case 0 then show ?case by simp
+%   case (Suc k) then show ?case by simp
+% qed

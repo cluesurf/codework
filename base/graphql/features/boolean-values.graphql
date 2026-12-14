@@ -1,0 +1,8 @@
+type Query {
+  evaluateFlags(isReady: Boolean!, hasError: Boolean!): Boolean!
+}
+
+query CheckBooleans {
+  # GraphQL enforces strict Boolean literals; passing 1 is a validation error.
+  ready: evaluateFlags(isReady: true, hasError: false)
+}

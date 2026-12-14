@@ -1,0 +1,8 @@
+package messages
+
+const Greeting = "Hello, \"world\"\n"
+
+type WelcomePacket
+{
+    greeting string(64) | default = Greeting
+}

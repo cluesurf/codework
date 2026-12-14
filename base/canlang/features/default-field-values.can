@@ -1,0 +1,8 @@
+app Server
+Given
+  ServerOptions { host: text = "localhost", port: int = 8080, tls: bool = false }
+  policy ServerOptions read=members
+When
+  scenario custom_options() -> ServerOptions by=members
+    do
+      return ServerOptions { port = 9000 }

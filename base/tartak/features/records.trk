@@ -1,0 +1,9 @@
+type Book = {
+  title: string,
+  pages: number
+}
+
+let book: Book = { title: "SICP", pages: 657 }
+
+fn summarize(b: Book): string =
+  b.title + " (" + toString(b.pages) + " pages)"

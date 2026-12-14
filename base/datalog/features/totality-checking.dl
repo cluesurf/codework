@@ -1,0 +1,12 @@
+% Guaranteed termination over finite list relations [1, 2, 3]
+list_node(0, 1, 1).
+list_node(1, 2, 2).
+list_node(2, 3, nil).
+
+list_length(nil, 0).
+list_length(Id, Len) :-
+    list_node(Id, _, Next),
+    list_length(Next, TailLen),
+    Len = TailLen + 1.
+
+?- list_length(0, Length).

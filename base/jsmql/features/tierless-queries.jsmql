@@ -1,0 +1,5 @@
+// Compiles directly into one server-side MQL aggregation pipeline
+const engNames = $$$.people
+  .filter(p => p.department === "Eng")
+  .map(p => p.name);
+// Emits a single $match + $project pipeline returning ["Ada", "Cam"]

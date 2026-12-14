@@ -1,0 +1,6 @@
+;; Malli-style EDN schema with one valid and one invalid invoice
+{:schema [:map
+          [:id :string]
+          [:items [:vector {:min 1} :number]]]
+ :valid-invoice {:id "INV-100" :items [12.5 7.5]}
+ :invalid-invoice {:items ["not-a-number"]}}

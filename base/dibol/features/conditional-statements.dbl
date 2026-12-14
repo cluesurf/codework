@@ -1,0 +1,13 @@
+; Branch on numeric sign with IF / ELSE IF / ELSE
+SUBROUTINE RECORD_SIGN
+  N   ,D4
+  LOG ,A32
+PROC
+  IF (N .GT. 0) THEN
+    LOG = %ATRIM(LOG) + 'pos '
+  ELSE IF (N .EQ. 0) THEN
+    LOG = %ATRIM(LOG) + 'zero '
+  ELSE
+    LOG = %ATRIM(LOG) + 'neg '
+  XRETURN
+ENDSUBROUTINE

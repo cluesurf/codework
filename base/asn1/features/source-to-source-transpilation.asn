@@ -1,0 +1,13 @@
+GreeterProtocolModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+  -- Compiled by asn1c into C structs or ASN.1-to-JS encoders
+  GreetRequest ::= SEQUENCE {
+    name UTF8String
+  }
+
+  GreetResponse ::= SEQUENCE {
+    message UTF8String
+  }
+
+  adaRequest  GreetRequest  ::= { name "Ada" }
+  adaResponse GreetResponse ::= { message "Hello, Ada!" }
+END

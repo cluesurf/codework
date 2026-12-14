@@ -1,0 +1,14 @@
+FixedWidthDemo: PROGRAM =
+BEGIN
+  Int8: TYPE = MACHINE DEPENDENT RECORD [v (0:0..7): [-128..127]];
+  UInt16: TYPE = CARDINAL; -- exact 16-bit unsigned word
+  Int64: TYPE = MACHINE DEPENDENT RECORD [lo, hi: LONG CARDINAL];
+
+  Main: PROCEDURE =
+  BEGIN
+    small: Int8 <- [v: 127];
+    port: UInt16 <- 65535;
+    counter: Int64 <- [lo: 3567587328, hi: 232]; -- 1000000000000
+    wordsU16: CARDINAL <- SIZE[UInt16]; -- 1 16-bit word (2 bytes)
+  END;
+END.

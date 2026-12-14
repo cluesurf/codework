@@ -1,0 +1,8 @@
+program ranges_demo;
+    evens := [2, 4 .. 10];
+    total := 0;
+    for n in evens loop
+        total +:= n;
+    end loop;
+    print(total);  $ prints 30
+end program ranges_demo;

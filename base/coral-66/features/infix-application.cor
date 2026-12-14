@@ -1,0 +1,9 @@
+'CORAL' INFIX;
+'BEGIN'
+  'INTEGER' 'PROCEDURE' DIVIDES ('VALUE' 'INTEGER' A, B);
+  'BEGIN'
+    'ANSWER' ('IF' B - (B / A) * A = 0 'THEN' 1 'ELSE' 0);
+  'END';
+  'INTEGER' CHECK;
+  CHECK := DIVIDES(3, 12);
+'END'

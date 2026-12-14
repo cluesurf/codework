@@ -1,0 +1,12 @@
+$OBJECT (HELLO86.OBJ)
+$SMALL
+HELLO$CROSS: DO;
+  PUT$STR: PROCEDURE (PTR) EXTERNAL;
+    DECLARE PTR ADDRESS;
+  END PUT$STR;
+
+  DECLARE MSG DATA ('Hello, Ada!', 0);
+
+  /* PL/M cross-compilers target 8080, 8085, 8086, and 80386 from one host */
+  CALL PUT$STR(.MSG);
+END HELLO$CROSS;

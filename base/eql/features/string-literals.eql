@@ -1,0 +1,5 @@
+GET number, hash, timestamp
+FROM block 19000000
+ON eth
+WHERE extra_data != "Hello, \"world\"\n"
+DUMP "greeting_blocks.json";

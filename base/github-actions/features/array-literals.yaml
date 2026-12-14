@@ -1,0 +1,14 @@
+name: Array Literals
+on: workflow_dispatch
+jobs:
+  prime-array:
+    runs-on: ubuntu-latest
+    env:
+      PRIMES: '[2, 3, 5, 7, 11]'
+    steps:
+      - name: Inspect length, first, and last prime
+        run: |
+          first="${{ fromJSON(env.PRIMES)[0] }}"
+          last="${{ fromJSON(env.PRIMES)[4] }}"
+          count=$(echo "$PRIMES" | jq 'length')
+          echo "($count, $first, $last)"

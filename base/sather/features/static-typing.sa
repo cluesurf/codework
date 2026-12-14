@@ -1,0 +1,11 @@
+-- Explicit static parameter and return types verified by `sacomp`
+class ORDER_MATH is
+   line_total(unit_price, quantity: INT): INT is
+      return unit_price * quantity;
+   end;
+
+   main is
+      total: INT := line_total(15, 3);
+      #OUT + total + "\n"; -- prints 45; mismatched types are rejected at compile time
+   end;
+end;

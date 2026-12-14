@@ -1,0 +1,16 @@
+fn add_one(x: Int) -> Int {
+    x + 1
+}
+
+fn square(x: Int) -> Int {
+    x * x
+}
+
+fn main() -> Int {
+    let ops: List<fn(Int) -> Int> = [add_one, square]
+    let mut value: Int = 3
+    for op in ops {
+        value = op(value)
+    }
+    value
+}

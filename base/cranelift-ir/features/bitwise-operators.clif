@@ -1,0 +1,11 @@
+function %bitwise_ops() -> i32, i32, i32, i32 fast {
+block0:
+    v0 = iconst.i32 12
+    v1 = iconst.i32 10
+    v2 = band v0, v1
+    v3 = bor v0, v1
+    v4 = bxor v0, v1
+    v5 = bnot v0
+    v6 = band_imm v5, 15
+    return v2, v3, v4, v6
+}

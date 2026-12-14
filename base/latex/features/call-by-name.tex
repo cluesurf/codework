@@ -1,0 +1,11 @@
+\documentclass{article}
+\newcount\tickCount \tickCount=0
+\newcount\accTotal \accTotal=0
+\newcommand{\nextTick}{%
+  \global\advance\tickCount by 1
+  \global\advance\accTotal by \tickCount
+}
+\newcommand{\repeatTwice}[1]{#1#1\the\accTotal}
+\begin{document}
+Total: \repeatTwice{\nextTick}
+\end{document}

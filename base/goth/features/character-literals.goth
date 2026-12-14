@@ -1,0 +1,5 @@
+# Distinct single-character literals expose Unicode scalar values
+╭─ main : () → ⟨I64, I64⟩
+╰─ let letter : Char = 'A'
+   in let omega : Char = 'Ω'
+   in ⟨charCode letter, charCode omega⟩  # ⟨65, 937⟩

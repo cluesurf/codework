@@ -1,0 +1,18 @@
+! EXIT FUNCTION returns immediately on the first even element
+DECLARE DEF first_even
+DIM nums(1 TO 5)
+MAT READ nums
+DATA 3, 7, 12, 8, 5
+
+PRINT first_even(nums)
+END
+
+EXTERNAL FUNCTION first_even(nums())
+  FOR i = LBOUND(nums) TO UBOUND(nums)
+    IF MOD(nums(i), 2) = 0 THEN
+      LET first_even = nums(i)
+      EXIT FUNCTION
+    END IF
+  NEXT i
+  LET first_even = -1
+END FUNCTION

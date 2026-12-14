@@ -1,0 +1,8 @@
+# Execute directly without compilation: ansible-playbook -i localhost, -c local hello.yaml
+- name: Print greeting directly via ansible-playbook interpreter
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Print Hello, Ada!
+      ansible.builtin.debug:
+        msg: "Hello, Ada!"

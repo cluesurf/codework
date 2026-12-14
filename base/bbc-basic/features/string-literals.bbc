@@ -1,0 +1,4 @@
+greeting$ = "Hello, ""world""" + CHR$(10)
+PRINT greeting$;
+PRINT "Length: "; LEN(greeting$)
+PRINT "Ends with LF: "; (RIGHT$(greeting$, 1) = CHR$(10))

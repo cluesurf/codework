@@ -1,0 +1,17 @@
+=encoding UTF-8
+
+=head1 EMBEDDED FOREIGN BLOCKS
+
+Pod embeds target-specific blocks with C<=begin> and C<=end>.
+
+=begin c
+
+int addFast(int a, int b) {
+    return a + b;
+}
+
+=end c
+
+=for html <pre>addFast(3, 4) =&gt; 7</pre>
+
+=cut

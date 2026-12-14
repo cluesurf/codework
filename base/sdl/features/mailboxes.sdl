@@ -1,0 +1,13 @@
+signal Msg(Charstring, Integer);
+newtype IntList inherits String(Integer) endnewtype;
+
+process Worker;
+  dcl tag Charstring, val Integer;
+  dcl items IntList := empty;
+  start;
+    nextstate Drain;
+  state Drain;
+    input Msg(tag, val);
+      task items := items // mkstring(val);
+      nextstate Drain;
+endprocess Worker;

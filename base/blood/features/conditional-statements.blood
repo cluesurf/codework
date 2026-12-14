@@ -1,0 +1,17 @@
+fn record_sign(n: Int, log: inout Vec<Text>) {
+    if n > 0 {
+        log.push("pos")
+    } else if n == 0 {
+        log.push("zero")
+    } else {
+        log.push("neg")
+    }
+}
+
+fn main() {
+    let mut log = Vec.new()
+    record_sign(4, inout log)
+    record_sign(0, inout log)
+    record_sign(-2, inout log)
+    assert(log == ["pos", "zero", "neg"])
+}

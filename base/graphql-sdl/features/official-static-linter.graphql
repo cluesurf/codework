@@ -1,0 +1,8 @@
+# Checked with graphql-eslint for unused variables, naming, and redundant checks.
+type Query {
+  checkFlag(flag: Boolean!): Boolean!
+}
+
+query VerifyFlag($flag: Boolean!) {
+  checkFlag(flag: $flag)
+}

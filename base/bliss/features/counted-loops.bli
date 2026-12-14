@@ -1,0 +1,11 @@
+MODULE counted_mod (IDENT = '1.0') =
+BEGIN
+  GLOBAL ROUTINE sum_of_squares =
+  BEGIN
+    LOCAL total : INITIAL(0);
+    INCR i FROM 1 TO 5 BY 1 DO
+      total = .total + (.i * .i);
+    .total
+  END;
+END
+ELUDOM

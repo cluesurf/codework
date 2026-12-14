@@ -1,0 +1,13 @@
+View UserBadge [
+    width = 200,
+    height = 40,
+    name: string = "Ada",
+    active: boolean = true,
+    fill = { active ? "#d1fae5" : "#e4e4e7" },
+
+    Text [
+        x = center,
+        y = center,
+        text = { name }
+    ]
+]

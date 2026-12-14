@@ -1,0 +1,18 @@
+{curl 8.0 applet}
+
+{define-class public BankAccount
+    field public owner:String
+    field public balance:int
+    {constructor public {default owner:String, balance:int}
+        {set self.owner = owner}
+        {set self.balance = balance}
+    }
+    {method public {deposit amount:int}:int
+        {set self.balance = self.balance + amount}
+        {return self.balance}
+    }
+}
+
+{let a = {BankAccount "Ada", 100}}
+{let b = {BankAccount "Lin", 100}}
+{text a={value {a.deposit 50}}, b={value b.balance}}

@@ -1,0 +1,10 @@
+package example:bridge@0.1.0;
+
+interface native-strings {
+  measure-length: func(text: string) -> u32;
+}
+
+world host-bridge {
+  import native-strings;
+  export measure-hello: func() -> u32;
+}

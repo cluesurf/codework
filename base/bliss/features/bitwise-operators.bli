@@ -1,0 +1,13 @@
+MODULE bitwise_mod (IDENT = '1.0') =
+BEGIN
+  GLOBAL ROUTINE bit_ops (out_and, out_or, out_xor, out_not) =
+  BEGIN
+    LOCAL mask_a : INITIAL(%B'1100'), mask_b : INITIAL(%B'1010');
+    .out_and = .mask_a AND .mask_b;
+    .out_or  = .mask_a OR .mask_b;
+    .out_xor = .mask_a XOR .mask_b;
+    .out_not = (NOT .mask_a) AND %B'1111';
+    0
+  END;
+END
+ELUDOM

@@ -1,0 +1,10 @@
+#lang attalambda
+
+(def result =
+  (let factorial =
+    (rec loop n =
+      (if (le n 1)
+          1
+          (mul n (loop (sub n 1)))))
+    (factorial 5)))
+; result evaluates to 120

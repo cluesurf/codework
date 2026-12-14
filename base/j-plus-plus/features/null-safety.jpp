@@ -1,0 +1,14 @@
+fn find_city(code) {
+    if code == "BKY" {
+        {present: true, value: "Berkeley"}
+    } else {
+        {present: false, value: unit}
+    }
+}
+
+fn city_or_default(code) {
+    let found = find_city(code);
+    if found.present { found.value } else { "unknown" }
+}
+
+{bky: city_or_default("BKY"), zzz: city_or_default("ZZZ")}

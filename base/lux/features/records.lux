@@ -1,0 +1,13 @@
+struct Book {
+    title_code: int,
+    pages: int,
+}
+
+fn page_count(book: Book) -> int {
+    return book.pages;
+}
+
+fn sicp_pages() -> int {
+    let sicp: Book = Book { title_code: 1, pages: 657, };
+    return page_count(sicp); // 657
+}

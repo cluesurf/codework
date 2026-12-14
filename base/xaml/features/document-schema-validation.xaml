@@ -1,0 +1,14 @@
+<ResourceDictionary
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:sys="clr-namespace:System;assembly=mscorlib"
+  xmlns:local="clr-namespace:BillingApp">
+  <!-- Conforming invoice: required Id and typed numeric items -->
+  <local:Invoice x:Key="ValidInvoice" Id="INV-1001">
+    <local:Invoice.Items>
+      <sys:Decimal>19.50</sys:Decimal>
+      <sys:Decimal>42.00</sys:Decimal>
+    </local:Invoice.Items>
+  </local:Invoice>
+  <!-- Omitting Id or adding a non-numeric item triggers XAML schema validation failure -->
+</ResourceDictionary>

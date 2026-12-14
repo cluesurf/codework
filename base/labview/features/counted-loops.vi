@@ -1,0 +1,8 @@
+// LabVIEW G Formula Node: counted for loop summing squares 1..5
+int32 sum = 0;
+int32 i;
+
+for (i = 1; i <= 5; i++) {
+    sum = sum + i * i;
+}
+int32 total = sum; // 55

@@ -1,0 +1,9 @@
+let circle_area = radius -> 3.141592653589793 * radius * radius
+
+from [{ radius = 2.5 }]
+select {
+  area = circle_area radius,
+  pos_inf = s"1.0 / 0.0",
+  not_a_number = s"0.0 / 0.0",
+  nan_neq_self = s"(0.0 / 0.0) != (0.0 / 0.0)",
+}

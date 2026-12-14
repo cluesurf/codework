@@ -1,0 +1,10 @@
+% Bottom-up memoized evaluation terminates cleanly on cyclic left recursion
+edge(a, b).
+edge(b, a).
+edge(b, c).
+
+reach(X, Y) :- edge(X, Y).
+reach(X, Z) :- reach(X, Y), edge(Y, Z).
+
+% Yields a, b, and c without infinite looping
+?- reach(a, Node).

@@ -1,0 +1,7 @@
+module anonymous_functions where
+
+def makeAdder (step : Nat) : Nat -> Nat :=
+  \(x : Nat) -> add x step
+
+def addFive : Nat -> Nat := makeAdder 5
+def result : Nat := addFive 7

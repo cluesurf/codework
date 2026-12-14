@@ -1,0 +1,15 @@
+MODULE LogicVariables;
+VAR
+  prefix: ARRAY [1..2] OF INTEGER;
+  target: ARRAY [1..2] OF INTEGER;
+  whole: ARRAY [1..4] OF INTEGER;
+  i: INTEGER;
+BEGIN
+  prefix[1] := 1; prefix[2] := 2;
+  whole[1] := 1; whole[2] := 2; whole[3] := 3; whole[4] := 4;
+  FOR i := 1 TO 2 DO
+    prefix[i] = whole[i];
+    target[i] = whole[i + 2]
+  END;
+  WRITE(target[1]); WRITE(target[2]); WRITELN
+END LogicVariables.

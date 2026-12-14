@@ -1,0 +1,7 @@
+\begin{circus}
+  \circchannel~msg : \seq \CHAR \\
+  \circchannel~sent \\
+  \circprocess~Sender \circdef \circbegin \circspot msg!"ping" \then sent \then \Skip \circend \\
+  \circprocess~Receiver \circdef \circbegin \circspot msg?m \then \Skip \circend \\
+  \circprocess~Rendezvous \circdef Sender \lpar \{| msg |\} \rpar Receiver
+\end{circus}

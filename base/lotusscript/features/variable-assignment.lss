@@ -1,0 +1,10 @@
+Option Public
+Option Declare
+
+Function UpdateScore() As Long
+  Dim score As Long
+  score = 10
+  score = score + 15
+  score = 40
+  UpdateScore = score
+End Function

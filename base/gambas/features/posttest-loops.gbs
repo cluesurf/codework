@@ -1,0 +1,12 @@
+Public Function CountDigits(n As Integer) As Integer
+  Dim digits As Integer = 0
+  Repeat
+    n = n \ 10
+    digits += 1
+  Until n = 0
+  Return digits
+End
+
+Public Sub Main()
+  Print CountDigits(0); CountDigits(4096)
+End

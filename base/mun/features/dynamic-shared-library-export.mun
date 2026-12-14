@@ -1,0 +1,9 @@
+// Compiled with `mun build` into a dynamic library (.munlib) exposing
+// the unmangled C-ABI symbol `multiply_values` to external callers.
+pub fn multiply_values(a: i32, b: i32) -> i32 {
+    a * b
+}
+
+pub fn main() -> i32 {
+    multiply_values(6, 7)
+}

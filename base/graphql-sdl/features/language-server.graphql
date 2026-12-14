@@ -1,0 +1,9 @@
+# graphql-language-service exposes hover types and go-to-definition across SDL.
+type Query {
+  """Returns a personalized greeting for the provided name."""
+  greet(name: String!): String!
+}
+
+query GreetAda {
+  greet(name: "Ada")
+}

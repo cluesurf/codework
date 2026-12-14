@@ -1,0 +1,17 @@
+program complex_numbers;
+
+procedure complex_numbers();
+var
+  first  : dcomplex;
+  second : dcomplex;
+  sumVal : dcomplex;
+  prod   : dcomplex;
+  mag    : double;
+begin
+  first := dcomplex(3.0, 4.0);
+  second := dcomplex(1.0, -2.0);
+  sumVal := first + second;
+  prod := first * second;
+  mag := sqrt(real(first) * real(first) + imag(first) * imag(first));
+  writeln(sumVal, " ", prod, " ", mag);
+end;

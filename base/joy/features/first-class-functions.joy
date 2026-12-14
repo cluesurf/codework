@@ -1,0 +1,6 @@
+DEFINE
+    addOne == 1 +;
+    square == dup *;
+    ops == [[addOne] [square]] .
+
+3 ops [i] step .

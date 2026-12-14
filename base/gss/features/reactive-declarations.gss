@@ -1,0 +1,14 @@
+@scene {
+  box#order;
+}
+
+#order {
+  --price: 10;
+  --quantity: 3;
+  --total: calc(var(--price) * var(--quantity));
+  width: calc(var(--total) * 1px);
+}
+
+#order.updated {
+  --quantity: 5;
+}

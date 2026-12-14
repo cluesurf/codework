@@ -1,0 +1,8 @@
+BEGIN "booleans"
+  BOOLEAN isReady, hasError, canRun, blocked;
+  isReady <- TRUE;
+  hasError <- FALSE;
+  canRun <- isReady AND NOT hasError;
+  blocked <- NOT isReady OR hasError;
+  PRINT(canRun, " ", blocked, '15&'12);
+END "booleans";

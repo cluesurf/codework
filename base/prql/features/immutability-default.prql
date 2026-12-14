@@ -1,0 +1,10 @@
+# All PRQL let bindings are immutable by default
+let base = 10
+let next = base + 5
+
+from [{ delta = 1 }, { delta = 1 }]
+aggregate { counter = sum delta }
+derive {
+  base = base,
+  next = next,
+}

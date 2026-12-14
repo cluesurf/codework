@@ -1,0 +1,9 @@
+namespace Net;
+
+table ServerOptions {
+  host: string;
+  port: uint16 = 8080;
+  tls: bool = false;
+}
+
+root_type ServerOptions;

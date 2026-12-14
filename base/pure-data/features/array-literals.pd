@@ -1,0 +1,13 @@
+#N canvas 100 100 500 320 12;
+#X obj 40 30 table primes 5;
+#X msg 40 80 \; primes 0 2 3 5 7 11;
+#X obj 40 130 arraysize primes;
+#X obj 180 130 tabread primes;
+#X msg 180 80 0;
+#X msg 240 80 4;
+#X obj 40 200 print size;
+#X obj 180 200 print element;
+#X connect 4 0 3 0;
+#X connect 5 0 3 0;
+#X connect 2 0 6 0;
+#X connect 3 0 7 0;

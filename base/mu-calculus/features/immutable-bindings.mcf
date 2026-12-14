@@ -1,0 +1,8 @@
+% Quantified and fixed-point bindings reject reassignment
+forall port: Nat . (
+  val(port == 8080) =>
+    forall nextPort: Nat . (
+      val(nextPort == port + 1) =>
+        nu Inv . ([listen(port)] true && [.] Inv)
+    )
+)

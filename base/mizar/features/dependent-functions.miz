@@ -1,0 +1,16 @@
+:: Length-indexed finite sequences restrict head to non-empty length n + 1
+environ
+ vocabularies FINSEQ_1, FINSEQ_2, NUMBERS, NAT_1, ARYTM_3;
+ notations FINSEQ_1, FINSEQ_2, NAT_1;
+ requirements NUMERALS, SUBSET, ARITHM;
+
+begin
+
+definition
+  let A be non empty set;
+  let n be Nat;
+  let v be (n + 1)-element FinSequence of A;
+  func head(v) -> Element of A equals
+    v.1;
+  coherence;
+end;

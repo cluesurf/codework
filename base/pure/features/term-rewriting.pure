@@ -1,0 +1,5 @@
+add zero y = y;
+add (s x) y = s (add x y);
+
+// Normalizes directly to s (s (s zero))
+let normalForm = add (s (s zero)) (s zero);

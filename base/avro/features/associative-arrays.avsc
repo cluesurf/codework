@@ -1,0 +1,12 @@
+{
+  "type": "record",
+  "name": "ScoreBoard",
+  "namespace": "grades",
+  "fields": [
+    {
+      "name": "scores",
+      "type": { "type": "map", "values": "int" },
+      "default": { "ada": 95, "lin": 92, "sam": 91 }
+    }
+  ]
+}

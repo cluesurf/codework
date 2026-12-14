@@ -1,0 +1,17 @@
+syntax = "proto3";
+package dynamic.v1;
+
+import "google/protobuf/any.proto";
+
+message DescribeRequest {
+  // Universal top type carrying any serialized protobuf message with its type URL.
+  google.protobuf.Any value = 1;
+}
+
+message DescribeResponse {
+  string type_tag = 1;
+}
+
+service IntrospectionService {
+  rpc DescribeAny(DescribeRequest) returns (DescribeResponse);
+}

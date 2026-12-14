@@ -1,0 +1,16 @@
+:: Mizar article providing hover types and go-to-definition via mizar-lsp
+environ
+ vocabularies FINSEQ_1, NAT_1;
+ notations FINSEQ_1, NAT_1;
+
+begin
+
+definition
+  let name be FinSequence of NAT;
+  func greet(name) -> FinSequence of NAT equals
+    name;
+  coherence;
+end;
+
+theorem
+  for n being FinSequence of NAT holds greet(n) = n;

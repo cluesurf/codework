@@ -1,0 +1,13 @@
+; applyTwice: execute routine symbol in W0 twice on value in W1
+R2X   20  W0    0000   ; Save unary routine symbol
+      20  W1    0000   ; Save input value
+      11  W1    0000
+      11  W0    0000
+      J1        0000   ; First application fn(value)
+      11  W0    0000
+      J1        0000   ; Second application fn(fn(value))
+      J0        0000
+FADD3 10  N3    0000
+      10  W2    0000
+      J110      0000   ; Return x + 3
+      J0        0000

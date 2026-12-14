@@ -1,0 +1,16 @@
+SEP:matrix_search
+  grid = [[1, 4, 7], [2, 9, 6]]
+  target = 9
+  foundRow = -1
+  foundCol = -1
+  for row in [0, 1] :outer
+    for col in [0, 1, 2] :inner
+      if grid[row][col] == target :hit
+        foundRow = row
+        foundCol = col
+        break:outer
+      endif:hit
+    endfor:inner
+  endfor:outer
+  print [foundRow, foundCol]
+END_SEP:matrix_search

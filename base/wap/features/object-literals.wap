@@ -1,0 +1,8 @@
+// Inline object literal combining data fields and a method
+user = {
+  name: "Ada"
+  role: "admin"
+  greet := "Hello, " + name
+}
+
+assert user.greet() == "Hello, Ada"

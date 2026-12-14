@@ -1,0 +1,7 @@
+// Chap's Rust VM owns values safely with zero garbage collection
+[10, 20, 30] -> $items
+$items -> sum -> $initial_sum
+$items, 40 -> push
+$items -> sum -> $updated_sum
+$initial_sum -> print
+$updated_sum -> print

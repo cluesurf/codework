@@ -1,0 +1,18 @@
+{curl 8.0 applet}
+
+{define-class public Rectangle
+    field public width:int
+    field public height:int
+    field public area:int
+    {constructor public {default width:int, height:int}
+        {if width <= 0 or height <= 0 then
+            {throw {Exception "dimensions must be positive"}}
+        }
+        {set self.width = width}
+        {set self.height = height}
+        {set self.area = width * height}
+    }
+}
+
+{let rect = {Rectangle 3, 6}}
+{value rect.area}

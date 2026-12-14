@@ -1,0 +1,16 @@
+#alphabet<en>
+m void recordSign(int n, 13 log) {
+  i (n > 0) {
+    log.push("pos")
+  } e i (n == 0) {
+    log.push("zero")
+  } e {
+    log.push("neg")
+  }
+}
+
+13 log = []
+recordSign(5, log)
+recordSign(0, log)
+recordSign(-2, log)
+z.o(log)

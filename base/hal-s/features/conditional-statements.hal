@@ -1,0 +1,12 @@
+C Multi-branch IF / ELSE IF / ELSE conditional statement
+  RECORD_SIGN:
+  PROCEDURE(N) ASSIGN(LOG_ENTRY);
+    DECLARE N INTEGER;
+    DECLARE LOG_ENTRY CHARACTER(4);
+    IF N > 0 THEN
+      LOG_ENTRY = 'pos';
+    ELSE IF N = 0 THEN
+      LOG_ENTRY = 'zero';
+    ELSE
+      LOG_ENTRY = 'neg';
+  CLOSE RECORD_SIGN;

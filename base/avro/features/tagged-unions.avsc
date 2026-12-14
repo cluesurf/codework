@@ -1,0 +1,14 @@
+{
+  "type": "record",
+  "name": "Shape",
+  "namespace": "geometry",
+  "fields": [
+    {
+      "name": "value",
+      "type": [
+        { "type": "record", "name": "Circle", "fields": [{ "name": "radius", "type": "double" }] },
+        { "type": "record", "name": "Rect", "fields": [{ "name": "width", "type": "double" }, { "name": "height", "type": "double" }] }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+namespace Wire;
+
+// Matches C-ABI struct layout byte-for-byte: size 4, offsets 0, 1, 2
+struct PacketHeader {
+  tag: uint8;
+  flags: uint8;
+  length: uint16;
+}
+
+table Frame {
+  header: PacketHeader;
+}

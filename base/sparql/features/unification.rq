@@ -1,0 +1,7 @@
+PREFIX ex: <http://example.org/>
+SELECT ?x ?y ?z WHERE {
+  ?term ex:first ?x ;
+        ex:second [ ex:left 3 ; ex:right ?y ] .
+  ?term ex:first 10 ;
+        ex:second [ ex:left ?z ; ex:right 20 ] .
+}

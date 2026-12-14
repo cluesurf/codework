@@ -1,0 +1,10 @@
+{curl 8.0 applet}
+
+{define-proc {greet name:String, punctuation:String = "!"}:String
+    {return "Hello, " & name & punctuation}
+}
+
+{VBox
+    {text {value {greet "Ada"}}}
+    {text {value {greet "Ada", "?"}}}
+}

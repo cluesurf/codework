@@ -1,0 +1,19 @@
+inherit(Object, #JsonBag, #(entries), 2, nil)!!
+now(JsonBag)!!
+Def init(self, dict)
+{
+  entries := dict;
+  ^self;
+}!!
+Def doesNotUnderstand(self, msg | key)
+{
+  key := asString(selector(msg));
+  if includesKey(entries, key) then
+    ^entries[key];
+  endif;
+  ^nil;
+}!!
+
+bag := init(new(JsonBag), dict);
+hostVal := host(bag);
+missingVal := missing(bag);

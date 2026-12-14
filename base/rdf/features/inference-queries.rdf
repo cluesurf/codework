@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+    xmlns:prob="https://example.org/prob#">
+  <prob:Posterior rdf:about="https://example.org/prob/coinA">
+    <prob:evidence>a || b</prob:evidence>
+    <prob:pTrue rdf:datatype="http://www.w3.org/2001/XMLSchema#double">0.6666666666666666</prob:pTrue>
+    <prob:pFalse rdf:datatype="http://www.w3.org/2001/XMLSchema#double">0.3333333333333333</prob:pFalse>
+  </prob:Posterior>
+</rdf:RDF>

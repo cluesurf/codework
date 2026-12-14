@@ -1,0 +1,12 @@
+Def addTenLocally(self, amount)
+{
+  amount := amount + 10;
+  ^amount;
+}
+
+Def testCallByValue(self | price, updated)
+{
+  price := 50;
+  updated := addTenLocally(self, price);
+  ^Array(updated, price);
+}

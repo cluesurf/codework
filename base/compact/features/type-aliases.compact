@@ -1,0 +1,12 @@
+import CompactStandardLibrary;
+
+// Fixed-point coordinates (tenths) represented as a transparent tuple alias
+type Point2D = [Uint<32>, Uint<32>];
+
+pure circuit manhattan(p: Point2D): Uint<64> {
+  return p[0] + p[1];
+}
+
+export pure circuit sampleManhattan(): Uint<64> {
+  return manhattan([30, 40]);
+}

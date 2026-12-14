@@ -1,0 +1,13 @@
+View GenericFirstView [
+    width = 280,
+    height = 48,
+
+    firstOrDefault<T>(items: T[], fallback: T): T {
+        return items.length > 0 ? items[0] : fallback
+    },
+
+    firstNum: number = { firstOrDefault([10, 20], 0) },
+    firstStr: string = { firstOrDefault<string>([], "none") },
+
+    Text [ x = center, y = center, text = { `${firstNum} / ${firstStr}` } ]
+]

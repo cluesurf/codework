@@ -1,0 +1,18 @@
+START
+  PROGRAM RECORD'SIGN'PROG;
+  BEGIN
+    TABLE LOG (0:9) C 4;
+    ITEM COUNT S 16 = 0;
+    PROC RECORD'SIGN (N);
+    BEGIN
+      ITEM N S 32;
+      IF N > 0;
+        LOG(COUNT) = 'pos';
+      ELSE IF N = 0;
+        LOG(COUNT) = 'zero';
+      ELSE
+        LOG(COUNT) = 'neg';
+      COUNT = COUNT + 1;
+    END
+  END
+TERM

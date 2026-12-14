@@ -1,0 +1,13 @@
+{
+  "@context": {
+    "org": "https://example.org/org#",
+    "manages": { "@id": "org:manages", "@type": "@id" },
+    "reachableFromAda": { "@id": "org:reachable", "@container": "@list" }
+  },
+  "@graph": [
+    { "@id": "org:Ada", "manages": "org:Ben" },
+    { "@id": "org:Ben", "manages": "org:Cam" },
+    { "@id": "org:Cam", "manages": "org:Dee" }
+  ],
+  "reachableFromAda": ["org:Ben", "org:Cam", "org:Dee"]
+}

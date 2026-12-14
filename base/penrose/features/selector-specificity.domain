@@ -1,0 +1,11 @@
+forall Button b {
+  shape b.rect = Rectangle { fillColor : #ef4444 }
+}
+
+forall Primary b {
+  override b.rect.fillColor = #3b82f6
+}
+
+forall SaveButton b {
+  override b.rect.fillColor = #22c55e
+}

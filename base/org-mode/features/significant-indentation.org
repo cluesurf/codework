@@ -1,0 +1,18 @@
+#+STARTUP: indent
+* classifySign(n)
+  - n > 0
+    - returns "positive"
+  - n == 0
+    - returns "zero"
+  - n < 0
+    - returns "negative"
+
+#+NAME: classifySign
+#+BEGIN_SRC python :var n=-3
+if n > 0:
+    return "positive"
+elif n == 0:
+    return "zero"
+else:
+    return "negative"
+#+END_SRC

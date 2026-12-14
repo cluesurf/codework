@@ -1,0 +1,8 @@
+FUNC sumDoubled -> INT
+  LET numbers [1, 2, 3]
+  LET doubled MAP numbers item MUL item 2
+  LET total FOLD doubled 0 acc item ADD acc item
+  RETURN total
+
+FLOW doubled_sum get /doubled-sum
+  RETURN 200 sumDoubled

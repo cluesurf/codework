@@ -1,0 +1,20 @@
+{
+  "objscript": "0.2",
+  "description": "Structural record typing accepts any object having a string label field",
+  "types": {
+    "Labeled": { "label": "string" },
+    "Product": { "label": "string", "price": "int" }
+  },
+  "functions": {
+    "printLabel": {
+      "params": { "item": "Labeled" },
+      "returns": "string",
+      "body": [{ "return": { "get": { "ref": "item" }, "at": "label" } }]
+    }
+  },
+  "returns": "string",
+  "body": [
+    { "let": "tea", "type": "Product", "value": { "obj": { "label": "Tea", "price": 5 } } },
+    { "return": { "call": "printLabel", "args": { "item": { "ref": "tea" } } } }
+  ]
+}

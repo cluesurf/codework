@@ -1,0 +1,11 @@
+Public Function FirstEven(nums As Integer[]) As Integer
+  Dim n As Integer
+  For Each n In nums
+    If n Mod 2 = 0 Then Return n
+  Next
+  Return -1
+End
+
+Public Sub Main()
+  Print FirstEven([3, 7, 8, 12])
+End

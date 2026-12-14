@@ -1,0 +1,14 @@
+define record_sign(n) {
+    if (n > 0) {
+        print "pos\n"
+    } else if (n == 0) {
+        print "zero\n"
+    } else {
+        print "neg\n"
+    }
+    return 0
+}
+
+ignored = record_sign(5)
+ignored = record_sign(0)
+ignored = record_sign(-2)

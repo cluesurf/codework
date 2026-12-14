@@ -1,0 +1,5 @@
+SELECT ?safeDiv ?shortOr WHERE {
+  VALUES (?divisor ?dividend) { (0 10) }
+  BIND(?divisor != 0 && ((?dividend - ?divisor * FLOOR(?dividend / ?divisor)) = 0) AS ?safeDiv)
+  BIND(true || (1 / 0 = 0) AS ?shortOr)
+}

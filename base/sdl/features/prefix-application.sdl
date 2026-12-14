@@ -1,0 +1,20 @@
+procedure Add;
+  fpar in x Integer, in y Integer;
+  returns Integer;
+  start;
+    return x + y;
+endprocedure Add;
+
+procedure Mul;
+  fpar in x Integer, in y Integer;
+  returns Integer;
+  start;
+    return x * y;
+endprocedure Mul;
+
+procedure ComputeScaled;
+  fpar in a Integer, in b Integer, in c Integer;
+  returns Integer;
+  start;
+    return call Mul(call Add(a, b), c);
+endprocedure ComputeScaled;

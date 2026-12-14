@@ -1,0 +1,5 @@
+-- Immutable symbolic definitions in CTL*; state changes occur only across transitions
+base = 10
+next = base + 5
+A G (base = 10 && next = 15)
+A G (counter = 0 -> E X (counter = 1 && E X (counter = 2)))

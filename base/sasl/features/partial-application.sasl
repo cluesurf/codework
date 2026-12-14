@@ -1,0 +1,8 @@
+|| Supplying the prefix argument produces a specialized logger
+def append () ys = ys
+    append (x : xs) ys = x : append xs ys
+
+def formatTag prefix text = append prefix text
+def infoLog = formatTag "[info] "
+
+infoLog "ready" ?

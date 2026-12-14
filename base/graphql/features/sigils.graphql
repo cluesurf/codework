@@ -1,0 +1,10 @@
+# Variables use the `$` sigil and directives use the `@` sigil.
+query CombinedTotal(
+  $count: Int! = 2
+  $scores: [Int!]! = [10, 20]
+  $active: Boolean! = true
+) {
+  summary(count: $count, scores: $scores) @include(if: $active) {
+    combinedTotal
+  }
+}

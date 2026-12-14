@@ -1,0 +1,14 @@
+:: Built-in ARITHM requirement verifies definitional equalities directly
+environ
+ vocabularies NUMBERS, NAT_1, ARYTM_3;
+ notations NAT_1, XCMPLX_0;
+ requirements NUMERALS, ARITHM;
+
+begin
+
+:: Checked directly by built-in reduction without rewrite lemmas
+theorem
+  2 + 3 = 5;
+
+theorem
+  (2 * 3) + 4 = 10;

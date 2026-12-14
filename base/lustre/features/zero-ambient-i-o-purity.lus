@@ -1,0 +1,5 @@
+-- Lustre provides zero ambient clock, file, or network primitives
+function normalize_code(raw_code: int) returns (clean: int);
+let
+  clean = if raw_code < 0 then 0 else raw_code;
+tel

@@ -1,0 +1,16 @@
+app Cities
+Given
+  City { code: text, name: text }
+  policy City read=members
+When
+  scenario find_city(code: text) -> text? by=members
+    do
+      if code == "BKY"
+        return "Berkeley"
+      return null
+  scenario resolve_city(code: text) -> text by=members
+    do
+      let found = call find_city(code=code)
+      if found != null
+        return found
+      return "unknown"

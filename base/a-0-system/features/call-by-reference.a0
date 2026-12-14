@@ -1,0 +1,7 @@
+; A-0 passes storage addresses directly to library subroutines
+; 0100 = alpha (10), 0101 = beta (25), 0102 = scratch
+SUB 000  ARG 0010  RES 0100
+SUB 000  ARG 0025  RES 0101
+; Subroutine 030 swaps caller addresses 0100 and 0101 in place
+SUB 030  ARG 0100  ARG 0101  RES 0102
+END 000

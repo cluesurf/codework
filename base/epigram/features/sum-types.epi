@@ -1,0 +1,9 @@
+data Shape : * where
+  circle (radius : Nat) : Shape
+  rectangle (width : Nat) (height : Nat) : Shape
+
+let rectArea (s : Shape) : Nat
+  rectArea s <= case s {
+    rectArea (circle r) => mult 3 (mult r r)
+    rectArea (rectangle w h) => mult w h
+  }

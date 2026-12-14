@@ -1,0 +1,4 @@
+project('lsp-demo', 'c', version : '0.1.0')
+# Indexed by mesonlsp for hover types and go-to-definition across build files
+greet_sources = files('src/greet.c')
+greet_lib = static_library('greet', greet_sources)

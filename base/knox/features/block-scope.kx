@@ -1,0 +1,13 @@
+fn scopeDemo() -> (int, int) {
+  let total: int = 10;
+  let mut innerTotal: int = 0;
+  {
+    let total: int = 25;
+    innerTotal = total;
+  }
+  return (innerTotal, total);
+}
+
+fn main() -> () {
+  print(scopeDemo());
+}

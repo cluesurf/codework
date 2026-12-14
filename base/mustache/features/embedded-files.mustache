@@ -1,0 +1,3 @@
+{{! Partials embed static assets such as version.mustache at bundle time }}
+<span class="version">{{> version}}</span>
+{{! version partial resolves to 1.4.0 without runtime filesystem I/O }}

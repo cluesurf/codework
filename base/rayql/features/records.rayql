@@ -1,0 +1,10 @@
+table books {
+  title: text
+  pages: int
+}
+
+query book_summary() {
+  from books
+  where title == "SICP"
+  select title || " (" || cast(pages as text) || " pages)" as summary
+}

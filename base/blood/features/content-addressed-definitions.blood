@@ -1,0 +1,13 @@
+// Definitions are indexed by the structural BLAKE3 hash of their AST and dependencies.
+fn times_two(x: Int) -> Int {
+    x * 2
+}
+
+fn quad(x: Int) -> Int {
+    times_two(times_two(x))
+}
+
+fn main() {
+    // Renaming `double` to `times_two` keeps `quad`'s content hash identical.
+    assert(quad(3) == 12)
+}

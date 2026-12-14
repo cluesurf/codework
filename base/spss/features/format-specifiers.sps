@@ -1,0 +1,11 @@
+INPUT PROGRAM.
+  STRING label (A6) row (A20).
+  COMPUTE label = 'pi'.
+  COMPUTE value = 3.14159.
+  FORMATS value (F6.2).
+  COMPUTE row = CONCAT(RPAD(RTRIM(label), 6), STRING(value, F6.2)).
+  END CASE.
+  END FILE.
+END INPUT PROGRAM.
+LIST VARIABLES=row.
+EXECUTE.

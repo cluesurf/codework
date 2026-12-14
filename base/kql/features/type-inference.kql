@@ -1,0 +1,9 @@
+let numbers = dynamic([1, 2, 3]);
+print Total = tolong(
+    toscalar(
+        print Items = numbers
+        | mv-expand Item = Items to typeof(long)
+        | extend Doubled = Item * 2
+        | summarize sum(Doubled)
+    )
+)

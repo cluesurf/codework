@@ -1,0 +1,14 @@
+package example:packets@0.1.0;
+
+interface header {
+  flags packet-flags {
+    version-bit0,
+    version-bit1,
+    version-bit2,
+    priority-low,
+    priority-high,
+    active,
+  }
+
+  pack-flags: func(f: packet-flags) -> u8;
+}

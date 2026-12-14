@@ -1,0 +1,14 @@
+app Storefront
+Given
+  Item { sku: text, price: int }
+  policy Item read=members
+When
+  scenario lookup_price(sku: text) -> int by=members
+    do
+      if sku == "book"
+        return 15
+      return 0
+Then
+  page /quote title="Quote"
+    form lookup_price fields=sku
+    text "Total: {lookup_price(sku="book") * 2}"

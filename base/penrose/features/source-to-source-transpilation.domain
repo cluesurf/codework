@@ -1,0 +1,9 @@
+-- Compile Domain + Substance + Style trio to standalone SVG via roger trio
+type Person
+predicate Greet(Person)
+
+forall Person p where Greet(p) {
+  shape p.label = Text {
+    string : "Hello, Ada!"
+  }
+}

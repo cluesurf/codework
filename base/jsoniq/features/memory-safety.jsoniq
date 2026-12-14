@@ -1,0 +1,6 @@
+(: Pure value-oriented immutable arrays eliminate raw pointers and data races :)
+let $nums := [1, 2, 3, 4]
+let $slice := [ for $i in 2 to 3 return $nums[[$i]] ]
+let $slice-sum := sum($slice[])
+let $updated := [ $nums[], 5 ]
+return { "sliceSum": $slice-sum, "updated": $updated }

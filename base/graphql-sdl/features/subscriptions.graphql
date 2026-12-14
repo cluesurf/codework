@@ -1,0 +1,15 @@
+type TickEvent {
+  elapsedSeconds: Int!
+  running: Boolean!
+}
+
+type Subscription {
+  timerTick(intervalMs: Int! = 1000): TickEvent!
+}
+
+subscription WatchTimer {
+  timerTick(intervalMs: 1000) {
+    elapsedSeconds
+    running
+  }
+}

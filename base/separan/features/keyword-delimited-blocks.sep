@@ -1,0 +1,17 @@
+SEP:classifySign
+  func classifySign(n) :classify_body
+    if n > 0 :sign_branch
+      return "positive"
+    elif n < 0
+      return "negative"
+    else
+      return "zero"
+    endif:sign_branch
+  endfunc:classify_body
+END_SEP:classifySign
+
+SEP:main
+  print classifySign(7)
+  print classifySign(-3)
+  print classifySign(0)
+END_SEP:main

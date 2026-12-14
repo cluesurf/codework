@@ -1,0 +1,9 @@
+from [{ temp = 22 }]
+derive {
+  tier = case [
+    temp >= 30 => "hot",
+    temp >= 15 => "mild",
+    true => "cold",
+  ],
+}
+select { temp, tier }

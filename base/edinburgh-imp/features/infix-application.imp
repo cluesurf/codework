@@ -1,0 +1,10 @@
+%begin
+  %predicate divides(%integer a, b)
+    %true %if b - (b // a) * a = 0
+    %false
+  %end
+
+  ! IMP77 supports infix binary operators and relational predicates
+  %if divides(3, 12) %and (12 = 3 * 4) %then printstring("true")
+  newline
+%endofprogram

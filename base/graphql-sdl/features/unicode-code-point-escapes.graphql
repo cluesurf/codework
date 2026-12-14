@@ -1,0 +1,6 @@
+# Decodes BMP escape (\u03BB) and astral escape (\u{1F680}) inside a string literal.
+type Query {
+  badge(
+    label: String! = "\u03BB \u{1F680}"
+  ): String!
+}

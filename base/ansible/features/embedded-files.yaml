@@ -1,0 +1,9 @@
+- name: Bake control-node file content into playbook payload at evaluation time
+  hosts: localhost
+  gather_facts: false
+  vars:
+    embedded_version: "{{ lookup('ansible.builtin.file', 'version.txt') | trim }}"
+  tasks:
+    - name: Emit embedded version without reading remote target filesystem
+      ansible.builtin.debug:
+        msg: "Version {{ embedded_version }}"

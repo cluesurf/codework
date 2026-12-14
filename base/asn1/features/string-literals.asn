@@ -1,0 +1,7 @@
+GreetingModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+  lineFeed UTF8String ::= { 0, 0, 0, 10 }
+
+  Greeting ::= UTF8String
+
+  greeting Greeting ::= { "Hello, ""world""", lineFeed }
+END

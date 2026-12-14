@@ -1,0 +1,23 @@
+scalar Int8
+scalar UInt16
+scalar Int64
+
+type WidthReport {
+  small: Int8!
+  port: UInt16!
+  counter: Int64!
+  byteSizes: [Int!]!
+}
+
+type Query {
+  fixedWidths(small: Int8!, port: UInt16!, counter: Int64!): WidthReport!
+}
+
+query CheckWidths {
+  fixedWidths(small: 127, port: 65535, counter: 1000000000000) {
+    small
+    port
+    counter
+    byteSizes
+  }
+}

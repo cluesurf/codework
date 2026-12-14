@@ -1,0 +1,6 @@
+(: All let bindings in JSONiq are immutable by default :)
+let $base := 10
+let $next := $base + 5
+(: Controlled updates derive new values without mutating existing bindings :)
+let $counter := count((1, 2))
+return { "base": $base, "next": $next, "counter": $counter }

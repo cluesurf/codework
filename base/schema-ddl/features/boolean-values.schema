@@ -1,0 +1,9 @@
+package status
+
+// Strict boolean fields packed into 1 bit each on the wire
+type SystemFlags
+{
+    is_ready  bool
+    has_error bool
+    can_run   bool
+}

@@ -1,0 +1,14 @@
+declaration enumeration Tier:
+  -- Hot
+  -- Mild
+  -- Cold
+
+declaration scope WeatherTier:
+  input temp content integer
+  output tier content Tier
+
+scope WeatherTier:
+  definition tier equals
+    if temp >= 30 then Hot
+    else if temp >= 15 then Mild
+    else Cold

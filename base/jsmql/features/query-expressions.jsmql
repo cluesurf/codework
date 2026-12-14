@@ -1,0 +1,6 @@
+// Query employees in Eng ordered by salary descending
+$$ = $$$.employees
+  .filter(e => e.department === "Eng")
+  .toSorted({ salary: -1 })
+  .map(e => e.name);
+// Result: ["Ada", "Cam"]

@@ -1,0 +1,7 @@
+fn main() -> Unit
+    let port = 8080
+    let nextPort = port + 1
+    # Reassigning an immutable binding is rejected:
+    # port = 9090
+    println(nextPort)
+end

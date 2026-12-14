@@ -1,0 +1,10 @@
+function divmod(dividend, divisor: int) returns (quotient, remainder: int);
+let
+  quotient = dividend div divisor;
+  remainder = dividend mod divisor;
+tel
+
+node sample_divmod() returns (q, r: int);
+let
+  (q, r) = divmod(17, 5); -- q = 3, r = 2
+tel

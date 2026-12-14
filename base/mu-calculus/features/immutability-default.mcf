@@ -1,0 +1,11 @@
+% Bindings are immutable; state updates thread explicit parameters
+forall base: Nat . (
+  val(base == 10) =>
+    forall next: Nat . (
+      val(next == base + 5) =>
+        mu Reach(counter: Nat = 0) . (
+          val(counter == 2) ||
+          <inc> Reach(counter + 1)
+        )
+    )
+)

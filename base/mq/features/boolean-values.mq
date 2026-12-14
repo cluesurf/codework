@@ -1,0 +1,6 @@
+# Strict boolean values with logical NOT, AND, and OR
+let is_ready = true
+| let has_error = false
+| let ok = is_ready && !has_error
+| let failed = !is_ready || has_error
+| [ok, failed, is_bool(is_ready), is_bool(1)]

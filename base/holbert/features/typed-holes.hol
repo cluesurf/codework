@@ -1,0 +1,8 @@
+-- Typed hole ?hole reports expected type Int with f and x in scope
+def applyTwice f x = f (?hole)
+
+theorem hole_goal:
+  (f : Int -> Int)
+  (x : Int)
+  ----------------
+  |- f (?hole) : Int

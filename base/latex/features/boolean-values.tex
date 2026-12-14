@@ -1,0 +1,15 @@
+\documentclass{article}
+\ExplSyntaxOn
+\bool_new:N \l_is_ready_bool
+\bool_new:N \l_has_error_bool
+\bool_set_true:N \l_is_ready_bool
+\bool_set_false:N \l_has_error_bool
+\NewDocumentCommand{\checkFlags}{}
+  {
+    \bool_if:nTF { \l_is_ready_bool && !\l_has_error_bool } { true } { false },~
+    \bool_if:nTF { !\l_is_ready_bool || \l_has_error_bool } { true } { false }
+  }
+\ExplSyntaxOff
+\begin{document}
+\checkFlags
+\end{document}

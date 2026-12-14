@@ -1,0 +1,6 @@
+# Broadcast a 1D row bias vector across every row of a 2D (row, col) matrix
+(
+  matrix_cell_value
+  + on(col) group_left()
+  row_bias_value
+)

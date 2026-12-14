@@ -1,0 +1,11 @@
+rule refl:
+  ---------
+  |- x = x
+
+theorem sum_refl:
+  |- 2 + 3 = 5
+  by refl
+
+theorem append_refl:
+  |- append [1, 2] [3] = [1, 2, 3]
+  by refl

@@ -1,0 +1,10 @@
+# Tracing GC preserves reachable chains and frees orphan cycles
+(let (Tail (cons 'tail NIL)
+      Middle (cons 'middle Tail)
+      Head (cons 'head Middle) )
+   (let (OrphanA (cons 'a NIL) OrphanB (cons 'b NIL))
+      (con OrphanA OrphanB)
+      (con OrphanB OrphanA) )
+   (gc)
+   (prinl Head) )
+(bye)

@@ -1,0 +1,8 @@
+Rem Two sprite instances with isolated AMAL local speed registers (R0)
+Sprite 1,0,100,1
+Sprite 2,0,120,1
+Amal 1,"Let R0=5; Let X=X+R0;"
+Amal 2,"Let R0=10; Let X=X+R0;"
+Amal On
+Wait Vbl
+Print X Sprite(1);X Sprite(2)

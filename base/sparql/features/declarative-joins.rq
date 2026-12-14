@@ -1,0 +1,12 @@
+SELECT ?personName ?deptName WHERE {
+  VALUES (?personId ?personName ?deptId) {
+    (1 "Ada" 10)
+    (2 "Ben" 20)
+    (3 "Cam" 10)
+  }
+  VALUES (?deptId ?deptName) {
+    (10 "Eng")
+    (20 "Ops")
+  }
+}
+ORDER BY ?personId

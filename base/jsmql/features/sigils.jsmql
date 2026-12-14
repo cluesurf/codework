@@ -1,0 +1,5 @@
+// JSMQL sigils: $ = current doc, $$ = active pipeline, $$$ = database
+const $count = 2;
+$$ = $$$.scores.filter(s => s.value >= 10); // [10, 20]
+const $meta = { active: 1 };
+const combined = $count + $$.size(); // 4

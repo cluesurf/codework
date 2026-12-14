@@ -1,0 +1,8 @@
+const nickname = null;
+
+function displayName(value) {
+  return value === null ? "guest" : value;
+}
+
+const shown = displayName(nickname); // "guest"
+const empty = displayName("");       // ""

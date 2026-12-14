@@ -1,0 +1,14 @@
+let callCounter = 0
+
+fn getIndex() {
+  callCounter++
+  return 1
+}
+
+fn bumpSlot(counts, selector) {
+  counts[selector()] += 5
+}
+
+let counts = [10, 20, 30]
+bumpSlot(counts, getIndex)
+print("${counts[1]} (calls: ${callCounter})")

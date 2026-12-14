@@ -1,0 +1,7 @@
+// Double an integer input by multiplying by two.
+define double_value (Int32 -> Int32):
+  -> n;
+  n * 2 // multiply input by 2
+
+define main (-> +IO):
+  21 double_value show say

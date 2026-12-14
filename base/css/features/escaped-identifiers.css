@@ -1,0 +1,9 @@
+/* Backslash escapes allow keyword or punctuation tokens inside CSS identifiers */
+.\63 lass {
+  --\74 ype: "widget";
+  --class\:label: var(--\74 ype);
+}
+
+.\63 lass::after {
+  content: var(--class\:label);
+}

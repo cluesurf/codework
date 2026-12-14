@@ -1,0 +1,7 @@
+// Pure signature omits +IO and any mutation permission.
+define square_sum (Int32, Int32 -> Int32):
+  -> a, b;
+  (a * a) + (b * b)
+
+define main (-> +IO):
+  3 4 square_sum show say

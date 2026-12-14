@@ -1,0 +1,10 @@
+0010 PRINT pickLabel$(TRUE)
+0020 END
+0030 FUNC pickLabel$(flag) CLOSED
+0040   IF flag THEN
+0050     label$ := "enabled"
+0060   ELSE
+0070     label$ := "disabled"
+0080   ENDIF
+0090   RETURN label$
+0100 ENDFUNC pickLabel$

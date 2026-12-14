@@ -1,0 +1,9 @@
+// Group salaries by department and filter totals above 200
+$$ = $$$.salaries
+  .group({
+    _id: $.department,
+    headcount: { $sum: 1 },
+    totalSalary: { $sum: $.salary }
+  })
+  .filter(g => g.totalSalary > 200)
+  .map(g => ({ department: g._id, headcount: g.headcount, totalSalary: g.totalSalary }));

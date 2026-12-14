@@ -1,0 +1,21 @@
+{
+  "schema_version": "x07.x07ast@0.4.0",
+  "kind": "entry",
+  "module_id": "main",
+  "imports": [],
+  "decls": [
+    {
+      "kind": "defn",
+      "name": "main.circle_area",
+      "params": [{ "name": "radius", "ty": "f64" }],
+      "result": "f64",
+      "body": ["*", 3.141592653589793, ["*", "radius", "radius"]]
+    }
+  ],
+  "solve": [
+    "begin",
+    ["let", "inf", ["/", 1.0, 0.0]],
+    ["let", "nan", ["/", 0.0, 0.0]],
+    ["tuple", ["main.circle_area", 2.5], "inf", ["!=", "nan", "nan"]]
+  ]
+}

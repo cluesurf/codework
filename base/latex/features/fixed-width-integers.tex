@@ -1,0 +1,16 @@
+% Compile with LuaLaTeX
+\documentclass{article}
+\newcommand{\intWidths}{%
+  \directlua{
+    local small, port, counter = 127, 65535, 1000000000000
+    tex.sprint(string.format(
+      "Int8=%d (%dB), UInt16=%d (%dB), Int64=%d (%dB)",
+      small, string.packsize("b"),
+      port, string.packsize("H"),
+      counter, string.packsize("i8")
+    ))
+  }%
+}
+\begin{document}
+\intWidths
+\end{document}

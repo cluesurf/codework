@@ -1,0 +1,7 @@
+// Formatted deterministically by Kusto.Language / KQL Explorer formatter
+let greet = (name: string) {
+    strcat("Hello, ", name, "!")
+};
+datatable(Name: string)["Ada", "Lin"]
+| extend Greeting = greet(Name)
+| project Greeting

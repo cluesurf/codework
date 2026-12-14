@@ -1,0 +1,8 @@
+// Object graph grammar representing reachable chains and orphan cycles
+GraphTrace {
+  Graph = Edge+
+  Edge
+    = Node "->" Node   -- directed
+    | Node "<->" Node  -- cycle
+  Node = letter alnum*
+}

@@ -1,0 +1,11 @@
+fn parityLabel(n: int) -> str
+{
+    label = if n % 2 == 0 { "even" } else { "odd" }
+    label
+}
+
+fn main()
+{
+    print(parityLabel(4))
+    print(parityLabel(7))
+}

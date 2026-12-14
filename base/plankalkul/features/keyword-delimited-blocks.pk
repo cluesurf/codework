@@ -1,0 +1,7 @@
+P1 classifySign (V0[:32.0]) => R0[:8.0]
+  BEGIN
+    V0 > 0 -> 1 => R0
+    V0 < 0 -> -1 => R0
+    V0 == 0 -> 0 => R0
+  END
+END

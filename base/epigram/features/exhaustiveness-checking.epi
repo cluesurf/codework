@@ -1,0 +1,12 @@
+data TrafficLight : * where
+  red : TrafficLight
+  yellow : TrafficLight
+  green : TrafficLight
+
+-- Every constructor is covered; omitting any branch fails elaboration
+let nextLight (light : TrafficLight) : TrafficLight
+  nextLight light <= case light {
+    nextLight red => green
+    nextLight green => yellow
+    nextLight yellow => red
+  }

@@ -1,0 +1,10 @@
+FUNC checkReadiness -> SHAPE
+  LET isReady true
+  LET hasError false
+  LET canProceed AND isReady (NOT hasError)
+  LET blocked OR (NOT isReady) hasError
+  # Integers like 1 are rejected where BOOL is required
+  RETURN { canProceed canProceed, blocked blocked }
+
+FLOW readiness get /ready
+  RETURN 200 checkReadiness

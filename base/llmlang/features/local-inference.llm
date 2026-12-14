@@ -1,0 +1,8 @@
+// Local types i64 and [f64] inferred without annotations
+: summarize
+    = count 42
+    = scores [1.5, 2.5]
+    + > count @ len $ scores
+
+: main
+    @ summarize

@@ -1,0 +1,10 @@
+function pioneer_record() returns (name_id: int; year: int);
+let
+  -- Heterogeneous tuple (name_id=1 for "Ada", year=1843)
+  (name_id, year) = (1, 1843);
+tel
+
+node inspect_tuple() returns (id, born: int);
+let
+  (id, born) = pioneer_record();
+tel

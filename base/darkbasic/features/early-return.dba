@@ -1,0 +1,13 @@
+global dim nums(3) as integer
+nums(0) = 3 : nums(1) = 7 : nums(2) = 8 : nums(3) = 12
+
+function firstEven()
+    for i = 0 to array count(nums())
+        if (nums(i) mod 2) = 0
+            exitfunction nums(i)
+        endif
+    next i
+endfunction -1
+
+print firstEven()
+end

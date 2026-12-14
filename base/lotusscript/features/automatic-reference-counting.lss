@@ -1,0 +1,21 @@
+Option Public
+Option Declare
+Dim dropLog As String
+Class TrackedBuffer
+  Private label As String
+  Sub New(ByVal name As String)
+    Me.label = name
+  End Sub
+  Sub Delete
+    dropLog = dropLog & Me.label & ";"
+  End Sub
+End Class
+Sub Initialize
+  Dim firstRef As TrackedBuffer
+  Dim secondRef As TrackedBuffer
+  Set firstRef = New TrackedBuffer("alpha")
+  Set secondRef = firstRef
+  Set firstRef = Nothing
+  Set secondRef = Nothing
+  Print dropLog ' alpha;
+End Sub

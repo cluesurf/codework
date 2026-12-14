@@ -1,0 +1,5 @@
+# Local list and accumulator types inferred from initializers
+node DoubleSum
+  values = [1, 2, 3]
+  doubled = map(values, n -> n * 2)
+  output total = sum(doubled)

@@ -1,0 +1,8 @@
+-- Freestanding transputer/bare-metal MMIO routine with zero OS or heap
+INT32 FUNCTION add.mmio (VAL INT32 a, VAL INT32 b) IS a PLUS b :
+
+PROC write.mmio (VAL INT32 a, VAL INT32 b)
+  INT32 mmio.reg:
+  PLACE mmio.reg AT #80000000:
+  mmio.reg := add.mmio (a, b)
+:

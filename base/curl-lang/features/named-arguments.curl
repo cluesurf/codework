@@ -1,0 +1,8 @@
+{curl 8.0 applet}
+
+{define-proc {connect host:String = "localhost", port:int = 80, tls:bool = false}:String
+    {let scheme:String = {if tls then "https" else "http"}}
+    {return scheme & "://" & host & ":" & port}
+}
+
+{value {connect tls = true, port = 443, host = "example.com"}}

@@ -1,0 +1,18 @@
+name: Record Sign
+on:
+  workflow_dispatch:
+    inputs:
+      n:
+        type: number
+        default: -3
+jobs:
+  record-sign:
+    runs-on: ubuntu-latest
+    steps:
+      - if: ${{ inputs.n > 0 }}
+        run: echo "pos" >> sign.log
+      - if: ${{ inputs.n == 0 }}
+        run: echo "zero" >> sign.log
+      - if: ${{ inputs.n < 0 }}
+        run: echo "neg" >> sign.log
+      - run: cat sign.log

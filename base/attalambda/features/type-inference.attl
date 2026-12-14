@@ -1,0 +1,12 @@
+#lang attalambda
+
+; Hindley-Milner (--check=hm) infers List Int and Int without annotations
+(def sum-doubled xs =
+  (list-case xs
+    0
+    (lambda head tail
+      (add (mul head 2) (sum-doubled tail)))))
+
+(def nums = (cons 1 (cons 2 (cons 3 NIL))))
+(def total = (sum-doubled nums))
+; total evaluates to 12

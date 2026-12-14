@@ -1,0 +1,10 @@
+app CircleMath
+When
+  scenario circle_area(radius: decimal) -> decimal by=members
+    do
+      return 3.141592653589793 * radius * radius
+  scenario inspect_ieee() -> list<bool> by=members
+    do
+      let inf = 1.0 / 0.0
+      let nan_val = 0.0 / 0.0
+      return [inf > 0.0, nan_val != nan_val]

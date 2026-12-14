@@ -1,0 +1,19 @@
+=encoding UTF-8
+
+=head1 NAME
+
+Greet - Transpiled from Pod to HTML or man via C<pod2html>
+
+=head1 SYNOPSIS
+
+    sub greet {
+        my ($name) = @_;
+        return "Hello, $name!";
+    }
+    print greet("Ada"), "\n";
+
+=head1 RESULT
+
+Prints C<Hello, Ada!> while C<pod2html> emits standalone HTML.
+
+=cut

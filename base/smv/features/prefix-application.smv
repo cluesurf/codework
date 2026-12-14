@@ -1,0 +1,8 @@
+MODULE main
+DEFINE
+  a := 3;
+  b := 4;
+  c := 5;
+  compute_scaled := (a + b) * c;
+-- Prefix CTL operators AG and ! apply directly to the following formula
+SPEC AG !(compute_scaled != 35)

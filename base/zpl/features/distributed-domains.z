@@ -1,0 +1,12 @@
+program distributed_domains;
+
+region D = [1..16];
+
+procedure distributed_domains();
+var
+  A : [D] integer;
+begin
+  -- ZPL distributes region D automatically across the processor grid
+  [D] A := Index1 * 2;
+  [D] writeln(A);
+end;

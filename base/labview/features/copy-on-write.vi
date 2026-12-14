@@ -1,0 +1,9 @@
+// LabVIEW G Dataflow Copy-On-Write (buffer allocation on branch mutation)
+Constant(I32[]) original = [10, 20, 30];
+
+// Branching the wire shares the backing array until a mutating primitive runs
+Wire copy = original;
+I32[] modified = ReplaceArraySubset(copy, index = 0, newElement = 99);
+
+Indicator(I32[]) origOut = original; // [10, 20, 30]
+Indicator(I32[]) copyOut = modified; // [99, 20, 30]

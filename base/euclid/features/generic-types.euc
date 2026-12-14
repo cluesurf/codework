@@ -1,0 +1,13 @@
+type ListOps(type T, size: SignedInt) = module
+  exports (FirstOrDefault)
+  type Items = array 1..size of T
+
+  function FirstOrDefault(items: Items, len: SignedInt, fallback: T) returns out: T =
+  begin
+    if len > 0 then
+      out := items(1)
+    else
+      out := fallback
+    end if
+  end FirstOrDefault
+end ListOps

@@ -1,0 +1,11 @@
+vars: {
+  isReady: true
+  hasError: false
+}
+
+flags: {
+  canProceed: "true (isReady && !hasError)"
+  isBlocked: "false (!isReady || hasError)"
+  style.animated: true
+  style.3d: false
+}

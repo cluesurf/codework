@@ -1,0 +1,20 @@
+# Checked 8-bit unsigned addition (max 255)
+push 200 0
+push 50 0
+add
+dup
+push 255 0
+gt
+jnz overflow
+print
+push 250 0
+push 10 0
+add
+push 255 0
+gt
+jnz overflow
+halt
+overflow:
+push -1 0
+print
+halt

@@ -1,0 +1,11 @@
+type Query {
+  evaluateFlags(
+    isReady: Boolean! = true
+    hasError: Boolean! = false
+  ): Boolean!
+}
+
+# GraphQL strictly rejects integer 1 where Boolean is expected.
+query CheckFlags {
+  evaluateFlags(isReady: true, hasError: false)
+}

@@ -1,0 +1,13 @@
+MODULE ptr_arith_mod (IDENT = '1.0') =
+BEGIN
+  GLOBAL ROUTINE test_ptr_arith (out_elem, out_diff) =
+  BEGIN
+    LOCAL values : VECTOR[4] INITIAL(10, 20, 30, 40);
+    LOCAL ptr;
+    ptr = values;
+    .out_elem = .(.ptr + 2 * %UPVAL);
+    .out_diff = ((.ptr + 3 * %UPVAL) - .ptr) / %UPVAL;
+    ..out_elem
+  END;
+END
+ELUDOM

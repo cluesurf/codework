@@ -1,0 +1,16 @@
+- name: Assert positive denominator before computing ratio
+  hosts: localhost
+  gather_facts: false
+  vars:
+    numerator: 15
+    denominator: 3
+  tasks:
+    - name: Assert denominator is strictly positive
+      ansible.builtin.assert:
+        that:
+          - denominator > 0
+        fail_msg: "denominator must be positive"
+
+    - name: Compute positive ratio
+      ansible.builtin.set_fact:
+        ratio: "{{ numerator / denominator }}"

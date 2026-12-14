@@ -1,0 +1,10 @@
+// Compile: boruna build hello.ax -o hello.axb
+// Run on VM: boruna run hello.axb
+fn greeting() -> String {
+    "Hello, Ada!"
+}
+
+fn main() -> Int !{io} {
+    println(greeting())
+    0
+}

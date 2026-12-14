@@ -1,0 +1,20 @@
+{
+  "objscript": "0.2",
+  "description": "IEEE-754 floating-point circle area and special division outcomes",
+  "functions": {
+    "circleArea": {
+      "params": { "radius": "float" },
+      "returns": "float",
+      "body": [
+        { "return": { "op": "*", "left": 3.141592653589793, "right": { "op": "*", "left": { "ref": "radius" }, "right": { "ref": "radius" } } } }
+      ]
+    }
+  },
+  "returns": "json",
+  "body": [
+    { "let": "area", "value": { "call": "circleArea", "args": { "radius": 2.5 } } },
+    { "let": "inf", "value": { "op": "/", "left": 1.0, "right": 0.0 } },
+    { "let": "nan", "value": { "op": "/", "left": 0.0, "right": 0.0 } },
+    { "return": { "obj": { "area": { "ref": "area" }, "isInf": { "op": "==", "left": { "ref": "inf" }, "right": { "op": "/", "left": 2.0, "right": 0.0 } }, "nanSelfEqual": { "op": "==", "left": { "ref": "nan" }, "right": { "ref": "nan" } } } } }
+  ]
+}

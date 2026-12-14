@@ -1,0 +1,9 @@
+Def applyTwice(self, fn, value)
+{
+  ^eval(fn, eval(fn, value));
+}
+
+Def testApplyTwice(self)
+{
+  ^applyTwice(self, { using(x) x + 3 }, 4);
+}

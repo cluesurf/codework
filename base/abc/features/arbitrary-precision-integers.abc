@@ -1,0 +1,9 @@
+\ Exact unbounded integers compute 2**100 and factorial 30 without overflow
+HOW TO RETURN factorial n:
+  PUT 1 IN acc
+  FOR k IN {1..n}:
+    PUT acc * k IN acc
+  RETURN acc
+
+WRITE 2 ** 100 /
+WRITE factorial 30 /

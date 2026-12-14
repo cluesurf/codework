@@ -1,0 +1,9 @@
+namespace strings
+
+const greeting = "Hello, \"world\"\n"
+
+mcfun main:
+    var #length = len(greeting)
+    var hasNewline = endsWith(greeting, "\n")
+    if hasNewline:
+        /tellraw @a {{[greeting, "Length: ", text(#length)]}}

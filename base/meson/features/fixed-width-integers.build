@@ -1,0 +1,8 @@
+project('widths', 'c')
+cc = meson.get_compiler('c')
+small = 127
+port = 65535
+counter = 1000000000000
+assert(cc.sizeof('int8_t', prefix : '#include <stdint.h>') == 1)
+assert(cc.sizeof('uint16_t', prefix : '#include <stdint.h>') == 2)
+assert(cc.sizeof('int64_t', prefix : '#include <stdint.h>') == 8)

@@ -1,0 +1,13 @@
+direction: right
+a: "a = 6"
+b: "b = 4"
+add: "Add (10)"
+multiply: "Multiply (24)"
+subtract: "Subtract (14)"
+
+a -> add
+b -> add
+a -> multiply
+b -> multiply
+multiply -> subtract: "24"
+add -> subtract: "10"

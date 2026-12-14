@@ -1,0 +1,4 @@
+// Stack PUSH and POP enforce single consumption of a Ticket token
+ticket_id = @{ ASCII_ALPHANUMERIC+ }
+ticket = { "Ticket(" ~ ticket_id ~ ")" }
+redeem = { SOI ~ PUSH(ticket) ~ " -> redeem(" ~ POP ~ ")" ~ EOI }

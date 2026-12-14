@@ -1,0 +1,12 @@
+$OBJECT (HELLO.OBJ)
+HELLO: DO;
+  BDOS: PROCEDURE (FUNC, PARAM) EXTERNAL;
+    DECLARE FUNC BYTE;
+    DECLARE PARAM ADDRESS;
+  END BDOS;
+
+  DECLARE MSG DATA ('Hello, Ada!', 0DH, 0AH, '$');
+
+  /* Compile directly to Intel 8080/86 machine code */
+  CALL BDOS(9, .MSG);
+END HELLO;

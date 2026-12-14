@@ -1,0 +1,13 @@
+DATA TYPE BOOK
+  RECORD
+    [4]BYTE title:
+    INT pages:
+:
+
+PROC inspect.book ([4]BYTE out.title, INT out.pages)
+  BOOK sicp:
+  SEQ
+    sicp := ["SICP", 657]
+    out.title := sicp[title]
+    out.pages := sicp[pages]
+:

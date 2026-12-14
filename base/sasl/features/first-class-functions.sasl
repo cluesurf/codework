@@ -1,0 +1,10 @@
+|| Functions are ordinary values stored in lists
+def addOne x = x + 1
+def square x = x * x
+
+def pipeline () x = x
+    pipeline (f : fs) x = pipeline fs (f x)
+
+def ops = (addOne, square)
+
+pipeline ops 3 ?

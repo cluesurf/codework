@@ -1,0 +1,9 @@
+dec items = [10, 20, 30]
+dec view = items[0:3]
+dec total = 0
+for value in view {
+    flux total = total + value
+}
+flux items = items + [40]
+stdout(total)
+stdout(items)

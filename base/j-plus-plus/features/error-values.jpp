@@ -1,0 +1,12 @@
+fn safe_div(a, b) {
+    if b == 0 { {error: "#DIV/0!"} } else { {value: a / b} }
+}
+
+fn add_five(cell) {
+    if has(cell, "error") { cell } else { {value: cell.value + 5} }
+}
+
+{
+    normal: add_five(safe_div(10, 5)),
+    div_zero: add_five(safe_div(10, 0))
+}

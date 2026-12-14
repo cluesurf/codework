@@ -1,0 +1,9 @@
+# Local bindings infer concrete static types from their initializers.
+define function summarize taking nothing returning integer:
+  let count be 42.
+  let scores be a list of 1.5, 2.5.
+  return count plus length of scores.
+end.
+
+let total be invoke summarize to nothing.
+assert total is equal to 44.

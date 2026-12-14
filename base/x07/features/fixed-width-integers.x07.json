@@ -1,0 +1,14 @@
+{
+  "schema_version": "x07.x07ast@0.4.0",
+  "kind": "entry",
+  "module_id": "main",
+  "imports": [],
+  "decls": [],
+  "solve": [
+    "begin",
+    ["let", "small", ["i8.lit", 127]],
+    ["let", "port", ["u16.lit", 65535]],
+    ["let", "counter", ["i64.lit", 1000000000000]],
+    ["tuple", ["sizeof", "i8"], ["sizeof", "u16"], ["sizeof", "i64"]]
+  ]
+}

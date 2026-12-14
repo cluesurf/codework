@@ -1,0 +1,17 @@
+\ SELECT executes strictly the first matching numeric branch
+PUT {} IN log
+
+HOW TO record.sign n:
+  SHARE log
+  SELECT:
+    n > 0:
+      PUT "pos" IN log[#log + 1]
+    n = 0:
+      PUT "zero" IN log[#log + 1]
+    ELSE:
+      PUT "neg" IN log[#log + 1]
+
+record.sign 4
+record.sign 0
+record.sign -2
+WRITE log /

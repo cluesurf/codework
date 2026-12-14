@@ -1,0 +1,5 @@
+// Accept a unary function and apply it twice to value
+fn applyTwice(fnVal, value) {
+  fnVal(fnVal(value))
+}
+applyTwice((x) => x + 3, 4)

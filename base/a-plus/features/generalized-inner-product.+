@@ -1,0 +1,6 @@
+@ Standard matrix product (+.*) and min-plus tropical product (min.+)
+A := 2 2 rho 0 3 2 0
+B := 2 2 rho 1 4 5 2
+matMul := A +.* B
+tropical := A min.+ B
+(matMul; tropical)

@@ -1,0 +1,14 @@
+fn record_sign(n, log) {
+    if n > 0 {
+        append(log, "pos")
+    } else if n == 0 {
+        append(log, "zero")
+    } else {
+        append(log, "neg")
+    }
+}
+
+let log1 = record_sign(5, []);
+let log2 = record_sign(0, log1);
+let log3 = record_sign(-3, log2);
+{log: log3}

@@ -1,0 +1,10 @@
+DIM code% 32
+P% = code%
+[
+  OPT 2
+  ADD R0, R0, R1
+  MOV PC, R14
+]
+A% = 17 : B% = 25
+result% = USR(code%)
+PRINT result%

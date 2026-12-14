@@ -1,0 +1,7 @@
+fn classify_tier(temp: scalar) -> vec3 {
+    let hot: vec3 = vec3(1.0, 0.2, 0.1);
+    let mild: vec3 = vec3(0.2, 0.8, 0.3);
+    let cold: vec3 = vec3(0.1, 0.4, 1.0);
+    let tier: vec3 = temp >= 30.0 ? hot : (temp >= 15.0 ? mild : cold);
+    return tier;
+}

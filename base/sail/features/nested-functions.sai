@@ -1,0 +1,11 @@
+BEGIN "nested"
+  REAL PROCEDURE hypotenuse(REAL width, height);
+  BEGIN
+    REAL PROCEDURE square(REAL val);
+      RETURN(val * val);
+
+    RETURN(SQRT(square(width) + square(height)));
+  END;
+
+  PRINT(hypotenuse(3.0, 4.0), '15&'12);
+END "nested";

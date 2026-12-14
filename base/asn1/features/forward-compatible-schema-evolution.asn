@@ -1,0 +1,14 @@
+UserProfileModule DEFINITIONS EXPLICIT TAGS ::= BEGIN
+  UserProfileV1 ::= SEQUENCE {
+    name [1] UTF8String,
+    ...
+  }
+
+  UserProfileV2 ::= SEQUENCE {
+    name [1] UTF8String,
+    ...,
+    role [2] UTF8String OPTIONAL
+  }
+
+  adaV2 UserProfileV2 ::= { name "Ada", role "admin" }
+END

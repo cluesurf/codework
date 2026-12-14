@@ -1,0 +1,17 @@
+{
+  "schema_version": "x07.x07ast@0.4.0",
+  "kind": "entry",
+  "module_id": "main",
+  "emit": "c99",
+  "imports": ["std.str"],
+  "decls": [
+    {
+      "kind": "defn",
+      "name": "main.greet",
+      "params": [{ "name": "name", "ty": "str" }],
+      "result": "str",
+      "body": ["std.str.concat", "Hello, ", ["std.str.concat", "name", "!"]]
+    }
+  ],
+  "solve": ["main.greet", "Ada"]
+}

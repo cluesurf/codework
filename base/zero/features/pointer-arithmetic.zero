@@ -1,0 +1,7 @@
+; values = [10, 20, 30, 40] (i32[]) in rdi; compute *(ptr+2) and (ptr+3)-ptr
+0000: 48 8d 47 08          ; lea rax, [rdi+8]      ; ptr + 2 (2 * 4 bytes)
+0004: 8b 00                ; mov eax, [rax]        ; *(ptr + 2) -> 30
+0006: 48 8d 57 0c          ; lea rdx, [rdi+12]     ; ptr + 3 (3 * 4 bytes)
+000a: 48 29 fa             ; sub rdx, rdi          ; byte diff = 12
+000d: 48 c1 ea 02          ; shr rdx, 2            ; element diff = 3
+0011: c3                   ; ret                   ; eax=30, edx=3

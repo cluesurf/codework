@@ -1,0 +1,8 @@
+// Infer concrete Int and List<Float> types locally without annotations
+summarize() {
+  count = 42
+  scores = [1.5, 2.5]
+  count + scores.length
+}
+
+assert summarize() == 44

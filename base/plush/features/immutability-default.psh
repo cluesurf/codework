@@ -1,0 +1,7 @@
+let base = 10;
+let next = base + 5;
+// base = 20; is rejected because let bindings are immutable by default
+let var counter = 0;
+counter = counter + 1;
+counter = counter + 1;
+$println(next.to_s() + ", " + counter.to_s());

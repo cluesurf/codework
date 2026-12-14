@@ -1,0 +1,19 @@
+-- `and` and `or` short-circuit so right operands are skipped when unnecessary
+class SHORT_CIRCUIT_DEMO is
+   shared probe_count: INT := 0;
+
+   probe_side_effect: BOOL is
+      probe_count := probe_count + 1;
+      return true;
+   end;
+
+   safe_divides(divisor, dividend: INT): BOOL is
+      return divisor /= 0 and (dividend.mod(divisor) = 0);
+   end;
+
+   main is
+      a: BOOL := safe_divides(0, 10);
+      b: BOOL := true or probe_side_effect;
+      #OUT + a + " " + b + " probes=" + probe_count + "\n";
+   end;
+end;

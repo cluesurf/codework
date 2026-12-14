@@ -1,0 +1,10 @@
+PROC select.ready ([6]BYTE chosen)
+  CHAN OF [6]BYTE ch.a, ch.b:
+  PAR
+    ch.a ! "readyA"
+    ALT
+      ch.a ? chosen
+        SKIP
+      ch.b ? chosen
+        SKIP
+:

@@ -1,0 +1,15 @@
+forall Score s where Perfect(s) {
+  s.label = "perfect"
+}
+
+forall Score s where Strong(s) {
+  s.label = "strong"
+}
+
+forall Score s where Passing(s) {
+  s.label = "passing"
+}
+
+forall Score s where Retry(s) {
+  s.label = "retry"
+}

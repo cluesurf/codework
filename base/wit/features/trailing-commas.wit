@@ -1,0 +1,14 @@
+package example:palette@0.1.0;
+
+interface colors {
+  enum color {
+    red,
+    green,
+    blue,
+  }
+
+  join-two: func(
+    first: string,
+    second: string,
+  ) -> string;
+}

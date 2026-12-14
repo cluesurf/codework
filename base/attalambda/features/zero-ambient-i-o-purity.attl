@@ -1,0 +1,8 @@
+#lang attalambda
+
+; Pure modules expose no ambient clock, filesystem, or environment primitives
+(def normalize-name s =
+  (string-trim s))
+
+(def cleaned = (normalize-name " Ada "))
+; Deterministic pure evaluation returning "Ada"

@@ -1,0 +1,8 @@
+import CompactStandardLibrary;
+
+export pure circuit fixedSizes(): [Uint<8>, Uint<16>, Uint<64>] {
+  const small: Uint<8> = 127;            // 1 byte
+  const port: Uint<16> = 65535;          // 2 bytes
+  const counter: Uint<64> = 1000000000000; // 8 bytes
+  return [small, port, counter];
+}

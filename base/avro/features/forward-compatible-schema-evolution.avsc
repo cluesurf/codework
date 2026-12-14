@@ -1,0 +1,10 @@
+{
+  "type": "record",
+  "name": "UserProfile",
+  "namespace": "users.v2",
+  "aliases": ["users.v1.UserProfile"],
+  "fields": [
+    { "name": "name", "type": "string" },
+    { "name": "role", "type": ["null", "string"], "default": null }
+  ]
+}

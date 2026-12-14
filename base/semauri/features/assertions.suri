@@ -1,0 +1,9 @@
+# Built-in assertions guard preconditions before division.
+define function positive_ratio taking numerator as number, denominator as number returning number:
+  assert denominator is greater than 0.
+  return numerator divided by denominator.
+end.
+
+let ratio be invoke positive_ratio to (15, 3).
+assert ratio is equal to 5.
+print ratio.

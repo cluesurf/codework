@@ -1,0 +1,14 @@
+banao record_sign(n, log) {
+    agar (n > 0) {
+        log = log + ["pos"];
+    } warna agar (n == 0) {
+        log = log + ["zero"];
+    } warna {
+        log = log + ["neg"];
+    }
+    wapas log;
+}
+
+maan log = [];
+log = record_sign(-3, log);
+dikhao log;

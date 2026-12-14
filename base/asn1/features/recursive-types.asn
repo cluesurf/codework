@@ -1,0 +1,17 @@
+IntListModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+  IntList ::= CHOICE {
+    empty NULL,
+    cons  SEQUENCE {
+      head INTEGER,
+      tail IntList
+    }
+  }
+
+  sampleList IntList ::= cons : {
+    head 1,
+    tail cons : {
+      head 2,
+      tail cons : { head 3, tail empty : NULL }
+    }
+  }
+END

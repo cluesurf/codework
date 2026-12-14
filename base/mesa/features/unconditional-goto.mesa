@@ -1,0 +1,15 @@
+GotoDemo: PROGRAM =
+BEGIN
+  Process: PUBLIC PROCEDURE [ok1, ok2: BOOLEAN] RETURNS [cleaned: BOOLEAN] =
+  BEGIN
+    cleaned <- FALSE;
+    BEGIN
+      IF NOT ok1 THEN GO TO cleanup;
+      IF NOT ok2 THEN GO TO cleanup;
+      GO TO cleanup;
+    EXITS
+      cleanup => cleaned <- TRUE;
+    END;
+    RETURN [cleaned];
+  END;
+END.

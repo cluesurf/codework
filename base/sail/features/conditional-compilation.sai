@@ -1,0 +1,8 @@
+BEGIN "cond_compile"
+  DEFINE TARGET_WINDOWS = 0;
+
+  STRING PROCEDURE platformSep;
+    RETURN(IFC TARGET_WINDOWS THENC "\" ELSEC "/" ENDC);
+
+  PRINT(platformSep, '15&'12);
+END "cond_compile";

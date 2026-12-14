@@ -1,0 +1,9 @@
+// LabVIEW G shared VI deployed across Desktop CPU, Real-Time, and FPGA targets
+SubVI greet(Control(String) name) -> Indicator(String) message {
+    message = ConcatenateStrings("Hello, ", name, "!");
+}
+
+// Same .vi file is compiled by LabVIEW Project Build Specs for:
+// Target 1: My Computer (x86_64 native .exe)
+// Target 2: CompactRIO Linux RT (ARM real-time binary)
+Indicator(String) out = greet("Ada"); // "Hello, Ada!"

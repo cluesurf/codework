@@ -1,0 +1,8 @@
+fn main()
+  nums := [1, 2, 3]
+  mut total := 0
+  mut i := 0
+  while i < 3
+    total = total + nums[i] * 2
+    i = i + 1
+  exit(total - 12)

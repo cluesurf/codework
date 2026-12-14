@@ -1,0 +1,9 @@
+MODULE mmio_bare (IDENT = '1.0', ADDRESSING_MODE(EXTERNAL = GENERAL)) =
+BEGIN
+  ! Zero runtime libraries or OS linkage required
+  GLOBAL ROUTINE add_mmio (a, b) =
+  BEGIN
+    .a + .b
+  END;
+END
+ELUDOM

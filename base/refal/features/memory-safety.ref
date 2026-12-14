@@ -1,0 +1,12 @@
+/* Refal trees are value-copied or shared immutably with zero raw pointers */
+SumList {
+    = 0;
+    s.Head e.Tail = <Add s.Head <SumList e.Tail>>;
+}
+
+$ENTRY Go {
+    , (10 20 30) : (e.Nums)
+    , <SumList e.Nums> : s.Total
+    , (e.Nums 40) : (e.Extended)
+    = <Prout s.Total <SumList e.Extended>>;
+}

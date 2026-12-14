@@ -1,0 +1,19 @@
+- name: Render markup mixed with Jinja code mode in one document
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Switch between code bindings, markup heading, and code loop
+      ansible.builtin.set_fact:
+        rendered: |-
+          {% set items = ['Ada', 'Lin'] %}
+          # Team
+          {% for item in items %}
+          - {{ item }}
+          {% endfor %}
+
+    - name: Verify rendered heading and two bullet items
+      ansible.builtin.assert:
+        that:
+          - "'# Team' in rendered"
+          - "'- Ada' in rendered"
+          - "'- Lin' in rendered"

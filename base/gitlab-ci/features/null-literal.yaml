@@ -1,0 +1,10 @@
+stages:
+  - greet
+
+variables:
+  NICKNAME: null
+
+display-name:
+  stage: greet
+  script:
+    - echo "${NICKNAME:-guest}"

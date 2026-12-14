@@ -1,0 +1,7 @@
+#(ds,TAIL,end)'
+#(ds,MIDDLE,(#(cl,TAIL)))'
+#(ds,HEAD,(#(cl,MIDDLE)))'
+#(ds,ORPHAN_A,(#(cl,ORPHAN_B)))'
+#(ds,ORPHAN_B,(#(cl,ORPHAN_A)))'
+#(dd,ORPHAN_A,ORPHAN_B)'
+#(ps,#(cl,HEAD))'

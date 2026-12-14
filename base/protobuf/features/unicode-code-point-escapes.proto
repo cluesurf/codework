@@ -1,0 +1,7 @@
+syntax = "proto2";
+package unicode.v1;
+
+message Badge {
+  // U+03BB (lambda) and supplementary-plane U+1F680 (rocket).
+  optional string badge = 1 [default = "\u03BB \U0001F680"];
+}

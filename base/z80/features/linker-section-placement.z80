@@ -1,0 +1,6 @@
+; Place BOOT_MAGIC (0xCAFEBABE) inside the explicit boot_header section
+    section boot_header
+    public boot_magic
+
+boot_magic:
+    dw 0xBABE, 0xCAFE

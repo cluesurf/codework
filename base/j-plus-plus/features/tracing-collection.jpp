@@ -1,0 +1,15 @@
+fn build_chain() {
+    let tail = {label: "tail", next: unit};
+    let middle = {label: "middle", next: tail};
+    {label: "head", next: middle}
+}
+
+fn create_orphan_pair() {
+    let a = {label: "orphanA", peer: "orphanB"};
+    let b = {label: "orphanB", peer: a.label};
+    unit
+}
+
+let head = build_chain();
+let discarded = create_orphan_pair();
+{alive: head.label, tail: head.next.next.label, discarded: discarded}

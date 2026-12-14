@@ -1,0 +1,9 @@
+@ Built-in complex pairs (real, imag) with native arithmetic and ABS
+<<
+  (3,4) 'FIRST' STO
+  (1,-2) 'SECOND' STO
+  FIRST SECOND + @ (4,2)
+  FIRST SECOND * @ (11,-2)
+  FIRST ABS      @ 5.
+>>
+EVAL

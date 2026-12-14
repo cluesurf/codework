@@ -1,0 +1,15 @@
+table users {
+  id: int primary_key
+  nick: text?
+}
+
+query find_nick(target_id: int) -> text? {
+  from users
+  where id == target_id
+  select nick
+}
+
+query nick_length(target_id: int) -> int {
+  let nick: text? = find_nick(target_id)
+  select if (nick != null) { length(nick) } else { 0 }
+}

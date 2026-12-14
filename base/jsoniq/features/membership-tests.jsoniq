@@ -1,0 +1,6 @@
+(: General comparison '=' tests existential membership across a sequence :)
+declare function local:is-allowed-role($role as string) as boolean {
+  $role = ("admin", "editor", "viewer")
+};
+
+[ local:is-allowed-role("editor"), local:is-allowed-role("guest") ]

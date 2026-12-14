@@ -1,0 +1,5 @@
+fn makeAdder(step: number) =
+  (x: number) => x + step
+
+let addFive = makeAdder(5)
+let result = addFive(7)

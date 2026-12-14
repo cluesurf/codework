@@ -1,0 +1,5 @@
+; Exact fixed-width registers: Int8 (1B), UInt16 (2B), Int64 (8B)
+0000: b0 7f                         ; mov al, 127            ; Int8 (1 byte)
+0002: 66 bb ff ff                   ; mov bx, 65535          ; UInt16 (2 bytes)
+0006: 48 b9 00 10 a5 d4 e8 00 00 00 ; mov rcx, 1000000000000 ; Int64 (8 bytes)
+0010: c3                            ; ret

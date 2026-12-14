@@ -1,0 +1,12 @@
+type Query {
+  formatPrice(
+    amount: Float!
+    currency: String! = "USD"
+    roundDigits: Int! = 2
+  ): String!
+}
+
+query RenderPrice {
+  # Every GraphQL argument is keyword-only; positional calls are a syntax error.
+  formatPrice(amount: 19.95, currency: "EUR")
+}

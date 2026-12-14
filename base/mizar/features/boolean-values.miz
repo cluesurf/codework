@@ -1,0 +1,17 @@
+:: Strict BOOLEAN type with TRUE, FALSE, and logical connectives
+environ
+ vocabularies XBOOLEAN, MARGREL1;
+ notations XBOOLEAN, MARGREL1;
+ requirements BOOLE;
+
+begin
+
+theorem
+  ex isReady, hasError being Element of BOOLEAN st
+    isReady = TRUE & hasError = FALSE &
+    (isReady '&' 'not' hasError) = TRUE &
+    ('not' isReady 'or' hasError) = FALSE
+proof
+  take TRUE, FALSE;
+  thus thesis;
+end;

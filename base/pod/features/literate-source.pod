@@ -1,0 +1,18 @@
+=encoding UTF-8
+
+=head1 NAME
+
+Greeting - Literate file mixing Pod prose and Perl code
+
+=head1 DESCRIPTION
+
+The C<greet> subroutine formats a greeting for the given name.
+
+=cut
+
+sub greet {
+    my ($name) = @_;
+    return "Hello, $name!";
+}
+
+print greet("Ada"), "\n";

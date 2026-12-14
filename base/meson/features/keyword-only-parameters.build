@@ -1,0 +1,9 @@
+project('price-demo', 'c', version : '1.0.0')
+# Built-in functions enforce keyword-only options via `key : value`
+# Passing `install` positionally triggers a Meson positional argument error
+executable(
+  'demo',
+  'src/main.c',
+  install : true,
+  install_dir : 'bin',
+)

@@ -1,0 +1,11 @@
+fn addTenLocally(amount: int) -> int {
+  amount = amount + 10;
+  return amount;
+}
+
+export fn main() -> int {
+  let price = 50;
+  let updated = addTenLocally(price);
+  println("updated = {}, price = {}", updated, price);
+  return 0;
+}

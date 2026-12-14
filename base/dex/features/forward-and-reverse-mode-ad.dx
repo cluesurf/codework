@@ -1,0 +1,7 @@
+def f ((x, y): (Float & Float)) : Float =
+  x * y + x * x
+
+(_, fwd) = jvp f (3.0, 2.0) (1.0, 0.0)
+(_, vjpFn) = vjp f (3.0, 2.0)
+rev = vjpFn 1.0
+(fwd, rev)

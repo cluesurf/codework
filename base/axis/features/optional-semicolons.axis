@@ -1,0 +1,8 @@
+FUNC sumPair a INT b INT -> INT
+  LET left ADD a 1
+  LET right ADD b 1
+  RETURN ADD left right
+
+FLOW pair_sum get /pair-sum
+  LET value sumPair 4 6
+  RETURN 200 value

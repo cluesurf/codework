@@ -1,0 +1,16 @@
+program floating_point_numbers;
+
+procedure circleArea(radius : double) : double;
+begin
+  return 3.141592653589793 * radius * radius;
+end;
+
+procedure floating_point_numbers();
+var
+  zero : double = 0.0;
+  infVal, nanVal : double;
+begin
+  infVal := 1.0 / zero;
+  nanVal := zero / zero;
+  writeln(circleArea(2.5), " ", infVal, " ", nanVal != nanVal);
+end;

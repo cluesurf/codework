@@ -1,0 +1,5 @@
+{
+  present: not_null(`{"profile": {"city": "Berkeley"}}`.profile.city, 'unknown'),
+  missing_profile: not_null(`{}`.profile.city, 'unknown'),
+  missing_city: not_null(`{"profile": {}}`.profile.city, 'unknown')
+}

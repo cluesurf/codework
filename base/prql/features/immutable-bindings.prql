@@ -1,0 +1,9 @@
+let port = 8080
+let next_port = port + 1
+
+# Attempting to reassign `port = 9090` is a compile error in PRQL
+from [{
+  port = port,
+  next_port = next_port,
+}]
+select { port, next_port }

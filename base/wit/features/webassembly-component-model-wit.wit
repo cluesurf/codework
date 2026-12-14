@@ -1,0 +1,14 @@
+package example:greeter@0.1.0;
+
+interface greeter {
+  record person {
+    name: string,
+    age: u32,
+  }
+
+  greet: func(p: person) -> string;
+}
+
+world greeter-component {
+  export greeter;
+}

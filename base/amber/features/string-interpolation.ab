@@ -1,0 +1,7 @@
+fun format_status(name: Text, unread_count: Num): Text {
+    return "Hello, {name} ({unread_count} unread)"
+}
+
+main {
+    echo format_status("Ada", 3)
+}

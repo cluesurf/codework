@@ -1,0 +1,13 @@
+SHAPE Account
+  id INT REQUIRED
+
+SHAPE Customer
+  id INT REQUIRED
+
+FUNC closeAccount account Account -> BOOL
+  RETURN GT account.id 0
+
+FLOW close_account post /accounts/close
+  LET account Account id 1
+  # Passing Customer id 1 is rejected because Account and Customer are nominally distinct
+  RETURN 200 closeAccount account

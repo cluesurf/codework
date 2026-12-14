@@ -1,0 +1,13 @@
+- name: Define multiline address with a YAML literal block scalar
+  hosts: localhost
+  gather_facts: false
+  vars:
+    address: |-
+      Line 1
+      Line 2
+  tasks:
+    - name: Verify embedded line break
+      ansible.builtin.assert:
+        that:
+          - "'\n' in address"
+          - address.splitlines() == ['Line 1', 'Line 2']

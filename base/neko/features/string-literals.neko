@@ -1,0 +1,6 @@
+var greeting = "Hello, \"world\"\n";
+var length = $ssize(greeting);
+var lastByte = $sget(greeting, length - 1);
+
+$print(greeting);
+$print("length=", length, " lf=", lastByte == 10, "\n");

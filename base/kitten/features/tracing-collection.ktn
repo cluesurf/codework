@@ -1,0 +1,13 @@
+type Node:
+  case link (List<Char>, Optional<Node>)
+
+define build_orphan (-> Unit):
+  "orphanA" ("orphanB" none link some) link -> orphan_pair;
+  orphan_pair drop
+
+define main (-> +IO):
+  "head" ("middle" ("tail" none link some) link some) link -> head;
+  build_orphan
+  // Unreachable nodes created in build_orphan are reclaimed; head remains live.
+  match (head):
+    case link (label, _): label say

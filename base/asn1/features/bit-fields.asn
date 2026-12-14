@@ -1,0 +1,12 @@
+PacketFlagsModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+  PacketFlags ::= SEQUENCE {
+    version  INTEGER (0..7),
+    priority INTEGER (0..3),
+    active   BOOLEAN
+  }
+
+  PackedHeader ::= BIT STRING (SIZE (6))
+
+  sampleFlags  PacketFlags  ::= { version 5, priority 3, active TRUE }
+  packedBinary PackedHeader ::= '101111'B
+END

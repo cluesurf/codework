@@ -1,0 +1,13 @@
+package auth
+
+// Single-variant enum encodes in 0 bits on the wire while carrying static identity
+enum Verified
+{
+    Verified,
+}
+
+type Token
+{
+    proof Verified
+    id    uint64
+}

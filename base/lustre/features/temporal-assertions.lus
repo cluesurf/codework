@@ -1,0 +1,8 @@
+node req_ack_two_cycles(req, ack: bool) returns (ok: bool);
+var req_d1, req_d2: bool;
+let
+  req_d1 = false -> pre(req);
+  req_d2 = false -> pre(req_d1);
+  ok = (not req_d2) or ack;
+  --%PROPERTY ok;
+tel

@@ -1,0 +1,12 @@
+stages:
+  - compute
+
+add-fast:
+  stage: compute
+  image: python:3.12-slim
+  variables:
+    A: "19"
+    B: "23"
+  script:
+    - |
+      python3 -c 'import os; print(int(os.environ["A"]) + int(os.environ["B"]))'

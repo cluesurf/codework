@@ -1,0 +1,16 @@
+namespace csv
+
+fun format(x: str) -> str:
+    return "{{x}},"
+
+namespace tsv
+
+fun format(x: str) -> str:
+    return "{{x}}\t"
+
+namespace app
+
+mcfun main:
+    var a = csv::format("ada")
+    var b = tsv::format("ada")
+    /tellraw @a {{[a, b]}}

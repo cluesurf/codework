@@ -1,0 +1,8 @@
+fn record_sign(n: i32, log: **u8, idx: *i32)
+  if n > 0
+    log[*idx] = "pos"
+  else if n == 0
+    log[*idx] = "zero"
+  else
+    log[*idx] = "neg"
+  *idx = *idx + 1

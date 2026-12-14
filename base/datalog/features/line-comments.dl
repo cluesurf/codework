@@ -1,0 +1,7 @@
+% Double an input integer using a declarative rule
+input_value(7).
+double_value(N, Result) :-
+    input_value(N),
+    Result = 2 * N. % multiply input N by 2
+
+?- double_value(7, Result).

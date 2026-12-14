@@ -1,0 +1,14 @@
+{
+  "objscript": "0.2",
+  "description": "Immutable constant binding port read freely while rejecting reassignment",
+  "returns": "json",
+  "body": [
+    { "let": "port", "value": 8080 },
+    { "let": "nextPort", "value": { "op": "+", "left": { "ref": "port" }, "right": 1 } },
+    { "return": { "obj": { "port": { "ref": "port" }, "nextPort": { "ref": "nextPort" } } } }
+  ],
+  "static_error_example": [
+    { "let": "port", "value": 8080 },
+    { "set": "port", "value": 9090 }
+  ]
+}

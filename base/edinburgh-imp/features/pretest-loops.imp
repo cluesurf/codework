@@ -1,0 +1,15 @@
+%begin
+  %integerfn halvings(%integer n)
+    %integer count
+    count = 0
+    %while n > 1 %cycle
+      n = n // 2
+      count = count + 1
+    %repeat
+    %result = count
+  %end
+
+  write(halvings(1), 1)
+  write(halvings(16), 3)
+  newline
+%endofprogram

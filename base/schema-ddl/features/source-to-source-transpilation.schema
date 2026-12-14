@@ -1,0 +1,12 @@
+package greeting
+
+// Compiled via `schema generate` into readable typed Go, C, Rust, or TypeScript source
+type GreetRequest
+{
+    name string(64)
+}
+
+type GreetResponse
+{
+    greeting string(96)
+}

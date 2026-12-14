@@ -1,0 +1,11 @@
+{
+  "objscript": "0.2",
+  "description": "Plain source JSON executed directly via objscript run hello.json",
+  "imports": { "print": "std/io/print" },
+  "returns": "string",
+  "body": [
+    { "let": "message", "value": "Hello, Ada!" },
+    { "call": "print", "args": { "text": { "ref": "message" } } },
+    { "return": { "ref": "message" } }
+  ]
+}

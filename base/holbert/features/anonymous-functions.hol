@@ -1,0 +1,6 @@
+def makeAdder step = \x. x + step
+def addFive = makeAdder 5
+
+theorem add_five_seven:
+  |- addFive 7 = 12
+  by refl

@@ -1,0 +1,13 @@
+<StackPanel
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:sys="clr-namespace:System;assembly=mscorlib"
+  xmlns:col="clr-namespace:System.Collections;assembly=mscorlib">
+  <StackPanel.Resources>
+    <col:ArrayList x:Key="SharedItems">
+      <sys:String>alpha</sys:String>
+      <sys:String>beta</sys:String>
+    </col:ArrayList>
+  </StackPanel.Resources>
+  <TextBlock Text="{Binding Count, Source={StaticResource SharedItems}}" />
+</StackPanel>

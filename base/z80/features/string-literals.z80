@@ -1,0 +1,10 @@
+; Null-terminated string with escaped double quotes and trailing LF (0x0A)
+greeting_last_byte:
+    ld hl, greeting
+    ld bc, greeting_len - 2
+    add hl, bc
+    ld a, (hl)          ; reads 0x0A (line feed)
+    ret
+
+greeting:     db "Hello, ", '"', "world", '"', 0x0A, 0
+greeting_len  equ $ - greeting

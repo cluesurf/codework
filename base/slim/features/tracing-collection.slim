@@ -1,0 +1,9 @@
+ruby:
+  head = { name: "head", next: { name: "middle", next: { name: "tail" } } }
+  orphan_a = {}
+  orphan_b = { peer: orphan_a }
+  orphan_a[:peer] = orphan_b
+  orphan_a = orphan_b = nil
+  GC.start
+
+p = head[:next][:next][:name]

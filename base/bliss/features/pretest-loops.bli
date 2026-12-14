@@ -1,0 +1,14 @@
+MODULE pretest_mod (IDENT = '1.0') =
+BEGIN
+  GLOBAL ROUTINE halvings (n) =
+  BEGIN
+    LOCAL steps : INITIAL(0);
+    WHILE .n GTR 1 DO
+    BEGIN
+      n = .n / 2;
+      steps = .steps + 1;
+    END;
+    .steps
+  END;
+END
+ELUDOM

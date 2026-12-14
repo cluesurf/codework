@@ -1,0 +1,8 @@
+|| Appending shares the spine while preserving the original list
+def append () ys = ys
+    append (x : xs) ys = x : append xs ys
+
+def base = (1, 2, 3)
+def next = append base (4)
+
+(base, next) ?

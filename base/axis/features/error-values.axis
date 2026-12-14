@@ -1,0 +1,9 @@
+FUNC dividePlusFive divisor INT -> RESULT INT ERROR
+  IF EQ divisor 0
+    RETURN ERR "#DIV/0!"
+  LET quotient DIV 10 divisor
+  RETURN OK (ADD quotient 5)
+
+FLOW eval_formula get /formula/:divisor
+  LET outcome dividePlusFive path.divisor
+  RETURN 200 outcome

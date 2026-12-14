@@ -1,0 +1,19 @@
+! Bounds-checked managed arrays prevent dangling pointers without manual free
+DECLARE DEF sumValues
+DIM values(1 TO 3)
+MAT READ values
+DATA 10, 20, 30
+
+LET total = sumValues(values)
+MAT REDIM values(1 TO 4)
+LET values(4) = 40
+PRINT total; sumValues(values)
+END
+
+EXTERNAL FUNCTION sumValues(xs())
+  LET s = 0
+  FOR i = LBOUND(xs) TO UBOUND(xs)
+    LET s = s + xs(i)
+  NEXT i
+  LET sumValues = s
+END FUNCTION

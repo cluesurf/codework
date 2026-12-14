@@ -1,0 +1,6 @@
+SELECT
+  a + 1 AS left_val,
+  b + 1 AS right_val,
+  (a + 1) + (b + 1) AS sum_pair
+FROM pairs
+WHERE key = "pair:1"

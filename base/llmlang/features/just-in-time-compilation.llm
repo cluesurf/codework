@@ -1,0 +1,7 @@
+// Hot arithmetic loop compiled via LLMLang JIT backend
+: sumStep n:i64 acc:i64 -> i64
+    ? <= $ ^1 0 > ^0 @ sumStep - $ ^1 1 + > ^0 $ ^1
+
+M "jit" "hot"
+: main -> i64
+    @ sumStep 100000 0

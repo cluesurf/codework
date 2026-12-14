@@ -1,0 +1,19 @@
+cl Node
+{
+    label: str
+    nextLabel: str
+}
+
+fn buildChain() -> Node
+{
+    // Orphan records allocated in helper scope are reclaimed by Go's tracing GC.
+    orphanA = Node(label = "orphanA", nextLabel = "orphanB")
+    orphanB = Node(label = "orphanB", nextLabel = orphanA.label)
+    Node(label = "head", nextLabel = "middle->tail")
+}
+
+fn main()
+{
+    head = buildChain()
+    print("${head.label}: ${head.nextLabel}")
+}

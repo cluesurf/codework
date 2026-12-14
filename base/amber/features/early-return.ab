@@ -1,0 +1,13 @@
+fun first_even(nums: [Num]): Num {
+    for value in nums {
+        if value % 2 == 0 {
+            return value
+        }
+    }
+    return -1
+}
+
+main {
+    echo first_even([3, 7, 8, 12])
+    echo first_even([1, 5, 9])
+}

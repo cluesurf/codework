@@ -1,0 +1,10 @@
+MODULE BooleanValues;
+VAR
+  isReady, hasError, canRun, failed: BOOLEAN;
+BEGIN
+  isReady := TRUE;
+  hasError := FALSE;
+  canRun := isReady AND (NOT hasError);
+  failed := (NOT isReady) OR hasError;
+  WRITE(canRun); WRITE(failed); WRITELN
+END BooleanValues.

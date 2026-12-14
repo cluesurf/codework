@@ -1,0 +1,14 @@
+name: Greet Caller
+on:
+  workflow_call:
+    inputs:
+      name:
+        description: Person name for greeting
+        type: string
+        required: true
+jobs:
+  greet:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print greeting
+        run: echo "Hello, ${{ inputs.name }}!"

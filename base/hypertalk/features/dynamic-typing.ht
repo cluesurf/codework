@@ -1,0 +1,7 @@
+function testSlot
+  put 10 into slot
+  put slot + 5 into numericResult
+  put "ten" into slot
+  put the length of slot into textLength
+  return numericResult & ", " & textLength
+end testSlot

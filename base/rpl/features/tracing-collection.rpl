@@ -1,0 +1,8 @@
+@ Reachable chain kept in directory while unreferenced objects collect
+<<
+  { "head" { "middle" { "tail" } } } 'CHAIN' STO
+  { "orphanA" "orphanB" } DROP @ unreferenced temporary object
+  MEM DROP                     @ triggers TEMPOB garbage collection
+  CHAIN                        @ reachable chain survives intact
+>>
+EVAL

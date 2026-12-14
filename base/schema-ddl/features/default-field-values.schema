@@ -1,0 +1,11 @@
+package server
+
+const DefaultPort = 8080
+const DefaultTls = false
+
+type ServerOptions
+{
+    host string(64) | default = "localhost"
+    port uint16     | default = DefaultPort
+    tls  bool       | default = DefaultTls
+}

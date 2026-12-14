@@ -1,0 +1,10 @@
+REM OPL provides 16-bit signed (%) and 32-bit signed (&) fixed-width integers
+PROC main:
+  LOCAL small%, port&, counter&
+  small% = 127
+  port& = 65535
+  counter& = 2147483647
+  PRINT small%, 2
+  PRINT port&, 4
+  PRINT counter&, 4
+ENDP

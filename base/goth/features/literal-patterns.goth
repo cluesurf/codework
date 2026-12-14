@@ -1,0 +1,10 @@
+# Match constant HTTP status codes directly in pattern arms
+╭─ httpLabel : I64 → String
+╰─ match ₀
+     200 → "OK"
+     404 → "Not Found"
+     500 → "Server Error"
+     _ → "other"
+
+╭─ main : () → [4]String
+╰─ [200, 404, 500, 418] ↦ httpLabel

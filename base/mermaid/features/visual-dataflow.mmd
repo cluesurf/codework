@@ -1,0 +1,8 @@
+flowchart LR
+    A((a = 6)) --> Add[Add: 10]
+    B((b = 4)) --> Add
+    A --> Mul[Multiply: 24]
+    B --> Mul
+    Mul -->|24| Sub[Subtract: Mul - Add]
+    Add -->|10| Sub
+    Sub --> Out((14))

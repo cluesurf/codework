@@ -1,0 +1,8 @@
+@prefix ex: <https://example.org/scores/> .
+
+# Blank node [...] creates an inline anonymous record without a named IRI or class
+ex:summary ex:entry [
+        ex:name "Ada" ;
+        ex:score 95
+    ] ;
+    ex:formatted "Ada: 95" .

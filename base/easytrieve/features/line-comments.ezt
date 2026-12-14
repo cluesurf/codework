@@ -1,0 +1,14 @@
+* Double the input integer and store the scaled result
+DEFINE WS-N   W 4 B 0 VALUE 21
+DEFINE WS-OUT W 4 B 0 VALUE 0
+
+JOB INPUT NULL
+  PERFORM DOUBLE-VALUE
+  DISPLAY WS-OUT
+  STOP
+
+* Compute 2 * n inside the procedure block
+DOUBLE-VALUE. PROC
+  * Multiply WS-N by 2 for the returned result
+  WS-OUT = WS-N * 2
+END-PROC

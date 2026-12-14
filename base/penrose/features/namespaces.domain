@@ -1,0 +1,14 @@
+namespace csv {
+  delimiter = ","
+  sample = "a,b"
+}
+
+namespace tsv {
+  delimiter = "\t"
+  sample = "a\tb"
+}
+
+forall Row r {
+  shape r.csvText = Text { string : csv.sample }
+  shape r.tsvText = Text { string : tsv.sample }
+}

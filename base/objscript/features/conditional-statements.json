@@ -1,0 +1,26 @@
+{
+  "objscript": "0.2",
+  "description": "Branching if/else statement appending pos, zero, or neg to log",
+  "functions": {
+    "record_sign": {
+      "params": { "n": "int", "log": "string[]" },
+      "returns": "string[]",
+      "body": [
+        { "if": { "op": ">", "left": { "ref": "n" }, "right": 0 },
+          "then": [{ "return": { "call": "list/append", "args": { "list": { "ref": "log" }, "item": "pos" } } }],
+          "else": [
+            { "if": { "op": "==", "left": { "ref": "n" }, "right": 0 },
+              "then": [{ "return": { "call": "list/append", "args": { "list": { "ref": "log" }, "item": "zero" } } }],
+              "else": [{ "return": { "call": "list/append", "args": { "list": { "ref": "log" }, "item": "neg" } } }] }
+          ] }
+      ]
+    }
+  },
+  "returns": "string[]",
+  "body": [
+    { "let": "log", "value": [] },
+    { "let": "log", "value": { "call": "record_sign", "args": { "n": 4, "log": { "ref": "log" } } } },
+    { "let": "log", "value": { "call": "record_sign", "args": { "n": 0, "log": { "ref": "log" } } } },
+    { "return": { "call": "record_sign", "args": { "n": -2, "log": { "ref": "log" } } } }
+  ]
+}

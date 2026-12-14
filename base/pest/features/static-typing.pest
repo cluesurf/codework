@@ -1,0 +1,6 @@
+// Each rule compiles into a statically typed Rule enum variant in Rust
+WHITESPACE = _{ " " | "\t" }
+int_lit = @{ ASCII_DIGIT+ }
+line_total = { "lineTotal(" ~ int_lit ~ "," ~ int_lit ~ ")" }
+
+program = { SOI ~ line_total ~ EOI }

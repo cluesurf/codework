@@ -1,0 +1,17 @@
+// Wasm GC traces reachable chains and reclaims unreachable orphan cycles
+class Node {
+  label: text
+  next: Node?
+}
+
+buildOrphanCycle() {
+  orphanA = Node { label: "orphanA", next: nil }
+  orphanB = Node { label: "orphanB", next: orphanA }
+  orphanA.next = orphanB
+}
+
+tail = Node { label: "tail", next: nil }
+middle = Node { label: "middle", next: tail }
+head = Node { label: "head", next: middle }
+buildOrphanCycle()
+assert head.next.next.label == "tail"

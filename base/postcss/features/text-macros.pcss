@@ -1,0 +1,9 @@
+/* Reusable PostCSS mixin macro expanding max-value comparisons */
+@define-mixin max-value $prop, $a, $b {
+  $(prop): max($(a), $(b));
+}
+
+.bounds {
+  @mixin max-value --first-max, 10, 25;
+  @mixin max-value --second-max, calc(3 + 4), 6;
+}

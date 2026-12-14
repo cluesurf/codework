@@ -1,0 +1,13 @@
+app Billing
+Given
+  Invoice {
+    id: text trim,
+    items: list<decimal> min=1
+  }
+  policy Invoice read=members
+When
+  crud Invoice by=members fields=id,items
+  examples Invoice.create
+    | id       | items        | expect |
+    | inv-1001 | [12.5, 7.25] | ok     |
+    | ""       | [12.5]       | error  |

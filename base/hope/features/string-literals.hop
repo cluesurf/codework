@@ -1,0 +1,9 @@
+dec greeting : list char;
+--- greeting <= "Hello, \"world\"\n";
+
+dec last_char : list char -> char;
+--- last_char ([c]) <= c;
+--- last_char (_ :: cs) <= last_char (cs);
+
+dec ends_with_lf : truval;
+--- ends_with_lf <= last_char (greeting) = '\n';

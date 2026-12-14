@@ -1,0 +1,5 @@
+-- Query an explicit ordered list of prime block numbers
+GET number, hash, timestamp
+FROM block 2, 3, 5, 7, 11
+ON eth
+DUMP "primes.json";

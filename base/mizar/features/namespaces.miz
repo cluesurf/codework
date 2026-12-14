@@ -1,0 +1,15 @@
+:: Article qualifiers distinguish identically named symbols across namespaces
+environ
+ vocabularies CSV_FMT, TSV_FMT, FINSEQ_1;
+ notations CSV_FMT, TSV_FMT, FINSEQ_1;
+ theorems CSV_FMT, TSV_FMT;
+
+begin
+
+theorem
+  for x being FinSequence holds
+    CSV_FMT:format(x) <> TSV_FMT:format(x)
+proof
+  let x be FinSequence;
+  thus thesis by CSV_FMT:1, TSV_FMT:1;
+end;

@@ -1,0 +1,17 @@
+; Named dot-delimited infix operators .MOD. and .EQ.
+FUNCTION DIVIDES, D1
+  A ,D4
+  B ,D4
+PROC
+  IF ((B .MOD. A) .EQ. 0)
+    FRETURN 1
+  FRETURN 0
+ENDFUNCTION
+
+MAIN INFIX_DEMO
+RECORD
+  OK ,D1
+PROC
+  OK = %DIVIDES(3, 12)
+  STOP
+END

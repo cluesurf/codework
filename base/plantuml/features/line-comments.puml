@@ -1,0 +1,10 @@
+@startuml
+' Full-line comment declaring doubleValue(n)
+!function $doubleValue($n)
+  !return $n * 2 ' Trailing comment explaining multiplication by 2
+!endfunction
+
+note as Result
+  doubleValue(21) = $doubleValue(21)
+end note
+@enduml

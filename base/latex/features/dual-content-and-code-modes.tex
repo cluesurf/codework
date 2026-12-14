@@ -1,0 +1,12 @@
+\documentclass{article}
+\ExplSyntaxOn
+\clist_set:Nn \l_items_clist { Ada, Lin }
+\NewDocumentCommand{\renderItems}{}
+  { \clist_map_inline:Nn \l_items_clist { \item ##1 } }
+\ExplSyntaxOff
+\begin{document}
+\section{Members}
+\begin{itemize}
+  \renderItems
+\end{itemize}
+\end{document}

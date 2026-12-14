@@ -1,0 +1,15 @@
+// Indexed by protols / buf lsp for hover types and go-to-definition.
+syntax = "proto3";
+package greet.v1;
+
+message GreetRequest {
+  string name = 1;
+}
+
+message GreetResponse {
+  string greeting = 1;
+}
+
+service Greeter {
+  rpc Greet(GreetRequest) returns (GreetResponse);
+}

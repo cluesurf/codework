@@ -1,0 +1,10 @@
+// LabVIEW G Block Diagram: two independent parallel loops scheduled across OS threads
+ParallelBranch ThreadA {
+    I32 sumA = AddArrayElements([1, 2, 3]); // 6
+}
+ParallelBranch ThreadB {
+    I32 sumB = AddArrayElements([4, 5, 6]); // 15
+}
+
+// Dataflow join occurs automatically at the Add node once both threads finish
+Indicator(I32) combined = Add(sumA, sumB); // 21

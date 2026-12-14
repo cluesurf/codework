@@ -1,0 +1,10 @@
+# Exact millimeter integer dimensions ensure deterministic CAD alignment
+plan "Millimeter Integers" {
+  units mm
+  grid 50
+  scale 1:50
+
+  wall exterior thickness 200 { (0,0) (6550,0) (6550,4000) (0,4000) close }
+  room id=r_small at (0,0) size 6550x4000 label "127 / 65535 mm" uses utility
+  dim (0,4100)->(6550,4100) offset 400 text "6550"
+}

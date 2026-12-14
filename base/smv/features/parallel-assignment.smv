@@ -1,0 +1,11 @@
+MODULE main
+VAR
+  a : 1..2;
+  b : 1..2;
+ASSIGN
+  init(a) := 1;
+  init(b) := 2;
+  -- Both right-hand sides read current state before updating simultaneously
+  next(a) := b;
+  next(b) := a;
+SPEC AX (a = 2 & b = 1)

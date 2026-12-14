@@ -1,0 +1,6 @@
+module static_typing where
+
+def lineTotal (unitPrice quantity : Nat) : Nat :=
+  mul unitPrice quantity
+
+def total : Nat := lineTotal 15 3

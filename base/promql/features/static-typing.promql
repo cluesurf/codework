@@ -1,0 +1,7 @@
+# PromQL statically verifies instant vector, range vector, and scalar types
+# Passing an instant vector to rate() or mismatching types fails at parse time
+(
+  line_unit_price{sku="book"}
+  * on(sku)
+  line_quantity{sku="book"}
+)

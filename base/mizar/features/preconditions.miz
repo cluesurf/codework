@@ -1,0 +1,18 @@
+:: Explicit precondition b <> 0 required before invoking safeDiv(a, b)
+environ
+ vocabularies NUMBERS, REAL_1, ARYTM_3;
+ notations XCMPLX_0, REAL_1;
+ requirements NUMERALS, REAL, ARITHM;
+
+begin
+
+definition
+  let a, b be Real;
+  assume A1: b <> 0;
+  func safeDiv(a, b) -> Real equals
+    a / b;
+  coherence;
+end;
+
+theorem
+  for a, b being Real st b <> 0 holds safeDiv(a, b) * b = a;

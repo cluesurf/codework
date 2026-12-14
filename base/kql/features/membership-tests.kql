@@ -1,0 +1,6 @@
+let isAllowedRole = (role: string) {
+    role in ("admin", "editor", "viewer")
+};
+print
+    EditorOk = isAllowedRole("editor"),
+    GuestOk = isAllowedRole("guest")

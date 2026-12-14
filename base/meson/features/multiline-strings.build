@@ -1,0 +1,4 @@
+address = '''Line 1
+Line 2'''
+lines = address.split('\n')
+assert(lines[0] == 'Line 1' and lines[1] == 'Line 2')

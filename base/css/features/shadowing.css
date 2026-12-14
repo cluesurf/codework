@@ -1,0 +1,12 @@
+:root {
+  --value: "42";
+}
+
+.parsed {
+  --value: 42;
+}
+
+.parsed > .doubled {
+  --value: calc(42 * 2);
+  width: calc(var(--value) * 1px);
+}

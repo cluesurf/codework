@@ -1,0 +1,9 @@
+prefix ex: <http://example.org/>
+Select (Sum(?step) As ?total) Where {
+  values (?key ?step) {
+    ("TotalCount" 0)
+    ("totalcount" 1)
+    ("TOTALCOUNT" 1)
+  }
+  Filter(Lcase(?key) = "totalcount")
+}

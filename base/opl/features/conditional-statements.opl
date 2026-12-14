@@ -1,0 +1,15 @@
+PROC recordSign$:(n&)
+  LOCAL entry$(8)
+  IF n& > 0
+    entry$ = "pos"
+  ELSEIF n& = 0
+    entry$ = "zero"
+  ELSE
+    entry$ = "neg"
+  ENDIF
+  RETURN entry$
+ENDP
+
+PROC main:
+  PRINT recordSign$:(4), recordSign$:(0), recordSign$:(-3)
+ENDP

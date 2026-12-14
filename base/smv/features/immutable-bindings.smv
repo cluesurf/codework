@@ -1,0 +1,6 @@
+MODULE main
+DEFINE
+  -- DEFINE bindings are immutable compile-time definitions
+  port := 8080;
+  next_port := port + 1;
+SPEC AG (port = 8080 & next_port = 8081)

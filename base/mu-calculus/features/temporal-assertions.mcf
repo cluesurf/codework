@@ -1,0 +1,5 @@
+% Always: after req, two clock ticks must lead to an ack state
+nu Always . (
+  [req] [tick] [tick] (<ack> true) &&
+  [.] Always
+)

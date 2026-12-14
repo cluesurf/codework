@@ -1,0 +1,12 @@
+type SignLabel = packed array 1..8 of Char
+
+function ClassifySign(n: SignedInt) returns label: SignLabel =
+begin
+  if n > 0 then
+    label := 'positive'
+  elsif n < 0 then
+    label := 'negative'
+  else
+    label := 'zero    '
+  end if
+end ClassifySign

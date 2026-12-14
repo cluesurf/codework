@@ -1,0 +1,16 @@
+define  search
+        integer nums(4), idx, found
+unit    firstEven
+calc    nums(1) := 3
+calc    nums(2) := 7
+calc    nums(3) := 4
+calc    nums(4) := 9
+calc    found := -1
+do      checkItem, idx := 1, 4, 1
+show    found
+
+unit    checkItem
+if      nums(idx) - 2 * int(nums(idx) / 2) = 0
+        calc    found := nums(idx)
+        exit    2
+endif

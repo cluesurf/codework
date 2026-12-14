@@ -1,0 +1,10 @@
+C Low-level machine-instruction interface via HAL/S INLINE directive
+  ADD_ASM:
+  FUNCTION(A, B) INTEGER DOUBLE;
+    DECLARE A INTEGER DOUBLE;
+    DECLARE B INTEGER DOUBLE;
+    DECLARE OUT_SUM INTEGER DOUBLE;
+    %SVCI(0);
+    OUT_SUM = A + B;
+    RETURN OUT_SUM;
+  CLOSE ADD_ASM;

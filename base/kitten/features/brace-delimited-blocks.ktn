@@ -1,0 +1,16 @@
+define clamp (Int32, Int32, Int32 -> Int32) {
+  -> value, low, high;
+  if (value < low) {
+    low
+  } elif (value > high) {
+    high
+  } else {
+    value
+  }
+}
+
+define main (-> +IO) {
+  15 0 10 clamp show say
+  -3 0 10 clamp show say
+  7 0 10 clamp show say
+}

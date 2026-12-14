@@ -1,0 +1,8 @@
+// Live chain remains bound while overwritten orphan bindings are freed
+"tail" -> $tail
+"middle->", $tail -> concat -> $middle
+"head->", $middle -> concat -> $head
+"orphanA" -> $orphan
+"orphanB" -> $orphan
+"" -> $orphan
+$head -> print

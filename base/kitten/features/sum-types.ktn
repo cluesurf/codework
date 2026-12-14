@@ -1,0 +1,14 @@
+type Shape:
+  case circle (Float64)
+  case rectangle (Float64, Float64)
+
+define area (Shape -> Float64):
+  match:
+    case circle (radius):
+      3.141592653589793 * radius * radius
+    case rectangle (width, height):
+      width * height
+
+define main (-> +IO):
+  2.0 circle area show say
+  3.0 4.0 rectangle area show say

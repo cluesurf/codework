@@ -1,0 +1,16 @@
+class ServerOptions {
+    var host: String = "localhost";
+    var port: Int = 8080;
+    var tls: Bool = false;
+
+    init port: Int {
+        self.port = port;
+    }
+}
+
+fn main() {
+    let options = ServerOptions port: 9000;
+    println(options.host);
+    println(options.port);
+    println(options.tls);
+}

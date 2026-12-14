@@ -1,0 +1,10 @@
+// Exact base-10 decimal notation preserved without binary float drift
+decimal-check {
+    left (decimal)0.1
+    right (decimal)0.2
+    sum (decimal)0.3
+    exact-match #true
+    unit-price (decimal)19.99
+    quantity 3
+    total (decimal)59.97
+}

@@ -1,0 +1,15 @@
+.\" Dynamic register lookup resolves scale from the active caller
+.nr scale 2
+.de scaled
+.nr out (\\$1 * \\n[scale])
+\\n[out]
+.br
+..
+.de withScaleTen
+.nr savedScale \\n[scale]
+.nr scale 10
+.scaled \\$1
+.nr scale \\n[savedScale]
+..
+.withScaleTen 4
+.scaled 4

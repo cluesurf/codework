@@ -1,0 +1,5 @@
+@ Reduce a 2x3 matrix along rows and across all elements
+matrix := 2 3 rho 1 2 3 4 5 6
+rowSums := (+/ rank 1) matrix
+total := +/ , matrix
+(rowSums; total)

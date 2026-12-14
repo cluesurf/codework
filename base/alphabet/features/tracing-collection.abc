@@ -1,0 +1,18 @@
+#alphabet<en>
+c Node {
+  12 name
+  15 next
+  m init(12 name, 15 next) {
+    this.name = name
+    this.next = next
+  }
+}
+
+15 tail = n Node("tail", null)
+15 head = n Node("head", n Node("middle", tail))
+{
+  15 orphanA = n Node("A", null)
+  15 orphanB = n Node("B", orphanA)
+  orphanA.next = orphanB
+}
+z.o(head.name)

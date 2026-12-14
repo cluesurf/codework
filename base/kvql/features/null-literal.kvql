@@ -1,0 +1,5 @@
+PUT "nickname" = NULL;
+SELECT
+  COALESCE(value, "guest") AS display_name
+FROM kv
+WHERE key = "nickname";

@@ -1,0 +1,12 @@
+(: Raise a dynamic error with error() and handle it with try / catch :)
+declare function local:parse-positive($text as string) as integer {
+  let $n := integer($text)
+  return if ($n le 0) then error(xs:QName("err:NONPOS"), "must be positive") else $n
+};
+
+declare function local:safe-parse($text as string) as integer {
+  try { local:parse-positive($text) }
+  catch * { 0 }
+};
+
+[ local:safe-parse("-4"), local:safe-parse("12") ]

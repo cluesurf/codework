@@ -1,0 +1,10 @@
+0010 PRINT circleArea(2.5)
+0020 TRAP
+0030   infVal := 1.0 / 0.0
+0040 HANDLER
+0050   PRINT "division by zero trapped"
+0060 ENDTRAP
+0070 END
+0080 FUNC circleArea(radius) CLOSED
+0090   RETURN 3.141592653589793 * radius * radius
+0100 ENDFUNC circleArea

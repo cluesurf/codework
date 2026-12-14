@@ -1,0 +1,14 @@
+var parse_base = function(text, radix) {
+    var i = 0;
+    var acc = 0;
+    while (i < $ssize(text)) {
+        acc = acc * radix + ($sget(text, i) - 48);
+        i += 1;
+    }
+    return acc;
+};
+
+var bin = parse_base("101010", 2);
+var oct = parse_base("52", 8);
+var hex = 0x2A;
+$print(bin == oct && oct == hex && hex == 42, "\n");

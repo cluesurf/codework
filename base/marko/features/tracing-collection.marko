@@ -1,0 +1,11 @@
+static function traceGraph() {
+  const head = { name: "head", next: { name: "middle", next: { name: "tail", next: null } } };
+  (() => {
+    const orphanA: Record<string, unknown> = { name: "A" };
+    const orphanB: Record<string, unknown> = { name: "B", peer: orphanA };
+    orphanA.peer = orphanB;
+  })();
+  return `${head.name} -> ${head.next.name} -> ${head.next.next.name}`;
+}
+
+<p>${traceGraph()}</p>

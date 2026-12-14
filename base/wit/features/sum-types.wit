@@ -1,0 +1,14 @@
+package example:geometry@0.1.0;
+
+interface shapes {
+  variant shape {
+    circle(f64),
+    rectangle(tuple<f64, f64>),
+  }
+
+  area: func(value: shape) -> f64;
+}
+
+world geometry-service {
+  export shapes;
+}

@@ -1,0 +1,12 @@
+canvas {
+  width = 200
+  height = 48
+}
+
+forall Row r {
+  shape r.left = Text { string : "Item" }
+  shape r.right = Text { string : "$12" }
+  ensure equal(r.left.center[0] - r.left.width / 2, -100)
+  ensure equal(r.right.center[0] + r.right.width / 2, 100)
+  ensure equal(r.left.center[1], r.right.center[1])
+}

@@ -1,0 +1,9 @@
+BOOL FUNCTION same.forty.two ()
+  VAL INT dec.val IS 42:
+  VAL INT hex.val IS #2A:
+  VAL INT oct.val IS (5 * 8) + 2:
+  VAL INT bin.val IS ((1 << 5) \/ (1 << 3)) \/ (1 << 1):
+  VALOF
+    SKIP
+    RESULT ((dec.val = hex.val) AND (oct.val = hex.val)) AND (bin.val = hex.val)
+:

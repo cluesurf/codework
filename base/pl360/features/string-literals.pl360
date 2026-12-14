@@ -1,0 +1,7 @@
+BEGIN
+  ARRAY 15 BYTE GREETING := ("Hello, ""world""", #0A);
+  INTEGER LENGTH;
+  LENGTH := 15;
+  R1 := @GREETING;
+  R2 := LENGTH;
+END.

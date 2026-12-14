@@ -1,0 +1,16 @@
+{
+  "schema_version": "x07.x07ast@0.4.0",
+  "kind": "entry",
+  "module_id": "main",
+  "imports": ["std.option"],
+  "decls": [
+    {
+      "kind": "defn",
+      "name": "main.find_city",
+      "params": [{ "name": "code", "ty": "str" }],
+      "result": "option<str>",
+      "body": ["if", ["==", "code", "BKY"], ["option.some", "Berkeley"], ["option.none"]]
+    }
+  ],
+  "solve": ["tuple", ["option.unwrap_or", ["main.find_city", "BKY"], "unknown"], ["option.unwrap_or", ["main.find_city", "ZZZ"], "unknown"]]
+}

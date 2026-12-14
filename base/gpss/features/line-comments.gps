@@ -1,0 +1,9 @@
+* Full-line comment introducing doubleValue expression
+DOUBLE   VARIABLE  2*P1          ; Multiply parameter P1 by 2
+         SIMULATE
+         GENERATE  1
+         ASSIGN    1,21          ; Set P1 = 21
+         SAVEVALUE RES,V$DOUBLE  ; Stores 42
+         TERMINATE 1
+         START     1
+         END

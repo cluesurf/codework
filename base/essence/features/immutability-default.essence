@@ -1,0 +1,11 @@
+language Essence 1.3
+
+$ letting bindings are immutable by default
+letting base be 10
+letting next be base + 5
+
+$ Solver-assigned decision variable constrained to 2
+find counter : int(0..10)
+such that
+  counter = 2,
+  next = 15

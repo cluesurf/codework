@@ -1,0 +1,7 @@
+#lang attalambda
+
+; Doubles an integer input by multiplying it by 2.
+(def double-value n =
+  (mul 2 n)) ; returns 2 * n
+
+(def doubled = (double-value 21))

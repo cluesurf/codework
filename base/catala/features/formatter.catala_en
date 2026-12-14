@@ -1,0 +1,11 @@
+# Formatted deterministically by `catala-format` (official Catala formatter)
+declaration greet_code content integer
+  depends on visitor_id content integer
+  equals visitor_id + 1
+
+declaration scope Greet:
+  input visitor_id content integer
+  output response content integer
+
+scope Greet:
+  definition response equals greet_code of visitor_id

@@ -1,0 +1,11 @@
+name: Implicit Conversions
+on: workflow_dispatch
+jobs:
+  walk-distance:
+    runs-on: ubuntu-latest
+    env:
+      METERS: 5
+    steps:
+      - name: Coerce integer to string distance
+        if: ${{ env.METERS == 5 }}
+        run: echo "${{ format('{0}m', env.METERS) }}"

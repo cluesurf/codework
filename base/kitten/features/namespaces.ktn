@@ -1,0 +1,13 @@
+vocab csv:
+  define format (List<Char> -> List<Char>):
+    -> x;
+    "\"" x cat "\"" cat
+
+vocab tsv:
+  define format (List<Char> -> List<Char>):
+    -> x;
+    x "\t" cat
+
+define main (-> +IO):
+  "Ada" csv::format say
+  "Ada" tsv::format say

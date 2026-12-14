@@ -1,0 +1,14 @@
+:: Full-line comment above the functor declaration
+environ
+ vocabularies NUMBERS, INT_1, ARYTM_3;
+ notations INT_1, XCMPLX_0;
+ requirements NUMERALS, SUBSET, ARITHM;
+
+begin
+
+definition
+  let n be Integer;
+  func doubleValue(n) -> Integer equals
+    2 * n; :: multiply n by 2
+  coherence;
+end;

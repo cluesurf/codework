@@ -1,0 +1,12 @@
+fn sumRefs(a: &int, b: &int) -> int {
+  return *a + *b;
+}
+
+fn main() -> () {
+  let mut score: int = 10;
+  let refA: &int = &score;
+  let refB: &int = &score;
+  // Mutating score while refA and refB are live fails compilation:
+  // score = 20;
+  print(sumRefs(refA, refB));
+}

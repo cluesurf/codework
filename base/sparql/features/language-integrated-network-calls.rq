@@ -1,0 +1,6 @@
+PREFIX api: <http://example.org/api#>
+SELECT ?status WHERE {
+  SERVICE <https://status.example.org/sparql/health> {
+    api:service api:healthStatus ?status .
+  }
+}

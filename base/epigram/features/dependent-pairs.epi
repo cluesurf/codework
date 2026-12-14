@@ -1,0 +1,12 @@
+data Sigma (A : *) (B : A -> *) : * where
+  dpair (a : A) (b : B a) : Sigma A B
+
+let filterPos (xs : List Nat) : Sigma Nat (\ k => Vec Nat k)
+  filterPos xs <= rec xs {
+    filterPos nil => dpair zero vnil
+    filterPos (cons zero rest) => filterPos rest
+    filterPos (cons (suc m) rest) <= case (filterPos rest) {
+      filterPos (cons (suc m) rest) (dpair k ys) =>
+        dpair (suc k) (vcons (suc m) ys)
+    }
+  }

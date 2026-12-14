@@ -1,0 +1,12 @@
+@prefix csv: <https://example.org/ns/csv#> .
+@prefix tsv: <https://example.org/ns/tsv#> .
+@prefix app: <https://example.org/app#> .
+
+# Identical local names coexist cleanly under distinct IRI prefixes
+csv:format a app:Formatter ;
+    app:delimiter "," .
+
+tsv:format a app:Formatter ;
+    app:delimiter "\t" .
+
+app:main app:uses csv:format , tsv:format .

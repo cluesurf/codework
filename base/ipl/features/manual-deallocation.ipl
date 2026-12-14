@@ -1,0 +1,20 @@
+; Allocate list, insert [5, 10, 15, 20], sum, then free via J71
+R1    J90       0000   ; Allocate list cell from H2
+      20  W0    0000   ; Save list pointer in W0
+      10  W0    0000
+      10  N20   0000
+      J64       0000   ; Insert 20
+      10  W0    0000
+      10  N15   0000
+      J64       0000   ; Insert 15
+      10  W0    0000
+      10  N10   0000
+      J64       0000   ; Insert 10
+      10  W0    0000
+      10  N5    0000
+      J64       0000   ; Insert 5
+      11  W0    0000
+      J71       0000   ; Explicitly return list cells to H2
+      10  0000  0000
+      20  W0    0000   ; Clear pointer to null
+      J0        0000

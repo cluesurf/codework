@@ -1,0 +1,9 @@
+# Compile this single Catala source to OCaml, Python, C, or Java:
+#   catala python greet.catala_en
+#   catala c greet.catala_en
+declaration scope GreetCode:
+  input user_id content integer
+  output greeting_tag content integer
+
+scope GreetCode:
+  definition greeting_tag equals user_id + 100

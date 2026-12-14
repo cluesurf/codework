@@ -1,0 +1,14 @@
+View FloatDemo [
+    width = 320,
+    height = 48,
+
+    circleArea(radius: number): number {
+        return 3.141592653589793 * radius * radius
+    },
+
+    area: number = { circleArea(2.5) },
+    inf: number = { 1.0 / 0.0 },
+    nan: number = { 0.0 / 0.0 },
+
+    Text [ x = center, y = center, text = { `${area.toFixed(6)} ${inf} ${nan !== nan}` } ]
+]

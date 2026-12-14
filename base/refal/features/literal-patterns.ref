@@ -1,0 +1,13 @@
+$ENTRY Go {
+    = <Prout <HttpLabel 200>>
+      <Prout <HttpLabel 404>>
+      <Prout <HttpLabel 500>>
+      <Prout <HttpLabel 418>>;
+}
+
+HttpLabel {
+    200 = 'ok';
+    404 = 'not found';
+    500 = 'server error';
+    s.Other = 'other';
+}

@@ -1,0 +1,17 @@
+program conditional_statements_demo;
+    log := [];
+    record_sign(4, log);
+    record_sign(0, log);
+    record_sign(-2, log);
+    print(log);  $ ["pos" "zero" "neg"]
+
+    proc record_sign(n, rw entries);
+        if n > 0 then
+            entries with:= "pos";
+        elseif n = 0 then
+            entries with:= "zero";
+        else
+            entries with:= "neg";
+        end if;
+    end proc record_sign;
+end program conditional_statements_demo;

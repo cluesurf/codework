@@ -1,0 +1,17 @@
+.receipt-line {
+  display: flex;
+  width: 200pt;
+  align-items: baseline;
+}
+
+.receipt-line .label::before {
+  content: "Item";
+}
+
+.receipt-line .spacer {
+  flex: 1 1 auto;
+}
+
+.receipt-line .price::before {
+  content: "$12";
+}

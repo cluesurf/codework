@@ -1,0 +1,12 @@
+Prefix(json_parser:=<https://example.org/json_parser#>)
+Prefix(toml_parser:=<https://example.org/toml_parser#>)
+Prefix(:=<https://example.org/app#>)
+
+Ontology(<https://example.org/app>
+  Import(<https://example.org/json_parser>)
+  Import(<https://example.org/toml_parser>)
+  Declaration(ObjectProperty(:parse_json))
+  Declaration(ObjectProperty(:parse_toml))
+  EquivalentObjectProperties(:parse_json json_parser:parse)
+  EquivalentObjectProperties(:parse_toml toml_parser:parse)
+)

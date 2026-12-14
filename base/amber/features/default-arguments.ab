@@ -1,0 +1,8 @@
+fun greet(name: Text, punctuation: Text = "!"): Text {
+    return "Hello, {name}{punctuation}"
+}
+
+main {
+    echo greet("Ada")
+    echo greet("Ada", "?")
+}

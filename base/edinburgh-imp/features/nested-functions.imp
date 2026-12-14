@@ -1,0 +1,11 @@
+%begin
+  %longrealfn hypotenuse(%longreal width, height)
+    %longrealfn square(%longreal value)
+      %result = value * value
+    %end
+    %result = sqrt(square(width) + square(height))
+  %end
+
+  print(hypotenuse(3.0, 4.0), 1, 1)
+  newline
+%endofprogram

@@ -1,0 +1,13 @@
+define find_city (List<Char> -> Optional<List<Char>>):
+  -> code;
+  if (code == "BKY"):
+    "Berkeley" some
+  else:
+    none
+
+define resolve_city (List<Char> -> List<Char>):
+  find_city "unknown" from_optional
+
+define main (-> +IO):
+  "BKY" resolve_city say
+  "ZZZ" resolve_city say

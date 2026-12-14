@@ -1,0 +1,29 @@
+:: Abstract IntStack structure with exported operations and cluster registration
+environ
+ vocabularies STRUCT_0, FINSEQ_1, INT_1, NAT_1;
+ notations STRUCT_0, FINSEQ_1, INT_1, NAT_1;
+
+begin
+
+definition
+  struct IntStack (# items -> FinSequence of INT #);
+end;
+
+definition
+  func createStack -> IntStack equals
+    IntStack(# <*> INT #);
+  coherence;
+  let s be IntStack, v be Integer;
+  func push(s, v) -> IntStack equals
+    IntStack(# (the items of s) ^ <* v *> #);
+  coherence;
+  let s be IntStack;
+  func popTop(s) -> Integer equals
+    (the items of s).(len (the items of s));
+  coherence;
+end;
+
+registration
+  cluster createStack -> strict;
+  coherence;
+end;

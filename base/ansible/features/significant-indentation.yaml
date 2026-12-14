@@ -1,0 +1,20 @@
+- name: Classify numeric sign using indentation-delimited YAML blocks
+  hosts: localhost
+  gather_facts: false
+  vars:
+    n: -7
+  tasks:
+    - name: Set positive sign
+      ansible.builtin.set_fact:
+        sign: positive
+      when: n > 0
+
+    - name: Set zero sign
+      ansible.builtin.set_fact:
+        sign: zero
+      when: n == 0
+
+    - name: Set negative sign
+      ansible.builtin.set_fact:
+        sign: negative
+      when: n < 0

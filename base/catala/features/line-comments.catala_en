@@ -1,0 +1,12 @@
+# Computes twice the supplied integer amount
+declaration double_value content integer
+  depends on n content integer
+  equals
+    n * 2 # multiply input by 2
+
+declaration scope DoubleCheck:
+  input value content integer
+  output doubled content integer
+
+scope DoubleCheck:
+  definition doubled equals double_value of value

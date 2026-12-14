@@ -1,0 +1,12 @@
+Rem Goto transfers control directly to shared cleanup label
+PROCESS[1,0]
+End
+
+Procedure PROCESS[Ok1,Ok2]
+   Done$="started"
+   If Ok1=0 Then Goto CLEANUP
+   If Ok2=0 Then Goto CLEANUP
+   Done$="completed"
+CLEANUP:
+   Print "cleanup after ";Done$
+End Proc

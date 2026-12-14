@@ -1,0 +1,9 @@
+FUNC circleArea radius FLOAT -> FLOAT
+  RETURN MUL 3.141592653589793 (MUL radius radius)
+
+FLOW ieee_checks get /float-checks
+  LET area circleArea 2.5
+  LET overflow DIV 1.0 0.0
+  LET indeterminate DIV 0.0 0.0
+  LET nanDistinct NEQ indeterminate indeterminate
+  RETURN 200 { area area, overflow overflow, nanDistinct nanDistinct }

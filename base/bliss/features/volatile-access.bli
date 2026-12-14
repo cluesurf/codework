@@ -1,0 +1,14 @@
+MODULE volatile_mod (IDENT = '1.0') =
+BEGIN
+  GLOBAL ROUTINE poll_status (reg_addr, out_first, out_second) =
+  BEGIN
+    LOCAL status_register : REF VOLATILE LONG;
+    status_register = .reg_addr;
+    status_register[0] = %X'1';
+    status_register[0] = %X'2';
+    .out_first = .status_register[0];
+    .out_second = .status_register[0];
+    ..out_second
+  END;
+END
+ELUDOM

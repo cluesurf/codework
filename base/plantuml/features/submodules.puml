@@ -1,0 +1,12 @@
+@startuml
+' Enclosing module math with independently addressable submodule test
+!function $square($x)
+  !return $x * $x
+!endfunction
+
+!startsub test
+note as MathTest
+  square(5) = $square(5)
+end note
+!endsub
+@enduml

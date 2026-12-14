@@ -1,0 +1,10 @@
+{curl 8.0 applet}
+
+{define-proc {circle-area radius:double}:double
+    {return 3.141592653589793 * radius * radius}
+}
+
+{let area:double = {circle-area 2.5}}
+{let inf:double = 1.0 / 0.0}
+{let nan:double = 0.0 / 0.0}
+{text area={value area}, inf={value inf}, nan-self-ne={value nan != nan}}

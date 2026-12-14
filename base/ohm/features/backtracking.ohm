@@ -1,0 +1,8 @@
+// Ordered choice backtracks across failed branches until allowed blue succeeds
+ColorBacktrack {
+  Match
+    = "red" &Allowed    -- tryRed
+    | "green" &Allowed  -- tryGreen
+    | "blue"            -- allowedBlue
+  Allowed = "blue"
+}

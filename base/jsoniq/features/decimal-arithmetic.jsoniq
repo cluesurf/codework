@@ -1,0 +1,7 @@
+(: Plain decimal literals use exact base-10 decimal arithmetic in JSONiq :)
+let $sum := 0.1 + 0.2
+let $total := 19.99 * 3
+return {
+  "exactSum": $sum eq 0.3,
+  "total": $total
+}

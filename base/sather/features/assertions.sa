@@ -1,0 +1,11 @@
+-- Built-in `assert` checks invariants before executing the division
+class ASSERT_DEMO is
+   positive_ratio(numerator, denominator: FLTD): FLTD is
+      assert denominator > 0.0d;
+      return numerator / denominator;
+   end;
+
+   main is
+      #OUT + positive_ratio(15.0d, 3.0d) + "\n";
+   end;
+end;

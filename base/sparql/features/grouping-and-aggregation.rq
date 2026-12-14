@@ -1,0 +1,10 @@
+SELECT ?dept (COUNT(?salary) AS ?headcount) (SUM(?salary) AS ?totalSalary) WHERE {
+  VALUES (?dept ?salary) {
+    ("Eng" 100)
+    ("Eng" 140)
+    ("Ops" 90)
+    ("Ops" 110)
+  }
+}
+GROUP BY ?dept
+HAVING (SUM(?salary) > 200)

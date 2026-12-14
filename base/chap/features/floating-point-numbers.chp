@@ -1,0 +1,8 @@
+2.5 -> $radius
+$radius, $radius -> multiply -> $r_squared
+3.141592653589793, $r_squared -> multiply -> $area
+1.0, 0.0 -> divide -> $pos_inf
+0.0, 0.0 -> divide -> $not_a_num
+$area -> print
+$pos_inf -> print
+$not_a_num, $not_a_num -> not_equal -> print

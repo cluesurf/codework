@@ -1,0 +1,11 @@
+# Embedded Foreign Block
+
+Fenced blocks embed verbatim foreign source tagged by target language:
+
+```c
+int addFast(int a, int b) {
+  return a + b;
+}
+```
+
+Evaluating `addFast(3, 4)` produces `7`.

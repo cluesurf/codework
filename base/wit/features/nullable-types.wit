@@ -1,0 +1,10 @@
+package example:users@0.1.0;
+
+interface nicknames {
+  find-nick: func(id: u32) -> option<string>;
+  nick-length: func(id: u32) -> u32;
+}
+
+world user-service {
+  export nicknames;
+}

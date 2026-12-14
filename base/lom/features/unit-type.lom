@@ -1,0 +1,9 @@
+fn recordPing() -> Unit
+    println("ping")
+end
+
+fn main() -> Unit
+    let done = recordPing()
+    let matchesUnit = done == ()
+    println(matchesUnit)
+end

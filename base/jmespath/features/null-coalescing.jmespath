@@ -1,0 +1,5 @@
+{
+  absent_timeout: not_null(`null`, `30`),
+  zero_timeout: not_null(`0`, `30`),
+  explicit_timeout: not_null(`15`, `30`)
+}

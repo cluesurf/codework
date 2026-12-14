@@ -1,0 +1,15 @@
+-- Bound routines capture arguments to form closures
+class CLOSURE_DEMO is
+   add_pair(step, x: INT): INT is
+      return x + step;
+   end;
+
+   make_adder(step: INT): ROUT{INT}: INT is
+      return bind(add_pair(step, _));
+   end;
+
+   main is
+      add_five: ROUT{INT}: INT := make_adder(5);
+      #OUT + add_five.call(7) + "\n"; -- prints 12
+   end;
+end;

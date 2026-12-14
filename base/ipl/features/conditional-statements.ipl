@@ -1,0 +1,15 @@
+; Classify n in W0 and append pos, zero, or neg onto list L1
+RSGN  11  W0    0000
+      10  N0    0000
+      J115      0000   ; Test n > 0
+      70  RCHK  0000
+      10  SPOS  RAPP
+RCHK  11  W0    0000
+      10  N0    0000
+      J114      0000   ; Test n == 0
+      70  RNEG  0000
+      10  SZRO  RAPP
+RNEG  10  SNEG  RAPP
+RAPP  10  L1    0000
+      J64       0000   ; Append sign symbol to log list L1
+      J0        0000

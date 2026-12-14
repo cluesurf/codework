@@ -1,0 +1,9 @@
+Rem Procedure arguments are passed by value in AMOS BASIC
+Price=50
+ADD_TEN_LOCALLY[Price]
+Print "returned=";Param;" caller=";Price
+End
+
+Procedure ADD_TEN_LOCALLY[Amount]
+   Amount=Amount+10
+End Proc[Amount]

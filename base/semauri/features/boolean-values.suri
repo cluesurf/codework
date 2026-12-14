@@ -1,0 +1,9 @@
+# Distinct boolean values with strict logical operators.
+let is_ready be true.
+let has_error be false.
+
+let can_run be is_ready and (not has_error).
+let blocked be (not is_ready) or has_error.
+assert can_run is equal to true.
+assert blocked is equal to false.
+# Using integer 1 in a boolean condition is rejected by the static type checker.

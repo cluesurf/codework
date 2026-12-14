@@ -1,0 +1,6 @@
+(PROG ((SCALE 3) FORM)
+  (SETQ FORM (BQUOTE (ITIMES ,SCALE X)))
+  (PRINT FORM)
+  (RETURN
+    (PROG ((X 5))
+      (RETURN (EVAL FORM)))))

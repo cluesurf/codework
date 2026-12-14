@@ -1,0 +1,9 @@
+UnitPingModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+  Unit ::= NULL
+
+  PingResult ::= SEQUENCE {
+    done Unit
+  }
+
+  recordedPing PingResult ::= { done NULL }
+END

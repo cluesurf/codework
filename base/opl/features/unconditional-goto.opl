@@ -1,0 +1,14 @@
+PROC process%:(ok1%, ok2%)
+  LOCAL status%
+  status% = 0
+  IF ok1% = 0
+    GOTO cleanup
+  ENDIF
+  IF ok2% = 0
+    GOTO cleanup
+  ENDIF
+  status% = 1
+cleanup::
+  PRINT "cleanup complete"
+  RETURN status%
+ENDP

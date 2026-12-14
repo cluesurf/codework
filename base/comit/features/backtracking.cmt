@@ -1,0 +1,9 @@
+* Try red and green, fail against allowed(blue), backtrack to blue
+TRY    $ = COLOR/RED + ALLOWED/BLUE   // MATCH
+MATCH  COLOR/RED + ALLOWED/RED = RED  // *WOT1 * DONE
+       COLOR/RED = COLOR/GREEN        // MATCH2
+MATCH2 COLOR/GREEN + ALLOWED/GREEN = GREEN // *WOT1 * DONE
+       COLOR/GREEN = COLOR/BLUE       // MATCH3
+MATCH3 COLOR/BLUE + ALLOWED/BLUE = BLUE // *WOT1 * DONE
+DONE   $ = 0                          // *
+       END

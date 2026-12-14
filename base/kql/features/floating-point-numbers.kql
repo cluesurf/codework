@@ -1,0 +1,10 @@
+let circleArea = (radius: real) {
+    3.141592653589793 * radius * radius
+};
+let posInf = real(1.0) / real(0.0);
+let nanVal = real(0.0) / real(0.0);
+print
+    Area = circleArea(2.5),
+    IsInf = isinf(posInf),
+    IsNaN = isnan(nanVal),
+    NaNNotEqualSelf = (nanVal != nanVal)

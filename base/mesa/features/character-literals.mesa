@@ -1,0 +1,9 @@
+CharDemo: PROGRAM =
+BEGIN
+  Main: PROCEDURE =
+  BEGIN
+    letter: CHARACTER <- 'A;
+    codeA: CARDINAL <- ORD[letter];
+    omegaCode: CARDINAL <- 03A9H; -- Greek capital omega U+03A9
+  END;
+END.

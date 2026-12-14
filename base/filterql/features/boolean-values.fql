@@ -1,0 +1,4 @@
+// Strict boolean flags: true/false cannot be replaced with integer 1
+(isReady == true and hasError == false)
+  and (isReady and not hasError) == true
+  and (not isReady or hasError) == false

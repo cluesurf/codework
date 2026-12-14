@@ -1,0 +1,12 @@
+package example:stats-demo@0.1.0;
+
+interface stats {
+  type min-value = s32;
+  type max-value = s32;
+  type abs-value = s32;
+}
+
+interface summary {
+  use stats.{min-value, max-value};
+  bounds: func(a: s32, b: s32) -> tuple<min-value, max-value>;
+}

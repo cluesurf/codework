@@ -1,0 +1,9 @@
+% Interactive Datalog REPL definitions and immediate query evaluation
+x(21).
+
+double_x(Result) :-
+    x(Val),
+    Result = Val * 2.
+
+% Evaluates immediately in the REPL and prints Result = 42
+?- double_x(Result).

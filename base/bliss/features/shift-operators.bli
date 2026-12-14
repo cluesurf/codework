@@ -1,0 +1,12 @@
+MODULE shift_mod (IDENT = '1.0') =
+BEGIN
+  GLOBAL ROUTINE shift_ops (out_shl, out_ashr, out_lshr) =
+  BEGIN
+    LOCAL neg_val : INITIAL(-16);
+    .out_shl  = 3 ^ 2;
+    .out_ashr = .neg_val ^ -2;
+    .out_lshr = .neg_val<2, 30>;
+    0
+  END;
+END
+ELUDOM

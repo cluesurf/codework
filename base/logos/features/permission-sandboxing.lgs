@@ -1,0 +1,12 @@
+use "std/fs"
+use "std/http"
+
+// Run with read access only (no network permission):
+// lgs --allow-read=./config.json sandbox.lgs
+let config = fileRead("./config.json")
+print(config.ok)
+
+let response = httpGet("https://example.com")
+if !response.ok {
+  print("blocked: ${response.error}")
+}

@@ -1,0 +1,6 @@
+maan is_ready = sach;
+maan has_error = galat;
+
+maan ok = is_ready aur !has_error;
+maan failed = !is_ready ya has_error;
+dikhao [ok, failed];

@@ -1,0 +1,10 @@
+package example:health@0.1.0;
+
+interface heartbeat {
+  record-ping: func();
+  verify-ping: func() -> result;
+}
+
+world health-check {
+  export heartbeat;
+}

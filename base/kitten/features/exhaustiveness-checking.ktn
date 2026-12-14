@@ -1,0 +1,17 @@
+type TrafficLight:
+  case red
+  case yellow
+  case green
+
+define next_light (TrafficLight -> TrafficLight):
+  match:
+    case red: green
+    case green: yellow
+    case yellow: red
+
+define main (-> +IO):
+  red next_light -> current;
+  match (current):
+    case red: "red" say
+    case yellow: "yellow" say
+    case green: "green" say

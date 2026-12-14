@@ -1,0 +1,15 @@
+pub struct(value) Color {
+    red: u8,
+    green: u8,
+    blue: u8,
+}
+
+pub fn luminance(color: Color) -> u8 {
+    let total = (color.red as u16) + (color.green as u16) + (color.blue as u16);
+    (total / 3) as u8
+}
+
+pub fn main() -> u8 {
+    let gray = Color { red: 128, green: 128, blue: 128 };
+    luminance(gray)
+}

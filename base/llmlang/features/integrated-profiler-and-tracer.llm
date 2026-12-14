@@ -1,0 +1,7 @@
+// Compiler-injected OpenTelemetry span tracks hotspots inside fib(30)
+M "otel" "fib"
+: fib n:i64 -> i64
+    ? <= $ ^0 1 > ^0 + @ fib - $ ^0 1 @ fib - $ ^0 2
+
+: main
+    @ fib 30

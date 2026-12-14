@@ -1,0 +1,5 @@
+// Compile directly to a standalone native binary: souffle -o hello hello.dl
+.decl greeting(message: symbol)
+.output greeting(IO=stdout)
+
+greeting("Hello, Ada!").

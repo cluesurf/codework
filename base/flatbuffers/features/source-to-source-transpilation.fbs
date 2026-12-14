@@ -1,0 +1,12 @@
+// Transpile to target source with: flatc --ts greet.fbs
+namespace Greeting;
+
+table GreetRequest {
+  name: string (required);
+}
+
+table GreetResponse {
+  message: string;
+}
+
+root_type GreetResponse;

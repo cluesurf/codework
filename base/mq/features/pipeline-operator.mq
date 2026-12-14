@@ -1,0 +1,12 @@
+# Pass values left-to-right through trim, split, capitalize, and join stages
+def capitalize(word):
+  let head = upcase(first(word))
+  | let tail = downcase(slice(word, 1, len(word)))
+  | head + tail
+end
+
+" ada lovelace "
+  | trim()
+  | split(" ")
+  | map(fn(w): capitalize(w);)
+  | join(" ")

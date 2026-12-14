@@ -1,0 +1,19 @@
+@property --distance {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 100px;
+}
+
+@property --duration {
+  syntax: "<time>";
+  inherits: false;
+  initial-value: 10s;
+}
+
+.motion {
+  --distance: 100px;
+  --duration: 10s;
+  /* calc(5px + 2s) is rejected at parse time because length and time are incompatible */
+  transform: translateX(var(--distance));
+  transition: transform var(--duration) linear;
+}

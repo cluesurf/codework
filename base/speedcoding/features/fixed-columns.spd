@@ -1,0 +1,5 @@
+; Fixed-column IBM 701 card layout: addr (1-4), op (7-9), op1, op2, res
+; Label 0010 assigns total (0200) = 42 (0100 + 0101)
+0010  ADD  0100  0101  0200
+0011  PRT  0200  0000  0000
+0012  STP  0000  0000  0000

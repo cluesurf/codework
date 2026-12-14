@@ -1,0 +1,8 @@
+(: Distinct boolean literals and logical operators alongside strict type checks :)
+let $is-ready := true
+let $has-error := false
+return {
+  "canRun": $is-ready and not($has-error),
+  "hasFault": not($is-ready) or $has-error,
+  "oneIsBoolean": 1 instance of boolean
+}

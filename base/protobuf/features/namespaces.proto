@@ -1,0 +1,15 @@
+syntax = "proto3";
+package csv;
+
+message FormatRequest {
+  string value = 1;
+}
+
+message FormatResponse {
+  string line = 1;
+}
+
+// Referenced from other packages via fully qualified .csv.FormatRequest.
+service Formatter {
+  rpc Format(FormatRequest) returns (FormatResponse);
+}

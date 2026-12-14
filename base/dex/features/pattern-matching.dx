@@ -1,0 +1,8 @@
+def classifyScore (score: Int) : String =
+  case score of
+    100 -> "perfect"
+    s   -> if s >= 80 then "strong"
+           else if s >= 60 then "passing"
+           else "retry"
+
+(classifyScore 100, classifyScore 88, classifyScore 65, classifyScore 42)

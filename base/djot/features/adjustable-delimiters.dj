@@ -1,0 +1,12 @@
+{#quoted .verbatim}
+Adjusted backtick spans preserve inner quotes and hashes verbatim:
+
+``she said "it's #ok#"``
+
+:::: outer
+::: inner
+``` text
+she said "it's #ok#"
+```
+:::
+::::

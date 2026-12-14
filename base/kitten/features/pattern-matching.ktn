@@ -1,0 +1,14 @@
+define classify_score (Int32 -> List<Char>):
+  -> score;
+  match (score):
+    case 100: "perfect"
+    else:
+      if (score >= 80): "strong"
+      elif (score >= 60): "passing"
+      else: "retry"
+
+define main (-> +IO):
+  100 classify_score say
+  88 classify_score say
+  65 classify_score say
+  42 classify_score say

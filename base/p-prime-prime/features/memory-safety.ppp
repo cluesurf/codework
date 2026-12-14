@@ -1,0 +1,6 @@
+; Bounded tape head operations (R, L, r') allow no raw addresses or dangling pointers
+; Populate three contiguous cells, rewind to start, and clear in place
+r'Rr'r'Rr'r'r'
+(L)
+R
+((r')R)

@@ -1,0 +1,9 @@
+DIM nums%(2)
+nums%(0) = 10 : nums%(1) = 20 : nums%(2) = 30
+PRINT FNreadAt(nums%(), 2)
+PRINT FNreadAt(nums%(), 5)
+END
+
+DEF FNreadAt(arr%(), index%)
+ON ERROR LOCAL RESTORE ERROR : PRINT REPORT$ : =-1
+=arr%(index%)

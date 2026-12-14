@@ -1,0 +1,7 @@
+BEGIN
+  INTEGER SUM;
+  SUM := 0;
+  FOR I := 1 STEP 1 UNTIL 5 DO
+    SUM := SUM + I * I;
+  WRITE(SUM)
+END.

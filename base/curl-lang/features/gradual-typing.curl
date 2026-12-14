@@ -1,0 +1,13 @@
+{curl 8.0 applet}
+
+{define-proc {load-raw flag:bool}:any
+    {return {if flag then 21 else "bad"}}
+}
+
+{define-proc {double-count n:int}:int
+    {return n * 2}
+}
+
+|| Implicit boundary check accepts 21 and raises CastException on "bad"
+{let ok:int = {double-count {load-raw true}}}
+{value ok}

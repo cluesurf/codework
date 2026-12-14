@@ -1,0 +1,7 @@
+main {
+    let is_ready = true
+    let has_error = false
+    let can_run = is_ready and not has_error
+    let blocked = not is_ready or has_error
+    echo "can_run={can_run}, blocked={blocked}"
+}

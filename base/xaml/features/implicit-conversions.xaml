@@ -1,0 +1,8 @@
+<StackPanel
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:local="clr-namespace:UnitsApp">
+  <!-- MetersTypeConverter implicitly converts integer literal 5 into Meters(5) -->
+  <local:WalkDistance Distance="5" />
+  <TextBlock Text="{Binding FormattedDistance}" />
+</StackPanel>

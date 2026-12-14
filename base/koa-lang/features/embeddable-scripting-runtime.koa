@@ -1,0 +1,6 @@
+contract EmbeddedEval {
+  // Evaluated inside the host Go/C Koa VM instance via vm.Execute
+  func evalProduct() int {
+    return 6 * 7
+  }
+}

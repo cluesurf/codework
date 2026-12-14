@@ -1,0 +1,20 @@
+declaration enumeration ScoreBand:
+  -- Perfect
+  -- Strong
+  -- Passing
+  -- Retry
+
+declaration classify_score content ScoreBand
+  depends on score content integer
+  equals
+    let band equals
+      if score = 100 then Perfect
+      else if score >= 80 then Strong
+      else if score >= 60 then Passing
+      else Retry
+    in
+    match band with pattern
+    -- Perfect: Perfect
+    -- Strong: Strong
+    -- Passing: Passing
+    -- Retry: Retry

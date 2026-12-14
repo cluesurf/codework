@@ -1,0 +1,13 @@
+app Accounts
+Given
+  Account { id: int }
+  Customer { id: int }
+  policy Account read=members
+When
+  scenario close_account(account: Account) -> int by=members
+    do return account.id
+  scenario run_close() -> int by=members
+    do
+      let acc = Account { id = 1 }
+      ## Passing Customer { id = 1 } is rejected because types are nominal
+      return call close_account(account=acc)

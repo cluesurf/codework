@@ -1,0 +1,5 @@
+% Pure specification logic with no clock, filesystem, or I/O primitives
+forall raw: String, clean: String . (
+  val(raw == " Ada " && clean == "Ada") =>
+    nu Det . ([normalize_name(raw, clean)] true && [.] Det)
+)

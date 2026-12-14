@@ -1,0 +1,11 @@
+C Immediate RETURN on first even element in array
+  FIRST_EVEN:
+  FUNCTION(NUMS) INTEGER;
+    DECLARE NUMS ARRAY(5) INTEGER;
+    DECLARE I INTEGER;
+    DO FOR I = 1 TO 5;
+      IF MOD(NUMS$(I), 2) = 0 THEN
+        RETURN NUMS$(I);
+    END;
+    RETURN -1;
+  CLOSE FIRST_EVEN;

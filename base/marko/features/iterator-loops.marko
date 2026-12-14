@@ -1,0 +1,15 @@
+static function sumLengths(words) {
+  let total = 0;
+  for (const word of words) {
+    total += word.length;
+  }
+  return total;
+}
+
+<const/words=["ant", "bear", "cat"]/>
+<ul>
+  <for|word| of=words>
+    <li>${word}</li>
+  </for>
+</ul>
+<p>Total length: ${sumLengths(words)}</p>

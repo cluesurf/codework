@@ -1,0 +1,17 @@
+{curl 8.0 applet}
+
+{define-class public Node
+    field public label:String
+    field public next:#Node = null
+    {constructor public {default label:String} {set self.label = label}}
+}
+{let head = {Node "head"}}
+{set head.next = {Node "middle"}}
+{set {non-null head.next}.next = {Node "tail"}}
+{do
+    {let orphan-a = {Node "a"}}
+    {let orphan-b = {Node "b"}}
+    {set orphan-a.next = orphan-b}
+    {set orphan-b.next = orphan-a}
+}
+{value head.label}

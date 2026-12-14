@@ -1,0 +1,11 @@
+// Formatted deterministically with: buf format -w greet.proto
+syntax = "proto3";
+package greet.v1;
+
+message GreetRequest {
+  string name = 1;
+}
+
+message GreetResponse {
+  string greeting = 1;
+}

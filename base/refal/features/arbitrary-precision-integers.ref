@@ -1,0 +1,14 @@
+$ENTRY Go {
+    = <Prout <Pow 2 100>>
+      <Prout <Fact 30>>;
+}
+
+Pow {
+    s.Base 0 = 1;
+    s.Base s.Exp = <Mul s.Base <Pow s.Base <Sub s.Exp 1>>>;
+}
+
+Fact {
+    0 = 1;
+    s.N = <Mul s.N <Fact <Sub s.N 1>>>;
+}

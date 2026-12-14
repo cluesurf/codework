@@ -1,0 +1,9 @@
+---
+title: Service Config
+config:
+  theme: base
+---
+flowchart LR
+    Host["host: api.local"] --> Service[serviceConfig]
+    Port["port: 8080"] --> Service
+    Workers["workers: 4"] --> Service

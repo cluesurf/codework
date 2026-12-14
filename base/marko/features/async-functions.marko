@@ -1,0 +1,8 @@
+static async function fetchGreeting(name) {
+  const text = await Promise.resolve(`Hello, ${name}!`);
+  return text;
+}
+
+<await|greeting|=fetchGreeting("Ada")>
+  <p>${greeting}</p>
+</await>

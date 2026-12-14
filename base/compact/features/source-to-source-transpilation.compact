@@ -1,0 +1,6 @@
+import CompactStandardLibrary;
+
+// Transpiled by `compactc` into typed TypeScript contract bindings and ZK circuits
+export pure circuit greet(name: Opaque<"string">): Opaque<"string"> {
+  return "Hello, Ada!";
+}

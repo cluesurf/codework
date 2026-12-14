@@ -1,0 +1,12 @@
+package grading
+
+type Percentage
+{
+    value uint32 | min = 0, max = 100
+}
+
+type ScaledScore
+{
+    percent Percentage
+    score   uint32 | min = 0, max = 1000
+}

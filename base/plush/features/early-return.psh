@@ -1,0 +1,10 @@
+fun first_even(nums) {
+    for (let var i = 0; i < nums.len; ++i) {
+        if (nums[i] % 2 == 0) {
+            return nums[i];
+        }
+    }
+    return -1;
+}
+
+$println(first_even([3, 7, 8, 10]).to_s());

@@ -1,0 +1,15 @@
+type Triple = array 0..2 of SignedInt
+
+function ReadAt(nums: Triple, index: SignedInt) returns val: SignedInt =
+  pre 0 <= index and index <= 2
+begin
+  val := nums(index)
+end ReadAt
+
+function Demo returns result: SignedInt =
+  imports (ReadAt)
+begin
+  const nums: Triple := Triple(10, 20, 30)
+  % ReadAt(nums, 5) violates the bounds check
+  result := ReadAt(nums, 2)
+end Demo

@@ -1,0 +1,8 @@
+language Essence 1.3
+
+letting temps : matrix indexed by [int(-2..2)] of int(-20..20)
+  be [-10, -5, 0, 5, 10; int(-2..2)]
+
+find edgeSum : int(-40..40)
+such that
+  edgeSum = temps[-2] + temps[2]

@@ -1,0 +1,6 @@
+fn main() -> Int {
+    let port: Int = 8080
+    let next_port: Int = port + 1
+    // port = 9090 fails compile-time immutability checking
+    next_port
+}

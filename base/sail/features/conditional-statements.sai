@@ -1,0 +1,18 @@
+BEGIN "cond_stmt"
+  PROCEDURE recordSign(INTEGER n; REFERENCE STRING log);
+  BEGIN
+    IF n > 0 THEN
+      log <- log & "pos "
+    ELSE IF n = 0 THEN
+      log <- log & "zero "
+    ELSE
+      log <- log & "neg ";
+  END;
+
+  STRING log;
+  log <- "";
+  recordSign(4, log);
+  recordSign(0, log);
+  recordSign(-2, log);
+  PRINT(log, '15&'12);
+END "cond_stmt";

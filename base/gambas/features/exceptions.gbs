@@ -1,0 +1,15 @@
+Public Function ParsePositive(text As String) As Integer
+  Dim value As Integer = CInt(text)
+  If value <= 0 Then Error.Raise("Expected a positive integer")
+  Return value
+End
+
+Public Function ParseOrZero(text As String) As Integer
+  Return ParsePositive(text)
+Catch
+  Return 0
+End
+
+Public Sub Main()
+  Print ParseOrZero("-4"); ParseOrZero("12")
+End

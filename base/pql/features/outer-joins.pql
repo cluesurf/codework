@@ -1,0 +1,12 @@
+let departments = datatable(department_id: int, department_name: string) [
+    10, "Eng",
+    20, "Ops",
+    30, "Legal"
+];
+let people = datatable(id: int, person_name: string, department_id: int) [
+    1, "Ada", 10,
+    2, "Ben", 20
+];
+departments
+| join kind=leftouter (people) on department_id
+| project department_name, person_name

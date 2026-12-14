@@ -1,0 +1,9 @@
+PROC record.sign (VAL INT n, CHAN OF [4]BYTE log)
+  IF
+    n > 0
+      log ! "pos "
+    n = 0
+      log ! "zero"
+    TRUE
+      log ! "neg "
+:

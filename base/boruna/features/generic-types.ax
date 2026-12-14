@@ -1,0 +1,13 @@
+fn first_or_default<T>(items: List<T>, fallback: T) -> T {
+    match items {
+        [head, ..] => head,
+        [] => fallback,
+    }
+}
+
+fn main() -> (Int, String) {
+    let num = first_or_default([10, 20], 0)
+    let empty: List<String> = []
+    let text = first_or_default(empty, "none")
+    (num, text)
+}

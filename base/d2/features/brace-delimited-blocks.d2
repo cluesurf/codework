@@ -1,0 +1,11 @@
+clamp: "clamp(value, low, high)" {
+  underflow: "value < low" {
+    return: "low"
+  }
+  overflow: "value > high" {
+    return: "high"
+  }
+  in_range: "otherwise" {
+    return: "value"
+  }
+}

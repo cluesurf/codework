@@ -1,0 +1,16 @@
+{curl 8.0 applet}
+
+{define-proc {run-with-cleanup should-fail:bool, log:{Array-of String}}:void
+    {try
+        {log.append "open"}
+        {if should-fail then
+            {throw {Exception "boom"}}
+        }
+     finally
+        {log.append "closed"}
+    }
+}
+
+{let log:{Array-of String} = {{Array-of String}}}
+{try {run-with-cleanup true, log} catch err:Exception do}
+{value log.size}

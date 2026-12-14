@@ -1,0 +1,10 @@
+\begin{zed}
+  Node ::= A | B | C | D \\
+  next == \{ A \mapsto B, B \mapsto C, C \mapsto D \} \\
+  reachableFromA == next\plus \limg \{ A \} \rimg
+\end{zed}
+
+\begin{zed}
+  \vdash? reachableFromA = \{ B, C, D \} \\
+  \vdash? \forall n : Node @ (n, n) \notin next\plus
+\end{zed}

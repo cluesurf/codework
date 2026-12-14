@@ -1,0 +1,4 @@
+const port = 8080
+next_port = port + 1
+// port = 9090 // compile-time error: cannot reassign immutable constant
+print(next_port)

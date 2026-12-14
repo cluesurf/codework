@@ -1,0 +1,9 @@
+C Right-associative ** exponentiation and unary minus precedence
+  POWER_DEMO:
+  PROGRAM;
+    DECLARE RIGHT_ASSOC INTEGER;
+    DECLARE NEG_POWER INTEGER;
+    RIGHT_ASSOC = 2 ** 3 ** 2;
+    NEG_POWER = -2 ** 2;
+    WRITE(6) RIGHT_ASSOC, NEG_POWER;
+  CLOSE POWER_DEMO;

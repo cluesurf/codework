@@ -1,0 +1,5 @@
+// Local bindings and element types inferred from initializers
+: main
+    = xs [1, 2, 3]
+    = doubled map \ x * $ ^0 2 $ xs
+    fold \ acc x + $ ^1 $ ^0 0 > doubled

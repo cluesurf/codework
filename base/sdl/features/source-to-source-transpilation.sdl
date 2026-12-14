@@ -1,0 +1,7 @@
+-- Transpiled to C via OpenGEODE (opengeode --toC greet.sdl)
+procedure Greet;
+  fpar in name Charstring;
+  returns Charstring;
+  start;
+    return 'Hello, ' // name // '!';
+endprocedure Greet;

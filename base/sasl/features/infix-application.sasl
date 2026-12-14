@@ -1,0 +1,6 @@
+|| Binary predicate and infix operator application
+def divides a b = b rem a = 0
+
+def applyInfix x op y = op x y
+
+applyInfix 3 divides 12 ?

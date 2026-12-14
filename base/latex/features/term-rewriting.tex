@@ -1,0 +1,12 @@
+\documentclass{article}
+\def\zero{zero}
+\def\s#1{s(#1)}
+\def\peanoAdd#1#2{\peanoStep#1\end{#2}}
+\def\peanoStep#1#2\end#3{%
+  \ifx#1\zero #3%
+  \else \s{\peanoAdd{#2}{#3}}%
+  \fi
+}
+\begin{document}
+\peanoAdd{\s{\s{\zero}}}{\s{\zero}}
+\end{document}

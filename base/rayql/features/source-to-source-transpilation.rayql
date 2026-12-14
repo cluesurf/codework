@@ -1,0 +1,4 @@
+// Transpiles into typed SQLite SQL and host bindings via: rayql compile greet.rayql
+query greet(name: text) -> text {
+  select "Hello, " || name || "!"
+}

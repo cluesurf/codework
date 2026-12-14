@@ -1,0 +1,10 @@
+let live_chain = datatable(node: string, next_node: string) [
+    "head", "middle",
+    "middle", "tail"
+];
+let orphan_cycle = datatable(node: string, next_node: string) [
+    "orphanA", "orphanB",
+    "orphanB", "orphanA"
+];
+live_chain
+| project node, next_node

@@ -1,0 +1,13 @@
+package lookup
+
+// Presence is encoded explicitly via a boolean guard before reading city
+type CityLookup
+{
+    code     string(3)
+    has_city bool
+    if has_city
+    {
+        city string(64)
+    }
+    fallback string(64)
+}

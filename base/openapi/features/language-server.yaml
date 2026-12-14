@@ -1,0 +1,22 @@
+openapi: 3.1.0
+info:
+  title: Greeter API
+  version: 1.0.0
+paths:
+  /greet:
+    post:
+      operationId: greet
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/GreetInput" }
+      responses:
+        "200": { description: Greeting text }
+components:
+  schemas:
+    GreetInput:
+      type: object
+      required: [name]
+      properties:
+        name: { type: string }

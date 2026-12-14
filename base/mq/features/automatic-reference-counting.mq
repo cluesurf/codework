@@ -1,0 +1,11 @@
+# mq values are reference-counted deterministically inside the Rust runtime
+var log = []
+| def make_buffer(label): {"label": label} end
+| def release_buffer(buf, refs):
+    if (refs == 0): log = push(log, buf["label"]) end
+  end
+| let first = make_buffer("alpha")
+| let second = first
+| release_buffer(first, 1)
+| release_buffer(second, 0)
+| log

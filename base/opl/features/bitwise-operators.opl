@@ -1,0 +1,10 @@
+PROC main:
+  LOCAL maskA%, maskB%, bitAnd%, bitOr%, bitXor%, bitNot%
+  maskA% = 12
+  maskB% = 10
+  bitAnd% = maskA% AND maskB%
+  bitOr% = maskA% OR maskB%
+  bitXor% = bitOr% - bitAnd%
+  bitNot% = (NOT maskA%) AND 15
+  PRINT bitAnd%, bitOr%, bitXor%, bitNot%
+ENDP

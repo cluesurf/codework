@@ -1,0 +1,13 @@
+procedure ClassifySign;
+  fpar in n Integer;
+  returns Charstring;
+  start;
+    decision n > 0;
+      (true): return 'positive';
+      (false):
+        decision n < 0;
+          (true): return 'negative';
+          (false): return 'zero';
+        enddecision;
+    enddecision;
+endprocedure ClassifySign;

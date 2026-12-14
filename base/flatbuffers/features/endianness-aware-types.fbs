@@ -1,0 +1,12 @@
+namespace Network;
+
+// Explicit big-endian byte layout [0x1F, 0x90] for port 8080
+struct NetworkHeader {
+  port_be: [ubyte:2];
+}
+
+table Packet {
+  header: NetworkHeader;
+}
+
+root_type Packet;

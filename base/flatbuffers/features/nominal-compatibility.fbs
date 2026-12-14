@@ -1,0 +1,18 @@
+namespace Banking;
+
+table Account {
+  id: int32;
+}
+
+table Customer {
+  id: int32;
+}
+
+table CloseResult {
+  closed: bool;
+}
+
+rpc_service Accounts {
+  // Accepts strictly Account, rejecting Customer despite matching id field
+  CloseAccount(Account): CloseResult;
+}

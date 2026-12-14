@@ -1,0 +1,9 @@
+{% comment %}Host GC traces reachable render context objects{% endcomment %}
+{% assign tail = "node-tail" %}
+{% assign middle = tail | prepend: "node-middle -> " %}
+{% assign head = middle | prepend: "node-head -> " %}
+{% capture isolated %}
+  {% assign orphan_a = "cycle-a" %}
+  {% assign orphan_b = orphan_a %}
+{% endcapture %}
+{{ head }}

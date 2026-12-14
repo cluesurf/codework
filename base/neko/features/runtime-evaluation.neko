@@ -1,0 +1,9 @@
+var compile_and_eval = function(expr) {
+    var nekoc = $loader.loadmodule("nekoc", $loader);
+    var ast = nekoc.parse("return " + expr + ";", "<eval>", 1);
+    var bc = nekoc.compile(ast);
+    return bc();
+};
+
+var expr = "6 * 7";
+$print(compile_and_eval(expr), "\n");

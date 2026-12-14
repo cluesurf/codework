@@ -1,0 +1,5 @@
+; Freestanding bare-metal add_mmio(a: u32 in edi, b: u32 in esi) -> eax
+; Zero libc, zero syscalls, zero heap allocation
+0000: 89 f8          ; mov eax, edi
+0002: 01 f0          ; add eax, esi
+0004: c3             ; ret

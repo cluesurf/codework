@@ -1,0 +1,7 @@
+; Floating-point circle area: PI (0100) * radius (0101) * radius -> 0103
+; 0100 = 3.141592653589793, 0101 = 2.5
+SUB 003  ARG 0101  ARG 0101  RES 0102
+SUB 003  ARG 0100  ARG 0102  RES 0103
+; Emit area (~19.634954) stored in 0103
+SUB 020  ARG 0103  RES 0000
+END 000

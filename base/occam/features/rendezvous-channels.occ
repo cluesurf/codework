@@ -1,0 +1,8 @@
+PROC rendezvous.ping ([4]BYTE received, BOOL sent)
+  CHAN OF [4]BYTE ch:
+  PAR
+    SEQ
+      ch ! "ping"
+      sent := TRUE
+    ch ? received
+:

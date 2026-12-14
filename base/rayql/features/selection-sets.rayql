@@ -1,0 +1,16 @@
+table departments {
+  id: int primary_key
+  name: text
+  budget: int
+}
+
+query department_members(target_id: int) {
+  from departments
+  where id == target_id
+  select {
+    name,
+    members {
+      name
+    }
+  }
+}

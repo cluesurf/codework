@@ -1,0 +1,16 @@
+View Catalog [
+    width = 320,
+    height = 80,
+    version: string = "1",
+    bookId: string = "b1",
+    bookTitle: string = "Signals",
+
+    View Book [
+        x = 16,
+        y = 16,
+        width = 288,
+        height = 48,
+
+        Text [ x = 8, y = 12, text = { `${bookId}: ${bookTitle}` } ]
+    ]
+]

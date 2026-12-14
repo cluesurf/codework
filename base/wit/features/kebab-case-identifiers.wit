@@ -1,0 +1,12 @@
+package example:checkout@0.1.0;
+
+interface order-totals {
+  compute-net-total: func(
+    gross-amount: s32,
+    discount-amount: s32,
+  ) -> s32;
+}
+
+world checkout-service {
+  export order-totals;
+}

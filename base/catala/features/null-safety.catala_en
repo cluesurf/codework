@@ -1,0 +1,21 @@
+declaration enumeration City:
+  -- Berkeley
+  -- Unknown
+
+declaration enumeration OptionalCity:
+  -- Present content City
+  -- Absent
+
+declaration find_city content OptionalCity
+  depends on code content integer
+  equals if code = 1 then Present content Berkeley else Absent
+
+declaration scope ResolveCity:
+  input code content integer
+  output city content City
+
+scope ResolveCity:
+  definition city equals
+    match find_city of code with pattern
+    -- Present content found: found
+    -- Absent: Unknown

@@ -1,0 +1,6 @@
+DEFINE
+    square == dup *;
+    sum == 0 [+] fold;
+    sumOfSquares == [square] map sum .
+
+[1 2 3 4] sumOfSquares .

@@ -1,0 +1,5 @@
+#!/usr/bin/env expect
+set greeting "Hello, \"world\"\n"
+set hasNewline [expr {[string index $greeting end] eq "\n"}]
+puts -nonewline $greeting
+puts "length=[string length $greeting] newline=$hasNewline"

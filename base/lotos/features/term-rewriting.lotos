@@ -1,0 +1,11 @@
+type PeanoAddition is
+  sorts Nat
+  opns
+    zero : -> Nat
+    s : Nat -> Nat
+    add : Nat, Nat -> Nat
+  eqns forall x, y : Nat ofsort Nat
+    add(zero, y) = y;
+    add(s(x), y) = s(add(x, y));
+endtype
+(* Rewrites add(s(s(zero)), s(zero)) to normal form s(s(s(zero))) *)

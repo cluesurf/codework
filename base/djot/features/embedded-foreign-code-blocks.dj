@@ -1,0 +1,12 @@
+{#addFast .foreign-block}
+## Fast Addition
+
+Host integer parameters `a` and `b` are bound into an embedded raw block.
+
+``` =c
+int addFast(int a, int b) {
+  return a + b;
+}
+```
+
+Result for `addFast(20, 22)` is `42`.

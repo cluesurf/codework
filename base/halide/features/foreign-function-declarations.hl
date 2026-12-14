@@ -1,0 +1,12 @@
+#include "Halide.h"
+#include <cstdlib>
+using namespace Halide;
+
+HalideExtern_1(int, abs, int);
+
+Buffer<int> call_libc_abs() {
+    Var i("i");
+    Func out("out");
+    out(i) = select(i == 0, abs(Expr(-42)), abs(Expr(17)));
+    return out.realize({2}); // [42, 17]
+}

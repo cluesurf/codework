@@ -1,0 +1,7 @@
+# Local list, element, and accumulator types are inferred from initializers.
+let numbers be a list of 1, 2, 3.
+let doubled be map every n in numbers to (n times 2).
+let total be sum of doubled.
+
+assert total is equal to 12.
+print total.

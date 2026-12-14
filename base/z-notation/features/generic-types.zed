@@ -1,0 +1,12 @@
+\begin{gendef}[T]
+  firstOrDefault : \seq T \cross T \fun T
+\where
+  \forall items : \seq T; fallback : T @
+    firstOrDefault(items, fallback) =
+      \IF items = \langle \rangle \THEN fallback \ELSE head~items
+\end{gendef}
+
+\begin{zed}
+  firstNum == firstOrDefault[\num](\langle 10, 20 \rangle, 0) \\
+  firstStr == firstOrDefault[STRING](\langle \rangle, "none")
+\end{zed}

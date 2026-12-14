@@ -1,0 +1,11 @@
+type ScaledArithmetic is NaturalNumber
+  opns
+    add : Nat, Nat -> Nat
+    mul : Nat, Nat -> Nat
+    computeScaled : Nat, Nat, Nat -> Nat
+  eqns forall a, b, c : Nat ofsort Nat
+    add(a, b) = a + b;
+    mul(a, b) = a * b;
+    computeScaled(a, b, c) = mul(add(a, b), c);
+endtype
+(* computeScaled(3, 4, 5) = mul(add(3, 4), 5) = 35 *)

@@ -1,0 +1,10 @@
+{
+  "type": "record",
+  "name": "CityLookup",
+  "namespace": "geo",
+  "fields": [
+    { "name": "code", "type": "string" },
+    { "name": "city", "type": ["null", "string"], "default": null },
+    { "name": "fallback", "type": "string", "default": "unknown" }
+  ]
+}

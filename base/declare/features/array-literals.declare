@@ -1,0 +1,11 @@
+View PrimeStats [
+    width = 260,
+    height = 48,
+    primes: number[] = [2, 3, 5, 7, 11],
+
+    Text [
+        x = center,
+        y = center,
+        text = { `${primes.length}, ${primes[0]}, ${primes[primes.length - 1]}` }
+    ]
+]

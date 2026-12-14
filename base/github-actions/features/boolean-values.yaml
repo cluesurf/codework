@@ -1,0 +1,10 @@
+name: Boolean Flags
+on: workflow_dispatch
+jobs:
+  check-flags:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Evaluate logical NOT, AND, and OR
+        run: |
+          echo "ready=${{ true && !false }}"
+          echo "blocked=${{ !true || false }}"

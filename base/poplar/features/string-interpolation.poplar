@@ -1,0 +1,8 @@
+namespace status
+
+fun formatStatus(name: str, unreadCount: int) -> str:
+    return "Hello, {{name}} ({{unreadCount}} unread)"
+
+mcfun main:
+    var message = formatStatus("Ada", 3)
+    /tellraw @a {{text(message)}}

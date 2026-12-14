@@ -1,0 +1,10 @@
+synonym MINUTE Duration = 60.0;
+synonym SECOND Duration = 1.0;
+
+procedure TimeoutMillis;
+  returns Real;
+  dcl timeout Duration;
+  start;
+    task timeout := (2 * MINUTE) + (30 * SECOND);
+    return timeout * 1000.0;
+endprocedure TimeoutMillis;

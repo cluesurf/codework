@@ -1,0 +1,4 @@
+applyTwice f x = f (f x)
+addThree x = x + 3
+
+result = applyTwice addThree 4

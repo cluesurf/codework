@@ -1,0 +1,10 @@
+syntype Percentage = Integer
+  constants 0:100
+endsyntype Percentage;
+
+procedure ScaleScore;
+  fpar in p Percentage;
+  returns Integer;
+  start;
+    return p * 2;
+endprocedure ScaleScore;

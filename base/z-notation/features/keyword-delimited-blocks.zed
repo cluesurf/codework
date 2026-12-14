@@ -1,0 +1,9 @@
+\begin{axdef}
+  classifySign : \num \fun STRING
+\where
+  \forall n : \num @
+    classifySign(n) =
+      \IF n > 0 \THEN "positive"
+      \ELSE \IF n < 0 \THEN "negative"
+      \ELSE "zero"
+\end{axdef}

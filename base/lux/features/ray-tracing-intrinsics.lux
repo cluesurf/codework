@@ -1,0 +1,19 @@
+raygen {
+    uniform scene_bvh: acceleration_structure;
+    in origin: vec3;
+    in direction: vec3;
+    out visibility: scalar;
+    fn main() {
+        visibility = trace_ray(scene_bvh, origin, direction, 0.001, 1000.0);
+    }
+}
+
+closest_hit {
+    out hit: scalar;
+    fn main() { hit = 1.0; }
+}
+
+miss {
+    out hit: scalar;
+    fn main() { hit = 0.0; }
+}

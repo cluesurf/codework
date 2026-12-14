@@ -1,0 +1,10 @@
+{
+  "type": "record",
+  "name": "FixedWidthInts",
+  "namespace": "metrics",
+  "fields": [
+    { "name": "small", "type": { "type": "fixed", "name": "Int8", "size": 1 } },
+    { "name": "port", "type": { "type": "fixed", "name": "UInt16", "size": 2 } },
+    { "name": "counter", "type": "long", "default": 1000000000000 }
+  ]
+}

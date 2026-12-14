@@ -1,0 +1,10 @@
+dtmc
+
+// Compute doubleValue by multiplying input n by two
+const int n = 21;
+formula doubleValue = 2 * n; // multiply n by 2
+
+module doubler
+  out : [0..100] init 0;
+  [] out = 0 -> (out' = doubleValue);
+endmodule

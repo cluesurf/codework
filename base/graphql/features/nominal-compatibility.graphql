@@ -1,0 +1,16 @@
+input Account {
+  id: Int!
+}
+
+input Customer {
+  id: Int!
+}
+
+type Mutation {
+  # Accepts strictly the named Account input type, rejecting Customer.
+  closeAccount(account: Account!): Boolean!
+}
+
+mutation Close($acct: Account!) {
+  closeAccount(account: $acct)
+}

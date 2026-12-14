@@ -1,0 +1,10 @@
+// LabVIEW G Block Diagram: single-pole recursive DSP filter (y[n] = x[n] + 0.5*y[n-1])
+Control(DBL[]) impulse = [1.0, 0.0, 0.0, 0.0];
+ShiftRegister(DBL) prev = 0.0;
+
+ForLoop (auto-index x in impulse) {
+    DBL y = Add(x, Multiply(prev, 0.5));
+    prev = y;
+} -> auto-index response;
+
+Indicator(DBL[]) output = response; // [1.0, 0.5, 0.25, 0.125]

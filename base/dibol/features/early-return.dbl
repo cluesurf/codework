@@ -1,0 +1,13 @@
+; Return the first even element immediately via FRETURN
+FUNCTION FIRST_EVEN, D4
+  NUMS ,[5]D4
+RECORD
+  I ,D4
+PROC
+  FOR I FROM 1 THRU 5 BY 1
+  BEGIN
+    IF ((NUMS[I] .MOD. 2) .EQ. 0)
+      FRETURN NUMS[I]
+  END
+  FRETURN -1
+ENDFUNCTION

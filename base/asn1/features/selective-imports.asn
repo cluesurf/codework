@@ -1,0 +1,17 @@
+StatsModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+  EXPORTS MinResult, MaxResult, AbsResult;
+  MinResult ::= INTEGER
+  MaxResult ::= INTEGER
+  AbsResult ::= INTEGER (0..MAX)
+END
+
+SummaryModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+  IMPORTS MinResult, MaxResult FROM StatsModule;
+
+  RangeBounds ::= SEQUENCE {
+    low  MinResult,
+    high MaxResult
+  }
+
+  sampleBounds RangeBounds ::= { low 3, high 7 }
+END

@@ -1,0 +1,7 @@
+# Inline schematic table yielding an immutable tier binding
+node WeatherTier
+  input temp = 22
+  case temp >= 30 -> tier = "hot"
+  case temp >= 15 -> tier = "mild"
+  default         -> tier = "cold"
+  output result = tier

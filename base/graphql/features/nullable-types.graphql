@@ -1,0 +1,12 @@
+type Query {
+  # Returns String (nullable): "ada" for id 1, null otherwise.
+  findNick(id: Int!): String
+  nickLength(id: Int!): Int!
+}
+
+query InspectNicknames {
+  knownNick: findNick(id: 1)
+  knownLen: nickLength(id: 1)
+  missingNick: findNick(id: 9)
+  missingLen: nickLength(id: 9)
+}

@@ -1,0 +1,13 @@
+canvas {
+  width = 300
+  height = 120
+}
+
+forall Sample s {
+  s.clamped = max(s.low, min(s.high, s.value))
+  shape s.marker = Circle {
+    center : (s.clamped, 0)
+    r : 8
+  }
+  ensure inRange(s.marker.center[0], s.low, s.high)
+}

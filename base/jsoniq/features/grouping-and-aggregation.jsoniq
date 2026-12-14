@@ -1,0 +1,15 @@
+(: Group salaries by department, aggregate headcount and sum, and filter > 200 :)
+let $salaries := (
+  { "dept": "Eng", "salary": 100 },
+  { "dept": "Eng", "salary": 140 },
+  { "dept": "Ops", "salary": 90 },
+  { "dept": "Ops", "salary": 110 }
+)
+return [
+  for $row in $salaries
+  let $dept := $row.dept
+  group by $dept
+  let $total := sum($row.salary)
+  where $total gt 200
+  return [ $dept, count($row), $total ]
+]

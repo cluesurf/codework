@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.30.0/configmap-v1.json
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: greet
+  annotations:
+    signature: "greet(name: string) -> string"
+data:
+  greeting: "Hello, Ada!"

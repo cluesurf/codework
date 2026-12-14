@@ -1,0 +1,5 @@
+// Pest validator flags unused rules and redundant choices at compile time
+unused_temp = { "5" }
+flag_check = { "flag" ~ "==" ~ "true" }
+
+main = { SOI ~ flag_check ~ EOI }

@@ -1,0 +1,6 @@
+PROC main:
+  LOCAL greeting$(32)
+  greeting$ = "Hello, " + CHR$(34) + "world" + CHR$(34) + CHR$(10)
+  PRINT greeting$
+  PRINT LEN(greeting$)
+ENDP

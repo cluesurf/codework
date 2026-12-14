@@ -1,0 +1,5 @@
+; Column 1 comment indicator, NAME label 10, PQ/SYMB/LINK columns
+L10   10  N42   0000   ; Load integer 42 into H0
+      20  W0    0000   ; Assign total (W0) = 42
+      J0        0000   ; Return
+N42   01  +42   0000

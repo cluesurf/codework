@@ -1,0 +1,13 @@
+SEP:early_return_demo
+  func first_even(nums) :find_even
+    for value in nums :scan
+      if value % 2 == 0 :is_even
+        return value
+      endif:is_even
+    endfor:scan
+    return -1
+  endfunc:find_even
+
+  print first_even([3, 7, 8, 10])
+  print first_even([1, 5, 9])
+END_SEP:early_return_demo

@@ -1,0 +1,5 @@
+classifyTemp t = "hot", t >= 30
+classifyTemp t = "mild", t >= 15
+classifyTemp t = "cold"
+
+tier = classifyTemp 22

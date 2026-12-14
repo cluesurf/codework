@@ -1,0 +1,14 @@
+// Project only selected nested fields and omit budget and email
+let department = {
+  id: 10,
+  name: "Eng",
+  budget: 900000,
+  members: [
+    { name: "Ada", email: "ada@example.com" },
+    { name: "Cam", email: "cam@example.com" }
+  ]
+}
+{
+  name: department.name,
+  members: array({ name: department.members.*m.name })
+}

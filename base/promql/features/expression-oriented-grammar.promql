@@ -1,0 +1,4 @@
+# Every PromQL query evaluates directly to a value without mutable bindings
+label_replace(input_value % 2 == 0, "parity", "even", "", "")
+or
+label_replace(input_value % 2 != 0, "parity", "odd", "", "")

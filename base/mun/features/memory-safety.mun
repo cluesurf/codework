@@ -1,0 +1,16 @@
+pub fn sum_slice(values: [i64], len: usize) -> i64 {
+    let mut total = 0;
+    let mut i: usize = 0;
+    while i < len {
+        total += values[i];
+        i += 1;
+    }
+    total
+}
+
+pub fn main() -> i64 {
+    let mut numbers = [4, 6, 10];
+    let initial = sum_slice(numbers, 3);
+    numbers[0] = 14;
+    initial + numbers[0]
+}

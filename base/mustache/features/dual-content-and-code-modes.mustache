@@ -1,0 +1,9 @@
+{{! Seamlessly interleave HTML markup mode with Mustache tag mode }}
+<section>
+  <h1>Contributors</h1>
+  <ul>
+  {{#items}}
+    <li>{{.}}</li>
+  {{/items}}
+  </ul>
+</section>

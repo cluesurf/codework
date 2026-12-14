@@ -1,0 +1,9 @@
+BEGIN "records"
+  RECORD_CLASS book (STRING title; INTEGER pages);
+  RECORD_POINTER(book) b;
+
+  b <- NEW_RECORD(book);
+  book:title[b] <- "SICP";
+  book:pages[b] <- 657;
+  PRINT(book:title[b], " (", book:pages[b], " pages)", '15&'12);
+END "records";

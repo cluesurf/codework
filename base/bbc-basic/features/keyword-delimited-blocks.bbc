@@ -1,0 +1,15 @@
+PRINT FNclassifySign(5)
+PRINT FNclassifySign(0)
+PRINT FNclassifySign(-3)
+END
+
+DEF FNclassifySign(n%)
+IF n% > 0 THEN
+  ="positive"
+ELSE
+  IF n% < 0 THEN
+    ="negative"
+  ELSE
+    ="zero"
+  ENDIF
+ENDIF

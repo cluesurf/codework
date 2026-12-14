@@ -1,0 +1,6 @@
+'CORAL' WEATHER;
+'BEGIN'
+  'INTEGER' TEMP, TIER;
+  TEMP := 22;
+  TIER := 'IF' TEMP >= 30 'THEN' 3 'ELSE' 'IF' TEMP >= 15 'THEN' 2 'ELSE' 1;
+'END'

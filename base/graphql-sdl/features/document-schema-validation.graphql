@@ -1,0 +1,13 @@
+input InvoiceInput {
+  id: String!
+  items: [Float!]!
+}
+
+type ValidationResult {
+  valid: Boolean!
+  errors: [String!]!
+}
+
+type Query {
+  validateInvoice(invoice: InvoiceInput!): ValidationResult!
+}

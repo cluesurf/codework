@@ -1,0 +1,12 @@
+%begin
+  %longintegerfn addAsm(%longinteger a, b)
+    %longinteger out
+    *MOV_R0, a
+    *ADD_R0, b
+    *MOV_out, R0
+    %result = out
+  %end
+
+  write(addAsm(17, 25), 1)
+  newline
+%endofprogram

@@ -1,0 +1,12 @@
+! FUNCTION parameters are passed by value in True BASIC
+DECLARE DEF addTenLocally
+
+LET price = 50
+LET updated = addTenLocally(price)
+PRINT "returned="; updated; " caller="; price
+END
+
+EXTERNAL FUNCTION addTenLocally(amount)
+  LET amount = amount + 10
+  LET addTenLocally = amount
+END FUNCTION

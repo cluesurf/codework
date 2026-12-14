@@ -1,0 +1,8 @@
+# Run with: semauri run --allow-read=./config.json permission-sandboxing.suri
+# Omitting --allow-net denies outbound network access at the sandbox boundary.
+let raw_config be read file "./config.json".
+print raw_config.
+
+# Requires explicit --allow-net; denied by default sandbox policy:
+let response be fetch url "https://example.com".
+print response.

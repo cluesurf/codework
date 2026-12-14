@@ -1,0 +1,14 @@
+pub struct(gc) WorkerState {
+    count: i64,
+}
+
+pub fn init_state() -> WorkerState {
+    WorkerState { count: 5 }
+}
+
+// Version 1 adds 1 per call; editing to +10 and hot reloading with
+// `mun build --watch` preserves state.count == 5 and returns 15.
+pub fn step(state: WorkerState) -> i64 {
+    state.count += 10;
+    state.count
+}

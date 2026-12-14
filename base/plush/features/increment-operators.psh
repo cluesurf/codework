@@ -1,0 +1,5 @@
+let var counter = 5;
+let before = counter++;
+let after = ++counter;
+$assert(before == 5 && after == 7 && counter == 7);
+$println(before.to_s() + ", " + after.to_s() + ", " + counter.to_s());

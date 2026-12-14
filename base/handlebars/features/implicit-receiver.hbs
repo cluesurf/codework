@@ -1,0 +1,7 @@
+{{!-- #with sets Counter(10) as the implicit context receiver --}}
+{{#with counter}}
+  <p>Initial: {{value}}</p>
+  {{add 5}}
+  {{add 3}}
+  <p>Updated: {{value}}</p>
+{{/with}}

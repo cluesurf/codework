@@ -1,0 +1,6 @@
+10 REM Run with OPTION BASE 0 (index 1 -> 20) or OPTION BASE 1 (index 1 -> 10)
+20 OPTION BASE 1
+30 DIM VEC(3)
+40 VEC(1) = 10 : VEC(2) = 20 : VEC(3) = 30
+50 PRINT VEC(1)
+60 END

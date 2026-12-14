@@ -1,0 +1,16 @@
+BEGIN "lexical"
+  INTEGER base;
+  base <- 10;
+
+  INTEGER PROCEDURE addBase(INTEGER x);
+    RETURN(x + base);
+
+  INTEGER PROCEDURE caller;
+  BEGIN
+    INTEGER base;
+    base <- 100;
+    RETURN(addBase(5));
+  END;
+
+  PRINT(caller, '15&'12);
+END "lexical";

@@ -1,0 +1,11 @@
+$ENTRY Go {
+    = <Prout <ParityLabel 7>>
+      <Prout <ParityLabel 8>>;
+}
+
+ParityLabel {
+    s.N, <Mod s.N 2> : {
+        0 = 'even';
+        s.Rem = 'odd';
+    } : e.Label = e.Label;
+}

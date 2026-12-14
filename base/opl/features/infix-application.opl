@@ -1,0 +1,10 @@
+PROC divides%:(a&, b&)
+  LOCAL rem&
+  rem& = b& - (b& / a&) * a&
+  RETURN rem& = 0
+ENDP
+
+PROC main:
+  REM Arithmetic and comparison operators apply infix; procedures call via name:()
+  PRINT divides%:(3, 12), (12 - (12 / 3) * 3 = 0)
+ENDP

@@ -1,0 +1,15 @@
+function classifySign(n as integer)
+    result$ = "zero"
+    if n > 0
+        result$ = "positive"
+    else
+        if n < 0
+            result$ = "negative"
+        endif
+    endif
+endfunction result$
+
+print classifySign(5)
+print classifySign(-2)
+print classifySign(0)
+end

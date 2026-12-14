@@ -1,0 +1,6 @@
+# Compile exported function to WebAssembly via: axis build --target wasm math.axis
+FUNC add a INT b INT -> INT
+  RETURN ADD a b
+
+FLOW add_demo get /add
+  RETURN 200 add 20 22

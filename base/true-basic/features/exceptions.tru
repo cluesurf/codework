@@ -1,0 +1,17 @@
+! Structured WHEN EXCEPTION IN / USE catches CAUSE EXCEPTION
+DECLARE DEF parsePositive
+
+WHEN EXCEPTION IN
+  LET a = parsePositive("-4")
+USE
+  LET a = 0
+END WHEN
+LET b = parsePositive("12")
+PRINT a; b
+END
+
+EXTERNAL FUNCTION parsePositive(text$)
+  LET v = VAL(text$)
+  IF v <= 0 THEN CAUSE EXCEPTION 1001, "non-positive"
+  LET parsePositive = v
+END FUNCTION

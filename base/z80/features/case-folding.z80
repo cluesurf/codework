@@ -1,0 +1,9 @@
+; Case-insensitive assembler labels resolve to the same memory address
+inc_twice:
+    ld hl, totalcount
+    inc (hl)
+    inc (hl)
+    ld a, (TOTALCOUNT)  ; A = 2
+    ret
+
+TotalCount: db 0

@@ -1,0 +1,9 @@
+@ Built-in dimensional unit arithmetic with unit compatibility checks
+<<
+  100._m 10._s / 'SPEED' STO @ 10._m/s
+  IFERR 5._m 2._s + THEN
+    DROP "Inconsistent Units" @ rejects m + s
+  END
+  SPEED
+>>
+EVAL

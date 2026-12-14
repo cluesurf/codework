@@ -1,0 +1,4 @@
+classify_parity(n) := if evenp(n) then "even" else "odd";
+
+label : if evenp(8) then "even" else "odd";
+disp(label, classify_parity(7));

@@ -1,0 +1,13 @@
+:root {
+  --scale: 2;
+}
+
+.scaled {
+  --value: 4;
+  width: calc(var(--value) * var(--scale) * 1px);
+}
+
+.with-scale-ten {
+  --scale: 10;
+}
+/* .scaled resolves to 8px under :root and 40px inside .with-scale-ten */

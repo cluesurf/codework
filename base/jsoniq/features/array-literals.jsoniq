@@ -1,0 +1,7 @@
+(: 5-element JSON array literal with 1-based [[i]] indexing :)
+let $primes := [2, 3, 5, 7, 11]
+return [
+  size($primes),
+  $primes[[1]],
+  $primes[[size($primes)]]
+]

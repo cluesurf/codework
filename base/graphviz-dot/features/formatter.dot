@@ -1,0 +1,6 @@
+// Canonicalized with: dot -Tcanon greet.dot
+digraph Greet {
+  rankdir=LR;
+  greet [shape=box, label="greet(name)"];
+  caller -> greet;
+}

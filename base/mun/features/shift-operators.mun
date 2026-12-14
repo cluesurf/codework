@@ -1,0 +1,17 @@
+pub struct(value) ShiftResults {
+    left: i32,
+    arith_right: i32,
+    logic_right: u32,
+}
+
+pub fn main() -> ShiftResults {
+    let left: i32 = 3 << 2;
+    let arith_right: i32 = -16 >> 2;
+    let unsigned_bits: u32 = (-16i32) as u32;
+    let logic_right: u32 = unsigned_bits >> 2;
+    ShiftResults {
+        left: left,
+        arith_right: arith_right,
+        logic_right: logic_right,
+    }
+}

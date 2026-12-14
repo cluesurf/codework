@@ -1,0 +1,14 @@
+let base = 10
+
+fun add_base(x: Num): Num {
+    return x + base
+}
+
+fun caller(): Num {
+    let base = 100
+    return add_base(5)
+}
+
+main {
+    echo caller()
+}

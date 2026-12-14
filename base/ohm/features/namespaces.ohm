@@ -1,0 +1,10 @@
+// Separate grammar namespaces defining distinct Format rules in one file
+Csv {
+  Format = Field ("," Field)*
+  Field = (~"," ~"\n" any)+
+}
+
+Tsv {
+  Format = Field ("\t" Field)*
+  Field = (~"\t" ~"\n" any)+
+}

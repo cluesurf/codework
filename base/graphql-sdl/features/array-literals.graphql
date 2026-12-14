@@ -1,0 +1,9 @@
+type SequenceStats {
+  length: Int!
+  first: Int!
+  last: Int!
+}
+
+type Query {
+  analyze(primes: [Int!]! = [2, 3, 5, 7, 11]): SequenceStats!
+}

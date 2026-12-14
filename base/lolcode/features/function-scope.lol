@@ -1,0 +1,13 @@
+HAI 1.2
+  HOW IZ I PICK_LABEL YR FLAG
+    FLAG
+    O RLY?
+      YA RLY
+        I HAS A LABEL ITZ "enabled"
+      NO WAI
+        I HAS A LABEL ITZ "disabled"
+    OIC
+    FOUND YR LABEL
+  IF U SAY SO
+  VISIBLE I IZ PICK_LABEL YR WIN MKAY
+KTHXBYE

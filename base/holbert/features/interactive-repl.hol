@@ -1,0 +1,7 @@
+-- Interactive Holbert session preserving definitions across prompts
+def x = 21
+def result = x * 2
+
+theorem repl_check:
+  |- result = 42
+  by refl

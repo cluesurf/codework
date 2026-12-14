@@ -1,0 +1,5 @@
+# Interned symbols compare by identity in constant time
+let left = :ready
+| let right = :ready
+| let other = :paused
+| [left == right, left == other]

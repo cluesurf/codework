@@ -1,0 +1,6 @@
+Def greetingDemo(self | greeting, lastChar)
+{
+  greeting := "Hello, \"world\"\n";
+  lastChar := greeting[size(greeting) - 1];
+  ^(lastChar = '\n');
+}

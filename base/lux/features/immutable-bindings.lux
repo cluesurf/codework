@@ -1,0 +1,6 @@
+fn next_port_number() -> int {
+    const port: int = 8080;
+    let next_port: int = port + 1;
+    // port = 9090; // compile-time error: cannot reassign immutable constant
+    return next_port;
+}

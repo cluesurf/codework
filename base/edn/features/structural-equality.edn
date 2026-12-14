@@ -1,0 +1,4 @@
+;; Value-based structural equality across independently constructed trees
+{:left #tree/node {:label "a" :children [1 2]}
+ :right #tree/node {:label "a" :children [1 2]}
+ :structurally-equal true}

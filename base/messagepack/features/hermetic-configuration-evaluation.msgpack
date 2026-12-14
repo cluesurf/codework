@@ -1,0 +1,6 @@
+# Canonical static configuration bytes (identical across every machine)
+83                               # fixmap (3 entries)
+  a4 686f7374                    # "host"
+  a9 6170692e6c6f63616c          # "api.local"
+  a4 706f7274  cd 1f90           # "port": 8080
+  a7 776f726b657273  04          # "workers": 4

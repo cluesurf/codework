@@ -1,0 +1,8 @@
+true -> $is_ready
+false -> $has_error
+$has_error -> not -> $no_error
+$is_ready, $no_error -> and -> $can_run
+$is_ready -> not -> $not_ready
+$not_ready, $has_error -> or -> $blocked
+$can_run -> print
+$blocked -> print

@@ -1,0 +1,11 @@
+SEP:call_by_value
+  func addTenLocally(amount) :add_ten
+    amount = amount + 10
+    return amount
+  endfunc:add_ten
+
+  price = 50
+  updated = addTenLocally(price)
+  print updated
+  print price
+END_SEP:call_by_value

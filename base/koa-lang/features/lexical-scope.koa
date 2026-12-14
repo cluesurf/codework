@@ -1,0 +1,12 @@
+contract ScopeDemo {
+  int base = 10
+
+  func addBase(x int) int {
+    return x + base
+  }
+
+  func caller() int {
+    int base = 100
+    return addBase(5)
+  }
+}

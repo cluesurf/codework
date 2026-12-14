@@ -1,0 +1,5 @@
+// PEG ordered choice is possessive: "bc" locks in and never backtracks to "b"
+atomic_choice = @{ "a" ~ ("bc" | "b") ~ "c" }
+
+// Guarding "bc" with lookahead allows matching "abc" through the "b" branch
+backtracking_choice = { "a" ~ (("bc" ~ &"c") | "b") ~ "c" }

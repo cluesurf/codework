@@ -1,0 +1,6 @@
+words = ['ant', 'bear', 'cat']
+total_length = 0
+foreach word : words
+  total_length += word.length()
+endforeach
+assert(total_length == 10)

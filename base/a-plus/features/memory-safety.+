@@ -1,0 +1,6 @@
+@ Read a slice safely then update the owned vector via copy-on-write
+numbers := 10 20 30 40
+view := 2 take 1 drop numbers
+sliceSum := +/ view
+numbers[1] := 99
+(sliceSum; numbers)

@@ -1,0 +1,11 @@
+// LabVIEW G Stream Channel Wire: typed producer-consumer message passing
+Channel(Stream<I32>) ch;
+
+ParallelBranch Producer {
+    WriteChannel(ch, 21, lastElement = TRUE);
+}
+
+ParallelBranch Consumer {
+    (I32 value, Bool done) = ReadChannel(ch);
+    Indicator(I32) doubled = Multiply(value, 2); // 42
+}

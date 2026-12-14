@@ -1,0 +1,7 @@
+syntax = "proto2";
+package binary.v1;
+
+message FileHeader {
+  // Raw 4-byte sequence: ASCII 'P', 'N', 'G' followed by 0x0A.
+  optional bytes magic = 1 [default = "PNG\x0a"];
+}

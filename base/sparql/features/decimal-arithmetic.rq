@@ -1,0 +1,5 @@
+SELECT ?sum ?matches ?total WHERE {
+  BIND(0.1 + 0.2 AS ?sum)
+  BIND((0.1 + 0.2) = 0.3 AS ?matches)
+  BIND(19.99 * 3 AS ?total)
+}

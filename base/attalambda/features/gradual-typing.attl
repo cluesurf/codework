@@ -1,0 +1,10 @@
+#lang attalambda
+
+; Dynamically typed by default; optional static check via --check=hm
+(def load-raw flag =
+  (if flag 21 "bad"))
+
+(def double-count n = (mul n 2))
+
+(def ok-val = (double-count (load-raw TRUE))) ; 42
+; Boundary check rejects passing "bad" from (load-raw FALSE)

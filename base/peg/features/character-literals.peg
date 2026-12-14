@@ -1,0 +1,5 @@
+# Distinct single-character terminals and Unicode scalar matching
+Letter <- 'A'
+Omega  <- 'Ω'
+Pair   <- Letter ',' WS* Omega
+WS     <- [ \t]

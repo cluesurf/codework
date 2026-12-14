@@ -1,0 +1,5 @@
+(* Single- and double-quoted string terminal literals *)
+greeting  = 'Hello, "world"' , newline ;
+newline   = ? U+000A line feed ? ;
+text      = '"' , { character - '"' } , '"' ;
+character = ? any visible character ? ;

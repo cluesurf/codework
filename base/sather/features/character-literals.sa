@@ -1,0 +1,10 @@
+-- Distinct CHAR values expose their numeric code point via `.int`
+class CHAR_DEMO is
+   main is
+      letter: CHAR := 'A';
+      #OUT + letter + " code=" + letter.int + "\n";
+      -- Standard Sather CHAR is 8-bit; wide code points map through INT (0x03A9 = 937 for Omega)
+      omega_code: INT := 937;
+      #OUT + "omega code=" + omega_code + "\n";
+   end;
+end;

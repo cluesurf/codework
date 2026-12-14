@@ -1,0 +1,22 @@
+MODULE ConditionalStatements;
+TYPE
+  Tag = ARRAY [0..4] OF CHAR;
+  LogList = ARRAY [1..4] OF Tag;
+PROCEDURE RecordSign(n: INTEGER; VAR log: LogList; VAR count: INTEGER);
+BEGIN
+  count := count + 1;
+  IF n > 0 THEN
+    log[count] := "pos"
+  ELSIF n = 0 THEN
+    log[count] := "zero"
+  ELSE
+    log[count] := "neg"
+  END
+END RecordSign;
+VAR
+  log: LogList;
+  count: INTEGER;
+BEGIN
+  count := 0;
+  RecordSign(3, log, count); RecordSign(0, log, count); RecordSign(-4, log, count)
+END ConditionalStatements.

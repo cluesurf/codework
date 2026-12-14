@@ -1,0 +1,9 @@
+{curl 8.0 applet}
+
+{let words:{Array-of String} = {{Array-of String} "ant", "bear", "cat"}}
+{let total:int = 0}
+{for word in words do
+    {set total = total + word.size}
+}
+
+{value total}

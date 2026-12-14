@@ -1,0 +1,5 @@
+-- Infix temporal, logical, and relational operators between left and right operands
+divides(3, 12) <-> (12 % 3 = 0)
+A G (divides(3, 12) -> true)
+A (ready U (12 % 3 = 0 && done))
+E (active R (3 != 0 && 12 % 3 = 0))

@@ -1,0 +1,10 @@
+fn parse_port(text) {
+    port = int.parse(text)?
+    if port < 1 || port > 65535 {
+        return error.new("PORT_RANGE", "port must be in 1..65535")
+    }
+    return ok(port)
+}
+
+print(parse_port("8080"))
+print(parse_port("0"))

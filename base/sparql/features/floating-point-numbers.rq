@@ -1,0 +1,7 @@
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?area ?posInf ?nanNeqSelf WHERE {
+  BIND(2.5e0 AS ?radius)
+  BIND(3.141592653589793e0 * ?radius * ?radius AS ?area)
+  BIND(xsd:double("INF") AS ?posInf)
+  BIND(xsd:double("NaN") != xsd:double("NaN") AS ?nanNeqSelf)
+}

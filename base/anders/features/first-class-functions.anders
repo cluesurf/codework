@@ -1,0 +1,10 @@
+module first_class_functions where
+
+def addOne (x : Nat) : Nat := add x 1
+def square (x : Nat) : Nat := mul x x
+
+def ops : List (Nat -> Nat) :=
+  cons addOne (cons square nil)
+
+def result : Nat :=
+  foldl (\(acc : Nat) (f : Nat -> Nat) -> f acc) 3 ops

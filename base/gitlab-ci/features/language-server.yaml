@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=https://gitlab.com/gitlab-org/gitlab/-/raw/master/app/assets/javascripts/editor/schema/ci.json
+stages:
+  - greet
+
+greet:
+  stage: greet
+  variables:
+    NAME: "Ada"
+  script:
+    - echo "Hello, $NAME!"

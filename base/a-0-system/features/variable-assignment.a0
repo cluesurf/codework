@@ -1,0 +1,9 @@
+; Mutable memory cell 0100 holds score
+; score = 10
+SUB 000  ARG 0010  RES 0100
+; score = score + 15 (25)
+SUB 001  ARG 0100  ARG 0015  RES 0100
+; score = 40
+SUB 000  ARG 0040  RES 0100
+SUB 020  ARG 0100  RES 0000
+END 000

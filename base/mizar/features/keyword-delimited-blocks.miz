@@ -1,0 +1,17 @@
+:: Keyword-delimited definition block closed with end
+environ
+ vocabularies NUMBERS, INT_1, XXREAL_0, ARYTM_3;
+ notations INT_1, XXREAL_0;
+ requirements NUMERALS, REAL, SUBSET;
+
+begin
+
+definition
+  let n be Integer;
+  func classifySign(n) -> Integer equals
+    1 if n > 0,
+    -1 if n < 0
+    otherwise 0;
+  coherence;
+  consistency;
+end;

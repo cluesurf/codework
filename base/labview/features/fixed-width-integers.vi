@@ -1,0 +1,9 @@
+// LabVIEW G fixed-width numeric terminals and byte widths
+Control(I8)  small   = 127;
+Control(U16) port    = 65535;
+Control(I64) counter = 1000000000000;
+
+// Flatten To String exposes exact wire byte sizes across targets
+Indicator(I32) bytesSmall   = StringLength(FlattenToString(small));   // 1
+Indicator(I32) bytesPort    = StringLength(FlattenToString(port));    // 2
+Indicator(I32) bytesCounter = StringLength(FlattenToString(counter)); // 8

@@ -1,0 +1,8 @@
+! Declare explicit lower and upper bounds with DIM temps(-2 TO 2)
+DIM temps(-2 TO 2)
+MAT READ temps
+DATA -10, -5, 0, 5, 10
+
+LET total = temps(-2) + temps(2)
+PRINT total
+END

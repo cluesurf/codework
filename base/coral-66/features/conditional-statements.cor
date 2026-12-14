@@ -1,0 +1,11 @@
+'CORAL' SIGNS;
+'BEGIN'
+  'INTEGER' LOG;
+  'PROCEDURE' RECORD SIGN ('VALUE' 'INTEGER' N);
+  'BEGIN'
+    'IF' N > 0 'THEN' LOG := 1
+    'ELSE' 'IF' N = 0 'THEN' LOG := 0
+    'ELSE' LOG := -1;
+  'END';
+  RECORD SIGN(-7);
+'END'

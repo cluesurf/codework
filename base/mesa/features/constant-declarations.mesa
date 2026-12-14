@@ -1,0 +1,14 @@
+ConstDemo: PROGRAM =
+BEGIN
+  maxRetries: CARDINAL = 3;
+
+  TotalAttempts: PUBLIC PROCEDURE [extra: CARDINAL] RETURNS [CARDINAL] =
+  BEGIN
+    RETURN [maxRetries + extra];
+  END;
+
+  Main: PROCEDURE =
+  BEGIN
+    attempts: CARDINAL <- TotalAttempts[2]; -- 5
+  END;
+END.

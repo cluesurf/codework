@@ -1,0 +1,5 @@
+// Pass a unary function into applyTwice and invoke it twice
+applyTwice(fn, value) := fn(fn(value))
+
+result = applyTwice(x => x + 3, 4)
+assert result == 10

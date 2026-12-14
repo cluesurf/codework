@@ -1,0 +1,10 @@
+define poly_pair (-> Pair<Int32, List<Char>>):
+  { -> x; x } -> id;
+  42 id call
+  "ok" id call
+  pair
+
+define main (-> +IO):
+  poly_pair -> result;
+  result first show say
+  result second say

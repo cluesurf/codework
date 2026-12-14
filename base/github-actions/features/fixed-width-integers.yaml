@@ -1,0 +1,15 @@
+name: Fixed Width Integers
+on: workflow_dispatch
+jobs:
+  integer-bounds:
+    runs-on: ubuntu-latest
+    env:
+      SMALL_I8: 127
+      PORT_U16: 65535
+      COUNTER_I64: 1000000000000
+    steps:
+      - name: Report exact integer bounds and byte widths
+        run: |
+          echo "small=${{ fromJSON(env.SMALL_I8) }} (1 byte)"
+          echo "port=${{ fromJSON(env.PORT_U16) }} (2 bytes)"
+          echo "counter=${{ fromJSON(env.COUNTER_I64) }} (8 bytes)"

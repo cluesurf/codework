@@ -1,0 +1,11 @@
+'CORAL' PACKET;
+'BEGIN'
+  'TABLE' PACKET FLAGS [1, 1] [
+    VERSION 'INTEGER' 0 : 'BITS'[3, 0];
+    PRIORITY 'INTEGER' 0 : 'BITS'[2, 3];
+    ACTIVE 'INTEGER' 0 : 'BITS'[1, 5]
+  ];
+  VERSION[0] := 5;
+  PRIORITY[0] := 3;
+  ACTIVE[0] := 1;
+'END'

@@ -1,0 +1,4 @@
+Rem String literal with embedded quote Chr$(34) and line feed Chr$(10)
+Greeting$="Hello, "+Chr$(34)+"world"+Chr$(34)+Chr$(10)
+Print Greeting$;
+Print "len=";Len(Greeting$);" last=";Asc(Right$(Greeting$,1))

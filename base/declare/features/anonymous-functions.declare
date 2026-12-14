@@ -1,0 +1,12 @@
+View ClosureDemo [
+    width = 220,
+    height = 48,
+
+    makeAdder(step: number): (value: number) => number {
+        return (value: number) => value + step
+    },
+
+    result: number = { makeAdder(5)(7) },
+
+    Text [ x = center, y = center, text = { `${result}` } ]
+]

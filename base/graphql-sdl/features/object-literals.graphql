@@ -1,0 +1,16 @@
+input UserInput {
+  name: String!
+  role: String!
+}
+
+type User {
+  name: String!
+  role: String!
+  greet: String!
+}
+
+query GreetUser {
+  user(input: { name: "Ada", role: "admin" }) {
+    greet
+  }
+}

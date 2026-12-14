@@ -1,0 +1,9 @@
+app Books
+Given
+  Book { id: text, title: text }
+  policy Book read=members
+Then
+  page /catalog title="Catalog"
+    catalog version="1"
+      book id="b1"
+        title "Signals"

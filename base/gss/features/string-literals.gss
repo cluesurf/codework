@@ -1,0 +1,10 @@
+@scene {
+  label#banner;
+}
+
+#banner {
+  --greeting: "Hello, \"world\"\n";
+  content: var(--greeting);
+  font-size: 16px;
+  color: #f4f4f5;
+}

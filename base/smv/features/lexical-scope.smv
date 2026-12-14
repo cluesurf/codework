@@ -1,0 +1,12 @@
+MODULE add_base(x)
+DEFINE
+  base := 10;
+  result := x + base;
+
+MODULE main
+DEFINE
+  base := 100;
+VAR
+  adder : add_base(5);
+-- adder.result resolves its own module's base = 10, not main's base = 100
+SPEC AG (adder.result = 15)

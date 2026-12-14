@@ -1,0 +1,8 @@
+rem Compose escaped double quotes and a trailing line feed via chr$
+greeting$ = "Hello, " + chr$(34) + "world" + chr$(34) + chr$(10)
+length = len(greeting$)
+endsWithLF = (asc(right$(greeting$, 1)) = 10)
+print greeting$
+print length
+print endsWithLF
+end

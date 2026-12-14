@@ -1,0 +1,16 @@
+fn add_exact(a: Int, b: Int) -> Int {
+    a + b
+}
+
+fn divide_safe(a: Int, b: Int) -> Int !{RaisesDivZero} {
+    if b == 0 {
+        raise("division by zero")
+    } else {
+        a / b
+    }
+}
+
+fn main() -> Int !{RaisesDivZero} {
+    let sum = add_exact(10, 20)
+    divide_safe(sum, 5)
+}

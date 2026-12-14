@@ -1,0 +1,5 @@
+let
+  applyTwice fn value =
+    fn (fn value)
+in
+  applyTwice (\x. x + 3) 4

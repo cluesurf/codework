@@ -1,0 +1,6 @@
+services:
+  greeter:
+    image: alpine:3.20
+    environment:
+      GREETING: "Hello, \"world\"\n"
+    command: ["sh", "-c", "printf '%s' \"$GREETING\" | wc -c"]

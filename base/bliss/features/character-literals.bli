@@ -1,0 +1,12 @@
+MODULE char_mod (IDENT = '1.0') =
+BEGIN
+  GLOBAL ROUTINE code_points (out_a, out_omega) =
+  BEGIN
+    LOCAL letter : INITIAL(%C'A');
+    LOCAL omega : INITIAL(%CHAR(937));
+    .out_a = .letter;
+    .out_omega = .omega;
+    .letter + .omega
+  END;
+END
+ELUDOM

@@ -1,0 +1,11 @@
+BankAccount: {
+  shape: class
+  owner: string
+  balance: int
+  deposit(amount int): int
+}
+
+ada: "Ada (balance: 150)"
+ben: "Ben (balance: 100)"
+ada -> BankAccount: instance
+ben -> BankAccount: instance

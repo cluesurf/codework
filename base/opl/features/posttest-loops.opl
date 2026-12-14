@@ -1,0 +1,13 @@
+PROC countDigits&:(n&)
+  LOCAL digits&
+  digits& = 0
+  DO
+    n& = n& / 10
+    digits& = digits& + 1
+  UNTIL n& = 0
+  RETURN digits&
+ENDP
+
+PROC main:
+  PRINT countDigits&:(0), countDigits&:(2048)
+ENDP

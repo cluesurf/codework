@@ -1,0 +1,8 @@
+% Strict propositional Boolean algebra in modal mu-calculus
+forall isReady: Bool, hasError: Bool . (
+  val(isReady == true && hasError == false) => (
+    val(isReady && !hasError) &&
+    !val(!isReady || hasError) &&
+    nu Ok . ([ready] true && [.] Ok)
+  )
+)

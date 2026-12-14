@@ -1,0 +1,5 @@
+-- Executed by the Rust-compiled EQL engine without garbage collection
+GET number, gas_used, base_fee_per_gas
+FROM block 19000000:19000010
+ON eth
+DUMP "safe_blocks.json";

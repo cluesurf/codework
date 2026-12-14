@@ -1,0 +1,5 @@
+isReady = (1 = 1)
+hasError = (1 = 0)
+
+readyAndClean = isReady & \hasError
+failedState = \isReady | hasError

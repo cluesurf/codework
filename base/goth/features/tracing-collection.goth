@@ -1,0 +1,12 @@
+# Reachable chains survive collection while unreachable allocations are reclaimed
+enum Chain where End String | Link String Chain
+
+╭─ makeOrphan : () → I64
+╰─ let a = ⟨label: "orphanA", peer: "orphanB"⟩
+   in let b = ⟨label: "orphanB", peer: a.label⟩
+   in len b.label
+
+╭─ main : () → Chain
+╰─ let head = ⟨Link "head" ⟨Link "middle" ⟨End "tail"⟩⟩⟩
+   in let _ = makeOrphan ()
+   in head  # reachable chain stays live after orphan scope exits

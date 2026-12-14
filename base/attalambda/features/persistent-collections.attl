@@ -1,0 +1,8 @@
+#lang attalambda
+
+(let base = (map-set (map-set (make-map eq) 1 10) 2 20)
+  (let next = (map-set base 3 30)
+    (let base-has-3 = (is-some (map-lookup base 3))
+      (let next-has-3 = (is-some (map-lookup next 3))
+        ; Structural sharing keeps base untouched while next adds key 3
+        (and (not base-has-3) next-has-3)))))

@@ -1,0 +1,14 @@
+fn sum_slice(values: &[Int]) -> Int {
+    let mut total = 0
+    for v in values {
+        total = total + v
+    }
+    total
+}
+
+fn main() {
+    let mut data = Vec.from([2, 4, 6])
+    let first_sum = sum_slice(&data)
+    data.push(8)
+    assert(first_sum == 12 && data.len() == 4)
+}

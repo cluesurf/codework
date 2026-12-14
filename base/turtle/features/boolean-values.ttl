@@ -1,0 +1,11 @@
+@prefix ex: <https://example.org/flags/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Native xsd:boolean shorthand literals true and false are distinct from integer 1
+ex:status a ex:FlagSet ;
+    ex:isReady true ;
+    ex:hasError false ;
+    ex:canProceed true ;
+    ex:isBlocked false ;
+    ex:strictBoolean "true"^^xsd:boolean ;
+    ex:numericOne 1 .

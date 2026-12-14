@@ -1,0 +1,9 @@
+10 ok1% = TRUE : ok2% = FALSE
+20 cleaned% = FALSE
+30 IF NOT ok1% THEN GOTO 60
+40 IF NOT ok2% THEN GOTO 60
+50 PRINT "Both steps succeeded"
+60 REM Shared cleanup target
+70 cleaned% = TRUE
+80 PRINT "Cleanup ran: "; cleaned%
+90 END

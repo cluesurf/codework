@@ -1,0 +1,7 @@
+let Start() be
+§
+  Boolean isReady = true
+  Boolean hasError = false
+  Boolean canRun = isReady ∧ ¬hasError   || true
+  Boolean blocked = ¬isReady ∨ hasError  || false
+§

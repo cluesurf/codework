@@ -1,0 +1,16 @@
+:: Mathematical Nat and Integer have arbitrary precision with no overflow
+environ
+ vocabularies NUMBERS, NAT_1, NEWTON, ARYTM_3;
+ notations NAT_1, NEWTON;
+ requirements NUMERALS, ARITHM;
+
+begin
+
+definition
+  func powerTwo100 -> Nat equals
+    2 |^ 100;
+  coherence;
+  func fact30 -> Nat equals
+    30!;
+  coherence;
+end;

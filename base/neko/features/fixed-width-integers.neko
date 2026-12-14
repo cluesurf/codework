@@ -1,0 +1,11 @@
+var int32_new = $loader.loadprim("std@int32_new", 1);
+
+var small = $smake(1);
+$sset(small, 0, 127);
+var port = $smake(2);
+$sset(port, 0, 255);
+$sset(port, 1, 255);
+var counter = $smake(8);
+var i32 = int32_new(1000000);
+
+$print($ssize(small), " ", $ssize(port), " ", $ssize(counter), " ", i32, "\n");

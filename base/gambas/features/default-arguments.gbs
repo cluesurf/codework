@@ -1,0 +1,8 @@
+Public Function Greet(name As String, Optional punctuation As String = "!") As String
+  Return "Hello, " & name & punctuation
+End
+
+Public Sub Main()
+  Print Greet("Ada")
+  Print Greet("Ada", "?")
+End

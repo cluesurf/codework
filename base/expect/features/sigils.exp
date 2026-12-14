@@ -1,0 +1,8 @@
+#!/usr/bin/env expect
+# Tcl/Expect uses the $ sigil to dereference scalar, list, and array values
+set count 2
+set scores [list 10 20]
+array set meta {active 1}
+
+set total [expr {$count + [llength $scores]}]
+puts "$total (active=$meta(active))"

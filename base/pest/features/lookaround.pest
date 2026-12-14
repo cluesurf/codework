@@ -1,0 +1,5 @@
+// Match numeric amount after '$' and before " USD" via positive lookahead &
+amount = @{ ASCII_DIGIT+ }
+usd_price = { "$" ~ amount ~ &" USD" }
+
+scan = { SOI ~ (!usd_price ~ ANY)* ~ usd_price }

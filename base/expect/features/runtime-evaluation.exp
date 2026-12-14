@@ -1,0 +1,4 @@
+#!/usr/bin/env expect
+set sourceExpr "6 * 7"
+set result [eval [list expr $sourceExpr]]
+puts $result

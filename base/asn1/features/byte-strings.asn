@@ -1,0 +1,6 @@
+MagicBytesModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+  MagicHeader ::= OCTET STRING (SIZE (4))
+
+  -- ASCII 'P'(0x50) 'N'(0x4E) 'G'(0x47) followed by 0x0A
+  magic MagicHeader ::= '504E470A'H
+END

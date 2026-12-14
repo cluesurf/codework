@@ -1,0 +1,10 @@
+# Bindings are immutable unless explicitly marked mutable.
+let base be 10.
+let next be base plus 5.
+# Reassigning `set base to 20.` is rejected by the checker.
+
+let mutable counter be 0.
+set counter to counter plus 1.
+set counter to counter plus 1.
+assert next is equal to 15.
+assert counter is equal to 2.

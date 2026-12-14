@@ -1,0 +1,5 @@
+-- Filter blocks using floating-point fee ratios and thresholds
+GET number, gas_used, base_fee_per_gas
+FROM block 19000000:19000010
+ON eth
+WHERE gas_used > 19.634954084936208;

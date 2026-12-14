@@ -1,0 +1,10 @@
+MODULE main
+VAR
+  -- Bounded integer range 0..100; assigning 120 is statically rejected
+  percentage : 0..100;
+DEFINE
+  scaled_score := percentage * 2;
+ASSIGN
+  init(percentage) := 85;
+  next(percentage) := percentage;
+SPEC AG (percentage >= 0 & percentage <= 100)

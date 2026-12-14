@@ -1,0 +1,20 @@
+Rem Multi-branch If / Else If / Else appending to a shared log array
+Dim Log$(3)
+LogCount=0
+RECORD_SIGN[4]
+RECORD_SIGN[0]
+RECORD_SIGN[-2]
+For I=0 To LogCount-1 : Print Log$(I) : Next I
+End
+
+Procedure RECORD_SIGN[N]
+   Shared Log$(),LogCount
+   If N>0
+      Log$(LogCount)="pos"
+   Else If N=0
+      Log$(LogCount)="zero"
+   Else
+      Log$(LogCount)="neg"
+   End If
+   Inc LogCount
+End Proc

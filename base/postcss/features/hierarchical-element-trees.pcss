@@ -1,0 +1,11 @@
+/* PostCSS nesting mirrors a hierarchical XML/HTML element tree */
+catalog[version="1"] {
+  display: block;
+  & > book[id="b1"] {
+    --book-id: attr(id);
+    & > title {
+      display: block;
+      font-weight: 600;
+    }
+  }
+}

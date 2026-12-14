@@ -1,0 +1,7 @@
+# Compile this single query to Postgres, SQLite, or DuckDB with `prqlc compile -t`
+prql target:sql.generic
+
+let greet = name -> f"Hello, {name}!"
+
+from [{ name = "Ada" }]
+select { greeting = greet name }

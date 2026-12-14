@@ -1,0 +1,14 @@
+; Bind W0 to integer 10, add 5, then rebind to string TEN
+R1    10  N10   0000   ; Push integer 10
+      20  W0    0000   ; Store in W0
+      10  N5    0000   ; Push integer 5
+      11  W0    0000   ; Push contents of W0
+      10  W1    0000   ; Result cell W1
+      J110      0000   ; W1 = 10 + 5 = 15
+      10  STEN  0000   ; Rebind W0 to alphanumeric TEN
+      20  W0    0000   ; Dynamic type tag stored in data term
+      J154      0000   ; Inspect value
+      J0        0000
+N10   01  +10   0000
+N5    01  +5    0000
+STEN  21  TEN   0000

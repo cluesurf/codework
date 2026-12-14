@@ -1,0 +1,9 @@
+TITLE STATIC TYPING
+  INTEGERFN lineTotal(INTEGER unitPrice, INTEGER quantity)
+    RESULT = unitPrice * quantity
+  END
+  INTEGER total
+  total = lineTotal(15, 3)
+  PRINT(total, 4, 0)
+  STOP
+CLOSE

@@ -1,0 +1,14 @@
+\documentclass{article}
+\ExplSyntaxOn
+\keys_define:nn { book } { id .tl_set:N = \l_book_id_tl }
+\NewDocumentEnvironment{catalog}{ O{} }{}{}
+\NewDocumentEnvironment{book}{ m }
+  { \keys_set:nn { book } { #1 } }
+  { Book~id=\l_book_id_tl,~title=\l_book_title_tl }
+\NewDocumentCommand{\booktitle}{ m }{ \tl_set:Nn \l_book_title_tl { #1 } }
+\ExplSyntaxOff
+\begin{document}
+\begin{catalog}[version=1]
+  \begin{book}{id=b1}\booktitle{Signals}\end{book}
+\end{catalog}
+\end{document}

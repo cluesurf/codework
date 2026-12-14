@@ -1,0 +1,11 @@
+# Functions can be stored inside lists and invoked sequentially.
+define function add_one taking x as integer returning integer to (x plus 1).
+define function square taking x as integer returning integer to (x times x).
+
+let steps be a list of add_one, square.
+let mutable value be 3.
+for each step in steps do
+  set value to invoke step to value.
+end.
+
+assert value is equal to 16.

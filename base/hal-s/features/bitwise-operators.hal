@@ -1,0 +1,15 @@
+C Bit-string AND (&), OR (|), XOR, and NOT (~) on 4-bit masks
+  BIT_DEMO:
+  PROGRAM;
+    DECLARE MASK_A BIT(4) INITIAL(BIN'1100');
+    DECLARE MASK_B BIT(4) INITIAL(BIN'1010');
+    DECLARE B_AND BIT(4);
+    DECLARE B_OR BIT(4);
+    DECLARE B_XOR BIT(4);
+    DECLARE B_NOT BIT(4);
+    B_AND = MASK_A & MASK_B;
+    B_OR = MASK_A | MASK_B;
+    B_XOR = (MASK_A | MASK_B) & ~(MASK_A & MASK_B);
+    B_NOT = ~MASK_A;
+    WRITE(6) B_AND, B_OR, B_XOR, B_NOT;
+  CLOSE BIT_DEMO;

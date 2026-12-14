@@ -1,0 +1,11 @@
+View PortLookupView [
+    width = 240,
+    height = 48,
+    ports: Record<string, number> = {
+        http: 80,
+        https: 443,
+        ssh: 22
+    },
+
+    Text [ x = center, y = center, text = { `${ports["https"]}` } ]
+]

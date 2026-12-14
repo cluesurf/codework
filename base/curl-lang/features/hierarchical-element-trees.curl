@@ -1,0 +1,12 @@
+{curl 8.0 applet}
+{import * from CURL.XML.DOCUMENT.MODEL}
+
+{let title:XDMElement = {XDMElement "title", "Signals"}}
+{let book:XDMElement = {XDMElement "book", {XDMAttribute "id", "b1"}, title}}
+{let catalog:XDMElement =
+    {XDMElement "catalog", {XDMAttribute "version", "1"}, book}
+}
+{let book-id:String = {non-null {book.get-attribute-value "id"}}}
+{let title-text:String = {title.get-text}}
+
+{text {value book-id}: {value title-text}}

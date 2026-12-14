@@ -1,0 +1,7 @@
+// Single .llm source compiled to both LLVM native and C/OpenCL targets
+: greet name:str -> str
+    @ concat "Hello, " @ concat > ^0 "!"
+
+: main
+    . ) 1 @ greet "Ada"
+    0

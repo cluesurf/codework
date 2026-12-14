@@ -1,0 +1,18 @@
+namespace Shapes;
+
+table Circle {
+  radius: float64;
+}
+
+table Rect {
+  width: float64;
+  height: float64;
+}
+
+union Shape { Circle, Rect }
+
+table Drawing {
+  shape: Shape;
+}
+
+root_type Drawing;

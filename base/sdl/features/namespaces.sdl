@@ -1,0 +1,20 @@
+package Csv;
+  procedure Format; fpar in x Charstring; returns Charstring;
+    start; return x // ',';
+  endprocedure Format;
+endpackage Csv;
+
+package Tsv;
+  procedure Format; fpar in x Charstring; returns Charstring;
+    start; return x // mkstring(chr(9));
+  endprocedure Format;
+endpackage Tsv;
+
+use Csv; use Tsv;
+procedure Main;
+  dcl a, b Charstring;
+  start;
+    task a := call package Csv Format('ok');
+    task b := call package Tsv Format('ok');
+    return;
+endprocedure Main;

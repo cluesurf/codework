@@ -1,0 +1,9 @@
+items[0] = 3; items[1] = -1; items[2] = 4; items[3] = -2; items[4] = 5
+total = 0
+for (i = 0; i < 5; i++) {
+    if (items[i] < 0) {
+        continue
+    }
+    total += items[i]
+}
+print total, "\n"

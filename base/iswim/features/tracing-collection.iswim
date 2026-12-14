@@ -1,0 +1,15 @@
+let
+  tail = ref ("tail", nil)
+  middle = ref ("middle", tail)
+  head = ref ("head", middle)
+  makeOrphanCycle () =
+    let
+      orphanA = ref ("A", nil)
+      orphanB = ref ("B", orphanA)
+    in
+      orphanA := ("A", orphanB);
+      nil
+in
+  makeOrphanCycle ();
+  -- Reachable chain from head survives tracing GC; orphan cycle is freed
+  fst (!head)

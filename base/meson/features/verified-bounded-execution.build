@@ -1,0 +1,7 @@
+# Meson is non-Turing-complete: unbounded `while` loops and recursion do not exist
+header = [0x45, 0x00, 0x00, 0x3c, 0x1c, 0x46, 0x40, 0x00]
+checksum = 0
+foreach i : range(8)
+  checksum += header[i]
+endforeach
+assert(checksum > 0)

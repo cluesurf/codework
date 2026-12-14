@@ -1,0 +1,17 @@
+fun parse_positive(text) {
+    let value = text.to_i();
+    if (value <= 0) {
+        throw "non-positive input";
+    }
+    return value;
+}
+
+fun safe_parse(text) {
+    try {
+        return parse_positive(text);
+    } catch (err) {
+        return 0;
+    }
+}
+
+$println(safe_parse("-4").to_s() + ", " + safe_parse("12").to_s());

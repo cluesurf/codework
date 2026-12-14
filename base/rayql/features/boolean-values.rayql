@@ -1,0 +1,7 @@
+query evaluate_flags() {
+  let is_ready: bool = true
+  let has_error: bool = false
+  select
+    is_ready && !has_error as ok,
+    !is_ready || has_error as failed
+}

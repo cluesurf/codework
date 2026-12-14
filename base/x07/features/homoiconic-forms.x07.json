@@ -1,0 +1,14 @@
+{
+  "schema_version": "x07.x07ast@0.4.0",
+  "kind": "entry",
+  "module_id": "main",
+  "imports": ["std.ast"],
+  "decls": [],
+  "solve": [
+    "begin",
+    ["let", "form", ["std.ast.quote", ["+", 2, 3]]],
+    ["let", "op", ["std.ast.head", "form"]],
+    ["let", "rewritten", ["std.ast.cons", "*", ["std.ast.tail", "form"]]],
+    ["tuple", "op", ["std.ast.eval_i32", "rewritten"]]
+  ]
+}

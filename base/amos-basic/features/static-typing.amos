@@ -1,0 +1,8 @@
+Rem Suffix-checked integer signature rejects string arguments
+LINE_TOTAL[15,3]
+Print Param
+End
+
+Procedure LINE_TOTAL[UnitPrice,Quantity]
+   Total=UnitPrice*Quantity
+End Proc[Total]

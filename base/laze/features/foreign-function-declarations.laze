@@ -1,0 +1,7 @@
+extern _abs(value: i32) -> i32
+extern _exit(code: i32)
+
+fn main()
+  a := abs(-42)
+  b := abs(17)
+  exit((a - 42) + (b - 17))

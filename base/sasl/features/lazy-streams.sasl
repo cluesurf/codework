@@ -1,0 +1,12 @@
+|| Infinite lazy stream filtered on demand without diverging
+def from n = n : from (n + 1)
+def filter p () = ()
+    filter p (x : xs) = p x -> x : filter p xs ; filter p xs
+def take 0 xs = ()
+    take n (x : xs) = x : take (n - 1) xs
+
+def evens = filter isEven (from 1)
+  where
+    isEven x = x rem 2 = 0
+
+take 4 evens ?

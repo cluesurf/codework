@@ -1,0 +1,7 @@
+-- Penrose Domain schema enforcing static types on lineTotal
+type Int
+type Order
+
+function lineTotal(Int unitPrice, Int quantity) -> Int
+predicate Priced(Order, Int)
+constructor LineItem(Int unitPrice, Int quantity) -> Order

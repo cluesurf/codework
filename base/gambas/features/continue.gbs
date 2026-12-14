@@ -1,0 +1,10 @@
+Public Sub Main()
+  Dim items As Integer[] = [3, -1, 4, -2, 5]
+  Dim total As Integer = 0
+  Dim item As Integer
+  For Each item In items
+    If item < 0 Then Continue
+    total += item
+  Next
+  Print total
+End

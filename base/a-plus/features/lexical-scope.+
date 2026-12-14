@@ -1,0 +1,8 @@
+@ Free variable resolves to its defining scope rather than caller
+base := 10
+addBase{x}: x + base
+caller{}: {
+  base := 100;
+  addBase{5}
+}
+caller{}

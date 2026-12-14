@@ -1,0 +1,10 @@
+export fn main() -> int {
+  let total = 10;
+  let innerTotal = 0;
+  {
+    let total = 25;
+    innerTotal = total;
+  }
+  println("{}, {}", innerTotal, total);
+  return 0;
+}

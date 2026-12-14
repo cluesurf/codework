@@ -1,0 +1,9 @@
+{
+  "type": "record",
+  "name": "IntList",
+  "namespace": "collections",
+  "fields": [
+    { "name": "head", "type": "int" },
+    { "name": "tail", "type": ["null", "IntList"], "default": null }
+  ]
+}

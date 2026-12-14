@@ -1,0 +1,15 @@
+1 -> $mode
+@select_300, $mode, 1 -> jump_if_not_equal
+@label_200 -> $target
+@dispatch -> jump
+@select_300
+@label_300 -> $target
+@dispatch
+$target -> jump
+@label_200
+"branch 200" -> $result
+@done -> jump
+@label_300
+"branch 300" -> $result
+@done
+$result -> print

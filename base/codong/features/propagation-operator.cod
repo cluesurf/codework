@@ -1,0 +1,7 @@
+fn load_port(path) {
+    raw = fs.read(path)?
+    cfg = json.parse(raw)?
+    return ok(cfg.get("port", 8080))
+}
+
+print(load_port("config.json"))

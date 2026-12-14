@@ -1,0 +1,15 @@
+{curl 8.0 applet}
+
+{define-proc {record-sign n:int, log:{Array-of String}}:void
+    {if n > 0 then
+        {log.append "pos"}
+     elseif n == 0 then
+        {log.append "zero"}
+     else
+        {log.append "neg"}
+    }
+}
+
+{let entries:{Array-of String} = {{Array-of String}}}
+{record-sign -3, entries}
+{value entries[0]}

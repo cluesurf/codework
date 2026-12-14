@@ -1,0 +1,6 @@
+% Weak fairness WF(inc): eventually x == 3 unless inc is ignored forever
+mu Reach(x: Nat = 0) . (
+  val(x == 3) ||
+  nu Unfair . (<inc> true && [!inc] Unfair) ||
+  ([inc] Reach(x + 1) && [!inc] Reach(x))
+)

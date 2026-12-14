@@ -1,0 +1,12 @@
+asyncapi: 3.0.0
+info:
+  title: Pure Name Normalizer Events
+  version: 1.0.0
+channels:
+  normalizeName:
+    address: text/normalize-name
+    messages:
+      input:
+        payload: { type: string, examples: [" Ada "] }
+      output:
+        payload: { type: string, examples: ["Ada"] }

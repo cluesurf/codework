@@ -1,0 +1,8 @@
+# Partition score series structurally into labeled tiers
+label_replace(exam_score == 100, "tier", "perfect", "", "")
+or
+label_replace(exam_score >= 80 and exam_score <= 99, "tier", "strong", "", "")
+or
+label_replace(exam_score >= 60 and exam_score <= 79, "tier", "passing", "", "")
+or
+label_replace(exam_score < 60, "tier", "retry", "", "")

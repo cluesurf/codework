@@ -1,0 +1,14 @@
+\begin{zed}
+  Token ::= val \ldata \num \rdata | addOp | mulOp
+\end{zed}
+\begin{axdef}
+  evalStep : \seq \num \cross Token \fun \seq \num
+\where
+  \forall s : \seq \num; n : \num @ evalStep(s, val(n)) = s \cat \langle n \rangle \\
+  \forall s : \seq \num; a, b : \num @
+    evalStep(s \cat \langle a, b \rangle, addOp) = s \cat \langle a + b \rangle \land
+    evalStep(s \cat \langle a, b \rangle, mulOp) = s \cat \langle a * b \rangle
+\end{axdef}
+\begin{zed}
+  computeScaled == \langle val(3), val(4), addOp, val(5), mulOp \rangle
+\end{zed}

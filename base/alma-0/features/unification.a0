@@ -1,0 +1,16 @@
+MODULE Unification;
+TYPE
+  Node = RECORD left, right: INTEGER END;
+  Pair = RECORD first: INTEGER; second: Node END;
+VAR
+  x, y, z: INTEGER;
+  lhs, rhs: Pair;
+BEGIN
+  rhs.first := 10; rhs.second.left := 3; rhs.second.right := 20;
+  x = rhs.first;
+  z = rhs.second.left;
+  y = rhs.second.right;
+  lhs.first := x; lhs.second.left := 3; lhs.second.right := y;
+  lhs.second.left = z;
+  WRITE(x); WRITE(y); WRITE(z); WRITELN
+END Unification.

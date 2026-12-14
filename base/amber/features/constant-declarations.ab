@@ -1,0 +1,9 @@
+const MAX_RETRIES = 3
+
+fun total_attempts(extra: Num): Num {
+    return MAX_RETRIES + extra
+}
+
+main {
+    echo total_attempts(2)
+}

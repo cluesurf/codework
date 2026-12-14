@@ -1,0 +1,17 @@
+syntax = "proto3";
+package users.v1;
+
+import "google/protobuf/wrappers.proto";
+
+message FindNickRequest {
+  int32 id = 1;
+}
+
+message FindNickResponse {
+  // Nullable string wrapper distinguishes absent (null) from empty string "".
+  google.protobuf.StringValue nickname = 1;
+}
+
+service UserService {
+  rpc FindNick(FindNickRequest) returns (FindNickResponse);
+}

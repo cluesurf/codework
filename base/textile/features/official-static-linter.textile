@@ -1,0 +1,7 @@
+###. Lint rule: flag unused bindings and redundant boolean checks
+
+h2(#lint). Lint Comparison
+
+|_. Issue |_. Fix |
+| @temp = 5@ unused | Remove @temp@ |
+| @flag == true@ | Use @flag@ |

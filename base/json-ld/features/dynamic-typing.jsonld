@@ -1,0 +1,11 @@
+{
+  "@context": {
+    "ex": "https://example.org/vocab#",
+    "slot": "ex:slot",
+    "derived": "ex:derived"
+  },
+  "@graph": [
+    { "@id": "ex:step1", "slot": 10, "derived": 15 },
+    { "@id": "ex:step2", "slot": "ten", "derived": 3 }
+  ]
+}

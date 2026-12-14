@@ -1,0 +1,12 @@
+(: Untyped helper crossing into a statically typed integer function boundary :)
+declare function local:load-raw($flag as boolean) {
+  if ($flag) then 21 else "bad"
+};
+
+declare function local:double-count($n as integer) as integer {
+  $n * 2
+};
+
+let $ok := local:double-count(local:load-raw(true))
+let $failed := try { local:double-count(local:load-raw(false)) } catch * { "type-error" }
+return [ $ok, $failed ]

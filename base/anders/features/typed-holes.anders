@@ -1,0 +1,5 @@
+module typed_holes where
+
+def applyTwice (f : Int -> Int) (x : Int) : Int :=
+  f ?hole
+-- Reports expected type `Int` for `?hole` with `f : Int -> Int`, `x : Int`

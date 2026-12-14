@@ -1,0 +1,10 @@
+PROC sum.then.mutate (INT slice.sum, [4]INT nums)
+  SEQ
+    nums := [10, 20, 30, 0]
+    VAL []INT view IS [nums FROM 0 FOR 3]:
+    SEQ
+      slice.sum := 0
+      SEQ i = 0 FOR SIZE view
+        slice.sum := slice.sum + view[i]
+    nums[3] := slice.sum
+:

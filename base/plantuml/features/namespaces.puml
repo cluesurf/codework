@@ -1,0 +1,16 @@
+@startuml
+namespace csv {
+  class Formatter {
+    +format(x)
+  }
+}
+
+namespace tsv {
+  class Formatter {
+    +format(x)
+  }
+}
+
+Main --> csv.Formatter : csv::format
+Main --> tsv.Formatter : tsv::format
+@enduml

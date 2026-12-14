@@ -1,0 +1,13 @@
+# Exact normalized dyadic rationals (p / 2^k): 1/2 and 3/2
+# 1/3 + 1/6 = 3/6 = 1/2 represented as push 1 1
+push 1 1
+print
+# (2/3) * (9/4) = 18/12 = 3/2 represented as push 3 1
+push 3 1
+print
+# Exact dyadic sum 1/2 + 3/2 = 2
+push 1 1
+push 3 1
+add
+print
+halt

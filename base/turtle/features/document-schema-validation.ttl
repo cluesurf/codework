@@ -1,0 +1,16 @@
+@prefix ex: <https://example.org/billing/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# SHACL shape requires string id and one or more numeric items on each Invoice
+ex:InvoiceShape a sh:NodeShape ;
+    sh:targetClass ex:Invoice ;
+    sh:property [ sh:path ex:id ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ex:item ; sh:datatype xsd:decimal ; sh:minCount 1 ] .
+
+ex:validInvoice a ex:Invoice ;
+    ex:id "INV-100" ;
+    ex:item 19.99 , 4.50 .
+
+ex:invalidInvoice a ex:Invoice ;
+    ex:item "not-a-number" .

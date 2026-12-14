@@ -1,0 +1,11 @@
+# Static schema validation verifies numeric widths, coordinates, and unit types
+plan "Typed Line Total Studio" {
+  units mm
+  grid 50
+  scale 1:50
+
+  # Typed integer dimensions (15 modules x 300mm = 4500mm)
+  wall exterior thickness 200 { (0,0) (4500,0) (4500,3000) (0,3000) close }
+  room id=r_bay at (0,0) size 4500x3000 label "Bay 15x3 = 45" uses studio
+  dim (0,3100)->(4500,3100) offset 300 text "4500"
+}

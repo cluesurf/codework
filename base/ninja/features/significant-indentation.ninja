@@ -1,0 +1,12 @@
+rule classify_sign
+  command = sh -c 'if [ $n -gt 0 ]; then echo positive; elif [ $n -eq 0 ]; then echo zero; else echo negative; fi' > $out
+  description = CLASSIFY $n
+
+build sign_pos.txt: classify_sign
+  n = 7
+
+build sign_zero.txt: classify_sign
+  n = 0
+
+build sign_neg.txt: classify_sign
+  n = -3

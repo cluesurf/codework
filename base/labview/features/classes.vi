@@ -1,0 +1,12 @@
+// LabVIEW Object-Oriented Programming (.lvclass): BankAccount
+Class BankAccount {
+    PrivateData Cluster { String owner; I32 balance; }
+    Method deposit(BankAccount self, I32 amount) -> (BankAccount out, I32 updated) {
+        updated = self.balance + amount;
+        out = BundleByName(self, balance = updated);
+    }
+}
+
+BankAccount ada = New(BankAccount, owner = "Ada", balance = 100);
+BankAccount ben = New(BankAccount, owner = "Ben", balance = 100);
+(ada, I32 adaBal) = ada.deposit(50); // adaBal = 150, ben.balance remains 100

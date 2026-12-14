@@ -1,0 +1,6 @@
+// Compiler emits span + actionable fix suggestion:
+// line 3:12 unknown identifier `total_cout` -> fix: replace with `total_count`
+fn report() {
+    total_count = 42
+    return total_cout
+}

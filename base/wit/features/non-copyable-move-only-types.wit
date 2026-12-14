@@ -1,0 +1,11 @@
+package example:files@0.1.0;
+
+interface handles {
+  resource file-handle {
+    constructor(fd: s32);
+    fd: func() -> s32;
+  }
+
+  transfer-handle: func(handle: file-handle) -> file-handle;
+  close-handle: func(handle: file-handle);
+}

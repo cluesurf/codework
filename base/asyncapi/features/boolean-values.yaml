@@ -1,0 +1,12 @@
+asyncapi: 3.0.0
+info:
+  title: Readiness Events
+  version: 1.0.0
+components:
+  schemas:
+    ReadinessFlags:
+      type: object
+      required: [isReady, hasError]
+      properties:
+        isReady: { type: boolean, examples: [true] }
+        hasError: { type: boolean, examples: [false] }

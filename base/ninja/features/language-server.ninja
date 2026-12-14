@@ -1,0 +1,9 @@
+# LSP hover and go-to-definition resolve rule `greet` and variable `name`
+name = Ada
+
+rule greet
+  command = printf 'Hello, %s!\n' "$name" > $out
+  description = GREET $name
+
+build greet.txt: greet
+default greet.txt

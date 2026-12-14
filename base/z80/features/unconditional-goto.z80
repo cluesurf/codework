@@ -1,0 +1,16 @@
+; Input: A = ok1, B = ok2; jumps directly to cleanup if either is zero
+process:
+    or a
+    jp z, cleanup
+    ld a, b
+    or a
+    jp z, cleanup
+    ld a, 1             ; main work when both succeeded
+    ld (status), a
+cleanup:
+    ld a, 1
+    ld (cleaned), a
+    ret
+
+status:  db 0
+cleaned: db 0

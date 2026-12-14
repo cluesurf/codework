@@ -1,0 +1,10 @@
+/* Strongly typed duration units: 2m (120s) + 30s = 150000ms */
+:root {
+  --base-wait: 120s;
+  --grace-wait: 30s;
+  --timeout: calc(var(--base-wait) + var(--grace-wait));
+}
+
+.toast {
+  transition-duration: var(--timeout);
+}

@@ -1,0 +1,19 @@
+MASK_A equ 0b1100
+MASK_B equ 0b1010
+
+; Returns AND in B (8), OR in C (14), XOR in D (6), 4-bit NOT in E (3)
+bit_ops:
+    ld a, MASK_A
+    and MASK_B
+    ld b, a             ; 0b1000 = 8
+    ld a, MASK_A
+    or MASK_B
+    ld c, a             ; 0b1110 = 14
+    ld a, MASK_A
+    xor MASK_B
+    ld d, a             ; 0b0110 = 6
+    ld a, MASK_A
+    cpl
+    and 0b1111
+    ld e, a             ; 0b0011 = 3
+    ret

@@ -1,0 +1,13 @@
+- name: Dynamically include formatter tasks by runtime kind
+  hosts: localhost
+  gather_facts: false
+  vars:
+    kind: json
+    payload:
+      user: Ada
+      role: admin
+  tasks:
+    - name: Load json or yaml formatter tasks dynamically at runtime
+      ansible.builtin.include_tasks:
+        file: "{{ 'formatters/' ~ kind ~ '.yaml' }}"
+      when: kind in ['json', 'yaml']

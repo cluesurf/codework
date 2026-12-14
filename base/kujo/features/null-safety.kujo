@@ -1,0 +1,16 @@
+func findCity(code) {
+    if code == "BKY" {
+        return Some("Berkeley")
+    }
+    return None
+}
+
+func resolveCity(code) {
+    match findCity(code) {
+        case Some(city) => return city
+        case None => return "unknown"
+    }
+}
+
+print(resolveCity("BKY"))
+print(resolveCity("ZZZ"))

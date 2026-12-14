@@ -1,0 +1,14 @@
+newtype Account struct
+  id Integer;
+endnewtype Account;
+
+newtype Customer struct
+  id Integer;
+endnewtype Customer;
+
+procedure CloseAccount;
+  fpar in account Account;
+  returns Integer;
+  start;
+    return account!id;
+endprocedure CloseAccount;

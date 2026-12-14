@@ -1,0 +1,9 @@
+table telemetry {
+  small: i8 default 127
+  port: u16 default 65535
+  counter: i64 default 1000000000000
+}
+
+query width_bytes() {
+  select sizeof(i8) as small_bytes, sizeof(u16) as port_bytes, sizeof(i64) as counter_bytes
+}

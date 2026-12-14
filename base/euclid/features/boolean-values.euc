@@ -1,0 +1,8 @@
+procedure CheckFlags(var ok, failed: Boolean) =
+begin
+  const isReady: Boolean := true
+  const hasError: Boolean := false
+  ok := isReady and not hasError
+  failed := not isReady or hasError
+  % Integer 1 is rejected wherever Boolean is required
+end CheckFlags

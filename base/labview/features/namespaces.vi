@@ -1,0 +1,12 @@
+// LabVIEW Project Libraries (.lvlib) providing qualified namespaces
+Library csv {
+    Public SubVI format(String x) -> String { return Concat("csv:", x); }
+}
+Library tsv {
+    Public SubVI format(String x) -> String { return Concat("tsv:", x); }
+}
+
+SubVI main() {
+    Indicator(String) a = csv:format("42"); // "csv:42"
+    Indicator(String) b = tsv:format("42"); // "tsv:42"
+}

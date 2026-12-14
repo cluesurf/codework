@@ -1,0 +1,9 @@
+// IEEE-754 f64 arithmetic with Infinity and NaN checks
+circleArea(radius: f64): f64 := 3.141592653589793 * radius * radius
+
+area = circleArea(2.5)
+inf = 1.0 / 0.0
+nan = 0.0 / 0.0
+assert area > 19.6349 && area < 19.6350
+assert inf > 1.0e300
+assert nan != nan

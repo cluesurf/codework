@@ -1,0 +1,11 @@
+FUNC record_sign n INT log LIST STRING -> LIST STRING
+  IF GT n 0
+    RETURN APPEND log "pos"
+  ELIF EQ n 0
+    RETURN APPEND log "zero"
+  ELSE
+    RETURN APPEND log "neg"
+
+FLOW sign_audit get /sign-audit/:n
+  LET log record_sign path.n []
+  RETURN 200 log

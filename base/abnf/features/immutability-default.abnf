@@ -1,0 +1,8 @@
+; Rules defined with '=' are fixed by default
+base    = %d10
+next    = base SP %d15
+
+; Explicit incremental extension uses '=/'
+counter = %d0
+counter =/ %d1
+counter =/ %d2

@@ -1,0 +1,12 @@
+#lang attalambda
+
+(def naturals-from n = (cons n (naturals-from (add n 1))))
+(def filter-stream pred xs =
+  (list-case xs NIL
+    (lambda h t (if (pred h) (cons h (filter-stream pred t)) (filter-stream pred t)))))
+(def take-stream k xs =
+  (if (le k 0) NIL
+    (list-case xs NIL (lambda h t (cons h (take-stream (sub k 1) t))))))
+
+(def evens = (filter-stream (lambda n (eq (mod n 2) 0)) (naturals-from 1)))
+(def first-four = (take-stream 4 evens)) ; [2, 4, 6, 8]

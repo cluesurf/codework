@@ -1,0 +1,8 @@
+activity SumPair(Integer, Integer) -> Integer
+  computes "left := a + 1\nright := b + 1\nreturn left + right"
+  assembling {
+    choice "pair-offsets" literal_select at "1"
+      intent "Separate statements by newlines without trailing semicolons."
+    case "4, 5" -> "11"
+    attempts "4"
+}

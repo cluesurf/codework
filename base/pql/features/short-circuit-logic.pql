@@ -1,0 +1,7 @@
+let safe_divides = (divisor: int, dividend: int) {
+    divisor != 0 and (dividend % divisor == 0)
+};
+print
+    zero_guard = safe_divides(0, 10),
+    exact_div = safe_divides(5, 10),
+    short_or = true or (1 / 0 == 0)

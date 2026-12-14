@@ -1,0 +1,10 @@
+$ENTRY Go {
+    , (Node 'a' (1 2)) : t.Left
+    , (Node 'a' (1 2)) : t.Right
+    = <Prout <StructEqual t.Left t.Right>>;
+}
+
+StructEqual {
+    t.Val t.Val = True;
+    t.A t.B = False;
+}

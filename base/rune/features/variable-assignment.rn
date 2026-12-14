@@ -1,0 +1,11 @@
+fn updateScore() -> int {
+  let score = 10;
+  score = score + 15;
+  score = 40;
+  return score;
+}
+
+export fn main() -> int {
+  println("{}", updateScore());
+  return 0;
+}

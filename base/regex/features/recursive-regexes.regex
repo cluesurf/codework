@@ -1,0 +1,3 @@
+(?x)
+# Recursively match arbitrarily nested balanced parentheses via (?R)
+^\((?:[^()]|(?R))*\)$

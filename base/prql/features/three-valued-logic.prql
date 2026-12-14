@@ -1,0 +1,13 @@
+let bonuses = [
+  { name = "Ada", bonus = 10 },
+  { name = "Ben", bonus = null },
+]
+
+from bonuses
+filter bonus != 10
+derive {
+  null_eq_null = (null == null),
+  null_and_false = (null && false),
+  null_or_true = (null || true),
+}
+select { name, bonus, null_eq_null, null_and_false, null_or_true }

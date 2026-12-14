@@ -1,0 +1,13 @@
+diff x (a + b) = diff x a + diff x b;
+diff x (a - b) = diff x a - diff x b;
+diff x (a * b) = diff x a * b + a * diff x b;
+diff x (a ^ n::int) = n * a ^ (n - 1) * diff x a if n > 1;
+diff x y = 1 if x === y;
+diff x _ = 0;
+
+a + 0 = a; 0 + a = a; a - 0 = a;
+a * 1 = a; 1 * a = a; a * 0 = 0; 0 * a = 0;
+a ^ 1 = a;
+a::int * (b::int * c) = (a * b) * c;
+
+let deriv = diff x (x^3 + 2 * x^2 - 5 * x + 1);

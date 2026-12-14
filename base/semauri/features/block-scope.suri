@@ -1,0 +1,11 @@
+# Inner blocks confine shadowed bindings until the block ends.
+let total be 10.
+let mutable inner_total be 0.
+
+do
+  let total be 25.
+  set inner_total to total.
+end.
+
+assert inner_total is equal to 25.
+assert total is equal to 10.

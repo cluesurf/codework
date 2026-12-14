@@ -1,0 +1,14 @@
+// Classes compile to Wasm GC structs with independent per-instance state
+class BankAccount {
+  owner: text
+  balance: int
+  deposit(amount: int): int {
+    balance += amount
+    balance
+  }
+}
+
+alice = BankAccount { owner: "Alice", balance: 100 }
+bob = BankAccount { owner: "Bob", balance: 100 }
+assert alice.deposit(50) == 150
+assert bob.balance == 100

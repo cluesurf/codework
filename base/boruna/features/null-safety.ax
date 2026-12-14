@@ -1,0 +1,18 @@
+fn find_city(code: String) -> Option<String> {
+    if code == "BKY" {
+        Some("Berkeley")
+    } else {
+        None
+    }
+}
+
+fn resolve_city(code: String) -> String {
+    match find_city(code) {
+        Some(city) => city,
+        None => "unknown",
+    }
+}
+
+fn main() -> (String, String) {
+    (resolve_city("BKY"), resolve_city("ZZZ"))
+}

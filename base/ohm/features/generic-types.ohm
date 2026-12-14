@@ -1,0 +1,8 @@
+// Parameterized rules act as generic type parameters over element rules
+GenericFirst {
+  Program = Call<number> | Call<stringLiteral>
+  Call<T> = "firstOrDefault" "(" ListOf<T, ","> "," T ")"
+  ListOf<T, sep> = "[" listOf<T, sep> "]"
+  number = digit+
+  stringLiteral = "\"" (~"\"" any)* "\""
+}

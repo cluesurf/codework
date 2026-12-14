@@ -1,0 +1,18 @@
+fn sumHeapArray
+  let buffer alloc 4
+  set buffer at zero 5
+  set buffer at one 10
+  set buffer at 2 15
+  set buffer at 3 20
+  let total zero
+  repeat 4 times as i
+    set total total plus buffer at i
+  done
+  free buffer
+  set buffer null
+  ret total
+done
+
+fn main
+  out call sumHeapArray
+done

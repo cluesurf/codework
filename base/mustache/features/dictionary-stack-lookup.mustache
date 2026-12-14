@@ -1,0 +1,6 @@
+{{! Base context has rate=2; entering overlay pushes rate=5 onto the stack }}
+base: {{rate}}
+{{#overlay}}
+overlay: {{rate}}
+{{/overlay}}
+restored: {{rate}}

@@ -1,0 +1,6 @@
+FUNC lineTotal unitPrice INT quantity INT -> INT
+  RETURN MUL unitPrice quantity
+
+FLOW compute_line_total get /line-total
+  LET total lineTotal 15 3
+  RETURN 200 total

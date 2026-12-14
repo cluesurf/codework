@@ -1,0 +1,12 @@
+\documentclass{article}
+\ExplSyntaxOn
+\int_new:N \l_sum_int
+\int_step_inline:nnn { 1 } { 5 }
+  {
+    \int_add:Nn \l_sum_int { #1 * #1 }
+  }
+\NewDocumentCommand{\sumSquares}{}{\int_use:N \l_sum_int}
+\ExplSyntaxOff
+\begin{document}
+Sum of squares: \sumSquares
+\end{document}

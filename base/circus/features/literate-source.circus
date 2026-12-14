@@ -1,0 +1,10 @@
+The greeting function prefixes a supplied name with ``Hello, ''
+and terminates it with an exclamation mark.
+
+\begin{axdef}
+  greet : \seq \CHAR \fun \seq \CHAR
+\where
+  \forall name : \seq \CHAR @ greet(name) = "Hello, " \cat name \cat "!"
+\end{axdef}
+
+Evaluating $greet("Ada")$ produces $"Hello, Ada!"$.

@@ -1,0 +1,10 @@
+declaration port content integer
+  equals 8080
+
+declaration scope ServerPorts:
+  output next_port content integer
+
+scope ServerPorts:
+  # Top-level bindings and definitions cannot be reassigned
+  # A conflicting definition of port without an exception is rejected
+  definition next_port equals port + 1

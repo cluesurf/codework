@@ -1,0 +1,10 @@
+let
+  classifyTemp temp =
+    let tier =
+      if temp >= 30 then "hot"
+      else if temp >= 15 then "mild"
+      else "cold"
+    in
+      tier
+in
+  (classifyTemp 34, classifyTemp 20, classifyTemp 5)

@@ -1,0 +1,19 @@
+-- Partial class declares `stub area` while providing concrete `summary`
+partial class SHAPE is
+   stub area: FLTD;
+   summary: STR is return "area=" + area.str; end;
+end;
+
+class RECTANGLE is
+   include SHAPE;
+   attr width, height: FLTD;
+   create(w, h: FLTD): SAME is res ::= new; res.width := w; res.height := h; return res; end;
+   area: FLTD is return width * height; end;
+end;
+
+class MAIN is
+   main is
+      rect: RECTANGLE := #(4.0d, 5.0d);
+      #OUT + rect.summary + "\n";
+   end;
+end;

@@ -1,0 +1,10 @@
+package example:hello-demo@0.1.0;
+
+interface hello {
+  message: func() -> string;
+}
+
+world hello-demo {
+  import wasi:cli/stdout@0.2.0;
+  export hello;
+}

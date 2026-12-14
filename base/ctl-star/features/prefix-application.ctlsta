@@ -1,0 +1,4 @@
+-- Prefix unary quantifiers and temporal operators (A, E, G, F, X, !) precede operands
+A G (a = 3 && b = 4 && c = 5 -> scaled = (a + b) * c)
+E F (scaled = 35)
+A X (E X (!error && scaled = 35))

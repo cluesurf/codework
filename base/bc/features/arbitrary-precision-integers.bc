@@ -1,0 +1,13 @@
+scale = 0
+
+define factorial(n) {
+    auto i, acc
+    acc = 1
+    for (i = 2; i <= n; i++) {
+        acc *= i
+    }
+    return acc
+}
+
+print 2 ^ 100, "\n"
+print factorial(30), "\n"

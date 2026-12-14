@@ -1,0 +1,4 @@
+// Build standalone static binary with embedded SQLite: rayql build --static hello.rayql
+query hello() -> text {
+  select "Hello, Ada!"
+}

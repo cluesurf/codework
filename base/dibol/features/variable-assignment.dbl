@@ -1,0 +1,13 @@
+; Update a mutable decimal binding across sequential assignments
+MAIN ASSIGN_DEMO
+RECORD
+  SCORE ,D4
+PROC
+  OPEN(1, O, 'TT:')
+  SCORE = 10
+  SCORE = SCORE + 15
+  SCORE = 40
+  WRITES(1, %STRING(SCORE))
+  CLOSE 1
+  STOP
+END

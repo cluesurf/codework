@@ -1,0 +1,19 @@
+syntax = "proto3";
+package api.v1;
+
+import "google/protobuf/descriptor.proto";
+import "google/protobuf/empty.proto";
+
+extend google.protobuf.MethodOptions {
+  string route = 50001;
+}
+
+message HealthResponse {
+  string status = 1;
+}
+
+service HealthService {
+  rpc HealthCheck(google.protobuf.Empty) returns (HealthResponse) {
+    option (route) = "/health";
+  }
+}

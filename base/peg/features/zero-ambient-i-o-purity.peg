@@ -1,0 +1,4 @@
+# Pure analytic grammar with zero clock, filesystem, or host I/O primitives
+NormalizeName <- WS* Name WS*
+Name          <- [A-Za-z]+
+WS            <- [ \t\r\n]

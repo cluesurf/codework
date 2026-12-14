@@ -1,0 +1,10 @@
+\begin{circus}
+  \circprocess~AbsSpec \circdef \circbegin
+    \begin{schema}{State}
+      x, result : \num
+    \end{schema}
+    \circaction~AbsVal \circdef
+      result : [ true, result \geq 0 \land (result = x \lor result = -x) ] \\
+    \circspot x := -7 \circseq AbsVal
+  \circend
+\end{circus}

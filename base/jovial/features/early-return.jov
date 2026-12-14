@@ -1,0 +1,19 @@
+START
+  PROGRAM FIND'EVEN;
+  BEGIN
+    TABLE NUMS (0:4) S 32 = 3, 7, 4, 9, 2;
+    PROC FIRST'EVEN () S 32;
+    BEGIN
+      ITEM I S 16;
+      FOR I: 0 BY 1 WHILE I <= 4;
+      BEGIN
+        IF (NUMS(I) MOD 2) = 0;
+        BEGIN
+          FIRST'EVEN = NUMS(I);
+          RETURN;
+        END
+      END
+      FIRST'EVEN = -1;
+    END
+  END
+TERM

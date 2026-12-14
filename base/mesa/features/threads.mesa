@@ -1,0 +1,15 @@
+ThreadsDemo: PROGRAM =
+BEGIN
+  PartialSum: PROCEDURE [lo, hi: INTEGER] RETURNS [sum: INTEGER] =
+  BEGIN
+    sum <- 0;
+    FOR i: INTEGER IN [lo..hi] DO sum <- sum + i; ENDLOOP;
+  END;
+
+  Main: PUBLIC PROCEDURE RETURNS [INTEGER] =
+  BEGIN
+    p1: PROCESS RETURNS [INTEGER] <- FORK PartialSum[1, 3];
+    p2: PROCESS RETURNS [INTEGER] <- FORK PartialSum[4, 6];
+    RETURN [JOIN p1 + JOIN p2]; -- 21
+  END;
+END.

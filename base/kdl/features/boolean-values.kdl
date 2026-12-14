@@ -1,0 +1,7 @@
+// Distinct #true and #false keywords stay separate from integer 1
+flags is-ready=#true has-error=#false {
+    ready-and-ok #true
+    not-ready-or-error #false
+    integer-one 1
+    strict-booleans #true
+}

@@ -1,0 +1,12 @@
+let probeCount = 0;
+
+const safeDivides = (divisor, dividend) =>
+  divisor !== 0 && (dividend % divisor === 0);
+
+const probeSideEffect = () => {
+  probeCount += 1;
+  return true;
+};
+
+const zeroResult = safeDivides(0, 10);       // false
+const skipped = true || probeSideEffect();   // true, probeCount === 0

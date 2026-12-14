@@ -1,0 +1,16 @@
+fn sumSlice(values: &List<Int>) -> Int {
+    let mut total = 0;
+    let mut index = 0;
+    while index < values.length {
+        total = total + values[index];
+        index = index + 1;
+    }
+    return total;
+}
+
+fn main() {
+    let mut data = [2, 4, 6];
+    let total = sumSlice(&data);
+    [data push: 8];
+    println(total);
+}

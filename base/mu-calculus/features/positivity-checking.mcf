@@ -1,0 +1,5 @@
+% Valid: recursive variable occurs strictly positively
+mu Tree . (leaf || <child> Tree)
+
+% Rejected by monotonicity check: negative self-reference
+% mu Bad . (!Bad)

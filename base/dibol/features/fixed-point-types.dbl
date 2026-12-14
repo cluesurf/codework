@@ -1,0 +1,17 @@
+; Implied-decimal fixed-point money fields with 0.01 scale
+MAIN MONEY_DEMO
+RECORD
+  LEFT_AMT  ,D6.2
+  RIGHT_AMT ,D6.2
+  SUM_AMT   ,D6.2
+  DOUBLED   ,D6.2
+PROC
+  OPEN(1, O, 'TT:')
+  LEFT_AMT = 12.50
+  RIGHT_AMT = 3.75
+  SUM_AMT = LEFT_AMT + RIGHT_AMT
+  DOUBLED = 10.00 * 2
+  WRITES(1, %STRING(SUM_AMT) + ' / ' + %STRING(DOUBLED))
+  CLOSE 1
+  STOP
+END

@@ -1,0 +1,9 @@
+# Reachable chain survives GC while unreachable cycle is reclaimed
+node HeapGraph
+  node tail -> next = none
+  node middle -> next = tail
+  node head -> next = middle
+  node orphanA -> next = orphanB
+  node orphanB -> next = orphanA
+  root active = head
+  output keptTail = active.next.next

@@ -1,0 +1,10 @@
+AssignDemo: PROGRAM =
+BEGIN
+  FinalScore: PUBLIC PROCEDURE RETURNS [INTEGER] =
+  BEGIN
+    score: INTEGER <- 10;
+    score <- score + 15;
+    score <- 40;
+    RETURN [score];
+  END;
+END.

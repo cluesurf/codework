@@ -1,0 +1,7 @@
+{% assign day = "Sun" %}
+{% case day %}
+  {% when "Sat", "Sun" %}
+    true
+  {% else %}
+    false
+{% endcase %}

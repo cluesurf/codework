@@ -1,0 +1,16 @@
+@scene {
+  sphere#status-light;
+}
+
+#status-light {
+  --is-ready: true;
+  --has-error: false;
+}
+
+@when style(--is-ready: true) and not style(--has-error: true) {
+  #status-light { color: #10b981; }
+}
+
+@when not style(--is-ready: true) or style(--has-error: true) {
+  #status-light { color: #f43f5e; }
+}

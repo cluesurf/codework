@@ -1,0 +1,8 @@
+// Explicit state rules branch on EtherType 0x0800 before accepting
+hex_byte = @{ ASCII_HEX_DIGIT{2} }
+ether_type_ipv4 = { "0800" }
+
+start = { SOI ~ ethernet_header }
+ethernet_header = { hex_byte{12} ~ (ether_type_ipv4 ~ parse_ipv4 | hex_byte{2} ~ accept) }
+parse_ipv4 = { hex_byte{20} ~ accept }
+accept = { EOI }

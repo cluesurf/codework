@@ -1,0 +1,6 @@
+\documentclass{article}
+\newcommand{\circleArea}[1]{\fpeval{3.141592653589793 * #1 * #1}}
+\begin{document}
+Area: \circleArea{2.5}\\
+Overflow: \fpeval{1.0 / 0.0}, NaN: \fpeval{0.0 / 0.0}, NaN=NaN: \fpeval{nan = nan}
+\end{document}

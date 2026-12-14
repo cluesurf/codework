@@ -1,0 +1,12 @@
+program line_comments;
+
+-- Multiply an integer input by two
+procedure doubleValue(n : integer) : integer;
+begin
+  return 2 * n; -- scale input by factor of 2
+end;
+
+procedure line_comments();
+begin
+  writeln(doubleValue(21));
+end;

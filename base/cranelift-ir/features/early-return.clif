@@ -1,0 +1,27 @@
+function %first_even(i64, i64) -> i32 fast {
+block0(v0: i64, v1: i64):
+    v2 = iconst.i64 0
+    jump block1(v2)
+
+block1(v3: i64):
+    v4 = icmp ult v3, v1
+    brif v4, block2, block4
+
+block2:
+    v5 = imul_imm v3, 4
+    v6 = iadd v0, v5
+    v7 = load.i32 v6
+    v8 = band_imm v7, 1
+    brif v8, block3, block5(v7)
+
+block3:
+    v9 = iadd_imm v3, 1
+    jump block1(v9)
+
+block4:
+    v10 = iconst.i32 -1
+    return v10
+
+block5(v11: i32):
+    return v11
+}

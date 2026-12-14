@@ -1,0 +1,12 @@
+fun check_blocks() {
+    let total = 10;
+    let var inner_total = 0;
+    {
+        let total = 25;
+        inner_total = total;
+    }
+    return [inner_total, total];
+}
+
+let pair = check_blocks();
+$println(pair[0].to_s() + ", " + pair[1].to_s());

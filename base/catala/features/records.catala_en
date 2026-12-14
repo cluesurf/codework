@@ -1,0 +1,15 @@
+declaration structure Book:
+  data edition content integer
+  data pages content integer
+
+declaration scope BookSummary:
+  output sicp content Book
+  output page_count content integer
+
+scope BookSummary:
+  definition sicp equals
+    Book {
+      -- edition: 2
+      -- pages: 657
+    }
+  definition page_count equals sicp.pages

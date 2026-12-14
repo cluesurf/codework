@@ -1,0 +1,8 @@
+View WeatherTier [
+    width = 220,
+    height = 48,
+    temp: number = 22,
+    tier: string = { temp >= 30 ? "hot" : temp >= 15 ? "mild" : "cold" },
+
+    Text [ x = center, y = center, text = { tier } ]
+]

@@ -1,0 +1,16 @@
+program variable_assignment;
+
+procedure finalScore() : integer;
+var
+  score : integer;
+begin
+  score := 10;
+  score := score + 15;
+  score := 40;
+  return score;
+end;
+
+procedure variable_assignment();
+begin
+  writeln(finalScore());
+end;

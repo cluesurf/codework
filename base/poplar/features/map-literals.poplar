@@ -1,0 +1,11 @@
+namespace network
+
+const ports = {
+    "http": 80,
+    "https": 443,
+    "ssh": 22
+}
+
+mcfun main:
+    var #httpsPort = ports["https"]
+    /tellraw @a {{text(#httpsPort)}}

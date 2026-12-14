@@ -1,0 +1,9 @@
+POLICY ConfigSandbox
+  ALLOW READ "./config.json"
+  DENY NET "*"
+
+FLOW read_local_config get /config
+  POLICY ConfigSandbox
+  LET localData READ_FILE "./config.json"
+  # Attempting FETCH_HTTP "https://example.com" is denied by ConfigSandbox
+  RETURN 200 localData

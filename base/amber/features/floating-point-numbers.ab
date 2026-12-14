@@ -1,0 +1,9 @@
+fun circle_area(radius: Num): Num {
+    return 3.141592653589793 * radius * radius
+}
+
+main {
+    let area = circle_area(2.5)
+    let zero_div = $awk 'BEGIN { print 1.0 / 0.0 }'$ failed { echo "inf" }
+    echo "area={area}, div={zero_div}"
+}

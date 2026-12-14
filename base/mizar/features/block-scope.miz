@@ -1,0 +1,20 @@
+:: Nested now ... end block confines shadowed bindings
+environ
+ vocabularies NUMBERS, NAT_1, XTUPLE_0;
+ notations NAT_1, XTUPLE_0;
+ requirements NUMERALS;
+
+begin
+
+theorem
+  ex innerTotal, outerTotal being Nat st [innerTotal, outerTotal] = [25, 10]
+proof
+  set total = 10;
+  now
+    set total = 25;
+    thus total = 25;
+  end;
+  :: Outer total remains 10 after the block closes
+  take 25, total;
+  thus [25, total] = [25, 10];
+end;

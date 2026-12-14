@@ -1,0 +1,13 @@
+// Short-circuit && and || skip right operands once left decides outcome
+: safeDivides divisor:i64 dividend:i64 -> bool
+    && != $ ^1 0 == % $ ^0 $ ^1 0
+
+: probeSideEffect count:~i64 -> bool
+    . @ inc ~ ^0
+    true
+
+: main
+    = probeCount 0
+    = ok @ safeDivides 0 10
+    = skipped || true @ probeSideEffect ~ probeCount
+    ( > ok, > skipped, > probeCount )

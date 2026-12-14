@@ -1,0 +1,12 @@
+package billing
+
+type InvoiceItem
+{
+    amount float64 | min = 0.0, max = 1000000.0
+}
+
+type Invoice
+{
+    id    string(64)
+    items [1..64]InvoiceItem
+}

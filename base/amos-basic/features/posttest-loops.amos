@@ -1,0 +1,12 @@
+Rem Posttest Repeat/Until runs at least once for N=0
+COUNT_DIGITS[0] : Print Param
+COUNT_DIGITS[4096] : Print Param
+End
+
+Procedure COUNT_DIGITS[N]
+   Digits=0
+   Repeat
+      N=N/10
+      Inc Digits
+   Until N=0
+End Proc[Digits]

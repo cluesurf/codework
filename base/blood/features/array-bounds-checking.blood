@@ -1,0 +1,12 @@
+fn read_at(nums: [Int; 3], index: Int) -> Int fails { BoundsErr } {
+    if index < 0 || index >= nums.len() {
+        fail BoundsErr.OutOfBounds
+    }
+    nums[index]
+}
+
+fn main() {
+    let nums = [10, 20, 30]
+    assert(try read_at(nums, 2) == Ok(30))
+    assert(try read_at(nums, 5) == Err(BoundsErr.OutOfBounds))
+}

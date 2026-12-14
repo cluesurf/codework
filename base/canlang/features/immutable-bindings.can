@@ -1,0 +1,8 @@
+app Ports
+When
+  scenario next_available_port() -> int by=members
+    do
+      let port = 8080
+      let next_port = port + 1
+      ## Reassigning immutable binding port = 9090 is rejected at compile time
+      return next_port

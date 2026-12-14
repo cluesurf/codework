@@ -1,0 +1,10 @@
+def addOne x = x + 1
+def square x = x * x
+def ops = cons addOne (cons square nil)
+
+def applySeq nil v = v
+def applySeq (cons f fs) v = applySeq fs (f v)
+
+theorem first_class_ops:
+  |- applySeq ops 3 = 16
+  by refl

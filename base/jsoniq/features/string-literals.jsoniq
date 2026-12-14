@@ -1,0 +1,7 @@
+(: JSON string escapes for quotes and trailing newline :)
+let $greeting := "Hello, \"world\"\n"
+return {
+  "text": $greeting,
+  "length": string-length($greeting),
+  "endsWithLf": ends-with($greeting, "\n")
+}

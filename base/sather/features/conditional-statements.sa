@@ -1,0 +1,20 @@
+-- Branch with `if` / `elsif` / `else` to append one label to `log`
+class SIGN_LOG is
+   record_sign(n: INT, log: FLIST{STR}) is
+      if n > 0 then
+         log.push("pos");
+      elsif n = 0 then
+         log.push("zero");
+      else
+         log.push("neg");
+      end;
+   end;
+
+   main is
+      log: FLIST{STR} := #;
+      record_sign(4, log);
+      record_sign(0, log);
+      record_sign(-1, log);
+      #OUT + log.size + "\n";
+   end;
+end;

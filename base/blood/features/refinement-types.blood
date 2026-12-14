@@ -1,0 +1,10 @@
+type NonZero = Int where self != 0
+
+fn divide(n: Int, d: NonZero) -> Int {
+    n / d
+}
+
+fn main() {
+    let quotient = divide(20, 4)
+    assert(quotient == 5)
+}

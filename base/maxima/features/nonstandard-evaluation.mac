@@ -1,0 +1,5 @@
+/* Macro receives unevaluated AST for source text and evaluates it */
+label_expr(x) ::= buildq([x], sconcat(string('x), " = ", ev(x)));
+
+result : label_expr(2 + 3);
+disp(result);

@@ -1,0 +1,9 @@
+apiVersion: example.io/v1
+kind: ServiceHealth
+metadata:
+  name: readiness-flags
+spec:
+  isReady: true
+  hasError: false
+  acceptTraffic: true # isReady && !hasError
+  inFailureState: false # !isReady || hasError; integer 1 fails boolean schema

@@ -1,0 +1,3 @@
+# Raw byte string containing ASCII PNG followed by 0x0A
+let magic = b"PNG\x0A"
+| [len(magic), magic[0], magic[1], magic[2], magic[3]]

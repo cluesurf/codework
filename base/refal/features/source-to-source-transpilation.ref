@@ -1,0 +1,8 @@
+/* Transpile Refal-5 to C via Refal-5-Lambda (`rlc -C greet.ref`) */
+$ENTRY Go {
+    = <Prout <Greet 'Ada'>>;
+}
+
+Greet {
+    e.Name = 'Hello, ' e.Name '!';
+}

@@ -1,0 +1,12 @@
+services:
+  classify-sign:
+    image: alpine:3.20
+    environment:
+      VALUE: "-4"
+    command:
+      - sh
+      - -c
+      - >
+        if [ "$VALUE" -gt 0 ]; then echo positive;
+        elif [ "$VALUE" -eq 0 ]; then echo zero;
+        else echo negative; fi

@@ -1,0 +1,21 @@
+Option Public
+Option Declare
+
+Class SecretCounter
+  Private count As Long
+
+  Sub New()
+    Me.count = 0
+  End Sub
+
+  ' Next is a reserved keyword in LotusScript; expose NextValue
+  Public Function NextValue() As Long
+    Me.count = Me.count + 1
+    NextValue = Me.count
+  End Function
+End Class
+
+Sub Initialize
+  Dim c As New SecretCounter()
+  Print Cstr(c.NextValue()) & ", " & Cstr(c.NextValue())
+End Sub

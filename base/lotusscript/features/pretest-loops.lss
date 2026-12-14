@@ -1,0 +1,12 @@
+Option Public
+Option Declare
+
+Function Halvings(ByVal n As Long) As Long
+  Dim count As Long
+  count = 0
+  While n > 1
+    n = n \ 2
+    count = count + 1
+  Wend
+  Halvings = count
+End Function

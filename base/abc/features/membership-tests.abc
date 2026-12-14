@@ -1,0 +1,6 @@
+\ Native in predicate checks list membership directly
+HOW TO REPORT is.allowed.role role:
+  REPORT role in {"admin"; "editor"; "viewer"}
+
+IF is.allowed.role "editor":
+  WRITE "allowed" /

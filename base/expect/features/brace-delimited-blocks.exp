@@ -1,0 +1,14 @@
+#!/usr/bin/env expect
+proc clamp {value low high} {
+    if {$value < $low} {
+        return $low
+    } elseif {$value > $high} {
+        return $high
+    } else {
+        return $value
+    }
+}
+
+puts [clamp 2 5 10]
+puts [clamp 14 5 10]
+puts [clamp 7 5 10]

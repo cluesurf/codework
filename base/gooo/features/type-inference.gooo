@@ -1,0 +1,8 @@
+activity SumDoubled(Integer) -> Integer
+  computes "items := []int{1, 2, 3}; total := 0; for _, v := range items { total += v * 2 }; return total"
+  assembling {
+    choice "loop-accumulator" statement_order at "1"
+      intent "Infer local slice, element, and accumulator types in projected Go."
+    case "3" -> "12"
+    attempts "4"
+}

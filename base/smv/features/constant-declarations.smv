@@ -1,0 +1,6 @@
+MODULE main
+DEFINE
+  MAX_RETRIES := 3;
+  extra := 2;
+  total_attempts := MAX_RETRIES + extra;
+SPEC AG (total_attempts = 5)

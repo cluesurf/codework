@@ -1,0 +1,14 @@
+type CsvNamespace is String
+  opns format : String -> String
+  eqns forall x : String ofsort String
+    format(x) = x ++ ",";
+endtype
+type TsvNamespace is String
+  opns format : String -> String
+  eqns forall x : String ofsort String
+    format(x) = x ++ "\t";
+endtype
+type MainFormats is
+  CsvNamespace renamedby opnnames csv_format for format,
+  TsvNamespace renamedby opnnames tsv_format for format
+endtype

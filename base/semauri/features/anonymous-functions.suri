@@ -1,0 +1,8 @@
+# Anonymous closures capture bindings from their enclosing function.
+define function make_adder taking step as integer returning function(integer) to integer:
+  return function taking x as integer to (x plus step).
+end.
+
+let add_five be invoke make_adder to 5.
+let result be invoke add_five to 7.
+assert result is equal to 12.

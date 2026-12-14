@@ -1,0 +1,12 @@
+Rem Trap and Error provide structured runtime exception handling
+Trap PARSE_POSITIVE["-4"]
+If Errtrap Then A=0 Else A=Param
+Trap PARSE_POSITIVE["12"]
+If Errtrap Then B=0 Else B=Param
+Print A;B
+End
+
+Procedure PARSE_POSITIVE[Text$]
+   V=Val(Text$)
+   If V<=0 Then Error 100
+End Proc[V]

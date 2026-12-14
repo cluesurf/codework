@@ -1,0 +1,18 @@
+signal Value(Integer);
+
+block ChannelDemo;
+  channel DataChan from Producer to Consumer with Value; endchannel;
+  process Producer;
+    start;
+      output Value(21) via DataChan;
+      stop;
+  endprocess Producer;
+  process Consumer;
+    dcl n Integer, doubled Integer;
+    start; nextstate Wait;
+    state Wait;
+      input Value(n);
+        task doubled := n * 2;
+        stop;
+  endprocess Consumer;
+endblock ChannelDemo;

@@ -1,0 +1,6 @@
+http_label 200 = "OK";
+http_label 404 = "Not Found";
+http_label 500 = "Internal Server Error";
+http_label _   = "other";
+
+let labels = map http_label [200, 404, 500, 418];

@@ -1,0 +1,4 @@
+SELECT ?address (CONTAINS(?address, "\n") AS ?hasBreak) WHERE {
+  BIND("""Line 1
+Line 2""" AS ?address)
+}

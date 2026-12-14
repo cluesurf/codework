@@ -1,0 +1,12 @@
+Option Public
+Option Declare
+
+Sub RecordSign(ByVal n As Long, logText As String)
+  If n > 0 Then
+    logText = logText & "pos;"
+  ElseIf n = 0 Then
+    logText = logText & "zero;"
+  Else
+    logText = logText & "neg;"
+  End If
+End Sub

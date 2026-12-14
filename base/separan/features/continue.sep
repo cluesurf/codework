@@ -1,0 +1,11 @@
+SEP:sum_positives
+  items = [3, -1, 4, -2, 5]
+  total = 0
+  for value in items :scan_items
+    if value < 0 :skip_neg
+      continue
+    endif:skip_neg
+    total = total + value
+  endfor:scan_items
+  print total
+END_SEP:sum_positives

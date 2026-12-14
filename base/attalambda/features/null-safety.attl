@@ -1,0 +1,12 @@
+#lang attalambda
+
+(def find-city code =
+  (if (eq code "BKY") (some "Berkeley") none))
+
+(def resolve-city code =
+  (option-case (find-city code)
+    "unknown"
+    (lambda city city)))
+
+(def found = (resolve-city "BKY"))   ; "Berkeley"
+(def missing = (resolve-city "ZZZ")) ; "unknown"

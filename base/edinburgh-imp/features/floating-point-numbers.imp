@@ -1,0 +1,13 @@
+%begin
+  %longrealfn circleArea(%longreal radius)
+    %result = 3.141592653589793 * radius * radius
+  %end
+
+  %longreal area, posInf, notANum, zero
+  zero = 0.0
+  area = circleArea(2.5)
+  posInf = 1.0 / zero
+  notANum = zero / zero
+  print(area, 1, 15)
+  newline
+%endofprogram

@@ -1,0 +1,9 @@
+@ Inline Saturn machine-code block (CODE/ENDCODE) in HP 48/50g RPL
+<<
+  CODE
+    GOSBVL =POP2%  @ pop two numeric inputs from RPL stack
+    A=A+C  A       @ add registers in target machine instruction
+    GOVLNG =PUSH#  @ push integer result back to RPL stack
+  ENDCODE
+>>
+'ADDASM' STO

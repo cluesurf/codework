@@ -1,0 +1,5 @@
+divisors.all()
+  .mapOf(
+    divisor, this,
+    result, if(equal(this, 0), error("#DIV/0!"), (10 / this) + 5)
+  )

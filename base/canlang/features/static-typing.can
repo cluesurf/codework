@@ -1,0 +1,10 @@
+app Pricing
+Given
+  LineItem { unit_price: int, quantity: int }
+  policy LineItem read=members
+When
+  scenario line_total(unit_price: int, quantity: int) -> int by=members
+    do return unit_price * quantity
+  examples line_total
+    | unit_price | quantity | expect |
+    | 15         | 3        | 45     |

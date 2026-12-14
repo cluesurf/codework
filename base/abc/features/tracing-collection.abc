@@ -1,0 +1,5 @@
+\ Managed workspace values keep reachable chains while freeing deleted entries
+PUT {["head"]: "middle"; ["middle"]: "tail"} IN chain
+PUT {["a"]: "b"; ["b"]: "a"} IN orphans
+DELETE orphans
+WRITE chain["head"], chain[chain["head"]] /

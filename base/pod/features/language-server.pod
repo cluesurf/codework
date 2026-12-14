@@ -1,0 +1,17 @@
+=encoding UTF-8
+
+=head1 FUNCTIONS
+
+=head2 greet
+
+Signature: C<greet($name) -E<gt> Str>
+
+Perl language servers index this Pod section for hover info
+and resolve L</greet> directly to its source span.
+
+=cut
+
+sub greet {
+    my ($name) = @_;
+    return "Hello, $name!";
+}

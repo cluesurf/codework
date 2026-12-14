@@ -1,0 +1,16 @@
+PROC readAt&:(index%)
+  LOCAL nums&(3)
+  nums&(1) = 10 : nums&(2) = 20 : nums&(3) = 30
+  RETURN nums&(index%)
+ENDP
+
+PROC main:
+  ONERR outOfBounds
+  PRINT readAt&:(3)
+  PRINT readAt&:(5)
+  ONERR OFF
+  RETURN
+outOfBounds::
+  ONERR OFF
+  PRINT "Bounds error:", ERR$(ERR)
+ENDP

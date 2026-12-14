@@ -1,0 +1,9 @@
+% Inner binder shadows base locally without altering outer base = 10
+forall base: Nat . (
+  val(base == 10) => (
+    [add_base(5)] val(5 + base == 15) &&
+    forall base: Nat . (
+      val(base == 100) => [inner_read] val(base == 100)
+    )
+  )
+)

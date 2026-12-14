@@ -1,0 +1,7 @@
+import CompactStandardLibrary;
+
+const MAX_RETRIES: Uint<8> = 3;
+
+export pure circuit totalAttempts(extra: Uint<8>): Uint<16> {
+  return (MAX_RETRIES + extra) as Uint<16>;
+}

@@ -1,0 +1,10 @@
+app Signs
+When
+  scenario classify_sign(n: int) -> text by=members
+    do
+      if n > 0
+        return "positive"
+      else if n == 0
+        return "zero"
+      else
+        return "negative"

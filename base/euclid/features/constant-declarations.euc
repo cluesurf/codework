@@ -1,0 +1,10 @@
+type RetryConfig = module
+  exports (TotalAttempts)
+  const MaxRetries: SignedInt := 3
+
+  function TotalAttempts(extra: SignedInt) returns total: SignedInt =
+    imports (MaxRetries)
+  begin
+    total := MaxRetries + extra
+  end TotalAttempts
+end RetryConfig

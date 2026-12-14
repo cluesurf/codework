@@ -1,0 +1,8 @@
+MODULE main
+VAR
+  -- Executed directly from plain source via `smv source.smv` with no link step
+  greeting : {hello_ada};
+ASSIGN
+  init(greeting) := hello_ada;
+  next(greeting) := greeting;
+SPEC AG (greeting = hello_ada)

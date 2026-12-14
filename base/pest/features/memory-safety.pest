@@ -1,0 +1,6 @@
+// Parsed tokens borrow &str slices from input with zero GC overhead
+WHITESPACE = _{ " " }
+element = @{ ASCII_DIGIT+ }
+vector_slice = { "[" ~ element ~ ("," ~ element)* ~ "]" }
+
+program = { SOI ~ vector_slice ~ EOI }

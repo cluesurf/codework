@@ -1,0 +1,13 @@
+program static_typing;
+
+procedure lineTotal(unitPrice : integer; quantity : integer) : integer;
+begin
+  return unitPrice * quantity;
+end;
+
+procedure static_typing();
+var total : integer;
+begin
+  total := lineTotal(15, 3);
+  writeln(total);
+end;

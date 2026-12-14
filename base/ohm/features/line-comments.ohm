@@ -1,0 +1,5 @@
+// Grammar matching doubleValue(n) calls with full-line and trailing comments
+DoubleValue {
+  Call = "doubleValue" "(" number ")"  // matches input to multiply by 2
+  number = digit+                      // unsigned integer literal
+}

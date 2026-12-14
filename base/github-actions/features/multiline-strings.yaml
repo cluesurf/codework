@@ -1,0 +1,12 @@
+name: Multiline Address
+on: workflow_dispatch
+jobs:
+  print-address:
+    runs-on: ubuntu-latest
+    env:
+      ADDRESS: |-
+        Line 1
+        Line 2
+    steps:
+      - name: Print address with preserved newline
+        run: printf '%s\n' "$ADDRESS"

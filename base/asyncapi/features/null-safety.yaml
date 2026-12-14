@@ -1,0 +1,15 @@
+asyncapi: 3.0.0
+info:
+  title: City Lookup Events
+  version: 1.0.0
+channels:
+  cityFound:
+    address: geo/city-found
+    messages:
+      cityResult:
+        payload:
+          type: object
+          required: [code, city]
+          properties:
+            code: { type: string, examples: [BKY, ZZZ] }
+            city: { type: [string, "null"], default: unknown }

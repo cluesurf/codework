@@ -1,0 +1,9 @@
+func addTenLocally(amount) {
+    let mut localAmount := amount
+    localAmount = localAmount + 10
+    return localAmount
+}
+
+let mut price := 50
+let updated := addTenLocally(price)
+print([updated, price])

@@ -1,0 +1,4 @@
+defstruct(book(title, pages))$
+sicp : new(book("SICP", 657))$
+summary : sconcat(sicp@title, " (", sicp@pages, " pages)");
+disp(summary);

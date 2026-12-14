@@ -1,0 +1,9 @@
+fn recordPing() -> () {
+  println("ping");
+}
+
+export fn main() -> int {
+  let done: () = recordPing();
+  println("unit equal = {}", done == ());
+  return 0;
+}

@@ -1,0 +1,12 @@
+(: Integrated FLWOR query filtering, ordering descending, and projecting names :)
+let $employees := (
+  { "name": "Ada", "dept": "Eng", "salary": 140 },
+  { "name": "Ben", "dept": "Ops", "salary": 95 },
+  { "name": "Cam", "dept": "Eng", "salary": 110 }
+)
+return [
+  for $e in $employees
+  where $e.dept eq "Eng"
+  order by $e.salary descending
+  return $e.name
+]

@@ -1,0 +1,4 @@
+GET hash, from, to, status
+FROM tx 19000000:19000005
+ON eth
+WHERE status = true AND NOT (value = 0) OR status = false;

@@ -1,0 +1,5 @@
+# let bindings are immutable once initialized
+let port = 8080
+| let next_port = port + 1
+# Reassigning `port = 9090` is rejected because `port` was bound with `let`
+| [port, next_port]

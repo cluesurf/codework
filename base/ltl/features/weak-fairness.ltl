@@ -1,0 +1,4 @@
+(F G inc_enabled -> G F inc_taken) -> F x_eq_3
+G (x_lt_3 -> inc_enabled)
+G (inc_taken -> X (x_step || x_eq_3))
+G (x_eq_3 -> G x_eq_3)

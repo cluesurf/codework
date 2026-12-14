@@ -1,0 +1,14 @@
+#alphabet<en>
+m int clamp(int value, int low, int high) {
+  i (value < low) {
+    r low
+  } e i (value > high) {
+    r high
+  } e {
+    r value
+  }
+}
+
+z.o(clamp(2, 5, 10))
+z.o(clamp(7, 5, 10))
+z.o(clamp(15, 5, 10))

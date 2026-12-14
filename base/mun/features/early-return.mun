@@ -1,0 +1,15 @@
+pub fn first_even(nums: [i64], len: usize) -> i64 {
+    let mut i: usize = 0;
+    while i < len {
+        if nums[i] % 2 == 0 {
+            return nums[i];
+        }
+        i += 1;
+    }
+    -1
+}
+
+pub fn main() -> i64 {
+    let nums = [3, 7, 8, 12];
+    first_even(nums, 4)
+}

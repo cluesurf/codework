@@ -1,0 +1,6 @@
+{{!-- Precompiled via handlebars greet.hbs -f greet.js into readable JavaScript --}}
+{{#*inline "greet"}}
+  Hello, {{name}}!
+{{/inline}}
+
+<p>{{> greet name="Ada"}}</p>

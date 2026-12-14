@@ -1,0 +1,6 @@
+import CompactStandardLibrary;
+
+// Return twice the input integer
+export pure circuit doubleValue(n: Uint<64>): Uint<128> {
+  return n * 2; // multiply input by 2
+}

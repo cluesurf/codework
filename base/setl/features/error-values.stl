@@ -1,0 +1,13 @@
+program error_values_demo;
+    print(eval_formula(5));  $ prints 7
+    print(eval_formula(0));  $ prints #DIV/0!
+
+    proc safe_div(num, divisor);
+        return if divisor = 0 then "#DIV/0!" else num div divisor end if;
+    end proc safe_div;
+
+    proc eval_formula(divisor);
+        quotient := safe_div(10, divisor);
+        return if is_string(quotient) then quotient else quotient + 5 end if;
+    end proc eval_formula;
+end program error_values_demo;

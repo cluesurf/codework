@@ -1,0 +1,19 @@
+MODULE CutExample;
+PROCEDURE MaxValue(x, y: INTEGER; VAR result: INTEGER);
+BEGIN
+  COMMIT
+    EITHER
+      x >= y;
+      result := x
+    ORELSE
+      result := y
+    END
+  END
+END MaxValue;
+VAR
+  r: INTEGER;
+BEGIN
+  FORALL MaxValue(9, 4, r) DO
+    WRITE(r); WRITELN
+  END
+END CutExample.

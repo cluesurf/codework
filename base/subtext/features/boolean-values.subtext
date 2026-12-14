@@ -1,0 +1,6 @@
+# Strict boolean logic over distinct true and false values
+node FlagCheck
+  input isReady = true
+  input hasError = false
+  output canProceed = isReady & !hasError
+  output isBlocked = !isReady | hasError

@@ -1,0 +1,11 @@
+define  arith
+        integer a, b
+        divides(x, y) = (y - int(y / x) * x = 0)
+unit    checkDivides
+calc    a := 3
+calc    b := 12
+if      divides(a, b)
+        write   true
+else
+        write   false
+endif

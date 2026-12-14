@@ -1,0 +1,4 @@
+# Backtick raw strings keep Windows path backslashes verbatim
+sum(
+  file_size_bytes{path=`C:\users\ada\notes.txt`}
+)

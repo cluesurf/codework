@@ -1,0 +1,12 @@
+; Binary fixed-width integers (I1 = 1 byte, I2 = 2 bytes, I8 = 8 bytes)
+MAIN INT_WIDTHS
+RECORD
+  SMALL   ,I1 ,127
+  PORT    ,I2 ,32767
+  COUNTER ,I8 ,1000000000000
+PROC
+  OPEN(1, O, 'TT:')
+  WRITES(1, %STRING(%SIZE(SMALL)) + ',' + %STRING(%SIZE(PORT)) + ',' + %STRING(%SIZE(COUNTER)))
+  CLOSE 1
+  STOP
+END

@@ -1,0 +1,15 @@
+-- Parameterized class `{T}` works statically for both INT and STR arrays
+class LIST_UTIL{T} is
+   first_or_default(items: ARRAY{T}, fallback: T): T is
+      if items.size = 0 then return fallback; end;
+      return items[0];
+   end;
+end;
+
+class MAIN is
+   main is
+      n: INT := LIST_UTIL{INT}::first_or_default(|10, 20|, 0);
+      s: STR := LIST_UTIL{STR}::first_or_default(#ARRAY{STR}(0), "none");
+      #OUT + n + " " + s + "\n";
+   end;
+end;

@@ -1,0 +1,14 @@
+/* bc resolves non-local names dynamically in the active call chain */
+factor = 2
+
+define scaled(value) {
+    return value * factor
+}
+
+define with_scale_ten(value) {
+    auto factor
+    factor = 10
+    return scaled(value)
+}
+
+print scaled(4), " ", with_scale_ten(4), "\n"

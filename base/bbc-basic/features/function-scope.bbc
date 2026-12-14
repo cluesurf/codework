@@ -1,0 +1,13 @@
+PRINT FNpickLabel(TRUE)
+PRINT FNpickLabel(FALSE)
+END
+
+DEF FNpickLabel(flag%)
+IF flag% THEN
+  LOCAL label$
+  label$ = "enabled"
+ELSE
+  LOCAL label$
+  label$ = "disabled"
+ENDIF
+=label$

@@ -1,0 +1,9 @@
+language Essence 1.3
+
+$ Essence provides no clock, filesystem, or environment primitives
+letting RawName be new type enum { PaddedAda, Ada }
+letting normalizeName be function(PaddedAda --> Ada, Ada --> Ada)
+
+find normalized : RawName
+such that
+  normalized = normalizeName(PaddedAda)

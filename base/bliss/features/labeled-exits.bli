@@ -1,0 +1,19 @@
+MODULE labeled_mod (IDENT = '1.0') =
+BEGIN
+  GLOBAL ROUTINE find_in_grid (grid, target, out_row, out_col) =
+  BEGIN
+    MAP grid : REF VECTOR;
+    outer:
+    INCR row FROM 0 TO 1 DO
+      INCR col FROM 0 TO 2 DO
+        IF .grid[.row * 3 + .col] EQL .target
+        THEN
+        BEGIN
+          .out_row = .row;
+          .out_col = .col;
+          LEAVE outer;
+        END;
+    0
+  END;
+END
+ELUDOM

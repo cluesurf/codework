@@ -1,0 +1,10 @@
+! All bindings in HOPE are immutable by default
+dec step_counter : num -> num;
+--- step_counter (count) <= count + 1;
+
+dec computed : num # num;
+--- computed <=
+  let base == 10 in
+  let next == base + 5 in
+  let counter == step_counter (step_counter (0)) in
+  (next, counter);

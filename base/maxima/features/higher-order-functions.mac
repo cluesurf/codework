@@ -1,0 +1,4 @@
+apply_twice(fn, value) := fn(fn(value));
+
+result : apply_twice(lambda([x], x + 3), 4);
+disp(result);

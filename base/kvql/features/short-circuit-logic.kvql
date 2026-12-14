@@ -1,0 +1,6 @@
+SELECT
+  key,
+  (divisor != 0 AND (dividend % divisor = 0)) AS safe_divides,
+  (true OR probe_flag) AS skipped_rhs
+FROM kv
+WHERE key ^= "math:";

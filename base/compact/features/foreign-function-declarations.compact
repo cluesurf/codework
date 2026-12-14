@@ -1,0 +1,10 @@
+import CompactStandardLibrary;
+
+// Foreign witness declaration bound externally in the host runtime
+witness libcAbs(value: Int<32>): Int<32>;
+
+export circuit testAbs(): [Int<32>, Int<32>] {
+  const a: Int<32> = libcAbs(-42);
+  const b: Int<32> = libcAbs(17);
+  return [disclose(a), disclose(b)];
+}

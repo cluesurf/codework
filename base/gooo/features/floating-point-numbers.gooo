@@ -1,0 +1,8 @@
+activity CircleArea(Float) -> Float
+  computes "area := 3.141592653589793 * radius * radius; inf := 1.0 / 0.0; nan := 0.0 / 0.0; if math.IsInf(inf, 1) && nan != nan { return area }; return 0.0"
+  assembling {
+    choice "area-formula" arithmetic_op at "1"
+      intent "Compute IEEE-754 area and confirm Infinity and NaN != NaN."
+    case "2.5" -> "19.634954084936208"
+    attempts "4"
+}

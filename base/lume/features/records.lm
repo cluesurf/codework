@@ -1,0 +1,16 @@
+cl Book
+{
+    title: str
+    pages: int
+}
+
+fn formatBook(book: Book) -> str
+{
+    "${book.title} (${book.pages} pages)"
+}
+
+fn main()
+{
+    sicp = Book(title = "SICP", pages = 657)
+    print(formatBook(sicp))
+}

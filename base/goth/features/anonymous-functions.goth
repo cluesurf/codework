@@ -1,0 +1,7 @@
+# Return an anonymous lambda closure capturing the outer step argument
+╭─ makeAdder : I64 → (I64 → I64)
+╰─ λ→ ₀ + ₁
+
+╭─ main : () → I64
+╰─ let addFive = makeAdder 5
+   in addFive 7  # 12

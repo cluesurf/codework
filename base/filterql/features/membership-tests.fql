@@ -1,0 +1,3 @@
+// Native 'in' membership operator against an allowed role set
+role in ["admin", "editor", "viewer"]
+  and not (guestRole in ["admin", "editor", "viewer"])

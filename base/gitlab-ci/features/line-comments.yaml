@@ -1,0 +1,10 @@
+# Pipeline job multiplying an input variable by two
+stages:
+  - math
+
+double-value:
+  stage: math
+  variables:
+    INPUT_N: "7" # source integer to double
+  script:
+    - echo $((INPUT_N * 2)) # multiply by 2

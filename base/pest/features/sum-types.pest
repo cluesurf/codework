@@ -1,0 +1,8 @@
+// Tagged alternatives generate distinct Rule variants for Circle and Rectangle
+WHITESPACE = _{ " " }
+number = @{ ASCII_DIGIT+ ~ ("." ~ ASCII_DIGIT+)? }
+circle = { "Circle(" ~ number ~ ")" }
+rectangle = { "Rectangle(" ~ number ~ "," ~ number ~ ")" }
+shape = { circle | rectangle }
+
+file = { SOI ~ shape ~ EOI }

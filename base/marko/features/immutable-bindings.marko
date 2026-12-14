@@ -1,0 +1,5 @@
+<const/port=8080/>
+<const/nextPort=(port + 1)/>
+// Reassigning port = 9090 is rejected because <const> bindings are immutable
+
+<p>Port: ${port}, Next: ${nextPort}</p>

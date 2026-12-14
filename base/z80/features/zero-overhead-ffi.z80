@@ -1,0 +1,11 @@
+extern _hypot
+
+; Direct call to C math symbol with native ABI arguments and zero wrappers
+call_hypot_direct:
+    ld hl, arg_y
+    ld de, arg_x
+    call _hypot
+    ret
+
+arg_x: db 0x00, 0x00, 0x40, 0x40   ; 3.0f
+arg_y: db 0x00, 0x00, 0x80, 0x40   ; 4.0f

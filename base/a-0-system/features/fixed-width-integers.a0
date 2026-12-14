@@ -1,0 +1,7 @@
+; Fixed UNIVAC I word addresses holding small (127), port (65535), counter
+; 0100 = 127 (1 byte), 0101 = 65535 (2 bytes), 0102 = 1000000000000 (8 bytes)
+SUB 000  ARG 0100  RES 0200
+SUB 000  ARG 0101  RES 0201
+SUB 000  ARG 0102  RES 0202
+SUB 020  ARG 0200  RES 0000
+END 000

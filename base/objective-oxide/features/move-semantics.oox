@@ -1,0 +1,10 @@
+fn consume(text: String) -> Int {
+    return text.length;
+}
+
+fn main() {
+    let buffer = String::from("allocated");
+    let size = consume(buffer);
+    // buffer was moved into consume and cannot be read here
+    println(size);
+}

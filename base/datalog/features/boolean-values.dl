@@ -1,0 +1,13 @@
+% Boolean flags modeled as zero-arity predicates
+is_ready().
+
+% Logical AND with negation: is_ready && !has_error (succeeds)
+can_proceed() :-
+    is_ready(),
+    not has_error().
+
+% Logical OR: !is_ready || has_error (fails)
+is_blocked() :- not is_ready().
+is_blocked() :- has_error().
+
+?- can_proceed().

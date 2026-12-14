@@ -1,0 +1,5 @@
+data Eq (A : *) (x : A) (y : A) : * where
+  refl : Eq A x x
+
+let transportVec (n : Nat) (m : Nat) (eq : Eq Nat n m) (v : Vec Nat n) : Vec Nat m
+  transportVec n n refl v => v

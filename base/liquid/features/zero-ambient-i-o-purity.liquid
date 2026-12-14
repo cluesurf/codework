@@ -1,0 +1,4 @@
+{% comment %}Pure snippet normalize_name.liquid has zero clock, fs, or env I/O{% endcomment %}
+{% assign raw_name = name | default: " Ada " %}
+{% assign normalized = raw_name | strip | downcase | capitalize %}
+{{ normalized }}

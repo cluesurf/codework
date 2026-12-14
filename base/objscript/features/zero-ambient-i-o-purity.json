@@ -1,0 +1,11 @@
+{
+  "objscript": "0.2",
+  "description": "Pure script with empty imports has zero clock, filesystem, or env authority",
+  "imports": {},
+  "params": { "s": "string" },
+  "returns": "string",
+  "body": [
+    { "let": "trimmed", "value": { "call": "str/trim", "args": { "text": { "ref": "s" } } } },
+    { "return": { "call": "str/to_lower", "args": { "text": { "ref": "trimmed" } } } }
+  ]
+}

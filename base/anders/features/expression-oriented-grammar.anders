@@ -1,0 +1,9 @@
+module expression_oriented where
+
+data Bool : U := false | true
+
+def labelParity (isEven : Bool) : String :=
+  let label : String := match isEven with
+    | true -> "even"
+    | false -> "odd" in
+  label

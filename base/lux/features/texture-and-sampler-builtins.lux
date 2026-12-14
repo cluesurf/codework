@@ -1,0 +1,11 @@
+fn sample_albedo(albedo_tex: sampler2D, uv: vec2) -> vec4 {
+    return sample(albedo_tex, uv);
+}
+
+fragment {
+    uniform albedo_tex: sampler2D;
+    out color: vec4;
+    fn main() {
+        color = sample_albedo(albedo_tex, vec2(0.5, 0.5));
+    }
+}

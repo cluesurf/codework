@@ -1,0 +1,14 @@
+PointAliasModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+  FloatPair ::= SEQUENCE {
+    x REAL,
+    y REAL
+  }
+
+  Point2D ::= FloatPair
+
+  originDelta Point2D ::= {
+    x { mantissa 3, base 10, exponent 0 },
+    y { mantissa 4, base 10, exponent 0 }
+  }
+  manhattanDistance REAL ::= { mantissa 7, base 10, exponent 0 }
+END

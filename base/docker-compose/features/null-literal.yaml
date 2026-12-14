@@ -1,0 +1,7 @@
+services:
+  profile:
+    image: alpine:3.20
+    environment:
+      NICKNAME: null
+      DISPLAY_NAME: "${NICKNAME:-guest}"
+    command: ["sh", "-c", "echo $DISPLAY_NAME"]

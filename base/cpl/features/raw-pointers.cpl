@@ -1,0 +1,8 @@
+|| CPL introduced explicit L-value (LV) address and R-value (RV) dereference
+let Start() be
+§
+  integer count = 10
+  ref integer ptr = LV count
+  RV ptr := 25
+  WriteInt(count) || 25
+§

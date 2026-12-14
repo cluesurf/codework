@@ -1,0 +1,6 @@
+rule merge
+  command = cat $in > $out
+  description = MERGE $out
+
+build out/app.txt: merge src/a.txt src/b.txt
+default out/app.txt

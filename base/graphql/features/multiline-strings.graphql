@@ -1,0 +1,10 @@
+type Query {
+  formatAddress(address: String!): String!
+}
+
+query SendAddress {
+  formatAddress(address: """
+  Line 1
+  Line 2
+  """)
+}

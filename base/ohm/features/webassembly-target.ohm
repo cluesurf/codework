@@ -1,0 +1,5 @@
+// Minimal arithmetic grammar compiled to WebAssembly via ohm-wasm
+AddModule {
+  Export = "add" "(" number "," number ")"  -- add
+  number = digit+
+}

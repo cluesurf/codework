@@ -1,0 +1,4 @@
+(?x)
+# Backtracking verb (*COMMIT) acts as a fence: once 'a' matches, failing 'c'
+# aborts without retrying 'ab' against "abc"
+^(?:a(*COMMIT)|ab)c$

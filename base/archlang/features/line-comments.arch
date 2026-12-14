@@ -1,0 +1,9 @@
+# Full-line comment documenting a double-width room module
+plan "Doubled Bay" {
+  units mm
+  grid 50
+  scale 1:50
+
+  wall exterior thickness 200 { (0,0) (6000,0) (6000,3000) (0,3000) close } # 2 * 3000mm span
+  room id=r_double at (0,0) size 6000x3000 label "Double Value Bay" uses living
+}

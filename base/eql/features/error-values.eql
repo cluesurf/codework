@@ -1,0 +1,6 @@
+-- Reverted transactions expose explicit error status without crashing the batch
+GET hash, status, gas_used
+FROM tx 19000000:19000002
+ON eth
+WHERE status = false
+DUMP "reverted_txs.json";

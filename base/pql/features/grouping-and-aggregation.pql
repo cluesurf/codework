@@ -1,0 +1,9 @@
+let salaries = datatable(department: string, salary: int) [
+    "Eng", 100,
+    "Eng", 140,
+    "Ops", 90,
+    "Ops", 110
+];
+salaries
+| summarize headcount = count(), total_salary = sum(salary) by department
+| where total_salary > 200

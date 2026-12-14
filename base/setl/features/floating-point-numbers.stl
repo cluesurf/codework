@@ -1,0 +1,10 @@
+program floating_point_demo;
+    print(circle_area(2.5));  $ 19.634954084936208
+    inf_val := 1.0e308 * 10.0;
+    nan_val := inf_val - inf_val;
+    print(inf_val, nan_val /= nan_val);
+
+    proc circle_area(radius);
+        return 3.141592653589793 * radius * radius;
+    end proc circle_area;
+end program floating_point_demo;

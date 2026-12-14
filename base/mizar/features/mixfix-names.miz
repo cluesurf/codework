@@ -1,0 +1,18 @@
+:: User-defined mixfix functor with interleaved keywords
+environ
+ vocabularies XBOOLE_0, SUBSET_1, MARGREL1;
+ notations XBOOLE_0, MARGREL1;
+
+begin
+
+definition
+  let cond be boolean object;
+  let x, y be object;
+  func IF cond THEN x ELSE y -> object equals
+    x if cond = TRUE
+    otherwise y;
+  coherence;
+end;
+
+theorem
+  IF TRUE THEN 10 ELSE 20 = 10;

@@ -1,0 +1,24 @@
+Class Animal
+  Public Function Sound() As String
+    Return "..."
+  End
+End Class
+Class Dog
+  Inherits Animal
+  Public Function Sound() As String
+    Return "woof"
+  End
+End Class
+Class Cat
+  Inherits Animal
+  Public Function Sound() As String
+    Return "meow"
+  End
+End Class
+Public Sub Main()
+  Dim pets As Animal[] = [New Dog, New Cat]
+  Dim pet As Animal
+  For Each pet In pets
+    Print pet.Sound()
+  Next
+End

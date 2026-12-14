@@ -1,0 +1,11 @@
+dtmc
+
+// Pure state-transition specification with zero clock, file, or network I/O
+const int rawLen = 5;
+const int trimPad = 2;
+formula normalizedLen = rawLen - trimPad;
+
+module name_normalizer
+  len : [0..10] init 0;
+  [] len = 0 -> (len' = normalizedLen);
+endmodule

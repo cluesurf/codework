@@ -1,0 +1,7 @@
+$radius = 2.5
+$area = 3.141592653589793 * $radius * $radius
+mapOf(
+  area, $area,
+  infinity, float("Inf"),
+  nanDistinct, notEqual(float("NaN"), float("NaN"))
+)

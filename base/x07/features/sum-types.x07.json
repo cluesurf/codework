@@ -1,0 +1,24 @@
+{
+  "schema_version": "x07.x07ast@0.4.0",
+  "kind": "entry",
+  "module_id": "main",
+  "imports": [],
+  "decls": [
+    {
+      "kind": "enum",
+      "name": "main.Shape",
+      "variants": [
+        { "name": "Circle", "fields": [{ "name": "radius", "ty": "f64" }] },
+        { "name": "Rectangle", "fields": [{ "name": "width", "ty": "f64" }, { "name": "height", "ty": "f64" }] }
+      ]
+    },
+    {
+      "kind": "defn",
+      "name": "main.area",
+      "params": [{ "name": "shape", "ty": "main.Shape" }],
+      "result": "f64",
+      "body": ["match", "shape", [["Circle", "r"], ["*", 3.141592653589793, ["*", "r", "r"]]], [["Rectangle", "w", "h"], ["*", "w", "h"]]]
+    }
+  ],
+  "solve": ["tuple", ["main.area", ["main.Shape.Circle", 2.0]], ["main.area", ["main.Shape.Rectangle", 3.0, 4.0]]]
+}

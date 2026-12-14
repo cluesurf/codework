@@ -1,0 +1,16 @@
+{
+  "schema_version": "x07.x07ast@0.4.0",
+  "kind": "entry",
+  "module_id": "main",
+  "imports": [],
+  "decls": [
+    {
+      "kind": "defn",
+      "name": "main.add_ten_locally",
+      "params": [{ "name": "amount", "ty": "i32" }],
+      "result": "i32",
+      "body": ["begin", ["let_mut", "local", "amount"], ["set", "local", ["+", "local", 10]], "local"]
+    }
+  ],
+  "solve": ["begin", ["let", "price", 50], ["let", "after", ["main.add_ten_locally", "price"]], ["tuple", "after", "price"]]
+}

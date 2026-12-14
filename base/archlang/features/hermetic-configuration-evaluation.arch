@@ -1,0 +1,14 @@
+# Pure declarative plan compiles identically on any host without ambient I/O
+plan "Hermetic Service Room" {
+  units mm
+  grid 50
+  scale 1:50
+  north up
+
+  wall exterior thickness 200 { (0,0) (4000,0) (4000,3000) (0,3000) close }
+  room id=r_api at (0,0) size 4000x3000 label "api.local:8080 (4 workers)" uses utility
+  title {
+    project "api.local"
+    date "2026-12-14"
+  }
+}

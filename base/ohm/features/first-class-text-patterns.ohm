@@ -1,0 +1,6 @@
+// Composable pattern rules matching dimensions in "size 1920x1080"
+DimensionPatterns {
+  Line = "size" pair
+  pair = digits "x" digits
+  digits = ("0".."9")+
+}

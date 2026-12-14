@@ -1,0 +1,12 @@
+/* Single shared GSS scene targeting both WebGL GLSL and WebGPU WGSL */
+@target webgl, webgpu;
+
+@scene {
+  label#greet;
+}
+
+#greet {
+  --name: "Ada";
+  content: "Hello, " var(--name) "!";
+  color: #38bdf8;
+}

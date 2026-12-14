@@ -1,0 +1,12 @@
+x-base-scores: &base-scores
+  ada: 95
+  lin: 88
+  sam: 91
+
+services:
+  scoreboard:
+    image: alpine:3.20
+    labels:
+      <<: *base-scores
+      lin: 92
+    command: ["echo", "92"]

@@ -1,0 +1,12 @@
+// Interactive Ohm session grammar for binding x = 21 and evaluating x * 2
+ReplSession {
+  Input
+    = ident "=" Expr  -- assign
+    | Expr            -- eval
+  Expr
+    = Expr "*" Primary  -- mul
+    | Primary
+  Primary = number | ident
+  ident = letter alnum*
+  number = digit+
+}

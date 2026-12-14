@@ -1,0 +1,8 @@
+static function inspectSlot() {
+  let slot = 10;
+  const numeric = slot + 5;
+  slot = "ten";
+  return `${numeric}, ${slot.length}`;
+}
+
+<p>${inspectSlot()}</p>

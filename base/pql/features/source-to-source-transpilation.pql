@@ -1,0 +1,5 @@
+// PQL transpiles directly to target SQL dialects (ClickHouse, PostgreSQL, DuckDB)
+let greet = (name: string) {
+    strcat("Hello, ", name, "!")
+};
+print message = greet("Ada")

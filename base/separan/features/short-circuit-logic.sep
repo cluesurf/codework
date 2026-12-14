@@ -1,0 +1,16 @@
+SEP:short_circuit
+  probeCount = 0
+
+  func probeSideEffect() :probe_body
+    probeCount = probeCount + 1
+    return true
+  endfunc:probe_body
+
+  func safeDivides(divisor, dividend) :safe_div
+    return divisor != 0 && (dividend % divisor == 0)
+  endfunc:safe_div
+
+  divOk = safeDivides(0, 10)
+  orOk = true || probeSideEffect()
+  print [divOk, orOk, probeCount]
+END_SEP:short_circuit

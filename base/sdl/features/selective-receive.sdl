@@ -1,0 +1,14 @@
+signal Low(Integer), High(Integer);
+
+process PriorityWorker;
+  dcl highVal Integer, lowVal Integer;
+  start;
+    nextstate WaitHigh;
+  state WaitHigh;
+    save Low;
+    input High(highVal);
+      nextstate WaitLow;
+  state WaitLow;
+    input Low(lowVal);
+      stop;
+endprocess PriorityWorker;

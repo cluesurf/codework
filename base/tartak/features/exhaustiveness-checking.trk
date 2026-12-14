@@ -1,0 +1,8 @@
+type TrafficLight = Red | Yellow | Green
+
+fn nextLight(light: TrafficLight): TrafficLight =
+  match light {
+    Red => Green,
+    Yellow => Red,
+    Green => Yellow
+  }

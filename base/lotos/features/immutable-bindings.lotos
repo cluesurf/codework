@@ -1,0 +1,8 @@
+specification PortSpec [out] : noexit
+library NaturalNumber endlib
+behaviour
+  (* LOTOS let-bindings are strictly immutable; reassigning port is illegal *)
+  let port : Nat = 8080 in
+  let nextPort : Nat = port + 1 in
+    out !nextPort; stop
+endspec

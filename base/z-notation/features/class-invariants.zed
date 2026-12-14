@@ -1,0 +1,20 @@
+\begin{schema}{Account}
+  balance : \num
+\where
+  balance \geq 0
+\end{schema}
+
+\begin{schema}{Deposit}
+  \Delta Account \\
+  n? : \nat
+\where
+  balance' = balance + n?
+\end{schema}
+
+\begin{schema}{Withdraw}
+  \Delta Account \\
+  n? : \nat
+\where
+  n? \leq balance \\
+  balance' = balance - n?
+\end{schema}

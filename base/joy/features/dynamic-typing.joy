@@ -1,0 +1,7 @@
+# Stack values carry runtime tags without static variable declarations
+DEFINE
+    demoDynamic ==
+        10 5 + put newline
+        "ten" size put newline .
+
+demoDynamic .

@@ -1,0 +1,13 @@
+module null_safety where
+
+data Maybe (A : U) : U :=
+  | nothing
+  | just (value : A)
+
+def findCity (code : String) : Maybe String :=
+  if eqString code "BKY" then just "Berkeley" else nothing
+
+def resolveCity (code : String) : String :=
+  match findCity code with
+  | nothing -> "unknown"
+  | just city -> city

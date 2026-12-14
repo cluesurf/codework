@@ -1,0 +1,11 @@
+# Prototype copy delegates describe while overriding wheels
+node Vehicle
+  field wheels = 4
+  node describe
+    output label = wheels + " wheels"
+
+node Bike copy Vehicle
+  field wheels = 2
+
+output carText = Vehicle.describe.label
+output bikeText = Bike.describe.label

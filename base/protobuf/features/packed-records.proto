@@ -1,0 +1,13 @@
+syntax = "proto2";
+package wire.v1;
+
+message Header {
+  required uint32 tag = 1;
+  required fixed32 id = 2;
+}
+
+message PackedHeaderBatch {
+  // Packed wire encoding omits repeated field tags between adjacent elements.
+  repeated uint32 tags = 1 [packed = true];
+  repeated fixed32 ids = 2 [packed = true];
+}

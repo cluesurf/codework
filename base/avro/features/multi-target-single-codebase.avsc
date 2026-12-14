@@ -1,0 +1,18 @@
+{
+  "protocol": "SharedGreeter",
+  "namespace": "demo.shared",
+  "doc": "Single schema source generating idiomatic Java, Rust, and TypeScript targets.",
+  "types": [
+    {
+      "type": "record",
+      "name": "GreetingPayload",
+      "fields": [{ "name": "name", "type": "string", "default": "Ada" }]
+    }
+  ],
+  "messages": {
+    "greet": {
+      "request": [{ "name": "payload", "type": "GreetingPayload" }],
+      "response": "string"
+    }
+  }
+}

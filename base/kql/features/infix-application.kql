@@ -1,0 +1,10 @@
+let divides = (a: long, b: long) {
+    b % a == 0
+};
+// KQL provides infix operators (%, ==, and) and tabular invoke
+let checkPairs = (T: (a: long, b: long)) {
+    T | extend Divides = (b % a == 0)
+};
+datatable(a: long, b: long)[3, 12, 5, 12]
+| invoke checkPairs()
+| extend Direct = divides(a, b)

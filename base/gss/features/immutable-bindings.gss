@@ -1,0 +1,10 @@
+@scene {
+  box#server;
+}
+
+#server {
+  --port: 8080;
+  --next-port: calc(var(--port) + 1);
+  /* --port stays constant within this resolved rule scope */
+  depth: calc(var(--next-port) * 0.001);
+}

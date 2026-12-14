@@ -1,0 +1,13 @@
+; Transfer directly to shared CLEANUP label on failure
+SUBROUTINE PROCESS
+  OK1    ,D1
+  OK2    ,D1
+  STATUS ,A16
+PROC
+  STATUS = 'DONE'
+  IF (OK1 .EQ. 0) GOTO CLEANUP
+  IF (OK2 .EQ. 0) GOTO CLEANUP
+  STATUS = 'COMPLETE'
+CLEANUP,
+  XRETURN
+ENDSUBROUTINE

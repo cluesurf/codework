@@ -1,0 +1,25 @@
+:: Lexical scoping resolves base from its definition site
+environ
+ vocabularies NUMBERS, NAT_1, ARYTM_3;
+ notations NAT_1, XCMPLX_0;
+ requirements NUMERALS, ARITHM;
+
+begin
+
+definition
+  func base -> Nat equals 10;
+  coherence;
+end;
+
+definition
+  let x be Nat;
+  func addBase(x) -> Nat equals x + base;
+  coherence;
+end;
+
+theorem
+  addBase(5) = 15
+proof
+  set base = 100;
+  thus addBase(5) = 15;
+end;

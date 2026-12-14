@@ -1,0 +1,10 @@
+dtmc
+
+const int MAX_RETRIES = 3;
+const int extra = 2;
+formula totalAttempts = MAX_RETRIES + extra;
+
+module retry_budget
+  budget : [0..10] init 0;
+  [] budget = 0 -> (budget' = totalAttempts);
+endmodule

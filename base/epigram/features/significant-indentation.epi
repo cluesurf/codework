@@ -1,0 +1,11 @@
+data Sign : * where
+  neg : Sign
+  zer : Sign
+  pos : Sign
+
+let classifySign (s : Sign) : String
+  classifySign s <= case s {
+    classifySign pos => "positive"
+    classifySign zer => "zero"
+    classifySign neg => "negative"
+  }

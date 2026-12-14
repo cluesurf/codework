@@ -1,0 +1,9 @@
+# Joy definitions are immutable values; state advances by pure composition
+DEFINE
+    base == 10;
+    next == base 5 +;
+    bump == 1 + .
+
+base .
+next .
+0 bump bump .

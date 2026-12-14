@@ -1,0 +1,12 @@
+StaticTypeDemo: PROGRAM =
+BEGIN
+  LineTotal: PUBLIC PROCEDURE [unitPrice, quantity: INTEGER] RETURNS [INTEGER] =
+  BEGIN
+    RETURN [unitPrice * quantity];
+  END;
+
+  Main: PROCEDURE =
+  BEGIN
+    total: INTEGER <- LineTotal[15, 3]; -- 45
+  END;
+END.

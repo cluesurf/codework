@@ -1,0 +1,13 @@
+specification DirectionalDemo [out] : noexit
+library NaturalNumber endlib
+behaviour
+  hide ch in
+    Produce [ch] |[ch]| Consume [ch, out]
+where
+  process Produce [sendOnly] : noexit :=
+    sendOnly !42; stop
+  endproc
+  process Consume [recvOnly, out] : noexit :=
+    recvOnly ?v : Nat; out !v; stop
+  endproc
+endspec

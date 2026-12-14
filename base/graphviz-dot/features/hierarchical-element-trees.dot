@@ -1,0 +1,9 @@
+digraph CatalogTree {
+  subgraph cluster_catalog {
+    label="catalog version=1";
+    subgraph cluster_book {
+      label="book id=b1";
+      title [label="Signals"];
+    }
+  }
+}

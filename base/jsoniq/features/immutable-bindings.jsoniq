@@ -1,0 +1,6 @@
+(: Bindings are immutable; reassigning $port in place is not permitted :)
+declare variable $port as integer := 8080;
+
+let $next-port := $port + 1
+(: Attempting `$port := 9090` is a static syntax error in JSONiq :)
+return { "port": $port, "nextPort": $next-port }

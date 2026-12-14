@@ -1,0 +1,13 @@
+namespace macros
+
+macro unless(condition, body):
+    if !(condition):
+        body
+
+mcfun main:
+    var #total = 0
+    unless(false):
+        #total = 99
+    unless(true):
+        #total = 0
+    /tellraw @a {{text(#total)}}

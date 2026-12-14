@@ -1,0 +1,10 @@
+BEGIN
+  INTEGER TOTAL;
+  R1 := 0;
+  FOR R2 := 1 STEP 1 UNTIL 5 DO
+  BEGIN
+    R3 := R2 * R2;
+    R1 := R1 + R3;
+  END;
+  TOTAL := R1;
+END.

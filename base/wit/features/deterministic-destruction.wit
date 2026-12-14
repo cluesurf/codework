@@ -1,0 +1,10 @@
+package example:scopes@0.1.0;
+
+interface guards {
+  resource scope-guard {
+    constructor(name: string);
+    name: func() -> string;
+  }
+
+  run-nested-scopes: func() -> list<string>;
+}

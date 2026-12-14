@@ -1,0 +1,14 @@
+SEP:lexical_demo
+  base = 10
+
+  func addBase(x) :add_body
+    return x + base
+  endfunc:add_body
+
+  func caller() :caller_body
+    base = 100
+    return addBase(5)
+  endfunc:caller_body
+
+  print caller()
+END_SEP:lexical_demo

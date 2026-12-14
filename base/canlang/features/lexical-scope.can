@@ -1,0 +1,10 @@
+app ScopeDemo
+Given
+  let base = 10
+When
+  scenario add_base(x: int) -> int by=members
+    do return x + base
+  scenario run_caller() -> int by=members
+    do
+      let base = 100
+      return call add_base(x=5)

@@ -1,0 +1,14 @@
+DefaultArgsDemo: PROGRAM =
+BEGIN
+  Greet: PROCEDURE [name: STRING, punctuation: STRING <- "!"] RETURNS [STRING] =
+  BEGIN
+    IF punctuation = "?" THEN RETURN ["Hello, Ada?"]
+    ELSE RETURN ["Hello, Ada!"];
+  END;
+
+  Main: PROCEDURE =
+  BEGIN
+    a: STRING <- Greet[name: "Ada"];
+    b: STRING <- Greet[name: "Ada", punctuation: "?"];
+  END;
+END.

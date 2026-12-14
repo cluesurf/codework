@@ -1,0 +1,5 @@
+-- Doubles the incoming integer stream on every synchronous tick
+function double_value(n: int) returns (result: int);
+let
+  result = 2 * n; -- multiply input by 2
+tel

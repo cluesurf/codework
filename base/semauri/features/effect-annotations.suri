@@ -1,0 +1,12 @@
+# Explicit effect annotations separate pure functions from fallible ones.
+define function add_exact taking a as integer, b as integer returning integer to (a plus b).
+
+define function divide_safe taking a as integer, b as integer returning integer requiring effect RaisesDivZero:
+  if b is equal to 0 then
+    raise RaisesDivZero "division by zero".
+  end.
+  return a divided by b.
+end.
+
+assert invoke add_exact to (4, 5) is equal to 9.
+# Calling divide_safe inside a pure function without handling RaisesDivZero fails verification.

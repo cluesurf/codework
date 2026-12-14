@@ -1,0 +1,9 @@
+def findCity (code: String) : Maybe String =
+  if code == "BKY" then Just "Berkeley" else Nothing
+
+def resolveCity (code: String) : String =
+  case findCity code of
+    Just city -> city
+    Nothing   -> "unknown"
+
+(resolveCity "BKY", resolveCity "ZZZ")

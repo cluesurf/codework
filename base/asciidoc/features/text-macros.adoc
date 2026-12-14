@@ -1,0 +1,5 @@
+:max-value-expr: (((a) > (b)) ? (a) : (b))
+:first-max: 25
+:second-max: 7
+
+Macro `{max-value-expr}` evaluates `MAX_VALUE(10, 25)` to {first-max} and `MAX_VALUE(3 + 4, 6)` to {second-max}.

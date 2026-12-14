@@ -1,0 +1,7 @@
+module recursive_bindings where
+
+def factorial : Nat -> Nat := split
+  | zero -> succ zero
+  | succ n -> mul (succ n) (factorial n)
+
+def factFive : Nat := factorial 5

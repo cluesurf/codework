@@ -1,0 +1,9 @@
+dec classify_temp : num -> list char;
+--- classify_temp (temp) <=
+  let tier == if temp >= 30 then "hot"
+              else if temp >= 15 then "mild"
+              else "cold" in
+  tier;
+
+dec current_tier : list char;
+--- current_tier <= classify_temp (22);

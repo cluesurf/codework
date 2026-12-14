@@ -1,0 +1,17 @@
+package example:parsers@0.1.0;
+
+interface json-parser {
+  type document = string;
+}
+
+interface toml-parser {
+  type document = string;
+}
+
+interface loader {
+  use json-parser.{document as json-document};
+  use toml-parser.{document as toml-document};
+
+  parse-json: func(raw: string) -> result<json-document, string>;
+  parse-toml: func(raw: string) -> result<toml-document, string>;
+}

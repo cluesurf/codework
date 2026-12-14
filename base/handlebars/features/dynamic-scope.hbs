@@ -1,0 +1,12 @@
+{{#*inline "scaled"}}
+  {{multiply value scale}}
+{{/inline}}
+
+{{#*inline "withScaleTen"}}
+  {{#with (hash scale=10 value=value)}}
+    {{> scaled}}
+  {{/with}}
+{{/inline}}
+
+<p>Top level: {{> scaled value=4}}</p>
+<p>Dynamic rebind: {{> withScaleTen value=4}}</p>

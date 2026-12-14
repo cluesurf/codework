@@ -1,0 +1,16 @@
+namespace Points;
+
+// Inline fixed-size value type copied by value
+struct PointStruct {
+  x: int32;
+}
+
+// Offset-referenced table accessed via buffer pointer
+table PointClass {
+  x: int32 = 1;
+}
+
+table Pair {
+  val_point: PointStruct;
+  ref_point: PointClass;
+}

@@ -1,0 +1,10 @@
+rem Suffix sigils distinguish string ($), float (#), and integer values
+count = 2
+metaActive$ = "1"
+scale# = 1.0
+dim scores(1)
+scores(0) = 10
+scores(1) = 20
+total = count + array count(scores()) + 1
+print total
+end

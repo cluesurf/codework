@@ -1,0 +1,14 @@
+- name: Evaluate strict boolean flags with logical operators
+  hosts: localhost
+  gather_facts: false
+  vars:
+    is_ready: true
+    has_error: false
+  tasks:
+    - name: Verify boolean logic and strict boolean type test
+      ansible.builtin.assert:
+        that:
+          - is_ready and (not has_error)
+          - not ((not is_ready) or has_error)
+          - is_ready is boolean
+          - 1 is not boolean

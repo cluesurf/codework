@@ -1,0 +1,7 @@
+PUT "node:head" = "node:middle";
+PUT "node:middle" = "node:tail";
+PUT "orphan:a" = "orphan:b";
+PUT "orphan:b" = "orphan:a";
+SELECT key, value
+FROM kv
+WHERE key ^= "node:";

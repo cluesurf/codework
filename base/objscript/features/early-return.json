@@ -1,0 +1,24 @@
+{
+  "objscript": "0.2",
+  "description": "Return immediately from loop on the first even integer",
+  "functions": {
+    "first_even": {
+      "params": { "nums": "int[]" },
+      "returns": "int",
+      "body": [
+        { "for": "n", "in": { "ref": "nums" }, "body": [
+          { "if": { "op": "==", "left": { "op": "%", "left": { "ref": "n" }, "right": 2 }, "right": 0 },
+            "then": [{ "return": { "ref": "n" } }] }
+        ] },
+        { "return": -1 }
+      ]
+    }
+  },
+  "returns": "int[]",
+  "body": [
+    { "return": [
+      { "call": "first_even", "args": { "nums": [3, 7, 8, 12] } },
+      { "call": "first_even", "args": { "nums": [1, 5, 9] } }
+    ] }
+  ]
+}

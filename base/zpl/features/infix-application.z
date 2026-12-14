@@ -1,0 +1,16 @@
+program infix_application;
+
+procedure divides(a : integer; b : integer) : boolean;
+begin
+  return (b % a) = 0;
+end;
+
+procedure infix_application();
+var
+  byRemainder : boolean;
+  byProc      : boolean;
+begin
+  byRemainder := (12 % 3) = 0;
+  byProc := divides(3, 12);
+  writeln(byRemainder, " ", byProc);
+end;

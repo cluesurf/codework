@@ -1,0 +1,13 @@
+from [{
+  small = (127 | as int8),
+  port = (65535 | as uint16),
+  counter = (1000000000000 | as int64),
+}]
+select {
+  small,
+  small_bytes = 1,
+  port,
+  port_bytes = 2,
+  counter,
+  counter_bytes = 8,
+}

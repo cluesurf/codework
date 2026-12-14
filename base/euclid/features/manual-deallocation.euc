@@ -1,0 +1,15 @@
+type IntQuad = array 1..4 of SignedInt
+
+function SumAndFree returns total: SignedInt =
+begin
+  var heap: collection of IntQuad
+  var ptr: ^heap := nil
+  heap.New(ptr)
+  heap(ptr)(1) := 5
+  heap(ptr)(2) := 10
+  heap(ptr)(3) := 15
+  heap(ptr)(4) := 20
+  total := heap(ptr)(1) + heap(ptr)(2) + heap(ptr)(3) + heap(ptr)(4)
+  heap.Free(ptr)
+  ptr := nil
+end SumAndFree

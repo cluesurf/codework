@@ -1,0 +1,14 @@
+// Left-outer-join departments with people, preserving unmatched Legal
+let departments = [
+  { id: 10, name: "Eng" },
+  { id: 20, name: "Ops" },
+  { id: 30, name: "Legal" }
+]
+let people = [
+  { id: 1, name: "Ada", departmentId: 10 },
+  { id: 2, name: "Ben", departmentId: 20 }
+]
+array({
+  department: departments.*d.name,
+  employee: first(if (people.*p.departmentId == departments.*d.id) people.*p.name)
+})

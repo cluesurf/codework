@@ -1,0 +1,4 @@
+// Match BMP lambda (U+03BB) and astral rocket (U+1F680) via scalar escapes
+lambda = { "\u{03BB}" }
+rocket = { "\u{1F680}" }
+badge = { SOI ~ lambda ~ " " ~ rocket ~ EOI }

@@ -1,0 +1,8 @@
+var makeAdder = function(step) {
+    return function(x) {
+        return x + step;
+    };
+};
+
+var addFive = makeAdder(5);
+$print(addFive(7), "\n");

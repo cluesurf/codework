@@ -1,0 +1,25 @@
+-- Concrete class with independent per-instance state
+class BANK_ACCOUNT is
+   attr owner: STR;
+   attr balance: INT;
+
+   create(owner_name: STR, opening: INT): SAME is
+      res: SAME := new;
+      res.owner := owner_name;
+      res.balance := opening;
+      return res;
+   end;
+
+   deposit(amount: INT): INT is
+      balance := balance + amount;
+      return balance;
+   end;
+end;
+
+class MAIN is
+   main is
+      a: BANK_ACCOUNT := #("Ada", 100);
+      b: BANK_ACCOUNT := #("Ben", 100);
+      #OUT + a.deposit(50) + " " + b.balance + "\n";
+   end;
+end;

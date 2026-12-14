@@ -1,0 +1,17 @@
+-- Class attribute `base` resolves lexically rather than dynamically from the caller
+class SCOPE_DEMO is
+   const base: INT := 10;
+
+   add_base(x: INT): INT is
+      return x + base;
+   end;
+
+   caller: INT is
+      base: INT := 100;
+      return add_base(5);
+   end;
+
+   main is
+      #OUT + caller + "\n"; -- prints 15
+   end;
+end;

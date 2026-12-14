@@ -1,0 +1,11 @@
+fn connect(host: str, port: int, tls: bool) -> str
+{
+    scheme = if tls { "https" } else { "http" }
+    "${scheme}://${host}:${port}"
+}
+
+fn main()
+{
+    url = connect(tls = true, port = 443, host = "example.com")
+    print(url)
+}

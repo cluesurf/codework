@@ -1,0 +1,12 @@
+declaration scope ParsePositive:
+  input raw_value content integer
+  output validated content integer
+
+scope ParsePositive:
+  label fallback_rule
+  definition validated equals 0
+
+  # Default logic exception overrides fallback_rule when positive
+  exception fallback_rule
+  definition validated under condition raw_value > 0
+  consequence equals raw_value

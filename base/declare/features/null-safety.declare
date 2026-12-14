@@ -1,0 +1,13 @@
+View CityLookupView [
+    width = 280,
+    height = 48,
+
+    findCity(code: string): string | null {
+        return code === "BKY" ? "Berkeley" : null
+    },
+
+    found: string = { findCity("BKY") ?? "unknown" },
+    missing: string = { findCity("ZZZ") ?? "unknown" },
+
+    Text [ x = center, y = center, text = { `${found} / ${missing}` } ]
+]

@@ -1,0 +1,5 @@
+PROC square.all ([6]INT ys)
+  VAL [6]INT xs IS [1, 2, 3, 4, 5, 6]:
+  PAR i = 0 FOR SIZE xs
+    ys[i] := xs[i] * xs[i]
+:

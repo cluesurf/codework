@@ -1,0 +1,23 @@
+:: Exhaustive case split over the sign of an integer
+environ
+ vocabularies NUMBERS, INT_1, XXREAL_0;
+ notations INT_1, XXREAL_0;
+ requirements NUMERALS, REAL;
+
+begin
+
+theorem
+  for n being Integer holds n > 0 or n = 0 or n < 0
+proof
+  let n be Integer;
+  per cases by XXREAL_0:1;
+  suppose n > 0;
+    thus thesis;
+  end;
+  suppose n = 0;
+    thus thesis;
+  end;
+  suppose n < 0;
+    thus thesis;
+  end;
+end;

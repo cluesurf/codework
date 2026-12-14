@@ -1,0 +1,12 @@
+namespace Telemetry;
+
+struct MetricSample {
+  id: uint32;
+  value: float64;
+}
+
+table MetricFrame {
+  sample: MetricSample;
+}
+
+root_type MetricFrame;

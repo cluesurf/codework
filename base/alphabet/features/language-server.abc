@@ -1,0 +1,8 @@
+#alphabet<en>
+// Hover and go-to-definition served by alphabet-lsp on greet.
+m 12 greet(12 name) {
+  r "Hello, {name}!"
+}
+
+12 message = greet("Ada")
+z.o(message)

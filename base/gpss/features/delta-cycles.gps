@@ -1,0 +1,10 @@
+* Zero-delay propagation A -> B -> C while clock stays at 10
+         SIMULATE
+         GENERATE  0,,,1
+         ADVANCE   10            ; Advance simulated clock to t = 10
+         SAVEVALUE A,1           ; Drive A = 1 at t = 10
+         SAVEVALUE B,X$A         ; Delta 1: B <= A
+         SAVEVALUE C,X$B         ; Delta 2: C <= B
+         TERMINATE 1
+         START     1
+         END

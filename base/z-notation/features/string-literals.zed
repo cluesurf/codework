@@ -1,0 +1,8 @@
+\begin{zed}
+  STRING == \seq CHAR \\
+  greeting == "Hello, \"world\"\n"
+\end{zed}
+
+\begin{zed}
+  \vdash? last~greeting = '\n' \land \# greeting = 15
+\end{zed}

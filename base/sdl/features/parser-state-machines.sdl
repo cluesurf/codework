@@ -1,0 +1,19 @@
+newtype EthernetHeader struct etherType Octet_string; endnewtype;
+signal EthFrame(EthernetHeader), Ipv4Payload(Octet_string), Done;
+
+process PacketParser;
+  dcl eth EthernetHeader, ip Octet_string;
+  start; nextstate Start;
+  state Start;
+    input EthFrame(eth);
+      decision eth!etherType = '0800'H;
+        (true): nextstate ParseIpv4;
+        (false): nextstate Accept;
+      enddecision;
+  state ParseIpv4;
+    input Ipv4Payload(ip);
+      nextstate Accept;
+  state Accept;
+    output Done;
+    stop;
+endprocess PacketParser;

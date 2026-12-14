@@ -1,0 +1,7 @@
+#lang attalambda
+
+(def compute-net-total gross-amount discount-amount =
+  (sub gross-amount discount-amount))
+
+(def net-due = (compute-net-total 250 45))
+; net-due evaluates to 205

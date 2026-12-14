@@ -1,0 +1,9 @@
+MODULE comment_mod (IDENT = '1.0') =
+BEGIN
+  ! Doubles the integer argument and returns 2 * n
+  GLOBAL ROUTINE double_value (n) =
+  BEGIN
+    .n * 2 ! multiply input by 2
+  END;
+END
+ELUDOM

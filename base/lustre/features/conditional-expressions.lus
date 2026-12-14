@@ -1,0 +1,8 @@
+type Tier = enum { Hot, Mild, Cold };
+
+function temperature_tier(temp: int) returns (tier: Tier);
+let
+  tier = if temp >= 30 then Hot
+         else if temp >= 15 then Mild
+         else Cold;
+tel

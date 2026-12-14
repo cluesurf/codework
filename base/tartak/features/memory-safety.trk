@@ -1,0 +1,10 @@
+// Pure compile-time values require no GC and prevent dangling references
+fn sumSlice(items: number[]): number =
+  match items {
+    [] => 0,
+    [x, ...xs] => x + sumSlice(xs)
+  }
+
+let base = [1, 2, 3]
+let total = sumSlice(base)
+let extended = [...base, 4]

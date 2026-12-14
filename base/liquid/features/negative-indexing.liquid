@@ -1,0 +1,4 @@
+{% assign items = "10,20,30,40,50" | split: "," %}
+{% assign last_el = items[-1] | plus: 0 %}
+{% assign prev_el = items[-2] | plus: 0 %}
+({{ last_el }}, {{ prev_el }})

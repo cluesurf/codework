@@ -1,0 +1,11 @@
+name: Display Name
+on: workflow_dispatch
+jobs:
+  display-name:
+    runs-on: ubuntu-latest
+    env:
+      NICKNAME: null
+      PROFILE: '{"nickname": null}'
+    steps:
+      - name: Return guest when nickname is null
+        run: echo "${{ fromJSON(env.PROFILE).nickname == null && 'guest' || fromJSON(env.PROFILE).nickname }}"

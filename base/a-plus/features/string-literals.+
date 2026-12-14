@@ -1,0 +1,5 @@
+@ Quoted string with escaped quotes and trailing line feed
+greeting := "Hello, \"world\"\n"
+length := #greeting
+endsWithNewline := "\n" = greeting[length - 1]
+(length; endsWithNewline)

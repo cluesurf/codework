@@ -1,0 +1,10 @@
+:target: unix
+
+ifeval::["{target}" == "windows"]
+:platform_sep: \
+endif::[]
+ifeval::["{target}" != "windows"]
+:platform_sep: /
+endif::[]
+
+Separator: `{platform_sep}`

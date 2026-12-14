@@ -1,0 +1,13 @@
+// LabVIEW G Block Diagram: single-assignment Notifier (dataflow synchronization)
+NotifierRef(I32) result = ObtainNotifier(I32);
+
+// Parallel reader branch blocks until the notifier receives a single value
+ParallelBranch Reader {
+    (I32 value, Bool timedOut) = WaitOnNotification(result, -1);
+    Indicator(I32) answer = Add(value, 1); // resumes once bound -> 42
+}
+
+// Producer branch binds result once
+ParallelBranch Producer {
+    SendNotification(result, 41);
+}

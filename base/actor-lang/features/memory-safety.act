@@ -1,0 +1,11 @@
+Def sumAndAppend(self | items, total)
+{
+  items := new(OrderedCollection);
+  add(items, 4);
+  add(items, 6);
+  add(items, 10);
+  total := 0;
+  do(items, { using(v) total := total + v; });
+  add(items, 5);
+  ^Array(total, size(items));
+}

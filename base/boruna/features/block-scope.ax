@@ -1,0 +1,8 @@
+fn main() -> (Int, Int) {
+    let total: Int = 10
+    let inner_total: Int = {
+        let total: Int = 25
+        total
+    }
+    (inner_total, total)
+}

@@ -1,0 +1,9 @@
+namespace csv;
+format x = x + ",csv";
+
+namespace tsv;
+format x = x + "\ttsv";
+
+namespace;
+let a = csv::format "row";
+let b = tsv::format "row";

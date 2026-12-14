@@ -1,0 +1,13 @@
+# Applied directly with: kubectl apply -f hello.yaml
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: hello
+spec:
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: hello
+          image: busybox:1.36
+          command: ["echo", "Hello, Ada!"]

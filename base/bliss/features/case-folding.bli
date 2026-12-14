@@ -1,0 +1,11 @@
+MODULE case_fold_mod (IDENT = '1.0') =
+BEGIN
+  GLOBAL ROUTINE count_twice =
+  BEGIN
+    LOCAL TotalCount : INITIAL(0);
+    totalcount = .totalcount + 1;
+    TotalCount = .totalcount + 1;
+    .TOTALCOUNT
+  END;
+END
+ELUDOM

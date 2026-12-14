@@ -1,0 +1,10 @@
+<StackPanel
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:sys="clr-namespace:System;assembly=mscorlib">
+  <StackPanel.Resources>
+    <sys:String x:Key="expression"><![CDATA[x < y && y > 0]]></sys:String>
+  </StackPanel.Resources>
+  <TextBlock Text="A &amp; B" />
+  <TextBlock Text="{StaticResource expression}" />
+</StackPanel>

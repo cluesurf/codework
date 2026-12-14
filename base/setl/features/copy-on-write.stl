@@ -1,0 +1,7 @@
+program copy_on_write_demo;
+    original := [10, 20, 30];
+    copy := original;
+    copy(1) := 99;
+    print(original);  $ [10 20 30]
+    print(copy);      $ [99 20 30]
+end program copy_on_write_demo;

@@ -1,0 +1,14 @@
+MODULE FloatingPoint;
+PROCEDURE CircleArea(radius: REAL): REAL;
+BEGIN
+  RETURN 3.141592653589793 * radius * radius
+END CircleArea;
+VAR
+  area, zero, infVal, nanVal: REAL;
+BEGIN
+  area := CircleArea(2.5);
+  zero := 0.0;
+  infVal := 1.0 / zero;
+  nanVal := zero / zero;
+  WRITE(area); WRITE(infVal); WRITE(nanVal # nanVal); WRITELN
+END FloatingPoint.

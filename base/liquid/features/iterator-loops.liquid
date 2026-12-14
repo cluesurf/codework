@@ -1,0 +1,6 @@
+{% assign words = "ant,bear,cat" | split: "," %}
+{% assign total_length = 0 %}
+{% for word in words %}
+  {% assign total_length = total_length | plus: word.size %}
+{% endfor %}
+{{ total_length }}

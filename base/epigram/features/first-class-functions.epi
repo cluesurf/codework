@@ -1,0 +1,12 @@
+let addOne (x : Nat) : Nat
+  addOne x => suc x
+
+let square (x : Nat) : Nat
+  square x => mult x x
+
+let applyAll (fs : List (Nat -> Nat)) (x : Nat) : Nat
+  applyAll fs x <= rec fs {
+    applyAll nil x => x
+    applyAll (cons f rest) x => applyAll rest (f x)
+  }
+-- applyAll (cons addOne (cons square nil)) 3 => 16

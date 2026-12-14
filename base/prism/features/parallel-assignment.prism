@@ -1,0 +1,10 @@
+dtmc
+
+module swap_pair
+  a : [1..2] init 1;
+  b : [1..2] init 2;
+  swapped : bool init false;
+
+  // Both right-hand expressions evaluate before either prime variable updates
+  [] !swapped -> (a' = b) & (b' = a) & (swapped' = true);
+endmodule

@@ -1,0 +1,12 @@
+canvas {
+  width = 320
+  height = 120
+}
+
+forall Banner b {
+  b.greeting = "Hello, \"world\"\n"
+  shape b.text = Text {
+    string : b.greeting
+    center : (0, 0)
+  }
+}

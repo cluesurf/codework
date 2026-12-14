@@ -1,0 +1,12 @@
+SELECT ?name ?bonus ?eqUnknown ?orTrue ?andFalse WHERE {
+  VALUES (?name ?bonus) {
+    ("Ada" 10)
+    ("Ben" UNDEF)
+    ("Cam" 25)
+  }
+  VALUES ?missing { UNDEF }
+  BIND((?missing = ?missing) AS ?eqUnknown)
+  BIND((?missing || true) AS ?orTrue)
+  BIND((?missing && false) AS ?andFalse)
+  FILTER(?bonus != 10)
+}

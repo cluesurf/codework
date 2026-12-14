@@ -1,0 +1,5 @@
+% Least fixed-point recursion computing factorial(5) = 120
+mu Fact(n: Nat = 5, acc: Nat = 1) . (
+  (val(n == 0) && val(acc == 120)) ||
+  (val(n > 0) && <step> Fact(n - 1, acc * n))
+)

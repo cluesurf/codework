@@ -1,0 +1,9 @@
+package example:pure@0.1.0;
+
+interface text-normalizer {
+  normalize-name: func(input: string) -> string;
+}
+
+world pure-module {
+  export text-normalizer;
+}

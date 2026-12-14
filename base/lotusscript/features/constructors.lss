@@ -1,0 +1,20 @@
+Option Public
+Option Declare
+
+Class Rectangle
+  Public width As Double
+  Public height As Double
+  Public area As Double
+
+  Sub New(ByVal w As Double, ByVal h As Double)
+    If w <= 0 Or h <= 0 Then Error 1003, "Dimensions must be positive"
+    Me.width = w
+    Me.height = h
+    Me.area = w * h
+  End Sub
+End Class
+
+Sub Initialize
+  Dim r As New Rectangle(3, 6)
+  Print r.area ' 18
+End Sub

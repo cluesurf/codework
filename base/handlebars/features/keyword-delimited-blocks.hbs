@@ -1,0 +1,13 @@
+{{#*inline "classifySign"}}
+  {{#if (gt n 0)}}
+    positive
+  {{else if (lt n 0)}}
+    negative
+  {{else}}
+    zero
+  {{/if}}
+{{/inline}}
+
+{{> classifySign n=5}}
+{{> classifySign n=-2}}
+{{> classifySign n=0}}

@@ -1,0 +1,13 @@
+START
+  PROGRAM INFIX'DIV;
+  BEGIN
+    PROC DIVIDES (A, B) B;
+    BEGIN
+      ITEM A S 32;
+      ITEM B S 32;
+      DIVIDES = ((B MOD A) = 0);
+    END
+    ITEM CHECK B;
+    CHECK = ((12 MOD 3) = 0) AND DIVIDES (3, 12);
+  END
+TERM

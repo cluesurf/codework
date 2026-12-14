@@ -1,0 +1,6 @@
+#COMPILE DLL "mathlib.dll"
+#DIM ALL
+
+FUNCTION MultiplyValues CDECL ALIAS "multiplyValues" (BYVAL a AS LONG, BYVAL b AS LONG) EXPORT AS LONG
+  FUNCTION = a * b
+END FUNCTION

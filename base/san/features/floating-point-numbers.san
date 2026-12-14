@@ -1,0 +1,10 @@
+func circleArea(radius) {
+    return 3.141592653589793 * radius * radius
+}
+
+dec area = circleArea(2.5)
+dec inf = 1.0 / 0.0
+dec nan = 0.0 / 0.0
+stdout(area)
+stdout(inf)
+stdout(nan != nan)

@@ -1,0 +1,8 @@
+// LabVIEW G Block Diagram: automatic wire type propagation from constants
+Constant nums = [1, 2, 3]; // inferred as I32[]
+ShiftRegister acc = 0;     // inferred as I32
+
+ForLoop (auto-index n in nums) {
+    acc = Add(acc, Multiply(n, 2));
+}
+Indicator total = acc;     // inferred as I32 -> 12

@@ -1,0 +1,11 @@
+package example:widths@0.1.0;
+
+interface fixed-integers {
+  record metrics {
+    small: s8,
+    port: u16,
+    counter: s64,
+  }
+
+  byte-sizes: func() -> tuple<u8, u8, u8>;
+}

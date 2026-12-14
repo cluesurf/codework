@@ -1,0 +1,17 @@
+asyncapi: 3.0.0
+info:
+  title: Invoice Validation Events
+  version: 1.0.0
+components:
+  schemas:
+    Invoice:
+      type: object
+      required: [id, items]
+      properties:
+        id: { type: string, minLength: 1 }
+        items:
+          type: array
+          minItems: 1
+          items: { type: number }
+      examples:
+        - { id: INV-1001, items: [12.5, 8.0] }

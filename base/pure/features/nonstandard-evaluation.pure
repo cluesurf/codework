@@ -1,0 +1,4 @@
+// Pure `def` macros receive unevaluated ASTs before evaluation
+def label_expr x = str (quote x) + " = " + str x;
+
+let result = label_expr (2 + 3); // "2 + 3 = 5"

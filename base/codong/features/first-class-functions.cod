@@ -1,0 +1,14 @@
+fn add_one(x) {
+    return x + 1
+}
+
+fn square(x) {
+    return x * x
+}
+
+ops = [add_one, square]
+value = 3
+for op in ops {
+    value = op(value)
+}
+print(value)

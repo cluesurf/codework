@@ -1,0 +1,19 @@
+fn parsePort(raw: string) -> Result<int, string> {
+  let port = parse_int(raw)?;
+  if port < 1 || port > 65535 {
+    return Err("port out of range");
+  }
+  return Ok(port);
+}
+
+fn checkPrivileged(port: int) -> Result<bool, string> {
+  if port < 1024 {
+    return Err("privileged port");
+  }
+  return Ok(false);
+}
+
+fn validatePort(raw: string) -> Result<bool, string> {
+  let port = parsePort(raw)?;
+  return checkPrivileged(port);
+}

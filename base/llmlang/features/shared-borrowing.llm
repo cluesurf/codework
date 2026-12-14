@@ -1,0 +1,7 @@
+// Multiple concurrent immutable borrows ($) of score
+: main
+    = score 10
+    = refA $ score
+    = refB $ score
+    // Taking `~ score` while refA or refB is live fails compilation
+    + $ refA $ refB

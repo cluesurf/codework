@@ -1,0 +1,10 @@
+- name: Construct an inline map literal and read by key
+  hosts: localhost
+  gather_facts: false
+  vars:
+    ports: { http: 80, https: 443, ssh: 22 }
+  tasks:
+    - name: Verify https port lookup
+      ansible.builtin.assert:
+        that:
+          - ports['https'] == 443

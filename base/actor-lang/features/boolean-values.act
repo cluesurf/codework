@@ -1,0 +1,8 @@
+Def checkFlags(self | isReady, hasError, canRun, blocked)
+{
+  isReady := true;
+  hasError := false;
+  canRun := isReady and not(hasError);
+  blocked := not(isReady) or hasError;
+  ^Array(canRun, blocked);
+}

@@ -1,0 +1,11 @@
+let ScopedTotals() be
+§
+  integer total = 10
+  integer innerTotal = 0
+  §
+    integer total = 25
+    innerTotal := total
+  §
+  WriteInt(innerTotal) || 25
+  WriteInt(total)      || 10
+§

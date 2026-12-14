@@ -1,0 +1,10 @@
+# Declarative immutable extraction with no manual pointer management
+{
+  vector_slice {
+    values[]
+    sum(total of values)
+  }
+  mutated_vector {
+    values[]
+  }
+}

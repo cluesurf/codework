@@ -1,0 +1,8 @@
+var maskA = 12; // 0b1100
+var maskB = 10; // 0b1010
+
+var andVal = maskA & maskB;
+var orVal = maskA | maskB;
+var xorVal = maskA ^ maskB;
+var not4Val = maskA ^ 0xF;
+$print(andVal, " ", orVal, " ", xorVal, " ", not4Val, "\n");

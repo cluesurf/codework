@@ -1,0 +1,7 @@
+apiVersion: example.io/v1
+kind: PortRegistry
+metadata:
+  name: standard-ports
+spec:
+  ports: { http: 80, https: 443, ssh: 22 }
+  selectedPort: 443

@@ -1,0 +1,11 @@
+TITLE INLINE ASSEMBLY
+  INTEGERFN addAsm(INTEGER a, INTEGER b)
+    INTEGER sum
+    * 121, 1, 0, a
+    * 124, 1, 0, b
+    * 113, 1, 0, sum
+    RESULT = sum
+  END
+  PRINT(addAsm(19, 23), 4, 0)
+  STOP
+CLOSE

@@ -1,0 +1,9 @@
+fn main() -> () {
+  let isReady: bool = true;
+  let hasError: bool = false;
+  let canRun: bool = isReady && !hasError;
+  let blocked: bool = !isReady || hasError;
+  // Integer 1 cannot be used directly where bool is required
+  print(canRun);
+  print(blocked);
+}

@@ -1,0 +1,12 @@
+#+NAME: items
+| Ada |
+| Lin |
+
+* Team Members
+#+BEGIN_SRC emacs-lisp :var items=items :results raw
+(mapconcat (lambda (row) (format "- %s" (car row))) items "\n")
+#+END_SRC
+
+#+RESULTS:
+- Ada
+- Lin

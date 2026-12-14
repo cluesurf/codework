@@ -1,0 +1,13 @@
+-- IEEE-754 double-precision (`FLTD`) arithmetic including Infinity and NaN
+class FLOAT_DEMO is
+   circle_area(radius: FLTD): FLTD is
+      return 3.141592653589793d * radius * radius;
+   end;
+
+   main is
+      area: FLTD := circle_area(2.5d);
+      inf_val: FLTD := 1.0d / 0.0d;
+      nan_val: FLTD := 0.0d / 0.0d;
+      #OUT + area + " " + inf_val + " " + (nan_val /= nan_val) + "\n";
+   end;
+end;

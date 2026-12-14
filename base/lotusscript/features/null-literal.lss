@@ -1,0 +1,16 @@
+Option Public
+Option Declare
+
+Function DisplayName(ByVal nickname As Variant) As String
+  If IsNull(nickname) Then
+    DisplayName = "guest"
+  Else
+    DisplayName = Cstr(nickname)
+  End If
+End Function
+
+Sub Initialize
+  Dim nickname As Variant
+  nickname = Null
+  Print DisplayName(nickname)
+End Sub

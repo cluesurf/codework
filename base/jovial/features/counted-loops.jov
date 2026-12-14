@@ -1,0 +1,11 @@
+START
+  PROGRAM SUM'SQUARES;
+  BEGIN
+    ITEM I   S 16;
+    ITEM SUM S 32 = 0;
+    FOR I: 1 BY 1 WHILE I <= 5;
+    BEGIN
+      SUM = SUM + I * I;
+    END
+  END
+TERM

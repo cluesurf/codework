@@ -1,0 +1,23 @@
+:: User-defined attribute refines a mode and propagates narrowing
+environ
+ vocabularies XBOOLE_0, STRUCT_0, FINSEQ_1, NAT_1;
+ notations STRUCT_0, FINSEQ_1, NAT_1;
+
+begin
+
+definition
+  struct Record (# name -> FinSequence of NAT #);
+end;
+
+definition
+  let r be Record;
+  attr r is named_user means
+    len (the name of r) > 0;
+end;
+
+definition
+  let u be named_user Record;
+  func userName(u) -> non empty FinSequence of NAT equals
+    the name of u;
+  coherence;
+end;

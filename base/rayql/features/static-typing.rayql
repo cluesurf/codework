@@ -1,0 +1,7 @@
+query line_total(unit_price: int, quantity: int) -> int {
+  select unit_price * quantity
+}
+
+query sample_total() -> int {
+  select line_total(15, 3)
+}

@@ -1,0 +1,10 @@
+@prefix ex: <https://example.org/geom/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# IEEE-754 double literals use scientific notation or explicit xsd:double datatype
+ex:circleArea a ex:Measurement ;
+    ex:radius 2.5e0 ;
+    ex:pi 3.141592653589793e0 ;
+    ex:area 19.634954084936208e0 ;
+    ex:overflow "INF"^^xsd:double ;
+    ex:indeterminate "NaN"^^xsd:double .

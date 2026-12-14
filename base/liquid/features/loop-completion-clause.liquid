@@ -1,0 +1,14 @@
+{% assign nums = "3,5,7" | split: "," %}
+{% assign divisor = 2 %}
+{% assign match = nil %}
+{% for raw in nums %}
+  {% assign n = raw | plus: 0 %}
+  {% assign rem = n | modulo: divisor %}
+  {% if rem == 0 %}
+    {% assign match = n %}
+    {% break %}
+  {% endif %}
+{% else %}
+  {% assign match = "none" %}
+{% endfor %}
+{{ match | default: "none" }}

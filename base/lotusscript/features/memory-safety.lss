@@ -1,0 +1,20 @@
+Option Public
+Option Declare
+
+' LotusScript manages bounds-checked arrays and ref-counted objects without raw pointers
+Function SumSlice(values() As Long) As Long
+  Dim total As Long
+  ForAll v In values
+    total = total + v
+  End ForAll
+  SumSlice = total
+End Function
+
+Sub Initialize
+  Dim items(2) As Long
+  items(0) = 3 : items(1) = 4 : items(2) = 5
+  Dim total As Long
+  total = SumSlice(items)
+  items(0) = total
+  Print items(0)
+End Sub

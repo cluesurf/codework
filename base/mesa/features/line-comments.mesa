@@ -1,0 +1,8 @@
+DoubleDemo: PROGRAM =
+BEGIN
+  -- Doubles an integer argument
+  DoubleValue: PUBLIC PROCEDURE [n: INTEGER] RETURNS [result: INTEGER] =
+  BEGIN
+    RETURN [2 * n]; -- multiply n by 2
+  END;
+END.

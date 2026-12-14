@@ -1,0 +1,6 @@
+\begin{circus}
+  \circchannel~ch, out : \num \\
+  \circprocess~Producer \circdef \circbegin \circspot ch!21 \then \Skip \circend \\
+  \circprocess~Consumer \circdef \circbegin \circspot ch?v \then out!(v * 2) \then \Skip \circend \\
+  \circprocess~System \circdef Producer \lpar \{| ch |\} \rpar Consumer
+\end{circus}

@@ -1,0 +1,11 @@
+@scene {
+  plane#price-card;
+}
+
+#price-card {
+  --gross-amount: 120;
+  --discount-amount: 25;
+  --compute-net-total: calc(var(--gross-amount) - var(--discount-amount));
+  width: calc(var(--compute-net-total) * 1px);
+  color: #10b981;
+}

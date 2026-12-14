@@ -1,0 +1,15 @@
+; Sum of squares 1^2 + 2^2 + 3^2 + 4^2 + 5^2 = 55 using DJNZ
+sum_of_squares:
+    ld b, 5
+    ld c, 0             ; accumulator
+outer_loop:
+    ld d, b             ; inner counter = i
+    ld a, c
+sq_add:
+    add a, b
+    dec d
+    jr nz, sq_add
+    ld c, a
+    djnz outer_loop     ; C = 55
+    ld a, c
+    ret

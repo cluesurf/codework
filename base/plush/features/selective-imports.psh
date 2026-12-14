@@ -1,0 +1,6 @@
+from "stats" import min, max;
+
+let smallest = min(3, 7);
+let largest = max(3, 7);
+// abs(-3) is an unbound-name error because only min and max were imported
+$println(smallest.to_s() + ", " + largest.to_s());

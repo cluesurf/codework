@@ -1,0 +1,3 @@
+(?x)
+# Extract numeric amount preceded by $ and followed by ' USD'
+(?<=\$)\d+(?=\x20USD)

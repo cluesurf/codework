@@ -1,0 +1,10 @@
+fn sumPair(a: int, b: int) -> int {
+  let left = a + 1
+  let right = b + 1
+  return left + right
+}
+
+export fn main() -> int {
+  println("{}", sumPair(4, 5))
+  return 0
+}

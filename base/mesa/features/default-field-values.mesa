@@ -1,0 +1,13 @@
+DefaultsDemo: PROGRAM =
+BEGIN
+  ServerOptions: TYPE = RECORD [
+    host: STRING <- "localhost",
+    port: CARDINAL <- 8080,
+    tls: BOOLEAN <- FALSE];
+
+  Main: PROCEDURE =
+  BEGIN
+    options: ServerOptions <- [port: 9000];
+    -- options.host = "localhost", options.port = 9000, options.tls = FALSE
+  END;
+END.

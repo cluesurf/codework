@@ -1,0 +1,13 @@
+// Logical && and || skip evaluating the right operand when already decided
+probeCount = 0
+probeSideEffect(): bool {
+  probeCount += 1
+  true
+}
+
+safeDivides(divisor: int, dividend: int): bool :=
+  divisor != 0 && (dividend % divisor == 0)
+
+assert safeDivides(0, 10) == false
+assert (true || probeSideEffect()) == true
+assert probeCount == 0

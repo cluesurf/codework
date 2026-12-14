@@ -1,0 +1,14 @@
+func addOne(x) {
+    return x + 1
+}
+
+func square(x) {
+    return x * x
+}
+
+let ops := [addOne, square]
+let mut value := 3
+for op in ops {
+    value = op(value)
+}
+print(value)

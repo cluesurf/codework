@@ -1,0 +1,9 @@
+// Gooo transpiles typed activities directly into readable Go source files
+activity Greet(String) -> String
+  computes "return \"Hello, \" + name + \"!\""
+  assembling {
+    choice "greet-template" literal_select at "1"
+      intent "Emit readable Go function greet(name string) string."
+    case "Ada" -> "Hello, Ada!"
+    attempts "2"
+}

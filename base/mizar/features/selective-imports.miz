@@ -1,0 +1,12 @@
+:: Environ directives import only explicitly listed articles
+environ
+ vocabularies NUMBERS, XXREAL_0, REAL_1;
+ notations XXREAL_0;
+ constructors XXREAL_0;
+ requirements NUMERALS, REAL;
+
+begin
+
+:: min and max come from XXREAL_0; COMPLEX1 (abs) is not imported
+theorem
+  min(3, 7) = 3 & max(3, 7) = 7;

@@ -1,0 +1,10 @@
+// Run: kujo run --untrusted --allow-read=./config.json sandbox.kujo
+// Reading ./config.json succeeds while https://example.com fails without --allow-net.
+let cfg := fs_read("./config.json")
+print(len(cfg))
+try {
+    let body := http_get("https://example.com")
+    print(body)
+} except err {
+    print("denied: ${err}")
+}

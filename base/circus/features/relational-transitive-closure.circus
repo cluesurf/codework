@@ -1,0 +1,11 @@
+\begin{zed}
+  Node ::= A | B | C | D
+\end{zed}
+\begin{axdef}
+  next : Node \rel Node \\
+  reachableFromA : \power Node
+\where
+  next = \{ (A, B), (B, C), (C, D) \} \\
+  reachableFromA = next\plus \limg \{ A \} \rimg \\
+  \forall n : Node @ (n, n) \notin next\plus
+\end{axdef}

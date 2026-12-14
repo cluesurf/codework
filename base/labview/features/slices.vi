@@ -1,0 +1,6 @@
+// LabVIEW G Block Diagram: Array Subset sub-array view
+Control(I32[]) nums = [10, 20, 30, 40, 50];
+
+// Array Subset starts at index 1 with length 3 -> subarray [20, 30, 40]
+I32[] slice = ArraySubset(nums, index = 1, length = 3);
+Indicator(I32) total = AddArrayElements(slice); // 90

@@ -1,0 +1,8 @@
+base = 10
+next = base + 5
+
+counter = yield_state 0 \ref.
+  ref := get ref + 1
+  ref := get ref + 1
+
+(base, next, counter)

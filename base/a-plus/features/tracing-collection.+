@@ -1,0 +1,8 @@
+@ Reachable chain survives expunge and collection while orphan cycle is freed
+head := (`head; (`middle; (`tail; ())))
+orphanA := (`a; `orphanB)
+orphanB := (`b; `orphanA)
+_expunge `orphanA
+_expunge `orphanB
+_gcb 0
+head

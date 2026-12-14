@@ -1,0 +1,5 @@
+static function findCity(code: string): string | undefined {
+  return code === "BKY" ? "Berkeley" : undefined;
+}
+
+<p>${findCity("BKY") ?? "unknown"} / ${findCity("ZZZ") ?? "unknown"}</p>

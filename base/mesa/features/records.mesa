@@ -1,0 +1,12 @@
+RecordDemo: PROGRAM =
+BEGIN
+  Book: TYPE = RECORD [
+    title: STRING,
+    pages: CARDINAL];
+
+  Main: PROCEDURE =
+  BEGIN
+    sicp: Book = [title: "SICP", pages: 657];
+    pageCount: CARDINAL <- sicp.pages;
+  END;
+END.

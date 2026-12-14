@@ -1,0 +1,11 @@
+-- Array indexing checks bounds and raises a runtime error on out-of-range access
+class BOUNDS_DEMO is
+   read_at(nums: ARRAY{INT}, index: INT): INT is
+      return nums[index];
+   end;
+
+   main is
+      nums: ARRAY{INT} := |10, 20, 30|;
+      #OUT + read_at(nums, 2) + "\n"; -- prints 30; read_at(nums, 5) traps bounds check
+   end;
+end;

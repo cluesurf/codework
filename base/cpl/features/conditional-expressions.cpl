@@ -1,0 +1,5 @@
+let ClassifyTemp(temp) =
+  temp >= 30 -> "hot", temp >= 15 -> "mild", "cold"
+
+let temp = 22
+let tier = ClassifyTemp(temp) || "mild"

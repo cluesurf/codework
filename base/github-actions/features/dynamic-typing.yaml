@@ -1,0 +1,16 @@
+name: Dynamic Slot
+on: workflow_dispatch
+jobs:
+  dynamic-slot:
+    runs-on: ubuntu-latest
+    steps:
+      - id: num
+        run: echo "slot=10" >> "$GITHUB_OUTPUT"
+      - name: Add integer slot
+        run: echo $(( ${{ fromJSON(steps.num.outputs.slot) }} + 5 ))
+      - id: str
+        run: echo "slot=ten" >> "$GITHUB_OUTPUT"
+      - name: Measure string slot length
+        env:
+          SLOT: ${{ steps.str.outputs.slot }}
+        run: echo "${#SLOT}"

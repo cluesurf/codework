@@ -1,0 +1,10 @@
+program call_by_value_demo;
+    price := 50;
+    updated := add_ten_locally(price);
+    print(updated, price);  $ prints 60 50
+
+    proc add_ten_locally(rd amount);
+        amount := amount + 10;
+        return amount;
+    end proc add_ten_locally;
+end program call_by_value_demo;

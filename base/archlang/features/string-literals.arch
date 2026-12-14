@@ -1,0 +1,9 @@
+# Quoted string literals support escaped quotes inside plan labels and titles
+plan "Hello, \"world\"" {
+  units mm
+  grid 50
+  scale 1:50
+
+  wall exterior thickness 200 { (0,0) (4000,0) (4000,3000) (0,3000) close }
+  room id=r_greet at (0,0) size 4000x3000 label "Hello, \"world\"\n" uses studio
+}

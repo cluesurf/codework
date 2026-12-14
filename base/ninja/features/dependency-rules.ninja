@@ -1,0 +1,11 @@
+rule summarize
+  command = python3 scripts/summarize.py $in > $out
+  description = SUMMARIZE $out
+
+rule render_report
+  command = python3 scripts/render.py $in > $out
+  description = RENDER $out
+
+build summary.json: summarize raw.csv
+build report.html: render_report summary.json
+default report.html

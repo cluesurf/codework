@@ -1,0 +1,11 @@
+function halvings(n as integer)
+    steps = 0
+    while n > 1
+        n = n / 2
+        inc steps
+    endwhile
+endfunction steps
+
+print halvings(1)
+print halvings(8)
+end

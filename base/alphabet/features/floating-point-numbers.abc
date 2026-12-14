@@ -1,0 +1,11 @@
+#alphabet<en>
+m f64 circleArea(f64 radius) {
+  r 3.141592653589793 * radius * radius
+}
+
+f64 area = circleArea(2.5)
+f64 infVal = 1.0 / 0.0
+f64 nanVal = 0.0 / 0.0
+z.o(area)
+z.o(infVal)
+z.o(nanVal != nanVal)

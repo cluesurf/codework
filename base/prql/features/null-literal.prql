@@ -1,0 +1,12 @@
+let nickname = null
+
+let display_name = value -> case [
+  value == null => "guest",
+  true => value,
+]
+
+from [{ absent = nickname, empty = "" }]
+select {
+  from_null = display_name absent,
+  from_empty = display_name empty,
+}

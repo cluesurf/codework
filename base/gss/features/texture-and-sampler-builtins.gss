@@ -1,0 +1,14 @@
+@scene {
+  sphere#albedo-orb;
+}
+
+@sampler linearSampler {
+  filter: linear;
+  wrap: clamp-to-edge;
+}
+
+#albedo-orb {
+  --uv: 0.5 0.5;
+  color: texture(url("albedo.png"), linearSampler, var(--uv));
+  radius: 0.6;
+}

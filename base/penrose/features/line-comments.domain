@@ -1,0 +1,12 @@
+-- Compute doubleValue(n) in a Penrose Style block
+canvas {
+  width = 240
+  height = 120
+}
+
+forall Number n {
+  n.doubled = 2 * n.value -- multiply n by 2
+  shape n.label = Text {
+    string : "doubleValue"
+  }
+}

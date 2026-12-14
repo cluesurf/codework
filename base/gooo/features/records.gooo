@@ -1,0 +1,13 @@
+entity Book {
+  title: String
+  pages: Integer
+}
+
+activity FormatBook(Book) -> String
+  computes "return fmt.Sprintf(\"%s (%d pages)\", book.title, book.pages)"
+  assembling {
+    choice "book-summary" field_projection at "1"
+      intent "Format immutable Book record fields into readable summary."
+    case "Book(SICP, 657)" -> "SICP (657 pages)"
+    attempts "2"
+}

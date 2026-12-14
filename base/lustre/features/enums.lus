@@ -1,0 +1,8 @@
+type TrafficLight = enum { Red, Yellow, Green };
+
+function next_light(light: TrafficLight) returns (next: TrafficLight);
+let
+  next = if light = Red then Green
+         else if light = Green then Yellow
+         else Red;
+tel

@@ -1,0 +1,11 @@
+import CompactStandardLibrary;
+
+pure circuit firstOrDefault<T, #N>(items: Vector<N, T>, hasItems: Boolean, fallback: T): T {
+  return hasItems ? items[0] : fallback;
+}
+
+export pure circuit sampleGeneric(): [Uint<64>, Opaque<"string">] {
+  const firstNum = firstOrDefault<Uint<64>, 2>([10, 20], true, 0);
+  const firstStr = firstOrDefault<Opaque<"string">, 1>([""], false, "none");
+  return [firstNum, firstStr];
+}

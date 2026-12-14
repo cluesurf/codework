@@ -1,0 +1,15 @@
+# Extension fields prefixed with x- are hidden from materialized output
+x-base-config: &base-config
+  image: alpine:3.20
+  environment:
+    BASE_PORT: "8000"
+
+services:
+  http:
+    <<: *base-config
+    ports:
+      - "8080:8080"
+  metrics:
+    <<: *base-config
+    ports:
+      - "8090:8090"

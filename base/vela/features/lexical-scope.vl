@@ -1,0 +1,10 @@
+base = 10
+
+def addBase(x: int) -> int:
+    return x + base
+
+def caller() -> int:
+    base = 100
+    return addBase(5)
+
+print(caller())

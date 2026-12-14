@@ -1,0 +1,17 @@
+{
+  "schema_version": "x07.x07ast@0.4.0",
+  "kind": "entry",
+  "module_id": "main",
+  "imports": [],
+  "decls": [
+    { "kind": "enum", "name": "main.TrafficLight", "variants": ["Red", "Yellow", "Green"] },
+    {
+      "kind": "defn",
+      "name": "main.next_light",
+      "params": [{ "name": "light", "ty": "main.TrafficLight" }],
+      "result": "main.TrafficLight",
+      "body": ["match", "light", ["Red", "main.TrafficLight.Green"], ["Yellow", "main.TrafficLight.Red"], ["Green", "main.TrafficLight.Yellow"]]
+    }
+  ],
+  "solve": ["main.next_light", "main.TrafficLight.Yellow"]
+}

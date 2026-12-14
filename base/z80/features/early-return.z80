@@ -1,0 +1,9 @@
+; Input: HL = array of bytes, B = length; Output: A = first even or 0xFF (-1)
+first_even:
+    ld a, (hl)
+    bit 0, a
+    ret z               ; early return on first even match
+    inc hl
+    djnz first_even
+    ld a, 0xFF          ; -1 when none found
+    ret

@@ -1,0 +1,12 @@
+BEGIN "by_value"
+  INTEGER PROCEDURE addTenLocally(INTEGER amount);
+  BEGIN
+    amount <- amount + 10;
+    RETURN(amount);
+  END;
+
+  INTEGER price, updated;
+  price <- 50;
+  updated <- addTenLocally(price);
+  PRINT("returned=", updated, " price=", price, '15&'12);
+END "by_value";

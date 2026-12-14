@@ -1,0 +1,10 @@
+import CompactStandardLibrary;
+
+export ledger values: Vector<3, Uint<64>>;
+
+export circuit sumAndUpdate(): Uint<64> {
+  const snapshot: Vector<3, Uint<64>> = values;
+  const sum: Uint<64> = (snapshot[0] + snapshot[1] + snapshot[2]) as Uint<64>;
+  values = [snapshot[0], snapshot[1], (snapshot[2] + 1) as Uint<64>];
+  return sum;
+}

@@ -1,0 +1,13 @@
+-- Penrose optimizes Style objectives using built-in reverse-mode autodiff
+canvas {
+  width = 300
+  height = 200
+}
+
+forall Curve c {
+  x = ?
+  fx = x * x * x + 2.0 * x
+  slope = 3.0 * x * x + 2.0
+  ensure equal(x, 3.0)
+  encourage minimal(sqr(fx - 33.0))
+}

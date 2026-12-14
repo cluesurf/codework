@@ -1,0 +1,4 @@
+Axiom: For all natural numbers n and m, if eq : n = m and v : Vec n Int then transport(eq, v) : Vec m Int.
+
+Theorem: For all n, m : Nat, eq : n = m, and v : Vec n Int, length(transport(eq, v)) = m.
+Proof: Rewrite n to m along eq.

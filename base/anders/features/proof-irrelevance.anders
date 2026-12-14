@@ -1,0 +1,5 @@
+module proof_irrelevance where
+
+-- Any two proofs of a strict proposition P : Prop are definitionally equal
+def proofIrrel (P : Prop) (p1 p2 : P) : Path P p1 p2 :=
+  <i> p1

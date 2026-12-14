@@ -1,0 +1,8 @@
+node binding_demo(step: bool) returns (next_val, counter: int);
+var base: int;
+let
+  base = 10;
+  next_val = base + 5;
+  -- Stateful evolution uses explicit pre() feedback rather than reassignment
+  counter = 0 -> if step then pre(counter) + 1 else pre(counter);
+tel

@@ -1,0 +1,9 @@
+// Propagate a first-class #DIV/0! error value through outer arithmetic
+fn safeRatioPlusFive(divisor) {
+  let quotient = if (divisor == 0) { error("#DIV/0!") } else { 10 / divisor }
+  if (isError(quotient)) { quotient } else { quotient + 5 }
+}
+{
+  valid: safeRatioPlusFive(5),
+  failed: safeRatioPlusFive(0)
+}

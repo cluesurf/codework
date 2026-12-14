@@ -1,0 +1,19 @@
+Option Public
+Option Declare
+Class BankAccount
+  Public owner As String
+  Public balance As Double
+  Sub New(ByVal ownerName As String, ByVal initial As Double)
+    Me.owner = ownerName
+    Me.balance = initial
+  End Sub
+  Public Function Deposit(ByVal amount As Double) As Double
+    Me.balance = Me.balance + amount
+    Deposit = Me.balance
+  End Function
+End Class
+Sub Initialize
+  Dim ada As New BankAccount("Ada", 100)
+  Dim lin As New BankAccount("Lin", 100)
+  Print Cstr(ada.Deposit(50)) & ", " & Cstr(lin.balance)
+End Sub

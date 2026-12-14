@@ -1,0 +1,14 @@
+// LabVIEW OOP Dynamic Dispatch VIs (.lvclass inheritance)
+Class Animal {
+    DynamicDispatch Method sound(Animal self) -> String { return "..."; }
+}
+Class Dog inherits Animal {
+    Override Method sound(Dog self) -> String { return "woof"; }
+}
+Class Cat inherits Animal {
+    Override Method sound(Cat self) -> String { return "meow"; }
+}
+
+Animal[] pets = [New(Dog), New(Cat)];
+ForLoop (auto-index pet in pets) { String s = pet.sound(); } -> sounds;
+// sounds = ["woof", "meow"]

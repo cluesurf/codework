@@ -1,0 +1,7 @@
+# Native set literal { ... } deduplicates members; fold deduplicates strings
+DEFINE
+    tagSet == {0 1 0 2};
+    dedup == [] [dupd dup rolldown in [pop] [swons] branch] fold .
+
+tagSet size .
+["red" "blue" "red" "green"] dedup size .

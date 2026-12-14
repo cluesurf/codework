@@ -1,0 +1,6 @@
+// Prefix operator-before-operand eliminates precedence ambiguity
+: computeScaled a:i64 b:i64 c:i64 -> i64
+    * + $ ^2 $ ^1 $ ^0
+
+: main
+    @ computeScaled 3 4 5

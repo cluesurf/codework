@@ -1,0 +1,11 @@
+base = 10
+
+rule add_base
+  command = expr $x + $base > $out
+
+build shadowed.txt: add_base
+  x = 5
+  base = 100
+
+build outer_scope.txt: add_base
+  x = 5

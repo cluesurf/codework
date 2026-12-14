@@ -1,0 +1,10 @@
+#include "Halide.h"
+using namespace Halide;
+
+void cross_compile_hello() {
+    Var x("x");
+    Func hello("hello");
+    hello(x) = print(x, "Hello, Ada!");
+    hello.compile_to_object("hello_linux.o", {}, "hello", Target("x86-64-linux"));
+    hello.compile_to_object("hello_macos.o", {}, "hello", Target("arm-64-osx"));
+}

@@ -1,0 +1,7 @@
+procedure InspectChars(var letterCode, omegaCode: SignedInt) =
+begin
+  const letter: Char := 'A'
+  const omega: Char := 'Ω'
+  letterCode := Ord(letter)
+  omegaCode := Ord(omega)
+end InspectChars

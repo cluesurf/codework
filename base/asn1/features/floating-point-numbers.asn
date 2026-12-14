@@ -1,0 +1,15 @@
+FloatingPointModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+  CircleMeasurement ::= SEQUENCE {
+    radius   REAL,
+    area     REAL,
+    overflow REAL,
+    invalid  REAL
+  }
+
+  sampleCircle CircleMeasurement ::= {
+    radius   { mantissa 25, base 10, exponent -1 },
+    area     { mantissa 19634954084936208, base 10, exponent -15 },
+    overflow PLUS-INFINITY,
+    invalid  NOT-A-NUMBER
+  }
+END

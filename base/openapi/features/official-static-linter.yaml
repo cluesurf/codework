@@ -1,0 +1,19 @@
+openapi: 3.1.0
+info:
+  title: Lint-Clean API
+  description: Validated by Spectral and Redocly OpenAPI linters.
+  version: 1.0.0
+  contact:
+    name: API Team
+paths:
+  /health:
+    get:
+      operationId: checkHealth
+      summary: Check service health
+      description: Returns current service readiness.
+      responses:
+        "200":
+          description: Service is ready
+          content:
+            application/json:
+              schema: { type: boolean, example: true }

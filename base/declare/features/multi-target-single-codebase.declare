@@ -1,0 +1,11 @@
+// Compiles one Declare tree to DOM, Canvas, WebGPU, or native macOS
+App [
+    width = 260,
+    height = 64,
+
+    greet(name: string): string {
+        return "Hello, " + name + "!"
+    },
+
+    Text [ x = center, y = center, text = { greet("Ada") } ]
+]

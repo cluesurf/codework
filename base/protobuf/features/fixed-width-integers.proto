@@ -1,0 +1,9 @@
+syntax = "proto3";
+package integers.v1;
+
+message WidthSample {
+  int32 small = 1;
+  uint32 port = 2;
+  sfixed64 counter = 3;
+  fixed32 checksum = 4;
+}

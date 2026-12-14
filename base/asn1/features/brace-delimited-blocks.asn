@@ -1,0 +1,20 @@
+ClampBoundsModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+  ClampRequest ::= SEQUENCE {
+    value INTEGER,
+    bounds SEQUENCE {
+      low  INTEGER,
+      high INTEGER
+    }
+  }
+
+  ClampOutcome ::= CHOICE {
+    clampedLow  INTEGER,
+    clampedHigh INTEGER,
+    inRange     INTEGER
+  }
+
+  sampleClamp ClampRequest ::= {
+    value 12,
+    bounds { low 0, high 10 }
+  }
+END

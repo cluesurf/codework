@@ -1,0 +1,17 @@
+Public Function Process(ok1 As Boolean, ok2 As Boolean) As String
+  Dim status As String = "done"
+  If Not ok1 Then
+    status = "failed-1"
+    Goto Cleanup
+  Endif
+  If Not ok2 Then
+    status = "failed-2"
+    Goto Cleanup
+  Endif
+Cleanup:
+  Return status & ":cleaned"
+End
+
+Public Sub Main()
+  Print Process(True, False)
+End

@@ -1,0 +1,16 @@
+MODULE step_five
+DEFINE
+  delta := 5;
+
+MODULE make_counter(step)
+VAR
+  value : 0..50;
+ASSIGN
+  init(value) := 10;
+  next(value) := value + step.delta <= 50 ? value + step.delta : value;
+
+MODULE main
+VAR
+  step    : step_five;
+  counter : make_counter(step);
+SPEC AX (counter.value = 15)

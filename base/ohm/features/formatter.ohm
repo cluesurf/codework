@@ -1,0 +1,7 @@
+// Canonically formatted Ohm grammar with aligned alternatives and case labels
+GreetFormatter {
+  Call
+    = "greet" "(" Name ")"  -- greetCall
+    | "hello"               -- shortHello
+  Name = "\"" letter+ "\""
+}

@@ -1,0 +1,8 @@
+fn main()
+{
+    isReady = true
+    hasError = false
+    canRun = isReady && !hasError
+    blocked = !isReady || hasError
+    print("${canRun} ${blocked}")
+}

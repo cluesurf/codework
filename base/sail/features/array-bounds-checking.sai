@@ -1,0 +1,9 @@
+BEGIN "bounds"
+  INTEGER PROCEDURE readAt(INTEGER ARRAY nums; INTEGER idx);
+    RETURN(nums[idx]);
+
+  PRESET_WITH 10, 20, 30;
+  INTEGER ARRAY nums[0:2];
+  PRINT(readAt(nums, 2), '15&'12);
+  ! readAt(nums, 5) triggers SAIL's runtime subscript bounds error;
+END "bounds";

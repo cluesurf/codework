@@ -1,0 +1,12 @@
+Public Function Halvings(n As Integer) As Integer
+  Dim steps As Integer = 0
+  While n > 1
+    n = n \ 2
+    steps += 1
+  Wend
+  Return steps
+End
+
+Public Sub Main()
+  Print Halvings(1); Halvings(16)
+End

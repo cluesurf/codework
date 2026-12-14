@@ -1,0 +1,8 @@
+classifyScore score = case score of
+  100 = "perfect";
+  n   = "strong"  if n >= 80 && n <= 99;
+  n   = "passing" if n >= 60 && n <= 79;
+  _   = "retry";
+end;
+
+let grades = map classifyScore [100, 88, 65, 42];

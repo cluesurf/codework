@@ -1,0 +1,9 @@
+* Quoted String with Escapes
+#+NAME: greeting
+#+BEGIN_SRC emacs-lisp
+(let ((greeting "Hello, \"world\"\n"))
+  (list greeting (length greeting) (eq (aref greeting (1- (length greeting))) ?\n)))
+#+END_SRC
+
+#+RESULTS: greeting
+| Hello, "world" | 15 | t |

@@ -1,0 +1,10 @@
+namespace tooling
+
+// Hovering greet in a Poplar LSP editor reports: fun greet(name: str) -> str
+fun greet(name: str) -> str:
+    return "Hello, {{name}}!"
+
+mcfun main:
+    // Go-to-definition on greet jumps directly to the declaration above
+    var line = greet("Ada")
+    /tellraw @a {{text(line)}}

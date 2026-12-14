@@ -1,0 +1,7 @@
+take 0 xs = []
+take n [] = []
+take n (x:xs) = x : take (n - 1) xs
+
+naturals = [1..]
+evens = [n; n <- naturals; n % 2 = 0]
+firstFour = take 4 evens

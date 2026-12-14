@@ -1,0 +1,10 @@
+type BoolChecks is Boolean
+  opns
+    isReady, hasError, canRun, isBlocked : -> Bool
+  eqns ofsort Bool
+    isReady = true;
+    hasError = false;
+    canRun = isReady and not(hasError);
+    isBlocked = not(isReady) or hasError;
+endtype
+(* Bool is strictly disjoint from Nat; 1 cannot be used where Bool is required *)

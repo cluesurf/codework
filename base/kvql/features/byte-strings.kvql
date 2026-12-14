@@ -1,0 +1,6 @@
+PUT "magic" = x'504E470A';
+SELECT
+  value AS magic,
+  OCTET_LENGTH(value) AS byte_count
+FROM kv
+WHERE key = "magic";

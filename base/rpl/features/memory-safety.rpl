@@ -1,0 +1,7 @@
+@ Stack values are managed safely without raw pointers or manual free
+<<
+  [ 10 20 30 ] 'VEC' STO
+  VEC DUP OBJ-> DROP + + @ non-mutating sum: 60
+  SWAP 4 40 PUT          @ safe bounds-checked update on copy
+>>
+EVAL

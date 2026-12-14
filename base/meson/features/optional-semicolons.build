@@ -1,0 +1,7 @@
+# Meson statements terminate at newlines with no semicolons required
+a = 4
+b = 5
+left = a + 1
+right = b + 1
+sum_pair = left + right
+assert(sum_pair == 11)

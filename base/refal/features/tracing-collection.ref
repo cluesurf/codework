@@ -1,0 +1,10 @@
+$ENTRY Go {
+    , (Head (Middle (Tail))) : t.LiveChain
+    , <DropOrphan (OrphanA OrphanB)> : e.Empty
+    = <Prout t.LiveChain>;
+}
+
+/* Unreferenced expressions returned empty are reclaimed by Refal GC */
+DropOrphan {
+    t.Orphan = ;
+}

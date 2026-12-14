@@ -1,0 +1,5 @@
+|| Every SASL function is referentially transparent with no side effects
+def squareSum a b = a * a + b * b
+
+|| Identical arguments always reduce to the exact same value
+(squareSum 3 4, squareSum 3 4 = 25) ?

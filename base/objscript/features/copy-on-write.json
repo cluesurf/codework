@@ -1,0 +1,11 @@
+{
+  "objscript": "0.2",
+  "description": "Value-semantic copy shares backing storage until copy[0] is written",
+  "returns": "json",
+  "body": [
+    { "let": "original", "value": [10, 20, 30] },
+    { "let": "copy", "mut": true, "value": { "ref": "original" } },
+    { "set": "copy", "value": { "call": "list/set", "args": { "list": { "ref": "copy" }, "index": 0, "value": 99 } } },
+    { "return": { "obj": { "original": { "ref": "original" }, "copy": { "ref": "copy" } } } }
+  ]
+}

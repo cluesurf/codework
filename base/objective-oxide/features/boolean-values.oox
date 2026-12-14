@@ -1,0 +1,9 @@
+fn main() {
+    let isReady: Bool = true;
+    let hasError: Bool = false;
+    let canProceed: Bool = isReady && !hasError;
+    let blocked: Bool = !isReady || hasError;
+    // Integer 1 cannot substitute for Bool in conditions
+    println(canProceed);
+    println(blocked);
+}

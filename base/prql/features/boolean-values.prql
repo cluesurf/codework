@@ -1,0 +1,9 @@
+let is_ready = true
+let has_error = false
+
+from [{
+  ready_ok = is_ready && !has_error,
+  not_ready = !is_ready || has_error,
+  explicit_bool = (1 != 0) && is_ready,
+}]
+select { ready_ok, not_ready, explicit_bool }

@@ -1,0 +1,8 @@
+// Immutable slice borrow followed by owned mutation syntax
+BorrowFlow {
+  Program = BorrowSum MutateOwned
+  BorrowSum = "sum" "(" "&" ident ")"
+  MutateOwned = ident "." "push" "(" number ")"
+  ident = letter alnum*
+  number = digit+
+}

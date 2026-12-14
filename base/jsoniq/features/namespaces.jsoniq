@@ -1,0 +1,14 @@
+(: Distinct XML/JSONiq namespaces allow csv:format and tsv:format to coexist :)
+declare namespace csv = "http://example.com/csv";
+declare namespace tsv = "http://example.com/tsv";
+
+declare function csv:format($items as string*) as string {
+  string-join($items, ",")
+};
+
+declare function tsv:format($items as string*) as string {
+  string-join($items, "\t")
+};
+
+let $row := ("Ada", "Eng", "140")
+return { "csv": csv:format($row), "tsv": tsv:format($row) }

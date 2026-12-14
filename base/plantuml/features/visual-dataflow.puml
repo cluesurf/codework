@@ -1,0 +1,15 @@
+@startuml
+left to right direction
+card "a = 6" as A
+card "b = 4" as B
+component "Add (10)" as Add
+component "Multiply (24)" as Mul
+component "Subtract (14)" as Sub
+
+A --> Add
+B --> Add
+A --> Mul
+B --> Mul
+Mul --> Sub : 24
+Add --> Sub : 10
+@enduml

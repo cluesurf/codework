@@ -1,0 +1,13 @@
+// Tagged Ok and Err branches for ports 1..65535 without throwing
+PortResult {
+  ParsePort
+    = ValidPort end  -- ok
+    | (~end any)*    -- err
+  ValidPort
+    = "6553" "0".."5"
+    | "655" "0".."2" digit
+    | "65" "0".."4" digit digit
+    | "6" "0".."4" digit digit digit
+    | "1".."5" digit digit digit digit
+    | "1".."9" digit? digit? digit?
+}

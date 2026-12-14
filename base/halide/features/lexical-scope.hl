@@ -1,0 +1,13 @@
+#include "Halide.h"
+using namespace Halide;
+
+const int base = 10;
+
+Expr addBase(Expr x) {
+    return x + base;
+}
+
+Expr caller() {
+    int base = 100;
+    return addBase(5); // resolves enclosing base = 10 -> 15
+}

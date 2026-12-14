@@ -1,0 +1,4 @@
+; doubleValue(n): doubles 64-bit integer argument in rdi
+0000: 48 89 f8       ; mov rax, rdi          ; copy input n
+0003: 48 01 c0       ; add rax, rax          ; multiply n by 2
+0006: c3             ; ret                   ; return 2 * n in rax

@@ -1,0 +1,10 @@
+0010 PRINT halvings(1); " "; halvings(16)
+0020 END
+0030 FUNC halvings(n) CLOSED
+0040   steps := 0
+0050   WHILE n > 1 DO
+0060     n := n DIV 2
+0070     steps := steps + 1
+0080   ENDWHILE
+0090   RETURN steps
+0100 ENDFUNC halvings

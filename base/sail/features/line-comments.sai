@@ -1,0 +1,9 @@
+BEGIN "comments"
+  ! Multiplies an integer argument by two;
+  INTEGER PROCEDURE doubleValue(INTEGER n);
+  BEGIN
+    RETURN(n * 2); ! returns 2 * n;
+  END;
+
+  PRINT(doubleValue(21), '15&'12);
+END "comments";

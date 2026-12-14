@@ -1,0 +1,11 @@
+type Signal
+type Op
+predicate Wire(Signal, Op)
+
+forall Signal a; Signal b; Op add; Op mul; Op sub
+where Wire(a, add); Wire(b, add); Wire(a, mul); Wire(b, mul) {
+  shape e1 = Line { start : a.icon.center, end : add.icon.center }
+  shape e2 = Line { start : b.icon.center, end : mul.icon.center }
+  ensure lessThan(a.icon.center[0], add.icon.center[0])
+  ensure lessThan(add.icon.center[0], sub.icon.center[0])
+}

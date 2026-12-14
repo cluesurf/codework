@@ -1,0 +1,16 @@
+program first_class_functions_demo;
+    ops := [routine add_one, routine square];
+    value := 3;
+    for fn in ops loop
+        value := call(fn, value);
+    end loop;
+    print(value);  $ prints 16
+
+    proc add_one(x);
+        return x + 1;
+    end proc add_one;
+
+    proc square(x);
+        return x * x;
+    end proc square;
+end program first_class_functions_demo;

@@ -1,0 +1,14 @@
+Option Public
+Option Declare
+
+Function CircleArea(ByVal radius As Double) As Double
+  CircleArea = 3.141592653589793# * radius * radius
+End Function
+
+Sub Initialize
+  Print CircleArea(2.5) ' 19.6349540849362
+  On Error Resume Next
+  Dim infVal As Double
+  infVal = 1.0 / 0.0
+  Print "Div-by-zero error code: " & Cstr(Err)
+End Sub

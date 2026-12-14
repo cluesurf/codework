@@ -1,0 +1,16 @@
+{
+  "@context": {
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "ex": "https://example.org/vocab#",
+    "isReady": { "@id": "ex:isReady", "@type": "xsd:boolean" },
+    "hasError": { "@id": "ex:hasError", "@type": "xsd:boolean" },
+    "readyAndNoError": { "@id": "ex:readyAndNoError", "@type": "xsd:boolean" },
+    "notReadyOrError": { "@id": "ex:notReadyOrError", "@type": "xsd:boolean" },
+    "numericFlag": { "@id": "ex:numericFlag", "@type": "xsd:integer" }
+  },
+  "isReady": true,
+  "hasError": false,
+  "readyAndNoError": true,
+  "notReadyOrError": false,
+  "numericFlag": 1
+}

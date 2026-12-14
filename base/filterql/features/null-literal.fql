@@ -1,0 +1,4 @@
+// Dedicated null literal distinct from empty string and zero
+(nickname == null ? "guest" : nickname) == "guest"
+  and nickname != ""
+  and nickname != 0

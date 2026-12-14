@@ -1,0 +1,5 @@
+-- Epigram exposes no ambient clock, filesystem, or environment primitives
+let normalizeName (s : String) : String
+  normalizeName s => trimSpaces s
+
+-- Calling normalizeName " Ada " is guaranteed deterministic and side-effect free

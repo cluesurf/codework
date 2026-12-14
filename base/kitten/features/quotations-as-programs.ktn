@@ -1,0 +1,5 @@
+define run_transform (Int32, (Int32 -> Int32) -> Int32):
+  call
+
+define main (-> +IO):
+  6 { 2 (*) 1 (+) } run_transform show say

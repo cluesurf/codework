@@ -1,0 +1,9 @@
+; Set cell 0 to 6 via six r' increments
+r'r'r'r'r'r'
+; Multiply into cell 1 by 11 using a structured tape loop
+(
+  Rr'r'r'r'r'r'r'r'r'r'r'L
+  r'
+)
+; Advance head to cell 1 holding the accumulated symbol
+R

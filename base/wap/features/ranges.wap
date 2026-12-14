@@ -1,0 +1,7 @@
+// Stepped numeric range from 2 through 10 by 2 sums to 30
+total = 0
+for n in 2..10 step 2 {
+  total += n
+}
+
+assert total == 30

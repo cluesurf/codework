@@ -1,0 +1,17 @@
+type Book {
+  title: String!
+  pages: Int!
+  summary: String!
+}
+
+type Query {
+  book(title: String!, pages: Int!): Book!
+}
+
+query BookSummary {
+  book(title: "SICP", pages: 657) {
+    title
+    pages
+    summary
+  }
+}

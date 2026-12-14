@@ -1,0 +1,5 @@
+let parityLabel (n : Nat) : String
+  parityLabel n | isEven n <= case (isEven n) {
+    parityLabel n | true => "even"
+    parityLabel n | false => "odd"
+  }

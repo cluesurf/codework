@@ -1,0 +1,10 @@
+// Run `eslint` with eslint-plugin-marko to flag unused `temp` and `flag === true`
+static function checkFlag(flag) {
+  const temp = 5;
+  if (flag === true) {
+    return "enabled";
+  }
+  return "disabled";
+}
+
+<p>${checkFlag(true)}</p>

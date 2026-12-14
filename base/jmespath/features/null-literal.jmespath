@@ -1,0 +1,6 @@
+{
+  nickname: `null`,
+  when_null: not_null(`null`, 'guest'),
+  when_empty: not_null('', 'guest'),
+  when_zero: not_null(`0`, 'guest')
+}

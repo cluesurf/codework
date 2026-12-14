@@ -1,0 +1,14 @@
+declaration scope WorkerConfig:
+  input override_workers content integer
+  input has_override content boolean
+  output workers content integer
+
+scope WorkerConfig:
+  label default_workers
+  definition workers equals 4
+
+  # Stricter rule overrides default 4 with 16 when active
+  exception default_workers
+  definition workers under condition
+    has_override and override_workers > 0
+  consequence equals override_workers

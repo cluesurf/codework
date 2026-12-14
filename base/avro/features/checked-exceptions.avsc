@@ -1,0 +1,18 @@
+{
+  "protocol": "NetConfig",
+  "namespace": "net",
+  "types": [
+    {
+      "type": "error",
+      "name": "InvalidPortError",
+      "fields": [{ "name": "reason", "type": "string" }]
+    }
+  ],
+  "messages": {
+    "readPort": {
+      "request": [{ "name": "text", "type": "string" }],
+      "response": "int",
+      "errors": ["InvalidPortError"]
+    }
+  }
+}

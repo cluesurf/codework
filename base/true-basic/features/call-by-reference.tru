@@ -1,0 +1,12 @@
+! SUB parameters are passed by reference in True BASIC
+LET alpha = 10
+LET beta = 25
+CALL swapValues(alpha, beta)
+PRINT alpha; beta
+END
+
+EXTERNAL SUB swapValues(left, right)
+  LET temp = left
+  LET left = right
+  LET right = temp
+END SUB

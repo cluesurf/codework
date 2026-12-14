@@ -1,0 +1,11 @@
+sequenceDiagram
+    participant Caller
+    participant Classifier as classifySign(n)
+    Caller->>Classifier: classifySign(n)
+    alt n > 0
+        Classifier-->>Caller: "positive"
+    else n < 0
+        Classifier-->>Caller: "negative"
+    else n == 0
+        Classifier-->>Caller: "zero"
+    end

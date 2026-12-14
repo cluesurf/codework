@@ -1,0 +1,10 @@
+module records where
+
+record Book : U :=
+  title : String
+  pages : Nat
+
+def sicp : Book := record (title := "SICP") (pages := 657)
+
+def summary (b : Book) : String :=
+  concat b.title (concat " (" (concat (showNat b.pages) " pages)"))

@@ -1,0 +1,8 @@
+// Curly braces delimit the grammar definition and its scoped rules
+ClampGrammar {
+  ClampCall = "clamp" "(" Value "," Low "," High ")"
+  Value = number
+  Low = number
+  High = number
+  number = "-"? digit+
+}

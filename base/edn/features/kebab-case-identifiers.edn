@@ -1,0 +1,5 @@
+;; Hyphenated symbols lex as single identifiers distinct from minus
+{:function compute-net-total
+ :params [gross-amount discount-amount]
+ :body (- gross-amount discount-amount)
+ :example {:gross-amount 120 :discount-amount 25 :net-total 95}}

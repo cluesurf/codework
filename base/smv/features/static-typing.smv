@@ -1,0 +1,12 @@
+MODULE main
+VAR
+  unit_price : 0..100;
+  quantity   : 0..100;
+DEFINE
+  line_total := unit_price * quantity;
+ASSIGN
+  init(unit_price) := 15;
+  init(quantity)   := 3;
+  next(unit_price) := unit_price;
+  next(quantity)   := quantity;
+SPEC AG (line_total = 45)

@@ -1,0 +1,6 @@
+const allowedRoles = ["admin", "editor", "viewer"];
+
+const isAllowedRole = role => allowedRoles.includes(role);
+const checkAdmin = isAllowedRole("admin"); // true
+const checkGuest = isAllowedRole("guest"); // false
+$$.filter({ role: { $in: allowedRoles } });

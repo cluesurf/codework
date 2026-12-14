@@ -1,0 +1,31 @@
+extern _malloc
+extern _free
+
+; Allocate 4 bytes [5, 10, 15, 20], sum to 50, free block, clear pointer
+sum_and_free:
+    ld hl, 4
+    call _malloc
+    ld (buf_ptr), hl
+    ld (hl), 5
+    inc hl
+    ld (hl), 10
+    inc hl
+    ld (hl), 15
+    inc hl
+    ld (hl), 20
+    ld hl, (buf_ptr)
+    ld b, 4
+    xor a
+sum_loop:
+    add a, (hl)
+    inc hl
+    djnz sum_loop       ; A = 50
+    push af
+    ld hl, (buf_ptr)
+    call _free
+    ld hl, 0
+    ld (buf_ptr), hl
+    pop af
+    ret
+
+buf_ptr: dw 0

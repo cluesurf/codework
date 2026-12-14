@@ -1,0 +1,13 @@
+type GenericList is
+  formalsorts Elem
+  sorts List
+  opns
+    nil : -> List
+    cons : Elem, List -> List
+    firstOrDefault : List, Elem -> Elem
+  eqns forall x, fallback : Elem, xs : List ofsort Elem
+    firstOrDefault(nil, fallback) = fallback;
+    firstOrDefault(cons(x, xs), fallback) = x;
+endtype
+type IntList is GenericList actualizedby Integer using sortnames Int for Elem endtype
+type StrList is GenericList actualizedby String using sortnames String for Elem endtype

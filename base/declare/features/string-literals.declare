@@ -1,0 +1,8 @@
+View GreetingLiteral [
+    width = 280,
+    height = 48,
+    greeting: string = "Hello, \"world\"\n",
+    endsWithLf: boolean = { greeting.endsWith("\n") },
+
+    Text [ x = center, y = center, text = { `${greeting.trim()} (${endsWithLf})` } ]
+]

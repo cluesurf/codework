@@ -1,0 +1,13 @@
+BoundedScoreModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+  Percentage ::= INTEGER (0..100)
+
+  ScaleScoreRequest ::= SEQUENCE {
+    percent Percentage,
+    scaled  INTEGER (0..1000)
+  }
+
+  passingScore ScaleScoreRequest ::= {
+    percent 85,
+    scaled  850
+  }
+END

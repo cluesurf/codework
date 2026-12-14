@@ -1,0 +1,7 @@
+\begin{zed}
+  people == \{ (1, "Ada", 10), (2, "Ben", 20), (3, "Cam", 10) \} \\
+  departments == \{ 10 \mapsto "Eng", 20 \mapsto "Ops" \} \\
+  joined == \{ id : \nat; name : STRING; d : \nat |
+    (id, name, d) \in people \land d \in \dom departments @
+    id \mapsto (name, departments(d)) \}
+\end{zed}

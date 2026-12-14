@@ -1,0 +1,10 @@
+// LabVIEW G Bounded Queue (capacity = 2) for sequential non-blocking sends
+QueueRef(I32) q = ObtainQueue(I32, maxQueueSize = 2);
+
+EnqueueElement(q, 10);
+EnqueueElement(q, 20);
+
+I32 first  = DequeueElement(q); // 10
+I32 second = DequeueElement(q); // 20
+ReleaseQueue(q);
+Indicator(I32[]) received = [first, second]; // [10, 20]

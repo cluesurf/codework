@@ -1,0 +1,14 @@
+/* CSS folds property names and HTML type selectors case-insensitively */
+TotalCount {
+  COUNTER-RESET: total 0;
+  DISPLAY: block;
+}
+
+totalcount {
+  counter-increment: total 1;
+}
+
+TOTALCOUNT::after {
+  Counter-Increment: total 1;
+  CONTENT: counter(total);
+}

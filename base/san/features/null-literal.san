@@ -1,0 +1,11 @@
+dec nickname = null
+
+func display_name(name) {
+    if (name == null) {
+        return "guest"
+    }
+    return name
+}
+
+stdout(display_name(nickname))
+stdout(display_name(""))

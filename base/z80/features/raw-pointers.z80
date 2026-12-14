@@ -1,0 +1,8 @@
+; Modify count directly through raw pointer in HL
+mutate_via_ptr:
+    ld hl, count        ; HL = &count
+    ld (hl), 25         ; *ptr = 25
+    ld a, (count)       ; A = 25
+    ret
+
+count: db 10

@@ -1,0 +1,13 @@
+BlockScopeDemo: PROGRAM =
+BEGIN
+  ShadowTest: PUBLIC PROCEDURE RETURNS [innerTotal, outerTotal: INTEGER] =
+  BEGIN
+    total: INTEGER <- 10;
+    BEGIN
+      total: INTEGER <- 25;
+      innerTotal <- total;
+    END;
+    outerTotal <- total;
+    RETURN [innerTotal, outerTotal]; -- (25, 10)
+  END;
+END.

@@ -1,0 +1,14 @@
+declaration add content integer
+  depends on
+    a content integer,
+    b content integer
+  equals a + b
+
+#[test]
+declaration scope TestAdd:
+  output result content integer
+
+scope TestAdd:
+  # Executed directly by `clerk test` with zero external framework
+  definition result equals add of (2, 3)
+  assertion result = 5

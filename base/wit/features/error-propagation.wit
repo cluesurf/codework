@@ -1,0 +1,13 @@
+package example:net@0.1.0;
+
+interface port-validator {
+  variant port-error {
+    invalid-syntax(string),
+    out-of-range(u32),
+    privileged-port(u16),
+  }
+
+  parse-port: func(raw: string) -> result<u16, port-error>;
+  check-privileged: func(port: u16) -> result<u16, port-error>;
+  open-port: func(raw: string) -> result<u16, port-error>;
+}

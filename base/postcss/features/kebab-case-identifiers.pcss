@@ -1,0 +1,11 @@
+/* Hyphenated kebab-case identifiers are single tokens; subtraction needs spaces */
+@define-mixin compute-net-total $gross-amount, $discount-amount {
+  --gross-amount: $gross-amount;
+  --discount-amount: $discount-amount;
+  --net-total: calc(var(--gross-amount) - var(--discount-amount));
+}
+
+.invoice-summary {
+  @mixin compute-net-total 120, 25;
+  counter-reset: net var(--net-total);
+}

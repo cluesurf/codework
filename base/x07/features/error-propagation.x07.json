@@ -1,0 +1,12 @@
+{
+  "schema_version": "x07.x07ast@0.4.0",
+  "kind": "entry",
+  "module_id": "main",
+  "imports": ["std.int", "std.result"],
+  "decls": [
+    { "kind": "defn", "name": "main.parse_port", "params": [{ "name": "raw", "ty": "str" }], "result": "result<i32, str>", "body": ["std.int.parse", "raw"] },
+    { "kind": "defn", "name": "main.check_privileged", "params": [{ "name": "port", "ty": "i32" }], "result": "result<i32, str>", "body": ["if", ["<", "port", 1024], ["result.err", "privileged port"], ["result.ok", "port"]] },
+    { "kind": "defn", "name": "main.validate_port", "params": [{ "name": "raw", "ty": "str" }], "result": "result<i32, str>", "body": ["begin", ["let", "port", ["try", ["main.parse_port", "raw"]]], ["main.check_privileged", "port"]] }
+  ],
+  "solve": ["main.validate_port", "8080"]
+}

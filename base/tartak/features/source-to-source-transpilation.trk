@@ -1,0 +1,5 @@
+// Compiles directly to TypeScript type-level definitions
+fn greet(name: string): string =
+  "Hello, " + name + "!"
+
+type Emitted = Greet<"Ada">

@@ -1,0 +1,11 @@
+#include "Halide.h"
+using namespace Halide;
+
+int64_t jit_sum_100k() {
+    RDom r(1, 100000);
+    Func total("total");
+    total() = sum(cast<int64_t>(r));
+    total.compile_jit();
+    Buffer<int64_t> out = total.realize();
+    return out(); // 5000050000
+}

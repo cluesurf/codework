@@ -1,0 +1,13 @@
+let departments = datatable(departmentId: long, departmentName: string)[
+    10, "Eng",
+    20, "Ops",
+    30, "Legal"
+];
+let people = datatable(id: long, name: string, departmentId: long)[
+    1, "Ada", 10,
+    2, "Ben", 20
+];
+departments
+| join kind=leftouter people on departmentId
+| order by departmentId asc
+| project departmentName, employeeName = name

@@ -1,0 +1,9 @@
+dtmc
+
+module score_tracker
+  step  : [0..2] init 0;
+  score : [0..100] init 10;
+
+  [] step = 0 -> (score' = score + 15) & (step' = 1);
+  [] step = 1 -> (score' = 40) & (step' = 2);
+endmodule

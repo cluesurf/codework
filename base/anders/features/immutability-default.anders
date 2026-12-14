@@ -1,0 +1,8 @@
+module immutability_default where
+
+def base : Nat := 10
+def next : Nat := add base 5
+
+-- Pure state transition produces updated counter without mutation
+def step (counter : Nat) : Nat := succ counter
+def counterTwo : Nat := step (step zero)

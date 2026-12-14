@@ -1,0 +1,11 @@
+{% assign n = -7 %}
+{% capture sign %}
+  {% if n > 0 %}
+    positive
+  {% elsif n < 0 %}
+    negative
+  {% else %}
+    zero
+  {% endif %}
+{% endcapture %}
+{{ sign | strip }}

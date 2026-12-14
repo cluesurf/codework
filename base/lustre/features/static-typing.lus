@@ -1,0 +1,9 @@
+function line_total(unit_price: int; quantity: int) returns (total: int);
+let
+  total = unit_price * quantity;
+tel
+
+node main() returns (result: int);
+let
+  result = line_total(15, 3); -- 45; mismatched types fail compilation
+tel

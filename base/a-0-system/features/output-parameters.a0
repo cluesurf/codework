@@ -1,0 +1,6 @@
+; Subroutine 040 parses text at ARG into port (first RES) and ok flag (second RES)
+; Parse "8080" at 0100 -> port (0101) = 8080, ok (0102) = 1
+SUB 040  ARG 0100  RES 0101  RES 0102
+; Parse "abc" at 0103 -> port (0104) = 0, ok (0105) = 0
+SUB 040  ARG 0103  RES 0104  RES 0105
+END 000

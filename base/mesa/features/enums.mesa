@@ -1,0 +1,13 @@
+EnumDemo: PROGRAM =
+BEGIN
+  TrafficLight: TYPE = {red, yellow, green};
+
+  NextLight: PUBLIC PROCEDURE [light: TrafficLight] RETURNS [TrafficLight] =
+  BEGIN
+    RETURN [SELECT light FROM
+      red => green,
+      green => yellow,
+      yellow => red,
+    ENDCASE];
+  END;
+END.

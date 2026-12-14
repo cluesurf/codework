@@ -1,0 +1,13 @@
+This specification defines a greeting function in literate Z.
+Only paragraphs inside formal Z environments are typechecked.
+
+\begin{axdef}
+  greet : STRING \fun STRING
+\where
+  \forall name : STRING @
+    greet(name) = "Hello, " \cat name \cat "!"
+\end{axdef}
+
+\begin{zed}
+  adaGreeting == greet("Ada")
+\end{zed}

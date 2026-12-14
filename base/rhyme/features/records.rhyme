@@ -1,0 +1,7 @@
+// Immutable Book record with named field access
+record Book {
+  title: string,
+  pages: int
+}
+let book = Book { title: "SICP", pages: 657 }
+book.title + " (" + string(book.pages) + " pages)"

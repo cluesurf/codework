@@ -1,0 +1,7 @@
+// Conditional expression directly produces the bound string value
+: parityLabel n:i64 -> str
+    = label ? == % $ ^0 2 0 "even" "odd"
+    > label
+
+: main
+    @ parityLabel 4

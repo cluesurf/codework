@@ -1,0 +1,19 @@
+-- Sather iterators (`!`) act as first-class coroutine generators via `yield`
+class FIB_DEMO is
+   fibonacci!: INT is
+      a: INT := 0;
+      b: INT := 1;
+      loop
+         yield a;
+         next: INT := a + b;
+         a := b;
+         b := next;
+      end;
+   end;
+
+   main is
+      loop
+         #OUT + 6.times! + ": " + fibonacci! + "\n";
+      end;
+   end;
+end;

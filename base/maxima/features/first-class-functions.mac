@@ -1,0 +1,10 @@
+add_one(x) := x + 1;
+square(x) := x * x;
+
+pipeline(ops, start) := block(
+    [acc : start],
+    for fn in ops do acc : apply(fn, [acc]),
+    acc
+);
+
+disp(pipeline([add_one, square], 3));

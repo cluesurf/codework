@@ -1,0 +1,10 @@
+stages:
+  - print
+
+variables:
+  GREETING: "Hello, \"world\"\n"
+
+check-greeting:
+  stage: print
+  script:
+    - printf '%s' "$GREETING"

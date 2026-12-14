@@ -1,0 +1,16 @@
+# AST-hashed SEP scopes preserve structural SHA-256 identity across renames
+SEP:times_two
+  func times_two(x) :double_impl
+    return x * 2
+  endfunc:double_impl
+END_SEP:times_two
+
+SEP:quad
+  func quad(x) :quad_impl
+    return times_two(times_two(x))
+  endfunc:quad_impl
+END_SEP:quad
+
+SEP:main
+  print quad(5)
+END_SEP:main

@@ -1,0 +1,4 @@
+# Transpiled by peg/peggy/packcc into standalone JavaScript or C parser source
+Greet  <- "greet(" String ")"
+String <- '"' (!'"' .)* '"'
+Output <- "Hello, Ada!"

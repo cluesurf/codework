@@ -1,0 +1,10 @@
+# Built-in Int is signed 32-bit; custom scalars declare 8, 16, and 64-bit widths.
+scalar Int8
+scalar UInt16
+scalar Int64
+
+type WidthSample {
+  small: Int8!
+  port: UInt16!
+  counter: Int64!
+}

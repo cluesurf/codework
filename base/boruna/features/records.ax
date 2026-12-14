@@ -1,0 +1,13 @@
+record Book {
+    title: String,
+    pages: Int,
+}
+
+fn summarize_book(book: Book) -> String {
+    book.title + " (" + int_to_string(book.pages) + " pages)"
+}
+
+fn main() -> String {
+    let sicp = Book { title: "SICP", pages: 657 }
+    summarize_book(sicp)
+}

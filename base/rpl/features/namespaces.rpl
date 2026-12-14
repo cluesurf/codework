@@ -1,0 +1,13 @@
+@ Separate directory namespaces CSV and TSV each defining FORMAT
+'CSV' CRDIR
+CSV
+<< -> x << x "," + >> >> 'FORMAT' STO
+UPDIR
+
+'TSV' CRDIR
+TSV
+<< -> x << x 9 CHR + >> >> 'FORMAT' STO
+UPDIR
+
+"ada" { CSV FORMAT } EVAL @ "ada,"
+"ada" { TSV FORMAT } EVAL @ "ada\t"

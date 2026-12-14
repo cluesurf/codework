@@ -1,0 +1,5 @@
+// Return an anonymous closure capturing step from its enclosing scope
+makeAdder(step: int) := (x: int) => x + step
+
+addFive = makeAdder(5)
+assert addFive(7) == 12

@@ -1,0 +1,13 @@
+define classify_temp (Int32 -> List<Char>):
+  -> temp;
+  if (temp >= 30):
+    "hot"
+  elif (temp >= 15):
+    "mild"
+  else:
+    "cold"
+  -> tier;
+  tier
+
+define main (-> +IO):
+  22 classify_temp say

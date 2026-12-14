@@ -1,0 +1,8 @@
+(?x)
+# Branch structurally across score tiers using named alternation arms
+^(?:
+    (?<perfect>100)
+  | (?<strong_score>[89][0-9])
+  | (?<passing>[67][0-9])
+  | (?<retry>[0-5]?[0-9])
+)$

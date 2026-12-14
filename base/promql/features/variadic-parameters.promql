@@ -1,0 +1,10 @@
+# label_join accepts a variadic list of source label names
+label_join(
+  http_requests_total,
+  "request_key",
+  ":",
+  "service",
+  "method",
+  "route",
+  "status"
+)

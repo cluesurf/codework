@@ -1,0 +1,12 @@
+% Compile with LuaLaTeX or XeLaTeX
+\documentclass{article}
+\catcode"03C0=11
+\catcode"03B4=11
+\newcommand{\π}{3.14159}
+\newcommand{\circleArea}[1]{%
+  \edef\δ{\fpeval{#1 * #1}}%
+  \fpeval{\π * \δ}%
+}
+\begin{document}
+Area: \circleArea{2}
+\end{document}

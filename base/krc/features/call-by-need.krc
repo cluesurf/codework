@@ -1,0 +1,7 @@
+computeScore n = n * 3
+addSelf x = x + x
+ignoreFirst x fallback = fallback
+
+diverge n = diverge n
+ignored = ignoreFirst (diverge 0) 99
+doubled = addSelf (computeScore 7)

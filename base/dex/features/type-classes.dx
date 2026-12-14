@@ -1,0 +1,13 @@
+interface Printable a
+  render : a -> String
+
+instance Printable Int
+  def render (x: Int) : String = show x
+
+instance Printable Bool
+  def render (b: Bool) : String = if b then "true" else "false"
+
+def formatPair {a b} [Printable a, Printable b] (x: a) (y: b) : String =
+  render x <> ", " <> render y
+
+formatPair 42 True

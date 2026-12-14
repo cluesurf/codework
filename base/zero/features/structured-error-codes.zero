@@ -1,0 +1,4 @@
+; Verifier emits fixed diagnostic codes on operand or ABI mismatches
+; Example diagnostic: {"code":"Z0104","offset":"0x0000","expected":"i64","found":"str"}
+0000: 48 c7 c0 2a 00 00 00 ; mov rax, 42     ; valid i64 immediate
+0007: c3                   ; ret             ; passes static verifier

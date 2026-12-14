@@ -1,0 +1,7 @@
+# Associative map indexed by text keys.
+let mutable scores be a map of "ada" to 95, "lin" to 88, "sam" to 91.
+set entry "lin" of scores to 92.
+
+let lin_score be entry "lin" of scores.
+assert lin_score is equal to 92.
+print lin_score.

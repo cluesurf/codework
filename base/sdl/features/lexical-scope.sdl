@@ -1,0 +1,15 @@
+process ScopeDemo;
+  dcl base Integer := 10;
+  procedure AddBase;
+    fpar in x Integer;
+    returns Integer;
+    start;
+      return x + base;
+  endprocedure AddBase;
+  procedure Caller;
+    returns Integer;
+    dcl base Integer := 100;
+    start;
+      return call AddBase(5);
+  endprocedure Caller;
+endprocess ScopeDemo;

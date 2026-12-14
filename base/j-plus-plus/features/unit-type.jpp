@@ -1,0 +1,8 @@
+fn record_ping() {
+    unit
+}
+
+let done = record_ping();
+let is_unit = done == unit;
+
+{done: done, is_unit: is_unit}

@@ -1,0 +1,18 @@
+asyncapi: 3.0.0
+info:
+  title: List Events
+  version: 1.0.0
+components:
+  schemas:
+    IntList:
+      oneOf:
+        - type: object
+          required: [kind]
+          properties:
+            kind: { const: Empty }
+        - type: object
+          required: [kind, head, tail]
+          properties:
+            kind: { const: Cons }
+            head: { type: integer }
+            tail: { $ref: "#/components/schemas/IntList" }

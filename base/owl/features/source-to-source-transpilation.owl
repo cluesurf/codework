@@ -1,0 +1,9 @@
+# Transpile OWL 2 Functional Syntax to RDF/XML or Turtle: robot convert -i greet.ofn -o greet.ttl
+Prefix(:=<https://example.org/greet#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(<https://example.org/greet>
+  Declaration(DataProperty(:greet))
+  DataPropertyRange(:greet xsd:string)
+  DataPropertyAssertion(:greet :Ada "Hello, Ada!"^^xsd:string)
+)

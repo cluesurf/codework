@@ -1,0 +1,8 @@
+$ENTRY Go {
+    = <Prout <SumTo 100000 0>>;
+}
+
+SumTo {
+    0 s.Acc = s.Acc;
+    s.N s.Acc = <SumTo <Sub s.N 1> <Add s.Acc s.N>>;
+}

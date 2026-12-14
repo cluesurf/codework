@@ -1,0 +1,10 @@
+test compile
+target x86_64
+target aarch64
+
+function %hello(i64) -> i32 system_v {
+    fn0 = %puts(i64) -> i32 system_v
+block0(v0: i64):
+    v1 = call fn0(v0)
+    return v1
+}

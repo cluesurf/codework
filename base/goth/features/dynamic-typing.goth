@@ -1,0 +1,6 @@
+# Runtime value tags allow rebinding a name from integer to string
+╭─ main : () → ⟨I64, I64⟩
+╰─ let slot = 10
+   in let total = slot + 5
+   in let slot = "ten"
+   in ⟨total, len slot⟩  # ⟨15, 3⟩

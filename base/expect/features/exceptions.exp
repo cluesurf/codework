@@ -1,0 +1,17 @@
+#!/usr/bin/env expect
+proc parsePositive {text} {
+    if {![string is integer -strict $text] || $text <= 0} {
+        error "expected positive integer, got: $text"
+    }
+    return $text
+}
+
+proc safeParse {text} {
+    if {[catch {parsePositive $text} result]} {
+        return 0
+    }
+    return $result
+}
+
+puts [safeParse "-4"]
+puts [safeParse "12"]

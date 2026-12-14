@@ -1,0 +1,14 @@
+package signals
+
+enum TrafficLight
+{
+    Red,
+    Yellow,
+    Green,
+}
+
+type LightTransition
+{
+    current TrafficLight
+    next    TrafficLight
+}

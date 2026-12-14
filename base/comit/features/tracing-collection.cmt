@@ -1,0 +1,8 @@
+* Keep reachable chain on shelf 1 while dropping orphan cycle
+START  $ = HEAD + MIDDLE + TAIL    // *S1 0     ORPHAN
+ORPHAN $ = ORPHANA + ORPHANB       //           GC
+GC     ORPHANA + ORPHANB = 0       //           KEEP
+KEEP   $ = $                       // *A1 0     PRINT
+PRINT  $ = $                       // *WOT1 *   DONE
+DONE   $ = 0                       //           *
+       END

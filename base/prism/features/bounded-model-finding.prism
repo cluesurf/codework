@@ -1,0 +1,14 @@
+mdp
+
+// Directed 4-node graph checked up to 4 transitions for a cycle witness
+module graph_walk
+  start : [0..3] init 0;
+  cur   : [0..3] init 0;
+  steps : [0..4] init 0;
+
+  [] steps < 4 & cur = 0 -> (cur' = 1) & (steps' = steps + 1);
+  [] steps < 4 & cur = 1 -> (cur' = 2) & (steps' = steps + 1);
+  [] steps < 4 & cur = 2 -> (cur' = 0) & (steps' = steps + 1);
+endmodule
+
+label "cycle_found" = steps > 0 & cur = start;

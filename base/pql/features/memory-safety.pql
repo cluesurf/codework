@@ -1,0 +1,6 @@
+let values = datatable(n: int) [10, 20, 30];
+let slice_sum = values
+    | summarize total = sum(n);
+let extended = union values, (datatable(n: int) [40])
+    | summarize total = sum(n);
+union slice_sum, extended

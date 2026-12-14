@@ -1,0 +1,7 @@
+(: Inline anonymous function capturing $step from its enclosing scope :)
+declare function local:make-adder($step as integer) as function(integer) as integer {
+  function($x as integer) as integer { $x + $step }
+};
+
+let $add-five := local:make-adder(5)
+return $add-five(7)

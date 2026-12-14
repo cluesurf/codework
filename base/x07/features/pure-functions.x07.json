@@ -1,0 +1,18 @@
+{
+  "schema_version": "x07.x07ast@0.4.0",
+  "kind": "entry",
+  "world": "solve-pure",
+  "module_id": "main",
+  "imports": [],
+  "decls": [
+    {
+      "kind": "defn",
+      "name": "main.square_sum",
+      "pure": true,
+      "params": [{ "name": "a", "ty": "i32" }, { "name": "b", "ty": "i32" }],
+      "result": "i32",
+      "body": ["+", ["*", "a", "a"], ["*", "b", "b"]]
+    }
+  ],
+  "solve": ["main.square_sum", 3, 4]
+}

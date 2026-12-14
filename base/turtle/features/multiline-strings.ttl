@@ -1,0 +1,6 @@
+@prefix ex: <https://example.org/contact/> .
+
+# Triple-quoted long string literal preserves embedded line breaks verbatim
+ex:office a ex:Location ;
+    ex:address """Line 1
+Line 2""" .

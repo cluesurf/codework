@@ -1,0 +1,10 @@
+pub fn add_ten_locally(mut amount: i64) -> i64 {
+    amount = amount + 10;
+    amount
+}
+
+pub fn main() -> bool {
+    let price = 50;
+    let updated = add_ten_locally(price);
+    updated == 60 && price == 50
+}

@@ -1,0 +1,10 @@
+fn main() {
+    let numbers = [1, 2, 3];
+    let mut total = 0;
+    let mut index = 0;
+    while index < numbers.length {
+        total = total + numbers[index] * 2;
+        index = index + 1;
+    }
+    println(total);
+}

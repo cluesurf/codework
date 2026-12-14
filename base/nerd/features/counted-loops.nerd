@@ -1,0 +1,11 @@
+fn sumSquares
+  let total zero
+  repeat 5 times as i
+    set total total plus i times i
+  done
+  ret total
+done
+
+fn main
+  out call sumSquares
+done

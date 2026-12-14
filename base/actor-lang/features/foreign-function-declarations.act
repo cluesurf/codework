@@ -1,0 +1,7 @@
+/* Invoke external C library abs() via Actor DLL foreign call */
+Def libcAbs(self, value)
+{
+  ^Call("LIBC", "abs", value);
+}
+
+results := Array(libcAbs(self, -42), libcAbs(self, 17));

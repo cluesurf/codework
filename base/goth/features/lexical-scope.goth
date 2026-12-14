@@ -1,0 +1,10 @@
+# Functions resolve free names from their defining scope, not the caller
+╭─ base : I64
+╰─ 10
+
+╭─ addBase : I64 → I64
+╰─ ₀ + base
+
+╭─ caller : () → I64
+╰─ let base = 100
+   in addBase 5  # 15, using lexical base = 10

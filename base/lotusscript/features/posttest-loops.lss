@@ -1,0 +1,12 @@
+Option Public
+Option Declare
+
+Function CountDigits(ByVal n As Long) As Long
+  Dim digits As Long
+  digits = 0
+  Do
+    digits = digits + 1
+    n = n \ 10
+  Loop While n > 0
+  CountDigits = digits
+End Function

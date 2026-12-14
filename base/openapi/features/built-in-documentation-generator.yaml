@@ -1,0 +1,21 @@
+openapi: 3.1.0
+info: { title: Tax Calculator API, version: 1.0.0 }
+paths:
+  /add-tax:
+    get:
+      operationId: addTax
+      summary: Add sales tax to a base price
+      description: Computes price * (1 + rate) for interactive HTML reference docs.
+      parameters:
+        - name: price
+          in: query
+          description: Base price before tax
+          required: true
+          schema: { type: number }
+        - name: rate
+          in: query
+          description: Decimal tax rate
+          required: true
+          schema: { type: number }
+      responses:
+        "200": { description: Tax-inclusive price }

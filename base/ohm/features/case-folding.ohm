@@ -1,0 +1,9 @@
+// Built-in caseInsensitive rule folds TotalCount, totalcount, and TOTALCOUNT
+Counter {
+  Program = Init Increment+ Read
+  Init = TotalCount "=" number
+  Increment = TotalCount "+=" "1"
+  Read = "read" TotalCount
+  TotalCount = caseInsensitive<"totalcount">
+  number = digit+
+}

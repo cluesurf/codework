@@ -1,0 +1,9 @@
+syntax = "proto3";
+package prelude;
+
+// Re-exports all symbols from math_internal.proto to downstream importers.
+import public "math_internal.proto";
+
+message PreludeVersion {
+  uint32 major = 1;
+}

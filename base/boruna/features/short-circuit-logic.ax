@@ -1,0 +1,14 @@
+fn safe_divides(divisor: Int, dividend: Int) -> Bool {
+    divisor != 0 && (dividend % divisor == 0)
+}
+
+fn main() -> (Bool, Bool, Int) {
+    let mut probe_count: Int = 0
+    let probe = || -> Bool {
+        probe_count = probe_count + 1
+        true
+    }
+    let div_ok = safe_divides(0, 10)
+    let or_ok = true || probe()
+    (div_ok, or_ok, probe_count)
+}

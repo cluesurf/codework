@@ -1,0 +1,8 @@
+// Served by `rayql lsp` with hover signature (name: text) -> text and go-to-definition
+query greet(name: text) -> text {
+  select "Hello, " || name || "!"
+}
+
+query welcome() -> text {
+  select greet("Ada")
+}

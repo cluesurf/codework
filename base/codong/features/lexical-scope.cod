@@ -1,0 +1,12 @@
+base = 10
+
+fn add_base(x) {
+    return x + base
+}
+
+fn caller() {
+    base = 100
+    return add_base(5)
+}
+
+print(caller())

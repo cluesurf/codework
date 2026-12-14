@@ -1,0 +1,6 @@
+;; Inline map literal with string keys and port lookup
+{:ports {"http" 80
+         "https" 443
+         "ssh" 22}
+ :lookup "https"
+ :result 443}

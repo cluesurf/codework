@@ -1,0 +1,11 @@
+MODULE raw_ptr_mod (IDENT = '1.0') =
+BEGIN
+  GLOBAL ROUTINE mutate_via_ptr =
+  BEGIN
+    LOCAL count : INITIAL(10), ptr;
+    ptr = count;
+    .ptr = 25;
+    .count
+  END;
+END
+ELUDOM

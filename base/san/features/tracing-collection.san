@@ -1,0 +1,7 @@
+dec head = ["head", ["middle", ["tail", null]]]
+dec orphanA = ["a", null]
+dec orphanB = ["b", orphanA]
+flux orphanA = null
+flux orphanB = null
+// Host tracing collector reclaims unreachable orphans while head survives
+stdout(head)

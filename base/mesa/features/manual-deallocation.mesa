@@ -1,0 +1,14 @@
+ManualFreeDemo: PROGRAM IMPORTS Heap =
+BEGIN
+  FourInts: TYPE = ARRAY [0..4) OF INTEGER;
+
+  SumAndFree: PUBLIC PROCEDURE RETURNS [total: INTEGER] =
+  BEGIN
+    z: UNCOUNTED ZONE = Heap.systemZone;
+    arr: LONG POINTER TO FourInts <- z.NEW[FourInts <- [5, 10, 15, 20]];
+    total <- arr[0] + arr[1] + arr[2] + arr[3]; -- 50
+    z.FREE[@arr];
+    arr <- NIL;
+    RETURN [total];
+  END;
+END.

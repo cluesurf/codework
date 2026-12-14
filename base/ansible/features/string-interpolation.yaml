@@ -1,0 +1,15 @@
+- name: Interpolate variables directly in Jinja templates
+  hosts: localhost
+  gather_facts: false
+  vars:
+    name: Ada
+    unread_count: 3
+  tasks:
+    - name: Format status message
+      ansible.builtin.set_fact:
+        status: "Hello, {{ name }} ({{ unread_count }} unread)"
+
+    - name: Verify formatted output
+      ansible.builtin.assert:
+        that:
+          - status == 'Hello, Ada (3 unread)'

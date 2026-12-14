@@ -1,0 +1,16 @@
+.card-shell {
+  container-name: card;
+  container-type: inline-size;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@container card (min-width: 400px) {
+  .card {
+    grid-template-columns: 1fr 1fr;
+  }
+}

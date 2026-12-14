@@ -1,0 +1,11 @@
+fn compute_total() -> Int needs { Fiber } {
+    Fiber.scope(|group| {
+        let left = group.spawn(|| 2 * 21)
+        let right = group.spawn(|| 1 + 1)
+        left.join() + right.join()
+    })
+}
+
+fn main() needs { Fiber } {
+    assert(compute_total() == 44)
+}

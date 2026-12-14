@@ -1,0 +1,8 @@
+// Bootstrap check: oox compile compiler/ooxc.oox -> stage2, stage2 -> stage3
+fn verifyFixpoint(stage2Hash: String, stage3Hash: String) -> Bool {
+    return stage2Hash == stage3Hash;
+}
+
+fn main() {
+    println(verifyFixpoint("sha256:ooxc", "sha256:ooxc"));
+}

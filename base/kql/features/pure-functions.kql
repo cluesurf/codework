@@ -1,0 +1,5 @@
+// KQL functions are pure and read-only; no I/O or global mutation exists
+let squareSum = (a: long, b: long) {
+    a * a + b * b
+};
+print Result = squareSum(3, 4)

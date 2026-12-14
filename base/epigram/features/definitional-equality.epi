@@ -1,0 +1,10 @@
+data Eq (A : *) (x : A) (y : A) : * where
+  refl : Eq A x x
+
+-- Normal-order reduction makes both sides definitionally equal
+let addProof : Eq Nat (plus 2 3) 5
+  addProof => refl
+
+let appendProof : Eq (List Nat) (append (cons 1 (cons 2 nil)) (cons 3 nil))
+                                (cons 1 (cons 2 (cons 3 nil)))
+  appendProof => refl

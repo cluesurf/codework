@@ -1,0 +1,13 @@
+Def parsePositive(self, text | val)
+{
+  val := asInt(text);
+  if val <= 0 then
+    error("Expected positive integer");
+  endif;
+  ^val;
+}
+
+Def safeParse(self, text)
+{
+  ^onError({ parsePositive(self, text) }, { using(err) 0 });
+}

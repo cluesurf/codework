@@ -1,0 +1,21 @@
+! Multi-branch IF / ELSEIF / ELSE statement appends to log array
+DIM log$(1 TO 3)
+LET count = 0
+CALL record_sign(4, log$, count)
+CALL record_sign(0, log$, count)
+CALL record_sign(-2, log$, count)
+FOR i = 1 TO count
+  PRINT log$(i)
+NEXT i
+END
+
+EXTERNAL SUB record_sign(n, log$(), count)
+  LET count = count + 1
+  IF n > 0 THEN
+    LET log$(count) = "pos"
+  ELSEIF n = 0 THEN
+    LET log$(count) = "zero"
+  ELSE
+    LET log$(count) = "neg"
+  END IF
+END SUB

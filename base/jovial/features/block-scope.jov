@@ -1,0 +1,12 @@
+START
+  PROGRAM BLOCK'SHADOW;
+  BEGIN
+    ITEM TOTAL       S 32 = 10;
+    ITEM INNER'TOTAL S 32;
+    BEGIN
+      ITEM TOTAL S 32 = 25;
+      INNER'TOTAL = TOTAL;
+    END
+    % INNER'TOTAL is 25 while outer TOTAL remains 10 %
+  END
+TERM

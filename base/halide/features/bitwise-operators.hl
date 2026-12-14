@@ -1,0 +1,14 @@
+#include "Halide.h"
+using namespace Halide;
+
+Func bitwise_demo() {
+    Var i("i");
+    Expr maskA = 0b1100;
+    Expr maskB = 0b1010;
+    Func out("out");
+    out(i) = select(i == 0, maskA & maskB,    // 8  (0b1000)
+                    i == 1, maskA | maskB,    // 14 (0b1110)
+                    i == 2, maskA ^ maskB,    // 6  (0b0110)
+                    (~maskA) & 0b1111);       // 3  (0b0011)
+    return out;
+}

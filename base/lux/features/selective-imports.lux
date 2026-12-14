@@ -1,0 +1,8 @@
+import stats::{min, max};
+
+fn bounds(a: scalar, b: scalar) -> vec2 {
+    let lo: scalar = min(a, b);
+    let hi: scalar = max(a, b);
+    // abs(-3.0) is unbound because only min and max were imported
+    return vec2(lo, hi);
+}

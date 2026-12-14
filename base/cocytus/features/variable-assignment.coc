@@ -1,0 +1,18 @@
+# Mutable memory slot 1 with access budget 8
+judecca 1 8
+push 1 0
+push 10 0
+mstore
+push 1 0
+push 1 0
+mload
+push 15 0
+add
+mstore
+push 1 0
+push 40 0
+mstore
+push 1 0
+mload
+print
+halt

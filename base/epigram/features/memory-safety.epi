@@ -1,0 +1,9 @@
+-- Total immutable vectors guarantee memory safety with no manual pointers
+let sumVec (n : Nat) (v : Vec Nat n) : Nat
+  sumVec n v <= rec v {
+    sumVec zero vnil => zero
+    sumVec (suc k) (vcons x xs) => plus x (sumVec k xs)
+  }
+
+let pushFront (x : Nat) (v : Vec Nat n) : Vec Nat (suc n)
+  pushFront x v => vcons x v

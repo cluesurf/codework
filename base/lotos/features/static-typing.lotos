@@ -1,0 +1,7 @@
+type Billing is Integer
+  opns
+    lineTotal : Int, Int -> Int
+  eqns forall unitPrice, quantity : Int ofsort Int
+    lineTotal(unitPrice, quantity) = unitPrice * quantity;
+endtype
+(* Statically typed: lineTotal(15, 3) = 45; non-Int arguments are rejected *)

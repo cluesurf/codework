@@ -1,0 +1,9 @@
+-- Penrose VS Code language server validates Domain types and Style selectors live
+type Person
+function greet(Person name) -> Person
+
+forall Person p {
+  shape p.label = Text {
+    string : p.label
+  }
+}

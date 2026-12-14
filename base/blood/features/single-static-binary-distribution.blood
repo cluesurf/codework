@@ -1,0 +1,5 @@
+// Build a fully static standalone executable: blood build --static hello.blood -o hello
+// Verify zero dynamic dependencies: ldd hello
+fn main() needs { Console } {
+    Console.println("Hello, Ada!")
+}

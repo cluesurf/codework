@@ -1,0 +1,7 @@
+let temp = 22;
+let tier = case(
+    temp >= 30, "hot",
+    temp >= 15, "mild",
+    "cold"
+);
+print Temperature = temp, Tier = tier

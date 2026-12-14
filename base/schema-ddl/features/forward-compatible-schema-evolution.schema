@@ -1,0 +1,16 @@
+package accounts
+
+// Explicit version guard keeps v1 readers compatible with v2 additions
+type UserProfile
+{
+    version uint32 | min = 1, max = 16
+    name    string(64)
+    if version >= 2
+    {
+        has_role bool
+        if has_role
+        {
+            role string(32)
+        }
+    }
+}

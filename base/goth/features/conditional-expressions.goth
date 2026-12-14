@@ -1,0 +1,10 @@
+# Inline chained conditional yields the selected branch into an immutable binding
+╭─ classifyTemp : I64 → String
+╰─ let tier =
+     if ₀ ≥ 30 then "hot"
+     else if ₀ ≥ 15 then "mild"
+     else "cold"
+   in tier
+
+╭─ main : () → String
+╰─ classifyTemp 22  # "mild"

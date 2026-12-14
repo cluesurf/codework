@@ -1,0 +1,15 @@
+// Reachable chain survives GC while orphan cycles are reclaimed
+banao make_node(label) {
+    wapas [label, kuch_nahi];
+}
+
+maan tail = make_node("tail");
+maan middle = ["middle", tail];
+maan head = ["head", middle];
+
+maan orphan_a = ["a", kuch_nahi];
+maan orphan_b = ["b", orphan_a];
+orphan_a[1] = orphan_b;
+orphan_a = kuch_nahi;
+orphan_b = kuch_nahi;
+dikhao head[0];

@@ -1,0 +1,12 @@
+import CompactStandardLibrary;
+
+export ledger publicLog: Uint<32>;
+
+witness secretPin(): Uint<32>;
+
+export circuit checkConfidentiality(): [] {
+  const pin: Uint<32> = secretPin();
+  const secretCombined: Uint<32> = (pin + 1) as Uint<32>;
+  // Assigning `publicLog = pin;` without `disclose(...)` is rejected statically
+  publicLog = disclose(secretCombined);
+}

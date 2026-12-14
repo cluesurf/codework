@@ -1,0 +1,15 @@
+#COMPILE EXE
+#DIM ALL
+
+FUNCTION CountDigits(BYVAL n AS LONG) AS LONG
+  LOCAL digits AS LONG
+  DO
+    n = n \ 10
+    INCR digits
+  LOOP WHILE n > 0
+  FUNCTION = digits
+END FUNCTION
+
+FUNCTION PBMAIN() AS LONG
+  STDOUT FORMAT$(CountDigits(0)) & " " & FORMAT$(CountDigits(2048))
+END FUNCTION

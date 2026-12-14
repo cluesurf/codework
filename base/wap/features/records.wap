@@ -1,0 +1,9 @@
+// Named record type with concise field access and string formatting
+class Book {
+  title: text
+  pages: int
+}
+
+book = Book { title: "SICP", pages: 657 }
+summary = "{book.title} ({book.pages} pages)"
+assert summary == "SICP (657 pages)"

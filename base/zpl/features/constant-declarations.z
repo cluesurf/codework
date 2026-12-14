@@ -1,0 +1,13 @@
+program constant_declarations;
+
+constant MAX_RETRIES : integer = 3;
+
+procedure totalAttempts(extra : integer) : integer;
+begin
+  return MAX_RETRIES + extra;
+end;
+
+procedure constant_declarations();
+begin
+  writeln(totalAttempts(2));
+end;

@@ -1,0 +1,15 @@
+! Posttest DO ... LOOP UNTIL executes at least once even for n = 0
+DECLARE DEF count_digits
+
+PRINT count_digits(0)
+PRINT count_digits(4096)
+END
+
+EXTERNAL FUNCTION count_digits(n)
+  LET digits = 0
+  DO
+    LET n = INT(n / 10)
+    LET digits = digits + 1
+  LOOP UNTIL n = 0
+  LET count_digits = digits
+END FUNCTION

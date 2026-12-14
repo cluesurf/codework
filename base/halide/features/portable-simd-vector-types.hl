@@ -1,0 +1,10 @@
+#include "Halide.h"
+using namespace Halide;
+
+Buffer<float> add_simd4(Buffer<float> a, Buffer<float> b) {
+    Var x("x");
+    Func out("out");
+    out(x) = a(x) + b(x);
+    out.vectorize(x, 4); // portable 4-lane float SIMD
+    return out.realize({4}); // [6, 8, 10, 12]
+}

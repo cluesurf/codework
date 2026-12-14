@@ -1,0 +1,9 @@
+define sum_list (List<Int32> -> Int32):
+  0 { (+) } foldl
+
+define main (-> +IO):
+  [10, 20, 30] -> values;
+  values sum_list -> total;
+  values [40] cat -> updated;
+  total show say
+  updated sum_list show say

@@ -1,0 +1,11 @@
+services:
+  app:
+    image: alpine:3.20
+    configs:
+      - source: version_txt
+        target: /app/version.txt
+    command: ["cat", "/app/version.txt"]
+
+configs:
+  version_txt:
+    content: "1.4.0"

@@ -1,0 +1,15 @@
+table cities {
+  code: text primary_key
+  name: text
+}
+
+query find_city(code: text) -> text? {
+  from cities
+  where cities.code == code
+  select name
+}
+
+query resolve_city(code: text) -> text {
+  let found: text? = find_city(code)
+  select found ?? "unknown"
+}

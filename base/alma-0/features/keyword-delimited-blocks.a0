@@ -1,0 +1,17 @@
+MODULE ClassifySign;
+PROCEDURE ClassifySign(n: INTEGER);
+BEGIN
+  IF n > 0 THEN
+    WRITE("positive")
+  ELSIF n < 0 THEN
+    WRITE("negative")
+  ELSE
+    WRITE("zero")
+  END;
+  WRITELN
+END ClassifySign;
+BEGIN
+  ClassifySign(5);
+  ClassifySign(-2);
+  ClassifySign(0)
+END ClassifySign.

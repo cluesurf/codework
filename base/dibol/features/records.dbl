@@ -1,0 +1,16 @@
+; Named record layout with typed fields
+MAIN BOOK_DEMO
+RECORD BOOK
+  TITLE ,A16
+  PAGES ,D4
+RECORD
+  SUMMARY ,A40
+PROC
+  OPEN(1, O, 'TT:')
+  BOOK.TITLE = 'SICP'
+  BOOK.PAGES = 657
+  SUMMARY = %ATRIM(BOOK.TITLE) + ' (' + %STRING(BOOK.PAGES) + ' pages)'
+  WRITES(1, SUMMARY)
+  CLOSE 1
+  STOP
+END

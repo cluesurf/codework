@@ -1,0 +1,12 @@
+import CompactStandardLibrary;
+
+export ledger executedCmd: Bytes<8>;
+
+witness userArg(): Bytes<8>;
+witness allowAlnum(raw: Bytes<8>): Boolean;
+
+export circuit runSafeCommand(): [] {
+  const arg: Bytes<8> = userArg();
+  assert(allowAlnum(arg), "tainted input rejected");
+  executedCmd = disclose(arg);
+}

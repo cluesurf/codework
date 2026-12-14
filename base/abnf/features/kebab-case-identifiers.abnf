@@ -1,0 +1,4 @@
+compute-net-total = gross-amount SP "-" SP discount-amount
+gross-amount      = 1*DIGIT
+discount-amount   = 1*DIGIT
+SP                = %x20

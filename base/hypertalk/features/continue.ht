@@ -1,0 +1,10 @@
+function sumPositive
+  put "3,-1,4,-2,5" into itemList
+  put 0 into total
+  repeat with i = 1 to the number of items of itemList
+    put item i of itemList into val
+    if val < 0 then next repeat
+    add val to total
+  end repeat
+  return total
+end sumPositive

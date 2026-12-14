@@ -1,0 +1,13 @@
+specification ImmutableDefault [out] : noexit
+library NaturalNumber endlib
+behaviour
+  let base : Nat = 10 in
+  let next : Nat = base + 5 in
+    Counter [out] (next, 0)
+where
+  process Counter [out] (n : Nat, step : Nat) : noexit :=
+    [step < 2] -> Counter [out] (n, step + 1)
+    []
+    [step eq 2] -> out !n !step; stop
+  endproc
+endspec

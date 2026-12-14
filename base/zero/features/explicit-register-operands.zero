@@ -1,0 +1,4 @@
+; addRegisters: rax = rdi + rsi using explicit x86-64 registers
+0000: 48 89 f8       ; mov rax, rdi          ; first argument register
+0003: 48 01 f0       ; add rax, rsi          ; second argument register
+0006: c3             ; ret                   ; return register rax

@@ -1,0 +1,13 @@
+type Int8 = -128..127
+type UInt16 = 0..65535
+type Int64 = SignedInt
+
+procedure FixedSizes(var bytes8, bytes16, bytes64: SignedInt) =
+begin
+  var small: Int8 := 127
+  var port: UInt16 := 65535
+  var counter: Int64 := 1000000000000
+  bytes8 := 1
+  bytes16 := 2
+  bytes64 := 8
+end FixedSizes

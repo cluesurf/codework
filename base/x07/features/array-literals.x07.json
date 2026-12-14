@@ -1,0 +1,13 @@
+{
+  "schema_version": "x07.x07ast@0.4.0",
+  "kind": "entry",
+  "module_id": "main",
+  "imports": ["std.vec"],
+  "decls": [],
+  "solve": [
+    "begin",
+    ["let", "primes", ["vec.lit", 2, 3, 5, 7, 11]],
+    ["let", "len", ["vec.len", "primes"]],
+    ["tuple", "len", ["vec.get", "primes", 0], ["vec.get", "primes", ["-", "len", 1]]]
+  ]
+}

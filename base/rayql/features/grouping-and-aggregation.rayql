@@ -1,0 +1,11 @@
+table salaries {
+  department: text
+  amount: int
+}
+
+query high_payroll_departments() {
+  from salaries
+  group by department
+  having sum(amount) > 200
+  select department, count(*) as headcount, sum(amount) as total_salary
+}

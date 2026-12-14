@@ -1,0 +1,6 @@
+// Explicit integer parameter and return types
+: lineTotal unitPrice:i64 quantity:i64 -> i64
+    * $ ^1 $ ^0
+
+: main -> i64
+    @ lineTotal 15 3

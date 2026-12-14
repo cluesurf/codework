@@ -1,0 +1,11 @@
+MODULE radix_mod (IDENT = '1.0') =
+BEGIN
+  GLOBAL ROUTINE check_radices =
+  BEGIN
+    LOCAL bin_val : INITIAL(%B'101010');
+    LOCAL oct_val : INITIAL(%O'52');
+    LOCAL hex_val : INITIAL(%X'2A');
+    (.bin_val EQL .oct_val) AND (.oct_val EQL .hex_val)
+  END;
+END
+ELUDOM

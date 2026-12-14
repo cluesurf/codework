@@ -1,0 +1,19 @@
+# Assign target label index into memory cell 1 based on mode
+judecca 1 4
+push 1 0
+push 200 0
+mstore
+push 1 0
+mload
+push 200 0
+eq
+jnz label_200
+jmp label_300
+label_200:
+push 20 0
+print
+halt
+label_300:
+push 30 0
+print
+halt

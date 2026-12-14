@@ -1,0 +1,5 @@
+-- Executed directly by the standalone static eql binary: eql -f hello.eql
+GET number, timestamp
+FROM block latest
+ON eth
+DUMP "hello_ada.json";

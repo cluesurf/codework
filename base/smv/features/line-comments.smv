@@ -1,0 +1,7 @@
+MODULE main
+VAR
+  n : 0..50;
+DEFINE
+  -- Full-line comment above the doubled definition
+  double_value := 2 * n; -- Multiply input by two
+SPEC AG (double_value = n + n)

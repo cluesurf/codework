@@ -1,0 +1,9 @@
+services:
+  probe:
+    image: alpine:3.20
+    tty: true
+    read_only: false
+    labels:
+      is_ready: true
+      has_error: false
+    command: ["echo", "ready=true blocked=false"]

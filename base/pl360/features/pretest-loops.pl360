@@ -1,0 +1,16 @@
+BEGIN
+  INTEGER STEPS;
+  PROCEDURE HALVINGS(R14);
+  BEGIN
+    R2 := 0;
+    WHILE R1 > 1 DO
+    BEGIN
+      R1 := R1 SHRA 1;
+      R2 := R2 + 1;
+    END;
+    R0 := R2;
+  END;
+  R1 := 1;
+  HALVINGS;
+  STEPS := R0;
+END.

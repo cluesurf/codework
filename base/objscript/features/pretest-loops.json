@@ -1,0 +1,26 @@
+{
+  "objscript": "0.2",
+  "description": "Pretest while loop halving n while n > 1",
+  "functions": {
+    "halvings": {
+      "params": { "n": "int" },
+      "returns": "int",
+      "body": [
+        { "let": "cur", "mut": true, "value": { "ref": "n" } },
+        { "let": "steps", "mut": true, "value": 0 },
+        { "while": { "op": ">", "left": { "ref": "cur" }, "right": 1 }, "body": [
+          { "set": "cur", "value": { "op": "//", "left": { "ref": "cur" }, "right": 2 } },
+          { "set": "steps", "value": { "op": "+", "left": { "ref": "steps" }, "right": 1 } }
+        ] },
+        { "return": { "ref": "steps" } }
+      ]
+    }
+  },
+  "returns": "int[]",
+  "body": [
+    { "return": [
+      { "call": "halvings", "args": { "n": 1 } },
+      { "call": "halvings", "args": { "n": 16 } }
+    ] }
+  ]
+}

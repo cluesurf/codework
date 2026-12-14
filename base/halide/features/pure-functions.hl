@@ -1,0 +1,10 @@
+#include "Halide.h"
+using namespace Halide;
+
+Func make_square_sum() {
+    Var a("a"), b("b");
+    Func square_sum("square_sum");
+    // Pure Halide Funcs are referentially transparent over domain Vars
+    square_sum(a, b) = a * a + b * b;
+    return square_sum;
+}

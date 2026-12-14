@@ -1,0 +1,8 @@
+#! Doubles an integer value.
+#!
+#! Parameter `n`: integer input.
+#! Returns: `2 * n`.
+let double = n<int> -> n * 2
+
+from [{ n = 6 }]
+select { result = double n }

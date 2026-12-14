@@ -1,0 +1,4 @@
+G (call_greet_ada -> X output_hello_ada)
+G (input_is_string -> output_is_string)
+(init U call_greet_ada) && F output_hello_ada
+G (output_hello_ada -> !type_error)

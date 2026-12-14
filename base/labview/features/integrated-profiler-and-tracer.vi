@@ -1,0 +1,10 @@
+// LabVIEW G VI profiled with Profile Performance and Memory / Execution Trace Toolkit
+Reentrant SubVI fib(Control(I32) n) -> Indicator(I32) result {
+    CaseStructure (LessOrEqual(n, 1)) {
+        TRUE:  result = n;
+        FALSE: result = Add(fib(Subtract(n, 1)), fib(Subtract(n, 2)));
+    }
+}
+
+// Tools -> Profile -> Performance and Memory records VI time, subVI calls, and memory
+Indicator(I32) out = fib(30); // 832040

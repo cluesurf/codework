@@ -1,0 +1,13 @@
+// Verified with: buf lint (enforces versioned package, PascalCase types, prefixed enums).
+syntax = "proto3";
+package lintdemo.v1;
+
+enum Status {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_READY = 1;
+}
+
+message CheckResult {
+  bool flag = 1;
+  Status status = 2;
+}

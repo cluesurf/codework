@@ -1,0 +1,9 @@
+syntax = "proto3";
+package health.v1;
+
+import "google/protobuf/empty.proto";
+
+// google.protobuf.Empty is the canonical single-inhabitant unit type.
+service PingService {
+  rpc RecordPing(google.protobuf.Empty) returns (google.protobuf.Empty);
+}

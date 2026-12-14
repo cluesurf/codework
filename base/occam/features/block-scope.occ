@@ -1,0 +1,11 @@
+INT, INT FUNCTION inspect.scopes ()
+  INT total, inner.total:
+  VALOF
+    SEQ
+      total := 10
+      INT total:
+      SEQ
+        total := 25
+        inner.total := total
+    RESULT inner.total, total
+:

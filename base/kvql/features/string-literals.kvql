@@ -1,0 +1,5 @@
+SELECT
+  "Hello, \"world\"\n" AS greeting,
+  LENGTH("Hello, \"world\"\n") AS char_count
+FROM kv
+LIMIT 1;

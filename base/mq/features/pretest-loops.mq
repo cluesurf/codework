@@ -1,0 +1,12 @@
+# while tests `n > 1` before entering the loop body
+def halvings(start):
+  var n = start
+  | var count = 0
+  | while (n > 1):
+      n = floor(n / 2)
+      | count += 1
+    end
+  | count
+end
+
+[halvings(1), halvings(8)]

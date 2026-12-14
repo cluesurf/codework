@@ -1,0 +1,9 @@
+function lineTotal(unitPrice as integer, quantity as integer)
+    result as integer
+    result = unitPrice * quantity
+endfunction result
+
+total as integer
+total = lineTotal(15, 3)
+print total
+end

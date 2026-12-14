@@ -1,0 +1,7 @@
+# Identifiers fold case so mixed-case spellings refer to one binding.
+let mutable TotalCount be 0.
+set totalcount to totalcount plus 1.
+set TOTALCOUNT to TotalCount plus 1.
+
+assert TOTALCOUNT is equal to 2.
+print TOTALCOUNT.

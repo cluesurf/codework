@@ -1,0 +1,11 @@
+MODULE const_mod (IDENT = '1.0') =
+BEGIN
+  LITERAL MAX_RETRIES = 3;
+
+  GLOBAL ROUTINE total_attempts (extra) =
+    MAX_RETRIES + .extra;
+
+  GLOBAL ROUTINE sample =
+    total_attempts(2);
+END
+ELUDOM

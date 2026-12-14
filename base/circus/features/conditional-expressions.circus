@@ -1,0 +1,7 @@
+\begin{axdef}
+  temp : \num \\
+  tier : \seq \CHAR
+\where
+  temp = 22 \\
+  tier = \IF temp \geq 30 \THEN "hot" \ELSE (\IF temp \geq 15 \THEN "mild" \ELSE "cold")
+\end{axdef}

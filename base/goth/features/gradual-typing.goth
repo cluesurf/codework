@@ -1,0 +1,9 @@
+# Dynamic helper crosses into a typed function with a runtime boundary check
+╭─ loadRaw : Bool → Any
+╰─ if ₀ then 21 else "bad"
+
+╭─ doubleCount : I64 → I64
+╰─ ₀ × 2
+
+╭─ main : () → I64
+╰─ doubleCount (loadRaw true)  # 42; loadRaw false raises a contract error

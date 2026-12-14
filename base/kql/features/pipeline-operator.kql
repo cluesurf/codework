@@ -1,0 +1,8 @@
+print Raw = " ada lovelace "
+| extend Trimmed = trim(" ", Raw)
+| extend Words = split(Trimmed, " ")
+| mv-apply Word = Words on (
+    extend Cap = strcat(toupper(substring(Word, 0, 1)), tolower(substring(Word, 1)))
+    | summarize Title = strcat_array(make_list(Cap), " ")
+)
+| project Title

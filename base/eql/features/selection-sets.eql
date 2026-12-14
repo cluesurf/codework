@@ -1,0 +1,4 @@
+-- Request only specific fields and omit all unselected block properties
+GET number, hash, timestamp
+FROM block 19000000
+ON eth;

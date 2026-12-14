@@ -1,0 +1,10 @@
+package retry
+
+const MaxRetries = 3
+const MaxTotalAttempts = 16
+
+type RetryBudget
+{
+    extra          uint32 | min = 0, max = 13
+    total_attempts uint32 | min = MaxRetries, max = MaxTotalAttempts
+}

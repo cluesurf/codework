@@ -1,0 +1,11 @@
+FUNC findCity code STRING -> OPTIONAL STRING
+  MATCH code
+    CASE "BKY"
+      RETURN "Berkeley"
+    CASE _
+      RETURN NONE
+
+FLOW lookup_city get /cities/:code
+  LET found findCity path.code
+    OR "unknown"
+  RETURN 200 found

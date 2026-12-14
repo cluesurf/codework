@@ -1,0 +1,4 @@
+# Each PEG rule binds its nonterminal name once and cannot be reassigned
+Port     <- "8080"
+NextPort <- Port "+" "1"
+Endpoint <- "http://localhost:" Port

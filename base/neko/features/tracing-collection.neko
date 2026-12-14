@@ -1,0 +1,11 @@
+var gc_run = $loader.loadprim("std@gc_run", 1);
+
+var head = { name => "head", next => { name => "middle", next => { name => "tail", next => null } } };
+{
+    var orphanA = { name => "orphanA", peer => null };
+    var orphanB = { name => "orphanB", peer => orphanA };
+    orphanA.peer = orphanB;
+};
+
+gc_run(true);
+$print(head.next.next.name, "\n");

@@ -1,0 +1,8 @@
+P1 bookPages (V0[:(4 x 8.0, 16.0)]) => R0[:16.0]
+  // Field 0 holds 4-byte title tag, field 1 holds page count
+  V0.1 => R0
+END
+
+P2 makeBook () => R0[:(4 x 8.0, 16.0)]
+  (('S', 'I', 'C', 'P'), 657) => R0
+END

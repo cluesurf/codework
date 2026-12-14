@@ -1,0 +1,6 @@
+; Minimal WebAssembly module exporting add(i32, i32) -> i32 (add(20, 22) = 42)
+0000: 00 61 73 6d 01 00 00 00          ; magic "\0asm" + version 1
+0008: 01 07 01 60 02 7f 7f 01 7f       ; type: (i32, i32) -> i32
+0011: 03 02 01 00                      ; func 0 -> type 0
+0015: 07 07 01 03 61 64 64 00 00       ; export "add" -> func 0
+001e: 0a 09 01 07 00 20 00 20 01 6a 0b ; local.get 0; local.get 1; i32.add

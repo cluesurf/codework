@@ -1,0 +1,15 @@
+fun record_sign(n: Num, ref log: [Text]): Null {
+    if {
+        n > 0 { log += ["pos"] }
+        n == 0 { log += ["zero"] }
+        else { log += ["neg"] }
+    }
+}
+
+main {
+    let log = [Text]
+    record_sign(5, log)
+    record_sign(0, log)
+    record_sign(-3, log)
+    echo log
+}

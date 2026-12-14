@@ -1,0 +1,10 @@
+# Nested test submodule <https://example.org/math/test> imports <https://example.org/math>
+Prefix(math:=<https://example.org/math#>)
+Prefix(test:=<https://example.org/math/test#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(<https://example.org/math/test>
+  Import(<https://example.org/math>)
+  Declaration(DataProperty(math:square))
+  DataPropertyAssertion(math:square test:Case4 "16"^^xsd:integer)
+)

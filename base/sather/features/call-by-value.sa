@@ -1,0 +1,13 @@
+-- Default `in` parameters receive a value copy; caller variable `price` stays 50
+class VALUE_PASS_DEMO is
+   add_ten_locally(amount: INT): INT is
+      local_amount: INT := amount + 10;
+      return local_amount;
+   end;
+
+   main is
+      price: INT := 50;
+      updated: INT := add_ten_locally(price);
+      #OUT + updated + " " + price + "\n"; -- prints 60 50
+   end;
+end;

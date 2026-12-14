@@ -1,0 +1,23 @@
+cl CityResult
+{
+    found: bool
+    name: str
+}
+
+fn findCity(code: str) -> CityResult
+{
+    if code == "BKY"
+    {
+        CityResult(found = true, name = "Berkeley")
+    }
+    else
+    {
+        CityResult(found = false, name = "")
+    }
+}
+
+fn resolveCity(code: str) -> str
+{
+    res = findCity(code)
+    if res.found { res.name } else { "unknown" }
+}

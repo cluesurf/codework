@@ -1,0 +1,9 @@
+Public Const MAX_RETRIES As Integer = 3
+
+Public Function TotalAttempts(extra As Integer) As Integer
+  Return MAX_RETRIES + extra
+End
+
+Public Sub Main()
+  Print TotalAttempts(2)
+End

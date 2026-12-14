@@ -1,0 +1,8 @@
+{% assign total = 0 %}
+{% for n in (2..10) %}
+  {% assign rem = n | modulo: 2 %}
+  {% if rem == 0 %}
+    {% assign total = total | plus: n %}
+  {% endif %}
+{% endfor %}
+{{ total }}

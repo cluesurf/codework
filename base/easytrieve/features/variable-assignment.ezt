@@ -1,0 +1,8 @@
+* Reassign a mutable working-storage variable in sequence
+DEFINE WS-SCORE W 4 B 0 VALUE 10
+
+JOB INPUT NULL
+  WS-SCORE = WS-SCORE + 15
+  WS-SCORE = 40
+  DISPLAY WS-SCORE
+  STOP

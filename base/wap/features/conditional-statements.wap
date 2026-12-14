@@ -1,0 +1,14 @@
+// Multi-branch if / else if / else statement updates log for exactly one branch
+recordSign(n: int, log: list) {
+  if n > 0 {
+    log.push("pos")
+  } else if n == 0 {
+    log.push("zero")
+  } else {
+    log.push("neg")
+  }
+}
+
+entries = []
+recordSign(-4, entries)
+assert entries == ["neg"]

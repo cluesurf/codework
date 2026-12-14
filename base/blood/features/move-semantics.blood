@@ -1,0 +1,10 @@
+fn consume(text: own Text) -> Int {
+    text.len()
+}
+
+fn main() {
+    let message = Text.from("owned buffer")
+    let size = consume(move message)
+    // message is moved and cannot be read again
+    assert(size == 12)
+}

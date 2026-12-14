@@ -1,0 +1,12 @@
+; Raw 4-byte sequence: ASCII PNG followed by 0x0A
+read_magic:
+    ld b, magic_len     ; B = 4 bytes
+    ld hl, magic
+    ld a, (hl)          ; 0x50 ('P')
+    ld d, a
+    ld hl, magic + 3
+    ld e, (hl)          ; 0x0A
+    ret
+
+magic:     db "PNG", 0x0A
+magic_len  equ $ - magic

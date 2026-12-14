@@ -1,0 +1,12 @@
+REM OPL reclaims procedure-local strings and arrays automatically on ENDP
+PROC buildChain$:
+  LOCAL head$(16), middle$(16), tail$(16)
+  LOCAL orphanA$(16), orphanB$(16)
+  head$ = "head" : middle$ = "middle" : tail$ = "tail"
+  orphanA$ = "orphanA" : orphanB$ = "orphanB"
+  RETURN head$ + "->" + middle$ + "->" + tail$
+ENDP
+
+PROC main:
+  PRINT buildChain$:
+ENDP

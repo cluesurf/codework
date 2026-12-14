@@ -1,0 +1,4 @@
+; addAsm(a: u64 in rdi, b: u64 in rsi) -> u64 in rax
+0000: 48 89 f8       ; mov rax, rdi          ; input register rdi
+0003: 48 01 f0       ; add rax, rsi          ; input rsi -> output rax
+0006: c3             ; ret

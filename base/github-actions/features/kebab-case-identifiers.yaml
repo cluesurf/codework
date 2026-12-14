@@ -1,0 +1,16 @@
+name: Compute Net Total
+on:
+  workflow_dispatch:
+    inputs:
+      gross-amount:
+        type: number
+        required: true
+      discount-amount:
+        type: number
+        required: true
+jobs:
+  compute-net-total:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Subtract discount from gross
+        run: echo $(( ${{ inputs.gross-amount }} - ${{ inputs.discount-amount }} ))

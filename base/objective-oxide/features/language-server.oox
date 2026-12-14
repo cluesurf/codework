@@ -1,0 +1,9 @@
+// Served over stdio with: oox lsp --stdio
+fn greet(name: String) -> String {
+    return "Hello, " + name + "!";
+}
+
+fn main() {
+    // Hover and go-to-definition resolve greet: fn(String) -> String
+    println(greet("Ada"));
+}

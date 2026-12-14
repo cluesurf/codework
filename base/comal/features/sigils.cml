@@ -1,0 +1,8 @@
+0010 // Trailing sigils distinguish integer (#), string ($), and array ()
+0020 count# := 2
+0030 label$ := "active"
+0040 DIM scores#(1:2)
+0050 scores#(1) := 10; scores#(2) := 20
+0060 total# := count# + 2
+0070 PRINT label$; ": "; total#
+0080 END

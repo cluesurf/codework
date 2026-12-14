@@ -1,0 +1,8 @@
+type Query {
+  circleArea(radius: Float!): Float!
+}
+
+query MeasureCircle {
+  # GraphQL Float follows finite IEEE-754 double precision.
+  circleArea(radius: 2.5)
+}

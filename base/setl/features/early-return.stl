@@ -1,0 +1,13 @@
+program early_return_demo;
+    print(first_even([3, 7, 8, 10]));  $ prints 8
+    print(first_even([1, 3, 5]));      $ prints -1
+
+    proc first_even(nums);
+        for n in nums loop
+            if n mod 2 = 0 then
+                return n;
+            end if;
+        end loop;
+        return -1;
+    end proc first_even;
+end program early_return_demo;

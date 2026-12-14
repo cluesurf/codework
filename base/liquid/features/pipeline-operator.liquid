@@ -1,0 +1,7 @@
+{% assign words = " ada lovelace " | strip | split: " " %}
+{% capture formatted %}
+  {% for word in words -%}
+    {{ word | capitalize }}{% unless forloop.last %} {% endunless %}
+  {%- endfor %}
+{% endcapture %}
+{{ formatted | strip }}

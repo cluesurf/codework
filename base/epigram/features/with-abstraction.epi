@@ -1,0 +1,9 @@
+-- Epigram introduced `with` (via `|`) to abstract intermediate terms in types
+let filterProof (p : A -> Bool) (xs : List A) : Filtered p xs
+  filterProof p xs <= rec xs {
+    filterProof p nil => fnil
+    filterProof p (cons x rest) | p x <= case (p x) {
+      filterProof p (cons x rest) | true => fkeep x (filterProof p rest)
+      filterProof p (cons x rest) | false => fdrop x (filterProof p rest)
+    }
+  }

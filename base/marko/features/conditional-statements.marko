@@ -1,0 +1,13 @@
+static function recordSign(n, log) {
+  if (n > 0) {
+    log.push("pos");
+  } else if (n === 0) {
+    log.push("zero");
+  } else {
+    log.push("neg");
+  }
+}
+
+<const/log=[]/>
+<const/_=(recordSign(5, log), recordSign(0, log), recordSign(-2, log))/>
+<p>${log.join(", ")}</p>

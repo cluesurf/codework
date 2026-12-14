@@ -1,0 +1,6 @@
+# Double an integer input using GNU bc line comments
+define double_value(n) {
+    return 2 * n # multiply n by 2
+}
+
+print double_value(21), "\n"

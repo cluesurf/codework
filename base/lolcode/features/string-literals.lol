@@ -1,0 +1,4 @@
+HAI 1.2
+  I HAS A GREETING ITZ "Hello, :"world:":)"
+  VISIBLE GREETING
+KTHXBYE

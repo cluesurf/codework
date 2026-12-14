@@ -1,0 +1,13 @@
+package bounds
+
+type ClampRequest
+{
+    value   int32
+    low     int32
+    high    int32
+    clamped bool
+    if clamped
+    {
+        result int32
+    }
+}

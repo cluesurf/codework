@@ -1,0 +1,20 @@
+-- Raise an exception with `raise` and catch it inside a `protect ... when` block
+class EXC_DEMO is
+   parse_positive(text: STR): INT is
+      n: INT := #INT(text);
+      if n <= 0 then raise "non-positive input"; end;
+      return n;
+   end;
+
+   safe_parse(text: STR): INT is
+      protect
+         return parse_positive(text);
+      when STR then
+         return 0;
+      end;
+   end;
+
+   main is
+      #OUT + safe_parse("-4") + " " + safe_parse("12") + "\n";
+   end;
+end;

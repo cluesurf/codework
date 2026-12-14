@@ -1,0 +1,19 @@
+openapi: 3.1.0
+info:
+  title: Pure Name Normalizer
+  version: 1.0.0
+paths:
+  /normalize-name:
+    get:
+      operationId: normalize_name
+      parameters:
+        - name: s
+          in: query
+          required: true
+          schema: { type: string, example: " Ada " }
+      responses:
+        "200":
+          description: Pure deterministic normalized output
+          content:
+            application/json:
+              schema: { type: string, example: Ada }

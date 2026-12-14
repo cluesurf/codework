@@ -1,0 +1,11 @@
+BEGIN "assoc_scores"
+  ITEM scores, ada, lin, sam;
+  INTEGER ITEMVAR val;
+  MAKE scores XOR ada EQV NEW(95);
+  MAKE scores XOR lin EQV NEW(88);
+  MAKE scores XOR sam EQV NEW(91);
+  ERASE scores XOR lin EQV ANY;
+  MAKE scores XOR lin EQV NEW(92);
+  FOREACH val | scores XOR lin EQV val DO
+    PRINT("lin = ", DATUM(val), '15&'12);
+END "assoc_scores";

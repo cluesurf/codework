@@ -1,0 +1,17 @@
+Class Rectangle
+  Public Width As Integer
+  Public Height As Integer
+  Public Area As Integer
+
+  Public Sub _new(width As Integer, height As Integer)
+    If width <= 0 Or height <= 0 Then Error.Raise("Dimensions must be positive")
+    Me.Width = width
+    Me.Height = height
+    Me.Area = width * height
+  End
+End Class
+
+Public Sub Main()
+  Dim rect As New Rectangle(3, 6)
+  Print rect.Area
+End

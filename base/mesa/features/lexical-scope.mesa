@@ -1,0 +1,15 @@
+ScopeDemo: PROGRAM =
+BEGIN
+  base: INTEGER <- 10;
+
+  AddBase: PROCEDURE [x: INTEGER] RETURNS [INTEGER] =
+  BEGIN
+    RETURN [x + base];
+  END;
+
+  Caller: PUBLIC PROCEDURE RETURNS [INTEGER] =
+  BEGIN
+    base: INTEGER <- 100;
+    RETURN [AddBase[5]]; -- resolves outer base = 10, returning 15
+  END;
+END.

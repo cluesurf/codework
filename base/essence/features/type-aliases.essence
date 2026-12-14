@@ -1,0 +1,8 @@
+language Essence 1.3
+
+letting Point2D be domain (int(-100..100), int(-100..100))
+letting p : Point2D be (3, 4)
+
+find manhattan : int(0..200)
+such that
+  manhattan = |p[1]| + |p[2]|

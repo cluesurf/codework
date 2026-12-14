@@ -1,0 +1,6 @@
+define line_total (Int32, Int32 -> Int32):
+  -> unit_price, quantity;
+  unit_price * quantity
+
+define main (-> +IO):
+  15 3 line_total show say

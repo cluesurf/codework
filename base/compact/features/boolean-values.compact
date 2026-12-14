@@ -1,0 +1,8 @@
+import CompactStandardLibrary;
+
+export pure circuit checkFlags(): [Boolean, Boolean] {
+  const isReady: Boolean = true;
+  const hasError: Boolean = false;
+  // Passing integer 1 where Boolean is expected fails type checking
+  return [isReady && !hasError, !isReady || hasError];
+}

@@ -1,0 +1,12 @@
+// Curly-brace blocks delimit function and conditional branch scopes
+clamp(value: int, low: int, high: int): int {
+  if value < low {
+    return low
+  }
+  if value > high {
+    return high
+  }
+  value
+}
+
+assert clamp(15, 0, 10) == 10

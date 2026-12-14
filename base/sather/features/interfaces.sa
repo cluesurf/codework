@@ -1,0 +1,17 @@
+-- Abstract type `$GREETER` defines a pure subtyping contract separate from implementation
+abstract class $GREETER is
+   greet(name: STR): STR;
+end;
+
+class FRIENDLY_GREETER < $GREETER is
+   greet(name: STR): STR is
+      return "Hello, " + name + "!";
+   end;
+end;
+
+class MAIN is
+   main is
+      greeter: $GREETER := #FRIENDLY_GREETER;
+      #OUT + greeter.greet("Ada") + "\n";
+   end;
+end;

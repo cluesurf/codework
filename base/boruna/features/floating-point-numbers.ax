@@ -1,0 +1,10 @@
+fn circle_area(radius: Float) -> Float {
+    3.141592653589793 * radius * radius
+}
+
+fn main() -> (Float, Float, Bool) {
+    let area: Float = circle_area(2.5)
+    let inf: Float = 1.0 / 0.0
+    let nan: Float = 0.0 / 0.0
+    (area, inf, nan != nan)
+}

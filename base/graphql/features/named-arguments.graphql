@@ -1,0 +1,8 @@
+type Query {
+  connect(host: String!, port: Int!, tls: Boolean!): String!
+}
+
+query ConnectReordered {
+  # All arguments bind by name regardless of call-site order.
+  connect(tls: true, port: 443, host: "example.com")
+}

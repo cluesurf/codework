@@ -1,0 +1,12 @@
+type IntList = array 1..5 of SignedInt
+
+function FirstEven(nums: IntList) returns found: SignedInt =
+begin
+  for i in 1..5 loop
+    if nums(i) mod 2 = 0 then
+      found := nums(i)
+      return
+    end if
+  end loop
+  found := -1
+end FirstEven

@@ -1,0 +1,11 @@
+|| Fixed machine-width integral declarations
+short integer small = 127        || 1 byte
+unsigned index port = 65535      || 2 bytes
+long integer counter = 1000000000000 || 8 bytes
+
+let Start() be
+§
+  WriteInt(ByteSize(small))
+  WriteInt(ByteSize(port))
+  WriteInt(ByteSize(counter))
+§

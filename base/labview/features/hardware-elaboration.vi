@@ -1,0 +1,13 @@
+// LabVIEW FPGA VI Scripting: elaborate a 3-stage 8-bit shift register chain
+Control(I32) stages = 3;
+Control(I32) width = 8;
+
+Diagram bd = NewFPGA_VI("ShiftRegister_3x8.vi").BlockDiagram;
+Wire tap = bd.AddControl("dataIn", U8);
+ForLoop (N = stages, i = 0..2) {
+    // Elaboration-time loop creates explicit Feedback Nodes in the netlist
+    Node reg = bd.AddFeedbackNode(width, name = Format("stage_%d", i));
+    bd.Wire(tap, reg.Input);
+    tap = reg.Output;
+}
+bd.Wire(tap, bd.AddIndicator("dataOut", U8));

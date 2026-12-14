@@ -1,0 +1,9 @@
+// Rank employees within each department by salary descending
+$$ = $$$.employees.setWindowFields({
+  partitionBy: $.department,
+  sortBy: { salary: -1 },
+  output: {
+    deptRank: { $rank: {} }
+  }
+});
+// Result rows carry deptRank: Ada -> 1, Cam -> 2, Ben -> 1

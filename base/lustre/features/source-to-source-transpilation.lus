@@ -1,0 +1,7 @@
+-- Compile with: lv6 -c greet.lus -n greet (emits readable ANSI C greet_step)
+type Greeting = enum { HelloAda, HelloGuest };
+
+function greet(is_ada: bool) returns (msg: Greeting);
+let
+  msg = if is_ada then HelloAda else HelloGuest;
+tel

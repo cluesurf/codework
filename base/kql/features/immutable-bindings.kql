@@ -1,0 +1,4 @@
+let port = 8080;
+let nextPort = port + 1;
+// Redeclaring or reassigning `let port = 9090;` is rejected by KQL
+print Port = port, NextPort = nextPort

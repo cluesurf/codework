@@ -1,0 +1,9 @@
+\begin{circus}
+  \circchannel~ch : \num \\
+  \circprocess~Produce \circdef \circbegin \circspot ch!42 \then \Skip \circend \\
+  \circprocess~Consume \circdef \circbegin
+    \begin{schema}{State} received : \num \end{schema}
+    \circspot ch?v \then received := v
+  \circend \\
+  \circprocess~Pipeline \circdef Produce \lpar \{| ch |\} \rpar Consume
+\end{circus}

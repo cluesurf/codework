@@ -1,0 +1,6 @@
+type Query {
+  # Returns "ada" for id 1 or null when missing.
+  findNick(id: Int!): String
+  # Always resolves to an integer length (3 for id 1, 0 for id 9).
+  nickLength(id: Int!): Int!
+}

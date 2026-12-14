@@ -1,0 +1,8 @@
+; Every SSA value vN is defined exactly once in Cranelift IR
+function %single_assignment() -> i8 fast {
+block0:
+    v0 = iconst.i32 42
+    v1 = iconst.i32 42
+    v2 = icmp eq v0, v1
+    return v2
+}

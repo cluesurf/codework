@@ -1,0 +1,9 @@
+var display_name = function(nickname) {
+    if (nickname == null) {
+        return "guest";
+    }
+    return nickname;
+};
+
+var nickname = null;
+$print(display_name(nickname), " ", display_name(""), "\n");

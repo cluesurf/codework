@@ -1,0 +1,12 @@
+@ Program objects stored in a list and applied sequentially
+<< 1 + >> 'ADDONE' STO
+<< SQ >> 'SQUARE' STO
+
+<<
+  { << 1 + >> << SQ >> } 'OPS' STO
+  3
+  1 OPS SIZE FOR i
+    OPS i GET EVAL
+  NEXT @ 3 -> 4 -> 16
+>>
+EVAL

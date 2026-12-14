@@ -1,0 +1,21 @@
+* Infix arithmetic and relational operators check divisibility
+DEFINE WS-A   W 4 B 0 VALUE 3
+DEFINE WS-B   W 4 B 0 VALUE 12
+DEFINE WS-Q   W 4 B 0 VALUE 0
+DEFINE WS-REM W 4 B 0 VALUE 0
+DEFINE WS-OK  W 5 A
+
+JOB INPUT NULL
+  PERFORM DIVIDES
+  DISPLAY WS-OK
+  STOP
+
+DIVIDES. PROC
+  WS-Q = WS-B / WS-A
+  WS-REM = WS-B - (WS-Q * WS-A)
+  IF WS-REM = 0
+    WS-OK = 'TRUE'
+  ELSE
+    WS-OK = 'FALSE'
+  END-IF
+END-PROC

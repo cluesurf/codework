@@ -1,0 +1,7 @@
+program boolean_values_demo;
+    is_ready := true;
+    has_error := false;
+    print(is_ready and not has_error);  $ true
+    print(not is_ready or has_error);   $ false
+    print(is_boolean(1));               $ false (integers are not booleans)
+end program boolean_values_demo;

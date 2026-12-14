@@ -1,0 +1,8 @@
+activity AddBase(Integer) -> Integer
+  computes "const base = 10; add := func(x int) int { return x + base }; caller := func(v int) int { base := 100; _ = base; return add(v) }; return caller(input)"
+  assembling {
+    choice "lexical-capture" scope_binding at "1"
+      intent "Resolve base from surrounding lexical scope rather than caller frame."
+    case "5" -> "15"
+    attempts "4"
+}

@@ -1,0 +1,11 @@
+language Essence 1.3
+
+letting Title be new type enum { SICP }
+letting Book be domain record { title : Title, pages : int(1..2000) }
+letting book : Book be record { title = SICP, pages = 657 }
+
+find bookTitle : Title
+find bookPages : int(1..2000)
+such that
+  bookTitle = book[title],
+  bookPages = book[pages]

@@ -1,0 +1,12 @@
+# Return exits immediately on the first even element.
+define function first_even taking nums as list of integer returning integer:
+  for each n in nums do
+    if (n modulo 2) is equal to 0 then
+      return n.
+    end.
+  end.
+  return -1.
+end.
+
+assert invoke first_even to (a list of 3, 7, 4, 8) is equal to 4.
+assert invoke first_even to (a list of 1, 3, 5) is equal to -1.

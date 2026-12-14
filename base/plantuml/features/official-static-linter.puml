@@ -1,0 +1,8 @@
+@startuml
+' Clean PlantUML diagram checked with: plantuml -checkonly diagram.puml
+!function $checkFlag($flag)
+  !return $flag
+!endfunction
+
+rectangle "checkFlag(true) = $checkFlag(%true())" as Result
+@enduml

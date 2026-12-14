@@ -1,0 +1,9 @@
+type Counter = record
+  var value: SignedInt
+end record
+
+procedure Bump(var counter: Counter, delta: SignedInt) =
+  post counter.value = counter'.value + delta
+begin
+  counter.value := counter.value + delta
+end Bump

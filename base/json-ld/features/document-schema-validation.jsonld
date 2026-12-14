@@ -1,0 +1,20 @@
+{
+  "@context": {
+    "sh": "http://www.w3.org/ns/shacl#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "ex": "https://example.org/invoice#"
+  },
+  "@graph": [
+    {
+      "@id": "ex:InvoiceShape",
+      "@type": "sh:NodeShape",
+      "sh:targetClass": { "@id": "ex:Invoice" },
+      "sh:property": [
+        { "sh:path": { "@id": "ex:id" }, "sh:datatype": { "@id": "xsd:string" }, "sh:minCount": 1 },
+        { "sh:path": { "@id": "ex:item" }, "sh:datatype": { "@id": "xsd:decimal" }, "sh:minCount": 1 }
+      ]
+    },
+    { "@id": "ex:inv-1", "@type": "ex:Invoice", "ex:id": "INV-100", "ex:item": [12.5, 7.5] },
+    { "@id": "ex:inv-bad", "@type": "ex:Invoice", "ex:item": ["not-a-number"] }
+  ]
+}

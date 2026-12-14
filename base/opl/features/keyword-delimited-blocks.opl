@@ -1,0 +1,13 @@
+PROC classifySign$:(n&)
+  IF n& > 0
+    RETURN "positive"
+  ELSEIF n& < 0
+    RETURN "negative"
+  ELSE
+    RETURN "zero"
+  ENDIF
+ENDP
+
+PROC main:
+  PRINT classifySign$:(5), classifySign$:(-2), classifySign$:(0)
+ENDP

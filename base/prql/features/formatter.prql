@@ -1,0 +1,8 @@
+# Deterministically formatted by `prqlc fmt`
+let greet = name -> f"Hello, {name}!"
+
+from [{ name = "Ada" }]
+derive {
+  greeting = greet name,
+}
+select { greeting }

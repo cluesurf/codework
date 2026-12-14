@@ -1,0 +1,6 @@
+fn format_summary(entry) {
+    "${entry.name}: ${entry.score}"
+}
+
+let summary = format_summary({name: "Ada", score: 95});
+{summary: summary}

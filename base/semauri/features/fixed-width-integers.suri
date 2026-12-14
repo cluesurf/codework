@@ -1,0 +1,8 @@
+# Fixed-width integer types preserve exact bit widths across platforms.
+let small as int8 be 127.
+let port as uint16 be 65535.
+let counter as int64 be 1000000000000.
+
+assert byte size of small is equal to 1.
+assert byte size of port is equal to 2.
+assert byte size of counter is equal to 8.

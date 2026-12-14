@@ -1,0 +1,4 @@
+; Doubles the 8-bit integer argument in register A
+double_value:
+    add a, a    ; multiply input in A by 2
+    ret         ; return 2 * n in A

@@ -1,0 +1,11 @@
+# Compile with: lom check mismatch.lom --format json
+# Emits a stable cataloged diagnostic code (for example E0308)
+# when a typed contract receives an incompatible value.
+fn expectPort(port: Int) -> Int
+    port
+end
+
+fn main() -> Unit
+    let bad = "abc"
+    println(expectPort(bad))
+end

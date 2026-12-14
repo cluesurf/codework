@@ -1,0 +1,15 @@
+View DoubledSumView [
+    width = 240,
+    height = 48,
+
+    sumDoubled(): number {
+        const items = [1, 2, 3]
+        let total = 0
+        for (const n of items) {
+            total += n * 2
+        }
+        return total
+    },
+
+    Text [ x = center, y = center, text = { `${sumDoubled()}` } ]
+]

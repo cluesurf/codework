@@ -1,0 +1,11 @@
+MODULE main
+VAR
+  n : -10..10;
+DEFINE
+  classify_sign :=
+    case
+      n > 0 : positive;
+      n < 0 : negative;
+      TRUE  : zero;
+    esac;
+SPEC AG (n > 0 -> classify_sign = positive)

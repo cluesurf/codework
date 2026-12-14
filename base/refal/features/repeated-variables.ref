@@ -1,0 +1,9 @@
+$ENTRY Go {
+    = <Prout <SamePair (7 7)>>
+      <Prout <SamePair (7 9)>>;
+}
+
+SamePair {
+    (t.X t.X) = True;
+    (t.X t.Y) = False;
+}

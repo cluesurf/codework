@@ -1,0 +1,7 @@
+// LabVIEW G Block Diagram: 1D array constant and boundary queries
+Constant(I32[]) primes = [2, 3, 5, 7, 11];
+
+I32 len   = ArraySize(primes);           // 5
+I32 first = IndexArray(primes, 0);       // 2
+I32 last  = IndexArray(primes, len - 1); // 11
+Indicator(Cluster) summary = Bundle(len, first, last); // (5, 2, 11)

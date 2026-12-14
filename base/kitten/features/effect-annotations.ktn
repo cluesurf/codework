@@ -1,0 +1,14 @@
+permission DivZero (List<Char> -> _)
+
+define add_exact (Int32, Int32 -> Int32):
+  (+)
+
+define divide_safe (Int32, Int32 -> Int32 +DivZero):
+  -> a, b;
+  if (b == 0):
+    "division by zero" div_zero
+  else:
+    a / b
+
+define main (-> +IO):
+  20 22 add_exact show say

@@ -1,0 +1,11 @@
+namespace progression
+
+fun sumEvens() -> int:
+    var #total = 0
+    for n in 2..=10 step 2:
+        #total = #total + n
+    return #total
+
+mcfun main:
+    var #out = sumEvens()
+    /tellraw @a {{text(#out)}}

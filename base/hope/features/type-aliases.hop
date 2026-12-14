@@ -1,0 +1,8 @@
+type point2d == num # num;
+
+dec manhattan : point2d -> num;
+--- manhattan (x, y) <= x + y;
+
+dec distance : num;
+--- distance <= manhattan (3.0, 4.0);
+! Evaluates to 7.0

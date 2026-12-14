@@ -1,0 +1,7 @@
+x-primes: [2, 3, 5, 7, 11]
+
+services:
+  primes:
+    image: alpine:3.20
+    entrypoint: ["sh", "-c", "echo $# $1 $5", "--"]
+    command: ["2", "3", "5", "7", "11"]

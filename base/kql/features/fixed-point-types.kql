@@ -1,0 +1,7 @@
+let Money = (amount: decimal) {
+    let scaled = round(amount, 2);
+    iff(scaled between (decimal(0.00) .. decimal(1000.00)), scaled, decimal(null))
+};
+let added = Money(decimal(12.50)) + Money(decimal(3.75));
+let doubled = Money(decimal(10.00)) * decimal(2);
+print Added = added, Doubled = doubled

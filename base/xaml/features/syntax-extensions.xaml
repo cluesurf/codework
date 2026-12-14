@@ -1,0 +1,8 @@
+<StackPanel
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:local="clr-namespace:MacroApp">
+  <!-- Custom MarkupExtension extends XAML syntax to repeat an operation 3 times -->
+  <local:Accumulator x:Name="TotalBox" Start="0" Value="{local:Repeat Count=3, Step=1}" />
+  <TextBlock Text="{Binding Value, ElementName=TotalBox}" />
+</StackPanel>

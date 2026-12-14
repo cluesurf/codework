@@ -1,0 +1,6 @@
+fun positive_ratio(numerator, denominator) {
+    $assert(denominator > 0);
+    return numerator / denominator;
+}
+
+$println(positive_ratio(10, 2).to_s());

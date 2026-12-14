@@ -1,0 +1,9 @@
+PROC double.from.channel (INT result)
+  CHAN OF INT ch:
+  INT received:
+  SEQ
+    PAR
+      ch ! 21
+      ch ? received
+    result := received * 2
+:

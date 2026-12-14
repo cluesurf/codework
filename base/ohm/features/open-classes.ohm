@@ -1,0 +1,9 @@
+// Base integer grammar extended non-destructively via grammar inheritance
+BaseInteger {
+  Expr = integer
+  integer = digit+
+}
+
+ExtendedInteger <: BaseInteger {
+  Expr += integer "." "isEvenNumber" "(" ")"  -- isEven
+}

@@ -1,0 +1,8 @@
+fn increment(x) { x + 1 }
+fn square(x) { x * x }
+fn compose(f, g) { fn(x) { f(g(x)) } }
+
+let inc_then_square = compose(square, increment);
+let result = inc_then_square(4);
+
+{result: result}

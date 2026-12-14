@@ -1,0 +1,7 @@
+BigIntModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+  -- ASN.1 INTEGER is unbounded in precision by standard X.680
+  BigNumber ::= INTEGER
+
+  twoPow100   BigNumber ::= 1267650600228229401496703205376
+  factorial30 BigNumber ::= 265252859812191058636308480000000
+END

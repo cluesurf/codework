@@ -1,0 +1,9 @@
+\begin{circus}
+  \circprocess~FrameDemo \circdef \circbegin
+    \begin{schema}{State}
+      px, qx : \num
+    \end{schema}
+    \circaction~SetX \circdef \circval v : \num @ px : [ true, px = v ] \\
+    \circspot px := 1 \circseq qx := 5 \circseq SetX(9)
+  \circend
+\end{circus}

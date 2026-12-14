@@ -1,0 +1,14 @@
+@prefix ex: <https://example.org/org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# Direct management edges plus a SHACL one-or-more property path (:manages+)
+ex:Ada ex:manages ex:Ben .
+ex:Ben ex:manages ex:Cam .
+ex:Cam ex:manages ex:Dee .
+
+ex:AllReportsShape a sh:NodeShape ;
+    sh:targetNode ex:Ada ;
+    sh:property [
+        sh:path [ sh:oneOrMorePath ex:manages ] ;
+        sh:hasValue ex:Ben , ex:Cam , ex:Dee
+    ] .

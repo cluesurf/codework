@@ -1,0 +1,6 @@
+{curl 8.0 applet}
+
+{let greeting:String = "Hello, \"world\"\n"}
+{let last-char:char = greeting[greeting.size - 1]}
+
+{text Length: {value greeting.size}, ends with LF: {value last-char == '\n'}}

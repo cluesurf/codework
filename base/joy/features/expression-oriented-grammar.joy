@@ -1,0 +1,6 @@
+(* Conditional combinator ifte yields its chosen value directly *)
+DEFINE
+    label == [2 rem 0 =] [pop "even"] [pop "odd"] ifte .
+
+8 label .
+7 label .

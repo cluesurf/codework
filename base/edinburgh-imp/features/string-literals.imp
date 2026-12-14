@@ -1,0 +1,7 @@
+%begin
+  %string(32) greeting
+  greeting = "Hello, ""world""" . snl
+  printstring(greeting)
+  write(length(greeting), 1)
+  newline
+%endofprogram

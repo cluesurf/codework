@@ -1,0 +1,18 @@
+@ Pretest WHILE/REPEAT/END loop halving n while n > 1
+<<
+  -> n
+  <<
+    0 -> count
+    <<
+      WHILE n 1 > REPEAT
+        n 2 / IP 'n' STO
+        count 1 + 'count' STO
+      END
+      count
+    >>
+  >>
+>>
+'HALVINGS' STO
+
+1 HALVINGS  @ 0
+16 HALVINGS @ 4

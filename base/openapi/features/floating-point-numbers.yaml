@@ -1,0 +1,19 @@
+openapi: 3.1.0
+info:
+  title: Circle Area API
+  version: 1.0.0
+paths:
+  /circle-area:
+    get:
+      operationId: circleArea
+      parameters:
+        - name: radius
+          in: query
+          required: true
+          schema: { type: number, format: double, example: 2.5 }
+      responses:
+        "200":
+          description: Computed IEEE-754 double area
+          content:
+            application/json:
+              schema: { type: number, format: double, example: 19.634954084936208 }

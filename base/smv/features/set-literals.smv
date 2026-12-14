@@ -1,0 +1,7 @@
+MODULE main
+VAR
+  -- Duplicate members in a set expression deduplicate automatically
+  tag : {red, blue, red, green};
+DEFINE
+  card := count(tag = red, tag = blue, tag = green);
+SPEC AG (tag in {red, blue, green} & card = 1)

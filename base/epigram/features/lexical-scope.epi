@@ -1,0 +1,9 @@
+let base : Nat
+  base => 10
+
+let addBase (x : Nat) : Nat
+  addBase x => plus x base
+
+let caller (base : Nat) : Nat
+  caller base => addBase 5
+-- caller 100 evaluates to 15 because addBase captures outer base = 10

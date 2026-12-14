@@ -1,0 +1,18 @@
+pub fn sum_positive() -> i64 {
+    let items = [3, -1, 4, -2, 5];
+    let mut total = 0;
+    let mut i: usize = 0;
+    while i < 5 {
+        let value = items[i];
+        i += 1;
+        if value < 0 {
+            continue;
+        }
+        total += value;
+    }
+    total
+}
+
+pub fn main() -> i64 {
+    sum_positive()
+}

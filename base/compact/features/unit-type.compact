@@ -1,0 +1,10 @@
+import CompactStandardLibrary;
+
+pure circuit recordPing(): [] {
+  return [];
+}
+
+export pure circuit verifyUnit(): Boolean {
+  const done: [] = recordPing();
+  return done == [];
+}

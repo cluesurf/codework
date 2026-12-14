@@ -1,0 +1,9 @@
+syntax = "proto2";
+package config.v1;
+
+// Pure declarative configuration with static defaults and zero ambient I/O.
+message ServiceConfig {
+  optional string host = 1 [default = "api.local"];
+  optional uint32 port = 2 [default = 8080];
+  optional uint32 workers = 3 [default = 4];
+}

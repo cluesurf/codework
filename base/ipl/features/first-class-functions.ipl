@@ -1,0 +1,12 @@
+; Store routine symbols FADD1 and FSQR on list LFNS and execute each
+RAPP  10  N3    0000   ; Initial value 3
+      10  LFNS  0000   ; Load function list
+RLOP  J60       0000   ; Advance to next routine symbol
+      70  RDON  0000   ; Done when end of list reached
+      20  W0    0000   ; Save cursor
+      11  W0    0000   ; Fetch routine symbol
+      J1        0000   ; Execute symbol on current value
+      11  W0    RLOP
+RDON  J0        0000
+LFNS  00  FADD1 0000
+      00  FSQR  0000

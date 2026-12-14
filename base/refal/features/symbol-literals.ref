@@ -1,0 +1,12 @@
+$ENTRY Go {
+    , "ready" : s.Left
+    , "ready" : s.Right
+    , "paused" : s.Paused
+    = <Prout <SameSymbol s.Left s.Right>>
+      <Prout <SameSymbol s.Left s.Paused>>;
+}
+
+SameSymbol {
+    s.Sym s.Sym = True;
+    s.A s.B = False;
+}

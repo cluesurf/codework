@@ -1,0 +1,12 @@
+module tracing_collection where
+
+-- Managed OCaml runtime traces reachable terms and reclaims unreachable graphs
+data Chain : U :=
+  | stop (id : Nat)
+  | link (id : Nat) (next : Chain)
+
+def headChain : Chain := link 1 (link 2 (stop 3))
+
+def headId : Chain -> Nat := split
+  | stop id -> id
+  | link id _ -> id

@@ -1,0 +1,6 @@
+# Prefix S-expression grammar matching (* (+ 3 4) 5) unambiguously
+ComputeScaled <- PrefixExpr
+PrefixExpr    <- "(" Op WS+ PrefixExpr WS+ PrefixExpr ")" / Number
+Op            <- "+" / "*"
+Number        <- [0-9]+
+WS            <- [ \t]

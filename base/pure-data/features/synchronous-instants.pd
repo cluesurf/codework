@@ -1,0 +1,13 @@
+#N canvas 100 100 500 300 12;
+#X obj 40 30 loadbang;
+#X obj 40 80 t b b;
+#X obj 140 130 s ready;
+#X obj 260 130 r ready;
+#X obj 260 180 s done;
+#X obj 40 180 print tick0_ready;
+#X obj 260 230 print tick0_done;
+#X connect 0 0 1 0;
+#X connect 1 1 2 0;
+#X connect 1 0 5 0;
+#X connect 3 0 4 0;
+#X connect 3 0 6 0;

@@ -1,0 +1,13 @@
+; Exact base-10 BCD arithmetic using Z80 DAA instruction
+bcd_demo:
+    ld a, 0x10          ; 0.10
+    add a, 0x20         ; + 0.20
+    daa                 ; A = 0x30 (exact 0.30)
+    cp 0x30
+    ret nz
+    ld a, 0x99          ; 0.99 cents
+    add a, 0x99
+    daa
+    add a, 0x99
+    daa                 ; A = 0x97 (cents of 59.97)
+    ret

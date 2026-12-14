@@ -1,0 +1,10 @@
+Private baseVal As Integer = 10
+
+Public Function AddBase(x As Integer) As Integer
+  Return x + baseVal
+End
+
+Public Sub Main()
+  Dim baseVal As Integer = 100
+  Print AddBase(5)
+End

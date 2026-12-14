@@ -1,0 +1,7 @@
+# Discover and run inline tests directly with: semauri test built-in-test-blocks.suri
+define function add taking a as integer, b as integer returning integer to (a plus b).
+
+test "add computes integer sum" do
+  let sum be invoke add to (2, 3).
+  assert sum is equal to 5.
+end.

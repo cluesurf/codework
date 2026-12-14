@@ -1,0 +1,11 @@
+# Compile shared module to multiple targets:
+# separan build --target js greet.sep && separan build --target rust greet.sep
+SEP:greet
+  func greet(name) :greet_body
+    return "Hello, " + name + "!"
+  endfunc:greet_body
+END_SEP:greet
+
+SEP:main
+  print greet("Ada")
+END_SEP:main

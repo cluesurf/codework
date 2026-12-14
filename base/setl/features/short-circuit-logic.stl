@@ -1,0 +1,15 @@
+program short_circuit_logic_demo;
+    probe_count := 0;
+    print(safe_divides(0, 10));          $ false
+    print(true or probe_side_effect());  $ true
+    print(probe_count);                  $ 0
+
+    proc safe_divides(divisor, dividend);
+        return divisor /= 0 and (dividend mod divisor = 0);
+    end proc safe_divides;
+
+    proc probe_side_effect();
+        probe_count +:= 1;
+        return true;
+    end proc probe_side_effect;
+end program short_circuit_logic_demo;

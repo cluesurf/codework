@@ -1,0 +1,9 @@
+let greeting = "Hello, \"world\"\n";
+let bytes = to_bytes(greeting);
+let ends_with_lf = bytes[len(bytes) - 1] == 10;
+
+{
+    greeting: greeting,
+    length: len(bytes),
+    ends_with_lf: ends_with_lf
+}

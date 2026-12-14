@@ -1,0 +1,4 @@
+SELECT ?temp ?tier WHERE {
+  VALUES ?temp { 32 20 8 }
+  BIND(IF(?temp >= 30, "hot", IF(?temp >= 15, "mild", "cold")) AS ?tier)
+}

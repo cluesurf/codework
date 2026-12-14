@@ -1,0 +1,12 @@
+fn inspectBlockScope() {
+  let total = 10
+  let innerTotal = 0
+  {
+    let total = 25
+    innerTotal = total
+  }
+  return [innerTotal, total]
+}
+
+let pair = inspectBlockScope()
+print("${pair[0]}, ${pair[1]}")

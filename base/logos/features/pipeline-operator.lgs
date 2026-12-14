@@ -1,0 +1,14 @@
+use "std/array"
+use "std/string"
+
+fn capitalize(word) {
+  return upper(slice(word, 0, 1)) + slice(word, 1, len(word))
+}
+
+let formatted = " ada lovelace "
+  |> trim()
+  |> split(" ")
+  |> map(fn(word) -> capitalize(word))
+  |> join(" ")
+
+print(formatted)

@@ -1,0 +1,11 @@
+.\" Iterate over variadic word arguments using length and shift
+.de sumLengths
+.nr total 0
+.while (\\n[.$] > 0) \{\
+.length wordLen "\\$1"
+.nr total +\\n[wordLen]
+.shift
+.\}
+\\n[total]
+..
+.sumLengths ant bear cat

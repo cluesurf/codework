@@ -1,0 +1,8 @@
+package csv
+
+// Separate package namespaces (package csv vs package tsv) isolate identical type names
+type Format
+{
+    delimiter string(4)
+    payload   string(256)
+}

@@ -1,0 +1,8 @@
+# Canonical formatting produced by: semauri fmt formatter.suri
+define function greet taking name as text returning text:
+  return "Hello, " joined with name joined with "!".
+end.
+
+let greeting be invoke greet to "Ada".
+assert greeting is equal to "Hello, Ada!".
+print greeting.

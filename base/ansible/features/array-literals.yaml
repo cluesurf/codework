@@ -1,0 +1,14 @@
+- name: Construct a YAML sequence literal and inspect bounds
+  hosts: localhost
+  gather_facts: false
+  vars:
+    primes: [2, 3, 5, 7, 11]
+  tasks:
+    - name: Collect length, first element, and last element
+      ansible.builtin.set_fact:
+        summary: "{{ [primes | length, primes | first, primes | last] }}"
+
+    - name: Verify result tuple
+      ansible.builtin.assert:
+        that:
+          - summary == [5, 2, 11]

@@ -1,0 +1,9 @@
+app Library
+Given
+  Book { title: text, pages: int }
+  policy Book read=members
+When
+  scenario summarize_book() -> text by=members
+    do
+      let book = Book { title = "SICP", pages = 657 }
+      return "{book.title} ({book.pages} pages)"

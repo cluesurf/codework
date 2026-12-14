@@ -1,0 +1,8 @@
+// One shared Rhyme module compiled to both JavaScript and native C
+export fn greet(name: string): string {
+  "Hello, " + name + "!"
+}
+{
+  jsTarget: greet("Ada"),
+  cTarget: greet("Ada")
+}

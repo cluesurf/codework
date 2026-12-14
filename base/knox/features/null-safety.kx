@@ -1,0 +1,18 @@
+fn findCity(code: string) -> Option<string> {
+  if code == "BKY" {
+    return Some("Berkeley");
+  }
+  return None;
+}
+
+fn resolveCity(code: string) -> string {
+  return match findCity(code) {
+    Some(city) => city,
+    None => "unknown",
+  };
+}
+
+fn main() -> () {
+  print(resolveCity("BKY"));
+  print(resolveCity("ZZZ"));
+}

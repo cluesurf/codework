@@ -1,0 +1,8 @@
+Def dynamicSlot(self | slot, sum, len)
+{
+  slot := 10;
+  sum := slot + 5;
+  slot := "ten";
+  len := size(slot);
+  ^Array(sum, len);
+}

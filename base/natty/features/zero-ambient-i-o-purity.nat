@@ -1,0 +1,5 @@
+# Pure logic provides no clock, filesystem, or environment primitives.
+Definition: For any string s, normalize_name(s) = trim(s).
+
+Theorem: normalize_name(" Ada ") = "Ada".
+Proof: By definition of normalize_name.

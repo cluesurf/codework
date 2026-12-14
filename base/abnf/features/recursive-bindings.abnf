@@ -1,0 +1,4 @@
+; Self-recursive grammar rule for nested factorial calls
+fact-expr = "factorial(" ( base-case / fact-expr ) ")"
+base-case = "0" / "5"
+expr      = 1*DIGIT / "(" expr "+" expr ")"

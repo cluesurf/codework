@@ -1,0 +1,4 @@
+// Valid 1..65535 ports yield Ok(Pairs); "0" or "abc" return a structured Err
+nonzero_digit = _{ '1'..'9' }
+port = @{ nonzero_digit ~ ASCII_DIGIT{0, 4} }
+parse_port = { SOI ~ port ~ EOI }

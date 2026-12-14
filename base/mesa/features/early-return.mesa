@@ -1,0 +1,10 @@
+EarlyReturnDemo: PROGRAM =
+BEGIN
+  FirstEven: PUBLIC PROCEDURE [nums: DESCRIPTOR FOR ARRAY OF INTEGER] RETURNS [INTEGER] =
+  BEGIN
+    FOR i: CARDINAL IN [0..LENGTH[nums]) DO
+      IF nums[i] MOD 2 = 0 THEN RETURN [nums[i]];
+    ENDLOOP;
+    RETURN [-1];
+  END;
+END.

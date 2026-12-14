@@ -1,0 +1,8 @@
+// Untyped helper crosses a gradual boundary into a typed Wap function
+loadRaw(flag) := if flag then 21 else "bad"
+
+doubleCount(n: int): int := n * 2
+
+result = doubleCount(loadRaw(true))
+assert result == 42
+// doubleCount(loadRaw(false)) fails the runtime int boundary check

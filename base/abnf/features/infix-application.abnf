@@ -1,0 +1,5 @@
+; Alternation '/' and range '-' act as infix grammar operators
+divides-expr = operand SP "divides" SP operand
+operand      = "3" / "12"
+boolean      = "true" / "false"
+SP           = %x20

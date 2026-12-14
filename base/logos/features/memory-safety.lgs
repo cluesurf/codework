@@ -1,0 +1,10 @@
+use "std/array"
+
+// Logos enforces bounds-checked slices and managed values with zero raw pointers.
+let numbers = [1, 2, 3, 4]
+let total = 0
+for n in numbers {
+  total += n
+}
+push(numbers, 5)
+print("${total}, len=${len(numbers)}")

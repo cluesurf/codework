@@ -1,0 +1,10 @@
+// Built with `poplar build` using project pack configuration
+namespace greet_cli
+
+pack:
+    name = "greet-cli"
+    format = 48
+    entry = load
+
+mcfun load:
+    /tellraw @a "Hello from greet-cli"

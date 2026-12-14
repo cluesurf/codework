@@ -1,0 +1,9 @@
+module pattern_matching where
+
+def classifyScore (score : Nat) : String :=
+  match score with
+  | 100 -> "perfect"
+  | n ->
+    if geq n 80 then "strong"
+    else if geq n 60 then "passing"
+    else "retry"

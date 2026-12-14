@@ -1,0 +1,9 @@
+// Plain bindings are immutable by default; var opts into mutation
+let base = 10
+let next = base + 5
+var counter = 0
+counter = counter + 2
+{
+  next: next,
+  counter: counter
+}

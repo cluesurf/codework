@@ -1,0 +1,12 @@
+// IEEE-754 floating-point arithmetic in Souffle Datalog
+.decl circle(radius: float)
+.decl area(radius: float, result: float)
+.decl special_float(label: symbol, value: float)
+.output area
+.output special_float
+
+circle(2.5).
+area(r, 3.141592653589793 * r * r) :- circle(r).
+
+special_float("inf", 1.0 / 0.0).
+special_float("nan", 0.0 / 0.0).

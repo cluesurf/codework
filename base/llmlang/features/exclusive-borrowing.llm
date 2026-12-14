@@ -1,0 +1,8 @@
+// Single exclusive mutable reference (~) enables in-place mutation
+: appendValue list:~[i64] value:i64
+    @ push ~ ^1 > ^0
+
+: main
+    = items [1, 2, 3]
+    . @ appendValue ~ items 9
+    > items

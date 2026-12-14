@@ -1,0 +1,8 @@
+#lang attalambda
+
+; Compile to Racket CS bytecode: raco make hello.attl
+; Execute on the managed VM:     racket hello.attl
+(def greet name =
+  (string-append "Hello, " (string-append name "!\n")))
+
+(stdout (greet "Ada"))

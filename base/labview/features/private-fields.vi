@@ -1,0 +1,13 @@
+// LabVIEW Class (.lvclass): private data cluster enforced by compiler
+Class SecretCounter {
+    PrivateData Cluster { I32 count = 0; }
+
+    Public Method next(SecretCounter self) -> (SecretCounter out, I32 value) {
+        value = self.count + 1;
+        out = BundleByName(self, count = value);
+    }
+}
+
+// External VIs cannot Unbundle SecretCounter.count directly (broken wire)
+(SecretCounter c1, I32 v1) = New(SecretCounter).next(); // v1 = 1
+(SecretCounter c2, I32 v2) = c1.next();                 // v2 = 2

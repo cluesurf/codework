@@ -1,0 +1,12 @@
+fn addOne(x: number): number = x + 1
+fn square(x: number): number = x * x
+
+let ops = [addOne, square]
+
+fn applyAll(fns, value) =
+  match fns {
+    [] => value,
+    [f, ...rest] => applyAll(rest, f(value))
+  }
+
+let result = applyAll(ops, 3)

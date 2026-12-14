@@ -1,0 +1,6 @@
+fn check_greeting() {
+    greeting = "Hello, \"world\"\n"
+    return greeting.ends_with("\n") && greeting.contains("\"world\"")
+}
+
+print(check_greeting())

@@ -1,0 +1,13 @@
+namespace Math;
+
+struct ClampParams {
+  value: int32;
+  low: int32;
+  high: int32;
+}
+
+table ClampResult {
+  clamped: int32;
+}
+
+root_type ClampResult;

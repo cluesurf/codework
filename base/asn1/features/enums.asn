@@ -1,0 +1,16 @@
+TrafficLightModule DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+  TrafficLight ::= ENUMERATED {
+    red    (0),
+    yellow (1),
+    green  (2)
+  }
+
+  LightTransition ::= SEQUENCE {
+    current TrafficLight,
+    next    TrafficLight
+  }
+
+  redToGreen    LightTransition ::= { current red,    next green }
+  greenToYellow LightTransition ::= { current green,  next yellow }
+  yellowToRed   LightTransition ::= { current yellow, next red }
+END

@@ -1,0 +1,7 @@
+{{!-- slot begins as integer 10 and is rebound to string "ten" at render time --}}
+{{#with 10 as |slot|}}
+  <p>Integer addition: {{add slot 5}}</p>
+{{/with}}
+{{#with "ten" as |slot|}}
+  <p>String length: {{slot.length}}</p>
+{{/with}}

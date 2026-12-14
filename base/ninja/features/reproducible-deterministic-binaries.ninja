@@ -1,0 +1,9 @@
+cc = clang
+repro_flags = -O2 -ffile-prefix-map=src=. -Wl,--build-id=none
+
+rule compile_repro
+  command = SOURCE_DATE_EPOCH=0 $cc $repro_flags $in -o $out
+  description = REPRO $out
+
+build hello: compile_repro src/hello.c
+default hello

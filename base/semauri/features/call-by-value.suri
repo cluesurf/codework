@@ -1,0 +1,10 @@
+# Scalar arguments are passed by value so local updates leave caller bindings intact.
+define function add_ten_locally taking mutable amount as integer returning integer:
+  set amount to amount plus 10.
+  return amount.
+end.
+
+let price be 50.
+let adjusted be invoke add_ten_locally to price.
+assert adjusted is equal to 60.
+assert price is equal to 50.

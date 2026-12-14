@@ -1,0 +1,9 @@
+activity SafeFormula(Integer) -> String
+  computes "if divisor == 0 { return \"#DIV/0!\" }; return fmt.Sprintf(\"%d\", (10/divisor)+5)"
+  assembling {
+    choice "zero-guard" error_branch at "1"
+      intent "Return 7 for divisor 5 and propagate #DIV/0! error value for 0."
+    case "5" -> "7"
+    case "0" -> "#DIV/0!"
+    attempts "4"
+}

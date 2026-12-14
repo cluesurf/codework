@@ -1,0 +1,11 @@
+CountedLoopDemo: PROGRAM =
+BEGIN
+  SumSquares: PUBLIC PROCEDURE RETURNS [total: CARDINAL] =
+  BEGIN
+    total <- 0;
+    FOR i: CARDINAL IN [1..5] DO
+      total <- total + i * i;
+    ENDLOOP;
+    RETURN [total]; -- 55
+  END;
+END.

@@ -1,0 +1,11 @@
+import CompactStandardLibrary;
+
+struct Book {
+  title: Opaque<"string">;
+  pages: Uint<32>;
+}
+
+export pure circuit sampleBook(): [Opaque<"string">, Uint<32>] {
+  const book: Book = Book { title: "SICP", pages: 657 };
+  return [book.title, book.pages];
+}

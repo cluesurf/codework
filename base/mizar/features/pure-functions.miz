@@ -1,0 +1,17 @@
+:: Mizar functors are pure mathematical functions with zero side effects
+environ
+ vocabularies NUMBERS, INT_1, ARYTM_3;
+ notations INT_1, XCMPLX_0;
+ requirements NUMERALS, ARITHM;
+
+begin
+
+definition
+  let a, b be Integer;
+  func squareSum(a, b) -> Integer equals
+    a * a + b * b;
+  coherence;
+end;
+
+theorem
+  squareSum(3, 4) = 25;

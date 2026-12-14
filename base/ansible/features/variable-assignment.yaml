@@ -1,0 +1,18 @@
+- name: Update mutable facts across sequential tasks
+  hosts: localhost
+  gather_facts: false
+  vars:
+    score: 10
+  tasks:
+    - name: Increment score by 15
+      ansible.builtin.set_fact:
+        score: "{{ (score | int) + 15 }}"
+
+    - name: Reassign score to 40
+      ansible.builtin.set_fact:
+        score: 40
+
+    - name: Verify final value
+      ansible.builtin.assert:
+        that:
+          - score | int == 40

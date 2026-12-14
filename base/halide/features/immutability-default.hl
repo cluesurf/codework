@@ -1,0 +1,11 @@
+#include "Halide.h"
+using namespace Halide;
+
+int binding_demo() {
+    const Expr base = 10;
+    const Expr next = base + 5; // immutable Halide IR expression
+    int counter = 0;            // explicit mutable host counter
+    counter += 1;
+    counter += 1;
+    return counter;             // 2
+}

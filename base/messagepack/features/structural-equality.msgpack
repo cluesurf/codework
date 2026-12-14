@@ -1,0 +1,5 @@
+# Two independently encoded Node("a", [1, 2]) values share identical bytes
+# left  = Node("a", [1, 2])
+92 a1 61 92 01 02
+# right = Node("a", [1, 2]) (byte-equal structural match)
+92 a1 61 92 01 02

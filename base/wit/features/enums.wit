@@ -1,0 +1,11 @@
+package example:traffic@0.1.0;
+
+interface signals {
+  enum traffic-light {
+    red,
+    yellow,
+    green,
+  }
+
+  next-light: func(light: traffic-light) -> traffic-light;
+}

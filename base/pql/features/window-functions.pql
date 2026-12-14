@@ -1,0 +1,9 @@
+let employees = datatable(name: string, department: string, salary: int) [
+    "Ada", "Eng", 140,
+    "Cam", "Eng", 110,
+    "Ben", "Ops", 95
+];
+employees
+| sort by department asc, salary desc
+| extend dept_rank = row_number(1, prev(department) != department)
+| project name, department, salary, dept_rank

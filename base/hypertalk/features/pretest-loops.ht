@@ -1,0 +1,8 @@
+function halvings n
+  put 0 into steps
+  repeat while n > 1
+    put n div 2 into n
+    add 1 to steps
+  end repeat
+  return steps
+end halvings

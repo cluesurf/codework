@@ -1,0 +1,10 @@
+fun display_name(nickname) {
+    if (nickname == nil) {
+        return "guest";
+    }
+    return nickname;
+}
+
+let nickname = nil;
+$println(display_name(nickname));
+$println(display_name("Ada"));

@@ -1,0 +1,5 @@
+let state0 = {score: 10};
+let state1 = map_set(state0, "score", state0.score + 15);
+let state2 = map_set(state1, "score", 40);
+
+{final_score: state2.score}

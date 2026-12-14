@@ -1,0 +1,12 @@
+// Structural and range pattern matching over integer scores
+classifyScore(score: int): text := match score {
+  100 => "perfect"
+  80..99 => "strong"
+  60..79 => "passing"
+  _ => "retry"
+}
+
+assert classifyScore(100) == "perfect"
+assert classifyScore(88) == "strong"
+assert classifyScore(65) == "passing"
+assert classifyScore(42) == "retry"

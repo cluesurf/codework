@@ -1,0 +1,10 @@
+function Halvings(start: SignedInt) returns steps: SignedInt =
+begin
+  var n: SignedInt := start
+  steps := 0
+  loop
+    exit when n <= 1
+    n := n div 2
+    steps := steps + 1
+  end loop
+end Halvings

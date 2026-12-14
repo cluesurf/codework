@@ -1,0 +1,13 @@
+canvas {
+  width = 240
+  height = 120
+}
+
+forall Service s {
+  port = 8080
+  nextPort = port + 1
+  -- Reassigning port without override is rejected by the Style compiler
+  shape s.node = Circle {
+    r : 24
+  }
+}

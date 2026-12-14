@@ -1,0 +1,22 @@
+View ShortCircuitView [
+    width = 280,
+    height = 48,
+    probeCount: number = 0,
+
+    safeDivides(divisor: number, dividend: number): boolean {
+        return divisor !== 0 && dividend % divisor === 0
+    },
+
+    probeSideEffect(): boolean {
+        probeCount = probeCount + 1
+        return true
+    },
+
+    check(): string {
+        const divZero = safeDivides(0, 10)
+        const skipped = true || probeSideEffect()
+        return `${divZero}, ${skipped}, ${probeCount}`
+    },
+
+    Text [ x = center, y = center, text = { check() } ]
+]

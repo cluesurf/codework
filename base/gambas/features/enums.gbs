@@ -1,0 +1,16 @@
+Public Enum Red, Yellow, Green
+
+Public Function NextLight(light As Integer) As Integer
+  Select Case light
+    Case Red
+      Return Green
+    Case Green
+      Return Yellow
+    Case Else
+      Return Red
+  End Select
+End
+
+Public Sub Main()
+  Print NextLight(Red); NextLight(Green); NextLight(Yellow)
+End

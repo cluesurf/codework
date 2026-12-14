@@ -1,0 +1,18 @@
+@scene {
+  box#clamp-gauge;
+}
+
+#clamp-gauge {
+  --value: 14;
+  --low: 0;
+  --high: 10;
+  --clamped: clamp(var(--low), var(--value), var(--high));
+  scale: var(--clamped) 1 1;
+}
+
+@when style(--value < 0) {
+  #clamp-gauge { color: #3b82f6; }
+}
+@else {
+  #clamp-gauge { color: #10b981; }
+}

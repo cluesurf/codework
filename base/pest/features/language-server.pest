@@ -1,0 +1,7 @@
+/// Matches a greeting call with hover docs and go-to-definition in pest-ide-tools
+greet = { "greet(" ~ name ~ ")" }
+
+/// Identifier argument for greet
+name = @{ ASCII_ALPHA ~ (ASCII_ALPHANUMERIC | "_")* }
+
+file = { SOI ~ greet ~ EOI }

@@ -1,0 +1,12 @@
+#include "Halide.h"
+using namespace Halide;
+
+int clamp_val(int value, int low, int high) {
+    if (value < low) {
+        return low;
+    } else if (value > high) {
+        return high;
+    } else {
+        return value;
+    }
+}

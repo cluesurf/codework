@@ -1,0 +1,9 @@
+* Floating-point circleArea computation with XL savevalues
+AREA     FVARIABLE 3.141592653589793*XL$RADIUS*XL$RADIUS
+         SIMULATE
+         INITIAL   XL$RADIUS,2.5
+         GENERATE  1
+         SAVEVALUE RES,V$AREA,XL
+         TERMINATE 1
+         START     1
+         END

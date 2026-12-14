@@ -1,0 +1,12 @@
+PRINT FNcount_digits(0)
+PRINT FNcount_digits(1234)
+END
+
+DEF FNcount_digits(n%)
+LOCAL digits%
+digits% = 0
+REPEAT
+  n% = n% DIV 10
+  digits% = digits% + 1
+UNTIL n% = 0
+=digits%

@@ -1,0 +1,10 @@
+# Double the top dyadic value on the stack
+double_value:
+push 2 0          # factor 2 (2 / 2^0)
+mul               # multiply argument by 2
+ret
+
+push 21 0
+call double_value
+print             # prints 42
+halt

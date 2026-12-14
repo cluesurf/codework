@@ -1,0 +1,15 @@
+{
+  "schema_version": "x07.x07ast@0.4.0",
+  "kind": "entry",
+  "module_id": "main",
+  "imports": ["std.vec"],
+  "decls": [
+    { "kind": "defn", "name": "main.add_one", "params": [{ "name": "x", "ty": "i32" }], "result": "i32", "body": ["+", "x", 1] },
+    { "kind": "defn", "name": "main.square", "params": [{ "name": "x", "ty": "i32" }], "result": "i32", "body": ["*", "x", "x"] }
+  ],
+  "solve": [
+    "begin",
+    ["let", "ops", ["vec.lit", "main.add_one", "main.square"]],
+    ["std.vec.fold", "ops", 3, ["fn", ["acc", "op"], ["call", "op", "acc"]]]
+  ]
+}

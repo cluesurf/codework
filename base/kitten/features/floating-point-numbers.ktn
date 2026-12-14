@@ -1,0 +1,9 @@
+define circle_area (Float64 -> Float64):
+  -> radius;
+  3.141592653589793 * radius * radius
+
+define main (-> +IO):
+  2.5 circle_area show say
+  (1.0 / 0.0) show say
+  (0.0 / 0.0) -> nan_val;
+  (nan_val != nan_val) show say

@@ -1,0 +1,6 @@
+extern _hypot(x: f64, y: f64) -> f64
+
+fn main()
+  dist := hypot(3.0, 4.0)
+  if dist == 5.0
+    exit(0)

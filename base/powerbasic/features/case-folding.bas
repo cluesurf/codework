@@ -1,0 +1,10 @@
+#COMPILE EXE
+#DIM ALL
+
+FUNCTION PBMAIN() AS LONG
+  LOCAL TotalCount AS LONG
+  TotalCount = 0
+  INCR totalcount
+  INCR totalcount
+  STDOUT FORMAT$(TOTALCOUNT)
+END FUNCTION

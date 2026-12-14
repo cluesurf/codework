@@ -1,0 +1,9 @@
+module constructor_patterns where
+
+data Shape : U :=
+  | circle (r : Float)
+  | rect (w h : Float)
+
+def area : Shape -> Float := split
+  | circle r -> mul 3.14159265 (mul r r)
+  | rect w h -> mul w h

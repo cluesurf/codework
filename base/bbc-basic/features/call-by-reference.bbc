@@ -1,0 +1,12 @@
+alpha% = 10
+beta% = 25
+PROCswapValues(alpha%, beta%)
+PRINT alpha%, beta%
+END
+
+DEF PROCswapValues(RETURN left%, RETURN right%)
+LOCAL tmp%
+tmp% = left%
+left% = right%
+right% = tmp%
+ENDPROC

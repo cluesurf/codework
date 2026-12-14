@@ -1,0 +1,8 @@
+; Compile to .dbo/.dbr bytecode: dbl hello.dbl && dblink hello && dbr hello
+MAIN HELLO
+PROC
+  OPEN(1, O, 'TT:')
+  WRITES(1, 'Hello, Ada!')
+  CLOSE 1
+  STOP
+END

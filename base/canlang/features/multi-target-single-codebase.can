@@ -1,0 +1,12 @@
+app Greeting
+## One checked Canlang module emits both a workerd web page and an MCP tool endpoint
+Given
+  GreetingLog { name: text trim }
+  policy GreetingLog read=members
+When
+  scenario greet(name: text) -> text by=members
+    do return "Hello, " + name + "!"
+Then
+  page / title="Greeting"
+    form greet fields=name
+    text greet(name="Ada")

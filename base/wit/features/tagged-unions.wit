@@ -1,0 +1,15 @@
+package example:geometry@0.1.0;
+
+interface shapes {
+  record rect-dims {
+    width: f64,
+    height: f64,
+  }
+
+  variant shape {
+    circle(f64),
+    rect(rect-dims),
+  }
+
+  area: func(value: shape) -> f64;
+}

@@ -1,0 +1,14 @@
+{
+  // Schema requiring an invoice object with string id and numeric items
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "schema": {
+    "type": "object",
+    "required": ["id", "items"],
+    "properties": {
+      "id": { "type": "string" },
+      "items": { "type": "array", "minItems": 1, "items": { "type": "number" } }
+    }
+  },
+  "validInvoice": { "id": "inv-100", "items": [12.5, 40] },
+  "invalidInvoice": { "items": ["not-a-number"] }
+}

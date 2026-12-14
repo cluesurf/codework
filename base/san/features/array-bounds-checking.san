@@ -1,0 +1,7 @@
+func readAt(nums, index) {
+    return nums[index]
+}
+
+dec nums = [10, 20, 30]
+stdout(readAt(nums, 2))
+// readAt(nums, 5) raises an index-out-of-bounds runtime error

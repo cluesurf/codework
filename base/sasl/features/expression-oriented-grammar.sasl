@@ -1,0 +1,7 @@
+|| Conditional expression yields a value directly
+def parityLabel n =
+    n rem 2 = 0 -> "even" ; "odd"
+
+def label = parityLabel 42
+
+label ?

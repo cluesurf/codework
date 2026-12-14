@@ -1,0 +1,15 @@
+.path-separator {
+  --platform-sep: "/";
+}
+
+@supports (selector(:is(.windows))) {
+  .windows .path-separator {
+    --platform-sep: "\\";
+  }
+}
+
+@supports not (selector(:is(.windows))) {
+  .path-separator {
+    --platform-sep: "/";
+  }
+}

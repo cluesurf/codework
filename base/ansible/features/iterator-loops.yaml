@@ -1,0 +1,19 @@
+- name: Sum word lengths with Ansible loop iteration
+  hosts: localhost
+  gather_facts: false
+  vars:
+    words:
+      - ant
+      - bear
+      - cat
+    total_length: 0
+  tasks:
+    - name: Accumulate each word length over the collection
+      ansible.builtin.set_fact:
+        total_length: "{{ (total_length | int) + (item | length) }}"
+      loop: "{{ words }}"
+
+    - name: Verify total length is 10
+      ansible.builtin.assert:
+        that:
+          - total_length | int == 10

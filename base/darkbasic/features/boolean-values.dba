@@ -1,0 +1,12 @@
+isReady as boolean
+hasError as boolean
+isReady = 1
+hasError = 0
+
+canRun as boolean
+failed as boolean
+canRun = isReady and (not hasError)
+failed = (not isReady) or hasError
+print canRun
+print failed
+end

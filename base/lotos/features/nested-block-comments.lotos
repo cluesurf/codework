@@ -1,0 +1,8 @@
+specification ActiveSpec [out] : noexit
+library NaturalNumber endlib
+behaviour
+  (* outer block comment
+     (* inner disabled expression: out !0; *)
+     only the active offer below compiles *)
+  out !42; stop
+endspec

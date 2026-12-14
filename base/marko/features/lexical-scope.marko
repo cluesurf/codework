@@ -1,0 +1,12 @@
+static const base = 10;
+
+static function addBase(x) {
+  return x + base;
+}
+
+static function runCaller() {
+  const base = 100;
+  return addBase(5);
+}
+
+<p>${runCaller()}</p>

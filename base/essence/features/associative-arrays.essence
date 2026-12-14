@@ -1,0 +1,10 @@
+language Essence 1.3
+
+letting Student be new type enum { Ada, Lin, Sam }
+letting initialScores be function(Ada --> 95, Lin --> 88, Sam --> 91)
+letting scores be function(Ada --> 95, Lin --> 92, Sam --> 91)
+
+find linScore : int(0..100)
+such that
+  linScore = scores(Lin),
+  initialScores(Ada) = 95

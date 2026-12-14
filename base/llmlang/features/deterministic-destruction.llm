@@ -1,0 +1,14 @@
+// Destructors run immediately at scope exit in reverse order
+S ScopeGuard
+    name: str
+    log: ~[str]
+
+: drop guard:ScopeGuard
+    @ push ~ ^0.log @ concat "drop:" $ ^0.name
+
+: main
+    = log []
+    . = outer ScopeGuard { name: "outer", log: ~ log }
+      = inner ScopeGuard { name: "inner", log: ~ log }
+      0
+    > log

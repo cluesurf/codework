@@ -1,0 +1,6 @@
+fn lineTotal(unitPrice: i32, quantity: i32) -> i32
+  return unitPrice * quantity
+
+fn main()
+  total: i32 := lineTotal(15, 3)
+  exit(total - 45)

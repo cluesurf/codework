@@ -1,0 +1,10 @@
+program call_by_reference_demo;
+    alpha := 10;
+    beta := 25;
+    swap_values(alpha, beta);
+    print(alpha, beta);  $ prints 25 10
+
+    proc swap_values(rw left, rw right);
+        [left, right] := [right, left];
+    end proc swap_values;
+end program call_by_reference_demo;

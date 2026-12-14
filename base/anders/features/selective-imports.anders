@@ -1,0 +1,7 @@
+module selective_imports where
+
+import stats (min, max)
+
+def low : Nat := min 3 7
+def high : Nat := max 3 7
+-- Referencing `abs` here is an unbound-name error because it was omitted

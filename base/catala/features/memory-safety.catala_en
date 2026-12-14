@@ -1,0 +1,13 @@
+declaration sum_values content integer
+  depends on items content list of integer
+  equals
+    combine all x among items in acc initially 0 with acc + x
+
+declaration scope SafeCollection:
+  output initial_sum content integer
+  output extended_sum content integer
+
+scope SafeCollection:
+  # Immutable value semantics forbid aliasing bugs and dangling pointers
+  definition initial_sum equals sum_values of [10; 20; 30]
+  definition extended_sum equals sum_values of [10; 20; 30; 40]

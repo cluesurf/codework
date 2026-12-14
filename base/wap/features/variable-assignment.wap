@@ -1,0 +1,9 @@
+// Reassign a mutable binding across sequential updates
+computeScore(): int {
+  score = 10
+  score = score + 15
+  score = 40
+  score
+}
+
+assert computeScore() == 40

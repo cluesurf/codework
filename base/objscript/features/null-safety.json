@@ -1,0 +1,21 @@
+{
+  "objscript": "0.2",
+  "description": "Static optional string return checked before dereferencing with fallback",
+  "functions": {
+    "findCity": {
+      "params": { "code": "string" },
+      "returns": "string?",
+      "body": [
+        { "if": { "op": "==", "left": { "ref": "code" }, "right": "BKY" },
+          "then": [{ "return": "Berkeley" }],
+          "else": [{ "return": null }] }
+      ]
+    }
+  },
+  "returns": "json",
+  "body": [
+    { "let": "found", "value": { "coalesce": { "call": "findCity", "args": { "code": "BKY" } }, "fallback": "unknown" } },
+    { "let": "missing", "value": { "coalesce": { "call": "findCity", "args": { "code": "ZZZ" } }, "fallback": "unknown" } },
+    { "return": { "obj": { "found": { "ref": "found" }, "missing": { "ref": "missing" } } } }
+  ]
+}

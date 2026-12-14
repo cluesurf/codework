@@ -1,0 +1,4 @@
+@ Pass a function as an argument and apply it twice
+addThree{x}: x + 3
+applyTwice{fn; value}: fn{fn{value}}
+applyTwice{addThree; 4}

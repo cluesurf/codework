@@ -1,0 +1,12 @@
+# Statements inside brace blocks terminate by newline without semicolons
+plan "Pair Bay" {
+  units mm
+  grid 50
+  scale 1:50
+  north up
+
+  wall exterior  thickness 200 { (0,0) (6000,0) (6000,4000) (0,4000) close }
+  wall partition thickness 100 { (3000,0) (3000,4000) }
+  room id=r_left  at (0,0)    size 3000x4000 label "Left"  uses office
+  room id=r_right at (3000,0) size 3000x4000 label "Right" uses office
+}

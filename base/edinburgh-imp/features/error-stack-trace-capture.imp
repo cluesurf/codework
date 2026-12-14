@@ -1,0 +1,18 @@
+%begin
+  %integerfn parseDigit(%string(8) ch)
+    %if ch < "0" %or ch > "9" %then %signal 9, 2
+    %result = charno(ch, 1) - '0'
+  %end
+  %integerfn parsePort(%string(8) text)
+    %result = parseDigit(text)
+  %end
+  %integerfn loadPort(%string(8) text)
+    %on %event 9 %start
+      %monitor
+      %result = -1
+    %finish
+    %result = parsePort(text)
+  %end
+  write(loadPort("x"), 1)
+  newline
+%endofprogram

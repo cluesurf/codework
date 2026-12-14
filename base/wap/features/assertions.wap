@@ -1,0 +1,7 @@
+// Built-in assert guards denominator > 0 before dividing
+positiveRatio(numerator: float, denominator: float): float {
+  assert denominator > 0
+  numerator / denominator
+}
+
+assert positiveRatio(9.0, 3.0) == 3.0

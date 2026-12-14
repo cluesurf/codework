@@ -1,0 +1,15 @@
+asyncapi: 3.0.0
+info:
+  title: Address Events
+  version: 1.0.0
+channels:
+  addresses:
+    address: mail/addresses
+    messages:
+      addressUpdated:
+        payload:
+          type: string
+          examples:
+            - |
+              Line 1
+              Line 2

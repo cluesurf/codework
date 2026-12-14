@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:parse_json="https://example.org/json_parser#"
+    xmlns:parse_toml="https://example.org/toml_parser#">
+  <rdf:Description rdf:about="https://example.org/pipeline/1">
+    <parse_json:parse>{"ok":true}</parse_json:parse>
+    <parse_toml:parse>ok = true</parse_toml:parse>
+  </rdf:Description>
+</rdf:RDF>

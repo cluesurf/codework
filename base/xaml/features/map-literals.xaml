@@ -1,0 +1,13 @@
+<StackPanel
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:sys="clr-namespace:System;assembly=mscorlib">
+  <StackPanel.Resources>
+    <ResourceDictionary x:Key="ports">
+      <sys:Int32 x:Key="http">80</sys:Int32>
+      <sys:Int32 x:Key="https">443</sys:Int32>
+      <sys:Int32 x:Key="ssh">22</sys:Int32>
+    </ResourceDictionary>
+  </StackPanel.Resources>
+  <TextBlock Text="{Binding [https], Source={StaticResource ports}}" />
+</StackPanel>

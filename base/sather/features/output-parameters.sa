@@ -1,0 +1,18 @@
+-- Native `out` parameter mode assigns parsed results back to the caller
+class PARSE_PORT_DEMO is
+   try_parse_port(text: STR, out port: INT): BOOL is
+      if text = "8080" then
+         port := 8080;
+         return true;
+      end;
+      port := 0;
+      return false;
+   end;
+
+   main is
+      p1, p2: INT;
+      ok1: BOOL := try_parse_port("8080", out p1);
+      ok2: BOOL := try_parse_port("abc", out p2);
+      #OUT + ok1 + ":" + p1 + " " + ok2 + ":" + p2 + "\n";
+   end;
+end;

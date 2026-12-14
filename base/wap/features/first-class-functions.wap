@@ -1,0 +1,10 @@
+// Store functions in a list and apply each operation in sequence
+addOne := it + 1
+square := it * it
+
+ops = [addOne, square]
+value = 3
+for op in ops {
+  value = op(value)
+}
+assert value == 16

@@ -1,0 +1,7 @@
+// Plush compiles .psh source to register-VM bytecode and executes it on the Rust VM:
+// $ plush hello.psh
+fun hello() {
+    $println("Hello, Ada!");
+}
+
+hello();

@@ -1,0 +1,8 @@
+def base = 10
+def next = base + 5
+def inc c = c + 1
+def counter = inc (inc 0)
+
+theorem immutable_defaults:
+  |- next = 15 /\ counter = 2
+  by conjI refl refl

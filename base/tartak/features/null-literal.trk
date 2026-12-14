@@ -1,0 +1,9 @@
+let nickname: string | null = null
+
+fn displayName(name: string | null): string =
+  match name {
+    null => "guest",
+    value => value
+  }
+
+let shown = displayName(nickname)

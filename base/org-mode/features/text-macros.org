@@ -1,0 +1,5 @@
+#+MACRO: MAX_VALUE (eval (if (> $1 $2) $1 $2))
+
+* Pre-Export Text Macro Expansion
+- Maximum of 10 and 25: {{{MAX_VALUE(10, 25)}}}
+- Maximum of (3 + 4) and 6: {{{MAX_VALUE((+ 3 4), 6)}}}

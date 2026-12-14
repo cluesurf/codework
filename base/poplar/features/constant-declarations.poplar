@@ -1,0 +1,10 @@
+namespace retries
+
+const MAX_RETRIES = 3
+
+fun totalAttempts(extra: int) -> int:
+    return MAX_RETRIES + extra
+
+mcfun main:
+    var #attempts = totalAttempts(2)
+    /tellraw @a {{text(#attempts)}}

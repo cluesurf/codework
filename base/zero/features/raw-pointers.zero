@@ -1,0 +1,8 @@
+; Local count = 10 on stack, raw ptr = &count, *ptr = 25, read count
+0000: 48 83 ec 08          ; sub rsp, 8            ; stack slot for count
+0004: c7 04 24 0a 00 00 00 ; mov dword [rsp], 10   ; count = 10
+000b: 48 89 e7             ; mov rdi, rsp          ; ptr = &count
+000e: c7 07 19 00 00 00    ; mov dword [rdi], 25   ; *ptr = 25
+0014: 8b 04 24             ; mov eax, [rsp]        ; return count = 25
+0017: 48 83 c4 08          ; add rsp, 8
+001b: c3                   ; ret

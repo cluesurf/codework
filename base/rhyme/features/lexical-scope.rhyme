@@ -1,0 +1,10 @@
+// addBase closes over outer base = 10 rather than caller's local 100
+let base = 10
+fn addBase(x) {
+  x + base
+}
+fn caller() {
+  let base = 100
+  addBase(5)
+}
+caller()

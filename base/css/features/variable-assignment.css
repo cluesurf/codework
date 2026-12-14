@@ -1,0 +1,10 @@
+.scoreboard {
+  --score: 10;
+  --score: calc(10 + 15);
+  --score: 40;
+  counter-reset: score var(--score);
+}
+
+.scoreboard::after {
+  content: counter(score);
+}

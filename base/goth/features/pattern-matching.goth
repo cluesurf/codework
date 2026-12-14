@@ -1,0 +1,10 @@
+# Exhaustive structural pattern matching with guarded ranges
+╭─ classifyScore : I64 → String
+╰─ match ₀
+     100 → "perfect"
+     s | s ≥ 80 ∧ s ≤ 99 → "strong"
+     s | s ≥ 60 ∧ s ≤ 79 → "passing"
+     _ → "retry"
+
+╭─ main : () → [4]String
+╰─ [100, 88, 65, 42] ↦ classifyScore

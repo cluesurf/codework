@@ -1,0 +1,17 @@
+Public Sub RecordSign(n As Integer, log As String[])
+  If n > 0 Then
+    log.Add("pos")
+  Else If n = 0 Then
+    log.Add("zero")
+  Else
+    log.Add("neg")
+  Endif
+End
+
+Public Sub Main()
+  Dim log As New String[]
+  RecordSign(-4, log)
+  RecordSign(0, log)
+  RecordSign(9, log)
+  Print log.Join(", ")
+End

@@ -1,0 +1,10 @@
+# Functions live inside arrays and can be applied sequentially
+╭─ addOne : I64 → I64
+╰─ ₀ + 1
+
+╭─ square : I64 → I64
+╰─ ₀ × ₀
+
+╭─ main : () → I64
+╰─ let ops = [addOne, square]
+   in fold (λ→ λ→ ₀ ₁) 3 ops  # 3 -> 4 -> 16

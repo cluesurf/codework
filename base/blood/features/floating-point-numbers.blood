@@ -1,0 +1,12 @@
+fn circle_area(radius: f64) -> f64 {
+    3.141592653589793 * radius * radius
+}
+
+fn main() {
+    let area = circle_area(2.5)
+    let inf = 1.0 / 0.0
+    let nan = 0.0 / 0.0
+    assert(inf.is_infinite())
+    assert(nan != nan)
+    assert(area > 19.63 && area < 19.64)
+}

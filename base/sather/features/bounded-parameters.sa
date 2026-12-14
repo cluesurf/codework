@@ -1,0 +1,15 @@
+-- Constrain generic type parameter `T` to subtype `$IS_LT{T}`
+class ORDER_UTIL{T < $IS_LT{T}} is
+   largest(first, second: T): T is
+      if first < second then return second; end;
+      return first;
+   end;
+end;
+
+class MAIN is
+   main is
+      a: INT := ORDER_UTIL{INT}::largest(7, 12);
+      b: STR := ORDER_UTIL{STR}::largest("apple", "pear");
+      #OUT + a + " " + b + "\n";
+   end;
+end;

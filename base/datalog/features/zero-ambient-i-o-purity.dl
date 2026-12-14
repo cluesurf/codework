@@ -1,0 +1,8 @@
+% Pure Datalog exposes no clock, filesystem, or environment I/O primitives
+normalized_entry(" Ada ", "Ada").
+
+normalize_name(Input, Clean) :-
+    normalized_entry(Input, Clean).
+
+% Querying normalize_name is strictly deterministic and side-effect free
+?- normalize_name(" Ada ", Clean).

@@ -1,0 +1,15 @@
+MODULE posttest_mod (IDENT = '1.0') =
+BEGIN
+  GLOBAL ROUTINE count_digits (n) =
+  BEGIN
+    LOCAL digits : INITIAL(0);
+    DO
+    BEGIN
+      n = .n / 10;
+      digits = .digits + 1;
+    END
+    WHILE .n GTR 0;
+    .digits
+  END;
+END
+ELUDOM

@@ -1,0 +1,7 @@
+let dot (n : Nat) (a : Vec Nat n) (b : Vec Nat n) : Nat
+  dot n a b <= rec a {
+    dot zero vnil vnil => zero
+    dot (suc k) (vcons x xs) (vcons y ys) =>
+      plus (mult x y) (dot k xs ys)
+  }
+-- Mismatched vector lengths fail unification statically

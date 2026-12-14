@@ -1,0 +1,8 @@
+// Compile and execute on Kujo's managed bytecode VM:
+//   kujo compile hello.kujo -o hello.kujobc
+//   kujo run hello.kujobc
+func greeting() {
+    return "Hello, Ada!"
+}
+
+print(greeting())

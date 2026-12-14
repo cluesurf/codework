@@ -1,0 +1,7 @@
+// Bind immutable constants; reassigning port is rejected
+let port = 8080
+let nextPort = port + 1
+{
+  port: port,
+  nextPort: nextPort
+}

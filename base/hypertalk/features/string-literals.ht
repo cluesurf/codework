@@ -1,0 +1,4 @@
+function buildGreeting
+  put "Hello, " & quote & "world" & quote & numToChar(10) into greeting
+  return the length of greeting && (the last char of greeting = numToChar(10))
+end buildGreeting

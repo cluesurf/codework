@@ -1,0 +1,17 @@
+@startuml
+!function $classifySign($n)
+  !if ($n > 0)
+    !return "positive"
+  !elseif ($n < 0)
+    !return "negative"
+  !else
+    !return "zero"
+  !endif
+!endfunction
+
+note as Output
+  classifySign(5) = $classifySign(5)
+  classifySign(0) = $classifySign(0)
+  classifySign(-2) = $classifySign(-2)
+end note
+@enduml

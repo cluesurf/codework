@@ -1,0 +1,10 @@
+syntax = "proto3";
+package syntax.v1;
+
+// Keywords like option, service, and message remain legal as field names.
+message ContextualDemo {
+  string match = 1;
+  optional string option = 2;
+  string service = 3;
+  string message = 4;
+}

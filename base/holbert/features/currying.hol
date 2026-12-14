@@ -1,0 +1,6 @@
+def multiply a b = a * b
+def double = multiply 2
+
+theorem curried_double:
+  |- double 9 = 18
+  by refl

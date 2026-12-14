@@ -1,0 +1,12 @@
+specification ReqAckAssertion [clk, req, ack, fail] : noexit
+(* Monitors req |-> ##2 ack across discrete clock edges *)
+behaviour
+  Monitor [clk, req, ack, fail]
+where
+  process Monitor [clk, req, ack, fail] : noexit :=
+    req; clk; clk;
+    (ack; Monitor [clk, req, ack, fail]
+     []
+     clk; fail; stop)
+  endproc
+endspec

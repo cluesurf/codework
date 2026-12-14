@@ -1,0 +1,11 @@
+fn parsePort(text) {
+  let parsed = parseInt(text)
+  if !parsed.ok || parsed.value < 1 || parsed.value > 65535 {
+    return table{ok: false, value: null, error: "invalid port: ${text}"}
+  }
+  return table{ok: true, value: parsed.value, error: null}
+}
+
+print(parsePort("8080"))
+print(parsePort("0"))
+print(parsePort("abc"))

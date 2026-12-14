@@ -1,0 +1,6 @@
+// Kusto Language Service (@kusto/language-service) resolves hover type
+// `(name: string) -> string` and go-to-definition for `greet`.
+let greet = (name: string) {
+    strcat("Hello, ", name, "!")
+};
+print Message = greet("Ada")

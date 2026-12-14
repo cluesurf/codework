@@ -1,0 +1,8 @@
+Public Sub Main()
+  Dim small As Byte = 127
+  Dim port As Short = &H7FFF
+  Dim counter As Long = 1000000000000
+  Print small; SizeOf(gb.Byte)
+  Print port; SizeOf(gb.Short)
+  Print counter; SizeOf(gb.Long)
+End

@@ -1,0 +1,4 @@
+const makeAdder = step => value => value + step;
+
+const addFive = makeAdder(5);
+const total = addFive(7); // 12

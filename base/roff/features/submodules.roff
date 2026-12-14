@@ -1,0 +1,9 @@
+.\" Nested test submodule inside math.roff loaded only on demand
+.de math::square
+.nr sq (\\$1 * \\$1)
+\\n[sq]
+..
+.de math::test
+.math::square 6
+..
+.if \n[run_math_test] .math::test

@@ -1,0 +1,4 @@
+isReady && !hasError
+!(!isReady || hasError)
+G ((isReady && !hasError) -> true)
+G ((!isReady || hasError) -> !ok)

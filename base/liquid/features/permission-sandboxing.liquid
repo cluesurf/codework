@@ -1,0 +1,7 @@
+{% comment %}Liquid sandbox only exposes whitelisted host drops{% endcomment %}
+{% if config.app_name %}
+  config={{ config.app_name }}
+{% endif %}
+{% comment %}No filesystem or outbound network tags exist in the sandbox{% endcomment %}
+{% assign net_result = request_url | default: "permission_denied" %}
+network={{ net_result }}

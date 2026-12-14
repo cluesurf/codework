@@ -1,0 +1,9 @@
+* Reassign fullword savevalue SCORE sequentially to 40
+         SIMULATE
+         GENERATE  1
+         SAVEVALUE SCORE,10
+         SAVEVALUE SCORE+,15
+         SAVEVALUE SCORE,40
+         TERMINATE 1
+         START     1
+         END

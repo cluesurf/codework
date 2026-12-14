@@ -1,0 +1,15 @@
+@ Append the numeric sign tag to log in exactly one branch
+record_sign{n; log}: {
+  if (n > 0) {
+    log := log, <"pos"
+  } else if (n = 0) {
+    log := log, <"zero"
+  } else {
+    log := log, <"neg"
+  };
+  log
+}
+entries := ()
+entries := record_sign{7; entries}
+entries := record_sign{0; entries}
+entries := record_sign{-3; entries}

@@ -1,0 +1,22 @@
+fn parsePort(raw) {
+  let parsed = parseInt(raw)
+  if !parsed.ok || parsed.value < 1 || parsed.value > 65535 {
+    return table{ok: false, value: null, error: "invalid port"}
+  }
+  return table{ok: true, value: parsed.value, error: null}
+}
+
+fn checkPrivileged(port) {
+  if port < 1024 {
+    return table{ok: false, value: null, error: "privileged port"}
+  }
+  return table{ok: true, value: port, error: null}
+}
+
+fn validatePort(raw) {
+  let port = try parsePort(raw)
+  return checkPrivileged(port)
+}
+
+print(validatePort("8080"))
+print(validatePort("80"))

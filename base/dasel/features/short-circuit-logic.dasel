@@ -1,0 +1,6 @@
+$divisor = 0
+$dividend = 10
+mapOf(
+  safeDivides, and(notEqual($divisor, 0), equal($dividend % $divisor, 0)),
+  shortOr, or(true, equal($dividend / $divisor, 1))
+)

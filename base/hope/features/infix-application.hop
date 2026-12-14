@@ -1,0 +1,9 @@
+infix divides : 5;
+dec divides : num # num -> truval;
+--- a divides b <= b mod a = 0;
+
+dec check_true : truval;
+--- check_true <= 3 divides 12;
+
+dec check_false : truval;
+--- check_false <= 5 divides 12;

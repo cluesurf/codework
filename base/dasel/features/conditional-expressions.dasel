@@ -1,0 +1,3 @@
+$temp = 22
+$tier = if(greaterThanOrEqual($temp, 30), "hot", if(greaterThanOrEqual($temp, 15), "mild", "cold"))
+$tier

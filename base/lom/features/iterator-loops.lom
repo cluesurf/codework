@@ -1,0 +1,14 @@
+from string import {len}
+
+fn totalLength(words)
+    var total = 0
+    for word in words
+        total = total + len(word)
+    end
+    total
+end
+
+fn main() -> Unit
+    let words = ["ant", "bear", "cat"]
+    println(totalLength(words))
+end

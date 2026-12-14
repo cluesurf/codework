@@ -1,0 +1,9 @@
+// `mun language-server` provides LSP hover types and go-to-definition
+// for exported functions and their signatures inside editors.
+pub fn greet(name: str) -> str {
+    name
+}
+
+pub fn main() -> str {
+    greet("Ada")
+}

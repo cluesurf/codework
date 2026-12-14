@@ -1,0 +1,10 @@
+dtmc
+
+// Sample heads from Bernoulli(0.5) on transition
+module fair_coin
+  tossed : bool init false;
+  heads  : bool init false;
+
+  [] !tossed -> 0.5 : (heads' = true) & (tossed' = true)
+              + 0.5 : (heads' = false) & (tossed' = true);
+endmodule

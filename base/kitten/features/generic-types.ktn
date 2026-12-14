@@ -1,0 +1,10 @@
+define first_or_default<T> (List<T>, T -> T):
+  -> items, fallback;
+  items head
+  match:
+    case some (first_item): first_item
+    case none: fallback
+
+define main (-> +IO):
+  [10, 20] 0 first_or_default show say
+  [] "none" first_or_default say

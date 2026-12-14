@@ -1,0 +1,8 @@
+0010 price := 50
+0020 updated := addTenLocally(price)
+0030 PRINT "Returned: "; updated; " Caller price: "; price
+0040 END
+0050 FUNC addTenLocally(amount) CLOSED
+0060   amount := amount + 10
+0070   RETURN amount
+0080 ENDFUNC addTenLocally

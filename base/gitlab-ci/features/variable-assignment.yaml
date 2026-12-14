@@ -1,0 +1,13 @@
+stages:
+  - score
+
+variables:
+  SCORE: "10"
+
+update-score:
+  stage: score
+  variables:
+    SCORE: "25"
+  script:
+    - SCORE=40
+    - echo "$SCORE"
