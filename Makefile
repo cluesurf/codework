@@ -1,4 +1,4 @@
-.PHONY: build test verify bench install\:languages
+.PHONY: build test verify bench install
 
 RUNNER := tool/runner/target/release/test
 RUNS ?= 5
@@ -17,5 +17,5 @@ verify: build
 bench: build
 	$(RUNNER) bench $(if $(LANGUAGE),--language $(LANGUAGE)) $(if $(CONFIGURATION),--configuration $(CONFIGURATION)) $(if $(BENCHMARK),--benchmark $(BENCHMARK)) --runs $(RUNS) --profile $(PROFILE) --output $(OUTPUT)
 
-install\:languages:
-	sh task/install.sh $(if $(NAME),--name $(NAME)) $(if $(LANGUAGE),--language $(LANGUAGE)) $(if $(FAMILY),--family $(FAMILY)) $(if $(filter-out 0 false,$(ALL)),--all) $(if $(filter-out 0 false,$(CHECK)),--check) $(if $(filter-out 0 false,$(LIST)),--list) $(if $(filter-out 0 false,$(DRY_RUN)),--dry-run) $(if $(filter-out 0 false,$(YES)),--yes) $(if $(MANAGER),--manager $(MANAGER)) $(ARGS)
+install:
+	python3 task/install.py $(if $(NAME),--name $(NAME)) $(if $(LANGUAGE),--language $(LANGUAGE)) $(if $(FAMILY),--family $(FAMILY)) $(if $(filter-out 0 false,$(ALL)),--all) $(if $(filter-out 0 false,$(CHECK)),--check) $(if $(filter-out 0 false,$(LIST)),--list) $(if $(filter-out 0 false,$(DRY_RUN)),--dry-run) $(if $(filter-out 0 false,$(YES)),--yes) $(if $(MANAGER),--manager $(MANAGER)) $(ARGS)

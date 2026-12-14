@@ -66,42 +66,28 @@ codework/
 
 ## Installing toolchains
 
-Language install scripts live under [`task/install.sh`](./task/install.sh) (macOS and Linux, zero dependencies, no Rust, Node, or Python required) and [`task/install.ps1`](./task/install.ps1) (Windows PowerShell). Recipes live in readable family files under [`task/install/languages/`](./task/install/languages/) and [`base/toolchains.json`](./base/toolchains.json), and every executed command is printed transparently before running.
+All language toolchain recipes live in one flat declarative file at [`base/toolchains.toml`](./base/toolchains.toml), read directly by [`task/install.py`](./task/install.py) on macOS, Linux, and Windows using Python 3.11+ standard library `tomllib` (zero third-party packages). Every executed command is printed transparently before running.
 
 ```bash
 # List available languages and their exact install commands
-make install:languages LIST=1
+make install LIST=1
 
 # Check installed versions and missing commands across all or selected languages
-make install:languages CHECK=1
-make install:languages CHECK=1 NAME=c,rust,go,python,zig
+make install CHECK=1
+make install CHECK=1 NAME=c,rust,go,python,zig
 
 # Preview exact commands without installing anything
-make install:languages DRY_RUN=1 NAME=go,rust,zig,haxe,gleam
-make install:languages DRY_RUN=1 FAMILY=systems
+make install DRY_RUN=1 NAME=go,rust,zig,haxe,gleam
+make install DRY_RUN=1 FAMILY=systems
 
 # Install specific languages, a family, or every registered language
-make install:languages NAME=go,rust,zig
-make install:languages FAMILY=systems
-make install:languages ALL=1
+make install NAME=go,rust,zig
+make install FAMILY=systems
+make install ALL=1
 
-# Or invoke the POSIX shell script directly (macOS, Linux, Git Bash, WSL)
-sh task/install.sh --name go,rust,zig --dry-run
-sh task/install.sh --family functional --manager brew
-```
-
-On Windows PowerShell, run [`task/install.ps1`](./task/install.ps1) directly:
-
-```powershell
-# List or inspect installed toolchains and resolved commands
-pwsh task/install.ps1 -List
-pwsh task/install.ps1 -Check -Name c,rust,go,python,zig
-
-# Preview or install selected languages, a family, or all languages
-pwsh task/install.ps1 -Name go,rust,zig -DryRun
-pwsh task/install.ps1 -Name go,rust,zig
-pwsh task/install.ps1 -Family systems -Manager scoop
-pwsh task/install.ps1 -All
+# Or invoke task/install.py directly (works identically on macOS, Linux, and Windows)
+python3 task/install.py --name go,rust,zig --dry-run
+python3 task/install.py --family systems --manager scoop
 ```
 
 ## Verification

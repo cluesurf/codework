@@ -1,0 +1,1940 @@
+# Single source of truth for language toolchain installers in codework.
+# Read directly by task/install.py on macOS, Linux, and Windows.
+
+# ==============================================================================
+# systems
+# ==============================================================================
+
+[6502]
+name = "6502 Assembly (ca65)"
+family = "systems"
+probe = ["ca65", "--version"]
+brew = "cc65"
+apt = "cc65"
+dnf = "cc65"
+pacman = "cc65"
+scoop = "cc65"
+choco = "cc65"
+
+[ada]
+name = "Ada (GNAT)"
+family = "systems"
+probe = ["gnatmake", "--version"]
+apt = "gnat"
+dnf = "gcc-gnat"
+pacman = "gcc-ada"
+manual = "Install GNAT via Alire: https://alire.ada.dev/"
+
+[algol-68]
+name = "ALGOL 68"
+family = "systems"
+probe = ["a68g", "--version"]
+brew = "algol68g"
+apt = "algol68g"
+dnf = "algol68g"
+manual = "https://jmvdveer.home.xs4all.nl/en.algol-68-genie.html"
+
+[ats]
+name = "ATS"
+family = "systems"
+probe = ["patscc", "--version"]
+brew = "ats2-postiats"
+apt = "ats2-lang"
+manual = "https://www.ats-lang.org/"
+
+[basic]
+name = "FreeBASIC"
+family = "systems"
+probe = ["fbc", "-version"]
+pacman = "freebasic"
+scoop = "freebasic"
+choco = "freebasic"
+manual = "https://www.freebasic.net/"
+
+[c]
+name = "C"
+family = "systems"
+probe = ["clang", "--version"]
+brew = "llvm"
+apt = "clang"
+dnf = "clang"
+pacman = "clang"
+winget = "LLVM.LLVM"
+scoop = "llvm"
+choco = "llvm"
+macos_command = ["xcode-select", "--install"]
+
+[c3]
+name = "C3"
+family = "systems"
+probe = ["c3c", "--version"]
+brew = "c3c"
+scoop = "c3"
+manual = "https://c3-lang.org/getting-started/prebuilt-binaries/"
+
+[carbon]
+name = "Carbon"
+family = "systems"
+probe = ["carbon", "--version"]
+manual = "Build from source or download nightly: https://github.com/carbon-language/carbon-lang"
+
+[clipper]
+name = "Clipper (Harbour)"
+family = "systems"
+probe = ["hbmk2", "--version"]
+brew = "harbour"
+scoop = "harbour"
+manual = "https://harbour.github.io/"
+
+[cobol]
+name = "COBOL (GnuCOBOL)"
+family = "systems"
+probe = ["cobc", "--version"]
+brew = "gnu-cobol"
+apt = "gnucobol"
+dnf = "gnucobol"
+pacman = "gnucobol"
+scoop = "gnucobol"
+choco = "gnucobol"
+
+[cpp]
+name = "C++"
+family = "systems"
+probe = ["clang++", "--version"]
+brew = "llvm"
+apt = "clang"
+dnf = "clang"
+pacman = "clang"
+winget = "LLVM.LLVM"
+scoop = "llvm"
+choco = "llvm"
+macos_command = ["xcode-select", "--install"]
+
+[crystal]
+name = "Crystal"
+family = "systems"
+probe = ["crystal", "--version"]
+brew = "crystal"
+pacman = "crystal"
+scoop = "crystal"
+manual = "https://crystal-lang.org/install/"
+
+[d]
+name = "D (LDC)"
+family = "systems"
+probe = ["ldc2", "--version"]
+brew = "ldc"
+apt = "ldc"
+dnf = "ldc"
+pacman = "ldc"
+scoop = "ldc"
+choco = "ldc"
+
+[delphi]
+name = "Delphi (Free Pascal)"
+family = "systems"
+probe = ["fpc", "-iV"]
+brew = "fpc"
+apt = "fp-compiler"
+dnf = "fpc"
+pacman = "fpc"
+scoop = "fpc"
+choco = "freepascal"
+
+[ebpf]
+name = "eBPF (Clang)"
+family = "systems"
+probe = ["clang", "--version"]
+brew = "llvm"
+apt = "clang"
+dnf = "clang"
+pacman = "clang"
+winget = "LLVM.LLVM"
+scoop = "llvm"
+
+[eiffel]
+name = "Eiffel"
+family = "systems"
+probe = ["ec", "-version"]
+brew = "eiffelstudio"
+manual = "https://www.eiffel.org/downloads"
+
+[fasm]
+name = "FASM"
+family = "systems"
+probe = ["fasm"]
+probe_allow_nonzero = true
+apt = "fasm"
+pacman = "fasm"
+scoop = "fasm"
+manual = "https://flatassembler.net/download.php"
+
+[fortran]
+name = "Fortran (gfortran)"
+family = "systems"
+probe = ["gfortran", "--version"]
+brew = "gcc"
+apt = "gfortran"
+dnf = "gcc-gfortran"
+pacman = "gcc-fortran"
+scoop = "gcc"
+choco = "mingw"
+
+[futhark]
+name = "Futhark"
+family = "systems"
+probe = ["futhark", "--version"]
+brew = "futhark"
+manual = "https://futhark-lang.org/releases.html"
+
+[gas]
+name = "GNU Assembler (GAS)"
+family = "systems"
+probe = ["as", "--version"]
+apt = "binutils"
+dnf = "binutils"
+pacman = "binutils"
+scoop = "gcc"
+choco = "mingw"
+macos_command = ["xcode-select", "--install"]
+
+[go]
+name = "Go"
+family = "systems"
+probe = ["go", "version"]
+brew = "go"
+apt = "golang-go"
+dnf = "golang"
+pacman = "go"
+winget = "GoLang.Go"
+scoop = "go"
+choco = "golang"
+
+[grain]
+name = "Grain"
+family = "systems"
+probe = ["grain", "--version"]
+brew = "grain-lang/tap/grain"
+scoop = "grain"
+manual = "https://grain-lang.org/docs/getting_grain"
+
+[hare]
+name = "Hare"
+family = "systems"
+probe = ["hare", "version"]
+dnf = "hare"
+pacman = "hare"
+manual = "https://harelang.org/installation/"
+
+[haxe]
+name = "Haxe"
+family = "systems"
+probe = ["haxe", "--version"]
+brew = "haxe"
+apt = "haxe"
+dnf = "haxe"
+pacman = "haxe"
+winget = "HaxeFoundation.Haxe"
+scoop = "haxe"
+choco = "haxe"
+
+[inko]
+name = "Inko"
+family = "systems"
+probe = ["inko", "--version"]
+brew = "inko"
+manual = "https://docs.inko-lang.org/manual/latest/getting-started/installation/"
+
+[mojo]
+name = "Mojo"
+family = "systems"
+probe = ["mojo", "--version"]
+manual = "Install via Pixi or Magic: https://docs.modular.com/mojo/manual/get-started/"
+
+[nasm]
+name = "NASM"
+family = "systems"
+probe = ["nasm", "--version"]
+brew = "nasm"
+apt = "nasm"
+dnf = "nasm"
+pacman = "nasm"
+winget = "NASM.NASM"
+scoop = "nasm"
+choco = "nasm"
+
+[nim]
+name = "Nim"
+family = "systems"
+probe = ["nim", "--version"]
+brew = "nim"
+apt = "nim"
+dnf = "nim"
+pacman = "nim"
+scoop = "nim"
+choco = "nim"
+
+[objective-c]
+name = "Objective-C"
+family = "systems"
+probe = ["clang", "--version"]
+brew = "llvm"
+apt = "clang"
+dnf = "clang"
+pacman = "clang"
+winget = "LLVM.LLVM"
+scoop = "llvm"
+macos_command = ["xcode-select", "--install"]
+
+[odin]
+name = "Odin"
+family = "systems"
+probe = ["odin", "version"]
+brew = "odin"
+pacman = "odin"
+winget = "OdinLang.Odin"
+scoop = "odin"
+
+[pascal]
+name = "Pascal (Free Pascal)"
+family = "systems"
+probe = ["fpc", "-iV"]
+brew = "fpc"
+apt = "fp-compiler"
+dnf = "fpc"
+pacman = "fpc"
+scoop = "fpc"
+choco = "freepascal"
+
+[rust]
+name = "Rust"
+family = "systems"
+probe = ["rustc", "--version"]
+rustup = "stable"
+brew = "rustup"
+apt = "rustc"
+dnf = "rust"
+pacman = "rust"
+winget = "Rustlang.Rustup"
+scoop = "rustup"
+choco = "rustup.install"
+unix_script = "https://sh.rustup.rs"
+
+[smalltalk]
+name = "Smalltalk (GNU Smalltalk)"
+family = "systems"
+probe = ["gst", "--version"]
+brew = "gnu-smalltalk"
+apt = "gnu-smalltalk"
+dnf = "gnu-smalltalk"
+manual = "https://www.gnu.org/software/smalltalk/"
+
+[swift]
+name = "Swift"
+family = "systems"
+probe = ["swiftc", "--version"]
+brew = "swift"
+winget = "Swift.Toolchain"
+scoop = "swift"
+macos_command = ["xcode-select", "--install"]
+manual = "https://www.swift.org/install/"
+
+[term]
+name = "Term"
+family = "systems"
+probe = ["term", "--version"]
+brew = "cluesurf/tool/term"
+winget = "ClueSurf.Term"
+unix_script = "https://term.surf/load"
+manual = "https://term.surf/guides/basics/install"
+
+[v]
+name = "V"
+family = "systems"
+probe = ["v", "version"]
+brew = "vlang"
+pacman = "vlang"
+scoop = "v"
+manual = "https://github.com/vlang/v"
+
+[vale]
+name = "Vale"
+family = "systems"
+probe = ["valec", "--version"]
+manual = "https://vale.dev/download"
+
+[x86-64]
+name = "x86-64 Assembly (GCC)"
+family = "systems"
+probe = ["gcc", "--version"]
+brew = "gcc"
+apt = "gcc"
+dnf = "gcc"
+pacman = "gcc"
+scoop = "gcc"
+choco = "mingw"
+
+[yasm]
+name = "YASM"
+family = "systems"
+probe = ["yasm", "--version"]
+brew = "yasm"
+apt = "yasm"
+dnf = "yasm"
+pacman = "yasm"
+scoop = "yasm"
+choco = "yasm"
+
+[z80]
+name = "Z80 Assembly (z80asm)"
+family = "systems"
+probe = ["z80asm", "--version"]
+brew = "z80asm"
+apt = "z80asm"
+manual = "https://www.nongnu.org/z80asm/"
+
+[zig]
+name = "Zig"
+family = "systems"
+probe = ["zig", "version"]
+brew = "zig"
+dnf = "zig"
+pacman = "zig"
+winget = "zig.zig"
+scoop = "zig"
+choco = "zig"
+
+# ==============================================================================
+# managed
+# ==============================================================================
+
+[ballerina]
+name = "Ballerina"
+family = "managed"
+probe = ["bal", "version"]
+brew = "ballerina"
+winget = "WSO2.Ballerina"
+manual = "https://ballerina.io/downloads/"
+
+[clojure]
+name = "Clojure"
+family = "managed"
+probe = ["clojure", "--version"]
+brew = "clojure"
+apt = "clojure"
+pacman = "clojure"
+scoop = "clojure"
+choco = "clojure"
+
+[csharp]
+name = "C# (.NET)"
+family = "managed"
+probe = ["dotnet", "--version"]
+brew = "dotnet"
+apt = "dotnet-sdk-8.0"
+dnf = "dotnet-sdk-8.0"
+pacman = "dotnet-sdk"
+winget = "Microsoft.DotNet.SDK.9"
+scoop = "dotnet-sdk"
+choco = "dotnet-sdk"
+
+[dart]
+name = "Dart"
+family = "managed"
+probe = ["dart", "--version"]
+brew = "dart-sdk"
+winget = "Google.DartSDK"
+scoop = "dart"
+choco = "dart-sdk"
+manual = "https://dart.dev/get-dart"
+
+[elixir]
+name = "Elixir"
+family = "managed"
+probe = ["elixir", "--version"]
+brew = "elixir"
+apt = "elixir"
+dnf = "elixir"
+pacman = "elixir"
+winget = "ElixirLang.Elixir"
+scoop = "elixir"
+choco = "elixir"
+
+[erlang]
+name = "Erlang"
+family = "managed"
+probe = ["erl", "-eval", "io:format(\"~s~n\", [erlang:system_info(otp_release)]), halt().", "-noshell"]
+brew = "erlang"
+apt = "erlang"
+dnf = "erlang"
+pacman = "erlang"
+winget = "Erlang.ErlangOTP"
+scoop = "erlang"
+choco = "erlang"
+
+[fsharp]
+name = "F# (.NET)"
+family = "managed"
+probe = ["dotnet", "--version"]
+brew = "dotnet"
+apt = "dotnet-sdk-8.0"
+dnf = "dotnet-sdk-8.0"
+pacman = "dotnet-sdk"
+winget = "Microsoft.DotNet.SDK.9"
+scoop = "dotnet-sdk"
+choco = "dotnet-sdk"
+
+[gdscript]
+name = "GDScript (Godot)"
+family = "managed"
+probe = ["godot", "--version"]
+brew_cask = "godot"
+dnf = "godot"
+pacman = "godot"
+winget = "GodotEngine.GodotEngine"
+scoop = "godot"
+choco = "godot"
+
+[gleam]
+name = "Gleam"
+family = "managed"
+probe = ["gleam", "--version"]
+brew = "gleam"
+pacman = "gleam"
+scoop = "gleam"
+choco = "gleam"
+cargo = "gleam"
+
+[gradle-dsl]
+name = "Gradle DSL"
+family = "managed"
+probe = ["gradle", "--version"]
+brew = "gradle"
+apt = "gradle"
+pacman = "gradle"
+winget = "Gradle.Gradle"
+scoop = "gradle"
+choco = "gradle"
+
+[groovy]
+name = "Groovy"
+family = "managed"
+probe = ["groovy", "--version"]
+brew = "groovy"
+apt = "groovy"
+pacman = "groovy"
+scoop = "groovy"
+choco = "groovy"
+
+[java]
+name = "Java"
+family = "managed"
+probe = ["javac", "-version"]
+brew = "openjdk"
+apt = "default-jdk"
+dnf = "java-21-openjdk-devel"
+pacman = "jdk-openjdk"
+winget = "EclipseAdoptium.Temurin.21.JDK"
+scoop = "openjdk"
+choco = "temurin"
+
+[julia]
+name = "Julia"
+family = "managed"
+probe = ["julia", "--version"]
+brew = "julia"
+apt = "julia"
+dnf = "julia"
+pacman = "julia"
+winget = "Julialang.Julia"
+scoop = "julia"
+choco = "julia"
+unix_script = "https://install.julialang.org"
+
+[kotlin]
+name = "Kotlin"
+family = "managed"
+probe = ["kotlinc", "-version"]
+brew = "kotlin"
+pacman = "kotlin"
+scoop = "kotlin"
+choco = "kotlinc"
+
+[pony]
+name = "Pony"
+family = "managed"
+probe = ["ponyc", "--version"]
+brew = "ponyc"
+manual = "https://github.com/ponylang/ponyup"
+
+[scala]
+name = "Scala (scala-cli)"
+family = "managed"
+probe = ["scala-cli", "version"]
+brew = "scala-cli"
+winget = "VirtusLab.ScalaCLI"
+scoop = "scala-cli"
+manual = "https://scala-cli.virtuslab.org/install"
+
+[vbnet]
+name = "Visual Basic .NET"
+family = "managed"
+probe = ["dotnet", "--version"]
+brew = "dotnet"
+apt = "dotnet-sdk-8.0"
+dnf = "dotnet-sdk-8.0"
+pacman = "dotnet-sdk"
+winget = "Microsoft.DotNet.SDK.9"
+scoop = "dotnet-sdk"
+choco = "dotnet-sdk"
+
+# ==============================================================================
+# scripting
+# ==============================================================================
+
+[assemblyscript]
+name = "AssemblyScript"
+family = "scripting"
+probe = ["asc", "--version"]
+npm = "assemblyscript"
+
+[bun]
+name = "Bun"
+family = "scripting"
+runtime = true
+probe = ["bun", "--version"]
+brew = "oven-sh/bun/bun"
+winget = "Oven-sh.Bun"
+scoop = "bun"
+unix_script = "https://bun.sh/install"
+
+[deno]
+name = "Deno"
+family = "scripting"
+runtime = true
+probe = ["deno", "--version"]
+brew = "deno"
+pacman = "deno"
+winget = "DenoLand.Deno"
+scoop = "deno"
+choco = "deno"
+unix_script = "https://deno.land/install.sh"
+
+[elm]
+name = "Elm"
+family = "scripting"
+probe = ["elm", "--version"]
+brew = "elm"
+scoop = "elm"
+choco = "elm"
+npm = "elm"
+
+[fennel]
+name = "Fennel"
+family = "scripting"
+probe = ["fennel", "--version"]
+brew = "fennel"
+apt = "fennel"
+dnf = "fennel"
+pacman = "fennel"
+scoop = "fennel"
+
+[gw-basic]
+name = "GW-BASIC (PC-BASIC)"
+family = "scripting"
+probe = ["pcbasic", "--version"]
+pipx = "pcbasic"
+pip = "pcbasic"
+
+[icon]
+name = "Icon"
+family = "scripting"
+probe = ["icont", "-V"]
+brew = "icon"
+apt = "icont"
+manual = "https://www2.cs.arizona.edu/icon/"
+
+[janet]
+name = "Janet"
+family = "scripting"
+probe = ["janet", "-v"]
+brew = "janet"
+dnf = "janet"
+pacman = "janet-lang"
+scoop = "janet"
+
+[javascript]
+name = "JavaScript (Node.js)"
+family = "scripting"
+probe = ["node", "-v"]
+brew = "node"
+apt = "nodejs"
+dnf = "nodejs"
+pacman = "nodejs"
+winget = "OpenJS.NodeJS.LTS"
+scoop = "nodejs-lts"
+choco = "nodejs-lts"
+
+[less]
+name = "Less"
+family = "scripting"
+probe = ["lessc", "--version"]
+npm = "less"
+
+[lua]
+name = "Lua (LuaJIT)"
+family = "scripting"
+probe = ["luajit", "-v"]
+brew = "luajit"
+apt = "luajit"
+dnf = "luajit"
+pacman = "luajit"
+scoop = "luajit"
+choco = "lua"
+
+[luau]
+name = "Luau"
+family = "scripting"
+probe = ["luau", "--version"]
+brew = "luau"
+scoop = "luau"
+
+[micropython]
+name = "MicroPython"
+family = "scripting"
+probe = ["micropython", "--version"]
+brew = "micropython"
+apt = "micropython"
+dnf = "micropython"
+pacman = "micropython"
+scoop = "micropython"
+
+[moonbit]
+name = "MoonBit"
+family = "scripting"
+probe = ["moon", "version"]
+unix_script = "https://cli.moonbitlang.com/install/unix.sh"
+manual = "https://www.moonbitlang.com/download/"
+
+[nushell]
+name = "Nushell"
+family = "scripting"
+probe = ["nu", "--version"]
+brew = "nushell"
+pacman = "nushell"
+winget = "Nushell.Nushell"
+scoop = "nu"
+choco = "nushell"
+cargo = "nu"
+
+[perl]
+name = "Perl"
+family = "scripting"
+probe = ["perl", "-v"]
+brew = "perl"
+apt = "perl"
+dnf = "perl"
+pacman = "perl"
+winget = "StrawberryPerl.StrawberryPerl"
+scoop = "perl"
+choco = "strawberryperl"
+
+[php]
+name = "PHP"
+family = "scripting"
+probe = ["php", "--version"]
+brew = "php"
+apt = "php-cli"
+dnf = "php-cli"
+pacman = "php"
+winget = "PHP.PHP"
+scoop = "php"
+choco = "php"
+
+[postscript]
+name = "PostScript (Ghostscript)"
+family = "scripting"
+probe = ["gs", "--version"]
+brew = "ghostscript"
+apt = "ghostscript"
+dnf = "ghostscript"
+pacman = "ghostscript"
+winget = "ArtifexSoftware.GhostScript"
+scoop = "ghostscript"
+choco = "ghostscript"
+
+[purescript]
+name = "PureScript"
+family = "scripting"
+probe = ["purs", "--version"]
+brew = "purescript"
+npm = "purescript"
+
+[python]
+name = "Python"
+family = "scripting"
+probe = ["python3", "--version"]
+brew = "python"
+apt = "python3"
+dnf = "python3"
+pacman = "python"
+winget = "Python.Python.3.13"
+scoop = "python"
+choco = "python"
+
+[r]
+name = "R"
+family = "scripting"
+probe = ["Rscript", "--version"]
+brew = "r"
+apt = "r-base"
+dnf = "R"
+pacman = "r"
+winget = "RProject.R"
+scoop = "r"
+choco = "r.project"
+
+[raku]
+name = "Raku (Rakudo)"
+family = "scripting"
+probe = ["raku", "--version"]
+brew = "rakudo-star"
+apt = "rakudo"
+dnf = "rakudo"
+pacman = "rakudo"
+choco = "rakudostar"
+
+[rescript]
+name = "ReScript"
+family = "scripting"
+probe = ["rescript", "--version"]
+npm = "rescript"
+
+[rexx]
+name = "REXX (Regina)"
+family = "scripting"
+probe = ["rexx", "-v"]
+brew = "regina-rexx"
+apt = "regina-rexx"
+choco = "regina-rexx"
+
+[ruby]
+name = "Ruby"
+family = "scripting"
+probe = ["ruby", "--version"]
+brew = "ruby"
+apt = "ruby-full"
+dnf = "ruby"
+pacman = "ruby"
+winget = "RubyInstallerTeam.Ruby.3.3"
+scoop = "ruby"
+choco = "ruby"
+
+[sass]
+name = "Sass (Dart Sass)"
+family = "scripting"
+probe = ["sass", "--version"]
+brew = "dart-sass"
+scoop = "sass"
+choco = "sass"
+npm = "sass"
+
+[scss]
+name = "SCSS (Dart Sass)"
+family = "scripting"
+probe = ["sass", "--version"]
+brew = "dart-sass"
+scoop = "sass"
+choco = "sass"
+npm = "sass"
+
+[shell]
+name = "Shell (Bash)"
+family = "scripting"
+probe = ["bash", "--version"]
+brew = "bash"
+apt = "bash"
+dnf = "bash"
+pacman = "bash"
+winget = "Git.Git"
+scoop = "git"
+
+[snobol]
+name = "SNOBOL4"
+family = "scripting"
+probe = ["snobol4", "-v"]
+brew = "snobol4"
+manual = "https://www.regressive.org/snobol4/csnobol4/curr/"
+
+[stylus]
+name = "Stylus"
+family = "scripting"
+probe = ["stylus", "--version"]
+npm = "stylus"
+
+[typescript]
+name = "TypeScript (Node.js)"
+family = "scripting"
+probe = ["node", "-v"]
+brew = "node"
+apt = "nodejs"
+dnf = "nodejs"
+pacman = "nodejs"
+winget = "OpenJS.NodeJS.LTS"
+scoop = "nodejs-lts"
+choco = "nodejs-lts"
+npm = "typescript"
+
+# ==============================================================================
+# functional
+# ==============================================================================
+
+[agda]
+name = "Agda"
+family = "functional"
+probe = ["agda", "--version"]
+brew = "agda"
+apt = "agda"
+pacman = "agda"
+manual = "https://agda.readthedocs.io/en/latest/getting-started/installation.html"
+
+[apl]
+name = "APL (GNU APL)"
+family = "functional"
+probe = ["apl", "--version"]
+brew = "gnu-apl"
+apt = "gnu-apl"
+dnf = "gnu-apl"
+manual = "https://www.gnu.org/software/apl/"
+
+[bend-1]
+name = "Bend"
+family = "functional"
+probe = ["bend", "--version"]
+cargo = "bend-lang"
+
+[bqn]
+name = "BQN (CBQN)"
+family = "functional"
+probe = ["bqn", "-p", "•platform"]
+pacman = "cbqn"
+scoop = "cbqn"
+manual = "https://github.com/dzaima/CBQN"
+
+[common-lisp]
+name = "Common Lisp (SBCL)"
+family = "functional"
+probe = ["sbcl", "--version"]
+brew = "sbcl"
+apt = "sbcl"
+dnf = "sbcl"
+pacman = "sbcl"
+winget = "SteelBankCommonLisp.SBCL"
+scoop = "sbcl"
+choco = "sbcl"
+
+[forth]
+name = "Forth (Gforth)"
+family = "functional"
+probe = ["gforth", "--version"]
+brew = "gforth"
+apt = "gforth"
+dnf = "gforth"
+pacman = "gforth"
+scoop = "gforth"
+
+[haskell]
+name = "Haskell (GHC)"
+family = "functional"
+probe = ["ghc", "--version"]
+ghcup = "ghc"
+brew = "ghc"
+apt = "ghc"
+dnf = "ghc"
+pacman = "ghc"
+scoop = "ghc"
+choco = "ghc"
+
+[idris-2]
+name = "Idris 2"
+family = "functional"
+probe = ["idris2", "--version"]
+brew = "idris2"
+pacman = "idris2"
+manual = "https://www.idris-lang.org/pages/download.html"
+
+[j]
+name = "J"
+family = "functional"
+probe = ["ijconsole", "-js", "echo JVERSION", "exit 0"]
+brew_cask = "j"
+manual = "https://code.jsoftware.com/wiki/System/Installation"
+
+[koka]
+name = "Koka"
+family = "functional"
+probe = ["koka", "--version"]
+brew = "koka"
+manual = "https://koka-lang.github.io/koka/doc/book.html#install"
+
+[lisp]
+name = "Lisp (GNU CLISP)"
+family = "functional"
+probe = ["clisp", "--version"]
+brew = "clisp"
+apt = "clisp"
+dnf = "clisp"
+pacman = "clisp"
+choco = "clisp"
+
+[menhir]
+name = "Menhir"
+family = "functional"
+probe = ["menhir", "--version"]
+brew = "menhir"
+apt = "menhir"
+opam = "menhir"
+
+[minizinc]
+name = "MiniZinc"
+family = "functional"
+probe = ["minizinc", "--version"]
+brew = "minizinc"
+apt = "minizinc"
+pacman = "minizinc"
+winget = "MiniZinc.MiniZinc"
+scoop = "minizinc"
+
+[ml]
+name = "ML (Poly/ML)"
+family = "functional"
+probe = ["polyc", "--version"]
+brew = "polyml"
+apt = "polyml"
+dnf = "polyml"
+pacman = "polyml"
+manual = "https://polyml.org/"
+
+[ocaml]
+name = "OCaml"
+family = "functional"
+probe = ["ocamlopt", "-version"]
+brew = "ocaml"
+apt = "ocaml"
+dnf = "ocaml"
+pacman = "ocaml"
+winget = "OCaml.opam"
+scoop = "ocaml"
+opam = "ocaml"
+
+[prolog]
+name = "Prolog (SWI-Prolog)"
+family = "functional"
+probe = ["swipl", "--version"]
+brew = "swi-prolog"
+apt = "swi-prolog"
+dnf = "pl"
+pacman = "swi-prolog"
+winget = "SWI-Prolog.SWI-Prolog"
+scoop = "swi-prolog"
+choco = "swi-prolog"
+
+[racket]
+name = "Racket"
+family = "functional"
+probe = ["racket", "--version"]
+brew = "minimal-racket"
+brew_cask = "racket"
+apt = "racket"
+dnf = "racket"
+pacman = "racket"
+winget = "Racket.Racket"
+scoop = "racket"
+choco = "racket"
+
+[roc]
+name = "Roc"
+family = "functional"
+probe = ["roc", "version"]
+manual = "https://www.roc-lang.org/install"
+
+[scheme]
+name = "Scheme (Chez Scheme)"
+family = "functional"
+probe = ["chez", "--version"]
+brew = "chezscheme"
+apt = "chezscheme"
+dnf = "chez-scheme"
+pacman = "chez-scheme"
+scoop = "chezscheme"
+
+[standard-ml]
+name = "Standard ML (MLton)"
+family = "functional"
+probe = ["mlton"]
+brew = "mlton"
+apt = "mlton"
+manual = "http://mlton.org/Download"
+
+[uiua]
+name = "Uiua"
+family = "functional"
+probe = ["uiua", "--version"]
+cargo = "uiua"
+
+[unison]
+name = "Unison"
+family = "functional"
+probe = ["ucm", "version"]
+brew = "unison"
+manual = "https://www.unison-lang.org/docs/install-instructions/"
+
+# ==============================================================================
+# formal
+# ==============================================================================
+
+[acl2]
+name = "ACL2"
+family = "formal"
+probe = ["acl2"]
+probe_allow_nonzero = true
+brew = "acl2"
+apt = "acl2"
+manual = "https://www.cs.utexas.edu/users/moore/acl2/"
+
+[acsl]
+name = "ACSL (Frama-C)"
+family = "formal"
+probe = ["frama-c", "-version"]
+apt = "frama-c"
+opam = "frama-c"
+manual = "https://frama-c.com/html/get-frama-c.html"
+
+[alloy]
+name = "Alloy"
+family = "formal"
+probe = ["alloy", "version"]
+brew = "alloy"
+manual = "https://alloytools.org/download.html"
+
+[dafny]
+name = "Dafny"
+family = "formal"
+probe = ["dafny", "--version"]
+brew = "dafny"
+dotnet = "dafny"
+
+[fstar]
+name = "F*"
+family = "formal"
+probe = ["fstar.exe", "--version"]
+opam = "fstar"
+manual = "https://github.com/FStarLang/FStar/releases"
+
+[isabelle-hol]
+name = "Isabelle/HOL"
+family = "formal"
+probe = ["isabelle", "version"]
+brew_cask = "isabelle"
+manual = "https://isabelle.in.tum.de/installation.html"
+
+[kani]
+name = "Kani"
+family = "formal"
+probe = ["kani", "--version"]
+cargo = "kani-verifier"
+manual = "https://model-checking.github.io/kani/install-guide.html"
+
+[lean]
+name = "Lean 4"
+family = "formal"
+probe = ["lean", "--version"]
+elan = "stable"
+brew = "elan-init"
+pacman = "elan-lean"
+winget = "LeanProver.elan"
+scoop = "elan"
+unix_script = "https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh"
+
+[maude]
+name = "Maude"
+family = "formal"
+probe = ["maude", "--version"]
+apt = "maude"
+dnf = "Maude"
+manual = "https://maude.cs.illinois.edu/"
+
+[nusmv]
+name = "NuSMV"
+family = "formal"
+probe = ["NuSMV", "-h"]
+probe_allow_nonzero = true
+manual = "https://nusmv.fbk.eu/download.html"
+
+[promela]
+name = "Promela (Spin)"
+family = "formal"
+probe = ["spin", "-V"]
+brew = "spin"
+apt = "spin"
+manual = "https://spinroot.com/spin/Man/README.html"
+
+[quint]
+name = "Quint"
+family = "formal"
+probe = ["quint", "--version"]
+npm = "@informalsystems/quint"
+
+[rocq]
+name = "Rocq (Coq)"
+family = "formal"
+probe = ["rocq", "--version"]
+brew = "rocq"
+apt = "coq"
+pacman = "coq"
+opam = "rocq-prover"
+manual = "https://rocq-prover.org/install"
+
+[smt-lib]
+name = "SMT-LIB (Z3)"
+family = "formal"
+probe = ["z3", "--version"]
+brew = "z3"
+apt = "z3"
+dnf = "z3"
+pacman = "z3"
+winget = "Microsoft.Z3"
+scoop = "z3"
+choco = "z3"
+
+[spin]
+name = "Spin"
+family = "formal"
+probe = ["spin", "-V"]
+brew = "spin"
+apt = "spin"
+manual = "https://spinroot.com/spin/Man/README.html"
+
+[tlaplus]
+name = "TLA+"
+family = "formal"
+probe = ["java", "-cp", "tla2tools.jar", "tlc2.TLC", "-h"]
+brew_cask = "tla+-toolbox"
+manual = "https://github.com/tlaplus/tlaplus/releases"
+
+[tptp]
+name = "TPTP (Vampire)"
+family = "formal"
+probe = ["vampire", "--version"]
+brew = "vampire"
+manual = "https://vprover.github.io/"
+
+[verus]
+name = "Verus"
+family = "formal"
+probe = ["verus", "--version"]
+manual = "https://github.com/verus-lang/verus/releases"
+
+[why3]
+name = "Why3"
+family = "formal"
+probe = ["why3", "--version"]
+apt = "why3"
+opam = "why3"
+manual = "https://www.why3.org/"
+
+# ==============================================================================
+# data
+# ==============================================================================
+
+[abap]
+name = "ABAP (abaplint)"
+family = "data"
+probe = ["abaplint", "--version"]
+npm = "@abaplint/cli"
+
+[ansible]
+name = "Ansible"
+family = "data"
+probe = ["ansible-playbook", "--version"]
+brew = "ansible"
+apt = "ansible"
+dnf = "ansible"
+pacman = "ansible"
+pipx = "ansible"
+
+[antlr]
+name = "ANTLR"
+family = "data"
+probe = ["antlr4", "-version"]
+brew = "antlr"
+apt = "antlr4"
+dnf = "antlr4"
+pacman = "antlr4"
+scoop = "antlr"
+
+[apex]
+name = "Apex (Salesforce CLI)"
+family = "data"
+probe = ["sf", "--version"]
+npm = "@salesforce/cli"
+
+[asciidoc]
+name = "AsciiDoc (Asciidoctor)"
+family = "data"
+probe = ["asciidoctor", "--version"]
+brew = "asciidoctor"
+apt = "asciidoctor"
+dnf = "rubygem-asciidoctor"
+pacman = "asciidoctor"
+choco = "asciidoctorj"
+
+[asn1]
+name = "ASN.1 (asn1c)"
+family = "data"
+probe = ["asn1c", "-v"]
+brew = "asn1c"
+apt = "asn1c"
+manual = "https://github.com/vlm/asn1c"
+
+[asyncapi]
+name = "AsyncAPI"
+family = "data"
+probe = ["asyncapi", "--version"]
+npm = "@asyncapi/cli"
+
+[avro]
+name = "Avro Schema"
+family = "data"
+probe = ["avro-tools", "--version"]
+brew = "avro-tools"
+manual = "https://avro.apache.org/"
+
+[bicep]
+name = "Bicep"
+family = "data"
+probe = ["bicep", "--version"]
+brew = "azure/bicep/bicep"
+winget = "Microsoft.Bicep"
+scoop = "bicep"
+choco = "bicep"
+
+[bison]
+name = "Bison"
+family = "data"
+probe = ["bison", "--version"]
+brew = "bison"
+apt = "bison"
+dnf = "bison"
+pacman = "bison"
+scoop = "winflexbison"
+choco = "winflexbison3"
+
+[capnproto]
+name = "Cap'n Proto"
+family = "data"
+probe = ["capnp", "--version"]
+brew = "capnp"
+apt = "capnproto"
+dnf = "capnproto"
+pacman = "capnproto"
+scoop = "capnproto"
+
+[cmake]
+name = "CMake"
+family = "data"
+probe = ["cmake", "--version"]
+brew = "cmake"
+apt = "cmake"
+dnf = "cmake"
+pacman = "cmake"
+winget = "Kitware.CMake"
+scoop = "cmake"
+choco = "cmake"
+
+[csv]
+name = "CSV (qsv)"
+family = "data"
+probe = ["qsv", "--version"]
+brew = "qsv"
+scoop = "qsv"
+cargo = "qsv"
+
+[cue]
+name = "CUE"
+family = "data"
+probe = ["cue", "version"]
+brew = "cue"
+pacman = "cue"
+winget = "CUELang.cue"
+scoop = "cue"
+choco = "cue"
+
+[cypher]
+name = "Cypher (cypher-shell)"
+family = "data"
+probe = ["cypher-shell", "--version"]
+brew = "cypher-shell"
+manual = "https://neo4j.com/deployment-center/"
+
+[dhall]
+name = "Dhall"
+family = "data"
+probe = ["dhall", "version"]
+brew = "dhall"
+pacman = "dhall"
+scoop = "dhall"
+choco = "dhall"
+
+[dockerfile]
+name = "Dockerfile (Docker)"
+family = "data"
+probe = ["docker", "--version"]
+brew = "docker"
+apt = "docker.io"
+dnf = "docker"
+pacman = "docker"
+winget = "Docker.DockerDesktop"
+
+[flatbuffers]
+name = "FlatBuffers (flatc)"
+family = "data"
+probe = ["flatc", "--version"]
+brew = "flatbuffers"
+apt = "flatbuffers-compiler"
+dnf = "flatbuffers-compiler"
+pacman = "flatbuffers"
+scoop = "flatbuffers"
+choco = "flatbuffers"
+
+[flex]
+name = "Flex"
+family = "data"
+probe = ["flex", "--version"]
+brew = "flex"
+apt = "flex"
+dnf = "flex"
+pacman = "flex"
+scoop = "winflexbison"
+choco = "winflexbison3"
+
+[github-actions]
+name = "GitHub Actions (actionlint)"
+family = "data"
+probe = ["actionlint", "-version"]
+brew = "actionlint"
+pacman = "actionlint"
+winget = "rhysd.actionlint"
+scoop = "actionlint"
+choco = "actionlint"
+
+[gitlab-ci]
+name = "GitLab CI (gitlab-ci-local)"
+family = "data"
+probe = ["gitlab-ci-local", "--version"]
+brew = "gitlab-ci-local"
+npm = "gitlab-ci-local"
+
+[graphql]
+name = "GraphQL (Node.js)"
+family = "data"
+probe = ["node", "-v"]
+brew = "node"
+apt = "nodejs"
+dnf = "nodejs"
+pacman = "nodejs"
+winget = "OpenJS.NodeJS.LTS"
+scoop = "nodejs-lts"
+
+[graphql-sdl]
+name = "GraphQL SDL (graphql-inspector)"
+family = "data"
+probe = ["graphql-inspector", "--version"]
+npm = "@graphql-inspector/cli"
+
+[hcl]
+name = "HCL (hcl2json)"
+family = "data"
+probe = ["hcl2json", "-version"]
+brew = "hcl2json"
+scoop = "hcl2json"
+
+[helm-templates]
+name = "Helm Templates"
+family = "data"
+probe = ["helm", "version", "--short"]
+brew = "helm"
+dnf = "helm"
+pacman = "helm"
+winget = "Helm.Helm"
+scoop = "helm"
+choco = "kubernetes-helm"
+
+[jmespath]
+name = "JMESPath (jp)"
+family = "data"
+probe = ["jp", "--version"]
+brew = "jmespath/jmespath/jp"
+scoop = "jp"
+
+[jq]
+name = "jq"
+family = "data"
+probe = ["jq", "--version"]
+brew = "jq"
+apt = "jq"
+dnf = "jq"
+pacman = "jq"
+winget = "jqlang.jq"
+scoop = "jq"
+choco = "jq"
+
+[json5]
+name = "JSON5"
+family = "data"
+probe = ["json5", "--version"]
+npm = "json5"
+
+[jsonc]
+name = "JSONC (Biome)"
+family = "data"
+probe = ["biome", "--version"]
+brew = "biome"
+pacman = "biome"
+winget = "biomejs.biome"
+scoop = "biome"
+npm = "@biomejs/biome"
+
+[jsonnet]
+name = "Jsonnet"
+family = "data"
+probe = ["jsonnet", "--version"]
+brew = "jsonnet"
+apt = "jsonnet"
+pacman = "jsonnet"
+scoop = "jsonnet"
+choco = "jsonnet"
+
+[kcl]
+name = "KCL"
+family = "data"
+probe = ["kcl", "version"]
+brew = "kcl-lang/tap/kcl"
+winget = "KCL-Lang.KCL"
+manual = "https://www.kcl-lang.io/docs/user_docs/getting-started/install"
+
+[kubernetes-manifests]
+name = "Kubernetes Manifests (kubectl)"
+family = "data"
+probe = ["kubectl", "version", "--client"]
+brew = "kubernetes-cli"
+pacman = "kubectl"
+winget = "Kubernetes.kubectl"
+scoop = "kubectl"
+choco = "kubernetes-cli"
+
+[lalrpop]
+name = "LALRPOP"
+family = "data"
+probe = ["lalrpop", "--version"]
+cargo = "lalrpop"
+
+[latex]
+name = "LaTeX"
+family = "data"
+probe = ["pdflatex", "--version"]
+brew_cask = "basictex"
+apt = "texlive-latex-base"
+dnf = "texlive-latex"
+pacman = "texlive-latex"
+winget = "MiKTeX.MiKTeX"
+choco = "miktex"
+
+[make]
+name = "Make"
+family = "data"
+probe = ["make", "--version"]
+brew = "make"
+apt = "make"
+dnf = "make"
+pacman = "make"
+winget = "GnuWin32.Make"
+scoop = "make"
+choco = "make"
+
+[markdown]
+name = "Markdown (cmark-gfm)"
+family = "data"
+probe = ["cmark-gfm", "--version"]
+brew = "cmark-gfm"
+apt = "cmark-gfm"
+dnf = "cmark-gfm"
+pacman = "cmark-gfm"
+scoop = "cmark-gfm"
+
+[meson]
+name = "Meson"
+family = "data"
+probe = ["meson", "--version"]
+brew = "meson"
+apt = "meson"
+dnf = "meson"
+pacman = "meson"
+winget = "mesonbuild.meson"
+scoop = "meson"
+pipx = "meson"
+
+[nickel]
+name = "Nickel"
+family = "data"
+probe = ["nickel", "--version"]
+brew = "nickel"
+cargo = "nickel-lang-cli"
+
+[nix]
+name = "Nix"
+family = "data"
+probe = ["nix", "--version"]
+pacman = "nix"
+manual = "https://nixos.org/download/"
+
+[openapi]
+name = "OpenAPI (Redocly)"
+family = "data"
+probe = ["redocly", "--version"]
+brew = "redocly-cli"
+npm = "@redocly/cli"
+
+[pkl]
+name = "Pkl"
+family = "data"
+probe = ["pkl", "--version"]
+brew = "pkl"
+scoop = "pkl"
+
+[plpgsql]
+name = "PL/pgSQL (PostgreSQL)"
+family = "data"
+probe = ["psql", "--version"]
+brew = "postgresql"
+apt = "postgresql-client"
+dnf = "postgresql"
+pacman = "postgresql"
+winget = "PostgreSQL.PostgreSQL"
+scoop = "postgresql"
+choco = "postgresql"
+
+[promql]
+name = "PromQL (promtool)"
+family = "data"
+probe = ["promtool", "--version"]
+brew = "prometheus"
+apt = "prometheus"
+pacman = "prometheus"
+scoop = "prometheus"
+choco = "prometheus"
+
+[protobuf]
+name = "Protocol Buffers (protoc)"
+family = "data"
+probe = ["protoc", "--version"]
+brew = "protobuf"
+apt = "protobuf-compiler"
+dnf = "protobuf-compiler"
+pacman = "protobuf"
+winget = "Google.Protobuf"
+scoop = "protobuf"
+choco = "protoc"
+
+[ragel]
+name = "Ragel"
+family = "data"
+probe = ["ragel", "--version"]
+brew = "ragel"
+apt = "ragel"
+dnf = "ragel"
+pacman = "ragel"
+manual = "https://www.colm.net/open-source/ragel/"
+
+[regex]
+name = "Regex (ripgrep)"
+family = "data"
+probe = ["rg", "--version"]
+brew = "ripgrep"
+apt = "ripgrep"
+dnf = "ripgrep"
+pacman = "ripgrep"
+winget = "BurntSushi.ripgrep.MSVC"
+scoop = "ripgrep"
+choco = "ripgrep"
+cargo = "ripgrep"
+
+[sparql]
+name = "SPARQL (Apache Jena)"
+family = "data"
+probe = ["arq", "--version"]
+brew = "jena"
+manual = "https://jena.apache.org/download/"
+
+[sql]
+name = "SQL (SQLite)"
+family = "data"
+probe = ["sqlite3", "--version"]
+brew = "sqlite"
+apt = "sqlite3"
+dnf = "sqlite"
+pacman = "sqlite"
+winget = "SQLite.SQLite"
+scoop = "sqlite"
+choco = "sqlite"
+
+[starlark]
+name = "Starlark"
+family = "data"
+probe = ["starlark", "--version"]
+brew = "starlark-rust"
+cargo = "starlark_bin"
+
+[terraform-hcl]
+name = "Terraform HCL"
+family = "data"
+probe = ["terraform", "version"]
+brew = "hashicorp/tap/terraform"
+pacman = "terraform"
+winget = "Hashicorp.Terraform"
+scoop = "terraform"
+choco = "terraform"
+
+[thrift]
+name = "Apache Thrift"
+family = "data"
+probe = ["thrift", "-version"]
+brew = "thrift"
+apt = "thrift-compiler"
+dnf = "thrift"
+pacman = "thrift"
+choco = "thrift"
+
+[toml]
+name = "TOML (Taplo)"
+family = "data"
+probe = ["taplo", "--version"]
+brew = "taplo"
+pacman = "taplo-cli"
+winget = "tamasfe.taplo"
+scoop = "taplo"
+cargo = "taplo-cli"
+
+[tree-sitter]
+name = "Tree-sitter"
+family = "data"
+probe = ["tree-sitter", "--version"]
+brew = "tree-sitter-cli"
+pacman = "tree-sitter-cli"
+scoop = "tree-sitter"
+cargo = "tree-sitter-cli"
+npm = "tree-sitter-cli"
+
+[tsql]
+name = "T-SQL (sqlcmd)"
+family = "data"
+probe = ["sqlcmd", "--version"]
+brew = "sqlcmd"
+winget = "Microsoft.Sqlcmd"
+choco = "sqlcmd"
+
+[typst]
+name = "Typst"
+family = "data"
+probe = ["typst", "--version"]
+brew = "typst"
+pacman = "typst"
+winget = "Typst.Typst"
+scoop = "typst"
+choco = "typst"
+cargo = "typst-cli"
+
+[wit]
+name = "WebAssembly WIT (wasm-tools)"
+family = "data"
+probe = ["wasm-tools", "--version"]
+brew = "wasm-tools"
+cargo = "wasm-tools"
+
+[xml]
+name = "XML (xmllint)"
+family = "data"
+probe = ["xmllint", "--version"]
+brew = "libxml2"
+apt = "libxml2-utils"
+dnf = "libxml2"
+pacman = "libxml2"
+scoop = "libxml2"
+choco = "xsltproc"
+
+[xpath]
+name = "XPath (Xidel)"
+family = "data"
+probe = ["xidel", "--version"]
+brew = "xidel"
+scoop = "xidel"
+
+[xquery]
+name = "XQuery (BaseX)"
+family = "data"
+probe = ["basex", "-v"]
+brew = "basex"
+apt = "basex"
+choco = "basex"
+
+[xslt]
+name = "XSLT (xsltproc)"
+family = "data"
+probe = ["xsltproc", "--version"]
+brew = "libxslt"
+apt = "xsltproc"
+dnf = "libxslt"
+pacman = "libxslt"
+choco = "xsltproc"
+
+[yaml]
+name = "YAML (yq)"
+family = "data"
+probe = ["yq", "--version"]
+brew = "yq"
+pacman = "go-yq"
+winget = "MikeFarah.yq"
+scoop = "yq"
+choco = "yq"
+
+# ==============================================================================
+# hardware
+# ==============================================================================
+
+[cuda]
+name = "CUDA (nvcc)"
+family = "hardware"
+probe = ["nvcc", "--version"]
+pacman = "cuda"
+winget = "Nvidia.CUDA"
+choco = "cuda"
+manual = "https://developer.nvidia.com/cuda-downloads"
+
+[glsl]
+name = "GLSL (glslang)"
+family = "hardware"
+probe = ["glslangValidator", "--version"]
+brew = "glslang"
+apt = "glslang-tools"
+dnf = "glslang"
+pacman = "glslang"
+scoop = "glslang"
+
+[hlsl]
+name = "HLSL (DXC)"
+family = "hardware"
+probe = ["dxc", "--version"]
+scoop = "dxc"
+manual = "https://github.com/microsoft/DirectXShaderCompiler/releases"
+
+[openqasm]
+name = "OpenQASM 3"
+family = "hardware"
+probe = ["openqasm3", "--version"]
+pipx = "openqasm3"
+pip = "openqasm3"
+
+[systemverilog]
+name = "SystemVerilog (Verilator)"
+family = "hardware"
+probe = ["verilator", "--version"]
+brew = "verilator"
+apt = "verilator"
+dnf = "verilator"
+pacman = "verilator"
+manual = "https://verilator.org/guide/latest/install.html"
+
+[triton]
+name = "Triton"
+family = "hardware"
+probe = ["python3", "-c", "import triton; print(triton.__version__)"]
+pip = "triton"
+manual = "https://github.com/triton-lang/triton"
+
+[verilog]
+name = "Verilog (Icarus Verilog)"
+family = "hardware"
+probe = ["iverilog", "-V"]
+brew = "icarus-verilog"
+apt = "iverilog"
+dnf = "iverilog"
+pacman = "iverilog"
+scoop = "iverilog"
+choco = "iverilog"
+
+[vhdl]
+name = "VHDL (GHDL)"
+family = "hardware"
+probe = ["ghdl", "--version"]
+brew_cask = "ghdl"
+apt = "ghdl"
+dnf = "ghdl"
+pacman = "ghdl"
+scoop = "ghdl"
+
+[wgsl]
+name = "WGSL (naga)"
+family = "hardware"
+probe = ["naga", "--version"]
+brew = "naga-cli"
+cargo = "naga-cli"
+
+# ==============================================================================
+# contracts
+# ==============================================================================
+
+[cadence]
+name = "Cadence (Flow CLI)"
+family = "contracts"
+probe = ["flow", "version"]
+brew = "flow-cli"
+manual = "https://developers.flow.com/tools/flow-cli/install"
+
+[cairo]
+name = "Cairo (Scarb)"
+family = "contracts"
+probe = ["scarb", "--version"]
+brew = "scarb"
+manual = "https://docs.swmansion.com/scarb/download.html"
+
+[motoko]
+name = "Motoko (DFX)"
+family = "contracts"
+probe = ["moc", "--version"]
+manual = "https://internetcomputer.org/docs/current/developer-docs/getting-started/install/"
+
+[move]
+name = "Move"
+family = "contracts"
+probe = ["move", "--version"]
+manual = "https://docs.sui.io/guides/developer/getting-started/sui-install"
+
+[noir]
+name = "Noir (Nargo)"
+family = "contracts"
+probe = ["nargo", "--version"]
+manual = "https://noir-lang.org/docs/getting_started/quick_start"
+
+[solidity]
+name = "Solidity (Foundry)"
+family = "contracts"
+probe = ["forge", "--version"]
+brew = "foundry"
+manual = "https://book.getfoundry.sh/getting-started/installation"
+
+[vyper]
+name = "Vyper"
+family = "contracts"
+probe = ["vyper", "--version"]
+pipx = "vyper"
+pip = "vyper"
