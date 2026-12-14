@@ -1,0 +1,50 @@
+# Upstream example: examples/studio.arch
+plan "Studio 1BR" {
+  units mm
+  grid 50
+  scale 1:50
+  north up
+
+  wall exterior  thickness 200 { (0,0) (7000,0) (7000,6000) (0,6000) close }
+  wall partition thickness 100 { (4000,0) (4000,6000) }
+  wall partition thickness 100 { (4000,3000) (7000,3000) }
+  wall partition thickness 100 { (4000,4400) (7000,4400) }
+
+  room id=r_living at (0,0)       size 4000x6000 label "Living / Kitchen" uses living kitchen
+  room id=r_bed    at (4000,0)    size 3000x3000 label "Bedroom"           uses bedroom
+  room id=r_hall   at (4000,3000) size 3000x1400 label "Hall"             uses hall
+  room id=r_bath   at (4000,4400) size 3000x1600 label "Bath"             uses bath
+
+  door    id=d_main   at (3000,6000) width 1000 wall exterior  hinge left  swing in
+  opening id=o_living at (4000,3700) width 900  wall partition
+  door    id=d_bed    at (6400,3000) width 800  wall partition hinge right swing out
+  door    id=d_bath   at (4600,4400) width 800  wall partition hinge left  swing out
+
+  window at (0,2000)    width 1500 wall exterior
+  window at (7000,1500) width 1200 wall exterior
+  window at (7000,5200) width 700  wall exterior
+
+  furniture kitchen_sink at (300,250)  size 800x600
+  furniture counter      at (2100,250) size 600x600
+  furniture stove        at (1500,250) size 600x600
+  furniture fridge       at (2700,250) size 600x650
+
+  furniture sofa at (350,4300) size 2000x900  label "Sofa"
+  furniture bed  at (4300,300) size 1500x2000 label "Bed"
+
+  furniture shower at (6000,5000) size 900x900
+  furniture basin  at (5200,4450) size 600x450
+  furniture wc     against r_bath.bottom offset 700 size 400x700
+  furniture counter at (1100,250) size 400x600
+
+  dim (4000,-100)->(0,-100)    offset 250 text "4000"
+  dim (7000,-100)->(4000,-100) offset 250 text "3000"
+  dim (0,6100)->(7000,6100)    offset 500 text "7000"
+  dim (7100,6000)->(7100,0)    offset 500 text "6000"
+
+  title {
+    project "Studio Apartment"
+    drawn_by "ArchCanvas"
+    date "2026-06-27"
+  }
+}

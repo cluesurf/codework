@@ -1,0 +1,25 @@
+{
+  "slug": "archlang",
+  "name": "ArchLang",
+  "category": "dsl",
+  "tags": [
+    "single_threaded",
+    "declarative",
+    "schema",
+    "standard_library"
+  ],
+  "entry": "test.arch",
+  "codeEntry": "code.arch",
+  "testEntry": "test.arch",
+  "versionCommand": [
+    "archlang",
+    "--version"
+  ],
+  "runCommand": [
+    "archlang",
+    "validate",
+    "{source}",
+    "--strict",
+    "--json"
+  ]
+}

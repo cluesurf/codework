@@ -1,0 +1,28 @@
+{
+  "slug": "sword-lang",
+  "name": "Sword",
+  "category": "standard",
+  "tags": [
+    "single_threaded",
+    "manual_memory",
+    "aot",
+    "standard_library"
+  ],
+  "entry": "test.sword",
+  "codeEntry": "code.sword",
+  "testEntry": "test.sword",
+  "versionCommand": [
+    "shield",
+    "--version"
+  ],
+  "buildCommand": [
+    "shield",
+    "build",
+    "{source}",
+    "-o",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

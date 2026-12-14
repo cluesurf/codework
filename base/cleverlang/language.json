@@ -1,0 +1,24 @@
+{
+  "slug": "cleverlang",
+  "name": "CleverLang",
+  "category": "standard",
+  "domainPack": "pack-formal",
+  "tags": [
+    "single_threaded",
+    "ownership",
+    "aot",
+    "formal_verification"
+  ],
+  "entry": "test.clvr",
+  "codeEntry": "code.clvr",
+  "testEntry": "test.clvr",
+  "versionCommand": [
+    "clever",
+    "--version"
+  ],
+  "runCommand": [
+    "clever",
+    "prove",
+    "{source}"
+  ]
+}

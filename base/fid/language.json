@@ -1,0 +1,28 @@
+{
+  "slug": "fid",
+  "name": "Fid",
+  "category": "standard",
+  "tags": [
+    "single_threaded",
+    "ownership",
+    "aot",
+    "standard_library"
+  ],
+  "entry": "test.fd",
+  "codeEntry": "code.fd",
+  "testEntry": "test.fd",
+  "versionCommand": [
+    "fid",
+    "--version"
+  ],
+  "buildCommand": [
+    "fid",
+    "emit",
+    "{source}",
+    "-o",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

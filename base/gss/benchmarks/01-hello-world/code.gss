@@ -1,0 +1,16 @@
+@scene {
+  sphere#ball;
+}
+
+#ball {
+  translate: 0 1.2 0;
+  radius: 0.55;
+  color: #ff5a36;
+  material: jelly(0.6);
+  animation: float 2s ease-in-out alternate;
+}
+
+@keyframes float {
+  from { translate: 0 1.2 0; }
+  to   { translate: 0 1.5 0; }
+}

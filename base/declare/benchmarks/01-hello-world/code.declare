@@ -1,0 +1,10 @@
+App [ width = 400, height = 140, fill = darkslategray, textColor = whitesmoke,
+
+    count: number = 0,                               // reactive state
+
+    onClick() { count = count + 1 },                 // click anywhere
+
+    Text [ x = center, y = center,                   // stays centered as the window resizes
+        text = { `Clicked ${count} times` }         // re-runs whenever count changes
+        ]
+    ]

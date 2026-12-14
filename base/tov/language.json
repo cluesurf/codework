@@ -1,0 +1,29 @@
+{
+  "slug": "tov",
+  "name": "Tov",
+  "category": "standard",
+  "tags": [
+    "single_threaded",
+    "garbage_collected",
+    "aot",
+    "native",
+    "standard_library"
+  ],
+  "entry": "test.tov",
+  "codeEntry": "code.tov",
+  "testEntry": "test.tov",
+  "versionCommand": [
+    "tov",
+    "--version"
+  ],
+  "buildCommand": [
+    "tov",
+    "build",
+    "{source}",
+    "-o",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "slug": "gojo",
+  "name": "Gojo",
+  "category": "standard",
+  "tags": [
+    "single_threaded",
+    "ownership",
+    "aot",
+    "standard_library"
+  ],
+  "entry": "test.gojo",
+  "codeEntry": "code.gojo",
+  "testEntry": "test.gojo",
+  "versionCommand": [
+    "gojo",
+    "version"
+  ],
+  "buildCommand": [
+    "gojo",
+    "build",
+    "{source}",
+    "-o",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

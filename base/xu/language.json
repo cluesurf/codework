@@ -1,0 +1,28 @@
+{
+  "slug": "xu",
+  "name": "Xu",
+  "category": "standard",
+  "tags": [
+    "single_threaded",
+    "ownership",
+    "aot",
+    "standard_library"
+  ],
+  "entry": "test.xu",
+  "codeEntry": "code.xu",
+  "testEntry": "test.xu",
+  "versionCommand": [
+    "xu",
+    "--version"
+  ],
+  "buildCommand": [
+    "xu",
+    "build",
+    "{source}",
+    "-o",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

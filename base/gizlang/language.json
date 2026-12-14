@@ -1,0 +1,28 @@
+{
+  "slug": "gizlang",
+  "name": "Gizlang",
+  "category": "standard",
+  "tags": [
+    "single_threaded",
+    "ownership",
+    "aot",
+    "standard_library"
+  ],
+  "entry": "test.giz",
+  "codeEntry": "code.giz",
+  "testEntry": "test.giz",
+  "versionCommand": [
+    "giz",
+    "--version"
+  ],
+  "buildCommand": [
+    "giz",
+    "build",
+    "{source}",
+    "-o",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

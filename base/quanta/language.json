@@ -1,0 +1,28 @@
+{
+  "slug": "quanta",
+  "name": "Quanta",
+  "category": "standard",
+  "tags": [
+    "single_threaded",
+    "ownership",
+    "aot",
+    "standard_library"
+  ],
+  "entry": "test.qs",
+  "codeEntry": "code.qs",
+  "testEntry": "test.qs",
+  "versionCommand": [
+    "quanta-cli",
+    "--version"
+  ],
+  "buildCommand": [
+    "quanta-cli",
+    "build",
+    "{source}"
+  ],
+  "runCommand": [
+    "quanta-cli",
+    "emit",
+    "{source}"
+  ]
+}

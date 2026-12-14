@@ -1,0 +1,10 @@
+// Upstream README BOF hello example
+use bof;
+
+fn go(args: char*, len: int) -> void {
+    var parser: datap;
+    BeaconDataParse(&parser, args, len);
+    var target: char* = BeaconDataExtract(&parser, 0);
+    BeaconPrintf(CALLBACK_OUTPUT, str.format("hello, {s}\n", target));
+    ret;
+}

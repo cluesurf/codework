@@ -1,0 +1,15 @@
+use std.time.{Clock, Timestamp, now}
+
+trait Radio:
+    fn send!(&mut self, message: string) -> void
+
+fn report!(satellite: string) -> void $ Radio + Clock:
+    radio := $.use(Radio)
+    radio.send!("$satellite is in orbit at ${now()}")
+
+struct Earth:
+    inbox: List[string]
+
+impl Radio for Earth:
+    fn send!(&mut self, message: string) -> void:
+        self.inbox.push(message)

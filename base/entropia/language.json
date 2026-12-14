@@ -1,0 +1,28 @@
+{
+  "slug": "entropia",
+  "name": "Entropia",
+  "category": "standard",
+  "tags": [
+    "single_threaded",
+    "manual_memory",
+    "aot",
+    "native"
+  ],
+  "entry": "test.etpy",
+  "codeEntry": "code.etpy",
+  "testEntry": "test.etpy",
+  "versionCommand": [
+    "entc",
+    "--version"
+  ],
+  "buildCommand": [
+    "entc",
+    "compile",
+    "{source}",
+    "--type=bof"
+  ],
+  "runCommand": [
+    "bof-runner",
+    "{artifact}"
+  ]
+}

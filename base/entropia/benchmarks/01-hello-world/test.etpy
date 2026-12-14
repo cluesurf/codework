@@ -1,0 +1,7 @@
+// Upstream README shellcode hello example
+use_c "winuser.h";
+
+fn main() -> int {
+    User32.MessageBoxA(0, "hello", "entropia", 0);
+    ret 0;
+}

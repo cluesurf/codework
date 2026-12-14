@@ -1,0 +1,31 @@
+{
+  "slug": "vela",
+  "name": "Vela",
+  "category": "standard",
+  "tags": [
+    "single_threaded",
+    "aot",
+    "standard_library"
+  ],
+  "entry": "test.vl",
+  "codeEntry": "code.vl",
+  "testEntry": "test.vl",
+  "versionCommand": [
+    "python",
+    "-m",
+    "vela",
+    "--help"
+  ],
+  "buildCommand": [
+    "python",
+    "-m",
+    "vela",
+    "build",
+    "{source}",
+    "-o",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

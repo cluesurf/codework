@@ -1,0 +1,12 @@
+import Std.Console.{Console, SystemConsole}
+
+fn greet(name: String) {
+  console <- Console
+  console.print_line("Hello, #{name}!")
+}
+
+fn main() {
+  with SystemConsole {
+    greet("world")
+  }
+}

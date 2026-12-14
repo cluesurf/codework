@@ -1,0 +1,30 @@
+{
+  "slug": "ironwood",
+  "name": "Ironwood",
+  "category": "standard",
+  "tags": [
+    "single_threaded",
+    "garbage_collected",
+    "aot",
+    "standard_library"
+  ],
+  "entry": "test.iron",
+  "codeEntry": "code.iron",
+  "testEntry": "test.iron",
+  "versionCommand": [
+    "ironwoodc",
+    "--version"
+  ],
+  "buildCommand": [
+    "ironwoodc",
+    "--source-path",
+    "{benchmarkDirectory}",
+    "-d",
+    "{buildDirectory}",
+    "{benchmarkDirectory}/code.iron",
+    "{benchmarkDirectory}/test.iron"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

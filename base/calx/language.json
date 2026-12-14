@@ -1,0 +1,28 @@
+{
+  "slug": "calx",
+  "name": "Calx",
+  "category": "standard",
+  "tags": [
+    "single_threaded",
+    "ownership",
+    "aot",
+    "standard_library"
+  ],
+  "entry": "test.calx",
+  "codeEntry": "code.calx",
+  "testEntry": "test.calx",
+  "versionCommand": [
+    "calx",
+    "--version"
+  ],
+  "buildCommand": [
+    "calx",
+    "build",
+    "{source}",
+    "-o",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

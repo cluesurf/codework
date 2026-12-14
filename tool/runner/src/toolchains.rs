@@ -43,7 +43,7 @@ pub struct ToolchainSpec {
     pub runtime: bool,
     pub probe: Vec<String>,
     pub probe_allow_nonzero: bool,
-    pub managers: BTreeMap<String, String>,
+    pub managers: BTreeMap<String, Vec<String>>,
     pub macos_command: Vec<String>,
     pub unix_script: Option<String>,
     pub manual: Option<String>,
@@ -165,9 +165,12 @@ pub fn load_toolchains(root_directory: &Path) -> Result<Vec<ToolchainSpec>, Stri
             "unix_script" => entry.unix_script = Some(unescape_toml_string(value, line_number)?),
             "manual" => entry.manual = Some(unescape_toml_string(value, line_number)?),
             other if ALLOWED_MANAGER_KEYS.contains(&other) => {
-                entry
-                    .managers
-                    .insert(other.to_string(), unescape_toml_string(value, line_number)?);
+                let packages = if value.starts_with('[') {
+                    parse_toml_string_array(value, line_number)?
+                } else {
+                    vec![unescape_toml_string(value, line_number)?]
+                };
+                entry.managers.insert(other.to_string(), packages);
             }
             other => {
                 return Err(format!("line {line_number}: unknown key \"{other}\" in [{}]", entry.slug));
@@ -219,12 +222,17 @@ pub fn validate_toolchains(entries: &[ToolchainSpec], base_directory: &Path) -> 
         {
             return Err(format!("toolchain \"{}\" has neither install managers nor manual guidance", entry.slug));
         }
-        for (manager, package) in &entry.managers {
-            if package.trim().is_empty()
-                || package.chars().any(char::is_whitespace)
-                || package.contains(forbidden_shell_chars)
-            {
-                return Err(format!("invalid package \"{package}\" for \"{}\" ({manager})", entry.slug));
+        for (manager, packages) in &entry.managers {
+            if packages.is_empty() {
+                return Err(format!("empty package list for \"{}\" ({manager})", entry.slug));
+            }
+            for package in packages {
+                if package.trim().is_empty()
+                    || package.chars().any(char::is_whitespace)
+                    || package.contains(forbidden_shell_chars)
+                {
+                    return Err(format!("invalid package \"{package}\" for \"{}\" ({manager})", entry.slug));
+                }
             }
         }
         for part in &entry.macos_command {

@@ -1,0 +1,23 @@
+{
+  "slug": "revia",
+  "name": "Revia",
+  "category": "standard",
+  "tags": [
+    "single_threaded",
+    "deterministic",
+    "sandboxed",
+    "standard_library"
+  ],
+  "entry": "test.re",
+  "codeEntry": "code.re",
+  "testEntry": "test.re",
+  "versionCommand": [
+    "revia",
+    "--version"
+  ],
+  "runCommand": [
+    "revia",
+    "run",
+    "{source}"
+  ]
+}

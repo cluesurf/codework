@@ -1,0 +1,25 @@
+{
+  "slug": "proto-language",
+  "name": "Proto Language",
+  "category": "dsl",
+  "tags": [
+    "single_threaded",
+    "garbage_collected",
+    "interpreted",
+    "constraint",
+    "declarative",
+    "external_dependencies"
+  ],
+  "entry": "test.py",
+  "codeEntry": "code.py",
+  "testEntry": "test.py",
+  "versionCommand": [
+    "python3",
+    "-c",
+    "import proto_language; print(getattr(proto_language, '__version__', 'installed'))"
+  ],
+  "runCommand": [
+    "python3",
+    "{source}"
+  ]
+}

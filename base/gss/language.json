@@ -1,0 +1,24 @@
+{
+  "slug": "gss",
+  "name": "GSS",
+  "category": "standard",
+  "tags": [
+    "single_threaded",
+    "declarative",
+    "interpreted",
+    "standard_library"
+  ],
+  "entry": "test.gss",
+  "codeEntry": "code.gss",
+  "testEntry": "test.gss",
+  "versionCommand": [
+    "node",
+    "-p",
+    "require('gss-lang/package.json').version"
+  ],
+  "runCommand": [
+    "npx",
+    "gss-lang",
+    "{source}"
+  ]
+}

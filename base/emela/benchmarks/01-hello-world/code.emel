@@ -1,0 +1,15 @@
+import Std.Console.{Console, SystemConsole}
+
+fn greet(name: String) {
+  console <- Console
+  console.print_line("Hello, #{name}!")
+}
+
+fn main() {
+  with SystemConsole {
+    console <- Console
+    console.print_line("hi")
+    List.each(["Emela", "world"], greet)
+    console.print_error_line("done")
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "slug": "pop-lang",
+  "name": "Pop",
+  "category": "standard",
+  "tags": [
+    "single_threaded",
+    "garbage_collected",
+    "aot",
+    "standard_library"
+  ],
+  "entry": "test.pop",
+  "codeEntry": "code.pop",
+  "testEntry": "test.pop",
+  "versionCommand": [
+    "pop",
+    "--version"
+  ],
+  "buildCommand": [
+    "pop",
+    "build",
+    "{source}",
+    "-o",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

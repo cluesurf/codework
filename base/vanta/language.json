@@ -1,0 +1,29 @@
+{
+  "slug": "vanta",
+  "name": "Vanta",
+  "category": "standard",
+  "tags": [
+    "multithreaded",
+    "ownership",
+    "aot",
+    "standard_library"
+  ],
+  "entry": "test.vt",
+  "codeEntry": "code.vt",
+  "testEntry": "test.vt",
+  "versionCommand": [
+    "vanta",
+    "--version"
+  ],
+  "buildCommand": [
+    "vanta",
+    "build",
+    "--opt",
+    "{source}",
+    "-o",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

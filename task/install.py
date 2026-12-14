@@ -79,41 +79,46 @@ def pick_recipe(entry: dict, operating_system: str, system_manager: str) -> tupl
 def build_command(manager: str, target: str | list[str], accept_prompts: bool) -> list[str] | None:
     if manager == "command" and isinstance(target, list):
         return target
-    package = str(target)
+    packages = target if isinstance(target, list) else [str(target)]
+    package = packages[0]
     yes_flag = ["-y"] if accept_prompts else []
     commands: dict[str, list[str]] = {
-        "brew": ["brew", "install", package],
-        "brew_cask": ["brew", "install", "--cask", package],
-        "apt": ["apt-get", "install", *yes_flag, package],
-        "dnf": ["dnf", "install", *yes_flag, package],
-        "pacman": ["pacman", "-S", *(["--noconfirm"] if accept_prompts else []), package],
+        "brew": ["brew", "install", *packages],
+        "brew_cask": ["brew", "install", "--cask", *packages],
+        "apt": ["apt-get", "install", *yes_flag, *packages],
+        "dnf": ["dnf", "install", *yes_flag, *packages],
+        "pacman": ["pacman", "-S", *(["--noconfirm"] if accept_prompts else []), *packages],
         "winget": [
             "winget", "install", "--id", package, "--exact",
             *(["--accept-package-agreements", "--accept-source-agreements"] if accept_prompts else []),
         ],
-        "scoop": ["scoop", "install", package],
-        "choco": ["choco", "install", *yes_flag, package],
+        "scoop": ["scoop", "install", *packages],
+        "choco": ["choco", "install", *yes_flag, *packages],
         "rustup": ["rustup", "toolchain", "install", package],
         "ghcup": ["ghcup", "install", package],
         "elan": ["elan", "toolchain", "install", package],
-        "cargo": ["cargo", "install", package],
-        "npm": ["npm", "install", "-g", package],
+        "cargo": ["cargo", "install", *packages],
+        "npm": ["npm", "install", "-g", *packages],
         "pipx": ["pipx", "install", package],
-        "pip": ["pip3" if has_command("pip3") else "pip", "install", "--user", package],
-        "opam": ["opam", "install", *yes_flag, package],
+        "pip": ["pip3" if has_command("pip3") else "pip", "install", "--user", *packages],
+        "opam": ["opam", "install", *yes_flag, *packages],
         "dotnet": ["dotnet", "tool", "install", "--global", package],
     }
     return commands.get(manager)
 
 
-def run_command(command: list[str], dry_run: bool, needs_sudo: bool = False) -> None:
+def run_command(command: list[str], dry_run: bool, needs_sudo: bool = False, noninteractive: bool = False) -> None:
     is_root = getattr(os, "geteuid", lambda: 0)() == 0
+    prefix: list[str] = []
     if needs_sudo and not is_root and has_command("sudo"):
-        command = ["sudo", *command]
-    print(f"  $ {shlex.join(command)}")
+        prefix.append("sudo")
+    if noninteractive:
+        prefix.extend(["env", "DEBIAN_FRONTEND=noninteractive"])
+    full_command = [*prefix, *command]
+    print(f"  $ {shlex.join(full_command)}")
     if not dry_run:
-        resolved = shutil.which(command[0]) or command[0]
-        subprocess.run([resolved, *command[1:]], check=True)
+        resolved = shutil.which(full_command[0]) or full_command[0]
+        subprocess.run([resolved, *full_command[1:]], check=True)
 
 
 def run_install_script(url: str, dry_run: bool) -> None:
@@ -145,6 +150,7 @@ def parse_arguments() -> argparse.Namespace:
     parser.add_argument("--list", action="store_true", help="List matching toolchains and resolved recipes")
     parser.add_argument("--dry-run", action="store_true", help="Print commands without running them")
     parser.add_argument("--yes", action="store_true", help="Pass non-interactive confirmation flags")
+    parser.add_argument("--continue-on-error", action="store_true", help="Continue installing remaining languages if one fails")
     return parser.parse_args()
 
 
@@ -193,20 +199,26 @@ def main() -> int:
             continue
 
         print(f"  INSTALL   {slug}")
-        if manager == "manual":
-            print(f"  MANUAL    {summary}")
-        elif manager == "script":
-            run_install_script(summary, arguments.dry_run)
-        else:
-            command = build_command(manager, target, arguments.yes)
-            if not command:
-                print(f"  SKIP      unavailable on {system_manager}")
-                continue
-            needs_sudo = operating_system == "linux" and manager in ("apt", "dnf", "pacman")
-            if manager == "apt" and not apt_updated:
-                apt_updated = True
-                run_command(["apt-get", "update"], arguments.dry_run, needs_sudo=needs_sudo)
-            run_command(command, arguments.dry_run, needs_sudo=needs_sudo)
+        try:
+            if manager == "manual":
+                print(f"  MANUAL    {summary}")
+            elif manager == "script":
+                run_install_script(summary, arguments.dry_run)
+            else:
+                command = build_command(manager, target, arguments.yes)
+                if not command:
+                    print(f"  SKIP      unavailable on {system_manager}")
+                    continue
+                needs_sudo = operating_system == "linux" and manager in ("apt", "dnf", "pacman")
+                noninteractive = operating_system == "linux" and manager == "apt" and arguments.yes
+                if manager == "apt" and not apt_updated:
+                    apt_updated = True
+                    run_command(["apt-get", "update"], arguments.dry_run, needs_sudo=needs_sudo, noninteractive=noninteractive)
+                run_command(command, arguments.dry_run, needs_sudo=needs_sudo, noninteractive=noninteractive)
+        except subprocess.CalledProcessError as error:
+            if not arguments.continue_on_error:
+                raise
+            print(f"  FAILED    {slug} (exit {error.returncode})", file=sys.stderr)
 
     return 0
 

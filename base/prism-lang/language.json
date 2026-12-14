@@ -1,0 +1,31 @@
+{
+  "slug": "prism-lang",
+  "name": "Prism (2026)",
+  "category": "standard",
+  "tags": [
+    "single_threaded",
+    "reference_counted",
+    "aot",
+    "interpreted",
+    "functional",
+    "deterministic",
+    "standard_library"
+  ],
+  "entry": "test.pr",
+  "codeEntry": "code.pr",
+  "testEntry": "test.pr",
+  "versionCommand": [
+    "prism",
+    "--version"
+  ],
+  "buildCommand": [
+    "prism",
+    "{source}",
+    "-O2",
+    "-o",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

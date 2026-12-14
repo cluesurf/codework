@@ -1,0 +1,28 @@
+{
+  "slug": "nirdosha",
+  "name": "Nirdosha",
+  "category": "standard",
+  "tags": [
+    "single_threaded",
+    "ownership",
+    "aot",
+    "standard_library"
+  ],
+  "entry": "test.nir",
+  "codeEntry": "code.nir",
+  "testEntry": "test.nir",
+  "versionCommand": [
+    "nirdosha",
+    "--version"
+  ],
+  "buildCommand": [
+    "nirdosha",
+    "build",
+    "{source}",
+    "-o",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

@@ -1,0 +1,20 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+int!error save(const char *path, const char *data, int n)
+{
+    FILE *f = fopen(path, "w");
+    if (!f)
+        return err(1, "open failed");
+    errdefer remove(path);
+    defer fclose(f);
+
+    char *tmp = malloc((size_t)n);
+    if (!tmp)
+        return err(2, "out of memory");
+    defer free(tmp);
+
+    if (fwrite(data, 1, (size_t)n, f) != (size_t)n)
+        return err(3, "short write");
+    return 0;
+}

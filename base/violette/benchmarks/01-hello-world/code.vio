@@ -1,0 +1,16 @@
+func fetch(url: String) -> String {
+    return "payload"
+}
+
+func parse(data: String) -> String {
+    return "json"
+}
+
+func validate(data: String) -> Bool {
+    return true
+}
+
+func main() {
+    let is_valid = "https://example.com" ~> fetch ~> parse ~> validate
+    println(is_valid)
+}

@@ -1,0 +1,5 @@
+fun average(a: U32, b: U32): U32 = a + (b - a) / 2
+
+law average_between(a: U32, b: U32):
+  a > b || (a <= average(a, b) && average(a, b) <= b)
+  proof by bv

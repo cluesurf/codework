@@ -1,0 +1,28 @@
+{
+  "slug": "cyna",
+  "name": "Cyna",
+  "category": "standard",
+  "tags": [
+    "single_threaded",
+    "ownership",
+    "aot",
+    "standard_library"
+  ],
+  "entry": "test.cy",
+  "codeEntry": "code.cy",
+  "testEntry": "test.cy",
+  "versionCommand": [
+    "cyna",
+    "version"
+  ],
+  "buildCommand": [
+    "cyna",
+    "build",
+    "{source}",
+    "-o",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

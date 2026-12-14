@@ -1,0 +1,28 @@
+{
+  "slug": "iyi",
+  "name": "iyi",
+  "category": "standard",
+  "tags": [
+    "single_threaded",
+    "garbage_collected",
+    "aot",
+    "standard_library"
+  ],
+  "entry": "test.iyi",
+  "codeEntry": "code.iyi",
+  "testEntry": "test.iyi",
+  "versionCommand": [
+    "iyi",
+    "--version"
+  ],
+  "buildCommand": [
+    "iyi",
+    "build",
+    "-o",
+    "{artifact}",
+    "{source}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

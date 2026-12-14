@@ -1,0 +1,32 @@
+{
+  "slug": "manit",
+  "name": "ManiT",
+  "category": "standard",
+  "tags": [
+    "single_threaded",
+    "manual",
+    "aot",
+    "standard_library"
+  ],
+  "entry": "test.mt",
+  "codeEntry": "code.mt",
+  "testEntry": "test.mt",
+  "versionCommand": [
+    "manitc",
+    "--version"
+  ],
+  "buildCommand": [
+    "manitc",
+    "compile",
+    "--target",
+    "t3",
+    "{source}",
+    "-o",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "manitc",
+    "run-t3",
+    "{artifact}"
+  ]
+}

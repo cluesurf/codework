@@ -1,0 +1,5 @@
+// Upstream README pure-computation starter (evaluates to 42 without model keys)
+fn twice(f: Function, x) { f(f(x)) }
+fn add_one(x: Int) -> Int { x + 1 }
+
+twice(add_one, 40)

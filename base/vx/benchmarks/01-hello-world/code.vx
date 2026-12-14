@@ -1,0 +1,17 @@
+// Upstream README demo program: matmul.vx
+fn main() -> i32 {
+  let a = Tensor<f32, [4, 4]>::fill(2.0);
+  let b = Tensor<f32, [4, 4]>::fill(3.0);
+  let mut c = Tensor<f32, [4, 4], Memory::NPU_HBM>::new();
+
+  let a_npu = transfer(a, Memory::NPU_HBM);
+  let b_npu = transfer(b, Memory::NPU_HBM);
+
+  spawn on(Topology::NPU[0]) {
+    c = a_npu @ b_npu;
+  }
+
+  let c_host = transfer(c, Memory::CPU_DRAM);
+  print(c_host[0][0]); // 24
+  return 0;
+}

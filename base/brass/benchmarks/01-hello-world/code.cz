@@ -1,0 +1,18 @@
+type Vec2 = {
+    x: float64
+    y: float64
+}
+
+fun Vec2.length_sq(self) -> float64 {
+    return self.x * self.x + self.y * self.y
+}
+
+fun Vec2.scaled(self, k: float64) {
+    return Vec2 { x: self.x * k, y: self.y * k }
+}
+
+fun main() {
+    let v = Vec2 { x: 3.0, y: 4.0 }
+    let sq: float64 = v.length_sq()
+    println("length_sq = {sq}")
+}

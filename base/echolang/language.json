@@ -1,0 +1,28 @@
+{
+  "slug": "echolang",
+  "name": "Echo",
+  "category": "standard",
+  "tags": [
+    "single_threaded",
+    "reference_counted",
+    "aot",
+    "standard_library"
+  ],
+  "entry": "test.eco",
+  "codeEntry": "code.eco",
+  "testEntry": "test.eco",
+  "versionCommand": [
+    "echoc",
+    "--version"
+  ],
+  "buildCommand": [
+    "echoc",
+    "build",
+    "{source}",
+    "-o",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}
