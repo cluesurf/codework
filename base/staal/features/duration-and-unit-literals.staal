@@ -1,0 +1,17 @@
+// Staal has built-in currency unit literals (e.g. 2.50 USD) and typed unit records
+type Duration {
+    millis: Int,
+}
+
+fn minutes(n: Int) -> Duration {
+    return Duration { millis: n * 60000 }
+}
+
+fn seconds(n: Int) -> Duration {
+    return Duration { millis: n * 1000 }
+}
+
+fn main() -> Int {
+    let timeout = Duration { millis: minutes(2).millis + seconds(30).millis }
+    return timeout.millis
+}

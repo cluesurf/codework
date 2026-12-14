@@ -1,0 +1,14 @@
+fn shadow_in_block() -> (Int, Int)
+  intent "Shadow a variable strictly within an inner block scope"
+  requires none
+  ensures result.0 == 25 && result.1 == 10
+  effects none
+{
+  let total: Int = 10;
+  let mut inner_total: Int = 0;
+  {
+    let total: Int = 25;
+    inner_total = total;
+  }
+  return (inner_total, total);
+}

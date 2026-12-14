@@ -1,0 +1,9 @@
+{% macro safeDivides(divisor, dividend) %}
+  {{- (divisor != 0 and (dividend % divisor == 0)) ? 'true' : 'false' -}}
+{% endmacro %}
+
+{% set probeCount = 0 %}
+{% set guard = true or (probeCount > 0) %}
+
+{{ _self.safeDivides(0, 10) }}
+{{ guard ? 'true' : 'false' }} (probeCount={{ probeCount }})

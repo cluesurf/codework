@@ -1,0 +1,8 @@
+LF nat : type = | z : nat | s : nat -> nat;
+
+rec apply_to_ten : ([ |- nat] -> [ |- nat]) -> [ |- nat] =
+fn f => f [ |- s (s (s (s (s (s (s (s (s (s z)))))))))];
+
+% Parameter type of `x` is pushed inward; return type synthesizes outward.
+rec eleven : [ |- nat] =
+  apply_to_ten (fn x => let [ |- N] = x in [ |- s N]);

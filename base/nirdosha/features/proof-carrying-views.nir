@@ -1,0 +1,16 @@
+struct MemoryView {
+    value: i64,
+}
+
+fn swap_ptr(pf1: box MemoryView, pf2: box MemoryView) -> (box MemoryView, box MemoryView)
+    effect(pure)
+{
+    let v1: i64 = pf1.value
+    let v2: i64 = pf2.value
+    return (box MemoryView(v2), box MemoryView(v1))
+}
+
+fn main() {
+    let (a, b) = swap_ptr(box MemoryView(10), box MemoryView(20))
+    print(format_str("{} {}", a.value, b.value)) // 20 10
+}

@@ -1,0 +1,13 @@
+import "std/io"
+
+func addTenLocally(mut amount int) int {
+    amount = amount + 10
+    return amount
+}
+
+func main() !int {
+    price := 50
+    updated := addTenLocally(price)
+    try io.Printf("{} {}\n", updated, price)
+    return 0
+}

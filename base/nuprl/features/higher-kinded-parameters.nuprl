@@ -1,0 +1,11 @@
+*A Functor
+Functor(F) ==
+  ∀A:𝕌{1}. ∀B:𝕌{1}. (A -> B) -> F(A) -> F(B)
+
+*A map_option
+map_option(f; opt) ==
+  decide(opt; x. inl(f(x)); _. inr(·))
+
+*T option_functor
+⊢ map_option ∈ Functor(λA. A + Unit)
+BY Auto

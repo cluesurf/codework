@@ -1,0 +1,11 @@
+trait Summarizable {
+  fun summary(): String;
+}
+
+class Article(title: String) uses Summarizable {
+  fun summary(): String { this.title }
+}
+
+fun describe<T: Summarizable>(item: T): String {
+  item.summary()
+}

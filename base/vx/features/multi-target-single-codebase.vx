@@ -1,0 +1,12 @@
+// Compile one shared module to native x86_64, aarch64, or MLIR/GPU:
+// vxc --target x86_64 --action emit-exe greet.vx -o greet-x86
+// vxc --target aarch64 --action emit-exe greet.vx -o greet-arm
+
+fn greet(name: &str) -> String {
+  return "Hello, " + name + "!";
+}
+
+fn main() -> i32 {
+  print(greet("Ada")); // Hello, Ada!
+  return 0;
+}

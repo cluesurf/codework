@@ -1,0 +1,7 @@
+def classifyPair(int x, int y) : x == y { "equal" }
+def classifyPair(int x, int y) : x > y { "greater" }
+def classifyPair(int x, int y) : x < y { "less" }
+
+var same = classifyPair(4, 4)
+var larger = classifyPair(7, 2)
+var smaller = classifyPair(1, 5)

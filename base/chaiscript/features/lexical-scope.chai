@@ -1,0 +1,12 @@
+global base = 10
+
+def addBase(x) {
+    return x + base
+}
+
+def caller() {
+    var base = 100
+    return addBase(5)
+}
+
+var result = caller() // 15

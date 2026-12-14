@@ -1,0 +1,13 @@
+mutable class OrderState(mutable price: Int, mutable quantity: Int)
+
+memoized fun reactiveTotal(price: Int, quantity: Int): Int {
+  price * quantity
+}
+
+fun demo(): (Int, Int) {
+  order = mutable OrderState(10, 3);
+  first = reactiveTotal(order.price, order.quantity);
+  order.!quantity = 5;
+  updated = reactiveTotal(order.price, order.quantity);
+  (first, updated)
+}

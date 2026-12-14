@@ -1,0 +1,20 @@
+struct ScopeGuard {
+    name: str,
+}
+
+fn on_drop(guard: ScopeGuard, log: &mut Vec(str)) {
+    vec_push(log, format_str("drop:{}", guard.name))
+}
+
+fn main() {
+    let mut log: Vec(str) = vec_new()
+    {
+        let outer: box ScopeGuard = box ScopeGuard("outer")
+        {
+            let inner: box ScopeGuard = box ScopeGuard("inner")
+            on_drop(inner, &mut log)
+        }
+        on_drop(outer, &mut log)
+    }
+    print(format_str("{} {}", log[0], log[1])) // drop:inner drop:outer
+}

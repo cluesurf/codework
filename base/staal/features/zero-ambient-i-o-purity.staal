@@ -1,0 +1,9 @@
+// With no capability parameters and budget(calls: 0), this function cannot touch
+// the filesystem, network, or external host actions (E002 forbids ambient calls)
+pub fn normalize_name(s: Text) -> Text budget(calls: 0) {
+    return trim(s)
+}
+
+fn main() -> Text {
+    return normalize_name(" Ada ")
+}

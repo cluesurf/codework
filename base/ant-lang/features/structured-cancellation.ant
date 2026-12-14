@@ -1,0 +1,23 @@
+func runScopedTasks(): bool {
+  var ctx = Context.withCancel()
+  var group = WaitGroup.new()
+  var workerCancelled = false
+
+  WaitGroup.add(group, 2)
+  go {
+    defer { WaitGroup.done(group) }
+    Context.cancel(ctx)
+  }
+  go {
+    defer { WaitGroup.done(group) }
+    while !Context.isCancelled(ctx) {
+      Time.sleep(Time.duration(milliseconds: 1))
+    }
+    workerCancelled = true
+  }
+
+  WaitGroup.wait(group)
+  workerCancelled
+}
+
+println(runScopedTasks()) // true

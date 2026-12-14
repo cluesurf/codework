@@ -1,0 +1,8 @@
+let pure addTenLocally amount =
+  let mut localAmount = amount
+  localAmount <- localAmount + 10
+  localAmount
+
+let price = 50
+let adjusted = addTenLocally price
+print f"adjusted={adjusted} price={price}"

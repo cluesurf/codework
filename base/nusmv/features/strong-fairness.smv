@@ -1,0 +1,13 @@
+MODULE main
+VAR
+  state : {idle, waiting, in_cs};
+  lock_free : boolean;
+  act : {enter, wait};
+ASSIGN
+  init(state) := waiting;
+  next(state) := case
+    state = waiting & lock_free & act = enter : in_cs;
+    TRUE : state;
+  esac;
+COMPASSION (state = waiting & lock_free, act = enter);
+LTLSPEC (G F lock_free) -> F (state = in_cs)

@@ -1,0 +1,11 @@
+BEGIN
+  MODE ANY = UNION(INT, STRING, REAL);
+  PROC describe any = (ANY obj) INT:
+    CASE obj IN
+      (INT n): n * 2,
+      (STRING s): UPB s
+    OUT
+      0
+    ESAC;
+  print((describe any(21), describe any("algol"), describe any(3.5), newline))
+END

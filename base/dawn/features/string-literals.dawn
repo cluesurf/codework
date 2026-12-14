@@ -1,0 +1,6 @@
+use std/string
+
+pub fn checkGreeting() -> Bool = {
+  let greeting = "Hello, \"world\"\n"
+  string.endsWith(greeting, "\n") && string.contains(greeting, "\"world\"")
+}

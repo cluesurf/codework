@@ -1,0 +1,10 @@
+**FREE
+dcl-s isReady ind inz(*on);
+dcl-s hasError ind inz(*off);
+dcl-s canRun ind;
+dcl-s blocked ind;
+
+canRun = isReady and not hasError;
+blocked = not isReady or hasError;
+dsply (%char(canRun) + ' ' + %char(blocked)); // 1 0
+*inlr = *on;

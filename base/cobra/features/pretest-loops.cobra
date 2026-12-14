@@ -1,0 +1,11 @@
+class HalvingCounter
+    def halvings(n as int) as int is shared
+        steps = 0
+        while n > 1
+            n //= 2
+            steps += 1
+        return steps
+
+    test
+        assert .halvings(1) == 0
+        assert .halvings(8) == 3

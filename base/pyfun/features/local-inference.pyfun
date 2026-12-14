@@ -1,0 +1,6 @@
+let pure summarize () =
+  let count = 42
+  let scores = [1.5, 2.5]
+  count + List.len scores
+
+print (summarize ())

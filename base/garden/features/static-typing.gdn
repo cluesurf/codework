@@ -1,0 +1,9 @@
+fun line_total(unit_price: Int, quantity: Int): Int {
+    unit_price * quantity
+}
+
+fun main(_args: List<String>) {
+    let total: Int = line_total(15, 3)
+    assert(total == 45)
+    println(total.string())
+}

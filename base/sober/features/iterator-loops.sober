@@ -1,0 +1,15 @@
+package main
+
+func totalLength(words []string) int {
+    mut total := 0
+    for word in words {
+        total += len(word)
+    }
+    return total
+}
+
+func main() int {
+    words := []string{"ant", "bear", "cat"}
+    println("${totalLength(words)}") // 10
+    return 0
+}

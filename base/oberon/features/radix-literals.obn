@@ -1,0 +1,13 @@
+MODULE RadixLiterals;
+IMPORT Out;
+CONST
+  FromDec = 42;
+  FromHex = 2AH;
+VAR
+  fromBinBits: INTEGER;
+BEGIN
+  fromBinBits := ORD({1, 3, 5});
+  IF (FromDec = FromHex) & (FromHex = fromBinBits) THEN
+    Out.Int(FromHex, 0); Out.Ln
+  END
+END RadixLiterals.

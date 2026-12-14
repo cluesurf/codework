@@ -1,0 +1,8 @@
+{% macro circle_area(radius) -%}
+  {{ 3.141592653589793 * radius * radius }}
+{%- endmacro %}
+{% set pos_inf = "inf" | float %}
+{% set not_a_num = "nan" | float %}
+Area: {{ circle_area(2.5) }}
+Infinity: {{ pos_inf }}
+NaN != NaN: {{ not_a_num != not_a_num }}

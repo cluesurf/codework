@@ -1,0 +1,15 @@
+func findNick(id: int): string | null {
+  if id == 1 { "ada" } else { null }
+}
+
+func nickLength(id: int): int {
+  var nick = findNick(id)
+  if nick == null {
+    0
+  } else {
+    String.length(nick)
+  }
+}
+
+println(nickLength(1)) // 3
+println(nickLength(9)) // 0

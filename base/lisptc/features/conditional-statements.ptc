@@ -1,0 +1,11 @@
+(defun record-sign (n log)
+  (cond
+    ((> n 0) (append log (list "pos")))
+    ((= n 0) (append log (list "zero")))
+    (t (append log (list "neg")))))
+
+(let ((log nil))
+  (setq log (record-sign 5 log))
+  (setq log (record-sign 0 log))
+  (setq log (record-sign -2 log))
+  (echo log))

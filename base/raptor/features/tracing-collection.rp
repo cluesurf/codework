@@ -1,0 +1,12 @@
+my $tail = { label => "tail", next => undef };
+my $middle = { label => "middle", next => $tail };
+my $head = { label => "head", next => $middle };
+
+{
+    my $orphan_a = { label => "a", peer => undef };
+    my $orphan_b = { label => "b", peer => $orphan_a };
+    $orphan_a->{"peer"} = $orphan_b;
+}
+
+# Tracing GC reclaims the unreachable orphan cycle while keeping head -> middle -> tail.
+say $head->{"next"}->{"next"}->{"label"};

@@ -1,0 +1,7 @@
+export type Point2D = (f64, f64)
+
+export function manhattan(p: Point2D): f64 {
+  return Float.abs(p.0) + Float.abs(p.1)
+}
+
+const distance = manhattan((3.0, 4.0)) // 7.0

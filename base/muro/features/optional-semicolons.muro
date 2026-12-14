@@ -1,0 +1,5 @@
+def sum-pair : run (a : Int) -> (b : Int) -> Int :=
+  fun (a : Int) (b : Int) =>
+    let left : Int := a + 1
+    let right : Int := b + 1
+    left + right

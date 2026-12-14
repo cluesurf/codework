@@ -1,0 +1,14 @@
+module pricing version "1.0.0";
+
+function lineTotal(unitPrice: Int, quantity: Int) returns Int
+    requires unitPrice >= 0 && quantity >= 0
+    ensures result == unitPrice * quantity
+{
+    return unitPrice * quantity;
+}
+
+entry function main() returns Int {
+    let total: Int = lineTotal(15, 3);
+    print(total);
+    return 0;
+}

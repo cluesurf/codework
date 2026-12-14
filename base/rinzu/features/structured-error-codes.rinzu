@@ -1,0 +1,10 @@
+fn validCount() -> Int {
+    let count: Int = 42;
+    // Assigning a String to Int emits a cataloged compiler error code (e.g., E0308: type mismatch):
+    // let bad: Int = "abc";
+    return count;
+}
+
+fn main() {
+    assert(validCount() == 42);
+}

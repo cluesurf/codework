@@ -1,0 +1,10 @@
+fn computeArea() -> int
+  ensures result == 42
+{
+  let area = {
+    let width = 6
+    let height = 7
+    width * height
+  }
+  area
+}

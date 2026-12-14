@@ -1,0 +1,16 @@
+module lookup.cities;
+
+fn find_city(code: String) -> Option[String] {
+    if code == "BKY" {
+        Some("Berkeley")
+    } else {
+        None
+    }
+}
+
+fn resolve_city(code: String) -> String {
+    match find_city(code) {
+        Some(name) => name,
+        None => "unknown",
+    }
+}

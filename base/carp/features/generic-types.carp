@@ -1,0 +1,11 @@
+; Generic functions work across element types with full static type safety
+(defn first-or-default [items fallback]
+  (if (> (Array.length items) 0)
+    @(Array.unsafe-nth items 0)
+    fallback))
+
+(defn main []
+  (let [n (first-or-default &[10 20] 0)
+        empty (the (Array String) [])
+        s (first-or-default &empty @"none")]
+    (IO.println &(fmt "%d %s" n &s)))) ; 10 none

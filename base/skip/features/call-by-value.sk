@@ -1,0 +1,11 @@
+fun addTenLocally(amount: Int): Int {
+  !local = amount;
+  !local = local + 10;
+  local
+}
+
+fun demo(): (Int, Int) {
+  price = 50;
+  updated = addTenLocally(price);
+  (updated, price)
+}

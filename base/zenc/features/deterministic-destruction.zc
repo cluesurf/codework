@@ -1,0 +1,25 @@
+import "std/vec.zc"
+
+struct ScopeGuard {
+    label: string;
+    log: *Vec<string>;
+}
+
+impl Drop for ScopeGuard {
+    fn drop(self) {
+        self.log.push(self.label);
+    }
+}
+
+fn trace_drops(log: *Vec<string>) {
+    let outer = ScopeGuard { label: "drop:outer", log: log };
+    {
+        let inner = ScopeGuard { label: "drop:inner", log: log };
+    }
+}
+
+test "destructors run in reverse scope order" {
+    let log = Vec<string>::new();
+    trace_drops(&log);
+    expect(log[0] == "drop:inner" && log[1] == "drop:outer", "inner drops before outer");
+}

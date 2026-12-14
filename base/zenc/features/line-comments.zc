@@ -1,0 +1,8 @@
+// Returns twice the supplied integer.
+fn double_value(n: int) -> int {
+    return n * 2; // Multiply by 2 to double the input
+}
+
+test "line comments are ignored by the compiler" {
+    expect(double_value(7) == 14, "7 doubled is 14");
+}

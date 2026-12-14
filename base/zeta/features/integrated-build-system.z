@@ -1,0 +1,10 @@
+// Build target compiled natively via `zetac build --target greet-cli`
+package "greet-cli" {
+    version = "0.1.0";
+    entry = "src/main.z";
+}
+
+fn main() -> i32 {
+    println("Hello from greet-cli");
+    0
+}

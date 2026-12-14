@@ -1,0 +1,13 @@
+use std/option
+
+pub fn findCity(code: String) -> Option[String] =
+  match code {
+    "BKY" -> Some("Berkeley")
+    _ -> None
+  }
+
+pub fn main() -> Unit !io = {
+  let a = findCity("BKY") |> option.unwrapOr("unknown")
+  let b = findCity("ZZZ") |> option.unwrapOr("unknown")
+  println("${a}, ${b}")
+}

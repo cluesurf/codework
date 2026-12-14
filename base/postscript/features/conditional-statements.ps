@@ -1,0 +1,21 @@
+%!PS
+/append {
+  exch dup /items get 1 index /len get 4 -1 roll put
+  dup /len get 1 add /len exch put
+} def
+
+/record_sign {
+  2 dict begin
+    /log exch def
+    /n exch def
+    n 0 gt { log (pos) append } {
+      n 0 eq { log (zero) append } { log (neg) append } ifelse
+    } ifelse
+  end
+} def
+
+/log << /items 3 array /len 0 >> def
+5 log record_sign
+0 log record_sign
+-2 log record_sign
+log /items get ==

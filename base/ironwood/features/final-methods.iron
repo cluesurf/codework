@@ -1,0 +1,17 @@
+package demo;
+
+class TokenIssuer {
+    public final String algorithm() { return "SHA-256"; }
+    public String label() { return "default"; }
+}
+
+public class CustomIssuer extends TokenIssuer {
+    @Override
+    public String label() { return "custom"; }
+    // @Override public String algorithm() { return "MD5"; } // compile error: final method
+
+    public static void main(String[] args) {
+        CustomIssuer issuer = new CustomIssuer();
+        System.out.println(issuer.label() + ": " + issuer.algorithm());
+    }
+}

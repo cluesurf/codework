@@ -1,0 +1,13 @@
+session two-puts := send Int (send Int end)
+session two-gets := recv Int (recv Int end)
+
+conform writer : two-puts :=
+  put 10
+  put 20 done
+
+conform reader : two-gets :=
+  get (first : Int)
+  get (second : Int) done
+
+-- Buffer capacity 2 queues both sends in FIFO order [10, 20] without blocking
+meet free : reader with writer buffer 2

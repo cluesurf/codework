@@ -1,0 +1,7 @@
+pub fn lineTotal(unitPrice: Int, quantity: Int) -> Int =
+  unitPrice * quantity
+
+pub fn main() -> Unit !io = {
+  let total: Int = lineTotal(15, 3)
+  println("${total}")
+}

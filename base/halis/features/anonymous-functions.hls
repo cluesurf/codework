@@ -1,0 +1,11 @@
+fn make_adder(step: int) -> fn(int) -> int {
+    return fn(x: int) -> int {
+        return x + step
+    }
+}
+
+fn main() -> int uses IO {
+    let add_five: fn(int) -> int = make_adder(5)
+    println(add_five(7).to_str())
+    return 0
+}

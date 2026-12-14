@@ -1,0 +1,7 @@
+{% set formatted = ' ada lovelace '
+  |trim
+  |split(' ')
+  |map(word => word|capitalize)
+  |join(' ') %}
+
+{{ formatted }}

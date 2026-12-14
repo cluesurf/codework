@@ -1,0 +1,12 @@
+grammar;
+
+pub SpecializedSums: (i32, f64) = {
+    "sums" => {
+        fn add_pair<T: std::ops::Add<Output = T>>(left: T, right: T) -> T {
+            left + right
+        }
+        let int_sum: i32 = add_pair(5_i32, 6_i32);
+        let float_sum: f64 = add_pair(1.5_f64, 3.0_f64);
+        (int_sum, float_sum)
+    },
+};

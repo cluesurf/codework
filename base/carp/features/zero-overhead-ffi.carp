@@ -1,0 +1,6 @@
+; Carp compiles directly to C so registered C math calls emit direct calls
+(system-include "math.h")
+(register c-hypot (Fn [Double Double] Double) "hypot")
+
+(defn main []
+  (IO.println &(Double.str (c-hypot 3.0 4.0)))) ; 5.0

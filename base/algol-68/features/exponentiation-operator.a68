@@ -1,0 +1,7 @@
+BEGIN
+  # ** has priority 8 (left-associative); unary - has priority 10 #
+  INT right grouped = 2 ** (3 ** 2);
+  INT left assoc = 2 ** 3 ** 2;
+  INT neg base = -2 ** 2;
+  print((right grouped, left assoc, neg base, newline))
+END

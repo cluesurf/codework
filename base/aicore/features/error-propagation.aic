@@ -1,0 +1,16 @@
+module errors.propagate;
+import std.parse;
+
+fn parse_port(raw: String) -> Result[Int, String] {
+    let port = parse_int(raw)?;
+    if port >= 1 && port <= 65535 { Ok(port) } else { Err("out of range") }
+}
+
+fn check_privileged(port: Int) -> Result[Int, String] {
+    if port < 1024 { Err("privileged port") } else { Ok(port) }
+}
+
+fn validate_port(raw: String) -> Result[Int, String] {
+    let port = parse_port(raw)?;
+    check_privileged(port)
+}

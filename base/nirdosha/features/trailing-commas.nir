@@ -1,0 +1,15 @@
+fn join_two(
+    first: str,
+    second: str,
+) -> str effect(pure) {
+    return format_str("{} {}", first, second)
+}
+
+fn main() {
+    let colors: Vec(str) = [
+        "red",
+        "green",
+        "blue",
+    ]
+    print(join_two(colors[0], colors[2])) // red blue
+}

@@ -1,0 +1,6 @@
+export function squareSum(a: int, b: int): int {
+  // Calling print("sum") here is rejected statically without `uses io`
+  return a * a + b * b
+}
+
+const result = squareSum(3, 4) // 25

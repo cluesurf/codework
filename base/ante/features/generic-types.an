@@ -1,0 +1,8 @@
+first_or_default (items: Vec t) (fallback: t) : t =
+    match items.get 0
+    | Some value -> value
+    | None -> fallback
+
+main () =
+    print (first_or_default [10, 20] 0)
+    print (first_or_default [] "none")

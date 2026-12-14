@@ -1,0 +1,21 @@
+-- Immutable borrow sums a buffer before mutating the owner with zero GC
+module body SafeMem is
+    record Buffer: Linear is
+        total: Int32;
+    end;
+
+    generic [R: Region]
+    function readTotal(buf: &[Buffer, R]): Int32 is
+        return buf->total;
+    end;
+
+    function demo(): Int32 is
+        let buf: Buffer := Buffer(total => 60);
+        let firstSum: Int32 := 0;
+        borrow buf as ref in R do
+            firstSum := readTotal(ref);
+        end borrow;
+        let { total: Int32 } := buf;
+        return firstSum + total + 40;
+    end;
+end module body.

@@ -1,0 +1,9 @@
+fn main() {
+    let small: Int8 = 127;
+    let port: UInt16 = 65535;
+    let counter: Int64 = 1000000000000;
+    assert(sizeOf<Int8>() == 1);
+    assert(sizeOf<UInt16>() == 2);
+    assert(sizeOf<Int64>() == 8);
+    assert(small == 127 && port == 65535 && counter > 0);
+}

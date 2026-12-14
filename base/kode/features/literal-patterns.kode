@@ -1,0 +1,12 @@
+fn http_label(code: int) -> string {
+    match code {
+        200 => return "OK",
+        404 => return "Not Found",
+        500 => return "Internal Server Error",
+        _ => return "other",
+    }
+}
+
+print(http_label(200))
+print(http_label(404))
+print(http_label(418))

@@ -1,0 +1,9 @@
+-- Format source deterministically with the official formatter:
+--   prism fmt greet.pr
+
+fn greet(name : String) : String =
+  let prefix = "Hello, "
+  "{prefix}{name}!"
+
+fn main() : Unit =
+  println(greet("Ada"))

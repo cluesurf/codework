@@ -1,0 +1,7 @@
+module Integers
+  func MeasureWidths public () -> (int, int, int)
+    !
+    let small: sbyte = 127
+    let port: ushort = 65535
+    let counter: long = 1000000000000
+    return (sizeof(sbyte), sizeof(ushort), sizeof(long))

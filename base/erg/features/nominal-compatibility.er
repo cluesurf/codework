@@ -1,0 +1,9 @@
+Account = Class { id = Int }
+Customer = Class { id = Int }
+
+close_account(account: Account): Int =
+    account.id
+
+acc = Account.new { id = 1 }
+# Passing `Customer.new { id = 1 }` is rejected statically.
+assert close_account(acc) == 1

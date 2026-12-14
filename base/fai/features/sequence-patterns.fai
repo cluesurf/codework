@@ -1,0 +1,11 @@
+module Sequences
+
+public endsSum : List Int -> Int
+let endsSum xs =
+  match xs with
+  | [] -> 0
+  | [only] -> only
+  | [first, .._, last] -> first + last
+example: endsSum [10, 20, 30, 40] = 50
+example: endsSum [7] = 7
+example: endsSum [] = 0

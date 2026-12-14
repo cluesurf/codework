@@ -1,0 +1,14 @@
+**FREE
+dcl-s counts int(10) dim(3);
+dcl-s callCounter int(10) inz(0);
+
+counts = %list(10: 20: 30);
+counts(getIndex()) += 5;
+dsply (%char(counts(2)) + ' calls=' + %char(callCounter));
+*inlr = *on;
+
+dcl-proc getIndex;
+  dcl-pi *n int(10); end-pi;
+  callCounter += 1;
+  return 2;
+end-proc;

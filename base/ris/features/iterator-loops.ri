@@ -1,0 +1,9 @@
+# For-in loop consumes collection elements via the iterator protocol
+def total_word_length() -> Int64
+  words = ["ant", "bear", "cat"]
+  total = 0
+  for word in words
+    total = total + word.length
+  end
+  total
+end

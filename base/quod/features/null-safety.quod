@@ -1,0 +1,13 @@
+fn findCity(code: string) -> Option<string>
+  ensures code == "BKY" ==> result == Some("Berkeley")
+  ensures code != "BKY" ==> result == None
+{
+  if code == "BKY" { Some("Berkeley") } else { None }
+}
+
+fn resolveCity(code: string) -> string {
+  match findCity(code) {
+    Some(city) => city,
+    None => "unknown"
+  }
+}

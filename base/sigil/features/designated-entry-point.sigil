@@ -1,0 +1,13 @@
+module ready_app
+  targets server
+  trust none
+
+fn main() -> Int
+  intent "Serve as the designated entry point, print ready, and exit 0"
+  requires none
+  ensures result == 0
+  effects console
+{
+  console.log(&"ready");
+  return 0;
+}

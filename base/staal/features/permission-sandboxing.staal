@@ -1,0 +1,13 @@
+// Host config grants fs.read for ./config.json while withholding net.http.get;
+// reading ./config.json succeeds and the HTTP call fails at the sandbox boundary
+fn run_sandboxed(
+    files: cap fs.read(only: ["./config.json"]),
+    http: cap net.http.get(only: ["https://example.com"]),
+) -> Text {
+    let content = files.read("./config.json")
+    let reply = try http.get("https://example.com")
+    if reply.ok {
+        return content
+    }
+    return "denied: " + reply.error
+}

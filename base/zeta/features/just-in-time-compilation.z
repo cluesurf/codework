@@ -1,0 +1,15 @@
+// Execute with LLVM JIT tier-up: zetac run --jit hot_loop.z
+fn sum_step(n: i64) -> i64 {
+    var total: i64 = 0;
+    var i: i64 = 1;
+    while i <= n {
+        total += i;
+        i += 1;
+    }
+    total
+}
+
+fn main() -> i32 {
+    let _ = sum_step(100_000);
+    0
+}

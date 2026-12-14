@@ -1,0 +1,7 @@
+module Strings
+
+fn check_greeting() -> bool {
+    let greeting: str = "Hello, \"world\"\n";
+    let len: i64 = str_len(greeting);
+    len == 15
+}

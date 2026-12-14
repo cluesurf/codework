@@ -1,0 +1,9 @@
+fn inspect_primes() -> (Int, Int, Int)
+  intent "Construct a literal array and return its length, first, and last"
+  requires none
+  ensures result.0 == 5 && result.1 == 2 && result.2 == 11
+  effects none
+{
+  let primes = [2, 3, 5, 7, 11];
+  return (primes.len(), primes[0], primes[primes.len() - 1]);
+}

@@ -1,0 +1,14 @@
+namespace csv {
+    fn format(x: string) -> string = "${x},"
+}
+
+namespace tsv {
+    fn format(x: string) -> string = "${x}\t"
+}
+
+fn main() -> Unit {
+    let a = csv::format("alpha")
+    let b = tsv::format("alpha")
+    expect(a, "alpha,")
+    expect(b, "alpha\t")
+}

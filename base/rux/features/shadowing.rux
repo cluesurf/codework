@@ -1,0 +1,6 @@
+fn transform_value() -> i64 {
+    let value: str = "42";
+    let value: i64 = parse_i64(value).unwrap();
+    let value: i64 = value * 2;
+    return value;
+}

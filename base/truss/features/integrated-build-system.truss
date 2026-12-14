@@ -1,0 +1,9 @@
+// package.truss build configuration invoked via: truss build --target greet-cli
+package "greet-cli" {
+    version = "0.1.0"
+    target executable "greet-cli" {
+        entry = "src/main.truss"
+        contracts = ["src/greeting.truss"]
+        proof = "package.proof"
+    }
+}

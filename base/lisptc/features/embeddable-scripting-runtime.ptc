@@ -1,0 +1,5 @@
+; Run an isolated lisptc evaluator instance, evaluate a script, and close it.
+(let ((runtime (make-runtime)))
+  (let ((result (runtime-eval runtime "(* 6 7)")))
+    (runtime-close runtime)
+    (echo result)))

@@ -1,0 +1,11 @@
+let small : Byte = 127b
+let port : Int = 65535
+let counter : Int = 1000000000000
+
+let byte_sizes = {
+    int8_bytes = 1,
+    uint16_bytes = 2,
+    int64_bytes = 8,
+}
+
+(small, port, counter, byte_sizes)

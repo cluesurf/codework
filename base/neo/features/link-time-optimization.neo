@@ -1,0 +1,6 @@
+; Whole-program LTO inlines math_unit::double_val across module boundaries
+module math_unit
+  fn double_val (x : i64) -> i64 = x * 2
+
+module main_unit
+  fn compute () -> i64 = math_unit::double_val(21)

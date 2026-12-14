@@ -1,0 +1,10 @@
+module Rationals where
+
+sumHalf : Rational
+sumHalf = ratio 1 3 + ratio 1 6
+
+prodThreeHalves : Rational
+prodThreeHalves = ratio 2 3 * ratio 9 4
+
+checkExact : Bit
+checkExact = sumHalf == ratio 1 2 && prodThreeHalves == ratio 3 2

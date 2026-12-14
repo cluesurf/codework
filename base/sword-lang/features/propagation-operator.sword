@@ -1,0 +1,23 @@
+import "std/io"
+
+error MissingKey = "missing key"
+
+func findUser(id int) !string {
+    if id == 1 { return "ada" }
+    return error.MissingKey
+}
+
+func findRole(user string) !string {
+    if user == "ada" { return "admin" }
+    return error.MissingKey
+}
+
+func lookupRole(id int) !string {
+    user := try findUser(id)
+    return try findRole(user)
+}
+
+func main() !int {
+    try io.Printf("{}\n", try lookupRole(1))
+    return 0
+}

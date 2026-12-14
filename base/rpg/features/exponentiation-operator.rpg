@@ -1,0 +1,8 @@
+**FREE
+dcl-s rightAssoc float(8);
+dcl-s negatedPow float(8);
+
+rightAssoc = 2 ** (3 ** 2);
+negatedPow = -(2 ** 2);
+dsply (%char(rightAssoc) + ' ' + %char(negatedPow)); // 512 -4
+*inlr = *on;

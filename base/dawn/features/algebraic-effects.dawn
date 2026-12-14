@@ -1,0 +1,13 @@
+pub effect Ask {
+  fn ask() -> String
+}
+
+pub fn greet() -> String !Ask = {
+  let name = perform Ask.ask()
+  "Hello, ${name}!"
+}
+
+pub fn runGreeting() -> String =
+  handle greet() {
+    Ask.ask() -> resume("Ada")
+  }

@@ -1,0 +1,12 @@
+module UnitValue exposing (recordPing, isUnit)
+
+recordPing : {} -> {}
+recordPing _ =
+    {}
+
+isUnit : Bool
+isUnit =
+    let
+        done = recordPing {}
+    in
+    done == {}

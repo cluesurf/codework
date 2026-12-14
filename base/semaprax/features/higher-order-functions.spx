@@ -1,0 +1,14 @@
+module funcs.higher_order;
+
+@id("funcs.apply_twice")
+fn apply_twice(transform: fn(i64) -> i64, value: i64) -> i64 {
+    transform(transform(value))
+}
+
+@id("funcs.add_three")
+fn add_three(x: i64) -> i64 { x + 3 }
+
+@id("funcs.run")
+fn run() -> i64 {
+    apply_twice(add_three, 4)
+}

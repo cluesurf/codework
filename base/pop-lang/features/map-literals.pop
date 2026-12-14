@@ -1,0 +1,10 @@
+namespace Demo.Maps
+
+public function httpsPort(): Int?
+    local ports: Map<String, Int> = {
+        ["http"] = 80,
+        ["https"] = 443,
+        ["ssh"] = 22,
+    }
+    return ports["https"]
+end

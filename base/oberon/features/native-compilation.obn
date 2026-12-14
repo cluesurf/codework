@@ -1,0 +1,6 @@
+(* Compile to a standalone native binary with obnc or voc: obnc Hello.obn *)
+MODULE Hello;
+IMPORT Out;
+BEGIN
+  Out.String("Hello, Ada!"); Out.Ln
+END Hello.

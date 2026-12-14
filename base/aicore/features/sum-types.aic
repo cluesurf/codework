@@ -1,0 +1,19 @@
+module geometry.shapes;
+
+enum Shape {
+    Circle(Float),
+    Rectangle(Float, Float),
+}
+
+fn area(shape: Shape) -> Float {
+    match shape {
+        Shape::Circle(radius) => 3.141592653589793 * radius * radius,
+        Shape::Rectangle(width, height) => width * height,
+    }
+}
+
+fn main() -> Int {
+    let circle_area = area(Shape::Circle(2.0));
+    let rect_area = area(Shape::Rectangle(3.0, 4.0));
+    if circle_area > 12.56 && rect_area == 12.0 { 0 } else { 1 }
+}

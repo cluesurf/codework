@@ -1,0 +1,6 @@
+use std/math
+
+pub fn hypotenuse(width: Float, height: Float) -> Float = {
+  fn square(value: Float) -> Float = value * value
+  math.sqrt(square(width) + square(height))
+}

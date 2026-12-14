@@ -1,0 +1,8 @@
+Chapter: FixedWidth
+
+  small : Int8 = 127
+  port : UInt16 = 65535
+  counter : Int64 = 1000000000000
+
+  widths : (Integer, Integer, Integer) =
+    (byte-size small, byte-size port, byte-size counter)

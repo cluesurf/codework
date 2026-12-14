@@ -1,0 +1,12 @@
+var base = 10
+
+func addBase(x: int): int {
+  x + base
+}
+
+func runCaller(): int {
+  var base = 100
+  addBase(5)
+}
+
+println(runCaller()) // 15

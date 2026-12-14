@@ -1,0 +1,8 @@
+fun main: int {
+    val greeting = "Hello, \"world\"\n"
+    val endsWithNewline = greeting[greeting.length - 1] == '\n'
+    if (endsWithNewline) {
+        print(greeting)
+    }
+    return 0
+}

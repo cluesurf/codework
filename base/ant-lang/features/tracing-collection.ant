@@ -1,0 +1,15 @@
+type Node = { name: string, next: Node | null }
+
+func makeOrphanCycle() {
+  var orphanA = Node{ name: "orphanA", next: null }
+  var orphanB = Node{ name: "orphanB", next: orphanA }
+  orphanA.next = orphanB
+}
+
+var tail = Node{ name: "tail", next: null }
+var middle = Node{ name: "middle", next: tail }
+var head = Node{ name: "head", next: middle }
+
+makeOrphanCycle()
+Runtime.gc()
+println("${head.name} -> ${middle.name} -> ${tail.name}")

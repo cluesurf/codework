@@ -1,0 +1,7 @@
+grammar;
+
+pub LogHere: String = {
+    <start:@L> "here" <end:@R> => {
+        format!("{}:{} ({}..{})", file!(), line!(), start, end)
+    },
+};

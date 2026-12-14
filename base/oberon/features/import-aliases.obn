@@ -1,0 +1,9 @@
+MODULE ParserClient;
+IMPORT ParseJson := JsonParser, ParseToml := TomlParser, Out;
+VAR
+  jsonOk, tomlOk: BOOLEAN;
+BEGIN
+  jsonOk := ParseJson.Parse('{"port": 8080}');
+  tomlOk := ParseToml.Parse("port = 8080");
+  IF jsonOk & tomlOk THEN Out.String("parsed both"); Out.Ln END
+END ParserClient.

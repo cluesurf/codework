@@ -1,0 +1,22 @@
+MODULE ShortCircuit;
+IMPORT Out;
+VAR probeCount: INTEGER;
+
+PROCEDURE SafeDivides(divisor, dividend: INTEGER): BOOLEAN;
+BEGIN
+  RETURN (divisor # 0) & (dividend MOD divisor = 0)
+END SafeDivides;
+
+PROCEDURE ProbeSideEffect(): BOOLEAN;
+BEGIN
+  INC(probeCount);
+  RETURN TRUE
+END ProbeSideEffect;
+
+VAR a, b: BOOLEAN;
+BEGIN
+  probeCount := 0;
+  a := SafeDivides(0, 10);
+  b := TRUE OR ProbeSideEffect();
+  Out.Int(probeCount, 0); Out.Ln
+END ShortCircuit.

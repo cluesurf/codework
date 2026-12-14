@@ -1,0 +1,14 @@
+fun readUnchecked(items: [int], index: int): int {
+    unsafe {
+        val ptr = items.asPtr()
+        return ptr.offset(index).read()
+    }
+}
+
+fun main: int {
+    val items = [10, 20, 30]
+    val second = readUnchecked(items, 1)
+    // Calling items.asPtr().read() outside unsafe is rejected at compile time
+    print("$second")
+    return 0
+}

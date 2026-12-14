@@ -1,0 +1,21 @@
+fn find_city(code: &str) -> Option<&str>
+  req true
+  ens true
+  fx  pure
+{
+  match code {
+    "BKY" => Some("Berkeley"),
+    _ => None,
+  }
+}
+
+fn resolve_city(code: &str) -> &str
+  req true
+  ens true
+  fx  pure
+{
+  match find_city(code) {
+    Some(city) => city,
+    None => "unknown",
+  }
+}

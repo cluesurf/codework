@@ -1,0 +1,4 @@
+PROPERTY "reverse involution" (@xs) {
+    my @roundtrip = reverse(reverse(@xs));
+    return @roundtrip eqv @xs;
+}

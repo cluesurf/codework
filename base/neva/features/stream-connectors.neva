@@ -1,0 +1,11 @@
+type FluidPort struct {
+	pressure float
+	massFlow float
+	specificEnthalpy float
+}
+
+def MixingJunction(inA FluidPort, inB FluidPort) (outletTemp float) {
+	---
+	// Weighted enthalpy balance: (1*300 + 1*400) / (1 + 1) = 350.0 K.
+	(((:inA.massFlow * :inA.specificEnthalpy) + (:inB.massFlow * :inB.specificEnthalpy)) / (:inA.massFlow + :inB.massFlow)) -> :outletTemp
+}

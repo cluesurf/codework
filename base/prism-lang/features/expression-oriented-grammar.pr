@@ -1,0 +1,7 @@
+fn parity_label(n : Int) : String =
+  let label = if n % 2 == 0 then "even" else "odd"
+  label
+
+fn main() : Unit =
+  println(parity_label(4))
+  println(parity_label(7))

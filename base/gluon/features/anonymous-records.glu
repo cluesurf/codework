@@ -1,0 +1,7 @@
+let { show } = import! std.show
+let { ? } = import! std.int
+
+let format_summary entry : { name : String, score : Int } -> String =
+    entry.name <> ": " <> show entry.score
+
+format_summary { name = "Ada", score = 95 }

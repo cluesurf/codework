@@ -1,0 +1,14 @@
+let { ref, (<-), load } = import! std.reference
+
+let probe_count = ref 0
+
+let safe_divides divisor dividend : Int -> Int -> Bool =
+    divisor /= 0 && (dividend % divisor == 0)
+
+let probe_side_effect _ : () -> Bool =
+    probe_count <- load probe_count + 1
+    True
+
+let zero_ok = safe_divides 0 10
+let skipped = True || probe_side_effect ()
+(zero_ok, skipped, load probe_count)

@@ -1,0 +1,12 @@
+; Scope-bound resources finalize in strict reverse creation order at scope exit
+type ScopeGuard = { name : Arr u8 _ }
+
+fn dropGuard (guard : ScopeGuard, log : unique Arr (Arr u8 _) n) -> unique Arr (Arr u8 _) (n + 1)
+  = push(log, cat("drop:", guard.name))
+
+fn runScopes () -> Arr (Arr u8 _) 2 =
+  let outer = ScopeGuard { name = "outer" } in
+  let afterInner =
+    let inner = ScopeGuard { name = "inner" } in
+    dropGuard(inner, []) in
+  dropGuard(outer, afterInner)

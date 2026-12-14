@@ -1,0 +1,19 @@
+import List
+
+effect Scope
+  fn defer_drop(label : String) : Unit
+
+fn run_scoped(body : Unit -> Unit / {Scope}) : List(String) =
+  handle body() with
+    | defer_drop(name) resume k =>
+      let inner_log = k(())
+      List.concat(inner_log, ["drop:{name}"])
+    | return _ => []
+
+fn main() : Unit =
+  let log = run_scoped(fn(_) =
+    defer_drop("outer")
+    defer_drop("inner")
+  )
+  -- Deterministic LIFO cleanup yields ["drop:inner", "drop:outer"]
+  println(show_int(List.length(log)))

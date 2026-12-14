@@ -1,0 +1,7 @@
+def describe(int value) { return "int: ${value}" }
+def describe(string value) { return "text: ${value}" }
+def describe(int first, int second) { return "pair: ${first + second}" }
+
+var a = describe(7)
+var b = describe("hi")
+var c = describe(3, 4)

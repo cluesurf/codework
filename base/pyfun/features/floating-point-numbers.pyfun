@@ -1,0 +1,9 @@
+extern pure parse_float: str -> float = builtins.float
+
+let pure circleArea (radius: float): float =
+  3.141592653589793 * radius * radius
+
+let area = circleArea 2.5
+let posInf = parse_float "inf"
+let nanVal = posInf - posInf
+print f"area={area} inf={posInf} nanSelfEq={nanVal == nanVal}"

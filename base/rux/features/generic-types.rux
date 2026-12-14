@@ -1,0 +1,12 @@
+fn first_or_default<T>(items: &[T], fallback: T) -> T {
+    if items.len() > 0 {
+        return items[0];
+    }
+    return fallback;
+}
+
+fn demo() -> (i32, str) {
+    let first_num: i32 = first_or_default(&[10, 20], 0);
+    let first_str: str = first_or_default(&[], "none");
+    return (first_num, first_str);
+}

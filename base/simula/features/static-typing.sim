@@ -1,0 +1,8 @@
+Begin
+   Integer Procedure LineTotal(UnitPrice, Quantity);
+      Integer UnitPrice, Quantity;
+      LineTotal := UnitPrice * Quantity;
+
+   OutInt(LineTotal(15, 3), 0);
+   OutImage;
+End;

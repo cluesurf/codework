@@ -1,0 +1,9 @@
+data Stack : spec Type :=
+  | stack (top : Int) (size : Nat) (0 history : List Int) : Stack
+
+def push : run (s : Stack) -> (many x : Int) -> Stack :=
+  fun (s : Stack) (many x : Int) =>
+    match s returning Stack with
+      | stack _ size history => stack x (succ size) (cons x history)
+
+-- Ghost field `0 history` is checked in `evidence` proofs and erased at runtime.

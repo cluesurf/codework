@@ -1,0 +1,17 @@
+effect Ask {
+  fn name() -> string
+}
+
+fn greet() -> string ! Ask {
+  let target: string = (perform Ask.name)
+  return (+ (+ "Hello, " target) "!")
+}
+
+fn runGreet() -> string {
+  return handle (greet) {
+    Ask.name() => resume "Ada"
+  }
+}
+
+shadow greet { assert (== (runGreet) "Hello, Ada!") }
+shadow runGreet { assert (== (runGreet) "Hello, Ada!") }

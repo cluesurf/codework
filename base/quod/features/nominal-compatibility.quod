@@ -1,0 +1,15 @@
+struct Account {
+  id: int
+}
+
+struct Customer {
+  id: int
+}
+
+fn closeAccount(account: Account) -> int
+  ensures result == account.id
+{
+  account.id
+}
+
+// closeAccount(Account { id: 1 }) compiles; closeAccount(Customer { id: 1 }) is rejected

@@ -1,0 +1,6 @@
+fn author_record() -> (str, i32) {
+    let pair: (str, i32) = ("Ada", 1843);
+    let name: str = pair.0;
+    let year: i32 = pair.1;
+    return (name, year);
+}

@@ -1,0 +1,18 @@
+use std::str::FromStr;
+
+grammar;
+
+pub LexicalSum: i32 = {
+    <x:Num> => {
+        let base = 10;
+        let add_base = |v: i32| v + base;
+        let caller = || {
+            let base = 100;
+            let _shadowed = base;
+            add_base(x)
+        };
+        caller()
+    },
+};
+
+Num: i32 = r"[0-9]+" => i32::from_str(<>).unwrap();

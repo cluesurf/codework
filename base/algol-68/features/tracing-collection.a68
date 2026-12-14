@@ -1,0 +1,13 @@
+BEGIN
+  MODE NODE = STRUCT(STRING name, REF NODE next);
+  REF NODE tail = HEAP NODE := ("tail", NIL);
+  REF NODE middle = HEAP NODE := ("middle", tail);
+  REF NODE head = HEAP NODE := ("head", middle);
+  BEGIN
+    REF NODE orphan a = HEAP NODE := ("orphan a", NIL);
+    REF NODE orphan b = HEAP NODE := ("orphan b", orphan a);
+    next OF orphan a := orphan b
+  END;
+  # orphan cycle is unreachable and reclaimed by the tracing collector #
+  print((name OF head, " -> ", name OF next OF head, " -> ", name OF next OF next OF head, newline))
+END

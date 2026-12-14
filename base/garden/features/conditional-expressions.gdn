@@ -1,0 +1,16 @@
+fun weather_tier(temp: Int): String {
+    let tier = if temp >= 30 {
+        "hot"
+    } else if temp >= 15 {
+        "mild"
+    } else {
+        "cold"
+    }
+    tier
+}
+
+fun main(_args: List<String>) {
+    println(weather_tier(32))
+    println(weather_tier(20))
+    println(weather_tier(5))
+}

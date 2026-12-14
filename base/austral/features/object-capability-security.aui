@@ -1,0 +1,12 @@
+-- Untrusted countLines receives only a linear FileReader capability, no ambient IO
+module body CapDemo is
+    record FileReader: Linear is
+        lineCount: Int32;
+    end;
+
+    function countLines(reader: FileReader): Int32 is
+        -- Cannot open arbitrary files or sockets without a granted capability
+        let { lineCount: Int32 } := reader;
+        return lineCount;
+    end;
+end module body.

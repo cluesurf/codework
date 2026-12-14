@@ -1,0 +1,8 @@
+type Point2D = (F64, F64)
+
+manhattan (p: Point2D) : F64 =
+    (x, y) = p
+    abs x + abs y
+
+main () =
+    print (manhattan (3.0, 4.0))

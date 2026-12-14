@@ -1,0 +1,7 @@
+BEGIN
+  INT left shift = ABS (BIN 3 SHL 2);
+  INT arith right = ENTIER (-16 / 4);
+  BITS mask32 = 16rffffffff;
+  INT logical right = ABS ((NOT BIN 15 AND mask32) SHR 2);
+  print((left shift, arith right, logical right, newline))
+END

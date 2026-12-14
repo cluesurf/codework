@@ -1,0 +1,4 @@
+{# source() embeds version.txt content through the compiled template loader #}
+{% set version = source('version.txt')|trim %}
+
+{{ version }}

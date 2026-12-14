@@ -8,5 +8,12 @@
   "codeEntry": "code.pml",
   "testEntry": "test.pml",
   "versionCommand": ["spin", "-V"],
-  "runCommand": ["spin", "-run", "-a", "-ltl", "safety", "{source}"]
+  "runCommand": [
+    "sh",
+    "-c",
+    "mkdir -p \"$2/project\" && cp -R \"$1/.\" \"$2/project/\" && cd \"$2/project\" && spin -run -a -ltl safety test.pml",
+    "sh",
+    "{benchmarkDirectory}",
+    "{buildDirectory}"
+  ]
 }

@@ -1,0 +1,7 @@
+component StaticTypingDemo
+export Executable
+
+lineTotal(unitPrice: ZZ32, quantity: ZZ32): ZZ32 = unitPrice * quantity
+
+run() = println(lineTotal(15, 3))
+end

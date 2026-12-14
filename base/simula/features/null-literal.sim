@@ -1,0 +1,11 @@
+Begin
+   Class NameBox(Val); Text Val; Begin End;
+
+   Text Procedure DisplayName(Nickname); Ref(NameBox) Nickname;
+      DisplayName :- If Nickname == None Then Copy("guest") Else Nickname.Val;
+
+   Ref(NameBox) Nickname;
+   Nickname :- None;
+   OutText(DisplayName(Nickname));
+   OutImage;
+End;

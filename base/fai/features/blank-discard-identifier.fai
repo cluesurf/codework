@@ -1,0 +1,6 @@
+module Pairs
+
+public secondValue : ('a, 'b) -> 'b
+let secondValue (_, second) =
+  second
+example: secondValue ("ignored", 42) = 42

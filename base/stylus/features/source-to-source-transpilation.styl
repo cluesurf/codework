@@ -1,0 +1,6 @@
+// Compiled with `stylus app.styl` into standard CSS
+greet(name)
+  return "Hello, " + name + "!"
+
+.greeting::before
+  content greet("Ada")

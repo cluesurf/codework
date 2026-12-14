@@ -1,0 +1,11 @@
+fn add_ten_locally(amount: i64) -> i64 effect(pure) {
+    let mut local: i64 = amount
+    local = local + 10
+    return local
+}
+
+fn main() {
+    let price: i64 = 50
+    let updated: i64 = add_ten_locally(price)
+    print(format_str("{} {}", updated, price)) // 60 50
+}

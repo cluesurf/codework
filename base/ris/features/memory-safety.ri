@@ -1,0 +1,10 @@
+# Read an immutable slice sum, then mutate the owned tape buffer without GC
+def sum_slice(nums: Slice(Int64)) -> Int64
+  total = 0
+  nums.each { |x| total = total + x }
+  total
+end
+
+values = [10, 20, 30]
+total = sum_slice(values.as_slice)
+values.push(total)

@@ -1,0 +1,14 @@
+val base = 10
+
+fun addBase(x: int): int = x + base
+
+fun runCaller: int {
+    val base = 100
+    return addBase(5)
+}
+
+fun main: int {
+    val result = runCaller()
+    print("$result")
+    return 0
+}

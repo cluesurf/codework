@@ -1,0 +1,9 @@
+CONTEXT ServerConfig
+CONSTANTS port nextPort
+AXIOMS
+  axm1: port = 8080
+  axm2: nextPort = port + 1
+THEOREMS
+  // Event-B constants are immutable; asserting port = 9090 contradicts axm1
+  thm1: nextPort = 8081
+END

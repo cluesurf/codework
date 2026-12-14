@@ -1,0 +1,18 @@
+public fn add_ten_locally(@Int -> @Int)
+  requires(true)
+  ensures(@Int.result == @Int.0 + 10)
+  effects(pure)
+{
+  let @Int = @Int.0 + 10;
+  @Int.0
+}
+
+public fn inspect_price(@Unit -> @Tuple<Int, Int>)
+  requires(true)
+  ensures(true)
+  effects(pure)
+{
+  let @Int = 50;
+  let @Int = add_ten_locally(@Int.0);
+  (@Int.0, @Int.1)
+}

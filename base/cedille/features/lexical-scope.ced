@@ -1,0 +1,15 @@
+module lexicalScope.
+
+import nat.
+
+base : Nat = n10.
+
+addBase : Nat ➔ Nat
+  = λ x . add x base.
+
+-- Local base = 100 shadows base here, while addBase uses outer base = 10.
+caller : Nat
+  = [ base : Nat = n100 ] -
+    addBase n5.
+
+check : { caller ≃ n15 } = β.

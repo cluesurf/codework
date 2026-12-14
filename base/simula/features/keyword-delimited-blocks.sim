@@ -1,0 +1,14 @@
+Begin
+   Text Procedure ClassifySign(N); Integer N;
+   Begin
+      If N > 0 Then
+         ClassifySign :- Copy("positive")
+      Else If N < 0 Then
+         ClassifySign :- Copy("negative")
+      Else
+         ClassifySign :- Copy("zero");
+   End;
+
+   OutText(ClassifySign(-4));
+   OutImage;
+End;

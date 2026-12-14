@@ -1,0 +1,7 @@
+(
+  $semver := /^\d+\.\d+\.\d+$/;
+  [
+    $contains("1.4.2", $semver),
+    $contains("v1.4", $semver)
+  ]
+)

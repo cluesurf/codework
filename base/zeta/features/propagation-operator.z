@@ -1,0 +1,5 @@
+fn resolve_endpoint(service: str) -> Result<str, str> {
+    let host = lookup_host(service)?;
+    let port = lookup_port(host)?;
+    Result::Ok(format("{}:{}", host, port))
+}

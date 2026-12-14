@@ -1,0 +1,14 @@
+package main
+
+func addTenLocally(amount int) int {
+    mut local := amount
+    local = local + 10
+    return local
+}
+
+func main() int {
+    price := 50
+    updated := addTenLocally(price)
+    println("${updated} ${price}") // 60 50
+    return 0
+}

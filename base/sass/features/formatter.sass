@@ -1,0 +1,8 @@
+// Canonical 2-space indented Sass style formatted by prettier/sass-migrator.
+@function greet($name)
+  @return "Hello, #{$name}!"
+
+.greeting
+  color: #18181b
+  &::after
+    content: greet("Ada")

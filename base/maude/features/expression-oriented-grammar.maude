@@ -1,0 +1,10 @@
+fmod PARITY-LABEL is
+  protecting INT .
+  protecting STRING .
+  op label : Int -> String .
+  var N : Int .
+  eq label(N) = if (N rem 2) == 0 then "even" else "odd" fi .
+endfm
+
+red label(42) .
+red label(7) .

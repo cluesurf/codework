@@ -1,0 +1,19 @@
+module Geometry
+
+enum Shape {
+    Circle(f64),
+    Rectangle(f64, f64),
+}
+
+fn area(shape: Shape) -> f64 {
+    match shape {
+        Shape::Circle(radius) => 3.141592653589793 * radius * radius,
+        Shape::Rectangle(width, height) => width * height,
+    }
+}
+
+fn main() -> i32 {
+    let c: f64 = area(Shape::Circle(2.0));
+    let r: f64 = area(Shape::Rectangle(3.0, 4.0));
+    if c > 12.5 && r == 12.0 { 0 } else { 1 }
+}

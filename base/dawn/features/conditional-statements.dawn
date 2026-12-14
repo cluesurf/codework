@@ -1,0 +1,11 @@
+use std/array
+
+pub fn recordSign(n: Int, log: MutArray[String]) -> Unit = {
+  if n > 0 {
+    array.push(log, "pos")
+  } else if n == 0 {
+    array.push(log, "zero")
+  } else {
+    array.push(log, "neg")
+  }
+}

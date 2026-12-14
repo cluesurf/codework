@@ -1,0 +1,6 @@
+// Build static native executable: nirdosha build --static hello.nir -o hello
+// Verify zero dynamic dependencies with: ldd hello
+fn main() -> i32 {
+    print("Hello, Ada!")
+    return 0
+}

@@ -1,0 +1,6 @@
+{% macro isAllowedRole(role) %}
+  {{- (role in ['admin', 'editor', 'viewer']) ? 'true' : 'false' -}}
+{% endmacro %}
+
+{{ _self.isAllowedRole('editor') }}
+{{ _self.isAllowedRole('guest') }}

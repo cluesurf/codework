@@ -1,0 +1,12 @@
+BankAccount = Class { owner = Str; balance = Int! }
+BankAccount.
+    new owner: Str, initial: Int =
+        BankAccount::__new__ { owner = owner; balance = !initial }
+    deposit! ref! self, amount: Int =
+        self.balance.update! b -> b + amount
+        self.balance.copy()
+
+ada = BankAccount.new "Ada", 100
+grace = BankAccount.new "Grace", 100
+assert ada.deposit!(50) == 150
+assert grace.balance == 100

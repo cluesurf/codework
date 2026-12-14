@@ -1,0 +1,6 @@
+def secondValue(pair: (String, Int)): Int = {
+  val (_, second) = pair
+  second
+}
+
+def main() = println(secondValue(("Ada", 42)))

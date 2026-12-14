@@ -1,0 +1,13 @@
+namespace Demo.Continue
+
+public function sumPositives(): Int
+    local items = [3, -1, 4, -2, 5]
+    local total = 0
+    for item in items do
+        if item < 0 then
+            continue
+        end
+        total = total + item
+    end
+    return total
+end

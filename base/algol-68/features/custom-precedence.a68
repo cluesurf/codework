@@ -1,0 +1,7 @@
+BEGIN
+  PRIO +++ = 7;
+  OP +++ = (INT a, b) INT: a * b + 1;
+  # + has priority 6, so 2 +++ 3 binds first -> 1 + 7 = 8 #
+  INT result = 1 + 2 +++ 3;
+  print((result, newline))
+END

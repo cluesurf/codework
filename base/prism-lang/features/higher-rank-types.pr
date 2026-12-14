@@ -1,0 +1,12 @@
+import List
+
+fn apply_to_both(
+  transform : forall a. List(a) -> Int,
+  numbers : List(Int),
+  words : List(String)
+) : (Int, Int) =
+  (transform(numbers), transform(words))
+
+fn main() : Unit =
+  let (n_count, w_count) = apply_to_both(List.length, [1, 2, 3], ["a", "b"])
+  println("({show_int(n_count)}, {show_int(w_count)})")

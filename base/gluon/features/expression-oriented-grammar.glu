@@ -1,0 +1,9 @@
+let parity n : Int -> String =
+    let label =
+        if n % 2 == 0 then
+            "even"
+        else
+            "odd"
+    label
+
+parity 14

@@ -1,0 +1,11 @@
+fn main() -> i32 {
+  let small: i8 = 127;
+  let port: u16 = 65535;
+  let counter: i64 = 1000000000000;
+
+  print(size_of::<i8>());  // 1
+  print(size_of::<u16>()); // 2
+  print(size_of::<i64>()); // 8
+  print(small as i64 + port as i64 + counter);
+  return 0;
+}

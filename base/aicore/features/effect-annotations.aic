@@ -1,0 +1,13 @@
+module effects.division;
+
+fn add_exact(a: Int, b: Int) -> Int {
+    a + b
+}
+
+fn divide_safe(a: Int, b: Int) -> Result[Int, String] effects { RaisesDivZero } {
+    if b == 0 {
+        Err("division by zero")
+    } else {
+        Ok(a / b)
+    }
+}

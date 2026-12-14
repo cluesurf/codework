@@ -1,0 +1,17 @@
+fn read_element(items: &[i32; 3], index: usize) -> i32
+  req index < items.len()
+  ens result == items[index]
+  fx  panic
+{
+  // Runtime contract guard traps deterministically if an unverified caller passes index 5.
+  items[index]
+}
+
+fn demo() -> i32
+  req true
+  ens result == 30
+  fx  panic
+{
+  let data: [i32; 3] = [10, 20, 30];
+  read_element(&data, 2)
+}

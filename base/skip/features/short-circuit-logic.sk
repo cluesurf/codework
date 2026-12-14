@@ -1,0 +1,15 @@
+fun safeDivides(divisor: Int, dividend: Int): Bool {
+  divisor != 0 && (dividend % divisor == 0)
+}
+
+mutable class Probe(mutable count: Int = 0) {
+  mutable fun sideEffect(): Bool {
+    this.!count = this.count + 1;
+    true
+  }
+}
+
+fun demo(): (Bool, Bool, Int) {
+  probe = mutable Probe();
+  (safeDivides(0, 10), true || probe.sideEffect(), probe.count)
+}

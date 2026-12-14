@@ -1,0 +1,9 @@
+CONTEXT DeptJoin
+CONSTANTS people departments joined
+AXIOMS
+  axm1: people = { 1 ↦ ("Ada" ↦ 10), 2 ↦ ("Ben" ↦ 20), 3 ↦ ("Cam" ↦ 10) }
+  axm2: departments = { 10 ↦ "Eng", 20 ↦ "Ops" }
+  axm3: joined = { id, name, deptId, deptName · (id ↦ (name ↦ deptId)) ∈ people ∧ (deptId ↦ deptName) ∈ departments ∣ id ↦ (name ↦ deptName) }
+THEOREMS
+  thm1: joined = { 1 ↦ ("Ada" ↦ "Eng"), 2 ↦ ("Ben" ↦ "Ops"), 3 ↦ ("Cam" ↦ "Eng") }
+END

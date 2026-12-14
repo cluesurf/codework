@@ -1,0 +1,20 @@
+struct ScopeGuard { name: String, log: &mut List<String> }
+
+impl Drop for ScopeGuard {
+  fn drop(&mut self) -> ()
+    intent "Append a drop marker on scope exit"
+    requires none ensures none effects none
+  {
+    self.log.push("drop:" + self.name);
+  }
+}
+
+fn run_guards(log: &mut List<String>) -> ()
+  intent "Drop inner before outer, producing [drop:inner, drop:outer]"
+  requires none
+  ensures none
+  effects none
+{
+  let _outer = ScopeGuard { name: "outer", log: log };
+  { let _inner = ScopeGuard { name: "inner", log: log }; }
+}

@@ -1,0 +1,6 @@
+# Transpiles via `pyfun build` into readable Python 3.12:
+# def greet(name: str) -> str: return f"Hello, {name}!"
+let pure greet (name: str): str =
+  f"Hello, {name}!"
+
+print (greet "Ada")

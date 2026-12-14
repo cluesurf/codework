@@ -1,0 +1,10 @@
+const port int = 8080
+
+def NextPort(start any) (nextPort int) {
+	add Add<int>
+	---
+	// Constants and messages are immutable; reassigning port = 9090 is rejected at compile time.
+	:start -> $port -> add:left
+	1 -> add:right
+	add -> :nextPort
+}

@@ -1,0 +1,9 @@
+let $matrix := [[1, 2, 3], [4, 5, 6]],
+    $rowSums := array:for-each(
+      $matrix,
+      function($row) {
+        array:fold-left($row, 0, function($acc, $n) { $acc + $n })
+      }
+    ),
+    $total := array:fold-left($rowSums, 0, function($acc, $n) { $acc + $n })
+return map { 'rowSums': $rowSums, 'total': $total }

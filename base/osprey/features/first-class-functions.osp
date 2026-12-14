@@ -1,0 +1,11 @@
+fn addOne(x: int) -> int = x + 1
+fn square(x: int) -> int = x * x
+
+fn runPipeline(start: int) -> int {
+    let steps: List<fn(int) -> int> = [addOne, square]
+    fold(steps, start, fn(acc, step) => step(acc))
+}
+
+test("functions stored in a list transform 3 to 16", fn() => {
+    expect(runPipeline(3), 16)
+})

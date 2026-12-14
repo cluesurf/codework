@@ -1,0 +1,8 @@
+// Pure by default: untracked I/O or global mutation is rejected statically.
+fun squareSum(a: Int, b: Int): Int {
+  a * a + b * b
+}
+
+fun demo(): Int {
+  squareSum(3, 4)
+}

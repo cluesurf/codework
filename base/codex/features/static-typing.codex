@@ -1,0 +1,7 @@
+Chapter: Pricing
+
+  line-total : Integer -> Integer -> Integer
+  line-total (unit-price) (quantity) =
+    unit-price * quantity
+
+  sample : Integer = line-total 15 3

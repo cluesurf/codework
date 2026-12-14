@@ -1,0 +1,13 @@
+fun total_length(words: List<String>): Int {
+    let total = 0
+    for word in words {
+        total = total + word.len()
+    }
+    total
+}
+
+fun main(_args: List<String>) {
+    let words = ["ant", "bear", "cat"]
+    assert(total_length(words) == 10)
+    println(total_length(words).string())
+}

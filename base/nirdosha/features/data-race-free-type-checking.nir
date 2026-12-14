@@ -1,0 +1,19 @@
+fn sum_shared(items: Vec(i64)) -> i64 effect(pure) {
+    let mut total: i64 = 0
+    for x in items {
+        total = total + x
+    }
+    return total
+}
+
+fn main() {
+    let shared: Vec(i64) = [2, 4, 6]
+    let (tx, rx) = channel_new()
+    let a_tx = channel_clone_tx(tx)
+    let b_tx = channel_clone_tx(tx)
+    let t1: Thread = thread_spawn(fn() { channel_send(a_tx, sum_shared(vec_clone(shared))) })
+    let t2: Thread = thread_spawn(fn() { channel_send(b_tx, sum_shared(vec_clone(shared))) })
+    // Sharing an unsynchronized mutable integer across threads fails compile-time race check
+    thread_join(t1)
+    thread_join(t2)
+}

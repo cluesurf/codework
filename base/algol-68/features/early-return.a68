@@ -1,0 +1,15 @@
+BEGIN
+  PROC first even = ([]INT nums) INT:
+  BEGIN
+    INT found := -1;
+    FOR i FROM LWB nums TO UPB nums DO
+      IF nums[i] MOD 2 = 0 THEN
+        found := nums[i];
+        GOTO done
+      FI
+    OD;
+  done:
+    found
+  END;
+  print((first even((3, 7, 8, 12)), first even((1, 5, 9)), newline))
+END

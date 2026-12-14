@@ -1,0 +1,16 @@
+effect Log(entry: String): Unit
+
+def record_sign(n: Int): Unit / { Log } = {
+  if (n > 0) {
+    do Log("pos")
+  } else if (n == 0) {
+    do Log("zero")
+  } else {
+    do Log("neg")
+  }
+}
+
+def main() = {
+  try { record_sign(4); record_sign(0); record_sign(-2) }
+  with Log { entry => println(entry); resume(()) }
+}

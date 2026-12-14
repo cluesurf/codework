@@ -1,0 +1,12 @@
+namespace Demo.Closures
+
+public function makeAdder(step: Int): (Int) -> Int
+    return function(x: Int): Int
+        return x + step
+    end
+end
+
+public function demo(): Int
+    local addFive = makeAdder(5)
+    return addFive(7)
+end

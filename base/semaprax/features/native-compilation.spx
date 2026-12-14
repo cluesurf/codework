@@ -1,0 +1,11 @@
+module app.hello;
+
+permit { io.stdout }
+
+@id("app.main")
+fn main() -> i64
+    uses { io.stdout }
+{
+    io.println("Hello, Ada!");
+    0
+}

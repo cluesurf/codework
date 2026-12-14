@@ -1,0 +1,10 @@
+// Brings only min_value and max_value into scope; abs_value remains unbound
+import stats { min_value, max_value }
+
+fn range_span(a: Int, b: Int) -> Int {
+    return max_value(a, b) - min_value(a, b)
+}
+
+fn main() -> Int {
+    return min_value(3, 7)
+}

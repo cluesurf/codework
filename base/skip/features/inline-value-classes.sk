@@ -1,0 +1,9 @@
+value class UserId(raw: Int)
+
+fun isAdmin(id: UserId): Bool {
+  id.raw == 1
+}
+
+fun demo(): Bool {
+  isAdmin(UserId(1))
+}

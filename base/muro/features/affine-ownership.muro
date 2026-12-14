@@ -1,0 +1,13 @@
+data Ticket : spec Type :=
+  | ticket (code : Int) : Ticket
+
+def redeem : run (t : Ticket) -> Int :=
+  fun (t : Ticket) =>
+    match t returning Int with
+      | ticket code => code
+
+def discard-unused : run Int :=
+  let unused : Ticket := ticket 99
+  let active : Ticket := ticket 42
+  -- Reusing `active` a second time fails affine ownership checking
+  redeem active

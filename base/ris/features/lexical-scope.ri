@@ -1,0 +1,11 @@
+# add_base resolves base from its defining lexical scope (10)
+base = 10
+
+def add_base(x: Int64) -> Int64
+  x + base
+end
+
+def caller() -> Int64
+  base = 100
+  add_base(5)
+end

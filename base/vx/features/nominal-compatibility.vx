@@ -1,0 +1,18 @@
+struct Account {
+  id: i32,
+}
+
+struct Customer {
+  id: i32,
+}
+
+fn close_account(account: Account) -> i32 {
+  return account.id;
+}
+
+fn main() -> i32 {
+  let closed = close_account(Account { id: 1 });
+  // close_account(Customer { id: 1 }); // compile error: nominal type mismatch
+  print(closed); // 1
+  return 0;
+}

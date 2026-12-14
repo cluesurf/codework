@@ -1,0 +1,6 @@
+data Even : spec Nat -> Type :=
+  | ev-zero : Even zero
+  | ev-step (n : Nat) (prev : Even n) : Even (succ (succ n))
+
+def even-four : evidence (Even (succ (succ (succ (succ zero))))) :=
+  ev-step (succ (succ zero)) (ev-step zero ev-zero)

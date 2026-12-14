@@ -1,0 +1,9 @@
+fn bitwise_ops() -> (u32, u32, u32, u32) {
+    let mask_a: u32 = 0b1100;
+    let mask_b: u32 = 0b1010;
+    let and_val: u32 = mask_a & mask_b;
+    let or_val: u32 = mask_a | mask_b;
+    let xor_val: u32 = mask_a ^ mask_b;
+    let not_val: u32 = (!mask_a) & 0b1111;
+    return (and_val, or_val, xor_val, not_val);
+}

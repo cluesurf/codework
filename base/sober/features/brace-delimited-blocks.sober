@@ -1,0 +1,16 @@
+package main
+
+func clamp(value int, low int, high int) int {
+    if value < low {
+        return low
+    }
+    if value > high {
+        return high
+    }
+    return value
+}
+
+func main() int {
+    println("${clamp(15, 0, 10)}") // 10
+    return 0
+}

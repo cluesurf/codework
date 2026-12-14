@@ -1,0 +1,17 @@
+-- Exported to WASI Preview 2 / WIT component interface greeter.
+public data Person {
+  Person(@String, @Nat)
+}
+
+public fn greet(@Person -> @String)
+  requires(true)
+  ensures(true)
+  effects(pure)
+{
+  match @Person.0 {
+    Person(@String, @Nat) ->
+      string_concat("Hello, ",
+        string_concat(@String.0,
+          string_concat(" (", string_concat(nat_to_string(@Nat.0), ")"))))
+  }
+}

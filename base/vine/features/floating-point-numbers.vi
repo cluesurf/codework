@@ -1,0 +1,10 @@
+pub fn circle_area(radius: F64) -> F64 {
+  3.141592653589793 * radius * radius
+}
+
+pub fn float_checks() -> (F64, Bool, Bool) {
+  let area = circle_area(2.5); // 19.634954084936208
+  let inf = 1.0 / 0.0;
+  let nan = 0.0 / 0.0;
+  (area, inf > 0.0, nan != nan)
+}

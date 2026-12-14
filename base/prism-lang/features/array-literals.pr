@@ -1,0 +1,10 @@
+import Array
+
+fn inspect_primes() : (Int, Int, Int) =
+  let primes = [2, 3, 5, 7, 11]
+  let len = Array.length(primes)
+  (len, Array.get(primes, 0), Array.get(primes, len - 1))
+
+fn main() : Unit =
+  let (len, first, last) = inspect_primes()
+  println("({show_int(len)}, {show_int(first)}, {show_int(last)})")

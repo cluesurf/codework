@@ -1,0 +1,7 @@
+let $activeValue := function() as xs:integer {
+  (: outer comment
+     (: disabled inner expression: 10 + 20 :)
+     still inside outer comment :)
+  42
+}
+return $activeValue()

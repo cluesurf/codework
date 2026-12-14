@@ -1,0 +1,19 @@
+fn divide_safe(a: i64, b: i64) -> i64
+  req true
+  ens b != 0 ==> result == a / b
+  fx  raises(DivZero)
+{
+  if b == 0 {
+    raise DivZero;
+  }
+  a / b
+}
+
+fn add_exact(a: i64, b: i64) -> i64
+  req true
+  ens result == a + b
+  fx  pure
+{
+  // Calling divide_safe here without handling DivZero is rejected by fx pure.
+  a + b
+}

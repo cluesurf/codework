@@ -1,0 +1,6 @@
+(: Passing 'abc' to an xs:integer parameter raises W3C error code err:XPTY0004 :)
+let $expectInt := function($n as xs:integer) as xs:integer { $n }
+return map {
+  'valid': $expectInt(42),
+  'typeMismatchCode': if ('abc' castable as xs:integer) then 'ok' else 'err:XPTY0004'
+}

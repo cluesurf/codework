@@ -1,0 +1,8 @@
+fn lineTotal(unitPrice: Int, quantity: Int) -> Int {
+    return unitPrice * quantity;
+}
+
+fn main() {
+    assert(lineTotal(15, 3) == 45);
+    // lineTotal("15", 3); // Compile error: expected Int, found String
+}

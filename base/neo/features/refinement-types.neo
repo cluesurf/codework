@@ -1,0 +1,7 @@
+; Refinement constraint proves the divisor cannot be zero at compile time
+type NonZero = i64{v != 0}
+
+fn divide (n : i64, d : NonZero) -> i64 = n / d
+
+; divide(20, 0) fails compile-time refinement verification
+fn quotient () -> i64 = divide(20, 4)

@@ -1,0 +1,7 @@
+module Billing
+
+public lineTotal : Int -> Int -> Int
+let lineTotal unitPrice quantity =
+  unitPrice * quantity
+// lineTotal "15" 3 rejected statically: expected Int, got String
+example: lineTotal 15 3 = 45

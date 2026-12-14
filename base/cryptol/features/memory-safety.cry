@@ -1,0 +1,14 @@
+module MemorySafety where
+
+// Value-oriented semantics eliminate raw pointers, manual free, and data races.
+sumSlice : {n} (fin n) => [n]Integer -> Integer
+sumSlice xs = sum xs
+
+base : [3]Integer
+base = [10, 20, 30]
+
+total : Integer
+total = sumSlice base
+
+extended : [4]Integer
+extended = base # [total]

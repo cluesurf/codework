@@ -1,0 +1,7 @@
+module text.transpile;
+
+// Lowered via shared HIR to readable C11 source: semaprax build --target c greet.spx
+@id("text.greet")
+fn greet(name: String) -> String {
+    "Hello, " + name + "!"
+}

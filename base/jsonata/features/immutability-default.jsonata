@@ -1,0 +1,8 @@
+(
+  $base := 10;
+  $next := $base + 5;
+  /* All JSONata bindings are immutable; updates produce new values */
+  $counter := 0;
+  $counterAfter := $counter + 2;
+  { "base": $base, "next": $next, "counter": $counterAfter }
+)

@@ -1,0 +1,10 @@
+*A greet
+greet(name) == concat("Hello, "; concat(name; "!"))
+
+*T greet_wf
+⊢ ∀name:Tok. greet(name) ∈ Tok
+BY Auto
+
+(* Extract verified definition to OCaml source via Nuprl code extractor *)
+*M extract_greet
+extract_to_ocaml "greet.ml" `greet`;;

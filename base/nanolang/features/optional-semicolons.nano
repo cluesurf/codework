@@ -1,0 +1,9 @@
+fn sumPair(a: int, b: int) -> int {
+  let left: int = (+ a 1)
+  let right: int = (+ b 1)
+  return (+ left right)
+}
+
+shadow sumPair {
+  assert (== (sumPair 4 5) 11)
+}

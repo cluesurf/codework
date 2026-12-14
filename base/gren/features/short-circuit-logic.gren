@@ -1,0 +1,13 @@
+module ShortCircuit exposing (safeDivides, checks)
+
+import Math
+
+safeDivides : Int -> Int -> Bool
+safeDivides divisor dividend =
+    divisor /= 0 && Math.remainderBy divisor dividend == 0
+
+checks : { dividesZero : Bool, skippedRight : Bool }
+checks =
+    { dividesZero = safeDivides 0 10
+    , skippedRight = True || safeDivides 0 10
+    }

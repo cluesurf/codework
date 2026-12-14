@@ -1,0 +1,15 @@
+fmod PAIR-GUARDS is
+  protecting INT .
+  protecting STRING .
+  sort Pair .
+  op pair : Int Int -> Pair [ctor] .
+  op comparePair : Pair -> String .
+  vars X Y : Int .
+  ceq comparePair(pair(X, Y)) = "equal" if X == Y .
+  ceq comparePair(pair(X, Y)) = "greater" if X > Y .
+  ceq comparePair(pair(X, Y)) = "less" if X < Y .
+endfm
+
+red comparePair(pair(4, 4)) .
+red comparePair(pair(9, 2)) .
+red comparePair(pair(1, 8)) .

@@ -1,0 +1,15 @@
+component CallByValueDemo
+export Executable
+
+addTenLocally(amount: ZZ32): ZZ32 = do
+  var localAmount: ZZ32 = amount
+  localAmount := localAmount + 10
+  localAmount
+end
+
+run() = do
+  var price: ZZ32 = 50
+  updated = addTenLocally(price)
+  println(updated " " price)
+end
+end

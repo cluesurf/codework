@@ -1,0 +1,8 @@
+fn main() -> i32 {
+  let mut total = 0;
+  for (let mut x = 1; x < 100; x *= 2) {
+    total += x;
+  }
+  print(total); // 127
+  return 0;
+}

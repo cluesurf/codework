@@ -1,0 +1,15 @@
+public fn clamp(@Int, @Int, @Int -> @Int)
+  requires(@Int.1 <= @Int.2)
+  ensures(@Int.result >= @Int.1 && @Int.result <= @Int.2)
+  effects(pure)
+{
+  if @Int.0 < @Int.1 then {
+    @Int.1
+  } else {
+    if @Int.0 > @Int.2 then {
+      @Int.2
+    } else {
+      @Int.0
+    }
+  }
+}

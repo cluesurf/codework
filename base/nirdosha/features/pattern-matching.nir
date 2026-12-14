@@ -1,0 +1,15 @@
+fn classify_score(score: i64) -> str effect(pure) {
+    match score {
+        100 => return "perfect",
+        80..=99 => return "strong",
+        60..=79 => return "passing",
+        _ => return "retry",
+    }
+}
+
+fn main() {
+    print(classify_score(100)) // perfect
+    print(classify_score(88))  // strong
+    print(classify_score(65))  // passing
+    print(classify_score(42))  // retry
+}

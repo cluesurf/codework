@@ -1,0 +1,11 @@
+package main
+
+func applyTwice(fn func(int) int, value int) int {
+    return fn(fn(value))
+}
+
+func main() int {
+    result := applyTwice((x) => x + 3, 4)
+    println("${result}") // 10
+    return 0
+}

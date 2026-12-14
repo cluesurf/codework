@@ -1,0 +1,7 @@
+fn connect(host: String, port: Int, tls: Bool) -> String {
+  let scheme = if tls { "https" } else { "http" }
+  scheme + "://" + host + ":" + to_string(port)
+}
+
+let url = connect(tls=true, port=443, host="example.com")
+print(url)

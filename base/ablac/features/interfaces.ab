@@ -1,0 +1,15 @@
+interface Greeter {
+    fun greet(name: string): string
+}
+
+class FriendlyGreeter : Greeter {
+    override fun greet(name: string): string = "Hello, $name!"
+}
+
+fun welcome(greeter: Greeter): string = greeter.greet("Ada")
+
+fun main: int {
+    val greeter: Greeter = FriendlyGreeter()
+    print(welcome(greeter))
+    return 0
+}

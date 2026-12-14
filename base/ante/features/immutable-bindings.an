@@ -1,0 +1,5 @@
+main () =
+    port = 8080
+    next_port = port + 1
+    // port := 9090 // Compile error: port is immutable
+    print (port, next_port)

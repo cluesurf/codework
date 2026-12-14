@@ -1,0 +1,19 @@
+struct Pair {
+    inner_total: int;
+    outer_total: int;
+}
+
+fn check_block_scope() -> Pair {
+    let total: int = 10;
+    let inner_total: int = 0;
+    {
+        let total: int = 25;
+        inner_total = total;
+    }
+    return Pair { inner_total: inner_total, outer_total: total };
+}
+
+test "inner block shadow does not overwrite outer total" {
+    let result = check_block_scope();
+    expect(result.inner_total == 25 && result.outer_total == 10, "returns (25, 10)");
+}

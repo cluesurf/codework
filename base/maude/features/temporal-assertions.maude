@@ -1,0 +1,20 @@
+mod HANDSHAKE-LTL is
+  including MODEL-CHECKER .
+  sort Phase .
+  subsort Phase < State .
+  ops idle reqSent wait1 acked stuck : -> Phase [ctor] .
+  ops req ack : -> Prop [ctor] .
+  rl [send] : idle => reqSent .
+  rl [wait] : reqSent => wait1 .
+  rl [ok]   : wait1 => acked .
+  rl [done] : acked => idle .
+  rl [fail] : stuck => stuck .
+  eq reqSent |= req = true .
+  eq acked   |= ack = true .
+  var S : Phase .
+  var P : Prop .
+  eq S |= P = false [owise] .
+endm
+
+red modelCheck(idle, [] (req -> O O ack)) .
+red modelCheck(stuck, [] (req -> O O ack)) .

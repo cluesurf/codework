@@ -1,0 +1,15 @@
+import "std/io"
+
+func findCity(code string) ?string {
+    if code == "BKY" {
+        return "Berkeley"
+    }
+    return nil
+}
+
+func main() !int {
+    known := findCity("BKY") orelse "unknown"
+    missing := findCity("ZZZ") orelse "unknown"
+    try io.Printf("{} {}\n", known, missing)
+    return 0
+}

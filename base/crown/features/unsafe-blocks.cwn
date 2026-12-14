@@ -1,0 +1,8 @@
+module lowlevel {
+    pub fn read_unchecked(items: Vec<i64>, index: usize) -> i64 {
+        // items.get_unchecked(index) // compile error outside unsafe
+        unsafe {
+            return items.get_unchecked(index)
+        }
+    }
+}

@@ -1,0 +1,14 @@
+type TrafficLight enum {
+	Red
+	Yellow
+	Green
+}
+
+def NextLight(light TrafficLight) (next TrafficLight) {
+	---
+	:light -> switch {
+		TrafficLight::Red -> TrafficLight::Green
+		TrafficLight::Green -> TrafficLight::Yellow
+		TrafficLight::Yellow -> TrafficLight::Red
+	} -> :next
+}

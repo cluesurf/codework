@@ -1,0 +1,6 @@
+; Generic function parameterized over element type T and length n
+fn firstOrDefault [T, n] (items : Arr T n, fallback : T) -> T
+  = if n > 0 then items[0] else fallback
+
+fn firstNum () -> i64 = firstOrDefault([10, 20], 0)
+fn firstLabel () -> Arr u8 _ = firstOrDefault([], "none")

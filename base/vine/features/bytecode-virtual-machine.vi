@@ -1,0 +1,5 @@
+// Compile to portable Ivy interaction-combinator bytecode and run on IVM:
+//   vine build hello.vi --out hello.iv && ivm run hello.iv
+pub fn main(&io: &IO) {
+  io.println("Hello, Ada!");
+}

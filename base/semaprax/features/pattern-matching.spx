@@ -1,0 +1,11 @@
+module grading.score;
+
+@id("grading.classify_score")
+fn classify_score(score: i64) -> String {
+    match score {
+        100 => "perfect",
+        80..=99 => "strong",
+        60..=79 => "passing",
+        _ => "retry",
+    }
+}

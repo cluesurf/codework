@@ -1,0 +1,12 @@
+MODULE Assertions;
+IMPORT Out;
+
+PROCEDURE PositiveRatio(numerator, denominator: REAL): REAL;
+BEGIN
+  ASSERT(denominator > 0.0);
+  RETURN numerator / denominator
+END PositiveRatio;
+
+BEGIN
+  Out.Real(PositiveRatio(10.0, 4.0), 0); Out.Ln
+END Assertions.

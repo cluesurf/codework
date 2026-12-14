@@ -1,0 +1,11 @@
+-- Separate modules namespace identically named functions imported with local names
+module body App is
+    import Csv (format as formatCsv);
+    import Tsv (format as formatTsv);
+
+    function renderBoth(x: FixedArray[Nat8]): FixedArray[Nat8] is
+        let a: FixedArray[Nat8] := formatCsv(x);
+        let b: FixedArray[Nat8] := formatTsv(x);
+        return b;
+    end;
+end module body.

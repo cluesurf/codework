@@ -1,0 +1,14 @@
+my $probe_count = 0;
+
+sub safe_divides($divisor, $dividend) {
+    return $divisor != 0 && ($dividend % $divisor == 0);
+}
+
+sub probe_side_effect() {
+    $probe_count = $probe_count + 1;
+    return True;
+}
+
+my $divides = safe_divides(0, 10);
+my $short = True || probe_side_effect();
+say "$divides, $short, $probe_count"; # False, True, 0

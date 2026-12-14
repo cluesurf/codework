@@ -1,0 +1,11 @@
+fn build_greeting() -> Bool
+  intent "Construct a string with escaped quotes and trailing newline"
+  requires none
+  ensures result == true
+  effects none
+{
+  let greeting: String = "Hello, \"world\"\n";
+  let has_quote = greeting.contains("\"");
+  let ends_with_lf = greeting.ends_with("\n");
+  return has_quote && ends_with_lf;
+}

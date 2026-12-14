@@ -1,0 +1,9 @@
+*A apply_twice
+apply_twice(fn; value) == fn(fn(value))
+
+*A applied
+applied == apply_twice(λx. x + 3; 4)
+
+*T apply_twice_eval
+⊢ applied = 10 ∈ ℤ
+BY Reduce THEN Auto

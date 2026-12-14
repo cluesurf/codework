@@ -1,0 +1,15 @@
+fn clamp(value: int, low: int, high: int) -> int {
+    if value < low {
+        return low;
+    }
+    if value > high {
+        return high;
+    }
+    return value;
+}
+
+test "clamp restricts values within bounds" {
+    expect(clamp(-5, 0, 10) == 0, "below low clamps to low");
+    expect(clamp(18, 0, 10) == 10, "above high clamps to high");
+    expect(clamp(6, 0, 10) == 6, "inside range stays unchanged");
+}

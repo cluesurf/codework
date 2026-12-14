@@ -1,0 +1,9 @@
+base = 10
+addBase(x) = x + base
+
+caller() =
+  let
+    base = 100
+  within addBase(5)
+
+result = caller()

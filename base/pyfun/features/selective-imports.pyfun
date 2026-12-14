@@ -1,0 +1,6 @@
+from Stats import min, max
+
+let low = min 3 7
+let high = max 3 7
+# Referencing `abs (-3)` fails because `abs` was not imported
+print f"low={low} high={high}"

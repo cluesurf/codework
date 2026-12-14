@@ -1,0 +1,8 @@
+! Transpile Simula 67 to readable C via GNU Cim: cim -C greet.sim;
+Begin
+   Text Procedure Greet(Name); Text Name;
+      Greet :- Copy("Hello, " & Name & "!");
+
+   OutText(Greet(Copy("Ada")));
+   OutImage;
+End;

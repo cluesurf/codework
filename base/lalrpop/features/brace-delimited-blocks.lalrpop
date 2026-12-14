@@ -1,0 +1,17 @@
+use std::str::FromStr;
+
+grammar;
+
+pub Clamp: i32 = {
+    <value:Num> "," <low:Num> "," <high:Num> => {
+        if value < low {
+            low
+        } else if value > high {
+            high
+        } else {
+            value
+        }
+    },
+};
+
+Num: i32 = r"-?[0-9]+" => i32::from_str(<>).unwrap();

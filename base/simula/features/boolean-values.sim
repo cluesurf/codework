@@ -1,0 +1,10 @@
+Begin
+   Boolean IsReady, HasError, CanRun, Blocked;
+   IsReady := True;
+   HasError := False;
+   CanRun := IsReady And Not HasError;
+   Blocked := (Not IsReady) Or HasError;
+   ! Simula rejects integer 1 in boolean expressions;
+   If CanRun And Not Blocked Then OutText("true false");
+   OutImage;
+End;

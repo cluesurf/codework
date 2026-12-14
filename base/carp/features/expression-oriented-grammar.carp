@@ -1,0 +1,8 @@
+; Conditionals are expressions that yield values directly into bindings
+(defn parity-label [n]
+  (let [label (if (= (Int.mod n 2) 0) "even" "odd")]
+    @label))
+
+(defn main []
+  (IO.println &(parity-label 7)))
+  ; odd

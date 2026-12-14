@@ -1,0 +1,20 @@
+// sigil.toml declares the `greet-cli` binary target built with `sigil build`:
+// [package]
+// name = "greet-cli"
+// version = "0.1.0"
+// [[bin]]
+// name = "greet-cli"
+// path = "src/main.sigil"
+module greet_cli
+  targets server
+  trust none
+
+fn main() -> Int
+  intent "Run the greet-cli target produced by the integrated build tool"
+  requires none
+  ensures result == 0
+  effects console
+{
+  console.log(&"Hello from greet-cli!");
+  return 0;
+}

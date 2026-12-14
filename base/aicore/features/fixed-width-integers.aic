@@ -1,0 +1,9 @@
+module numbers.fixed_width;
+import std.mem;
+
+fn byte_sizes() -> (Int, Int, Int) {
+    let small: Int8 = 127;
+    let port: UInt16 = 65535;
+    let counter: Int64 = 1000000000000;
+    (size_of(small), size_of(port), size_of(counter))
+}

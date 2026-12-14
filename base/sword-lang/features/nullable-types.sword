@@ -1,0 +1,18 @@
+import "std/io"
+
+func findNick(id int) ?string {
+    if id == 1 {
+        return "ada"
+    }
+    return nil
+}
+
+func nickLength(id int) int {
+    nick := findNick(id) orelse return 0
+    return nick.len
+}
+
+func main() !int {
+    try io.Printf("{} {}\n", nickLength(1), nickLength(9))
+    return 0
+}

@@ -1,0 +1,8 @@
+first_or_default|T|(items: [T; _], fallback: T): T =
+    if len(items) > 0:
+        items[0]
+    else:
+        fallback
+
+assert first_or_default([10, 20], 0) == 10
+assert first_or_default([], "none") == "none"

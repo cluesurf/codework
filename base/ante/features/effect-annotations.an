@@ -1,0 +1,13 @@
+effect RaisesDivZero with
+    div_zero: Unit -> a
+
+divide_safe (a: I32) (b: I32) : I32 can RaisesDivZero =
+    if b == 0 then div_zero () else a / b
+
+add_exact (a: I32) (b: I32) : I32 pure =
+    a + b
+
+main () =
+    q = handle divide_safe 20 4
+        | div_zero () -> 0
+    print (q, add_exact 2 3)

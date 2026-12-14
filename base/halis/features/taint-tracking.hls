@@ -1,0 +1,18 @@
+import "std.result"
+
+fn allow_alnum(raw: tainted[str]) -> Result[str, str] {
+    let bytes: list[int] = taint_bytes(raw)
+    for b in bytes {
+        let ok: bool = (b >= 48 && b <= 57) || (b >= 65 && b <= 90) || (b >= 97 && b <= 122)
+        if !ok {
+            return Result.Err("invalid character")
+        }
+    }
+    return Result.Ok(taint_sanitized(raw))
+}
+
+fn run_safe(user_arg: tainted[str]) -> Result[int, str] uses Proc {
+    # exec_shell(user_arg) is rejected at compile time while tainted
+    let clean: str = allow_alnum(user_arg)?
+    return Result.Ok(exec_shell(clean))
+}

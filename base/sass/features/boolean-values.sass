@@ -1,0 +1,7 @@
+$is-ready: true
+$has-error: false
+
+.flags
+  --can-run: #{$is-ready and not $has-error}
+  --blocked: #{not $is-ready or $has-error}
+  --strict-bool: #{1 == true}

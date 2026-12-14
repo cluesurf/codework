@@ -1,0 +1,6 @@
+; Bindings are immutable by default; state updates flow through explicit loops
+fn compute () -> (i64, i64) =
+  let base = 10 in
+  let next = base + 5 in
+  let counter = loop (c = 0) while c < 2 next (c + 1) yield c in
+  (next, counter)

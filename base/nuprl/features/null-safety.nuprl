@@ -1,0 +1,10 @@
+*A Option
+Option(A) == A + Unit
+
+*A find_city
+find_city(code) ==
+  if code =t "BKY" then inl("Berkeley") else inr(·)
+
+*A city_or_unknown
+city_or_unknown(code) ==
+  decide(find_city(code); city. city; _. "unknown")

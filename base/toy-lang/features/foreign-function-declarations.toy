@@ -1,0 +1,7 @@
+// Host C binds libc abs via Toy_injectNativeFn(&interp, "abs", nativeAbs).
+import libc;
+
+var first: int = libc.abs(-42);
+var second: int = libc.abs(17);
+print first;
+print second;

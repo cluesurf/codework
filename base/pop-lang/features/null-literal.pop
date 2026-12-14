@@ -1,0 +1,13 @@
+namespace Demo.NullLiteral
+
+public function displayName(nickname: String?): String
+    if nickname == nil then
+        return "guest"
+    end
+    return nickname
+end
+
+public function demo(): String
+    local nickname: String? = nil
+    return displayName(nickname)
+end

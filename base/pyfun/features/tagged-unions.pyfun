@@ -1,0 +1,11 @@
+type Shape =
+  | Circle float
+  | Rect float float
+
+let pure area shape =
+  match shape:
+    case Circle radius: 3.141592653589793 * radius * radius
+    case Rect width height: width * height
+
+print (area (Circle 2.0))
+print (area (Rect 3.0 4.0))

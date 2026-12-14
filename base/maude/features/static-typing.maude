@@ -1,0 +1,8 @@
+fmod STATIC-LINE-TOTAL is
+  protecting INT .
+  op lineTotal : Int Int -> Int .
+  vars UnitPrice Quantity : Int .
+  eq lineTotal(UnitPrice, Quantity) = UnitPrice * Quantity .
+endfm
+
+red lineTotal(15, 3) .

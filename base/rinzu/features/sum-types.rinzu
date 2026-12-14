@@ -1,0 +1,16 @@
+enum Shape {
+    Circle(Float),
+    Rectangle(Float, Float)
+}
+
+fn area(shape: Shape) -> Float {
+    match shape {
+        Shape.Circle(radius) => return 3.14159265 * radius * radius;
+        Shape.Rectangle(width, height) => return width * height;
+    }
+}
+
+fn main() {
+    assert(abs(area(Shape.Circle(2.0)) - 12.56637) < 0.0001);
+    assert(area(Shape.Rectangle(3.0, 4.0)) == 12.0);
+}

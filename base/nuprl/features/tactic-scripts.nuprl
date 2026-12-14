@@ -1,0 +1,5 @@
+*T add_zero
+⊢ ∀n:ℕ. n + 0 = n ∈ ℕ
+BY D 0
+   THEN NatInd 1
+   THENL [Reduce THEN Auto; Auto]

@@ -1,0 +1,18 @@
+**FREE
+dcl-s base int(10) inz(10);
+
+dsply (%char(caller())); // 15
+*inlr = *on;
+
+dcl-proc addBase;
+  dcl-pi *n int(10);
+    x int(10) value;
+  end-pi;
+  return x + base;
+end-proc;
+
+dcl-proc caller;
+  dcl-pi *n int(10); end-pi;
+  dcl-s base int(10) inz(100);
+  return addBase(5);
+end-proc;

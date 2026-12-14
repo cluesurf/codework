@@ -1,0 +1,6 @@
+// Empty effect row statically forbids I/O and global mutation
+pub fn squareSum(a: Int, b: Int) -> Int =
+  a * a + b * b
+
+pub fn main() -> Unit !io =
+  println("${squareSum(3, 4)}")

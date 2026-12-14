@@ -1,0 +1,17 @@
+namespace Demo.Geometry
+
+public union Shape
+    Circle(radius: Float)
+    Rectangle(width: Float, height: Float)
+end
+
+public function area(shape: Shape): Float
+    match shape
+    when Shape.Circle(r) then return 3.141592653589793 * r * r
+    when Shape.Rectangle(w, h) then return w * h
+    end
+end
+
+public function demo(): (Float, Float)
+    return (area(Shape.Circle(2.0)), area(Shape.Rectangle(3.0, 4.0)))
+end

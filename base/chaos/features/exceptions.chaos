@@ -1,0 +1,18 @@
+fn parse_positive(text: String) -> Int {
+  let value = to_int(text)
+  if value <= 0 {
+    throw "expected positive integer"
+  }
+  value
+}
+
+fn parse_or_zero(text: String) -> Int {
+  try {
+    parse_positive(text)
+  } catch _ {
+    0
+  }
+}
+
+print(parse_or_zero("-4"))
+print(parse_or_zero("12"))

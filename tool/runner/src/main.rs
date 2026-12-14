@@ -91,6 +91,10 @@ struct ConfigurationManifest {
 struct LanguageManifest {
     slug: String,
     name: String,
+    #[serde(default, rename = "domainPack")]
+    domain_pack: Option<String>,
+    #[serde(default, rename = "probeAllowNonZero")]
+    probe_allow_nonzero: bool,
     entry: String,
     #[serde(default)]
     code_entry: Option<String>,
@@ -287,6 +291,345 @@ fn resolve_benchmark_paths(
     }
 }
 
+fn is_numbered_benchmark_directory(name: &str) -> bool {
+    let bytes = name.as_bytes();
+    bytes.len() > 3
+        && bytes[0].is_ascii_digit()
+        && bytes[1].is_ascii_digit()
+        && bytes[2] == b'-'
+}
+
+fn matches_benchmark_filter(filter: Option<&str>, benchmark: &str) -> bool {
+    let Some(raw) = filter else {
+        return true;
+    };
+    raw.split(',')
+        .map(str::trim)
+        .filter(|entry| !entry.is_empty())
+        .any(|entry| entry == benchmark)
+}
+
+fn discover_benchmarks_for_language(
+    root_directory: &Path,
+    manifest: &LanguageManifest,
+    benchmark_filter: Option<&str>,
+) -> Vec<String> {
+    let candidates: Vec<String> = if manifest.domain_pack.is_none() {
+        BENCHMARKS.iter().map(|entry| (*entry).to_string()).collect()
+    } else {
+        let benchmarks_directory = root_directory
+            .join("base")
+            .join(&manifest.slug)
+            .join("benchmarks");
+        let mut discovered: Vec<String> = match fs::read_dir(&benchmarks_directory) {
+            Ok(entries) => entries
+                .filter_map(Result::ok)
+                .filter(|entry| entry.path().is_dir())
+                .filter_map(|entry| entry.file_name().into_string().ok())
+                .filter(|name| is_numbered_benchmark_directory(name))
+                .collect(),
+            Err(_) => Vec::new(),
+        };
+        discovered.sort();
+        discovered
+    };
+
+    candidates
+        .into_iter()
+        .filter(|benchmark| matches_benchmark_filter(benchmark_filter, benchmark))
+        .collect()
+}
+
+fn is_word_byte(byte: u8) -> bool {
+    byte.is_ascii_alphanumeric() || byte == b'_'
+}
+
+fn contains_word(haystack: &str, word: &str) -> bool {
+    if word.is_empty() {
+        return false;
+    }
+    let bytes = haystack.as_bytes();
+    let mut offset = 0usize;
+    while let Some(found) = haystack[offset..].find(word) {
+        let start = offset + found;
+        let end = start + word.len();
+        let left_boundary = start == 0 || !is_word_byte(bytes[start - 1]);
+        let right_boundary = end == bytes.len() || !is_word_byte(bytes[end]);
+        if left_boundary && right_boundary {
+            return true;
+        }
+        offset = start + 1;
+        while offset < haystack.len() && !haystack.is_char_boundary(offset) {
+            offset += 1;
+        }
+    }
+    false
+}
+
+fn find_labeled_numbers(text: &str, label: &str) -> Vec<u64> {
+    let mut numbers = Vec::new();
+    let mut offset = 0usize;
+    while let Some(found) = text[offset..].find(label) {
+        let after = offset + found + label.len();
+        let trimmed = text[after..].trim_start();
+        let digit_count = trimmed
+            .bytes()
+            .take_while(|byte| byte.is_ascii_digit())
+            .count();
+        if digit_count > 0
+            && let Ok(parsed) = trimmed[..digit_count].parse::<u64>()
+        {
+            numbers.push(parsed);
+        }
+        offset = after;
+    }
+    numbers
+}
+
+fn has_positive_count_before_word(text: &str, word: &str) -> bool {
+    if word.is_empty() {
+        return false;
+    }
+    let bytes = text.as_bytes();
+    let mut offset = 0usize;
+    while let Some(found) = text[offset..].find(word) {
+        let start = offset + found;
+        let end = start + word.len();
+        let left_boundary = start == 0 || !is_word_byte(bytes[start - 1]);
+        let right_boundary = end == bytes.len() || !is_word_byte(bytes[end]);
+        if left_boundary && right_boundary {
+            let prefix = text[..start].trim_end();
+            let digit_count = prefix
+                .bytes()
+                .rev()
+                .take_while(|byte| byte.is_ascii_digit())
+                .count();
+            if digit_count > 0 {
+                let number_start = prefix.len() - digit_count;
+                let number_left_boundary =
+                    number_start == 0 || !is_word_byte(prefix.as_bytes()[number_start - 1]);
+                if number_left_boundary
+                    && let Ok(count) = prefix[number_start..].parse::<u64>()
+                    && count > 0
+                {
+                    return true;
+                }
+            }
+        }
+        offset = start + 1;
+        while offset < text.len() && !text.is_char_boundary(offset) {
+            offset += 1;
+        }
+    }
+    false
+}
+
+fn parse_acsl_proved_goals(text: &str) -> Vec<(u64, u64)> {
+    let mut pairs = Vec::new();
+    let label = "Proved goals:";
+    let mut offset = 0usize;
+    while let Some(found) = text[offset..].find(label) {
+        let after = offset + found + label.len();
+        let rest = text[after..].trim_start();
+        let first_count = rest.bytes().take_while(|byte| byte.is_ascii_digit()).count();
+        if first_count > 0
+            && let Ok(proved) = rest[..first_count].parse::<u64>()
+        {
+            let after_first = rest[first_count..].trim_start();
+            if let Some(after_slash) = after_first.strip_prefix('/') {
+                let second_rest = after_slash.trim_start();
+                let second_count = second_rest
+                    .bytes()
+                    .take_while(|byte| byte.is_ascii_digit())
+                    .count();
+                if second_count > 0
+                    && let Ok(total) = second_rest[..second_count].parse::<u64>()
+                {
+                    pairs.push((proved, total));
+                }
+            }
+        }
+        offset = after;
+    }
+    pairs
+}
+
+fn validate_domain_pack_output(
+    language_slug: &str,
+    stdout: &str,
+    stderr: &str,
+) -> Result<(), String> {
+    let combined = format!("{stdout}\n{stderr}");
+
+    match language_slug {
+        "maude" => {
+            if combined.contains("result Bool: false") {
+                return Err("Maude reported \"result Bool: false\"".to_string());
+            }
+            if combined.contains("Warning:") || combined.contains("Advisory:") {
+                return Err("Maude emitted a Warning or Advisory diagnostic".to_string());
+            }
+            if !combined.contains("result Bool: true") {
+                return Err("Maude output did not contain \"result Bool: true\"".to_string());
+            }
+            Ok(())
+        }
+        "nusmv" => {
+            if combined.contains("is false") {
+                return Err("NuSMV reported a falsified specification (\"is false\")".to_string());
+            }
+            if !combined.contains("is true") {
+                return Err(
+                    "NuSMV output did not confirm a true specification (\"is true\")".to_string(),
+                );
+            }
+            Ok(())
+        }
+        "spin" | "promela" => {
+            let counts = find_labeled_numbers(&combined, "errors:");
+            if counts.is_empty() {
+                return Err("SPIN output did not contain an \"errors: 0\" summary".to_string());
+            }
+            if let Some(&nonzero) = counts.iter().find(|&&count| count > 0) {
+                return Err(format!("SPIN reported errors: {nonzero}"));
+            }
+            Ok(())
+        }
+        "why3" => {
+            for failure_status in ["HighFailure", "Failure", "Timeout", "Unknown"] {
+                if contains_word(&combined, failure_status) {
+                    return Err(format!("Why3 proof reported {failure_status}"));
+                }
+            }
+            if !contains_word(&combined, "Valid") {
+                return Err("Why3 output did not report any Valid proof goal".to_string());
+            }
+            Ok(())
+        }
+        "acsl" => {
+            for failure_status in ["Unknown", "Timeout", "Failed"] {
+                if contains_word(&combined, failure_status) {
+                    return Err(format!("ACSL/Frama-C proof reported {failure_status}"));
+                }
+            }
+            let goal_summaries = parse_acsl_proved_goals(&combined);
+            if !goal_summaries.is_empty() {
+                for (proved, total) in goal_summaries {
+                    if total == 0 || proved != total {
+                        return Err(format!(
+                            "ACSL/Frama-C proved only {proved} / {total} goals"
+                        ));
+                    }
+                }
+                return Ok(());
+            }
+            if !contains_word(&combined, "Valid") {
+                return Err(
+                    "ACSL/Frama-C output contained neither matching \"Proved goals: N / N\" nor \"Valid\""
+                        .to_string(),
+                );
+            }
+            Ok(())
+        }
+        "alloy" => {
+            for line in combined.lines() {
+                let lower = line.to_ascii_lowercase();
+                if lower.contains("counterexample found")
+                    && !lower.contains("no counterexample found")
+                {
+                    return Err("Alloy reported a counterexample".to_string());
+                }
+                if lower.contains("syntax error")
+                    || lower.contains("type error")
+                    || lower.contains("fatal error")
+                {
+                    return Err(format!("Alloy reported an error: {}", line.trim()));
+                }
+                if contains_word(&lower, "check") && contains_word(line, "SAT") {
+                    return Err(format!(
+                        "Alloy check failed with SAT (counterexample): {}",
+                        line.trim()
+                    ));
+                }
+                if contains_word(&lower, "run") && contains_word(line, "UNSAT") {
+                    return Err(format!(
+                        "Alloy run failed with UNSAT (no instance): {}",
+                        line.trim()
+                    ));
+                }
+                if contains_word(&lower, "check") && contains_word(&lower, "failed") {
+                    return Err(format!("Alloy check failed: {}", line.trim()));
+                }
+            }
+            Ok(())
+        }
+        "acl2" => {
+            for marker in ["FAILED", "HARD ACL2 ERROR", "ACL2 Error", "**ABORT**"] {
+                if combined.contains(marker) {
+                    return Err(format!("ACL2 reported {marker}"));
+                }
+            }
+            Ok(())
+        }
+        "smt-lib" => {
+            if combined.contains("(error") {
+                return Err("SMT-LIB solver reported an (error ...) diagnostic".to_string());
+            }
+            Ok(())
+        }
+        "tptp" => {
+            for failure_status in ["GaveUp", "Timeout", "CounterSatisfiable"] {
+                if combined.contains(failure_status) {
+                    return Err(format!("TPTP prover reported {failure_status}"));
+                }
+            }
+            if !combined.contains("% SZS status Theorem")
+                && !combined.contains("% SZS status Unsatisfiable")
+                && !combined.contains("% SZS status Satisfiable")
+            {
+                return Err(
+                    "TPTP output did not contain a passing SZS status (Theorem, Unsatisfiable, or Satisfiable)"
+                        .to_string(),
+                );
+            }
+            Ok(())
+        }
+        "dafny" => {
+            if has_positive_count_before_word(&combined, "error")
+                || has_positive_count_before_word(&combined, "errors")
+            {
+                return Err("Dafny verifier reported one or more verification errors".to_string());
+            }
+            if !combined.contains("0 errors") {
+                return Err("Dafny output did not confirm \"0 errors\"".to_string());
+            }
+            Ok(())
+        }
+        "tlaplus" => {
+            if combined.contains("Error:") {
+                return Err("TLC reported an Error diagnostic".to_string());
+            }
+            for line in combined.lines() {
+                if let Some(invariant_position) = line.find("Invariant")
+                    && line[invariant_position..].contains("is violated")
+                {
+                    return Err(format!("TLC reported invariant violation: {}", line.trim()));
+                }
+            }
+            Ok(())
+        }
+        "quint" => {
+            if has_positive_count_before_word(&combined, "failed")
+                || combined.contains("failed after")
+            {
+                return Err("Quint reported one or more failed tests".to_string());
+            }
+            Ok(())
+        }
+        _ => Ok(()),
+    }
+}
+
 fn expand_template(parts: &[String], variables: &HashMap<&str, String>) -> Vec<String> {
     parts
         .iter()
@@ -471,10 +814,17 @@ fn run_benchmark_for_language(
         &configuration.run_command,
     )
     .ok();
-    let spec_file = root_directory
-        .join("rule")
-        .join(benchmark)
-        .join("benchmark.json");
+    let is_domain_pack = manifest.domain_pack.is_some();
+    let spec_file = match manifest.domain_pack.as_deref() {
+        Some(domain_pack) => root_directory
+            .join("rule")
+            .join(domain_pack)
+            .join("specification.md"),
+        None => root_directory
+            .join("rule")
+            .join(benchmark)
+            .join("benchmark.json"),
+    };
     let spec_hash = fs::read(&spec_file).ok().map(|bytes| sha256_bytes(&bytes));
 
     let make_failure = |status: ResultStatus,
@@ -554,16 +904,18 @@ fn run_benchmark_for_language(
 
     let binary_bytes = fs::metadata(&artifact_path).ok().map(|meta| meta.len());
     let base_run_command = expand_template(&configuration.run_command, &template_variables);
-    let append_iterations = options.iterations > 1 && paths.pure_code_path.is_some();
+    let append_iterations =
+        !is_domain_pack && options.iterations > 1 && paths.pure_code_path.is_some();
+    let run_timeout_milliseconds: u64 = if is_domain_pack { 90_000 } else { 45_000 };
 
     let mut samples_microseconds: Vec<u64> = Vec::with_capacity(options.runs);
     let mut compute_samples: Vec<u64> = Vec::new();
     let mut peak_rss_kilobytes: Option<i64> = None;
 
-    let mut check_case = |arguments: &[String],
-                          validator: &mut dyn FnMut(&str) -> Result<(), String>,
-                          record_timing: bool,
-                          allow_loopback_port: Option<u16>|
+    let mut execute_case = |arguments: &[String],
+                            validator: &mut dyn FnMut(&str, &str) -> Result<(), String>,
+                            record_timing: bool,
+                            allow_loopback_port: Option<u16>|
      -> Result<(), (ResultStatus, String)> {
         let mut full_command = base_run_command.clone();
         full_command.extend_from_slice(arguments);
@@ -578,19 +930,24 @@ fn run_benchmark_for_language(
             vec![build_directory.clone()],
             readable_directories.clone(),
             allow_loopback_port,
-            Some(45_000),
+            Some(run_timeout_milliseconds),
         );
         let output = execute_command_with_sandbox(
             &full_command,
             Some(&paths.benchmark_directory),
-            Some(45_000),
+            Some(run_timeout_milliseconds),
             true,
             &run_policy,
         )
         .map_err(|error| (ResultStatus::RuntimeError, error))?;
 
         if output.timed_out || output.sample.exit_code != 0 {
-            let snippet = truncate_chars(&output.stderr, 400);
+            let diagnostic = if !output.stderr.trim().is_empty() {
+                &output.stderr
+            } else {
+                &output.stdout
+            };
+            let snippet = truncate_chars(diagnostic, 400);
             return Err((
                 ResultStatus::RuntimeError,
                 format!(
@@ -601,7 +958,8 @@ fn run_benchmark_for_language(
             ));
         }
 
-        validator(&output.stdout).map_err(|reason| (ResultStatus::OutputMismatch, reason))?;
+        validator(&output.stdout, &output.stderr)
+            .map_err(|reason| (ResultStatus::OutputMismatch, reason))?;
 
         if record_timing {
             samples_microseconds.push(output.wall_microseconds);
@@ -616,7 +974,44 @@ fn run_benchmark_for_language(
 
     let adversarial_seed = random_adversarial_seed();
 
-    let outcome: Result<(), (ResultStatus, String)> = match benchmark {
+    let outcome: Result<(), (ResultStatus, String)> = if is_domain_pack {
+        (|| {
+            if options.runs > 1 {
+                execute_case(
+                    &[],
+                    &mut |stdout, stderr| {
+                        validate_domain_pack_output(&manifest.slug, stdout, stderr)
+                    },
+                    false,
+                    None,
+                )?;
+            }
+            for _ in 0..options.runs {
+                execute_case(
+                    &[],
+                    &mut |stdout, stderr| {
+                        validate_domain_pack_output(&manifest.slug, stdout, stderr)
+                    },
+                    true,
+                    None,
+                )?;
+            }
+            Ok(())
+        })()
+    } else {
+        let mut check_case = |arguments: &[String],
+                              validator: &mut dyn FnMut(&str) -> Result<(), String>,
+                              record_timing: bool,
+                              allow_loopback_port: Option<u16>|
+         -> Result<(), (ResultStatus, String)> {
+            execute_case(
+                arguments,
+                &mut |stdout, _stderr| validator(stdout),
+                record_timing,
+                allow_loopback_port,
+            )
+        };
+        match benchmark {
         "01-hello-world" => (|| {
             if options.runs > 1 {
                 check_case(&[], &mut |stdout| validate_hello_world(stdout), false, None)?;
@@ -930,6 +1325,7 @@ fn run_benchmark_for_language(
             ResultStatus::RuntimeError,
             format!("Unknown benchmark \"{other}\""),
         )),
+        }
     };
 
     // Post-run tamper check: ensure benchmark sources were never mutated during execution.
@@ -1041,7 +1437,9 @@ fn parse_suite_options(
             "--configuration" => {
                 options.configuration_filter = Some(next_value(&mut index, argument)?);
             }
-            "--benchmark" => options.benchmark_filter = Some(next_value(&mut index, argument)?),
+            "--benchmark" | "--benchmarks" => {
+                options.benchmark_filter = Some(next_value(&mut index, argument)?);
+            }
             "--profile" => {
                 let value = next_value(&mut index, argument)?;
                 options.profile = match value.as_str() {
@@ -1134,17 +1532,6 @@ fn run_suite(options: SuiteOptions) -> ExitCode {
     };
     languages.sort();
 
-    let selected_benchmarks: Vec<&str> = BENCHMARKS
-        .iter()
-        .copied()
-        .filter(|benchmark| {
-            options
-                .benchmark_filter
-                .as_deref()
-                .is_none_or(|filter| filter == *benchmark)
-        })
-        .collect();
-
     let mut results: Vec<CanonicalResult> = Vec::new();
     let mut cache = ValidationCache::default();
     let mut passed = 0usize;
@@ -1183,6 +1570,12 @@ fn run_suite(options: SuiteOptions) -> ExitCode {
             }
         };
 
+        let selected_benchmarks = discover_benchmarks_for_language(
+            &root_directory,
+            &manifest,
+            options.benchmark_filter.as_deref(),
+        );
+
         let configurations =
             match resolve_configurations(&manifest, options.configuration_filter.as_deref()) {
                 Ok(list) => list,
@@ -1206,7 +1599,9 @@ fn run_suite(options: SuiteOptions) -> ExitCode {
         }
 
         for configuration in &configurations {
-            let Some(toolchain_version) = probe_toolchain(&configuration.version_command) else {
+            let Some(toolchain_version) =
+                probe_toolchain(&configuration.version_command, manifest.probe_allow_nonzero)
+            else {
                 missing_toolchains += 1;
                 if configuration.slug == "default" {
                     println!(
@@ -1220,7 +1615,7 @@ fn run_suite(options: SuiteOptions) -> ExitCode {
                         configuration.version_command.join(" ")
                     );
                 }
-                for &benchmark in &selected_benchmarks {
+                for benchmark in &selected_benchmarks {
                     let paths = resolve_benchmark_paths(&root_directory, &manifest, benchmark);
                     let status = if paths.source_path.exists() {
                         ResultStatus::ToolchainMissing
@@ -1263,7 +1658,7 @@ fn run_suite(options: SuiteOptions) -> ExitCode {
                 fixtures: &fixtures,
                 options: &options,
             };
-            for &benchmark in &selected_benchmarks {
+            for benchmark in &selected_benchmarks {
                 let result = run_benchmark_for_language(
                     &context,
                     &manifest,
@@ -2010,5 +2405,314 @@ mod tests {
         assert!(check_host_language_trust(&root_directory, "rust", false).is_ok());
         assert!(check_host_language_trust(&root_directory, "sneaky-untrusted-lang", false).is_err());
         assert!(check_host_language_trust(&root_directory, "sneaky-untrusted-lang", true).is_ok());
+    }
+
+    #[test]
+    fn domain_pack_benchmark_discovery_and_filtering() {
+        let temporary = unique_temporary_directory("domain-pack-discovery");
+        let benchmarks_root = temporary.join("base").join("maude").join("benchmarks");
+        fs::create_dir_all(benchmarks_root.join("03-state-machine-invariant")).expect("mkdir 03");
+        fs::create_dir_all(benchmarks_root.join("01-nat-commutativity")).expect("mkdir 01");
+        fs::create_dir_all(benchmarks_root.join("02-sorted-insert")).expect("mkdir 02");
+        fs::create_dir_all(benchmarks_root.join("notes")).expect("mkdir notes");
+        fs::write(benchmarks_root.join("04-not-a-directory.txt"), "ignored").expect("write file");
+
+        let domain_manifest: LanguageManifest = serde_json::from_str(
+            r#"{
+                "slug": "maude",
+                "name": "Maude",
+                "domainPack": "pack-formal",
+                "probeAllowNonZero": true,
+                "entry": "test.maude",
+                "versionCommand": ["maude", "--version"],
+                "runCommand": ["maude", "{source}"]
+            }"#,
+        )
+        .expect("parse domain manifest");
+        assert_eq!(domain_manifest.domain_pack.as_deref(), Some("pack-formal"));
+        assert!(domain_manifest.probe_allow_nonzero);
+
+        let discovered = discover_benchmarks_for_language(&temporary, &domain_manifest, None);
+        assert_eq!(
+            discovered,
+            vec![
+                "01-nat-commutativity",
+                "02-sorted-insert",
+                "03-state-machine-invariant",
+            ]
+        );
+
+        let filtered_single = discover_benchmarks_for_language(
+            &temporary,
+            &domain_manifest,
+            Some("02-sorted-insert"),
+        );
+        assert_eq!(filtered_single, vec!["02-sorted-insert"]);
+
+        let filtered_multi = discover_benchmarks_for_language(
+            &temporary,
+            &domain_manifest,
+            Some("03-state-machine-invariant,01-nat-commutativity,99-missing"),
+        );
+        assert_eq!(
+            filtered_multi,
+            vec!["01-nat-commutativity", "03-state-machine-invariant"]
+        );
+
+        let parsed_options = parse_suite_options(
+            &[
+                "--language".to_string(),
+                "maude".to_string(),
+                "--benchmarks".to_string(),
+                "01-nat-commutativity,02-sorted-insert".to_string(),
+            ],
+            Profile::Verify,
+            1,
+        )
+        .expect("parse --benchmarks");
+        assert_eq!(
+            parsed_options.benchmark_filter.as_deref(),
+            Some("01-nat-commutativity,02-sorted-insert")
+        );
+
+        // Standard (non-domain-pack) manifest keeps exact 8 BENCHMARKS behavior.
+        let standard_manifest: LanguageManifest = serde_json::from_str(
+            r#"{
+                "slug": "rust",
+                "name": "Rust",
+                "entry": "test.rs",
+                "versionCommand": ["rustc", "--version"],
+                "runCommand": ["{artifact}"]
+            }"#,
+        )
+        .expect("parse standard manifest");
+        assert_eq!(standard_manifest.domain_pack, None);
+        assert!(!standard_manifest.probe_allow_nonzero);
+        let standard_list = discover_benchmarks_for_language(&temporary, &standard_manifest, None);
+        assert_eq!(standard_list.len(), BENCHMARKS.len());
+        assert_eq!(standard_list[0], "01-hello-world");
+        assert_eq!(standard_list[7], "08-image-processing");
+
+        let _ = fs::remove_dir_all(&temporary);
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn probe_toolchain_honors_allow_nonzero_flag() {
+        let nonzero_with_help = vec![
+            "/bin/sh".to_string(),
+            "-c".to_string(),
+            "echo 'NuSMV 2.6.0' >&2; exit 1".to_string(),
+        ];
+        assert_eq!(probe_toolchain(&nonzero_with_help, false), None);
+        assert_eq!(
+            probe_toolchain(&nonzero_with_help, true).as_deref(),
+            Some("NuSMV 2.6.0")
+        );
+
+        let nonzero_empty = vec![
+            "/bin/sh".to_string(),
+            "-c".to_string(),
+            "exit 1".to_string(),
+        ];
+        assert_eq!(probe_toolchain(&nonzero_empty, true), None);
+
+        let command_not_found = vec![
+            "/bin/sh".to_string(),
+            "-c".to_string(),
+            "echo 'not found' >&2; exit 127".to_string(),
+        ];
+        assert_eq!(probe_toolchain(&command_not_found, true), None);
+    }
+
+    #[test]
+    fn formal_verifier_output_validation_catches_silent_exit_zero_failures() {
+        // Maude
+        assert!(validate_domain_pack_output("maude", "reduce in TEST : ok .\nresult Bool: true\n", "").is_ok());
+        assert!(validate_domain_pack_output("maude", "result Bool: false\n", "").is_err());
+        assert!(validate_domain_pack_output("maude", "result Bool: true\n", "Warning: syntax error\n").is_err());
+        assert!(validate_domain_pack_output("maude", "result Bool: true\n", "Advisory: could not locate file\n").is_err());
+        assert!(validate_domain_pack_output("maude", "Bye.\n", "").is_err());
+
+        // NuSMV
+        assert!(validate_domain_pack_output("nusmv", "-- invariant (a = b) is true\n", "").is_ok());
+        assert!(validate_domain_pack_output("nusmv", "-- invariant (a = b) is true\n-- invariant c is false\n", "").is_err());
+        assert!(validate_domain_pack_output("nusmv", "NuSMV finished\n", "").is_err());
+
+        // SPIN / Promela
+        assert!(validate_domain_pack_output("spin", "State-vector 28 byte, depth reached 42, errors: 0\n", "").is_ok());
+        assert!(validate_domain_pack_output("promela", "State-vector 28 byte, depth reached 42, errors: 0\n", "").is_ok());
+        assert!(validate_domain_pack_output("spin", "pan:1: assertion violated\nState-vector 28 byte, errors: 1\n", "").is_err());
+        assert!(validate_domain_pack_output("promela", "errors: 12\n", "").is_err());
+        assert!(validate_domain_pack_output("promela", "done with no summary\n", "").is_err());
+
+        // Why3
+        assert!(validate_domain_pack_output("why3", "test.why Test g1 : Valid (0.01s)\n", "").is_ok());
+        assert!(validate_domain_pack_output("why3", "test.why Test g1 : Valid\ntest.why Test g2 : Unknown (0.05s)\n", "").is_err());
+        assert!(validate_domain_pack_output("why3", "test.why Test g1 : Timeout (5.00s)\n", "").is_err());
+        assert!(validate_domain_pack_output("why3", "test.why Test g1 : Failure\n", "").is_err());
+        assert!(validate_domain_pack_output("why3", "test.why Test g1 : HighFailure\n", "").is_err());
+        assert!(validate_domain_pack_output("why3", "test.why Test g1 : Invalid\n", "").is_err());
+
+        // ACSL / Frama-C WP
+        assert!(validate_domain_pack_output("acsl", "[wp] Proved goals:    6 / 6\n  Qed: 6\n", "").is_ok());
+        assert!(validate_domain_pack_output("acsl", "[wp] [Qed] Goal g1 : Valid\n", "").is_ok());
+        assert!(validate_domain_pack_output("acsl", "[wp] Proved goals:    4 / 6\n", "").is_err());
+        assert!(validate_domain_pack_output("acsl", "[wp] Proved goals:    0 / 0\n", "").is_err());
+        assert!(validate_domain_pack_output("acsl", "[wp] [Alt-Ergo] Goal g1 : Unknown\n", "").is_err());
+        assert!(validate_domain_pack_output("acsl", "[wp] [Alt-Ergo] Goal g1 : Timeout\n", "").is_err());
+        assert!(validate_domain_pack_output("acsl", "[wp] [Alt-Ergo] Goal g1 : Failed\n", "").is_err());
+        assert!(validate_domain_pack_output("acsl", "[wp] nothing proved\n", "").is_err());
+
+        // Alloy
+        assert!(validate_domain_pack_output("alloy", "00. check checkRightIdentity 0 UNSAT\n", "").is_ok());
+        assert!(validate_domain_pack_output("alloy", "Executing \"Check c\"\n   No counterexample found.\n", "").is_ok());
+        assert!(validate_domain_pack_output("alloy", "Executing \"Check c\"\n   Counterexample found.\n", "").is_err());
+        assert!(validate_domain_pack_output("alloy", "00. check checkRightIdentity 0 SAT\n", "").is_err());
+        assert!(validate_domain_pack_output("alloy", "00. run findModel 0 UNSAT\n", "").is_err());
+        assert!(validate_domain_pack_output("alloy", "", "Syntax error in test.als\n").is_err());
+
+        // ACL2
+        assert!(validate_domain_pack_output("acl2", "Q.E.D.\nSummary\nForm: (DEFTHM ADD-COMM ...)\n", "").is_ok());
+        assert!(validate_domain_pack_output("acl2", "******** FAILED ********\n", "").is_err());
+        assert!(validate_domain_pack_output("acl2", "", "HARD ACL2 ERROR in ADD-UNARY\n").is_err());
+        assert!(validate_domain_pack_output("acl2", "ACL2 Error in (DEFTHM ...): bad form\n", "").is_err());
+        assert!(validate_domain_pack_output("acl2", "**ABORT** proof aborted\n", "").is_err());
+
+        // SMT-LIB
+        assert!(validate_domain_pack_output("smt-lib", "sat\nunsat\n", "").is_ok());
+        assert!(validate_domain_pack_output("smt-lib", "(error \"line 4 column 2: unknown constant\")\n", "").is_err());
+        assert!(validate_domain_pack_output("smt-lib", "sat\n", "(error \"parse failure\")\n").is_err());
+
+        // TPTP
+        assert!(validate_domain_pack_output("tptp", "% SZS status Theorem for test\n", "").is_ok());
+        assert!(validate_domain_pack_output("tptp", "% SZS status Unsatisfiable for test\n", "").is_ok());
+        assert!(validate_domain_pack_output("tptp", "% SZS status Satisfiable for test\n", "").is_ok());
+        assert!(validate_domain_pack_output("tptp", "% SZS status CounterSatisfiable for test\n", "").is_err());
+        assert!(validate_domain_pack_output("tptp", "% SZS status GaveUp for test\n", "").is_err());
+        assert!(validate_domain_pack_output("tptp", "% SZS status Timeout for test\n", "").is_err());
+        assert!(validate_domain_pack_output("tptp", "Finished with no SZS status\n", "").is_err());
+
+        // Dafny
+        assert!(validate_domain_pack_output("dafny", "Dafny program verifier finished with 3 verified, 0 errors\n", "").is_ok());
+        assert!(validate_domain_pack_output("dafny", "Dafny program verifier finished with 2 verified, 1 error\n", "").is_err());
+        assert!(validate_domain_pack_output("dafny", "Dafny program verifier finished with 0 verified, 2 errors\n", "").is_err());
+        assert!(validate_domain_pack_output("dafny", "Dafny exited early\n", "").is_err());
+
+        // TLA+
+        assert!(validate_domain_pack_output("tlaplus", "Model checking completed. No error has been found.\n", "").is_ok());
+        assert!(validate_domain_pack_output("tlaplus", "Error: Invariant ArithmeticInvariant is violated.\n", "").is_err());
+        assert!(validate_domain_pack_output("tlaplus", "Invariant Safety is violated.\n", "").is_err());
+
+        // Quint
+        assert!(validate_domain_pack_output("quint", "  1 passing (42ms)\n", "").is_ok());
+        assert!(validate_domain_pack_output("quint", "  0 passing (15ms)\n  1 failed\n", "").is_err());
+        assert!(validate_domain_pack_output("quint", "  1) natCommutativityTest failed after 1 test(s)\n", "").is_err());
+
+        // Other domain-pack tools accept exit 0 cleanly
+        assert!(validate_domain_pack_output("rocq", "", "").is_ok());
+        assert!(validate_domain_pack_output("cue", "{\"ok\":true}\n", "").is_ok());
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn domain_pack_execution_skips_iterations_hashes_spec_and_validates_output() {
+        let temporary = unique_temporary_directory("domain-pack-exec");
+        let rule_directory = temporary.join("rule").join("pack-formal");
+        fs::create_dir_all(&rule_directory).expect("create rule dir");
+        let spec_contents = b"# Formal pack specification\n";
+        fs::write(rule_directory.join("specification.md"), spec_contents).expect("write spec");
+
+        let bench_directory = temporary
+            .join("base")
+            .join("maude")
+            .join("benchmarks")
+            .join("01-nat-commutativity");
+        fs::create_dir_all(&bench_directory).expect("create bench dir");
+        fs::write(bench_directory.join("code.maude"), "fmod CODE is endfm\n").expect("write code");
+        fs::write(bench_directory.join("test.maude"), "red true .\n").expect("write test");
+
+        let fixtures = ensure_fixtures(&temporary).expect("ensure fixtures");
+        let options = SuiteOptions {
+            language_filter: Some("maude".to_string()),
+            configuration_filter: None,
+            benchmark_filter: None,
+            profile: Profile::Verify,
+            runs: 1,
+            iterations: 7,
+            sandbox_mode: SandboxMode::Off,
+            adversarial: false,
+            allow_untrusted_host: true,
+            output_path: None,
+            root_directory: Some(temporary.clone()),
+        };
+        let context = RunContext {
+            root_directory: &temporary,
+            fixtures: &fixtures,
+            options: &options,
+        };
+
+        // Passing run: also asserts no `--iterations` argument was appended.
+        let passing_manifest: LanguageManifest = serde_json::from_str(
+            r#"{
+                "slug": "maude",
+                "name": "Maude",
+                "domainPack": "pack-formal",
+                "entry": "test.maude",
+                "codeEntry": "code.maude",
+                "testEntry": "test.maude",
+                "versionCommand": ["/bin/echo", "3.4"],
+                "runCommand": ["/bin/sh", "-c", "if [ \"$#\" -gt 0 ]; then echo \"unexpected args: $*\" >&2; exit 2; fi; echo 'result Bool: true'", "sh"]
+            }"#,
+        )
+        .expect("parse passing manifest");
+        let passing_configuration = resolve_configurations(&passing_manifest, None)
+            .expect("resolve passing")
+            .pop()
+            .expect("one configuration");
+        let mut cache = ValidationCache::default();
+        let pass_result = run_benchmark_for_language(
+            &context,
+            &passing_manifest,
+            &passing_configuration,
+            "3.4",
+            "01-nat-commutativity",
+            &mut cache,
+        );
+        assert_eq!(pass_result.status, ResultStatus::Pass);
+        assert_eq!(
+            pass_result.spec_hash.as_deref(),
+            Some(sha256_bytes(spec_contents).as_str())
+        );
+
+        // Silent exit-0 failure must produce OutputMismatch, never Pass.
+        let failing_manifest: LanguageManifest = serde_json::from_str(
+            r#"{
+                "slug": "maude",
+                "name": "Maude",
+                "domainPack": "pack-formal",
+                "entry": "test.maude",
+                "codeEntry": "code.maude",
+                "testEntry": "test.maude",
+                "versionCommand": ["/bin/echo", "3.4"],
+                "runCommand": ["/bin/sh", "-c", "echo 'result Bool: false'; exit 0"]
+            }"#,
+        )
+        .expect("parse failing manifest");
+        let failing_configuration = resolve_configurations(&failing_manifest, None)
+            .expect("resolve failing")
+            .pop()
+            .expect("one configuration");
+        let fail_result = run_benchmark_for_language(
+            &context,
+            &failing_manifest,
+            &failing_configuration,
+            "3.4",
+            "01-nat-commutativity",
+            &mut cache,
+        );
+        assert_eq!(fail_result.status, ResultStatus::OutputMismatch);
+
+        let _ = fs::remove_dir_all(&temporary);
     }
 }

@@ -1,0 +1,20 @@
+module Floats where
+
+import Float
+
+type Float64 = Float 11 53
+
+circleArea : Float64 -> Float64
+circleArea radius = fpMul rne (fpMul rne 3.141592653589793 radius) radius
+
+areaVal : Float64
+areaVal = circleArea 2.5
+
+posInf : Float64
+posInf = fpDiv rne 1.0 0.0
+
+notANum : Float64
+notANum = fpDiv rne 0.0 0.0
+
+nanDiffersFromSelf : Bit
+nanDiffersFromSelf = ~(fpEq notANum notANum)

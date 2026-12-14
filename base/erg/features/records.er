@@ -1,0 +1,6 @@
+Book = { title = Str; pages = Int }
+
+sicp: Book = { title = "SICP"; pages = 657 }
+summary = "\{sicp.title} (\{sicp.pages} pages)"
+
+assert summary == "SICP (657 pages)"

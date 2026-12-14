@@ -1,0 +1,12 @@
+package main
+
+func lineTotal(unitPrice int, quantity int) int {
+    return unitPrice * quantity
+}
+
+func main() int {
+    total := lineTotal(15, 3)
+    println("${total}") // 45
+    // lineTotal("15", 3) fails static type checking
+    return 0
+}

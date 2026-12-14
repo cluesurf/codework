@@ -1,0 +1,8 @@
+fn resolveTimeout(configured: Option<int>) -> int =
+    configured ?? 30
+
+test("null coalescing preserves explicit zero", fn() => {
+    expect(resolveTimeout(Some(0)), 0)
+    expect(resolveTimeout(Some(15)), 15)
+    expect(resolveTimeout(None), 30)
+})

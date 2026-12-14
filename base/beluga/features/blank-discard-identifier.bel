@@ -1,0 +1,6 @@
+LF nat : type = | z : nat | s : nat -> nat;
+
+rec second_value : ([ |- nat] * [ |- nat]) -> [ |- nat] =
+fn pair =>
+  let (_, second) = pair in
+  second;

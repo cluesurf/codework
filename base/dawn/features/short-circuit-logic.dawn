@@ -1,0 +1,15 @@
+use std/array
+
+pub fn safeDivides(divisor: Int, dividend: Int) -> Bool =
+  divisor != 0 && (dividend % divisor == 0)
+
+pub fn verifyShortCircuit() -> (Bool, Int) = {
+  let probeCount = array.make(1, 0)
+  let probe = () => {
+    array.set(probeCount, 0, array.get(probeCount, 0) + 1)
+    true
+  }
+  let divOk = safeDivides(0, 10)
+  let _ = true || probe()
+  (divOk, array.get(probeCount, 0))
+}

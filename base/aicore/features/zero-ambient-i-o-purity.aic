@@ -1,0 +1,10 @@
+module text.normalize;
+
+pub fn normalize_name(s: String) -> String {
+    // No effects or capabilities clause: clock, filesystem, and env are unreachable.
+    s.trim()
+}
+
+fn main() -> Int {
+    if normalize_name(" Ada ") == "Ada" { 0 } else { 1 }
+}

@@ -1,0 +1,14 @@
+**FREE
+dcl-s names varchar(20) dim(10);
+dcl-s count int(10) inz(0);
+
+exec sql declare empCursor cursor for
+  select name from employees
+  where department = 'Eng'
+  order by salary desc;
+exec sql open empCursor;
+exec sql fetch empCursor for 10 rows into :names;
+count = sqler3;
+exec sql close empCursor;
+dsply (names(1) + ',' + names(2)); // Ada,Cam
+*inlr = *on;

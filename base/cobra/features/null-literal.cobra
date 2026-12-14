@@ -1,0 +1,10 @@
+class NicknameHelper
+    def displayName(nickname as String?) as String is shared
+        if nickname is nil
+            return 'guest'
+        return nickname
+
+    test
+        nickname as String? = nil
+        assert .displayName(nickname) == 'guest'
+        assert .displayName('') == ''

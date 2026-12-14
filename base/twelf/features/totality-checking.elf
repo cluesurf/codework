@@ -1,0 +1,20 @@
+%use equality/integers.
+
+nat : type.
+z : nat.
+s : nat -> nat.
+
+list : type.
+nil : list.
+cons : integer -> list -> list.
+
+length : list -> nat -> type.
+length/nil : length nil z.
+length/cons : length (cons _ Xs) (s N)
+  <- length Xs N.
+
+%mode length +Xs -N.
+%worlds () (length _ _).
+%total Xs (length Xs _).
+
+%query 1 * (length (cons 1 (cons 2 (cons 3 nil))) Len).

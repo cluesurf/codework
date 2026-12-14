@@ -1,0 +1,14 @@
+MODULE classifySign(n)
+DEFINE
+  label := case
+    n > 0 : positive;
+    n < 0 : negative;
+    TRUE  : zero;
+  esac;
+
+MODULE main
+VAR
+  n : -5..5;
+  sign : classifySign(n);
+INIT n = -2;
+INVARSPEC n < 0 -> sign.label = negative

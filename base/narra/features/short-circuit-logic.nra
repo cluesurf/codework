@@ -1,0 +1,15 @@
+function safeDivides(divisor: int, dividend: int): bool {
+  return divisor != 0 && (dividend % divisor == 0)
+}
+
+function probeSideEffect(mutable probeCount: int): bool {
+  probeCount = probeCount + 1
+  return true
+}
+
+export function demoShortCircuit(): (bool, int) {
+  let probeCount = 0
+  const divCheck = safeDivides(0, 10)
+  const skipped = true || probeSideEffect(mutable probeCount)
+  return (divCheck && skipped, probeCount) // (false, 0)
+}

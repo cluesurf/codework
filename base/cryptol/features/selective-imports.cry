@@ -1,0 +1,14 @@
+module Stats where
+  minVal : Integer -> Integer -> Integer
+  minVal a b = min a b
+  maxVal : Integer -> Integer -> Integer
+  maxVal a b = max a b
+  absVal : Integer -> Integer
+  absVal x = if x < 0 then -x else x
+
+module Main where
+  import Stats (minVal, maxVal)
+  low : Integer
+  low = minVal 3 7
+  high : Integer
+  high = maxVal 3 7

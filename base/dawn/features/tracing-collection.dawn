@@ -1,0 +1,18 @@
+use std/array
+
+pub type Node =
+  | Node(label: String, next: MutArray[Option[Node]])
+
+fn makeOrphanCycle() -> Unit = {
+  let a = Node("orphanA", array.make(1, None))
+  let b = Node("orphanB", array.make(1, Some(a)))
+  match a { Node(_, slot) -> array.set(slot, 0, Some(b)) }
+}
+
+pub fn main() -> Unit !io = {
+  let tail = Node("tail", array.make(1, None))
+  let middle = Node("middle", array.make(1, Some(tail)))
+  let head = Node("head", array.make(1, Some(middle)))
+  makeOrphanCycle()
+  match head { Node(lbl, _) -> println(lbl) }
+}

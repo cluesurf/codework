@@ -1,0 +1,7 @@
+let $isReady := true(),
+    $hasError := false()
+return map {
+  'readyAndClean': $isReady and not($hasError),
+  'blocked': not($isReady) or $hasError,
+  'intEffectiveBool': boolean(1)
+}

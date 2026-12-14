@@ -1,0 +1,13 @@
+fn make_add_base() -> fn(Int) -> Int {
+    let base = 10
+    return fn(x: Int) -> Int {
+        return x + base
+    }
+}
+
+fn main() -> Int {
+    let add_base = make_add_base()
+    let base = 100
+    // Uses the lexical binding base = 10, not the caller's base = 100
+    return add_base(5)
+}

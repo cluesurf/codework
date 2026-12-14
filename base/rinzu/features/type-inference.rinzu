@@ -1,0 +1,12 @@
+fn doubledSum() -> Int {
+    let numbers = [1, 2, 3];
+    var total = 0;
+    for n in numbers {
+        total = total + n * 2;
+    }
+    return total;
+}
+
+fn main() {
+    assert(doubledSum() == 12);
+}

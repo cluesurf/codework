@@ -1,0 +1,12 @@
+module Floats
+
+fn circle_area(radius: f64) -> f64 {
+    3.141592653589793 * radius * radius
+}
+
+fn main() -> i32 {
+    let area: f64 = circle_area(2.5); // ~19.634954084936208
+    let inf: f64 = 1.0 / 0.0;         // Infinity
+    let nan: f64 = 0.0 / 0.0;         // NaN
+    if area > 19.63 && inf == inf && nan != nan { 0 } else { 1 }
+}

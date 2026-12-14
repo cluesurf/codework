@@ -1,0 +1,8 @@
+// Self-hosted bootstrap fixpoint verification:
+// quod build --stage 2 src/compiler.quod -o stage2
+// ./stage2 build src/compiler.quod -o stage3
+fn bootstrapFixpoint(stage2Digest: string, stage3Digest: string) -> bool
+  ensures result == (stage2Digest == stage3Digest)
+{
+  stage2Digest == stage3Digest
+}

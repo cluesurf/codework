@@ -1,0 +1,13 @@
+function consume(text: String) -> UInt64
+    terminates
+{
+    text.len
+}
+
+function main() -> Int32 {
+    let buffer = String::from("verified")
+    let size = consume(buffer)
+    // buffer.len // compile error: use of moved value `buffer`
+    assert(size == 8)
+    0
+}

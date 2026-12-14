@@ -1,0 +1,21 @@
+public fn safe_divides(@Int, @Int -> @Bool)
+  requires(true) ensures(true) effects(pure)
+{
+  @Int.0 != 0 && (@Int.1 % @Int.0 == 0)
+}
+
+public fn probe_side_effect(@Unit -> @Bool)
+  requires(true) ensures(@Bool.result == true) effects(<State<Int>>)
+{
+  State.put(State.get() + 1);
+  true
+}
+
+public fn check_short_circuit(@Unit -> @Tuple<Bool, Bool, Int>)
+  requires(true) ensures(true) effects(<State<Int>>)
+{
+  State.put(0);
+  let @Bool = safe_divides(0, 10);
+  let @Bool = true || probe_side_effect(());
+  (@Bool.1, @Bool.0, State.get())
+}

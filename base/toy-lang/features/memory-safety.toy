@@ -1,0 +1,13 @@
+fn sumSlice(values: [int] const) {
+    var sum: int = 0;
+    for (var i = 0; i < values.length(); i++) {
+        sum += values[i];
+    }
+    return sum;
+}
+
+var owned: [int] = [2, 4, 6];
+var before: int = sumSlice(owned);
+owned.push(8);
+print before;
+print sumSlice(owned);

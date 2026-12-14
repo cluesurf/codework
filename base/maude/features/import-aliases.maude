@@ -1,0 +1,21 @@
+fmod JSON-PARSER is
+  protecting STRING .
+  op parse : String -> String .
+  var S : String .
+  eq parse(S) = "json:" + S .
+endfm
+
+fmod TOML-PARSER is
+  protecting STRING .
+  op parse : String -> String .
+  var S : String .
+  eq parse(S) = "toml:" + S .
+endfm
+
+fmod CONFIG-LOADER is
+  protecting JSON-PARSER * (op parse to parseJson) .
+  protecting TOML-PARSER * (op parse to parseToml) .
+endfm
+
+red parseJson("{}") .
+red parseToml("a = 1") .

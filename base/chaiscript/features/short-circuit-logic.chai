@@ -1,0 +1,13 @@
+global probeCount = 0
+
+def safeDivides(divisor, dividend) {
+    return divisor != 0 && (dividend % divisor == 0)
+}
+
+def probeSideEffect() {
+    probeCount += 1
+    return true
+}
+
+var divides = safeDivides(0, 10)
+var skipped = true || probeSideEffect()

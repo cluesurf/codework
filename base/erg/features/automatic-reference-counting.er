@@ -1,0 +1,14 @@
+log = ![]
+
+TrackedBuffer = Class { label = Str }
+TrackedBuffer.
+    __del__! self =
+        log.push!(self.label)
+
+main!() =
+    first = TrackedBuffer.new { label = "alpha" }
+    second = first
+    del first
+    assert len(log) == 0
+    del second
+    assert log == ["alpha"]

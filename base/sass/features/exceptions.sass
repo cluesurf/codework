@@ -1,0 +1,13 @@
+@function parse-positive($value)
+  @if $value <= 0
+    @error "Expected positive value, got #{$value}"
+  @return $value
+
+@function positive-or-fallback($value)
+  @if $value <= 0
+    @return 0
+  @return parse-positive($value)
+
+.parsed
+  --valid: #{positive-or-fallback(12)}
+  --fallback: #{positive-or-fallback(-4)}

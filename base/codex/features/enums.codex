@@ -1,0 +1,13 @@
+Chapter: Traffic
+
+  TrafficLight =
+    | Red
+    | Yellow
+    | Green
+
+  next-light : TrafficLight -> TrafficLight
+  next-light (light) =
+    when light
+      is Red -> Green
+      is Green -> Yellow
+      is Yellow -> Red

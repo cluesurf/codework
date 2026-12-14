@@ -1,0 +1,11 @@
+fmod MULTISET-DEDUP is
+  sorts Elem MSet .
+  subsort Elem < MSet .
+  ops a b c : -> Elem [ctor] .
+  op __ : MSet MSet -> MSet [ctor assoc comm] .
+  var X : Elem .
+  eq X X = X .
+endfm
+
+--- Rewriting modulo AC deduplicates regardless of element order
+red a b a c b .

@@ -1,0 +1,10 @@
+type Point2D = [float];
+
+fn manhattan(p: Point2D) {
+    var dx: float = p[0] < 0.0 ? -p[0] : p[0];
+    var dy: float = p[1] < 0.0 ? -p[1] : p[1];
+    return dx + dy;
+}
+
+var originOffset: [float] = [3.0, 4.0];
+print manhattan(originOffset);

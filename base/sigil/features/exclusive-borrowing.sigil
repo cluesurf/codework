@@ -1,0 +1,19 @@
+fn append_value(list: &mut List<Int>, value: Int) -> ()
+  intent "Mutate a list in place via an exclusive mutable reference"
+  requires none
+  ensures none
+  effects none
+{
+  list.push(value);
+}
+
+fn demo_exclusive() -> Int
+  intent "Pass a unique mutable borrow and observe the appended element"
+  requires none
+  ensures result == 9
+  effects none
+{
+  let mut items = [3, 6];
+  append_value(&mut items, 9);
+  return items[2];
+}

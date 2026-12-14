@@ -1,0 +1,15 @@
+pub fn first_doubled_over_ten() -> N32 {
+  let nums = [3, 7, 12, 19];
+  let iter = nums.iter();
+  let found = loop {
+    match iter.next() {
+      Some(n) {
+        if n > 10 {
+          break n * 2;
+        }
+      }
+      None() { break 0; }
+    }
+  };
+  found // 24
+}

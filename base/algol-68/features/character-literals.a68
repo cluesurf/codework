@@ -1,0 +1,7 @@
+BEGIN
+  CHAR letter = "A";
+  CHAR omega = "Ω";
+  INT letter code = ABS letter;
+  INT omega code = ABS omega;
+  print((letter, "=", whole(letter code, 0), " ", omega, "=", whole(omega code, 0), newline))
+END

@@ -1,0 +1,8 @@
+# Compile directly to a standalone native binary:
+# hlc build hello.hls -o hello
+# ./hello
+
+fn main() -> int uses IO {
+    println("Hello, Ada!")
+    return 0
+}

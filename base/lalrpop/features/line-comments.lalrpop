@@ -1,0 +1,10 @@
+use std::str::FromStr;
+
+grammar;
+
+// Double the parsed integer value using an inline Rust action.
+pub DoubleValue: i32 = {
+    <n:Num> => n * 2, // Multiply the parsed integer by 2
+};
+
+Num: i32 = r"-?[0-9]+" => i32::from_str(<>).unwrap();

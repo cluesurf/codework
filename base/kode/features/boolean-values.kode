@@ -1,0 +1,6 @@
+isReady = true
+hasError = false
+canProceed = isReady && !hasError
+shouldStop = !isReady || hasError
+// bad: bool = 1 // Compile error: int is not implicitly convertible to bool
+print("${canProceed}, ${shouldStop}")

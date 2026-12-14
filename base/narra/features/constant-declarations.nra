@@ -1,0 +1,7 @@
+const MAX_RETRIES: int = 3
+
+export function totalAttempts(extra: int): int {
+  return MAX_RETRIES + extra
+}
+
+const attempts = totalAttempts(2) // 5

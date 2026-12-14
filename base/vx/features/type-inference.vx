@@ -1,0 +1,14 @@
+fn sum_doubled() -> i32 {
+  let numbers = [1, 2, 3];
+  let mut total = 0;
+  for value in numbers {
+    let doubled = value * 2;
+    total += doubled;
+  }
+  return total;
+}
+
+fn main() -> i32 {
+  print(sum_doubled()); // 12
+  return 0;
+}

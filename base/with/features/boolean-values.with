@@ -1,0 +1,6 @@
+fn main():
+    let is_ready: bool = true
+    let has_error: bool = false
+    let ok = is_ready && !has_error
+    let bad = !is_ready || has_error
+    print("{ok}, {bad}")

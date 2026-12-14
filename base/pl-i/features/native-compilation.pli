@@ -1,0 +1,6 @@
+/* Compile natively with IBM Enterprise PL/I or Iron Spring PL/I:
+   plic -o hello hello.pli && ./hello */
+HELLO: PROCEDURE OPTIONS(MAIN);
+  PUT SKIP LIST('Hello, Ada!');
+  CALL PLIRETC(0);
+END HELLO;

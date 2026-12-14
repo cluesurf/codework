@@ -1,0 +1,8 @@
+package main
+
+func main() int {
+    greeting := "Hello, \"world\"\n"
+    endsWithLf := greeting[len(greeting)-1] == '\n'
+    println("${greeting}lf=${endsWithLf}")
+    return 0
+}

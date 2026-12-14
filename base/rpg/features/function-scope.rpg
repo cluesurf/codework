@@ -1,0 +1,14 @@
+**FREE
+dsply (pickLabel(*on));
+*inlr = *on;
+
+dcl-proc pickLabel;
+  dcl-pi *n varchar(20);
+    flag ind value;
+  end-pi;
+  dcl-s label varchar(20) inz('default');
+  if flag;
+    label = 'active';
+  endif;
+  return label;
+end-proc;

@@ -1,0 +1,8 @@
+func apply_twice(fn: func(Int) -> Int, value: Int) -> Int {
+    return fn(fn(value))
+}
+
+func main() {
+    let result = apply_twice((x: Int) => x + 3, 4)
+    println(result)
+}

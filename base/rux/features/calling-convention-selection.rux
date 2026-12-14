@@ -1,0 +1,11 @@
+pub extern "C" fn add_integers(left: i32, right: i32) -> i32 {
+    return left + right;
+}
+
+fn invoke_c_abi(callback: extern "C" fn(i32, i32) -> i32) -> i32 {
+    return callback(19, 23);
+}
+
+fn demo() -> i32 {
+    return invoke_c_abi(add_integers);
+}

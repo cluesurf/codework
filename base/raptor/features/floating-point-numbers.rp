@@ -1,0 +1,9 @@
+sub circle_area($radius) {
+    return 3.141592653589793 * $radius * $radius;
+}
+
+my $area = circle_area(2.5);
+my $overflow = 1.0 / 0.0;
+my $indeterminate = 0.0 / 0.0;
+say $area;
+say ($overflow == Inf, $indeterminate != $indeterminate);

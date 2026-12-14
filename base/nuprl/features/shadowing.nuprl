@@ -1,0 +1,10 @@
+*A shadowed_value
+shadowed_value ==
+  let value = "42" in
+  let value = 42 in
+  let value = value * 2 in
+  value
+
+*T shadowed_eval
+⊢ shadowed_value = 84 ∈ ℤ
+BY Reduce THEN Auto

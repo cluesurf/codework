@@ -1,0 +1,7 @@
+Chapter: BareMetal
+
+Compiled with: codex build bare-metal.codex --freestanding --target x86_64
+
+  punctual add-mmio : UInt32 -> UInt32 -> UInt32
+  add-mmio (a) (b) =
+    a + b

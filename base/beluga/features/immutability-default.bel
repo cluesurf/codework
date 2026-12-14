@@ -1,0 +1,12 @@
+LF nat : type = | z : nat | s : nat -> nat;
+
+rec inc : [ |- nat] -> [ |- nat] =
+fn count => let [ |- N] = count in [ |- s N];
+
+rec derive_values : [ |- nat] -> ([ |- nat] * [ |- nat]) =
+fn base =>
+  let [ |- B] = base in
+  let next = [ |- s (s (s (s (s B))))] in
+  let c1 = inc [ |- z] in
+  let c2 = inc c1 in
+  (next, c2);

@@ -1,0 +1,6 @@
+{% set address = "Line 1
+Line 2" %}
+{% set lines = address|split("\n") %}
+
+{{ address }}
+Lines: {{ lines|length }}

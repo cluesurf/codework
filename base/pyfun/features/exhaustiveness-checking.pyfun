@@ -1,0 +1,12 @@
+type TrafficLight =
+  | Red
+  | Yellow
+  | Green
+
+let pure nextLight light =
+  match light:
+    case Red: Green
+    case Green: Yellow
+    case Yellow: Red
+
+print (nextLight Red)

@@ -1,0 +1,7 @@
+module text.parity;
+
+@id("text.parity_label")
+fn parity_label(n: i64) -> String {
+    let label = if n % 2 == 0 { "even" } else { "odd" };
+    label
+}

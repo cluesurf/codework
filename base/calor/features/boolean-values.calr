@@ -1,0 +1,9 @@
+module Booleans
+  func EvaluateFlags public () -> (bool, bool)
+    !
+    let isReady: bool = true
+    let hasError: bool = false
+    // Using an integer like `if 1` is a compile-time type error
+    let canProceed = isReady && !hasError
+    let blocked = !isReady || hasError
+    return (canProceed, blocked)

@@ -1,0 +1,5 @@
+apply_twice (f: I32 -> I32) (value: I32) : I32 =
+    f (f value)
+
+main () =
+    print (apply_twice (fn x -> x + 3) 4)

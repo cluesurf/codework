@@ -1,0 +1,7 @@
+const MAX_RETRIES: N32 = 3;
+
+pub fn total_attempts(extra: N32) -> N32 {
+  MAX_RETRIES + extra
+}
+
+let attempts = total_attempts(2); // 5

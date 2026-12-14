@@ -1,0 +1,18 @@
+fn parsePositive(text: string) {
+    var n: int = int(text);
+    if (n <= 0) {
+        throw "non-positive input";
+    }
+    return n;
+}
+
+fn safeParse(text: string) {
+    try {
+        return parsePositive(text);
+    } catch (err) {
+        return 0;
+    }
+}
+
+print safeParse("-4");
+print safeParse("12");

@@ -1,0 +1,19 @@
+// Run `forge check --bound 4` to search finite graphs up to 4 nodes for a cycle witness.
+spec fn reaches_self(next: &[usize; 4], start: usize) -> bool {
+  let mut cur = next[start];
+  let mut step = 0;
+  while step < 4 {
+    if cur == start { return true; }
+    cur = next[cur];
+    step = step + 1;
+  }
+  false
+}
+
+fn check_acyclic(next: &[usize; 4]) -> bool
+  req forall |i: usize| i < 4 ==> next[i] < 4
+  ens result == forall |n: usize| n < 4 ==> !reaches_self(next, n)
+  fx  pure
+{
+  !(reaches_self(next, 0) || reaches_self(next, 1) || reaches_self(next, 2) || reaches_self(next, 3))
+}

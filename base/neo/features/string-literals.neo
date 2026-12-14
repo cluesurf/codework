@@ -1,0 +1,6 @@
+; Double-quoted string literal with escaped quotes and trailing newline
+fn greeting () -> Arr u8 _ = "Hello, \"world\"\n"
+
+fn endsWithNewline () -> bool =
+  let text = greeting() in
+  text[len(text) - 1] == 10

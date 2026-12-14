@@ -1,0 +1,15 @@
+export enum TrafficLight {
+  Red
+  Yellow
+  Green
+}
+
+export function nextLight(light: TrafficLight): TrafficLight {
+  return match (light) {
+    TrafficLight.Red => TrafficLight.Green
+    TrafficLight.Green => TrafficLight.Yellow
+    TrafficLight.Yellow => TrafficLight.Red
+  }
+}
+
+const signal = nextLight(TrafficLight.Red) // TrafficLight.Green

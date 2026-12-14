@@ -1,0 +1,8 @@
+fn first_even(nums: &[i64]) -> i64 {
+    for value in nums {
+        if value % 2 == 0 {
+            return value;
+        }
+    }
+    return -1;
+}

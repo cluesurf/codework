@@ -1,0 +1,15 @@
+struct ServerConfig {
+    port: Int,
+}
+
+fun next_port(config: ServerConfig): Int {
+    let port = config.port
+    let next = port + 1
+    // config.port = 9090 is rejected: struct fields are immutable
+    next
+}
+
+fun main(_args: List<String>) {
+    let cfg = ServerConfig{ port: 8080 }
+    println(next_port(cfg).string())
+}

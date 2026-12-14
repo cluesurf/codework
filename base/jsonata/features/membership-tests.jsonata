@@ -1,0 +1,6 @@
+(
+  $isAllowedRole := function($role) {
+    $role in ["admin", "editor", "viewer"]
+  };
+  [$isAllowedRole("editor"), $isAllowedRole("guest")]
+)

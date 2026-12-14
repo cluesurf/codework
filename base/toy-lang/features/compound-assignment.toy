@@ -1,0 +1,16 @@
+var callCounter: int = 0;
+
+fn getIndex() {
+    callCounter++;
+    return 1;
+}
+
+fn bumpSlot(counts: [int], indexFn) {
+    counts[indexFn()] += 5;
+    return counts;
+}
+
+var nums: [int] = [10, 20, 30];
+bumpSlot(nums, getIndex);
+print nums[1];
+print callCounter;

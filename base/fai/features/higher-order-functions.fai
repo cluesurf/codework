@@ -1,0 +1,6 @@
+module Combinators
+
+public applyTwice : ('a -> 'a / 'e) -> 'a -> 'a / 'e
+let applyTwice fn value =
+  fn (fn value)
+example: applyTwice (fun x -> x + 3) 4 = 10

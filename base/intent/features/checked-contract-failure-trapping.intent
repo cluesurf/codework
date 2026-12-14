@@ -1,0 +1,14 @@
+module bounds_trap version "1.0.0";
+
+function readElement(items: Array<Int>, index: Int) returns Int
+    requires index >= 0 && index < items.length()
+{
+    return items[index];
+}
+
+entry function main() returns Int {
+    let data: Array<Int> = [10, 20, 30];
+    let ok: Int = readElement(data, 1);
+    print(ok);
+    return 0;
+}

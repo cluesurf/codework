@@ -1,0 +1,20 @@
+LF nat : type = | z : nat | s : nat -> nat;
+
+inductive Shape : ctype =
+  | Circle : [ |- nat] -> Shape
+  | Rectangle : [ |- nat] -> [ |- nat] -> Shape;
+
+rec add : [ |- nat] -> [ |- nat] -> [ |- nat] =
+fn x, y => case x of
+  | [ |- z] => y
+  | [ |- s N] => let [ |- R] = add [ |- N] y in [ |- s R];
+
+rec mul : [ |- nat] -> [ |- nat] -> [ |- nat] =
+fn x, y => case x of
+  | [ |- z] => [ |- z]
+  | [ |- s N] => add y (mul [ |- N] y);
+
+rec area : Shape -> [ |- nat] =
+fn shape => case shape of
+  | Circle radius => mul [ |- s (s (s z))] (mul radius radius)
+  | Rectangle w h => mul w h;

@@ -1,0 +1,10 @@
+(set-logic QF_SLIA)
+(define-const digits RegLan (re.+ (re.range "0" "9")))
+(define-const semver RegLan
+  (re.++ digits (str.to_re ".") digits (str.to_re ".") digits))
+(declare-const validMatch Bool)
+(declare-const invalidMatch Bool)
+(assert (= validMatch (str.in_re "1.4.2" semver)))
+(assert (= invalidMatch (str.in_re "v1.4" semver)))
+(check-sat)
+(get-value (validMatch invalidMatch))

@@ -1,0 +1,11 @@
+module errors.assertions;
+
+fn positive_ratio(numerator: Float, denominator: Float) -> Float {
+    assert(denominator > 0.0);
+    numerator / denominator
+}
+
+fn main() -> Int {
+    let ratio = positive_ratio(9.0, 3.0);
+    if ratio == 3.0 { 0 } else { 1 }
+}

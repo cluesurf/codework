@@ -1,0 +1,14 @@
+enum Shape:
+    Circle(float)
+    Rectangle(float, float)
+
+fn area(shape: Shape) -> float:
+    match shape:
+        case Shape.Circle(radius):
+            return 3.141592653589793 * radius * radius
+        case Shape.Rectangle(width, height):
+            return width * height
+
+fn main():
+    println(area(Shape.Circle(2.0)))           # 12.566370614359172
+    println(area(Shape.Rectangle(3.0, 4.0)))   # 12.0

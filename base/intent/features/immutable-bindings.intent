@@ -1,0 +1,8 @@
+module bindings version "1.0.0";
+
+function computeNextPort() returns Int {
+    let port: Int = 8080;
+    let nextPort: Int = port + 1;
+    // Reassigning `port = 9090;` is rejected at compile time.
+    return nextPort;
+}

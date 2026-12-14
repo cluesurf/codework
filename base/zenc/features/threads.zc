@@ -1,0 +1,20 @@
+import "std/thread.zc"
+
+fn sum_range(values: *const int, count: usize) -> int {
+    let total = 0;
+    for i in 0..count {
+        total = total + values[i];
+    }
+    return total;
+}
+
+fn main() -> int {
+    let left: [int; 3] = [1, 2, 3];
+    let right: [int; 3] = [4, 5, 6];
+    let left_sum = 0; let right_sum = 0;
+    let t1 = Thread::spawn(fn() { left_sum = sum_range(&left[0], 3); });
+    let t2 = Thread::spawn(fn() { right_sum = sum_range(&right[0], 3); });
+    t1.join(); t2.join();
+    assert(left_sum + right_sum == 21, "combined thread sum is 21");
+    return 0;
+}

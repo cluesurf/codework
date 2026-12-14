@@ -1,0 +1,24 @@
+структура Animal
+  дія sound() текст
+    вернути "..."
+  кінець
+кінець
+
+структура Dog є Animal
+  дія sound() текст
+    вернути "woof"
+  кінець
+кінець
+
+структура Cat є Animal
+  дія sound() текст
+    вернути "meow"
+  кінець
+кінець
+
+animals = [Dog(), Cat()]
+sounds = []
+перебрати animals як a
+  sounds.додати(a.sound())
+кінець
+друк(sounds)

@@ -1,0 +1,18 @@
+module Grading
+
+fn classify_score(score: i64) -> str {
+    match score {
+        100 => "perfect",
+        80..=99 => "strong",
+        60..=79 => "passing",
+        _ => "retry",
+    }
+}
+
+fn main() -> i32 [io] {
+    print_str(classify_score(100));
+    print_str(classify_score(88));
+    print_str(classify_score(65));
+    print_str(classify_score(42));
+    0
+}

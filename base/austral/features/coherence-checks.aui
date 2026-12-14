@@ -1,0 +1,17 @@
+-- Coherence forbids duplicate or overlapping typeclass instances for one type
+module body Coherence is
+    record Score: Free is
+        points: Int32;
+    end;
+
+    typeclass Summarizable(T: Free) is
+        method summarize(x: T): FixedArray[Nat8];
+    end;
+
+    instance Summarizable(Score) is
+        method summarize(x: Score): FixedArray[Nat8] is
+            return "score: 10";
+        end;
+    end;
+    -- Declaring a second `instance Summarizable(Score)` is rejected by coherence checking
+end module body.

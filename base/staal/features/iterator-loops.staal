@@ -1,0 +1,8 @@
+fn total_word_length() -> Int {
+    let words: List<Text, 8> = ["ant", "bear", "cat"]
+    let total = 0
+    for word in words {
+        set total = total + len(word)
+    }
+    return total
+}

@@ -1,0 +1,17 @@
+namespace Demo.ErrorValues
+
+public union CalcError
+    DivZero
+end
+
+public function divide(a: Int, b: Int): Result<Int, CalcError>
+    if b == 0 then
+        return Result.Err(CalcError.DivZero)
+    end
+    return Result.Ok(a / b)
+end
+
+public function evalFormula(divisor: Int): Result<Int, CalcError>
+    local quotient = divide(10, divisor)?
+    return Result.Ok(quotient + 5)
+end

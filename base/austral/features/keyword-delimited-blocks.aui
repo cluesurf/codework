@@ -1,0 +1,12 @@
+-- Keyword-delimited function and conditional blocks end with explicit end keywords
+module body Sign is
+    function classifySign(n: Int32): FixedArray[Nat8] is
+        if n > 0 then
+            return "positive";
+        else if n < 0 then
+            return "negative";
+        else
+            return "zero";
+        end if;
+    end;
+end module body.

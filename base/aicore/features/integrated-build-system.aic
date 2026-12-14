@@ -1,0 +1,8 @@
+// Declared in aic.toml as [bin] name = "greet-cli", built with: aic build
+module greet.cli;
+import std.io;
+
+fn main() -> Int effects { io } capabilities { io } {
+    println_str("Hello from greet-cli!");
+    0
+}

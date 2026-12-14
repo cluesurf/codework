@@ -1,0 +1,5 @@
+let format_tag prefix text : String -> String -> String =
+    prefix <> text
+
+let info_log = format_tag "[info] "
+info_log "ready"

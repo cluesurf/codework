@@ -1,0 +1,12 @@
+Begin
+   Procedure Process(Ok1, Ok2); Boolean Ok1, Ok2;
+   Begin
+      If Not Ok1 Then GoTo Cleanup;
+      If Not Ok2 Then GoTo Cleanup;
+      OutText("completed"); OutImage;
+   Cleanup:
+      OutText("cleanup"); OutImage;
+   End;
+
+   Process(True, False);
+End;

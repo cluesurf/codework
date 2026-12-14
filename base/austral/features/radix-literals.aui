@@ -1,0 +1,9 @@
+-- Binary, octal, and hexadecimal integer literals all evaluate to 42
+module body Radix is
+    function verifyFortyTwo(): Bool is
+        let bin: Int32 := 0b101010;
+        let oct: Int32 := 0o52;
+        let hex: Int32 := 0x2A;
+        return (bin = oct) and (oct = hex) and (hex = 42);
+    end;
+end module body.

@@ -1,0 +1,8 @@
+fun positive_ratio(numerator: Int, denominator: Int): Int {
+    assert(denominator > 0)
+    numerator / denominator
+}
+
+fun main(_args: List<String>) {
+    println(positive_ratio(20, 4).string())
+}

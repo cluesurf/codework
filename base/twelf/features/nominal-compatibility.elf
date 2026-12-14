@@ -1,0 +1,16 @@
+%use equality/integers.
+
+account : type.
+mkAccount : integer -> account.
+
+customer : type.
+mkCustomer : integer -> customer.
+
+closed : type.
+closedAccount : integer -> closed.
+
+closeAccount : account -> closed -> type.
+closeAccount/go : closeAccount (mkAccount Id) (closedAccount Id).
+
+ok : closeAccount (mkAccount 1) (closedAccount 1) = closeAccount/go.
+% Passing (mkCustomer 1) to closeAccount fails static type checking.

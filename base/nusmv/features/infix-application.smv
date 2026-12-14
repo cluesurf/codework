@@ -1,0 +1,8 @@
+MODULE divides(a, b)
+DEFINE
+  result := (b mod a) = 0;
+
+MODULE main
+VAR
+  check : divides(3, 12);
+INVARSPEC check.result = TRUE

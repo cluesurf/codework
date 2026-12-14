@@ -1,0 +1,14 @@
+fun halvings(start: int): int {
+    var n = start
+    var steps = 0
+    while (n > 1) {
+        n = n / 2
+        steps += 1
+    }
+    return steps
+}
+
+fun main: int {
+    print("${halvings(1)} ${halvings(16)}")
+    return 0
+}

@@ -1,0 +1,20 @@
+function safeDivides(divisor: Int64, dividend: Int64) -> Bool
+    terminates
+{
+    divisor != 0 && (dividend % divisor == 0)
+}
+
+function probeSideEffect(probeCount: &mutable Int64) -> Bool
+    effects { read(probeCount), write(probeCount) }
+{
+    *probeCount = *probeCount + 1
+    true
+}
+
+function main() -> Int32 {
+    let mutable probeCount: Int64 = 0
+    let zeroCheck = safeDivides(0, 10)
+    let skipped = true || probeSideEffect(&mutable probeCount)
+    assert(!zeroCheck && skipped && probeCount == 0)
+    0
+}

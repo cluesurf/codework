@@ -1,0 +1,12 @@
+#[repr(C)]
+pub struct Color {
+    pub red: u8,
+    pub green: u8,
+    pub blue: u8,
+}
+
+#[no_mangle]
+pub extern "C" fn luminance(color: Color) -> u8 {
+    let sum: u16 = color.red as u16 + color.green as u16 + color.blue as u16;
+    return (sum / 3) as u8;
+}

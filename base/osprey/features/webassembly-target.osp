@@ -1,0 +1,8 @@
+// Compile to WebAssembly module:
+// osprey math.osp --target wasm32 --memory=arc -o math.wasm
+@export
+fn add(a: int, b: int) -> int = a + b
+
+test("exported add returns 42", fn() => {
+    expect(add(20, 22), 42)
+})

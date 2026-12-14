@@ -1,0 +1,6 @@
+Chapter: Transport
+
+  transport-vec : (eq : n === m) -> Vec n Integer -> Vec m Integer
+  transport-vec (eq) (vec) =
+    when eq
+      is Refl -> vec

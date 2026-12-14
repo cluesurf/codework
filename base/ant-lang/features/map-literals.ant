@@ -1,0 +1,8 @@
+var ports: Map[string, int] = Map{
+  "http": 80,
+  "https": 443,
+  "ssh": 22,
+}
+
+var httpsPort = ports["https"] ?? 0
+println(httpsPort) // 443

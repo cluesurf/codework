@@ -1,0 +1,6 @@
+# Concrete Int64 and Array(Float64) types inferred from local initializers
+def summarize() -> Int64
+  count = 42
+  scores = [1.5, 2.5]
+  count + scores.length
+end

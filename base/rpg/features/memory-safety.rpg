@@ -1,0 +1,16 @@
+**FREE
+dcl-s nums int(10) dim(3);
+dcl-s total int(10);
+
+nums = %list(4: 6: 10);
+total = sumReadOnly(nums);
+nums(1) = 14;
+dsply (%char(total) + ' updated=' + %char(nums(1)));
+*inlr = *on;
+
+dcl-proc sumReadOnly;
+  dcl-pi *n int(10);
+    slice int(10) dim(3) const;
+  end-pi;
+  return %xfoot(slice);
+end-proc;

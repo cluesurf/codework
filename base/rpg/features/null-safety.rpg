@@ -1,0 +1,28 @@
+**FREE
+dcl-ds OptString qualified template;
+  present ind inz(*off);
+  value varchar(30) inz('');
+end-ds;
+dcl-ds hit likeds(OptString);
+
+hit = findCity('BKY');
+dsply (resolveCity(hit)); // Berkeley
+hit = findCity('ZZZ');
+dsply (resolveCity(hit)); // unknown
+*inlr = *on;
+
+dcl-proc findCity;
+  dcl-pi *n likeds(OptString); code char(3) const; end-pi;
+  dcl-ds res likeds(OptString) inz(*likeds);
+  if code = 'BKY';
+    res.present = *on;
+    res.value = 'Berkeley';
+  endif;
+  return res;
+end-proc;
+
+dcl-proc resolveCity;
+  dcl-pi *n varchar(30); opt likeds(OptString) const; end-pi;
+  if opt.present; return opt.value; endif;
+  return 'unknown';
+end-proc;

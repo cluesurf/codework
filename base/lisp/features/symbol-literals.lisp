@@ -1,0 +1,5 @@
+(let ((left 'ready)
+      (right 'ready)
+      (other 'paused))
+  (list (eq left right)
+        (eq left other)))

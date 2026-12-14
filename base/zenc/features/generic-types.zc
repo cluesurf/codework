@@ -1,0 +1,13 @@
+fn first_or_default<T>(items: *const T, count: usize, fallback: T) -> T {
+    if count == 0 {
+        return fallback;
+    }
+    return items[0];
+}
+
+test "generic function works for ints and strings" {
+    let nums: [int; 2] = [10, 20];
+    let empty: [string; 0] = [];
+    expect(first_or_default<int>(&nums[0], 2, 0) == 10, "returns first int");
+    expect(first_or_default<string>(&empty[0], 0, "none") == "none", "returns fallback");
+}

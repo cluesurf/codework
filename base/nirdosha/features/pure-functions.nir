@@ -1,0 +1,8 @@
+fn square_sum(a: i64, b: i64) -> i64 effect(pure) {
+    // print(...) or global mutation inside effect(pure) fails to compile
+    return a * a + b * b
+}
+
+fn main() {
+    print(square_sum(3, 4)) // 25
+}

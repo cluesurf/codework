@@ -1,0 +1,10 @@
+fn mask_ops() -> (u8, u8, u8, u8) {
+    let mask_a: u8 = 0b1100;
+    let mask_b: u8 = 0b1010;
+    (
+        mask_a & mask_b,
+        mask_a | mask_b,
+        mask_a ^ mask_b,
+        (~mask_a) & 0b1111,
+    )
+}

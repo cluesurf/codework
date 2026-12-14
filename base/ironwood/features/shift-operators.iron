@@ -1,0 +1,10 @@
+package demo;
+
+public class Shifts {
+    public static void main(String[] args) {
+        int left = 3 << 2;          // 12
+        int arithRight = -16 >> 2;  // -4
+        int logicRight = -16 >>> 2; // 1073741820
+        System.out.println(left + ", " + arithRight + ", " + logicRight);
+    }
+}

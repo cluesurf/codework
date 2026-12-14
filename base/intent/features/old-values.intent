@@ -1,0 +1,12 @@
+module counters version "1.0.0";
+
+entity Counter {
+    field value: Int;
+
+    method bump(delta: Int) returns Void
+        requires delta >= 0
+        ensures self.value == old(self.value) + delta
+    {
+        self.value = self.value + delta;
+    }
+}

@@ -1,0 +1,7 @@
+# Transpile to readable C11: raptor build --target=c greet.rp
+sub greet(Str $name) {
+    POST { is_str($_) }
+    return "Hello, $name!";
+}
+
+say greet("Ada");

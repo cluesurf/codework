@@ -1,0 +1,13 @@
+MODULE StepFive
+DEFINE
+  delta := 5;
+
+MODULE MakeCounter(step)
+DEFINE
+  increment := 10 + step.delta;
+
+MODULE main
+VAR
+  stepFive : StepFive;
+  counter : MakeCounter(stepFive);
+INVARSPEC counter.increment = 15

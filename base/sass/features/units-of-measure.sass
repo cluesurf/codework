@@ -1,0 +1,9 @@
+@use 'sass:math'
+
+$distance: 100m
+$elapsed: 10s
+$speed: math.div($distance, $elapsed)
+
+// Adding 5m + 2s fails compilation with Incompatible units.
+.kinematics
+  --speed: #{$speed}

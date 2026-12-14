@@ -1,0 +1,6 @@
+fn apply_twice(f : Int -> Int, value : Int) : Int =
+  f(f(value))
+
+fn main() : Unit =
+  let result = apply_twice(fn(x) = x + 3, 4)
+  println(show_int(result))

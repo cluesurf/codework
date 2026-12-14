@@ -1,0 +1,9 @@
+namespace Demo.Defaults
+
+public function resolveTimeout(configured: Int?): Int
+    return configured ?? 30
+end
+
+public function demo(): (Int, Int)
+    return (resolveTimeout(0), resolveTimeout(nil))
+end

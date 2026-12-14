@@ -1,0 +1,19 @@
+import "std/io"
+
+func addOne(x int) int {
+    return x + 1
+}
+
+func square(x int) int {
+    return x * x
+}
+
+func main() !int {
+    ops := [2]func(int) int{addOne, square}
+    mut value := 3
+    for op in ops {
+        value = op(value)
+    }
+    try io.Printf("{}\n", value)
+    return 0
+}

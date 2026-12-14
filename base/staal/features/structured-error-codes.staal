@@ -1,0 +1,6 @@
+// `staalc check` reports stable cataloged error codes (E001-E008, E100-E109, E900-E901)
+// Assigning Text to Int produces: error[E101]: expected Int, found Text
+fn main() -> Int {
+    let count: Int = "abc"
+    return count
+}

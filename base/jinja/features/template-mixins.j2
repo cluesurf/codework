@@ -1,0 +1,4 @@
+{# greet_mixin.j2 defines: {% macro label() %}{{ tag }}{% endmacro %} #}
+{% set tag = "gold" %}
+{% from "greet_mixin.j2" import label with context %}
+<div class="card">{{ label() }}</div>

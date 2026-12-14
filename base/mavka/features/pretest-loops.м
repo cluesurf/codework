@@ -1,0 +1,11 @@
+дія halvings(n)
+  steps = 0
+  поки n > 1
+    n = n // 2
+    steps = steps + 1
+  кінець
+  вернути steps
+кінець
+
+друк(halvings(1))
+друк(halvings(16))

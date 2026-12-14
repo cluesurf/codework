@@ -1,0 +1,13 @@
+effect Ask
+  fn ask() : String
+
+fn greet() : String / {Ask} =
+  let target = ask()
+  "Hello, {target}!"
+
+fn main() : Unit =
+  let message =
+    handle greet() with
+      | ask() resume k => k("Ada")
+      | return r => r
+  println(message)

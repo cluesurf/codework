@@ -1,0 +1,12 @@
+import "std/io"
+
+func lineTotal(unitPrice i64, quantity i64) i64 {
+    return unitPrice * quantity
+}
+
+func main() !int {
+    total := lineTotal(15, 3)
+    // lineTotal("15", 3) is rejected at compile time: expected i64
+    try io.Printf("{}\n", total)
+    return 0
+}

@@ -1,0 +1,19 @@
+contract Greeter {
+    function greet(name: String) -> String
+        terminates
+}
+
+implementation FriendlyGreeter of Greeter {
+    function greet(name: String) -> String {
+        "Hello, " + name + "!"
+    }
+}
+
+function greetViaContract<G: Greeter>(name: String) -> String {
+    G::greet(name)
+}
+
+function main() -> Int32 {
+    assert(greetViaContract::<FriendlyGreeter>("Ada") == "Hello, Ada!")
+    0
+}

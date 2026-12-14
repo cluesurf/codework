@@ -1,0 +1,8 @@
+module Closures
+
+public makeAdder : Int -> (Int -> Int)
+let makeAdder step =
+  fun x -> x + step
+
+let addFive = makeAdder 5
+example: addFive 7 = 12

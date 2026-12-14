@@ -1,0 +1,14 @@
+MODULE Meters;
+TYPE
+  Distance* = RECORD
+    raw: INTEGER (* hidden representation: outside code cannot treat as INTEGER *)
+  END;
+
+PROCEDURE Make*(n: INTEGER): Distance;
+VAR d: Distance;
+BEGIN d.raw := n; RETURN d END Make;
+
+PROCEDURE Add*(a, b: Distance): Distance;
+VAR res: Distance;
+BEGIN res.raw := a.raw + b.raw; RETURN res END Add;
+END Meters.

@@ -1,0 +1,8 @@
+function sumPair(a: Int64, b: Int64) -> Int64
+    ensures result == (a + 1) + (b + 1)
+    terminates
+{
+    let left = a + 1
+    let right = b + 1
+    left + right
+}

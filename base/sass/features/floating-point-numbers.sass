@@ -1,0 +1,13 @@
+@use 'sass:math'
+
+@function circle-area($radius)
+  @return 3.141592653589793 * $radius * $radius
+
+$area: circle-area(2.5)
+$pos-inf: math.div(1, 0)
+$nan-val: math.div(0, 0)
+
+.floats
+  --area: #{$area}
+  --inf: #{$pos-inf}
+  --nan-ne-self: #{$nan-val != $nan-val}

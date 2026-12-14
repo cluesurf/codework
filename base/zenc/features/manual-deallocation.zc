@@ -1,0 +1,17 @@
+include <stdlib.h>
+
+fn sum_heap_values() -> int {
+    let ptr = malloc(4 * sizeof(int)) as *int;
+    ptr[0] = 5; ptr[1] = 10; ptr[2] = 15; ptr[3] = 20;
+    let total = 0;
+    for i in 0..4 {
+        total = total + ptr[i];
+    }
+    free(ptr);
+    ptr = null;
+    return total;
+}
+
+test "heap array sums to 50 and frees cleanly" {
+    expect(sum_heap_values() == 50, "5 + 10 + 15 + 20 equals 50");
+}

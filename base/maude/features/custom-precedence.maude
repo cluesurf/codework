@@ -1,0 +1,9 @@
+fmod CUSTOM-PREC is
+  protecting INT .
+  op _+++_ : Int Int -> Int [prec 25] .
+  vars A B : Int .
+  eq A +++ B = A * B + 1 .
+endfm
+
+--- Lower prec binds tighter than + (prec 33): 1 + (2 +++ 3) = 8
+red 1 + 2 +++ 3 .

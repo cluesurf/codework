@@ -1,0 +1,7 @@
+fn lineTotal(unitPrice: int, quantity: int) -> int {
+  return (* unitPrice quantity)
+}
+
+shadow lineTotal {
+  assert (== (lineTotal 15 3) 45)
+}

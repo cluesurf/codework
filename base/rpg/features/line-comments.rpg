@@ -1,0 +1,11 @@
+**FREE
+dsply (%char(doubleValue(21)));
+*inlr = *on;
+
+// Return twice the input integer value
+dcl-proc doubleValue;
+  dcl-pi *n int(10);
+    n int(10) value;
+  end-pi;
+  return n * 2; // multiply input by 2
+end-proc;

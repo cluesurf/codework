@@ -1,0 +1,16 @@
+module totalityChecking.
+
+data Nat : ★ = zero : Nat | succ : Nat ➔ Nat.
+
+data List (A : ★) : ★
+  = nil : List
+  | cons : A ➔ List ➔ List.
+
+-- Mendler recursion (μ) verifies structural termination and coverage.
+length : ∀ A : ★ . List ·A ➔ Nat
+  = Λ A . λ xs . μ go . xs {
+    | nil => zero
+    | cons _ rest => succ (go rest)
+    }.
+
+three : Nat = length ·Nat (cons zero (cons zero (cons zero nil))).

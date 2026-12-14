@@ -1,0 +1,10 @@
+total = 10
+
+дія innerScope()
+  total = 25
+  вернути total
+кінець
+
+innerTotal = innerScope()
+результат = [innerTotal, total]
+друк(результат)

@@ -1,0 +1,20 @@
+enum Shape {
+    Circle(Float64),
+    Rectangle(Float64, Float64)
+}
+
+function area(shape: Shape) -> Float64
+    terminates
+{
+    match shape {
+        Shape::Circle(radius) => 3.141592653589793 * radius * radius,
+        Shape::Rectangle(width, height) => width * height
+    }
+}
+
+function main() -> Int32 {
+    let circleArea = area(Shape::Circle(2.0))
+    let rectArea = area(Shape::Rectangle(3.0, 4.0))
+    assert(rectArea == 12.0 && circleArea > 12.56)
+    0
+}

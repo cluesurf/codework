@@ -1,0 +1,7 @@
+// Format deterministically with: ant fmt formatter.ant
+// Verify layout in CI with:      ant fmt --check formatter.ant
+func greet(name: string): string {
+  "Hello, ${name}!"
+}
+
+println(greet("Ada")) // Hello, Ada!

@@ -1,0 +1,9 @@
+namespace Demo.Messages
+
+public function formatStatus(name: String, unreadCount: Int): String
+    return `Hello, {name} ({unreadCount} unread)`
+end
+
+public function demo(): String
+    return formatStatus("Ada", 3)
+end

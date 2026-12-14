@@ -1,0 +1,10 @@
+component FixedWidthDemo
+export Executable
+
+run() = do
+  small: ZZ8 = 127
+  port: NN16 = 65535
+  counter: ZZ64 = 1000000000000
+  println(small " " port " " counter)
+end
+end

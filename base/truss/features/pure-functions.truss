@@ -1,0 +1,8 @@
+function squareSum(a: Int64, b: Int64) -> Int64
+    ensures result == a * a + b * b
+    terminates
+    effects {}
+{
+    // println("side effect") // compile error: write_stdout not permitted in pure function
+    a * a + b * b
+}

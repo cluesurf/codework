@@ -1,0 +1,18 @@
+enum TrafficLight {
+  Red,
+  Yellow,
+  Green,
+}
+
+fn next_light(light: TrafficLight) -> TrafficLight
+  intent "Advance a traffic light to its next state in the cycle"
+  requires none
+  ensures none
+  effects none
+{
+  match light {
+    TrafficLight::Red => return TrafficLight::Green,
+    TrafficLight::Green => return TrafficLight::Yellow,
+    TrafficLight::Yellow => return TrafficLight::Red,
+  }
+}

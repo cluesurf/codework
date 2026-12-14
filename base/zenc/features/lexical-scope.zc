@@ -1,0 +1,14 @@
+const base: int = 10;
+
+fn add_base(x: int) -> int {
+    return x + base;
+}
+
+fn caller() -> int {
+    let base: int = 100;
+    return add_base(5) + (base - base);
+}
+
+test "add_base resolves lexical base of 10" {
+    expect(caller() == 15, "lexical scope ignores caller local base");
+}

@@ -1,0 +1,18 @@
+LF nat : type = | z : nat | s : nat -> nat;
+
+inductive FnList : ctype =
+  | FNil : FnList
+  | FCons : ([ |- nat] -> [ |- nat]) -> FnList -> FnList;
+
+rec add_one : [ |- nat] -> [ |- nat] =
+fn x => let [ |- N] = x in [ |- s N];
+
+rec double : [ |- nat] -> [ |- nat] =
+fn x => case x of
+  | [ |- z] => [ |- z]
+  | [ |- s N] => let [ |- R] = double [ |- N] in [ |- s (s R)];
+
+rec apply_all : FnList -> [ |- nat] -> [ |- nat] =
+fn ops, x => case ops of
+  | FNil => x
+  | FCons f rest => apply_all rest (f x);

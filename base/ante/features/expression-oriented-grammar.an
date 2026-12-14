@@ -1,0 +1,7 @@
+parity (n: I32) : String =
+    label = if n % 2 == 0 then "even" else "odd"
+    label
+
+main () =
+    print (parity 4)
+    print (parity 7)

@@ -1,0 +1,8 @@
+// Build a fully statically linked standalone executable:
+// vxc --action emit-exe --static hello.vx -o hello
+// ldd ./hello  # not a dynamic executable
+
+fn main() -> i32 {
+  print("Hello, Ada!");
+  return 0;
+}

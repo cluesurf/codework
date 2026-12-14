@@ -1,0 +1,17 @@
+Begin
+   Class BankAccount(Owner, Balance);
+      Text Owner; Integer Balance;
+   Begin
+      Integer Procedure Deposit(Amount); Integer Amount;
+      Begin
+         Balance := Balance + Amount;
+         Deposit := Balance;
+      End;
+   End;
+
+   Ref(BankAccount) Alice, Bob;
+   Alice :- New BankAccount(Copy("Alice"), 100);
+   Bob :- New BankAccount(Copy("Bob"), 100);
+   Alice.Deposit(50);
+   OutInt(Alice.Balance, 0); OutText(" "); OutInt(Bob.Balance, 0); OutImage;
+End;

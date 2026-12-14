@@ -1,0 +1,9 @@
+include <string.h>
+
+fn main() -> int {
+    let greeting: string = "Hello, \"world\"\n";
+    let length = strlen(greeting);
+    assert(length == 15, "escaped quote and newline count as one byte each");
+    assert(greeting[length - 1] == '\n', "greeting ends with a line feed");
+    return 0;
+}

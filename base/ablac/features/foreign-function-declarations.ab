@@ -1,0 +1,8 @@
+extern "C" fun abs(value: i32): i32
+
+fun main: int {
+    val fromNegative = abs(-42)
+    val fromPositive = abs(17)
+    print("$fromNegative $fromPositive")
+    return 0
+}

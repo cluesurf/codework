@@ -1,0 +1,5 @@
+% Run directly via: beluga hello.bel
+inductive Greeting : ctype =
+  | HelloAda : Greeting;
+
+rec main : Greeting = HelloAda;

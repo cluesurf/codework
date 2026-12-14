@@ -1,0 +1,13 @@
+LF nat : type = | z : nat | s : nat -> nat;
+
+inductive Person : ctype =
+  | Ada : Person;
+
+rec record_pair : Person * [ |- nat] =
+  (Ada, [ |- s (s (s z))]);
+
+rec first_elem : (Person * [ |- nat]) -> Person =
+fn p => let (name, _) = p in name;
+
+rec second_elem : (Person * [ |- nat]) -> [ |- nat] =
+fn p => let (_, year) = p in year;

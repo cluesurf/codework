@@ -1,0 +1,17 @@
+fn classify_temp(temp: int) -> str {
+    let tier: str = if temp >= 30 {
+        "hot"
+    } else if temp >= 15 {
+        "mild"
+    } else {
+        "cold"
+    }
+    return tier
+}
+
+fn main() -> int uses IO {
+    println(classify_temp(32))
+    println(classify_temp(20))
+    println(classify_temp(5))
+    return 0
+}

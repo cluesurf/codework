@@ -1,0 +1,9 @@
+module Members
+
+public addBadge : { name : String | 'r } -> { name : String, badge : String | 'r }
+let addBadge record =
+  { record with badge = "vip" }
+
+let ada = addBadge { name = "Ada", age = 36 }
+example: ada.age = 36
+example: ada.badge = "vip"

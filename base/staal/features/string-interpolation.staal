@@ -1,0 +1,7 @@
+fn format_status(name: Text, unread_count: Int) -> Text {
+    return "Hello, \(name) (\(unread_count) unread)"
+}
+
+fn main() -> Text {
+    return format_status("Ada", 3)
+}

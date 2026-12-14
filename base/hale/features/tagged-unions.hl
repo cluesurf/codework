@@ -1,0 +1,16 @@
+enum Shape {
+    Circle(Float64),
+    Rect(Float64, Float64),
+}
+
+fn area(shape: Shape) -> Float64 {
+    return match shape {
+        Shape::Circle(radius) => 3.141592653589793 * radius * radius,
+        Shape::Rect(width, height) => width * height,
+    };
+}
+
+fn main() {
+    println(to_string(area(Shape::Circle(2.0))));
+    println(to_string(area(Shape::Rect(3.0, 4.0))));
+}

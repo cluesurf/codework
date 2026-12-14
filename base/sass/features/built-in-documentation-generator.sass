@@ -1,0 +1,9 @@
+/// Computes price with tax applied; extracted by `sassdoc`.
+/// @param {Number} $price - Base unit price.
+/// @param {Number} $rate - Tax rate fraction (e.g. 0.08).
+/// @return {Number} Total price including tax.
+@function add-tax($price, $rate)
+  @return $price * (1 + $rate)
+
+.checkout
+  --total: #{add-tax(100, 0.08)}

@@ -1,0 +1,18 @@
+module CallByNeed where
+
+addSelf : Integer -> Integer
+addSelf lazyValue = lazyValue + lazyValue
+
+ignoreFirst : Integer -> Integer -> Integer
+ignoreFirst _ fallback = fallback
+
+computeScore : Integer
+computeScore = 21
+
+// Never forces the error thunk under call-by-need.
+skipped : Integer
+skipped = ignoreFirst (error "not evaluated") 0
+
+// Evaluates computeScore once and shares 21 across both additions.
+doubled : Integer
+doubled = addSelf computeScore

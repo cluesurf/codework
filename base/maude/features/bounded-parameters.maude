@@ -1,0 +1,27 @@
+fth ORDERED is
+  protecting BOOL .
+  sort Elt .
+  op _<=_ : Elt Elt -> Bool .
+endfth
+
+fmod LARGEST{X :: ORDERED} is
+  op largest : X$Elt X$Elt -> X$Elt .
+  vars A B : X$Elt .
+  eq largest(A, B) = if A <= B then B else A fi .
+endfm
+
+view IntOrdered from ORDERED to INT is
+  sort Elt to Int .
+endv
+
+view StringOrdered from ORDERED to STRING is
+  sort Elt to String .
+endv
+
+fmod BOUNDED-DEMO is
+  protecting LARGEST{IntOrdered} .
+  protecting LARGEST{StringOrdered} .
+endfm
+
+red largest(7, 12) .
+red largest("apple", "pear") .

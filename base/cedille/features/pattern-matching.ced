@@ -1,0 +1,27 @@
+module patternMatching.
+
+data ScoreBand : ★
+  = score100 : ScoreBand
+  | score80to99 : ScoreBand
+  | score60to79 : ScoreBand
+  | scoreBelow60 : ScoreBand.
+
+data Grade : ★
+  = perfect : Grade
+  | strong : Grade
+  | passing : Grade
+  | retry : Grade.
+
+-- Structural pattern matching via μ' dispatches exhaustively over each band.
+classifyScore : ScoreBand ➔ Grade
+  = λ band . μ' band {
+    | score100 => perfect
+    | score80to99 => strong
+    | score60to79 => passing
+    | scoreBelow60 => retry
+    }.
+
+g100 : Grade = classifyScore score100.
+g88  : Grade = classifyScore score80to99.
+g65  : Grade = classifyScore score60to79.
+g42  : Grade = classifyScore scoreBelow60.

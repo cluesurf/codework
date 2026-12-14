@@ -1,0 +1,16 @@
+module HttpStatus exposing (httpLabel)
+
+httpLabel : Int -> String
+httpLabel code =
+    when code is
+        200 ->
+            "OK"
+
+        404 ->
+            "Not Found"
+
+        500 ->
+            "Internal Server Error"
+
+        _ ->
+            "other"

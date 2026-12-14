@@ -1,0 +1,12 @@
+fn circleArea(radius: Float) -> Float {
+    return 3.141592653589793 * radius * radius;
+}
+
+fn main() {
+    let area = circleArea(2.5);
+    let inf = 1.0 / 0.0;
+    let nan = 0.0 / 0.0;
+    assert(abs(area - 19.634954084936208) < 1e-12);
+    assert(inf.isInfinite());
+    assert(nan != nan);
+}

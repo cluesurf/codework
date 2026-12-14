@@ -1,0 +1,11 @@
+import "std/io"
+
+func main() !int {
+    words := [3]string{"ant", "bear", "cat"}
+    mut totalLength := 0
+    for word in words {
+        totalLength = totalLength + word.len
+    }
+    try io.Printf("{}\n", totalLength)
+    return 0
+}

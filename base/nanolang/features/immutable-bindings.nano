@@ -1,0 +1,10 @@
+fn nextPort() -> int {
+  let port: int = 8080
+  let next: int = (+ port 1)
+  # `set port 9090` is rejected statically because `port` lacks `mut`
+  return next
+}
+
+shadow nextPort {
+  assert (== (nextPort) 8081)
+}

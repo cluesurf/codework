@@ -1,0 +1,9 @@
+const FACTORIAL_6: u64 = comptime {
+    var acc: u64 = 1;
+    var n: u64 = 2;
+    while n <= 6 {
+        acc *= n;
+        n += 1;
+    }
+    acc
+}; // 720 embedded as a binary constant

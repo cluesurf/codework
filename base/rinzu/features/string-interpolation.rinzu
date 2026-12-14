@@ -1,0 +1,7 @@
+fn formatStatus(name: String, unreadCount: Int) -> String {
+    return f"Hello, {name} ({unreadCount} unread)";
+}
+
+fn main() {
+    assert(formatStatus("Ada", 3) == "Hello, Ada (3 unread)");
+}

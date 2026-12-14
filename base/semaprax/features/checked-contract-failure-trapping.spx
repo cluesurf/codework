@@ -1,0 +1,14 @@
+module memory.bounds;
+
+@id("memory.read_element")
+fn read_element(items: borrow Vec<i64>, index: i64) -> i64
+    requires index >= 0 && index < items.len()
+{
+    items[index]
+}
+
+@id("memory.demo")
+fn demo() -> i64 {
+    let items = [10, 20, 30];
+    read_element(borrow items, 1) // index 5 traps deterministically
+}

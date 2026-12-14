@@ -1,0 +1,15 @@
+use std::str::FromStr;
+
+grammar;
+
+pub Pipeline: i32 = {
+    <start:Num> => {
+        fn add_one(x: i32) -> i32 { x + 1 }
+        fn square(x: i32) -> i32 { x * x }
+        let ops: [fn(i32) -> i32; 2] = [add_one, square];
+        ops.iter().fold(start, |acc, op| op(acc))
+    },
+};
+
+// "3" transforms 3 -> 4 -> 16
+Num: i32 = r"-?[0-9]+" => i32::from_str(<>).unwrap();

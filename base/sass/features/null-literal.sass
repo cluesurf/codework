@@ -1,0 +1,9 @@
+$nickname: null
+
+@function display-name($name)
+  @if $name == null
+    @return "guest"
+  @return $name
+
+.user::after
+  content: display-name($nickname)

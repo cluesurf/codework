@@ -1,0 +1,20 @@
+package demo;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class DeferTrace {
+    public static List<String> runWithTrace() {
+        List<String> trace = new ArrayList<>();
+        trace.add("open");
+        defer {
+            trace.add("close");
+        }
+        trace.add("work");
+        return trace;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(runWithTrace()); // [open, work, close]
+    }
+}

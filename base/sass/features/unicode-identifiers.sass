@@ -1,0 +1,7 @@
+@function circle-area($radius)
+  $π: 3.14159
+  $δ: $radius * $radius
+  @return $π * $δ
+
+.circle
+  --area: #{circle-area(4)}

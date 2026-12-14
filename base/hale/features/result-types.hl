@@ -1,0 +1,13 @@
+fn parsePort(text: String) -> Result<Int, String> {
+    let value = std::str::parse_int(text) or return Err("invalid integer");
+    if value < 1 || value > 65535 {
+        return Err("port out of range");
+    }
+    return Ok(value);
+}
+
+fn main() {
+    let ok = parsePort("8080");  // Ok(8080)
+    let zero = parsePort("0");   // Err("port out of range")
+    let bad = parsePort("abc");  // Err("invalid integer")
+}

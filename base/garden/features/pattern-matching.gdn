@@ -1,0 +1,21 @@
+fun classify_score(score: Int): String {
+    match score {
+        100 => "perfect",
+        s => {
+            if s >= 80 && s <= 99 {
+                "strong"
+            } else if s >= 60 && s <= 79 {
+                "passing"
+            } else {
+                "retry"
+            }
+        }
+    }
+}
+
+fun main(_args: List<String>) {
+    println(classify_score(100))
+    println(classify_score(88))
+    println(classify_score(65))
+    println(classify_score(42))
+}

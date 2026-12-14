@@ -1,0 +1,10 @@
+module Weather
+
+public classifyTemp : Int -> String
+let classifyTemp temp =
+  let tier =
+    if temp >= 30 then "hot"
+    else if temp >= 15 then "mild"
+    else "cold"
+  tier
+example: classifyTemp 22 = "mild"

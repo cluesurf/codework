@@ -1,0 +1,8 @@
+let is_ready : Bool = True
+let has_error : Bool = False
+
+let can_proceed : Bool = is_ready && not has_error
+let should_stop : Bool = not is_ready || has_error
+
+// Integers such as 1 are rejected where Bool is required.
+(can_proceed, should_stop)

@@ -1,0 +1,25 @@
+-- Bounded generic parameter requires T to implement the Ordered typeclass
+module body Ordering is
+    typeclass Ordered(T: Free) is
+        method isLess(a: T, b: T): Bool;
+    end;
+
+    instance Ordered(Int32) is
+        method isLess(a: Int32, b: Int32): Bool is
+            return a < b;
+        end;
+    end;
+
+    generic [T: Free(Ordered)]
+    function largest(first: T, second: T): T is
+        if isLess(first, second) then
+            return second;
+        else
+            return first;
+        end if;
+    end;
+
+    function demo(): Int32 is
+        return largest(7, 12); -- 12; unordered Token fails at compile time
+    end;
+end module body.

@@ -1,0 +1,13 @@
+import {
+	sync
+}
+
+// Capacity-2 queue buffers 10 and 20 sequentially without blocking before draining in FIFO order.
+def BufferedDemo(start any) (items list<int>) {
+	queue sync.Queue<int>
+	collect CollectTwo<int>
+	---
+	2 -> queue:cap
+	:start -> [10 -> queue:push, 20 -> queue:push]
+	queue:pop -> collect -> :items
+}

@@ -1,0 +1,5 @@
+{# greet_mixin.html.twig declares {% block label %}{{ card.tag }}{% endblock %} #}
+{% use 'greet_mixin.html.twig' %}
+
+{% set card = { tag: 'gold' } %}
+{{ block('label') }}

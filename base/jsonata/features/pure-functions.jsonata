@@ -1,0 +1,5 @@
+(
+  /* JSONata functions are pure by construction with no I/O or global mutation */
+  $squareSum := function($a, $b) { $a * $a + $b * $b };
+  $squareSum(3, 4)
+)

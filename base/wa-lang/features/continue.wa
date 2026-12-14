@@ -1,0 +1,14 @@
+func sumPositive(items: []i32) => i32 {
+    total := 0
+    for _, item := range items {
+        if item < 0 {
+            continue
+        }
+        total += item
+    }
+    return total
+}
+
+func main {
+    println(sumPositive([]i32{3, -1, 4, -2, 5}))
+}

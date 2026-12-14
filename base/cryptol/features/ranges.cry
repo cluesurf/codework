@@ -1,0 +1,7 @@
+module Ranges where
+
+stepped : [5]Integer
+stepped = [2, 4 .. 10]
+
+total : Integer
+total = sum stepped

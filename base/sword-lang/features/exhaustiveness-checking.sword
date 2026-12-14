@@ -1,0 +1,24 @@
+import "std/io"
+
+enum TrafficLight u8 {
+    Red
+    Yellow
+    Green
+}
+
+func nextLight(light TrafficLight) TrafficLight {
+    // No default branch: omitting any variant triggers a compile error
+    switch light {
+    case TrafficLight.Red:
+        return TrafficLight.Green
+    case TrafficLight.Green:
+        return TrafficLight.Yellow
+    case TrafficLight.Yellow:
+        return TrafficLight.Red
+    }
+}
+
+func main() !int {
+    try io.Printf("{}\n", nextLight(TrafficLight.Yellow))
+    return 0
+}

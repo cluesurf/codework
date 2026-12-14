@@ -1,0 +1,17 @@
+module Cities
+
+enum MaybeStr {
+    Some(str),
+    None,
+}
+
+fn find_city(code: str) -> MaybeStr {
+    if code == "BKY" { MaybeStr::Some("Berkeley") } else { MaybeStr::None }
+}
+
+fn resolve_city(code: str) -> str {
+    match find_city(code) {
+        MaybeStr::Some(city) => city,
+        MaybeStr::None => "unknown",
+    }
+}

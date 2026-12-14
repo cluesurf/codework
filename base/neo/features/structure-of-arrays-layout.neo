@@ -1,0 +1,6 @@
+; Arr Particle 4 is laid out struct-of-arrays by the compiler automatically
+type Particle = { x : f32, y : f32, mass : f32 }
+
+fn advanceX (ps : Arr Particle 4, dx : f32) -> f32 =
+  let moved = arr(i in 0..4) { ps[i] with x = ps[i].x + dx } in
+  moved[2].x

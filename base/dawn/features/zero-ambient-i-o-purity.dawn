@@ -1,0 +1,8 @@
+use std/string
+
+// Without !io, no clock, filesystem, or environment call can compile here
+pub fn normalizeName(s: String) -> String =
+  string.trim(s)
+
+pub fn main() -> Unit !io =
+  println(normalizeName(" Ada "))

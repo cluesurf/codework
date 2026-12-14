@@ -1,0 +1,17 @@
+module domain.accounts;
+
+@id("domain.account")
+record Account {
+    @id("domain.account.id") id: i64,
+}
+
+@id("domain.customer")
+record Customer {
+    @id("domain.customer.id") id: i64,
+}
+
+@id("domain.close_account")
+fn close_account(account: Account) -> i64 {
+    account.id
+}
+// close_account(Account { id: 1 }) succeeds; Customer { id: 1 } is rejected.

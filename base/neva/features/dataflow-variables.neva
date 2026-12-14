@@ -1,0 +1,10 @@
+// Downstream nodes automatically suspend until the upstream single-assignment wire delivers a message.
+def DataflowResult(start any) (res int) {
+	producer Lock<int>
+	reader Add<int>
+	---
+	:start -> 41 -> producer:data
+	producer -> reader:left
+	1 -> reader:right
+	reader -> :res
+}

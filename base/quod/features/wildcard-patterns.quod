@@ -1,0 +1,7 @@
+fn middle(triple: (int, int, int)) -> int
+  ensures result == triple.1
+{
+  match triple {
+    (_, y, _) => y
+  }
+}

@@ -1,0 +1,13 @@
+fn main() {
+    let (tx, rx) = channel_new()
+    let tx1 = channel_clone_tx(tx)
+    let tx2 = channel_clone_tx(tx)
+    let t1: Thread = thread_spawn(fn() { channel_send(tx1, 1 + 2 + 3) })
+    let t2: Thread = thread_spawn(fn() { channel_send(tx2, 4 + 5 + 6) })
+    let mut total: i64 = 0
+    match channel_recv(rx) { Ok(v) => total = total + v, Err(_) => {} }
+    match channel_recv(rx) { Ok(v) => total = total + v, Err(_) => {} }
+    thread_join(t1)
+    thread_join(t2)
+    print(total) // 21
+}

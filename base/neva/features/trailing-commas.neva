@@ -1,0 +1,16 @@
+const colors list<string> = [
+	'red',
+	'green',
+	'blue',
+]
+
+def JoinTwo(
+	first string,
+	second string,
+) (res string) {
+	concat Add<string>
+	---
+	:first -> concat:left
+	:second -> concat:right
+	concat -> :res
+}

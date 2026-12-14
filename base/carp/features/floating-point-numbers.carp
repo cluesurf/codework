@@ -1,0 +1,9 @@
+; IEEE-754 Double arithmetic supports Infinity and NaN semantics
+(defn circle-area [radius]
+  (* 3.141592653589793 (* radius radius)))
+
+(defn main []
+  (let [area (circle-area 2.5)
+        inf (/ 1.0 0.0)
+        nan (/ 0.0 0.0)]
+    (IO.println &(fmt "area=%.6f inf=%f nan_eq=%s" area inf &(Bool.str (= nan nan))))))

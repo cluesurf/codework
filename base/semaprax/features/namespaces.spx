@@ -1,0 +1,11 @@
+module app.formatters;
+
+import csv;
+import tsv;
+
+@id("app.main")
+fn main() -> (String, String) {
+    let a = csv::format("alpha");
+    let b = tsv::format("alpha");
+    (a, b)
+}

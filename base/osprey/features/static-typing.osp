@@ -1,0 +1,7 @@
+fn lineTotal(unitPrice: int, quantity: int) -> int =
+    unitPrice * quantity
+
+test("static signatures check arguments before execution", fn() => {
+    expect(lineTotal(15, 3), 45)
+    // lineTotal("15", 3) // Compile error: expected int, found string
+})

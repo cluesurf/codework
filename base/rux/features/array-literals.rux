@@ -1,0 +1,4 @@
+fn prime_summary() -> (usize, i32, i32) {
+    let primes: [i32; 5] = [2, 3, 5, 7, 11];
+    return (primes.len(), primes[0], primes[primes.len() - 1]);
+}

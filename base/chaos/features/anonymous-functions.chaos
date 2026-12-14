@@ -1,0 +1,8 @@
+fn make_adder(step: Int) -> Function {
+  fn(value: Int) -> Int {
+    value + step
+  }
+}
+
+let add_five = make_adder(5)
+print(add_five(7))

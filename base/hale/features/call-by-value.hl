@@ -1,0 +1,11 @@
+fn addTenLocally(amount: Int) -> Int {
+    var localAmount = amount;
+    localAmount = localAmount + 10;
+    return localAmount;
+}
+
+fn main() {
+    let price: Int = 50;
+    let adjusted = addTenLocally(price);
+    println(to_string(adjusted) + ", " + to_string(price)); // 60, 50
+}

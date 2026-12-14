@@ -1,0 +1,6 @@
+@use 'csv'
+@use 'tsv'
+
+.export
+  --csv-line: #{csv.format(("a", "b"))}
+  --tsv-line: #{tsv.format(("a", "b"))}

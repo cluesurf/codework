@@ -1,0 +1,13 @@
+function totalWordLength() -> UInt64 {
+    let words = ["ant", "bear", "cat"]
+    let mutable total: UInt64 = 0
+    for word in words {
+        total = total + word.len
+    }
+    total
+}
+
+function main() -> Int32 {
+    assert(totalWordLength() == 10)
+    0
+}

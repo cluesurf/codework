@@ -1,0 +1,7 @@
+/// Builds a greeting for the given name.
+/// Hovering `greet` in gluon_language-server reports `String -> String`.
+let greet name : String -> String =
+    "Hello, " <> name <> "!"
+
+let message = greet "Ada"
+message

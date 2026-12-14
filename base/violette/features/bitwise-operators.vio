@@ -1,0 +1,12 @@
+func main() {
+    let mask_a: UInt8 = 0b1100
+    let mask_b: UInt8 = 0b1010
+    let and_bits = mask_a & mask_b
+    let or_bits = mask_a | mask_b
+    let xor_bits = mask_a ^ mask_b
+    let not_bits = (~mask_a) & 0b1111
+    println(and_bits)
+    println(or_bits)
+    println(xor_bits)
+    println(not_bits)
+}

@@ -1,0 +1,13 @@
+module Booleans where
+
+isReady : Bit
+isReady = True
+
+hasError : Bit
+hasError = False
+
+canRun : Bit
+canRun = isReady && ~hasError
+
+isBlocked : Bit
+isBlocked = ~isReady || hasError

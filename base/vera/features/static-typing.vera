@@ -1,0 +1,16 @@
+public fn line_total(@Int, @Int -> @Int)
+  requires(true)
+  ensures(@Int.result == @Int.0 * @Int.1)
+  effects(pure)
+{
+  @Int.0 * @Int.1
+}
+
+public fn demo(@Unit -> @Int)
+  requires(true)
+  ensures(@Int.result == 45)
+  effects(pure)
+{
+  -- Passing a @String where @Int is expected fails static type checking
+  line_total(15, 3)
+}

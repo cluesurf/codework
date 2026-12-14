@@ -1,0 +1,15 @@
+module logic {
+    fn safe_divides(divisor: i64, dividend: i64) -> bool {
+        return divisor != 0 && (dividend % divisor == 0)
+    }
+
+    fn probe_side_effect(count: i64) -> bool {
+        return count >= 0
+    }
+
+    pub fn check() -> (bool, bool) {
+        let a = safe_divides(0, 10)
+        let b = true || probe_side_effect(1)
+        return (a, b)
+    }
+}

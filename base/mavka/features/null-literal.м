@@ -1,0 +1,11 @@
+nickname = пусто
+
+дія display_name(name)
+  якщо name == пусто
+    вернути "guest"
+  кінець
+  вернути name
+кінець
+
+друк(display_name(nickname))
+друк(display_name("Ada"))

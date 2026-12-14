@@ -1,0 +1,8 @@
+(
+  $cities := { "BKY": "Berkeley" };
+  $findCity := function($code) { $lookup($cities, $code) };
+  [
+    $findCity("BKY") ?? "unknown",
+    $findCity("ZZZ") ?? "unknown"
+  ]
+)

@@ -1,0 +1,13 @@
+Begin
+   Procedure SwapValues(Left, Right);
+      Name Left, Right; Integer Left, Right;
+   Begin
+      Integer Temp;
+      Temp := Left; Left := Right; Right := Temp;
+   End;
+
+   Integer Alpha, Beta;
+   Alpha := 10; Beta := 25;
+   SwapValues(Alpha, Beta);
+   OutInt(Alpha, 0); OutText(" "); OutInt(Beta, 0); OutImage;
+End;

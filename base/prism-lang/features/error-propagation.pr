@@ -1,0 +1,21 @@
+import String
+
+type Result(a, e) = Ok(a) | Err(e)
+
+fn parse_port(raw : String) : Result(Int, String) =
+  match String.parse_int(raw) of
+    Some(n) if n >= 1 && n <= 65535 => Ok(n)
+    _ => Err("invalid port")
+
+fn check_privileged(port : Int) : Result(Int, String) =
+  if port < 1024 then Err("privileged port") else Ok(port)
+
+fn validate_port(raw : String) : Result(Int, String) =
+  match parse_port(raw) of
+    Err(msg) => Err(msg)
+    Ok(port) => check_privileged(port)
+
+fn main() : Unit =
+  match validate_port("8080") of
+    Ok(p) => println(show_int(p))
+    Err(e) => println(e)

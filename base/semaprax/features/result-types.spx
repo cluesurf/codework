@@ -1,0 +1,15 @@
+module net.parse_port;
+
+@id("net.parse_port")
+fn parse_port(text: String) -> Result<i64, String> {
+    match i64::parse(text) {
+        Option::Some { value } => {
+            if value >= 1 && value <= 65535 {
+                Result::Ok { value }
+            } else {
+                Result::Err { error: "port out of range" }
+            }
+        }
+        Option::None {} => Result::Err { error: "invalid integer" },
+    }
+}

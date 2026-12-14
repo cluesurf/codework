@@ -1,0 +1,7 @@
+factorial (n: U64) : U64 =
+    if n <= 1 then 1 else n * factorial (n - 1)
+
+FACT_SIX = comptime (factorial 6)
+
+main () =
+    print FACT_SIX

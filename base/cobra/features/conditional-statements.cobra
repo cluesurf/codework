@@ -1,0 +1,15 @@
+class SignRecorder
+    def recordSign(n as int, log as List<of String>) is shared
+        if n > 0
+            log.add('pos')
+        else if n == 0
+            log.add('zero')
+        else
+            log.add('neg')
+
+    test
+        log = List<of String>()
+        .recordSign(4, log)
+        .recordSign(0, log)
+        .recordSign(-2, log)
+        assert log == ['pos', 'zero', 'neg']

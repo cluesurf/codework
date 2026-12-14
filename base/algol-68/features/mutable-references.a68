@@ -1,0 +1,8 @@
+BEGIN
+  PROC add five = (REF INT cell) VOID:
+    cell +:= 5;
+  REF INT total = LOC INT := 10;
+  add five(total);
+  INT current = total;
+  print((current, newline))
+END

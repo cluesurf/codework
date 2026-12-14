@@ -1,0 +1,14 @@
+function halvings(start: UInt64) -> UInt64
+    requires start >= 1
+    terminates
+{
+    let mutable n = start
+    let mutable steps: UInt64 = 0
+    while n > 1
+        decreases n
+    {
+        n = n / 2
+        steps = steps + 1
+    }
+    steps
+}

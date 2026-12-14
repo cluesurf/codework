@@ -1,0 +1,11 @@
+package main
+
+func classifyTemp(temp int) string {
+    tier := if temp >= 30 { "hot" } else if temp >= 15 { "mild" } else { "cold" }
+    return tier
+}
+
+func main() int {
+    println(classifyTemp(22)) // mild
+    return 0
+}

@@ -1,0 +1,13 @@
+func clamp(value: int, low: int, high: int): int {
+  if value < low {
+    return low
+  }
+  if value > high {
+    return high
+  }
+  value
+}
+
+println(clamp(-5, 0, 10)) // 0
+println(clamp(42, 0, 10)) // 10
+println(clamp(7, 0, 10))  // 7

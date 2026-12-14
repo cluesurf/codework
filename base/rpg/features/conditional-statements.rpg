@@ -1,0 +1,19 @@
+**FREE
+dcl-s log varchar(40) inz('');
+
+recordSign(5: log);
+recordSign(0: log);
+recordSign(-2: log);
+dsply (log);
+*inlr = *on;
+
+dcl-proc recordSign;
+  dcl-pi *n; n int(10) value; outLog varchar(40); end-pi;
+  if n > 0;
+    outLog += 'pos ';
+  elseif n = 0;
+    outLog += 'zero ';
+  else;
+    outLog += 'neg ';
+  endif;
+end-proc;

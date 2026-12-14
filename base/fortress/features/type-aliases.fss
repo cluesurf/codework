@@ -1,0 +1,12 @@
+component TypeAliasDemo
+export Executable
+
+type Point2D = (RR64, RR64)
+
+manhattan(p: Point2D): RR64 = do
+  (x, y) = p
+  |x| + |y|
+end
+
+run() = println(manhattan((3.0, 4.0)))
+end

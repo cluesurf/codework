@@ -1,0 +1,13 @@
+%!PS
+/tail << /name (tail) >> def
+/middle << /name (middle) /next tail >> def
+/head << /name (head) /next middle >> def
+
+/orphanA << /peer null >> def
+/orphanB << /peer orphanA >> def
+orphanA /peer orphanB put
+/orphanA null def
+/orphanB null def
+
+1 vmreclaim
+head /next get /next get /name get =

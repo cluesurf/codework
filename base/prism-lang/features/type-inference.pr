@@ -1,0 +1,9 @@
+import List
+
+fn sum_doubled() : Int =
+  let numbers = [1, 2, 3]
+  let doubled = List.map(numbers, fn(n) = n * 2)
+  List.fold(doubled, 0, fn(acc, n) = acc + n)
+
+fn main() : Unit =
+  println(show_int(sum_doubled()))

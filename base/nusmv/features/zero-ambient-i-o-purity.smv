@@ -1,0 +1,14 @@
+MODULE normalize(raw)
+DEFINE
+  clean := case
+    raw = padded_ada : ada;
+    TRUE : raw;
+  esac;
+
+MODULE main
+FROZENVAR
+  input : {padded_ada, ada};
+VAR
+  norm : normalize(input);
+INIT input = padded_ada;
+INVARSPEC norm.clean = ada

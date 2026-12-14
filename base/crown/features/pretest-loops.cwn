@@ -1,0 +1,11 @@
+module loops {
+    pub fn halvings(start: i64) -> i64 {
+        var n = start
+        var count: i64 = 0
+        while n > 1 {
+            n = n / 2
+            count += 1
+        }
+        return count
+    }
+}

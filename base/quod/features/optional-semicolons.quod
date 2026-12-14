@@ -1,0 +1,7 @@
+fn sumPair(a: int, b: int) -> int
+  ensures result == a + b + 2
+{
+  let left = a + 1
+  let right = b + 1
+  left + right
+}

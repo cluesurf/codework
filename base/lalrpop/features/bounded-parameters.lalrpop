@@ -1,0 +1,10 @@
+grammar;
+
+pub LargestDemo: (i32, &'static str) = {
+    "largest" => {
+        fn largest<T: Ord>(first: T, second: T) -> T {
+            if first >= second { first } else { second }
+        }
+        (largest(7, 12), largest("apple", "pear"))
+    },
+};

@@ -1,0 +1,5 @@
+BEGIN
+  INT n = 7;
+  STRING label = IF n MOD 2 = 0 THEN "even" ELSE "odd" FI;
+  print((label, newline))
+END

@@ -1,0 +1,11 @@
+def addTenLocally(amount: Int): Int = {
+  var local = amount
+  local = local + 10
+  local
+}
+
+def main() = {
+  var price = 50
+  val returned = addTenLocally(price)
+  println("returned=${show(returned)}, price=${show(price)}")
+}

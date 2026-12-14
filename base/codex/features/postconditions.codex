@@ -1,0 +1,6 @@
+Chapter: Postconditions
+
+  abs-val : (x : Integer) -> (result : Integer)
+    ensures result >= 0 and (result == x or result == -x)
+  abs-val (x) =
+    if x < 0 then -x else x

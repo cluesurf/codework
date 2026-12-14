@@ -1,0 +1,10 @@
+type Point2D = (f64, f64);
+
+fn manhattan(p: Point2D) -> f64 {
+    return p.0.abs() + p.1.abs();
+}
+
+fn demo() -> f64 {
+    let origin_step: (f64, f64) = (3.0, 4.0);
+    return manhattan(origin_step);
+}

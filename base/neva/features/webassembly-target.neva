@@ -1,0 +1,16 @@
+// Compile module to WebAssembly via: neva build --target=wasm .
+pub def Add(a int, b int) (res int) {
+	add Add<int>
+	---
+	:a -> add:left
+	:b -> add:right
+	add -> :res
+}
+
+def Main(start any) (res int) {
+	add Add
+	---
+	:start -> 20 -> add:a
+	:start -> 22 -> add:b
+	add -> :res
+}

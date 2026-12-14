@@ -1,0 +1,7 @@
+def squareSum(a: Int, b: Int): Int / {} =
+  a * a + b * b
+
+def main() = {
+  // Performing unhandled effects inside squareSum fails effect checking.
+  println(squareSum(3, 4))
+}

@@ -1,0 +1,22 @@
+import "std/io"
+
+func sumInto(values []int, mut out *int) {
+    mut acc := 0
+    for v in values {
+        acc = acc + v
+    }
+    *out = acc
+}
+
+func main() !int {
+    sharedSlice := [3]int{2, 4, 6}
+    mut sumA := 0
+    mut sumB := 0
+    scope {
+        spawn sumInto(sharedSlice[..], &sumA)
+        spawn sumInto(sharedSlice[..], &sumB)
+        // Writing to the same mutable variable from two tasks fails at compile time
+    }
+    try io.Printf("{} {}\n", sumA, sumB)
+    return 0
+}

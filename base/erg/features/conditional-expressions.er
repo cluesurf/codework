@@ -1,0 +1,10 @@
+temp = 22
+
+tier: Str = if temp >= 30:
+    "hot"
+elif temp >= 15:
+    "mild"
+else:
+    "cold"
+
+assert tier == "mild"

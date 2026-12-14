@@ -1,0 +1,8 @@
+// Build static executable: shield build --static hello.sword -o hello
+// Verify zero shared deps: file hello && ldd hello
+import "std/io"
+
+func main() !int {
+    try io.Printf("Hello, Ada!\n")
+    return 0
+}

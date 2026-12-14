@@ -1,0 +1,12 @@
+export function addExact(a: int, b: int): int {
+  return a + b
+}
+
+export function divideSafe(a: int, b: int): Result<int, string> uses divZero {
+  if (b == 0) {
+    return Result.Err("division by zero")
+  }
+  return Result.Ok(a / b)
+}
+
+// Calling divideSafe inside a pure function without `uses divZero` is rejected

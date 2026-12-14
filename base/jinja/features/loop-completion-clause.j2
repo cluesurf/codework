@@ -1,0 +1,10 @@
+{% macro find_divisor(nums, d) -%}
+  {% for n in nums if n % d == 0 -%}
+    {% if loop.first %}{{ n }}{% endif %}
+  {%- else -%}
+    none
+  {%- endfor %}
+{%- endmacro %}
+{{ find_divisor([3, 5, 7], 2) }}
+{{ find_divisor([], 2) }}
+{{ find_divisor([3, 6, 8], 2) }}

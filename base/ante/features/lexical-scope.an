@@ -1,0 +1,11 @@
+base = 10
+
+add_base (x: I32) : I32 =
+    x + base
+
+caller () : I32 =
+    base = 100
+    add_base 5
+
+main () =
+    print (caller ())

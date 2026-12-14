@@ -1,0 +1,11 @@
+fn sum_slice(values: &[i32]) -> i32:
+    let mut total = 0
+    for v in values:
+        total += *v
+    total
+
+fn main():
+    let mut nums = [4, 6, 10]
+    let before = sum_slice(&nums)
+    nums.push(5)
+    print("{before}, {sum_slice(&nums)}")

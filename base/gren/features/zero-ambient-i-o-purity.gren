@@ -1,0 +1,9 @@
+module Normalize exposing (normalizeName)
+
+-- Without a Task or Cmd capability passed from main, Gren modules
+-- cannot access the clock, filesystem, network, or environment.
+normalizeName : String -> String
+normalizeName s =
+    s
+        |> String.trim
+        |> String.toLower

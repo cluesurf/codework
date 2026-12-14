@@ -1,0 +1,10 @@
+MODULE main
+FROZENVAR
+  small : signed word[8];
+  port : unsigned word[16];
+  counter : signed word[64];
+INIT
+  small = 0sd8_127 &
+  port = 0ud16_65535 &
+  counter = 0sd64_1000000000000;
+INVARSPEC small = 0sd8_127 & port = 0ud16_65535

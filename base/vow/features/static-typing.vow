@@ -1,0 +1,13 @@
+module Pricing
+
+fn line_total(unit_price: i64, quantity: i64) -> i64 {
+    unit_price * quantity
+}
+
+fn main() -> i32 [io] {
+    let total: i64 = line_total(15, 3);
+    // Compile error: mismatched argument type `str` for `i64`
+    // let bad: i64 = line_total("15", 3);
+    print_i64(total);
+    0
+}

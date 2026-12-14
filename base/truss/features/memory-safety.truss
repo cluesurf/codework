@@ -1,0 +1,18 @@
+function sumSlice(values: &Slice<Int64>) -> Int64
+    terminates
+    effects { read(values) }
+{
+    let mutable total: Int64 = 0
+    for v in values {
+        total = total + v
+    }
+    total
+}
+
+function main() -> Int32 {
+    let mutable nums = Vec::from([10, 20, 30])
+    let total = sumSlice(&nums[..])
+    nums.push(40)
+    assert(total == 60 && nums.len == 4)
+    0
+}

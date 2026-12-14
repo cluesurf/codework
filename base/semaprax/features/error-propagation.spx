@@ -1,0 +1,16 @@
+module net.privileged;
+
+@id("net.check_privileged")
+fn check_privileged(port: i64) -> Result<i64, String> {
+    if port < 1024 {
+        Result::Err { error: "privileged port" }
+    } else {
+        Result::Ok { value: port }
+    }
+}
+
+@id("net.validate_port")
+fn validate_port(raw: String) -> Result<i64, String> {
+    let port = parse_port(raw)?;
+    check_privileged(port)
+}

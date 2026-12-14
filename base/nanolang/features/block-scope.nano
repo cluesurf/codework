@@ -1,0 +1,14 @@
+fn scopeDemo() -> (int, int) {
+  let total: int = 10
+  let mut innerTotal: int = 0
+  if true {
+    let total: int = 25
+    set innerTotal total
+  }
+  return (innerTotal, total)
+}
+
+shadow scopeDemo {
+  let pair = (scopeDemo)
+  assert (== pair (25, 10))
+}

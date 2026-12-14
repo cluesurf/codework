@@ -1,0 +1,5 @@
+{# jinja-lsp provides hover info and go-to-definition for template macros #}
+{% macro greet(name) -%}
+  Hello, {{ name }}!
+{%- endmacro %}
+<p>{{ greet("Ada") }}</p>

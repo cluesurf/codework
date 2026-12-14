@@ -1,0 +1,10 @@
+Begin
+   Long Real Procedure CircleArea(Radius); Long Real Radius;
+      CircleArea := 3.141592653589793 * Radius * Radius;
+
+   Long Real Area, Zero;
+   Area := CircleArea(2.5);
+   Zero := 0.0;
+   OutFix(Area, 6, 0); OutImage;
+   ! Under IEEE-754 non-trapping math: 1.0 / Zero -> +Infinity, Zero / Zero -> NaN;
+End;

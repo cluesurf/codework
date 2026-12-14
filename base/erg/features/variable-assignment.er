@@ -1,0 +1,7 @@
+compute_score!(): Int =
+    score = !10
+    score.update! s -> s + 15
+    score.update! _ -> 40
+    score.copy()
+
+assert compute_score!() == 40

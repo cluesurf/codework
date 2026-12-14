@@ -1,0 +1,8 @@
+pub fn checkFlags() -> (Bool, Bool) = {
+  let isReady: Bool = true
+  let hasError: Bool = false
+  let ok = isReady && !hasError
+  let failed = !isReady || hasError
+  // Integers like 1 are rejected where Bool is expected
+  (ok, failed)
+}

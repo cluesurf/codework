@@ -1,0 +1,17 @@
+// Lower to readable Rust source: forge build --emit=rust greet.th --out greet.rs
+fn greet(name: &str) -> String
+  req name.len() > 0
+  ens true
+  fx  alloc
+{
+  format("Hello, {}!", name)
+}
+
+fn main() -> i32
+  req true
+  ens result == 0
+  fx  io, alloc
+{
+  println(greet("Ada"));
+  0
+}

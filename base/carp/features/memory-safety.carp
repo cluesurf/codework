@@ -1,0 +1,9 @@
+; Borrow an array immutably to sum it, then mutate the owned array safely
+(defn sum-slice [xs]
+  (Array.reduce &(fn [acc x] (+ acc @x)) 0 xs))
+
+(defn main []
+  (let-do [nums [10 20 30]
+           first-sum (sum-slice &nums)]
+    (set! nums (Array.push-back nums 40))
+    (IO.println &(fmt "before=%d after=%d" first-sum (sum-slice &nums)))))

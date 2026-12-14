@@ -1,0 +1,9 @@
+component TestBlockDemo
+export Executable
+
+add(a: ZZ32, b: ZZ32): ZZ32 = a + b
+
+test testAdd() = assert(add(2, 3) = 5)
+
+run() = println(add(2, 3))
+end

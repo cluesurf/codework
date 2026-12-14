@@ -1,0 +1,8 @@
+fn parsePort(text: string) -> Result<int, string> {
+  match parseInt(text) {
+    Ok(port) => {
+      if 1 <= port <= 65535 { Ok(port) } else { Err("port out of range") }
+    },
+    Err(_) => Err("not an integer")
+  }
+}

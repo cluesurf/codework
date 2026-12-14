@@ -1,0 +1,13 @@
+effect Log with
+    log: String -> Unit
+
+apply_twice (f: a -> a can e) (x: a) : a can e =
+    f (f x)
+
+main () =
+    pure_out = apply_twice (fn n -> n + 1) 4
+    logged_out = handle apply_twice (fn n -> log "step"; n + 1) 4
+        | log msg ->
+            print msg
+            resume ()
+    print (pure_out, logged_out)

@@ -1,0 +1,17 @@
+struct Node {
+  label: string,
+  mut next: Option<Node>
+}
+
+fn verifyReachable() -> string {
+  let tail = Node { label: "tail", next: None }
+  let middle = Node { label: "middle", next: Some(tail) }
+  let head = Node { label: "head", next: Some(middle) }
+  {
+    let orphanA = Node { label: "a", next: None }
+    let orphanB = Node { label: "b", next: Some(orphanA) }
+    orphanA.next = Some(orphanB)
+  }
+  // Tracing GC reclaims the unreachable orphanA <-> orphanB cycle while head survives
+  head.label
+}

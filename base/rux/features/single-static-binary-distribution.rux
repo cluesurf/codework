@@ -1,0 +1,6 @@
+// Emit a single statically linked binary with Rux's built-in linker:
+// rux build --static hello.rux -o hello
+fn main() -> i32 {
+    println("Hello, Ada!");
+    return 0;
+}

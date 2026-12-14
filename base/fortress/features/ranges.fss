@@ -1,0 +1,8 @@
+component RangeDemo
+export Executable
+
+run() = do
+  total = SUM [x <- 2:10:2] x
+  println(total)
+end
+end

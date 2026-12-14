@@ -1,0 +1,7 @@
+module strings version "1.0.0";
+
+function makeGreeting() returns String {
+    let greeting: String = "Hello, \"world\"\n";
+    assert(greeting.ends_with("\n"));
+    return greeting;
+}

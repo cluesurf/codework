@@ -1,0 +1,8 @@
+var isReady: bool = true;
+var hasError: bool = false;
+
+var canProceed: bool = isReady && !hasError;
+var isBlocked: bool = !isReady || hasError;
+
+print canProceed;
+print isBlocked;

@@ -1,0 +1,19 @@
+public data SafeArg {
+  SafeArg(@String)
+}
+
+public fn allow_alnum(@String -> @Option<SafeArg>)
+  requires(true) ensures(true) effects(pure)
+{
+  if string_is_alnum(@String.0) then { Some(SafeArg(@String.0)) } else { None }
+}
+
+-- Sensitive sink accepts only validated SafeArg, blocking raw tainted user input.
+public fn run_checked(@String -> @Unit)
+  requires(true) ensures(true) effects(<IO>)
+{
+  match allow_alnum(@String.0) {
+    Some(@SafeArg) -> IO.exec_shell(@SafeArg.0),
+    None -> IO.print("rejected tainted input\n")
+  }
+}

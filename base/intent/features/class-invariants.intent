@@ -1,0 +1,20 @@
+module accounts version "1.0.0";
+
+entity Account {
+    field balance: Int;
+    invariant self.balance >= 0;
+
+    method deposit(n: Int) returns Void
+        requires n > 0
+        ensures self.balance == old(self.balance) + n
+    {
+        self.balance = self.balance + n;
+    }
+
+    method withdraw(n: Int) returns Void
+        requires n > 0 && n <= self.balance
+        ensures self.balance == old(self.balance) - n
+    {
+        self.balance = self.balance - n;
+    }
+}

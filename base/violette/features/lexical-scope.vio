@@ -1,0 +1,10 @@
+const base = 10
+
+func add_base(x: Int) -> Int {
+    return x + base
+}
+
+func caller() -> Int {
+    let base = 100
+    return add_base(5)
+}

@@ -1,0 +1,10 @@
+*A list_length
+list_length(xs) == list_ind(xs; 0; _, _, rec. rec + 1)
+
+*T list_length_total
+⊢ ∀A:𝕌{1}. ∀xs:(A List). list_length(xs) ∈ ℕ
+BY D 0 THEN D 0 THEN ListInd 2 THEN Auto
+
+*T list_length_eval
+⊢ list_length([1; 2; 3]) = 3 ∈ ℕ
+BY Reduce THEN Auto

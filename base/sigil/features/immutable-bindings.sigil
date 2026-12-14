@@ -1,0 +1,11 @@
+fn next_server_port() -> Int
+  intent "Bind an immutable port and derive the next port number"
+  requires none
+  ensures result == 8081
+  effects none
+{
+  let port: Int = 8080;
+  let next_port: Int = port + 1;
+  // port = 9090; // compile error: cannot assign to immutable binding `port`
+  return next_port;
+}

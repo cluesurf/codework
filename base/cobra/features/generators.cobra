@@ -1,0 +1,14 @@
+class SequenceDemo
+    def fibonacci as int* is shared
+        a, b = 0, 1
+        while true
+            yield a
+            a, b = b, a + b
+
+    test
+        collected = List<of int>()
+        for n in .fibonacci
+            collected.add(n)
+            if collected.count == 6
+                break
+        assert collected == [0, 1, 1, 2, 3, 5]

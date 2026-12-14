@@ -1,0 +1,14 @@
+fn halvings(n: Int) -> Int {
+    var value = n;
+    var count = 0;
+    while value > 1 {
+        value = value / 2;
+        count = count + 1;
+    }
+    return count;
+}
+
+fn main() {
+    println(to_string(halvings(1)));  // 0
+    println(to_string(halvings(16))); // 4
+}

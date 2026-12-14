@@ -1,0 +1,22 @@
+MODULE TypePatterns;
+IMPORT Strings, Out;
+TYPE
+  Box = POINTER TO BoxDesc;
+  BoxDesc = RECORD END;
+  IntBox = POINTER TO IntBoxDesc;
+  IntBoxDesc = RECORD (BoxDesc) value: INTEGER END;
+  StrBox = POINTER TO StrBoxDesc;
+  StrBoxDesc = RECORD (BoxDesc) text: ARRAY 32 OF CHAR END;
+
+PROCEDURE DescribeAny(obj: Box): INTEGER;
+VAR res: INTEGER;
+BEGIN
+  CASE obj OF
+    IntBox: res := obj.value * 2
+  | StrBox: res := Strings.Length(obj.text)
+  ELSE res := 0
+  END;
+  RETURN res
+END DescribeAny;
+
+END TypePatterns.

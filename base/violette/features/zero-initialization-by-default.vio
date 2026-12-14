@@ -1,0 +1,14 @@
+struct Metrics {
+    count: Int
+    ratio: Float64
+    active: Bool
+    label: String
+}
+
+func main() {
+    let m = Metrics {}
+    println(m.count)
+    println(m.ratio)
+    println(m.active)
+    println(m.label)
+}

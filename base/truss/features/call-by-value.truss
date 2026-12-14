@@ -1,0 +1,12 @@
+function addTenLocally(amount: Int64) -> Int64 {
+    let mutable local = amount
+    local = local + 10
+    local
+}
+
+function main() -> Int32 {
+    let price: Int64 = 50
+    let adjusted = addTenLocally(price)
+    assert(adjusted == 60 && price == 50)
+    0
+}

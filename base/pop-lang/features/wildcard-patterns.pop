@@ -1,0 +1,7 @@
+namespace Demo.Wildcards
+
+public function middle(triple: (Int, Int, Int)): Int
+    match triple
+    when (_, y, _) then return y
+    end
+end

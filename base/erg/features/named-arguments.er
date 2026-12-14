@@ -1,0 +1,6 @@
+connect(host: Str, port: Int, tls: Bool): Str =
+    scheme = if tls: "https" else: "http"
+    "\{scheme}://\{host}:\{port}"
+
+url = connect(tls := True, port := 443, host := "example.com")
+assert url == "https://example.com:443"

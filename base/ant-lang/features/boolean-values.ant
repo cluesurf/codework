@@ -1,0 +1,7 @@
+var isReady: bool = true
+var hasError: bool = false
+
+var canProceed = isReady && !hasError
+var blocked = !isReady || hasError
+// var invalid: bool = 1 // compile error: int cannot be used as bool
+println("${canProceed} ${blocked}") // true false

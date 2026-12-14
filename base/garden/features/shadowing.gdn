@@ -1,0 +1,11 @@
+fun shadowed_value(): Int {
+    let value = "42"
+    let value = value.parse_int().unwrap_or(42)
+    let value = value * 2
+    value
+}
+
+fun main(_args: List<String>) {
+    assert(shadowed_value() == 84)
+    println(shadowed_value().string())
+}

@@ -1,0 +1,9 @@
+fn addTenLocally(amount: int) {
+    amount = amount + 10;
+    return amount;
+}
+
+var price: int = 50;
+var adjusted: int = addTenLocally(price);
+print adjusted;
+print price;

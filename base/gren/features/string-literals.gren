@@ -1,0 +1,9 @@
+module Greeting exposing (greeting, endsWithNewline)
+
+greeting : String
+greeting =
+    "Hello, \"world\"\n"
+
+endsWithNewline : Bool
+endsWithNewline =
+    String.endsWith "\n" greeting

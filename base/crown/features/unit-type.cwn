@@ -1,0 +1,11 @@
+module ping {
+    fn record_ping() -> void {
+        return
+    }
+
+    pub fn verify_unit() -> bool {
+        let done: void = record_ping()
+        let unit: void = ()
+        return done == unit
+    }
+}

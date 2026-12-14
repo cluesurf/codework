@@ -1,0 +1,12 @@
+def http_label(code: Int): String = code match {
+  case 200 => "OK"
+  case 404 => "Not Found"
+  case 500 => "Internal Server Error"
+  case _ => "other"
+}
+
+def main() = {
+  println(http_label(200))
+  println(http_label(404))
+  println(http_label(418))
+}

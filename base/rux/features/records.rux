@@ -1,0 +1,12 @@
+struct Book {
+    title: str,
+    pages: i32,
+}
+
+fn summarize_book() -> str {
+    let book: Book = Book {
+        title: "SICP",
+        pages: 657,
+    };
+    return format("{} ({} pages)", book.title, book.pages);
+}

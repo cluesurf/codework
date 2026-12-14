@@ -1,0 +1,11 @@
+nickname = null
+
+display_name(name)
+  return "guest" if name == null
+  return name
+
+.profile::before
+  content display_name(nickname)
+
+.profile-named::before
+  content display_name("Ada")

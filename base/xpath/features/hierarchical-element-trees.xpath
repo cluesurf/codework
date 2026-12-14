@@ -1,0 +1,7 @@
+let $doc := parse-xml(
+  '<catalog version="1"><book id="b1"><title>Signals</title></book></catalog>'
+)
+return map {
+  'id': string($doc/catalog/book/@id),
+  'title': string($doc/catalog/book/title)
+}

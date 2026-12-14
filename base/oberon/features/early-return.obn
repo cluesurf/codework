@@ -1,0 +1,19 @@
+MODULE EarlyReturn;
+IMPORT Out;
+
+PROCEDURE FirstEven(nums: ARRAY OF INTEGER): INTEGER;
+VAR i: INTEGER;
+BEGIN
+  FOR i := 0 TO LEN(nums) - 1 DO
+    IF nums[i] MOD 2 = 0 THEN
+      RETURN nums[i]
+    END
+  END;
+  RETURN -1
+END FirstEven;
+
+VAR data: ARRAY 4 OF INTEGER;
+BEGIN
+  data[0] := 3; data[1] := 7; data[2] := 8; data[3] := 12;
+  Out.Int(FirstEven(data), 0); Out.Ln
+END EarlyReturn.

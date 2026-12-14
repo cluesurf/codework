@@ -1,0 +1,19 @@
+fn safe_div(a: i64, b: i64) -> i64
+  req b != 0
+  ens result == a / b
+  fx  pure
+{
+  a / b
+}
+
+fn guarded_div(a: i64, b: i64) -> i64
+  req true
+  ens true
+  fx  pure
+{
+  if b != 0 {
+    safe_div(a, b)
+  } else {
+    0
+  }
+}

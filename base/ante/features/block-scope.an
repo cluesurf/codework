@@ -1,0 +1,9 @@
+scoped_totals () : (I32, I32) =
+    total = 10
+    inner_total =
+        total = 25
+        total
+    (inner_total, total)
+
+main () =
+    print (scoped_totals ())

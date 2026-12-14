@@ -1,0 +1,5 @@
+// Compile freestanding with zero libc or OS runtime:
+// ablac build mmio.ab --freestanding -o mmio.o
+export fun add_mmio(a: u32, b: u32): u32 {
+    return a + b
+}

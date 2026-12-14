@@ -1,0 +1,9 @@
+fn firstOrDefault<T>(items: List<T>, fallback: T) -> T = match items {
+    [head, ..] => head
+    [] => fallback
+}
+
+test("generic function preserves element type", fn() => {
+    expect(firstOrDefault([10, 20], 0), 10)
+    expect(firstOrDefault([], "none"), "none")
+})

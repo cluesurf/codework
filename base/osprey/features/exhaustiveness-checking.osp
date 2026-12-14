@@ -1,0 +1,13 @@
+type TrafficLight = Red | Yellow | Green
+
+fn nextLight(light: TrafficLight) -> TrafficLight = match light {
+    Red => Green
+    Green => Yellow
+    Yellow => Red
+}
+
+test("compiler verifies every variant without wildcard", fn() => {
+    expect(nextLight(Red), Green)
+    expect(nextLight(Green), Yellow)
+    expect(nextLight(Yellow), Red)
+})

@@ -1,0 +1,6 @@
+fn square_sum(a : Int, b : Int) : Int / {} =
+  -- Empty effect row {} forbids IO or mutable effects statically
+  a * a + b * b
+
+fn main() : Unit =
+  println(show_int(square_sum(3, 4)))

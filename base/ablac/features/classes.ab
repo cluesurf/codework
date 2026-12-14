@@ -1,0 +1,14 @@
+class BankAccount(val owner: string, var balance: int) {
+    fun deposit(amount: int): int {
+        balance += amount
+        return balance
+    }
+}
+
+fun main: int {
+    val ada = BankAccount("Ada", 100)
+    val grace = BankAccount("Grace", 100)
+    val updated = ada.deposit(50)
+    print("$updated ${grace.balance}")
+    return 0
+}

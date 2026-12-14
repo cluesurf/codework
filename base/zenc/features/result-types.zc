@@ -1,0 +1,20 @@
+import "std/result.zc"
+include <stdlib.h>
+
+fn parse_port(text: string) -> Result<int, string> {
+    let end: *char = null;
+    let value = strtol(text, &end, 10) as int;
+    if end == text || *end != '\0' {
+        return Result<int, string>::Err("not an integer");
+    }
+    if value < 1 || value > 65535 {
+        return Result<int, string>::Err("port out of range");
+    }
+    return Result<int, string>::Ok(value);
+}
+
+test "parse_port yields Ok or Err" {
+    expect(parse_port("8080").is_ok(), "8080 succeeds");
+    expect(parse_port("0").is_err(), "0 fails");
+    expect(parse_port("abc").is_err(), "abc fails");
+}

@@ -1,0 +1,15 @@
+type ScopeGuard =
+    name: String
+    log: !Vec String
+
+impl Drop ScopeGuard with
+    drop guard = guard.log.push ("drop:" ++ guard.name)
+
+main () =
+    mut log: Vec String = []
+    outer = ScopeGuard "outer" !log
+    inner_block =
+        inner = ScopeGuard "inner" !log
+        ()
+    drop outer
+    print log

@@ -1,0 +1,8 @@
+let $money := function($amount as xs:decimal) as xs:decimal {
+  if ($amount >= 0.00 and $amount <= 1000.00) then round($amount, 2)
+  else error(xs:QName('err:RANGE'), 'Money out of range')
+}
+return map {
+  'sum': $money(12.50) + $money(3.75),
+  'doubled': $money(10.00) * 2
+}

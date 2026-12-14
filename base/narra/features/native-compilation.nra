@@ -1,0 +1,6 @@
+// Compile directly to a standalone native binary:
+//   narrac build hello.nra -o hello && ./hello
+export function run(args: Array<string>): int uses io {
+  print("Hello, Ada!")
+  return 0
+}

@@ -1,0 +1,14 @@
+fn computePipeline() -> Int {
+    worker workerA {
+        send(workerB, 21);
+    }
+    worker workerB -> Int {
+        let value: Int = receive(workerA);
+        return value * 2;
+    }
+    return await workerB;
+}
+
+fn main() {
+    assert(computePipeline() == 42);
+}

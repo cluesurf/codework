@@ -1,0 +1,12 @@
+Chapter: LinearFiles
+
+  linear FileHandle = record
+    fd : Integer
+
+  close-handle : linear FileHandle -> [FileSystem] Nothing
+  close-handle (handle) =
+    sys-close handle.fd
+
+  use-file : linear FileHandle -> [FileSystem] Nothing
+  use-file (handle) =
+    close-handle handle

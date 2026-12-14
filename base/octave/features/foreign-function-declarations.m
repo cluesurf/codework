@@ -1,0 +1,13 @@
+src = [
+  "#include <octave/oct.h>\n" ...
+  "#include <stdlib.h>\n" ...
+  "DEFUN_DLD(c_abs, args, , \"libc abs\") {\n" ...
+  "  return octave_value(abs(args(0).int_value()));\n" ...
+  "}\n"
+];
+fid = fopen("c_abs.cc", "w");
+fputs(fid, src);
+fclose(fid);
+mkoctfile("c_abs.cc");
+autoload("c_abs", fullfile(pwd(), "c_abs.oct"));
+printf("%d %d\n", c_abs(-42), c_abs(17));

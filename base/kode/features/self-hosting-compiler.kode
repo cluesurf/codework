@@ -1,0 +1,6 @@
+// Bootstrap verification: build stage-2 with stage-1, then stage-3 with stage-2.
+fn sameDigest(stageTwoHash: string, stageThreeHash: string) -> bool {
+    return stageTwoHash == stageThreeHash
+}
+
+print(sameDigest("sha256:fixed", "sha256:fixed"))

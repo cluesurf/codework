@@ -1,0 +1,16 @@
+// swordls reports hover signature `func greet(*mem.Allocator, string) !string` and definition span
+import "std/fmt"
+import "std/io"
+import "std/mem"
+
+func greet(alloc *mem.Allocator, name string) !string {
+    return fmt.Sprintf(alloc, "Hello, {}!", name)
+}
+
+func main() !int {
+    mut backing := [128]u8{}
+    mut arena := mem.NewArena(backing[..])
+    msg := try greet(&arena, "Ada")
+    try io.Printf("{}\n", msg)
+    return 0
+}

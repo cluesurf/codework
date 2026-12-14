@@ -1,0 +1,7 @@
+(set-info :host "localhost")
+(set-info :port 8080)
+(set-logic QF_SLIA)
+(declare-const port Int)
+(assert (! (= port 8080) :named config_port :host "localhost" :port 8080))
+(check-sat)
+(get-value (port))

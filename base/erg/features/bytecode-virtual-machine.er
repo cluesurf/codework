@@ -1,0 +1,6 @@
+# Compiles to CPython `.pyc` bytecode via `erg --compile hello.er`
+# and runs on the Python bytecode virtual machine.
+hello!() =
+    print! "Hello, Ada!"
+
+hello!()

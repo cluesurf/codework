@@ -1,0 +1,11 @@
+import "std/io"
+
+func main() !int {
+    mut total := 0
+    for step in 1..6 {
+        value := step * 2
+        total = total + value
+    }
+    try io.Printf("{}\n", total)
+    return 0
+}

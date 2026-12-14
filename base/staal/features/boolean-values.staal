@@ -1,0 +1,8 @@
+// Bool is distinct from Int; passing 1 where Bool is expected fails check (E101)
+fn main() -> (Bool, Bool) {
+    let is_ready = true
+    let has_error = false
+    let ok = is_ready and not has_error
+    let blocked = not is_ready or has_error
+    return (ok, blocked)
+}

@@ -1,0 +1,16 @@
+interface File {
+  def readLine(): String
+}
+
+def withFile[R] { body: {File} => R }: R = {
+  def handle = new File {
+    def readLine() = "header"
+  }
+  body { handle }
+}
+
+def main() = {
+  val line = withFile { {file} => file.readLine() }
+  // Returning `box { () => file.readLine() }` is rejected by capture checking.
+  println(line)
+}

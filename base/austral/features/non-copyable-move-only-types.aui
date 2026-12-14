@@ -1,0 +1,18 @@
+-- Linear FileHandle transfers ownership once and forbids reusing moved handles
+module body MoveOnly is
+    record FileHandle: Linear is
+        fd: Int32;
+    end;
+
+    function closeHandle(h: FileHandle): Int32 is
+        let { fd: Int32 } := h;
+        return fd;
+    end;
+
+    function demo(): Int32 is
+        let handle1: FileHandle := FileHandle(fd => 4);
+        let handle2: FileHandle := handle1;
+        -- closeHandle(handle1); -- compile error: handle1 was already moved
+        return closeHandle(handle2);
+    end;
+end module body.

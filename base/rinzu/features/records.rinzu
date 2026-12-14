@@ -1,0 +1,10 @@
+type Book = { title: String, pages: Int };
+
+fn summarize(book: Book) -> String {
+    return f"{book.title} ({book.pages} pages)";
+}
+
+fn main() {
+    let sicp = Book(title: "SICP", pages: 657);
+    assert(summarize(sicp) == "SICP (657 pages)");
+}

@@ -1,0 +1,8 @@
+// Project manifest `ant.json`:
+//   { "name": "hello-demo", "version": "0.1.0" }
+// Build and run with: ant run .
+export func packageBanner(): string {
+  "hello-demo ready"
+}
+
+println(packageBanner())

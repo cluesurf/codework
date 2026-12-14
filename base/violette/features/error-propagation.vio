@@ -1,0 +1,19 @@
+func parse_port(raw: String) -> Result<Int, String> {
+    let port = raw.parse_int()?
+    if port < 1 || port > 65535 {
+        return Fail("port out of range")
+    }
+    return Ok(port)
+}
+
+func check_privileged(port: Int) -> Result<Int, String> {
+    if port < 1024 {
+        return Fail("privileged port")
+    }
+    return Ok(port)
+}
+
+func validate_port(raw: String) -> Result<Int, String> {
+    let port = parse_port(raw)?
+    return check_privileged(port)
+}

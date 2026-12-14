@@ -1,0 +1,5 @@
+let $left := map { 'tag': 'Node', 'name': 'a', 'items': [1, 2] },
+    $right := map { 'tag': 'Node', 'name': 'a', 'items': [1, 2] }
+return map {
+  'equal': deep-equal($left, $right)
+}

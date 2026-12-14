@@ -1,0 +1,13 @@
+(defun parse-positive (text)
+  (let ((value (string->number text)))
+    (when (<= value 0)
+      (error "expected positive integer"))
+    value))
+
+(defun parse-or-zero (text)
+  (try
+    (parse-positive text)
+    (catch err 0)))
+
+(echo (parse-or-zero "-4"))
+(echo (parse-or-zero "12"))

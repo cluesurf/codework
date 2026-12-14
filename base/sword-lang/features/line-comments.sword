@@ -1,0 +1,11 @@
+import "std/io"
+
+// Return twice the provided integer value.
+func doubleValue(n int) int {
+    return 2 * n // multiply input by 2
+}
+
+func main() !int {
+    try io.Printf("{}\n", doubleValue(21))
+    return 0
+}

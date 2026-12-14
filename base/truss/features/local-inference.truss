@@ -1,0 +1,10 @@
+function summarize() -> UInt64 {
+    let count = 42
+    let scores = [1.5, 2.5]
+    count + scores.len
+}
+
+function main() -> Int32 {
+    assert(summarize() == 44)
+    0
+}

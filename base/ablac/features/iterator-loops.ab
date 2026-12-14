@@ -1,0 +1,9 @@
+fun main: int {
+    val words = ["ant", "bear", "cat"]
+    var totalLength = 0
+    for (word in words) {
+        totalLength += word.length
+    }
+    print("$totalLength")
+    return 0
+}

@@ -1,0 +1,14 @@
+function sumSlice(values: Array<int>): int {
+  let total = 0
+  for (const item of values) {
+    total = total + item
+  }
+  return total
+}
+
+export function updateAfterRead(): (int, int) uses alloc {
+  let numbers = [2, 4, 6]
+  const before = sumSlice(numbers)
+  numbers.push(8)
+  return (before, numbers.length) // (12, 4), freed deterministically via Perceus RC
+}

@@ -1,0 +1,5 @@
+applyTwice(fn, value)
+  return fn(fn(value))
+
+.result
+  --value applyTwice(@(x) { x + 3 }, 4)

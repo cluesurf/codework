@@ -1,0 +1,12 @@
+module Lifecycle
+
+public trackBuffer : Unit -> List String / { State }
+let trackBuffer () =
+  let log = Ref.new []
+  let run () =
+    let first = TrackedBuffer.withDrop "alpha" (fun name -> Ref.set log (name :: Ref.get log))
+    let second = first // RC = 2
+    let _ = drop first // RC = 1; buffer stays alive via second
+    TrackedBuffer.label second
+  let _ = run () // second leaves scope -> RC = 0; drop hook runs immediately
+  Ref.get log

@@ -1,0 +1,20 @@
+mod HEAP-TRACE is
+  protecting STRING .
+  sorts Ref Node Heap .
+  subsort Node < Heap .
+  op empty : -> Heap [ctor] .
+  op __ : Heap Heap -> Heap [ctor assoc comm id: empty] .
+  ops head mid tail orphA orphB null : -> Ref [ctor] .
+  op node : Ref String Ref -> Node [ctor] .
+  op live : Ref Heap -> Bool .
+  vars R1 R2 Target : Ref .
+  var V : String .
+  var H : Heap .
+  eq live(Target, node(Target, V, R2) H) = true .
+  eq live(R1, node(R1, V, R2) H) = live(R2, H) [owise] .
+  eq live(R1, H) = false [owise] .
+endm
+
+red live(head,
+  node(head, "head", mid) node(mid, "middle", tail) node(tail, "tail", null)
+  node(orphA, "a", orphB) node(orphB, "b", orphA)) .

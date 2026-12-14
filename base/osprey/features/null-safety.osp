@@ -1,0 +1,16 @@
+type Option<T> = Some(T) | None
+
+fn findCity(code: string) -> Option<string> = match code {
+    "BKY" => Some("Berkeley")
+    _ => None
+}
+
+fn resolveCity(code: string) -> string = match findCity(code) {
+    Some(city) => city
+    None => "unknown"
+}
+
+test("optional lookup requires handling missing case", fn() => {
+    expect(resolveCity("BKY"), "Berkeley")
+    expect(resolveCity("ZZZ"), "unknown")
+})

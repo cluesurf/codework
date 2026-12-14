@@ -1,0 +1,9 @@
+Begin
+   Boolean Procedure Divides(A, B); Integer A, B;
+      Divides := (Mod(B, A) = 0);
+
+   Boolean Result;
+   Result := Divides(3, 12) And ((12 // 3) = 4);
+   If Result Then OutText("true") Else OutText("false");
+   OutImage;
+End;

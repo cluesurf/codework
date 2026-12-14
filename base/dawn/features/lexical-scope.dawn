@@ -1,0 +1,9 @@
+let base = 10
+
+pub fn addBase(x: Int) -> Int =
+  x + base
+
+pub fn caller() -> Int = {
+  let base = 100
+  addBase(5)
+}

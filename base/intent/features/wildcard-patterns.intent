@@ -1,0 +1,13 @@
+module wildcards version "1.0.0";
+
+entity Triple {
+    field first: Int;
+    field second: Int;
+    field third: Int;
+}
+
+function middle(triple: Triple) returns Int {
+    return match triple {
+        Triple(_, y, _) => y
+    };
+}

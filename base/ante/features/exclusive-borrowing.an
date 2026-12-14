@@ -1,0 +1,7 @@
+append_value (list: !Vec I32) (value: I32) : Unit =
+    list.push value
+
+main () =
+    mut nums = [1, 2, 3]
+    append_value !nums 9
+    print nums

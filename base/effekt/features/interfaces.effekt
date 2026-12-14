@@ -1,0 +1,14 @@
+interface Greeter {
+  def greet(name: String): String
+}
+
+def friendlyGreeter(): Greeter at {} = new Greeter {
+  def greet(name: String) = "Hello, ${name}!"
+}
+
+def welcome(name: String) { g: Greeter }: String = g.greet(name)
+
+def main() = {
+  val g = friendlyGreeter()
+  println(welcome("Ada") { g })
+}

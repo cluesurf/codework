@@ -1,0 +1,6 @@
+; Comprehension over 1..10 keeping even integers and squaring each element
+fn evenSquares () -> Arr i64 _
+  = [x * x | x in 1..11, x % 2 == 0]
+
+; Evaluates to [4, 16, 36, 64, 100]
+fn countMatches () -> i64 = len(evenSquares())

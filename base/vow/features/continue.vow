@@ -1,0 +1,16 @@
+module PositiveSum
+
+fn sum_positives() -> i64 {
+    let items: [i64; 5] = [3, -1, 4, -2, 5];
+    let mut total: i64 = 0;
+    let mut i: i64 = 0;
+    while i < 5 {
+        let value: i64 = items[i];
+        i = i + 1;
+        if value < 0 {
+            continue;
+        }
+        total = total + value;
+    }
+    total
+}

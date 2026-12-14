@@ -1,0 +1,10 @@
+use System.Runtime.InteropServices
+
+class WidthDemo
+    def main is shared
+        small as int8 = 127
+        port as uint16 = 65535
+        counter as int64 = 1000000000000
+        assert Marshal.sizeOf(small) == 1
+        assert Marshal.sizeOf(port) == 2
+        assert Marshal.sizeOf(counter) == 8

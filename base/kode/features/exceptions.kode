@@ -1,0 +1,18 @@
+fn parsePositive(text: string) -> int {
+    value = parse_int(text)
+    if value <= 0 {
+        throw "expected positive integer, got ${text}"
+    }
+    return value
+}
+
+fn parseOrZero(text: string) -> int {
+    try {
+        return parsePositive(text)
+    } catch _ {
+        return 0
+    }
+}
+
+print(parseOrZero("-4"))
+print(parseOrZero("12"))

@@ -1,0 +1,15 @@
+BEGIN
+  PROC sum non zero = ([]INT items) INT:
+  BEGIN
+    INT total := 0;
+    FOR i FROM LWB items TO UPB items DO
+      IF items[i] = 0 THEN
+        SKIP
+      ELSE
+        total +:= items[i]
+      FI
+    OD;
+    total
+  END;
+  print((sum non zero((4, 0, 7, 0, 9)), newline))
+END

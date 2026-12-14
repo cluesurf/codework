@@ -1,0 +1,10 @@
+module search {
+    pub fn first_even(nums: Vec<i64>) -> i64 {
+        for n in nums {
+            if n % 2 == 0 {
+                return n
+            }
+        }
+        return -1
+    }
+}

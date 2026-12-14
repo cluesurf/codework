@@ -1,0 +1,22 @@
+package demo;
+
+class Animal {
+    public String sound() { return "..."; }
+}
+
+class Dog extends Animal {
+    @Override public String sound() { return "woof"; }
+}
+
+class Cat extends Animal {
+    @Override public String sound() { return "meow"; }
+}
+
+public class Zoo {
+    public static void main(String[] args) {
+        Animal[] animals = new Animal[] { new Dog(), new Cat() };
+        for (Animal animal : animals) {
+            System.out.println(animal.sound()); // woof, meow
+        }
+    }
+}

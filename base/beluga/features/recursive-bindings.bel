@@ -1,0 +1,17 @@
+LF nat : type = | z : nat | s : nat -> nat;
+
+rec add : [ |- nat] -> [ |- nat] -> [ |- nat] =
+fn x, y => case x of
+  | [ |- z] => y
+  | [ |- s N] => let [ |- R] = add [ |- N] y in [ |- s R];
+
+rec mul : [ |- nat] -> [ |- nat] -> [ |- nat] =
+fn x, y => case x of
+  | [ |- z] => [ |- z]
+  | [ |- s N] => add y (mul [ |- N] y);
+
+rec factorial : [ |- nat] -> [ |- nat] =
+/ total n (factorial n) /
+fn n => case n of
+  | [ |- z] => [ |- s z]
+  | [ |- s N] => mul [ |- s N] (factorial [ |- N]);

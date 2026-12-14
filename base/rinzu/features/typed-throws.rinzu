@@ -1,0 +1,19 @@
+enum PortError { Empty, OutOfRange }
+
+fn parsePort(text: String) throws(PortError) -> Int {
+    if (text.length() == 0) { throw PortError.Empty; }
+    let value = Int.parseOr(text, -1);
+    if (value < 1 || value > 65535) { throw PortError.OutOfRange; }
+    return value;
+}
+
+fn describePort(text: String) -> String {
+    try {
+        return f"ok:{parsePort(text)}";
+    } catch (err: PortError) {
+        match err {
+            PortError.Empty => return "empty";
+            PortError.OutOfRange => return "out_of_range";
+        }
+    }
+}

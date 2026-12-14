@@ -1,0 +1,12 @@
+base class Shape {
+  children =
+  | Circle(radius: Float)
+  | Rectangle(width: Float, height: Float)
+}
+
+fun area(shape: Shape): Float {
+  shape match {
+  | Circle(radius) -> 3.141592653589793 * radius * radius
+  | Rectangle(width, height) -> width * height
+  }
+}

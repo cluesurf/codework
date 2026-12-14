@@ -1,0 +1,6 @@
+// Embedded in C via Toy_initInterpreter(&interp), Toy_runInterpreter(&interp, bc, len), Toy_freeInterpreter(&interp).
+fn compute() {
+    return 6 * 7;
+}
+
+print compute();

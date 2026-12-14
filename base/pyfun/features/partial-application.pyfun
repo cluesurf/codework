@@ -1,0 +1,5 @@
+let pure formatTag prefix text =
+  f"{prefix}{text}"
+
+let infoLog = formatTag "[info] "
+print (infoLog "ready")

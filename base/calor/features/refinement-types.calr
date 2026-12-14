@@ -1,0 +1,10 @@
+module Refinements
+  type NonZero = int | (# != 0)
+
+  func Divide public (int:n, NonZero:d) -> int
+    !
+    return n / d
+
+  func Demo public () -> int
+    !
+    return Divide(20, 4)

@@ -1,0 +1,10 @@
+module Pipeline
+
+let addOne x = x + 1
+let square x = x * x
+
+public runPipeline : Int -> Int
+let runPipeline start =
+  let ops : List (Int -> Int) = [addOne, square]
+  List.fold (fun acc f -> f acc) start ops
+example: runPipeline 3 = 16

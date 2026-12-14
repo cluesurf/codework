@@ -1,0 +1,6 @@
+var greeting = "Hello, \"world\"\n"
+var hasQuotedWord = String.contains(greeting, "\"world\"")
+var endsWithNewline = String.endsWith(greeting, "\n")
+
+println("${hasQuotedWord} ${endsWithNewline}") // true true
+println(String.length(greeting)) // 15

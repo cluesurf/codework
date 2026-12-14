@@ -1,0 +1,8 @@
+module Properties
+
+public reverse : List 'a -> List 'a
+let reverse xs =
+  List.fold (fun acc x -> x :: acc) [] xs
+
+// Verified by `fai test` across 100 generated lists with automatic shrinking.
+forall xs: reverse (reverse xs) = xs

@@ -1,0 +1,10 @@
+Chapter: Pipeline
+
+  add-one : Integer -> Integer
+  add-one (x) = x + 1
+
+  square : Integer -> Integer
+  square (x) = x * x
+
+  ops : List (Integer -> Integer) = [add-one, square]
+  result : Integer = fold (\val -> \fn -> fn val) 3 ops

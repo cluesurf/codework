@@ -1,0 +1,10 @@
+тривала дія loadName(name текст) текст
+  вернути name
+кінець
+
+тривала дія fetchGreeting(name текст) текст
+  resolved = чекати loadName(name)
+  вернути "Hello, %(resolved)!"
+кінець
+
+друк(чекати fetchGreeting("Ada"))

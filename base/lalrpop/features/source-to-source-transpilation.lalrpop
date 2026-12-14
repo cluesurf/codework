@@ -1,0 +1,7 @@
+// LALRPOP transpiles this `.lalrpop` grammar into a readable `.rs` Rust module
+// exposing `GreetParser::new().parse("greet Ada") -> Ok("Hello, Ada!")`.
+grammar;
+
+pub Greet: String = {
+    "greet" <name:r"[A-Za-z]+"> => format!("Hello, {}!", name),
+};

@@ -1,0 +1,18 @@
+// Bounds-checked read-only view before mutating the owned list
+using System.Collections.Generic;
+using System.Console;
+
+module MemorySafety {
+  SumSlice(view : IReadOnlyList[int]) : int {
+    mutable total = 0;
+    foreach (x in view) total += x;
+    total
+  }
+
+  Main() : void {
+    def items = List([2, 4, 6]);
+    def total = SumSlice(items.AsReadOnly());
+    items.Add(8);
+    WriteLine($"sum=$(total) len=$(items.Count)");
+  }
+}

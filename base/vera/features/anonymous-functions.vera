@@ -1,0 +1,18 @@
+public fn make_adder(@Int -> @Fn(@Int -> @Int) effects(pure))
+  requires(true)
+  ensures(true)
+  effects(pure)
+{
+  fn(@Int -> @Int) effects(pure) {
+    @Int.0 + @Int.1
+  }
+}
+
+public fn demo(@Unit -> @Int)
+  requires(true)
+  ensures(@Int.result == 12)
+  effects(pure)
+{
+  let @Fn(@Int -> @Int) effects(pure) = make_adder(5);
+  @Fn(@Int -> @Int) effects(pure).0(7)
+}

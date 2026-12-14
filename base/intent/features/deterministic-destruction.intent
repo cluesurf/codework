@@ -1,0 +1,17 @@
+module guards version "1.0.0";
+
+entity ScopeGuard {
+    field name: String;
+    field log: &mut Array<String>;
+
+    destructor() {
+        self.log.push("drop:" + self.name);
+    }
+}
+
+function runScopes(log: &mut Array<String>) returns Void {
+    let outer: ScopeGuard = ScopeGuard("outer", log);
+    {
+        let inner: ScopeGuard = ScopeGuard("inner", log);
+    }
+}

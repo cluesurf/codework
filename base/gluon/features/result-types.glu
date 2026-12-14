@@ -1,0 +1,13 @@
+let int = import! std.int
+let { Result } = import! std.result
+
+let parse_port text : String -> Result String Int =
+    match int.parse text with
+    | Ok port ->
+        if port >= 1 && port <= 65535 then
+            Ok port
+        else
+            Err "port out of range"
+    | Err _ -> Err "invalid integer"
+
+(parse_port "8080", parse_port "0", parse_port "abc")

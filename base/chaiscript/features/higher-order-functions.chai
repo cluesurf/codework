@@ -1,0 +1,5 @@
+def applyTwice(fn, value) {
+    return fn(fn(value))
+}
+
+var result = applyTwice(fun(x) { return x + 3 }, 4)

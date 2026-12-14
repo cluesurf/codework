@@ -1,0 +1,7 @@
+class InvoiceMath
+    def lineTotal(unitPrice as int, quantity as int) as int is shared
+        return unitPrice * quantity
+
+    test
+        total as int = .lineTotal(15, 3)
+        assert total == 45

@@ -1,0 +1,15 @@
+fn find_nick(id: Int) {
+  if id == 1 { "ada" } else { null }
+}
+
+fn nick_length(id: Int) -> Int {
+  let nick = find_nick(id)
+  if nick == null {
+    0
+  } else {
+    len(nick)
+  }
+}
+
+print(nick_length(1))
+print(nick_length(9))

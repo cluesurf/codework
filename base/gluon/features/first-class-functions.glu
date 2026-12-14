@@ -1,0 +1,8 @@
+let { foldl } = import! std.foldable
+let { ? } = import! std.array
+
+let add_one x : Int -> Int = x + 1
+let square x : Int -> Int = x * x
+
+let ops : Array (Int -> Int) = [add_one, square]
+foldl (\acc fn -> fn acc) 3 ops

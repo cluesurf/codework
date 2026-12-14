@@ -1,0 +1,11 @@
+// Embedded inside a Go host via ant-lang.org/ant:
+//   vm := ant.New()
+//   defer vm.Close()
+//   val, _ := vm.Eval("6 * 7") // int(42)
+func evaluateEmbedded(): int {
+  var left = 6
+  var right = 7
+  left * right
+}
+
+println(evaluateEmbedded()) // 42

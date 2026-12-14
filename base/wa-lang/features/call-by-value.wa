@@ -1,0 +1,10 @@
+func addTenLocally(amount: i32) => i32 {
+    amount = amount + 10
+    return amount
+}
+
+func main {
+    price := 50
+    updated := addTenLocally(price)
+    println(updated, price)
+}

@@ -1,0 +1,5 @@
+(: XPath uses $ for variable bindings, @ for XML attributes, and ? for map/array lookups :)
+let $count := 2,
+    $scores := [10, 20],
+    $meta := map { 'active': 1 }
+return $count + array:size($scores)

@@ -1,0 +1,14 @@
+MODULE BitwiseOps;
+IMPORT Out;
+VAR
+  maskA, maskB, bitAnd, bitOr, bitXor, bitNotA: SET;
+BEGIN
+  maskA := {2, 3}; (* 0b1100 = 12 *)
+  maskB := {1, 3}; (* 0b1010 = 10 *)
+  bitAnd := maskA * maskB;
+  bitOr := maskA + maskB;
+  bitXor := maskA / maskB;
+  bitNotA := {0..3} - maskA;
+  Out.Int(ORD(bitAnd), 0); Out.Char(' '); Out.Int(ORD(bitOr), 0); Out.Char(' ');
+  Out.Int(ORD(bitXor), 0); Out.Char(' '); Out.Int(ORD(bitNotA), 0); Out.Ln
+END BitwiseOps.

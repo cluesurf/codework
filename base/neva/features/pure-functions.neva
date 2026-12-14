@@ -1,0 +1,12 @@
+// Pure component: no I/O or global state ports are wired, ensuring referential transparency.
+def SquareSum(a int, b int) (res int) {
+	sqA Mul<int>
+	sqB Mul<int>
+	sum Add<int>
+	---
+	:a -> [sqA:left, sqA:right]
+	:b -> [sqB:left, sqB:right]
+	sqA -> sum:left
+	sqB -> sum:right
+	sum -> :res
+}

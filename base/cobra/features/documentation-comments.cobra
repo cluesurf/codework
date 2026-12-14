@@ -1,0 +1,11 @@
+class MathTools
+    def double(n as int) as int is shared
+        """
+        Doubles the given integer.
+        Parameter n: integer input value.
+        Returns: twice the input value.
+        """
+        return n * 2
+
+    test
+        assert .double(6) == 12

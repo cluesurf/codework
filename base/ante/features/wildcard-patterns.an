@@ -1,0 +1,6 @@
+middle (triple: (a, b, c)) : b =
+    match triple
+    | (_, y, _) -> y
+
+main () =
+    print (middle (10, "center", 30))

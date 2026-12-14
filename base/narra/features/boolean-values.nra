@@ -1,0 +1,8 @@
+export function checkFlags(): (bool, bool) {
+  const isReady: bool = true
+  const hasError: bool = false
+  const canProceed = isReady && !hasError
+  const failed = !isReady || hasError
+  // Using integer 1 where a bool is required is rejected at compile time
+  return (canProceed, failed) // (true, false)
+}

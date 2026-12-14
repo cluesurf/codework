@@ -1,0 +1,9 @@
+// Checked by stylelint with stylelint-config-standard-scss / sass rules.
+@function check-flag($flag)
+  $temp: 5
+  @if $flag == true
+    @return "active"
+  @return "idle"
+
+.status::after
+  content: check-flag(true)

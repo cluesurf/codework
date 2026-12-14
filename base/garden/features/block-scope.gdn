@@ -1,0 +1,13 @@
+fun scoped_totals(): (Int, Int) {
+    let total = 10
+    let inner_total = {
+        let total = 25
+        total
+    }
+    (inner_total, total)
+}
+
+fun main(_args: List<String>) {
+    let (inner, outer) = scoped_totals()
+    println(inner.string() ^ ", " ^ outer.string())
+}

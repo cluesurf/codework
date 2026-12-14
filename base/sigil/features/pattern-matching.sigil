@@ -1,0 +1,13 @@
+fn classify_score(score: Int) -> String
+  intent "Classify a numeric exam score into a tier label"
+  requires score >= 0 && score <= 100
+  ensures !result.is_empty()
+  effects none
+{
+  match score {
+    100 => return "perfect",
+    80..=99 => return "strong",
+    60..=79 => return "passing",
+    _ => return "retry",
+  }
+}

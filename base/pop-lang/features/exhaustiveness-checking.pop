@@ -1,0 +1,16 @@
+namespace Demo.Traffic
+
+public enum TrafficLight
+    Red
+    Yellow
+    Green
+end
+
+public function nextLight(light: TrafficLight): TrafficLight
+    -- Omitting any variant triggers a compile-time exhaustiveness error
+    match light
+    when TrafficLight.Red then return TrafficLight.Green
+    when TrafficLight.Green then return TrafficLight.Yellow
+    when TrafficLight.Yellow then return TrafficLight.Red
+    end
+end

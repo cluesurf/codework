@@ -1,0 +1,20 @@
+import "std/io"
+import "std/mem"
+
+func main() !int {
+    mut sys := mem.NewSystem()
+    mut block := mem.Alloc[int](&sys, 4) orelse return error.OutOfMemory
+    block[0] = 5
+    block[1] = 10
+    block[2] = 15
+    block[3] = 20
+    mut sum := 0
+    for n in block { sum = sum + n }
+    mut handle := ?[]int(block)
+    if slice := handle {
+        mem.Free(&sys, slice)
+        handle = nil
+    }
+    try io.Printf("{}\n", sum)
+    return 0
+}

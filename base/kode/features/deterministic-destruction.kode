@@ -1,0 +1,17 @@
+class ScopeGuard {
+    name: string
+    log: string[]
+
+    deinit {
+        self.log.push("drop:${self.name}")
+    }
+}
+
+events: string[] = []
+{
+    outer = ScopeGuard(name: "outer", log: events)
+    {
+        inner = ScopeGuard(name: "inner", log: events)
+    }
+}
+print(events)

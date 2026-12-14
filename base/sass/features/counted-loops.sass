@@ -1,0 +1,8 @@
+@function sum-of-squares()
+  $sum: 0
+  @for $i from 1 through 5
+    $sum: $sum + $i * $i
+  @return $sum
+
+.squares
+  --total: #{sum-of-squares()}

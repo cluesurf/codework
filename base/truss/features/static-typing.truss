@@ -1,0 +1,13 @@
+function lineTotal(unitPrice: Int64, quantity: Int64) -> Int64
+    ensures result == unitPrice * quantity
+    terminates
+{
+    unitPrice * quantity
+}
+
+function main() -> Int32 {
+    let total: Int64 = lineTotal(15, 3)
+    // lineTotal("15", 3) // compile error: expected Int64, found String
+    assert(total == 45)
+    0
+}

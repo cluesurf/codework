@@ -1,0 +1,11 @@
+struct Book {
+    Str title;
+    Int pages;
+}
+
+sub format_book(Book $book) {
+    return "$book.title ($book.pages pages)";
+}
+
+my $book = Book(title => "SICP", pages => 657);
+say format_book($book);

@@ -1,0 +1,12 @@
+find_city(code: Str): Str or NoneType =
+    match code:
+        "BKY" -> "Berkeley"
+        _ -> None
+
+resolve_city(code: Str): Str =
+    match find_city(code):
+        (city: Str) -> city
+        None -> "unknown"
+
+assert resolve_city("BKY") == "Berkeley"
+assert resolve_city("ZZZ") == "unknown"

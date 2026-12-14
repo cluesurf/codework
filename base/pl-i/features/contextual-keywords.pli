@@ -1,0 +1,7 @@
+CTX_KW: PROCEDURE OPTIONS(MAIN);
+  /* PL/I has no reserved words: GET is both a statement keyword and variable */
+  DECLARE GET FIXED BINARY(31) INIT(0);
+  GET LIST(GET);
+  GET = GET + 1;
+  PUT SKIP LIST(GET);
+END CTX_KW;

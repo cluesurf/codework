@@ -1,0 +1,14 @@
+MACHINE ScoreMap
+VARIABLES scores
+INVARIANTS
+  inv1: scores ∈ STRING ⇸ ℤ
+EVENTS
+  INITIALISATION
+    begin
+      scores := {"ada" ↦ 95, "lin" ↦ 88, "sam" ↦ 91}
+    end
+  event updateLin
+    then
+      scores := scores  {"lin" ↦ 92}
+    end
+END

@@ -1,0 +1,14 @@
+module math.doubled;
+
+fn sum_doubled() -> Int {
+    let numbers = [1, 2, 3];
+    let mut total = 0;
+    for value in numbers {
+        total = total + value * 2;
+    }
+    total
+}
+
+fn main() -> Int {
+    sum_doubled()
+}

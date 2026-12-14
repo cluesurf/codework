@@ -1,0 +1,9 @@
+using System.Collections.Generic
+
+module ClrInterop
+  func SharedListSize public () -> int
+    ! mut
+    let items = List<string>()
+    items.Add("alpha")
+    items.Add("beta")
+    return items.Count

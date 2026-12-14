@@ -1,0 +1,22 @@
+package demo;
+
+class Account {
+    public final int id;
+    public Account(int id) { this.id = id; }
+}
+
+class Customer {
+    public final int id;
+    public Customer(int id) { this.id = id; }
+}
+
+public class Billing {
+    public static int closeAccount(Account account) {
+        return account.id;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(closeAccount(new Account(1))); // 1
+        // closeAccount(new Customer(1)); // compile error: incompatible types
+    }
+}

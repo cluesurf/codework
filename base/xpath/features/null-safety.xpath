@@ -1,0 +1,7 @@
+let $findCity := function($code as xs:string) as xs:string? {
+      if ($code eq 'BKY') then 'Berkeley' else ()
+    },
+    $resolveCity := function($code as xs:string) as xs:string {
+      ($findCity($code), 'unknown')[1]
+    }
+return ($resolveCity('BKY'), $resolveCity('ZZZ'))

@@ -1,0 +1,13 @@
+Begin
+   Class Node(Val); Integer Val;
+   Begin
+      Boolean Procedure SameValue(Other); Ref(Node) Other;
+         SameValue := (Other =/= None) And Then (Val = Other.Val);
+   End;
+
+   Ref(Node) First, Second, Same;
+   First :- New Node(1); Second :- New Node(1); Same :- First;
+   If First.SameValue(Second) And (First == Same) And (First =/= Second) Then
+      OutText("ok");
+   OutImage;
+End;

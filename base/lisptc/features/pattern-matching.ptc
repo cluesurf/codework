@@ -1,0 +1,8 @@
+(defun classify-score (score)
+  (cond
+    ((= score 100) "perfect")
+    ((and (>= score 80) (<= score 99)) "strong")
+    ((and (>= score 60) (<= score 79)) "passing")
+    (t "retry")))
+
+(echo (mapcar classify-score (list 100 88 65 42)))

@@ -1,0 +1,13 @@
+fmod INT-LIST is
+  protecting INT .
+  sort IntList .
+  op empty : -> IntList [ctor] .
+  op cons : Int IntList -> IntList [ctor] .
+  op sumList : IntList -> Int .
+  var H : Int .
+  var T : IntList .
+  eq sumList(empty) = 0 .
+  eq sumList(cons(H, T)) = H + sumList(T) .
+endfm
+
+red sumList(cons(1, cons(2, cons(3, empty)))) .

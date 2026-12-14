@@ -1,0 +1,13 @@
+import "std/vec.zc"
+
+fn run_with_trace(trace: *Vec<string>) {
+    trace.push("open");
+    defer trace.push("close");
+    trace.push("work");
+}
+
+test "defer runs automatically at scope exit" {
+    let trace = Vec<string>::new();
+    run_with_trace(&trace);
+    expect(trace.len() == 3, "open, work, close recorded in order");
+}

@@ -1,0 +1,8 @@
+module contracts.post;
+
+@id("contracts.abs_val")
+fn abs_val(x: i64) -> i64
+    ensures result >= 0 && (result == x || result == -x)
+{
+    if x < 0 { -x } else { x }
+}

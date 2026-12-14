@@ -1,0 +1,6 @@
+fn format_tag(prefix : String, text : String) : String =
+  "{prefix}{text}"
+
+fn main() : Unit =
+  let info_log = fn(text) = format_tag("[info] ", text)
+  println(info_log("ready"))

@@ -1,0 +1,8 @@
+// Emit a self-contained static binary with zero dynamic library dependencies:
+// crown build --static hello.cwn -o hello
+module hello {
+    pub fn main() -> i32 {
+        print("Hello, Ada!\n")
+        return 0
+    }
+}

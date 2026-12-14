@@ -1,0 +1,13 @@
+module first_class version "1.0.0";
+
+function addOne(x: Int) returns Int { return x + 1; }
+function square(x: Int) returns Int { return x * x; }
+
+function runPipeline(start: Int) returns Int {
+    let ops: Array<function(Int) returns Int> = [addOne, square];
+    let mutable value: Int = start;
+    for op in ops {
+        value = op(value);
+    }
+    return value;
+}

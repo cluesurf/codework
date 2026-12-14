@@ -1,0 +1,10 @@
+module booleans version "1.0.0";
+
+function checkFlags() returns Bool {
+    let isReady: Bool = true;
+    let hasError: Bool = false;
+    let canProceed: Bool = isReady && !hasError;
+    let blocked: Bool = !isReady || hasError;
+    assert(canProceed && !blocked);
+    return canProceed;
+}

@@ -1,0 +1,6 @@
+MODULE main
+DEFINE
+  leftShift := 0sd32_3 << 2;
+  arithRight := (-0sd32_16) >> 2;
+  logicRight := unsigned(-0sd32_16) >> 2;
+INVARSPEC leftShift = 0sd32_12 & arithRight = -0sd32_4 & logicRight = 0ud32_1073741820

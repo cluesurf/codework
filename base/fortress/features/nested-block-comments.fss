@@ -1,0 +1,12 @@
+component NestedCommentDemo
+export Executable
+
+activeValue(): ZZ32 = do
+  (* outer comment
+     (* inner disabled expression: 100 + 200 *)
+     still inside outer comment *)
+  42
+end
+
+run() = println(activeValue())
+end

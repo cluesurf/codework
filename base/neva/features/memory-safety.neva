@@ -1,0 +1,18 @@
+import {
+	lists
+	streams
+}
+
+// Neva enforces memory safety via immutable message ownership with no shared mutable state.
+def SumAndAppend(nums list<int>) (sum int, updated list<int>) {
+	fromList streams.FromList<int>
+	reduce Reduce<int, int>{Add<int>}
+	append lists.Push<int>
+	---
+	:nums -> [fromList, append:lst]
+	fromList -> reduce:data
+	0 -> reduce:init
+	reduce -> :sum
+	99 -> append:data
+	append -> :updated
+}

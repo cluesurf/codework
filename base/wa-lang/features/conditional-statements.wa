@@ -1,0 +1,17 @@
+func record_sign(n: i32, log: *[]string) {
+    if n > 0 {
+        *log = append(*log, "pos")
+    } else if n == 0 {
+        *log = append(*log, "zero")
+    } else {
+        *log = append(*log, "neg")
+    }
+}
+
+func main {
+    log := []string{}
+    record_sign(7, &log)
+    record_sign(0, &log)
+    record_sign(-3, &log)
+    println(log[0], log[1], log[2])
+}

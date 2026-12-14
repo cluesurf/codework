@@ -1,0 +1,6 @@
+fn main() {
+    let port: i64 = 8080
+    let next_port: i64 = port + 1
+    // port = 9090 fails to compile because port is immutable
+    print(next_port) // 8081
+}

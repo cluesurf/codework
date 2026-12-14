@@ -1,0 +1,11 @@
+Begin
+   Integer Procedure ApplyTwice(Fn, Val);
+      Integer Procedure Fn; Integer Val;
+      ApplyTwice := Fn(Fn(Val));
+
+   Integer Procedure AddThree(X); Integer X;
+      AddThree := X + 3;
+
+   OutInt(ApplyTwice(AddThree, 4), 0);
+   OutImage;
+End;

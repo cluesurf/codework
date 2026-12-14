@@ -1,0 +1,6 @@
+class StatusFormatter
+    def formatStatus(name as String, unreadCount as int) as String is shared
+        return 'Hello, [name] ([unreadCount] unread)'
+
+    test
+        assert .formatStatus('Ada', 3) == 'Hello, Ada (3 unread)'

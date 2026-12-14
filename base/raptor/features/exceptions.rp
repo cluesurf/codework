@@ -1,0 +1,16 @@
+sub parse_positive($text) {
+    my $value = int($text);
+    die "expected positive integer" if $value <= 0;
+    return $value;
+}
+
+sub safe_parse($text) {
+    try {
+        return parse_positive($text);
+    } catch ($error) {
+        return 0;
+    }
+}
+
+say safe_parse("-4"); # 0
+say safe_parse("12"); # 12

@@ -1,0 +1,9 @@
+// Transpile to readable C11 with `zc build --emit-c greet.zc`.
+fn greet(name: string) -> string {
+    return "Hello, {name}!";
+}
+
+fn main() -> int {
+    println "{greet(\"Ada\")}";
+    return 0;
+}

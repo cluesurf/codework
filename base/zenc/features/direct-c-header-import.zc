@@ -1,0 +1,8 @@
+include <math.h>
+
+fn main() -> int {
+    let root: f64 = sqrt(81.0);
+    assert(root == 9.0, "direct <math.h> include calls C sqrt directly");
+    println "{root}";
+    return 0;
+}

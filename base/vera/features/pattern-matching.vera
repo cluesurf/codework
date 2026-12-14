@@ -1,0 +1,12 @@
+public fn classify_score(@Int -> @String)
+  requires(true)
+  ensures(true)
+  effects(pure)
+{
+  match @Int.0 {
+    100 -> "perfect",
+    @Int where @Int.0 >= 80 && @Int.0 <= 99 -> "strong",
+    @Int where @Int.0 >= 60 && @Int.0 <= 79 -> "passing",
+    _ -> "retry"
+  }
+}

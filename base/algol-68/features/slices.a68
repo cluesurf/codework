@@ -1,0 +1,9 @@
+BEGIN
+  [0:4]INT nums := (10, 20, 30, 40, 50);
+  REF []INT mid = nums[1:3];
+  INT total := 0;
+  FOR i FROM LWB mid TO UPB mid DO
+    total +:= mid[i]
+  OD;
+  print((total, newline))
+END

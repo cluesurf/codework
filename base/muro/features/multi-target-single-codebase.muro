@@ -1,0 +1,7 @@
+-- Emit the same checked module to multiple ecosystems:
+-- mix muro.emit --backend js greet.muro && mix muro.emit --backend rust greet.muro
+def greet : run (name : String) -> String :=
+  fun (name : String) =>
+    "Hello, " ++ name ++ "!"
+
+def sample : run String := greet "Ada"

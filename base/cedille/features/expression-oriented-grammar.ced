@@ -1,0 +1,13 @@
+module expressionOriented.
+
+data Bool : ★ = tt : Bool | ff : Bool.
+data Label : ★ = evenLabel : Label | oddLabel : Label.
+
+ifBool : ∀ A : ★ . Bool ➔ A ➔ A ➔ A
+  = Λ A . λ cond . λ yes . λ no .
+    μ' cond { | tt => yes | ff => no }.
+
+classifyParity : Bool ➔ Label
+  = λ isEven .
+    [ label : Label = ifBool ·Label isEven evenLabel oddLabel ] -
+    label.

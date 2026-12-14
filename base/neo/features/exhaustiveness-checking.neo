@@ -1,0 +1,8 @@
+; Compiler verifies every TrafficLight variant without a wildcard arm
+type TrafficLight = Red | Yellow | Green
+
+fn nextLight (light : TrafficLight) -> TrafficLight =
+  match light
+  | Red => Green
+  | Green => Yellow
+  | Yellow => Red

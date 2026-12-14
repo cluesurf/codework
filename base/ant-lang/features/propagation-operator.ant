@@ -1,0 +1,16 @@
+func lookupUser(id: int): Result[string, string] {
+  if id == 1 { Result.ok("ada") } else { Result.err("user not found") }
+}
+
+func lookupEmail(name: string): Result[string, string] {
+  if name == "ada" { Result.ok("ada@example.com") } else { Result.err("email missing") }
+}
+
+func findUserEmail(id: int): Result[string, string] {
+  var user = try lookupUser(id)
+  var email = try lookupEmail(user)
+  Result.ok(email)
+}
+
+println(findUserEmail(1)) // Ok("ada@example.com")
+println(findUserEmail(9)) // Err("user not found")

@@ -1,0 +1,18 @@
+fn sumSlice(values: array<int>) -> int {
+  let mut total: int = 0
+  for v in values {
+    set total (+ total v)
+  }
+  return total
+}
+
+fn borrowThenMutate() -> int {
+  let mut items: array<int> = [10, 20, 30]
+  let total: int = (sumSlice items)
+  # Borrow completes before mutating owned array deterministically
+  set items (array_push items 40)
+  return (+ total (at items 3))
+}
+
+shadow sumSlice { assert (== (sumSlice [1, 2, 3]) 6) }
+shadow borrowThenMutate { assert (== (borrowThenMutate) 100) }

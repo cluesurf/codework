@@ -1,0 +1,15 @@
+func joinTwo(
+    first: string,
+    second: string,
+) => string {
+    return first + "-" + second
+}
+
+func main {
+    colors := []string{
+        "red",
+        "green",
+        "blue",
+    }
+    println(len(colors), joinTwo(colors[0], colors[2]))
+}

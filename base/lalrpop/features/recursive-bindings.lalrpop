@@ -1,0 +1,15 @@
+use std::str::FromStr;
+
+grammar;
+
+pub Factorial: u64 = {
+    <n:Num> "!" => {
+        fn factorial(k: u64) -> u64 {
+            if k <= 1 { 1 } else { k * factorial(k - 1) }
+        }
+        factorial(n)
+    },
+};
+
+// "5!" evaluates to 120
+Num: u64 = r"[0-9]+" => u64::from_str(<>).unwrap();

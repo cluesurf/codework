@@ -1,0 +1,14 @@
+(
+  $company := {
+    "department": [
+      {
+        "name": "Eng",
+        "person": [{ "name": "Ada" }, { "name": "Ben" }]
+      }
+    ]
+  };
+  $company.department.person#$i[name = "Ben"].{
+    "department": %.name,
+    "precedingSibling": %.person[$i - 1].name
+  }
+)

@@ -1,0 +1,13 @@
+# Constructor validates positive bounds and initializes computed area
+class Rectangle
+  getter width: Int64, height: Int64, area: Int64
+
+  def initialize(width: Int64, height: Int64)
+    raise "dimensions must be positive" if width <= 0 || height <= 0
+    @width = width
+    @height = height
+    @area = width * height
+  end
+end
+
+rect = Rectangle.new(3, 6)

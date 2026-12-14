@@ -1,0 +1,11 @@
+-- Package manifest (prism.toml):
+--   [package]
+--   name = "greet-cli"
+--   version = "0.1.0"
+--   [[bin]]
+--   name = "greet-cli"
+--   path = "src/Main.pr"
+-- Build command: prism build --bin greet-cli
+
+fn main() : Unit =
+  println("Hello from greet-cli")

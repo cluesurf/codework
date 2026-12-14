@@ -1,0 +1,11 @@
+component LocalInferenceDemo
+export Executable
+
+summarize(): ZZ32 = do
+  count = 42
+  scores = <| 1.5, 2.5 |>
+  count + |scores|
+end
+
+run() = println(summarize())
+end

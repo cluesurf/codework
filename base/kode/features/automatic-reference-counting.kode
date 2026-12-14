@@ -1,0 +1,16 @@
+class TrackedBuffer {
+    label: string
+    log: string[]
+
+    deinit {
+        self.log.push(self.label)
+    }
+}
+
+events: string[] = []
+first: TrackedBuffer? = TrackedBuffer(label: "alpha", log: events)
+second: TrackedBuffer? = first
+first = null
+print(events.len())
+second = null
+print(events)

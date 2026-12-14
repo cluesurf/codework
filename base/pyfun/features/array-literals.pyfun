@@ -1,0 +1,7 @@
+let pure primeSummary () =
+  let primes = [2, 3, 5, 7, 11]
+  let count = List.len primes
+  (count, primes[0], primes[count - 1])
+
+let (count, first, last) = primeSummary ()
+print f"({count}, {first}, {last})"

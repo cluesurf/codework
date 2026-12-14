@@ -1,0 +1,16 @@
+package main
+
+func halvings(n int) int {
+    mut value := n
+    mut count := 0
+    while value > 1 {
+        value = value / 2
+        count += 1
+    }
+    return count
+}
+
+func main() int {
+    println("${halvings(1)} ${halvings(16)}") // 0 4
+    return 0
+}

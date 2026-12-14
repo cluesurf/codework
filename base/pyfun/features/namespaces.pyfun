@@ -1,0 +1,13 @@
+module Csv:
+  let pure format x =
+    f"{x},ok"
+
+module Tsv:
+  let pure format x =
+    f"{x}\tok"
+
+let main () =
+  print (Csv.format "Ada")
+  print (Tsv.format "Ada")
+
+main ()

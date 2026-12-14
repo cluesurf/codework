@@ -1,0 +1,9 @@
+component TupleDemo
+export Executable
+
+run() = do
+  record: (String, ZZ32) = ("Ada", 1843)
+  (name, year) = record
+  println(name " " year)
+end
+end

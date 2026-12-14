@@ -1,0 +1,10 @@
+%use equality/integers.
+
+port : integer = 8080.
+nextPort : integer = port + 1.
+
+% Rebinding port (port : integer = 9090.) is rejected statically.
+eq : integer -> integer -> type.
+eq/refl : eq X X.
+
+checkPort : eq nextPort 8081 = eq/refl.

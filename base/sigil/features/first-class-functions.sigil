@@ -1,0 +1,21 @@
+fn add_one(x: Int) -> Int
+  intent "Increment an integer"
+  requires none ensures result == x + 1 effects none
+{ return x + 1; }
+
+fn square(x: Int) -> Int
+  intent "Square an integer"
+  requires none ensures result == x * x effects none
+{ return x * x; }
+
+fn run_pipeline() -> Int
+  intent "Store functions in a list and apply each in sequence to 3"
+  requires none
+  ensures result == 16
+  effects none
+{
+  let steps: List<fn(Int) -> Int> = [add_one, square];
+  let mut value = 3;
+  for step in steps { value = step(value); }
+  return value;
+}

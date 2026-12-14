@@ -1,0 +1,11 @@
+BEGIN
+  PROC swap values = (REF INT left, right) VOID:
+  BEGIN
+    INT tmp = left;
+    left := right;
+    right := tmp
+  END;
+  INT alpha := 10, beta := 25;
+  swap values(alpha, beta);
+  print((alpha, beta, newline))
+END

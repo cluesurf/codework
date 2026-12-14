@@ -1,0 +1,9 @@
+; Module def bindings and shared references are read-only by default
+(def port 8080)
+
+(defn main []
+  (let [port-ref &port
+        next-port (+ @port-ref 1)]
+    ; Reassigning through an immutable ref is rejected by the type checker:
+    ; (set! port-ref 9090)
+    (IO.println &(Int.str next-port)))) ; 8081

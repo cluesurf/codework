@@ -1,0 +1,7 @@
+def evaluate-flags : run (Bool, Bool) :=
+  let many is-ready : Bool := true
+  let many has-error : Bool := false
+  -- Using integer `1` as a Bool condition is rejected statically
+  let ok : Bool := is-ready && !has-error
+  let bad : Bool := !is-ready || has-error
+  (ok, bad)

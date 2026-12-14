@@ -1,0 +1,16 @@
+fn addOne(x: Int) -> Int {
+    return x + 1;
+}
+
+fn square(x: Int) -> Int {
+    return x * x;
+}
+
+fn main() {
+    let ops: List<fn(Int) -> Int> = [addOne, square];
+    var value = 3;
+    for op in ops {
+        value = op(value);
+    }
+    println(to_string(value)); // 16
+}

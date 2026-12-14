@@ -1,0 +1,8 @@
+; Generic add-pair monomorphizes to separate C functions for Int and Double
+(defn add-pair [left right]
+  (+ left right))
+
+(defn main []
+  (let [int-sum (add-pair 5 6)
+        float-sum (add-pair 1.5 3.0)]
+    (IO.println &(fmt "%d %.1f" int-sum float-sum)))) ; 11 4.5

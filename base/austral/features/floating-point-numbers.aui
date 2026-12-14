@@ -1,0 +1,13 @@
+-- DoubleFloat IEEE-754 arithmetic computes circle area and handles Inf/NaN
+module body Floats is
+    function circleArea(radius: DoubleFloat): DoubleFloat is
+        return 3.141592653589793 * radius * radius;
+    end;
+
+    function checkSpecials(): Bool is
+        let area: DoubleFloat := circleArea(2.5);
+        let inf: DoubleFloat := 1.0 / 0.0;
+        let nan: DoubleFloat := 0.0 / 0.0;
+        return (area > 19.63) and (nan /= nan);
+    end;
+end module body.

@@ -1,0 +1,10 @@
+; Functions are first-class values that can be stored in arrays and invoked
+(defn add-one [x] (+ x 1))
+(defn square [x] (* x x))
+
+(defn main []
+  (let-do [ops [add-one square]
+           value 3]
+    (for [i 0 (Array.length &ops)]
+      (set! value (~(Array.unsafe-nth &ops i) value)))
+    (IO.println &(Int.str value)))) ; 16

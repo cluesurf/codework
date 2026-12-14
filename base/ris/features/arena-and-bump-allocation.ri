@@ -1,0 +1,13 @@
+# Bump-allocated tape arena reclaims all temporary nodes in O(1) at scope exit
+struct Node
+  value: Int64
+end
+
+def build_tokens(tape: Tape) -> Int64
+  a = tape.alloc(Node.new(10))
+  b = tape.alloc(Node.new(20))
+  c = tape.alloc(Node.new(30))
+  a.value + b.value + c.value
+end
+
+result = Tape.scoped(4096) { |arena| build_tokens(arena) }

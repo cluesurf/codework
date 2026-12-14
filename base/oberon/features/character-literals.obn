@@ -1,0 +1,13 @@
+MODULE CharLiterals;
+IMPORT Out;
+CONST
+  OmegaCode = 03A9H;
+VAR
+  letter: CHAR;
+  asciiCode, omegaScalar: INTEGER;
+BEGIN
+  letter := 'A';
+  asciiCode := ORD(letter);
+  omegaScalar := OmegaCode;
+  Out.Int(asciiCode, 0); Out.Char(' '); Out.Int(omegaScalar, 0); Out.Ln
+END CharLiterals.

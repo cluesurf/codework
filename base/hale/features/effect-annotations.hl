@@ -1,0 +1,14 @@
+enum RaisesDivZero { DivByZero }
+
+fn divideSafe(a: Int, b: Int) -> Int fallible(RaisesDivZero) {
+    if b == 0 {
+        fail(RaisesDivZero::DivByZero);
+    }
+    return a / b;
+}
+
+@no_syscall @deterministic
+fn addExact(a: Int, b: Int) -> Int {
+    // Calling divideSafe(a, b) here without handling fails compile-time effect checks.
+    return a + b;
+}

@@ -1,0 +1,16 @@
+module MemorySafety exposing (sliceSum, updated)
+
+-- Immutable arrays eliminate dangling pointers and data races by construction.
+values : Array Int
+values =
+    [ 10, 20, 30 ]
+
+sliceSum : Int
+sliceSum =
+    values
+        |> Array.slice 0 2
+        |> Array.foldl (+) 0
+
+updated : Array Int
+updated =
+    Array.pushLast 40 values

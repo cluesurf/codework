@@ -1,0 +1,5 @@
+pub fn format_status(name: String, unread_count: N32) -> String {
+  "Hello, {name} ({unread_count} unread)"
+}
+
+let status = format_status("Ada", 3); // "Hello, Ada (3 unread)"

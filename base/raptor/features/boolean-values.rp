@@ -1,0 +1,8 @@
+my $is_ready = True;
+my $has_error = False;
+
+my $can_run = $is_ready && !$has_error;
+my $blocked = !$is_ready || $has_error;
+
+# Explicit boolean values preserve strict truth representation.
+say "$can_run, $blocked"; # True, False

@@ -1,0 +1,9 @@
+component InferenceDemo
+export Executable
+
+run() = do
+  nums = <| 1, 2, 3 |>
+  total = SUM [x <- nums] 2 x
+  println(total)
+end
+end

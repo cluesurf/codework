@@ -1,0 +1,9 @@
+type Book {
+    title: Text,
+    pages: Int,
+}
+
+fn describe_book() -> Text {
+    let book = Book { title: "SICP", pages: 657 }
+    return "\(book.title) (\(book.pages) pages)"
+}

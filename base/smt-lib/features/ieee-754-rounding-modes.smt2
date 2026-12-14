@@ -1,0 +1,8 @@
+(set-logic QF_FP)
+(define-const one Float64 ((_ to_fp 11 53) RNE 1.0))
+(define-const three Float64 ((_ to_fp 11 53) RNE 3.0))
+(define-const upwardResult Float64 (fp.div RTP one three))
+(define-const downwardResult Float64 (fp.div RTN one three))
+(assert (fp.gt upwardResult downwardResult))
+(check-sat)
+(get-value (upwardResult downwardResult))

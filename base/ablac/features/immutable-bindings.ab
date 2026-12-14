@@ -1,0 +1,8 @@
+fun main: int {
+    val port = 8080
+    val nextPort = port + 1
+    // Reassigning an immutable val binding is a compile-time error:
+    // port = 9090
+    print("$port -> $nextPort")
+    return 0
+}

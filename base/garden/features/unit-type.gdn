@@ -1,0 +1,8 @@
+fun record_ping(): Unit {
+    ()
+}
+
+fun main(_args: List<String>) {
+    let done: Unit = record_ping()
+    assert(done == ())
+}

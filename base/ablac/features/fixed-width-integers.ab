@@ -1,0 +1,8 @@
+fun main: int {
+    val small: i8 = 127
+    val port: u16 = 65535
+    val counter: i64 = 1000000000000
+    val sizes = [#sizeOf<i8>(), #sizeOf<u16>(), #sizeOf<i64>()]
+    print("$small (${sizes[0]}B) $port (${sizes[1]}B) $counter (${sizes[2]}B)")
+    return 0
+}

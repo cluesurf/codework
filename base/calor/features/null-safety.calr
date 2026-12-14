@@ -1,0 +1,15 @@
+module Cities
+  func FindCity public (string:code) -> string?
+    !
+    if code == "BKY"
+      return "Berkeley"
+    return null
+
+  func ResolveCity public (string:code) -> string
+    !
+    let found = FindCity(code)
+    return found ?? "unknown"
+
+  func Demo public () -> (string, string)
+    !
+    return (ResolveCity("BKY"), ResolveCity("ZZZ"))

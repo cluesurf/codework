@@ -1,0 +1,13 @@
+fn total_word_length() -> Int
+  intent "Sum the lengths of words using a for-in iterator loop"
+  requires none
+  ensures result == 10
+  effects none
+{
+  let words = ["ant", "bear", "cat"];
+  let mut total = 0;
+  for word in words {
+    total = total + word.len();
+  }
+  return total;
+}

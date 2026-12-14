@@ -1,0 +1,16 @@
+package demo;
+
+public class WordLengths {
+    public static int totalLength(String[] words) {
+        int total = 0;
+        for (String word : words) {
+            total += word.length();
+        }
+        return total;
+    }
+
+    public static void main(String[] args) {
+        String[] words = { "ant", "bear", "cat" };
+        System.out.println(totalLength(words)); // 10
+    }
+}

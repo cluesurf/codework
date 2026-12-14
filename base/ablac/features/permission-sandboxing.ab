@@ -1,0 +1,13 @@
+#compilerGrant("filesystem.read", "./config.json")
+
+import "abla/fs"
+import "abla/http"
+
+compile fun loadConfig(): string = fs.readText("./config.json")
+
+fun main: int {
+    val config = #loadConfig()
+    // Calling #http.get("https://example.com") fails without a net capability grant
+    print(config)
+    return 0
+}

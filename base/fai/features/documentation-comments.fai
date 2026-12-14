@@ -1,0 +1,9 @@
+module Math
+
+/// Doubles an integer value.
+/// @param n The integer input to double.
+/// @returns Twice the value of n.
+public double : Int -> Int
+let double n =
+  n * 2
+example: double 6 = 12

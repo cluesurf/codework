@@ -1,0 +1,13 @@
+fn join_two(
+    first: string,
+    second: string,
+) -> string:
+    return f"{first}-{second}"
+
+fn main():
+    let colors = [
+        "red",
+        "green",
+        "blue",
+    ]
+    println(join_two(colors[0], colors[2]))

@@ -1,0 +1,16 @@
+use std::str::FromStr;
+
+grammar;
+
+pub DoubleAdd: i32 = {
+    <a:Num> "+" <b:Num> => {
+        #[inline]
+        fn add_doubled(x: i32, y: i32) -> i32 {
+            (x + y) * 2
+        }
+        add_doubled(a, b)
+    },
+};
+
+// "3 + 4" evaluates to 14
+Num: i32 = r"[0-9]+" => i32::from_str(<>).unwrap();

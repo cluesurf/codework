@@ -1,0 +1,12 @@
+module LexicalScope where
+
+base : Integer
+base = 10
+
+addBase : Integer -> Integer
+addBase x = x + base
+
+caller : Integer
+caller = addBase 5
+  where
+    base = 100

@@ -1,0 +1,12 @@
+// Lower typed Vow source directly to readable C for ESBMC or cc:
+//   vowc emit-c greet.vow -o greet.c && cc greet.c -o greet && ./greet
+module Greet
+
+fn greet(name: str) -> str {
+    str_concat("Hello, ", str_concat(name, "!"))
+}
+
+fn main() -> i32 [io] {
+    print_str(greet("Ada"));
+    0
+}

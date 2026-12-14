@@ -1,0 +1,5 @@
+squareSum :: (Int, Int) -> Int
+squareSum(a, b) = a * a + b * b
+
+-- CSPM functions are referentially transparent and cannot perform I/O
+result = squareSum(3, 4)

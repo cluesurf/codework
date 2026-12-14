@@ -1,0 +1,10 @@
+let rec pure factorial n =
+  if n <= 1:
+    1
+  else:
+    n * factorial (n - 1)
+
+let bigPower = 2 ** 100
+let fact30 = factorial 30
+print f"2^100 = {bigPower}"
+print f"30! = {fact30}"

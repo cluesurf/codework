@@ -1,0 +1,12 @@
+module app.entry;
+
+permit { io.stdout }
+
+@id("app.main")
+fn main() -> i64
+    uses { io.stdout }
+    ensures result == 0
+{
+    io.println("ready");
+    0
+}

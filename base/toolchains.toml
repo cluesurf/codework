@@ -40,6 +40,7 @@ family = "systems"
 probe = ["patscc", "--version"]
 brew = "ats2-postiats"
 apt = "ats2-lang"
+linux_installer = "ats"
 manual = "https://www.ats-lang.org/"
 
 [basic]
@@ -772,6 +773,7 @@ family = "scripting"
 probe = ["luau", "--version"]
 brew = "luau"
 scoop = "luau"
+linux_installer = "luau"
 
 [micropython]
 name = "MicroPython"
@@ -801,6 +803,7 @@ winget = "Nushell.Nushell"
 scoop = "nu"
 choco = "nushell"
 cargo = "nu"
+linux_installer = "nushell"
 
 [perl]
 name = "Perl"
@@ -1001,7 +1004,9 @@ manual = "https://www.gnu.org/software/apl/"
 name = "Bend"
 family = "functional"
 probe = ["bend", "--version"]
+companions = ["rust"]
 cargo = "bend-lang"
+linux_installer = "bend-1"
 
 [bqn]
 name = "BQN (CBQN)"
@@ -1051,8 +1056,10 @@ choco = "ghc"
 name = "Idris 2"
 family = "functional"
 probe = ["idris2", "--version"]
+companions = ["scheme"]
 brew = "idris2"
 pacman = "idris2"
+linux_installer = "idris-2"
 manual = "https://www.idris-lang.org/pages/download.html"
 
 [j]
@@ -1097,6 +1104,7 @@ apt = "minizinc"
 pacman = "minizinc"
 winget = "MiniZinc.MiniZinc"
 scoop = "minizinc"
+linux_installer = "minizinc"
 
 [ml]
 name = "ML (Poly/ML)"
@@ -1205,29 +1213,37 @@ manual = "https://www.cs.utexas.edu/users/moore/acl2/"
 name = "ACSL (Frama-C)"
 family = "formal"
 probe = ["frama-c", "-version"]
+companions = ["smt-lib"]
 apt = "frama-c"
 opam = "frama-c"
+linux_installer = "acsl"
 manual = "https://frama-c.com/html/get-frama-c.html"
 
 [alloy]
 name = "Alloy"
 family = "formal"
 probe = ["alloy", "version"]
+companions = ["java"]
 brew = "alloy"
+linux_installer = "alloy"
 manual = "https://alloytools.org/download.html"
 
 [dafny]
 name = "Dafny"
 family = "formal"
 probe = ["dafny", "--version"]
+companions = ["csharp"]
 brew = "dafny"
 dotnet = "dafny"
+linux_installer = "dafny"
 
 [fstar]
 name = "F*"
 family = "formal"
 probe = ["fstar.exe", "--version"]
+companions = ["smt-lib"]
 opam = "fstar"
+linux_installer = "fstar"
 manual = "https://github.com/FStarLang/FStar/releases"
 
 [isabelle-hol]
@@ -1270,12 +1286,14 @@ name = "NuSMV"
 family = "formal"
 probe = ["NuSMV", "-h"]
 probe_allow_nonzero = true
+linux_installer = "nusmv"
 manual = "https://nusmv.fbk.eu/download.html"
 
 [promela]
 name = "Promela (Spin)"
 family = "formal"
 probe = ["spin", "-V"]
+companions = ["c"]
 brew = "spin"
 apt = "spin"
 manual = "https://spinroot.com/spin/Man/README.html"
@@ -1284,6 +1302,7 @@ manual = "https://spinroot.com/spin/Man/README.html"
 name = "Quint"
 family = "formal"
 probe = ["quint", "--version"]
+companions = ["javascript"]
 npm = "@informalsystems/quint"
 
 [rocq]
@@ -1294,6 +1313,7 @@ brew = "rocq"
 apt = "coq"
 pacman = "coq"
 opam = "rocq-prover"
+linux_installer = "rocq"
 manual = "https://rocq-prover.org/install"
 
 [smt-lib]
@@ -1312,6 +1332,7 @@ choco = "z3"
 name = "Spin"
 family = "formal"
 probe = ["spin", "-V"]
+companions = ["c"]
 brew = "spin"
 apt = "spin"
 manual = "https://spinroot.com/spin/Man/README.html"
@@ -1319,8 +1340,11 @@ manual = "https://spinroot.com/spin/Man/README.html"
 [tlaplus]
 name = "TLA+"
 family = "formal"
-probe = ["java", "-cp", "tla2tools.jar", "tlc2.TLC", "-h"]
+probe = ["tlc", "-h"]
+probe_allow_nonzero = true
+companions = ["java"]
 brew_cask = "tla+-toolbox"
+linux_installer = "tlaplus"
 manual = "https://github.com/tlaplus/tlaplus/releases"
 
 [tptp]
@@ -1328,20 +1352,24 @@ name = "TPTP (Vampire)"
 family = "formal"
 probe = ["vampire", "--version"]
 brew = "vampire"
+linux_installer = "tptp"
 manual = "https://vprover.github.io/"
 
 [verus]
 name = "Verus"
 family = "formal"
 probe = ["verus", "--version"]
+linux_installer = "verus"
 manual = "https://github.com/verus-lang/verus/releases"
 
 [why3]
 name = "Why3"
 family = "formal"
 probe = ["why3", "--version"]
+companions = ["smt-lib"]
 apt = "why3"
 opam = "why3"
+linux_installer = "why3"
 manual = "https://www.why3.org/"
 
 # ==============================================================================
@@ -1470,6 +1498,7 @@ pacman = "cue"
 winget = "CUELang.cue"
 scoop = "cue"
 choco = "cue"
+linux_installer = "cue"
 
 [cypher]
 name = "Cypher (cypher-shell)"
@@ -1486,6 +1515,7 @@ brew = "dhall"
 pacman = "dhall"
 scoop = "dhall"
 choco = "dhall"
+linux_installer = "dhall"
 
 [dockerfile]
 name = "Dockerfile (Docker)"
@@ -1622,6 +1652,7 @@ family = "data"
 probe = ["kcl", "version"]
 brew = "kcl-lang/tap/kcl"
 winget = "KCL-Lang.KCL"
+linux_installer = "kcl"
 manual = "https://www.kcl-lang.io/docs/user_docs/getting-started/install"
 
 [kubernetes-manifests]
@@ -1691,6 +1722,7 @@ family = "data"
 probe = ["nickel", "--version"]
 brew = "nickel"
 cargo = "nickel-lang-cli"
+linux_installer = "nickel"
 
 [nix]
 name = "Nix"
@@ -1712,6 +1744,7 @@ family = "data"
 probe = ["pkl", "--version"]
 brew = "pkl"
 scoop = "pkl"
+linux_installer = "pkl"
 
 [plpgsql]
 name = "PL/pgSQL (PostgreSQL)"
@@ -1854,6 +1887,7 @@ winget = "Typst.Typst"
 scoop = "typst"
 choco = "typst"
 cargo = "typst-cli"
+linux_installer = "typst"
 
 [wit]
 name = "WebAssembly WIT (wasm-tools)"
@@ -2044,6 +2078,8 @@ pip = "vyper"
 name = "Zed"
 family = "functional"
 probe = ["zedc", "--version"]
+companions = ["rust"]
+linux_installer = "zed"
 manual = "https://github.com/ZedPL/zedc"
 
 # ==============================================================================

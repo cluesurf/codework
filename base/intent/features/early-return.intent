@@ -1,0 +1,10 @@
+module search version "1.0.0";
+
+function first_even(nums: Array<Int>) returns Int {
+    for n in nums {
+        if n % 2 == 0 {
+            return n;
+        }
+    }
+    return -1;
+}

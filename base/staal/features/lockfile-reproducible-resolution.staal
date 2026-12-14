@@ -1,0 +1,7 @@
+// staal.json pins helper-lib "^1.0"; `staalc fetch` writes staal.lock with exact
+// git commits and SHA-256 digests verified on every subsequent `staalc check`
+import helper_lib { format_tag }
+
+fn main() -> Text {
+    return format_tag("v1")
+}

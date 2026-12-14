@@ -1,0 +1,13 @@
+struct Book {
+  title: string,
+  pages: int
+}
+
+fn formatBook(book: Book) -> string {
+  return (+ (+ (+ book.title " (") (int_to_string book.pages)) " pages)")
+}
+
+shadow formatBook {
+  let sicp: Book = Book { title: "SICP", pages: 657 }
+  assert (== (formatBook sicp) "SICP (657 pages)")
+}

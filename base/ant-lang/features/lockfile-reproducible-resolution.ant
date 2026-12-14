@@ -1,0 +1,7 @@
+// Manifest `ant.json`:  { "dependencies": { "helper-lib": "^1.0" } }
+// Lockfile `ant.lock`:  pins exact revision and SHA-256 checksum
+// Reproducible install: ant install --frozen
+import "helper-lib" Helper
+
+var greeting = Helper.format("locked-build")
+println(greeting)

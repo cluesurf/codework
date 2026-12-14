@@ -1,0 +1,9 @@
+# Compile to a single statically linked executable:
+# hlc build --static hello.hls -o hello
+# ldd hello
+# file hello
+
+fn main() -> int uses IO {
+    println("Hello, Ada!")
+    return 0
+}

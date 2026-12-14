@@ -1,0 +1,19 @@
+use std/char
+use std/list
+use std/string
+
+fn capitalize(word: String) -> String =
+  match string.chars(word) {
+    [] -> ""
+    [first, ..rest] -> string.fromChars([char.toUpper(first), ..rest])
+  }
+
+pub fn formatName(raw: String) -> String =
+  raw
+    |> string.trim
+    |> string.split(" ")
+    |> list.map(capitalize)
+    |> string.join(" ")
+
+pub fn main() -> Unit !io =
+  println(formatName(" ada lovelace "))

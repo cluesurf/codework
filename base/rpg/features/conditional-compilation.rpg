@@ -1,0 +1,12 @@
+**FREE
+dsply (platformSep());
+*inlr = *on;
+
+dcl-proc platformSep;
+  dcl-pi *n char(1); end-pi;
+  /if defined(WINDOWS_TARGET)
+    return '\';
+  /else
+    return '/';
+  /endif
+end-proc;

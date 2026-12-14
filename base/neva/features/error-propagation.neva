@@ -1,0 +1,26 @@
+import {
+	strconv
+}
+
+def ParsePort(raw string) (port int, err error) {
+	parse strconv.ParseInt
+	---
+	:raw -> parse -> :port
+	parse:err -> :err
+}
+
+def CheckPrivileged(port int) (ok bool, err error) {
+	cond Cond<bool>
+	---
+	(:port >= 1024) -> cond:if
+	true -> cond:then
+	cond:else -> { text: 'privileged port' } -> :err
+	cond -> :ok
+}
+
+def ValidatePort(raw string) (ok bool, err error) {
+	parse ParsePort
+	check CheckPrivileged
+	---
+	:raw -> parse? -> check? -> :ok
+}

@@ -1,0 +1,6 @@
+fun main(_args: List<String>) {
+    let greeting = "Hello, \"world\"\n"
+    assert(greeting.ends_with("\n"))
+    assert(greeting.contains("\"world\""))
+    println(greeting)
+}

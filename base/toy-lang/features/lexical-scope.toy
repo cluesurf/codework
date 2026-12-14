@@ -1,0 +1,12 @@
+var base: int = 10;
+
+fn addBase(x: int) {
+    return x + base;
+}
+
+fn caller() {
+    var base: int = 100;
+    return addBase(5);
+}
+
+print caller();

@@ -1,0 +1,11 @@
+BEGIN
+  PROC process = (BOOL ok1, ok2) VOID:
+  BEGIN
+    IF NOT ok1 THEN GOTO cleanup FI;
+    IF NOT ok2 THEN GOTO cleanup FI;
+    print(("steps complete", newline));
+  cleanup:
+    print(("cleanup ran", newline))
+  END;
+  process(TRUE, FALSE)
+END

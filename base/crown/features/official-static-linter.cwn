@@ -1,0 +1,7 @@
+// Check idiomatic warnings with: crown lint check.cwn
+module lint_demo {
+    pub fn is_active(flag: bool) -> bool {
+        // crown lint flags unused `let temp = 5` and redundant `flag == true`
+        return flag
+    }
+}

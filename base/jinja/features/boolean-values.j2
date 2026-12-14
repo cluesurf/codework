@@ -1,0 +1,5 @@
+{% set is_ready = true %}
+{% set has_error = false %}
+Ready: {{ is_ready and not has_error }}
+Blocked: {{ not is_ready or has_error }}
+Integer is boolean: {{ 1 is boolean }}

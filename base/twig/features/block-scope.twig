@@ -1,0 +1,8 @@
+{% set total = 10 %}
+{% set innerTotal %}
+  {%- with { total: 25 } -%}
+    {{- total -}}
+  {%- endwith -%}
+{% endset %}
+
+{{ innerTotal|trim }}, {{ total }}

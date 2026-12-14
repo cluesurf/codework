@@ -1,0 +1,7 @@
+; Bracket array literals allocate typed contiguous arrays directly
+(defn main []
+  (let [primes [2 3 5 7 11]
+        len (Array.length &primes)
+        first-el @(Array.nth &primes 0)
+        last-el @(Array.nth &primes (- len 1))]
+    (IO.println &(fmt "(%d, %d, %d)" len first-el last-el)))) ; (5, 2, 11)

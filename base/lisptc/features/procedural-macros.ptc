@@ -1,0 +1,13 @@
+(defmacro make-getters (type-name fields)
+  `(progn
+     ,@(mapcar
+         (lambda (field)
+           `(defun ,(string->symbol (string-append (symbol->string type-name) "-get-" (symbol->string field))) (obj)
+              (hash-ref obj ',field)))
+         fields)))
+
+(make-getters point (x y))
+(let ((pt (make-hash-table)))
+  (hash-set! pt 'x 3)
+  (hash-set! pt 'y 8)
+  (echo (point-get-y pt)))

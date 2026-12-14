@@ -1,0 +1,12 @@
+module Formats where
+
+submodule Csv where
+  format : [3][8] -> [3][8] -> [7][8]
+  format a b = a # "," # b
+
+submodule Tsv where
+  format : [3][8] -> [3][8] -> [7][8]
+  format a b = a # "\t" # b
+
+combined : ([7][8], [7][8])
+combined = (Csv::format "Ada" "100", Tsv::format "Ada" "100")

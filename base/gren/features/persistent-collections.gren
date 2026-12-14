@@ -1,0 +1,11 @@
+module PersistentArray exposing (versions)
+
+versions : { base : Array Int, next : Array Int }
+versions =
+    let
+        base = [ 1, 2, 3 ]
+        next = Array.pushLast 4 base
+    in
+    { base = base
+    , next = next
+    }

@@ -1,0 +1,14 @@
+class Serializer(a)
+  fn serialize(value : a) : String
+
+instance serializerInt : Serializer(Int)
+  fn serialize(value) = show_int(value)
+
+instance serializerString : Serializer(String)
+  fn serialize(value) = "\"{value}\""
+
+fn encode(value : a) : String given Serializer(a) =
+  serialize(value)
+
+fn main() : Unit =
+  println("{encode(42)}, {encode("ok")}")

@@ -1,0 +1,10 @@
+MODULE main
+FROZENVAR
+  isReady : boolean;
+  hasError : boolean;
+INIT
+  isReady = TRUE & hasError = FALSE;
+DEFINE
+  canRun := isReady & !hasError;
+  failed := !isReady | hasError;
+INVARSPEC canRun = TRUE & failed = FALSE

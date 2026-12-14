@@ -1,0 +1,10 @@
+halvings!(start: Int): Int =
+    n = !start
+    steps = !0
+    while! do! n > 1, do!:
+        n.update! x -> x // 2
+        steps.inc!()
+    steps.copy()
+
+assert halvings!(1) == 0
+assert halvings!(8) == 3

@@ -1,0 +1,11 @@
+pub mod math {
+  pub fn square(x: N32) -> N32 {
+    x * x
+  }
+
+  pub mod test {
+    pub fn check_square() -> Bool {
+      super::square(4) == 16
+    }
+  }
+}

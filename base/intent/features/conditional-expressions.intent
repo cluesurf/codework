@@ -1,0 +1,12 @@
+module temperature version "1.0.0";
+
+function classifyTemp(temp: Int) returns String {
+    let tier: String = if temp >= 30 {
+        "hot"
+    } else if temp >= 15 {
+        "mild"
+    } else {
+        "cold"
+    };
+    return tier;
+}

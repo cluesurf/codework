@@ -1,0 +1,20 @@
+fn addOne(x: int) -> int
+  ensures result == x + 1
+{
+  x + 1
+}
+
+fn square(x: int) -> int
+  ensures result == x * x
+{
+  x * x
+}
+
+fn runPipeline() -> int {
+  let ops: list<fn(int) -> int> = [addOne, square]
+  let mut value = 3
+  for op in ops {
+    value = op(value)
+  }
+  value
+}

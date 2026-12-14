@@ -1,0 +1,11 @@
+-- Foreign_Import pragma binds an external libc symbol inside an unsafe module
+pragma Unsafe_Module;
+
+module body LibC is
+    pragma Foreign_Import(External_Name => "abs");
+    function cAbs(value: Int32): Int32;
+
+    function checkAbs(): Bool is
+        return (cAbs(-42) = 42) and (cAbs(17) = 17);
+    end;
+end module body.

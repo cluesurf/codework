@@ -1,0 +1,12 @@
+module Records where
+
+type Book = { title : [4][8], pages : Integer }
+
+sicp : Book
+sicp = { title = "SICP", pages = 657 }
+
+bookTitle : [4][8]
+bookTitle = sicp.title
+
+bookPages : Integer
+bookPages = sicp.pages

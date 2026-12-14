@@ -1,0 +1,8 @@
+(
+  $matrix := [[1, 2, 3], [4, 5, 6]];
+  $rowSums := $map($matrix, function($row) {
+    $reduce($row, function($acc, $v) { $acc + $v }, 0)
+  });
+  $total := $reduce($rowSums, function($acc, $v) { $acc + $v }, 0);
+  { "rowSums": $rowSums, "total": $total }
+)

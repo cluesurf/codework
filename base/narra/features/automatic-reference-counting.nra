@@ -1,0 +1,20 @@
+struct TrackedBuffer {
+  label: string
+}
+
+function dropBuffer(buf: TrackedBuffer, mutable log: Array<string>): void {
+  log.push(`drop:${buf.label}`)
+}
+
+export function demoArc(): Array<string> uses alloc {
+  let log: Array<string> = []
+  let first: Option<TrackedBuffer> = Option.Some(TrackedBuffer { label: "alpha" })
+  let second = first // RC = 2
+  first = Option.None // RC = 1, buffer stays alive
+  match (second) {
+    Option.Some(buf) => dropBuffer(buf, mutable log)
+    Option.None => {}
+  }
+  second = Option.None // RC = 0, deterministically reclaimed
+  return log // ["drop:alpha"]
+}

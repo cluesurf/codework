@@ -1,0 +1,23 @@
+package demo;
+
+public class PortReader {
+    public static class PortException extends Exception {
+        public PortException(String message) { super(message); }
+    }
+
+    public static int readPort(String text) throws PortException {
+        int port = Integer.parseInt(text);
+        if (port < 1 || port > 65535) {
+            throw new PortException("invalid port: " + text);
+        }
+        return port;
+    }
+
+    public static void main(String[] args) {
+        try {
+            System.out.println(readPort("8080"));
+        } catch (PortException error) {
+            System.out.println(error.getMessage());
+        }
+    }
+}

@@ -1,0 +1,12 @@
+namespace Demo.Floats
+
+public function circleArea(radius: Float): Float
+    return 3.141592653589793 * radius * radius
+end
+
+public function inspectIeee(): (Float, Bool, Bool)
+    local area = circleArea(2.5)
+    local inf = 1.0 / 0.0
+    local nan = 0.0 / 0.0
+    return (area, inf > 1.0e300, nan ~= nan)
+end

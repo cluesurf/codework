@@ -1,0 +1,9 @@
+parse_port (text: String) : Result U16 String =
+    match parse_u16 text
+    | Some port if port >= 1 -> Ok port
+    | _ -> Err "invalid port"
+
+main () =
+    print (parse_port "8080")
+    print (parse_port "0")
+    print (parse_port "abc")

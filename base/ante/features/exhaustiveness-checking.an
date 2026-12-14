@@ -1,0 +1,13 @@
+type TrafficLight =
+    | Red
+    | Yellow
+    | Green
+
+next_light (light: TrafficLight) : TrafficLight =
+    match light
+    | Red -> Green
+    | Yellow -> Red
+    | Green -> Yellow
+
+main () =
+    print (next_light Red)

@@ -1,0 +1,9 @@
+*A make_adder
+make_adder(step) == λx. x + step
+
+*A add_five
+add_five == make_adder(5)
+
+*T add_five_eval
+⊢ add_five(7) = 12 ∈ ℤ
+BY Reduce THEN Auto

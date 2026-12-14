@@ -1,0 +1,5 @@
+{# Environment().compile(source, raw=True) transpiles Jinja templates into Python source #}
+{% macro greet(name) -%}
+  Hello, {{ name }}!
+{%- endmacro %}
+{{ greet("Ada") }}

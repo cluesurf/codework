@@ -1,0 +1,10 @@
+fn inspect_primes() -> (int, int, int) {
+    let primes: list[int] = [2, 3, 5, 7, 11]
+    return (primes.len(), primes.get(0), primes.get(primes.len() - 1))
+}
+
+fn main() -> int uses IO {
+    let stats: (int, int, int) = inspect_primes()
+    println(stats.0.to_str() + ", " + stats.1.to_str() + ", " + stats.2.to_str())
+    return 0
+}

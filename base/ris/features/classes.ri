@@ -1,0 +1,14 @@
+# Class blueprint with independent per-instance state
+class BankAccount
+  def initialize(@owner: String, @balance: Int64)
+  end
+
+  def deposit(amount: Int64) -> Int64
+    @balance = @balance + amount
+    @balance
+  end
+end
+
+ada = BankAccount.new("Ada", 100)
+grace = BankAccount.new("Grace", 200)
+ada.deposit(50)

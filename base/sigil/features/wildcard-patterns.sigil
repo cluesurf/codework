@@ -1,0 +1,10 @@
+fn middle(triple: (Int, Int, Int)) -> Int
+  intent "Extract the second tuple field while discarding the others"
+  requires none
+  ensures result == triple.1
+  effects none
+{
+  match triple {
+    (_, y, _) => return y,
+  }
+}

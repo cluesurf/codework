@@ -1,0 +1,9 @@
+// Editing only ModuleB.label invalidates ModuleB queries while reusing cached ModuleA queries.
+module ModuleA
+public version : Int
+let version = 1
+
+module ModuleB
+import ModuleA
+public label : Unit -> String
+let label () = "v" ++ Int.toString ModuleA.version

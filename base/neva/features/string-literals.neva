@@ -1,0 +1,14 @@
+import {
+	fmt
+	strings
+}
+
+const greeting string = 'Hello, "world"\n'
+
+def CheckGreeting(start any) (endsWithNewline bool) {
+	hasSuffix strings.HasSuffix
+	---
+	:start -> $greeting -> hasSuffix:data
+	'\n' -> hasSuffix:suffix
+	hasSuffix -> :endsWithNewline
+}

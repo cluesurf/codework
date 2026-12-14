@@ -1,0 +1,6 @@
+(let ((scores (make-hash-table)))
+  (hash-set! scores "ada" 95)
+  (hash-set! scores "lin" 88)
+  (hash-set! scores "sam" 91)
+  (hash-set! scores "lin" 92)
+  (echo (hash-ref scores "lin")))

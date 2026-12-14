@@ -1,0 +1,15 @@
+fn sumPositive() -> int {
+  let items: array<int> = [3, -1, 4, -2, 5]
+  let mut total: int = 0
+  for item in items {
+    if (< item 0) {
+      continue
+    }
+    set total (+ total item)
+  }
+  return total
+}
+
+shadow sumPositive {
+  assert (== (sumPositive) 12)
+}

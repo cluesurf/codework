@@ -1,0 +1,14 @@
+fn dot<const N: usize>(a: &[f64; N], b: &[f64; N]) -> f64 {
+  let mut sum: f64 = 0.0;
+  for i in 0..N {
+    sum += a[i] * b[i];
+  }
+  return sum;
+}
+
+fn main() -> i32 {
+  let result = dot(&[1.0, 2.0], &[3.0, 4.0]);
+  // dot(&[1.0, 2.0], &[3.0, 4.0, 5.0]); // compile error: N mismatch (2 != 3)
+  print(result); // 11.0
+  return 0;
+}

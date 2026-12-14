@@ -1,0 +1,17 @@
+fn append_value(list: &mut Vec<i64>, value: i64)
+  req true
+  ens list.len() == old(list.len()) + 1 && list[list.len() - 1] == value
+  fx  alloc
+{
+  list.push(value);
+}
+
+fn demo() -> usize
+  req true
+  ens result == 3
+  fx  alloc
+{
+  let mut items = vec![1, 2];
+  append_value(&mut items, 9);
+  items.len()
+}

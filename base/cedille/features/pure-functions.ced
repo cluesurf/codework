@@ -1,0 +1,9 @@
+module pureFunctions.
+
+import nat.
+
+-- Every function in Cedille is pure and referentially transparent.
+squareSum : Nat ➔ Nat ➔ Nat
+  = λ a . λ b . add (mult a a) (mult b b).
+
+check : { squareSum n3 n4 ≃ n25 } = β.

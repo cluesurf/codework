@@ -1,0 +1,8 @@
+@mixin greet-mixin($tag-value)
+  --tag: #{$tag-value}
+  &::before
+    content: $tag-value
+
+.card
+  $tag: "gold"
+  @include greet-mixin($tag)

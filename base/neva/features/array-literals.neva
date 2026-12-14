@@ -1,0 +1,18 @@
+import {
+	lists
+}
+
+const primes list<int> = [2, 3, 5, 7, 11]
+
+def InspectPrimes(start any) (count int, first int, last int) {
+	length lists.Len<int>
+	firstAt lists.At<int>
+	lastAt lists.At<int>
+	---
+	:start -> $primes -> [length, firstAt:data, lastAt:data]
+	0 -> firstAt:idx
+	4 -> lastAt:idx
+	length -> :count
+	firstAt:res -> :first
+	lastAt:res -> :last
+}

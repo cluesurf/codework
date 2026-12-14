@@ -1,0 +1,13 @@
+let base: int = 10
+
+fn addBase(x: int) -> int {
+  return (+ x base)
+}
+
+fn caller() -> int {
+  let base: int = 100
+  return (addBase 5)
+}
+
+shadow addBase { assert (== (addBase 5) 15) }
+shadow caller { assert (== (caller) 15) }

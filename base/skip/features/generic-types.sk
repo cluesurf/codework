@@ -1,0 +1,7 @@
+fun firstOrDefault<T>(items: Array<T>, fallback: T): T {
+  if (items.isEmpty()) fallback else items[0]
+}
+
+fun demo(): (Int, String) {
+  (firstOrDefault(Array[10, 20], 0), firstOrDefault(Array<String>[], "none"))
+}

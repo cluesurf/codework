@@ -1,0 +1,17 @@
+use lalrpop_util::ParseError;
+
+grammar;
+
+pub CheckedPort: u16 = {
+    <raw:r"[0-9a-z]+"> =>? {
+        fn parse_port(s: &str) -> Result<u16, &'static str> {
+            let p: u16 = s.parse().map_err(|_| "not a number")?;
+            if p == 0 { Err("port zero") } else { Ok(p) }
+        }
+        fn check_privileged(p: u16) -> Result<u16, &'static str> {
+            if p < 1024 { Err("privileged port") } else { Ok(p) }
+        }
+        let port = parse_port(raw).map_err(|e| ParseError::User { error: e })?;
+        check_privileged(port).map_err(|e| ParseError::User { error: e })
+    },
+};

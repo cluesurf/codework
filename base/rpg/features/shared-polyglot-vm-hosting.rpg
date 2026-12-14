@@ -1,0 +1,18 @@
+**FREE
+dcl-pr newArrayList object(*java:'java.util.ArrayList')
+  extproc(*java:'java.util.ArrayList':*constructor); end-pr;
+dcl-pr listAdd ind extproc(*java:'java.util.ArrayList':'add');
+  item object(*java:'java.lang.Object') const;
+end-pr;
+dcl-pr listSize int(10) extproc(*java:'java.util.ArrayList':'size'); end-pr;
+dcl-pr newString object(*java:'java.lang.String')
+  extproc(*java:'java.lang.String':*constructor);
+  val varchar(20) const;
+end-pr;
+
+dcl-s items object(*java:'java.util.ArrayList');
+items = newArrayList();
+listAdd(items: newString('alpha'));
+listAdd(items: newString('beta'));
+dsply (%char(listSize(items))); // 2
+*inlr = *on;

@@ -1,0 +1,6 @@
+fn main():
+    let port = 8080
+    let next_port = port + 1
+    println(next_port)
+    # Compile-time error: cannot assign to immutable binding `port`
+    # port = 9090

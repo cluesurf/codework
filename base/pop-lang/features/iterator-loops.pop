@@ -1,0 +1,10 @@
+namespace Demo.Iteration
+
+public function totalWordLength(): Int
+    local words = ["ant", "bear", "cat"]
+    local total = 0
+    for word in words do
+        total = total + String.length(word)
+    end
+    return total
+end

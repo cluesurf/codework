@@ -1,0 +1,15 @@
+LF nat : type = | z : nat | s : nat -> nat;
+
+rec add : [ |- nat] -> [ |- nat] -> [ |- nat] =
+fn x, y => case x of
+  | [ |- z] => y
+  | [ |- s N] => let [ |- R] = add [ |- N] y in [ |- s R];
+
+rec mul : [ |- nat] -> [ |- nat] -> [ |- nat] =
+fn x, y => case x of
+  | [ |- z] => [ |- z]
+  | [ |- s N] => add y (mul [ |- N] y);
+
+rec square_sum : [ |- nat] -> [ |- nat] -> [ |- nat] =
+/ total a (square_sum a _) /
+fn a, b => add (mul a a) (mul b b);

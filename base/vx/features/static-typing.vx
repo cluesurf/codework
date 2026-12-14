@@ -1,0 +1,10 @@
+fn line_total(unit_price: i32, quantity: i32) -> i32 {
+  return unit_price * quantity;
+}
+
+fn main() -> i32 {
+  let total: i32 = line_total(15, 3);
+  // line_total("15", 3); // compile error: expected i32, found &str
+  print(total); // 45
+  return 0;
+}

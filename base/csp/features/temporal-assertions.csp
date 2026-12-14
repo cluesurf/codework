@@ -1,0 +1,12 @@
+channel tick, req, ack
+
+-- Require ack on the second clock cycle after req rises
+SPEC =
+  tick -> SPEC
+  [] req -> tick -> tick -> ack -> SPEC
+
+PASS_TRACE = req -> tick -> tick -> ack -> STOP
+FAIL_TRACE = req -> tick -> tick -> tick -> STOP
+
+assert SPEC [T= PASS_TRACE
+assert SPEC [T= FAIL_TRACE

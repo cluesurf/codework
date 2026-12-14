@@ -1,0 +1,6 @@
+pub fn recordPing() -> Unit = ()
+
+pub fn verifyUnit() -> Bool = {
+  let done: Unit = recordPing()
+  done == ()
+}

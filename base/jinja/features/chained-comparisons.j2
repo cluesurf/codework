@@ -1,0 +1,6 @@
+{% macro in_range(score) -%}
+  {{ 0 < score <= 100 }}
+{%- endmacro %}
+{{ in_range(50) }}
+{{ in_range(0) }}
+{{ in_range(100) }}

@@ -1,0 +1,7 @@
+def make-adder : run (step : Int) -> (Int -> Int) :=
+  fun (step : Int) =>
+    fun (x : Int) => x + step
+
+def add-five : run (Int -> Int) := make-adder 5
+def sum : run Int := add-five 7
+def sum-ok : evidence {sum == 12 : Int} := refl

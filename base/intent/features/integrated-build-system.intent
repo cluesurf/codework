@@ -1,0 +1,11 @@
+module greet_cli version "1.0.0";
+
+// Built directly with `intentc build` using module metadata as the manifest.
+function greet(name: String) returns String {
+    return "Hello, " + name + "!";
+}
+
+entry function main() returns Int {
+    print(greet("CLI"));
+    return 0;
+}

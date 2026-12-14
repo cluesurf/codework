@@ -1,0 +1,12 @@
+public fn compute_area(@Unit -> @Int)
+  requires(true)
+  ensures(@Int.result == 42)
+  effects(pure)
+{
+  let @Int = {
+    let @Int = 6;
+    let @Int = 7;
+    @Int.1 * @Int.0
+  };
+  @Int.0
+}

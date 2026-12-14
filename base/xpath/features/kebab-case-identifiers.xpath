@@ -1,0 +1,4 @@
+let $compute-net-total := function($gross-amount as xs:decimal, $discount-amount as xs:decimal) as xs:decimal {
+  $gross-amount - $discount-amount
+}
+return $compute-net-total(120.00, 15.50)

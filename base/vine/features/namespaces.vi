@@ -1,0 +1,16 @@
+pub mod csv {
+  pub fn format(x: String) -> String {
+    "{x},"
+  }
+}
+
+pub mod tsv {
+  pub fn format(x: String) -> String {
+    "{x}\t"
+  }
+}
+
+pub fn main(&io: &IO) {
+  io.println(csv::format("ada"));
+  io.println(tsv::format("ada"));
+}

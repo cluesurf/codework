@@ -1,0 +1,10 @@
+module booleans {
+    pub fn evaluate() -> (bool, bool) {
+        let is_ready: bool = true
+        let has_error: bool = false
+        let ok = is_ready && !has_error
+        let failed = !is_ready || has_error
+        // let bad: bool = 1 // compile error: integer is not bool
+        return (ok, failed)
+    }
+}

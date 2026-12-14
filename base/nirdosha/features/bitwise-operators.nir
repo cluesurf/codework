@@ -1,0 +1,9 @@
+fn main() {
+    let mask_a: u8 = 0b1100
+    let mask_b: u8 = 0b1010
+    let and_bits: u8 = mask_a & mask_b
+    let or_bits: u8 = mask_a | mask_b
+    let xor_bits: u8 = mask_a ^ mask_b
+    let not_a: u8 = (!mask_a) & 0b1111
+    print(format_str("{} {} {} {}", and_bits, or_bits, xor_bits, not_a)) // 8 14 6 3
+}

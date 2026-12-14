@@ -1,0 +1,5 @@
+second_value|A, B|(pair: (A, B)): B =
+    (_, second) = pair
+    second
+
+assert second_value(("skip", 42)) == 42

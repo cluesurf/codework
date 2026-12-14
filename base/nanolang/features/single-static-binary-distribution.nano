@@ -1,0 +1,10 @@
+# Build static binary with zero external shared-library dependencies:
+# nanoc --static hello.nano -o hello && file hello
+fn main() -> int {
+  (println "Hello, Ada!")
+  return 0
+}
+
+shadow main {
+  assert true
+}

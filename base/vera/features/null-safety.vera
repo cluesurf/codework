@@ -1,0 +1,18 @@
+public fn find_city(@String -> @Option<String>)
+  requires(true)
+  ensures(true)
+  effects(pure)
+{
+  if @String.0 == "BKY" then { Some("Berkeley") } else { None }
+}
+
+public fn city_or_unknown(@String -> @String)
+  requires(true)
+  ensures(true)
+  effects(pure)
+{
+  match find_city(@String.0) {
+    Some(@String) -> @String.0,
+    None -> "unknown"
+  }
+}

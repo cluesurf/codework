@@ -1,0 +1,7 @@
+fn middle(triple) {
+  match triple {
+    (_, y, _) => y
+  }
+}
+
+print(middle(("first", 42, "third")))

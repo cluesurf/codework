@@ -1,0 +1,4 @@
+def formatStatus(name: String, unreadCount: Int): String =
+  "Hello, ${name} (${show(unreadCount)} unread)"
+
+def main() = println(formatStatus("Ada", 3))

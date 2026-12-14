@@ -1,0 +1,9 @@
+// Emit single static executable: forge build --static hello.th --entry main --out hello
+fn main() -> i32
+  req true
+  ens result == 0
+  fx  io
+{
+  println("Hello, Ada!");
+  0
+}

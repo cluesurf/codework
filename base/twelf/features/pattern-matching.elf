@@ -1,0 +1,18 @@
+%use inequality/integers.
+%use equality/strings.
+
+classifyScore : integer -> string -> type.
+classify/perfect : classifyScore 100 "perfect".
+classify/strong : classifyScore S "strong"
+  <- S >= 80
+  <- 99 >= S.
+classify/passing : classifyScore S "passing"
+  <- S >= 60
+  <- 79 >= S.
+classify/retry : classifyScore S "retry"
+  <- 59 >= S.
+
+%query 1 * (classifyScore 100 L1).
+%query 1 * (classifyScore 88 L2).
+%query 1 * (classifyScore 65 L3).
+%query 1 * (classifyScore 42 L4).

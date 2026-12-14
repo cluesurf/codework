@@ -1,0 +1,7 @@
+let float = import! std.float
+
+let hypotenuse width height : Float -> Float -> Float =
+    let square value = value * value
+    float.sqrt (square width + square height)
+
+hypotenuse 3.0 4.0

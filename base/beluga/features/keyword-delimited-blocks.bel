@@ -1,0 +1,19 @@
+LF nat : type = | z : nat | s : nat -> nat;
+
+LF int : type =
+  | zero : int
+  | pos : nat -> int
+  | neg : nat -> int;
+
+LF sign_label : type =
+  | positive : sign_label
+  | negative : sign_label
+  | zero_lbl : sign_label;
+
+module Sign = struct
+  rec classify_sign : [ |- int] -> [ |- sign_label] =
+  fn n => case n of
+    | [ |- pos _] => [ |- positive]
+    | [ |- neg _] => [ |- negative]
+    | [ |- zero] => [ |- zero_lbl];
+end;

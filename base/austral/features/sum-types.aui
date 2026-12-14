@@ -1,0 +1,19 @@
+-- Tagged union with Circle and Rectangle variants and exhaustive area dispatch
+module body Geometry is
+    union Shape: Free is
+        case Circle is
+            radius: DoubleFloat;
+        case Rectangle is
+            width: DoubleFloat;
+            height: DoubleFloat;
+    end;
+
+    function area(shape: Shape): DoubleFloat is
+        case shape of
+            when Circle(radius: DoubleFloat) do
+                return 3.141592653589793 * radius * radius;
+            when Rectangle(width: DoubleFloat, height: DoubleFloat) do
+                return width * height;
+        end case;
+    end;
+end module body.

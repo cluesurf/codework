@@ -1,0 +1,7 @@
+class HigherOrderDemo
+    def applyTwice(fn as Func<of int, int>, value as int) as int is shared
+        return fn(fn(value))
+
+    test
+        result = .applyTwice(do(x as int) = x + 3, 4)
+        assert result == 10

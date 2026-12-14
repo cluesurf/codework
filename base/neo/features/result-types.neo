@@ -1,0 +1,7 @@
+; Tagged Result type encodes parsed port or explicit error message
+type Result T E = Ok T | Err E
+
+fn parsePort (value : i64) -> Result i64 (Arr u8 _) =
+  if value >= 1 && value <= 65535
+  then Ok value
+  else Err "port out of range"

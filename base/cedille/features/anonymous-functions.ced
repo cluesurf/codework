@@ -1,0 +1,11 @@
+module anonymousFunctions.
+
+import nat.
+
+makeAdder : Nat ➔ Nat ➔ Nat
+  = λ step . (λ x . add x step).
+
+addFive : Nat ➔ Nat = makeAdder n5.
+result  : Nat = addFive n7.
+
+check : { result ≃ n12 } = β.

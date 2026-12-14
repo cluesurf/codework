@@ -1,0 +1,16 @@
+fn add_exact(a: i64, b: i64) -> i64 effect(pure) {
+    return a + b
+}
+
+fn divide_safe(a: i64, b: i64) -> i64 effect(raises_div_zero) {
+    if b == 0 {
+        raise_div_zero()
+    }
+    return a / b
+}
+
+// Calling divide_safe inside an effect(pure) function is rejected statically.
+fn main() effect(raises_div_zero, io) {
+    print(add_exact(2, 3))
+    print(divide_safe(12, 4))
+}

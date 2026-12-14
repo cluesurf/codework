@@ -1,0 +1,7 @@
+Chapter: MultiTarget
+
+Shared source built via --target js, --target rust, or --target x86_64.
+
+  greet : Text -> Text
+  greet (name) =
+    "Hello, " ++ name ++ "!"

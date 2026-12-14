@@ -1,0 +1,11 @@
+module control.sign;
+
+fn record_sign(n: Int, log: &mut Vec[String]) {
+    if n > 0 {
+        log.push("pos");
+    } else if n == 0 {
+        log.push("zero");
+    } else {
+        log.push("neg");
+    }
+}

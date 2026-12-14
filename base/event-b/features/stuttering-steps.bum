@@ -1,0 +1,19 @@
+MACHINE CounterRefined
+REFINES CounterAbstract
+VARIABLES count internalStep
+INVARIANTS
+  inv1: count ∈ ℕ
+  inv2: internalStep ∈ ℕ
+EVENTS
+  INITIALISATION
+    begin
+      count := 0
+      internalStep := 0
+    end
+  event stutter
+    then internalStep := internalStep + 1
+    end
+  event increment refines increment
+    then count := count + 1
+    end
+END

@@ -1,0 +1,9 @@
+module selectiveImports.
+
+import stats as s.
+
+-- Bind only min and max into unqualified scope; abs stays unbound.
+min : Nat ➔ Nat ➔ Nat = s/min.
+max : Nat ➔ Nat ➔ Nat = s/max.
+
+smaller : Nat = min n3 n7.

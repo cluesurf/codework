@@ -1,0 +1,19 @@
+-- Case arms match each union constructor and unpack its payload fields
+module body Shapes is
+    union Shape: Free is
+        case Circle is
+            r: DoubleFloat;
+        case Rect is
+            w: DoubleFloat;
+            h: DoubleFloat;
+    end;
+
+    function area(shape: Shape): DoubleFloat is
+        case shape of
+            when Circle(r: DoubleFloat) do
+                return 3.141592653589793 * r * r;
+            when Rect(w: DoubleFloat, h: DoubleFloat) do
+                return w * h;
+        end case;
+    end;
+end module body.

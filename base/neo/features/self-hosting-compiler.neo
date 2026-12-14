@@ -1,0 +1,7 @@
+; Self-hosted bootstrap: stage1 compiles compiler -> stage2 -> stage3 fixpoint
+module neo_compiler
+
+fn compileStage (source : Arr u8 _) -> Arr u8 _
+  = emitLlvmIr(checkRefinements(parseSource(source)))
+
+fn main () -> Arr u8 _ = "stage2 == stage3\n"

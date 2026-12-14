@@ -1,0 +1,19 @@
+let { show } = import! std.show
+let { ? } = import! std.int
+let array = import! std.array
+
+type Codec = { encode : Int -> String }
+
+let hex_digits = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "a", "b", "c", "d", "e", "f"]
+rec let to_hex n : Int -> String =
+    if n < 16 then array.index hex_digits n
+    else to_hex (n / 16) <> array.index hex_digits (n % 16)
+
+let dec_codec : Codec = { encode = \n -> show n }
+let hex_codec : Codec = { encode = to_hex }
+
+let run_codec use_hex value : Bool -> Int -> String =
+    let { encode } = if use_hex then hex_codec else dec_codec
+    encode value
+
+(run_codec False 255, run_codec True 255)

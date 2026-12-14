@@ -1,0 +1,18 @@
+module memory.borrow_demo;
+
+@id("memory.sum_values")
+fn sum_values(values: borrow Vec<i64>) -> i64 {
+    let mut total: i64 = 0;
+    for item in values {
+        total = total + item;
+    }
+    total
+}
+
+@id("memory.run")
+fn run() -> i64 {
+    let mut data: Vec<i64> = [10, 20, 30];
+    let first_sum = sum_values(borrow data);
+    data.push(40);
+    first_sum + data.len()
+}

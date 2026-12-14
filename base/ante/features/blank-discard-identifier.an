@@ -1,0 +1,6 @@
+second_value (pair: (a, b)) : b =
+    (_, second) = pair
+    second
+
+main () =
+    print (second_value ("ignored", 42))

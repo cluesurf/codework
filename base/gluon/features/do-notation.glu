@@ -1,0 +1,16 @@
+let { Option, ? } = import! std.option
+let { flat_map } = import! std.monad
+let { wrap } = import! std.applicative
+let int = import! std.int
+
+let parse_opt text : String -> Option Int =
+    match int.parse text with
+    | Ok n -> Some n
+    | Err _ -> None
+
+let total : Option Int =
+    do x = parse_opt "12"
+    do y = parse_opt "30"
+    wrap (x + y)
+
+total

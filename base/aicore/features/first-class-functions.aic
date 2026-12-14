@@ -1,0 +1,13 @@
+module functions.first_class;
+
+fn add_one(x: Int) -> Int { x + 1 }
+fn square(x: Int) -> Int { x * x }
+
+fn run_pipeline() -> Int {
+    let operations: Vec[Fn(Int) -> Int] = [add_one, square];
+    let mut value = 3;
+    for step in operations {
+        value = step(value);
+    }
+    value
+}

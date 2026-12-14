@@ -1,0 +1,7 @@
+export function middle(triple: (int, int, int)): int {
+  return match (triple) {
+    (_, y, _) => y
+  }
+}
+
+const value = middle((10, 20, 30)) // 20

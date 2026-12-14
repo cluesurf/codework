@@ -1,0 +1,4 @@
+(let ((slot 10))
+  (let ((sum (+ slot 5)))
+    (setq slot "ten")
+    (echo (list sum (string-length slot)))))

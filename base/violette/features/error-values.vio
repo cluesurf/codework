@@ -1,0 +1,11 @@
+func safe_div(numerator: Int, divisor: Int) -> Result<Int, String> {
+    if divisor == 0 {
+        return Fail("#DIV/0!")
+    }
+    return Ok(numerator / divisor)
+}
+
+func compute(divisor: Int) -> Result<Int, String> {
+    let quotient = safe_div(10, divisor)?
+    return Ok(quotient + 5)
+}

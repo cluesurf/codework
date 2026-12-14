@@ -1,0 +1,13 @@
+struct Book {
+    title: str,
+    pages: i64,
+}
+
+fn summarize(book: Book) -> str effect(pure) {
+    return format_str("{} ({} pages)", book.title, book.pages)
+}
+
+fn main() {
+    let sicp: Book = Book("SICP", 657)
+    print(summarize(sicp)) // SICP (657 pages)
+}

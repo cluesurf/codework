@@ -1,0 +1,8 @@
+let $doc := parse-xml(
+      '<company><department name="Eng"><person>Ada</person><person>Ben</person></department></company>'
+    ),
+    $ben := $doc//person[. = 'Ben']
+return map {
+  'department': string($ben/parent::department/@name),
+  'precedingSibling': string($ben/preceding-sibling::person[1])
+}

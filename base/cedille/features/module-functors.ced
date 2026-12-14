@@ -1,0 +1,10 @@
+-- Parameterized module functor over a step delta.
+module makeCounter (step : Nat).
+
+import nat.
+
+increment : Nat ➔ Nat
+  = λ value . add value step.
+
+-- Caller instantiates: import makeCounter n5 as CounterFive.
+-- CounterFive/increment n10 evaluates to 15.

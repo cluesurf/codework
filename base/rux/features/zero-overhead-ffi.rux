@@ -1,0 +1,9 @@
+extern "C" {
+    fn hypot(a: f64, b: f64) -> f64;
+}
+
+fn distance_3_4() -> f64 {
+    unsafe {
+        return hypot(3.0, 4.0);
+    }
+}

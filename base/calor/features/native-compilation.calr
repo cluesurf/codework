@@ -1,0 +1,6 @@
+// Compile with .NET NativeAOT after emitting C#:
+// calor compile hello.calr && dotnet publish -c Release -p:PublishAot=true
+module NativeHello
+  func Main public () -> void
+    ! cw
+    Console.WriteLine("Hello, Ada!")

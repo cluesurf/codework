@@ -1,0 +1,5 @@
+let pure makeAdder step =
+  fn x -> x + step
+
+let addFive = makeAdder 5
+print (addFive 7)

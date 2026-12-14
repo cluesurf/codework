@@ -1,0 +1,16 @@
+%use equality/integers.
+
+fnList : type.
+fnNil : fnList.
+fnCons : (integer -> integer) -> fnList -> fnList.
+
+addOne : integer -> integer = [x] x + 1.
+square : integer -> integer = [x] x * x.
+
+applyAll : fnList -> integer -> integer -> type.
+applyAll/nil : applyAll fnNil X X.
+applyAll/cons : applyAll (fnCons F Fs) X R
+  <- applyAll Fs (F X) R.
+
+ops : fnList = fnCons addOne (fnCons square fnNil).
+%query 1 * (applyAll ops 3 Result).

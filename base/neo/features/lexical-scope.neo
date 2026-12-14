@@ -1,0 +1,8 @@
+; Free identifier base resolves to its defining lexical scope (10)
+let base : i64 = 10
+
+fn addBase (x : i64) -> i64 = x + base
+
+fn caller () -> i64 =
+  let base = 100 in
+  addBase(5)

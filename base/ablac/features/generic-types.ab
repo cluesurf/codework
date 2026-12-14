@@ -1,0 +1,13 @@
+fun <T> firstOrDefault(items: [T], fallback: T): T {
+    if (items.length == 0) {
+        return fallback
+    }
+    return items[0]
+}
+
+fun main: int {
+    val firstNum = firstOrDefault([10, 20], 0)
+    val firstWord = firstOrDefault<string>([], "none")
+    print("$firstNum $firstWord")
+    return 0
+}

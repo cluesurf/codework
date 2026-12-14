@@ -1,0 +1,23 @@
+module higherRankTypes (String : ★) (sA : String) (sB : String).
+
+import nat.
+
+data List (A : ★) : ★
+  = nil : List
+  | cons : A ➔ List ➔ List.
+
+data Pair (A : ★) (B : ★) : ★
+  = mkPair : A ➔ B ➔ Pair.
+
+length : ∀ A : ★ . List ·A ➔ Nat
+  = Λ A . λ xs . μ go . xs {
+    | nil => zero
+    | cons _ rest => succ (go rest)
+    }.
+
+applyToBoth : (∀ A : ★ . List ·A ➔ Nat) ➔ List ·Nat ➔ List ·String ➔ Pair ·Nat ·Nat
+  = λ transform . λ numbers . λ words .
+    mkPair (transform ·Nat numbers) (transform ·String words).
+
+counts : Pair ·Nat ·Nat
+  = applyToBoth length (cons n1 (cons n2 (cons n3 nil))) (cons sA (cons sB nil)).

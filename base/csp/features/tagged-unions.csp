@@ -1,0 +1,7 @@
+datatype Shape = Circle.Int | Rect.Int.Int
+
+area :: (Shape) -> Int
+area(Circle.radius) = (314159 * radius * radius) / 100000
+area(Rect.width.height) = width * height
+
+samples = (area(Circle.2), area(Rect.3.4))

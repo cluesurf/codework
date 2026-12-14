@@ -1,0 +1,11 @@
+; Polymorphic identity instantiates at both Int and String in the same scope
+(defn id [x] x)
+
+(defn demo-poly []
+  (let [n (id 42)
+        s (id @"ok")]
+    (Pair.init n s)))
+
+(defn main []
+  (let [p (demo-poly)]
+    (IO.println &(fmt "(%d, %s)" @(Pair.a &p) (Pair.b &p))))) ; (42, ok)

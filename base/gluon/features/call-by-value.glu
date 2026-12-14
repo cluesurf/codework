@@ -1,0 +1,7 @@
+let add_ten_locally amount : Int -> Int =
+    let amount = amount + 10
+    amount
+
+let price = 50
+let updated = add_ten_locally price
+(updated, price)

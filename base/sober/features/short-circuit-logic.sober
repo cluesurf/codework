@@ -1,0 +1,17 @@
+package main
+
+func safeDivides(divisor int, dividend int) bool {
+    return divisor != 0 && (dividend % divisor == 0)
+}
+
+func main() int {
+    mut probeCount := 0
+    probeSideEffect := () => {
+        probeCount += 1
+        return true
+    }
+    ok := safeDivides(0, 10)
+    skipped := true || probeSideEffect()
+    println("${ok} ${skipped} ${probeCount}") // false true 0
+    return 0
+}

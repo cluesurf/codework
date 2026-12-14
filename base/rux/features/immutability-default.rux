@@ -1,0 +1,8 @@
+fn demo() -> (i32, i32) {
+    let base: i32 = 10;
+    let next: i32 = base + 5;
+    let mut counter: i32 = 0;
+    counter += 1;
+    counter += 1;
+    return (next, counter);
+}

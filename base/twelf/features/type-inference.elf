@@ -1,0 +1,14 @@
+%use equality/integers.
+
+list : type.
+nil : list.
+cons : integer -> list -> list.
+
+% Type reconstruction infers metavariable types without annotations.
+sumDoubled : list -> integer -> integer -> type.
+sumDoubled/nil : sumDoubled nil Acc Acc.
+sumDoubled/cons : sumDoubled (cons X Xs) Acc Total
+  <- sumDoubled Xs (Acc + (2 * X)) Total.
+
+nums : list = cons 1 (cons 2 (cons 3 nil)).
+%query 1 * (sumDoubled nums 0 Result).

@@ -1,0 +1,12 @@
+struct Book {
+  title: string,
+  pages: int
+}
+
+fn formatBook(book: Book) -> string {
+  book.title + " (" + toString(book.pages) + " pages)"
+}
+
+fn demo() -> string {
+  formatBook(Book { title: "SICP", pages: 657 })
+}

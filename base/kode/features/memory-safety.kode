@@ -1,0 +1,12 @@
+fn sumSlice(values: int[]) -> int {
+    total = 0
+    for v in values {
+        total += v
+    }
+    return total
+}
+
+data = [4, 8, 15]
+before = sumSlice(data)
+data.push(16)
+print("before=${before}, after=${sumSlice(data)}")

@@ -1,0 +1,11 @@
+func sumAll(values: ...i32) => i32 {
+    total := 0
+    for _, v := range values {
+        total += v
+    }
+    return total
+}
+
+func main {
+    println(sumAll(1, 2, 3, 4))
+}

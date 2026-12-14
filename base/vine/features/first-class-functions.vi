@@ -1,0 +1,11 @@
+fn add_one(x: N32) -> N32 { x + 1 }
+fn square(x: N32) -> N32 { x * x }
+
+pub fn run_pipeline() -> N32 {
+  let ops: List[fn(N32) -> N32] = [add_one, square];
+  let value = 3;
+  for op in ops.iter() {
+    value = op(value);
+  }
+  value // 16
+}

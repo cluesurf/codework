@@ -1,0 +1,13 @@
+import "std/io"
+
+func main() !int {
+    data := [5]int{10, 20, 30, 40, 50}
+    middle := data[1..4]
+    mut total := 0
+    for n in middle {
+        total = total + n
+    }
+    sameAddr := &middle[0] == &data[1]
+    try io.Printf("{} {}\n", total, sameAddr)
+    return 0
+}

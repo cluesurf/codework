@@ -1,0 +1,10 @@
+module effects.pure;
+
+fn square_sum(a: Int, b: Int) -> Int {
+    // println_str("debug"); // compile error: io effect not declared on pure fn
+    a * a + b * b
+}
+
+fn main() -> Int {
+    square_sum(3, 4)
+}

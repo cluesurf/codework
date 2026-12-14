@@ -1,0 +1,5 @@
+BEGIN
+  INT max retries = 3;
+  PROC total attempts = (INT extra) INT: max retries + extra;
+  print((total attempts(2), newline))
+END

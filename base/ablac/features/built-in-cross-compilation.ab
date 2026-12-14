@@ -1,0 +1,7 @@
+// Cross-compile without external sysroots:
+// ablac build hello.ab --target x86_64-linux -o hello-linux
+// ablac build hello.ab --target aarch64-macos -o hello-macos
+fun main: int {
+    print("Hello, Ada!")
+    return 0
+}

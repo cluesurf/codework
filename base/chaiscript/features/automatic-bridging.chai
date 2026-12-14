@@ -1,0 +1,8 @@
+// Host C++ binds native functions with zero wrapper boilerplate:
+// chai.add(chaiscript::fun(&std::string::size), "size");
+
+def measureNative(string text) {
+    return text.size()
+}
+
+var length = measureNative("hello") // 5

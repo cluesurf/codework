@@ -1,0 +1,5 @@
+fn main():
+    let port: i32 = 8080
+    let next_port: i32 = port + 1
+    // Reassigning `port = 9090` fails compile-time immutability checks
+    print(next_port)

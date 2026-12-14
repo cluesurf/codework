@@ -1,0 +1,8 @@
+var words: [string] = ["ant", "bear", "cat"];
+var totalChars: int = 0;
+
+for (var word in words) {
+    totalChars += word.length();
+}
+
+print totalChars;

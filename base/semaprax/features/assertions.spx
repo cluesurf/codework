@@ -1,0 +1,9 @@
+module math.ratio;
+
+@id("math.positive_ratio")
+fn positive_ratio(numerator: f64, denominator: f64) -> f64
+    requires denominator > 0.0
+{
+    assert(denominator > 0.0);
+    numerator / denominator
+}

@@ -1,0 +1,8 @@
+module stats.summary;
+
+@id("stats.summarize")
+fn summarize() -> i64 {
+    let count = 42;
+    let scores = [1.5, 2.5];
+    count + scores.len()
+}

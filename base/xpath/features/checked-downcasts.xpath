@@ -1,0 +1,6 @@
+let $stringLengthOrMinusOne := function($value as item()) as xs:integer {
+  if ($value instance of xs:string)
+  then string-length($value treat as xs:string)
+  else -1
+}
+return ($stringLengthOrMinusOne('hello'), $stringLengthOrMinusOne(99))

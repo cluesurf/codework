@@ -1,0 +1,18 @@
+namespace Demo.Coroutines
+using Pop.Coroutine
+
+private function emitSteps(): Void
+    Coroutine.yield("step-1")
+    Coroutine.yield("step-2")
+end
+
+public function demo(): (String, String, String)
+    local co = Coroutine.create(function(): String
+        emitSteps()
+        return "done"
+    end)
+    local first = Coroutine.resume(co)
+    local second = Coroutine.resume(co)
+    local finalValue = Coroutine.resume(co)
+    return (first, second, finalValue)
+end

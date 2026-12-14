@@ -1,0 +1,15 @@
+export function deposit(mutable accountBalance: int, amount: int): void {
+  accountBalance = accountBalance + amount
+}
+
+export function transfer(mutable source: int, mutable target: int, amount: int): void {
+  source = source - amount
+  target = target + amount
+}
+
+export function demoInout(): int {
+  let balance = 100
+  deposit(mutable balance, 40)
+  // transfer(mutable balance, mutable balance, 20) is rejected for aliasing
+  return balance // 140
+}

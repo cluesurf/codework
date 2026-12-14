@@ -1,0 +1,9 @@
+fun formatStatus(name: string, unreadCount: int): string {
+    return "Hello, $name ($unreadCount unread)"
+}
+
+fun main: int {
+    val status = formatStatus("Ada", 3)
+    print(status)
+    return 0
+}

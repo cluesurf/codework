@@ -1,0 +1,5 @@
+MODULE main
+DEFINE
+  tags := {red, blue, red, green};
+  cardinality := count(red in tags, blue in tags, green in tags);
+INVARSPEC cardinality = 3

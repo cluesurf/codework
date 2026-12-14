@@ -1,0 +1,13 @@
+interface Greeter
+    def greet(name as String) as String
+
+class FriendlyGreeter implements Greeter
+    def greet(name as String) as String
+        return 'Hello, [name]!'
+
+class GreeterClient
+    def run(greeter as Greeter) as String is shared
+        return greeter.greet('Ada')
+
+    test
+        assert .run(FriendlyGreeter()) == 'Hello, Ada!'

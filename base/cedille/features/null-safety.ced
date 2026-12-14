@@ -1,0 +1,23 @@
+module nullSafety.
+
+data CityCode : ★ = codeBKY : CityCode | codeZZZ : CityCode.
+data CityName : ★ = berkeley : CityName | unknown : CityName.
+
+data Maybe (A : ★) : ★
+  = nothing : Maybe
+  | just : A ➔ Maybe.
+
+findCity : CityCode ➔ Maybe ·CityName
+  = λ code . μ' code {
+    | codeBKY => just berkeley
+    | codeZZZ => nothing
+    }.
+
+withDefault : ∀ A : ★ . A ➔ Maybe ·A ➔ A
+  = Λ A . λ fallback . λ m . μ' m {
+    | nothing => fallback
+    | just x => x
+    }.
+
+found   : CityName = withDefault ·CityName unknown (findCity codeBKY).
+missing : CityName = withDefault ·CityName unknown (findCity codeZZZ).

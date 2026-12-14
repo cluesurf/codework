@@ -1,0 +1,14 @@
+namespace Demo.Generics
+
+public function firstOrDefault<T>(items: Array<T>, fallback: T): T
+    if Array.length(items) == 0 then
+        return fallback
+    end
+    return items[0]
+end
+
+public function demo(): (Int, String)
+    local firstNum = firstOrDefault([10, 20], 0)
+    local firstWord = firstOrDefault([], "none")
+    return (firstNum, firstWord)
+end

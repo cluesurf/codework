@@ -1,0 +1,8 @@
+module Shadowing
+
+fn parse_and_double() -> i64 {
+    let value: str = "42";
+    let value: i64 = parse_i64(value);
+    let value: i64 = value * 2;
+    value
+}

@@ -1,0 +1,11 @@
+BEGIN
+  PROC add ten locally = (INT amount) INT:
+  BEGIN
+    INT local := amount;
+    local := local + 10;
+    local
+  END;
+  INT price := 50;
+  INT updated = add ten locally(price);
+  print((updated, price, newline))
+END

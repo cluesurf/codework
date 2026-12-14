@@ -1,0 +1,10 @@
+class WordLengthSum
+    def sumLengths as int is shared
+        words = ['ant', 'bear', 'cat']
+        total = 0
+        for word in words
+            total += word.length
+        return total
+
+    test
+        assert .sumLengths == 10

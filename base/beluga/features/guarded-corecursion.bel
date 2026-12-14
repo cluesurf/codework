@@ -1,0 +1,12 @@
+LF nat : type = | z : nat | s : nat -> nat;
+
+coinductive Stream : ctype =
+  | Head : Stream :: [ |- nat]
+  | Tail : Stream :: Stream;
+
+% Productivity-guarded: corecursive call sits directly under .Tail.
+rec ones : Stream =
+  fun
+  | .Head => [ |- s z]
+  | .Tail => ones;
+% Unguarded `rec bad : Stream = bad.Tail` is rejected.

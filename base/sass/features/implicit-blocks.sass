@@ -1,0 +1,10 @@
+@use 'sass:string'
+
+@mixin with-banner($title)
+  $upper: string.to-upper-case($title)
+  .banner
+    @content($upper)
+
+@include with-banner("alert") using ($label)
+  &::before
+    content: "[#{$label}]"

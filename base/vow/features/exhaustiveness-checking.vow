@@ -1,0 +1,16 @@
+module Exhaustive
+
+enum TrafficLight {
+    Red,
+    Yellow,
+    Green,
+}
+
+// Exhaustive match with no wildcard: omitting any variant fails `vowc check`.
+fn next_light(light: TrafficLight) -> TrafficLight {
+    match light {
+        TrafficLight::Red => TrafficLight::Green,
+        TrafficLight::Yellow => TrafficLight::Red,
+        TrafficLight::Green => TrafficLight::Yellow,
+    }
+}

@@ -1,0 +1,11 @@
+-- Explicit static signatures verify argument and return types at compile time
+module body Billing is
+    function lineTotal(unitPrice: Int32, quantity: Int32): Int32 is
+        return unitPrice * quantity;
+    end;
+
+    function sampleTotal(): Int32 is
+        -- lineTotal("15", 3) is rejected statically by the type checker
+        return lineTotal(15, 3); -- 45
+    end;
+end module body.

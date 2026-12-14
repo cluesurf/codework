@@ -1,0 +1,7 @@
+namespace Demo.Strings
+
+public function buildGreeting(): (String, Bool)
+    local greeting = "Hello, \"world\"\n"
+    local endsWithNewline = String.endsWith(greeting, "\n")
+    return (greeting, endsWithNewline)
+end

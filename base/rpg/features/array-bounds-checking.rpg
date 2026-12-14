@@ -1,0 +1,16 @@
+**FREE
+dcl-s nums int(10) dim(3);
+
+nums = %list(10: 20: 30);
+dsply (%char(readAt(nums: 3))); // 30 (1-based indexing)
+monitor;
+  dsply (%char(readAt(nums: 5))); // traps RNX0121 out-of-bounds
+on-error;
+  dsply ('Index out of bounds caught');
+endmon;
+*inlr = *on;
+
+dcl-proc readAt;
+  dcl-pi *n int(10); arr int(10) dim(3) const; idx int(10) value; end-pi;
+  return arr(idx);
+end-proc;

@@ -1,0 +1,26 @@
+import "std/io"
+
+enum ShapeKind u8 { Circle, Rectangle }
+
+struct Shape {
+    kind   ShapeKind
+    radius f64
+    width  f64
+    height f64
+}
+
+func area(s Shape) f64 {
+    switch s.kind {
+    case ShapeKind.Circle:
+        return 3.141592653589793 * s.radius * s.radius
+    case ShapeKind.Rectangle:
+        return s.width * s.height
+    }
+}
+
+func main() !int {
+    c := Shape{kind: ShapeKind.Circle, radius: 2.0, width: 0.0, height: 0.0}
+    r := Shape{kind: ShapeKind.Rectangle, radius: 0.0, width: 3.0, height: 4.0}
+    try io.Printf("{.5} {.1}\n", area(c), area(r))
+    return 0
+}

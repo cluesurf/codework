@@ -1,0 +1,5 @@
+# Array literal allocates an ordered sequence directly in tape memory
+def inspect_primes() -> {Int64, Int64, Int64}
+  primes = [2, 3, 5, 7, 11]
+  {primes.length, primes[0], primes[-1]}
+end

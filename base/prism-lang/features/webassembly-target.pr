@@ -1,0 +1,8 @@
+-- Compile to WebAssembly:
+--   prism build --target wasm32 math.pr -o math.wasm
+
+pub fn add(a : Int, b : Int) : Int =
+  a + b
+
+fn main() : Unit =
+  println(show_int(add(20, 22)))

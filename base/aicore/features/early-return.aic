@@ -1,0 +1,10 @@
+module control.early_return;
+
+fn first_even(nums: Vec[Int]) -> Int {
+    for n in nums {
+        if n % 2 == 0 {
+            return n;
+        }
+    }
+    -1
+}

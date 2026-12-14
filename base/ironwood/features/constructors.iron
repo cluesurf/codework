@@ -1,0 +1,21 @@
+package demo;
+
+public class Rectangle {
+    public final int width;
+    public final int height;
+    public final int area;
+
+    public Rectangle(int width, int height) {
+        if (width <= 0 || height <= 0) {
+            throw new IllegalArgumentException("dimensions must be positive");
+        }
+        this.width = width;
+        this.height = height;
+        this.area = width * height;
+    }
+
+    public static void main(String[] args) {
+        Rectangle box = new Rectangle(3, 6);
+        System.out.println(box.area); // 18
+    }
+}

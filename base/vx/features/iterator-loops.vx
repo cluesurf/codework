@@ -1,0 +1,9 @@
+fn main() -> i32 {
+  let words = ["ant", "bear", "cat"];
+  let mut total_len: usize = 0;
+  for word in words {
+    total_len += word.len();
+  }
+  print(total_len); // 10
+  return 0;
+}

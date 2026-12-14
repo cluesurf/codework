@@ -1,0 +1,17 @@
+resource class MockLock(val log: List<string>) {
+    init {
+        log.push("acquired")
+    }
+    fun drop() {
+        log.push("released")
+    }
+}
+
+fun runGuarded(log: List<string>, failEarly: bool): int {
+    val lock = MockLock(log)
+    defer { lock.drop() }
+    if (failEarly) {
+        return -1
+    }
+    return 0
+}

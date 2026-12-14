@@ -1,0 +1,14 @@
+module shadowing.
+
+import nat.
+
+data Text : ★ = raw42 : Text.
+
+parseText : Text ➔ Nat
+  = λ t . μ' t { | raw42 => n42 }.
+
+doubled : Nat
+  = [ value : Text = raw42 ] -
+    [ value : Nat  = parseText value ] -
+    [ value : Nat  = mult value (succ (succ zero)) ] -
+    value.

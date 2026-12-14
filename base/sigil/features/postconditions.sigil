@@ -1,0 +1,11 @@
+fn abs_val(x: Int) -> Int
+  intent "Return the absolute value of an integer"
+  requires none
+  ensures result >= 0 && (result == x || result == -x)
+  effects none
+{
+  if x < 0 {
+    return -x;
+  }
+  return x;
+}

@@ -1,0 +1,20 @@
+node : type.
+leaf : node.
+link : node -> node.
+
+% Reachable chain from head remains live across tracing GC passes.
+tail : node = leaf.
+middle : node = link tail.
+head : node = link middle.
+
+% Orphan cycle becomes unreachable once dropped and is reclaimed by GC.
+edge : node -> node -> type.
+orphanA : node.
+orphanB : node.
+cycle/ab : edge orphanA orphanB.
+cycle/ba : edge orphanB orphanA.
+
+keepHead : node -> node -> type.
+keepHead/ok : keepHead _ head.
+
+%query 1 * (keepHead orphanA Live).

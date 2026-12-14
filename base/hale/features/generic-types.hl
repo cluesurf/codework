@@ -1,0 +1,12 @@
+fn firstOrDefault<T>(items: List<T>, fallback: T) -> T {
+    if items.len() == 0 {
+        return fallback;
+    }
+    return items[0];
+}
+
+fn main() {
+    let num = firstOrDefault([10, 20], 0);
+    let text = firstOrDefault<String>([], "none");
+    println(to_string(num) + " " + text); // 10 none
+}

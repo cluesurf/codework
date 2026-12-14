@@ -1,0 +1,5 @@
+def add-check : evidence {plus 2 3 == 5 : Nat} :=
+  refl
+
+def append-check : evidence {append [1, 2] [3] == [1, 2, 3] : List Int} :=
+  refl

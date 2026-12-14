@@ -1,0 +1,15 @@
+module CheckedMath
+
+// `+!` is Vow's built-in checked addition operator that traps on overflow.
+fn checked_add_u8(a: u8, b: u8) -> u8 vow {
+    requires: a <= 255 - b,
+    ensures: result == a +! b
+} {
+    a +! b
+}
+
+fn main() -> i32 {
+    let ok: u8 = checked_add_u8(200, 50); // 250
+    // checked_add_u8(250, 10) traps on u8 overflow and fails ESBMC check.
+    if ok == 250 { 0 } else { 1 }
+}

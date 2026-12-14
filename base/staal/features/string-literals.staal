@@ -1,0 +1,5 @@
+fn main() -> (Bool, Int) {
+    let greeting = "Hello, \"world\"\n"
+    let has_newline = ends_with(greeting, "\n")
+    return (has_newline, len(greeting))
+}

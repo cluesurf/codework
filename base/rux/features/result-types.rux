@@ -1,0 +1,14 @@
+fn parse_port(text: str) -> Result<u16, str> {
+    let parsed: Result<i64, str> = parse_i64(text);
+    match parsed {
+        Ok(port) => {
+            if port >= 1 && port <= 65535 {
+                return Ok(port as u16);
+            }
+            return Err("port out of range");
+        },
+        Err(_) => {
+            return Err("invalid integer");
+        },
+    }
+}

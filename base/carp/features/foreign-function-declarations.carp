@@ -1,0 +1,6 @@
+; register declares external C symbols with static Carp signatures
+(system-include "stdlib.h")
+(register c-abs (Fn [Int] Int) "abs")
+
+(defn main []
+  (IO.println &(fmt "%d %d" (c-abs -42) (c-abs 17)))) ; 42 17

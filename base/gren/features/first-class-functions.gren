@@ -1,0 +1,17 @@
+module FirstClass exposing (result)
+
+addOne : Int -> Int
+addOne x =
+    x + 1
+
+square : Int -> Int
+square x =
+    x * x
+
+operations : Array (Int -> Int)
+operations =
+    [ addOne, square ]
+
+result : Int
+result =
+    Array.foldl (\fn acc -> fn acc) 3 operations

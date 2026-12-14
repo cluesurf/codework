@@ -1,0 +1,15 @@
+fmod TEMP-TIER is
+  protecting INT .
+  protecting STRING .
+  op tier : Int -> String .
+  var T : Int .
+  eq tier(T) =
+    if T >= 30 then "hot"
+    else if T >= 15 then "mild"
+    else "cold"
+    fi fi .
+endfm
+
+red tier(32) .
+red tier(20) .
+red tier(5) .

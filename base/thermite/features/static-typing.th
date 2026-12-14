@@ -1,0 +1,17 @@
+fn line_total(unit_price: i64, quantity: i64) -> i64
+  req unit_price >= 0 && quantity >= 0
+  ens result == unit_price * quantity
+  fx  pure
+{
+  unit_price * quantity
+}
+
+fn main() -> i32
+  req true
+  ens result == 0
+  fx  io
+{
+  let total: i64 = line_total(15, 3);
+  println(total);
+  0
+}

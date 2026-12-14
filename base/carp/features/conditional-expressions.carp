@@ -1,0 +1,10 @@
+; Inline cond expressions bind immutable results without pre-declaration
+(defn temp-tier [temp]
+  (let [tier (cond
+               (>= temp 30) "hot"
+               (>= temp 15) "mild"
+               "cold")]
+    @tier))
+
+(defn main []
+  (IO.println &(temp-tier 22))) ; mild

@@ -1,0 +1,6 @@
+module Purity
+  func SquareSum public (int:a, int:b) -> int
+    !
+    => result >= 0
+    // Console.WriteLine or global mutation inside `!` is rejected statically
+    return a * a + b * b

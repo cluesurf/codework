@@ -1,0 +1,19 @@
+module firstClassFunctions.
+
+import nat.
+
+data List (A : ★) : ★
+  = nil : List
+  | cons : A ➔ List ➔ List.
+
+addOne : Nat ➔ Nat = λ x . succ x.
+square : Nat ➔ Nat = λ x . mult x x.
+
+applyAll : List ·(Nat ➔ Nat) ➔ Nat ➔ Nat
+  = λ fs . μ go . fs {
+    | nil => λ x . x
+    | cons f rest => λ x . go rest (f x)
+    }.
+
+ops    : List ·(Nat ➔ Nat) = cons addOne (cons square nil).
+result : Nat = applyAll ops n3.

@@ -1,0 +1,13 @@
+async fn loadName(name: String) -> String {
+    return name;
+}
+
+async fn fetchGreeting(name: String) -> String {
+    let resolved = await loadName(name);
+    return f"Hello, {resolved}!";
+}
+
+async fn main() {
+    let message = await fetchGreeting("Ada");
+    assert(message == "Hello, Ada!");
+}

@@ -1,0 +1,11 @@
+// Compile freestanding no_std object: forge build --no-std mmio.th
+#![no_std]
+
+#[no_mangle]
+pub extern "C" fn add_mmio(a: u32, b: u32) -> u32
+  req true
+  ens result == a.wrapping_add(b)
+  fx  pure
+{
+  a.wrapping_add(b)
+}

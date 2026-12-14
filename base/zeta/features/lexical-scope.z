@@ -1,0 +1,10 @@
+const BASE: i64 = 10;
+
+fn add_base(x: i64) -> i64 {
+    x + BASE
+}
+
+fn caller() -> i64 {
+    let base: i64 = 100;
+    add_base(5) // resolves BASE from surrounding lexical scope -> 15
+}

@@ -1,0 +1,16 @@
+function findCity(code: String) -> Option<String>
+    terminates
+{
+    if code == "BKY" {
+        Option::Some("Berkeley")
+    } else {
+        Option::None
+    }
+}
+
+function resolveCity(code: String) -> String {
+    match findCity(code) {
+        Option::Some(city) => city,
+        Option::None => "unknown"
+    }
+}

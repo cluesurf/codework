@@ -1,0 +1,12 @@
+module math.double_sum;
+
+@id("math.double_sum")
+fn double_sum() -> i64 {
+    let numbers = [1, 2, 3];
+    let mut total = 0;
+    for item in numbers {
+        let doubled = item * 2;
+        total = total + doubled;
+    }
+    total
+}

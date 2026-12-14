@@ -1,0 +1,17 @@
+структура Node
+  name текст
+  next
+кінець
+
+дія buildOrphanCycle()
+  orphanA = Node("A", пусто)
+  orphanB = Node("B", orphanA)
+  orphanA.next = orphanB
+кінець
+
+tail = Node("tail", пусто)
+middle = Node("middle", tail)
+head = Node("head", middle)
+
+buildOrphanCycle()
+друк([head.name, head.next.name, head.next.next.name])

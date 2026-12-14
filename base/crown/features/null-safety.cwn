@@ -1,0 +1,15 @@
+module cities {
+    fn find_city(code: Text) -> Option<Text> {
+        if code == "BKY" {
+            return Some("Berkeley")
+        }
+        return None
+    }
+
+    pub fn resolve_city(code: Text) -> Text {
+        match find_city(code) {
+            Some(city) => return city
+            None => return "unknown"
+        }
+    }
+}

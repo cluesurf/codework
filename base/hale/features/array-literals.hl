@@ -1,0 +1,9 @@
+fn primeBounds() -> (Int, Int, Int) {
+    let primes: List<Int> = [2, 3, 5, 7, 11];
+    return (primes.len(), primes[0], primes[primes.len() - 1]);
+}
+
+fn main() {
+    let (len, first, last) = primeBounds();
+    println(to_string(len) + ", " + to_string(first) + ", " + to_string(last)); // 5, 2, 11
+}

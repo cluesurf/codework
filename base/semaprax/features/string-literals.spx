@@ -1,0 +1,7 @@
+module text.escape;
+
+@id("text.greeting_ends_with_lf")
+fn greeting_ends_with_lf() -> bool {
+    let greeting: String = "Hello, \"world\"\n";
+    greeting.ends_with("\n")
+}

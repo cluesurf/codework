@@ -1,0 +1,5 @@
+formatStatus(name, unreadCount)
+  return "Hello, %s (%s unread)" % (name unreadCount)
+
+.inbox-status::before
+  content formatStatus("Ada", 3)

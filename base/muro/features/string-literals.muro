@@ -1,0 +1,5 @@
+def greeting : run String :=
+  "Hello, \"world\"\n"
+
+def greeting-has-newline : run Bool :=
+  string-ends-with greeting "\n"

@@ -1,0 +1,13 @@
+import "abla/subparser"
+
+// Abla lets modules invoke library-defined subparser readers with $name
+compile subparser typedMath(source: TokenStream): Expr {
+    return source.parseCheckedExpr()
+}
+
+fun doubleNum(x: int): int = $typedMath { x * 2 }
+
+fun main: int {
+    print("${doubleNum(7)}")
+    return 0
+}

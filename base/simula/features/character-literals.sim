@@ -1,0 +1,9 @@
+Begin
+   Character Letter;
+   Integer LetterCode, OmegaCode;
+   Letter := 'A';
+   LetterCode := Rank(Letter);
+   OmegaCode := 937; ! Unicode scalar value U+03A9 for Omega;
+   OutInt(LetterCode, 0); OutText(" "); OutInt(OmegaCode, 0);
+   OutImage;
+End;

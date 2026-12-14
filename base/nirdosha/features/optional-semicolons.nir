@@ -1,0 +1,9 @@
+fn sum_pair(a: i64, b: i64) -> i64 effect(pure) {
+    let left: i64 = a + 1
+    let right: i64 = b + 1
+    return left + right
+}
+
+fn main() {
+    print(sum_pair(4, 6)) // 12
+}

@@ -1,0 +1,9 @@
+namespace Demo.Counted
+
+public function sumSquares(): Int
+    local total = 0
+    for i = 1, 5, 1 do
+        total = total + i * i
+    end
+    return total
+end

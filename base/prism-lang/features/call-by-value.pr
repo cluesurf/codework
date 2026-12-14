@@ -1,0 +1,9 @@
+fn add_ten_locally(amount : Int) : Int =
+  var local_amount := amount
+  local_amount := local_amount + 10
+  local_amount
+
+fn main() : Unit =
+  let price = 50
+  let updated = add_ten_locally(price)
+  println("{show_int(updated)}, {show_int(price)}")

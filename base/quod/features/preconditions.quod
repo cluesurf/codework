@@ -1,0 +1,10 @@
+fn safe_div(a: int, b: int) -> int
+  requires b != 0
+  ensures result == a / b
+{
+  a / b
+}
+
+fn checkedDivide(a: int, b: int) -> int {
+  if b != 0 { safe_div(a, b) } else { 0 }
+}

@@ -1,0 +1,4 @@
+fn main():
+    let greeting: String = "Hello, \"world\"\n"
+    let valid = greeting.ends_with("\n") && greeting.contains("\"world\"")
+    print(valid)

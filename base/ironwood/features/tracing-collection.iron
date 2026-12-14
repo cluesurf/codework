@@ -1,0 +1,21 @@
+package demo;
+
+public class Node {
+    public String label;
+    public Node next;
+    public Node(String label) { this.label = label; }
+
+    public static void main(String[] args) {
+        Node head = new Node("head");
+        head.next = new Node("middle");
+        head.next.next = new Node("tail");
+        Node orphanA = new Node("a");
+        Node orphanB = new Node("b");
+        orphanA.next = orphanB;
+        orphanB.next = orphanA;
+        orphanA = null;
+        orphanB = null;
+        Memory.collect(); // traces live roots from head; reclaims orphan cycle
+        System.out.println(head.next.next.label); // tail
+    }
+}

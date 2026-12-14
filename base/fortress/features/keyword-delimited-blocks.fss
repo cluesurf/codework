@@ -1,0 +1,15 @@
+component SignDemo
+export Executable
+
+classifySign(n: ZZ32): String = do
+  if n > 0 then
+    "positive"
+  elif n < 0 then
+    "negative"
+  else
+    "zero"
+  end
+end
+
+run() = println(classifySign(5) " " classifySign(-3) " " classifySign(0))
+end

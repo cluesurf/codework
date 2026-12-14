@@ -1,0 +1,18 @@
+function firstOrDefault<T>(items: &Slice<T>, fallback: T) -> T
+    terminates
+    effects { read(items) }
+{
+    if items.len > 0 {
+        items[0]
+    } else {
+        fallback
+    }
+}
+
+function main() -> Int32 {
+    let nums = [10, 20]
+    let empty: [String; 0] = []
+    assert(firstOrDefault(&nums[..], 0) == 10)
+    assert(firstOrDefault(&empty[..], "none") == "none")
+    0
+}

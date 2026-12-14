@@ -1,0 +1,17 @@
+MODULE SecretCounters;
+TYPE
+  SecretCounter* = RECORD
+    count: INTEGER (* unexported: inaccessible outside SecretCounters *)
+  END;
+
+PROCEDURE Init*(VAR c: SecretCounter);
+BEGIN
+  c.count := 0
+END Init;
+
+PROCEDURE Next*(VAR c: SecretCounter): INTEGER;
+BEGIN
+  INC(c.count);
+  RETURN c.count
+END Next;
+END SecretCounters.

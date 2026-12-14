@@ -1,0 +1,7 @@
+CONTEXT EvenSquares
+CONSTANTS evenSquares
+AXIOMS
+  axm1: evenSquares = { x · x ∈ 1‥10 ∧ x mod 2 = 0 ∣ x * x }
+THEOREMS
+  thm1: evenSquares = {4, 16, 36, 64, 100}
+END

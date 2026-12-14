@@ -1,0 +1,4 @@
+{% set evens = range(2, 10, 2) %}
+{% set total = evens|reduce((carry, value) => carry + value, 0) %}
+
+{{ evens|join(', ') }} -> {{ total }}

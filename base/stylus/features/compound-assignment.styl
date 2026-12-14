@@ -1,0 +1,14 @@
+callCounter = 0
+
+nextSlot()
+  callCounter += 1
+  return "1"
+
+bumpSlot(counts, getIndex)
+  counts[getIndex()] += 5
+  return counts["1"]
+
+slots = { "0": 10, "1": 20 }
+.counter
+  --updated bumpSlot(slots, nextSlot)
+  --calls callCounter

@@ -1,0 +1,17 @@
+var probeCount = 0
+
+fun safeDivides(divisor: int, dividend: int): bool {
+    return divisor != 0 && (dividend % divisor == 0)
+}
+
+fun probeSideEffect: bool {
+    probeCount += 1
+    return true
+}
+
+fun main: int {
+    val divides = safeDivides(0, 10)
+    val skipped = true || probeSideEffect()
+    print("$divides $skipped count=$probeCount")
+    return 0
+}

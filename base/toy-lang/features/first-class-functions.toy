@@ -1,0 +1,14 @@
+fn addOne(x: int) {
+    return x + 1;
+}
+
+fn square(x: int) {
+    return x * x;
+}
+
+var ops = [addOne, square];
+var value: int = 3;
+for (var i = 0; i < ops.length(); i++) {
+    value = ops[i](value);
+}
+print value;

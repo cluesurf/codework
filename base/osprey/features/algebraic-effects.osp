@@ -1,0 +1,15 @@
+effect Ask {
+    target: fn() -> string
+}
+
+fn greet() -> string with Ask {
+    let name = perform Ask.target()
+    "Hello, ${name}!"
+}
+
+test("handler supplies value and resumes greet", fn() => {
+    let result = handle Ask {
+        target => "Ada"
+    } in greet()
+    expect(result, "Hello, Ada!")
+})

@@ -1,0 +1,11 @@
+(set-logic ALL)
+(declare-datatype Node ((N0) (N1) (N2) (N3)))
+(declare-fun next (Node Node) Bool)
+(declare-fun reach (Node Node) Bool)
+(assert (forall ((u Node) (v Node)) (=> (next u v) (reach u v))))
+(assert (forall ((u Node) (v Node) (w Node))
+  (=> (and (reach u v) (next v w)) (reach u w))))
+; Search scope-4 models for a counterexample to acyclicity
+(assert (exists ((n Node)) (reach n n)))
+(check-sat)
+(get-model)

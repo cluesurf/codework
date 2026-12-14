@@ -1,0 +1,18 @@
+hue : type.
+red : hue.
+green : hue.
+blue : hue.
+
+color : hue -> type.
+color/r : color red.
+color/g : color green.
+color/b : color blue.
+
+allowed : hue -> type.
+allowed/b : allowed blue.
+
+pickAllowed : hue -> type.
+pick/go : pickAllowed C <- color C <- allowed C.
+
+% Tries red and green, backtracks on failure, and solves C = blue.
+%query 1 * (pickAllowed C).

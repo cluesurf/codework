@@ -1,0 +1,7 @@
+format_id(id: Int or Str): Str =
+    match id:
+        (n: Int) -> "#\{n}"
+        (s: Str) -> "@\{s}"
+
+assert format_id(42) == "#42"
+assert format_id("ada") == "@ada"

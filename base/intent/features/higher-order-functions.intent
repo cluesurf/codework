@@ -1,0 +1,15 @@
+module higher_order version "1.0.0";
+
+function applyTwice(fn: function(Int) returns Int, value: Int) returns Int {
+    return fn(fn(value));
+}
+
+function addThree(x: Int) returns Int {
+    return x + 3;
+}
+
+entry function main() returns Int {
+    let result: Int = applyTwice(addThree, 4);
+    assert(result == 10);
+    return 0;
+}

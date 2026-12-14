@@ -1,0 +1,13 @@
+// Bounded repeat over a fixed-capacity list is statically verified;
+// placing a model call inside an unbounded `loop` is rejected at check time (E005)
+fn filter_header(header: List<Int, 8>) -> Int {
+    let checksum = 0
+    let index = 0
+    repeat 8 {
+        if index < len(header) {
+            set checksum = checksum + header[index]
+        }
+        set index = index + 1
+    }
+    return checksum
+}

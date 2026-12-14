@@ -1,0 +1,17 @@
+-- Inner block confines its variable strictly while outer total stays 10
+module body Blocks is
+    record Pair: Free is
+        first: Int32;
+        second: Int32;
+    end;
+
+    function demoBlocks(): Pair is
+        let total: Int32 := 10;
+        let innerTotal: Int32 := 0;
+        if true then
+            let scopedTotal: Int32 := 25;
+            innerTotal := scopedTotal;
+        end if;
+        return Pair(first => innerTotal, second => total);
+    end;
+end module body.

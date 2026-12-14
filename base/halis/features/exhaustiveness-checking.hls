@@ -1,0 +1,14 @@
+enum TrafficLight {
+    Red,
+    Yellow,
+    Green
+}
+
+fn next_light(light: TrafficLight) -> TrafficLight {
+    # Omitting any variant fails exhaustiveness checking at compile time
+    return match light {
+        Red => TrafficLight.Green,
+        Green => TrafficLight.Yellow,
+        Yellow => TrafficLight.Red
+    }
+}

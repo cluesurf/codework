@@ -1,0 +1,17 @@
+public data ChainNode {
+  Node(@Int, @Option<ChainNode>)
+}
+
+public fn build_and_sum(@Unit -> @Int)
+  requires(true)
+  ensures(true)
+  effects(pure)
+{
+  let @ChainNode = Node(1, Some(Node(2, Some(Node(3, None)))));
+  -- Unreachable temporary structures are reclaimed automatically by WebAssembly tracing GC
+  let @Option<ChainNode> = Some(Node(99, Some(Node(100, None))));
+  match @ChainNode.0 {
+    Node(@Int, Some(Node(@Int, Some(Node(@Int, None))))) -> @Int.2 + @Int.1 + @Int.0,
+    _ -> 0
+  }
+}

@@ -1,0 +1,19 @@
+pub struct ScopeGuard({
+  name: String,
+  log: &List[String],
+});
+
+pub fn release(ScopeGuard({ name, log }): ScopeGuard) {
+  (*log).push_back("drop:{name}");
+}
+
+pub fn trace_scopes() -> List[String] {
+  let log = [];
+  let outer = ScopeGuard({ name: "outer", log: &log });
+  {
+    let inner = ScopeGuard({ name: "inner", log: &log });
+    release(inner);
+  }
+  release(outer);
+  log // ["drop:inner", "drop:outer"]
+}

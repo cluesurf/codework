@@ -1,0 +1,10 @@
+// Self-hosted bootstrap fixpoint verification:
+//   vowc-stage1 build compiler/main.vow -o vowc-stage2
+//   vowc-stage2 build compiler/main.vow -o vowc-stage3
+//   cmp vowc-stage2 vowc-stage3
+module Bootstrap
+
+fn main() -> i32 [io] {
+    print_str("vowc self-hosted stage");
+    0
+}

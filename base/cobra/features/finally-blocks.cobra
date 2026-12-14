@@ -1,0 +1,19 @@
+class CleanupDemo
+    def runWithCleanup(shouldFail as bool, log as List<of String>) is shared
+        try
+            log.add('open')
+            if shouldFail
+                throw InvalidOperationException('boom')
+        finally
+            log.add('closed')
+
+    test
+        okLog = List<of String>()
+        .runWithCleanup(false, okLog)
+        assert okLog == ['open', 'closed']
+        errLog = List<of String>()
+        try
+            .runWithCleanup(true, errLog)
+        catch InvalidOperationException
+            pass
+        assert errLog == ['open', 'closed']

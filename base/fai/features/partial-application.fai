@@ -1,0 +1,9 @@
+module Logging
+
+public formatTag : String -> String -> String
+let formatTag prefix text =
+  prefix ++ text
+
+public infoLog : String -> String
+let infoLog = formatTag "[info] "
+example: infoLog "ready" = "[info] ready"

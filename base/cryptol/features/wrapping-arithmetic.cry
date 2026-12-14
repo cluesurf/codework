@@ -1,0 +1,10 @@
+module Wrapping where
+
+wrapAdd : [8]
+wrapAdd = (250 : [8]) + 10
+
+wrapSub : [8]
+wrapSub = (2 : [8]) - 5
+
+verified : Bit
+verified = wrapAdd == 4 && wrapSub == 253

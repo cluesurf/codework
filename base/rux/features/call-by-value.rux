@@ -1,0 +1,10 @@
+fn add_ten_locally(mut amount: i64) -> i64 {
+    amount = amount + 10;
+    return amount;
+}
+
+fn demo() -> (i64, i64) {
+    let price: i64 = 50;
+    let updated: i64 = add_ten_locally(price);
+    return (updated, price);
+}

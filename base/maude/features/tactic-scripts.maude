@@ -1,0 +1,17 @@
+mod PEANO-ADD is
+  sort Nat .
+  op 0 : -> Nat [ctor] .
+  op s : Nat -> Nat [ctor] .
+  op _+_ : Nat Nat -> Nat .
+  vars M N : Nat .
+  rl [base] : 0 + N => N .
+  rl [step] : s(M) + N => s(M + N) .
+endm
+
+smod ADD-ZERO-TACTIC is
+  protecting PEANO-ADD .
+  strat reduceAddZero : @ Nat .
+  sd reduceAddZero := (step !) ; base .
+endsm
+
+srewrite s(s(0)) + 0 using reduceAddZero .

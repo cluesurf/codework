@@ -1,0 +1,11 @@
+base = 10
+
+addBase(x)
+  return x + base
+
+caller()
+  base = 100
+  return addBase(5)
+
+.scope-check
+  --result caller()

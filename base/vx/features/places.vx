@@ -1,0 +1,13 @@
+fn main() -> i32 {
+  let local_data = Buffer<i32, Memory::CPU_DRAM>::from([7, 6]);
+  let remote_data = transfer(local_data, Memory::NPU_HBM);
+  let mut remote_product = Tensor<i32, [1], Memory::NPU_HBM>::new();
+
+  spawn on(Topology::NPU[0]) {
+    remote_product[0] = remote_data[0] * remote_data[1];
+  }
+
+  let host_product = transfer(remote_product, Memory::CPU_DRAM);
+  print(host_product[0]); // 42
+  return 0;
+}

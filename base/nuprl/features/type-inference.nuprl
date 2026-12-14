@@ -1,0 +1,9 @@
+*A sum_doubled
+sum_doubled ==
+  let nums = [1; 2; 3] in
+  let doubled = map(λn. n * 2; nums) in
+  foldl(λacc. λn. acc + n; 0; doubled)
+
+*T sum_doubled_inferred
+⊢ sum_doubled = 12 ∈ ℤ
+BY Reduce THEN Auto

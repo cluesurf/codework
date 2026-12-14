@@ -1,0 +1,16 @@
+MODULE TracingGC;
+IMPORT Kernel, Out;
+TYPE
+  Node = POINTER TO NodeDesc;
+  NodeDesc = RECORD id: INTEGER; next: Node END;
+VAR head, middle, tail, orphanA, orphanB: Node;
+BEGIN
+  NEW(head); NEW(middle); NEW(tail);
+  head.id := 1; middle.id := 2; tail.id := 3;
+  head.next := middle; middle.next := tail;
+  NEW(orphanA); NEW(orphanB);
+  orphanA.next := orphanB; orphanB.next := orphanA;
+  orphanA := NIL; orphanB := NIL;
+  Kernel.GC;
+  Out.Int(head.next.next.id, 0); Out.Ln
+END TracingGC.

@@ -1,0 +1,11 @@
+{% set ns = namespace(probe_count=0) %}
+{% macro safe_divides(divisor, dividend) -%}
+  {{ divisor != 0 and (dividend % divisor == 0) }}
+{%- endmacro %}
+{% macro probe_side_effect() -%}
+  {% set ns.probe_count = ns.probe_count + 1 -%}
+  {{ true }}
+{%- endmacro %}
+Divides: {{ safe_divides(0, 10) }}
+Or result: {{ true or probe_side_effect() }}
+Probe count: {{ ns.probe_count }}

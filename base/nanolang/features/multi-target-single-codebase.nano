@@ -1,0 +1,9 @@
+# Compile one source to C, WebAssembly, or NanoISA VM:
+# nanoc --target c greet.nano && nanoc --target wasm32 greet.nano
+pub fn greet(name: string) -> string {
+  return (+ (+ "Hello, " name) "!")
+}
+
+shadow greet {
+  assert (== (greet "Ada") "Hello, Ada!")
+}

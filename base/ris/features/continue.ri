@@ -1,0 +1,12 @@
+# Skip negative values with next and sum positive entries
+def sum_positive() -> Int64
+  items = [3, -1, 4, -2, 5]
+  total = 0
+  for item in items
+    if item < 0
+      next
+    end
+    total = total + item
+  end
+  total
+end

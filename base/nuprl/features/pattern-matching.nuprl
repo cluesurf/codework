@@ -1,0 +1,11 @@
+*A classify_score
+classify_score(score) ==
+  case score of
+  | 100 => "perfect"
+  | s when (80 ≤b s ∧b s ≤b 99) => "strong"
+  | s when (60 ≤b s ∧b s ≤b 79) => "passing"
+  | _ => "retry"
+
+*T classify_score_wf
+⊢ ∀score:ℤ. classify_score(score) ∈ Tok
+BY Auto

@@ -1,0 +1,16 @@
+module Floats exposing (circleArea, sample)
+
+circleArea : Float -> Float
+circleArea radius =
+    3.141592653589793 * radius * radius
+
+sample : { area : Float, inf : Bool, nanSelfNeq : Bool }
+sample =
+    let
+        posInf = 1.0 / 0.0
+        nanVal = 0.0 / 0.0
+    in
+    { area = circleArea 2.5
+    , inf = isInfinite posInf
+    , nanSelfNeq = nanVal /= nanVal
+    }

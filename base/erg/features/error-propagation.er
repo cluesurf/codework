@@ -1,0 +1,13 @@
+parse_port(raw: Str): Int or Error =
+    port = Int.try_from(raw)?
+    if 1 <= port and port <= 65535: port else: Error.new "out of range"
+
+check_privileged(port: Int): Int or Error =
+    if port >= 1024: port else: Error.new "privileged port"
+
+validate_port(raw: Str): Int or Error =
+    port = parse_port(raw)?
+    check_privileged(port)
+
+assert validate_port("8080") == 8080
+assert validate_port("80") in Error

@@ -1,0 +1,12 @@
+Chapter: Arena
+
+  Node = record
+    value : Integer
+
+  build-tokens : [Region r] -> Integer
+  build-tokens =
+    with-arena 256 (\arena ->
+      let n1 = arena-alloc arena (Node { value = 10 })
+      let n2 = arena-alloc arena (Node { value = 20 })
+      let n3 = arena-alloc arena (Node { value = 30 })
+      n1.value + n2.value + n3.value)

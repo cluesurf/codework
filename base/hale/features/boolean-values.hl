@@ -1,0 +1,9 @@
+fn main() {
+    let isReady: Bool = true;
+    let hasError: Bool = false;
+    let ok: Bool = isReady && !hasError;    // true
+    let failed: Bool = !isReady || hasError; // false
+    // Compile error: integer 1 is not implicitly convertible to Bool
+    // let invalid: Bool = 1;
+    println(to_string(ok) + " " + to_string(failed));
+}

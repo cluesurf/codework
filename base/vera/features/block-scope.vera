@@ -1,0 +1,12 @@
+public fn block_shadow(@Unit -> @Tuple<Int, Int>)
+  requires(true)
+  ensures(true)
+  effects(pure)
+{
+  let @Int = 10;
+  let @Int = {
+    let @Int = 25;
+    @Int.0
+  };
+  (@Int.0, @Int.1)
+}

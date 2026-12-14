@@ -1,0 +1,8 @@
+component ArrayLiteralDemo
+export Executable
+
+run() = do
+  primes = [2, 3, 5, 7, 11]
+  println((|primes|, primes[0], primes[|primes| - 1]))
+end
+end

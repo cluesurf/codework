@@ -1,0 +1,6 @@
+func check_radix() -> Bool {
+    let bin_val = 0b101010
+    let oct_val = 0o52
+    let hex_val = 0x2A
+    return bin_val == 42 && oct_val == 42 && hex_val == 42
+}

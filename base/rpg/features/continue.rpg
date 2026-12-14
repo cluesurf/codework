@@ -1,0 +1,14 @@
+**FREE
+dcl-s items int(10) dim(5);
+dcl-s item int(10);
+dcl-s total int(10) inz(0);
+
+items = %list(3: -1: 4: -2: 5);
+for-each item in items;
+  if item < 0;
+    iter;
+  endif;
+  total += item;
+endfor;
+dsply (%char(total)); // 12
+*inlr = *on;

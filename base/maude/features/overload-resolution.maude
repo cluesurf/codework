@@ -1,0 +1,15 @@
+fmod OVERLOAD-DESCRIBE is
+  protecting CONVERSION .
+  op describe : Int -> String .
+  op describe : String -> String .
+  op describe : Int Int -> String .
+  vars A B : Int .
+  var S : String .
+  eq describe(A) = "int: " + string(A, 10) .
+  eq describe(S) = "text: " + S .
+  eq describe(A, B) = "pair: " + string(A + B, 10) .
+endfm
+
+red describe(7) .
+red describe("hi") .
+red describe(3, 4) .

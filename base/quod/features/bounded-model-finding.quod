@@ -1,0 +1,14 @@
+// Bounded Z3 check (scope 4) finds a cyclic witness violating acyclicity
+fn isAcyclic(next: list<int>) -> bool
+  requires next.len() <= 4
+  requires forall i: int :: 0 <= i < next.len() ==> 0 <= next[i] < next.len()
+  ensures result == (forall i: int :: 0 <= i < next.len() ==> next[i] != i && next[next[i]] != i)
+{
+  let mut ok = true
+  for i in 0..next.len() {
+    if next[i] == i || next[next[i]] == i {
+      ok = false
+    }
+  }
+  ok
+}

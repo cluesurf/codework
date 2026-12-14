@@ -1,0 +1,8 @@
+module TypeInference exposing (sumOfDoubled)
+
+sumOfDoubled =
+    let
+        numbers = [ 1, 2, 3 ]
+        doubled = Array.map (\n -> n * 2) numbers
+    in
+    Array.foldl (+) 0 doubled

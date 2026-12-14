@@ -1,0 +1,7 @@
+NonZero = {X: Int | X != 0}
+
+divide(n: Int, d: NonZero): Int =
+    n // d
+
+assert divide(20, 4) == 5
+# `divide(20, 0)` fails static refinement checking.

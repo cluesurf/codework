@@ -1,0 +1,9 @@
+// Host C++ embedding via header-only <chaiscript/chaiscript.hpp>:
+// chaiscript::ChaiScript chai;
+// int result = chai.eval<int>("6 * 7"); // 42
+
+def hostRunScript(source) {
+    return eval(source)
+}
+
+print(hostRunScript("6 * 7"))

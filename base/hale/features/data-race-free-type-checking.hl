@@ -1,0 +1,12 @@
+type SharedSlice { data: List<Int>; }
+topic Work { payload: SharedSlice; }
+
+locus Reader {
+    bus { subscribe Work as on_work; }
+    fn on_work(s: SharedSlice) {
+        var sum = 0;
+        for x in s.data { sum = sum + x; }
+        println(to_string(sum)); // 12
+    }
+}
+// Concurrent loci share immutable messages safely; sharing mutable state across loci fails compilation.

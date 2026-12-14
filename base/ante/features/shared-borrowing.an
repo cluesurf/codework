@@ -1,0 +1,7 @@
+main () =
+    mut score = 10
+    ref_a: &I32 = &score
+    ref_b: &I32 = &score
+    // score := 20 // Compile error while shared borrows ref_a and ref_b are active
+    total = @ref_a + @ref_b
+    print total

@@ -1,0 +1,19 @@
+const pi float = 3.141592653589793
+
+def CircleArea(radius float) (area float) {
+	sq Mul<float>
+	scale Mul<float>
+	---
+	:radius -> [sq:left, sq:right]
+	$pi -> scale:left
+	sq -> scale:right
+	scale -> :area
+}
+
+def CheckIEEE(start any) (area float, inf float, nanSelfEq bool) {
+	calc CircleArea
+	---
+	:start -> 2.5 -> calc -> :area
+	:start -> (1.0 / 0.0) -> :inf
+	:start -> ((0.0 / 0.0) == (0.0 / 0.0)) -> :nanSelfEq
+}

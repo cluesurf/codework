@@ -1,0 +1,12 @@
+func halvings(n: i32) => i32 {
+    steps := 0
+    for n > 1 {
+        n /= 2
+        steps += 1
+    }
+    return steps
+}
+
+func main {
+    println(halvings(1), halvings(16))
+}

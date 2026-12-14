@@ -1,0 +1,9 @@
+// Run: osprey test --fuzz --iterations 100
+fn parsePort(text: string) -> Result<int, string> = match parseInt(text) {
+    Some(p) => if p >= 1 && p <= 65535 { Ok(p) } else { Err("out of range") }
+    None => Err("not a number")
+}
+
+fuzz("FuzzParsePort", fn(data: string) => {
+    let _ = parsePort(data)
+})

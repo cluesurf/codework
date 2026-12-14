@@ -1,0 +1,10 @@
+component ExprDemo
+export Executable
+
+parity(n: ZZ32): String = do
+  label: String = if n MOD 2 = 0 then "even" else "odd" end
+  label
+end
+
+run() = println(parity(6) " " parity(7))
+end

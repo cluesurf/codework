@@ -1,0 +1,9 @@
+fn sumPair(a: int, b: int) -> int {
+    let left = a + 1
+    let right = b + 1
+    left + right
+}
+
+test("sumPair compiles without trailing semicolons", fn() => {
+    expect(sumPair(4, 6), 12)
+})

@@ -1,0 +1,10 @@
+fun findCity(code: String): ?String {
+  if (code == "BKY") Some("Berkeley") else None()
+}
+
+fun resolveCity(code: String): String {
+  findCity(code) match {
+  | Some(city) -> city
+  | None() -> "unknown"
+  }
+}

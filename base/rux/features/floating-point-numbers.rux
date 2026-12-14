@@ -1,0 +1,10 @@
+fn circle_area(radius: f64) -> f64 {
+    return 3.141592653589793 * radius * radius;
+}
+
+fn inspect_ieee754() -> (f64, bool, bool) {
+    let area: f64 = circle_area(2.5);
+    let inf: f64 = 1.0 / 0.0;
+    let nan: f64 = 0.0 / 0.0;
+    return (area, inf > 1.0e308, nan != nan);
+}

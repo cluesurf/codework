@@ -1,0 +1,6 @@
+fn shift_demo() -> (i32, i32, u32) {
+    let left: i32 = 3 << 2;
+    let arith_right: i32 = -16 >> 2;
+    let logical_right: u32 = (-16 as u32) >> 2;
+    return (left, arith_right, logical_right);
+}

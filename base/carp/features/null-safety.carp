@@ -1,0 +1,12 @@
+; Maybe enforces explicit presence checks before reading optional values
+(defn find-city [code]
+  (if (= code "BKY")
+    (Maybe.Just @"Berkeley")
+    (Maybe.Nothing)))
+
+(defn resolve-city [code]
+  (Maybe.from (find-city code) @"unknown"))
+
+(defn main []
+  (IO.println &(resolve-city "BKY"))
+  (IO.println &(resolve-city "ZZZ")))

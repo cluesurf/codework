@@ -1,0 +1,11 @@
+func firstOrDefault[T](items: Array[T], fallback: T): T {
+  if Array.length(items) > 0 {
+    items[0]
+  } else {
+    fallback
+  }
+}
+
+var firstNumber = firstOrDefault([10, 20], 0)
+var emptyLabel = firstOrDefault([], "none")
+println("${firstNumber} ${emptyLabel}") // 10 none

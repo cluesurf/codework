@@ -1,0 +1,15 @@
+**FREE
+dcl-s price int(10) inz(50);
+dcl-s raised int(10);
+
+raised = addTenLocally(price);
+dsply (%char(raised) + ',' + %char(price)); // 60,50
+*inlr = *on;
+
+dcl-proc addTenLocally;
+  dcl-pi *n int(10);
+    amount int(10) value;
+  end-pi;
+  amount = amount + 10;
+  return amount;
+end-proc;

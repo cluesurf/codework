@@ -1,0 +1,9 @@
+def circleArea(radius: Double): Double =
+  3.141592653589793 * radius * radius
+
+def main() = {
+  val area = circleArea(2.5)
+  val inf = 1.0 / 0.0
+  val nan = 0.0 / 0.0
+  println("area=${show(area)}, inf=${show(inf)}, nanSelfEq=${show(nan == nan)}")
+}

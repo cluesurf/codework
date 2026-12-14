@@ -1,0 +1,11 @@
+-- Low-level pointer reads require an explicit Unsafe_Module pragma boundary
+pragma Unsafe_Module;
+
+module body UnsafeRead is
+    import Austral.Memory (Pointer, load, positiveOffset);
+
+    function readUnchecked(base: Pointer[Int32], index: Index): Int32 is
+        let target: Pointer[Int32] := positiveOffset(base, index);
+        return load(target);
+    end;
+end module body.

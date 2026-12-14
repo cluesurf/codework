@@ -1,0 +1,12 @@
+fn add_ten_locally(mut amount: int) -> int {
+    amount = amount + 10
+    return amount
+}
+
+fn main() -> int uses IO {
+    let price: int = 50
+    let adjusted: int = add_ten_locally(price)
+    println(adjusted.to_str())
+    println(price.to_str())
+    return 0
+}

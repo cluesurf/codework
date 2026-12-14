@@ -1,0 +1,9 @@
+// Self-hosted bootstrap fixpoint check (stage2 == stage3):
+// stage1 build compiler/main.ab -o stage2
+// stage2 build compiler/main.ab -o stage3
+compile val compilerVersion = "self-hosted"
+
+fun main: int {
+    print(compilerVersion)
+    return 0
+}

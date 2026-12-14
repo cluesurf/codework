@@ -1,0 +1,10 @@
+import "std/io"
+
+func main() !int {
+    mut sum := 0
+    for i in 1..6 {
+        sum = sum + i * i
+    }
+    try io.Printf("{}\n", sum)
+    return 0
+}

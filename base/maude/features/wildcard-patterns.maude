@@ -1,0 +1,11 @@
+fmod TRIPLE-MIDDLE is
+  protecting INT .
+  sort Triple .
+  op triple : Int Int Int -> Triple [ctor] .
+  op middle : Triple -> Int .
+  vars X Y Z : Int .
+  --- Unreferenced pattern variables X and Z match any Int cleanly.
+  eq middle(triple(X, Y, Z)) = Y .
+endfm
+
+red middle(triple(10, 20, 30)) .

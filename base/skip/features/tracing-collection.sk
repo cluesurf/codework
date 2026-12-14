@@ -1,0 +1,11 @@
+mutable class Node(name: String, mutable next: ?mutable Node = None())
+
+fun buildReachableAndCycle(): String {
+  tail = mutable Node("tail");
+  middle = mutable Node("middle", Some(tail));
+  head = mutable Node("head", Some(middle));
+  orphanA = mutable Node("orphanA");
+  orphanB = mutable Node("orphanB", Some(orphanA));
+  orphanA.!next = Some(orphanB);
+  head.name
+}

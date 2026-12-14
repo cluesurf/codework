@@ -1,0 +1,14 @@
+fun parityLabel(n: int): string {
+    val label = if (n % 2 == 0) {
+        "even"
+    } else {
+        "odd"
+    }
+    return label
+}
+
+fun main: int {
+    val label = parityLabel(7)
+    print(label)
+    return 0
+}

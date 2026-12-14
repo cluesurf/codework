@@ -1,0 +1,11 @@
+public fn abs_val(@Int -> @Int)
+  requires(true)
+  ensures(@Int.result >= 0 && (@Int.result == @Int.0 || @Int.result == -@Int.0))
+  effects(pure)
+{
+  if @Int.0 < 0 then {
+    -@Int.0
+  } else {
+    @Int.0
+  }
+}

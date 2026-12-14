@@ -1,0 +1,9 @@
+func run_with_trace() -> [String] {
+    let mut trace: [String] = []
+    trace.push("open")
+    defer {
+        trace.push("close")
+    }
+    trace.push("work")
+    return trace
+}

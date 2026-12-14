@@ -1,0 +1,19 @@
+class Shape is abstract
+    def area as float is abstract
+
+    def summary as String
+        return 'area=' + .area.toString('0.0')
+
+class Rectangle inherits Shape
+    var _width as float
+    var _height as float
+
+    cue init(width as float, height as float)
+        base.init
+        _width, _height = width, height
+
+    def area as float is override
+        return _width * _height
+
+    test
+        assert Rectangle(4.0f, 5.0f).summary == 'area=20.0'

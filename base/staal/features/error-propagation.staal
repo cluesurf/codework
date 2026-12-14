@@ -1,0 +1,28 @@
+enum PortError {
+    Invalid { raw: Text },
+    Privileged { port: Int },
+}
+
+fn parse_port(raw: Text) -> Int fails PortError {
+    match to_int(raw) {
+        some(port) => {
+            if port < 1 or port > 65535 {
+                fail(PortError.Invalid { raw: raw })
+            }
+            return port
+        }
+        none => { fail(PortError.Invalid { raw: raw }) }
+    }
+}
+
+fn check_privileged(port: Int) -> Int fails PortError {
+    if port < 1024 {
+        fail(PortError.Privileged { port: port })
+    }
+    return port
+}
+
+fn validate_port(raw: Text) -> Int fails PortError {
+    let port = parse_port(raw)
+    return check_privileged(port)
+}

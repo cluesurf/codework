@@ -1,0 +1,19 @@
+package demo;
+
+public class ScopeDemo {
+    static int total = 10;
+
+    public static int[] measure() {
+        int innerTotal;
+        {
+            int total = 25;
+            innerTotal = total;
+        }
+        return new int[] { innerTotal, total };
+    }
+
+    public static void main(String[] args) {
+        int[] pair = measure();
+        System.out.println(pair[0] + ", " + pair[1]); // 25, 10
+    }
+}

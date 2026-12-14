@@ -1,0 +1,8 @@
+CONTEXT Closures
+CONSTANTS makeAdder addFive
+AXIOMS
+  axm1: makeAdder = (λ step · step ∈ ℤ ∣ (λ x · x ∈ ℤ ∣ x + step))
+  axm2: addFive = makeAdder(5)
+THEOREMS
+  thm1: addFive(7) = 12
+END

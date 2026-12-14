@@ -1,0 +1,13 @@
+// Run branch coverage with: crown test --coverage classify.cwn
+module classify {
+    pub fn classify(n: i64) -> Text {
+        if n >= 0 {
+            return "non-negative"
+        }
+        return "negative"
+    }
+
+    test "positive branch only" {
+        assert(classify(5) == "non-negative")
+    }
+}

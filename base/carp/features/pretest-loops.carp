@@ -1,0 +1,12 @@
+; Pretest while loops check the condition before each iteration
+(defn halvings [n]
+  (let-do [current n
+           steps 0]
+    (while (> current 1)
+      (do
+        (set! current (/ current 2))
+        (set! steps (+ steps 1))))
+    steps))
+
+(defn main []
+  (IO.println &(fmt "%d %d" (halvings 1) (halvings 16)))) ; 0 4

@@ -1,0 +1,10 @@
+namespace Demo.EarlyReturn
+
+public function firstEven(nums: Array<Int>): Int
+    for n in nums do
+        if n % 2 == 0 then
+            return n
+        end
+    end
+    return -1
+end

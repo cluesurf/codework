@@ -1,0 +1,13 @@
+import "std/io"
+
+func readAt(nums []int, index int) int {
+    return nums[index]
+}
+
+func main() !int {
+    nums := [3]int{10, 20, 30}
+    valid := readAt(nums[..], 2)
+    // readAt(nums[..], 5) traps with an index-out-of-bounds panic at runtime
+    try io.Printf("{}\n", valid)
+    return 0
+}

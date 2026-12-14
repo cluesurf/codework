@@ -1,0 +1,7 @@
+module StaticTyping where
+
+lineTotal : Integer -> Integer -> Integer
+lineTotal unitPrice quantity = unitPrice * quantity
+
+result : Integer
+result = lineTotal 15 3

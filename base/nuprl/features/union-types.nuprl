@@ -1,0 +1,11 @@
+*A IntOrTok
+IntOrTok == ℤ ∪ Tok
+
+*A format_id
+format_id(id) ==
+  if is_int(id) then concat("#"; int_to_tok(id))
+  else concat("@"; id)
+
+*T format_id_type
+⊢ ∀id:IntOrTok. format_id(id) ∈ Tok
+BY D 0 THEN UnionElim 1 THEN Auto

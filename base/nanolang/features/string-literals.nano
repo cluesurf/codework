@@ -1,0 +1,10 @@
+fn greeting() -> string {
+  let greeting: string = "Hello, \"world\"\n"
+  return greeting
+}
+
+shadow greeting {
+  let text: string = (greeting)
+  assert (== (str_length text) 15)
+  assert (str_contains text "\"world\"")
+}

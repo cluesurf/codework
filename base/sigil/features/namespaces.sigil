@@ -1,0 +1,22 @@
+module csv {
+  fn format(x: &String) -> String
+    intent "Format with comma" requires none ensures !result.is_empty() effects none
+  { return x + ","; }
+}
+
+module tsv {
+  fn format(x: &String) -> String
+    intent "Format with tab" requires none ensures !result.is_empty() effects none
+  { return x + "\t"; }
+}
+
+fn main() -> Int
+  intent "Call identically named functions via qualified namespaces"
+  requires none
+  ensures result == 0
+  effects console
+{
+  console.log(&csv::format(&"ada"));
+  console.log(&tsv::format(&"ada"));
+  return 0;
+}

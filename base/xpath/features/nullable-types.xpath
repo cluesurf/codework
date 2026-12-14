@@ -1,0 +1,8 @@
+let $findNick := function($id as xs:integer) as xs:string? {
+      if ($id eq 1) then 'ada' else ()
+    },
+    $nickLength := function($id as xs:integer) as xs:integer {
+      let $nick := $findNick($id)
+      return if (exists($nick)) then string-length($nick) else 0
+    }
+return ($nickLength(1), $nickLength(9))

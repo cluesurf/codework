@@ -1,0 +1,16 @@
+public fn positive_ratio(@Int, @Int -> @Int)
+  requires(@Int.1 > 0)
+  ensures(@Int.result == @Int.0 / @Int.1)
+  effects(pure)
+{
+  @Int.0 / @Int.1
+}
+
+public fn demo(@Unit -> @Int)
+  requires(true)
+  ensures(@Int.result == 5)
+  effects(pure)
+{
+  -- Passing 0 or a negative denominator violates the precondition assertion.
+  positive_ratio(20, 4)
+}

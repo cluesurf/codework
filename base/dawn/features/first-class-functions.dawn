@@ -1,0 +1,9 @@
+use std/list
+
+fn addOne(x: Int) -> Int = x + 1
+fn square(x: Int) -> Int = x * x
+
+pub fn applyPipeline() -> Int = {
+  let ops: List[(Int) -> Int] = [addOne, square]
+  ops |> list.fold(3, (acc, f) => f(acc))
+}

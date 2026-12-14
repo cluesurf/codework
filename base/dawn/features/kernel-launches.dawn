@@ -1,0 +1,13 @@
+use std/gpu
+use std/array
+
+kernel fn scaleArray(data: MutArray[Float], factor: Float) -> Unit !gpu = {
+  let gid = gpu.globalId()
+  array.set(data, gid, array.get(data, gid) * factor)
+}
+
+pub fn main() -> Unit !gpu !io = {
+  let buf = array.fromList([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0])
+  gpu.launch(grid: 2, block: 4, () => scaleArray(buf, 3.0))
+  println("${array.get(buf, 7)}")
+}

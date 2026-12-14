@@ -1,0 +1,9 @@
+namespace Demo.Ffi
+
+extern "C" from "c"
+    function abs(value: Int32): Int32
+end
+
+public function demo(): (Int32, Int32)
+    return (abs(-42), abs(17))
+end

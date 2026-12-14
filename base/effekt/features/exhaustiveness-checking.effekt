@@ -1,0 +1,13 @@
+type TrafficLight {
+  Red()
+  Yellow()
+  Green()
+}
+
+def nextLight(light: TrafficLight): TrafficLight = light match {
+  case Red() => Green()
+  case Green() => Yellow()
+  case Yellow() => Red()
+}
+
+def main() = println(nextLight(Red()))

@@ -1,0 +1,9 @@
+fn add_pair<T>(left: T, right: T) -> T {
+    return left + right;
+}
+
+fn demo() -> (i32, f64, usize, usize) {
+    let int_sum: i32 = add_pair::<i32>(5, 6);
+    let float_sum: f64 = add_pair::<f64>(1.5, 3.0);
+    return (int_sum, float_sum, sizeof::<i32>(), sizeof::<f64>());
+}

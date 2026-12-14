@@ -1,0 +1,9 @@
+Begin
+   Integer Temp;
+   Text Tier;
+   Temp := 22;
+   Tier :- If Temp >= 30 Then Copy("hot")
+           Else If Temp >= 15 Then Copy("mild")
+           Else Copy("cold");
+   OutText(Tier); OutImage;
+End;

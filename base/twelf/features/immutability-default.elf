@@ -1,0 +1,12 @@
+%use equality/integers.
+
+% All bindings in Twelf are immutable by default.
+base : integer = 10.
+next : integer = base + 5.
+
+% Explicit state transitions model controlled counter updates.
+counter : integer -> type.
+counter/init : counter 0.
+counter/inc : counter N -> counter (N + 1).
+
+countTwo : counter 2 = counter/inc (counter/inc counter/init).

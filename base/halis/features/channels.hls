@@ -1,0 +1,14 @@
+import "std.conc"
+import "std.result"
+
+fn main() -> int uses IO, Conc {
+    let ch: chan[int] = chan_new(1)
+    let tx: chan[int] = ch.clone()
+    let worker: TaskHandle = task_spawn(fn() -> void uses Conc {
+        chan_send(tx, 21)
+    })
+    let value: int = result_unwrap(chan_recv(ch))
+    task_join(worker)
+    println((value * 2).to_str())
+    return 0
+}

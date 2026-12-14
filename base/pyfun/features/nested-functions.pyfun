@@ -1,0 +1,7 @@
+extern pure sqrt: float -> float = math.sqrt
+
+let pure hypotenuse (width: float) (height: float): float =
+  let pure square value = value * value
+  sqrt (square width + square height)
+
+print (hypotenuse 3.0 4.0)

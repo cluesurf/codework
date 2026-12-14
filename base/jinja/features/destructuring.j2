@@ -1,0 +1,5 @@
+{% set point = (3, 4) %}
+{% set pair = ("Ada", 42) %}
+{% set x, y = point %}
+{% set name, score = pair %}
+Point({{ x }}, {{ y }}) {{ name }}={{ score }}

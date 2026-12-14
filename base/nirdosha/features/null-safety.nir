@@ -1,0 +1,18 @@
+fn find_city(code: str) -> Option(str) effect(pure) {
+    if code == "BKY" {
+        return Some("Berkeley")
+    }
+    return None()
+}
+
+fn city_or_unknown(code: str) -> str effect(pure) {
+    match find_city(code) {
+        Some(name) => return name,
+        None() => return "unknown",
+    }
+}
+
+fn main() {
+    print(city_or_unknown("BKY")) // Berkeley
+    print(city_or_unknown("ZZZ")) // unknown
+}

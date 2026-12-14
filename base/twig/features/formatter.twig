@@ -1,0 +1,8 @@
+{# Canonical formatting enforced by twig-cs-fixer / prettier-plugin-twig #}
+{% macro greet(name) %}
+  {% if name %}
+    Hello, {{ name }}!
+  {% endif %}
+{% endmacro %}
+
+{{ _self.greet('Ada') }}

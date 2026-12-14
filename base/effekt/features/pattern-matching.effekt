@@ -1,0 +1,10 @@
+def classifyScore(score: Int): String = score match {
+  case 100 => "perfect"
+  case n and n >= 80 => "strong"
+  case n and n >= 60 => "passing"
+  case _ => "retry"
+}
+
+def main() = {
+  println("${classifyScore(100)}, ${classifyScore(88)}, ${classifyScore(65)}, ${classifyScore(42)}")
+}

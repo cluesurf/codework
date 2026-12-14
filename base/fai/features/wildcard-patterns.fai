@@ -1,0 +1,6 @@
+module Triples
+
+public middle : ('a, 'b, 'c) -> 'b
+let middle (_, y, _) =
+  y
+example: middle (1, "center", true) = "center"

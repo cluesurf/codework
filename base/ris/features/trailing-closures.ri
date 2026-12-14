@@ -1,0 +1,11 @@
+# Trailing block outside parentheses binds directly to the callback parameter
+def repeat_times(count: Int64, &action: Int64 -> Nil)
+  i = 0
+  while i < count
+    action.call(i)
+    i = i + 1
+  end
+end
+
+steps = [] of Int64
+repeat_times(3) { |i| steps.push(i) }

@@ -1,0 +1,6 @@
+; Explicit integer parameter and return types verified before execution
+fn lineTotal (unitPrice : i64, quantity : i64) -> i64
+  = unitPrice * quantity
+
+; Calling lineTotal("15", 3) is rejected statically
+fn total () -> i64 = lineTotal(15, 3)

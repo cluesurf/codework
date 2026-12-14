@@ -1,0 +1,19 @@
+; Exhaustive structural matching over score bands
+(deftype Band Perfect Strong Passing Retry)
+
+(defn score-band [score]
+  (cond (= score 100) (Band.Perfect)
+        (>= score 80) (Band.Strong)
+        (>= score 60) (Band.Passing)
+        (Band.Retry)))
+
+(defn classify-score [score]
+  (match (score-band score)
+    (Band.Perfect) @"perfect"
+    (Band.Strong) @"strong"
+    (Band.Passing) @"passing"
+    (Band.Retry) @"retry"))
+
+(defn main []
+  (IO.println &(fmt "%s %s %s %s" &(classify-score 100) &(classify-score 88)
+                    &(classify-score 65) &(classify-score 42))))

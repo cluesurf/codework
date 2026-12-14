@@ -1,0 +1,13 @@
+fn sum_doubled() -> i64
+  req true
+  ens result == 12
+  fx  pure
+{
+  let numbers = [1, 2, 3];
+  let mut total = 0;
+  for value in numbers {
+    let doubled = value * 2;
+    total = total + doubled;
+  }
+  total
+}

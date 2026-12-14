@@ -1,0 +1,9 @@
+(defun halvings (n)
+  (let ((steps 0))
+    (while (> n 1)
+      (setq n (quotient n 2))
+      (setq steps (+ steps 1)))
+    steps))
+
+(echo (halvings 1))
+(echo (halvings 16))

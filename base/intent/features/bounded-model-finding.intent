@@ -1,0 +1,19 @@
+module graph_check version "1.0.0";
+
+entity Graph {
+    field next: Array<Int>;
+    invariant self.next.length() <= 4;
+
+    method hasCycle(start: Int) returns Bool
+        requires start >= 0 && start < self.next.length()
+    {
+        let mutable curr: Int = self.next[start];
+        let mutable steps: Int = 0;
+        while steps < self.next.length() {
+            if curr == start { return true; }
+            curr = self.next[curr];
+            steps = steps + 1;
+        }
+        return false;
+    }
+}

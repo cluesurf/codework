@@ -1,0 +1,10 @@
+isReady = true
+hasError = false
+canProceed = isReady && !hasError
+failed = !isReady || hasError
+intIsBool = (1 is a "boolean")
+
+.flags
+  --proceed canProceed
+  --failed failed
+  --int-is-bool intIsBool

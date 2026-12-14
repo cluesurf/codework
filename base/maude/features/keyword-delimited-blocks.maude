@@ -1,0 +1,15 @@
+fmod SIGN-CLASSIFIER is
+  protecting INT .
+  protecting STRING .
+  op classifySign : Int -> String .
+  var N : Int .
+  eq classifySign(N) =
+    if N > 0 then "positive"
+    else if N < 0 then "negative"
+    else "zero"
+    fi fi .
+endfm
+
+red classifySign(7) .
+red classifySign(-3) .
+red classifySign(0) .

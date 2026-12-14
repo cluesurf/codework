@@ -1,0 +1,12 @@
+package demo;
+
+public class Weather {
+    public static String classify(int temp) {
+        final String tier = temp >= 30 ? "hot" : (temp >= 15 ? "mild" : "cold");
+        return tier;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(classify(22)); // mild
+    }
+}

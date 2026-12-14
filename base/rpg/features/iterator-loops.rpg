@@ -1,0 +1,11 @@
+**FREE
+dcl-s words varchar(10) dim(3);
+dcl-s word varchar(10);
+dcl-s totalLen int(10) inz(0);
+
+words = %list('ant': 'bear': 'cat');
+for-each word in words;
+  totalLen += %len(word);
+endfor;
+dsply (%char(totalLen)); // 10
+*inlr = *on;

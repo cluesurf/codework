@@ -1,0 +1,20 @@
+interface Greeter {
+    fn greet(self, name: Text) -> Text
+}
+
+type FriendlyGreeter {
+    prefix: Text,
+}
+
+fn FriendlyGreeter.greet(self, name: Text) -> Text {
+    return "\(self.prefix), \(name)!"
+}
+
+fn welcome<G: Greeter>(greeter: G, name: Text) -> Text {
+    return greeter.greet(name)
+}
+
+fn main() -> Text {
+    let greeter = FriendlyGreeter { prefix: "Hello" }
+    return welcome(greeter, "Ada")
+}

@@ -1,0 +1,23 @@
+**FREE
+dsply (%char(safeParse('-4'))); // 0
+dsply (%char(safeParse('12'))); // 12
+*inlr = *on;
+
+dcl-proc parsePositive;
+  dcl-pi *n int(10); text varchar(20) const; end-pi;
+  dcl-s val int(10);
+  val = %int(text);
+  if val <= 0;
+    snd-msg *escape 'Value must be positive';
+  endif;
+  return val;
+end-proc;
+
+dcl-proc safeParse;
+  dcl-pi *n int(10); text varchar(20) const; end-pi;
+  monitor;
+    return parsePositive(text);
+  on-error;
+    return 0;
+  endmon;
+end-proc;

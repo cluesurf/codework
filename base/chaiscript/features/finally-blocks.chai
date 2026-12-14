@@ -1,0 +1,15 @@
+def runWithCleanup(shouldFail, log) {
+    try {
+        log.push_back("open")
+        if (shouldFail) {
+            throw("boom")
+        }
+    } finally {
+        log.push_back("closed")
+    }
+}
+
+var log = []
+try {
+    runWithCleanup(true, log)
+} catch (e) {}

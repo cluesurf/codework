@@ -1,0 +1,13 @@
+function clamp(value: Int64, low: Int64, high: Int64) -> Int64
+    requires low <= high
+    ensures low <= result and result <= high
+    terminates
+{
+    if value < low {
+        low
+    } else if value > high {
+        high
+    } else {
+        value
+    }
+}

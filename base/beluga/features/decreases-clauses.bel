@@ -1,0 +1,11 @@
+LF nat : type =
+  | z : nat
+  | s : nat -> nat;
+
+rec ack : [ |- nat] -> [ |- nat] -> [ |- nat] =
+/ total [m n] (ack m n) /
+fn m, n => case m of
+  | [ |- z] => let [ |- N] = n in [ |- s N]
+  | [ |- s M] => case n of
+    | [ |- z] => ack [ |- M] [ |- s z]
+    | [ |- s N] => ack [ |- M] (ack [ |- s M] [ |- N]);

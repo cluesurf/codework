@@ -1,0 +1,5 @@
+; Canonical formatting produced by: neo fmt greet.neo
+fn greet (name : Arr u8 _) -> Arr u8 _
+  = cat("Hello, ", cat(name, "!\n"))
+
+fn main () -> Arr u8 _ = greet("Ada")

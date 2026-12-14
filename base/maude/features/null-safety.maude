@@ -1,0 +1,16 @@
+fmod MAYBE-CITY is
+  protecting STRING .
+  sort MaybeString .
+  op none : -> MaybeString [ctor] .
+  op some : String -> MaybeString [ctor] .
+  op findCity : String -> MaybeString .
+  op withDefault : MaybeString String -> String .
+  vars S Fallback : String .
+  eq findCity("BKY") = some("Berkeley") .
+  eq findCity(S) = none [owise] .
+  eq withDefault(some(S), Fallback) = S .
+  eq withDefault(none, Fallback) = Fallback .
+endfm
+
+red withDefault(findCity("BKY"), "unknown") .
+red withDefault(findCity("ZZZ"), "unknown") .

@@ -1,0 +1,16 @@
+; definterface declares polymorphic contracts implemented per concrete type
+(definterface greet (Fn [&a &String] String))
+
+(deftype FriendlyGreeter [prefix String])
+
+(defmodule FriendlyGreeter
+  (defn greet [self name]
+    (fmt "%s, %s!" (FriendlyGreeter.prefix self) name))
+  (implements greet FriendlyGreeter.greet))
+
+(defn invoke-greeter [g name]
+  (greet g name))
+
+(defn main []
+  (let [fg (FriendlyGreeter.init @"Hello")]
+    (IO.println &(invoke-greeter &fg "Ada")))) ; Hello, Ada!

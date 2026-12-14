@@ -1,0 +1,14 @@
+var colors: [string] = [
+    "red",
+    "green",
+    "blue",
+];
+
+fn joinTwo(
+    first: string,
+    second: string,
+) {
+    return first + " " + second;
+}
+
+print joinTwo(colors[0], colors[2]);

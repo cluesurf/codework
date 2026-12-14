@@ -1,0 +1,9 @@
+// `garden lsp` reports signature `fun greet(name: String): String` and span on hover/jump
+public fun greet(name: String): String {
+    "Hello, " ^ name
+}
+
+fun main(_args: List<String>) {
+    let message = greet("Ada")
+    println(message)
+}

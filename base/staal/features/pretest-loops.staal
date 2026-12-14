@@ -1,0 +1,12 @@
+fn halvings(n: Int) -> Int {
+    let value = n
+    let steps = 0
+    loop {
+        if value <= 1 {
+            break
+        }
+        set value = value / 2
+        set steps = steps + 1
+    }
+    return steps
+}

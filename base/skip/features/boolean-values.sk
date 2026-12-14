@@ -1,0 +1,7 @@
+fun checkFlags(): (Bool, Bool) {
+  isReady: Bool = true;
+  hasError: Bool = false;
+  ok = isReady && !hasError;
+  failed = !isReady || hasError;
+  (ok, failed)
+}

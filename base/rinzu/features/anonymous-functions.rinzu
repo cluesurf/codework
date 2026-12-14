@@ -1,0 +1,8 @@
+fn makeAdder(step: Int) -> fn(Int) -> Int {
+    return (value: Int) => value + step;
+}
+
+fn main() {
+    let addFive = makeAdder(5);
+    assert(addFive(7) == 12);
+}

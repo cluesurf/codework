@@ -1,0 +1,6 @@
+sub apply_twice($fn, $value) {
+    return $fn->($fn->($value));
+}
+
+my $result = apply_twice(sub ($x) { return $x + 3; }, 4);
+say $result; # 10

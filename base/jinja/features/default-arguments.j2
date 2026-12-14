@@ -1,0 +1,5 @@
+{% macro greet(name, punctuation="!") -%}
+  Hello, {{ name }}{{ punctuation }}
+{%- endmacro %}
+{{ greet("Ada") }}
+{{ greet("Ada", "?") }}

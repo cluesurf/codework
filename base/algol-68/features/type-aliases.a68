@@ -1,0 +1,7 @@
+BEGIN
+  MODE POINT = [1:2]REAL;
+  PROC manhattan = (POINT p) REAL:
+    ABS p[1] + ABS p[2];
+  [1:2]REAL raw = (3.0, 4.0);
+  print((fixed(manhattan(raw), 0, 1), newline))
+END

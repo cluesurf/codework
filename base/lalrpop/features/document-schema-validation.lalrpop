@@ -1,0 +1,13 @@
+use std::str::FromStr;
+
+grammar;
+
+pub Invoice: (&'input str, Vec<u64>) = {
+    "<invoice" "id=" <id:Quoted> ">" <items:Item+> "</invoice>" => (id, items),
+};
+
+Item: u64 = {
+    "<item>" <amount:r"[0-9]+"> "</item>" => u64::from_str(amount).unwrap(),
+};
+
+Quoted: &'input str = r#""[^"]+""#;

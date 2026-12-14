@@ -1,0 +1,22 @@
+fn power_int(base: Int, exp: Int) -> Int {
+  let mut acc = 1
+  let mut i = 0
+  while i < exp {
+    acc = acc * base
+    i = i + 1
+  }
+  acc
+}
+
+fn factorial(n: Int) -> Int {
+  let mut acc = 1
+  let mut i = 2
+  while i <= n {
+    acc = acc * i
+    i = i + 1
+  }
+  acc
+}
+
+print(power_int(2, 100))
+print(factorial(30))

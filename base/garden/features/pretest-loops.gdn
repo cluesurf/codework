@@ -1,0 +1,14 @@
+fun halvings(n: Int): Int {
+    let current = n
+    let count = 0
+    while current > 1 {
+        current = current / 2
+        count = count + 1
+    }
+    count
+}
+
+fun main(_args: List<String>) {
+    println(halvings(1).string())
+    println(halvings(16).string())
+}

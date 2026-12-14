@@ -1,0 +1,19 @@
+%use equality/integers.
+
+nat : type.
+z : nat.
+s : nat -> nat.
+
+vec : nat -> type.
+vnil : vec z.
+vcons : integer -> vec N -> vec (s N).
+
+head : {N:nat} vec (s N) -> integer -> type.
+head/cons : head N (vcons X _) X.
+
+%mode head +N +V -X.
+%worlds () (head _ _ _).
+%total V (head _ V _).
+
+two : vec (s (s z)) = vcons 10 (vcons 20 vnil).
+firstVal : head (s z) two 10 = head/cons.

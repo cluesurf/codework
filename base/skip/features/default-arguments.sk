@@ -1,0 +1,7 @@
+fun greet(name: String, punctuation: String = "!"): String {
+  "Hello, ${name}${punctuation}"
+}
+
+fun demo(): (String, String) {
+  (greet("Ada"), greet("Ada", "?"))
+}

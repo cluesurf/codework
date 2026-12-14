@@ -1,0 +1,14 @@
+**FREE
+dsply (%char(halvings(1))); // 0
+dsply (%char(halvings(16))); // 4
+*inlr = *on;
+
+dcl-proc halvings;
+  dcl-pi *n int(10); n int(10) value; end-pi;
+  dcl-s steps int(10) inz(0);
+  dow n > 1;
+    n = %div(n: 2);
+    steps += 1;
+  enddo;
+  return steps;
+end-proc;

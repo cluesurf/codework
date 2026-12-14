@@ -1,0 +1,17 @@
+import String
+
+type Result(a, e) = Ok(a) | Err(e)
+
+fn parse_port(text : String) : Result(Int, String) =
+  match String.parse_int(text) of
+    Some(port) if port >= 1 && port <= 65535 => Ok(port)
+    Some(_) => Err("port out of range")
+    None => Err("not an integer")
+
+fn main() : Unit =
+  let good = parse_port("8080")
+  let zero = parse_port("0")
+  let bad = parse_port("abc")
+  match (good, zero, bad) of
+    (Ok(p), Err(e1), Err(e2)) => println("{show_int(p)} | {e1} | {e2}")
+    _ => println("unexpected")

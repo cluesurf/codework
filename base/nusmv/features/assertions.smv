@@ -1,0 +1,9 @@
+MODULE positiveRatio(numerator, denominator)
+DEFINE
+  quotient := numerator / denominator;
+INVARSPEC denominator > 0
+
+MODULE main
+VAR
+  ratio : positiveRatio(12, 3);
+INVARSPEC ratio.quotient = 4

@@ -1,0 +1,17 @@
+package main
+
+func findNick(id int) string? {
+    if id == 1 { return "ada" }
+    return nil
+}
+
+func nickLength(id int) int {
+    nick := findNick(id)
+    if nick == nil { return 0 }
+    return len(nick)
+}
+
+func main() int {
+    println("${nickLength(1)} ${nickLength(9)}") // 3 0
+    return 0
+}

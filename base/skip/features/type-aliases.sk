@@ -1,0 +1,9 @@
+type Point2D = (Float, Float);
+
+fun manhattan(p: Point2D): Float {
+  p.i0.abs() + p.i1.abs()
+}
+
+fun demo(): Float {
+  manhattan((3.0, 4.0))
+}

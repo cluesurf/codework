@@ -1,0 +1,19 @@
+public data Book {
+  Book(@String, @Int)
+}
+
+public fn book_summary(@Book -> @String)
+  requires(true) ensures(true) effects(pure)
+{
+  match @Book.0 {
+    Book(@String, @Int) ->
+      string_concat(@String.0,
+        string_concat(" (", string_concat(int_to_string(@Int.0), " pages)")))
+  }
+}
+
+public fn demo(@Unit -> @String)
+  requires(true) ensures(true) effects(pure)
+{
+  book_summary(Book("SICP", 657))
+}

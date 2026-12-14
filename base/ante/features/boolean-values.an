@@ -1,0 +1,6 @@
+main () =
+    is_ready = true
+    has_error = false
+    print (is_ready and not has_error)
+    print (not is_ready or has_error)
+    // if 1 then () // Compile error: Bool required, not integer

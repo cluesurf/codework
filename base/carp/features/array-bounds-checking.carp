@@ -1,0 +1,10 @@
+; Array.nth performs runtime bounds checks and aborts on invalid indices
+(defn read-at [nums index]
+  @(Array.nth nums index))
+
+(defn main []
+  (let [nums [10 20 30]
+        valid (read-at &nums 2)]
+    (IO.println &(Int.str valid))
+    ; (read-at &nums 5) aborts with an out-of-bounds index error
+    ()))

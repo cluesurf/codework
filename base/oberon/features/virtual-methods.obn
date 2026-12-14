@@ -1,0 +1,24 @@
+MODULE Animals;
+IMPORT Out;
+TYPE
+  Animal* = POINTER TO AnimalDesc;
+  AnimalDesc* = RECORD END;
+  Dog* = POINTER TO DogDesc;
+  DogDesc* = RECORD (AnimalDesc) END;
+  Cat* = POINTER TO CatDesc;
+  CatDesc* = RECORD (AnimalDesc) END;
+
+PROCEDURE (a: Animal) Sound*(VAR out: ARRAY OF CHAR);
+BEGIN out := "..." END Sound;
+
+PROCEDURE (d: Dog) Sound*(VAR out: ARRAY OF CHAR);
+BEGIN out := "woof" END Sound;
+
+PROCEDURE (c: Cat) Sound*(VAR out: ARRAY OF CHAR);
+BEGIN out := "meow" END Sound;
+
+VAR pets: ARRAY 2 OF Animal; d: Dog; c: Cat; s: ARRAY 16 OF CHAR; i: INTEGER;
+BEGIN
+  NEW(d); NEW(c); pets[0] := d; pets[1] := c;
+  FOR i := 0 TO 1 DO pets[i].Sound(s); Out.String(s); Out.Ln END
+END Animals.

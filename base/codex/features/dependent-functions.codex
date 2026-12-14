@@ -1,0 +1,10 @@
+Chapter: Vectors
+
+  Vec (n : Nat) a =
+    | Nil : Vec Zero a
+    | Cons : a -> Vec k a -> Vec (Succ k) a
+
+  head : (n : Nat) -> Vec (Succ n) a -> a
+  head (_) (Cons x _) = x
+
+  first : Integer = head (Succ Zero) (Cons 10 (Cons 20 Nil))

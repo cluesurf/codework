@@ -1,0 +1,15 @@
+module PolyEffects
+
+effect Log =
+  write : String -> Unit
+
+public applyTwice : ('a -> 'a / 'e) -> 'a -> 'a / 'e
+let applyTwice fn x =
+  fn (fn x)
+
+public pureResult : Int
+let pureResult = applyTwice (fun x -> x + 1) 4
+
+public loggedResult : Int -> Int / { Log }
+let loggedResult x =
+  applyTwice (fun n -> perform Log.write "step"; n + 1) x

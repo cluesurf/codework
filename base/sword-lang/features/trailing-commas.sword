@@ -1,0 +1,23 @@
+import "std/fmt"
+import "std/io"
+import "std/mem"
+
+func joinTwo(
+    alloc *mem.Allocator,
+    first string,
+    second string,
+) !string {
+    return fmt.Sprintf(alloc, "{}-{}", first, second)
+}
+
+func main() !int {
+    mut backing := [128]u8{}
+    mut arena := mem.NewArena(backing[..])
+    colors := [3]string{
+        "red",
+        "green",
+        "blue",
+    }
+    try io.Printf("{}\n", try joinTwo(&arena, colors[0], colors[2]))
+    return 0
+}

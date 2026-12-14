@@ -1,0 +1,15 @@
+дія record_sign(n, log)
+  якщо n > 0
+    log.додати("pos")
+  інакше якщо n == 0
+    log.додати("zero")
+  інакше
+    log.додати("neg")
+  кінець
+кінець
+
+log = []
+record_sign(4, log)
+record_sign(0, log)
+record_sign(-3, log)
+друк(log)

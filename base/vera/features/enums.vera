@@ -1,0 +1,17 @@
+public data TrafficLight {
+  Red,
+  Yellow,
+  Green
+}
+
+public fn next_light(@TrafficLight -> @TrafficLight)
+  requires(true)
+  ensures(true)
+  effects(pure)
+{
+  match @TrafficLight.0 {
+    Red -> Green,
+    Green -> Yellow,
+    Yellow -> Red
+  }
+}

@@ -1,0 +1,12 @@
+%use equality/integers.
+
+makeAdder : integer -> (integer -> integer) =
+  [step] [x] x + step.
+
+addFive : integer -> integer = makeAdder 5.
+result : integer = addFive 7.
+
+eq : integer -> integer -> type.
+eq/refl : eq X X.
+
+check : eq result 12 = eq/refl.

@@ -1,0 +1,22 @@
+namespace Demo.Banking
+
+public class BankAccount
+    public owner: String
+    public balance: Int
+
+    public function new(owner: String, balance: Int): BankAccount
+        return BankAccount { owner = owner, balance = balance }
+    end
+
+    public function deposit(self, amount: Int): Int
+        self.balance = self.balance + amount
+        return self.balance
+    end
+end
+
+public function demo(): (Int, Int)
+    local ada = BankAccount.new("Ada", 100)
+    local grace = BankAccount.new("Grace", 100)
+    ada:deposit(50)
+    return (ada.balance, grace.balance)
+end

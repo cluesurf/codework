@@ -1,0 +1,5 @@
+// Stage-1 compiles Dawn's self-hosted compiler into stage-2, then stage-2 builds stage-3:
+// dawnc-stage1 build --target c compiler/main.dawn -o dawnc-stage2
+// ./dawnc-stage2 build --target c compiler/main.dawn -o dawnc-stage3
+pub fn verifyFixpoint(stage2Hash: String, stage3Hash: String) -> Bool =
+  stage2Hash == stage3Hash

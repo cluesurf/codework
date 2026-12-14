@@ -1,0 +1,10 @@
+// Compile standalone LLVM native executable:
+// osprey main.osp --compile -o hello
+effect Console {
+    writeLine: fn(string) -> Unit
+}
+
+fn main() -> int with Console {
+    perform Console.writeLine("Hello, Ada!")
+    0
+}

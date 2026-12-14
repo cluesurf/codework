@@ -1,0 +1,19 @@
+component ShortCircuitDemo
+export Executable
+
+var probeCount: ZZ32 = 0
+
+safeDivides(divisor: ZZ32, dividend: ZZ32): Boolean =
+  (divisor =/= 0) AND (dividend MOD divisor = 0)
+
+probeSideEffect(): Boolean = do
+  probeCount += 1
+  true
+end
+
+run() = do
+  a = safeDivides(0, 10)
+  b = true OR probeSideEffect()
+  println(a " " b " " probeCount)
+end
+end

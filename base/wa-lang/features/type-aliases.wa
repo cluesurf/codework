@@ -1,0 +1,10 @@
+type Point2D = [2]f64
+
+func manhattan(p: Point2D) => f64 {
+    return p[0] + p[1]
+}
+
+func main {
+    raw := [2]f64{3.0, 4.0}
+    println(manhattan(raw))
+}

@@ -1,0 +1,15 @@
+fun safe_divides(divisor: Int, dividend: Int): Bool {
+    divisor != 0 && (dividend % divisor == 0)
+}
+
+fun main(_args: List<String>) {
+    let probe_count = 0
+    let probe_side_effect = fun(): Bool {
+        probe_count = probe_count + 1
+        True
+    }
+    assert(safe_divides(0, 10) == False)
+    let skipped = True || probe_side_effect()
+    assert(skipped == True)
+    assert(probe_count == 0)
+}

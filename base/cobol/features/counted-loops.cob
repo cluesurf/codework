@@ -1,0 +1,12 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. COUNTED-LOOP.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 WS-I   PIC 9(2).
+       01 WS-SUM PIC 9(4) VALUE 0.
+       PROCEDURE DIVISION.
+           PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > 5
+               COMPUTE WS-SUM = WS-SUM + (WS-I * WS-I)
+           END-PERFORM.
+           DISPLAY WS-SUM.
+           STOP RUN.

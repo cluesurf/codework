@@ -1,0 +1,14 @@
+fn shadow_total() -> (i64, i64) effect(pure) {
+    let total: i64 = 10
+    let mut inner_total: i64 = 0
+    {
+        let total: i64 = 25
+        inner_total = total
+    }
+    return (inner_total, total)
+}
+
+fn main() {
+    let (inner_value, outer_value) = shadow_total()
+    print(format_str("{} {}", inner_value, outer_value)) // 25 10
+}

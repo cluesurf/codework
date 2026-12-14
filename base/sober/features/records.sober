@@ -1,0 +1,13 @@
+package main
+
+type Book struct {
+    title string
+    pages int
+}
+
+func main() int {
+    book := Book{title: "SICP", pages: 657}
+    summary := "${book.title} (${book.pages} pages)"
+    println(summary) // SICP (657 pages)
+    return 0
+}

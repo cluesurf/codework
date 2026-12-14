@@ -1,0 +1,15 @@
+class NickLookup
+    def findNick(id as int) as String? is shared
+        if id == 1
+            return 'ada'
+        return nil
+
+    def nickLength(id as int) as int is shared
+        nick = .findNick(id)
+        if nick is not nil
+            return nick.length
+        return 0
+
+    test
+        assert .nickLength(1) == 3
+        assert .nickLength(9) == 0

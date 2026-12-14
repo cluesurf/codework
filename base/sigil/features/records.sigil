@@ -1,0 +1,14 @@
+struct Book {
+  title: String,
+  pages: Int,
+}
+
+fn format_book() -> String
+  intent "Construct an immutable Book record and format its summary"
+  requires none
+  ensures result == "SICP (657 pages)"
+  effects none
+{
+  let book = Book { title: "SICP", pages: 657 };
+  return book.title + " (" + book.pages.to_string() + " pages)";
+}

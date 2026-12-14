@@ -1,0 +1,17 @@
+package main
+
+import "std/strings"
+
+func capitalizeWords(words []string) []string {
+    mut out := []string{}
+    for w in words {
+        out = append(out, strings.Title(w))
+    }
+    return out
+}
+
+func main() int {
+    name := " ada lovelace " |> strings.Trim |> strings.Fields |> capitalizeWords |> strings.Join(" ")
+    println(name) // Ada Lovelace
+    return 0
+}

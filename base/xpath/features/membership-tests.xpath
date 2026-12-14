@@ -1,0 +1,4 @@
+let $isAllowedRole := function($role as xs:string) as xs:boolean {
+  $role = ('admin', 'editor', 'viewer')
+}
+return ($isAllowedRole('editor'), $isAllowedRole('guest'))

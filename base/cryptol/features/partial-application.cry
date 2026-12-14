@@ -1,0 +1,10 @@
+module PartialApplication where
+
+formatTag : {n} (fin n) => [7][8] -> [n][8] -> [7 + n][8]
+formatTag prefix text = prefix # text
+
+infoLog : {n} (fin n) => [n][8] -> [7 + n][8]
+infoLog = formatTag "[info] "
+
+result : [12][8]
+result = infoLog "ready"

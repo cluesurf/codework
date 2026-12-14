@@ -1,0 +1,8 @@
+// Bootstrap fixpoint check using Crown's own compiler and linker:
+// crown-stage1 build compiler/main.cwn -o crown-stage2
+// crown-stage2 build compiler/main.cwn -o crown-stage3
+module bootstrap {
+    pub fn verify_fixpoint(stage2_hash: Text, stage3_hash: Text) -> bool {
+        return stage2_hash == stage3_hash
+    }
+}

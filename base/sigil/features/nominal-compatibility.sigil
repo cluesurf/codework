@@ -1,0 +1,22 @@
+struct Account { id: Int }
+struct Customer { id: Int }
+
+fn close_account(account: Account) -> Int
+  intent "Accept only nominal Account values, rejecting Customer"
+  requires account.id > 0
+  ensures result == account.id
+  effects none
+{
+  return account.id;
+}
+
+fn demo_nominal() -> Int
+  intent "Pass Account to close_account while Customer is rejected"
+  requires none
+  ensures result == 1
+  effects none
+{
+  let account = Account { id: 1 };
+  // close_account(Customer { id: 1 }) fails nominal type checking
+  return close_account(account);
+}

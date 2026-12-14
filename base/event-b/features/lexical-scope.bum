@@ -1,0 +1,8 @@
+CONTEXT LexicalScope
+CONSTANTS base addBase
+AXIOMS
+  axm1: base = 10
+  axm2: addBase = (λ x · x ∈ ℤ ∣ x + base)
+THEOREMS
+  thm1: ∀ base · base = 100 ⇒ addBase(5) = 15
+END

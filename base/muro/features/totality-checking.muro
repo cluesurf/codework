@@ -1,0 +1,7 @@
+def length : run (A : spec Type) -> (xs : List A) -> Nat :=
+  fun (A : spec Type) (xs : List A) =>
+    match xs returning Nat with
+      | nil => zero
+      | cons _ tail => succ (length A tail)
+
+def length-three : evidence {length Int [1, 2, 3] == 3 : Nat} := refl

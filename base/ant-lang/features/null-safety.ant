@@ -1,0 +1,15 @@
+func findCity(code: string): string | null {
+  if code == "BKY" {
+    "Berkeley"
+  } else {
+    null
+  }
+}
+
+func resolveCity(code: string): string {
+  var found = findCity(code)
+  if found != null { found } else { "unknown" }
+}
+
+println(resolveCity("BKY")) // Berkeley
+println(resolveCity("ZZZ")) // unknown

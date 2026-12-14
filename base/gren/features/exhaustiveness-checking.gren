@@ -1,0 +1,18 @@
+module Traffic exposing (TrafficLight(..), nextLight)
+
+type TrafficLight
+    = Red
+    | Yellow
+    | Green
+
+nextLight : TrafficLight -> TrafficLight
+nextLight light =
+    when light is
+        Red ->
+            Green
+
+        Green ->
+            Yellow
+
+        Yellow ->
+            Red

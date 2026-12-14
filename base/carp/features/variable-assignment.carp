@@ -1,0 +1,9 @@
+; Local let bindings can be updated in place with set!
+(defn compute-score []
+  (let-do [score 10]
+    (set! score (+ score 15))
+    (set! score 40)
+    score))
+
+(defn main []
+  (IO.println &(Int.str (compute-score)))) ; 40

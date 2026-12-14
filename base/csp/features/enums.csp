@@ -1,0 +1,7 @@
+datatype TrafficLight = Red | Yellow | Green
+
+nextLight(Red) = Green
+nextLight(Green) = Yellow
+nextLight(Yellow) = Red
+
+next = nextLight(Red)

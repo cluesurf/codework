@@ -1,0 +1,8 @@
+// Emits readable C99 source via: violette emit-c greet.vio
+func greet(name: String) -> String {
+    return "Hello, " + name + "!"
+}
+
+func main() {
+    println(greet("Ada"))
+}

@@ -1,0 +1,6 @@
+BEGIN
+  INT port = 8080;
+  INT next port = port + 1;
+  # port := 9090 is a compile-time mode error because port is INT, not REF INT #
+  print((port, next port, newline))
+END

@@ -1,0 +1,6 @@
+// Bootstrap fixpoint check for the self-hosted With compiler:
+//   with build compiler/main.with -o stage2
+//   ./stage2 build compiler/main.with -o stage3
+//   cmp stage2 stage3
+fn stage_check(stage2_hash: String, stage3_hash: String) -> bool:
+    stage2_hash == stage3_hash

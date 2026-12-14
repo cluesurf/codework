@@ -1,0 +1,13 @@
+(defun allow-alnum (text)
+  (when (not (regex-match? "^[A-Za-z0-9_]+$" text))
+    (error "invalid identifier"))
+  (untaint text))
+
+(defun exec-shell (cmd)
+  (when (tainted? cmd)
+    (error "blocked tainted shell command"))
+  (string-append "ran:" cmd))
+
+(let ((user-arg (taint "status")))
+  (echo (try (exec-shell user-arg) (catch err "blocked")))
+  (echo (exec-shell (allow-alnum user-arg))))

@@ -1,0 +1,13 @@
+module shared_greet version "1.0.0";
+
+// Single source compiled to Rust, JavaScript, and WebAssembly targets.
+function greet(name: String) returns String
+    ensures result == "Hello, " + name + "!"
+{
+    return "Hello, " + name + "!";
+}
+
+entry function main() returns Int {
+    print(greet("Ada"));
+    return 0;
+}

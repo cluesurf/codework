@@ -1,0 +1,13 @@
+fn titleCaseWord(word: string) -> string =
+    uppercase(slice(word, 0, 1)) + lowercase(slice(word, 1, length(word)))
+
+fn formatName(raw: string) -> string =
+    raw
+        |> trim
+        |> split(" ")
+        |> map(titleCaseWord)
+        |> join(" ")
+
+test("pipeline formats full name", fn() => {
+    expect(formatName(" ada lovelace "), "Ada Lovelace")
+})

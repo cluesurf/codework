@@ -1,0 +1,5 @@
+(let* ((scale 3)
+       (form `(* ,scale x))
+       (x 5))
+  (echo form)
+  (echo (eval `(let ((x ,x)) ,form))))

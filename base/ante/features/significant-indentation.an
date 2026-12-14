@@ -1,0 +1,12 @@
+classify_sign (n: I32) : String =
+    if n > 0 then
+        "positive"
+    else if n == 0 then
+        "zero"
+    else
+        "negative"
+
+main () =
+    print (classify_sign 4)
+    print (classify_sign 0)
+    print (classify_sign (-2))

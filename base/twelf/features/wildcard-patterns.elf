@@ -1,0 +1,13 @@
+%use equality/integers.
+
+triple : type.
+mkTriple : integer -> integer -> integer -> triple.
+
+middle : triple -> integer -> type.
+middle/mk : middle (mkTriple _ Y _) Y.
+
+%mode middle +T -Y.
+%worlds () (middle _ _).
+%total T (middle T _).
+
+check : middle (mkTriple 10 20 30) 20 = middle/mk.

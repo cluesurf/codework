@@ -1,0 +1,9 @@
+export function sumDoubled(): int {
+  const numbers = [1, 2, 3]
+  let total = 0
+  for (const value of numbers) {
+    const doubled = value * 2
+    total = total + doubled
+  }
+  return total // 12
+}

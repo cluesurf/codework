@@ -1,0 +1,17 @@
+import "std/io"
+
+func firstOrDefault[T](items []T, fallback T) T {
+    if items.len == 0 {
+        return fallback
+    }
+    return items[0]
+}
+
+func main() !int {
+    nums := [2]int{10, 20}
+    empty := [0]string{}
+    firstNum := firstOrDefault(nums[..], 0)
+    firstName := firstOrDefault(empty[..], "none")
+    try io.Printf("{} {}\n", firstNum, firstName)
+    return 0
+}

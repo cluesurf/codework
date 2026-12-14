@@ -1,0 +1,16 @@
+fn runWithCleanup(shouldFail: bool, log: string[]) {
+    try {
+        log.push("open")
+        if shouldFail {
+            throw "operation failed"
+        }
+    } catch _ {
+        // Error observed before cleanup
+    } finally {
+        log.push("closed")
+    }
+}
+
+log: string[] = []
+runWithCleanup(true, log)
+print(log)

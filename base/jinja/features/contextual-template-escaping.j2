@@ -1,0 +1,5 @@
+{# Rendered with Environment(autoescape=select_autoescape(["html", "xml"])) #}
+{% set untrusted = "<script>alert(1)</script>" %}
+{% set safe_href = untrusted if untrusted.startswith(("http://", "https://")) else "#" %}
+<p>{{ untrusted }}</p>
+<a href="{{ safe_href }}">Profile</a>

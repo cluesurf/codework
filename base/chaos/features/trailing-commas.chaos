@@ -1,0 +1,14 @@
+let colors = [
+  "red",
+  "green",
+  "blue",
+]
+
+fn join_two(
+  first: String,
+  second: String,
+) -> String {
+  first + "-" + second
+}
+
+print(join_two(colors[0], colors[2]))

@@ -1,0 +1,19 @@
+inductive Score : ctype =
+  | Score100 : Score
+  | Score88 : Score
+  | Score65 : Score
+  | Score42 : Score;
+
+inductive Tier : ctype =
+  | Perfect : Tier
+  | Strong : Tier
+  | Passing : Tier
+  | Retry : Tier;
+
+rec classify_score : Score -> Tier =
+/ total s (classify_score s) /
+fn score => case score of
+  | Score100 => Perfect
+  | Score88 => Strong
+  | Score65 => Passing
+  | Score42 => Retry;

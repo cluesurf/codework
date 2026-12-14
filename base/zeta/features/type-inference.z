@@ -1,0 +1,9 @@
+fn sum_doubled() -> i64 {
+    let items = [1, 2, 3];
+    var sum = 0;
+    for n in items {
+        let doubled = n * 2;
+        sum += doubled;
+    }
+    sum // 12
+}

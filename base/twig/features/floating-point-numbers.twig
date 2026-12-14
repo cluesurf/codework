@@ -1,0 +1,9 @@
+{% set pi = 3.141592653589793 %}
+{% set radius = 2.5 %}
+{% set area = pi * radius * radius %}
+{% set posInf = constant('INF') %}
+{% set notANumber = constant('NAN') %}
+
+Area: {{ area }}
+Inf: {{ posInf }}
+NaN self-inequality: {{ (notANumber != notANumber) ? 'true' : 'false' }}

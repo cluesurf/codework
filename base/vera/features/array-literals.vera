@@ -1,0 +1,8 @@
+public fn prime_summary(@Unit -> @Tuple<Int, Int, Int>)
+  requires(true)
+  ensures(true)
+  effects(pure)
+{
+  let @Array<Int> = [2, 3, 5, 7, 11];
+  (array_length(@Array<Int>.0), array_get(@Array<Int>.0, 0), array_get(@Array<Int>.0, 4))
+}

@@ -1,0 +1,10 @@
+export function circleArea(radius: f64): f64 {
+  return 3.141592653589793 * radius * radius
+}
+
+export function inspectFloats(): (f64, bool, bool) {
+  const area = circleArea(2.5) // 19.634954084936208
+  const inf = 1.0 / 0.0
+  const nan = 0.0 / 0.0
+  return (area, inf > 0.0, nan != nan) // (19.634954084936208, true, true)
+}

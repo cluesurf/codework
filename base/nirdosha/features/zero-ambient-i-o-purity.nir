@@ -1,0 +1,8 @@
+// Pure functions have no ambient clock, filesystem, or env primitives.
+fn normalize_name(s: str) -> str effect(pure) {
+    return str_trim(s)
+}
+
+fn main() {
+    print(normalize_name(" Ada ")) // Ada
+}

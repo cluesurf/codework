@@ -1,0 +1,5 @@
+module Assertions
+  func PositiveRatio public (double:numerator, double:denominator) -> double
+    ! ex
+    assert denominator > 0.0
+    return numerator / denominator

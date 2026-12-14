@@ -1,0 +1,18 @@
+component MultiDispatchDemo
+export Executable
+
+trait Body end
+object Asteroid extends Body end
+object Ship extends Body end
+
+collide(a: Asteroid, b: Asteroid): String = "rock-rock"
+collide(a: Asteroid, b: Ship): String = "rock-ship"
+collide(a: Ship, b: Asteroid): String = "ship-rock"
+collide(a: Ship, b: Ship): String = "ship-ship"
+
+run() = do
+  x: Body = Asteroid
+  y: Body = Ship
+  println(collide(x, y))
+end
+end

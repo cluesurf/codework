@@ -1,0 +1,16 @@
+package demo;
+
+public class Profile {
+    public static String displayName(String nickname) {
+        if (nickname == null) {
+            return "guest";
+        }
+        return nickname;
+    }
+
+    public static void main(String[] args) {
+        String nickname = null;
+        System.out.println(displayName(nickname)); // guest
+        System.out.println(displayName(""));       // "" (distinct from null)
+    }
+}

@@ -1,0 +1,11 @@
+; Multiple simultaneous immutable borrows (&) are allowed while writes are blocked
+(defn sum-refs [a b]
+  (+ @a @b))
+
+(defn main []
+  (let [score 10
+        ref-a &score
+        ref-b &score
+        total (sum-refs ref-a ref-b)]
+    ; Mutating score while ref-a is active fails Carp's borrow checker
+    (IO.println &(Int.str total)))) ; 20

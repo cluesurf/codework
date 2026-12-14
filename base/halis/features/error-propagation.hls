@@ -1,0 +1,21 @@
+import "std.result"
+
+fn parse_port(raw: str) -> Result[int, str] {
+    let port: int = int_parse(raw)?
+    if port < 1 || port > 65535 {
+        return Result.Err("port out of range")
+    }
+    return Result.Ok(port)
+}
+
+fn check_privileged(port: int) -> Result[int, str] {
+    if port < 1024 {
+        return Result.Err("privileged port")
+    }
+    return Result.Ok(port)
+}
+
+fn open_port(raw: str) -> Result[int, str] {
+    let port: int = parse_port(raw)?
+    return check_privileged(port)
+}

@@ -1,0 +1,15 @@
+import List
+
+type TrackedBuffer = Buffer(String)
+
+fn release_if_unique(label : String, refs : Int, log : List(String)) : List(String) =
+  if refs == 0 then label :: log else log
+
+fn main() : Unit =
+  -- Deterministic RC keeps Buffer("alpha") alive until its last owner drops
+  let first = Buffer("alpha")
+  let second = first
+  let log_after_first = release_if_unique("alpha", 1, [])
+  let log_after_second = release_if_unique("alpha", 0, log_after_first)
+  match second of
+    Buffer(name) => println("{name}: {show_int(List.length(log_after_second))}")

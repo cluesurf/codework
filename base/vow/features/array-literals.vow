@@ -1,0 +1,12 @@
+module Primes
+
+struct ArraySummary {
+    len: i64,
+    first: i64,
+    last: i64,
+}
+
+fn prime_summary() -> ArraySummary {
+    let primes: [i64; 5] = [2, 3, 5, 7, 11];
+    ArraySummary { len: 5, first: primes[0], last: primes[4] }
+}

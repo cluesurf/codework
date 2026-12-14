@@ -1,0 +1,12 @@
+fn classify_score(score: int) -> string:
+    match score:
+        case 100: return "perfect"
+        case 80..=99: return "strong"
+        case 60..=79: return "passing"
+        case _: return "retry"
+
+fn main():
+    println(classify_score(100))
+    println(classify_score(88))
+    println(classify_score(65))
+    println(classify_score(42))

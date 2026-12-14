@@ -1,0 +1,18 @@
+module MoveOnly
+
+linear struct FileHandle {
+    fd: i32,
+}
+
+fn close_handle(h: FileHandle) -> i32 {
+    h.fd
+}
+
+fn transfer() -> i32 {
+    let handle1: FileHandle = FileHandle { fd: 3 };
+    let handle2: FileHandle = handle1;
+    let closed: i32 = close_handle(handle2);
+    // Compile error: reuse of moved linear resource `handle1`
+    // close_handle(handle1);
+    closed
+}

@@ -1,0 +1,13 @@
+namespace Demo.TrailingCommas
+
+public function joinTwo(
+    first: String,
+    second: String,
+): String
+    local colors = [
+        "red",
+        "green",
+        "blue",
+    ]
+    return `{first}-{second}-{colors[0]}`
+end

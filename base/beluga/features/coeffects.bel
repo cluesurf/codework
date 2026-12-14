@@ -1,0 +1,12 @@
+LF read_env : type = ;
+
+LF config : type =
+  | from_env : read_env -> config;
+
+schema env_ctx = read_env;
+
+% Contextual modal type requires `read_env` capability in context `g`.
+rec read_config : (g : env_ctx) [g |- read_env] -> [g |- config] =
+fn cap => let [g |- Cap] = cap in [g |- from_env Cap];
+
+% A closed pure caller with empty context [ |- ] cannot invoke read_config.

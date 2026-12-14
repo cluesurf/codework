@@ -1,0 +1,14 @@
+module Weather exposing (tierFor)
+
+tierFor : Int -> String
+tierFor temp =
+    let
+        tier =
+            if temp >= 30 then
+                "hot"
+            else if temp >= 15 then
+                "mild"
+            else
+                "cold"
+    in
+    tier

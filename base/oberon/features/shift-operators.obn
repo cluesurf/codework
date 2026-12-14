@@ -1,0 +1,12 @@
+MODULE ShiftOperators;
+IMPORT SYSTEM, Out;
+VAR
+  leftShift, arithRight, logicRight: INTEGER;
+BEGIN
+  leftShift := LSL(3, 2);
+  arithRight := ASR(-16, 2);
+  logicRight := SYSTEM.LSH(-16, -2);
+  Out.Int(leftShift, 0); Out.Char(' ');
+  Out.Int(arithRight, 0); Out.Char(' ');
+  Out.Int(logicRight, 0); Out.Ln
+END ShiftOperators.

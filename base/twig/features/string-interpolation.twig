@@ -1,0 +1,5 @@
+{% macro formatStatus(name, unreadCount) %}
+  {{- "Hello, #{name} (#{unreadCount} unread)" -}}
+{% endmacro %}
+
+{{ _self.formatStatus('Ada', 3) }}

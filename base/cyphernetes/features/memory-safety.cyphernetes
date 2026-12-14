@@ -1,0 +1,8 @@
+// Read pod counts safely without mutating cluster state during traversal.
+MATCH (d:Deployment {name: "worker"})->(rs:ReplicaSet)
+RETURN d.metadata.name AS deployment, SUM(rs.spec.replicas) AS totalReplicas;
+
+// After the read phase finishes, update the owned deployment safely.
+MATCH (d:Deployment {name: "worker"})
+SET d.spec.replicas = 4
+RETURN d.metadata.name AS deployment, d.spec.replicas AS updatedReplicas;

@@ -1,0 +1,7 @@
+fn readAt(nums: [int], index: int) {
+    return nums[index];
+}
+
+var values: [int] = [10, 20, 30];
+print readAt(values, 2);
+// readAt(values, 5) raises an index-out-of-bounds runtime error.

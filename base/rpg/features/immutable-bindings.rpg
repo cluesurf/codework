@@ -1,0 +1,8 @@
+**FREE
+dcl-c PORT 8080;
+dcl-s nextPort int(10);
+
+nextPort = PORT + 1;
+dsply (%char(nextPort)); // 8081
+// PORT = 9090; // compile error RNF5346: constant cannot be modified
+*inlr = *on;

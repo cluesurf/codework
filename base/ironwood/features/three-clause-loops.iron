@@ -1,0 +1,15 @@
+package demo;
+
+public class Powers {
+    public static int sumPowersOfTwo() {
+        int sum = 0;
+        for (int x = 1; x < 100; x *= 2) {
+            sum += x;
+        }
+        return sum;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(sumPowersOfTwo()); // 127
+    }
+}

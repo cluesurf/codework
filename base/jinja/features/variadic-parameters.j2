@@ -1,0 +1,4 @@
+{% macro sum_all() -%}
+  {{ varargs | sum }}
+{%- endmacro %}
+{{ sum_all(1, 2, 3, 4) }}

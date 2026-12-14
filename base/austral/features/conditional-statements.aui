@@ -1,0 +1,14 @@
+-- Multi-branch if / else if / else statement executes exactly one block
+module body Signs is
+    generic [R: Region]
+    function recordSign(n: Int32, log: &![FixedArray[Nat8], R]): Unit is
+        if n > 0 then
+            !log := "pos";
+        else if n = 0 then
+            !log := "zero";
+        else
+            !log := "neg";
+        end if;
+        return nil;
+    end;
+end module body.

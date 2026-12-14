@@ -1,0 +1,21 @@
+LF nat : type = | z : nat | s : nat -> nat;
+LF bool : type = | btrue : bool | bfalse : bool;
+LF tp : type = | int_t : tp | bool_t : tp;
+LF val : tp -> type = | v_int : nat -> val int_t | v_bool : bool -> val bool_t;
+
+LF expr : tp -> type =
+  | int_lit : nat -> expr int_t
+  | bool_lit : bool -> expr bool_t
+  | add_e : expr int_t -> expr int_t -> expr int_t;
+
+rec plus : [ |- nat] -> [ |- nat] -> [ |- nat] =
+fn x, y => case x of | [ |- z] => y | [ |- s N] => let [ |- R] = plus [ |- N] y in [ |- s R];
+
+rec eval : {T : [ |- tp]} [ |- expr T] -> [ |- val T] =
+mlam T => fn e => case e of
+  | [ |- int_lit N] => [ |- v_int N]
+  | [ |- bool_lit B] => [ |- v_bool B]
+  | [ |- add_e E1 E2] =>
+    let [ |- v_int N1] = eval [ |- int_t] [ |- E1] in
+    let [ |- v_int N2] = eval [ |- int_t] [ |- E2] in
+    let [ |- S] = plus [ |- N1] [ |- N2] in [ |- v_int S];

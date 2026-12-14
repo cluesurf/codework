@@ -1,0 +1,9 @@
+module billing {
+    pub fn line_total(unit_price: i64, quantity: i64) -> i64 {
+        return unit_price * quantity
+    }
+
+    pub fn sample() -> i64 {
+        return line_total(15, 3)
+    }
+}

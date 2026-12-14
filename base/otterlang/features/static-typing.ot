@@ -1,0 +1,7 @@
+fn line_total(unit_price: int, quantity: int) -> int:
+    return unit_price * quantity
+
+fn main():
+    let total: int = line_total(15, 3)
+    println(total)  # 45
+    # line_total("15", 3) is rejected by static type checking

@@ -1,0 +1,15 @@
+// Execute directly on the SIR reference evaluator without a separate build step:
+// sigil run hello.sigil
+module hello
+  targets server
+  trust none
+
+fn main() -> Int
+  intent "Print a greeting directly via source interpretation"
+  requires none
+  ensures result == 0
+  effects console
+{
+  console.log(&"Hello, Ada!");
+  return 0;
+}

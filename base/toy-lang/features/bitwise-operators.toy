@@ -1,0 +1,9 @@
+var maskA: int = 12;
+var maskB: int = 10;
+
+var bitAnd: int = maskA & maskB;
+var bitOr: int = maskA | maskB;
+var bitXor: int = maskA ^ maskB;
+var bitNot4: int = (~maskA) & 15;
+
+print [bitAnd, bitOr, bitXor, bitNot4];

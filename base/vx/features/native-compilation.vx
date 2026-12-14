@@ -1,0 +1,7 @@
+// Compile directly to a standalone native binary:
+// vxc --action emit-exe main.vx -o hello && ./hello
+
+fn main() -> i32 {
+  print("Hello, Ada!");
+  return 0;
+}

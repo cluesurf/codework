@@ -1,0 +1,6 @@
+let pure demoPoly () =
+  let id = fn x -> x
+  (id 42, id "ok")
+
+let (number, label) = demoPoly ()
+print f"({number}, {label})"

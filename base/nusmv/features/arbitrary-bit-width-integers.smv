@@ -1,0 +1,11 @@
+MODULE main
+FROZENVAR
+  a : unsigned word[5];
+  b : unsigned word[5];
+  s : signed word[12];
+INIT
+  a = 0ud5_12 & b = 0ud5_7 & s = 0sd12_2047;
+DEFINE
+  sum := a + b;
+  wrapped := 0ud5_31 + 0ud5_1;
+INVARSPEC sum = 0ud5_19 & wrapped = 0ud5_0

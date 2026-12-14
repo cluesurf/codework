@@ -1,0 +1,9 @@
+record Book(title: String, pages: Int)
+
+def summarize(book: Book): String =
+  "${book.title} (${show(book.pages)} pages)"
+
+def main() = {
+  val book = Book("SICP", 657)
+  println(summarize(book))
+}

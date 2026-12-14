@@ -1,0 +1,8 @@
+module Messages
+  func FormatStatus public (string:name, int:unreadCount) -> string
+    !
+    return $"Hello, {name} ({unreadCount} unread)"
+
+  func Demo public () -> string
+    !
+    return FormatStatus("Ada", 3)

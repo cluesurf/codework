@@ -1,0 +1,7 @@
+{# Custom TokenParser registers the 'repeat N times' grammar production #}
+{% set total = 0 %}
+{% repeat 3 times %}
+  {% set total = total + 1 %}
+{% endrepeat %}
+
+{{ total }}

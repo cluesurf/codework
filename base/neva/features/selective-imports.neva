@@ -1,0 +1,14 @@
+import {
+	stats
+}
+
+// Only stats.Min and stats.Max are wired into scope; stats.Abs is never referenced.
+def Bounds(a int, b int) (lo int, hi int) {
+	min stats.Min
+	max stats.Max
+	---
+	:a -> [min:left, max:left]
+	:b -> [min:right, max:right]
+	min -> :lo
+	max -> :hi
+}

@@ -1,0 +1,9 @@
+fn prime_summary() -> (i64, i64, i64) effect(pure) {
+    let primes: Vec(i64) = [2, 3, 5, 7, 11]
+    return (vec_len(primes), primes[0], primes[vec_len(primes) - 1])
+}
+
+fn main() {
+    let (count, first, last) = prime_summary()
+    print(format_str("{} {} {}", count, first, last)) // 5 2 11
+}

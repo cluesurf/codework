@@ -1,0 +1,18 @@
+namespace Demo.Nominal
+
+public record Account
+    id: Int
+end
+
+public record Customer
+    id: Int
+end
+
+public function closeAccount(account: Account): Int
+    return account.id
+end
+
+public function demo(): Int
+    -- closeAccount(Customer { id = 1 }) is rejected by nominal typing
+    return closeAccount(Account { id = 1 })
+end

@@ -1,0 +1,9 @@
+fn main() -> int {
+    let letter: char = 'A';
+    let omega: u32 = 'Ω';
+    let letter_code: u32 = letter as u32;
+    assert(letter_code == 65, "A has Unicode scalar value 65");
+    assert(omega == 937, "Omega has Unicode scalar value 937");
+    println "{letter_code} {omega}";
+    return 0;
+}

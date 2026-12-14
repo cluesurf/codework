@@ -1,0 +1,12 @@
+%use equality/strings.
+
+formatTag : string -> string -> string =
+  [prefix] [text] prefix ++ text.
+
+infoLog : string -> string = formatTag "[info] ".
+result : string = infoLog "ready".
+
+eq : string -> string -> type.
+eq/refl : eq X X.
+
+check : eq result "[info] ready" = eq/refl.

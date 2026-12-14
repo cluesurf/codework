@@ -1,0 +1,12 @@
+fn add_one(x: i32) -> i32:
+    x + 1
+
+fn square(x: i32) -> i32:
+    x * x
+
+fn main():
+    let steps: [fn(i32) -> i32] = [add_one, square]
+    let mut value = 3
+    for step in steps:
+        value = step(value)
+    print(value)

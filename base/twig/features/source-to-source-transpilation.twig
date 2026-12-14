@@ -1,0 +1,6 @@
+{# Twig transpiles this template into a cached PHP class extending Twig\Template #}
+{% macro greet(name) %}
+  {{- 'Hello, ' ~ name ~ '!' -}}
+{% endmacro %}
+
+{{ _self.greet('Ada') }}

@@ -1,0 +1,8 @@
+; Hindley-Milner inference deduces element, array, and accumulator types
+(defn sum-doubled []
+  (let [nums [1 2 3]
+        doubled (Array.endo-map &(fn [x] (* x 2)) nums)]
+    (Array.reduce &(fn [acc x] (+ acc @x)) 0 &doubled)))
+
+(defn main []
+  (IO.println &(Int.str (sum-doubled)))) ; 12

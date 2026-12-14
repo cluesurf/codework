@@ -1,0 +1,11 @@
+grammar;
+
+pub CounterCheck: (i32, i32) = {
+    "run" => {
+        let base = 10;
+        let next = base + 5;
+        let mut counter = 0;
+        counter += 2;
+        (next, counter)
+    },
+};

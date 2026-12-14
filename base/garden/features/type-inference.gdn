@@ -1,0 +1,13 @@
+fun sum_doubled(): Int {
+    let items = [1, 2, 3]
+    let total = 0
+    for item in items {
+        let doubled = item * 2
+        total = total + doubled
+    }
+    total
+}
+
+fun main(_args: List<String>) {
+    println(sum_doubled().string())
+}

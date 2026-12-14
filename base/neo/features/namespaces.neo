@@ -1,0 +1,8 @@
+; Separate namespaces qualify identically named format functions cleanly
+module csv
+  fn format (x : Arr u8 _) -> Arr u8 _ = cat(x, ",")
+
+module tsv
+  fn format (x : Arr u8 _) -> Arr u8 _ = cat(x, "\t")
+
+fn main () -> Arr u8 _ = cat(csv::format("ada"), tsv::format("42"))

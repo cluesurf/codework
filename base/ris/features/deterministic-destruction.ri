@@ -1,0 +1,18 @@
+# Destructors run immediately at scope exit in reverse creation order
+class ScopeGuard
+  def initialize(@name: String, @log: Array(String))
+  end
+
+  def finalize
+    @log.push("drop:#{@name}")
+  end
+end
+
+def run_scopes() -> Array(String)
+  log = [] of String
+  outer = ScopeGuard.new("outer", log)
+  begin
+    inner = ScopeGuard.new("inner", log)
+  end
+  log
+end

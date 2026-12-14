@@ -1,0 +1,7 @@
+; Higher-order functions accept and invoke function parameters
+(defn apply-twice [f value]
+  (f (f value)))
+
+(defn main []
+  (let [result (apply-twice (fn [x] (+ x 3)) 4)]
+    (IO.println &(Int.str result)))) ; 10

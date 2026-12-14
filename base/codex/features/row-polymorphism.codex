@@ -1,0 +1,7 @@
+Chapter: RowPolymorphism
+
+  add-badge : { name : Text | r } -> { name : Text, badge : Text | r }
+  add-badge (person) =
+    { person with badge = "vip" }
+
+  upgraded = add-badge { name = "Ada", age = 36 }

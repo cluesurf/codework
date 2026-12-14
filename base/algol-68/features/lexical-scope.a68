@@ -1,0 +1,10 @@
+BEGIN
+  INT base = 10;
+  PROC add base = (INT x) INT: x + base;
+  PROC caller = INT:
+  BEGIN
+    INT base = 100;
+    add base(5)
+  END;
+  print((caller, newline))
+END

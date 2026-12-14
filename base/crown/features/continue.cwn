@@ -1,0 +1,13 @@
+module filter {
+    pub fn sum_positive() -> i64 {
+        let items: Vec<i64> = [3, -1, 4, -2, 5]
+        var total: i64 = 0
+        for item in items {
+            if item < 0 {
+                continue
+            }
+            total += item
+        }
+        return total
+    }
+}

@@ -1,0 +1,13 @@
+LF nat : type = | z : nat | s : nat -> nat;
+
+inductive Point : ctype =
+  | MkPoint : [ |- nat] -> [ |- nat] -> Point;
+
+inductive Name : ctype =
+  | Ada : Name;
+
+rec unpack_all : Point -> (Name * [ |- nat]) -> ([ |- nat] * [ |- nat]) =
+fn pt, entry =>
+  let MkPoint x y = pt in
+  let (name, score) = entry in
+  (x, score);

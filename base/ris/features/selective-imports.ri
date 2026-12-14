@@ -1,0 +1,6 @@
+# Import only min and max from stats while leaving abs unbound
+import stats { min, max }
+
+smallest = min(3, 7)
+largest = max(3, 7)
+# Referencing abs(-3) here fails as an unbound symbol

@@ -1,0 +1,14 @@
+module Csv
+  func Format public (string:x) -> string
+    !
+    return $"{x},"
+
+module Tsv
+  func Format public (string:x) -> string
+    !
+    return $"{x}\t"
+
+module App
+  func Main public () -> (string, string)
+    !
+    return (Csv.Format("Ada"), Tsv.Format("Ada"))

@@ -1,0 +1,10 @@
+class Node {
+    label: string
+}
+
+strongRef: Node? = Node(label: "cache")
+weak weakNode: Node? = strongRef
+print(weakNode != null)
+
+strongRef = null
+print(weakNode == null)

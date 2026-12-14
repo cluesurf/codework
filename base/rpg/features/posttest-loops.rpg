@@ -1,0 +1,14 @@
+**FREE
+dsply (%char(countDigits(0))); // 1
+dsply (%char(countDigits(405))); // 3
+*inlr = *on;
+
+dcl-proc countDigits;
+  dcl-pi *n int(10); n int(10) value; end-pi;
+  dcl-s digits int(10) inz(0);
+  dou n = 0;
+    digits += 1;
+    n = %div(n: 10);
+  enddo;
+  return digits;
+end-proc;

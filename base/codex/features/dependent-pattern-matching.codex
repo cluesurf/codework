@@ -1,0 +1,10 @@
+Chapter: DependentMatch
+
+  Vec (n : Nat) a =
+    | Nil : Vec Zero a
+    | Cons : a -> Vec k a -> Vec (Succ k) a
+
+  safe-head : Vec (Succ k) a -> a
+  safe-head (vec) =
+    when vec
+      is Cons x _ -> x

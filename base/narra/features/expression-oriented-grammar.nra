@@ -1,0 +1,4 @@
+export function parityLabel(n: int): string {
+  const label = if (n % 2 == 0) { "even" } else { "odd" }
+  return label
+}

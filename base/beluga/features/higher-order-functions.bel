@@ -1,0 +1,10 @@
+LF nat : type = | z : nat | s : nat -> nat;
+
+rec apply_twice : ([ |- nat] -> [ |- nat]) -> [ |- nat] -> [ |- nat] =
+fn f, x => f (f x);
+
+rec add_three : [ |- nat] -> [ |- nat] =
+fn x => let [ |- N] = x in [ |- s (s (s N))];
+
+rec ten : [ |- nat] =
+  apply_twice add_three [ |- s (s (s (s z)))];

@@ -1,0 +1,12 @@
+*A Shape
+Shape == ℝ + (ℝ × ℝ)
+
+*A area
+area(shape) ==
+  decide(shape;
+    r. 3.14159265 * r * r;
+    rect. let <w, h> = rect in w * h)
+
+*T area_wf
+⊢ ∀s:Shape. area(s) ∈ ℝ
+BY D 0 THEN Decide 1 THEN Auto

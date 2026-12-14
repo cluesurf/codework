@@ -1,0 +1,14 @@
+module Geometry
+  union Shape
+    Circle(double:Radius)
+    Rectangle(double:Width, double:Height)
+
+  func Area public (Shape:shape) -> double
+    !
+    match shape
+      case Shape.Circle(r) => return 3.141592653589793 * r * r
+      case Shape.Rectangle(w, h) => return w * h
+
+  func Demo public () -> (double, double)
+    !
+    return (Area(Shape.Circle(2.0)), Area(Shape.Rectangle(3.0, 4.0)))

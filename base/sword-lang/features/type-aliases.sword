@@ -1,0 +1,18 @@
+import "std/io"
+
+struct FloatPair {
+    x f64
+    y f64
+}
+
+type Point2D = FloatPair
+
+func manhattan(p Point2D) f64 {
+    return p.x + p.y
+}
+
+func main() !int {
+    plain := FloatPair{x: 3.0, y: 4.0}
+    try io.Printf("{.1}\n", manhattan(plain))
+    return 0
+}

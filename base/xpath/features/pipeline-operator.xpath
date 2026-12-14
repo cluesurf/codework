@@ -1,0 +1,7 @@
+' ada lovelace '
+  => normalize-space()
+  => tokenize(' ')
+  => for-each(function($word) {
+       upper-case(substring($word, 1, 1)) || lower-case(substring($word, 2))
+     })
+  => string-join(' ')

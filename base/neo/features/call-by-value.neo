@@ -1,0 +1,9 @@
+; Scalar arguments are passed by value, leaving caller bindings unchanged
+fn addTenLocally (amount : i64) -> i64 =
+  let amount = amount + 10 in
+  amount
+
+fn demo () -> (i64, i64) =
+  let price = 50 in
+  let bumped = addTenLocally(price) in
+  (bumped, price)

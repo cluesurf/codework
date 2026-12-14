@@ -1,0 +1,4 @@
+def middle : run (triple : (Int, Int, Int)) -> Int :=
+  fun (triple : (Int, Int, Int)) =>
+    match triple returning Int with
+      | (_, y, _) => y

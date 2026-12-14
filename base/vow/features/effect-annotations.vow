@@ -1,0 +1,13 @@
+module Effects
+
+fn divide_safe(a: i64, b: i64) -> i64 [div_zero] {
+    if b == 0 {
+        abort();
+    }
+    a / b
+}
+
+// Pure function carries an empty effect set; calling divide_safe here fails type checking.
+fn add_exact(a: i64, b: i64) -> i64 {
+    a + b
+}

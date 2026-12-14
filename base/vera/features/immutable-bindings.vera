@@ -1,0 +1,10 @@
+public fn compute_next_port(@Unit -> @Int)
+  requires(true)
+  ensures(@Int.result == 8081)
+  effects(pure)
+{
+  let @Int = 8080;
+  -- Reassigning @Int.0 = 9090 is rejected at compile time
+  let @Int = @Int.0 + 1;
+  @Int.0
+}

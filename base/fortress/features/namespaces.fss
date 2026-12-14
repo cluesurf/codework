@@ -1,0 +1,16 @@
+component Csv
+export Csv
+format(x: String): String = x ","
+end
+
+component Tsv
+export Tsv
+format(x: String): String = x "\t"
+end
+
+component Main
+import Csv.{ format => csvFormat }
+import Tsv.{ format => tsvFormat }
+export Executable
+run() = println(csvFormat("a") "|" tsvFormat("b"))
+end

@@ -1,0 +1,17 @@
+fn sum_all(slice: &[i32]) -> i32 {
+  let mut acc = 0;
+  for x in slice { acc += x; }
+  return acc;
+}
+
+fn main() -> i32 {
+  let shared = [2, 4, 6];
+  let mut first = 0;
+  let mut second = 0;
+  spawn on(Topology::CPU[0]) { first = sum_all(&shared); }
+  spawn on(Topology::CPU[1]) { second = sum_all(&shared); }
+  sync on(Topology::CPU);
+  // Sharing &mut counter across both tasks fails static race checking.
+  print(first + second); // 24
+  return 0;
+}

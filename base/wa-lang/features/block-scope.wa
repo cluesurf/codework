@@ -1,0 +1,14 @@
+func shadowDemo() => (i32, i32) {
+    total := 10
+    innerTotal := 0
+    {
+        total := 25
+        innerTotal = total
+    }
+    return innerTotal, total
+}
+
+func main {
+    inner, outer := shadowDemo()
+    println(inner, outer)
+}

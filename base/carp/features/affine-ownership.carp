@@ -1,0 +1,13 @@
+; Owned values move once; unused values drop automatically while reuse fails
+(deftype Ticket [code String])
+
+(defn redeem [ticket]
+  (IO.println &(fmt "redeemed %s" (Ticket.code &ticket))))
+
+(defn main []
+  (let [used (Ticket.init @"T-1")
+        unused (Ticket.init @"T-2")]
+    (redeem used)
+    ; (redeem used) -> compile error: used was already given away
+    ; unused is automatically deleted when main exits
+    ()))

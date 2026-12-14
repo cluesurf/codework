@@ -1,0 +1,10 @@
+// Every wire between Neva nodes is a typed message-passing channel.
+def ChannelDouble(start any) (res int) {
+	sender Lock<int>
+	doubler Mul<int>
+	---
+	:start -> 21 -> sender:data
+	sender -> doubler:left
+	2 -> doubler:right
+	doubler -> :res
+}

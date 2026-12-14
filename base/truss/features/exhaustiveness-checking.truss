@@ -1,0 +1,16 @@
+enum TrafficLight {
+    Red,
+    Yellow,
+    Green
+}
+
+function nextLight(light: TrafficLight) -> TrafficLight
+    terminates
+{
+    // Omitting any variant is a compile-time exhaustiveness error.
+    match light {
+        TrafficLight::Red => TrafficLight::Green,
+        TrafficLight::Green => TrafficLight::Yellow,
+        TrafficLight::Yellow => TrafficLight::Red
+    }
+}

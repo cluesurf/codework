@@ -1,0 +1,7 @@
+grammar;
+
+pub IsoDate: String = {
+    <year:r"[0-9]{4}"> "-" <month:r"[0-9]{2}"> "-" <day:r"[0-9]{2}"> => {
+        format!("{}/{}/{}", month, day, year)
+    },
+};

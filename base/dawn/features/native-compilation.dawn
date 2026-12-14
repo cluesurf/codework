@@ -1,0 +1,5 @@
+// Compile to a standalone native binary via C backend:
+// dawn build --target c hello.dawn -o hello
+// ./hello
+pub fn main() -> Unit !io =
+  println("Hello, Ada!")

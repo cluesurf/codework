@@ -1,0 +1,8 @@
+// _stats-public.sass exposes only min and max while hiding abs.
+@forward 'stats' show min, max
+
+@use 'stats-public' as stats
+
+.metrics
+  --low: #{stats.min(3, 7)}
+  --high: #{stats.max(3, 7)}

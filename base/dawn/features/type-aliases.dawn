@@ -1,0 +1,9 @@
+pub type Point2D = (Float, Float)
+
+pub fn manhattan(p: Point2D) -> Float =
+  match p {
+    (x, y) -> x + y
+  }
+
+pub fn main() -> Unit !io =
+  println("${manhattan((3.0, 4.0))}")

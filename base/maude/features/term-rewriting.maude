@@ -1,0 +1,11 @@
+fmod PEANO-REWRITE is
+  sort Nat .
+  op zero : -> Nat [ctor] .
+  op s : Nat -> Nat [ctor] .
+  op add : Nat Nat -> Nat .
+  vars X Y : Nat .
+  eq add(zero, Y) = Y .
+  eq add(s(X), Y) = s(add(X, Y)) .
+endfm
+
+red add(s(s(zero)), s(zero)) .

@@ -1,0 +1,17 @@
+let thread = import! std.thread
+let { channel, send, recv } = import! std.channel
+let { ref, (<-) } = import! std.reference
+
+let { sender, receiver } = channel 0
+let worker_a = thread.new_thread ()
+let worker_b = thread.new_thread ()
+
+let run_a _ =
+    let local = ref [1, 2, 3]
+    send sender [1, 2, 3]
+    local <- []
+
+let run_b _ =
+    recv receiver
+
+(worker_a, worker_b, run_a, run_b)

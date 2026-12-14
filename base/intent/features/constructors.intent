@@ -1,0 +1,17 @@
+module rectangles version "1.0.0";
+
+entity Rectangle {
+    field width: Int;
+    field height: Int;
+    field area: Int;
+    invariant self.width > 0 && self.height > 0 && self.area == self.width * self.height;
+
+    constructor(width: Int, height: Int)
+        requires width > 0 && height > 0
+        ensures self.area == width * height
+    {
+        self.width = width;
+        self.height = height;
+        self.area = width * height;
+    }
+}

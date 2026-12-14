@@ -1,0 +1,14 @@
+fn halvings(start: i64) -> i64 effect(pure) {
+    let mut n: i64 = start
+    let mut count: i64 = 0
+    while n > 1 {
+        n = n / 2
+        count = count + 1
+    }
+    return count
+}
+
+fn main() {
+    print(halvings(1))  // 0
+    print(halvings(16)) // 4
+}

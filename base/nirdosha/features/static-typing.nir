@@ -1,0 +1,9 @@
+fn line_total(unit_price: i64, quantity: i64) -> i64 effect(pure) {
+    return unit_price * quantity
+}
+
+fn main() {
+    let total: i64 = line_total(15, 3)
+    print(total) // 45
+    // line_total("15", 3) is rejected at compile time
+}

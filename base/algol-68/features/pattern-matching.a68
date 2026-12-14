@@ -1,0 +1,12 @@
+BEGIN
+  PROC classify score = (INT score) STRING:
+    IF score = 100 THEN "perfect"
+    ELIF score >= 80 THEN "strong"
+    ELIF score >= 60 THEN "passing"
+    ELSE "retry"
+    FI;
+  []INT scores = (100, 88, 65, 42);
+  FOR i TO UPB scores DO
+    print((scores[i], " -> ", classify score(scores[i]), newline))
+  OD
+END

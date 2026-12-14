@@ -1,0 +1,9 @@
+*A pow2
+pow2(n) == nat_ind(n; 1; _, rec. 2 * rec)
+
+*A fact
+fact(n) == nat_ind(n; 1; k, rec. (k + 1) * rec)
+
+*T exact_big_ints
+⊢ (pow2(100) ∈ ℤ) ∧ (fact(30) ∈ ℤ)
+BY Auto

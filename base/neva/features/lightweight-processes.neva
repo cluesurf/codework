@@ -1,0 +1,11 @@
+// Each node runs in its own lightweight runtime-scheduled process with isolated state.
+def ParallelProducts(start any) (res int) {
+	left Mul<int>
+	right Mul<int>
+	sum Add<int>
+	---
+	:start -> [6 -> left:left, 7 -> left:right, 3 -> right:left, 5 -> right:right]
+	left -> sum:left
+	right -> sum:right
+	sum -> :res
+}

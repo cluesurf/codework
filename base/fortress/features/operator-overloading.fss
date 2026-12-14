@@ -1,0 +1,10 @@
+component OperatorDemo
+export Executable
+
+value object Vec2(x: ZZ32, y: ZZ32)
+  opr +(self, other: Vec2): Vec2 = Vec2(self.x + other.x, self.y + other.y)
+  getter asString(): String = "Vec2(" x ", " y ")"
+end
+
+run() = println(Vec2(1, 2) + Vec2(3, 4))
+end

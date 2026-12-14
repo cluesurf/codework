@@ -1,0 +1,7 @@
+{% macro greet_user(name) -%}Hello, {{ name }}{%- endmacro %}
+{% set user = {
+  "name": "Ada",
+  "role": "admin",
+  "greet": greet_user
+} %}
+{{ user.greet(user.name) }}

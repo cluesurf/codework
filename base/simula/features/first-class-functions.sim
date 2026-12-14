@@ -1,0 +1,18 @@
+Begin
+   Class IntOp;
+      Virtual: Integer Procedure Apply(X);
+   Begin End;
+
+   IntOp Class AddOne;
+   Begin Integer Procedure Apply(X); Integer X; Apply := X + 1; End;
+
+   IntOp Class Square;
+   Begin Integer Procedure Apply(X); Integer X; Apply := X * X; End;
+
+   Ref(IntOp) Array Ops(1:2);
+   Integer Val, I;
+   Ops(1) :- New AddOne; Ops(2) :- New Square;
+   Val := 3;
+   For I := 1 Step 1 Until 2 Do Val := Ops(I).Apply(Val);
+   OutInt(Val, 0); OutImage;
+End;

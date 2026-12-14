@@ -1,0 +1,5 @@
+(
+  $formatTag := function($prefix, $text) { $prefix & $text };
+  $infoLog := $formatTag("[info] ", ?);
+  $infoLog("ready")
+)

@@ -1,0 +1,9 @@
+fn block_shadow() -> (Int, Int) {
+    let total = 10
+    let inner_total = 0
+    if true {
+        let total = 25
+        set inner_total = total
+    }
+    return (inner_total, total)
+}

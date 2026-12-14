@@ -1,0 +1,11 @@
+sum_slice (items: &Vec I32) : I32 =
+    mut total = 0
+    for n in items do
+        total := total + n
+    total
+
+main () =
+    mut values = [10, 20, 30]
+    first_sum = sum_slice &values
+    values.push 40
+    print (first_sum, sum_slice &values)

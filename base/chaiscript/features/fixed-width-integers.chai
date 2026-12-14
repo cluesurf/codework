@@ -1,0 +1,5 @@
+var small = int8_t(127)
+var port = uint16_t(65535)
+var counter = int64_t(1000000000000ll)
+var byteWidths = ["int8_t": 1, "uint16_t": 2, "int64_t": 8]
+print("${byteWidths[small.type_name()]} ${byteWidths[port.type_name()]} ${byteWidths[counter.type_name()]}")

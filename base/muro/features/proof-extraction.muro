@@ -1,0 +1,8 @@
+def max-nat : run (many a : Nat) -> (many b : Nat) -> Nat :=
+  fun (many a : Nat) (many b : Nat) =>
+    if nat-gte a b then a else b
+
+def max-ge-left-sample : evidence {nat-gte (max-nat 7 3) 7 == true : Bool} :=
+  refl
+
+-- `mix muro.emit` extracts only `max-nat` and strips all `evidence` proofs.

@@ -1,0 +1,13 @@
+**FREE
+dcl-s area float(8);
+
+area = circleArea(2.5);
+dsply ('Area: ' + %char(area)); // 19.634954084936208
+*inlr = *on;
+
+dcl-proc circleArea;
+  dcl-pi *n float(8);
+    radius float(8) value;
+  end-pi;
+  return 3.141592653589793 * radius * radius;
+end-proc;

@@ -1,0 +1,7 @@
+foreign ffi.libc {
+    fn abs(value: i32) -> i32
+}
+
+fn main(libc: cap ffi.libc.abs) -> (Int, Int) {
+    return (libc.abs(-42), libc.abs(17))
+}

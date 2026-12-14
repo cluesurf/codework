@@ -1,0 +1,12 @@
+namespace Demo.Scope
+
+const baseValue = 10
+
+public function addBase(x: Int): Int
+    return x + baseValue
+end
+
+public function caller(): Int
+    local baseValue = 100
+    return addBase(5)
+end

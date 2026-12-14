@@ -1,0 +1,9 @@
+*A multiply
+multiply == λa. λb. a * b
+
+*A double
+double == multiply(2)
+
+*T double_eval
+⊢ double(9) = 18 ∈ ℤ
+BY Reduce THEN Auto

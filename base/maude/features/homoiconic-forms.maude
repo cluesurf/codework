@@ -1,0 +1,12 @@
+fmod HOMOICONIC-META is
+  protecting META-LEVEL .
+  op form : -> Term .
+  op swapToMul : Term -> Term .
+  vars T1 T2 : Term .
+  eq form = '_+_['s_^2['0.Zero], 's_^3['0.Zero]] .
+  eq swapToMul('_+_[T1, T2]) = '_*_[T1, T2] .
+endfm
+
+red downTerm(
+  getTerm(metaReduce(upModule('NAT, false), swapToMul(form))),
+  0) .

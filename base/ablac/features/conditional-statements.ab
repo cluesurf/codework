@@ -1,0 +1,17 @@
+fun recordSign(n: int, log: List<string>) {
+    if (n > 0) {
+        log.push("pos")
+    } else if (n == 0) {
+        log.push("zero")
+    } else {
+        log.push("neg")
+    }
+}
+
+fun main: int {
+    val log = List<string>()
+    recordSign(-3, log)
+    recordSign(0, log)
+    recordSign(9, log)
+    return 0
+}

@@ -1,0 +1,9 @@
+let record_ping _ : () -> () =
+    ()
+
+let done : () = record_ping ()
+let is_unit =
+    match done with
+    | () -> True
+
+is_unit

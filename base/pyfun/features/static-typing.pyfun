@@ -1,0 +1,6 @@
+let pure lineTotal (unitPrice: int) (quantity: int): int =
+  unitPrice * quantity
+
+let total: int = lineTotal 15 3
+# lineTotal "15" 3 is rejected at compile time
+print total

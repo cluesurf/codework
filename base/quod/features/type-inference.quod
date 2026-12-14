@@ -1,0 +1,10 @@
+fn sumDoubled() -> int
+  ensures result == 12
+{
+  let nums = [1, 2, 3]
+  let mut total = 0
+  for n in nums {
+    total = total + n * 2
+  }
+  total
+}

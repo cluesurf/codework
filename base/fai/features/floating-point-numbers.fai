@@ -1,0 +1,11 @@
+module Floats
+
+public circleArea : Float -> Float
+let circleArea radius =
+  3.141592653589793 * radius * radius
+
+public inspectIeee : Unit -> (Float, Float, Bool)
+let inspectIeee () =
+  let inf = 1.0 / 0.0
+  let nan = 0.0 / 0.0
+  (circleArea 2.5, inf, nan <> nan)

@@ -1,0 +1,18 @@
+MACHINE ScoreTracker
+VARIABLES score
+INVARIANTS
+  inv1: score ∈ ℤ
+EVENTS
+  INITIALISATION
+    begin
+      score := 10
+    end
+  event addPoints
+    then
+      score := score + 15
+    end
+  event setFinal
+    then
+      score := 40
+    end
+END

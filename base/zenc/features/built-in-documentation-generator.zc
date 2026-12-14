@@ -1,0 +1,12 @@
+/// Adds a fractional tax rate to a base price.
+/// Run `zc-doc` on this package to emit browsable API docs.
+/// @param price Base unit price.
+/// @param rate Tax fraction such as 0.08.
+/// @return Tax-inclusive total.
+pub fn add_tax(price: f64, rate: f64) -> f64 {
+    return price * (1.0 + rate);
+}
+
+test "add_tax computes 108.0 for 100.0 at 8%" {
+    expect(add_tax(100.0, 0.08) == 108.0, "100 * 1.08 equals 108.0");
+}

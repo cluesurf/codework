@@ -1,0 +1,8 @@
+-- Designated main entrypoint receives RootCapability and returns ExitSuccess
+module body App is
+    function main(root: RootCapability): ExitCode is
+        printLn("ready");
+        surrenderRoot(root);
+        return ExitSuccess();
+    end;
+end module body.

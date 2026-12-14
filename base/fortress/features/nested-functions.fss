@@ -1,0 +1,10 @@
+component NestedFnDemo
+export Executable
+
+hypotenuse(width: RR64, height: RR64): RR64 = do
+  square(value: RR64): RR64 = value * value
+  SQRT(square(width) + square(height))
+end
+
+run() = println(hypotenuse(3.0, 4.0))
+end

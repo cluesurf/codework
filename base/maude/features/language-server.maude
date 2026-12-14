@@ -1,0 +1,9 @@
+--- Maude LSP inspects module signatures for hover sorts and go-to-definition.
+fmod GREET-LSP is
+  protecting STRING .
+  op greet : String -> String .
+  var Name : String .
+  eq greet(Name) = "Hello, " + Name + "!" .
+endfm
+
+red greet("Ada") .

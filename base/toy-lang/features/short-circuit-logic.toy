@@ -1,0 +1,16 @@
+var probeCount: int = 0;
+
+fn probeSideEffect() {
+    probeCount++;
+    return true;
+}
+
+fn safeDivides(divisor: int, dividend: int) {
+    return divisor != 0 && (dividend % divisor == 0);
+}
+
+var divOk: bool = safeDivides(0, 10);
+var orOk: bool = true || probeSideEffect();
+print divOk;
+print orOk;
+print probeCount;

@@ -1,0 +1,19 @@
+MODULE add(a, b)
+DEFINE
+  val := a + b;
+
+MODULE mul(a, b)
+DEFINE
+  val := a * b;
+
+MODULE computeScaled(a, b, c)
+VAR
+  sum : add(a, b);
+  prod : mul(sum.val, c);
+DEFINE
+  result := prod.val;
+
+MODULE main
+VAR
+  scaled : computeScaled(3, 4, 5);
+INVARSPEC scaled.result = 35

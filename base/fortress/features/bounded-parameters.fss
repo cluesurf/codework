@@ -1,0 +1,11 @@
+component BoundedGenericDemo
+export Executable
+
+largest[\T extends StandardTotalOrder[\T\]\](first: T, second: T): T =
+  if first >= second then first else second end
+
+run() = do
+  println(largest[\ZZ32\](7, 12))
+  println(largest[\String\]("apple", "pear"))
+end
+end

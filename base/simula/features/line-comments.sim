@@ -1,0 +1,10 @@
+Begin
+   ! Double the given integer value;
+   Integer Procedure DoubleValue(N); Integer N;
+   Begin
+      DoubleValue := N * 2; ! multiply input by 2;
+   End;
+
+   OutInt(DoubleValue(21), 0);
+   OutImage;
+End;

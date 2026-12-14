@@ -1,0 +1,8 @@
+base = 10
+next = base + 5
+
+-- Plain bindings are immutable; stateful updates are modeled as process parameters
+channel inc, read : Int
+COUNTER(n) = inc?d -> COUNTER(n + d) [] read!n -> COUNTER(n)
+
+RUN = COUNTER(0) [| {| inc, read |} |] (inc!1 -> inc!1 -> read?v -> SKIP)

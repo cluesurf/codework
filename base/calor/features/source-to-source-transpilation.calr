@@ -1,0 +1,10 @@
+// Emits readable C# (`public static string Greet(string name)`) via `calor compile`
+module Transpile
+  func Greet public (string:name) -> string
+    !
+    => result == $"Hello, {name}!"
+    return $"Hello, {name}!"
+
+  func Demo public () -> string
+    !
+    return Greet("Ada")

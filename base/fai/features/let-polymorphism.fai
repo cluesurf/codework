@@ -1,0 +1,7 @@
+module Poly
+
+public demo : Unit -> (Int, String)
+let demo () =
+  let id x = x
+  (id 42, id "ok")
+example: demo () = (42, "ok")

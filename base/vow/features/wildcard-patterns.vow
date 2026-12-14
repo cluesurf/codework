@@ -1,0 +1,13 @@
+module Wildcards
+
+struct Triple {
+    a: i64,
+    b: i64,
+    c: i64,
+}
+
+fn middle(triple: Triple) -> i64 {
+    match triple {
+        Triple { a: _, b: y, c: _ } => y,
+    }
+}

@@ -1,0 +1,9 @@
+module partialApplication
+  (String : ★) (concat : String ➔ String ➔ String)
+  (infoPrefix : String) (readyText : String).
+
+formatTag : String ➔ String ➔ String
+  = λ prefix . λ text . concat prefix text.
+
+infoLog : String ➔ String = formatTag infoPrefix.
+message : String = infoLog readyText.

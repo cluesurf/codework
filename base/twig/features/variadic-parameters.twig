@@ -1,0 +1,5 @@
+{% macro sumAll() %}
+  {{- varargs|reduce((carry, value) => carry + value, 0) -}}
+{% endmacro %}
+
+{{ _self.sumAll(1, 2, 3, 4) }}

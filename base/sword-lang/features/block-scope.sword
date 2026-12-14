@@ -1,0 +1,22 @@
+import "std/io"
+
+struct ScopePair {
+    inner int
+    outer int
+}
+
+func checkShadowing() ScopePair {
+    total := 10
+    mut innerTotal := 0
+    {
+        total := 25
+        innerTotal = total
+    }
+    return ScopePair{inner: innerTotal, outer: total}
+}
+
+func main() !int {
+    res := checkShadowing()
+    try io.Printf("{} {}\n", res.inner, res.outer)
+    return 0
+}

@@ -1,0 +1,9 @@
+// Compile standalone static binary: truss build . --static -o hello
+// Verify zero dynamic dependencies: file ./hello && ldd ./hello
+function main() -> Int32
+    terminates
+    effects { write_stdout }
+{
+    println("Hello, Ada!")
+    0
+}

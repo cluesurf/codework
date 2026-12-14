@@ -1,0 +1,12 @@
+grammar SumGrammar {
+    rule TOP { $<left>=(\d+) '+' $<right>=(\d+) }
+}
+
+actions SumActions {
+    sub TOP($match) {
+        make int($match<left>) + int($match<right>);
+    }
+}
+
+my $result = SumGrammar.parse("17 + 25", actions => SumActions).made;
+say $result; # 42

@@ -1,0 +1,19 @@
+struct Ship {
+  name: string
+  generation: int
+}
+
+struct GenRef {
+  slot: int
+  expectedGeneration: int
+}
+
+export function derefShip(slots: Array<Ship>, refShip: GenRef): Result<string, string> {
+  const current = slots[refShip.slot]
+  if (current.generation != refShip.expectedGeneration) {
+    return Result.Err("generational reference mismatch: use after destroy")
+  }
+  return Result.Ok(current.name)
+}
+
+// Ship("Vega") starts at generation 1; destroying advances generation to 2 so refShip traps

@@ -1,0 +1,20 @@
+public data Badged<R> {
+  Badged(@String, @String, @R)
+}
+
+-- Preserves arbitrary extra payload fields R while attaching badge = "vip".
+public fn add_badge<R>(@String, @R -> @Badged<R>)
+  requires(true)
+  ensures(true)
+  effects(pure)
+{
+  Badged(@String.0, "vip", @R.0)
+}
+
+public fn demo(@Unit -> @Badged<Int>)
+  requires(true)
+  ensures(true)
+  effects(pure)
+{
+  add_badge("Ada", 36)
+}

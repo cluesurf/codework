@@ -1,0 +1,10 @@
+module higherOrderFunctions.
+
+import nat.
+
+applyTwice : (Nat ➔ Nat) ➔ Nat ➔ Nat
+  = λ fn . λ value . fn (fn value).
+
+result : Nat = applyTwice (λ x . add x n3) n4.
+
+check : { result ≃ n10 } = β.

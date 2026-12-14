@@ -1,0 +1,21 @@
+%use equality/integers.
+
+eq : integer -> integer -> type.
+eq/refl : eq X X.
+
+%sig CounterSig = {
+  t : type.
+  zero : t.
+  inc : t -> t.
+  value : t -> integer -> type.
+}.
+
+%struct Counter : CounterSig = {
+  t : type = integer.
+  zero : t = 0.
+  inc : t -> t = [n] n + 1.
+  reset : t -> t = [_] 0.
+  value : t -> integer -> type = [n] [v] eq n v.
+}.
+
+one : Counter.t = Counter.inc Counter.zero.

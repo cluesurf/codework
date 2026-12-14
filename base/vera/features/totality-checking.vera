@@ -1,0 +1,17 @@
+public data IntList {
+  Nil,
+  Cons(@Int, @IntList)
+}
+
+-- Absence of <Diverge> plus decreases proves totality on all finite lists.
+public fn list_length(@IntList -> @Nat)
+  requires(true)
+  ensures(true)
+  decreases(@IntList.0)
+  effects(pure)
+{
+  match @IntList.0 {
+    Nil -> 0,
+    Cons(_, @IntList) -> 1 + list_length(@IntList.0)
+  }
+}

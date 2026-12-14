@@ -1,0 +1,9 @@
+{% set maskA = 12 %}{# 0b1100 #}
+{% set maskB = 10 %}{# 0b1010 #}
+
+{% set bitAnd = maskA b-and maskB %}
+{% set bitOr = maskA b-or maskB %}
+{% set bitXor = maskA b-xor maskB %}
+{% set bitNot4 = 15 b-xor maskA %}
+
+AND={{ bitAnd }}, OR={{ bitOr }}, XOR={{ bitXor }}, NOT4={{ bitNot4 }}

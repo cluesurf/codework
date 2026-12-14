@@ -1,0 +1,13 @@
+module Closures exposing (makeAdder, addFive, result)
+
+makeAdder : Int -> (Int -> Int)
+makeAdder step =
+    \value -> value + step
+
+addFive : Int -> Int
+addFive =
+    makeAdder 5
+
+result : Int
+result =
+    addFive 7

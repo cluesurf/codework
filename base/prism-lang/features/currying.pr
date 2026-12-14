@@ -1,0 +1,6 @@
+fn multiply(a : Int) : Int -> Int =
+  fn(b) = a * b
+
+fn main() : Unit =
+  let double = multiply(2)
+  println(show_int(double(9)))

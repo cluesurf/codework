@@ -1,0 +1,6 @@
+fn recordPing() -> Unit = ()
+
+test("Unit has a single value equal to unit literal", fn() => {
+    let done: Unit = recordPing()
+    expect(done == (), true)
+})

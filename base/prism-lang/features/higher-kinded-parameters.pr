@@ -1,0 +1,16 @@
+type Option(a) = None | Some(a)
+
+class Functor(f : Type -> Type)
+  fn fmap(g : a -> b, value : f(a)) : f(b)
+
+instance functorOption : Functor(Option)
+  fn fmap(g, value) =
+    match value of
+      None => None
+      Some(x) => Some(g(x))
+
+fn main() : Unit =
+  let mapped = fmap(fn(n) = n * 2, Some(21))
+  match mapped of
+    Some(v) => println(show_int(v))
+    None => println("none")

@@ -1,0 +1,15 @@
+MODULE BranchA(trigger)
+DEFINE
+  ready := trigger;
+
+MODULE BranchB(ready)
+DEFINE
+  done := ready;
+
+MODULE main
+VAR
+  trigger : boolean;
+  a : BranchA(trigger);
+  b : BranchB(a.ready);
+INIT trigger = TRUE;
+INVARSPEC trigger -> (a.ready & b.done)

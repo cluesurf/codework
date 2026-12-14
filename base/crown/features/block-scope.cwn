@@ -1,0 +1,11 @@
+module blocks {
+    pub fn scoped_totals() -> (i64, i64) {
+        let total: i64 = 10
+        var inner_total: i64 = 0
+        {
+            let total: i64 = 25
+            inner_total = total
+        }
+        return (inner_total, total)
+    }
+}

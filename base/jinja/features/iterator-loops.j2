@@ -1,0 +1,6 @@
+{% set words = ["ant", "bear", "cat"] %}
+{% set ns = namespace(total=0) %}
+{% for word in words %}
+  {% set ns.total = ns.total + (word | length) %}
+{% endfor %}
+{{ ns.total }}

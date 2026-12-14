@@ -1,0 +1,4 @@
+format_status(name: Str, unread_count: Int): Str =
+    "Hello, \{name} (\{unread_count} unread)"
+
+assert format_status("Ada", 3) == "Hello, Ada (3 unread)"

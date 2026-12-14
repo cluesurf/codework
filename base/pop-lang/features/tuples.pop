@@ -1,0 +1,8 @@
+namespace Demo.Tuples
+
+public function demo(): (String, Int)
+    local pair: (String, Int) = ("Ada", 1843)
+    local name = pair.0
+    local year = pair.1
+    return (name, year)
+end

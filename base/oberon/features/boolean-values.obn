@@ -1,0 +1,12 @@
+MODULE BooleanValues;
+IMPORT Out;
+VAR
+  isReady, hasError, canRun, blocked: BOOLEAN;
+BEGIN
+  isReady := TRUE;
+  hasError := FALSE;
+  canRun := isReady & ~hasError;
+  blocked := ~isReady OR hasError;
+  (* Integers like 1 cannot be used where BOOLEAN is required *)
+  IF canRun & ~blocked THEN Out.String("ready"); Out.Ln END
+END BooleanValues.

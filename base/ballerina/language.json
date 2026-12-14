@@ -11,7 +11,7 @@
   "buildCommand": [
     "sh",
     "-c",
-    "mkdir -p \"$2/project\" && cp -R \"$1/.\" \"$2/project/\" && bal build --offline -o \"$3\" \"$2/project\"",
+    "mkdir -p \"$2/project\" && cp -R \"$1/.\" \"$2/project/\" && if [ ! -f \"$2/project/Ballerina.toml\" ]; then printf '[package]\\norg = \"codework\"\\nname = \"bench\"\\nversion = \"0.1.0\"\\n' > \"$2/project/Ballerina.toml\"; fi && bal build --offline -o \"$3\" \"$2/project\"",
     "sh",
     "{benchmarkDirectory}",
     "{buildDirectory}",

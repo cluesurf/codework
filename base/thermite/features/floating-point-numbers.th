@@ -1,0 +1,18 @@
+fn circle_area(radius: f64) -> f64
+  req radius >= 0.0
+  ens true
+  fx  pure
+{
+  3.141592653589793 * radius * radius
+}
+
+fn inspect_ieee754() -> (f64, bool, bool)
+  req true
+  ens true
+  fx  pure
+{
+  let area = circle_area(2.5);
+  let inf = 1.0 / 0.0;
+  let nan = 0.0 / 0.0;
+  (area, inf.is_infinite(), nan != nan)
+}

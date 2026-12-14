@@ -1,0 +1,18 @@
+effect Counter {
+    inc: fn() -> int
+}
+
+fn computeValues() -> (int, int) {
+    let base = 10
+    let next = base + 5
+    let _ = perform Counter.inc()
+    let count = perform Counter.inc()
+    (next, count)
+}
+
+test("bindings stay immutable while handler state updates", fn() => {
+    let result = handle Counter with state = 0 {
+        inc => (state + 1, state + 1)
+    } in computeValues()
+    expect(result, (15, 2))
+})

@@ -1,0 +1,12 @@
+fn scopedTotals() -> (int, int) {
+    let total = 10
+    let innerTotal = {
+        let total = 25
+        total
+    }
+    (innerTotal, total)
+}
+
+test("inner block shadowing leaves outer binding intact", fn() => {
+    expect(scopedTotals(), (25, 10))
+})

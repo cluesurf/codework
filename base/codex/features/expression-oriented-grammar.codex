@@ -1,0 +1,6 @@
+Chapter: Parity
+
+  parity-label : Integer -> Text
+  parity-label (n) =
+    let label = if n % 2 == 0 then "even" else "odd"
+    label

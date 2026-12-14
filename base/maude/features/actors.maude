@@ -1,0 +1,16 @@
+omod COUNTER-ACTOR is
+  protecting INT .
+  class Counter | count : Int .
+  msg increment : Oid -> Msg .
+  msg getCount : Oid Oid -> Msg .
+  msg reply : Oid Int -> Msg .
+  ops ctr caller : -> Oid [ctor] .
+  vars C R : Oid .
+  var N : Int .
+  rl [inc] : increment(C) < C : Counter | count : N >
+    => < C : Counter | count : N + 1 > .
+  rl [get] : getCount(C, R) < C : Counter | count : N >
+    => < C : Counter | count : N > reply(R, N) .
+endom
+
+rew < ctr : Counter | count : 0 > increment(ctr) increment(ctr) getCount(ctr, caller) .

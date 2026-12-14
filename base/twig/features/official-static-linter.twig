@@ -1,0 +1,9 @@
+{# Linted with twig-cs-fixer / php bin/console lint:twig #}
+{% macro checkFlag(flag) %}
+  {% set temp = 5 %}
+  {% if flag == true %}
+    enabled
+  {% endif %}
+{% endmacro %}
+
+{{ _self.checkFlag(true) }}

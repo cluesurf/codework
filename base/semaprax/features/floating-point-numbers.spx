@@ -1,0 +1,14 @@
+module numbers.floats;
+
+@id("numbers.circle_area")
+fn circle_area(radius: f64) -> f64 {
+    3.141592653589793 * radius * radius
+}
+
+@id("numbers.ieee754")
+fn ieee754() -> (f64, bool, bool) {
+    let area = circle_area(2.5);
+    let inf = 1.0 / 0.0;
+    let nan = 0.0 / 0.0;
+    (area, inf > 0.0, nan != nan)
+}

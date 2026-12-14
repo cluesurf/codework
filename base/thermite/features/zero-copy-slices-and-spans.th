@@ -1,0 +1,14 @@
+fn sum_middle() -> (i64, bool)
+  req true
+  ens result.0 == 90 && result.1 == true
+  fx  pure
+{
+  let data: [i64; 5] = [10, 20, 30, 40, 50];
+  let middle: &[i64] = &data[1..4];
+  let mut total: i64 = 0;
+  for item in middle {
+    total = total + *item;
+  }
+  let same_address = (&middle[0] as *const i64) == (&data[1] as *const i64);
+  (total, same_address)
+}

@@ -1,0 +1,13 @@
+; defndynamic computes factorial(6) during macro expansion into a constant
+(defndynamic comptime-fact [n]
+  (if (<= n 1)
+    1
+    (* n (comptime-fact (- n 1)))))
+
+(defmacro fact-const [n]
+  (comptime-fact n))
+
+(def fact-six (fact-const 6))
+
+(defn main []
+  (IO.println &(Int.str fact-six))) ; 720 embedded as constant

@@ -1,0 +1,18 @@
+// Run with: staalc run order.staal --config run.json --journal order.journal
+// After a process crash, `staalc resume` replays step 1 from the journal and executes step 2
+fn charge_and_ship(
+    order_id: Text,
+    amount: Money,
+    pay: cap payments.charge(each: 500 USD, uses: 1),
+    ship: cap shipping.create(uses: 1),
+) -> Text {
+    let charged = try pay.charge(order_id, amount)
+    if not charged.ok {
+        fail(charged.error)
+    }
+    let shipped = try ship.create(order_id)
+    if not shipped.ok {
+        fail(shipped.error)
+    }
+    return "charged->shipped"
+}

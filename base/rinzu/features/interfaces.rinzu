@@ -1,0 +1,17 @@
+interface Greeter {
+    fn greet(name: String) -> String;
+}
+
+class FriendlyGreeter implements Greeter {
+    fn greet(name: String) -> String {
+        return f"Hello, {name}!";
+    }
+}
+
+fn runGreeter(g: Greeter) -> String {
+    return g.greet("Ada");
+}
+
+fn main() {
+    assert(runGreeter(FriendlyGreeter()) == "Hello, Ada!");
+}

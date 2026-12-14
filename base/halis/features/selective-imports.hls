@@ -1,0 +1,8 @@
+import "stats" { min, max }
+
+fn main() -> int uses IO {
+    println(min(3, 7).to_str())
+    println(max(3, 7).to_str())
+    # abs(-3) is rejected as an unbound name because only min and max were imported
+    return 0
+}

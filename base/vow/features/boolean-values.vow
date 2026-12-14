@@ -1,0 +1,11 @@
+module Booleans
+
+fn main() -> i32 {
+    let is_ready: bool = true;
+    let has_error: bool = false;
+    let ok: bool = is_ready && !has_error;   // true
+    let bad: bool = !is_ready || has_error;  // false
+    // Compile error: integer 1 cannot be used where bool is required
+    // let invalid: bool = 1;
+    if ok && !bad { 0 } else { 1 }
+}

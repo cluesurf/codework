@@ -1,0 +1,15 @@
+enum Shape {
+  Circle { radius: f64 },
+  Rect { width: f64, height: f64 },
+}
+
+fn area(shape: Shape) -> f64
+  req true
+  ens result >= 0.0
+  fx  pure
+{
+  match shape {
+    Shape::Circle { radius } => 3.141592653589793 * radius * radius,
+    Shape::Rect { width, height } => width * height,
+  }
+}

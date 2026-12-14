@@ -1,0 +1,8 @@
+fn recordPing() -> Unit {
+    return ();
+}
+
+fn main() {
+    let done: Unit = recordPing();
+    assert(done == ());
+}

@@ -1,0 +1,19 @@
+import "std/vec.zc"
+
+fn record_sign(n: int, log: *Vec<string>) {
+    if n > 0 {
+        log.push("pos");
+    } else if n == 0 {
+        log.push("zero");
+    } else {
+        log.push("neg");
+    }
+}
+
+test "record_sign appends matching branch label" {
+    let log = Vec<string>::new();
+    record_sign(5, &log);
+    record_sign(0, &log);
+    record_sign(-2, &log);
+    expect(log.len() == 3, "three sign labels recorded");
+}

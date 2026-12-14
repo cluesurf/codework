@@ -1,0 +1,12 @@
+import "std/io"
+
+const MAX_RETRIES = 3
+
+func totalAttempts(extra int) int {
+    return MAX_RETRIES + extra
+}
+
+func main() !int {
+    try io.Printf("{}\n", totalAttempts(2))
+    return 0
+}

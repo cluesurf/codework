@@ -1,0 +1,11 @@
+$base: 10
+
+@function add-base($x)
+  @return $x + $base
+
+@function caller()
+  $base: 100
+  @return add-base(5)
+
+.result
+  --value: #{caller()}

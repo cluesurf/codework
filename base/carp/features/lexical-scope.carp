@@ -1,0 +1,12 @@
+; Free identifiers resolve to their enclosing definition, not the caller
+(def base 10)
+
+(defn add-base [x]
+  (+ x base))
+
+(defn caller []
+  (let [base 100]
+    (add-base 5)))
+
+(defn main []
+  (IO.println &(Int.str (caller)))) ; 15

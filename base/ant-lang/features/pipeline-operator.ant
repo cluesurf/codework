@@ -1,0 +1,13 @@
+func capitalize(word: string): string {
+  var first = String.slice(word, 0, 1) | String.toUpper()
+  var rest = String.slice(word, 1, String.length(word))
+  "${first}${rest}"
+}
+
+var formatted = " ada lovelace "
+  | String.trim()
+  | String.split(" ")
+  | Array.map({ capitalize(x) })
+  | String.join(" ")
+
+println(formatted) // Ada Lovelace

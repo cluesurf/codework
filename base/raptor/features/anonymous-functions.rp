@@ -1,0 +1,8 @@
+sub make_adder($step) {
+    return sub ($x) {
+        return $x + $step;
+    };
+}
+
+my $add_five = make_adder(5);
+say $add_five->(7); # 12

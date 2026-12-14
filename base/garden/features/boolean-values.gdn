@@ -1,0 +1,12 @@
+fun main(_args: List<String>) {
+    let is_ready: Bool = True
+    let has_error: Bool = False
+    let ok = is_ready && !has_error
+    let failed = !is_ready || has_error
+    assert(ok == True)
+    assert(failed == False)
+    // Conditionals require Bool; using integer 1 directly is a type error
+    if ok {
+        println("ready")
+    }
+}

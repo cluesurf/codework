@@ -1,0 +1,17 @@
+module intersectionTypes
+  (String : ★) (Nat : ★) (formatBadge : String ➔ Nat ➔ String).
+
+Named : ★ = ∀ R : ★ . (String ➔ Nat ➔ R) ➔ R.
+Aged  : ★ = ∀ R : ★ . (String ➔ Nat ➔ R) ➔ R.
+
+-- Dependent intersection requires both Named and Aged with shared erasure.
+Person : ★ = ι _ : Named . Aged.
+
+getName : Named ➔ String = λ n . n ·String (λ s . λ _ . s).
+getAge  : Aged ➔ Nat     = λ a . a ·Nat    (λ _ . λ k . k).
+
+mkPerson : String ➔ Nat ➔ Person
+  = λ s . λ k . [ Λ R . λ f . f s k , Λ R . λ f . f s k ].
+
+badge : Person ➔ String
+  = λ p . formatBadge (getName p.1) (getAge p.2).

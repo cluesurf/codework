@@ -1,0 +1,10 @@
+module proofIrrelevance.
+
+-- Erased proof arguments disappear under erasure, making any two proofs equal.
+Erased : ★ ➔ ★ = λ P : ★ . ∀ _ : P . ∀ X : ★ . X ➔ X.
+
+hide : ∀ P : ★ . P ➔ Erased ·P
+  = Λ P . λ _ . Λ _ . Λ X . λ x . x.
+
+irrel : ∀ P : ★ . Π p1 : P . Π p2 : P . { hide ·P p1 ≃ hide ·P p2 }
+  = Λ P . λ p1 . λ p2 . β.

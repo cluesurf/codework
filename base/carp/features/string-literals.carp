@@ -1,0 +1,7 @@
+; String literals interpret escape sequences like quotes and newlines
+(defn main []
+  (let [greeting "Hello, \"world\"\n"
+        len (String.length greeting)
+        ends-newline (= (String.char-at greeting (- len 1)) \newline)]
+    (IO.print greeting)
+    (IO.println &(Bool.str ends-newline)))) ; true

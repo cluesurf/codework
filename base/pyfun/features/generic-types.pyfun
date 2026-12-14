@@ -1,0 +1,8 @@
+let pure firstOrDefault (items: List 't) (fallback: 't): 't =
+  match items:
+    case [head, ..._]: head
+    case []: fallback
+
+let firstNumber = firstOrDefault [10, 20] 0
+let firstLabel = firstOrDefault [] "none"
+print f"{firstNumber}, {firstLabel}"

@@ -1,0 +1,9 @@
+module ImmutableBindings where
+
+port : Integer
+port = 8080
+
+nextPort : Integer
+nextPort = port + 1
+
+// Reassigning `port = 9090` in the same scope is rejected as a duplicate binding.

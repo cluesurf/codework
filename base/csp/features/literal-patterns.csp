@@ -1,0 +1,6 @@
+http_label(200) = "ok"
+http_label(404) = "not found"
+http_label(500) = "server error"
+http_label(_) = "other"
+
+labels = < http_label(c) | c <- <200, 404, 500, 418> >

@@ -1,0 +1,10 @@
+fn main() -> i32 {
+  let mut value: i64 = 42;
+  let origin: *mut i64 = &mut value;
+  let raw_addr: usize = origin.addr();
+  let tagged: usize = raw_addr | 1usize;
+  let cleared: usize = tagged & !1usize;
+  let restored: *mut i64 = origin.with_addr(cleared);
+  print(*restored); // 42
+  return 0;
+}

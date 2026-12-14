@@ -1,0 +1,8 @@
+def line-total : run (unit-price : Int) -> (quantity : Int) -> Int :=
+  fun (unit-price : Int) (quantity : Int) =>
+    unit-price * quantity
+
+def sample-total : run Int :=
+  line-total 15 3
+
+def sample-total-ok : evidence {sample-total == 45 : Int} := refl

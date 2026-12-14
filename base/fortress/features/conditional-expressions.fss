@@ -1,0 +1,13 @@
+component ConditionalExprDemo
+export Executable
+
+classifyTemp(temp: ZZ32): String = do
+  tier = if temp >= 30 then "hot"
+         elif temp >= 15 then "mild"
+         else "cold"
+         end
+  tier
+end
+
+run() = println(classifyTemp(32) " " classifyTemp(20) " " classifyTemp(8))
+end

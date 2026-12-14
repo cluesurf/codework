@@ -1,0 +1,11 @@
+module MathDocs exposing (double)
+
+{-| Double an integer value.
+
+    double 6 == 12
+
+Takes an `Int` parameter `n` and returns `2 * n`.
+-}
+double : Int -> Int
+double n =
+    n * 2

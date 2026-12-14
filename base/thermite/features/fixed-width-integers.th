@@ -1,0 +1,11 @@
+fn integer_widths() -> (usize, usize, usize)
+  req true
+  ens result == (1, 2, 8)
+  fx  pure
+{
+  let small: i8 = 127;
+  let port: u16 = 65535;
+  let counter: i64 = 1_000_000_000_000;
+  let _keep = (small, port, counter);
+  (size_of::<i8>(), size_of::<u16>(), size_of::<i64>())
+}

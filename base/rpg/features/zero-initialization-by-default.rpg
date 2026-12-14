@@ -1,0 +1,10 @@
+**FREE
+dcl-ds Metrics qualified inz;
+  count int(10);
+  ratio float(8);
+  active ind;
+  label varchar(20);
+end-ds;
+
+dsply (%char(Metrics.count) + ' ' + %char(Metrics.ratio) + ' ' + %char(Metrics.active) + ' [' + Metrics.label + ']');
+*inlr = *on;

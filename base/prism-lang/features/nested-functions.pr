@@ -1,0 +1,9 @@
+import Math
+
+fn hypotenuse(width : Float, height : Float) : Float =
+  fn square(value : Float) : Float =
+    value * value
+  Math.sqrt(square(width) + square(height))
+
+fn main() : Unit =
+  println(show_float(hypotenuse(3.0, 4.0)))

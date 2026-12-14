@@ -1,0 +1,11 @@
+-- Package manifest (prism.toml):
+--   [package]
+--   name = "hello-demo"
+--   version = "0.1.0"
+-- Build command: prism build
+
+pub fn banner() : String =
+  "hello-demo ready"
+
+fn main() : Unit =
+  println(banner())

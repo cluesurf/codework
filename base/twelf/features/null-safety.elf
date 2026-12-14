@@ -1,0 +1,21 @@
+%use equality/strings.
+
+optString : type.
+none : optString.
+some : string -> optString.
+
+findCity : string -> optString -> type.
+findCity/bky : findCity "BKY" (some "Berkeley").
+findCity/other : findCity "ZZZ" none.
+
+withDefault : optString -> string -> string -> type.
+withDefault/some : withDefault (some City) _ City.
+withDefault/none : withDefault none Fallback Fallback.
+
+lookupCity : string -> string -> type.
+lookupCity/go : lookupCity Code Out
+  <- findCity Code MaybeCity
+  <- withDefault MaybeCity "unknown" Out.
+
+%query 1 * (lookupCity "BKY" Found).
+%query 1 * (lookupCity "ZZZ" Missing).

@@ -1,0 +1,10 @@
+def base : run Int := 10
+
+def add-base : run (x : Int) -> Int :=
+  fun (x : Int) => x + base
+
+def caller : run Int :=
+  let base : Int := 100
+  add-base 5
+
+def caller-ok : evidence {caller == 15 : Int} := refl

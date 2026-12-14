@@ -1,0 +1,12 @@
+module Greetings
+  interface Greeter
+    func Greet (string:name) -> string
+
+  class FriendlyGreeter : Greeter
+    func Greet public (string:name) -> string
+      !
+      return $"Hello, {name}!"
+
+  func Welcome public (Greeter:greeter) -> string
+    !
+    return greeter.Greet("Ada")

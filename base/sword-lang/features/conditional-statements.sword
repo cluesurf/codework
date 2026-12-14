@@ -1,0 +1,24 @@
+import "std/collections"
+import "std/io"
+import "std/mem"
+
+func recordSign(n int, mut log *collections.List[string]) !void {
+    if n > 0 {
+        try log.Push("pos")
+    } else if n == 0 {
+        try log.Push("zero")
+    } else {
+        try log.Push("neg")
+    }
+}
+
+func main() !int {
+    mut sys := mem.NewSystem()
+    mut log := collections.NewList[string](&sys)
+    defer log.Deinit()
+    try recordSign(5, &log)
+    try recordSign(0, &log)
+    try recordSign(-3, &log)
+    try io.Printf("{} {} {}\n", log.Get(0), log.Get(1), log.Get(2))
+    return 0
+}

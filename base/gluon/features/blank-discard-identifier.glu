@@ -1,0 +1,5 @@
+let second_value pair : (a, b) -> b =
+    let (_, second) = pair
+    second
+
+second_value ("ignored", 42)

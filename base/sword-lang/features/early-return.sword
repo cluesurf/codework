@@ -1,0 +1,16 @@
+import "std/io"
+
+func firstEven(nums []int) int {
+    for n in nums {
+        if n % 2 == 0 {
+            return n
+        }
+    }
+    return -1
+}
+
+func main() !int {
+    values := [5]int{3, 7, 10, 12, 15}
+    try io.Printf("{}\n", firstEven(values[..]))
+    return 0
+}

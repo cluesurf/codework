@@ -1,0 +1,8 @@
+def main() = {
+  val isReady: Bool = true
+  val hasError: Bool = false
+  val ok = isReady && not(hasError)
+  val failed = not(isReady) || hasError
+  // val bad: Bool = 1 // Compile error: Int is not Bool
+  println("${show(ok)}, ${show(failed)}")
+}

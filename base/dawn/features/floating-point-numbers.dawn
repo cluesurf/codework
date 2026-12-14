@@ -1,0 +1,9 @@
+pub fn circleArea(radius: Float) -> Float =
+  3.141592653589793 * radius * radius
+
+pub fn main() -> Unit !io = {
+  let area = circleArea(2.5)
+  let inf = 1.0 / 0.0
+  let nan = 0.0 / 0.0
+  println("${area}, ${inf}, ${nan != nan}")
+}

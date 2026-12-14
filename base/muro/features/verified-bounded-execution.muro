@@ -1,0 +1,9 @@
+def filter-header : run (k : spec Nat) -> (hdr : Vec Byte k) -> Bool :=
+  fun (k : spec Nat) (hdr : Vec Byte k) =>
+    match hdr returning Bool with
+      | vnil => true
+      | vcons m b rest => (b != 0) && filter-header m rest
+
+-- Structurally bounded to 8 steps on `Vec Byte 8`; unbounded loops are rejected.
+def check-packet : run (hdr : Vec Byte 8) -> Bool :=
+  fun (hdr : Vec Byte 8) => filter-header 8 hdr

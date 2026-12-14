@@ -1,0 +1,18 @@
+import "std/io"
+
+func deposit(mut accountBalance *int, amount int) {
+    *accountBalance = *accountBalance + amount
+}
+
+func transfer(mut source *int, mut target *int, amount int) {
+    *source = *source - amount
+    *target = *target + amount
+}
+
+func main() !int {
+    mut balance := 100
+    deposit(&balance, 40)
+    // transfer(&balance, &balance, 10) is rejected: aliased mut arguments
+    try io.Printf("{}\n", balance)
+    return 0
+}

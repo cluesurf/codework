@@ -1,0 +1,7 @@
+fn middle<A, B, C>(triple: (A, B, C)) -> B = match triple {
+    (_, y, _) => y
+}
+
+test("wildcard discards unused tuple positions", fn() => {
+    expect(middle((10, "center", true)), "center")
+})

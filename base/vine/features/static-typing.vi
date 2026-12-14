@@ -1,0 +1,9 @@
+pub fn line_total(unit_price: N32, quantity: N32) -> N32 {
+  unit_price * quantity
+}
+
+pub fn main(&io: &IO) {
+  let total: N32 = line_total(15, 3);
+  io.println("{total}"); // 45
+  // line_total("15", 3) is rejected by the static type checker
+}

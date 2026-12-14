@@ -1,0 +1,10 @@
+fn final_score() -> i64 effect(pure) {
+    let mut score: i64 = 10
+    score = score + 15
+    score = 40
+    return score
+}
+
+fn main() {
+    print(final_score()) // 40
+}

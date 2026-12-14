@@ -1,0 +1,7 @@
+fn multiply(a: int) -> fn(int) -> int =
+    fn(b) => a * b
+
+test("partial application specializes multiply", fn() => {
+    let double = multiply(2)
+    expect(double(9), 18)
+})

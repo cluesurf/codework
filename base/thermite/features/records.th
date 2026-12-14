@@ -1,0 +1,21 @@
+struct Book {
+  title: &str,
+  pages: u32,
+}
+
+fn summarize_book(book: Book) -> String
+  req book.pages > 0
+  ens true
+  fx  alloc
+{
+  format("{} ({} pages)", book.title, book.pages)
+}
+
+fn demo() -> String
+  req true
+  ens true
+  fx  alloc
+{
+  let book = Book { title: "SICP", pages: 657 };
+  summarize_book(book)
+}

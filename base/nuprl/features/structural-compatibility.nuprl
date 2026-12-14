@@ -1,0 +1,12 @@
+*A Labeled
+Labeled == {label: Tok}
+
+*A Product
+Product == {label: Tok; price: ℤ}
+
+*A print_label
+print_label(item) == item.label
+
+*T product_is_labeled
+⊢ ∀p:Product. print_label(p) ∈ Tok
+BY Auto

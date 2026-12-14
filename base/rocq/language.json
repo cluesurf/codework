@@ -8,6 +8,20 @@
   "codeEntry": "code.v",
   "testEntry": "test.v",
   "versionCommand": ["rocq", "--version"],
-  "buildCommand": ["rocq", "compile", "-Q", "{benchmarkDirectory}", "Bench", "{code}"],
-  "runCommand": ["rocq", "compile", "-Q", "{benchmarkDirectory}", "Bench", "{source}"]
+  "buildCommand": [
+    "sh",
+    "-c",
+    "mkdir -p \"$2/project\" && cp -R \"$1/.\" \"$2/project/\" && rocq compile -Q \"$2/project\" Bench \"$2/project/code.v\"",
+    "sh",
+    "{benchmarkDirectory}",
+    "{buildDirectory}"
+  ],
+  "runCommand": [
+    "sh",
+    "-c",
+    "if [ ! -f \"$2/project/code.vo\" ]; then mkdir -p \"$2/project\" && cp -R \"$1/.\" \"$2/project/\" && rocq compile -Q \"$2/project\" Bench \"$2/project/code.v\"; fi && rocq compile -Q \"$2/project\" Bench \"$2/project/test.v\"",
+    "sh",
+    "{benchmarkDirectory}",
+    "{buildDirectory}"
+  ]
 }

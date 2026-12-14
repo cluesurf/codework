@@ -1,0 +1,8 @@
+module config {
+    pub fn next_port() -> i64 {
+        let port: i64 = 8080
+        let next_port = port + 1
+        // port = 9090 // compile error: cannot assign to immutable let binding
+        return next_port
+    }
+}

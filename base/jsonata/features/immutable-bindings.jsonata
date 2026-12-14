@@ -1,0 +1,6 @@
+(
+  $port := 8080;
+  $nextPort := $port + 1;
+  /* JSONata bindings are value bindings scoped per block */
+  { "port": $port, "nextPort": $nextPort }
+)

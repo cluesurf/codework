@@ -1,0 +1,11 @@
+fmod HOLD-STRAT is
+  protecting INT .
+  protecting STRING .
+  op inspectExpr : Int -> String [strat (0)] .
+  vars A B : Int .
+  eq inspectExpr(A + B) = "sum" .
+  eq inspectExpr(A) = "atom" [owise] .
+endfm
+
+--- strat (0) holds 2 + 3 unevaluated so inspectExpr matches A + B
+red inspectExpr(2 + 3) .

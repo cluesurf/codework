@@ -1,0 +1,6 @@
+дія applyTwice(fn, value)
+  вернути fn(fn(value))
+кінець
+
+результат = applyTwice(дія(x): x + 3, 4)
+друк(результат)

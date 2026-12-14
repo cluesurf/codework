@@ -1,0 +1,6 @@
+fn middle(triple : (a, b, c)) : b =
+  match triple of
+    (_, y, _) => y
+
+fn main() : Unit =
+  println(middle(("first", "second", "third")))

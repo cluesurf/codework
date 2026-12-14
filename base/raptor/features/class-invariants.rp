@@ -1,0 +1,14 @@
+struct Account {
+    Int balance;
+    INVARIANT { $self.balance >= 0 }
+}
+
+sub deposit(Account $account, $n) {
+    PRE { $n >= 0 }
+    $account.balance = $account.balance + $n;
+}
+
+sub withdraw(Account $account, $n) {
+    PRE { $n >= 0 && $n <= $account.balance }
+    $account.balance = $account.balance - $n;
+}

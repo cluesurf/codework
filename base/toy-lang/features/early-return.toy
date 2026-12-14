@@ -1,0 +1,11 @@
+fn first_even(nums: [int]) {
+    for (var i = 0; i < nums.length(); i++) {
+        if (nums[i] % 2 == 0) {
+            return nums[i];
+        }
+    }
+    return -1;
+}
+
+print first_even([3, 7, 4, 8]);
+print first_even([1, 3, 5]);

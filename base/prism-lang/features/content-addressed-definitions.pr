@@ -1,0 +1,11 @@
+-- Prism content-addresses compiled definitions by normalized AST + dependency hashes.
+-- Renaming `double` to `times_two` leaves `quad`'s structural hash unchanged.
+
+fn double(x : Int) : Int =
+  x * 2
+
+fn quad(x : Int) : Int =
+  double(double(x))
+
+fn main() : Unit =
+  println(show_int(quad(5)))

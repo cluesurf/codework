@@ -1,0 +1,22 @@
+MODULE BlockScope;
+IMPORT Out;
+
+PROCEDURE Compute(VAR innerTotal, outerTotal: INTEGER);
+VAR total: INTEGER;
+  PROCEDURE InnerBlock;
+  VAR total: INTEGER;
+  BEGIN
+    total := 25;
+    innerTotal := total
+  END InnerBlock;
+BEGIN
+  total := 10;
+  InnerBlock;
+  outerTotal := total
+END Compute;
+
+VAR a, b: INTEGER;
+BEGIN
+  Compute(a, b);
+  Out.Int(a, 0); Out.Char(' '); Out.Int(b, 0); Out.Ln
+END BlockScope.

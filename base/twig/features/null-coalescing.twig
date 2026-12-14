@@ -1,0 +1,7 @@
+{% set configuredTimeout = null %}
+{% set zeroTimeout = 0 %}
+
+{% set defaultTimeout = configuredTimeout ?? 30 %}
+{% set explicitTimeout = zeroTimeout ?? 30 %}
+
+{{ defaultTimeout }}, {{ explicitTimeout }}

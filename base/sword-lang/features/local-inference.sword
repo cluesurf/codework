@@ -1,0 +1,12 @@
+import "std/io"
+
+func summarize() int {
+    count := 42
+    scores := [_]f64{1.5, 2.5}
+    return count + scores.len
+}
+
+func main() !int {
+    try io.Printf("{}\n", summarize())
+    return 0
+}

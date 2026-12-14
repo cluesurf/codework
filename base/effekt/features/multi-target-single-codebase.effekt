@@ -1,0 +1,4 @@
+// Compile this same module to JS (`effekt --backend js`) or native LLVM (`effekt --backend llvm`).
+def greet(name: String): String = "Hello, ${name}!"
+
+def main() = println(greet("Ada"))

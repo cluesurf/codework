@@ -1,0 +1,20 @@
+fn add_ten_locally(mut amount: Int) -> Int
+  intent "Modify a by-value parameter copy without affecting the caller"
+  requires none
+  ensures result == amount
+  effects none
+{
+  amount = amount + 10;
+  return amount;
+}
+
+fn inspect_price() -> (Int, Int)
+  intent "Verify caller variable remains unchanged after call by value"
+  requires none
+  ensures result.0 == 60 && result.1 == 50
+  effects none
+{
+  let price: Int = 50;
+  let updated = add_ten_locally(price);
+  return (updated, price);
+}

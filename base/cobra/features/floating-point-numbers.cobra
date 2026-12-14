@@ -1,0 +1,12 @@
+class CircleMath
+    def circleArea(radius as float) as float is shared
+        return 3.141592653589793f * radius * radius
+
+    test
+        area = .circleArea(2.5f)
+        assert area > 19.6349f and area < 19.6350f
+        posInf = 1.0f / 0.0f
+        notNum = 0.0f / 0.0f
+        assert float.isInfinity(posInf)
+        assert float.isNaN(notNum)
+        assert notNum <> notNum

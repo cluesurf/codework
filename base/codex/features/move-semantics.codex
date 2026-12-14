@@ -1,0 +1,12 @@
+Chapter: Moves
+
+  linear TextBuffer = record
+    bytes : Text
+
+  consume : linear TextBuffer -> Integer
+  consume (buf) =
+    text-length buf.bytes
+
+  transfer : linear TextBuffer -> Integer
+  transfer (buf) =
+    consume buf

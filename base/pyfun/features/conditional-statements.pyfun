@@ -1,0 +1,16 @@
+let record_sign n log =
+  let mut entries = log
+  if n > 0:
+    entries <- List.append entries "pos"
+  else:
+    if n == 0:
+      entries <- List.append entries "zero"
+    else:
+      entries <- List.append entries "neg"
+  entries
+
+let mut log = []
+log <- record_sign 5 log
+log <- record_sign 0 log
+log <- record_sign (-2) log
+print log

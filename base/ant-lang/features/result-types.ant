@@ -1,0 +1,14 @@
+func parsePort(text: string): Result[int, string] {
+  var parsed = Int.parse(text)
+  if parsed is Err {
+    return Result.err("invalid integer: ${text}")
+  }
+  if parsed.value < 1 || parsed.value > 65535 {
+    return Result.err("port out of range: ${parsed.value}")
+  }
+  Result.ok(parsed.value)
+}
+
+println(parsePort("8080")) // Ok(8080)
+println(parsePort("0"))    // Err("port out of range: 0")
+println(parsePort("abc"))  // Err("invalid integer: abc")

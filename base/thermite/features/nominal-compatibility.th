@@ -1,0 +1,19 @@
+struct Account { id: u64 }
+struct Customer { id: u64 }
+
+fn close_account(account: Account) -> u64
+  req account.id > 0
+  ens result == account.id
+  fx  pure
+{
+  account.id
+}
+
+fn demo() -> u64
+  req true
+  ens result == 1
+  fx  pure
+{
+  // close_account(Customer { id: 1 }); // compile error: expected Account, found Customer
+  close_account(Account { id: 1 })
+}

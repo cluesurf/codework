@@ -208,6 +208,9 @@ const ALLOWED_PASSTHROUGH_ENVIRONMENT_KEYS: &[&str] = &[
     "VMODULES",
     "JAVA_HOME",
     "OPAMROOT",
+    "WHY3CONFIG",
+    "PATSHOME",
+    "ISABELLE_HOME_USER",
     "JULIA_DEPOT_PATH",
     "MIX_HOME",
     "HEX_HOME",
@@ -387,6 +390,7 @@ fn collect_macos_toolchain_read_paths() -> Vec<PathBuf> {
         "/sbin",
         "/opt/homebrew",
         "/opt/local",
+        "/opt/toolchains",
         "/Applications/Xcode.app",
         "/private/var/db",
         "/private/etc",
@@ -413,6 +417,7 @@ fn collect_macos_toolchain_read_paths() -> Vec<PathBuf> {
             ".deno",
             ".dotnet",
             ".opam",
+            ".isabelle",
             ".juliaup",
             ".ghcup",
             ".cabal",
@@ -869,6 +874,7 @@ fn wrap_linux_bwrap(
         "/home/admin/.dotnet",
         "/home/admin/.local",
         "/home/admin/.opam",
+        "/home/admin/.isabelle",
         "/home/admin/.juliaup",
     ] {
         if Path::new(toolchain_subpath).exists() {
@@ -1982,5 +1988,21 @@ mod seccomp_tests {
         assert_eq!(eval_classic_bpf(&program, arch_aarch64, socket_nr, 2), SECCOMP_RET_ALLOW); // AF_INET
         assert_eq!(eval_classic_bpf(&program, arch_aarch64, socket_nr, 1), SECCOMP_RET_ALLOW); // AF_UNIX
         assert_eq!(eval_classic_bpf(&program, arch_aarch64, 63, 0), SECCOMP_RET_ALLOW); // read
+    }
+
+    #[test]
+    fn formal_toolchain_environment_keys_are_forwarded() {
+        for key in [
+            "WHY3CONFIG",
+            "PATSHOME",
+            "DOTNET_ROOT",
+            "OPAMROOT",
+            "ISABELLE_HOME_USER",
+        ] {
+            assert!(
+                ALLOWED_PASSTHROUGH_ENVIRONMENT_KEYS.contains(&key),
+                "expected {key} in ALLOWED_PASSTHROUGH_ENVIRONMENT_KEYS"
+            );
+        }
     }
 }

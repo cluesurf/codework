@@ -1,0 +1,9 @@
+**FREE
+dcl-s count int(10) inz(10);
+dcl-s ptr pointer;
+dcl-s slot int(10) based(ptr);
+
+ptr = %addr(count);
+slot = 25;
+dsply (%char(count)); // 25
+*inlr = *on;

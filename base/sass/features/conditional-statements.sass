@@ -1,0 +1,16 @@
+@use 'sass:list'
+
+@function record-sign($n, $log)
+  @if $n > 0
+    @return list.append($log, "pos")
+  @else if $n == 0
+    @return list.append($log, "zero")
+  @else
+    @return list.append($log, "neg")
+
+.signs
+  $log: ()
+  $log: record-sign(5, $log)
+  $log: record-sign(0, $log)
+  $log: record-sign(-2, $log)
+  --log: #{$log}

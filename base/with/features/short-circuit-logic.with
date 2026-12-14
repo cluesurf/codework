@@ -1,0 +1,12 @@
+fn safe_divides(divisor: i32, dividend: i32) -> bool:
+    divisor != 0 && (dividend % divisor == 0)
+
+fn probe_side_effect(count: &mut i32) -> bool:
+    *count += 1
+    true
+
+fn main():
+    let mut probe_count = 0
+    let a = safe_divides(0, 10)
+    let b = true || probe_side_effect(&mut probe_count)
+    print("{a}, {b}, {probe_count}")

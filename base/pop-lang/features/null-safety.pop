@@ -1,0 +1,16 @@
+namespace Demo.Cities
+
+public function findCity(code: String): String?
+    if code == "BKY" then
+        return "Berkeley"
+    end
+    return nil
+end
+
+public function resolveCity(code: String): String
+    return findCity(code) ?? "unknown"
+end
+
+public function demo(): (String, String)
+    return (resolveCity("BKY"), resolveCity("ZZZ"))
+end

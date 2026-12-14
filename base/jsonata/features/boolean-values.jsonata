@@ -1,0 +1,9 @@
+(
+  $isReady := true;
+  $hasError := false;
+  {
+    "readyAndClean": $isReady and $not($hasError),
+    "blocked": $not($isReady) or $hasError,
+    "oneIsBoolean": $type(1) = "boolean"
+  }
+)

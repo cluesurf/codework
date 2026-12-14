@@ -1,0 +1,8 @@
+{% macro applyTwice(value, delta) %}
+  {{- [value]
+    |map(x => x + delta)
+    |map(x => x + delta)
+    |first -}}
+{% endmacro %}
+
+{{ _self.applyTwice(4, 3) }}

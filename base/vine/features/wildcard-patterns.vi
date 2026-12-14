@@ -1,0 +1,6 @@
+pub fn middle[A?, B, C?](triple: (A, B, C)) -> B {
+  let (_, y, _) = triple;
+  y
+}
+
+let mid = middle((10, 20, 30)); // 20

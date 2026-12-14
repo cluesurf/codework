@@ -1,0 +1,16 @@
+MODULE UnsafeRead;
+IMPORT SYSTEM, Out;
+
+PROCEDURE ReadUnchecked(VAR items: ARRAY OF INTEGER; index: INTEGER): INTEGER;
+VAR value: INTEGER;
+BEGIN
+  (* Only modules that explicitly IMPORT SYSTEM may use raw addresses *)
+  SYSTEM.GET(SYSTEM.ADR(items[0]) + index * SYSTEM.SIZE(INTEGER), value);
+  RETURN value
+END ReadUnchecked;
+
+VAR nums: ARRAY 3 OF INTEGER;
+BEGIN
+  nums[0] := 10; nums[1] := 20; nums[2] := 30;
+  Out.Int(ReadUnchecked(nums, 2), 0); Out.Ln
+END UnsafeRead.

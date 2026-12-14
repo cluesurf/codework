@@ -1,0 +1,10 @@
+subset DefinedStr where { defined($_) && is_str($_) };
+
+sub find_city(DefinedStr $code) {
+    return "Berkeley" if $code eq "BKY";
+    return undef;
+}
+
+my DefinedStr $found = find_city("BKY") // "unknown";
+my DefinedStr $missing = find_city("ZZZ") // "unknown";
+say "$found, $missing";

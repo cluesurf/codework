@@ -1,0 +1,11 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. CONCAT-DEMO.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 WS-FIRST     PIC X(3) VALUE "Ada".
+       01 WS-LAST      PIC X(8) VALUE "Lovelace".
+       01 WS-FULL-NAME PIC X(20).
+       PROCEDURE DIVISION.
+           MOVE WS-FIRST & " " & WS-LAST TO WS-FULL-NAME.
+           DISPLAY WS-FULL-NAME.
+           STOP RUN.

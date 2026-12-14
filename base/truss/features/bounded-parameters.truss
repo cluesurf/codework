@@ -1,0 +1,20 @@
+contract Ordered {
+    function isLess(self, other: Self) -> Bool
+        terminates
+}
+
+function largest<T: Ordered>(first: T, second: T) -> T
+    terminates
+{
+    if first.isLess(second) {
+        second
+    } else {
+        first
+    }
+}
+
+function main() -> Int32 {
+    assert(largest(7, 12) == 12)
+    assert(largest("apple", "pear") == "pear")
+    0
+}

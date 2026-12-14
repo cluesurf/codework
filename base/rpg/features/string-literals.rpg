@@ -1,0 +1,7 @@
+**FREE
+dcl-c LF x'25';
+dcl-s greeting varchar(40);
+
+greeting = 'Hello, "world"' + LF;
+dsply (%char(%len(greeting)) + ' chars');
+*inlr = *on;

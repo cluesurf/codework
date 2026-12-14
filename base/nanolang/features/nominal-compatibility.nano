@@ -1,0 +1,17 @@
+struct Account {
+  id: int
+}
+
+struct Customer {
+  id: int
+}
+
+fn closeAccount(account: Account) -> int {
+  return account.id
+}
+
+shadow closeAccount {
+  let acct: Account = Account { id: 1 }
+  # Passing Customer { id: 1 } is rejected at compile time
+  assert (== (closeAccount acct) 1)
+}

@@ -1,0 +1,13 @@
+module signs {
+    pub fn record_sign(n: i64, log: Vec<Text>) -> Vec<Text> {
+        var out = take log
+        if n > 0 {
+            out.push("pos")
+        } else if n == 0 {
+            out.push("zero")
+        } else {
+            out.push("neg")
+        }
+        return move out
+    }
+}

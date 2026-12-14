@@ -1,0 +1,7 @@
+module hello version "1.0.0";
+
+// Compile to a standalone native binary via `intentc build hello.intent`.
+entry function main() returns Int {
+    print("Hello, Ada!");
+    return 0;
+}

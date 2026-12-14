@@ -1,0 +1,10 @@
+module Generics where
+
+firstOrDefault : {n, a} (fin n) => [n]a -> a -> a
+firstOrDefault items fallback = head (items # [fallback])
+
+numResult : Integer
+numResult = firstOrDefault ([10, 20] : [2]Integer) 0
+
+strResult : [4][8]
+strResult = firstOrDefault ([] : [0][4][8]) "none"

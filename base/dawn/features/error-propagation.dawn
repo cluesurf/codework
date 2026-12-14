@@ -1,0 +1,14 @@
+use std/int
+use std/result
+
+pub fn parsePort(raw: String) -> Result[Int, String] =
+  match int.parse(raw) {
+    Some(p) if p >= 1 && p <= 65535 -> Ok(p)
+    _ -> Err("invalid port: ${raw}")
+  }
+
+pub fn checkPrivileged(port: Int) -> Result[Int, String] =
+  if port < 1024 { Err("privileged port: ${port}") } else { Ok(port) }
+
+pub fn loadPort(raw: String) -> Result[Int, String] =
+  parsePort(raw) |> result.andThen(checkPrivileged)

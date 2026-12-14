@@ -1,0 +1,27 @@
+fth STEP is
+  protecting INT .
+  op delta : -> Int .
+endfth
+
+fmod MAKE-COUNTER{S :: STEP} is
+  protecting INT .
+  op increment : Int -> Int .
+  var N : Int .
+  eq increment(N) = N + delta .
+endfm
+
+fmod STEP-FIVE is
+  protecting INT .
+  op five : -> Int .
+  eq five = 5 .
+endfm
+
+view StepFive from STEP to STEP-FIVE is
+  op delta to five .
+endv
+
+fmod COUNTER-FIVE is
+  protecting MAKE-COUNTER{StepFive} .
+endfm
+
+red increment(10) .

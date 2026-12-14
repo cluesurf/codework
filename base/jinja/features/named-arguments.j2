@@ -1,0 +1,4 @@
+{% macro connect(host, port, tls) -%}
+  {{ "https" if tls else "http" }}://{{ host }}:{{ port }}
+{%- endmacro %}
+{{ connect(tls=true, port=443, host="example.com") }}

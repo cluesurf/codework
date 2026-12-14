@@ -1,0 +1,16 @@
+module generics {
+    pub fn first_or_default<T>(items: Vec<T>, fallback: T) -> T {
+        if items.length() == 0 {
+            return fallback
+        }
+        loan read items[0] as head {
+            return head
+        }
+    }
+
+    pub fn demo() -> (i64, Text) {
+        let a = first_or_default<i64>([10, 20], 0)
+        let b = first_or_default<Text>([], "none")
+        return (a, b)
+    }
+}

@@ -1,0 +1,11 @@
+fn main() {
+    let (tx, rx) = channel_new()
+    let worker: Thread = thread_spawn(fn() {
+        channel_send(tx, 21)
+    })
+    match channel_recv(rx) {
+        Ok(value) => print(value * 2), // 42
+        Err(_) => print(0),
+    }
+    thread_join(worker)
+}

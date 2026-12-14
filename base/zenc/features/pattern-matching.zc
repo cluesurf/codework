@@ -1,0 +1,15 @@
+fn classify_score(score: int) -> string {
+    match score {
+        100 => return "perfect",
+        80..=99 => return "strong",
+        60..=79 => return "passing",
+        _ => return "retry",
+    }
+}
+
+test "pattern matching classifies score bands" {
+    expect(classify_score(100) == "perfect", "100 is perfect");
+    expect(classify_score(88) == "strong", "88 is strong");
+    expect(classify_score(65) == "passing", "65 is passing");
+    expect(classify_score(42) == "retry", "42 is retry");
+}

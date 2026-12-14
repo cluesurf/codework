@@ -1,0 +1,13 @@
+BEGIN
+  PROC classify sign = (INT n) STRING:
+  BEGIN
+    IF n > 0 THEN
+      "positive"
+    ELIF n < 0 THEN
+      "negative"
+    ELSE
+      "zero"
+    FI
+  END;
+  print((classify sign(4), " ", classify sign(-2), " ", classify sign(0), newline))
+END

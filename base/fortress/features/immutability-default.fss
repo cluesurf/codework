@@ -1,0 +1,11 @@
+component ImmutabilityDemo
+export Executable
+
+run() = do
+  base = 10
+  next = base + 5
+  var counter: ZZ32 = 0
+  counter := counter + 2
+  println(base " " next " " counter)
+end
+end

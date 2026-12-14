@@ -1,0 +1,8 @@
+let is_ready: Bool = true
+let has_error: Bool = false
+
+let ok = is_ready && !has_error
+let failed = !is_ready || has_error
+let strict_check = (1 == 1) && ok
+
+print((ok, failed, strict_check))

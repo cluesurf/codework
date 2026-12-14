@@ -1,0 +1,18 @@
+CONTEXT StatsBounds
+CONSTANTS minVal maxVal
+AXIOMS
+  axm1: minVal = (λ a ↦ b · a ∈ ℤ ∧ b ∈ ℤ ∣ min({a, b}))
+  axm2: maxVal = (λ a ↦ b · a ∈ ℤ ∧ b ∈ ℤ ∣ max({a, b}))
+END
+
+MACHINE Client
+SEES StatsBounds
+VARIABLES lowest
+INVARIANTS
+  inv1: lowest ∈ ℤ
+EVENTS
+  INITIALISATION
+    begin
+      lowest := minVal(3 ↦ 7)
+    end
+END

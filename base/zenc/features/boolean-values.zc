@@ -1,0 +1,10 @@
+fn main() -> int {
+    let is_ready: bool = true;
+    let has_error: bool = false;
+    let can_proceed: bool = is_ready && !has_error;
+    let blocked: bool = !is_ready || has_error;
+    // let strict: bool = 1; // Explicit bool comparison (1 != 0) preferred
+    assert(can_proceed == true, "is_ready && !has_error is true");
+    assert(blocked == false, "!is_ready || has_error is false");
+    return 0;
+}

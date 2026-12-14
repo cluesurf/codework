@@ -1,0 +1,18 @@
+MODULE Csv;
+IMPORT Out;
+PROCEDURE Format*(x: INTEGER);
+BEGIN Out.Int(x, 0); Out.Char(',') END Format;
+END Csv.
+
+MODULE Tsv;
+IMPORT Out;
+PROCEDURE Format*(x: INTEGER);
+BEGIN Out.Int(x, 0); Out.Char(09X) END Format;
+END Tsv.
+
+MODULE Main;
+IMPORT Csv, Tsv;
+BEGIN
+  Csv.Format(42);
+  Tsv.Format(42)
+END Main.

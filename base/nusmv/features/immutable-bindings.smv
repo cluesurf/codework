@@ -1,0 +1,9 @@
+MODULE main
+FROZENVAR
+  port : 0..9999;
+INIT
+  port = 8080;
+DEFINE
+  nextPort := port + 1;
+-- Any next(port) := 9090; assignment is rejected for FROZENVAR
+INVARSPEC port = 8080 & nextPort = 8081

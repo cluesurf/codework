@@ -1,0 +1,12 @@
+LF text : type =
+  | padded_ada : text
+  | trimmed_ada : text;
+
+module PureText = struct
+  % Closed contextual types have zero ambient clock, file, or env I/O.
+  rec normalize_name : [ |- text] -> [ |- text] =
+  / total s (normalize_name s) /
+  fn s => case s of
+    | [ |- padded_ada] => [ |- trimmed_ada]
+    | [ |- trimmed_ada] => [ |- trimmed_ada];
+end;

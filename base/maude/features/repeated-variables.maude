@@ -1,0 +1,12 @@
+fmod REPEATED-VARS is
+  protecting INT .
+  sort Pair .
+  op pair : Int Int -> Pair [ctor] .
+  op samePair : Pair -> Bool .
+  vars X Y : Int .
+  eq samePair(pair(X, X)) = true .
+  eq samePair(pair(X, Y)) = false [owise] .
+endfm
+
+red samePair(pair(5, 5)) .
+red samePair(pair(5, 9)) .

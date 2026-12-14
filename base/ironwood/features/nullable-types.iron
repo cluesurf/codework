@@ -1,0 +1,19 @@
+package demo;
+
+public class Nicknames {
+    public static String findNick(int id) {
+        return id == 1 ? "ada" : null;
+    }
+
+    public static int nickLength(int id) {
+        String nick = findNick(id);
+        if (nick == null) {
+            return 0;
+        }
+        return nick.length();
+    }
+
+    public static void main(String[] args) {
+        System.out.println(nickLength(1) + ", " + nickLength(9)); // 3, 0
+    }
+}

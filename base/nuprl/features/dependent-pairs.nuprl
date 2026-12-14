@@ -1,0 +1,11 @@
+*A PosVec
+PosVec == ∃k:ℕ. {xs:(ℤ List) | length(xs) = k ∈ ℕ}
+
+*A filter_pos
+filter_pos(xs) ==
+  let pos = filter(λx. x >b 0; xs) in
+  <length(pos), pos>
+
+*T filter_pos_wf
+⊢ ∀xs:(ℤ List). filter_pos(xs) ∈ PosVec
+BY Auto

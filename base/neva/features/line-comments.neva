@@ -1,0 +1,8 @@
+// DoubleValue multiplies an incoming integer message by 2.
+def DoubleValue(n int) (res int) {
+	mul Mul<int>
+	---
+	:n -> mul:left
+	2 -> mul:right
+	mul -> :res // emits 2 * n to the output port
+}

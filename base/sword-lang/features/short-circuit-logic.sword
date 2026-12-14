@@ -1,0 +1,18 @@
+import "std/io"
+
+func safeDivides(divisor int, dividend int) bool {
+    return divisor != 0 && (dividend % divisor == 0)
+}
+
+func probeSideEffect(mut probeCount *int) bool {
+    *probeCount = *probeCount + 1
+    return true
+}
+
+func main() !int {
+    mut probeCount := 0
+    divides := safeDivides(0, 10)
+    skipped := true || probeSideEffect(&probeCount)
+    try io.Printf("{} {} {}\n", divides, skipped, probeCount)
+    return 0
+}

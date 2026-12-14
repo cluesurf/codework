@@ -1,0 +1,24 @@
+import "std/io"
+import "std/mem"
+
+func emitSteps(mut out chan[string]) {
+    _ = out <- "first"
+    _ = out <- "second"
+}
+
+func workerTask(mut out chan[string]) {
+    emitSteps(out)
+    _ = out <- "done"
+    close(out)
+}
+
+func main() !int {
+    mut backing := [1024]u8{}
+    mut arena := mem.NewArena(backing[..])
+    mut ch := try chan[string](&arena, 0)
+    scope {
+        spawn workerTask(ch)
+        for msg in ch { try io.Printf("{}\n", msg) }
+    }
+    return 0
+}

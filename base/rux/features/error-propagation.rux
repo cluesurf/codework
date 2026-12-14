@@ -1,0 +1,19 @@
+fn parse_port(raw: str) -> Result<u16, str> {
+    let value: i64 = parse_i64(raw)?;
+    if value < 1 || value > 65535 {
+        return Err("port out of range");
+    }
+    return Ok(value as u16);
+}
+
+fn check_privileged(port: u16) -> Result<u16, str> {
+    if port < 1024 {
+        return Err("privileged port");
+    }
+    return Ok(port);
+}
+
+fn load_port(raw: str) -> Result<u16, str> {
+    let port: u16 = parse_port(raw)?;
+    return check_privileged(port);
+}

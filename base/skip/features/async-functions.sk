@@ -1,0 +1,8 @@
+async fun loadMessage(name: String): ^String {
+  "Hello, ${name}!"
+}
+
+async fun fetchGreeting(name: String): ^String {
+  greeting = await loadMessage(name);
+  greeting
+}

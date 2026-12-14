@@ -1,0 +1,7 @@
+CONTEXT AddZeroProof
+THEOREMS
+  // Discharged in Rodin Sequent Prover via arithmetic simplification tactics
+  thm1: ∀ n · n ∈ ℕ ⇒ n + 0 = n
+  thm2: 0 + 0 = 0
+  thm3: ∀ n · n ∈ ℕ ∧ n + 0 = n ⇒ (n + 1) + 0 = n + 1
+END

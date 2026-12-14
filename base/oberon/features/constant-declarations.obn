@@ -1,0 +1,13 @@
+MODULE Constants;
+IMPORT Out;
+CONST
+  MaxRetries = 3;
+
+PROCEDURE TotalAttempts(extra: INTEGER): INTEGER;
+BEGIN
+  RETURN MaxRetries + extra
+END TotalAttempts;
+
+BEGIN
+  Out.Int(TotalAttempts(2), 0); Out.Ln
+END Constants.

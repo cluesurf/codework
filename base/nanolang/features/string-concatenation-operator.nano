@@ -1,0 +1,10 @@
+fn fullName() -> string {
+  let first: string = "Ada"
+  let last: string = "Lovelace"
+  let full_name: string = first + " " + last
+  return full_name
+}
+
+shadow fullName {
+  assert (== (fullName) "Ada Lovelace")
+}

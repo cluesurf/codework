@@ -1,0 +1,22 @@
+trait Summarizable {
+    fn summary(self) -> string;
+}
+
+struct Article {
+    headline: string;
+}
+
+impl Summarizable for Article {
+    fn summary(self) -> string {
+        return self.headline;
+    }
+}
+
+fn render_summary<T: Summarizable>(item: T) -> string {
+    return item.summary();
+}
+
+test "trait dispatch works without inheritance" {
+    let article = Article { headline: "Zen C compiles to C11" };
+    expect(render_summary(article) == "Zen C compiles to C11", "trait method returns summary");
+}

@@ -1,0 +1,25 @@
+-- Option union forces exhaustive presence checking with no null pointers
+module body Cities is
+    union OptionString: Free is
+        case None;
+        case Some is
+            value: FixedArray[Nat8];
+    end;
+
+    function findCity(isBerkeley: Bool): OptionString is
+        if isBerkeley then
+            return Some(value => "Berkeley");
+        else
+            return None();
+        end if;
+    end;
+
+    function resolveCity(isBerkeley: Bool): FixedArray[Nat8] is
+        case findCity(isBerkeley) of
+            when Some(value: FixedArray[Nat8]) do
+                return value;
+            when None do
+                return "unknown";
+        end case;
+    end;
+end module body.

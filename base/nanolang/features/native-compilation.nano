@@ -1,0 +1,9 @@
+# Build native binary: nanoc hello.nano -o hello && ./hello
+fn main() -> int {
+  (println "Hello, Ada!")
+  return 0
+}
+
+shadow main {
+  assert true
+}

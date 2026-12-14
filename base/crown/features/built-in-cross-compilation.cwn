@@ -1,0 +1,9 @@
+// Cross-compile without external sysroots:
+// crown build --target x86_64-linux hello.cwn -o hello-linux
+// crown build --target aarch64-macos hello.cwn -o hello-macos
+module hello {
+    pub fn main() -> i32 {
+        print("Hello, Ada!\n")
+        return 0
+    }
+}

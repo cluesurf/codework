@@ -1,0 +1,13 @@
+module values {
+    fn add_ten_locally(amount: i64) -> i64 {
+        var local = amount
+        local = local + 10
+        return local
+    }
+
+    pub fn run() -> (i64, i64) {
+        let price: i64 = 50
+        let updated = add_ten_locally(price)
+        return (updated, price)
+    }
+}

@@ -1,0 +1,7 @@
+module typedHoles.
+
+import nat.
+
+-- Typed hole ● reports expected type Nat with f : Nat ➔ Nat and x : Nat in scope.
+apply_twice : (Nat ➔ Nat) ➔ Nat ➔ Nat
+  = λ f . λ x . f ●.

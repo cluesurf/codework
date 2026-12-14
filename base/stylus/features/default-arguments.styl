@@ -1,0 +1,8 @@
+greet(name, punctuation = "!")
+  return "Hello, " + name + punctuation
+
+.welcome::before
+  content greet("Ada")
+
+.question::before
+  content greet("Ada", "?")

@@ -1,0 +1,6 @@
+; Exact fixed-width integer types and their platform-independent byte widths
+fn widths () -> (i64, i64, i64) =
+  let small : i8 = 127 in
+  let port : u16 = 65535 in
+  let counter : i64 = 1000000000000 in
+  (sizeof(small), sizeof(port), sizeof(counter))

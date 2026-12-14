@@ -1,0 +1,18 @@
+enum Shape {
+    Circle(f64),
+    Rectangle(f64, f64),
+}
+
+fn area(shape: Shape) -> f64 {
+    match shape {
+        Shape::Circle(radius) => return 3.141592653589793 * radius * radius,
+        Shape::Rectangle(width, height) => return width * height,
+    }
+}
+
+test "tagged enum variants compute shape areas" {
+    let circle_area = area(Shape::Circle(2.0));
+    let rect_area = area(Shape::Rectangle(3.0, 4.0));
+    expect(circle_area > 12.566 && circle_area < 12.567, "circle area matches pi * r^2");
+    expect(rect_area == 12.0, "rectangle area is 12.0");
+}

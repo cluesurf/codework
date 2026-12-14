@@ -1,0 +1,11 @@
+INFIX_DEMO: PROCEDURE OPTIONS(MAIN);
+  DECLARE RESULT BIT(1);
+  /* PL/I uses infix syntax for built-in operators and prefix calls for procedures */
+  RESULT = DIVIDES(3, 12);
+  PUT SKIP LIST(RESULT); /* '1'B */
+
+  DIVIDES: PROCEDURE(A, B) RETURNS(BIT(1));
+    DECLARE (A, B) FIXED BINARY(31);
+    RETURN(MOD(B, A) = 0);
+  END DIVIDES;
+END INFIX_DEMO;

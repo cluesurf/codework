@@ -1,0 +1,12 @@
+module PointAlias exposing (Point2D, manhattan, distance)
+
+type alias Point2D =
+    { x : Float, y : Float }
+
+manhattan : Point2D -> Float
+manhattan p =
+    abs p.x + abs p.y
+
+distance : Float
+distance =
+    manhattan { x = 3.0, y = 4.0 }

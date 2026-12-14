@@ -1,0 +1,12 @@
+fn circle_area(radius: f64) -> f64 effect(pure) {
+    return 3.141592653589793 * radius * radius
+}
+
+fn main() {
+    let area: f64 = circle_area(2.5)
+    let inf: f64 = 1.0 / 0.0
+    let nan: f64 = 0.0 / 0.0
+    print(area)       // 19.634954084936208
+    print(inf > 1e9)  // true
+    print(nan != nan) // true
+}

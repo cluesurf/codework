@@ -1,0 +1,4 @@
+*T equality_proof_irrelevance
+⊢ ∀P:𝕌{1}. ∀p1:↓P. ∀p2:↓P. p1 = p2 ∈ ↓P
+BY D 0 THEN D 0 THEN D 0 THEN SquashEq THEN Auto
+(* Every two proofs of a squashed proposition ↓P are equal to Ax *)

@@ -1,0 +1,8 @@
+import json_parser.parse as parse_json;
+import toml_parser.parse as parse_toml;
+
+fn main() {
+    let jsonDoc = parse_json("{\"ok\": true}");
+    let tomlDoc = parse_toml("ok = true");
+    assert(jsonDoc.ok && tomlDoc.ok);
+}

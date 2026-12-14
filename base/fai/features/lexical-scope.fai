@@ -1,0 +1,12 @@
+module Scope
+
+let base = 10
+
+public addBase : Int -> Int
+let addBase x = x + base
+
+public caller : Unit -> Int
+let caller () =
+  let base = 100
+  addBase 5
+example: caller () = 15

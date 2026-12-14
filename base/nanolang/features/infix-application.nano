@@ -1,0 +1,16 @@
+fn divides(a: int, b: int) -> bool {
+  return (b % a) == 0
+}
+
+fn checkDivisibility() -> bool {
+  return (divides 3 12) and (12 % 3 == 0)
+}
+
+shadow divides {
+  assert (divides 3 12)
+  assert (not (divides 5 12))
+}
+
+shadow checkDivisibility {
+  assert (checkDivisibility)
+}

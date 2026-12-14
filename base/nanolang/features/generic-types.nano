@@ -1,0 +1,11 @@
+fn firstOrDefault<T>(items: array<T>, fallback: T) -> T {
+  if (== (array_length items) 0) {
+    return fallback
+  }
+  return (at items 0)
+}
+
+shadow firstOrDefault {
+  assert (== (firstOrDefault [10, 20] 0) 10)
+  assert (== (firstOrDefault [] "none") "none")
+}

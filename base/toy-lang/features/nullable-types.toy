@@ -1,0 +1,17 @@
+fn findNick(id: int) {
+    if (id == 1) {
+        return "ada";
+    }
+    return null;
+}
+
+fn nickLength(id: int) {
+    var nick: any = findNick(id);
+    if (nick == null) {
+        return 0;
+    }
+    return nick.length();
+}
+
+print nickLength(1);
+print nickLength(9);

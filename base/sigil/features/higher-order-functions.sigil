@@ -1,0 +1,17 @@
+fn apply_twice(f: fn(Int) -> Int, value: Int) -> Int
+  intent "Apply a unary integer function twice to an initial value"
+  requires none
+  ensures none
+  effects of(f)
+{
+  return f(f(value));
+}
+
+fn demo_apply_twice() -> Int
+  intent "Apply x + 3 twice to 4 to produce 10"
+  requires none
+  ensures result == 10
+  effects none
+{
+  return apply_twice(|x| x + 3, 4);
+}

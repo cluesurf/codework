@@ -1,0 +1,11 @@
+Chapter: Geometry
+
+  Shape =
+    | Circle (radius : Float64)
+    | Rectangle (width : Float64) (height : Float64)
+
+  area : Shape -> Float64
+  area (shape) =
+    when shape
+      is Circle r -> 3.141592653589793 * r * r
+      is Rectangle w h -> w * h

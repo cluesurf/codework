@@ -1,0 +1,12 @@
+module Docs where
+
+/**
+ * Double an integer value.
+ * @param n Input integer.
+ * @return Twice the input value.
+ */
+double : Integer -> Integer
+double n = n * 2
+
+result : Integer
+result = double 6

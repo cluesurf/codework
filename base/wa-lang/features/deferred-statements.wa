@@ -1,0 +1,14 @@
+var trace: []string
+
+func runWithTrace() {
+    trace = append(trace, "open")
+    defer func() {
+        trace = append(trace, "close")
+    }()
+    trace = append(trace, "work")
+}
+
+func main {
+    runWithTrace()
+    println(trace[0], trace[1], trace[2])
+}

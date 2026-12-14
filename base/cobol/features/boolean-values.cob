@@ -1,0 +1,16 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. BOOL-DEMO.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 WS-READY PIC 1 USAGE BIT VALUE B"1".
+          88 IS-READY VALUE B"1".
+       01 WS-ERROR PIC 1 USAGE BIT VALUE B"0".
+          88 HAS-ERROR VALUE B"1".
+       PROCEDURE DIVISION.
+           IF IS-READY AND NOT HAS-ERROR
+               DISPLAY "PROCEED"
+           END-IF.
+           IF NOT IS-READY OR HAS-ERROR
+               DISPLAY "HALT"
+           END-IF.
+           STOP RUN.

@@ -1,0 +1,16 @@
+module effects.division;
+
+permit { error.div_zero }
+
+@id("effects.divide_safe")
+fn divide_safe(a: i64, b: i64) -> i64
+    uses { error.div_zero }
+{
+    if b == 0 { raise error.div_zero; }
+    a / b
+}
+
+@id("effects.add_exact")
+fn add_exact(a: i64, b: i64) -> i64 {
+    a + b
+}

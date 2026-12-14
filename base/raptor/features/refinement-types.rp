@@ -1,0 +1,7 @@
+subset NonZero where { is_int($_) && $_ != 0 };
+
+sub divide($n, NonZero $d) {
+    return $n div $d;
+}
+
+say divide(20, 4); # 5

@@ -1,0 +1,4 @@
+; Standalone executables enter at main() and terminate with exit status 0
+fn statusMessage () -> Arr u8 _ = "ready\n"
+
+fn main () -> Arr u8 _ = statusMessage()

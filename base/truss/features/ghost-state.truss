@@ -1,0 +1,19 @@
+struct BoundedStack {
+    data: [Int64; 16],
+    len: UInt64,
+    ghost history: Seq<Int64>
+}
+
+function push(stack: &mutable BoundedStack, x: Int64)
+    requires stack.len < 16
+    ensures stack.len == old(stack.len) + 1
+        and stack.history == old(stack.history).push(x)
+    terminates
+    effects { read(stack), write(stack) }
+{
+    stack.data[stack.len] = x
+    stack.len = stack.len + 1
+    proof {
+        stack.history = stack.history.push(x)
+    }
+}

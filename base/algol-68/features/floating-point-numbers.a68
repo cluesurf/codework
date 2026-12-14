@@ -1,0 +1,10 @@
+BEGIN
+  PROC circle area = (REAL radius) REAL:
+    3.141592653589793 * radius * radius;
+  REAL area = circle area(2.5);
+  REAL zero := 0.0;
+  REAL pos inf = 1.0 / zero;
+  REAL not a num = zero / zero;
+  BOOL nan distinct = not a num /= not a num;
+  print((area, pos inf, nan distinct, newline))
+END

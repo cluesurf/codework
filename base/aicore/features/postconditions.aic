@@ -1,0 +1,9 @@
+module verify.postconditions;
+
+fn abs_val(x: Int) -> Int ensures result >= 0 && (result == x || result == 0 - x) {
+    if x >= 0 {
+        x
+    } else {
+        0 - x
+    }
+}

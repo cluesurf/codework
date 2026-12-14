@@ -1,0 +1,14 @@
+var probeCount = 0
+
+func safeDivides(divisor: int, dividend: int): bool {
+  divisor != 0 && (dividend % divisor == 0)
+}
+
+func probeSideEffect(): bool {
+  probeCount += 1
+  true
+}
+
+var divides = safeDivides(0, 10)
+var skipped = true || probeSideEffect()
+println("${divides} ${skipped} probes=${probeCount}") // false true probes=0

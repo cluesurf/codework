@@ -1,0 +1,5 @@
+(defun hypotenuse (width height)
+  (labels ((square (value) (* value value)))
+    (sqrt (+ (square width) (square height)))))
+
+(echo (hypotenuse 3.0 4.0))

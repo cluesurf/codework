@@ -1,0 +1,7 @@
+fn main() : Unit =
+  let is_ready : Bool = true
+  let has_error : Bool = false
+  let ok = is_ready && !has_error
+  let failed = !is_ready || has_error
+  -- Integers like 1 are rejected where Bool is expected
+  println("{show_bool(ok)}, {show_bool(failed)}")

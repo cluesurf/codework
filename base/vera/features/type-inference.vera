@@ -1,0 +1,10 @@
+-- Generic element and accumulator types are deduced from [1, 2, 3] and 0
+public fn sum_doubled(@Unit -> @Int)
+  requires(true)
+  ensures(@Int.result == 12)
+  effects(pure)
+{
+  let @Array<Int> = [1, 2, 3];
+  let @Array<Int> = array_map(@Array<Int>.0, fn(@Int -> @Int) effects(pure) { @Int.0 * 2 });
+  array_fold(@Array<Int>.0, 0, fn(@Int, @Int -> @Int) effects(pure) { @Int.0 + @Int.1 })
+}

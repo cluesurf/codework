@@ -1,0 +1,15 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. BOUNDED-PCT.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 WS-PCT PIC S9(3) VALUE 85.
+          88 VALID-PERCENTAGE VALUE 0 THRU 100.
+       01 WS-SCALED PIC 9(4).
+       PROCEDURE DIVISION.
+           IF VALID-PERCENTAGE
+               COMPUTE WS-SCALED = WS-PCT * 10
+               DISPLAY WS-SCALED
+           ELSE
+               DISPLAY "OUT OF RANGE"
+           END-IF.
+           STOP RUN.

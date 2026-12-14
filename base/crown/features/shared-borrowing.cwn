@@ -1,0 +1,13 @@
+module borrowing {
+    pub fn read_twice() -> i64 {
+        var score: i64 = 10
+        var total: i64 = 0
+        loan read score as ref_a {
+            loan read score as ref_b {
+                // score = 20 // compile error: active shared loan
+                total = ref_a + ref_b
+            }
+        }
+        return total
+    }
+}

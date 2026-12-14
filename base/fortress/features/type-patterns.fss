@@ -1,0 +1,12 @@
+component TypePatternDemo
+export Executable
+
+describeAny(obj: Any): ZZ32 =
+  typecase obj of
+    n: ZZ32 => 2 n
+    s: String => |s|
+    else => 0
+  end
+
+run() = println(describeAny(21) " " describeAny("fortress") " " describeAny(true))
+end

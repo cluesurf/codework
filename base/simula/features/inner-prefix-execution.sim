@@ -1,0 +1,16 @@
+Begin
+   Class Transaction;
+   Begin
+      OutText("begin"); OutImage;
+      Inner;
+      OutText("commit"); OutImage;
+   End;
+
+   Transaction Class Transfer;
+   Begin
+      OutText("transfer"); OutImage;
+   End;
+
+   Ref(Transfer) Tx;
+   Tx :- New Transfer;
+End;

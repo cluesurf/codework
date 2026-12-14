@@ -1,0 +1,9 @@
+*A Book
+Book == {title: Tok; pages: ℕ}
+
+*A sicp
+sicp == {title = "SICP"; pages = 657}
+
+*A book_summary
+book_summary(b) ==
+  concat(b.title; concat(" ("; concat(int_to_tok(b.pages); " pages)")))

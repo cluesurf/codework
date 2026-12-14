@@ -1,0 +1,16 @@
+module ArbitraryWidth where
+
+a : [5]
+a = 12
+
+b : [5]
+b = 7
+
+sumFive : [5]
+sumFive = a + b
+
+wrapFive : [5]
+wrapFive = (31 : [5]) + 1
+
+signedMin : [12]
+signedMin = -2048

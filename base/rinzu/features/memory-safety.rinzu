@@ -1,0 +1,15 @@
+fn sumSlice(values: List<Int>) -> Int {
+    var total = 0;
+    for item in values {
+        total = total + item;
+    }
+    return total;
+}
+
+fn main() {
+    var owned = [10, 20, 30];
+    let initialSum = sumSlice(owned);
+    owned = owned.append(40);
+    assert(initialSum == 60);
+    assert(owned.length() == 4);
+}

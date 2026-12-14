@@ -1,0 +1,13 @@
+fn sumSlice(values: &[int]) -> int =
+    fold(values, 0, fn(acc, item) => acc + item)
+
+fn borrowThenExtend() -> (int, int) {
+    let owned = [10, 20, 30]
+    let initialSum = sumSlice(&owned)
+    let extended = append(owned, 40)
+    (initialSum, length(extended))
+}
+
+test("immutable borrow ends before owned update", fn() => {
+    expect(borrowThenExtend(), (60, 4))
+})

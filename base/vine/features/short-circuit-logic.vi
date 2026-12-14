@@ -1,0 +1,15 @@
+fn safe_divides(divisor: I32, dividend: I32) -> Bool {
+  divisor != 0 && (dividend % divisor == 0)
+}
+
+fn probe_side_effect(&probe_count: &N32) -> Bool {
+  probe_count += 1;
+  true
+}
+
+pub fn check_short_circuit() -> (Bool, N32) {
+  let probe_count = 0;
+  let divides = safe_divides(0, 10);
+  let skipped = true || probe_side_effect(&probe_count);
+  (divides && skipped, probe_count) // (false, 0)
+}

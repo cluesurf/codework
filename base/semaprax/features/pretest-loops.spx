@@ -1,0 +1,11 @@
+module loops.halvings;
+
+@id("loops.halvings")
+fn halvings(mut n: i64) -> i64 {
+    let mut count: i64 = 0;
+    while n > 1 {
+        n = n / 2;
+        count = count + 1;
+    }
+    count
+}

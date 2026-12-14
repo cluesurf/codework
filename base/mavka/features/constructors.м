@@ -1,0 +1,15 @@
+структура Rectangle
+  width число
+  height число
+  area число
+кінець
+
+дія createRectangle(width число, height число) Rectangle
+  якщо width <= 0 або height <= 0
+    впасти "Сторони повинні бути додатними"
+  кінець
+  вернути Rectangle(width, height, width * height)
+кінець
+
+rect = createRectangle(3, 6)
+друк(rect.area)

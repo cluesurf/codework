@@ -1,0 +1,16 @@
+component CheckedExceptionDemo
+export Executable
+
+object InvalidPortException extends CheckedException end
+
+readPort(text: String): ZZ32 throws InvalidPortException = do
+  port = strToInt(text)
+  if port < 1 OR port > 65535 then throw InvalidPortException end
+  port
+end
+
+run() = do
+  port = try readPort("8080") catch e InvalidPortException => 80 end
+  println(port)
+end
+end

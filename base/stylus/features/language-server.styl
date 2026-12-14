@@ -1,0 +1,6 @@
+// Hovering or jumping to greet resolves its parameter list and source span
+greet(name)
+  return "Hello, " + name + "!"
+
+.hero::before
+  content greet("Ada")

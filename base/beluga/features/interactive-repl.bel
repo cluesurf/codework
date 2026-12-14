@@ -1,0 +1,10 @@
+% Interactive session via: beluga -I
+LF nat : type = | z : nat | s : nat -> nat;
+
+rec add : [ |- nat] -> [ |- nat] -> [ |- nat] =
+fn x, y => case x of
+  | [ |- z] => y
+  | [ |- s N] => let [ |- R] = add [ |- N] y in [ |- s R];
+
+rec x : [ |- nat] = [ |- s (s (s z))];
+rec doubled : [ |- nat] = add x x;

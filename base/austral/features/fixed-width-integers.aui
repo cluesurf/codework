@@ -1,0 +1,9 @@
+-- Fixed-width integer types guarantee exact byte sizes queried via sizeof
+module body Widths is
+    function checkSizes(): Bool is
+        let small: Int8 := 127;
+        let port: Nat16 := 65535;
+        let counter: Int64 := 1000000000000;
+        return (sizeof(Int8) = 1) and (sizeof(Nat16) = 2) and (sizeof(Int64) = 8);
+    end;
+end module body.

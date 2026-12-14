@@ -1,0 +1,7 @@
+# Local bindings infer array, element, and accumulator types automatically
+def doubled_sum() -> Int64
+  nums = [1, 2, 3]
+  total = 0
+  nums.each { |n| total = total + n * 2 }
+  total
+end

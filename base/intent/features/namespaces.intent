@@ -1,0 +1,11 @@
+module app version "1.0.0";
+
+import csv;
+import tsv;
+
+entry function main() returns Int {
+    let row: Array<String> = ["Ada", "1843"];
+    print(csv::format(row));
+    print(tsv::format(row));
+    return 0;
+}

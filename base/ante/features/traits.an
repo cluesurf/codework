@@ -1,0 +1,14 @@
+trait Summarizable a with
+    summary: a -> String
+
+type Article =
+    title: String
+
+impl Summarizable Article with
+    summary article = "Article: ${article.title}"
+
+show_summary (item: t) given Summarizable t =
+    print (summary item)
+
+main () =
+    show_summary (Article "Effects in Ante")

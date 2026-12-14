@@ -1,0 +1,17 @@
+module Destructuring exposing (summary)
+
+type Point
+    = Point { x : Int, y : Int }
+
+summary : { sum : Int, label : String }
+summary =
+    let
+        (Point { x, y }) =
+            Point { x = 3, y = 4 }
+
+        { name, score } =
+            { name = "Ada", score = 42 }
+    in
+    { sum = x + y
+    , label = name ++ ": " ++ String.fromInt score
+    }

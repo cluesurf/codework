@@ -1,0 +1,11 @@
+fn line_total(unit_price: i64, quantity: i64) -> i64 {
+    return unit_price * quantity;
+}
+
+fn main() -> i32 {
+    let total: i64 = line_total(15, 3);
+    if total == 45 {
+        return 0;
+    }
+    return 1;
+}

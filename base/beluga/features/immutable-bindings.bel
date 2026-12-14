@@ -1,0 +1,8 @@
+LF nat : type = | z : nat | s : nat -> nat;
+
+rec next_port : [ |- nat] -> [ |- nat] =
+fn port =>
+  let [ |- P] = port in
+  let updated = [ |- s P] in
+  % Reassigning `port` is impossible; all Beluga bindings are immutable.
+  updated;

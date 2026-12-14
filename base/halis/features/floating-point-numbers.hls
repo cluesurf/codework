@@ -1,0 +1,14 @@
+fn circle_area(radius: float) -> float {
+    return 3.141592653589793 * radius * radius
+}
+
+fn main() -> int uses IO {
+    let area: float = circle_area(2.5)
+    let inf: float = 1.0 / 0.0
+    let nan: float = 0.0 / 0.0
+    let nan_neq: bool = nan != nan
+    println(area.to_str())
+    println(inf.to_str())
+    println(nan_neq.to_str())
+    return 0
+}

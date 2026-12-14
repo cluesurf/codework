@@ -1,0 +1,21 @@
+nat : type.
+z : nat.
+s : nat -> nat.
+
+doubleValue : nat -> nat -> type.
+double/z : doubleValue z z.
+double/s : doubleValue (s N) (s (s R)) <- doubleValue N R.
+
+% Exactly one solution (det): total plus unique.
+%mode doubleValue +N -R.
+%worlds () (doubleValue _ _).
+%total N (doubleValue N _).
+%unique doubleValue +N -1R.
+
+parsePositive : nat -> nat -> type.
+parsePositive/s : parsePositive (s N) (s N).
+
+% At most one solution (semidet): unique, fails cleanly on z.
+%mode parsePositive +N -R.
+%worlds () (parsePositive _ _).
+%unique parsePositive +N -1R.

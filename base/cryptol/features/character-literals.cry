@@ -1,0 +1,14 @@
+module Characters where
+
+letter : [8]
+letter = 'A'
+
+// Cryptol character literals are 8-bit bytes; wider scalars like 'Ω' use [16].
+omega : [16]
+omega = 0x03A9
+
+letterScalar : Integer
+letterScalar = toInteger letter
+
+omegaScalar : Integer
+omegaScalar = toInteger omega

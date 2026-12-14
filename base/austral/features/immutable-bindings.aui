@@ -1,0 +1,13 @@
+-- Constants and function parameters cannot be reassigned at compile time
+module body Ports is
+    constant PORT: Int32 := 8080;
+
+    function nextPort(port: Int32): Int32 is
+        -- port := 9090; -- compile error: parameters and constants are immutable
+        return port + 1;
+    end;
+
+    function compute(): Int32 is
+        return nextPort(PORT);
+    end;
+end module body.

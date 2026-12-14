@@ -1,0 +1,17 @@
+**FREE
+/define USE_INLINE_MAX
+dcl-s first int(10);
+dcl-s second int(10);
+
+/if defined(USE_INLINE_MAX)
+  first = maxValue(10: 25);
+  second = maxValue(3 + 4: 6);
+/endif
+dsply (%char(first) + ',' + %char(second)); // 25,7
+*inlr = *on;
+
+dcl-proc maxValue;
+  dcl-pi *n int(10); a int(10) value; b int(10) value; end-pi;
+  if a > b; return a; endif;
+  return b;
+end-proc;

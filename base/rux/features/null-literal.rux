@@ -1,0 +1,13 @@
+fn display_name(nickname: *const str) -> str {
+    if nickname == null {
+        return "guest";
+    }
+    unsafe {
+        return *nickname;
+    }
+}
+
+fn default_guest() -> str {
+    let nickname: *const str = null;
+    return display_name(nickname);
+}

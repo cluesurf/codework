@@ -1,0 +1,12 @@
+func makePair() => (string, i32) {
+    return "ignored", 42
+}
+
+func secondValue() => i32 {
+    _, second := makePair()
+    return second
+}
+
+func main {
+    println(secondValue())
+}

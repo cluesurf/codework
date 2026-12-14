@@ -1,0 +1,14 @@
+users = {"ada": "role_admin"}
+roles = {"role_admin": "all_access"}
+
+lookup_user(name: Str): Str or Error =
+    users.get(name) or Error.new "unknown user"
+
+lookup_role(id: Str): Str or Error =
+    roles.get(id) or Error.new "unknown role"
+
+resolve_permission(name: Str): Str or Error =
+    role_id = lookup_user(name)?
+    lookup_role(role_id)?
+
+assert resolve_permission("ada") == "all_access"

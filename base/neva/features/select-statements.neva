@@ -1,0 +1,8 @@
+def SelectReady(start any) (chosen string) {
+	sel Select<string>
+	---
+	// chA carries 'readyA' while chB stays idle; Select forwards 'readyA' immediately.
+	:start -> 'readyA' -> sel:if[0]
+	sel:then[0] -> :chosen
+	sel:then[1] -> :chosen
+}

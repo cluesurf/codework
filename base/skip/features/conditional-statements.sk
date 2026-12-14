@@ -1,0 +1,9 @@
+fun record_sign(n: Int, log: mutable Vector<String>): void {
+  if (n > 0) {
+    log.push("pos");
+  } else if (n == 0) {
+    log.push("zero");
+  } else {
+    log.push("neg");
+  }
+}

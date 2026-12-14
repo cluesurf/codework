@@ -1,0 +1,12 @@
+def SafeDivPlusFive(divisor int) (res int, err error) {
+	div Div<int>
+	add Add<int>
+	---
+	10 -> div:left
+	:divisor -> div:right
+	div:res -> add:left
+	5 -> add:right
+	add -> :res
+	// Division by zero emits a first-class error value on :err instead of corrupting :res.
+	div:err -> :err
+}

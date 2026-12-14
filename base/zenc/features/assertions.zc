@@ -1,0 +1,9 @@
+fn positive_ratio(numerator: f64, denominator: f64) -> f64 {
+    assert(denominator > 0.0, "denominator must be positive");
+    return numerator / denominator;
+}
+
+test "positive_ratio returns quotient for positive denominator" {
+    let ratio = positive_ratio(15.0, 3.0);
+    expect(ratio == 5.0, "15 / 3 equals 5.0");
+}

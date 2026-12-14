@@ -1,0 +1,7 @@
+fn positiveRatio(numerator: float, denominator: float) -> float
+  requires denominator > 0.0
+  ensures result == numerator / denominator
+{
+  assert denominator > 0.0
+  numerator / denominator
+}

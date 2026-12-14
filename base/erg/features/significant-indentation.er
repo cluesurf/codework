@@ -1,0 +1,11 @@
+classify_sign(n: Int): Str =
+    if n > 0:
+        "positive"
+    elif n == 0:
+        "zero"
+    else:
+        "negative"
+
+assert classify_sign(5) == "positive"
+assert classify_sign(0) == "zero"
+assert classify_sign(-2) == "negative"

@@ -1,0 +1,7 @@
+*A factorial
+factorial ==
+  letrec f(n) = if n =b 0 then 1 else n * f(n - 1) in f
+
+*T factorial_five
+⊢ factorial(5) = 120 ∈ ℤ
+BY Reduce THEN Auto

@@ -1,0 +1,7 @@
+fn main():
+    let small: i8 = 127
+    let port: u16 = 65535
+    let counter: i64 = 1000000000000
+    println(f"i8={small} ({size_of<i8>()} bytes)")
+    println(f"u16={port} ({size_of<u16>()} bytes)")
+    println(f"i64={counter} ({size_of<i64>()} bytes)")

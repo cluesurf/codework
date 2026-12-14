@@ -1,0 +1,12 @@
+module SumTypes where
+
+import Float
+
+type Float64 = Float 11 53
+enum Shape = Circle Float64 | Rectangle Float64 Float64
+
+area : Shape -> Float64
+area shape =
+  case shape of
+    Circle r      -> fpMul rne 3.141592653589793 (fpMul rne r r)
+    Rectangle w h -> fpMul rne w h

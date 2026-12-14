@@ -1,0 +1,15 @@
+type Account { id: Int; }
+type Customer { id: Int; }
+
+fn closeAccount(account: Account) -> Int {
+    return account.id;
+}
+
+fn main() {
+    let acct = Account { id: 1 };
+    let cust = Customer { id: 1 };
+    let closed = closeAccount(acct);
+    // Compile error: expected Account, found Customer
+    // closeAccount(cust);
+    println(to_string(closed));
+}

@@ -1,0 +1,13 @@
+Begin
+   Class Rectangle(Width, Height); Integer Width, Height;
+   Begin
+      Integer Area;
+      If Width <= 0 Or Height <= 0 Then
+         Error("Width and height must be positive");
+      Area := Width * Height;
+   End;
+
+   Ref(Rectangle) R;
+   R :- New Rectangle(3, 6);
+   OutInt(R.Area, 0); OutImage;
+End;

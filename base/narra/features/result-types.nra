@@ -1,0 +1,16 @@
+export function parsePort(text: string): Result<int, string> {
+  const parsed = Int.parse(text)
+  return match (parsed) {
+    Option.Some(port) => {
+      if (port >= 1 && port <= 65535) {
+        Result.Ok(port)
+      } else {
+        Result.Err("port out of range")
+      }
+    }
+    Option.None => Result.Err("invalid integer")
+  }
+}
+
+const ok = parsePort("8080") // Result.Ok(8080)
+const bad = parsePort("abc") // Result.Err("invalid integer")

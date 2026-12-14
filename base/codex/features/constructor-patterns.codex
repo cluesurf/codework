@@ -1,0 +1,11 @@
+Chapter: Constructors
+
+  Shape =
+    | Circle (r : Float64)
+    | Rect (w : Float64) (h : Float64)
+
+  area : Shape -> Float64
+  area (shape) =
+    when shape
+      is Circle r -> 3.141592653589793 * r * r
+      is Rect w h -> w * h

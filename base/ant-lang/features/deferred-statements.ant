@@ -1,0 +1,11 @@
+func runWithTrace(): Array[string] {
+  var trace: Array[string] = []
+  Array.push(trace, "open")
+  defer {
+    Array.push(trace, "close")
+  }
+  Array.push(trace, "work")
+  trace
+}
+
+println(runWithTrace()) // ["open", "work", "close"]

@@ -1,0 +1,12 @@
+module typeErasure (Nat : ★) (String : ★) (one : Nat) (letterA : String).
+
+Box : ★ ➔ ★ = λ A : ★ . ∀ R : ★ . (A ➔ R) ➔ R.
+
+mkBox : ∀ A : ★ . A ➔ Box ·A
+  = Λ A . λ x . Λ R . λ f . f x.
+
+-- Type arguments ·Nat and ·String erase completely at runtime.
+sameRuntimeBox : { mkBox ·Nat ≃ mkBox ·String } = β.
+
+intBox : Box ·Nat    = mkBox ·Nat one.
+strBox : Box ·String = mkBox ·String letterA.

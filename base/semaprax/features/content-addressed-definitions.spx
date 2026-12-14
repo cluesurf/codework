@@ -1,0 +1,12 @@
+module math.graph_identity;
+
+// Renaming `double` to `times_two` keeps `math.double` and `math.quad` stable.
+@id("math.double")
+fn times_two(x: i64) -> i64 {
+    x * 2
+}
+
+@id("math.quad")
+fn quad(x: i64) -> i64 {
+    times_two(times_two(x))
+}

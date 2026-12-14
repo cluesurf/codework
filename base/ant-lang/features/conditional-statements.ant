@@ -1,0 +1,15 @@
+func record_sign(n: int, log: Array[string]) {
+  if n > 0 {
+    Array.push(log, "pos")
+  } else if n == 0 {
+    Array.push(log, "zero")
+  } else {
+    Array.push(log, "neg")
+  }
+}
+
+var entries: Array[string] = []
+record_sign(5, entries)
+record_sign(0, entries)
+record_sign(-3, entries)
+println(entries) // ["pos", "zero", "neg"]

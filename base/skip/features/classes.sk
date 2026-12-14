@@ -1,0 +1,12 @@
+mutable class BankAccount(owner: String, mutable balance: Int) {
+  mutable fun deposit(amount: Int): Int {
+    this.!balance = this.balance + amount;
+    this.balance
+  }
+}
+
+fun demo(): (Int, Int) {
+  ada = mutable BankAccount("Ada", 100);
+  grace = mutable BankAccount("Grace", 100);
+  (ada.deposit(50), grace.balance)
+}

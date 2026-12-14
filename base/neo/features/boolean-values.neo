@@ -1,0 +1,6 @@
+; Strict boolean logic without implicit integer-to-bool coercion
+fn checkFlags () -> (bool, bool) =
+  let isReady : bool = true in
+  let hasError : bool = false in
+  ; Using integer 1 where bool is required is rejected statically
+  (isReady && !hasError, !isReady || hasError)

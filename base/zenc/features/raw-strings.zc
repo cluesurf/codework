@@ -1,0 +1,8 @@
+include <string.h>
+
+fn main() -> int {
+    let windows_path: string = r"C:\users\ada\notes.txt";
+    assert(strcmp(windows_path, "C:\\users\\ada\\notes.txt") == 0, "backslashes stay verbatim");
+    println "{windows_path}";
+    return 0;
+}

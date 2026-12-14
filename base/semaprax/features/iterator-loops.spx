@@ -1,0 +1,11 @@
+module loops.words;
+
+@id("loops.total_word_length")
+fn total_word_length() -> i64 {
+    let words = ["ant", "bear", "cat"];
+    let mut total: i64 = 0;
+    for word in words {
+        total = total + word.len();
+    }
+    total
+}

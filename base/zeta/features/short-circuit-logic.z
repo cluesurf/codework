@@ -1,0 +1,11 @@
+fn safe_divides(divisor: i64, dividend: i64) -> bool {
+    divisor != 0 && (dividend % divisor == 0)
+}
+
+fn demo() -> (bool, bool, i64) {
+    var probe_count: i64 = 0;
+    let probe_side_effect = || -> bool { probe_count += 1; true };
+    let div_ok = safe_divides(0, 10);
+    let or_ok = true || probe_side_effect();
+    (div_ok, or_ok, probe_count)
+}

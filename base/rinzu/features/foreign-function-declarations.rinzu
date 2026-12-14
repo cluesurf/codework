@@ -1,0 +1,8 @@
+extern "C" {
+    fn abs(value: Int32) -> Int32;
+}
+
+fn main() {
+    assert(abs(-42) == 42);
+    assert(abs(17) == 17);
+}

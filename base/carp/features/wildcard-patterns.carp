@@ -1,0 +1,9 @@
+; Wildcard _ discards unneeded fields in match patterns
+(deftype Triple (Tri [Int Int Int]))
+
+(defn middle [triple]
+  (match triple
+    (Triple.Tri _ y _) y))
+
+(defn main []
+  (IO.println &(Int.str (middle (Triple.Tri 10 20 30))))) ; 20

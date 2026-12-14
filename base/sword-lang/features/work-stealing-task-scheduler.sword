@@ -1,0 +1,21 @@
+import "std/io"
+
+func writeSquare(index int, mut slot []int) {
+    n := index + 1
+    slot[0] = n * n
+}
+
+func main() !int {
+    mut results := [16]int{}
+    scope {
+        for off, part in results[..].chunks(1) {
+            spawn writeSquare(off, part)
+        }
+    }
+    mut total := 0
+    for v in results {
+        total = total + v
+    }
+    try io.Printf("{}\n", total)
+    return 0
+}

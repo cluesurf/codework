@@ -1,0 +1,5 @@
+(let ((words (list "ant" "bear" "cat"))
+      (total 0))
+  (dolist (word words)
+    (setq total (+ total (string-length word))))
+  (echo total))

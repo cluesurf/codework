@@ -1,0 +1,8 @@
+(defun display-name (nickname)
+  (if (null? nickname)
+      "guest"
+      nickname))
+
+(let ((nickname nil))
+  (echo (display-name nickname))
+  (echo (display-name "Ada")))

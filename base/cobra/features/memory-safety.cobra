@@ -1,0 +1,13 @@
+class SafeBufferDemo
+    def sumSlice(values as IList<of int>) as int is shared
+        total = 0
+        for v in values
+            total += v
+        return total
+
+    test
+        owned = [10, 20, 30]
+        total = .sumSlice(owned[0:3])
+        owned.add(40)
+        assert total == 60
+        assert owned.count == 4

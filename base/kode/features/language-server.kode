@@ -1,0 +1,7 @@
+// Run `kode lsp` to expose hover types and go-to-definition for greet.
+pub fn greet(name: string) -> string {
+    return "Hello, ${name}!"
+}
+
+message = greet("Ada")
+print(message)

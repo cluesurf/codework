@@ -1,0 +1,8 @@
+let http_label code : Int -> String =
+    match code with
+    | 200 -> "ok"
+    | 404 -> "not found"
+    | 500 -> "server error"
+    | _ -> "other"
+
+(http_label 200, http_label 404, http_label 500, http_label 418)

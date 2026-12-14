@@ -1,0 +1,8 @@
+fun second_value(pair: (Int, Int)): Int {
+    let (_, second) = pair
+    second
+}
+
+fun main(_args: List<String>) {
+    println(second_value((10, 25)).string())
+}

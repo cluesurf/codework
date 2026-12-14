@@ -1,0 +1,26 @@
+-- Structural case matching over classified score tiers
+module body Grading is
+    union ScoreTier: Free is
+        case Perfect;
+        case Strong;
+        case Passing;
+        case Retry;
+    end;
+
+    function tierOf(score: Int32): ScoreTier is
+        if score = 100 then return Perfect();
+        else if score >= 80 then return Strong();
+        else if score >= 60 then return Passing();
+        else return Retry();
+        end if;
+    end;
+
+    function classifyScore(score: Int32): FixedArray[Nat8] is
+        case tierOf(score) of
+            when Perfect do return "perfect";
+            when Strong do return "strong";
+            when Passing do return "passing";
+            when Retry do return "retry";
+        end case;
+    end;
+end module body.

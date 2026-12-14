@@ -1,0 +1,16 @@
+define sumValues
+set [total v] to (0)
+set [index v] to (1)
+repeat (length of [values v])
+  change [total v] by (item (index) of [values v])
+  change [index v] by (1)
+end
+
+when green flag clicked
+delete all of [values v]
+add (10) to [values v]
+add (20) to [values v]
+add (30) to [values v]
+sumValues
+add (total) to [values v]
+say (join [sum=] (join (total) (join [, len=] (length of [values v]))))

@@ -1,0 +1,19 @@
+import {
+	fmt
+}
+
+type Book struct {
+	title string
+	pages int
+}
+
+const sicp Book = { title: 'SICP', pages: 657 }
+
+def FormatBook(book Book) (summary string) {
+	sprintf fmt.Sprintf
+	---
+	'%s (%d pages)' -> sprintf:tpl
+	:book.title -> sprintf:args[0]
+	:book.pages -> sprintf:args[1]
+	sprintf -> :summary
+}

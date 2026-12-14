@@ -1,0 +1,9 @@
+; Exhaustive structural match with range guards over integer scores
+fn classifyScore (score : i64) -> Arr u8 _ =
+  match score
+  | 100 => "perfect"
+  | s if s >= 80 && s <= 99 => "strong"
+  | s if s >= 60 && s <= 79 => "passing"
+  | _ => "retry"
+
+fn sampleGrade () -> Arr u8 _ = classifyScore(88)

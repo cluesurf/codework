@@ -1,0 +1,8 @@
+fn positive_ratio(numerator: f64, denominator: f64) -> f64
+  req denominator > 0.0
+  ens true
+  fx  panic
+{
+  assert!(denominator > 0.0);
+  numerator / denominator
+}

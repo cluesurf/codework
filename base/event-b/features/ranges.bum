@@ -1,0 +1,8 @@
+CONTEXT SteppedRange
+CONSTANTS evens
+AXIOMS
+  axm1: evens = { x · x ∈ 2‥10 ∧ x mod 2 = 0 ∣ x }
+THEOREMS
+  thm1: evens = {2, 4, 6, 8, 10}
+  thm2: 2 + 4 + 6 + 8 + 10 = 30
+END

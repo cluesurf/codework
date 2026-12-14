@@ -1,0 +1,13 @@
+module name_format
+  targets server
+  trust none
+
+export fn normalize_name(s: String) -> String
+  intent "Trim whitespace without any ambient clock, filesystem, or env access"
+  requires none
+  ensures none
+  effects none
+{
+  // Exact effect checking blocks any hidden I/O primitive in an `effects none` body
+  return s.trim();
+}

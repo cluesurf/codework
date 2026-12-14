@@ -1,0 +1,13 @@
+module Nominal
+  record Account(int:Id)
+  record Customer(int:Id)
+
+  func CloseAccount public (Account:account) -> int
+    !
+    return account.Id
+
+  func Demo public () -> int
+    !
+    let acct = Account(1)
+    // CloseAccount(Customer(1)) is rejected because Account and Customer are distinct nominal types
+    return CloseAccount(acct)

@@ -1,0 +1,7 @@
+*A middle
+middle(triple) ==
+  let <_, y, _> = triple in y
+
+*T middle_eval
+⊢ ∀x:ℤ. ∀y:ℤ. ∀z:ℤ. middle(<x, y, z>) = y ∈ ℤ
+BY Reduce THEN Auto

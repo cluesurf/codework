@@ -1,0 +1,24 @@
+class Node
+    var _label as String
+    var _next as Node?
+
+    cue init(label as String)
+        base.init
+        _label = label
+
+    pro next from var
+    get label from var
+
+class GcDemo
+    def makeOrphanCycle as WeakReference is shared
+        orphanA, orphanB = Node('orphanA'), Node('orphanB')
+        orphanA.next, orphanB.next = orphanB, orphanA
+        return WeakReference(orphanA)
+
+    test
+        head, middle, tail = Node('head'), Node('middle'), Node('tail')
+        head.next, middle.next = middle, tail
+        weakOrphan = .makeOrphanCycle
+        GC.collect
+        assert head.next.next.label == 'tail'
+        assert not weakOrphan.isAlive

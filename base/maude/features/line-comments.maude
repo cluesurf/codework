@@ -1,0 +1,9 @@
+fmod DOUBLE-VALUE is
+  protecting INT .
+  --- Returns twice the given integer input.
+  op doubleValue : Int -> Int .
+  var N : Int .
+  eq doubleValue(N) = 2 * N . --- multiply input by 2
+endfm
+
+red doubleValue(21) .

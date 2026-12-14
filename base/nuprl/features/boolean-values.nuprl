@@ -1,0 +1,10 @@
+*A bool_checks
+bool_checks ==
+  let isReady = tt in
+  let hasError = ff in
+  <isReady ∧b (¬b hasError), (¬b isReady) ∨b hasError>
+
+*T bool_checks_wf
+⊢ bool_checks ∈ 𝔹 × 𝔹
+BY Auto
+(* Using an integer like 1 where 𝔹 is required fails typechecking *)

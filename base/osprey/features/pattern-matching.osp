@@ -1,0 +1,13 @@
+fn classifyScore(score: int) -> string = match score {
+    100 => "perfect"
+    80..99 => "strong"
+    60..79 => "passing"
+    _ => "retry"
+}
+
+test("match classifies score bands", fn() => {
+    expect(classifyScore(100), "perfect")
+    expect(classifyScore(88), "strong")
+    expect(classifyScore(65), "passing")
+    expect(classifyScore(42), "retry")
+})

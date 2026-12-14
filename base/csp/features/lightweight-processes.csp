@@ -1,0 +1,8 @@
+channel res : Int
+channel sum : Int
+
+WORKER_A = res!(6 * 7) -> SKIP
+WORKER_B = res!(3 * 5) -> SKIP
+PARENT = res?a -> res?b -> sum!(a + b) -> SKIP
+
+SYSTEM = (WORKER_A ||| WORKER_B) [| {| res |} |] PARENT

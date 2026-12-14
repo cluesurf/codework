@@ -1,0 +1,18 @@
+дія parsePositive(text)
+  value = число(text)
+  якщо value <= 0
+    впасти "Очікувалося додатне число"
+  кінець
+  вернути value
+кінець
+
+дія safeParse(text)
+  спробувати
+    вернути parsePositive(text)
+  зловити помилка
+    вернути 0
+  кінець
+кінець
+
+друк(safeParse("-4"))
+друк(safeParse("12"))

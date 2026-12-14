@@ -1,0 +1,15 @@
+module properties version "1.0.0";
+
+function reverse(xs: Array<Int>) returns Array<Int> {
+    let mutable out: Array<Int> = [];
+    let mutable i: Int = xs.length() - 1;
+    while i >= 0 {
+        out.push(xs[i]);
+        i = i - 1;
+    }
+    return out;
+}
+
+property "reverse twice is identity" (xs: Array<Int>) {
+    assert(reverse(reverse(xs)) == xs);
+}

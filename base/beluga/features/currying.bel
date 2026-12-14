@@ -1,0 +1,15 @@
+LF nat : type = | z : nat | s : nat -> nat;
+
+rec add : [ |- nat] -> [ |- nat] -> [ |- nat] =
+fn x, y => case x of
+  | [ |- z] => y
+  | [ |- s N] => let [ |- R] = add [ |- N] y in [ |- s R];
+
+rec multiply : [ |- nat] -> [ |- nat] -> [ |- nat] =
+fn a => fn b => case a of
+  | [ |- z] => [ |- z]
+  | [ |- s N] => add b (multiply [ |- N] b);
+
+rec doubled : [ |- nat] =
+  let double = multiply [ |- s (s z)] in
+  double [ |- s (s (s z))];

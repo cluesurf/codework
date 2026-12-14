@@ -1,0 +1,7 @@
+const MAX_RETRIES: i64 = 3;
+
+fn total_attempts(extra: i64) -> i64 {
+    MAX_RETRIES + extra
+}
+
+let attempts = total_attempts(2); // 5

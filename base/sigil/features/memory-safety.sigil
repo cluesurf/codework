@@ -1,0 +1,22 @@
+fn sum_slice(values: &List<Int>) -> Int
+  intent "Sum an immutably borrowed list without taking ownership"
+  requires none
+  ensures none
+  effects none
+{
+  let mut total = 0;
+  for v in values { total = total + v; }
+  return total;
+}
+
+fn borrow_then_mutate() -> Int
+  intent "Borrow immutably, then mutate owned storage after borrow ends"
+  requires none
+  ensures result == 10
+  effects none
+{
+  let mut nums = [1, 2, 3];
+  let before = sum_slice(&nums);
+  nums.push(4);
+  return before + nums[3];
+}

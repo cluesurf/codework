@@ -1,0 +1,8 @@
+effect Console {
+    writeLine: fn(string) -> Unit
+}
+
+fn main() -> int with Console {
+    perform Console.writeLine("ready")
+    0
+}

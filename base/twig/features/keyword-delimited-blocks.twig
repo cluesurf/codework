@@ -1,0 +1,13 @@
+{% macro classifySign(n) %}
+  {%- if n > 0 -%}
+    positive
+  {%- elseif n < 0 -%}
+    negative
+  {%- else -%}
+    zero
+  {%- endif -%}
+{% endmacro %}
+
+{{ _self.classifySign(4) }}
+{{ _self.classifySign(-2) }}
+{{ _self.classifySign(0) }}

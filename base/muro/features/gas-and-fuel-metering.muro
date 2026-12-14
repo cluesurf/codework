@@ -1,0 +1,10 @@
+-- Run checker/evaluator with deterministic fuel budget:
+-- mix muro.check --fuel 500 spin.muro
+def spin : run (n : Nat) -> Nat :=
+  fun (n : Nat) =>
+    match n returning Nat with
+      | zero => zero
+      | succ k => spin k
+
+def within-budget : evidence {spin 5 == zero : Nat} := refl
+-- Evaluating `spin 100000` under `--fuel 500` halts cleanly with fuel exhaustion.

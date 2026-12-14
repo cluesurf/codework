@@ -1,0 +1,17 @@
+enum Shape {
+    Circle(Float),
+    Rectangle(Float, Float),
+}
+
+fn area(shape: Shape) -> Float {
+    return match shape {
+        Shape::Circle(radius) => 3.141592653589793 * radius * radius,
+        Shape::Rectangle(width, height) => width * height,
+    };
+}
+
+fn main() {
+    let c = area(Shape::Circle(2.0));        // 12.56637
+    let r = area(Shape::Rectangle(3.0, 4.0)); // 12.0
+    println(to_string(c) + " " + to_string(r));
+}

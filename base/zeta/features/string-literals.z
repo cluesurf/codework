@@ -1,0 +1,4 @@
+fn check_greeting() -> bool {
+    let greeting = "Hello, \"world\"\n";
+    greeting.ends_with("\n") && greeting.contains("\"world\"")
+}

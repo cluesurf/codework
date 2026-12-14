@@ -1,0 +1,4 @@
+{# Executed inside jinja2.sandbox.SandboxedEnvironment blocking unsafe I/O and internals #}
+{% set config = read_config("./config.json") %}
+Config: {{ config.name }}
+{# Restricted network calls or private attribute access raise jinja2.exceptions.SecurityError #}

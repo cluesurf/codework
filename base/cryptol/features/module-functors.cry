@@ -1,0 +1,15 @@
+interface module Step where
+  delta : Integer
+
+module StepFive : Step where
+  delta = 5
+
+module MakeCounter where
+  import interface Step
+  increment : Integer -> Integer
+  increment n = n + delta
+
+module CounterApp where
+  import module MakeCounter { StepFive } as CounterFive
+  result : Integer
+  result = CounterFive::increment 10

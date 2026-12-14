@@ -1,0 +1,13 @@
+fn first_even(nums: &List<Int>) -> Int
+  intent "Return the first even number immediately or -1 if none exists"
+  requires none
+  ensures none
+  effects none
+{
+  for n in nums {
+    if n % 2 == 0 {
+      return n;
+    }
+  }
+  return -1;
+}

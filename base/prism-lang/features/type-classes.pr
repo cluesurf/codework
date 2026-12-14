@@ -1,0 +1,14 @@
+class Printable(a)
+  fn render(x : a) : String
+
+instance printableInt : Printable(Int)
+  fn render(x) = show_int(x)
+
+instance printableBool : Printable(Bool)
+  fn render(x) = if x then "true" else "false"
+
+fn format_pair(a : t, b : u) : String given Printable(t), Printable(u) =
+  "{render(a)}:{render(b)}"
+
+fn main() : Unit =
+  println(format_pair(42, true))

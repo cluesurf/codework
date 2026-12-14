@@ -1,0 +1,9 @@
+data Shape : spec Type :=
+  | circle (r : Float) : Shape
+  | rect (w : Float) (h : Float) : Shape
+
+def area : run (shape : Shape) -> Float :=
+  fun (shape : Shape) =>
+    match shape returning Float with
+      | circle r => 3.1415925 * r * r
+      | rect w h => w * h

@@ -1,0 +1,19 @@
+Begin
+   Class Generator;
+   Begin
+      Text Current;
+      Procedure EmitTwo;
+      Begin
+         Current :- Copy("first"); Detach;
+         Current :- Copy("second"); Detach;
+      End;
+      Detach;
+      EmitTwo;
+      Current :- Copy("done");
+   End;
+
+   Ref(Generator) G; G :- New Generator;
+   Call(G); OutText(G.Current); OutImage;
+   Call(G); OutText(G.Current); OutImage;
+   Call(G); OutText(G.Current); OutImage;
+End;

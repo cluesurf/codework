@@ -1,0 +1,14 @@
+module LocalTypes
+
+fn sum_doubled() -> i64 {
+    // Vow deduces expression types from literals while keeping local bindings explicit.
+    let items = [1, 2, 3];
+    let mut total = 0;
+    let mut i = 0;
+    while i < 3 {
+        let doubled = items[i] * 2;
+        total = total + doubled;
+        i = i + 1;
+    }
+    total
+}

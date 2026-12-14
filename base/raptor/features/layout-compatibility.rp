@@ -1,0 +1,12 @@
+struct PacketHeader :repr(C) {
+    uint8  tag;
+    uint8  flags;
+    uint16 length;
+}
+
+TEST "c-abi packet header layout" {
+    is(sizeof(PacketHeader), 4, "byte size is 4");
+    is(offsetof(PacketHeader, "tag"), 0, "tag offset 0");
+    is(offsetof(PacketHeader, "flags"), 1, "flags offset 1");
+    is(offsetof(PacketHeader, "length"), 2, "length offset 2");
+}

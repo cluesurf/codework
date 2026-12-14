@@ -1,0 +1,8 @@
+pub fn first_even(nums: List[I32]) -> I32 {
+  for n in nums.iter() {
+    if n % 2 == 0 {
+      return n;
+    }
+  }
+  -1
+}

@@ -1,0 +1,7 @@
+fn middle(triple: (int, int, int)) -> int:
+    match triple:
+        case (_, y, _):
+            return y
+
+fn main():
+    println(middle((10, 20, 30)))  # 20

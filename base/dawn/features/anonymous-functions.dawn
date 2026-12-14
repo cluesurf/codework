@@ -1,0 +1,7 @@
+pub fn makeAdder(step: Int) -> (Int) -> Int =
+  x => x + step
+
+pub fn main() -> Unit !io = {
+  let addFive = makeAdder(5)
+  println("${addFive(7)}")
+}

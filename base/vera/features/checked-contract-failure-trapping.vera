@@ -1,0 +1,16 @@
+public fn read_element(@Array<Int>, @Int -> @Int)
+  requires(@Int.0 >= 0 && @Int.0 < array_length(@Array<Int>.0))
+  ensures(true)
+  effects(pure)
+{
+  array_get(@Array<Int>.0, @Int.0)
+}
+
+public fn demo(@Unit -> @Int)
+  requires(true)
+  ensures(true)
+  effects(pure)
+{
+  -- Index 1 succeeds; calling read_element([10, 20, 30], 5) fails verification or traps.
+  read_element([10, 20, 30], 1)
+}

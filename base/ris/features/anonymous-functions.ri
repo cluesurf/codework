@@ -1,0 +1,7 @@
+# Closure captures step from its enclosing scope
+def make_adder(step: Int64) -> (Int64 -> Int64)
+  ->(x: Int64) { x + step }
+end
+
+add_five = make_adder(5)
+result = add_five.call(7)

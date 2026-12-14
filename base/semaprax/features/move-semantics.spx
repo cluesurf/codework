@@ -1,0 +1,14 @@
+module memory.moves;
+
+@id("memory.consume")
+fn consume(text: String) -> i64 {
+    text.len()
+}
+
+@id("memory.transfer")
+fn transfer() -> i64 {
+    let buffer: String = "owned heap text";
+    let size = consume(buffer);
+    // Reading `buffer` here is rejected because ownership moved into `consume`.
+    size
+}

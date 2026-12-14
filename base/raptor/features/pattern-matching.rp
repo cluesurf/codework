@@ -1,0 +1,13 @@
+sub classify_score($score) {
+    given ($score) {
+        when 100     { return "perfect"; }
+        when 80..99  { return "strong"; }
+        when 60..79  { return "passing"; }
+        default      { return "retry"; }
+    }
+}
+
+say classify_score(100);
+say classify_score(88);
+say classify_score(65);
+say classify_score(42);

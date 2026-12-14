@@ -1,0 +1,11 @@
+isqrt(n) =
+  let
+    step(k) = if (k + 1) * (k + 1) > n then k else step(k + 1)
+  within step(0)
+
+hypotenuse(width, height) =
+  let
+    square(value) = value * value
+  within isqrt(square(width) + square(height))
+
+result = hypotenuse(3, 4)

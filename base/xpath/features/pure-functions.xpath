@@ -1,0 +1,5 @@
+(: XPath functions are referentially transparent with no console or global mutation :)
+let $squareSum := function($a as xs:integer, $b as xs:integer) as xs:integer {
+  $a * $a + $b * $b
+}
+return ($squareSum(3, 4), $squareSum(3, 4) eq $squareSum(3, 4))

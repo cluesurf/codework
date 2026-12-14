@@ -1,0 +1,12 @@
+Chapter: ShortCircuit
+
+  safe-divides : Integer -> Integer -> Boolean
+  safe-divides (divisor) (dividend) =
+    divisor != 0 and (dividend % divisor == 0)
+
+  check-zero : Boolean = safe-divides 0 10
+
+  skip-probe : [State Integer] Boolean =
+    act
+      let skipped = true or (modify (\c -> c + 1) then true)
+      skipped

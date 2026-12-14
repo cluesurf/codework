@@ -1,0 +1,10 @@
+package demo;
+
+public class Counter {
+    public static void main(String[] args) {
+        int counter = 5;
+        int before = counter++;
+        int after = ++counter;
+        System.out.println(before + ", " + after + ", " + counter); // 5, 7, 7
+    }
+}

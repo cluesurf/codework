@@ -1,0 +1,11 @@
+fmod ROLE-CHECK is
+  protecting SET{String} .
+  op allowedRoles : -> Set{String} .
+  op isAllowedRole : String -> Bool .
+  var Role : String .
+  eq allowedRoles = ("admin", "editor", "viewer") .
+  eq isAllowedRole(Role) = Role in allowedRoles .
+endfm
+
+red isAllowedRole("editor") .
+red isAllowedRole("guest") .

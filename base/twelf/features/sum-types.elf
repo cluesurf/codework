@@ -1,0 +1,14 @@
+%use equality/rationals.
+
+shape : type.
+circle : rational -> shape.
+rectangle : rational -> rational -> shape.
+
+pi : rational = 314159/100000.
+
+area : shape -> rational -> type.
+area/circle : area (circle R) (pi * R * R).
+area/rect : area (rectangle W H) (W * H).
+
+%query 1 * (area (circle 2) CircleArea).
+%query 1 * (area (rectangle 3 4) RectArea).

@@ -1,0 +1,10 @@
+// Double scales an integer input by two.
+// @param n The input integer message.
+// @return res The doubled integer value (Double(6) -> 12).
+pub def Double(n int) (res int) {
+	mul Mul<int>
+	---
+	:n -> mul:left
+	2 -> mul:right
+	mul -> :res
+}

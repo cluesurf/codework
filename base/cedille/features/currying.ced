@@ -1,0 +1,11 @@
+module currying.
+
+import nat.
+
+multiply : Nat ➔ Nat ➔ Nat
+  = λ a . λ b . mult a b.
+
+double : Nat ➔ Nat = multiply n2.
+result : Nat = double n9.
+
+check : { result ≃ n18 } = β.

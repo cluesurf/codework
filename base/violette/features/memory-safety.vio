@@ -1,0 +1,14 @@
+func sum_slice(values: &[Int]) -> Int {
+    let mut total = 0
+    for v in values {
+        total = total + v
+    }
+    return total
+}
+
+func main() {
+    let mut nums = [10, 20, 30]
+    let s = sum_slice(&nums)
+    nums.push(40)
+    println(s)
+}

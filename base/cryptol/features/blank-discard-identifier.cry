@@ -1,0 +1,7 @@
+module Discard where
+
+secondValue : {a, b} (a, b) -> b
+secondValue (_, y) = y
+
+result : Integer
+result = secondValue ("Ada", 42)

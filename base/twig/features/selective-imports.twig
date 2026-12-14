@@ -1,0 +1,5 @@
+{% from 'stats.html.twig' import min, max %}
+
+{# Only min and max are bound here; referencing abs raises an unknown macro error #}
+{{ min(3, 7) }}
+{{ max(3, 7) }}

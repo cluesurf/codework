@@ -1,0 +1,11 @@
+pub fn sum_positive() -> I32 {
+  let items = [3, -1, 4, -2, 5];
+  let total = 0;
+  for item in items.iter() {
+    if item < 0 {
+      continue;
+    }
+    total += item;
+  }
+  total // 12
+}

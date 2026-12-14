@@ -1,0 +1,12 @@
+module ports version "1.0.0";
+
+function parsePort(text: String) returns Result<Int, String> {
+    return match parse_int(text) {
+        Ok(port) => if port >= 1 && port <= 65535 {
+            Ok(port)
+        } else {
+            Err("port out of range")
+        },
+        Err(message) => Err(message)
+    };
+}

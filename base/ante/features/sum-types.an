@@ -1,0 +1,12 @@
+type Shape =
+    | Circle F64
+    | Rectangle F64 F64
+
+area (shape: Shape) : F64 =
+    match shape
+    | Circle r -> 3.141592653589793 * r * r
+    | Rectangle w h -> w * h
+
+main () =
+    print (area (Circle 2.0))
+    print (area (Rectangle 3.0 4.0))

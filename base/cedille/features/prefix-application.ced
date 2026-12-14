@@ -1,0 +1,14 @@
+module prefixApplication.
+
+import nat.
+
+computeScaled : Nat ➔ Nat ➔ Nat ➔ Nat
+  = λ a . λ b . λ c .
+    mult (add a b) c.
+
+three : Nat = succ (succ (succ zero)).
+four  : Nat = succ three.
+five  : Nat = succ four.
+
+-- Prefix application mult (add 3 4) 5 evaluates to 35.
+result : Nat = computeScaled three four five.

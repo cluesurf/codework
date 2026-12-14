@@ -1,0 +1,13 @@
+let { show } = import! std.show
+let { ? } = import! std.int
+
+type Book = {
+    title : String,
+    pages : Int,
+}
+
+let summary book : Book -> String =
+    book.title <> " (" <> show book.pages <> " pages)"
+
+let sicp : Book = { title = "SICP", pages = 657 }
+summary sicp

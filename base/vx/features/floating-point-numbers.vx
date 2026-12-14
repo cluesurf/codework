@@ -1,0 +1,13 @@
+fn circle_area(radius: f64) -> f64 {
+  return 3.141592653589793 * radius * radius;
+}
+
+fn main() -> i32 {
+  let area = circle_area(2.5);
+  let inf = 1.0 / 0.0;
+  let nan = 0.0 / 0.0;
+  print(area);       // 19.634954084936208
+  print(inf);        // inf
+  print(nan != nan); // true
+  return 0;
+}

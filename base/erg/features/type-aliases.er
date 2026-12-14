@@ -1,0 +1,6 @@
+Point2D = (Float, Float)
+
+manhattan(p: Point2D): Float =
+    abs(p.0) + abs(p.1)
+
+assert manhattan((3.0, 4.0)) == 7.0

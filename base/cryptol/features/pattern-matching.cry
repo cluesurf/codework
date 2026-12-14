@@ -1,0 +1,18 @@
+module PatternMatching where
+
+enum Tier = Perfect | Strong | Passing | Retry
+
+scoreTier : Integer -> Tier
+scoreTier score =
+  if score == 100 then Perfect
+  else if score >= 80 then Strong
+  else if score >= 60 then Passing
+  else Retry
+
+classifyScore : Integer -> [7][8]
+classifyScore score =
+  case scoreTier score of
+    Perfect -> "perfect"
+    Strong  -> "strong "
+    Passing -> "passing"
+    Retry   -> "retry  "

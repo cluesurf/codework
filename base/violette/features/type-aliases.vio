@@ -1,0 +1,10 @@
+type Point2D = (Float64, Float64)
+
+func manhattan(p: Point2D) -> Float64 {
+    return p.0 + p.1
+}
+
+func main() {
+    let origin_step = (3.0, 4.0)
+    println(manhattan(origin_step))
+}

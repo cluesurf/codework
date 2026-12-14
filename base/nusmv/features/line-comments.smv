@@ -1,0 +1,11 @@
+-- Double an integer input signal
+MODULE doubleValue(n)
+DEFINE
+  value := 2 * n; -- multiply n by 2
+
+MODULE main
+VAR
+  n : 0..30;
+  doubled : doubleValue(n);
+INIT n = 21;
+INVARSPEC n = 21 -> doubled.value = 42

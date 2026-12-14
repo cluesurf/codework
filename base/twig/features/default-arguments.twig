@@ -1,0 +1,6 @@
+{% macro greet(name, punctuation = '!') %}
+  {{- 'Hello, ' ~ name ~ punctuation -}}
+{% endmacro %}
+
+{{ _self.greet('Ada') }}
+{{ _self.greet('Ada', '?') }}

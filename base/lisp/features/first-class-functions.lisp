@@ -1,0 +1,5 @@
+(let ((ops (list (lambda (x) (+ x 1))
+                 (lambda (x) (* x x))))
+      (value 3))
+  (dolist (fn ops value)
+    (setf value (funcall fn value))))

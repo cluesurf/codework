@@ -1,0 +1,15 @@
+module division version "1.0.0";
+
+function safe_div(a: Int, b: Int) returns Int
+    requires b != 0
+    ensures result == a / b
+{
+    return a / b;
+}
+
+function guardedDivide(a: Int, b: Int) returns Int {
+    if b != 0 {
+        return safe_div(a, b);
+    }
+    return 0;
+}

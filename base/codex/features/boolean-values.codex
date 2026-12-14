@@ -1,0 +1,9 @@
+Chapter: Booleans
+
+Strict typing rejects using integer 1 where a Boolean is required.
+
+  is-ready : Boolean = true
+  has-error : Boolean = false
+
+  can-run : Boolean = is-ready and not has-error
+  blocked : Boolean = not is-ready or has-error

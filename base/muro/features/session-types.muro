@@ -1,0 +1,12 @@
+session client-proto := send Int (recv String end)
+session server-proto := recv Int (send String end)
+
+conform client : client-proto :=
+  put 42
+  get (reply : String) done
+
+conform server : server-proto :=
+  get (n : Int)
+  put "ok" done
+
+meet free : server with client buffer 1

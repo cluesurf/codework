@@ -1,0 +1,9 @@
+BEGIN
+  PRIO DESCRIBE = 6;
+  OP DESCRIBE = (INT value) STRING: "int: " + whole(value, 0);
+  OP DESCRIBE = (STRING value) STRING: "text: " + value;
+  OP DESCRIBE = (INT first, second) STRING: "pair: " + whole(first + second, 0);
+  print((DESCRIBE 42, newline));
+  print((DESCRIBE "algol", newline));
+  print((3 DESCRIBE 4, newline))
+END

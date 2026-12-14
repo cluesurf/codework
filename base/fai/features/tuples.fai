@@ -1,0 +1,10 @@
+module History
+
+public pioneer : (String, Int)
+let pioneer = ("Ada", 1843)
+
+public describePioneer : Unit -> String
+let describePioneer () =
+  let (name, year) = pioneer
+  name ++ " (" ++ Int.toString year ++ ")"
+example: describePioneer () = "Ada (1843)"

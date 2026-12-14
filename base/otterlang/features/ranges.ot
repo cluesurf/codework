@@ -1,0 +1,8 @@
+fn sum_even_range() -> int:
+    let mut total = 0
+    for n in (2..=10).step_by(2):
+        total += n
+    return total
+
+fn main():
+    println(sum_even_range())  # 30

@@ -1,0 +1,7 @@
+fn append_value(list: &mut [i32], value: i32):
+    list.push(value)
+
+fn main():
+    let mut nums = [1, 2, 3]
+    append_value(&mut nums, 9)
+    print(nums)

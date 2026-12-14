@@ -1,0 +1,11 @@
+module library {
+    struct Book {
+        title: Text
+        pages: i64
+    }
+
+    pub fn summary() -> Text {
+        let book = Book { title: "SICP", pages: 657 }
+        return book.title + " (" + book.pages.to_text() + " pages)"
+    }
+}

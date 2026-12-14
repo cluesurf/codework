@@ -1,0 +1,13 @@
+// Built-in manifest in vow.toml compiled via `vowc build --bin greet-cli`:
+//   [package]
+//   name = "greet-cli"
+//   version = "0.1.0"
+//   [[bin]]
+//   name = "greet-cli"
+//   entry = "src/main.vow"
+module GreetCli
+
+fn main() -> i32 [io] {
+    print_str("greet-cli ready");
+    0
+}

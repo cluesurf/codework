@@ -1,0 +1,16 @@
+extern pure try_parse_int: str -> Option int = _pyfun_int.try_parse
+
+let pure parsePort raw =
+  match try_parse_int raw:
+    case Some p if p >= 1 && p <= 65535: Ok p
+    case _: Err f"invalid port: {raw}"
+
+let pure checkPrivileged port =
+  if port < 1024: Err "privileged port"
+  else: Ok port
+
+let pure validatePort raw =
+  parsePort raw |> Result.and_then checkPrivileged
+
+print (validatePort "8080")
+print (validatePort "80")

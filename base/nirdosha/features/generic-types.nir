@@ -1,0 +1,13 @@
+fn first_or_default<T>(items: Vec(T), fallback: T) -> T effect(pure) {
+    if vec_len(items) == 0 {
+        return fallback
+    }
+    return items[0]
+}
+
+fn main() {
+    let first_num: i64 = first_or_default([10, 20], 0)
+    let empty_words: Vec(str) = vec_new()
+    let first_word: str = first_or_default(empty_words, "none")
+    print(format_str("{} {}", first_num, first_word)) // 10 none
+}

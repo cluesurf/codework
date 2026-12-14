@@ -1,0 +1,8 @@
+// Sass treats hyphens and underscores as identical in identifiers.
+$user_id: 7
+
+@function get_user_id()
+  @return $user-id
+
+.profile
+  --user-id: #{get-user-id()}

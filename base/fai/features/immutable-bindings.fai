@@ -1,0 +1,9 @@
+module Config
+
+public port : Int
+let port = 8080
+
+public nextPort : Int
+let nextPort = port + 1
+// port = 9090 rejected statically: bindings cannot be reassigned
+example: nextPort = 8081

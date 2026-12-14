@@ -1,0 +1,16 @@
+fn sum_slice(values: &Vec(i64)) -> i64 effect(pure) {
+    let mut total: i64 = 0
+    let mut index: i64 = 0
+    while index < vec_len(values) {
+        total = total + values[index]
+        index = index + 1
+    }
+    return total
+}
+
+fn main() {
+    let mut data: box Vec(i64) = box [10, 20, 30]
+    let before: i64 = sum_slice(&data)
+    vec_push(data, 40)
+    print(format_str("{} {}", before, sum_slice(&data))) // 60 100
+}

@@ -1,0 +1,9 @@
+fmod INFIX-DIVIDES is
+  protecting INT .
+  op _divides_ : Int Int -> Bool .
+  vars A B : Int .
+  eq A divides B = (B rem A) == 0 .
+endfm
+
+red 3 divides 12 .
+red 5 divides 12 .

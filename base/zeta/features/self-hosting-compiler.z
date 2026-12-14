@@ -1,0 +1,6 @@
+// Stage-1 -> Stage-2 -> Stage-3 fixpoint bootstrap commands:
+//   zetac-stage1 build src/compiler/main.z -o zetac-stage2
+//   ./zetac-stage2 build src/compiler/main.z -o zetac-stage3
+fn verify_fixpoint(stage2_digest: str, stage3_digest: str) -> bool {
+    stage2_digest == stage3_digest
+}

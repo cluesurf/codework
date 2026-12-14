@@ -1,0 +1,8 @@
+fun classifyScore(score: Int): String {
+  score match {
+  | 100 -> "perfect"
+  | n if (n >= 80 && n <= 99) -> "strong"
+  | n if (n >= 60 && n <= 79) -> "passing"
+  | _ -> "retry"
+  }
+}

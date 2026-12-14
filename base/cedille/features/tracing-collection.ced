@@ -1,0 +1,14 @@
+module tracingCollection.
+
+data Chain : ★
+  = tailNode : Chain
+  | linkNode : Chain ➔ Chain.
+
+-- Reachable chain stays live across tracing GC passes.
+tail   : Chain = tailNode.
+middle : Chain = linkNode tail.
+head   : Chain = linkNode middle.
+
+-- Unreachable cyclic or orphan structures are reclaimed automatically.
+keepHead : ∀ A : ★ . A ➔ Chain
+  = Λ A . λ _ . head.

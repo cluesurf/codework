@@ -1,0 +1,16 @@
+type MockLock:
+    name: String
+
+impl Drop for MockLock:
+    fn drop(mut self):
+        print("released")
+
+fn acquire_lock(name: String) -> MockLock:
+    print("acquired")
+    MockLock(name: name)
+
+fn run_guarded(fail: bool) -> Result[String, String]:
+    with acquire_lock("db") as lock:
+        if fail:
+            return Err("aborted")
+        Ok(lock.name)

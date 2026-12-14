@@ -1,0 +1,6 @@
+fn middle(triple: (i32, i32, i32)) -> i32:
+    match triple:
+        (_, y, _) => y
+
+fn main():
+    print(middle((10, 20, 30)))

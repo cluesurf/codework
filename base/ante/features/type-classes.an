@@ -1,0 +1,14 @@
+trait Printable a with
+    render: a -> String
+
+impl Printable I32 with
+    render x = show x
+
+impl Printable Bool with
+    render b = if b then "true" else "false"
+
+format_pair (a: t) (b: u) : String given Printable t, Printable u =
+    "${render a}, ${render b}"
+
+main () =
+    print (format_pair 42 true)

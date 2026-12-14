@@ -1,0 +1,9 @@
+let pure blockScopeDemo () =
+  let total = 10
+  let innerTotal =
+    let total = 25
+    total
+  (innerTotal, total)
+
+let (innerVal, outerVal) = blockScopeDemo ()
+print f"({innerVal}, {outerVal})"

@@ -1,0 +1,8 @@
+// Compile directly to a standalone native binary:
+// fai build main.fai -o hello && ./hello
+module Main
+
+public main : Unit -> Int / { Console }
+let main () =
+  Console.println "Hello, Ada!"
+  0

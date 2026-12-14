@@ -1,0 +1,17 @@
+namespace csv {
+  fn format(x: &str) -> String {
+    return x + ",ok";
+  }
+}
+
+namespace tsv {
+  fn format(x: &str) -> String {
+    return x + "\tok";
+  }
+}
+
+fn main() -> i32 {
+  print(csv::format("row"));
+  print(tsv::format("row"));
+  return 0;
+}

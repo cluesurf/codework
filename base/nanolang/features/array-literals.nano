@@ -1,0 +1,9 @@
+fn primeSummary() -> (int, int, int) {
+  let primes: array<int> = [2, 3, 5, 7, 11]
+  let count: int = (array_length primes)
+  return (count, (at primes 0), (at primes (- count 1)))
+}
+
+shadow primeSummary {
+  assert (== (primeSummary) (5, 2, 11))
+}

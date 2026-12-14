@@ -1,0 +1,17 @@
+MODULE CallByRef;
+IMPORT Out;
+
+PROCEDURE SwapValues(VAR left, right: INTEGER);
+VAR saved: INTEGER;
+BEGIN
+  saved := left;
+  left := right;
+  right := saved
+END SwapValues;
+
+VAR alpha, beta: INTEGER;
+BEGIN
+  alpha := 10; beta := 25;
+  SwapValues(alpha, beta);
+  Out.Int(alpha, 0); Out.Char(' '); Out.Int(beta, 0); Out.Ln
+END CallByRef.

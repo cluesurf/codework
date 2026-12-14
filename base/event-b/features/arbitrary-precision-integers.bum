@@ -1,0 +1,11 @@
+CONTEXT ArbitraryIntegers
+CONSTANTS bigPow fact
+AXIOMS
+  axm1: bigPow = 2 ^ 100
+  axm2: fact ∈ ℕ → ℕ1
+  axm3: fact(0) = 1
+  axm4: ∀ n · n ∈ ℕ1 ⇒ fact(n) = n * fact(n - 1)
+THEOREMS
+  thm1: bigPow > 0
+  thm2: fact(30) > bigPow
+END

@@ -1,0 +1,13 @@
+module library.book;
+
+@id("library.book")
+record Book {
+    @id("library.book.title") title: String,
+    @id("library.book.pages") pages: i64,
+}
+
+@id("library.summary")
+fn summary() -> String {
+    let book = Book { title: "SICP", pages: 657 };
+    book.title + " (" + i64::to_string(book.pages) + " pages)"
+}

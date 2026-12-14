@@ -1,0 +1,6 @@
+func formatStatus(name: string, unreadCount: int): string {
+  "Hello, ${name} (${unreadCount} unread)"
+}
+
+var message = formatStatus("Ada", 3)
+println(message) // Hello, Ada (3 unread)

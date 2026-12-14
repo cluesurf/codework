@@ -1,0 +1,11 @@
+LF value : type =
+  | v0 : value
+  | v42 : value;
+
+rec active_value : [ |- value] =
+  %{
+    disabled outer expression:
+    %{ nested inner disabled expression: [ |- v0] }%
+    [ |- v0]
+  }%
+  [ |- v42];

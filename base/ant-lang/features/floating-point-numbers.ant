@@ -1,0 +1,10 @@
+func circleArea(radius: float64): float64 {
+  3.141592653589793 * radius * radius
+}
+
+var area = circleArea(2.5)
+var overflow = 1.0 / 0.0
+var indeterminate = 0.0 / 0.0
+
+println(area)                         // 19.634954084936208
+println("inf=${overflow} nanSelfNeq=${indeterminate != indeterminate}")

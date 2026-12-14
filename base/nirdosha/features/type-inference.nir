@@ -1,0 +1,13 @@
+fn sum_doubled() -> i64 effect(pure) {
+    let nums = [1, 2, 3]
+    let mut total = 0
+    for item in nums {
+        let doubled = item * 2
+        total = total + doubled
+    }
+    return total
+}
+
+fn main() {
+    print(sum_doubled()) // 12
+}

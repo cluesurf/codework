@@ -1,0 +1,13 @@
+use std::str::FromStr;
+
+grammar;
+
+pub Middle: i32 = {
+    "(" <a:Num> "," <b:Num> "," <c:Num> ")" => {
+        let triple = (a, b, c);
+        let (_, y, _) = triple;
+        y
+    },
+};
+
+Num: i32 = r"-?[0-9]+" => i32::from_str(<>).unwrap();

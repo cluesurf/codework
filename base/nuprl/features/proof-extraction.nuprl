@@ -1,0 +1,5 @@
+*T max_nat_spec
+⊢ ∀a:ℕ. ∀b:ℕ. ∃m:ℕ. (m ≥ a ∧ m ≥ b ∧ (m = a ∨ m = b))
+BY D 0 THEN D 0 THEN Decide (a ≥ b)
+   THENL [Exists a THEN Auto; Exists b THEN Auto]
+(* Nuprl extracts λa. λb. if a ≥b b then a else b with all proofs erased *)

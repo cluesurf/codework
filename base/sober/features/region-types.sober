@@ -1,0 +1,16 @@
+package main
+
+type Node struct { value int, next int }
+
+func sumInRegion() int {
+    // Lexical region owns allocations; values cannot escape by reference
+    region r {
+        nodes := []Node{Node{value: 12, next: 1}, Node{value: 30, next: -1}}
+        return nodes[0].value + nodes[nodes[0].next].value
+    }
+}
+
+func main() int {
+    println("${sumInRegion()}") // 42
+    return 0
+}

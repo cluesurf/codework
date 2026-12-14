@@ -1,0 +1,11 @@
+{# Twig runtime errors (Twig\Error\RuntimeError) propagate to host catch handlers #}
+{% macro parsePositive(text) %}
+  {%- if text matches '/^[1-9][0-9]*$/' -%}
+    {{- text + 0 -}}
+  {%- else -%}
+    {{- 0 -}}
+  {%- endif -%}
+{% endmacro %}
+
+{{ _self.parsePositive('-4') }}
+{{ _self.parsePositive('12') }}

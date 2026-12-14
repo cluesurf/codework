@@ -1,0 +1,11 @@
+namespace Demo.Books
+
+public record Book
+    title: String
+    pages: Int
+end
+
+public function demo(): String
+    local book = Book { title = "SICP", pages = 657 }
+    return `{book.title} ({book.pages} pages)`
+end

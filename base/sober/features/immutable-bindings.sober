@@ -1,0 +1,9 @@
+package main
+
+func main() int {
+    port := 8080
+    nextPort := port + 1
+    // port = 9090 fails to compile: bindings are immutable without mut
+    println("${nextPort}") // 8081
+    return 0
+}

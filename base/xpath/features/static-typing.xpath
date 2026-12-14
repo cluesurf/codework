@@ -1,0 +1,4 @@
+let $lineTotal := function($unitPrice as xs:integer, $quantity as xs:integer) as xs:integer {
+  $unitPrice * $quantity
+}
+return $lineTotal(15, 3)

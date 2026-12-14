@@ -1,0 +1,8 @@
+minutes = 2m
+seconds = 30s
+timeout = unit(minutes * 60, "s") + seconds
+timeout-ms = unit(timeout * 1000, "ms")
+
+.session
+  transition-duration timeout
+  --timeout-ms timeout-ms

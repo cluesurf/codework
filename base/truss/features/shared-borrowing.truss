@@ -1,0 +1,12 @@
+function sumShared() -> Int64 {
+    let mutable score: Int64 = 10
+    let refA: &Int64 = &score
+    let refB: &Int64 = &score
+    // score = 20 // compile error: cannot mutate `score` while shared borrows are active
+    *refA + *refB
+}
+
+function main() -> Int32 {
+    assert(sumShared() == 20)
+    0
+}

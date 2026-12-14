@@ -1,0 +1,17 @@
+enum TrafficLight {
+    Red,
+    Yellow,
+    Green,
+}
+
+fun next_light(light: TrafficLight): TrafficLight {
+    match light {
+        Red => Green,
+        Yellow => Red,
+        Green => Yellow,
+    }
+}
+
+fun main(_args: List<String>) {
+    assert(next_light(Red) == Green)
+}

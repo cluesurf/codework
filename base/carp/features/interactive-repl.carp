@@ -1,0 +1,9 @@
+; Interactive Carp REPL session persists definitions across prompts
+; $ carp
+; 鲤> (def x 21)
+; 鲤> (* x 2)
+; => 42
+(def x 21)
+
+(defn main []
+  (IO.println &(Int.str (* x 2)))) ; 42

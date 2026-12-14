@@ -1,0 +1,10 @@
+namespace Demo.Booleans
+
+public function evaluateFlags(): (Bool, Bool)
+    local isReady: Bool = true
+    local hasError: Bool = false
+    -- Using `if 1 then` is rejected because integers are not booleans
+    local ready = isReady and not hasError
+    local blocked = not isReady or hasError
+    return (ready, blocked)
+end

@@ -1,0 +1,12 @@
+fn totalWordLength() -> int {
+  let words: array<string> = ["ant", "bear", "cat"]
+  let mut total: int = 0
+  for word in words {
+    set total (+ total (str_length word))
+  }
+  return total
+}
+
+shadow totalWordLength {
+  assert (== (totalWordLength) 10)
+}

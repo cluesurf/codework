@@ -1,0 +1,7 @@
+class BoolDemo
+    def main is shared
+        isReady = true
+        hasError = false
+        assert isReady and not hasError
+        assert not (not isReady or hasError)
+        # Integers like 1 cannot be used directly where bool is required.

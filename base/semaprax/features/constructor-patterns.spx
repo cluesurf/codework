@@ -1,0 +1,20 @@
+module geometry.unpack;
+
+@id("geometry.shape")
+variant Shape {
+    @id("geometry.shape.circle")
+    Circle { @id("geometry.shape.circle.r") r: f64 },
+    @id("geometry.shape.rect")
+    Rect {
+        @id("geometry.shape.rect.w") w: f64,
+        @id("geometry.shape.rect.h") h: f64,
+    },
+}
+
+@id("geometry.area")
+fn area(shape: Shape) -> f64 {
+    match shape {
+        Shape::Circle { r } => 3.141592653589793 * r * r,
+        Shape::Rect { w, h } => w * h,
+    }
+}

@@ -1,0 +1,11 @@
+namespace Demo.Branching
+
+public function recordSign(n: Int, log: Array<String>): Void
+    if n > 0 then
+        Array.push(log, "pos")
+    elseif n == 0 then
+        Array.push(log, "zero")
+    else
+        Array.push(log, "neg")
+    end
+end

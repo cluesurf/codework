@@ -1,0 +1,10 @@
+fn lineTotal(unitPrice: int, quantity: int) -> int
+  ensures result == unitPrice * quantity
+{
+  unitPrice * quantity
+}
+
+fn main() -> int {
+  let total: int = lineTotal(15, 3)
+  total
+}

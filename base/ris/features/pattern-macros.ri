@@ -1,0 +1,10 @@
+# Declarative hygienic macro rewrites unless! into negated if
+macro unless!(condition, body)
+  if !({{condition}})
+    {{body}}
+  end
+end
+
+total = 0
+unless!(false, total = 99)
+unless!(true, total = 0)

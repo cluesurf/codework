@@ -1,0 +1,11 @@
+func measure(value: string | float64): string {
+  if value is string {
+    var size = String.length(value)
+    "text(${size})"
+  } else {
+    "number(${value})"
+  }
+}
+
+println(measure("hyper")) // text(5)
+println(measure(3.5))     // number(3.5)

@@ -1,0 +1,17 @@
+class Rectangle
+    var _width as int
+    var _height as int
+    var _area as int
+
+    cue init(width as int, height as int)
+        require width > 0 and height > 0
+        base.init
+        _width = width
+        _height = height
+        _area = width * height
+
+    get area from var
+
+    test
+        rect = Rectangle(3, 6)
+        assert rect.area == 18

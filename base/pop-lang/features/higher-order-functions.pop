@@ -1,0 +1,9 @@
+namespace Demo.HigherOrder
+
+public function applyTwice(fn: (Int) -> Int, value: Int): Int
+    return fn(fn(value))
+end
+
+public function demo(): Int
+    return applyTwice(function(x: Int): Int return x + 3 end, 4)
+end

@@ -1,0 +1,11 @@
+module Floats
+  func CircleArea public (double:radius) -> double
+    !
+    return 3.141592653589793 * radius * radius
+
+  func InspectIeee public () -> (double, bool, bool)
+    !
+    let area = CircleArea(2.5)
+    let inf = 1.0 / 0.0
+    let nan = 0.0 / 0.0
+    return (area, double.IsInfinity(inf), nan != nan)

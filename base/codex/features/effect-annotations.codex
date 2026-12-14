@@ -1,0 +1,9 @@
+Chapter: Effects
+
+  add-exact : Integer -> Integer -> Integer
+  add-exact (a) (b) = a + b
+
+  divide-safe : Integer -> Integer -> [RaisesDivZero] Integer
+  divide-safe (a) (b) =
+    if b == 0 then raise DivZero
+    else a / b

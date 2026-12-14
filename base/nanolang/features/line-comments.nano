@@ -1,0 +1,8 @@
+# Doubles an integer input and returns the scaled result
+fn doubleValue(n: int) -> int {
+  return (* n 2) # multiply n by 2
+}
+
+shadow doubleValue {
+  assert (== (doubleValue 21) 42)
+}

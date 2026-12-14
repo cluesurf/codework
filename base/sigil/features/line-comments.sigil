@@ -1,0 +1,9 @@
+// Double an integer input without overflowing or mutating state.
+fn double_value(n: Int) -> Int
+  intent "Return twice the given integer"
+  requires none
+  ensures result == 2 * n
+  effects none
+{
+  return n * 2; // Multiply n by 2 and return the product
+}

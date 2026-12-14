@@ -1,0 +1,12 @@
+fn sum_shared_borrows() -> Int
+  intent "Read through two simultaneous immutable references"
+  requires none
+  ensures result == 20
+  effects none
+{
+  let mut score: Int = 10;
+  let ref_a: &Int = &score;
+  let ref_b: &Int = &score;
+  // score = 15; // rejected while shared borrows ref_a and ref_b are live
+  return *ref_a + *ref_b;
+}

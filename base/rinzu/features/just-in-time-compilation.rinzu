@@ -1,0 +1,14 @@
+// Execute with Cranelift JIT compilation: rinzu run main.rinzu
+fn sum_step(n: Int) -> Int {
+    var total: Int = 0;
+    var i: Int = 1;
+    while (i <= n) {
+        total = total + i;
+        i = i + 1;
+    }
+    return total;
+}
+
+fn main() {
+    assert(sum_step(100000) == 5000050000);
+}

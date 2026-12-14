@@ -1,0 +1,7 @@
+use std/char
+
+pub fn codePoints() -> (Int, Int) = {
+  let letter: Char = 'A'
+  let omega: Char = 'Ω'
+  (char.toCodePoint(letter), char.toCodePoint(omega))
+}

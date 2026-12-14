@@ -1,0 +1,10 @@
+fn add_pair<T>(left: T, right: T) -> T {
+    return left + right;
+}
+
+test "generic function specializes cleanly per concrete type" {
+    let int_sum: i32 = add_pair<i32>(4, 7);
+    let float_sum: f64 = add_pair<f64>(1.5, 3.0);
+    expect(int_sum == 11 && sizeof(int_sum) == 4, "i32 specialization is 4 bytes");
+    expect(float_sum == 4.5 && sizeof(float_sum) == 8, "f64 specialization is 8 bytes");
+}

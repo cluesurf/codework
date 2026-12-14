@@ -1,0 +1,9 @@
+fn total_length(words: [string]) -> int:
+    let mut total = 0
+    for word in words:
+        total = total + word.len()
+    return total
+
+fn main():
+    let words = ["ant", "bear", "cat"]
+    println(total_length(words))  # 10

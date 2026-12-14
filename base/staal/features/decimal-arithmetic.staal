@@ -1,0 +1,7 @@
+// Money values use exact base-10 minor-unit arithmetic with zero binary float drift
+fn main() -> (Bool, Money) {
+    let sum_cents = 0.10 USD + 0.20 USD
+    let exact = sum_cents == 0.30 USD
+    let subtotal = 19.99 USD * 3
+    return (exact, subtotal)
+}

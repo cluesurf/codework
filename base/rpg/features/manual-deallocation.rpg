@@ -1,0 +1,11 @@
+**FREE
+dcl-s ptr pointer;
+dcl-s arr int(10) dim(4) based(ptr);
+dcl-s total int(10);
+
+ptr = %alloc(%size(arr));
+arr = %list(5: 10: 15: 20);
+total = %xfoot(arr);
+dealloc(n) ptr;
+dsply ('Sum=' + %char(total) + ' null=' + %char(ptr = *null));
+*inlr = *on;

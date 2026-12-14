@@ -1,0 +1,9 @@
+my @numbers = (1, 2, 3);
+my $total = 0;
+
+for my $item (@numbers) {
+    my $doubled = $item * 2;
+    $total = $total + $doubled;
+}
+
+say $total; # 12

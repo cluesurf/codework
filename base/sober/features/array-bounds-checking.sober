@@ -1,0 +1,12 @@
+package main
+
+func readAt(nums []int, index int) int {
+    return nums[index]
+}
+
+func main() int {
+    nums := []int{10, 20, 30}
+    println("${readAt(nums, 2)}") // 30
+    // readAt(nums, 5) traps deterministically with an index-out-of-bounds panic
+    return 0
+}

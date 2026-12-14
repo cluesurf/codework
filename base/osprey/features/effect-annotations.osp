@@ -1,0 +1,14 @@
+effect RaisesDivZero {
+    divZero: fn(string) -> Never
+}
+
+fn divideSafe(a: int, b: int) -> int with RaisesDivZero =
+    if b == 0 { perform RaisesDivZero.divZero("division by zero") } else { a / b }
+
+fn addExact(a: int, b: int) -> int with {} = a + b
+
+test("effect annotations separate pure and effectful calls", fn() => {
+    expect(addExact(2, 3), 5)
+    let quotient = handle RaisesDivZero { divZero _ => 0 } in divideSafe(10, 2)
+    expect(quotient, 5)
+})

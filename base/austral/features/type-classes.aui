@@ -1,0 +1,26 @@
+-- Typeclasses provide statically dispatched ad-hoc polymorphism
+module body Formatting is
+    typeclass Printable(T: Free) is
+        method render(value: T): FixedArray[Nat8];
+    end;
+
+    instance Printable(Int32) is
+        method render(value: Int32): FixedArray[Nat8] is
+            return if value = 0 then "0" else "int";
+        end;
+    end;
+
+    instance Printable(Bool) is
+        method render(value: Bool): FixedArray[Nat8] is
+            return if value then "true" else "false";
+        end;
+    end;
+
+    generic [A: Free(Printable), B: Free(Printable)]
+    function formatPair(a: A, b: B): Unit is
+        print(render(a));
+        print(", ");
+        printLn(render(b));
+        return nil;
+    end;
+end module body.

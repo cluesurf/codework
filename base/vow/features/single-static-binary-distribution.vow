@@ -1,0 +1,8 @@
+// Build a standalone statically linked binary with Cranelift:
+//   vowc build --static hello.vow -o hello && ldd ./hello
+module Hello
+
+fn main() -> i32 [io] {
+    print_str("Hello, Ada!");
+    0
+}

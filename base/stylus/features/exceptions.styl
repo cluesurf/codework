@@ -1,0 +1,13 @@
+parsePositive(text)
+  n = convert(text)
+  if n <= 0
+    error("expected positive number, got " + text)
+  return n
+
+safeParsePositive(text)
+  n = convert(text)
+  return n > 0 ? parsePositive(text) : 0
+
+.parsed
+  --valid safeParsePositive("12")
+  --fallback safeParsePositive("-4")

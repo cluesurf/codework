@@ -1,0 +1,12 @@
+data Sigma (A : spec Type) (P : spec (A -> Type)) : spec Type :=
+  | pair (fst : A) (snd : P fst) : Sigma A P
+
+def filter-pos : run (xs : List Int) -> Sigma Nat (fun (k : Nat) => Vec Int k) :=
+  fun (xs : List Int) =>
+    match xs returning Sigma Nat (fun (k : Nat) => Vec Int k) with
+      | nil => pair zero vnil
+      | cons x rest =>
+        match filter-pos rest returning Sigma Nat (fun (k : Nat) => Vec Int k) with
+          | pair k ys =>
+            if x > 0 then pair (succ k) (vcons k x ys)
+            else pair k ys

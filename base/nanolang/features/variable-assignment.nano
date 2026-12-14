@@ -1,0 +1,10 @@
+fn updateScore() -> int {
+  let mut score: int = 10
+  set score (+ score 15)
+  set score 40
+  return score
+}
+
+shadow updateScore {
+  assert (== (updateScore) 40)
+}

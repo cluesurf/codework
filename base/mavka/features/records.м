@@ -1,0 +1,8 @@
+структура Book
+  title текст
+  pages число
+кінець
+
+book = Book("SICP", 657)
+summary = "%(book.title) (%(book.pages) pages)"
+друк(summary)

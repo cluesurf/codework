@@ -1,0 +1,17 @@
+type Result<T, E> = Ok(T) | Err(E)
+
+fn parsePort(text: string) -> Result<int, string> =
+    match parseInt(text) {
+        Some(port) => if port >= 1 && port <= 65535 {
+            Ok(port)
+        } else {
+            Err("port out of range: ${text}")
+        }
+        None => Err("invalid integer: ${text}")
+    }
+
+test("parsePort distinguishes valid and invalid ports", fn() => {
+    expect(parsePort("8080"), Ok(8080))
+    expect(parsePort("0"), Err("port out of range: 0"))
+    expect(parsePort("abc"), Err("invalid integer: abc"))
+})

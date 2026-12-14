@@ -1,0 +1,8 @@
+channel data : Int
+channel out : Int
+
+-- Producer uses output direction (!), consumer uses input direction (?)
+PRODUCE(sendOnly) = sendOnly!42 -> SKIP
+CONSUME(recvOnly) = recvOnly?v -> out!v -> SKIP
+
+SYSTEM = PRODUCE(data) [| {| data |} |] CONSUME(data)

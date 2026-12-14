@@ -1,0 +1,7 @@
+module Recursion where
+
+result : Integer
+result = factorial 5
+  where
+    factorial : Integer -> Integer
+    factorial n = if n <= 1 then 1 else n * factorial (n - 1)

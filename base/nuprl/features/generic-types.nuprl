@@ -1,0 +1,7 @@
+*A first_or_default
+first_or_default(items; fallback) ==
+  case items of [] => fallback | h :: _ => h
+
+*T first_or_default_wf
+⊢ ∀T:𝕌{1}. ∀items:(T List). ∀fallback:T. first_or_default(items; fallback) ∈ T
+BY D 0 THEN D 0 THEN ListInd 2 THEN Auto

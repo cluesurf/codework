@@ -1,0 +1,9 @@
+*A NonZero
+NonZero == {x:ℤ | x ≠ 0}
+
+*A safe_divide
+safe_divide(n; d) == n ÷ d
+
+*T safe_divide_wf
+⊢ ∀n:ℤ. ∀d:NonZero. safe_divide(n; d) ∈ ℤ
+BY D 0 THEN D 0 THEN SetElim 2 THEN Auto

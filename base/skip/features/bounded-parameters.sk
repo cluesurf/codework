@@ -1,0 +1,7 @@
+fun largest<T: Orderable>(first: T, second: T): T {
+  if (first >= second) first else second
+}
+
+fun demo(): (Int, String) {
+  (largest(7, 12), largest("apple", "pear"))
+}

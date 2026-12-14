@@ -1,0 +1,17 @@
+struct BoxedInt {
+    value: Int64
+}
+
+function boxSum(a: &BoxedInt, b: &BoxedInt) -> Int64
+    ensures result == a.value + b.value
+    terminates
+    effects { read(a), read(b) }
+{
+    a.value + b.value
+}
+
+function verifyFrame(a: &BoxedInt, b: &BoxedInt, c: &mutable BoxedInt) {
+    let before = boxSum(a, b)
+    c.value = 99
+    proof { assert boxSum(a, b) == before }
+}

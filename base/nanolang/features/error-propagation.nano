@@ -1,0 +1,19 @@
+fn parsePort(raw: string) -> Result<int, string> {
+  let n: int = (string_to_int raw)?
+  if (or (< n 1) (> n 65535)) { return (Err "invalid port") }
+  return (Ok n)
+}
+
+fn checkPrivileged(port: int) -> Result<int, string> {
+  if (< port 1024) { return (Err "privileged port") }
+  return (Ok port)
+}
+
+fn validatePort(raw: string) -> Result<int, string> {
+  let port: int = (parsePort raw)?
+  return (checkPrivileged port)
+}
+
+shadow parsePort { assert (== (parsePort "8080") (Ok 8080)) }
+shadow checkPrivileged { assert (is_err (checkPrivileged 80)) }
+shadow validatePort { assert (== (validatePort "8080") (Ok 8080)) }

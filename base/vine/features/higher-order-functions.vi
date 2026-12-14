@@ -1,0 +1,5 @@
+pub fn apply_twice(func: fn(N32) -> N32, value: N32) -> N32 {
+  func(func(value))
+}
+
+let result = apply_twice(fn(x: N32) { x + 3 }, 4); // 10

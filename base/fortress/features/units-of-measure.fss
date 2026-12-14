@@ -1,0 +1,14 @@
+component UnitsDemo
+export Executable
+
+dim Length
+dim Time
+unit Meter: Length
+unit Second: Time
+
+run() = do
+  speed: RR64 Meter / Second = (100.0 Meter) / (10.0 Second)
+  (* (5.0 Meter) + (2.0 Second) is rejected at compile time *)
+  println(speed)
+end
+end

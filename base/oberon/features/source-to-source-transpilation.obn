@@ -1,0 +1,16 @@
+(* Transpiles cleanly to readable C via obnc/voc: voc -m Greet.obn -> Greet.c *)
+MODULE Greet;
+IMPORT Strings, Out;
+
+PROCEDURE Greet*(name: ARRAY OF CHAR; VAR out: ARRAY OF CHAR);
+BEGIN
+  out := "Hello, ";
+  Strings.Append(name, out);
+  Strings.Append("!", out)
+END Greet;
+
+VAR message: ARRAY 64 OF CHAR;
+BEGIN
+  Greet("Ada", message);
+  Out.String(message); Out.Ln
+END Greet.

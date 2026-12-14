@@ -1,0 +1,6 @@
+; Left, arithmetic right, and unsigned 32-bit logical right shifts
+(defn main []
+  (let [shl (Int.bit-shift-left 3 2)
+        sar (Int.bit-shift-right -16 2)
+        slr (Uint32.bit-shift-right (Uint32.from-int -16) (Uint32.from-int 2))]
+    (IO.println &(fmt "%d %d %u" shl sar slr)))) ; 12 -4 1073741820

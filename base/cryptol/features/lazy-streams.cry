@@ -1,0 +1,10 @@
+module Streams where
+
+naturals : [inf]Integer
+naturals = [1 ...]
+
+evens : [inf]Integer
+evens = [ 2 * n | n <- naturals ]
+
+firstFour : [4]Integer
+firstFour = take`{4} evens

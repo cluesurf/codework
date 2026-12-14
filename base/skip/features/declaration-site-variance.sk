@@ -1,0 +1,17 @@
+base class Animal
+class Dog() extends Animal
+
+class Producer<+T>(value: T) {
+  fun read(): T { this.value }
+}
+
+class Consumer<-T>(sink: T -> void) {
+  fun accept(value: T): void { this.sink(value) }
+}
+
+fun demo(): Animal {
+  dogProducer: Producer<Animal> = Producer(Dog());
+  animalConsumer: Consumer<Dog> = Consumer((_a: Animal) -> void);
+  animalConsumer.accept(Dog());
+  dogProducer.read()
+}

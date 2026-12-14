@@ -1,0 +1,6 @@
+let pure increment x = x + 1
+let pure square x = x * x
+let pure compose f g = fn x -> f (g x)
+
+let incThenSquare = compose square increment
+print (incThenSquare 4)

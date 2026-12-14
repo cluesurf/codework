@@ -1,0 +1,13 @@
+%use equality/integers.
+
+applyToTen : (integer -> integer) -> integer =
+  [f] f 10.
+
+% Expected function type checks [x] x + 1 without annotating x,
+% while the application synthesizes integer for result = 11.
+result : integer = applyToTen ([x] x + 1).
+
+eq : integer -> integer -> type.
+eq/refl : eq X X.
+
+check : eq result 11 = eq/refl.

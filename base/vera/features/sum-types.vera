@@ -1,0 +1,21 @@
+public data Shape {
+  Circle(@Float64),
+  Rectangle(@Float64, @Float64)
+}
+
+public fn area(@Shape -> @Float64)
+  requires(true)
+  ensures(true)
+  effects(pure)
+{
+  match @Shape.0 {
+    Circle(@Float64) -> 3.14159265 * @Float64.0 * @Float64.0,
+    Rectangle(@Float64, @Float64) -> @Float64.0 * @Float64.1
+  }
+}
+
+public fn demo(@Unit -> @Tuple<Float64, Float64>)
+  requires(true) ensures(true) effects(pure)
+{
+  (area(Circle(2.0)), area(Rectangle(3.0, 4.0)))
+}

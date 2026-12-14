@@ -1,0 +1,16 @@
+module StructuralEq exposing (Node(..), equalNodes)
+
+type Node
+    = Node String (Array Int)
+
+left : Node
+left =
+    Node "a" [ 1, 2 ]
+
+right : Node
+right =
+    Node "a" [ 1, 2 ]
+
+equalNodes : Bool
+equalNodes =
+    left == right

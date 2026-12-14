@@ -1,0 +1,15 @@
+-- Austral compiles modules to clean, standalone C via `austral compile --target=c`
+module body Greet is
+    function greet(name: FixedArray[Nat8]): Unit is
+        print("Hello, ");
+        print(name);
+        printLn("!");
+        return nil;
+    end;
+
+    function main(root: RootCapability): ExitCode is
+        greet("Ada"); -- prints Hello, Ada! after C transpilation
+        surrenderRoot(root);
+        return ExitSuccess();
+    end;
+end module body.

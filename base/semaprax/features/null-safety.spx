@@ -1,0 +1,18 @@
+module lookup.city;
+
+@id("lookup.find_city")
+fn find_city(code: String) -> Option<String> {
+    if code == "BKY" {
+        Option::Some { value: "Berkeley" }
+    } else {
+        Option::None {}
+    }
+}
+
+@id("lookup.resolve_city")
+fn resolve_city(code: String) -> String {
+    match find_city(code) {
+        Option::Some { value } => value,
+        Option::None {} => "unknown",
+    }
+}

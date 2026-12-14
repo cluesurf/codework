@@ -1,0 +1,6 @@
+// Served by `dawn lsp` for hover types and go-to-definition
+pub fn greet(name: String) -> String =
+  "Hello, ${name}!"
+
+pub fn main() -> Unit !io =
+  println(greet("Ada"))

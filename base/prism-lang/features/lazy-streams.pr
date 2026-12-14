@@ -1,0 +1,22 @@
+import List
+
+type Stream(a) = Cons(a, Unit -> Stream(a))
+
+fn naturals(n : Int) : Stream(Int) =
+  Cons(n, fn(_) = naturals(n + 1))
+
+fn filter_stream(pred : a -> Bool, s : Stream(a)) : Stream(a) =
+  match s of
+    Cons(head, tail) =>
+      if pred(head) then Cons(head, fn(_) = filter_stream(pred, tail(())))
+      else filter_stream(pred, tail(()))
+
+fn take(count : Int, s : Stream(a)) : List(a) =
+  if count <= 0 then []
+  else
+    match s of
+      Cons(head, tail) => head :: take(count - 1, tail(()))
+
+fn main() : Unit =
+  let evens = take(4, filter_stream(fn(n) = n % 2 == 0, naturals(1)))
+  println(show_int(List.length(evens)))

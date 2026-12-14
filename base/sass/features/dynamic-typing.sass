@@ -1,0 +1,11 @@
+@use 'sass:string'
+
+@function demo-dynamic()
+  $slot: 10
+  $sum: $slot + 5
+  $slot: "ten"
+  $len: string.length($slot)
+  @return ($sum, $len)
+
+.dynamic
+  --pair: #{demo-dynamic()}

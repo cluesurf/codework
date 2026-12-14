@@ -1,0 +1,7 @@
+// Embedded via include/staal.h linked with libstaalc:
+//   char *out = staal_run("calc.staal", "{}", NULL, "interpreter");
+//   // returns {"status":"done","result":42}
+//   staal_free(out);
+fn main() -> Int {
+    return 6 * 7
+}

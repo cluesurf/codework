@@ -1,0 +1,13 @@
+LF nat : type = | z : nat | s : nat -> nat;
+
+rec add : [ |- nat] -> [ |- nat] -> [ |- nat] =
+fn x, y => case x of
+  | [ |- z] => y
+  | [ |- s N] => let [ |- R] = add [ |- N] y in [ |- s R];
+
+rec make_adder : [ |- nat] -> ([ |- nat] -> [ |- nat]) =
+fn step => (fn x => add step x);
+
+rec computed : [ |- nat] =
+  let add_five = make_adder [ |- s (s (s (s (s z))))] in
+  add_five [ |- s (s z)];

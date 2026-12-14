@@ -1,0 +1,9 @@
+classify_score (score: I32) : String =
+    match score
+    | 100 -> "perfect"
+    | s if s >= 80 -> "strong"
+    | s if s >= 60 -> "passing"
+    | _ -> "retry"
+
+main () =
+    print (classify_score 100, classify_score 88, classify_score 65, classify_score 42)

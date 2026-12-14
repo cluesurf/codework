@@ -1,0 +1,9 @@
+*A format_tag
+format_tag == λprefix. λtext. concat(prefix; text)
+
+*A info_log
+info_log == format_tag("[info] ")
+
+*T info_log_eval
+⊢ info_log("ready") = "[info] ready" ∈ Tok
+BY Reduce THEN Auto

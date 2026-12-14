@@ -1,0 +1,13 @@
+module geometry version "1.0.0";
+
+enum Shape {
+    Circle(radius: Float),
+    Rect(width: Float, height: Float)
+}
+
+function area(shape: Shape) returns Float {
+    return match shape {
+        Circle(radius) => 3.141592653589793 * radius * radius,
+        Rect(width, height) => width * height
+    };
+}

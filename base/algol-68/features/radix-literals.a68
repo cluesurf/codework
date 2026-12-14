@@ -1,0 +1,7 @@
+BEGIN
+  INT from bin = ABS 2r101010;
+  INT from oct = ABS 8r52;
+  INT from hex = ABS 16r2a;
+  BOOL all equal = from bin = 42 AND from oct = 42 AND from hex = 42;
+  print((from bin, from oct, from hex, all equal, newline))
+END

@@ -1,0 +1,10 @@
+fn first_or_default<T>(items: &[T], fallback: T) -> T {
+    if items.len() == 0 {
+        fallback
+    } else {
+        items[0]
+    }
+}
+
+let num = first_or_default(&[10, 20], 0);       // 10
+let text = first_or_default(&[], "none");       // "none"

@@ -1,0 +1,15 @@
+mod COLOR-SEARCH is
+  sorts Color Goal .
+  ops red green blue : -> Color [ctor] .
+  op pick : -> Goal [ctor] .
+  op chosen : Color -> Goal [ctor] .
+  op allowed : Color -> Bool .
+  var C : Color .
+  eq allowed(blue) = true .
+  eq allowed(C) = false [owise] .
+  rl [try-red]   : pick => chosen(red) .
+  rl [try-green] : pick => chosen(green) .
+  rl [try-blue]  : pick => chosen(blue) .
+endm
+
+search [1] pick =>* chosen(C:Color) such that allowed(C:Color) == true .

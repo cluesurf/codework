@@ -1,0 +1,10 @@
+pub fn temperature_tier(temp: I32) -> String {
+  let tier = if temp >= 30 {
+    "hot"
+  } else if temp >= 15 {
+    "mild"
+  } else {
+    "cold"
+  };
+  tier
+}

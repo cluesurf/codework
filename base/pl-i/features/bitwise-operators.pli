@@ -1,0 +1,12 @@
+BITWISE_DEMO: PROCEDURE OPTIONS(MAIN);
+  DECLARE MASK_A BIT(4) INIT('1100'B);
+  DECLARE MASK_B BIT(4) INIT('1010'B);
+  DECLARE (B_AND, B_OR, B_XOR, B_NOT) BIT(4);
+
+  B_AND = MASK_A & MASK_B;               /* '1000'B (8)  */
+  B_OR  = MASK_A | MASK_B;               /* '1110'B (14) */
+  B_XOR = BOOL(MASK_A, MASK_B, '0110'B); /* '0110'B (6)  */
+  B_NOT = ^MASK_A;                       /* '0011'B (3)  */
+
+  PUT SKIP LIST(BIN(B_AND), BIN(B_OR), BIN(B_XOR), BIN(B_NOT));
+END BITWISE_DEMO;

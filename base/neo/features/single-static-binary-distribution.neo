@@ -1,0 +1,4 @@
+; Build static binary with zero shared libraries: neo build --static hello.neo -o hello
+fn greeting () -> Arr u8 _ = "Hello, Ada!\n"
+
+fn main () -> Arr u8 _ = greeting()

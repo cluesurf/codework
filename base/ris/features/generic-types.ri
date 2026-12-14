@@ -1,0 +1,11 @@
+# Generic function parameterized over element type T
+def first_or_default[T](items: Array(T), fallback: T) -> T
+  if items.length > 0
+    items[0]
+  else
+    fallback
+  end
+end
+
+first_num = first_or_default([10, 20], 0)
+first_word = first_or_default([] of String, "none")

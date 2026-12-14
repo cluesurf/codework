@@ -1,0 +1,9 @@
+const MAX_RETRIES = 3
+
+func totalAttempts(extra: i32) => i32 {
+    return MAX_RETRIES + extra
+}
+
+func main {
+    println(totalAttempts(2))
+}

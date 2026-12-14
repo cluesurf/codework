@@ -1,0 +1,9 @@
+module Diagnostics
+
+fn type_mismatch_example() -> i64 {
+    let expected_int: i64 = 42;
+    // Assigning "abc" to i64 emits a stable JSON diagnostic code (e.g. VOW-E0308)
+    // with structured span and caller/callee blame metadata:
+    // let wrong: i64 = "abc";
+    expected_int
+}

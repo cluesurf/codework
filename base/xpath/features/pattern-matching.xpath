@@ -1,0 +1,7 @@
+let $classifyScore := function($score as xs:integer) as xs:string {
+  if ($score eq 100) then 'perfect'
+  else if ($score = (80 to 99)) then 'strong'
+  else if ($score = (60 to 79)) then 'passing'
+  else 'retry'
+}
+return (100, 88, 65, 42) ! $classifyScore(.)

@@ -1,0 +1,10 @@
+fun main: int {
+    val maskA = 0b1100
+    val maskB = 0b1010
+    val andBits = maskA & maskB
+    val orBits = maskA | maskB
+    val xorBits = maskA ^ maskB
+    val notBits = (~maskA) & 0b1111
+    print("$andBits $orBits $xorBits $notBits")
+    return 0
+}

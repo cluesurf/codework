@@ -1,0 +1,11 @@
+fn halvings(n: int) {
+    var steps: int = 0;
+    while (n > 1) {
+        n = n / 2;
+        steps++;
+    }
+    return steps;
+}
+
+print halvings(1);
+print halvings(16);

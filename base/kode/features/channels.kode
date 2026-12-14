@@ -1,0 +1,10 @@
+fn producer(out: Channel<int>) {
+    send(out, 21)
+}
+
+ch: Channel<int> = channel()
+worker = spawn producer(ch)
+received = recv(ch)
+await worker
+close(ch)
+print(received * 2)

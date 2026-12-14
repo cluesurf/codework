@@ -1,0 +1,9 @@
+func summarize() => i32 {
+    count := 42
+    scores := []f64{1.5, 2.5}
+    return count + len(scores)
+}
+
+func main {
+    println(summarize())
+}

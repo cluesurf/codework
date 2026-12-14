@@ -1,0 +1,12 @@
+fmod TRAFFIC-LIGHT is
+  sort TrafficLight .
+  ops Red Yellow Green : -> TrafficLight [ctor] .
+  op nextLight : TrafficLight -> TrafficLight .
+  eq nextLight(Red) = Green .
+  eq nextLight(Green) = Yellow .
+  eq nextLight(Yellow) = Red .
+endfm
+
+red nextLight(Red) .
+red nextLight(Green) .
+red nextLight(Yellow) .

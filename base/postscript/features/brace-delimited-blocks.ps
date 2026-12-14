@@ -1,0 +1,21 @@
+%!PS
+/clamp {
+  3 dict begin
+    /high exch def
+    /low exch def
+    /value exch def
+    value low lt {
+      low
+    } {
+      value high gt {
+        high
+      } {
+        value
+      } ifelse
+    } ifelse
+  end
+} def
+
+-3 0 10 clamp =
+15 0 10 clamp =
+6 0 10 clamp =

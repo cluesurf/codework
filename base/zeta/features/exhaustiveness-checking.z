@@ -1,0 +1,14 @@
+enum TrafficLight {
+    Red,
+    Yellow,
+    Green,
+}
+
+// Omitting any variant fails compile-time exhaustiveness checking.
+fn next_light(light: TrafficLight) -> TrafficLight {
+    match light {
+        TrafficLight::Red => TrafficLight::Green,
+        TrafficLight::Yellow => TrafficLight::Red,
+        TrafficLight::Green => TrafficLight::Yellow,
+    }
+}

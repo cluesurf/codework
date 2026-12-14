@@ -1,0 +1,7 @@
+-- Transpile to readable JavaScript (or C) and execute on the target runtime:
+-- mix muro.emit --backend js greet.muro
+def greet : run (name : String) -> String :=
+  fun (name : String) =>
+    "Hello, " ++ name ++ "!"
+
+def hello-ada : run String := greet "Ada"

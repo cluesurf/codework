@@ -1,0 +1,12 @@
+MODULE InfixDemo;
+IMPORT Out;
+
+PROCEDURE Divides(a, b: INTEGER): BOOLEAN;
+BEGIN
+  RETURN (b MOD a) = 0
+END Divides;
+
+BEGIN
+  IF Divides(3, 12) THEN Out.String("true") ELSE Out.String("false") END;
+  Out.Ln
+END InfixDemo.

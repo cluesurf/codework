@@ -1,0 +1,6 @@
+fn main() {
+    let pioneer: (str, i64) = ("Ada", 1843)
+    let name: str = pioneer.0
+    let year: i64 = pioneer.1
+    print(format_str("{} ({})", name, year)) // Ada (1843)
+}

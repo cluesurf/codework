@@ -1,0 +1,15 @@
+import "std/collections"
+import "std/io"
+import "std/mem"
+
+func main() !int {
+    mut sys := mem.NewSystem()
+    mut ports := collections.NewMap[string, int](&sys)
+    defer ports.Deinit()
+    try ports.Put("http", 80)
+    try ports.Put("https", 443)
+    try ports.Put("ssh", 22)
+    httpsPort := ports.Get("https") orelse 0
+    try io.Printf("{}\n", httpsPort)
+    return 0
+}

@@ -1,0 +1,14 @@
+def record_sign(n, log) {
+    if (n > 0) {
+        log.push_back("pos")
+    } else if (n == 0) {
+        log.push_back("zero")
+    } else {
+        log.push_back("neg")
+    }
+}
+
+var entries = []
+record_sign(-2, entries)
+record_sign(0, entries)
+record_sign(9, entries)

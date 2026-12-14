@@ -1,0 +1,15 @@
+fn first_or_default<T>(items: &[T], fallback: T) -> T {
+  if items.len() == 0 {
+    return fallback;
+  }
+  return items[0];
+}
+
+fn main() -> i32 {
+  let first_num = first_or_default(&[10, 20], 0);
+  let empty: [&str; 0] = [];
+  let first_label = first_or_default(&empty, "none");
+  print(first_num);   // 10
+  print(first_label); // none
+  return 0;
+}

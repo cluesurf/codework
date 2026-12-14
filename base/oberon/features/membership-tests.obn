@@ -1,0 +1,16 @@
+MODULE MembershipTests;
+IMPORT Out;
+CONST
+  Admin = 0; Editor = 1; Viewer = 2; Guest = 3;
+  AllowedRoles = {Admin, Editor, Viewer};
+
+PROCEDURE IsAllowedRole(role: INTEGER): BOOLEAN;
+BEGIN
+  RETURN role IN AllowedRoles
+END IsAllowedRole;
+
+BEGIN
+  IF IsAllowedRole(Editor) & ~IsAllowedRole(Guest) THEN
+    Out.String("ok"); Out.Ln
+  END
+END MembershipTests.

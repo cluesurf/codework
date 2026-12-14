@@ -1,0 +1,9 @@
+Chapter: Purity
+
+No effect row is declared, so console I/O or global mutation is rejected statically.
+
+  square-sum : Integer -> Integer -> Integer
+  square-sum (a) (b) =
+    a * a + b * b
+
+  sample : Integer = square-sum 3 4

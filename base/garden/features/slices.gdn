@@ -1,0 +1,14 @@
+fun sum_middle(): Int {
+    let nums = [10, 20, 30, 40, 50]
+    let mid = nums.slice(1, 4)
+    let total = 0
+    for n in mid {
+        total = total + n
+    }
+    total
+}
+
+fun main(_args: List<String>) {
+    assert(sum_middle() == 90)
+    println(sum_middle().string())
+}

@@ -1,0 +1,15 @@
+Begin
+   Class Counter(Val); Integer Val;
+   Begin
+      Procedure Add(Delta); Integer Delta;
+         Val := Val + Delta;
+   End;
+
+   Ref(Counter) C;
+   C :- New Counter(10);
+   Inspect C Do Begin
+      Add(5);
+      Add(3);
+   End;
+   OutInt(C.Val, 0); OutImage;
+End;

@@ -1,0 +1,15 @@
+fn record_sign(n: Int, log) {
+  if n > 0 {
+    list_push(log, "pos")
+  } else if n == 0 {
+    list_push(log, "zero")
+  } else {
+    list_push(log, "neg")
+  }
+}
+
+let log = []
+record_sign(5, log)
+record_sign(0, log)
+record_sign(-2, log)
+print(log)

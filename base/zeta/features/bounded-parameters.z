@@ -1,0 +1,7 @@
+fn largest<T: Ordered>(first: T, second: T) -> T {
+    if first >= second { first } else { second }
+}
+
+// Rejects unordered types such as Token at compile time.
+let biggest_num = largest(7, 12);          // 12
+let biggest_word = largest("apple", "pear"); // "pear"

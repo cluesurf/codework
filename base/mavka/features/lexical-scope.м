@@ -1,0 +1,12 @@
+base = 10
+
+дія addBase(x)
+  вернути x + base
+кінець
+
+дія caller()
+  base = 100
+  вернути addBase(5)
+кінець
+
+друк(caller())

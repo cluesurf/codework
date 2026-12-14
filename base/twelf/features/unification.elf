@@ -1,0 +1,12 @@
+%use equality/integers.
+
+term : type.
+val : integer -> term.
+node : integer -> term -> term.
+pair : term -> term -> term.
+
+unify : term -> term -> type.
+unify/eq : unify T T.
+
+% Unifies X = val 10, Z = 3, and Y = val 20 simultaneously.
+%query 1 * (unify (pair X (node 3 Y)) (pair (val 10) (node Z (val 20)))).

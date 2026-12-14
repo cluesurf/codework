@@ -1,0 +1,10 @@
+Chapter: Greeting
+
+Prose sits at column zero while indented lines form the executable module.
+This chapter formats a personal greeting for Ada.
+
+  greet : Text -> Text
+  greet (name) =
+    "Hello, " ++ name ++ "!"
+
+  message : Text = greet "Ada"

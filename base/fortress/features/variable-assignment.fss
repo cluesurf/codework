@@ -1,0 +1,12 @@
+component AssignmentDemo
+export Executable
+
+finalScore(): ZZ32 = do
+  var score: ZZ32 = 10
+  score := score + 15
+  score := 40
+  score
+end
+
+run() = println(finalScore())
+end

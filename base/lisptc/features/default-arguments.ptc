@@ -1,0 +1,5 @@
+(defun greet (name &optional (punctuation "!"))
+  (string-append "Hello, " name punctuation))
+
+(echo (greet "Ada"))
+(echo (greet "Ada" "?"))

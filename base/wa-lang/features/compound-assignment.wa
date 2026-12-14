@@ -1,0 +1,14 @@
+func bumpSlot(counts: []i32, getIndex: func() => i32) {
+    counts[getIndex()] += 5
+}
+
+func main {
+    counts := []i32{10, 20, 30}
+    callCounter := 0
+    getIndex := func() => i32 {
+        callCounter += 1
+        return 1
+    }
+    bumpSlot(counts, getIndex)
+    println(counts[1], callCounter)
+}

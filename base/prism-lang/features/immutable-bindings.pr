@@ -1,0 +1,6 @@
+fn main() : Unit =
+  let port = 8080
+  let next_port = port + 1
+  -- Reassigning an immutable binding is rejected at compile time:
+  -- port := 9090
+  println("{show_int(port)}, {show_int(next_port)}")

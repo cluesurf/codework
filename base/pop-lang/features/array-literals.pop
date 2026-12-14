@@ -1,0 +1,7 @@
+namespace Demo.Arrays
+
+public function inspectPrimes(): (Int, Int, Int)
+    local primes = [2, 3, 5, 7, 11]
+    local count = Array.length(primes)
+    return (count, primes[0], primes[count - 1])
+end

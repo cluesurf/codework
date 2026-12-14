@@ -1,0 +1,17 @@
+MODULE PosttestLoop;
+IMPORT Out;
+
+PROCEDURE CountDigits(n: INTEGER): INTEGER;
+VAR digits: INTEGER;
+BEGIN
+  digits := 0;
+  REPEAT
+    n := n DIV 10;
+    INC(digits)
+  UNTIL n = 0;
+  RETURN digits
+END CountDigits;
+
+BEGIN
+  Out.Int(CountDigits(0), 0); Out.Ln
+END PosttestLoop.

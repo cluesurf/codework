@@ -1,0 +1,19 @@
+var released: []string
+
+type TrackedBuffer struct {
+    Label: string
+}
+
+func (b: *TrackedBuffer) Finalize() {
+    released = append(released, b.Label)
+}
+
+func main {
+    first := &TrackedBuffer{Label: "alpha"}
+    second := first
+    first = nil
+    println(len(released)) // 0: second still holds a reference
+    second.Finalize()
+    second = nil
+    println(len(released), released[0])
+}

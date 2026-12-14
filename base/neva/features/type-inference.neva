@@ -1,0 +1,14 @@
+import {
+	streams
+}
+
+def SumDoubled(start any) (total int) {
+	fromList streams.FromList
+	double Map{Mul<int>}
+	sum Reduce{Add<int>}
+	---
+	// Element and stream types are inferred directly from the list literal.
+	:start -> [1, 2, 3] -> fromList -> double -> sum:data
+	0 -> sum:init
+	sum -> :total
+}

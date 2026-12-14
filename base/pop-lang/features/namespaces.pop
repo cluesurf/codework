@@ -1,0 +1,14 @@
+namespace csv
+public function format(x: String): String
+    return `{x},`
+end
+
+namespace tsv
+public function format(x: String): String
+    return `{x}\t`
+end
+
+namespace app
+public function main(): (String, String)
+    return (csv.format("Ada"), tsv.format("Ada"))
+end

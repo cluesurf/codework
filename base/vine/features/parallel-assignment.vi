@@ -1,0 +1,6 @@
+pub fn swap_pair() -> (N32, N32) {
+  let a = 1;
+  let b = 2;
+  (a, b) = (b, a);
+  (a, b) // (2, 1)
+}

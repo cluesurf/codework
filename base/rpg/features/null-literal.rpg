@@ -1,0 +1,16 @@
+**FREE
+dcl-s nickname varchar(20) nullind;
+
+%nullind(nickname) = *on;
+dsply (displayName(nickname)); // guest
+*inlr = *on;
+
+dcl-proc displayName;
+  dcl-pi *n varchar(20);
+    name varchar(20) const options(*nullind);
+  end-pi;
+  if %nullind(name);
+    return 'guest';
+  endif;
+  return name;
+end-proc;

@@ -1,0 +1,17 @@
+module ShortCircuit
+
+fn safe_divides(divisor: i64, dividend: i64) -> bool {
+    divisor != 0 && (dividend % divisor == 0)
+}
+
+fn probe_side_effect(count: &mut i64) -> bool {
+    *count = *count + 1;
+    true
+}
+
+fn main() -> i32 {
+    let mut probe_count: i64 = 0;
+    let divides: bool = safe_divides(0, 10);
+    let short: bool = true || probe_side_effect(&mut probe_count);
+    if !divides && short && probe_count == 0 { 0 } else { 1 }
+}

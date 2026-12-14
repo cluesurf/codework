@@ -1,0 +1,12 @@
+component BooleanDemo
+export Executable
+
+run() = do
+  isReady: Boolean = true
+  hasError: Boolean = false
+  ok = isReady AND (NOT hasError)
+  bad = (NOT isReady) OR hasError
+  (* Integers like 1 are not valid Boolean values in Fortress *)
+  println(ok " " bad)
+end
+end

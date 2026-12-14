@@ -1,0 +1,20 @@
+class BankAccount
+    var _owner as String
+    var _balance as int
+
+    cue init(owner as String, balance as int)
+        base.init
+        _owner = owner
+        _balance = balance
+
+    get balance from var
+
+    def deposit(amount as int) as int
+        _balance += amount
+        return _balance
+
+    test
+        ada = BankAccount('Ada', 100)
+        grace = BankAccount('Grace', 100)
+        assert ada.deposit(50) == 150
+        assert grace.balance == 100

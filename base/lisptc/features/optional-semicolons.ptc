@@ -1,0 +1,7 @@
+; S-expressions require no statement-ending semicolons.
+(defun sum-pair (a b)
+  (let ((left (+ a 1))
+        (right (+ b 1)))
+    (+ left right)))
+
+(echo (sum-pair 4 5))

@@ -1,0 +1,9 @@
+function updateScore() -> Int64
+    ensures result == 40
+    terminates
+{
+    let mutable score: Int64 = 10
+    score = score + 15
+    score = 40
+    score
+}

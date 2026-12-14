@@ -1,0 +1,12 @@
+fn evaluate_flags() -> (bool, bool)
+  req true
+  ens result.0 == true && result.1 == false
+  fx  pure
+{
+  let is_ready: bool = true;
+  let has_error: bool = false;
+  // if 1 { ... } // compile error: expected `bool`, found integer
+  let can_run = is_ready && !has_error;
+  let blocked = !is_ready || has_error;
+  (can_run, blocked)
+}

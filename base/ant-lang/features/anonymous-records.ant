@@ -1,0 +1,6 @@
+func formatSummary(entry: { name: string, score: int }): string {
+  "${entry.name}: ${entry.score}"
+}
+
+var summary = formatSummary({ name: "Ada", score: 95 })
+println(summary) // Ada: 95

@@ -1,0 +1,9 @@
+fn main() -> i32 {
+  let port = 8080;
+  let next_port = port + 1;
+  // port = 9090; // compile error: cannot assign twice to immutable variable
+
+  print(port);      // 8080
+  print(next_port); // 8081
+  return 0;
+}

@@ -1,0 +1,8 @@
+fn main():
+    let mask_a = 0b1100
+    let mask_b = 0b1010
+    let bit_and = mask_a & mask_b
+    let bit_or = mask_a | mask_b
+    let bit_xor = mask_a ^ mask_b
+    let bit_not = (~mask_a) & 0b1111
+    println(f"{bit_and}, {bit_or}, {bit_xor}, {bit_not}")  # 8, 14, 6, 3

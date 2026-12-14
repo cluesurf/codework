@@ -1,0 +1,8 @@
+@function greet($name, $punctuation: "!")
+  @return "Hello, #{$name}#{$punctuation}"
+
+.greeting-default::after
+  content: greet("Ada")
+
+.greeting-question::after
+  content: greet("Ada", "?")

@@ -1,0 +1,11 @@
+Chapter: EffectRows
+
+  apply-twice : (a -> [e] a) -> a -> [e] a
+  apply-twice (fn) (x) =
+    let first = fn x
+    fn first
+
+  pure-result : Integer = apply-twice (\n -> n + 1) 3
+
+  logged-result : [Log] Integer =
+    apply-twice (\n -> act (log-line (show n)) (n + 1)) 3

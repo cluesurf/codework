@@ -1,0 +1,5 @@
+extern pure c_abs: int -> int = libc.abs
+
+let first = c_abs (-42)
+let second = c_abs 17
+print f"{first}, {second}"

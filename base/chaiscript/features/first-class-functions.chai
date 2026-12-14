@@ -1,0 +1,9 @@
+def addOne(x) { return x + 1 }
+def square(x) { return x * x }
+
+var operations = [addOne, square]
+var value = 3
+for (op : operations) {
+    value = op(value)
+}
+// value == 16

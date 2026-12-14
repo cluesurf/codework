@@ -1,0 +1,14 @@
+fn first_or_default[T](items: list[T], fallback: T) -> T {
+    if items.len() == 0 {
+        return fallback
+    }
+    return items.get(0)
+}
+
+fn main() -> int uses IO {
+    let nums: list[int] = [10, 20]
+    let empty: list[str] = []
+    println(first_or_default(nums, 0).to_str())
+    println(first_or_default(empty, "none"))
+    return 0
+}

@@ -1,0 +1,9 @@
+pub effect RaisesDivZero {
+  fn raiseDivZero() -> Int
+}
+
+pub fn divideSafe(a: Int, b: Int) -> Int !RaisesDivZero =
+  if b == 0 { perform RaisesDivZero.raiseDivZero() } else { a / b }
+
+pub fn addExact(a: Int, b: Int) -> Int =
+  a + b

@@ -1,0 +1,6 @@
+// Bootstrap Narra's self-hosted compiler to a binary fixpoint:
+//   narrac build src/narrac.nra -o build/stage2
+//   ./build/stage2 build src/narrac.nra -o build/stage3
+export function verifyFixpoint(stage2Hash: string, stage3Hash: string): bool {
+  return stage2Hash == stage3Hash
+}

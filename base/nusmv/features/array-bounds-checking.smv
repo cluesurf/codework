@@ -1,0 +1,11 @@
+MODULE main
+FROZENVAR
+  nums : array 0..2 of 0..30;
+VAR
+  idx : 0..2;
+INIT
+  nums[0] = 10 & nums[1] = 20 & nums[2] = 30 & idx = 2;
+DEFINE
+  readAt := nums[idx];
+-- Indexing nums[5] is rejected by NuSMV static array bounds checking
+INVARSPEC idx = 2 -> readAt = 30

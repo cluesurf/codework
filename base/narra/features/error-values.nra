@@ -1,0 +1,14 @@
+function safeDivide(numerator: int, divisor: int): Result<int, string> {
+  if (divisor == 0) {
+    return Result.Err("#DIV/0!")
+  }
+  return Result.Ok(numerator / divisor)
+}
+
+export function evalFormula(divisor: int): Result<int, string> {
+  const quotient = safeDivide(10, divisor)?
+  return Result.Ok(quotient + 5)
+}
+
+const ok = evalFormula(5)  // Result.Ok(7)
+const err = evalFormula(0) // Result.Err("#DIV/0!")

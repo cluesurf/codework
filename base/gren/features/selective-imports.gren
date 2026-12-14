@@ -1,0 +1,9 @@
+module SelectiveImport exposing (bounds)
+
+import Stats exposing (min, max)
+
+bounds : { low : Int, high : Int }
+bounds =
+    { low = min 3 7
+    , high = max 3 7
+    }

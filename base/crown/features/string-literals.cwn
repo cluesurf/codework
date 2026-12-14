@@ -1,0 +1,6 @@
+module strings {
+    pub fn check_greeting() -> bool {
+        let greeting: Text = "Hello, \"world\"\n"
+        return greeting.ends_with("\n")
+    }
+}

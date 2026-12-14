@@ -1,0 +1,13 @@
+module contracts.pre;
+
+@id("contracts.safe_div")
+fn safe_div(a: i64, b: i64) -> i64
+    requires b != 0
+{
+    a / b
+}
+
+@id("contracts.guarded")
+fn guarded(a: i64, b: i64) -> i64 {
+    if b != 0 { safe_div(a, b) } else { 0 }
+}

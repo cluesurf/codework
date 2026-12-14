@@ -1,0 +1,11 @@
+# Multiplex over channels and take the ready receive branch immediately
+ch_a = Channel(String).new(1)
+ch_b = Channel(String).new(1)
+ch_a.send("readyA")
+
+result = select
+when msg = ch_a.receive
+  msg
+when msg = ch_b.receive
+  msg
+end

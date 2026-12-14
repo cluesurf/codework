@@ -1,0 +1,11 @@
+module patterns.wildcard;
+
+fn middle(triple: (Int, Int, Int)) -> Int {
+    match triple {
+        (_, y, _) => y,
+    }
+}
+
+fn main() -> Int {
+    middle((10, 20, 30))
+}

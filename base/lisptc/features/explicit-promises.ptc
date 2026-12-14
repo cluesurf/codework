@@ -1,0 +1,13 @@
+(setq run-count 0)
+(setq deferred-total
+  (delay
+    (progn
+      (setq run-count (+ run-count 1))
+      (* 7 6))))
+
+(let* ((before run-count)
+       (first (force deferred-total))
+       (after-first run-count)
+       (second (force deferred-total))
+       (after-second run-count))
+  (echo (list before first after-first second after-second)))

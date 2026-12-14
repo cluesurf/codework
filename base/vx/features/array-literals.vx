@@ -1,0 +1,8 @@
+fn main() -> i32 {
+  let primes = [2, 3, 5, 7, 11];
+  let summary = (primes.len(), primes[0], primes[primes.len() - 1]);
+  print(summary.0); // 5
+  print(summary.1); // 2
+  print(summary.2); // 11
+  return 0;
+}

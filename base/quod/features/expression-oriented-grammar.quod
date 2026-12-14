@@ -1,0 +1,7 @@
+fn parityLabel(n: int) -> string
+  ensures n % 2 == 0 ==> result == "even"
+  ensures n % 2 != 0 ==> result == "odd"
+{
+  let label = if n % 2 == 0 { "even" } else { "odd" }
+  label
+}

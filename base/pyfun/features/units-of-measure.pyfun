@@ -1,0 +1,9 @@
+measure Meter
+measure Second
+
+let pure computeSpeed (distance: float<Meter>) (elapsed: float<Second>): float<Meter / Second> =
+  distance / elapsed
+
+let speed = computeSpeed 100.0<Meter> 10.0<Second>
+# 5.0<Meter> + 2.0<Second> is rejected at compile time
+print speed

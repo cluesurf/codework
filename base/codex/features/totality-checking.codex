@@ -1,0 +1,9 @@
+Chapter: Totality
+
+  total list-length : List a -> Nat
+  list-length (xs) =
+    when xs
+      is Nil -> Zero
+      is Cons _ tail -> Succ (list-length tail)
+
+  sample : Nat = list-length [1, 2, 3]

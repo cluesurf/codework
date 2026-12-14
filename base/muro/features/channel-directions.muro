@@ -1,0 +1,11 @@
+session send-only := send Int end
+session recv-only := recv Int end
+
+conform produce : send-only :=
+  put 42 done
+
+conform consume : recv-only :=
+  get (value : Int) done
+
+-- Calling `get` in `produce` or `put` in `consume` fails session direction checks
+meet free : consume with produce buffer 1

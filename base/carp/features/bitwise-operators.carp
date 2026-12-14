@@ -1,0 +1,9 @@
+; Bitwise operations act independently across each bit position
+(defn main []
+  (let [mask-a 0b1100
+        mask-b 0b1010
+        b-and (Int.bit-and mask-a mask-b)
+        b-or (Int.bit-or mask-a mask-b)
+        b-xor (Int.bit-xor mask-a mask-b)
+        b-not (Int.bit-and (Int.bit-not mask-a) 0b1111)]
+    (IO.println &(fmt "%d %d %d %d" b-and b-or b-xor b-not)))) ; 8 14 6 3

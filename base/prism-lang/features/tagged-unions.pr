@@ -1,0 +1,12 @@
+type Shape =
+  | Circle(Float)
+  | Rect(Float, Float)
+
+fn area(shape : Shape) : Float =
+  match shape of
+    Circle(radius) => 3.141592653589793 * radius * radius
+    Rect(width, height) => width * height
+
+fn main() : Unit =
+  println(show_float(area(Circle(3.0))))
+  println(show_float(area(Rect(4.0, 5.0))))

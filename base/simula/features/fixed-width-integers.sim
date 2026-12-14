@@ -1,0 +1,9 @@
+Begin
+   Short Integer Small;  ! 16-bit signed integer (2 bytes);
+   Integer Port;         ! 32-bit signed integer (4 bytes);
+   Long Real Counter;    ! 64-bit IEEE-754 double holding exact 53-bit ints;
+   Small := 127;
+   Port := 65535;
+   Counter := 1000000000000.0;
+   OutInt(Small, 0); OutText(" "); OutInt(Port, 0); OutImage;
+End;

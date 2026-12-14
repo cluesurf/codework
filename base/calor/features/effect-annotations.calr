@@ -1,0 +1,11 @@
+module Effects
+  func DivideSafe public (int:a, int:b) -> int
+    ! ex
+    if b == 0
+      throw DivideByZeroException()
+    return a / b
+
+  func AddExact public (int:a, int:b) -> int
+    !
+    // Calling DivideSafe here fails effect checking because AddExact is pure (!)
+    return a + b

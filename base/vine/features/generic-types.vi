@@ -1,0 +1,12 @@
+pub fn first_or_default[T*](items: List[T], fallback: T) -> T {
+  match items.pop_front() {
+    Some(first) { first }
+    None() { fallback }
+  }
+}
+
+pub fn main(&io: &IO) {
+  let num = first_or_default([10, 20], 0);
+  let label = first_or_default([], "none");
+  io.println("{num}, {label}"); // 10, none
+}

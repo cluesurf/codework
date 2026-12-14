@@ -1,0 +1,17 @@
+fn eval_formula(divisor: i64) -> Result(i64, str) effect(pure) {
+    if divisor == 0 {
+        return Err("#DIV/0!")
+    }
+    return Ok((10 / divisor) + 5)
+}
+
+fn main() {
+    match eval_formula(5) {
+        Ok(v) => print(v),       // 7
+        Err(e) => print(e),
+    }
+    match eval_formula(0) {
+        Ok(v) => print(v),
+        Err(e) => print(e),      // #DIV/0!
+    }
+}

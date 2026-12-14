@@ -1,0 +1,11 @@
+module Generics exposing (firstOrDefault, examples)
+
+firstOrDefault : Array a -> a -> a
+firstOrDefault items fallback =
+    Maybe.withDefault fallback (Array.first items)
+
+examples : { number : Int, label : String }
+examples =
+    { number = firstOrDefault [ 10, 20 ] 0
+    , label = firstOrDefault [] "none"
+    }

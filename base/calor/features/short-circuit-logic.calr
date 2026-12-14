@@ -1,0 +1,17 @@
+module ShortCircuit
+  let mut probeCount = 0
+
+  func ProbeSideEffect public () -> bool
+    ! mut
+    probeCount = probeCount + 1
+    return true
+
+  func SafeDivides public (int:divisor, int:dividend) -> bool
+    !
+    return divisor != 0 && (dividend % divisor == 0)
+
+  func Demo public () -> (bool, bool, int)
+    ! mut
+    let divides = SafeDivides(0, 10)
+    let skipped = true || ProbeSideEffect()
+    return (divides, skipped, probeCount)

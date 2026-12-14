@@ -1,0 +1,10 @@
+# Emit NanoISA bytecode and run on VM:
+# nanoc --emit-nvm hello.nano -o hello.nvm && nano_vm hello.nvm
+fn main() -> int {
+  (println "Hello, Ada!")
+  return 0
+}
+
+shadow main {
+  assert true
+}

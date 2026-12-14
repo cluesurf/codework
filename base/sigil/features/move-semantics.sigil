@@ -1,0 +1,20 @@
+fn consume(text: String) -> Int
+  intent "Take ownership of a heap string buffer and return its length"
+  requires none
+  ensures result >= 0
+  effects none
+{
+  return text.len();
+}
+
+fn transfer_buffer() -> Int
+  intent "Move ownership into consume so post-move reads are rejected"
+  requires none
+  ensures result == 5
+  effects none
+{
+  let buffer = String::from("sigil");
+  let len = consume(buffer);
+  // buffer.len() fails compile-time use-after-move checking
+  return len;
+}

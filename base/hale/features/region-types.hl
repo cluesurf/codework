@@ -1,0 +1,13 @@
+type Node<region r> {
+    value: Int;
+    next: Option<Ref<r, Node<r>>>;
+}
+
+fn sumNodes() -> Int {
+    region r {
+        let tail = alloc<r> Node { value: 7, next: None };
+        let head = alloc<r> Node { value: 5, next: Some(tail) };
+        // Returning `head` from region `r` is rejected at compile time.
+        return head.value + tail.value;
+    }
+}

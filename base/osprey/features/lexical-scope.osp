@@ -1,0 +1,12 @@
+let base = 10
+
+fn addBase(x: int) -> int = x + base
+
+fn caller() -> int {
+    let base = 100
+    addBase(5)
+}
+
+test("addBase resolves lexical base", fn() => {
+    expect(caller(), 15)
+})

@@ -1,0 +1,12 @@
+module Grading
+  func ClassifyScore public (int:score) -> string
+    !
+    match score
+      case 100 => return "perfect"
+      case >= 80 and <= 99 => return "strong"
+      case >= 60 and <= 79 => return "passing"
+      case _ => return "retry"
+
+  func Demo public () -> List<string>
+    !
+    return [ClassifyScore(100), ClassifyScore(88), ClassifyScore(65), ClassifyScore(42)]

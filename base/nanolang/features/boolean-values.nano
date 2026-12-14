@@ -1,0 +1,12 @@
+fn checkFlags() -> (bool, bool) {
+  let isReady: bool = true
+  let hasError: bool = false
+  # Integer `1` is rejected where `bool` is expected
+  let ready: bool = (and isReady (not hasError))
+  let failed: bool = (or (not isReady) hasError)
+  return (ready, failed)
+}
+
+shadow checkFlags {
+  assert (== (checkFlags) (true, false))
+}

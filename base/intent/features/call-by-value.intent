@@ -1,0 +1,13 @@
+module values version "1.0.0";
+
+function addTenLocally(amount: Int) returns Int {
+    let mutable localAmount: Int = amount;
+    localAmount = localAmount + 10;
+    return localAmount;
+}
+
+function checkCaller() returns Array<Int> {
+    let price: Int = 50;
+    let updated: Int = addTenLocally(price);
+    return [updated, price];
+}

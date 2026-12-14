@@ -1,0 +1,11 @@
+import List
+
+fn add_one(x : Int) : Int = x + 1
+fn square(x : Int) : Int = x * x
+
+fn run_pipeline(value : Int, ops : List(Int -> Int)) : Int =
+  List.fold(ops, value, fn(acc, op) = op(acc))
+
+fn main() : Unit =
+  let ops : List(Int -> Int) = [add_one, square]
+  println(show_int(run_pipeline(3, ops)))

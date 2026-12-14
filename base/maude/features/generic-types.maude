@@ -1,0 +1,16 @@
+fmod FIRST-OR-DEFAULT{X :: TRIV} is
+  protecting LIST{X} .
+  op firstOrDefault : List{X} X$Elt -> X$Elt .
+  vars H Fallback : X$Elt .
+  var T : List{X} .
+  eq firstOrDefault(nil, Fallback) = Fallback .
+  eq firstOrDefault(H T, Fallback) = H .
+endfm
+
+fmod GENERIC-DEMO is
+  protecting FIRST-OR-DEFAULT{Int} .
+  protecting FIRST-OR-DEFAULT{String} .
+endfm
+
+red firstOrDefault(10 20, 0) .
+red firstOrDefault(nil, "none") .

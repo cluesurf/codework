@@ -1,0 +1,10 @@
+; Primitive arguments are passed by value so local mutation never alters callers
+(defn add-ten-locally [amount]
+  (do
+    (set! amount (+ amount 10))
+    amount))
+
+(defn main []
+  (let [price 50
+        updated (add-ten-locally price)]
+    (IO.println &(fmt "returned=%d price=%d" updated price)))) ; returned=60 price=50

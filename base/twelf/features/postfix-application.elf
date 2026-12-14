@@ -1,0 +1,18 @@
+%use equality/integers.
+
+stack : type.
+empty : stack.
+push : integer -> stack -> stack.
+
+addTop : stack -> stack.
+mulTop : stack -> stack.
+%postfix 10 addTop.
+%postfix 10 mulTop.
+
+step : stack -> stack -> type.
+step/add : step ((push B (push A S)) addTop) (push (A + B) S).
+step/mul : step ((push B (push A S)) mulTop) (push (A * B) S).
+step/push : step (push N S) (push N S') <- step S S'.
+
+computeScaled : stack =
+  (push 5 ((push 4 (push 3 empty)) addTop)) mulTop.

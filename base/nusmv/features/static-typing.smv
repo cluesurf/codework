@@ -1,0 +1,12 @@
+MODULE lineTotal(unitPrice, quantity)
+DEFINE
+  total := unitPrice * quantity;
+
+MODULE main
+FROZENVAR
+  unitPrice : 0..100;
+  quantity : 0..100;
+VAR
+  order : lineTotal(unitPrice, quantity);
+INIT unitPrice = 15 & quantity = 3;
+INVARSPEC order.total = 45

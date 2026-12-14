@@ -1,0 +1,8 @@
+export function totalWordLength(): int {
+  const words = ["ant", "bear", "cat"]
+  let total = 0
+  for (const word of words) {
+    total = total + word.length
+  }
+  return total // 10
+}

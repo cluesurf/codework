@@ -1,0 +1,16 @@
+MACHINE ParallelSwap
+VARIABLES a b
+INVARIANTS
+  inv1: a ∈ ℤ
+  inv2: b ∈ ℤ
+EVENTS
+  INITIALISATION
+    begin
+      a := 1
+      b := 2
+    end
+  event swap
+    then
+      a, b := b, a
+    end
+END

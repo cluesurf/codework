@@ -1,0 +1,15 @@
+extern collect_gc: () -> int = gc.collect
+
+type Node = { name: str, mut next: Option Node }
+
+let makeOrphanCycle () =
+  let orphanA = Node { name = "a", next = None }
+  let orphanB = Node { name = "b", next = Some orphanA }
+  orphanA.next <- Some orphanB
+
+let tail = Node { name = "tail", next = None }
+let middle = Node { name = "middle", next = Some tail }
+let head = Node { name = "head", next = Some middle }
+makeOrphanCycle ()
+let reclaimed = collect_gc ()
+print f"head={head.name} reclaimed={reclaimed}"

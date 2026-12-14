@@ -1,0 +1,14 @@
+module Traffic
+
+type TrafficLight =
+  | Red
+  | Yellow
+  | Green
+
+public nextLight : TrafficLight -> TrafficLight
+let nextLight light =
+  match light with
+  | Red -> Green
+  | Yellow -> Red
+  | Green -> Yellow
+example: nextLight Red = Green

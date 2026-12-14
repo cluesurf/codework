@@ -1,0 +1,10 @@
+(
+  /* Host tracing GC keeps reachable $head chain while reclaiming local orphan graphs */
+  $head := { "id": "head", "next": { "id": "middle", "next": { "id": "tail" } } };
+  $discarded := (
+    $orphanA := { "id": "a" };
+    $orphanB := { "id": "b", "ref": $orphanA };
+    null
+  );
+  $head.next.next.id
+)

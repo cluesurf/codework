@@ -1,0 +1,14 @@
+fn find_in_grid(grid: [[i32; 3]; 2], target: i32) -> (i32, i32) {
+    let mut found_row: i32 = -1;
+    let mut found_col: i32 = -1;
+    'outer: for r in 0..2 {
+        for c in 0..3 {
+            if grid[r][c] == target {
+                found_row = r as i32;
+                found_col = c as i32;
+                break 'outer;
+            }
+        }
+    }
+    return (found_row, found_col);
+}

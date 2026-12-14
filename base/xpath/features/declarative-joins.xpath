@@ -1,0 +1,13 @@
+let $people := (
+      map { 'id': 1, 'name': 'Ada', 'departmentId': 10 },
+      map { 'id': 2, 'name': 'Ben', 'departmentId': 20 },
+      map { 'id': 3, 'name': 'Cam', 'departmentId': 10 }
+    ),
+    $departments := (
+      map { 'id': 10, 'name': 'Eng' },
+      map { 'id': 20, 'name': 'Ops' }
+    )
+return
+  for $p in sort($people, (), function($row) { $row?id }),
+      $d in $departments[?id = $p?departmentId]
+  return [$p?name, $d?name]

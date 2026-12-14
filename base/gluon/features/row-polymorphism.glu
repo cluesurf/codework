@@ -1,0 +1,5 @@
+let add_badge record : { name : String | r } -> { badge : String, name : String | r } =
+    { badge = "vip", ..record }
+
+let member = add_badge { name = "Ada", age = 36 }
+(member.name, member.age, member.badge)

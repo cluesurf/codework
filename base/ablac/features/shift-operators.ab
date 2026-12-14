@@ -1,0 +1,7 @@
+fun main: int {
+    val left = 3 << 2
+    val arithRight = -16 >> 2
+    val logicalRight = (-16 as u32) >> 2
+    print("$left $arithRight $logicalRight")
+    return 0
+}

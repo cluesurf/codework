@@ -1,0 +1,9 @@
+def parity(n: Int): String = {
+  val label = if (mod(n, 2) == 0) { "even" } else { "odd" }
+  label
+}
+
+def main() = {
+  println(parity(4))
+  println(parity(7))
+}

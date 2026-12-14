@@ -1,0 +1,13 @@
+module MemoryReuse
+
+public sumSlice : Array Int -> Int
+let sumSlice values =
+  Array.fold (fun acc x -> acc + x) 0 values
+
+public sumAndExtend : Unit -> (Int, Int)
+let sumAndExtend () =
+  let owned = Array.fromList [2, 4, 6]
+  let before = sumSlice owned
+  let updated = Array.push 8 owned // unique RC owner updates buffer in place
+  (before, sumSlice updated)
+example: sumAndExtend () = (12, 20)

@@ -1,0 +1,20 @@
+fn circle_area(radius: Float64) -> Float64
+  intent "Compute binary floating-point circle area"
+  requires radius >= 0.0
+  ensures result >= 0.0
+  effects none
+{
+  return 3.141592653589793 * radius * radius;
+}
+
+fn check_ieee754() -> (Float64, Bool, Bool)
+  intent "Evaluate area at 2.5 along with Infinity and NaN semantics"
+  requires none
+  ensures result.1 == true && result.2 == true
+  effects none
+{
+  let area = circle_area(2.5);
+  let inf_check = (1.0 / 0.0).is_infinite();
+  let nan_val = 0.0 / 0.0;
+  return (area, inf_check, nan_val != nan_val);
+}

@@ -1,0 +1,18 @@
+enum TrafficLight {
+  Red,
+  Yellow,
+  Green,
+}
+
+fn next_light(light: TrafficLight) -> TrafficLight
+  intent "Handle every TrafficLight variant exhaustively with no wildcard"
+  requires none
+  ensures none
+  effects none
+{
+  match light {
+    TrafficLight::Red => return TrafficLight::Green,
+    TrafficLight::Green => return TrafficLight::Yellow,
+    TrafficLight::Yellow => return TrafficLight::Red,
+  }
+}

@@ -1,0 +1,8 @@
+fn secondValue<A, B>(pair: (A, B)) -> B {
+    let (_, second) = pair
+    second
+}
+
+test("discard skips first tuple element", fn() => {
+    expect(secondValue(("ignored", 42)), 42)
+})

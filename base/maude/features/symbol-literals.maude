@@ -1,0 +1,10 @@
+fmod SYMBOL-LITERALS is
+  protecting QID .
+  ops left right other : -> Qid .
+  eq left = 'ready .
+  eq right = 'ready .
+  eq other = 'paused .
+endfm
+
+red left == right .
+red left == other .

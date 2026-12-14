@@ -1,0 +1,20 @@
+-- Generic tagged Result union models Ok and Err outcomes explicitly
+module body Ports is
+    generic [T: Free, E: Free]
+    union Result: Free is
+        case Ok is
+            value: T;
+        case Err is
+            message: E;
+    end;
+
+    function parsePort(portNum: Int32, isNumeric: Bool): Result[Int32, FixedArray[Nat8]] is
+        if not isNumeric then
+            return Err(message => "not a number");
+        else if (portNum >= 1) and (portNum <= 65535) then
+            return Ok(value => portNum);
+        else
+            return Err(message => "out of range");
+        end if;
+    end;
+end module body.

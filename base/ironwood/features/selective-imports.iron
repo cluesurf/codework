@@ -1,0 +1,11 @@
+package demo;
+
+import static stats.Metrics.min;
+import static stats.Metrics.max;
+
+public class Summary {
+    public static void main(String[] args) {
+        System.out.println(min(3, 7) + ", " + max(3, 7)); // 3, 7
+        // abs(-3); // compile error: abs was not imported
+    }
+}

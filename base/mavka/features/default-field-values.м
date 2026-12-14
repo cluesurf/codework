@@ -1,0 +1,8 @@
+структура ServerOptions
+  host текст = "localhost"
+  port число = 8080
+  tls логічне = ні
+кінець
+
+opts = ServerOptions(port=9000)
+друк([opts.host, opts.port, opts.tls])

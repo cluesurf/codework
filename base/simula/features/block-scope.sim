@@ -1,0 +1,11 @@
+Begin
+   Integer Total, InnerTotal;
+   Total := 10;
+   Begin
+      Integer Total;
+      Total := 25;
+      InnerTotal := Total;
+   End;
+   OutInt(InnerTotal, 0); OutText(" "); OutInt(Total, 0);
+   OutImage;
+End;

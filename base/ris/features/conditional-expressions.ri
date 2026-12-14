@@ -1,0 +1,11 @@
+# Conditional expression yields its branch value directly into tier
+def temperature_tier(temp: Int64) -> String
+  tier = if temp >= 30
+    "hot"
+  elsif temp >= 15
+    "mild"
+  else
+    "cold"
+  end
+  tier
+end

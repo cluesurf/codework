@@ -1,0 +1,11 @@
+sub halvings($n) {
+    my $steps = 0;
+    while ($n > 1) {
+        $n = $n div 2;
+        $steps = $steps + 1;
+    }
+    return $steps;
+}
+
+say halvings(1); # 0
+say halvings(8); # 3

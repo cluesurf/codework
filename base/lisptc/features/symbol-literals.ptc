@@ -1,0 +1,4 @@
+(let ((left 'ready)
+      (right 'ready)
+      (other 'paused))
+  (echo (list (eq? left right) (eq? left other))))

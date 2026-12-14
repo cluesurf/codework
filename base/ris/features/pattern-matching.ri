@@ -1,0 +1,13 @@
+# Exhaustive range pattern matching over integer scores
+def classify_score(score: Int64) -> String
+  case score
+  when 100
+    "perfect"
+  when 80..99
+    "strong"
+  when 60..79
+    "passing"
+  else
+    "retry"
+  end
+end

@@ -1,0 +1,6 @@
+# Embedded expressions inside double-quoted string interpolation
+def format_status(name: String, unread_count: Int64) -> String
+  "Hello, #{name} (#{unread_count} unread)"
+end
+
+puts format_status("Ada", 3)

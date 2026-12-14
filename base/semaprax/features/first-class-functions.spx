@@ -1,0 +1,17 @@
+module funcs.pipeline;
+
+@id("funcs.add_one")
+fn add_one(x: i64) -> i64 { x + 1 }
+
+@id("funcs.square")
+fn square(x: i64) -> i64 { x * x }
+
+@id("funcs.apply_pipeline")
+fn apply_pipeline() -> i64 {
+    let ops: Vec<fn(i64) -> i64> = [add_one, square];
+    let mut value: i64 = 3;
+    for step in ops {
+        value = step(value);
+    }
+    value
+}

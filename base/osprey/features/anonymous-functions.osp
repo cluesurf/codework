@@ -1,0 +1,7 @@
+fn makeAdder(step: int) -> fn(int) -> int =
+    fn(value) => value + step
+
+test("closure captures step from enclosing scope", fn() => {
+    let addFive = makeAdder(5)
+    expect(addFive(7), 12)
+})

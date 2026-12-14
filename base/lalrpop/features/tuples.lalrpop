@@ -1,0 +1,12 @@
+use std::str::FromStr;
+
+grammar;
+
+pub Pioneer: (&'input str, i32) = {
+    <name:r"[A-Za-z]+"> "," <year:Num> => {
+        let entry: (&str, i32) = (name, year);
+        (entry.0, entry.1)
+    },
+};
+
+Num: i32 = r"[0-9]+" => i32::from_str(<>).unwrap();

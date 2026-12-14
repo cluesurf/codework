@@ -1,0 +1,20 @@
+type Labeled struct {
+	label string
+}
+
+type Product struct {
+	label string
+	price int
+}
+
+def PrintLabel(item Labeled) (out string) {
+	---
+	:item.label -> :out
+}
+
+def Demo(start any) (out string) {
+	show PrintLabel
+	---
+	// Product structurally satisfies Labeled because it contains label: string.
+	:start -> { label: 'Tea', price: 5 } -> show -> :out
+}

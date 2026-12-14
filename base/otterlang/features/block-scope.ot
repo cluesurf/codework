@@ -1,0 +1,11 @@
+fn shadow_total() -> (int, int):
+    let total = 10
+    let mut inner_total = 0
+    if true:
+        let total = 25
+        inner_total = total
+    return (inner_total, total)
+
+fn main():
+    let (inner, outer) = shadow_total()
+    println(f"{inner}, {outer}")  # 25, 10

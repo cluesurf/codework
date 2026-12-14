@@ -1,0 +1,17 @@
+import "std/io"
+
+struct Triple {
+    x, y, z int
+}
+
+func middle(t Triple) int {
+    _ = t.x
+    _ = t.z
+    return t.y
+}
+
+func main() !int {
+    sample := Triple{x: 10, y: 20, z: 30}
+    try io.Printf("{}\n", middle(sample))
+    return 0
+}

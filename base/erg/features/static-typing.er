@@ -1,0 +1,4 @@
+line_total(unit_price: Int, quantity: Int): Int =
+    unit_price * quantity
+
+assert line_total(15, 3) == 45

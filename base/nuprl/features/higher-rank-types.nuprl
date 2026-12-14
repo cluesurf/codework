@@ -1,0 +1,9 @@
+*A apply_to_both
+apply_to_both(transform; numbers; words) ==
+  <transform(numbers), transform(words)>
+
+*T apply_to_both_wf
+⊢ ∀transform:(∀A:𝕌{1}. (A List) -> ℤ).
+  ∀numbers:(ℤ List). ∀words:(Tok List).
+  apply_to_both(transform; numbers; words) ∈ ℤ × ℤ
+BY Auto

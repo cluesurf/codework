@@ -1,0 +1,15 @@
+// Compile directly to a standalone native binary:
+// sigil build hello.sigil -o hello && ./hello
+module hello
+  targets server
+  trust none
+
+fn main() -> Int
+  intent "Print a greeting from a natively compiled executable"
+  requires none
+  ensures result == 0
+  effects console
+{
+  console.log(&"Hello, Ada!");
+  return 0;
+}

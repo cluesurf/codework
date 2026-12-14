@@ -1,0 +1,7 @@
+fn applyTwice(f: fn(int) -> int, value: int) -> int {
+  f(f(value))
+}
+
+fn demo() -> int {
+  applyTwice(|x: int| x + 3, 4)
+}

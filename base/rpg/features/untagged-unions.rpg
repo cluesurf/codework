@@ -1,0 +1,9 @@
+**FREE
+dcl-ds FloatBits qualified;
+  f float(4) pos(1);
+  bits uns(10) pos(1);
+end-ds;
+
+FloatBits.f = 1.0;
+dsply (%char(FloatBits.bits)); // 1065353216 (0x3F800000)
+*inlr = *on;

@@ -1,0 +1,11 @@
+MODULE FloorDivision;
+IMPORT Out;
+VAR
+  posQ, negQ, truncQ: INTEGER;
+BEGIN
+  posQ := 7 DIV 2;
+  negQ := (-7) DIV 2; (* Oberon DIV rounds toward -infinity: -4 *)
+  truncQ := -(7 DIV 2); (* Truncation toward zero: -3 *)
+  Out.Int(posQ, 0); Out.Char(' '); Out.Int(negQ, 0); Out.Char(' ');
+  Out.Int(truncQ, 0); Out.Ln
+END FloorDivision.

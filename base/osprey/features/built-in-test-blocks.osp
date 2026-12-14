@@ -1,0 +1,5 @@
+fn add(a: int, b: int) -> int = a + b
+
+test("add returns sum of two integers", fn() => {
+    expect(add(2, 3), 5)
+})

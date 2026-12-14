@@ -1,0 +1,11 @@
+fn abs_val(x: i64) -> i64
+  req x > i64::MIN
+  ens result >= 0 && (result == x || result == -x)
+  fx  pure
+{
+  if x < 0 {
+    -x
+  } else {
+    x
+  }
+}

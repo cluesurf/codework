@@ -1,0 +1,22 @@
+fn findCity(code: string) -> Option<string> {
+  if (== code "BKY") {
+    return (Some "Berkeley")
+  }
+  return None
+}
+
+fn cityOrUnknown(code: string) -> string {
+  return match (findCity code) {
+    Some(city) => city,
+    None => "unknown"
+  }
+}
+
+shadow findCity {
+  assert (== (cityOrUnknown "BKY") "Berkeley")
+  assert (== (cityOrUnknown "ZZZ") "unknown")
+}
+
+shadow cityOrUnknown {
+  assert (== (cityOrUnknown "BKY") "Berkeley")
+}

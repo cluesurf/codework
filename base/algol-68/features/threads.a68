@@ -1,0 +1,9 @@
+BEGIN
+  []INT left data = (1, 2, 3), right data = (4, 5, 6);
+  INT sum a := 0, sum b := 0;
+  PAR (
+    FOR i TO UPB left data DO sum a +:= left data[i] OD,
+    FOR i TO UPB right data DO sum b +:= right data[i] OD
+  );
+  print((sum a + sum b, newline))
+END

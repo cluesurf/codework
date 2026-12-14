@@ -1,0 +1,16 @@
+class BankAccount {
+    var owner
+    var balance
+    def BankAccount(owner, balance) {
+        this.owner = owner
+        this.balance = balance
+    }
+    def deposit(amount) {
+        this.balance += amount
+        return this.balance
+    }
+}
+
+var ada = BankAccount("Ada", 100)
+var lin = BankAccount("Lin", 200)
+ada.deposit(50)

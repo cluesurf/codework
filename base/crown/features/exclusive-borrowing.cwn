@@ -1,0 +1,13 @@
+module exclusive {
+    fn append_value(write list: Vec<i64>, value: i64) -> void {
+        list.push(value)
+    }
+
+    pub fn run() -> usize {
+        var nums: Vec<i64> = [1, 2, 3]
+        loan write nums as writer {
+            append_value(writer, 9)
+        }
+        return nums.length()
+    }
+}

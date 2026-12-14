@@ -8,6 +8,14 @@
   "codeEntry": "code.dats",
   "testEntry": "test.dats",
   "versionCommand": ["patscc", "--version"],
-  "buildCommand": ["patscc", "-O2", "-I", "{benchmarkDirectory}", "{source}", "-o", "{artifact}"],
+  "buildCommand": [
+    "sh",
+    "-c",
+    "mkdir -p \"$2/project\" && cp -R \"$1/.\" \"$2/project/\" && cd \"$2/project\" && patscc -O2 -DATS_MEMALLOC_LIBC -I \"$2/project\" \"$2/project/test.dats\" -o \"$3\"",
+    "sh",
+    "{benchmarkDirectory}",
+    "{buildDirectory}",
+    "{artifact}"
+  ],
   "runCommand": ["{artifact}"]
 }

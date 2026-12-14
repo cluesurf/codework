@@ -1,0 +1,10 @@
+function absVal(x: Int64) -> Int64
+    ensures result >= 0 and (result == x or result == -x)
+    terminates
+{
+    if x < 0 {
+        -x
+    } else {
+        x
+    }
+}

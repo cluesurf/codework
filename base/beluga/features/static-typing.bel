@@ -1,0 +1,12 @@
+LF nat : type = | z : nat | s : nat -> nat;
+
+rec add : [ |- nat] -> [ |- nat] -> [ |- nat] =
+fn x, y => case x of
+  | [ |- z] => y
+  | [ |- s N] => let [ |- R] = add [ |- N] y in [ |- s R];
+
+rec line_total : [ |- nat] -> [ |- nat] -> [ |- nat] =
+/ total q (line_total _ q) /
+fn unit_price, quantity => case quantity of
+  | [ |- z] => [ |- z]
+  | [ |- s Q] => add unit_price (line_total unit_price [ |- Q]);

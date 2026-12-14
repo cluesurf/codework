@@ -1,0 +1,12 @@
+fn addTenLocally(amount: int) -> int {
+  let mut localAmount: int = amount
+  set localAmount (+ localAmount 10)
+  return localAmount
+}
+
+shadow addTenLocally {
+  let price: int = 50
+  let updated: int = (addTenLocally price)
+  assert (== updated 60)
+  assert (== price 50)
+}

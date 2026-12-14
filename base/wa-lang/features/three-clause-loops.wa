@@ -1,0 +1,11 @@
+func sumPowersOfTwo() => i32 {
+    total := 0
+    for x := 1; x < 100; x *= 2 {
+        total += x
+    }
+    return total
+}
+
+func main {
+    println(sumPowersOfTwo())
+}

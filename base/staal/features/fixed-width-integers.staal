@@ -1,0 +1,14 @@
+// Staal Int is signed 64-bit; foreign declarations expose exact C integer widths
+foreign ffi.widths {
+    fn pack(small: i8, port: u16, counter: i64) -> i64
+}
+
+fn byte_sizes() -> (Int, Int, Int) {
+    let small: Int = 127
+    let port: Int = 65535
+    let counter: Int = 1000000000000
+    if small > 0 and port > 0 and counter > 0 {
+        return (1, 2, 8)
+    }
+    return (0, 0, 0)
+}

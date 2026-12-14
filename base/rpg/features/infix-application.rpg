@@ -1,0 +1,14 @@
+**FREE
+dcl-s result ind;
+
+result = divides(3: 12);
+dsply ('3 divides 12: ' + %char(result));
+*inlr = *on;
+
+dcl-proc divides;
+  dcl-pi *n ind;
+    a int(10) value;
+    b int(10) value;
+  end-pi;
+  return %rem(b: a) = 0;
+end-proc;

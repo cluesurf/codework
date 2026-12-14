@@ -1,0 +1,12 @@
+-- Immutable values eliminate dangling pointers and data races
+module demo.MemorySafety where
+
+sumSlice :: [Int] -> Int
+sumSlice xs = fold (+) 0 xs
+
+main :: IO ()
+main = do
+  let items = [2, 4, 6]
+  let total = sumSlice items
+  let updated = items ++ [8]
+  println ("sum=" ++ show total ++ " len=" ++ show (length updated))

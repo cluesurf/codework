@@ -1,0 +1,11 @@
+func add_ten_locally(mut amount: Int) -> Int {
+    amount = amount + 10
+    return amount
+}
+
+func main() {
+    let price = 50
+    let updated = add_ten_locally(price)
+    println(updated)
+    println(price)
+}

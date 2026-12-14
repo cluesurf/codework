@@ -1,0 +1,13 @@
+fmod SHAPE-UNION is
+  protecting FLOAT .
+  sort Shape .
+  op Circle : Float -> Shape [ctor] .
+  op Rect : Float Float -> Shape [ctor] .
+  op area : Shape -> Float .
+  vars R W H : Float .
+  eq area(Circle(R)) = 3.141592653589793 * R * R .
+  eq area(Rect(W, H)) = W * H .
+endfm
+
+red area(Circle(2.0)) .
+red area(Rect(3.0, 4.0)) .

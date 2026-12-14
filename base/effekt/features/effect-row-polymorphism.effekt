@@ -1,0 +1,12 @@
+effect Log(msg: String): Unit
+
+def applyTwice(x: Int) { f: Int => Int }: Int = f(f(x))
+
+def main() = {
+  val pureResult = applyTwice(4) { n => n + 1 }
+  println(pureResult)
+  try {
+    val logged = applyTwice(4) { n => do Log(show(n)); n + 1 }
+    println(logged)
+  } with Log { msg => println("log: ${msg}"); resume(()) }
+}

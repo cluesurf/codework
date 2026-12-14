@@ -1,0 +1,7 @@
+sub positive_ratio($numerator, $denominator) {
+    PRE { $denominator > 0 }
+    assert($denominator > 0, "denominator must be positive");
+    return $numerator / $denominator;
+}
+
+say positive_ratio(9.0, 3.0); # 3.0

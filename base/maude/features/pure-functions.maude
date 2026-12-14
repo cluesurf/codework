@@ -1,0 +1,10 @@
+fmod PURE-MATH is
+  protecting INT .
+  op squareSum : Int Int -> Int .
+  vars A B : Int .
+  --- Functional modules (fmod) permit only pure equations;
+  --- side-effecting rules (rl) and external I/O are rejected statically.
+  eq squareSum(A, B) = A * A + B * B .
+endfm
+
+red squareSum(3, 4) .

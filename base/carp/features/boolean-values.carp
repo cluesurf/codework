@@ -1,0 +1,8 @@
+; Booleans are a distinct type; integers cannot be used directly as conditions
+(defn main []
+  (let [is-ready true
+        has-error false
+        ok (and is-ready (not has-error))
+        failed (or (not is-ready) has-error)]
+    ; (if 1 "yes" "no") -> compile error: expected Bool, got Int
+    (IO.println &(fmt "ok=%s failed=%s" &(Bool.str ok) &(Bool.str failed)))))

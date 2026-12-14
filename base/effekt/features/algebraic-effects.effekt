@@ -1,0 +1,9 @@
+effect Ask(): String
+
+def greet(): String / { Ask } =
+  "Hello, ${do Ask()}!"
+
+def main() = {
+  val message = try { greet() } with Ask { resume("Ada") }
+  println(message)
+}

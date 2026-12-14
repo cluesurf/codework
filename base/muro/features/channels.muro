@@ -1,0 +1,12 @@
+session producer-proto := send Int end
+session consumer-proto := recv Int end
+
+conform producer : producer-proto :=
+  put 21 done
+
+conform consumer : consumer-proto :=
+  get (n : Int)
+  let doubled : Int := n * 2
+  done
+
+meet free : consumer with producer buffer 1

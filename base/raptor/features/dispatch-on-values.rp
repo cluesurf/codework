@@ -1,0 +1,12 @@
+multi sub area(%shape where { %shape{"kind"} eq "circle" }) {
+    my $r = %shape{"radius"};
+    return 3 * $r * $r;
+}
+
+multi sub area(%shape where { %shape{"kind"} eq "square" }) {
+    my $s = %shape{"side"};
+    return $s * $s;
+}
+
+say area((kind => "circle", radius => 4));
+say area((kind => "square", side => 5));

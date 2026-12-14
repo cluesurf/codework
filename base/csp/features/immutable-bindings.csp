@@ -1,0 +1,5 @@
+port = 8080
+nextPort = port + 1
+
+-- Attempting to redefine `port = 9090` in the same scope is rejected
+-- statically because all CSPM bindings are immutable.

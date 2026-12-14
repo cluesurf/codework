@@ -1,0 +1,11 @@
+MODULE main
+VAR
+  req : boolean;
+  stage1 : boolean;
+  ack : boolean;
+ASSIGN
+  init(stage1) := FALSE;
+  next(stage1) := req;
+  init(ack) := FALSE;
+  next(ack) := stage1;
+LTLSPEC G (req -> X X ack)

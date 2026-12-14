@@ -1,0 +1,9 @@
+fn addOne(n: int) -> int => n + 1
+fn square(n: int) -> int => n * n
+
+ops: (fn(int) -> int)[] = [addOne, square]
+value = 3
+for op in ops {
+    value = op(value)
+}
+print(value)

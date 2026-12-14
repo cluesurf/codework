@@ -1,0 +1,11 @@
+% Beluga editor/LSP mode reports inferred signature and span for `greet`.
+inductive Person : ctype =
+  | Ada : Person;
+
+inductive Greeting : ctype =
+  | Hello : Person -> Greeting;
+
+rec greet : Person -> Greeting =
+fn name => Hello name;
+
+rec sample : Greeting = greet Ada;

@@ -1,0 +1,9 @@
+import "std/io"
+
+func main() !int {
+    mut count := 10
+    mut ptr := &count
+    *ptr = 25
+    try io.Printf("{}\n", count)
+    return 0
+}

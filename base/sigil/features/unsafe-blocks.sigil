@@ -1,0 +1,13 @@
+module unchecked_access
+  targets server
+  trust unsafe_memory
+
+fn read_unchecked(items: &List<Int>, index: Int) -> Int
+  intent "Read an element without bounds checks inside an audited unsafe block"
+  requires index >= 0 && index < items.len()
+  ensures none
+  effects none
+{
+  // Calling items.get_unchecked(index) outside unsafe is rejected statically
+  return unsafe { items.get_unchecked(index) };
+}

@@ -1,0 +1,10 @@
+// Transpile to readable C and run natively:
+//   narrac emit-c greet.nra -o greet.c && cc greet.c -o greet && ./greet
+export function greet(name: string): string {
+  return `Hello, ${name}!`
+}
+
+export function run(args: Array<string>): int uses io {
+  print(greet("Ada"))
+  return 0
+}

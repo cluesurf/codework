@@ -1,0 +1,6 @@
+def makeAdder(step) {
+    return fun[step](value) { return value + step }
+}
+
+var addFive = makeAdder(5)
+var result = addFive(7) // 12

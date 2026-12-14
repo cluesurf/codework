@@ -1,0 +1,18 @@
+**FREE
+dcl-s alpha int(10) inz(10);
+dcl-s beta int(10) inz(25);
+
+swapValues(alpha: beta);
+dsply (%char(alpha) + ',' + %char(beta)); // 25,10
+*inlr = *on;
+
+dcl-proc swapValues;
+  dcl-pi *n;
+    left int(10);
+    right int(10);
+  end-pi;
+  dcl-s saved int(10);
+  saved = left;
+  left = right;
+  right = saved;
+end-proc;

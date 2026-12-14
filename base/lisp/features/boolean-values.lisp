@@ -1,0 +1,5 @@
+(let ((is-ready t)
+      (has-error nil))
+  (list (and is-ready (not has-error))
+        (or (not is-ready) has-error)
+        (typep 1 'boolean)))

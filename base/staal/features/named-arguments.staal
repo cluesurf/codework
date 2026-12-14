@@ -1,0 +1,11 @@
+fn connect(host: Text, port: Int, tls: Bool) -> Text {
+    let scheme = "http"
+    if tls {
+        set scheme = "https"
+    }
+    return "\(scheme)://\(host):\(port)"
+}
+
+fn main() -> Text {
+    return connect(tls: true, port: 443, host: "example.com")
+}

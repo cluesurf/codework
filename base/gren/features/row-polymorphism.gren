@@ -1,0 +1,9 @@
+module RowPolymorphism exposing (addBadge, promoted)
+
+addBadge : { r | name : String, badge : String } -> { r | name : String, badge : String }
+addBadge record =
+    { record | badge = "vip" }
+
+promoted : { name : String, age : Int, badge : String }
+promoted =
+    addBadge { name = "Ada", age = 36, badge = "member" }

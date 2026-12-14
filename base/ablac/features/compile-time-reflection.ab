@@ -1,0 +1,16 @@
+class User(val id: int, val name: string)
+
+compile fun <T> fieldNames(): [string] {
+    val info = #typeInfo<T>()
+    val names = List<string>()
+    for (field in info.fields) {
+        names.push(field.name)
+    }
+    return names.toArray()
+}
+
+fun main: int {
+    val names = #fieldNames<User>()
+    print("${names[0]}, ${names[1]}")
+    return 0
+}

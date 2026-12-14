@@ -1,0 +1,6 @@
+def hypotenuse(width: Double, height: Double): Double = {
+  def square(value: Double): Double = value * value
+  sqrt(square(width) + square(height))
+}
+
+def main() = println(hypotenuse(3.0, 4.0))

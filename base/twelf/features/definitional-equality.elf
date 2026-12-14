@@ -1,0 +1,20 @@
+%use equality/integers.
+
+eqInt : integer -> integer -> type.
+eqInt/refl : eqInt X X.
+
+% 2 + 3 reduces definitionally to 5 without lemmas or rewrites.
+sumProof : eqInt (2 + 3) 5 = eqInt/refl.
+
+list : type.
+nil : list.
+cons : integer -> list -> list.
+
+eqList : list -> list -> type.
+eqList/refl : eqList L L.
+
+appendPair : integer -> integer -> list -> list =
+  [a] [b] [rest] cons a (cons b rest).
+
+listProof : eqList (appendPair 1 2 (cons 3 nil))
+                   (cons 1 (cons 2 (cons 3 nil))) = eqList/refl.

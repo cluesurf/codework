@@ -1,0 +1,15 @@
+type Edge { from: Int; to: Int; }
+topic Next { payload: Edge; }
+
+locus Node {
+    bus { publish Next; subscribe Next as on_edge; }
+    fn on_edge(e: Edge) { emit Next(e); }
+}
+
+main locus GraphCheck {
+    // `hale check` explores finite hypergraphs up to scope 4 and
+    // returns a concrete cyclic countermodel violating acyclicity.
+    claims {
+        acyclic: forbid reaches(Node, Node) within 4;
+    }
+}

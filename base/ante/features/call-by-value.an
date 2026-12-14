@@ -1,0 +1,8 @@
+add_ten_locally (mut amount: I32) : I32 =
+    amount := amount + 10
+    amount
+
+main () =
+    price = 50
+    updated = add_ten_locally price
+    print (updated, price)

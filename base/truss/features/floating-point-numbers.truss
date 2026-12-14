@@ -1,0 +1,14 @@
+function circleArea(radius: Float64) -> Float64
+    terminates
+{
+    3.141592653589793 * radius * radius
+}
+
+function main() -> Int32 {
+    let area = circleArea(2.5)
+    let inf = 1.0 / 0.0
+    let nan = 0.0 / 0.0
+    assert(area > 19.634 && area < 19.635)
+    assert(inf.is_infinite() && nan != nan)
+    0
+}

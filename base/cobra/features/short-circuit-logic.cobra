@@ -1,0 +1,16 @@
+class LogicDemo
+    var _probeCount as int = 0
+
+    def safeDivides(divisor as int, dividend as int) as bool
+        return divisor <> 0 and (dividend % divisor == 0)
+
+    def probeSideEffect as bool
+        _probeCount += 1
+        return true
+
+    test
+        demo = LogicDemo()
+        assert not demo.safeDivides(0, 10)
+        assert demo.safeDivides(5, 10)
+        assert true or demo.probeSideEffect
+        assert demo._probeCount == 0

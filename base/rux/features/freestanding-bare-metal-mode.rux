@@ -1,0 +1,8 @@
+// Compile freestanding object with zero libc or OS dependencies:
+// rux build --freestanding mmio.rux -o mmio.o
+#![no_std]
+
+#[no_mangle]
+pub extern "C" fn add_mmio(a: u32, b: u32) -> u32 {
+    return a + b;
+}

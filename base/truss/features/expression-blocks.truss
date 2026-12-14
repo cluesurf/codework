@@ -1,0 +1,11 @@
+function computeArea() -> Int64
+    ensures result == 42
+    terminates
+{
+    let area = {
+        let width = 6
+        let height = 7
+        width * height
+    }
+    area
+}

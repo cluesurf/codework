@@ -1,0 +1,9 @@
+BEGIN
+  PROC display name = (REF STRING nickname) STRING:
+    IF nickname IS NIL THEN "guest" ELSE nickname FI;
+  REF STRING nickname := NIL;
+  print((display name(nickname), newline));
+  STRING chosen := "Ada";
+  nickname := chosen;
+  print((display name(nickname), newline))
+END

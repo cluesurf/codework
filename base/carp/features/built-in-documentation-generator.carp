@@ -1,0 +1,9 @@
+; doc attaches reference metadata exported to HTML via (save-docs Tax)
+(defmodule Tax
+  (doc add-tax "Adds fractional tax rate to price and returns the total.")
+  (defn add-tax [price rate]
+    (* price (+ 1.0 rate))))
+
+; Generate HTML docs from Carp: (save-docs Tax)
+(defn main []
+  (IO.println &(Double.str (Tax.add-tax 100.0 0.08)))) ; 108.0

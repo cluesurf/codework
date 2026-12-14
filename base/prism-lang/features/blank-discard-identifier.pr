@@ -1,0 +1,6 @@
+fn second_value(pair : (a, b)) : b =
+  let (_, second) = pair
+  second
+
+fn main() : Unit =
+  println(show_int(second_value(("ignore", 42))))

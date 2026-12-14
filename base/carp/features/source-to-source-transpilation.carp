@@ -1,0 +1,7 @@
+; Carp transpiles typed Lisp into readable C in out/main.c via `carp -b`
+(sig greet (Fn [&String] String))
+(defn greet [name]
+  (fmt "Hello, %s!" name))
+
+(defn main []
+  (IO.println &(greet "Ada"))) ; emits C function greet and prints Hello, Ada!

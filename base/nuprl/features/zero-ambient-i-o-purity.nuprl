@@ -1,0 +1,7 @@
+*A normalize_name
+normalize_name(s) == trim(s)
+
+*T normalize_name_pure
+⊢ ∀s:Tok. normalize_name(s) ∈ Tok
+BY Auto
+(* Without an explicit I/O event model, no clock, file, or env primitive exists *)

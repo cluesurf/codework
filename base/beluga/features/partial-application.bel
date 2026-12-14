@@ -1,0 +1,14 @@
+inductive Prefix : ctype =
+  | InfoPrefix : Prefix
+  | WarnPrefix : Prefix;
+
+inductive LogMsg : ctype =
+  | Ready : LogMsg
+  | Tagged : Prefix -> LogMsg -> LogMsg;
+
+rec format_tag : Prefix -> LogMsg -> LogMsg =
+fn prefix => fn text => Tagged prefix text;
+
+rec entry : LogMsg =
+  let info_log = format_tag InfoPrefix in
+  info_log Ready;

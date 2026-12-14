@@ -1,0 +1,10 @@
+mod NARROW-INVERT is
+  sort MyBool .
+  ops t f : -> MyBool [ctor] .
+  op invert : MyBool -> MyBool .
+  rl [inv-t] : invert(t) => f .
+  rl [inv-f] : invert(f) => t .
+endm
+
+--- Narrowing instantiates free variable X to f so invert(f) reduces to t
+vu-narrow [1] invert(X:MyBool) =>* t .

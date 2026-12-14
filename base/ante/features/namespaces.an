@@ -1,0 +1,9 @@
+import Csv
+import Tsv
+
+// Csv defines format (row: Vec String) : String
+// Tsv defines format (row: Vec String) : String
+main () =
+    row = ["a", "b", "c"]
+    print (Csv.format row)
+    print (Tsv.format row)

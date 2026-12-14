@@ -1,0 +1,9 @@
+// Start the official LSP server with: staalc lsp
+// Provides live diagnostics, hover signatures, completions, and formatting
+fn greet(name: Text) -> Text {
+    return "Hello, \(name)!"
+}
+
+fn main() -> Text {
+    return greet("Ada")
+}

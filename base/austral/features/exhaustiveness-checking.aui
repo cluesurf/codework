@@ -1,0 +1,16 @@
+-- Compiler verifies every union variant is handled without a wildcard fallback
+module body Signals is
+    union TrafficLight: Free is
+        case Red;
+        case Yellow;
+        case Green;
+    end;
+
+    function nextLight(light: TrafficLight): TrafficLight is
+        case light of
+            when Red do return Green();
+            when Green do return Yellow();
+            when Yellow do return Red();
+        end case;
+    end;
+end module body.

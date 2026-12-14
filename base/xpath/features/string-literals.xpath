@@ -1,0 +1,6 @@
+let $greeting := "Hello, ""world""" || codepoints-to-string(10)
+return map {
+  'text': $greeting,
+  'length': string-length($greeting),
+  'endsWithNewline': ends-with($greeting, codepoints-to-string(10))
+}

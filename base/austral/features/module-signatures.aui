@@ -1,0 +1,8 @@
+-- Module interface (.aui) exposes only public declarations and hides internal reset
+module Counter is
+    type CounterState: Free;
+
+    function zero(): CounterState;
+    function inc(c: CounterState): CounterState;
+    function value(c: CounterState): Int32;
+end module.

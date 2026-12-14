@@ -1,0 +1,8 @@
+data Vec (A : spec Type) : spec Nat -> Type :=
+  | vnil : Vec A zero
+  | vcons (k : spec Nat) (head : A) (tail : Vec A k) : Vec A (succ k)
+
+def safe-head : run (A : spec Type) -> (k : spec Nat) -> (v : Vec A (succ k)) -> A :=
+  fun (A : spec Type) (k : spec Nat) (v : Vec A (succ k)) =>
+    match v returning A with
+      | vcons _ x _ => x

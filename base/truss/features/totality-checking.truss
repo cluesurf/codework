@@ -1,0 +1,14 @@
+enum List<T> {
+    Nil,
+    Cons(T, Box<List<T>>)
+}
+
+function length<T>(xs: &List<T>) -> UInt64
+    decreases xs
+    terminates
+{
+    match xs {
+        List::Nil => 0,
+        List::Cons(_, tail) => 1 + length(tail)
+    }
+}

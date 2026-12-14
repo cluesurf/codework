@@ -1,0 +1,25 @@
+CONTEXT CsvFormat
+CONSTANTS csvFormat
+AXIOMS
+  axm1: csvFormat = (λ x · x ∈ STRING ∣ x)
+END
+
+CONTEXT TsvFormat
+CONSTANTS tsvFormat
+AXIOMS
+  axm1: tsvFormat = (λ x · x ∈ STRING ∣ x)
+END
+
+MACHINE Main
+SEES CsvFormat TsvFormat
+VARIABLES outCsv outTsv
+INVARIANTS
+  inv1: outCsv ∈ STRING
+  inv2: outTsv ∈ STRING
+EVENTS
+  INITIALISATION
+    begin
+      outCsv := csvFormat("a")
+      outTsv := tsvFormat("a")
+    end
+END

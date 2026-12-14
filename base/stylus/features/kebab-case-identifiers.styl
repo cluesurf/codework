@@ -1,0 +1,7 @@
+compute-net-total(gross-amount, discount-amount)
+  return gross-amount - discount-amount
+
+.invoice
+  --gross 250
+  --discount 35
+  --net compute-net-total(250, 35)

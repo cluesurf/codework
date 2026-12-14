@@ -1,0 +1,6 @@
+# Fixed-width integers with guaranteed platform-independent byte sizes
+small: Int8 = 127
+port: UInt16 = 65535
+counter: Int64 = 1000000000000
+
+puts "#{sizeof(Int8)}, #{sizeof(UInt16)}, #{sizeof(Int64)}"

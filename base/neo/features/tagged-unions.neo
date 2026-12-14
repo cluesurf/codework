@@ -1,0 +1,11 @@
+; Tagged union stores an explicit discriminant with each variant payload
+type Shape =
+  | Circle { radius : f64 }
+  | Rect { width : f64, height : f64 }
+
+fn area (shape : Shape) -> f64 =
+  match shape
+  | Circle { radius } => 3.141592653589793 * radius * radius
+  | Rect { width, height } => width * height
+
+fn rectArea () -> f64 = area(Rect { width = 3.0, height = 4.0 })

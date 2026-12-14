@@ -1,0 +1,7 @@
+// Compiled via LALRPOP codegen + `rustc` into a standalone native binary
+// that invokes `GreetingParser::new().parse("ada")` and prints "Hello, Ada!".
+grammar;
+
+pub Greeting: &'static str = {
+    "ada" => "Hello, Ada!",
+};

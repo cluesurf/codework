@@ -1,0 +1,17 @@
+module EffectRows
+  func ApplyTwice<E> public (Func<int, int> ! E : fn, int:x) -> int
+    ! E
+    return fn(fn(x))
+
+  func Inc public (int:n) -> int
+    !
+    return n + 1
+
+  func LogAndInc public (int:n) -> int
+    ! cw
+    Console.WriteLine(n)
+    return n + 1
+
+  func Demo public () -> (int, int)
+    ! cw
+    return (ApplyTwice(Inc, 4), ApplyTwice(LogAndInc, 4))

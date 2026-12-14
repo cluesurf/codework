@@ -1,0 +1,17 @@
+class InvalidPositive(message: String) extends Exception {
+  fun getMessage(): String { this.message }
+}
+
+fun parsePositive(text: String): Int {
+  value = text.toInt();
+  if (value <= 0) throw InvalidPositive("expected positive integer");
+  value
+}
+
+fun parseOrZero(text: String): Int {
+  try {
+    parsePositive(text)
+  } catch {
+  | InvalidPositive _ -> 0
+  }
+}

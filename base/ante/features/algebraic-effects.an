@@ -1,0 +1,11 @@
+effect Ask with
+    ask: Unit -> String
+
+greet () : String can Ask =
+    name = ask ()
+    "Hello, ${name}!"
+
+main () =
+    message = handle greet ()
+        | ask () -> resume "Ada"
+    print message

@@ -1,0 +1,8 @@
+; Debug.assert checks preconditions and aborts when violated
+(defn positive-ratio [numerator denominator]
+  (do
+    (Debug.assert (> denominator 0))
+    (/ numerator denominator)))
+
+(defn main []
+  (IO.println &(Double.str (positive-ratio 15.0 3.0)))) ; 5.0

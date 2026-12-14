@@ -1,0 +1,6 @@
+parityLabel(n) =
+  let
+    label = if n % 2 == 0 then "even" else "odd"
+  within label
+
+results = (parityLabel(4), parityLabel(7))

@@ -1,0 +1,4 @@
+let $applyTwice := function($fn as function(xs:integer) as xs:integer, $value as xs:integer) as xs:integer {
+  $fn($fn($value))
+}
+return $applyTwice(function($x) { $x + 3 }, 4)

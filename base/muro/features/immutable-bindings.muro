@@ -1,0 +1,7 @@
+def port : run Int := 8080
+
+def next-port : run Int :=
+  -- Reassigning `port := 9090` is rejected; bindings are immutable
+  port + 1
+
+def next-port-ok : evidence {next-port == 8081 : Int} := refl

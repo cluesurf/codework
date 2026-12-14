@@ -1,0 +1,7 @@
+classifyScore(100) = "perfect"
+classifyScore(score) =
+  if score >= 80 and score <= 99 then "strong"
+  else if score >= 60 and score <= 79 then "passing"
+  else "retry"
+
+results = < classifyScore(s) | s <- <100, 88, 65, 42> >

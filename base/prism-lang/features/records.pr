@@ -1,0 +1,8 @@
+type Book = { title : String, pages : Int }
+
+fn summary(book : Book) : String =
+  "{book.title} ({show_int(book.pages)} pages)"
+
+fn main() : Unit =
+  let sicp = Book { title = "SICP", pages = 657 }
+  println(summary(sicp))

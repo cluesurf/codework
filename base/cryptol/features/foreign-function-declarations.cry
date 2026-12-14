@@ -1,0 +1,9 @@
+module ForeignAbs where
+
+foreign abs : [32] -> [32]
+
+fromNeg : [32]
+fromNeg = abs (-42)
+
+fromPos : [32]
+fromPos = abs 17

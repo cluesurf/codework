@@ -1,0 +1,15 @@
+module Profiles exposing (Profile, original, promoted)
+
+type alias Profile =
+    { name : String
+    , role : String
+    , active : Bool
+    }
+
+original : Profile
+original =
+    { name = "Ada", role = "member", active = True }
+
+promoted : Profile
+promoted =
+    { original | role = "admin" }

@@ -1,0 +1,11 @@
+fn readAt(nums: int[], index: int) -> int {
+    return nums[index]
+}
+
+nums = [10, 20, 30]
+print(readAt(nums, 2))
+try {
+    print(readAt(nums, 5))
+} catch err {
+    print("bounds error: ${err}")
+}

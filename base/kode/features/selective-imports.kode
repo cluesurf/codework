@@ -1,0 +1,6 @@
+import { min, max } from stats
+
+low = min(3, 7)
+high = max(3, 7)
+// abs(-3) // Compile error: 'abs' was not imported from stats
+print("${low}..${high}")

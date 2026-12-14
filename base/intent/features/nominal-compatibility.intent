@@ -1,0 +1,13 @@
+module nominal version "1.0.0";
+
+entity Account {
+    field id: Int;
+}
+
+entity Customer {
+    field id: Int;
+}
+
+function closeAccount(account: Account) returns Int {
+    return account.id;
+}

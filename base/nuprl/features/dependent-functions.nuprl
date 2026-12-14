@@ -1,0 +1,9 @@
+*A Vec
+Vec(A; n) == {xs:(A List) | length(xs) = n ∈ ℕ}
+
+*A vec_head
+vec_head(xs) == hd(xs)
+
+*T vec_head_wf
+⊢ ∀A:𝕌{1}. ∀n:ℕ. ∀xs:Vec(A; n + 1). vec_head(xs) ∈ A
+BY D 0 THEN D 0 THEN D 0 THEN Auto

@@ -1,0 +1,13 @@
+module NullSafety where
+
+enum Option a = None | Some a
+
+findCity : [3][8] -> Option [8][8]
+findCity code =
+  if code == "BKY" then Some "Berkeley" else None
+
+resolveCity : [3][8] -> [8][8]
+resolveCity code =
+  case findCity code of
+    Some city -> city
+    None      -> "unknown "

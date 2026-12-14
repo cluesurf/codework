@@ -1,0 +1,11 @@
+MODULE StaticTyping;
+IMPORT Out;
+
+PROCEDURE LineTotal(unitPrice, quantity: INTEGER): INTEGER;
+BEGIN
+  RETURN unitPrice * quantity
+END LineTotal;
+
+BEGIN
+  Out.Int(LineTotal(15, 3), 0); Out.Ln
+END StaticTyping.

@@ -1,0 +1,19 @@
+component ExceptionDemo
+export Executable
+
+object NonPositiveError extends UncheckedException end
+
+parsePositive(text: String): ZZ32 = do
+  n = strToInt(text)
+  if n <= 0 then throw NonPositiveError end
+  n
+end
+
+safeParse(text: String): ZZ32 =
+  try parsePositive(text)
+  catch e
+    NonPositiveError => 0
+  end
+
+run() = println(safeParse("-4") " " safeParse("12"))
+end

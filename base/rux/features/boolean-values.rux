@@ -1,0 +1,8 @@
+fn evaluate_flags() -> (bool, bool) {
+    let is_ready: bool = true;
+    let has_error: bool = false;
+    // if 1 { return (false, false); } // compile error: condition requires `bool`
+    let can_start: bool = is_ready && !has_error;
+    let blocked: bool = !is_ready || has_error;
+    return (can_start, blocked);
+}

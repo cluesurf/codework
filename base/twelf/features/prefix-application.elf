@@ -1,0 +1,9 @@
+%use equality/integers.
+
+add : integer -> integer -> integer = [a] [b] a + b.
+mul : integer -> integer -> integer = [a] [b] a * b.
+
+computeScaled : integer -> integer -> integer -> integer =
+  [a] [b] [c] mul (add a b) c.
+
+result : integer = computeScaled 3 4 5.

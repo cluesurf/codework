@@ -1,0 +1,12 @@
+module Discard exposing (Pair(..), secondValue, extracted)
+
+type Pair a b
+    = Pair a b
+
+secondValue : Pair a b -> b
+secondValue (Pair _ second) =
+    second
+
+extracted : Int
+extracted =
+    secondValue (Pair "ignored" 42)

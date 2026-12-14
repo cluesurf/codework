@@ -1,0 +1,16 @@
+class BankAccount {
+    const owner: String;
+    var balance: Int;
+
+    fn deposit(amount: Int) -> Int {
+        this.balance = this.balance + amount;
+        return this.balance;
+    }
+}
+
+fn main() {
+    let alice = BankAccount(owner: "Alice", balance: 100);
+    let bob = BankAccount(owner: "Bob", balance: 100);
+    assert(alice.deposit(50) == 150);
+    assert(bob.balance == 100);
+}

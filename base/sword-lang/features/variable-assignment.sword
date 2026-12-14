@@ -1,0 +1,13 @@
+import "std/io"
+
+func computeScore() int {
+    mut score := 10
+    score = score + 15
+    score = 40
+    return score
+}
+
+func main() !int {
+    try io.Printf("{}\n", computeScore())
+    return 0
+}

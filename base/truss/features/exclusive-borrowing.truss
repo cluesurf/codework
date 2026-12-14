@@ -1,0 +1,14 @@
+function appendValue(list: &mutable Vec<Int64>, value: Int64)
+    ensures list.len == old(list.len) + 1
+    terminates
+    effects { read(list), write(list) }
+{
+    list.push(value)
+}
+
+function main() -> Int32 {
+    let mutable items = Vec::from([1, 2])
+    appendValue(&mutable items, 9)
+    assert(items.len == 3 && items[2] == 9)
+    0
+}

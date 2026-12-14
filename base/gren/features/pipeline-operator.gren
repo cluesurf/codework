@@ -1,0 +1,20 @@
+module Pipeline exposing (formattedName)
+
+import Char
+
+capitalize : String -> String
+capitalize word =
+    when String.popFirst word is
+        Just { first, rest } ->
+            String.fromChar (Char.toUpper first) ++ rest
+
+        Nothing ->
+            ""
+
+formattedName : String
+formattedName =
+    " ada lovelace "
+        |> String.trim
+        |> String.words
+        |> Array.map capitalize
+        |> String.join " "

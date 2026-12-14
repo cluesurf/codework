@@ -1,0 +1,15 @@
+enum TrafficLight {
+    Red,
+    Yellow,
+    Green
+}
+
+function nextLight(light: TrafficLight) -> TrafficLight
+    terminates
+{
+    match light {
+        TrafficLight::Red => TrafficLight::Green,
+        TrafficLight::Green => TrafficLight::Yellow,
+        TrafficLight::Yellow => TrafficLight::Red
+    }
+}

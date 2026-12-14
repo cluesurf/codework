@@ -1,0 +1,13 @@
+component OverloadDemo
+export Executable
+
+describe(value: ZZ32): String = "int: " value
+describe(value: String): String = "text: " value
+describe(first: ZZ32, second: ZZ32): String = "pair: " (first + second)
+
+run() = do
+  println(describe(7))
+  println(describe("hi"))
+  println(describe(3, 4))
+end
+end

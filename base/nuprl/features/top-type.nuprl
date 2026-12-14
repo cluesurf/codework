@@ -1,0 +1,9 @@
+*A describe_any
+describe_any(v) ==
+  if v ∈b ℤ then "int"
+  else if v ∈b Tok then "string"
+  else "bool"
+
+*T describe_any_top
+⊢ ∀x:Top. x ∈ Top
+BY Auto

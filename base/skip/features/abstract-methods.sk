@@ -1,0 +1,15 @@
+base class Shape {
+  fun area(): Float;
+
+  fun summary(): String {
+    "area=" + this.area().toString()
+  }
+}
+
+class Rectangle(width: Float, height: Float) extends Shape {
+  fun area(): Float { this.width * this.height }
+}
+
+fun demo(): String {
+  Rectangle(4.0, 5.0).summary()
+}

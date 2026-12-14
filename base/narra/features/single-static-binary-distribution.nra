@@ -1,0 +1,6 @@
+// Build a standalone statically linked executable with zero external shared libraries:
+//   narrac build --static hello.nra -o hello && file hello
+export function run(args: Array<string>): int uses io {
+  print("Hello, Ada!")
+  return 0
+}

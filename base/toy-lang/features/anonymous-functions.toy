@@ -1,0 +1,8 @@
+fn makeAdder(step: int) {
+    return fn (x: int) {
+        return x + step;
+    };
+}
+
+var addFive = makeAdder(5);
+print addFive(7);

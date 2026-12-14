@@ -1,0 +1,12 @@
+%use equality/integers.
+
+multiply : integer -> integer -> integer =
+  [a] [b] a * b.
+
+double : integer -> integer = multiply 2.
+result : integer = double 9.
+
+eq : integer -> integer -> type.
+eq/refl : eq X X.
+
+check : eq result 18 = eq/refl.

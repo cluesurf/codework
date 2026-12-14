@@ -1,0 +1,13 @@
+fn compute_branch(branch: Int) -> Int {
+    if branch == 0 {
+        return 2 * 21
+    }
+    return 1 + 1
+}
+
+// `parallel` runs child tasks inside a bounded scope and awaits all before returning
+fn main() -> Int {
+    let branches: List<Int, 2> = [0, 1]
+    let results = parallel(branches, compute_branch)
+    return sum(results)
+}

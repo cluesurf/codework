@@ -1,0 +1,10 @@
+(set-logic QF_LRA)
+(define-fun positiveRatio ((numerator Real) (denominator Real)) Real
+  (/ numerator denominator))
+(declare-const denominator Real)
+(declare-const ratio Real)
+(assert (> denominator 0.0))
+(assert (= denominator 4.0))
+(assert (= ratio (positiveRatio 10.0 denominator)))
+(check-sat)
+(get-value (ratio))

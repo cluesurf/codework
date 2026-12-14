@@ -1,0 +1,9 @@
+module Comments
+
+public activeValue : Unit -> Int
+let activeValue () =
+  (* outer block comment
+     (* inner nested comment: 100 + 200 *)
+     still inside the outer comment *)
+  42
+example: activeValue () = 42

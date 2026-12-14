@@ -1,0 +1,17 @@
+LF nat : type = | z : nat | s : nat -> nat;
+
+LF plus : nat -> nat -> nat -> type =
+  | plus_z : plus z N N
+  | plus_s : plus M N K -> plus (s M) N (s K);
+
+proof add_zero : {N : [ |- nat]} [ |- plus N z N] =
+/ total 1 /
+intros
+{ N : ( |- nat) | ; split N as
+  case z:
+  { | ; solve [ |- plus_z] }
+  case s N1:
+  { N1 : ( |- nat) |
+  ; by add_zero [ |- N1] as IH : [ |- plus N1 z N1];
+    let [ |- D] = IH in solve [ |- plus_s D] }
+};

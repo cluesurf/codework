@@ -1,0 +1,10 @@
+*A IntList
+IntList == rec(L. Unit + (ℤ × L))
+
+*A sum_list
+sum_list ==
+  letrec go(xs) = decide(xs; _. 0; p. let <h, t> = p in h + go(t)) in go
+
+*T sum_list_sample
+⊢ sum_list(inr(<1, inr(<2, inr(<3, inl(·)>)>)>)) = 6 ∈ ℤ
+BY Reduce THEN Auto

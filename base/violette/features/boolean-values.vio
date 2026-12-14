@@ -1,0 +1,9 @@
+func main() {
+    let is_ready: Bool = true
+    let has_error: Bool = false
+    let ok = is_ready && !has_error
+    let failed = !is_ready || has_error
+    // Integers like 1 cannot be used directly where Bool is required.
+    println(ok)
+    println(failed)
+}

@@ -1,0 +1,11 @@
+Begin
+   Real Procedure Hypotenuse(Width, Height); Real Width, Height;
+   Begin
+      Real Procedure Square(V); Real V;
+         Square := V * V;
+      Hypotenuse := Sqrt(Square(Width) + Square(Height));
+   End;
+
+   OutFix(Hypotenuse(3.0, 4.0), 1, 0);
+   OutImage;
+End;

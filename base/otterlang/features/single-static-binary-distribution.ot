@@ -1,0 +1,5 @@
+# Build a self-contained static executable:
+#   otter build --static hello.ot -o hello
+#   ldd ./hello   # statically linked, zero external shared libraries
+fn main():
+    println("Hello, Ada!")

@@ -1,0 +1,21 @@
+type TrackedBuffer {
+    label: Text,
+    refs: Int,
+}
+
+fn release_buffer(buf: TrackedBuffer, log: List<Text, 8>) -> (TrackedBuffer, List<Text, 8>) {
+    let remaining = buf.refs - 1
+    let updated = TrackedBuffer { label: buf.label, refs: remaining }
+    if remaining == 0 {
+        return (updated, append(log, buf.label))
+    }
+    return (updated, log)
+}
+
+fn main() -> List<Text, 8> {
+    let log: List<Text, 8> = []
+    let buf = TrackedBuffer { label: "alpha", refs: 2 }
+    let (buf1, log1) = release_buffer(buf, log)
+    let (buf2, log2) = release_buffer(buf1, log1)
+    return log2
+}

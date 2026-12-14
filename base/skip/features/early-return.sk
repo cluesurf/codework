@@ -1,0 +1,8 @@
+fun first_even(nums: Array<Int>): Int {
+  for (n in nums) {
+    if (n % 2 == 0) {
+      return n;
+    };
+  };
+  -1
+}

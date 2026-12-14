@@ -1,0 +1,6 @@
+// Compile to WebAssembly with: quod build --target wasm add.quod
+export fn add(a: int, b: int) -> int
+  ensures result == a + b
+{
+  a + b
+}

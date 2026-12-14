@@ -1,0 +1,18 @@
+grammar;
+
+pub NextLight: &'static str = {
+    <token:r"Red|Yellow|Green"> => {
+        enum TrafficLight { Red, Yellow, Green }
+        let light = match token {
+            "Red" => TrafficLight::Red,
+            "Yellow" => TrafficLight::Yellow,
+            _ => TrafficLight::Green,
+        };
+        // Exhaustive match with no wildcard arm; omitting any variant fails compilation.
+        match light {
+            TrafficLight::Red => "Green",
+            TrafficLight::Green => "Yellow",
+            TrafficLight::Yellow => "Red",
+        }
+    },
+};

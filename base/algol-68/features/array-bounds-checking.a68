@@ -1,0 +1,9 @@
+BEGIN
+  PROC read at = ([]INT nums, INT index) INT:
+    nums[index];
+  [0:2]INT nums := (10, 20, 30);
+  print((read at(nums, 2), newline));
+  # read at(nums, 5) raises a runtime bounds check error in ALGOL 68 #
+  BOOL in bounds = 5 >= LWB nums AND 5 <= UPB nums;
+  print((in bounds, newline))
+END

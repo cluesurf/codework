@@ -1,0 +1,6 @@
+module Parity where
+
+parityLabel : Integer -> [4][8]
+parityLabel n = label
+  where
+    label = if n % 2 == 0 then "even" else "odd "

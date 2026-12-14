@@ -1,0 +1,18 @@
+-- Record destructuring unpacks named fields into local bindings in one step
+module body Unpack is
+    record Point: Free is
+        x: Int32;
+        y: Int32;
+    end;
+
+    record Entry: Free is
+        name: FixedArray[Nat8];
+        score: Int32;
+    end;
+
+    function unpackAll(): Int32 is
+        let { x: Int32, y: Int32 } := Point(x => 3, y => 4);
+        let { name: FixedArray[Nat8], score: Int32 } := Entry(name => "Ada", score => 42);
+        return x + y + score;
+    end;
+end module body.

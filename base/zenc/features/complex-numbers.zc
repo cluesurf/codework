@@ -1,0 +1,14 @@
+include <complex.h>
+include <math.h>
+
+fn main() -> int {
+    let first: double complex = 3.0 + 4.0 * I;
+    let second: double complex = 1.0 - 2.0 * I;
+    let sum = first + second;
+    let product = first * second;
+    let magnitude = cabs(first);
+    assert(creal(sum) == 4.0 && cimag(sum) == 2.0, "sum is 4 + 2i");
+    assert(creal(product) == 11.0 && cimag(product) == -2.0, "product is 11 - 2i");
+    assert(fabs(magnitude - 5.0) < 1e-9, "|3 + 4i| is 5.0");
+    return 0;
+}

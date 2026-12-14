@@ -1,0 +1,18 @@
+var callCounter = 0
+
+fun nextIndex: int {
+    callCounter += 1
+    return 1
+}
+
+fun bumpSlot(counts: [int], getIndex: () -> int): int {
+    counts[getIndex()] += 5
+    return counts[1]
+}
+
+fun main: int {
+    val counts = [10, 20, 30]
+    val updated = bumpSlot(counts, nextIndex)
+    print("$updated (calls: $callCounter)")
+    return 0
+}

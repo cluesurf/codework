@@ -1,0 +1,19 @@
+effect RaisesDivZero {
+  fn fail() -> int
+}
+
+fn divideSafe(a: int, b: int) -> int ! RaisesDivZero {
+  if (== b 0) { return (perform RaisesDivZero.fail) }
+  return (/ a b)
+}
+
+pure fn addExact(a: int, b: int) -> int {
+  # Calling divideSafe here without handling RaisesDivZero is rejected statically
+  return (+ a b)
+}
+
+shadow divideSafe {
+  let res: int = handle (divideSafe 10 0) { RaisesDivZero.fail() => resume -1 }
+  assert (== res -1)
+}
+shadow addExact { assert (== (addExact 4 5) 9) }

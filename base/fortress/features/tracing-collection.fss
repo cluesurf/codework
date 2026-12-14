@@ -1,0 +1,18 @@
+component TracingGcDemo
+export Executable
+
+object Node(label: String, var next: Maybe[\Node\]) end
+
+buildOrphanCycle(): () = do
+  a = Node("orphanA", Nothing[\Node\])
+  b = Node("orphanB", Just(a))
+  a.next := Just(b)
+end
+
+run() = do
+  tail = Node("tail", Nothing[\Node\])
+  head = Node("head", Just(Node("middle", Just(tail))))
+  buildOrphanCycle()
+  println(head.label " -> " tail.label)
+end
+end

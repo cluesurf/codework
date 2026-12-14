@@ -1,0 +1,8 @@
+import "./stats.gdn" { min, max }
+
+fun main(_args: List<String>) {
+    let low = min(3, 7)
+    let high = max(3, 7)
+    // abs(-3) is an unbound-name error because only min and max were imported
+    println(low.string() ^ ".." ^ high.string())
+}

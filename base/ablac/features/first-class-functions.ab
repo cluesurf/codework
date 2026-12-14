@@ -1,0 +1,12 @@
+fun addOne(x: int): int = x + 1
+fun square(x: int): int = x * x
+
+fun main: int {
+    val operations: [(int) -> int] = [addOne, square]
+    var value = 3
+    for (op in operations) {
+        value = op(value)
+    }
+    print("$value")
+    return 0
+}

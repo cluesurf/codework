@@ -1,0 +1,8 @@
+-- Deterministic content-addressed builds emit identical SHA-256 digests
+-- across different build directories and timestamps:
+--   prism build --reproducible -o build-a/hello hello.pr
+--   prism build --reproducible -o build-b/hello hello.pr
+--   sha256sum build-a/hello build-b/hello
+
+fn main() : Unit =
+  println("Hello, Ada!")

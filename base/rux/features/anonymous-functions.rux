@@ -1,0 +1,10 @@
+fn make_adder(step: i64) -> fn(i64) -> i64 {
+    return |x: i64| -> i64 {
+        return x + step;
+    };
+}
+
+fn demo() -> i64 {
+    let add_five = make_adder(5);
+    return add_five(7);
+}

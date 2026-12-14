@@ -1,0 +1,10 @@
+import math;
+
+fn hypotenuse(width: float, height: float) {
+    fn square(value: float) {
+        return value * value;
+    }
+    return math.sqrt(square(width) + square(height));
+}
+
+print hypotenuse(3.0, 4.0);

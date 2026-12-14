@@ -1,0 +1,14 @@
+Begin
+   Class StepFiber;
+   Begin
+      Text Output;
+      Detach;
+      Output :- Copy("step1"); Detach;
+      Output :- Copy("step2");
+   End;
+
+   Ref(StepFiber) F;
+   F :- New StepFiber;
+   Call(F); OutText(F.Output); OutImage;
+   Call(F); OutText(F.Output); OutImage;
+End;

@@ -1,0 +1,5 @@
+-- Run directly in the CSPM interpreter (e.g. FDR4 refines / probcli):
+channel out : Seq(Char)
+
+HELLO = out!"Hello, Ada!" -> SKIP
+assert HELLO :[deadlock free [F]]

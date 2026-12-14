@@ -1,0 +1,10 @@
+*A line_total
+line_total(unitPrice; quantity) == unitPrice * quantity
+
+*T line_total_wf
+⊢ ∀unitPrice:ℤ. ∀quantity:ℤ. line_total(unitPrice; quantity) ∈ ℤ
+BY Auto
+
+*T line_total_eval
+⊢ line_total(15; 3) = 45 ∈ ℤ
+BY Reduce THEN Auto

@@ -1,0 +1,8 @@
+func line_total(unit_price: Int, quantity: Int) -> Int {
+    return unit_price * quantity
+}
+
+func main() {
+    let total: Int = line_total(15, 3)
+    println(total)
+}

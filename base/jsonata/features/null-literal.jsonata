@@ -1,0 +1,7 @@
+(
+  $nickname := null;
+  $displayName := function($name) {
+    ($exists($name) and $name != null) ? $name : "guest"
+  };
+  [$displayName($nickname), $displayName(""), $displayName("Ada")]
+)

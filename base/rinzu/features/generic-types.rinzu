@@ -1,0 +1,11 @@
+fn firstOrDefault<T>(items: List<T>, fallback: T) -> T {
+    if (items.length() > 0) {
+        return items[0];
+    }
+    return fallback;
+}
+
+fn main() {
+    assert(firstOrDefault([10, 20], 0) == 10);
+    assert(firstOrDefault([], "none") == "none");
+}

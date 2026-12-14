@@ -1,0 +1,8 @@
+module HigherOrder
+  func ApplyTwice public (Func<int, int>:fn, int:value) -> int
+    !
+    return fn(fn(value))
+
+  func Demo public () -> int
+    !
+    return ApplyTwice((int:x) => x + 3, 4)

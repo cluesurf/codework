@@ -1,0 +1,8 @@
+fun connect{host: String, port: Int, tls: Bool}: String {
+  scheme = if (tls) "https" else "http";
+  "${scheme}://${host}:${port}"
+}
+
+fun demo(): String {
+  connect{tls => true, port => 443, host => "example.com"}
+}

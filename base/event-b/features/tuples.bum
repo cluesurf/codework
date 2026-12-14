@@ -1,0 +1,9 @@
+CONTEXT PioneerTuple
+CONSTANTS pioneer
+AXIOMS
+  axm1: pioneer ∈ STRING × ℤ
+  axm2: pioneer = ("Ada" ↦ 1843)
+THEOREMS
+  thm1: prj1(pioneer) = "Ada"
+  thm2: prj2(pioneer) = 1843
+END

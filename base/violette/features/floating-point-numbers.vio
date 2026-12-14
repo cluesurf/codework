@@ -1,0 +1,12 @@
+func circle_area(radius: Float64) -> Float64 {
+    return 3.141592653589793 * radius * radius
+}
+
+func main() {
+    let area = circle_area(2.5)
+    let pos_inf = 1.0 / 0.0
+    let not_num = 0.0 / 0.0
+    println(area)
+    println(pos_inf)
+    println(not_num != not_num)
+}

@@ -1,0 +1,10 @@
+module Formatting
+
+public formatName : String -> String
+let formatName raw =
+  raw
+  |> String.trim
+  |> String.words
+  |> List.map String.capitalize
+  |> String.join " "
+example: formatName " ada lovelace " = "Ada Lovelace"

@@ -1,0 +1,15 @@
+module Logic
+
+public safeDivides : Int -> Int -> Bool
+let safeDivides divisor dividend =
+  divisor <> 0 && (dividend mod divisor = 0)
+
+public checkShortCircuit : Unit -> (Bool, Bool, Int) / { State }
+let checkShortCircuit () =
+  let probeCount = Ref.new 0
+  let probeSideEffect () =
+    Ref.set probeCount (Ref.get probeCount + 1)
+    true
+  let divOk = safeDivides 0 10
+  let orOk = true || probeSideEffect ()
+  (divOk, orOk, Ref.get probeCount)

@@ -1,0 +1,14 @@
+// Compile with: osprey main.osp --memory=arc
+effect Log { record: fn(string) -> Unit }
+
+type TrackedBuffer = {
+    label: string,
+    onDrop: fn(string) -> Unit with Log
+}
+
+fn demoArc() -> Unit with Log {
+    let first = Some(TrackedBuffer { label: "alpha", onDrop: fn(l) => perform Log.record(l) })
+    let second = first
+    let first = None // Reference count drops from 2 to 1; buffer stays alive
+    let second = None // Reference count reaches 0; onDrop runs deterministically
+}

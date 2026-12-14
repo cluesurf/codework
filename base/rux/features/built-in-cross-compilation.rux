@@ -1,0 +1,7 @@
+// Cross-compile without external toolchains:
+// rux build --target x86_64-linux hello.rux -o hello-linux
+// rux build --target aarch64-macos hello.rux -o hello-macos
+fn main() -> i32 {
+    println("Hello, Ada!");
+    return 0;
+}

@@ -1,0 +1,12 @@
+module control.tier;
+
+fn classify_temperature(temp: Int) -> String {
+    let tier = if temp >= 30 {
+        "hot"
+    } else if temp >= 15 {
+        "mild"
+    } else {
+        "cold"
+    };
+    tier
+}

@@ -1,0 +1,13 @@
+// Bootstrap fixpoint check for the self-hosted Sober compiler:
+// sober-stage1 build -o sober-stage2 ./cmd/sober
+// ./sober-stage2 build -o sober-stage3 ./cmd/sober
+// cmp sober-stage2 sober-stage3
+package main
+
+import "std/os"
+
+func main() int {
+    same := os.ReadFile("sober-stage2") == os.ReadFile("sober-stage3")
+    println("fixpoint=${same}")
+    return if same { 0 } else { 1 }
+}

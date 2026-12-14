@@ -1,0 +1,22 @@
+module MemoryGc
+  class Node
+    string:Name
+    Node?:Next
+
+    init (string:name)
+      this.Name = name
+      this.Next = null
+
+  func RunGcCheck public () -> string
+    ! mut, gc
+    let head = Node("head")
+    let middle = Node("middle")
+    let tail = Node("tail")
+    head.Next = middle
+    middle.Next = tail
+    let orphanA = Node("orphanA")
+    let orphanB = Node("orphanB")
+    orphanA.Next = orphanB
+    orphanB.Next = orphanA
+    GC.Collect()
+    return head.Next.Next.Name

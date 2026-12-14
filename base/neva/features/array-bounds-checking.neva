@@ -1,0 +1,15 @@
+import {
+	lists
+}
+
+const nums list<int> = [10, 20, 30]
+
+def ReadAt(index int) (val int, err error) {
+	at lists.At<int>
+	---
+	// Index 2 yields 30 on :val; index 5 emits an index-out-of-bounds error on :err.
+	$nums -> at:data
+	:index -> at:idx
+	at:res -> :val
+	at:err -> :err
+}

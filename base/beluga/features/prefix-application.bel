@@ -1,0 +1,16 @@
+LF nat : type = | z : nat | s : nat -> nat;
+
+rec add : [ |- nat] -> [ |- nat] -> [ |- nat] =
+/ total x (add x _) /
+fn x, y => case x of
+  | [ |- z] => y
+  | [ |- s N] => let [ |- R] = add [ |- N] y in [ |- s R];
+
+rec mul : [ |- nat] -> [ |- nat] -> [ |- nat] =
+/ total x (mul x _) /
+fn x, y => case x of
+  | [ |- z] => [ |- z]
+  | [ |- s N] => add y (mul [ |- N] y);
+
+rec compute_scaled : [ |- nat] -> [ |- nat] -> [ |- nat] -> [ |- nat] =
+fn a, b, c => mul (add a b) c;

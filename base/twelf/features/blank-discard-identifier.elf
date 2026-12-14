@@ -1,0 +1,9 @@
+%use equality/integers.
+
+pair : type.
+mkPair : integer -> integer -> pair.
+
+secondValue : pair -> integer -> type.
+secondValue/mk : secondValue (mkPair _ Y) Y.
+
+sample : secondValue (mkPair 10 20) 20 = secondValue/mk.

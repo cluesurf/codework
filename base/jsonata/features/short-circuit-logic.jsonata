@@ -1,0 +1,10 @@
+(
+  $safeDivides := function($divisor, $dividend) {
+    $divisor != 0 and ($dividend % $divisor = 0)
+  };
+  $probeSideEffect := function() { $error("should not run") };
+  {
+    "safe": $safeDivides(0, 10),
+    "shortCircuitOr": true or $probeSideEffect()
+  }
+)

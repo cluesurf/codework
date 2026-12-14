@@ -1,0 +1,7 @@
+use std/list
+
+pub fn sumDoubled() -> Int = {
+  let items = [1, 2, 3]
+  let doubled = items |> list.map(x => x * 2)
+  doubled |> list.fold(0, (acc, x) => acc + x)
+}

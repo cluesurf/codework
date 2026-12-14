@@ -1,0 +1,12 @@
+fn demo() -> (i64, i64)
+  req true
+  ens result.0 == 15 && result.1 == 2
+  fx  pure
+{
+  let base = 10;
+  let next = base + 5;
+  let mut counter = 0;
+  counter = counter + 1;
+  counter = counter + 1;
+  (next, counter)
+}

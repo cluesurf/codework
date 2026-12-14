@@ -1,0 +1,7 @@
+module PureMath exposing (squareSum)
+
+-- Gren has no impure statements or global mutable state;
+-- every function is statically guaranteed referentially transparent.
+squareSum : Int -> Int -> Int
+squareSum a b =
+    a * a + b * b

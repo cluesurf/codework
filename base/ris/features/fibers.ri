@@ -1,0 +1,8 @@
+# Cooperative fiber yields control back to caller at each yield point
+fiber = Fiber.new do
+  Fiber.yield "step1"
+  Fiber.yield "step2"
+end
+
+first = fiber.resume
+second = fiber.resume

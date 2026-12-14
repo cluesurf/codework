@@ -1,0 +1,10 @@
+const base: I32 = 10;
+
+fn add_base(x: I32) -> I32 {
+  x + base
+}
+
+pub fn call_with_shadow() -> I32 {
+  let base = 100;
+  add_base(5) // 15, using lexical base = 10
+}

@@ -1,0 +1,19 @@
+// Compile to a standalone native binary: truss build . -o hello
+contract Greeting {
+    function greeting() -> String
+        ensures result == "Hello, Ada!"
+        terminates
+}
+
+implementation NativeGreeting of Greeting {
+    function greeting() -> String {
+        "Hello, Ada!"
+    }
+}
+
+function main() -> Int32
+    effects { write_stdout }
+{
+    println(NativeGreeting::greeting())
+    0
+}

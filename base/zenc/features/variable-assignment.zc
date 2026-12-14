@@ -1,0 +1,10 @@
+fn compute_score() -> int {
+    let score: int = 10;
+    score = score + 15;
+    score = 40;
+    return score;
+}
+
+test "mutable binding accepts reassignment" {
+    expect(compute_score() == 40, "final score is 40");
+}

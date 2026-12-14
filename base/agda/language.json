@@ -8,5 +8,12 @@
   "codeEntry": "Code.agda",
   "testEntry": "Test.agda",
   "versionCommand": ["agda", "--version"],
-  "runCommand": ["agda", "--safe", "--include-path={benchmarkDirectory}", "{source}"]
+  "runCommand": [
+    "sh",
+    "-c",
+    "mkdir -p \"$2/project\" && cp -R \"$1/.\" \"$2/project/\" && agda --safe \"--include-path=$2/project\" \"$2/project/Test.agda\"",
+    "sh",
+    "{benchmarkDirectory}",
+    "{buildDirectory}"
+  ]
 }

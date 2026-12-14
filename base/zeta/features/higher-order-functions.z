@@ -1,0 +1,5 @@
+fn apply_twice(f: fn(i64) -> i64, value: i64) -> i64 {
+    f(f(value))
+}
+
+let result = apply_twice(|x| x + 3, 4); // 10

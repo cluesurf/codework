@@ -1,0 +1,16 @@
+fn sum_borrowed(items: &list[int]) -> int {
+    let mut total: int = 0
+    for value in items {
+        total = total + value
+    }
+    return total
+}
+
+fn main() -> int uses IO {
+    let mut values: list[int] = [10, 20, 30]
+    let initial_sum: int = sum_borrowed(&values)
+    values.push(40)
+    println(initial_sum.to_str())
+    println(sum_borrowed(&values).to_str())
+    return 0
+}

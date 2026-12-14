@@ -1,0 +1,15 @@
+fn bump_slot(counts: &mut [i32], get_index: fn(&mut i32) -> usize, calls: &mut i32) {
+    counts[get_index(calls)] += 5;
+}
+
+fn next_index(calls: &mut i32) -> usize {
+    *calls += 1;
+    return 1;
+}
+
+fn demo() -> (i32, i32) {
+    let mut counts: [i32; 3] = [1, 2, 3];
+    let mut call_counter: i32 = 0;
+    bump_slot(&mut counts, next_index, &mut call_counter);
+    return (counts[1], call_counter);
+}

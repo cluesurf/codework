@@ -1,0 +1,13 @@
+// Closed hierarchy: children are fixed inside Payment and cannot be extended externally.
+base class Payment {
+  children =
+  | Cash(amount: Float)
+  | Card(amount: Float, lastFour: String)
+}
+
+fun fee(payment: Payment): Float {
+  payment match {
+  | Cash(_) -> 0.0
+  | Card(amount, _) -> amount * 0.029
+  }
+}

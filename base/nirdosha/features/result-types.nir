@@ -1,0 +1,17 @@
+fn parse_port(text: str) -> Result(u16, str) effect(pure) {
+    match try_parse_i64(text) {
+        Err(_) => return Err("invalid integer"),
+        Ok(value) => {
+            if value < 1 || value > 65535 {
+                return Err("port out of range")
+            }
+            return Ok(value as u16)
+        },
+    }
+}
+
+fn main() {
+    let ok_port = parse_port("8080")
+    let bad_port = parse_port("0")
+    print(format_str("{:?} {:?}", ok_port, bad_port))
+}

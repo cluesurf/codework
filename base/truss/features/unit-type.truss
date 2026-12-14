@@ -1,0 +1,11 @@
+function recordPing() -> Unit
+    terminates
+{
+    ()
+}
+
+function main() -> Int32 {
+    let done: Unit = recordPing()
+    assert(done == ())
+    0
+}

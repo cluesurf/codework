@@ -1,0 +1,12 @@
+; Algebraic sum type with per-variant fields
+type Shape =
+  | Circle { radius : f64 }
+  | Rectangle { width : f64, height : f64 }
+
+fn area (shape : Shape) -> f64 =
+  match shape
+  | Circle { radius } => 3.141592653589793 * radius * radius
+  | Rectangle { width, height } => width * height
+
+fn circleArea () -> f64 = area(Circle { radius = 2.0 })
+fn rectArea () -> f64 = area(Rectangle { width = 3.0, height = 4.0 })

@@ -1,0 +1,13 @@
+var log: [string] = [];
+
+fn makeBuffer(label: string) {
+    return ["label": label, "release": fn () { log.push(label); }];
+}
+
+// Toy reference-counts heap values; dropping the last reference reclaims immediately.
+var first = makeBuffer("alpha");
+var second = first;
+first = null;
+second["release"]();
+second = null;
+print log;

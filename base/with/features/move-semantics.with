@@ -1,0 +1,8 @@
+fn consume(text: String) -> i32:
+    text.len()
+
+fn main():
+    let buffer = String.from("owned heap text")
+    let size = consume(buffer)
+    // Reading `buffer` after move is rejected statically
+    print(size)

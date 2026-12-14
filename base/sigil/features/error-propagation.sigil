@@ -1,0 +1,21 @@
+fn check_privileged(port: Int) -> Result<Int, String>
+  intent "Reject privileged ports below 1024"
+  requires port >= 1 && port <= 65535
+  ensures none
+  effects none
+{
+  if port < 1024 {
+    return Err("privileged port requires elevation");
+  }
+  return Ok(port);
+}
+
+fn parse_unprivileged_port(raw: &String) -> Result<Int, String>
+  intent "Parse and validate a non-privileged port using ? propagation"
+  requires none
+  ensures none
+  effects none
+{
+  let port = parse_port(raw)?;
+  return check_privileged(port);
+}

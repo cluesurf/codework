@@ -1,0 +1,8 @@
+# Deferred statement executes automatically on scope exit
+def run_with_trace() -> Array(String)
+  trace = [] of String
+  trace.push("open")
+  defer trace.push("close")
+  trace.push("work")
+  trace
+end

@@ -1,0 +1,5 @@
+fn middle(triple: (i64, i64, i64)) -> i64 {
+    match triple {
+        (_, y, _) => return y,
+    }
+}

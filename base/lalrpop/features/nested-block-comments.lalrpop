@@ -1,0 +1,11 @@
+grammar;
+
+pub ActiveValue: i32 = {
+    "active" => {
+        /* outer block comment disabling an older calculation
+           /* inner nested comment: let legacy = 10 + 20; */
+           let disabled = 0;
+        */
+        42
+    },
+};

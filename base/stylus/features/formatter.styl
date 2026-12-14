@@ -1,0 +1,8 @@
+// Canonical 2-space indented Stylus formatting (stylus-supremacy)
+greet(name)
+  return "Hello, " + name + "!"
+
+.hero
+  padding 16px
+  &::before
+    content greet("Ada")

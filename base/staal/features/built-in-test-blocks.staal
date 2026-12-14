@@ -1,0 +1,10 @@
+fn add(a: Int, b: Int) -> Int {
+    return a + b
+}
+
+// Run with: staalc test math_test.staal
+fn test_add() {
+    if add(2, 3) != 5 {
+        fail("expected add(2, 3) to equal 5")
+    }
+}

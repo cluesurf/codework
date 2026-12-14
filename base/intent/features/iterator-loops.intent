@@ -1,0 +1,10 @@
+module iteration version "1.0.0";
+
+function totalWordLength() returns Int {
+    let words: Array<String> = ["ant", "bear", "cat"];
+    let mutable total: Int = 0;
+    for word in words {
+        total = total + word.length();
+    }
+    return total;
+}

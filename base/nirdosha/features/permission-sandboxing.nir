@@ -1,0 +1,17 @@
+// Run with: nirdosha run --allow-read=./config.json app.nir
+fn load_config() -> Result(str, str) effect(fs_read) {
+    return read_file("./config.json")
+}
+
+fn fetch_remote() -> Result(str, str) effect(net) {
+    return http_get("https://example.com")
+}
+
+fn main() effect(fs_read, net, io) {
+    match load_config() {
+        Ok(text) => print(text),
+        Err(err) => print(err),
+    }
+    // Denied at sandbox boundary when --allow-net is omitted
+    let _ = fetch_remote()
+}

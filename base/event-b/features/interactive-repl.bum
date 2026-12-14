@@ -1,0 +1,11 @@
+CONTEXT ReplEval
+// Interactive ProB REPL session (probcli -repl):
+// >>> LET x BE x = 21 IN x * 2 END
+// 42
+CONSTANTS x result
+AXIOMS
+  axm1: x = 21
+  axm2: result = x * 2
+THEOREMS
+  thm1: result = 42
+END

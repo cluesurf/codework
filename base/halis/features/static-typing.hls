@@ -1,0 +1,10 @@
+fn line_total(unit_price: int, quantity: int) -> int {
+    return unit_price * quantity
+}
+
+fn main() -> int uses IO {
+    let total: int = line_total(15, 3)
+    println(total.to_str())
+    # line_total("15", 3) is rejected at compile time
+    return 0
+}

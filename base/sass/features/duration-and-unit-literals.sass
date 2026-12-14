@@ -1,0 +1,7 @@
+$timeout: 120s + 30s
+$timeout-ms: 0ms + $timeout
+
+.transition
+  --timeout-seconds: #{$timeout}
+  --timeout-ms: #{$timeout-ms}
+  transition-duration: $timeout

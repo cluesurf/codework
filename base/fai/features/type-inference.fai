@@ -1,0 +1,8 @@
+module Inference
+
+public sumDoubled : Unit -> Int
+let sumDoubled () =
+  let values = [1, 2, 3]
+  let doubled = List.map (fun x -> x * 2) values
+  List.fold (fun acc x -> acc + x) 0 doubled
+example: sumDoubled () = 12

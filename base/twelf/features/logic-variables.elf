@@ -1,0 +1,14 @@
+%use equality/integers.
+
+list : type.
+nil : list.
+cons : integer -> list -> list.
+
+append : list -> list -> list -> type.
+append/nil : append nil Ys Ys.
+append/cons : append (cons X Xs) Ys (cons X Zs)
+  <- append Xs Ys Zs.
+
+% Solves logic variable Target = cons 3 (cons 4 nil) bidirectionally.
+%query 1 * (append (cons 1 (cons 2 nil)) Target
+                   (cons 1 (cons 2 (cons 3 (cons 4 nil))))).

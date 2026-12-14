@@ -1,0 +1,13 @@
+type Shape =
+    | Circle(float)
+    | Rectangle(float, float)
+
+fn area(shape: Shape) -> float = match shape {
+    Circle(radius) => 3.14159265 * radius * radius
+    Rectangle(width, height) => width * height
+}
+
+test("sum type computes area per variant", fn() => {
+    expect(roundTo(area(Circle(2.0)), 5), 12.56637)
+    expect(area(Rectangle(3.0, 4.0)), 12.0)
+})

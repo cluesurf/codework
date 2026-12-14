@@ -1,0 +1,8 @@
+fn prime_summary() -> (usize, i64, i64)
+  req true
+  ens result == (5, 2, 11)
+  fx  pure
+{
+  let primes: [i64; 5] = [2, 3, 5, 7, 11];
+  (primes.len(), primes[0], primes[primes.len() - 1])
+}

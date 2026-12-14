@@ -1,0 +1,9 @@
+BEGIN
+  MODE LABELED = STRUCT(STRING label, INT price);
+  MODE PRODUCT = STRUCT(STRING label, INT price);
+  PROC print label = (LABELED item) VOID:
+    print((label OF item, newline));
+  # Structural mode equivalence allows PRODUCT wherever LABELED is expected #
+  PRODUCT tea = ("Tea", 5);
+  print label(tea)
+END

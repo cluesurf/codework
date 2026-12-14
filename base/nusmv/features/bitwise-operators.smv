@@ -1,0 +1,9 @@
+MODULE main
+DEFINE
+  maskA := 0ub4_1100;
+  maskB := 0ub4_1010;
+  bitAnd := maskA & maskB;
+  bitOr  := maskA | maskB;
+  bitXor := maskA xor maskB;
+  bitNot := !maskA;
+INVARSPEC bitAnd = 0ub4_1000 & bitOr = 0ub4_1110 & bitXor = 0ub4_0110 & bitNot = 0ub4_0011

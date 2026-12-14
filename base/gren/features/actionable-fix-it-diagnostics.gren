@@ -1,0 +1,11 @@
+module Diagnostics exposing (totalCount, doubled)
+
+totalCount : Int
+totalCount =
+    21
+
+-- Writing `totalCout * 2` makes `gren make` point to the exact span
+-- and suggest: "Maybe you want one of the following? totalCount"
+doubled : Int
+doubled =
+    totalCount * 2

@@ -1,0 +1,10 @@
+func circleArea(radius: f64) => f64 {
+    return 3.141592653589793 * radius * radius
+}
+
+func main {
+    zero := 0.0
+    posInf := 1.0 / zero
+    notANum := zero / zero
+    println(circleArea(2.5), posInf, notANum != notANum)
+}

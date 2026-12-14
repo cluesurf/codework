@@ -1,0 +1,10 @@
+fn firstOrDefault<T>(items: list<T>, fallback: T) -> T
+  ensures items.len() == 0 ==> result == fallback
+  ensures items.len() > 0 ==> result == items[0]
+{
+  if items.len() == 0 { fallback } else { items[0] }
+}
+
+fn demo() -> (int, string) {
+  (firstOrDefault([10, 20], 0), firstOrDefault([], "none"))
+}

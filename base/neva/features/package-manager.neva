@@ -1,0 +1,14 @@
+// Module manifest neva.yml: neva: 0.34.0, package: hello-demo (built via `neva build .`).
+import {
+	fmt
+	runtime
+}
+
+def Main(start any) (stop any) {
+	println fmt.Println
+	panic runtime.Panic
+	---
+	:start -> 'hello-demo' -> println:data
+	println:res -> :stop
+	println:err -> panic
+}

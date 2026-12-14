@@ -1,0 +1,10 @@
+record Link(label: String, next: Option[Link])
+
+def main() = {
+  val tail = Link("tail", None())
+  val middle = Link("middle", Some(tail))
+  val head = Link("head", Some(middle))
+  // Unreachable local structures on managed backends are reclaimed automatically.
+  val _ = Link("orphan", None())
+  println(head.label)
+}

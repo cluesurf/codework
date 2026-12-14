@@ -1,0 +1,8 @@
+// Canonical layout produced by `garden fmt`
+fun greet(name: String): String {
+    "Hello, " ^ name ^ "!"
+}
+
+fun main(_args: List<String>) {
+    println(greet("Ada"))
+}

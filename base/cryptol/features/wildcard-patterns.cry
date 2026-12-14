@@ -1,0 +1,7 @@
+module Wildcards where
+
+middle : {a, b, c} (a, b, c) -> b
+middle (_, y, _) = y
+
+result : Integer
+result = middle (10, 20, 30)

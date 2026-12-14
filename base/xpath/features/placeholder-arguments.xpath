@@ -1,0 +1,8 @@
+let $add := function($a as xs:integer, $b as xs:integer) as xs:integer { $a + $b },
+    $sub := function($a as xs:integer, $b as xs:integer) as xs:integer { $a - $b },
+    $inc := $add(?, 1),
+    $diff := $sub(?, ?)
+return map {
+  'mapped': array:for-each([1, 2, 3], $inc),
+  'difference': $diff(10, 4)
+}

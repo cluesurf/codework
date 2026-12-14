@@ -1,0 +1,14 @@
+Begin
+   Integer Ticks;
+   Integer Procedure NextTick;
+   Begin
+      Ticks := Ticks + 1;
+      NextTick := Ticks;
+   End;
+
+   Integer Procedure RepeatTwice(ValueExpr);
+      Name ValueExpr; Integer ValueExpr;
+      RepeatTwice := ValueExpr + ValueExpr;
+
+   OutInt(RepeatTwice(NextTick), 0); OutImage;
+End;

@@ -1,0 +1,8 @@
+Chapter: BlockScope
+
+  scoped-pair : (Integer, Integer) =
+    let total = 10
+    let inner-total =
+      let total = 25
+      total
+    (inner-total, total)

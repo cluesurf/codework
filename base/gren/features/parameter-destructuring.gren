@@ -1,0 +1,9 @@
+module Geometry exposing (manhattan, distance)
+
+manhattan : { x : Int, y : Int } -> Int
+manhattan { x, y } =
+    abs x + abs y
+
+distance : Int
+distance =
+    manhattan { x = -3, y = 4 }

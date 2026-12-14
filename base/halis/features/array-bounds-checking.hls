@@ -1,0 +1,10 @@
+fn read_at(nums: list[int], index: int) -> int {
+    return nums.get(index)
+}
+
+fn main() -> int uses IO {
+    let nums: list[int] = [10, 20, 30]
+    println(read_at(nums.clone(), 2).to_str())
+    # read_at(nums, 5) traps safely with an index-out-of-bounds error
+    return 0
+}

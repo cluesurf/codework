@@ -1,0 +1,8 @@
+module PureMath
+
+public squareSum : Int -> Int -> Int / {}
+let squareSum a b =
+  // Console I/O or global mutation is rejected statically by empty row {}.
+  a * a + b * b
+example: squareSum 3 4 = 25
+forall a b: squareSum a b = squareSum b a

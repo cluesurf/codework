@@ -1,0 +1,14 @@
+module Cities exposing (findCity, resolveCity)
+
+findCity : String -> Maybe String
+findCity code =
+    when code is
+        "BKY" ->
+            Just "Berkeley"
+
+        _ ->
+            Nothing
+
+resolveCity : String -> String
+resolveCity code =
+    Maybe.withDefault "unknown" (findCity code)

@@ -1,0 +1,15 @@
+; Procedural macro inspects field symbols at compile time to emit getters
+(deftype Point [x Int y Int])
+
+(defndynamic make-getter-form [type-name field]
+  (list 'defn (Symbol.concat ['get- field]) '[p]
+        (list 'copy (list (Symbol.concat [type-name '. field]) 'p))))
+
+(defmacro make-getters [type-name fields]
+  (cons 'do (map (fn [f] (make-getter-form type-name f)) fields)))
+
+(make-getters Point (x y))
+
+(defn main []
+  (let [pt (Point.init 3 8)]
+    (IO.println &(Int.str (get-y &pt))))) ; 8

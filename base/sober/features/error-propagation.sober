@@ -1,0 +1,19 @@
+package main
+
+type PortError error { reason string }
+
+func parsePort(raw string) (uint16, error?) {
+    if raw == "8080" { return 8080, nil }
+    if raw == "80" { return 80, nil }
+    return 0, PortError{reason: "invalid"}
+}
+
+func checkPrivileged(port uint16) (uint16, error?) {
+    if port < 1024 { return 0, PortError{reason: "privileged"} }
+    return port, nil
+}
+
+func openPort(raw string) (uint16, error?) {
+    port := parsePort(raw)?
+    return checkPrivileged(port)
+}

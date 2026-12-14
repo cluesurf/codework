@@ -1,0 +1,12 @@
+BEGIN
+  MODE CIRCLE = STRUCT(REAL radius), RECT = STRUCT(REAL width, height);
+  MODE SHAPE = UNION(CIRCLE, RECT);
+  PROC area = (SHAPE shape) REAL:
+    CASE shape IN
+      (CIRCLE c): pi * radius OF c ** 2,
+      (RECT r): width OF r * height OF r
+    ESAC;
+  CIRCLE c; radius OF c := 2.0;
+  RECT r = (3.0, 4.0);
+  print((fixed(area(c), 0, 5), " ", fixed(area(r), 0, 1), newline))
+END

@@ -1,0 +1,4 @@
+formatTag(prefix) = \ text @ prefix ^ text
+
+infoLog = formatTag("[info] ")
+result = infoLog("ready")

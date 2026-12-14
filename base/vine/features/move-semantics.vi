@@ -1,0 +1,13 @@
+// Omitting the `+` fork modifier makes Buffer move-only.
+pub struct Buffer(String);
+
+pub fn consume(Buffer(text): Buffer) -> N32 {
+  text.len()
+}
+
+pub fn demo_move() -> N32 {
+  let buf = Buffer("interaction nets");
+  let size = consume(buf);
+  // Using `buf` here fails to compile because ownership moved into consume
+  size
+}

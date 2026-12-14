@@ -1,0 +1,8 @@
+Chapter: Wildcards
+
+  middle : (a, b, c) -> b
+  middle (triple) =
+    when triple
+      is (_, y, _) -> y
+
+  second : Integer = middle (10, 20, 30)

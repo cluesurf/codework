@@ -1,0 +1,9 @@
+; Pure module with no effect(fs), effect(time), or effect(env) capabilities
+module names
+
+fn isSpace (b : u8) -> bool = b == 32 || b == 9 || b == 10
+
+fn normalize_name [n] (s : Arr u8 n) -> Arr u8 _ =
+  let start = loop (i = 0) while i < n && isSpace(s[i]) next (i + 1) yield i in
+  let stop = loop (j = n) while j > start && isSpace(s[j - 1]) next (j - 1) yield j in
+  arr(k in 0..(stop - start)) s[start + k]

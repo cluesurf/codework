@@ -1,0 +1,20 @@
+-- Plain let bindings are immutable by default; mutation requires State<Int>.
+public fn next_value(@Unit -> @Int)
+  requires(true)
+  ensures(@Int.result == 15)
+  effects(pure)
+{
+  let @Int = 10;
+  let @Int = @Int.0 + 5;
+  @Int.0
+}
+
+public fn bump_twice(@Unit -> @Int)
+  requires(true)
+  ensures(true)
+  effects(<State<Int>>)
+{
+  State.put(State.get() + 1);
+  State.put(State.get() + 1);
+  State.get()
+}

@@ -1,0 +1,12 @@
+padRight(text, width)
+  out = text
+  for i in 1..width
+    out = out + " " if length(split("", out)) < width
+  return out
+
+label = "pi"
+value = 3.14159
+row = "%s %s" % (padRight(label, 6) round(value, 2))
+
+.metric::before
+  content row

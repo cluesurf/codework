@@ -1,0 +1,21 @@
+public fn add_one(@Int -> @Int)
+  requires(true) ensures(@Int.result == @Int.0 + 1) effects(pure)
+{
+  @Int.0 + 1
+}
+
+public fn square(@Int -> @Int)
+  requires(true) ensures(@Int.result == @Int.0 * @Int.0) effects(pure)
+{
+  @Int.0 * @Int.0
+}
+
+public fn run_pipeline(@Unit -> @Int)
+  requires(true) ensures(@Int.result == 16) effects(pure)
+{
+  let @Array<Fn(@Int -> @Int) effects(pure)> = [add_one, square];
+  array_fold(@Array<Fn(@Int -> @Int) effects(pure)>.0, 3,
+    fn(@Int, @Fn(@Int -> @Int) effects(pure) -> @Int) effects(pure) {
+      @Fn(@Int -> @Int) effects(pure).0(@Int.0)
+    })
+}

@@ -1,0 +1,8 @@
+BEGIN
+  PROC hypotenuse = (REAL width, height) REAL:
+  BEGIN
+    PROC square = (REAL value) REAL: value * value;
+    sqrt(square(width) + square(height))
+  END;
+  print((fixed(hypotenuse(3.0, 4.0), 0, 1), newline))
+END

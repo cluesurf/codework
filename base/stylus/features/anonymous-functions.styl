@@ -1,0 +1,9 @@
+makeAdder(step)
+  return @(x) {
+    return x + step
+  }
+
+addFive = makeAdder(5)
+
+.closure-demo
+  --sum addFive(7)

@@ -1,0 +1,24 @@
+type Cell struct {
+    Value: i32
+    Err:   string
+}
+
+func divCell(a: i32, divisor: i32) => Cell {
+    if divisor == 0 {
+        return Cell{Err: "#DIV/0!"}
+    }
+    return Cell{Value: a / divisor}
+}
+
+func addCell(c: Cell, delta: i32) => Cell {
+    if c.Err != "" {
+        return c
+    }
+    return Cell{Value: c.Value + delta}
+}
+
+func main {
+    ok := addCell(divCell(10, 5), 5)
+    bad := addCell(divCell(10, 0), 5)
+    println(ok.Value, bad.Err)
+}

@@ -1,0 +1,10 @@
+base = 10
+next = base + 5
+
+# Mutable objects require the explicit `!` prefix.
+counter = !0
+counter.inc!()
+counter.inc!()
+
+assert next == 15
+assert counter == 2

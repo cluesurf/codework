@@ -1,0 +1,9 @@
+CONTEXT AllowedRoles
+CONSTANTS roles isAllowedRole
+AXIOMS
+  axm1: roles = {"admin", "editor", "viewer"}
+  axm2: isAllowedRole = (λ role · role ∈ STRING ∣ bool(role ∈ roles))
+THEOREMS
+  thm1: isAllowedRole("editor") = TRUE
+  thm2: isAllowedRole("guest") = FALSE
+END

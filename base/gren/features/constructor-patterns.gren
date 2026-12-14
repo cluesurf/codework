@@ -1,0 +1,16 @@
+module ConstructorMatch exposing (Shape(..), area)
+
+import Math
+
+type Shape
+    = Circle Float
+    | Rect Float Float
+
+area : Shape -> Float
+area shape =
+    when shape is
+        Circle r ->
+            Math.pi * r * r
+
+        Rect w h ->
+            w * h

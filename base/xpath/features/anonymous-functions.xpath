@@ -1,0 +1,5 @@
+let $makeAdder := function($step as xs:integer) {
+      function($x as xs:integer) as xs:integer { $x + $step }
+    },
+    $addFive := $makeAdder(5)
+return $addFive(7)

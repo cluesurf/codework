@@ -1,0 +1,6 @@
+BEGIN
+  PROC record ping = VOID: SKIP;
+  UNION(VOID, INT) done = (record ping; EMPTY);
+  BOOL is unit = CASE done IN (VOID): TRUE OUT FALSE ESAC;
+  print((is unit, newline))
+END

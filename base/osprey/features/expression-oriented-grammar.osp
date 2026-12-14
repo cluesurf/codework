@@ -1,0 +1,13 @@
+fn parityLabel(n: int) -> string {
+    let label = if n % 2 == 0 {
+        "even"
+    } else {
+        "odd"
+    }
+    label
+}
+
+test("conditional evaluates directly to a string", fn() => {
+    expect(parityLabel(4), "even")
+    expect(parityLabel(7), "odd")
+})

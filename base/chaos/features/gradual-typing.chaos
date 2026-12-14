@@ -1,0 +1,14 @@
+fn load_raw(flag: Bool) {
+  if flag { 21 } else { "bad" }
+}
+
+fn double_count(n: Int) -> Int {
+  n * 2
+}
+
+print(double_count(load_raw(true)))
+try {
+  print(double_count(load_raw(false)))
+} catch err {
+  print("type contract rejected: " + err.message)
+}

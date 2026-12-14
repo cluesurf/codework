@@ -1,0 +1,10 @@
+module Shifts where
+
+leftShift : [32]
+leftShift = (3 : [32]) << 2
+
+arithRight : [32]
+arithRight = (-16 : [32]) >>$ 2
+
+logicalRight : [32]
+logicalRight = (-16 : [32]) >> 2

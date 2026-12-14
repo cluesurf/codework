@@ -1,0 +1,12 @@
+module scope.lexical;
+
+const BASE: Int = 10;
+
+fn add_base(x: Int) -> Int {
+    x + BASE
+}
+
+fn caller() -> Int {
+    let BASE = 100;
+    add_base(5)
+}

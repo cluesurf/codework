@@ -1,0 +1,9 @@
+// Local binding types are deduced from their initializers and built-in signatures
+fn sum_doubled() -> Int {
+    let nums: List<Int, 8> = [1, 2, 3]
+    let doubled = map(nums, fn(x: Int) -> Int {
+        return x * 2
+    })
+    let total = sum(doubled)
+    return total
+}

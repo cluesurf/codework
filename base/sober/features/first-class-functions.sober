@@ -1,0 +1,14 @@
+package main
+
+func addOne(x int) int { return x + 1 }
+func square(x int) int { return x * x }
+
+func main() int {
+    ops := []func(int) int{addOne, square}
+    mut value := 3
+    for op in ops {
+        value = op(value)
+    }
+    println("${value}") // 16
+    return 0
+}

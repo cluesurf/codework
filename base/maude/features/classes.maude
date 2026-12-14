@@ -1,0 +1,16 @@
+omod BANK-ACCOUNT is
+  protecting INT .
+  protecting STRING .
+  class BankAccount | owner : String, balance : Int .
+  msg deposit : Oid Int -> Msg .
+  ops acc1 acc2 : -> Oid [ctor] .
+  var O : Oid .
+  vars B Amount : Int .
+  rl [deposit] :
+    deposit(O, Amount) < O : BankAccount | balance : B >
+    => < O : BankAccount | balance : B + Amount > .
+endom
+
+rew < acc1 : BankAccount | owner : "Ada", balance : 100 >
+    < acc2 : BankAccount | owner : "Lin", balance : 100 >
+    deposit(acc1, 50) .

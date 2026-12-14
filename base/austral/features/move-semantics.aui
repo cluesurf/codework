@@ -1,0 +1,18 @@
+-- Linear owned buffer moves into consume so post-move reads fail statically
+module body Moves is
+    record TextBuffer: Linear is
+        length: Int32;
+    end;
+
+    function consume(text: TextBuffer): Int32 is
+        let { length: Int32 } := text;
+        return length;
+    end;
+
+    function demo(): Int32 is
+        let buf: TextBuffer := TextBuffer(length => 18);
+        let n: Int32 := consume(buf);
+        -- buf cannot be read again after moving into consume
+        return n;
+    end;
+end module body.

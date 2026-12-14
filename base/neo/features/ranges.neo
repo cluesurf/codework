@@ -1,0 +1,4 @@
+; Bounded stepped progression 2, 4, 6, 8, 10 summed without manual listing
+fn sumEvenRange () -> i64 =
+  let steps = arr(k in 1..6) k * 2 in
+  sum(i in 0..5) steps[i]

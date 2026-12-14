@@ -1,0 +1,10 @@
+fmod MIXFIX-COND is
+  protecting BOOL .
+  protecting INT .
+  op if_then_else_ : Bool Int Int -> Int .
+  vars A B : Int .
+  eq if true then A else B = A .
+  eq if false then A else B = B .
+endfm
+
+red if true then 10 else 20 .

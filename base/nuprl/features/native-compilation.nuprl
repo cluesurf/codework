@@ -1,0 +1,9 @@
+*A hello
+hello == "Hello, Ada!"
+
+*T hello_wf
+⊢ hello ∈ Tok
+BY Auto
+
+(* Extract to OCaml and compile to a standalone native binary: *)
+(* extract_to_ocaml "hello.ml" `hello` -> ocamlopt -o hello hello.ml *)

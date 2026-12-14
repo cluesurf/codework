@@ -1,0 +1,9 @@
+**FREE
+dcl-s i int(10);
+dcl-s sumSquares int(10) inz(0);
+
+for i = 1 to 5 by 1;
+  sumSquares += i * i;
+endfor;
+dsply (%char(sumSquares)); // 55
+*inlr = *on;

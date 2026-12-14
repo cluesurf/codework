@@ -1,0 +1,10 @@
+BEGIN
+  MODE ANY = UNION(INT, STRING, BOOL);
+  PROC string length or minus one = (ANY value) INT:
+    CASE value IN
+      (STRING s): UPB s
+    OUT
+      -1
+    ESAC;
+  print((string length or minus one("algol"), string length or minus one(42), newline))
+END

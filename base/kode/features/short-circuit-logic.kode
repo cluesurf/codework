@@ -1,0 +1,14 @@
+probeCount = 0
+
+fn probeSideEffect() -> bool {
+    probeCount += 1
+    return true
+}
+
+fn safeDivides(divisor: int, dividend: int) -> bool {
+    return divisor != 0 && (dividend % divisor == 0)
+}
+
+a = safeDivides(0, 10)
+b = true || probeSideEffect()
+print("${a}, ${b}, probeCount=${probeCount}")

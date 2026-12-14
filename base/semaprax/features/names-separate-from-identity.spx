@@ -1,0 +1,15 @@
+module math.identity;
+
+// Both human names bind to the same persistent semantic node id.
+@id("math.inc_v1")
+fn add_one(x: i64) -> i64 {
+    x + 1
+}
+
+@alias("math.inc_v1")
+use increment = add_one;
+
+@id("math.verify")
+fn verify() -> bool {
+    add_one(4) == increment(4)
+}

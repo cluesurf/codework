@@ -1,0 +1,8 @@
+Chapter: PacketFilter
+
+Unbounded while loops are rejected statically inside punctual functions.
+
+  punctual filter-header : List UInt16 -> Boolean
+  filter-header (words) =
+    bounded-for (i : Integer between 0 and 7) true (\acc ->
+      acc and (word-at words i != 0))

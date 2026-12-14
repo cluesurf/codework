@@ -1,0 +1,14 @@
+# Module namespaces isolate identically named format functions
+module csv
+  pub def format(x: String) -> String
+    "#{x},"
+  end
+end
+
+module tsv
+  pub def format(x: String) -> String
+    "#{x}\t"
+  end
+end
+
+puts "#{csv::format("ada")}#{tsv::format("42")}"

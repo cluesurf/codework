@@ -1,0 +1,6 @@
+class Calculator
+    def add(a as int, b as int) as int is shared
+        return a + b
+
+    test
+        assert .add(2, 3) == 5

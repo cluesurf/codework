@@ -1,0 +1,21 @@
+use std::f64::consts::PI;
+use std::str::FromStr;
+
+grammar;
+
+pub ShapeArea: f64 = {
+    <kind:r"circle|rect"> <a:Float> <b:Float?> => {
+        enum Shape { Circle { radius: f64 }, Rect { width: f64, height: f64 } }
+        let shape = match (kind, b) {
+            ("circle", _) => Shape::Circle { radius: a },
+            (_, Some(h)) => Shape::Rect { width: a, height: h },
+            _ => Shape::Rect { width: a, height: a },
+        };
+        match shape {
+            Shape::Circle { radius } => PI * radius * radius,
+            Shape::Rect { width, height } => width * height,
+        }
+    },
+};
+
+Float: f64 = r"[0-9]+\.[0-9]+" => f64::from_str(<>).unwrap();

@@ -1,0 +1,12 @@
+*A Named
+Named == {name: Tok}
+
+*A Aged
+Aged == {age: ℤ}
+
+*A badge
+badge(person) == concat(person.name; concat(" ("; concat(int_to_tok(person.age); ")")))
+
+*T badge_type
+⊢ ∀person:(Named ∩ Aged). badge(person) ∈ Tok
+BY Auto

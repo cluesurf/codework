@@ -1,0 +1,10 @@
+; Optional values must be unpacked before reading the underlying string
+type Option T = None | Some T
+
+fn findCity (code : Arr u8 _) -> Option (Arr u8 _) =
+  if code == "BKY" then Some "Berkeley" else None
+
+fn resolveCity (code : Arr u8 _) -> Arr u8 _ =
+  match findCity(code)
+  | Some city => city
+  | None => "unknown"

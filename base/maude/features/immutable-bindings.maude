@@ -1,0 +1,10 @@
+fmod IMMUTABLE-BINDINGS is
+  protecting INT .
+  ops port nextPort : -> Int .
+  eq port = 8080 .
+  eq nextPort = port + 1 .
+  --- Constants defined by equations cannot be reassigned.
+endfm
+
+red port .
+red nextPort .

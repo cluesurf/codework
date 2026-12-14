@@ -1,0 +1,7 @@
+Product = Class { label = Str; price = Int }
+
+read_label(item: { .label = Str }): Str =
+    item.label
+
+tea = Product.new { label = "Tea"; price = 5 }
+assert read_label(tea) == "Tea"

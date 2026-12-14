@@ -1,0 +1,15 @@
+nat : type.
+z : nat.
+s : nat -> nat.
+
+addPair : nat -> nat -> nat -> type.
+add/z : addPair z Y Y.
+add/s : addPair (s X) Y (s S) <- addPair X Y S.
+
+% Forward mode (+ + -) computes sum.
+%mode addPair +X +Y -S.
+%query 1 * (addPair (s (s z)) (s (s (s z))) Sum).
+
+% Reverse mode (+ - +) solves for Y.
+%mode addPair +X -Y +S.
+%query 1 * (addPair (s (s z)) Y (s (s (s (s (s z)))))).

@@ -1,0 +1,8 @@
+{% set isReady = true %}
+{% set hasError = false %}
+
+{% set canProceed = isReady and not hasError %}
+{% set blocked = (not isReady) or hasError %}
+{% set strictIntCheck = (1 is same as(true)) %}
+
+{{ canProceed ? 'true' : 'false' }}, {{ blocked ? 'true' : 'false' }}, {{ strictIntCheck ? 'true' : 'false' }}

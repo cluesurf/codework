@@ -1,0 +1,11 @@
+LF nat : type =
+  | z : nat
+  | s : nat -> nat;
+
+LF even : nat -> type =
+  | ev_zero : even z
+  | ev_step : even N -> even (s (s N));
+
+rec even_four : [ |- even (s (s (s (s z))))] =
+  [ |- ev_step (ev_step ev_zero)];
+% [ |- even (s (s (s z)))] is uninhabited.

@@ -1,0 +1,18 @@
+class Account
+    var _balance as int
+
+    invariant
+        _balance >= 0
+
+    cue init(initial as int)
+        require initial >= 0
+        base.init
+        _balance = initial
+
+    def deposit(n as int)
+        require n >= 0
+        _balance += n
+
+    def withdraw(n as int)
+        require n >= 0 and n <= _balance
+        _balance -= n

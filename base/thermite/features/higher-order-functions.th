@@ -1,0 +1,19 @@
+fn apply_twice(f: fn(i64) -> i64, value: i64) -> i64
+  req true
+  ens true
+  fx  pure
+{ f(f(value)) }
+
+fn add_three(x: i64) -> i64
+  req true
+  ens result == x + 3
+  fx  pure
+{ x + 3 }
+
+fn demo() -> i64
+  req true
+  ens result == 10
+  fx  pure
+{
+  apply_twice(add_three, 4)
+}

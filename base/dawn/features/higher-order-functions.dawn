@@ -1,0 +1,5 @@
+pub fn applyTwice(f: (Int) -> Int, value: Int) -> Int =
+  f(f(value))
+
+pub fn main() -> Unit !io =
+  println("${applyTwice(x => x + 3, 4)}")

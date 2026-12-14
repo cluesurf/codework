@@ -1,0 +1,11 @@
+fun make_adder(step: Int): Fun<(Int), Int> {
+    fun(x: Int): Int {
+        x + step
+    }
+}
+
+fun main(_args: List<String>) {
+    let add_five = make_adder(5)
+    assert(add_five(7) == 12)
+    println(add_five(7).string())
+}

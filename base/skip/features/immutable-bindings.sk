@@ -1,0 +1,6 @@
+fun checkPort(): Int {
+  port = 8080;
+  nextPort = port + 1;
+  // port = 9090; // compile-time error: cannot reassign immutable binding
+  nextPort
+}

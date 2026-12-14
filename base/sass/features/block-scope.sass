@@ -1,0 +1,10 @@
+$total: 10
+
+@function read-scoped()
+  $total: 25
+  @return $total
+
+.totals
+  $inner-total: read-scoped()
+  --inner: #{$inner-total}
+  --outer: #{$total}

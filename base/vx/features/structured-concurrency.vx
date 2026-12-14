@@ -1,0 +1,12 @@
+fn main() -> i32 {
+  let mut left = 0;
+  let mut right = 0;
+
+  scope {
+    spawn on(Topology::CPU[0]) { left = 2 * 21; }
+    spawn on(Topology::CPU[1]) { right = 1 + 1; }
+  }
+
+  print(left + right); // 44
+  return 0;
+}

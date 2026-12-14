@@ -1,0 +1,10 @@
+fn main() -> int {
+    let mask_a: u8 = 0b1100;
+    let mask_b: u8 = 0b1010;
+    let bit_and: u8 = mask_a & mask_b;
+    let bit_or: u8 = mask_a | mask_b;
+    let bit_xor: u8 = mask_a ^ mask_b;
+    let bit_not: u8 = (~mask_a) & 0b1111;
+    assert(bit_and == 8 && bit_or == 14 && bit_xor == 6 && bit_not == 3, "bitwise results match");
+    return 0;
+}

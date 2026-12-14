@@ -1,0 +1,10 @@
+Chapter: Reproducible
+
+Build twice from distinct paths with: codex build hello.codex --reproducible
+
+  opening : [Console] Nothing =
+    print-line "Hello, Ada!"
+
+  hashes-match : Bytes -> Bytes -> Boolean
+  hashes-match (first-build) (second-build) =
+    sha256 first-build == sha256 second-build

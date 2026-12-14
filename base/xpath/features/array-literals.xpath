@@ -1,0 +1,6 @@
+let $primes := [2, 3, 5, 7, 11]
+return map {
+  'length': array:size($primes),
+  'first': $primes(1),
+  'last': $primes(array:size($primes))
+}

@@ -1,0 +1,11 @@
+component BoundsCheckDemo
+export Executable
+
+readAt(nums: Array[\ZZ32, ZZ32\], index: ZZ32): ZZ32 = nums[index]
+
+run() = do
+  nums = [10, 20, 30]
+  println(readAt(nums, 2))
+  (* readAt(nums, 5) raises IndexOutOfBounds at runtime *)
+end
+end

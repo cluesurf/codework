@@ -1,0 +1,5 @@
+@function compute-net-total($gross-amount, $discount-amount)
+  @return $gross-amount - $discount-amount
+
+.invoice
+  --net-total: #{compute-net-total(120, 25)}

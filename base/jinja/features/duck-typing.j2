@@ -1,0 +1,5 @@
+{% macro announce(speaker) -%}
+  {{ speaker.speak() }}
+{%- endmacro %}
+Dog: {{ announce(dog) }}
+Robot: {{ announce(robot) }}

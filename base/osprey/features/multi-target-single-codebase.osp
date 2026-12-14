@@ -1,0 +1,10 @@
+// Compile one source file to native LLVM and WebAssembly targets:
+// osprey greet.osp --target native -o greet
+// osprey greet.osp --target wasm32 --memory=arc -o greet.wasm
+@export
+fn greet(name: string) -> string =
+    "Hello, " + name + "!"
+
+test("shared module produces identical greeting across targets", fn() => {
+    expect(greet("Ada"), "Hello, Ada!")
+})

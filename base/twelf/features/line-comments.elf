@@ -1,0 +1,7 @@
+%use equality/integers.
+
+% Doubles the input integer by multiplying it by 2.
+doubleValue : integer -> integer =
+  [n] 2 * n. % multiply the parameter by two
+
+sampleResult : integer = doubleValue 6.

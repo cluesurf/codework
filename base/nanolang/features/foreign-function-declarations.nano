@@ -1,0 +1,9 @@
+extern fn abs(value: i32) -> i32
+
+fn checkAbs() -> (i32, i32) {
+  return ((abs -42), (abs 17))
+}
+
+shadow checkAbs {
+  assert (== (checkAbs) (42, 17))
+}

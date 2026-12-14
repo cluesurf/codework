@@ -1,0 +1,11 @@
+class GradualDemo
+    def loadRaw(flag as bool) as dynamic is shared
+        return if(flag, 21, 'bad')
+
+    def doubleCount(n as int) as int is shared
+        return n * 2
+
+    test
+        assert .doubleCount(.loadRaw(true)) == 42
+        expect InvalidCastException
+            .doubleCount(.loadRaw(false))

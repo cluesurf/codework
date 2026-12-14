@@ -1,0 +1,15 @@
+let base: int = 10
+
+fn add_base(x: int) -> int {
+    return x + base
+}
+
+fn caller() -> int {
+    let base: int = 100
+    return add_base(5)
+}
+
+fn main() -> int uses IO {
+    println(caller().to_str())
+    return 0
+}

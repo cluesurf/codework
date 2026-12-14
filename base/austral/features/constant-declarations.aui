@@ -1,0 +1,8 @@
+-- Compile-time constant declaration used directly in pure arithmetic
+module body Retry is
+    constant MAX_RETRIES: Int32 := 3;
+
+    function totalAttempts(extra: Int32): Int32 is
+        return MAX_RETRIES + extra;
+    end;
+end module body.

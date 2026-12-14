@@ -1,0 +1,9 @@
+(defun first-even (nums)
+  (block search
+    (dolist (n nums)
+      (when (= (mod n 2) 0)
+        (return-from search n)))
+    -1))
+
+(echo (first-even (list 1 3 6 8)))
+(echo (first-even (list 1 3 5)))

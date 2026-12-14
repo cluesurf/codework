@@ -1,0 +1,10 @@
+package demo;
+
+public class Text {
+    public static void main(String[] args) {
+        String greeting = "Hello, \"world\"\n";
+        boolean endsWithNewline = greeting.charAt(greeting.length() - 1) == '\n';
+        System.out.print(greeting);
+        System.out.println(endsWithNewline); // true
+    }
+}

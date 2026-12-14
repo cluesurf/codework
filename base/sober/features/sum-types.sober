@@ -1,0 +1,18 @@
+package main
+
+type Shape union {
+    Circle { radius float64 }
+    Rectangle { width float64, height float64 }
+}
+
+func area(shape Shape) float64 {
+    return match shape {
+        Circle{radius} => 3.141592653589793 * radius * radius
+        Rectangle{width, height} => width * height
+    }
+}
+
+func main() int {
+    println("${area(Circle{radius: 2.0})} ${area(Rectangle{width: 3.0, height: 4.0})}")
+    return 0
+}

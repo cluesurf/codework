@@ -1,0 +1,14 @@
+fun runWithTrace(trace: List<string>) {
+    trace.push("open")
+    defer {
+        trace.push("close")
+    }
+    trace.push("work")
+}
+
+fun main: int {
+    val trace = List<string>()
+    runWithTrace(trace)
+    // trace now holds ["open", "work", "close"]
+    return 0
+}

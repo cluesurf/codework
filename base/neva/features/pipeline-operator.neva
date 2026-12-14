@@ -1,0 +1,16 @@
+import {
+	strings
+}
+
+def FormatName(raw string) (res string) {
+	trim strings.TrimSpace
+	split strings.Split
+	title TitleWords
+	join strings.Join
+	---
+	:raw -> trim -> split:data
+	' ' -> split:sep
+	split -> title -> join:data
+	' ' -> join:sep
+	join -> :res
+}

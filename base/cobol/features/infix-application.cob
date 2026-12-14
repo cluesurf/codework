@@ -1,0 +1,16 @@
+       IDENTIFICATION DIVISION.
+       FUNCTION-ID. DIVIDES.
+       DATA DIVISION.
+       LINKAGE SECTION.
+       01 L-A      PIC S9(9) COMP-5.
+       01 L-B      PIC S9(9) COMP-5.
+       01 L-RESULT PIC 9.
+       PROCEDURE DIVISION USING L-A L-B RETURNING L-RESULT.
+           IF L-A NOT = 0 AND FUNCTION REM(L-B, L-A) = 0
+               MOVE 1 TO L-RESULT
+           ELSE
+               MOVE 0 TO L-RESULT
+           END-IF.
+           GOBACK.
+       END FUNCTION DIVIDES.
+      *> Invoke: COMPUTE WS-OK = FUNCTION DIVIDES(3, 12).

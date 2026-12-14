@@ -1,0 +1,15 @@
+MODULE HigherOrder;
+IMPORT Out;
+TYPE UnaryOp = PROCEDURE (x: INTEGER): INTEGER;
+
+PROCEDURE AddThree(x: INTEGER): INTEGER;
+BEGIN RETURN x + 3 END AddThree;
+
+PROCEDURE ApplyTwice(fn: UnaryOp; value: INTEGER): INTEGER;
+BEGIN
+  RETURN fn(fn(value))
+END ApplyTwice;
+
+BEGIN
+  Out.Int(ApplyTwice(AddThree, 4), 0); Out.Ln
+END HigherOrder.

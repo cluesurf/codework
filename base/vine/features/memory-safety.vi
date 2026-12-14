@@ -1,0 +1,14 @@
+fn sum_ref(&values: &List[N32]) -> N32 {
+  let total = 0;
+  for &item in values.iter_ref() {
+    total += item;
+  }
+  total
+}
+
+pub fn borrow_then_mutate() -> (N32, N32) {
+  let nums = [2, 4, 6];
+  let total = sum_ref(&nums);
+  nums.push_back(8);
+  (total, nums.len()) // (12, 4), zero GC
+}

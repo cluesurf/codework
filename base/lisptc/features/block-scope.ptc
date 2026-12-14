@@ -1,0 +1,5 @@
+(let ((total 10))
+  (let ((inner-total
+          (let ((total 25))
+            total)))
+    (echo (list inner-total total))))

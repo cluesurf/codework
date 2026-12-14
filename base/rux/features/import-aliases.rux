@@ -1,0 +1,8 @@
+use json_parser::parse as parse_json;
+use toml_parser::parse as parse_toml;
+
+fn parse_both(json_text: str, toml_text: str) -> bool {
+    let a = parse_json(json_text);
+    let b = parse_toml(toml_text);
+    return a.is_ok() && b.is_ok();
+}

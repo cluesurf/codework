@@ -1,0 +1,16 @@
+effect Flip(): Bool
+
+def chooseSum(): Int / { Flip } = {
+  val a = if (do Flip()) { 10 } else { 1 }
+  val b = if (do Flip()) { 10 } else { 1 }
+  a + b
+}
+
+def main() = {
+  val results = try {
+    [chooseSum()]
+  } with Flip {
+    append(resume(true), resume(false))
+  }
+  println(results)
+}

@@ -1,0 +1,12 @@
+// Staal Int arithmetic traps on overflow; checked_add_u8 enforces 0..255 explicitly
+fn checked_add_u8(a: Int, b: Int) -> Optional<Int> {
+    let sum_value = a + b
+    if sum_value > 255 or sum_value < 0 {
+        return none
+    }
+    return some(sum_value)
+}
+
+fn main() -> (Optional<Int>, Optional<Int>) {
+    return (checked_add_u8(200, 50), checked_add_u8(250, 10))
+}

@@ -1,0 +1,11 @@
+{% set colors = [
+  'red',
+  'green',
+  'blue',
+] %}
+
+{% macro joinTwo(first, second,) %}
+  {{- first ~ '-' ~ second -}}
+{% endmacro %}
+
+{{ colors|length }}: {{ _self.joinTwo(colors[0], colors[2],) }}

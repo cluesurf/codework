@@ -1,0 +1,8 @@
+module widths {
+    pub fn byte_sizes() -> (usize, usize, usize) {
+        let small: i8 = 127
+        let port: u16 = 65535
+        let counter: i64 = 1_000_000_000_000
+        return (size_of(small), size_of(port), size_of(counter))
+    }
+}

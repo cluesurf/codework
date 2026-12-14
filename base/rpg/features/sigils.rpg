@@ -1,0 +1,12 @@
+**FREE
+dcl-s $count int(10) inz(2);
+dcl-s @scores int(10) dim(2);
+dcl-ds #meta qualified;
+  active int(10) inz(1);
+end-ds;
+dcl-s total int(10);
+
+@scores = %list(10: 20);
+total = $count + %elem(@scores);
+dsply ('Total: ' + %char(total)); // 4
+*inlr = *on;

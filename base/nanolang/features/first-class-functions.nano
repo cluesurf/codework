@@ -1,0 +1,15 @@
+fn addOne(x: int) -> int { return (+ x 1) }
+fn square(x: int) -> int { return (* x x) }
+
+fn runPipeline(start: int) -> int {
+  let ops: array<fn(int) -> int> = [addOne, square]
+  let mut value: int = start
+  for op in ops {
+    set value (op value)
+  }
+  return value
+}
+
+shadow addOne { assert (== (addOne 3) 4) }
+shadow square { assert (== (square 4) 16) }
+shadow runPipeline { assert (== (runPipeline 3) 16) }

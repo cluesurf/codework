@@ -1,0 +1,19 @@
+(* Bounds-checked repetition read before extending owned storage *)
+ORIGIN '~beta/basiclib/betaenv'
+-- program: descriptor --
+(#
+   items: [3] @integer;
+   sumSlice: (# total: @integer
+     do 0 -> total;
+        (for i: items.range repeat total + items[i] -> total for)
+     exit total
+   #);
+   total: @integer;
+do
+   2 -> items[1]; 4 -> items[2]; 6 -> items[3];
+   sumSlice -> total;
+   1 -> items.extend;
+   8 -> items[4];
+   total -> putint; newline;
+   items.range -> putint; newline;
+#)

@@ -1,0 +1,8 @@
+grammar;
+
+pub Packet: (&'static str, Option<&'input str>) = {
+    "0x0800" <payload:Ipv4Header> => ("ipv4", Some(payload)),
+    <other:r"0x[0-9a-fA-F]{4}"> => ("ethernet_only", None),
+};
+
+Ipv4Header: &'input str = r"[0-9a-fA-F]{40}";

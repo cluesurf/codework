@@ -1,0 +1,8 @@
+func lineTotal(unitPrice: i32, quantity: i32) => i32 {
+    return unitPrice * quantity
+}
+
+func main {
+    total: i32 = lineTotal(15, 3)
+    println(total)
+}

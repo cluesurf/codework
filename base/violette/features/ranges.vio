@@ -1,0 +1,7 @@
+func sum_stepped_range() -> Int {
+    let mut total = 0
+    for n in (2..=10).step_by(2) {
+        total = total + n
+    }
+    return total
+}

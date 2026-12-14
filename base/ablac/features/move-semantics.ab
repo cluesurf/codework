@@ -1,0 +1,13 @@
+resource class OwnedText(val content: string)
+
+fun consume(text: OwnedText): int {
+    return text.content.length
+}
+
+fun main: int {
+    val buffer = OwnedText("abla-buffer")
+    val size = consume(move buffer)
+    // Using buffer after move is rejected by the ownership checker
+    print("$size")
+    return 0
+}

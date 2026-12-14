@@ -1,0 +1,11 @@
+module widths version "1.0.0";
+
+entry function main() returns Int {
+    let small: Int8 = 127;
+    let port: UInt16 = 65535;
+    let counter: Int64 = 1000000000000;
+    assert(size_of(small) == 1);
+    assert(size_of(port) == 2);
+    assert(size_of(counter) == 8);
+    return 0;
+}

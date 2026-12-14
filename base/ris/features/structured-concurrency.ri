@@ -1,0 +1,8 @@
+# Scoped task group awaits all child fibers before returning
+def compute_total() -> Int64
+  TaskGroup.scoped do |group|
+    left = group.spawn { 2 * 21 }
+    right = group.spawn { 1 + 1 }
+    left.await + right.await
+  end
+end

@@ -1,0 +1,14 @@
+import {
+	fmt
+	runtime
+}
+
+// Main is the required entry component; emitting to :stop exits with status 0.
+def Main(start any) (stop any) {
+	println fmt.Println
+	panic runtime.Panic
+	---
+	:start -> 'ready' -> println:data
+	println:res -> :stop
+	println:err -> panic
+}

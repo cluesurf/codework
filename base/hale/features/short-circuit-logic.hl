@@ -1,0 +1,16 @@
+var probeCount: Int = 0;
+
+fn safeDivides(divisor: Int, dividend: Int) -> Bool {
+    return divisor != 0 && (dividend % divisor == 0);
+}
+
+fn probeSideEffect() -> Bool {
+    probeCount = probeCount + 1;
+    return true;
+}
+
+fn main() {
+    let ok = safeDivides(0, 10);
+    let skipped = true || probeSideEffect();
+    println(to_string(ok) + " " + to_string(skipped) + " " + to_string(probeCount)); // false true 0
+}

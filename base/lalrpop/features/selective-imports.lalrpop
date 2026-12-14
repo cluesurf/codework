@@ -1,0 +1,13 @@
+use crate::stats::{min, max};
+use std::str::FromStr;
+
+grammar;
+
+pub Bounds: (i32, i32) = {
+    <a:Num> "," <b:Num> => {
+        // Only min and max are imported; referencing abs(-3) is an unbound-name error.
+        (min(a, b), max(a, b))
+    },
+};
+
+Num: i32 = r"-?[0-9]+" => i32::from_str(<>).unwrap();

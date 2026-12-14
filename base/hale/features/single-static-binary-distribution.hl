@@ -1,0 +1,7 @@
+// Build a fully statically linked binary with zero shared library dependencies:
+//   hale build --static hello.hl -o hello && ldd ./hello
+
+fn main() -> Int {
+    println("Hello, Ada!");
+    return 0;
+}

@@ -1,0 +1,6 @@
+; Canonical S-expression indentation produced by lisptc fmt
+(defun greet (name)
+  (let ((message (string-append "Hello, " name "!")))
+    message))
+
+(echo (greet "Ada"))

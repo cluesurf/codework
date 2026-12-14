@@ -1,0 +1,8 @@
+public fn check_greeting(@Unit -> @Bool)
+  requires(true)
+  ensures(@Bool.result == true)
+  effects(pure)
+{
+  let @String = "Hello, \"world\"\n";
+  string_ends_with(@String.0, "\n") && string_contains(@String.0, "\"world\"")
+}

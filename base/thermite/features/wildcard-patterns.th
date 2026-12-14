@@ -1,0 +1,9 @@
+fn middle(triple: (i64, i64, i64)) -> i64
+  req true
+  ens result == triple.1
+  fx  pure
+{
+  match triple {
+    (_, y, _) => y,
+  }
+}

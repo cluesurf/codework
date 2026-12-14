@@ -1,0 +1,12 @@
+package demo;
+
+public class Flags {
+    public static void main(String[] args) {
+        boolean isReady = true;
+        boolean hasError = false;
+        boolean canStart = isReady && !hasError;
+        boolean failed = !isReady || hasError;
+        System.out.println(canStart + ", " + failed); // true, false
+        // if (1) {} // compile error: int cannot be converted to boolean
+    }
+}

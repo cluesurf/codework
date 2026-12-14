@@ -1,0 +1,22 @@
+fn first_or_default<T>(items: &List<T>, fallback: T) -> T
+  intent "Return the first element of a list or the fallback value"
+  requires none
+  ensures none
+  effects none
+{
+  if items.is_empty() {
+    return fallback;
+  }
+  return items[0];
+}
+
+fn demo() -> (Int, String)
+  intent "Call generic first_or_default on integer and string lists"
+  requires none
+  ensures result.0 == 10 && result.1 == "none"
+  effects none
+{
+  let first_num = first_or_default(&[10, 20], 0);
+  let first_text = first_or_default(&[], "none");
+  return (first_num, first_text);
+}

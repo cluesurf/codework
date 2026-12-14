@@ -1,0 +1,17 @@
+MODULE PretestLoop;
+IMPORT Out;
+
+PROCEDURE Halvings(n: INTEGER): INTEGER;
+VAR steps: INTEGER;
+BEGIN
+  steps := 0;
+  WHILE n > 1 DO
+    n := n DIV 2;
+    INC(steps)
+  END;
+  RETURN steps
+END Halvings;
+
+BEGIN
+  Out.Int(Halvings(1), 0); Out.Char(' '); Out.Int(Halvings(16), 0); Out.Ln
+END PretestLoop.

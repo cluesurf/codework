@@ -1,0 +1,13 @@
+package demo;
+
+public class Masks {
+    public static void main(String[] args) {
+        int maskA = 0b1100;
+        int maskB = 0b1010;
+        int andBits = maskA & maskB;        // 8  (0b1000)
+        int orBits  = maskA | maskB;        // 14 (0b1110)
+        int xorBits = maskA ^ maskB;        // 6  (0b0110)
+        int notBits = (~maskA) & 0b1111;    // 3  (0b0011)
+        System.out.println(andBits + ", " + orBits + ", " + xorBits + ", " + notBits);
+    }
+}

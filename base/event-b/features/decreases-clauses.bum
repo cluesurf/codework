@@ -1,0 +1,20 @@
+MACHINE Ackermann
+VARIABLES m n
+INVARIANTS
+  inv1: m ∈ ℕ
+  inv2: n ∈ ℕ
+VARIANT m
+EVENTS
+  INITIALISATION
+    begin
+      m := 2
+      n := 1
+    end
+  event stepOuter
+    status convergent
+    when m > 0 ∧ n = 0
+    then
+      m := m - 1
+      n := 1
+    end
+END

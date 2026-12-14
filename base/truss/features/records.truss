@@ -1,0 +1,14 @@
+struct Book {
+    title: String,
+    pages: UInt64
+}
+
+function describeBook(book: Book) -> String {
+    book.title + " (" + book.pages.to_string() + " pages)"
+}
+
+function main() -> Int32 {
+    let book = Book { title: "SICP", pages: 657 }
+    assert(describeBook(book) == "SICP (657 pages)")
+    0
+}

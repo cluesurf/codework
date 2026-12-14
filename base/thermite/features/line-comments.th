@@ -1,0 +1,8 @@
+// Double an integer while preserving sign and overflow bounds.
+fn double_value(n: i64) -> i64
+  req n >= -1_000_000 && n <= 1_000_000
+  ens result == 2 * n
+  fx  pure
+{
+  2 * n // multiply input by 2
+}

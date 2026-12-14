@@ -1,0 +1,18 @@
+enum TrafficLight {
+  Red,
+  Yellow,
+  Green
+}
+
+# Compiler verifies every variant is handled with no wildcard fallback
+fn nextLight(light: TrafficLight) -> TrafficLight {
+  return match light {
+    TrafficLight.Red => TrafficLight.Green,
+    TrafficLight.Green => TrafficLight.Yellow,
+    TrafficLight.Yellow => TrafficLight.Red
+  }
+}
+
+shadow nextLight {
+  assert (== (nextLight TrafficLight.Yellow) TrafficLight.Red)
+}

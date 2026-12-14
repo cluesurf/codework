@@ -1,0 +1,20 @@
+module geometry.tagged;
+
+@id("geometry.shape")
+variant Shape {
+    @id("geometry.shape.circle")
+    Circle { @id("geometry.shape.circle.radius") radius: f64 },
+    @id("geometry.shape.rect")
+    Rect {
+        @id("geometry.shape.rect.width") width: f64,
+        @id("geometry.shape.rect.height") height: f64,
+    },
+}
+
+@id("geometry.area")
+fn area(shape: Shape) -> f64 {
+    match shape {
+        Shape::Circle { radius } => 3.141592653589793 * radius * radius,
+        Shape::Rect { width, height } => width * height,
+    }
+}

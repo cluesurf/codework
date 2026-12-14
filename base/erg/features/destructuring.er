@@ -1,0 +1,8 @@
+Point = Class { x = Int; y = Int }
+
+p = Point.new { x = 3; y = 4 }
+{ x; y } = p
+(name, score) = ("Ada", 42)
+
+assert x == 3 and y == 4
+assert name == "Ada" and score == 42

@@ -1,0 +1,9 @@
+fn add_ten_locally(amount: Int) -> Int {
+  let mut local_amount = amount
+  local_amount = local_amount + 10
+  local_amount
+}
+
+let price = 50
+let updated = add_ten_locally(price)
+print((updated, price))

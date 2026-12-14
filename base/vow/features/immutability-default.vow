@@ -1,0 +1,10 @@
+module Bindings
+
+fn demo_bindings() -> i64 {
+    let base: i64 = 10;
+    let next: i64 = base + 5;
+    let mut counter: i64 = 0;
+    counter = counter + 1;
+    counter = counter + 1;
+    next + counter
+}

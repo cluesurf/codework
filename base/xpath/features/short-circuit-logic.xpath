@@ -1,0 +1,7 @@
+let $safeDivides := function($divisor as xs:integer, $dividend as xs:integer) as xs:boolean {
+      if ($divisor ne 0) then ($dividend mod $divisor eq 0) else false()
+    },
+    $probeSideEffect := function() as xs:boolean {
+      error(xs:QName('err:PROBE'), 'RHS must not evaluate')
+    }
+return ($safeDivides(0, 10), true() or $probeSideEffect())

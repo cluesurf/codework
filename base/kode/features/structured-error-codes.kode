@@ -1,0 +1,9 @@
+// Stable compiler diagnostic code for type mismatch (inspect with `kode explain E0308`).
+fn expectNumber() -> int {
+    // Assigning a string to an int triggers diagnostic E0308:
+    // bad: int = "abc"
+    good: int = 42
+    return good
+}
+
+print(expectNumber())

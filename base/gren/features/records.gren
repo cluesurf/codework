@@ -1,0 +1,14 @@
+module Books exposing (Book, summary)
+
+type alias Book =
+    { title : String
+    , pages : Int
+    }
+
+sicp : Book
+sicp =
+    { title = "SICP", pages = 657 }
+
+summary : String
+summary =
+    sicp.title ++ " (" ++ String.fromInt sicp.pages ++ " pages)"

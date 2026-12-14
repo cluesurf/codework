@@ -1,0 +1,8 @@
+{% set small = 127 %}
+{% set port = 65535 %}
+{% set counter = 1000000000000 %}
+{% set widths = { int8: 1, uint16: 2, int64: 8 } %}
+
+Int8 ({{ widths.int8 }}B): {{ small }}
+UInt16 ({{ widths.uint16 }}B): {{ port }}
+Int64 ({{ widths.int64 }}B): {{ counter }}

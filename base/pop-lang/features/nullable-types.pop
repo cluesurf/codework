@@ -1,0 +1,16 @@
+namespace Demo.Nullable
+
+public function findNick(id: Int): String?
+    if id == 1 then
+        return "ada"
+    end
+    return nil
+end
+
+public function nickLength(id: Int): Int
+    local nick = findNick(id)
+    if nick == nil then
+        return 0
+    end
+    return String.length(nick)
+end

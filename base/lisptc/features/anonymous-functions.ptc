@@ -1,0 +1,6 @@
+(defun make-adder (step)
+  (lambda (value)
+    (+ value step)))
+
+(let ((add-five (make-adder 5)))
+  (echo (add-five 7)))

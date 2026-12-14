@@ -1,0 +1,8 @@
+extend int
+    def divides(b as int) as bool
+        return b % this == 0
+
+class InfixDemo
+    test
+        assert 3.divides(12)
+        assert not 5.divides(12)

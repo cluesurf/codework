@@ -1,0 +1,14 @@
+// math_internal.nra
+export function clamp(x: int, lo: int, hi: int): int {
+  if (x < lo) { return lo }
+  if (x > hi) { return hi }
+  return x
+}
+
+// prelude.nra
+export { clamp } from "./math_internal"
+
+// main.nra
+import { clamp } from "./prelude"
+
+const bounded = clamp(15, 0, 10) // 10

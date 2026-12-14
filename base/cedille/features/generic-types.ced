@@ -1,0 +1,15 @@
+module genericTypes (Nat : ★) (String : ★) (n0 : Nat) (n10 : Nat) (n20 : Nat) (noneStr : String).
+
+data List (A : ★) : ★
+  = nil : List
+  | cons : A ➔ List ➔ List.
+
+firstOrDefault : ∀ T : ★ . List ·T ➔ T ➔ T
+  = Λ T . λ items . λ fallback .
+    μ' items {
+    | nil => fallback
+    | cons x _ => x
+    }.
+
+firstNum : Nat    = firstOrDefault ·Nat (cons n10 (cons n20 nil)) n0.
+firstStr : String = firstOrDefault ·String nil noneStr.

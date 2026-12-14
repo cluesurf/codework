@@ -1,0 +1,13 @@
+(set-logic UF)
+(declare-sort Elem 0)
+(declare-fun leq (Elem Elem) Bool)
+(declare-const a Elem)
+(declare-const b Elem)
+(declare-const c Elem)
+(assert (forall ((x Elem) (y Elem) (z Elem))
+  (=> (and (leq x y) (leq y z)) (leq x z))))
+(assert (leq a b))
+(assert (leq b c))
+; Verify leq(a, c) is propagated while keeping both original facts
+(assert (not (leq a c)))
+(check-sat)

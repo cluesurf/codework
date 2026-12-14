@@ -1,0 +1,18 @@
+namespace Demo.ShortCircuit
+
+local probeCount = 0
+
+private function probeSideEffect(): Bool
+    probeCount = probeCount + 1
+    return true
+end
+
+public function safeDivides(divisor: Int, dividend: Int): Bool
+    return divisor ~= 0 and (dividend % divisor == 0)
+end
+
+public function demo(): (Bool, Bool, Int)
+    local divides = safeDivides(0, 10)
+    local skipped = true or probeSideEffect()
+    return (divides, skipped, probeCount)
+end

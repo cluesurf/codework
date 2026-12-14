@@ -1,0 +1,13 @@
+namespace Demo.Patterns
+
+public union Shape
+    Circle(r: Float)
+    Rect(w: Float, h: Float)
+end
+
+public function area(shape: Shape): Float
+    match shape
+    when Shape.Circle(r) then return 3.141592653589793 * r * r
+    when Shape.Rect(w, h) then return w * h
+    end
+end

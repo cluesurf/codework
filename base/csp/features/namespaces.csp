@@ -1,0 +1,11 @@
+module csv
+exports
+  format(x) = x ^ ","
+endmodule
+
+module tsv
+exports
+  format(x) = x ^ "\t"
+endmodule
+
+main = (csv::format("ada"), tsv::format("ada"))

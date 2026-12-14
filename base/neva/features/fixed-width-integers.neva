@@ -1,0 +1,13 @@
+type SizedInt struct {
+	value int
+	bytes int
+}
+
+const small SizedInt = { value: 127, bytes: 1 }
+const port SizedInt = { value: 65535, bytes: 2 }
+const counter SizedInt = { value: 1000000000000, bytes: 8 }
+
+def ReportWidths(start any) (widths list<int>) {
+	---
+	:start -> [$small.bytes, $port.bytes, $counter.bytes] -> :widths
+}

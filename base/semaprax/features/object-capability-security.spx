@@ -1,0 +1,11 @@
+module security.reader;
+
+permit { fs.read }
+
+@id("security.count_lines")
+fn count_lines(reader: borrow FileReader) -> i64
+    uses { fs.read }
+{
+    // Only the passed FileReader for /tmp/data.txt can be read; no ambient authority exists.
+    reader.read_lines().len()
+}

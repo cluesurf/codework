@@ -1,0 +1,9 @@
+; Bounded for loop steps i from 1 through 5 inclusive (upper bound 6 exclusive)
+(defn sum-of-squares []
+  (let-do [total 0]
+    (for [i 1 6 1]
+      (set! total (+ total (* i i))))
+    total))
+
+(defn main []
+  (IO.println &(Int.str (sum-of-squares)))) ; 55

@@ -1,0 +1,21 @@
+import "std/arena.zc"
+
+struct Node {
+    value: int;
+}
+
+fn build_tokens(arena: *Arena) -> int {
+    let first = arena.alloc<Node>();
+    let second = arena.alloc<Node>();
+    let third = arena.alloc<Node>();
+    first.value = 10; second.value = 20; third.value = 30;
+    return first.value + second.value + third.value;
+}
+
+fn main() -> int {
+    let arena = Arena::with_capacity(4096);
+    defer arena.destroy();
+    let total = build_tokens(&arena);
+    assert(total == 60, "arena-allocated nodes sum to 60");
+    return 0;
+}

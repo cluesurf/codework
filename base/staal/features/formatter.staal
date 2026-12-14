@@ -1,0 +1,5 @@
+// Format deterministically with: staalc fmt greet.staal
+// Verify formatting in CI with: staalc fmt --check greet.staal
+fn greet(name: Text) -> Text {
+    return "Hello, \(name)!"
+}

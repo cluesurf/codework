@@ -1,0 +1,5 @@
+var letter = 'A'
+var letterCode = int(letter) // 65
+// ChaiScript char holds a single byte; multi-byte Unicode scalars decode from UTF-8
+var omega = "Ω"
+var omegaCode = ((int(omega[0]) & 0x1F) << 6) | (int(omega[1]) & 0x3F) // 937

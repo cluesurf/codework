@@ -1,0 +1,13 @@
+struct Circle { Num radius; }
+struct Rectangle { Num width; Num height; }
+
+multi sub area(Circle $shape) {
+    return 3.141592653589793 * $shape.radius * $shape.radius;
+}
+
+multi sub area(Rectangle $shape) {
+    return $shape.width * $shape.height;
+}
+
+say area(Circle(radius => 2.0));
+say area(Rectangle(width => 3.0, height => 4.0));

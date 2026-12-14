@@ -1,0 +1,8 @@
+(
+  $greeting := "Hello, \"world\"\n";
+  {
+    "text": $greeting,
+    "hasQuote": $contains($greeting, "\""),
+    "endsWithNewline": $substring($greeting, -1) = "\n"
+  }
+)

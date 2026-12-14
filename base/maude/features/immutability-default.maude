@@ -1,0 +1,13 @@
+mod IMMUTABLE-AND-STATE is
+  protecting INT .
+  sort Counter .
+  ops base next : -> Int .
+  op counter : Int -> Counter [ctor] .
+  eq base = 10 .
+  eq next = base + 5 .
+  var N : Int .
+  rl [inc] : counter(N) => counter(N + 1) .
+endm
+
+red next .
+rew [2] counter(0) .

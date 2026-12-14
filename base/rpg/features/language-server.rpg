@@ -1,0 +1,15 @@
+**FREE
+// Hover over greet or jump to definition via IBM i RPGLE language server
+dcl-pr greet varchar(60);
+  name varchar(40) const;
+end-pr;
+
+dsply (greet('Ada'));
+*inlr = *on;
+
+dcl-proc greet;
+  dcl-pi *n varchar(60);
+    name varchar(40) const;
+  end-pi;
+  return 'Hello, ' + name + '!';
+end-proc;

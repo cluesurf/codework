@@ -1,0 +1,10 @@
+fn checkStatus() -> (bool, bool) {
+    let isReady: bool = true
+    let hasError: bool = false
+    // if 1 { ... } // Compile error: int cannot be used where bool is required
+    (isReady && !hasError, !isReady || hasError)
+}
+
+test("strict booleans evaluate logical operators", fn() => {
+    expect(checkStatus(), (true, false))
+})

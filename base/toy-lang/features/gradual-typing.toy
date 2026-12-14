@@ -1,0 +1,13 @@
+fn loadRaw(flag: bool) {
+    if (flag) {
+        return 21;
+    }
+    return "bad";
+}
+
+fn doubleCount(n: int) {
+    return n * 2;
+}
+
+var raw: any = loadRaw(true);
+print doubleCount(raw);

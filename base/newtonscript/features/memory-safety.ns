@@ -1,0 +1,13 @@
+local sumSlice := func(items)
+  begin
+    local total := 0;
+    foreach item in items do
+      total := total + item;
+    return total;
+  end;
+
+local values := [10, 20, 30];
+local total := call sumSlice with (values);
+AddArraySlot(values, total);
+Print(total);
+Print(Length(values));

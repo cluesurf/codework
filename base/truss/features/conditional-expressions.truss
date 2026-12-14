@@ -1,0 +1,12 @@
+function temperatureTier(temp: Int64) -> String
+    terminates
+{
+    let tier = if temp >= 30 {
+        "hot"
+    } else if temp >= 15 {
+        "mild"
+    } else {
+        "cold"
+    }
+    tier
+}

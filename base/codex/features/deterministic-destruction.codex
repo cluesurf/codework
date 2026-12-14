@@ -1,0 +1,15 @@
+Chapter: ScopeGuards
+
+  linear ScopeGuard = record
+    name : Text
+
+  drop-guard : linear ScopeGuard -> [Log] Nothing
+  drop-guard (guard) =
+    log-line ("drop:" ++ guard.name)
+
+  run-nested : [Log] Nothing =
+    act
+      let outer = ScopeGuard { name = "outer" }
+      let inner = ScopeGuard { name = "inner" }
+      drop-guard inner
+      drop-guard outer

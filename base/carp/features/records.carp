@@ -1,0 +1,9 @@
+; Record product type with named fields and generated getter functions
+(deftype Book [title String pages Int])
+
+(defn format-book [b]
+  (fmt "%s (%d pages)" (Book.title b) @(Book.pages b)))
+
+(defn main []
+  (let [sicp (Book.init @"SICP" 657)]
+    (IO.println &(format-book &sicp)))) ; SICP (657 pages)

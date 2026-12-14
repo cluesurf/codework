@@ -1,0 +1,17 @@
+enum TrafficLight {
+  Red = 0,
+  Yellow = 1,
+  Green = 2
+}
+
+fn nextLight(light: TrafficLight) -> TrafficLight {
+  return match light {
+    TrafficLight.Red => TrafficLight.Green,
+    TrafficLight.Green => TrafficLight.Yellow,
+    TrafficLight.Yellow => TrafficLight.Red
+  }
+}
+
+shadow nextLight {
+  assert (== (nextLight TrafficLight.Red) TrafficLight.Green)
+}

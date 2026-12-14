@@ -1,0 +1,17 @@
+namespace csv {
+    function format(x: String) -> String {
+        x + ","
+    }
+}
+
+namespace tsv {
+    function format(x: String) -> String {
+        x + "\t"
+    }
+}
+
+function main() -> Int32 {
+    assert(csv::format("Ada") == "Ada,")
+    assert(tsv::format("Ada") == "Ada\t")
+    0
+}

@@ -1,0 +1,7 @@
+module Reports
+
+public formatSummary : { name : String, score : Int } -> String
+let formatSummary entry =
+  entry.name ++ ": " ++ Int.toString entry.score
+
+example: formatSummary { name = "Ada", score = 95 } = "Ada: 95"

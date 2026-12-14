@@ -1,0 +1,9 @@
+Chapter: BoundedNumbers
+
+  Percentage = Integer between 0 and 100
+
+  scale-score : Percentage -> Integer
+  scale-score (p) =
+    p * 2
+
+  valid : Integer = scale-score 85

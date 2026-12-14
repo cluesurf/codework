@@ -1,0 +1,9 @@
+; IEEE-754 binary64 arithmetic including Infinity and NaN semantics
+fn circleArea (radius : f64) -> f64
+  = 3.141592653589793 * radius * radius
+
+fn ieeeSpecials () -> (f64, f64, bool) =
+  let area = circleArea(2.5) in
+  let inf = 1.0 / 0.0 in
+  let nan = 0.0 / 0.0 in
+  (area, inf, nan != nan)

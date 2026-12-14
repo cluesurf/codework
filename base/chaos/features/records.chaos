@@ -1,0 +1,7 @@
+let book = { title: "SICP", pages: 657 }
+
+fn format_book(entry) -> String {
+  entry.title + " (" + to_string(entry.pages) + " pages)"
+}
+
+print(format_book(book))

@@ -1,0 +1,12 @@
+*A Shape
+Shape == ℝ + (ℝ × ℝ)
+
+*A area
+area(shape) ==
+  case shape of
+  | inl(r) => 3.14159265 * r * r
+  | inr(<w, h>) => w * h
+
+*T area_type
+⊢ ∀shape:Shape. area(shape) ∈ ℝ
+BY D 0 THEN Decide 1 THEN Auto

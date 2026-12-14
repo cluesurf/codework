@@ -1,0 +1,19 @@
+struct Platform {
+    now_label: str,
+    greeting_prefix: str
+}
+
+struct Greeter {
+    platform: Platform
+}
+
+impl Greeter {
+    fn greet(self, name: str) -> str {
+        return self.platform.greeting_prefix + " " + name + " at " + self.platform.now_label
+    }
+}
+
+fn run_app(platform: Platform, user: str) -> str {
+    let greeter: Greeter = Greeter { platform: platform }
+    return greeter.greet(user)
+}

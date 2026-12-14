@@ -1,0 +1,13 @@
+; Propagate typed errors cleanly across composed validation stages
+type Result T E = Ok T | Err E
+
+fn parsePort (raw : i64) -> Result i64 (Arr u8 _) =
+  if raw >= 1 && raw <= 65535 then Ok raw else Err "invalid port"
+
+fn checkPrivileged (port : i64) -> Result i64 (Arr u8 _) =
+  if port >= 1024 then Ok port else Err "privileged port"
+
+fn validatePort (raw : i64) -> Result i64 (Arr u8 _) =
+  match parsePort(raw)
+  | Err msg => Err msg
+  | Ok port => checkPrivileged(port)

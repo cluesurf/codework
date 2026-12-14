@@ -1,0 +1,9 @@
+// Formatted deterministically by `osprey fmt`
+fn greet(name: string) -> string {
+    let trimmed = trim(name)
+    "Hello, ${trimmed}!"
+}
+
+test("formatted snippet matches canonical style", fn() => {
+    expect(greet(" Ada "), "Hello, Ada!")
+})

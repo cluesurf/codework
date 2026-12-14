@@ -1,0 +1,14 @@
+import {
+	dicts
+}
+
+const ports dict<int> = { http: 80, https: 443, ssh: 22 }
+
+def HttpsPort(start any) (port int, err error) {
+	get dicts.Get<int>
+	---
+	:start -> $ports -> get:dict
+	'https' -> get:key
+	get:res -> :port
+	get:err -> :err
+}

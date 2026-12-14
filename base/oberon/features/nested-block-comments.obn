@@ -1,0 +1,15 @@
+MODULE NestedComments;
+IMPORT Out;
+
+PROCEDURE ActiveValue(): INTEGER;
+BEGIN
+  (* Disabled draft:
+     (* Inner comment around old expression: RETURN 13 *)
+     RETURN 99
+  *)
+  RETURN 42
+END ActiveValue;
+
+BEGIN
+  Out.Int(ActiveValue(), 0); Out.Ln
+END NestedComments.

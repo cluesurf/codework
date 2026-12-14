@@ -1,0 +1,4 @@
+(: Embedded via libxml2 C API: xmlXPathNewContext -> xmlXPathEvalExpression("6 * 7", ctx) -> res->floatval -> xmlXPathFreeContext :)
+let $lhs as xs:integer := 6,
+    $rhs as xs:integer := 7
+return $lhs * $rhs

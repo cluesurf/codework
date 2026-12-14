@@ -1,0 +1,11 @@
+%use equality/integers.
+
+applyTwice : (integer -> integer) -> integer -> integer =
+  [fn] [value] fn (fn value).
+
+result : integer = applyTwice ([x] x + 3) 4.
+
+eq : integer -> integer -> type.
+eq/refl : eq X X.
+
+check : eq result 10 = eq/refl.

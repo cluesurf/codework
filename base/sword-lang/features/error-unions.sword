@@ -1,0 +1,19 @@
+import "std/fmt"
+import "std/io"
+
+error InvalidPort = "invalid port"
+error OutOfRange = "port out of range"
+
+func parsePort(text string) !u16 {
+    parsed := fmt.ParseI64(text) orelse return error.InvalidPort
+    if parsed < 1 || parsed > 65535 {
+        return error.OutOfRange
+    }
+    return u16(parsed)
+}
+
+func main() !int {
+    port := try parsePort("8080")
+    try io.Printf("{}\n", port)
+    return 0
+}

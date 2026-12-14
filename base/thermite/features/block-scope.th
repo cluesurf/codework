@@ -1,0 +1,12 @@
+fn scoped_totals() -> (i64, i64)
+  req true
+  ens result.0 == 25 && result.1 == 10
+  fx  pure
+{
+  let total: i64 = 10;
+  let inner_total: i64 = {
+    let total: i64 = 25;
+    total
+  };
+  (inner_total, total)
+}

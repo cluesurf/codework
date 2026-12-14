@@ -1,0 +1,4 @@
+{% from "stats.j2" import min, max %}
+Smallest: {{ min(3, 7) }}
+Largest: {{ max(3, 7) }}
+{# abs is omitted and remains unbound in this template #}

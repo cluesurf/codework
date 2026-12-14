@@ -1,0 +1,9 @@
+*C (* Nuprl partitions definitions across named library theories *)
+*A csv_format
+csv.format(x) == concat(int_to_tok(x); ",")
+
+*A tsv_format
+tsv.format(x) == concat(int_to_tok(x); "\t")
+
+*A main_output
+main_output == <csv.format(42), tsv.format(42)>

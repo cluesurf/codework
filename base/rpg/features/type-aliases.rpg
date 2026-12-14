@@ -1,0 +1,18 @@
+**FREE
+dcl-ds Point2D qualified template;
+  x float(8);
+  y float(8);
+end-ds;
+dcl-ds origin likeds(Point2D);
+
+origin.x = 3.0;
+origin.y = 4.0;
+dsply (%char(manhattan(origin))); // 7
+*inlr = *on;
+
+dcl-proc manhattan;
+  dcl-pi *n float(8);
+    p likeds(Point2D) const;
+  end-pi;
+  return %abs(p.x) + %abs(p.y);
+end-proc;

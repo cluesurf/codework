@@ -1,0 +1,7 @@
+-- Inline if-then-else expression initializes tier directly without mutation
+module body Weather is
+    function classifyTemp(temp: Int32): FixedArray[Nat8] is
+        let tier: FixedArray[Nat8] := (if temp >= 30 then "hot" else (if temp >= 15 then "mild" else "cold"));
+        return tier;
+    end;
+end module body.

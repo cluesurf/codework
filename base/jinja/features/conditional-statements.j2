@@ -1,0 +1,12 @@
+{% set log = [] %}
+{% macro record_sign(n, entries) -%}
+  {% if n > 0 -%}
+    {% set _ = entries.append("pos") %}
+  {%- elif n == 0 -%}
+    {% set _ = entries.append("zero") %}
+  {%- else -%}
+    {% set _ = entries.append("neg") %}
+  {%- endif %}
+{%- endmacro %}
+{{ record_sign(4, log) }}{{ record_sign(0, log) }}{{ record_sign(-3, log) }}
+{{ log }}

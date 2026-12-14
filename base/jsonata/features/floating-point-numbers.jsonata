@@ -1,0 +1,10 @@
+(
+  $circleArea := function($radius) {
+    3.141592653589793 * $radius * $radius
+  };
+  /* JSONata uses IEEE-754 doubles and guards non-finite JSON results */
+  {
+    "area": $circleArea(2.5),
+    "finite": $type($circleArea(2.5)) = "number"
+  }
+)

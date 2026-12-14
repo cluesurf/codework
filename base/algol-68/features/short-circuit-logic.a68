@@ -1,0 +1,14 @@
+BEGIN
+  INT probe count := 0;
+  PROC probe side effect = BOOL:
+  BEGIN
+    probe count +:= 1;
+    TRUE
+  END;
+  # Standard AND/OR evaluate both operands; use IF-THEN-ELSE for short-circuiting #
+  PROC safe divides = (INT divisor, dividend) BOOL:
+    IF divisor /= 0 THEN dividend MOD divisor = 0 ELSE FALSE FI;
+  BOOL div ok = safe divides(0, 10);
+  BOOL or ok = IF TRUE THEN TRUE ELSE probe side effect FI;
+  print((div ok, or ok, probe count, newline))
+END

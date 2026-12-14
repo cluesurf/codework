@@ -1,0 +1,13 @@
+fn halvings(mut n: Int) -> Int
+  intent "Count how many times n can be halved while strictly above 1"
+  requires n >= 1
+  ensures result >= 0
+  effects none
+{
+  let mut steps = 0;
+  while n > 1 {
+    n = n / 2;
+    steps = steps + 1;
+  }
+  return steps;
+}

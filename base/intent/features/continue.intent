@@ -1,0 +1,13 @@
+module filtering version "1.0.0";
+
+function sumPositive() returns Int {
+    let items: Array<Int> = [3, -1, 4, -2, 5];
+    let mutable total: Int = 0;
+    for item in items {
+        if item < 0 {
+            continue;
+        }
+        total = total + item;
+    }
+    return total;
+}

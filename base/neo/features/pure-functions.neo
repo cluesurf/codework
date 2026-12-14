@@ -1,0 +1,6 @@
+; Plain fn declarations are pure and statically reject I/O or global mutation
+fn squareSum (a : i64, b : i64) -> i64
+  = a * a + b * b
+
+; Calling effect(io) operations inside squareSum fails compile-time checking
+fn result () -> i64 = squareSum(3, 4)

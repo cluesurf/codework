@@ -1,0 +1,6 @@
+BEGIN
+  PROC make adder = (INT step) PROC(INT)INT:
+    (INT x) INT: x + step;
+  PROC(INT)INT add five = make adder(5);
+  print((add five(7), newline))
+END

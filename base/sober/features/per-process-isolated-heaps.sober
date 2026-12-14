@@ -1,0 +1,19 @@
+package main
+
+import "std/chan"
+import "std/task"
+
+func main() int {
+    ch := chan.New[[]int](1)
+    // Each task runs in its own isolated region heap; channel sends transfer independent values
+    task.Scope((s) => {
+        s.Spawn(() => {
+            mut batch := []int{1, 2, 3}
+            ch.Send(batch)
+            batch[0] = 99
+        })
+        received := ch.Recv()
+        println("${received}") // [1, 2, 3]
+    })
+    return 0
+}

@@ -1,0 +1,19 @@
+import "std/io"
+import "std/mem"
+
+func produce(mut ch chan[int]) {
+    _ = ch <- 21
+    close(ch)
+}
+
+func main() !int {
+    mut backing := [512]u8{}
+    mut arena := mem.NewArena(backing[..])
+    mut ch := try chan[int](&arena, 1)
+    scope {
+        spawn produce(ch)
+    }
+    value := <-ch orelse 0
+    try io.Printf("{}\n", value * 2)
+    return 0
+}

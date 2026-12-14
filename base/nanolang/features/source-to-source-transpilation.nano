@@ -1,0 +1,8 @@
+# Transpile to readable C: nanoc --emit-c greet.nano -o greet.c
+fn greet(name: string) -> string {
+  return (+ (+ "Hello, " name) "!")
+}
+
+shadow greet {
+  assert (== (greet "Ada") "Hello, Ada!")
+}

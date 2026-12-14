@@ -1,0 +1,13 @@
+module records
+  (String : ★) (Nat : ★)
+  (sicpTitle : String) (n657 : Nat)
+  (formatBook : String ➔ Nat ➔ String).
+
+data Book : ★
+  = mkBook : String ➔ Nat ➔ Book.
+
+title : Book ➔ String = λ b . μ' b { | mkBook t _ => t }.
+pages : Book ➔ Nat    = λ b . μ' b { | mkBook _ p => p }.
+
+book : Book = mkBook sicpTitle n657.
+summary : String = formatBook (title book) (pages book).

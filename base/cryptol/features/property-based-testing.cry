@@ -1,0 +1,5 @@
+module PropTest where
+
+// Run `:check propReverse` in Cryptol for 100 random trials.
+property propReverse (xs : [8]Integer) =
+  reverse (reverse xs) == xs

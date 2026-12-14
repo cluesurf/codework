@@ -1,0 +1,8 @@
+// LSP hover on greet reports: fn greet(name: String) -> String
+// Go-to-definition jumps from the call site to the declaration below.
+fn greet(name: String) -> String {
+  "Hello, " + name + "!"
+}
+
+let output: String = greet("Ada")
+print(output)

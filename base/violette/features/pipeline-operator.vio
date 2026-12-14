@@ -1,0 +1,16 @@
+func trim_text(s: String) -> String {
+    return s.trim()
+}
+
+func split_words(s: String) -> [String] {
+    return s.split(" ")
+}
+
+func title_join(words: [String]) -> String {
+    return words.map((w: String) => w.capitalize()).join(" ")
+}
+
+func main() {
+    let formatted = " ada lovelace " ~> trim_text ~> split_words ~> title_join
+    println(formatted)
+}

@@ -1,0 +1,20 @@
+package main
+
+type DivZero error { code string }
+
+func divide(a int, divisor int) (int, error?) {
+    if divisor == 0 { return 0, DivZero{code: "#DIV/0!"} }
+    return a / divisor, nil
+}
+
+func evalFormula(divisor int) (int, error?) {
+    quotient := divide(10, divisor)?
+    return quotient + 5, nil
+}
+
+func main() int {
+    ok, _ := evalFormula(5)
+    _, err := evalFormula(0)
+    println("${ok} ${err}") // 7 #DIV/0!
+    return 0
+}

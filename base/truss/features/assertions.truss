@@ -1,0 +1,12 @@
+function positiveRatio(numerator: Float64, denominator: Float64) -> Float64
+    requires denominator > 0.0
+    terminates
+{
+    assert(denominator > 0.0)
+    numerator / denominator
+}
+
+function main() -> Int32 {
+    assert(positiveRatio(9.0, 3.0) == 3.0)
+    0
+}

@@ -1,0 +1,7 @@
+fn main() {
+    let greeting: str = "Hello, \"world\"\n"
+    let bytes: Vec(u8) = str_bytes(greeting)
+    let last: u8 = bytes[vec_len(bytes) - 1]
+    print(greeting)
+    print(last == 10) // true (ends with LF)
+}

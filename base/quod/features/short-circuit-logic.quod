@@ -1,0 +1,14 @@
+fn safeDivides(divisor: int, dividend: int) -> bool
+  ensures divisor == 0 ==> result == false
+  ensures divisor != 0 ==> result == (dividend % divisor == 0)
+{
+  divisor != 0 && (dividend % divisor == 0)
+}
+
+fn checkShortCircuit() -> (bool, bool, int) {
+  let mut probeCount = 0
+  let probeSideEffect = || -> bool { probeCount = probeCount + 1; true }
+  let a = safeDivides(0, 10)
+  let b = true || probeSideEffect()
+  (a, b, probeCount)
+}

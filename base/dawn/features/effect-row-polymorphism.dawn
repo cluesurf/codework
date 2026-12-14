@@ -1,0 +1,12 @@
+pub effect Log {
+  fn write(msg: String) -> Unit
+}
+
+pub fn applyTwice[A, !e](f: (A) -> A !e, x: A) -> A !e =
+  f(f(x))
+
+pub fn pureCall() -> Int =
+  applyTwice(x => x + 1, 10)
+
+pub fn loggedCall() -> Int !Log =
+  applyTwice(x => { perform Log.write("step ${x}"); x + 1 }, 10)

@@ -1,0 +1,12 @@
+import "std/io"
+
+func main() !int {
+    base := 10
+    next := base + 5
+    // base = 20 is rejected: bindings are immutable by default
+    mut counter := 0
+    counter = counter + 1
+    counter = counter + 1
+    try io.Printf("{} {}\n", next, counter)
+    return 0
+}

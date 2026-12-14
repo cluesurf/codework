@@ -1,0 +1,11 @@
+**FREE
+dcl-s a packed(7:2) inz(0.10);
+dcl-s b packed(7:2) inz(0.20);
+dcl-s price packed(7:2) inz(19.99);
+dcl-s total packed(9:2);
+
+total = price * 3;
+if a + b = 0.30;
+  dsply ('Exact 0.30, total=' + %char(total)); // 59.97
+endif;
+*inlr = *on;

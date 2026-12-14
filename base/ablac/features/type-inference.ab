@@ -1,0 +1,10 @@
+fun main: int {
+    val numbers = [1, 2, 3]
+    var total = 0
+    for (n in numbers) {
+        val doubled = n * 2
+        total += doubled
+    }
+    print("$total")
+    return 0
+}

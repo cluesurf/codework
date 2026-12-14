@@ -1,0 +1,6 @@
+hypotenuse (width: F64) (height: F64) : F64 =
+    square (value: F64) : F64 = value * value
+    sqrt (square width + square height)
+
+main () =
+    print (hypotenuse 3.0 4.0)

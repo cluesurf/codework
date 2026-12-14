@@ -1,0 +1,8 @@
+let pure totalWordLength () =
+  let words = ["ant", "bear", "cat"]
+  let mut total = 0
+  for word in words:
+    total <- total + String.len word
+  total
+
+print (totalWordLength ())

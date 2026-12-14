@@ -1,0 +1,5 @@
+pub fn formatStatus(name: String, unreadCount: Int) -> String =
+  "Hello, ${name} (${unreadCount} unread)"
+
+pub fn main() -> Unit !io =
+  println(formatStatus("Ada", 3))

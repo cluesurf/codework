@@ -1,0 +1,8 @@
+*A live_chain
+live_chain ==
+  let tail = <"tail", inr(·)> in
+  let middle = <"middle", inl(tail)> in
+  let head = <"head", inl(middle)> in
+  (* Unreferenced cyclic term is reclaimed by the OCaml/Lisp tracing GC *)
+  let _ = letrec a = <"a", b> and b = <"b", a> in · in
+  head

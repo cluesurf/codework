@@ -1,0 +1,16 @@
+use std::str::FromStr;
+
+grammar;
+
+pub IntOrDefault: i32 = FirstOrDefault<Num, DefaultZero>;
+pub WordOrDefault: &'input str = FirstOrDefault<Word, DefaultNone>;
+
+FirstOrDefault<T, F>: T = {
+    "[" <first:T> ("," T)* "]" F => first,
+    "[" "]" <fallback:F> => fallback,
+};
+
+Num: i32 = r"[0-9]+" => i32::from_str(<>).unwrap();
+Word: &'input str = r"[a-z]+";
+DefaultZero: i32 = "|" <n:Num> => n;
+DefaultNone: &'input str = "|" <w:Word> => w;

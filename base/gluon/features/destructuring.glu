@@ -1,0 +1,8 @@
+type Point = { x : Int, y : Int }
+
+let point : Point = { x = 3, y = 4 }
+let pair = ("Ada", 42)
+
+let { x, y } = point
+let (name, score) = pair
+(x, y, name, score)

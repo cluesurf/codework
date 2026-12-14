@@ -1,0 +1,9 @@
+fn computePart(a: int, b: int) -> int => a * b
+
+fn sumScopedTasks() -> int {
+    left = spawn computePart(2, 21)
+    right = spawn computePart(1, 2)
+    return (await left) + (await right)
+}
+
+print(sumScopedTasks())

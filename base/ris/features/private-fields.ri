@@ -1,0 +1,13 @@
+# Instance variable stays encapsulated behind public methods
+class SecretCounter
+  private @count: Int64 = 0
+
+  pub def next() -> Int64
+    @count = @count + 1
+    @count
+  end
+end
+
+counter = SecretCounter.new
+first = counter.next()
+second = counter.next()

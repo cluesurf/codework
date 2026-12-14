@@ -1,0 +1,14 @@
+module tuples (String : ★) (Nat : ★) (ada : String) (y1843 : Nat).
+
+data Pair (A : ★) (B : ★) : ★
+  = mkPair : A ➔ B ➔ Pair.
+
+fst : ∀ A : ★ . ∀ B : ★ . Pair ·A ·B ➔ A
+  = Λ A . Λ B . λ p . μ' p { | mkPair a _ => a }.
+
+snd : ∀ A : ★ . ∀ B : ★ . Pair ·A ·B ➔ B
+  = Λ A . Λ B . λ p . μ' p { | mkPair _ b => b }.
+
+entry : Pair ·String ·Nat = mkPair ada y1843.
+name  : String = fst ·String ·Nat entry.
+year  : Nat    = snd ·String ·Nat entry.

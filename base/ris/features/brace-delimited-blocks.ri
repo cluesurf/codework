@@ -1,0 +1,7 @@
+# Brace-delimited blocks enclose conditional bounds checks concisely
+def clamp(value: Int64, low: Int64, high: Int64) -> Int64
+  bounded = value
+  if value < low { bounded = low }
+  if value > high { bounded = high }
+  bounded
+end

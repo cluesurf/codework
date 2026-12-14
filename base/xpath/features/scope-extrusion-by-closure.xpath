@@ -1,0 +1,5 @@
+let $makeAdder := function($offset as xs:integer) as function(xs:integer) as xs:integer {
+      function($value as xs:integer) as xs:integer { $value + $offset }
+    },
+    $addSeven := $makeAdder(7)
+return $addSeven(5)

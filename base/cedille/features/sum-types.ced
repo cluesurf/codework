@@ -1,0 +1,12 @@
+module sumTypes
+  (Float : ★) (pi : Float) (mulF : Float ➔ Float ➔ Float).
+
+data Shape : ★
+  = circle : Float ➔ Shape
+  | rectangle : Float ➔ Float ➔ Shape.
+
+area : Shape ➔ Float
+  = λ s . μ' s {
+    | circle r => mulF pi (mulF r r)
+    | rectangle w h => mulF w h
+    }.

@@ -1,0 +1,13 @@
+fn abs_val(x: i32) -> i32
+  ensures result >= 0 && (result == x || result == -x)
+{
+  if x < 0 {
+    return -x;
+  }
+  return x;
+}
+
+fn main() -> i32 {
+  print(abs_val(-7)); // 7
+  return 0;
+}

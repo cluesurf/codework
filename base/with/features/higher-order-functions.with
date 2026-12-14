@@ -1,0 +1,6 @@
+fn apply_twice(func: fn(i32) -> i32, value: i32) -> i32:
+    func(func(value))
+
+fn main():
+    let result = apply_twice(|x| x + 3, 4)
+    print(result)

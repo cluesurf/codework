@@ -1,0 +1,13 @@
+interface module CounterSig where
+  type T
+  zero  : T
+  inc   : T -> T
+  value : T -> Integer
+
+module Counter : CounterSig where
+  type T = Integer
+  zero = 0
+  inc n = n + 1
+  value n = n
+  private reset : T -> T
+  reset _ = 0

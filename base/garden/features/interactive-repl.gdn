@@ -1,0 +1,12 @@
+// Interactive `garden repl` session expressions:
+// > let x = 21
+// > x * 2
+// 42
+fun repl_demo(): Int {
+    let x = 21
+    x * 2
+}
+
+fun main(_args: List<String>) {
+    println(repl_demo().string())
+}

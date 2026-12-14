@@ -1,0 +1,9 @@
+fmod UNIFY-TERMS is
+  protecting INT .
+  sorts Node Pair .
+  op node : Int Int -> Node [ctor] .
+  op pair : Int Node -> Pair [ctor] .
+endfm
+
+--- Built-in unification binds X --> 10, Z --> 3, Y --> 20
+unify pair(X:Int, node(3, Y:Int)) =? pair(10, node(Z:Int, 20)) .

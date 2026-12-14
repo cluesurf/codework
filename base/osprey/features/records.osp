@@ -1,0 +1,12 @@
+type Book = {
+    title: string,
+    pages: int
+}
+
+fn summary(book: Book) -> string =
+    "${book.title} (${book.pages} pages)"
+
+test("record provides named field access", fn() => {
+    let sicp = Book { title: "SICP", pages: 657 }
+    expect(summary(sicp), "SICP (657 pages)")
+})

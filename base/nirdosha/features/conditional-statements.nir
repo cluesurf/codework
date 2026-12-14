@@ -1,0 +1,17 @@
+fn record_sign(n: i64, log: &mut Vec(str)) {
+    if n > 0 {
+        vec_push(log, "pos")
+    } else if n == 0 {
+        vec_push(log, "zero")
+    } else {
+        vec_push(log, "neg")
+    }
+}
+
+fn main() {
+    let mut log: Vec(str) = vec_new()
+    record_sign(5, &mut log)
+    record_sign(0, &mut log)
+    record_sign(-2, &mut log)
+    print(vec_len(log)) // 3
+}

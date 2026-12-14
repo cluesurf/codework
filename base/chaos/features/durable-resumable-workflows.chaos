@@ -1,0 +1,12 @@
+workflow charge_and_ship(order_id: String) -> String {
+  let charged = checkpoint("charge:" + order_id, fn() {
+    "charged"
+  })
+  // Resuming after a process restart reloads "charged" without re-running step 1.
+  let shipped = checkpoint("ship:" + order_id, fn() {
+    "shipped"
+  })
+  charged + "->" + shipped
+}
+
+print(await charge_and_ship("ord-101"))

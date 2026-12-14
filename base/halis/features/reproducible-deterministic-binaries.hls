@@ -1,0 +1,9 @@
+# Build from two paths and compare SHA-256 digests:
+# hlc build --reproducible hello.hls -o dir-a/hello
+# hlc build --reproducible hello.hls -o dir-b/hello
+# sha256sum dir-a/hello dir-b/hello
+
+fn main() -> int uses IO {
+    println("Hello, Ada!")
+    return 0
+}

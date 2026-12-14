@@ -1,0 +1,11 @@
+package demo;
+
+public class Runes {
+    public static void main(String[] args) {
+        char letter = 'A';
+        char omega = '\u03A9';
+        int letterCode = (int) letter;
+        int omegaCode = (int) omega;
+        System.out.println(letterCode + ", " + omegaCode); // 65, 937
+    }
+}

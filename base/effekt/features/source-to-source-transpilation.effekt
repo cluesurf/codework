@@ -1,0 +1,4 @@
+// Transpile to JavaScript (`effekt --backend js --compile greet.effekt`) and run with Node.
+def greet(name: String): String = "Hello, ${name}!"
+
+def main() = println(greet("Ada"))

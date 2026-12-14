@@ -1,0 +1,10 @@
+module functions.higher_order;
+
+fn apply_twice(operation: Fn(Int) -> Int, value: Int) -> Int {
+    operation(operation(value))
+}
+
+fn main() -> Int {
+    let result = apply_twice(|x: Int| x + 3, 4);
+    if result == 10 { 0 } else { 1 }
+}

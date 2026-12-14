@@ -1,0 +1,5 @@
+let pure middle triple =
+  match triple:
+    case (_, y, _): y
+
+print (middle ("left", 42, "right"))

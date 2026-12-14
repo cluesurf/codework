@@ -1,0 +1,11 @@
+module LetPolymorphism exposing (both)
+
+both : { number : Int, text : String }
+both =
+    let
+        id x =
+            x
+    in
+    { number = id 42
+    , text = id "ok"
+    }

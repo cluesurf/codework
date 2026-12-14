@@ -1,0 +1,12 @@
+// Project manifest in hale.toml built directly with `hale build`:
+//   [package]
+//   name = "greet-cli"
+//   version = "0.1.0"
+//   [[bin]]
+//   name = "greet-cli"
+//   entry = "src/main.hl"
+
+fn main() -> Int {
+    println("greet-cli ready");
+    return 0;
+}

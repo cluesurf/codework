@@ -1,0 +1,9 @@
+BEGIN
+  INT total := 10;
+  INT inner total := 0;
+  BEGIN
+    INT total := 25;
+    inner total := total
+  END;
+  print((inner total, total, newline))
+END

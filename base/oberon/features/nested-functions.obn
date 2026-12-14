@@ -1,0 +1,15 @@
+MODULE NestedFunctions;
+IMPORT Math, Out;
+
+PROCEDURE Hypotenuse(width, height: REAL): REAL;
+  PROCEDURE Square(value: REAL): REAL;
+  BEGIN
+    RETURN value * value
+  END Square;
+BEGIN
+  RETURN Math.sqrt(Square(width) + Square(height))
+END Hypotenuse;
+
+BEGIN
+  Out.Real(Hypotenuse(3.0, 4.0), 0); Out.Ln
+END NestedFunctions.

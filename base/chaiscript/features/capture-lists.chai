@@ -1,0 +1,7 @@
+var level = 1
+var readSnapshot = fun[level]() { return level }
+var readLive = fun[&level]() { return level }
+
+level = 9
+var snapshotValue = readSnapshot() // 1
+var liveValue = readLive()         // 9

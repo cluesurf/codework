@@ -1,0 +1,16 @@
+fmod REPEAT-SYNTAX is
+  protecting NAT .
+  sorts Stmt State .
+  op state : Nat -> State [ctor] .
+  op incTotal : -> Stmt [ctor] .
+  op repeat_times do_ : Nat Stmt -> Stmt .
+  op exec : Stmt State -> State .
+  vars N T : Nat .
+  var Body : Stmt .
+  eq exec(incTotal, state(T)) = state(T + 1) .
+  eq exec(repeat 0 times do Body, state(T)) = state(T) .
+  eq exec(repeat s(N) times do Body, state(T)) =
+    exec(repeat N times do Body, exec(Body, state(T))) .
+endfm
+
+red exec(repeat 3 times do incTotal, state(0)) .

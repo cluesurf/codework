@@ -1,0 +1,9 @@
+let float = import! std.float
+
+type Point2D = (Float, Float)
+
+let manhattan p : Point2D -> Float =
+    let (x, y) = p
+    float.abs x + float.abs y
+
+manhattan (3.0, 4.0)

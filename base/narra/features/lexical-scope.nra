@@ -1,0 +1,10 @@
+const base = 10
+
+function addBase(x: int): int {
+  return x + base
+}
+
+export function runCaller(): int {
+  const base = 100
+  return addBase(5) // 15, resolved from addBase's lexical scope
+}

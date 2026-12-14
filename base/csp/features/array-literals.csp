@@ -1,0 +1,5 @@
+lastElem(<x>) = x
+lastElem(<_> ^ xs) = lastElem(xs)
+
+primes = <2, 3, 5, 7, 11>
+summary = (#primes, head(primes), lastElem(primes))

@@ -1,0 +1,7 @@
+BEGIN
+  COMPL first = 3 I 4, second = 1 I (-2);
+  COMPL sum = first + second;
+  COMPL prod = first * second;
+  REAL mag = ABS first;
+  print((RE sum, IM sum, RE prod, IM prod, fixed(mag, 0, 1), newline))
+END

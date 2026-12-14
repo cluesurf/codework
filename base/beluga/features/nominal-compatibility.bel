@@ -1,0 +1,13 @@
+LF nat : type = | z : nat | s : nat -> nat;
+
+inductive Account : ctype =
+  | MkAccount : [ |- nat] -> Account;
+
+inductive Customer : ctype =
+  | MkCustomer : [ |- nat] -> Customer;
+
+rec close_account : Account -> [ |- nat] =
+fn account => let MkAccount id = account in id;
+
+rec closed : [ |- nat] = close_account (MkAccount [ |- s z]);
+% close_account (MkCustomer [ |- s z]) is rejected statically.

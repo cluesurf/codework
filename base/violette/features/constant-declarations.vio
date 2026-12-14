@@ -1,0 +1,5 @@
+const MAX_RETRIES: Int = 3
+
+func total_attempts(extra: Int) -> Int {
+    return MAX_RETRIES + extra
+}

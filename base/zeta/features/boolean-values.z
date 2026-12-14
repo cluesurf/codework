@@ -1,0 +1,6 @@
+fn evaluate_flags() -> (bool, bool) {
+    let is_ready: bool = true;
+    let has_error: bool = false;
+    // Integers like 1 cannot be used directly where bool is required.
+    (is_ready && !has_error, !is_ready || has_error)
+}

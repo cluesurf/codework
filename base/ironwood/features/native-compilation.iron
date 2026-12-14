@@ -1,0 +1,9 @@
+// Build standalone native LLVM binary:
+// ironwoodc Hello.iron -d build && ironwoodc --link --main-class org.ironwood.hello.Hello -O3 -o hello
+package org.ironwood.hello;
+
+public class Hello {
+    public static void main(String[] args) {
+        System.out.println("Hello, Ada!");
+    }
+}

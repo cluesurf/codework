@@ -1,0 +1,8 @@
+module app.stats_user;
+import stats.{min, max};
+
+fn bounded(value: Int) -> Int {
+    let low = min(value, 7);
+    // abs(-3); // compile error: abs is not imported into scope
+    max(low, 3)
+}

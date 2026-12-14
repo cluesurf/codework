@@ -1,0 +1,19 @@
+module ScopeGuards
+
+linear struct ScopeGuard {
+    name: str,
+}
+
+fn release_guard(guard: ScopeGuard) -> str [io] {
+    let msg: str = str_concat("drop:", guard.name);
+    print_str(msg);
+    msg
+}
+
+fn run_scopes() -> i32 [io] {
+    let outer: ScopeGuard = ScopeGuard { name: "outer" };
+    let inner: ScopeGuard = ScopeGuard { name: "inner" };
+    release_guard(inner); // "drop:inner"
+    release_guard(outer); // "drop:outer"
+    0
+}

@@ -1,0 +1,8 @@
+module Pure where
+
+squareSum : Integer -> Integer -> Integer
+squareSum a b = a * a + b * b
+
+// Cryptol functions are pure by construction; no I/O or global mutation exists.
+result : Integer
+result = squareSum 3 4

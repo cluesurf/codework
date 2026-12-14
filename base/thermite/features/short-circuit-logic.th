@@ -1,0 +1,22 @@
+fn safe_divides(divisor: i64, dividend: i64) -> bool
+  req true
+  ens result == (divisor != 0 && dividend % divisor == 0)
+  fx  pure
+{
+  divisor != 0 && (dividend % divisor == 0)
+}
+
+fn probe_side_effect(count: &mut i64) -> bool
+  req true
+  ens *count == old(*count) + 1 && result == true
+  fx  pure
+{ *count = *count + 1; true }
+
+fn demo() -> (bool, bool, i64)
+  req true
+  ens result == (false, true, 0)
+  fx  pure
+{
+  let mut probe_count: i64 = 0;
+  (safe_divides(0, 10), true || probe_side_effect(&mut probe_count), probe_count)
+}

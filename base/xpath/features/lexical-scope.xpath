@@ -1,0 +1,7 @@
+let $base := 10,
+    $addBase := function($x as xs:integer) as xs:integer { $x + $base },
+    $caller := function() as xs:integer {
+      let $base := 100
+      return $addBase(5)
+    }
+return $caller()

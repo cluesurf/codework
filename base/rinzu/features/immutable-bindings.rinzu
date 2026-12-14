@@ -1,0 +1,10 @@
+fn computeNextPort() -> Int {
+    let port: Int = 8080;
+    let nextPort: Int = port + 1;
+    // port = 9090; // Compile error: cannot reassign immutable `let` binding
+    return nextPort;
+}
+
+fn main() {
+    assert(computeNextPort() == 8081);
+}

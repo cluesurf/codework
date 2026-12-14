@@ -1,0 +1,9 @@
+module namespaces.
+
+import csv as csv.
+import tsv as tsv.
+
+data Field : ★ = ada : Field.
+
+csvOut : String = csv/format ada.
+tsvOut : String = tsv/format ada.

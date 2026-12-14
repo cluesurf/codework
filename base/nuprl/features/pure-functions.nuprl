@@ -1,0 +1,7 @@
+*A square_sum
+square_sum(a; b) == a * a + b * b
+
+*T square_sum_pure
+⊢ ∀a:ℤ. ∀b:ℤ. square_sum(a; b) ∈ ℤ
+BY Auto
+(* Nuprl object language has no mutable globals or ambient I/O primitives *)

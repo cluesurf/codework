@@ -1,0 +1,10 @@
+fun main: int {
+    val total = 10
+    var innerTotal = 0
+    {
+        val total = 25
+        innerTotal = total
+    }
+    print("($innerTotal, $total)")
+    return 0
+}

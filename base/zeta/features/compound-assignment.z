@@ -1,0 +1,11 @@
+fn bump_slot(counts: &mut [i64; 3], get_index: fn() -> usize) {
+    // Evaluates get_index() exactly once before adding 5 in place.
+    counts[get_index()] += 5;
+}
+
+fn demo() -> (i64, i64) {
+    var counts: [i64; 3] = [10, 20, 30];
+    var calls: i64 = 0;
+    bump_slot(&mut counts, || { calls += 1; 1 });
+    (counts[1], calls)
+}

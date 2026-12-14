@@ -1,0 +1,6 @@
+datatype Shape = Circle.Int | Rect.Int.Int
+
+area(Circle.r) = (314159 * r * r) / 100000
+area(Rect.w.h) = w * h
+
+values = (area(Circle.2), area(Rect.3.4))

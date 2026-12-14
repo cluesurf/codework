@@ -1,0 +1,20 @@
+module memory.guard;
+
+@id("memory.scope_guard")
+record ScopeGuard {
+    @id("memory.scope_guard.name") name: String,
+    @id("memory.scope_guard.log") log: borrow mut Vec<String>,
+}
+
+@id("memory.scope_guard.drop")
+fn drop(self: ScopeGuard) {
+    self.log.push("drop:" + self.name);
+}
+
+@id("memory.run_scopes")
+fn run_scopes(log: borrow mut Vec<String>) {
+    let outer = ScopeGuard { name: "outer", log };
+    {
+        let inner = ScopeGuard { name: "inner", log };
+    }
+}

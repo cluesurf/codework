@@ -1,0 +1,6 @@
+(
+  $clamp := function($value, $low, $high) {
+    $value < $low ? $low : ($value > $high ? $high : $value)
+  };
+  [$clamp(2, 5, 10), $clamp(15, 5, 10), $clamp(7, 5, 10)]
+)

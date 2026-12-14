@@ -1,0 +1,6 @@
+connect(host, port, tls)
+  scheme = tls ? "https" : "http"
+  return scheme + "://" + host + ":" + port
+
+.endpoint::before
+  content connect(tls: true, port: 443, host: "example.com")

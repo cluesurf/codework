@@ -1,0 +1,12 @@
+module memory.move_ownership;
+
+fn consume(text: String) -> Int {
+    text.len()
+}
+
+fn main() -> Int {
+    let buffer = String::from("heap-owned");
+    let size = consume(buffer);
+    // let again = buffer.len(); // compile error: use of moved value `buffer`
+    size
+}

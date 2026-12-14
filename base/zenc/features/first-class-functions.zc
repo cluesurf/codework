@@ -1,0 +1,20 @@
+fn add_one(x: int) -> int {
+    return x + 1;
+}
+
+fn square(x: int) -> int {
+    return x * x;
+}
+
+fn apply_pipeline(start: int) -> int {
+    let ops: [fn(int) -> int; 2] = [add_one, square];
+    let value = start;
+    for op in ops {
+        value = op(value);
+    }
+    return value;
+}
+
+test "functions stored in array transform 3 to 16" {
+    expect(apply_pipeline(3) == 16, "3 -> 4 -> 16");
+}

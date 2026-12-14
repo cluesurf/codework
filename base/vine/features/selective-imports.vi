@@ -1,0 +1,8 @@
+use stats::{min, max};
+
+pub fn bounds() -> (I32, I32) {
+  let low = min(3, 7);
+  let high = max(3, 7);
+  // abs(-3) is an unbound-name error because abs was not imported
+  (low, high)
+}

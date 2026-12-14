@@ -1,0 +1,10 @@
+record Node(value: Int)
+
+def sumInRegion(): Int = region r {
+  var first in r = Node(15)
+  var second in r = Node(27)
+  // Returning a reference bound to region r outside this block is rejected.
+  first.value + second.value
+}
+
+def main() = println(sumInRegion())

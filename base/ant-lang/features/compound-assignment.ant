@@ -1,0 +1,14 @@
+var callCounter = 0
+
+func getIndex(): int {
+  callCounter += 1
+  1
+}
+
+func bumpSlot(counts: Array[int], pickIndex: func(): int): Array[int] {
+  counts[pickIndex()] += 5
+  counts
+}
+
+var updated = bumpSlot([10, 20, 30], getIndex)
+println("${updated[1]} calls=${callCounter}") // 25 calls=1

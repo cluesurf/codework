@@ -1,0 +1,15 @@
+function safeDiv(a: Int64, b: Int64) -> Int64
+    requires b != 0
+    terminates
+{
+    a / b
+}
+
+function divideGuarded(a: Int64, b: Int64) -> Int64 {
+    if b != 0 {
+        safeDiv(a, b)
+    } else {
+        // safeDiv(a, 0) // rejected statically: precondition b != 0 violated
+        0
+    }
+}

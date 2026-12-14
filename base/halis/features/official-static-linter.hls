@@ -1,0 +1,13 @@
+# Run static lint checks with: hlc lint lint_demo.hls
+fn check_flag(flag: bool) -> bool {
+    let temp: int = 5
+    if flag == true {
+        return true
+    }
+    return false
+}
+
+# Simplified after addressing unused variable and redundant == true:
+fn check_flag_clean(flag: bool) -> bool {
+    return flag
+}

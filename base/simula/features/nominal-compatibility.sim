@@ -1,0 +1,12 @@
+Begin
+   Class Account(Id); Integer Id; Begin End;
+   Class Customer(Id); Integer Id; Begin End;
+
+   Procedure CloseAccount(Acc); Ref(Account) Acc;
+   Begin
+      OutInt(Acc.Id, 0); OutImage;
+   End;
+
+   Ref(Account) A; A :- New Account(1);
+   CloseAccount(A); ! Passing New Customer(1) is rejected at compile time;
+End;

@@ -1,0 +1,11 @@
+fn consume(text: String) -> usize {
+  return text.len();
+}
+
+fn main() -> i32 {
+  let owned = String::from("allocated");
+  let length = consume(owned);
+  // print(owned); // compile error: use of moved value `owned`
+  print(length); // 9
+  return 0;
+}

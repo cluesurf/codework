@@ -1,0 +1,11 @@
+data Expr : spec (A : Type) -> Type :=
+  | int-lit (n : Int) : Expr Int
+  | bool-lit (b : Bool) : Expr Bool
+  | add (lhs : Expr Int) (rhs : Expr Int) : Expr Int
+
+def eval : run (A : spec Type) -> (expr : Expr A) -> A :=
+  fun (A : spec Type) (expr : Expr A) =>
+    match expr returning A with
+      | int-lit n => n
+      | bool-lit b => b
+      | add lhs rhs => eval Int lhs + eval Int rhs

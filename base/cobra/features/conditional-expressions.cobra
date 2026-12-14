@@ -1,0 +1,9 @@
+class TierClassifier
+    def classify(temp as int) as String is shared
+        tier = if(temp >= 30, 'hot', if(temp >= 15, 'mild', 'cold'))
+        return tier
+
+    test
+        assert .classify(34) == 'hot'
+        assert .classify(20) == 'mild'
+        assert .classify(5) == 'cold'

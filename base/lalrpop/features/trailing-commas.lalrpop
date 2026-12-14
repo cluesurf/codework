@@ -1,0 +1,20 @@
+grammar;
+
+pub Colors: Vec<&'static str> = {
+    "colors" => vec![
+        "red",
+        "green",
+        "blue",
+    ],
+};
+
+pub JoinTwo: String = {
+    <first:Word> "," <second:Word> ","? => {
+        fn join_two(first: &str, second: &str,) -> String {
+            format!("{}-{}", first, second)
+        }
+        join_two(first, second,)
+    },
+};
+
+Word: &'input str = r"[a-z]+";

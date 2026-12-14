@@ -1,0 +1,5 @@
+; Local bindings infer array, element, and accumulator types from initializers
+fn doubledSum () -> i64 =
+  let nums = [1, 2, 3] in
+  let doubled = arr(i in 0..3) nums[i] * 2 in
+  sum(i in 0..3) doubled[i]

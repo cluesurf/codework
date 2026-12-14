@@ -1,0 +1,9 @@
+; Unit type () has a single value () returned by side-effecting functions
+(sig record-ping (Fn [] ()))
+(defn record-ping []
+  (IO.println "ping"))
+
+(defn main []
+  (let [done (record-ping)
+        is-unit (= done ())]
+    (IO.println &(Bool.str is-unit)))) ; true

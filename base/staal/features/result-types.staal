@@ -1,0 +1,16 @@
+enum PortResult {
+    Ok { port: Int },
+    Err { message: Text },
+}
+
+fn parse_port(raw: Text) -> PortResult {
+    match to_int(raw) {
+        some(port) => {
+            if port >= 1 and port <= 65535 {
+                return PortResult.Ok { port: port }
+            }
+            return PortResult.Err { message: "port out of range" }
+        }
+        none => { return PortResult.Err { message: "not an integer" } }
+    }
+}

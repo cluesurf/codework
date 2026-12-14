@@ -1,0 +1,8 @@
+use std/int
+
+pub fn parsePort(text: String) -> Result[Int, String] =
+  match int.parse(text) {
+    Some(port) if port >= 1 && port <= 65535 -> Ok(port)
+    Some(_) -> Err("port out of range")
+    None -> Err("not an integer")
+  }

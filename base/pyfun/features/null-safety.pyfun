@@ -1,0 +1,10 @@
+let pure findCity (code: str): Option str =
+  match code:
+    case "BKY": Some "Berkeley"
+    case _: None
+
+let pure resolveCity code =
+  findCity code |> Option.with_default "unknown"
+
+print (resolveCity "BKY")
+print (resolveCity "ZZZ")

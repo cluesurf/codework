@@ -1,0 +1,15 @@
+fun classifyTemp(temp: int): string {
+    val tier = if (temp >= 30) {
+        "hot"
+    } else if (temp >= 15) {
+        "mild"
+    } else {
+        "cold"
+    }
+    return tier
+}
+
+fun main: int {
+    print(classifyTemp(22))
+    return 0
+}

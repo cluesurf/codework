@@ -1,0 +1,7 @@
+import math
+
+power = 2 ** 100
+fact30 = math.factorial(30)
+
+assert power == 1267650600228229401496703205376
+assert fact30 == 265252859812191058636308480000000

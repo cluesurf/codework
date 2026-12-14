@@ -1,0 +1,8 @@
+# Stage 1 -> Stage 2 -> Stage 3 self-hosted fixpoint bootstrap:
+# hlc-stage1 build compiler/main.hls -o hlc-stage2
+# ./hlc-stage2 build compiler/main.hls -o hlc-stage3
+# cmp hlc-stage2 hlc-stage3
+
+fn fixpoint_matches(stage2_sha: str, stage3_sha: str) -> bool {
+    return stage2_sha == stage3_sha
+}

@@ -1,0 +1,18 @@
+// ChaiScript Boxed_Value instances share C++ std::shared_ptr ownership.
+// Host C++ TrackedBuffer::~TrackedBuffer() runs when the final reference drops.
+class TrackedBuffer {
+    var label
+    var log
+    def TrackedBuffer(label, log) {
+        this.label = label
+        this.log = log
+    }
+    def release() { this.log.push_back(this.label) }
+}
+
+var log = []
+var first := TrackedBuffer("alpha", log)
+var second := first
+first = 0
+second.release()
+second = 0

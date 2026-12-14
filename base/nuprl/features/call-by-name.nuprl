@@ -1,0 +1,10 @@
+*A repeat_twice
+repeat_twice == λvalueExpr. valueExpr + valueExpr
+
+*C (* Nuprl beta-reduction is call-by-name: the argument is substituted unevaluated *)
+*A trace_call_by_name
+trace_call_by_name(nextTick) == repeat_twice(nextTick(·))
+
+*T repeat_twice_type
+⊢ repeat_twice ∈ ℤ -> ℤ
+BY Auto

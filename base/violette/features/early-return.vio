@@ -1,0 +1,8 @@
+func first_even(nums: [Int]) -> Int {
+    for n in nums {
+        if n % 2 == 0 {
+            return n
+        }
+    }
+    return -1
+}

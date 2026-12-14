@@ -1,0 +1,8 @@
+Chapter: Books
+
+  Book = record
+    title : Text
+    pages : Integer
+
+  sicp : Book = Book { title = "SICP", pages = 657 }
+  summary : Text = sicp.title ++ " (" ++ show sicp.pages ++ " pages)"

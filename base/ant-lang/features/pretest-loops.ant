@@ -1,0 +1,12 @@
+func halvings(n: int): int {
+  var current = n
+  var steps = 0
+  while current > 1 {
+    current = current / 2
+    steps += 1
+  }
+  steps
+}
+
+println(halvings(1))  // 0
+println(halvings(16)) // 4

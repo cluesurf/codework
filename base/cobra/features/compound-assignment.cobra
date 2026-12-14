@@ -1,0 +1,14 @@
+class SlotBumper
+    var _callCounter as int = 0
+
+    def bumpSlot(counts as List<of int>, getIndex as Func<of int>)
+        counts[getIndex()] += 5
+
+    test
+        bumper = SlotBumper()
+        counts = [10, 20, 30]
+        bumper.bumpSlot(counts, do)
+            bumper._callCounter += 1
+            return 1
+        assert counts[1] == 25
+        assert bumper._callCounter == 1

@@ -1,0 +1,18 @@
+module Ownership
+
+linear struct OwnedBuffer {
+    ptr: i64,
+    len: i64,
+}
+
+fn consume(buf: OwnedBuffer) -> i64 {
+    buf.len
+}
+
+fn main() -> i32 {
+    let text: OwnedBuffer = OwnedBuffer { ptr: 1024, len: 5 };
+    let size: i64 = consume(text);
+    // Compile error: `text` was already moved into `consume`
+    // let again: i64 = text.len;
+    if size == 5 { 0 } else { 1 }
+}

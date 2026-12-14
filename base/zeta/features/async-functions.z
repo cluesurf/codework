@@ -1,0 +1,8 @@
+async fn fetch_salutation() -> str {
+    "Hello"
+}
+
+async fn fetch_greeting(name: str) -> str {
+    let salutation = fetch_salutation().await;
+    format("{}, {}!", salutation, name)
+}

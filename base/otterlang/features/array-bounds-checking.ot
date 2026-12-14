@@ -1,0 +1,7 @@
+fn read_at(nums: [int], index: int) -> int:
+    return nums[index]
+
+fn main():
+    let nums = [10, 20, 30]
+    println(read_at(nums, 2))  # 30
+    # read_at(nums, 5) traps at runtime with an index-out-of-bounds error

@@ -1,0 +1,8 @@
+// Local bindings infer concrete static types from initializers
+// Staal uses exact Money decimals rather than binary floating point
+fn summarize() -> Int {
+    let count = 42
+    let scores: List<Money, 4> = [1.50 USD, 2.50 USD]
+    let total = count + len(scores)
+    return total
+}

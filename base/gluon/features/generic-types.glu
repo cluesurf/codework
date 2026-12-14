@@ -1,0 +1,11 @@
+let array = import! std.array
+
+let first_or_default items fallback : Array a -> a -> a =
+    if array.len items == 0 then
+        fallback
+    else
+        array.index items 0
+
+let first_num = first_or_default [10, 20] 0
+let first_str = first_or_default [] "none"
+(first_num, first_str)

@@ -1,0 +1,14 @@
+base class TrafficLight {
+  children =
+  | Red()
+  | Yellow()
+  | Green()
+}
+
+fun nextLight(light: TrafficLight): TrafficLight {
+  light match {
+  | Red() -> Green()
+  | Yellow() -> Red()
+  | Green() -> Yellow()
+  }
+}

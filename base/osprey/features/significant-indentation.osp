@@ -1,0 +1,14 @@
+// Osprey offside layout flavor delimits nested branches by indentation
+fn classifySign(n: int) -> string =
+    if n > 0
+        "positive"
+    else if n < 0
+        "negative"
+    else
+        "zero"
+
+test("classifySign uses indentation layout", fn() => {
+    expect(classifySign(7), "positive")
+    expect(classifySign(0), "zero")
+    expect(classifySign(-3), "negative")
+})

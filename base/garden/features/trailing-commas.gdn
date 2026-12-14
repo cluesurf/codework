@@ -1,0 +1,16 @@
+fun join_two(
+    first: String,
+    second: String,
+): String {
+    first ^ "-" ^ second
+}
+
+fun main(_args: List<String>) {
+    let colors = [
+        "red",
+        "green",
+        "blue",
+    ]
+    assert(colors.len() == 3)
+    println(join_two(colors[0], colors[2]))
+}

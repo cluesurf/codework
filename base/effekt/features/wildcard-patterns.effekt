@@ -1,0 +1,5 @@
+def middle(triple: (Int, Int, Int)): Int = triple match {
+  case (_, y, _) => y
+}
+
+def main() = println(middle((10, 20, 30)))

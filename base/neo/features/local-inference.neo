@@ -1,0 +1,5 @@
+; Local bindings infer concrete static i64 and Arr f64 2 types
+fn summarize () -> i64 =
+  let count = 42 in
+  let scores = [1.5, 2.5] in
+  count + len(scores)

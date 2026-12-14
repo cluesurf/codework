@@ -1,0 +1,14 @@
+module propagation version "1.0.0";
+
+function parsePort(raw: String) returns Result<Int, String> {
+    let port: Int = parse_int(raw)?;
+    if port < 1 || port > 65535 {
+        return Err("out of range");
+    }
+    return Ok(port);
+}
+
+function checkPrivileged(raw: String) returns Result<Bool, String> {
+    let port: Int = parsePort(raw)?;
+    return Ok(port < 1024);
+}

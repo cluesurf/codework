@@ -1,0 +1,11 @@
+// Child nodes live strictly inside their parent component scope and join before :res emits.
+def ScopedGroup(start any) (res int) {
+	taskA Mul<int>
+	taskB Add<int>
+	join Add<int>
+	---
+	:start -> [2 -> taskA:left, 21 -> taskA:right, 1 -> taskB:left, 1 -> taskB:right]
+	taskA -> join:left
+	taskB -> join:right
+	join -> :res
+}

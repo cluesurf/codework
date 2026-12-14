@@ -1,0 +1,12 @@
+type Shape =
+    | Circle(float)
+    | Rect(float, float)
+
+fn area(shape: Shape) -> float = match shape {
+    Circle(r) => 3.14159265 * r * r
+    Rect(w, h) => w * h
+}
+
+test("constructor patterns unpack variant fields", fn() => {
+    expect(area(Rect(5.0, 6.0)), 30.0)
+})

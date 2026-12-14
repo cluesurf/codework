@@ -1,0 +1,13 @@
+fmod NOMINAL-SORTS is
+  protecting INT .
+  protecting STRING .
+  sorts Account Customer .
+  op account : Int -> Account [ctor] .
+  op customer : Int -> Customer [ctor] .
+  op closeAccount : Account -> String .
+  var Id : Int .
+  eq closeAccount(account(Id)) = "closed" .
+endfm
+
+--- closeAccount(customer(1)) fails sort checking statically.
+red closeAccount(account(1)) .

@@ -1,0 +1,10 @@
+-- Assigning a string to an @Int slot triggers a stable Vera diagnostic code.
+-- Example rejected code: let @Int = "abc";  -> error[E2001]: type mismatch
+public fn typed_count(@Unit -> @Int)
+  requires(true)
+  ensures(@Int.result == 42)
+  effects(pure)
+{
+  let @Int = 42;
+  @Int.0
+}

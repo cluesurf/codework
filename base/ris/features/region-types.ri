@@ -1,0 +1,13 @@
+# Lexical tape region bulk-frees nodes and rejects escaping references
+struct Node[R]
+  value: Int64
+  next: Node[R]?
+end
+
+def sum_in_region() -> Int64
+  region r do
+    tail = r.alloc(Node.new(20, nil))
+    head = r.alloc(Node.new(22, tail))
+    head.value + tail.value
+  end
+end

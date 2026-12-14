@@ -1,0 +1,9 @@
+Chapter: Grading
+
+  classify-score : Integer -> Text
+  classify-score (score) =
+    when score
+      is 100 -> "perfect"
+      is s when s >= 80 -> "strong"
+      is s when s >= 60 -> "passing"
+      is _ -> "retry"

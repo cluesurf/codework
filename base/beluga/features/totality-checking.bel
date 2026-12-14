@@ -1,0 +1,13 @@
+LF nat : type = | z : nat | s : nat -> nat;
+
+inductive NatList : ctype =
+  | Nil : NatList
+  | Cons : [ |- nat] -> NatList -> NatList;
+
+rec length : NatList -> [ |- nat] =
+/ total xs (length xs) /
+fn xs => case xs of
+  | Nil => [ |- z]
+  | Cons _ tail =>
+    let [ |- N] = length tail in
+    [ |- s N];

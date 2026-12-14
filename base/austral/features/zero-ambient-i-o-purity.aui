@@ -1,0 +1,7 @@
+-- Pure module has no capability parameters and cannot perform any hidden I/O
+module body PureText is
+    function normalizeName(name: FixedArray[Nat8]): FixedArray[Nat8] is
+        -- No ambient clock, filesystem, or environment primitives exist in Austral
+        return name;
+    end;
+end module body.

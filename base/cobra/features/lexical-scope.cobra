@@ -1,0 +1,13 @@
+class ScopeDemo
+    var _base as int = 10
+
+    def addBase(x as int) as int
+        return x + _base
+
+    def runCaller as int
+        localBase = 100
+        return .addBase(5) + (localBase - localBase)
+
+    test
+        demo = ScopeDemo()
+        assert demo.runCaller == 15

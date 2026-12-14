@@ -1,0 +1,9 @@
+CONTEXT TotalLength
+CONSTANTS length
+AXIOMS
+  axm1: length ∈ seq(ℤ) → ℕ
+  axm2: length(∅) = 0
+  axm3: ∀ s, x · s ∈ seq(ℤ) ∧ x ∈ ℤ ⇒ length(s ∪ { card(s) + 1 ↦ x }) = length(s) + 1
+THEOREMS
+  thm1: length({ 1 ↦ 1, 2 ↦ 2, 3 ↦ 3 }) = 3
+END

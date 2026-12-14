@@ -1,0 +1,8 @@
+fn first_even(nums: List<Int, 100>) -> Int {
+    for n in nums {
+        if rem(n, 2) == 0 {
+            return n
+        }
+    }
+    return -1
+}

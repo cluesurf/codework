@@ -1,0 +1,15 @@
+fn scoped_totals() -> (i32, i32) {
+  let total = 10;
+  let inner_total = {
+    let total = 25;
+    total
+  };
+  return (inner_total, total);
+}
+
+fn main() -> i32 {
+  let pair = scoped_totals();
+  print(pair.0); // 25
+  print(pair.1); // 10
+  return 0;
+}

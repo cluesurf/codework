@@ -1,0 +1,11 @@
+data TrafficLight : spec Type :=
+  | red : TrafficLight
+  | yellow : TrafficLight
+  | green : TrafficLight
+
+def next-light : run (light : TrafficLight) -> TrafficLight :=
+  fun (light : TrafficLight) =>
+    match light returning TrafficLight with
+      | red => green
+      | green => yellow
+      | yellow => red

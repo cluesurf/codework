@@ -1,0 +1,12 @@
+module data.records;
+import std.fmt;
+
+struct Book {
+    title: String,
+    pages: Int,
+}
+
+fn format_book() -> String {
+    let book = Book { title: "SICP", pages: 657 };
+    book.title + " (" + int_to_string(book.pages) + " pages)"
+}

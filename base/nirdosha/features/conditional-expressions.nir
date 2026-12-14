@@ -1,0 +1,14 @@
+fn classify_temp(temp: i64) -> str effect(pure) {
+    let tier: str = if temp >= 30 {
+        "hot"
+    } else if temp >= 15 {
+        "mild"
+    } else {
+        "cold"
+    }
+    return tier
+}
+
+fn main() {
+    print(classify_temp(22)) // mild
+}

@@ -1,0 +1,16 @@
+enum Shape {
+  Circle(Float),
+  Rectangle(Float, Float),
+}
+
+fn area(shape: Shape) -> Float
+  intent "Compute the geometric area of a tagged shape"
+  requires none
+  ensures result >= 0.0
+  effects none
+{
+  match shape {
+    Shape::Circle(radius) => return 3.1415925 * radius * radius,
+    Shape::Rectangle(width, height) => return width * height,
+  }
+}

@@ -1,0 +1,21 @@
+fmod CSV is
+  protecting STRING .
+  op format : String String -> String .
+  vars A B : String .
+  eq format(A, B) = A + "," + B .
+endfm
+
+fmod TSV is
+  protecting STRING .
+  op format : String String -> String .
+  vars A B : String .
+  eq format(A, B) = A + "\t" + B .
+endfm
+
+fmod MAIN is
+  protecting CSV * (op format to csvFormat) .
+  protecting TSV * (op format to tsvFormat) .
+endfm
+
+red csvFormat("a", "b") .
+red tsvFormat("a", "b") .

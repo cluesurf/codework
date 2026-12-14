@@ -1,0 +1,10 @@
+BEGIN
+  MODE NODE = STRUCT(INT head, REF NODE tail);
+  PROC cons = (INT h, REF NODE t) REF NODE: HEAP NODE := (h, t);
+  PROC sum list = (REF NODE list) INT:
+    IF list IS NIL THEN 0
+    ELSE head OF list + sum list(tail OF list)
+    FI;
+  REF NODE nums = cons(1, cons(2, cons(3, NIL)));
+  print((sum list(nums), newline))
+END

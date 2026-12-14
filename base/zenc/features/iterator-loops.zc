@@ -1,0 +1,14 @@
+include <string.h>
+
+fn total_word_length() -> usize {
+    let words: [string; 3] = ["ant", "bear", "cat"];
+    let total: usize = 0;
+    for word in words {
+        total = total + strlen(word);
+    }
+    return total;
+}
+
+test "for-in sums word lengths without index math" {
+    expect(total_word_length() == 10, "3 + 4 + 3 equals 10");
+}

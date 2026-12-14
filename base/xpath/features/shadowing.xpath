@@ -1,0 +1,6 @@
+let $value := '42'
+return
+  let $value := xs:integer($value)
+  return
+    let $value := $value * 2
+    return $value

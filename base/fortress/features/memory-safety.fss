@@ -1,0 +1,11 @@
+component MemorySafetyDemo
+export Executable
+
+run() = do
+  (* Bounds-checked slices and immutable views prevent dangling pointers *)
+  xs = [10, 20, 30, 40]
+  total = SUM [i <- 0#3] xs[i]
+  xs[0] := 99
+  println(total " " xs[0])
+end
+end

@@ -1,0 +1,19 @@
+MODULE SignCheck;
+IMPORT Out;
+
+PROCEDURE ClassifySign(n: INTEGER; VAR out: ARRAY OF CHAR);
+BEGIN
+  IF n > 0 THEN
+    out := "positive"
+  ELSIF n < 0 THEN
+    out := "negative"
+  ELSE
+    out := "zero"
+  END
+END ClassifySign;
+
+VAR label: ARRAY 16 OF CHAR;
+BEGIN
+  ClassifySign(-5, label);
+  Out.String(label); Out.Ln
+END SignCheck.

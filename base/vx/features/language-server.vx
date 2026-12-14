@@ -1,0 +1,12 @@
+// `vx-lsp` serves hover signature `fn greet(name: &str) -> String`
+// and go-to-definition span for `greet` at line 4.
+
+fn greet(name: &str) -> String {
+  return "Hello, " + name + "!";
+}
+
+fn main() -> i32 {
+  let message = greet("Ada");
+  print(message);
+  return 0;
+}

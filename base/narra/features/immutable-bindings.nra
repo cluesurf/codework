@@ -1,0 +1,6 @@
+export function nextAvailablePort(): int {
+  const port = 8080
+  const nextPort = port + 1
+  // port = 9090 fails to compile because const bindings are immutable
+  return nextPort // 8081
+}

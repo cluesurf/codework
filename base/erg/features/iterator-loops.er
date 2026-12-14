@@ -1,0 +1,7 @@
+words = ["ant", "bear", "cat"]
+total = !0
+
+for! words, word =>
+    total.update! acc -> acc + len(word)
+
+assert total == 10

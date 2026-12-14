@@ -1,0 +1,8 @@
+fn addTenLocally(amount: int) -> int {
+    amount = amount + 10
+    return amount
+}
+
+price = 50
+updated = addTenLocally(price)
+print("returned=${updated}, price=${price}")

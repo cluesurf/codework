@@ -1,0 +1,5 @@
+fn check_greeting() -> bool {
+    let greeting: str = "Hello, \"world\"\n";
+    let last_byte: u8 = greeting.as_bytes()[greeting.len() - 1];
+    return last_byte == 10;
+}

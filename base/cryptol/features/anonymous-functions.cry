@@ -1,0 +1,10 @@
+module Closures where
+
+makeAdder : Integer -> (Integer -> Integer)
+makeAdder step = \x -> x + step
+
+addFive : Integer -> Integer
+addFive = makeAdder 5
+
+result : Integer
+result = addFive 7

@@ -1,0 +1,8 @@
+module NestedComments where
+
+activeValue : Integer
+activeValue =
+  /* outer disabled block
+     /* inner disabled expression: 100 + 200 */
+     still inside outer block */
+  42

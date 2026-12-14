@@ -1,0 +1,10 @@
+val base = 10
+
+def addBase(x: Int): Int = x + base
+
+def caller(): Int = {
+  val base = 100
+  addBase(5)
+}
+
+def main() = println(caller())

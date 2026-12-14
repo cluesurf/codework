@@ -1,0 +1,17 @@
+LF nat : type = | z : nat | s : nat -> nat;
+
+LF vec : nat -> type =
+  | vnil : vec z
+  | vcons : nat -> vec N -> vec (s N);
+
+inductive PosVec : ctype =
+  | Pack : {K : [ |- nat]} [ |- vec K] -> PosVec;
+
+rec filter_pos : {N : [ |- nat]} [ |- vec N] -> PosVec =
+/ total v (filter_pos _ v) /
+mlam N => fn v => case v of
+  | [ |- vnil] => Pack [ |- z] [ |- vnil]
+  | [ |- vcons z Xs] => filter_pos [ |- _] [ |- Xs]
+  | [ |- vcons (s X) Xs] =>
+    let Pack [ |- K] [ |- Ys] = filter_pos [ |- _] [ |- Xs] in
+    Pack [ |- s K] [ |- vcons (s X) Ys];

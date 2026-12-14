@@ -1,0 +1,11 @@
+module scope.blocks;
+
+@id("scope.shadow_demo")
+fn shadow_demo() -> (i64, i64) {
+    let total: i64 = 10;
+    let inner_total = {
+        let total: i64 = 25;
+        total
+    };
+    (inner_total, total)
+}

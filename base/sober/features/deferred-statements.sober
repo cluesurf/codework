@@ -1,0 +1,16 @@
+package main
+
+func runWithTrace() []string {
+    mut trace := []string{}
+    trace = append(trace, "open")
+    defer {
+        trace = append(trace, "close")
+    }
+    trace = append(trace, "work")
+    return trace
+}
+
+func main() int {
+    println("${runWithTrace()}") // [open, work, close]
+    return 0
+}

@@ -1,0 +1,15 @@
+Begin
+   Class Animal;
+      Virtual: Text Procedure Sound;
+   Begin
+      Text Procedure Sound; Sound :- Copy("...");
+   End;
+   Animal Class Dog;
+   Begin Text Procedure Sound; Sound :- Copy("woof"); End;
+   Animal Class Cat;
+   Begin Text Procedure Sound; Sound :- Copy("meow"); End;
+
+   Ref(Animal) Array Pets(1:2); Integer I;
+   Pets(1) :- New Dog; Pets(2) :- New Cat;
+   For I := 1 Step 1 Until 2 Do Begin OutText(Pets(I).Sound); OutImage; End;
+End;

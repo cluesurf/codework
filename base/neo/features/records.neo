@@ -1,0 +1,6 @@
+; Immutable record type with named field access and formatted summary
+type Book = { title : Arr u8 _, pages : i64 }
+
+fn summarizeBook () -> Arr u8 _ =
+  let book = Book { title = "SICP", pages = 657 } in
+  cat(book.title, cat(" (", cat(intToStr(book.pages), " pages)")))

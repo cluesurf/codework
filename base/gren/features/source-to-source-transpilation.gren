@@ -1,0 +1,10 @@
+module Greeter exposing (greet, output)
+
+-- Transpiles to JavaScript via: gren make src/Greeter.gren --output=greeter.js
+greet : String -> String
+greet name =
+    "Hello, " ++ name ++ "!"
+
+output : String
+output =
+    greet "Ada"

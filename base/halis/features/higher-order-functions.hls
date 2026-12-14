@@ -1,0 +1,11 @@
+fn apply_twice(func: fn(int) -> int, value: int) -> int {
+    return func(func(value))
+}
+
+fn main() -> int uses IO {
+    let add_three: fn(int) -> int = fn(x: int) -> int {
+        return x + 3
+    }
+    println(apply_twice(add_three, 4).to_str())
+    return 0
+}

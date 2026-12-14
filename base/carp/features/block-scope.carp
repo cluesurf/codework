@@ -1,0 +1,10 @@
+; Nested let forms shadow outer bindings strictly within their scope
+(defn demo-blocks []
+  (let [total 10
+        inner-total (let [total 25]
+                      total)]
+    (Pair.init inner-total total)))
+
+(defn main []
+  (let [res (demo-blocks)]
+    (IO.println &(fmt "(%d, %d)" @(Pair.a &res) @(Pair.b &res))))) ; (25, 10)

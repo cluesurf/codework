@@ -1,0 +1,12 @@
+@use 'sass:string'
+
+$words: ("ant", "bear", "cat")
+
+@function total-length($items)
+  $total: 0
+  @each $word in $items
+    $total: $total + string.length($word)
+  @return $total
+
+.words
+  --length: #{total-length($words)}

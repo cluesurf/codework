@@ -1,0 +1,19 @@
+fun find_city(code: String): Option<String> {
+    if code == "BKY" {
+        Some("Berkeley")
+    } else {
+        None
+    }
+}
+
+fun city_or_unknown(code: String): String {
+    match find_city(code) {
+        Some(name) => name,
+        None => "unknown",
+    }
+}
+
+fun main(_args: List<String>) {
+    println(city_or_unknown("BKY"))
+    println(city_or_unknown("ZZZ"))
+}

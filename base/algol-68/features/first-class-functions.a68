@@ -1,0 +1,10 @@
+BEGIN
+  PROC add one = (INT x) INT: x + 1;
+  PROC square = (INT x) INT: x * x;
+  []PROC(INT)INT ops = (add one, square);
+  INT value := 3;
+  FOR i FROM LWB ops TO UPB ops DO
+    value := ops[i](value)
+  OD;
+  print((value, newline))
+END

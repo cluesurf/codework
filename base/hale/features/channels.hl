@@ -1,0 +1,16 @@
+type NumberMsg { value: Int; }
+topic IntChannel { payload: NumberMsg; }
+
+locus Producer {
+    bus { publish IntChannel; }
+    fn sendValue() {
+        emit IntChannel(NumberMsg { value: 21 });
+    }
+}
+
+locus Consumer {
+    bus { subscribe IntChannel as on_num; }
+    fn on_num(msg: NumberMsg) {
+        println(to_string(msg.value * 2)); // 42
+    }
+}

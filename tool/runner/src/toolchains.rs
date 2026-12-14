@@ -13,6 +13,7 @@ pub const FAMILY_ORDER: &[&str] = &[
     "data",
     "hardware",
     "contracts",
+    "emerging-2026",
 ];
 
 const ALLOWED_MANAGER_KEYS: &[&str] = &[

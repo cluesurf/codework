@@ -1,0 +1,17 @@
+struct Account {
+    id: int;
+}
+
+struct Customer {
+    id: int;
+}
+
+fn close_account(account: Account) -> int {
+    return account.id;
+}
+
+test "nominal types distinguish Account from Customer" {
+    let account = Account { id: 1 };
+    // close_account(Customer { id: 1 }); // Compile-time error
+    expect(close_account(account) == 1, "accepts Account only");
+}

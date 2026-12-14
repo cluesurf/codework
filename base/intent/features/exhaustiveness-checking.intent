@@ -1,0 +1,15 @@
+module exhaustive version "1.0.0";
+
+enum TrafficLight {
+    Red,
+    Yellow,
+    Green
+}
+
+function nextLight(light: TrafficLight) returns TrafficLight {
+    return match light {
+        Red => Green,
+        Yellow => Red,
+        Green => Yellow
+    };
+}

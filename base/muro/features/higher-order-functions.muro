@@ -1,0 +1,8 @@
+def apply-twice : run (many f : Int -> Int) -> (value : Int) -> Int :=
+  fun (many f : Int -> Int) (value : Int) =>
+    f (f value)
+
+def result : run Int :=
+  apply-twice (fun (x : Int) => x + 3) 4
+
+def result-ok : evidence {result == 10 : Int} := refl

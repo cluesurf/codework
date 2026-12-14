@@ -1,0 +1,12 @@
+subset IntVal where { is_int($_) };
+
+sub load_raw($flag) {
+    return $flag ? 21 : "bad";
+}
+
+sub double_count(IntVal $n) {
+    return $n * 2;
+}
+
+my $ok = double_count(load_raw(True));
+say $ok; # 42 (passing load_raw(False) triggers a subset contract failure)

@@ -1,0 +1,8 @@
+// prelude.sass forwards clamp from math-internal.
+@forward 'math-internal' show clamp
+
+// Caller imports only prelude without referencing math-internal.
+@use 'prelude'
+
+.slider
+  --clamped: #{prelude.clamp(12, 0, 10)}

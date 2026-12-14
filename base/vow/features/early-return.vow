@@ -1,0 +1,12 @@
+module Search
+
+fn first_even(nums: &[i64], len: i64) -> i64 {
+    let mut i: i64 = 0;
+    while i < len {
+        if nums[i] % 2 == 0 {
+            return nums[i];
+        }
+        i = i + 1;
+    }
+    -1
+}

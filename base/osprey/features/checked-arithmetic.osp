@@ -1,0 +1,7 @@
+fn checkedAddU8(a: UInt8, b: UInt8) -> Option<UInt8> =
+    a.checkedAdd(b)
+
+test("checked addition catches 8-bit unsigned overflow", fn() => {
+    expect(checkedAddU8(200, 50), Some(250))
+    expect(checkedAddU8(250, 10), None)
+})

@@ -1,0 +1,10 @@
+function parityLabel(n: Int64) -> String
+    terminates
+{
+    let label = if n % 2 == 0 {
+        "even"
+    } else {
+        "odd"
+    }
+    label
+}

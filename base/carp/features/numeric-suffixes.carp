@@ -1,0 +1,7 @@
+; Literal suffixes fix exact numeric types without explicit casts
+(defn main []
+  (let [small 255b
+        wide 1000l
+        ratio 0.5f]
+    (IO.println &(fmt "small=%d wide=%ld ratio=%.1f"
+                      (Byte.to-int small) wide ratio))))

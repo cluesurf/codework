@@ -1,0 +1,6 @@
+Chapter: Constants
+
+Reassigning port = 9090 is rejected statically because bindings are immutable.
+
+  port : Integer = 8080
+  next-port : Integer = port + 1

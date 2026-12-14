@@ -1,0 +1,9 @@
+module Lists
+
+public firstOrDefault : List 'a -> 'a -> 'a
+let firstOrDefault items fallback =
+  match items with
+  | [] -> fallback
+  | head :: _ -> head
+example: firstOrDefault [10, 20] 0 = 10
+example: firstOrDefault [] "none" = "none"

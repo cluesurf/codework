@@ -1,0 +1,7 @@
+// Compile one shared module to multiple ecosystems:
+// quod build --target python greet.quod && quod build --target rust greet.quod
+fn greet(name: string) -> string
+  ensures result == "Hello, " + name + "!"
+{
+  "Hello, " + name + "!"
+}

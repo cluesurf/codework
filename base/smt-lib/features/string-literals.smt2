@@ -1,0 +1,8 @@
+(set-logic QF_S)
+(define-const greeting String "Hello, ""world""\u{0A}")
+(declare-const hasQuote Bool)
+(declare-const endsWithLf Bool)
+(assert (= hasQuote (str.contains greeting """world""")))
+(assert (= endsWithLf (str.suffixof "\u{0A}" greeting)))
+(check-sat)
+(get-value (greeting hasQuote endsWithLf))

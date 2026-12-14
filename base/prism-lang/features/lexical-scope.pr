@@ -1,0 +1,12 @@
+let base : Int = 10
+
+fn add_base(x : Int) : Int =
+  x + base
+
+fn caller() : Int =
+  let base = 100
+  add_base(5)
+
+fn main() : Unit =
+  -- Resolves base from add_base's defining scope (10), printing 15
+  println(show_int(caller()))

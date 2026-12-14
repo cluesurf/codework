@@ -1,0 +1,9 @@
+fn one_million() -> i64
+  req true
+  ens result == 1000000
+  fx  pure
+{
+  let budget: i64 = 1_000_000;
+  assert!(budget == 1000000);
+  budget
+}

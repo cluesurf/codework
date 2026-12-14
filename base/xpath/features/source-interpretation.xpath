@@ -1,0 +1,4 @@
+(: Evaluate directly via Saxon or xmllint --xpath with no compilation step :)
+let $target := 'Ada',
+    $greeting := 'Hello, ' || $target || '!'
+return $greeting

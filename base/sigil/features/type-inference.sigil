@@ -1,0 +1,14 @@
+fn sum_doubled() -> Int
+  intent "Sum doubled integers using local type inference"
+  requires none
+  ensures result == 12
+  effects none
+{
+  let numbers = [1, 2, 3];
+  let mut total = 0;
+  for item in numbers {
+    let doubled = item * 2;
+    total = total + doubled;
+  }
+  return total;
+}

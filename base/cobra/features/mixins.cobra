@@ -1,0 +1,14 @@
+mixin Timestamped
+    def tag(text as String) as String
+        return ns'[2026] ' + text
+
+class Note adds Timestamped
+    pass
+
+class Alert adds Timestamped
+    pass
+
+class MixinDemo
+    test
+        assert Note().tag('hello') == ns'[2026] hello'
+        assert Alert().tag('disk') == ns'[2026] disk'

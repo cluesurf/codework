@@ -1,0 +1,10 @@
+/// Doubles the supplied integer.
+/// @param n The integer value to double.
+/// @returns Two times `n`.
+pub fn double(n: Int) -> Int {
+    return n * 2;
+}
+
+fn main() {
+    assert(double(6) == 12);
+}

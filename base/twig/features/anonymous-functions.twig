@@ -1,0 +1,7 @@
+{% macro addWithStep(step, value) %}
+  {# Arrow closure captures surrounding step binding #}
+  {{- [value]|map(x => x + step)|first -}}
+{% endmacro %}
+
+{% set step = 5 %}
+{{ _self.addWithStep(step, 7) }}

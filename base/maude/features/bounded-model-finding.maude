@@ -1,0 +1,12 @@
+mod DIRECTED-GRAPH is
+  sorts Node State .
+  ops n1 n2 n3 n4 : -> Node [ctor] .
+  op at : Node -> State [ctor] .
+  rl [e12] : at(n1) => at(n2) .
+  rl [e23] : at(n2) => at(n3) .
+  rl [e31] : at(n3) => at(n1) .
+  rl [e34] : at(n3) => at(n4) .
+endm
+
+--- Bounded search up to depth 4 finds a cycle witness from n1 back to n1.
+search [1, 4] at(n1) =>+ at(n1) .

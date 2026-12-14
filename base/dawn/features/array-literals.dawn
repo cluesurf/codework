@@ -1,0 +1,7 @@
+use std/array
+
+pub fn primeBounds() -> (Int, Int, Int) = {
+  let primes = [2, 3, 5, 7, 11]
+  let count = array.length(primes)
+  (count, array.get(primes, 0), array.get(primes, count - 1))
+}

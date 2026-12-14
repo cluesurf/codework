@@ -1,0 +1,8 @@
+(set-logic QF_BV)
+(define-const fromBinary (_ BitVec 8) #b00101010)
+(define-const fromHex (_ BitVec 8) #x2a)
+(define-const fromOctal (_ BitVec 8) (bvadd (bvmul (_ bv5 8) (_ bv8 8)) (_ bv2 8)))
+(assert (= fromBinary fromHex))
+(assert (= fromHex fromOctal))
+(assert (= fromBinary (_ bv42 8)))
+(check-sat)

@@ -1,0 +1,10 @@
+fun summarize(): Int {
+    let count = 42
+    let scores = [1.5, 2.5]
+    count + scores.len()
+}
+
+fun main(_args: List<String>) {
+    assert(summarize() == 44)
+    println(summarize().string())
+}

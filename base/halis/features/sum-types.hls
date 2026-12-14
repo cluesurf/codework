@@ -1,0 +1,17 @@
+enum Shape {
+    Circle(float),
+    Rectangle(float, float)
+}
+
+fn area(shape: Shape) -> float {
+    return match shape {
+        Circle(radius) => 3.141592653589793 * radius * radius,
+        Rectangle(width, height) => width * height
+    }
+}
+
+fn main() -> int uses IO {
+    println(area(Shape.Circle(2.0)).to_str())
+    println(area(Shape.Rectangle(3.0, 4.0)).to_str())
+    return 0
+}

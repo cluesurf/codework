@@ -1,0 +1,18 @@
+**FREE
+dsply (classifySign(7));
+dsply (classifySign(-3));
+dsply (classifySign(0));
+*inlr = *on;
+
+dcl-proc classifySign;
+  dcl-pi *n varchar(10);
+    n int(10) value;
+  end-pi;
+  if n > 0;
+    return 'positive';
+  elseif n < 0;
+    return 'negative';
+  else;
+    return 'zero';
+  endif;
+end-proc;

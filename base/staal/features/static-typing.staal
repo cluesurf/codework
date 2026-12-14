@@ -1,0 +1,9 @@
+// Explicit Int parameter and return types are checked before execution
+fn line_total(unit_price: Int, quantity: Int) -> Int {
+    return unit_price * quantity
+}
+
+fn main() -> Int {
+    // Passing Text instead of Int is rejected by `staalc check` with E101
+    return line_total(15, 3)
+}

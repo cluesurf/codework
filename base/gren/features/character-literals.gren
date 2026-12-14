@@ -1,0 +1,17 @@
+module Characters exposing (letter, omega, codePoints)
+
+import Char
+
+letter : Char
+letter =
+    'A'
+
+omega : Char
+omega =
+    'Ω'
+
+codePoints : { letterCode : Int, omegaCode : Int }
+codePoints =
+    { letterCode = Char.toCode letter
+    , omegaCode = Char.toCode omega
+    }

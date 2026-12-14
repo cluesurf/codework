@@ -1,0 +1,10 @@
+MODULE main
+VAR
+  cur : 2..10;
+  total : 0..30;
+ASSIGN
+  init(cur) := 2;
+  init(total) := 2;
+  next(cur) := cur <= 8 ? cur + 2 : 10;
+  next(total) := cur <= 8 ? total + cur + 2 : total;
+LTLSPEC F (cur = 10 & total = 30)

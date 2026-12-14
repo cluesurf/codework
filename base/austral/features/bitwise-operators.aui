@@ -1,0 +1,14 @@
+-- Bitwise AND, OR, XOR, and 4-bit masked NOT on binary literals
+module body BitOps is
+    import Austral.Bits (bitAnd, bitOr, bitXor, bitNot);
+
+    function checkMasks(): Bool is
+        let maskA: Nat32 := 0b1100;
+        let maskB: Nat32 := 0b1010;
+        let bAnd: Nat32 := bitAnd(maskA, maskB);
+        let bOr: Nat32 := bitOr(maskA, maskB);
+        let bXor: Nat32 := bitXor(maskA, maskB);
+        let bNot: Nat32 := bitAnd(bitNot(maskA), 0b1111);
+        return (bAnd = 8) and (bOr = 14) and (bXor = 6) and (bNot = 3);
+    end;
+end module body.

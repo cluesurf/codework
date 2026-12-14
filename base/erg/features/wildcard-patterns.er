@@ -1,0 +1,5 @@
+middle|A, B, C|(triple: (A, B, C)): B =
+    (_, y, _) = triple
+    y
+
+assert middle((1, "mid", 3)) == "mid"

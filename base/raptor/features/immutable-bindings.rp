@@ -1,0 +1,5 @@
+const $port = 8080;
+my $next_port = $port + 1;
+
+# Attempting `$port = 9090;` raises an immutable binding error.
+say $next_port; # 8081

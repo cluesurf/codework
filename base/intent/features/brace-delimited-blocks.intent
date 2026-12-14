@@ -1,0 +1,14 @@
+module bounds version "1.0.0";
+
+function clamp(value: Int, low: Int, high: Int) returns Int
+    requires low <= high
+    ensures result >= low && result <= high
+{
+    if value < low {
+        return low;
+    } else if value > high {
+        return high;
+    } else {
+        return value;
+    }
+}

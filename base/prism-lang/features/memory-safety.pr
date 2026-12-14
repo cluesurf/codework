@@ -1,0 +1,13 @@
+import Array
+
+fn sum_array(xs : Array(Int), i : Int, acc : Int) : Int =
+  if i >= Array.length(xs) then acc
+  else sum_array(xs, i + 1, acc + Array.get(xs, i))
+
+fn main() : Unit =
+  -- Deterministic reference counting enables in-place updates without GC
+  var values := [10, 20, 30]
+  let total = sum_array(values, 0, 0)
+  -- Once the read ends, unique ownership allows safe in-place reuse
+  values := Array.set(values, 0, total)
+  println(show_int(Array.get(values, 0)))

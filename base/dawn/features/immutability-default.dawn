@@ -1,0 +1,11 @@
+use std/array
+
+pub fn bindingDemo() -> (Int, Int) = {
+  let base = 10
+  let next = base + 5
+  // Plain bindings cannot be reassigned; explicit MutArray allows mutation
+  let counter = array.make(1, 0)
+  array.set(counter, 0, array.get(counter, 0) + 1)
+  array.set(counter, 0, array.get(counter, 0) + 1)
+  (next, array.get(counter, 0))
+}

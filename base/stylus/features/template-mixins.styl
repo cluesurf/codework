@@ -1,0 +1,8 @@
+greet-mixin()
+  label()
+    return @tag
+  content label()
+
+.card
+  tag: "gold"
+  greet-mixin()

@@ -1,0 +1,12 @@
+let pure weatherTier temp =
+  let tier =
+    if temp >= 30:
+      "hot"
+    else:
+      if temp >= 15:
+        "mild"
+      else:
+        "cold"
+  tier
+
+print (weatherTier 22)

@@ -1,0 +1,6 @@
+; Bindings cannot be reassigned after initialization
+fn ports () -> i64 =
+  let port = 8080 in
+  let nextPort = port + 1 in
+  ; Reassigning port = 9090 is rejected at compile time
+  nextPort

@@ -1,0 +1,16 @@
+module Halvings
+
+fn halvings(n: i64) -> i64 vow {
+    requires: n >= 1,
+    ensures: result >= 0
+} {
+    let mut value: i64 = n;
+    let mut count: i64 = 0;
+    while value > 1 vow {
+        invariant: value >= 1 && count >= 0
+    } {
+        value = value / 2;
+        count = count + 1;
+    }
+    count
+}

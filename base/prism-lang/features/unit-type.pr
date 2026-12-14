@@ -1,0 +1,7 @@
+fn record_ping() : Unit =
+  ()
+
+fn main() : Unit =
+  let done : Unit = record_ping()
+  let same = done == ()
+  println(show_bool(same))

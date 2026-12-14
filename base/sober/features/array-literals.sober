@@ -1,0 +1,12 @@
+package main
+
+func primeSummary() (int, int, int) {
+    primes := []int{2, 3, 5, 7, 11}
+    return len(primes), primes[0], primes[len(primes)-1]
+}
+
+func main() int {
+    count, first, last := primeSummary()
+    println("${count} ${first} ${last}") // 5 2 11
+    return 0
+}

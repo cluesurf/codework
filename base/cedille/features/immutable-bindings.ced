@@ -1,0 +1,9 @@
+module immutableBindings.
+
+import nat.
+
+-- Immutable constant binding; reassigning port is statically rejected.
+port : Nat = n8080.
+nextPort : Nat = succ port.
+
+checkNext : { nextPort ≃ succ n8080 } = β.

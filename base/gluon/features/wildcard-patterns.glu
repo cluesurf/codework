@@ -1,0 +1,5 @@
+let middle triple : (a, b, c) -> b =
+    match triple with
+    | (_, y, _) -> y
+
+middle ("left", 42, "right")

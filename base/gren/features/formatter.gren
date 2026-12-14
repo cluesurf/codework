@@ -1,0 +1,6 @@
+module FormatterDemo exposing (greet)
+
+-- Formatted canonically via the official CLI: `gren format`
+greet : String -> String
+greet name =
+    "Hello, " ++ name ++ "!"

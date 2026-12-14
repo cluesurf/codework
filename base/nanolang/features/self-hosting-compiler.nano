@@ -1,0 +1,10 @@
+# Bootstrap fixpoint: stage1 -> stage2 -> stage3
+# nanoc_stage1 src/nanoc.nano -o nanoc_stage2
+# nanoc_stage2 src/nanoc.nano -o nanoc_stage3 && cmp nanoc_stage2 nanoc_stage3
+fn stageTag(stage: int) -> string {
+  return (+ "stage-" (int_to_string stage))
+}
+
+shadow stageTag {
+  assert (== (stageTag 2) "stage-2")
+}

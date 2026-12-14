@@ -1,0 +1,26 @@
+import "std.conc"
+import "std.result"
+
+fn sum_values(items: list[int]) -> int {
+    let mut total: int = 0
+    for v in items {
+        total = total + v
+    }
+    return total
+}
+
+fn main() -> int uses IO, Conc {
+    let shared: list[int] = [2, 4, 6]
+    let ch: chan[int] = chan_new(2)
+    let tx1: chan[int] = ch.clone()
+    let tx2: chan[int] = ch.clone()
+    let a: list[int] = shared.clone()
+    let b: list[int] = shared.clone()
+    let t1: TaskHandle = task_spawn(fn() -> void uses Conc { chan_send(tx1, sum_values(a)) })
+    let t2: TaskHandle = task_spawn(fn() -> void uses Conc { chan_send(tx2, sum_values(b)) })
+    task_join(t1)
+    task_join(t2)
+    # Sharing an unsynchronized mutable int across tasks fails to compile
+    println((result_unwrap(chan_recv(ch)) + result_unwrap(chan_recv(ch))).to_str())
+    return 0
+}

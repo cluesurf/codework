@@ -1,0 +1,5 @@
+greet(name: Str, punctuation: Str := "!"): Str =
+    "Hello, \{name}\{punctuation}"
+
+assert greet("Ada") == "Hello, Ada!"
+assert greet("Ada", "?") == "Hello, Ada?"

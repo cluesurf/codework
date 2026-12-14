@@ -1,0 +1,13 @@
+effect Choose
+  fn pick() : Int
+
+fn compute() : Int / {Choose} =
+  10 + pick() * 2
+
+fn main() : Unit =
+  let (first, second) =
+    handle compute() with
+      | pick() resume k => (k(3), k(5))
+      | return r => r
+  -- Captures arithmetic continuation up to handle: (16, 20)
+  println("({show_int(first)}, {show_int(second)})")

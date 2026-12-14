@@ -1,0 +1,11 @@
+fun addOne(x: Int): Int { x + 1 }
+fun square(x: Int): Int { x * x }
+
+fun pipeline(): Int {
+  ops: Array<Int -> Int> = Array[addOne, square];
+  !value = 3;
+  for (op in ops) {
+    !value = op(value);
+  };
+  value
+}

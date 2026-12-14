@@ -1,0 +1,10 @@
+module Library
+
+type Book = { title : String, pages : Int }
+
+public summarize : Book -> String
+let summarize book =
+  book.title ++ " (" ++ Int.toString book.pages ++ " pages)"
+
+let sicp = { title = "SICP", pages = 657 }
+example: summarize sicp = "SICP (657 pages)"

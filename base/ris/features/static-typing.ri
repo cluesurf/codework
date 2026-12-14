@@ -1,0 +1,7 @@
+# Explicit integer parameter and return types checked at compile time
+pub def line_total(unit_price: Int64, quantity: Int64) -> Int64
+  unit_price * quantity
+end
+
+# Calling line_total("15", 3) fails static type checking
+puts line_total(15, 3)

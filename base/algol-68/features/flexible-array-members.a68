@@ -1,0 +1,9 @@
+BEGIN
+  MODE BYTEPACKET = STRUCT(INT length, FLEX[1:0]INT bytes);
+  BYTEPACKET packet := (4, (10, 20, 30, 40));
+  INT total := 0;
+  FOR i TO length OF packet DO
+    total +:= (bytes OF packet)[i]
+  OD;
+  print((total, newline))
+END

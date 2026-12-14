@@ -1,0 +1,5 @@
+{% from 'json_parser.html.twig' import parse as parse_json %}
+{% from 'toml_parser.html.twig' import parse as parse_toml %}
+
+{{ parse_json('{"ok":true}') }}
+{{ parse_toml('ok = true') }}

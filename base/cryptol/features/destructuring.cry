@@ -1,0 +1,9 @@
+module Destructuring where
+
+type Point = { x : Integer, y : Integer }
+
+summary : (Integer, Integer, [3][8], Integer)
+summary = (px, py, name, score)
+  where
+    { x = px, y = py } = { x = 3, y = 4 } : Point
+    (name, score)      = ("Ada", 42 : Integer)

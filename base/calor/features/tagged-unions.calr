@@ -1,0 +1,10 @@
+module Unions
+  union Shape
+    Circle(double:Radius)
+    Rect(double:Width, double:Height)
+
+  func Area public (Shape:shape) -> double
+    !
+    match shape
+      case Shape.Circle(radius) => return 3.141592653589793 * radius * radius
+      case Shape.Rect(width, height) => return width * height

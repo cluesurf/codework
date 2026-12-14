@@ -1,0 +1,9 @@
+def MAX_RETRIES = 3;
+
+fn total_attempts(extra: int) -> int {
+    return MAX_RETRIES + extra;
+}
+
+test "compile-time constant adds cleanly" {
+    expect(total_attempts(2) == 5, "3 + 2 equals 5");
+}

@@ -1,0 +1,9 @@
+# While loop checks n > 1 before entering the body
+def halvings(n: Int64) -> Int64
+  steps = 0
+  while n > 1
+    n = n / 2
+    steps = steps + 1
+  end
+  steps
+end

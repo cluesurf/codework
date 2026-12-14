@@ -1,0 +1,12 @@
+module scope {
+    const base: i64 = 10
+
+    fn add_base(x: i64) -> i64 {
+        return x + base
+    }
+
+    pub fn caller() -> i64 {
+        let base: i64 = 100
+        return add_base(5)
+    }
+}

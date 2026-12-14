@@ -1,0 +1,14 @@
+struct Book {
+    title: str,
+    pages: int
+}
+
+fn summary(book: Book) -> str {
+    return book.title + " (" + book.pages.to_str() + " pages)"
+}
+
+fn main() -> int uses IO {
+    let sicp: Book = Book { title: "SICP", pages: 657 }
+    println(summary(sicp))
+    return 0
+}

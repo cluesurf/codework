@@ -1,0 +1,7 @@
+BEGIN
+  BOOL is ready = TRUE, has error = FALSE;
+  BOOL can run = is ready AND NOT has error;
+  BOOL blocked = NOT is ready OR has error;
+  # IF 1 THEN ... FI is rejected: INT is never implicitly a BOOL #
+  print((can run, blocked, newline))
+END

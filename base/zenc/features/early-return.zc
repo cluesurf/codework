@@ -1,0 +1,13 @@
+fn first_even(nums: *const int, count: usize) -> int {
+    for i in 0..count {
+        if nums[i] % 2 == 0 {
+            return nums[i];
+        }
+    }
+    return -1;
+}
+
+test "first_even returns immediately on first match" {
+    let values: [int; 4] = [3, 7, 8, 12];
+    expect(first_even(&values[0], 4) == 8, "stops at 8");
+}

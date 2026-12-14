@@ -1,0 +1,11 @@
+CONTEXT BooleanFlags
+CONSTANTS isReady hasError
+AXIOMS
+  axm1: isReady ∈ BOOL
+  axm2: hasError ∈ BOOL
+  axm3: isReady = TRUE
+  axm4: hasError = FALSE
+THEOREMS
+  thm1: isReady = TRUE ∧ ¬(hasError = TRUE)
+  thm2: ¬(¬(isReady = TRUE) ∨ hasError = TRUE)
+END

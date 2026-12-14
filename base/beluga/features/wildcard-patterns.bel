@@ -1,0 +1,8 @@
+LF nat : type = | z : nat | s : nat -> nat;
+
+inductive Triple : ctype =
+  | MkTriple : [ |- nat] -> [ |- nat] -> [ |- nat] -> Triple;
+
+rec middle : Triple -> [ |- nat] =
+fn triple => case triple of
+  | MkTriple _ y _ => y;

@@ -1,0 +1,6 @@
+isAllowedRole(role)
+  return role in ("admin" "editor" "viewer")
+
+.access
+  --editor isAllowedRole("editor")
+  --guest isAllowedRole("guest")

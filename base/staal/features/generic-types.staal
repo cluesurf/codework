@@ -1,0 +1,14 @@
+fn first_or_default<T>(items: List<T, 100>, fallback: T) -> T {
+    for item in items {
+        return item
+    }
+    return fallback
+}
+
+fn main() -> (Int, Text) {
+    let nums: List<Int, 100> = [10, 20]
+    let empty: List<Text, 100> = []
+    let a = first_or_default(nums, 0)
+    let b = first_or_default(empty, "none")
+    return (a, b)
+}

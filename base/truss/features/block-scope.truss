@@ -1,0 +1,11 @@
+function shadowInBlock() -> (Int64, Int64)
+    ensures result == (25, 10)
+    terminates
+{
+    let total: Int64 = 10
+    let innerTotal = {
+        let total: Int64 = 25
+        total
+    }
+    (innerTotal, total)
+}

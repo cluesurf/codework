@@ -1,0 +1,9 @@
+const MAX_RETRIES: Int = 3;
+
+fn totalAttempts(extra: Int) -> Int {
+    return MAX_RETRIES + extra;
+}
+
+fn main() {
+    assert(totalAttempts(2) == 5);
+}

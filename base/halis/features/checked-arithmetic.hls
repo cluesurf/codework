@@ -1,0 +1,17 @@
+import "std.result"
+
+fn checked_add_u8(a: u8, b: u8) -> Result[u8, str] {
+    let sum: int = a.to_int() + b.to_int()
+    if sum > 255 {
+        return Result.Err("u8 overflow")
+    }
+    return Result.Ok(sum.to_u8())
+}
+
+fn main() -> int uses IO {
+    let ok_sum: Result[u8, str] = checked_add_u8(200, 50)
+    let bad_sum: Result[u8, str] = checked_add_u8(250, 10)
+    println(result_is_ok(ok_sum).to_str())
+    println(result_is_ok(bad_sum).to_str())
+    return 0
+}

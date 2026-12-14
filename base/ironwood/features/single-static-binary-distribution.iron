@@ -1,0 +1,9 @@
+// Link into a single self-contained native executable:
+// ironwoodc --link --static --main-class demo.Hello -O3 -o hello
+package demo;
+
+public class Hello {
+    public static void main(String[] args) {
+        System.out.println("Hello, Ada!");
+    }
+}

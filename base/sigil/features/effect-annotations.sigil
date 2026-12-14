@@ -1,0 +1,20 @@
+fn add_exact(a: Int, b: Int) -> Int
+  intent "Add two integers with an empty effect set"
+  requires none
+  ensures result == a + b
+  effects none
+{
+  return a + b;
+}
+
+fn divide_safe(a: Int, b: Int) -> Int
+  intent "Divide two integers with an explicit RaisesDivZero effect"
+  requires none
+  ensures none
+  effects RaisesDivZero
+{
+  if b == 0 {
+    raise RaisesDivZero;
+  }
+  return a / b;
+}

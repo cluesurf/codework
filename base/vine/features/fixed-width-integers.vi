@@ -1,0 +1,6 @@
+pub fn fixed_widths() -> (N32, N32, N32) {
+  let small: I8 = 127;
+  let port: N16 = 65535;
+  let counter: I64 = 1_000_000_000_000;
+  (small.byte_size(), port.byte_size(), counter.byte_size()) // (1, 2, 8)
+}

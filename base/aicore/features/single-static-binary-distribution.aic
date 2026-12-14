@@ -1,0 +1,8 @@
+// Build statically: aic build --static hello.aic -o hello && ldd hello
+module hello.static_bin;
+import std.io;
+
+fn main() -> Int effects { io } capabilities { io } {
+    println_str("Hello, Ada!");
+    0
+}

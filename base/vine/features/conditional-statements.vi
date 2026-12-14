@@ -1,0 +1,9 @@
+pub fn record_sign(n: I32, &log: &List[String]) {
+  if n > 0 {
+    log.push_back("pos");
+  } else if n == 0 {
+    log.push_back("zero");
+  } else {
+    log.push_back("neg");
+  }
+}

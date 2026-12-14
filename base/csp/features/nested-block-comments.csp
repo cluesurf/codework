@@ -1,0 +1,8 @@
+activeValue() =
+  {- outer disabled block
+     {- inner disabled expression: 10 + 20 -}
+     still commented out
+  -}
+  42
+
+result = activeValue()

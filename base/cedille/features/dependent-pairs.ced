@@ -1,0 +1,27 @@
+module dependentPairs.
+
+data Nat : ★ = zero : Nat | succ : Nat ➔ Nat.
+
+data List (A : ★) : ★
+  = nil : List
+  | cons : A ➔ List ➔ List.
+
+data Vec (A : ★) : Nat ➔ ★
+  = vnil : Vec zero
+  | vcons : ∀ n : Nat . A ➔ Vec n ➔ Vec (succ n).
+
+data Sigma (A : ★) (B : A ➔ ★) : ★
+  = dpair : Π a : A . B a ➔ Sigma.
+
+filter_pos : List ·Nat ➔ Sigma ·Nat ·(λ k : Nat . Vec ·Nat k)
+  = λ xs . μ go . xs {
+    | nil => dpair zero vnil
+    | cons x rest =>
+      μ' (go rest) {
+      | dpair k vec =>
+        μ' x {
+        | zero => dpair k vec
+        | succ m => dpair (succ k) (vcons -k (succ m) vec)
+        }
+      }
+    }.

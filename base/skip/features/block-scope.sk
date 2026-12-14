@@ -1,0 +1,8 @@
+fun blockScopeDemo(): (Int, Int) {
+  total = 10;
+  innerTotal = {
+    total = 25;
+    total
+  };
+  (innerTotal, total)
+}

@@ -1,0 +1,13 @@
+interface Greeter {
+    fn greet(name: string) -> string
+}
+
+class FriendlyGreeter : Greeter {
+    fn greet(name: string) -> string => "Hello, ${name}!"
+}
+
+fn welcome(greeter: Greeter, name: string) -> string {
+    return greeter.greet(name)
+}
+
+print(welcome(FriendlyGreeter(), "Ada"))

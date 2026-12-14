@@ -1,0 +1,17 @@
+const base int = 10
+
+def AddBase(x int) (res int) {
+	add Add<int>
+	---
+	:x -> add:left
+	$base -> add:right
+	add -> :res
+}
+
+def Caller(start any) (res int) {
+	localBase Lock<int>
+	addBase AddBase
+	---
+	:start -> 100 -> localBase:data
+	:start -> 5 -> addBase -> :res
+}

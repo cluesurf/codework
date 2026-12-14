@@ -1,0 +1,7 @@
+sub add($a, $b) {
+    return $a + $b;
+}
+
+TEST "addition" {
+    is(add(2, 3), 5, "2 + 3 equals 5");
+}

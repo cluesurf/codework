@@ -1,0 +1,10 @@
+pub fn addTenLocally(amount: Int) -> Int = {
+  let updated = amount + 10
+  updated
+}
+
+pub fn main() -> Unit !io = {
+  let price = 50
+  let updated = addTenLocally(price)
+  println("${updated}, ${price}")
+}

@@ -1,0 +1,9 @@
+extern pure fabs: float -> float = builtins.abs
+
+type Point2D = (float, float)
+
+let pure manhattan (p: Point2D): float =
+  let (x, y) = p
+  fabs x + fabs y
+
+print (manhattan (3.0, 4.0))

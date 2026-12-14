@@ -1,0 +1,7 @@
+Chapter: Inference
+
+  sum-doubled : Integer
+  sum-doubled =
+    let items = [1, 2, 3]
+    let doubled = map (\x -> x * 2) items
+    fold (\acc -> \n -> acc + n) 0 doubled

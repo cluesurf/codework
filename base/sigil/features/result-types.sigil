@@ -1,0 +1,16 @@
+fn parse_port(text: &String) -> Result<Int, String>
+  intent "Parse a TCP port in the inclusive range 1..=65535"
+  requires none
+  ensures none
+  effects none
+{
+  match text.parse_int() {
+    Ok(port) => {
+      if port >= 1 && port <= 65535 {
+        return Ok(port);
+      }
+      return Err("port out of range");
+    }
+    Err(_) => return Err("invalid integer"),
+  }
+}

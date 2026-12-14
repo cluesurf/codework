@@ -1,0 +1,13 @@
+module FirstClass where
+
+addOne : Integer -> Integer
+addOne x = x + 1
+
+square : Integer -> Integer
+square x = x * x
+
+ops : [2](Integer -> Integer)
+ops = [addOne, square]
+
+result : Integer
+result = foldl (\acc f -> f acc) 3 ops

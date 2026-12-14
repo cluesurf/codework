@@ -1,0 +1,20 @@
+let { show } = import! std.show
+let { ? } = import! std.int
+
+#[implicit]
+type Serializer a = {
+    serialize : a -> String,
+}
+
+let serializer_int : Serializer Int = {
+    serialize = \n -> show n,
+}
+
+let serializer_string : Serializer String = {
+    serialize = \s -> "\"" <> s <> "\"",
+}
+
+let encode ?ser value : [Serializer a] -> a -> String =
+    ser.serialize value
+
+(encode 42, encode "ok")

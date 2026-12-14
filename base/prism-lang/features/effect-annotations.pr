@@ -1,0 +1,17 @@
+effect DivZero
+  fn raise_div_zero() : a
+
+fn divide_safe(a : Int, b : Int) : Int / {DivZero} =
+  if b == 0 then raise_div_zero()
+  else a / b
+
+fn add_exact(a : Int, b : Int) : Int / {} =
+  -- Calling divide_safe here without handling DivZero is rejected statically
+  a + b
+
+fn main() : Unit =
+  let q =
+    handle divide_safe(20, 4) with
+      | raise_div_zero() resume _ => 0
+      | return r => r
+  println("{show_int(q)}, {show_int(add_exact(2, 3))}")

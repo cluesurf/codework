@@ -1,0 +1,12 @@
+using System
+
+module DotNetBridge
+  // Calor strings bridge directly to .NET System.String without wrapper boilerplate
+  func NativeLength public (string:word) -> int
+    !
+    let bridged: System.String = word
+    return bridged.Length
+
+  func Demo public () -> int
+    !
+    return NativeLength("hello")

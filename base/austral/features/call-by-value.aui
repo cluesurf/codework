@@ -1,0 +1,14 @@
+-- Free values are passed by copy so callers observe their original price
+module body Pricing is
+    function addTenLocally(amount: Int32): Int32 is
+        let localAmount: Int32 := amount;
+        localAmount := localAmount + 10;
+        return localAmount;
+    end;
+
+    function checkPrice(): Bool is
+        let price: Int32 := 50;
+        let updated: Int32 := addTenLocally(price);
+        return (updated = 60) and (price = 50);
+    end;
+end module body.

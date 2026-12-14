@@ -1,0 +1,5 @@
+{% set items = [10, 20, 30, 40, 50] %}
+{% macro tail_pair(seq) -%}
+  ({{ seq[-1] }}, {{ seq[-2] }})
+{%- endmacro %}
+{{ tail_pair(items) }}

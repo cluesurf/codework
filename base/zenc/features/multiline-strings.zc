@@ -1,0 +1,9 @@
+include <string.h>
+
+fn main() -> int {
+    let address: string = """Line 1
+Line 2""";
+    assert(strstr(address, "Line 1\nLine 2") != null, "line break is preserved");
+    println "{address}";
+    return 0;
+}

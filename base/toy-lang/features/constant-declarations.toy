@@ -1,0 +1,7 @@
+var MAX_RETRIES: int const = 3;
+
+fn totalAttempts(extra: int) {
+    return MAX_RETRIES + extra;
+}
+
+print totalAttempts(2);

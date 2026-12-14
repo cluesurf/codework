@@ -1,0 +1,23 @@
+import "std.result"
+
+fn parse_port(text: str) -> Result[int, str] {
+    let parsed: Result[int, str] = int_parse(text)
+    if !result_is_ok(parsed) {
+        return Result.Err("invalid integer")
+    }
+    let port: int = result_unwrap(parsed)
+    if port < 1 || port > 65535 {
+        return Result.Err("port out of range")
+    }
+    return Result.Ok(port)
+}
+
+fn main() -> int uses IO {
+    let valid: Result[int, str] = parse_port("8080")
+    let zero: Result[int, str] = parse_port("0")
+    let bad: Result[int, str] = parse_port("abc")
+    println(result_unwrap_or(valid, -1).to_str())
+    println(result_is_ok(zero).to_str())
+    println(result_is_ok(bad).to_str())
+    return 0
+}

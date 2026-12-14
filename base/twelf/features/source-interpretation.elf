@@ -1,0 +1,7 @@
+% Run directly via twelf-server without a prior compile or link step.
+%use equality/strings.
+
+hello : string -> type.
+hello/ada : hello "Hello, Ada!".
+
+%query 1 * (hello Greeting).

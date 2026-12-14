@@ -1,0 +1,14 @@
+component AbstractMethodDemo
+export Executable
+
+trait Shape
+  area(): RR64
+  summary(): String = "area=" area()
+end
+
+object Rectangle(width: RR64, height: RR64) extends Shape
+  area(): RR64 = width * height
+end
+
+run() = println(Rectangle(4.0, 5.0).summary())
+end

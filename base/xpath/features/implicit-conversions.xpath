@@ -1,0 +1,5 @@
+(: XPath promotes xs:integer 5 implicitly to xs:decimal at the call boundary :)
+let $walkDistance := function($d as xs:decimal) as xs:string {
+  string($d) || 'm'
+}
+return $walkDistance(5)

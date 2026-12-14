@@ -1,0 +1,9 @@
+const MAX_RETRIES int = 3
+
+def TotalAttempts(extra int) (total int) {
+	add Add<int>
+	---
+	$MAX_RETRIES -> add:left
+	:extra -> add:right
+	add -> :total
+}

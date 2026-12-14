@@ -1,0 +1,13 @@
+module unpack version "1.0.0";
+
+enum Shape {
+    Circle(r: Float),
+    Rect(w: Float, h: Float)
+}
+
+function area(shape: Shape) returns Float {
+    return match shape {
+        Circle(r) => 3.141592653589793 * r * r,
+        Rect(w, h) => w * h
+    };
+}

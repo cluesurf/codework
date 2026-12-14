@@ -1,0 +1,17 @@
+MODULE FloatingPoint;
+IMPORT Out;
+
+PROCEDURE CircleArea(radius: LONGREAL): LONGREAL;
+BEGIN
+  RETURN 3.141592653589793D0 * radius * radius
+END CircleArea;
+
+VAR area, zero, inf, nan: LONGREAL;
+BEGIN
+  area := CircleArea(2.5D0);
+  zero := 0.0D0;
+  inf := 1.0D0 / zero;
+  nan := zero / zero;
+  Out.LongReal(area, 0); Out.Ln;
+  IF nan # nan THEN Out.String("NaN != NaN"); Out.Ln END
+END FloatingPoint.

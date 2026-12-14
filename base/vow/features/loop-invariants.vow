@@ -1,0 +1,16 @@
+module Summation
+
+fn sum_up_to(n: i64) -> i64 vow {
+    requires: n >= 0 && n <= 1000,
+    ensures: result == n * (n - 1) / 2
+} {
+    let mut i: i64 = 0;
+    let mut total: i64 = 0;
+    while i < n vow {
+        invariant: 0 <= i && i <= n && total == i * (i - 1) / 2
+    } {
+        total = total + i;
+        i = i + 1;
+    }
+    total
+}

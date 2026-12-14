@@ -1,0 +1,11 @@
+fn add_ten_locally(amount: int) -> int {
+    amount = amount + 10;
+    return amount;
+}
+
+test "arguments are copied by value" {
+    let price: int = 50;
+    let updated = add_ten_locally(price);
+    expect(updated == 60, "returned value is 60");
+    expect(price == 50, "caller price remains 50");
+}

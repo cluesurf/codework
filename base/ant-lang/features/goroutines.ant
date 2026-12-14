@@ -1,0 +1,14 @@
+func sumRange(start: int, stop: int): int {
+  var total = 0
+  for n in Iter.range(start, stop + 1) {
+    total += n
+  }
+  total
+}
+
+var partials: Channel[int] = Channel.buffered(2)
+go { Channel.send(partials, sumRange(1, 5)) }
+go { Channel.send(partials, sumRange(6, 10)) }
+
+var combined = Channel.receive(partials) + Channel.receive(partials)
+println(combined) // 55

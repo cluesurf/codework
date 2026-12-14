@@ -1,0 +1,16 @@
+Begin
+   Class SecretCounter;
+   Begin
+      Hidden Protected Count;
+      Integer Count;
+      Integer Procedure Next;
+      Begin
+         Count := Count + 1;
+         Next := Count;
+      End;
+   End;
+
+   Ref(SecretCounter) C; C :- New SecretCounter;
+   OutInt(C.Next, 0); OutText(" "); OutInt(C.Next, 0); OutImage;
+   ! Accessing C.Count outside SecretCounter is rejected at compile time;
+End;

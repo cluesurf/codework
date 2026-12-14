@@ -1,0 +1,11 @@
+module Bindings
+
+public demo : Unit -> (Int, Int) / { State }
+let demo () =
+  let base = 10
+  let next = base + 5
+  // base <- 20 rejected statically: let bindings are immutable
+  let counter = Ref.new 0
+  Ref.set counter (Ref.get counter + 1)
+  Ref.set counter (Ref.get counter + 1)
+  (next, Ref.get counter)

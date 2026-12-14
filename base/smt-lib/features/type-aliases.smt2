@@ -1,0 +1,10 @@
+(set-logic ALL)
+(declare-datatype Pair (par (A B) ((mk-pair (fst A) (snd B)))))
+(define-sort Point2D () (Pair Real Real))
+(define-fun absReal ((x Real)) Real (ite (< x 0.0) (- x) x))
+(define-fun manhattan ((p Point2D)) Real
+  (+ (absReal (fst p)) (absReal (snd p))))
+(declare-const dist Real)
+(assert (= dist (manhattan (mk-pair 3.0 4.0))))
+(check-sat)
+(get-value (dist))

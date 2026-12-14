@@ -1,0 +1,12 @@
+type Shape =
+    | Circle { radius: f64 }
+    | Rect { width: f64, height: f64 }
+
+fn area(shape: Shape) -> f64 = match shape {
+    Circle { radius } => 3.141592653589793 * radius * radius
+    Rect { width, height } => width * height
+}
+
+test("tagged union extracts variant payloads safely", fn() => {
+    expect(area(Rect { width: 3.0, height: 4.0 }), 12.0)
+})

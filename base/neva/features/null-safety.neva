@@ -1,0 +1,16 @@
+def FindCity(code string) (city maybe<string>) {
+	---
+	:code -> switch {
+		'BKY' -> 'Berkeley'
+		_ -> none
+	} -> :city
+}
+
+def ResolveCity(code string) (name string) {
+	find FindCity
+	unwrap UnwrapOr<string>
+	---
+	:code -> find -> unwrap:data
+	'unknown' -> unwrap:default
+	unwrap -> :name
+}

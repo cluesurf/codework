@@ -1,0 +1,18 @@
+type Batch { items: List<Int>; }
+topic DataBus { payload: Batch; }
+
+locus WorkerA {
+    bus { publish DataBus; }
+    fn run() {
+        var local = [1, 2, 3];
+        emit DataBus(Batch { items: local.clone() });
+        local[0] = 99; // Mutates only WorkerA's private arena
+    }
+}
+
+locus WorkerB {
+    bus { subscribe DataBus as on_batch; }
+    fn on_batch(b: Batch) {
+        println(to_string(b.items[0])); // Still 1 in WorkerB's isolated heap
+    }
+}

@@ -1,0 +1,6 @@
+fn greet(name: String, punctuation: String = "!") -> String {
+  "Hello, " + name + punctuation
+}
+
+print(greet("Ada"))
+print(greet("Ada", "?"))

@@ -1,0 +1,7 @@
+{% set untrusted = '<script>alert(1)</script>' %}
+{% set unsafeHref = 'javascript:alert(1)' %}
+
+{% autoescape 'html' %}
+  <p>{{ untrusted }}</p>
+  <a href="{{ unsafeHref starts with 'https://' ? unsafeHref|e('html_attr') : '#' }}">Link</a>
+{% endautoescape %}

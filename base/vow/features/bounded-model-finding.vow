@@ -1,0 +1,18 @@
+module AcyclicCheck
+
+// ESBMC explores all 4-node directed graphs `next[0..4]` and returns a concrete
+// cyclic counterexample violating `no n | n in n.^next`.
+fn check_acyclic(next: [i64; 4]) -> bool vow {
+    requires: next[0] >= 0 && next[0] < 4 && next[1] >= 0 && next[1] < 4,
+    requires: next[2] >= 0 && next[2] < 4 && next[3] >= 0 && next[3] < 4,
+    ensures: result == true
+} {
+    let mut cur: i64 = next[0];
+    let mut step: i64 = 0;
+    while step < 4 {
+        if cur == 0 { return false; }
+        cur = next[cur];
+        step = step + 1;
+    }
+    true
+}

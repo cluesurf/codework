@@ -1,0 +1,12 @@
+data FileHandle : spec Type :=
+  | file-handle (fd : Int) : FileHandle
+
+def close-handle : run (1 handle : FileHandle) -> Int :=
+  fun (1 handle : FileHandle) =>
+    match handle returning Int with
+      | file-handle fd => fd
+
+def use-handle : run (1 handle : FileHandle) -> Int :=
+  fun (1 handle : FileHandle) =>
+    -- Omitting close-handle or calling it twice is rejected statically
+    close-handle handle

@@ -1,0 +1,16 @@
+module collections.first;
+
+fn first_or_default[T](items: Vec[T], fallback: T) -> T {
+    if items.len() > 0 {
+        items[0]
+    } else {
+        fallback
+    }
+}
+
+fn main() -> Int {
+    let number = first_or_default([10, 20], 0);
+    let empty: Vec[String] = [];
+    let label = first_or_default(empty, "none");
+    if number == 10 && label == "none" { 0 } else { 1 }
+}

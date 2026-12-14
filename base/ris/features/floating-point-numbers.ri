@@ -1,0 +1,9 @@
+# IEEE-754 binary64 arithmetic with Infinity and NaN checks
+def circle_area(radius: Float64) -> Float64
+  3.141592653589793 * radius * radius
+end
+
+area = circle_area(2.5)
+inf = 1.0 / 0.0
+nan = 0.0 / 0.0
+is_nan = nan != nan

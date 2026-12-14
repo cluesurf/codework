@@ -1,0 +1,15 @@
+-- Orphan rule allows implementing an external typeclass for a local wrapper type
+module body OrphanDemo is
+    import External.Display (Display, display);
+
+    record LocalInt: Free is
+        value: Int32;
+    end;
+
+    instance Display(LocalInt) is
+        method display(x: LocalInt): FixedArray[Nat8] is
+            return "local-int";
+        end;
+    end;
+    -- `instance Display(ExternalList[Int32])` is rejected: neither class nor type is local
+end module body.

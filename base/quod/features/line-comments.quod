@@ -1,0 +1,6 @@
+// Doubles an integer input and proves the exact postcondition
+fn doubleValue(n: int) -> int
+  ensures result == 2 * n
+{
+  2 * n // multiply n by 2
+}

@@ -1,0 +1,9 @@
+class MathSum
+    def sumAll(values as vari int) as int is shared
+        total = 0
+        for value in values
+            total += value
+        return total
+
+    test
+        assert .sumAll(1, 2, 3, 4) == 10

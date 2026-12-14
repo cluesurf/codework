@@ -1,0 +1,17 @@
+module logic.short_circuit;
+
+fn safe_divides(divisor: Int, dividend: Int) -> Bool {
+    divisor != 0 && (dividend % divisor == 0)
+}
+
+fn probe_side_effect(count: &mut Int) -> Bool {
+    *count = *count + 1;
+    true
+}
+
+fn check_short_circuit() -> (Bool, Bool, Int) {
+    let mut probe_count = 0;
+    let divided = safe_divides(0, 10);
+    let skipped = true || probe_side_effect(&mut probe_count);
+    (divided, skipped, probe_count)
+}

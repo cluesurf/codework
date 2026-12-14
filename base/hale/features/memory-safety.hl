@@ -1,0 +1,16 @@
+fn sumSlice(values: Slice<Int>) -> Int {
+    var acc = 0;
+    for v in values {
+        acc = acc + v;
+    }
+    return acc;
+}
+
+locus Ledger {
+    var items: List<Int> = [2, 4, 6];
+    fn update() -> Int {
+        let total = sumSlice(items.as_slice());
+        items.push(total);
+        return items[items.len() - 1]; // 12, arena-owned without GC
+    }
+}

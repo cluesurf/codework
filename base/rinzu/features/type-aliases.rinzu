@@ -1,0 +1,10 @@
+type Point2D = (Float, Float);
+
+fn manhattan(p: Point2D) -> Float {
+    return abs(p.0) + abs(p.1);
+}
+
+fn main() {
+    let coords = (3.0, 4.0);
+    assert(manhattan(coords) == 7.0);
+}

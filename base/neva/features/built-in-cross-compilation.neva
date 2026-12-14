@@ -1,0 +1,16 @@
+// Cross-compile without external sysroots:
+// GOOS=linux GOARCH=amd64 neva build -o hello-linux .
+// GOOS=darwin GOARCH=arm64 neva build -o hello-macos .
+import {
+	fmt
+	runtime
+}
+
+def Main(start any) (stop any) {
+	println fmt.Println
+	panic runtime.Panic
+	---
+	:start -> 'Hello, Ada!' -> println:data
+	println:res -> :stop
+	println:err -> panic
+}

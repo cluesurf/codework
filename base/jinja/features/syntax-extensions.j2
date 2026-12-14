@@ -1,0 +1,6 @@
+{# Enabled via Jinja2 Environment(extensions=[RepeatExtension]) #}
+{% set ns = namespace(total=0) %}
+{% repeat 3 times %}
+  {% set ns.total = ns.total + 1 %}
+{% endrepeat %}
+Total: {{ ns.total }}

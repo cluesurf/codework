@@ -1,0 +1,3 @@
+(let ((greeting "Hello, \"world\"\n"))
+  (echo greeting)
+  (echo (= (char-code-at greeting (- (string-length greeting) 1)) 10)))

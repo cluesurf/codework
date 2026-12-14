@@ -1,0 +1,11 @@
+namespace Demo.Server
+
+public record ServerOptions
+    host: String = "localhost"
+    port: Int = 8080
+    tls: Bool = false
+end
+
+public function demo(): ServerOptions
+    return ServerOptions { port = 9000 }
+end

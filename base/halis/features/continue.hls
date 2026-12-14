@@ -1,0 +1,16 @@
+fn sum_positives() -> int {
+    let items: list[int] = [3, -1, 4, -2, 5]
+    let mut total: int = 0
+    for value in items {
+        if value < 0 {
+            continue
+        }
+        total = total + value
+    }
+    return total
+}
+
+fn main() -> int uses IO {
+    println(sum_positives().to_str())
+    return 0
+}

@@ -1,0 +1,7 @@
+def parity(n) {
+    if (n % 2 == 0) { "even" } else { "odd" }
+}
+
+var number = 8
+var label = (number % 2 == 0) ? "even" : "odd"
+var check = parity(number)

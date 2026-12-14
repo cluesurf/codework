@@ -1,0 +1,9 @@
+; Passing an owned String moves its heap buffer without copying
+(defn consume [text]
+  (IO.println &(fmt "consumed %d bytes" (String.length &text))))
+
+(defn main []
+  (let [buffer @"heap-allocated payload"]
+    (consume buffer)
+    ; Reading buffer here fails static borrow checking after move
+    ()))

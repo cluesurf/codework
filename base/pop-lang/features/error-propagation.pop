@@ -1,0 +1,21 @@
+namespace Demo.Propagation
+
+public function parsePort(raw: String): Result<Int, String>
+    local value = Int.parse(raw)
+    if value == nil or value < 1 or value > 65535 then
+        return Result.Err("invalid port")
+    end
+    return Result.Ok(value)
+end
+
+public function checkPrivileged(port: Int): Result<Int, String>
+    if port < 1024 then
+        return Result.Err("privileged port")
+    end
+    return Result.Ok(port)
+end
+
+public function validatePort(raw: String): Result<Int, String>
+    local port = parsePort(raw)?
+    return checkPrivileged(port)
+end

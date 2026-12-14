@@ -1,0 +1,16 @@
+pub trait Container[C] {
+  type Item;
+  fn .get(self: C) -> Item;
+}
+
+pub struct* IntBox(I32);
+
+pub impl int_box_container: Container[IntBox] {
+  type Item = I32;
+  fn get(IntBox(value): IntBox) -> I32 {
+    value
+  }
+}
+
+let boxed = IntBox(42);
+let item: I32 = boxed.get();

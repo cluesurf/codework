@@ -1,0 +1,9 @@
+fn square_sum(a: Int, b: Int) -> Int
+  intent "Compute the sum of squares with statically enforced purity"
+  requires none
+  ensures result == a * a + b * b
+  effects none
+{
+  // Calling console.log or mutating global state here fails exact effect checking
+  return a * a + b * b;
+}

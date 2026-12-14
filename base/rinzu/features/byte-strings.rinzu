@@ -1,0 +1,6 @@
+fn main() {
+    let magic: Bytes = b"PNG\x0A";
+    assert(magic.length() == 4);
+    assert(magic[0] == 0x50);
+    assert(magic[3] == 0x0A);
+}

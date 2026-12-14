@@ -1,0 +1,16 @@
+probeCount = 0
+
+probeSideEffect()
+  probeCount += 1
+  return true
+
+safeDivides(divisor, dividend)
+  return divisor != 0 && (dividend % divisor == 0)
+
+zeroCheck = safeDivides(0, 10)
+shortOr = true || probeSideEffect()
+
+.logic
+  --divides zeroCheck
+  --short-or shortOr
+  --probes probeCount

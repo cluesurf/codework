@@ -1,0 +1,12 @@
+module Primes exposing (primes, summary)
+
+primes : Array Int
+primes =
+    [ 2, 3, 5, 7, 11 ]
+
+summary : { length : Int, first : Int, last : Int }
+summary =
+    { length = Array.length primes
+    , first = Maybe.withDefault 0 (Array.first primes)
+    , last = Maybe.withDefault 0 (Array.last primes)
+    }

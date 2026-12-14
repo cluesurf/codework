@@ -1,0 +1,13 @@
+let { Option } = import! std.option
+
+let find_city code : String -> Option String =
+    match code with
+    | "BKY" -> Some "Berkeley"
+    | _ -> None
+
+let with_default fallback opt : String -> Option String -> String =
+    match opt with
+    | Some city -> city
+    | None -> fallback
+
+(with_default "unknown" (find_city "BKY"), with_default "unknown" (find_city "ZZZ"))

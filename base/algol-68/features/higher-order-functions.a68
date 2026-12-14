@@ -1,0 +1,6 @@
+BEGIN
+  PROC apply twice = (PROC(INT)INT fn, INT value) INT:
+    fn(fn(value));
+  INT result = apply twice((INT x) INT: x + 3, 4);
+  print((result, newline))
+END

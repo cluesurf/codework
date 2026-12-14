@@ -1,0 +1,5 @@
+module Wildcards
+  func Middle public ((int, int, int):triple) -> int
+    !
+    match triple
+      case (_, y, _) => return y

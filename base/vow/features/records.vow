@@ -1,0 +1,16 @@
+module Books
+
+struct Book {
+    title: str,
+    pages: i64,
+}
+
+fn format_book(book: Book) -> str {
+    str_concat(book.title, " (657 pages)")
+}
+
+fn main() -> i32 [io] {
+    let sicp: Book = Book { title: "SICP", pages: 657 };
+    print_str(format_book(sicp));
+    0
+}

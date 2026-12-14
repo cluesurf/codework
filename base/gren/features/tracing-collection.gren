@@ -1,0 +1,15 @@
+module TracingGc exposing (Node(..), head)
+
+type Node
+    = Node String (Array Node)
+
+-- Unreachable local graphs are reclaimed by the host tracing GC;
+-- only the returned reachable chain survives.
+head : Node
+head =
+    let
+        orphan = Node "orphan" []
+        tail = Node "tail" []
+        middle = Node "middle" [ tail ]
+    in
+    Node "head" [ middle ]

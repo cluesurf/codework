@@ -1,0 +1,16 @@
+fn add_one(x: i64) -> i64 effect(pure) {
+    return x + 1
+}
+
+fn square(x: i64) -> i64 effect(pure) {
+    return x * x
+}
+
+fn main() {
+    let ops: Vec(fn(i64) -> i64) = [add_one, square]
+    let mut value: i64 = 3
+    for op in ops {
+        value = op(value)
+    }
+    print(value) // 16
+}

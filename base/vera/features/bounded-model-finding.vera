@@ -1,0 +1,12 @@
+-- Z3 searches finite 4-node graphs to find a cyclic witness violating acyclicity.
+public fn check_acyclic_4(@Array<Int> -> @Bool)
+  requires(array_length(@Array<Int>.0) == 4)
+  requires(forall(@Int, 0 <= @Int.0 && @Int.0 < 4 =>
+    array_get(@Array<Int>.0, @Int.0) >= 0 && array_get(@Array<Int>.0, @Int.0) < 4))
+  ensures(@Bool.result == true)
+  effects(pure)
+{
+  let @Int = array_get(@Array<Int>.0, 0);
+  let @Int = array_get(@Array<Int>.0, @Int.0);
+  @Int.1 != 0 && @Int.0 != 0
+}

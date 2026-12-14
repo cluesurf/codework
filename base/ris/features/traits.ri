@@ -1,0 +1,17 @@
+# Trait interface implemented without class inheritance
+trait Summarizable
+  def summary() -> String
+end
+
+struct Article
+  include Summarizable
+  def initialize(@title: String)
+  end
+  def summary() -> String
+    "Article: #{@title}"
+  end
+end
+
+def print_summary[T: Summarizable](item: T) -> String
+  item.summary()
+end

@@ -1,0 +1,10 @@
+fn main() -> i32 {
+  let is_ready: bool = true;
+  let has_error: bool = false;
+  let can_run = is_ready && !has_error;
+  let failed = !is_ready || has_error;
+  // if 1 { } // compile error: expected bool, found i32
+  print(can_run); // true
+  print(failed);  // false
+  return 0;
+}

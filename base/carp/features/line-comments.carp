@@ -1,0 +1,6 @@
+; Doubles an integer input and returns the scaled value
+(defn double-value [n]
+  (* 2 n)) ; multiply input by 2
+
+(defn main []
+  (IO.println &(Int.str (double-value 21)))) ; 42

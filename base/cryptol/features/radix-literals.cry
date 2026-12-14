@@ -1,0 +1,16 @@
+module Radix where
+
+binVal : [6]
+binVal = 0b101010
+
+octVal : [6]
+octVal = 0o52
+
+hexVal : [8]
+hexVal = 0x2A
+
+allEqual42 : Bit
+allEqual42 =
+  toInteger binVal == 42 &&
+  toInteger octVal == 42 &&
+  toInteger hexVal == 42

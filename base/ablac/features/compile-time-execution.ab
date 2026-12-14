@@ -1,0 +1,12 @@
+compile fun factorial(n: int): int {
+    if (n <= 1) {
+        return 1
+    }
+    return n * factorial(n - 1)
+}
+
+fun main: int {
+    val fact6 = #factorial(6)
+    print("$fact6")
+    return 0
+}

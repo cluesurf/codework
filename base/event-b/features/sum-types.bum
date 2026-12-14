@@ -1,0 +1,13 @@
+CONTEXT Shapes
+SETS Shape
+CONSTANTS Circle Rectangle area
+AXIOMS
+  axm1: Circle ∈ ℕ1 ↣ Shape
+  axm2: Rectangle ∈ (ℕ1 × ℕ1) ↣ Shape
+  axm3: partition(Shape, ran(Circle), ran(Rectangle))
+  axm4: area ∈ Shape → ℕ
+  axm5: ∀ r · r ∈ ℕ1 ⇒ area(Circle(r)) = (314159 * r * r) / 100000
+  axm6: ∀ w, h · w ∈ ℕ1 ∧ h ∈ ℕ1 ⇒ area(Rectangle(w ↦ h)) = w * h
+THEOREMS
+  thm1: area(Rectangle(3 ↦ 4)) = 12
+END

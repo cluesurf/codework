@@ -1,0 +1,9 @@
+// Served by `osprey lsp` for hover signatures and go-to-definition
+fn greet(name: string) -> string =
+    "Hello, ${name}!"
+
+fn main() -> Unit {
+    // Hovering `greet` reports `fn(string) -> string`; go-to-definition jumps to line 2
+    let message = greet("Ada")
+    expect(message, "Hello, Ada!")
+}

@@ -1,0 +1,12 @@
+namespace csv {
+  def format(x: String): String = "${x},"
+}
+
+namespace tsv {
+  def format(x: String): String = "${x}\t"
+}
+
+def main() = {
+  println(csv::format("Ada"))
+  println(tsv::format("Ada"))
+}

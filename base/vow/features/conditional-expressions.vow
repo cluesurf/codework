@@ -1,0 +1,12 @@
+module Weather
+
+fn temperature_tier(temp: i64) -> str {
+    let tier: str = if temp >= 30 {
+        "hot"
+    } else if temp >= 15 {
+        "mild"
+    } else {
+        "cold"
+    };
+    tier
+}

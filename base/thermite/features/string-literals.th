@@ -1,0 +1,16 @@
+fn greeting_text() -> &str
+  req true
+  ens result.len() == 15
+  fx  pure
+{
+  let greeting: &str = "Hello, \"world\"\n";
+  greeting
+}
+
+fn ends_with_newline() -> bool
+  req true
+  ens result == true
+  fx  pure
+{
+  greeting_text().ends_with("\n")
+}

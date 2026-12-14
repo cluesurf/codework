@@ -1,0 +1,14 @@
+; Tagged algebraic sum type with constructor variants and exhaustive match
+(deftype Shape
+  (Circle [Double])
+  (Rectangle [Double Double]))
+
+(defn area [shape]
+  (match shape
+    (Shape.Circle r) (* 3.141592653589793 (* r r))
+    (Shape.Rectangle w h) (* w h)))
+
+(defn main []
+  (IO.println &(fmt "%.5f %.1f"
+                    (area (Shape.Circle 2.0))
+                    (area (Shape.Rectangle 3.0 4.0)))))

@@ -1,0 +1,7 @@
+-- Run interactively: NuSMV -int repl.smv
+-- NuSMV > read_model; go; pick_state; show_vars
+MODULE main
+DEFINE
+  x := 21;
+  result := x * 2;
+INVARSPEC result = 42

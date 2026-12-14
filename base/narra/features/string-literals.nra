@@ -1,0 +1,5 @@
+export function inspectGreeting(): (string, bool) {
+  const greeting = "Hello, \"world\"\n"
+  const endsWithNewline = greeting.endsWith("\n")
+  return (greeting, endsWithNewline)
+}

@@ -1,0 +1,11 @@
+component GenericDemo
+export Executable
+
+firstOrDefault[\T\](items: List[\T\], fallback: T): T =
+  if items.isEmpty then fallback else items.left.get end
+
+run() = do
+  println(firstOrDefault[\ZZ32\](<| 10, 20 |>, 0))
+  println(firstOrDefault[\String\](<| |>, "none"))
+end
+end

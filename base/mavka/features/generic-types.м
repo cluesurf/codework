@@ -1,0 +1,9 @@
+дія firstOrDefault<Т>(items список<Т>, fallback Т) Т
+  якщо items.розмір() > 0
+    вернути items[0]
+  кінець
+  вернути fallback
+кінець
+
+друк(firstOrDefault([10, 20], 0))
+друк(firstOrDefault([], "none"))

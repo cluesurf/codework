@@ -1,0 +1,11 @@
+LF nat : type = | z : nat | s : nat -> nat;
+
+rec add_ten_locally : [ |- nat] -> [ |- nat] =
+fn amount =>
+  let [ |- N] = amount in
+  [ |- s (s (s (s (s (s (s (s (s (s N)))))))))];
+
+rec verify_call : [ |- nat] * [ |- nat] =
+  let price = [ |- s (s z)] in
+  let returned = add_ten_locally price in
+  (returned, price);

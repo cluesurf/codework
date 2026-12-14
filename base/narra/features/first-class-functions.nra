@@ -1,0 +1,16 @@
+function addOne(x: int): int {
+  return x + 1
+}
+
+function square(x: int): int {
+  return x * x
+}
+
+export function applyPipeline(): int {
+  const ops: Array<(x: int) => int> = [addOne, square]
+  let current = 3
+  for (const op of ops) {
+    current = op(current)
+  }
+  return current // 16
+}

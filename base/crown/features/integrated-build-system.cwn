@@ -1,0 +1,7 @@
+// Build target declared in crown.toml via: crown build --target greet-cli
+module greet_cli {
+    pub fn main() -> i32 {
+        print("Hello, Ada!\n")
+        return 0
+    }
+}

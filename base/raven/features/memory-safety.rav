@@ -1,0 +1,18 @@
+import System.*
+import System.Collections.Generic.*
+import System.Console.*
+
+func sumSlice(slice: ReadOnlySpan<int>) -> int {
+    var total = 0
+    for item in slice {
+        total = total + item
+    }
+    return total
+}
+
+func Main() -> () {
+    let values = List<int>([10, 20, 30])
+    let total = sumSlice(values.ToArray().AsSpan())
+    values.Add(total)
+    WriteLine("sum=${total}, len=${values.Count}")
+}

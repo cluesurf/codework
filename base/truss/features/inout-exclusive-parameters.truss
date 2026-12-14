@@ -1,0 +1,22 @@
+function deposit(accountBalance: &mutable Int64, amount: Int64)
+    ensures *accountBalance == old(*accountBalance) + amount
+    terminates
+    effects { read(accountBalance), write(accountBalance) }
+{
+    *accountBalance = *accountBalance + amount
+}
+
+function transfer(source: &mutable Int64, target: &mutable Int64, amount: Int64)
+    effects { read(source), write(source), read(target), write(target) }
+{
+    *source = *source - amount
+    *target = *target + amount
+}
+
+function main() -> Int32 {
+    let mutable balance: Int64 = 100
+    deposit(&mutable balance, 40)
+    // transfer(&mutable balance, &mutable balance, 10) // compile error: aliased mutable borrow
+    assert(balance == 140)
+    0
+}

@@ -1,0 +1,11 @@
+fn circleArea(radius: Float64) -> Float64 {
+    return 3.141592653589793 * radius * radius;
+}
+
+fn main() {
+    let area = circleArea(2.5); // 19.634954084936208
+    let inf = 1.0 / 0.0;        // Infinity
+    let nan = 0.0 / 0.0;        // NaN
+    println(to_string(area));
+    println(to_string(inf == inf) + " " + to_string(nan != nan)); // true true
+}

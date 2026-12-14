@@ -1,0 +1,9 @@
+module net {
+    pub fn parse_port(text: Text) -> Result<u16, Text> {
+        let parsed = text.parse_i64()?
+        if parsed < 1 || parsed > 65535 {
+            return Err("port out of range")
+        }
+        return Ok(parsed as u16)
+    }
+}

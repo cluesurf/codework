@@ -1,0 +1,8 @@
+BEGIN
+  MODE POINT = STRUCT(INT x, y);
+  PROC sum = (POINT p) INT: x OF p + y OF p;
+  REF POINT boxed = HEAP POINT := (3, 4);
+  REF REF POINT boxed ref = LOC REF POINT := boxed;
+  # Automatic dereferencing coercion unwraps REF REF POINT to POINT #
+  print((sum(boxed ref), newline))
+END

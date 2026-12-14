@@ -1,0 +1,10 @@
+// Declared in Forge.toml as [[bin]] name = "greet-cli", path = "src/main.th"
+// Built directly with: forge build --bin greet-cli
+fn main() -> i32
+  req true
+  ens result == 0
+  fx  io
+{
+  println("Hello, Ada!");
+  0
+}

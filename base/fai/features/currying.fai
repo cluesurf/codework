@@ -1,0 +1,9 @@
+module Currying
+
+public multiply : Int -> Int -> Int
+let multiply a b =
+  a * b
+
+public double : Int -> Int
+let double = multiply 2
+example: double 9 = 18

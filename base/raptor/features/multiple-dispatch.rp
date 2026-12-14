@@ -1,0 +1,16 @@
+struct Asteroid { Int mass; }
+struct Ship { Str name; }
+
+multi sub collide(Asteroid $a, Asteroid $b) {
+    return "debris";
+}
+
+multi sub collide(Asteroid $a, Ship $b) {
+    return "hull-hit";
+}
+
+multi sub collide(Ship $a, Ship $b) {
+    return "docking";
+}
+
+say collide(Asteroid(mass => 5), Ship(name => "Vega"));

@@ -1,0 +1,6 @@
+*A record_ping
+record_ping == ·
+
+*T record_ping_is_unit
+⊢ let done = record_ping in done = · ∈ Unit
+BY Reduce THEN Auto

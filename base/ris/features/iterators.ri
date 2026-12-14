@@ -1,0 +1,6 @@
+# Lazy iterator pipeline filters odd values, squares them, and sums to 35
+nums = [1, 2, 3, 4, 5]
+total = nums.each
+  .select { |n| n % 2 != 0 }
+  .map { |n| n * n }
+  .sum

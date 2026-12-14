@@ -1,0 +1,14 @@
+BEGIN
+  PROC count long words = ([]STRING words) INT:
+  BEGIN
+    INT count := 0, n := 0;
+    FOR i FROM LWB words TO UPB words DO
+      IF (n := UPB words[i]) > 3 THEN
+        count +:= 1
+      FI
+    OD;
+    count
+  END;
+  []STRING sample = ("hi", "algol", "cat", "report");
+  print((count long words(sample), newline))
+END

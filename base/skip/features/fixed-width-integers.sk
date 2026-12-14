@@ -1,0 +1,7 @@
+fun fixedWidths(): (Int, Int, Int) {
+  small: Int8 = Int8::truncate(127);
+  port: UInt16 = UInt16::truncate(65535);
+  counter: Int = 1000000000000;
+  _ = (small, port, counter);
+  (1, 2, 8)
+}

@@ -1,0 +1,8 @@
+// Build static Linux x86-64 ELF: sober build -o hello hello.sober
+// Check zero dynamic deps: ldd hello -> not a dynamic executable
+package main
+
+func main() int {
+    println("Hello, Ada!")
+    return 0
+}

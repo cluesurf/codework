@@ -1,0 +1,12 @@
+MODULE main
+VAR
+  x : 0..3;
+  act : {inc, stutter};
+ASSIGN
+  init(x) := 0;
+  next(x) := case
+    act = inc & x < 3 : x + 1;
+    TRUE : x;
+  esac;
+JUSTICE act = inc;
+LTLSPEC F (x = 3)

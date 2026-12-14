@@ -1,0 +1,9 @@
+fn doubledSum() -> int {
+    let numbers = [1, 2, 3]
+    let doubled = map(numbers, fn(n) => n * 2)
+    fold(doubled, 0, fn(acc, n) => acc + n)
+}
+
+test("type inference deduces list and accumulator types", fn() => {
+    expect(doubledSum(), 12)
+})

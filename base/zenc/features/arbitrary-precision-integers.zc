@@ -1,0 +1,17 @@
+import "std/bigint.zc"
+
+fn factorial(n: u64) -> BigInt {
+    let acc = BigInt::from_u64(1);
+    for k in 2..=n {
+        acc = acc.mul_u64(k);
+    }
+    return acc;
+}
+
+fn main() -> int {
+    let power = BigInt::from_u64(2).pow(100);
+    let fact30 = factorial(30);
+    println "2^100 = {power.to_string()}";
+    println "30!   = {fact30.to_string()}";
+    return 0;
+}

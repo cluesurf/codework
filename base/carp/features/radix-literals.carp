@@ -1,0 +1,7 @@
+; Binary, octal, and hexadecimal integer literals parse to identical Int values
+(defn main []
+  (let [bin 0b101010
+        oct 0o52
+        hex 0x2A
+        all-equal (and (= bin oct) (= oct hex))]
+    (IO.println &(fmt "%d %s" hex &(Bool.str all-equal))))) ; 42 true

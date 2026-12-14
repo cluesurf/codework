@@ -1,0 +1,8 @@
+let base = 10
+let next = base + 5
+# Reassigning `base <- 20` is rejected because bindings are immutable by default
+
+let mut counter = 0
+counter <- counter + 1
+counter <- counter + 1
+print f"next={next} counter={counter}"

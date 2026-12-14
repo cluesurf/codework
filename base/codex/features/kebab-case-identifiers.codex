@@ -1,0 +1,7 @@
+Chapter: Billing
+
+  compute-net-total : Integer -> Integer -> Integer
+  compute-net-total (gross-amount) (discount-amount) =
+    gross-amount - discount-amount
+
+  net : Integer = compute-net-total 120 25

@@ -1,0 +1,8 @@
+# Official LSP (`nanolang-lsp`) provides hover types and go-to-definition for `greet`
+fn greet(name: string) -> string {
+  return (+ (+ "Hello, " name) "!")
+}
+
+shadow greet {
+  assert (== (greet "Ada") "Hello, Ada!")
+}

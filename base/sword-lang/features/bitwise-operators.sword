@@ -1,0 +1,12 @@
+import "std/io"
+
+func main() !int {
+    maskA := u8(0b1100)
+    maskB := u8(0b1010)
+    andVal := maskA & maskB
+    orVal := maskA | maskB
+    xorVal := maskA ^ maskB
+    notVal := (~maskA) & 0b1111
+    try io.Printf("{} {} {} {}\n", andVal, orVal, xorVal, notVal)
+    return 0
+}

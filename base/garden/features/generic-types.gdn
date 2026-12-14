@@ -1,0 +1,12 @@
+fun first_or_default<T>(items: List<T>, fallback: T): T {
+    match items.first() {
+        Some(head) => head,
+        None => fallback,
+    }
+}
+
+fun main(_args: List<String>) {
+    let n = first_or_default([10, 20], 0)
+    let s = first_or_default([], "none")
+    println(n.string() ^ " / " ^ s)
+}

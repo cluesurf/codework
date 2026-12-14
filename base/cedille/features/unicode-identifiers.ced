@@ -1,0 +1,10 @@
+module unicodeIdentifiers
+  (Float : ★) (pi314159 : Float) (mulF : Float ➔ Float ➔ Float).
+
+-- Cedille lexes Greek Unicode letters directly as identifiers.
+π : Float = pi314159.
+
+circleArea : Float ➔ Float
+  = λ radius .
+    [ δ₁ : Float = mulF radius radius ] -
+    mulF π δ₁.

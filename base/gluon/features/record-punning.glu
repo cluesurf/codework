@@ -1,0 +1,8 @@
+type Endpoint = { host : String, port : Int }
+
+let host = "api.local"
+let port = 443
+
+let endpoint : Endpoint = { host, port }
+let { host, port } = endpoint
+(host, port)

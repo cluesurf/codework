@@ -1,0 +1,8 @@
+func makeAdder(step: int): func(int): int {
+  func(value: int): int {
+    value + step
+  }
+}
+
+var addFive = makeAdder(5)
+println(addFive(7)) // 12

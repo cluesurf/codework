@@ -1,0 +1,7 @@
+datatype Shape = Circle.Int | Rectangle.Int.Int
+
+-- Scaled by 100000 in CSPM exact integer arithmetic
+area(Circle.r) = (314159 * r * r) / 100000
+area(Rectangle.w.h) = w * h
+
+results = (area(Circle.2), area(Rectangle.3.4))

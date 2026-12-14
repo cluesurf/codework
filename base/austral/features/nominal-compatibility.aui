@@ -1,0 +1,20 @@
+-- Distinct named records with identical fields are incompatible types
+module body Accounts is
+    record Account: Free is
+        id: Int32;
+    end;
+
+    record Customer: Free is
+        id: Int32;
+    end;
+
+    function closeAccount(account: Account): Int32 is
+        return account.id;
+    end;
+
+    function run(): Int32 is
+        let acc: Account := Account(id => 1);
+        -- closeAccount(Customer(id => 1)) fails nominal type checking
+        return closeAccount(acc);
+    end;
+end module body.

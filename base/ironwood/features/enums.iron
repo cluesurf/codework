@@ -1,0 +1,18 @@
+package demo;
+
+public class Signals {
+    enum TrafficLight { RED, YELLOW, GREEN }
+
+    public static TrafficLight nextLight(TrafficLight light) {
+        switch (light) {
+            case RED:    return TrafficLight.GREEN;
+            case GREEN:  return TrafficLight.YELLOW;
+            case YELLOW: return TrafficLight.RED;
+        }
+        return TrafficLight.RED;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(nextLight(TrafficLight.RED)); // GREEN
+    }
+}

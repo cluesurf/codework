@@ -1,0 +1,15 @@
+module security.ocap;
+import std.fs;
+
+fn count_lines(reader: FileReader) -> Int effects { fs } {
+    let mut lines = 0;
+    for _ in reader.lines() {
+        lines = lines + 1;
+    }
+    lines
+}
+
+fn main() -> Int effects { fs } capabilities { fs } {
+    let reader = open_read_only("/tmp/data.txt");
+    count_lines(reader)
+}

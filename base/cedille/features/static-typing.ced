@@ -1,0 +1,11 @@
+module staticTyping.
+
+import nat.
+
+lineTotal : Nat ➔ Nat ➔ Nat
+  = λ unitPrice : Nat . λ quantity : Nat .
+    mult unitPrice quantity.
+
+total : Nat = lineTotal n15 n3.
+
+check : { total ≃ n45 } = β.

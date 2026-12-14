@@ -1,0 +1,18 @@
+type Point2D struct {
+	x float
+	y float
+}
+
+def Manhattan(p Point2D) (dist float) {
+	add Add<float>
+	---
+	:p.x -> add:left
+	:p.y -> add:right
+	add -> :dist
+}
+
+def Demo(start any) (res float) {
+	m Manhattan
+	---
+	:start -> { x: 3.0, y: 4.0 } -> m -> :res
+}

@@ -1,0 +1,6 @@
+BEGIN
+  PRIO DIVIDES = 5;
+  OP DIVIDES = (INT a, b) BOOL: b MOD a = 0;
+  BOOL result = 3 DIVIDES 12;
+  print((result, newline))
+END

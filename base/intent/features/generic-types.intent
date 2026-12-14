@@ -1,0 +1,16 @@
+module generics version "1.0.0";
+
+function firstOrDefault<T>(items: Array<T>, fallback: T) returns T {
+    if items.length() > 0 {
+        return items[0];
+    }
+    return fallback;
+}
+
+entry function main() returns Int {
+    let n: Int = firstOrDefault<Int>([10, 20], 0);
+    let s: String = firstOrDefault<String>([], "none");
+    print(n);
+    print(s);
+    return 0;
+}

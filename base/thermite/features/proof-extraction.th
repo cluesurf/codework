@@ -1,0 +1,16 @@
+// `forge build --emit=rust` lowers `max_nat` to clean Rust and erases `max_ge_left`.
+fn max_nat(a: u64, b: u64) -> u64
+  req true
+  ens result >= a && result >= b && (result == a || result == b)
+  fx  pure
+{
+  if a >= b { a } else { b }
+}
+
+proof fn max_ge_left(a: u64, b: u64)
+  req true
+  ens max_nat(a, b) >= a
+  fx  pure
+{
+  assert!(max_nat(a, b) >= a);
+}

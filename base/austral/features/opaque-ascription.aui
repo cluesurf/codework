@@ -1,0 +1,8 @@
+-- Interface declares opaque type Meters hiding its internal Int32 representation
+module Distance is
+    type Meters: Free;
+
+    function makeMeters(n: Int32): Meters;
+    function add(a: Meters, b: Meters): Meters;
+    function toInt(m: Meters): Int32;
+end module.

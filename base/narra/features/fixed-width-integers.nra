@@ -1,0 +1,6 @@
+export function byteWidths(): (int, int, int) {
+  const small: i8 = 127
+  const port: u16 = 65535
+  const counter: i64 = 1000000000000
+  return (sizeOf(small), sizeOf(port), sizeOf(counter)) // (1, 2, 8)
+}

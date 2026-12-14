@@ -1,0 +1,6 @@
+pub fn comparePair(pair: (Int, Int)) -> String =
+  match pair {
+    (x, y) if x == y -> "equal"
+    (x, y) if x > y -> "greater"
+    _ -> "less"
+  }

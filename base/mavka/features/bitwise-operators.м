@@ -1,0 +1,8 @@
+maskA = 0b1100
+maskB = 0b1010
+
+andVal = maskA & maskB
+orVal = maskA | maskB
+xorVal = maskA ^ maskB
+notVal = (~maskA) & 0b1111
+друк([andVal, orVal, xorVal, notVal])

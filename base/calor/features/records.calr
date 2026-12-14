@@ -1,0 +1,11 @@
+module Books
+  record Book(string:Title, int:Pages)
+
+  func FormatBook public (Book:book) -> string
+    !
+    return $"{book.Title} ({book.Pages} pages)"
+
+  func Demo public () -> string
+    !
+    let sicp = Book("SICP", 657)
+    return FormatBook(sicp)

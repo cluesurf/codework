@@ -1,0 +1,15 @@
+module immutabilityDefault.
+
+import nat.
+
+-- Every top-level and let binding in Cedille is immutable by default.
+base : Nat = n10.
+next : Nat = add base n5.
+
+-- Controlled updates return new counter values without mutation.
+stepTwice : Nat ➔ Nat
+  = λ counter .
+    [ c1 : Nat = succ counter ] -
+    succ c1.
+
+finalCount : Nat = stepTwice zero.

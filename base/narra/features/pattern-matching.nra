@@ -1,0 +1,13 @@
+export function classifyScore(score: int): string {
+  return match (score) {
+    100 => "perfect"
+    80..99 => "strong"
+    60..79 => "passing"
+    _ => "retry"
+  }
+}
+
+const a = classifyScore(100) // "perfect"
+const b = classifyScore(88)  // "strong"
+const c = classifyScore(65)  // "passing"
+const d = classifyScore(42)  // "retry"

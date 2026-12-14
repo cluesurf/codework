@@ -1,0 +1,9 @@
+pub type Shape =
+  | Circle(radius: Float)
+  | Rect(width: Float, height: Float)
+
+pub fn area(shape: Shape) -> Float =
+  match shape {
+    Circle(r) -> 3.14159265 * r * r
+    Rect(w, h) -> w * h
+  }

@@ -1,0 +1,12 @@
+// Official LSP server (`neva lsp`) reports hover port types and go-to-definition for Greet.
+import {
+	fmt
+}
+
+pub def Greet(name string) (msg string) {
+	sprintf fmt.Sprintf
+	---
+	'Hello, %s!' -> sprintf:tpl
+	:name -> sprintf:args[0]
+	sprintf -> :msg
+}

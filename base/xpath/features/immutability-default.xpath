@@ -1,0 +1,9 @@
+(: XPath bindings are immutable by default with no variable reassignment operator :)
+let $base := 10,
+    $next := $base + 5,
+    $counter := fold-left((1, 1), 0, function($acc, $step) { $acc + $step })
+return map {
+  'base': $base,
+  'next': $next,
+  'counter': $counter
+}

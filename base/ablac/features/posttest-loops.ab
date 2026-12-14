@@ -1,0 +1,14 @@
+fun countDigits(start: int): int {
+    var n = start
+    var digits = 0
+    do {
+        n = n / 10
+        digits += 1
+    } while (n > 0)
+    return digits
+}
+
+fun main: int {
+    print("${countDigits(0)} ${countDigits(4096)}")
+    return 0
+}

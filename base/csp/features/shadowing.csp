@@ -1,0 +1,13 @@
+parseTwoDigit("42") = 42
+parseTwoDigit(_) = 0
+
+result =
+  let
+    value = "42"
+  within
+    let
+      value = parseTwoDigit(value)
+    within
+      let
+        value = value * 2
+      within value

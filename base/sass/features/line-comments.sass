@@ -1,0 +1,6 @@
+// Computes twice the supplied numeric value.
+@function double-value($n)
+  @return $n * 2 // Multiply input by two
+
+.metric
+  --result: #{double-value(6)}

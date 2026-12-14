@@ -1,0 +1,7 @@
+import json_parser as parse_json;
+import toml_parser as parse_toml;
+
+var jsonData = parse_json.parse("{\"ok\": true}");
+var tomlData = parse_toml.parse("ok = true");
+print jsonData;
+print tomlData;

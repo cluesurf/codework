@@ -1,0 +1,6 @@
+isReady = true
+hasError = false
+
+canProceed = isReady and not hasError
+failed = (not isReady) or hasError
+-- Integers such as 1 are rejected where Bool is expected

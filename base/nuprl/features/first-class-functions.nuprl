@@ -1,0 +1,14 @@
+*A add_one
+add_one == λx. x + 1
+
+*A square
+square == λx. x * x
+
+*A pipeline
+pipeline ==
+  let ops = [add_one; square] in
+  foldl(λacc. λfn. fn(acc); 3; ops)
+
+*T pipeline_eval
+⊢ pipeline = 16 ∈ ℤ
+BY Reduce THEN Auto

@@ -1,0 +1,4 @@
+; Pure array comprehension is outlined and parallelized across cores
+fn squareAll () -> Arr i64 6 =
+  let xs = [1, 2, 3, 4, 5, 6] in
+  arr(i in 0..6) xs[i] * xs[i]

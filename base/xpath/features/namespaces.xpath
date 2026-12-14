@@ -1,0 +1,10 @@
+let $Q{http://example.com/csv}format := function($cols as xs:string*) as xs:string {
+      string-join($cols, ',')
+    },
+    $Q{http://example.com/tsv}format := function($cols as xs:string*) as xs:string {
+      string-join($cols, codepoints-to-string(9))
+    }
+return (
+  $Q{http://example.com/csv}format(('ada', 'eng')),
+  $Q{http://example.com/tsv}format(('ada', 'eng'))
+)

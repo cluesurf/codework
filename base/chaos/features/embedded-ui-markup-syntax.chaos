@@ -1,0 +1,13 @@
+fn user_badge(name: String, active: Bool) {
+  let state = if active { "active" } else { "idle" }
+  ui_artifact(
+    "badge",
+    name,
+    ui_node("div", {
+      class: "badge " + state,
+      children: [ui_node("span", [name])]
+    })
+  )
+}
+
+print(user_badge("Ada", true))

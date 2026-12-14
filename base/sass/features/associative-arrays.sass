@@ -1,0 +1,7 @@
+@use 'sass:map'
+
+$scores: ("ada": 95, "lin": 88, "sam": 91)
+$scores: map.set($scores, "lin", 92)
+
+.leaderboard
+  --lin-score: #{map.get($scores, "lin")}

@@ -1,0 +1,13 @@
+fn scopedTotals() -> (Int, Int) {
+    let total: Int = 10;
+    var innerTotal: Int = 0;
+    {
+        let total: Int = 25;
+        innerTotal = total;
+    }
+    return (innerTotal, total);
+}
+
+fn main() {
+    assert(scopedTotals() == (25, 10));
+}

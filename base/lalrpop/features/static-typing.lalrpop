@@ -1,0 +1,15 @@
+use std::str::FromStr;
+
+grammar;
+
+pub LineTotal: i64 = {
+    <unit_price:Num> "*" <quantity:Num> => {
+        fn line_total(unit_price: i64, quantity: i64) -> i64 {
+            unit_price * quantity
+        }
+        line_total(unit_price, quantity)
+    },
+};
+
+// "15 * 3" evaluates to 45
+Num: i64 = r"[0-9]+" => i64::from_str(<>).unwrap();

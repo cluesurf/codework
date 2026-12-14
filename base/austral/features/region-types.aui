@@ -1,0 +1,20 @@
+-- Lexical borrow region R prevents any &[Node, R] reference from escaping
+module body Regions is
+    record Node: Linear is
+        value: Int32;
+    end;
+
+    function sumInRegion(): Int32 is
+        let n1: Node := Node(value => 12);
+        let n2: Node := Node(value => 30);
+        let sum: Int32 := 0;
+        borrow n1 as r1 in R do
+            borrow n2 as r2 in R do
+                sum := (r1->value) + (r2->value);
+            end borrow;
+        end borrow;
+        let { value as v1: Int32 } := n1;
+        let { value as v2: Int32 } := n2;
+        return sum; -- returning r1 out of region R is statically rejected
+    end;
+end module body.

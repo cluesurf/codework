@@ -1,0 +1,9 @@
+module blankDiscard.
+
+data Pair (A : ★) (B : ★) : ★
+  = mkPair : A ➔ B ➔ Pair.
+
+-- The wildcard _ discards the first component without creating a binding.
+secondValue : ∀ A : ★ . ∀ B : ★ . Pair ·A ·B ➔ B
+  = Λ A . Λ B . λ p .
+    μ' p { | mkPair _ y => y }.

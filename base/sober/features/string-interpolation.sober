@@ -1,0 +1,10 @@
+package main
+
+func formatStatus(name string, unreadCount int) string {
+    return "Hello, ${name} (${unreadCount} unread)"
+}
+
+func main() int {
+    println(formatStatus("Ada", 3)) // Hello, Ada (3 unread)
+    return 0
+}

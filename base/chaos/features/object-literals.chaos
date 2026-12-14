@@ -1,0 +1,9 @@
+let user = {
+  name: "Ada",
+  role: "admin",
+  greet: fn() -> String {
+    "Hello, " + user.name
+  }
+}
+
+print(user.greet())

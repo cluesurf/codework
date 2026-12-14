@@ -1,0 +1,7 @@
+namespace Demo.LocalInference
+
+public function summarize(): Int
+    local count = 42
+    local scores = [1.5, 2.5]
+    return count + Array.length(scores)
+end

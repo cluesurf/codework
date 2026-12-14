@@ -1,0 +1,13 @@
+fun parity_label(n: Int): String {
+    let label = if n % 2 == 0 {
+        "even"
+    } else {
+        "odd"
+    }
+    label
+}
+
+fun main(_args: List<String>) {
+    println(parity_label(42))
+    println(parity_label(7))
+}

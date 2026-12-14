@@ -1,0 +1,9 @@
+--- Run directly with: maude -no-banner hello.maude
+fmod HELLO is
+  protecting STRING .
+  op greeting : -> String .
+  eq greeting = "Hello, Ada!" .
+endfm
+
+red greeting .
+quit

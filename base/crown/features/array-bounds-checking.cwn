@@ -1,0 +1,13 @@
+module bounds {
+    pub fn read_at(nums: Vec<i64>, index: usize) -> i64 {
+        loan read nums[index] as value {
+            return value
+        }
+    }
+
+    pub fn sample() -> i64 {
+        let nums: Vec<i64> = [10, 20, 30]
+        // read_at(nums, 5) traps with index out of bounds
+        return read_at(nums, 2)
+    }
+}

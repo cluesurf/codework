@@ -1,0 +1,8 @@
+BEGIN
+  BITS mask a = 2r1100, mask b = 2r1010;
+  INT r and = ABS (mask a AND mask b);
+  INT r or = ABS (mask a OR mask b);
+  INT r xor = ABS (mask a XOR mask b);
+  INT r not = ABS (NOT mask a AND 2r1111);
+  print((r and, r or, r xor, r not, newline))
+END

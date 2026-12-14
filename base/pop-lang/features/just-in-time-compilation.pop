@@ -1,0 +1,14 @@
+-- Run under Pop's JIT backend (`pop run --jit hot.pop`) to tier up hot loops
+namespace Demo.Jit
+
+public function sumStep(n: Int64): Int64
+    local total: Int64 = 0
+    for i = 1, n, 1 do
+        total = total + i
+    end
+    return total
+end
+
+public function main(): Int64
+    return sumStep(100000)
+end

@@ -1,0 +1,7 @@
+// Run `aic check --format json` to inspect deterministic diagnostic code E1204.
+module errors.diagnostic_code;
+
+fn type_mismatch_example() -> Int {
+    let count: Int = "abc"; // E1204: type mismatch, expected Int, found String
+    count
+}

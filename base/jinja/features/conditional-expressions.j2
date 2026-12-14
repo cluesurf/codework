@@ -1,0 +1,3 @@
+{% set temp = 22 %}
+{% set tier = "hot" if temp >= 30 else ("mild" if temp >= 15 else "cold") %}
+{{ tier }}

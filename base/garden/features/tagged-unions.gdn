@@ -1,0 +1,16 @@
+enum Shape {
+    Circle(Float),
+    Rect((Float, Float)),
+}
+
+fun area(shape: Shape): Float {
+    match shape {
+        Circle(radius) => 3.14159265 * radius * radius,
+        Rect((width, height)) => width * height,
+    }
+}
+
+fun main(_args: List<String>) {
+    println(area(Circle(2.0)).string())
+    println(area(Rect((3.0, 4.0))).string())
+}

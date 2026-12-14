@@ -1,0 +1,13 @@
+func find_city(code: String) -> String? {
+    if code == "BKY" {
+        return Some("Berkeley")
+    }
+    return None
+}
+
+func resolve_city(code: String) -> String {
+    return match find_city(code) {
+        Some(city) => city
+        None => "unknown"
+    }
+}

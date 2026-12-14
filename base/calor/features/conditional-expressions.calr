@@ -1,0 +1,5 @@
+module Expressions
+  func ClassifyTemp public (int:temp) -> string
+    !
+    let tier = temp >= 30 ? "hot" : (temp >= 15 ? "mild" : "cold")
+    return tier

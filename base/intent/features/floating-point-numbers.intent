@@ -1,0 +1,13 @@
+module floats version "1.0.0";
+
+function circleArea(radius: Float) returns Float {
+    return 3.141592653589793 * radius * radius;
+}
+
+entry function main() returns Int {
+    let area: Float = circleArea(2.5);
+    let infVal: Float = 1.0 / 0.0;
+    let nanVal: Float = 0.0 / 0.0;
+    assert(area > 19.63 && nanVal != nanVal && infVal > 0.0);
+    return 0;
+}

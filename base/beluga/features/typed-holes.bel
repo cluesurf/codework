@@ -1,0 +1,5 @@
+LF nat : type = | z : nat | s : nat -> nat;
+
+rec apply_twice : ([ |- nat] -> [ |- nat]) -> [ |- nat] -> [ |- nat] =
+fn f, x => f ?hole;
+% Beluga reports `?hole` expecting `[ |- nat]` with `f` and `x` in scope.

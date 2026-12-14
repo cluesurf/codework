@@ -1,0 +1,14 @@
+trafficLight : type.
+red : trafficLight.
+yellow : trafficLight.
+green : trafficLight.
+
+nextLight : trafficLight -> trafficLight -> type.
+next/red : nextLight red green.
+next/green : nextLight green yellow.
+next/yellow : nextLight yellow red.
+
+%mode nextLight +Cur -Next.
+%worlds () (nextLight _ _).
+%covers nextLight +Cur -Next.
+%total Cur (nextLight Cur _).

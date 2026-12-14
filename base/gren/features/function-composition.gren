@@ -1,0 +1,17 @@
+module Composition exposing (incrementThenSquare, result)
+
+increment : Int -> Int
+increment x =
+    x + 1
+
+square : Int -> Int
+square x =
+    x * x
+
+incrementThenSquare : Int -> Int
+incrementThenSquare =
+    increment >> square
+
+result : Int
+result =
+    incrementThenSquare 4

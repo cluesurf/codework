@@ -1,0 +1,19 @@
+fn parsePort(raw: String) -> Int fallible(String) {
+    let port = std::str::parse_int(raw) or fail("not a number");
+    if port < 1 || port > 65535 {
+        fail("port out of range");
+    }
+    return port;
+}
+
+fn checkPrivileged(port: Int) -> Int fallible(String) {
+    if port < 1024 {
+        fail("privileged port");
+    }
+    return port;
+}
+
+fn configurePort(raw: String) -> Int fallible(String) {
+    let port = parsePort(raw)?;
+    return checkPrivileged(port)?;
+}

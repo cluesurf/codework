@@ -1,0 +1,11 @@
+MODULE scaleScore(p)
+DEFINE
+  doubled := p * 2;
+
+MODULE main
+FROZENVAR
+  p : 0..100;
+VAR
+  scaled : scaleScore(p);
+INIT p = 75;
+INVARSPEC p >= 0 & p <= 100 & scaled.doubled = 150

@@ -1,0 +1,11 @@
+fmod ZERO-SIMPLIFY is
+  sort Expr .
+  ops 0 a b : -> Expr [ctor] .
+  op _+_ : Expr Expr -> Expr [ctor] .
+  var X : Expr .
+  eq X + 0 = X .
+  eq 0 + X = X .
+endfm
+
+--- Exhaustive rewriting reaches the fixed point a + b
+red ((a + 0) + (0 + b)) + 0 .

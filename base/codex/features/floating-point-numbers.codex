@@ -1,0 +1,10 @@
+Chapter: FloatingPoint
+
+  circle-area : Float64 -> Float64
+  circle-area (radius) =
+    3.141592653589793 * radius * radius
+
+  area : Float64 = circle-area 2.5
+  pos-inf : Float64 = 1.0 / 0.0
+  not-a-num : Float64 = 0.0 / 0.0
+  nan-distinct : Boolean = not-a-num != not-a-num

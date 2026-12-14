@@ -1,0 +1,10 @@
+# Statement-level if/elsif/else executes exactly one matching branch
+def record_sign(n: Int64, log: Array(String)) -> Nil
+  if n > 0
+    log.push("pos")
+  elsif n == 0
+    log.push("zero")
+  else
+    log.push("neg")
+  end
+end

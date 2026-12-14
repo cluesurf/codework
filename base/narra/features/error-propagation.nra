@@ -1,0 +1,18 @@
+function parsePort(raw: string): Result<int, string> {
+  return match (Int.parse(raw)) {
+    Option.Some(port) => Result.Ok(port)
+    Option.None => Result.Err("invalid port")
+  }
+}
+
+function checkPrivileged(port: int): Result<int, string> {
+  if (port < 1024) {
+    return Result.Err("privileged port")
+  }
+  return Result.Ok(port)
+}
+
+export function validatePort(raw: string): Result<int, string> {
+  const port = parsePort(raw)?
+  return checkPrivileged(port)
+}

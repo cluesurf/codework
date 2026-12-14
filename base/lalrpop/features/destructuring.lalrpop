@@ -1,0 +1,16 @@
+use std::str::FromStr;
+
+grammar;
+
+pub UnpackDemo: (i32, i32, &'static str, i32) = {
+    "(" <px:Num> "," <py:Num> ")" => {
+        struct Point { x: i32, y: i32 }
+        let point = Point { x: px, y: py };
+        let pair = ("Ada", 42);
+        let Point { x, y } = point;
+        let (name, score) = pair;
+        (x, y, name, score)
+    },
+};
+
+Num: i32 = r"[0-9]+" => i32::from_str(<>).unwrap();

@@ -1,0 +1,11 @@
+type Metrics struct {
+    Count:  i32
+    Ratio:  f64
+    Active: bool
+    Label:  string
+}
+
+func main {
+    var m: Metrics
+    println(m.Count, m.Ratio, m.Active, len(m.Label))
+}

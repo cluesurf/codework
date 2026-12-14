@@ -1,0 +1,9 @@
+fun main(_args: List<String>) {
+    let area = {
+        let width = 6
+        let height = 7
+        width * height
+    }
+    assert(area == 42)
+    println(area.string())
+}

@@ -1,0 +1,19 @@
+module types.nominal;
+
+struct Account {
+    id: Int,
+}
+
+struct Customer {
+    id: Int,
+}
+
+fn close_account(account: Account) -> Int {
+    account.id
+}
+
+fn main() -> Int {
+    let closed_id = close_account(Account { id: 1 });
+    // close_account(Customer { id: 1 }); // compile error: nominal type mismatch
+    closed_id
+}

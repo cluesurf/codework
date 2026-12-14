@@ -1,0 +1,8 @@
+CONTEXT PositiveRatio
+CONSTANTS positiveRatio
+AXIOMS
+  axm1: positiveRatio ∈ (ℤ × ℕ1) → ℤ
+  axm2: ∀ numerator, denominator · numerator ∈ ℤ ∧ denominator > 0 ⇒ positiveRatio(numerator ↦ denominator) = numerator / denominator
+THEOREMS
+  thm1: positiveRatio(12 ↦ 3) = 4
+END

@@ -1,0 +1,13 @@
+let mut call_counter = 0
+
+fn get_index() -> int:
+    call_counter += 1
+    return 1
+
+fn bump_slot(counts: mut [int]):
+    counts[get_index()] += 5
+
+fn main():
+    let mut counts = [10, 20, 30]
+    bump_slot(counts)
+    println(f"slot={counts[1]}, calls={call_counter}")  # slot=25, calls=1

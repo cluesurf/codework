@@ -1,0 +1,11 @@
+module parallel {
+    pub fn scoped_sum() -> i64 {
+        var total: i64 = 0
+        thread_scope {
+            let left = spawn { return 2 * 21 }
+            let right = spawn { return 1 + 1 }
+            total = left.join() + right.join()
+        }
+        return total
+    }
+}

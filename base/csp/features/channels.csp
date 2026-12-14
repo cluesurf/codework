@@ -1,0 +1,7 @@
+channel ch : Int
+channel out : Int
+
+SENDER = ch!21 -> SKIP
+RECEIVER = ch?v -> out!(v * 2) -> SKIP
+
+SYSTEM = SENDER [| {| ch |} |] RECEIVER

@@ -1,0 +1,8 @@
+fn main() {
+    let small: Int8 = 127;
+    let port: UInt16 = 65535;
+    let counter: Int64 = 1000000000000;
+    println("Int8 bytes: " + to_string(size_of<Int8>()));     // 1
+    println("UInt16 bytes: " + to_string(size_of<UInt16>())); // 2
+    println("Int64 bytes: " + to_string(size_of<Int64>()));   // 8
+}

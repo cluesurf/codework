@@ -1,0 +1,17 @@
+const base int = 10
+
+def DeriveAndCount(start any) (next int, counter int) {
+	addFive Add<int>
+	stepOne Add<int>
+	stepTwo Add<int>
+	---
+	// Bindings are immutable by default; state advances via explicit message flow.
+	:start -> $base -> addFive:left
+	5 -> addFive:right
+	addFive -> :next
+	:start -> 0 -> stepOne:left
+	1 -> stepOne:right
+	stepOne -> stepTwo:left
+	1 -> stepTwo:right
+	stepTwo -> :counter
+}

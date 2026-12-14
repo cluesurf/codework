@@ -1,0 +1,8 @@
+def first-or-default : run (T : spec Type) -> (items : List T) -> (fallback : T) -> T :=
+  fun (T : spec Type) (items : List T) (fallback : T) =>
+    match items returning T with
+      | nil => fallback
+      | cons head _ => head
+
+def first-num : run Int := first-or-default Int [10, 20] 0
+def first-text : run String := first-or-default String [] "none"

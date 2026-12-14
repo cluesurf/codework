@@ -1,0 +1,12 @@
+public fn temperature_tier(@Int -> @String)
+  requires(true)
+  ensures(true)
+  effects(pure)
+{
+  let @String = if @Int.0 >= 30 then {
+    "hot"
+  } else {
+    if @Int.0 >= 15 then { "mild" } else { "cold" }
+  };
+  @String.0
+}

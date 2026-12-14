@@ -1,0 +1,14 @@
+fn classify_temperature(temp: Int) -> String {
+  let tier = if temp >= 30 {
+    "hot"
+  } else if temp >= 15 {
+    "mild"
+  } else {
+    "cold"
+  }
+  tier
+}
+
+print(classify_temperature(32))
+print(classify_temperature(20))
+print(classify_temperature(5))

@@ -1,0 +1,6 @@
+// Compiled directly to standard CSS via `sass greet.sass greet.css`.
+@function greet($name)
+  @return "Hello, #{$name}!"
+
+.banner::before
+  content: greet("Ada")

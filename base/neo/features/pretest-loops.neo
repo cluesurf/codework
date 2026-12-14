@@ -1,0 +1,6 @@
+; State-passing while loop tests cur > 1 before each iteration
+fn halvings (n : i64) -> i64
+  = loop (cur = n, steps = 0) while cur > 1 next (cur / 2, steps + 1) yield steps
+
+; halvings(1) executes zero iterations and returns 0
+fn zeroSteps () -> i64 = halvings(1)

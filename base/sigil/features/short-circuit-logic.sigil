@@ -1,0 +1,20 @@
+fn safe_divides(divisor: Int, dividend: Int) -> Bool
+  intent "Guard division by zero using short-circuit &&"
+  requires none
+  ensures none
+  effects none
+{
+  return divisor != 0 && (dividend % divisor == 0);
+}
+
+fn probe_side_effect(count: &mut Int) -> Bool
+  intent "Increment probe_count if evaluated"
+  requires none
+  ensures none
+  effects none
+{
+  *count = *count + 1;
+  return true;
+}
+
+// safe_divides(0, 10) -> false; true || probe_side_effect(&mut probe_count) keeps probe_count == 0

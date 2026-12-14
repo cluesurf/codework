@@ -1,0 +1,10 @@
+fn next_service_port() -> u16
+  req true
+  ens result == 8081
+  fx  pure
+{
+  let port: u16 = 8080;
+  let next_port: u16 = port + 1;
+  // port = 9090; // compile error: cannot assign twice to immutable binding `port`
+  next_port
+}

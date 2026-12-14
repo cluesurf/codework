@@ -1,0 +1,9 @@
+Chapter: Normalize
+
+Pure chapters omit Console, Clock, and FileSystem capabilities.
+
+  normalize-name : Text -> Text
+  normalize-name (raw) =
+    trim-whitespace raw
+
+  cleaned : Text = normalize-name " Ada "

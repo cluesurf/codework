@@ -1,0 +1,11 @@
+import "std/io"
+
+func main() !int {
+    isReady := true
+    hasError := false
+    ok := isReady && !hasError
+    failed := !isReady || hasError
+    // if 1 { ... } is rejected at compile time: condition must be bool
+    try io.Printf("{} {}\n", ok, failed)
+    return 0
+}

@@ -1,0 +1,7 @@
+{% set total = 10 %}
+{% set ns = namespace(inner_total=0) %}
+{% if true %}
+  {% set total = 25 %}
+  {% set ns.inner_total = total %}
+{% endif %}
+({{ ns.inner_total }}, {{ total }})

@@ -1,0 +1,13 @@
+fn sum_middle_slice() -> i64
+  req true
+  ens result == 90
+  fx  pure
+{
+  let values: [i64; 5] = [10, 20, 30, 40, 50];
+  let middle: &[i64] = &values[1..4];
+  let mut total: i64 = 0;
+  for x in middle {
+    total = total + *x;
+  }
+  total
+}

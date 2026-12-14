@@ -1,0 +1,12 @@
+function middle(triple: (Int64, Int64, Int64)) -> Int64
+    terminates
+{
+    match triple {
+        (_, y, _) => y
+    }
+}
+
+function main() -> Int32 {
+    assert(middle((1, 42, 9)) == 42)
+    0
+}

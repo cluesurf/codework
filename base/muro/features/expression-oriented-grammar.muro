@@ -1,0 +1,5 @@
+def parity-label : run (n : Int) -> String :=
+  fun (n : Int) =>
+    let label : String :=
+      if n % 2 == 0 then "even" else "odd"
+    label

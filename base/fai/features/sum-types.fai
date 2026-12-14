@@ -1,0 +1,12 @@
+module Geometry
+
+type Shape =
+  | Circle of Float
+  | Rectangle of Float * Float
+
+public area : Shape -> Float
+let area shape =
+  match shape with
+  | Circle radius -> 3.141592653589793 * radius * radius
+  | Rectangle (width, height) -> width * height
+example: area (Rectangle (3.0, 4.0)) = 12.0

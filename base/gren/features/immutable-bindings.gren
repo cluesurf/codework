@@ -1,0 +1,12 @@
+module Ports exposing (portNumber, nextPort)
+
+portNumber : Int
+portNumber =
+    8080
+
+nextPort : Int
+nextPort =
+    portNumber + 1
+
+-- Reassigning `portNumber = 9090` is rejected at compile time
+-- because Gren forbids shadow or duplicate top-level bindings.

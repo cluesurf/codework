@@ -1,0 +1,8 @@
+(defun connect (&key host port tls)
+  (string-append
+    (if tls "https://" "http://")
+    host
+    ":"
+    (number->string port)))
+
+(echo (connect :tls t :port 443 :host "example.com"))

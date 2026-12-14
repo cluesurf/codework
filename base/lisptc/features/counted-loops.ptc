@@ -1,0 +1,6 @@
+(let ((sum 0)
+      (i 1))
+  (dotimes (step 5)
+    (setq sum (+ sum (* i i)))
+    (setq i (+ i 1)))
+  (echo sum))

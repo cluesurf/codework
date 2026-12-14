@@ -1,0 +1,18 @@
+import "std/io"
+
+const base = 10
+
+func addBase(x int) int {
+    return x + base
+}
+
+func caller() int {
+    base := 100
+    _ = base
+    return addBase(5)
+}
+
+func main() !int {
+    try io.Printf("{}\n", caller())
+    return 0
+}

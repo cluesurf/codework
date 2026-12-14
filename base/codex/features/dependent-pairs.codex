@@ -1,0 +1,11 @@
+Chapter: SigmaTypes
+
+  filter-pos : Vec n Integer -> (k : Nat) ** Vec k Integer
+  filter-pos (xs) =
+    when xs
+      is Nil -> (Zero ** Nil)
+      is Cons x rest ->
+        when filter-pos rest
+          is (k ** kept) ->
+            if x > 0 then (Succ k ** Cons x kept)
+            else (k ** kept)

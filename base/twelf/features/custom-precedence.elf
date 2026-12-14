@@ -1,0 +1,7 @@
+%use equality/integers.
+
++++ : integer -> integer -> integer = [a] [b] (a * b) + 1.
+%infix left 50 +++.
+
+% +++ binds tighter than +, so 1 + 2 +++ 3 parses as 1 + (2 +++ 3) = 8.
+result : integer = 1 + 2 +++ 3.

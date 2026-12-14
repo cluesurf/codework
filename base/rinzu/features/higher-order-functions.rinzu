@@ -1,0 +1,8 @@
+fn applyTwice(transform: fn(Int) -> Int, value: Int) -> Int {
+    return transform(transform(value));
+}
+
+fn main() {
+    let result = applyTwice((x: Int) => x + 3, 4);
+    assert(result == 10);
+}

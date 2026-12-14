@@ -1,0 +1,10 @@
+; Bounds obligations are proved statically or guarded before indexing
+type Option T = None | Some T
+
+fn readAt (nums : Arr i64 3, index : i64) -> Option i64 =
+  if index >= 0 && index < 3
+  then Some nums[index]
+  else None
+
+fn valid () -> Option i64 = readAt([10, 20, 30], 2)
+fn outOfBounds () -> Option i64 = readAt([10, 20, 30], 5)

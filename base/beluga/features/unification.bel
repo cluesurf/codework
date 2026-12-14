@@ -1,0 +1,15 @@
+LF val : type =
+  | v3 : val
+  | v10 : val
+  | v20 : val;
+
+LF term : type =
+  | node : val -> val -> term
+  | pair : val -> term -> term;
+
+LF unify : term -> term -> type =
+  | eq_term : unify T T;
+
+% Pattern unification solves X = v10, Z = v3, and Y = v20 simultaneously:
+rec unified : [ |- unify (pair _ (node v3 _)) (pair v10 (node _ v20))] =
+  [ |- eq_term];

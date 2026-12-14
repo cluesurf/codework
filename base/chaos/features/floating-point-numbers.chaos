@@ -1,0 +1,9 @@
+fn circle_area(radius: Float) -> Float {
+  3.141592653589793 * radius * radius
+}
+
+let area = circle_area(2.5)
+let pos_inf = 1.0 / 0.0
+let not_a_number = 0.0 / 0.0
+
+print((area, pos_inf, not_a_number != not_a_number))

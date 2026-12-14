@@ -1,0 +1,15 @@
+// Build a standalone static Linux x86-64 binary with zero shared library deps:
+// sigil build hello.sigil -o hello && ldd ./hello
+module hello
+  targets server
+  trust none
+
+fn main() -> Int
+  intent "Emit a greeting from a single statically linked binary"
+  requires none
+  ensures result == 0
+  effects console
+{
+  console.log(&"Hello, Ada!");
+  return 0;
+}

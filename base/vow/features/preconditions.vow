@@ -1,0 +1,16 @@
+module SafeDiv
+
+fn safe_div(a: i64, b: i64) -> i64 vow {
+    requires: b != 0
+} {
+    a / b
+}
+
+fn guarded_call(a: i64, b: i64) -> i64 {
+    if b != 0 {
+        safe_div(a, b)
+    } else {
+        // An unguarded call `safe_div(a, 0)` fails ESBMC caller-blame check.
+        0
+    }
+}

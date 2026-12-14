@@ -1,0 +1,13 @@
+module Directory
+
+public findCity : String -> Option String
+let findCity code =
+  match code with
+  | "BKY" -> Some "Berkeley"
+  | _ -> None
+
+public lookupCity : String -> String
+let lookupCity code =
+  Option.unwrapOr "unknown" (findCity code)
+example: lookupCity "BKY" = "Berkeley"
+example: lookupCity "ZZZ" = "unknown"

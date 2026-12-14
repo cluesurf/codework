@@ -1,0 +1,16 @@
+package demo;
+
+public class Lists {
+    public static <T> T firstOrDefault(T[] items, T fallback) {
+        if (items.length == 0) {
+            return fallback;
+        }
+        return items[0];
+    }
+
+    public static void main(String[] args) {
+        Integer firstNum = firstOrDefault(new Integer[] { 10, 20 }, 0);
+        String firstWord = firstOrDefault(new String[] {}, "none");
+        System.out.println(firstNum + ", " + firstWord); // 10, none
+    }
+}

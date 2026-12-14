@@ -1,0 +1,6 @@
+lastChar(<c>) = c
+lastChar(<_> ^ cs) = lastChar(cs)
+
+greeting = "Hello, \"world\"\n"
+endsWithNewline = lastChar(greeting) == '\n'
+lengthOfGreeting = #greeting

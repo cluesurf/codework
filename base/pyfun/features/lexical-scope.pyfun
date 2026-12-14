@@ -1,0 +1,10 @@
+let base = 10
+
+let pure addBase x =
+  x + base
+
+let pure runCaller () =
+  let base = 100
+  addBase 5
+
+print (runCaller ())

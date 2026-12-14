@@ -1,0 +1,16 @@
+LF nat : type = | z : nat | s : nat -> nat;
+
+rec add : [ |- nat] -> [ |- nat] -> [ |- nat] =
+fn x, y => case x of
+  | [ |- z] => y
+  | [ |- s N] => let [ |- R] = add [ |- N] y in [ |- s R];
+
+rec base : [ |- nat] = [ |- s (s z)];
+
+rec add_base : [ |- nat] -> [ |- nat] =
+fn x => add x base;
+
+rec caller : [ |- nat] -> [ |- nat] =
+fn x =>
+  let base = [ |- s (s (s (s (s z))))] in
+  add_base x;

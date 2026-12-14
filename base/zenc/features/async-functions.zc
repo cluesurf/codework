@@ -1,0 +1,14 @@
+async fn format_salutation(name: string) -> string {
+    return "Hello, {name}!";
+}
+
+async fn fetch_greeting(name: string) -> string {
+    let message = await format_salutation(name);
+    return message;
+}
+
+fn main() -> int {
+    let greeting = fetch_greeting("Ada") |> await;
+    println "{greeting}";
+    return 0;
+}

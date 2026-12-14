@@ -1,0 +1,7 @@
+fn computeScaled(a: int, b: int, c: int) -> int {
+  return (* (+ a b) c)
+}
+
+shadow computeScaled {
+  assert (== (computeScaled 3 4 5) 35)
+}

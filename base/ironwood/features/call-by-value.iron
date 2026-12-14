@@ -1,0 +1,14 @@
+package demo;
+
+public class ByValue {
+    public static int addTenLocally(int amount) {
+        amount = amount + 10;
+        return amount;
+    }
+
+    public static void main(String[] args) {
+        int price = 50;
+        int updated = addTenLocally(price);
+        System.out.println(updated + ", " + price); // 60, 50
+    }
+}

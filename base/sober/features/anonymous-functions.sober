@@ -1,0 +1,11 @@
+package main
+
+func makeAdder(step int) func(int) int {
+    return (x int) => x + step
+}
+
+func main() int {
+    addFive := makeAdder(5)
+    println("${addFive(7)}") // 12
+    return 0
+}

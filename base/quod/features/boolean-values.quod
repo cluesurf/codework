@@ -1,0 +1,10 @@
+fn checkFlags() -> (bool, bool)
+  ensures result == (true, false)
+{
+  let isReady: bool = true
+  let hasError: bool = false
+  // Integers such as 1 are rejected where bool is required
+  let ready = isReady && !hasError
+  let blocked = !isReady || hasError
+  (ready, blocked)
+}

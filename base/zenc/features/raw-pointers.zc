@@ -1,0 +1,10 @@
+fn update_through_pointer() -> int {
+    let count: int = 10;
+    let ptr: *int = &count;
+    *ptr = 25;
+    return count;
+}
+
+test "raw pointer dereference writes directly to count" {
+    expect(update_through_pointer() == 25, "count becomes 25");
+}

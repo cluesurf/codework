@@ -1,0 +1,4 @@
+let apply_twice fn value : (a -> a) -> a -> a =
+    fn (fn value)
+
+apply_twice (\x -> x + 3) 4

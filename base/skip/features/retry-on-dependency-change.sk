@@ -1,0 +1,14 @@
+mutable class Account(mutable balance: Int)
+
+// Memoized reactive evaluation tracks balance reads and re-runs on update.
+memoized fun withdrawWhenReady(balance: Int, amount: Int): ?Int {
+  if (balance < amount) None() else Some(balance - amount)
+}
+
+fun demo(): (?Int, ?Int) {
+  account = mutable Account(0);
+  before = withdrawWhenReady(account.balance, 30);
+  account.!balance = account.balance + 50;
+  after = withdrawWhenReady(account.balance, 30);
+  (before, after)
+}

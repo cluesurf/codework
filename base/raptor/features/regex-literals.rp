@@ -1,0 +1,5 @@
+my $semver = /^\d+\.\d+\.\d+$/;
+
+my $valid = "1.4.2" ~~ $semver;
+my $invalid = "v1.4" ~~ $semver;
+say "$valid, $invalid";

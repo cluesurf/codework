@@ -1,0 +1,7 @@
+*T add_refl
+⊢ 2 + 3 = 5 ∈ ℕ
+BY Reduce THEN Auto
+
+*T append_refl
+⊢ append([1; 2]; [3]) = [1; 2; 3] ∈ (ℕ List)
+BY Reduce THEN Auto

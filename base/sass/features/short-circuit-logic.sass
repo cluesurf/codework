@@ -1,0 +1,13 @@
+$probe-count: 0
+
+@function safe-divides($divisor, $dividend)
+  @return $divisor != 0 and ($dividend % $divisor == 0)
+
+@function probe-side-effect()
+  $probe-count: $probe-count + 1 !global
+  @return true
+
+.logic
+  --safe: #{safe-divides(0, 10)}
+  --short-or: #{true or probe-side-effect()}
+  --probes: #{$probe-count}

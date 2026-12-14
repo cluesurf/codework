@@ -1,0 +1,7 @@
+module AliasPattern exposing (summarizePair)
+
+summarizePair : { x : Int, y : Int } -> { sum : Int, whole : { x : Int, y : Int } }
+summarizePair pair =
+    when pair is
+        { x, y } as whole ->
+            { sum = x + y, whole = whole }

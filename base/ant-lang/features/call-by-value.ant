@@ -1,0 +1,8 @@
+func addTenLocally(amount: int): int {
+  amount = amount + 10
+  amount
+}
+
+var price = 50
+var adjusted = addTenLocally(price)
+println("returned=${adjusted} caller=${price}") // returned=60 caller=50

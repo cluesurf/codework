@@ -1,0 +1,13 @@
+import "std/simd.zc"
+
+fn add_vectors() -> f32x4 {
+    let left = f32x4::new(1.0, 2.0, 3.0, 4.0);
+    let right = f32x4::new(5.0, 6.0, 7.0, 8.0);
+    return left + right;
+}
+
+test "four-lane float32 SIMD vector adds element-wise" {
+    let sum = add_vectors();
+    expect(sum[0] == 6.0 && sum[1] == 8.0, "first two lanes match");
+    expect(sum[2] == 10.0 && sum[3] == 12.0, "last two lanes match");
+}

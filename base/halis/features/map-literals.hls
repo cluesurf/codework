@@ -1,0 +1,6 @@
+fn main() -> int uses IO {
+    let ports: map[str, int] = { "http": 80, "https": 443, "ssh": 22 }
+    let https_port: int = ports["https"]
+    println(https_port.to_str())
+    return 0
+}

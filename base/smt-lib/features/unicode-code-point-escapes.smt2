@@ -1,0 +1,8 @@
+(set-logic QF_S)
+(define-const badge String "\u{03BB} \u{1F680}")
+(declare-const badgeLen Int)
+(declare-const hasLambda Bool)
+(assert (= badgeLen (str.len badge)))
+(assert (= hasLambda (str.prefixof "\u{03BB}" badge)))
+(check-sat)
+(get-value (badge badgeLen hasLambda))

@@ -1,0 +1,10 @@
+let base = 10
+
+let add_base x : Int -> Int =
+    x + base
+
+let run_caller _ : () -> Int =
+    let base = 100
+    add_base 5
+
+run_caller ()

@@ -1,0 +1,9 @@
+import "std/io"
+
+func main() !int {
+    port := 8080
+    nextPort := port + 1
+    // port = 9090 fails at compile time because port is immutable
+    try io.Printf("{} {}\n", port, nextPort)
+    return 0
+}

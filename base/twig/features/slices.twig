@@ -1,0 +1,5 @@
+{% set elements = [10, 20, 30, 40, 50] %}
+{% set middle = elements[1:3] %}
+{% set total = middle|reduce((carry, value) => carry + value, 0) %}
+
+{{ middle|join(', ') }} -> {{ total }}

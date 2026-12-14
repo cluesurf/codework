@@ -1,0 +1,18 @@
+function classifyScore(score: UInt64) -> String
+    terminates
+{
+    match score {
+        100 => "perfect",
+        80..=99 => "strong",
+        60..=79 => "passing",
+        _ => "retry"
+    }
+}
+
+function main() -> Int32 {
+    assert(classifyScore(100) == "perfect")
+    assert(classifyScore(88) == "strong")
+    assert(classifyScore(65) == "passing")
+    assert(classifyScore(42) == "retry")
+    0
+}

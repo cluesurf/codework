@@ -1,0 +1,15 @@
+func classifyScore(score: int): string {
+  if score == 100 {
+    "perfect"
+  } else if score >= 80 && score <= 99 {
+    "strong"
+  } else if score >= 60 && score <= 79 {
+    "passing"
+  } else {
+    "retry"
+  }
+}
+
+for value in [100, 88, 65, 42] {
+  println("${value}: ${classifyScore(value)}")
+}

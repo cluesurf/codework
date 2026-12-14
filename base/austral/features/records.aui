@@ -1,0 +1,20 @@
+-- Record defines named typed fields accessed with dot notation
+module body Library is
+    record Book: Free is
+        title: FixedArray[Nat8];
+        pages: Int32;
+    end;
+
+    function printSummary(book: Book): Unit is
+        print(book.title);
+        print(" (");
+        print(book.pages);
+        printLn(" pages)");
+        return nil;
+    end;
+
+    function demo(): Unit is
+        let sicp: Book := Book(title => "SICP", pages => 657);
+        return printSummary(sicp); -- SICP (657 pages)
+    end;
+end module body.

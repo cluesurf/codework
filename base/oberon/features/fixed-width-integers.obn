@@ -1,0 +1,14 @@
+MODULE FixedWidth;
+IMPORT SYSTEM, Out;
+VAR
+  small: SYSTEM.INT8;
+  port: SYSTEM.CARD16;
+  counter: SYSTEM.INT64;
+BEGIN
+  small := 127;
+  port := 65535;
+  counter := 1000000000000;
+  Out.Int(SYSTEM.SIZE(small), 0); Out.Char(' ');
+  Out.Int(SYSTEM.SIZE(port), 0); Out.Char(' ');
+  Out.Int(SYSTEM.SIZE(counter), 0); Out.Ln
+END FixedWidth.

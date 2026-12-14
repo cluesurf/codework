@@ -1,0 +1,16 @@
+module Files
+
+linear struct FileHandle {
+    fd: i32,
+}
+
+fn close_handle(handle: FileHandle) -> i32 [io] {
+    let closed_fd: i32 = handle.fd;
+    closed_fd
+}
+
+fn use_once(fd: i32) -> i32 [io] {
+    let handle: FileHandle = FileHandle { fd: fd };
+    // Linear obligation: handle must be consumed exactly once.
+    close_handle(handle)
+}

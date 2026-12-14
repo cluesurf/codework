@@ -1,0 +1,19 @@
+module short_circuit version "1.0.0";
+
+let mutable probeCount: Int = 0;
+
+function safeDivides(divisor: Int, dividend: Int) returns Bool {
+    return divisor != 0 && (dividend % divisor == 0);
+}
+
+function probeSideEffect() returns Bool {
+    probeCount = probeCount + 1;
+    return true;
+}
+
+entry function main() returns Int {
+    let divisible: Bool = safeDivides(0, 10);
+    let skipped: Bool = true || probeSideEffect();
+    assert(!divisible && skipped && probeCount == 0);
+    return 0;
+}

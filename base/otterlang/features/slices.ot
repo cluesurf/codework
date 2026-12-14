@@ -1,0 +1,10 @@
+fn sum_middle(items: [int]) -> int:
+    let mid = items[1..4]
+    let mut total = 0
+    for n in mid:
+        total += n
+    return total
+
+fn main():
+    let values = [10, 20, 30, 40, 50]
+    println(sum_middle(values))  # 90

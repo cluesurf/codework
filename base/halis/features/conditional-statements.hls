@@ -1,0 +1,18 @@
+fn record_sign(n: int, log: &mut list[str]) -> void {
+    if n > 0 {
+        log.push("pos")
+    } else if n == 0 {
+        log.push("zero")
+    } else {
+        log.push("neg")
+    }
+}
+
+fn main() -> int uses IO {
+    let mut log: list[str] = []
+    record_sign(5, &mut log)
+    record_sign(0, &mut log)
+    record_sign(-2, &mut log)
+    println(log.len().to_str())
+    return 0
+}

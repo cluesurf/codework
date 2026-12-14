@@ -1,0 +1,12 @@
+module Generics
+  func FirstOrDefault<T> public (List<T>:items, T:fallback) -> T
+    !
+    if items.Count == 0
+      return fallback
+    return items[0]
+
+  func Demo public () -> (int, string)
+    !
+    let firstNum = FirstOrDefault<int>([10, 20], 0)
+    let firstName = FirstOrDefault<string>([], "none")
+    return (firstNum, firstName)

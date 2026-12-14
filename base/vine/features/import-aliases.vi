@@ -1,0 +1,6 @@
+use json_parser::parse as parse_json;
+use toml_parser::parse as parse_toml;
+
+pub fn parse_both(raw_json: String, raw_toml: String) -> (String, String) {
+  (parse_json(raw_json), parse_toml(raw_toml))
+}

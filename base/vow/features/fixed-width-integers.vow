@@ -1,0 +1,12 @@
+module Widths
+
+fn report_widths() -> i32 [io] {
+    let small: i8 = 127;
+    let port: u16 = 65535;
+    let counter: i64 = 1000000000000;
+    // Guaranteed exact byte widths: i8 = 1, u16 = 2, i64 = 8
+    print_i64(size_of_i8());
+    print_i64(size_of_u16());
+    print_i64(size_of_i64());
+    if small == 127 && port == 65535 && counter > 0 { 0 } else { 1 }
+}

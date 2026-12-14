@@ -1,0 +1,15 @@
+function sumValues(values: Array<int>): int {
+  let total = 0
+  for (const n of values) {
+    total = total + n
+  }
+  return total
+}
+
+export function parallelRead(): (int, int) uses async {
+  const shared = [2, 4, 6]
+  const left = spawn(() => sumValues(shared))
+  const right = spawn(() => sumValues(shared))
+  // Sharing a mutable binding across tasks without synchronization fails to compile
+  return (join(left), join(right)) // (12, 12)
+}

@@ -1,0 +1,8 @@
+fn finalScore() -> int
+  ensures result == 40
+{
+  let mut score = 10
+  score = score + 15
+  score = 40
+  score
+}

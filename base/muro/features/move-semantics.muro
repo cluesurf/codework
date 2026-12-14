@@ -1,0 +1,12 @@
+data Buffer : spec Type :=
+  | buffer (text : String) : Buffer
+
+def consume : run (buf : Buffer) -> Int :=
+  fun (buf : Buffer) =>
+    match buf returning Int with
+      | buffer text => string-length text
+
+def move-once : run Int :=
+  let text : Buffer := buffer "muro"
+  -- Passing `text` moves ownership; any later read of `text` is rejected
+  consume text

@@ -1,0 +1,17 @@
+type Node { value: Int; }
+
+locus TokenBuilder {
+    // Every locus owns a linear bump arena reclaimed in O(1) on dissolve.
+    fn buildTokens() -> Int {
+        let a = Node { value: 10 };
+        let b = Node { value: 20 };
+        let c = Node { value: 30 };
+        return a.value + b.value + c.value;
+    }
+}
+
+fn main() {
+    let builder = spawn TokenBuilder {};
+    let sum = builder.buildTokens(); // 60; arena freed in O(1) at dissolve
+    println(to_string(sum));
+}

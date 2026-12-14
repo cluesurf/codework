@@ -1,0 +1,9 @@
+grammar KeyVal {
+    rule  TOP   { <pair> }
+    rule  pair  { <key> '=' <value> }
+    token key   { \w+ }
+    token value { \w+ }
+}
+
+my $match = KeyVal.parse("host=localhost");
+say "$match<pair><key> -> $match<pair><value>";

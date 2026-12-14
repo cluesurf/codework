@@ -1,0 +1,8 @@
+func divmod(dividend: i32, divisor: i32) => (i32, i32) {
+    return dividend / divisor, dividend % divisor
+}
+
+func main {
+    quotient, remainder := divmod(17, 5)
+    println(quotient, remainder)
+}

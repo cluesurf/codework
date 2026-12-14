@@ -1,0 +1,21 @@
+-- Boolean and/or short-circuit before evaluating the right-hand operand
+module body Logic is
+    function safeDivides(divisor: Int32, dividend: Int32): Bool is
+        return (divisor /= 0) and ((dividend - ((dividend / divisor) * divisor)) = 0);
+    end;
+
+    generic [R: Region]
+    function probeSideEffect(countRef: &![Int32, R]): Bool is
+        !countRef := (!countRef) + 1;
+        return true;
+    end;
+
+    function checkShortCircuit(): Int32 is
+        let probeCount: Int32 := 0;
+        let divOk: Bool := safeDivides(0, 10);
+        borrow! probeCount as ref in R do
+            let skipped: Bool := true or probeSideEffect(ref);
+        end borrow;
+        return probeCount; -- remains 0
+    end;
+end module body.

@@ -1,0 +1,14 @@
+module logic.short_circuit;
+
+@id("logic.safe_divides")
+fn safe_divides(divisor: i64, dividend: i64) -> bool {
+    divisor != 0 && (dividend % divisor == 0)
+}
+
+@id("logic.check")
+fn check() -> (bool, i64) {
+    let mut probe_count: i64 = 0;
+    let divides = safe_divides(0, 10);
+    let skipped = true || { probe_count = probe_count + 1; true };
+    (divides && skipped, probe_count)
+}

@@ -1,0 +1,14 @@
+var colors = [
+  "red",
+  "green",
+  "blue",
+]
+
+func joinTwo(
+  first: string,
+  second: string,
+): string {
+  "${first}-${second}"
+}
+
+println(joinTwo(colors[0], colors[2],)) // red-blue

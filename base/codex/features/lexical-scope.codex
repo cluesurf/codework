@@ -1,0 +1,11 @@
+Chapter: LexicalScope
+
+  base : Integer = 10
+
+  add-base : Integer -> Integer
+  add-base (x) =
+    x + base
+
+  caller : Integer =
+    let base = 100
+    add-base 5

@@ -1,0 +1,7 @@
+fmod TAG-SET is
+  protecting SET{String} .
+  op tags : -> Set{String} .
+  eq tags = ("red", "blue", "red", "green") .
+endfm
+
+red | tags | .

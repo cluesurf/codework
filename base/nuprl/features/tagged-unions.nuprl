@@ -1,0 +1,12 @@
+*A Shape
+Shape == (r:ℝ) + (w:ℝ × h:ℝ)
+
+*A shape_area
+shape_area(s) ==
+  decide(s;
+    r. 3.14159265 * r * r;
+    dims. let <w, h> = dims in w * h)
+
+*T shape_area_total
+⊢ ∀s:Shape. shape_area(s) ∈ ℝ
+BY D 0 THEN Decide 1 THEN Auto

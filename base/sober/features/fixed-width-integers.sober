@@ -1,0 +1,9 @@
+package main
+
+func main() int {
+    small: int8 = 127
+    port: uint16 = 65535
+    counter: int64 = 1000000000000
+    println("int8=${small} (${sizeof(small)}B) uint16=${port} (${sizeof(port)}B) int64=${counter} (${sizeof(counter)}B)")
+    return 0
+}

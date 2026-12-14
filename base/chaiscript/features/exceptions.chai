@@ -1,0 +1,18 @@
+def parsePositive(text) {
+    var value = to_int(text)
+    if (value <= 0) {
+        throw("non-positive value: ${text}")
+    }
+    return value
+}
+
+def safeParse(text) {
+    try {
+        return parsePositive(text)
+    } catch (e) {
+        return 0
+    }
+}
+
+var fallback = safeParse("-4")
+var parsed = safeParse("12")

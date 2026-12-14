@@ -1,0 +1,9 @@
+-- Compile to a standalone native binary via LLVM:
+--   prism hello.pr -O2 -o hello
+--   ./hello
+
+fn greeting(name : String) : String =
+  "Hello, {name}!"
+
+fn main() : Unit =
+  println(greeting("Ada"))

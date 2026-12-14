@@ -1,0 +1,13 @@
+module Greetings
+
+interface Greeter 'a =
+  greet : 'a -> String -> String
+
+type FriendlyGreeter = FriendlyGreeter
+
+implement Greeter FriendlyGreeter =
+  let greet _ name = "Hello, " ++ name ++ "!"
+
+public welcome : 'a -> String -> String where Greeter 'a
+let welcome greeter name = greet greeter name
+example: welcome FriendlyGreeter "Ada" = "Hello, Ada!"

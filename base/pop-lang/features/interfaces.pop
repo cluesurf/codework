@@ -1,0 +1,15 @@
+namespace Demo.Greetings
+
+public interface Greeter
+    function greet(self, name: String): String
+end
+
+public class FriendlyGreeter implements Greeter
+    public function greet(self, name: String): String
+        return `Hello, {name}!`
+    end
+end
+
+public function welcome(greeter: Greeter): String
+    return greeter:greet("Ada")
+end

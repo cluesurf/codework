@@ -1,0 +1,6 @@
+let $slot := 10,
+    $added := $slot + 5
+return
+  let $slot := 'ten',
+      $len := string-length($slot)
+  return ($added, $len)

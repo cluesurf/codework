@@ -1,0 +1,17 @@
+enum Shape {
+  Circle(f64),
+  Rectangle(f64, f64),
+}
+
+fn area(shape: Shape) -> f64
+  req true
+  ens result >= 0.0
+  fx  pure
+{
+  match shape {
+    Shape::Circle(radius) => 3.141592653589793 * radius * radius,
+    Shape::Rectangle(width, height) => width * height,
+  }
+}
+
+// area(Shape::Circle(2.0)) == 12.56637, area(Shape::Rectangle(3.0, 4.0)) == 12.0

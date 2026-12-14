@@ -1,0 +1,13 @@
+fmod CHAR-LITERALS is
+  protecting STRING .
+  op letter : -> Char .
+  op omega : -> String .
+  op codePoint : Char -> Nat .
+  var C : Char .
+  eq letter = "A" .
+  eq omega = "Ω" .
+  eq codePoint(C) = ascii(C) .
+endfm
+
+red codePoint(letter) .
+red length(omega) .

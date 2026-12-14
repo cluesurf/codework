@@ -1,0 +1,7 @@
+CONTEXT HigherOrder
+CONSTANTS applyTwice
+AXIOMS
+  axm1: applyTwice = (λ f · f ∈ (ℤ → ℤ) ∣ (λ v · v ∈ ℤ ∣ f(f(v))))
+THEOREMS
+  thm1: applyTwice(λ x · x ∈ ℤ ∣ x + 3)(4) = 10
+END

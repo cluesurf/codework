@@ -1,0 +1,7 @@
+# Mutable local bindings update in place across assignments
+def compute_score() -> Int64
+  score = 10
+  score = score + 15
+  score = 40
+  score
+end

@@ -1,0 +1,11 @@
+**FREE
+dcl-s landing date inz(d'1969-07-20');
+dcl-s yr int(10);
+dcl-s mo int(10);
+dcl-s dy int(10);
+
+yr = %subdt(landing: *years);
+mo = %subdt(landing: *months);
+dy = %subdt(landing: *days);
+dsply (%char(yr) + '-' + %char(mo) + '-' + %char(dy));
+*inlr = *on;

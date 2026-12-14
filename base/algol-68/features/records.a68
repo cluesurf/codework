@@ -1,0 +1,6 @@
+BEGIN
+  MODE BOOK = STRUCT(STRING title, INT pages);
+  BOOK book = ("SICP", 657);
+  STRING summary = title OF book + " (" + whole(pages OF book, 0) + " pages)";
+  print((summary, newline))
+END

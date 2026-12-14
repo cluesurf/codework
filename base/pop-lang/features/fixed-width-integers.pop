@@ -1,0 +1,8 @@
+namespace Demo.Integers
+
+public function measureWidths(): (Int, Int, Int)
+    local small: Int8 = 127
+    local port: UInt16 = 65535
+    local counter: Int64 = 1000000000000
+    return (sizeof(small), sizeof(port), sizeof(counter))
+end

@@ -1,0 +1,10 @@
+sub safe_div($a, $b) {
+    PRE { $b != 0 }
+    return $a div $b;
+}
+
+my $b = 4;
+if ($b != 0) {
+    say safe_div(20, $b); # 5
+}
+# An unguarded call `safe_div(20, 0)` fails the PRE contract.

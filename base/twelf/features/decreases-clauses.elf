@@ -1,0 +1,15 @@
+nat : type.
+z : nat.
+s : nat -> nat.
+
+ack : nat -> nat -> nat -> type.
+ack/z : ack z N (s N).
+ack/sz : ack (s M) z R
+  <- ack M (s z) R.
+ack/ss : ack (s M) (s N) R
+  <- ack (s M) N Inner
+  <- ack M Inner R.
+
+%mode ack +M +N -R.
+%worlds () (ack _ _ _).
+%terminates [M N] (ack M N _).

@@ -1,0 +1,8 @@
+// Manifest (fai.toml): [dependencies] helper-lib = "^1.0"
+// Generate fai.lock with `fai lock`, then verify checksums via `fai build --locked`.
+module App
+
+import HelperLib
+
+public greeting : String
+let greeting = HelperLib.format "Ada"

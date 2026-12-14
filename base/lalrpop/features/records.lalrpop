@@ -1,0 +1,14 @@
+use std::str::FromStr;
+
+grammar;
+
+pub BookSummary: String = {
+    <title:r"[A-Z]+"> ":" <pages:Num> => {
+        struct Book<'a> { title: &'a str, pages: u32 }
+        let book = Book { title, pages };
+        format!("{} ({} pages)", book.title, book.pages)
+    },
+};
+
+// "SICP:657" produces "SICP (657 pages)"
+Num: u32 = r"[0-9]+" => u32::from_str(<>).unwrap();

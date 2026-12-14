@@ -1,0 +1,12 @@
+@use 'sass:math'
+
+@function halvings($n)
+  $steps: 0
+  @while $n > 1
+    $n: math.floor(math.div($n, 2))
+    $steps: $steps + 1
+  @return $steps
+
+.halves
+  --from-one: #{halvings(1)}
+  --from-eight: #{halvings(8)}

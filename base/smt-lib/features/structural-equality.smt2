@@ -1,0 +1,11 @@
+(set-logic ALL)
+(declare-datatype IntList (
+  (nil)
+  (cons (head Int) (tail IntList))))
+(declare-datatype Node ((mk-node (label String) (children IntList))))
+(define-const left Node (mk-node "a" (cons 1 (cons 2 nil))))
+(define-const right Node (mk-node "a" (cons 1 (cons 2 nil))))
+(declare-const same Bool)
+(assert (= same (= left right)))
+(check-sat)
+(get-value (same))

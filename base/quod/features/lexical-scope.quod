@@ -1,0 +1,14 @@
+let base: int = 10
+
+fn addBase(x: int) -> int
+  ensures result == x + 10
+{
+  x + base
+}
+
+fn caller() -> int
+  ensures result == 15
+{
+  let base = 100
+  addBase(5)
+}

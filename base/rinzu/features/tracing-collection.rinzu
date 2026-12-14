@@ -1,0 +1,19 @@
+import rinzu.gc as gc;
+
+class Node {
+    const label: String;
+    var next: Node?;
+}
+
+fn main() {
+    let tail = Node(label: "tail", next: null);
+    let middle = Node(label: "middle", next: tail);
+    let head = Node(label: "head", next: middle);
+    {
+        let orphanA = Node(label: "a", next: null);
+        let orphanB = Node(label: "b", next: orphanA);
+        orphanA.next = orphanB;
+    }
+    gc.collect(); // Reclaims orphanA <-> orphanB cycle while keeping head -> middle -> tail
+    assert(head.next != null);
+}

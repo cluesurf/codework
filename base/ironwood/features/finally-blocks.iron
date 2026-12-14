@@ -1,0 +1,23 @@
+package demo;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class Cleanup {
+    public static void runWithCleanup(boolean shouldFail, List<String> log) {
+        try {
+            log.add("open");
+            if (shouldFail) {
+                throw new RuntimeException("boom");
+            }
+        } finally {
+            log.add("closed");
+        }
+    }
+
+    public static void main(String[] args) {
+        List<String> log = new ArrayList<>();
+        try { runWithCleanup(true, log); } catch (RuntimeException ignored) {}
+        System.out.println(log); // [open, closed]
+    }
+}

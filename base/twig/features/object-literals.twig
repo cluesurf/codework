@@ -1,0 +1,10 @@
+{% set user = {
+  name: 'Ada',
+  role: 'admin',
+} %}
+
+{% macro greet(account) %}
+  {{- 'Hello, ' ~ account.name -}}
+{% endmacro %}
+
+{{ _self.greet(user) }} ({{ user.role }})

@@ -1,0 +1,20 @@
+namespace Demo.Gc
+using Pop.Runtime
+
+public class Node
+    public name: String
+    public next: Node? = nil
+end
+
+public function runGcCheck(): String?
+    local tail = Node { name = "tail" }
+    local middle = Node { name = "middle", next = tail }
+    local head = Node { name = "head", next = middle }
+    do
+        local orphanA = Node { name = "orphanA" }
+        local orphanB = Node { name = "orphanB", next = orphanA }
+        orphanA.next = orphanB
+    end
+    Runtime.collectGarbage()
+    return head.next?.next?.name
+end

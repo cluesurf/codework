@@ -1,0 +1,12 @@
+def sumList(values: List[Int]): Int = {
+  var total = 0
+  values.foreach { v => total = total + v }
+  total
+}
+
+def main() = region r {
+  var items in r = [4, 8, 15]
+  val before = sumList(items)
+  items = Cons(16, items)
+  println("before=${show(before)}, after=${show(sumList(items))}")
+}

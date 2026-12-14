@@ -1,0 +1,12 @@
+package main
+
+func summarize() int {
+    count := 42
+    scores := []float64{1.5, 2.5}
+    return count + len(scores)
+}
+
+func main() int {
+    println("${summarize()}") // 44
+    return 0
+}

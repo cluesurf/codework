@@ -1,0 +1,6 @@
+*A Vec
+Vec(A; n) == {xs:(A List) | length(xs) = n ∈ ℕ}
+
+*T transport_vec
+⊢ ∀n:ℕ. ∀m:ℕ. ∀eq:(n = m ∈ ℕ). ∀v:Vec(ℤ; n). v ∈ Vec(ℤ; m)
+BY D 0 THEN D 0 THEN D 0 THEN D 0 THEN HypSubst 3 4 THEN Auto

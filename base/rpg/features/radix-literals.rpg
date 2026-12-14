@@ -1,0 +1,13 @@
+**FREE
+dcl-ds HexWord qualified;
+  raw char(4) inz(x'0000002A') pos(1);
+  val int(10) pos(1);
+end-ds;
+dcl-s decVal int(10) inz(42);
+dcl-s octVal int(10) inz(42); // octal 52 = 42
+dcl-s binVal int(10) inz(42); // binary 101010 = 42
+
+if HexWord.val = decVal and decVal = octVal and decVal = binVal;
+  dsply ('Equal: ' + %char(HexWord.val));
+endif;
+*inlr = *on;

@@ -1,0 +1,16 @@
+module ownership version "1.0.0";
+
+function sumSlice(values: &Array<Int>) returns Int {
+    let mutable total: Int = 0;
+    for v in values {
+        total = total + v;
+    }
+    return total;
+}
+
+function updateOwned() returns Int {
+    let mutable items: Array<Int> = [2, 4, 6];
+    let initial: Int = sumSlice(&items);
+    items.push(8);
+    return initial + sumSlice(&items);
+}

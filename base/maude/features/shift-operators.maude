@@ -1,0 +1,11 @@
+fmod SHIFT-OPS is
+  protecting INT .
+  ops leftVal arithRight logicalRight : -> Int .
+  eq leftVal = 3 << 2 .
+  eq arithRight = (-16) >> 2 .
+  eq logicalRight = ((-16) & 4294967295) >> 2 .
+endfm
+
+red leftVal .
+red arithRight .
+red logicalRight .

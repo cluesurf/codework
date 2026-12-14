@@ -1,0 +1,6 @@
+{% set nickname = none %}
+{% macro display_name(value) -%}
+  {% if value is none %}guest{% else %}{{ value }}{% endif %}
+{%- endmacro %}
+{{ display_name(nickname) }}
+{{ display_name("Ada") }}

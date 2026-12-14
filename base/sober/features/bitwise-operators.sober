@@ -1,0 +1,12 @@
+package main
+
+func main() int {
+    maskA: uint8 = 0b1100
+    maskB: uint8 = 0b1010
+    andBits := maskA & maskB
+    orBits := maskA | maskB
+    xorBits := maskA ^ maskB
+    notA := (^maskA) & 0b1111
+    println("${andBits} ${orBits} ${xorBits} ${notA}") // 8 14 6 3
+    return 0
+}

@@ -1,0 +1,7 @@
+type Book:
+    title: String
+    pages: i32
+
+fn main():
+    let book = Book(title: "SICP", pages: 657)
+    print("{book.title} ({book.pages} pages)")

@@ -1,0 +1,18 @@
+fn consume(text: String) -> usize
+  req true
+  ens result == text.len()
+  fx  pure
+{
+  text.len()
+}
+
+fn demo() -> usize
+  req true
+  ens result == 8
+  fx  alloc
+{
+  let buffer = String::from("thermite");
+  let length = consume(buffer);
+  // buffer.len(); // compile error: use of moved value `buffer`
+  length
+}

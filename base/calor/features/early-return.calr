@@ -1,0 +1,7 @@
+module Search
+  func FirstEven public (List<int>:nums) -> int
+    !
+    for n in nums
+      if n % 2 == 0
+        return n
+    return -1

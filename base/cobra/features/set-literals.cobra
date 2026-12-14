@@ -1,0 +1,7 @@
+class TagSet
+    def uniqueCount as int is shared
+        tags = {'red', 'blue', 'red', 'green'}
+        return tags.count
+
+    test
+        assert .uniqueCount == 3

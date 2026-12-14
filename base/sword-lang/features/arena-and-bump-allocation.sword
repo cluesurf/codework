@@ -1,0 +1,22 @@
+import "std/io"
+import "std/mem"
+
+struct Node { value int }
+
+func buildTokens(arena *mem.Arena) !int {
+    mut a := mem.Create[Node](arena) orelse return error.OutOfMemory
+    mut b := mem.Create[Node](arena) orelse return error.OutOfMemory
+    mut c := mem.Create[Node](arena) orelse return error.OutOfMemory
+    a.value = 10
+    b.value = 20
+    c.value = 30
+    return a.value + b.value + c.value
+}
+
+func main() !int {
+    mut backing := [256]u8{}
+    mut arena := mem.NewArena(backing[..])
+    defer arena.Reset()
+    try io.Printf("{}\n", try buildTokens(&arena))
+    return 0
+}

@@ -1,0 +1,8 @@
+import "std/io"
+
+func main() !int {
+    greeting := "Hello, \"world\"\n"
+    endsWithNewline := greeting[greeting.len - 1] == '\n'
+    try io.Printf("{} {}\n", greeting.len, endsWithNewline)
+    return 0
+}

@@ -1,0 +1,24 @@
+MACHINE SignClassifier
+VARIABLES n sign
+INVARIANTS
+  inv1: n ∈ ℤ
+  inv2: sign ∈ {"positive", "negative", "zero"}
+EVENTS
+  INITIALISATION
+    begin
+      n := 0
+      sign := "zero"
+    end
+  event classifyPositive
+    when n > 0
+    then sign := "positive"
+    end
+  event classifyNegative
+    when n < 0
+    then sign := "negative"
+    end
+  event classifyZero
+    when n = 0
+    then sign := "zero"
+    end
+END

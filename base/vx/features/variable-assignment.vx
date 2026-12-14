@@ -1,0 +1,11 @@
+fn compute_score() -> i32 {
+  let mut score = 10;
+  score = score + 15;
+  score = 40;
+  return score;
+}
+
+fn main() -> i32 {
+  print(compute_score()); // 40
+  return 0;
+}

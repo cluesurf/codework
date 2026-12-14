@@ -1,0 +1,7 @@
+Chapter: HigherOrder
+
+  apply-twice : (a -> a) -> a -> a
+  apply-twice (fn) (value) =
+    fn (fn value)
+
+  result : Integer = apply-twice (\x -> x + 3) 4

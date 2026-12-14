@@ -1,0 +1,9 @@
+my @items = (3, -1, 4, -2, 5);
+my $sum = 0;
+
+for my $item (@items) {
+    next if $item < 0;
+    $sum = $sum + $item;
+}
+
+say $sum; # 12

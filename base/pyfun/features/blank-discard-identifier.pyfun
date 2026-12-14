@@ -1,0 +1,5 @@
+let pure secondValue pair =
+  let (_, second) = pair
+  second
+
+print (secondValue ("ignored", 42))

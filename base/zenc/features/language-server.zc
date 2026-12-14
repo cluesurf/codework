@@ -1,0 +1,10 @@
+// Served by `zc-lsp` for hover signatures and go-to-definition.
+fn greet(name: string) -> string {
+    return "Hello, {name}!";
+}
+
+fn main() -> int {
+    let message = greet("Ada");
+    println "{message}";
+    return 0;
+}

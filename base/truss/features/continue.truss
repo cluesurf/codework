@@ -1,0 +1,16 @@
+function sumPositives() -> Int64 {
+    let items = [3, -1, 4, -2, 5]
+    let mutable total: Int64 = 0
+    for item in items {
+        if item < 0 {
+            continue
+        }
+        total = total + item
+    }
+    total
+}
+
+function main() -> Int32 {
+    assert(sumPositives() == 12)
+    0
+}

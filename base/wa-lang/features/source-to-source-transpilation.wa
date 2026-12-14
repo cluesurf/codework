@@ -1,0 +1,8 @@
+// Transpile to readable C source with: wa build -target=c
+func greet(name: string) => string {
+    return "Hello, " + name + "!"
+}
+
+func main {
+    println(greet("Ada"))
+}

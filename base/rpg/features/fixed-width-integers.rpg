@@ -1,0 +1,7 @@
+**FREE
+dcl-s small int(3) inz(127);
+dcl-s port uns(5) inz(65535);
+dcl-s counter int(20) inz(1000000000000);
+
+dsply ('Sizes: ' + %char(%size(small)) + ',' + %char(%size(port)) + ',' + %char(%size(counter))); // 1,2,8
+*inlr = *on;

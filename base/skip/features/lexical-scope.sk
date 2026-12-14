@@ -1,0 +1,10 @@
+const base: Int = 10;
+
+fun addBase(x: Int): Int {
+  x + base
+}
+
+fun caller(): Int {
+  base = 100;
+  addBase(5)
+}

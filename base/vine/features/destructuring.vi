@@ -1,0 +1,7 @@
+pub struct* Point(N32, N32);
+
+pub fn unpack_all() -> (N32, N32, String, N32) {
+  let Point(x, y) = Point(3, 4);
+  let (name, score) = ("Ada", 42);
+  (x, y, name, score)
+}

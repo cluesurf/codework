@@ -1,0 +1,8 @@
+module PureText where
+
+// Cryptol provides no clock, filesystem, or environment I/O primitives.
+normalizeChar : [8] -> [8]
+normalizeChar c = if c >= 'a' && c <= 'z' then c - 32 else c
+
+normalizeName : {n} (fin n) => [n][8] -> [n][8]
+normalizeName s = [ normalizeChar c | c <- s ]

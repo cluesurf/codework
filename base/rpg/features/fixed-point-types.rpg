@@ -1,0 +1,12 @@
+**FREE
+dcl-s Money packed(7:2) template;
+dcl-s a like(Money) inz(12.50);
+dcl-s b like(Money) inz(3.75);
+dcl-s unit like(Money) inz(10.00);
+dcl-s sum like(Money);
+dcl-s doubled like(Money);
+
+sum = a + b;
+doubled = unit * 2;
+dsply (%char(sum) + ' ' + %char(doubled)); // 16.25 20.00
+*inlr = *on;

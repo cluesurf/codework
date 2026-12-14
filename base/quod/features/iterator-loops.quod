@@ -1,0 +1,10 @@
+fn totalWordLength() -> int
+  ensures result == 10
+{
+  let words = ["ant", "bear", "cat"]
+  let mut total = 0
+  for word in words {
+    total = total + word.len()
+  }
+  total
+}

@@ -1,0 +1,11 @@
+var items = [3, -1, 4, -2, 5]
+var positiveSum = 0
+
+for value in items {
+  if value < 0 {
+    continue
+  }
+  positiveSum += value
+}
+
+println(positiveSum) // 12

@@ -1,0 +1,8 @@
+addOne(x) = x + 1
+square(x) = x * x
+
+applyAll(<>, v) = v
+applyAll(<f> ^ fs, v) = applyAll(fs, f(v))
+
+ops = <addOne, square>
+result = applyAll(ops, 3)

@@ -1,0 +1,20 @@
+**FREE
+dcl-s probeCount int(10) inz(0);
+dcl-s ok ind;
+dcl-s skipped ind;
+
+ok = safeDivides(0: 10);
+skipped = *on or probeSideEffect();
+dsply (%char(ok) + ' probes=' + %char(probeCount));
+*inlr = *on;
+
+dcl-proc safeDivides;
+  dcl-pi *n ind; divisor int(10) value; dividend int(10) value; end-pi;
+  return divisor <> 0 and %rem(dividend: divisor) = 0;
+end-proc;
+
+dcl-proc probeSideEffect;
+  dcl-pi *n ind; end-pi;
+  probeCount += 1;
+  return *on;
+end-proc;

@@ -1,0 +1,7 @@
+grammar;
+
+// First-class inline regex terminal matching semantic versions like "1.4.2"
+// and rejecting malformed strings such as "v1.4".
+pub SemVer: &'input str = {
+    <version:r"[0-9]+\.[0-9]+\.[0-9]+"> => version,
+};

@@ -1,0 +1,7 @@
+; Effects are explicit in signatures and cannot be called from pure functions
+fn addExact (a : i64, b : i64) -> i64 = a + b
+
+effect(div_zero) fn divideSafe (a : i64, b : i64) -> i64 =
+  if b == 0 then raise DivZero else a / b
+
+effect(div_zero) fn compute () -> i64 = divideSafe(addExact(12, 8), 4)

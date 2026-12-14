@@ -1,0 +1,11 @@
+%use equality/integers.
+
+activeValue : integer =
+  %{
+    outer disabled expression
+    %{ inner disabled expression: 10 + 20 }%
+    still inside the outer block comment
+  }%
+  42.
+
+result : integer = activeValue.

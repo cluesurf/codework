@@ -1,0 +1,6 @@
+def transport-vec :
+  run (n : spec Nat) -> (m : spec Nat) ->
+      (eq : evidence {n == m : Nat}) ->
+      (v : Vec Int n) -> Vec Int m :=
+  fun (n : spec Nat) (m : spec Nat) (eq : evidence {n == m : Nat}) (v : Vec Int n) =>
+    rewrite eq returning Vec Int m in v

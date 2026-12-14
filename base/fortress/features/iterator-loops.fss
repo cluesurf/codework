@@ -1,0 +1,12 @@
+component IteratorLoopDemo
+export Executable
+
+run() = do
+  words: List[\String\] = <| "ant", "bear", "cat" |>
+  var total: ZZ32 = 0
+  for word <- seq(words) do
+    total += |word|
+  end
+  println(total)
+end
+end

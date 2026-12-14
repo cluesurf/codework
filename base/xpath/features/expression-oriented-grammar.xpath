@@ -1,0 +1,6 @@
+let $n := 8,
+    $label := if ($n mod 2 eq 0) then 'even' else 'odd'
+return map {
+  'input': $n,
+  'label': $label
+}

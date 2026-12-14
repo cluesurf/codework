@@ -1,0 +1,12 @@
+my $base = 10;
+
+sub add_base($x) {
+    return $x + $base;
+}
+
+sub run_caller() {
+    my $base = 100;
+    return add_base(5);
+}
+
+say run_caller(); # 15

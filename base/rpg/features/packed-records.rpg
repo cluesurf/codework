@@ -1,0 +1,12 @@
+**FREE
+dcl-ds Header qualified align;
+  tag uns(3);
+  id uns(10);
+end-ds;
+dcl-ds PackedHeader qualified;
+  tag uns(3);
+  id uns(10);
+end-ds;
+
+dsply ('Aligned=' + %char(%size(Header)) + ' Packed=' + %char(%size(PackedHeader)));
+*inlr = *on;

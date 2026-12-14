@@ -1,0 +1,11 @@
+const BASE: i32 = 10;
+
+fn add_base(x: i32) -> i32 {
+    return x + BASE;
+}
+
+fn caller() -> i32 {
+    let base: i32 = 100;
+    let _unused: i32 = base;
+    return add_base(5);
+}

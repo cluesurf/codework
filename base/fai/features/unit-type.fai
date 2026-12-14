@@ -1,0 +1,10 @@
+module Signals
+
+public recordPing : Unit -> Unit
+let recordPing () = ()
+
+public checkUnit : Unit -> Bool
+let checkUnit () =
+  let done = recordPing ()
+  done = ()
+example: checkUnit () = true

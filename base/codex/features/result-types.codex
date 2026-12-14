@@ -1,0 +1,11 @@
+Chapter: Ports
+
+  Result a e =
+    | Ok a
+    | Err e
+
+  parse-port : Text -> Result Integer Text
+  parse-port (text) =
+    when parse-integer text
+      is Just n when n >= 1 and n <= 65535 -> Ok n
+      is _ -> Err ("invalid port: " ++ text)

@@ -1,0 +1,8 @@
+module tuples.middle;
+
+@id("tuples.middle")
+fn middle(triple: (i64, i64, i64)) -> i64 {
+    match triple {
+        (_, y, _) => y,
+    }
+}

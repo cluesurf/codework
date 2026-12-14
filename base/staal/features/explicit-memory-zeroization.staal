@@ -1,0 +1,10 @@
+// Secret values live in runtime-managed buffers that never enter logs or journals
+// and are explicitly zeroized on drop without dead-store elimination
+fn send_authenticated(
+    key_buf: Secret,
+    http: cap net.http.post(only: ["https://api.example.com/tag"]),
+) -> Int {
+    let auth = header("X-Key", key_buf)
+    let response = http.post("https://api.example.com/tag", "{}", [auth])
+    return response.status
+}

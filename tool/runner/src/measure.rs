@@ -651,9 +651,9 @@ pub fn execute_command(
     })
 }
 
-pub fn probe_toolchain(version_command: &[String]) -> Option<String> {
+pub fn probe_toolchain(version_command: &[String], allow_nonzero: bool) -> Option<String> {
     let output = execute_command(version_command, None, Some(10_000), true).ok()?;
-    if output.timed_out || output.sample.exit_code != 0 {
+    if output.timed_out {
         return None;
     }
     let first_line = output
@@ -661,9 +661,14 @@ pub fn probe_toolchain(version_command: &[String]) -> Option<String> {
         .lines()
         .chain(output.stderr.lines())
         .map(str::trim)
-        .find(|line| !line.is_empty())
-        .unwrap_or("installed");
-    Some(first_line.to_string())
+        .find(|line| !line.is_empty());
+    if output.sample.exit_code != 0 {
+        if !allow_nonzero || matches!(output.sample.exit_code, 126 | 127) {
+            return None;
+        }
+        return first_line.map(str::to_string);
+    }
+    Some(first_line.unwrap_or("installed").to_string())
 }
 
 fn summarize_samples(samples: &[RunSample]) -> SummaryStatistics {

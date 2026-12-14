@@ -1,0 +1,6 @@
+%!PS
+/addOne { 1 add } def
+/square { dup mul } def
+/ops [ /addOne load /square load ] def
+
+3 ops { exec } forall =

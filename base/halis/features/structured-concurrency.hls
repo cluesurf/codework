@@ -1,0 +1,18 @@
+import "std.conc"
+import "std.result"
+
+fn compute_group() -> int uses Conc {
+    let ch: chan[int] = chan_new(2)
+    let tx1: chan[int] = ch.clone()
+    let tx2: chan[int] = ch.clone()
+    let t1: TaskHandle = task_spawn(fn() -> void uses Conc { chan_send(tx1, 2 * 21) })
+    let t2: TaskHandle = task_spawn(fn() -> void uses Conc { chan_send(tx2, 1 + 1) })
+    task_join(t1)
+    task_join(t2)
+    return result_unwrap(chan_recv(ch)) + result_unwrap(chan_recv(ch))
+}
+
+fn main() -> int uses IO, Conc {
+    println(compute_group().to_str())
+    return 0
+}

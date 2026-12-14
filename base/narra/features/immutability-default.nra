@@ -1,0 +1,7 @@
+export function updateCounter(): (int, int) {
+  const base = 10
+  const next = base + 5
+  let counter = 0
+  counter = counter + 2
+  return (next, counter) // (15, 2)
+}

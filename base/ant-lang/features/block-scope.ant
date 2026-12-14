@@ -1,0 +1,11 @@
+func checkBlockShadow(): (int, int) {
+  var total = 10
+  var innerTotal = 0
+  {
+    var total = 25
+    innerTotal = total
+  }
+  (innerTotal, total)
+}
+
+println(checkBlockShadow()) // (25, 10)

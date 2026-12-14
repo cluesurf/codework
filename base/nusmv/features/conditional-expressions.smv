@@ -1,0 +1,7 @@
+MODULE main
+VAR
+  temp : -10..45;
+DEFINE
+  tier := temp >= 30 ? hot : (temp >= 15 ? mild : cold);
+INIT temp = 22;
+INVARSPEC temp = 22 -> tier = mild

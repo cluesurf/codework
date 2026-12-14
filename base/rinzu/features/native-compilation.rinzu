@@ -1,0 +1,11 @@
+// Compile to a standalone native AOT binary via Cranelift:
+// rinzu build main.rinzu --output hello
+import rinzu.stdio as stdio;
+
+fn main() {
+    try {
+        stdio.writeLine("Hello, Ada!");
+    } catch problems {
+        panic("write failed");
+    }
+}

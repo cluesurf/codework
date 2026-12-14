@@ -1,0 +1,11 @@
+function addTenLocally(amount: int): int {
+  let copy = amount
+  copy = copy + 10
+  return copy
+}
+
+export function demoByValue(): (int, int) {
+  const price = 50
+  const updated = addTenLocally(price)
+  return (updated, price) // (60, 50)
+}

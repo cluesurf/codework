@@ -1,0 +1,10 @@
+{% set base = 10 %}
+{% set inputs = [5] %}
+
+{% macro runWithShadow(values, outerBase) %}
+  {% set base = 100 %}
+  {{- values|map(x => x + outerBase)|first -}}
+{% endmacro %}
+
+{% set directResult = inputs|map(x => x + base)|first %}
+{{ directResult }} / {{ _self.runWithShadow(inputs, base) }}

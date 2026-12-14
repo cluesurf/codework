@@ -1,0 +1,12 @@
+/// Doubles an integer value.
+///
+/// Parameter `n`: input integer to scale.
+/// Returns: `2 * n`.
+public fun double(n: Int): Int {
+    n * 2
+}
+
+fun main(_args: List<String>) {
+    assert(double(6) == 12)
+    println(double(6).string())
+}

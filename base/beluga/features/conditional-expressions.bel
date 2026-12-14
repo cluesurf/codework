@@ -1,0 +1,17 @@
+inductive TempRange : ctype =
+  | Above30 : TempRange
+  | Above15 : TempRange
+  | Below15 : TempRange;
+
+inductive Tier : ctype =
+  | Hot : Tier
+  | Mild : Tier
+  | Cold : Tier;
+
+rec classify_tier : TempRange -> Tier =
+fn temp =>
+  let tier = case temp of
+    | Above30 => Hot
+    | Above15 => Mild
+    | Below15 => Cold
+  in tier;

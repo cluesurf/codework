@@ -1,0 +1,10 @@
+fn read_at(nums: &[i32; 3], index: usize) -> i32 {
+  return nums[index];
+}
+
+fn main() -> i32 {
+  let nums = [10, 20, 30];
+  print(read_at(&nums, 2)); // 30
+  // read_at(&nums, 5); // traps with index-out-of-bounds error
+  return 0;
+}

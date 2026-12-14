@@ -1,0 +1,13 @@
+module verify.preconditions;
+
+fn safe_div(a: Int, b: Int) -> Int requires b != 0 {
+    a / b
+}
+
+fn guarded_div(a: Int, b: Int) -> Int {
+    if b != 0 {
+        safe_div(a, b)
+    } else {
+        0
+    }
+}

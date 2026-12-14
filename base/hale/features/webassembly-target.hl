@@ -1,0 +1,6 @@
+// Compile to WebAssembly via: hale build --target wasm32 add.hl -o add.wasm
+
+@export("add")
+fn add(a: Int32, b: Int32) -> Int32 {
+    return a + b;
+}

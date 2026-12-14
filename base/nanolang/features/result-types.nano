@@ -1,0 +1,14 @@
+fn parsePort(text: string) -> Result<int, string> {
+  let parsed: Result<int, string> = (string_to_int text)
+  return match parsed {
+    Ok(port) if (and (>= port 1) (<= port 65535)) => (Ok port),
+    Ok(_) => (Err "port out of range"),
+    Err(msg) => (Err msg)
+  }
+}
+
+shadow parsePort {
+  assert (== (parsePort "8080") (Ok 8080))
+  assert (is_err (parsePort "0"))
+  assert (is_err (parsePort "abc"))
+}

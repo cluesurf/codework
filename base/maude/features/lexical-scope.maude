@@ -1,0 +1,18 @@
+fmod OUTER-SCOPE is
+  protecting INT .
+  op base : -> Int .
+  op addBase : Int -> Int .
+  var X : Int .
+  eq base = 10 .
+  eq addBase(X) = X + base .
+endfm
+
+fmod CALLER-SCOPE is
+  protecting OUTER-SCOPE * (op base to outerBase) .
+  op base : -> Int .
+  op runCaller : -> Int .
+  eq base = 100 .
+  eq runCaller = addBase(5) .
+endfm
+
+red runCaller .

@@ -1,0 +1,13 @@
+class FunctionPipeline
+    def addOne(x as int) as int is shared
+        return x + 1
+
+    def square(x as int) as int is shared
+        return x * x
+
+    test
+        ops as List<of Func<of int, int>> = [ref .addOne, ref .square]
+        value = 3
+        for op in ops
+            value = op(value)
+        assert value == 16

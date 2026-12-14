@@ -1,0 +1,8 @@
+function main() -> Int32 {
+    let isReady: Bool = true
+    let hasError: Bool = false
+    assert(isReady && !hasError)
+    assert(!(!isReady || hasError))
+    // if 1 { } // compile error: condition must have type Bool, not Int64
+    0
+}

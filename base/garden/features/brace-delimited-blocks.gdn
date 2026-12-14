@@ -1,0 +1,15 @@
+fun clamp(value: Int, low: Int, high: Int): Int {
+    if value < low {
+        low
+    } else if value > high {
+        high
+    } else {
+        value
+    }
+}
+
+fun main(_args: List<String>) {
+    println(clamp(15, 0, 10).string())
+    println(clamp(-3, 0, 10).string())
+    println(clamp(7, 0, 10).string())
+}

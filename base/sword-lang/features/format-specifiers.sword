@@ -1,0 +1,13 @@
+import "std/fmt"
+import "std/io"
+import "std/mem"
+
+func main() !int {
+    mut backing := [128]u8{}
+    mut arena := mem.NewArena(backing[..])
+    label := "pi"
+    value := 3.14159
+    row := try fmt.Sprintf(&arena, "{<6} {.2}", label, value)
+    try io.Printf("{}\n", row)
+    return 0
+}

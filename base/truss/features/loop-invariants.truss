@@ -1,0 +1,15 @@
+function sumUpTo(n: UInt64) -> UInt64
+    ensures result == n * (n - 1) / 2
+    terminates
+{
+    let mutable i: UInt64 = 0
+    let mutable total: UInt64 = 0
+    while i < n
+        invariant i <= n and total == i * (i - 1) / 2
+        decreases n - i
+    {
+        total = total + i
+        i = i + 1
+    }
+    total
+}

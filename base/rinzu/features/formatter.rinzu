@@ -1,0 +1,9 @@
+// Formatted deterministically into canonical style via `rinzu fmt`
+fn greet(name: String) -> String {
+    let trimmed = name.trim();
+    return f"Hello, {trimmed}!";
+}
+
+fn main() {
+    assert(greet(" Ada ") == "Hello, Ada!");
+}

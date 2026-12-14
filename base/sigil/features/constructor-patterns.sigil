@@ -1,0 +1,16 @@
+enum Shape {
+  Circle(Float),
+  Rect(Float, Float),
+}
+
+fn area(shape: Shape) -> Float
+  intent "Destructure tagged constructors to unpack payload fields"
+  requires none
+  ensures result >= 0.0
+  effects none
+{
+  match shape {
+    Shape::Circle(r) => return 3.1415925 * r * r,
+    Shape::Rect(w, h) => return w * h,
+  }
+}

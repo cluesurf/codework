@@ -1,0 +1,5 @@
+allowedRoles = { "admin", "editor", "viewer" }
+
+isAllowedRole(role) = member(role, allowedRoles)
+
+checks = (isAllowedRole("editor"), isAllowedRole("guest"))

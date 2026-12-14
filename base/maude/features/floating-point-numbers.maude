@@ -1,0 +1,11 @@
+fmod FLOAT-MATH is
+  protecting FLOAT .
+  op circleArea : Float -> Float .
+  var R : Float .
+  eq circleArea(R) = 3.141592653589793 * R * R .
+endfm
+
+red circleArea(2.5) .
+red 1.0 / 0.0 .
+red 0.0 / 0.0 .
+red (0.0 / 0.0) =/= (0.0 / 0.0) .

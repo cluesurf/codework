@@ -1,0 +1,18 @@
+module Immutability exposing (base, next, counterSteps)
+
+base : Int
+base =
+    10
+
+next : Int
+next =
+    base + 5
+
+-- All Gren bindings are immutable; updates produce new values.
+counterSteps : { start : Int, afterTwo : Int }
+counterSteps =
+    let
+        step1 = 0 + 1
+        step2 = step1 + 1
+    in
+    { start = 0, afterTwo = step2 }

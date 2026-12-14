@@ -1,0 +1,14 @@
+; Result represents explicit Success or Error outcomes without exceptions
+(defn parse-port [text]
+  (match (Int.from-string text)
+    (Maybe.Just n)
+      (if (and (>= n 1) (<= n 65535))
+        (Result.Success n)
+        (Result.Error @"port out of range"))
+    (Maybe.Nothing)
+      (Result.Error @"invalid integer")))
+
+(defn main []
+  (IO.println &(Result.str &(parse-port "8080")))
+  (IO.println &(Result.str &(parse-port "0")))
+  (IO.println &(Result.str &(parse-port "abc"))))

@@ -1,0 +1,13 @@
+fn classifyScore(score: int) -> string
+  ensures score == 100 ==> result == "perfect"
+  ensures 80 <= score <= 99 ==> result == "strong"
+  ensures 60 <= score <= 79 ==> result == "passing"
+  ensures score < 60 || score > 100 ==> result == "retry"
+{
+  match score {
+    100 => "perfect",
+    80..=99 => "strong",
+    60..=79 => "passing",
+    _ => "retry"
+  }
+}

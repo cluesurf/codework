@@ -1,0 +1,5 @@
+def compute-net-total : run (gross-amount : Int) -> (discount-amount : Int) -> Int :=
+  fun (gross-amount : Int) (discount-amount : Int) =>
+    gross-amount - discount-amount
+
+def net-check : evidence {compute-net-total 100 15 == 85 : Int} := refl

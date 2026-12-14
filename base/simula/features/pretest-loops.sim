@@ -1,0 +1,14 @@
+Begin
+   Integer Procedure Halvings(N); Value N; Integer N;
+   Begin
+      Integer Count;
+      Count := 0;
+      While N > 1 Do Begin
+         N := N // 2;
+         Count := Count + 1;
+      End;
+      Halvings := Count;
+   End;
+
+   OutInt(Halvings(1), 0); OutText(" "); OutInt(Halvings(8), 0); OutImage;
+End;

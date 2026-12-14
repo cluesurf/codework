@@ -1,0 +1,8 @@
+module Math where
+
+square : Integer -> Integer
+square x = x * x
+
+submodule Test where
+  property squareNonNegative (x : Integer) = square x >= 0
+  property squareFive = square 5 == 25

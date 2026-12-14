@@ -1,0 +1,9 @@
+module RecordUpdate where
+
+type Profile = { name : [3][8], role : [6][8], active : Bit }
+
+profile : Profile
+profile = { name = "Ada", role = "member", active = True }
+
+promoted : Profile
+promoted = { profile | role = "admin " }

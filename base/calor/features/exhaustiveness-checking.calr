@@ -1,0 +1,13 @@
+module Exhaustive
+  enum TrafficLight
+    Red
+    Yellow
+    Green
+
+  func NextLight public (TrafficLight:light) -> TrafficLight
+    !
+    // Omitting any variant is a compile-time exhaustiveness error
+    match light
+      case TrafficLight.Red => return TrafficLight.Green
+      case TrafficLight.Green => return TrafficLight.Yellow
+      case TrafficLight.Yellow => return TrafficLight.Red

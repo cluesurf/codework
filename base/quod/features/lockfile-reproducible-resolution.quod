@@ -1,0 +1,9 @@
+// Declared dependency: helper-lib = "^1.0", sealed in contracts.lock
+// Verified with: quod build --locked
+import helper_lib
+
+fn checkedDouble(x: int) -> int
+  ensures result == x * 2
+{
+  helper_lib::scale(x, 2)
+}

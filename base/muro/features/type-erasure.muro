@@ -1,0 +1,8 @@
+data Box (A : spec Type) : spec Type :=
+  | box (value : A) : Box A
+
+def int-box : run (Box Int) := box 1
+def str-box : run (Box String) := box "a"
+
+-- The `spec Type` parameter A is erased in emitted target modules,
+-- so Box Int and Box String share the same runtime container representation.

@@ -1,0 +1,5 @@
+$temp: 22
+$tier: if($temp >= 30, "hot", if($temp >= 15, "mild", "cold"))
+
+.weather
+  --tier: #{$tier}

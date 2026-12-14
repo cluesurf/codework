@@ -1,0 +1,9 @@
+datatype Signal = Ping
+channel ch : Signal
+channel sent, received
+
+-- Unbuffered synchronous rendezvous between sender and receiver
+SENDER = ch!Ping -> sent -> SKIP
+RECEIVER = ch?msg -> received -> SKIP
+
+RENDEZVOUS = SENDER [| {| ch |} |] RECEIVER

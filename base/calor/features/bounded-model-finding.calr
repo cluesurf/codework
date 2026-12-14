@@ -1,0 +1,12 @@
+module GraphCheck
+  // Z3 bounded check finds a cyclic witness violating acyclicity within 4 nodes
+  func AssertAcyclic4 public (int[]:next | (#.Length == 4)) -> bool
+    !
+    for i in 0..3
+      let n1 = next[i]
+      let n2 = next[n1]
+      let n3 = next[n2]
+      let n4 = next[n3]
+      if n1 == i || n2 == i || n3 == i || n4 == i
+        return false
+    return true

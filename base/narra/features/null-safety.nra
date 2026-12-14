@@ -1,0 +1,16 @@
+export function findCity(code: string): Option<string> {
+  if (code == "BKY") {
+    return Option.Some("Berkeley")
+  }
+  return Option.None
+}
+
+export function resolveCity(code: string): string {
+  return match (findCity(code)) {
+    Option.Some(name) => name
+    Option.None => "unknown"
+  }
+}
+
+const found = resolveCity("BKY")   // "Berkeley"
+const missing = resolveCity("ZZZ") // "unknown"

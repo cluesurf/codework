@@ -1,0 +1,11 @@
+function firstEven(nums: &Slice<Int64>) -> Int64
+    terminates
+    effects { read(nums) }
+{
+    for n in nums {
+        if n % 2 == 0 {
+            return n
+        }
+    }
+    -1
+}

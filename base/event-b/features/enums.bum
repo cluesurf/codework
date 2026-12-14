@@ -1,0 +1,11 @@
+CONTEXT TrafficControl
+SETS TrafficLight
+CONSTANTS Red Yellow Green nextLight
+AXIOMS
+  axm1: partition(TrafficLight, {Red}, {Yellow}, {Green})
+  axm2: nextLight = { Red ↦ Green, Green ↦ Yellow, Yellow ↦ Red }
+THEOREMS
+  thm1: nextLight(Red) = Green
+  thm2: nextLight(Green) = Yellow
+  thm3: nextLight(Yellow) = Red
+END

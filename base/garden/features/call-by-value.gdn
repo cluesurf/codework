@@ -1,0 +1,12 @@
+fun add_ten_locally(amount: Int): Int {
+    amount = amount + 10
+    amount
+}
+
+fun main(_args: List<String>) {
+    let price = 50
+    let updated = add_ten_locally(price)
+    assert(updated == 60)
+    assert(price == 50)
+    println(updated.string() ^ ", " ^ price.string())
+}

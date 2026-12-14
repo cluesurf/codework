@@ -1,0 +1,9 @@
+export struct Book {
+  title: string
+  pages: int
+}
+
+export function formatBook(): string {
+  const book = Book { title: "SICP", pages: 657 }
+  return `${book.title} (${book.pages} pages)` // "SICP (657 pages)"
+}

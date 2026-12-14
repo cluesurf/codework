@@ -1,0 +1,11 @@
+fn read_at(nums: List<Int, 3>, index: Int) -> Int {
+    return nums[index]
+}
+
+fn main() -> (Int, Bool) {
+    let nums: List<Int, 3> = [10, 20, 30]
+    let valid = read_at(nums, 2)
+    // Out-of-bounds access traps with a `value` failure caught by `try`
+    let oob = try read_at(nums, 5)
+    return (valid, oob.ok)
+}

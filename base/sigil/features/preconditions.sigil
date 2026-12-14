@@ -1,0 +1,20 @@
+fn safe_div(a: Int, b: Int) -> Int
+  intent "Divide a by non-zero divisor b enforced by precondition"
+  requires b != 0
+  ensures none
+  effects none
+{
+  return a / b;
+}
+
+fn checked_call(a: Int, b: Int) -> Int
+  intent "Establish b != 0 before calling safe_div"
+  requires none
+  ensures none
+  effects none
+{
+  if b != 0 {
+    return safe_div(a, b);
+  }
+  return 0;
+}

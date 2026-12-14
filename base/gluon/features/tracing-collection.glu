@@ -1,0 +1,18 @@
+let { Reference, ref, (<-) } = import! std.reference
+let { Option } = import! std.option
+
+type Node = { label : String, next : Reference (Option Node) }
+
+let make_node label next = { label, next = ref next }
+
+let tail = make_node "tail" None
+let middle = make_node "middle" (Some tail)
+let head = make_node "head" (Some middle)
+
+let build_orphan_cycle _ : () -> () =
+    let orphan_a = make_node "orphanA" None
+    let orphan_b = make_node "orphanB" (Some orphan_a)
+    orphan_a.next <- Some orphan_b
+
+build_orphan_cycle ()
+head.label

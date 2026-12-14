@@ -1,0 +1,8 @@
+fun http_label(code: Int): String {
+  code match {
+  | 200 -> "ok"
+  | 404 -> "not found"
+  | 500 -> "server error"
+  | _ -> "other"
+  }
+}

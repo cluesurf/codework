@@ -1,0 +1,11 @@
+CONTEXT BoundedGraph
+SETS Node
+CONSTANTS next
+AXIOMS
+  axm1: finite(Node)
+  axm2: card(Node) ≤ 4
+  axm3: next ∈ Node ↔ Node
+THEOREMS
+  // Bounded checker searches finite models up to 4 nodes for a cycle witness
+  thm1: ∀ n · n ∈ Node ⇒ (n ↦ n) ∉ closure1(next)
+END

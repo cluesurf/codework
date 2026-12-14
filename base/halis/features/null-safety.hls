@@ -1,0 +1,21 @@
+import "std.option"
+
+fn find_city(code: str) -> Option[str] {
+    if code == "BKY" {
+        return Option.Some("Berkeley")
+    }
+    return Option.None
+}
+
+fn resolve_city(code: str) -> str {
+    return match find_city(code) {
+        Some(name) => name,
+        None => "unknown"
+    }
+}
+
+fn main() -> int uses IO {
+    println(resolve_city("BKY"))
+    println(resolve_city("ZZZ"))
+    return 0
+}

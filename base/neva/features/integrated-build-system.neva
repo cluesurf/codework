@@ -1,0 +1,14 @@
+// Package manifest neva.yml targets greet-cli; compile via `neva build -o greet-cli .`.
+import {
+	fmt
+	runtime
+}
+
+def Main(start any) (stop any) {
+	println fmt.Println
+	panic runtime.Panic
+	---
+	:start -> 'greet-cli ready' -> println:data
+	println:res -> :stop
+	println:err -> panic
+}

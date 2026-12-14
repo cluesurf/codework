@@ -1,0 +1,24 @@
+package demo;
+
+public class PortCheck {
+    public static class PortError extends Exception {
+        public PortError(String msg) { super(msg); }
+    }
+
+    public static int parsePort(String raw) throws PortError {
+        try {
+            return Integer.parseInt(raw);
+        } catch (NumberFormatException err) {
+            throw new PortError("not a number: " + raw);
+        }
+    }
+
+    public static int checkPrivileged(int port) throws PortError {
+        if (port < 1024) { throw new PortError("privileged port"); }
+        return port;
+    }
+
+    public static int resolvePort(String raw) throws PortError {
+        return checkPrivileged(parsePort(raw));
+    }
+}

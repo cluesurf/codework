@@ -1,0 +1,6 @@
+# Statically linked executable: ris build --release --static hello.ri -o hello
+pub def greeting() -> String
+  "Hello, Ada!"
+end
+
+puts greeting()

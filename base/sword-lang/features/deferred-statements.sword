@@ -1,0 +1,20 @@
+import "std/collections"
+import "std/io"
+import "std/mem"
+
+func runWithTrace(mut trace *collections.List[string]) !void {
+    try trace.Push("open")
+    defer {
+        _ = trace.Push("close")
+    }
+    try trace.Push("work")
+}
+
+func main() !int {
+    mut sys := mem.NewSystem()
+    mut trace := collections.NewList[string](&sys)
+    defer trace.Deinit()
+    try runWithTrace(&trace)
+    try io.Printf("{} {} {}\n", trace.Get(0), trace.Get(1), trace.Get(2))
+    return 0
+}

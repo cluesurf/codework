@@ -1,0 +1,9 @@
+pub struct* Book({
+  title: String,
+  pages: N32,
+});
+
+pub fn book_summary() -> String {
+  let book = Book({ title: "SICP", pages: 657 });
+  "{book.title} ({book.pages} pages)"
+}

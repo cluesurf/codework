@@ -1,0 +1,14 @@
+enum TrafficLight {
+    Red,
+    Yellow,
+    Green,
+}
+
+fn next_light(light: TrafficLight) -> TrafficLight effect(pure) {
+    // Omitting any TrafficLight variant is rejected at compile time
+    match light {
+        TrafficLight.Red() => return TrafficLight.Green(),
+        TrafficLight.Green() => return TrafficLight.Yellow(),
+        TrafficLight.Yellow() => return TrafficLight.Red(),
+    }
+}

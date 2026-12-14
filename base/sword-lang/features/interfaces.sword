@@ -1,0 +1,27 @@
+import "std/fmt"
+import "std/io"
+import "std/mem"
+
+interface Greeter {
+    Greet(name string) string
+}
+
+struct FriendlyGreeter {
+    alloc *mem.Allocator
+}
+
+func (g *FriendlyGreeter) Greet(name string) string {
+    return fmt.Sprintf(g.alloc, "Hello, {}!", name) orelse "Hello!"
+}
+
+func welcome(g Greeter) string {
+    return g.Greet("Ada")
+}
+
+func main() !int {
+    mut backing := [128]u8{}
+    mut arena := mem.NewArena(backing[..])
+    mut friendly := FriendlyGreeter{alloc: &arena}
+    try io.Printf("{}\n", welcome(&friendly))
+    return 0
+}

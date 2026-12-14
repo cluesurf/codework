@@ -1,0 +1,11 @@
+pub fn firstOrDefault[T](items: List[T], fallback: T) -> T =
+  match items {
+    [head, ..] -> head
+    [] -> fallback
+  }
+
+pub fn main() -> Unit !io = {
+  let n = firstOrDefault([10, 20], 0)
+  let s = firstOrDefault([], "none")
+  println("${n}, ${s}")
+}

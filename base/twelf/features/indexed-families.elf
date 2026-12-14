@@ -1,0 +1,11 @@
+nat : type.
+z : nat.
+s : nat -> nat.
+
+even : nat -> type.
+evZero : even z.
+evStep : even N -> even (s (s N)).
+
+% Construct a witness for even 4; even 3 has no valid derivation.
+four : nat = s (s (s (s z))).
+evenFour : even four = evStep (evStep evZero).

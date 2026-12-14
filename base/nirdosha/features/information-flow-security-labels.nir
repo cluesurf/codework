@@ -1,0 +1,17 @@
+struct VaultRecord {
+    pin: i64 requires(role: "secret"),
+    public_log: i64,
+}
+
+fn combine_secret(caller: RoleView, pin: i64, offset: i64) -> i64
+    effect(pure)
+    requires(role: "secret")
+{
+    return pin + offset
+}
+
+// Passing secret-labeled pin into a public sink without explicit declassification fails statically.
+fn main() {
+    let record: VaultRecord = VaultRecord(4242, 0)
+    print(record.public_log)
+}

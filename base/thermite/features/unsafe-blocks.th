@@ -1,0 +1,19 @@
+fn read_unchecked(items: &[i32; 3], index: usize) -> i32
+  req index < 3
+  ens result == items[index]
+  fx  pure
+{
+  // Dereferencing a raw pointer outside `unsafe` is rejected by the compiler.
+  unsafe {
+    *items.as_ptr().add(index)
+  }
+}
+
+fn demo() -> i32
+  req true
+  ens result == 20
+  fx  pure
+{
+  let nums: [i32; 3] = [10, 20, 30];
+  read_unchecked(&nums, 1)
+}

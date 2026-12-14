@@ -1,0 +1,10 @@
+// Manifest osprey.toml: [package] name = "hello-demo", version = "0.1.0"
+// Build with: osprey build
+package hello_demo
+
+fn greeting() -> string = "hello-demo ready"
+
+fn main() -> int {
+    expect(greeting(), "hello-demo ready")
+    0
+}

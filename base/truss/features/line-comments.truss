@@ -1,0 +1,7 @@
+// Double the supplied integer value.
+function doubleValue(n: Int64) -> Int64
+    ensures result == 2 * n
+    terminates
+{
+    2 * n // Multiply by 2 to produce the doubled result
+}

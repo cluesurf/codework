@@ -1,0 +1,13 @@
+struct FixedVec<T, const N: usize> {
+  data: [T; N],
+}
+
+fn head<T, const N: usize>(vec: &FixedVec<T, N>) -> T requires N > 0 {
+  return vec.data[0];
+}
+
+fn main() -> i32 {
+  let coords = FixedVec<i32, 3> { data: [7, 8, 9] };
+  print(head(&coords)); // 7
+  return 0;
+}

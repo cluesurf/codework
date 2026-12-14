@@ -1,0 +1,9 @@
+fn inspect_offsets() -> (i32, isize) {
+    let values: [i32; 4] = [10, 20, 30, 40];
+    let ptr: *const i32 = &values[0] as *const i32;
+    unsafe {
+        let third: i32 = *(ptr + 2);
+        let span: isize = (ptr + 3) - ptr;
+        return (third, span);
+    }
+}

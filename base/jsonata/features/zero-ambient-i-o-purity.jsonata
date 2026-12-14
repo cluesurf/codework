@@ -1,0 +1,7 @@
+(
+  /* JSONata provides zero filesystem, clock-mutation, or environment I/O primitives */
+  $normalize_name := function($s) {
+    $s ~> $trim() ~> $lowercase()
+  };
+  $normalize_name(" Ada ")
+)

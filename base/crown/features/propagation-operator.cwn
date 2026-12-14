@@ -1,0 +1,17 @@
+module lookup {
+    fn find_user(id: i64) -> Result<Text, Text> {
+        if id == 1 { return Ok("ada") }
+        return Err("unknown user")
+    }
+
+    fn find_email(name: Text) -> Result<Text, Text> {
+        if name == "ada" { return Ok("ada@example.org") }
+        return Err("missing email")
+    }
+
+    pub fn user_email(id: i64) -> Result<Text, Text> {
+        let user = find_user(id)?
+        let email = find_email(user)?
+        return Ok(email)
+    }
+}

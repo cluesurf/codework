@@ -1,0 +1,6 @@
+type Point = Point(Int, Int)
+
+fn main() : Unit =
+  let Point(x, y) = Point(3, 4)
+  let (name, score) = ("Ada", 42)
+  println("{show_int(x)}, {show_int(y)}, {name}, {show_int(score)}")

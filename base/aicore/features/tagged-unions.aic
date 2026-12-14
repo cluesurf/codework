@@ -1,0 +1,13 @@
+module data.tagged_unions;
+
+enum Shape {
+    Circle(Float),
+    Rect(Float, Float),
+}
+
+fn area(shape: Shape) -> Float {
+    match shape {
+        Shape::Circle(radius) => 3.141592653589793 * radius * radius,
+        Shape::Rect(width, height) => width * height,
+    }
+}

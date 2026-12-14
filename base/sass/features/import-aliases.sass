@@ -1,0 +1,6 @@
+@use 'json-parser' as parse-json
+@use 'toml-parser' as parse-toml
+
+.loader
+  --json: #{parse-json.parse('{"ok":true}')}
+  --toml: #{parse-toml.parse('ok = true')}

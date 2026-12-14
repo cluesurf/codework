@@ -1,0 +1,6 @@
+let $ports := map {
+  'http': 80,
+  'https': 443,
+  'ssh': 22
+}
+return $ports('https')

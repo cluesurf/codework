@@ -1,0 +1,7 @@
+; Functional record update copies unchanged fields while keeping original intact
+type Profile = { name : Arr u8 _, role : Arr u8 _, active : bool }
+
+fn promote () -> (Profile, Profile) =
+  let original = Profile { name = "Ada", role = "member", active = true } in
+  let promoted = { original with role = "admin" } in
+  (original, promoted)

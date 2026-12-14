@@ -1,0 +1,15 @@
+fmod RUNTIME-EVAL is
+  protecting META-LEVEL .
+  protecting LEXICAL .
+  op evalInt : String -> Int .
+  var S : String .
+  eq evalInt(S) =
+    downTerm(
+      getTerm(
+        metaReduce(
+          upModule('INT, false),
+          getTerm(metaParse(upModule('INT, false), tokenize(S), 'Int)))),
+      0) .
+endfm
+
+red evalInt("6 * 7") .

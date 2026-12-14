@@ -1,0 +1,15 @@
+union Shape {
+  Circle { r: float },
+  Rect { w: float, h: float }
+}
+
+fn area(shape: Shape) -> float {
+  return match shape {
+    Circle(c) => (* (* 3.14159265 c.r) c.r),
+    Rect(rect) => (* rect.w rect.h)
+  }
+}
+
+shadow area {
+  assert (== (area (Rect { w: 5.0, h: 2.0 })) 10.0)
+}

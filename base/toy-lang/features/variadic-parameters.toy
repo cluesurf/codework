@@ -1,0 +1,9 @@
+fn sumAll(...values) {
+    var total: int = 0;
+    for (var i = 0; i < values.length(); i++) {
+        total += values[i];
+    }
+    return total;
+}
+
+print sumAll(1, 2, 3, 4);

@@ -1,0 +1,12 @@
+# Untagged union type narrowed safely across each branch
+def format_id(id: Int64 | String) -> String
+  case id
+  when Int64
+    "##{id}"
+  when String
+    "@#{id}"
+  end
+end
+
+puts format_id(42)
+puts format_id("ada")

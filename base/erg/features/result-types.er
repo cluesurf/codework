@@ -1,0 +1,10 @@
+parse_port(text: Str): Int or Error =
+    port = Int.try_from(text)?
+    if 1 <= port and port <= 65535:
+        port
+    else:
+        Error.new "port out of range"
+
+assert parse_port("8080") == 8080
+assert parse_port("0") in Error
+assert parse_port("abc") in Error

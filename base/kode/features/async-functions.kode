@@ -1,0 +1,10 @@
+async fn resolveName(name: string) -> string {
+    return name
+}
+
+async fn fetchGreeting(name: string) -> string {
+    resolved = await resolveName(name)
+    return "Hello, ${resolved}!"
+}
+
+print(await fetchGreeting("Ada"))

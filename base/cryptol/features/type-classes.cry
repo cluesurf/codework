@@ -1,0 +1,20 @@
+interface module Printable where
+  type T
+  render : T -> [5][8]
+
+module BoolPrintable : Printable where
+  type T = Bit
+  render b = if b then "true " else "false"
+
+module IntPrintable : Printable where
+  type T = Integer
+  render n = if n == 0 then "zero " else "int  "
+
+module PairFormat where
+  import interface Printable
+  formatPair : T -> T -> [12][8]
+  formatPair a b = render a # ", " # render b
+
+// Built-in Cryptol type classes (Eq, Cmp, Ring) constrain polymorphic functions directly:
+maxOf : {a} (Cmp a) => a -> a -> a
+maxOf x y = if x >= y then x else y

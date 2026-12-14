@@ -1,0 +1,15 @@
+component FirstClassDemo
+export Executable
+
+addOne(x: ZZ32): ZZ32 = x + 1
+square(x: ZZ32): ZZ32 = x * x
+
+run() = do
+  ops: List[\ZZ32 -> ZZ32\] = <| addOne, square |>
+  var acc: ZZ32 = 3
+  for f <- seq(ops) do
+    acc := f(acc)
+  end
+  println(acc)
+end
+end

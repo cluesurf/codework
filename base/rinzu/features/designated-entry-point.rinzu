@@ -1,0 +1,10 @@
+import rinzu.stdio as stdio;
+
+fn main() -> Int {
+    try {
+        stdio.writeLine("ready");
+    } catch problems {
+        return 1;
+    }
+    return 0;
+}

@@ -1,0 +1,11 @@
+module unit_demo version "1.0.0";
+
+function recordPing() returns Void {
+    print("ping");
+}
+
+entry function main() returns Int {
+    let done: Void = recordPing();
+    assert(done == ());
+    return 0;
+}

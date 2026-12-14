@@ -1,0 +1,13 @@
+module moves version "1.0.0";
+
+function consume(text: String) returns Int {
+    return text.length();
+}
+
+entry function main() returns Int {
+    let buffer: String = "owned-buffer";
+    let size: Int = consume(buffer);
+    // Reading `buffer` after move is rejected by ownership checks.
+    print(size);
+    return 0;
+}

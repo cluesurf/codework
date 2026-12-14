@@ -1,0 +1,19 @@
+MACHINE SafeDivision
+VARIABLES result
+INVARIANTS
+  inv1: result ∈ ℤ
+EVENTS
+  INITIALISATION
+    begin
+      result := 0
+    end
+  event safe_div
+    any a b
+    where
+      grd1: a ∈ ℤ
+      grd2: b ∈ ℤ
+      grd3: b ≠ 0
+    then
+      result := a / b
+    end
+END

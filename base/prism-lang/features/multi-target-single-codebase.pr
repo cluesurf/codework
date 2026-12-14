@@ -1,0 +1,9 @@
+-- Compile this single shared module to native LLVM and WebAssembly:
+--   prism greet.pr -O2 -o greet
+--   prism build --target wasm32 greet.pr -o greet.wasm
+
+pub fn greet(name : String) : String =
+  "Hello, {name}!"
+
+fn main() : Unit =
+  println(greet("Ada"))

@@ -1,0 +1,12 @@
+module bidirectionalChecking.
+
+import nat.
+
+applyToTen : (Nat ➔ Nat) ➔ Nat
+  = λ f . f n10.
+
+-- Bidirectional checking flows Nat into λ x . succ x
+-- and synthesizes Nat for result = 11.
+result : Nat = applyToTen (λ x . succ x).
+
+check : { result ≃ n11 } = β.

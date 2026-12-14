@@ -1,0 +1,16 @@
+LF tp : type = | int_tp : tp | str_tp : tp;
+
+LF elem : tp -> type =
+  | n10 : elem int_tp
+  | n20 : elem int_tp
+  | n0 : elem int_tp
+  | none_txt : elem str_tp;
+
+LF list : tp -> type =
+  | nil : list T
+  | cons : elem T -> list T -> list T;
+
+rec first_or_default : {T : [ |- tp]} [ |- list T] -> [ |- elem T] -> [ |- elem T] =
+mlam T => fn items, fallback => case items of
+  | [ |- nil] => fallback
+  | [ |- cons Head _] => [ |- Head];

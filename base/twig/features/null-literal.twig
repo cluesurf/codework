@@ -1,0 +1,8 @@
+{% macro display_name(nickname) %}
+  {{- nickname is null ? 'guest' : nickname -}}
+{% endmacro %}
+
+{% set nickname = null %}
+{{ _self.display_name(nickname) }}
+{{ _self.display_name('') }}
+{{ _self.display_name('Ada') }}

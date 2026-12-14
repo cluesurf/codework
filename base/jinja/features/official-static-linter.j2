@@ -1,0 +1,8 @@
+{# Linted with j2lint / djLint to flag unused variables and redundant boolean checks #}
+{% macro check(flag) %}
+  {% set temp = 5 %}
+  {% if flag == true %}
+    active
+  {% endif %}
+{% endmacro %}
+{{ check(true) }}

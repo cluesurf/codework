@@ -1,0 +1,16 @@
+public fn record_ping(@Unit -> @Unit)
+  requires(true)
+  ensures(@Unit.result == ())
+  effects(pure)
+{
+  ()
+}
+
+public fn verify_ping(@Unit -> @Bool)
+  requires(true)
+  ensures(@Bool.result == true)
+  effects(pure)
+{
+  let @Unit = record_ping(());
+  @Unit.0 == ()
+}

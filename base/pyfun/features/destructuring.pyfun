@@ -1,0 +1,6 @@
+type Point = { x: int, y: int }
+
+let point = Point { x = 3, y = 4 }
+let Point { x = x, y = y } = point
+let (name, score) = ("Ada", 42)
+print f"x={x} y={y} name={name} score={score}"

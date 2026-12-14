@@ -1,0 +1,15 @@
+module cities version "1.0.0";
+
+function findCity(code: String) returns Option<String> {
+    if code == "BKY" {
+        return Some("Berkeley");
+    }
+    return None;
+}
+
+function resolveCity(code: String) returns String {
+    return match findCity(code) {
+        Some(city) => city,
+        None => "unknown"
+    };
+}

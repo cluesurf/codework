@@ -1,0 +1,6 @@
+-- Emit C and compile to a standalone native binary:
+-- mix muro.emit --backend c hello.muro && cc -O2 hello.c -o hello
+def greeting : run String := "Hello, Ada!"
+
+def main : run String :=
+  greeting

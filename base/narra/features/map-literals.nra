@@ -1,0 +1,8 @@
+export function httpsPort(): Option<int> {
+  const ports = {
+    "http": 80,
+    "https": 443,
+    "ssh": 22,
+  }
+  return ports.get("https") // Option.Some(443)
+}

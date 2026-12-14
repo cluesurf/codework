@@ -1,0 +1,11 @@
+%use equality/integers.
+
+lineTotal : integer -> integer -> integer =
+  [unitPrice : integer] [quantity : integer] unitPrice * quantity.
+
+total : integer = lineTotal 15 3.
+
+eq : integer -> integer -> type.
+eq/refl : eq X X.
+
+checkTotal : eq total 45 = eq/refl.

@@ -1,0 +1,17 @@
+import "std/fmt"
+import "std/io"
+import "std/mem"
+
+struct Book {
+    title string
+    pages int
+}
+
+func main() !int {
+    mut backing := [128]u8{}
+    mut arena := mem.NewArena(backing[..])
+    book := Book{title: "SICP", pages: 657}
+    summary := try fmt.Sprintf(&arena, "{} ({} pages)", book.title, book.pages)
+    try io.Printf("{}\n", summary)
+    return 0
+}

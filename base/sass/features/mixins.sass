@@ -1,0 +1,9 @@
+@mixin timestamped($text)
+  &::before
+    content: "[2026] #{$text}"
+
+.note
+  @include timestamped("hello")
+
+.alert
+  @include timestamped("disk")

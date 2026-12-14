@@ -1,0 +1,16 @@
+import "std/io"
+
+func clamp(value int, low int, high int) int {
+    if value < low {
+        return low
+    }
+    if value > high {
+        return high
+    }
+    return value
+}
+
+func main() !int {
+    try io.Printf("{} {} {}\n", clamp(-5, 0, 10), clamp(7, 0, 10), clamp(42, 0, 10))
+    return 0
+}

@@ -1,0 +1,13 @@
+fn min_plus_product(a: &Tensor<i32, [2, 2]>, b: &Tensor<i32, [2, 2]>) -> Tensor<i32, [2, 2]> {
+  return Tensor::inner_product(a, b, |acc, v| if v < acc { v } else { acc }, |x, y| x + y);
+}
+
+fn main() -> i32 {
+  let a = Tensor<i32, [2, 2]>::from([[0, 3], [2, 0]]);
+  let b = Tensor<i32, [2, 2]>::from([[1, 4], [5, 2]]);
+  let standard = a @ b;           // [[15, 6], [2, 8]]
+  let tropical = min_plus_product(&a, &b); // [[1, 4], [3, 2]]
+  print(standard[0][0]);
+  print(tropical[0][0]);
+  return 0;
+}

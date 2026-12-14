@@ -1,0 +1,11 @@
+namespace Demo.Inference
+
+public function sumDoubled(): Int
+    local items = [1, 2, 3]
+    local total = 0
+    for value in items do
+        local doubled = value * 2
+        total = total + doubled
+    end
+    return total
+end

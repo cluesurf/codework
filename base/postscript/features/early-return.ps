@@ -1,0 +1,13 @@
+%!PS
+/first_even {
+  -1 exch {
+    dup 2 mod 0 eq {
+      exch pop exit
+    } {
+      pop
+    } ifelse
+  } forall
+} def
+
+[3 7 8 10] first_even =
+[1 3 5] first_even =

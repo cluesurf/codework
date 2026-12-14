@@ -1,0 +1,14 @@
+package main
+
+import "std/task"
+
+func main() int {
+    mut total := 0
+    task.Scope((s) => {
+        left := s.Spawn(() => 2 * 21)
+        right := s.Spawn(() => 1 + 1)
+        total = left.Await() + right.Await()
+    })
+    println("${total}") // 44
+    return 0
+}

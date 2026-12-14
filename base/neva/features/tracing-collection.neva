@@ -1,0 +1,12 @@
+type Node struct {
+	label string
+	next maybe<Node>
+}
+
+// Neva compiles to Go's tracing garbage collector, retaining live graphs and reclaiming orphans.
+def BuildGraph(start any) (head Node) {
+	drop Del
+	---
+	:start -> { label: 'head', next: { label: 'middle', next: { label: 'tail', next: none } } } -> :head
+	:start -> { label: 'orphanA', next: { label: 'orphanB', next: none } } -> drop
+}

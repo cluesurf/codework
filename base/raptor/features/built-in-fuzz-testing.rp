@@ -1,0 +1,10 @@
+sub parse_port($data) {
+    return undef unless $data ~~ /^\d+$/;
+    my $port = int($data);
+    return ($port >= 1 && $port <= 65535) ? $port : undef;
+}
+
+PROPERTY "fuzz parse_port" ($data) {
+    my $port = parse_port($data);
+    return !defined($port) || ($port >= 1 && $port <= 65535);
+}

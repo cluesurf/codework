@@ -1,0 +1,12 @@
+module lexical version "1.0.0";
+
+let base: Int = 10;
+
+function addBase(x: Int) returns Int {
+    return x + base;
+}
+
+function caller() returns Int {
+    let base: Int = 100;
+    return addBase(5);
+}

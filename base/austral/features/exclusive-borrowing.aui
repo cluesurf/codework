@@ -1,0 +1,16 @@
+-- Exclusive mutable borrow (&!) allows in-place updates without aliasing
+module body ExclusiveBorrow is
+    generic [R: Region]
+    function appendValue(totalRef: &![Int32, R], value: Int32): Unit is
+        !totalRef := (!totalRef) + value;
+        return nil;
+    end;
+
+    function demo(): Int32 is
+        let listSum: Int32 := 10;
+        borrow! listSum as ref in R do
+            appendValue(ref, 9);
+        end borrow;
+        return listSum; -- 19
+    end;
+end module body.

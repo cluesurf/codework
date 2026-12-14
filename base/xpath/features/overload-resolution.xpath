@@ -1,0 +1,8 @@
+let $describe1 := function($value as item()) as xs:string {
+      if ($value instance of xs:integer) then 'int: ' || $value
+      else 'text: ' || $value
+    },
+    $describe2 := function($first as xs:integer, $second as xs:integer) as xs:string {
+      'pair: ' || ($first + $second)
+    }
+return ($describe1(7), $describe1('hi'), $describe2(3, 4))

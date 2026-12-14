@@ -1,0 +1,11 @@
+async fn computeTotal() -> Int {
+    return await taskScope((scope) => {
+        let first = scope.spawn(async () => 2 * 21);
+        let second = scope.spawn(async () => 1 + 1);
+        return (await first) + (await second);
+    });
+}
+
+async fn main() {
+    assert(await computeTotal() == 44);
+}

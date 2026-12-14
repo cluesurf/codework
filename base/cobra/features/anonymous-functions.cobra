@@ -1,0 +1,7 @@
+class AdderFactory
+    def makeAdder(step as int) as Func<of int, int> is shared
+        return do(x as int) = x + step
+
+    test
+        addFive = .makeAdder(5)
+        assert addFive(7) == 12

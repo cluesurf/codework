@@ -1,0 +1,20 @@
+struct ScopeGuard<'a> { name: &'a str, log: &'a mut Vec<String> }
+
+impl<'a> Drop for ScopeGuard<'a> {
+  fn drop(&mut self) {
+    self.log.push(format("drop:{}", self.name));
+  }
+}
+
+fn demo() -> Vec<String>
+  req true
+  ens result.len() == 2
+  fx  alloc
+{
+  let mut log: Vec<String> = Vec::new();
+  {
+    let _outer = ScopeGuard { name: "outer", log: &mut log };
+    let _inner = ScopeGuard { name: "inner", log: &mut log };
+  }
+  log
+}

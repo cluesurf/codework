@@ -1,0 +1,8 @@
+def addTenLocally(amount) {
+    amount = amount + 10
+    return amount
+}
+
+var price = 50
+var updated = addTenLocally(clone(price))
+// updated == 60, price == 50

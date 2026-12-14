@@ -1,0 +1,12 @@
+module Infix where
+
+infix 4 |?
+
+(|?) : Integer -> Integer -> Bit
+a |? b = b % a == 0
+
+divides : Integer -> Integer -> Bit
+divides a b = a |? b
+
+result : Bit
+result = 3 |? 12

@@ -1,0 +1,13 @@
+type Option(a) = None | Some(a)
+
+fn find_city(code : String) : Option(String) =
+  if code == "BKY" then Some("Berkeley")
+  else None
+
+fn resolve_city(code : String) : String =
+  match find_city(code) of
+    Some(city) => city
+    None => "unknown"
+
+fn main() : Unit =
+  println("{resolve_city("BKY")}, {resolve_city("ZZZ")}")

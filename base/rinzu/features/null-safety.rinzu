@@ -1,0 +1,17 @@
+fn findCity(code: String) -> String? {
+    if (code == "BKY") {
+        return "Berkeley";
+    }
+    return null;
+}
+
+fn resolveCity(code: String) -> String {
+    let city = findCity(code);
+    if (city != null) { return city; }
+    return "unknown";
+}
+
+fn main() {
+    assert(resolveCity("BKY") == "Berkeley");
+    assert(resolveCity("ZZZ") == "unknown");
+}

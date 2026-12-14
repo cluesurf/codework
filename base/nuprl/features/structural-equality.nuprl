@@ -1,0 +1,12 @@
+*A Node
+Node == Tok × (ℤ List)
+
+*A left_node
+left_node == <"a", [1; 2]>
+
+*A right_node
+right_node == <"a", [1; 2]>
+
+*T nodes_equal
+⊢ left_node = right_node ∈ Node
+BY Reduce THEN Auto

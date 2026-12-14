@@ -1,0 +1,17 @@
+module memory.borrow;
+
+fn sum_slice(values: &Vec[Int]) -> Int {
+    let mut total = 0;
+    for item in values {
+        total = total + item;
+    }
+    total
+}
+
+fn main() -> Int {
+    let mut data = [4, 8, 12];
+    let before = sum_slice(&data);
+    data.push(6);
+    let after = sum_slice(&data);
+    if before == 24 && after == 30 { 0 } else { 1 }
+}

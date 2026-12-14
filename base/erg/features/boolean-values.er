@@ -1,0 +1,8 @@
+is_ready: Bool = True
+has_error: Bool = False
+
+can_proceed: Bool = is_ready and not has_error
+blocked: Bool = not is_ready or has_error
+
+assert can_proceed == True
+assert blocked == False

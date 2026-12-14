@@ -1,0 +1,13 @@
+component MixfixDemo
+export Executable
+
+opr |x: ZZ32|: ZZ32 = if x < 0 then -x else x end
+
+opr choose(cond: Boolean, thenVal: ZZ32, elseVal: ZZ32): ZZ32 =
+  if cond then thenVal else elseVal end
+
+run() = do
+  val = if true then 10 else 20 end
+  println(val " " |-7| " " choose(true, 10, 20))
+end
+end

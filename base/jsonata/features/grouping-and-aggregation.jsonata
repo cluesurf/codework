@@ -1,0 +1,16 @@
+(
+  $salaries := [
+    { "department": "Eng", "amount": 100 },
+    { "department": "Eng", "amount": 140 },
+    { "department": "Ops", "amount": 90 },
+    { "department": "Ops", "amount": 110 }
+  ];
+  $grouped := $salaries{
+    department: {
+      "department": department[0],
+      "headcount": $count(amount),
+      "totalSalary": $sum(amount)
+    }
+  };
+  $each($grouped, function($row) { $row })[totalSalary > 200]
+)

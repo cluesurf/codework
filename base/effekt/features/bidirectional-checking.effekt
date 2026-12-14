@@ -1,0 +1,6 @@
+def applyToTen { f: Int => Int }: Int = f(10)
+
+def main() = {
+  val result = applyToTen { x => x + 1 }
+  println(result)
+}

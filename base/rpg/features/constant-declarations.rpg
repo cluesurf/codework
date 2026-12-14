@@ -1,0 +1,12 @@
+**FREE
+dcl-c MAX_RETRIES 3;
+
+dsply (%char(totalAttempts(2))); // 5
+*inlr = *on;
+
+dcl-proc totalAttempts;
+  dcl-pi *n int(10);
+    extra int(10) value;
+  end-pi;
+  return MAX_RETRIES + extra;
+end-proc;

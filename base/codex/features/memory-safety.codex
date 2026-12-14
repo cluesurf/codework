@@ -1,0 +1,11 @@
+Chapter: Ownership
+
+  sum-slice : borrow (List Integer) -> Integer
+  sum-slice (xs) =
+    fold (\acc -> \n -> acc + n) 0 xs
+
+  update-after-borrow : List Integer -> (Integer, List Integer)
+  update-after-borrow (linear items) =
+    let total = sum-slice (borrow items)
+    let updated = push items total
+    (total, updated)

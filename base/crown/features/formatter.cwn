@@ -1,0 +1,6 @@
+// Format deterministically with: crown fmt greet.cwn
+module greet {
+    pub fn greet(name: Text) -> Text {
+        return "Hello, " + name + "!"
+    }
+}

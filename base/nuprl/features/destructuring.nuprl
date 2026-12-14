@@ -1,0 +1,8 @@
+*A unpack_values
+unpack_values(pt; entry) ==
+  let <x, y> = pt in
+  let <name, score> = entry in
+  <x, y, name, score>
+
+*A sample_unpack
+sample_unpack == unpack_values(<3, 4>; <"Ada", 42>)

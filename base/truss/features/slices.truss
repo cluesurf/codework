@@ -1,0 +1,12 @@
+function sumMiddle() -> Int64
+    ensures result == 90
+    terminates
+{
+    let elements: [Int64; 5] = [10, 20, 30, 40, 50]
+    let middle: &Slice<Int64> = &elements[1..4]
+    let mutable total: Int64 = 0
+    for v in middle {
+        total = total + v
+    }
+    total
+}

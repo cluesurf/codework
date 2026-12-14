@@ -1,0 +1,12 @@
+fn total_length(words: Vec(str)) -> i64 effect(pure) {
+    let mut sum: i64 = 0
+    for word in words {
+        sum = sum + str_len(word)
+    }
+    return sum
+}
+
+fn main() {
+    let words: Vec(str) = ["ant", "bear", "cat"]
+    print(total_length(words)) // 10
+}

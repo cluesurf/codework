@@ -1,0 +1,7 @@
+import String
+
+fn main() : Unit =
+  let greeting = "Hello, \"world\"\n"
+  let length = String.length(greeting)
+  let ends_with_lf = String.ends_with(greeting, "\n")
+  println("{show_int(length)}, {show_bool(ends_with_lf)}")

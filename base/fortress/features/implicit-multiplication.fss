@@ -1,0 +1,7 @@
+component ImplicitMulDemo
+export Executable
+
+linear(x: ZZ32): ZZ32 = 3x + 2
+
+run() = println(linear(4))
+end

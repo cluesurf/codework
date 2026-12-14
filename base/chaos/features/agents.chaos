@@ -1,0 +1,17 @@
+agent CounterAgent {
+  state value: Int = 0
+
+  fn add(delta: Int) {
+    value = value + delta
+    value
+  }
+
+  fn current() -> Int {
+    value
+  }
+}
+
+let counter = spawn CounterAgent()
+await counter.add(5)
+await counter.add(7)
+print(await counter.current())

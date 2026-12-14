@@ -1,0 +1,16 @@
+fn describeTemp(temp: int) -> string {
+    let tier = if temp >= 30 {
+        "hot"
+    } else if temp >= 15 {
+        "mild"
+    } else {
+        "cold"
+    }
+    tier
+}
+
+test("inline conditional initializes tier", fn() => {
+    expect(describeTemp(32), "hot")
+    expect(describeTemp(20), "mild")
+    expect(describeTemp(5), "cold")
+})

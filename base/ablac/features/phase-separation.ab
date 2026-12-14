@@ -1,0 +1,11 @@
+compile val offset = 10
+val offset = 1
+
+compile fun addCompileOffset(x: int): int = x + offset
+
+fun main: int {
+    val compiled = #addCompileOffset(5)
+    val runtime = offset
+    print("compiled=$compiled runtime=$runtime")
+    return 0
+}

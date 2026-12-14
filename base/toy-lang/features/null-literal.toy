@@ -1,0 +1,11 @@
+var nickname: any = null;
+
+fn display_name(name: any) {
+    if (name == null) {
+        return "guest";
+    }
+    return name;
+}
+
+print display_name(nickname);
+print display_name("Ada");

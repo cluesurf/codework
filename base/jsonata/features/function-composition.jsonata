@@ -1,0 +1,6 @@
+(
+  $increment := function($x) { $x + 1 };
+  $square := function($x) { $x * $x };
+  $composed := $increment ~> $square;
+  $composed(4)
+)

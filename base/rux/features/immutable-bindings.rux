@@ -1,0 +1,6 @@
+fn next_service_port() -> i32 {
+    let port: i32 = 8080;
+    let next_port: i32 = port + 1;
+    // port = 9090; // compile error: cannot assign to immutable binding `port`
+    return next_port;
+}

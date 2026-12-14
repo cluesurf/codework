@@ -1,0 +1,6 @@
+datatype Node = Node.Seq(Char).Seq(Int)
+
+left = Node."a".<1, 2>
+right = Node."a".<1, 2>
+
+isEqual = left == right

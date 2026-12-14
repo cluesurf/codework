@@ -1,0 +1,9 @@
+sub abs_val($x) {
+    POST { $_ >= 0 && ($_ == $x || $_ == -$x) }
+    if ($x < 0) {
+        return -$x;
+    }
+    return $x;
+}
+
+say abs_val(-9); # 9

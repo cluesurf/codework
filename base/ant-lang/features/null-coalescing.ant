@@ -1,0 +1,7 @@
+func effectiveTimeout(configured: int | null): int {
+  configured ?? 30
+}
+
+var explicitZero = effectiveTimeout(0)
+var missingSetting = effectiveTimeout(null)
+println("${explicitZero} ${missingSetting}") // 0 30

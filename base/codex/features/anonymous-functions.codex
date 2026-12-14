@@ -1,0 +1,8 @@
+Chapter: Closures
+
+  make-adder : Integer -> (Integer -> Integer)
+  make-adder (step) =
+    \x -> x + step
+
+  add-five : Integer -> Integer = make-adder 5
+  result : Integer = add-five 7

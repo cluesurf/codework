@@ -1,0 +1,9 @@
+let pure classifyScore score =
+  match score:
+    case 100: "perfect"
+    case s if s >= 80 && s <= 99: "strong"
+    case s if s >= 60 && s <= 79: "passing"
+    case _: "retry"
+
+for sample in [100, 88, 65, 42]:
+  print (classifyScore sample)

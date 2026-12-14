@@ -1,0 +1,10 @@
+*A next_port
+next_port ==
+  let port = 8080 in
+  let nextPort = port + 1 in
+  (* Nuprl let-bindings are mathematical equations and cannot be reassigned *)
+  nextPort
+
+*T next_port_eval
+⊢ next_port = 8081 ∈ ℤ
+BY Reduce THEN Auto

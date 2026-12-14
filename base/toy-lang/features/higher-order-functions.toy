@@ -1,0 +1,8 @@
+fn applyTwice(f, value: int) {
+    return f(f(value));
+}
+
+var result: int = applyTwice(fn (x: int) {
+    return x + 3;
+}, 4);
+print result;

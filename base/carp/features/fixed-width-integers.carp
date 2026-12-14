@@ -1,0 +1,11 @@
+; Fixed-width integer types map directly to C stdint widths
+(system-include "stdint.h")
+(register sizeof-i8 (Fn [] Int) "sizeof(int8_t)")
+(register sizeof-u16 (Fn [] Int) "sizeof(uint16_t)")
+(register sizeof-i64 (Fn [] Int) "sizeof(int64_t)")
+
+(defn main []
+  (let [small (Int8.from-int 127)
+        port (Uint16.from-int 65535)
+        counter (Int64.from-long 1000000000000l)]
+    (IO.println &(fmt "sizes: %d %d %d" (sizeof-i8) (sizeof-u16) (sizeof-i64)))))

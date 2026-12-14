@@ -1,0 +1,12 @@
+@use 'sass:meta'
+
+$value: "42"
+
+@function shadow-chain()
+  $value: 42
+  $value: $value * 2
+  @return $value
+
+.shadow
+  --outer-type: #{meta.type-of($value)}
+  --shadowed: #{shadow-chain()}

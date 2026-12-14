@@ -1,0 +1,8 @@
+pub fn evaluate_flags() -> (Bool, Bool) {
+  let is_ready: Bool = true;
+  let has_error: Bool = false;
+  let ready = is_ready && !has_error;
+  let blocked = !is_ready || has_error;
+  // Passing integer 1 where a Bool is expected fails to typecheck
+  (ready, blocked) // (true, false)
+}

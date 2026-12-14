@@ -1,0 +1,7 @@
+; Structural AST hashing keeps quad's content identity stable across renames
+fn times_two (x : i64) -> i64 = x * 2
+
+; Renaming double -> times_two leaves quad's normalized AST hash unchanged
+fn quad (x : i64) -> i64 = times_two(times_two(x))
+
+fn sample () -> i64 = quad(5)

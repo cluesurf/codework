@@ -1,0 +1,7 @@
+func lineTotal(unitPrice: int, quantity: int): int {
+  unitPrice * quantity
+}
+
+var total: int = lineTotal(15, 3)
+// lineTotal("15", 3) // compile error: string is not assignable to int
+println(total) // 45

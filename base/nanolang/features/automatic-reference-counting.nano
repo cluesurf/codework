@@ -1,0 +1,18 @@
+struct TrackedBuffer {
+  label: string
+}
+
+fn arcDemo() -> array<string> {
+  let mut log: array<string> = []
+  let mut first: Option<TrackedBuffer> = (Some (TrackedBuffer { label: "alpha" }))
+  let mut second: Option<TrackedBuffer> = first
+  set first None
+  # Buffer stays alive while `second` holds the remaining reference
+  set second None
+  set log (array_push log "alpha")
+  return log
+}
+
+shadow arcDemo {
+  assert (== (at (arcDemo) 0) "alpha")
+}

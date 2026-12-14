@@ -1,0 +1,5 @@
+# Compile to portable .NET CIL bytecode: cobra -compile hello.cobra
+# Execute on the managed CLR / Mono VM:  mono hello.exe
+class Hello
+    def main is shared
+        print 'Hello, Ada!'

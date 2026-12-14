@@ -1,0 +1,10 @@
+fn circleArea(radius: float) -> float {
+  3.141592653589793 * radius * radius
+}
+
+fn inspectFloats() -> (float, float, bool) {
+  let area = circleArea(2.5)
+  let posInf = 1.0 / 0.0
+  let notNum = 0.0 / 0.0
+  (area, posInf, notNum != notNum)
+}

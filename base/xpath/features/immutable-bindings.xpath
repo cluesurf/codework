@@ -1,0 +1,7 @@
+(: XPath let bindings are strictly immutable with no reassignment syntax :)
+let $port := 8080,
+    $nextPort := $port + 1
+return map {
+  'port': $port,
+  'nextPort': $nextPort
+}

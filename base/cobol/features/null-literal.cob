@@ -1,0 +1,17 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. NULL-DEMO.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 WS-NICKNAME USAGE POINTER VALUE NULL.
+       01 WS-DISPLAY  PIC X(16).
+       LINKAGE SECTION.
+       01 LK-TEXT     PIC X(16).
+       PROCEDURE DIVISION.
+           IF WS-NICKNAME = NULL
+               MOVE "guest" TO WS-DISPLAY
+           ELSE
+               SET ADDRESS OF LK-TEXT TO WS-NICKNAME
+               MOVE LK-TEXT TO WS-DISPLAY
+           END-IF.
+           DISPLAY WS-DISPLAY.
+           STOP RUN.

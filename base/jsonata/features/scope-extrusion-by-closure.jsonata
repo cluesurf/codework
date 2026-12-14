@@ -1,0 +1,7 @@
+(
+  $makeAdder := function($offset) {
+    function($value) { $value + $offset }
+  };
+  $addTen := $makeAdder(10);
+  $addTen(5)
+)

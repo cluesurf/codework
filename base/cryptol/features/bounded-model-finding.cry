@@ -1,0 +1,15 @@
+module AcyclicGraph where
+
+step : [4][4]Bit -> [4][4]Bit -> [4][4]Bit
+step a b = [ [ or [ (a @ i) @ k && (b @ k) @ j | k <- [0..3] ] | j <- [0..3] ] | i <- [0..3] ]
+
+reach : [4][4]Bit -> [4][4]Bit
+reach g = g || g2 || g3 || g4
+  where
+    g2 = step g g
+    g3 = step g2 g
+    g4 = step g3 g
+
+// Run `:prove acyclic` to have Cryptol's SMT solver find a 4-node cyclic counterexample.
+property acyclic (next : [4][4]Bit) =
+  and [ ~((reach next @ i) @ i) | i <- [0..3] ]

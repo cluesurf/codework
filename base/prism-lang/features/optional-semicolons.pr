@@ -1,0 +1,7 @@
+fn sum_pair(a : Int, b : Int) : Int =
+  let left = a + 1
+  let right = b + 1
+  left + right
+
+fn main() : Unit =
+  println(show_int(sum_pair(4, 6)))

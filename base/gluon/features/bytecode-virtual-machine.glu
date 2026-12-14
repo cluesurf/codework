@@ -1,0 +1,7 @@
+let io @ { ? } = import! std.io
+
+// Compiled to Gluon bytecode instructions and executed on the managed VM.
+let hello _ : () -> IO () =
+    io.println "Hello, Ada!"
+
+hello ()

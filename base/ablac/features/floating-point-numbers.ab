@@ -1,0 +1,12 @@
+fun circleArea(radius: f64): f64 {
+    return 3.141592653589793 * radius * radius
+}
+
+fun main: int {
+    val area = circleArea(2.5)
+    val inf = 1.0 / 0.0
+    val nan = 0.0 / 0.0
+    val nanIsSelfUnequal = nan != nan
+    print("$area $inf $nanIsSelfUnequal")
+    return 0
+}

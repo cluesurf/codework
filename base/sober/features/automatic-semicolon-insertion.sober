@@ -1,0 +1,12 @@
+package main
+
+func formatTotal(price int, tax int) int {
+    subtotal := price
+    total := subtotal + tax
+    return total
+}
+
+func main() int {
+    println("${formatTotal(100, 8)}") // 108
+    return 0
+}

@@ -1,0 +1,16 @@
+module FirstClass
+  func AddOne public (int:x) -> int
+    !
+    return x + 1
+
+  func Square public (int:x) -> int
+    !
+    return x * x
+
+  func RunPipeline public () -> int
+    !
+    let steps: List<Func<int, int>> = [AddOne, Square]
+    let mut value = 3
+    for step in steps
+      value = step(value)
+    return value

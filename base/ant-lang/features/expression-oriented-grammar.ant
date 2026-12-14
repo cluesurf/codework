@@ -1,0 +1,11 @@
+func parityLabel(value: int): string {
+  var label = if value % 2 == 0 {
+    "even"
+  } else {
+    "odd"
+  }
+  label
+}
+
+println(parityLabel(8)) // even
+println(parityLabel(9)) // odd

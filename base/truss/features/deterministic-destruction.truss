@@ -1,0 +1,19 @@
+struct ScopeGuard {
+    name: String,
+    log: &mutable Vec<String>
+}
+
+implementation Drop of ScopeGuard {
+    function drop(self: &mutable ScopeGuard)
+        effects { read(self), write(self.log) }
+    {
+        self.log.push("drop:" + self.name)
+    }
+}
+
+function runScopes(log: &mutable Vec<String>) {
+    let outer = ScopeGuard { name: "outer", log: log }
+    {
+        let inner = ScopeGuard { name: "inner", log: log }
+    }
+}

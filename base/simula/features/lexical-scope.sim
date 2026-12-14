@@ -1,0 +1,16 @@
+Begin
+   Integer Base;
+   Base := 10;
+
+   Integer Procedure AddBase(X); Integer X;
+      AddBase := X + Base;
+
+   Integer Procedure Caller;
+   Begin
+      Integer Base;
+      Base := 100;
+      Caller := AddBase(5);
+   End;
+
+   OutInt(Caller, 0); OutImage;
+End;

@@ -1,0 +1,8 @@
+let $doc := parse-xml(
+  '<root xmlns:book="http://example.com/book" xmlns:ui="http://example.com/ui">'
+  || '<book:title>Signals</book:title><ui:title>Catalog</ui:title></root>'
+)
+return map {
+  'book': string($doc/root/Q{http://example.com/book}title),
+  'ui': string($doc/root/Q{http://example.com/ui}title)
+}

@@ -1,0 +1,12 @@
+fn halvings(n: int) -> int {
+    value = n
+    steps = 0
+    while value > 1 {
+        value = value / 2
+        steps += 1
+    }
+    return steps
+}
+
+print(halvings(1))
+print(halvings(16))

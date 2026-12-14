@@ -1,0 +1,13 @@
+enum Shape {
+    Circle(Float64),
+    Rect(Float64, Float64)
+}
+
+function area(shape: Shape) -> Float64
+    terminates
+{
+    match shape {
+        Shape::Circle(r) => 3.141592653589793 * r * r,
+        Shape::Rect(w, h) => w * h
+    }
+}

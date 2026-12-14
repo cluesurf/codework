@@ -1,0 +1,16 @@
+MODULE TypeAliases;
+IMPORT Out;
+TYPE
+  Pair = RECORD x, y: REAL END;
+  Point2D = Pair;
+
+PROCEDURE Manhattan(p: Point2D): REAL;
+BEGIN
+  RETURN ABS(p.x) + ABS(p.y)
+END Manhattan;
+
+VAR pt: Pair;
+BEGIN
+  pt.x := 3.0; pt.y := 4.0;
+  Out.Real(Manhattan(pt), 0); Out.Ln
+END TypeAliases.

@@ -1,0 +1,9 @@
+import "unsafe"
+
+func main {
+    var small: i8 = 127
+    var port: u16 = 65535
+    var counter: i64 = 1000000000000
+    println(unsafe.Sizeof(small), unsafe.Sizeof(port), unsafe.Sizeof(counter))
+    println(small, port, counter)
+}

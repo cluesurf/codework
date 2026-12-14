@@ -1,0 +1,9 @@
+-- Mutable local bindings update in place with := and return 40
+module body Scoring is
+    function finalScore(): Int32 is
+        let score: Int32 := 10;
+        score := score + 15;
+        score := 40;
+        return score;
+    end;
+end module body.

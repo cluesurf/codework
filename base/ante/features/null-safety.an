@@ -1,0 +1,11 @@
+find_city (code: String) : Maybe String =
+    if code == "BKY" then Some "Berkeley" else None
+
+resolve_city (code: String) : String =
+    match find_city code
+    | Some city -> city
+    | None -> "unknown"
+
+main () =
+    print (resolve_city "BKY")
+    print (resolve_city "ZZZ")

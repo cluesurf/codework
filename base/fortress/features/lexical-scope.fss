@@ -1,0 +1,14 @@
+component LexicalScopeDemo
+export Executable
+
+base: ZZ32 = 10
+
+addBase(x: ZZ32): ZZ32 = x + base
+
+caller(): ZZ32 = do
+  base = 100
+  addBase(5)
+end
+
+run() = println(caller())
+end

@@ -1,0 +1,13 @@
+export function swapAndScale(mutable left: int, mutable right: int, factor: int): void {
+  const temp = left
+  left = right * factor
+  right = temp * factor
+}
+
+export function demoSwap(): (int, int) {
+  let a = 2
+  let b = 5
+  swapAndScale(mutable a, mutable b, 3)
+  // swapAndScale(mutable a, mutable a, 3) is rejected: overlapping mutable alias
+  return (a, b) // (15, 6)
+}

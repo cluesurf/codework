@@ -1,0 +1,11 @@
+fmod SORT-INFERENCE is
+  protecting LIST{Int} .
+  op sumDoubled : List{Int} -> Int .
+  var X : Int .
+  var L : List{Int} .
+  eq sumDoubled(nil) = 0 .
+  eq sumDoubled(X L) = (2 * X) + sumDoubled(L) .
+endfm
+
+--- Least-sort inference deduces List{Int} and NzNat automatically.
+red sumDoubled(1 2 3) .

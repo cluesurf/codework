@@ -1,0 +1,17 @@
+import List
+
+effect Flip
+  fn flip() : Bool
+
+fn choose_sum() : Int / {Flip} =
+  let a = if flip() then 10 else 1
+  let b = if flip() then 10 else 1
+  a + b
+
+fn main() : Unit =
+  let sums =
+    handle choose_sum() with
+      | flip() resume k => List.concat(k(true), k(false))
+      | return r => [r]
+  -- Multishot resumption explores every branch: [20, 11, 11, 2]
+  println(show_int(List.length(sums)))

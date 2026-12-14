@@ -1,0 +1,14 @@
+(
+  $order := {
+    "company": {
+      "name": "Acme",
+      "address": { "zipCode": "94704" }
+    }
+  };
+  $getZip := function($doc) { $doc.company.address.zipCode };
+  $setZip := function($doc, $zip) {
+    $doc ~> | company.address | { "zipCode": $zip } |
+  };
+  $updated := $setZip($order, "94720");
+  { "before": $getZip($order), "after": $getZip($updated) }
+)

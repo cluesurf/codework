@@ -1,0 +1,18 @@
+fn add_ten_locally(mut amount: i64) -> i64
+  req true
+  ens result == old(amount) + 10
+  fx  pure
+{
+  amount = amount + 10;
+  amount
+}
+
+fn demo() -> (i64, i64)
+  req true
+  ens result.0 == 60 && result.1 == 50
+  fx  pure
+{
+  let price: i64 = 50;
+  let updated = add_ten_locally(price);
+  (updated, price)
+}

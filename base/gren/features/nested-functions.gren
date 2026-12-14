@@ -1,0 +1,15 @@
+module NestedFunctions exposing (hypotenuse, length)
+
+import Math
+
+hypotenuse : Float -> Float -> Float
+hypotenuse width height =
+    let
+        square value =
+            value * value
+    in
+    Math.sqrt (square width + square height)
+
+length : Float
+length =
+    hypotenuse 3.0 4.0

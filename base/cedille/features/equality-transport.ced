@@ -1,0 +1,12 @@
+module equalityTransport.
+
+data Nat : ★ = zero : Nat | succ : Nat ➔ Nat.
+
+data Vec (A : ★) : Nat ➔ ★
+  = vnil : Vec zero
+  | vcons : ∀ n : Nat . A ➔ Vec n ➔ Vec (succ n).
+
+-- ρ transports v from Vec ·Nat n to Vec ·Nat m with zero runtime cost.
+transportVec : ∀ n : Nat . ∀ m : Nat . { n ≃ m } ➔ Vec ·Nat n ➔ Vec ·Nat m
+  = Λ n . Λ m . λ eq . λ v .
+    ρ (ς eq) - v.

@@ -1,0 +1,9 @@
+%!PS
+/buildTokens {
+  [ << /id 1 >> << /id 2 >> << /id 3 >> ]
+  0 exch { /id get add } forall
+} def
+
+/arena save def
+buildTokens =
+arena restore

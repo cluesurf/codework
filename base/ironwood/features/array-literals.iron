@@ -1,0 +1,11 @@
+package demo;
+
+public class Primes {
+    public static void main(String[] args) {
+        int[] primes = { 2, 3, 5, 7, 11 };
+        int len = primes.length;
+        int first = primes[0];
+        int last = primes[len - 1];
+        System.out.println(len + ", " + first + ", " + last); // 5, 2, 11
+    }
+}

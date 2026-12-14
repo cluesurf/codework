@@ -1,0 +1,11 @@
+mutable class SecretCounter(private mutable count: Int = 0) {
+  mutable fun next(): Int {
+    this.!count = this.count + 1;
+    this.count
+  }
+}
+
+fun demo(): (Int, Int) {
+  counter = mutable SecretCounter();
+  (counter.next(), counter.next())
+}

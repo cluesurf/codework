@@ -1,0 +1,11 @@
+fn circleArea(radius: float) {
+    return 3.141592653589793 * radius * radius;
+}
+
+var area: float = circleArea(2.5);
+var infVal: float = 1.0 / 0.0;
+var nanVal: float = 0.0 / 0.0;
+
+print area;
+print infVal;
+print nanVal != nanVal;

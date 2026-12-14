@@ -1,0 +1,9 @@
+# Compile to WebAssembly: hlc build --target wasm add.hls -o add.wasm
+export fn add(a: int, b: int) -> int {
+    return a + b
+}
+
+fn main() -> int uses IO {
+    println(add(20, 22).to_str())
+    return 0
+}

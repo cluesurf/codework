@@ -1,0 +1,18 @@
+struct Node {
+    label: String,
+    next: Option<Node>,
+}
+
+fun build_chain(): Node {
+    let tail = Node{ label: "tail", next: None }
+    let middle = Node{ label: "middle", next: Some(tail) }
+    let head = Node{ label: "head", next: Some(middle) }
+    // Unreachable allocations inside inner scopes are reclaimed by the runtime collector
+    let _orphan = [Node{ label: "orphanA", next: None }, Node{ label: "orphanB", next: None }]
+    head
+}
+
+fun main(_args: List<String>) {
+    let head = build_chain()
+    println(head.label)
+}

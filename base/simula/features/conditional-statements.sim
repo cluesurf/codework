@@ -1,0 +1,17 @@
+Begin
+   Class LogBuf;
+   Begin
+      Text Entries;
+      Procedure Append(S); Text S;
+         Entries :- If Entries == Notext Then Copy(S) Else Entries & "," & S;
+   End;
+
+   Procedure RecordSign(N, Log); Integer N; Ref(LogBuf) Log;
+      If N > 0 Then Log.Append("pos")
+      Else If N = 0 Then Log.Append("zero")
+      Else Log.Append("neg");
+
+   Ref(LogBuf) Log; Log :- New LogBuf;
+   RecordSign(5, Log); RecordSign(0, Log); RecordSign(-2, Log);
+   OutText(Log.Entries); OutImage;
+End;

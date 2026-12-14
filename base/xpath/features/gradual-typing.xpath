@@ -1,0 +1,7 @@
+let $loadRaw := function($flag as xs:boolean) {
+      if ($flag) then 21 else 'bad'
+    },
+    $doubleCount := function($n as xs:integer) as xs:integer {
+      $n * 2
+    }
+return $doubleCount($loadRaw(true()))

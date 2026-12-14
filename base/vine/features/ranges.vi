@@ -1,0 +1,7 @@
+pub fn sum_evens() -> N32 {
+  let total = 0;
+  for value in (2..=10).step_by(2) {
+    total += value;
+  }
+  total // 30
+}

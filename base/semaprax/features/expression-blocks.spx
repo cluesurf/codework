@@ -1,0 +1,11 @@
+module control.blocks;
+
+@id("control.compute_area")
+fn compute_area() -> i64 {
+    let area = {
+        let width: i64 = 6;
+        let height: i64 = 7;
+        width * height
+    };
+    area
+}

@@ -1,0 +1,11 @@
+fn main() -> Int {
+    let ports: Map<Text, Int, 8> = [
+        "http": 80,
+        "https": 443,
+        "ssh": 22,
+    ]
+    match get(ports, "https") {
+        some(port) => { return port }
+        none => { return 0 }
+    }
+}

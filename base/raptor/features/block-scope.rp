@@ -1,0 +1,12 @@
+sub demo_blocks() {
+    my $total = 10;
+    my $inner_total = 0;
+    {
+        my $total = 25;
+        $inner_total = $total;
+    }
+    return ($inner_total, $total);
+}
+
+my ($inner, $outer) = demo_blocks();
+say "$inner, $outer"; # 25, 10

@@ -1,0 +1,16 @@
+func add_one(x: Int) -> Int {
+    return x + 1
+}
+
+func square(x: Int) -> Int {
+    return x * x
+}
+
+func main() {
+    let ops = [add_one, square]
+    let mut acc = 3
+    for op in ops {
+        acc = op(acc)
+    }
+    println(acc)
+}

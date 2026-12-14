@@ -1,0 +1,7 @@
+const MAX_RETRIES = 3
+
+fn totalAttempts(extra: int) -> int {
+    return MAX_RETRIES + extra
+}
+
+print(totalAttempts(2))

@@ -1,0 +1,12 @@
+effect RaisesDivZero(): Nothing
+
+def addExact(a: Int, b: Int): Int / {} = a + b
+
+def divideSafe(a: Int, b: Int): Int / { RaisesDivZero } =
+  if (b == 0) { do RaisesDivZero() } else { a / b }
+
+def main() = {
+  println(addExact(20, 22))
+  val q = try { divideSafe(10, 2) } with RaisesDivZero { 0 }
+  println(q)
+}

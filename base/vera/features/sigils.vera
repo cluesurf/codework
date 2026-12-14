@@ -1,0 +1,11 @@
+-- Vera uses @Type.index sigils to distinguish scalar, array, and map slots.
+public fn combine_slots(@Unit -> @Int)
+  requires(true)
+  ensures(@Int.result == 4)
+  effects(pure)
+{
+  let @Int = 2;
+  let @Array<Int> = [10, 20];
+  let @Map<String, Int> = map_insert(map_new(), "active", 1);
+  @Int.0 + array_length(@Array<Int>.0)
+}

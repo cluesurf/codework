@@ -1,0 +1,11 @@
+async fn resolve_name(name: String) -> String {
+  await async_sleep(1)
+  name
+}
+
+async fn fetch_greeting(name: String) -> String {
+  let resolved = await resolve_name(name)
+  "Hello, " + resolved + "!"
+}
+
+print(await fetch_greeting("Ada"))

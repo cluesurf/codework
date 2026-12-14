@@ -1,0 +1,13 @@
+fn display_name(nickname: *const char) -> string {
+    if nickname == null {
+        return "guest";
+    }
+    return nickname;
+}
+
+fn main() -> int {
+    let nickname: *const char = null;
+    println "{display_name(nickname)}";
+    println "{display_name(\"\")}";
+    return 0;
+}

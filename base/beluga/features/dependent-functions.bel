@@ -1,0 +1,15 @@
+LF nat : type =
+  | z : nat
+  | s : nat -> nat;
+
+LF vec : nat -> type =
+  | vnil : vec z
+  | vcons : nat -> vec N -> vec (s N);
+
+rec head : {N : [ |- nat]} [ |- vec (s N)] -> [ |- nat] =
+/ total v (head _ v) /
+mlam N => fn v => case v of
+  | [ |- vcons X _] => [ |- X];
+
+rec first_item : [ |- nat] =
+  head [ |- s z] [ |- vcons (s z) (vcons z vnil)];

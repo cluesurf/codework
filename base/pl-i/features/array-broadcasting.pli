@@ -1,0 +1,11 @@
+BROADCAST_DEMO: PROCEDURE OPTIONS(MAIN);
+  DECLARE MAT(2, 2) FIXED BINARY(31) INIT(1, 2, 3, 4);
+  DECLARE BIAS(2)   FIXED BINARY(31) INIT(10, 20);
+  DECLARE R FIXED BINARY(31);
+
+  /* Apply 1D row vector across every matrix row via '*' cross-section */
+  DO R = 1 TO 2;
+    MAT(R, *) = MAT(R, *) + BIAS;
+  END;
+  PUT SKIP LIST(MAT); /* 11, 22, 13, 24 */
+END BROADCAST_DEMO;

@@ -1,0 +1,5 @@
+@function format-status($name, $unread-count)
+  @return "Hello, #{$name} (#{$unread-count} unread)"
+
+.status::after
+  content: format-status("Ada", 3)

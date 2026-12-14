@@ -1,0 +1,11 @@
+module blocks version "1.0.0";
+
+function scopedTotals() returns Array<Int> {
+    let total: Int = 10;
+    let mutable innerTotal: Int = 0;
+    {
+        let total: Int = 25;
+        innerTotal = total;
+    }
+    return [innerTotal, total];
+}

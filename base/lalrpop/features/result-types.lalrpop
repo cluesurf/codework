@@ -1,0 +1,10 @@
+grammar;
+
+pub ParsePort: Result<u16, &'static str> = {
+    <text:r"[0-9a-z]+"> => {
+        match text.parse::<u16>() {
+            Ok(port) if port >= 1 => Ok(port),
+            _ => Err("port must be between 1 and 65535"),
+        }
+    },
+};

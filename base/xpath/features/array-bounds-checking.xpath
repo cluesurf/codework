@@ -1,0 +1,9 @@
+(: XPath arrays are 1-indexed; out-of-bounds array:get raises err:FOAY0001 :)
+let $nums := [10, 20, 30],
+    $readAt := function($arr as array(*), $zeroIndex as xs:integer) {
+      array:get($arr, $zeroIndex + 1)
+    }
+return map {
+  'valid': $readAt($nums, 2),
+  'outOfBoundsGuard': if (5 + 1 <= array:size($nums)) then $readAt($nums, 5) else 'err:FOAY0001'
+}

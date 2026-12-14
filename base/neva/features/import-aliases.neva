@@ -1,0 +1,12 @@
+import {
+	parse_json json_parser
+	parse_toml toml_parser
+}
+
+def ParseBoth(rawJson string, rawToml string) (j any, t any, err error) {
+	jsonNode parse_json.Parse
+	tomlNode parse_toml.Parse
+	---
+	:rawJson -> jsonNode? -> :j
+	:rawToml -> tomlNode? -> :t
+}

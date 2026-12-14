@@ -386,6 +386,98 @@ def install_exec_wrapper(
             temporary_path.unlink()
 
 
+def install_shell_wrapper(
+    script_body: str,
+    link_name: str,
+    dry_run: bool,
+    extra_directories: list[Path] | None = None,
+) -> None:
+    destinations = [LOCAL_BIN_DIRECTORY / link_name]
+    if extra_directories:
+        for directory in extra_directories:
+            destinations.append(directory / link_name)
+    for destination in destinations:
+        print(f"  wrapper   {destination}")
+    if dry_run:
+        return
+    script_text = f"#!/bin/sh\n{script_body.rstrip()}\n"
+    with tempfile.NamedTemporaryFile("w", delete=False, encoding="utf-8") as handle:
+        handle.write(script_text)
+        temporary_path = Path(handle.name)
+    try:
+        os.chmod(temporary_path, 0o755)
+        for destination in destinations:
+            destination_directory = destination.parent
+            needs_sudo = not destination_directory.exists() or not os.access(destination_directory, os.W_OK)
+            if not destination_directory.exists():
+                run_command(["mkdir", "-p", str(destination_directory)], dry_run=False, needs_sudo=needs_sudo)
+            run_command(["install", "-m", "755", str(temporary_path), str(destination)], dry_run=False, needs_sudo=needs_sudo)
+    finally:
+        if temporary_path.exists():
+            temporary_path.unlink()
+
+
+def find_system_binary(binary_name: str) -> Path | None:
+    for standard_directory in (Path("/usr/bin"), Path("/bin")):
+        candidate = standard_directory / binary_name
+        if candidate.is_file() and os.access(candidate, os.X_OK):
+            return candidate
+    for raw_entry in os.environ.get("PATH", "").split(os.pathsep):
+        if not raw_entry:
+            continue
+        directory = Path(raw_entry)
+        if directory.resolve() == LOCAL_BIN_DIRECTORY.resolve():
+            continue
+        candidate = directory / binary_name
+        if candidate.is_file() and os.access(candidate, os.X_OK):
+            return candidate
+    return None
+
+
+def ensure_cargo_binary() -> tuple[str, dict[str, str]]:
+    cargo_binary = shutil.which("cargo") or str(Path.home() / ".cargo" / "bin" / "cargo")
+    if not Path(cargo_binary).is_file():
+        run_install_script(
+            "https://sh.rustup.rs",
+            ["-y", "--profile", "minimal", "--default-toolchain", "stable"],
+            dry_run=False,
+        )
+        cargo_binary = shutil.which("cargo") or str(Path.home() / ".cargo" / "bin" / "cargo")
+    if not Path(cargo_binary).is_file():
+        raise RuntimeError("cargo is required for this toolchain installer")
+    cargo_environment = {"PATH": f"{Path(cargo_binary).parent}:{os.environ.get('PATH', '')}"}
+    return cargo_binary, cargo_environment
+
+
+def configure_why3_provers() -> Path:
+    why3_directory = TOOLCHAIN_ROOT / "why3"
+    why3_configuration_path = why3_directory / "why3.conf"
+    ensure_toolchain_root(dry_run=False)
+    why3_directory.mkdir(parents=True, exist_ok=True)
+    system_why3 = find_system_binary("why3")
+    if system_why3 is not None:
+        try:
+            run_command(
+                [str(system_why3), "config", "detect", "--config", str(why3_configuration_path)],
+                dry_run=False,
+            )
+        except subprocess.CalledProcessError:
+            run_command(
+                [str(system_why3), "config", "--detect", "-C", str(why3_configuration_path)],
+                dry_run=False,
+            )
+        make_world_readable(why3_directory, dry_run=False)
+        install_exec_wrapper(
+            system_why3,
+            "why3",
+            dry_run=False,
+            default_environment={"WHY3CONFIG": str(why3_configuration_path)},
+            extra_directories=[TOOLCHAIN_ROOT / "bin"],
+        )
+        make_world_readable(TOOLCHAIN_ROOT / "bin", dry_run=False)
+    return why3_configuration_path
+
+
 def extract_zip_with_permissions(archive_path: Path, destination: Path) -> None:
     with zipfile.ZipFile(archive_path) as archive:
         for member in archive.infolist():
@@ -1972,6 +2064,552 @@ def run_linux_installer(
             extra_directories=[TOOLCHAIN_ROOT / "bin"],
             prepend_path=venv_directory / "bin",
         )
+        return
+
+    if installer == "dafny":
+        dafny_architecture = "arm64" if architecture == "arm64" else "x64"
+        if dry_run:
+            print(f"  [dry-run] fetch dafny-lang/dafny latest ({dafny_architecture} Linux zip) -> {TOOLCHAIN_ROOT / 'dafny'}")
+            return
+        tag, assets = list_github_release_assets("dafny-lang/dafny")
+        selected = None
+        for name, url in assets:
+            lower_name = name.lower()
+            if (
+                lower_name.startswith("dafny-")
+                and f"-{dafny_architecture}-" in lower_name
+                and ("ubuntu" in lower_name or "linux" in lower_name)
+                and lower_name.endswith(".zip")
+            ):
+                selected = (name, url)
+                break
+        if selected is None:
+            if architecture == "arm64":
+                print(f"  SKIP      dafny upstream release {tag} currently publishes Linux x64 prebuilt binaries only")
+                return
+            raise RuntimeError(f"no dafny Linux {dafny_architecture} zip found in dafny-lang/dafny release {tag}")
+        selected_name, selected_url = selected
+        target_directory = TOOLCHAIN_ROOT / "dafny"
+        ensure_toolchain_root(dry_run=False)
+        with tempfile.TemporaryDirectory() as temporary:
+            archive_path = Path(temporary) / selected_name
+            download_file(selected_url, archive_path)
+            extract_archive(archive_path, target_directory)
+        dafny_binary = find_executable(target_directory, "dafny")
+        for bundled_z3 in target_directory.rglob("z3*"):
+            if bundled_z3.is_file() and bundled_z3.parent.name == "bin":
+                os.chmod(bundled_z3, bundled_z3.stat().st_mode | 0o755)
+        make_world_readable(target_directory, dry_run=False)
+        install_exec_wrapper(
+            dafny_binary,
+            "dafny",
+            dry_run=False,
+            extra_directories=[TOOLCHAIN_ROOT / "bin"],
+        )
+        make_world_readable(TOOLCHAIN_ROOT / "bin", dry_run=False)
+        return
+
+    if installer == "alloy":
+        alloy_directory = TOOLCHAIN_ROOT / "alloy"
+        jar_path = alloy_directory / "alloy.jar"
+        if dry_run:
+            print(f"  [dry-run] fetch AlloyTools/org.alloytools.alloy latest (org.alloytools.alloy.dist.jar) -> {jar_path}")
+            return
+        _, _, url = select_github_asset(
+            "AlloyTools/org.alloytools.alloy",
+            lambda asset: asset == "org.alloytools.alloy.dist.jar",
+            "org.alloytools.alloy.dist.jar",
+        )
+        ensure_toolchain_root(dry_run=False)
+        alloy_directory.mkdir(parents=True, exist_ok=True)
+        download_file(url, jar_path)
+        make_world_readable(alloy_directory, dry_run=False)
+        install_shell_wrapper(
+            f'exec java -jar {shlex.quote(str(jar_path))} "$@"',
+            "alloy",
+            dry_run=False,
+            extra_directories=[TOOLCHAIN_ROOT / "bin"],
+        )
+        make_world_readable(TOOLCHAIN_ROOT / "bin", dry_run=False)
+        return
+
+    if installer == "tlaplus":
+        tlaplus_directory = TOOLCHAIN_ROOT / "tlaplus"
+        jar_path = tlaplus_directory / "tla2tools.jar"
+        if dry_run:
+            print(f"  [dry-run] fetch tlaplus/tlaplus latest (tla2tools.jar) -> {jar_path}")
+            return
+        _, _, url = select_github_asset(
+            "tlaplus/tlaplus",
+            lambda asset: asset == "tla2tools.jar",
+            "tla2tools.jar",
+        )
+        ensure_toolchain_root(dry_run=False)
+        tlaplus_directory.mkdir(parents=True, exist_ok=True)
+        download_file(url, jar_path)
+        make_world_readable(tlaplus_directory, dry_run=False)
+        install_shell_wrapper(
+            f'exec java -XX:+UseParallelGC -cp {shlex.quote(str(jar_path))} tlc2.TLC "$@"',
+            "tlc",
+            dry_run=False,
+            extra_directories=[TOOLCHAIN_ROOT / "bin"],
+        )
+        make_world_readable(TOOLCHAIN_ROOT / "bin", dry_run=False)
+        return
+
+    if installer == "rocq":
+        if dry_run:
+            print("  [dry-run] install coq via system manager and expose /usr/local/bin/rocq shim when absent")
+            return
+        if has_command("apt-get"):
+            ensure_apt_packages(["coq"], accept_prompts, dry_run=False)
+        elif has_command("dnf"):
+            run_command(["dnf", "install", *(["-y"] if accept_prompts else []), "coq"], False, needs_sudo=True)
+        elif has_command("pacman"):
+            run_command(["pacman", "-S", *(["--noconfirm"] if accept_prompts else []), "coq"], False, needs_sudo=True)
+        if find_system_binary("rocq") is None:
+            coqc_binary = find_system_binary("coqc") or Path(shutil.which("coqc") or "coqc")
+            quoted_coqc = shlex.quote(str(coqc_binary))
+            install_shell_wrapper(
+                f'if [ "${{1:-}}" = "compile" ]; then\n  shift\n  exec {quoted_coqc} "$@"\nfi\nexec {quoted_coqc} "$@"',
+                "rocq",
+                dry_run=False,
+                extra_directories=[TOOLCHAIN_ROOT / "bin"],
+            )
+            make_world_readable(TOOLCHAIN_ROOT / "bin", dry_run=False)
+        return
+
+    if installer == "why3":
+        if dry_run:
+            print(f"  [dry-run] install why3 and z3, detect provers -> {TOOLCHAIN_ROOT / 'why3' / 'why3.conf'}")
+            return
+        if has_command("apt-get"):
+            ensure_apt_packages(["why3", "z3"], accept_prompts, dry_run=False)
+            try:
+                ensure_apt_packages(["alt-ergo"], accept_prompts, dry_run=False)
+            except subprocess.CalledProcessError:
+                pass
+        elif has_command("dnf"):
+            run_command(["dnf", "install", *(["-y"] if accept_prompts else []), "why3", "z3"], False, needs_sudo=True)
+        elif has_command("pacman"):
+            run_command(["pacman", "-S", *(["--noconfirm"] if accept_prompts else []), "why3", "z3"], False, needs_sudo=True)
+        configure_why3_provers()
+        return
+
+    if installer == "acsl":
+        if dry_run:
+            print(f"  [dry-run] install why3, z3, and frama-c-base, detect provers -> {TOOLCHAIN_ROOT / 'why3' / 'why3.conf'}")
+            return
+        if has_command("apt-get"):
+            ensure_apt_packages(["why3", "z3"], accept_prompts, dry_run=False)
+            for optional_package in ("alt-ergo", "frama-c-base", "frama-c"):
+                if optional_package.startswith("frama-c") and find_system_binary("frama-c") is not None:
+                    continue
+                try:
+                    ensure_apt_packages([optional_package], accept_prompts, dry_run=False)
+                except subprocess.CalledProcessError:
+                    pass
+        why3_configuration_path = configure_why3_provers()
+        system_framac = find_system_binary("frama-c")
+        if system_framac is not None:
+            install_exec_wrapper(
+                system_framac,
+                "frama-c",
+                dry_run=False,
+                default_environment={"WHY3CONFIG": str(why3_configuration_path)},
+                extra_directories=[TOOLCHAIN_ROOT / "bin"],
+            )
+            make_world_readable(TOOLCHAIN_ROOT / "bin", dry_run=False)
+        else:
+            print("  WARN      frama-c package unavailable in apt on this Linux release (install via opam install frama-c)", file=sys.stderr)
+        return
+
+    if installer == "ats":
+        if dry_run:
+            print("  [dry-run] install ats2-lang via apt and wrap patscc with detected PATSHOME")
+            return
+        if has_command("apt-get"):
+            ensure_apt_packages(["ats2-lang"], accept_prompts, dry_run=False)
+        system_patscc = find_system_binary("patscc")
+        if system_patscc is not None:
+            patshome_candidates = [
+                *sorted(Path("/usr/lib").glob("ats2-postiats-*"), reverse=True),
+                Path("/usr/lib/ats2-postiats"),
+                Path("/usr/share/ats2-postiats"),
+            ]
+            detected_patshome = next((path for path in patshome_candidates if path.is_dir()), None)
+            default_environment = {"PATSHOME": str(detected_patshome)} if detected_patshome is not None else None
+            install_exec_wrapper(
+                system_patscc,
+                "patscc",
+                dry_run=False,
+                default_environment=default_environment,
+                extra_directories=[TOOLCHAIN_ROOT / "bin"],
+            )
+            make_world_readable(TOOLCHAIN_ROOT / "bin", dry_run=False)
+        return
+
+    if installer == "tptp":
+        asset_name = "vampire-Linux-ARM64.zip" if architecture == "arm64" else "vampire-Linux-X64.zip"
+        if dry_run:
+            print(f"  [dry-run] fetch vprover/vampire latest ({asset_name}) -> {TOOLCHAIN_ROOT / 'vampire'}")
+            return
+        _, name, url = select_github_asset(
+            "vprover/vampire",
+            lambda asset: asset == asset_name,
+            asset_name,
+        )
+        target_directory = TOOLCHAIN_ROOT / "vampire"
+        ensure_toolchain_root(dry_run=False)
+        with tempfile.TemporaryDirectory() as temporary:
+            archive_path = Path(temporary) / name
+            download_file(url, archive_path)
+            extract_archive(archive_path, target_directory)
+        try:
+            vampire_binary = find_executable(target_directory, "vampire")
+        except RuntimeError:
+            candidates = [
+                path
+                for path in target_directory.rglob("vampire*")
+                if path.is_file() and path.suffix not in (".txt", ".md", ".pdf", ".json", ".zip")
+            ]
+            if not candidates:
+                raise RuntimeError(f"could not locate vampire executable inside {target_directory}")
+            vampire_binary = candidates[0]
+            os.chmod(vampire_binary, vampire_binary.stat().st_mode | 0o755)
+        make_world_readable(target_directory, dry_run=False)
+        install_symlink(vampire_binary, "vampire", dry_run=False)
+        return
+
+    if installer == "minizinc":
+        if architecture == "arm64":
+            if dry_run:
+                print("  [dry-run] install minizinc and flatzinc via apt (arm64 fallback)")
+                return
+            ensure_apt_packages(["minizinc", "flatzinc"], accept_prompts, dry_run=False)
+            return
+        if dry_run:
+            print(f"  [dry-run] fetch MiniZinc/MiniZincIDE latest (x86_64-linux-gnu.tgz) -> {TOOLCHAIN_ROOT / 'minizinc'}")
+            return
+        _, name, url = select_github_asset(
+            "MiniZinc/MiniZincIDE",
+            lambda asset: asset.startswith("MiniZincIDE-") and asset.endswith("-x86_64-linux-gnu.tgz"),
+            "MiniZincIDE x86_64-linux-gnu.tgz",
+        )
+        target_directory = TOOLCHAIN_ROOT / "minizinc"
+        ensure_toolchain_root(dry_run=False)
+        with tempfile.TemporaryDirectory() as temporary:
+            archive_path = Path(temporary) / name
+            download_file(url, archive_path)
+            extract_archive(archive_path, target_directory)
+        minizinc_binary = find_executable(target_directory, "minizinc")
+        make_world_readable(target_directory, dry_run=False)
+        install_exec_wrapper(
+            minizinc_binary,
+            "minizinc",
+            dry_run=False,
+            prepend_path=minizinc_binary.parent,
+            extra_directories=[TOOLCHAIN_ROOT / "bin"],
+        )
+        for companion_binary in ("mzn2fzn", "fzn-gecode"):
+            candidate = minizinc_binary.parent / companion_binary
+            if candidate.is_file():
+                install_symlink(candidate, companion_binary, dry_run=False)
+        make_world_readable(TOOLCHAIN_ROOT / "bin", dry_run=False)
+        return
+
+    if installer == "fstar":
+        fstar_architecture = "aarch64" if architecture == "arm64" else "x86_64"
+        if dry_run:
+            print(f"  [dry-run] fetch FStarLang/FStar latest (Linux-{fstar_architecture}.tar.gz) -> {TOOLCHAIN_ROOT / 'fstar'}")
+            return
+        _, name, url = select_github_asset(
+            "FStarLang/FStar",
+            lambda asset: asset.startswith("fstar-") and asset.endswith(f"-Linux-{fstar_architecture}.tar.gz"),
+            f"fstar Linux-{fstar_architecture}",
+        )
+        install_archive_toolchain("fstar", url, name, [("fstar.exe", "fstar.exe")], dry_run=False)
+        return
+
+    if installer == "verus":
+        verus_architecture = "arm64-linux" if architecture == "arm64" else "x86-linux"
+        if dry_run:
+            print(f"  [dry-run] fetch verus-lang/verus latest ({verus_architecture}.zip) -> {TOOLCHAIN_ROOT / 'verus'}")
+            return
+        _, name, url = select_github_asset(
+            "verus-lang/verus",
+            lambda asset: asset.startswith("verus-") and asset.endswith(f"-{verus_architecture}.zip"),
+            f"verus {verus_architecture}",
+        )
+        target_directory = TOOLCHAIN_ROOT / "verus"
+        ensure_toolchain_root(dry_run=False)
+        with tempfile.TemporaryDirectory() as temporary:
+            archive_path = Path(temporary) / name
+            download_file(url, archive_path)
+            extract_archive(archive_path, target_directory)
+        verus_binary = find_executable(target_directory, "verus")
+        for helper_name in ("rust_verify", "z3"):
+            for helper_path in target_directory.rglob(helper_name):
+                if helper_path.is_file():
+                    os.chmod(helper_path, helper_path.stat().st_mode | 0o755)
+        make_world_readable(target_directory, dry_run=False)
+        install_symlink(verus_binary, "verus", dry_run=False)
+        return
+
+    if installer == "nusmv":
+        if architecture != "x64":
+            print("  SKIP      nusmv upstream releases currently publish Linux x64 prebuilt binaries only")
+            return
+        url = "https://nusmv.fbk.eu/distrib/2.7.0/NuSMV-2.7.0-linux64.tar.xz"
+        if dry_run:
+            print(f"  [dry-run] fetch {url} -> {TOOLCHAIN_ROOT / 'nusmv'}")
+            return
+        install_archive_toolchain(
+            "nusmv",
+            url,
+            "NuSMV-2.7.0-linux64.tar.xz",
+            [("NuSMV", "NuSMV")],
+            dry_run=False,
+        )
+        return
+
+    if installer == "idris-2":
+        prefix_directory = TOOLCHAIN_ROOT / "idris2"
+        if dry_run:
+            print(f"  [dry-run] install idris2 via apt or bootstrap idris-lang/Idris2 with Chez Scheme -> {prefix_directory}")
+            return
+        if has_command("apt-get"):
+            try:
+                ensure_apt_packages(["idris2"], accept_prompts, dry_run=False)
+            except subprocess.CalledProcessError:
+                pass
+        if has_command("idris2"):
+            return
+        ensure_apt_packages(["build-essential", "libgmp-dev", "git", "chezscheme"], accept_prompts, dry_run=False)
+        ensure_toolchain_root(dry_run=False)
+        chez_binary = shutil.which("chez") or shutil.which("chezscheme") or shutil.which("scheme")
+        if not chez_binary:
+            raise RuntimeError("Chez Scheme (chez or chezscheme) is required to bootstrap Idris 2")
+        tag = "v0.8.0"
+        try:
+            tags_payload = json.loads(
+                fetch_text("https://api.github.com/repos/idris-lang/Idris2/tags?per_page=10", for_github_api=True)
+            )
+            for item in tags_payload:
+                candidate = str(item.get("name", ""))
+                if candidate.startswith("v") and candidate[1:2].isdigit():
+                    tag = candidate
+                    break
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, KeyError):
+            pass
+        source_url = f"https://github.com/idris-lang/Idris2/archive/refs/tags/{tag}.tar.gz"
+        with tempfile.TemporaryDirectory() as temporary:
+            temporary_root = Path(temporary)
+            archive_path = temporary_root / f"idris2-{tag}.tar.gz"
+            source_directory = temporary_root / "src"
+            download_file(source_url, archive_path)
+            extract_archive(archive_path, source_directory)
+            run_command(
+                ["make", "bootstrap", f"SCHEME={chez_binary}", f"PREFIX={prefix_directory}"],
+                dry_run=False,
+                working_directory=source_directory,
+            )
+            run_command(
+                ["make", "install", f"PREFIX={prefix_directory}"],
+                dry_run=False,
+                working_directory=source_directory,
+            )
+        make_world_readable(prefix_directory, dry_run=False)
+        idris2_binary = find_executable(prefix_directory, "idris2")
+        install_exec_wrapper(
+            idris2_binary,
+            "idris2",
+            dry_run=False,
+            default_environment={"IDRIS2_PREFIX": str(prefix_directory)},
+            prepend_path=idris2_binary.parent,
+            extra_directories=[TOOLCHAIN_ROOT / "bin"],
+        )
+        make_world_readable(TOOLCHAIN_ROOT / "bin", dry_run=False)
+        return
+
+    if installer == "nushell":
+        nushell_triple = "aarch64-unknown-linux-gnu" if architecture == "arm64" else "x86_64-unknown-linux-gnu"
+        if dry_run:
+            print(f"  [dry-run] fetch nushell/nushell latest ({nushell_triple}.tar.gz) -> {TOOLCHAIN_ROOT / 'nushell'}")
+            return
+        _, name, url = select_github_asset(
+            "nushell/nushell",
+            lambda asset: asset.startswith("nu-") and asset.endswith(f"-{nushell_triple}.tar.gz"),
+            f"nushell {nushell_triple}",
+        )
+        install_archive_toolchain("nushell", url, name, [("nu", "nu")], dry_run=False)
+        return
+
+    if installer == "typst":
+        typst_triple = "aarch64-unknown-linux-musl" if architecture == "arm64" else "x86_64-unknown-linux-musl"
+        asset_name = f"typst-{typst_triple}.tar.xz"
+        if dry_run:
+            print(f"  [dry-run] fetch typst/typst latest ({asset_name}) -> {TOOLCHAIN_ROOT / 'typst'}")
+            return
+        _, name, url = select_github_asset(
+            "typst/typst",
+            lambda asset: asset == asset_name,
+            asset_name,
+        )
+        install_archive_toolchain("typst", url, name, [("typst", "typst")], dry_run=False)
+        return
+
+    if installer == "pkl":
+        asset_name = "pkl-linux-aarch64" if architecture == "arm64" else "pkl-linux-amd64"
+        if dry_run:
+            print(f"  [dry-run] fetch apple/pkl latest ({asset_name}) -> {TOOLCHAIN_ROOT / 'pkl' / 'bin' / 'pkl'}")
+            return
+        _, _, url = select_github_asset(
+            "apple/pkl",
+            lambda asset: asset == asset_name,
+            asset_name,
+        )
+        install_single_binary_toolchain("pkl", url, "pkl", "pkl", dry_run=False)
+        return
+
+    if installer == "cue":
+        cue_architecture = "arm64" if architecture == "arm64" else "amd64"
+        if dry_run:
+            print(f"  [dry-run] fetch cue-lang/cue latest (linux_{cue_architecture}.tar.gz) -> {TOOLCHAIN_ROOT / 'cue'}")
+            return
+        _, name, url = select_github_asset(
+            "cue-lang/cue",
+            lambda asset: asset.startswith("cue_") and asset.endswith(f"_linux_{cue_architecture}.tar.gz"),
+            f"cue linux_{cue_architecture}",
+        )
+        install_archive_toolchain("cue", url, name, [("cue", "cue")], dry_run=False)
+        return
+
+    if installer == "dhall":
+        dhall_architecture = "aarch64-linux" if architecture == "arm64" else "x86_64-linux"
+        if dry_run:
+            print(f"  [dry-run] fetch dhall-lang/dhall-haskell latest ({dhall_architecture}.tar.bz2) -> {TOOLCHAIN_ROOT / 'dhall'}")
+            return
+        tag, assets = list_github_release_assets("dhall-lang/dhall-haskell")
+        selected = None
+        for name, url in assets:
+            if re.match(r"^dhall-\d", name) and name.endswith(f"-{dhall_architecture}.tar.bz2"):
+                selected = (name, url)
+                break
+        if selected is None:
+            if has_command("apt-get"):
+                ensure_apt_packages(["dhall"], accept_prompts, dry_run=False)
+                return
+            if architecture == "arm64":
+                print(f"  SKIP      dhall upstream release {tag} currently publishes Linux x86_64 tarballs only")
+                return
+            raise RuntimeError(f"no dhall {dhall_architecture} tarball found in dhall-lang/dhall-haskell release {tag}")
+        selected_name, selected_url = selected
+        install_archive_toolchain("dhall", selected_url, selected_name, [("dhall", "dhall")], dry_run=False)
+        return
+
+    if installer == "nickel":
+        candidates = (
+            ("nickel-arm64-linux", "nickel-aarch64-linux")
+            if architecture == "arm64"
+            else ("nickel-x86_64-linux",)
+        )
+        if dry_run:
+            print(f"  [dry-run] fetch tweag/nickel latest ({candidates[0]}) -> {TOOLCHAIN_ROOT / 'nickel' / 'bin' / 'nickel'}")
+            return
+        tag, assets = list_github_release_assets("tweag/nickel")
+        asset_map = dict(assets)
+        selected_url = next((asset_map[candidate] for candidate in candidates if candidate in asset_map), None)
+        if not selected_url:
+            raise RuntimeError(f"no nickel Linux {architecture} binary found in tweag/nickel release {tag}")
+        install_single_binary_toolchain("nickel", selected_url, "nickel", "nickel", dry_run=False)
+        return
+
+    if installer == "kcl":
+        kcl_architecture = "arm64" if architecture == "arm64" else "amd64"
+        if dry_run:
+            print(f"  [dry-run] fetch kcl-lang/cli latest (linux-{kcl_architecture}.tar.gz) -> {TOOLCHAIN_ROOT / 'kcl'}")
+            return
+        _, name, url = select_github_asset(
+            "kcl-lang/cli",
+            lambda asset: (
+                asset.startswith("kcl-")
+                and asset.endswith(f"-linux-{kcl_architecture}.tar.gz")
+                and "musl" not in asset
+            ),
+            f"kcl linux-{kcl_architecture}",
+        )
+        install_archive_toolchain("kcl", url, name, [("kcl", "kcl")], dry_run=False)
+        return
+
+    if installer == "luau":
+        if architecture != "x64":
+            print("  SKIP      luau upstream releases currently publish Linux x64 prebuilt binaries only")
+            return
+        if dry_run:
+            print(f"  [dry-run] fetch luau-lang/luau latest (luau-ubuntu.zip) -> {TOOLCHAIN_ROOT / 'luau'}")
+            return
+        _, name, url = select_github_asset(
+            "luau-lang/luau",
+            lambda asset: asset == "luau-ubuntu.zip",
+            "luau-ubuntu.zip",
+        )
+        install_archive_toolchain("luau", url, name, [("luau", "luau")], dry_run=False)
+        return
+
+    if installer == "zed":
+        zed_directory = TOOLCHAIN_ROOT / "zed"
+        if dry_run:
+            print(f"  [dry-run] cargo install --locked --git https://github.com/ZedPL/zedc --bin zedc --root {zed_directory}")
+            return
+        ensure_toolchain_root(dry_run=False)
+        cargo_binary, cargo_environment = ensure_cargo_binary()
+        run_command(
+            [
+                cargo_binary,
+                "install",
+                "--locked",
+                "--git",
+                "https://github.com/ZedPL/zedc",
+                "--bin",
+                "zedc",
+                "--root",
+                str(zed_directory),
+            ],
+            dry_run=False,
+            environment=cargo_environment,
+        )
+        make_world_readable(zed_directory, dry_run=False)
+        zed_binary = find_executable(zed_directory, "zedc")
+        install_symlink(zed_binary, "zedc", dry_run=False)
+        return
+
+    if installer == "bend-1":
+        bend_directory = TOOLCHAIN_ROOT / "bend-1"
+        if dry_run:
+            print(f"  [dry-run] cargo install --locked hvm bend-lang --root {bend_directory}")
+            return
+        ensure_toolchain_root(dry_run=False)
+        cargo_binary, cargo_environment = ensure_cargo_binary()
+        run_command(
+            [
+                cargo_binary,
+                "install",
+                "--locked",
+                "hvm",
+                "bend-lang",
+                "--root",
+                str(bend_directory),
+            ],
+            dry_run=False,
+            environment=cargo_environment,
+        )
+        make_world_readable(bend_directory, dry_run=False)
+        bend_binary = find_executable(bend_directory, "bend")
+        install_symlink(bend_binary, "bend", dry_run=False)
+        hvm_candidate = bend_directory / "bin" / "hvm"
+        if hvm_candidate.is_file():
+            install_symlink(hvm_candidate, "hvm", dry_run=False)
         return
 
     raise RuntimeError(f"unknown linux_installer recipe: {installer}")

@@ -1,0 +1,15 @@
+fn scoped_totals() -> (int, int) {
+    let total: int = 10
+    let mut inner_total: int = 0
+    {
+        let total: int = 25
+        inner_total = total
+    }
+    return (inner_total, total)
+}
+
+fn main() -> int uses IO {
+    let pair: (int, int) = scoped_totals()
+    println(pair.0.to_str() + ", " + pair.1.to_str())
+    return 0
+}

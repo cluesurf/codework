@@ -1,0 +1,14 @@
+module zeroSizedTypes (Nat : ★).
+
+data Verified : ★ = verified : Verified.
+
+-- Erased ∀ witness carries static verification at 0 runtime bytes.
+data Token : ★
+  = mkToken : ∀ _ : Verified . Nat ➔ Token.
+
+issueToken : Nat ➔ Token
+  = λ id . mkToken -verified id.
+
+zeroCostProof : ∀ a : Verified . ∀ b : Verified .
+  Π id : Nat . { mkToken -a id ≃ mkToken -b id }
+  = Λ a . Λ b . λ id . β.

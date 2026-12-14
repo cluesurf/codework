@@ -1,0 +1,10 @@
+/// Adds sales tax to a base price.
+/// @param price Base price before tax.
+/// @param rate Tax rate as a decimal fraction.
+/// @return Total price including tax.
+pub fn addTax(price: float, rate: float) -> float {
+    return price * (1.0 + rate)
+}
+
+// Generate API docs with: kode doc
+print(addTax(100.0, 0.08))

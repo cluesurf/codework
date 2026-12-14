@@ -1,0 +1,16 @@
+// Run with: quod run --allow-read=./config.json app.quod
+// Reading ./config.json succeeds; requesting https://example.com fails without --allow-net
+fn readConfig() -> Result<string, string>
+  with fs_read("./config.json")
+{
+  readFile("./config.json")
+}
+
+fn main() -> int {
+  let config = readConfig()
+  let remote = httpGet("https://example.com")
+  match (config, remote) {
+    (Ok(text), Err(denied)) => { print(text); print(denied); 0 },
+    _ => 1
+  }
+}

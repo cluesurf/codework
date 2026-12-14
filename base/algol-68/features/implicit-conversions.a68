@@ -1,0 +1,10 @@
+BEGIN
+  MODE METERS = UNION(INT, REAL);
+  PROC walk distance = (METERS d) STRING:
+    CASE d IN
+      (INT n): whole(n, 0) + "m",
+      (REAL r): fixed(r, 0, 1) + "m"
+    ESAC;
+  # Implicit uniting coercion widens plain INT 5 to METERS #
+  print((walk distance(5), newline))
+END

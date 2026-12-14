@@ -1,0 +1,8 @@
+CONTEXT RetryConfig
+CONSTANTS MAX_RETRIES totalAttempts
+AXIOMS
+  axm1: MAX_RETRIES = 3
+  axm2: totalAttempts = (λ extra · extra ∈ ℕ ∣ MAX_RETRIES + extra)
+THEOREMS
+  thm1: totalAttempts(2) = 5
+END

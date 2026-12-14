@@ -1,0 +1,14 @@
+enum TrafficLight {
+    Red,
+    Yellow,
+    Green,
+}
+
+// Omitting any variant without a `_ =>` arm fails check with E109
+fn next_light(light: TrafficLight) -> TrafficLight {
+    match light {
+        Red => { return TrafficLight.Green }
+        Yellow => { return TrafficLight.Red }
+        Green => { return TrafficLight.Yellow }
+    }
+}

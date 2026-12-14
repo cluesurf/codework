@@ -1,0 +1,23 @@
+MACHINE Account
+VARIABLES balance
+INVARIANTS
+  inv1: balance ∈ ℤ
+  inv2: balance ≥ 0
+EVENTS
+  INITIALISATION
+    begin
+      balance := 0
+    end
+  event deposit
+    any n
+    where grd1: n ∈ ℕ1
+    then balance := balance + n
+    end
+  event withdraw
+    any n
+    where
+      grd1: n ∈ ℕ1
+      grd2: n ≤ balance
+    then balance := balance - n
+    end
+END

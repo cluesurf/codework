@@ -1,0 +1,11 @@
+def ParallelGraph(start any) (res int) {
+	add Add<int>
+	mul Mul<int>
+	sub Sub<int>
+	---
+	:start -> 6 -> [add:left, mul:left]
+	:start -> 4 -> [add:right, mul:right]
+	mul -> sub:left
+	add -> sub:right
+	sub -> :res
+}

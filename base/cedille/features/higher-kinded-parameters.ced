@@ -1,0 +1,16 @@
+module higherKindedParameters.
+
+data Maybe (A : ★) : ★
+  = nothing : Maybe
+  | just : A ➔ Maybe.
+
+Functor : (★ ➔ ★) ➔ ★
+  = λ F : ★ ➔ ★ .
+    ∀ A : ★ . ∀ B : ★ . (A ➔ B) ➔ F ·A ➔ F ·B.
+
+maybeFunctor : Functor ·Maybe
+  = Λ A . Λ B . λ f . λ m .
+    μ' m {
+    | nothing => nothing
+    | just x => just (f x)
+    }.

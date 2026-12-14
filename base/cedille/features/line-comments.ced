@@ -1,0 +1,9 @@
+module lineComments.
+
+import nat.
+
+-- Doubles the input number by multiplying it by 2.
+doubleValue : Nat ➔ Nat
+  = λ n . mult (succ (succ zero)) n. -- multiply the parameter by two
+
+sample : Nat = doubleValue (succ (succ (succ zero))).

@@ -1,0 +1,12 @@
+fn total_word_length() -> usize
+  req true
+  ens result == 10
+  fx  pure
+{
+  let words = ["ant", "bear", "cat"];
+  let mut total: usize = 0;
+  for word in words {
+    total = total + word.len();
+  }
+  total
+}

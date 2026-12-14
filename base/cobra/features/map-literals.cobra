@@ -1,0 +1,7 @@
+class PortMap
+    def lookupHttps as int is shared
+        ports = {'http': 80, 'https': 443, 'ssh': 22}
+        return ports['https']
+
+    test
+        assert .lookupHttps == 443

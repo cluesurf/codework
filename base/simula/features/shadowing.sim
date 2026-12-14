@@ -1,0 +1,13 @@
+Begin
+   Text Val;
+   Val :- Copy("42");
+   Begin
+      Integer Val;
+      Val := 42;
+      Begin
+         Integer Val;
+         Val := 42 * 2;
+         OutInt(Val, 0); OutImage;
+      End;
+   End;
+End;

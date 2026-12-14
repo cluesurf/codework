@@ -1,0 +1,24 @@
+import "std/fmt"
+import "std/io"
+
+error InvalidPort, PrivilegedPort
+
+func parsePort(raw string) !u16 {
+    n := fmt.ParseI64(raw) orelse return error.InvalidPort
+    if n < 1 || n > 65535 { return error.InvalidPort }
+    return u16(n)
+}
+
+func checkPrivileged(port u16) !u16 {
+    if port < 1024 { return error.PrivilegedPort }
+    return port
+}
+
+func openPort(raw string) !u16 {
+    return try checkPrivileged(try parsePort(raw))
+}
+
+func main() !int {
+    try io.Printf("{}\n", try openPort("8080"))
+    return 0
+}

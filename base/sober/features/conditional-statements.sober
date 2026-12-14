@@ -1,0 +1,20 @@
+package main
+
+func recordSign(n int, inout log []string) {
+    if n > 0 {
+        log = append(log, "pos")
+    } else if n == 0 {
+        log = append(log, "zero")
+    } else {
+        log = append(log, "neg")
+    }
+}
+
+func main() int {
+    mut log := []string{}
+    recordSign(5, inout log)
+    recordSign(0, inout log)
+    recordSign(-3, inout log)
+    println("${log}")
+    return 0
+}

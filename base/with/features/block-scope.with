@@ -1,0 +1,6 @@
+fn main():
+    let total = 10
+    let inner_total = do:
+        let total = 25
+        total
+    print("{inner_total}, {total}")

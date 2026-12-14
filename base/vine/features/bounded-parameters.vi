@@ -1,0 +1,9 @@
+pub fn largest[T*; Ord[T]](first: T, second: T) -> T {
+  if first >= second { first } else { second }
+}
+
+pub fn main(&io: &IO) {
+  let max_num = largest(7, 12);
+  let max_word = largest("apple", "pear");
+  io.println("{max_num}, {max_word}"); // 12, pear
+}

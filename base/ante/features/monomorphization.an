@@ -1,0 +1,8 @@
+add_pair (left: t) (right: t) : t given Add t =
+    left + right
+
+main () =
+    int_sum = add_pair 5i32 6i32
+    float_sum = add_pair 1.5f64 3.0f64
+    print (int_sum, size_of I32)
+    print (float_sum, size_of F64)

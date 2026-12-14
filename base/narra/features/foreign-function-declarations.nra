@@ -1,0 +1,8 @@
+extern "C" function abs(value: i32): i32
+
+export function run(args: Array<string>): int uses io {
+  const first = abs(-42)
+  const second = abs(17)
+  print(`${first}, ${second}`) // 42, 17
+  return 0
+}

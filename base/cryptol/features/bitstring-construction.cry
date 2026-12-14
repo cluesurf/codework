@@ -1,0 +1,16 @@
+module Packet where
+
+version : [4]
+version = 6
+
+flags : [4]
+flags = 3
+
+len : [8]
+len = 42
+
+header : [16]
+header = version # flags # len
+
+rawBytes : [2][8]
+rawBytes = split header

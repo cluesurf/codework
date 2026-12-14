@@ -1,0 +1,16 @@
+package main
+
+func swapAndScale(inout left int, inout right int, factor int) {
+    tmp := left
+    left = right * factor
+    right = tmp * factor
+}
+
+func main() int {
+    mut a := 2
+    mut b := 5
+    swapAndScale(inout a, inout b, 3)
+    // swapAndScale(inout a, inout a, 3) is rejected statically: overlapping inout alias
+    println("${a} ${b}") // 15 6
+    return 0
+}

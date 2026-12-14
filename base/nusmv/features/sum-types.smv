@@ -1,0 +1,13 @@
+MODULE main
+FROZENVAR
+  tag : {circle, rectangle};
+  radius : 1..10;
+  width : 1..10;
+  height : 1..10;
+DEFINE
+  area := case
+    tag = circle    : (314 * radius * radius) / 100;
+    tag = rectangle : width * height;
+  esac;
+INIT tag = rectangle & width = 3 & height = 4;
+INVARSPEC area = 12

@@ -1,0 +1,14 @@
+-- Multiple simultaneous immutable borrows read score while writes are forbidden
+module body SharedBorrow is
+    function sumBorrowed(): Int32 is
+        let score: Int32 := 10;
+        let total: Int32 := 0;
+        borrow score as refA in R1 do
+            borrow score as refB in R2 do
+                -- score := 99; -- rejected while immutable borrows are active
+                total := (!refA) + (!refB);
+            end borrow;
+        end borrow;
+        return total; -- 20
+    end;
+end module body.

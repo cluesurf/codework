@@ -1,0 +1,13 @@
+=pod
+=head1 Greeting Example
+
+This literate source defines a greeting subroutine and formats Ada.
+
+=begin code
+sub greet($name) {
+    return "Hello, $name!";
+}
+
+say greet("Ada");
+=end code
+=cut

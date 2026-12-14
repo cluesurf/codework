@@ -1,0 +1,13 @@
+BEGIN
+  INT call counter := 0;
+  PROC get index = INT:
+  BEGIN
+    call counter +:= 1;
+    2
+  END;
+  PROC bump slot = (REF []INT counts, PROC INT next index) VOID:
+    counts[next index] +:= 5;
+  [1:3]INT counts := (10, 20, 30);
+  bump slot(counts, get index);
+  print((counts[2], call counter, newline))
+END

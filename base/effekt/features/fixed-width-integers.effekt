@@ -1,0 +1,6 @@
+def main() = {
+  val small: Byte = toByte(127)
+  val port: Int = 65535
+  val counter: Int = 1000000000000
+  println("Byte=1B (${show(toInt(small))}), UInt16-range=2B (${show(port)}), Int64=8B (${show(counter)})")
+}

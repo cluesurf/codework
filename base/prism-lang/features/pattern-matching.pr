@@ -1,0 +1,12 @@
+fn classify_score(score : Int) : String =
+  match score of
+    100 => "perfect"
+    s if s >= 80 && s <= 99 => "strong"
+    s if s >= 60 && s <= 79 => "passing"
+    _ => "retry"
+
+fn main() : Unit =
+  println(classify_score(100))
+  println(classify_score(88))
+  println(classify_score(65))
+  println(classify_score(42))

@@ -1,0 +1,17 @@
+%use equality/integers.
+
+bool : type.
+true : bool.
+false : bool.
+
+divides : integer -> integer -> bool.
+%infix none 10 divides.
+
+eq : integer -> integer -> type.
+eq/refl : eq X X.
+
+checkDiv : bool -> bool -> type.
+checkDiv/yes : checkDiv (A divides B) true <- eq (A * K) B.
+
+result : checkDiv (3 divides 12) true =
+  checkDiv/yes (eq/refl : eq (3 * 4) 12).

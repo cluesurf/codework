@@ -1,0 +1,26 @@
+import "std/io"
+
+enum ShapeTag u8 { Circle, Rect }
+
+struct Shape {
+    tag    ShapeTag
+    radius f64
+    width  f64
+    height f64
+}
+
+func area(shape Shape) f64 {
+    switch shape.tag {
+    case ShapeTag.Circle:
+        return 3.141592653589793 * shape.radius * shape.radius
+    case ShapeTag.Rect:
+        return shape.width * shape.height
+    }
+}
+
+func main() !int {
+    c := Shape{tag: ShapeTag.Circle, radius: 2.0, width: 0.0, height: 0.0}
+    r := Shape{tag: ShapeTag.Rect, radius: 0.0, width: 3.0, height: 4.0}
+    try io.Printf("{.5} {.1}\n", area(c), area(r))
+    return 0
+}

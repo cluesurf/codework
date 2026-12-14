@@ -1,0 +1,7 @@
+; Anonymous fn closures capture bindings from their defining scope
+(defn make-adder [step]
+  (fn [x] (+ x step)))
+
+(defn main []
+  (let [add-five (make-adder 5)]
+    (IO.println &(Int.str (add-five 7))))) ; 12

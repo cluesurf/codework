@@ -1,0 +1,23 @@
+// Transpile to readable Go source via: neva build --target=go .
+import {
+	fmt
+	runtime
+}
+
+pub def Greet(name string) (msg string) {
+	fmtPrint fmt.Sprintf
+	---
+	'Hello, %s!' -> fmtPrint:tpl
+	:name -> fmtPrint:args[0]
+	fmtPrint -> :msg
+}
+
+def Main(start any) (stop any) {
+	greet Greet
+	println fmt.Println
+	panic runtime.Panic
+	---
+	:start -> 'Ada' -> greet -> println:data
+	println:res -> :stop
+	println:err -> panic
+}

@@ -1,0 +1,21 @@
+inductive Code : ctype =
+  | BKY : Code
+  | ZZZ : Code;
+
+inductive City : ctype =
+  | Berkeley : City
+  | Unknown : City;
+
+inductive OptCity : ctype =
+  | None : OptCity
+  | Some : City -> OptCity;
+
+rec find_city : Code -> OptCity =
+fn code => case code of
+  | BKY => Some Berkeley
+  | ZZZ => None;
+
+rec resolve_city : Code -> City =
+fn code => case find_city code of
+  | Some city => city
+  | None => Unknown;

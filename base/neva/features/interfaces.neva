@@ -1,0 +1,18 @@
+import {
+	fmt
+}
+
+interface IGreeter(name string) (msg string)
+
+def FriendlyGreeter(name string) (msg string) {
+	sprintf fmt.Sprintf
+	---
+	'Hello, %s!' -> sprintf:tpl
+	:name -> sprintf:args[0]
+	sprintf -> :msg
+}
+
+def RunGreeter(greeter IGreeter)(start any) (msg string) {
+	---
+	:start -> 'Ada' -> greeter -> :msg
+}

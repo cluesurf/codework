@@ -1,0 +1,6 @@
+{# twig-language-server provides hover info and go-to-definition for macros #}
+{% macro greet(name) %}
+  {{- 'Hello, ' ~ name ~ '!' -}}
+{% endmacro %}
+
+{{ _self.greet('Ada') }}

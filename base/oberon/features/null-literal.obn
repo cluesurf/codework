@@ -1,0 +1,19 @@
+MODULE NullLiteral;
+IMPORT Out;
+TYPE
+  NamePtr = POINTER TO NameDesc;
+  NameDesc = RECORD text: ARRAY 32 OF CHAR END;
+
+PROCEDURE DisplayName(nickname: NamePtr; VAR out: ARRAY OF CHAR);
+BEGIN
+  IF nickname = NIL THEN out := "guest"
+  ELSE out := nickname.text
+  END
+END DisplayName;
+
+VAR nick: NamePtr; label: ARRAY 32 OF CHAR;
+BEGIN
+  nick := NIL;
+  DisplayName(nick, label);
+  Out.String(label); Out.Ln
+END NullLiteral.

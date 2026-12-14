@@ -1,0 +1,14 @@
+import "std/io"
+
+func applyTwice(fn func(int) int, value int) int {
+    return fn(fn(value))
+}
+
+func addThree(x int) int {
+    return x + 3
+}
+
+func main() !int {
+    try io.Printf("{}\n", applyTwice(addThree, 4))
+    return 0
+}

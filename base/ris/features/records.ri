@@ -1,0 +1,6 @@
+# Immutable value record with named field access
+record Book, title: String, pages: Int64
+
+book = Book.new("SICP", 657)
+summary = "#{book.title} (#{book.pages} pages)"
+puts summary

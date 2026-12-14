@@ -1,0 +1,15 @@
+enum Shape {
+    Circle { radius: Int },
+    Rect { width: Int, height: Int },
+}
+
+fn area(shape: Shape) -> Int {
+    match shape {
+        Circle { radius } => { return 314159 * radius * radius / 100000 }
+        Rect { width, height } => { return width * height }
+    }
+}
+
+fn main() -> (Int, Int) {
+    return (area(Shape.Circle { radius: 2 }), area(Shape.Rect { width: 3, height: 4 }))
+}

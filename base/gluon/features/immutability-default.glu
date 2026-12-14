@@ -1,0 +1,9 @@
+let { ref, (<-), load } = import! std.reference
+
+let base = 10
+let next = base + 5
+
+let counter = ref 0
+counter <- load counter + 1
+counter <- load counter + 1
+(base, next, load counter)

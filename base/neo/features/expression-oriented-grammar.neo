@@ -1,0 +1,6 @@
+; Conditional expression evaluates directly to a string binding
+fn parityLabel (n : i64) -> Arr u8 _ =
+  let label = if n % 2 == 0 then "even" else "odd" in
+  label
+
+fn sample () -> Arr u8 _ = parityLabel(4)

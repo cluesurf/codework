@@ -1,0 +1,9 @@
+var ch: Channel[int] = Channel.new()
+
+go {
+  Channel.send(ch, 21)
+}
+
+var received = Channel.receive(ch)
+var doubled = received * 2
+println(doubled) // 42

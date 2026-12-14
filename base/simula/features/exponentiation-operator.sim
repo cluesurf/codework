@@ -1,0 +1,9 @@
+Begin
+   Integer RightGrouped, DefaultGrouped, NegatedPower;
+   RightGrouped := 2 ** (3 ** 2);
+   DefaultGrouped := 2 ** 3 ** 2;
+   NegatedPower := -2 ** 2;
+   OutInt(RightGrouped, 0); OutText(" ");
+   OutInt(DefaultGrouped, 0); OutText(" ");
+   OutInt(NegatedPower, 0); OutImage;
+End;

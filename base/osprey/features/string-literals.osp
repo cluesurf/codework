@@ -1,0 +1,5 @@
+fn main() -> Unit {
+    let greeting = "Hello, \"world\"\n"
+    expect(length(greeting), 15)
+    expect(endsWith(greeting, "\n"), true)
+}

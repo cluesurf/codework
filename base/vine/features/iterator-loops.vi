@@ -1,0 +1,8 @@
+pub fn sum_word_lengths() -> N32 {
+  let words = ["ant", "bear", "cat"];
+  let total = 0;
+  for word in words.iter() {
+    total += word.len();
+  }
+  total // 10
+}

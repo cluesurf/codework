@@ -1,0 +1,13 @@
+component PatternMatchDemo
+export Executable
+
+classifyScore(score: ZZ32): String =
+  case score of
+    100 => "perfect"
+    80:99 => "strong"
+    60:79 => "passing"
+    else => "retry"
+  end
+
+run() = println(classifyScore(100) " " classifyScore(88) " " classifyScore(65) " " classifyScore(42))
+end

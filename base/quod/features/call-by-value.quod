@@ -1,0 +1,15 @@
+fn addTenLocally(amount: int) -> int
+  ensures result == amount + 10
+{
+  let mut local = amount
+  local = local + 10
+  local
+}
+
+fn verifyCallerUnchanged() -> (int, int)
+  ensures result == (60, 50)
+{
+  let price = 50
+  let updated = addTenLocally(price)
+  (updated, price)
+}

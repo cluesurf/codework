@@ -1,0 +1,21 @@
+%use inequality/integers.
+
+%struct Stats = {
+  min : integer -> integer -> integer -> type.
+  min/l : min A B A <- B >= A.
+  min/r : min A B B <- A >= B.
+
+  max : integer -> integer -> integer -> type.
+  max/l : max A B A <- A >= B.
+  max/r : max A B B <- B >= A.
+
+  abs : integer -> integer -> type.
+  abs/pos : abs X X <- X >= 0.
+  abs/neg : abs X (0 - X) <- 0 >= X.
+}.
+
+% Bring only min and max into scope; abs stays unbound.
+%abbrev min = Stats.min.
+%abbrev max = Stats.max.
+
+%query 1 * (min 3 7 Result).

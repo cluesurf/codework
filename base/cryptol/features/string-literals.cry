@@ -1,0 +1,7 @@
+module Strings where
+
+greeting : [15][8]
+greeting = "Hello, \"world\"\n"
+
+endsWithNewline : Bit
+endsWithNewline = greeting ! 0 == '\n'

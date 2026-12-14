@@ -1,0 +1,13 @@
+module PortParser exposing (parsePort)
+
+parsePort : String -> Result String Int
+parsePort text =
+    when String.toInt text is
+        Just portNumber ->
+            if portNumber >= 1 && portNumber <= 65535 then
+                Ok portNumber
+            else
+                Err "Port must be between 1 and 65535"
+
+        Nothing ->
+            Err "Invalid integer"

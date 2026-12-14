@@ -1,0 +1,12 @@
+let mut probeCount = 0
+
+let probeSideEffect () =
+  probeCount <- probeCount + 1
+  true
+
+let pure safeDivides divisor dividend =
+  divisor != 0 && (dividend % divisor == 0)
+
+let divided = safeDivides 0 10
+let skipped = true || probeSideEffect ()
+print f"divided={divided} skipped={skipped} probeCount={probeCount}"

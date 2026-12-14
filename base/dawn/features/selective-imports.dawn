@@ -1,0 +1,5 @@
+use stats.{min, max}
+
+pub fn clampRange(a: Int, b: Int) -> (Int, Int) =
+  // Only min and max are imported; abs(-3) is an unbound-name error
+  (min(a, b), max(a, b))

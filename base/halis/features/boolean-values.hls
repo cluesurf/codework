@@ -1,0 +1,10 @@
+fn main() -> int uses IO {
+    let is_ready: bool = true
+    let has_error: bool = false
+    let can_run: bool = is_ready && !has_error
+    let failed: bool = !is_ready || has_error
+    # Using integer 1 where bool is required fails type checking
+    println(can_run.to_str())
+    println(failed.to_str())
+    return 0
+}

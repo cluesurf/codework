@@ -1,0 +1,20 @@
+fn parsePositive(text: String) throws(Error) -> Int {
+    let value = Int.parse(text);
+    if (value <= 0) {
+        throw Error("must be positive");
+    }
+    return value;
+}
+
+fn parseOrZero(text: String) -> Int {
+    try {
+        return parsePositive(text);
+    } catch problems {
+        return 0;
+    }
+}
+
+fn main() {
+    assert(parseOrZero("-4") == 0);
+    assert(parseOrZero("12") == 12);
+}

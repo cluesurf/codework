@@ -1,0 +1,5 @@
+; Standalone executables enter at main and exit with status 0
+(defn main []
+  (do
+    (IO.println "ready")
+    (System.exit 0)))

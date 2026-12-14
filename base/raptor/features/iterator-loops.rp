@@ -1,0 +1,8 @@
+my @words = ("ant", "bear", "cat");
+my $total_length = 0;
+
+for my $word (@words) {
+    $total_length = $total_length + length($word);
+}
+
+say $total_length; # 10

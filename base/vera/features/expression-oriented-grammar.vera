@@ -1,0 +1,8 @@
+public fn parity_label(@Int -> @String)
+  requires(true)
+  ensures(true)
+  effects(pure)
+{
+  let @String = if @Int.0 % 2 == 0 then { "even" } else { "odd" };
+  @String.0
+}

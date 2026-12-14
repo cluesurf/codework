@@ -1,0 +1,12 @@
+Chapter: NominalTypes
+
+  Account = record
+    id : Integer
+
+  Customer = record
+    id : Integer
+
+  close-account : Account -> Integer
+  close-account (account) = account.id
+
+  closed : Integer = close-account (Account { id = 1 })

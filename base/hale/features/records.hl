@@ -1,0 +1,13 @@
+type Book {
+    title: String;
+    pages: Int;
+}
+
+fn formatBook(book: Book) -> String {
+    return book.title + " (" + to_string(book.pages) + " pages)";
+}
+
+fn main() {
+    let sicp = Book { title: "SICP", pages: 657 };
+    println(formatBook(sicp)); // SICP (657 pages)
+}

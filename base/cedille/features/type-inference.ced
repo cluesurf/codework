@@ -1,0 +1,16 @@
+module typeInference.
+
+import nat.
+
+data List (A : ★) : ★
+  = nil : List
+  | cons : A ➔ List ➔ List.
+
+sumDoubled : List ·Nat ➔ Nat
+  = λ xs . μ go . xs {
+    | nil => zero
+    | cons x rest => add (mult n2 x) (go rest)
+    }.
+
+items  : List ·Nat = cons n1 (cons n2 (cons n3 nil)).
+result : Nat = sumDoubled items.

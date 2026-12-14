@@ -1,0 +1,10 @@
+fn scoped_totals() : (Int, Int) =
+  let total = 10
+  let inner_total =
+    let total = 25
+    total
+  (inner_total, total)
+
+fn main() : Unit =
+  let (inner, outer) = scoped_totals()
+  println("({show_int(inner)}, {show_int(outer)})")

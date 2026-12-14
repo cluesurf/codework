@@ -1,0 +1,10 @@
+type Book =
+    title: String
+    pages: U32
+
+summarize (book: Book) : String =
+    "${book.title} (${book.pages} pages)"
+
+main () =
+    book = Book "SICP" 657
+    print (summarize book)

@@ -1,0 +1,5 @@
+// Execute directly without a separate compile step:
+//   ant run hello.ant
+var recipient = "Ada"
+var message = "Hello, ${recipient}!"
+println(message) // Hello, Ada!

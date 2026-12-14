@@ -1,0 +1,7 @@
+" ada lovelace "
+  ~> $trim()
+  ~> $split(" ")
+  ~> $map(function($word) {
+    $uppercase($substring($word, 0, 1)) & $substring($word, 1)
+  })
+  ~> $join(" ")

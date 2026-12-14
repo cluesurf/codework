@@ -1,0 +1,7 @@
+// Cross-compile from one host without external sysroots:
+//   narrac build --target x86_64-linux hello.nra -o hello-linux
+//   narrac build --target aarch64-macos hello.nra -o hello-macos
+export function run(args: Array<string>): int uses io {
+  print("Hello, Ada!")
+  return 0
+}

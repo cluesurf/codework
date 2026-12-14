@@ -1,0 +1,12 @@
+fn circle_area(radius: f64) -> f64 {
+    return 3.141592653589793 * radius * radius;
+}
+
+fn main() -> int {
+    let area = circle_area(2.5);
+    let inf: f64 = 1.0 / 0.0;
+    let nan_val: f64 = 0.0 / 0.0;
+    assert(area > 19.63495 && area < 19.63496, "area matches pi * 2.5^2");
+    assert(inf > 1e300 && nan_val != nan_val, "IEEE-754 Infinity and NaN hold");
+    return 0;
+}

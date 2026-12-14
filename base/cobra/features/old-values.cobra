@@ -1,0 +1,13 @@
+class Counter
+    var _value as int = 0
+
+    get value from var
+
+    def bump(delta as int)
+        ensure _value == old _value + delta
+        _value += delta
+
+    test
+        c = Counter()
+        c.bump(5)
+        assert c.value == 5

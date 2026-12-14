@@ -1,0 +1,17 @@
+module net {
+    fn parse_port(raw: Text) -> Result<u16, Text> {
+        let n = raw.parse_i64()?
+        if n < 1 || n > 65535 { return Err("out of range") }
+        return Ok(n as u16)
+    }
+
+    fn check_privileged(port: u16) -> Result<u16, Text> {
+        if port < 1024 { return Err("privileged port") }
+        return Ok(port)
+    }
+
+    pub fn resolve_port(raw: Text) -> Result<u16, Text> {
+        let port = parse_port(raw)?
+        return check_privileged(port)
+    }
+}

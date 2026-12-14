@@ -1,0 +1,13 @@
+%!PS
+/scale 2 def
+/scaled {
+  scale mul
+} def
+/withScaleTen {
+  << /scale 10 >> begin
+    scaled
+  end
+} def
+
+4 withScaleTen =
+4 scaled =

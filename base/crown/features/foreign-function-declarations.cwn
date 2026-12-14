@@ -1,0 +1,9 @@
+module ffi {
+    extern "C" fn abs(value: i32) -> i32
+
+    pub fn call_abs() -> (i32, i32) {
+        unsafe {
+            return (abs(-42), abs(17))
+        }
+    }
+}

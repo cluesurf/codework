@@ -1,0 +1,8 @@
+add_ten_locally(amount: Int): Int =
+    local = !amount
+    local.update! v -> v + 10
+    local.copy()
+
+price = 50
+returned = add_ten_locally(price)
+assert returned == 60 and price == 50

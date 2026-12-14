@@ -1,0 +1,18 @@
+let mut probe_count = 0
+
+func probe_side_effect() -> Bool {
+    probe_count = probe_count + 1
+    return true
+}
+
+func safe_divides(divisor: Int, dividend: Int) -> Bool {
+    return divisor != 0 && (dividend % divisor == 0)
+}
+
+func main() {
+    let divides = safe_divides(0, 10)
+    let skipped = true || probe_side_effect()
+    println(divides)
+    println(skipped)
+    println(probe_count)
+}

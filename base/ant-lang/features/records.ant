@@ -1,0 +1,11 @@
+type Book = {
+  title: string,
+  pages: int,
+}
+
+func describeBook(book: Book): string {
+  "${book.title} (${book.pages} pages)"
+}
+
+const classic = Book{ title: "SICP", pages: 657 }
+println(describeBook(classic)) // SICP (657 pages)

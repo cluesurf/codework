@@ -1,0 +1,8 @@
+CONTEXT StructuralEquality
+CONSTANTS leftNode rightNode
+AXIOMS
+  axm1: leftNode = ("a" ↦ { 1 ↦ 1, 2 ↦ 2 })
+  axm2: rightNode = ("a" ↦ { 1 ↦ 1, 2 ↦ 2 })
+THEOREMS
+  thm1: leftNode = rightNode
+END

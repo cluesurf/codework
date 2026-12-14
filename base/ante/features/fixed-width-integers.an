@@ -1,0 +1,7 @@
+main () =
+    small: I8 = 127
+    port: U16 = 65535
+    counter: I64 = 1_000_000_000_000
+    print (small, size_of I8)
+    print (port, size_of U16)
+    print (counter, size_of I64)

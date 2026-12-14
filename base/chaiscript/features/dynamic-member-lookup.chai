@@ -1,0 +1,14 @@
+class JsonBag {
+    var entries
+    def JsonBag(entries) { this.entries = entries }
+}
+
+def method_missing(JsonBag bag, string name, Vector params) {
+    if (bag.entries.count(name) > 0) {
+        return bag.entries[name]
+    }
+}
+
+var bag = JsonBag(["host": "localhost"])
+var host = bag.host       // "localhost"
+var missing = bag.missing // void

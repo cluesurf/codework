@@ -1,0 +1,7 @@
+rec let sum_to n acc : Int -> Int -> Int =
+    if n <= 0 then
+        acc
+    else
+        sum_to (n - 1) (acc + n)
+
+sum_to 100000 0

@@ -1,0 +1,11 @@
+LF nat : type = | z : nat | s : nat -> nat;
+
+LF eq : nat -> nat -> type =
+  | refl : eq N N;
+
+% Hereditary substitution reduces PlusTwo[Three] to 5 definitionally.
+rec two_plus_three_eq_five : [ |- eq (s (s (s (s (s z))))) (s (s (s (s (s z)))))] =
+  let [x:nat |- PlusTwo] = [x:nat |- s (s x)] in
+  let [ |- Three] = [ |- s (s (s z))] in
+  let [ |- Witness] : [ |- eq PlusTwo[Three] (s (s (s (s (s z)))))] = [ |- refl] in
+  [ |- Witness];

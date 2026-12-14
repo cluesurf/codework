@@ -1,0 +1,20 @@
+MODULE Accounts;
+IMPORT Out;
+TYPE
+  BankAccount* = RECORD
+    owner*: ARRAY 32 OF CHAR;
+    balance*: INTEGER
+  END;
+
+PROCEDURE Deposit*(VAR self: BankAccount; amount: INTEGER): INTEGER;
+BEGIN
+  self.balance := self.balance + amount;
+  RETURN self.balance
+END Deposit;
+
+VAR a, b: BankAccount;
+BEGIN
+  a.owner := "Ada"; a.balance := 100;
+  b.owner := "Lin"; b.balance := 100;
+  Out.Int(Deposit(a, 50), 0); Out.Char(' '); Out.Int(b.balance, 0); Out.Ln
+END Accounts.

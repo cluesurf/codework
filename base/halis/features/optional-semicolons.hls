@@ -1,0 +1,10 @@
+fn sum_pair(a: int, b: int) -> int {
+    let left: int = a + 1
+    let right: int = b + 1
+    return left + right
+}
+
+fn main() -> int uses IO {
+    println(sum_pair(4, 5).to_str())
+    return 0
+}

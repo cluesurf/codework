@@ -1,0 +1,6 @@
+extern
+    hypot: F64 -> F64 -> F64
+
+main () =
+    // Direct native C call with zero marshaling or wrapper overhead
+    print (hypot 3.0 4.0)

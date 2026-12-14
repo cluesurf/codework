@@ -1,0 +1,9 @@
+pure fn square_sum(a: int, b: int) -> int {
+    # Performing println or mutating global state here fails to compile
+    return a * a + b * b
+}
+
+fn main() -> int uses IO {
+    println(square_sum(3, 4).to_str())
+    return 0
+}

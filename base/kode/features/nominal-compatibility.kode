@@ -1,0 +1,14 @@
+class Account {
+    id: int
+}
+
+class Customer {
+    id: int
+}
+
+fn closeAccount(account: Account) -> int {
+    return account.id
+}
+
+print(closeAccount(Account(id: 1)))
+// closeAccount(Customer(id: 1)) // Compile error: expected Account, found Customer

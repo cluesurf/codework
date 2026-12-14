@@ -1,0 +1,6 @@
+{% set allowed_roles = ["admin", "editor", "viewer"] %}
+{% macro is_allowed_role(role) -%}
+  {{ role in allowed_roles }}
+{%- endmacro %}
+{{ is_allowed_role("editor") }}
+{{ is_allowed_role("guest") }}

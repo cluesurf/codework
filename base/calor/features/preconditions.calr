@@ -1,0 +1,11 @@
+module Preconditions
+  func SafeDiv public (int:a, int:b | (# != 0)) -> int
+    !
+    return a / b
+
+  func CheckedCall public (int:a, int:b) -> int
+    !
+    if b != 0
+      return SafeDiv(a, b)
+    // An unguarded SafeDiv(a, 0) fails Z3 verification
+    return 0

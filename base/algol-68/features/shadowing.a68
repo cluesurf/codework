@@ -1,0 +1,18 @@
+BEGIN
+  PROC parse int = (STRING s) INT:
+  BEGIN
+    INT n := 0;
+    FOR i TO UPB s DO n := n * 10 + (ABS s[i] - ABS "0") OD;
+    n
+  END;
+  STRING value = "42";
+  INT parsed = parse int(value);
+  BEGIN
+    INT value = parsed;
+    INT doubled = value * 2;
+    BEGIN
+      INT value = doubled;
+      print((value, newline))
+    END
+  END
+END

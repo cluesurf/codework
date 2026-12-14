@@ -1,0 +1,11 @@
+fn double_read() -> i64
+  req true
+  ens result == 20
+  fx  pure
+{
+  let score: i64 = 10;
+  let ref_a: &i64 = &score;
+  let ref_b: &i64 = &score;
+  // score = 12; // compile error: cannot mutate `score` while shared borrows are live
+  *ref_a + *ref_b
+}

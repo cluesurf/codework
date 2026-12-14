@@ -1,0 +1,18 @@
+module guards {
+    resource ScopeGuard {
+        name: Text
+        log: Vec<Text>
+
+        drop {
+            self.log.push("drop:" + self.name)
+        }
+    }
+
+    pub fn run(log: Vec<Text>) -> void {
+        let outer = ScopeGuard { name: "outer", log: log }
+        {
+            let inner = ScopeGuard { name: "inner", log: log }
+        }
+        // inner drops first, then outer: ["drop:inner", "drop:outer"]
+    }
+}

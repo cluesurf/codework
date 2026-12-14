@@ -1,0 +1,9 @@
+fn circle_area(radius : Float) : Float =
+  3.141592653589793 * radius * radius
+
+fn main() : Unit =
+  let area = circle_area(2.5)
+  let inf = 1.0 / 0.0
+  let nan = 0.0 / 0.0
+  let nan_unequal = nan != nan
+  println("{show_float(area)}, {show_float(inf)}, {show_bool(nan_unequal)}")

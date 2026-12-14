@@ -1,0 +1,10 @@
+@use 'sass:meta'
+
+@function add-three($x)
+  @return $x + 3
+
+@function apply-twice($fn, $value)
+  @return meta.call($fn, meta.call($fn, $value))
+
+.output
+  --twice: #{apply-twice(meta.get-function('add-three'), 4)}

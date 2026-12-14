@@ -1,0 +1,23 @@
+MODULE CheckedDowncasts;
+IMPORT Strings, Out;
+TYPE
+  Value = POINTER TO ValueDesc;
+  ValueDesc = RECORD END;
+  StringVal = POINTER TO StringValDesc;
+  StringValDesc = RECORD (ValueDesc) text: ARRAY 32 OF CHAR END;
+
+PROCEDURE StringLengthOrMinusOne(v: Value): INTEGER;
+BEGIN
+  IF v IS StringVal THEN
+    RETURN Strings.Length(v(StringVal).text)
+  ELSE
+    RETURN -1
+  END
+END StringLengthOrMinusOne;
+
+VAR s: StringVal; base: Value;
+BEGIN
+  NEW(s); s.text := "Oberon"; NEW(base);
+  Out.Int(StringLengthOrMinusOne(s), 0); Out.Char(' ');
+  Out.Int(StringLengthOrMinusOne(base), 0); Out.Ln
+END CheckedDowncasts.

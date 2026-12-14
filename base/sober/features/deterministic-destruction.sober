@@ -1,0 +1,17 @@
+package main
+
+func runScoped() []string {
+    mut log := []string{}
+    {
+        defer { log = append(log, "drop:outer") }
+        {
+            defer { log = append(log, "drop:inner") }
+        }
+    }
+    return log
+}
+
+func main() int {
+    println("${runScoped()}") // [drop:inner, drop:outer]
+    return 0
+}

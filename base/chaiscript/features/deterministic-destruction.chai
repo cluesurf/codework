@@ -1,0 +1,14 @@
+// Host C++ RAII guards invoke ~ScopeGuard() in reverse LIFO order at block exit.
+def withGuard(name, log, body) {
+    try {
+        body()
+    } finally {
+        log.push_back("drop:" + name)
+    }
+}
+
+var log = []
+withGuard("outer", log, fun[&log]() {
+    withGuard("inner", log, fun() {})
+})
+// log == ["drop:inner", "drop:outer"]

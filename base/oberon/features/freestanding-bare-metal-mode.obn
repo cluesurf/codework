@@ -1,0 +1,16 @@
+(* Project Oberon bare-metal module: zero OS or libc runtime linkage *)
+MODULE Mmio;
+IMPORT SYSTEM;
+CONST
+  LedAddr = -60;
+
+PROCEDURE AddMmio*(a, b: INTEGER): INTEGER;
+BEGIN
+  RETURN a + b
+END AddMmio;
+
+PROCEDURE WriteRegister*(a, b: INTEGER);
+BEGIN
+  SYSTEM.PUT(LedAddr, AddMmio(a, b))
+END WriteRegister;
+END Mmio.

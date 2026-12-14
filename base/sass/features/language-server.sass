@@ -1,0 +1,9 @@
+// Indexed by sass-language-server for hover docs and go-to-definition.
+/// Greets a caller by name.
+/// @param {String} $name
+/// @return {String}
+@function greet($name)
+  @return "Hello, #{$name}!"
+
+.welcome::after
+  content: greet("Ada")

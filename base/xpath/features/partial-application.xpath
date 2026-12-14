@@ -1,0 +1,5 @@
+let $formatTag := function($prefix as xs:string, $text as xs:string) as xs:string {
+      $prefix || $text
+    },
+    $infoLog := $formatTag('[info] ', ?)
+return $infoLog('ready')

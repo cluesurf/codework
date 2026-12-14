@@ -1,0 +1,8 @@
+BEGIN
+  CHAR lf = REPR 10;
+  # Double quotes are escaped by doubling them inside string literals #
+  STRING greeting = "Hello, ""world""" + lf;
+  BOOL ends with lf = greeting[UPB greeting] = lf;
+  print((UPB greeting, ends with lf, newline));
+  print(greeting)
+END

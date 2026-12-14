@@ -1,0 +1,13 @@
+grammar;
+
+pub DoubledSum: i32 = {
+    "sum" => {
+        let numbers = [1, 2, 3];
+        let mut total = 0;
+        for value in numbers {
+            let doubled = value * 2;
+            total += doubled;
+        }
+        total
+    },
+};

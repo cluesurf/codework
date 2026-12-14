@@ -1,0 +1,14 @@
+package main
+
+func sumMiddle() int {
+    nums := []int{10, 20, 30, 40, 50}
+    middle := nums[1:4]
+    mut total := 0
+    for v in middle { total += v }
+    return total
+}
+
+func main() int {
+    println("${sumMiddle()}") // 90
+    return 0
+}

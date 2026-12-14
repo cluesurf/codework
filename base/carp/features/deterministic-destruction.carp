@@ -1,0 +1,13 @@
+; Custom Type.delete runs deterministically in reverse order at scope exit
+(deftype ScopeGuard [name String])
+
+(defmodule ScopeGuard
+  (defn delete [g]
+    (do
+      (IO.println &(fmt "drop:%s" (ScopeGuard.name &g)))
+      (String.delete (ScopeGuard.name g)))))
+
+(defn main []
+  (let [outer (ScopeGuard.init @"outer")]
+    (let [inner (ScopeGuard.init @"inner")]
+      ()))) ; prints drop:inner then drop:outer

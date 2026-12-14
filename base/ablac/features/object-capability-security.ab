@@ -1,0 +1,16 @@
+interface FileReader {
+    fun readAll(): string
+}
+
+fun countLines(reader: FileReader): int {
+    val text = reader.readAll()
+    if (text.length == 0) { return 0 }
+    return text.split("\n").length
+}
+
+// Untrusted code receives only the FileReader capability with no ambient FS/net API
+fun main: int {
+    val reader = openReadOnly("/tmp/data.txt")
+    print("${countLines(reader)}")
+    return 0
+}

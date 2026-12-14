@@ -1,0 +1,21 @@
+fun fibonacci(): Generator<int> {
+    var a = 0
+    var b = 1
+    while (true) {
+        yield a
+        val next = a + b
+        a = b
+        b = next
+    }
+}
+
+fun main: int {
+    val results = List<int>()
+    for (value in fibonacci()) {
+        results.push(value)
+        if (results.length == 6) {
+            break
+        }
+    }
+    return 0
+}

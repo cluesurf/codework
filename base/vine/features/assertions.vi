@@ -1,0 +1,4 @@
+pub fn positive_ratio(numerator: F64, denominator: F64) -> F64 {
+  assert(denominator > 0.0, "denominator must be positive");
+  numerator / denominator
+}

@@ -1,0 +1,15 @@
+module Blocks
+
+struct Pair {
+    inner: i64,
+    outer: i64,
+}
+
+fn shadow_block() -> Pair {
+    let total: i64 = 10;
+    let inner_total: i64 = {
+        let total: i64 = 25;
+        total
+    };
+    Pair { inner: inner_total, outer: total }
+}

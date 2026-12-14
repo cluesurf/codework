@@ -1,0 +1,11 @@
+fmod BIG-NAT is
+  protecting NAT .
+  op factorial : Nat -> Nat .
+  var N : NzNat .
+  eq factorial(0) = 1 .
+  eq factorial(N) = N * factorial(sd(N, 1)) .
+endfm
+
+--- Maude Nat and Int use arbitrary-precision arithmetic natively
+red 2 ^ 100 .
+red factorial(30) .

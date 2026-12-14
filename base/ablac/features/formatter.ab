@@ -1,0 +1,9 @@
+// Format canonical Abla style via: ablac fmt greet.ab
+fun greet(name: string): string {
+    return "Hello, $name!"
+}
+
+fun main: int {
+    print(greet("Ada"))
+    return 0
+}

@@ -1,0 +1,11 @@
+package main
+
+func main() int {
+    isReady := true
+    hasError := false
+    canRun := isReady && !hasError
+    failed := !isReady || hasError
+    // if 1 { ... } fails to compile: integers are not booleans
+    println("${canRun} ${failed}") // true false
+    return 0
+}

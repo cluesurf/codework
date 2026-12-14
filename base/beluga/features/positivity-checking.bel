@@ -1,0 +1,12 @@
+inductive Bool : ctype =
+  | True : Bool
+  | False : Bool;
+
+inductive Tree : ctype =
+  | Node : TreeList -> Tree
+and inductive TreeList : ctype =
+  | TNil : TreeList
+  | TCons : Tree -> TreeList -> TreeList;
+
+% Rejected by strict positivity checking (contravariant occurrence):
+% inductive Bad : ctype = | Wrap : (Bad -> Bool) -> Bad;

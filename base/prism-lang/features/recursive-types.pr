@@ -1,0 +1,12 @@
+type IntList =
+  | Empty
+  | Cons(Int, IntList)
+
+fn sum_list(xs : IntList) : Int =
+  match xs of
+    Empty => 0
+    Cons(head, tail) => head + sum_list(tail)
+
+fn main() : Unit =
+  let numbers = Cons(1, Cons(2, Cons(3, Empty)))
+  println(show_int(sum_list(numbers)))

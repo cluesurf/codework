@@ -1,0 +1,9 @@
+BEGIN
+  PROC http label = (INT code) STRING:
+    IF code = 200 THEN "ok"
+    ELIF code = 404 THEN "not found"
+    ELIF code = 500 THEN "server error"
+    ELSE "other"
+    FI;
+  print((http label(200), " ", http label(404), " ", http label(500), " ", http label(418), newline))
+END

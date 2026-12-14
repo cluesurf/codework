@@ -1,0 +1,17 @@
+fn exec_shell(cmd: Text @trusted, runner: cap shell.exec) -> Text {
+    return runner.exec(cmd)
+}
+
+fn allow_alnum(raw: Text) -> Text @trusted {
+    let cleaned = trim(raw)
+    if len(cleaned) == 0 or contains(cleaned, " ") or contains(cleaned, ";") {
+        fail("invalid command characters")
+    }
+    return cleaned
+}
+
+fn run_command(user_arg: Text, runner: cap shell.exec) -> Text {
+    // Passing untrusted user_arg directly to exec_shell fails check with E006
+    let safe_cmd = allow_alnum(user_arg)
+    return exec_shell(safe_cmd, runner)
+}

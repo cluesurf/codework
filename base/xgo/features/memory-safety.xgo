@@ -1,0 +1,12 @@
+func sumSlice(slice []int) int {
+	total := 0
+	for _, value := range slice {
+		total += value
+	}
+	return total
+}
+
+values := []int{10, 20, 30}
+total := sumSlice(values[:])
+values = append(values, total)
+println "sum:", total, "len:", len(values)

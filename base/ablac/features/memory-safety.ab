@@ -1,0 +1,16 @@
+fun sumSlice(values: &[int]): int {
+    var total = 0
+    for (v in values) {
+        total += v
+    }
+    return total
+}
+
+fun main: int {
+    var numbers = List<int>([10, 20, 30])
+    val before = sumSlice(&numbers)
+    numbers.push(40)
+    val after = sumSlice(&numbers)
+    print("$before -> $after")
+    return 0
+}

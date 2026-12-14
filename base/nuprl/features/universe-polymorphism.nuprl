@@ -1,0 +1,10 @@
+*A poly_id
+poly_id(x) == x
+
+*T poly_id_wf
+⊢ ∀A:𝕌{i}. ∀x:A. poly_id(x) ∈ A
+BY Auto
+
+*T poly_id_uses
+⊢ (poly_id(42) ∈ ℕ) ∧ (poly_id(ℕ) ∈ 𝕌{1})
+BY Auto

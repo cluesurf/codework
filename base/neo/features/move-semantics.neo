@@ -1,0 +1,7 @@
+; Consuming a unique buffer moves ownership once without copying
+fn consume (text : unique Arr u8 _) -> i64 = len(text)
+
+fn demo () -> i64 =
+  let buffer = "hello" in
+  consume(buffer)
+  ; Reading buffer again here fails ownership checking

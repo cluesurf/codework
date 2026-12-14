@@ -1,0 +1,5 @@
+(: XPath provides no clock, filesystem, or environment-mutation primitives :)
+let $normalize-name := function($s as xs:string) as xs:string {
+  normalize-space($s)
+}
+return ($normalize-name(' Ada '), $normalize-name(' Ada ') eq 'Ada')

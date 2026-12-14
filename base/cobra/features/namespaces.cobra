@@ -1,0 +1,14 @@
+namespace Csv
+    class Formatter
+        def format(x as String) as String is shared
+            return '[x],ok'
+
+namespace Tsv
+    class Formatter
+        def format(x as String) as String is shared
+            return '[x]\tok'
+
+class Program
+    def main is shared
+        assert Csv.Formatter.format('a') == 'a,ok'
+        assert Tsv.Formatter.format('a') == 'a\tok'

@@ -1,0 +1,11 @@
+fn addTenLocally(amount: int) -> int {
+    let updated = amount + 10
+    updated
+}
+
+test("arguments pass by value without mutating caller", fn() => {
+    let price = 50
+    let raised = addTenLocally(price)
+    expect(raised, 60)
+    expect(price, 50)
+})

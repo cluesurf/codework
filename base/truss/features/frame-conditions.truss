@@ -1,0 +1,21 @@
+struct Point {
+    x: Int64,
+    y: Int64
+}
+
+function setX(p: &mutable Point, v: Int64)
+    ensures p.x == v and p.y == old(p.y)
+    terminates
+    effects { read(p), write(p) }
+{
+    p.x = v
+}
+
+function verifyDisjoint(p: &mutable Point, q: &Point)
+    requires p != q
+    ensures q.x == old(q.x)
+{
+    let before = q.x
+    setX(p, 9)
+    proof { assert q.x == before }
+}

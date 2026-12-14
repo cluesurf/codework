@@ -1,0 +1,15 @@
+// Without `*` or `?`, FileHandle is strictly linear: never copied or dropped.
+pub struct FileHandle(N32);
+
+pub fn open_handle(fd: N32) -> FileHandle {
+  FileHandle(fd)
+}
+
+pub fn close_handle(FileHandle(fd): FileHandle) -> N32 {
+  fd
+}
+
+pub fn use_once() -> N32 {
+  let handle = open_handle(7);
+  close_handle(handle)
+}

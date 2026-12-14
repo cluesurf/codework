@@ -1,0 +1,8 @@
+data Unit : spec Type :=
+  | unit : Unit
+
+def record-ping : run Unit :=
+  unit
+
+def done : run Unit := record-ping
+def done-is-unit : evidence {done == unit : Unit} := refl

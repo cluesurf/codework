@@ -1,0 +1,5 @@
+pub fn check_greeting() -> (String, Bool) {
+  let greeting = "Hello, \"world\"\n";
+  let has_newline = greeting.ends_with("\n");
+  (greeting, has_newline)
+}

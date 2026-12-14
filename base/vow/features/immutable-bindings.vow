@@ -1,0 +1,9 @@
+module Ports
+
+fn next_port() -> i64 {
+    let port: i64 = 8080;
+    let next: i64 = port + 1;
+    // Compile error: cannot assign to immutable binding `port`
+    // port = 9090;
+    next
+}

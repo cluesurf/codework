@@ -1,0 +1,12 @@
+// One shared Hale source file compiles to native LLVM and WebAssembly:
+//   hale build --target native greet.hl -o greet
+//   hale build --target wasm32 greet.hl -o greet.wasm
+
+@no_syscall @deterministic
+fn greet(name: String) -> String {
+    return "Hello, " + name + "!";
+}
+
+fn main() {
+    println(greet("Ada"));
+}

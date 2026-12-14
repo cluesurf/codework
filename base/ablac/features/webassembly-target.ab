@@ -1,0 +1,4 @@
+// Compile to WebAssembly: ablac build math.ab --target wasm32-unknown -o math.wasm
+export fun add(a: i32, b: i32): i32 {
+    return a + b
+}

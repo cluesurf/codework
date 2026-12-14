@@ -1,0 +1,9 @@
+module Closures
+  func MakeAdder public (int:step) -> Func<int, int>
+    !
+    return (int:x) => x + step
+
+  func Demo public () -> int
+    !
+    let addFive = MakeAdder(5)
+    return addFive(7)

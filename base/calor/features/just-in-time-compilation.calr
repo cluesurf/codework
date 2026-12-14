@@ -1,0 +1,12 @@
+module HotLoop
+  // RyuJIT tiers this hot CLR loop up to native machine code during execution
+  func SumStep public (int:n | (# >= 0)) -> long
+    !
+    let mut total: long = 0
+    for i in 1..n
+      total = total + i
+    return total
+
+  func Demo public () -> long
+    !
+    return SumStep(100000)

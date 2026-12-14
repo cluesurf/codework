@@ -1,0 +1,5 @@
+port = 8080
+next_port = port + 1
+
+# Reassigning `port = 9090` fails to compile in Erg.
+assert next_port == 8081

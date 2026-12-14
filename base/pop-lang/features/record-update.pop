@@ -1,0 +1,13 @@
+namespace Demo.Profiles
+
+public record Profile
+    name: String
+    role: String
+    active: Bool
+end
+
+public function demo(): (String, String)
+    local profile = Profile { name = "Ada", role = "member", active = true }
+    local promoted = profile with { role = "admin" }
+    return (profile.role, promoted.role)
+end

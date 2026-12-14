@@ -1,0 +1,6 @@
+let pure addOne x = x + 1
+let pure square x = x * x
+
+let operations = [addOne, square]
+let result = List.fold (fn acc op -> op acc) 3 operations
+print result

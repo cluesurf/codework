@@ -1,0 +1,7 @@
+fn line_total(unit_price : Int, quantity : Int) : Int =
+  unit_price * quantity
+
+fn main() : Unit =
+  let total : Int = line_total(15, 3)
+  -- line_total("15", 3) is rejected statically before execution
+  println(show_int(total))

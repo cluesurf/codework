@@ -1,0 +1,10 @@
+// In Garden's live image session, top-level definitions persist across saved snapshots
+fun session_counter(): Int {
+    42
+}
+
+fun main(_args: List<String>) {
+    // After saving and reopening the Garden session image, session_counter() reads 42
+    assert(session_counter() == 42)
+    println(session_counter().string())
+}

@@ -1,0 +1,11 @@
+-- Unit type has a single value written nil
+module body Ping is
+    function recordPing(): Unit is
+        return nil;
+    end;
+
+    function verifyUnit(): Bool is
+        let done: Unit := recordPing();
+        return done = nil;
+    end;
+end module body.

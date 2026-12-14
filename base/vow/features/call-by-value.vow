@@ -1,0 +1,14 @@
+module CallByValue
+
+fn add_ten_locally(amount: i64) -> i64 {
+    let mut local: i64 = amount;
+    local = local + 10;
+    local
+}
+
+fn main() -> i32 {
+    let price: i64 = 50;
+    let updated: i64 = add_ten_locally(price);
+    // updated == 60 while price remains 50
+    if updated == 60 && price == 50 { 0 } else { 1 }
+}

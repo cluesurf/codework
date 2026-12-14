@@ -1,0 +1,12 @@
+fmod BOOLEAN-LOGIC is
+  protecting BOOL .
+  ops isReady hasError canProceed shouldStop : -> Bool .
+  eq isReady = true .
+  eq hasError = false .
+  eq canProceed = isReady and not hasError .
+  eq shouldStop = not isReady or hasError .
+  --- Int is disjoint from Bool so 1 cannot substitute for a Bool.
+endfm
+
+red canProceed .
+red shouldStop .

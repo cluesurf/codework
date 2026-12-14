@@ -1,0 +1,14 @@
+async fun loadGreeting(name: string): string {
+    return "Hello, $name!"
+}
+
+async fun fetchGreeting(name: string): string {
+    val message = await loadGreeting(name)
+    return message
+}
+
+fun main: int {
+    val greeting = await fetchGreeting("Ada")
+    print(greeting)
+    return 0
+}

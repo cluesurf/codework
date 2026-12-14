@@ -1,0 +1,6 @@
+; Prefix operator-before-operand evaluation avoids precedence ambiguity
+(defn compute-scaled [a b c]
+  (* (+ a b) c))
+
+(defn main []
+  (IO.println &(Int.str (compute-scaled 3 4 5)))) ; 35

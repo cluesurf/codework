@@ -1,0 +1,15 @@
+public fn parse_port(@String -> @Result<Int, String>)
+  requires(true)
+  ensures(true)
+  effects(pure)
+{
+  match parse_int(@String.0) {
+    Ok(@Int) ->
+      if @Int.0 >= 1 && @Int.0 <= 65535 then {
+        Ok(@Int.0)
+      } else {
+        Err("port out of range")
+      },
+    Err(@String) -> Err("invalid integer")
+  }
+}

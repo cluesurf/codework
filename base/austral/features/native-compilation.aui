@@ -1,0 +1,8 @@
+-- Compile to a standalone native binary: austral compile Hello.aum --entrypoint=Hello:main --output=hello
+module body Hello is
+    function main(root: RootCapability): ExitCode is
+        printLn("Hello, Ada!");
+        surrenderRoot(root);
+        return ExitSuccess();
+    end;
+end module body.

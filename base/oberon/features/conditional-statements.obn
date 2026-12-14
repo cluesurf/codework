@@ -1,0 +1,20 @@
+MODULE ConditionalStmt;
+IMPORT Strings, Out;
+
+PROCEDURE RecordSign(n: INTEGER; VAR log: ARRAY OF CHAR);
+BEGIN
+  IF n > 0 THEN
+    Strings.Append("pos", log)
+  ELSIF n = 0 THEN
+    Strings.Append("zero", log)
+  ELSE
+    Strings.Append("neg", log)
+  END
+END RecordSign;
+
+VAR log: ARRAY 32 OF CHAR;
+BEGIN
+  log := "";
+  RecordSign(-4, log);
+  Out.String(log); Out.Ln
+END ConditionalStmt.

@@ -1,0 +1,9 @@
+fmod STRING-LITERALS is
+  protecting STRING .
+  op greeting : -> String .
+  eq greeting = "Hello, \"world\"\n" .
+endfm
+
+red greeting .
+red length(greeting) .
+red find(greeting, "world", 0) .

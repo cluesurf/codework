@@ -1,0 +1,11 @@
+@use 'sass:map'
+@use 'sass:meta'
+
+$user: (id: 1, name: "Ada")
+
+@function field-names($record)
+  @return map.keys($record)
+
+.schema
+  --fields: #{field-names($user)}
+  --kind: #{meta.type-of($user)}

@@ -1,0 +1,13 @@
+%use equality/rationals.
+
+shape : type.
+circle : rational -> shape.
+rect : rational -> rational -> shape.
+
+area : shape -> rational -> type.
+area/circle : area (circle R) (314159/100000 * R * R).
+area/rect : area (rect W H) (W * H).
+
+%mode area +S -A.
+%worlds () (area _ _).
+%total S (area S _).

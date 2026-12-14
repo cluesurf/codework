@@ -1,0 +1,11 @@
+export enum Shape {
+  Circle(r: f64)
+  Rect(w: f64, h: f64)
+}
+
+export function area(shape: Shape): f64 {
+  return match (shape) {
+    Shape.Circle(r) => 3.141592653589793 * r * r
+    Shape.Rect(w, h) => w * h
+  }
+}

@@ -1,0 +1,10 @@
+data Book {
+    title: String
+    pages: Int
+}
+
+func main() {
+    let book = Book { title: "SICP", pages: 657 }
+    let summary = book.title + " (" + book.pages.to_string() + " pages)"
+    println(summary)
+}

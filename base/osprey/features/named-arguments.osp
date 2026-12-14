@@ -1,0 +1,9 @@
+fn connect(host: string, port: int, tls: bool) -> string {
+    let scheme = if tls { "https" } else { "http" }
+    "${scheme}://${host}:${port}"
+}
+
+test("named arguments bind regardless of order", fn() => {
+    let url = connect(tls: true, port: 443, host: "example.com")
+    expect(url, "https://example.com:443")
+})

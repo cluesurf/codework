@@ -1,0 +1,11 @@
+// moduleA.nra (unchanged: cached syntax and type queries are reused)
+export function baseRate(): int {
+  return 10
+}
+
+// moduleB.nra (only this function body is recompiled when edited)
+import { baseRate } from "./moduleA"
+
+export function computeFee(units: int): int {
+  return units * baseRate() + 5
+}

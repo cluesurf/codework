@@ -1,0 +1,18 @@
+module locks {
+    resource MockLock {
+        log: Vec<Text>
+
+        drop {
+            self.log.push("released")
+        }
+    }
+
+    pub fn with_lock(fail: bool, log: Vec<Text>) -> Result<void, Text> {
+        let guard = MockLock { log: log }
+        guard.log.push("acquired")
+        if fail {
+            return Err("aborted")
+        }
+        return Ok(())
+    }
+}

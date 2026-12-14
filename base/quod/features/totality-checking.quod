@@ -1,0 +1,14 @@
+enum IntList {
+  Nil,
+  Cons(head: int, tail: IntList)
+}
+
+fn length(xs: IntList) -> int
+  ensures result >= 0
+  decreases xs
+{
+  match xs {
+    IntList::Nil => 0,
+    IntList::Cons(_, tail) => 1 + length(tail)
+  }
+}

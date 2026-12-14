@@ -1,0 +1,14 @@
+module Effects
+
+effect Ask =
+  ask : Unit -> String
+
+public greet : Unit -> String / { Ask }
+let greet () =
+  "Hello, " ++ perform Ask.ask () ++ "!"
+
+public runGreeting : Unit -> String
+let runGreeting () =
+  handle greet () with
+  | Ask.ask () resume -> resume "Ada"
+example: runGreeting () = "Hello, Ada!"

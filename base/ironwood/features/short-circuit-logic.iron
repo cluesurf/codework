@@ -1,0 +1,20 @@
+package demo;
+
+public class ShortCircuit {
+    static int probeCount = 0;
+
+    public static boolean safeDivides(int divisor, int dividend) {
+        return divisor != 0 && (dividend % divisor == 0);
+    }
+
+    public static boolean probeSideEffect() {
+        probeCount++;
+        return true;
+    }
+
+    public static void main(String[] args) {
+        boolean ok = safeDivides(0, 10);
+        boolean skip = true || probeSideEffect();
+        System.out.println(ok + ", " + skip + ", " + probeCount); // false, true, 0
+    }
+}

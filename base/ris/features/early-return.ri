@@ -1,0 +1,9 @@
+# Return immediately on the first even integer without scanning further
+def first_even(nums: Array(Int64)) -> Int64
+  for n in nums
+    if n % 2 == 0
+      return n
+    end
+  end
+  -1
+end

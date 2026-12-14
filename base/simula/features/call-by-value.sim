@@ -1,0 +1,13 @@
+Begin
+   Integer Procedure AddTenLocally(Amount);
+      Value Amount; Integer Amount;
+   Begin
+      Amount := Amount + 10;
+      AddTenLocally := Amount;
+   End;
+
+   Integer Price, Updated;
+   Price := 50;
+   Updated := AddTenLocally(Price);
+   OutInt(Updated, 0); OutText(" "); OutInt(Price, 0); OutImage;
+End;

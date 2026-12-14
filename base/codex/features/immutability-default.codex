@@ -1,0 +1,11 @@
+Chapter: Bindings
+
+  base : Integer = 10
+  next : Integer = base + 5
+
+  bump-twice : [State Integer] Integer =
+    act
+      put 0
+      modify (\c -> c + 1)
+      modify (\c -> c + 1)
+      get

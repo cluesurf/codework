@@ -1,0 +1,10 @@
+fn makeAdder(step: int) -> fn(int) -> int {
+  return fn(x: int) -> int {
+    return (+ x step)
+  }
+}
+
+shadow makeAdder {
+  let addFive = (makeAdder 5)
+  assert (== (addFive 7) 12)
+}

@@ -1,0 +1,5 @@
+line_total (unit_price: I32) (quantity: I32) : I32 =
+    unit_price * quantity
+
+main () =
+    print (line_total 15 3)

@@ -1,0 +1,11 @@
+type Ticket =
+    id: U32
+
+redeem (ticket: Ticket) : U32 =
+    ticket.id
+
+main () =
+    used = Ticket 101
+    unused = Ticket 202
+    print (redeem used)
+    // redeem used // Compile error: Ticket is affine and was already moved

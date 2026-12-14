@@ -1,0 +1,8 @@
+component ComprehensionDemo
+export Executable
+
+run() = do
+  evensSquared = <| x^2 | x <- 1:10, x MOD 2 = 0 |>
+  println(evensSquared)
+end
+end

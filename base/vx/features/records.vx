@@ -1,0 +1,14 @@
+struct Book {
+  title: &str,
+  pages: i32,
+}
+
+fn summarize(book: &Book) -> String {
+  return book.title + " (" + book.pages.to_string() + " pages)";
+}
+
+fn main() -> i32 {
+  let book = Book { title: "SICP", pages: 657 };
+  print(summarize(&book)); // SICP (657 pages)
+  return 0;
+}

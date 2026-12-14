@@ -1,0 +1,12 @@
+fn sum_evens() -> int {
+    let mut total: int = 0
+    for n in (2..=10).step_by(2) {
+        total = total + n
+    }
+    return total
+}
+
+fn main() -> int uses IO {
+    println(sum_evens().to_str())
+    return 0
+}

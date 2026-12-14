@@ -1,0 +1,10 @@
+module CheckedBounds
+  func ReadElement public (int[]:items, int:index | (# >= 0 && # < items.Length)) -> int
+    ! ex
+    return items[index]
+
+  func Demo public () -> int
+    ! ex
+    let items = [10, 20, 30]
+    // ReadElement(items, 5) traps deterministically via contract violation
+    return ReadElement(items, 1)

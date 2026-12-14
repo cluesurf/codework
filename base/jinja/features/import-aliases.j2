@@ -1,0 +1,4 @@
+{% from "json_parser.j2" import parse as parse_json %}
+{% from "toml_parser.j2" import parse as parse_toml %}
+JSON: {{ parse_json('{"ok": true}') }}
+TOML: {{ parse_toml('ok = true') }}

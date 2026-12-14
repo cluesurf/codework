@@ -1,0 +1,7 @@
+// Deterministic build stripping paths and timestamps:
+// ablac build hello.ab --reproducible -o build-a/hello
+// ablac build hello.ab --reproducible -o build-b/hello
+fun main: int {
+    print("Hello, Ada!")
+    return 0
+}

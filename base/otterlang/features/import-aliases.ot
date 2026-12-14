@@ -1,0 +1,7 @@
+use json_parser.parse as parse_json
+use toml_parser.parse as parse_toml
+
+fn main():
+    let a = parse_json("{\"port\": 8080}")
+    let b = parse_toml("port = 8080")
+    println(f"{a} | {b}")

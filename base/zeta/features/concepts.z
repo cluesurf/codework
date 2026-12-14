@@ -1,0 +1,11 @@
+concept Addable<T> {
+    fn add(a: T, b: T) -> T;
+}
+
+fn combine<T: Addable>(left: T, right: T) -> T {
+    left + right
+}
+
+// Satisfied for i64 and str; fails with concept diagnostic for EmptyTag.
+let sum = combine(10, 20);
+let full = combine("Ada", " Lovelace");

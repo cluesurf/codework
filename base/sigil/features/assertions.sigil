@@ -1,0 +1,9 @@
+fn positive_ratio(numerator: Int, denominator: Int) -> Int
+  intent "Assert that denominator is positive before integer division"
+  requires none
+  ensures none
+  effects none
+{
+  assert(denominator > 0);
+  return numerator / denominator;
+}

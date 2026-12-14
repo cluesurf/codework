@@ -1,0 +1,9 @@
+fn sum_middle_slice() -> i32 {
+    let data: [i32; 5] = [10, 20, 30, 40, 50];
+    let middle: &[i32] = &data[1..4];
+    let mut total: i32 = 0;
+    for item in middle {
+        total += item;
+    }
+    return total;
+}

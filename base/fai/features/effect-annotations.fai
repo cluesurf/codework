@@ -1,0 +1,13 @@
+module CheckedEffects
+
+effect RaisesDivZero =
+  divZero : Unit -> 'a
+
+public divideSafe : Int -> Int -> Int / { RaisesDivZero }
+let divideSafe a b =
+  if b = 0 then perform RaisesDivZero.divZero () else a / b
+
+public addExact : Int -> Int -> Int / {}
+let addExact a b =
+  // Calling divideSafe here is rejected because the effect row is empty.
+  a + b

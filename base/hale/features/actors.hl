@@ -1,0 +1,14 @@
+type Increment {}
+type GetCount { reply_to: String; }
+topic CounterIn { payload: Increment; }
+topic CounterQuery { payload: GetCount; }
+
+locus Counter {
+    var count: Int = 0;
+    bus {
+        subscribe CounterIn as on_inc;
+        subscribe CounterQuery as on_get;
+    }
+    fn on_inc(_msg: Increment) { count = count + 1; }
+    fn on_get(_q: GetCount) { println(to_string(count)); }
+}

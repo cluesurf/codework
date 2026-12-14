@@ -1,0 +1,8 @@
+namespace Demo.Constants
+
+public function nextPort(): Int
+    const port = 8080
+    local nextPort = port + 1
+    -- port = 9090 is rejected at compile time because `const` cannot be reassigned
+    return nextPort
+end

@@ -1,0 +1,11 @@
+-- Left shift, arithmetic signed right shift, and logical unsigned right shift
+module body Shifts is
+    import Austral.Bits (shiftLeft, arithmeticShiftRight, shiftRight);
+
+    function checkShifts(): Bool is
+        let shl: Int32 := shiftLeft(3, 2);
+        let sar: Int32 := arithmeticShiftRight(-16, 2);
+        let slr: Nat32 := shiftRight(0xFFFFFFF0, 2);
+        return (shl = 12) and (sar = -4) and (slr = 1073741820);
+    end;
+end module body.

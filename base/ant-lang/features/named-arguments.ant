@@ -1,0 +1,7 @@
+func connect(host: string, port: int, tls: bool): string {
+  var scheme = if tls { "https" } else { "http" }
+  "${scheme}://${host}:${port}"
+}
+
+var endpoint = connect(tls: true, port: 443, host: "example.com")
+println(endpoint) // https://example.com:443

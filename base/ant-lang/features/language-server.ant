@@ -1,0 +1,9 @@
+// Start the official language server with: ant lsp
+// Hover on `greet` reports `func greet(name: string): string`
+// Go-to-definition resolves the call site to the declaration below.
+export func greet(name: string): string {
+  "Hello, ${name}!"
+}
+
+var welcome = greet("Ada")
+println(welcome)

@@ -1,0 +1,6 @@
+{% set posFloor = 7 // 2 %}
+{% set negFloor = -7 // 2 %}
+{% set truncZero = (-7 / 2)|round(0, 'ceil') %}
+
+7 // 2 = {{ posFloor }}
+-7 // 2 = {{ negFloor }} (trunc toward zero: {{ truncZero }})

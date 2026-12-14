@@ -1,0 +1,9 @@
+module Branching
+  func RecordSign public (int:n, List<string>:log) -> void
+    ! mut
+    if n > 0
+      log.Add("pos")
+    elif n == 0
+      log.Add("zero")
+    else
+      log.Add("neg")

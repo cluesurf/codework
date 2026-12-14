@@ -1,0 +1,11 @@
+-- Selective import list brings only min and max into scope, omitting abs
+module body UseStats is
+    import Stats (min, max);
+
+    function bounds(): Int32 is
+        let lo: Int32 := min(3, 7);
+        let hi: Int32 := max(3, 7);
+        -- abs(-3) is an unbound-name error because abs was not imported
+        return lo + hi;
+    end;
+end module body.

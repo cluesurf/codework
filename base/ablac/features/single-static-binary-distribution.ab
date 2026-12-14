@@ -1,0 +1,6 @@
+// Static libc-free native executable on Linux:
+// ablac build hello.ab --static -o hello && file hello
+fun main: int {
+    print("Hello, Ada!")
+    return 0
+}

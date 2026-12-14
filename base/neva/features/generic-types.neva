@@ -1,0 +1,24 @@
+import {
+	lists
+}
+
+def FirstOrDefault<T>(items list<T>, fallback T) (res T) {
+	at lists.At<T>
+	---
+	:items -> at:data
+	0 -> at:idx
+	at:res -> :res
+	at:err -> :fallback -> :res
+}
+
+def Demo(start any) (num int, label string) {
+	firstInt FirstOrDefault<int>
+	firstStr FirstOrDefault<string>
+	---
+	:start -> [10, 20] -> firstInt:items
+	0 -> firstInt:fallback
+	firstInt -> :num
+	:start -> [] -> firstStr:items
+	'none' -> firstStr:fallback
+	firstStr -> :label
+}

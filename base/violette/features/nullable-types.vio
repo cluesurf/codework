@@ -1,0 +1,13 @@
+func find_nick(id: Int) -> String? {
+    if id == 1 {
+        return Some("ada")
+    }
+    return None
+}
+
+func nick_length(id: Int) -> Int {
+    return match find_nick(id) {
+        Some(nick) => nick.len()
+        None => 0
+    }
+}

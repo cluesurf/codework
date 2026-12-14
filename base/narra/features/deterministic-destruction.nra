@@ -1,0 +1,16 @@
+struct ScopeGuard {
+  name: string
+}
+
+export function traceScopes(): Array<string> uses alloc {
+  let log: Array<string> = []
+  {
+    const outer = ScopeGuard { name: "outer" }
+    {
+      const inner = ScopeGuard { name: "inner" }
+      log.push(`drop:${inner.name}`)
+    }
+    log.push(`drop:${outer.name}`)
+  }
+  return log // ["drop:inner", "drop:outer"]
+}

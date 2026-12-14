@@ -1,0 +1,7 @@
+// Run `fai fmt` to normalize indentation and spacing deterministically.
+module Greet
+
+public greet : String -> String
+let greet name =
+  "Hello, " ++ name ++ "!"
+example: greet "Ada" = "Hello, Ada!"

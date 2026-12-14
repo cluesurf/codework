@@ -1,0 +1,17 @@
+trait Summarizable {
+    fn summary(&self) -> str;
+}
+
+struct Article {
+    title: str,
+}
+
+impl Summarizable for Article {
+    fn summary(&self) -> str {
+        return self.title;
+    }
+}
+
+fn render<T: Summarizable>(item: &T) -> str {
+    return item.summary();
+}

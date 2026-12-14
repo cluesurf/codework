@@ -1,0 +1,12 @@
+effect Flip with
+    flip: Unit -> Bool
+
+choose_sum () : I32 can Flip =
+    a = if flip () then 10 else 1
+    b = if flip () then 10 else 1
+    a + b
+
+main () =
+    sums = handle [choose_sum ()]
+        | flip () -> resume true ++ resume false
+    print sums

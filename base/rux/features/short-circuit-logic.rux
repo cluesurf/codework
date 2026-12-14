@@ -1,0 +1,15 @@
+fn safe_divides(divisor: i64, dividend: i64) -> bool {
+    return divisor != 0 && (dividend % divisor == 0);
+}
+
+fn probe_side_effect(probe_count: &mut i32) -> bool {
+    *probe_count += 1;
+    return true;
+}
+
+fn demo() -> (bool, bool, i32) {
+    let mut probe_count: i32 = 0;
+    let divides: bool = safe_divides(0, 10);
+    let skipped: bool = true || probe_side_effect(&mut probe_count);
+    return (divides, skipped, probe_count);
+}

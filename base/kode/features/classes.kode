@@ -1,0 +1,14 @@
+class BankAccount {
+    owner: string
+    balance: int
+
+    fn deposit(amount: int) -> int {
+        self.balance += amount
+        return self.balance
+    }
+}
+
+ada = BankAccount(owner: "Ada", balance: 100)
+grace = BankAccount(owner: "Grace", balance: 100)
+print(ada.deposit(50))
+print(grace.balance)

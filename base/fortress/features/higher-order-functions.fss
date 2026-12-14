@@ -1,0 +1,10 @@
+component HigherOrderDemo
+export Executable
+
+applyTwice(f: ZZ32 -> ZZ32, value: ZZ32): ZZ32 = f(f(value))
+
+run() = do
+  result = applyTwice(fn (x: ZZ32) => x + 3, 4)
+  println(result)
+end
+end

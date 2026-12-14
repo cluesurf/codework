@@ -1,0 +1,10 @@
+module Network
+
+public parsePort : String -> Result Int String
+let parsePort text =
+  match Int.parse text with
+  | Some port when port >= 1 && port <= 65535 -> Ok port
+  | _ -> Err ("invalid port: " ++ text)
+example: parsePort "8080" = Ok 8080
+example: parsePort "0" = Err "invalid port: 0"
+example: parsePort "abc" = Err "invalid port: abc"

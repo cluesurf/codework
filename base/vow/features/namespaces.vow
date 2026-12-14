@@ -1,0 +1,19 @@
+module Csv
+
+fn format(x: str) -> str {
+    str_concat(x, ",")
+}
+
+module Tsv
+
+fn format(x: str) -> str {
+    str_concat(x, "\t")
+}
+
+module Main
+
+fn main() -> i32 [io] {
+    print_str(Csv::format("a"));
+    print_str(Tsv::format("a"));
+    0
+}

@@ -1,0 +1,9 @@
+fn demo_dynamic() {
+  let slot = 10
+  let numeric_sum = slot + 5
+  slot = "ten"
+  let text_length = len(slot)
+  (numeric_sum, text_length)
+}
+
+print(demo_dynamic())

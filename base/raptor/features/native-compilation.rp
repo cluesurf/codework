@@ -1,0 +1,6 @@
+# Build native binary: raptor build --target=c hello.rp -o hello
+sub greet($name) {
+    return "Hello, $name!";
+}
+
+say greet("Ada");

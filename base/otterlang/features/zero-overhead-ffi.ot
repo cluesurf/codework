@@ -1,0 +1,6 @@
+extern "C":
+    fn hypot(x: float, y: float) -> float
+
+fn main():
+    let distance = hypot(3.0, 4.0)
+    println(distance)  # 5.0

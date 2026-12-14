@@ -1,0 +1,6 @@
+BEGIN
+  PROC line total = (INT unit price, quantity) INT:
+    unit price * quantity;
+  INT total = line total(15, 3);
+  print((total, newline))
+END

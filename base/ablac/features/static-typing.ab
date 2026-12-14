@@ -1,0 +1,10 @@
+fun lineTotal(unitPrice: int, quantity: int): int {
+    return unitPrice * quantity
+}
+
+fun main: int {
+    val total: int = lineTotal(15, 3)
+    // lineTotal("15", 3) is rejected at compile time
+    print("$total")
+    return 0
+}

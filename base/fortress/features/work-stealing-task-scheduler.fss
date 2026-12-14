@@ -1,0 +1,11 @@
+component WorkStealingDemo
+export Executable
+
+square(i: ZZ32): ZZ32 = i * i
+
+run() = do
+  (* Implicit parallel reduction distributes tasks across work-stealing queues *)
+  total = SUM [i <- 1:16] square(i)
+  println(total)
+end
+end

@@ -1,0 +1,7 @@
+fn main() -> int uses IO {
+    let pioneer: (str, int) = ("Ada", 1843)
+    let name: str = pioneer.0
+    let year: int = pioneer.1
+    println(name + " " + year.to_str())
+    return 0
+}

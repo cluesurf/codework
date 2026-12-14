@@ -1,0 +1,4 @@
+(defun apply-twice (fn value)
+  (fn (fn value)))
+
+(echo (apply-twice (lambda (x) (+ x 3)) 4))

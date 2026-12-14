@@ -1,0 +1,17 @@
+MODULE NominalTypes;
+IMPORT Out;
+TYPE
+  Account = RECORD id: INTEGER END;
+  Customer = RECORD id: INTEGER END;
+
+PROCEDURE CloseAccount(a: Account): INTEGER;
+BEGIN
+  RETURN a.id
+END CloseAccount;
+
+VAR acc: Account; cust: Customer;
+BEGIN
+  acc.id := 1; cust.id := 1;
+  Out.Int(CloseAccount(acc), 0); Out.Ln
+  (* CloseAccount(cust) fails compile-time nominal type check *)
+END NominalTypes.

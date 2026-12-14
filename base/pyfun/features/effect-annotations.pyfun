@@ -1,0 +1,13 @@
+effect RaisesDivZero
+
+let pure addExact (a: int) (b: int): int =
+  a + b
+
+let divideSafe (a: int) (b: int): int ! RaisesDivZero =
+  if b == 0:
+    perform RaisesDivZero "division by zero"
+  else:
+    a // b
+
+print (addExact 20 22)
+print (divideSafe 42 6)

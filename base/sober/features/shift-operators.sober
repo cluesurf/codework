@@ -1,0 +1,9 @@
+package main
+
+func main() int {
+    left := 3 << 2
+    arithRight := -16 >> 2
+    logicalRight := uint32(-16) >> 2
+    println("${left} ${arithRight} ${logicalRight}") // 12 -4 1073741820
+    return 0
+}

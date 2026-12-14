@@ -1,0 +1,9 @@
+subset IntVal where { is_int($_) };
+
+sub line_total(IntVal $unit_price, IntVal $quantity) {
+    POST { is_int($_) }
+    return $unit_price * $quantity;
+}
+
+my IntVal $total = line_total(15, 3);
+say $total; # 45

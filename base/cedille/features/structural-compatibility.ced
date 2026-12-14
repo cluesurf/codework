@@ -1,0 +1,14 @@
+module structuralCompatibility (String : ★) (Nat : ★).
+
+HasLabel : ★ = ∀ R : ★ . (String ➔ Nat ➔ R) ➔ R.
+Product  : ★ = ∀ R : ★ . (String ➔ Nat ➔ R) ➔ R.
+
+mkProduct : String ➔ Nat ➔ Product
+  = λ label . λ price . Λ R . λ f . f label price.
+
+-- Compatible purely by structure without nominal inheritance.
+printLabel : HasLabel ➔ String
+  = λ item . item ·String (λ lbl . λ _ . lbl).
+
+teaLabel : String ➔ Nat ➔ String
+  = λ tea . λ five . printLabel (mkProduct tea five).

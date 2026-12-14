@@ -1,0 +1,12 @@
+module Shapes
+
+type Shape =
+  | Circle of { radius : Float }
+  | Rect of { width : Float, height : Float }
+
+public area : Shape -> Float
+let area shape =
+  match shape with
+  | Circle c -> 3.141592653589793 * c.radius * c.radius
+  | Rect r -> r.width * r.height
+example: area (Rect { width = 3.0, height = 4.0 }) = 12.0

@@ -1,0 +1,15 @@
+module workers {
+    fn sum_slice(a: i64, b: i64, c: i64) -> i64 {
+        return a + b + c
+    }
+
+    pub fn combined_total() -> i64 {
+        var total: i64 = 0
+        thread_scope {
+            let t1 = spawn { return sum_slice(1, 2, 3) }
+            let t2 = spawn { return sum_slice(4, 5, 6) }
+            total = t1.join() + t2.join()
+        }
+        return total
+    }
+}

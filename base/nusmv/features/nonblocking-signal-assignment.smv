@@ -1,0 +1,10 @@
+MODULE main
+VAR
+  a : 1..2;
+  b : 1..2;
+ASSIGN
+  init(a) := 1;
+  init(b) := 2;
+  next(a) := b;
+  next(b) := a;
+LTLSPEC (a = 1 & b = 2) & X (a = 2 & b = 1)

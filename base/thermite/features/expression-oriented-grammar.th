@@ -1,0 +1,12 @@
+fn parity_label(n: i64) -> &str
+  req true
+  ens true
+  fx  pure
+{
+  let label = if n % 2 == 0 {
+    "even"
+  } else {
+    "odd"
+  };
+  label
+}

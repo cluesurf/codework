@@ -1,0 +1,13 @@
+let base: Int64 = 10
+
+function addBase(x: Int64) -> Int64
+    ensures result == x + 10
+    terminates
+{
+    x + base
+}
+
+function caller() -> Int64 {
+    let base: Int64 = 100
+    addBase(5)
+}

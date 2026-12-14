@@ -1,0 +1,11 @@
+MODULE StringLiterals;
+IMPORT Strings, Out;
+VAR
+  greeting: ARRAY 32 OF CHAR;
+  lf: ARRAY 2 OF CHAR;
+BEGIN
+  greeting := 'Hello, "world"';
+  lf[0] := 0AX; lf[1] := 0X;
+  Strings.Append(lf, greeting);
+  Out.String(greeting)
+END StringLiterals.

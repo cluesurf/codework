@@ -1,0 +1,10 @@
+let pure http_label code =
+  match code:
+    case 200: "ok"
+    case 404: "not found"
+    case 500: "server error"
+    case _: "other"
+
+print (http_label 200)
+print (http_label 404)
+print (http_label 418)

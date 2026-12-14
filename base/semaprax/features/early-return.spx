@@ -1,0 +1,11 @@
+module loops.first_even;
+
+@id("loops.first_even")
+fn first_even(nums: borrow Vec<i64>) -> i64 {
+    for n in nums {
+        if n % 2 == 0 {
+            return n;
+        }
+    }
+    -1
+}

@@ -1,0 +1,10 @@
+; Code forms are ordinary dynamic lists transformed with car, cdr, and cons
+(defdynamic expr '(+ 2 3))
+(defdynamic op (car expr))
+(defdynamic mul-expr (cons '* (cdr expr)))
+
+(defmacro run-transformed []
+  mul-expr)
+
+(defn main []
+  (IO.println &(Int.str (run-transformed)))) ; 6

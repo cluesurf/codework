@@ -7,6 +7,7 @@
   "entry": "test.tla",
   "codeEntry": "code.tla",
   "testEntry": "test.tla",
-  "versionCommand": ["java", "-cp", "tla2tools.jar", "tlc2.TLC", "-h"],
-  "runCommand": ["java", "-cp", "tla2tools.jar", "tlc2.TLC", "-deadlock", "{source}"]
+  "versionCommand": ["tlc", "-h"],
+  "probeAllowNonZero": true,
+  "runCommand": ["tlc", "-workers", "1", "-metadir", "{buildDirectory}/states", "-config", "{benchmarkDirectory}/test.cfg", "{source}"]
 }

@@ -1,0 +1,8 @@
+data Handle : spec Type :=
+  | handle (id : Int) : Handle
+
+def consume-with-tag :
+  run (0 tag : String) -> (1 h : Handle) -> (many label : String) -> String :=
+  fun (0 tag : String) (1 h : Handle) (many label : String) =>
+    match h returning String with
+      | handle _ => label ++ ":" ++ label

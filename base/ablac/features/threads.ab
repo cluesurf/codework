@@ -1,0 +1,17 @@
+import "abla/thread"
+
+fun sumSlice(items: [int]): int {
+    var total = 0
+    for (v in items) {
+        total += v
+    }
+    return total
+}
+
+fun main: int {
+    val first = thread.spawn { sumSlice([1, 2, 3]) }
+    val second = thread.spawn { sumSlice([4, 5, 6]) }
+    val total = first.join() + second.join()
+    print("$total")
+    return 0
+}

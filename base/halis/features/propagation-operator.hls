@@ -1,0 +1,21 @@
+import "std.result"
+
+fn lookup_user(id: int) -> Result[str, str] {
+    if id == 1 {
+        return Result.Ok("ada")
+    }
+    return Result.Err("unknown user")
+}
+
+fn lookup_role(user: str) -> Result[str, str] {
+    if user == "ada" {
+        return Result.Ok("admin")
+    }
+    return Result.Err("missing role")
+}
+
+fn resolve_role(id: int) -> Result[str, str] {
+    let user: str = lookup_user(id)?
+    let role: str = lookup_role(user)?
+    return Result.Ok(role)
+}

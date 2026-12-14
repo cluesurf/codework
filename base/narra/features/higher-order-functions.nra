@@ -1,0 +1,5 @@
+export function applyTwice(fn: (x: int) => int, value: int): int {
+  return fn(fn(value))
+}
+
+const result = applyTwice((x: int): int => x + 3, 4) // 10

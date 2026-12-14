@@ -1,0 +1,9 @@
+CONTEXT CircleArea
+CONSTANTS π circleArea
+AXIOMS
+  axm1: π = 314159
+  axm2: circleArea ∈ ℕ → ℕ
+  axm3: ∀ radius, δ · radius ∈ ℕ ∧ δ = radius * radius ⇒ circleArea(radius) = (π * δ) / 100000
+THEOREMS
+  thm1: circleArea(10) = 314
+END

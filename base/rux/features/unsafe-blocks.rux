@@ -1,0 +1,7 @@
+fn read_unchecked(items: &[i32; 3], index: usize) -> i32 {
+    let base: *const i32 = &items[0] as *const i32;
+    // *base; // compile error: raw pointer dereference requires an `unsafe` block
+    unsafe {
+        return *(base + index);
+    }
+}

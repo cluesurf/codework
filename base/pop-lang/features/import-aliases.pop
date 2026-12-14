@@ -1,0 +1,9 @@
+namespace Demo.Parsers
+using json_parser (parse as parse_json)
+using toml_parser (parse as parse_toml)
+
+public function loadBoth(rawJson: String, rawToml: String): (String, String)
+    local fromJson = parse_json(rawJson)
+    local fromToml = parse_toml(rawToml)
+    return (fromJson, fromToml)
+end

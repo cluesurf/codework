@@ -1,0 +1,18 @@
+enum TrafficLight {
+  Red,
+  Yellow,
+  Green,
+}
+
+fn next_light(light: TrafficLight) -> TrafficLight
+  req true
+  ens true
+  fx  pure
+{
+  // Omitting any variant fails exhaustiveness checking without a wildcard arm.
+  match light {
+    TrafficLight::Red => TrafficLight::Green,
+    TrafficLight::Green => TrafficLight::Yellow,
+    TrafficLight::Yellow => TrafficLight::Red,
+  }
+}

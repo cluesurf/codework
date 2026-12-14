@@ -1,0 +1,17 @@
+struct PortResult { ok: bool, port: u16, error: &str }
+
+fn parse_port(raw: &str) -> PortResult {
+  if raw == "80" { return PortResult { ok: true, port: 80, error: "" }; }
+  return PortResult { ok: false, port: 0, error: "invalid port" };
+}
+
+fn check_privileged(port: u16) -> PortResult {
+  if port < 1024 { return PortResult { ok: false, port: 0, error: "privileged port" }; }
+  return PortResult { ok: true, port, error: "" };
+}
+
+fn validate_port(raw: &str) -> PortResult {
+  let parsed = parse_port(raw);
+  if !parsed.ok { return parsed; }
+  return check_privileged(parsed.port);
+}

@@ -1,0 +1,7 @@
+let array = import! std.array
+
+let primes : Array Int = [2, 3, 5, 7, 11]
+let count = array.len primes
+let first = array.index primes 0
+let last = array.index primes (count - 1)
+(count, first, last)

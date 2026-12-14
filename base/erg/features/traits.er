@@ -1,0 +1,13 @@
+Summarizable = Trait {
+    .summary = (self: Self) -> Str
+}
+
+Article = Class { title = Str; author = Str }
+Article|<: Summarizable|.
+    summary self = "\{self.title} by \{self.author}"
+
+show_summary|T <: Summarizable|(item: T): Str =
+    item.summary()
+
+post = Article.new { title = "Notes"; author = "Ada" }
+assert show_summary(post) == "Notes by Ada"

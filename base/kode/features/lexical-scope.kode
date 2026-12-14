@@ -1,0 +1,12 @@
+base = 10
+
+fn addBase(x: int) -> int {
+    return x + base
+}
+
+fn caller() -> int {
+    base = 100
+    return addBase(5)
+}
+
+print(caller())

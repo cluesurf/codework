@@ -1,0 +1,9 @@
+module app.main;
+import formats.csv;
+import formats.tsv;
+
+fn format_both(value: String) -> (String, String) {
+    let csv_line = csv::format(value);
+    let tsv_line = tsv::format(value);
+    (csv_line, tsv_line)
+}

@@ -1,0 +1,8 @@
+// Compile to WebAssembly module: rinzu build math.rinzu --target wasm32
+export fn add(a: Int, b: Int) -> Int {
+    return a + b;
+}
+
+fn main() {
+    assert(add(20, 22) == 42);
+}

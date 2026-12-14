@@ -1,0 +1,14 @@
+callCounter = 0
+
+дія nextIndex()
+  callCounter += 1
+  вернути 1
+кінець
+
+дія bumpSlot(counts, getIndex)
+  counts[getIndex()] += 5
+кінець
+
+counts = [10, 20, 30]
+bumpSlot(counts, nextIndex)
+друк([counts[1], callCounter])

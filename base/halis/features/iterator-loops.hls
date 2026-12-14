@@ -1,0 +1,9 @@
+fn main() -> int uses IO {
+    let words: list[str] = ["ant", "bear", "cat"]
+    let mut total_len: int = 0
+    for word in words {
+        total_len = total_len + word.len()
+    }
+    println(total_len.to_str())
+    return 0
+}

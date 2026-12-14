@@ -1,0 +1,9 @@
+; Checked 8-bit unsigned addition returning Result on overflow
+type Result T E = Ok T | Err E
+
+fn checkedAddU8 (a : u8, b : u8) -> Result u8 (Arr u8 _) =
+  let wide : u16 = u16(a) + u16(b) in
+  if wide <= 255 then Ok u8(wide) else Err "u8 overflow"
+
+fn okCase () -> Result u8 (Arr u8 _) = checkedAddU8(200, 50)
+fn overflowCase () -> Result u8 (Arr u8 _) = checkedAddU8(250, 10)

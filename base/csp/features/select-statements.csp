@@ -1,0 +1,9 @@
+datatype Msg = ReadyA | ReadyB
+channel chA, chB, out : Msg
+
+SENDER_A = chA!ReadyA -> SKIP
+SELECT =
+  (chA?m -> out!m -> SKIP)
+  [] (chB?m -> out!m -> SKIP)
+
+SYSTEM = SENDER_A [| {| chA, chB |} |] SELECT

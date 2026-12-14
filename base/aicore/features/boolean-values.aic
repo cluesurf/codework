@@ -1,0 +1,10 @@
+module numbers.booleans;
+
+fn evaluate_flags() -> (Bool, Bool) {
+    let is_ready: Bool = true;
+    let has_error: Bool = false;
+    // if 1 { return (true, false); } // compile error: expected Bool, found Int
+    let can_proceed = is_ready && !has_error;
+    let failed = !is_ready || has_error;
+    (can_proceed, failed)
+}

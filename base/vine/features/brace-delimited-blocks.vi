@@ -1,0 +1,9 @@
+pub fn clamp(value: I32, low: I32, high: I32) -> I32 {
+  if value < low {
+    return low;
+  }
+  if value > high {
+    return high;
+  }
+  value
+}

@@ -1,0 +1,10 @@
+grammar;
+
+pub NextPort: i32 = {
+    "port" => {
+        let port: u16 = 8080;
+        let next_port: i32 = i32::from(port) + 1;
+        // Assigning `port = 9090;` is rejected at compile time.
+        next_port
+    },
+};

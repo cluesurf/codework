@@ -1,0 +1,6 @@
+let { show } = import! std.show
+let { ? } = import! std.int
+
+let pioneer : (String, Int) = ("Ada", 1843)
+let (name, year) = pioneer
+name <> " (" <> show year <> ")"

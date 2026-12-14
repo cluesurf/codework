@@ -1,0 +1,14 @@
+fn main() -> i32 {
+  let mut locale_id: usize = 0;
+  let mut value: i32 = 0;
+
+  spawn on(Topology::CPU[0]) {
+    locale_id = current_locale().id();
+    value = 2 + 2;
+  }
+  sync on(Topology::CPU[0]);
+
+  print(locale_id); // 0
+  print(value);     // 4
+  return 0;
+}

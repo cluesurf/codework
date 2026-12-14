@@ -1,0 +1,12 @@
+module moves {
+    fn consume(take text: Text) -> usize {
+        return text.length()
+    }
+
+    pub fn run() -> usize {
+        let buffer: Text = "crown"
+        let len = consume(move buffer)
+        // buffer.length() // compile error: use after move
+        return len
+    }
+}

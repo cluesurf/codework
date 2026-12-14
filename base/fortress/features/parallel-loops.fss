@@ -1,0 +1,12 @@
+component ParallelLoopDemo
+export Executable
+
+run() = do
+  xs = [1, 2, 3, 4, 5, 6]
+  ys = array1[\ZZ32\](6)
+  for i <- 0#6 do
+    ys[i] := xs[i]^2
+  end
+  println(ys)
+end
+end

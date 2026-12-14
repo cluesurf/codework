@@ -1,0 +1,19 @@
+module MemorySafety
+
+fn sum_slice(values: &[i64], len: i64) -> i64 {
+    let mut total: i64 = 0;
+    let mut i: i64 = 0;
+    while i < len {
+        total = total + values[i];
+        i = i + 1;
+    }
+    total
+}
+
+fn update_owned() -> i64 {
+    let mut data: [i64; 3] = [2, 4, 6];
+    let sum: i64 = sum_slice(&data, 3);
+    // Immutable borrow ended; owning variable can now be mutated without GC.
+    data[0] = sum;
+    data[0]
+}

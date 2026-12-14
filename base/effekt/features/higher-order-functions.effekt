@@ -1,0 +1,7 @@
+def applyTwice(value: Int) { f: Int => Int }: Int =
+  f(f(value))
+
+def main() = {
+  val result = applyTwice(4) { x => x + 3 }
+  println(result)
+}

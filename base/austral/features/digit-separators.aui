@@ -1,0 +1,7 @@
+-- Single-quote digit separators group digits without changing numeric value
+module body Numbers is
+    function verifyMillion(): Bool is
+        let oneMillion: Int32 := 1'000'000;
+        return oneMillion = 1000000;
+    end;
+end module body.

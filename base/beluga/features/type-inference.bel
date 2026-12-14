@@ -1,0 +1,18 @@
+LF nat : type = | z : nat | s : nat -> nat;
+
+inductive NatList : ctype =
+  | Nil : NatList
+  | Cons : [ |- nat] -> NatList -> NatList;
+
+rec add : [ |- nat] -> [ |- nat] -> [ |- nat] =
+fn x, y => case x of
+  | [ |- z] => y
+  | [ |- s N] => let [ |- R] = add [ |- N] y in [ |- s R];
+
+rec sum_doubled : NatList -> [ |- nat] =
+fn xs => case xs of
+  | Nil => [ |- z]
+  | Cons x rest =>
+    let doubled = add x x in
+    let acc = sum_doubled rest in
+    add doubled acc;

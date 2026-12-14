@@ -1,0 +1,11 @@
+data Vec (A : spec Type) : spec Nat -> Type :=
+  | vnil : Vec A zero
+  | vcons (n : spec Nat) (x : A) (xs : Vec A n) : Vec A (succ n)
+
+def head : run (A : spec Type) -> (n : spec Nat) -> Vec A (succ n) -> A :=
+  fun (A : spec Type) (n : spec Nat) (v : Vec A (succ n)) =>
+    match v returning A with
+      | vcons _ x _ => x
+
+def first-item : run Int :=
+  head Int (succ zero) (vcons (succ zero) 10 (vcons zero 20 vnil))

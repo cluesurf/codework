@@ -1,0 +1,19 @@
+class TraceLog {
+    var entries: List<String> = [];
+    fn push(entry: String) { this.entries = this.entries.append(entry); }
+}
+
+fn runWithCleanup(shouldFail: Bool, log: TraceLog) throws(Error) {
+    try {
+        log.push("open");
+        if (shouldFail) { throw Error("boom"); }
+    } finally {
+        log.push("closed");
+    }
+}
+
+fn main() {
+    let log = TraceLog();
+    try { runWithCleanup(true, log); } catch problems {}
+    assert(log.entries == ["open", "closed"]);
+}

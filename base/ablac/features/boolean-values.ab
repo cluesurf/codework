@@ -1,0 +1,9 @@
+fun main: int {
+    val isReady: bool = true
+    val hasError: bool = false
+    val canProceed = isReady && !hasError
+    val blocked = !isReady || hasError
+    // Integers such as 1 cannot be used where bool is required
+    print("$canProceed $blocked")
+    return 0
+}

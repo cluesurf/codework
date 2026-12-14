@@ -1,0 +1,12 @@
+module infixApplication.
+
+import nat.
+
+divides : Nat ➔ Nat ➔ ★
+  = λ a . λ b . { mod b a ≃ zero }.
+
+three  : Nat = succ (succ (succ zero)).
+twelve : Nat = mult three (succ three).
+
+-- Cedille's built-in infix equality ≃ checks mod 12 3 ≃ 0 directly.
+checkDivides : divides three twelve = β.

@@ -1,0 +1,7 @@
+BEGIN
+  []INT primes = (2, 3, 5, 7, 11);
+  INT count = UPB primes - LWB primes + 1;
+  INT first = primes[LWB primes];
+  INT last = primes[UPB primes];
+  print((count, first, last, newline))
+END

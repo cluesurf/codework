@@ -1,0 +1,11 @@
+kernel fn add_bias(
+  bias: Uniform<f32, Memory::GPU_UNIFORM>,
+  values: &mut Buffer<f32, Memory::GPU_VRAM>,
+  tid: usize,
+) {
+  let mut tile: Buffer<f32, Memory::GPU_SHARED> = Buffer<f32, Memory::GPU_SHARED>::fill(4, 0.0);
+  let lane = tid % 4;
+  tile[lane] = values[tid];
+  sync_group();
+  values[tid] = tile[lane] + bias.load();
+}

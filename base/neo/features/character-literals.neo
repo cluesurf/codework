@@ -1,0 +1,5 @@
+; Single-quoted Unicode scalar character literals expose code points
+fn scalarCodes () -> (u32, u32) =
+  let letter : char = 'A' in
+  let omega : char = 'Ω' in
+  (codepoint(letter), codepoint(omega))

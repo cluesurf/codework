@@ -1,0 +1,6 @@
+{# Rendered with Environment(enable_async=True) via render_async() #}
+{% macro greet_async(name) -%}
+  {% set result = fetch_greeting(name) -%}
+  {{ result }}
+{%- endmacro %}
+{{ greet_async("Ada") }}

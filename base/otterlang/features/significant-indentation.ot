@@ -1,0 +1,12 @@
+fn classify_sign(n: int) -> string:
+    if n > 0:
+        return "positive"
+    elif n < 0:
+        return "negative"
+    else:
+        return "zero"
+
+fn main():
+    println(classify_sign(7))
+    println(classify_sign(0))
+    println(classify_sign(-3))

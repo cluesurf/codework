@@ -1,0 +1,10 @@
+%use equality/strings.
+
+% Twelf's LF core exposes no ambient clock, filesystem, or I/O primitives.
+%struct Text = {
+  normalizeName : string -> string -> type.
+  normalize/ada : normalizeName " Ada " "Ada".
+  normalize/plain : normalizeName S S.
+}.
+
+check : Text.normalizeName " Ada " "Ada" = Text.normalize/ada.

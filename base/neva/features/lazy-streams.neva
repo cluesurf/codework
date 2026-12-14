@@ -1,0 +1,15 @@
+import {
+	streams
+}
+
+def FirstFourEvens(start any) (evens list<int>) {
+	range streams.Range
+	filter streams.Filter<int>{IsEven}
+	take streams.Take<int>
+	toList streams.ToList<int>
+	---
+	:start -> 1 -> range:from
+	range -> filter -> take:data
+	4 -> take:count
+	take -> toList -> :evens
+}

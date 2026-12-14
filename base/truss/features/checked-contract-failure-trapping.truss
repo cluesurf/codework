@@ -1,0 +1,16 @@
+function readElement(items: &Slice<Int64>, index: UInt64) -> Int64
+    requires index < items.len
+    ensures result == items[index]
+    terminates
+    effects { read(items) }
+{
+    items[index]
+}
+
+function main() -> Int32 {
+    let values = [10, 20, 30]
+    let ok = readElement(&values[..], 2)
+    // readElement(&values[..], 5) // rejected by contract check / traps deterministically
+    assert(ok == 30)
+    0
+}

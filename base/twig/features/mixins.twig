@@ -1,0 +1,8 @@
+{# timestamped.html.twig defines {% block tag %}[2026] {{ text }}{% endblock %} #}
+{% use 'timestamped.html.twig' %}
+
+{% set text = 'hello' %}
+Note: {{ block('tag') }}
+
+{% set text = 'disk' %}
+Alert: {{ block('tag') }}

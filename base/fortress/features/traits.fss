@@ -1,0 +1,15 @@
+component TraitDemo
+export Executable
+
+trait Summarizable
+  summary(): String
+end
+
+object Article(title: String) extends Summarizable
+  summary(): String = "Article: " title
+end
+
+show[\T extends Summarizable\](item: T): String = item.summary()
+
+run() = println(show(Article("Parallel Loops")))
+end

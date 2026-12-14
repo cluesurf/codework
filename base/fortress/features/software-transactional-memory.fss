@@ -1,0 +1,14 @@
+component StmDemo
+export Executable
+
+run() = do
+  var savings: ZZ32 = 100
+  var checking: ZZ32 = 50
+  (atomic do
+     savings -= 30
+     checking += 30
+   end,
+   atomic do (savings, checking) end)
+  println((savings, checking))
+end
+end

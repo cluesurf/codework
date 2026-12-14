@@ -1,0 +1,7 @@
+Direction = {"north", "south", "east", "west"}
+
+heading(dir: Direction): Str =
+    "Moving \{dir}"
+
+assert heading("north") == "Moving north"
+# `heading("up")` is rejected at compile time.

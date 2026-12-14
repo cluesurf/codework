@@ -1,0 +1,7 @@
+; Inline if/then/else yields the branch value directly into tier
+fn temperatureTier (temp : i64) -> Arr u8 _ =
+  let tier =
+    if temp >= 30 then "hot"
+    else if temp >= 15 then "mild"
+    else "cold" in
+  tier

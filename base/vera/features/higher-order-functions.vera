@@ -1,0 +1,15 @@
+public fn apply_twice(@Fn(@Int -> @Int) effects(pure), @Int -> @Int)
+  requires(true)
+  ensures(true)
+  effects(pure)
+{
+  @Fn(@Int -> @Int) effects(pure).0(@Fn(@Int -> @Int) effects(pure).0(@Int.0))
+}
+
+public fn demo(@Unit -> @Int)
+  requires(true)
+  ensures(@Int.result == 10)
+  effects(pure)
+{
+  apply_twice(fn(@Int -> @Int) effects(pure) { @Int.0 + 3 }, 4)
+}

@@ -1,0 +1,8 @@
+fn applyTwice(f: fn(int) -> int, value: int) -> int {
+  return (f (f value))
+}
+
+shadow applyTwice {
+  let addThree = fn(x: int) -> int { return (+ x 3) }
+  assert (== (applyTwice addThree 4) 10)
+}

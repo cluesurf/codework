@@ -1,0 +1,16 @@
+enum Shape {
+  Circle(Float64),
+  Rect(Float64, Float64),
+}
+
+fn area(shape: Shape) -> Float64
+  intent "Match every variant of Shape to compute its exact area"
+  requires none
+  ensures result >= 0.0
+  effects none
+{
+  match shape {
+    Shape::Circle(radius) => return 3.141592653589793 * radius * radius,
+    Shape::Rect(width, height) => return width * height,
+  }
+}

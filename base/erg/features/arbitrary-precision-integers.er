@@ -1,0 +1,9 @@
+factorial(n: Nat): Nat =
+    match n:
+        0 -> 1
+        k -> k * factorial(k - 1)
+
+big_pow: Int = 2 ** 100
+fact_30: Nat = factorial(30)
+assert big_pow == 1267650600228229401496703205376
+assert fact_30 == 265252859812191058636308480000000

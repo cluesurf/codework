@@ -1,0 +1,7 @@
+module local_types version "1.0.0";
+
+function summarize() returns Int {
+    let count = 42;
+    let scores = [1.5, 2.5];
+    return count + scores.length();
+}

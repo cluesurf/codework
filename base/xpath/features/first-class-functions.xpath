@@ -1,0 +1,5 @@
+let $ops := (
+  function($x as xs:integer) as xs:integer { $x + 1 },
+  function($x as xs:integer) as xs:integer { $x * $x }
+)
+return fold-left($ops, 3, function($acc, $fn) { $fn($acc) })

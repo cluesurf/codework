@@ -1,0 +1,14 @@
+module transpile version "1.0.0";
+
+// Transpiled to readable Rust or JavaScript via `intentc emit --target js`.
+function greet(name: String) returns String
+    requires name.length() > 0
+    ensures result == "Hello, " + name + "!"
+{
+    return "Hello, " + name + "!";
+}
+
+entry function main() returns Int {
+    print(greet("Ada"));
+    return 0;
+}

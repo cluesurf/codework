@@ -1,0 +1,8 @@
+module Capabilities
+
+type FileReader = { readLines : Unit -> List String / { Fs } }
+
+public countLines : FileReader -> Int / { Fs }
+let countLines reader =
+  // Only the granted FileReader capability is reachable; no ambient Fs/Net exists.
+  List.length (reader.readLines ())

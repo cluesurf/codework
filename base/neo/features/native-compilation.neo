@@ -1,0 +1,4 @@
+; Compiled directly to a native executable via: neo build hello.neo -o hello
+fn greeting () -> Arr u8 _ = "Hello, Ada!\n"
+
+fn main () -> Arr u8 _ = greeting()

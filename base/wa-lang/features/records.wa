@@ -1,0 +1,15 @@
+import "strconv"
+
+type Book struct {
+    Title: string
+    Pages: i32
+}
+
+func (b: Book) Summary() => string {
+    return b.Title + " (" + strconv.Itoa(int(b.Pages)) + " pages)"
+}
+
+func main {
+    book := Book{Title: "SICP", Pages: 657}
+    println(book.Summary())
+}

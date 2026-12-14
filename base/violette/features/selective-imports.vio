@@ -1,0 +1,8 @@
+using stats { min, max }
+
+func main() {
+    let low = min(3, 7)
+    let high = max(3, 7)
+    // abs(-3) is not imported and would fail name resolution.
+    println(low + high)
+}

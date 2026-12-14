@@ -1,0 +1,10 @@
+fn make_adder(step: int) -> fn(int) -> int {
+    return fn(x: int) -> int {
+        return x + step;
+    };
+}
+
+test "closure captures step from enclosing function" {
+    let add_five = make_adder(5);
+    expect(add_five(7) == 12, "add_five(7) returns 12");
+}

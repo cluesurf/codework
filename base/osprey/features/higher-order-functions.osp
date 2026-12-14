@@ -1,0 +1,6 @@
+fn applyTwice(transform: fn(int) -> int, value: int) -> int =
+    transform(transform(value))
+
+test("applyTwice invokes function twice", fn() => {
+    expect(applyTwice(fn(x) => x + 3, 4), 10)
+})

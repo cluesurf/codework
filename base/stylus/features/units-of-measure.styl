@@ -1,0 +1,12 @@
+addSameUnit(a, b)
+  if unit(a) != unit(b)
+    error("incompatible units: " + unit(a) + " vs " + unit(b))
+  return a + b
+
+distance = 100.0m
+elapsed = 10.0s
+speed = unit(distance / elapsed, "")
+
+.physics
+  --speed speed
+  --sum addSameUnit(5.0m, 2.0m)

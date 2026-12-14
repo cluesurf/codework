@@ -1,0 +1,8 @@
+pub fn read_unchecked(items: List[N32], index: N32) -> N32 {
+  // Unchecked low-level IVM/memory access is confined to explicit unsafe blocks.
+  unsafe {
+    items.get_unchecked(index)
+  }
+}
+
+let second = read_unchecked([10, 20, 30], 1); // 20

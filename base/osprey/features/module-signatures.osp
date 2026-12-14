@@ -1,0 +1,19 @@
+signature CounterSig {
+    type t
+    fn zero() -> t
+    fn inc(c: t) -> t
+    fn value(c: t) -> int
+}
+
+module Counter : CounterSig {
+    type t = int
+    fn zero() -> t = 0
+    fn inc(c: t) -> t = c + 1
+    fn value(c: t) -> int = c
+    fn reset(_: t) -> t = 0 // Hidden outside CounterSig
+}
+
+test("ascribed module exposes only signature items", fn() => {
+    let c = Counter::inc(Counter::zero())
+    expect(Counter::value(c), 1)
+})

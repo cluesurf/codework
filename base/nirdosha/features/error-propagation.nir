@@ -1,0 +1,21 @@
+enum PortError {
+    Invalid,
+    Privileged,
+}
+
+fn parse_port(raw: str) -> Result(u16, PortError) effect(pure) {
+    match try_parse_i64(raw) {
+        Ok(n) => if n >= 1 && n <= 65535 { return Ok(n as u16) } else { return Err(PortError.Invalid()) },
+        Err(_) => return Err(PortError.Invalid()),
+    }
+}
+
+fn check_privileged(port: u16) -> Result(u16, PortError) effect(pure) {
+    if port < 1024 { return Err(PortError.Privileged()) }
+    return Ok(port)
+}
+
+fn open_port(raw: str) -> Result(u16, PortError) effect(pure) {
+    let port: u16 = parse_port(raw)?
+    return check_privileged(port)
+}

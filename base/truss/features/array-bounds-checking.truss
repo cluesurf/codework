@@ -1,0 +1,15 @@
+function readAt(nums: &[Int64; 3], index: UInt64) -> Int64
+    requires index < nums.len
+    ensures result == nums[index]
+    terminates
+    effects { read(nums) }
+{
+    nums[index]
+}
+
+function main() -> Int32 {
+    let nums: [Int64; 3] = [10, 20, 30]
+    assert(readAt(&nums, 2) == 30)
+    // readAt(&nums, 5) // rejected by bounds contract / traps at runtime
+    0
+}

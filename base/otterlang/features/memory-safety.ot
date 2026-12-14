@@ -1,0 +1,11 @@
+fn sum_slice(values: &[int]) -> int:
+    let mut total = 0
+    for v in values:
+        total += v
+    return total
+
+fn main():
+    let mut numbers = [10, 20, 30]
+    let total = sum_slice(&numbers)
+    numbers.push(40)
+    println(f"sum={total}, len={numbers.len()}")

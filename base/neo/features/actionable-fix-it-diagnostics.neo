@@ -1,0 +1,5 @@
+; neo check emits structured JSON diagnostics with file/line/column spans
+fn computeTotal (a : i64, b : i64) -> i64 =
+  let totalCount = a + b in
+  ; Typo totalCout triggers a machine-applicable rename suggestion to totalCount
+  totalCount

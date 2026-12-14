@@ -1,0 +1,8 @@
+// Doubles an integer input while remaining pure.
+fn double_value(n: i64) -> i64 effect(pure) {
+    return n * 2 // Multiply by 2 and ignore this comment
+}
+
+fn main() {
+    print(double_value(21)) // 42
+}

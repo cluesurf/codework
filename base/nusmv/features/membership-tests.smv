@@ -1,0 +1,7 @@
+MODULE main
+VAR
+  role : {admin, editor, viewer, guest};
+DEFINE
+  isAllowedRole := role in {admin, editor, viewer};
+INIT role = editor;
+INVARSPEC role = editor -> isAllowedRole = TRUE

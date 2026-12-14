@@ -1,0 +1,9 @@
+fmod RECURSIVE-FACTORIAL is
+  protecting NAT .
+  op factorial : Nat -> Nat .
+  var N : NzNat .
+  eq factorial(0) = 1 .
+  eq factorial(N) = N * factorial(sd(N, 1)) .
+endfm
+
+red factorial(5) .

@@ -1,0 +1,11 @@
+enum Shape {
+  Circle(radius: float),
+  Rectangle(width: float, height: float)
+}
+
+fn area(shape: Shape) -> float {
+  match shape {
+    Shape::Circle(radius) => 3.141592653589793 * radius * radius,
+    Shape::Rectangle(width, height) => width * height
+  }
+}

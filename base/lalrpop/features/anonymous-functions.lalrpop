@@ -1,0 +1,14 @@
+use std::str::FromStr;
+
+grammar;
+
+pub AddWithClosure: i32 = {
+    <step:Num> "+" <value:Num> => {
+        let make_adder = |delta: i32| move |x: i32| x + delta;
+        let add_five = make_adder(step);
+        add_five(value)
+    },
+};
+
+// "5 + 7" evaluates to 12
+Num: i32 = r"-?[0-9]+" => i32::from_str(<>).unwrap();

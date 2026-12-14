@@ -1,0 +1,14 @@
+LF nat : type = | z : nat | s : nat -> nat;
+
+LF plus : nat -> nat -> nat -> type =
+  | plus_z : plus z N N
+  | plus_s : plus M N K -> plus (s M) N (s K);
+
+LF divides : nat -> nat -> type =
+  | div_z : divides A z
+  | div_s : plus A B C -> divides A B -> divides A C;
+
+--infix divides 5 left.
+
+rec three_divides_three : [ |- (s (s (s z))) divides (s (s (s z)))] =
+  [ |- div_s (plus_s (plus_s (plus_s plus_z))) div_z];

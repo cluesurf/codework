@@ -1,0 +1,9 @@
+def sum-borrowed : run (items : borrow (Vec Int)) -> Int :=
+  fun (items : borrow (Vec Int)) =>
+    vec-fold-int items 0 (fun (acc : Int) (x : Int) => acc + x)
+
+def borrow-then-update : run Int :=
+  let nums : Vec Int := vec-of [1, 2, 3]
+  let before : Int := sum-borrowed (borrow nums)
+  let updated : Vec Int := vec-push nums 4
+  before + vec-last updated

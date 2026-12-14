@@ -1,0 +1,13 @@
+; Logical and/or skip evaluating the right operand when left decides the outcome
+(def probe-count 0)
+
+(defn probe-side-effect []
+  (do (set! probe-count (+ probe-count 1)) true))
+
+(defn safe-divides [divisor dividend]
+  (and (/= divisor 0) (= (Int.mod dividend divisor) 0)))
+
+(defn main []
+  (let [div-ok (safe-divides 0 10)
+        or-ok (or true (probe-side-effect))]
+    (IO.println &(fmt "%s %s probes=%d" &(Bool.str div-ok) &(Bool.str or-ok) probe-count))))

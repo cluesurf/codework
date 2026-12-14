@@ -1,0 +1,11 @@
+-- Strict Bool type supports not, and, or while rejecting integer conditions
+module body Booleans is
+    function checkFlags(): Bool is
+        let isReady: Bool := true;
+        let hasError: Bool := false;
+        let readyOk: Bool := isReady and (not hasError);
+        let anyErr: Bool := (not isReady) or hasError;
+        -- if 1 then ... is rejected: condition must have type Bool
+        return readyOk and (not anyErr);
+    end;
+end module body.

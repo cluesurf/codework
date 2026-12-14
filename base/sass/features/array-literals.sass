@@ -1,0 +1,8 @@
+@use 'sass:list'
+
+$primes: [2, 3, 5, 7, 11]
+
+.primes
+  --length: #{list.length($primes)}
+  --first: #{list.nth($primes, 1)}
+  --last: #{list.nth($primes, -1)}

@@ -1,0 +1,19 @@
+module Bitwise where
+
+maskA : [4]
+maskA = 0b1100
+
+maskB : [4]
+maskB = 0b1010
+
+bitAnd : [4]
+bitAnd = maskA && maskB
+
+bitOr : [4]
+bitOr = maskA || maskB
+
+bitXor : [4]
+bitXor = maskA ^ maskB
+
+bitNot : [4]
+bitNot = ~maskA

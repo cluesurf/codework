@@ -1,0 +1,10 @@
+fmod VEC2-OPS is
+  protecting INT .
+  sort Vec2 .
+  op vec2 : Int Int -> Vec2 [ctor] .
+  op _+_ : Vec2 Vec2 -> Vec2 .
+  vars X1 Y1 X2 Y2 : Int .
+  eq vec2(X1, Y1) + vec2(X2, Y2) = vec2(X1 + X2, Y1 + Y2) .
+endfm
+
+red vec2(1, 2) + vec2(3, 4) .

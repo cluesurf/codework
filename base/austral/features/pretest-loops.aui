@@ -1,0 +1,12 @@
+-- While loop tests n > 1 before entering, returning 0 when n starts at 1
+module body Loops is
+    function halvings(n: Int32): Int32 is
+        let current: Int32 := n;
+        let steps: Int32 := 0;
+        while current > 1 do
+            current := current / 2;
+            steps := steps + 1;
+        end while;
+        return steps;
+    end;
+end module body.

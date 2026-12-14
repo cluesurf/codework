@@ -1,0 +1,9 @@
+Begin
+   Integer FloorPos, FloorNeg, TruncNeg;
+   FloorPos := Entier(7.0 / 2.0);
+   FloorNeg := Entier(-7.0 / 2.0);
+   TruncNeg := -7 // 2;
+   OutInt(FloorPos, 0); OutText(" ");
+   OutInt(FloorNeg, 0); OutText(" ");
+   OutInt(TruncNeg, 0); OutImage;
+End;

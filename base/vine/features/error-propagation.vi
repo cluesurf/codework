@@ -1,0 +1,19 @@
+fn parse_port(raw: String) -> Result[N32, String] {
+  match N32::parse(raw) {
+    Some(port) { Ok(port) }
+    None() { Err("invalid port") }
+  }
+}
+
+fn check_privileged(port: N32) -> Result[N32, String] {
+  if port < 1024 {
+    Err("privileged port")
+  } else {
+    Ok(port)
+  }
+}
+
+pub fn validate_port(raw: String) -> Result[N32, String] {
+  let port = parse_port(raw)?;
+  check_privileged(port)
+}

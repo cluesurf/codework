@@ -1,0 +1,15 @@
+fn clamp(value: int, low: int, high: int) -> int
+  requires low <= high
+  ensures low <= result <= high
+  ensures value < low ==> result == low
+  ensures value > high ==> result == high
+  ensures low <= value <= high ==> result == value
+{
+  if value < low {
+    low
+  } else if value > high {
+    high
+  } else {
+    value
+  }
+}

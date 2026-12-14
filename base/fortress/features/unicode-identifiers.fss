@@ -1,0 +1,11 @@
+component UnicodeDemo
+export Executable
+
+circleArea(radius: RR64): RR64 = do
+  π: RR64 = 3.14159
+  δ: RR64 = radius * radius
+  π * δ
+end
+
+run() = println(circleArea(2.0))
+end

@@ -1,0 +1,11 @@
+%!PS
+/parsePositive {
+  cvi dup 0 le { pop stop } if
+} def
+
+/safeParse {
+  { parsePositive } stopped { 0 } if
+} def
+
+(-4) safeParse =
+(12) safeParse =

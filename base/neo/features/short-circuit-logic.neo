@@ -1,0 +1,10 @@
+; Short-circuit && and || skip right operands once the outcome is fixed
+fn safeDivides (divisor : i64, dividend : i64) -> bool
+  = divisor != 0 && (dividend % divisor == 0)
+
+effect(state) fn probeSideEffect () -> bool = incProbe()
+
+effect(state) fn checkLogic () -> (bool, bool) =
+  let zeroSafe = safeDivides(0, 10) in
+  let shortOr = true || probeSideEffect() in
+  (zeroSafe, shortOr)

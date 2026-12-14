@@ -1,0 +1,13 @@
+data Account : spec Type :=
+  | account (id : Int) : Account
+
+data Customer : spec Type :=
+  | customer (id : Int) : Customer
+
+def close-account : run (acc : Account) -> Int :=
+  fun (acc : Account) =>
+    match acc returning Int with
+      | account id => id
+
+-- close-account (customer 1) is rejected as a nominal type mismatch
+def closed-id : run Int := close-account (account 1)

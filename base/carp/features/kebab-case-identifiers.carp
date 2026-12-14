@@ -1,0 +1,7 @@
+; Hyphenated identifiers are single tokens distinct from subtraction
+(defn compute-net-total [gross-amount discount-amount]
+  (- gross-amount discount-amount))
+
+(defn main []
+  (let [net-total (compute-net-total 250 35)]
+    (IO.println &(Int.str net-total)))) ; 215

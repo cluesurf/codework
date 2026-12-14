@@ -1,0 +1,16 @@
+fn join_two(
+  first: &str,
+  second: &str,
+) -> String {
+  return first + "-" + second;
+}
+
+fn main() -> i32 {
+  let colors = [
+    "red",
+    "green",
+    "blue",
+  ];
+  print(join_two(colors[0], colors[2])); // red-blue
+  return 0;
+}

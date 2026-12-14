@@ -1,0 +1,9 @@
+fn middle(triple: (i64, i64, i64)) -> i64 effect(pure) {
+    match triple {
+        (_, y, _) => return y,
+    }
+}
+
+fn main() {
+    print(middle((10, 20, 30))) // 20
+}

@@ -1,0 +1,6 @@
+module LetPolymorphism where
+
+result : (Integer, [2][8])
+result =
+  let id x = x
+  in (id (42 : Integer), id "ok")

@@ -1,0 +1,18 @@
+package main
+
+type NotFound error { key string }
+
+func findUser(id int) (string, error?) {
+    if id == 1 { return "ada", nil }
+    return "", NotFound{key: "user"}
+}
+
+func findEmail(user string) (string, error?) {
+    if user == "ada" { return "ada@example.org", nil }
+    return "", NotFound{key: "email"}
+}
+
+func lookupContact(id int) (string, error?) {
+    user := findUser(id)?
+    return findEmail(user)?, nil
+}

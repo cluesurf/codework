@@ -1,0 +1,6 @@
+module ratio version "1.0.0";
+
+function positiveRatio(numerator: Int, denominator: Int) returns Int {
+    assert(denominator > 0);
+    return numerator / denominator;
+}

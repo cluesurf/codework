@@ -1,0 +1,17 @@
+fn read_at(nums: &[i32; 3], index: usize) -> i32
+  req index < nums.len()
+  ens result == nums[index]
+  fx  panic
+{
+  nums[index]
+}
+
+fn demo() -> i32
+  req true
+  ens result == 30
+  fx  panic
+{
+  let nums: [i32; 3] = [10, 20, 30];
+  // read_at(&nums, 5) violates `req index < nums.len()` and traps at runtime if unchecked.
+  read_at(&nums, 2)
+}

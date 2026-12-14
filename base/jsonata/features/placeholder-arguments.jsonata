@@ -1,0 +1,7 @@
+(
+  $add := function($a, $b) { $a + $b };
+  $sub := function($a, $b) { $a - $b };
+  $inc := $add(?, 1);
+  $diff := $sub(?, ?);
+  [$map([1, 2, 3], $inc), $diff(10, 4)]
+)

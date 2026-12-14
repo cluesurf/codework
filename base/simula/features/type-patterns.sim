@@ -1,0 +1,14 @@
+Begin
+   Class AnyVal; Begin End;
+   AnyVal Class IntVal(N); Integer N; Begin End;
+   AnyVal Class StrVal(S); Text S; Begin End;
+
+   Integer Procedure DescribeAny(Obj); Ref(AnyVal) Obj;
+      Inspect Obj
+         When IntVal Do DescribeAny := N * 2
+         When StrVal Do DescribeAny := S.Length
+         Otherwise DescribeAny := 0;
+
+   OutInt(DescribeAny(New IntVal(7)), 0); OutText(" ");
+   OutInt(DescribeAny(New StrVal(Copy("abc"))), 0); OutImage;
+End;

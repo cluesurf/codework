@@ -1,0 +1,4 @@
+; Deterministic builds emit identical SHA-256 digests: neo build --reproducible hello.neo -o hello
+fn greeting () -> Arr u8 _ = "Hello, Ada!\n"
+
+fn main () -> Arr u8 _ = greeting()

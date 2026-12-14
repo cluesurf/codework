@@ -1,0 +1,12 @@
+// Value semantics and bounded collections ensure memory safety without GC pauses
+fn sum_list(nums: List<Int, 8>) -> Int {
+    return sum(nums)
+}
+
+fn main() -> (Int, Int) {
+    let values: List<Int, 8> = [10, 20, 30]
+    let before = sum_list(values)
+    set values = append(values, 40)
+    let after = sum_list(values)
+    return (before, after)
+}

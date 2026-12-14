@@ -1,0 +1,11 @@
+variant Shape {
+    Circle(radius: Float64)
+    Rect(width: Float64, height: Float64)
+}
+
+func area(shape: Shape) -> Float64 {
+    return match shape {
+        Shape::Circle(r) => 3.141592653589793 * r * r
+        Shape::Rect(w, h) => w * h
+    }
+}

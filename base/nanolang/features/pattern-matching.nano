@@ -1,0 +1,15 @@
+fn classifyScore(score: int) -> string {
+  return match score {
+    100 => "perfect",
+    s if (>= s 80) => "strong",
+    s if (>= s 60) => "passing",
+    _ => "retry"
+  }
+}
+
+shadow classifyScore {
+  assert (== (classifyScore 100) "perfect")
+  assert (== (classifyScore 88) "strong")
+  assert (== (classifyScore 65) "passing")
+  assert (== (classifyScore 42) "retry")
+}

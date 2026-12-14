@@ -1,0 +1,9 @@
+fn record_sign(n: Int, log: List<Text, 16>) -> List<Text, 16> {
+    if n > 0 {
+        return append(log, "pos")
+    } else if n == 0 {
+        return append(log, "zero")
+    } else {
+        return append(log, "neg")
+    }
+}

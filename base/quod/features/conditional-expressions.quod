@@ -1,0 +1,8 @@
+fn weatherTier(temp: int) -> string
+  ensures temp >= 30 ==> result == "hot"
+  ensures 15 <= temp < 30 ==> result == "mild"
+  ensures temp < 15 ==> result == "cold"
+{
+  let tier = if temp >= 30 { "hot" } else if temp >= 15 { "mild" } else { "cold" }
+  tier
+}

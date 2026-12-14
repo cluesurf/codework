@@ -1,0 +1,12 @@
+fn http_label(code : Int) : String =
+  match code of
+    200 => "OK"
+    404 => "Not Found"
+    500 => "Internal Server Error"
+    _ => "other"
+
+fn main() : Unit =
+  println(http_label(200))
+  println(http_label(404))
+  println(http_label(500))
+  println(http_label(418))

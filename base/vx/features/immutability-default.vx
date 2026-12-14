@@ -1,0 +1,13 @@
+fn main() -> i32 {
+  let base = 10;
+  let next = base + 5;
+  // base = 20; // compile error: cannot reassign immutable binding
+
+  let mut counter = 0;
+  counter += 1;
+  counter += 1;
+
+  print(next);    // 15
+  print(counter); // 2
+  return 0;
+}

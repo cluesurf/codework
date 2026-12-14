@@ -1,0 +1,9 @@
+module SizeDependent where
+
+dot : {n} (fin n) => [n]Integer -> [n]Integer -> Integer
+dot a b = sum [ x * y | x <- a | y <- b ]
+
+validDot : Integer
+validDot = dot [1, 2, 3] [4, 5, 6]
+
+// dot [1, 2] [3, 4, 5] is statically rejected: 2 != 3.

@@ -1,0 +1,7 @@
+Chapter: UnitValue
+
+  record-ping : Nothing
+  record-ping = ()
+
+  done : Nothing = record-ping
+  same-unit : Boolean = done == ()

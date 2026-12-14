@@ -1,0 +1,19 @@
+**FREE
+dcl-s nums int(10) dim(4);
+
+nums = %list(3: 7: 8: 10);
+dsply (%char(firstEven(nums))); // 8
+*inlr = *on;
+
+dcl-proc firstEven;
+  dcl-pi *n int(10);
+    list int(10) dim(4) const;
+  end-pi;
+  dcl-s item int(10);
+  for-each item in list;
+    if %rem(item: 2) = 0;
+      return item;
+    endif;
+  endfor;
+  return -1;
+end-proc;

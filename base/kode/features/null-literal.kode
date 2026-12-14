@@ -1,0 +1,10 @@
+fn display_name(nickname: string?) -> string {
+    if nickname == null {
+        return "guest"
+    }
+    return nickname
+}
+
+nickname: string? = null
+print(display_name(nickname))
+print(display_name("Ada"))

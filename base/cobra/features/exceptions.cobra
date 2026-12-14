@@ -1,0 +1,16 @@
+class PositiveParser
+    def parsePositive(text as String) as int is shared
+        value = int.parse(text)
+        if value <= 0
+            throw ArgumentException('value must be positive')
+        return value
+
+    def safeParse(text as String) as int is shared
+        try
+            return .parsePositive(text)
+        catch ArgumentException
+            return 0
+
+    test
+        assert .safeParse('-4') == 0
+        assert .safeParse('12') == 12

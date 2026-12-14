@@ -1,0 +1,16 @@
+import "abla/syntax"
+
+compile subparser repeat(stream: TokenStream): Expr {
+    val count = stream.expectInt()
+    stream.expectKeyword("times")
+    stream.expectKeyword("do")
+    val body = stream.expectBlock()
+    return quote { for (_ in 0..<$count) { $body } }
+}
+
+fun main: int {
+    var total = 0
+    $repeat 3 times do { total += 1 }
+    print("$total")
+    return 0
+}

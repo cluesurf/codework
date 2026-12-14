@@ -1,0 +1,17 @@
+LF nat : type = | z : nat | s : nat -> nat;
+
+module Stats = struct
+  rec min : [ |- nat] -> [ |- nat] -> [ |- nat] =
+  fn a, b => case a of
+    | [ |- z] => [ |- z]
+    | [ |- s A] => case b of
+      | [ |- z] => [ |- z]
+      | [ |- s B] => let [ |- M] = min [ |- A] [ |- B] in [ |- s M];
+
+  rec abs_val : [ |- nat] -> [ |- nat] = fn a => a;
+end;
+
+--abbrev Stats S.
+rec smaller : [ |- nat] -> [ |- nat] -> [ |- nat] =
+fn a, b => S.min a b;
+% Unqualified `abs_val` stays out of scope.

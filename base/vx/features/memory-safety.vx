@@ -1,0 +1,17 @@
+fn sum_slice(values: &[i32]) -> i32 {
+  let mut total = 0;
+  for item in values {
+    total += item;
+  }
+  return total;
+}
+
+fn main() -> i32 {
+  let mut owned = Vec<i32, Memory::CPU_DRAM>::from([2, 4, 6]);
+  let before = sum_slice(&owned);
+  owned.push(8);
+  let after = sum_slice(&owned);
+  print(before); // 12
+  print(after);  // 20
+  return 0;
+}

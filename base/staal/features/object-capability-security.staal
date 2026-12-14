@@ -1,0 +1,7 @@
+// Untrusted code receives only a read-only capability scoped to /tmp/data.txt
+// No ambient filesystem or network authority exists anywhere in the language
+fn count_lines(reader: cap fs.read(only: ["/tmp/data.txt"])) -> Int {
+    let content = reader.read("/tmp/data.txt")
+    let lines = split(content, "\n", 10000)
+    return len(lines)
+}

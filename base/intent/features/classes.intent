@@ -1,0 +1,22 @@
+module banking version "1.0.0";
+
+entity BankAccount {
+    field owner: String;
+    field balance: Int;
+    invariant self.balance >= 0;
+
+    constructor(owner: String, initial: Int)
+        requires initial >= 0
+    {
+        self.owner = owner;
+        self.balance = initial;
+    }
+
+    method deposit(amount: Int) returns Int
+        requires amount > 0
+        ensures self.balance == old(self.balance) + amount
+    {
+        self.balance = self.balance + amount;
+        return self.balance;
+    }
+}

@@ -1,0 +1,12 @@
+%use equality/strings.
+
+%struct Csv = {
+  format : string -> string = [x] x ++ ",".
+}.
+
+%struct Tsv = {
+  format : string -> string = [x] x ++ "\t".
+}.
+
+csvOut : string = Csv.format "Ada".
+tsvOut : string = Tsv.format "Ada".

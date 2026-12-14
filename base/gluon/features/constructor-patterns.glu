@@ -1,0 +1,10 @@
+type Shape =
+    | Circle Float
+    | Rect Float Float
+
+let area shape : Shape -> Float =
+    match shape with
+    | Circle r -> 3.14159265 * r * r
+    | Rect w h -> w * h
+
+(area (Circle 2.0), area (Rect 3.0 4.0))

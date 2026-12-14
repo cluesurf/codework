@@ -1,0 +1,10 @@
+class DynamicSlot
+    def runDemo as List<of int> is shared
+        slot as dynamic = 10
+        firstResult = slot + 5
+        slot = 'ten'
+        secondResult = slot.length
+        return [firstResult, secondResult]
+
+    test
+        assert .runDemo == [15, 3]

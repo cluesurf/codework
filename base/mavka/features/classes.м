@@ -1,0 +1,14 @@
+структура BankAccount
+  owner текст
+  balance число
+
+  дія deposit(amount число) число
+    я.balance = я.balance + amount
+    вернути я.balance
+  кінець
+кінець
+
+ada = BankAccount("Ada", 100)
+lin = BankAccount("Lin", 200)
+ada.deposit(50)
+друк([ada.balance, lin.balance])

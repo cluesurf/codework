@@ -1,0 +1,7 @@
+дія connect(host, port, tls)
+  scheme = якщо tls то "https" інакше "http"
+  вернути "%(scheme)://%(host):%(port)"
+кінець
+
+url = connect(tls=так, port=443, host="example.com")
+друк(url)

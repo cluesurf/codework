@@ -1,0 +1,10 @@
+extern pure runtime_type: 'a -> str = builtins.type
+
+type Box 'a = { value: 'a }
+
+let sameRuntimeBox () =
+  let intBox: Box int = Box { value = 1 }
+  let strBox: Box str = Box { value = "a" }
+  runtime_type intBox == runtime_type strBox
+
+print (sameRuntimeBox ())

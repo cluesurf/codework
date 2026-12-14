@@ -1,0 +1,13 @@
+fmod SHAPE-SUM is
+  protecting FLOAT .
+  sort Shape .
+  op circle : Float -> Shape [ctor] .
+  op rectangle : Float Float -> Shape [ctor] .
+  op area : Shape -> Float .
+  vars R W H : Float .
+  eq area(circle(R)) = 3.141592653589793 * R * R .
+  eq area(rectangle(W, H)) = W * H .
+endfm
+
+red area(circle(2.0)) .
+red area(rectangle(3.0, 4.0)) .

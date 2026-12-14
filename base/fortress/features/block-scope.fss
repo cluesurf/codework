@@ -1,0 +1,12 @@
+component BlockScopeDemo
+export Executable
+
+run() = do
+  total: ZZ32 = 10
+  innerTotal: ZZ32 = do
+    total: ZZ32 = 25
+    total
+  end
+  println((innerTotal, total))
+end
+end

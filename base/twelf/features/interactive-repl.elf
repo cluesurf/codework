@@ -1,0 +1,11 @@
+% Interactive Twelf REPL session (twelf-server / Twelf.top).
+%use equality/integers.
+
+x : integer = 21.
+result : integer = x * 2.
+
+eq : integer -> integer -> type.
+eq/refl : eq A A.
+
+% Evaluating at the interactive prompt solves V = 42 immediately.
+%query 1 * (eq result V).

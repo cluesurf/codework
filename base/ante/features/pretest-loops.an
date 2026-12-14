@@ -1,0 +1,10 @@
+halvings (mut n: I32) : I32 =
+    mut count = 0
+    while n > 1 do
+        n := n / 2
+        count := count + 1
+    count
+
+main () =
+    print (halvings 1)
+    print (halvings 16)

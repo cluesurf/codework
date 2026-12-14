@@ -1,0 +1,8 @@
+// Compile one shared source file to both JVM and native C:
+// dawn build --target jvm greet.dawn -o greet.jar
+// dawn build --target c greet.dawn -o greet
+pub fn greet(name: String) -> String =
+  "Hello, ${name}!"
+
+pub fn main() -> Unit !io =
+  println(greet("Ada"))

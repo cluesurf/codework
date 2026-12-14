@@ -1,0 +1,14 @@
+include <stdio.h>
+
+struct Book {
+    title: string;
+    pages: int;
+}
+
+fn main() -> int {
+    const book = Book { title: "SICP", pages: 657 };
+    let summary: [char; 64];
+    snprintf(&summary[0], 64, "%s (%d pages)", book.title, book.pages);
+    println "{summary}";
+    return 0;
+}

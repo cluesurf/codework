@@ -1,0 +1,14 @@
+-- Returns the first even element immediately without scanning remaining items
+module body Search is
+    generic [R: Region]
+    function firstEven(nums: Span[Int32, R]): Int32 is
+        let len: Index := spanLength(nums);
+        for i from 0 to len - 1 do
+            let value: Int32 := nums[i];
+            if (value - ((value / 2) * 2)) = 0 then
+                return value;
+            end if;
+        end for;
+        return -1;
+    end;
+end module body.

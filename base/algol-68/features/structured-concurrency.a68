@@ -1,0 +1,9 @@
+BEGIN
+  INT first := 0, second := 0;
+  # PAR joins all parallel branches before the enclosing clause exits #
+  PAR (
+    first := 2 * 21,
+    second := 1 + 1
+  );
+  print((first + second, newline))
+END

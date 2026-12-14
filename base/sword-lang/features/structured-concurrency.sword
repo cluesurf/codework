@@ -1,0 +1,20 @@
+import "std/io"
+
+func computeLeft(mut out *int) {
+    *out = 2 * 21
+}
+
+func computeRight(mut out *int) {
+    *out = 1 + 1
+}
+
+func main() !int {
+    mut left := 0
+    mut right := 0
+    scope {
+        spawn computeLeft(&left)
+        spawn computeRight(&right)
+    }
+    try io.Printf("{}\n", left + right)
+    return 0
+}

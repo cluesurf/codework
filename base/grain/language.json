@@ -17,5 +17,5 @@
     "{buildDirectory}",
     "{artifact}"
   ],
-  "runCommand": ["wasmtime", "--dir=.", "{artifact}"]
+  "runCommand": ["wasmtime", "--dir=/", "{artifact}"]
 }

@@ -1,0 +1,14 @@
+// Immutable value records transfer cleanly across isolated worker heaps
+type JobPacket = { id: Int };
+
+// Shared mutable class handles cannot cross worker heap boundaries
+class UnsafeCursor {
+    var offset: Int;
+}
+
+async fn main() {
+    let packet = JobPacket(id: 7);
+    let doubled = await Worker.run(packet, (p: JobPacket) => p.id * 2);
+    // Worker.run(UnsafeCursor(offset: 0), ...); // Compile error: UnsafeCursor is not Sendable
+    assert(doubled == 14);
+}

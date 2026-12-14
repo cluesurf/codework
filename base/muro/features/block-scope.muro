@@ -1,0 +1,6 @@
+def shadow-in-block : run (Int, Int) :=
+  let total : Int := 10
+  let inner-total : Int :=
+    let total : Int := 25
+    total
+  (inner-total, total)

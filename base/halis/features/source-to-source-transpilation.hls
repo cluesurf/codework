@@ -1,0 +1,11 @@
+# Transpile Halis source to readable C:
+# hlc build --emit-c greet.hls -o greet.c
+
+fn greet(name: str) -> str {
+    return "Hello, " + name + "!"
+}
+
+fn main() -> int uses IO {
+    println(greet("Ada"))
+    return 0
+}

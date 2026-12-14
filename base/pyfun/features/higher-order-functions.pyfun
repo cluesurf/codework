@@ -1,0 +1,4 @@
+let pure applyTwice transform value =
+  transform (transform value)
+
+print (applyTwice (fn x -> x + 3) 4)

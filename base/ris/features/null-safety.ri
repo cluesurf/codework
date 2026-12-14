@@ -1,0 +1,11 @@
+# Optional return type requires explicit nil handling before use
+def find_city(code: String) -> String?
+  if code == "BKY"
+    "Berkeley"
+  else
+    nil
+  end
+end
+
+city = find_city("BKY") || "unknown"
+fallback = find_city("ZZZ") || "unknown"

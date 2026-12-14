@@ -1,0 +1,11 @@
+// Compiled to `wasm32-unknown-unknown` with Cargo; the generated `AddParser`
+// backs an exported `#[no_mangle] pub extern "C" fn add(a: i32, b: i32) -> i32`.
+use std::str::FromStr;
+
+grammar;
+
+pub Add: i32 = {
+    <a:Num> "+" <b:Num> => a + b,
+};
+
+Num: i32 = r"-?[0-9]+" => i32::from_str(<>).unwrap();

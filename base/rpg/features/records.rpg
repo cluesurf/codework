@@ -1,0 +1,18 @@
+**FREE
+dcl-ds Book qualified template;
+  title varchar(40);
+  pages int(10);
+end-ds;
+dcl-ds item likeds(Book);
+
+item.title = 'SICP';
+item.pages = 657;
+dsply (formatBook(item)); // SICP (657 pages)
+*inlr = *on;
+
+dcl-proc formatBook;
+  dcl-pi *n varchar(60);
+    b likeds(Book) const;
+  end-pi;
+  return b.title + ' (' + %char(b.pages) + ' pages)';
+end-proc;

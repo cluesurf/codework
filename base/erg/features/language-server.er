@@ -1,0 +1,7 @@
+# Official Erg Language Server (`els`) provides hover types
+# and go-to-definition for typed bindings like `greet`.
+greet(name: Str): Str =
+    "Hello, \{name}!"
+
+message = greet("Ada")
+assert message == "Hello, Ada!"

@@ -1,0 +1,17 @@
+type DropEvent { entry: String; }
+topic DropLog { payload: DropEvent; }
+
+locus ScopeGuard {
+    params { name: String; }
+    bus { publish DropLog; }
+    on_dissolve {
+        emit DropLog(DropEvent { entry: "drop:" + name });
+    }
+}
+
+fn runScopes() {
+    let outer = spawn ScopeGuard { name: "outer" };
+    {
+        let inner = spawn ScopeGuard { name: "inner" };
+    } // dissolves inner first -> "drop:inner"
+} // dissolves outer second -> "drop:outer"

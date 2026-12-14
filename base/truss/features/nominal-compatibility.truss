@@ -1,0 +1,19 @@
+struct Account {
+    id: UInt64
+}
+
+struct Customer {
+    id: UInt64
+}
+
+function closeAccount(account: Account) -> UInt64 {
+    account.id
+}
+
+function main() -> Int32 {
+    let account = Account { id: 1 }
+    let customer = Customer { id: 1 }
+    assert(closeAccount(account) == 1)
+    // closeAccount(customer) // compile error: expected Account, found Customer
+    0
+}

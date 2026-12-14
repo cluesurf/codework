@@ -1,0 +1,18 @@
+use std::str::FromStr;
+
+grammar;
+
+pub TemperatureTier: &'static str = {
+    <temp:Num> => {
+        let tier = if temp >= 30 {
+            "hot"
+        } else if temp >= 15 {
+            "mild"
+        } else {
+            "cold"
+        };
+        tier
+    },
+};
+
+Num: i32 = r"-?[0-9]+" => i32::from_str(<>).unwrap();

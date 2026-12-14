@@ -1,0 +1,12 @@
+// Compile to a standalone native binary via Rust target:
+// quod build --target rust --release hello.quod
+fn greeting() -> string
+  ensures result == "Hello, Ada!"
+{
+  "Hello, Ada!"
+}
+
+fn main() -> int {
+  print(greeting())
+  0
+}

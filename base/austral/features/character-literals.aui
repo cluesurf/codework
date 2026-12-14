@@ -1,0 +1,9 @@
+-- Single-quoted character literals yield distinct Nat8 code units
+module body Chars is
+    function codePoints(): Int32 is
+        let letter: Nat8 := 'A';
+        let letterCode: Nat32 := toNat32(letter);
+        let omegaCode: Nat32 := 0x03A9;
+        return toInt32(letterCode + omegaCode);
+    end;
+end module body.

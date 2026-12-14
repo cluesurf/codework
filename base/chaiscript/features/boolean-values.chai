@@ -1,0 +1,10 @@
+var isReady = true
+var hasError = false
+var ok = isReady && !hasError
+var failed = !isReady || hasError
+var strictBool = false
+try {
+    if (1) { strictBool = false }
+} catch (e) {
+    strictBool = true
+}

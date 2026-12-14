@@ -1,0 +1,13 @@
+Begin
+   Class AnyVal; Begin End;
+   AnyVal Class StringVal(TextData); Text TextData; Begin End;
+   AnyVal Class IntVal(Num); Integer Num; Begin End;
+
+   Integer Procedure StringLengthOrMinusOne(V); Ref(AnyVal) V;
+      StringLengthOrMinusOne :=
+         If V In StringVal Then (V Qua StringVal).TextData.Length Else -1;
+
+   OutInt(StringLengthOrMinusOne(New StringVal(Copy("hello"))), 0);
+   OutText(" ");
+   OutInt(StringLengthOrMinusOne(New IntVal(7)), 0); OutImage;
+End;

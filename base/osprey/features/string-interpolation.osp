@@ -1,0 +1,6 @@
+fn formatStatus(name: string, unreadCount: int) -> string =
+    "Hello, ${name} (${unreadCount} unread)"
+
+test("interpolation embeds name and count", fn() => {
+    expect(formatStatus("Ada", 3), "Hello, Ada (3 unread)")
+})

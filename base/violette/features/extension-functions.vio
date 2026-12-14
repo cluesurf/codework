@@ -1,0 +1,10 @@
+extend String {
+    func words(self) -> [String] {
+        return self.split(" ")
+    }
+}
+
+func main() {
+    let parts = "alpha beta gamma".words()
+    println(parts.len())
+}

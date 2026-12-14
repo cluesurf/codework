@@ -1,0 +1,6 @@
+// Transpile typed Dawn source to C via: dawn build --target c --emit-c greet.dawn
+pub fn greet(name: String) -> String =
+  "Hello, ${name}!"
+
+pub fn main() -> Unit !io =
+  println(greet("Ada"))

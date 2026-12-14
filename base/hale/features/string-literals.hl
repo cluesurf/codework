@@ -1,0 +1,7 @@
+fn main() {
+    let greeting: String = "Hello, \"world\"\n";
+    let hasQuote = greeting.contains("\"");
+    let endsWithNewline = greeting.ends_with("\n");
+    println(to_string(greeting.len())); // 15
+    println(to_string(hasQuote && endsWithNewline)); // true
+}

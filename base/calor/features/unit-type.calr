@@ -1,0 +1,9 @@
+module UnitDemo
+  func RecordPing public () -> unit
+    !
+    return ()
+
+  func Demo public () -> bool
+    !
+    let done = RecordPing()
+    return done == ()

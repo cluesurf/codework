@@ -1,0 +1,12 @@
+(
+  $parsePositive := function($text) {
+    (
+      $n := $number($text);
+      $n > 0 ? $n : $error("Input must be positive")
+    )
+  };
+  $safeParse := function($text) {
+    ($contains($text, /^[1-9]\d*$/) ? $parsePositive($text) : 0)
+  };
+  [$safeParse("-4"), $safeParse("12")]
+)

@@ -1,0 +1,5 @@
+BEGIN
+  INT temp = 22;
+  STRING tier = IF temp >= 30 THEN "hot" ELIF temp >= 15 THEN "mild" ELSE "cold" FI;
+  print((tier, newline))
+END

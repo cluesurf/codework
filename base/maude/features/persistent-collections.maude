@@ -1,0 +1,9 @@
+fmod PERSISTENT-LIST is
+  protecting LIST{Int} .
+  ops base next : -> List{Int} .
+  eq base = 1 2 3 .
+  eq next = append(base, 4) .
+endfm
+
+red base .
+red next .

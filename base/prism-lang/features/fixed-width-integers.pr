@@ -1,0 +1,7 @@
+fn main() : Unit =
+  let small : I8 = 127
+  let port : U16 = 65535
+  let counter : I64 = 1000000000000
+  let widths = (size_of_i8(small), size_of_u16(port), size_of_i64(counter))
+  match widths of
+    (w1, w2, w8) => println("{show_int(w1)}, {show_int(w2)}, {show_int(w8)}")

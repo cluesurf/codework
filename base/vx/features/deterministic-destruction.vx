@@ -1,0 +1,20 @@
+struct ScopeGuard {
+  name: &str,
+  log: &mut Vec<String, Memory::CPU_DRAM>,
+}
+
+impl Drop for ScopeGuard {
+  fn drop(&mut self) {
+    self.log.push("drop:" + self.name);
+  }
+}
+
+fn main() -> i32 {
+  let mut log = Vec<String, Memory::CPU_DRAM>::new();
+  {
+    let _outer = ScopeGuard { name: "outer", log: &mut log };
+    { let _inner = ScopeGuard { name: "inner", log: &mut log }; }
+  }
+  print(log[0] + ", " + log[1]); // drop:inner, drop:outer
+  return 0;
+}

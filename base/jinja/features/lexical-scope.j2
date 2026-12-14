@@ -1,0 +1,9 @@
+{% set base = 10 %}
+{% macro add_base(x) -%}
+  {{ x + base }}
+{%- endmacro %}
+{% macro run_caller() -%}
+  {% set base = 100 %}
+  {{ add_base(5) }}
+{%- endmacro %}
+{{ run_caller() }}

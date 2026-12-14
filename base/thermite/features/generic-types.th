@@ -1,0 +1,21 @@
+fn first_or_default<T: Copy>(items: &[T], fallback: T) -> T
+  req true
+  ens if items.len() > 0 { result == items[0] } else { result == fallback }
+  fx  pure
+{
+  if items.len() > 0 {
+    items[0]
+  } else {
+    fallback
+  }
+}
+
+fn demo() -> (i64, &str)
+  req true
+  ens result.0 == 10
+  fx  pure
+{
+  let first_num = first_or_default(&[10, 20], 0);
+  let first_label = first_or_default(&[], "none");
+  (first_num, first_label)
+}

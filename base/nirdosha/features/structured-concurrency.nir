@@ -1,0 +1,13 @@
+fn compute_scoped() -> i64 {
+    let mut total: i64 = 0
+    thread_scope(fn(scope) {
+        let left = scope_spawn(scope, fn() -> i64 { return 2 * 21 })
+        let right = scope_spawn(scope, fn() -> i64 { return 1 + 1 })
+        total = handle_join(left) + handle_join(right)
+    })
+    return total
+}
+
+fn main() {
+    print(compute_scoped()) // 44
+}

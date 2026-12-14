@@ -1,0 +1,7 @@
+type Book = { title: str, pages: int }
+
+let pure summarize book =
+  f"{book.title} ({book.pages} pages)"
+
+let book = Book { title = "SICP", pages = 657 }
+print (summarize book)

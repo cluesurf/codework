@@ -1,0 +1,13 @@
+data Option (A : spec Type) : spec Type :=
+  | some (value : A) : Option A
+  | none : Option A
+
+def find-city : run (code : String) -> Option String :=
+  fun (code : String) =>
+    if code == "BKY" then some "Berkeley" else none
+
+def resolve-city : run (code : String) -> String :=
+  fun (code : String) =>
+    match find-city code returning String with
+      | some city => city
+      | none => "unknown"

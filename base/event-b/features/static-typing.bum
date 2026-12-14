@@ -1,0 +1,8 @@
+CONTEXT StaticTyping
+CONSTANTS lineTotal
+AXIOMS
+  axm1: lineTotal ∈ (ℤ × ℤ) → ℤ
+  axm2: lineTotal = (λ unitPrice ↦ quantity · unitPrice ∈ ℤ ∧ quantity ∈ ℤ ∣ unitPrice * quantity)
+THEOREMS
+  thm1: lineTotal(15 ↦ 3) = 45
+END

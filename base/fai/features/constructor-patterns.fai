@@ -1,0 +1,12 @@
+module Area
+
+type Shape =
+  | Circle of Float
+  | Rect of Float * Float
+
+public area : Shape -> Float
+let area shape =
+  match shape with
+  | Circle r -> 3.141592653589793 * r * r
+  | Rect (w, h) -> w * h
+example: area (Rect (3.0, 4.0)) = 12.0

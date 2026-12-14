@@ -1,0 +1,9 @@
+// @no_syscall @deterministic statically forbids clock, filesystem, or env I/O.
+@no_syscall @deterministic
+fn normalize_name(s: String) -> String {
+    return s.trim();
+}
+
+fn main() {
+    println(normalize_name(" Ada ")); // Ada
+}

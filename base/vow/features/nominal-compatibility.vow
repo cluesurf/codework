@@ -1,0 +1,22 @@
+module Accounts
+
+struct Account {
+    id: i64,
+}
+
+struct Customer {
+    id: i64,
+}
+
+fn close_account(account: Account) -> i64 {
+    account.id
+}
+
+fn main() -> i32 {
+    let acct: Account = Account { id: 1 };
+    let _cust: Customer = Customer { id: 1 };
+    let closed: i64 = close_account(acct);
+    // Compile error: expected Account, found Customer
+    // close_account(_cust);
+    if closed == 1 { 0 } else { 1 }
+}

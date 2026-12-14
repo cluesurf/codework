@@ -1,0 +1,21 @@
+effect Log {
+  op write(@String -> @Unit);
+}
+
+public fn apply_twice<E>(@Fn(@Int -> @Int) effects(<E>), @Int -> @Int)
+  requires(true) ensures(true) effects(<E>)
+{
+  @Fn(@Int -> @Int) effects(<E>).0(@Fn(@Int -> @Int) effects(<E>).0(@Int.0))
+}
+
+public fn pure_use(@Int -> @Int)
+  requires(true) ensures(true) effects(pure)
+{
+  apply_twice(fn(@Int -> @Int) effects(pure) { @Int.0 + 1 }, @Int.0)
+}
+
+public fn logged_use(@Int -> @Int)
+  requires(true) ensures(true) effects(<Log>)
+{
+  apply_twice(fn(@Int -> @Int) effects(<Log>) { Log.write("step"); @Int.0 + 1 }, @Int.0)
+}

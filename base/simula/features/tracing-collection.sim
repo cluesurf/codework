@@ -1,0 +1,13 @@
+Begin
+   Class Node(Next); Ref(Node) Next; Begin End;
+
+   Ref(Node) Head, OrphanA, OrphanB;
+   Head :- New Node(New Node(New Node(None)));
+   OrphanA :- New Node(None);
+   OrphanB :- New Node(OrphanA);
+   OrphanA.Next :- OrphanB;
+   OrphanA :- None;
+   OrphanB :- None; ! Cycle becomes unreachable and is reclaimed by tracing GC;
+   If Head.Next.Next =/= None Then OutText("live");
+   OutImage;
+End;

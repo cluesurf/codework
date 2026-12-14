@@ -1,0 +1,10 @@
+fn summarize() -> int {
+    let count = 42;
+    let scores = [1.5, 2.5];
+    let length = (sizeof(scores) / sizeof(scores[0])) as int;
+    return count + length;
+}
+
+test "local inference deduces int and float array" {
+    expect(summarize() == 44, "42 + 2 equals 44");
+}

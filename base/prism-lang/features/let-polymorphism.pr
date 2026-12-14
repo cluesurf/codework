@@ -1,0 +1,7 @@
+fn demo_poly() : (Int, String) =
+  let id = fn(x) = x
+  (id(42), id("ok"))
+
+fn main() : Unit =
+  let (n, s) = demo_poly()
+  println("({show_int(n)}, {s})")

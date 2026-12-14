@@ -1,0 +1,7 @@
+*A fail
+fail(msg) == any(msg)
+
+*T require_positive
+⊢ ∀n:ℤ. (n > 0 ∨ Void) -> ℤ
+BY D 0 THEN D 0 THEN Decide 2
+   THENL [Auto; Any 2]

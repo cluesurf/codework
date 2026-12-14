@@ -1,0 +1,13 @@
+MODULE csv(x)
+DEFINE
+  format := x;
+
+MODULE tsv(x)
+DEFINE
+  format := x;
+
+MODULE main
+VAR
+  csvFmt : csv(10);
+  tsvFmt : tsv(20);
+INVARSPEC csvFmt.format = 10 & tsvFmt.format = 20

@@ -1,0 +1,14 @@
+callCounter = 0
+
+fn nextIndex() -> int {
+    callCounter += 1
+    return 1
+}
+
+fn bumpSlot(counts: int[], getIndex: fn() -> int) {
+    counts[getIndex()] += 5
+}
+
+counts = [10, 20, 30]
+bumpSlot(counts, nextIndex)
+print("${counts[1]} (calls=${callCounter})")

@@ -1,0 +1,15 @@
+MODULE CallByValue;
+IMPORT Out;
+
+PROCEDURE AddTenLocally(amount: INTEGER): INTEGER;
+BEGIN
+  amount := amount + 10;
+  RETURN amount
+END AddTenLocally;
+
+VAR price, adjusted: INTEGER;
+BEGIN
+  price := 50;
+  adjusted := AddTenLocally(price);
+  Out.Int(adjusted, 0); Out.Char(' '); Out.Int(price, 0); Out.Ln
+END CallByValue.

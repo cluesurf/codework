@@ -1,0 +1,8 @@
+*A parity_label
+parity_label(n) ==
+  let label = if (n rem 2 =b 0) then "even" else "odd" in
+  label
+
+*T parity_label_type
+⊢ ∀n:ℤ. parity_label(n) ∈ Tok
+BY Auto

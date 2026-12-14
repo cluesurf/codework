@@ -1,0 +1,17 @@
+module csv {
+    pub fn format(x: Text) -> Text {
+        return x + ","
+    }
+}
+
+module tsv {
+    pub fn format(x: Text) -> Text {
+        return x + "\t"
+    }
+}
+
+module main {
+    pub fn run() -> (Text, Text) {
+        return (csv::format("row"), tsv::format("row"))
+    }
+}

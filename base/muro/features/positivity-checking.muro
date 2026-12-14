@@ -1,0 +1,7 @@
+-- Strictly positive recursive occurrence is accepted:
+data Tree : spec Type :=
+  | node (children : List Tree) : Tree
+
+-- Contravariant negative self-reference is rejected by positivity checking:
+-- data Bad : spec Type :=
+--   | wrap (f : Bad -> Bool) : Bad

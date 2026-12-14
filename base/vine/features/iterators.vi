@@ -1,0 +1,7 @@
+pub fn sum_odd_squares() -> N32 {
+  [1, 2, 3, 4, 5]
+    .iter()
+    .filter(fn(n: N32) { n % 2 == 1 })
+    .map(fn(n: N32) { n * n })
+    .fold(0, fn(acc: N32, sq: N32) { acc + sq }) // 35
+}

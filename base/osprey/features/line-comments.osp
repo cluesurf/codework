@@ -1,0 +1,8 @@
+// Doubles an integer input by multiplying it by two.
+fn doubleValue(n: int) -> int {
+    n * 2 // Multiply input by 2 and return the result
+}
+
+test("doubleValue ignores line comments", fn() => {
+    expect(doubleValue(21), 42)
+})

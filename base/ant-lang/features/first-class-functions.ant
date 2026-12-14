@@ -1,0 +1,10 @@
+func addOne(n: int): int { n + 1 }
+func square(n: int): int { n * n }
+
+var operations: Array[func(int): int] = [addOne, square]
+var value = 3
+for op in operations {
+  value = op(value)
+}
+
+println(value) // 16

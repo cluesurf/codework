@@ -1,0 +1,14 @@
+namespace Demo.Grading
+
+public function classifyScore(score: Int): String
+    match score
+    when 100 then return "perfect"
+    when 80..99 then return "strong"
+    when 60..79 then return "passing"
+    else return "retry"
+    end
+end
+
+public function demo(): Array<String>
+    return [classifyScore(100), classifyScore(88), classifyScore(65), classifyScore(42)]
+end

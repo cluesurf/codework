@@ -1,0 +1,21 @@
+import {
+	strings
+}
+
+def FindNick(id int) (nick maybe<string>) {
+	---
+	:id -> switch {
+		1 -> 'ada'
+		_ -> none
+	} -> :nick
+}
+
+def NickLength(id int) (length int) {
+	find FindNick
+	len strings.Len
+	---
+	:id -> find -> match {
+		maybe::Some -> len -> :length
+		maybe::None -> 0 -> :length
+	}
+}

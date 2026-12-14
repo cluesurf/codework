@@ -1,0 +1,11 @@
+class AbsMath
+    def absVal(x as int) as int is shared
+        ensure
+            result >= 0
+            result == x or result == -x
+        body
+            return if(x < 0, -x, x)
+
+    test
+        assert .absVal(-9) == 9
+        assert .absVal(4) == 4

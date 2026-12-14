@@ -1,0 +1,11 @@
+fmod STRUCTURAL-EQ is
+  protecting STRING .
+  protecting LIST{Int} .
+  sort Node .
+  op node : String List{Int} -> Node [ctor] .
+  ops left right : -> Node .
+  eq left = node("a", 1 2) .
+  eq right = node("a", 1 2) .
+endfm
+
+red left == right .

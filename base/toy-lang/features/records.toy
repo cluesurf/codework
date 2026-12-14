@@ -1,0 +1,10 @@
+var book: [string: any] const = [
+    "title": "SICP",
+    "pages": 657
+];
+
+fn formatBook(record: [string: any] const) {
+    return record["title"] + " (" + string(record["pages"]) + " pages)";
+}
+
+print formatBook(book);

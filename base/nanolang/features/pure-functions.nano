@@ -1,0 +1,8 @@
+pure fn squareSum(a: int, b: int) -> int {
+  # Console I/O or global mutation inside a pure fn is rejected statically
+  return (+ (* a a) (* b b))
+}
+
+shadow squareSum {
+  assert (== (squareSum 3 4) 25)
+}

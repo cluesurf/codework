@@ -1,0 +1,16 @@
+-- Linear record must be consumed exactly once by closeHandle before returning
+module body Files is
+    record FileHandle: Linear is
+        fd: Int32;
+    end;
+
+    function closeHandle(handle: FileHandle): Int32 is
+        let { fd: Int32 } := handle;
+        return fd;
+    end;
+
+    function useHandle(): Int32 is
+        let handle: FileHandle := FileHandle(fd => 3);
+        return closeHandle(handle);
+    end;
+end module body.

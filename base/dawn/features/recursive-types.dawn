@@ -1,0 +1,14 @@
+pub type IntList =
+  | Empty
+  | Cons(head: Int, tail: IntList)
+
+pub fn sumList(items: IntList) -> Int =
+  match items {
+    Empty -> 0
+    Cons(head, tail) -> head + sumList(tail)
+  }
+
+pub fn main() -> Unit !io = {
+  let sample = Cons(1, Cons(2, Cons(3, Empty)))
+  println("${sumList(sample)}")
+}

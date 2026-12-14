@@ -1,0 +1,6 @@
+(let* ((is-ready t)
+       (has-error nil)
+       (ok (and is-ready (not has-error)))
+       (failed (or (not is-ready) has-error))
+       (truthy-one (if 1 t nil)))
+  (echo (list ok failed truthy-one)))

@@ -1,0 +1,7 @@
+BEGIN
+  INT total := 0;
+  FOR i FROM 1 BY 1 TO 5 DO
+    total +:= i * i
+  OD;
+  print((total, newline))
+END

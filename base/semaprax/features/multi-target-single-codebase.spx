@@ -1,0 +1,7 @@
+module shared.greet;
+
+// Compiles unchanged to both C11 native binaries and WebAssembly modules.
+@id("shared.greet")
+fn greet(name: String) -> String {
+    "Hello, " + name + "!"
+}

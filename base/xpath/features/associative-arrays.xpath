@@ -1,0 +1,5 @@
+let $scores := map { 'ada': 95, 'lin': 88, 'sam': 91 },
+    $updated := map:put($scores, 'lin', 92)
+return map {
+  'lin': $updated('lin')
+}

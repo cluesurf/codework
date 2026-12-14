@@ -1,0 +1,7 @@
+def classify-score : run (score : Int) -> String :=
+  fun (score : Int) =>
+    match score returning String with
+      | 100 => "perfect"
+      | 80..99 => "strong"
+      | 60..79 => "passing"
+      | _ => "retry"

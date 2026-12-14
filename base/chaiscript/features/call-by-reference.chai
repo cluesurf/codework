@@ -1,0 +1,10 @@
+def swapValues(left, right) {
+    var temp = left
+    left = right
+    right = temp
+}
+
+var alpha = 10
+var beta = 25
+swapValues(alpha, beta)
+// alpha == 25, beta == 10

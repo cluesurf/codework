@@ -1,0 +1,7 @@
+fn sum_even_range() -> i64 {
+    var total: i64 = 0;
+    for n in (2..=10).step_by(2) {
+        total += n;
+    }
+    total // 30
+}

@@ -1,0 +1,13 @@
+import "std/io"
+
+func main() !int {
+    small := i8(127)
+    port := u16(65535)
+    counter := i64(1000000000000)
+    try io.Printf("i8={} ({}B) u16={} ({}B) i64={} ({}B)\n",
+        small, sizeof[i8](),
+        port, sizeof[u16](),
+        counter, sizeof[i64](),
+    )
+    return 0
+}

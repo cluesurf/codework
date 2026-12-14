@@ -1,0 +1,8 @@
+module TypeInference where
+
+sumDoubled : Integer
+sumDoubled = total
+  where
+    numbers = [1, 2, 3]
+    doubled = [ x * 2 | x <- numbers ]
+    total   = sum doubled

@@ -1,0 +1,11 @@
+MODULE main
+VAR
+  light : {Red, Yellow, Green};
+ASSIGN
+  init(light) := Red;
+  next(light) := case
+    light = Red    : Green;
+    light = Green  : Yellow;
+    light = Yellow : Red;
+  esac;
+LTLSPEC G (light = Red -> X light = Green)

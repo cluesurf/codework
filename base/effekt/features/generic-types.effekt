@@ -1,0 +1,9 @@
+def firstOrDefault[T](items: List[T], fallback: T): T = items match {
+  case Cons(head, _) => head
+  case Nil() => fallback
+}
+
+def main() = {
+  println(firstOrDefault([10, 20], 0))
+  println(firstOrDefault(Nil(), "none"))
+}

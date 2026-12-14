@@ -1,0 +1,10 @@
+module control.for_in;
+
+fn total_word_length() -> Int {
+    let words = ["ant", "bear", "cat"];
+    let mut total = 0;
+    for word in words {
+        total = total + word.len();
+    }
+    total
+}

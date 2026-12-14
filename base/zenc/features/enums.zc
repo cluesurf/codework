@@ -1,0 +1,17 @@
+enum TrafficLight {
+    Red,
+    Yellow,
+    Green,
+}
+
+fn next_light(light: TrafficLight) -> TrafficLight {
+    match light {
+        TrafficLight::Red => return TrafficLight::Green,
+        TrafficLight::Green => return TrafficLight::Yellow,
+        TrafficLight::Yellow => return TrafficLight::Red,
+    }
+}
+
+test "traffic light cycles through all three states" {
+    expect(next_light(TrafficLight::Red) == TrafficLight::Green, "Red goes to Green");
+}

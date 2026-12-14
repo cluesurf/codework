@@ -1,0 +1,7 @@
+Chapter: WasmMath
+
+Compiled to WebAssembly via: codex build math.codex --target wasm32
+
+  export add : Int32 -> Int32 -> Int32
+  add (a) (b) =
+    a + b

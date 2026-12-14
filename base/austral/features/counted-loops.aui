@@ -1,0 +1,10 @@
+-- Bounded inclusive for loop steps i from 1 to 5 and sums squares to 55
+module body Squares is
+    function sumOfSquares(): Int32 is
+        let total: Int32 := 0;
+        for i from 1 to 5 do
+            total := total + (i * i);
+        end for;
+        return total;
+    end;
+end module body.

@@ -1,0 +1,20 @@
+module definitionalEquality.
+
+import nat.
+
+data List (A : ★) : ★
+  = nil : List
+  | cons : A ➔ List ➔ List.
+
+append : ∀ A : ★ . List ·A ➔ List ·A ➔ List ·A
+  = Λ A . λ xs . λ ys . μ go . xs {
+    | nil => ys
+    | cons x rest => cons x (go rest)
+    }.
+
+-- Both equalities hold by pure beta-reduction without lemmas.
+sumProof : { add n2 n3 ≃ n5 } = β.
+
+listProof : { append ·Nat (cons n1 (cons n2 nil)) (cons n3 nil)
+            ≃ cons n1 (cons n2 (cons n3 nil)) }
+  = β.

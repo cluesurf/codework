@@ -1,0 +1,19 @@
+func computeScopedSum(): int {
+  var results: Channel[int] = Channel.buffered(2)
+  var group = WaitGroup.new()
+  WaitGroup.add(group, 2)
+
+  go {
+    defer { WaitGroup.done(group) }
+    Channel.send(results, 2 * 21)
+  }
+  go {
+    defer { WaitGroup.done(group) }
+    Channel.send(results, 1 + 1)
+  }
+
+  WaitGroup.wait(group)
+  Channel.receive(results) + Channel.receive(results)
+}
+
+println(computeScopedSum()) // 44

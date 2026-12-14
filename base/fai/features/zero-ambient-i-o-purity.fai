@@ -1,0 +1,7 @@
+module Names
+
+public normalizeName : String -> String / {}
+let normalizeName s =
+  // Empty effect row {} provides zero access to clock, filesystem, or env.
+  String.trim s
+example: normalizeName " Ada " = "Ada"

@@ -1,0 +1,7 @@
+BEGIN
+  MODE VEC = STRUCT(REAL x, y);
+  OP + = (VEC a, b) VEC: (x OF a + x OF b, y OF a + y OF b);
+  VEC first = (1.0, 2.0), second = (3.0, 4.0);
+  VEC sum = first + second;
+  print((fixed(x OF sum, 0, 1), " ", fixed(y OF sum, 0, 1), newline))
+END

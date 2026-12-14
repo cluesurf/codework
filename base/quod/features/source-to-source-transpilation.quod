@@ -1,0 +1,12 @@
+// Transpile to readable Python, C#, or Rust with:
+// quod emit --target python greet.quod
+fn greet(name: string) -> string
+  ensures result == "Hello, " + name + "!"
+{
+  "Hello, " + name + "!"
+}
+
+fn main() -> int {
+  print(greet("Ada"))
+  0
+}

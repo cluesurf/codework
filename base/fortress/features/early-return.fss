@@ -1,0 +1,14 @@
+component EarlyReturnDemo
+export Executable
+
+firstEven(nums: List[\ZZ32\]): ZZ32 = label found
+  for x <- seq(nums) do
+    if x MOD 2 = 0 then
+      exit found with x
+    end
+  end
+  -1
+end found
+
+run() = println(firstEven(<| 3, 7, 8, 12 |>))
+end

@@ -1,0 +1,14 @@
+probeCount = 0
+
+дія probeSideEffect()
+  probeCount = probeCount + 1
+  вернути так
+кінець
+
+дія safeDivides(divisor, dividend)
+  вернути divisor != 0 і (dividend % divisor == 0)
+кінець
+
+a = safeDivides(0, 10)
+b = так або probeSideEffect()
+друк([a, b, probeCount])

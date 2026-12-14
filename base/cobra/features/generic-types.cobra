@@ -1,0 +1,9 @@
+class Selector
+    def firstOrDefault<of T>(items as List<of T>, fallback as T) as T is shared
+        if items.count == 0
+            return fallback
+        return items[0]
+
+    test
+        assert .firstOrDefault<of int>([10, 20], 0) == 10
+        assert .firstOrDefault<of String>(List<of String>(), 'none') == 'none'

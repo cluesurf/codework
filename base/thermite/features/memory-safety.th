@@ -1,0 +1,22 @@
+fn sum_slice(values: &[i64]) -> i64
+  req values.len() <= 1_000_000
+  ens true
+  fx  pure
+{
+  let mut total: i64 = 0;
+  for v in values {
+    total = total + *v;
+  }
+  total
+}
+
+fn demo() -> (i64, usize)
+  req true
+  ens result.0 == 6 && result.1 == 4
+  fx  alloc
+{
+  let mut nums: Vec<i64> = vec![1, 2, 3];
+  let before = sum_slice(&nums);
+  nums.push(4);
+  (before, nums.len())
+}

@@ -1,0 +1,14 @@
+func weatherTier(temp: int): string {
+  const tier = if temp >= 30 {
+    "hot"
+  } else if temp >= 15 {
+    "mild"
+  } else {
+    "cold"
+  }
+  tier
+}
+
+println(weatherTier(32)) // hot
+println(weatherTier(20)) // mild
+println(weatherTier(5))  // cold

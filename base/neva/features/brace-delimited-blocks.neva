@@ -1,0 +1,12 @@
+def Clamp(value int, low int, high int) (res int) {
+	condLow Cond<int>
+	condHigh Cond<int>
+	---
+	(:value < :low) -> condLow:if
+	:low -> condLow:then
+	condHigh -> condLow:else
+	(:value > :high) -> condHigh:if
+	:high -> condHigh:then
+	:value -> condHigh:else
+	condLow -> :res
+}

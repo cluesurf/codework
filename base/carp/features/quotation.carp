@@ -1,0 +1,10 @@
+; Single-quote suppresses evaluation and preserves the syntax tree as a list
+(defdynamic form '(+ 1 2))
+(defdynamic form-len (length form))
+(defdynamic head-is-plus (= (car form) '+))
+
+(defmacro quoted-summary []
+  (list 'fmt "len=%d head_plus=%s" form-len (if head-is-plus "true" "false")))
+
+(defn main []
+  (IO.println &(quoted-summary))) ; len=3 head_plus=true

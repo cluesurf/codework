@@ -1,0 +1,7 @@
+; LSP hover on greet reports: (greet name) -> string
+; Go-to-definition resolves the call site to this declaration.
+(defun greet (name)
+  "Format a greeting for name."
+  (string-append "Hello, " name "!"))
+
+(echo (greet "Ada"))

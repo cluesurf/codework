@@ -1,0 +1,9 @@
+class CityLookup
+    def findCity(code as String) as String? is shared
+        if code == 'BKY'
+            return 'Berkeley'
+        return nil
+
+    test
+        assert (.findCity('BKY') ? 'unknown') == 'Berkeley'
+        assert (.findCity('ZZZ') ? 'unknown') == 'unknown'

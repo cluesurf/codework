@@ -1,0 +1,14 @@
+def EvaluateFlags(start any) (bothOk bool, eitherBad bool) {
+	notReady Not
+	notErr Not
+	andGate And
+	orGate Or
+	---
+	// Strict bool ports reject integers such as 1 at compile time.
+	:start -> true -> [andGate:left, notReady]
+	:start -> false -> [notErr, orGate:right]
+	notErr -> andGate:right
+	notReady -> orGate:left
+	andGate -> :bothOk
+	orGate -> :eitherBad
+}

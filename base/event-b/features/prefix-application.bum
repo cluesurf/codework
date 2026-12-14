@@ -1,0 +1,9 @@
+CONTEXT PrefixApplication
+CONSTANTS add mul computeScaled
+AXIOMS
+  axm1: add = (λ a ↦ b · a ∈ ℤ ∧ b ∈ ℤ ∣ a + b)
+  axm2: mul = (λ a ↦ b · a ∈ ℤ ∧ b ∈ ℤ ∣ a * b)
+  axm3: computeScaled = (λ a ↦ (b ↦ c) · a ∈ ℤ ∧ b ∈ ℤ ∧ c ∈ ℤ ∣ mul(add(a ↦ b) ↦ c))
+THEOREMS
+  thm1: computeScaled(3 ↦ (4 ↦ 5)) = 35
+END

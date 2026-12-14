@@ -1,0 +1,20 @@
+let { show } = import! std.show
+let { ? } = import! std.int
+
+#[implicit]
+type Printable a = {
+    render : a -> String,
+}
+
+let printable_int : Printable Int = {
+    render = \n -> show n,
+}
+
+let printable_bool : Printable Bool = {
+    render = \b -> if b then "true" else "false",
+}
+
+let format_pair ?pa ?pb left right : [Printable a] -> [Printable b] -> a -> b -> String =
+    pa.render left <> ", " <> pb.render right
+
+format_pair 42 True

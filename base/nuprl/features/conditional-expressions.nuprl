@@ -1,0 +1,11 @@
+*A classify_temp
+classify_temp(temp) ==
+  let tier =
+    if temp ≥b 30 then "hot"
+    else if temp ≥b 15 then "mild"
+    else "cold"
+  in tier
+
+*T classify_temp_type
+⊢ ∀temp:ℤ. classify_temp(temp) ∈ Tok
+BY Auto

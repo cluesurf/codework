@@ -1,0 +1,7 @@
+fn main() -> int uses IO {
+    let port: int = 8080
+    let next_port: int = port + 1
+    # port = 9090 fails at compile time because port is immutable
+    println(next_port.to_str())
+    return 0
+}

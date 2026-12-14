@@ -1,0 +1,11 @@
+var chA: Channel[string] = Channel.buffered(1)
+var chB: Channel[string] = Channel.buffered(1)
+Channel.send(chA, "readyA")
+
+var chosen = ""
+select {
+  var msg = Channel.receive(chA) { chosen = msg }
+  var msg = Channel.receive(chB) { chosen = msg }
+}
+
+println(chosen) // readyA

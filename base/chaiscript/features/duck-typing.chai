@@ -1,0 +1,14 @@
+class Dog {
+    def Dog() {}
+    def speak() { return "woof" }
+}
+
+class Robot {
+    def Robot() {}
+    def speak() { return "beep" }
+}
+
+def announce(speaker) { return speaker.speak() }
+
+var dogVoice = announce(Dog())
+var botVoice = announce(Robot())

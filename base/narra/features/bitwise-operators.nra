@@ -1,0 +1,9 @@
+export function bitOps(): (int, int, int, int) {
+  const maskA = 0b1100
+  const maskB = 0b1010
+  const andVal = maskA & maskB
+  const orVal = maskA | maskB
+  const xorVal = maskA ^ maskB
+  const notVal = (~maskA) & 0b1111
+  return (andVal, orVal, xorVal, notVal) // (8, 14, 6, 3)
+}

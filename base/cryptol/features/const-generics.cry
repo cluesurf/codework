@@ -1,0 +1,9 @@
+module ConstGenerics where
+
+type FixedVec n a = [n]a
+
+safeHead : {n, a} (n >= 1) => FixedVec n a -> a
+safeHead xs = xs @ 0
+
+first : Integer
+first = safeHead ([10, 20, 30] : FixedVec 3 Integer)

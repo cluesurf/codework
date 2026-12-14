@@ -1,0 +1,7 @@
+let isReady: bool = true
+let hasError: bool = false
+
+let canProceed = isReady && !hasError
+let blocked = !isReady || hasError
+# Passing integer 1 where bool is expected is a static type error
+print f"canProceed={canProceed} blocked={blocked}"

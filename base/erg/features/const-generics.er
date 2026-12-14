@@ -1,0 +1,7 @@
+FixedVec(T, N: Nat) = Class { items = [T; N] }
+
+head|T, N: {I: Nat | I > 0}|(v: FixedVec(T, N)): T =
+    v.items[0]
+
+vec = FixedVec.new { items = [10, 20, 30] }
+assert head(vec) == 10

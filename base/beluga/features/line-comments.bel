@@ -1,0 +1,12 @@
+LF nat : type =
+  | z : nat
+  | s : nat -> nat;
+
+% Doubles a natural number structurally.
+rec double_value : [ |- nat] -> [ |- nat] =
+/ total n (double_value n) /
+fn n => case n of
+  | [ |- z] => [ |- z]
+  | [ |- s N] =>
+    let [ |- R] = double_value [ |- N] in
+    [ |- s (s R)]; % multiply step by 2

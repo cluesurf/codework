@@ -1,0 +1,14 @@
+fn first_even(nums: list[int]) -> int {
+    for value in nums {
+        if value % 2 == 0 {
+            return value
+        }
+    }
+    return -1
+}
+
+fn main() -> int uses IO {
+    let sample: list[int] = [3, 7, 8, 12]
+    println(first_even(sample).to_str())
+    return 0
+}

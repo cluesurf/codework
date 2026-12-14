@@ -1,0 +1,11 @@
+inductive TrafficLight : ctype =
+  | Red : TrafficLight
+  | Yellow : TrafficLight
+  | Green : TrafficLight;
+
+rec next_light : TrafficLight -> TrafficLight =
+/ total l (next_light l) /
+fn light => case light of
+  | Red => Green
+  | Green => Yellow
+  | Yellow => Red;

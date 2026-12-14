@@ -1,0 +1,7 @@
+class ArrayLiteralDemo
+    def summarize as List<of int> is shared
+        primes = @[2, 3, 5, 7, 11]
+        return [primes.length, primes[0], primes[primes.length - 1]]
+
+    test
+        assert .summarize == [5, 2, 11]

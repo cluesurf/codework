@@ -1,0 +1,10 @@
+extern pure capitalize_word: str -> str = str.capitalize
+
+let pure formatName raw =
+  raw
+  |> String.trim
+  |> String.split " "
+  |> List.map capitalize_word
+  |> String.join " "
+
+print (formatName " ada lovelace ")

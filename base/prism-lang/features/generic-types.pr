@@ -1,0 +1,10 @@
+fn first_or_default(items : List(a), fallback : a) : a =
+  match items of
+    [] => fallback
+    head :: _ => head
+
+fn main() : Unit =
+  let num = first_or_default([10, 20], 0)
+  let empty : List(String) = []
+  let label = first_or_default(empty, "none")
+  println("{show_int(num)}, {label}")

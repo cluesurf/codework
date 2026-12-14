@@ -1,0 +1,6 @@
+@function connect($host, $port, $tls)
+  $scheme: if($tls, "https", "http")
+  @return "#{$scheme}://#{$host}:#{$port}"
+
+.endpoint::after
+  content: connect($tls: true, $port: 443, $host: "example.com")

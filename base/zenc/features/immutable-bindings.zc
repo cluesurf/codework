@@ -1,0 +1,8 @@
+fn main() -> int {
+    const port: int = 8080;
+    const next_port: int = port + 1;
+    // port = 9090; // Compile-time error: cannot assign to const binding
+    assert(port == 8080, "port stays 8080");
+    assert(next_port == 8081, "next_port is 8081");
+    return 0;
+}

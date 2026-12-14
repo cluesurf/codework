@@ -1,0 +1,11 @@
+fn safeDivides(divisor: int, dividend: int) -> bool {
+  return (and (!= divisor 0) (== (% dividend divisor) 0))
+}
+
+shadow safeDivides {
+  let mut probeCount: int = 0
+  let skipped: bool = (or true (== (set probeCount (+ probeCount 1)) 0))
+  assert (not (safeDivides 0 10))
+  assert skipped
+  assert (== probeCount 0)
+}

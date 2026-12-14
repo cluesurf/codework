@@ -1,0 +1,15 @@
+contract CounterSig {
+    type T
+    function zero() -> T
+    function inc(c: T) -> T
+    function value(c: T) -> UInt64
+}
+
+implementation Counter of CounterSig {
+    struct T { count: UInt64 }
+    function zero() -> T { T { count: 0 } }
+    function inc(c: T) -> T { T { count: c.count + 1 } }
+    function value(c: T) -> UInt64 { c.count }
+    // Private helper not exposed through CounterSig:
+    function reset() -> T { T { count: 0 } }
+}

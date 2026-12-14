@@ -1,0 +1,14 @@
+struct FileReader {
+    path: str,
+}
+
+fn count_lines(reader: FileReader) -> i64 effect(fs_read) {
+    let content: str = reader_read_all(reader)
+    let lines: Vec(str) = str_split_lines(content)
+    return vec_len(lines)
+}
+
+fn main() effect(fs_read, io) {
+    let reader: FileReader = open_read_only("/tmp/data.txt")
+    print(count_lines(reader))
+}

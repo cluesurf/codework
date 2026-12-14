@@ -1,0 +1,13 @@
+LF nat : type =
+  | z : nat
+  | s : nat -> nat;
+
+LF vec : nat -> type =
+  | vnil : vec z
+  | vcons : nat -> vec N -> vec (s N);
+
+% Index `s K` makes `vnil` impossible; single branch is statically exhaustive.
+rec safe_head : [ |- vec (s K)] -> [ |- nat] =
+/ total v (safe_head v) /
+fn v => case v of
+  | [ |- vcons X _] => [ |- X];

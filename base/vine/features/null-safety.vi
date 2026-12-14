@@ -1,0 +1,17 @@
+pub fn find_city(code: String) -> Option[String] {
+  if code == "BKY" {
+    Some("Berkeley")
+  } else {
+    None()
+  }
+}
+
+pub fn resolve_city(code: String) -> String {
+  match find_city(code) {
+    Some(city) { city }
+    None() { "unknown" }
+  }
+}
+
+let known = resolve_city("BKY");   // "Berkeley"
+let missing = resolve_city("ZZZ"); // "unknown"

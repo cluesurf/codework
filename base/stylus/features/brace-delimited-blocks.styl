@@ -1,0 +1,14 @@
+clamp(value, low, high) {
+  if (value < low) {
+    return low;
+  } else if (value > high) {
+    return high;
+  } else {
+    return value;
+  }
+}
+
+.bounds {
+  width: clamp(120px, 200px, 600px);
+  max-width: clamp(800px, 200px, 600px);
+}

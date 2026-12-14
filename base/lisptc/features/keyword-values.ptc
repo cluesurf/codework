@@ -1,0 +1,4 @@
+(let ((config (make-hash-table)))
+  (hash-set! config :host "localhost")
+  (hash-set! config :port 8080)
+  (echo (hash-ref config :port)))

@@ -1,0 +1,15 @@
+fun sum_positives(items: List<Int>): Int {
+    let total = 0
+    for item in items {
+        if item < 0 {
+            continue
+        }
+        total = total + item
+    }
+    total
+}
+
+fun main(_args: List<String>) {
+    assert(sum_positives([3, -1, 4, -2, 5]) == 12)
+    println(sum_positives([3, -1, 4, -2, 5]).string())
+}

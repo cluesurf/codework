@@ -1,0 +1,4 @@
+var port: int const = 8080;
+var nextPort: int = port + 1;
+// Reassigning `port = 9090;` is rejected because `port` is declared const.
+print nextPort;

@@ -1,0 +1,15 @@
+use std::str::FromStr;
+
+grammar;
+
+pub Expr: i32 = {
+    #[precedence(level="0")]
+    <n:Num> => n,
+    #[precedence(level="1")] #[assoc(side="left")]
+    <a:Expr> "+++" <b:Expr> => a * b + 1,
+    #[precedence(level="2")] #[assoc(side="left")]
+    <a:Expr> "+" <b:Expr> => a + b,
+};
+
+// Parses "1 + 2 +++ 3" as 1 + (2 * 3 + 1) = 8
+Num: i32 = r"[0-9]+" => i32::from_str(<>).unwrap();

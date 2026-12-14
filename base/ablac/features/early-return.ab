@@ -1,0 +1,14 @@
+fun firstEven(nums: [int]): int {
+    for (value in nums) {
+        if (value % 2 == 0) {
+            return value
+        }
+    }
+    return -1
+}
+
+fun main: int {
+    val found = firstEven([3, 7, 8, 12])
+    print("$found")
+    return 0
+}

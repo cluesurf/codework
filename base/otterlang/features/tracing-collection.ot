@@ -1,0 +1,16 @@
+struct Node:
+    label: string
+    mut next: Option<Node>
+
+fn make_orphan_cycle():
+    let a = Node(label: "orphanA", next: None)
+    let b = Node(label: "orphanB", next: Some(a))
+    a.next = Some(b)
+
+fn main():
+    let tail = Node(label: "tail", next: None)
+    let middle = Node(label: "middle", next: Some(tail))
+    let head = Node(label: "head", next: Some(middle))
+    make_orphan_cycle()
+    gc_collect()
+    println(head.label)  # reachable chain survives; orphan cycle reclaimed

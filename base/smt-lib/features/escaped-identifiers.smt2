@@ -1,0 +1,7 @@
+(set-logic QF_S)
+(define-const |type| String "widget")
+(define-const |class| String |type|)
+(declare-const result String)
+(assert (= result |class|))
+(check-sat)
+(get-value (result))

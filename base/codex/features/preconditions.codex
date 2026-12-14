@@ -1,0 +1,10 @@
+Chapter: Preconditions
+
+  safe-div : (a : Integer) -> (b : Integer) -> Integer
+    requires b != 0
+  safe-div (a) (b) =
+    a / b
+
+  checked-div : Integer -> Integer -> Integer
+  checked-div (a) (b) =
+    if b != 0 then safe-div a b else 0

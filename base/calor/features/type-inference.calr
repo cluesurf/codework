@@ -1,0 +1,9 @@
+module Inference
+  func SumDoubled public () -> int
+    !
+    let items = [1, 2, 3]
+    let mut total = 0
+    for value in items
+      let doubled = value * 2
+      total = total + doubled
+    return total

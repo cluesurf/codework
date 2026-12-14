@@ -1,0 +1,14 @@
+# Exhaustive cycling across three named enum states
+enum TrafficLight
+  Red
+  Yellow
+  Green
+end
+
+def next_light(light: TrafficLight) -> TrafficLight
+  case light
+  when TrafficLight::Red then TrafficLight::Green
+  when TrafficLight::Green then TrafficLight::Yellow
+  when TrafficLight::Yellow then TrafficLight::Red
+  end
+end

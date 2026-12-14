@@ -1,0 +1,12 @@
+module Names
+  reverse(<>) = <>
+  reverse(<c> ^ cs) = reverse(cs) ^ <c>
+  trimLeft(<' '> ^ cs) = trimLeft(cs)
+  trimLeft(cs) = cs
+  trimRight(cs) = reverse(trimLeft(reverse(cs)))
+exports
+  normalize_name(s) = trimLeft(trimRight(s))
+endmodule
+
+-- No ambient clock, filesystem, or environment primitives exist in CSPM
+clean = Names::normalize_name(" Ada ")

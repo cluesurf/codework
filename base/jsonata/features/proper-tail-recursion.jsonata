@@ -1,0 +1,6 @@
+(
+  $sumTo := function($n, $acc) {
+    $n <= 0 ? $acc : $sumTo($n - 1, $acc + $n)
+  };
+  $sumTo(100000, 0)
+)

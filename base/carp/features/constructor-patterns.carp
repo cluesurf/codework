@@ -1,0 +1,12 @@
+; Match unpacks each sum-type constructor's payload fields safely
+(deftype Shape
+  (Circle [Double])
+  (Rect [Double Double]))
+
+(defn area [shape]
+  (match shape
+    (Shape.Circle r) (* 3.141592653589793 (* r r))
+    (Shape.Rect w h) (* w h)))
+
+(defn main []
+  (IO.println &(Double.str (area (Shape.Rect 3.0 4.0))))) ; 12.0

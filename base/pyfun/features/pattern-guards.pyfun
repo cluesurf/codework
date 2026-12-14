@@ -1,0 +1,10 @@
+let pure comparePair pair =
+  match pair:
+    case (x, y) if x == y: "equal"
+    case (x, y) if x > y: "greater"
+    case (x, y) if x < y: "less"
+    case _: "unreachable"
+
+print (comparePair (4, 4))
+print (comparePair (7, 2))
+print (comparePair (1, 9))

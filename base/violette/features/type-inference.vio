@@ -1,0 +1,9 @@
+func sum_doubled() -> Int {
+    let nums = [1, 2, 3]
+    let mut total = 0
+    for n in nums {
+        let doubled = n * 2
+        total = total + doubled
+    }
+    return total
+}

@@ -1,0 +1,15 @@
+record_sign(n, log)
+  if n > 0
+    push(log, "pos")
+  else if n == 0
+    push(log, "zero")
+  else
+    push(log, "neg")
+
+entries = ()
+record_sign(5, entries)
+record_sign(0, entries)
+record_sign(-2, entries)
+
+.signs::before
+  content join(",", entries)

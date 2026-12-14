@@ -1,0 +1,11 @@
+extern pure try_parse_int: str -> Option int = _pyfun_int.try_parse
+
+let pure parsePort text =
+  match try_parse_int text:
+    case Some port if port >= 1 && port <= 65535: Ok port
+    case Some _: Err "port out of range"
+    case None: Err "not a valid integer"
+
+print (parsePort "8080")
+print (parsePort "0")
+print (parsePort "abc")

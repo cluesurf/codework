@@ -1,0 +1,8 @@
+fn main() {
+    let is_ready: bool = true
+    let has_error: bool = false
+    let can_proceed: bool = is_ready && !has_error
+    let halted: bool = !is_ready || has_error
+    // if 1 { ... } fails to compile: integers are not booleans
+    print(format_str("{} {}", can_proceed, halted)) // true false
+}

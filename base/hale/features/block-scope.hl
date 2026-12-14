@@ -1,0 +1,14 @@
+fn shadowDemo() -> (Int, Int) {
+    let total: Int = 10;
+    var innerTotal: Int = 0;
+    {
+        let total: Int = 25;
+        innerTotal = total;
+    }
+    return (innerTotal, total); // (25, 10)
+}
+
+fn main() {
+    let (inner, outer) = shadowDemo();
+    println(to_string(inner) + ", " + to_string(outer));
+}

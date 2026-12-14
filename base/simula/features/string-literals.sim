@@ -1,0 +1,7 @@
+Begin
+   Text Greeting;
+   Greeting :- Copy("Hello, ""world""!10!");
+   OutText(Greeting);
+   OutInt(Rank(Greeting.Sub(Greeting.Length, 1).GetChar), 0);
+   OutImage;
+End;

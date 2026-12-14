@@ -1,0 +1,15 @@
+api CounterSig
+  type Counter
+  zero(): Counter
+  inc(c: Counter): Counter
+  value(c: Counter): ZZ32
+end
+
+component CounterImpl
+export CounterSig
+  value object Counter(n: ZZ32) end
+  zero(): Counter = Counter(0)
+  inc(c: Counter): Counter = Counter(c.n + 1)
+  value(c: Counter): ZZ32 = c.n
+  reset(): Counter = Counter(0) (* hidden from CounterSig callers *)
+end

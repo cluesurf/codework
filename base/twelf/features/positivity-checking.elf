@@ -1,0 +1,20 @@
+bool : type.
+true : bool.
+false : bool.
+
+tree : type.
+tlist : type.
+tnil : tlist.
+tcons : tree -> tlist -> tlist.
+node : tlist -> tree.
+
+% Strictly positive recursion allows totality verification over tree.
+idTree : tree -> tree -> type.
+idTree/node : idTree (node Ts) (node Ts).
+%mode idTree +T -Out.
+%worlds () (idTree _ _).
+%total T (idTree T _).
+
+% Negative self-reference is rejected by positivity / subordination checks:
+% bad : type.
+% wrap : (bad -> bool) -> bad.

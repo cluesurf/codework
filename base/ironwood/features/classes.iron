@@ -1,0 +1,22 @@
+package demo;
+
+public class BankAccount {
+    public String owner;
+    public int balance;
+
+    public BankAccount(String owner, int balance) {
+        this.owner = owner;
+        this.balance = balance;
+    }
+
+    public int deposit(int amount) {
+        this.balance += amount;
+        return this.balance;
+    }
+
+    public static void main(String[] args) {
+        BankAccount ada = new BankAccount("Ada", 100);
+        BankAccount grace = new BankAccount("Grace", 100);
+        System.out.println(ada.deposit(50) + ", " + grace.balance); // 150, 100
+    }
+}

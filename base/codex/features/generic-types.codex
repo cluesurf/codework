@@ -1,0 +1,10 @@
+Chapter: Generics
+
+  first-or-default : List a -> a -> a
+  first-or-default (items) (fallback) =
+    when items
+      is Nil -> fallback
+      is Cons head _ -> head
+
+  first-num : Integer = first-or-default [10, 20] 0
+  first-text : Text = first-or-default [] "none"

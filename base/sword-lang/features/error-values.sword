@@ -1,0 +1,22 @@
+import "std/io"
+
+error DivByZero = "#DIV/0!"
+
+func divide(numerator int, divisor int) !int {
+    if divisor == 0 {
+        return error.DivByZero
+    }
+    return numerator / divisor
+}
+
+func evalFormula(divisor int) !int {
+    quotient := try divide(10, divisor)
+    return quotient + 5
+}
+
+func main() !int {
+    okVal := try evalFormula(5)
+    errVal := evalFormula(0) orelse -1
+    try io.Printf("{} {}\n", okVal, errVal)
+    return 0
+}

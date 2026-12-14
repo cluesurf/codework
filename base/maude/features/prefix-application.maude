@@ -1,0 +1,12 @@
+fmod PREFIX-ARITH is
+  protecting INT .
+  op (+ _ _) : Int Int -> Int .
+  op (* _ _) : Int Int -> Int .
+  op computeScaled : Int Int Int -> Int .
+  vars A B C : Int .
+  eq (+ A B) = A + B .
+  eq (* A B) = A * B .
+  eq computeScaled(A, B, C) = (* (+ A B) C) .
+endfm
+
+red computeScaled(3, 4, 5) .

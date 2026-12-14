@@ -1,0 +1,17 @@
+grammar;
+
+pub NextLight: &'static str = {
+    <state:r"Red|Yellow|Green"> => {
+        enum TrafficLight { Red, Yellow, Green }
+        let light = match state {
+            "Red" => TrafficLight::Red,
+            "Yellow" => TrafficLight::Yellow,
+            _ => TrafficLight::Green,
+        };
+        match light {
+            TrafficLight::Red => "Green",
+            TrafficLight::Green => "Yellow",
+            TrafficLight::Yellow => "Red",
+        }
+    },
+};

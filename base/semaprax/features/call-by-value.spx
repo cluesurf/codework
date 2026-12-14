@@ -1,0 +1,14 @@
+module params.by_value;
+
+@id("params.add_ten_locally")
+fn add_ten_locally(mut amount: i64) -> i64 {
+    amount = amount + 10;
+    amount
+}
+
+@id("params.inspect")
+fn inspect() -> (i64, i64) {
+    let price: i64 = 50;
+    let updated = add_ten_locally(price);
+    (updated, price)
+}

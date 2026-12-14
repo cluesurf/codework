@@ -1,0 +1,10 @@
+CONTEXT Reachability
+SETS Node
+CONSTANTS A B C D next
+AXIOMS
+  axm1: partition(Node, {A}, {B}, {C}, {D})
+  axm2: next = { A ↦ B, B ↦ C, C ↦ D }
+THEOREMS
+  thm1: closure1(next)[{A}] = {B, C, D}
+  thm2: ∀ n · n ∈ Node ⇒ (n ↦ n) ∉ closure1(next)
+END

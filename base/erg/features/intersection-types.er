@@ -1,0 +1,9 @@
+Named = Trait { .name = Str }
+Aged = Trait { .age = Int }
+
+badge(person: Named and Aged): Str =
+    "\{person.name} (\{person.age})"
+
+Person = Class { name = Str; age = Int }
+ada = Person.new { name = "Ada"; age = 36 }
+assert badge(ada) == "Ada (36)"

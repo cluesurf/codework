@@ -1,0 +1,10 @@
+let pure parityLabel n =
+  let label =
+    if n % 2 == 0:
+      "even"
+    else:
+      "odd"
+  label
+
+print (parityLabel 8)
+print (parityLabel 7)

@@ -1,0 +1,23 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. CONTINUE-DEMO.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 WS-DATA.
+          05 FILLER PIC S9(4) VALUE 3.
+          05 FILLER PIC S9(4) VALUE -1.
+          05 FILLER PIC S9(4) VALUE 4.
+          05 FILLER PIC S9(4) VALUE -2.
+          05 FILLER PIC S9(4) VALUE 5.
+       01 WS-ITEMS REDEFINES WS-DATA.
+          05 WS-ITEM PIC S9(4) OCCURS 5 TIMES.
+       01 WS-I   PIC 9.
+       01 WS-SUM PIC S9(4) VALUE 0.
+       PROCEDURE DIVISION.
+           PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > 5
+               IF WS-ITEM(WS-I) < 0
+                   EXIT PERFORM CYCLE
+               END-IF
+               ADD WS-ITEM(WS-I) TO WS-SUM
+           END-PERFORM.
+           DISPLAY WS-SUM.
+           STOP RUN.

@@ -1,0 +1,14 @@
+fmod HTTP-LABEL is
+  protecting INT .
+  protecting STRING .
+  op httpLabel : Int -> String .
+  var Code : Int .
+  eq httpLabel(200) = "ok" .
+  eq httpLabel(404) = "not found" .
+  eq httpLabel(500) = "server error" .
+  eq httpLabel(Code) = "other" [owise] .
+endfm
+
+red httpLabel(200) .
+red httpLabel(404) .
+red httpLabel(418) .

@@ -1,0 +1,15 @@
+fn join_two(
+    first: str,
+    second: str,
+) -> str {
+    return format("{}-{}", first, second);
+}
+
+fn palette_head() -> str {
+    let colors: [str; 3] = [
+        "red",
+        "green",
+        "blue",
+    ];
+    return join_two(colors[0], colors[1]);
+}

@@ -1,0 +1,14 @@
+type Delta { amount: Int; }
+topic Inc { payload: Delta; }
+
+locus Counter {
+    var value: Int = 0; // Private to Counter's locus boundary
+    bus { subscribe Inc as on_increment; }
+    fn on_increment(d: Delta) {
+        value = value + d.amount;
+    }
+    fn current() -> Int {
+        return value;
+    }
+}
+// External loci send Delta(3) and Delta(4) via bus; direct field reads are rejected.

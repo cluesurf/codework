@@ -1,0 +1,6 @@
+pub fn nextServerPort() -> Int = {
+  let port = 8080
+  let nextPort = port + 1
+  // port = 9090 // rejected at compile time: immutable binding
+  nextPort
+}

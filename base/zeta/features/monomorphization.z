@@ -1,0 +1,7 @@
+fn add_pair<T: Addable>(left: T, right: T) -> T {
+    left + right
+}
+
+// Specialized concretely for i32 (4 bytes) and f64 (8 bytes) with zero boxing.
+let int_sum: i32 = add_pair::<i32>(5, 6);        // 11
+let float_sum: f64 = add_pair::<f64>(1.5, 3.0);  // 4.5

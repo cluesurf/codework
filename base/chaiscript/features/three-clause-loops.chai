@@ -1,0 +1,9 @@
+def sumPowersOfTwo() {
+    var total = 0
+    for (var x = 1; x < 100; x *= 2) {
+        total += x
+    }
+    return total
+}
+
+var result = sumPowersOfTwo() // 127

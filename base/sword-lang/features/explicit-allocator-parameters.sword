@@ -1,0 +1,19 @@
+import "std/fmt"
+import "std/io"
+import "std/mem"
+
+func joinWithDash(alloc *mem.Allocator, left string, right string) !string {
+    return fmt.Sprintf(alloc, "{}-{}", left, right)
+}
+
+func main() !int {
+    mut okBuf := [32]u8{}
+    mut okArena := mem.NewArena(okBuf[..])
+    joined := try joinWithDash(&okArena, "foo", "bar")
+
+    mut tinyBuf := [2]u8{}
+    mut tinyArena := mem.NewArena(tinyBuf[..])
+    failed := joinWithDash(&tinyArena, "foo", "bar") orelse "OutOfMemory"
+    try io.Printf("{} {}\n", joined, failed)
+    return 0
+}

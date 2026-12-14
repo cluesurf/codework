@@ -1,0 +1,12 @@
+Chapter: Cities
+
+  find-city : Text -> Maybe Text
+  find-city (code) =
+    if code == "BKY" then Just "Berkeley"
+    else None
+
+  resolve-city : Text -> Text
+  resolve-city (code) =
+    when find-city code
+      is Just city -> city
+      is None -> "unknown"

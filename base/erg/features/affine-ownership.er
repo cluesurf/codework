@@ -1,0 +1,11 @@
+Ticket = Class { code = Str }
+
+redeem(ticket: Ticket): Str =
+    "Redeemed \{ticket.code}"
+
+main!() =
+    used = Ticket.new { code = "A1" }
+    unused = Ticket.new { code = "B2" }
+    assert redeem(used) == "Redeemed A1"
+    # Dropping `unused` is allowed; reusing `used` fails to compile.
+    del unused

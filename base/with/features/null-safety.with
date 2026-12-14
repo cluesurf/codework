@@ -1,0 +1,9 @@
+fn find_city(code: String) -> Option[String]:
+    if code == "BKY":
+        return Some("Berkeley")
+    None
+
+fn main():
+    let known = find_city("BKY").unwrap_or("unknown")
+    let missing = find_city("ZZZ").unwrap_or("unknown")
+    print("{known}, {missing}")

@@ -1,0 +1,9 @@
+CONTEXT DividesRelation
+CONSTANTS divides
+AXIOMS
+  axm1: divides ∈ ℕ1 ↔ ℤ
+  axm2: divides = { a ↦ b · a ∈ ℕ1 ∧ b ∈ ℤ ∧ b mod a = 0 ∣ a ↦ b }
+THEOREMS
+  thm1: (3 ↦ 12) ∈ divides
+  thm2: (5 ↦ 12) ∉ divides
+END

@@ -1,0 +1,17 @@
+function divideSafe(a: Int64, b: Int64) -> Int64
+    terminates
+    effects { RaisesDivZero }
+{
+    if b == 0 {
+        raise RaisesDivZero
+    }
+    a / b
+}
+
+function addExact(a: Int64, b: Int64) -> Int64
+    terminates
+    effects {}
+{
+    // Calling divideSafe here without handling RaisesDivZero is rejected statically.
+    a + b
+}

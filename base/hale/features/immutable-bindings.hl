@@ -1,0 +1,7 @@
+fn main() {
+    let port: Int = 8080;
+    let nextPort: Int = port + 1;
+    // Compile error: cannot reassign immutable `let` binding `port`
+    // port = 9090;
+    println(to_string(port) + " -> " + to_string(nextPort));
+}

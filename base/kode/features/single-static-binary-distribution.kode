@@ -1,0 +1,4 @@
+// Emit a standalone static binary: kode build hello.kode -o hello --release --static
+fn hello() -> string => "Hello, Ada!"
+
+print(hello())

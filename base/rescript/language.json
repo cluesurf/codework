@@ -11,7 +11,7 @@
   "buildCommand": [
     "sh",
     "-c",
-    "mkdir -p \"$2/project\" && cp -R \"$1/.\" \"$2/project/\" && rescript build -C \"$2/project\"",
+    "mkdir -p \"$2/project\" && cp -R \"$1/.\" \"$2/project/\" && if [ ! -f \"$2/project/rescript.json\" ]; then printf '{\"name\":\"bench\",\"sources\":\".\",\"package-specs\":{\"module\":\"esmodule\",\"in-source\":true},\"suffix\":\".res.mjs\"}\\n' > \"$2/project/rescript.json\"; fi && rescript build -C \"$2/project\"",
     "sh",
     "{benchmarkDirectory}",
     "{buildDirectory}"

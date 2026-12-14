@@ -1,0 +1,9 @@
+fn main() -> int {
+    let values: [int; 4] = [10, 20, 30, 40];
+    let ptr: *int = &values[0];
+    let third = *(ptr + 2);
+    let span = (ptr + 3) - ptr;
+    assert(third == 30, "*(ptr + 2) yields 30");
+    assert(span == 3, "pointer difference yields 3 elements");
+    return 0;
+}

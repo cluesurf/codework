@@ -1,0 +1,15 @@
+let base: i64 = 10
+
+fn add_base(x: i64) -> i64 effect(pure) {
+    return x + base
+}
+
+fn caller() -> i64 effect(pure) {
+    let base: i64 = 100
+    let _shadow: i64 = base
+    return add_base(5)
+}
+
+fn main() {
+    print(caller()) // 15
+}

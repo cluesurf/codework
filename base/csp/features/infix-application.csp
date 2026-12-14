@@ -1,0 +1,7 @@
+divides(a, b) = (b % a) == 0
+
+-- CSPM uses infix operators for expressions and process combinators
+isDivisible = divides(3, 12)
+
+channel left, right
+COMBINED = (left -> SKIP) [] (right -> SKIP)

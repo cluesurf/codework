@@ -1,0 +1,8 @@
+{% set words = ['ant', 'bear', 'cat'] %}
+{% set totalLength = 0 %}
+
+{% for word in words %}
+  {% set totalLength = totalLength + word|length %}
+{% endfor %}
+
+{{ totalLength }}

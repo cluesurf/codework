@@ -1,0 +1,12 @@
+%use equality/integers.
+
+base : integer = 10.
+addBase : integer -> integer = [x] x + base.
+
+% Local binding base = 100 inside caller does not affect addBase.
+caller : integer = ([base : integer] addBase 5) 100.
+
+eq : integer -> integer -> type.
+eq/refl : eq X X.
+
+checkScope : eq caller 15 = eq/refl.

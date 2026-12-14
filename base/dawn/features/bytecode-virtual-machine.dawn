@@ -1,0 +1,5 @@
+// Compile to JVM bytecode and run on the JVM:
+// dawn build --target jvm hello.dawn -o hello.jar
+// java -jar hello.jar
+pub fn main() -> Unit !io =
+  println("Hello, Ada!")

@@ -1,0 +1,23 @@
+package demo;
+
+public class Parser {
+    public static int parsePositive(String text) {
+        int value = Integer.parseInt(text);
+        if (value <= 0) {
+            throw new IllegalArgumentException("must be positive");
+        }
+        return value;
+    }
+
+    public static int parseOrZero(String text) {
+        try {
+            return parsePositive(text);
+        } catch (IllegalArgumentException error) {
+            return 0;
+        }
+    }
+
+    public static void main(String[] args) {
+        System.out.println(parseOrZero("-4") + ", " + parseOrZero("12")); // 0, 12
+    }
+}

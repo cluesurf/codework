@@ -1,0 +1,20 @@
+component FinallyDemo
+export Executable
+
+object BoomException extends UncheckedException end
+
+runWithCleanup(shouldFail: Boolean, log: Array[\String, ZZ32\]): () = do
+  try
+    log.addRight("open")
+    if shouldFail then throw BoomException end
+  finally
+    log.addRight("closed")
+  end
+end
+
+run() = do
+  log = array1[\String\](0)
+  try runWithCleanup(true, log) catch e BoomException => () end
+  println(log)
+end
+end

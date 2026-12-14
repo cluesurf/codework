@@ -1,0 +1,11 @@
+MODULE addBase(x)
+DEFINE
+  base := 10;
+  result := x + base;
+
+MODULE main
+DEFINE
+  base := 100;
+VAR
+  added : addBase(5);
+INVARSPEC added.result = 15 & base = 100

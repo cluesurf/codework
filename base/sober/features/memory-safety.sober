@@ -1,0 +1,16 @@
+package main
+
+func sumValues(values []int) int {
+    mut total := 0
+    for v in values { total += v }
+    return total
+}
+
+func main() int {
+    // Value semantics + lexical block regions eliminate dangling pointers without GC
+    mut nums := []int{10, 20, 30}
+    before := sumValues(nums)
+    nums = append(nums, 40)
+    println("${before} ${sumValues(nums)}") // 60 100
+    return 0
+}

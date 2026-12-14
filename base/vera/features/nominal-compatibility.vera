@@ -1,0 +1,19 @@
+public data Account {
+  Account(@Int)
+}
+
+public data Customer {
+  Customer(@Int)
+}
+
+public fn close_account(@Account -> @Int)
+  requires(true)
+  ensures(true)
+  effects(pure)
+{
+  match @Account.0 {
+    Account(@Int) -> @Int.0
+  }
+}
+
+-- close_account(Account(1)) compiles; close_account(Customer(1)) is rejected.

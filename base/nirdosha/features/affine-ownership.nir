@@ -1,0 +1,14 @@
+struct Ticket {
+    code: str,
+}
+
+fn redeem(ticket: box Ticket) -> str effect(pure) {
+    return format_str("redeemed:{}", ticket.code)
+}
+
+fn main() {
+    let active: box Ticket = box Ticket("T-101")
+    let unused: box Ticket = box Ticket("T-102") // affine drop allowed
+    print(redeem(active))
+    // redeem(active) fails to compile: value already moved
+}

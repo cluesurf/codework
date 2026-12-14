@@ -1,0 +1,27 @@
+**FREE
+dcl-s ops pointer(*proc) dim(2);
+dcl-s fnPtr pointer(*proc);
+dcl-pr applyOp int(10) extproc(fnPtr);
+  n int(10) value;
+end-pr;
+dcl-s value int(10) inz(3);
+dcl-s i int(10);
+
+ops(1) = %paddr(addOne);
+ops(2) = %paddr(square);
+for i = 1 to %elem(ops);
+  fnPtr = ops(i);
+  value = applyOp(value);
+endfor;
+dsply (%char(value)); // 16
+*inlr = *on;
+
+dcl-proc addOne;
+  dcl-pi *n int(10); n int(10) value; end-pi;
+  return n + 1;
+end-proc;
+
+dcl-proc square;
+  dcl-pi *n int(10); n int(10) value; end-pi;
+  return n * n;
+end-proc;

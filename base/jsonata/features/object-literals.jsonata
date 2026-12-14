@@ -1,0 +1,9 @@
+(
+  $name := "Ada";
+  $user := {
+    "name": $name,
+    "role": "admin",
+    "greet": function() { "Hello, " & $name }
+  };
+  $user.greet()
+)

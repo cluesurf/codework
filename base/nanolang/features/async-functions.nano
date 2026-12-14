@@ -1,0 +1,11 @@
+async fn fetchName(name: string) -> string {
+  return name
+}
+
+async fn fetchGreeting(name: string) -> string {
+  let target: string = (await (fetchName name))
+  return (+ (+ "Hello, " target) "!")
+}
+
+shadow fetchName { assert (== (await (fetchName "Ada")) "Ada") }
+shadow fetchGreeting { assert (== (await (fetchGreeting "Ada")) "Hello, Ada!") }

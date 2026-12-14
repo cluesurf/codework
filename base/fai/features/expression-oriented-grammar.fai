@@ -1,0 +1,9 @@
+module Parity
+
+public parityLabel : Int -> String
+let parityLabel n =
+  let label =
+    if n mod 2 = 0 then "even" else "odd"
+  label
+example: parityLabel 4 = "even"
+example: parityLabel 7 = "odd"

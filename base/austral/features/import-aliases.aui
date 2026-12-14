@@ -1,0 +1,11 @@
+-- Import aliases bind conflicting exported names under distinct local identifiers
+module body Configs is
+    import JsonParser (parse as parseJson);
+    import TomlParser (parse as parseToml);
+
+    function loadBoth(raw: FixedArray[Nat8]): Bool is
+        let okJson: Bool := parseJson(raw);
+        let okToml: Bool := parseToml(raw);
+        return okJson and okToml;
+    end;
+end module body.

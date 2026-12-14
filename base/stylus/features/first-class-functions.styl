@@ -1,0 +1,15 @@
+addOne = @(n) {
+  return n + 1
+}
+
+square = @(n) {
+  return n * n
+}
+
+ops = (addOne square)
+result = 3
+for op in ops
+  result = op(result)
+
+.pipeline
+  --output result

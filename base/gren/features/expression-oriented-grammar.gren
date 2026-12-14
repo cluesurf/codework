@@ -1,0 +1,14 @@
+module Parity exposing (parityLabel)
+
+import Math
+
+parityLabel : Int -> String
+parityLabel n =
+    let
+        label =
+            if Math.remainderBy 2 n == 0 then
+                "even"
+            else
+                "odd"
+    in
+    label

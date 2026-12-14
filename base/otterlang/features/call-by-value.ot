@@ -1,0 +1,8 @@
+fn add_ten_locally(mut amount: int) -> int:
+    amount = amount + 10
+    return amount
+
+fn main():
+    let price = 50
+    let updated = add_ten_locally(price)
+    println(f"returned={updated}, price={price}")  # returned=60, price=50

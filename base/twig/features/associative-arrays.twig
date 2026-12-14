@@ -1,0 +1,8 @@
+{% set scores = {
+  ada: 95,
+  lin: 88,
+  sam: 91,
+} %}
+{% set scores = scores|merge({ lin: 92 }) %}
+
+{{ scores['lin'] }}

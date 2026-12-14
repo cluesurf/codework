@@ -1,0 +1,10 @@
+grammar;
+
+pub KeyVal: (&'input str, &'input str) = <Pair>;
+
+Pair: (&'input str, &'input str) = {
+    <k:Key> "=" <v:Value> => (k, v),
+};
+
+Key: &'input str = r"[a-z_]+";
+Value: &'input str = r"[a-z0-9._-]+";

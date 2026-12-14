@@ -1,0 +1,8 @@
+module wasm.math;
+
+// Compiled via shared HIR to WebAssembly: semaprax build --target wasm math.spx
+@export("add")
+@id("wasm.add")
+fn add(a: i64, b: i64) -> i64 {
+    a + b
+}

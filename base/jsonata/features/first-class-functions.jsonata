@@ -1,0 +1,6 @@
+(
+  $addOne := function($x) { $x + 1 };
+  $square := function($x) { $x * $x };
+  $ops := [$addOne, $square];
+  $reduce($ops, function($acc, $fn) { $fn($acc) }, 3)
+)

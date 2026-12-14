@@ -1,0 +1,10 @@
+component ImmutableBindingDemo
+export Executable
+
+run() = do
+  port: ZZ32 = 8080
+  nextPort = port + 1
+  (* port := 9090 is rejected at compile time because port is immutable *)
+  println(port " " nextPort)
+end
+end

@@ -1,0 +1,7 @@
+// Build standalone native binary: shield build hello.sword -o hello
+import "std/io"
+
+func main() !int {
+    try io.Printf("Hello, Ada!\n")
+    return 0
+}

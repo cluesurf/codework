@@ -1,0 +1,20 @@
+package demo;
+
+public class Slots {
+    static int callCounter = 0;
+
+    public static int getIndex() {
+        callCounter++;
+        return 1;
+    }
+
+    public static void bumpSlot(int[] counts) {
+        counts[getIndex()] += 5;
+    }
+
+    public static void main(String[] args) {
+        int[] counts = { 10, 20, 30 };
+        bumpSlot(counts);
+        System.out.println(counts[1] + ", calls=" + callCounter); // 25, calls=1
+    }
+}

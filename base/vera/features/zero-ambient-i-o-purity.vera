@@ -1,0 +1,10 @@
+module TextNorm;
+
+-- Pure module: no <IO>, clock, filesystem, or environment primitives exist here.
+public fn normalize_name(@String -> @String)
+  requires(true)
+  ensures(true)
+  effects(pure)
+{
+  string_trim(@String.0)
+}

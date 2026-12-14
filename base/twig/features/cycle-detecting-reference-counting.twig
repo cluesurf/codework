@@ -1,0 +1,8 @@
+{# Twig compiles to PHP classes reclaimed by Zend's cycle-detecting refcounter #}
+{% set nodeA = { name: 'a', next: null } %}
+{% set nodeB = { name: 'b', next: nodeA } %}
+{% set nodeA = nodeA|merge({ next: nodeB }) %}
+{% set nodeA = null %}
+{% set nodeB = null %}
+
+Reclaimed when references drop to zero

@@ -1,0 +1,18 @@
+module FixedWidth exposing (byteWidths)
+
+import Bytes
+import Bytes.Encode as Encode
+
+byteWidths : { int8 : Int, uint16 : Int, int64 : Int }
+byteWidths =
+    let
+        int64Bytes =
+            Encode.sequence
+                [ Encode.signedInt32 Bytes.BE 232
+                , Encode.unsignedInt32 Bytes.BE 3567587328
+                ]
+    in
+    { int8 = Bytes.width (Encode.encode (Encode.signedInt8 127))
+    , uint16 = Bytes.width (Encode.encode (Encode.unsignedInt16 Bytes.BE 65535))
+    , int64 = Bytes.width (Encode.encode int64Bytes)
+    }

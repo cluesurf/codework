@@ -1,0 +1,6 @@
+export function makeAdder(step: int): (x: int) => int {
+  return (x: int): int => x + step
+}
+
+const addFive = makeAdder(5)
+const sum = addFive(7) // 12

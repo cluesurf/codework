@@ -1,0 +1,7 @@
+fn main() {
+    let isReady: Bool = true;
+    let hasError: Bool = false;
+    // if (1) {} // Compile error: Int cannot be used as Bool
+    assert((isReady && !hasError) == true);
+    assert((!isReady || hasError) == false);
+}

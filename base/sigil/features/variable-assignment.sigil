@@ -1,0 +1,11 @@
+fn update_score() -> Int
+  intent "Mutate a variable across sequential assignments"
+  requires none
+  ensures result == 40
+  effects none
+{
+  let mut score: Int = 10;
+  score = score + 15;
+  score = 40;
+  return score;
+}

@@ -1,0 +1,15 @@
+gc = pyimport "gc"
+
+Node = Class { name = Str; next = (Node or NoneType)! }
+
+main!() =
+    tail = Node.new { name = "tail"; next = !None }
+    middle = Node.new { name = "middle"; next = !tail }
+    head = Node.new { name = "head"; next = !middle }
+    orphan_a = Node.new { name = "orphanA"; next = !None }
+    orphan_b = Node.new { name = "orphanB"; next = !orphan_a }
+    orphan_a.next.update! _ -> orphan_b
+    del orphan_a
+    del orphan_b
+    reclaimed = gc.collect!()
+    assert reclaimed >= 2 and head.name == "head"

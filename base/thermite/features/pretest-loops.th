@@ -1,0 +1,15 @@
+fn halvings(mut n: u64) -> u64
+  req n >= 1
+  ens if old(n) == 1 { result == 0 } else { result >= 1 }
+  fx  pure
+{
+  let mut steps: u64 = 0;
+  while n > 1
+    inv n >= 1
+    dec n
+  {
+    n = n / 2;
+    steps = steps + 1;
+  }
+  steps
+}

@@ -1,0 +1,25 @@
+%use equality/integers.
+
+bool : type.
+true : bool.
+false : bool.
+
+tp : type.
+tInt : tp.
+tBool : tp.
+
+val : tp -> type.
+vInt : integer -> val tInt.
+vBool : bool -> val tBool.
+
+expr : tp -> type.
+intLit : integer -> expr tInt.
+boolLit : bool -> expr tBool.
+add : expr tInt -> expr tInt -> expr tInt.
+
+eval : expr T -> val T -> type.
+eval/int : eval (intLit N) (vInt N).
+eval/bool : eval (boolLit B) (vBool B).
+eval/add : eval (add E1 E2) (vInt (N1 + N2))
+  <- eval E1 (vInt N1)
+  <- eval E2 (vInt N2).

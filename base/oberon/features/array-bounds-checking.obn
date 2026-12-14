@@ -1,0 +1,14 @@
+MODULE BoundsCheck;
+IMPORT Out;
+
+PROCEDURE ReadAt(VAR nums: ARRAY OF INTEGER; index: INTEGER): INTEGER;
+BEGIN
+  RETURN nums[index] (* traps at runtime if index < 0 or index >= LEN(nums) *)
+END ReadAt;
+
+VAR nums: ARRAY 3 OF INTEGER;
+BEGIN
+  nums[0] := 10; nums[1] := 20; nums[2] := 30;
+  Out.Int(ReadAt(nums, 2), 0); Out.Ln
+  (* ReadAt(nums, 5) triggers an index-out-of-bounds runtime trap *)
+END BoundsCheck.

@@ -1,0 +1,7 @@
+func parse_port(text: String) -> Result<Int, String> {
+    let parsed = text.parse_int()
+    return match parsed {
+        Ok(port) => if port >= 1 && port <= 65535 { Ok(port) } else { Fail("out of range") }
+        Fail(_) => Fail("invalid integer")
+    }
+}

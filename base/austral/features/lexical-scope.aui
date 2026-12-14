@@ -1,0 +1,13 @@
+-- addBase resolves module-level BASE (10), ignoring caller's local base (100)
+module body Scope is
+    constant BASE: Int32 := 10;
+
+    function addBase(x: Int32): Int32 is
+        return x + BASE;
+    end;
+
+    function caller(): Int32 is
+        let base: Int32 := 100;
+        return addBase(5); -- returns 15, independent of local base
+    end;
+end module body.

@@ -1,0 +1,18 @@
+module dependentFunctions.
+
+data Nat : ★ = zero : Nat | succ : Nat ➔ Nat.
+
+data Vec (A : ★) : Nat ➔ ★
+  = vnil : Vec zero
+  | vcons : ∀ n : Nat . A ➔ Vec n ➔ Vec (succ n).
+
+head : ∀ A : ★ . ∀ n : Nat . Vec ·A (succ n) ➔ A
+  = Λ A . Λ n . λ xs .
+    μ' xs {
+    | vcons -m x _ => x
+    }.
+
+sample : Vec ·Nat (succ (succ zero))
+  = vcons -(succ zero) (succ zero) (vcons -zero zero vnil).
+
+firstElem : Nat = head ·Nat -(succ zero) sample.

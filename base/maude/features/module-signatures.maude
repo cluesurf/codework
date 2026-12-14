@@ -1,0 +1,26 @@
+fth COUNTER-SIG is
+  protecting INT .
+  sort Counter .
+  op zero : -> Counter .
+  op inc : Counter -> Counter .
+  op value : Counter -> Int .
+endfth
+
+fmod COUNTER is
+  protecting INT .
+  sort Counter .
+  op mk : Int -> Counter [ctor] .
+  op zero : -> Counter .
+  op inc : Counter -> Counter .
+  op value : Counter -> Int .
+  op reset : Counter -> Counter .
+  var N : Int .
+  eq zero = mk(0) .
+  eq inc(mk(N)) = mk(N + 1) .
+  eq value(mk(N)) = N .
+  eq reset(mk(N)) = mk(0) .
+endfm
+
+view CounterAsSig from COUNTER-SIG to COUNTER is
+  sort Counter to Counter .
+endv

@@ -1,0 +1,7 @@
+{% set head = namespace(name="head", next=namespace(name="middle", next=namespace(name="tail", next=none))) %}
+{% if true %}
+  {% set orphan_a = namespace(peer=none) %}
+  {% set orphan_b = namespace(peer=orphan_a) %}
+  {% set orphan_a.peer = orphan_b %}
+{% endif %}
+{{ head.name }} -> {{ head.next.name }} -> {{ head.next.next.name }}

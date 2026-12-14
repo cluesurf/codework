@@ -1,0 +1,5 @@
+{# Jinja2 Environment supports custom delimiters; raw blocks keep quotes and # verbatim #}
+{% set quoted -%}
+{% raw %}she said "it's #ok#"{% endraw %}
+{%- endset %}
+{{ quoted }} ({{ quoted | length }})

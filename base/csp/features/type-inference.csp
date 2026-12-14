@@ -1,0 +1,8 @@
+sumSeq(<>) = 0
+sumSeq(<x> ^ xs) = x + sumSeq(xs)
+
+total =
+  let
+    items = <1, 2, 3>
+    doubled = < x * 2 | x <- items >
+  within sumSeq(doubled)

@@ -1,0 +1,11 @@
+-- Generic function parameterized over element type T and borrow region R
+module body Lists is
+    generic [T: Free, R: Region]
+    function firstOrDefault(items: Span[T, R], fallback: T): T is
+        if spanLength(items) > 0 then
+            return items[0];
+        else
+            return fallback;
+        end if;
+    end;
+end module body.

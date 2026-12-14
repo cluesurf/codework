@@ -1,0 +1,20 @@
+-- Constants and read-only borrows prevent mutation while mutable borrows allow updates
+module body Bindings is
+    constant BASE: Int32 := 10;
+
+    generic [R: Region]
+    function increment(ref: &![Int32, R]): Unit is
+        !ref := (!ref) + 1;
+        return nil;
+    end;
+
+    function demo(): Int32 is
+        let next: Int32 := BASE + 5;
+        let counter: Int32 := 0;
+        borrow! counter as cRef in R do
+            increment(cRef);
+            increment(cRef);
+        end borrow;
+        return next + counter;
+    end;
+end module body.

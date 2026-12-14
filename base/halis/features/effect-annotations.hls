@@ -1,0 +1,17 @@
+pure fn add_exact(a: int, b: int) -> int {
+    return a + b
+}
+
+fn divide_safe(a: int, b: int) -> int uses Exit {
+    if b == 0 {
+        exit_with(1)
+    }
+    return a / b
+}
+
+fn main() -> int uses IO, Exit {
+    # Calling divide_safe inside add_exact is rejected at compile time
+    println(add_exact(20, 22).to_str())
+    println(divide_safe(42, 6).to_str())
+    return 0
+}

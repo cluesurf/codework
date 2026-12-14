@@ -1,0 +1,13 @@
+import "std.math"
+
+type Point2D = (float, float)
+
+fn manhattan(p: Point2D) -> float {
+    return math_abs(p.0) + math_abs(p.1)
+}
+
+fn main() -> int uses IO {
+    let raw: (float, float) = (3.0, 4.0)
+    println(manhattan(raw).to_str())
+    return 0
+}

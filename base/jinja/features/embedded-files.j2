@@ -1,0 +1,5 @@
+{# Bundled via env.compile_templates() so version.txt is embedded without runtime disk reads #}
+{% set version -%}
+{% include "version.txt" %}
+{%- endset %}
+{{ version | trim }}

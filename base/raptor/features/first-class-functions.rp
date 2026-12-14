@@ -1,0 +1,11 @@
+sub add_one($x) { return $x + 1; }
+sub square($x)  { return $x * $x; }
+
+my @pipeline = (\&add_one, \&square);
+my $value = 3;
+
+for my $step (@pipeline) {
+    $value = $step->($value);
+}
+
+say $value; # 16

@@ -1,0 +1,15 @@
+def LineTotal(unitPrice int, quantity int) (res int) {
+	mul Mul<int>
+	---
+	:unitPrice -> mul:left
+	:quantity -> mul:right
+	mul -> :res
+}
+
+def RunTotal(start any) (total int) {
+	lineTotal LineTotal
+	---
+	:start -> 15 -> lineTotal:unitPrice
+	:start -> 3 -> lineTotal:quantity
+	lineTotal -> :total
+}

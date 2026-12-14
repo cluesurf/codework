@@ -1,0 +1,6 @@
+module PureText
+
+// No `[io]` effect capability: clock, filesystem, and env access are impossible here.
+fn normalize_name(s: str) -> str {
+    str_trim(s)
+}

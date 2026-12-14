@@ -1,0 +1,11 @@
+class SliceDemo
+    def sumMiddle as int is shared
+        elements = [10, 20, 30, 40, 50]
+        middle = elements[1:4]
+        total = 0
+        for n in middle
+            total += n
+        return total
+
+    test
+        assert .sumMiddle == 90

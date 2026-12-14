@@ -1,0 +1,6 @@
+{% set greeting = "Hello, \"world\"\n" %}
+{% set hasQuote = '"' in greeting %}
+{% set endsWithNewline = greeting ends with "\n" %}
+
+{{ greeting|trim }}
+{{ hasQuote and endsWithNewline ? 'valid' : 'invalid' }}

@@ -1,0 +1,12 @@
+fn addTenLocally(amount: Int) -> Int {
+    var localAmount = amount;
+    localAmount = localAmount + 10;
+    return localAmount;
+}
+
+fn main() {
+    let price: Int = 50;
+    let updated = addTenLocally(price);
+    assert(updated == 60);
+    assert(price == 50);
+}

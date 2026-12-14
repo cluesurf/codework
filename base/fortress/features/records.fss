@@ -1,0 +1,12 @@
+component RecordDemo
+export Executable
+
+value object Book(title: String, pages: ZZ32)
+  summary(): String = title " (" pages " pages)"
+end
+
+run() = do
+  book = Book("SICP", 657)
+  println(book.summary())
+end
+end

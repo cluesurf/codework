@@ -1,0 +1,14 @@
+**FREE
+dcl-s total int(10);
+
+total = lineTotal(15: 3);
+dsply (%char(total)); // 45
+*inlr = *on;
+
+dcl-proc lineTotal;
+  dcl-pi *n int(10);
+    unitPrice int(10) value;
+    quantity int(10) value;
+  end-pi;
+  return unitPrice * quantity;
+end-proc;

@@ -1,0 +1,18 @@
+%use equality/integers.
+
+nat : type.
+z : nat.
+s : nat -> nat.
+
+toInt : nat -> integer -> type.
+toInt/z : toInt z 0.
+toInt/s : toInt (s N) (K + 1) <- toInt N K.
+
+fact : nat -> integer -> type.
+fact/z : fact z 1.
+fact/s : fact (s N) ((K + 1) * R)
+  <- toInt N K
+  <- fact N R.
+
+five : nat = s (s (s (s (s z)))).
+%query 1 * (fact five R).

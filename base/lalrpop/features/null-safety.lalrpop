@@ -1,0 +1,13 @@
+grammar;
+
+pub ResolveCity: &'static str = {
+    <code:r"[A-Z]{3}"> => {
+        fn find_city(code: &str) -> Option<&'static str> {
+            match code {
+                "BKY" => Some("Berkeley"),
+                _ => None,
+            }
+        }
+        find_city(code).unwrap_or("unknown")
+    },
+};

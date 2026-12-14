@@ -1,0 +1,7 @@
+(set-option :print-success true)
+(set-logic QF_LIA)
+(define-const x Int 21)
+(declare-const doubled Int)
+(assert (= doubled (* x 2)))
+(check-sat)
+(get-value (doubled))

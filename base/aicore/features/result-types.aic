@@ -1,0 +1,15 @@
+module errors.parse_port;
+import std.parse;
+
+fn parse_port(text: String) -> Result[Int, String] {
+    match parse_int(text) {
+        Ok(port) => {
+            if port >= 1 && port <= 65535 {
+                Ok(port)
+            } else {
+                Err("port out of range")
+            }
+        }
+        Err(_) => Err("invalid integer"),
+    }
+}

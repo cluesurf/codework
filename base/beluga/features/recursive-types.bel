@@ -1,0 +1,16 @@
+LF nat : type = | z : nat | s : nat -> nat;
+
+inductive IntList : ctype =
+  | Empty : IntList
+  | Cons : [ |- nat] -> IntList -> IntList;
+
+rec add : [ |- nat] -> [ |- nat] -> [ |- nat] =
+fn x, y => case x of
+  | [ |- z] => y
+  | [ |- s N] => let [ |- R] = add [ |- N] y in [ |- s R];
+
+rec sum_list : IntList -> [ |- nat] =
+/ total xs (sum_list xs) /
+fn xs => case xs of
+  | Empty => [ |- z]
+  | Cons head tail => add head (sum_list tail);

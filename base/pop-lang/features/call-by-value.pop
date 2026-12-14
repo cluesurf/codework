@@ -1,0 +1,12 @@
+namespace Demo.Parameters
+
+public function addTenLocally(amount: Int): Int
+    amount = amount + 10
+    return amount
+end
+
+public function demo(): (Int, Int)
+    local price = 50
+    local updated = addTenLocally(price)
+    return (updated, price)
+end

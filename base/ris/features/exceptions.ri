@@ -1,0 +1,14 @@
+# Raise on non-positive input and rescue with fallback in caller
+def parse_positive(text: String) -> Int64
+  value = text.to_i64
+  raise "must be positive" if value <= 0
+  value
+end
+
+def parse_or_zero(text: String) -> Int64
+  begin
+    parse_positive(text)
+  rescue
+    0
+  end
+end

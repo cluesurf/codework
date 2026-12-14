@@ -1,0 +1,9 @@
+Chapter: ValuePassing
+
+  add-ten-locally : Integer -> Integer
+  add-ten-locally (amount) =
+    let updated = amount + 10
+    updated
+
+  price : Integer = 50
+  adjusted : Integer = add-ten-locally price

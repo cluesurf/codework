@@ -1,0 +1,16 @@
+component ClassDemo
+export Executable
+
+object BankAccount(owner: String, var balance: ZZ32)
+  deposit(amount: ZZ32): ZZ32 = do
+    balance += amount
+    balance
+  end
+end
+
+run() = do
+  a = BankAccount("Ada", 100)
+  b = BankAccount("Grace", 100)
+  println(a.deposit(50) " " b.balance)
+end
+end

@@ -1,0 +1,7 @@
+(defun factorial (n acc)
+  (if (<= n 1)
+      acc
+      (factorial (- n 1) (* acc n))))
+
+(echo (expt 2 100))
+(echo (factorial 30 1))

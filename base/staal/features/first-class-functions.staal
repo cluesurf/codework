@@ -1,0 +1,15 @@
+fn add_one(x: Int) -> Int {
+    return x + 1
+}
+
+fn square(x: Int) -> Int {
+    return x * x
+}
+
+fn apply_pair(value: Int, first: fn(Int) -> Int, second: fn(Int) -> Int) -> Int {
+    return second(first(value))
+}
+
+fn main() -> Int {
+    return apply_pair(3, add_one, square)
+}

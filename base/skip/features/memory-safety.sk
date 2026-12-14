@@ -1,0 +1,14 @@
+fun sumSlice(items: readonly Vector<Int>): Int {
+  !total = 0;
+  for (x in items) {
+    !total = total + x;
+  };
+  total
+}
+
+fun demo(): (Int, Int) {
+  owned = mutable Vector[10, 20, 30];
+  before = sumSlice(owned);
+  owned.push(40);
+  (before, owned.size())
+}

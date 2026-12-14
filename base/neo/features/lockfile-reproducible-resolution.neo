@@ -1,0 +1,6 @@
+; Pinned dependency revision verified by: neo build --locked (reads neo.lock)
+import helper_lib
+
+fn renderGreeting () -> Arr u8 _ = helper_lib::greeting("Ada")
+
+fn main () -> Arr u8 _ = renderGreeting()

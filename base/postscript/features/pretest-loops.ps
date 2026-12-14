@@ -1,0 +1,16 @@
+%!PS
+/halvings {
+  2 dict begin
+    /n exch def
+    /steps 0 def
+    {
+      n 1 le { exit } if
+      /n n 2 idiv def
+      /steps steps 1 add def
+    } loop
+    steps
+  end
+} def
+
+1 halvings =
+16 halvings =

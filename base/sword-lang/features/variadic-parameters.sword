@@ -1,0 +1,14 @@
+import "std/io"
+
+func sumAll(values ...int) int {
+    mut total := 0
+    for v in values {
+        total = total + v
+    }
+    return total
+}
+
+func main() !int {
+    try io.Printf("{}\n", sumAll(1, 2, 3, 4))
+    return 0
+}

@@ -1,0 +1,15 @@
+fmod SCORE-MATCH is
+  protecting INT .
+  protecting STRING .
+  op classifyScore : Int -> String .
+  var S : Int .
+  eq classifyScore(100) = "perfect" .
+  ceq classifyScore(S) = "strong" if S >= 80 and S <= 99 .
+  ceq classifyScore(S) = "passing" if S >= 60 and S <= 79 .
+  eq classifyScore(S) = "retry" [owise] .
+endfm
+
+red classifyScore(100) .
+red classifyScore(88) .
+red classifyScore(65) .
+red classifyScore(42) .

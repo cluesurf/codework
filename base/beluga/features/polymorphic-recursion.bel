@@ -1,0 +1,21 @@
+LF nat : type = | z : nat | s : nat -> nat;
+
+LF tp : type =
+  | base_tp : tp
+  | pair_tp : tp -> tp -> tp;
+
+LF val : tp -> type =
+  | atom : val base_tp
+  | mk_pair : val A -> val B -> val (pair_tp A B);
+
+LF nest : tp -> type =
+  | leaf : val A -> nest A
+  | branch : nest (pair_tp A A) -> nest A;
+
+rec depth : {A : [ |- tp]} [ |- nest A] -> [ |- nat] =
+/ total t (depth _ t) /
+mlam A => fn t => case t of
+  | [ |- leaf _] => [ |- z]
+  | [ |- branch Sub] =>
+    let [ |- D] = depth [ |- pair_tp A A] [ |- Sub] in
+    [ |- s D];

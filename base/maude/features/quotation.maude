@@ -1,0 +1,16 @@
+fmod QUOTATION-META is
+  protecting META-LEVEL .
+  op form : -> Term .
+  op headOp : Term -> Qid .
+  op argCount : TermList -> Nat .
+  var F : Qid .
+  var T : Term .
+  var TL : TermList .
+  eq form = '_+_['s_['0.Zero], 's_^2['0.Zero]] .
+  eq headOp(F[TL]) = F .
+  eq argCount(empty) = 0 .
+  eq argCount((T, TL)) = 1 + argCount(TL) .
+endfm
+
+red headOp(form) .
+red form .

@@ -1,0 +1,12 @@
+probe_count = !0
+
+probe_side_effect!(): Bool =
+    probe_count.inc!()
+    True
+
+safe_divides(divisor: Int, dividend: Int): Bool =
+    divisor != 0 and dividend % divisor == 0
+
+assert safe_divides(0, 10) == False
+assert (True or probe_side_effect!()) == True
+assert probe_count == 0

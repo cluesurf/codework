@@ -1,0 +1,7 @@
+fn sum_even_range() -> i32 {
+    let mut total: i32 = 0;
+    for value in (2..=10).step_by(2) {
+        total += value;
+    }
+    return total;
+}

@@ -1,0 +1,6 @@
+; Backslash character literals produce Char values distinct from strings
+(defn main []
+  (let [letter \A
+        letter-code (Char.to-int letter)
+        omega-code 0x03A9]
+    (IO.println &(fmt "A=%d omega=U+%04X" letter-code omega-code)))) ; A=65 omega=U+03A9

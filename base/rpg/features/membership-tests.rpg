@@ -1,0 +1,11 @@
+**FREE
+dsply (%char(isAllowedRole('editor'))); // 1
+dsply (%char(isAllowedRole('guest'))); // 0
+*inlr = *on;
+
+dcl-proc isAllowedRole;
+  dcl-pi *n ind;
+    role varchar(20) const;
+  end-pi;
+  return role in %list('admin': 'editor': 'viewer');
+end-proc;

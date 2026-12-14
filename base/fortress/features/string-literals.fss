@@ -1,0 +1,8 @@
+component StringDemo
+export Executable
+
+run() = do
+  greeting: String = "Hello, \"world\"\n"
+  println(|greeting| " " (greeting[|greeting| - 1] = '\n'))
+end
+end

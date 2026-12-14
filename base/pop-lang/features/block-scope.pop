@@ -1,0 +1,11 @@
+namespace Demo.Blocks
+
+public function shadowCheck(): (Int, Int)
+    local total = 10
+    local innerTotal = 0
+    do
+        local total = 25
+        innerTotal = total
+    end
+    return (innerTotal, total)
+end

@@ -1,0 +1,7 @@
+@use 'sass:list'
+
+@function tail-pair($items)
+  @return (list.nth($items, -1), list.nth($items, -2))
+
+.tail
+  --pair: #{tail-pair((10, 20, 30, 40, 50))}

@@ -1,0 +1,12 @@
+let { yield_segment, new_thread, resume } = import! std.thread
+
+let emit_steps _ : () -> String =
+    yield_segment 1
+    yield_segment 2
+    "done"
+
+let worker = new_thread ()
+let step1 = resume worker emit_steps
+let step2 = resume worker
+let done = resume worker
+(step1, step2, done)

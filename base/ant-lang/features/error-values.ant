@@ -1,0 +1,14 @@
+func divideTen(divisor: int): Result[int, string] {
+  if divisor == 0 {
+    return Result.err("#DIV/0!")
+  }
+  Result.ok(10 / divisor)
+}
+
+func evaluateFormula(divisor: int): Result[int, string] {
+  var quotient = try divideTen(divisor)
+  Result.ok(quotient + 5)
+}
+
+println(evaluateFormula(5)) // Ok(7)
+println(evaluateFormula(0)) // Err("#DIV/0!")

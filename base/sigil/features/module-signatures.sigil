@@ -1,0 +1,14 @@
+signature CounterSig {
+  type T;
+  fn zero() -> T;
+  fn inc(c: T) -> T;
+  fn value(c: T) -> Int;
+}
+
+module counter : CounterSig {
+  struct T { count: Int }
+  fn zero() -> T intent "Create zero counter" requires none ensures none effects none { return T { count: 0 }; }
+  fn inc(c: T) -> T intent "Increment counter" requires none ensures none effects none { return T { count: c.count + 1 }; }
+  fn value(c: T) -> Int intent "Read counter" requires none ensures none effects none { return c.count; }
+  fn reset(c: T) -> T intent "Internal helper hidden by signature" requires none ensures none effects none { return T { count: 0 }; }
+}

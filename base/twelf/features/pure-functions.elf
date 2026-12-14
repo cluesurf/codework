@@ -1,0 +1,10 @@
+%use equality/integers.
+
+% Every LF term in Twelf is strictly pure and referentially transparent.
+squareSum : integer -> integer -> integer =
+  [a] [b] (a * a) + (b * b).
+
+eq : integer -> integer -> type.
+eq/refl : eq X X.
+
+check : eq (squareSum 3 4) 25 = eq/refl.

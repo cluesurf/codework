@@ -1,0 +1,13 @@
+; Lifetimes ensure borrowed references outlive structs destroyed on scope exit
+(deftype (Inspector a) [msg (Ref a)])
+
+(defmodule Inspector
+  (defn inspect [self]
+    (IO.println @(Inspector.msg self))))
+
+(defn main []
+  ; Declaring message before inspector keeps the borrow valid until drop
+  ; Reversing the order so message drops first is rejected by Carp's lifetime checker
+  (let [message @"alive"
+        inspector (Inspector.init &message)]
+    (Inspector.inspect &inspector)))

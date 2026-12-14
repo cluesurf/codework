@@ -1,0 +1,19 @@
+public fn first_or_default<T>(@Array<T>, @T -> @T)
+  requires(true)
+  ensures(true)
+  effects(pure)
+{
+  if array_length(@Array<T>.0) == 0 then {
+    @T.0
+  } else {
+    array_get(@Array<T>.0, 0)
+  }
+}
+
+public fn demo(@Unit -> @Tuple<Int, String>)
+  requires(true)
+  ensures(true)
+  effects(pure)
+{
+  (first_or_default([10, 20], 0), first_or_default([], "none"))
+}

@@ -1,0 +1,6 @@
+firstOrDefault :: (<a>, a) -> a
+firstOrDefault(<>, fallback) = fallback
+firstOrDefault(<x> ^ _, _) = x
+
+firstInt = firstOrDefault(<10, 20>, 0)
+firstText = firstOrDefault(<>, "none")

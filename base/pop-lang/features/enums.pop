@@ -1,0 +1,15 @@
+namespace Demo.Enums
+
+public enum TrafficLight
+    Red
+    Yellow
+    Green
+end
+
+public function nextLight(light: TrafficLight): TrafficLight
+    match light
+    when TrafficLight.Red then return TrafficLight.Green
+    when TrafficLight.Green then return TrafficLight.Yellow
+    when TrafficLight.Yellow then return TrafficLight.Red
+    end
+end

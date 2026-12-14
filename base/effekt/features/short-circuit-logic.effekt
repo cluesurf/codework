@@ -1,0 +1,13 @@
+def main() = {
+  var probeCount = 0
+  def probeSideEffect(): Bool = {
+    probeCount = probeCount + 1
+    true
+  }
+  def safeDivides(divisor: Int, dividend: Int): Bool =
+    divisor != 0 && mod(dividend, divisor) == 0
+
+  val a = safeDivides(0, 10)
+  val b = true || probeSideEffect()
+  println("${show(a)}, ${show(b)}, probeCount=${show(probeCount)}")
+}

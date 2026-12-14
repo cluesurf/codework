@@ -1,0 +1,15 @@
+LF nat : type = | z : nat | s : nat -> nat;
+
+inductive RawText : ctype =
+  | Text42 : RawText;
+
+rec parse_num : RawText -> [ |- nat] =
+fn raw => case raw of
+  | Text42 => [ |- s (s z)];
+
+rec shadowed_result : [ |- nat] =
+  let value = Text42 in
+  let value = parse_num value in
+  let [ |- N] = value in
+  let value = [ |- s (s N)] in
+  value;

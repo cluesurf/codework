@@ -1,0 +1,7 @@
+module Bindings
+  func NextPort public () -> int
+    !
+    let port = 8080
+    let nextPort = port + 1
+    // port = 9090 fails at compile time because `let` bindings are immutable
+    return nextPort

@@ -1,0 +1,8 @@
+// Readonly slice view checked statically before mutating the owned array
+sumSlice := (view: readonly number[]): number ->
+  view.reduce ((acc, value) => acc + value), 0
+
+items: number[] := [2, 4, 6]
+total := sumSlice items
+items.push 8
+console.log `sum=${total} len=${items.length}`

@@ -1,0 +1,10 @@
+component ClosureDemo
+export Executable
+
+makeAdder(step: ZZ32): ZZ32 -> ZZ32 = fn (x: ZZ32) => x + step
+
+run() = do
+  addFive = makeAdder(5)
+  println(addFive(7))
+end
+end

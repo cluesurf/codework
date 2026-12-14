@@ -1,0 +1,10 @@
+module importAliases.
+
+import json_parser as json.
+import toml_parser as toml.
+
+parse_json : String ➔ Document = json/parse.
+parse_toml : String ➔ Document = toml/parse.
+
+fromJson : String ➔ Document = λ src . parse_json src.
+fromToml : String ➔ Document = λ src . parse_toml src.

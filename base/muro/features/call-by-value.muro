@@ -1,0 +1,9 @@
+def add-ten-locally : run (amount : Int) -> Int :=
+  fun (amount : Int) =>
+    let updated : Int := amount + 10
+    updated
+
+def inspect-price : run (Int, Int) :=
+  let many price : Int := 50
+  let result : Int := add-ten-locally price
+  (result, price)

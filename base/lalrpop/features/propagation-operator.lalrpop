@@ -1,0 +1,20 @@
+use lalrpop_util::ParseError;
+
+grammar;
+
+pub LookupHost: &'static str = {
+    <service:r"[a-z]+"> =>? {
+        fn find_port(name: &str) -> Result<u16, &'static str> {
+            if name == "web" { Ok(443) } else { Err("unknown service") }
+        }
+        fn find_host(port: u16) -> Result<&'static str, &'static str> {
+            if port == 443 { Ok("edge.local") } else { Err("unmapped port") }
+        }
+        let resolve = |name: &str| -> Result<&'static str, &'static str> {
+            let port = find_port(name)?;
+            let host = find_host(port)?;
+            Ok(host)
+        };
+        resolve(service).map_err(|error| ParseError::User { error })
+    },
+};

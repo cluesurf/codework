@@ -1,0 +1,7 @@
+module Primes
+
+public primeStats : Unit -> (Int, Int, Int)
+let primeStats () =
+  let primes = [2, 3, 5, 7, 11]
+  (List.length primes, List.headOr 0 primes, List.lastOr 0 primes)
+example: primeStats () = (5, 2, 11)

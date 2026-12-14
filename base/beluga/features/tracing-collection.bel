@@ -1,0 +1,12 @@
+LF nat : type = | z : nat | s : nat -> nat;
+
+inductive Node : ctype =
+  | End : [ |- nat] -> Node
+  | Link : [ |- nat] -> Node -> Node;
+
+rec build_chain : Node =
+  % Unreachable orphan graph is reclaimed automatically by OCaml's tracing GC.
+  let _orphan = Link [ |- z] (End [ |- z]) in
+  let tail = End [ |- s (s (s z))] in
+  let middle = Link [ |- s (s z)] tail in
+  Link [ |- s z] middle;

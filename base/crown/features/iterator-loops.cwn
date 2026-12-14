@@ -1,0 +1,10 @@
+module iter {
+    pub fn sum_lengths() -> usize {
+        let words: Vec<Text> = ["ant", "bear", "cat"]
+        var total: usize = 0
+        for word in words {
+            total += word.length()
+        }
+        return total
+    }
+}

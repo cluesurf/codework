@@ -1,0 +1,24 @@
+import "std/collections"
+import "std/io"
+import "std/mem"
+
+func sumSlice(values []int) int {
+    mut total := 0
+    for v in values {
+        total = total + v
+    }
+    return total
+}
+
+func main() !int {
+    mut sys := mem.NewSystem()
+    mut nums := collections.NewList[int](&sys)
+    defer nums.Deinit()
+    try nums.Push(10)
+    try nums.Push(20)
+    try nums.Push(30)
+    firstSum := sumSlice(nums.Slice())
+    try nums.Push(40)
+    try io.Printf("{} {}\n", firstSum, sumSlice(nums.Slice()))
+    return 0
+}

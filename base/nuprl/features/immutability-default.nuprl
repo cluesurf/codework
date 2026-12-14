@@ -1,0 +1,8 @@
+*A derived_value
+derived_value ==
+  let base = 10 in
+  let next = base + 5 in
+  (* Nuprl terms are purely immutable; state changes thread new values *)
+  let counter1 = 1 in
+  let counter2 = counter1 + 1 in
+  <next, counter2>

@@ -1,0 +1,8 @@
+fn main() {
+    let binaryVal: Int = 0b101010;
+    let octalVal: Int = 0o52;
+    let hexVal: Int = 0x2A;
+    assert(binaryVal == 42);
+    assert(binaryVal == octalVal);
+    assert(octalVal == hexVal);
+}

@@ -1,0 +1,13 @@
+package main
+
+func findCity(code string) string? {
+    if code == "BKY" { return "Berkeley" }
+    return nil
+}
+
+func main() int {
+    a := findCity("BKY") ?? "unknown"
+    b := findCity("ZZZ") ?? "unknown"
+    println("${a} ${b}") // Berkeley unknown
+    return 0
+}

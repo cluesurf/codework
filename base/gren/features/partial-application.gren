@@ -1,0 +1,13 @@
+module PartialApplication exposing (formatTag, infoLog, message)
+
+formatTag : String -> String -> String
+formatTag prefix text =
+    prefix ++ text
+
+infoLog : String -> String
+infoLog =
+    formatTag "[info] "
+
+message : String
+message =
+    infoLog "ready"

@@ -1,0 +1,14 @@
+module ErrorHandling
+  func ParsePositive public (string:text) -> int
+    ! ex
+    let value = int.Parse(text)
+    if value <= 0
+      throw ArgumentOutOfRangeException("text", "expected positive integer")
+    return value
+
+  func SafeParse public (string:text) -> int
+    !
+    try
+      return ParsePositive(text)
+    catch (Exception:err)
+      return 0

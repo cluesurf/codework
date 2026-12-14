@@ -1,0 +1,10 @@
+fun middle(triple: (Int, Int, Int)): Int {
+    match triple {
+        (_, y, _) => y,
+    }
+}
+
+fun main(_args: List<String>) {
+    assert(middle((1, 20, 3)) == 20)
+    println(middle((1, 20, 3)).string())
+}

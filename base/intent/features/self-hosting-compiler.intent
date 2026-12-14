@@ -1,0 +1,13 @@
+module bootstrap version "1.0.0";
+
+// Intent's self-hosted compiler compiles itself via Rust backend fixpoint.
+function checkFixpoint(stageTwoHash: String, stageThreeHash: String) returns Bool
+    ensures result == (stageTwoHash == stageThreeHash)
+{
+    return stageTwoHash == stageThreeHash;
+}
+
+intent "Self-hosting stage2 and stage3 binaries match identically" {
+    goal: "Recompiling compiler sources yields identical outputs";
+    verified_by: [checkFixpoint];
+}

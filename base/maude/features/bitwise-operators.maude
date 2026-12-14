@@ -1,0 +1,11 @@
+fmod BITWISE-OPS is
+  protecting INT .
+  ops maskA maskB : -> Int .
+  eq maskA = 12 . --- 0b1100
+  eq maskB = 10 . --- 0b1010
+endfm
+
+red maskA & maskB .  --- 8  (0b1000)
+red maskA | maskB .  --- 14 (0b1110)
+red maskA xor maskB . --- 6  (0b0110)
+red (~ maskA) & 15 . --- 3  (0b0011)

@@ -1,0 +1,10 @@
+// Parameters and constants cannot be reassigned; local updates require explicit `set`
+const BASE: Int = 10
+
+fn step_counts() -> (Int, Int) {
+    let next = BASE + 5
+    let counter = 0
+    set counter = counter + 1
+    set counter = counter + 1
+    return (next, counter)
+}

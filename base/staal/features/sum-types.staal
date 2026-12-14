@@ -1,0 +1,18 @@
+// Algebraic sum type with variant-specific fields; Staal uses exact integer math
+enum Shape {
+    Circle { radius: Int },
+    Rectangle { width: Int, height: Int },
+}
+
+fn area(shape: Shape) -> Int {
+    match shape {
+        Circle { radius } => { return 314159 * radius * radius / 100000 }
+        Rectangle { width, height } => { return width * height }
+    }
+}
+
+fn main() -> (Int, Int) {
+    let c = Shape.Circle { radius: 2 }
+    let r = Shape.Rectangle { width: 3, height: 4 }
+    return (area(c), area(r))
+}

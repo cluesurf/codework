@@ -1,0 +1,8 @@
+; Unique array parameter permits in-place mutation while staying referentially pure
+fn updateSlot [n] (a : unique Arr i64 n, index : i64{0 <= index, index < n}, value : i64) -> unique Arr i64 n
+  = set(a, index, value)
+
+; Reusing oldArr after updateSlot(oldArr, 1, 99) is rejected statically
+fn demo () -> Arr i64 3 =
+  let oldArr = [10, 20, 30] in
+  updateSlot(oldArr, 1, 99)

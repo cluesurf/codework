@@ -1,0 +1,6 @@
+(defun parity-label (n)
+  (let ((label (if (= (mod n 2) 0) "even" "odd")))
+    label))
+
+(echo (parity-label 14))
+(echo (parity-label 9))

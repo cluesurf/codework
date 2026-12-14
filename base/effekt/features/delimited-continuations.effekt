@@ -1,0 +1,11 @@
+effect Choice(): Int
+
+def main() = {
+  try {
+    val x = do Choice()
+    println(x * 10 + 1)
+  } with Choice {
+    resume(3)
+    resume(5)
+  }
+}

@@ -1,0 +1,14 @@
+-- Function calls support explicit parameter names with => in any order
+module body Net is
+    function connect(host: FixedArray[Nat8], port: Int32, tls: Bool): FixedArray[Nat8] is
+        if tls then
+            return "https://example.com:443";
+        else
+            return "http://example.com:80";
+        end if;
+    end;
+
+    function openEndpoint(): FixedArray[Nat8] is
+        return connect(tls => true, port => 443, host => "example.com");
+    end;
+end module body.

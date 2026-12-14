@@ -1,0 +1,16 @@
+import fmt
+
+fn sum_slice([int] slice):int {
+    var total = 0
+    for v in slice {
+        total += v
+    }
+    return total
+}
+
+fn main() {
+    var values = [10, 20, 30]
+    var total = sum_slice(values)
+    values.push(total)
+    fmt.printf('sum=%d, len=%d\n', total, values.len())
+}

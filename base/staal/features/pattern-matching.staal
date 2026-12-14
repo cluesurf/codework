@@ -1,0 +1,22 @@
+enum ScoreBand {
+    Perfect,
+    Strong,
+    Passing,
+    Retry,
+}
+
+fn band_for(score: Int) -> ScoreBand {
+    if score == 100 { return ScoreBand.Perfect }
+    if score >= 80 { return ScoreBand.Strong }
+    if score >= 60 { return ScoreBand.Passing }
+    return ScoreBand.Retry
+}
+
+fn classify_score(score: Int) -> Text {
+    match band_for(score) {
+        Perfect => { return "perfect" }
+        Strong => { return "strong" }
+        Passing => { return "passing" }
+        Retry => { return "retry" }
+    }
+}

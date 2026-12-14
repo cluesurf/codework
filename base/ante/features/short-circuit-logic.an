@@ -1,0 +1,11 @@
+safe_divides (divisor: I32) (dividend: I32) : Bool =
+    divisor != 0 and (dividend % divisor == 0)
+
+main () =
+    mut probe_count = 0
+    probe_side_effect () : Bool =
+        probe_count := probe_count + 1
+        true
+    print (safe_divides 0 10)
+    print (true or probe_side_effect ())
+    print probe_count

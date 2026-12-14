@@ -1,0 +1,14 @@
+модуль csv
+  дія format(values)
+    вернути values.зєднати(",")
+  кінець
+кінець
+
+модуль tsv
+  дія format(values)
+    вернути values.зєднати("\t")
+  кінець
+кінець
+
+друк(csv.format(["Ada", "1843"]))
+друк(tsv.format(["Ada", "1843"]))

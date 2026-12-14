@@ -1,0 +1,12 @@
+namespace Demo.Ports
+
+public function parsePort(text: String): Result<Int, String>
+    local parsed = Int.parse(text)
+    if parsed == nil then
+        return Result.Err(`invalid port: {text}`)
+    end
+    if parsed < 1 or parsed > 65535 then
+        return Result.Err(`port out of range: {parsed}`)
+    end
+    return Result.Ok(parsed)
+end

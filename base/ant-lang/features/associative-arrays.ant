@@ -1,0 +1,8 @@
+var scores: Map[string, int] = Map{
+  "ada": 95,
+  "lin": 88,
+  "sam": 91,
+}
+
+scores["lin"] = 92
+println(scores["lin"] ?? 0) // 92

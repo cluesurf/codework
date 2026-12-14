@@ -1,0 +1,11 @@
+module Scoping
+  let baseValue = 10
+
+  func AddBase public (int:x) -> int
+    !
+    return x + baseValue
+
+  func Caller public () -> int
+    !
+    let baseValue = 100
+    return AddBase(5)

@@ -1,0 +1,5 @@
+fn first_even(nums: &[i32]) -> i32:
+    for n in nums:
+        if *n % 2 == 0:
+            return *n
+    -1

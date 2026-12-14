@@ -1,0 +1,6 @@
+def square-sum : run (many a : Int) -> (many b : Int) -> Int :=
+  fun (many a : Int) (many b : Int) =>
+    a * a + b * b
+
+-- Console I/O and global mutation cannot appear in pure `run` terms
+def square-sum-ok : evidence {square-sum 3 4 == 25 : Int} := refl

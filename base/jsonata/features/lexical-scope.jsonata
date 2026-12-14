@@ -1,0 +1,11 @@
+(
+  $base := 10;
+  $addBase := function($x) { $x + $base };
+  $caller := function() {
+    (
+      $base := 100;
+      $addBase(5)
+    )
+  };
+  $caller()
+)

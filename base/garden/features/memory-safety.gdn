@@ -1,0 +1,16 @@
+fun sum_slice(values: List<Int>): Int {
+    let total = 0
+    for v in values {
+        total = total + v
+    }
+    total
+}
+
+fun main(_args: List<String>) {
+    let nums = [10, 20, 30]
+    let before = sum_slice(nums)
+    // Safe value semantics prevent dangling references across updates
+    nums = nums.append(40)
+    let after = sum_slice(nums)
+    println(before.string() ^ " -> " ^ after.string())
+}

@@ -1,0 +1,17 @@
+fun make_base_adder(): Fun<(Int), Int> {
+    let base = 10
+    fun(x: Int): Int {
+        x + base
+    }
+}
+
+fun caller(add_base: Fun<(Int), Int>): Int {
+    let base = 100
+    let _ignored = base
+    add_base(5)
+}
+
+fun main(_args: List<String>) {
+    let add_base = make_base_adder()
+    println(caller(add_base).string())
+}

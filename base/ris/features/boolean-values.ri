@@ -1,0 +1,6 @@
+# Strict boolean values without implicit integer truthiness
+is_ready: Bool = true
+has_error: Bool = false
+
+can_run = is_ready && !has_error
+blocked = !is_ready || has_error

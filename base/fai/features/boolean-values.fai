@@ -1,0 +1,9 @@
+module Booleans
+
+public checkFlags : Unit -> (Bool, Bool)
+let checkFlags () =
+  let isReady = true
+  let hasError = false
+  // if 1 then ... rejected statically: Bool and Int are distinct types
+  (isReady && not hasError, not isReady || hasError)
+example: checkFlags () = (true, false)

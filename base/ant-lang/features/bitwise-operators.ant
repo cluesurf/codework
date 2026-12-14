@@ -1,0 +1,9 @@
+var maskA = 0b1100
+var maskB = 0b1010
+
+var both = maskA & maskB
+var either = maskA | maskB
+var exclusive = maskA ^ maskB
+var inverted4 = (~maskA) & 0b1111
+
+println("${both} ${either} ${exclusive} ${inverted4}") // 8 14 6 3

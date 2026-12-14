@@ -1,0 +1,5 @@
+fn typed_value() -> i64 {
+    // let bad: i64 = "abc"; // error[E0308]: mismatched types (expected i64, found str)
+    let good: i64 = 42;
+    good
+}

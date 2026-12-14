@@ -1,0 +1,22 @@
+func parsePort(raw: string): Result[int, string] {
+  var port = try Int.parse(raw)
+  if port < 1 || port > 65535 {
+    return Result.err("port out of range")
+  }
+  Result.ok(port)
+}
+
+func checkPrivileged(port: int): Result[int, string] {
+  if port < 1024 {
+    return Result.err("privileged port requires root")
+  }
+  Result.ok(port)
+}
+
+func validateServicePort(raw: string): Result[int, string] {
+  var port = try parsePort(raw)
+  try checkPrivileged(port)
+}
+
+println(validateServicePort("8080")) // Ok(8080)
+println(validateServicePort("80"))   // Err("privileged port requires root")

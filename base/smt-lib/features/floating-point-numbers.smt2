@@ -1,0 +1,10 @@
+(set-logic QF_FP)
+(define-fun circleArea ((r Float64)) Float64
+  (fp.mul RNE (fp.mul RNE ((_ to_fp 11 53) RNE 3.141592653589793) r) r))
+(define-const area Float64 (circleArea ((_ to_fp 11 53) RNE 2.5)))
+(define-const inf Float64 (fp.div RNE ((_ to_fp 11 53) RNE 1.0) (_ +zero 11 53)))
+(define-const nan Float64 (fp.div RNE (_ +zero 11 53) (_ +zero 11 53)))
+(assert (fp.isInfinite inf))
+(assert (and (fp.isNaN nan) (not (fp.eq nan nan))))
+(check-sat)
+(get-value (area inf nan))

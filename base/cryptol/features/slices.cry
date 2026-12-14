@@ -1,0 +1,10 @@
+module Slices where
+
+values : [5]Integer
+values = [10, 20, 30, 40, 50]
+
+middle : [3]Integer
+middle = values @@ [1, 2, 3]
+
+total : Integer
+total = sum middle

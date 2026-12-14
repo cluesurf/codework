@@ -1,0 +1,14 @@
+module Immutability where
+
+base : Integer
+base = 10
+
+next : Integer
+next = base + 5
+
+// Cryptol bindings are immutable; state updates return new values.
+step : Integer -> Integer
+step counter = counter + 1
+
+counter : Integer
+counter = step (step 0)

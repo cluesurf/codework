@@ -1,0 +1,9 @@
+fn main() -> i32 {
+  let mut count = 1;
+  count = 2;
+  let total_count = count + 40;
+  // Without `mut`: error[VX0384] main.vx:2:3 -> fix: `let mut count = 1;`
+  // Typo `total_cout`: error[VX0425] main.vx:4:9 -> fix: rename to `total_count`
+  print(total_count); // 42
+  return 0;
+}

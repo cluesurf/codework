@@ -1,0 +1,6 @@
+Chapter: Escapes
+
+  greeting : Text = "Hello, \"world\"\n"
+
+  valid-greeting : Boolean =
+    contains greeting "\"world\"" and ends-with greeting "\n"

@@ -1,0 +1,10 @@
+fn computeNextPort() -> int {
+    let port = 8080
+    let nextPort = port + 1
+    // port = 9090 // Compile error: immutable binding cannot be reassigned
+    nextPort
+}
+
+test("immutable binding allows reads", fn() => {
+    expect(computeNextPort(), 8081)
+})

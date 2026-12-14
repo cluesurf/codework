@@ -1,0 +1,14 @@
+fn classifyTemp(temp: int) -> string {
+  let tier: string = (cond
+    ((>= temp 30) "hot")
+    ((>= temp 15) "mild")
+    (else "cold")
+  )
+  return tier
+}
+
+shadow classifyTemp {
+  assert (== (classifyTemp 32) "hot")
+  assert (== (classifyTemp 20) "mild")
+  assert (== (classifyTemp 5) "cold")
+}

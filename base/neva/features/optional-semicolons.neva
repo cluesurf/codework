@@ -1,0 +1,13 @@
+def SumPair(a int, b int) (res int) {
+	leftAdd Add<int>
+	rightAdd Add<int>
+	sum Add<int>
+	---
+	:a -> leftAdd:left
+	1 -> leftAdd:right
+	:b -> rightAdd:left
+	1 -> rightAdd:right
+	leftAdd -> sum:left
+	rightAdd -> sum:right
+	sum -> :res
+}

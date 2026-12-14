@@ -1,0 +1,7 @@
+datatype Account = Account.Int
+datatype Customer = Customer.Int
+
+closeAccount :: (Account) -> Int
+closeAccount(Account.id) = id
+
+closed = closeAccount(Account.1)

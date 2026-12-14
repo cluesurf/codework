@@ -1,0 +1,9 @@
+MODULE totalAttempts(extra)
+DEFINE
+  MAX_RETRIES := 3;
+  total := MAX_RETRIES + extra;
+
+MODULE main
+VAR
+  attempts : totalAttempts(2);
+INVARSPEC attempts.total = 5

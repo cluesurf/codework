@@ -1,0 +1,14 @@
+package main
+
+import "std/chan"
+import "std/task"
+
+func main() int {
+    ch := chan.New[int](1)
+    task.Scope((s) => {
+        s.Spawn(() => { ch.Send(21) })
+        value := ch.Recv()
+        println("${value * 2}") // 42
+    })
+    return 0
+}

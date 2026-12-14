@@ -1,0 +1,29 @@
+fth BOUNDS-ONLY is
+  protecting INT .
+  ops minVal maxVal : Int Int -> Int .
+endfth
+
+fmod STATS is
+  protecting INT .
+  ops minVal maxVal : Int Int -> Int .
+  op absVal : Int -> Int .
+  vars A B : Int .
+  eq minVal(A, B) = if A <= B then A else B fi .
+  eq maxVal(A, B) = if A >= B then A else B fi .
+  eq absVal(A) = if A < 0 then - A else A fi .
+endfm
+
+view StatsBounds from BOUNDS-ONLY to STATS is
+endv
+
+fmod CONSUMER{B :: BOUNDS-ONLY} is
+  op pickMin : Int Int -> Int .
+  vars A B : Int .
+  eq pickMin(A, B) = minVal(A, B) .
+endfm
+
+fmod RUN-SELECTIVE is
+  protecting CONSUMER{StatsBounds} .
+endfm
+
+red pickMin(3, 7) .

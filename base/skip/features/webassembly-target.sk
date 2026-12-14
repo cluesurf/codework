@@ -1,0 +1,5 @@
+// Compile to WebAssembly: skc --target=wasm32 add.sk -o add.wasm
+@export("add")
+fun add(a: Int, b: Int): Int {
+  a + b
+}

@@ -1,0 +1,10 @@
+export function lineTotal(unitPrice: int, quantity: int): int {
+  return unitPrice * quantity
+}
+
+export function run(args: Array<string>): int uses io {
+  const total: int = lineTotal(15, 3)
+  print(total.toString()) // 45
+  // lineTotal("15", 3) is rejected at compile time
+  return 0
+}

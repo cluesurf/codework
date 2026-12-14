@@ -1,0 +1,20 @@
+module LexicalScope exposing (result)
+
+base : Int
+base =
+    10
+
+addBase : Int -> Int
+addBase x =
+    x + base
+
+caller : Int
+caller =
+    let
+        localBase = 100
+    in
+    addBase 5 + (localBase - localBase)
+
+result : Int
+result =
+    caller

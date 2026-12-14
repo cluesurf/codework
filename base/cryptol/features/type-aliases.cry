@@ -1,0 +1,12 @@
+module TypeAliases where
+
+import Float
+
+type Float64 = Float 11 53
+type Point2D = (Float64, Float64)
+
+manhattan : Point2D -> Float64
+manhattan (x, y) = fpAdd rne (fpAbs x) (fpAbs y)
+
+result : Float64
+result = manhattan (3.0, 4.0)

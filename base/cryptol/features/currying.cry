@@ -1,0 +1,10 @@
+module Currying where
+
+multiply : Integer -> Integer -> Integer
+multiply a b = a * b
+
+double : Integer -> Integer
+double = multiply 2
+
+result : Integer
+result = double 9

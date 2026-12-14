@@ -1,0 +1,7 @@
+func secondValue(pair: (string, int)): int {
+  var (_, second) = pair
+  second
+}
+
+var picked = secondValue(("label", 42))
+println(picked) // 42

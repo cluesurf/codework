@@ -1,0 +1,10 @@
+fn update_score() -> i64
+  req true
+  ens result == 40
+  fx  pure
+{
+  let mut score: i64 = 10;
+  score = score + 15;
+  score = 40;
+  score
+}

@@ -1,0 +1,17 @@
+module traffic.light;
+
+@id("traffic.light")
+variant TrafficLight {
+    @id("traffic.light.red") Red,
+    @id("traffic.light.yellow") Yellow,
+    @id("traffic.light.green") Green,
+}
+
+@id("traffic.next_light")
+fn next_light(light: TrafficLight) -> TrafficLight {
+    match light {
+        TrafficLight::Red {} => TrafficLight::Green {},
+        TrafficLight::Green {} => TrafficLight::Yellow {},
+        TrafficLight::Yellow {} => TrafficLight::Red {},
+    }
+}

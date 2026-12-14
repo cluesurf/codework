@@ -1,0 +1,12 @@
+BEGIN
+  PROC halvings = (INT start) INT:
+  BEGIN
+    INT n := start, steps := 0;
+    WHILE n > 1 DO
+      n := n OVER 2;
+      steps +:= 1
+    OD;
+    steps
+  END;
+  print((halvings(1), halvings(16), newline))
+END

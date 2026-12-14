@@ -1,0 +1,9 @@
+fn sum_refs(a: &i32, b: &i32) -> i32:
+    *a + *b
+
+fn main():
+    let score = 10
+    let ref_a = &score
+    let ref_b = &score
+    // Mutating `score` while `ref_a` is live fails compilation
+    print(sum_refs(ref_a, ref_b))

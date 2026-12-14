@@ -1,0 +1,14 @@
+fn halvings(n: int) -> int {
+    let current = n;
+    let steps: int = 0;
+    while current > 1 {
+        current = current / 2;
+        steps = steps + 1;
+    }
+    return steps;
+}
+
+test "while loop checks condition before first iteration" {
+    expect(halvings(1) == 0, "1 performs zero iterations");
+    expect(halvings(16) == 4, "16 halves four times");
+}

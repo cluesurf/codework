@@ -1,0 +1,10 @@
+/// Computes the final price after applying a fractional tax rate.
+/// @param price The base price before tax.
+/// @param rate The fractional tax rate (for example, 0.08 for 8%).
+/// @returns The tax-inclusive price.
+/// Generate reference documentation with: ant doc addTax
+export func addTax(price: float64, rate: float64): float64 {
+  price * (1.0 + rate)
+}
+
+println(addTax(100.0, 0.08)) // 108.0

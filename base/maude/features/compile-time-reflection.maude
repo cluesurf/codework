@@ -1,0 +1,25 @@
+fmod USER is
+  protecting INT .
+  protecting STRING .
+  sort User .
+  op user : Int String -> User [ctor] .
+  op id : User -> Int .
+  op name : User -> String .
+  var I : Int .
+  var S : String .
+  eq id(user(I, S)) = I .
+  eq name(user(I, S)) = S .
+endfm
+
+fmod REFLECT-FIELDS is
+  protecting META-LEVEL .
+  op fieldNames : OpDeclSet -> QidList .
+  var F : Qid .
+  var R : Type .
+  var A : AttrSet .
+  var Ops : OpDeclSet .
+  eq fieldNames((op F : 'User -> R [A] .) Ops) = F fieldNames(Ops) .
+  eq fieldNames(Ops) = nil [owise] .
+endfm
+
+red fieldNames(getOps(upModule('USER, false))) .

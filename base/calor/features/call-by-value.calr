@@ -1,0 +1,12 @@
+module Parameters
+  func AddTenLocally public (int:amount) -> int
+    !
+    let mut localAmount = amount
+    localAmount = localAmount + 10
+    return localAmount
+
+  func Demo public () -> (int, int)
+    !
+    let price = 50
+    let updated = AddTenLocally(price)
+    return (updated, price)

@@ -1,0 +1,6 @@
+# Higher-order function applies a supplied unary closure twice
+def apply_twice(fn: (Int64 -> Int64), value: Int64) -> Int64
+  fn.call(fn.call(value))
+end
+
+result = apply_twice(->(x: Int64) { x + 3 }, 4)

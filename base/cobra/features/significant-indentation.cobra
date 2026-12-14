@@ -1,0 +1,13 @@
+class SignClassifier
+    def classifySign(n as int) as String is shared
+        if n > 0
+            return 'positive'
+        else if n == 0
+            return 'zero'
+        else
+            return 'negative'
+
+    test
+        assert .classifySign(5) == 'positive'
+        assert .classifySign(0) == 'zero'
+        assert .classifySign(-2) == 'negative'

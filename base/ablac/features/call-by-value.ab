@@ -1,0 +1,12 @@
+fun addTenLocally(amount: int): int {
+    var local = amount
+    local = local + 10
+    return local
+}
+
+fun main: int {
+    val price = 50
+    val updated = addTenLocally(price)
+    print("returned=$updated price=$price")
+    return 0
+}

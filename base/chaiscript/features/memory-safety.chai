@@ -1,0 +1,11 @@
+// ChaiScript uses C++ value semantics and RAII without a tracing garbage collector.
+def sumSlice(const Vector items) {
+    var total = 0
+    for (value : items) { total += value }
+    return total
+}
+
+var numbers = [2, 4, 6]
+var initialSum = sumSlice(numbers)
+numbers.push_back(8)
+var updatedSum = sumSlice(numbers)

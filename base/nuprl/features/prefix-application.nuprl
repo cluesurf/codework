@@ -1,0 +1,9 @@
+*A compute_scaled
+compute_scaled(a; b; c) == mul(add(a; b); c)
+
+*A sample_scaled
+sample_scaled == compute_scaled(3; 4; 5)
+
+*T sample_scaled_eval
+⊢ sample_scaled = 35 ∈ ℤ
+BY Reduce THEN Auto

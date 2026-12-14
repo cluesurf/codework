@@ -1,0 +1,19 @@
+       IDENTIFICATION DIVISION.
+       FUNCTION-ID. FIRST-EVEN.
+       DATA DIVISION.
+       LOCAL-STORAGE SECTION.
+       01 WS-I PIC 9.
+       LINKAGE SECTION.
+       01 L-NUMS.
+          05 L-ITEM PIC S9(4) OCCURS 4 TIMES.
+       01 L-OUT PIC S9(4).
+       PROCEDURE DIVISION USING L-NUMS RETURNING L-OUT.
+           PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > 4
+               IF FUNCTION REM(L-ITEM(WS-I), 2) = 0
+                   MOVE L-ITEM(WS-I) TO L-OUT
+                   GOBACK
+               END-IF
+           END-PERFORM.
+           MOVE -1 TO L-OUT.
+           GOBACK.
+       END FUNCTION FIRST-EVEN.

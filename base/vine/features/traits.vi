@@ -1,0 +1,15 @@
+pub trait Summarizable[T] {
+  fn .summary(self: T) -> String;
+}
+
+pub struct* Article({ title: String, author: String });
+
+pub impl article_summary: Summarizable[Article] {
+  fn summary(Article({ title, author }): Article) -> String {
+    "{title} by {author}"
+  }
+}
+
+pub fn print_summary[T; Summarizable[T]](&io: &IO, item: T) {
+  io.println(item.summary());
+}

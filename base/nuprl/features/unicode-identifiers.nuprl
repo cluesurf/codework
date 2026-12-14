@@ -1,0 +1,9 @@
+*A circle_area
+circle_area(radius) ==
+  let π = 3.14159 in
+  let δ = radius * radius in
+  π * δ
+
+*T circle_area_type
+⊢ ∀radius:ℝ. circle_area(radius) ∈ ℝ
+BY Auto

@@ -1,0 +1,17 @@
+class Animal
+    def sound as String is virtual
+        return '...'
+
+class Dog inherits Animal
+    def sound as String is override
+        return 'woof'
+
+class Cat inherits Animal
+    def sound as String is override
+        return 'meow'
+
+class DispatchDemo
+    test
+        animals as List<of Animal> = [Dog(), Cat()]
+        sounds = for animal in animals get animal.sound
+        assert sounds == ['woof', 'meow']

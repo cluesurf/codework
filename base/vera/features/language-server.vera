@@ -1,0 +1,9 @@
+-- `vera lsp` reports hover signature (@String -> @String) effects(pure)
+-- and go-to-definition source spans for `greet`.
+public fn greet(@String -> @String)
+  requires(true)
+  ensures(true)
+  effects(pure)
+{
+  string_concat("Hello, ", @String.0)
+}

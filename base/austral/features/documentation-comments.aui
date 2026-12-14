@@ -1,0 +1,7 @@
+-- Triple-quoted docstrings bind structured documentation to declarations
+module body Docs is
+    """Doubles the integer parameter `n` and returns `2 * n`."""
+    function double(n: Int32): Int32 is
+        return n * 2;
+    end;
+end module body.

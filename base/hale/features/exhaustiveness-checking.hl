@@ -1,0 +1,14 @@
+enum TrafficLight {
+    Red,
+    Yellow,
+    Green,
+}
+
+// Exhaustive match with no wildcard: omitting any variant fails compilation.
+fn nextLight(light: TrafficLight) -> TrafficLight {
+    return match light {
+        TrafficLight::Red => TrafficLight::Green,
+        TrafficLight::Yellow => TrafficLight::Red,
+        TrafficLight::Green => TrafficLight::Yellow,
+    };
+}

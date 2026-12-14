@@ -1,0 +1,8 @@
+// Empty effect set {} forbids I/O and handler state mutation at compile time
+fn squareSum(a: int, b: int) -> int with {} =
+    a * a + b * b
+
+test("pure function is referentially transparent", fn() => {
+    expect(squareSum(3, 4), 25)
+    expect(squareSum(3, 4), 25)
+})

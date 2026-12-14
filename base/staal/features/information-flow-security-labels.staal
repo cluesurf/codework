@@ -1,0 +1,18 @@
+type Reply {
+    text: Text,
+}
+
+type Account {
+    public_id: Text,
+    pin: Int,
+}
+
+fn keep_secret(pin: Int @blind) -> Int {
+    return pin * 2
+}
+
+fn public_summary(account: Account @blind(pin)) -> Text budget(calls: 1, tokens: 200) {
+    // Passing account or account.pin into propose is rejected statically (E007)
+    let reply: Reply = validate propose(Reply, instruct: "Format account id.", data: [account.public_id], tokens: 200)
+    return reply.text
+}

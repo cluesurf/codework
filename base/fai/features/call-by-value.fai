@@ -1,0 +1,12 @@
+module Values
+
+public addTenLocally : Int -> Int
+let addTenLocally amount =
+  let amount = amount + 10
+  amount
+
+public demo : Unit -> (Int, Int)
+let demo () =
+  let price = 50
+  (addTenLocally price, price)
+example: demo () = (60, 50)

@@ -1,0 +1,9 @@
+CONTEXT DoubleValue
+CONSTANTS doubleValue
+AXIOMS
+  // Define doubleValue to multiply any integer by two
+  axm1: doubleValue ∈ ℤ → ℤ
+  axm2: doubleValue = (λ n · n ∈ ℤ ∣ 2 * n) // returns 2 * n
+THEOREMS
+  thm1: doubleValue(21) = 42
+END

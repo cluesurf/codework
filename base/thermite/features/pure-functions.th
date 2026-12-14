@@ -1,0 +1,8 @@
+fn square_sum(a: i64, b: i64) -> i64
+  req a >= -10_000 && a <= 10_000 && b >= -10_000 && b <= 10_000
+  ens result == a * a + b * b
+  fx  pure
+{
+  // println(a); // compile error: `io` effect is forbidden in an `fx pure` function
+  a * a + b * b
+}

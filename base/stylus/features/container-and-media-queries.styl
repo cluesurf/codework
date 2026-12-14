@@ -1,0 +1,11 @@
+.card-host
+  container-type inline-size
+  container-name card
+
+.card
+  display grid
+  grid-template-columns 1fr
+
+@container card (min-width: 400px)
+  .card
+    grid-template-columns repeat(2, 1fr)

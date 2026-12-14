@@ -1,0 +1,12 @@
+var nickname: string | null = null
+
+func display_name(nickname: string | null): string {
+  if nickname == null {
+    "guest"
+  } else {
+    nickname
+  }
+}
+
+println(display_name(nickname)) // guest
+println(display_name(""))       // empty string is distinct from null

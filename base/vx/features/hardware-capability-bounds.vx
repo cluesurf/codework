@@ -1,0 +1,8 @@
+fn main() -> i32 {
+  let buf = Buffer<i32, Memory::CPU_DRAM>::from([10, 20, 30, 40]);
+  let last = buf[3];
+  // buf[4] traps on capability bounds check;
+  // forging a pointer from an integer fails capability tag verification.
+  print(last); // 40
+  return 0;
+}

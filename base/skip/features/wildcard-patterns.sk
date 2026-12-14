@@ -1,0 +1,5 @@
+fun middle<A, B, C>(triple: (A, B, C)): B {
+  triple match {
+  | (_, y, _) -> y
+  }
+}

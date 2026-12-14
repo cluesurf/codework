@@ -1,0 +1,9 @@
+class ScoreTracker
+    def computeScore as int is shared
+        score = 10
+        score = score + 15
+        score = 40
+        return score
+
+    test
+        assert .computeScore == 40

@@ -1,0 +1,16 @@
+public fn check_flags(@Bool, @Bool -> @Tuple<Bool, Bool>)
+  requires(true)
+  ensures(true)
+  effects(pure)
+{
+  -- Strict booleans: passing integer 1 where @Bool is expected is a type error.
+  (@Bool.0 && !@Bool.1, !@Bool.0 || @Bool.1)
+}
+
+public fn demo(@Unit -> @Tuple<Bool, Bool>)
+  requires(true)
+  ensures(true)
+  effects(pure)
+{
+  check_flags(true, false)
+}

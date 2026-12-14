@@ -1,0 +1,10 @@
+async fn format_async(name: string) -> string:
+    return f"Hello, {name}!"
+
+async fn fetch_greeting(name: string) -> string:
+    let message = await format_async(name)
+    return message
+
+fn main():
+    let greeting = await fetch_greeting("Ada")
+    println(greeting)  # Hello, Ada!

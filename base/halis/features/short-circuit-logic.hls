@@ -1,0 +1,18 @@
+fn safe_divides(divisor: int, dividend: int) -> bool {
+    return divisor != 0 && (dividend % divisor == 0)
+}
+
+fn probe_side_effect(count: &mut int) -> bool {
+    *count = *count + 1
+    return true
+}
+
+fn main() -> int uses IO {
+    let mut probe_count: int = 0
+    let ok_div: bool = safe_divides(0, 10)
+    let skipped: bool = true || probe_side_effect(&mut probe_count)
+    println(ok_div.to_str())
+    println(skipped.to_str())
+    println(probe_count.to_str())
+    return 0
+}

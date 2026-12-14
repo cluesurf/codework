@@ -1,0 +1,6 @@
+**FREE
+dcl-s primes int(10) dim(5);
+
+primes = %list(2: 3: 5: 7: 11);
+dsply (%char(%elem(primes)) + ',' + %char(primes(1)) + ',' + %char(primes(5))); // 5,2,11
+*inlr = *on;

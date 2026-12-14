@@ -1,0 +1,8 @@
+circle_area (radius: F64) : F64 =
+    3.141592653589793 * radius * radius
+
+main () =
+    pos_inf = 1.0 / 0.0
+    not_a_num = 0.0 / 0.0
+    print (circle_area 2.5)
+    print (pos_inf, not_a_num != not_a_num)

@@ -1,0 +1,18 @@
+public data TrafficLight {
+  Red,
+  Yellow,
+  Green
+}
+
+-- Omitting any TrafficLight variant is rejected statically with no wildcard needed.
+public fn next_light(@TrafficLight -> @TrafficLight)
+  requires(true)
+  ensures(true)
+  effects(pure)
+{
+  match @TrafficLight.0 {
+    Red -> Green,
+    Yellow -> Red,
+    Green -> Yellow
+  }
+}

@@ -1,0 +1,15 @@
+type Shape union {
+	Circle float
+	Rect struct {
+		width float
+		height float
+	}
+}
+
+def Area(shape Shape) (res float) {
+	---
+	:shape -> match {
+		Shape::Circle -> (3.141592653589793 * :data * :data)
+		Shape::Rect -> (:data.width * :data.height)
+	} -> :res
+}

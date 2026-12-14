@@ -1,0 +1,16 @@
+type TrafficLight =
+  | Red
+  | Yellow
+  | Green
+
+fn next_light(light : TrafficLight) : TrafficLight =
+  match light of
+    Red => Green
+    Yellow => Red
+    Green => Yellow
+
+fn main() : Unit =
+  match next_light(Red) of
+    Green => println("green")
+    Yellow => println("yellow")
+    Red => println("red")

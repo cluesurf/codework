@@ -1,0 +1,17 @@
+effect Log
+  fn log(msg : String) : Unit
+
+fn apply_twice(f : a -> a / e, x : a) : a / e =
+  f(f(x))
+
+fn log_inc(n : Int) : Int / {Log} =
+  log("step")
+  n + 1
+
+fn main() : Unit =
+  let pure_res : Int / {} = apply_twice(fn(n) = n + 1, 5)
+  let eff_res =
+    handle apply_twice(log_inc, 5) with
+      | log(_) resume k => k(())
+      | return r => r
+  println("{show_int(pure_res)}, {show_int(eff_res)}")

@@ -1,0 +1,15 @@
+Begin
+   Integer ProbeCount;
+   Boolean Procedure SafeDivides(Divisor, Dividend); Integer Divisor, Dividend;
+      SafeDivides := (Divisor <> 0) And Then (Mod(Dividend, Divisor) = 0);
+
+   Boolean Procedure ProbeSideEffect;
+   Begin
+      ProbeCount := ProbeCount + 1;
+      ProbeSideEffect := True;
+   End;
+
+   Boolean Ok;
+   Ok := SafeDivides(0, 10) Or (True Or Else ProbeSideEffect);
+   OutInt(ProbeCount, 0); OutImage;
+End;

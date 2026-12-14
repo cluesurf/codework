@@ -1,0 +1,10 @@
+module Parsers exposing (parseBoth)
+
+import JsonParser as Json
+import TomlParser as Toml
+
+parseBoth : String -> String -> { json : Json.Value, toml : Toml.Value }
+parseBoth jsonText tomlText =
+    { json = Json.parse jsonText
+    , toml = Toml.parse tomlText
+    }

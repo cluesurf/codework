@@ -1,0 +1,18 @@
+namespace Demo.FirstClass
+
+private function addOne(x: Int): Int
+    return x + 1
+end
+
+private function square(x: Int): Int
+    return x * x
+end
+
+public function runPipeline(): Int
+    local ops: Array<(Int) -> Int> = [addOne, square]
+    local value = 3
+    for op in ops do
+        value = op(value)
+    end
+    return value
+end

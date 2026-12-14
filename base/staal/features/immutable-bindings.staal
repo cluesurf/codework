@@ -1,0 +1,12 @@
+// Constants and function parameters reject reassignment at check time
+const PORT: Int = 8080
+
+fn next_port(port: Int) -> Int {
+    let next = port + 1
+    // `set port = 9090` is rejected by `staalc check`
+    return next
+}
+
+fn main() -> Int {
+    return next_port(PORT)
+}

@@ -1,0 +1,6 @@
+my $count = 2;
+my @scores = (10, 20);
+my %meta = (active => 1);
+
+my $total = $count + scalar(@scores);
+say $total; # 4

@@ -1,0 +1,11 @@
+module collections.first;
+
+@id("collections.first_i64")
+fn first_i64(items: borrow Vec<i64>, fallback: i64) -> i64 {
+    if items.len() == 0 { fallback } else { items[0] }
+}
+
+@id("collections.first_string")
+fn first_string(items: borrow Vec<String>, fallback: String) -> String {
+    if items.len() == 0 { fallback } else { items[0] }
+}

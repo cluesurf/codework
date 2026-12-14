@@ -1,0 +1,5 @@
+module Arrays
+  func InspectPrimes public () -> (int, int, int)
+    !
+    let primes = [2, 3, 5, 7, 11]
+    return (primes.Length, primes[0], primes[primes.Length - 1])

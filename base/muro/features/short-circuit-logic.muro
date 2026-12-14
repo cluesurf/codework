@@ -1,0 +1,8 @@
+def safe-divides : run (divisor : Int) -> (dividend : Int) -> Bool :=
+  fun (divisor : Int) (dividend : Int) =>
+    divisor != 0 && (dividend % divisor == 0)
+
+def check-short-circuit : run (Bool, Bool) :=
+  let zero-safe : Bool := safe-divides 0 10
+  let skipped-rhs : Bool := true || safe-divides 0 10
+  (zero-safe, skipped-rhs)

@@ -1,0 +1,16 @@
+fn score_status(score: int) -> str {
+    let status: str
+    if score >= 50 {
+        status = "high"
+    } else {
+        status = "low"
+    }
+    # Omitting the else branch is rejected before reading status
+    return status
+}
+
+fn main() -> int uses IO {
+    println(score_status(72))
+    println(score_status(35))
+    return 0
+}

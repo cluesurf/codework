@@ -1,0 +1,17 @@
+package main
+
+import "std/task"
+
+func sum(xs []int) int {
+    mut total := 0
+    for x in xs { total += x }
+    return total
+}
+
+func main() int {
+    shared := []int{2, 4, 6}
+    // Immutable values are safely shared across tasks; capturing mut across tasks fails to compile
+    results, _ := task.Map([]int{1, 2}, (_) => sum(shared))
+    println("${results}") // [12, 12]
+    return 0
+}

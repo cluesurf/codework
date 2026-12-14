@@ -1,0 +1,15 @@
+grammar;
+
+pub UnlessDemo: i32 = {
+    "unless" => {
+        macro_rules! unless {
+            ($cond:expr, $body:expr) => {
+                if !$cond { $body; }
+            };
+        }
+        let mut total = 0;
+        unless!(false, total = 99);
+        unless!(true, total = 0);
+        total
+    },
+};

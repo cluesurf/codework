@@ -1,0 +1,10 @@
+module inference version "1.0.0";
+
+function sumDoubled() returns Int {
+    let numbers = [1, 2, 3];
+    let mutable total = 0;
+    for item in numbers {
+        total = total + item * 2;
+    }
+    return total;
+}

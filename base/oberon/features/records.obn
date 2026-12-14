@@ -1,0 +1,19 @@
+MODULE BookRecords;
+IMPORT Out;
+TYPE
+  Book = RECORD
+    title: ARRAY 32 OF CHAR;
+    pages: INTEGER
+  END;
+
+PROCEDURE PrintSummary(b: Book);
+BEGIN
+  Out.String(b.title); Out.String(" (");
+  Out.Int(b.pages, 0); Out.String(" pages)"); Out.Ln
+END PrintSummary;
+
+VAR sicp: Book;
+BEGIN
+  sicp.title := "SICP"; sicp.pages := 657;
+  PrintSummary(sicp)
+END BookRecords.

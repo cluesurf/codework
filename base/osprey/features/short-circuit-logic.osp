@@ -1,0 +1,20 @@
+effect Probe {
+    tick: fn() -> bool
+}
+
+fn safeDivides(divisor: int, dividend: int) -> bool =
+    divisor != 0 && (dividend % divisor == 0)
+
+fn probeSideEffect() -> bool = perform Probe.tick()
+
+test("short-circuit skips right operand", fn() => {
+    let (ok, probes) = handle Probe with count = 0 {
+        tick => (true, count + 1)
+    } in {
+        let divResult = safeDivides(0, 10)
+        let orResult = true || probeSideEffect()
+        (!divResult && orResult, count)
+    }
+    expect(ok, true)
+    expect(probes, 0)
+})

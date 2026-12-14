@@ -1,0 +1,18 @@
+component MultiInheritDemo
+export Executable
+
+trait Printable
+  printLabel(): String = "label"
+end
+
+trait Serializable
+  toBytes(): List[\ZZ32\] = <| 1, 2 |>
+end
+
+object Document(name: String) extends { Printable, Serializable } end
+
+run() = do
+  doc = Document("spec")
+  println(doc.printLabel() " " doc.toBytes())
+end
+end

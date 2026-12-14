@@ -1,0 +1,5 @@
+let pure squareSum (a: int) (b: int): int =
+  # Calling print or mutating external state here fails static effect checking
+  a * a + b * b
+
+print (squareSum 3 4)

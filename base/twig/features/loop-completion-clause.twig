@@ -1,0 +1,10 @@
+{% macro find_divisor(nums, d) %}
+  {%- for n in nums|filter(v => v % d == 0)|slice(0, 1) -%}
+    {{- n -}}
+  {%- else -%}
+    none
+  {%- endfor -%}
+{% endmacro %}
+
+{{ _self.find_divisor([3, 5, 7], 2) }}
+{{ _self.find_divisor([], 2) }}

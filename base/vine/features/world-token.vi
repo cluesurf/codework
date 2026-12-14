@@ -1,0 +1,10 @@
+pub fn write_line(text: String, world0: IO) -> IO {
+  let world = world0;
+  world.println(text);
+  world
+}
+
+pub fn greet_world(world0: IO) -> IO {
+  let world1 = write_line("hello", world0);
+  world1
+}

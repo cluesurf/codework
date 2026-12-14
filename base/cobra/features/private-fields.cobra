@@ -1,0 +1,13 @@
+class SecretCounter
+    var _count as int is private = 0
+
+    def next as int
+        _count += 1
+        return _count
+
+class CounterClient
+    test
+        counter = SecretCounter()
+        assert counter.next == 1
+        assert counter.next == 2
+        # Direct external access to counter._count is rejected at compile time

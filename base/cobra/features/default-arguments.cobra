@@ -1,0 +1,7 @@
+class Greeter
+    def greet(name as String, punctuation as String = '!') as String is shared
+        return 'Hello, [name][punctuation]'
+
+    test
+        assert .greet('Ada') == 'Hello, Ada!'
+        assert .greet('Ada', '?') == 'Hello, Ada?'

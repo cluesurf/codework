@@ -1,0 +1,14 @@
+def findCity(code: String): Option[String] = code match {
+  case "BKY" => Some("Berkeley")
+  case _ => None()
+}
+
+def cityOrUnknown(code: String): String = findCity(code) match {
+  case Some(city) => city
+  case None() => "unknown"
+}
+
+def main() = {
+  println(cityOrUnknown("BKY"))
+  println(cityOrUnknown("ZZZ"))
+}

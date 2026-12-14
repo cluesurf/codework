@@ -1,0 +1,9 @@
+fn apply_twice(transform: fn(Int) -> Int, value: Int) -> Int {
+    return transform(transform(value))
+}
+
+fn main() -> Int {
+    return apply_twice(fn(x: Int) -> Int {
+        return x + 3
+    }, 4)
+}

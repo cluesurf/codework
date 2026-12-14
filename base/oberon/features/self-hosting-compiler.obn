@@ -1,0 +1,19 @@
+(* Self-hosting Project Oberon compiler bootstrap: ORP compiles itself *)
+MODULE Bootstrap;
+IMPORT ORP, Files, Out;
+
+PROCEDURE EqualFiles(a, b: ARRAY OF CHAR): BOOLEAN;
+VAR fa, fb: Files.File; ra, rb: Files.Rider; ba, bb: BYTE;
+BEGIN
+  fa := Files.Old(a); fb := Files.Old(b);
+  IF (fa = NIL) OR (fb = NIL) OR (Files.Length(fa) # Files.Length(fb)) THEN RETURN FALSE END;
+  Files.Set(ra, fa, 0); Files.Set(rb, fb, 0);
+  Files.ReadByte(ra, ba); Files.ReadByte(rb, bb);
+  WHILE ~ra.eof & (ba = bb) DO Files.ReadByte(ra, ba); Files.ReadByte(rb, bb) END;
+  RETURN ra.eof
+END EqualFiles;
+
+BEGIN
+  ORP.Compile;
+  IF EqualFiles("ORP.stage2.rsc", "ORP.stage3.rsc") THEN Out.String("fixpoint ok"); Out.Ln END
+END Bootstrap.

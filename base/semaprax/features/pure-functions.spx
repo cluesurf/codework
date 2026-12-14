@@ -1,0 +1,7 @@
+module math.pure;
+
+// Empty `uses` clause guarantees zero console I/O or global mutation.
+@id("math.square_sum")
+fn square_sum(a: i64, b: i64) -> i64 {
+    a * a + b * b
+}

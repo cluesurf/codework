@@ -1,0 +1,4 @@
+// dawn.toml: [package] name = "greet-cli", [[bin]] name = "greet-cli", path = "src/main.dawn"
+// Build with: dawn build
+pub fn main() -> Unit !io =
+  println("greet-cli ready")

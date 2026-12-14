@@ -1,0 +1,13 @@
+import "std/io"
+
+func makeAdder(step int) func(int) int {
+    return func(x int) int {
+        return x + step
+    }
+}
+
+func main() !int {
+    addFive := makeAdder(5)
+    try io.Printf("{}\n", addFive(7))
+    return 0
+}

@@ -1,0 +1,19 @@
+type Address = { street : String, zip_code : String }
+type Company = { name : String, address : Address }
+type Lens(s, a) = Lens(s -> a, (a, s) -> s)
+
+fn compose_lens(outer : Lens(s, t), inner : Lens(t, a)) : Lens(s, a) =
+  match (outer, inner) of
+    (Lens(get_o, set_o), Lens(get_i, set_i)) =>
+      Lens(fn(s) = get_i(get_o(s)), fn(a, s) = set_o(set_i(a, get_o(s)), s))
+
+fn view(Lens(getter, _) : Lens(s, a), target : s) : a = getter(target)
+fn set(Lens(_, setter) : Lens(s, a), value : a, target : s) : s = setter(value, target)
+
+fn main() : Unit =
+  let addr_lens = Lens(fn(c : Company) = c.address, fn(a, c) = { c with address = a })
+  let zip_lens = Lens(fn(a : Address) = a.zip_code, fn(z, a) = { a with zip_code = z })
+  let company_address_zip = compose_lens(addr_lens, zip_lens)
+  let order = Company { name = "Acme", address = Address { street = "Center", zip_code = "94704" } }
+  let updated = set(company_address_zip, "94720", order)
+  println("{view(company_address_zip, order)} -> {view(company_address_zip, updated)}")

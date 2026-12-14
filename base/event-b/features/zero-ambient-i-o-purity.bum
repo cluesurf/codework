@@ -1,0 +1,9 @@
+CONTEXT PureNormalize
+CONSTANTS normalize_name
+AXIOMS
+  axm1: normalize_name ∈ STRING → STRING
+  axm2: normalize_name(" Ada ") = "Ada"
+THEOREMS
+  // Event-B contexts are purely mathematical with no clock or filesystem I/O
+  thm1: ∀ s · s ∈ STRING ⇒ normalize_name(s) = normalize_name(s)
+END

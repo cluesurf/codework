@@ -1,0 +1,11 @@
+func addOne(x: i32) => i32 { return x + 1 }
+func square(x: i32) => i32 { return x * x }
+
+func main {
+    ops := []func(i32) => i32{addOne, square}
+    value := 3
+    for _, op := range ops {
+        value = op(value)
+    }
+    println(value)
+}

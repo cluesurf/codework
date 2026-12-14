@@ -1,0 +1,13 @@
+module pipeline {
+    fn add_one(x: i64) -> i64 { return x + 1 }
+    fn square(x: i64) -> i64 { return x * x }
+
+    pub fn apply_sequence() -> i64 {
+        let ops: Vec<fn(i64) -> i64> = [add_one, square]
+        var value: i64 = 3
+        for op in ops {
+            value = op(value)
+        }
+        return value
+    }
+}

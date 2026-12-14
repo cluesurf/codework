@@ -1,0 +1,11 @@
+fn sum_doubled() {
+  let numbers = [1, 2, 3]
+  let total = 0
+  for value in numbers {
+    let doubled = value * 2
+    total = total + doubled
+  }
+  total
+}
+
+print(sum_doubled())

@@ -1,0 +1,11 @@
+**FREE
+dcl-ds ServerOptions qualified template;
+  host varchar(30) inz('localhost');
+  port int(10) inz(8080);
+  tls ind inz(*off);
+end-ds;
+
+dcl-ds opts likeds(ServerOptions) inz(*likeds);
+opts.port = 9000;
+dsply (opts.host + ':' + %char(opts.port) + ' tls=' + %char(opts.tls));
+*inlr = *on;

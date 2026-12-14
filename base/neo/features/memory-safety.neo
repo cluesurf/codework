@@ -1,0 +1,8 @@
+; Shared borrow computes the sum before unique ownership updates the buffer
+fn sumSlice [n] (xs : Arr i64 n) -> i64
+  = sum(i in 0..n) xs[i]
+
+fn sumThenUpdate (xs : unique Arr i64 3) -> (i64, Arr i64 3) =
+  let total = sumSlice(xs) in
+  let updated = set(xs, 0, total) in
+  (total, updated)

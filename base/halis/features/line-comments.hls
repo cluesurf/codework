@@ -1,0 +1,9 @@
+# Double an integer without mutating the input
+fn double_value(n: int) -> int {
+    return n * 2 # multiply by 2 to double n
+}
+
+fn main() -> int uses IO {
+    println(double_value(21).to_str())
+    return 0
+}

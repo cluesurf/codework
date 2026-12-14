@@ -1,0 +1,14 @@
+@use 'sass:list'
+@use 'sass:map'
+
+$count: 2
+$scores: (10, 20)
+$meta: (active: 1)
+
+%meta-badge
+  display: inline-block
+
+.summary
+  @extend %meta-badge
+  --total: #{$count + list.length($scores)}
+  --active: #{map.get($meta, active)}

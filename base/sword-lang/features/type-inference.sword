@@ -1,0 +1,15 @@
+import "std/io"
+
+func sumDoubled() int {
+    numbers := [_]int{1, 2, 3}
+    mut total := 0
+    for n in numbers {
+        total = total + n * 2
+    }
+    return total
+}
+
+func main() !int {
+    try io.Printf("{}\n", sumDoubled())
+    return 0
+}

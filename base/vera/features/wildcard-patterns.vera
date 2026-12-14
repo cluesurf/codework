@@ -1,0 +1,9 @@
+public fn middle(@Tuple<Int, Int, Int> -> @Int)
+  requires(true)
+  ensures(true)
+  effects(pure)
+{
+  match @Tuple<Int, Int, Int>.0 {
+    (_, @Int, _) -> @Int.0
+  }
+}

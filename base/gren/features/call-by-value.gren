@@ -1,0 +1,17 @@
+module CallByValue exposing (addTenLocally, outcome)
+
+addTenLocally : Int -> Int
+addTenLocally amount =
+    let
+        updated = amount + 10
+    in
+    updated
+
+outcome : { returned : Int, originalPrice : Int }
+outcome =
+    let
+        price = 50
+    in
+    { returned = addTenLocally price
+    , originalPrice = price
+    }

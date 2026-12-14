@@ -1,0 +1,20 @@
+MODULE LexicalScope;
+IMPORT Out;
+VAR base: INTEGER;
+
+PROCEDURE AddBase(x: INTEGER): INTEGER;
+BEGIN
+  RETURN x + base
+END AddBase;
+
+PROCEDURE Caller(): INTEGER;
+VAR base: INTEGER;
+BEGIN
+  base := 100;
+  RETURN AddBase(5)
+END Caller;
+
+BEGIN
+  base := 10;
+  Out.Int(Caller(), 0); Out.Ln
+END LexicalScope.

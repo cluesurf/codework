@@ -1,0 +1,6 @@
+let $pow2 := fold-left(1 to 100, xs:integer(1), function($acc, $i) { $acc * 2 }),
+    $fact30 := fold-left(1 to 30, xs:integer(1), function($acc, $n) { $acc * $n })
+return map {
+  'twoPow100': $pow2,
+  'fact30': $fact30
+}

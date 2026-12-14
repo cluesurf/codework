@@ -1,0 +1,7 @@
+module PureMath
+
+// Empty effect set guarantees referential transparency.
+// Calling `print_str` or mutating global state here fails static effect checking.
+fn square_sum(a: i64, b: i64) -> i64 {
+    a * a + b * b
+}

@@ -1,0 +1,8 @@
+fn makeAdder(step: int) -> fn(int) -> int {
+  |x: int| x + step
+}
+
+fn demo() -> int {
+  let addFive = makeAdder(5)
+  addFive(7)
+}

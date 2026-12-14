@@ -1,0 +1,7 @@
+// Built via Cargo (`cargo build`) for package "hello-demo" with `lalrpop::process_root()`
+// in build.rs generating this parser module directly into OUT_DIR.
+grammar;
+
+pub HelloDemo: &'static str = {
+    "hello-demo" => "hello-demo ready",
+};

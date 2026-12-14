@@ -1,0 +1,6 @@
+{% macro connect(host, port, tls) %}
+  {%- set scheme = tls ? 'https' : 'http' -%}
+  {{- scheme ~ '://' ~ host ~ ':' ~ port -}}
+{% endmacro %}
+
+{{ _self.connect(tls=true, port=443, host='example.com') }}

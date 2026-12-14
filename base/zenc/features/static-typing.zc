@@ -1,0 +1,9 @@
+fn line_total(unit_price: int, quantity: int) -> int {
+    return unit_price * quantity;
+}
+
+test "static signatures verify integer multiplication" {
+    let total: int = line_total(15, 3);
+    // line_total("15", 3); // Compile-time type error
+    expect(total == 45, "15 * 3 equals 45");
+}

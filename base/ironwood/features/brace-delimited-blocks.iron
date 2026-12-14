@@ -1,0 +1,17 @@
+package demo;
+
+public class Bounds {
+    public static int clamp(int value, int low, int high) {
+        if (value < low) {
+            return low;
+        }
+        if (value > high) {
+            return high;
+        }
+        return value;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(clamp(15, 0, 10)); // 10
+    }
+}

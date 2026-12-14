@@ -1,0 +1,14 @@
+fn halvings(n: int) -> int {
+  let mut cur: int = n
+  let mut steps: int = 0
+  while (> cur 1) {
+    set cur (/ cur 2)
+    set steps (+ steps 1)
+  }
+  return steps
+}
+
+shadow halvings {
+  assert (== (halvings 1) 0)
+  assert (== (halvings 16) 4)
+}

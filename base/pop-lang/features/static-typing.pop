@@ -1,0 +1,10 @@
+namespace Demo.Pricing
+
+public function lineTotal(unitPrice: Int, quantity: Int): Int
+    return unitPrice * quantity
+end
+
+public function main(): Int
+    -- lineTotal("15", 3) is rejected by static type checking
+    return lineTotal(15, 3)
+end

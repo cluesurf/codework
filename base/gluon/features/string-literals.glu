@@ -1,0 +1,5 @@
+let string = import! std.string
+
+let greeting = "Hello, \"world\"\n"
+let ends_with_newline = string.ends_with greeting "\n"
+(greeting, ends_with_newline)

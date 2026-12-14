@@ -1,0 +1,9 @@
+func main {
+    nums := []i32{10, 20, 30, 40, 50}
+    middle := nums[1:4]
+    total := 0
+    for _, n := range middle {
+        total += n
+    }
+    println(total)
+}

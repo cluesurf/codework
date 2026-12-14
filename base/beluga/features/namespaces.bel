@@ -1,0 +1,15 @@
+LF cell : type = | item : cell;
+LF row : type = | csv_row : cell -> row | tsv_row : cell -> row;
+
+module Csv = struct
+  rec format : [ |- cell] -> [ |- row] =
+  fn x => let [ |- X] = x in [ |- csv_row X];
+end;
+
+module Tsv = struct
+  rec format : [ |- cell] -> [ |- row] =
+  fn x => let [ |- X] = x in [ |- tsv_row X];
+end;
+
+rec formatted : [ |- row] * [ |- row] =
+  (Csv.format [ |- item], Tsv.format [ |- item]);

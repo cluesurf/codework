@@ -1,0 +1,11 @@
+fn main() -> int uses IO {
+    let base: int = 10
+    let next: int = base + 5
+    # base = 20 is rejected because bindings are immutable by default
+    let mut counter: int = 0
+    counter = counter + 1
+    counter = counter + 1
+    println(next.to_str())
+    println(counter.to_str())
+    return 0
+}

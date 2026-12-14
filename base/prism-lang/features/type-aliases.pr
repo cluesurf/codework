@@ -1,0 +1,9 @@
+type Point2D = (Float, Float)
+
+fn manhattan(p : Point2D) : Float =
+  match p of
+    (x, y) => x + y
+
+fn main() : Unit =
+  let plain : (Float, Float) = (3.0, 4.0)
+  println(show_float(manhattan(plain)))

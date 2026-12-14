@@ -1,0 +1,9 @@
+module net.port;
+
+@id("net.next_port")
+fn next_port() -> i64 {
+    let port: i64 = 8080;
+    let next_port = port + 1;
+    // Reassigning `port = 9090;` is rejected at compile time.
+    next_port
+}

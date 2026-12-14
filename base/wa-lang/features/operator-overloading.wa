@@ -1,0 +1,14 @@
+#wa:operator + Vec2_add
+type Vec2 struct {
+    X: i32
+    Y: i32
+}
+
+func Vec2_add(a: Vec2, b: Vec2) => Vec2 {
+    return Vec2{X: a.X + b.X, Y: a.Y + b.Y}
+}
+
+func main {
+    sum := Vec2{X: 1, Y: 2} + Vec2{X: 3, Y: 4}
+    println(sum.X, sum.Y)
+}

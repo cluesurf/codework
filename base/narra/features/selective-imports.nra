@@ -1,0 +1,8 @@
+import { min, max } from "stats"
+
+export function bounds(): (int, int) {
+  const low = min(3, 7)
+  const high = max(3, 7)
+  // abs(-3) is a compile-time unbound-name error because abs was not imported
+  return (low, high)
+}

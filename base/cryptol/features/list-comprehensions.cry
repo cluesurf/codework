@@ -1,0 +1,4 @@
+module Comprehensions where
+
+evenSquares : [5]Integer
+evenSquares = [ x * x | x <- [2, 4 .. 10] ]

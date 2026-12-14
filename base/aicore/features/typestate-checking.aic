@@ -1,0 +1,17 @@
+module types.typestate;
+
+struct Open {}
+struct Closed {}
+struct Socket[S] { descriptor: Int }
+
+fn open_socket(descriptor: Int) -> Socket[Open] { Socket { descriptor: descriptor } }
+fn read(socket: &Socket[Open]) -> String { "ok" }
+fn close(socket: Socket[Open]) -> Socket[Closed] { Socket { descriptor: socket.descriptor } }
+
+fn main() -> Int {
+    let socket = open_socket(3);
+    let reply = read(&socket);
+    let closed = close(socket);
+    // read(&closed); // compile error: expected Socket[Open], found Socket[Closed]
+    if reply == "ok" { 0 } else { 1 }
+}

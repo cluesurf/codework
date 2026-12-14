@@ -1,0 +1,8 @@
+; Uniform parenthesized S-expressions for definitions, branches, and calls
+(defn factorial [n]
+  (if (<= n 1)
+    1
+    (* n (factorial (- n 1)))))
+
+(defn main []
+  (IO.println &(Int.str (factorial 5)))) ; 120

@@ -1,0 +1,9 @@
+# No uses clause means no Clock, Fs, Net, or IO primitive is accessible
+fn normalize_name(s: str) -> str {
+    return str_trim(s)
+}
+
+fn main() -> int uses IO {
+    println(normalize_name(" Ada "))
+    return 0
+}

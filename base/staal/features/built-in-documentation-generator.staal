@@ -1,0 +1,5 @@
+// Computes the gross amount in minor units by adding a percentage tax rate.
+// Generate API Markdown with: staalc doc pricing.staal -o pricing.md
+pub fn add_tax(price: Int, rate_percent: Int) -> Int {
+    return price + price * rate_percent / 100
+}

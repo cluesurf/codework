@@ -1,0 +1,11 @@
+fn display_name(nickname) -> String {
+  if nickname == null {
+    "guest"
+  } else {
+    nickname
+  }
+}
+
+let nickname = null
+print(display_name(nickname))
+print(display_name("Ada"))

@@ -1,0 +1,6 @@
+{% macro with_banner(title) -%}
+  [{{ caller(title | upper) }}]
+{%- endmacro %}
+{% call(heading) with_banner("alert") -%}
+  {{ heading }}
+{%- endcall %}

@@ -1,0 +1,16 @@
+var probeCount: i32 = 0
+
+func safeDivides(divisor: i32, dividend: i32) => bool {
+    return divisor != 0 && (dividend % divisor == 0)
+}
+
+func probeSideEffect() => bool {
+    probeCount += 1
+    return true
+}
+
+func main {
+    ok := safeDivides(0, 10)
+    skipped := true || probeSideEffect()
+    println(ok, skipped, probeCount)
+}

@@ -1,0 +1,12 @@
+*A author_year
+author_year == <"Ada", 1843>
+
+*A author_name
+author_name == fst(author_year)
+
+*A author_born
+author_born == snd(author_year)
+
+*T author_year_wf
+⊢ author_year ∈ Tok × ℤ
+BY Auto

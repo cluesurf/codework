@@ -1,0 +1,8 @@
+fmod SCORE-MAP is
+  protecting MAP{String, Int} .
+  ops scores updated : -> Map{String, Int} .
+  eq scores = ("ada" |-> 95, "lin" |-> 88, "sam" |-> 91) .
+  eq updated = insert("lin", 92, scores) .
+endfm
+
+red updated["lin"] .

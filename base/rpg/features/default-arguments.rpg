@@ -1,0 +1,16 @@
+**FREE
+dsply (greet('Ada'));
+dsply (greet('Ada': '?'));
+*inlr = *on;
+
+dcl-proc greet;
+  dcl-pi *n varchar(40);
+    name varchar(30) const;
+    punctuation char(1) const options(*nopass);
+  end-pi;
+  dcl-s mark char(1) inz('!');
+  if %parms() >= 2;
+    mark = punctuation;
+  endif;
+  return 'Hello, ' + name + mark;
+end-proc;

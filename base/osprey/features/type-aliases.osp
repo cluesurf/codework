@@ -1,0 +1,11 @@
+type Point2D = (float, float)
+
+fn manhattan(p: Point2D) -> float {
+    let (x, y) = p
+    abs(x) + abs(y)
+}
+
+test("alias is interchangeable with underlying tuple", fn() => {
+    let raw = (3.0, 4.0)
+    expect(manhattan(raw), 7.0)
+})

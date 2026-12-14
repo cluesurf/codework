@@ -1,0 +1,11 @@
+extern "C" {
+    fn abs(value: i32) -> i32
+}
+
+fn main() -> int uses IO {
+    let a: i32 = abs(-42)
+    let b: i32 = abs(17)
+    println(a.to_str())
+    println(b.to_str())
+    return 0
+}

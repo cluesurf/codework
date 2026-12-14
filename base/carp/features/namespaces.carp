@@ -1,0 +1,10 @@
+; defmodule namespaces isolate identically named functions cleanly
+(defmodule Csv
+  (defn format [x] (fmt "%s," x)))
+
+(defmodule Tsv
+  (defn format [x] (fmt "%s\t" x)))
+
+(defn main []
+  (IO.println &(Csv.format "ada"))
+  (IO.println &(Tsv.format "ada")))

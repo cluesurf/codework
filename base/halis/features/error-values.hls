@@ -1,0 +1,21 @@
+import "std.result"
+
+fn div_checked(a: int, divisor: int) -> Result[int, str] {
+    if divisor == 0 {
+        return Result.Err("#DIV/0!")
+    }
+    return Result.Ok(a / divisor)
+}
+
+fn eval_formula(divisor: int) -> Result[int, str] {
+    let quotient: int = div_checked(10, divisor)?
+    return Result.Ok(quotient + 5)
+}
+
+fn main() -> int uses IO {
+    let ok_val: Result[int, str] = eval_formula(5)
+    let err_val: Result[int, str] = eval_formula(0)
+    println(result_unwrap_or(ok_val, -1).to_str())
+    println(result_is_ok(err_val).to_str())
+    return 0
+}

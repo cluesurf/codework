@@ -1,0 +1,10 @@
+func formatId(id: int | string): string {
+  if id is int {
+    "#${id}"
+  } else {
+    "@${id}"
+  }
+}
+
+println(formatId(42))    // #42
+println(formatId("ada")) // @ada

@@ -1,0 +1,6 @@
+# Compile the same source to C11 native or WebAssembly via --target=c / --target=wasm
+sub greet($name) {
+    return "Hello, " ~ $name ~ "!";
+}
+
+say greet("Ada");

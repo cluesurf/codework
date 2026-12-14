@@ -1,0 +1,12 @@
+module zeroAmbientIo.
+
+-- Cedille has no ambient clock, filesystem, or environment primitives.
+data RawName : ★ = paddedAda : RawName | plainAda : RawName.
+
+normalize_name : RawName ➔ RawName
+  = λ s . μ' s {
+    | paddedAda => plainAda
+    | plainAda => plainAda
+    }.
+
+check : { normalize_name paddedAda ≃ plainAda } = β.

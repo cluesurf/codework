@@ -1,0 +1,16 @@
+# First-class error value propagates cleanly through surrounding arithmetic
+enum CalcResult
+  Value(Int64)
+  Error(String)
+end
+
+def safe_div(a: Int64, b: Int64) -> CalcResult
+  b == 0 ? CalcResult::Error("#DIV/0!") : CalcResult::Value(a / b)
+end
+
+def eval_formula(divisor: Int64) -> CalcResult
+  case safe_div(10, divisor)
+  when CalcResult::Value(q) then CalcResult::Value(q + 5)
+  when CalcResult::Error(e) then CalcResult::Error(e)
+  end
+end

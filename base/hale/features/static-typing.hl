@@ -1,0 +1,10 @@
+fn lineTotal(unitPrice: Int, quantity: Int) -> Int {
+    return unitPrice * quantity;
+}
+
+fn main() {
+    let total: Int = lineTotal(15, 3);
+    // Compile error: mismatched argument type String for Int
+    // let bad: Int = lineTotal("15", 3);
+    println(to_string(total)); // 45
+}

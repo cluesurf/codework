@@ -1,0 +1,9 @@
+@no_syscall @deterministic
+fn squareSum(a: Int, b: Int) -> Int {
+    // Compile error inside pure function: println("log") or global mutation
+    return a * a + b * b;
+}
+
+fn main() {
+    println(to_string(squareSum(3, 4))); // 25
+}

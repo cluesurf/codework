@@ -1,0 +1,6 @@
+class EvenSquares
+    def compute as List<of int> is shared
+        return for x in 1 : 11 where x % 2 == 0 get x * x
+
+    test
+        assert .compute == [4, 16, 36, 64, 100]

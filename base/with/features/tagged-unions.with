@@ -1,0 +1,8 @@
+enum Shape:
+    Circle(f64)
+    Rect(f64, f64)
+
+fn area(shape: Shape) -> f64:
+    match shape:
+        Shape.Circle(radius) => 3.14159265 * radius * radius
+        Shape.Rect(width, height) => width * height

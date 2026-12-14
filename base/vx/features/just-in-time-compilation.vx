@@ -1,0 +1,17 @@
+// Run immediately via the built-in LLVM JIT:
+// vxc sum.vx
+
+fn sum_step(n: i64) -> i64 {
+  let mut total: i64 = 0;
+  let mut i: i64 = 1;
+  while i <= n {
+    total += i;
+    i += 1;
+  }
+  return total;
+}
+
+fn main() -> i32 {
+  print(sum_step(100000)); // 5000050000
+  return 0;
+}

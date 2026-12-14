@@ -1,0 +1,5 @@
+my $greeting = "Hello, \"world\"\n";
+my $ends_with_newline = substr($greeting, -1) eq "\n";
+
+say length($greeting);
+say $ends_with_newline;

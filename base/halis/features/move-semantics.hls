@@ -1,0 +1,11 @@
+fn consume(text: str) -> int {
+    return text.len()
+}
+
+fn main() -> int uses IO {
+    let buffer: str = "owned-heap-buffer"
+    let length: int = consume(buffer)
+    # println(buffer) is rejected statically after ownership moves
+    println(length.to_str())
+    return 0
+}

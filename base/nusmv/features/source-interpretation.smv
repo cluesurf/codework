@@ -1,0 +1,7 @@
+-- Run directly without compilation: NuSMV hello.smv
+MODULE main
+FROZENVAR
+  message : {Hello_Ada};
+INIT
+  message = Hello_Ada;
+INVARSPEC message = Hello_Ada

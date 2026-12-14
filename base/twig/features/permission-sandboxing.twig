@@ -1,0 +1,4 @@
+{# Twig SecurityPolicy permits only approved tags, filters, and properties #}
+{% sandbox %}
+  {% include 'untrusted_widget.html.twig' with { config: configData } only %}
+{% endsandbox %}

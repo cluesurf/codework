@@ -1,0 +1,16 @@
+LF nat : type =
+  | z : nat
+  | s : nat -> nat;
+
+inductive Parity : ctype =
+  | Even : Parity
+  | Odd : Parity;
+
+rec parity_label : [ |- nat] -> Parity =
+/ total n (parity_label n) /
+fn n =>
+  let label = case n of
+    | [ |- z] => Even
+    | [ |- s z] => Odd
+    | [ |- s (s N)] => parity_label [ |- N]
+  in label;

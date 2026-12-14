@@ -1,0 +1,10 @@
+module WildcardPattern exposing (Triple(..), middle)
+
+type Triple a b c
+    = Triple a b c
+
+middle : Triple a b c -> b
+middle triple =
+    when triple is
+        Triple _ y _ ->
+            y

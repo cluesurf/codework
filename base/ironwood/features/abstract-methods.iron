@@ -1,0 +1,21 @@
+package demo;
+
+abstract class Shape {
+    public abstract double area();
+    public String summary() { return "area=" + area(); }
+}
+
+public class Rectangle extends Shape {
+    private final double width;
+    private final double height;
+    public Rectangle(double width, double height) {
+        this.width = width;
+        this.height = height;
+    }
+    @Override public double area() { return width * height; }
+
+    public static void main(String[] args) {
+        System.out.println(new Rectangle(4.0, 5.0).summary()); // area=20.0
+        // new Shape(); // compile error: Shape is abstract
+    }
+}

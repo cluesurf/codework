@@ -1,0 +1,17 @@
+module greetings {
+    interface Greeter {
+        fn greet(name: Text) -> Text
+    }
+
+    struct FriendlyGreeter {}
+
+    impl Greeter for FriendlyGreeter {
+        fn greet(name: Text) -> Text {
+            return "Hello, " + name + "!"
+        }
+    }
+
+    pub fn welcome(greeter: Greeter) -> Text {
+        return greeter.greet("Ada")
+    }
+}

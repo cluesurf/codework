@@ -1,0 +1,19 @@
+fn line_total(unit_price: Int, quantity: Int) -> Int
+  intent "Compute the line total from unit price and quantity"
+  requires unit_price >= 0 && quantity >= 0
+  ensures result == unit_price * quantity
+  effects none
+{
+  return unit_price * quantity;
+}
+
+fn main() -> Int
+  intent "Verify static type checking on integer multiplication"
+  requires none
+  ensures result == 45
+  effects none
+{
+  let total: Int = line_total(15, 3);
+  // line_total("15", 3) is rejected at compile time
+  return total;
+}

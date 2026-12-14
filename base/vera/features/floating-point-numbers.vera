@@ -1,0 +1,17 @@
+public fn circle_area(@Float64 -> @Float64)
+  requires(@Float64.0 >= 0.0)
+  ensures(true)
+  effects(pure)
+{
+  3.141592653589793 * @Float64.0 * @Float64.0
+}
+
+public fn ieee_check(@Unit -> @Tuple<Float64, Float64, Bool>)
+  requires(true)
+  ensures(true)
+  effects(pure)
+{
+  let @Float64 = 1.0 / 0.0;
+  let @Float64 = 0.0 / 0.0;
+  (circle_area(2.5), @Float64.1, @Float64.0 != @Float64.0)
+}

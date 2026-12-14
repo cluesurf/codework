@@ -1,0 +1,15 @@
+fn halvings(start: int) -> int {
+    let mut n: int = start
+    let mut count: int = 0
+    while n > 1 {
+        n = n / 2
+        count = count + 1
+    }
+    return count
+}
+
+fn main() -> int uses IO {
+    println(halvings(1).to_str())
+    println(halvings(16).to_str())
+    return 0
+}

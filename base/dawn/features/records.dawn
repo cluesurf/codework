@@ -1,0 +1,12 @@
+pub type Book = {
+  title: String,
+  pages: Int,
+}
+
+pub fn summary(book: Book) -> String =
+  "${book.title} (${book.pages} pages)"
+
+pub fn main() -> Unit !io = {
+  let sicp = Book { title: "SICP", pages: 657 }
+  println(summary(sicp))
+}

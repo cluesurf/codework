@@ -1,0 +1,13 @@
+package main
+
+import "std/strconv"
+
+type InvalidPort error { raw string }
+type OutOfRange error { value int }
+
+func parsePort(text string) (uint16, error?) {
+    value, err := strconv.ParseInt(text)
+    if err != nil { return 0, InvalidPort{raw: text} }
+    if value < 1 || value > 65535 { return 0, OutOfRange{value: value} }
+    return uint16(value), nil
+}

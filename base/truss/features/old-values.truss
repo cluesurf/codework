@@ -1,0 +1,11 @@
+struct Counter {
+    value: Int64
+}
+
+function bump(counter: &mutable Counter, delta: Int64)
+    ensures counter.value == old(counter.value) + delta
+    terminates
+    effects { read(counter), write(counter) }
+{
+    counter.value = counter.value + delta
+}

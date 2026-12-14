@@ -1,0 +1,7 @@
+const port: N32 = 8080;
+
+pub fn next_port() -> N32 {
+  let next = port + 1;
+  // port = 9090 fails to compile because const items are immutable
+  next // 8081
+}

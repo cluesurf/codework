@@ -1,0 +1,17 @@
+package main
+
+func shadowTotal() (int, int) {
+    total := 10
+    mut innerTotal := 0
+    {
+        total := 25
+        innerTotal = total
+    }
+    return innerTotal, total
+}
+
+func main() int {
+    a, b := shadowTotal()
+    println("${a} ${b}") // 25 10
+    return 0
+}

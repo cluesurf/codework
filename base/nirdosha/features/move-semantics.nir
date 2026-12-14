@@ -1,0 +1,10 @@
+fn consume(text: box str) -> i64 effect(pure) {
+    return str_len(text)
+}
+
+fn main() {
+    let message: box str = box "hello"
+    let length: i64 = consume(message)
+    // print(message) fails to compile: ownership moved into consume
+    print(length) // 5
+}

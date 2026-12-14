@@ -1,0 +1,8 @@
+lastElem(<x>) = x
+lastElem(<_> ^ xs) = lastElem(xs)
+
+ends_sum(<>) = 0
+ends_sum(<only>) = only
+ends_sum(<first> ^ rest) = first + lastElem(rest)
+
+results = (ends_sum(<2, 5, 9, 4>), ends_sum(<7>), ends_sum(<>))

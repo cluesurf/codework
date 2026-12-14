@@ -1,0 +1,10 @@
+include <math.h>
+
+fn triangle_hypotenuse(a: f64, b: f64) -> f64 {
+    // Lowers directly to a native C call to hypot(a, b) with zero wrapper overhead
+    return hypot(a, b);
+}
+
+test "direct C hypot call computes 5.0" {
+    expect(triangle_hypotenuse(3.0, 4.0) == 5.0, "3-4-5 right triangle");
+}

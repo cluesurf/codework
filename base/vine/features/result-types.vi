@@ -1,0 +1,15 @@
+pub fn parse_port(text: String) -> Result[N32, String] {
+  match N32::parse(text) {
+    Some(port) {
+      if port >= 1 && port <= 65535 {
+        Ok(port)
+      } else {
+        Err("port out of range")
+      }
+    }
+    None() { Err("invalid integer") }
+  }
+}
+
+let ok = parse_port("8080"); // Ok(8080)
+let err = parse_port("abc"); // Err("invalid integer")

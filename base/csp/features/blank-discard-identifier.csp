@@ -1,0 +1,4 @@
+secondValue :: ((Seq(Char), Int)) -> Int
+secondValue((_, second)) = second
+
+result = secondValue(("ignored", 42))
