@@ -18,8 +18,8 @@ def checkTreesAtDepth (depth iterations : Nat) : Nat := Id.run do
 
 def main (args : List String) : IO Unit := do
   let maxDepth := match args.head? with
-    | some s => s.toNat?.getD 10
-    | none => 10
+    | some s => s.toNat?.getD 14
+    | none => 14
   let minDepth := 4
   let effectiveMax := if maxDepth < minDepth + 2 then minDepth + 2 else maxDepth
   let stretchDepth := effectiveMax + 1

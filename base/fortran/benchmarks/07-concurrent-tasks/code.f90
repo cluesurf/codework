@@ -369,10 +369,13 @@ contains
   end subroutine parse_base_url
 
   subroutine launch_pending()
-    integer :: s, k, fd, fl, rc
+    integer :: s, k, init_state
+    integer(c_int) :: fd, fl, rc, err_no
+    integer(c_int), target :: opt_one
     character(len=512) :: req_str
     character(len=2), parameter :: CRLF = achar(13) // achar(10)
 
+    opt_one = 1_c_int
     do while (active_count < concurrency_limit .and. next_job <= job_count)
       s = 0
       do k = 1, concurrency_limit
@@ -384,7 +387,7 @@ contains
       if (s == 0) exit
 
       fd = c_socket(AF_INET, SOCK_STREAM, 0_c_int)
-      if (fd < 0) then
+      if (fd < 0_c_int) then
         res_count = res_count + 1
         results(res_count)%id = jobs(next_job)%id
         results(res_count)%kind = OUT_TIMEOUT
@@ -393,9 +396,26 @@ contains
         cycle
       end if
 
+      rc = c_setsockopt(fd, SOL_SOCKET, SO_NOSIGPIPE, c_loc(opt_one), 4_c_int)
       fl = c_fcntl(fd, F_GETFL, 0_c_int)
       rc = c_fcntl(fd, F_SETFL, ior(fl, O_NONBLOCK))
       rc = c_connect(fd, c_loc(server_addr), 16_c_int)
+      if (rc == 0_c_int) then
+        init_state = ST_WRITING
+      else
+        err_no = get_errno()
+        if (err_no == EINPROGRESS) then
+          init_state = ST_CONNECTING
+        else
+          rc = c_close(fd)
+          res_count = res_count + 1
+          results(res_count)%id = jobs(next_job)%id
+          results(res_count)%kind = OUT_TIMEOUT
+          results(res_count)%detail = 0_int64
+          next_job = next_job + 1
+          cycle
+        end if
+      end if
 
       req_str = 'GET /job/' // trim(jobs(next_job)%id) // ' HTTP/1.1' // CRLF // &
                 'Host: ' // trim(host_header) // CRLF // &
@@ -404,7 +424,7 @@ contains
       slots(s)%in_use = .true.
       slots(s)%fd = fd
       slots(s)%job_idx = next_job
-      slots(s)%state = ST_WRITING
+      slots(s)%state = init_state
       slots(s)%deadline_ms = now_ms() + jobs(next_job)%timeout_ms
       slots(s)%req = req_str
       slots(s)%req_len = len_trim(req_str)
@@ -435,6 +455,7 @@ contains
   subroutine handle_write(s)
     integer, intent(in) :: s
     integer :: rem, j
+    integer(c_int) :: err_no
     integer(c_size_t) :: sent
 
     rem = slots(s)%req_len - slots(s)%req_sent
@@ -452,6 +473,8 @@ contains
         slots(s)%state = ST_READING
       end if
     else if (sent < 0) then
+      err_no = get_errno()
+      if (err_no == EAGAIN .or. err_no == EWOULDBLOCK .or. err_no == EINTR) return
       call finish_slot(s, OUT_TIMEOUT, 0_int64)
     end if
   end subroutine handle_write
@@ -459,6 +482,7 @@ contains
   subroutine handle_read(s)
     integer, intent(in) :: s
     integer(c_size_t) :: nread
+    integer(c_int) :: err_no
     integer :: j, space_left, to_copy, out_kind
     integer(int64) :: out_detail
 
@@ -474,6 +498,8 @@ contains
       call parse_http(slots(s)%resp(1:slots(s)%resp_len), out_kind, out_detail)
       call finish_slot(s, out_kind, out_detail)
     else
+      err_no = get_errno()
+      if (err_no == EAGAIN .or. err_no == EWOULDBLOCK .or. err_no == EINTR) return
       call finish_slot(s, OUT_TIMEOUT, 0_int64)
     end if
   end subroutine handle_read

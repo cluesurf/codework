@@ -187,6 +187,11 @@ contains
 
   integer function alloc_node(kind)
     integer, intent(in) :: kind
+    if (node_count >= MAX_NODES) then
+      err_code = 'syntax_error'
+      alloc_node = 0
+      return
+    end if
     node_count = node_count + 1
     nodes(node_count)%kind = kind
     nodes(node_count)%num_val = 0.0_real64
@@ -227,10 +232,12 @@ contains
           return
         end if
         idx = alloc_node(NK_NUM)
+        if (idx == 0) return
         nodes(idx)%num_val = v
         return
       else if (is_ident(tok)) then
         idx = alloc_node(NK_VAR)
+        if (idx == 0) return
         nodes(idx)%name = tok
         return
       else
@@ -239,7 +246,11 @@ contains
       end if
     end if
 
-    if (tok_pos > tok_count .or. trim(tokens(tok_pos)) == ')') then
+    if (tok_pos > tok_count) then
+      err_code = 'syntax_error'
+      return
+    end if
+    if (trim(tokens(tok_pos)) == ')') then
       err_code = 'syntax_error'
       return
     end if
@@ -262,12 +273,17 @@ contains
       if (len_trim(err_code) > 0) return
       body_node = parse_expr()
       if (len_trim(err_code) > 0) return
-      if (tok_pos > tok_count .or. trim(tokens(tok_pos)) /= ')') then
+      if (tok_pos > tok_count) then
+        err_code = 'syntax_error'
+        return
+      end if
+      if (trim(tokens(tok_pos)) /= ')') then
         err_code = 'syntax_error'
         return
       end if
       tok_pos = tok_pos + 1
       idx = alloc_node(NK_LET)
+      if (idx == 0) return
       nodes(idx)%name = name_tok
       nodes(idx)%left = val_node
       nodes(idx)%right = body_node
@@ -286,18 +302,29 @@ contains
         return
       end if
       argc_local = 0
-      do while (tok_pos <= tok_count .and. trim(tokens(tok_pos)) /= ')')
+      do
+        if (tok_pos > tok_count) exit
+        if (trim(tokens(tok_pos)) == ')') exit
         a_idx = parse_expr()
         if (len_trim(err_code) > 0) return
+        if (argc_local >= MAX_ARGS) then
+          err_code = 'syntax_error'
+          return
+        end if
         argc_local = argc_local + 1
         local_args(argc_local) = a_idx
       end do
-      if (tok_pos > tok_count .or. trim(tokens(tok_pos)) /= ')') then
+      if (tok_pos > tok_count) then
+        err_code = 'syntax_error'
+        return
+      end if
+      if (trim(tokens(tok_pos)) /= ')') then
         err_code = 'syntax_error'
         return
       end if
       tok_pos = tok_pos + 1
       idx = alloc_node(NK_CALL)
+      if (idx == 0) return
       nodes(idx)%name = name_tok
       nodes(idx)%arg_count = argc_local
       if (argc_local > 0) nodes(idx)%args(1:argc_local) = local_args(1:argc_local)
@@ -307,13 +334,23 @@ contains
     if (trim(head) == 'neg' .or. trim(head) == '+' .or. trim(head) == '-' .or. &
         trim(head) == '*' .or. trim(head) == '/') then
       argc_local = 0
-      do while (tok_pos <= tok_count .and. trim(tokens(tok_pos)) /= ')')
+      do
+        if (tok_pos > tok_count) exit
+        if (trim(tokens(tok_pos)) == ')') exit
         a_idx = parse_expr()
         if (len_trim(err_code) > 0) return
+        if (argc_local >= MAX_ARGS) then
+          err_code = 'syntax_error'
+          return
+        end if
         argc_local = argc_local + 1
         local_args(argc_local) = a_idx
       end do
-      if (tok_pos > tok_count .or. trim(tokens(tok_pos)) /= ')') then
+      if (tok_pos > tok_count) then
+        err_code = 'syntax_error'
+        return
+      end if
+      if (trim(tokens(tok_pos)) /= ')') then
         err_code = 'syntax_error'
         return
       end if
@@ -324,6 +361,7 @@ contains
           return
         end if
         idx = alloc_node(NK_NEG)
+        if (idx == 0) return
         nodes(idx)%left = local_args(1)
         return
       else
@@ -332,6 +370,7 @@ contains
           return
         end if
         idx = alloc_node(NK_BIN)
+        if (idx == 0) return
         nodes(idx)%op = head(1:1)
         nodes(idx)%left = local_args(1)
         nodes(idx)%right = local_args(2)
@@ -351,6 +390,10 @@ contains
 
     val = 0.0_real64
     if (len_trim(err_code) > 0) return
+    if (idx <= 0 .or. idx > node_count) then
+      err_code = 'syntax_error'
+      return
+    end if
 
     select case (nodes(idx)%kind)
     case (NK_NUM)
@@ -394,6 +437,10 @@ contains
     case (NK_LET)
       v0 = eval_node(nodes(idx)%left)
       if (len_trim(err_code) > 0) return
+      if (env_top >= MAX_ENV) then
+        err_code = 'syntax_error'
+        return
+      end if
       env_top = env_top + 1
       env_names(env_top) = nodes(idx)%name
       env_vals(env_top) = v0

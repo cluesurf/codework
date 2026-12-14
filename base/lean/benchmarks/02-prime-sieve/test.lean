@@ -24,7 +24,7 @@ def sieve (limit : Nat) : Nat × Nat × Nat := Id.run do
 
 def main (args : List String) : IO Unit := do
   let limit := match args.head? with
-    | some s => s.toNat?.getD 100000
-    | none => 100000
+    | some s => s.toNat?.getD 1000000
+    | none => 1000000
   let (count, lastPrime, sum) := sieve limit
   IO.println s!"{count} {lastPrime} {sum}"

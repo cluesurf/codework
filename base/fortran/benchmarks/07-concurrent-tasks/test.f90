@@ -61,4 +61,24 @@ program concurrent_tasks
   end do
   write(*, '(A, I0, A, I0, A, I0)') 'completed ', completed, ' failed ', failed, ' checksum ', checksum
 
+contains
+
+  subroutine trim_ascii_bounds(str, first_pos, last_pos)
+    character(len=*), intent(in) :: str
+    integer, intent(out) :: first_pos, last_pos
+    integer :: c
+    first_pos = 1
+    last_pos = len(str)
+    do while (first_pos <= last_pos)
+      c = iachar(str(first_pos:first_pos))
+      if (c /= 32 .and. c /= 9 .and. c /= 10 .and. c /= 13) exit
+      first_pos = first_pos + 1
+    end do
+    do while (last_pos >= first_pos)
+      c = iachar(str(last_pos:last_pos))
+      if (c /= 32 .and. c /= 9 .and. c /= 10 .and. c /= 13) exit
+      last_pos = last_pos - 1
+    end do
+  end subroutine trim_ascii_bounds
+
 end program concurrent_tasks

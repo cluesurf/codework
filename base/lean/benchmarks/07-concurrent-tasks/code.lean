@@ -91,19 +91,20 @@ def executeJob (baseUrl : String) (job : Job) : IO JobResult := do
   | [] => return { id := job.id, outcome := .timeout }
 
 def runJobs (baseUrl : String) (jobs : Array Job) (concurrency : Nat) : IO (Array JobResult) := do
-  let workerCount := min concurrency jobs.size
-  let mut buckets : Array (Array Job) := Array.replicate workerCount #[]
-  for i in [0 : jobs.size] do
-    let b := i % workerCount
-    buckets := buckets.set! b (buckets[b]!.push jobs[i]!)
+  if jobs.isEmpty then
+    return #[]
+  let workerCount := max 1 (min concurrency jobs.size)
+  let nextIndex ← IO.mkRef (0 : Nat)
 
   let mut tasks : Array (Task (Except IO.Error (Array JobResult))) := #[]
-  for w in [0 : workerCount] do
-    let slice := buckets[w]!
+  for _ in [0 : workerCount] do
     let t ← IO.asTask (prio := .dedicated) do
       let mut localRes : Array JobResult := #[]
-      for job in slice do
-        let r ← executeJob baseUrl job
+      while true do
+        let idx ← nextIndex.modifyGet fun current => (current, current + 1)
+        if idx >= jobs.size then
+          break
+        let r ← executeJob baseUrl jobs[idx]!
         localRes := localRes.push r
       return localRes
     tasks := tasks.push t

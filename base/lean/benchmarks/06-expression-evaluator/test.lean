@@ -18,16 +18,37 @@ def padLeftZero (s : String) (width : Nat) : String :=
   if s.length >= width then s
   else String.ofList (List.replicate (width - s.length) '0') ++ s
 
+def floatFloorToNat (f : Float) : Nat :=
+  if f <= 0.0 || f.isNaN || f.isInf then 0
+  else
+    let bits := f.toBits
+    let expBits := ((bits >>> 52) &&& 0x7FF).toNat
+    if expBits < 1023 then 0
+    else
+      let mantBits := (bits &&& 0x000FFFFFFFFFFFFF).toNat
+      let sig := ((1 : Nat) <<< 52) + mantBits
+      let shift := expBits - 1023
+      if shift >= 52 then sig <<< (shift - 52)
+      else sig >>> (52 - shift)
+
 def formatFixed (x : Float) (decimals : Nat) : String :=
-  let scaleNat := pow10Nat decimals
-  let scale := Float.ofNat scaleNat
-  let neg := x < 0.0
-  let absX := if neg then -x else x
-  let scaled := (Float.floor (absX * scale + 0.5)).toUInt64.toNat
-  let intPart := scaled / scaleNat
-  let fracPart := scaled % scaleNat
-  let sign := if neg && scaled != 0 then "-" else ""
-  s!"{sign}{intPart}.{padLeftZero (toString fracPart) decimals}"
+  if x.isNaN || x.isInf then toString x
+  else
+    let scaleNat := pow10Nat decimals
+    let scale := Float.ofNat scaleNat
+    let neg := x < 0.0
+    let absX := if neg then -x else x
+    let intFloat := Float.floor absX
+    let fracFloat := absX - intFloat
+    let fracScaled := (Float.floor (fracFloat * scale + 0.5)).toUInt64.toNat
+    let carry := fracScaled / scaleNat
+    let fracPart := fracScaled % scaleNat
+    let intPart := floatFloorToNat intFloat + carry
+    let sign := if neg && (intPart != 0 || fracPart != 0) then "-" else ""
+    if decimals == 0 then
+      s!"{sign}{intPart}"
+    else
+      s!"{sign}{intPart}.{padLeftZero (toString fracPart) decimals}"
 
 def isIdent (s : String) : Bool := Id.run do
   let bytes := s.toUTF8
