@@ -1,0 +1,43 @@
+# Vx Binding
+
+Variable scoping assignment destructuring and lexical visibility.
+
+## Block scope
+
+- Feature slug: `block-scope`
+- Support: built in
+- Reference: https://vxlang.org/docs/
+
+Limit a binding to a syntactic block.
+
+## Immutable bindings
+
+- Feature slug: `immutable-bindings`
+- Support: built in
+- Reference: https://vxlang.org/docs/
+
+Forbid reassignment of a bound name.
+
+## Immutable bindings by default
+
+- Feature slug: `immutability-default`
+- Support: built in
+- Reference: https://vxlang.org/docs/
+
+Make declared variables read-only unless mutability is requested explicitly.
+
+## Lexical scope
+
+- Feature slug: `lexical-scope`
+- Support: built in
+- Reference: https://vxlang.org/docs/
+
+Resolve free names using surrounding source scopes.
+
+## Variable assignment
+
+- Feature slug: `variable-assignment`
+- Support: built in
+- Reference: https://vxlang.org/docs/
+
+Replace the current value of a mutable binding.

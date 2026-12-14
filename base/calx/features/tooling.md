@@ -1,0 +1,19 @@
+# Calx Tooling
+
+Formatters language servers package managers testing and diagnostics.
+
+## Built in test blocks
+
+- Feature slug: `built-in-test-blocks`
+- Support: built in
+- Reference: https://calxlang.com
+
+Declare tests directly alongside definitions with dedicated syntax.
+
+## Integrated build system
+
+- Feature slug: `integrated-build-system`
+- Support: built in
+- Reference: https://calxlang.com
+
+Define build graphs targets and compilation steps directly inside the standard toolchain.

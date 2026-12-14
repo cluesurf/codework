@@ -1,0 +1,27 @@
+# Pop Deployment
+
+Compilation strategies virtual machines targets and binary distribution.
+
+## Just in time compilation
+
+- Feature slug: `just-in-time-compilation`
+- Support: built in
+- Reference: https://github.com/poplanguage/pop#readme
+
+Compile hot execution paths dynamically to native machine code at runtime.
+
+## Native compilation
+
+- Feature slug: `native-compilation`
+- Support: built in
+- Reference: https://github.com/poplanguage/pop#readme
+
+Compile source code ahead of time into standalone native machine-code executables.
+
+## Source interpretation
+
+- Feature slug: `source-interpretation`
+- Support: built in
+- Reference: https://github.com/poplanguage/pop#readme
+
+Execute scripts directly from source text or syntax trees without an explicit build step.
