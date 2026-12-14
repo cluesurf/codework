@@ -1,19 +1,16 @@
 const std = @import("std");
 
-pub fn main() !void {
-    var gpa = std.heap.DebugAllocator(.{}){};
-    defer _ = gpa.deinit();
-    const allocator = gpa.allocator();
-
-    const args = try std.process.argsAlloc(allocator);
-    defer std.process.argsFree(allocator, args);
+pub fn main(init: std.process.Init) !void {
+    const allocator = init.gpa;
+    const io = init.io;
+    const args = try init.minimal.args.toSlice(init.arena.allocator());
 
     if (args.len < 2) {
-        try std.io.getStdErr().writeAll("Usage: main <input_file>\n");
+        try std.Io.File.stderr().writeStreamingAll(io, "Usage: main <input_file>\n");
         std.process.exit(1);
     }
 
-    const content = try std.fs.cwd().readFileAlloc(allocator, args[1], std.math.maxInt(usize));
+    const content = try std.Io.Dir.cwd().readFileAlloc(io, args[1], allocator, .unlimited);
     defer allocator.free(content);
 
     var tokens = std.mem.tokenizeAny(u8, content, " \t\r\n");
@@ -65,11 +62,12 @@ pub fn main() !void {
     const cmid = product[mid * size + mid];
     const clast = product[count - 1];
 
-    var buffered = std.io.bufferedWriter(std.io.getStdOut().writer());
-    const stdout = buffered.writer();
+    var stdout_buf: [4096]u8 = undefined;
+    var stdout_writer = std.Io.File.stdout().writerStreaming(io, &stdout_buf);
+    const stdout = &stdout_writer.interface;
     try stdout.print("size {d}\n", .{size});
     try stdout.print("trace {d:.6}\n", .{trace});
     try stdout.print("sum {d:.6}\n", .{sum});
     try stdout.print("corners {d:.6} {d:.6} {d:.6}\n", .{ c00, cmid, clast });
-    try buffered.flush();
+    try stdout.flush();
 }

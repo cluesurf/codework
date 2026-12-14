@@ -17,20 +17,29 @@ const JobResult = struct {
     value: i64,
 };
 
+const EndpointTarget = union(enum) {
+    ip: std.Io.net.IpAddress,
+    host: struct {
+        name: std.Io.net.HostName,
+        port: u16,
+    },
+};
+
 const Endpoint = struct {
-    address: std.net.Address,
+    target: EndpointTarget,
     host_header: []const u8,
     base_path: []const u8,
 };
 
 const WorkerContext = struct {
+    io: std.Io,
     endpoint: Endpoint,
     jobs: []const JobInput,
     results: []JobResult,
     next_index: *std.atomic.Value(usize),
 };
 
-fn parseEndpoint(allocator: std.mem.Allocator, base_url: []const u8) !Endpoint {
+fn parseEndpoint(base_url: []const u8) !Endpoint {
     var rest = base_url;
     if (std.mem.startsWith(u8, rest, "http://")) {
         rest = rest["http://".len..];
@@ -38,27 +47,28 @@ fn parseEndpoint(allocator: std.mem.Allocator, base_url: []const u8) !Endpoint {
 
     var authority = rest;
     var base_path: []const u8 = "";
-    if (std.mem.indexOfScalar(u8, rest, '/')) |slash| {
+    if (std.mem.findScalar(u8, rest, '/')) |slash| {
         authority = rest[0..slash];
-        base_path = std.mem.trimRight(u8, rest[slash..], "/");
+        base_path = std.mem.trimEnd(u8, rest[slash..], "/");
     }
 
     var host = authority;
     var port: u16 = 80;
-    if (std.mem.lastIndexOfScalar(u8, authority, ':')) |colon| {
+    if (std.mem.findScalarLast(u8, authority, ':')) |colon| {
         host = authority[0..colon];
         port = try std.fmt.parseInt(u16, authority[colon + 1 ..], 10);
     }
 
-    const address = std.net.Address.parseIp(host, port) catch blk: {
-        const list = try std.net.getAddressList(allocator, host, port);
-        defer list.deinit();
-        if (list.addrs.len == 0) return error.InvalidEndpoint;
-        break :blk list.addrs[0];
-    };
+    const target: EndpointTarget = if (std.Io.net.IpAddress.parse(host, port)) |address|
+        .{ .ip = address }
+    else |_|
+        .{ .host = .{
+            .name = try std.Io.net.HostName.init(host),
+            .port = port,
+        } };
 
     return .{
-        .address = address,
+        .target = target,
         .host_header = authority,
         .base_path = base_path,
     };
@@ -100,9 +110,9 @@ fn decodeChunked(raw: []const u8, out: []u8) ?[]const u8 {
     var src_idx: usize = 0;
     var dst_idx: usize = 0;
     while (src_idx < raw.len) {
-        const crlf = std.mem.indexOfPos(u8, raw, src_idx, "\r\n") orelse return null;
+        const crlf = std.mem.findPos(u8, raw, src_idx, "\r\n") orelse return null;
         var size_slice = std.mem.trim(u8, raw[src_idx..crlf], " \t");
-        if (std.mem.indexOfScalar(u8, size_slice, ';')) |semi| {
+        if (std.mem.findScalar(u8, size_slice, ';')) |semi| {
             size_slice = size_slice[0..semi];
         }
         const chunk_size = std.fmt.parseInt(usize, size_slice, 16) catch return null;
@@ -119,19 +129,26 @@ fn decodeChunked(raw: []const u8, out: []u8) ?[]const u8 {
     return out[0..dst_idx];
 }
 
-fn executeJob(endpoint: Endpoint, job: JobInput) JobResult {
-    const deadline_ms = std.time.milliTimestamp() + @as(i64, @intCast(job.timeout_ms));
+fn connectEndpoint(io: std.Io, endpoint: Endpoint) !std.Io.net.Stream {
+    return switch (endpoint.target) {
+        .ip => |*address| address.connect(io, .{ .mode = .stream }),
+        .host => |host| host.name.connect(io, host.port, .{ .mode = .stream }),
+    };
+}
 
-    var stream = std.net.tcpConnectToAddress(endpoint.address) catch {
+fn executeJob(io: std.Io, endpoint: Endpoint, job: JobInput) JobResult {
+    const deadline_ms = std.Io.Clock.awake.now(io).toMilliseconds() + @as(i64, @intCast(job.timeout_ms));
+
+    const stream = connectEndpoint(io, endpoint) catch {
         return .{ .id = job.id, .status = .timeout, .value = 0 };
     };
-    defer stream.close();
+    defer stream.close(io);
 
-    const initial_remaining = deadline_ms - std.time.milliTimestamp();
+    const initial_remaining = deadline_ms - std.Io.Clock.awake.now(io).toMilliseconds();
     if (initial_remaining <= 0) {
         return .{ .id = job.id, .status = .timeout, .value = 0 };
     }
-    setSocketTimeout(stream.handle, initial_remaining) catch {
+    setSocketTimeout(stream.socket.handle, initial_remaining) catch {
         return .{ .id = job.id, .status = .timeout, .value = 0 };
     };
 
@@ -144,21 +161,27 @@ fn executeJob(endpoint: Endpoint, job: JobInput) JobResult {
         return .{ .id = job.id, .status = .timeout, .value = 0 };
     };
 
-    stream.writeAll(request) catch {
+    var write_buf: [1024]u8 = undefined;
+    var stream_writer = stream.writer(io, &write_buf);
+    stream_writer.interface.writeAll(request) catch {
+        return .{ .id = job.id, .status = .timeout, .value = 0 };
+    };
+    stream_writer.interface.flush() catch {
         return .{ .id = job.id, .status = .timeout, .value = 0 };
     };
 
     var resp_buf: [16384]u8 = undefined;
     var total_read: usize = 0;
     while (total_read < resp_buf.len) {
-        const remaining = deadline_ms - std.time.milliTimestamp();
+        const remaining = deadline_ms - std.Io.Clock.awake.now(io).toMilliseconds();
         if (remaining <= 0) {
             return .{ .id = job.id, .status = .timeout, .value = 0 };
         }
-        setSocketTimeout(stream.handle, remaining) catch {
+        setSocketTimeout(stream.socket.handle, remaining) catch {
             return .{ .id = job.id, .status = .timeout, .value = 0 };
         };
-        const n = stream.read(resp_buf[total_read..]) catch {
+        var iov = [_][]u8{resp_buf[total_read..]};
+        const n = stream.read(io, &iov) catch {
             return .{ .id = job.id, .status = .timeout, .value = 0 };
         };
         if (n == 0) break;
@@ -166,15 +189,15 @@ fn executeJob(endpoint: Endpoint, job: JobInput) JobResult {
     }
 
     const response = resp_buf[0..total_read];
-    const header_end = std.mem.indexOf(u8, response, "\r\n\r\n") orelse {
+    const header_end = std.mem.find(u8, response, "\r\n\r\n") orelse {
         return .{ .id = job.id, .status = .timeout, .value = 0 };
     };
     const headers = response[0..header_end];
     const raw_body = response[header_end + 4 ..];
 
-    const first_line_end = std.mem.indexOf(u8, headers, "\r\n") orelse headers.len;
+    const first_line_end = std.mem.find(u8, headers, "\r\n") orelse headers.len;
     const status_line = headers[0..first_line_end];
-    const first_space = std.mem.indexOfScalar(u8, status_line, ' ') orelse {
+    const first_space = std.mem.findScalar(u8, status_line, ' ') orelse {
         return .{ .id = job.id, .status = .timeout, .value = 0 };
     };
     var code_start = first_space + 1;
@@ -206,7 +229,7 @@ fn workerMain(ctx: WorkerContext) void {
     while (true) {
         const index = ctx.next_index.fetchAdd(1, .monotonic);
         if (index >= ctx.jobs.len) return;
-        ctx.results[index] = executeJob(ctx.endpoint, ctx.jobs[index]);
+        ctx.results[index] = executeJob(ctx.io, ctx.endpoint, ctx.jobs[index]);
     }
 }
 
@@ -214,23 +237,20 @@ fn compareResults(_: void, lhs: JobResult, rhs: JobResult) bool {
     return std.mem.order(u8, lhs.id, rhs.id) == .lt;
 }
 
-pub fn main() !void {
-    var gpa = std.heap.DebugAllocator(.{}){};
-    defer _ = gpa.deinit();
-    const allocator = gpa.allocator();
-
-    const args = try std.process.argsAlloc(allocator);
-    defer std.process.argsFree(allocator, args);
+pub fn main(init: std.process.Init) !void {
+    const allocator = init.gpa;
+    const io = init.io;
+    const args = try init.minimal.args.toSlice(init.arena.allocator());
 
     if (args.len < 4) {
-        try std.io.getStdErr().writeAll("Usage: main <base_url> <jobs_file> <concurrency>\n");
+        try std.Io.File.stderr().writeStreamingAll(io, "Usage: main <base_url> <jobs_file> <concurrency>\n");
         std.process.exit(1);
     }
 
-    const endpoint = try parseEndpoint(allocator, args[1]);
+    const endpoint = try parseEndpoint(args[1]);
     const concurrency = @max(@as(usize, 1), try std.fmt.parseInt(usize, args[3], 10));
 
-    const content = try std.fs.cwd().readFileAlloc(allocator, args[2], std.math.maxInt(usize));
+    const content = try std.Io.Dir.cwd().readFileAlloc(io, args[2], allocator, .unlimited);
     defer allocator.free(content);
 
     var jobs: std.ArrayListUnmanaged(JobInput) = .{};
@@ -253,6 +273,7 @@ pub fn main() !void {
     var next_index = std.atomic.Value(usize).init(0);
     const worker_count = @min(concurrency, jobs.items.len);
     const context = WorkerContext{
+        .io = io,
         .endpoint = endpoint,
         .jobs = jobs.items,
         .results = results,
@@ -276,8 +297,9 @@ pub fn main() !void {
 
     std.mem.sort(JobResult, results, {}, compareResults);
 
-    var buffered = std.io.bufferedWriter(std.io.getStdOut().writer());
-    const stdout = buffered.writer();
+    var stdout_buf: [8192]u8 = undefined;
+    var stdout_writer = std.Io.File.stdout().writerStreaming(io, &stdout_buf);
+    const stdout = &stdout_writer.interface;
     var completed: u64 = 0;
     var failed: u64 = 0;
     var checksum: i64 = 0;
@@ -301,5 +323,5 @@ pub fn main() !void {
     }
 
     try stdout.print("completed {d} failed {d} checksum {d}\n", .{ completed, failed, checksum });
-    try buffered.flush();
+    try stdout.flush();
 }

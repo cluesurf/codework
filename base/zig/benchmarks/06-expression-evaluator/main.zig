@@ -304,27 +304,25 @@ fn evaluateLine(allocator: std.mem.Allocator, line: []const u8) EvalError!f64 {
     return evalExpr(root, null);
 }
 
-pub fn main() !void {
-    var gpa = std.heap.DebugAllocator(.{}){};
-    defer _ = gpa.deinit();
-    const allocator = gpa.allocator();
-
-    const args = try std.process.argsAlloc(allocator);
-    defer std.process.argsFree(allocator, args);
+pub fn main(init: std.process.Init) !void {
+    const allocator = init.gpa;
+    const io = init.io;
+    const args = try init.minimal.args.toSlice(init.arena.allocator());
 
     if (args.len < 2) {
-        try std.io.getStdErr().writeAll("Usage: main <input_file>\n");
+        try std.Io.File.stderr().writeStreamingAll(io, "Usage: main <input_file>\n");
         std.process.exit(1);
     }
 
-    const content = try std.fs.cwd().readFileAlloc(allocator, args[1], std.math.maxInt(usize));
+    const content = try std.Io.Dir.cwd().readFileAlloc(io, args[1], allocator, .unlimited);
     defer allocator.free(content);
 
     var arena = std.heap.ArenaAllocator.init(allocator);
     defer arena.deinit();
 
-    var buffered = std.io.bufferedWriter(std.io.getStdOut().writer());
-    const stdout = buffered.writer();
+    var stdout_buf: [8192]u8 = undefined;
+    var stdout_writer = std.Io.File.stdout().writerStreaming(io, &stdout_buf);
+    const stdout = &stdout_writer.interface;
 
     var lines = std.mem.splitScalar(u8, content, '\n');
     while (lines.next()) |raw_line| {
@@ -348,5 +346,5 @@ pub fn main() !void {
         }
     }
 
-    try buffered.flush();
+    try stdout.flush();
 }

@@ -31,13 +31,10 @@ fn destroyTree(allocator: std.mem.Allocator, node: *TreeNode) void {
     allocator.destroy(node);
 }
 
-pub fn main() !void {
-    var gpa = std.heap.DebugAllocator(.{}){};
-    defer _ = gpa.deinit();
-    const allocator = gpa.allocator();
-
-    const args = try std.process.argsAlloc(allocator);
-    defer std.process.argsFree(allocator, args);
+pub fn main(init: std.process.Init) !void {
+    const allocator = init.gpa;
+    const io = init.io;
+    const args = try init.minimal.args.toSlice(init.arena.allocator());
 
     const requested: u32 = if (args.len > 1)
         try std.fmt.parseInt(u32, args[1], 10)
@@ -48,8 +45,9 @@ pub fn main() !void {
     const max_depth: u32 = @max(min_depth + 2, requested);
     const stretch_depth: u32 = max_depth + 1;
 
-    var buffered = std.io.bufferedWriter(std.io.getStdOut().writer());
-    const stdout = buffered.writer();
+    var stdout_buf: [8192]u8 = undefined;
+    var stdout_writer = std.Io.File.stdout().writerStreaming(io, &stdout_buf);
+    const stdout = &stdout_writer.interface;
 
     const stretch_tree = try makeTree(allocator, stretch_depth);
     const stretch_check = checkTree(stretch_tree);
@@ -74,5 +72,5 @@ pub fn main() !void {
     }
 
     try stdout.print("long lived tree of depth {d}\t check: {d}\n", .{ max_depth, checkTree(long_lived_tree) });
-    try buffered.flush();
+    try stdout.flush();
 }

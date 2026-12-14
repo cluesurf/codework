@@ -1,21 +1,21 @@
 const std = @import("std");
 
-pub fn main() !void {
-    var gpa = std.heap.DebugAllocator(.{}){};
-    defer _ = gpa.deinit();
-    const allocator = gpa.allocator();
-
-    const args = try std.process.argsAlloc(allocator);
-    defer std.process.argsFree(allocator, args);
+pub fn main(init: std.process.Init) !void {
+    const allocator = init.gpa;
+    const io = init.io;
+    const args = try init.minimal.args.toSlice(init.arena.allocator());
 
     const limit: usize = if (args.len > 1)
         try std.fmt.parseInt(usize, args[1], 10)
     else
         1_000_000;
 
-    const stdout = std.io.getStdOut().writer();
+    var stdout_buf: [4096]u8 = undefined;
+    var stdout_writer = std.Io.File.stdout().writerStreaming(io, &stdout_buf);
+    const stdout = &stdout_writer.interface;
     if (limit < 2) {
         try stdout.writeAll("0 0 0\n");
+        try stdout.flush();
         return;
     }
 
@@ -48,4 +48,5 @@ pub fn main() !void {
     }
 
     try stdout.print("{d} {d} {d}\n", .{ count, last_prime, sum });
+    try stdout.flush();
 }

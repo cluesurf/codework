@@ -4,6 +4,8 @@
   "category": "standard",
   "tags": ["multithreaded", "ownership", "aot", "standard_library"],
   "entry": "main.rs",
+  "codeEntry": "code.rs",
+  "testEntry": "test.rs",
   "versionCommand": ["rustc", "--version"],
   "buildCommand": ["rustc", "-O", "{source}", "-o", "{artifact}"],
   "runCommand": ["{artifact}"]

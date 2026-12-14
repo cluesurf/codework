@@ -209,16 +209,14 @@ fn parallelRows(
     for (threads) |thread| thread.join();
 }
 
-pub fn main() !void {
-    var gpa = std.heap.DebugAllocator(.{}){};
-    defer _ = gpa.deinit();
-    const allocator = gpa.allocator();
-
-    const args = try std.process.argsAlloc(allocator);
-    defer std.process.argsFree(allocator, args);
+pub fn main(init: std.process.Init) !void {
+    const allocator = init.gpa;
+    const io = init.io;
+    const args = try init.minimal.args.toSlice(init.arena.allocator());
 
     if (args.len < 5) {
-        try std.io.getStdErr().writeAll(
+        try std.Io.File.stderr().writeStreamingAll(
+            io,
             "Usage: main <input_ppm> <output_pgm> <out_width> <out_height> [workers]\n",
         );
         std.process.exit(1);
@@ -235,7 +233,7 @@ pub fn main() !void {
 
     if (out_w == 0 or out_h == 0) return error.InvalidDimensions;
 
-    const raw = try std.fs.cwd().readFileAlloc(allocator, input_path, std.math.maxInt(usize));
+    const raw = try std.Io.Dir.cwd().readFileAlloc(io, input_path, allocator, .unlimited);
     defer allocator.free(raw);
 
     const header = try parseP6Header(raw);
@@ -311,16 +309,19 @@ pub fn main() !void {
         pixel_sum += value;
     }
 
-    const out_file = try std.fs.cwd().createFile(output_path, .{});
-    defer out_file.close();
+    const out_file = try std.Io.Dir.cwd().createFile(io, output_path, .{});
+    defer out_file.close(io);
     var header_buf: [128]u8 = undefined;
     const pgm_header = try std.fmt.bufPrint(&header_buf, "P5\n{d} {d}\n255\n", .{ out_w, out_h });
-    try out_file.writeAll(pgm_header);
-    try out_file.writeAll(pixels);
+    try out_file.writeStreamingAll(io, pgm_header);
+    try out_file.writeStreamingAll(io, pixels);
 
     const mean = @as(f64, @floatFromInt(pixel_sum)) / @as(f64, @floatFromInt(out_pixels));
-    try std.io.getStdOut().writer().print(
+    var stdout_buf: [1024]u8 = undefined;
+    var stdout_writer = std.Io.File.stdout().writerStreaming(io, &stdout_buf);
+    try stdout_writer.interface.print(
         "dimensions {d}x{d} min {d} max {d} mean {d:.4} sum {d}\n",
         .{ out_w, out_h, min_byte, max_byte, mean, pixel_sum },
     );
+    try stdout_writer.interface.flush();
 }
