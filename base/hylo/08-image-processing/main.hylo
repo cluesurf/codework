@@ -1,0 +1,297 @@
+@ffi("fopen")
+fun c_fopen(_ path: MemoryAddress, _ mode: MemoryAddress) -> MemoryAddress
+
+@ffi("fclose")
+fun c_fclose(_ stream: MemoryAddress) -> Int32
+
+@ffi("fseek")
+fun c_fseek(_ stream: MemoryAddress, _ offset: Int64, _ whence: Int32) -> Int32
+
+@ffi("ftell")
+fun c_ftell(_ stream: MemoryAddress) -> Int64
+
+@ffi("fread")
+fun c_fread(_ ptr: MemoryAddress, _ size: Int, _ count: Int, _ stream: MemoryAddress) -> Int
+
+@ffi("fwrite")
+fun c_fwrite(_ ptr: MemoryAddress, _ size: Int, _ count: Int, _ stream: MemoryAddress) -> Int
+
+@ffi("strtol")
+fun c_strtol(_ s: MemoryAddress, _ endptr: PointerToMutable<MemoryAddress>, _ base: Int32) -> Int
+
+@ffi("floor")
+fun c_floor(_ x: Float64) -> Float64
+
+@ffi("hypot")
+fun c_hypot(_ x: Float64, _ y: Float64) -> Float64
+
+@ffi("snprintf")
+fun c_snprintf_f64(_ buf: MemoryAddress, _ size: Int, _ fmt: MemoryAddress, _ val: Float64) -> Int32
+
+@ffi("exit")
+fun c_exit(_ code: Int32) -> Never
+
+@ffi("hylo_runtime_argc")
+fun runtime_argc() -> Int32
+
+@ffi("hylo_runtime_argv")
+fun runtime_argv(_ index: Int32) -> MemoryAddress
+
+fun clamp_int(_ v: Int, _ lo: Int, _ hi: Int) -> Int {
+  return if v < lo { lo } else if v > hi { hi } else { v }
+}
+
+fun read_all_bytes(_ path_ptr: MemoryAddress) -> Array<UInt8> {
+  let mode = "rb"
+  let fp = mode.with_c_string(fun(_ m) { c_fopen(path_ptr, m) })
+  if fp == MemoryAddress.null() {
+    c_exit(1)
+  }
+  _ = c_fseek(fp, 0, 2)
+  let file_size = Int(c_ftell(fp))
+  _ = c_fseek(fp, 0, 0)
+  var buf = Array<UInt8>(count: file_size, initialized_with: fun(_) { 0 })
+  if file_size > 0 {
+    _ = buf.with_unsafe_mutable_buffer(fun(_ span) {
+      c_fread(span.base_address(), 1, file_size, fp)
+    })
+  }
+  _ = c_fclose(fp)
+  return buf
+}
+
+fun write_all_bytes(_ path_ptr: MemoryAddress, _ data: inout Array<UInt8>) {
+  let mode = "wb"
+  let fp = mode.with_c_string(fun(_ m) { c_fopen(path_ptr, m) })
+  if fp == MemoryAddress.null() {
+    c_exit(1)
+  }
+  if !data.is_empty() {
+    _ = data.with_unsafe_mutable_buffer(fun(_ span) {
+      c_fwrite(span.base_address(), 1, data.count(), fp)
+    })
+  }
+  _ = c_fclose(fp)
+}
+
+fun is_pnm_ws(_ b: UInt8) -> Bool {
+  return b == 32 || b == 9 || b == 10 || b == 13
+}
+
+fun parse_uint(_ tok: String) -> Int {
+  let bytes = tok.utf8()
+  if bytes.is_empty() { return -1 }
+  var acc = 0
+  var i = 0
+  while i < bytes.count() {
+    if bytes[i] < 48 || bytes[i] > 57 { return -1 }
+    &acc = acc * 10 + Int(bytes[i] - 48)
+    &i += 1
+  }
+  return acc
+}
+
+fun parse_p6_header(_ bytes: Array<UInt8>) -> (ok: Bool, width: Int, height: Int, offset: Int) {
+  var idx = 0
+  let count = bytes.count()
+  var tokens = Array<String>()
+  while tokens.count() < 4 && idx < count {
+    while idx < count && is_pnm_ws(bytes[idx]) {
+      &idx += 1
+    }
+    if idx < count && bytes[idx] == 35 {
+      while idx < count && bytes[idx] != 10 {
+        &idx += 1
+      }
+      continue
+    }
+    let start = idx
+    while idx < count && !is_pnm_ws(bytes[idx]) && bytes[idx] != 35 {
+      &idx += 1
+    }
+    if idx > start {
+      var tok = Array<UInt8>()
+      var k = start
+      while k < idx {
+        &tok.append(bytes[k])
+        &k += 1
+      }
+      &tokens.append(String(decoding_utf8: tok))
+    }
+  }
+  if tokens.count() != 4 || tokens[0] != "P6" {
+    return (ok: false, width: 0, height: 0, offset: 0)
+  }
+  let w = parse_uint(tokens[1])
+  let h = parse_uint(tokens[2])
+  let maxval = parse_uint(tokens[3])
+  if w <= 0 || h <= 0 || maxval != 255 {
+    return (ok: false, width: 0, height: 0, offset: 0)
+  }
+  return (ok: true, width: w, height: h, offset: idx + 1)
+}
+
+fun format_f64_4(_ value: Float64) -> String {
+  let normalized = if value > -1.0e-12 && value < 1.0e-12 { 0.0 } else { value }
+  var out = Array<UInt8>(count: 64, initialized_with: fun(_) { 0 })
+  let fmt = "%.4f"
+  let written = Int(out.with_unsafe_mutable_buffer(fun(_ span) {
+    fmt.with_c_string(fun(_ f) {
+      c_snprintf_f64(span.base_address(), 64, f, normalized)
+    })
+  }))
+  let len = if written > 0 && written < 64 { written } else { 0 }
+  var slice = Array<UInt8>()
+  var i = 0
+  while i < len {
+    &slice.append(out[i])
+    &i += 1
+  }
+  return String(decoding_utf8: slice)
+}
+
+public fun main() {
+  if runtime_argc() < 5 {
+    c_exit(1)
+  }
+  let input_ptr = runtime_argv(1)
+  let output_ptr = runtime_argv(2)
+  var end = MemoryAddress.null()
+  let out_w = Int(c_strtol(runtime_argv(3), &end, 10))
+  let out_h = Int(c_strtol(runtime_argv(4), &end, 10))
+  if out_w <= 0 || out_h <= 0 {
+    c_exit(1)
+  }
+
+  let raw = read_all_bytes(input_ptr)
+  let hdr = parse_p6_header(raw)
+  if !hdr.ok || hdr.offset + hdr.width * hdr.height * 3 > raw.count() {
+    c_exit(1)
+  }
+  let in_w = hdr.width
+  let in_h = hdr.height
+  let in_count = in_w * in_h
+
+  var gray = Array<Float64>(count: in_count, initialized_with: fun(_) { 0.0 })
+  var gi = 0
+  while gi < in_count {
+    let p = hdr.offset + gi * 3
+    &gray[gi] = 0.299 * Float64(raw[p]) + 0.587 * Float64(raw[p + 1]) + 0.114 * Float64(raw[p + 2])
+    &gi += 1
+  }
+
+  let out_count = out_w * out_h
+  var resized = Array<Float64>(count: out_count, initialized_with: fun(_) { 0.0 })
+  var dy = 0
+  while dy < out_h {
+    let sy = if out_h > 1 { Float64(dy * (in_h - 1)) / Float64(out_h - 1) } else { 0.0 }
+    let y0 = Int(c_floor(sy))
+    let y1 = if y0 + 1 < in_h - 1 { y0 + 1 } else { in_h - 1 }
+    let fy = sy - Float64(y0)
+    let one_minus_fy = 1.0 - fy
+    let row_y0 = y0 * in_w
+    let row_y1 = y1 * in_w
+    let out_row = dy * out_w
+
+    var dx = 0
+    while dx < out_w {
+      let sx = if out_w > 1 { Float64(dx * (in_w - 1)) / Float64(out_w - 1) } else { 0.0 }
+      let x0 = Int(c_floor(sx))
+      let x1 = if x0 + 1 < in_w - 1 { x0 + 1 } else { in_w - 1 }
+      let fx = sx - Float64(x0)
+      let one_minus_fx = 1.0 - fx
+      &resized[out_row + dx] =
+        one_minus_fx * one_minus_fy * gray[row_y0 + x0] +
+        fx * one_minus_fy * gray[row_y0 + x1] +
+        one_minus_fx * fy * gray[row_y1 + x0] +
+        fx * fy * gray[row_y1 + x1]
+      &dx += 1
+    }
+    &dy += 1
+  }
+
+  let weights: Array<Float64> = [1.0, 4.0, 6.0, 4.0, 1.0]
+  var blurred = Array<Float64>(count: out_count, initialized_with: fun(_) { 0.0 })
+  var by = 0
+  while by < out_h {
+    let out_row = by * out_w
+    var bx = 0
+    while bx < out_w {
+      var acc = 0.0
+      var ky = -2
+      while ky <= 2 {
+        let sy = clamp_int(by + ky, 0, out_h - 1) * out_w
+        let wy = weights[ky + 2]
+        var kx = -2
+        while kx <= 2 {
+          let sx = clamp_int(bx + kx, 0, out_w - 1)
+          &acc += resized[sy + sx] * wy * weights[kx + 2]
+          &kx += 1
+        }
+        &ky += 1
+      }
+      &blurred[out_row + bx] = acc / 256.0
+      &bx += 1
+    }
+    &by += 1
+  }
+
+  var edges = Array<Float64>(count: out_count, initialized_with: fun(_) { 0.0 })
+  var min_v = 1.0e308
+  var max_v = -1.0e308
+  var ey = 0
+  while ey < out_h {
+    let ym1 = clamp_int(ey - 1, 0, out_h - 1) * out_w
+    let y0 = ey * out_w
+    let yp1 = clamp_int(ey + 1, 0, out_h - 1) * out_w
+    var ex = 0
+    while ex < out_w {
+      let xm1 = clamp_int(ex - 1, 0, out_w - 1)
+      let xp1 = clamp_int(ex + 1, 0, out_w - 1)
+      let gx =
+        -blurred[ym1 + xm1] + blurred[ym1 + xp1] -
+        2.0 * blurred[y0 + xm1] + 2.0 * blurred[y0 + xp1] -
+        blurred[yp1 + xm1] + blurred[yp1 + xp1]
+      let gy =
+        -blurred[ym1 + xm1] - 2.0 * blurred[ym1 + ex] - blurred[ym1 + xp1] +
+        blurred[yp1 + xm1] + 2.0 * blurred[yp1 + ex] + blurred[yp1 + xp1]
+      let mag = c_hypot(gx, gy)
+      &edges[y0 + ex] = mag
+      if mag < min_v { &min_v = mag }
+      if mag > max_v { &max_v = mag }
+      &ex += 1
+    }
+    &ey += 1
+  }
+
+  let header_str = "P5\n\(out_w) \(out_h)\n255\n"
+  let header_bytes = header_str.utf8()
+  var out_buf = Array<UInt8>()
+  var hi = 0
+  while hi < header_bytes.count() {
+    &out_buf.append(header_bytes[hi])
+    &hi += 1
+  }
+
+  let span = max_v - min_v
+  var min_byte = 255
+  var max_byte = 0
+  var pixel_sum: Int64 = 0
+  var pi = 0
+  while pi < out_count {
+    let val = if span < 1.0e-12 {
+      0
+    } else {
+      clamp_int(Int(c_floor((edges[pi] - min_v) * 255.0 / span + 0.5)), 0, 255)
+    }
+    &out_buf.append(UInt8(val))
+    if val < min_byte { &min_byte = val }
+    if val > max_byte { &max_byte = val }
+    &pixel_sum += Int64(val)
+    &pi += 1
+  }
+
+  write_all_bytes(output_ptr, &out_buf)
+  let mean = Float64(pixel_sum) / Float64(out_count)
+  print("dimensions \(out_w)x\(out_h) min \(min_byte) max \(max_byte) mean \(format_f64_4(mean)) sum \(pixel_sum)")
+}

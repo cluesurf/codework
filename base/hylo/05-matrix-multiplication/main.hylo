@@ -1,0 +1,149 @@
+@ffi("fopen")
+fun c_fopen(_ path: MemoryAddress, _ mode: MemoryAddress) -> MemoryAddress
+
+@ffi("fclose")
+fun c_fclose(_ stream: MemoryAddress) -> Int32
+
+@ffi("fseek")
+fun c_fseek(_ stream: MemoryAddress, _ offset: Int64, _ whence: Int32) -> Int32
+
+@ffi("ftell")
+fun c_ftell(_ stream: MemoryAddress) -> Int64
+
+@ffi("fread")
+fun c_fread(_ ptr: MemoryAddress, _ size: Int, _ count: Int, _ stream: MemoryAddress) -> Int
+
+@ffi("strtod")
+fun c_strtod(_ s: MemoryAddress, _ endptr: PointerToMutable<MemoryAddress>) -> Float64
+
+@ffi("snprintf")
+fun c_snprintf_f64(_ buf: MemoryAddress, _ size: Int, _ fmt: MemoryAddress, _ val: Float64) -> Int32
+
+@ffi("exit")
+fun c_exit(_ code: Int32) -> Never
+
+@ffi("hylo_runtime_argc")
+fun runtime_argc() -> Int32
+
+@ffi("hylo_runtime_argv")
+fun runtime_argv(_ index: Int32) -> MemoryAddress
+
+fun read_all_bytes(_ path_ptr: MemoryAddress) -> Array<UInt8> {
+  let mode = "rb"
+  let fp = mode.with_c_string(fun(_ m) { c_fopen(path_ptr, m) })
+  if fp == MemoryAddress.null() {
+    c_exit(1)
+  }
+  _ = c_fseek(fp, 0, 2)
+  let file_size = Int(c_ftell(fp))
+  _ = c_fseek(fp, 0, 0)
+  var buf = Array<UInt8>(count: file_size, initialized_with: fun(_) { 0 })
+  if file_size > 0 {
+    _ = buf.with_unsafe_mutable_buffer(fun(_ span) {
+      c_fread(span.base_address(), 1, file_size, fp)
+    })
+  }
+  _ = c_fclose(fp)
+  return buf
+}
+
+fun is_ws(_ b: UInt8) -> Bool {
+  return b == 32 || b == 9 || b == 10 || b == 13
+}
+
+fun format_f64(_ value: Float64) -> String {
+  let normalized = if value > -1.0e-12 && value < 1.0e-12 { 0.0 } else { value }
+  var out = Array<UInt8>(count: 64, initialized_with: fun(_) { 0 })
+  let fmt = "%.6f"
+  let written = Int(out.with_unsafe_mutable_buffer(fun(_ span) {
+    fmt.with_c_string(fun(_ f) {
+      c_snprintf_f64(span.base_address(), 64, f, normalized)
+    })
+  }))
+  let len = if written > 0 && written < 64 { written } else { 0 }
+  var slice = Array<UInt8>()
+  var i = 0
+  while i < len {
+    &slice.append(out[i])
+    &i += 1
+  }
+  return String(decoding_utf8: slice)
+}
+
+public fun main() {
+  if runtime_argc() < 2 {
+    c_exit(1)
+  }
+  let bytes = read_all_bytes(runtime_argv(1))
+  var numbers = Array<Float64>()
+  var token_buf = Array<UInt8>()
+  var i = 0
+  while i < bytes.count() {
+    while i < bytes.count() && is_ws(bytes[i]) {
+      &i += 1
+    }
+    &token_buf.remove_all(keeping_capacity: true)
+    while i < bytes.count() && !is_ws(bytes[i]) {
+      &token_buf.append(bytes[i])
+      &i += 1
+    }
+    if !token_buf.is_empty() {
+      &token_buf.append(0)
+      var end = MemoryAddress.null()
+      let val = token_buf.with_unsafe_mutable_buffer(fun(_ span) {
+        c_strtod(span.base_address(), &end)
+      })
+      &numbers.append(val)
+    }
+  }
+
+  if numbers.is_empty() {
+    c_exit(1)
+  }
+  let n = Int(numbers[0])
+  let count = n * n
+  if numbers.count() < 1 + 2 * count {
+    c_exit(1)
+  }
+
+  var a = Array<Float64>(count: count, initialized_with: fun(_ idx) { numbers[1 + idx] })
+  var b = Array<Float64>(count: count, initialized_with: fun(_ idx) { numbers[1 + count + idx] })
+  var c = Array<Float64>(count: count, initialized_with: fun(_) { 0.0 })
+
+  var row = 0
+  while row < n {
+    let i_row = row * n
+    var k = 0
+    while k < n {
+      let aik = a[i_row + k]
+      let k_row = k * n
+      var j = 0
+      while j < n {
+        &c[i_row + j] += aik * b[k_row + j]
+        &j += 1
+      }
+      &k += 1
+    }
+    &row += 1
+  }
+
+  var trace = 0.0
+  var d = 0
+  while d < n {
+    &trace += c[d * n + d]
+    &d += 1
+  }
+
+  var sum = 0.0
+  var idx = 0
+  while idx < count {
+    &sum += c[idx]
+    &idx += 1
+  }
+
+  let mid = n / 2
+  print("size \(n)")
+  print("trace \(format_f64(trace))")
+  print("sum \(format_f64(sum))")
+  print("corners \(format_f64(c[0])) \(format_f64(c[mid * n + mid])) \(format_f64(c[count - 1]))")
+}

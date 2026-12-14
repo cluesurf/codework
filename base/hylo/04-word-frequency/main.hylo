@@ -1,0 +1,150 @@
+@ffi("fopen")
+fun c_fopen(_ path: MemoryAddress, _ mode: MemoryAddress) -> MemoryAddress
+
+@ffi("fclose")
+fun c_fclose(_ stream: MemoryAddress) -> Int32
+
+@ffi("fseek")
+fun c_fseek(_ stream: MemoryAddress, _ offset: Int64, _ whence: Int32) -> Int32
+
+@ffi("ftell")
+fun c_ftell(_ stream: MemoryAddress) -> Int64
+
+@ffi("fread")
+fun c_fread(_ ptr: MemoryAddress, _ size: Int, _ count: Int, _ stream: MemoryAddress) -> Int
+
+@ffi("strtol")
+fun c_strtol(_ s: MemoryAddress, _ endptr: PointerToMutable<MemoryAddress>, _ base: Int32) -> Int
+
+@ffi("exit")
+fun c_exit(_ code: Int32) -> Never
+
+@ffi("hylo_runtime_argc")
+fun runtime_argc() -> Int32
+
+@ffi("hylo_runtime_argv")
+fun runtime_argv(_ index: Int32) -> MemoryAddress
+
+type WordEntry {
+  public var word: String
+  public var count: Int
+
+  public memberwise init
+}
+
+fun read_all_bytes(_ path_ptr: MemoryAddress) -> Array<UInt8> {
+  let mode = "rb"
+  let fp = mode.with_c_string(fun(_ m) { c_fopen(path_ptr, m) })
+  if fp == MemoryAddress.null() {
+    c_exit(1)
+  }
+  _ = c_fseek(fp, 0, 2)
+  let file_size = Int(c_ftell(fp))
+  _ = c_fseek(fp, 0, 0)
+  var buf = Array<UInt8>(count: file_size, initialized_with: fun(_) { 0 })
+  if file_size > 0 {
+    _ = buf.with_unsafe_mutable_buffer(fun(_ span) {
+      c_fread(span.base_address(), 1, file_size, fp)
+    })
+  }
+  _ = c_fclose(fp)
+  return buf
+}
+
+fun ascii_less(_ a: String, _ b: String) -> Bool {
+  let ab = a.utf8()
+  let bb = b.utf8()
+  let min_len = if ab.count() < bb.count() { ab.count() } else { bb.count() }
+  var i = 0
+  while i < min_len {
+    if ab[i] != bb[i] {
+      return ab[i] < bb[i]
+    }
+    &i += 1
+  }
+  return ab.count() < bb.count()
+}
+
+fun entry_before(_ a: WordEntry, _ b: WordEntry) -> Bool {
+  if a.count != b.count {
+    return a.count > b.count
+  }
+  return ascii_less(a.word, b.word)
+}
+
+fun sort_entries(_ items: inout Array<WordEntry>) {
+  if items.count() < 2 {
+    return
+  }
+  var gap = items.count() / 2
+  while gap > 0 {
+    var i = gap
+    while i < items.count() {
+      let temp = items[i]
+      var j = i
+      while j >= gap && entry_before(temp, items[j - gap]) {
+        &items[j] = items[j - gap]
+        &j -= gap
+      }
+      &items[j] = temp
+      &i += 1
+    }
+    &gap /= 2
+  }
+}
+
+public fun main() {
+  if runtime_argc() < 2 {
+    c_exit(1)
+  }
+  let input_ptr = runtime_argv(1)
+  var top_n = 10
+  if runtime_argc() > 2 {
+    var end = MemoryAddress.null()
+    let parsed = Int(c_strtol(runtime_argv(2), &end, 10))
+    &top_n = if parsed > 0 { parsed } else { 0 }
+  }
+
+  let bytes = read_all_bytes(input_ptr)
+  var counts = Dictionary<String, Int>()
+  var total_words = 0
+  var word_buf = Array<UInt8>()
+
+  var i = 0
+  while i < bytes.count() {
+    let b = bytes[i]
+    if b >= 65 && b <= 90 {
+      &word_buf.append(b + 32)
+    } else if b >= 97 && b <= 122 {
+      &word_buf.append(b)
+    } else if !word_buf.is_empty() {
+      let word = String(decoding_utf8: word_buf)
+      let prev = counts[word] ?? 0
+      &counts[word] = prev + 1
+      &total_words += 1
+      &word_buf.remove_all(keeping_capacity: true)
+    }
+    &i += 1
+  }
+  if !word_buf.is_empty() {
+    let word = String(decoding_utf8: word_buf)
+    let prev = counts[word] ?? 0
+    &counts[word] = prev + 1
+    &total_words += 1
+  }
+
+  var entries = Array<WordEntry>()
+  for let kv in counts {
+    &entries.append(WordEntry(word: kv.key, count: kv.value))
+  }
+  sort_entries(&entries)
+
+  let limit = if top_n < entries.count() { top_n } else { entries.count() }
+  var out_idx = 0
+  while out_idx < limit {
+    let e = entries[out_idx]
+    print("\(e.word) \(e.count)")
+    &out_idx += 1
+  }
+  print("total \(total_words) unique \(counts.count())")
+}

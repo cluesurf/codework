@@ -1,0 +1,100 @@
+@ffi("malloc")
+fun c_malloc(_ size: Int) -> MemoryAddress
+
+@ffi("free")
+fun c_free(_ ptr: MemoryAddress)
+
+@ffi("strtol")
+fun c_strtol(_ s: MemoryAddress, _ endptr: PointerToMutable<MemoryAddress>, _ base: Int32) -> Int
+
+@ffi("hylo_runtime_argc")
+fun runtime_argc() -> Int32
+
+@ffi("hylo_runtime_argv")
+fun runtime_argv(_ index: Int32) -> MemoryAddress
+
+type TreeNode {
+  public var left: PointerToMutable<TreeNode>
+  public var right: PointerToMutable<TreeNode>
+
+  public memberwise init
+}
+
+fun make_tree(_ depth: Int) -> PointerToMutable<TreeNode> {
+  let raw = c_malloc(MemoryLayout<TreeNode>.size())
+  let ptr = PointerToMutable<TreeNode>(type_punning: raw)
+  if depth == 0 {
+    ptr.unsafe_initialize_pointee(TreeNode(
+      left: PointerToMutable<TreeNode>.null(),
+      right: PointerToMutable<TreeNode>.null()
+    ))
+  } else {
+    let l = make_tree(depth - 1)
+    let r = make_tree(depth - 1)
+    ptr.unsafe_initialize_pointee(TreeNode(left: l, right: r))
+  }
+  return ptr
+}
+
+fun check_tree(_ node: PointerToMutable<TreeNode>) -> Int {
+  let l = node.unsafe[].left
+  let r = node.unsafe[].right
+  if l.address() != MemoryAddress.null() && r.address() != MemoryAddress.null() {
+    return 1 + check_tree(l) + check_tree(r)
+  }
+  return 1
+}
+
+fun free_tree(_ node: PointerToMutable<TreeNode>) {
+  if node.address() == MemoryAddress.null() {
+    return
+  }
+  let l = node.unsafe[].left
+  let r = node.unsafe[].right
+  if l.address() != MemoryAddress.null() {
+    free_tree(l)
+  }
+  if r.address() != MemoryAddress.null() {
+    free_tree(r)
+  }
+  c_free(node.address())
+}
+
+fun parse_max_depth() -> Int {
+  if runtime_argc() <= 1 {
+    return 14
+  }
+  var end = MemoryAddress.null()
+  return Int(c_strtol(runtime_argv(1), &end, 10))
+}
+
+public fun main() {
+  let requested_depth = parse_max_depth()
+  let min_depth = 4
+  let max_depth = if requested_depth < min_depth + 2 { min_depth + 2 } else { requested_depth }
+  let stretch_depth = max_depth + 1
+
+  let stretch_tree = make_tree(stretch_depth)
+  print("stretch tree of depth \(stretch_depth)\t check: \(check_tree(stretch_tree))")
+  free_tree(stretch_tree)
+
+  let long_lived_tree = make_tree(max_depth)
+
+  var depth = min_depth
+  while depth <= max_depth {
+    let iterations = 1 << (max_depth - depth + min_depth)
+    var total = 0
+    var i = 0
+    while i < iterations {
+      let tree = make_tree(depth)
+      &total += check_tree(tree)
+      free_tree(tree)
+      &i += 1
+    }
+    print("\(iterations)\t trees of depth \(depth)\t check: \(total)")
+    &depth += 2
+  }
+
+  print("long lived tree of depth \(max_depth)\t check: \(check_tree(long_lived_tree))")
+  free_tree(long_lived_tree)
+}

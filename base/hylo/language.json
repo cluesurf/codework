@@ -1,0 +1,10 @@
+{
+  "slug": "hylo",
+  "name": "Hylo",
+  "category": "standard",
+  "tags": ["multithreaded", "ownership", "aot", "standard_library"],
+  "entry": "main.hylo",
+  "versionCommand": ["hc", "--version"],
+  "buildCommand": ["hc", "-O", "{source}", "-o", "{artifact}"],
+  "runCommand": ["{artifact}"]
+}

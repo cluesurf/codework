@@ -1,0 +1,10 @@
+{
+  "slug": "mojo",
+  "name": "Mojo",
+  "category": "standard",
+  "tags": ["multithreaded", "ownership", "aot", "standard_library"],
+  "entry": "main.mojo",
+  "versionCommand": ["mojo", "--version"],
+  "buildCommand": ["mojo", "build", "{source}", "-o", "{artifact}"],
+  "runCommand": ["{artifact}"]
+}

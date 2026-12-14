@@ -1,0 +1,527 @@
+@ffi("fopen")
+fun c_fopen(_ path: MemoryAddress, _ mode: MemoryAddress) -> MemoryAddress
+
+@ffi("fclose")
+fun c_fclose(_ stream: MemoryAddress) -> Int32
+
+@ffi("fseek")
+fun c_fseek(_ stream: MemoryAddress, _ offset: Int64, _ whence: Int32) -> Int32
+
+@ffi("ftell")
+fun c_ftell(_ stream: MemoryAddress) -> Int64
+
+@ffi("fread")
+fun c_fread(_ ptr: MemoryAddress, _ size: Int, _ count: Int, _ stream: MemoryAddress) -> Int
+
+@ffi("strtol")
+fun c_strtol(_ s: MemoryAddress, _ endptr: PointerToMutable<MemoryAddress>, _ base: Int32) -> Int
+
+@ffi("socket")
+fun c_socket(_ domain: Int32, _ socktype: Int32, _ proto: Int32) -> Int32
+
+@ffi("connect")
+fun c_connect(_ fd: Int32, _ addr: MemoryAddress, _ addrlen: UInt32) -> Int32
+
+@ffi("close")
+fun c_close(_ fd: Int32) -> Int32
+
+@ffi("send")
+fun c_send(_ fd: Int32, _ buf: MemoryAddress, _ len: Int, _ flags: Int32) -> Int
+
+@ffi("recv")
+fun c_recv(_ fd: Int32, _ buf: MemoryAddress, _ len: Int, _ flags: Int32) -> Int
+
+@ffi("fcntl")
+fun c_fcntl(_ fd: Int32, _ cmd: Int32, _ arg: Int32) -> Int32
+
+@ffi("getsockopt")
+fun c_getsockopt(
+  _ fd: Int32,
+  _ level: Int32,
+  _ optname: Int32,
+  _ optval: PointerToMutable<Int32>,
+  _ optlen: PointerToMutable<UInt32>
+) -> Int32
+
+@ffi("poll")
+fun c_poll(_ fds: MemoryAddress, _ nfds: UInt64, _ timeout_ms: Int32) -> Int32
+
+@ffi("inet_addr")
+fun c_inet_addr(_ cp: MemoryAddress) -> UInt32
+
+@ffi("htons")
+fun c_htons(_ hostshort: UInt16) -> UInt16
+
+@ffi("clock_gettime")
+fun c_clock_gettime(_ clk_id: Int32, _ tp: MemoryAddress) -> Int32
+
+@ffi("usleep")
+fun c_usleep(_ usec: UInt32) -> Int32
+
+@ffi("exit")
+fun c_exit(_ code: Int32) -> Never
+
+@ffi("hylo_runtime_argc")
+fun runtime_argc() -> Int32
+
+@ffi("hylo_runtime_argv")
+fun runtime_argv(_ index: Int32) -> MemoryAddress
+
+type Timespec {
+  public var tv_sec: Int64
+  public var tv_nsec: Int64
+
+  public memberwise init
+}
+
+type PollFd {
+  public var fd: Int32
+  public var events: Int16
+  public var revents: Int16
+
+  public memberwise init
+}
+
+type SockAddrIn {
+  public var sin_family: UInt16
+  public var sin_port: UInt16
+  public var sin_addr: UInt32
+  public var zero0: UInt64
+
+  public memberwise init
+}
+
+type JobInput {
+  public var id: String
+  public var timeout_ms: Int64
+
+  public memberwise init
+}
+
+type JobResult {
+  public var id: String
+  public var kind: Int // 0:ok, 1:http_error, 2:timeout
+  public var detail: Int64
+
+  public memberwise init
+}
+
+type ActiveConn {
+  public var fd: Int32
+  public var job_id: String
+  public var deadline_ms: Int64
+  public var state: Int // 0:connecting, 1:sending, 2:receiving
+  public var req_bytes: Array<UInt8>
+  public var sent: Int
+  public var resp_bytes: Array<UInt8>
+
+  public memberwise init
+}
+
+fun now_ms() -> Int64 {
+  var ts = Timespec(tv_sec: 0, tv_nsec: 0)
+  _ = with_mutable_pointer(to: &ts, fun(_ ptr) {
+    c_clock_gettime(1, ptr.address())
+  })
+  return ts.tv_sec * 1000 + ts.tv_nsec / 1_000_000
+}
+
+fun read_all_bytes(_ path_ptr: MemoryAddress) -> Array<UInt8> {
+  let mode = "rb"
+  let fp = mode.with_c_string(fun(_ m) { c_fopen(path_ptr, m) })
+  if fp == MemoryAddress.null() {
+    c_exit(1)
+  }
+  _ = c_fseek(fp, 0, 2)
+  let file_size = Int(c_ftell(fp))
+  _ = c_fseek(fp, 0, 0)
+  var buf = Array<UInt8>(count: file_size, initialized_with: fun(_) { 0 })
+  if file_size > 0 {
+    _ = buf.with_unsafe_mutable_buffer(fun(_ span) {
+      c_fread(span.base_address(), 1, file_size, fp)
+    })
+  }
+  _ = c_fclose(fp)
+  return buf
+}
+
+fun arg_string(_ index: Int32) -> String {
+  let ptr = runtime_argv(index)
+  return String(c_string: ptr)
+}
+
+fun percent_encode(_ input: String) -> String {
+  let hex: Array<UInt8> = [48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 65, 66, 67, 68, 69, 70]
+  let bytes = input.utf8()
+  var out = Array<UInt8>()
+  var i = 0
+  while i < bytes.count() {
+    let c = bytes[i]
+    let safe = (c >= 65 && c <= 90) || (c >= 97 && c <= 122) ||
+               (c >= 48 && c <= 57) || c == 45 || c == 95 || c == 46 || c == 126
+    if safe {
+      &out.append(c)
+    } else {
+      &out.append(37)
+      &out.append(hex[Int((c >> 4) & 0x0F)])
+      &out.append(hex[Int(c & 0x0F)])
+    }
+    &i += 1
+  }
+  return String(decoding_utf8: out)
+}
+
+fun parse_jobs(_ bytes: Array<UInt8>) -> Array<JobInput> {
+  var jobs = Array<JobInput>()
+  var i = 0
+  let n = bytes.count()
+  while i < n {
+    let ls = i
+    while i < n && bytes[i] != 10 && bytes[i] != 13 {
+      &i += 1
+    }
+    var s = ls
+    var e = i
+    if i < n && bytes[i] == 13 { &i += 1 }
+    if i < n && bytes[i] == 10 { &i += 1 }
+    while s < e && (bytes[s] == 32 || bytes[s] == 9) { &s += 1 }
+    while e > s && (bytes[e - 1] == 32 || bytes[e - 1] == 9) { &e -= 1 }
+    if s == e || bytes[s] == 35 { continue }
+
+    var id_end = s
+    while id_end < e && bytes[id_end] != 32 && bytes[id_end] != 9 { &id_end += 1 }
+    var t_start = id_end
+    while t_start < e && (bytes[t_start] == 32 || bytes[t_start] == 9) { &t_start += 1 }
+    if t_start < e {
+      var id_buf = Array<UInt8>()
+      var k = s
+      while k < id_end {
+        &id_buf.append(bytes[k])
+        &k += 1
+      }
+      var t_val: Int64 = 0
+      var tk = t_start
+      while tk < e && bytes[tk] >= 48 && bytes[tk] <= 57 {
+        &t_val = t_val * 10 + Int64(bytes[tk] - 48)
+        &tk += 1
+      }
+      &jobs.append(JobInput(id: String(decoding_utf8: id_buf), timeout_ms: t_val))
+    }
+  }
+  return jobs
+}
+
+fun ascii_less(_ a: String, _ b: String) -> Bool {
+  let ab = a.utf8()
+  let bb = b.utf8()
+  let min_len = if ab.count() < bb.count() { ab.count() } else { bb.count() }
+  var i = 0
+  while i < min_len {
+    if ab[i] != bb[i] {
+      return ab[i] < bb[i]
+    }
+    &i += 1
+  }
+  return ab.count() < bb.count()
+}
+
+fun sort_results(_ items: inout Array<JobResult>) {
+  if items.count() < 2 { return }
+  var gap = items.count() / 2
+  while gap > 0 {
+    var i = gap
+    while i < items.count() {
+      let temp = items[i]
+      var j = i
+      while j >= gap && ascii_less(temp.id, items[j - gap].id) {
+        &items[j] = items[j - gap]
+        &j -= gap
+      }
+      &items[j] = temp
+      &i += 1
+    }
+    &gap /= 2
+  }
+}
+
+fun parse_http_outcome(_ id: String, _ resp: Array<UInt8>) -> JobResult {
+  var hdr_end = -1
+  if resp.count() >= 4 {
+    var i = 0
+    while i <= resp.count() - 4 {
+      if resp[i] == 13 && resp[i + 1] == 10 && resp[i + 2] == 13 && resp[i + 3] == 10 {
+        &hdr_end = i
+        break
+      }
+      &i += 1
+    }
+  }
+  if hdr_end < 0 {
+    return JobResult(id: id, kind: 2, detail: 0)
+  }
+
+  var p = 0
+  while p < hdr_end && resp[p] != 32 { &p += 1 }
+  while p < hdr_end && resp[p] == 32 { &p += 1 }
+  var status: Int64 = 0
+  while p < hdr_end && resp[p] >= 48 && resp[p] <= 57 {
+    &status = status * 10 + Int64(resp[p] - 48)
+    &p += 1
+  }
+  if status == 0 {
+    return JobResult(id: id, kind: 2, detail: 0)
+  }
+  if status != 200 {
+    return JobResult(id: id, kind: 1, detail: status)
+  }
+
+  var bs = hdr_end + 4
+  var be = resp.count()
+  while bs < be && (resp[bs] == 32 || resp[bs] == 9 || resp[bs] == 10 || resp[bs] == 13) { &bs += 1 }
+  while be > bs && (resp[be - 1] == 32 || resp[be - 1] == 9 || resp[be - 1] == 10 || resp[be - 1] == 13) { &be -= 1 }
+  if bs == be {
+    return JobResult(id: id, kind: 2, detail: 0)
+  }
+
+  var sign: Int64 = 1
+  if resp[bs] == 45 {
+    &sign = -1
+    &bs += 1
+  }
+  if bs == be {
+    return JobResult(id: id, kind: 2, detail: 0)
+  }
+  var val: Int64 = 0
+  while bs < be {
+    if resp[bs] < 48 || resp[bs] > 57 {
+      return JobResult(id: id, kind: 2, detail: 0)
+    }
+    &val = val * 10 + Int64(resp[bs] - 48)
+    &bs += 1
+  }
+  return JobResult(id: id, kind: 0, detail: sign * val)
+}
+
+fun parse_host_port(_ base_url: String) -> (host: String, port: UInt16, base_path: String) {
+  let bytes = base_url.utf8()
+  var i = 0
+  // skip http://
+  if bytes.count() >= 7 {
+    &i = 7
+  }
+  let host_start = i
+  while i < bytes.count() && bytes[i] != 58 && bytes[i] != 47 {
+    &i += 1
+  }
+  var host_buf = Array<UInt8>()
+  var k = host_start
+  while k < i {
+    &host_buf.append(bytes[k])
+    &k += 1
+  }
+  var host = String(decoding_utf8: host_buf)
+  if host == "localhost" {
+    &host = "127.0.0.1"
+  }
+
+  var port: UInt16 = 80
+  if i < bytes.count() && bytes[i] == 58 {
+    &i += 1
+    var p_val: Int = 0
+    while i < bytes.count() && bytes[i] >= 48 && bytes[i] <= 57 {
+      &p_val = p_val * 10 + Int(bytes[i] - 48)
+      &i += 1
+    }
+    if p_val > 0 {
+      &port = UInt16(p_val)
+    }
+  }
+
+  var path_end = bytes.count()
+  while path_end > i && bytes[path_end - 1] == 47 {
+    &path_end -= 1
+  }
+  var path_buf = Array<UInt8>()
+  var pk = i
+  while pk < path_end {
+    &path_buf.append(bytes[pk])
+    &pk += 1
+  }
+  return (host: host, port: port, base_path: String(decoding_utf8: path_buf))
+}
+
+public fun main() {
+  if runtime_argc() < 4 {
+    c_exit(1)
+  }
+  let base_url = arg_string(1)
+  let jobs = parse_jobs(read_all_bytes(runtime_argv(2)))
+  var end = MemoryAddress.null()
+  let parsed_conc = Int(c_strtol(runtime_argv(3), &end, 10))
+  let concurrency = if parsed_conc > 1 { parsed_conc } else { 1 }
+
+  let endpoint = parse_host_port(base_url)
+  let ip = endpoint.host.with_c_string(fun(_ h) { c_inet_addr(h) })
+  var addr = SockAddrIn(
+    sin_family: 2,
+    sin_port: c_htons(endpoint.port),
+    sin_addr: ip,
+    zero0: 0
+  )
+
+  var results = Array<JobResult>()
+  var active = Array<ActiveConn>()
+  var next_job = 0
+  var recv_buf = Array<UInt8>(count: 4096, initialized_with: fun(_) { 0 })
+
+  while next_job < jobs.count() || !active.is_empty() {
+    while active.count() < concurrency && next_job < jobs.count() {
+      let job = jobs[next_job]
+      &next_job += 1
+      let fd = c_socket(2, 1, 0)
+      if fd < 0 {
+        &results.append(JobResult(id: job.id, kind: 2, detail: 0))
+        continue
+      }
+      let flags = c_fcntl(fd, 3, 0)
+      _ = c_fcntl(fd, 4, flags | 4)
+      let rc = with_mutable_pointer(to: &addr, fun(_ ptr) {
+        c_connect(fd, ptr.address(), UInt32(MemoryLayout<SockAddrIn>.size()))
+      })
+      let req_str = "GET \(endpoint.base_path)/job/\(percent_encode(job.id)) HTTP/1.1\r\nHost: \(endpoint.host):\(endpoint.port)\r\nConnection: close\r\n\r\n"
+      var req_arr = Array<UInt8>()
+      let rb = req_str.utf8()
+      var ri = 0
+      while ri < rb.count() {
+        &req_arr.append(rb[ri])
+        &ri += 1
+      }
+      let state = if rc == 0 { 1 } else { 0 }
+      let deadline = now_ms() + (if job.timeout_ms > 1 { job.timeout_ms } else { 1 })
+      &active.append(ActiveConn(
+        fd: fd,
+        job_id: job.id,
+        deadline_ms: deadline,
+        state: state,
+        req_bytes: req_arr,
+        sent: 0,
+        resp_bytes: Array<UInt8>()
+      ))
+    }
+
+    if active.is_empty() {
+      break
+    }
+
+    var pfds = Array<PollFd>()
+    var idx = 0
+    while idx < active.count() {
+      let ev: Int16 = if active[idx].state == 2 { 1 } else { 4 }
+      &pfds.append(PollFd(fd: active[idx].fd, events: ev, revents: 0))
+      &idx += 1
+    }
+
+    _ = pfds.with_unsafe_mutable_buffer(fun(_ span) {
+      c_poll(span.base_address(), UInt64(pfds.count()), 10)
+    })
+
+    let cur_ms = now_ms()
+    var keep = Array<ActiveConn>()
+    var a_idx = 0
+    while a_idx < active.count() {
+      var conn = active[a_idx]
+      let rev = pfds[a_idx].revents
+      if cur_ms >= conn.deadline_ms {
+        _ = c_close(conn.fd)
+        &results.append(JobResult(id: conn.job_id, kind: 2, detail: 0))
+        &a_idx += 1
+        continue
+      }
+
+      if conn.state == 0 && (rev & 4) != 0 {
+        var so_err: Int32 = 0
+        var opt_len: UInt32 = 4
+        let g_rc = with_mutable_pointer(to: &so_err, fun(_ e_ptr) {
+          with_mutable_pointer(to: &opt_len, fun(_ l_ptr) {
+            c_getsockopt(conn.fd, 0xffff, 0x1007, e_ptr, l_ptr)
+          })
+        })
+        if g_rc != 0 || so_err != 0 {
+          _ = c_close(conn.fd)
+          &results.append(JobResult(id: conn.job_id, kind: 2, detail: 0))
+          &a_idx += 1
+          continue
+        }
+        &conn.state = 1
+      }
+
+      if conn.state == 1 && ((rev & 4) != 0 || rev == 0) {
+        let rem = conn.req_bytes.count() - conn.sent
+        if rem > 0 {
+          let n = conn.req_bytes.with_unsafe_mutable_buffer(fun(_ span) {
+            c_send(conn.fd, span.base_address().advanced(by: conn.sent), rem, 0)
+          })
+          if n > 0 {
+            &conn.sent += n
+          }
+        }
+        if conn.sent >= conn.req_bytes.count() {
+          &conn.state = 2
+        }
+        &keep.append(conn)
+        &a_idx += 1
+        continue
+      }
+
+      if conn.state == 2 && ((rev & 1) != 0 || (rev & 16) != 0 || (rev & 8) != 0) {
+        let n = recv_buf.with_unsafe_mutable_buffer(fun(_ span) {
+          c_recv(conn.fd, span.base_address(), recv_buf.count(), 0)
+        })
+        if n > 0 {
+          var k = 0
+          while k < n {
+            &conn.resp_bytes.append(recv_buf[k])
+            &k += 1
+          }
+          &keep.append(conn)
+        } else if n == 0 {
+          _ = c_close(conn.fd)
+          &results.append(parse_http_outcome(conn.job_id, conn.resp_bytes))
+        } else {
+          &keep.append(conn)
+        }
+        &a_idx += 1
+        continue
+      }
+
+      &keep.append(conn)
+      &a_idx += 1
+    }
+    &active = keep
+    if !active.is_empty() {
+      _ = c_usleep(1000)
+    }
+  }
+
+  sort_results(&results)
+  var ok_count = 0
+  var fail_count = 0
+  var checksum: Int64 = 0
+  var r_idx = 0
+  while r_idx < results.count() {
+    let r = results[r_idx]
+    if r.kind == 0 {
+      &ok_count += 1
+      &checksum += r.detail
+      print("\(r.id) ok \(r.detail)")
+    } else if r.kind == 1 {
+      &fail_count += 1
+      print("\(r.id) http_error \(r.detail)")
+    } else {
+      &fail_count += 1
+      print("\(r.id) timeout")
+    }
+    &r_idx += 1
+  }
+  print("completed \(ok_count) failed \(fail_count) checksum \(checksum)")
+}
