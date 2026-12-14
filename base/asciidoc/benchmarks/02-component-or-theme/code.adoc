@@ -1,0 +1,42 @@
+= Benchmark Run Status
+ifndef::theme[]
+:theme: light
+endif::[]
+
+ifeval::["{theme}" == "dark"]
+:surface-background: #09090b
+:ink-primary: #fafafa
+:badge-pass: #a7f3d0
+:badge-fail: #fecdd3
+:badge-empty: #d4d4d8
+endif::[]
+
+ifeval::["{theme}" != "dark"]
+:surface-background: #ffffff
+:ink-primary: #18181b
+:badge-pass: #065f46
+:badge-fail: #9f1239
+:badge-empty: #3f3f46
+endif::[]
+
+[cols="<,<",options="header"]
+|===
+| Token | Value ({theme})
+
+| `--surface-background` | `{surface-background}`
+| `--ink-primary` | `{ink-primary}`
+| `--badge-pass` | `{badge-pass}`
+| `--badge-fail` | `{badge-fail}`
+| `--badge-empty` | `{badge-empty}`
+|===
+
+ifdef::populated[]
+[.run-list]
+* Rust (3,369 us) [.status-badge.pass]#pass#
+* Python (84,210 us) [.status-badge.fail]#fail#
+endif::[]
+
+ifndef::populated[]
+[.empty-state]
+No benchmark runs recorded [.status-badge.empty]#empty#
+endif::[]

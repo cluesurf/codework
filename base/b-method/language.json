@@ -1,0 +1,12 @@
+{
+  "slug": "b-method",
+  "name": "B-Method",
+  "category": "standard",
+  "domainPack": "pack-formal",
+  "tags": ["formal_specification", "refinement", "model_checking", "safety_critical", "standard_library"],
+  "entry": "test.mch",
+  "codeEntry": "code.mch",
+  "testEntry": "test.mch",
+  "versionCommand": ["probcli", "-version"],
+  "runCommand": ["probcli", "-model_check", "-check_assertions", "{source}"]
+}

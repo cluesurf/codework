@@ -7,16 +7,18 @@ ELSE.
   COMPUTE is_prime = MAKE(n_limit, 1, 1).
   COMPUTE is_prime(1) = 0.
   COMPUTE p = 2.
-  LOOP.
-    DO IF (is_prime(p) = 1).
-      COMPUTE m = p * p.
-      LOOP.
-        COMPUTE is_prime(m) = 0.
-        COMPUTE m = m + p.
-      END LOOP IF (m > n_limit).
-    END IF.
-    COMPUTE p = p + 1.
-  END LOOP IF (p * p > n_limit).
+  DO IF (p * p <= n_limit).
+    LOOP.
+      DO IF (is_prime(p) = 1).
+        COMPUTE m = p * p.
+        LOOP.
+          COMPUTE is_prime(m) = 0.
+          COMPUTE m = m + p.
+        END LOOP IF (m > n_limit).
+      END IF.
+      COMPUTE p = p + 1.
+    END LOOP IF (p * p > n_limit).
+  END IF.
 
   COMPUTE count_val = 0.
   COMPUTE last_prime = 0.

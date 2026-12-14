@@ -1,0 +1,13 @@
+{
+  "slug": "rocq",
+  "name": "Rocq",
+  "category": "standard",
+  "domainPack": "pack-formal",
+  "tags": ["functional", "dependently_typed", "theorem_proving", "garbage_collected", "standard_library"],
+  "entry": "test.v",
+  "codeEntry": "code.v",
+  "testEntry": "test.v",
+  "versionCommand": ["rocq", "--version"],
+  "buildCommand": ["rocq", "compile", "-Q", "{benchmarkDirectory}", "Bench", "{code}"],
+  "runCommand": ["rocq", "compile", "-Q", "{benchmarkDirectory}", "Bench", "{source}"]
+}

@@ -1,0 +1,11 @@
+{
+  "slug": "idl",
+  "name": "IDL",
+  "category": "standard",
+  "tags": ["array", "reference_counted", "interpreted", "standard_library"],
+  "entry": "test.pro",
+  "codeEntry": "code.pro",
+  "testEntry": "test.pro",
+  "versionCommand": ["idl", "-e", "print, !version.release"],
+  "runCommand": ["idl", "-quiet", "-e", ".run {code}", "-e", ".run {source}"]
+}

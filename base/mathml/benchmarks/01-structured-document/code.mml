@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mtable rowspacing="0.8ex" columnalign="left">
+    <mtr>
+      <mtd>
+        <mtext mathvariant="bold">Prime Sieve Summary</mtext>
+      </mtd>
+    </mtr>
+    <mtr>
+      <mtd>
+        <mrow>
+          <mtext>Bounds: </mtext>
+          <mn>2</mn>
+          <mo>&lt;=</mo>
+          <mi>n</mi>
+          <mo>&lt;</mo>
+          <mn>1000000</mn>
+          <mo>&amp;</mo>
+          <mi>limit</mi>
+          <mo>&gt;</mo>
+          <mn>1</mn>
+        </mrow>
+      </mtd>
+    </mtr>
+    <mtr>
+      <mtd>
+        <mtable frame="solid" rowlines="solid none none" columnlines="none" columnalign="left right right left">
+          <mtr>
+            <mtd><mtext mathvariant="bold">Language</mtext></mtd>
+            <mtd><mtext mathvariant="bold">Median (us)</mtext></mtd>
+            <mtd><mtext mathvariant="bold">Peak Memory (KB)</mtext></mtd>
+            <mtd><mtext mathvariant="bold">Status</mtext></mtd>
+          </mtr>
+          <mtr>
+            <mtd><mtext>Rust</mtext></mtd>
+            <mtd><mn>3369</mn></mtd>
+            <mtd><mn>2976</mn></mtd>
+            <mtd><mtext>pass</mtext></mtd>
+          </mtr>
+          <mtr>
+            <mtd><mtext>Go</mtext></mtd>
+            <mtd><mn>7840</mn></mtd>
+            <mtd><mn>6144</mn></mtd>
+            <mtd><mtext>pass</mtext></mtd>
+          </mtr>
+          <mtr>
+            <mtd><mtext>Python</mtext></mtd>
+            <mtd><mn>84210</mn></mtd>
+            <mtd><mn>14336</mn></mtd>
+            <mtd><mtext>pass</mtext></mtd>
+          </mtr>
+        </mtable>
+      </mtd>
+    </mtr>
+    <mtr>
+      <mtd>
+        <mrow>
+          <mi>T</mi>
+          <mo>(</mo>
+          <mi>n</mi>
+          <mo>)</mo>
+          <mo>=</mo>
+          <mi>O</mi>
+          <mo>(</mo>
+          <mi>n</mi>
+          <mo>&#x2062;</mo>
+          <mi>log</mi>
+          <mo>&#x2061;</mo>
+          <mi>log</mi>
+          <mo>&#x2061;</mo>
+          <mi>n</mi>
+          <mo>)</mo>
+        </mrow>
+      </mtd>
+    </mtr>
+  </mtable>
+</math>

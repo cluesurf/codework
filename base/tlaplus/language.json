@@ -1,0 +1,12 @@
+{
+  "slug": "tlaplus",
+  "name": "TLA+",
+  "category": "standard",
+  "domainPack": "pack-formal",
+  "tags": ["formal_specification", "temporal_logic", "model_checking", "declarative", "standard_library"],
+  "entry": "test.tla",
+  "codeEntry": "code.tla",
+  "testEntry": "test.tla",
+  "versionCommand": ["java", "-cp", "tla2tools.jar", "tlc2.TLC", "-h"],
+  "runCommand": ["java", "-cp", "tla2tools.jar", "tlc2.TLC", "-deadlock", "{source}"]
+}

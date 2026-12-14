@@ -1,0 +1,13 @@
+{
+  "slug": "pluscal",
+  "name": "PlusCal",
+  "category": "standard",
+  "domainPack": "pack-formal",
+  "tags": ["formal_specification", "imperative", "model_checking", "temporal_logic", "standard_library"],
+  "entry": "test.tla",
+  "codeEntry": "code.tla",
+  "testEntry": "test.tla",
+  "versionCommand": ["java", "-cp", "tla2tools.jar", "pcal.trans", "-version"],
+  "buildCommand": ["java", "-cp", "tla2tools.jar", "pcal.trans", "-nocfg", "{code}"],
+  "runCommand": ["java", "-cp", "tla2tools.jar", "tlc2.TLC", "-deadlock", "{source}"]
+}

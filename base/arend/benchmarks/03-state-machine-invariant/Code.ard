@@ -1,0 +1,139 @@
+\data Empty
+
+\func Not (A : \Type) : \Type => A -> Empty
+
+\func absurd {A : \Type} (e : Empty) : A => \case e \with {}
+
+\func transport {A : \Type} (B : A -> \Type) {a a' : A} (p : a = a') (b : B a) : B a' =>
+  coe (\lam i => B (p @ i)) b right
+
+\record Pair (A B : \Type)
+  | first : A
+  | second : B
+
+\data ProcessPhase
+  | Idle
+  | Waiting
+  | Critical
+
+\data LockOwner
+  | Nobody
+  | First
+  | Second
+
+\record State
+  | processOne : ProcessPhase
+  | processTwo : ProcessPhase
+  | lockOwner : LockOwner
+
+\func initialState : State => \new State {
+  | processOne => Idle
+  | processTwo => Idle
+  | lockOwner => Nobody
+}
+
+\func Invariant (state : State) : \Type =>
+  Pair (state.processOne = Critical -> state.lockOwner = First)
+       (state.processTwo = Critical -> state.lockOwner = Second)
+
+\func MutualExclusion (state : State) : \Type =>
+  Not (Pair (state.processOne = Critical) (state.processTwo = Critical))
+
+\data Step (s s' : State)
+  | requestOne (p2 : ProcessPhase) (owner : LockOwner)
+      (s = \new State Idle p2 owner)
+      (s' = \new State Waiting p2 owner)
+  | enterOne (p2 : ProcessPhase)
+      (s = \new State Waiting p2 Nobody)
+      (s' = \new State Critical p2 First)
+  | leaveOne (p2 : ProcessPhase)
+      (s = \new State Critical p2 First)
+      (s' = \new State Idle p2 Nobody)
+  | requestTwo (p1 : ProcessPhase) (owner : LockOwner)
+      (s = \new State p1 Idle owner)
+      (s' = \new State p1 Waiting owner)
+  | enterTwo (p1 : ProcessPhase)
+      (s = \new State p1 Waiting Nobody)
+      (s' = \new State p1 Critical Second)
+  | leaveTwo (p1 : ProcessPhase)
+      (s = \new State p1 Critical Second)
+      (s' = \new State p1 Idle Nobody)
+
+\data Reachable (s : State)
+  | reachInit (s = initialState)
+  | reachStep (prev : State) (Reachable prev) (Step prev s)
+
+\func sym {A : \Type} {a a' : A} (p : a = a') : a' = a =>
+  coe (\lam i => p @ i = a) idp right
+
+\func trans {A : \Type} {a b c : A} (p : a = b) (q : b = c) : a = c =>
+  coe (\lam i => a = q @ i) p right
+
+\func phase-idle-not-critical (p : Idle = Critical) : Empty =>
+  transport (\lam x => \case x \with { | Idle => Nat | Waiting => Empty | Critical => Empty }) p 0
+
+\func phase-waiting-not-critical (p : Waiting = Critical) : Empty =>
+  transport (\lam x => \case x \with { | Idle => Empty | Waiting => Nat | Critical => Empty }) p 0
+
+\func owner-first-not-second (p : First = Second) : Empty =>
+  transport (\lam x => \case x \with { | Nobody => Empty | First => Nat | Second => Empty }) p 0
+
+\func owner-nobody-not-first (p : Nobody = First) : Empty =>
+  transport (\lam x => \case x \with { | Nobody => Nat | First => Empty | Second => Empty }) p 0
+
+\func owner-nobody-not-second (p : Nobody = Second) : Empty =>
+  transport (\lam x => \case x \with { | Nobody => Nat | First => Empty | Second => Empty }) p 0
+
+\func invariant-implies-mutex (s : State) (inv : Invariant s) : MutualExclusion s =>
+  \lam both => owner-first-not-second (trans (sym (inv.first both.first)) (inv.second both.second))
+
+\func initial-invariant : Invariant initialState =>
+  \new Pair {
+    | first => \lam p => absurd (phase-idle-not-critical p)
+    | second => \lam p => absurd (phase-idle-not-critical p)
+  }
+
+\func step-preserves-invariant (s s' : State) (inv : Invariant s) (st : Step s s') : Invariant s' \elim st
+  | requestOne p2 owner eq1 eq2 =>
+    \let inv0 => transport Invariant eq1 inv
+    \in transport Invariant (sym eq2) (\new Pair {
+      | first => \lam p => absurd (phase-waiting-not-critical p)
+      | second => inv0.second
+    })
+  | enterOne p2 eq1 eq2 =>
+    \let inv0 => transport Invariant eq1 inv
+    \in transport Invariant (sym eq2) (\new Pair {
+      | first => \lam _ => idp
+      | second => \lam c2 => absurd (owner-nobody-not-second (inv0.second c2))
+    })
+  | leaveOne p2 eq1 eq2 =>
+    \let inv0 => transport Invariant eq1 inv
+    \in transport Invariant (sym eq2) (\new Pair {
+      | first => \lam p => absurd (phase-idle-not-critical p)
+      | second => \lam c2 => absurd (owner-first-not-second (inv0.second c2))
+    })
+  | requestTwo p1 owner eq1 eq2 =>
+    \let inv0 => transport Invariant eq1 inv
+    \in transport Invariant (sym eq2) (\new Pair {
+      | first => inv0.first
+      | second => \lam p => absurd (phase-waiting-not-critical p)
+    })
+  | enterTwo p1 eq1 eq2 =>
+    \let inv0 => transport Invariant eq1 inv
+    \in transport Invariant (sym eq2) (\new Pair {
+      | first => \lam c1 => absurd (owner-nobody-not-first (inv0.first c1))
+      | second => \lam _ => idp
+    })
+  | leaveTwo p1 eq1 eq2 =>
+    \let inv0 => transport Invariant eq1 inv
+    \in transport Invariant (sym eq2) (\new Pair {
+      | first => \lam c1 => absurd (owner-first-not-second (sym (inv0.first c1)))
+      | second => \lam p => absurd (phase-idle-not-critical p)
+    })
+
+\func reachable-invariant (s : State) (r : Reachable s) : Invariant s \elim r
+  | reachInit eq => transport Invariant (sym eq) initial-invariant
+  | reachStep prev rprev st => step-preserves-invariant prev s (reachable-invariant prev rprev) st
+
+\func reachable-mutex (s : State) (r : Reachable s) : MutualExclusion s =>
+  invariant-implies-mutex s (reachable-invariant s r)

@@ -1,0 +1,13 @@
+{
+  "slug": "smt-lib",
+  "name": "SMT-LIB",
+  "category": "standard",
+  "domainPack": "pack-grammar-logic",
+  "tags": ["declarative", "logic", "constraint", "smt", "single_threaded", "interpreted", "standard_library"],
+  "entry": "test.smt2",
+  "codeEntry": "code.smt2",
+  "testEntry": "test.smt2",
+  "versionCommand": ["z3", "--version"],
+  "buildCommand": ["sh", "-c", "cat \"$1\" \"$2\" > \"$3\"", "sh", "{code}", "{source}", "{buildDirectory}/combined.smt2"],
+  "runCommand": ["z3", "-smt2", "{buildDirectory}/combined.smt2"]
+}

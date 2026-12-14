@@ -1,0 +1,1 @@
+Greet ← "Hello, world!"

@@ -1,0 +1,12 @@
+{
+  "slug": "latex",
+  "name": "LaTeX",
+  "category": "standard",
+  "domainPack": "pack-markup-ui",
+  "tags": ["markup", "typesetting", "declarative", "macro_expansion", "standard_library"],
+  "entry": "test.sh",
+  "codeEntry": "code.tex",
+  "testEntry": "test.sh",
+  "versionCommand": ["pdflatex", "--version"],
+  "runCommand": ["sh", "{source}", "{code}", "{buildDirectory}"]
+}

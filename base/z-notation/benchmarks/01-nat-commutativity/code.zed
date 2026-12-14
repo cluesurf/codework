@@ -1,0 +1,10 @@
+\begin{zsection}
+  \SECTION code \parents standard\_toolkit
+\end{zsection}
+
+\begin{axdef}
+  add : \nat \cross \nat \fun \nat
+\where
+  \forall b : \nat @ add(0, b) = b \\
+  \forall a, b : \nat @ add(a + 1, b) = add(a, b) + 1
+\end{axdef}

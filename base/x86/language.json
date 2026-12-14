@@ -1,0 +1,13 @@
+{
+  "slug": "x86",
+  "name": "x86",
+  "category": "standard",
+  "domainPack": "pack-assembly",
+  "tags": ["assembly", "single_threaded", "manual_memory", "aot"],
+  "entry": "test.s",
+  "codeEntry": "code.s",
+  "testEntry": "test.s",
+  "versionCommand": ["i686-linux-gnu-gcc", "--version"],
+  "buildCommand": ["i686-linux-gnu-gcc", "-m32", "-nostdlib", "-static", "-o", "{artifact}", "{code}", "{source}"],
+  "runCommand": ["qemu-i386", "{artifact}"]
+}

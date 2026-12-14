@@ -1,0 +1,72 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor}
+
+\newcommand{\ApplyTheme}[1]{%
+  \def\selectedTheme{#1}%
+  \def\darkKeyword{dark}%
+  \ifx\selectedTheme\darkKeyword
+    \definecolor{SurfaceBg}{HTML}{09090B}%
+    \definecolor{InkPrimary}{HTML}{FAFAFA}%
+    \definecolor{BadgePassBg}{HTML}{064E3B}%
+    \definecolor{BadgePassInk}{HTML}{A7F3D0}%
+    \definecolor{BadgeFailBg}{HTML}{881337}%
+    \definecolor{BadgeFailInk}{HTML}{FECDD3}%
+    \definecolor{BadgeEmptyBg}{HTML}{27272A}%
+    \definecolor{BadgeEmptyInk}{HTML}{D4D4D8}%
+  \else
+    \definecolor{SurfaceBg}{HTML}{FFFFFF}%
+    \definecolor{InkPrimary}{HTML}{18181B}%
+    \definecolor{BadgePassBg}{HTML}{D1FAE5}%
+    \definecolor{BadgePassInk}{HTML}{065F46}%
+    \definecolor{BadgeFailBg}{HTML}{FFE4E6}%
+    \definecolor{BadgeFailInk}{HTML}{9F1239}%
+    \definecolor{BadgeEmptyBg}{HTML}{E4E4E7}%
+    \definecolor{BadgeEmptyInk}{HTML}{3F3F46}%
+  \fi
+}
+
+\newcommand{\StatusBadge}[1]{%
+  \def\statusValue{#1}%
+  \def\passKey{pass}%
+  \def\failKey{fail}%
+  \ifx\statusValue\passKey
+    \colorbox{BadgePassBg}{\textcolor{BadgePassInk}{\textbf{pass}}}%
+  \else
+    \ifx\statusValue\failKey
+      \colorbox{BadgeFailBg}{\textcolor{BadgeFailInk}{\textbf{fail}}}%
+    \else
+      \colorbox{BadgeEmptyBg}{\textcolor{BadgeEmptyInk}{\textbf{empty}}}%
+    \fi
+  \fi
+}
+
+\newcommand{\RunItem}[3]{%
+  \item \textbf{#1} (#2 us) \hfill \StatusBadge{#3}%
+}
+
+\newcommand{\RenderRunList}[1]{%
+  \def\runBody{#1}%
+  \ifx\runBody\empty
+    \noindent No benchmark runs recorded \StatusBadge{empty}\par
+  \else
+    \begin{itemize}
+      #1
+    \end{itemize}
+  \fi
+}
+
+\begin{document}
+
+\ApplyTheme{light}
+\section*{Populated Runs (Light Tokens)}
+\RenderRunList{%
+  \RunItem{Rust}{3,369}{pass}
+  \RunItem{Python}{84,210}{fail}
+}
+
+\ApplyTheme{dark}
+\section*{Empty Runs (Dark Tokens)}
+\RenderRunList{}
+
+\end{document}

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" width="640" height="240" role="img" aria-label="Responsive light and dark benchmark run states">
+  <style>
+    :root {
+      --surface-background: #ffffff;
+      --surface-panel: #f4f4f5;
+      --ink-primary: #18181b;
+      --ink-muted: #52525b;
+      --badge-pass-fill: #d1fae5;
+      --badge-pass-ink: #065f46;
+      --badge-fail-fill: #ffe4e6;
+      --badge-fail-ink: #9f1239;
+      --badge-empty-fill: #e4e4e7;
+      --badge-empty-ink: #3f3f46;
+      --heading-size: 16px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --surface-background: #09090b;
+        --surface-panel: #18181b;
+        --ink-primary: #fafafa;
+        --ink-muted: #a1a1aa;
+        --badge-pass-fill: #064e3b;
+        --badge-pass-ink: #a7f3d0;
+        --badge-fail-fill: #881337;
+        --badge-fail-ink: #fecdd3;
+        --badge-empty-fill: #27272a;
+        --badge-empty-ink: #d4d4d8;
+      }
+    }
+
+    @media (max-width: 520px) {
+      :root {
+        --heading-size: 14px;
+      }
+    }
+
+    .canvas { fill: var(--surface-background); }
+    .panel { fill: var(--surface-panel); }
+    .title { font: 600 var(--heading-size) system-ui, sans-serif; fill: var(--ink-primary); }
+    .label { font: 400 13px system-ui, sans-serif; fill: var(--ink-primary); }
+    .muted { font: 400 13px system-ui, sans-serif; fill: var(--ink-muted); }
+    .badge-pass { fill: var(--badge-pass-fill); }
+    .badge-pass-text { font: 600 11px system-ui, sans-serif; fill: var(--badge-pass-ink); }
+    .badge-fail { fill: var(--badge-fail-fill); }
+    .badge-fail-text { font: 600 11px system-ui, sans-serif; fill: var(--badge-fail-ink); }
+    .badge-empty { fill: var(--badge-empty-fill); }
+    .badge-empty-text { font: 600 11px system-ui, sans-serif; fill: var(--badge-empty-ink); }
+  </style>
+
+  <defs>
+    <rect id="status-badge-shape" x="0" y="0" width="56" height="22" rx="4"/>
+  </defs>
+
+  <rect class="canvas" x="0" y="0" width="640" height="240"/>
+
+  <g id="populated-state" transform="translate(20, 20)">
+    <rect class="panel" x="0" y="0" width="290" height="200" rx="4"/>
+    <text class="title" x="16" y="30">Populated Runs</text>
+
+    <text class="label" x="16" y="72">Rust (3,369 us)</text>
+    <use href="#status-badge-shape" x="218" y="56" class="badge-pass"/>
+    <text class="badge-pass-text" x="246" y="71" text-anchor="middle">pass</text>
+
+    <text class="label" x="16" y="114">Python (84,210 us)</text>
+    <use href="#status-badge-shape" x="218" y="98" class="badge-fail"/>
+    <text class="badge-fail-text" x="246" y="113" text-anchor="middle">fail</text>
+  </g>
+
+  <g id="empty-state" transform="translate(330, 20)">
+    <rect class="panel" x="0" y="0" width="290" height="200" rx="4"/>
+    <text class="title" x="16" y="30">Empty Runs</text>
+    <text class="muted" x="16" y="72">No benchmark runs recorded</text>
+    <use href="#status-badge-shape" x="16" y="90" class="badge-empty"/>
+    <text class="badge-empty-text" x="44" y="105" text-anchor="middle">empty</text>
+  </g>
+</svg>

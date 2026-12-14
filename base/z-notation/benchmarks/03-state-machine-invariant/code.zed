@@ -1,0 +1,63 @@
+\begin{zsection}
+  \SECTION code \parents standard\_toolkit
+\end{zsection}
+
+\begin{zed}
+  Proc ::= p1 | p2 \\
+  Loc ::= idle | wait | cs \\
+  Bool ::= bfalse | btrue
+\end{zed}
+
+\begin{axdef}
+  other : Proc \fun Proc
+\where
+  other(p1) = p2 \land other(p2) = p1
+\end{axdef}
+
+\begin{schema}{MutexState}
+  flag : Proc \fun Bool \\
+  turn : Proc \\
+  loc : Proc \fun Loc
+\where
+  \forall p : Proc @ (loc(p) \in \{ wait, cs \} \implies flag(p) = btrue) \\
+  \lnot (loc(p1) = cs \land loc(p2) = cs)
+\end{schema}
+
+\begin{schema}{InitMutex}
+  MutexState'
+\where
+  flag' = \{ p1 \mapsto bfalse, p2 \mapsto bfalse \} \\
+  turn' = p1 \\
+  loc' = \{ p1 \mapsto idle, p2 \mapsto idle \}
+\end{schema}
+
+\begin{schema}{Request}
+  \Delta MutexState \\
+  p? : Proc
+\where
+  loc(p?) = idle \\
+  flag' = flag \oplus \{ p? \mapsto btrue \} \\
+  turn' = other(p?) \\
+  loc' = loc \oplus \{ p? \mapsto wait \}
+\end{schema}
+
+\begin{schema}{EnterCS}
+  \Delta MutexState \\
+  p? : Proc
+\where
+  loc(p?) = wait \\
+  flag(other(p?)) = bfalse \lor turn = p? \\
+  flag' = flag \\
+  turn' = turn \\
+  loc' = loc \oplus \{ p? \mapsto cs \}
+\end{schema}
+
+\begin{schema}{ExitCS}
+  \Delta MutexState \\
+  p? : Proc
+\where
+  loc(p?) = cs \\
+  flag' = flag \oplus \{ p? \mapsto bfalse \} \\
+  turn' = turn \\
+  loc' = loc \oplus \{ p? \mapsto idle \}
+\end{schema}

@@ -1,0 +1,35 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{booktabs}
+
+\begin{document}
+
+\section*{Prime Sieve Summary}
+
+Bounds: $2 \le n < 1000000$ and text form 2 \textless{} n \textgreater{} 1 \& status = pass.
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{l r r l}
+    \toprule
+    Language & Median (us) & Peak Memory (KB) & Status \\
+    \midrule
+    Rust   &  3,369 &  2,976 & pass \\
+    Go     &  7,840 &  6,144 & pass \\
+    Python & 84,210 & 14,336 & pass \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{verbatim}
+for (let prime = 2; prime * prime <= limit && limit > 1; prime += 1) {
+  markMultiples(prime, limit);
+}
+\end{verbatim}
+
+\[
+  T(n) = O(n \log \log n)
+\]
+
+\end{document}

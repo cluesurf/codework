@@ -1,0 +1,12 @@
+{
+  "slug": "cairo",
+  "name": "Cairo",
+  "category": "standard",
+  "tags": ["single_threaded", "aot", "standard_library"],
+  "entry": "test.cairo",
+  "codeEntry": "code.cairo",
+  "testEntry": "test.cairo",
+  "versionCommand": ["scarb", "--version"],
+  "buildCommand": ["scarb", "build"],
+  "runCommand": ["cairo-test", "{benchmarkDirectory}"]
+}

@@ -1,0 +1,12 @@
+{
+  "slug": "move",
+  "name": "Move",
+  "category": "standard",
+  "tags": ["single_threaded", "ownership", "aot", "standard_library"],
+  "entry": "test.move",
+  "codeEntry": "code.move",
+  "testEntry": "test.move",
+  "versionCommand": ["move", "--version"],
+  "buildCommand": ["move", "build", "--path", "{benchmarkDirectory}"],
+  "runCommand": ["move", "test", "--path", "{benchmarkDirectory}"]
+}

@@ -1,0 +1,26 @@
+\begin{zsection}
+  \SECTION code \parents standard\_toolkit
+\end{zsection}
+
+\begin{axdef}
+  IsSorted : \power (\seq \arithmos) \\
+  CountOf : (\seq \arithmos \cross \arithmos) \fun \nat
+\where
+  \forall s : \seq \arithmos @ s \in IsSorted \iff
+    (\forall i : 1 \upto (\# s - 1) @ s(i) \leq s(i + 1)) \\
+  \forall s : \seq \arithmos; v : \arithmos @
+    CountOf(s, v) = \# \{ i : \dom s | s(i) = v \}
+\end{axdef}
+
+\begin{schema}{InsertSorted}
+  input? : \seq \arithmos \\
+  key? : \arithmos \\
+  output! : \seq \arithmos
+\where
+  input? \in IsSorted \\
+  \exists prefix, suffix : \seq \arithmos @
+    input? = prefix \cat suffix \land
+    output! = prefix \cat \langle key? \rangle \cat suffix \land
+    (\forall x : \ran prefix @ x \leq key?) \land
+    (\forall y : \ran suffix @ key? \leq y)
+\end{schema}

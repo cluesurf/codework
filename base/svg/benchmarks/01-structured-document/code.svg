@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320" role="img" aria-labelledby="card-title card-description">
+  <title id="card-title">Prime Sieve Summary</title>
+  <desc id="card-description">Structured benchmark summary card with aligned numeric columns and complexity block.</desc>
+  <style>
+    .surface { fill: #ffffff; stroke: #e4e4e7; stroke-width: 1; }
+    .band { fill: #f4f4f5; }
+    .heading { font: 600 20px system-ui, sans-serif; fill: #18181b; }
+    .subtitle { font: 400 13px system-ui, sans-serif; fill: #52525b; }
+    .header-label { font: 600 12px system-ui, sans-serif; fill: #3f3f46; }
+    .cell-text { font: 400 14px system-ui, sans-serif; fill: #18181b; }
+    .cell-number { font: 400 14px system-ui, sans-serif; font-variant-numeric: tabular-nums; fill: #18181b; }
+    .code-box { fill: #18181b; }
+    .code-text { font: 400 13px monospace; fill: #fafafa; }
+  </style>
+
+  <rect class="surface" x="1" y="1" width="638" height="318" rx="4"/>
+  <text class="heading" x="24" y="38">Prime Sieve Summary</text>
+  <text class="subtitle" x="24" y="60">Bounds: 2 &lt;= n &lt; 1000000 &amp; status = pass</text>
+
+  <rect class="band" x="24" y="78" width="592" height="30" rx="2"/>
+  <text class="header-label" x="36" y="98" text-anchor="start">Language</text>
+  <text class="header-label" x="340" y="98" text-anchor="end">Median (us)</text>
+  <text class="header-label" x="490" y="98" text-anchor="end">Peak Memory (KB)</text>
+  <text class="header-label" x="596" y="98" text-anchor="end">Status</text>
+
+  <text class="cell-text" x="36" y="132" text-anchor="start">Rust</text>
+  <text class="cell-number" x="340" y="132" text-anchor="end">3,369</text>
+  <text class="cell-number" x="490" y="132" text-anchor="end">2,976</text>
+  <text class="cell-text" x="596" y="132" text-anchor="end">pass</text>
+
+  <rect class="band" x="24" y="144" width="592" height="30" rx="2"/>
+  <text class="cell-text" x="36" y="164" text-anchor="start">Go</text>
+  <text class="cell-number" x="340" y="164" text-anchor="end">7,840</text>
+  <text class="cell-number" x="490" y="164" text-anchor="end">6,144</text>
+  <text class="cell-text" x="596" y="164" text-anchor="end">pass</text>
+
+  <text class="cell-text" x="36" y="196" text-anchor="start">Python</text>
+  <text class="cell-number" x="340" y="196" text-anchor="end">84,210</text>
+  <text class="cell-number" x="490" y="196" text-anchor="end">14,336</text>
+  <text class="cell-text" x="596" y="196" text-anchor="end">pass</text>
+
+  <g transform="translate(24, 218)">
+    <rect class="code-box" x="0" y="0" width="592" height="78" rx="4"/>
+    <text class="code-text" x="16" y="28">for (prime = 2; prime * prime &lt;= limit &amp;&amp; limit &gt; 1; prime += 1)</text>
+    <text class="code-text" x="16" y="54">Complexity: T(n) = O(n log log n)</text>
+  </g>
+</svg>

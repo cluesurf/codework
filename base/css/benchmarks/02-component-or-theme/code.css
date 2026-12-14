@@ -1,0 +1,96 @@
+:root {
+  color-scheme: light dark;
+  --surface-background: #ffffff;
+  --surface-subtle: #f4f4f5;
+  --ink-primary: #18181b;
+  --ink-muted: #52525b;
+  --badge-pass-background: #d1fae5;
+  --badge-pass-ink: #065f46;
+  --badge-fail-background: #ffe4e6;
+  --badge-fail-ink: #9f1239;
+  --badge-empty-background: #e4e4e7;
+  --badge-empty-ink: #3f3f46;
+  --panel-padding: 1rem;
+  --grid-columns: 1fr;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --surface-background: #09090b;
+    --surface-subtle: #18181b;
+    --ink-primary: #fafafa;
+    --ink-muted: #a1a1aa;
+    --badge-pass-background: #064e3b;
+    --badge-pass-ink: #a7f3d0;
+    --badge-fail-background: #881337;
+    --badge-fail-ink: #fecdd3;
+    --badge-empty-background: #27272a;
+    --badge-empty-ink: #d4d4d8;
+  }
+}
+
+[data-theme="dark"] {
+  --surface-background: #09090b;
+  --surface-subtle: #18181b;
+  --ink-primary: #fafafa;
+  --ink-muted: #a1a1aa;
+  --badge-pass-background: #064e3b;
+  --badge-pass-ink: #a7f3d0;
+  --badge-fail-background: #881337;
+  --badge-fail-ink: #fecdd3;
+  --badge-empty-background: #27272a;
+  --badge-empty-ink: #d4d4d8;
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --panel-padding: 1.5rem;
+    --grid-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.run-panel {
+  display: grid;
+  grid-template-columns: var(--grid-columns);
+  gap: 1rem;
+  padding: var(--panel-padding);
+  background: var(--surface-background);
+  color: var(--ink-primary);
+}
+
+.run-list:empty::after {
+  content: "No benchmark runs recorded";
+  display: block;
+  color: var(--ink-muted);
+}
+
+.run-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+  background: var(--surface-subtle);
+  border-radius: 4px;
+}
+
+.status-badge {
+  padding: 0.125rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.status-badge[data-status="pass"] {
+  background: var(--badge-pass-background);
+  color: var(--badge-pass-ink);
+}
+
+.status-badge[data-status="fail"] {
+  background: var(--badge-fail-background);
+  color: var(--badge-fail-ink);
+}
+
+.status-badge[data-status="empty"] {
+  background: var(--badge-empty-background);
+  color: var(--badge-empty-ink);
+}

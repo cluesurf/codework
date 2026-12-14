@@ -1,0 +1,46 @@
+export const rows = [
+  { language: "Rust", medianMicroseconds: 3369, peakMemoryKilobytes: 2976, status: "pass" },
+  { language: "Go", medianMicroseconds: 7840, peakMemoryKilobytes: 6144, status: "pass" },
+  { language: "Python", medianMicroseconds: 84210, peakMemoryKilobytes: 14336, status: "pass" }
+];
+
+export const constraint = "Bounds: 2 <= n < 1000000 & status = pass";
+
+# Prime Sieve Summary
+
+<p className="constraint">{constraint}</p>
+
+<table className="benchmark-table">
+  <thead>
+    <tr>
+      <th style={{ textAlign: "left" }}>Language</th>
+      <th style={{ textAlign: "right" }}>Median (us)</th>
+      <th style={{ textAlign: "right" }}>Peak Memory (KB)</th>
+      <th style={{ textAlign: "left" }}>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    {rows.map((row) => (
+      <tr key={row.language}>
+        <td>{row.language}</td>
+        <td style={{ textAlign: "right", fontVariantNumeric: "tabular-nums" }}>
+          {row.medianMicroseconds.toLocaleString("en-US")}
+        </td>
+        <td style={{ textAlign: "right", fontVariantNumeric: "tabular-nums" }}>
+          {row.peakMemoryKilobytes.toLocaleString("en-US")}
+        </td>
+        <td>{row.status}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+```js
+for (let prime = 2; prime * prime <= limit && limit > 1; prime += 1) {
+  markMultiples(prime, limit);
+}
+```
+
+```math
+T(n) = O(n \log \log n)
+```

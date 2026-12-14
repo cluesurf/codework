@@ -1,0 +1,122 @@
+\data Empty
+
+\func absurd {A : \Type} (e : Empty) : A => \case e \with {}
+
+\data Bool | true | false
+
+\data Or (A B : \Type)
+  | inl A
+  | inr B
+
+\data List (A : \Type)
+  | nil
+  | cons A (List A)
+
+\func transport {A : \Type} (B : A -> \Type) {a a' : A} (p : a = a') (b : B a) : B a' =>
+  coe (\lam i => B (p @ i)) b right
+
+\func true-not-false (p : true = false) : Empty =>
+  transport (\lam b => \case b \with { | true => Nat | false => Empty }) p 0
+
+\func lessOrEqual (x y : Nat) : Bool \elim x, y
+  | 0, _ => true
+  | suc _, 0 => false
+  | suc x', suc y' => lessOrEqual x' y'
+
+\func lessOrEqual-total (x y : Nat) (p : lessOrEqual x y = false) : lessOrEqual y x = true \elim x, y
+  | 0, 0 => absurd (true-not-false p)
+  | 0, suc _ => absurd (true-not-false p)
+  | suc _, 0 => idp
+  | suc x', suc y' => lessOrEqual-total x' y' p
+
+\data Sorted (xs : List Nat) \elim xs
+  | nil => sorted-nil
+  | cons x nil => sorted-single
+  | cons x (cons y rest) => sorted-cons (lessOrEqual x y = true) (Sorted (cons y rest))
+
+\func insert (x : Nat) (xs : List Nat) : List Nat \elim xs
+  | nil => cons x nil
+  | cons head tail => \case lessOrEqual x head \with {
+    | true => cons x (cons head tail)
+    | false => cons head (insert x tail)
+  }
+
+\data Member (x : Nat) (xs : List Nat) \elim xs
+  | cons head tail => here (x = head)
+  | cons head tail => there (Member x tail)
+
+\func insert-sorted-helper
+  (x a b : Nat) (rest : List Nat)
+  (exa : lessOrEqual x a = false)
+  (hab : lessOrEqual a b = true)
+  (ih : Sorted (insert x (cons b rest)))
+  : Sorted (cons a (insert x (cons b rest))) =>
+  \case lessOrEqual x b \as cmp, ih : Sorted (\case cmp \with {
+    | true => cons x (cons b rest)
+    | false => cons b (insert x rest)
+  }) \return Sorted (cons a (\case cmp \with {
+    | true => cons x (cons b rest)
+    | false => cons b (insert x rest)
+  })) \with {
+    | true, s => sorted-cons (lessOrEqual-total x a exa) s
+    | false, s => sorted-cons hab s
+  }
+
+\func insert-preserves-sorted (x : Nat) (xs : List Nat) (s : Sorted xs) : Sorted (insert x xs) \elim xs, s
+  | nil, sorted-nil => sorted-single
+  | cons y nil, sorted-single =>
+    \case lessOrEqual x y \as cmp, idp : lessOrEqual x y = cmp \return Sorted (\case cmp \with {
+      | true => cons x (cons y nil)
+      | false => cons y (cons x nil)
+    }) \with {
+      | true, eq => sorted-cons eq sorted-single
+      | false, eq => sorted-cons (lessOrEqual-total x y eq) sorted-single
+    }
+  | cons a (cons b rest), sorted-cons hab hrest =>
+    \case lessOrEqual x a \as cmp, idp : lessOrEqual x a = cmp \return Sorted (\case cmp \with {
+      | true => cons x (cons a (cons b rest))
+      | false => cons a (insert x (cons b rest))
+    }) \with {
+      | true, eq => sorted-cons eq (sorted-cons hab hrest)
+      | false, eq => insert-sorted-helper x a b rest eq hab (insert-preserves-sorted x (cons b rest) hrest)
+    }
+
+\func insert-member-to (x y : Nat) (xs : List Nat) (m : Member y (insert x xs)) : Or (y = x) (Member y xs) \elim xs
+  | nil => \case m \with {
+    | here eq => inl eq
+    | there m' => \case m' \with {}
+  }
+  | cons head tail =>
+    \case lessOrEqual x head \as cmp, m : Member y (\case cmp \with {
+      | true => cons x (cons head tail)
+      | false => cons head (insert x tail)
+    }) \with {
+      | true, here eq => inl eq
+      | true, there m' => inr m'
+      | false, here eq => inr (here eq)
+      | false, there m' => \case insert-member-to x y tail m' \with {
+        | inl eq => inl eq
+        | inr mt => inr (there mt)
+      }
+    }
+
+\func insert-member-from (x y : Nat) (xs : List Nat) (m : Or (y = x) (Member y xs)) : Member y (insert x xs) \elim xs
+  | nil => \case m \with {
+    | inl eq => here eq
+    | inr m' => \case m' \with {}
+  }
+  | cons head tail =>
+    \case lessOrEqual x head \as cmp \return Member y (\case cmp \with {
+      | true => cons x (cons head tail)
+      | false => cons head (insert x tail)
+    }) \with {
+      | true => \case m \with {
+        | inl eq => here eq
+        | inr m' => there m'
+      }
+      | false => \case m \with {
+        | inl eq => there (insert-member-from x y tail (inl eq))
+        | inr (here eq) => here eq
+        | inr (there mt) => there (insert-member-from x y tail (inr mt))
+      }
+    }

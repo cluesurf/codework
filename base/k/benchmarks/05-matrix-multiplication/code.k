@@ -12,7 +12,6 @@ formatFixed6:{[v]
 
 parseMatrices:{[raw]
   ws:(raw=" ")|(raw="\t")|(raw="\n")|(raw="\r")
-  clean:" "@&ws
   txt:@[raw;&ws;:;" "]
   toks:(" "\txt)
   toks:toks@&0<#:'toks

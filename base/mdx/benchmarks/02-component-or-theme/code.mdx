@@ -1,0 +1,45 @@
+export function StatusBadge({ status }) {
+  return (
+    <span className="status-badge" data-status={status}>
+      {status}
+    </span>
+  );
+}
+
+export function BenchmarkRunList({ runs }) {
+  if (runs.length === 0) {
+    return (
+      <div className="empty-state" data-state="empty">
+        <span>No benchmark runs recorded</span>
+        <StatusBadge status="empty" />
+      </div>
+    );
+  }
+
+  return (
+    <ul className="run-list" data-state="populated">
+      {runs.map((run) => (
+        <li key={run.language} className="run-item">
+          <span>{run.language}</span>
+          <span className="numeric">{run.medianMicroseconds.toLocaleString("en-US")} us</span>
+          <StatusBadge status={run.status} />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export const populatedRuns = [
+  { language: "Rust", medianMicroseconds: 3369, status: "pass" },
+  { language: "Python", medianMicroseconds: 84210, status: "fail" }
+];
+
+# Benchmark Run States
+
+## Populated
+
+<BenchmarkRunList runs={populatedRuns} />
+
+## Empty
+
+<BenchmarkRunList runs={[]} />

@@ -1,0 +1,12 @@
+{
+  "slug": "noir",
+  "name": "Noir",
+  "category": "standard",
+  "tags": ["single_threaded", "aot", "standard_library"],
+  "entry": "test.nr",
+  "codeEntry": "code.nr",
+  "testEntry": "test.nr",
+  "versionCommand": ["nargo", "--version"],
+  "buildCommand": ["nargo", "compile", "--program-dir", "{benchmarkDirectory}"],
+  "runCommand": ["nargo", "test", "--program-dir", "{benchmarkDirectory}"]
+}

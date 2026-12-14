@@ -1,0 +1,12 @@
+{
+  "slug": "agda",
+  "name": "Agda",
+  "category": "standard",
+  "domainPack": "pack-formal",
+  "tags": ["functional", "dependently_typed", "theorem_proving", "garbage_collected", "standard_library"],
+  "entry": "Test.agda",
+  "codeEntry": "Code.agda",
+  "testEntry": "Test.agda",
+  "versionCommand": ["agda", "--version"],
+  "runCommand": ["agda", "--safe", "--include-path={benchmarkDirectory}", "{source}"]
+}

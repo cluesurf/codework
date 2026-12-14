@@ -1,0 +1,16 @@
+\import Code
+
+\func sample : List Nat => cons 1 (cons 5 nil)
+
+\func sample-sorted : Sorted sample => sorted-cons idp sorted-single
+
+\func check-sorted : Sorted (insert 3 sample) =>
+  insert-preserves-sorted 3 sample sample-sorted
+
+\func check-inserted-present : Member 3 (insert 3 sample) =>
+  insert-member-from 3 3 sample (inl idp)
+
+\func check-existing-preserved : Member 5 (insert 3 sample) =>
+  insert-member-from 3 5 sample (inr (there (here idp)))
+
+\func check-value : insert 3 sample = cons 1 (cons 3 (cons 5 nil)) => idp

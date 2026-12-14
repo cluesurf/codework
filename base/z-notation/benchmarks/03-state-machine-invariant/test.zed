@@ -1,0 +1,19 @@
+\begin{zsection}
+  \SECTION test \parents code
+\end{zsection}
+
+\begin{theorem}{InitSatisfiesSafety}
+  \vdash? \exists MutexState' @ InitMutex
+\end{theorem}
+
+\begin{theorem}{RequestPreservesMutex}
+  \vdash? \forall Request @ \lnot (loc'(p1) = cs \land loc'(p2) = cs)
+\end{theorem}
+
+\begin{theorem}{EnterPreservesMutex}
+  \vdash? \forall EnterCS @ \lnot (loc'(p1) = cs \land loc'(p2) = cs)
+\end{theorem}
+
+\begin{theorem}{ExitPreservesMutex}
+  \vdash? \forall ExitCS @ \lnot (loc'(p1) = cs \land loc'(p2) = cs)
+\end{theorem}

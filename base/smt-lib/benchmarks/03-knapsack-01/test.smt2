@@ -1,0 +1,16 @@
+; Verification queries certifying optimal value 63 (items 2, 4, 6; weight 15)
+(set-option :produce-models true)
+
+; 1. Verify value 63 is achievable within capacity 15 (sat)
+(push 1)
+(assert (= total_value 63))
+(check-sat)
+(get-value (x1 x2 x3 x4 x5 x6 total_weight total_value))
+(pop 1)
+
+; 2. Certify no feasible subset achieves strictly more than 63 (unsat)
+(push 1)
+(assert (> total_value 63))
+(check-sat)
+(pop 1)
+(exit)

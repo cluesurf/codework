@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mtable rowspacing="1.0ex" columnalign="left">
+    <mtr>
+      <mtd>
+        <mrow>
+          <mi>badge</mi>
+          <mo>(</mo>
+          <mi>R</mi>
+          <mo>)</mo>
+          <mo>=</mo>
+          <mrow>
+            <mo>{</mo>
+            <mtable columnalign="left left">
+              <mtr>
+                <mtd><mtext>empty</mtext></mtd>
+                <mtd>
+                  <mrow>
+                    <mtext>if </mtext>
+                    <mo>|</mo><mi>R</mi><mo>|</mo>
+                    <mo>=</mo>
+                    <mn>0</mn>
+                  </mrow>
+                </mtd>
+              </mtr>
+              <mtr>
+                <mtd><mtext>pass</mtext></mtd>
+                <mtd>
+                  <mrow>
+                    <mtext>if </mtext>
+                    <mo>|</mo><mi>R</mi><mo>|</mo>
+                    <mo>&gt;</mo>
+                    <mn>0</mn>
+                    <mo>&amp;</mo>
+                    <mi>failures</mi><mo>(</mo><mi>R</mi><mo>)</mo>
+                    <mo>=</mo>
+                    <mn>0</mn>
+                  </mrow>
+                </mtd>
+              </mtr>
+              <mtr>
+                <mtd><mtext>fail</mtext></mtd>
+                <mtd>
+                  <mrow>
+                    <mtext>if </mtext>
+                    <mi>failures</mi><mo>(</mo><mi>R</mi><mo>)</mo>
+                    <mo>&gt;</mo>
+                    <mn>0</mn>
+                  </mrow>
+                </mtd>
+              </mtr>
+            </mtable>
+          </mrow>
+        </mrow>
+      </mtd>
+    </mtr>
+    <mtr>
+      <mtd>
+        <mrow>
+          <msub><mi>C</mi><mi>theme</mi></msub>
+          <mo>=</mo>
+          <mfrac>
+            <mrow><msub><mi>L</mi><mi>light</mi></msub><mo>+</mo><mn>0.05</mn></mrow>
+            <mrow><msub><mi>L</mi><mi>dark</mi></msub><mo>+</mo><mn>0.05</mn></mrow>
+          </mfrac>
+          <mo>&gt;=</mo>
+          <mn>4.5</mn>
+        </mrow>
+      </mtd>
+    </mtr>
+  </mtable>
+</math>

@@ -1,0 +1,24 @@
+\import Code
+
+\func state-one : State => \new State Waiting Idle Nobody
+\func state-two : State => \new State Critical Idle First
+\func state-three : State => \new State Idle Idle Nobody
+\func state-four : State => \new State Idle Waiting Nobody
+\func state-five : State => \new State Idle Critical Second
+
+\func trace-reachable : Reachable state-five =>
+  reachStep state-four
+    (reachStep state-three
+      (reachStep state-two
+        (reachStep state-one
+          (reachStep initialState (reachInit idp) (requestOne Idle Nobody idp idp))
+          (enterOne Idle idp idp))
+        (leaveOne Idle idp idp))
+      (requestTwo Idle Nobody idp idp))
+    (enterTwo Idle idp idp)
+
+\func check-trace-mutex : MutualExclusion state-five =>
+  reachable-mutex state-five trace-reachable
+
+\func check-init-mutex : MutualExclusion initialState =>
+  reachable-mutex initialState (reachInit idp)

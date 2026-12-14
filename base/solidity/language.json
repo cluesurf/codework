@@ -1,0 +1,12 @@
+{
+  "slug": "solidity",
+  "name": "Solidity",
+  "category": "standard",
+  "tags": ["single_threaded", "aot", "standard_library"],
+  "entry": "test.sol",
+  "codeEntry": "code.sol",
+  "testEntry": "test.sol",
+  "versionCommand": ["forge", "--version"],
+  "buildCommand": ["solc", "--optimize", "--bin", "-o", "{buildDirectory}", "{code}"],
+  "runCommand": ["forge", "test", "--match-path", "{source}"]
+}

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prime Sieve Summary</title>
+  <style>
+    .benchmark-card { max-width: 48rem; margin: 0 auto; font-family: system-ui, sans-serif; }
+    .benchmark-table { width: 100%; border-collapse: collapse; }
+    .benchmark-table th, .benchmark-table td { padding: 0.5rem 0.75rem; text-align: left; }
+    .benchmark-table .numeric { text-align: right; font-variant-numeric: tabular-nums; }
+    .benchmark-code { padding: 0.75rem; overflow-x: auto; font-family: monospace; }
+  </style>
+</head>
+<body>
+  <article class="benchmark-card">
+    <header>
+      <h1>Prime Sieve Summary</h1>
+      <p class="constraint">Bounds: 2 &lt;= n &lt; 1000000 &amp; status = pass</p>
+    </header>
+    <table class="benchmark-table">
+      <colgroup>
+        <col class="column-language">
+        <col class="column-median">
+        <col class="column-memory">
+        <col class="column-status">
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col">Language</th>
+          <th scope="col" class="numeric">Median (us)</th>
+          <th scope="col" class="numeric">Peak Memory (KB)</th>
+          <th scope="col">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Rust</td>
+          <td class="numeric">3,369</td>
+          <td class="numeric">2,976</td>
+          <td>pass</td>
+        </tr>
+        <tr>
+          <td>Go</td>
+          <td class="numeric">7,840</td>
+          <td class="numeric">6,144</td>
+          <td>pass</td>
+        </tr>
+        <tr>
+          <td>Python</td>
+          <td class="numeric">84,210</td>
+          <td class="numeric">14,336</td>
+          <td>pass</td>
+        </tr>
+      </tbody>
+    </table>
+    <pre class="benchmark-code"><code>for (let prime = 2; prime * prime &lt;= limit &amp;&amp; limit &gt; 1; prime += 1) {
+  markMultiples(prime, limit);
+}</code></pre>
+    <p class="complexity">
+      <math display="block">
+        <mi>T</mi><mo>(</mo><mi>n</mi><mo>)</mo><mo>=</mo>
+        <mi>O</mi><mo>(</mo><mi>n</mi><mi>log</mi><mi>log</mi><mi>n</mi><mo>)</mo>
+      </math>
+    </p>
+  </article>
+</body>
+</html>

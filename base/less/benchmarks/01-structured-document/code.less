@@ -1,0 +1,67 @@
+@surface-background: #ffffff;
+@surface-subtle: #f4f4f5;
+@ink-primary: #18181b;
+@ink-muted: #52525b;
+@code-background: #18181b;
+@code-ink: #fafafa;
+
+.tabular-column() {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.benchmark-card {
+  max-width: 48rem;
+  margin-inline: auto;
+  padding: 1.5rem;
+  font-family: system-ui, sans-serif;
+  background: @surface-background;
+  color: @ink-primary;
+  border-radius: 4px;
+
+  h1 {
+    margin: 0 0 0.5rem;
+    font-size: 1.375rem;
+    font-weight: 600;
+  }
+
+  .constraint::before {
+    content: "Bounds: 2 \003c= n \003c 1000000 \0026 limit \003e 1";
+    display: block;
+    margin-bottom: 1rem;
+    font-size: 0.875rem;
+    color: @ink-muted;
+  }
+}
+
+.benchmark-table {
+  width: 100%;
+  border-collapse: collapse;
+
+  th,
+  td {
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+  }
+
+  th.numeric,
+  td.numeric {
+    .tabular-column();
+  }
+
+  tbody tr:nth-child(odd) {
+    background: @surface-subtle;
+  }
+}
+
+.benchmark-code,
+.benchmark-math {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 4px;
+  font-family: ui-monospace, monospace;
+  font-size: 0.875rem;
+  background: @code-background;
+  color: @code-ink;
+  overflow-x: auto;
+}

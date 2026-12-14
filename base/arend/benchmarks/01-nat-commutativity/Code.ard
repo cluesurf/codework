@@ -1,0 +1,26 @@
+\func pmap {A B : \Type} (f : A -> B) {a a' : A} (p : a = a') : f a = f a' =>
+  path (\lam i => f (p @ i))
+
+\func sym {A : \Type} {a a' : A} (p : a = a') : a' = a =>
+  coe (\lam i => p @ i = a) idp right
+
+\func trans {A : \Type} {a b c : A} (p : a = b) (q : b = c) : a = c =>
+  coe (\lam i => a = q @ i) p right
+
+\func add (a b : Nat) : Nat \elim a
+  | 0 => b
+  | suc a' => suc (add a' b)
+
+\func add-zero-left (a : Nat) : add 0 a = a => idp
+
+\func add-zero-right (a : Nat) : add a 0 = a \elim a
+  | 0 => idp
+  | suc a' => pmap suc (add-zero-right a')
+
+\func add-suc-right (a b : Nat) : add a (suc b) = suc (add a b) \elim a
+  | 0 => idp
+  | suc a' => pmap suc (add-suc-right a' b)
+
+\func add-commutativity (a b : Nat) : add a b = add b a \elim a
+  | 0 => sym (add-zero-right b)
+  | suc a' => trans (pmap suc (add-commutativity a' b)) (sym (add-suc-right b a'))

@@ -1,0 +1,12 @@
+{
+  "slug": "asciidoc",
+  "name": "AsciiDoc",
+  "category": "standard",
+  "domainPack": "pack-markup-ui",
+  "tags": ["markup", "documentation", "declarative", "standard_library"],
+  "entry": "test.sh",
+  "codeEntry": "code.adoc",
+  "testEntry": "test.sh",
+  "versionCommand": ["asciidoctor", "--version"],
+  "runCommand": ["sh", "{source}", "{code}", "{buildDirectory}"]
+}

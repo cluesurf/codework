@@ -1,0 +1,12 @@
+{
+  "slug": "less",
+  "name": "Less",
+  "category": "standard",
+  "domainPack": "pack-markup-ui",
+  "tags": ["stylesheet", "preprocessor", "declarative", "external_dependencies"],
+  "entry": "test.sh",
+  "codeEntry": "code.less",
+  "testEntry": "test.sh",
+  "versionCommand": ["lessc", "--version"],
+  "runCommand": ["sh", "{source}", "{code}", "{buildDirectory}"]
+}

@@ -1,0 +1,9 @@
+\import Code
+
+\func check-zero-left : add 0 3 = 3 => add-zero-left 3
+
+\func check-zero-right : add 3 0 = 3 => add-zero-right 3
+
+\func check-commutativity : add 2 3 = add 3 2 => add-commutativity 2 3
+
+\func check-value : add 2 3 = 5 => idp
