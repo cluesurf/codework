@@ -4,7 +4,9 @@
   "category": "standard",
   "tags": ["multithreaded", "garbage_collected", "aot", "standard_library"],
   "entry": "main.d",
+  "codeEntry": "code.d",
+  "testEntry": "test.d",
   "versionCommand": ["ldc2", "--version"],
-  "buildCommand": ["ldc2", "-O3", "-release", "{source}", "-of={artifact}"],
+  "buildCommand": ["ldc2", "-O3", "-release", "{benchDir}/code.d", "{benchDir}/test.d", "-of={artifact}"],
   "runCommand": ["{artifact}"]
 }

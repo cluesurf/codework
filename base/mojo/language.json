@@ -4,6 +4,8 @@
   "category": "standard",
   "tags": ["multithreaded", "ownership", "aot", "standard_library"],
   "entry": "main.mojo",
+  "codeEntry": "code.mojo",
+  "testEntry": "test.mojo",
   "versionCommand": ["mojo", "--version"],
   "buildCommand": ["mojo", "build", "{source}", "-o", "{artifact}"],
   "runCommand": ["{artifact}"]

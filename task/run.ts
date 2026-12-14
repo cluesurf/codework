@@ -252,6 +252,21 @@ async function runBenchmarkForLanguage(options: {
   const sourceMetrics = measureSource(uniqueSourceFiles)
   const codeSourceMetrics = pureCodePath ? measureSource([pureCodePath]) : undefined
 
+  const sourceHasher = createHash('sha256')
+  for (const filePath of [...uniqueSourceFiles].sort()) {
+    sourceHasher.update(path.basename(filePath))
+    sourceHasher.update('\0')
+    sourceHasher.update(fs.readFileSync(filePath))
+    sourceHasher.update('\0')
+  }
+  sourceHasher.update(JSON.stringify({ build: manifest.buildCommand ?? [], run: manifest.runCommand }))
+  const sourceHash = sourceHasher.digest('hex')
+
+  const specFile = path.join(rootDirectory, 'rule', benchmark, 'benchmark.json')
+  const specHash = fs.existsSync(specFile)
+    ? createHash('sha256').update(fs.readFileSync(specFile)).digest('hex')
+    : undefined
+
   let buildMs = 0
   if (manifest.buildCommand && manifest.buildCommand.length > 0) {
     const cmd = expandTemplate(manifest.buildCommand, templateVars)
@@ -431,6 +446,8 @@ async function runBenchmarkForLanguage(options: {
     iterations,
     casesPassed,
     casesTotal,
+    sourceHash,
+    specHash,
   }
 }
 
@@ -609,6 +626,8 @@ async function main() {
           source_bytes: report.codeSource?.bytes ?? report.source?.bytes ?? null,
           harness_lines: report.codeSource ? (report.source?.nonEmptyLines ?? null) : null,
           harness_bytes: report.codeSource ? (report.source?.bytes ?? null) : null,
+          source_hash: report.sourceHash ?? null,
+          spec_hash: report.specHash ?? null,
           error_message: report.error ?? null,
         }
       }),

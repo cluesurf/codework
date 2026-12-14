@@ -8,7 +8,11 @@ Every real programming language is welcome here, from mainstream systems and scr
 
 ## Benchmarks
 
-Eight shared benchmarks exercise the core capability axes of executable languages while staying small enough for new and emerging languages to implement cleanly.
+Codework evaluates languages across three layers: **Conformance** (exact spec and edge-case correctness), **Capability** (which domain packs apply natively), and **Performance** (wall time, peak memory, build time, and binary size). Languages are tested on the workloads that fit their domain and are never penalized for tasks outside it.
+
+### Core general-purpose suite
+
+Eight shared benchmarks currently implemented across general-purpose, systems, scripting, functional, and JVM/BEAM/.NET languages:
 
 | # | Benchmark | Focus | Verification rule |
 | --- | --- | --- | --- |
@@ -20,6 +24,23 @@ Eight shared benchmarks exercise the core capability axes of executable language
 | 06 | Expression Evaluator | Algebraic types, pattern matching, lexical scope, errors | Exact values and structured error kinds across ASTs |
 | 07 | Concurrent Tasks | Async or threads, bounded concurrency, HTTP, timeouts | Exact sorted results, checksum, and concurrency bound |
 | 08 | Image Processing | Binary P6 to P5 pipeline (luma, resize, blur, Sobel) | Valid P5 PGM within per-pixel delta of 1 |
+
+### Domain packs across language families
+
+Languages outside the general-purpose CLI model are evaluated with dedicated domain packs designed for their execution model:
+
+| Family | Example languages | Benchmark focus |
+| --- | --- | --- |
+| Query and database | SQL, Cypher, Datalog, SPARQL, GraphQL | Joins, recursive CTEs, aggregations, plan latency |
+| Proof and formal | Lean, Rocq, Isabelle, Agda, Idris, Quint, TLA+ | Typechecking speed, kernel verification, model checking |
+| GPU and array | CUDA, WGSL, Metal, Triton, Futhark, APL, BQN, Uiua | Kernel throughput, reductions, stencils, memory bandwidth |
+| Smart contract and ZK | Solidity, Move, Cairo, Noir | Gas and constraint counts, proving time, verifier cost |
+| Configuration and policy | Nix, CUE, Dhall, KCL, Pkl, Nickel, Rego, HCL | Evaluation latency, schema validation, diff determinism |
+| Hardware description | Verilog, SystemVerilog, VHDL, Chisel, Clash | Simulation cycles, synthesis gate count, timing closure |
+| Shell and pipeline | Bash, Zsh, Nushell, PowerShell, Awk | Stream parsing, process spawning, structured pipelines |
+| Markup and typesetting | LaTeX, Typst, Markdown, CSS | Layout compile time, incremental rebuilds, output fidelity |
+| Logic and constraint | Prolog, Mercury, MiniZinc, SMT-LIB | Search space pruning, unification, solver throughput |
+| Scientific and numerical | Julia, R, Fortran, Chapel | Linear algebra, ODE integration, vectorized reductions |
 
 ## Structure
 
