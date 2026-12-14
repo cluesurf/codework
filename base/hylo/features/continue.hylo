@@ -1,0 +1,15 @@
+public fun sum_positive(_ items: Array<Int>) -> Int {
+  var total = 0
+  for let item in items {
+    if item < 0 {
+      continue
+    }
+    &total += item
+  }
+  return total
+}
+
+public fun main() {
+  print(sum_positive([3, -1, 4, -2, 5]))
+  print(sum_positive([-5, -1]))
+}

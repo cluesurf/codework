@@ -1,0 +1,18 @@
+module LiteralPatterns
+
+  use int.Int
+
+  let http_label (code : int) : string =
+    match code with
+    | 200 -> "ok"
+    | 404 -> "not_found"
+    | 500 -> "server_error"
+    | _ -> "other"
+    end
+
+  let verify () : unit =
+    assert { http_label 200 = "ok" };
+    assert { http_label 404 = "not_found" };
+    assert { http_label 418 = "other" }
+
+end

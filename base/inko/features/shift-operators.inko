@@ -1,0 +1,10 @@
+import std.stdio (Stdout)
+
+class async Main {
+  fn async main {
+    let left_shifted = 3 << 2
+    let arithmetic_right = -16 >> 2
+    let logical_right_32 = (-16 & 0xFFFF_FFFF) >>> 2
+    Stdout.new.print('${left_shifted} ${arithmetic_right} ${logical_right_32}')
+  }
+}

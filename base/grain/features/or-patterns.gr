@@ -1,0 +1,12 @@
+module OrPatterns
+
+provide let isWeekend = (day: String) => {
+  match (day) {
+    "Sat" | "Sun" => true,
+    _ => false,
+  }
+}
+
+assert isWeekend("Sat")
+assert isWeekend("Sun")
+assert !isWeekend("Mon")

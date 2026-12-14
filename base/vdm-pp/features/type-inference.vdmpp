@@ -1,0 +1,22 @@
+-- Workaround: VDM++ requires explicit top-level signatures while inferring types of local `let` bindings.
+class TypeInference
+
+functions
+
+  private static SumSeq: seq of int -> int
+  SumSeq(numbers) ==
+    if numbers = [] then 0
+    else hd numbers + SumSeq(tl numbers)
+  measure len numbers;
+
+  public static SumDoubled: () -> int
+  SumDoubled() ==
+    let numbers = [1, 2, 3],
+        doubled = [numbers(i) * 2 | i in set inds numbers] in
+      SumSeq(doubled);
+
+values
+
+  public Total : int = SumDoubled();
+
+end TypeInference

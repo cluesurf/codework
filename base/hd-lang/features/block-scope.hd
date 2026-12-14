@@ -1,0 +1,11 @@
+pub fn block_scope_demo() -> (i64, i64):
+    total := 10
+    mut inner_total := 0
+    if true:
+        total := 25
+        inner_total = total
+    return (inner_total, total)
+
+pub fn main() -> void $ Console:
+    (inner, outer) := block_scope_demo()
+    println("($inner, $outer)")

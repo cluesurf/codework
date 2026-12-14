@@ -1,0 +1,11 @@
+-- Nat in Arend uses arbitrary-precision integers with no 64-bit overflow.
+\func pow (base exp : Nat) : Nat \elim exp
+  | 0 => 1
+  | suc k => base Nat.* pow base k
+
+\func factorial (n : Nat) : Nat \elim n
+  | 0 => 1
+  | suc k => suc k Nat.* factorial k
+
+\func checkPow : pow 2 100 = 1267650600228229401496703205376 => idp
+\func checkFact : factorial 30 = 265252859812191058636308480000000 => idp

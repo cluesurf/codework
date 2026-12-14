@@ -1,0 +1,26 @@
+import std.int (Format)
+import std.stdio (Stdout)
+
+fn parse_port(raw: String) -> Result[Int, String] {
+  match Int.parse(raw, Format.Decimal) {
+    case Some(port) -> Result.Ok(port)
+    case None -> Result.Error('invalid port')
+  }
+}
+
+fn check_privileged(port: Int) -> Result[Int, String] {
+  if port < 1024 { Result.Error('privileged port') } else { Result.Ok(port) }
+}
+
+fn pub open_port(raw: String) -> Result[Int, String] {
+  let port = try parse_port(raw)
+  check_privileged(port)
+}
+
+class async Main {
+  fn async main {
+    let allowed = open_port('8080')
+    let blocked = open_port('80')
+    Stdout.new.print('ok=${allowed.ok?} error=${blocked.error?}')
+  }
+}

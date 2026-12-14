@@ -1,0 +1,12 @@
+-- Render API documentation locally in UCM (`display addTax.doc`) or publish
+-- browsable reference pages directly to Unison Share (`push`).
+addTax.doc : Doc
+addTax.doc = {{
+  Computes the tax-inclusive total for a base `price` and fractional `rate`.
+
+  Example: `addTax 100.0 0.08` returns `108.0`.
+}}
+
+addTax : Float -> Float -> Float
+addTax price rate =
+  price * (1.0 + rate)

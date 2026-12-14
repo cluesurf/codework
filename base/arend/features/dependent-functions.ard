@@ -1,0 +1,11 @@
+\data Vec (A : \Type) (n : Nat) \elim n
+  | 0 => vnil
+  | suc k => vcons A (Vec A k)
+
+-- Dependent signature restricts head to non-empty vectors of length suc n.
+\func head {A : \Type} {n : Nat} (v : Vec A (suc n)) : A \elim v
+  | vcons x _ => x
+
+\func sample : Vec Nat 2 => vcons 10 (vcons 20 vnil)
+\func checkHead : head sample = 10 => idp
+-- head vnil is statically rejected at compile time.

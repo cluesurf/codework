@@ -1,0 +1,14 @@
+import "raw"
+
+let small: i8 = int8(127)
+let port: u16 = uint16(65535)
+let counter: i64 = int64(1000000000000)
+
+// Exact fixed-width byte layouts match 1, 2, and 8 bytes in raw buffers and C ABI.
+let buf_i8 = raw.alloc(1)
+let buf_u16 = raw.alloc(2)
+let buf_i64 = raw.alloc(8)
+
+print(small, len(buf_i8))
+print(port, len(buf_u16))
+print(counter, len(buf_i64))

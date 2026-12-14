@@ -1,0 +1,12 @@
+module ExponentiationOperator
+
+from "number" include Number
+use Number.{ (**) }
+
+provide let rightAssoc = 2 ** 3 ** 2
+provide let fourthPower = 3 ** 4
+provide let negatedPower = -(2 ** 2)
+
+assert rightAssoc == 512
+assert fourthPower == 81
+assert negatedPower == -4

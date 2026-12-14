@@ -1,0 +1,17 @@
+module ArrayBoundsChecking
+exports all
+definitions
+
+functions
+
+  -- VDM-SL sequences are 1-indexed; `index + 1` maps 0-based `2` to position `3`.
+  -- Calling `ReadAt([10, 20, 30], 5)` traps with a runtime index-out-of-bounds error.
+  ReadAt: seq of int * nat -> int
+  ReadAt(nums, index) ==
+    nums(index + 1);
+
+  ValidRead: () -> int
+  ValidRead() ==
+    ReadAt([10, 20, 30], 2);
+
+end ArrayBoundsChecking

@@ -1,0 +1,17 @@
+namespace Main;
+
+type Int8 = Int & {
+    invariant -128i <= $value && $value <= 127i;
+};
+
+type UInt16 = Nat & {
+    invariant $value <= 65535n;
+};
+
+public function main(): [Int8, UInt16, Int, [Nat, Nat, Nat]] {
+    let small: Int8 = 127i<Int8>;
+    let port: UInt16 = 65535n<UInt16>;
+    let counter: Int = 1000000000000i;
+    let byteWidths: [Nat, Nat, Nat] = [1n, 2n, 8n];
+    return [small, port, counter, byteWidths];
+}

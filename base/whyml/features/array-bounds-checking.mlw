@@ -1,0 +1,20 @@
+module ArrayBoundsChecking
+
+  use int.Int
+  use array.Array
+
+  let read_at (nums : array int) (idx : int) : int
+    requires { 0 <= idx < length nums }
+    ensures  { result = nums[idx] }
+  = nums[idx]
+
+  let verify () : int =
+    let nums = make 3 10 in
+    nums[1] <- 20;
+    nums[2] <- 30;
+    let last = read_at nums 2 in
+    (* Calling [read_at nums 5] fails static and runtime bounds checking. *)
+    assert { last = 30 };
+    last
+
+end

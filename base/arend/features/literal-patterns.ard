@@ -1,0 +1,9 @@
+\func http-label (code : Nat) : String \elim code
+  | 200 => "ok"
+  | 404 => "not_found"
+  | 500 => "server_error"
+  | _ => "other"
+
+\func checkOk : http-label 200 = "ok" => idp
+\func checkMissing : http-label 404 = "not_found" => idp
+\func checkOther : http-label 418 = "other" => idp

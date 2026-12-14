@@ -1,0 +1,18 @@
+import std.stdio (Stdout)
+import std.sync (Channel)
+
+class async Multiplier {
+  fn async compute(left: Int, right: Int, reply: Channel[Int]) {
+    reply.send(left * right)
+  }
+}
+
+class async Main {
+  fn async main {
+    let reply: Channel[Int] = Channel.new(2)
+    Multiplier().compute(6, 7, reply)
+    Multiplier().compute(3, 5, reply)
+    let total = reply.receive + reply.receive
+    Stdout.new.print('${total}')
+  }
+}

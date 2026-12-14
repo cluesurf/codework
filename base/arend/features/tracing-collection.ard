@@ -1,0 +1,14 @@
+-- Arend runs on the JVM, whose tracing garbage collector retains reachable
+-- term graphs and reclaims unreachable allocations automatically.
+\data Chain
+  | end String
+  | link String Chain
+
+\func tailValue (chain : Chain) : String \elim chain
+  | end value => value
+  | link _ next => tailValue next
+
+\func reachableChain : Chain =>
+  link "head" (link "middle" (end "tail"))
+
+\func checkTail : tailValue reachableChain = "tail" => idp

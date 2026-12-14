@@ -1,0 +1,14 @@
+class HigherOrderFunctions
+
+functions
+
+  public static ApplyTwice: (int -> int) * int -> int
+  ApplyTwice(transform, value) ==
+    transform(transform(value));
+
+values
+
+  public AddedTwice : int = ApplyTwice(lambda x : int & x + 3, 4);
+  public DoubledTwice : int = ApplyTwice(lambda x : int & x * 2, 3);
+
+end HigherOrderFunctions

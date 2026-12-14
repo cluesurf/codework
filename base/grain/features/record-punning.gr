@@ -1,0 +1,15 @@
+module RecordPunning
+
+provide record Endpoint {
+  host: String,
+  port: Number,
+}
+
+let host = "api.local"
+let port = 443
+
+provide let endpoint: Endpoint = { host, port }
+let { host, port } = endpoint
+
+assert host == "api.local"
+assert port == 443

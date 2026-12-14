@@ -1,0 +1,13 @@
+namespace Main;
+
+public function addTenLocally(amount: Int): Int {
+    var localAmount = amount;
+    localAmount = localAmount + 10i;
+    return localAmount;
+}
+
+public function main(): [Int, Int] {
+    let price = 50i;
+    let adjusted = addTenLocally(price);
+    return [adjusted, price];
+}

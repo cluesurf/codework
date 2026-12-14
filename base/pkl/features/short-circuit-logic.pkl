@@ -1,0 +1,10 @@
+function safeDivides(divisor: Int, dividend: Int): Boolean =
+  divisor != 0 && (dividend % divisor == 0)
+
+function probeUnreached(): Boolean =
+  throw("right operand should have been skipped")
+
+// Both operators skip evaluating the right operand when the left decides the result.
+zeroSafe: Boolean = safeDivides(0, 10)          // false
+divisible: Boolean = safeDivides(5, 10)         // true
+orSkipped: Boolean = true || probeUnreached()   // true

@@ -1,0 +1,12 @@
+module ImmutableBindings
+
+  use int.Int
+
+  let verify () : int
+    ensures { result = 8081 }
+  = let port = 8080 in
+    let next_port = port + 1 in
+    (* port := 9090 fails at type-checking time: port is immutable int, not ref int *)
+    next_port
+
+end

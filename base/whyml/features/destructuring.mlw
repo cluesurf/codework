@@ -1,0 +1,20 @@
+module Destructuring
+
+  use int.Int
+
+  type point = {
+    x : int;
+    y : int;
+  }
+
+  let unpack_all (p : point) (entry : (string, int)) : (int, int, string, int) =
+    let { x = px; y = py } = p in
+    let (name, score) = entry in
+    (px, py, name, score)
+
+  let verify () : unit =
+    let (px, py, name, score) = unpack_all { x = 3; y = 4 } ("Ada", 42) in
+    assert { px = 3 /\ py = 4 };
+    assert { name = "Ada" /\ score = 42 }
+
+end

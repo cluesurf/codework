@@ -1,0 +1,19 @@
+public type Account: Copyable {
+  public var id: Int
+  public memberwise init
+}
+
+public type Customer: Copyable {
+  public var id: Int
+  public memberwise init
+}
+
+public fun close_account(_ account: Account) -> String {
+  return "closed-\(account.id)"
+}
+
+public fun main() {
+  let account = Account(id: 1)
+  print(close_account(account))
+  // close_account(Customer(id: 1)) is a compile-time nominal type error.
+}

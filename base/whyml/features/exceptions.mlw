@@ -1,0 +1,22 @@
+module Exceptions
+
+  use int.Int
+  use string.String
+
+  exception NonPositive int
+
+  let parse_positive (text : string) : int
+    raises { NonPositive _ -> true }
+  = let n = to_int text in
+    if n > 0 then n else raise (NonPositive n)
+
+  let safe_positive (text : string) : int =
+    try parse_positive text with
+    | NonPositive _ -> 0
+    end
+
+  let verify () : unit =
+    assert { safe_positive "12" = 12 };
+    assert { safe_positive "-4" = 0 }
+
+end

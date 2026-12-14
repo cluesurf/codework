@@ -1,0 +1,17 @@
+module KeywordDelimitedBlocks
+exports all
+definitions
+
+functions
+
+  ClassifySign: int -> seq of char
+  ClassifySign(n) ==
+    if n > 0 then "positive"
+    elseif n < 0 then "negative"
+    else "zero";
+
+  DescribeSamples: () -> seq of (seq of char)
+  DescribeSamples() ==
+    [ClassifySign(5), ClassifySign(-2), ClassifySign(0)];
+
+end KeywordDelimitedBlocks

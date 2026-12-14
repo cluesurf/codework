@@ -1,0 +1,18 @@
+\data Maybe (A : \Type)
+  | nothing
+  | just A
+
+\data CityCode | bky | zzz
+
+\func findCity (code : CityCode) : Maybe String \elim code
+  | bky => just "Berkeley"
+  | zzz => nothing
+
+\func cityOrUnknown (code : CityCode) : String =>
+  \case findCity code \with {
+    | just city => city
+    | nothing => "unknown"
+  }
+
+\func checkFound : cityOrUnknown bky = "Berkeley" => idp
+\func checkMissing : cityOrUnknown zzz = "unknown" => idp

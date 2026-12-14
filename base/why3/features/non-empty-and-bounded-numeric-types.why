@@ -1,0 +1,18 @@
+module NonEmptyAndBoundedNumericTypes
+
+  use int.Int
+
+  type percentage = < range 0 100 >
+
+  let scale_score (p : percentage) : int
+    ensures { 0 <= result <= 100 }
+    ensures { result = percentage'int p }
+  = percentage'int p
+
+  let verify () : int
+    ensures { result = 75 }
+  = let valid : percentage = 75 in
+    (* let invalid : percentage = 120 fails static range verification *)
+    scale_score valid
+
+end

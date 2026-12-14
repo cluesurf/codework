@@ -1,0 +1,17 @@
+namespace Main;
+
+const MAX_U8: Nat = 255n;
+
+public function checkedAddU8(left: Nat, right: Nat): Option<Nat>
+    requires left <= MAX_U8 && right <= MAX_U8;
+{
+    let total = left + right;
+    if (total > MAX_U8) {
+        return none;
+    }
+    return some(total);
+}
+
+public function main(): [Option<Nat>, Option<Nat>] {
+    return [checkedAddU8(200n, 50n), checkedAddU8(250n, 10n)];
+}

@@ -1,0 +1,7 @@
+typealias NonZero = Int(this != 0)
+
+function divide(numerator: Int, divisor: NonZero): Int =
+  numerator ~/ divisor
+
+quotient: Int = divide(20, 4) // 5
+// Calling `divide(20, 0)` fails validation against the `NonZero` constraint.

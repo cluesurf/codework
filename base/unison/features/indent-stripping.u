@@ -1,0 +1,12 @@
+poem : Text
+poem =
+  """
+  first
+    second
+  """
+
+poemLines : [Text]
+poemLines = Text.lines poem
+
+startsClean : Boolean
+startsClean = Text.startsWith "first" poem

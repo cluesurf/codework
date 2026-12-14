@@ -1,0 +1,16 @@
+ability State s where
+  get : s
+  put : s -> ()
+
+withState : s -> '{g, State s} a ->{g} a
+withState initial comp =
+  step current = cases
+    { value } -> value
+    { State.get -> resume } -> handle resume current with step current
+    { State.put next -> resume } -> handle resume () with step next
+  handle !comp with step initial
+
+result : Nat
+result = withState 10 do
+  State.put (State.get + 5)
+  State.get

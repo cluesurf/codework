@@ -1,0 +1,13 @@
+module HigherOrderFunctions
+
+  use int.Int
+
+  let apply_twice (f : int -> int) (value : int) : int =
+    f (f value)
+
+  let verify () : (int, int) =
+    let plus_three = apply_twice (fun x -> x + 3) 4 in
+    let doubled = apply_twice (fun x -> x * 2) 3 in
+    (plus_three, doubled)
+
+end

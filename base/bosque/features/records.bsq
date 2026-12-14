@@ -1,0 +1,15 @@
+namespace Main;
+
+public entity Book {
+    field title: String;
+    field pages: Nat;
+}
+
+public function summarize(book: Book): String {
+    return String::concat(book.title, " (", book.pages.toString(), " pages)");
+}
+
+public function main(): String {
+    let book = Book{"SICP", 657n};
+    return summarize(book);
+}

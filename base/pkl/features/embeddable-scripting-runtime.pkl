@@ -1,0 +1,7 @@
+// Host applications in Go, Swift, Java, and Kotlin embed Pkl's evaluator runtime
+// (`pkl server` IPC or GraalVM API) to evaluate modules and read typed results.
+module EmbeddedSnippet
+
+left: Int = 6
+right: Int = 7
+result: Int = left * right // 42

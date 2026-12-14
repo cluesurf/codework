@@ -1,0 +1,10 @@
+\func activeValue : Nat =>
+  {- Outer block comment disabling old logic:
+     {- Inner nested block comment:
+        10 Nat.+ 20
+     -}
+     still commented after inner delimiter closes
+  -}
+  42
+
+\func checkActive : activeValue = 42 => idp

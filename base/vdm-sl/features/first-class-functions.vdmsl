@@ -1,0 +1,23 @@
+module FirstClassFunctions
+exports all
+definitions
+
+functions
+
+  AddOne: int -> int
+  AddOne(x) == x + 1;
+
+  Square: int -> int
+  Square(x) == x * x;
+
+  ApplyAll: seq of (int -> int) * int -> int
+  ApplyAll(operations, value) ==
+    if operations = [] then value
+    else ApplyAll(tl operations, (hd operations)(value))
+  measure len operations;
+
+  Demo: () -> int
+  Demo() ==
+    ApplyAll([AddOne, Square], 3);
+
+end FirstClassFunctions

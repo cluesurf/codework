@@ -1,0 +1,10 @@
+export function sumPair(first: i64, second: i64): i64 {
+    const left = first + 1
+    const right = second + 1
+    return left + right
+}
+
+function main(): void {
+    console.log(sumPair(3, 4))
+    console.log(sumPair(0, 0))
+}

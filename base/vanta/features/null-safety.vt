@@ -1,0 +1,17 @@
+fn find_city(code: string) -> string? {
+    if code == "BKY" {
+        return some("Berkeley")
+    }
+    return none
+}
+
+fn city_or_unknown(code: string) -> string {
+    let city = find_city(code)
+    if city != none {
+        return city
+    }
+    return "unknown"
+}
+
+print(city_or_unknown("BKY"))
+print(city_or_unknown("ZZZ"))

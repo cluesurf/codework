@@ -1,0 +1,7 @@
+function main() {
+    mut scores: [String: i64] = ["ada": 95, "lin": 88, "sam": 91]
+    scores["lin"] = 92
+    let lin_score = scores.get("lin") ?? 0
+    let ada_score = scores.get("ada") ?? 0
+    println("lin={} ada={}", lin_score, ada_score)
+}

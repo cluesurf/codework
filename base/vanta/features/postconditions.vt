@@ -1,0 +1,11 @@
+fn abs_val(x: int) -> int
+    ensures result >= 0 && (result == x || result == -x)
+{
+    if x < 0 {
+        return -x
+    }
+    return x
+}
+
+print(abs_val(-7))
+print(abs_val(4))

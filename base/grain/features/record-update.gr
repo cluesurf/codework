@@ -1,0 +1,18 @@
+module RecordUpdate
+
+provide record Profile {
+  name: String,
+  role: String,
+  active: Bool,
+}
+
+provide let original: Profile = {
+  name: "Ada",
+  role: "member",
+  active: true,
+}
+
+provide let promoted = { ...original, role: "admin" }
+
+assert promoted == { name: "Ada", role: "admin", active: true }
+assert original.role == "member"

@@ -1,0 +1,15 @@
+module DictionaryComprehensions
+exports all
+definitions
+
+functions
+
+  OddSquares: seq of int -> map int to int
+  OddSquares(nums) ==
+    {n |-> n * n | n in set elems nums & n mod 2 = 1};
+
+  Sample: () -> map int to int
+  Sample() ==
+    OddSquares([1, 2, 3, 4, 5]);
+
+end DictionaryComprehensions

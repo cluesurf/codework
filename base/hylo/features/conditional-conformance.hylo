@@ -1,0 +1,20 @@
+public type Box<T> {
+  public var value: T
+  public memberwise init
+}
+
+public conformance Box: Equatable where T: Equatable {
+  public fun infix== (_ other: Self) -> Bool {
+    return value == other.value
+  }
+}
+
+public type Opaque {
+  public memberwise init
+}
+
+public fun main() {
+  print(Box(value: 5) == Box(value: 5))
+  print(Box(value: 5) == Box(value: 6))
+  // Box(value: Opaque()) == Box(value: Opaque()) fails at compile time: Opaque is not Equatable.
+}

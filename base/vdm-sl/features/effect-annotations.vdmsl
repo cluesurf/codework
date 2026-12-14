@@ -1,0 +1,23 @@
+module EffectAnnotations
+exports all
+definitions
+
+functions
+
+  -- `functions` carry an empty effect set: strictly pure and total.
+  AddExact: int * int -> int
+  AddExact(a, b) == a + b;
+
+operations
+
+  -- `operations` declare explicit error effects via `errs` and cannot run in pure `functions`.
+  DivideSafe (a: int, b: int) r: int
+  == return a div b
+  pre b <> 0
+  post r = a div b
+  errs RAISES_DIV_ZERO: b = 0 -> false;
+
+  Samples: () ==> int * int
+  Samples() == return mk_(DivideSafe(10, 2), AddExact(3, 4));
+
+end EffectAnnotations

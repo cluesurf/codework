@@ -1,0 +1,26 @@
+public fun try_parse_port(_ text: String, _ port: set Int) -> Bool {
+  let bytes = text.utf8()
+  if bytes.is_empty() {
+    &port = 0
+    return false
+  }
+  var parsed = 0
+  for let byte in bytes {
+    if byte < 48 || byte > 57 {
+      &port = 0
+      return false
+    }
+    &parsed = parsed * 10 + Int(byte - 48)
+  }
+  &port = parsed
+  return true
+}
+
+public fun main() {
+  var first_port: Int
+  let first_ok = try_parse_port("8080", &first_port)
+  var second_port: Int
+  let second_ok = try_parse_port("abc", &second_port)
+  print("\(first_ok) \(first_port)")
+  print("\(second_ok) \(second_port)")
+}

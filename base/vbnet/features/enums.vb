@@ -19,8 +19,8 @@ Module Program
     End Function
 
     Sub Main()
-        Console.WriteLine(NextLight(TrafficLight.Red))
-        Console.WriteLine(NextLight(TrafficLight.Green))
-        Console.WriteLine(NextLight(TrafficLight.Yellow))
+        Console.WriteLine(NextLight(TrafficLight.Red).ToString())
+        Console.WriteLine(NextLight(TrafficLight.Green).ToString())
+        Console.WriteLine(NextLight(TrafficLight.Yellow).ToString())
     End Sub
 End Module

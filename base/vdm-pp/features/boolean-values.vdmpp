@@ -1,0 +1,14 @@
+class BooleanValues
+
+values
+
+  public IsReady : bool = true;
+  public HasError : bool = false;
+
+  public CanProceed : bool = IsReady and not HasError;
+  public Blocked : bool = not IsReady or HasError;
+  public ComparisonCheck : bool = false or (3 > 5);
+  -- VDM++ enforces strict boolean types; integer `1` cannot stand in for `bool`.
+  public IsBooleanType : bool = is_bool(true);
+
+end BooleanValues

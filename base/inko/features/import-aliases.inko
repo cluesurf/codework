@@ -1,0 +1,11 @@
+import json_parser (parse as parse_json)
+import std.stdio (Stdout)
+import toml_parser (parse as parse_toml)
+
+class async Main {
+  fn async main {
+    let out = Stdout.new
+    out.print(parse_json('{}'))
+    out.print(parse_toml('a = 1'))
+  }
+}

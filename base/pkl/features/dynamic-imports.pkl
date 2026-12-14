@@ -1,0 +1,8 @@
+// `import(uri)` expressions load the referenced module only when that branch runs.
+function formatValue(kind: String, value: Int): String =
+  if (kind == "json") import("./json.pkl").render(value)
+  else if (kind == "yaml") import("./yaml.pkl").render(value)
+  else throw("unsupported format: \(kind)")
+
+jsonResult: String = formatValue("json", 7) // "7"
+yamlResult: String = formatValue("yaml", 7) // "7\n"

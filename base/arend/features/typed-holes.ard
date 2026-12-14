@@ -1,0 +1,7 @@
+-- Named typed hole {?hole} reports expected type Int with context {f : Int -> Int, x : Int}.
+\func apply-twice-hole (f : Int -> Int) (x : Int) : Int =>
+  f {?hole}
+
+-- Filling {?hole} with (f x) compiles cleanly:
+\func apply-twice (f : Int -> Int) (x : Int) : Int =>
+  f (f x)

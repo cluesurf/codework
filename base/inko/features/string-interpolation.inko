@@ -1,0 +1,11 @@
+import std.stdio (Stdout)
+
+fn pub format_status(name: String, unread_count: Int) -> String {
+  'Hello, ${name} (${unread_count} unread)'
+}
+
+class async Main {
+  fn async main {
+    Stdout.new.print(format_status('Ada', 3))
+  }
+}

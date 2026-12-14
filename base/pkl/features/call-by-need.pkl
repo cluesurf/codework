@@ -1,0 +1,15 @@
+// Object properties in Pkl are lazy and memoized: unread properties never run,
+// and read properties evaluate once and cache their result per instance.
+class LazyScore {
+  score: Int = 21
+  unusedError: Int = throw("must not evaluate when unread")
+}
+
+function addSelf(lazyValue: LazyScore): Int =
+  lazyValue.score + lazyValue.score
+
+function ignoreFirst(lazyValue: LazyScore, fallback: Int): Int =
+  fallback
+
+ignored: Int = ignoreFirst(new LazyScore {}, 9) // 9
+doubled: Int = addSelf(new LazyScore {})        // 42

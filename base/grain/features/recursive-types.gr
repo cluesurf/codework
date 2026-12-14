@@ -1,0 +1,16 @@
+module RecursiveTypes
+
+provide enum IntList {
+  Empty,
+  Cons(Number, IntList),
+}
+
+provide let rec sumList = (list: IntList) => {
+  match (list) {
+    Empty => 0,
+    Cons(head, tail) => head + sumList(tail),
+  }
+}
+
+assert sumList(Cons(1, Cons(2, Cons(3, Empty)))) == 6
+assert sumList(Empty) == 0

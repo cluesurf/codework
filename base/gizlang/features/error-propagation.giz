@@ -1,0 +1,21 @@
+export type PortError = "invalid_port" | "privileged_port";
+
+function parsePort(raw: string): i64 throws PortError {
+    const parsed = i64.parse(raw);
+    if (parsed === null || parsed < 1 || parsed > 65535) {
+        throw "invalid_port";
+    }
+    return parsed;
+}
+
+function checkPrivileged(port: i64): i64 throws PortError {
+    if (port < 1024) {
+        throw "privileged_port";
+    }
+    return port;
+}
+
+export function openPort(raw: string): i64 throws PortError {
+    const port = parsePort(raw);
+    return checkPrivileged(port);
+}

@@ -1,0 +1,18 @@
+class Node {
+    public label: String
+}
+
+function describe(anon weak_node: weak Node?) -> String {
+    return match weak_node {
+        Some(node) => node.label
+        None => "none"
+    }
+}
+
+function main() {
+    mut strong_node: Node? = Node(label: "cache")
+    let weak_node: weak Node? = weak strong_node!
+    println("before={}", describe(weak_node))
+    strong_node = None
+    println("after={}", describe(weak_node))
+}

@@ -1,0 +1,17 @@
+export function recordSign(number: i64, log: mut Vec<string>): void {
+    if (number > 0) {
+        log.push("pos");
+    } else if (number === 0) {
+        log.push("zero");
+    } else {
+        log.push("neg");
+    }
+}
+
+function main(): void {
+    let log: Vec<string> = [];
+    recordSign(4, log);
+    recordSign(0, log);
+    recordSign(-9, log);
+    console.log(log.join(","));
+}

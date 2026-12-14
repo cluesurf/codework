@@ -1,0 +1,9 @@
+// Run with a scoped allowlist:
+//   pkl eval --allowed-resources 'file:.*/config\.json$' permission-sandboxing.pkl
+import "pkl:test"
+
+// Allowed when `file:` matching `config.json` is permitted by `--allowed-resources`.
+localConfig: String? = read?("file:./config.json")?.text
+
+// Denied at the evaluator sandbox boundary because `https:` is not allowlisted.
+networkDenied: String = test.catch(() -> read("https://example.com"))

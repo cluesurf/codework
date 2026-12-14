@@ -1,0 +1,17 @@
+import std.stdio (Stdout)
+
+class Greeting {
+  let pub @text: String
+}
+
+class async Main {
+  fn async main {
+    let greeting = Greeting(text: 'hello')
+    let greet = fn move -> String {
+      '${greeting.text} world'
+    }
+
+    # Reading `greeting` here fails compilation because `fn move` took ownership.
+    Stdout.new.print(greet.call)
+  }
+}

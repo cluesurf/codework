@@ -1,0 +1,20 @@
+import std.stdio (Stdout)
+
+class extern FixedValues {
+  let pub @small: Int8
+  let pub @port: UInt16
+  let pub @counter: Int64
+}
+
+class async Main {
+  fn async main {
+    let small: Int8 = 127 as Int8
+    let port: UInt16 = 65535 as UInt16
+    let counter: Int64 = 1_000_000_000_000 as Int64
+    let record = FixedValues(small: small, port: port, counter: counter)
+    let out = Stdout.new
+    out.print('Int8=1 byte (${record.small as Int})')
+    out.print('UInt16=2 bytes (${record.port as Int})')
+    out.print('Int64=8 bytes (${record.counter as Int})')
+  }
+}

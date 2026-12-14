@@ -1,0 +1,24 @@
+module RefinementTypes
+
+  use int.Int
+  use int.ComputerDivision
+
+  type non_zero = {
+    value : int;
+  } invariant {
+    value <> 0
+  } by {
+    value = 1
+  }
+
+  let divide (n : int) (d : non_zero) : int
+    ensures { result = div n d.value }
+  = div n d.value
+
+  let verify () : int =
+    let answer = divide 20 { value = 4 } in
+    (* [{ value = 0 }] fails the type invariant verification condition. *)
+    assert { answer = 5 };
+    answer
+
+end

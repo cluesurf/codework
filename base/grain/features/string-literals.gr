@@ -1,0 +1,8 @@
+module StringLiterals
+
+from "string" include String
+
+provide let greeting = "Hello, \"world\"\n"
+
+assert String.length(greeting) == 15
+assert String.charAt(14, greeting) == '\n'

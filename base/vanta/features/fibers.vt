@@ -1,0 +1,13 @@
+fn two_step_fiber() {
+    yield "step1"
+    yield "step2"
+}
+
+fn run_two_step_fiber() -> list<string> {
+    let fiber = two_step_fiber()
+    let first = fiber.next() ?? ""
+    let second = fiber.next() ?? ""
+    return [first, second]
+}
+
+print(run_two_step_fiber())

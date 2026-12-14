@@ -1,0 +1,18 @@
+fn add_one(value: int) -> int {
+    return value + 1
+}
+
+fn square(value: int) -> int {
+    return value * value
+}
+
+fn apply_all(operations: list<fn(int) -> int>, start: int) -> int {
+    let mut current = start
+    for operation in operations {
+        current = operation(current)
+    }
+    return current
+}
+
+let pipeline: list<fn(int) -> int> = [add_one, square]
+print(apply_all(pipeline, 3))

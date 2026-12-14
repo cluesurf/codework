@@ -1,0 +1,5 @@
+// `**` is right-associative and binds tighter than unary negation `-`.
+rightAssociative: Int = 2 ** 3 ** 2 // 2 ** (3 ** 2) == 512
+fourPowers: Int = 3 ** 4            // 81
+negatedPower: Int = -2 ** 2         // -(2 ** 2) == -4
+squaredNegative: Int = (-2) ** 2    // 4

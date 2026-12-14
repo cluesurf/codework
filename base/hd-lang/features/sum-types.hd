@@ -1,0 +1,12 @@
+pub enum Shape:
+    Circle(radius: f64)
+    Rectangle(width: f64, height: f64)
+
+pub fn area(shape: Shape) -> f64:
+    match shape:
+        Shape::Circle(radius) => return 3.141592653589793 * radius * radius
+        Shape::Rectangle(width, height) => return width * height
+
+pub fn main() -> void $ Console:
+    println("${area(Shape::Circle(2.0))}")
+    println("${area(Shape::Rectangle(3.0, 4.0))}")

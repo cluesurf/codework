@@ -1,0 +1,22 @@
+import std.int (Format)
+import std.stdio (Stdout)
+
+fn pub parse_port(text: String) -> Result[Int, String] {
+  match Int.parse(text, Format.Decimal) {
+    case Some(port) if port >= 1 and port <= 65535 -> Result.Ok(port)
+    case Some(_) -> Result.Error('out of range')
+    case None -> Result.Error('invalid port')
+  }
+}
+
+class async Main {
+  fn async main {
+    let valid = parse_port('8080')
+    let low = parse_port('0')
+    let invalid = parse_port('abc')
+    let out = Stdout.new
+    out.print('${valid.or(0)}')
+    out.print('${low.error?}')
+    out.print('${invalid.error?}')
+  }
+}

@@ -1,0 +1,10 @@
+computeFactorial : Nat -> Nat
+computeFactorial target =
+  factorial : Nat -> Nat
+  factorial n =
+    if n == 0 then 1
+    else n * factorial (Nat.drop n 1)
+  factorial target
+
+samples : (Nat, Nat)
+samples = (computeFactorial 5, computeFactorial 0)

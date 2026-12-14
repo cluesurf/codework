@@ -1,0 +1,17 @@
+module PatternMatching
+
+  use int.Int
+
+  let classify_score (score : int) : string =
+    match (score = 100, 80 <= score && score <= 99, 60 <= score && score <= 79) with
+    | (true, _, _) -> "perfect"
+    | (_, true, _) -> "strong"
+    | (_, _, true) -> "passing"
+    | _ -> "retry"
+    end
+
+  let verify () : (string, string, string, string)
+    ensures { result = ("perfect", "strong", "passing", "retry") }
+  = (classify_score 100, classify_score 88, classify_score 65, classify_score 42)
+
+end

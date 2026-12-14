@@ -1,0 +1,29 @@
+class Account
+
+instance variables
+
+  private balance : int := 0;
+  inv balance >= 0;
+
+operations
+
+  public Account: nat ==> Account
+  Account(initialBalance) == (
+    balance := initialBalance;
+    return self
+  );
+
+  public Deposit: nat ==> ()
+  Deposit(amount) ==
+    balance := balance + amount;
+
+  public Withdraw: nat ==> ()
+  Withdraw(amount) ==
+    balance := balance - amount
+  pre amount <= balance;
+
+  public GetBalance: () ==> int
+  GetBalance() ==
+    return balance;
+
+end Account

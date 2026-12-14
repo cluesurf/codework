@@ -1,0 +1,12 @@
+namespace csv where
+  format : [Text] -> Text
+  format items = Text.join "," items
+
+namespace tsv where
+  format : [Text] -> Text
+  format items = Text.join "\t" items
+
+main : '{IO, Exception} ()
+main = do
+  printLine (csv.format ["a", "b"])
+  printLine (tsv.format ["a", "b"])

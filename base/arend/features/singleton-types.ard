@@ -1,0 +1,13 @@
+\data Bool | true | false
+
+\func readyTag : String => "ready"
+
+\record Tag {
+  | value : String
+}
+
+-- Record field specialization restricts the parameter to the singleton value readyTag.
+\func acceptOnlyReady (tag : Tag { | value => readyTag }) : Bool => true
+
+\func checkReady : acceptOnlyReady (\new Tag { | value => readyTag }) = true => idp
+-- Passing \new Tag { | value => "pending" } is rejected at compile time.

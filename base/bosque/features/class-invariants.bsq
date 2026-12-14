@@ -1,0 +1,24 @@
+namespace Main;
+
+public entity Account {
+    field balance: Int;
+
+    invariant $balance >= 0i;
+
+    method deposit(amount: Int): Account
+        requires amount >= 0i;
+    {
+        return Account{this.balance + amount};
+    }
+
+    method withdraw(amount: Int): Account
+        requires amount >= 0i && amount <= this.balance;
+    {
+        return Account{this.balance - amount};
+    }
+}
+
+public function main(): Int {
+    let account = Account{10i}.withdraw(4i);
+    return account.balance;
+}

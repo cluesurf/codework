@@ -1,0 +1,13 @@
+/// Pricing helpers documented by `pkl doc` (Pkldoc).
+module Pricing
+
+/// Computes a tax-inclusive price from a base price and decimal tax rate.
+///
+/// - `price`: Base price before tax.
+/// - `rate`: Tax rate as a decimal fraction (such as `0.08`).
+function addTax(price: Float, rate: Float): Float =
+  price * (1.0 + rate)
+
+// Generate HTML API docs with:
+//   pkl doc -o build/docs built-in-documentation-generator.pkl
+sampleTotal: Float = addTax(100.0, 0.08) // 108.0

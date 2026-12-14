@@ -1,0 +1,8 @@
+endsSum : [Int] -> Int
+endsSum = cases
+  first +: (_ :+ last) -> first + last
+  [only] -> only
+  [] -> +0
+
+samples : (Int, Int, Int)
+samples = (endsSum [+10, +20, +30, +5], endsSum [+9], endsSum [])

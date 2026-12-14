@@ -1,0 +1,27 @@
+function join_delimited(anon items: [String], anon separator: u8) throws -> String {
+    mut builder = StringBuilder::create()
+    for index in 0..items.size() {
+        if index > 0 {
+            builder.append(separator)
+        }
+        builder.append_string(items[index])
+    }
+    return builder.to_string()
+}
+
+namespace csv {
+    public function format(anon items: [String]) throws -> String {
+        return join_delimited(items, b',')
+    }
+}
+
+namespace tsv {
+    public function format(anon items: [String]) throws -> String {
+        return join_delimited(items, b'\t')
+    }
+}
+
+function main() {
+    println("{}", csv::format(["a", "b"]))
+    println("{}", tsv::format(["a", "b"]))
+}

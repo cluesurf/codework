@@ -1,0 +1,9 @@
+\func add (a b : Nat) : Nat => a Nat.+ b
+\func mul (a b : Nat) : Nat => a Nat.* b
+
+-- Prefix function application groups each call explicitly without ambiguity.
+\func computeScaled (a b c : Nat) : Nat =>
+  mul (add a b) c
+
+\func checkFirst : computeScaled 3 4 5 = 35 => idp
+\func checkSecond : computeScaled 2 6 3 = 24 => idp

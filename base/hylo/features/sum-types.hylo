@@ -1,0 +1,24 @@
+public type Circle {
+  public var radius: Float64
+  public memberwise init
+}
+
+public type Rectangle {
+  public var width: Float64
+  public var height: Float64
+  public memberwise init
+}
+
+public typealias Shape = Union<Circle, Rectangle>
+
+public fun area(_ shape: Shape) -> Float64 {
+  return match shape {
+    let circle: Circle { 3.141592653589793 * circle.radius * circle.radius }
+    let rectangle: Rectangle { rectangle.width * rectangle.height }
+  }
+}
+
+public fun main() {
+  print(area(Circle(radius: 2.0)))
+  print(area(Rectangle(width: 3.0, height: 4.0)))
+}

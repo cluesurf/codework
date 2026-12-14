@@ -1,0 +1,13 @@
+\data List (A : \Type)
+  | nil
+  | \infixr 5 :: A (List A)
+
+\func addOne (x : Nat) : Nat => x Nat.+ 1
+\func square (x : Nat) : Nat => x Nat.* x
+
+\func applyAll (fns : List (Nat -> Nat)) (value : Nat) : Nat \elim fns
+  | nil => value
+  | :: f rest => applyAll rest (f value)
+
+\func pipeline : List (Nat -> Nat) => addOne :: square :: nil
+\func checkPipeline : applyAll pipeline 3 = 16 => idp

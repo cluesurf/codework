@@ -1,0 +1,9 @@
+import "pkl:test"
+
+nums: List<Int> = List(10, 20, 30)
+
+function readAt(items: List<Int>, index: Int): Int =
+  items[index]
+
+validItem: Int = readAt(nums, 2) // 30
+outOfBoundsError: String = test.catch(() -> readAt(nums, 5))

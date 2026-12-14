@@ -1,0 +1,14 @@
+module ImmutableBindings
+
+  use int.Int
+
+  let run () : int
+    ensures { result = 8081 }
+  = let port = 8080 in
+    let next_port = port + 1 in
+    (* Reassigning port with [port <- 9090] is rejected statically
+       because ordinary bindings in WhyML are immutable. *)
+    assert { next_port = 8081 };
+    next_port
+
+end

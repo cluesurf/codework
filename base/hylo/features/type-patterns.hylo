@@ -1,0 +1,13 @@
+public fun describe_any(_ object: Any) -> Int {
+  return match object {
+    let number: Int { number * 2 }
+    let text: String { text.utf8().count() }
+    let _ { 0 }
+  }
+}
+
+public fun main() {
+  print(describe_any(21))
+  print(describe_any("hello"))
+  print(describe_any(true))
+}

@@ -1,0 +1,8 @@
+# Module csv exposes csv::format; module tsv exposes tsv::format.
+use pkg.csv
+use pkg.tsv
+
+pub fn main() -> void $ Console:
+    columns := ["a", "b"]
+    println(csv::format(&columns))
+    println(tsv::format(&columns))

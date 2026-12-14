@@ -1,0 +1,9 @@
+namespace Main;
+
+public function sumAll(...values: List<Int>): Int {
+    return values.reduce<Int>(0i, fn(total, current) => total + current);
+}
+
+public function main(): [Int, Int] {
+    return [sumAll(1i, 2i, 3i, 4i), sumAll()];
+}

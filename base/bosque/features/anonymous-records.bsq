@@ -1,0 +1,10 @@
+namespace Main;
+
+public function formatSummary(entry: { name: String, score: Int }): String {
+    return String::concat(entry.name, ": ", entry.score.toString());
+}
+
+public function main(): String {
+    let entry = { name = "Ada", score = 95i };
+    return formatSummary(entry);
+}

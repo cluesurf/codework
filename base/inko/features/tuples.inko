@@ -1,0 +1,10 @@
+import std.stdio (Stdout)
+
+class async Main {
+  fn async main {
+    let pioneer = ('Ada', 1843)
+    let name = pioneer.0
+    let year = pioneer.1
+    Stdout.new.print('${name} (${year})')
+  }
+}

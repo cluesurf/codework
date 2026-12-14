@@ -1,0 +1,13 @@
+class EarlyReturn
+
+operations
+
+  public FirstEven: seq of int ==> int
+  FirstEven(numbers) == (
+    for number in numbers do
+      if number mod 2 = 0 then
+        return number;
+    return -1
+  );
+
+end EarlyReturn

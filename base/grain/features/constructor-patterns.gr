@@ -1,0 +1,18 @@
+module ConstructorPatterns
+
+from "number" include Number
+
+provide enum Shape {
+  Circle(Number),
+  Rect(Number, Number),
+}
+
+provide let area = (shape: Shape) => {
+  match (shape) {
+    Circle(r) => Number.pi * r * r,
+    Rect(w, h) => w * h,
+  }
+}
+
+assert area(Rect(3, 4)) == 12
+assert Number.abs(area(Circle(2)) - 12.56637) < 0.001

@@ -1,0 +1,11 @@
+module Doubler
+
+/**
+ * Doubles an integer or floating-point number.
+ *
+ * @param n: The numeric value to multiply by two
+ * @returns The product of `n` and `2`
+ */
+provide let double = (n: Number) => n * 2
+
+assert double(6) == 12

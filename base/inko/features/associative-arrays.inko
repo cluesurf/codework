@@ -1,0 +1,15 @@
+import std.stdio (Stdout)
+
+class async Main {
+  fn async main {
+    let scores: Map[String, Int] = Map.new
+    scores.set('ada', 95)
+    scores.set('lin', 88)
+    scores.set('sam', 91)
+    scores.set('lin', 92)
+
+    let lin_score = scores.get('lin').or_panic
+    let ada_score = scores.get('ada').or_panic
+    Stdout.new.print('lin=${lin_score} ada=${ada_score}')
+  }
+}

@@ -1,0 +1,13 @@
+function grade(anon score: i64) -> String {
+    // Jakt range patterns use half-open intervals, so 90..101 covers 90 through 100.
+    return match score {
+        90..101 => "A"
+        80..90 => "B"
+        0..80 => "C"
+        else => "invalid"
+    }
+}
+
+function main() {
+    println("{} {} {}", grade(95), grade(80), grade(65))
+}

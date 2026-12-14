@@ -1,0 +1,13 @@
+struct Point {
+    x: int,
+    y: int,
+}
+
+let point = Point(x: 3, y: 4)
+let (x, y) = match point {
+    Point { x, y } => (x, y),
+}
+
+let (name, score) = ("Ada", 42)
+print(x, y)
+print(name, score)

@@ -1,0 +1,10 @@
+namespace Main;
+
+public function inspectPrimes(): [Nat, Int, Int] {
+    let primes = List<Int>{2i, 3i, 5i, 7i, 11i};
+    return [primes.size(), primes.front(), primes.back()];
+}
+
+public function main(): [Nat, Int, Int] {
+    return inspectPrimes();
+}

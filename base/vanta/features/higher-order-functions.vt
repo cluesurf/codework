@@ -1,0 +1,9 @@
+fn apply_twice(transform: fn(int) -> int, value: int) -> int {
+    return transform(transform(value))
+}
+
+let plus_three = apply_twice(fn(x: int) -> int => x + 3, 4)
+let doubled = apply_twice(fn(x: int) -> int => x * 2, 3)
+
+print(plus_three)
+print(doubled)

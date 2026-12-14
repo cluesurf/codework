@@ -1,0 +1,19 @@
+namespace Main;
+
+public concept Greeter {
+    abstract method greet(name: String): String;
+}
+
+public entity FriendlyGreeter provides Greeter {
+    override method greet(name: String): String {
+        return String::concat("Hello, ", name, "!");
+    }
+}
+
+public function announce(greeter: Greeter, name: String): String {
+    return greeter.greet(name);
+}
+
+public function main(): String {
+    return announce(FriendlyGreeter{}, "Ada");
+}

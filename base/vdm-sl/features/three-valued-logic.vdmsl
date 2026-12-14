@@ -1,0 +1,40 @@
+module ThreeValuedLogic
+exports all
+definitions
+
+types
+
+  Row = seq of char * [int];
+
+functions
+
+  -- Three-valued logic (LPF): `nil` denotes UNKNOWN alongside `true` and `false`.
+  Eq3: [int] * [int] -> [bool]
+  Eq3(a, b) == if a = nil or b = nil then nil else a = b;
+
+  And3: [bool] * [bool] -> [bool]
+  And3(a, b) ==
+    if a = false or b = false then false
+    elseif a = true and b = true then true
+    else nil;
+
+  Or3: [bool] * [bool] -> [bool]
+  Or3(a, b) ==
+    if a = true or b = true then true
+    elseif a = false and b = false then false
+    else nil;
+
+  FilterNotTen: seq of Row -> seq of Row
+  FilterNotTen(rows) ==
+    [r | r in seq rows & Eq3(r.#2, 10) = false];
+
+  Samples: () -> [bool] * [bool] * [bool] * seq of Row
+  Samples() ==
+    mk_(
+      Eq3(nil, nil),
+      And3(nil, false),
+      Or3(nil, true),
+      FilterNotTen([mk_("Ada", 10), mk_("Ben", nil)])
+    );
+
+end ThreeValuedLogic

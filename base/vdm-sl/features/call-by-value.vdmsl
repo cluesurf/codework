@@ -1,0 +1,21 @@
+module CallByValue
+exports all
+definitions
+
+operations
+
+  AddTenLocally: int ==> int
+  AddTenLocally(amount) == (
+    dcl localAmount: int := amount;
+    localAmount := localAmount + 10;
+    return localAmount;
+  );
+
+  VerifyCallerUnchanged: () ==> int * int
+  VerifyCallerUnchanged() == (
+    dcl price: int := 50;
+    dcl returnedValue: int := AddTenLocally(price);
+    return mk_(returnedValue, price);
+  );
+
+end CallByValue

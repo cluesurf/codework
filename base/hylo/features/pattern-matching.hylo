@@ -1,0 +1,15 @@
+public fun classify_score(_ score: Int) -> String {
+  return match score {
+    let value where value == 100 { "perfect" }
+    let value where value >= 80 && value <= 99 { "strong" }
+    let value where value >= 60 && value <= 79 { "passing" }
+    let _ { "retry" }
+  }
+}
+
+public fun main() {
+  print(classify_score(100))
+  print(classify_score(88))
+  print(classify_score(65))
+  print(classify_score(42))
+}

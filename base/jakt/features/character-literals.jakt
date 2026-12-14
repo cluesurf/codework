@@ -1,0 +1,9 @@
+function code_point(anon ch: u32) -> u32 {
+    return ch
+}
+
+function main() {
+    let letter: u32 = 'A'
+    let omega: u32 = 'Ω'
+    println("{} {}", code_point(letter), code_point(omega))
+}

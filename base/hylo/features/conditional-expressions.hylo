@@ -1,0 +1,16 @@
+public fun classify(_ temperature: Int) -> String {
+  let tier = if temperature >= 30 {
+    "hot"
+  } else if temperature >= 15 {
+    "mild"
+  } else {
+    "cold"
+  }
+  return tier
+}
+
+public fun main() {
+  print(classify(32))
+  print(classify(20))
+  print(classify(5))
+}

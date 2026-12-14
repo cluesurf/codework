@@ -1,0 +1,10 @@
+export function circleArea(radius: f64): f64 {
+    return 3.141592653589793 * radius * radius;
+}
+
+function main(): void {
+    const area: f64 = circleArea(2.5);
+    const positiveInfinity: f64 = 1.0 / 0.0;
+    const indeterminate: f64 = 0.0 / 0.0;
+    console.log(`${area}, inf=${positiveInfinity}, nan=${f64.isNaN(indeterminate)}`);
+}

@@ -1,0 +1,22 @@
+import std.stdio (Stdout)
+
+fn pub classify(temperature: Int) -> String {
+  let tier = if temperature >= 30 {
+    'hot'
+  } else if temperature >= 15 {
+    'mild'
+  } else {
+    'cold'
+  }
+
+  tier
+}
+
+class async Main {
+  fn async main {
+    let out = Stdout.new
+    out.print(classify(32))
+    out.print(classify(20))
+    out.print(classify(5))
+  }
+}

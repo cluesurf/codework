@@ -1,0 +1,17 @@
+namespace Main;
+
+const base: Int = 10i;
+
+public function addBase(x: Int): Int {
+    return x + base;
+}
+
+public function caller(): Int {
+    let base = 100i;
+    let _ = base;
+    return addBase(5i);
+}
+
+public function main(): Int {
+    return caller();
+}

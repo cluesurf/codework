@@ -1,0 +1,10 @@
+module GreetCli
+
+// Build and execute directly with Grain's integrated compiler toolchain:
+//   grain compile greet-cli.gr -o greet-cli.wasm
+//   grain run greet-cli.gr
+provide let banner = (target: String) => {
+  "Hello from " ++ target ++ "!"
+}
+
+print(banner("greet-cli"))

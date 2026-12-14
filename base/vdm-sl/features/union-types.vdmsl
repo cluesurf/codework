@@ -1,0 +1,34 @@
+module UnionTypes
+exports all
+definitions
+
+types
+
+  Identifier = int | seq of char;
+
+functions
+
+  DigitChar: nat -> char
+  DigitChar(d) ==
+    "0123456789"(d + 1)
+  pre d <= 9;
+
+  NatToString: nat -> seq of char
+  NatToString(n) ==
+    if n < 10 then [DigitChar(n)]
+    else NatToString(n div 10) ^ [DigitChar(n mod 10)]
+  measure n;
+
+  FormatId: Identifier -> seq of char
+  FormatId(identifier) ==
+    if is_int(identifier) then
+      if identifier < 0 then "#-" ^ NatToString(-identifier)
+      else "#" ^ NatToString(identifier)
+    else
+      "@" ^ identifier;
+
+  Samples: () -> seq of char * seq of char
+  Samples() ==
+    mk_(FormatId(42), FormatId("ada"));
+
+end UnionTypes

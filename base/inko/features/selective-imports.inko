@@ -1,0 +1,11 @@
+import stats (max, min)
+import std.stdio (Stdout)
+
+class async Main {
+  fn async main {
+    let out = Stdout.new
+    out.print('${min(3, 7)}')
+    out.print('${max(3, 7)}')
+    # abs(-3) # Compile error: 'abs' was not imported from stats
+  }
+}

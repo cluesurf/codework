@@ -1,0 +1,15 @@
+\data Bool | true | false
+
+-- Indexed constructors restrict the result type of Expr A statically.
+\data Expr (A : \Type) \elim A
+  | Nat => intLit Nat
+  | Bool => boolLit Bool
+  | Nat => addExpr (Expr Nat) (Expr Nat)
+
+\func eval {A : \Type} (e : Expr A) : A \elim A, e
+  | Nat, intLit n => n
+  | Bool, boolLit b => b
+  | Nat, addExpr x y => eval x Nat.+ eval y
+
+\func checkAdd : eval (addExpr (intLit 2) (intLit 5)) = 7 => idp
+\func checkBool : eval (boolLit true) = true => idp

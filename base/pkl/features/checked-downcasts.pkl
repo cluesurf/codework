@@ -1,0 +1,5 @@
+function stringLengthOrMinusOne(value: Any): Int =
+  if (value is String) (value as String).length else -1
+
+fromString: Int = stringLengthOrMinusOne("hello") // 5
+fromNumber: Int = stringLengthOrMinusOne(42)      // -1

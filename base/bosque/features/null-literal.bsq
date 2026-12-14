@@ -1,0 +1,13 @@
+namespace Main;
+
+public function displayName(nickname: Option<String>): String {
+    if (nickname)@none {
+        return "guest";
+    }
+    return nickname@some;
+}
+
+public function main(): [String, String] {
+    let nickname: Option<String> = none;
+    return [displayName(nickname), displayName(some("Ada"))];
+}

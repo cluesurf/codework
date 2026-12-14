@@ -1,0 +1,12 @@
+export function sumPowersBelow(limit: i64): i64 {
+    let total: i64 = 0;
+    for (let x: i64 = 1; x < limit; x *= 2) {
+        total += x;
+    }
+    return total;
+}
+
+function main(): void {
+    console.log(sumPowersBelow(100));
+    console.log(sumPowersBelow(10));
+}

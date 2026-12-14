@@ -1,0 +1,18 @@
+(* Generate browsable HTML API documentation with:
+   why3 doc --output docs built-in-documentation-generator.mlw *)
+module BuiltInDocumentationGenerator
+
+  use real.Real
+
+  (** Computes a tax-inclusive price from [price] and fractional [rate]. *)
+  let add_tax (price rate : real) : real
+    requires { price >= 0.0 /\ rate >= 0.0 }
+    ensures  { result = price * (1.0 + rate) }
+  = price * (1.0 + rate)
+
+  let verify () : real =
+    let total = add_tax 100.0 0.08 in
+    assert { total = 108.0 };
+    total
+
+end

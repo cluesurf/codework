@@ -1,0 +1,17 @@
+ability Ask where
+  ask : Text
+
+greet : '{Ask} Text
+greet = do
+  name = Ask.ask
+  "Hello, " ++ name ++ "!"
+
+supplyAsk : Text -> '{Ask} a -> a
+supplyAsk answer comp =
+  step = cases
+    { value } -> value
+    { Ask.ask -> resume } -> handle resume answer with step
+  handle !comp with step
+
+message : Text
+message = supplyAsk "Ada" greet

@@ -1,0 +1,7 @@
+function main() {
+    let left_shifted = 3i32 << 2
+    let arithmetic_right = -16i32 >> 2
+    let unsigned_bits = -16i32 as truncated u32
+    let logical_right = unsigned_bits >> 2
+    println("{} {} {}", left_shifted, arithmetic_right, logical_right)
+}

@@ -1,0 +1,15 @@
+-- Marker types carry zero runtime data; Tag differentiates otherwise identical ids.
+\data UserTag
+\data OrderTag
+
+\record TaggedId (Tag : \Type) {
+  | value : Nat
+}
+
+\func findUser (id : TaggedId UserTag) : Nat => id.value
+
+\func userId : TaggedId UserTag => \new TaggedId UserTag { | value => 7 }
+\func orderId : TaggedId OrderTag => \new TaggedId OrderTag { | value => 7 }
+
+\func checkUser : findUser userId = 7 => idp
+-- findUser orderId fails at compile time: expected TaggedId UserTag.

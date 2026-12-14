@@ -4,23 +4,16 @@ enum class TrafficLight { Red, Yellow, Green };
 
 __host__ __device__ TrafficLight nextLight(TrafficLight light) {
     switch (light) {
-        case TrafficLight::Red:
-            return TrafficLight::Green;
-        case TrafficLight::Green:
-            return TrafficLight::Yellow;
-        case TrafficLight::Yellow:
-            return TrafficLight::Red;
+        case TrafficLight::Red: return TrafficLight::Green;
+        case TrafficLight::Green: return TrafficLight::Yellow;
+        case TrafficLight::Yellow: return TrafficLight::Red;
     }
     return TrafficLight::Red;
 }
 
 const char* lightName(TrafficLight light) {
-    switch (light) {
-        case TrafficLight::Red: return "Red";
-        case TrafficLight::Yellow: return "Yellow";
-        case TrafficLight::Green: return "Green";
-    }
-    return "Red";
+    static constexpr const char* names[] = {"Red", "Yellow", "Green"};
+    return names[static_cast<int>(light)];
 }
 
 int main() {

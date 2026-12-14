@@ -1,0 +1,10 @@
+pub struct Book:
+    title: string
+    pages: i32
+
+pub fn describe(book: &Book) -> string:
+    return "${book.title} (${book.pages} pages)"
+
+pub fn main() -> void $ Console:
+    classic := Book { title: "SICP", pages: 657 }
+    println(describe(&classic))

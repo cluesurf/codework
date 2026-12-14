@@ -1,0 +1,5 @@
+function formatId(id: Int | String): String =
+  if (id is Int) "#\(id)" else "@\(id)"
+
+numericId: String = formatId(42)   // "#42"
+namedId: String = formatId("ada")  // "@ada"

@@ -1,0 +1,9 @@
+public fun append_value(_ list: inout Array<Int>, _ value: Int) {
+  &list.append(value)
+}
+
+public fun main() {
+  var numbers = [1, 2]
+  append_value(&numbers, 9)
+  print("\(numbers[0]) \(numbers[1]) \(numbers[2])")
+}

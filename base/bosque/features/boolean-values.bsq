@@ -1,0 +1,11 @@
+namespace Main;
+
+public function main(): [Bool, Bool, Bool] {
+    let isReady: Bool = true;
+    let hasError: Bool = false;
+    // Integers such as 1i cannot be used where Bool is expected.
+    let canProceed = isReady && !hasError;
+    let blocked = !isReady || hasError;
+    let comparison = false || (3i > 5i);
+    return [canProceed, blocked, comparison];
+}

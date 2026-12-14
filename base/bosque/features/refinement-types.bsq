@@ -1,0 +1,14 @@
+namespace Main;
+
+type NonZero = Int & {
+    invariant $value != 0i;
+};
+
+public function divide(numerator: Int, denominator: NonZero): Int {
+    return numerator / denominator.value();
+}
+
+public function main(): Int {
+    // 0i<NonZero> fails invariant verification before divide is ever called.
+    return divide(20i, 4i<NonZero>);
+}

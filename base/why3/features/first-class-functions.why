@@ -1,0 +1,19 @@
+module FirstClassFunctions
+
+  use int.Int
+  use list.List
+
+  let add_one (x : int) : int = x + 1
+  let square (x : int) : int = x * x
+
+  let rec apply_all (fns : list (int -> int)) (x : int) : int
+    variant { fns }
+  = match fns with
+    | Nil -> x
+    | Cons f rest -> apply_all rest (f x)
+    end
+
+  let verify () : int =
+    apply_all (Cons add_one (Cons square Nil)) 3
+
+end

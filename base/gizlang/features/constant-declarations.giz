@@ -1,0 +1,9 @@
+export const MAX_RETRIES: i64 = 3;
+
+export function totalAttempts(extra: i64): i64 {
+    return MAX_RETRIES + extra;
+}
+
+function main(): void {
+    console.log(totalAttempts(2));
+}

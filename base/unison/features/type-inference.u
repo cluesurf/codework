@@ -1,0 +1,5 @@
+-- Unison infers [Nat] for nums and doubled, and Nat for sumDoubled, without annotations.
+sumDoubled =
+  nums = [1, 2, 3]
+  doubled = List.map (x -> x * 2) nums
+  List.foldLeft (acc n -> acc + n) 0 doubled

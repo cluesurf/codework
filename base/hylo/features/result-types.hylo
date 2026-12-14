@@ -1,0 +1,26 @@
+public type Ok<Value> { public var value: Value; public memberwise init }
+public type Err<Message> { public var message: Message; public memberwise init }
+public typealias Result<Value, Message> = Union<Ok<Value>, Err<Message>>
+
+public fun parse_port(_ text: String) -> Result<Int, String> {
+  let bytes = text.utf8()
+  if bytes.is_empty() { return Err(message: "invalid port") }
+  var port = 0
+  for let byte in bytes {
+    if byte < 48 || byte > 57 { return Err(message: "invalid port") }
+    &port = port * 10 + Int(byte - 48)
+  }
+  if port < 1 || port > 65535 {
+    return Err(message: "out of range")
+  }
+  return Ok(value: port)
+}
+
+public fun main() {
+  for let sample in ["8080", "0", "abc"] {
+    match parse_port(sample) {
+      let ok: Ok<Int> { print("Ok(\(ok.value))") }
+      let error: Err<String> { print("Err(\(error.message))") }
+    }
+  }
+}

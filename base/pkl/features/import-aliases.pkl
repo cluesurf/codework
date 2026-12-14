@@ -1,0 +1,11 @@
+import "./json_parser.pkl" as jsonParser
+import "./toml_parser.pkl" as tomlParser
+
+function parseJson(input: String): String =
+  jsonParser.parse(input)
+
+function parseToml(input: String): String =
+  tomlParser.parse(input)
+
+jsonStatus: String = parseJson("{}")    // "json_ok"
+tomlStatus: String = parseToml("a = 1") // "toml_ok"

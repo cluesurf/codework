@@ -1,0 +1,19 @@
+namespace Main;
+
+public entity ChainNode {
+    field value: String;
+    field next: Option<ChainNode>;
+}
+
+function allocateTemporaryBranch(): String {
+    let orphanA = ChainNode{"orphanA", some(ChainNode{"orphanB", none})};
+    return orphanA.value;
+}
+
+public function main(): String {
+    let head = ChainNode{"head", some(ChainNode{"middle", some(ChainNode{"tail", none})})};
+    let _ = allocateTemporaryBranch();
+    // Unreachable nodes allocated in allocateTemporaryBranch are reclaimed by GC,
+    // while the reachable head -> middle -> tail chain stays live.
+    return head.next@some.next@some.value;
+}

@@ -1,0 +1,15 @@
+-- The official VDMJ LSP server (`vdm-vscode`) provides live hover signatures
+-- (`Greet: seq of char -> seq of char`) and go-to-definition across classes.
+class LanguageServer
+
+functions
+
+  public static Greet: seq of char -> seq of char
+  Greet(name) ==
+    "Hello, " ^ name ^ "!";
+
+values
+
+  public Message : seq of char = Greet("Ada");
+
+end LanguageServer

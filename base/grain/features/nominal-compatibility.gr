@@ -1,0 +1,18 @@
+module NominalCompatibility
+
+provide enum Account {
+  Account(Number),
+}
+
+provide enum Customer {
+  Customer(Number),
+}
+
+provide let closeAccount = (account: Account) => {
+  match (account) {
+    Account(id) => "closed-" ++ toString(id),
+  }
+}
+
+assert closeAccount(Account(1)) == "closed-1"
+// closeAccount(Customer(1)) is rejected at compile time.

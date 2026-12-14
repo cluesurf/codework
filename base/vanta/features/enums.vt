@@ -1,0 +1,17 @@
+enum TrafficLight {
+    Red,
+    Yellow,
+    Green,
+}
+
+fn next_light(light: TrafficLight) -> TrafficLight {
+    return match light {
+        TrafficLight.Red => TrafficLight.Green,
+        TrafficLight.Green => TrafficLight.Yellow,
+        TrafficLight.Yellow => TrafficLight.Red,
+    }
+}
+
+print(next_light(TrafficLight.Red))
+print(next_light(TrafficLight.Green))
+print(next_light(TrafficLight.Yellow))

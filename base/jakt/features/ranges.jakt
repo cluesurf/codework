@@ -1,0 +1,13 @@
+function sum_even_range(start: i64, stop: i64, step: i64) -> i64 {
+    mut total: i64 = 0
+    for value in start..(stop + 1) {
+        if (value - start) % step == 0 {
+            total += value
+        }
+    }
+    return total
+}
+
+function main() {
+    println("{}", sum_even_range(start: 2, stop: 10, step: 2))
+}

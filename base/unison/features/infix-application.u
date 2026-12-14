@@ -1,0 +1,9 @@
+divides : Nat -> Nat -> Boolean
+divides a b =
+  a != 0 && Nat.mod b a == 0
+
+divisible : Boolean
+divisible = 3 `divides` 12
+
+notDivisible : Boolean
+notDivisible = 5 `divides` 12

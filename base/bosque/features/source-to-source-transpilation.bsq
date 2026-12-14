@@ -1,0 +1,10 @@
+namespace Main;
+
+// Bosque transpiles typed .bsq modules into readable C++ or JavaScript target source.
+public function greet(name: String): String {
+    return String::concat("Hello, ", name, "!");
+}
+
+public function main(): String {
+    return greet("Ada");
+}

@@ -1,0 +1,14 @@
+public fun http_label(_ code: Int) -> String {
+  return match code {
+    200 { "ok" }
+    404 { "not_found" }
+    500 { "server_error" }
+    let _ { "other" }
+  }
+}
+
+public fun main() {
+  print(http_label(200))
+  print(http_label(404))
+  print(http_label(418))
+}

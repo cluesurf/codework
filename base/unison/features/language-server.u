@@ -1,0 +1,9 @@
+-- UCM exposes an official built-in Language Server Protocol endpoint (port 5757).
+-- Hovering `greet` in an LSP editor reports `greet : Text -> Text` and its source span.
+greet : Text -> Text
+greet name =
+  "Hello, " ++ name ++ "!"
+
+main : '{IO, Exception} ()
+main = do
+  printLine (greet "Ada")

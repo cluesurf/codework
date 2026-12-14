@@ -1,0 +1,9 @@
+# inko.pkg defines package dependencies and targets; compile directly with:
+# inko build --release -o greet-cli src/greet_cli.inko
+import std.stdio (Stdout)
+
+class async Main {
+  fn async main {
+    Stdout.new.print('Hello from greet-cli!')
+  }
+}

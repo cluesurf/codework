@@ -1,0 +1,20 @@
+class Account {
+  // Type constraint enforces the `balance >= 0` invariant on every instance.
+  balance: Int(this >= 0)
+
+  function deposit(amount: Int(this >= 0)): Account =
+    let (nextBalance = balance + amount)
+      (this) {
+        balance = nextBalance
+      }
+
+  function withdraw(amount: Int(this >= 0)): Account =
+    let (nextBalance = balance - amount)
+      (this) {
+        balance = nextBalance
+      }
+}
+
+opening = new Account { balance = 10 }
+remaining: Int = opening.withdraw(4).balance // 6
+// `opening.withdraw(15)` fails the `balance: Int(this >= 0)` invariant constraint.

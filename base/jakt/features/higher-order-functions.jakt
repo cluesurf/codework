@@ -1,0 +1,10 @@
+function apply_twice(anon transform: function(anon x: i64) -> i64, anon value: i64) -> i64 {
+    return transform(transform(value))
+}
+
+function main() {
+    let plus_three = function(anon x: i64) -> i64 => x + 3
+    let doubled = function(anon x: i64) -> i64 => x * 2
+    println("{}", apply_twice(plus_three, 4))
+    println("{}", apply_twice(doubled, 3))
+}

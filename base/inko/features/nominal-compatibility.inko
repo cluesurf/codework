@@ -1,0 +1,21 @@
+import std.stdio (Stdout)
+
+class pub Account {
+  let pub @id: Int
+}
+
+class pub Customer {
+  let pub @id: Int
+}
+
+fn pub close_account(account: Account) -> String {
+  'closed-${account.id}'
+}
+
+class async Main {
+  fn async main {
+    let account = Account(id: 1)
+    # close_account(Customer(id: 1)) # Compile error: expected Account, found Customer
+    Stdout.new.print(close_account(account))
+  }
+}

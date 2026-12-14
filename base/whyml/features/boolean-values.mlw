@@ -1,0 +1,17 @@
+module BooleanValues
+
+  use int.Int
+
+  let verify () : (bool, bool, bool) =
+    let is_ready : bool = true in
+    let has_error : bool = false in
+    let ok = is_ready && not has_error in
+    let blocked = not is_ready || has_error in
+    let comparison = false || (3 > 5) in
+    (* Using an integer like [1] as a boolean is a static type error. *)
+    assert { ok = true };
+    assert { blocked = false };
+    assert { comparison = false };
+    (ok, blocked, comparison)
+
+end

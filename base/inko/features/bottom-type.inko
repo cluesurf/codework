@@ -1,0 +1,19 @@
+import std.stdio (Stdout)
+
+fn pub fail(message: String) -> Never {
+  panic(message)
+}
+
+fn pub require_positive(number: Int) -> Int {
+  if number > 0 {
+    number
+  } else {
+    fail('expected a positive integer')
+  }
+}
+
+class async Main {
+  fn async main {
+    Stdout.new.print('${require_positive(8)}')
+  }
+}

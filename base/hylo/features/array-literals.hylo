@@ -1,0 +1,9 @@
+public fun inspect_primes() -> (Int, Int, Int) {
+  let primes = [2, 3, 5, 7, 11]
+  return (primes.count(), primes[0], primes[primes.count() - 1])
+}
+
+public fun main() {
+  let summary = inspect_primes()
+  print("\(summary.0) \(summary.1) \(summary.2)")
+}

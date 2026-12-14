@@ -1,0 +1,14 @@
+scores : Map Text Nat
+scores =
+  Map.fromList [("ada", 95), ("lin", 88), ("sam", 91)]
+
+updatedScores : Map Text Nat
+updatedScores =
+  Map.insert "lin" 92 scores
+
+lookupUpdatedScore : Text -> Optional Nat
+lookupUpdatedScore key =
+  Map.get key updatedScores
+
+samples : (Optional Nat, Optional Nat)
+samples = (lookupUpdatedScore "lin", lookupUpdatedScore "ada")

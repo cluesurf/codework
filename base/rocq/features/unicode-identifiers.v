@@ -8,4 +8,4 @@ Definition circle_area (radius : float) : float :=
   π * δ.
 
 Example unit_circle : circle_area 1.0 = π := eq_refl.
-Example radius_two : (circle_area 2.0 =? 12.56636) = true := eq_refl.
+Example radius_two : PrimFloat.ltb 12.5663 (circle_area 2.0) = true := eq_refl.

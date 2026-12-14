@@ -1,0 +1,15 @@
+unique type Nest a
+  = Leaf a
+  | Branch (Nest (a, a))
+
+depth : Nest a -> Nat
+depth = cases
+  Nest.Leaf _ -> 0
+  Nest.Branch inner -> 1 + depth inner
+
+leafDepth : Nat
+leafDepth = depth (Nest.Leaf +1)
+
+nestedDepth : Nat
+nestedDepth =
+  depth (Nest.Branch (Nest.Branch (Nest.Leaf ((+1, +2), (+3, +4)))))

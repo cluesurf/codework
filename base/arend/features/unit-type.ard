@@ -1,0 +1,8 @@
+-- An empty record has a single canonical inhabitant by eta-equivalence.
+\record Unit
+
+\func unit : Unit => \new Unit
+
+\func recordPing : Unit => unit
+
+\func verifyUnit : recordPing = unit => idp

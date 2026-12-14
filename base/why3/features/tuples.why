@@ -1,0 +1,11 @@
+module Tuples
+
+  use int.Int
+
+  let verify () : (string, int)
+    ensures { result = ("Ada", 1843) }
+  = let entry : (string, int) = ("Ada", 1843) in
+    let (first, second) = entry in
+    (first, second)
+
+end

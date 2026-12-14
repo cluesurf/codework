@@ -1,0 +1,10 @@
+public fun sum_point() -> Int {
+  let point = (x: 3, y: 4)
+  let first = point.x
+  let second = point.1
+  return first + second
+}
+
+public fun main() {
+  print(sum_point())
+}

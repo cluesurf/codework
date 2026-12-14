@@ -1,0 +1,14 @@
+class Assertions
+
+functions
+
+  public static PositiveRatio: int * int -> int
+  PositiveRatio(numerator, denominator) ==
+    numerator div denominator
+  pre denominator > 0;
+
+values
+
+  public ValidRatio : int = PositiveRatio(10, 2);
+
+end Assertions

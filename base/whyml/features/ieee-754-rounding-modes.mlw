@@ -1,0 +1,15 @@
+module Ieee754RoundingModes
+
+  use ieee_float.RoundingMode
+  use ieee_float.Float64
+
+  let verify () : (t, t) =
+    let one = (1.0 : t) in
+    let three = (3.0 : t) in
+    let upward = div RTP one three in
+    let downward = div RTN one three in
+    assert { t'isFinite upward /\ t'isFinite downward };
+    assert { upward .> downward };
+    (downward, upward)
+
+end

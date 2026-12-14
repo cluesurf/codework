@@ -1,0 +1,19 @@
+public type SecretCounter {
+  private var count: Int
+
+  public init() {
+    &self.count = 0
+  }
+
+  public fun next() inout -> Int {
+    &count += 1
+    return count
+  }
+}
+
+public fun main() {
+  var counter = SecretCounter()
+  print(&counter.next())
+  print(&counter.next())
+  // counter.count is rejected outside SecretCounter because count is private.
+}

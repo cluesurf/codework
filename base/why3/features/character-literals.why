@@ -1,0 +1,14 @@
+module CharacterLiterals
+
+  use int.Int
+  use string.Char as Ascii
+
+  type unicode_char = < range 0 0x10FFFF >
+
+  let verify () : (int, int)
+    ensures { result = (65, 937) }
+  = let letter : Ascii.char = Ascii.chr 65 in
+    let omega : unicode_char = 937 in
+    (Ascii.code letter, unicode_char'int omega)
+
+end

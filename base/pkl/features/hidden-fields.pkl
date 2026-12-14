@@ -1,0 +1,9 @@
+service = new {
+  hidden basePort = 8000
+  httpPort = basePort + 80
+  metricsPort = basePort + 90
+}
+
+// `basePort` is available to sibling fields during evaluation but omitted from JSON output.
+renderedJson: String = new JsonRenderer {}.renderValue(service)
+// Output: {"httpPort": 8080, "metricsPort": 8090}

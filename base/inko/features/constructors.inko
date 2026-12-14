@@ -1,0 +1,27 @@
+import std.stdio (Stdout)
+
+class pub Rectangle {
+  let pub @width: Int
+  let pub @height: Int
+  let pub @area: Int
+
+  fn pub static new(width: Int, height: Int) -> Result[Rectangle, String] {
+    if width <= 0 or height <= 0 {
+      return Result.Error('dimensions must be positive')
+    }
+
+    Result.Ok(Rectangle(width: width, height: height, area: width * height))
+  }
+}
+
+class async Main {
+  fn async main {
+    let out = Stdout.new
+    match Rectangle.new(3, 6) {
+      case Ok(rect) -> out.print('${rect.width}x${rect.height} area=${rect.area}')
+      case Error(reason) -> out.print(reason)
+    }
+    let invalid = Rectangle.new(-1, 4)
+    out.print('invalid_rejected=${invalid.error?}')
+  }
+}

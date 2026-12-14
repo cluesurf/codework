@@ -1,0 +1,12 @@
+function first_or_default<T>(anon items: [T], fallback: T) -> T {
+    if items.is_empty() {
+        return fallback
+    }
+    return items[0]
+}
+
+function main() {
+    let empty: [String] = []
+    println("{}", first_or_default([10, 20], fallback: 0))
+    println("{}", first_or_default(empty, fallback: "none"))
+}

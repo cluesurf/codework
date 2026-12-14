@@ -1,0 +1,20 @@
+module ExpressionBlocks
+exports all
+definitions
+
+values
+
+  Area: int =
+    let
+      width = 6,
+      height = 7
+    in
+      width * height;
+
+functions
+
+  -- `width` and `height` remain confined strictly to the `let` block above.
+  ReadArea: () -> int
+  ReadArea() == Area;
+
+end ExpressionBlocks

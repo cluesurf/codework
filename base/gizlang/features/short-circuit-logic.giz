@@ -1,0 +1,14 @@
+export function safeDivides(divisor: i64, dividend: i64): boolean {
+    return divisor !== 0 && (dividend % divisor === 0);
+}
+
+function main(): void {
+    let probeCount: i64 = 0;
+    const probeSideEffect = (): boolean => {
+        probeCount += 1;
+        return true;
+    };
+    const zeroCheck = safeDivides(0, 10);
+    const shortCircuited = true || probeSideEffect();
+    console.log(`${zeroCheck}, ${shortCircuited}, probes=${probeCount}`);
+}

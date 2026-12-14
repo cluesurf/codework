@@ -1,0 +1,10 @@
+import std.stdio (Stdout)
+
+class async Main {
+  fn async main {
+    let mut count = 10
+    let pointer = mut count as Pointer[Int]
+    pointer.0 = 25
+    Stdout.new.print('count=${count}')
+  }
+}

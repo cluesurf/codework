@@ -1,0 +1,19 @@
+-- Run with VDMJ coverage trace enabled:
+-- vdmj -vdmsl -r coverage.rt -e "CoverageInstrumentation`TestPositive()" coverage-instrumentation.vdmsl
+module CoverageInstrumentation
+exports all
+definitions
+
+functions
+
+  Classify: int -> seq of char
+  Classify(n) ==
+    if n >= 0 then "positive"
+    else "negative";
+
+  -- Covers only the positive branch (positive hits = 1, negative hits = 0).
+  TestPositive: () -> bool
+  TestPositive() ==
+    Classify(5) = "positive";
+
+end CoverageInstrumentation

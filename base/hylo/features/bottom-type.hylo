@@ -1,0 +1,15 @@
+public fun fail(_ message: String) -> Never {
+  fatal_error(message)
+}
+
+public fun require_positive(_ number: Int) -> Int {
+  if number > 0 {
+    return number
+  } else {
+    fail("expected a positive integer")
+  }
+}
+
+public fun main() {
+  print(require_positive(8))
+}

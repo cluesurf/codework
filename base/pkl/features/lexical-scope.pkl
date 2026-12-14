@@ -1,0 +1,11 @@
+base: Int = 10
+
+function addBase(x: Int): Int =
+  x + base
+
+// `addBase` resolves `base` from its enclosing lexical definition (10), not 100.
+function invokeWithShadowedBase(): Int =
+  let (base = 100)
+    addBase(5)
+
+result: Int = invokeWithShadowedBase() // 15

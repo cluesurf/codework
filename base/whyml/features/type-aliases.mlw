@@ -1,0 +1,17 @@
+module TypeAliases
+
+  use real.Real
+
+  type point2d = (real, real)
+
+  let manhattan (p : point2d) : real
+    ensures { let (x, y) = p in result = x + y }
+  = let (x, y) = p in
+    x + y
+
+  let verify () : real =
+    let dist = manhattan (3.0, 4.0) in
+    assert { dist = 7.0 };
+    dist
+
+end

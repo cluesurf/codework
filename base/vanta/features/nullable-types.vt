@@ -1,0 +1,17 @@
+fn find_nick(identifier: int) -> string? {
+    if identifier == 1 {
+        return some("ada")
+    }
+    return none
+}
+
+fn nick_length(identifier: int) -> int {
+    let nickname = find_nick(identifier)
+    if nickname == none {
+        return 0
+    }
+    return nickname.len()
+}
+
+print(nick_length(1))
+print(nick_length(9))

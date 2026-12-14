@@ -1,0 +1,19 @@
+module Enums
+
+provide enum TrafficLight {
+  Red,
+  Yellow,
+  Green,
+}
+
+provide let nextLight = (light: TrafficLight) => {
+  match (light) {
+    Red => Green,
+    Green => Yellow,
+    Yellow => Red,
+  }
+}
+
+assert nextLight(Red) == Green
+assert nextLight(Green) == Yellow
+assert nextLight(Yellow) == Red

@@ -1,0 +1,11 @@
+module LocalInference
+
+from "list" include List
+
+provide let summarize = () => {
+  let count = 42
+  let scores = [1.5, 2.5]
+  count + List.length(scores)
+}
+
+assert summarize() == 44

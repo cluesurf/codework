@@ -1,0 +1,18 @@
+module SumTypes
+
+from "number" include Number
+
+provide enum Shape {
+  Circle(Number),
+  Rectangle(Number, Number),
+}
+
+provide let area = (shape: Shape) => {
+  match (shape) {
+    Circle(radius) => Number.pi * radius * radius,
+    Rectangle(width, height) => width * height,
+  }
+}
+
+assert Number.abs(area(Circle(2.0)) - 12.56637) < 0.0001
+assert area(Rectangle(3.0, 4.0)) == 12.0

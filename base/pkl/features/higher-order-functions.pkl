@@ -1,0 +1,5 @@
+function applyTwice(transform: (Int) -> Int, value: Int): Int =
+  transform.apply(transform.apply(value))
+
+added: Int = applyTwice((x) -> x + 3, 4)   // 10
+doubled: Int = applyTwice((x) -> x * 2, 3) // 12

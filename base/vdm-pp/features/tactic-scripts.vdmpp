@@ -1,0 +1,22 @@
+-- Generate proof obligations with `vdmj -vdmpp -pog tactic-scripts.vdmpp` and
+-- discharge them in Isabelle/HOL via Overture export (`by (induct n, simp_all)`).
+class TacticScripts
+
+functions
+
+  public static Add: nat * nat -> nat
+  Add(left, right) ==
+    if left = 0 then right
+    else 1 + Add(left - 1, right)
+  measure left;
+
+  public static AddZeroProperty: nat -> bool
+  AddZeroProperty(number) ==
+    Add(number, 0) = number;
+
+values
+
+  public VerifiedSample : bool =
+    forall n in set {0,...,10} & AddZeroProperty(n);
+
+end TacticScripts

@@ -1,0 +1,8 @@
+addOne: (Int) -> Int = (x) -> x + 1
+square: (Int) -> Int = (x) -> x * x
+
+function applyAll(ops: List<(Int) -> Int>, initial: Int): Int =
+  ops.fold(initial, (acc, op) -> op.apply(acc))
+
+pipeline: List<(Int) -> Int> = List(addOne, square)
+result: Int = applyAll(pipeline, 3) // 3 -> 4 -> 16

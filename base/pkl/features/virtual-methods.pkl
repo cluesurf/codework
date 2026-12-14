@@ -1,0 +1,14 @@
+open class Animal {
+  function sound(): String = "silent"
+}
+
+class Dog extends Animal {
+  function sound(): String = "woof"
+}
+
+class Cat extends Animal {
+  function sound(): String = "meow"
+}
+
+animals: List<Animal> = List(new Dog {}, new Cat {})
+sounds: List<String> = animals.map((a) -> a.sound()) // List("woof", "meow")

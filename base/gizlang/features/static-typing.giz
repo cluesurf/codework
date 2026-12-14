@@ -1,0 +1,9 @@
+export function lineTotal(unitPrice: i64, quantity: i64): i64 {
+    return unitPrice * quantity;
+}
+
+function main(): void {
+    const total: i64 = lineTotal(15, 3);
+    // Passing a string like lineTotal("15", 3) fails static type checking.
+    console.log(total);
+}

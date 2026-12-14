@@ -1,0 +1,14 @@
+-- All declarations in a VDM++ `functions` section are statically guaranteed pure.
+class PureFunctions
+
+functions
+
+  public static SquareSum: int * int -> int
+  SquareSum(first, second) ==
+    first * first + second * second;
+
+values
+
+  public HypotenuseSquared : int = SquareSum(3, 4);
+
+end PureFunctions

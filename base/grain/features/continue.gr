@@ -1,0 +1,18 @@
+module LoopContinue
+
+from "array" include Array
+
+provide let sumPositive = (items: Array<Number>) => {
+  let mut total = 0
+  for (let mut index = 0; index < Array.length(items); index += 1) {
+    let value = items[index]
+    if (value < 0) {
+      continue
+    }
+    total += value
+  }
+  total
+}
+
+assert sumPositive([> 3, -1, 4, -2, 5]) == 12
+assert sumPositive([> -5, -1]) == 0

@@ -1,0 +1,14 @@
+namespace Main;
+
+type UserId = Int;
+type OrderId = Int;
+
+public function fetchOrder(orderId: OrderId): String {
+    return String::concat("order-", orderId.value().toString());
+}
+
+public function main(): String {
+    let order = 7i<OrderId>;
+    // fetchOrder(7i<UserId>) is rejected at compile time with zero runtime wrapper cost.
+    return fetchOrder(order);
+}

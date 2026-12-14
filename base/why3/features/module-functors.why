@@ -1,0 +1,29 @@
+module Step
+  val constant delta : int
+end
+
+module MakeCounter
+  use int.Int
+  use Step
+
+  let increment (x : int) : int
+    ensures { result = x + delta }
+  = x + delta
+end
+
+module StepFive
+  let constant delta : int = 5
+end
+
+module CounterByFive
+  use StepFive
+  clone export MakeCounter with val delta = StepFive.delta
+end
+
+module Main
+  use CounterByFive
+
+  let verify () : int
+    ensures { result = 15 }
+  = CounterByFive.increment 10
+end

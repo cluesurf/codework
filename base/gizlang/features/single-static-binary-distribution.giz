@@ -1,0 +1,5 @@
+// Emit a standalone statically linked binary with zero shared library dependencies:
+// giz build --static single-static-binary-distribution.giz -o hello
+function main(): void {
+    console.log("Hello, Ada!");
+}

@@ -1,0 +1,14 @@
+-- Shape leaves area abstract; \new Shape without area is rejected at compile time.
+\class Shape {
+  | area : Nat
+  \func summary : \Sigma String Nat => ("area=", area)
+}
+
+\class Rectangle \extends Shape {
+  | width : Nat
+  | height : Nat
+  | area => width Nat.* height
+}
+
+\func rect : Rectangle => \new Rectangle { | width => 4 | height => 5 }
+\func checkSummary : rect.summary = ("area=", 20) => idp

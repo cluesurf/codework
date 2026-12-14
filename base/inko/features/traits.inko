@@ -1,0 +1,26 @@
+import std.stdio (Stdout)
+
+trait pub Summarizable {
+  fn pub summary -> String
+}
+
+class pub Article {
+  let @title: String
+}
+
+impl Summarizable for Article {
+  fn pub summary -> String {
+    'Article: ${@title}'
+  }
+}
+
+fn pub format_summary[T: Summarizable](item: ref T) -> String {
+  item.summary
+}
+
+class async Main {
+  fn async main {
+    let article = Article(title: 'Notes')
+    Stdout.new.print(format_summary(article))
+  }
+}

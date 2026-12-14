@@ -1,0 +1,23 @@
+ability Emit a where
+  emit : a -> ()
+
+-- Omitting explicit effect row parameters lets Unison propagate ambient abilities automatically.
+mapList transform = cases
+  [] -> []
+  x +: rest -> transform x +: mapList transform rest
+
+doubleAndEmit : Nat ->{Emit Nat} Nat
+doubleAndEmit n =
+  doubled = n * 2
+  Emit.emit doubled
+  doubled
+
+collectEmits : '{Emit a} b -> [a]
+collectEmits comp =
+  step acc = cases
+    { _ } -> List.reverse acc
+    { Emit.emit item -> resume } -> handle resume () with step (item +: acc)
+  handle !comp with step []
+
+emitted : [Nat]
+emitted = collectEmits do mapList doubleAndEmit [1, 2, 3]

@@ -1,0 +1,11 @@
+function circle_area(anon radius: f64) -> f64 {
+    return 3.141592653589793 * radius * radius
+}
+
+function main() {
+    let area = circle_area(2.5)
+    let positive_inf = 1.0f64 / 0.0f64
+    let not_a_number = 0.0f64 / 0.0f64
+    let is_nan = not_a_number != not_a_number
+    println("area={:.15} inf={} is_nan={}", area, positive_inf, is_nan)
+}

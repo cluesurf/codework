@@ -1,0 +1,6 @@
+-- Underscore discards unused tuple elements without binding a name.
+\func secondValue {A B : \Type} (pair : \Sigma A B) : B
+  | (_, value) => value
+
+\func checkNat : secondValue (10, 42) = 42 => idp
+\func checkStr : secondValue ("skip", "keep") = "keep" => idp

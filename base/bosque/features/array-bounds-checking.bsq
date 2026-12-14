@@ -1,0 +1,12 @@
+namespace Main;
+
+public function readAt(nums: List<Int>, index: Nat): Int {
+    // List.get enforces bounds checking and traps when index >= nums.size().
+    return nums.get(index);
+}
+
+public function main(): Int {
+    let nums = List<Int>{10i, 20i, 30i};
+    // readAt(nums, 5n) traps at runtime with an out-of-bounds error.
+    return readAt(nums, 2n);
+}

@@ -1,0 +1,7 @@
+function classify(temp: Int): String =
+  let (tier = if (temp >= 30) "hot" else if (temp >= 15) "mild" else "cold")
+    tier
+
+hot: String = classify(32)  // "hot"
+mild: String = classify(20) // "mild"
+cold: String = classify(5)  // "cold"

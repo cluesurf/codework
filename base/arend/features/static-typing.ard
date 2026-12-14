@@ -1,0 +1,7 @@
+-- Static typing checks parameter and return types before evaluation.
+\func lineTotal (unitPrice quantity : Nat) : Nat =>
+  unitPrice Nat.* quantity
+
+-- Passing a String like "3" as quantity fails at typecheck time.
+\func checkTotal : lineTotal 15 3 = 45 => idp
+\func checkZero : lineTotal 15 0 = 0 => idp

@@ -1,0 +1,14 @@
+export function inspectInlineUser(): string {
+    const user = {
+        name: "Ada",
+        role: "admin",
+        greet(): string {
+            return "Hello, Ada";
+        },
+    };
+    return `${user.greet()} (${user.role})`;
+}
+
+function main(): void {
+    console.log(inspectInlineUser());
+}

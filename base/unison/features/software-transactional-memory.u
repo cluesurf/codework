@@ -1,0 +1,21 @@
+transfer : TVar Nat -> TVar Nat -> Nat ->{STM} ()
+transfer from to amount =
+  balance = TVar.read from
+  if balance < amount then STM.retry
+  else
+    TVar.write from (Nat.drop balance amount)
+    TVar.write to (TVar.read to + amount)
+
+atomicTransfer : Nat -> Nat -> Nat ->{IO} (Nat, Nat)
+atomicTransfer initSavings initChecking amount =
+  savings = TVar.newIO initSavings
+  checking = TVar.newIO initChecking
+  done = MVar.newEmpty ()
+  _ = IO.forkComp do
+    STM.atomically do transfer savings checking amount
+    MVar.put done ()
+  _ = STM.atomically do
+    (TVar.read savings, TVar.read checking)
+  MVar.take done
+  STM.atomically do
+    (TVar.read savings, TVar.read checking)

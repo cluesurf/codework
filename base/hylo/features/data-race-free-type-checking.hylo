@@ -1,0 +1,20 @@
+public fun sum_values(_ values: Array<Int>) -> Int {
+  var total = 0
+  for let value in values {
+    &total += value
+  }
+  return total
+}
+
+public fun parallel_read_sum(_ values: Array<Int>) -> Array<Int> {
+  // Immutable let captures allow safe concurrent reads without data races.
+  let first_task = fun[let snapshot = values]() -> Int { sum_values(snapshot) }
+  let second_task = fun[let snapshot = values]() -> Int { sum_values(snapshot) }
+  // Sharing an unsynchronized mutable inout reference across tasks is rejected statically.
+  return [first_task(), second_task()]
+}
+
+public fun main() {
+  let results = parallel_read_sum([2, 4, 6])
+  print("\(results[0]) \(results[1])")
+}

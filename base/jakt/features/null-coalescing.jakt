@@ -1,0 +1,10 @@
+function resolve_timeout(anon configured: i64?) -> i64 {
+    return configured ?? 30
+}
+
+function main() {
+    let unset: i64? = None
+    println("{}", resolve_timeout(unset))
+    println("{}", resolve_timeout(0))
+    println("{}", resolve_timeout(10))
+}

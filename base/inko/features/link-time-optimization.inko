@@ -1,0 +1,14 @@
+# Build across translation units (`math_unit` and `main_unit`) with release
+# whole-program LLVM optimizations so `double_val(21)` folds to 42:
+# inko build --release src/main_unit.inko
+import std.stdio (Stdout)
+
+fn pub double_val(value: Int) -> Int {
+  value * 2
+}
+
+class async Main {
+  fn async main {
+    Stdout.new.print('${double_val(21)}')
+  }
+}

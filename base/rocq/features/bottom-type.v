@@ -12,4 +12,4 @@ Definition require_positive (n : Z) (proof_pos : 0 < n) : Z :=
   end.
 
 Example positive_eight :
-  require_positive 8 ltac:(discriminate) = 8 := eq_refl.
+  require_positive 8 eq_refl = 8 := eq_refl.

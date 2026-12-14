@@ -1,0 +1,10 @@
+applyToTen : (Int -> Int) -> Int
+applyToTen transform = transform +10
+
+-- Expected type (Int -> Int) flows inward to check unannotated `x`,
+-- while the application result synthesizes outward as Int.
+eleven : Int
+eleven = applyToTen (x -> x + +1)
+
+twenty : Int
+twenty = applyToTen (x -> x * +2)

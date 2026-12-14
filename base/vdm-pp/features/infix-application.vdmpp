@@ -1,0 +1,16 @@
+-- VDM++ applies built-in binary operators (mod, =, and, union, in set) in infix position.
+class InfixApplication
+
+functions
+
+  public static Divides: nat1 * int -> bool
+  Divides(divisor, dividend) ==
+    (dividend mod divisor) = 0;
+
+values
+
+  public ThreeDividesTwelve : bool = Divides(3, 12);
+  public FiveDividesTwelve : bool = Divides(5, 12);
+  public DirectInfixCheck : bool = (12 mod 3) = 0 and (12 mod 5) <> 0;
+
+end InfixApplication

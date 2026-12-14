@@ -1,0 +1,12 @@
+fn read_shared() -> int {
+    let mut score = 10
+    let ref_a = &score
+    let ref_b = &score
+    let total = *ref_a + *ref_b
+    // Assigning `score = 20` while `ref_a` or `ref_b` is live is a borrow error.
+    score = 20
+    let _ = score
+    return total
+}
+
+print(read_shared())

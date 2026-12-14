@@ -14,7 +14,8 @@ static NSArray<NSString *> *sortedKeys(id object) {
     objc_property_t *properties = class_copyPropertyList([object class], &count);
     NSMutableArray<NSString *> *names = [NSMutableArray arrayWithCapacity:count];
     for (unsigned int index = 0; index < count; index++) {
-        [names addObject:@(property_getName(properties[index]))];
+        NSString *name = @(property_getName(properties[index])) ?: @"";
+        [names addObject:name];
     }
     free(properties);
     return [names sortedArrayUsingSelector:@selector(compare:)];

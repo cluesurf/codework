@@ -1,0 +1,16 @@
+// Every property and `let` binding in Pkl is immutable by default.
+base: Int = 10
+next: Int = base + 5 // 15
+
+// State updates produce new amended instances rather than mutating in place.
+class Counter {
+  count: Int = 0
+
+  function increment(): Counter =
+    let (current = count)
+      (this) {
+        count = current + 1
+      }
+}
+
+count: Int = new Counter {}.increment().increment().count // 2

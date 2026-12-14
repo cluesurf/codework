@@ -1,0 +1,17 @@
+module RecordUpdate
+
+  type profile = {
+    name   : string;
+    role   : string;
+    active : bool;
+  }
+
+  let verify () : (profile, string)
+    ensures { let (p, orig_role) = result in
+              p.name = "Ada" /\ p.role = "admin" /\ p.active = true
+              /\ orig_role = "member" }
+  = let original = { name = "Ada"; role = "member"; active = true } in
+    let promoted = { original with role = "admin" } in
+    (promoted, original.role)
+
+end

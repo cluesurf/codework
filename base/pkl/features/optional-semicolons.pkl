@@ -1,0 +1,12 @@
+// Semicolons are optional across line breaks and only needed inline.
+function sumPair(a: Int, b: Int): Int =
+  let (pair = new {
+    left = a + 1
+    right = b + 1
+  })
+    pair.left + pair.right
+
+inlinePair = new { left = 3 + 1; right = 4 + 1 }
+
+sumFirst = sumPair(3, 4) // 9
+sumZero = sumPair(0, 0)  // 2

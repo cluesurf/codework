@@ -1,0 +1,11 @@
+pub fn sum_positive(items: &List[i64]) -> i64:
+    mut total: i64 = 0
+    for item in items:
+        if item < 0:
+            continue
+        total += item
+    return total
+
+pub fn main() -> void $ Console:
+    values := [3, -1, 4, -2, 5]
+    println("${sum_positive(&values)}")

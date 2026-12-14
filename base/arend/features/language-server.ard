@@ -1,0 +1,6 @@
+-- IntelliJ Arend and the Arend language server provide live hover types,
+-- go-to-definition, and goal inspection for every declaration.
+-- Hovering greet reports: greet (name : String) : String
+\func greet (name : String) : String => name
+
+\func checkGreet : greet "Ada" = "Ada" => idp

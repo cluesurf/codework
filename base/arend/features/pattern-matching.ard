@@ -1,0 +1,21 @@
+\data Bool | true | false
+
+\func geq (a b : Nat) : Bool \elim a, b
+  | _, 0 => true
+  | 0, suc _ => false
+  | suc a', suc b' => geq a' b'
+
+\func classifyScore (score : Nat) : String \elim score
+  | 100 => "perfect"
+  | n => \case geq n 80 \with {
+    | true => "strong"
+    | false => \case geq n 60 \with {
+      | true => "passing"
+      | false => "retry"
+    }
+  }
+
+\func checkPerfect : classifyScore 100 = "perfect" => idp
+\func checkStrong : classifyScore 88 = "strong" => idp
+\func checkPassing : classifyScore 65 = "passing" => idp
+\func checkRetry : classifyScore 42 = "retry" => idp

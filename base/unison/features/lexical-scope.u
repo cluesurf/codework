@@ -1,0 +1,10 @@
+base : Nat
+base = 10
+
+addBase : Nat -> Nat
+addBase x = x + base
+
+caller : Nat
+caller =
+  base = 100
+  addBase 5

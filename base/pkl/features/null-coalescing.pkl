@@ -1,0 +1,7 @@
+function resolveTimeout(configured: Int?): Int =
+  configured ?? 30
+
+// `??` replaces only `null`, preserving explicit non-null values such as `0`.
+fromNull: Int = resolveTimeout(null) // 30
+fromZero: Int = resolveTimeout(0)    // 0
+fromTen: Int = resolveTimeout(10)    // 10

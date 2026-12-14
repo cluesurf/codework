@@ -1,0 +1,25 @@
+import std.int (Format)
+import std.stdio (Stdout)
+
+fn parse_port(raw: String) -> Result[Int, String] {
+  match Int.parse(raw, Format.Decimal) {
+    case Some(port) -> Result.Ok(port)
+    case None -> Result.Error('invalid port')
+  }
+}
+
+fn pub sum_ports(first: String, second: String) -> Result[Int, String] {
+  let left = try parse_port(first)
+  let right = try parse_port(second)
+  Result.Ok(left + right)
+}
+
+class async Main {
+  fn async main {
+    let total = sum_ports('8000', '80')
+    let failed = sum_ports('bad', '80')
+    let out = Stdout.new
+    out.print('${total.or(0)}')
+    out.print('${failed.error?}')
+  }
+}

@@ -1,0 +1,8 @@
+isReady: Boolean = true
+hasError: Boolean = false
+
+canRun: Boolean = isReady && !hasError // true
+blocked: Boolean = !isReady || hasError // false
+greaterCheck: Boolean = false || (3 > 5) // false
+strictBool: Boolean = true is Boolean    // true
+// Integers such as `1` are rejected where a `Boolean` is required.

@@ -1,0 +1,25 @@
+import std.stdio (Stdout)
+
+trait pub Greeter {
+  fn pub name -> String
+  fn pub welcome -> String { 'Hello, ${name}' }
+}
+
+class pub PlainGreeter { let @person_name: String }
+impl Greeter for PlainGreeter {
+  fn pub name -> String { @person_name }
+}
+
+class pub FormalGreeter { let @person_name: String }
+impl Greeter for FormalGreeter {
+  fn pub name -> String { @person_name }
+  fn pub welcome -> String { 'Greetings, Dr. ${@person_name}' }
+}
+
+class async Main {
+  fn async main {
+    let out = Stdout.new
+    out.print(PlainGreeter(person_name: 'Mia').welcome)
+    out.print(FormalGreeter(person_name: 'Mia').welcome)
+  }
+}

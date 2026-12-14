@@ -1,0 +1,18 @@
+namespace Main;
+
+public entity Account {
+    field id: Int;
+}
+
+public entity Customer {
+    field id: Int;
+}
+
+public function closeAccount(account: Account): String {
+    return String::concat("closed-", account.id.toString());
+}
+
+public function main(): String {
+    // closeAccount(Customer{1i}) is rejected because Account and Customer are nominal.
+    return closeAccount(Account{1i});
+}

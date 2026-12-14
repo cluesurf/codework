@@ -1,0 +1,11 @@
+// `Int` is a 64-bit signed integer; `Int8`, `Int16`, `Int32`, `UInt8`,
+// `UInt16`, and `UInt32` are built-in range-constrained aliases in `pkl:base`.
+small: Int8 = 127
+port: UInt16 = 65535
+counter: Int = 1_000_000_000_000
+
+byteSizes: Mapping<String, Int> = new {
+  ["Int8"] = 1
+  ["UInt16"] = 2
+  ["Int"] = 8
+}

@@ -1,0 +1,25 @@
+module ArbitraryPrecisionIntegers
+
+  use int.Int
+  use int.Power
+
+  let rec pow (base exp : int) : int
+    requires { exp >= 0 }
+    variant  { exp }
+    ensures  { result = power base exp }
+  = if exp = 0 then 1 else base * pow base (exp - 1)
+
+  let rec factorial (n : int) : int
+    requires { n >= 0 }
+    variant  { n }
+  = if n <= 1 then 1 else n * factorial (n - 1)
+
+  constant two_pow_100 : int = power 2 100
+
+  let verify () : (int, int) =
+    (pow 2 100, factorial 30)
+
+  lemma power_exact :
+    two_pow_100 = 1267650600228229401496703205376
+
+end

@@ -1,0 +1,11 @@
+public type ServerOptions {
+  public var host: String = "localhost"
+  public var port: Int = 8080
+  public var tls: Bool = false
+  public memberwise init
+}
+
+public fun main() {
+  let options = ServerOptions(port: 9000)
+  print("\(options.host):\(options.port) tls=\(options.tls)")
+}

@@ -1,0 +1,6 @@
+-- String is built into Arend Prelude with standard escape sequences.
+\func greeting : String => "Hello, \"world\"\n"
+
+\func isGreeting (text : String) : \Type => text = greeting
+
+\func checkGreeting : isGreeting "Hello, \"world\"\n" => idp

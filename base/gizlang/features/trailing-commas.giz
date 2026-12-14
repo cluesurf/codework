@@ -1,0 +1,17 @@
+export const colors: Vec<string> = [
+    "red",
+    "green",
+    "blue",
+];
+
+export function joinTwo(
+    first: string,
+    second: string,
+): string {
+    return `${first}-${second}`;
+}
+
+function main(): void {
+    console.log(colors.length);
+    console.log(joinTwo("red", "blue",));
+}

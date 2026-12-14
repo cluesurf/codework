@@ -1,0 +1,12 @@
+public fun record_ping() -> Void {
+  return ()
+}
+
+public fun verify_unit() -> Bool {
+  let done: Void = record_ping()
+  return done == ()
+}
+
+public fun main() {
+  print(verify_unit())
+}

@@ -1,0 +1,7 @@
+-- IntelliJ Arend ships the canonical formatter that normalizes indentation,
+-- operator spacing, and alignment deterministically across Arend modules.
+\func greet (name : String) : String =>
+  \let message => name
+  \in message
+
+\func checkGreet : greet "Ada" = "Ada" => idp

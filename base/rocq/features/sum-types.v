@@ -13,5 +13,5 @@ Definition area (shape : Shape) : float :=
   | Rectangle width height => width * height
   end.
 
-Example rect_area : (area (Rectangle 3.0 4.0) =? 12.0) = true := eq_refl.
-Example circle_area_pos : (area (Circle 2.0) >? 12.566) = true := eq_refl.
+Example rect_area : PrimFloat.eqb (area (Rectangle 3.0 4.0)) 12.0 = true := eq_refl.
+Example circle_area_pos : PrimFloat.ltb 12.566 (area (Circle 2.0)) = true := eq_refl.

@@ -1,0 +1,12 @@
+export function classify(temperature: i64): string {
+    const tier: string = temperature >= 30
+        ? "hot"
+        : (temperature >= 15 ? "mild" : "cold");
+    return tier;
+}
+
+function main(): void {
+    console.log(classify(32));
+    console.log(classify(20));
+    console.log(classify(5));
+}

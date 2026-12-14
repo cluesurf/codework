@@ -1,0 +1,16 @@
+function assert_true(anon condition: bool, anon message: String) {
+    if not condition {
+        eprintln("assertion failed: {}", message)
+        abort()
+    }
+}
+
+function positive_ratio(numerator: i64, denominator: i64) -> i64 {
+    assert_true(denominator > 0, "denominator must be positive")
+    return numerator / denominator
+}
+
+function main() {
+    println("{}", positive_ratio(numerator: 10, denominator: 2))
+    // positive_ratio(numerator: 10, denominator: 0) aborts with an assertion failure.
+}

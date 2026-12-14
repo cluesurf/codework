@@ -1,0 +1,16 @@
+export interface Profile {
+    city: string;
+}
+
+export interface User {
+    profile: Profile | null;
+}
+
+export function cityOf(user: User): string {
+    return user.profile?.city ?? "unknown";
+}
+
+function main(): void {
+    console.log(cityOf({ profile: { city: "Berkeley" } }));
+    console.log(cityOf({ profile: null }));
+}

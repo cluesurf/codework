@@ -1,0 +1,13 @@
+safeDivides : Int -> Int -> Boolean
+safeDivides divisor dividend =
+  divisor != +0 && Int.mod dividend divisor == +0
+
+demo : (Boolean, Boolean, Nat)
+demo = Scope.run do
+  probeCount = Scope.ref 0
+  probeSideEffect = do
+    Ref.write probeCount (Ref.read probeCount + 1)
+    true
+  zeroSafe = safeDivides +0 +10
+  shorted = true || !probeSideEffect
+  (zeroSafe, shorted, Ref.read probeCount)

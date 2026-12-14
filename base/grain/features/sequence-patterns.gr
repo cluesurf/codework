@@ -1,0 +1,21 @@
+module SequencePatterns
+
+let rec lastElement = (items: List<Number>) => {
+  match (items) {
+    [last] => last,
+    [_, ...rest] => lastElement(rest),
+    [] => 0,
+  }
+}
+
+provide let endsSum = (xs: List<Number>) => {
+  match (xs) {
+    [] => 0,
+    [only] => only,
+    [first, ...rest] => first + lastElement(rest),
+  }
+}
+
+assert endsSum([10, 20, 30, 5]) == 15
+assert endsSum([9]) == 9
+assert endsSum([]) == 0

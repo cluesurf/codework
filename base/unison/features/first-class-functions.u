@@ -1,0 +1,12 @@
+addOne : Nat -> Nat
+addOne x = x + 1
+
+square : Nat -> Nat
+square x = x * x
+
+applyAll : [a -> a] -> a -> a
+applyAll ops initial =
+  List.foldLeft (acc op -> op acc) initial ops
+
+result : Nat
+result = applyAll [addOne, square] 3

@@ -1,0 +1,24 @@
+module ExceptionsWorkaround
+
+from "number" include Number
+
+// Grain defines typed `exception` values, while user-code try/catch is not
+// supported; returning `Result<Number, Exception>` is the standard workaround.
+provide exception NonPositive(String)
+
+provide let parsePositive = (text: String) => {
+  match (Number.parseInt(text, 10)) {
+    Ok(value) when value > 0 => Ok(value),
+    _ => Err(NonPositive("expected positive integer: " ++ text)),
+  }
+}
+
+provide let safePositive = (text: String) => {
+  match (parsePositive(text)) {
+    Ok(value) => value,
+    Err(_) => 0,
+  }
+}
+
+assert safePositive("12") == 12
+assert safePositive("-4") == 0

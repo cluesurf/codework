@@ -1,0 +1,14 @@
+module WildcardPatterns
+
+  use int.Int
+
+  let middle (triple : ('a, 'b, 'c)) : 'b =
+    match triple with
+    | (_, y, _) -> y
+    end
+
+  let verify () : unit =
+    assert { middle (1, 42, 9) = 42 };
+    assert { middle ("a", "b", "c") = "b" }
+
+end

@@ -1,0 +1,8 @@
+pub fn sum_pair(a: i64, b: i64) -> i64:
+    left := a + 1
+    right := b + 1
+    return left + right
+
+pub fn main() -> void $ Console:
+    println("${sum_pair(3, 4)}")
+    println("${sum_pair(0, 0)}")

@@ -1,0 +1,13 @@
+class CountedLoops
+
+operations
+
+  public SumSquares: nat * nat ==> nat
+  SumSquares(startIndex, stopIndex) == (
+    dcl total : nat := 0;
+    for index = startIndex to stopIndex by 1 do
+      total := total + index * index;
+    return total
+  );
+
+end CountedLoops

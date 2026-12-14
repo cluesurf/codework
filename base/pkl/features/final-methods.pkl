@@ -1,0 +1,13 @@
+open class TokenIssuer {
+  fixed function algorithm(): String = "SHA-256"
+  function label(): String = "default"
+}
+
+class CustomIssuer extends TokenIssuer {
+  function label(): String = "custom"
+  // Overriding `algorithm()` here fails because it is marked `fixed`.
+}
+
+issuer = new CustomIssuer {}
+algorithmName: String = issuer.algorithm() // "SHA-256"
+issuerLabel: String = issuer.label()       // "custom"

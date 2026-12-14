@@ -1,0 +1,8 @@
+-- Anonymous lambdas (\lam) capture enclosing parameters lexically.
+\func makeAdder (step : Nat) : Nat -> Nat =>
+  \lam x => x Nat.+ step
+
+\func addFive : Nat -> Nat => makeAdder 5
+
+\func checkFive : addFive 7 = 12 => idp
+\func checkTen : makeAdder 10 3 = 13 => idp

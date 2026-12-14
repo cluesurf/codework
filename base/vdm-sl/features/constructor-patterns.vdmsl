@@ -1,0 +1,29 @@
+module ConstructorPatterns
+exports all
+definitions
+
+types
+
+  Circle ::
+    r : real;
+
+  Rect ::
+    w : real
+    h : real;
+
+  Shape = Circle | Rect;
+
+functions
+
+  Area: Shape -> real
+  Area(shape) ==
+    cases shape:
+      mk_Circle(r) -> 3.141592653589793 * r * r,
+      mk_Rect(w, h) -> w * h
+    end;
+
+  Samples: () -> real * real
+  Samples() ==
+    mk_(Area(mk_Rect(3.0, 4.0)), Area(mk_Circle(2.0)));
+
+end ConstructorPatterns

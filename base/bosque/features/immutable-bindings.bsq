@@ -1,0 +1,13 @@
+namespace Main;
+
+public function immutablePort(): [Int, Int] {
+    let port = 8080i;
+    let nextPort = port + 1i;
+    // Reassignment fails at compile time because `let` bindings are immutable:
+    // port = 9090i;
+    return [port, nextPort];
+}
+
+public function main(): [Int, Int] {
+    return immutablePort();
+}

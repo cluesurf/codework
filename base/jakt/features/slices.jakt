@@ -1,0 +1,13 @@
+function sum_slice(anon view: ArraySlice<i64>) -> i64 {
+    mut total: i64 = 0
+    for value in view {
+        total += value
+    }
+    return total
+}
+
+function main() {
+    let items = [10, 20, 30, 40, 50]
+    let middle = items[1..4]
+    println("{}", sum_slice(middle))
+}

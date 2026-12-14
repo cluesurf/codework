@@ -1,0 +1,12 @@
+public fun middle<First, Second: Copyable, Third>(
+  _ triple: (First, Second, Third)
+) -> Second {
+  return match triple {
+    let (_, value, _) { value }
+  }
+}
+
+public fun main() {
+  print(middle((1, 42, 9)))
+  print(middle(("a", "b", "c")))
+}

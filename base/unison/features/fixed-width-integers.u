@@ -1,0 +1,16 @@
+-- Unison's built-in Int and Nat are fixed-width 64-bit integers (8 bytes),
+-- and Bytes encodes exact narrow fixed-width layouts across platforms.
+smallBytes : Bytes
+smallBytes = Bytes.fromList [127]
+
+portBytes : Bytes
+portBytes = Bytes.encodeNat16be 65535
+
+counter : Int
+counter = +1000000000000
+
+counterBytes : Bytes
+counterBytes = Bytes.encodeNat64be 1000000000000
+
+byteSizes : (Nat, Nat, Nat)
+byteSizes = (Bytes.size smallBytes, Bytes.size portBytes, Bytes.size counterBytes)

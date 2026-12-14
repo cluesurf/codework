@@ -1,0 +1,29 @@
+class UnionTypes
+
+types
+
+  public Identifier = int | seq of char;
+
+functions
+
+  private static NatToText: nat -> seq of char
+  NatToText(number) ==
+    let digits = "0123456789" in
+      if number < 10 then [digits(number + 1)]
+      else NatToText(number div 10) ^ [digits((number mod 10) + 1)]
+  measure number;
+
+  public static FormatId: Identifier -> seq of char
+  FormatId(identifier) ==
+    if is_int(identifier) then
+      if identifier < 0 then "#-" ^ NatToText(-identifier)
+      else "#" ^ NatToText(identifier)
+    else
+      "@" ^ identifier;
+
+values
+
+  public NumericId : seq of char = FormatId(42);
+  public TextId : seq of char = FormatId("ada");
+
+end UnionTypes

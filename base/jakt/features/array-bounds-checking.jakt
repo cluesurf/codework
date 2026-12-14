@@ -1,0 +1,9 @@
+function read_at(anon numbers: [i64], anon index: usize) -> i64 {
+    return numbers[index]
+}
+
+function main() {
+    let numbers = [10, 20, 30]
+    println("{}", read_at(numbers, 2))
+    // read_at(numbers, 5) traps at runtime with an out-of-bounds panic.
+}

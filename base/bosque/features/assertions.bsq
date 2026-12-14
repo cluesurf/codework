@@ -1,0 +1,11 @@
+namespace Main;
+
+public function positiveRatio(numerator: Int, denominator: Int): Int {
+    assert denominator > 0i;
+    return numerator / denominator;
+}
+
+public function main(): Int {
+    // Calling positiveRatio(10i, 0i) aborts with an assertion failure.
+    return positiveRatio(10i, 2i);
+}

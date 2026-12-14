@@ -1,0 +1,17 @@
+-- Transpile executable VDM-SL to Java or C++ using Overture / VDMTools codegen:
+-- overture-cg -java source-to-source-transpilation.vdmsl
+module SourceToSourceTranspilation
+exports all
+definitions
+
+functions
+
+  Greet: seq of char -> seq of char
+  Greet(name) ==
+    "Hello, " ^ name ^ "!";
+
+  Sample: () -> seq of char
+  Sample() ==
+    Greet("Ada");
+
+end SourceToSourceTranspilation

@@ -1,0 +1,18 @@
+export interface WidthReport {
+    small: i8;
+    port: u16;
+    counter: i64;
+    sizes: [i64, i64, i64];
+}
+
+export function inspectFixedWidths(): WidthReport {
+    const small: i8 = 127;
+    const port: u16 = 65535;
+    const counter: i64 = 1_000_000_000_000;
+    return {
+        small,
+        port,
+        counter,
+        sizes: [i8.BYTES, u16.BYTES, i64.BYTES],
+    };
+}

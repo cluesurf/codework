@@ -1,0 +1,14 @@
+function sum_slice(anon values: ArraySlice<i64>) -> i64 {
+    mut total: i64 = 0
+    for value in values {
+        total += value
+    }
+    return total
+}
+
+function main() {
+    mut numbers = [2, 4, 6]
+    let total = sum_slice(numbers[0..numbers.size()])
+    numbers.push(8)
+    println("sum={} len={}", total, numbers.size())
+}

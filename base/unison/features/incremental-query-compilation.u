@@ -1,0 +1,12 @@
+-- UCM caches parsed and typechecked definitions by SHA3-512 AST hash.
+-- Editing moduleB.compute invalidates only moduleB while moduleA stays cached.
+namespace moduleA where
+  scale : Nat -> Nat
+  scale x = x * 10
+
+namespace moduleB where
+  compute : Nat -> Nat
+  compute x = moduleA.scale x + 2
+
+result : Nat
+result = moduleB.compute 4

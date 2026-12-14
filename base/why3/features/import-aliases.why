@@ -1,0 +1,21 @@
+module JsonParser
+  let parse (raw : string) : string =
+    if raw = "{}" then "json_ok" else "json_err"
+end
+
+module TomlParser
+  let parse (raw : string) : string =
+    if raw = "a = 1" then "toml_ok" else "toml_err"
+end
+
+module Main
+  use JsonParser as Json
+  use TomlParser as Toml
+
+  let parse_json = Json.parse
+  let parse_toml = Toml.parse
+
+  let verify () : (string, string)
+    ensures { result = ("json_ok", "toml_ok") }
+  = (parse_json "{}", parse_toml "a = 1")
+end

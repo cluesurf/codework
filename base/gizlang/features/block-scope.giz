@@ -1,0 +1,19 @@
+export interface ScopeResult {
+    innerTotal: i64;
+    outerTotal: i64;
+}
+
+export function blockScopeDemo(): ScopeResult {
+    const total: i64 = 10;
+    let innerTotal: i64 = 0;
+    {
+        const total: i64 = 25;
+        innerTotal = total;
+    }
+    return { innerTotal, outerTotal: total };
+}
+
+function main(): void {
+    const result = blockScopeDemo();
+    console.log(`${result.innerTotal}, ${result.outerTotal}`);
+}

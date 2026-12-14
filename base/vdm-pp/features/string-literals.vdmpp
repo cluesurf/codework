@@ -1,0 +1,9 @@
+class StringLiterals
+
+values
+
+  public Greeting : seq of char = "Hello, \"world\"\n";
+  public GreetingLength : nat = len Greeting;
+  public EndsWithNewline : bool = Greeting(len Greeting) = '\n';
+
+end StringLiterals

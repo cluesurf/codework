@@ -1,0 +1,10 @@
+unique type UserId = UserId Nat
+unique type OrderId = OrderId Nat
+
+fetchOrder : OrderId -> Text
+fetchOrder = cases
+  OrderId.OrderId raw -> "order-" ++ Nat.toText raw
+
+order : Text
+order = fetchOrder (OrderId.OrderId 7)
+-- fetchOrder (UserId.UserId 7) is rejected at compile time.

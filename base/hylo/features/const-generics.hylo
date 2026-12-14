@@ -1,0 +1,23 @@
+public type FixedVec<T: Copyable, @value size: Int> {
+  public var elements: Array<T>
+
+  public init(_ elements: sink Array<T>) {
+    precondition(elements.count() == size)
+    &self.elements = elements
+  }
+
+  public fun length() -> Int {
+    return size
+  }
+}
+
+public fun head<T: Copyable, @value size: Int where size > 0>(
+  _ vector: FixedVec<T, size>
+) -> T {
+  return vector.elements[0]
+}
+
+public fun main() {
+  let vector = FixedVec<Int, 3>([1, 2, 3])
+  print("\(vector.length()) \(head(vector))")
+}

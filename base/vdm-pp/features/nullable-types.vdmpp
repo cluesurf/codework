@@ -1,0 +1,19 @@
+class NullableTypes
+
+functions
+
+  public static FindNick: nat -> [seq of char]
+  FindNick(identifier) ==
+    if identifier = 1 then "ada" else nil;
+
+  public static NickLength: nat -> nat
+  NickLength(identifier) ==
+    let nickname = FindNick(identifier) in
+      if nickname = nil then 0 else len nickname;
+
+values
+
+  public AdaLength : nat = NickLength(1);
+  public MissingLength : nat = NickLength(9);
+
+end NullableTypes

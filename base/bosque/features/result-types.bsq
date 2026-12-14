@@ -1,0 +1,17 @@
+namespace Main;
+
+public function parsePort(text: String): Result<Int, String> {
+    let parsed = Int::tryParse(text);
+    if (parsed)@none {
+        return Result<Int, String>::err("invalid port");
+    }
+    let port = parsed@some;
+    if (port < 1i || port > 65535i) {
+        return Result<Int, String>::err("out of range");
+    }
+    return Result<Int, String>::ok(port);
+}
+
+public function main(): [Result<Int, String>, Result<Int, String>, Result<Int, String>] {
+    return [parsePort("8080"), parsePort("0"), parsePort("abc")];
+}

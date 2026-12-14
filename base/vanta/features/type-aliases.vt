@@ -1,0 +1,8 @@
+type Point2D = (float, float)
+
+fn manhattan(point: Point2D) -> float {
+    return abs(point.0) + abs(point.1)
+}
+
+let origin_offset = (3.0, 4.0)
+print(manhattan(origin_offset))

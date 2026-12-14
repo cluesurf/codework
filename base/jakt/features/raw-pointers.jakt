@@ -1,0 +1,8 @@
+function main() {
+    mut count: i64 = 10
+    let ptr: raw i64 = &raw count
+    unsafe {
+        *ptr = 25
+    }
+    println("{}", count)
+}

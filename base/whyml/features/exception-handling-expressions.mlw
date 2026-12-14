@@ -1,0 +1,20 @@
+module ExceptionHandlingExpressions
+
+  use int.Int
+
+  exception InvalidNumber
+
+  let parse_int (text : string) : int
+    raises { InvalidNumber -> true }
+  = if text = "42" then 42 else raise InvalidNumber
+
+  let parse_or_default (text : string) (fallback : int) : int =
+    try parse_int text with
+    | InvalidNumber -> fallback
+    end
+
+  let verify () : unit =
+    assert { parse_or_default "42" 0 = 42 };
+    assert { parse_or_default "bad" 0 = 0 }
+
+end

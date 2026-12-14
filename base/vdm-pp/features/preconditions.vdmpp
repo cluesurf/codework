@@ -1,0 +1,19 @@
+class Preconditions
+
+functions
+
+  public static SafeDiv: int * int -> int
+  SafeDiv(dividend, divisor) ==
+    dividend div divisor
+  pre divisor <> 0;
+
+  public static GuardedDiv: int * int -> int
+  GuardedDiv(dividend, divisor) ==
+    if divisor <> 0 then SafeDiv(dividend, divisor) else 0;
+
+values
+
+  public ValidQuotient : int = GuardedDiv(10, 2);
+  public GuardedZero : int = GuardedDiv(10, 0);
+
+end Preconditions

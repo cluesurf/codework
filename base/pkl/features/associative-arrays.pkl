@@ -1,0 +1,13 @@
+scores: Map<String, Int> = Map(
+  "ada", 95,
+  "lin", 88,
+  "sam", 91,
+)
+
+updatedScores: Map<String, Int> = scores.put("lin", 92)
+
+function lookupUpdatedScore(name: String): Int =
+  updatedScores[name]
+
+linScore: Int = lookupUpdatedScore("lin") // 92
+adaScore: Int = lookupUpdatedScore("ada") // 95

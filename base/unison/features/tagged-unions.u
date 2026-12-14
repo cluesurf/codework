@@ -1,0 +1,11 @@
+unique type Shape
+  = Circle Float
+  | Rect Float Float
+
+area : Shape -> Float
+area = cases
+  Shape.Circle radius -> 3.14159265 * radius * radius
+  Shape.Rect width height -> width * height
+
+samples : (Float, Float)
+samples = (area (Shape.Circle 2.0), area (Shape.Rect 3.0 4.0))

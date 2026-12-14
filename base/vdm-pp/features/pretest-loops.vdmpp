@@ -1,0 +1,16 @@
+class PretestLoops
+
+operations
+
+  public Halvings: nat1 ==> nat
+  Halvings(initial) == (
+    dcl current : nat1 := initial;
+    dcl count : nat := 0;
+    while current > 1 do (
+      current := current div 2;
+      count := count + 1
+    );
+    return count
+  );
+
+end PretestLoops

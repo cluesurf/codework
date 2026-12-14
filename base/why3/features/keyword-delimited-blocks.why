@@ -1,0 +1,21 @@
+module KeywordDelimitedBlocks
+
+  use int.Int
+
+  let classify_sign (n : int) : string =
+    match (n > 0, n < 0) with
+    | (true, _) -> "positive"
+    | (_, true) -> "negative"
+    | (false, false) -> "zero"
+    end
+
+  let verify () : (string, string, string)
+    ensures { result = ("positive", "negative", "zero") }
+  = begin
+      let pos = classify_sign 5 in
+      let neg = classify_sign (-2) in
+      let zero = classify_sign 0 in
+      (pos, neg, zero)
+    end
+
+end

@@ -1,0 +1,16 @@
+module GenericTypes
+
+  use list.List
+
+  let first_or_default (items : list 'a) (fallback : 'a) : 'a =
+    match items with
+    | Cons head _ -> head
+    | Nil -> fallback
+    end
+
+  let verify () : (int, string)
+    ensures { result = (10, "none") }
+  = (first_or_default (Cons 10 (Cons 20 Nil)) 0,
+     first_or_default Nil "none")
+
+end

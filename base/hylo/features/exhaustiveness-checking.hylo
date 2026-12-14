@@ -1,0 +1,23 @@
+public type Red { public memberwise init }
+public type Yellow { public memberwise init }
+public type Green { public memberwise init }
+
+public typealias TrafficLight = Union<Red, Yellow, Green>
+
+public fun next_light(_ light: TrafficLight) -> TrafficLight {
+  // No wildcard branch: omitting any variant fails exhaustiveness checking.
+  return match light {
+    let _: Red { Green() }
+    let _: Green { Yellow() }
+    let _: Yellow { Red() }
+  }
+}
+
+public fun main() {
+  let updated = next_light(Red())
+  match updated {
+    let _: Red { print("Red") }
+    let _: Yellow { print("Yellow") }
+    let _: Green { print("Green") }
+  }
+}

@@ -1,0 +1,10 @@
+-- Every binding in Arend is immutable by default; state advances via pure values.
+\func base : Nat => 10
+\func next : Nat => base Nat.+ 5
+
+\func stepCount (count : Nat) : Nat => suc count
+\func count : Nat => stepCount (stepCount 0)
+
+\func checkBase : base = 10 => idp
+\func checkNext : next = 15 => idp
+\func checkCount : count = 2 => idp

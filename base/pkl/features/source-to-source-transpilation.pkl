@@ -1,0 +1,13 @@
+// Official code generators (`pkl-gen-go`, `pkl-gen-swift`, `pkl-gen-java`, `pkl-gen-kotlin`)
+// transpile typed Pkl schemas into readable target source files.
+module Greeter
+
+class GreetingConfig {
+  name: String = "Ada"
+  message: String = greet(name)
+}
+
+function greet(name: String): String =
+  "Hello, \(name)!"
+
+defaultGreeting = new GreetingConfig {}

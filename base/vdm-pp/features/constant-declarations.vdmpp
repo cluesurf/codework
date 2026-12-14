@@ -1,0 +1,17 @@
+class ConstantDeclarations
+
+values
+
+  public MAX_RETRIES : nat = 3;
+
+functions
+
+  public static TotalAttempts: nat -> nat
+  TotalAttempts(extra) ==
+    MAX_RETRIES + extra;
+
+values
+
+  public CombinedAttempts : nat = TotalAttempts(2);
+
+end ConstantDeclarations

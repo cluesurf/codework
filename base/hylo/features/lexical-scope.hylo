@@ -1,0 +1,15 @@
+let base = 10
+
+public fun add_base(_ value: Int) -> Int {
+  return value + base
+}
+
+public fun run_caller() -> Int {
+  let base = 100
+  let _ = base
+  return add_base(5)
+}
+
+public fun main() {
+  print(run_caller())
+}

@@ -1,0 +1,14 @@
+module StringLiterals
+
+  use int.Int
+  use string.String
+
+  let greeting : string = "Hello, \"world\"\n"
+
+  let verify () : int
+    ensures { result = 15 }
+  = let len = length greeting in
+    assert { len = 15 };
+    len
+
+end

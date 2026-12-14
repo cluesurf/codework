@@ -1,0 +1,9 @@
+function line_total(unit_price: i64, quantity: i64) -> i64 {
+    return unit_price * quantity
+}
+
+function main() {
+    let total: i64 = line_total(unit_price: 15, quantity: 3)
+    // line_total(unit_price: "15", quantity: 3) is rejected at compile time.
+    println("{}", total)
+}

@@ -1,0 +1,14 @@
+import std.stdio (Stdout)
+
+class async Main {
+  fn async main {
+    let base = 10
+    let next = base + 5
+    # base = 20 # Compile error: bindings are immutable by default
+
+    let mut count = 0
+    count += 1
+    count += 1
+    Stdout.new.print('${base} ${next} ${count}')
+  }
+}

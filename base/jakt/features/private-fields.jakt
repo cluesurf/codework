@@ -1,0 +1,15 @@
+class SecretCounter {
+    private count: i64 = 0
+
+    public function next(mut this) -> i64 {
+        .count += 1
+        return .count
+    }
+}
+
+function main() {
+    mut counter = SecretCounter()
+    println("{}", counter.next())
+    println("{}", counter.next())
+    // counter.count is rejected outside SecretCounter because count is private.
+}

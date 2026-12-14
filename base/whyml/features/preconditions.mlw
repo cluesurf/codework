@@ -1,0 +1,19 @@
+module Preconditions
+
+  use int.Int
+  use int.ComputerDivision
+
+  let safe_div (a b : int) : int
+    requires { b <> 0 }
+    ensures  { result = div a b }
+  = div a b
+
+  let guarded_div (a b : int) : int =
+    if b <> 0 then safe_div a b else 0
+
+  let verify () : unit =
+    assert { safe_div 10 2 = 5 };
+    assert { guarded_div 10 0 = 0 }
+    (* Unguarded [safe_div 10 0] fails precondition verification. *)
+
+end

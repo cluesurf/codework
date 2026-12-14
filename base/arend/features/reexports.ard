@@ -1,0 +1,31 @@
+\data Bool | true | false
+
+\module MathInternal \where {
+  \func leqNat (a b : Nat) : Bool \elim a, b
+    | 0, _ => true
+    | suc _, 0 => false
+    | suc a', suc b' => leqNat a' b'
+
+  \func leqInt (a b : Int) : Bool \elim a, b
+    | neg _, pos _ => true
+    | pos _, neg _ => false
+    | pos x, pos y => leqNat x y
+    | neg x, neg y => leqNat y x
+
+  \func clamp (x lo hi : Int) : Int =>
+    \case leqInt x lo \with {
+      | true => lo
+      | false => \case leqInt hi x \with {
+        | true => hi
+        | false => x
+      }
+    }
+}
+
+\module PreludeFacade \where {
+  \func clamp => MathInternal.clamp
+}
+
+\open PreludeFacade (clamp)
+\func checkHigh : clamp (pos 15) (pos 0) (pos 10) = pos 10 => idp
+\func checkLow : clamp (neg 2) (pos 0) (pos 10) = pos 0 => idp

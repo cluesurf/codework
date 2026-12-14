@@ -1,0 +1,9 @@
+function inspect_primes() throws -> (usize, i64, i64) {
+    let primes = [2, 3, 5, 7, 11]
+    return (primes.size(), primes[0], primes[primes.size() - 1])
+}
+
+function main() {
+    let summary = inspect_primes()
+    println("({}, {}, {})", summary.0, summary.1, summary.2)
+}

@@ -1,0 +1,7 @@
+pub fn apply_twice(operation: fn(i64) -> i64, value: i64) -> i64:
+    return operation(operation(value))
+
+pub fn main() -> void $ Console:
+    plus_six := apply_twice(fn(x: i64) -> i64: x + 3, 4)
+    times_four := apply_twice(fn(x: i64) -> i64: x * 2, 3)
+    println("$plus_six $times_four")

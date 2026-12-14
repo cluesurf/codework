@@ -1,0 +1,20 @@
+class Counter
+
+instance variables
+
+  public value : int := 0;
+
+operations
+
+  public Counter: int ==> Counter
+  Counter(initial) == (
+    value := initial;
+    return self
+  );
+
+  public Bump: int ==> ()
+  Bump(delta) ==
+    value := value + delta
+  post value = value~ + delta;
+
+end Counter

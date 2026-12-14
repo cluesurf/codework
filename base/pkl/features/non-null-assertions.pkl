@@ -1,0 +1,5 @@
+function requireUpper(text: String?): String =
+  text!!.toUpperCase()
+
+shouted: String = requireUpper("ada") // "ADA"
+// Calling `requireUpper(null)` throws a runtime null-assertion error.

@@ -1,0 +1,20 @@
+import std.cmp (Compare, Ordering)
+import std.stdio (Stdout)
+
+fn pub largest[T: Compare[T]](first: T, second: T) -> T {
+  match first.cmp(second) {
+    case Less -> second
+    case _ -> first
+  }
+}
+
+class Token {}
+
+class async Main {
+  fn async main {
+    let out = Stdout.new
+    out.print('${largest(7, 12)}')
+    out.print(largest('apple', 'pear'))
+    # largest(Token(), Token()) # Compile error: Token does not implement Compare
+  }
+}

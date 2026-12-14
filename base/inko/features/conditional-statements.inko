@@ -1,0 +1,21 @@
+import std.stdio (Stdout)
+
+fn pub record_sign(number: Int, log: mut Array[String]) {
+  if number > 0 {
+    log.push('pos')
+  } else if number == 0 {
+    log.push('zero')
+  } else {
+    log.push('neg')
+  }
+}
+
+class async Main {
+  fn async main {
+    let log: Array[String] = []
+    record_sign(4, log)
+    record_sign(0, log)
+    record_sign(-9, log)
+    Stdout.new.print('${log.size}')
+  }
+}

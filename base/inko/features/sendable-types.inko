@@ -1,0 +1,26 @@
+import std.stdio (Stdout)
+import std.sync (Channel)
+
+class pub JobPacket {
+  let pub @id: Int
+}
+
+class UnsafeCursor {
+  let @target: mut Array[Int]
+}
+
+class async TaskRunner {
+  fn async run(packet: uni JobPacket, reply: Channel[Int]) {
+    reply.send(packet.id)
+  }
+}
+
+class async Main {
+  fn async main {
+    let reply: Channel[Int] = Channel.new(1)
+    let packet = recover JobPacket(id: 7)
+    TaskRunner().run(packet, reply)
+    # Passing UnsafeCursor to an async method is rejected as non-sendable.
+    Stdout.new.print('${reply.receive}')
+  }
+}

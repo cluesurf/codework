@@ -1,0 +1,17 @@
+public type Stats {
+  public var wins: Int
+  public var losses: Int
+  public memberwise init
+}
+
+public fun increment_both(_ first: inout Int, _ second: inout Int) {
+  &first += 1
+  &second += 1
+}
+
+public fun main() {
+  var stats = Stats(wins: 3, losses: 1)
+  // Disjoint fields of the same product value can be borrowed mutably together.
+  increment_both(&stats.wins, &stats.losses)
+  print("\(stats.wins) \(stats.losses)")
+}

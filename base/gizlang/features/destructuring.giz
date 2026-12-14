@@ -1,0 +1,16 @@
+export interface Point {
+    x: i64;
+    y: i64;
+}
+
+export function unpackDemo(): string {
+    const point: Point = { x: 3, y: 4 };
+    const pair: [string, i64] = ["Ada", 42];
+    const { x, y } = point;
+    const [name, score] = pair;
+    return `${x},${y}:${name}=${score}`;
+}
+
+function main(): void {
+    console.log(unpackDemo());
+}

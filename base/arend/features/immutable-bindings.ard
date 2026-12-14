@@ -1,0 +1,7 @@
+-- Bindings in Arend cannot be reassigned; port stays 8080 everywhere.
+\func port : Nat => 8080
+\func nextPort : Nat => port Nat.+ 1
+
+-- Reassigning port = 9090 is rejected at compile time because
+-- Arend has no mutable variable assignment syntax.
+\func checkNextPort : nextPort = 8081 => idp

@@ -1,0 +1,15 @@
+function join_two(
+    anon first: String,
+    anon second: String,
+) throws -> String {
+    return format("{}-{}", first, second)
+}
+
+function main() {
+    let colors = [
+        "red",
+        "green",
+        "blue",
+    ]
+    println("{} {}", colors.size(), join_two("red", "blue",))
+}

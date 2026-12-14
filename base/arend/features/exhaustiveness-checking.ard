@@ -1,0 +1,14 @@
+\data TrafficLight
+  | red
+  | yellow
+  | green
+
+-- Omitting any constructor without a wildcard fails Arend coverage checking.
+\func nextLight (light : TrafficLight) : TrafficLight \elim light
+  | red => green
+  | green => yellow
+  | yellow => red
+
+\func checkRed : nextLight red = green => idp
+\func checkGreen : nextLight green = yellow => idp
+\func checkYellow : nextLight yellow = red => idp

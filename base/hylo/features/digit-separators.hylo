@@ -1,0 +1,9 @@
+public fun check_million() -> Bool {
+  let separated = 1_000_000
+  let plain = 1000000
+  return separated == plain
+}
+
+public fun main() {
+  print(check_million())
+}

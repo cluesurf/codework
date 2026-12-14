@@ -1,0 +1,13 @@
+module BlankDiscardIdentifier
+
+  use int.Int
+
+  let second_value (pair : ('a, 'b)) : 'b =
+    let (_, kept) = pair in
+    kept
+
+  let verify () : (int, string)
+    ensures { result = (42, "keep") }
+  = (second_value (10, 42), second_value ("skip", "keep"))
+
+end

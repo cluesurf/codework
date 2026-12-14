@@ -1,0 +1,15 @@
+import std.stdio (Stdout)
+
+fn pub read_at(numbers: ref Array[Int], index: Int) -> Int {
+  numbers.get(index).or_panic
+}
+
+class async Main {
+  fn async main {
+    let numbers = [10, 20, 30]
+    let valid = read_at(numbers, 2)
+    let out_of_bounds = numbers.get(5).error?
+    # Calling read_at(numbers, 5) panics immediately instead of reading unowned memory.
+    Stdout.new.print('index2=${valid} index5_error=${out_of_bounds}')
+  }
+}

@@ -1,0 +1,16 @@
+module UnicodeIdentifiers
+
+  use real.Real
+
+  let function circle_area (radius : real) : real =
+    let π = 3.14159 in
+    let δ = radius * radius in
+    π * δ
+
+  lemma area_unit :
+    circle_area 1.0 = 3.14159
+
+  lemma area_two :
+    circle_area 2.0 = 12.56636
+
+end

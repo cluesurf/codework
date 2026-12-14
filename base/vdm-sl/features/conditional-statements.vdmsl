@@ -1,0 +1,30 @@
+module ConditionalStatements
+exports all
+definitions
+
+state SignLog of
+  entries : seq of (seq of char)
+init s == s = mk_SignLog([])
+end
+
+operations
+
+  RecordSign: int ==> ()
+  RecordSign(n) == (
+    if n > 0 then
+      entries := entries ^ ["pos"]
+    elseif n = 0 then
+      entries := entries ^ ["zero"]
+    else
+      entries := entries ^ ["neg"];
+  );
+
+  RunSamples: () ==> seq of (seq of char)
+  RunSamples() == (
+    RecordSign(4);
+    RecordSign(0);
+    RecordSign(-9);
+    return entries;
+  );
+
+end ConditionalStatements

@@ -1,0 +1,20 @@
+module NullSafety
+exports all
+definitions
+
+functions
+
+  FindCity: seq of char -> [seq of char]
+  FindCity(code) ==
+    if code = "BKY" then "Berkeley" else nil;
+
+  CityOrUnknown: seq of char -> seq of char
+  CityOrUnknown(code) ==
+    let city = FindCity(code) in
+      if city = nil then "unknown" else city;
+
+  Samples: () -> seq of char * seq of char
+  Samples() ==
+    mk_(CityOrUnknown("BKY"), CityOrUnknown("ZZZ"));
+
+end NullSafety

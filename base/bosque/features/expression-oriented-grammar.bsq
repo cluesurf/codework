@@ -1,0 +1,10 @@
+namespace Main;
+
+public function parity(value: Int): String {
+    let label = if (value % 2i == 0i) then "even" else "odd";
+    return label;
+}
+
+public function main(): [String, String] {
+    return [parity(4i), parity(7i)];
+}

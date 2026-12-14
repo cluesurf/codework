@@ -1,0 +1,7 @@
+allowedRoles: List<String> = List("admin", "editor", "viewer")
+
+function isAllowedRole(role: String): Boolean =
+  allowedRoles.contains(role)
+
+editorAllowed: Boolean = isAllowedRole("editor") // true
+guestAllowed: Boolean = isAllowedRole("guest")   // false

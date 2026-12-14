@@ -1,0 +1,10 @@
+leftShifted : Int
+leftShifted = Int.shiftLeft +3 2
+
+arithRightShifted : Int
+arithRightShifted = Int.shiftRight -16 2
+
+-- Logical 32-bit unsigned right shift of two's-complement -16 (0xFFFFFFF0) by 2 -> 1073741820.
+logicalRightShifted : Nat
+logicalRightShifted =
+  Nat.shiftRight (Nat.and (Nat.complement 15) 0xFFFFFFFF) 2

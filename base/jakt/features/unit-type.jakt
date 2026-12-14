@@ -1,0 +1,13 @@
+// Side-effect procedures return void, and the empty tuple () is Jakt's value-level unit.
+function record_ping() -> () {
+    return ()
+}
+
+function verify_unit() -> bool {
+    let done: () = record_ping()
+    return done == ()
+}
+
+function main() {
+    println("{}", verify_unit())
+}

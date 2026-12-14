@@ -1,0 +1,8 @@
+// Export `add` through the LLVM/C-ABI WebAssembly build pipeline:
+// vanta build --opt --lib webassembly-target.vt -o add.wasm
+@cname("add")
+fn add(a: i32, b: i32) -> i32 {
+    return a + b
+}
+
+print(add(20, 22))

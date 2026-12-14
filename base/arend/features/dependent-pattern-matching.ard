@@ -1,0 +1,10 @@
+\data Vec (A : \Type) (n : Nat) \elim n
+  | 0 => vnil
+  | suc k => vcons A (Vec A k)
+
+-- Index (suc k) rules out vnil statically so matching only vcons is exhaustive.
+\func safe-head {A : \Type} {k : Nat} (v : Vec A (suc k)) : A \elim v
+  | vcons x _ => x
+
+\func checkHead : safe-head (vcons 10 vnil) = 10 => idp
+-- safe-head vnil is rejected at compile time because 0 != suc k.

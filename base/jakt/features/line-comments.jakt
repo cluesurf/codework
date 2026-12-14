@@ -1,0 +1,9 @@
+// Returns twice the supplied integer value.
+function double_value(anon n: i64) -> i64 {
+    return n * 2 // multiply input by 2
+}
+
+function main() {
+    println("{}", double_value(6))
+    println("{}", double_value(-3))
+}

@@ -1,0 +1,20 @@
+module ExhaustivenessChecking
+
+provide enum TrafficLight {
+  Red,
+  Yellow,
+  Green,
+}
+
+// Omitting any variant without a wildcard causes a compile-time error.
+provide let nextLight = (light: TrafficLight) => {
+  match (light) {
+    Red => Green,
+    Green => Yellow,
+    Yellow => Red,
+  }
+}
+
+assert nextLight(Red) == Green
+assert nextLight(Green) == Yellow
+assert nextLight(Yellow) == Red

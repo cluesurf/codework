@@ -1,0 +1,10 @@
+-- Unison identifies every term by the SHA3-512 hash of its AST and dependency hashes.
+-- Renaming `double` in UCM (`move.term double timesTwo`) leaves `quad`'s hash unchanged.
+double : Nat -> Nat
+double x = x * 2
+
+quad : Nat -> Nat
+quad x = double (double x)
+
+result : Nat
+result = quad 5

@@ -1,0 +1,16 @@
+public type Status: Copyable, Equatable {
+  public var label: String
+  public memberwise init
+
+  public static let ready = Status(label: "ready")
+  public static let busy = Status(label: "busy")
+}
+
+public fun describe(_ status: Status) -> String {
+  return status.label
+}
+
+public fun main() {
+  // Contextual expected type Status resolves .ready without naming Status.
+  print(describe(.ready))
+}

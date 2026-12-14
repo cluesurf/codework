@@ -1,0 +1,12 @@
+// vanta.toml:
+// name = "hello-demo"
+// version = "0.1.0"
+//
+// Build and publish with the built-in package toolchain:
+// vanta build --opt main.vt -o hello-demo
+// vanta publish --registry http://127.0.0.1:8787
+fn package_banner() -> string {
+    return "hello-demo"
+}
+
+print(package_banner())

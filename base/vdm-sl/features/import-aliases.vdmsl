@@ -1,0 +1,26 @@
+module JsonParser
+exports functions Parse: seq of char -> seq of char
+definitions
+functions
+  Parse: seq of char -> seq of char
+  Parse(raw) == if len raw > 0 then "json_ok" else "json_empty";
+end JsonParser
+
+module TomlParser
+exports functions Parse: seq of char -> seq of char
+definitions
+functions
+  Parse: seq of char -> seq of char
+  Parse(raw) == if len raw > 0 then "toml_ok" else "toml_empty";
+end TomlParser
+
+module Main
+imports
+  from JsonParser functions Parse: seq of char -> seq of char renamed ParseJson,
+  from TomlParser functions Parse: seq of char -> seq of char renamed ParseToml
+exports all
+definitions
+functions
+  RunBoth: () -> seq of char * seq of char
+  RunBoth() == mk_(ParseJson("{}"), ParseToml("a = 1"));
+end Main

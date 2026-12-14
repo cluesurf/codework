@@ -1,0 +1,33 @@
+(* Extracted OCaml code runs on OCaml's tracing GC, reclaiming unreachable cycles. *)
+module TracingCollection
+
+  use option.Option
+
+  type node = {
+    value        : string;
+    mutable next : option node;
+  }
+
+  let create_orphan_cycle () : unit =
+    let orphan_a = { value = "a"; next = None } in
+    let orphan_b = { value = "b"; next = Some orphan_a } in
+    orphan_a.next <- Some orphan_b
+
+  let verify () : string =
+    let tail = { value = "tail"; next = None } in
+    let middle = { value = "middle"; next = Some tail } in
+    let head = { value = "head"; next = Some middle } in
+    create_orphan_cycle ();
+    let last_value = match head.next with
+      | Some m ->
+          match m.next with
+          | Some t -> t.value
+          | None -> ""
+          end
+      | None -> ""
+      end
+    in
+    assert { last_value = "tail" };
+    last_value
+
+end

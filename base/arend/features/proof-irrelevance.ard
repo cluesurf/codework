@@ -1,0 +1,9 @@
+-- Any two inhabitants of a proposition P : \Prop are definitionally equal.
+\func irrel {P : \Prop} (p1 p2 : P) : p1 = p2 => idp
+
+\func cong-irrel {P : \Prop} {A : \Type} (f : P -> A) (p1 p2 : P) : f p1 = f p2 => idp
+
+\data TrueProp : \Prop
+  | witness
+
+\func checkProp : irrel witness witness = idp => idp

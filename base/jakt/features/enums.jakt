@@ -1,0 +1,20 @@
+enum TrafficLight {
+    Red
+    Yellow
+    Green
+}
+
+function next_light(anon light: TrafficLight) -> TrafficLight {
+    return match light {
+        Red => TrafficLight::Green
+        Green => TrafficLight::Yellow
+        Yellow => TrafficLight::Red
+    }
+}
+
+function main() {
+    let first = next_light(TrafficLight::Red)
+    let second = next_light(first)
+    let third = next_light(second)
+    println("{} {} {}", first, second, third)
+}

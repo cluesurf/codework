@@ -1,0 +1,18 @@
+ability Logger where
+  emit : Text -> ()
+
+runTask : '{Logger} ()
+runTask = do
+  Logger.emit "started"
+  Logger.emit "done"
+
+collectLogs : '{Logger} a -> [Text]
+collectLogs comp =
+  step acc = cases
+    { _ } -> List.reverse acc
+    { Logger.emit message -> resume } ->
+      handle resume () with step (message +: acc)
+  handle !comp with step []
+
+entries : [Text]
+entries = collectLogs runTask

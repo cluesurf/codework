@@ -1,0 +1,21 @@
+namespace Csv;
+
+public function format(items: List<String>): String {
+    return String::join(",", items);
+}
+
+namespace Tsv;
+
+public function format(items: List<String>): String {
+    return String::join("\t", items);
+}
+
+namespace Main;
+
+import Csv;
+import Tsv;
+
+public function main(): [String, String] {
+    let fields = List<String>{"a", "b"};
+    return [Csv::format(fields), Tsv::format(fields)];
+}

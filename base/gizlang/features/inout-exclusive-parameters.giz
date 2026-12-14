@@ -1,0 +1,16 @@
+export function deposit(accountBalance: mut i64, amount: i64): void {
+    accountBalance += amount;
+}
+
+export function transfer(source: mut i64, target: mut i64, amount: i64): void {
+    source -= amount;
+    target += amount;
+}
+
+function main(): void {
+    let balance: i64 = 100;
+    deposit(balance, 40);
+    // Passing the same variable twice triggers Gizlang's E_BORROW error:
+    // transfer(balance, balance, 10);
+    console.log(balance);
+}

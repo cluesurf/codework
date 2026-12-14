@@ -1,0 +1,7 @@
+recordPing : () -> ()
+recordPing _ = ()
+
+verifyUnit : Boolean
+verifyUnit =
+  done = recordPing ()
+  done == ()

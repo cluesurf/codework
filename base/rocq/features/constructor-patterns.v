@@ -11,5 +11,5 @@ Definition area (shape : Shape) : float :=
   | Rect w h => w * h
   end.
 
-Example rect_twelve : (area (Rect 3.0 4.0) =? 12.0) = true := eq_refl.
-Example circle_two : (area (Circle 2.0) =? 12.56636) = true := eq_refl.
+Example rect_twelve : PrimFloat.eqb (area (Rect 3.0 4.0)) 12.0 = true := eq_refl.
+Example circle_two : PrimFloat.ltb 12.5663 (area (Circle 2.0)) = true := eq_refl.

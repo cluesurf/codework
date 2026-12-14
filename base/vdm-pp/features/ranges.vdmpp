@@ -1,0 +1,17 @@
+class Ranges
+
+operations
+
+  public SumEvenRange: int * int * int ==> int
+  SumEvenRange(startValue, stopValue, stepValue) == (
+    dcl total : int := 0;
+    for value = startValue to stopValue by stepValue do
+      total := total + value;
+    return total
+  );
+
+values
+
+  public InclusiveRange : set of int = {2,...,10};
+
+end Ranges

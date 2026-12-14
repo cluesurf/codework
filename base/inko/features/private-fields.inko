@@ -1,0 +1,24 @@
+import std.stdio (Stdout)
+
+class pub SecretCounter {
+  let mut @count: Int
+
+  fn pub static new -> SecretCounter {
+    SecretCounter(count: 0)
+  }
+
+  fn pub mut next -> Int {
+    @count += 1
+    @count
+  }
+}
+
+class async Main {
+  fn async main {
+    let counter = SecretCounter.new
+    let out = Stdout.new
+    out.print('${counter.next}')
+    out.print('${counter.next}')
+    # counter.count # Compile error: field '@count' is private to SecretCounter
+  }
+}

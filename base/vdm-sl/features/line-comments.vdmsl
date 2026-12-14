@@ -1,0 +1,16 @@
+module LineComments
+exports all
+definitions
+
+functions
+
+  -- Computes twice the given integer without mutating the argument.
+  DoubleValue: int -> int
+  DoubleValue(n) ==
+    2 * n; -- multiply input by two
+
+  Samples: () -> int * int
+  Samples() ==
+    mk_(DoubleValue(6), DoubleValue(-3));
+
+end LineComments

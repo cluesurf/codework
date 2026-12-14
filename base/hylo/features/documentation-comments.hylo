@@ -1,0 +1,11 @@
+/// Returns twice the supplied integer value.
+///
+/// - Parameter number: The integer to double.
+/// - Returns: The product `2 * number`.
+public fun double(_ number: Int) -> Int {
+  return number * 2
+}
+
+public fun main() {
+  print(double(6))
+}

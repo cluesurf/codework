@@ -1,0 +1,37 @@
+class BankAccount
+
+instance variables
+
+  public owner : seq of char;
+  public balance : int;
+
+operations
+
+  public BankAccount: seq of char * int ==> BankAccount
+  BankAccount(accountOwner, initialBalance) == (
+    owner := accountOwner;
+    balance := initialBalance;
+    return self
+  );
+
+  public Deposit: nat ==> int
+  Deposit(amount) == (
+    balance := balance + amount;
+    return balance
+  );
+
+end BankAccount
+
+class BankDemo
+
+operations
+
+  public Run: () ==> (int * int)
+  Run() == (
+    dcl alice : BankAccount := new BankAccount("Alice", 100);
+    dcl bob : BankAccount := new BankAccount("Bob", 20);
+    dcl updatedAlice : int := alice.Deposit(50);
+    return mk_(updatedAlice, bob.balance)
+  );
+
+end BankDemo

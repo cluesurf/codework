@@ -1,0 +1,19 @@
+function read_port(anon text: String) throws -> u16 {
+    if text == "8080" {
+        return 8080u16
+    }
+    throw Error::from_string_literal("PortFormatException")
+}
+
+// Non-throwing callers must explicitly catch read_port or add throws to their signature.
+function load_port_or_zero(anon text: String) -> u16 {
+    try {
+        return read_port(text)
+    } catch error {
+        return 0u16
+    }
+}
+
+function main() {
+    println("{} {}", load_port_or_zero("8080"), load_port_or_zero("bad"))
+}

@@ -1,0 +1,19 @@
+import std.stdio (Stdout)
+
+class pub FileHandle {
+  let pub @fd: Int
+}
+
+fn pub close_handle(handle: FileHandle) -> Int {
+  handle.fd
+}
+
+class async Main {
+  fn async main {
+    let handle1 = FileHandle(fd: 7)
+    let handle2 = handle1
+    let closed_fd = close_handle(handle2)
+    # close_handle(handle1) # Compile error: 'handle1' was moved into 'handle2'
+    Stdout.new.print('closed fd=${closed_fd}')
+  }
+}

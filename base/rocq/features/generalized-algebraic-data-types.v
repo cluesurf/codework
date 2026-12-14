@@ -10,7 +10,7 @@ Fixpoint eval {T : Type} (e : Expr T) : T :=
   match e in Expr R return R with
   | IntLit n => n
   | BoolLit b => b
-  | Add left right => eval left + eval right
+  | Add lhs rhs => eval lhs + eval rhs
   end.
 
 Example eval_add : eval (Add (IntLit 2) (IntLit 5)) = 7 := eq_refl.

@@ -1,0 +1,13 @@
+maskA : Nat
+maskA = 0b1100
+
+maskB : Nat
+maskB = 0b1010
+
+bitwiseResults : (Nat, Nat, Nat, Nat)
+bitwiseResults =
+  ( Nat.and maskA maskB
+  , Nat.or maskA maskB
+  , Nat.xor maskA maskB
+  , Nat.and (Nat.complement maskA) 0b1111
+  )

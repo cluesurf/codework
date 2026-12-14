@@ -1,0 +1,11 @@
+export function addTenLocally(amount: i64): i64 {
+    let localAmount = amount;
+    localAmount = localAmount + 10;
+    return localAmount;
+}
+
+function main(): void {
+    const price: i64 = 50;
+    const adjusted = addTenLocally(price);
+    console.log(`returned=${adjusted}, caller=${price}`);
+}

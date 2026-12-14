@@ -1,0 +1,13 @@
+export function lookupPort(service: string): i64 {
+    const ports: Map<string, i64> = new Map([
+        ["http", 80],
+        ["https", 443],
+        ["ssh", 22],
+    ]);
+    return ports.get(service) ?? 0;
+}
+
+function main(): void {
+    console.log(lookupPort("https"));
+    console.log(lookupPort("ssh"));
+}

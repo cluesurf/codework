@@ -1,0 +1,12 @@
+module StructuralEquality
+
+provide enum Node {
+  Node(String, List<Number>),
+}
+
+let left = Node("a", [1, 2])
+let right = Node("a", [1, 2])
+let other = Node("a", [1, 3])
+
+assert left == right
+assert left != other

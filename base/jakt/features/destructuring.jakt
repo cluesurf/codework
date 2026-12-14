@@ -1,0 +1,14 @@
+enum Coordinate {
+    Point(x: i64, y: i64)
+}
+
+function main() {
+    let pair = ("Ada", 42)
+    let (name, score) = pair
+    let location = Coordinate::Point(x: 3, y: 4)
+    match location {
+        Point(x, y) => {
+            println("x={} y={} name={} score={}", x, y, name, score)
+        }
+    }
+}

@@ -1,0 +1,22 @@
+module FirstClassFunctions
+
+  use int.Int
+  use list.List
+
+  let add_one (x : int) : int = x + 1
+  let square (x : int) : int = x * x
+
+  let rec apply_all (fns : list (int -> int)) (seed : int) : int
+    variant { fns }
+  = match fns with
+    | Nil -> seed
+    | Cons f rest -> apply_all rest (f seed)
+    end
+
+  let verify () : int =
+    let pipeline = Cons add_one (Cons square Nil) in
+    let answer = apply_all pipeline 3 in
+    assert { answer = 16 };
+    answer
+
+end

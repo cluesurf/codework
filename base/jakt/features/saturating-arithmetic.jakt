@@ -1,0 +1,11 @@
+function saturating_add(anon left: u8, anon right: u8) -> u8 {
+    return ((left as! i64) + (right as! i64)) as saturated u8
+}
+
+function saturating_sub(anon left: u8, anon right: u8) -> u8 {
+    return ((left as! i64) - (right as! i64)) as saturated u8
+}
+
+function main() {
+    println("add={} sub={}", saturating_add(250u8, 20u8), saturating_sub(5u8, 12u8))
+}

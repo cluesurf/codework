@@ -1,0 +1,6 @@
+pub fn normalize_name(source: string) -> string:
+    # With no `$ ...` effect clause, clock, filesystem, and env primitives are unavailable.
+    return source.trim().to_lowercase()
+
+pub fn main() -> void $ Console:
+    println(normalize_name(" Ada "))

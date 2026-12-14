@@ -1,0 +1,13 @@
+export function firstOrDefault<T>(items: Vec<T>, fallback: T): T {
+    if (items.length === 0) {
+        return fallback;
+    }
+    return items[0];
+}
+
+function main(): void {
+    const numbers: Vec<i64> = [10, 20];
+    const empty: Vec<string> = [];
+    console.log(firstOrDefault(numbers, 0));
+    console.log(firstOrDefault(empty, "none"));
+}

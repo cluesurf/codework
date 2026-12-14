@@ -1,0 +1,21 @@
+import std.stdio (Stdout)
+
+enum pub Shape {
+  case Circle(Float)
+  case Rect(Float, Float)
+}
+
+fn pub area(shape: ref Shape) -> Float {
+  match shape {
+    case Circle(radius) -> 3.141592653589793 * radius * radius
+    case Rect(width, height) -> width * height
+  }
+}
+
+class async Main {
+  fn async main {
+    let out = Stdout.new
+    out.print('${area(Shape.Rect(3.0, 4.0))}')
+    out.print('${area(Shape.Circle(2.0))}')
+  }
+}

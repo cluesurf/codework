@@ -1,0 +1,17 @@
+module MapLiterals
+exports all
+definitions
+
+functions
+
+  LookupPort: seq of char -> nat
+  LookupPort(service) ==
+    let ports = {"http" |-> 80, "https" |-> 443, "ssh" |-> 22} in
+      ports(service)
+  pre service in set {"http", "https", "ssh"};
+
+  Samples: () -> nat * nat
+  Samples() ==
+    mk_(LookupPort("https"), LookupPort("ssh"));
+
+end MapLiterals

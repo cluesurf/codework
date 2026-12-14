@@ -1,0 +1,10 @@
+namespace Main;
+
+public function middle<A, B, C>(triple: [A, B, C]): B {
+    let [_, value, _] = triple;
+    return value;
+}
+
+public function main(): [Int, String] {
+    return [middle<Int, Int, Int>([1i, 42i, 9i]), middle<String, String, String>(["a", "b", "c"])];
+}

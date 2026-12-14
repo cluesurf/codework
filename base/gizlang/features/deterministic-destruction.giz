@@ -1,0 +1,26 @@
+export class ScopeGuard {
+    name: string;
+    log: MutableView<Vec<string>>;
+
+    constructor(name: string, log: mut Vec<string>) {
+        this.name = name;
+        this.log = MutableView.from(log);
+    }
+
+    drop(): void {
+        this.log.push(`drop:${this.name}`);
+    }
+}
+
+export function runGuardOrder(): Vec<string> {
+    let log: Vec<string> = [];
+    {
+        const outer = new ScopeGuard("outer", log);
+        {
+            const inner = new ScopeGuard("inner", log);
+            inner.drop();
+        }
+        outer.drop();
+    }
+    return log;
+}

@@ -1,0 +1,7 @@
+module WebAssemblyTarget
+
+// Compile directly to a standalone WebAssembly module:
+//   grain compile webassembly-target.gr -o add.wasm
+provide let add = (a: Number, b: Number) => a + b
+
+assert add(20, 22) == 42

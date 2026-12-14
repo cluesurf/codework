@@ -1,0 +1,19 @@
+class KeywordDelimitedBlocks
+
+functions
+
+  public static ClassifySign: int -> seq of char
+  ClassifySign(number) ==
+    cases true:
+      (number > 0) -> "positive",
+      (number < 0) -> "negative",
+      others -> "zero"
+    end;
+
+values
+
+  public PositiveResult : seq of char = ClassifySign(5);
+  public NegativeResult : seq of char = ClassifySign(-2);
+  public ZeroResult : seq of char = ClassifySign(0);
+
+end KeywordDelimitedBlocks

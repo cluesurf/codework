@@ -1,0 +1,15 @@
+class AnonymousFunctions
+
+functions
+
+  public static MakeAdder: int -> (int -> int)
+  MakeAdder(step) ==
+    lambda value : int & value + step;
+
+values
+
+  public AddFive : (int -> int) = MakeAdder(5);
+  public TwelveResult : int = AddFive(7);
+  public ThirteenResult : int = MakeAdder(10)(3);
+
+end AnonymousFunctions

@@ -1,0 +1,20 @@
+class Rectangle
+
+instance variables
+
+  public width : real;
+  public height : real;
+  public area : real;
+
+operations
+
+  public Rectangle: real * real ==> Rectangle
+  Rectangle(w, h) == (
+    width := w;
+    height := h;
+    area := w * h;
+    return self
+  )
+  pre w > 0 and h > 0;
+
+end Rectangle

@@ -1,0 +1,10 @@
+namespace Main;
+
+// Every Bosque function is pure by construction: no ambient console I/O or global mutation.
+public function squareSum(a: Int, b: Int): Int {
+    return a * a + b * b;
+}
+
+public function main(): Int {
+    return squareSum(3i, 4i);
+}

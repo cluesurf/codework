@@ -1,0 +1,25 @@
+-- Quote literals (<READY>, <PAUSED>) act as interned symbolic values in VDM++.
+class SymbolLiterals
+
+types
+
+  public Status = <READY> | <PAUSED>;
+
+values
+
+  public Left : Status = <READY>;
+  public Right : Status = <READY>;
+  public Paused : Status = <PAUSED>;
+
+functions
+
+  public static SameIdentity: Status * Status -> bool
+  SameIdentity(first, second) ==
+    first = second;
+
+values
+
+  public MatchingSymbols : bool = SameIdentity(Left, Right);
+  public DistinctSymbols : bool = SameIdentity(Left, Paused);
+
+end SymbolLiterals

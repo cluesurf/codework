@@ -1,0 +1,20 @@
+ability RaisesDivZero where
+  raiseDivZero : a
+
+divideSafe : Int -> Int ->{RaisesDivZero} Int
+divideSafe a b =
+  if b == +0 then RaisesDivZero.raiseDivZero
+  else a / b
+
+-- Pure signature with an empty ability set rejects unhandled RaisesDivZero calls.
+addExact : Int -> Int ->{} Int
+addExact a b = a + b
+
+handleDivZero : Int -> '{RaisesDivZero} Int -> Int
+handleDivZero fallback comp =
+  handle !comp with cases
+    { value } -> value
+    { RaisesDivZero.raiseDivZero -> _ } -> fallback
+
+samples : (Int, Int)
+samples = (handleDivZero +0 (do divideSafe +10 +2), addExact +3 +4)

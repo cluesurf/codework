@@ -1,0 +1,9 @@
+public fun second_value<First, Second: Copyable>(_ pair: (First, Second)) -> Second {
+  let (_, second) = pair
+  return second
+}
+
+public fun main() {
+  print(second_value((10, 42)))
+  print(second_value(("skip", "keep")))
+}

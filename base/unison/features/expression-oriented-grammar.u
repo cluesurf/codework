@@ -1,0 +1,9 @@
+parity : Int -> Text
+parity n =
+  label =
+    if Int.mod n +2 == +0 then "even"
+    else "odd"
+  label
+
+samples : (Text, Text)
+samples = (parity +4, parity +7)

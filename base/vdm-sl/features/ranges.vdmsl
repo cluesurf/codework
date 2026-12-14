@@ -1,0 +1,20 @@
+module Ranges
+exports all
+definitions
+
+functions
+
+  SumSeq: seq of int -> int
+  SumSeq(xs) ==
+    if xs = [] then 0 else hd xs + SumSeq(tl xs)
+  measure len xs;
+
+  SumEvenRange: int * int * nat1 -> int
+  SumEvenRange(low, high, step) ==
+    SumSeq([n | n in set {low,...,high} & (n - low) mod step = 0]);
+
+  Sample: () -> int
+  Sample() ==
+    SumEvenRange(2, 10, 2);
+
+end Ranges

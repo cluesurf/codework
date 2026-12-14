@@ -1,0 +1,12 @@
+namespace Main;
+
+public function circleArea(radius: Float): Float {
+    return 3.141592653589793f * radius * radius;
+}
+
+public function main(): [Float, Float, Bool] {
+    let area = circleArea(2.5f);
+    let positiveInf = 1.0f / 0.0f;
+    let indeterminate = 0.0f / 0.0f;
+    return [area, positiveInf, Float::isNaN(indeterminate)];
+}

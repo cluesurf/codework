@@ -1,0 +1,14 @@
+class Currying
+
+functions
+
+  public static Multiply: int -> int -> int
+  Multiply(left)(right) ==
+    left * right;
+
+values
+
+  public Double : (int -> int) = Multiply(2);
+  public EighteenResult : int = Double(9);
+
+end Currying

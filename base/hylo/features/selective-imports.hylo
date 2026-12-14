@@ -1,0 +1,11 @@
+// Module `stats` exports `min`, `max`, and `abs`.
+import stats
+
+public fun main() {
+  // Bind only the needed members locally; unqualified `abs` stays out of scope.
+  let min = stats.min
+  let max = stats.max
+  print(min(3, 7))
+  print(max(3, 7))
+  // Calling `abs(-3)` without binding or importing it fails compilation.
+}

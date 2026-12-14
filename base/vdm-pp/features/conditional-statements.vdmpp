@@ -1,0 +1,20 @@
+class ConditionalStatements
+
+instance variables
+
+  private entries : seq of seq of char := [];
+
+operations
+
+  public RecordSign: int ==> seq of seq of char
+  RecordSign(number) == (
+    if number > 0 then
+      entries := entries ^ ["pos"]
+    elseif number = 0 then
+      entries := entries ^ ["zero"]
+    else
+      entries := entries ^ ["neg"];
+    return entries
+  );
+
+end ConditionalStatements

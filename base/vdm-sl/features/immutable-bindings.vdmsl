@@ -1,0 +1,18 @@
+module ImmutableBindings
+exports all
+definitions
+
+values
+
+  Port: nat = 8080;
+  NextPort: nat = Port + 1;
+
+functions
+
+  -- `values` and `let` bindings are immutable; reassignment is a syntax error.
+  InspectPorts: () -> nat * nat
+  InspectPorts() ==
+    let activePort = Port in
+      mk_(activePort, NextPort);
+
+end ImmutableBindings

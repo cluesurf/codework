@@ -1,0 +1,15 @@
+trait RaisesDivZero:
+    fn fail!(&self, message: string) -> never
+
+pub fn divide_safe!(a: i64, b: i64) -> i64 $ RaisesDivZero:
+    if b == 0:
+        $.use(RaisesDivZero).fail!("division by zero")
+    return a / b
+
+pub fn add_exact(a: i64, b: i64) -> i64:
+    # Calling divide_safe! here is rejected because add_exact declares no effects.
+    return a + b
+
+pub fn main() -> void $ Console + RaisesDivZero:
+    println("${divide_safe!(10, 2)}")
+    println("${add_exact(3, 4)}")

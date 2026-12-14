@@ -1,0 +1,11 @@
+import std.stdio (Stdout)
+
+class async Main {
+  fn async main {
+    let binary = 0b101010
+    let octal = 0o52
+    let hexadecimal = 0x2A
+    let all_equal = binary == 42 and octal == 42 and hexadecimal == 42
+    Stdout.new.print('${binary} ${octal} ${hexadecimal} ${all_equal}')
+  }
+}

@@ -1,0 +1,18 @@
+public fun build_address() -> String {
+  return """
+    Line 1
+    Line 2
+    """
+}
+
+public fun main() {
+  let address = build_address()
+  var line_count = 1
+  for let byte in address.utf8() {
+    if byte == 10 {
+      &line_count += 1
+    }
+  }
+  print(address)
+  print(line_count)
+}

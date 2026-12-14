@@ -1,0 +1,29 @@
+class Exceptions
+
+operations
+
+  public ParsePositive: seq of char ==> nat1
+  ParsePositive(text) == (
+    dcl total : int := 0;
+    if text = "" or text(1) = '-' then
+      exit <NonPositive>;
+    for ch in text do
+      if ch in set elems "0123456789" then
+        total := total * 10 + (cases ch:
+          '0' -> 0, '1' -> 1, '2' -> 2, '3' -> 3, '4' -> 4,
+          '5' -> 5, '6' -> 6, '7' -> 7, '8' -> 8, others -> 9
+        end)
+      else
+        exit <NonPositive>;
+    if total <= 0 then exit <NonPositive>;
+    return total
+  );
+
+  public SafePositive: seq of char ==> nat
+  SafePositive(text) ==
+    trap <NonPositive> with
+      return 0
+    in
+      return ParsePositive(text);
+
+end Exceptions

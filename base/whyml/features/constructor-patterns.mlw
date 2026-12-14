@@ -1,0 +1,19 @@
+module ConstructorPatterns
+
+  use real.Real
+
+  type shape =
+    | Circle real
+    | Rect real real
+
+  let area (s : shape) : real =
+    match s with
+    | Circle r -> 3.1415 * r * r
+    | Rect w h -> w * h
+    end
+
+  let verify () : unit =
+    assert { area (Rect 3.0 4.0) = 12.0 };
+    assert { area (Circle 2.0) = 12.566 }
+
+end

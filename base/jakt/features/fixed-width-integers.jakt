@@ -1,0 +1,16 @@
+function main() {
+    let small: i8 = 127
+    let port: u16 = 65535
+    let counter: i64 = 1_000_000_000_000
+    mut i8_bytes: usize = 0
+    mut u16_bytes: usize = 0
+    mut i64_bytes: usize = 0
+    unsafe {
+        cpp {
+            "i8_bytes = sizeof(small);"
+            "u16_bytes = sizeof(port);"
+            "i64_bytes = sizeof(counter);"
+        }
+    }
+    println("i8={} ({} B) u16={} ({} B) i64={} ({} B)", small, i8_bytes, port, u16_bytes, counter, i64_bytes)
+}

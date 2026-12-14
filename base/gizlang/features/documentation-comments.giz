@@ -1,0 +1,10 @@
+/// Doubles an integer value without mutating the input.
+/// @param number - The signed 64-bit integer to double.
+/// @returns Twice the input integer (`2 * number`).
+export function double(number: i64): i64 {
+    return number * 2;
+}
+
+function main(): void {
+    console.log(double(6));
+}

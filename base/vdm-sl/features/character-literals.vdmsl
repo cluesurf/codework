@@ -1,0 +1,24 @@
+module CharacterLiterals
+exports all
+definitions
+
+values
+
+  Letter: char = 'A';
+  Omega: char = 'Ω';
+
+functions
+
+  CodePoint: char -> nat
+  CodePoint(c) ==
+    cases c:
+      'A' -> 65,
+      'Ω' -> 937,
+      others -> 0
+    end;
+
+  Samples: () -> nat * nat
+  Samples() ==
+    mk_(CodePoint(Letter), CodePoint(Omega));
+
+end CharacterLiterals

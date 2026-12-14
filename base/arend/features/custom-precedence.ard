@@ -1,0 +1,8 @@
+-- Nat.+ has precedence 6 (\infixl 6); declaring +++ at 7 binds tighter.
+\func \infixl 7 +++ (a b : Nat) : Nat => a Nat.* b Nat.+ 1
+
+\func sampleRight : Nat => 1 Nat.+ 2 +++ 3
+\func sampleLeft : Nat => 2 +++ 3 Nat.+ 1
+
+\func checkRight : sampleRight = 8 => idp
+\func checkLeft : sampleLeft = 8 => idp

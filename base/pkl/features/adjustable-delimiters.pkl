@@ -1,0 +1,5 @@
+// Custom delimiters wrap strings in matching `#` runs so inner quotes and `#` stay literal.
+quoted: String = ##"she said "it's #ok#""##
+
+quotedLength: Int = quoted.length // 20
+hasQuotes: Boolean = quoted.contains(#""it's #ok#""#) // true

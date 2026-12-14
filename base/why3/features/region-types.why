@@ -1,0 +1,22 @@
+module RegionTypes
+
+  use int.Int
+  use option.Option
+
+  type node = {
+    mutable value : int;
+    mutable next  : option node;
+  }
+
+  (* Why3 tracks mutable regions and aliases statically: local mutable nodes
+     cannot escape in aliased positions without violating region discipline. *)
+  let sum_in_region () : int
+    ensures { result = 15 }
+  = let second = { value = 8; next = None } in
+    let first = { value = 7; next = Some second } in
+    match first.next with
+    | Some n -> first.value + n.value
+    | None -> first.value
+    end
+
+end

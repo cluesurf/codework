@@ -1,0 +1,17 @@
+module FixedWidthIntegers
+
+  use int.Int
+  use mach.int.Int64
+
+  type int8 = < range -128 127 >
+  type uint16 = < range 0 65535 >
+
+  let verify () : (int, int, int)
+    ensures { result = (1, 2, 8) }
+  = let small : int8 = 127 in
+    let port : uint16 = 65535 in
+    let counter : int64 = Int64.of_int 1000000000000 in
+    let _ = (small, port, counter) in
+    (1, 2, 8)
+
+end

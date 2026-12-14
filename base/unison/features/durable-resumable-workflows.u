@@ -1,0 +1,30 @@
+ability Checkpoint where
+  step : Text -> 'Text -> Text
+
+chargeAndShip : Nat -> '{Checkpoint} Text
+chargeAndShip orderId = do
+  tag = Nat.toText orderId
+  charged = Checkpoint.step ("charge-" ++ tag) do "charged"
+  shipped = Checkpoint.step ("ship-" ++ tag) do "shipped"
+  charged ++ "->" ++ shipped
+
+runWithStore : Map Text Text -> Nat -> '{Checkpoint} a -> (a, Map Text Text, Nat)
+runWithStore initialStore initialCharges comp =
+  go store charges = cases
+    { value } -> (value, store, charges)
+    { Checkpoint.step key work -> resume } ->
+      match Map.get key store with
+        Some saved -> handle resume saved with go store charges
+        None ->
+          out = !work
+          nextCharges =
+            if Text.startsWith "charge-" key then charges + 1 else charges
+          handle resume out with go (Map.insert key out store) nextCharges
+  handle !comp with go initialStore initialCharges
+
+runWorkflowWithCrash : Nat -> (Nat, Text)
+runWorkflowWithCrash orderId =
+  -- Simulate persisted step 1 output surviving a process restart before step 2 runs.
+  persisted = Map.fromList [("charge-" ++ Nat.toText orderId, "charged")]
+  (status, _, totalCharges) = runWithStore persisted 1 (chargeAndShip orderId)
+  (totalCharges, status)

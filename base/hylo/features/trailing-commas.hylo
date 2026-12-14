@@ -1,0 +1,19 @@
+public fun join_two(
+  _ first: String,
+  _ second: String,
+) -> String {
+  return "\(first)-\(second)"
+}
+
+public fun main() {
+  let colors = [
+    "red",
+    "green",
+    "blue",
+  ]
+  print(colors.count())
+  print(join_two(
+    "red",
+    "blue",
+  ))
+}

@@ -1,0 +1,16 @@
+module EarlyReturn
+
+from "array" include Array
+
+provide let firstEven = (nums: Array<Number>) => {
+  for (let mut index = 0; index < Array.length(nums); index += 1) {
+    let candidate = nums[index]
+    if (candidate % 2 == 0) {
+      return candidate
+    }
+  }
+  -1
+}
+
+assert firstEven([> 1, 3, 8, 10]) == 8
+assert firstEven([> 1, 3, 5]) == -1

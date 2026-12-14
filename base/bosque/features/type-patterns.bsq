@@ -1,0 +1,13 @@
+namespace Main;
+
+public function describeAny(obj: Any): Int {
+    return match(obj)@ {
+        Int => $ * 2i
+        | String => $.length().toInt()
+        | _ => 0i
+    };
+}
+
+public function main(): [Int, Int, Int] {
+    return [describeAny(21i), describeAny("hello"), describeAny(true)];
+}

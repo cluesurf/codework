@@ -1,0 +1,18 @@
+module PersistentCollections
+
+  use int.Int
+  use seq.Seq
+
+  let derive_version (base : seq int) (item : int) : (seq int, seq int)
+    ensures { let (before, after) = result in
+              before = base /\ after = snoc base item }
+  = let next = snoc base item in
+    (base, next)
+
+  let verify () : unit =
+    let base = snoc (snoc (snoc empty 1) 2) 3 in
+    let (kept, updated) = derive_version base 4 in
+    assert { length kept = 3 /\ kept[2] = 3 };
+    assert { length updated = 4 /\ updated[3] = 4 }
+
+end

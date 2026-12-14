@@ -1,0 +1,16 @@
+// Run `pkl project resolve` to generate `PklProject.deps.json` pinning exact
+// dependency versions and SHA-256 checksums for reproducible builds.
+amends "pkl:Project"
+
+dependencies {
+  ["helperLib"] {
+    uri = "package://example.com/helper-lib@1.0.0"
+  }
+}
+
+package {
+  name = "locked-app"
+  baseUri = "package://example.com/locked-app"
+  version = "1.0.0"
+  packageZipUrl = "https://example.com/locked-app/1.0.0.zip"
+}

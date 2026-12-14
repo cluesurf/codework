@@ -1,0 +1,48 @@
+class Shape
+
+functions
+
+  protected static NatToText: nat -> seq of char
+  NatToText(number) ==
+    let digits = "0123456789" in
+      if number < 10 then [digits(number + 1)]
+      else NatToText(number div 10) ^ [digits((number mod 10) + 1)]
+  measure number;
+
+operations
+
+  public Area: () ==> real
+  Area() ==
+    is subclass responsibility;
+
+  public Summary: () ==> seq of char
+  Summary() == (
+    dcl areaValue : real := Area();
+    dcl whole : nat := floor areaValue;
+    dcl tenths : nat := floor ((areaValue - whole) * 10);
+    return "area=" ^ NatToText(whole) ^ "." ^ NatToText(tenths)
+  );
+
+end Shape
+
+class Rectangle is subclass of Shape
+
+instance variables
+
+  private width : real;
+  private height : real;
+
+operations
+
+  public Rectangle: real * real ==> Rectangle
+  Rectangle(w, h) == (
+    width := w;
+    height := h;
+    return self
+  );
+
+  public Area: () ==> real
+  Area() ==
+    return width * height;
+
+end Rectangle

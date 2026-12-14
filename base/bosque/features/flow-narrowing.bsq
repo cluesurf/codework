@@ -1,0 +1,12 @@
+namespace Main;
+
+public function measure(value: String | Int): Int {
+    if (value)@<String> {
+        return $.length().toInt();
+    }
+    return value@<Int>;
+}
+
+public function main(): [Int, Int] {
+    return [measure("ada"), measure(42i)];
+}

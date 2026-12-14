@@ -1,0 +1,14 @@
+public fun first_or_default<Element: Copyable>(
+  _ items: Array<Element>,
+  _ fallback: Element
+) -> Element {
+  if items.is_empty() {
+    return fallback
+  }
+  return items[0]
+}
+
+public fun main() {
+  print(first_or_default([10, 20], 0))
+  print(first_or_default(Array<String>(), "none"))
+}

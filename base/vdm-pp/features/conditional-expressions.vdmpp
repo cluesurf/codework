@@ -1,0 +1,20 @@
+class ConditionalExpressions
+
+functions
+
+  public static Classify: int -> seq of char
+  Classify(temperature) ==
+    let tier =
+      if temperature >= 30 then "hot"
+      elseif temperature >= 15 then "mild"
+      else "cold"
+    in
+      tier;
+
+values
+
+  public HotTier : seq of char = Classify(32);
+  public MildTier : seq of char = Classify(20);
+  public ColdTier : seq of char = Classify(5);
+
+end ConditionalExpressions

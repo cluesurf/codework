@@ -1,0 +1,17 @@
+module NullSafety
+
+from "option" include Option
+
+provide let findCity = (code: String) => {
+  match (code) {
+    "BKY" => Some("Berkeley"),
+    _ => None,
+  }
+}
+
+provide let cityOrUnknown = (code: String) => {
+  Option.unwrapWithDefault("unknown", findCity(code))
+}
+
+assert cityOrUnknown("BKY") == "Berkeley"
+assert cityOrUnknown("ZZZ") == "unknown"

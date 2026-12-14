@@ -1,0 +1,9 @@
+function main() {
+    let is_ready: bool = true
+    let has_error: bool = false
+    let can_proceed = is_ready and not has_error
+    let blocked = not is_ready or has_error
+    let comparison = false or (3 > 5)
+    // Integers such as 1 cannot be used directly where a bool condition is required.
+    println("{} {} {}", can_proceed, blocked, comparison)
+}

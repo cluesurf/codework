@@ -1,0 +1,10 @@
+module NativeCompilation
+
+  (* Compile to a standalone native executable via Why3 OCaml extraction:
+     why3 extract -D ocaml64 native-compilation.why -o hello.ml
+     ocamlopt -O2 hello.ml -o hello && ./hello *)
+  let hello () : string
+    ensures { result = "Hello, Ada!" }
+  = "Hello, Ada!"
+
+end

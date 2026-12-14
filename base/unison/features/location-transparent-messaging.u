@@ -1,0 +1,23 @@
+unique type Ping = Ping (Channel Text)
+
+-- Identical send syntax dispatches cleanly to both local and remote workers.
+sendPing : Channel Ping ->{IO, Remote} Text
+sendPing target =
+  reply = Channel.new ()
+  Channel.send target (Ping.Ping reply)
+  Channel.receive reply
+
+echoLoop : Channel Ping ->{IO, Remote} ()
+echoLoop inbox =
+  match Channel.receive inbox with
+    Ping.Ping replyTo ->
+      Channel.send replyTo "pong"
+      echoLoop inbox
+
+pingLocalAndRemote : Location ->{IO, Remote} (Text, Text)
+pingLocalAndRemote remoteNode =
+  localInbox = Channel.new ()
+  remoteInbox = Channel.new ()
+  _ = IO.forkComp do echoLoop localInbox
+  _ = Remote.forkAt remoteNode do echoLoop remoteInbox
+  (sendPing localInbox, sendPing remoteInbox)

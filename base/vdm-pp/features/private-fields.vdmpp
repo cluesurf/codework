@@ -1,0 +1,28 @@
+class SecretCounter
+
+instance variables
+
+  private count : nat := 0;
+
+operations
+
+  public Next: () ==> nat
+  Next() == (
+    count := count + 1;
+    return count
+  );
+
+end SecretCounter
+
+class CounterClient
+
+operations
+
+  public Run: () ==> (nat * nat)
+  Run() == (
+    dcl counter : SecretCounter := new SecretCounter();
+    -- Accessing `counter.count` directly outside `SecretCounter` is rejected statically.
+    return mk_(counter.Next(), counter.Next())
+  );
+
+end CounterClient

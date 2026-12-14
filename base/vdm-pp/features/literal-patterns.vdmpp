@@ -1,0 +1,20 @@
+class LiteralPatterns
+
+functions
+
+  public static HttpLabel: nat -> seq of char
+  HttpLabel(code) ==
+    cases code:
+      200 -> "ok",
+      404 -> "not_found",
+      500 -> "server_error",
+      others -> "other"
+    end;
+
+values
+
+  public OkLabel : seq of char = HttpLabel(200);
+  public MissingLabel : seq of char = HttpLabel(404);
+  public OtherLabel : seq of char = HttpLabel(418);
+
+end LiteralPatterns

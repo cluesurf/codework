@@ -1,0 +1,8 @@
+module LetPolymorphism
+
+provide let pairIdentity = () => {
+  let id = x => x
+  (id(42), id("ok"))
+}
+
+assert pairIdentity() == (42, "ok")

@@ -1,0 +1,9 @@
+// Types are non-null by default; nullable values must be marked with `?`.
+function findCity(code: String): String? =
+  if (code == "BKY") "Berkeley" else null
+
+function cityOrUnknown(code: String): String =
+  findCity(code) ?? "unknown"
+
+known: String = cityOrUnknown("BKY")   // "Berkeley"
+missing: String = cityOrUnknown("ZZZ") // "unknown"

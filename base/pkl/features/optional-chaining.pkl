@@ -1,0 +1,13 @@
+class Profile {
+  city: String?
+}
+
+class User {
+  profile: Profile?
+}
+
+function cityOf(user: User?): String =
+  user?.profile?.city ?? "unknown"
+
+presentCity: String = cityOf(new User { profile = new Profile { city = "Berkeley" } }) // "Berkeley"
+absentCity: String = cityOf(new User {})                                               // "unknown"

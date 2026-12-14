@@ -1,0 +1,18 @@
+module WildcardPatterns
+exports all
+definitions
+
+functions
+
+  -- `-` is the ISO VDM-SL wildcard pattern that discards unused positions.
+  Middle[@T]: (@T * @T * @T) -> @T
+  Middle(triple) ==
+    cases triple:
+      mk_(-, y, -) -> y
+    end;
+
+  Samples: () -> int * seq of char
+  Samples() ==
+    mk_(Middle[int](mk_(1, 42, 9)), Middle[seq of char](mk_("a", "b", "c")));
+
+end WildcardPatterns

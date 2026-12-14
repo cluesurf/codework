@@ -1,0 +1,11 @@
+fn scoped_sum() -> int {
+    let first = spawn {
+        return 2 * 21
+    }
+    let second = spawn {
+        return 1 + 1
+    }
+    return first.join() + second.join()
+}
+
+print(scoped_sum())

@@ -1,0 +1,10 @@
+namespace Main;
+
+public function lineTotal(unitPrice: Int, quantity: Int): Int {
+    return unitPrice * quantity;
+}
+
+public function main(): Int {
+    // Passing a String such as lineTotal("15", 3i) is rejected statically.
+    return lineTotal(15i, 3i);
+}

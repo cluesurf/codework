@@ -1,0 +1,16 @@
+function fail(anon message: String) -> never {
+    eprintln("error: {}", message)
+    abort()
+}
+
+function require_positive(anon n: i64) -> i64 {
+    if n > 0 {
+        return n
+    } else {
+        fail("value must be positive")
+    }
+}
+
+function main() {
+    println("{}", require_positive(8))
+}

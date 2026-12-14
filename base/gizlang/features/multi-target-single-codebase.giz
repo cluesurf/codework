@@ -1,0 +1,10 @@
+// Compile one shared module to native binaries and WebAssembly/JS targets:
+// giz build --target native multi-target-single-codebase.giz -o hello
+// giz build --target wasm multi-target-single-codebase.giz -o hello.wasm
+export function greet(name: string): string {
+    return "Hello, " + name + "!";
+}
+
+function main(): void {
+    console.log(greet("Ada"));
+}

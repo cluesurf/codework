@@ -1,0 +1,29 @@
+class SingleBuffer
+
+instance variables
+
+  private item : int := 0;
+  private hasData : bool := false;
+
+operations
+
+  public Write: int ==> ()
+  Write(value) == (
+    item := value;
+    hasData := true
+  );
+
+  public Read: () ==> int
+  Read() == (
+    dcl value : int := item;
+    hasData := false;
+    return value
+  );
+
+sync
+
+  mutex(Write, Read);
+  per Read => hasData;
+  per Write => not hasData;
+
+end SingleBuffer

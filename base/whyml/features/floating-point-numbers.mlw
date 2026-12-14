@@ -1,0 +1,18 @@
+module FloatingPointNumbers
+
+  use ieee_float.RoundingMode
+  use ieee_float.Float64
+
+  let circle_area (radius : t) : t =
+    let pi = (3.141592653589793 : t) in
+    mul RNE (mul RNE pi radius) radius
+
+  let verify () : unit =
+    let area = circle_area (2.5 : t) in
+    let pos_inf = div RNE (1.0 : t) (0.0 : t) in
+    let not_a_num = div RNE (0.0 : t) (0.0 : t) in
+    assert { t'isFinite area };
+    assert { is_infinite pos_inf };
+    assert { is_nan not_a_num }
+
+end

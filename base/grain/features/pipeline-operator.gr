@@ -1,0 +1,21 @@
+module Pipeline
+
+from "array" include Array
+from "char" include Char
+from "string" include String
+
+let capitalizeWord = (word: String) => {
+  let first = Char.toString(Char.Ascii.toUppercase(String.charAt(0, word)))
+  first ++ String.slice(1, word)
+}
+
+provide let normalizeName = (raw: String) => {
+  raw
+    |> String.trim
+    |> (trimmed => String.split(" ", trimmed))
+    |> (parts => Array.filter(word => String.length(word) > 0, parts))
+    |> (words => Array.map(capitalizeWord, words))
+    |> (words => Array.join(" ", words))
+}
+
+assert normalizeName(" ada lovelace ") == "Ada Lovelace"

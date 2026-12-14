@@ -1,0 +1,19 @@
+import std.stdio (Stdout)
+
+fn pub http_label(code: Int) -> String {
+  match code {
+    case 200 -> 'ok'
+    case 404 -> 'not_found'
+    case 500 -> 'server_error'
+    case _ -> 'other'
+  }
+}
+
+class async Main {
+  fn async main {
+    let out = Stdout.new
+    out.print(http_label(200))
+    out.print(http_label(404))
+    out.print(http_label(418))
+  }
+}

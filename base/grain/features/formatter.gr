@@ -1,0 +1,8 @@
+module Formatter
+
+// Canonical style emitted deterministically by: grain format formatter.gr
+provide let greet = (name: String) => {
+  "Hello, " ++ name ++ "!"
+}
+
+assert greet("Ada") == "Hello, Ada!"

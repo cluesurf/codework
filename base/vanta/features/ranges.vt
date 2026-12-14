@@ -1,0 +1,6 @@
+fn sum_even_range(start: int, stop: int, step: int) -> int {
+    let values = [n for n in start..=stop if (n - start) % step == 0]
+    return values.sum()
+}
+
+print(sum_even_range(2, 10, 2))

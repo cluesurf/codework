@@ -1,0 +1,14 @@
+module PureFunctions
+
+  use int.Int
+
+  (* Logic/program functions declared with let function are guaranteed pure:
+     mutable references, exceptions, and I/O are statically forbidden inside. *)
+  let function square_sum (a b : int) : int
+    ensures { result = a * a + b * b }
+  = a * a + b * b
+
+  lemma square_sum_3_4 :
+    square_sum 3 4 = 25
+
+end

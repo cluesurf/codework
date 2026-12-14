@@ -1,0 +1,43 @@
+-- VDM++ logic uses LPF (Logic of Partial Functions: true, false, undefined).
+class ThreeValuedLogic
+
+types
+
+  public TriBool = <TRUE> | <FALSE> | <UNKNOWN>;
+  public Row ::
+    name : seq of char
+    bonus : [int];
+
+functions
+
+  public static NullableEqual: [int] * [int] -> TriBool
+  NullableEqual(left, right) ==
+    if left = nil or right = nil then <UNKNOWN>
+    elseif left = right then <TRUE>
+    else <FALSE>;
+
+  public static TriAnd: TriBool * TriBool -> TriBool
+  TriAnd(left, right) ==
+    if left = <FALSE> or right = <FALSE> then <FALSE>
+    elseif left = <TRUE> and right = <TRUE> then <TRUE>
+    else <UNKNOWN>;
+
+  public static TriOr: TriBool * TriBool -> TriBool
+  TriOr(left, right) ==
+    if left = <TRUE> or right = <TRUE> then <TRUE>
+    elseif left = <FALSE> and right = <FALSE> then <FALSE>
+    else <UNKNOWN>;
+
+  public static FilterBonusNotTen: seq of Row -> seq of Row
+  FilterBonusNotTen(rows) ==
+    [ rows(i) | i in set inds rows & NullableEqual(rows(i).bonus, 10) = <FALSE> ];
+
+values
+
+  public NullEqNull : TriBool = NullableEqual(nil, nil);
+  public NullAndFalse : TriBool = TriAnd(<UNKNOWN>, <FALSE>);
+  public NullOrTrue : TriBool = TriOr(<UNKNOWN>, <TRUE>);
+  public FilteredRows : seq of Row =
+    FilterBonusNotTen([mk_Row("Ada", 10), mk_Row("Ben", nil)]);
+
+end ThreeValuedLogic

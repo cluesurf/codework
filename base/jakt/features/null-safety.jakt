@@ -1,0 +1,15 @@
+function find_city(anon code: String) -> String? {
+    if code == "BKY" {
+        return "Berkeley"
+    }
+    return None
+}
+
+function city_or_unknown(anon code: String) -> String {
+    return find_city(code) ?? "unknown"
+}
+
+function main() {
+    println("{}", city_or_unknown("BKY"))
+    println("{}", city_or_unknown("ZZZ"))
+}

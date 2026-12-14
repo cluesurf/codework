@@ -1,0 +1,21 @@
+module PrefixApplication
+exports all
+definitions
+
+functions
+
+  Add: int * int -> int
+  Add(a, b) == a + b;
+
+  Mul: int * int -> int
+  Mul(a, b) == a * b;
+
+  ComputeScaled: int * int * int -> int
+  ComputeScaled(a, b, c) ==
+    Mul(Add(a, b), c);
+
+  Samples: () -> int * int
+  Samples() ==
+    mk_(ComputeScaled(3, 4, 5), ComputeScaled(2, 6, 3));
+
+end PrefixApplication

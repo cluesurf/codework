@@ -1,0 +1,18 @@
+module TaggedUnions
+
+  use real.Real
+
+  type shape =
+    | Circle real
+    | Rect real real
+
+  let function area (s : shape) : real =
+    match s with
+    | Circle radius -> 3.1415925 * radius * radius
+    | Rect width height -> width * height
+    end
+
+  lemma area_checks :
+    area (Circle 2.0) = 12.56637 /\ area (Rect 3.0 4.0) = 12.0
+
+end

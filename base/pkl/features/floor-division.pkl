@@ -1,0 +1,9 @@
+// Pkl's `~/` truncates toward zero (-7 ~/ 2 == -3), while `(a / b).floor.toInt()`
+// performs true floor division rounding toward negative infinity.
+function floorDiv(a: Int, b: Int): Int =
+  (a / b).floor.toInt()
+
+posFloor: Int = floorDiv(7, 2)    // 3
+negFloor: Int = floorDiv(-7, 2)   // -4
+bothNeg: Int = floorDiv(-7, -2)   // 3
+truncDiv: Int = -7 ~/ 2           // -3

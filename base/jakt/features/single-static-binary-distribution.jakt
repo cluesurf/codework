@@ -1,0 +1,10 @@
+// Build a statically linked executable with zero shared-library dependencies:
+// jakt --extra-cxx-flag -static -o hello single-static-binary-distribution.jakt
+// ldd ./build/hello
+function greeting() -> String {
+    return "Hello, Ada!"
+}
+
+function main() {
+    println("{}", greeting())
+}

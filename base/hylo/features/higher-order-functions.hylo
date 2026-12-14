@@ -1,0 +1,12 @@
+public fun apply_twice<Environment>(
+  _ transform: [Environment](_ value: Int) -> Int,
+  _ value: Int
+) -> Int {
+  return transform(transform(value))
+}
+
+public fun main() {
+  let added = apply_twice(fun(_ value: Int) -> Int { value + 3 }, 4)
+  let doubled = apply_twice(fun(_ value: Int) -> Int { value * 2 }, 3)
+  print("\(added) \(doubled)")
+}

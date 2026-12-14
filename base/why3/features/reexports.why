@@ -1,0 +1,20 @@
+module MathInternal
+  use int.Int
+
+  let clamp (x lo hi : int) : int =
+    if x < lo then lo
+    else if x > hi then hi
+    else x
+end
+
+module Prelude
+  use export MathInternal
+end
+
+module Main
+  use Prelude
+
+  let verify () : (int, int)
+    ensures { result = (10, 0) }
+  = (clamp 15 0 10, clamp (-2) 0 10)
+end

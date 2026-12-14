@@ -1,0 +1,7 @@
+// Conditional `if`/`else` is an expression that directly produces a value.
+function parity(value: Int): String =
+  let (label = if (value % 2 == 0) "even" else "odd")
+    label
+
+evenLabel = parity(4) // "even"
+oddLabel = parity(7)  // "odd"

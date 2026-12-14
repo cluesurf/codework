@@ -1,0 +1,11 @@
+module TailRecursion
+
+provide let rec sumTo = (n: Number, accumulator: Number) => {
+  if (n <= 0) {
+    accumulator
+  } else {
+    sumTo(n - 1, accumulator + n)
+  }
+}
+
+assert sumTo(100_000, 0) == 5_000_050_000

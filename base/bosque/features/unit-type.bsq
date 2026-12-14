@@ -1,0 +1,14 @@
+namespace Main;
+
+public function recordPing(): None {
+    return none;
+}
+
+public function verifyUnit(): Bool {
+    let done: None = recordPing();
+    return done == none;
+}
+
+public function main(): Bool {
+    return verifyUnit();
+}

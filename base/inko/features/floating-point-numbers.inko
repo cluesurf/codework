@@ -1,0 +1,16 @@
+import std.stdio (Stdout)
+
+fn pub circle_area(radius: Float) -> Float {
+  3.141592653589793 * radius * radius
+}
+
+class async Main {
+  fn async main {
+    let area = circle_area(2.5)
+    let infinity = 1.0 / 0.0
+    let not_a_number = 0.0 / 0.0
+    let out = Stdout.new
+    out.print('area=${area}')
+    out.print('inf=${infinity.infinite?} nan=${not_a_number.not_a_number?}')
+  }
+}

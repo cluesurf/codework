@@ -1,0 +1,24 @@
+module CheckedExceptions
+
+  use int.Int
+  use string.String
+
+  exception PortFormatException string
+
+  let read_port (text : string) : int
+    raises { PortFormatException _ -> true }
+  = if text = "8080" then 8080
+    else raise (PortFormatException text)
+
+  let load_port (text : string) : int =
+    try
+      read_port text
+    with
+    | PortFormatException _ -> 0
+    end
+
+  let verify () : unit =
+    assert { load_port "8080" = 8080 };
+    assert { load_port "bad" = 0 }
+
+end

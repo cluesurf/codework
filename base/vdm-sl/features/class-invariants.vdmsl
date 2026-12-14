@@ -1,0 +1,28 @@
+module Account
+exports all
+definitions
+
+state AccountState of
+  balance : int
+inv mk_AccountState(b) == b >= 0
+init a == a = mk_AccountState(10)
+end
+
+operations
+
+  Deposit: nat ==> ()
+  Deposit(n) ==
+    balance := balance + n;
+
+  Withdraw: nat ==> ()
+  Withdraw(n) ==
+    balance := balance - n
+  pre n <= balance;
+
+  CheckBalance: () ==> int
+  CheckBalance() == (
+    Withdraw(4);
+    return balance;
+  );
+
+end Account

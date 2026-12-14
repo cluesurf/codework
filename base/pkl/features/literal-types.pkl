@@ -1,0 +1,10 @@
+typealias Direction = "north" | "south" | "east" | "west"
+
+function step(direction: Direction): Pair<Int, Int> =
+  if (direction == "north") Pair(0, 1)
+  else if (direction == "south") Pair(0, -1)
+  else if (direction == "east") Pair(1, 0)
+  else Pair(-1, 0)
+
+northDelta: Pair<Int, Int> = step("north") // Pair(0, 1)
+// Passing "up" fails validation against the string literal union Direction.

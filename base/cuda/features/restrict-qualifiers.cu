@@ -1,12 +1,7 @@
 #include <cuda_runtime.h>
 #include <cstdio>
 
-__global__ void addScaled(
-    int* __restrict__ output,
-    const int* __restrict__ input,
-    int scale,
-    int length
-) {
+__global__ void addScaled(int* __restrict__ output, const int* __restrict__ input, int scale, int length) {
     int index = blockIdx.x * blockDim.x + threadIdx.x;
     if (index < length) {
         output[index] += input[index] * scale;

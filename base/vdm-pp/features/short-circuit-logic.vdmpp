@@ -1,0 +1,28 @@
+class ShortCircuitLogic
+
+instance variables
+
+  public probeCount : nat := 0;
+
+functions
+
+  public static SafeDivides: int * int -> bool
+  SafeDivides(divisor, dividend) ==
+    divisor <> 0 and (dividend mod divisor = 0);
+
+operations
+
+  public ProbeSideEffect: () ==> bool
+  ProbeSideEffect() == (
+    probeCount := probeCount + 1;
+    return true
+  );
+
+  public RunChecks: () ==> (bool * bool * nat)
+  RunChecks() == (
+    dcl zeroCheck : bool := SafeDivides(0, 10);
+    dcl orCheck : bool := true or ProbeSideEffect();
+    return mk_(zeroCheck, orCheck, probeCount)
+  );
+
+end ShortCircuitLogic

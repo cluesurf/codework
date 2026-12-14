@@ -1,0 +1,13 @@
+-- Interpret directly with VDMJ without any compile or link step:
+-- vdmj -vdmsl -e "SourceInterpretation`Main()" source-interpretation.vdmsl
+module SourceInterpretation
+exports all
+definitions
+
+functions
+
+  Main: () -> seq of char
+  Main() ==
+    "Hello, Ada!";
+
+end SourceInterpretation

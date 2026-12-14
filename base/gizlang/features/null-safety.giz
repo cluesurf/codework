@@ -1,0 +1,16 @@
+export function findCity(code: string): string | null {
+    if (code === "BKY") {
+        return "Berkeley";
+    }
+    return null;
+}
+
+export function cityOrUnknown(code: string): string {
+    const city = findCity(code);
+    return city !== null ? city : "unknown";
+}
+
+function main(): void {
+    console.log(cityOrUnknown("BKY"));
+    console.log(cityOrUnknown("ZZZ"));
+}

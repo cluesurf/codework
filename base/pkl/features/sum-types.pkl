@@ -1,0 +1,17 @@
+class Circle {
+  radius: Float
+}
+
+class Rectangle {
+  width: Float
+  height: Float
+}
+
+typealias Shape = Circle | Rectangle
+
+function area(shape: Shape): Float =
+  if (shape is Circle) 3.141592653589793 * shape.radius * shape.radius
+  else let (rect = shape as Rectangle) rect.width * rect.height
+
+circleArea: Float = area(new Circle { radius = 2.0 })               // 12.566370614359172
+rectArea: Float = area(new Rectangle { width = 3.0; height = 4.0 }) // 12.0

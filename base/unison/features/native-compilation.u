@@ -1,0 +1,6 @@
+-- Compile into a standalone native executable via UCM's native backend:
+--   ucm> compile.native main hello
+--   ./hello
+main : '{IO, Exception} ()
+main = do
+  printLine "Hello, Ada!"

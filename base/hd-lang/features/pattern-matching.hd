@@ -1,0 +1,10 @@
+pub fn classify_score(score: i32) -> string:
+    match score:
+        100 => return "perfect"
+        80..=99 => return "strong"
+        60..=79 => return "passing"
+        _ => return "retry"
+
+pub fn main() -> void $ Console:
+    for value in [100, 88, 65, 42]:
+        println("$value -> ${classify_score(value)}")

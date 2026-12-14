@@ -1,0 +1,13 @@
+// Evaluation is deterministic and hermetic: ambient network or filesystem reads
+// are denied unless explicitly allowlisted via `--allowed-resources`.
+class ServiceConfig {
+  host: String
+  port: UInt16
+  workers: Int(this > 0)
+}
+
+serviceConfig: ServiceConfig = new {
+  host = "api.local"
+  port = 8080
+  workers = 4
+}

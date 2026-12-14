@@ -1,0 +1,19 @@
+class IndexTracker {
+    public call_counter: usize = 0
+
+    public function get_index(mut this) -> usize {
+        .call_counter += 1
+        return 1
+    }
+}
+
+function bump_slot(mut counts: [i64], mut tracker: IndexTracker) {
+    counts[tracker.get_index()] += 5
+}
+
+function main() {
+    mut counts = [10, 20]
+    mut tracker = IndexTracker()
+    bump_slot(counts, tracker)
+    println("[{}, {}] calls={}", counts[0], counts[1], tracker.call_counter)
+}

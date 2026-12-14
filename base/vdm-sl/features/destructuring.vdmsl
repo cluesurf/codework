@@ -1,0 +1,21 @@
+module Destructuring
+exports all
+definitions
+
+types
+
+  Point ::
+    x : int
+    y : int;
+
+functions
+
+  UnpackValues: () -> int * int * seq of char * int
+  UnpackValues() ==
+    let
+      mk_Point(x, y) = mk_Point(3, 4),
+      mk_(name, score) = mk_("Ada", 42)
+    in
+      mk_(x, y, name, score);
+
+end Destructuring

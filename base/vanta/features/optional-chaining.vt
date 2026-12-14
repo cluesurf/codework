@@ -1,0 +1,18 @@
+struct Profile {
+    city: string,
+}
+
+struct User {
+    profile: Profile?,
+}
+
+fn city_of(user: User?) -> string {
+    return user?.profile?.city ?? "unknown"
+}
+
+let populated = User(profile: some(Profile(city: "Berkeley")))
+let empty = User(profile: none)
+
+print(city_of(some(populated)))
+print(city_of(some(empty)))
+print(city_of(none))

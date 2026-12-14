@@ -1,0 +1,8 @@
+public fun copy_range(from start_index: Int, to end_index: Int) -> Int {
+  return end_index - start_index
+}
+
+public fun main() {
+  print(copy_range(from: 3, to: 10))
+  print(copy_range(from: 0, to: 4))
+}

@@ -1,0 +1,14 @@
+namespace Main;
+
+public function firstOrDefault<T>(items: List<T>, fallback: T): T {
+    if (items.empty()) {
+        return fallback;
+    }
+    return items.front();
+}
+
+public function main(): [Int, String] {
+    let firstNumber = firstOrDefault<Int>(List<Int>{10i, 20i}, 0i);
+    let firstText = firstOrDefault<String>(List<String>{}, "none");
+    return [firstNumber, firstText];
+}

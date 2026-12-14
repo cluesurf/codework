@@ -1,0 +1,20 @@
+public type Point: Copyable, Equatable, Hashable {
+  public var x: Int
+  public var y: Int
+  public memberwise init
+
+  public fun with_y(_ new_y: Int) -> Point {
+    return Point(x: x, y: new_y)
+  }
+
+  public fun description() -> String {
+    return "Point(\(x), \(y))"
+  }
+}
+
+public fun main() {
+  let origin = Point(x: 3, y: 4)
+  let same = origin == Point(x: 3, y: 4)
+  let moved = origin.with_y(9)
+  print("\(same) \(moved.description())")
+}

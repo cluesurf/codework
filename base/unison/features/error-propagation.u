@@ -1,0 +1,23 @@
+ability Throw e where
+  throw : e -> a
+
+parsePort : Text ->{Throw Text} Nat
+parsePort raw =
+  match Nat.fromText raw with
+    Some port | port >= 1 && port <= 65535 -> port
+    _ -> Throw.throw "invalid port"
+
+checkPrivileged : Nat ->{Throw Text} Nat
+checkPrivileged port =
+  if port < 1024 then Throw.throw "privileged port"
+  else port
+
+openPort : Text -> Either Text Nat
+openPort raw =
+  toEither = cases
+    { value } -> Right value
+    { Throw.throw err -> _ } -> Left err
+  handle checkPrivileged (parsePort raw) with toEither
+
+samples : (Either Text Nat, Either Text Nat)
+samples = (openPort "8080", openPort "80")

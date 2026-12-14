@@ -1,0 +1,9 @@
+# Incremental query build: `hd build` caches module_a syntax/type queries
+# and recompiles only invalidated queries in module_b when its body edits.
+use pkg.module_a.{base_offset}
+
+pub fn adjusted_value(input: i64) -> i64:
+    return base_offset() + input * 2
+
+pub fn main() -> void $ Console:
+    println("${adjusted_value(5)}")

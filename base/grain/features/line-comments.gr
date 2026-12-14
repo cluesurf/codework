@@ -1,0 +1,9 @@
+module LineComments
+
+// Computes twice the input value.
+provide let doubleValue = (n: Number) => {
+  2 * n // Multiply the input by 2 before returning
+}
+
+assert doubleValue(6) == 12
+assert doubleValue(-3) == -6

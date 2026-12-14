@@ -1,0 +1,13 @@
+import std.stdio (Stdout)
+
+fn pub apply_twice(transform: fn (Int) -> Int, value: Int) -> Int {
+  transform.call(transform.call(value))
+}
+
+class async Main {
+  fn async main {
+    let out = Stdout.new
+    out.print('${apply_twice(fn (x) { x + 3 }, 4)}')
+    out.print('${apply_twice(fn (x) { x * 2 }, 3)}')
+  }
+}

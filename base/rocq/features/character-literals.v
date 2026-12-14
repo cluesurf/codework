@@ -1,4 +1,5 @@
-From Coq Require Import Ascii Byte String.
+From Coq Require Import Ascii Byte List String.
+Import ListNotations.
 Open Scope char_scope.
 
 Definition letter : ascii := "A".

@@ -1,0 +1,7 @@
+fn resolve_timeout(setting: int?) -> int {
+    return setting ?? 30
+}
+
+print(resolve_timeout(none))
+print(resolve_timeout(0))
+print(resolve_timeout(10))

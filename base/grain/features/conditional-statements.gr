@@ -1,0 +1,23 @@
+module ConditionalStatements
+
+from "list" include List
+
+provide record Log {
+  mut entries: List<String>,
+}
+
+provide let recordSign = (n: Number, log: Log) => {
+  if (n > 0) {
+    log.entries = List.append(log.entries, ["pos"])
+  } else if (n == 0) {
+    log.entries = List.append(log.entries, ["zero"])
+  } else {
+    log.entries = List.append(log.entries, ["neg"])
+  }
+}
+
+let log: Log = { entries: [] }
+recordSign(4, log)
+recordSign(0, log)
+recordSign(-9, log)
+assert log.entries == ["pos", "zero", "neg"]

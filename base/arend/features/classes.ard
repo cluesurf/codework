@@ -1,0 +1,16 @@
+\class BankAccount {
+  | owner : String
+  | balance : Nat
+  \func deposit (amount : Nat) : BankAccount =>
+    \new BankAccount {
+      | owner => owner
+      | balance => balance Nat.+ amount
+    }
+}
+
+\func alice : BankAccount => \new BankAccount { | owner => "Alice" | balance => 100 }
+\func bob : BankAccount => \new BankAccount { | owner => "Bob" | balance => 20 }
+\func aliceAfter : BankAccount => alice.deposit 50
+
+\func checkAlice : aliceAfter.balance = 150 => idp
+\func checkBob : bob.balance = 20 => idp

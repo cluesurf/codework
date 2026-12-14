@@ -1,0 +1,11 @@
+module TypeInference
+
+from "list" include List
+
+provide let sumDoubled = () => {
+  let values = [1, 2, 3]
+  let doubled = List.map(n => n * 2, values)
+  List.reduce((acc, n) => acc + n, 0, doubled)
+}
+
+assert sumDoubled() == 12

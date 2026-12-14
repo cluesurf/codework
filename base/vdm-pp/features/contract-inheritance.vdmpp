@@ -1,0 +1,34 @@
+class Queue
+
+instance variables
+
+  protected size : nat := 0;
+
+operations
+
+  public Push: int ==> ()
+  Push(item) ==
+    size := size + 1
+  pre item > 0
+  post size = size~ + 1;
+
+end Queue
+
+class ZeroQueue is subclass of Queue
+
+instance variables
+
+  private last : int := 0;
+
+operations
+
+  -- Weakens precondition to accept 0 and strengthens postcondition with `last = item`.
+  public Push: int ==> ()
+  Push(item) == (
+    size := size + 1;
+    last := item
+  )
+  pre item >= 0
+  post size = size~ + 1 and last = item;
+
+end ZeroQueue

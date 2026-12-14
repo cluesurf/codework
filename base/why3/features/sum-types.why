@@ -1,0 +1,21 @@
+module SumTypes
+
+  use real.Real
+
+  type shape =
+    | Circle real
+    | Rectangle real real
+
+  let function area (s : shape) : real =
+    match s with
+    | Circle radius -> 3.1415925 * radius * radius
+    | Rectangle width height -> width * height
+    end
+
+  lemma rectangle_area :
+    area (Rectangle 3.0 4.0) = 12.0
+
+  lemma circle_area :
+    area (Circle 2.0) = 12.56637
+
+end

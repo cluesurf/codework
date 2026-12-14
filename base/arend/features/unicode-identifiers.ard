@@ -1,0 +1,10 @@
+-- Exact fixed-point representation scaled by 100000 (pi = 3.14159).
+\func π : Nat => 314159
+
+\func circleArea (radius : Nat) : Nat =>
+  \let δ => radius Nat.* radius
+  \in π Nat.* δ
+
+-- 1256636 represents 12.56636; 314159 represents 3.14159.
+\func checkRadiusTwo : circleArea 2 = 1256636 => idp
+\func checkRadiusOne : circleArea 1 = 314159 => idp

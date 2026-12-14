@@ -1,0 +1,11 @@
+\data Bool | true | false
+
+\func divides (a b : Nat) : Bool =>
+  \case Nat.mod b a \with {
+    | 0 => true
+    | suc _ => false
+  }
+
+-- Backticks place any binary function in infix position.
+\func checkDivides : 3 `divides` 12 = true => idp
+\func checkNotDivides : 5 `divides` 12 = false => idp

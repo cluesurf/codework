@@ -1,0 +1,11 @@
+export function readSharedScore(): i64 {
+    let score: i64 = 10;
+    const refA: Ref<i64> = Ref.borrow(score);
+    const refB: Ref<i64> = Ref.borrow(score);
+    // Assigning `score = 20` while `refA` or `refB` is live fails borrow checking.
+    return refA.value + refB.value;
+}
+
+function main(): void {
+    console.log(readSharedScore());
+}

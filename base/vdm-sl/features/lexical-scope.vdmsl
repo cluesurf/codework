@@ -1,0 +1,20 @@
+module LexicalScope
+exports all
+definitions
+
+values
+
+  Base: int = 10;
+
+functions
+
+  AddBase: int -> int
+  AddBase(x) ==
+    x + Base;
+
+  Caller: () -> int
+  Caller() ==
+    let Base = 100 in
+      if Base > 0 then AddBase(5) else 0;
+
+end LexicalScope

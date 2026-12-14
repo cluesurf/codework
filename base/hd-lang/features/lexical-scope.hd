@@ -1,0 +1,11 @@
+base: i64 = 10
+
+pub fn add_base(x: i64) -> i64:
+    return x + base
+
+pub fn call_with_shadow() -> i64:
+    base := 100
+    return add_base(5)
+
+pub fn main() -> void $ Console:
+    println("${call_with_shadow()}")

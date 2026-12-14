@@ -1,0 +1,13 @@
+fn parse_port(raw: string) -> Result[i64, string]:
+    match raw.parse_i64():
+        Ok(port) => return Ok(port)
+        Err(_) => return Err("invalid port")
+
+pub fn sum_ports(first: string, second: string) -> Result[i64, string]:
+    left := parse_port(first)?
+    right := parse_port(second)?
+    return Ok(left + right)
+
+pub fn main() -> void $ Console:
+    println("${sum_ports("8000", "80")}")
+    println("${sum_ports("bad", "80")}")

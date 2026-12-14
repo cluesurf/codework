@@ -1,0 +1,7 @@
+pub fn inspect_primes() -> (usize, i64, i64):
+    primes := [2, 3, 5, 7, 11]
+    return (primes.len(), primes[0], primes[primes.len() - 1])
+
+pub fn main() -> void $ Console:
+    (count, first, last) := inspect_primes()
+    println("($count, $first, $last)")

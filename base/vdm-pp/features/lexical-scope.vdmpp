@@ -1,0 +1,22 @@
+class LexicalScope
+
+values
+
+  private base : int = 10;
+
+functions
+
+  public static AddBase: int -> int
+  AddBase(value) ==
+    value + base;
+
+  public static CallWithShadowedLocal: () -> int
+  CallWithShadowedLocal() ==
+    let base = 100 in
+      AddBase(5);
+
+values
+
+  public LexicalResult : int = CallWithShadowedLocal();
+
+end LexicalScope

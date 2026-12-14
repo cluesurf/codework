@@ -1,0 +1,15 @@
+# Module `math` lives in src/math.inko; its nested submodule `math.test`
+# lives in src/math/test.inko and runs independently via `inko test`.
+import std.test (Tests)
+
+fn pub square(value: Int) -> Int {
+  value * value
+}
+
+# In src/math/test.inko (submodule `math.test`):
+# import math (square)
+fn pub tests(t: mut Tests) {
+  t.test('square multiplies an integer by itself', fn (t) {
+    t.equal(square(5), 25)
+  })
+}

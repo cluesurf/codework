@@ -1,0 +1,11 @@
+import std.stdio (Stdout)
+
+fn extern abs(value: Int32) -> Int32
+
+class async Main {
+  fn async main {
+    let first = abs(-42 as Int32) as Int
+    let second = abs(17 as Int32) as Int
+    Stdout.new.print('${first} ${second}')
+  }
+}

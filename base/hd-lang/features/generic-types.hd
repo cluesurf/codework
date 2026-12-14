@@ -1,0 +1,10 @@
+pub fn first_or_default[T](items: &List[T], fallback: T) -> T:
+    if items.len() == 0:
+        return fallback
+    return items[0]
+
+pub fn main() -> void $ Console:
+    numbers := [10, 20]
+    empty: List[string] = []
+    println("${first_or_default(&numbers, 0)}")
+    println(first_or_default(&empty, "none"))

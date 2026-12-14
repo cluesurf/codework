@@ -1,0 +1,9 @@
+module BlankDiscard
+
+provide let secondValue = (pair: (a, b)) => {
+  let (_, second) = pair
+  second
+}
+
+assert secondValue((10, 42)) == 42
+assert secondValue(("skip", "keep")) == "keep"

@@ -1,0 +1,26 @@
+module RecursiveTypes
+exports all
+definitions
+
+types
+
+  Cons ::
+    head : int
+    tail : IntList;
+
+  IntList = <EMPTY> | Cons;
+
+functions
+
+  SumList: IntList -> int
+  SumList(items) ==
+    cases items:
+      <EMPTY> -> 0,
+      mk_Cons(h, t) -> h + SumList(t)
+    end;
+
+  Samples: () -> int * int
+  Samples() ==
+    mk_(SumList(mk_Cons(1, mk_Cons(2, mk_Cons(3, <EMPTY>)))), SumList(<EMPTY>));
+
+end RecursiveTypes

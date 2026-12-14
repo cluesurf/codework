@@ -1,0 +1,20 @@
+module InfixApplication
+
+  use int.Int
+  use int.EuclideanDivision
+
+  let divides (a b : int) : bool
+    requires { a <> 0 }
+    ensures  { result <-> mod b a = 0 }
+  = mod b a = 0
+
+  let ( /? ) (a b : int) : bool
+    requires { a <> 0 }
+    ensures  { result <-> mod b a = 0 }
+  = divides a b
+
+  let verify () : unit =
+    assert { 3 /? 12 };
+    assert { not (5 /? 12) }
+
+end

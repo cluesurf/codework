@@ -1,0 +1,8 @@
+function makeAdder(step: Int): (Int) -> Int =
+  (value) -> value + step
+
+addFive: (Int) -> Int = makeAdder(5)
+addTen: (Int) -> Int = makeAdder(10)
+
+twelve: Int = addFive.apply(7)  // 12
+thirteen: Int = addTen.apply(3) // 13

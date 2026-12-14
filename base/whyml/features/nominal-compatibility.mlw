@@ -1,0 +1,24 @@
+module NominalCompatibility
+
+  use int.Int
+  use string.String
+
+  scope Account
+    type account = { id : int }
+  end
+
+  scope Customer
+    type customer = { id : int }
+  end
+
+  let close_account (acc : Account.account) : string =
+    concat "closed-" (from_int acc.Account.id)
+
+  let verify () : string =
+    let acc = { Account.id = 1 } in
+    let closed = close_account acc in
+    (* [close_account { Customer.id = 1 }] is a compile-time type error. *)
+    assert { closed = "closed-1" };
+    closed
+
+end

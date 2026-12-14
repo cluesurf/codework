@@ -1,0 +1,20 @@
+module FixedWidthIntegers
+
+  use int.Int
+  use mach.int.Int64 as I64
+
+  type int8 = < range -128 127 >
+  type uint16 = < range 0 65535 >
+
+  let verify () : (int, int, int) =
+    let small : int8 = (127 : int8) in
+    let port : uint16 = (65535 : uint16) in
+    let counter : I64.int64 = I64.of_int 1000000000000 in
+    let bytes_int8 = 1 in
+    let bytes_uint16 = 2 in
+    let bytes_int64 = 8 in
+    assert { int8'int small = 127 /\ uint16'int port = 65535 };
+    assert { I64.to_int counter = 1000000000000 };
+    (bytes_int8, bytes_uint16, bytes_int64)
+
+end

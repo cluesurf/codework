@@ -1,0 +1,22 @@
+\data List (A : \Type)
+  | nil
+  | \infixr 5 :: A (List A)
+
+-- Existential wrapper hides each concrete Carrier type behind a uniform Renderable record.
+\record Renderable {
+  | Carrier : \Type
+  | item : Carrier
+  | render : Carrier -> String
+}
+
+\func pack {A : \Type} (value : A) (fn : A -> String) : Renderable =>
+  \new Renderable { | Carrier => A | item => value | render => fn }
+
+\func renderAll (nodes : List Renderable) : List String \elim nodes
+  | nil => nil
+  | :: node rest => node.render node.item :: renderAll rest
+
+\func items : List Renderable =>
+  pack "hi" (\lam s => s) :: pack 9 (\lam _ => "9") :: nil
+
+\func checkRender : renderAll items = "hi" :: "9" :: nil => idp

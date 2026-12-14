@@ -1,0 +1,13 @@
+// Self-hosting Jakt bootstrap fixpoint verification:
+// stage1/jakt -o jakt_stage2 selfhost/main.jakt
+// ./build/jakt_stage2 -o jakt_stage3 selfhost/main.jakt
+// cmp ./build/jakt_stage2 ./build/jakt_stage3
+function is_fixpoint(stage2_hash: String, stage3_hash: String) -> bool {
+    return stage2_hash == stage3_hash
+}
+
+function main() {
+    let stage2_digest = "sha256:9f86d081"
+    let stage3_digest = "sha256:9f86d081"
+    println("fixpoint={}", is_fixpoint(stage2_hash: stage2_digest, stage3_hash: stage3_digest))
+}

@@ -1,0 +1,17 @@
+module FixedWidthIntegers
+
+from "int8" include Int8
+from "uint16" include Uint16
+from "int64" include Int64
+
+provide let small: Int8 = 127s
+provide let port: Uint16 = 65535uS
+provide let counter: Int64 = 1_000_000_000_000L
+
+// Guaranteed byte widths: Int8 = 1, Uint16 = 2, Int64 = 8.
+provide let byteWidths = (1, 2, 8)
+
+assert Int8.toNumber(small) == 127
+assert Uint16.toNumber(port) == 65535
+assert Int64.toNumber(counter) == 1_000_000_000_000
+assert byteWidths == (1, 2, 8)

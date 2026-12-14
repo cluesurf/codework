@@ -1,0 +1,10 @@
+public fun consume(_ text: sink String) -> Int {
+  return text.utf8().count()
+}
+
+public fun main() {
+  let owned_text = "hello"
+  let length = consume(owned_text)
+  // Reading owned_text after sinking its ownership fails static initialization checking.
+  print(length)
+}

@@ -1,0 +1,28 @@
+import std.stdio (Stdout)
+import std.sync (Channel)
+
+class async Worker {
+  let @items: Array[Int]
+
+  fn async push_item(tag: String, value: Int) {
+    let _ = tag
+    @items.push(value)
+  }
+
+  fn async drain(reply: Channel[Int]) {
+    for item in @items.iter { reply.send(item) }
+  }
+}
+
+class async Main {
+  fn async main {
+    let worker = Worker(items: [])
+    let reply: Channel[Int] = Channel.new(3)
+    worker.push_item('first', 1)
+    worker.push_item('second', 2)
+    worker.push_item('third', 3)
+    worker.drain(reply)
+    let ordered = [reply.receive, reply.receive, reply.receive]
+    Stdout.new.print('[${ordered.get(0).or_panic}, ${ordered.get(1).or_panic}, ${ordered.get(2).or_panic}]')
+  }
+}

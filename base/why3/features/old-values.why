@@ -1,0 +1,20 @@
+module OldValues
+
+  use int.Int
+
+  type counter = {
+    mutable value : int;
+  }
+
+  let bump (c : counter) (delta : int) : unit
+    writes  { c.value }
+    ensures { c.value = old c.value + delta }
+  = c.value <- c.value + delta
+
+  let verify () : int
+    ensures { result = 13 }
+  = let c = { value = 10 } in
+    bump c 3;
+    c.value
+
+end

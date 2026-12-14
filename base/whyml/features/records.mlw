@@ -1,0 +1,20 @@
+module Records
+
+  use int.Int
+  use string.String
+
+  type book = {
+    title : string;
+    pages : int;
+  }
+
+  let format_book (b : book) : string =
+    concat b.title (concat " (" (concat (from_int b.pages) " pages)"))
+
+  let verify () : string =
+    let sicp = { title = "SICP"; pages = 657 } in
+    let summary = format_book sicp in
+    assert { summary = "SICP (657 pages)" };
+    summary
+
+end

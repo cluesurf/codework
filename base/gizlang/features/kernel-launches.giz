@@ -1,0 +1,16 @@
+import * as Gpu from "gizlang/gpu";
+
+@kernel
+export function scaleArray(data: mut Vec<f64>, factor: f64): void {
+    const index: i64 = Gpu.globalId();
+    if (index < data.length) {
+        data[index] *= factor;
+    }
+}
+
+function main(): void {
+    let values: Vec<f64> = [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0];
+    Gpu.launch(scaleArray, { grid: 2, block: 4 }, values, 3.0);
+    console.log(values[0]);
+    console.log(values[7]);
+}

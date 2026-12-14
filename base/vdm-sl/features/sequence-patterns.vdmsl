@@ -1,0 +1,19 @@
+module SequencePatterns
+exports all
+definitions
+
+functions
+
+  EndsSum: seq of int -> int
+  EndsSum(xs) ==
+    cases xs:
+      [] -> 0,
+      [only] -> only,
+      [first] ^ - ^ [last] -> first + last
+    end;
+
+  Samples: () -> seq of int
+  Samples() ==
+    [EndsSum([10, 20, 30, 5]), EndsSum([9]), EndsSum([])];
+
+end SequencePatterns

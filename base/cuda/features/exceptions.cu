@@ -2,12 +2,10 @@
 #include <stdexcept>
 #include <string>
 
-// Host code uses C++ exceptions; device kernels use status-code out-parameters.
+// Host code supports C++ exceptions; device kernels use status out-parameters.
 int parsePositive(const std::string& text) {
     int value = std::stoi(text);
-    if (value <= 0) {
-        throw std::invalid_argument("must be positive");
-    }
+    if (value <= 0) throw std::invalid_argument("must be positive");
     return value;
 }
 

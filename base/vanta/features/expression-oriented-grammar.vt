@@ -1,0 +1,11 @@
+fn parity(value: int) -> string {
+    let label = if value % 2 == 0 {
+        "even"
+    } else {
+        "odd"
+    }
+    return label
+}
+
+print(parity(4))
+print(parity(7))

@@ -1,0 +1,19 @@
+import std.stdio (Stdout)
+
+fn pub total_chars(words: ref Array[String]) -> Int {
+  let mut total = 0
+  for word in words.iter {
+    total += word.size
+  }
+  total
+}
+
+class async Main {
+  fn async main {
+    let words = ['ant', 'bear', 'cat']
+    let empty: Array[String] = []
+    let out = Stdout.new
+    out.print('${total_chars(words)}')
+    out.print('${total_chars(empty)}')
+  }
+}

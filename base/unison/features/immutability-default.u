@@ -1,0 +1,12 @@
+base : Nat
+base = 10
+
+next : Nat
+next = base + 5
+
+counted : (Nat, Nat, Nat)
+counted = Scope.run do
+  counter = Scope.ref 0
+  Ref.write counter (Ref.read counter + 1)
+  Ref.write counter (Ref.read counter + 1)
+  (base, next, Ref.read counter)

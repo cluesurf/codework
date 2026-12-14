@@ -1,0 +1,22 @@
+import std.stdio (Stdout)
+import std.sync (Channel)
+
+class async Reader {
+  fn async sum(values: uni Array[Int], reply: Channel[Int]) {
+    let mut total = 0
+    for value in values.iter {
+      total += value
+    }
+    reply.send(total)
+  }
+}
+
+class async Main {
+  fn async main {
+    let reply: Channel[Int] = Channel.new(2)
+    Reader().sum(recover [2, 4, 6], reply)
+    Reader().sum(recover [2, 4, 6], reply)
+    # Passing an unsynchronized `mut` reference to Reader fails at compile time.
+    Stdout.new.print('[${reply.receive}, ${reply.receive}]')
+  }
+}

@@ -1,0 +1,7 @@
+function main() {
+    let binary = 0b101010
+    let octal = 0o52
+    let hexadecimal = 0x2A
+    let all_equal = binary == 42 and octal == 42 and hexadecimal == 42
+    println("{} {} {} {}", binary, octal, hexadecimal, all_equal)
+}

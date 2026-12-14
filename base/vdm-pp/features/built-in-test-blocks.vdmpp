@@ -1,0 +1,22 @@
+-- VDM++ pairs combinatorial `traces` blocks with the official VDMUnit test library.
+class BuiltInTestBlocks
+
+functions
+
+  public static Add: int * int -> int
+  Add(left, right) ==
+    left + right;
+
+operations
+
+  public CheckAdd: int * int * int ==> bool
+  CheckAdd(left, right, expected) ==
+    return Add(left, right) = expected;
+
+traces
+
+  AddsIntegersTrace:
+    let left = 2, right = 3 in
+      CheckAdd(left, right, 5);
+
+end BuiltInTestBlocks

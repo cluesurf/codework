@@ -1,0 +1,10 @@
+export function appendValue(list: mut Vec<i64>, value: i64): void {
+    list.push(value);
+}
+
+function main(): void {
+    let items: Vec<i64> = [1, 2];
+    appendValue(items, 9);
+    // Static exclusivity forbids passing a second mutable alias to `items` at once.
+    console.log(`${items[0]}, ${items[1]}, ${items[2]}`);
+}

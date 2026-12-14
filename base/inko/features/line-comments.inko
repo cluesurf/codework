@@ -1,0 +1,14 @@
+import std.stdio (Stdout)
+
+# Doubles an integer and returns the scaled result.
+fn pub double_value(number: Int) -> Int {
+  number * 2 # Multiply the input by 2
+}
+
+class async Main {
+  fn async main {
+    let out = Stdout.new
+    out.print('${double_value(6)}')
+    out.print('${double_value(-3)}')
+  }
+}

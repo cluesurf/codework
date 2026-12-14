@@ -1,0 +1,26 @@
+module MathInternal
+exports functions Clamp: int * int * int -> int
+definitions
+functions
+  Clamp: int * int * int -> int
+  Clamp(x, low, high) ==
+    if x < low then low elseif x > high then high else x;
+end MathInternal
+
+module Prelude
+imports from MathInternal functions Clamp: int * int * int -> int renamed InternalClamp
+exports functions Clamp: int * int * int -> int
+definitions
+functions
+  Clamp: int * int * int -> int
+  Clamp(x, low, high) == InternalClamp(x, low, high);
+end Prelude
+
+module Main
+imports from Prelude functions Clamp: int * int * int -> int
+exports all
+definitions
+functions
+  Samples: () -> int * int
+  Samples() == mk_(Prelude`Clamp(15, 0, 10), Prelude`Clamp(-2, 0, 10));
+end Main

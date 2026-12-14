@@ -1,0 +1,27 @@
+namespace Main;
+
+// Bosque's SMT-backed symbolic checker explores finite bounds up to 4 nodes
+// to produce a concrete counterexample whenever an edge cycle can reach itself.
+public entity DirectedGraph {
+    field next: List<Nat>;
+
+    invariant $next.size() <= 4n;
+}
+
+recursive function reachesSelf(next: List<Nat>, start: Nat, current: Nat, steps: Nat): Bool {
+    if (steps == 0n) {
+        return false;
+    }
+    let target = next.get(current);
+    if (target == start) {
+        return true;
+    }
+    return reachesSelf[recursive](next, start, target, steps - 1n);
+}
+
+public function checkAcyclic(graph: DirectedGraph): Bool {
+    let nodes = List<Nat>::range(0n, graph.next.size());
+    let hasCycle = nodes.someOf(fn(n) => reachesSelf[recursive](graph.next, n, n, 4n));
+    assert !hasCycle;
+    return !hasCycle;
+}

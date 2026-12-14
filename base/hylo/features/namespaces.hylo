@@ -1,0 +1,24 @@
+fun join_with(_ fields: Array<String>, _ separator: String) -> String {
+  var result = ""
+  var index = 0
+  while index < fields.count() {
+    if index > 0 { &result = "\(result)\(separator)" }
+    &result = "\(result)\(fields[index])"
+    &index += 1
+  }
+  return result
+}
+
+public namespace csv {
+  public fun format(_ fields: Array<String>) -> String { join_with(fields, ",") }
+}
+
+public namespace tsv {
+  public fun format(_ fields: Array<String>) -> String { join_with(fields, "\t") }
+}
+
+public fun main() {
+  let row = ["a", "b"]
+  print(csv.format(row))
+  print(tsv.format(row))
+}

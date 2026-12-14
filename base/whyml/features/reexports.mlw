@@ -1,0 +1,21 @@
+module MathInternal
+  use int.Int
+
+  let clamp (x lo hi : int) : int
+    requires { lo <= hi }
+    ensures  { lo <= result <= hi }
+  = if x < lo then lo else if x > hi then hi else x
+end
+
+module Prelude
+  use export MathInternal
+end
+
+module Main
+  use int.Int
+  use Prelude as P
+
+  let main () : unit =
+    assert { P.clamp 15 0 10 = 10 };
+    assert { P.clamp (-2) 0 10 = 0 }
+end

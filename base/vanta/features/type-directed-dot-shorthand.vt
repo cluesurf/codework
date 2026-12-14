@@ -1,0 +1,15 @@
+enum Status {
+    ready,
+    paused,
+    failed,
+}
+
+fn describe(status: Status) -> string {
+    return match status {
+        .ready => "ready",
+        .paused => "paused",
+        .failed => "failed",
+    }
+}
+
+print(describe(.ready))

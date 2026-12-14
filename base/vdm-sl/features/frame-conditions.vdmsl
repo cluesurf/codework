@@ -1,0 +1,25 @@
+module FrameConditions
+exports all
+definitions
+
+state Pair of
+  px : int
+  qx : int
+init s == s = mk_Pair(1, 5)
+end
+
+operations
+
+  -- `ext wr px` restricts writes to `px`, preserving `qx` automatically.
+  SetX (v: int)
+  == px := v
+  ext wr px : int
+  post px = v;
+
+  VerifyDisjoint: () ==> int * int
+  VerifyDisjoint() == (
+    SetX(9);
+    return mk_(px, qx);
+  );
+
+end FrameConditions

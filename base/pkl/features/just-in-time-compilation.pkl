@@ -1,0 +1,6 @@
+// Pkl runs on the GraalVM Truffle runtime, JIT-compiling hot evaluation paths
+// such as large `IntSeq.fold` loops to native machine code during execution.
+function sumStep(n: Int): Int =
+  IntSeq(1, n).fold(0, (acc, i) -> acc + i)
+
+total: Int = sumStep(100_000) // 5000050000

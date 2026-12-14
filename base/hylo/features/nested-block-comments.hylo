@@ -1,0 +1,14 @@
+public fun active_value() -> Int {
+  /* Outer disabled computation
+     /* Inner disabled branch:
+        let obsolete = 99
+        return obsolete
+     */
+     Still inside the outer comment
+  */
+  return 42
+}
+
+public fun main() {
+  print(active_value())
+}

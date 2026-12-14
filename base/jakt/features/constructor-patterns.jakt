@@ -1,0 +1,16 @@
+enum Shape {
+    Circle(f64)
+    Rect(f64, f64)
+}
+
+function area(anon shape: Shape) -> f64 {
+    return match shape {
+        Circle(r) => 3.141592653589793 * r * r
+        Rect(w, h) => w * h
+    }
+}
+
+function main() {
+    println("{:.1}", area(Shape::Rect(3.0, 4.0)))
+    println("{:.3}", area(Shape::Circle(2.0)))
+}

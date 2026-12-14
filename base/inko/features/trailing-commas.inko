@@ -1,0 +1,21 @@
+import std.stdio (Stdout)
+
+fn pub join_two(
+  first: String,
+  second: String,
+) -> String {
+  '${first}-${second}'
+}
+
+class async Main {
+  fn async main {
+    let colors = [
+      'red',
+      'green',
+      'blue',
+    ]
+    let out = Stdout.new
+    out.print('${colors.size}')
+    out.print(join_two('red', 'blue',))
+  }
+}

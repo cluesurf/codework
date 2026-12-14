@@ -1,0 +1,10 @@
+public fun sum_pair(_ first: Int, _ second: Int) -> Int {
+  let left = first + 1
+  let right = second + 1
+  return left + right
+}
+
+public fun main() {
+  print(sum_pair(3, 4))
+  print(sum_pair(0, 0))
+}

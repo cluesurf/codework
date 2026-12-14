@@ -1,0 +1,15 @@
+function checked_add(anon left: u8, anon right: u8) -> u8? {
+    let wide = (left as! u16) + (right as! u16)
+    if wide > 255u16 {
+        return None
+    }
+    return Some(wide as! u8)
+}
+
+function main() {
+    // Built-in u8 addition traps on overflow, while checked_add returns None instead.
+    let direct = 200u8 + 50u8
+    let ok = checked_add(200u8, 50u8)
+    let overflow = checked_add(250u8, 10u8)
+    println("direct={} ok={} overflow={}", direct, ok.has_value(), overflow.has_value())
+}

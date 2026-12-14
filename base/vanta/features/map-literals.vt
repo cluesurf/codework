@@ -1,0 +1,11 @@
+fn lookup_port(service: string) -> int? {
+    let ports = {
+        "http": 80,
+        "https": 443,
+        "ssh": 22,
+    }
+    return ports[service]
+}
+
+print(lookup_port("https"))
+print(lookup_port("ssh"))

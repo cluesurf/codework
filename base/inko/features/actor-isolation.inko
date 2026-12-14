@@ -1,0 +1,26 @@
+import std.stdio (Stdout)
+import std.sync (Channel)
+
+class async Counter {
+  let mut @value: Int
+
+  fn async increment(delta: Int) {
+    @value += delta
+  }
+
+  fn async current(reply: Channel[Int]) {
+    reply.send(@value)
+  }
+}
+
+class async Main {
+  fn async main {
+    let counter = Counter(value: 0)
+    let reply: Channel[Int] = Channel.new(1)
+    counter.increment(3)
+    counter.increment(4)
+    counter.current(reply)
+    # counter.value # Compile error: direct field access on an actor is forbidden
+    Stdout.new.print('${reply.receive}')
+  }
+}

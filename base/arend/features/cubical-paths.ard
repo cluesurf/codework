@@ -1,0 +1,10 @@
+-- Function extensionality maps interval variable i : I directly to h x @ i.
+\func funExt {A B : \Type} {f g : A -> B}
+  (h : \Pi (x : A) -> f x = g x) : f = g =>
+  path (\lam i x => h x @ i)
+
+\func leftEndpoint {A B : \Type} {f g : A -> B}
+  (h : \Pi (x : A) -> f x = g x) : funExt h @ left = f => idp
+
+\func rightEndpoint {A B : \Type} {f g : A -> B}
+  (h : \Pi (x : A) -> f x = g x) : funExt h @ right = g => idp

@@ -1,0 +1,17 @@
+theory BoundedModelFinding
+
+  (* Run with: why3 prove --check-ce -P z3 bounded-model-finding.why *)
+  type node
+
+  predicate edge (a b : node)
+
+  inductive reachable (a b : node) =
+    | ReachStep : forall a b : node. edge a b -> reachable a b
+    | ReachTrans : forall a b c : node.
+        edge a b -> reachable b c -> reachable a c
+
+  (* Without an acyclicity axiom, the SMT solver produces a finite cyclic witness. *)
+  goal acyclic :
+    forall n : node. not (reachable n n)
+
+end

@@ -1,0 +1,7 @@
+// Compile to a standalone native machine-code binary via LLVM -O3:
+// vanta build --opt native-compilation.vt -o hello && ./hello
+fn main_message() -> string {
+    return "Hello, Ada!"
+}
+
+print(main_message())

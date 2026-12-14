@@ -1,0 +1,18 @@
+class CallByValue
+
+operations
+
+  public AddTenLocally: int ==> int
+  AddTenLocally(amount) == (
+    dcl updated : int := amount + 10;
+    return updated
+  );
+
+  public RunDemo: () ==> (int * int)
+  RunDemo() == (
+    dcl price : int := 50;
+    dcl returned : int := AddTenLocally(price);
+    return mk_(returned, price)
+  );
+
+end CallByValue

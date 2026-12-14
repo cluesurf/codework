@@ -1,0 +1,25 @@
+public trait Named {
+  fun name() -> String
+}
+
+public trait Loggable: Named {
+  fun format_log() -> String
+}
+
+public extension Loggable {
+  public fun format_log() -> String {
+    return "[\(self.name())] ready"
+  }
+}
+
+public type Service: Named, Loggable {
+  public var label: String
+  public memberwise init
+  public fun name() -> String { return label }
+}
+
+// Conforming a type to Loggable without Named fails to compile.
+public fun main() {
+  let service = Service(label: "api")
+  print(service.format_log())
+}

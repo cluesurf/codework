@@ -1,0 +1,16 @@
+module CompoundAssignment
+
+provide let bumpSlot = (counts: Array<Number>, getIndex: () => Number) => {
+  counts[getIndex()] += 5
+}
+
+let counts = [> 10, 20]
+let mut callCounter = 0
+let getIndex = () => {
+  callCounter += 1
+  1
+}
+
+bumpSlot(counts, getIndex)
+assert counts == [> 10, 25]
+assert callCounter == 1

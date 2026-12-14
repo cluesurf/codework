@@ -1,0 +1,7 @@
+deriveVersion : [Nat] -> Nat -> ([Nat], [Nat])
+deriveVersion base item =
+  next = base :+ item
+  (base, next)
+
+versions : ([Nat], [Nat])
+versions = deriveVersion [1, 2, 3] 4

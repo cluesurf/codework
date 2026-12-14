@@ -1,0 +1,14 @@
+// Save as `PklProject` and build a distributable archive with `pkl project package`.
+amends "pkl:Project"
+
+package {
+  name = "hello-demo"
+  baseUri = "package://example.com/hello-demo"
+  version = "1.0.0"
+  packageZipUrl = "https://example.com/hello-demo/1.0.0.zip"
+  description = "Minimal Pkl package manifest."
+  authors {
+    "Ada Lovelace <ada@example.com>"
+  }
+  license = "Apache-2.0"
+}

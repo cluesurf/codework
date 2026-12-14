@@ -1,0 +1,19 @@
+export enum TrafficLight {
+    Red,
+    Yellow,
+    Green,
+}
+
+export function nextLight(light: TrafficLight): TrafficLight {
+    switch (light) {
+        case TrafficLight.Red: return TrafficLight.Green;
+        case TrafficLight.Green: return TrafficLight.Yellow;
+        case TrafficLight.Yellow: return TrafficLight.Red;
+    }
+}
+
+function main(): void {
+    const second = nextLight(TrafficLight.Red);
+    const third = nextLight(second);
+    console.log(`${second}, ${third}`);
+}

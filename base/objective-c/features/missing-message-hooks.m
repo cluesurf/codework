@@ -11,12 +11,14 @@
 @implementation DynamicProxy
 - (NSMethodSignature *)methodSignatureForSelector:(SEL)selector {
     NSString *name = NSStringFromSelector(selector);
-    NSUInteger argCount = [name componentsSeparatedByString:@":"].count - 1;
-    NSMutableString *types = [NSMutableString stringWithString:@"@@:"];
-    for (NSUInteger index = 0; index < argCount; index++) {
-        [types appendString:@"@"];
+    NSUInteger argumentCount = [name componentsSeparatedByString:@":"].count - 1;
+    char types[16] = "@@:";
+    NSUInteger position = 3;
+    for (NSUInteger index = 0; index < argumentCount && position < sizeof(types) - 1; index++) {
+        types[position++] = '@';
     }
-    return [NSMethodSignature signatureWithObjCTypes:types.UTF8String];
+    types[position] = '\0';
+    return [NSMethodSignature signatureWithObjCTypes:types];
 }
 - (void)forwardInvocation:(NSInvocation *)invocation {
     NSString *selectorName = [NSStringFromSelector(invocation.selector)

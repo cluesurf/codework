@@ -1,0 +1,16 @@
+module IdentityComparisons
+
+provide record Node {
+  value: Number,
+}
+
+let first: Node = { value: 1 }
+let second: Node = { value: 1 }
+let same = first
+
+provide let isSameIdentity = (left: Node, right: Node) => left is right
+
+assert first == second
+assert first == same
+assert isSameIdentity(first, same)
+assert !isSameIdentity(first, second)

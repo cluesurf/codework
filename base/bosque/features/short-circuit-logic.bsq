@@ -1,0 +1,17 @@
+namespace Main;
+
+public function safeDivides(divisor: Int, dividend: Int): Bool {
+    return divisor != 0i && (dividend % divisor == 0i);
+}
+
+function probeSideEffect(ref count: Int): Bool {
+    count = count + 1i;
+    return true;
+}
+
+public function main(): [Bool, Bool, Int] {
+    var probeCount = 0i;
+    let divides = safeDivides(0i, 10i);
+    let skipped = true || probeSideEffect(ref probeCount);
+    return [divides, skipped, probeCount];
+}

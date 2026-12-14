@@ -1,0 +1,7 @@
+lineTotal : Nat -> Nat -> Nat
+lineTotal unitPrice quantity =
+  unitPrice * quantity
+
+total : Nat
+total = lineTotal 15 3
+-- lineTotal "15" 3 fails statically with a type mismatch error.

@@ -1,0 +1,10 @@
+\data TaggedText
+  | tagged String String
+
+\func formatTag (prefix text : String) : TaggedText =>
+  tagged prefix text
+
+-- Fixing the first argument produces a specialized unary function.
+\func infoLog : String -> TaggedText => formatTag "[info] "
+
+\func checkLog : infoLog "ready" = tagged "[info] " "ready" => idp

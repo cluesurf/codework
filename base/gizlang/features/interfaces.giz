@@ -1,0 +1,18 @@
+export interface Greeter {
+    greet(name: string): string;
+}
+
+export class FriendlyGreeter {
+    greet(name: string): string {
+        return `Hello, ${name}!`;
+    }
+}
+
+export function welcome(greeter: Greeter, name: string): string {
+    return greeter.greet(name);
+}
+
+function main(): void {
+    const greeter: Greeter = new FriendlyGreeter();
+    console.log(welcome(greeter, "Ada"));
+}

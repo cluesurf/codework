@@ -1,0 +1,20 @@
+import std.stdio (Stdout)
+
+class Score {
+  let pub mut @value: Int
+}
+
+fn pub sum_shared(left: ref Score, right: ref Score) -> Int {
+  left.value + right.value
+}
+
+class async Main {
+  fn async main {
+    let score = Score(value: 10)
+    let ref_a: ref Score = score
+    let ref_b: ref Score = score
+    let total = sum_shared(ref_a, ref_b)
+    # Mutating `score` through an exclusive borrow while `ref_a` is live is disallowed.
+    Stdout.new.print('${total}')
+  }
+}

@@ -1,0 +1,18 @@
+(* Run [why3 prove --check-ce bounded-model-finding.mlw] to obtain a concrete
+   cyclic counterexample on the 4-node finite scope [0..3]. *)
+module BoundedModelFinding
+
+  use int.Int
+
+  type node = < range 0 3 >
+
+  val function next_node (n : node) : node
+
+  inductive reaches (a b : node) =
+    | Step  : forall x : node. reaches x (next_node x)
+    | Trans : forall x y z : node. reaches x y -> reaches y z -> reaches x z
+
+  (* Fails with a finite cyclic model witness on scope 4: *)
+  goal acyclic_check : forall n : node. not (reaches n n)
+
+end

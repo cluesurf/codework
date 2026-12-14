@@ -1,0 +1,10 @@
+-- UCM parses code into an AST and pretty-prints every term in canonical style
+-- automatically on `add`, `update`, `view greet`, and `edit greet`.
+greet : Text -> Text
+greet name =
+  if Text.isEmpty name then "Hello!"
+  else "Hello, " ++ name ++ "!"
+
+main : '{IO, Exception} ()
+main = do
+  printLine (greet "Ada")

@@ -1,0 +1,14 @@
+\data Nest (T : \Type)
+  | leaf T
+  | branch (Nest (\Sigma T T))
+
+-- Explicit polymorphic signature lets depth recurse at (\Sigma T T).
+\func depth {T : \Type} (tree : Nest T) : Nat \elim tree
+  | leaf _ => 0
+  | branch inner => suc (depth inner)
+
+\func nested : Nest Nat =>
+  branch (branch (leaf ((1, 2), (3, 4))))
+
+\func checkLeaf : depth (leaf 1) = 0 => idp
+\func checkNested : depth nested = 2 => idp

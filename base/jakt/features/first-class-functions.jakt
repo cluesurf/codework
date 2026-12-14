@@ -1,0 +1,15 @@
+function add_one(anon value: i64) -> i64 => value + 1
+function square(anon value: i64) -> i64 => value * value
+
+function apply_all(anon steps: [function(anon x: i64) -> i64], anon start: i64) -> i64 {
+    mut current = start
+    for step in steps {
+        current = step(current)
+    }
+    return current
+}
+
+function main() {
+    let pipeline: [function(anon x: i64) -> i64] = [add_one, square]
+    println("{}", apply_all(pipeline, 3))
+}

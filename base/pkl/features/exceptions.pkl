@@ -1,0 +1,16 @@
+import "pkl:test"
+
+function parsePositive(text: String): Int =
+  let (parsed = text.toIntOrNull())
+    if (parsed == null || parsed <= 0)
+      throw("expected positive integer, got: \(text)")
+    else
+      parsed
+
+// Runtime `throw` aborts evaluation; `pkl:test` exposes `catchOrNull` to handle it.
+function safePositive(text: String): Int =
+  if (test.catchOrNull(() -> parsePositive(text)) != null) 0
+  else parsePositive(text)
+
+valid: Int = safePositive("12")   // 12
+invalid: Int = safePositive("-4") // 0

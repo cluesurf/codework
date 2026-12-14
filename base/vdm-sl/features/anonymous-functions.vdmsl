@@ -1,0 +1,19 @@
+module AnonymousFunctions
+exports all
+definitions
+
+functions
+
+  MakeAdder: int -> (int -> int)
+  MakeAdder(step) ==
+    lambda value: int & value + step;
+
+  Samples: () -> int * int
+  Samples() ==
+    let
+      addFive = MakeAdder(5),
+      addTen = MakeAdder(10)
+    in
+      mk_(addFive(7), addTen(3));
+
+end AnonymousFunctions

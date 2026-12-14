@@ -1,0 +1,28 @@
+ability Yield a where
+  yield : a -> ()
+
+unique type Fiber a
+  = Done
+  | Suspended a (() -> Fiber a)
+
+startFiber : '{Yield a} () -> Fiber a
+startFiber comp =
+  step = cases
+    { () } -> Fiber.Done
+    { Yield.yield value -> resume } ->
+      Fiber.Suspended value do handle resume () with step
+  handle !comp with step
+
+twoStepFiber : '{Yield Text} ()
+twoStepFiber = do
+  Yield.yield "step1"
+  Yield.yield "step2"
+
+runTwoStepFiber : [Text]
+runTwoStepFiber =
+  match startFiber twoStepFiber with
+    Fiber.Suspended first next1 ->
+      match !next1 with
+        Fiber.Suspended second _ -> [first, second]
+        Fiber.Done -> [first]
+    Fiber.Done -> []

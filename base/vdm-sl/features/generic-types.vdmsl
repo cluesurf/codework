@@ -1,0 +1,18 @@
+module GenericTypes
+exports all
+definitions
+
+functions
+
+  FirstOrDefault[@T]: seq of @T * @T -> @T
+  FirstOrDefault(items, fallback) ==
+    if items = [] then fallback else hd items;
+
+  Samples: () -> int * seq of char
+  Samples() ==
+    mk_(
+      FirstOrDefault[int]([10, 20], 0),
+      FirstOrDefault[seq of char]([], "none")
+    );
+
+end GenericTypes

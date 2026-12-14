@@ -1,0 +1,8 @@
+// The indentation column of the closing `"""` strips shared leading spaces.
+poem: String = """
+  first
+    second
+  """
+
+poemLines: List<String> = poem.split("\n") // List("first", "  second")
+startsClean: Boolean = poem.startsWith("first") // true

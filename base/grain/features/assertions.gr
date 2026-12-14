@@ -1,0 +1,9 @@
+module Assertions
+
+provide let positiveRatio = (numerator: Number, denominator: Number) => {
+  assert denominator > 0
+  numerator / denominator
+}
+
+assert positiveRatio(10, 2) == 5
+// positiveRatio(10, 0) aborts with an assertion failure at runtime.

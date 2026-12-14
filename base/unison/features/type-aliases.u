@@ -1,0 +1,14 @@
+-- In UCM, `alias.type` binds a transparent alias to an existing type hash.
+-- Structural types with identical shapes are likewise interchangeable:
+structural type Point2D = Point2D Float Float
+structural type FloatPair = FloatPair Float Float
+
+manhattan : Point2D -> Float
+manhattan = cases
+  Point2D.Point2D x y -> Float.abs x + Float.abs y
+
+rawPair : FloatPair
+rawPair = FloatPair.FloatPair 3.0 4.0
+
+distance : Float
+distance = manhattan rawPair

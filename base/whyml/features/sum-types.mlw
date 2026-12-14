@@ -1,0 +1,19 @@
+module SumTypes
+
+  use real.Real
+
+  type shape =
+    | Circle real
+    | Rectangle real real
+
+  let area (s : shape) : real =
+    match s with
+    | Circle r -> 3.1415925 * r * r
+    | Rectangle w h -> w * h
+    end
+
+  let verify () : unit =
+    assert { area (Circle 2.0) = 12.56637 };
+    assert { area (Rectangle 3.0 4.0) = 12.0 }
+
+end

@@ -1,0 +1,11 @@
+// All object properties in Pkl are lazily evaluated on first read and memoized.
+class Report {
+  total: Int = 42
+  summary: String = "total=\(total)"
+  unusedTrap: String = throw("never forced unless accessed")
+}
+
+report = new Report {}
+firstRead: String = report.summary  // "total=42"
+secondRead: String = report.summary // "total=42" (cached)
+consistent: Boolean = firstRead == secondRead

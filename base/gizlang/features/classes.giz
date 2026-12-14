@@ -1,0 +1,20 @@
+export class BankAccount {
+    owner: string;
+    balance: i64;
+
+    constructor(owner: string, balance: i64) {
+        this.owner = owner;
+        this.balance = balance;
+    }
+
+    deposit(amount: i64): i64 {
+        this.balance += amount;
+        return this.balance;
+    }
+}
+
+function main(): void {
+    const alice = new BankAccount("Alice", 100);
+    const bob = new BankAccount("Bob", 20);
+    console.log(`${alice.deposit(50)}, ${bob.balance}`);
+}

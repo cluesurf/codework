@@ -1,0 +1,20 @@
+module ConditionalExpressions
+exports all
+definitions
+
+functions
+
+  Classify: int -> seq of char
+  Classify(temp) ==
+    let tier =
+      if temp >= 30 then "hot"
+      elseif temp >= 15 then "mild"
+      else "cold"
+    in
+      tier;
+
+  Samples: () -> seq of (seq of char)
+  Samples() ==
+    [Classify(32), Classify(20), Classify(5)];
+
+end ConditionalExpressions

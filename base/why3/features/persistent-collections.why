@@ -1,0 +1,16 @@
+module PersistentCollections
+
+  use int.Int
+  use seq.Seq
+
+  let derive_version (base : seq int) (extra : int) : (seq int, seq int)
+    ensures { let (orig, next) = result in
+              orig = base /\ next = snoc base extra /\
+              length next = length orig + 1 }
+  = (base, snoc base extra)
+
+  let verify () : (seq int, seq int) =
+    let base = cons 1 (cons 2 (cons 3 empty)) in
+    derive_version base 4
+
+end

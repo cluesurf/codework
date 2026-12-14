@@ -1,0 +1,17 @@
+namespace Main;
+
+public function findNick(id: Int): Option<String> {
+    return id == 1i ? some("ada") : none;
+}
+
+public function nickLength(id: Int): Nat {
+    let nickname = findNick(id);
+    if (nickname)@none {
+        return 0n;
+    }
+    return nickname@some.length();
+}
+
+public function main(): [Nat, Nat] {
+    return [nickLength(1i), nickLength(9i)];
+}

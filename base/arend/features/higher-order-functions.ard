@@ -1,0 +1,6 @@
+-- Higher-order functions accept functions as ordinary parameters.
+\func applyTwice (transform : Nat -> Nat) (value : Nat) : Nat =>
+  transform (transform value)
+
+\func checkAdd : applyTwice (\lam x => x Nat.+ 3) 4 = 10 => idp
+\func checkMul : applyTwice (\lam x => x Nat.* 2) 3 = 12 => idp

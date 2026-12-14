@@ -1,0 +1,20 @@
+import std.stdio (Stdout)
+
+fn pub is_weekend(day: String) -> Bool {
+  match day {
+    case 'Sat' or 'Sun' -> true
+    case _ -> false
+  }
+}
+
+class async Main {
+  fn async main {
+    let saturday = is_weekend('Sat')
+    let sunday = is_weekend('Sun')
+    let monday = is_weekend('Mon')
+    let out = Stdout.new
+    out.print('${saturday}')
+    out.print('${sunday}')
+    out.print('${monday}')
+  }
+}

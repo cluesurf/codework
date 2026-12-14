@@ -1,0 +1,9 @@
+public fun positive_ratio(_ numerator: Int, _ denominator: Int) -> Int {
+  assert(denominator > 0)
+  return numerator / denominator
+}
+
+public fun main() {
+  print(positive_ratio(10, 2))
+  // positive_ratio(10, 0) aborts with an assertion failure.
+}

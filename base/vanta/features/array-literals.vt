@@ -1,0 +1,7 @@
+fn inspect_primes() -> (int, int, int) {
+    let primes = [2, 3, 5, 7, 11]
+    return (primes.len(), primes[0], primes[-1])
+}
+
+let (count, first, last) = inspect_primes()
+print(count, first, last)

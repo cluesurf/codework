@@ -1,0 +1,7 @@
+// Marking `config` local ensures only the selected property `ok` is forced.
+local config = new {
+  ok = 42
+  unused = throw("boom")
+}
+
+selected: Int = config.ok // 42 (`unused` is never evaluated)

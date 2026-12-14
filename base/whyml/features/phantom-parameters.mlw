@@ -1,0 +1,25 @@
+module PhantomParameters
+
+  use int.Int
+  use string.String
+
+  type user_tag
+  type order_tag
+
+  type tagged_id 'tag = {
+    value : int;
+  }
+
+  let find_user (uid : tagged_id user_tag) : string =
+    concat "user#" (from_int uid.value)
+
+  let verify () : string =
+    let user_id : tagged_id user_tag = { value = 7 } in
+    let order_id : tagged_id order_tag = { value = 7 } in
+    let _ = order_id in
+    (* [find_user order_id] is rejected statically: expected tagged_id user_tag. *)
+    let found = find_user user_id in
+    assert { found = "user#7" };
+    found
+
+end

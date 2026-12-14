@@ -1,0 +1,33 @@
+module ReadFrames
+exports all
+definitions
+
+state Boxes of
+  a : int
+  b : int
+  c : int
+init s == s = mk_Boxes(4, 6, 9)
+end
+
+operations
+
+  -- `ext rd a, b` forbids reading `c`, so mutating `c` cannot change `BoxSum`.
+  pure BoxSum () r: int
+  == return a + b
+  ext rd a : int
+      rd b : int
+  post r = a + b;
+
+  MutateC (nextValue: int)
+  == c := nextValue
+  ext wr c : int
+  post c = nextValue;
+
+  VerifyPreserved: () ==> bool
+  VerifyPreserved() == (
+    dcl before: int := BoxSum();
+    MutateC(99);
+    return BoxSum() = before;
+  );
+
+end ReadFrames

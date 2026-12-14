@@ -1,0 +1,10 @@
+export type Point2D = [f64, f64];
+
+export function manhattan(point: Point2D): f64 {
+    return Math.abs(point[0]) + Math.abs(point[1]);
+}
+
+function main(): void {
+    const plainPair: [f64, f64] = [3.0, 4.0];
+    console.log(manhattan(plainPair));
+}

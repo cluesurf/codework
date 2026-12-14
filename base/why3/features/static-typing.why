@@ -1,0 +1,14 @@
+module StaticTyping
+
+  use int.Int
+
+  let line_total (unit_price : int) (quantity : int) : int
+    ensures { result = unit_price * quantity }
+  = unit_price * quantity
+
+  let verify () : int
+    ensures { result = 45 }
+  = (* line_total "15" 3 is rejected by the static type checker *)
+    line_total 15 3
+
+end

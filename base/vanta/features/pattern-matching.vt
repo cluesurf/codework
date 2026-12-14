@@ -1,0 +1,13 @@
+fn classify_score(score: int) -> string {
+    return match score {
+        100 => "perfect",
+        value if value >= 80 && value <= 99 => "strong",
+        value if value >= 60 && value <= 79 => "passing",
+        _ => "retry",
+    }
+}
+
+print(classify_score(100))
+print(classify_score(88))
+print(classify_score(65))
+print(classify_score(42))

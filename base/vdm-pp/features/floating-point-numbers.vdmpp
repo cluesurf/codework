@@ -1,0 +1,21 @@
+-- VDM++ models mathematical `real` values and rejects zero division as a runtime error.
+class FloatingPointNumbers
+
+functions
+
+  public static CircleArea: real -> real
+  CircleArea(radius) ==
+    3.141592653589793 * radius * radius
+  pre radius >= 0.0;
+
+  public static SafeDivide: real * real -> [real]
+  SafeDivide(numerator, denominator) ==
+    if denominator = 0.0 then nil else numerator / denominator;
+
+values
+
+  public SampleArea : real = CircleArea(2.5);
+  public UndefinedOverflow : [real] = SafeDivide(1.0, 0.0);
+  public UndefinedRatio : [real] = SafeDivide(0.0, 0.0);
+
+end FloatingPointNumbers

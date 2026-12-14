@@ -1,0 +1,9 @@
+function second_value<A, B>(anon pair: (A, B)) -> B {
+    let (_, second) = pair
+    return second
+}
+
+function main() {
+    println("{}", second_value((10, 42)))
+    println("{}", second_value(("skip", "keep")))
+}

@@ -1,0 +1,19 @@
+namespace Main;
+
+public entity Profile {
+    field city: Option<String>;
+}
+
+public entity User {
+    field profile: Option<Profile>;
+}
+
+public function cityOf(user: User): String {
+    return user.profile?.city ?| "unknown";
+}
+
+public function main(): [String, String] {
+    let full = User{some(Profile{some("Berkeley")})};
+    let empty = User{none};
+    return [cityOf(full), cityOf(empty)];
+}

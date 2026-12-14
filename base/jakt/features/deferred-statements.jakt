@@ -1,0 +1,17 @@
+class Trace {
+    public entries: [String] = []
+}
+
+function run_with_trace(mut trace: Trace) throws {
+    trace.entries.push("open")
+    defer {
+        must trace.entries.push("close")
+    }
+    trace.entries.push("work")
+}
+
+function main() {
+    mut trace = Trace()
+    run_with_trace(trace)
+    println("{} {} {}", trace.entries[0], trace.entries[1], trace.entries[2])
+}

@@ -1,0 +1,21 @@
+import std.stdio (Stdout)
+
+fn pub find_city(code: String) -> Option[String] {
+  if code == 'BKY' {
+    Option.Some('Berkeley')
+  } else {
+    Option.None
+  }
+}
+
+fn pub city_or_unknown(code: String) -> String {
+  find_city(code).or('unknown')
+}
+
+class async Main {
+  fn async main {
+    let out = Stdout.new
+    out.print(city_or_unknown('BKY'))
+    out.print(city_or_unknown('ZZZ'))
+  }
+}

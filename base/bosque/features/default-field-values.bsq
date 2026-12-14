@@ -1,0 +1,11 @@
+namespace Main;
+
+public entity ServerOptions {
+    field host: String = "localhost";
+    field port: Nat = 8080n;
+    field tls: Bool = false;
+}
+
+public function main(): ServerOptions {
+    return ServerOptions{port = 9000n};
+}

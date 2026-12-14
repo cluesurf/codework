@@ -1,0 +1,14 @@
+module Shadowing
+
+  use int.Int
+  use string.String
+
+  let run () : int
+    ensures { result = 84 }
+  = let value = "42" in
+    let value = to_int value in
+    let value = value * 2 in
+    assert { value = 84 };
+    value
+
+end

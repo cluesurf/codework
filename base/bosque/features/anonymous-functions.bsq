@@ -1,0 +1,11 @@
+namespace Main;
+
+public function makeAdder(step: Int): fn(Int) -> Int {
+    return fn(value: Int): Int => value + step;
+}
+
+public function main(): [Int, Int] {
+    let addFive = makeAdder(5i);
+    let addTen = makeAdder(10i);
+    return [addFive(7i), addTen(3i)];
+}

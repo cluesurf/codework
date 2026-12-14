@@ -1,0 +1,19 @@
+module ConstantDeclarations
+exports all
+definitions
+
+values
+
+  MAX_RETRIES: nat = 3;
+
+functions
+
+  TotalAttempts: nat -> nat
+  TotalAttempts(extra) ==
+    MAX_RETRIES + extra;
+
+  Sample: () -> nat
+  Sample() ==
+    TotalAttempts(2);
+
+end ConstantDeclarations

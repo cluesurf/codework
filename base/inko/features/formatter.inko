@@ -1,0 +1,13 @@
+# Format in place with the official formatter:
+# inko fmt src/main.inko
+import std.stdio (Stdout)
+
+fn pub greet(name: String) -> String {
+  'Hello, ${name}!'
+}
+
+class async Main {
+  fn async main {
+    Stdout.new.print(greet('Ada'))
+  }
+}

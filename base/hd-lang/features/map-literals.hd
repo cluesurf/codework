@@ -1,0 +1,11 @@
+pub fn lookup_port(service: string) -> i32:
+    ports := {
+        "http": 80,
+        "https": 443,
+        "ssh": 22,
+    }
+    return ports.get(&service).unwrap_or(0)
+
+pub fn main() -> void $ Console:
+    println("${lookup_port("https")}")
+    println("${lookup_port("ssh")}")

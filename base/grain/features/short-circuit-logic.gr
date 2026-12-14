@@ -1,0 +1,17 @@
+module ShortCircuitLogic
+
+let mut probeCount = 0
+
+provide let probeSideEffect = () => {
+  probeCount += 1
+  true
+}
+
+provide let safeDivides = (divisor: Number, dividend: Number) => {
+  divisor != 0 && dividend % divisor == 0
+}
+
+assert !safeDivides(0, 10)
+assert safeDivides(5, 10)
+assert true || probeSideEffect()
+assert probeCount == 0

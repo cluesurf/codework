@@ -1,0 +1,7 @@
+import stats { min, max }
+
+function main() {
+    println("min={}", min(3, 7))
+    println("max={}", max(3, 7))
+    // abs(-3) is a compile-time error because abs was not imported from stats.
+}

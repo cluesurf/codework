@@ -1,0 +1,12 @@
+export function recordPing(): void {
+    return undefined;
+}
+
+export function verifyUnit(): boolean {
+    const done: void = recordPing();
+    return done === undefined;
+}
+
+function main(): void {
+    console.log(verifyUnit());
+}

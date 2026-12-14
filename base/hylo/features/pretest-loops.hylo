@@ -1,0 +1,14 @@
+public fun halvings(_ number: Int) -> Int {
+  var value = number
+  var steps = 0
+  while value > 1 {
+    &value /= 2
+    &steps += 1
+  }
+  return steps
+}
+
+public fun main() {
+  print(halvings(16))
+  print(halvings(1))
+}

@@ -1,0 +1,10 @@
+struct ServerOptions {
+    host: String = "localhost"
+    port: u16 = 8080
+    tls: bool = false
+}
+
+function main() {
+    let options = ServerOptions(port: 9000)
+    println("{}:{} tls={}", options.host, options.port, options.tls)
+}

@@ -1,0 +1,14 @@
+module CallByValue
+
+provide let addTenLocally = (amount: Number) => {
+  let mut local = amount
+  local = local + 10
+  local
+}
+
+let mut price = 50
+let updated = addTenLocally(price)
+
+assert updated == 60
+assert price == 50
+assert addTenLocally(0) == 10

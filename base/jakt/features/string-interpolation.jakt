@@ -1,0 +1,7 @@
+function format_status(name: String, unread_count: i64) throws -> String {
+    return format("Hello, {} ({} unread)", name, unread_count)
+}
+
+function main() {
+    println("{}", format_status(name: "Ada", unread_count: 3))
+}

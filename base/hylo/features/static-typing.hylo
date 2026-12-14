@@ -1,0 +1,9 @@
+public fun line_total(_ unit_price: Int, _ quantity: Int) -> Int {
+  return unit_price * quantity
+}
+
+public fun main() {
+  let total: Int = line_total(15, 3)
+  // line_total("15", 3) is rejected statically before execution.
+  print(total)
+}

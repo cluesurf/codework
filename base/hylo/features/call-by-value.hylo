@@ -1,0 +1,11 @@
+public fun add_ten_locally(_ amount: Int) -> Int {
+  var local_amount = amount
+  &local_amount = local_amount + 10
+  return local_amount
+}
+
+public fun main() {
+  let price = 50
+  let updated = add_ten_locally(price)
+  print("\(updated) \(price)")
+}

@@ -1,0 +1,11 @@
+fn round_trip(value: int) -> int {
+    let ch = chan[int](1)
+    let worker = spawn {
+        ch <- value
+    }
+    let received = <-ch
+    worker.join()
+    return received * 2
+}
+
+print(round_trip(21))

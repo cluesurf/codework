@@ -1,0 +1,13 @@
+export function UserBadge(name: string, active: boolean): View {
+    const badgeClass = active ? "badge active" : "badge";
+    return (
+        <div class={badgeClass}>
+            <span>{name}</span>
+        </div>
+    );
+}
+
+function main(): void {
+    const rendered = UserBadge("Ada", true);
+    console.log(rendered.toHtml());
+}

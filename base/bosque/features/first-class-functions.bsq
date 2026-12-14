@@ -1,0 +1,18 @@
+namespace Main;
+
+function addOne(value: Int): Int {
+    return value + 1i;
+}
+
+function square(value: Int): Int {
+    return value * value;
+}
+
+public function applyAll(operations: List<fn(Int) -> Int>, initial: Int): Int {
+    return operations.reduce<Int>(initial, fn(acc, operation) => operation(acc));
+}
+
+public function main(): Int {
+    let pipeline = List<fn(Int) -> Int>{addOne, square};
+    return applyAll(pipeline, 3i);
+}

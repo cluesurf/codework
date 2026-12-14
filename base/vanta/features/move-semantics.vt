@@ -1,0 +1,18 @@
+struct OwnedText {
+    buffer: string,
+}
+
+impl OwnedText {
+    fn drop(self) {
+        // Presence of `drop` makes OwnedText move-only across assignments and calls.
+    }
+}
+
+fn consume(text: OwnedText) -> int {
+    return text.buffer.len()
+}
+
+let owned = OwnedText(buffer: "vanta")
+let length = consume(owned)
+// Reading `owned` after `consume(owned)` is rejected statically as use-after-move.
+print(length)

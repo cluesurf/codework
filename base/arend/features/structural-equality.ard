@@ -1,0 +1,12 @@
+\data List (A : \Type)
+  | nil
+  | \infixr 5 :: A (List A)
+
+\data Node
+  | node String (List Nat)
+
+\func firstNode : Node => node "a" (1 :: 2 :: nil)
+\func secondNode : Node => node "a" (1 :: 2 :: nil)
+
+-- Definitional structural equality compares constructors and nested payloads by value.
+\func checkEqual : firstNode = secondNode => idp

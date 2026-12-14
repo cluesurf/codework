@@ -1,0 +1,18 @@
+module HigherOrderFunctions
+exports all
+definitions
+
+functions
+
+  ApplyTwice: (int -> int) * int -> int
+  ApplyTwice(fn, value) ==
+    fn(fn(value));
+
+  Samples: () -> int * int
+  Samples() ==
+    mk_(
+      ApplyTwice(lambda x: int & x + 3, 4),
+      ApplyTwice(lambda x: int & x * 2, 3)
+    );
+
+end HigherOrderFunctions

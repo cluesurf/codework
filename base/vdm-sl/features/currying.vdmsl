@@ -1,0 +1,16 @@
+module Currying
+exports all
+definitions
+
+functions
+
+  Multiply: int -> int -> int
+  Multiply(a)(b) ==
+    a * b;
+
+  DoubleNine: () -> int
+  DoubleNine() ==
+    let double = Multiply(2) in
+      double(9);
+
+end Currying

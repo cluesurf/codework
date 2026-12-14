@@ -1,0 +1,26 @@
+import std.stdio (Stdout)
+
+trait pub Named {
+  fn pub name -> String
+}
+
+trait pub Loggable: Named {
+  fn pub format_log -> String { '[${name}] ready' }
+}
+
+class pub Service {
+  let @label: String
+}
+
+impl Named for Service {
+  fn pub name -> String { @label }
+}
+
+impl Loggable for Service {}
+
+# Implementing Loggable without Named fails with a compile-time trait error.
+class async Main {
+  fn async main {
+    Stdout.new.print(Service(label: 'api').format_log)
+  }
+}

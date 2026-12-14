@@ -1,0 +1,32 @@
+module Csv
+exports functions Format: seq of (seq of char) -> seq of char
+definitions
+functions
+  Format: seq of (seq of char) -> seq of char
+  Format(items) ==
+    if items = [] then ""
+    elseif len items = 1 then hd items
+    else hd items ^ "," ^ Format(tl items)
+  measure len items;
+end Csv
+
+module Tsv
+exports functions Format: seq of (seq of char) -> seq of char
+definitions
+functions
+  Format: seq of (seq of char) -> seq of char
+  Format(items) ==
+    if items = [] then ""
+    elseif len items = 1 then hd items
+    else hd items ^ "\t" ^ Format(tl items)
+  measure len items;
+end Tsv
+
+module Main
+imports from Csv all, from Tsv all
+exports all
+definitions
+functions
+  Demo: () -> seq of char * seq of char
+  Demo() == mk_(Csv`Format(["a", "b"]), Tsv`Format(["a", "b"]));
+end Main

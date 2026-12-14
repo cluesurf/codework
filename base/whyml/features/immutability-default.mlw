@@ -1,0 +1,16 @@
+module ImmutabilityDefault
+
+  use int.Int
+
+  let run () : (int, int, int)
+    ensures { result = (10, 15, 2) }
+  = let base = 10 in
+    let next = base + 5 in
+    (* Plain let bindings cannot be reassigned; let ref opts into mutation. *)
+    let ref count = 0 in
+    count <- count + 1;
+    count <- count + 1;
+    assert { base = 10 /\ next = 15 /\ count = 2 };
+    (base, next, count)
+
+end

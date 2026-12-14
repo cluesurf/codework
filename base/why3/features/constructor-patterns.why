@@ -1,0 +1,18 @@
+module ConstructorPatterns
+
+  use real.Real
+
+  type shape =
+    | Circle real
+    | Rect real real
+
+  let function area (s : shape) : real =
+    match s with
+    | Circle r -> 3.1415 * r * r
+    | Rect w h -> w * h
+    end
+
+  lemma verify_shapes :
+    area (Rect 3.0 4.0) = 12.0 /\ area (Circle 2.0) = 12.566
+
+end

@@ -1,0 +1,17 @@
+export interface BitResults {
+    andValue: u32;
+    orValue: u32;
+    xorValue: u32;
+    notValue: u32;
+}
+
+export function computeBitwise(): BitResults {
+    const maskA: u32 = 0b1100;
+    const maskB: u32 = 0b1010;
+    return {
+        andValue: maskA & maskB,
+        orValue: maskA | maskB,
+        xorValue: maskA ^ maskB,
+        notValue: (~maskA) & 0b1111,
+    };
+}

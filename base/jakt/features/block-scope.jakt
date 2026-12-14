@@ -1,0 +1,14 @@
+function block_scope_demo() -> (i64, i64) {
+    let total = 10
+    mut inner_total: i64 = 0
+    {
+        let total = 25
+        inner_total = total
+    }
+    return (inner_total, total)
+}
+
+function main() {
+    let pair = block_scope_demo()
+    println("({}, {})", pair.0, pair.1)
+}

@@ -1,0 +1,14 @@
+import std.stdio (Stdout)
+
+fn pub consume(buffer: ByteArray) -> Int {
+  buffer.size
+}
+
+class async Main {
+  fn async main {
+    let owned_text = 'hello'.to_byte_array
+    let length = consume(owned_text)
+    # owned_text.size # Compile error: 'owned_text' has been moved into consume
+    Stdout.new.print('length=${length}')
+  }
+}

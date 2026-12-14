@@ -1,0 +1,15 @@
+module Math
+
+  use int.Int
+
+  let square (x : int) : int
+    ensures { result = x * x }
+  = x * x
+
+  scope Test
+    let run_tests () : unit =
+      assert { square 5 = 25 };
+      assert { square (-3) = 9 }
+  end
+
+end

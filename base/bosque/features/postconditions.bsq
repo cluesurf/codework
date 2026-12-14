@@ -1,0 +1,11 @@
+namespace Main;
+
+public function absVal(x: Int): Int
+    ensures $return >= 0i && ($return == x || $return == -x);
+{
+    return x < 0i ? -x : x;
+}
+
+public function main(): [Int, Int] {
+    return [absVal(-7i), absVal(4i)];
+}

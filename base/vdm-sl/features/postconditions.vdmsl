@@ -1,0 +1,16 @@
+module Postconditions
+exports all
+definitions
+
+functions
+
+  AbsVal: int -> int
+  AbsVal(x) ==
+    if x < 0 then -x else x
+  post RESULT >= 0 and (RESULT = x or RESULT = -x);
+
+  Samples: () -> int * int
+  Samples() ==
+    mk_(AbsVal(-7), AbsVal(4));
+
+end Postconditions

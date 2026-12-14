@@ -1,0 +1,11 @@
+module ExactRationals
+
+from "number" include Number
+
+provide let sum = 1/3r + 1/6r
+provide let product = 2/3r * 9/4r
+
+assert sum == 1/2r
+assert product == 3/2r
+assert Number.isRational(sum)
+assert Number.isRational(product)

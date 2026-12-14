@@ -1,0 +1,24 @@
+fn trim_spaces(text: string) -> string {
+    return text.trim()
+}
+
+fn split_words(text: string) -> list<string> {
+    return text.split(" ")
+}
+
+fn capitalize_word(word: string) -> string {
+    if word.len() == 0 {
+        return ""
+    }
+    return word[0:1].upper() + word[1:].lower()
+}
+
+fn format_words(words: list<string>) -> string {
+    return words.map(capitalize_word).join(" ")
+}
+
+fn normalize_name(raw: string) -> string {
+    return raw |> trim_spaces() |> split_words() |> format_words()
+}
+
+print(normalize_name(" ada lovelace "))

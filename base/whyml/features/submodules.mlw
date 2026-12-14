@@ -1,0 +1,17 @@
+(* Verify the nested test scope independently:
+   why3 prove submodules.mlw -T Math.Test *)
+module Math
+
+  use int.Int
+
+  let square (x : int) : int
+    ensures { result = x * x }
+  = x * x
+
+  scope Test
+    let verify_square () : unit =
+      assert { square 5 = 25 };
+      assert { square (-3) = 9 }
+  end
+
+end

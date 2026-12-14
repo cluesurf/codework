@@ -1,0 +1,14 @@
+-- Uses arend-lib meta tactics (Meta, Paths.Meta) to discharge goals interactively.
+\import Meta
+\import Paths.Meta
+
+\func add (a b : Nat) : Nat \elim a
+  | 0 => b
+  | suc a' => suc (add a' b)
+
+\lemma add-zero (n : Nat) : add n 0 = n \elim n
+  | 0 => idp
+  | suc k => run {
+    rewrite (add-zero k),
+    idp
+  }

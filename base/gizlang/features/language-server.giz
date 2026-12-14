@@ -1,0 +1,9 @@
+// `giz lsp` reports hover type `(name: string) => string` and go-to-definition
+// for `greet` inside any LSP-enabled editor.
+export function greet(name: string): string {
+    return `Hello, ${name}!`;
+}
+
+function main(): void {
+    console.log(greet("Ada"));
+}

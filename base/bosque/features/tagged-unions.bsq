@@ -1,0 +1,17 @@
+namespace Main;
+
+public datatype Shape of
+    | Circle { radius: Float }
+    | Rect { width: Float, height: Float }
+;
+
+public function area(shape: Shape): Float {
+    return match(shape)@ {
+        Circle => 3.141592653589793f * $.radius * $.radius
+        | Rect => $.width * $.height
+    };
+}
+
+public function main(): [Float, Float] {
+    return [area(Circle{2.0f}), area(Rect{3.0f, 4.0f})];
+}

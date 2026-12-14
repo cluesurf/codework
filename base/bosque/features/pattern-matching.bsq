@@ -1,0 +1,14 @@
+namespace Main;
+
+public function classifyScore(score: Int): String {
+    return switch(score) {
+        100i => "perfect"
+        | _ when score >= 80i => "strong"
+        | _ when score >= 60i => "passing"
+        | _ => "retry"
+    };
+}
+
+public function main(): [String, String, String, String] {
+    return [classifyScore(100i), classifyScore(88i), classifyScore(65i), classifyScore(42i)];
+}

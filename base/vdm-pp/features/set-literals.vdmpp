@@ -1,0 +1,14 @@
+class SetLiterals
+
+functions
+
+  public static UniqueTagCount: () -> nat
+  UniqueTagCount() ==
+    let tags = {"red", "blue", "red", "green"} in
+      card tags;
+
+values
+
+  public Count : nat = UniqueTagCount();
+
+end SetLiterals

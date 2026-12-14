@@ -1,0 +1,20 @@
+public trait Ordered {
+  fun infix< (_ other: Self) -> Bool
+}
+
+public conformance Int: Ordered {}
+public conformance String: Ordered {}
+
+public fun largest<T: Copyable & Ordered>(_ first: T, _ second: T) -> T {
+  return if first < second { second } else { first }
+}
+
+public type Token {
+  public memberwise init
+}
+
+public fun main() {
+  print(largest(7, 12))
+  print(largest("apple", "pear"))
+  // largest(Token(), Token()) fails at compile time: Token does not conform to Ordered.
+}

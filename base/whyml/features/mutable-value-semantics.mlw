@@ -1,0 +1,24 @@
+module MutableValueSemantics
+
+  use int.Int
+
+  type int_cell = {
+    mutable value : int;
+  }
+
+  let swap_and_scale (left right : int_cell) (factor : int) : unit
+    writes  { left, right }
+    ensures { left.value = old right.value * factor }
+    ensures { right.value = old left.value * factor }
+  = let saved = left.value in
+    left.value <- right.value * factor;
+    right.value <- saved * factor
+
+  let verify () : unit =
+    let a = { value = 2 } in
+    let b = { value = 5 } in
+    swap_and_scale a b 10;
+    (* [swap_and_scale a a 10] is rejected statically as a mutable alias error. *)
+    assert { a.value = 50 /\ b.value = 20 }
+
+end

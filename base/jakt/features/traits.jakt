@@ -1,0 +1,19 @@
+trait Summarizable {
+    function summary(this) throws -> String
+}
+
+struct Article implements(Summarizable) {
+    title: String
+
+    public function summary(this) throws -> String {
+        return format("Article: {}", .title)
+    }
+}
+
+function print_summary<T requires(Summarizable)>(anon item: T) throws {
+    println("{}", item.summary())
+}
+
+function main() {
+    print_summary(Article(title: "Notes"))
+}

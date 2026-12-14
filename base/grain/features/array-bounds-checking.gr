@@ -1,0 +1,9 @@
+module ArrayBoundsChecking
+
+provide let readAt = (nums: Array<Number>, index: Number) => {
+  nums[index]
+}
+
+let values = [> 10, 20, 30]
+assert readAt(values, 2) == 30
+// readAt(values, 5) traps at runtime with IndexOutOfBounds.

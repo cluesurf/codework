@@ -1,0 +1,15 @@
+module FloatingPointNumbers
+
+from "number" include Number
+
+provide let circleArea = (radius: Number) => {
+  3.141592653589793 * radius * radius
+}
+
+provide let posInf = 1.0 / 0.0
+provide let notANumber = 0.0 / 0.0
+
+assert Number.abs(circleArea(2.5) - 19.634954084936208) < 0.000001
+assert posInf == Infinity
+assert Number.isNaN(notANumber)
+assert notANumber != notANumber

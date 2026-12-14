@@ -1,0 +1,25 @@
+module LoopInvariants
+
+  use int.Int
+  use int.ComputerDivision
+
+  let sum_up_to (n : int) : int
+    requires { n >= 0 }
+    ensures  { result = div (n * (n - 1)) 2 }
+  = let ref total = 0 in
+    let ref i = 0 in
+    while i < n do
+      invariant { 0 <= i <= n }
+      invariant { total = div (i * (i - 1)) 2 }
+      variant   { n - i }
+      total <- total + i;
+      i <- i + 1
+    done;
+    total
+
+  let verify () : int =
+    let answer = sum_up_to 5 in
+    assert { answer = 10 };
+    answer
+
+end

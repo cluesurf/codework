@@ -1,0 +1,19 @@
+module Stats
+  use int.Int
+
+  let min (a b : int) : int = if a <= b then a else b
+  let max (a b : int) : int = if a >= b then a else b
+  let abs (a : int) : int = if a < 0 then -a else a
+end
+
+module Main
+  use Stats as S
+
+  let min = S.min
+  let max = S.max
+
+  let verify () : (int, int)
+    ensures { result = (3, 7) }
+  = (* abs (-3) is an unbound-name error because only min and max were imported *)
+    (min 3 7, max 3 7)
+end

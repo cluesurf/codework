@@ -1,0 +1,12 @@
+\data IntList
+  | empty
+  | cons Nat IntList
+
+\func sumList (list : IntList) : Nat \elim list
+  | empty => 0
+  | cons head tail => head Nat.+ sumList tail
+
+\func sample : IntList => cons 1 (cons 2 (cons 3 empty))
+
+\func checkSum : sumList sample = 6 => idp
+\func checkEmpty : sumList empty = 0 => idp

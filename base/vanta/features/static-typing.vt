@@ -1,0 +1,6 @@
+fn line_total(unit_price: int, quantity: int) -> int {
+    return unit_price * quantity
+}
+
+let invoice_total: int = line_total(15, 3)
+print(invoice_total)

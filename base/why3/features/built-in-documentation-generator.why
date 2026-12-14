@@ -1,0 +1,14 @@
+module BuiltInDocumentationGenerator
+
+  (* Generate browsable HTML API documentation with:
+     why3 doc --output=docs built-in-documentation-generator.why *)
+  use real.Real
+
+  (** Compute the tax-inclusive total for a base [price] and fractional [rate]. *)
+  let function add_tax (price rate : real) : real =
+    price * (1.0 + rate)
+
+  lemma tax_example :
+    add_tax 100.0 0.08 = 108.0
+
+end

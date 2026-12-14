@@ -1,0 +1,9 @@
+namespace Main;
+
+public function greet(name: String, punctuation: String = "!"): String {
+    return String::concat("Hello, ", name, punctuation);
+}
+
+public function main(): [String, String] {
+    return [greet("Ada"), greet("Ada", "?")];
+}

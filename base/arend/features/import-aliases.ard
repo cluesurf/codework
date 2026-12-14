@@ -1,0 +1,13 @@
+\module JsonParser \where {
+  \func parse (source : String) : String => "json_ok"
+}
+
+\module TomlParser \where {
+  \func parse (source : String) : String => "toml_ok"
+}
+
+\open JsonParser (parse \as parse-json)
+\open TomlParser (parse \as parse-toml)
+
+\func checkJson : parse-json "{}" = "json_ok" => idp
+\func checkToml : parse-toml "a = 1" = "toml_ok" => idp

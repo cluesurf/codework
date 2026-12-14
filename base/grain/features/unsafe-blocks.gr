@@ -1,0 +1,16 @@
+module UnsafeBlocks
+
+from "runtime/unsafe/wasmi32" include WasmI32
+
+// Unchecked Wasm memory reads require `@unsafe`; calling WasmI32.load in safe
+// code is rejected at compile time.
+@unsafe
+provide let readUnchecked = (items: Array<Number>, index: Number) => {
+  use WasmI32.{ (+), (>>), (<<) }
+  let arrayPtr = WasmI32.fromGrain(items)
+  let rawIndex = WasmI32.fromGrain(index) >> 1n
+  let elementPtr = arrayPtr + (rawIndex << 2n)
+  WasmI32.toGrain(WasmI32.load(elementPtr, 8n)): Number
+}
+
+assert readUnchecked([> 10, 20, 30], 2) == 30

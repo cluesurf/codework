@@ -1,0 +1,13 @@
+module Records
+
+provide record Book {
+  title: String,
+  pages: Number,
+}
+
+provide let summary = (book: Book) => {
+  book.title ++ " (" ++ toString(book.pages) ++ " pages)"
+}
+
+let sicp: Book = { title: "SICP", pages: 657 }
+assert summary(sicp) == "SICP (657 pages)"

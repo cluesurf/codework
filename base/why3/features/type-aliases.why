@@ -1,0 +1,15 @@
+module TypeAliases
+
+  use real.Real
+  use real.Abs
+
+  type point_2d = (real, real)
+
+  let function manhattan (p : point_2d) : real =
+    let (x, y) = p in
+    abs x + abs y
+
+  lemma manhattan_check :
+    manhattan (3.0, 4.0) = 7.0
+
+end

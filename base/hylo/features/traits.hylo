@@ -1,0 +1,22 @@
+public trait Summarizable {
+  fun summary() -> String
+}
+
+public type Article {
+  public var title: String
+  public memberwise init
+}
+
+public conformance Article: Summarizable {
+  public fun summary() -> String {
+    return "Article: \(title)"
+  }
+}
+
+public fun print_summary<T: Summarizable>(_ item: T) -> String {
+  return item.summary()
+}
+
+public fun main() {
+  print(print_summary(Article(title: "Notes")))
+}

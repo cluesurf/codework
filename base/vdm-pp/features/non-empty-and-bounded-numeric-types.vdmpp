@@ -1,0 +1,19 @@
+class BoundedNumericTypes
+
+types
+
+  public Percentage = int
+  inv value == value >= 0 and value <= 100;
+
+functions
+
+  public static ScaleScore: Percentage -> Percentage
+  ScaleScore(score) ==
+    score;
+
+values
+
+  public ValidPercentage : Percentage = ScaleScore(75);
+  public NonEmptySequence : seq1 of nat1 = [1, 2, 3];
+
+end BoundedNumericTypes

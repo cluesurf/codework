@@ -1,0 +1,25 @@
+class CharacterLiterals
+
+values
+
+  public Letter : char = 'A';
+  public Omega : char = 'Ω';
+
+  private ScalarTable : map char to nat = {
+    'A' |-> 65,
+    'Ω' |-> 937
+  };
+
+functions
+
+  public static CodePoint: char -> nat
+  CodePoint(character) ==
+    ScalarTable(character)
+  pre character in set dom ScalarTable;
+
+values
+
+  public LetterCode : nat = CodePoint(Letter);
+  public OmegaCode : nat = CodePoint(Omega);
+
+end CharacterLiterals

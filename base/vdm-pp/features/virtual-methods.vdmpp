@@ -1,0 +1,44 @@
+class Animal
+
+operations
+
+  public Sound: () ==> seq of char
+  Sound() ==
+    return "...";
+
+end Animal
+
+class Dog is subclass of Animal
+
+operations
+
+  public Sound: () ==> seq of char
+  Sound() ==
+    return "woof";
+
+end Dog
+
+class Cat is subclass of Animal
+
+operations
+
+  public Sound: () ==> seq of char
+  Sound() ==
+    return "meow";
+
+end Cat
+
+class VirtualDispatchDemo
+
+operations
+
+  public CollectSounds: () ==> seq of seq of char
+  CollectSounds() == (
+    dcl animals : seq of Animal := [new Dog(), new Cat()];
+    dcl sounds : seq of seq of char := [];
+    for animal in animals do
+      sounds := sounds ^ [animal.Sound()];
+    return sounds
+  );
+
+end VirtualDispatchDemo

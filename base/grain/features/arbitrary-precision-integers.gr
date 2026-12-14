@@ -1,0 +1,24 @@
+module ArbitraryPrecision
+
+from "bigint" include BigInt
+
+provide let rec power = (base: BigInt, exponent: Number) => {
+  use BigInt.{ (*) }
+  if (exponent <= 0) {
+    1t
+  } else {
+    base * power(base, exponent - 1)
+  }
+}
+
+provide let rec factorial = (n: BigInt) => {
+  use BigInt.{ (*), (-), (<=) }
+  if (n <= 1t) {
+    1t
+  } else {
+    n * factorial(n - 1t)
+  }
+}
+
+assert power(2t, 100) == 1267650600228229401496703205376t
+assert factorial(30t) == 265252859812191058636308480000000t

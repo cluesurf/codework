@@ -1,0 +1,17 @@
+use std.serde.{serialize, deserialize}
+
+@derive(Serialize, Deserialize)
+struct ScaleClosure:
+    multiplier: i64
+
+impl ScaleClosure:
+    fn apply(&self, input: i64) -> i64:
+        return input * self.multiplier
+
+pub fn eval_remote_closure(multiplier: i64, input: i64) -> i64:
+    payload := serialize(&ScaleClosure { multiplier: multiplier })
+    remote: ScaleClosure = deserialize(&payload).expect("decode closure")
+    return remote.apply(input)
+
+pub fn main() -> void $ Console:
+    println("${eval_remote_closure(3, 14)}")

@@ -1,0 +1,10 @@
+-- Local recursive definitions live in a \where block attached to the caller.
+\func computeFactorial (n : Nat) : Nat => factorial n
+  \where {
+    \func factorial (k : Nat) : Nat \elim k
+      | 0 => 1
+      | suc m => suc m Nat.* factorial m
+  }
+
+\func checkFive : computeFactorial 5 = 120 => idp
+\func checkZero : computeFactorial 0 = 1 => idp

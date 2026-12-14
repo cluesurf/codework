@@ -1,0 +1,19 @@
+struct Account {
+    id: i64
+}
+
+struct Customer {
+    id: i64
+}
+
+function close_account(anon account: Account) throws -> String {
+    return format("closed-{}", account.id)
+}
+
+function main() {
+    let account = Account(id: 1)
+    let customer = Customer(id: 1)
+    println("{}", close_account(account))
+    // close_account(customer) is a compile-time error despite matching field shapes.
+    println("customer={}", customer.id)
+}

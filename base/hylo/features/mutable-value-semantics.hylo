@@ -1,0 +1,13 @@
+public fun swap_and_scale(_ left: inout Int, _ right: inout Int, _ factor: Int) {
+  let saved = left
+  &left = right * factor
+  &right = saved * factor
+}
+
+public fun main() {
+  var first = 2
+  var second = 5
+  swap_and_scale(&first, &second, 10)
+  // swap_and_scale(&first, &first, 10) fails at compile time: Law of Exclusivity violation.
+  print("\(first) \(second)")
+}

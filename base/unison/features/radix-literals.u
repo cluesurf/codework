@@ -1,0 +1,12 @@
+fromBinary : Nat
+fromBinary = 0b101010
+
+fromOctal : Nat
+fromOctal = 0o52
+
+fromHex : Nat
+fromHex = 0x2A
+
+allEqual : Boolean
+allEqual =
+  fromBinary == 42 && fromOctal == 42 && fromHex == 42

@@ -1,0 +1,12 @@
+module SetLiterals
+exports all
+definitions
+
+functions
+
+  UniqueTagCount: () -> nat
+  UniqueTagCount() ==
+    let tags = {"red", "blue", "red", "green"} in
+      card tags;
+
+end SetLiterals

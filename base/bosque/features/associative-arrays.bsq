@@ -1,0 +1,15 @@
+namespace Main;
+
+public function lookupUpdatedScore(name: String): Int {
+    let scores = Map<String, Int>{
+        "ada" => 95i,
+        "lin" => 88i,
+        "sam" => 91i
+    };
+    let updated = scores.set("lin", 92i);
+    return updated.get(name);
+}
+
+public function main(): [Int, Int] {
+    return [lookupUpdatedScore("lin"), lookupUpdatedScore("ada")];
+}

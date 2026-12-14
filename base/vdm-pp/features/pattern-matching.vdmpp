@@ -1,0 +1,22 @@
+class PatternMatching
+
+functions
+
+  public static ClassifyScore: int -> seq of char
+  ClassifyScore(score) ==
+    cases score:
+      100 -> "perfect",
+      others ->
+        if score >= 80 and score <= 99 then "strong"
+        elseif score >= 60 and score <= 79 then "passing"
+        else "retry"
+    end;
+
+values
+
+  public PerfectGrade : seq of char = ClassifyScore(100);
+  public StrongGrade : seq of char = ClassifyScore(88);
+  public PassingGrade : seq of char = ClassifyScore(65);
+  public RetryGrade : seq of char = ClassifyScore(42);
+
+end PatternMatching

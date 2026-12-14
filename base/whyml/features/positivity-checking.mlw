@@ -1,0 +1,26 @@
+module PositivityChecking
+
+  use int.Int
+  use list.List
+
+  (* Strictly positive recursive occurrence inside list is accepted. *)
+  type tree = Node (list tree)
+
+  (* Negative self-reference is rejected statically by strict positivity:
+     type bad = Wrap (bad -> bool) *)
+
+  let rec count_nodes (t : tree) : int
+    variant { t }
+    ensures { result >= 1 }
+  = match t with
+    | Node children -> 1 + count_forest children
+    end
+  with count_forest (ts : list tree) : int
+    variant { ts }
+    ensures { result >= 0 }
+  = match ts with
+    | Nil -> 0
+    | Cons head tail -> count_nodes head + count_forest tail
+    end
+
+end

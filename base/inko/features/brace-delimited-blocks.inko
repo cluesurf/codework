@@ -1,0 +1,20 @@
+import std.stdio (Stdout)
+
+fn pub clamp(value: Int, low: Int, high: Int) -> Int {
+  if value < low {
+    low
+  } else if value > high {
+    high
+  } else {
+    value
+  }
+}
+
+class async Main {
+  fn async main {
+    let out = Stdout.new
+    out.print('${clamp(15, 0, 10)}')
+    out.print('${clamp(-3, 0, 10)}')
+    out.print('${clamp(7, 0, 10)}')
+  }
+}

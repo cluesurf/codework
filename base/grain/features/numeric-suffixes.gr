@@ -1,0 +1,17 @@
+module NumericSuffixes
+
+from "uint8" include Uint8
+from "int64" include Int64
+from "float32" include Float32
+
+provide let small = 255us
+provide let wide = 1000L
+provide let ratio = 0.5f
+
+// Fixed-width sizes in bytes: Uint8 = 1, Int64 = 8, Float32 = 4.
+provide let byteSizes = (1, 8, 4)
+
+assert Uint8.toNumber(small) == 255
+assert Int64.toNumber(wide) == 1000
+assert Float32.toNumber(ratio) == 0.5
+assert byteSizes == (1, 8, 4)

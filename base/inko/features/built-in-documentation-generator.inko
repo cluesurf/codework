@@ -1,0 +1,16 @@
+# Generate browsable HTML API documentation for the package:
+# inko doc
+import std.stdio (Stdout)
+
+# Computes the total price after applying a fractional tax rate.
+#
+# `price` is the base amount before tax and `rate` is the tax fraction (e.g. 0.08).
+fn pub add_tax(price: Float, rate: Float) -> Float {
+  price * (1.0 + rate)
+}
+
+class async Main {
+  fn async main {
+    Stdout.new.print('${add_tax(100.0, 0.08)}')
+  }
+}

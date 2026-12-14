@@ -1,0 +1,15 @@
+import std.stdio (Stdout)
+
+fn pub middle[A, B, C](triple: (A, B, C)) -> B {
+  match triple {
+    case (_, second, _) -> second
+  }
+}
+
+class async Main {
+  fn async main {
+    let out = Stdout.new
+    out.print('${middle((1, 42, 9))}')
+    out.print(middle(('a', 'b', 'c')))
+  }
+}

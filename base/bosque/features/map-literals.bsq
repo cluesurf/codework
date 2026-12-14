@@ -1,0 +1,14 @@
+namespace Main;
+
+public function lookupPort(service: String): Int {
+    let ports = Map<String, Int>{
+        "http" => 80i,
+        "https" => 443i,
+        "ssh" => 22i
+    };
+    return ports.get(service);
+}
+
+public function main(): [Int, Int] {
+    return [lookupPort("https"), lookupPort("ssh")];
+}

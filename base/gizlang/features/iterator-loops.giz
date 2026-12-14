@@ -1,0 +1,12 @@
+export function totalChars(words: Vec<string>): i64 {
+    let total: i64 = 0;
+    for (const word of words) {
+        total += word.length;
+    }
+    return total;
+}
+
+function main(): void {
+    console.log(totalChars(["ant", "bear", "cat"]));
+    console.log(totalChars([]));
+}

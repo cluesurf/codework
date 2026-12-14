@@ -1,0 +1,10 @@
+\func doubleInt (n : Int) : Int \elim n
+  | pos k => pos (2 Nat.* k)
+  | neg k => neg (2 Nat.* k)
+
+-- Multiply an integer by 2 while preserving its sign.
+\func doubleValue (n : Int) : Int =>
+  doubleInt n -- doubles both positive and negative inputs
+
+\func checkPos : doubleValue (pos 6) = pos 12 => idp
+\func checkNeg : doubleValue (neg 3) = neg 6 => idp

@@ -1,0 +1,16 @@
+class WildcardPatterns
+
+functions
+
+  -- VDM++ uses the hyphen `-` as its don't-care wildcard pattern.
+  public static Middle[@T]: (@T * @T * @T) -> @T
+  Middle(triple) ==
+    let mk_(-, middleValue, -) = triple in
+      middleValue;
+
+values
+
+  public MiddleInt : int = Middle[int](mk_(1, 42, 9));
+  public MiddleText : seq of char = Middle[seq of char](mk_("a", "b", "c"));
+
+end WildcardPatterns

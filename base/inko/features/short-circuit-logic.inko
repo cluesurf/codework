@@ -1,0 +1,23 @@
+import std.stdio (Stdout)
+
+class Probe {
+  let pub mut @count: Int
+
+  fn pub mut side_effect -> Bool {
+    @count += 1
+    true
+  }
+}
+
+fn pub safe_divides(divisor: Int, dividend: Int) -> Bool {
+  divisor != 0 and (dividend % divisor == 0)
+}
+
+class async Main {
+  fn async main {
+    let probe = Probe(count: 0)
+    let divides = safe_divides(0, 10)
+    let short_circuited = true or probe.side_effect
+    Stdout.new.print('${divides} ${short_circuited} probe_count=${probe.count}')
+  }
+}

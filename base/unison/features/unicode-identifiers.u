@@ -1,0 +1,8 @@
+circleArea : Float -> Float
+circleArea radius =
+  π = 3.14159
+  δ = radius * radius
+  π * δ
+
+samples : (Float, Float)
+samples = (circleArea 2.0, circleArea 1.0)

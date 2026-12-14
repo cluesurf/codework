@@ -1,0 +1,15 @@
+fn safe_div(a: int, b: int) -> int
+    requires b != 0
+{
+    return a / b
+}
+
+fn guarded_divide(a: int, b: int) -> int? {
+    if b != 0 {
+        return some(safe_div(a, b))
+    }
+    return none
+}
+
+print(guarded_divide(10, 2))
+print(guarded_divide(10, 0))

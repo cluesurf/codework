@@ -1,0 +1,24 @@
+class Animal {
+    public virtual function sound(this) -> String {
+        return "..."
+    }
+}
+
+class Dog: Animal {
+    public override function sound(this) -> String {
+        return "woof"
+    }
+}
+
+class Cat: Animal {
+    public override function sound(this) -> String {
+        return "meow"
+    }
+}
+
+function main() {
+    let animals: [Animal] = [Dog(), Cat()]
+    for animal in animals {
+        println("{}", animal.sound())
+    }
+}

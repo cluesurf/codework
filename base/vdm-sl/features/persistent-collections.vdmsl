@@ -1,0 +1,16 @@
+module PersistentCollections
+exports all
+definitions
+
+functions
+
+  DeriveVersion: seq of int * int -> (seq of int) * (seq of int)
+  DeriveVersion(base, item) ==
+    let next = base ^ [item] in
+      mk_(base, next);
+
+  Sample: () -> (seq of int) * (seq of int)
+  Sample() ==
+    DeriveVersion([1, 2, 3], 4);
+
+end PersistentCollections

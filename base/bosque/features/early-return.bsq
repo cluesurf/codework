@@ -1,0 +1,20 @@
+namespace Main;
+
+recursive function scanFirstEven(nums: List<Int>, index: Nat): Int {
+    if (index >= nums.size()) {
+        return -1i;
+    }
+    let current = nums.get(index);
+    if (current % 2i == 0i) {
+        return current;
+    }
+    return scanFirstEven[recursive](nums, index + 1n);
+}
+
+public function firstEven(nums: List<Int>): Int {
+    return scanFirstEven[recursive](nums, 0n);
+}
+
+public function main(): [Int, Int] {
+    return [firstEven(List<Int>{1i, 3i, 8i, 10i}), firstEven(List<Int>{1i, 3i, 5i})];
+}

@@ -1,0 +1,16 @@
+module TypeInference
+
+  use int.Int
+  use list.List
+
+  let rec sum_doubled xs =
+    match xs with
+    | Nil -> 0
+    | Cons head tail -> (head * 2) + sum_doubled tail
+    end
+
+  let verify () =
+    let numbers = Cons 1 (Cons 2 (Cons 3 Nil)) in
+    sum_doubled numbers
+
+end

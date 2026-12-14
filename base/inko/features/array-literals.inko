@@ -1,0 +1,15 @@
+import std.stdio (Stdout)
+
+fn pub inspect_primes -> (Int, Int, Int) {
+  let primes = [2, 3, 5, 7, 11]
+  let first = primes.get(0).or_panic
+  let last = primes.get(primes.size - 1).or_panic
+  (primes.size, first, last)
+}
+
+class async Main {
+  fn async main {
+    let (count, first, last) = inspect_primes
+    Stdout.new.print('(${count}, ${first}, ${last})')
+  }
+}

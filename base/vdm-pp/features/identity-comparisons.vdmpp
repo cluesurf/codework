@@ -1,0 +1,34 @@
+class Node
+
+instance variables
+
+  public value : int;
+
+operations
+
+  public Node: int ==> Node
+  Node(initialValue) == (
+    value := initialValue;
+    return self
+  );
+
+  public HasSameValue: Node ==> bool
+  HasSameValue(other) ==
+    return value = other.value;
+
+end Node
+
+class IdentityComparisons
+
+operations
+
+  public RunChecks: () ==> (bool * bool * bool)
+  RunChecks() == (
+    dcl first : Node := new Node(1);
+    dcl second : Node := new Node(1);
+    dcl same : Node := first;
+    -- Object references compare by identity with `=`.
+    return mk_(first = same, first = second, first.HasSameValue(second))
+  );
+
+end IdentityComparisons

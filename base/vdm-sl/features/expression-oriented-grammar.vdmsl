@@ -1,0 +1,16 @@
+module ExpressionOriented
+exports all
+definitions
+
+functions
+
+  Parity: int -> seq of char
+  Parity(value) ==
+    let label = if value mod 2 = 0 then "even" else "odd" in
+      label;
+
+  Demo: () -> seq of char * seq of char
+  Demo() ==
+    mk_(Parity(4), Parity(7));
+
+end ExpressionOriented

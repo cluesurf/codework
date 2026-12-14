@@ -1,0 +1,12 @@
+public fun safe_div(_ numerator: Int, _ denominator: Int) -> Int {
+  precondition(denominator != 0)
+  return numerator / denominator
+}
+
+public fun main() {
+  let divisor = 2
+  if divisor != 0 {
+    print(safe_div(10, divisor))
+  }
+  // Calling safe_div(10, 0) fails the precondition check before dividing.
+}

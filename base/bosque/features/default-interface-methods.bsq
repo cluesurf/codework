@@ -1,0 +1,25 @@
+namespace Main;
+
+public concept Greeter {
+    abstract method name(): String;
+    virtual method welcome(): String {
+        return String::concat("Hello, ", this.name());
+    }
+}
+
+public entity PlainGreeter provides Greeter {
+    field person: String;
+    override method name(): String { return this.person; }
+}
+
+public entity FormalGreeter provides Greeter {
+    field person: String;
+    override method name(): String { return this.person; }
+    override method welcome(): String {
+        return String::concat("Greetings, Dr. ", this.name());
+    }
+}
+
+public function main(): [String, String] {
+    return [PlainGreeter{"Mia"}.welcome(), FormalGreeter{"Mia"}.welcome()];
+}

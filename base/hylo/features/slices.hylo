@@ -1,0 +1,14 @@
+public fun sum_slice(_ slice: Slice<Array<Int>>) -> Int {
+  var total = 0
+  for let value in slice {
+    &total += value
+  }
+  return total
+}
+
+public fun main() {
+  let items = [10, 20, 30, 40, 50]
+  // Borrows elements [20, 30, 40] as a zero-copy contiguous view.
+  let middle = items[1 ..< 4]
+  print(sum_slice(middle))
+}

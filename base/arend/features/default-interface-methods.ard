@@ -1,0 +1,17 @@
+\class Greeter {
+  | name : String
+  | welcome : \Sigma String String
+  \default welcome => ("Hello, ", name)
+}
+
+\class PlainGreeter \extends Greeter
+
+\class FormalGreeter \extends Greeter {
+  | welcome => ("Greetings, Dr. ", name)
+}
+
+\func plain : PlainGreeter => \new PlainGreeter { | name => "Mia" }
+\func formal : FormalGreeter => \new FormalGreeter { | name => "Mia" }
+
+\func checkPlain : plain.welcome = ("Hello, ", "Mia") => idp
+\func checkFormal : formal.welcome = ("Greetings, Dr. ", "Mia") => idp

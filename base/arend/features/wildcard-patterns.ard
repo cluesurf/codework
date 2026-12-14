@@ -1,0 +1,6 @@
+-- Wildcard slots ignore outer tuple elements without introducing unused names.
+\func middle {A B C : \Type} (triple : \Sigma A B C) : B
+  | (_, y, _) => y
+
+\func checkNat : middle (1, 42, 9) = 42 => idp
+\func checkStr : middle ("a", "b", "c") = "b" => idp

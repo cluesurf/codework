@@ -1,0 +1,12 @@
+module UnitType
+
+  let record_ping () : unit = ()
+
+  let verify_unit () : bool
+    ensures { result = true }
+  = let ping_result = record_ping () in
+    let matches = ping_result = () in
+    assert { matches };
+    matches
+
+end

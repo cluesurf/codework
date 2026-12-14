@@ -1,0 +1,13 @@
+unique type Named r = { name : Text, rest : r }
+unique type Badged r = { name : Text, badge : Text, rest : r }
+
+-- Preserves an open extra-field remainder `r` alongside an open ability row `{e}`.
+addBadge : (Text ->{e} Text) -> Named r ->{e} Badged r
+addBadge normalize record =
+  Badged.Badged (normalize (Named.name record)) "vip" (Named.rest record)
+
+ada : Badged Nat
+ada = addBadge (n -> n) (Named.Named "Ada" 36)
+
+lin : Badged ()
+lin = addBadge (n -> n) (Named.Named "Lin" ())

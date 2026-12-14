@@ -1,0 +1,24 @@
+module SymbolLiterals
+exports all
+definitions
+
+types
+
+  Status = <READY> | <PAUSED>;
+
+values
+
+  Left: Status = <READY>;
+  Right: Status = <READY>;
+  Paused: Status = <PAUSED>;
+
+functions
+
+  SameIdentity: Status * Status -> bool
+  SameIdentity(a, b) == a = b;
+
+  Samples: () -> bool * bool
+  Samples() ==
+    mk_(SameIdentity(Left, Right), SameIdentity(Left, Paused));
+
+end SymbolLiterals

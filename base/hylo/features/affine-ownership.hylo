@@ -1,0 +1,15 @@
+public type Ticket: Deinitializable {
+  public var id: Int
+  public memberwise init
+}
+
+public fun redeem(_ ticket: sink Ticket) -> String {
+  return "redeemed-\(ticket.id)"
+}
+
+public fun main() {
+  let ticket = Ticket(id: 42)
+  print(redeem(ticket))
+  // Calling redeem(ticket) a second time fails with a use-after-move error.
+  _ = Ticket(id: 99)
+}

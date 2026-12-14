@@ -1,0 +1,14 @@
+unique type Result e a
+  = Ok a
+  | Err e
+
+parsePort : Text -> Result Text Nat
+parsePort text =
+  match Nat.fromText text with
+    None -> Result.Err "invalid port"
+    Some port ->
+      if port >= 1 && port <= 65535 then Result.Ok port
+      else Result.Err "out of range"
+
+samples : (Result Text Nat, Result Text Nat, Result Text Nat)
+samples = (parsePort "8080", parsePort "0", parsePort "abc")

@@ -1,0 +1,19 @@
+module BoundedNumericTypes
+exports all
+definitions
+
+types
+
+  Percentage = nat
+  inv p == p <= 100;
+
+functions
+
+  ScaleScore: Percentage -> Percentage
+  ScaleScore(p) == p;
+
+  -- `ScaleScore(120)` violates the `Percentage` type invariant (`p <= 100`).
+  ValidSample: () -> Percentage
+  ValidSample() == ScaleScore(75);
+
+end BoundedNumericTypes

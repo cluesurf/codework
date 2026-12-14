@@ -1,0 +1,8 @@
+pub fn add(a: i64, b: i64) -> i64:
+    return a + b
+
+tests:
+    use std.testing.{assert_equal}
+
+    it("adds integers"):
+        assert_equal(add(2, 3), 5)

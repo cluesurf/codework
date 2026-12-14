@@ -1,0 +1,12 @@
+module CharacterLiterals
+
+from "char" include Char
+
+provide let letter: Char = 'A'
+provide let omega: Char = 'Ω'
+
+provide let letterCode = Char.code(letter)
+provide let omegaCode = Char.code(omega)
+
+assert letterCode == 65
+assert omegaCode == 937

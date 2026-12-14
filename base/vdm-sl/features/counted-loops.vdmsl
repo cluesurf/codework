@@ -1,0 +1,19 @@
+module CountedLoops
+exports all
+definitions
+
+operations
+
+  SumSquares: int * int ==> int
+  SumSquares(low, high) == (
+    dcl total: int := 0;
+    for i = low to high by 1 do
+      total := total + i * i;
+    return total;
+  );
+
+  Samples: () ==> int * int
+  Samples() ==
+    return mk_(SumSquares(1, 5), SumSquares(1, 3));
+
+end CountedLoops

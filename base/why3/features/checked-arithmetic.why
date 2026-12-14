@@ -1,0 +1,19 @@
+module CheckedArithmetic
+
+  use mach.int.UInt8
+  use int.Int
+  use option.Option
+
+  let checked_add (a b : uint8) : option uint8
+    ensures { match result with
+              | Some s -> UInt8.to_int s = UInt8.to_int a + UInt8.to_int b
+              | None -> UInt8.to_int a + UInt8.to_int b > 255
+              end }
+  = let limit : uint8 = UInt8.of_int 255 in
+    if UInt8.(a <= limit - b) then Some UInt8.(a + b) else None
+
+  let verify () : (option uint8, option uint8) =
+    (checked_add (UInt8.of_int 200) (UInt8.of_int 50),
+     checked_add (UInt8.of_int 250) (UInt8.of_int 10))
+
+end

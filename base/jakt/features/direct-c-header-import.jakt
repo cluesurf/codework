@@ -1,0 +1,8 @@
+import extern c "math.h" {
+    extern function sqrt(anon value: f64) -> f64
+}
+
+function main() {
+    let value = sqrt(81.0)
+    println("{:.1}", value)
+}

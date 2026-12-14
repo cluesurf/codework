@@ -1,0 +1,12 @@
+\data List (A : \Type)
+  | nil
+  | \infixr 5 :: A (List A)
+
+-- Strictly positive recursion inside List is accepted by Arend.
+\data Tree
+  | node (List Tree)
+
+\func leafTree : Tree => node nil
+
+-- Contravariant self-reference would break logical consistency and is rejected:
+-- \data Bad | wrap (Bad -> Bool)

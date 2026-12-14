@@ -1,0 +1,18 @@
+namespace Main;
+
+public function safeDiv(a: Int, b: Int): Int
+    requires b != 0i;
+{
+    return a / b;
+}
+
+public function divideOrZero(a: Int, b: Int): Int {
+    if (b != 0i) {
+        return safeDiv(a, b);
+    }
+    return 0i;
+}
+
+public function main(): [Int, Int] {
+    return [divideOrZero(10i, 2i), divideOrZero(10i, 0i)];
+}

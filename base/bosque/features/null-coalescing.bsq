@@ -1,0 +1,9 @@
+namespace Main;
+
+public function resolveTimeout(timeout: Option<Int>): Int {
+    return timeout ?| 30i;
+}
+
+public function main(): [Int, Int, Int] {
+    return [resolveTimeout(none), resolveTimeout(some(0i)), resolveTimeout(some(10i))];
+}

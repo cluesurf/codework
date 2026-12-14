@@ -1,0 +1,8 @@
+-- Heterogeneous pairs use built-in Sigma product types with .1 and .2 projections.
+\func historian : \Sigma String Nat => ("Ada", 1843)
+
+\func firstElem {A B : \Type} (pair : \Sigma A B) : A => pair.1
+\func secondElem {A B : \Type} (pair : \Sigma A B) : B => pair.2
+
+\func checkName : firstElem historian = "Ada" => idp
+\func checkYear : secondElem historian = 1843 => idp

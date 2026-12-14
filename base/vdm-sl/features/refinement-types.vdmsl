@@ -1,0 +1,21 @@
+module RefinementTypes
+exports all
+definitions
+
+types
+
+  NonZero = int
+  inv x == x <> 0;
+
+functions
+
+  Divide: int * NonZero -> int
+  Divide(n, d) ==
+    n div d;
+
+  -- `Divide(20, 0)` is rejected because `0` violates `NonZero`'s invariant.
+  ValidSample: () -> int
+  ValidSample() ==
+    Divide(20, 4);
+
+end RefinementTypes

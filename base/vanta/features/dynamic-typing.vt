@@ -1,0 +1,9 @@
+fn dynamic_sequence() -> list<int> {
+    let mut slot: any = 10
+    let added: int = slot + 5
+    slot = "ten"
+    let length: int = len(slot)
+    return [added, length]
+}
+
+print(dynamic_sequence())

@@ -1,0 +1,18 @@
+export type RaisesDivZero = "division_by_zero";
+
+// Declares its failure effect explicitly in the signature.
+export function divideSafe(first: i64, second: i64): i64 throws RaisesDivZero {
+    if (second === 0) {
+        throw "division_by_zero";
+    }
+    return first / second;
+}
+
+// Pure function carrying an empty effect set; calling divideSafe unhandled is rejected.
+export function addExact(first: i64, second: i64): i64 {
+    return first + second;
+}
+
+function main(): void {
+    console.log(addExact(3, 4));
+}

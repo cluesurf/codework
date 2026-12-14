@@ -1,0 +1,10 @@
+public type Container<T: Copyable = String> {
+  public var value: T
+  public memberwise init
+}
+
+public fun main() {
+  let text_box = Container(value: "ready")
+  let number_box = Container<Int>(value: 42)
+  print("\(text_box.value) \(number_box.value)")
+}

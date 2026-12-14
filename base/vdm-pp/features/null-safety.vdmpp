@@ -1,0 +1,19 @@
+class NullSafety
+
+functions
+
+  public static FindCity: seq of char -> [seq of char]
+  FindCity(code) ==
+    if code = "BKY" then "Berkeley" else nil;
+
+  public static CityOrUnknown: seq of char -> seq of char
+  CityOrUnknown(code) ==
+    let city = FindCity(code) in
+      if city = nil then "unknown" else city;
+
+values
+
+  public FoundCity : seq of char = CityOrUnknown("BKY");
+  public MissingCity : seq of char = CityOrUnknown("ZZZ");
+
+end NullSafety

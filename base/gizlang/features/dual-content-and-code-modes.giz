@@ -1,0 +1,12 @@
+// Gizlang `.ghtml` and view functions mix typed code bindings with inline markup.
+export function renderDocument(): View {
+    const items: Vec<string> = ["Ada", "Lin"];
+    return (
+        <section>
+            <h1>Contributors</h1>
+            <ul>
+                {items.map((name: string): View => <li>{name}</li>)}
+            </ul>
+        </section>
+    );
+}

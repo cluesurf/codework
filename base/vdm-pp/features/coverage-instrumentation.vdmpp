@@ -1,0 +1,18 @@
+-- Collect exact line and branch coverage in VDMJ with:
+--   vdmj -vdmpp -c -e "new CoverageInstrumentation().TestPositive()" coverage-instrumentation.vdmpp
+class CoverageInstrumentation
+
+functions
+
+  public static Classify: int -> seq of char
+  Classify(number) ==
+    if number > 0 then "positive"
+    else "non-positive";
+
+operations
+
+  public TestPositive: () ==> bool
+  TestPositive() ==
+    return Classify(5) = "positive";
+
+end CoverageInstrumentation

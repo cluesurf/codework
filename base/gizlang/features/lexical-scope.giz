@@ -1,0 +1,14 @@
+const base: i64 = 10;
+
+export function addBase(value: i64): i64 {
+    return value + base;
+}
+
+export function callWithLocalBase(): i64 {
+    const base: i64 = 100;
+    return addBase(5) + (base - base);
+}
+
+function main(): void {
+    console.log(callWithLocalBase());
+}

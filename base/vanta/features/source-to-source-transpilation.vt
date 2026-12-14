@@ -1,0 +1,7 @@
+// Transpile typed Vanta source to Go or C via the native/LLVM backends:
+// vanta build --native source-to-source-transpilation.vt -o greet
+fn greet(name: string) -> string {
+    return "Hello, ${name}!"
+}
+
+print(greet("Ada"))

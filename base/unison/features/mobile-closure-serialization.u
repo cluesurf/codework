@@ -1,0 +1,12 @@
+makeMultiplier : Int -> (Int -> Int)
+makeMultiplier multiplier =
+  x -> x * multiplier
+
+-- Unison transmits the closure hash and captured `multiplier` directly to the remote worker.
+evalRemoteClosure : Location -> Int -> Int ->{Remote} Int
+evalRemoteClosure worker multiplier input =
+  scale = makeMultiplier multiplier
+  Remote.at worker do scale input
+
+runSample : Location ->{Remote} Int
+runSample worker = evalRemoteClosure worker +3 +14

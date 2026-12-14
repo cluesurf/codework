@@ -1,0 +1,14 @@
+import std.stdio (Stdout)
+
+fn pub first_or_default[T](items: Array[T], fallback: T) -> T {
+  items.into_iter.next.or(fallback)
+}
+
+class async Main {
+  fn async main {
+    let empty: Array[String] = []
+    let out = Stdout.new
+    out.print('${first_or_default([10, 20], 0)}')
+    out.print(first_or_default(empty, 'none'))
+  }
+}

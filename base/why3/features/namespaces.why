@@ -1,0 +1,19 @@
+module Namespaces
+
+  use string.String
+
+  scope Csv
+    let format (a b : string) : string =
+      concat a (concat "," b)
+  end
+
+  scope Tsv
+    let format (a b : string) : string =
+      concat a (concat "\t" b)
+  end
+
+  let main () : (string, string)
+    ensures { result = ("a,b", "a\tb") }
+  = (Csv.format "a" "b", Tsv.format "a" "b")
+
+end

@@ -1,0 +1,14 @@
+public type Vec2: Copyable, Equatable {
+  public var x: Int
+  public var y: Int
+  public memberwise init
+
+  public fun infix+ (_ other: Self) -> Self {
+    return Vec2(x: x + other.x, y: y + other.y)
+  }
+}
+
+public fun main() {
+  let sum = Vec2(x: 1, y: 2) + Vec2(x: 3, y: 4)
+  print("\(sum.x) \(sum.y)")
+}

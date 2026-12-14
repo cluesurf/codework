@@ -1,0 +1,16 @@
+module Destructuring
+
+  use int.Int
+
+  type point = {
+    x : int;
+    y : int;
+  }
+
+  let verify () : (int, int, string, int)
+    ensures { result = (3, 4, "Ada", 42) }
+  = let { x = px; y = py } = { x = 3; y = 4 } in
+    let (name, score) = ("Ada", 42) in
+    (px, py, name, score)
+
+end

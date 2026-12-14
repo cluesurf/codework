@@ -1,0 +1,13 @@
+class DictionaryComprehensions
+
+functions
+
+  public static OddSquares: seq of int -> map int to int
+  OddSquares(numbers) ==
+    { n |-> n * n | n in set elems numbers & n mod 2 = 1 };
+
+values
+
+  public ResultMap : map int to int = OddSquares([1, 2, 3, 4, 5]);
+
+end DictionaryComprehensions

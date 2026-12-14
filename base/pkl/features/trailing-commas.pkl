@@ -1,0 +1,14 @@
+colors: List<String> = List(
+  "red",
+  "green",
+  "blue",
+)
+
+function joinTwo(
+  first: String,
+  second: String,
+): String =
+  "\(first)-\(second)"
+
+colorCount = colors.length       // 3
+joined = joinTwo("red", "blue",) // "red-blue"

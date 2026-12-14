@@ -1,0 +1,12 @@
+module WildcardPatterns
+
+  let middle (triple : ('a, 'b, 'c)) : 'b =
+    match triple with
+    | (_, y, _) -> y
+    end
+
+  let verify () : (int, string)
+    ensures { result = (42, "b") }
+  = (middle (1, 42, 9), middle ("a", "b", "c"))
+
+end

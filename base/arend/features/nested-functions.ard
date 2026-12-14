@@ -1,0 +1,23 @@
+\data Bool | true | false
+
+\func leq (a b : Nat) : Bool \elim a, b
+  | 0, _ => true
+  | suc _, 0 => false
+  | suc a', suc b' => leq a' b'
+
+\func isqrtGo (target fuel guess : Nat) : Nat \elim fuel
+  | 0 => guess
+  | suc f => \case leq (suc guess Nat.* suc guess) target \with {
+    | true => isqrtGo target f (suc guess)
+    | false => guess
+  }
+
+\func hypotenuse (width height : Nat) : Nat =>
+  \let sumSq => square width Nat.+ square height
+  \in isqrtGo sumSq sumSq 0
+  \where {
+    \func square (value : Nat) : Nat => value Nat.* value
+  }
+
+\func check34 : hypotenuse 3 4 = 5 => idp
+\func check512 : hypotenuse 5 12 = 13 => idp

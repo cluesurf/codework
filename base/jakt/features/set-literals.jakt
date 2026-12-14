@@ -1,0 +1,8 @@
+function unique_tag_count() throws -> usize {
+    let tags = {"red", "blue", "red", "green"}
+    return tags.size()
+}
+
+function main() {
+    println("{}", unique_tag_count())
+}

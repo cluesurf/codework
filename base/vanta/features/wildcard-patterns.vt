@@ -1,0 +1,8 @@
+fn middle<T>(triple: (T, T, T)) -> T {
+    return match triple {
+        (_, y, _) => y,
+    }
+}
+
+print(middle((1, 42, 9)))
+print(middle(("a", "b", "c")))

@@ -1,0 +1,20 @@
+fun add_one(_ value: Int) -> Int {
+  return value + 1
+}
+
+fun square(_ value: Int) -> Int {
+  return value * value
+}
+
+public fun apply_all(_ operations: Array<[](_ value: Int) -> Int>, _ start: Int) -> Int {
+  var current = start
+  for let operation in operations {
+    &current = operation(current)
+  }
+  return current
+}
+
+public fun main() {
+  let operations: Array<[](_ value: Int) -> Int> = [add_one, square]
+  print(apply_all(operations, 3))
+}

@@ -1,0 +1,12 @@
+module ArrayLiterals
+exports all
+definitions
+
+functions
+
+  InspectPrimes: () -> nat * int * int
+  InspectPrimes() ==
+    let primes = [2, 3, 5, 7, 11] in
+      mk_(len primes, hd primes, primes(len primes));
+
+end ArrayLiterals

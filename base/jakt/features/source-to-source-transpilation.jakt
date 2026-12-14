@@ -1,0 +1,10 @@
+// Emit readable C++20 source without invoking the final linker:
+// jakt -S -B build source-to-source-transpilation.jakt
+// clang++ -std=c++20 -I runtime build/source-to-source-transpilation.cpp -o hello
+function greet(anon name: String) throws -> String {
+    return format("Hello, {}!", name)
+}
+
+function main() {
+    println("{}", greet("Ada"))
+}

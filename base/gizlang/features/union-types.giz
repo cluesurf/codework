@@ -1,0 +1,11 @@
+export function formatId(id: i64 | string): string {
+    if (typeof id === "string") {
+        return `@${id}`;
+    }
+    return `#${id}`;
+}
+
+function main(): void {
+    console.log(formatId(42));
+    console.log(formatId("ada"));
+}

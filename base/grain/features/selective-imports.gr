@@ -1,0 +1,9 @@
+module SelectiveImports
+
+from "./stats" include Stats
+use Stats.{ min, max }
+
+provide let bounds = (a: Number, b: Number) => {
+  // Only `min` and `max` enter scope; calling `abs(-3)` is an unbound error.
+  (min(a, b), max(a, b))
+}

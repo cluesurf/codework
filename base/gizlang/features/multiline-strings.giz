@@ -1,0 +1,9 @@
+export const address: string = `Line 1
+Line 2`;
+
+function main(): void {
+    const lines = address.split("\n");
+    console.log(lines.length);
+    console.log(lines[0]);
+    console.log(lines[1]);
+}

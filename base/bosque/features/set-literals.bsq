@@ -1,0 +1,10 @@
+namespace Main;
+
+public function uniqueTagCount(): Nat {
+    let tags = Set<String>{"red", "blue", "red", "green"};
+    return tags.size();
+}
+
+public function main(): Nat {
+    return uniqueTagCount();
+}

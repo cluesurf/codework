@@ -1,0 +1,9 @@
+module ShiftOperators
+
+provide let leftShift = 3 << 2
+provide let arithRightShift = -16 >> 2
+provide let logicalRightShift = -16 >>> 2
+
+assert leftShift == 12
+assert arithRightShift == -4
+assert logicalRightShift == 1073741820

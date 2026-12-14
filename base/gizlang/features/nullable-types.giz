@@ -1,0 +1,16 @@
+export function findNick(id: i64): string | null {
+    return id === 1 ? "ada" : null;
+}
+
+export function nickLength(id: i64): i64 {
+    const nickname = findNick(id);
+    if (nickname === null) {
+        return 0;
+    }
+    return nickname.length;
+}
+
+function main(): void {
+    console.log(nickLength(1));
+    console.log(nickLength(9));
+}

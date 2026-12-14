@@ -1,0 +1,10 @@
+-- Names in Unison are mutable pointers into a content-addressed codebase store.
+-- Running `alias.term addOne increment` in UCM points both names to one stored hash.
+addOne : Nat -> Nat
+addOne n = n + 1
+
+increment : Nat -> Nat
+increment = addOne
+
+sameResult : Boolean
+sameResult = addOne 4 == increment 4 && addOne 4 == 5

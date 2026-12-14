@@ -1,0 +1,7 @@
+namespace Main;
+
+public function main(): [Bool, Decimal] {
+    let exactMatch = (0.1d + 0.2d) == 0.3d;
+    let totalPrice = 19.99d * 3.0d;
+    return [exactMatch, totalPrice];
+}

@@ -1,0 +1,16 @@
+import std.stdio (Stdout)
+
+fn pub record_ping -> Nil {
+  nil
+}
+
+fn pub verify_unit -> Bool {
+  let done: Nil = record_ping
+  done == nil
+}
+
+class async Main {
+  fn async main {
+    Stdout.new.print('${verify_unit}')
+  }
+}

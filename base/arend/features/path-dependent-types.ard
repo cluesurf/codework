@@ -1,0 +1,17 @@
+\class Graph {
+  | Node : \Type
+  | makeNode : Nat -> Node
+  | connect : Node -> Node -> \Sigma Nat Nat
+}
+
+\func makeIntGraph : Graph \cowith
+  | Node => Nat
+  | makeNode n => n
+  | connect a b => (a, b)
+
+-- Given two abstract Graph instances, g1.Node and g2.Node are distinct types.
+\func linkSame (g1 : Graph) : \Sigma Nat Nat =>
+  g1.connect (g1.makeNode 1) (g1.makeNode 2)
+
+-- g1.connect (g1.makeNode 1) (g2.makeNode 2) fails because g2.Node != g1.Node.
+\func checkLink : linkSame makeIntGraph = (1, 2) => idp

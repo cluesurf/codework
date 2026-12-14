@@ -1,0 +1,19 @@
+module EarlyReturn
+exports all
+definitions
+
+operations
+
+  FirstEven: seq of int ==> int
+  FirstEven(nums) == (
+    for value in nums do
+      if value mod 2 = 0 then
+        return value;
+    return -1;
+  );
+
+  Samples: () ==> int * int
+  Samples() ==
+    return mk_(FirstEven([1, 3, 8, 10]), FirstEven([1, 3, 5]));
+
+end EarlyReturn

@@ -1,0 +1,15 @@
+module VariableAssignment
+exports all
+definitions
+
+operations
+
+  ComputeScore: () ==> int
+  ComputeScore() == (
+    dcl score: int := 10;
+    score := score + 15;
+    score := 40;
+    return score;
+  );
+
+end VariableAssignment

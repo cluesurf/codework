@@ -1,0 +1,9 @@
+export function inspectPrimes(): [i64, i64, i64] {
+    const primes: Vec<i64> = [2, 3, 5, 7, 11];
+    return [primes.length, primes[0], primes[primes.length - 1]];
+}
+
+function main(): void {
+    const [length, first, last] = inspectPrimes();
+    console.log(`${length}, ${first}, ${last}`);
+}

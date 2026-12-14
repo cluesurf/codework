@@ -1,0 +1,19 @@
+module TaggedUnions
+
+from "float64" include Float64
+
+provide enum Shape {
+  Circle(Float64),
+  Rect(Float64, Float64),
+}
+
+provide let area = (shape: Shape) => {
+  use Float64.{ (*) }
+  match (shape) {
+    Circle(radius) => 3.141592653589793d * radius * radius,
+    Rect(width, height) => width * height,
+  }
+}
+
+assert area(Rect(3.0d, 4.0d)) == 12.0d
+assert Float64.toNumber(area(Circle(2.0d))) > 12.5663

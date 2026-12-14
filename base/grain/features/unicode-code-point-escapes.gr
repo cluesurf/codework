@@ -1,0 +1,14 @@
+module UnicodeEscapes
+
+from "array" include Array
+from "char" include Char
+from "string" include String
+
+provide let badge = "\u{03BB} \u{1F680}"
+
+provide let scalarValues = (text: String) => {
+  Array.map(Char.code, String.explode(text))
+}
+
+assert badge == "λ 🚀"
+assert scalarValues(badge) == [> 0x03BB, 0x0020, 0x1F680]

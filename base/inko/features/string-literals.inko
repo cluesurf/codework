@@ -1,0 +1,10 @@
+import std.stdio (Stdout)
+
+class async Main {
+  fn async main {
+    let greeting = "Hello, \"world\"\n"
+    let out = Stdout.new
+    out.write_string(greeting)
+    out.print('${greeting.size}')
+  }
+}

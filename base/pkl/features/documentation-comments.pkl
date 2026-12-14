@@ -1,0 +1,9 @@
+/// Returns twice the supplied integer value.
+///
+/// - `n`: Input integer to multiply by two.
+/// - Returns: The doubled integer `n * 2`.
+function double(n: Int): Int =
+  n * 2
+
+// `pkl doc` attaches the `///` Markdown comment above to `double`.
+doubled = double(6) // 12

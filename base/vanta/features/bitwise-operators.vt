@@ -1,0 +1,9 @@
+let mask_a = 0b1100
+let mask_b = 0b1010
+
+let bit_and = mask_a & mask_b
+let bit_or = mask_a | mask_b
+let bit_xor = mask_a ^ mask_b
+let bit_not_4 = (~mask_a) & 0b1111
+
+print(bit_and, bit_or, bit_xor, bit_not_4)

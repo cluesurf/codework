@@ -1,0 +1,18 @@
+struct Node:
+    value: string
+    next: Node?
+
+fn create_orphan_cycle() -> void:
+    mut orphan_a := box(Node { value: "a", next: .None })
+    mut orphan_b := box(Node { value: "b", next: .Some(orphan_a) })
+    orphan_a.next = .Some(orphan_b)
+
+pub fn main() -> void $ Console:
+    tail := box(Node { value: "tail", next: .None })
+    middle := box(Node { value: "middle", next: .Some(tail) })
+    head := box(Node { value: "head", next: .Some(middle) })
+    create_orphan_cycle()
+    # WasmGC tracing reclaims the unreachable cycle while keeping head live.
+    if let .Some(m) = head.next:
+        if let .Some(t) = m.next:
+            println(t.value)

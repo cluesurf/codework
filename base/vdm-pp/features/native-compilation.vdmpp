@@ -1,0 +1,11 @@
+-- Workaround: transpile VDM++ to C++ with Overture/VDMTools and compile natively:
+--   vdm2cpp native-compilation.vdmpp && c++ -O2 NativeCompilation.cpp -o hello && ./hello
+class NativeCompilation
+
+operations
+
+  public Run: () ==> seq of char
+  Run() ==
+    return "Hello, Ada!";
+
+end NativeCompilation

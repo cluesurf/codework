@@ -1,0 +1,8 @@
+// Compile to portable bytecode and run on the Vanta bytecode VM:
+// vanta build --bytecode bytecode-virtual-machine.vt -o hello.vbc
+// vanta run --fast bytecode-virtual-machine.vt
+fn greeting() -> string {
+    return "Hello, Ada!"
+}
+
+print(greeting())

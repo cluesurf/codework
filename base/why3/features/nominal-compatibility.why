@@ -1,0 +1,18 @@
+module NominalCompatibility
+
+  use int.Int
+
+  type account = { account_id : int }
+  type customer = { customer_id : int }
+
+  let close_account (account : account) : string =
+    if account.account_id = 1 then "closed-1" else "closed"
+
+  let verify () : string
+    ensures { result = "closed-1" }
+  = let a = { account_id = 1 } in
+    let _c = { customer_id = 1 } in
+    (* close_account _c is rejected: customer and account are distinct nominal types *)
+    close_account a
+
+end

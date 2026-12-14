@@ -1,0 +1,15 @@
+import * as Sql from "gizlang/sql";
+
+export interface Employee {
+    name: string;
+    department: string;
+    salary: i64;
+}
+
+export function engineeringNames(employees: Vec<Employee>): Vec<string> {
+    return Sql.from(employees)
+        .where((employee: Employee): boolean => employee.department === "Eng")
+        .orderByDesc((employee: Employee): i64 => employee.salary)
+        .select((employee: Employee): string => employee.name)
+        .toVec();
+}

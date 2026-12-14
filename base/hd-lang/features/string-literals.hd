@@ -1,0 +1,6 @@
+pub fn main() -> void $ Console:
+    greeting := "Hello, \"world\"\n"
+    size := greeting.len()
+    has_newline := greeting.ends_with("\n")
+    println("len=$size ends_with_lf=$has_newline")
+    print(greeting)

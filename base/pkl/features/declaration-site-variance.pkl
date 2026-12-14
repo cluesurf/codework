@@ -1,0 +1,20 @@
+open class Animal {
+  species: String = "animal"
+}
+
+class Dog extends Animal {
+  species = "dog"
+}
+
+// Built-in `Function0<out Result>` is covariant and `Function1<in Param1, out Result>` is contravariant.
+typealias Producer<T> = Function0<T>
+typealias Consumer<T> = Function1<T, String>
+
+dogProducer: Producer<Dog> = () -> new Dog {}
+animalProducer: Producer<Animal> = dogProducer
+
+animalConsumer: Consumer<Animal> = (a) -> a.species
+dogConsumer: Consumer<Dog> = animalConsumer
+
+producedSpecies: String = animalProducer.apply().species // "dog"
+consumedSpecies: String = dogConsumer.apply(new Dog {})  // "dog"

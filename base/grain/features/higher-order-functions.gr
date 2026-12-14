@@ -1,0 +1,8 @@
+module HigherOrderFunctions
+
+provide let applyTwice = (transform: (Number) => Number, value: Number) => {
+  transform(transform(value))
+}
+
+assert applyTwice(x => x + 3, 4) == 10
+assert applyTwice(x => x * 2, 3) == 12

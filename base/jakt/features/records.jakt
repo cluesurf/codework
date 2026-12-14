@@ -1,0 +1,13 @@
+struct Book {
+    title: String
+    pages: usize
+}
+
+function summarize_book(anon book: Book) throws -> String {
+    return format("{} ({} pages)", book.title, book.pages)
+}
+
+function main() {
+    let book = Book(title: "SICP", pages: 657)
+    println("{}", summarize_book(book))
+}

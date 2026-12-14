@@ -1,0 +1,10 @@
+\data Shape
+  | circle Nat
+  | rect Nat Nat
+
+\func area (shape : Shape) : Nat \elim shape
+  | circle radius => 314159 Nat.* radius Nat.* radius
+  | rect width height => width Nat.* height
+
+\func checkRect : area (rect 3 4) = 12 => idp
+\func checkCircle : area (circle 2) = 1256636 => idp

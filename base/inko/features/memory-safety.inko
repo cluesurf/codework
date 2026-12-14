@@ -1,0 +1,18 @@
+import std.stdio (Stdout)
+
+fn pub sum_slice(values: ref Array[Int]) -> Int {
+  let mut total = 0
+  for value in values.iter {
+    total += value
+  }
+  total
+}
+
+class async Main {
+  fn async main {
+    let values = [2, 4, 6]
+    let sum = sum_slice(values)
+    values.push(8)
+    Stdout.new.print('sum=${sum} size=${values.size}')
+  }
+}

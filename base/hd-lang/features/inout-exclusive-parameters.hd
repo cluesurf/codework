@@ -1,0 +1,13 @@
+pub fn deposit(account_balance: &mut i64, amount: i64) -> void:
+    *account_balance += amount
+
+pub fn transfer(source: &mut i64, target: &mut i64, amount: i64) -> void:
+    *source -= amount
+    *target += amount
+
+pub fn main() -> void $ Console:
+    mut balance: i64 = 100
+    deposit(&mut balance, 40)
+    # Passing the same variable twice violates exclusivity at compile time:
+    # transfer(&mut balance, &mut balance, 20)
+    println("balance=$balance")

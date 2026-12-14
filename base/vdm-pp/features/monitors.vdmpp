@@ -1,0 +1,65 @@
+class BoundedSlot
+
+instance variables
+
+  private stored : int := 0;
+  private hasValue : bool := false;
+
+operations
+
+  public Put: int ==> ()
+  Put(value) == (
+    stored := value;
+    hasValue := true
+  );
+
+  public Take: () ==> int
+  Take() == (
+    dcl result : int := stored;
+    hasValue := false;
+    return result
+  );
+
+sync
+
+  mutex(Put, Take);
+  per Put => not hasValue;
+  per Take => hasValue;
+
+end BoundedSlot
+
+class Producer
+
+instance variables
+
+  private slot : BoundedSlot;
+  private payload : int;
+
+operations
+
+  public Producer: BoundedSlot * int ==> Producer
+  Producer(targetSlot, value) == (
+    slot := targetSlot;
+    payload := value;
+    return self
+  );
+
+thread
+
+  slot.Put(payload)
+
+end Producer
+
+class MonitorTransfer
+
+operations
+
+  public TransferThroughMonitor: int ==> int
+  TransferThroughMonitor(value) == (
+    dcl slot : BoundedSlot := new BoundedSlot();
+    dcl producer : Producer := new Producer(slot, value);
+    start(producer);
+    return slot.Take()
+  );
+
+end MonitorTransfer

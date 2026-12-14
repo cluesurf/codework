@@ -1,0 +1,17 @@
+class Destructuring
+
+types
+
+  public Point ::
+    x : int
+    y : int;
+
+functions
+
+  public static UnpackExample: () -> (int * int * seq of char * int)
+  UnpackExample() ==
+    let mk_Point(x, y) = mk_Point(3, 4),
+        mk_(name, score) = mk_("Ada", 42) in
+      mk_(x, y, name, score);
+
+end Destructuring

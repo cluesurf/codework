@@ -1,0 +1,20 @@
+\data Bool | true | false
+
+\func geq (a b : Nat) : Bool \elim a, b
+  | _, 0 => true
+  | 0, suc _ => false
+  | suc a', suc b' => geq a' b'
+
+\func classify (temp : Nat) : String =>
+  \let tier => \case geq temp 30 \with {
+    | true => "hot"
+    | false => \case geq temp 15 \with {
+      | true => "mild"
+      | false => "cold"
+    }
+  }
+  \in tier
+
+\func checkHot : classify 32 = "hot" => idp
+\func checkMild : classify 20 = "mild" => idp
+\func checkCold : classify 5 = "cold" => idp

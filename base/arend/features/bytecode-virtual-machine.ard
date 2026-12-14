@@ -1,0 +1,7 @@
+-- Arend compiles .ard modules into portable .arc serialized bytecode verified
+-- and evaluated on the Java Virtual Machine via: java -jar arend.jar Hello.ard
+\module Hello \where {
+  \func message : String => "Hello, Ada!"
+
+  \func checkMessage : message = "Hello, Ada!" => idp
+}

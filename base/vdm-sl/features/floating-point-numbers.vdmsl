@@ -1,0 +1,25 @@
+module FloatingPointNumbers
+exports all
+definitions
+
+types
+
+  IeeeValue = real | <INFINITY> | <NAN>;
+
+functions
+
+  CircleArea: real -> real
+  CircleArea(radius) ==
+    3.141592653589793 * radius * radius;
+
+  DivideIeee: real * real -> IeeeValue
+  DivideIeee(numerator, denominator) ==
+    if denominator <> 0.0 then numerator / denominator
+    elseif numerator = 0.0 then <NAN>
+    else <INFINITY>;
+
+  Samples: () -> real * IeeeValue * IeeeValue
+  Samples() ==
+    mk_(CircleArea(2.5), DivideIeee(1.0, 0.0), DivideIeee(0.0, 0.0));
+
+end FloatingPointNumbers

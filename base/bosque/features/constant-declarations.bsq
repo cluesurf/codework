@@ -1,0 +1,11 @@
+namespace Main;
+
+const MAX_RETRIES: Int = 3i;
+
+public function totalAttempts(extra: Int): Int {
+    return MAX_RETRIES + extra;
+}
+
+public function main(): Int {
+    return totalAttempts(2i);
+}

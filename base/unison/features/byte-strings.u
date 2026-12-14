@@ -1,0 +1,8 @@
+magic : Bytes
+magic = 0xs504e470a
+
+octetList : [Nat]
+octetList = Bytes.toList magic
+
+octetCount : Nat
+octetCount = Bytes.size magic

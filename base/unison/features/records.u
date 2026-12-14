@@ -1,0 +1,11 @@
+unique type Book = { title : Text, pages : Nat }
+
+summary : Book -> Text
+summary book =
+  Book.title book ++ " (" ++ Nat.toText (Book.pages book) ++ " pages)"
+
+sicp : Book
+sicp = Book.Book "SICP" 657
+
+label : Text
+label = summary sicp

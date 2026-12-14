@@ -1,0 +1,17 @@
+class RecordUpdate
+
+types
+
+  public Profile ::
+    name : seq of char
+    role : seq of char
+    active : bool;
+
+values
+
+  public Original : Profile = mk_Profile("Ada", "member", true);
+  public Promoted : Profile = mu(Original, role |-> "admin");
+  public OriginalStillMember : bool = Original.role = "member";
+  public PromotedIsAdmin : bool = Promoted.role = "admin";
+
+end RecordUpdate

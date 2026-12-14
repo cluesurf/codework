@@ -1,0 +1,16 @@
+module StructuralEquality
+
+  use int.Int
+  use list.List
+
+  type node =
+    | Node string (list int)
+
+  let verify () : (bool, bool)
+    ensures { result = (true, false) }
+  = let left = Node "a" (Cons 1 (Cons 2 Nil)) in
+    let right = Node "a" (Cons 1 (Cons 2 Nil)) in
+    let other = Node "a" (Cons 1 (Cons 3 Nil)) in
+    (left = right, left = other)
+
+end

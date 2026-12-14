@@ -1,0 +1,18 @@
+module IrrefutablePatterns
+
+provide let unpackPair = (pair: (Number, Number)) => {
+  let (x, y) = pair
+  (x, y)
+}
+
+provide let unwrapOrZero = (opt: Option<Number>) => {
+  // Refutable patterns such as `let Some(v) = opt` fail compile-time checking.
+  match (opt) {
+    Some(v) => v,
+    None => 0,
+  }
+}
+
+assert unpackPair((2, 5)) == (2, 5)
+assert unwrapOrZero(Some(9)) == 9
+assert unwrapOrZero(None) == 0

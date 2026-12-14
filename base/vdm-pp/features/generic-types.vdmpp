@@ -1,0 +1,15 @@
+-- Workaround: VDM++ supports parametric type parameters on functions (`[@T]`) rather than generic classes.
+class GenericTypes
+
+functions
+
+  public static FirstOrDefault[@T]: seq of @T * @T -> @T
+  FirstOrDefault(items, fallback) ==
+    if items = [] then fallback else hd items;
+
+values
+
+  public FirstNumber : int = FirstOrDefault[int]([10, 20], 0);
+  public EmptyFallback : seq of char = FirstOrDefault[seq of char]([], "none");
+
+end GenericTypes

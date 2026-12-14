@@ -1,0 +1,14 @@
+module InteractiveRepl
+
+  (* Evaluate interactively in Why3's shell or interpreter:
+     why3 execute interactive-repl.why --use=InteractiveRepl "doubled ()"
+     or step goals interactively in: why3 shell interactive-repl.why *)
+  use int.Int
+
+  let x : int = 21
+
+  let doubled () : int
+    ensures { result = 42 }
+  = x * 2
+
+end

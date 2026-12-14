@@ -1,0 +1,11 @@
+module ImportAliases
+
+from "./json-parser" include JsonParser
+from "./toml-parser" include TomlParser
+
+use JsonParser.{ parse as parseJson }
+use TomlParser.{ parse as parseToml }
+
+provide let parseConfigs = () => {
+  (parseJson("{}"), parseToml("a = 1"))
+}

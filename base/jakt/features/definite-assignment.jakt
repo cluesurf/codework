@@ -1,0 +1,15 @@
+function classify_score(anon score: i64) -> String {
+    let status: String
+    if score >= 50 {
+        status = "high"
+    } else {
+        status = "low"
+    }
+    // Omitting the else assignment fails compile-time definite-assignment checks.
+    return status
+}
+
+function main() {
+    println("{}", classify_score(72))
+    println("{}", classify_score(30))
+}

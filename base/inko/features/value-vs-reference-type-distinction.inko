@@ -1,0 +1,25 @@
+import std.stdio (Stdout)
+
+class copy PointStruct {
+  let pub mut @x: Int
+}
+
+class PointClass {
+  let pub mut @x: Int
+}
+
+class async Main {
+  fn async main {
+    let original_struct = PointStruct(x: 1)
+    let mut copy_struct = original_struct
+    copy_struct.x = 99
+
+    let original_class = PointClass(x: 1)
+    let alias_class: mut PointClass = original_class
+    alias_class.x = 99
+
+    let out = Stdout.new
+    out.print('struct original=${original_struct.x} copy=${copy_struct.x}')
+    out.print('class original=${original_class.x} alias=${alias_class.x}')
+  }
+}

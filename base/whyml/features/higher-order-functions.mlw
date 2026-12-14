@@ -1,0 +1,12 @@
+module HigherOrderFunctions
+
+  use int.Int
+
+  let apply_twice (f : int -> int) (value : int) : int =
+    f (f value)
+
+  let verify () : unit =
+    assert { apply_twice (fun x -> x + 3) 4 = 10 };
+    assert { apply_twice (fun x -> x * 2) 3 = 12 }
+
+end

@@ -1,0 +1,9 @@
+public fun main() {
+  let base = 10
+  let next = base + 5
+  // Reassigning `base` is rejected because `let` bindings are immutable.
+  var count = 0
+  &count += 1
+  &count += 1
+  print("\(base) \(next) \(count)")
+}

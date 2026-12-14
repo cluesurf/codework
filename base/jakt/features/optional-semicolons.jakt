@@ -1,0 +1,10 @@
+function sum_pair(anon a: i64, anon b: i64) -> i64 {
+    let left = a + 1
+    let right = b + 1
+    return left + right
+}
+
+function main() {
+    println("{}", sum_pair(3, 4))
+    println("{}", sum_pair(0, 0))
+}

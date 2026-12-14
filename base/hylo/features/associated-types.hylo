@@ -1,0 +1,21 @@
+public trait Container {
+  type Item
+  fun get() -> Item
+}
+
+public type IntBox: Copyable {
+  public var value: Int
+  public memberwise init
+}
+
+public conformance IntBox: Container {
+  public typealias Item = Int
+  public fun get() -> Int {
+    return value
+  }
+}
+
+public fun main() {
+  let box = IntBox(value: 42)
+  print(box.get())
+}

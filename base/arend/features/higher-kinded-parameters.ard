@@ -1,0 +1,16 @@
+\data Maybe (A : \Type)
+  | nothing
+  | just A
+
+-- Functor abstracts directly over a type constructor F : \Type -> \Type.
+\class Functor (F : \Type -> \Type) {
+  | fmap {A B : \Type} : (A -> B) -> F A -> F B
+}
+
+\instance MaybeFunctor : Functor Maybe
+  | fmap f m => \case m \with {
+    | nothing => nothing
+    | just x => just (f x)
+  }
+
+\func checkFmap : fmap (\lam x => x Nat.+ 1) (just 4) = just 5 => idp

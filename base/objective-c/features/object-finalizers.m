@@ -20,6 +20,7 @@ int main(void) {
         NSMutableArray<NSString *> *cleanupLog = [NSMutableArray array];
         @autoreleasepool {
             ResourceHandle *handle = [[ResourceHandle alloc] initWithLog:cleanupLog];
+            printf("before=%lu ", (unsigned long)handle.cleanupLog.count);
             handle = nil;
         }
         printf("[%s]\n", [cleanupLog componentsJoinedByString:@", "].UTF8String);

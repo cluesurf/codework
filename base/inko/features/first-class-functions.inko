@@ -1,0 +1,18 @@
+import std.stdio (Stdout)
+
+fn pub apply_all(operations: ref Array[fn (Int) -> Int], start: Int) -> Int {
+  let mut current = start
+  for operation in operations.iter {
+    current = operation.call(current)
+  }
+  current
+}
+
+class async Main {
+  fn async main {
+    let add_one = fn (value: Int) -> Int { value + 1 }
+    let square = fn (value: Int) -> Int { value * value }
+    let pipeline: Array[fn (Int) -> Int] = [add_one, square]
+    Stdout.new.print('${apply_all(pipeline, 3)}')
+  }
+}

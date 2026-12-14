@@ -1,0 +1,18 @@
+module MutableReferences
+
+  use int.Int
+  use ref.Ref
+
+  let add_five (cell : ref int) : unit
+    writes  { cell }
+    ensures { !cell = old !cell + 5 }
+  = cell := !cell + 5
+
+  let verify () : int
+    ensures { result = 15 }
+  = let total = ref 10 in
+    add_five total;
+    assert { !total = 15 };
+    !total
+
+end

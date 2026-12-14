@@ -1,0 +1,15 @@
+export function sumSlice(slice: View<i64>): i64 {
+    let total: i64 = 0;
+    for (const value of slice) {
+        total += value;
+    }
+    return total;
+}
+
+function main(): void {
+    let numbers: Vec<i64> = [2, 4, 6];
+    const total = sumSlice(numbers.view());
+    // Immutable borrow has ended; mutating the owned vector is safe without GC.
+    numbers.push(8);
+    console.log(`sum=${total}, len=${numbers.length}`);
+}

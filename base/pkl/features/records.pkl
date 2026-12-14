@@ -1,0 +1,11 @@
+class Book {
+  title: String
+  pages: Int
+}
+
+sicp = new Book {
+  title = "SICP"
+  pages = 657
+}
+
+summary: String = "\(sicp.title) (\(sicp.pages) pages)" // "SICP (657 pages)"

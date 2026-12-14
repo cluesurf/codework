@@ -1,0 +1,10 @@
+unique type Profile = { name : Text, role : Text, active : Boolean }
+
+original : Profile
+original = Profile.Profile "Ada" "member" true
+
+promoted : Profile
+promoted = Profile.role.set "admin" original
+
+roles : (Text, Text)
+roles = (Profile.role promoted, Profile.role original)

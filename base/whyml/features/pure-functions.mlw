@@ -1,0 +1,16 @@
+module PureFunctions
+
+  use int.Int
+
+  (* [let function] statically forbids mutation, I/O, exceptions, and divergence. *)
+  let function square_sum (a b : int) : int
+    ensures { result = a * a + b * b }
+  = a * a + b * b
+
+  let verify () : int
+    ensures { result = 25 }
+  = let total = square_sum 3 4 in
+    assert { total = 25 };
+    total
+
+end

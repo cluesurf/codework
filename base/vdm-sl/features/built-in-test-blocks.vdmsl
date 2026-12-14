@@ -1,0 +1,25 @@
+-- Execute inline trace tests in VDMJ (`runtrace BuiltInTestBlocks`AddsIntegers`)
+-- or via the VDMUnit library harness.
+module BuiltInTestBlocks
+exports all
+definitions
+
+functions
+
+  Add: int * int -> int
+  Add(a, b) ==
+    a + b;
+
+operations
+
+  AssertAdds: () ==> bool
+  AssertAdds() ==
+    return Add(2, 3) = 5
+  post RESULT = true;
+
+traces
+
+  AddsIntegers:
+    AssertAdds();
+
+end BuiltInTestBlocks

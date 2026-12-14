@@ -1,0 +1,10 @@
+\func base : Nat => 10
+
+\func addBase (x : Nat) : Nat => x Nat.+ base
+
+-- Inner binding shadows base locally without affecting addBase.
+\func caller : Nat =>
+  \let base => 100
+  \in addBase 5
+
+\func checkLexical : caller = 15 => idp

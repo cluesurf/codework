@@ -1,0 +1,15 @@
+fun next_index(_ call_counter: inout Int) -> Int {
+  &call_counter += 1
+  return 1
+}
+
+public fun bump_slot(_ counts: inout Array<Int>, _ call_counter: inout Int) {
+  &counts[next_index(&call_counter)] += 5
+}
+
+public fun main() {
+  var counts = [10, 20]
+  var call_counter = 0
+  bump_slot(&counts, &call_counter)
+  print("\(counts[0]) \(counts[1]) \(call_counter)")
+}

@@ -1,0 +1,19 @@
+class SequencePatterns
+
+functions
+
+  public static EndsSum: seq of int -> int
+  EndsSum(numbers) ==
+    cases numbers:
+      [] -> 0,
+      [only] -> only,
+      [first] ^ - ^ [last] -> first + last
+    end;
+
+values
+
+  public FourElementSum : int = EndsSum([10, 20, 30, 5]);
+  public SingleElementSum : int = EndsSum([9]);
+  public EmptySum : int = EndsSum([]);
+
+end SequencePatterns

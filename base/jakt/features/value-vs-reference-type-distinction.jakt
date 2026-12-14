@@ -1,0 +1,20 @@
+struct PointStruct {
+    public x: i64
+}
+
+class PointClass {
+    public x: i64
+}
+
+function main() {
+    let original_struct = PointStruct(x: 1)
+    mut copy_struct = original_struct
+    copy_struct.x = 99
+
+    let original_class = PointClass(x: 1)
+    mut copy_class = original_class
+    copy_class.x = 99
+
+    println("struct: original={} copy={}", original_struct.x, copy_struct.x)
+    println("class: original={} copy={}", original_class.x, copy_class.x)
+}

@@ -1,0 +1,10 @@
+fn total_chars(words: list<string>) -> int {
+    let mut total = 0
+    for word in words {
+        total += word.len()
+    }
+    return total
+}
+
+print(total_chars(["ant", "bear", "cat"]))
+print(total_chars([]))

@@ -1,0 +1,8 @@
+typealias Point2D = Pair<Float, Float>
+
+function manhattan(p: Point2D): Float =
+  p.first.abs + p.second.abs
+
+// A plain `Pair<Float, Float>` is completely interchangeable with `Point2D`.
+rawPoint: Pair<Float, Float> = Pair(3.0, 4.0)
+distance: Float = manhattan(rawPoint) // 7.0

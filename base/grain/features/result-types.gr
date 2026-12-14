@@ -1,0 +1,15 @@
+module ResultTypes
+
+from "number" include Number
+
+provide let parsePort = (text: String) => {
+  match (Number.parseInt(text, 10)) {
+    Ok(port) when port >= 1 && port <= 65535 => Ok(port),
+    Ok(_) => Err("out of range"),
+    Err(_) => Err("invalid port"),
+  }
+}
+
+assert parsePort("8080") == Ok(8080)
+assert parsePort("0") == Err("out of range")
+assert parsePort("abc") == Err("invalid port")

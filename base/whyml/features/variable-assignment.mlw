@@ -1,0 +1,15 @@
+module VariableAssignment
+
+  use int.Int
+
+  let run () : int
+    ensures { result = 40 }
+  = let ref score = 10 in
+    assert { score = 10 };
+    score <- score + 15;
+    assert { score = 25 };
+    score <- 40;
+    assert { score = 40 };
+    score
+
+end

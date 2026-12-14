@@ -1,0 +1,18 @@
+public type Verified: Copyable {
+  public memberwise init
+}
+
+public type Token: Copyable {
+  public var id: Int
+  public var proof: Verified
+  public memberwise init
+}
+
+public fun verify_token(_ token: Token) -> Int {
+  return token.id
+}
+
+public fun main() {
+  print(MemoryLayout<Verified>.size())
+  print(verify_token(Token(id: 7, proof: Verified())))
+}

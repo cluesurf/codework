@@ -1,0 +1,7 @@
+add : Int -> Int -> Int
+add a b = a + b
+
+-- Discovered, executed, and hash-cached natively by `ucm> test`.
+test> add.tests.addsIntegers =
+  test.verify do
+    ensureEqual (add +2 +3) +5

@@ -1,0 +1,10 @@
+unique type Account = { id : Nat }
+unique type Customer = { id : Nat }
+
+closeAccount : Account -> Text
+closeAccount account =
+  "closed-" ++ Nat.toText (Account.id account)
+
+closed : Text
+closed = closeAccount (Account.Account 1)
+-- closeAccount (Customer.Customer 1) fails at compile time.

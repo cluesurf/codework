@@ -1,0 +1,15 @@
+module BitwiseOperators
+
+  use bv.BV8
+
+  let verify () : (t, t, t, t) =
+    let mask_a : t = of_int 0b1100 in
+    let mask_b : t = of_int 0b1010 in
+    let low_nibble : t = of_int 0b1111 in
+    let r_and = bw_and mask_a mask_b in
+    let r_or  = bw_or mask_a mask_b in
+    let r_xor = bw_xor mask_a mask_b in
+    let r_not = bw_and (bw_not mask_a) low_nibble in
+    (r_and, r_or, r_xor, r_not)
+
+end

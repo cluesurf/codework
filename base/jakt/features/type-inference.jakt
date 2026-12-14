@@ -1,0 +1,16 @@
+function sum_doubled() throws -> i64 {
+    let numbers = [1, 2, 3]
+    mut doubled = [0; numbers.size()]
+    for index in 0..numbers.size() {
+        doubled[index] = numbers[index] * 2
+    }
+    mut total = 0
+    for value in doubled {
+        total += value
+    }
+    return total
+}
+
+function main() {
+    println("{}", sum_doubled())
+}

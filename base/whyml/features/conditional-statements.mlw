@@ -1,0 +1,27 @@
+module ConditionalStatements
+
+  use int.Int
+  use list.List
+  use ref.Ref
+
+  let record_sign (n : int) (entries : ref (list string)) : unit
+    writes { entries }
+  = if n > 0 then
+      entries := Cons "pos" !entries
+    else if n = 0 then
+      entries := Cons "zero" !entries
+    else
+      entries := Cons "neg" !entries
+
+  let verify () : unit =
+    let log_pos = ref Nil in
+    record_sign 4 log_pos;
+    assert { !log_pos = Cons "pos" Nil };
+    let log_zero = ref Nil in
+    record_sign 0 log_zero;
+    assert { !log_zero = Cons "zero" Nil };
+    let log_neg = ref Nil in
+    record_sign (-9) log_neg;
+    assert { !log_neg = Cons "neg" Nil }
+
+end

@@ -1,0 +1,17 @@
+// Pkl marks a preferred union branch with `*` so omitted properties take that default.
+class DefaultWorkers {
+  count: Int = 4
+}
+
+class ServiceConfig {
+  workers: *DefaultWorkers | Int(this > 0)
+  tier: *"standard" | "burst"
+}
+
+baseConfig = new ServiceConfig {}
+scaledConfig = (baseConfig) {
+  workers = 16
+}
+
+defaultWorkers: Int = (baseConfig.workers as DefaultWorkers).count // 4
+scaledWorkers = scaledConfig.workers                               // 16

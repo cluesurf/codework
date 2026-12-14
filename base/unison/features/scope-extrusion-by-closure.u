@@ -1,0 +1,12 @@
+makeAdder : Int -> (Int -> Int)
+makeAdder offset =
+  value -> value + offset
+
+addSeven : Int -> Int
+addSeven = makeAdder +7
+
+addTen : Int -> Int
+addTen = makeAdder +10
+
+samples : (Int, Int)
+samples = (addSeven +5, addTen +5)

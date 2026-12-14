@@ -1,0 +1,20 @@
+module LoopInvariants
+
+  use int.Int
+  use ref.Ref
+
+  let sum_up_to (n : int) : int
+    requires { n >= 0 }
+    ensures  { 2 * result = n * (n - 1) }
+  = let ref i = 0 in
+    let ref total = 0 in
+    while i < n do
+      invariant { 0 <= i <= n }
+      invariant { 2 * total = i * (i - 1) }
+      variant   { n - i }
+      total <- total + i;
+      i <- i + 1
+    done;
+    total
+
+end

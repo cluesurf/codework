@@ -1,0 +1,15 @@
+public fun sum_slice(_ values: Array<Int>) -> Int {
+  var total = 0
+  for let value in values {
+    &total += value
+  }
+  return total
+}
+
+public fun main() {
+  var numbers = [2, 4, 6]
+  let total = sum_slice(numbers)
+  // After the immutable borrow ends, numbers can be mutated exclusively with no GC.
+  &numbers.append(8)
+  print("\(total) \(numbers.count())")
+}

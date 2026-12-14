@@ -1,0 +1,12 @@
+// Run directly with the built-in test runner: giz test
+export function add(first: i64, second: i64): i64 {
+    return first + second;
+}
+
+@test("adds integers")
+function testAddsIntegers(): void {
+    const total = add(2, 3);
+    if (total !== 5) {
+        fail(`expected 5, got ${total}`);
+    }
+}

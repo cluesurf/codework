@@ -1,0 +1,24 @@
+class TrackedBuffer {
+    public label: String
+}
+
+function main() {
+    mut log: [String] = []
+    mut first: TrackedBuffer? = TrackedBuffer(label: "alpha")
+    mut second: TrackedBuffer? = first
+    let observer: weak TrackedBuffer? = weak first!
+
+    first = None
+    // Reference count drops from 2 to 1 so the instance stays alive through second.
+    if not observer.has_value() {
+        log.push("deinit:alpha")
+    }
+    println("after first cleared: log_len={}", log.size())
+
+    second = None
+    // Reference count reaches 0 so ARC reclaims TrackedBuffer deterministically.
+    if not observer.has_value() {
+        log.push("deinit:alpha")
+    }
+    println("after second cleared: {}", log[0])
+}

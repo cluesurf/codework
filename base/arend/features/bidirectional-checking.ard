@@ -1,0 +1,6 @@
+-- Expected type (Nat -> Nat) flows inward to check unannotated lambdas,
+-- while the application result synthesizes Nat outward.
+\func applyToTen (f : Nat -> Nat) : Nat => f 10
+
+\func checkInc : applyToTen (\lam x => x Nat.+ 1) = 11 => idp
+\func checkDouble : applyToTen (\lam x => x Nat.* 2) = 20 => idp

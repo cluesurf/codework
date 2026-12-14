@@ -1,0 +1,10 @@
+function circleArea(radius: Float): Float =
+  3.141592653589793 * radius * radius
+
+area: Float = circleArea(2.5)          // 19.634954084936208
+positiveInf: Float = 1.0 / 0.0         // Infinity
+indeterminate: Float = 0.0 / 0.0       // NaN
+
+isInfinite: Boolean = positiveInf.isInfinite       // true
+isNan: Boolean = indeterminate.isNaN               // true
+nanSelfUnequal: Boolean = indeterminate != indeterminate // true

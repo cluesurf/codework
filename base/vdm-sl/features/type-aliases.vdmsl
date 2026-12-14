@@ -1,0 +1,19 @@
+module TypeAliases
+exports all
+definitions
+
+types
+
+  Point2D = real * real;
+
+functions
+
+  Manhattan: Point2D -> real
+  Manhattan(mk_(x, y)) ==
+    abs x + abs y;
+
+  Sample: () -> real
+  Sample() ==
+    Manhattan(mk_(3.0, 4.0));
+
+end TypeAliases

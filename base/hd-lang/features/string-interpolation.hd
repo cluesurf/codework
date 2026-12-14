@@ -1,0 +1,5 @@
+pub fn format_status(name: string, unread_count: i64) -> string:
+    return "Hello, $name (${unread_count} unread)"
+
+pub fn main() -> void $ Console:
+    println(format_status("Ada", 3))

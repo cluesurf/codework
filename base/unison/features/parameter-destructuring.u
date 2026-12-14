@@ -1,0 +1,8 @@
+unique type Point = { x : Int, y : Int }
+
+manhattan : Point -> Nat
+manhattan (Point.Point x y) =
+  Int.abs x + Int.abs y
+
+samples : (Nat, Nat)
+samples = (manhattan (Point.Point -3 +4), manhattan (Point.Point +0 +5))

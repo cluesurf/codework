@@ -1,0 +1,6 @@
+-- Arend is purely functional: there are no console I/O or global mutation
+-- primitives inside the language, ensuring referential transparency by construction.
+\func squareSum (a b : Nat) : Nat =>
+  a Nat.* a Nat.+ b Nat.* b
+
+\func checkSquareSum : squareSum 3 4 = 25 => idp

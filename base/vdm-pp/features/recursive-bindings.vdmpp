@@ -1,0 +1,19 @@
+class RecursiveBindings
+
+functions
+
+  public static ComputeFactorial: nat -> nat
+  ComputeFactorial(limit) ==
+    let
+      factorial: nat -> nat
+      factorial(number) ==
+        if number = 0 then 1 else number * factorial(number - 1)
+    in
+      factorial(limit);
+
+values
+
+  public FactFive : nat = ComputeFactorial(5);
+  public FactZero : nat = ComputeFactorial(0);
+
+end RecursiveBindings

@@ -1,0 +1,7 @@
+// `Any` is the universal non-null supertype of all values in Pkl.
+function describeAny(value: Any): String =
+  value.toString()
+
+fromInt: String = describeAny(42)     // "42"
+fromString: String = describeAny("ok") // "ok"
+fromBool: String = describeAny(true)  // "true"

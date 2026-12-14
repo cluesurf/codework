@@ -1,0 +1,19 @@
+\data Bool | true | false
+
+\record ServerOptions {
+  | host : String
+  | port : Nat
+  | tls : Bool
+  \default host => "localhost"
+  \default port => 8080
+  \default tls => false
+}
+
+-- Omitted fields receive their \default values automatically.
+\func customServer : ServerOptions => \new ServerOptions {
+  | port => 9000
+}
+
+\func checkHost : customServer.host = "localhost" => idp
+\func checkPort : customServer.port = 9000 => idp
+\func checkTls : customServer.tls = false => idp

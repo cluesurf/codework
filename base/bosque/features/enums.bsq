@@ -1,0 +1,23 @@
+namespace Main;
+
+public enum TrafficLight {
+    red,
+    yellow,
+    green
+}
+
+public function nextLight(light: TrafficLight): TrafficLight {
+    return switch(light) {
+        TrafficLight::red => TrafficLight::green
+        | TrafficLight::green => TrafficLight::yellow
+        | TrafficLight::yellow => TrafficLight::red
+    };
+}
+
+public function main(): [TrafficLight, TrafficLight, TrafficLight] {
+    return [
+        nextLight(TrafficLight::red),
+        nextLight(TrafficLight::green),
+        nextLight(TrafficLight::yellow)
+    ];
+}

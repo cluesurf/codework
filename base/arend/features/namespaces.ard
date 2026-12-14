@@ -1,0 +1,15 @@
+\data List (A : \Type)
+  | nil
+  | \infixr 5 :: A (List A)
+
+\module Csv \where {
+  \func format (items : List String) : \Sigma String (List String) => (",", items)
+}
+
+\module Tsv \where {
+  \func format (items : List String) : \Sigma String (List String) => ("\t", items)
+}
+
+\func row : List String => "a" :: "b" :: nil
+\func checkCsv : Csv.format row = (",", row) => idp
+\func checkTsv : Tsv.format row = ("\t", row) => idp

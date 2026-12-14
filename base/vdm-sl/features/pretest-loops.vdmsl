@@ -1,0 +1,22 @@
+module PretestLoops
+exports all
+definitions
+
+operations
+
+  Halvings: nat ==> nat
+  Halvings(start) == (
+    dcl current: nat := start;
+    dcl steps: nat := 0;
+    while current > 1 do (
+      current := current div 2;
+      steps := steps + 1;
+    );
+    return steps;
+  );
+
+  Samples: () ==> nat * nat
+  Samples() ==
+    return mk_(Halvings(16), Halvings(1));
+
+end PretestLoops

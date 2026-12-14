@@ -1,0 +1,19 @@
+import std.stdio (Stdout)
+
+fn pub halvings(initial: Int) -> Int {
+  let mut current = initial
+  let mut steps = 0
+  while current > 1 {
+    current = current / 2
+    steps += 1
+  }
+  steps
+}
+
+class async Main {
+  fn async main {
+    let out = Stdout.new
+    out.print('${halvings(16)}')
+    out.print('${halvings(1)}')
+  }
+}

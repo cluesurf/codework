@@ -1,0 +1,7 @@
+namespace Main;
+
+public function main(): [{ name: String, role: String, active: Bool }, String] {
+    let original = { name = "Ada", role = "member", active = true };
+    let promoted = original<~(role = "admin");
+    return [promoted, original.role];
+}

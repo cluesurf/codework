@@ -1,0 +1,17 @@
+unique type TrafficLight
+  = Red
+  | Yellow
+  | Green
+
+nextLight : TrafficLight -> TrafficLight
+nextLight = cases
+  TrafficLight.Red -> TrafficLight.Green
+  TrafficLight.Green -> TrafficLight.Yellow
+  TrafficLight.Yellow -> TrafficLight.Red
+
+cycle : (TrafficLight, TrafficLight, TrafficLight)
+cycle =
+  ( nextLight TrafficLight.Red
+  , nextLight TrafficLight.Green
+  , nextLight TrafficLight.Yellow
+  )

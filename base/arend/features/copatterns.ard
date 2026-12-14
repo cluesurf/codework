@@ -1,0 +1,16 @@
+\record Stream (A : \Type) {
+  | head : A
+  | nth : Nat -> A
+}
+
+-- Copattern clauses (\cowith) define a record by specifying each projection.
+\func nats-from (n : Nat) : Stream Nat \cowith
+  | head => n
+  | nth k => n Nat.+ k
+
+\func tail {A : \Type} (s : Stream A) : Stream A \cowith
+  | head => s.nth 1
+  | nth k => s.nth (suc k)
+
+\func checkHead : (nats-from 5).head = 5 => idp
+\func checkTailHead : (tail (nats-from 5)).head = 6 => idp

@@ -1,0 +1,19 @@
+class SideEffectProbe {
+    public count: i64 = 0
+
+    public function trigger(mut this) -> bool {
+        .count += 1
+        return true
+    }
+}
+
+function safe_divides(divisor: i64, dividend: i64) -> bool {
+    return divisor != 0 and (dividend % divisor == 0)
+}
+
+function main() {
+    mut probe = SideEffectProbe()
+    let divides = safe_divides(divisor: 0, dividend: 10)
+    let skipped = true or probe.trigger()
+    println("{} {} {}", divides, skipped, probe.count)
+}

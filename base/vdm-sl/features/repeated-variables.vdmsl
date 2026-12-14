@@ -1,0 +1,19 @@
+module RepeatedVariables
+exports all
+definitions
+
+functions
+
+  -- Repeated variable `x` unifies both tuple components by equality.
+  SamePair: (int * int) -> bool
+  SamePair(pair) ==
+    cases pair:
+      mk_(x, x) -> true,
+      others -> false
+    end;
+
+  Samples: () -> bool * bool
+  Samples() ==
+    mk_(SamePair(mk_(7, 7)), SamePair(mk_(7, 8)));
+
+end RepeatedVariables

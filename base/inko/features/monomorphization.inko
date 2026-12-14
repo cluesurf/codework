@@ -1,0 +1,26 @@
+import std.stdio (Stdout)
+
+trait pub Addable {
+  fn pub add_with(other: Self) -> Self
+}
+
+impl Addable for Int {
+  fn pub add_with(other: Int) -> Int { self + other }
+}
+
+impl Addable for Float {
+  fn pub add_with(other: Float) -> Float { self + other }
+}
+
+# Inko monomorphizes generic calls into specialized LLVM code per concrete type.
+fn pub add_pair[T: Addable](left: T, right: T) -> T {
+  left.add_with(right)
+}
+
+class async Main {
+  fn async main {
+    let out = Stdout.new
+    out.print('${add_pair(4, 7)}')
+    out.print('${add_pair(1.5, 3.0)}')
+  }
+}

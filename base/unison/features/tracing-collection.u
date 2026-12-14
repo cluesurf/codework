@@ -1,0 +1,23 @@
+unique type Node s = { label : Text, next : Ref s (Optional (Node s)) }
+
+-- Tracing garbage collection keeps the reachable chain alive while reclaiming
+-- unreachable cyclic graphs allocated inside inner scopes.
+gcReachabilityDemo : Text
+gcReachabilityDemo = Scope.run do
+  tailNode = Node.Node "tail" (Scope.ref None)
+  middleNode = Node.Node "middle" (Scope.ref (Some tailNode))
+  headNode = Node.Node "head" (Scope.ref (Some middleNode))
+
+  buildOrphanCycle = do
+    orphanA = Node.Node "orphanA" (Scope.ref None)
+    orphanB = Node.Node "orphanB" (Scope.ref (Some orphanA))
+    Ref.write (Node.next orphanA) (Some orphanB)
+
+  !buildOrphanCycle
+
+  match Ref.read (Node.next headNode) with
+    Some mid ->
+      match Ref.read (Node.next mid) with
+        Some endNode -> Node.label endNode
+        None -> "missing"
+    None -> "missing"

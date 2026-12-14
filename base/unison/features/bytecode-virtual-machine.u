@@ -1,0 +1,6 @@
+-- Emit a portable Unison bytecode artifact (`hello.uc`) and run it on the Unison VM:
+--   ucm> compile main hello
+--   ucm run.compiled hello.uc
+main : '{IO, Exception} ()
+main = do
+  printLine "Hello, Ada!"

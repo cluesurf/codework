@@ -1,0 +1,17 @@
+// Pkl executes on the JVM/GraalVM tracing garbage collector, keeping reachable
+// chains alive while automatically reclaiming unreachable object graphs.
+class Node {
+  value: String
+  next: Node? = null
+}
+
+tail = new Node { value = "tail" }
+middle = new Node { value = "middle"; next = tail }
+head = new Node { value = "head"; next = middle }
+
+function buildOrphanName(): String =
+  let (orphanA = new Node { value = "orphanA" })
+    let (orphanB = new Node { value = "orphanB"; next = orphanA })
+      orphanB.value
+
+tailValue: String? = head.next?.next?.value // "tail"

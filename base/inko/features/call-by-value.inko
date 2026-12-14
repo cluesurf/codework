@@ -1,0 +1,15 @@
+import std.stdio (Stdout)
+
+fn pub add_ten_locally(amount: Int) -> Int {
+  let mut local_amount = amount
+  local_amount = local_amount + 10
+  local_amount
+}
+
+class async Main {
+  fn async main {
+    let price = 50
+    let updated = add_ten_locally(price)
+    Stdout.new.print('returned=${updated} caller_price=${price}')
+  }
+}

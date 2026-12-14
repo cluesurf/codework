@@ -1,0 +1,17 @@
+class AssociativeArrays
+
+functions
+
+  public static LookupUpdatedScore: seq of char -> nat
+  LookupUpdatedScore(name) ==
+    let initial = {"ada" |-> 95, "lin" |-> 88, "sam" |-> 91},
+        updated = initial ++ {"lin" |-> 92} in
+      updated(name)
+  pre name in set {"ada", "lin", "sam"};
+
+values
+
+  public LinScore : nat = LookupUpdatedScore("lin");
+  public AdaScore : nat = LookupUpdatedScore("ada");
+
+end AssociativeArrays

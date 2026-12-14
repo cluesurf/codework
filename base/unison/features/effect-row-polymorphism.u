@@ -1,0 +1,23 @@
+ability Log where
+  record : Text -> ()
+
+applyTwice : (a ->{e} a) -> a ->{e} a
+applyTwice transform x = transform (transform x)
+
+pureResult : Nat
+pureResult = applyTwice (x -> x + 1) 3
+
+logAndInc : Nat ->{Log} Nat
+logAndInc n =
+  Log.record (Nat.toText n)
+  n + 1
+
+withLog : '{Log} a -> (a, [Text])
+withLog comp =
+  step acc = cases
+    { value } -> (value, List.reverse acc)
+    { Log.record entry -> resume } -> handle resume () with step (entry +: acc)
+  handle !comp with step []
+
+loggedResult : (Nat, [Text])
+loggedResult = withLog do applyTwice logAndInc 3

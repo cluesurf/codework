@@ -1,0 +1,12 @@
+namespace Main;
+
+public function updateScore(): Int {
+    var score = 10i;
+    score = score + 15i;
+    score = 40i;
+    return score;
+}
+
+public function main(): Int {
+    return updateScore();
+}

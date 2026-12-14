@@ -1,0 +1,7 @@
+-- Uses Unison's base Threads ability so forked child tasks cannot outlive their scope.
+scopedSum : '{IO} Nat
+scopedSum = do
+  Threads.run do
+    left = Threads.fork do 2 * 21
+    right = Threads.fork do 1 + 1
+    Promise.read left + Promise.read right

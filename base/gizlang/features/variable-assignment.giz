@@ -1,0 +1,10 @@
+export function updateScore(): i64 {
+    let score: i64 = 10;
+    score = score + 15;
+    score = 40;
+    return score;
+}
+
+function main(): void {
+    console.log(updateScore());
+}

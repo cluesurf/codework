@@ -1,0 +1,18 @@
+import std.stdio (Stdout)
+
+fn pub block_scope_demo -> (Int, Int) {
+  let total = 10
+  let inner_total = {
+    let total = 25
+    total
+  }
+
+  (inner_total, total)
+}
+
+class async Main {
+  fn async main {
+    let (inner_total, outer_total) = block_scope_demo
+    Stdout.new.print('(${inner_total}, ${outer_total})')
+  }
+}

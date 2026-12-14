@@ -1,0 +1,6 @@
+pub fn main() -> void $ Console:
+    port := 8080
+    next_port := port + 1
+    # Attempting to reassign an immutable binding fails at compile time:
+    # port = 9090
+    println("$next_port")

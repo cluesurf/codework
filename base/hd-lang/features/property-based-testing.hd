@@ -1,0 +1,14 @@
+pub fn reverse[T](items: &List[T]) -> List[T]:
+    mut out: List[T] = []
+    mut index := items.len()
+    while index > 0:
+        index -= 1
+        out.push(items[index])
+    return out
+
+tests:
+    use std.testing.{assert_equal, it_prop_with}
+
+    it_prop_with("reverse is involutive", trials=100):
+        fn(xs: List[i64]) -> void:
+            assert_equal(reverse(&reverse(&xs)), xs)

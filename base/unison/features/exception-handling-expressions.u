@@ -1,0 +1,14 @@
+parseIntStrict : Text ->{Exception} Int
+parseIntStrict text =
+  match Int.fromText text with
+    Some n -> n
+    None -> Exception.raise (Generic.failure "invalid integer" text)
+
+parseOrDefault : Text -> Int -> Int
+parseOrDefault text fallback =
+  match catch do parseIntStrict text with
+    Right value -> value
+    Left _ -> fallback
+
+samples : (Int, Int)
+samples = (parseOrDefault "42" +0, parseOrDefault "bad" +0)

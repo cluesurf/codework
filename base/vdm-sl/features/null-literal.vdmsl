@@ -1,0 +1,19 @@
+module NullLiteral
+exports all
+definitions
+
+values
+
+  Nickname: [seq of char] = nil;
+
+functions
+
+  DisplayName: [seq of char] -> seq of char
+  DisplayName(name) ==
+    if name = nil then "guest" else name;
+
+  Samples: () -> seq of char * seq of char
+  Samples() ==
+    mk_(DisplayName(Nickname), DisplayName("Ada"));
+
+end NullLiteral

@@ -1,15 +1,15 @@
 Imports System
 
 Module Program
-    Overloads Function Describe(value As Integer) As String
+    Function Describe(value As Integer) As String
         Return $"int: {value}"
     End Function
 
-    Overloads Function Describe(value As String) As String
+    Function Describe(value As String) As String
         Return $"text: {value}"
     End Function
 
-    Overloads Function Describe(first As Integer, second As Integer) As String
+    Function Describe(first As Integer, second As Integer) As String
         Return $"pair: {first + second}"
     End Function
 

@@ -1,0 +1,19 @@
+\data List (A : \Type)
+  | nil
+  | \infixr 5 :: A (List A)
+
+\func map {A B : \Type} (f : A -> B) (xs : List A) : List B \elim xs
+  | nil => nil
+  | :: x rest => f x :: map f rest
+
+\func sum (xs : List Nat) : Nat \elim xs
+  | nil => 0
+  | :: x rest => x Nat.+ sum rest
+
+-- Local bindings omit explicit types and infer List Nat and Nat from initializers.
+\func doubledSum =>
+  \let items => 1 :: 2 :: 3 :: nil
+  \in \let doubled => map (\lam x => x Nat.* 2) items
+  \in sum doubled
+
+\func checkSum : doubledSum = 12 => idp

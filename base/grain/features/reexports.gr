@@ -1,0 +1,9 @@
+module Prelude
+
+from "./math-internal" include MathInternal
+use MathInternal.{ clamp }
+
+// Re-export `clamp` directly from the facade module for downstream callers:
+//   from "./prelude" include Prelude
+//   Prelude.clamp(15, 0, 10) == 10
+provide { clamp }

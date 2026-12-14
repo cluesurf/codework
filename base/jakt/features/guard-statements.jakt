@@ -1,0 +1,12 @@
+function parse_username(anon raw: String) throws -> String? {
+    guard not raw.is_empty() else {
+        return None
+    }
+    return format("@{}", raw)
+}
+
+function main() {
+    let valid = parse_username("ada") ?? "none"
+    let empty = parse_username("") ?? "none"
+    println("{} {}", valid, empty)
+}

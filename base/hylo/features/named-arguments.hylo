@@ -1,0 +1,10 @@
+public fun connect(host: String, port: Int, tls: Bool) -> String {
+  let scheme = if tls { "https" } else { "http" }
+  return "\(scheme)://\(host):\(port)"
+}
+
+public fun main() {
+  // Hylo binds arguments by explicit parameter labels declared on the function.
+  let endpoint = connect(host: "example.com", port: 443, tls: true)
+  print(endpoint)
+}

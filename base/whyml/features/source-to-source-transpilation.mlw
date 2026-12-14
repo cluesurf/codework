@@ -1,0 +1,16 @@
+(* Transpile verified WhyML into readable OCaml source code:
+   why3 extract -D ocaml64 source-to-source-transpilation.mlw -o greet.ml *)
+module SourceToSourceTranspilation
+
+  use string.String
+
+  let greet (name : string) : string
+    ensures { result = concat "Hello, " (concat name "!") }
+  = concat "Hello, " (concat name "!")
+
+  let verify () : string =
+    let message = greet "Ada" in
+    assert { message = "Hello, Ada!" };
+    message
+
+end

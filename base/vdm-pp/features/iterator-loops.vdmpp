@@ -1,0 +1,17 @@
+class IteratorLoops
+
+operations
+
+  public TotalChars: seq of seq of char ==> nat
+  TotalChars(words) == (
+    dcl total : nat := 0;
+    for word in words do
+      total := total + len word;
+    return total
+  );
+
+  public RunDemo: () ==> nat
+  RunDemo() ==
+    return TotalChars(["ant", "bear", "cat"]);
+
+end IteratorLoops

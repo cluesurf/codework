@@ -1,0 +1,11 @@
+import std.int (Format)
+import std.stdio (Stdout)
+
+class async Main {
+  fn async main {
+    let value = '42'
+    let value = Int.parse(value, Format.Decimal).or_panic
+    let value = value * 2
+    Stdout.new.print('${value}')
+  }
+}

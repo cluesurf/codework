@@ -1,0 +1,12 @@
+\data Bool | true | false
+
+\func not (b : Bool) : Bool \elim b | true => false | false => true
+\func and (a b : Bool) : Bool \elim a | true => b | false => false
+\func or (a b : Bool) : Bool \elim a | true => true | false => b
+
+\func isReady : Bool => true
+\func hasError : Bool => false
+
+-- Passing Nat 1 where Bool is expected is a static type error.
+\func checkAnd : and isReady (not hasError) = true => idp
+\func checkOr : or (not isReady) hasError = false => idp

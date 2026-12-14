@@ -1,0 +1,11 @@
+\data Point
+  | point Nat Nat
+
+\func unpackDemo (p : Point) (entry : \Sigma String Nat)
+  : \Sigma Nat Nat String Nat \elim p, entry
+  | point x y, (name, score) => (x, y, name, score)
+
+\func sample : \Sigma Nat Nat String Nat =>
+  unpackDemo (point 3 4) ("Ada", 42)
+
+\func checkUnpack : sample = (3, 4, "Ada", 42) => idp

@@ -1,0 +1,17 @@
+import std.stdio (Stdout)
+
+fn pub build_isolated -> uni Array[Int] {
+  recover {
+    let list = [1, 2]
+    list.push(3)
+    list
+  }
+}
+
+class async Main {
+  fn async main {
+    # Capturing an outer mutable reference inside `recover` is rejected at compile time.
+    let isolated = build_isolated
+    Stdout.new.print('size=${isolated.size} last=${isolated.get(2).or_panic}')
+  }
+}

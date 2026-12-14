@@ -1,0 +1,23 @@
+class FirstClassFunctions
+
+functions
+
+  public static AddOne: int -> int
+  AddOne(value) ==
+    value + 1;
+
+  public static Square: int -> int
+  Square(value) ==
+    value * value;
+
+  public static ApplyAll: seq of (int -> int) * int -> int
+  ApplyAll(transforms, initial) ==
+    if transforms = [] then initial
+    else ApplyAll(tl transforms, (hd transforms)(initial))
+  measure len transforms;
+
+values
+
+  public PipelineResult : int = ApplyAll([AddOne, Square], 3);
+
+end FirstClassFunctions

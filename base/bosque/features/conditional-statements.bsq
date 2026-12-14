@@ -1,0 +1,18 @@
+namespace Main;
+
+public function recordSign(n: Int, log: List<String>): List<String> {
+    var updated = log;
+    if (n > 0i) {
+        updated = updated.pushBack("pos");
+    } elif (n == 0i) {
+        updated = updated.pushBack("zero");
+    } else {
+        updated = updated.pushBack("neg");
+    }
+    return updated;
+}
+
+public function main(): [List<String>, List<String>, List<String>] {
+    let empty = List<String>{};
+    return [recordSign(4i, empty), recordSign(0i, empty), recordSign(-9i, empty)];
+}

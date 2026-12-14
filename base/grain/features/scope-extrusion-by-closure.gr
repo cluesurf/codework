@@ -1,0 +1,12 @@
+module ClosureExtrusion
+
+provide let makeAdder = (offset: Number) => {
+  let captured = offset
+  (value: Number) => value + captured
+}
+
+let addSeven = makeAdder(7)
+let addTen = makeAdder(10)
+
+assert addSeven(5) == 12
+assert addTen(5) == 15

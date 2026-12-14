@@ -1,0 +1,9 @@
+// Doubles the input integer using standard multiplication.
+export function doubleValue(number: i64): i64 {
+    return 2 * number; // multiply by 2 and return
+}
+
+function main(): void {
+    console.log(doubleValue(6));
+    console.log(doubleValue(-3));
+}

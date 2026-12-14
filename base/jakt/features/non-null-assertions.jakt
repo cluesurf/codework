@@ -1,0 +1,23 @@
+function ascii_upper(anon text: String) throws -> String {
+    mut builder = StringBuilder::create()
+    for index in 0..text.length() {
+        let ch = text.byte_at(index)
+        if ch >= b'a' and ch <= b'z' {
+            builder.append(ch - 32u8)
+        } else {
+            builder.append(ch)
+        }
+    }
+    return builder.to_string()
+}
+
+function require_upper(anon text: String?) throws -> String {
+    let present = text!
+    return ascii_upper(present)
+}
+
+function main() {
+    let name: String? = "ada"
+    println("{}", require_upper(name))
+    // require_upper(None) aborts at runtime on the non-null assertion (!).
+}

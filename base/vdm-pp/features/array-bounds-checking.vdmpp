@@ -1,0 +1,16 @@
+-- VDM++ sequences are 1-indexed and trap out-of-bounds indices at runtime.
+class ArrayBoundsChecking
+
+functions
+
+  public static ReadAt: seq of int * nat1 -> int
+  ReadAt(numbers, index) ==
+    numbers(index)
+  pre index in set inds numbers;
+
+values
+
+  public SampleNumbers : seq of int = [10, 20, 30];
+  public ThirdElement : int = ReadAt(SampleNumbers, 3);
+
+end ArrayBoundsChecking

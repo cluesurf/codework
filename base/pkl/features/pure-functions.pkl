@@ -1,0 +1,6 @@
+// Pkl functions are pure by language design: there is no mutable global state
+// and no built-in console write or filesystem mutation effect.
+function squareSum(a: Int, b: Int): Int =
+  a * a + b * b
+
+sumOfSquares: Int = squareSum(3, 4) // 25

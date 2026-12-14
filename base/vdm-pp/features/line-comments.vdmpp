@@ -1,0 +1,15 @@
+class LineComments
+
+functions
+
+  -- Multiply an integer input by two and return the doubled result.
+  public static DoubleValue: int -> int
+  DoubleValue(number) ==
+    2 * number; -- scale input by a factor of two
+
+values
+
+  public PositiveDouble : int = DoubleValue(6);
+  public NegativeDouble : int = DoubleValue(-3);
+
+end LineComments

@@ -1,0 +1,12 @@
+pub fn safe_divides(divisor: i64, dividend: i64) -> bool:
+    return divisor != 0 && (dividend % divisor == 0)
+
+fn probe_side_effect(probe_count: &mut i64) -> bool:
+    *probe_count += 1
+    return true
+
+pub fn main() -> void $ Console:
+    mut probe_count: i64 = 0
+    divisible := safe_divides(0, 10)
+    shorted := true || probe_side_effect(&mut probe_count)
+    println("divisible=$divisible shorted=$shorted probes=$probe_count")

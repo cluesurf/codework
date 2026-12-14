@@ -1,0 +1,18 @@
+import std.stdio (Stdout)
+
+fn pub compare_pair(pair: (Int, Int)) -> String {
+  match pair {
+    case (left, right) if left == right -> 'equal'
+    case (left, right) if left > right -> 'greater'
+    case _ -> 'less'
+  }
+}
+
+class async Main {
+  fn async main {
+    let out = Stdout.new
+    out.print(compare_pair((3, 3)))
+    out.print(compare_pair((5, 2)))
+    out.print(compare_pair((1, 4)))
+  }
+}

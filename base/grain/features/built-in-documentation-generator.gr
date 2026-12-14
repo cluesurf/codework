@@ -1,0 +1,16 @@
+module DocumentationGenerator
+
+// Generate API reference docs with: grain doc pricing.gr -o pricing.md
+
+/**
+ * Adds sales tax to a base price.
+ *
+ * @param price: Base price before tax
+ * @param rate: Fractional tax rate such as `0.08`
+ * @returns Total price including tax
+ */
+provide let addTax = (price: Number, rate: Number) => {
+  price + price * rate
+}
+
+assert addTax(100.0, 0.08) == 108.0

@@ -1,0 +1,21 @@
+import std.stdio (Stdout)
+
+fn pub checked_add_u8(left: Int, right: Int) -> Option[Int] {
+  let sum = left + right
+  if sum < 0 or sum > 255 {
+    Option.None
+  } else {
+    Option.Some(sum)
+  }
+}
+
+class async Main {
+  fn async main {
+    # Native 64-bit Int `+` also traps on overflow at runtime.
+    let valid = checked_add_u8(200, 50)
+    let overflow = checked_add_u8(250, 10)
+    let out = Stdout.new
+    out.print('valid=${valid.or(-1)}')
+    out.print('overflow=${overflow.none?}')
+  }
+}

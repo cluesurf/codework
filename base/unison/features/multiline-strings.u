@@ -1,0 +1,9 @@
+address : Text
+address =
+  """
+  Line 1
+  Line 2
+  """
+
+lineCount : Nat
+lineCount = List.size (Text.lines address)

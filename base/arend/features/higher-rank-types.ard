@@ -1,0 +1,17 @@
+\data List (A : \Type)
+  | nil
+  | \infixr 5 :: A (List A)
+
+\func listLength {A : \Type} (xs : List A) : Nat \elim xs
+  | nil => 0
+  | :: _ rest => suc (listLength rest)
+
+-- Parameter transform is universally quantified inside the argument position.
+\func applyToBoth
+  (transform : \Pi {A : \Type} -> List A -> Nat)
+  (numbers : List Nat)
+  (words : List String)
+  : \Sigma Nat Nat =>
+  (transform numbers, transform words)
+
+\func checkBoth : applyToBoth listLength (1 :: 2 :: 3 :: nil) ("a" :: "b" :: nil) = (3, 2) => idp

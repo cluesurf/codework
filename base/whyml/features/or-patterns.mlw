@@ -1,0 +1,14 @@
+module OrPatterns
+
+  let is_weekend (day : string) : bool =
+    match day with
+    | "Sat" | "Sun" -> true
+    | _ -> false
+    end
+
+  let verify () : unit =
+    assert { is_weekend "Sat" };
+    assert { is_weekend "Sun" };
+    assert { not (is_weekend "Mon") }
+
+end

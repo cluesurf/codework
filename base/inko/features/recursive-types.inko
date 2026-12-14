@@ -1,0 +1,20 @@
+import std.stdio (Stdout)
+
+enum pub IntList {
+  case Empty
+  case Cons(Int, IntList)
+}
+
+fn pub sum_list(list: ref IntList) -> Int {
+  match list {
+    case Empty -> 0
+    case Cons(head, tail) -> head + sum_list(tail)
+  }
+}
+
+class async Main {
+  fn async main {
+    let list = IntList.Cons(1, IntList.Cons(2, IntList.Cons(3, IntList.Empty)))
+    Stdout.new.print('${sum_list(list)}')
+  }
+}

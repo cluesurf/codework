@@ -1,0 +1,16 @@
+module Assertions
+
+  use int.Int
+  use int.ComputerDivision
+
+  let positive_ratio (numerator denominator : int) : int
+    requires { denominator > 0 }
+    ensures  { result = div numerator denominator }
+  = assert { denominator > 0 };
+    div numerator denominator
+
+  let verify () : unit =
+    assert { positive_ratio 10 2 = 5 }
+    (* Calling [positive_ratio 10 0] fails the precondition and assertion. *)
+
+end

@@ -1,0 +1,11 @@
+@extern("C")
+declare function abs(value: i32): i32;
+
+export function cAbs(value: i32): i32 {
+    return abs(value);
+}
+
+function main(): void {
+    console.log(cAbs(-42));
+    console.log(cAbs(17));
+}

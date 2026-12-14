@@ -1,0 +1,9 @@
+(* Execute directly from source without generating compiled artifacts:
+   why3 execute source-interpretation.mlw --use=SourceInterpretation 'main ()' *)
+module SourceInterpretation
+
+  let main () : string
+    ensures { result = "Hello, Ada!" }
+  = "Hello, Ada!"
+
+end

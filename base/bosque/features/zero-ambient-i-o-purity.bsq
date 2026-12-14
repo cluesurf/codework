@@ -1,0 +1,14 @@
+namespace TextUtil;
+
+// Bosque exposes no ambient clock, filesystem, or environment primitives.
+public function normalizeName(raw: String): String {
+    return raw.trim().toLowerCase();
+}
+
+namespace Main;
+
+import TextUtil;
+
+public function main(): String {
+    return TextUtil::normalizeName(" Ada ");
+}

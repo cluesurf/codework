@@ -1,0 +1,14 @@
+namespace Main;
+
+type Celsius = Float;
+type Fahrenheit = Float;
+
+public function isBoiling(temp: Celsius): Bool {
+    return temp.value() >= 100.0f;
+}
+
+public function main(): Bool {
+    let water = 100.0f<Celsius>;
+    // Both isBoiling(100.0f) and isBoiling(100.0f<Fahrenheit>) fail type checking.
+    return isBoiling(water);
+}

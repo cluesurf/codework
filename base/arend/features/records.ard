@@ -1,0 +1,14 @@
+\record Book {
+  | title : String
+  | pages : Nat
+}
+
+\func sicp : Book => \new Book {
+  | title => "SICP"
+  | pages => 657
+}
+
+\func summary (book : Book) : \Sigma String Nat =>
+  (book.title, book.pages)
+
+\func checkSummary : summary sicp = ("SICP", 657) => idp

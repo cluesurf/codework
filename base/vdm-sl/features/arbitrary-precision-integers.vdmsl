@@ -1,0 +1,20 @@
+module ArbitraryPrecisionIntegers
+exports all
+definitions
+
+functions
+
+  PowerTwoHundred: () -> nat
+  PowerTwoHundred() ==
+    2 ** 100;
+
+  Factorial: nat -> nat
+  Factorial(n) ==
+    if n = 0 then 1 else n * Factorial(n - 1)
+  measure n;
+
+  Samples: () -> nat * nat
+  Samples() ==
+    mk_(PowerTwoHundred(), Factorial(30));
+
+end ArbitraryPrecisionIntegers

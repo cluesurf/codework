@@ -1,0 +1,9 @@
+// Format deterministically with Jakt's official formatter:
+// jakt --format formatter.jakt
+function greet(anon name: String) throws -> String {
+    return format("Hello, {}!", name)
+}
+
+function main() {
+    println("{}", greet("Ada"))
+}

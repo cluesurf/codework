@@ -1,0 +1,17 @@
+-- Arend procedural metas (\meta + arend-lib Meta extensions) inspect and
+-- transform syntax trees at compile time to generate record accessors.
+\import Meta
+
+\record Point {
+  | x : Nat
+  | y : Nat
+}
+
+\meta getField (proj : \Pi (p : Point) -> Nat) (p : Point) => proj p
+
+\func getX (p : Point) : Nat => getField (\lam q => q.x) p
+\func getY (p : Point) : Nat => getField (\lam q => q.y) p
+
+\func sample : Point => \new Point { | x => 3 | y => 8 }
+\func checkX : getX sample = 3 => idp
+\func checkY : getY sample = 8 => idp

@@ -1,0 +1,14 @@
+structural type LabelledItem = { label : Text, amount : Nat }
+structural type Product = { label : Text, price : Nat }
+
+printLabel : LabelledItem -> Text
+printLabel item =
+  "Label is " ++ LabelledItem.label item
+
+tea : Product
+tea = Product.Product "Tea" 5
+
+-- Both structural types hash to the same shape (Text, Nat),
+-- so Product passes directly to printLabel with zero inheritance.
+output : Text
+output = printLabel tea

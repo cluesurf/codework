@@ -1,0 +1,18 @@
+module CallByValue
+
+  use int.Int
+
+  let add_ten_locally (amount : int) : int
+    ensures { result = amount + 10 }
+  = let ref local_amount = amount in
+    local_amount <- local_amount + 10;
+    local_amount
+
+  let verify () : (int, int) =
+    let price = 50 in
+    let updated = add_ten_locally price in
+    assert { updated = 60 /\ price = 50 };
+    assert { add_ten_locally 0 = 10 };
+    (updated, price)
+
+end

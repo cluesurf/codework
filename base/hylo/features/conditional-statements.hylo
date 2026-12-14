@@ -1,0 +1,17 @@
+public fun record_sign(_ number: Int, _ log: inout Array<String>) {
+  if number > 0 {
+    &log.append("pos")
+  } else if number == 0 {
+    &log.append("zero")
+  } else {
+    &log.append("neg")
+  }
+}
+
+public fun main() {
+  var log = Array<String>()
+  record_sign(4, &log)
+  record_sign(0, &log)
+  record_sign(-9, &log)
+  print("\(log[0]) \(log[1]) \(log[2])")
+}

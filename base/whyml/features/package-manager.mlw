@@ -1,0 +1,12 @@
+(* Library workflow: package WhyML projects with opam and dune:
+     (lang dune 3.16)
+     (name hello-demo)
+     (package (name hello-demo) (depends why3))
+   Verify and extract with [dune build] and [why3 prove]. *)
+module HelloDemo
+
+  let greeting () : string
+    ensures { result = "hello-demo built cleanly" }
+  = "hello-demo built cleanly"
+
+end

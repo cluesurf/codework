@@ -1,0 +1,18 @@
+class MembershipTests
+
+values
+
+  private AllowedRoles : seq of seq of char = ["admin", "editor", "viewer"];
+
+functions
+
+  public static IsAllowedRole: seq of char -> bool
+  IsAllowedRole(role) ==
+    role in set elems AllowedRoles;
+
+values
+
+  public EditorAllowed : bool = IsAllowedRole("editor");
+  public GuestAllowed : bool = IsAllowedRole("guest");
+
+end MembershipTests

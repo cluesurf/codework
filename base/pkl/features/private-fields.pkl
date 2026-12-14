@@ -1,0 +1,12 @@
+class SecretCounter {
+  // `local` properties are scoped strictly inside the declaring class body.
+  local count: Int = 0
+
+  function next(step: Int): Int =
+    count + step
+}
+
+counter = new SecretCounter {}
+first: Int = counter.next(1)  // 1
+second: Int = counter.next(2) // 2
+// Reading `counter.count` externally fails because `local` members are private.

@@ -1,0 +1,10 @@
+-- Arend's native project manifest (arend.yaml) declares build roots and targets:
+--   sourcesDir: src
+--   binariesDir: bin
+--   langVersion: 1.10
+-- Build and typecheck with: arend -L . GreetCli.ard
+\module GreetCli \where {
+  \func greeting : String => "Hello, greet-cli!"
+
+  \func checkGreeting : greeting = "Hello, greet-cli!" => idp
+}

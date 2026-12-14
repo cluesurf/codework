@@ -1,0 +1,24 @@
+(* Extract executable OCaml with all lemmas and contracts erased:
+   why3 extract -D ocaml64 proof-extraction.mlw -o max_nat.ml *)
+module ProofExtraction
+
+  use int.Int
+
+  let max_nat (a b : int) : int
+    requires { a >= 0 /\ b >= 0 }
+    ensures  { result >= a /\ result >= b }
+    ensures  { result = a \/ result = b }
+  = if a >= b then a else b
+
+  let lemma max_ge_left (a b : int)
+    requires { a >= 0 /\ b >= 0 }
+    ensures  { max_nat a b >= a }
+  = ()
+
+  let verify () : int =
+    max_ge_left 3 8;
+    let largest = max_nat 3 8 in
+    assert { largest = 8 };
+    largest
+
+end

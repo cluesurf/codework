@@ -1,0 +1,25 @@
+module ErrorPropagation
+
+  use int.Int
+  use string.String
+
+  type outcome 'a 'e = Ok 'a | Err 'e
+
+  let parse_port (raw : string) : outcome int string =
+    let n = to_int raw in
+    if n >= 0 && n <= 65535 then Ok n else Err "invalid port"
+
+  let check_privileged (port : int) : outcome int string =
+    if port < 1024 then Err "privileged port" else Ok port
+
+  let open_port (raw : string) : outcome int string =
+    match parse_port raw with
+    | Err msg -> Err msg
+    | Ok port -> check_privileged port
+    end
+
+  let verify () : unit =
+    assert { open_port "8080" = Ok 8080 };
+    assert { open_port "80" = Err "privileged port" }
+
+end

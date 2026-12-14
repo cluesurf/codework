@@ -1,0 +1,18 @@
+module ForeignFunctionDeclarations
+
+from "runtime/dataStructures" include DataStructures
+from "runtime/unsafe/offsets" include Offsets
+from "runtime/unsafe/wasmi32" include WasmI32
+
+// Bind an external host/libc `abs(i32) -> i32` function over WebAssembly FFI.
+foreign wasm abs: WasmI32 -> WasmI32 from "env"
+
+@unsafe
+provide let cAbs = (value: Int32) => {
+  let raw = WasmI32.load(WasmI32.fromGrain(value), Offsets._UINT32_VALUE_OFFSET)
+  let result = abs(raw)
+  WasmI32.toGrain(DataStructures.newInt32(result)): Int32
+}
+
+assert cAbs(-42l) == 42l
+assert cAbs(17l) == 17l

@@ -1,0 +1,9 @@
+formatTag : Text -> Text -> Text
+formatTag prefix text =
+  prefix ++ text
+
+infoLog : Text -> Text
+infoLog = formatTag "[info] "
+
+message : Text
+message = infoLog "ready"

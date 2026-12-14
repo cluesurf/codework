@@ -1,0 +1,12 @@
+theory RadixLiterals
+
+  use int.Int
+
+  constant from_binary : int = 0b101010
+  constant from_octal  : int = 0o52
+  constant from_hex    : int = 0x2A
+
+  goal all_equal_forty_two :
+    from_binary = 42 /\ from_octal = 42 /\ from_hex = 42
+
+end

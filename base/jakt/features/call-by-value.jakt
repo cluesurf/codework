@@ -1,0 +1,10 @@
+function add_ten_locally(anon mut amount: i64) -> i64 {
+    amount = amount + 10
+    return amount
+}
+
+function main() {
+    let price = 50
+    let updated = add_ten_locally(price)
+    println("returned={} caller={}", updated, price)
+}

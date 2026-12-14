@@ -1,0 +1,11 @@
+\data List (A : \Type)
+  | nil
+  | \infixr 5 :: A (List A)
+
+\func append {A : \Type} (xs ys : List A) : List A \elim xs
+  | nil => ys
+  | :: head tail => head :: append tail ys
+
+-- Both equalities hold by normal-order reduction alone using idp.
+\func checkArith : 2 Nat.+ 3 = 5 => idp
+\func checkAppend : append (1 :: 2 :: nil) (3 :: nil) = 1 :: 2 :: 3 :: nil => idp

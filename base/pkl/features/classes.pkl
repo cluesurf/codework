@@ -1,0 +1,13 @@
+class BankAccount {
+  owner: String
+  balance: Int
+
+  function deposit(amount: Int): Int =
+    balance + amount
+}
+
+alice = new BankAccount { owner = "Alice"; balance = 100 }
+bob = new BankAccount { owner = "Bob"; balance = 20 }
+
+aliceUpdated: Int = alice.deposit(50) // 150
+bobBalance: Int = bob.balance         // 20

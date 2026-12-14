@@ -1,0 +1,21 @@
+module CheckedArithmetic
+
+  use int.Int
+  use option.Option
+  use mach.int.Byte as B
+
+  let checked_add (a b : B.byte) : option B.byte
+    ensures { match result with
+              | Some s -> B.to_int s = B.to_int a + B.to_int b
+              | None -> B.to_int a + B.to_int b > 255
+              end }
+  = if B.to_int a + B.to_int b <= 255 then
+      Some (B.(+) a b)
+    else
+      None
+
+  let verify () : unit =
+    assert { checked_add (B.of_int 200) (B.of_int 50) = Some (B.of_int 250) };
+    assert { checked_add (B.of_int 250) (B.of_int 10) = None }
+
+end

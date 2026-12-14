@@ -1,0 +1,11 @@
+\data Shape
+  | circle Nat
+  | rectangle Nat Nat
+
+-- Exact scaled integer area in units of 10^-5 (pi = 314159 represents 3.14159).
+\func areaScaled (shape : Shape) : Nat \elim shape
+  | circle radius => 314159 Nat.* radius Nat.* radius
+  | rectangle width height => 100000 Nat.* width Nat.* height
+
+\func checkCircle : areaScaled (circle 2) = 1256636 => idp
+\func checkRectangle : areaScaled (rectangle 3 4) = 1200000 => idp

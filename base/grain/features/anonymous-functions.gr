@@ -1,0 +1,9 @@
+module AnonymousFunctions
+
+provide let makeAdder = (step: Number) => {
+  (value: Number) => value + step
+}
+
+let addFive = makeAdder(5)
+assert addFive(7) == 12
+assert makeAdder(10)(3) == 13

@@ -1,0 +1,5 @@
+function firstOrDefault<T>(items: List<T>, fallback: T): T =
+  if (items.isEmpty) fallback else items.first
+
+firstNumber: Int = firstOrDefault(List(10, 20), 0) // 10
+fallbackWord: String = firstOrDefault(List(), "none") // "none"

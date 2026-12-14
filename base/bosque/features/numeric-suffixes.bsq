@@ -1,0 +1,14 @@
+namespace Main;
+
+// Bosque numeric suffixes fix signedness and representation directly at each literal:
+// n -> Nat (unsigned 64-bit), i -> Int (signed 64-bit), f -> Float (IEEE-754 64-bit).
+public function inspectSuffixedLiterals(): [Nat, Int, Float] {
+    let small = 255n;
+    let wide = 1000i;
+    let ratio = 0.5f;
+    return [small, wide, ratio];
+}
+
+public function main(): [Nat, Int, Float] {
+    return inspectSuffixedLiterals();
+}

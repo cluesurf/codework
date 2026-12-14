@@ -1,0 +1,22 @@
+public type ScopeGuard: Deinitializable {
+  public var name: String
+  public var log: PointerToMutable<Array<String>>
+  public memberwise init
+
+  public fun deinit() sink {
+    &log.unsafe[].append("drop:\(name)")
+  }
+}
+
+public fun main() {
+  var log = Array<String>()
+  with_mutable_pointer(to: &log, fun(_ log_pointer) {
+    let outer = ScopeGuard(name: "outer", log: log_pointer)
+    {
+      let inner = ScopeGuard(name: "inner", log: log_pointer)
+      let _ = inner
+    }
+    let _ = outer
+  })
+  print("\(log[0]) \(log[1])")
+}

@@ -1,0 +1,10 @@
+fn is_weekend(day: string) -> bool {
+    return match day {
+        "Sat" | "Sun" => true,
+        _ => false,
+    }
+}
+
+print(is_weekend("Sat"))
+print(is_weekend("Sun"))
+print(is_weekend("Mon"))

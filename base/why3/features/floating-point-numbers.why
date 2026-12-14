@@ -1,0 +1,18 @@
+module FloatingPointNumbers
+
+  use ieee_float.Float64
+  use ieee_float.RoundingMode
+
+  let function circle_area (radius : t) : t =
+    let pi : t = 3.141592653589793 in
+    mul RNE (mul RNE pi radius) radius
+
+  lemma area_and_specials :
+    let pos_inf = div RNE (1.0 : t) (0.0 : t) in
+    let nan_val = div RNE (0.0 : t) (0.0 : t) in
+    is_infinite pos_inf /\ is_nan nan_val /\ not (eq nan_val nan_val)
+
+  let verify () : t =
+    circle_area (2.5 : t)
+
+end

@@ -1,0 +1,23 @@
+class ImmutabilityDefault
+
+values
+
+  -- Value definitions are immutable constants by default.
+  public BaseValue : int = 10;
+  public NextValue : int = BaseValue + 5;
+
+instance variables
+
+  -- Mutable state must be declared explicitly as an instance variable.
+  private counter : nat := 0;
+
+operations
+
+  public IncrementTwice: () ==> nat
+  IncrementTwice() == (
+    counter := counter + 1;
+    counter := counter + 1;
+    return counter
+  );
+
+end ImmutabilityDefault

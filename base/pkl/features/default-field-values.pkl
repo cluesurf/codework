@@ -1,0 +1,14 @@
+class ServerOptions {
+  host: String = "localhost"
+  port: Int = 8080
+  tls: Boolean = false
+}
+
+// Omitted fields inherit their declared defaults while `port` is overridden.
+server: ServerOptions = new {
+  port = 9000
+}
+
+hostValue: String = server.host // "localhost"
+portValue: Int = server.port    // 9000
+tlsValue: Boolean = server.tls  // false

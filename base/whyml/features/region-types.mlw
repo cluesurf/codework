@@ -1,0 +1,25 @@
+module RegionTypes
+
+  use int.Int
+  use option.Option
+
+  type node = {
+    mutable weight : int;
+    mutable next   : option node;
+  }
+
+  (* WhyML assigns every local mutable record to a lexical region and
+     statically forbids escaping mutable aliases across region boundaries. *)
+  let sum_in_region () : int
+    ensures { result = 15 }
+  = let second = { weight = 8; next = None } in
+    let first = { weight = 7; next = Some second } in
+    let total = match first.next with
+      | Some n -> first.weight + n.weight
+      | None -> first.weight
+      end
+    in
+    assert { total = 15 };
+    total
+
+end

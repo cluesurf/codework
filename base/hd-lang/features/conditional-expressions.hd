@@ -1,0 +1,8 @@
+pub fn classify(temp: i64) -> string:
+    tier := if temp >= 30: "hot" else: if temp >= 15: "mild" else: "cold"
+    return tier
+
+pub fn main() -> void $ Console:
+    println(classify(32))
+    println(classify(20))
+    println(classify(5))

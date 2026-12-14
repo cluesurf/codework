@@ -1,0 +1,15 @@
+public type FileHandle: Deinitializable {
+  public var descriptor: Int
+  public memberwise init
+}
+
+public fun close(_ handle: sink FileHandle) {
+  print("closed fd \(handle.descriptor)")
+}
+
+public fun main() {
+  let first_handle = FileHandle(descriptor: 3)
+  let second_handle = first_handle
+  close(second_handle)
+  // close(first_handle) fails at compile time: first_handle was moved into second_handle.
+}

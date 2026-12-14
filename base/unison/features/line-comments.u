@@ -1,0 +1,7 @@
+-- Doubles any signed integer without altering its sign.
+doubleValue : Int -> Int
+doubleValue n =
+  n * +2 -- Multiply the input by 2
+
+samples : (Int, Int)
+samples = (doubleValue +6, doubleValue -3)

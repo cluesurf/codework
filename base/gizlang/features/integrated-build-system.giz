@@ -1,0 +1,13 @@
+// giz.toml:
+// [package]
+// name = "greet-cli"
+// entry = "src/main.giz"
+//
+// Build natively with one command: giz build
+export function greeting(): string {
+    return "Hello from greet-cli!";
+}
+
+function main(): void {
+    console.log(greeting());
+}

@@ -1,0 +1,17 @@
+import std.stdio (Stdout)
+
+class pub Book {
+  let pub @title: String
+  let pub @pages: Int
+
+  fn pub summary -> String {
+    '${@title} (${@pages} pages)'
+  }
+}
+
+class async Main {
+  fn async main {
+    let book = Book(title: 'SICP', pages: 657)
+    Stdout.new.print(book.summary)
+  }
+}

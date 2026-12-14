@@ -1,0 +1,17 @@
+import std.stdio (Stdout)
+import std.sync (Channel)
+
+class async Producer {
+  fn async send_value(channel: Channel[Int]) {
+    channel.send(21)
+  }
+}
+
+class async Main {
+  fn async main {
+    let channel: Channel[Int] = Channel.new(1)
+    Producer().send_value(channel)
+    let doubled = channel.receive * 2
+    Stdout.new.print('${doubled}')
+  }
+}

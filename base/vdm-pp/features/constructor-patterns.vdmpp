@@ -1,0 +1,28 @@
+class ConstructorPatterns
+
+types
+
+  public Circle ::
+    radius : real;
+
+  public Rect ::
+    width : real
+    height : real;
+
+  public Shape = Circle | Rect;
+
+functions
+
+  public static Area: Shape -> real
+  Area(shape) ==
+    cases shape:
+      mk_Circle(radius) -> 3.141592653589793 * radius * radius,
+      mk_Rect(width, height) -> width * height
+    end;
+
+values
+
+  public RectArea : real = Area(mk_Rect(3.0, 4.0));
+  public CircleArea : real = Area(mk_Circle(2.0));
+
+end ConstructorPatterns

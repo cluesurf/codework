@@ -1,0 +1,16 @@
+ability Shift where
+  shift : ((Nat -> Nat) -> Nat) -> Nat
+
+reset : '{Shift} Nat -> Nat
+reset comp =
+  go : Request Shift Nat -> Nat
+  go = cases
+    { value } -> value
+    { Shift.shift f -> resume } ->
+      k x = handle resume x with go
+      f k
+  handle !comp with go
+
+result : Nat
+result = reset do
+  10 + Shift.shift (k -> k 3 + k 5)

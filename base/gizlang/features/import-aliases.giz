@@ -1,0 +1,13 @@
+import { parse as parseJson } from "./json_parser.giz";
+import { parse as parseToml } from "./toml_parser.giz";
+
+export function runParsers(): [string, string] {
+    const jsonResult = parseJson("{}");
+    const tomlResult = parseToml("a = 1");
+    return [jsonResult, tomlResult];
+}
+
+function main(): void {
+    const [jsonStatus, tomlStatus] = runParsers();
+    console.log(`${jsonStatus}, ${tomlStatus}`);
+}

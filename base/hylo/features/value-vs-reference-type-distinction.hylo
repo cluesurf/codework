@@ -1,0 +1,18 @@
+public type PointValue: Copyable {
+  public var x: Int
+  public memberwise init
+}
+
+public fun main() {
+  let original_value = PointValue(x: 1)
+  var copied_value = original_value
+  &copied_value.x = 99
+  print("value: \(original_value.x) \(copied_value.x)")
+
+  var shared_storage = PointValue(x: 1)
+  with_mutable_pointer(to: &shared_storage, fun(_ original_reference) {
+    let copied_reference = original_reference
+    &copied_reference.unsafe[].x = 99
+    print("reference: \(original_reference.unsafe[].x) \(copied_reference.unsafe[].x)")
+  })
+}

@@ -1,0 +1,10 @@
+\record Meters (amount : Nat)
+  \where {
+    \use \coerce fromNat (n : Nat) : Meters => \new Meters n
+  }
+
+\func walkDistance (d : Meters) : Nat => d.amount
+
+-- Plain Nat 5 coerces automatically into Meters via Meters.fromNat.
+\func checkCoerced : walkDistance 5 = 5 => idp
+\func checkExplicit : walkDistance (\new Meters 12) = 12 => idp

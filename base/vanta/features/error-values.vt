@@ -1,0 +1,14 @@
+fn divide_ten(divisor: int) -> Result<int, string> {
+    if divisor == 0 {
+        return err("#DIV/0!")
+    }
+    return ok(10 / divisor)
+}
+
+fn evaluate_formula(divisor: int) -> Result<int, string> {
+    let quotient = divide_ten(divisor)?
+    return ok(quotient + 5)
+}
+
+print(evaluate_formula(5))
+print(evaluate_formula(0))

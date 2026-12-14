@@ -1,0 +1,7 @@
+unique type Point = Point Int Int
+
+unpackDemo : (Int, Int, Text, Nat)
+unpackDemo =
+  (Point.Point x y) = Point.Point +3 +4
+  (name, score) = ("Ada", 42)
+  (x, y, name, score)

@@ -1,0 +1,24 @@
+namespace Main;
+
+public concept Animal {
+    virtual method sound(): String {
+        return "...";
+    }
+}
+
+public entity Dog provides Animal {
+    override method sound(): String {
+        return "woof";
+    }
+}
+
+public entity Cat provides Animal {
+    override method sound(): String {
+        return "meow";
+    }
+}
+
+public function main(): List<String> {
+    let animals = List<Animal>{Dog{}, Cat{}};
+    return animals.map<String>(fn(animal) => animal.sound());
+}

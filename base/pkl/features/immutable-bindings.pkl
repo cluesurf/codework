@@ -1,0 +1,11 @@
+// Properties and `const` bindings cannot be reassigned in Pkl.
+const port: Int = 8080
+nextPort: Int = port + 1 // 8081
+
+// Marking a property `fixed` also prevents overriding in amended objects.
+class Endpoint {
+  fixed port: Int = 8080
+}
+
+endpoint = new Endpoint {}
+// Reassigning `port = 9090` in the same scope or on `endpoint` is rejected.

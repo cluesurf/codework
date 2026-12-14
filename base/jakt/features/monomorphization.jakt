@@ -1,0 +1,18 @@
+function add_pair<T>(left: T, right: T) -> T {
+    return left + right
+}
+
+function main() {
+    // Jakt monomorphizes add_pair into distinct concrete C++ specializations.
+    let int_sum = add_pair(left: 4i32, right: 7i32)
+    let float_sum = add_pair(left: 1.5f64, right: 3.0f64)
+    mut int_bytes: usize = 0
+    mut float_bytes: usize = 0
+    unsafe {
+        cpp {
+            "int_bytes = sizeof(int_sum);"
+            "float_bytes = sizeof(float_sum);"
+        }
+    }
+    println("{} ({} B), {} ({} B)", int_sum, int_bytes, float_sum, float_bytes)
+}

@@ -1,0 +1,6 @@
+typealias Percentage = Int(this >= 0 && this <= 100)
+
+function scaleScore(p: Percentage): Int = p
+
+validScore: Percentage = scaleScore(75) // 75
+// Passing 120 fails the `Percentage` type constraint (0..100 inclusive).

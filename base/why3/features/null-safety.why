@@ -1,0 +1,18 @@
+module NullSafety
+
+  use option.Option
+
+  let find_city (code : string) : option string =
+    if code = "BKY" then Some "Berkeley" else None
+
+  let city_or_unknown (code : string) : string =
+    match find_city code with
+    | Some city -> city
+    | None -> "unknown"
+    end
+
+  let verify () : (string, string)
+    ensures { result = ("Berkeley", "unknown") }
+  = (city_or_unknown "BKY", city_or_unknown "ZZZ")
+
+end

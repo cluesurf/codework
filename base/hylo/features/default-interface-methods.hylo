@@ -1,0 +1,28 @@
+public trait Greeter {
+  fun name() -> String
+  fun welcome() -> String
+}
+
+public extension Greeter {
+  public fun welcome() -> String {
+    return "Hello, \(self.name())"
+  }
+}
+
+public type PlainGreeter: Greeter {
+  public var person: String
+  public memberwise init
+  public fun name() -> String { return person }
+}
+
+public type FormalGreeter: Greeter {
+  public var person: String
+  public memberwise init
+  public fun name() -> String { return person }
+  public fun welcome() -> String { return "Greetings, Dr. \(person)" }
+}
+
+public fun main() {
+  print(PlainGreeter(person: "Mia").welcome())
+  print(FormalGreeter(person: "Mia").welcome())
+}

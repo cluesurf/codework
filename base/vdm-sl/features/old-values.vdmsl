@@ -1,0 +1,24 @@
+module OldValues
+exports all
+definitions
+
+state Counter of
+  counterValue : int
+init c == c = mk_Counter(10)
+end
+
+operations
+
+  -- `counterValue~` refers to the entry-state value before `Bump` runs.
+  Bump (delta: int)
+  == counterValue := counterValue + delta
+  ext wr counterValue : int
+  post counterValue = counterValue~ + delta;
+
+  VerifyTransition: () ==> int
+  VerifyTransition() == (
+    Bump(3);
+    return counterValue;
+  );
+
+end OldValues

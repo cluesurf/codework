@@ -1,0 +1,12 @@
+public fun format_port(_ port: Optional<Int>) -> String {
+  if let value = port {
+    return ":\(value)"
+  } else {
+    return "default"
+  }
+}
+
+public fun main() {
+  print(format_port(Optional<Int>(8080)))
+  print(format_port(Optional<Int>()))
+}

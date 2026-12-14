@@ -1,0 +1,15 @@
+import std.stdio (Stdout)
+
+fn pub sum_pair(first: Int, second: Int) -> Int {
+  let left = first + 1
+  let right = second + 1
+  left + right
+}
+
+class async Main {
+  fn async main {
+    let out = Stdout.new
+    out.print('${sum_pair(3, 4)}')
+    out.print('${sum_pair(0, 0)}')
+  }
+}

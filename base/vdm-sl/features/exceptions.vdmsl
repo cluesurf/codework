@@ -1,0 +1,24 @@
+module Exceptions
+exports all
+definitions
+
+operations
+
+  ParsePositive: int ==> int
+  ParsePositive(value) == (
+    if value <= 0 then
+      exit <NonPositive>
+    else
+      return value;
+  );
+
+  SafePositive: int ==> int
+  SafePositive(value) ==
+    trap <NonPositive> with return 0 in
+      return ParsePositive(value);
+
+  Samples: () ==> int * int
+  Samples() ==
+    return mk_(SafePositive(12), SafePositive(-4));
+
+end Exceptions

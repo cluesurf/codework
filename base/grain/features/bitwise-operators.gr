@@ -1,0 +1,14 @@
+module BitwiseOperators
+
+let maskA = 0b1100
+let maskB = 0b1010
+
+provide let bitwiseAnd = maskA & maskB
+provide let bitwiseOr = maskA | maskB
+provide let bitwiseXor = maskA ^ maskB
+provide let maskedNot = lnot(maskA) & 0b1111
+
+assert bitwiseAnd == 8
+assert bitwiseOr == 14
+assert bitwiseXor == 6
+assert maskedNot == 3

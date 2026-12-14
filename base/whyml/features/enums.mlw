@@ -1,0 +1,20 @@
+module Enums
+
+  type traffic_light =
+    | Red
+    | Yellow
+    | Green
+
+  let next_light (light : traffic_light) : traffic_light =
+    match light with
+    | Red -> Green
+    | Green -> Yellow
+    | Yellow -> Red
+    end
+
+  let verify () : unit =
+    assert { next_light Red = Green };
+    assert { next_light Green = Yellow };
+    assert { next_light Yellow = Red }
+
+end

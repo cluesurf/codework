@@ -1,0 +1,17 @@
+function find_nick(anon id: i64) -> String? {
+    if id == 1 {
+        return "ada"
+    }
+    return None
+}
+
+function nick_length(anon id: i64) -> usize {
+    return match find_nick(id) {
+        Some(nick) => nick.length()
+        None => 0
+    }
+}
+
+function main() {
+    println("{} {}", nick_length(1), nick_length(9))
+}

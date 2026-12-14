@@ -1,0 +1,17 @@
+\data Bool | true | false
+
+\class Printable (A : \Type) {
+  | render : A -> String
+}
+
+\instance NatPrintable : Printable Nat
+  | render n => \case n \with { | 7 => "7" | _ => "nat" }
+
+\instance BoolPrintable : Printable Bool
+  | render b => \case b \with { | true => "true" | false => "false" }
+
+\func formatPair {A B : \Type} {pa : Printable A} {pb : Printable B} (a : A) (b : B)
+  : \Sigma String String =>
+  (pa.render a, pb.render b)
+
+\func checkPair : formatPair 7 true = ("7", "true") => idp

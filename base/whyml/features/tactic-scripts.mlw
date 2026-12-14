@@ -1,0 +1,24 @@
+(* Discharge interactively in [why3 ide] or [why3 shell] with transformations:
+   induction_ty_lex -> split_vc -> auto_level_2 *)
+module TacticScripts
+
+  type nat = Zero | Succ nat
+
+  let rec function add (a b : nat) : nat
+    variant { a }
+  = match a with
+    | Zero -> b
+    | Succ p -> Succ (add p b)
+    end
+
+  let rec lemma add_zero (n : nat)
+    variant { n }
+    ensures { add n Zero = n }
+  = match n with
+    | Zero -> ()
+    | Succ p -> add_zero p
+    end
+
+  goal add_zero_goal : forall n : nat. add n Zero = n
+
+end

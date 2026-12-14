@@ -1,0 +1,18 @@
+\data Bool | true | false
+
+\module Stats \where {
+  \func leq (a b : Nat) : Bool \elim a, b
+    | 0, _ => true
+    | suc _, 0 => false
+    | suc a', suc b' => leq a' b'
+
+  \func min (a b : Nat) : Nat => \case leq a b \with { | true => a | false => b }
+  \func max (a b : Nat) : Nat => \case leq a b \with { | true => b | false => a }
+  \func absInt (n : Int) : Nat \elim n | pos k => k | neg k => k
+}
+
+-- Only min and max enter scope; referencing absInt is an unbound-name error.
+\open Stats (min, max)
+
+\func checkMin : min 3 7 = 3 => idp
+\func checkMax : max 3 7 = 7 => idp

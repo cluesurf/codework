@@ -1,0 +1,7 @@
+fn append_value(items: &mut list<int>, value: int) {
+    items.push(value)
+}
+
+let mut numbers = [1, 2]
+append_value(&mut numbers, 9)
+print(numbers)

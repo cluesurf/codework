@@ -1,0 +1,13 @@
+-- Workaround via Overture/VDMTools C++ code generation and native compilation:
+-- overture-cg -cpp native-compilation.vdmsl && c++ -O2 NativeCompilation.cpp -o hello
+module NativeCompilation
+exports all
+definitions
+
+functions
+
+  Hello: () -> seq of char
+  Hello() ==
+    "Hello, Ada!";
+
+end NativeCompilation

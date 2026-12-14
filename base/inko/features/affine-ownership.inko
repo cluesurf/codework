@@ -1,0 +1,21 @@
+import std.stdio (Stdout)
+
+class pub Ticket {
+  let pub @id: Int
+}
+
+fn pub redeem(ticket: Ticket) -> String {
+  'redeemed-${ticket.id}'
+}
+
+class async Main {
+  fn async main {
+    let unused_ticket = Ticket(id: 1)
+    let _ = unused_ticket
+
+    let ticket = Ticket(id: 42)
+    let status = redeem(ticket)
+    # redeem(ticket) # Compile error: 'ticket' has already been moved
+    Stdout.new.print(status)
+  }
+}

@@ -1,0 +1,24 @@
+import std.cmp (Equal)
+import std.stdio (Stdout)
+
+class pub Node {
+  let pub @label: String
+  let pub @values: Array[Int]
+}
+
+impl Equal for Node {
+  fn pub ==(other: ref Node) -> Bool {
+    @label == other.label and @values == other.values
+  }
+}
+
+class async Main {
+  fn async main {
+    let first = Node(label: 'a', values: [1, 2])
+    let second = Node(label: 'a', values: [1, 2])
+    let third = Node(label: 'a', values: [1, 3])
+    let out = Stdout.new
+    out.print('${first == second}')
+    out.print('${first == third}')
+  }
+}

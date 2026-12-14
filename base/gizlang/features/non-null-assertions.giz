@@ -1,0 +1,8 @@
+export function requireUpper(text: string | null): string {
+    // Asserts `text` is non-null; traps at runtime if given `null`.
+    return text!.toUpperCase();
+}
+
+function main(): void {
+    console.log(requireUpper("ada"));
+}

@@ -1,0 +1,6 @@
+fn format_status(name: string, unread_count: int) -> string {
+    return "Hello, ${name} (${unread_count} unread)"
+}
+
+let summary = format_status("Ada", 3)
+print(summary)

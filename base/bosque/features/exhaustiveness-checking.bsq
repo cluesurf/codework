@@ -1,0 +1,20 @@
+namespace Main;
+
+public enum TrafficLight {
+    red,
+    yellow,
+    green
+}
+
+public function nextLight(light: TrafficLight): TrafficLight {
+    // Omitting any variant without a wildcard fallback is a compile-time error.
+    return switch(light) {
+        TrafficLight::red => TrafficLight::green
+        | TrafficLight::green => TrafficLight::yellow
+        | TrafficLight::yellow => TrafficLight::red
+    };
+}
+
+public function main(): TrafficLight {
+    return nextLight(TrafficLight::red);
+}

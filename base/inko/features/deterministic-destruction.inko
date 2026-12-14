@@ -1,0 +1,26 @@
+import std.drop (Drop)
+import std.stdio (Stdout)
+
+class ScopeGuard {
+  let @name: String
+  let @log: mut Array[String]
+}
+
+impl Drop for ScopeGuard {
+  fn mut drop {
+    @log.push('drop:${@name}')
+  }
+}
+
+class async Main {
+  fn async main {
+    let log: Array[String] = []
+    {
+      let _outer = ScopeGuard(name: 'outer', log: log)
+      {
+        let _inner = ScopeGuard(name: 'inner', log: log)
+      }
+    }
+    Stdout.new.print('${log.get(0).or_panic}, ${log.get(1).or_panic}')
+  }
+}

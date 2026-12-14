@@ -1,0 +1,27 @@
+import std.stdio (Stdout)
+
+enum pub TrafficLight {
+  case Red
+  case Yellow
+  case Green
+}
+
+fn pub next_light(light: TrafficLight) -> TrafficLight {
+  match light {
+    case Red -> TrafficLight.Green
+    case Green -> TrafficLight.Yellow
+    case Yellow -> TrafficLight.Red
+  }
+}
+
+class async Main {
+  fn async main {
+    let state = next_light(TrafficLight.Red)
+    let label = match state {
+      case Red -> 'Red'
+      case Yellow -> 'Yellow'
+      case Green -> 'Green'
+    }
+    Stdout.new.print(label)
+  }
+}

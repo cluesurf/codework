@@ -1,0 +1,16 @@
+class BankAccount {
+    public owner: String
+    public balance: i64
+
+    public function deposit(mut this, anon amount: i64) -> i64 {
+        .balance += amount
+        return .balance
+    }
+}
+
+function main() {
+    mut alice = BankAccount(owner: "Alice", balance: 100)
+    let bob = BankAccount(owner: "Bob", balance: 20)
+    let updated = alice.deposit(50)
+    println("{}={} {}={}", alice.owner, updated, bob.owner, bob.balance)
+}

@@ -1,0 +1,29 @@
+class Printable
+
+operations
+
+  public PrintLabel: () ==> seq of char
+  PrintLabel() ==
+    return "label";
+
+end Printable
+
+class Serializable
+
+operations
+
+  public ToBytes: () ==> seq of nat
+  ToBytes() ==
+    return [1, 2];
+
+end Serializable
+
+class Document is subclass of Printable, Serializable
+
+operations
+
+  public Inspect: () ==> (seq of char * seq of nat)
+  Inspect() ==
+    return mk_(PrintLabel(), ToBytes());
+
+end Document

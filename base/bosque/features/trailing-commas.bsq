@@ -1,0 +1,21 @@
+namespace Main;
+
+public function joinTwo(
+    first: String,
+    second: String,
+): String {
+    return String::concat(first, "-", second);
+}
+
+public function main(): [Nat, String] {
+    let colors = List<String>{
+        "red",
+        "green",
+        "blue",
+    };
+    let pair = joinTwo(
+        "red",
+        "blue",
+    );
+    return [colors.size(), pair];
+}

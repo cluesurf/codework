@@ -1,0 +1,22 @@
+module EarlyReturn
+
+  use int.Int
+  use int.EuclideanDivision
+  use array.Array
+
+  let first_even (nums : array int) : int
+    ensures { result = -1 \/ mod result 2 = 0 }
+  = for i = 0 to length nums - 1 do
+      if mod nums[i] 2 = 0 then return nums[i]
+    done;
+    -1
+
+  let verify () : unit =
+    let a = make 4 1 in
+    a[1] <- 3; a[2] <- 8; a[3] <- 10;
+    assert { first_even a = 8 };
+    let b = make 3 1 in
+    b[1] <- 3; b[2] <- 5;
+    assert { first_even b = -1 }
+
+end

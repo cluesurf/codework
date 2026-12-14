@@ -1,0 +1,18 @@
+public type Rectangle {
+  public var width: Int
+  public var height: Int
+  public var area: Int
+
+  public init(width: Int, height: Int) {
+    precondition(width > 0 && height > 0)
+    &self.width = width
+    &self.height = height
+    &self.area = width * height
+  }
+}
+
+public fun main() {
+  let shape = Rectangle(width: 3, height: 6)
+  print("\(shape.width) \(shape.height) \(shape.area)")
+  // Rectangle(width: -1, height: 4) fails the constructor precondition.
+}

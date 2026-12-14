@@ -1,0 +1,7 @@
+# Returns twice the supplied integer value.
+pub fn double_value(n: i64) -> i64:
+    return 2 * n  # Multiply the input by 2
+
+pub fn main() -> void $ Console:
+    println("${double_value(6)}")
+    println("${double_value(-3)}")

@@ -1,0 +1,14 @@
+class ArrayLiterals
+
+functions
+
+  public static InspectPrimes: () -> (nat * nat * nat)
+  InspectPrimes() ==
+    let primes = [2, 3, 5, 7, 11] in
+      mk_(len primes, primes(1), primes(len primes));
+
+values
+
+  public PrimeSummary : (nat * nat * nat) = InspectPrimes();
+
+end ArrayLiterals

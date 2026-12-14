@@ -1,0 +1,13 @@
+namespace Main;
+
+public entity Node {
+    field label: String;
+    field values: List<Int>;
+}
+
+public function main(): [Bool, Bool] {
+    let first = Node{"a", List<Int>{1i, 2i}};
+    let second = Node{"a", List<Int>{1i, 2i}};
+    let different = Node{"a", List<Int>{1i, 3i}};
+    return [first == second, first == different];
+}

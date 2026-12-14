@@ -1,0 +1,11 @@
+public fun make_adder(_ step: Int) -> [let step: Int](_ value: Int) -> Int {
+  return fun[let step = step](_ value: Int) -> Int {
+    return value + step
+  }
+}
+
+public fun main() {
+  let add_five = make_adder(5)
+  print(add_five(7))
+  print(make_adder(10)(3))
+}

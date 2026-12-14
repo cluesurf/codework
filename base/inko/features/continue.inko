@@ -1,0 +1,20 @@
+import std.stdio (Stdout)
+
+fn pub sum_positive(items: ref Array[Int]) -> Int {
+  let mut total = 0
+  for item in items.iter {
+    if item < 0 {
+      next
+    }
+    total += item
+  }
+  total
+}
+
+class async Main {
+  fn async main {
+    let out = Stdout.new
+    out.print('${sum_positive([3, -1, 4, -2, 5])}')
+    out.print('${sum_positive([-5, -1])}')
+  }
+}

@@ -1,0 +1,15 @@
+theory PositivityChecking
+
+  use list.List
+
+  (* Strictly positive recursive occurrence: accepted by Why3 *)
+  type tree =
+    | Node (list tree)
+
+  (* Negative recursive occurrence: rejected by Why3 strict positivity check:
+     type bad = Wrap (bad -> bool) *)
+
+  constant leaf : tree = Node Nil
+  constant branch : tree = Node (Cons leaf Nil)
+
+end

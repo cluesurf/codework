@@ -1,0 +1,13 @@
+public fun total_characters(_ words: Array<String>) -> Int {
+  var total = 0
+  for let word in words {
+    &total += word.utf8().count()
+  }
+  return total
+}
+
+public fun main() {
+  let words = ["ant", "bear", "cat"]
+  print(total_characters(words))
+  print(total_characters(Array<String>()))
+}

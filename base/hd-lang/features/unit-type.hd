@@ -1,0 +1,9 @@
+pub fn record_ping() -> void:
+    return ()
+
+pub fn verify_unit() -> bool:
+    done := record_ping()
+    return done == ()
+
+pub fn main() -> void $ Console:
+    println("${verify_unit()}")

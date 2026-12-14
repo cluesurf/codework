@@ -1,0 +1,14 @@
+import std.stdio (Stdout)
+
+fn pub final_score -> Int {
+  let mut score = 10
+  score = score + 15
+  score = 40
+  score
+}
+
+class async Main {
+  fn async main {
+    Stdout.new.print('${final_score}')
+  }
+}

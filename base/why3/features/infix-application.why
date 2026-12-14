@@ -1,0 +1,18 @@
+module InfixApplication
+
+  use int.Int
+  use int.EuclideanDivision
+
+  let function divides (a b : int) : bool
+    requires { a <> 0 }
+  = mod b a = 0
+
+  let function (|?) (a b : int) : bool
+    requires { a <> 0 }
+  = divides a b
+
+  let verify () : (bool, bool)
+    ensures { result = (true, false) }
+  = (3 |? 12, 5 |? 12)
+
+end

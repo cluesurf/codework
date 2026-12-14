@@ -1,0 +1,10 @@
+-- Arend uses indentation-delimited clauses for pattern matching
+-- without closing braces or end keywords.
+\func classifySign (n : Int) : String \elim n
+  | pos 0 => "zero"
+  | pos (suc _) => "positive"
+  | neg _ => "negative"
+
+\func checkPositive : classifySign (pos 5) = "positive" => idp
+\func checkZero : classifySign (pos 0) = "zero" => idp
+\func checkNegative : classifySign (neg 2) = "negative" => idp

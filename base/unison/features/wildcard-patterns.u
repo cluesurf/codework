@@ -1,0 +1,6 @@
+middle : (a, b, c) -> b
+middle = cases
+  (_, y, _) -> y
+
+samples : (Nat, Text)
+samples = (middle (1, 42, 9), middle ("a", "b", "c"))

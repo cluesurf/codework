@@ -1,0 +1,15 @@
+import json_parser as json
+import toml_parser as toml
+
+function parse_json(anon text: String) throws -> String {
+    return json::parse(text)
+}
+
+function parse_toml(anon text: String) throws -> String {
+    return toml::parse(text)
+}
+
+function main() {
+    println("{}", parse_json("{}"))
+    println("{}", parse_toml("a = 1"))
+}

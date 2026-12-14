@@ -1,0 +1,12 @@
+namespace Main;
+
+public function formatId(id: Int | String): String {
+    return match(id)@ {
+        Int => String::concat("#", $.toString())
+        | String => String::concat("@", $)
+    };
+}
+
+public function main(): [String, String] {
+    return [formatId(42i), formatId("ada")];
+}

@@ -1,0 +1,18 @@
+module MemorySafety
+
+from "array" include Array
+
+// Grain guarantees memory safety without a tracing GC via bounds-checked
+// collections and compile-time automatic reference counting.
+provide let sumSlice = (slice: Array<Number>) => {
+  Array.reduce((acc, value) => acc + value, 0, slice)
+}
+
+provide let run = () => {
+  let values = [> 2, 4, 6]
+  let total = sumSlice(Array.slice(0, end=3, values))
+  let grown = Array.append(values, [> 8])
+  (total, Array.length(grown))
+}
+
+assert run() == (12, 4)

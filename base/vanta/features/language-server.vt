@@ -1,0 +1,7 @@
+// Start the built-in LSP server over stdio with: vanta lsp
+// Hovering `greet` reports signature `(name: string) -> string` and definition span.
+fn greet(name: string) -> string {
+    return "Hello, ${name}!"
+}
+
+print(greet("Ada"))

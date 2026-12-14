@@ -1,0 +1,8 @@
+// Pkl lexes non-ASCII Unicode letters such as Greek symbols as valid identifiers.
+function circleArea(radius: Number): Float =
+  let (π = 3.14159)
+    let (δ = radius * radius)
+      π * δ
+
+areaTwo = circleArea(2) // 12.56636
+areaOne = circleArea(1) // 3.14159

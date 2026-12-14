@@ -1,0 +1,13 @@
+module PatternGuards
+
+provide let comparePair = (pair: (Number, Number)) => {
+  match (pair) {
+    (x, y) when x == y => "equal",
+    (x, y) when x > y => "greater",
+    _ => "less",
+  }
+}
+
+assert comparePair((3, 3)) == "equal"
+assert comparePair((5, 2)) == "greater"
+assert comparePair((1, 4)) == "less"

@@ -1,0 +1,23 @@
+module TacticScripts
+
+  (* Discharge via Why3 proof transformations / interactive tactics:
+     why3 prove -a induction_ty_lex -a split_vc -P z3 tactic-scripts.why *)
+  type nat =
+    | Zero
+    | Succ nat
+
+  function add (a b : nat) : nat =
+    match a with
+    | Zero -> b
+    | Succ p -> Succ (add p b)
+    end
+
+  let rec lemma add_zero (n : nat)
+    variant { n }
+    ensures { add n Zero = n }
+  = match n with
+    | Zero -> ()
+    | Succ p -> add_zero p
+    end
+
+end

@@ -1,0 +1,10 @@
+\data Status
+  | ready
+  | pending
+
+-- Expected type Status resolves constructor names directly in context.
+\func describe (status : Status) : String \elim status
+  | ready => "ready"
+  | pending => "pending"
+
+\func checkReady : describe ready = "ready" => idp

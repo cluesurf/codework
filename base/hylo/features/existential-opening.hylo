@@ -1,0 +1,28 @@
+public trait Shape {
+  fun name() -> String
+  fun area() -> Int
+}
+
+public type Circle: Shape {
+  public var radius: Int
+  public memberwise init
+  public fun name() -> String { "Circle" }
+  public fun area() -> Int { Int(3.141592653589793 * Float64(radius * radius)) }
+}
+
+public type Square: Shape {
+  public var side: Int
+  public memberwise init
+  public fun name() -> String { "Square" }
+  public fun area() -> Int { side * side }
+}
+
+public fun inspect_shape<T: Shape>(_ shape: T) -> String {
+  return "\(shape.name()) area=\(shape.area())"
+}
+
+public fun main() {
+  let boxed_circle: any Shape = Circle(radius: 3)
+  let boxed_square: any Shape = Square(side: 4)
+  print("\(inspect_shape(boxed_circle)) | \(inspect_shape(boxed_square))")
+}

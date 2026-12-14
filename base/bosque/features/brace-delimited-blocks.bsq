@@ -1,0 +1,15 @@
+namespace Main;
+
+public function clamp(value: Int, low: Int, high: Int): Int {
+    if (value < low) {
+        return low;
+    }
+    if (value > high) {
+        return high;
+    }
+    return value;
+}
+
+public function main(): [Int, Int, Int] {
+    return [clamp(15i, 0i, 10i), clamp(-3i, 0i, 10i), clamp(7i, 0i, 10i)];
+}

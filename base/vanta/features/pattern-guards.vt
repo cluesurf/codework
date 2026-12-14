@@ -1,0 +1,11 @@
+fn compare_pair(pair: (int, int)) -> string {
+    return match pair {
+        (x, y) if x == y => "equal",
+        (x, y) if x > y => "greater",
+        _ => "less",
+    }
+}
+
+print(compare_pair((3, 3)))
+print(compare_pair((5, 2)))
+print(compare_pair((1, 4)))

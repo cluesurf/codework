@@ -1,0 +1,9 @@
+pub fn main() -> void $ Console:
+    is_ready: bool = true
+    has_error: bool = false
+    can_run := is_ready && !has_error
+    failed := !is_ready || has_error
+    compared := false || (3 > 5)
+    # Integers cannot be used directly as booleans in conditions:
+    # if 1: println("invalid")
+    println("can_run=$can_run failed=$failed compared=$compared")

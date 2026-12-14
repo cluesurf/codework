@@ -1,0 +1,14 @@
+module AliasPatterns
+
+  use int.Int
+
+  let inspect (pair : (int, int)) : (int, (int, int)) =
+    match pair with
+    | (x, y) as whole -> (x + y, whole)
+    end
+
+  let verify () : ((int, (int, int)), (int, (int, int)))
+    ensures { result = ((10, (3, 7)), (5, (0, 5))) }
+  = (inspect (3, 7), inspect (0, 5))
+
+end

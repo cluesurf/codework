@@ -1,0 +1,5 @@
+// Numeric unit properties construct strongly typed `Duration` values directly.
+timeout: Duration = 2.min + 30.s
+
+timeoutMillis: Int = timeout.toUnit("ms").value.toInt() // 150000
+timeoutSeconds: Int = timeout.toUnit("s").value.toInt() // 150

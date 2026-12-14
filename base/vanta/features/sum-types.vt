@@ -1,0 +1,14 @@
+enum Shape {
+    Circle(float),
+    Rectangle(float, float),
+}
+
+fn area(shape: Shape) -> float {
+    return match shape {
+        Shape.Circle(radius) => 3.141592653589793 * radius * radius,
+        Shape.Rectangle(width, height) => width * height,
+    }
+}
+
+print(area(Shape.Circle(2.0)))
+print(area(Shape.Rectangle(3.0, 4.0)))

@@ -1,0 +1,14 @@
+module LiteralPatterns
+
+provide let httpLabel = (code: Number) => {
+  match (code) {
+    200 => "ok",
+    404 => "not_found",
+    500 => "server_error",
+    _ => "other",
+  }
+}
+
+assert httpLabel(200) == "ok"
+assert httpLabel(404) == "not_found"
+assert httpLabel(418) == "other"

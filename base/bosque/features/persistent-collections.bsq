@@ -1,0 +1,11 @@
+namespace Main;
+
+public function deriveVersion(base: List<Int>, value: Int): [List<Int>, List<Int>] {
+    let next = base.pushBack(value);
+    return [base, next];
+}
+
+public function main(): [List<Int>, List<Int>] {
+    let base = List<Int>{1i, 2i, 3i};
+    return deriveVersion(base, 4i);
+}

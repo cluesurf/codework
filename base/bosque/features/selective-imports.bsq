@@ -1,0 +1,22 @@
+namespace Stats;
+
+public function min(a: Int, b: Int): Int {
+    return a < b ? a : b;
+}
+
+public function max(a: Int, b: Int): Int {
+    return a > b ? a : b;
+}
+
+public function abs(x: Int): Int {
+    return x < 0i ? -x : x;
+}
+
+namespace Main;
+
+using { min, max } from Stats;
+
+public function main(): [Int, Int] {
+    // Calling abs(-3i) here is a compile-time unbound-name error.
+    return [min(3i, 7i), max(3i, 7i)];
+}

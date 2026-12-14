@@ -1,0 +1,23 @@
+class Enums
+
+types
+
+  public TrafficLight = <RED> | <YELLOW> | <GREEN>;
+
+functions
+
+  public static NextLight: TrafficLight -> TrafficLight
+  NextLight(light) ==
+    cases light:
+      <RED> -> <GREEN>,
+      <GREEN> -> <YELLOW>,
+      <YELLOW> -> <RED>
+    end;
+
+values
+
+  public AfterRed : TrafficLight = NextLight(<RED>);
+  public AfterGreen : TrafficLight = NextLight(<GREEN>);
+  public AfterYellow : TrafficLight = NextLight(<YELLOW>);
+
+end Enums

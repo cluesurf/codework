@@ -1,0 +1,10 @@
+function connect(host: String, port: i64, tls: bool) throws -> String {
+    let scheme = if tls { "https" } else { "http" }
+    return format("{}://{}:{}", scheme, host, port)
+}
+
+function main() {
+    // Non-anon parameters in Jakt bind explicitly by parameter label at call sites.
+    let endpoint = connect(host: "example.com", port: 443, tls: true)
+    println("{}", endpoint)
+}

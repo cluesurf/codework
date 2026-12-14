@@ -1,0 +1,15 @@
+\data Bool | true | false
+
+\record Pair (T : \Type) {
+  | first : T
+  | second : T
+}
+
+-- Ordinary compile-time function takes a type T and computes a concrete record type.
+\func PairOf (T : \Type) : \Type => Pair T
+
+\func natPair : PairOf Nat => \new Pair Nat { | first => 4 | second => 9 }
+\func boolPair : PairOf Bool => \new Pair Bool { | first => true | second => false }
+
+\func checkNat : natPair.first Nat.+ natPair.second = 13 => idp
+\func checkBool : boolPair.first = true => idp

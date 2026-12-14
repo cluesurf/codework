@@ -1,0 +1,17 @@
+module OperatorOverloading
+
+  use int.Int
+
+  type vec2 = {
+    x : int;
+    y : int;
+  }
+
+  let function (+) (a b : vec2) : vec2 =
+    { x = Int.(+) a.x b.x; y = Int.(+) a.y b.y }
+
+  let verify () : vec2
+    ensures { result = { x = 4; y = 6 } }
+  = { x = 1; y = 2 } + { x = 3; y = 4 }
+
+end

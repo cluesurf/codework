@@ -1,0 +1,17 @@
+module Tuples
+exports all
+definitions
+
+values
+
+  Pioneer: seq of char * nat = mk_("Ada", 1843);
+
+functions
+
+  FirstElement: () -> seq of char
+  FirstElement() == Pioneer.#1;
+
+  SecondElement: () -> nat
+  SecondElement() == Pioneer.#2;
+
+end Tuples

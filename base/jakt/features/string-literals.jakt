@@ -1,0 +1,6 @@
+function main() {
+    let greeting = "Hello, \"world\"\n"
+    let ends_with_newline = greeting.byte_at(greeting.length() - 1) == b'\n'
+    println("length={} newline={}", greeting.length(), ends_with_newline)
+    print("{}", greeting)
+}

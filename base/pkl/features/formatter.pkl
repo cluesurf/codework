@@ -1,0 +1,8 @@
+// Canonical formatting enforced deterministically by `pkl format -w formatter.pkl`.
+function greet(name: String): String =
+  "Hello, \(name)!"
+
+settings = new {
+  recipient = "Ada"
+  message = greet(recipient)
+}

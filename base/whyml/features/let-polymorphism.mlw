@@ -1,0 +1,12 @@
+module LetPolymorphism
+
+  use int.Int
+
+  let pair_identity () : (int, string) =
+    let id x = x in
+    (id 42, id "ok")
+
+  let verify () : unit =
+    assert { pair_identity () = (42, "ok") }
+
+end

@@ -1,0 +1,13 @@
+// Direct interop with sibling JS/Wasm host objects via Gizlang's polyglot bridge.
+import { HostList } from "gizlang/interop";
+
+export function collectOnHost(): i64 {
+    let list = new HostList<string>();
+    list.add("alpha");
+    list.add("beta");
+    return list.size();
+}
+
+function main(): void {
+    console.log(collectOnHost());
+}

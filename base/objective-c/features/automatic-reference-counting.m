@@ -22,7 +22,7 @@ int main(void) {
         TrackedBuffer *first = [[TrackedBuffer alloc] initWithLabel:@"alpha" log:log];
         TrackedBuffer *second = first;
         first = nil;
-        printf("afterFirst=%lu ", (unsigned long)log.count);
+        printf("alive=%s afterFirst=%lu ", second.label.UTF8String, (unsigned long)log.count);
         second = nil;
         printf("afterSecond=%s\n", [log componentsJoinedByString:@","].UTF8String);
     }

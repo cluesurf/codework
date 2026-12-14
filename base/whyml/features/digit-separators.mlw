@@ -1,0 +1,13 @@
+module DigitSeparators
+
+  use int.Int
+
+  let constant one_million : int = 1_000_000
+
+  let verify () : bool
+    ensures { result = true }
+  = let matches = one_million = 1000000 in
+    assert { matches };
+    matches
+
+end

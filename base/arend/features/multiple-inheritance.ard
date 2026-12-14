@@ -1,0 +1,20 @@
+\data List (A : \Type)
+  | nil
+  | \infixr 5 :: A (List A)
+
+\class Printable {
+  | printLabel : String
+}
+
+\class Serializable {
+  | toBytes : List Nat
+}
+
+\class Document \extends Printable, Serializable {
+  | printLabel => "label"
+  | toBytes => 1 :: 2 :: nil
+}
+
+\func doc : Document => \new Document
+\func checkLabel : doc.printLabel = "label" => idp
+\func checkBytes : doc.toBytes = 1 :: 2 :: nil => idp

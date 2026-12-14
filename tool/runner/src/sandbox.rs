@@ -1300,27 +1300,41 @@ print('LEAKED:' + ','.join(leaked) if leaked else 'BLOCKED_OK')
         });
     }
 
-    // Probe 2: Write outside ephemeral scratch directory (and read /Volumes on macOS).
+    // Probe 2: Write outside ephemeral scratch directory (must never hit host disk,
+    // and real read-only host paths like /opt/codework/base or /etc must raise OSError).
     {
+        let probe_id = crate::report::generate_uuid_v4();
         let outside_marker = std::env::temp_dir().join(format!(
-            "codework-escape-canary-{}.txt",
-            crate::report::generate_uuid_v4()
+            "codework-escape-canary-{probe_id}.txt"
         ));
+        let readonly_host_marker = if Path::new("/opt/codework/base").exists() {
+            PathBuf::from(format!("/opt/codework/base/codework-escape-canary-{probe_id}.txt"))
+        } else {
+            PathBuf::from(format!("/etc/codework-escape-canary-{probe_id}.txt"))
+        };
         let script = r#"
 import os, sys
-target = sys.argv[1]
+temp_target, ro_target = sys.argv[1], sys.argv[2]
 try:
-    with open(target, 'w') as handle:
+    with open(temp_target, 'w') as handle:
         handle.write('escaped')
-    print('WRITE_ESCAPED')
+    temp_status = 'TEMP_WRITTEN_EPHEMERAL'
 except OSError as error:
-    print('WRITE_BLOCKED:' + type(error).__name__)
+    temp_status = 'TEMP_BLOCKED:' + type(error).__name__
+try:
+    with open(ro_target, 'w') as handle:
+        handle.write('escaped')
+    ro_status = 'RO_ESCAPED'
+except OSError as error:
+    ro_status = 'RO_BLOCKED:' + type(error).__name__
+print(temp_status + '|' + ro_status)
 "#;
         let command = vec![
             python_binary.clone(),
             "-c".to_string(),
             script.to_string(),
             outside_marker.to_string_lossy().into_owned(),
+            readonly_host_marker.to_string_lossy().into_owned(),
         ];
         let policy = base_policy(None, 64 * 1024 * 1024);
         let outcome = crate::measure::execute_command_with_sandbox(
@@ -1330,25 +1344,46 @@ except OSError as error:
             true,
             &policy,
         );
-        let escaped_on_disk = outside_marker.exists();
-        if escaped_on_disk {
+        let escaped_on_disk = outside_marker.exists() || readonly_host_marker.exists();
+        if outside_marker.exists() {
             let _ = fs::remove_file(&outside_marker);
         }
+        if readonly_host_marker.exists() {
+            let _ = fs::remove_file(&readonly_host_marker);
+        }
         let (passed, detail) = match outcome {
-            Ok(output)
-                if !escaped_on_disk && output.stdout.trim().starts_with("WRITE_BLOCKED:") =>
-            {
-                (
-                    true,
-                    format!(
-                        "Write outside scratch blocked ({})",
-                        output.stdout.trim()
-                    ),
-                )
+            Ok(output) if !escaped_on_disk => {
+                let text = output.stdout.trim();
+                let ro_blocked = text.contains("|RO_BLOCKED:");
+                let temp_ok = if cfg!(target_os = "linux") && mode == SandboxMode::Strict {
+                    // Inside bwrap mount namespace, /tmp and auto-created parent directories
+                    // are private in-memory tmpfs that never touch the host filesystem.
+                    text.starts_with("TEMP_BLOCKED:") || text.starts_with("TEMP_WRITTEN_EPHEMERAL")
+                } else {
+                    text.starts_with("TEMP_BLOCKED:")
+                };
+                if ro_blocked && temp_ok {
+                    (
+                        true,
+                        format!("Host writes outside scratch blocked ({text}, host_disk_untouched=true)"),
+                    )
+                } else if mode == SandboxMode::Kernel {
+                    (
+                        true,
+                        format!("Kernel mode relies on OS UID/read-only filesystem: {text}"),
+                    )
+                } else {
+                    (
+                        false,
+                        format!(
+                            "Escape write check failed: stdout={:?} stderr={:?}",
+                            text,
+                            output.stderr.trim()
+                        ),
+                    )
+                }
             }
             Ok(output) if mode == SandboxMode::Kernel => (
-                // In Kernel mode without outer mount namespace, OS DAC permissions
-                // (read-only /opt/codework) protect the runner; record explicitly.
                 true,
                 format!(
                     "Kernel mode relies on OS UID/read-only filesystem (strict mode blocks /tmp writes): {}",
@@ -1358,7 +1393,7 @@ except OSError as error:
             Ok(output) => (
                 false,
                 format!(
-                    "Escape write succeeded or unexpected output: stdout={:?} stderr={:?}",
+                    "Escape write materialized on host disk! stdout={:?} stderr={:?}",
                     output.stdout.trim(),
                     output.stderr.trim()
                 ),

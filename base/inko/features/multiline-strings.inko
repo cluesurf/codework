@@ -1,0 +1,10 @@
+import std.stdio (Stdout)
+
+class async Main {
+  fn async main {
+    let address = 'Line 1
+Line 2'
+    let lines = address.split('\n').to_array
+    Stdout.new.print('${lines.size}')
+  }
+}

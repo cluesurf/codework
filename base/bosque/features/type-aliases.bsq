@@ -1,0 +1,16 @@
+namespace Main;
+
+type Point2D = [Float, Float];
+
+function absFloat(value: Float): Float {
+    return value < 0.0f ? -value : value;
+}
+
+public function manhattan(point: Point2D): Float {
+    let coords = point.value();
+    return absFloat(coords.0) + absFloat(coords.1);
+}
+
+public function main(): Float {
+    return manhattan([3.0f, 4.0f]<Point2D>);
+}

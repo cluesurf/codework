@@ -1,0 +1,15 @@
+module ParameterDestructuring
+
+from "number" include Number
+
+provide record Point {
+  x: Number,
+  y: Number,
+}
+
+provide let manhattan = ({ x, y }: Point) => {
+  Number.abs(x) + Number.abs(y)
+}
+
+assert manhattan({ x: -3, y: 4 }) == 7
+assert manhattan({ x: 0, y: 5 }) == 5

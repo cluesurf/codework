@@ -1,0 +1,14 @@
+namespace Main;
+
+public function describeAny(value: Any): String {
+    return match(value)@ {
+        Int => $.toString()
+        | String => $
+        | Bool => $ ? "true" : "false"
+        | _ => "other"
+    };
+}
+
+public function main(): [String, String, String] {
+    return [describeAny(42i), describeAny("ok"), describeAny(true)];
+}

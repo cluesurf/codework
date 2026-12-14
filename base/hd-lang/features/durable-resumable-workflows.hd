@@ -1,0 +1,32 @@
+use std.collections.{Map}
+
+trait Journal:
+    fn step!(&mut self, key: string, action: fn() -> string) -> string
+
+fn charge_and_ship!(order_id: i64) -> string $ Journal:
+    journal := $.use(Journal)
+    paid := journal.step!("charge-$order_id", fn() -> string: "charged")
+    sent := journal.step!("ship-$order_id", fn() -> string: "shipped")
+    return "$paid->$sent"
+
+struct MemoryJournal:
+    cache: Map[string, string]
+    charges: i64
+
+impl Journal for MemoryJournal:
+    fn step!(&mut self, key: string, action: fn() -> string) -> string:
+        match self.cache.get(&key):
+            .Some(saved) => return saved
+            .None =>
+                if key.starts_with("charge-"):
+                    self.charges += 1
+                value := action()
+                self.cache.insert(key, value)
+                return value
+
+pub fn main() -> void $ Console:
+    journal := box(MemoryJournal { cache: Map::new(), charges: 0 })
+    $.with(Journal=journal):
+        status := charge_and_ship!(101)
+        resumed := charge_and_ship!(101)
+        println("charges=${journal.charges} status=$resumed first=$status")

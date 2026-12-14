@@ -1,0 +1,12 @@
+module ThreeClauseLoops
+
+provide let sumPowersBelow = (limit: Number) => {
+  let mut total = 0
+  for (let mut x = 1; x < limit; x *= 2) {
+    total += x
+  }
+  total
+}
+
+assert sumPowersBelow(100) == 127
+assert sumPowersBelow(10) == 15

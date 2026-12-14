@@ -1,0 +1,13 @@
+import std.stdio (Stdout)
+
+fn pub summarize -> Int {
+  let count = 42
+  let scores = [1.5, 2.5]
+  count + scores.size
+}
+
+class async Main {
+  fn async main {
+    Stdout.new.print('${summarize}')
+  }
+}

@@ -1,0 +1,17 @@
+public fun describe(_ value: Int) -> String {
+  return "int: \(value)"
+}
+
+public fun describe(_ value: String) -> String {
+  return "text: \(value)"
+}
+
+public fun describe(_ first: Int, _ second: Int) -> String {
+  return "pair: \(first + second)"
+}
+
+public fun main() {
+  print(describe(42))
+  print(describe("hi"))
+  print(describe(3, 4))
+}

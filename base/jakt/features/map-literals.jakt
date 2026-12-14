@@ -1,0 +1,9 @@
+function lookup_port(anon service: String) throws -> i64? {
+    let ports = ["http": 80, "https": 443, "ssh": 22]
+    return ports.get(service)
+}
+
+function main() {
+    println("https={}", lookup_port("https") ?? 0)
+    println("ssh={}", lookup_port("ssh") ?? 0)
+}

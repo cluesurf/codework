@@ -1,0 +1,25 @@
+module MembershipTests
+
+  use list.List
+  use list.Mem
+
+  let constant allowed_roles : list string =
+    Cons "admin" (Cons "editor" (Cons "viewer" Nil))
+
+  let rec is_member (target : string) (xs : list string) : bool
+    variant { xs }
+    ensures { result <-> mem target xs }
+  = match xs with
+    | Nil -> false
+    | Cons head tail -> head = target || is_member target tail
+    end
+
+  let is_allowed_role (role : string) : bool
+    ensures { result <-> mem role allowed_roles }
+  = is_member role allowed_roles
+
+  let verify () : unit =
+    assert { is_allowed_role "editor" };
+    assert { not (is_allowed_role "guest") }
+
+end

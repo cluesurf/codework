@@ -1,0 +1,7 @@
+// Duplicate elements are removed automatically when constructing a `Set`.
+tags: Set<String> = Set("red", "blue", "red", "green")
+
+function uniqueTagCount(): Int =
+  tags.length
+
+cardinality: Int = uniqueTagCount() // 3

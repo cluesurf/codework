@@ -1,0 +1,15 @@
+module MultiTargetSingleCodebase
+
+  (* Extract the same verified Why3 module to multiple targets:
+     why3 extract -D ocaml64 multi-target-single-codebase.why -o greet.ml
+     why3 extract -D c multi-target-single-codebase.why -o greet.c *)
+  use string.String
+
+  let greet (name : string) : string =
+    concat "Hello, " (concat name "!")
+
+  let verify () : string
+    ensures { result = "Hello, Ada!" }
+  = greet "Ada"
+
+end

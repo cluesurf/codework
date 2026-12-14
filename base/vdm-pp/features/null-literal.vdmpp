@@ -1,0 +1,18 @@
+class NullLiteral
+
+values
+
+  public Nickname : [seq of char] = nil;
+
+functions
+
+  public static DisplayName: [seq of char] -> seq of char
+  DisplayName(nickname) ==
+    if nickname = nil then "guest" else nickname;
+
+values
+
+  public FallbackName : seq of char = DisplayName(Nickname);
+  public NamedUser : seq of char = DisplayName("Ada");
+
+end NullLiteral

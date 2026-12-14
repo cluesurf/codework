@@ -1,0 +1,16 @@
+class ArbitraryPrecisionIntegers
+
+functions
+
+  public static Factorial: nat -> nat
+  Factorial(number) ==
+    if number = 0 then 1
+    else number * Factorial(number - 1)
+  measure number;
+
+values
+
+  public TwoToHundred : nat = 2 ** 100;
+  public FactorialThirty : nat = Factorial(30);
+
+end ArbitraryPrecisionIntegers

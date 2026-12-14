@@ -1,0 +1,12 @@
+module NestedBlockComments
+
+  use int.Int
+
+  let active_value () : int
+    ensures { result = 42 }
+  = (* outer disabled computation
+       (* inner disabled branch: let broken = 1 + 2 in *)
+       still inside the outer comment because nesting depth is tracked *)
+    42
+
+end

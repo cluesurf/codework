@@ -1,0 +1,18 @@
+module RecursiveBindings
+
+  use int.Int
+
+  let compute_factorial (n : int) : int
+    requires { n >= 0 }
+  = let rec factorial (k : int) : int
+      requires { k >= 0 }
+      variant  { k }
+    = if k <= 1 then 1 else k * factorial (k - 1)
+    in
+    factorial n
+
+  let verify () : (int, int)
+    ensures { result = (120, 1) }
+  = (compute_factorial 5, compute_factorial 0)
+
+end

@@ -1,0 +1,12 @@
+baseTemplate = new {
+  host = "dev.local"
+  url = "https://" + host
+}
+
+// Extending via amendment rebinds `host` lazily so `url` picks up the new host.
+composedConfig = (baseTemplate) {
+  host = "prod.example"
+}
+
+devUrl: String = baseTemplate.url    // "https://dev.local"
+prodUrl: String = composedConfig.url // "https://prod.example"

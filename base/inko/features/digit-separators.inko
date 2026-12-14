@@ -1,0 +1,9 @@
+import std.stdio (Stdout)
+
+class async Main {
+  fn async main {
+    let one_million = 1_000_000
+    let matches = one_million == 1000000
+    Stdout.new.print('${one_million} ${matches}')
+  }
+}

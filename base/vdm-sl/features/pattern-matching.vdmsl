@@ -1,0 +1,21 @@
+module PatternMatching
+exports all
+definitions
+
+functions
+
+  ClassifyScore: int -> seq of char
+  ClassifyScore(score) ==
+    cases score:
+      100 -> "perfect",
+      value ->
+        if value >= 80 and value <= 99 then "strong"
+        elseif value >= 60 and value <= 79 then "passing"
+        else "retry"
+    end;
+
+  Samples: () -> seq of (seq of char)
+  Samples() ==
+    [ClassifyScore(100), ClassifyScore(88), ClassifyScore(65), ClassifyScore(42)];
+
+end PatternMatching

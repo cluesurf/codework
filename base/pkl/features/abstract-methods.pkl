@@ -1,0 +1,17 @@
+abstract class Shape {
+  abstract function area(): Float
+
+  function summary(): String =
+    "area=\(area())"
+}
+
+class Rectangle extends Shape {
+  width: Float
+  height: Float
+
+  function area(): Float = width * height
+}
+
+rect = new Rectangle { width = 4.0; height = 5.0 }
+summary: String = rect.summary() // "area=20.0"
+// Instantiating `new Shape {}` directly is rejected because `Shape` is abstract.

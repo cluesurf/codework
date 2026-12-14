@@ -1,0 +1,10 @@
+export function makeAdder(step: i64): (value: i64) => i64 {
+    return (value: i64): i64 => value + step;
+}
+
+function main(): void {
+    const addFive = makeAdder(5);
+    const addTen = makeAdder(10);
+    console.log(addFive(7));
+    console.log(addTen(3));
+}

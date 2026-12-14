@@ -1,0 +1,20 @@
+module Preconditions
+exports all
+definitions
+
+functions
+
+  SafeDiv: int * int -> int
+  SafeDiv(a, b) ==
+    a div b
+  pre b <> 0;
+
+  GuardedDiv: int * int -> [int]
+  GuardedDiv(a, b) ==
+    if b <> 0 then SafeDiv(a, b) else nil;
+
+  Samples: () -> [int] * [int]
+  Samples() ==
+    mk_(GuardedDiv(10, 2), GuardedDiv(10, 0));
+
+end Preconditions

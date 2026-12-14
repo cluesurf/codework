@@ -1,0 +1,7 @@
+secondValue : (a, b) -> b
+secondValue pair =
+  (_, second) = pair
+  second
+
+samples : (Nat, Text)
+samples = (secondValue (10, 42), secondValue ("skip", "keep"))

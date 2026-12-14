@@ -1,0 +1,17 @@
+trait FileReader:
+    fn read_text!(&self) -> string
+
+pub fn count_lines!(reader: &dyn FileReader) -> usize:
+    # Only the granted FileReader capability is reachable; no ambient Fs or Net exists.
+    return reader.read_text!().lines().len()
+
+struct ScopedFile:
+    content: string
+
+impl FileReader for ScopedFile:
+    fn read_text!(&self) -> string:
+        return self.content
+
+pub fn main() -> void $ Console:
+    reader := ScopedFile { content: "line1\nline2\nline3" }
+    println("${count_lines!(&reader)}")

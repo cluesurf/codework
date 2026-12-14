@@ -1,0 +1,10 @@
+function is_weekend(anon day: String) -> bool {
+    return match day {
+        "Sat" | "Sun" => true
+        else => false
+    }
+}
+
+function main() {
+    println("{} {} {}", is_weekend("Sat"), is_weekend("Sun"), is_weekend("Mon"))
+}

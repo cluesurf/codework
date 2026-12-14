@@ -1,0 +1,5 @@
+pub fn main() -> void $ Console:
+    record := ("Ada", 1843)
+    (name, year) := record
+    println("first=${record.0} second=${record.1}")
+    println("unpacked=$name ($year)")

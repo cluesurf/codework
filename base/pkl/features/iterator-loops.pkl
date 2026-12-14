@@ -1,0 +1,13 @@
+words: List<String> = List("ant", "bear", "cat")
+
+// `for` generators iterate any iterable collection without manual index arithmetic.
+function totalChars(items: List<String>): Int =
+  let (lengths: Listing<Int> = new {
+    for (word in items) {
+      word.length
+    }
+  })
+    lengths.toList().fold(0, (acc, n) -> acc + n)
+
+filledTotal: Int = totalChars(words)  // 10
+emptyTotal: Int = totalChars(List())  // 0

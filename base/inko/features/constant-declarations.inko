@@ -1,0 +1,13 @@
+import std.stdio (Stdout)
+
+let MAX_RETRIES = 3
+
+fn pub total_attempts(extra: Int) -> Int {
+  MAX_RETRIES + extra
+}
+
+class async Main {
+  fn async main {
+    Stdout.new.print('${total_attempts(2)}')
+  }
+}

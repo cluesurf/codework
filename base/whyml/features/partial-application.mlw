@@ -1,0 +1,16 @@
+module PartialApplication
+
+  use string.String
+
+  let format_tag (prefix text : string) : string
+    ensures { result = concat prefix text }
+  = concat prefix text
+
+  let verify () : string
+    ensures { result = "[info] ready" }
+  = let info_log = format_tag "[info] " in
+    let message = info_log "ready" in
+    assert { message = "[info] ready" };
+    message
+
+end

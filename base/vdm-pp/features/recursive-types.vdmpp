@@ -1,0 +1,28 @@
+class RecursiveTypes
+
+types
+
+  public Empty = <EMPTY>;
+
+  public Cons ::
+    head : int
+    tail : IntList;
+
+  public IntList = Empty | Cons;
+
+functions
+
+  public static SumList: IntList -> int
+  SumList(items) ==
+    cases items:
+      <EMPTY> -> 0,
+      mk_Cons(headValue, rest) -> headValue + SumList(rest)
+    end;
+
+values
+
+  public SampleList : IntList =
+    mk_Cons(1, mk_Cons(2, mk_Cons(3, <EMPTY>)));
+  public Total : int = SumList(SampleList);
+
+end RecursiveTypes

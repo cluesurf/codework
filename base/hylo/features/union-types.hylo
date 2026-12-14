@@ -1,0 +1,11 @@
+public fun format_id(_ identifier: Union<Int, String>) -> String {
+  match identifier {
+    let number: Int { "#\(number)" }
+    let text: String { "@\(text)" }
+  }
+}
+
+public fun main() {
+  print(format_id(42))
+  print(format_id("ada"))
+}

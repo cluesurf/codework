@@ -1,0 +1,22 @@
+module StructuralEquality
+exports all
+definitions
+
+types
+
+  Node ::
+    label : seq of char
+    valuesList : seq of int;
+
+functions
+
+  CheckEquality: () -> bool * bool
+  CheckEquality() ==
+    let
+      first = mk_Node("a", [1, 2]),
+      second = mk_Node("a", [1, 2]),
+      different = mk_Node("a", [1, 3])
+    in
+      mk_(first = second, first = different);
+
+end StructuralEquality

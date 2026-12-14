@@ -1,0 +1,7 @@
+// Compile bare-metal with zero OS, libc, or heap runtime imports:
+// giz build --freestanding freestanding-bare-metal-mode.giz -o add_mmio.o
+@no_std
+@export("add_mmio")
+export function addMmio(first: u32, second: u32): u32 {
+    return first + second;
+}

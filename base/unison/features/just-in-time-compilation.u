@@ -1,0 +1,9 @@
+-- Execute hot loops on Unison's JIT-enabled runtime (`ucm run main`):
+sumStep : Nat -> Nat -> Nat
+sumStep n acc =
+  if n == 0 then acc
+  else sumStep (Nat.drop n 1) (acc + n)
+
+main : '{IO, Exception} ()
+main = do
+  printLine (Nat.toText (sumStep 100000 0))

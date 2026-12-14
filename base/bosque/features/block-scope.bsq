@@ -1,0 +1,15 @@
+namespace Main;
+
+public function blockScopeDemo(): [Int, Int] {
+    let total = 10i;
+    var innerTotal = 0i;
+    {
+        let total = 25i;
+        innerTotal = total;
+    }
+    return [innerTotal, total];
+}
+
+public function main(): [Int, Int] {
+    return blockScopeDemo();
+}

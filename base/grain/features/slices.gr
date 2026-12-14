@@ -1,0 +1,10 @@
+module ArraySlices
+
+from "array" include Array
+
+provide let sumSlice = (items: Array<Number>) => {
+  let middle = Array.slice(1, end=4, items)
+  Array.reduce((acc, value) => acc + value, 0, middle)
+}
+
+assert sumSlice([> 10, 20, 30, 40, 50]) == 90

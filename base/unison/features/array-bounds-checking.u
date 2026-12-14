@@ -1,0 +1,16 @@
+readAt : [Nat] -> Nat ->{Exception} Nat
+readAt nums index =
+  Scope.run do
+    arr = mutable.Array.of 0 (List.size nums)
+    fill i xs = match xs with
+      [] -> ()
+      x +: rest ->
+        mutable.Array.write arr i x
+        fill (i + 1) rest
+    fill 0 nums
+    mutable.Array.read arr index
+
+samples : (Either Failure Nat, Either Failure Nat)
+samples =
+  nums = [10, 20, 30]
+  (catch (do readAt nums 2), catch (do readAt nums 5))

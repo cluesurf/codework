@@ -1,0 +1,14 @@
+function clamp(anon value: i64, low: i64, high: i64) -> i64 {
+    if value < low {
+        return low
+    }
+    if value > high {
+        return high
+    }
+    return value
+}
+
+function main() {
+    println("{}", clamp(15, low: 0, high: 10))
+    // clamp(value: 15, low: 0, high: 10) is rejected because value is marked anon.
+}

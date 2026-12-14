@@ -1,0 +1,6 @@
+// `\u{hex}` decodes both BMP and astral Unicode scalar values directly.
+badge: String = "\u{03BB} \u{1F680}"
+
+scalarValues: List<Int> = badge.codePoints // List(0x03BB, 0x0020, 0x1F680)
+hasLambda: Boolean = scalarValues[0] == 0x03BB
+hasRocket: Boolean = scalarValues[2] == 0x1F680

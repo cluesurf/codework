@@ -1,0 +1,11 @@
+\module Math \where {
+  \func square (x : Nat) : Nat => x Nat.* x
+
+  -- Nested submodule Math.Test is addressed independently of Math.
+  \module Test \where {
+    \func checkSquare : square 5 = 25 => idp
+  }
+}
+
+\func sample : Nat => Math.square 5
+\func checkSample : sample = 25 => idp

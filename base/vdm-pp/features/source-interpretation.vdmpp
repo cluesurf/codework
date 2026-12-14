@@ -1,0 +1,11 @@
+-- Execute directly from plain VDM++ source via VDMJ with zero compiled artifacts:
+--   vdmj -vdmpp -e "new SourceInterpretation().Run()" source-interpretation.vdmpp
+class SourceInterpretation
+
+operations
+
+  public Run: () ==> seq of char
+  Run() ==
+    return "Hello, Ada!";
+
+end SourceInterpretation

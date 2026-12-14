@@ -1,0 +1,22 @@
+module FrameConditions
+
+  use int.Int
+
+  type point = {
+    mutable x : int;
+  }
+
+  let set_x (p : point) (v : int) : unit
+    writes  { p.x }
+    ensures { p.x = v }
+  = p.x <- v
+
+  let caller () : (int, int)
+    ensures { result = (9, 5) }
+  = let p = { x = 1 } in
+    let q = { x = 5 } in
+    set_x p 9;
+    assert { q.x = 5 };
+    (p.x, q.x)
+
+end

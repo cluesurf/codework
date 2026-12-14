@@ -1,0 +1,29 @@
+module SumTypes
+exports all
+definitions
+
+types
+
+  Circle ::
+    radius : real;
+
+  Rectangle ::
+    width : real
+    height : real;
+
+  Shape = Circle | Rectangle;
+
+functions
+
+  Area: Shape -> real
+  Area(shape) ==
+    cases shape:
+      mk_Circle(radius) -> 3.141592653589793 * radius * radius,
+      mk_Rectangle(width, height) -> width * height
+    end;
+
+  Samples: () -> real * real
+  Samples() ==
+    mk_(Area(mk_Circle(2.0)), Area(mk_Rectangle(3.0, 4.0)));
+
+end SumTypes

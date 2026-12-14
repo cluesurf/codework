@@ -1,0 +1,17 @@
+pub fn join_two(
+    first: string,
+    second: string,
+) -> string:
+    return "$first-$second"
+
+pub fn main() -> void $ Console:
+    colors := [
+        "red",
+        "green",
+        "blue",
+    ]
+    println("${colors.len()}")
+    println(join_two(
+        "red",
+        "blue",
+    ))

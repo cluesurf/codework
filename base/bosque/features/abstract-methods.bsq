@@ -1,0 +1,23 @@
+namespace Main;
+
+public concept Shape {
+    abstract method area(): Float;
+
+    method summary(): String {
+        return String::concat("area=", this.area().toString());
+    }
+}
+
+public entity Rectangle provides Shape {
+    field width: Float;
+    field height: Float;
+
+    override method area(): Float {
+        return this.width * this.height;
+    }
+}
+
+public function main(): String {
+    // Shape cannot be instantiated directly because it is an abstract concept.
+    return Rectangle{4.0f, 5.0f}.summary();
+}

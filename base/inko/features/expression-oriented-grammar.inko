@@ -1,0 +1,19 @@
+import std.stdio (Stdout)
+
+fn pub parity(number: Int) -> String {
+  let label = if number % 2 == 0 {
+    'even'
+  } else {
+    'odd'
+  }
+
+  label
+}
+
+class async Main {
+  fn async main {
+    let out = Stdout.new
+    out.print(parity(4))
+    out.print(parity(7))
+  }
+}

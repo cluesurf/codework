@@ -1,0 +1,8 @@
+type Point2D = (f64, f64)
+
+pub fn manhattan(point: Point2D) -> f64:
+    return point.0 + point.1
+
+pub fn main() -> void $ Console:
+    origin_offset := (3.0, 4.0)
+    println("${manhattan(origin_offset)}")

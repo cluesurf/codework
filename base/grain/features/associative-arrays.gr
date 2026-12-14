@@ -1,0 +1,16 @@
+module AssociativeArrays
+
+from "map" include Map
+from "option" include Option
+
+provide let lookupUpdatedScore = (name: String) => {
+  let scores = Map.make()
+  Map.set("ada", 95, scores)
+  Map.set("lin", 88, scores)
+  Map.set("sam", 91, scores)
+  Map.set("lin", 92, scores)
+  Option.unwrapWithDefault(0, Map.get(name, scores))
+}
+
+assert lookupUpdatedScore("lin") == 92
+assert lookupUpdatedScore("ada") == 95

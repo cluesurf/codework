@@ -1,0 +1,13 @@
+import std.stdio (Stdout)
+
+fn pub connect(host: String, port: Int, tls: Bool) -> String {
+  let scheme = if tls { 'https' } else { 'http' }
+  '${scheme}://${host}:${port}'
+}
+
+class async Main {
+  fn async main {
+    let url = connect(tls: true, port: 443, host: 'example.com')
+    Stdout.new.print(url)
+  }
+}

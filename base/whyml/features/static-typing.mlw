@@ -1,0 +1,16 @@
+module StaticTyping
+
+  use int.Int
+
+  let line_total (unit_price : int) (quantity : int) : int
+    ensures { result = unit_price * quantity }
+  = unit_price * quantity
+
+  let verify () : int
+    ensures { result = 45 }
+  = let total = line_total 15 3 in
+    (* Passing a string like [line_total "15" 3] is rejected at type-check time. *)
+    assert { total = 45 };
+    total
+
+end

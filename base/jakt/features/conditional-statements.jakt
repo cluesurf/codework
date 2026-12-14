@@ -1,0 +1,17 @@
+function record_sign(anon n: i64, mut log: [String]) throws {
+    if n > 0 {
+        log.push("pos")
+    } else if n == 0 {
+        log.push("zero")
+    } else {
+        log.push("neg")
+    }
+}
+
+function main() {
+    mut log: [String] = []
+    record_sign(4, log)
+    record_sign(0, log)
+    record_sign(-9, log)
+    println("{} {} {}", log[0], log[1], log[2])
+}

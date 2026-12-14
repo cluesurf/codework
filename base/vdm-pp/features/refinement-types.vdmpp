@@ -1,0 +1,18 @@
+class RefinementTypes
+
+types
+
+  public NonZero = int
+  inv value == value <> 0;
+
+functions
+
+  public static Divide: int * NonZero -> int
+  Divide(numerator, denominator) ==
+    numerator div denominator;
+
+values
+
+  public ExactQuotient : int = Divide(20, 4);
+
+end RefinementTypes

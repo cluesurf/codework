@@ -1,0 +1,20 @@
+module TypeErasure
+
+from "runtime/unsafe/wasmi32" include WasmI32
+
+provide record Box<a> {
+  value: a,
+}
+
+@unsafe
+provide let sameRuntimeBox = () => {
+  use WasmI32.{ (==) }
+  let intBox: Box<Number> = { value: 1 }
+  let stringBox: Box<String> = { value: "a" }
+  // Generic type parameters are erased; both records carry the same heap tag.
+  let intTag = WasmI32.load(WasmI32.fromGrain(intBox), 0n)
+  let stringTag = WasmI32.load(WasmI32.fromGrain(stringBox), 0n)
+  intTag == stringTag
+}
+
+assert sameRuntimeBox()

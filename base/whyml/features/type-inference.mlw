@@ -1,0 +1,27 @@
+module TypeInference
+
+  use int.Int
+  use list.List
+
+  let rec map_list f xs
+    variant { xs }
+  = match xs with
+    | Nil -> Nil
+    | Cons head tail -> Cons (f head) (map_list f tail)
+    end
+
+  let rec sum_list xs
+    variant { xs }
+  = match xs with
+    | Nil -> 0
+    | Cons head tail -> head + sum_list tail
+    end
+
+  let sum_doubled () =
+    let nums = Cons 1 (Cons 2 (Cons 3 Nil)) in
+    let doubled = map_list (fun x -> x * 2) nums in
+    let total = sum_list doubled in
+    assert { total = 12 };
+    total
+
+end

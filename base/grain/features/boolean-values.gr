@@ -1,0 +1,11 @@
+module BooleanValues
+
+let isReady: Bool = true
+let hasError: Bool = false
+
+provide let ready = isReady && !hasError
+provide let failed = !isReady || hasError || 3 > 5
+
+// Integers cannot stand in for booleans: `if (1) ...` fails type checking.
+assert ready
+assert !failed

@@ -1,0 +1,15 @@
+module Shadowing
+
+from "number" include Number
+
+provide let computeShadowed = () => {
+  let value = "42"
+  let value = match (Number.parseInt(value, 10)) {
+    Ok(parsed) => parsed,
+    Err(_) => 0,
+  }
+  let value = value * 2
+  value
+}
+
+assert computeShadowed() == 84

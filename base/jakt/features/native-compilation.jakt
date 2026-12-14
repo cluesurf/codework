@@ -1,0 +1,9 @@
+// Compile directly to a standalone native executable:
+// jakt -o hello native-compilation.jakt && ./build/hello
+function greeting() -> String {
+    return "Hello, Ada!"
+}
+
+function main() {
+    println("{}", greeting())
+}

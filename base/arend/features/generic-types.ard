@@ -1,0 +1,10 @@
+\data List (A : \Type)
+  | nil
+  | \infixr 5 :: A (List A)
+
+\func firstOrDefault {T : \Type} (items : List T) (fallback : T) : T \elim items
+  | nil => fallback
+  | :: head _ => head
+
+\func checkNat : firstOrDefault (10 :: 20 :: nil) 0 = 10 => idp
+\func checkStr : firstOrDefault {String} nil "none" = "none" => idp

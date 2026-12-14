@@ -1,0 +1,13 @@
+\data TrafficLight
+  | red
+  | yellow
+  | green
+
+\func nextLight (light : TrafficLight) : TrafficLight \elim light
+  | red => green
+  | green => yellow
+  | yellow => red
+
+\func checkRed : nextLight red = green => idp
+\func checkGreen : nextLight green = yellow => idp
+\func checkYellow : nextLight yellow = red => idp

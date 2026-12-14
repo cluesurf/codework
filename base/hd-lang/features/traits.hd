@@ -1,0 +1,16 @@
+trait Summarizable:
+    fn summary(&self) -> string
+
+struct Article:
+    title: string
+
+impl Summarizable for Article:
+    fn summary(&self) -> string:
+        return "Article: ${self.title}"
+
+pub fn print_summary[T: Summarizable](item: &T) -> string:
+    return item.summary()
+
+pub fn main() -> void $ Console:
+    notes := Article { title: "Notes" }
+    println(print_summary(&notes))

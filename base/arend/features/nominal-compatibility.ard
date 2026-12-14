@@ -1,0 +1,8 @@
+-- Account and Customer share identical field layouts but are nominally distinct.
+\record Account (id : Nat)
+\record Customer (id : Nat)
+
+\func closeAccount (account : Account) : Nat => account.id
+
+\func checkAccount : closeAccount (\new Account 1) = 1 => idp
+-- closeAccount (\new Customer 1) is rejected as a compile-time type error.

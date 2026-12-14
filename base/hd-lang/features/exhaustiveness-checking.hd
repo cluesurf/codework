@@ -1,0 +1,14 @@
+pub enum TrafficLight:
+    Red
+    Yellow
+    Green
+
+pub fn next_light(light: TrafficLight) -> TrafficLight:
+    # Omitting any variant fails exhaustiveness checking at compile time.
+    match light:
+        TrafficLight::Red => return TrafficLight::Green
+        TrafficLight::Green => return TrafficLight::Yellow
+        TrafficLight::Yellow => return TrafficLight::Red
+
+pub fn main() -> void $ Console:
+    println("${next_light(TrafficLight::Green)}")

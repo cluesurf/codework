@@ -1,0 +1,10 @@
+function makeAdder(offset: Int): (Int) -> Int =
+  let (captured = offset)
+    (value) -> value + captured
+
+// Returned closures retain their captured `offset` after `makeAdder` returns.
+addSeven = makeAdder(7)
+addTen = makeAdder(10)
+
+twelve: Int = addSeven.apply(5)  // 12
+fifteen: Int = addTen.apply(5)   // 15

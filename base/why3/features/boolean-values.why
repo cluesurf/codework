@@ -1,0 +1,15 @@
+module BooleanValues
+
+  use int.Int
+
+  let verify () : (bool, bool, bool)
+    ensures { result = (true, false, false) }
+  = let is_ready : bool = true in
+    let has_error : bool = false in
+    (* Integers like 1 cannot be used where bool is expected in Why3 *)
+    let can_proceed = is_ready && not has_error in
+    let should_halt = not is_ready || has_error in
+    let cmp_result = false || (3 > 5) in
+    (can_proceed, should_halt, cmp_result)
+
+end

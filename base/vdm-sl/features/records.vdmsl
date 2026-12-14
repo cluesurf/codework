@@ -1,0 +1,27 @@
+module Records
+exports all
+definitions
+
+types
+
+  Book ::
+    title : seq of char
+    pages : nat;
+
+functions
+
+  NatToString: nat -> seq of char
+  NatToString(n) ==
+    if n < 10 then ["0123456789"(n + 1)]
+    else NatToString(n div 10) ^ ["0123456789"((n mod 10) + 1)]
+  measure n;
+
+  Summarize: Book -> seq of char
+  Summarize(book) ==
+    book.title ^ " (" ^ NatToString(book.pages) ^ " pages)";
+
+  Sample: () -> seq of char
+  Sample() ==
+    Summarize(mk_Book("SICP", 657));
+
+end Records

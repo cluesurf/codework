@@ -1,0 +1,14 @@
+public fun count_digits(_ number: Int) -> Int {
+  var remaining = number
+  var digits = 0
+  do {
+    &remaining /= 10
+    &digits += 1
+  } while remaining > 0
+  return digits
+}
+
+public fun main() {
+  print(count_digits(0))
+  print(count_digits(4096))
+}

@@ -1,0 +1,27 @@
+module Namespaces
+
+  use list.List
+  use string.String
+
+  scope Csv
+    let format (xs : list string) : string =
+      match xs with
+      | Cons a (Cons b Nil) -> concat a (concat "," b)
+      | _ -> ""
+      end
+  end
+
+  scope Tsv
+    let format (xs : list string) : string =
+      match xs with
+      | Cons a (Cons b Nil) -> concat a (concat "\t" b)
+      | _ -> ""
+      end
+  end
+
+  let main () : unit =
+    let items = Cons "a" (Cons "b" Nil) in
+    assert { Csv.format items = "a,b" };
+    assert { Tsv.format items = "a\tb" }
+
+end

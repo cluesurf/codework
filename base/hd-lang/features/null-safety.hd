@@ -1,0 +1,13 @@
+pub fn find_city(code: string) -> string?:
+    if code == "BKY":
+        return .Some("Berkeley")
+    return .None
+
+pub fn city_or_unknown(code: string) -> string:
+    match find_city(code):
+        .Some(city) => return city
+        .None => return "unknown"
+
+pub fn main() -> void $ Console:
+    println(city_or_unknown("BKY"))
+    println(city_or_unknown("ZZZ"))

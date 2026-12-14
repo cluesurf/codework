@@ -1,0 +1,11 @@
+-- Arend provides zero ambient clock, filesystem, or environment primitives.
+-- Every module is deterministic and side-effect free by language construction.
+\module Normalize \where {
+  \data RawName | paddedAda | cleanAda
+
+  \func normalize-name (input : RawName) : String \elim input
+    | paddedAda => "ada"
+    | cleanAda => "ada"
+}
+
+\func checkNormalize : Normalize.normalize-name Normalize.paddedAda = "ada" => idp

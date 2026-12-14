@@ -1,0 +1,22 @@
+trait AskName:
+    fn ask!(&self) -> string
+
+fn greet_user!() -> string $ AskName:
+    name := $.use(AskName).ask!()
+    return "Hello $name"
+
+struct OneShotName:
+    resumed: bool
+    value: string
+
+impl AskName for OneShotName:
+    fn ask!(&mut self) -> string:
+        if self.resumed:
+            panic("continuation already resumed")
+        self.resumed = true
+        return self.value
+
+pub fn main() -> void $ Console:
+    handler := box(OneShotName { resumed: false, value: "Ada" })
+    $.with(AskName=handler):
+        println(greet_user!())

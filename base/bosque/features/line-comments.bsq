@@ -1,0 +1,10 @@
+namespace Main;
+
+// Double an integer value without mutating the input.
+public function doubleValue(n: Int): Int {
+    return 2i * n; // Multiply by 2 directly and return the product
+}
+
+public function main(): [Int, Int] {
+    return [doubleValue(6i), doubleValue(-3i)];
+}

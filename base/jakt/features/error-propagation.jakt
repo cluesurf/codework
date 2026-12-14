@@ -1,0 +1,26 @@
+function parse_port(anon raw: String) throws -> u16 {
+    guard not raw.is_empty() else { throw Error::from_string_literal("invalid port") }
+    mut value: u32 = 0
+    for index in 0..raw.length() {
+        let ch = raw.byte_at(index)
+        guard ch >= b'0' and ch <= b'9' else { throw Error::from_string_literal("invalid port") }
+        value = value * 10 + ((ch - b'0') as! u32)
+    }
+    guard value <= 65535 else { throw Error::from_string_literal("invalid port") }
+    return value as! u16
+}
+
+function check_privileged(anon port: u16) throws -> u16 {
+    guard port >= 1024 else { throw Error::from_string_literal("privileged port") }
+    return port
+}
+
+function open_port(anon raw: String) throws -> u16 {
+    return check_privileged(parse_port(raw))
+}
+
+function main() {
+    for candidate in ["8080", "80"] {
+        try { println("ok {}", open_port(candidate)) } catch error { println("err {}", error) }
+    }
+}

@@ -1,0 +1,25 @@
+public extension String {
+  public fun words() -> Array<String> {
+    var result = Array<String>()
+    var current = Array<UInt8>()
+    for let byte in self.utf8() {
+      if byte == 32 {
+        if !current.is_empty() {
+          &result.append(String(decoding_utf8: current))
+          &current.remove_all(keeping_capacity: true)
+        }
+      } else {
+        &current.append(byte)
+      }
+    }
+    if !current.is_empty() {
+      &result.append(String(decoding_utf8: current))
+    }
+    return result
+  }
+}
+
+public fun main() {
+  let parts = "alpha beta gamma".words()
+  print(parts.count())
+}

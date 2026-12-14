@@ -1,0 +1,12 @@
+pub fn sum_doubled() -> i64:
+    numbers := [1, 2, 3]
+    mut doubled := []
+    for n in numbers:
+        doubled.push(n * 2)
+    mut total := 0
+    for value in doubled:
+        total += value
+    return total
+
+pub fn main() -> void $ Console:
+    println("${sum_doubled()}")

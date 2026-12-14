@@ -1,0 +1,12 @@
+module TypeAliases
+
+from "number" include Number
+
+provide type Point2D = (Number, Number)
+
+provide let manhattan = (point: Point2D) => {
+  let (x, y) = point
+  Number.abs(x) + Number.abs(y)
+}
+
+assert manhattan((3.0, 4.0)) == 7.0

@@ -1,0 +1,23 @@
+module PretestLoops
+
+  use int.Int
+  use int.ComputerDivision
+
+  let halvings (n : int) : int
+    requires { n >= 1 }
+    ensures  { result >= 0 }
+  = let ref current = n in
+    let ref steps = 0 in
+    while current > 1 do
+      invariant { current >= 1 /\ steps >= 0 }
+      variant   { current }
+      current <- div current 2;
+      steps <- steps + 1
+    done;
+    steps
+
+  let verify () : unit =
+    assert { halvings 16 = 4 };
+    assert { halvings 1 = 0 }
+
+end

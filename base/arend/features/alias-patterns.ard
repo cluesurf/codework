@@ -1,0 +1,6 @@
+-- Suffix \as binds the entire matched tuple alongside its unpacked components.
+\func inspect (pair : \Sigma Nat Nat) : \Sigma Nat (\Sigma Nat Nat)
+  | (x, y) \as whole => (x Nat.+ y, whole)
+
+\func checkFirst : inspect (3, 7) = (10, (3, 7)) => idp
+\func checkSecond : inspect (0, 5) = (5, (0, 5)) => idp

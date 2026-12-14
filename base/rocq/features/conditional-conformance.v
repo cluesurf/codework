@@ -22,4 +22,4 @@ Instance box_equatable {T : Type} `{Equatable T} : Equatable (Box T) := {
 Example box_equal : eqb (MkBox 5) (MkBox 5) = true := eq_refl.
 Example box_diff : eqb (MkBox 5) (MkBox 6) = false := eq_refl.
 
-Fail Check eqb (MkBox MkOpaque) (MkBox MkOpaque).
+Fail Definition opaque_eq : bool := eqb (MkBox MkOpaque) (MkBox MkOpaque).

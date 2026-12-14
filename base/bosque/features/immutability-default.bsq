@@ -1,0 +1,14 @@
+namespace Main;
+
+public function bindingsDemo(): [Int, Int, Int] {
+    let base = 10i;
+    let next = base + 5i;
+    var count = 0i;
+    count = count + 1i;
+    count = count + 1i;
+    return [base, next, count];
+}
+
+public function main(): [Int, Int, Int] {
+    return bindingsDemo();
+}

@@ -1,0 +1,15 @@
+fn add_one(x: i64) -> i64:
+    return x + 1
+
+fn square(x: i64) -> i64:
+    return x * x
+
+pub fn apply_all(operations: &List[fn(i64) -> i64], start: i64) -> i64:
+    mut current := start
+    for operation in operations:
+        current = operation(current)
+    return current
+
+pub fn main() -> void $ Console:
+    pipeline: List[fn(i64) -> i64] = [add_one, square]
+    println("${apply_all(&pipeline, 3)}")

@@ -1,0 +1,14 @@
+class Counter {
+  base: Int = 10
+  value: Int = base
+
+  function add(current: Int, delta: Int): Int =
+    current + delta
+}
+
+// Inside an object block, unqualified `base` and `add` resolve on the implicit receiver.
+updated: Counter = new {
+  value = add(add(base, 5), 3)
+}
+
+finalValue: Int = updated.value // 18

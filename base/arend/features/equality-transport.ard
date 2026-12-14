@@ -1,0 +1,13 @@
+\data Vec (A : \Type) (n : Nat) \elim n
+  | 0 => vnil
+  | suc k => vcons A (Vec A k)
+
+-- Interval coercion transports Vec Int n across any proof eq : n = m.
+\func transport {A : \Type} (B : A -> \Type) {a a' : A} (eq : a = a') (b : B a) : B a' =>
+  coe (\lam i => B (eq @ i)) b right
+
+\func transportVec {n m : Nat} (eq : n = m) (v : Vec Int n) : Vec Int m =>
+  transport (Vec Int) eq v
+
+\func sample : Vec Int 3 => vcons (pos 1) (vcons (pos 2) (vcons (pos 3) vnil))
+\func checkIdp : transportVec idp sample = sample => idp

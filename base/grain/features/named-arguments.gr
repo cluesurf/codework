@@ -1,0 +1,9 @@
+module NamedArguments
+
+provide let connect = (host: String, port: Number, tls: Bool) => {
+  let scheme = if (tls) "https" else "http"
+  scheme ++ "://" ++ host ++ ":" ++ toString(port)
+}
+
+let endpoint = connect(tls=true, port=443, host="example.com")
+assert endpoint == "https://example.com:443"

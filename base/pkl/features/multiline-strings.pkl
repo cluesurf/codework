@@ -1,0 +1,8 @@
+// Triple-quoted strings span multiple lines without manual newline escapes.
+address: String = """
+  Line 1
+  Line 2
+  """
+
+lines: List<String> = address.split("\n")
+lineCount: Int = lines.length // 2

@@ -1,0 +1,17 @@
+-- Served by vdm-vscode / vdmj-lsp over LSP for hover signatures and go-to-definition:
+-- Hovering `Greet` reports `Greet: seq of char -> seq of char` and its source span.
+module LanguageServer
+exports all
+definitions
+
+functions
+
+  Greet: seq of char -> seq of char
+  Greet(name) ==
+    "Hello, " ^ name ^ "!";
+
+  Sample: () -> seq of char
+  Sample() ==
+    Greet("Ada");
+
+end LanguageServer

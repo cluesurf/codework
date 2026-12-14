@@ -1,0 +1,9 @@
+function findNick(id: Int): String? =
+  if (id == 1) "ada" else null
+
+function nickLength(id: Int): Int =
+  let (nick = findNick(id))
+    if (nick != null) nick.length else 0
+
+knownLength: Int = nickLength(1)   // 3
+missingLength: Int = nickLength(9) // 0

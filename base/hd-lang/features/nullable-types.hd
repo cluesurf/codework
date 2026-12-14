@@ -1,0 +1,13 @@
+pub fn find_nick(id: i32) -> string?:
+    if id == 1:
+        return .Some("ada")
+    return .None
+
+pub fn nick_length(id: i32) -> usize:
+    match find_nick(id):
+        .Some(nick) => return nick.len()
+        .None => return 0
+
+pub fn main() -> void $ Console:
+    println("${nick_length(1)}")
+    println("${nick_length(9)}")

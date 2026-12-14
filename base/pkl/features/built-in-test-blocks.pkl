@@ -1,0 +1,12 @@
+// Execute directly with `pkl test built-in-test-blocks.pkl` (zero external test runner).
+amends "pkl:test"
+
+local function add(a: Int, b: Int): Int =
+  a + b
+
+facts {
+  ["adds integers"] {
+    add(2, 3) == 5
+    add(-1, 1) == 0
+  }
+}

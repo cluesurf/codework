@@ -1,0 +1,10 @@
+-- Parameters are passed as immutable values; local updates never mutate callers.
+\func addTenLocally (amount : Nat) : Nat =>
+  \let amount => amount Nat.+ 10
+  \in amount
+
+\func inspectCall (price : Nat) : \Sigma Nat Nat =>
+  (addTenLocally price, price)
+
+\func checkFifty : inspectCall 50 = (60, 50) => idp
+\func checkZero : inspectCall 0 = (10, 0) => idp

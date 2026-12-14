@@ -1,0 +1,5 @@
+// Custom-delimited strings treat plain backslashes as verbatim characters.
+rawPath: String = #"C:\users\ada\notes.txt"#
+
+containsSeparator: Boolean = rawPath.contains(#"\"#) // true
+segmentCount: Int = rawPath.split(#"\"#).length      // 4

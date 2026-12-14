@@ -1,0 +1,13 @@
+import std.stdio (Stdout)
+
+class async Main {
+  fn async main {
+    let numbers = [1, 2, 3]
+    let doubled = numbers.iter.map(fn (value) { value * 2 }).to_array
+    let mut total = 0
+    for value in doubled.iter {
+      total += value
+    }
+    Stdout.new.print('${total}')
+  }
+}

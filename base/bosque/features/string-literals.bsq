@@ -1,0 +1,10 @@
+namespace Main;
+
+public function greetingSample(): [String, Nat] {
+    let greeting: String = "Hello, \"world\"\n";
+    return [greeting, greeting.length()];
+}
+
+public function main(): [String, Nat] {
+    return greetingSample();
+}

@@ -1,0 +1,19 @@
+\data Bool | true | false
+
+\record ConnectArgs {
+  | host : String
+  | port : Nat
+  | tls : Bool
+}
+
+\func connect (args : ConnectArgs) : \Sigma String String Nat =>
+  (\case args.tls \with { | true => "https" | false => "http" }, args.host, args.port)
+
+-- Named record fields can be supplied in any order at the call site.
+\func endpoint => connect (\new ConnectArgs {
+  | tls => true
+  | port => 443
+  | host => "example.com"
+})
+
+\func checkEndpoint : endpoint = ("https", "example.com", 443) => idp

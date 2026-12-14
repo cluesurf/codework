@@ -1,0 +1,9 @@
+public fun parity(_ number: Int) -> String {
+  let label = if number % 2 == 0 { "even" } else { "odd" }
+  return label
+}
+
+public fun main() {
+  print(parity(4))
+  print(parity(7))
+}

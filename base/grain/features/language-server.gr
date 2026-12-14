@@ -1,0 +1,9 @@
+module LanguageServer
+
+// Grain's official LSP (`grain lsp`) reports hover type and definition span:
+//   greet: (name: String) => String
+provide let greet = (name: String) => {
+  "Hello, " ++ name ++ "!"
+}
+
+assert greet("Ada") == "Hello, Ada!"

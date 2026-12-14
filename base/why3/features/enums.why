@@ -1,0 +1,19 @@
+module Enums
+
+  type traffic_light =
+    | Red
+    | Yellow
+    | Green
+
+  let next_light (light : traffic_light) : traffic_light =
+    match light with
+    | Red -> Green
+    | Green -> Yellow
+    | Yellow -> Red
+    end
+
+  let verify () : (traffic_light, traffic_light, traffic_light)
+    ensures { result = (Green, Yellow, Red) }
+  = (next_light Red, next_light Green, next_light Yellow)
+
+end

@@ -1,0 +1,19 @@
+-- Start the VDMJ interactive REPL:
+-- vdmj -vdmsl -i interactive-repl.vdmsl
+-- > p let x = 21 in x * 2
+-- = 42
+module InteractiveRepl
+exports all
+definitions
+
+values
+
+  X: int = 21;
+
+functions
+
+  DoubleX: () -> int
+  DoubleX() ==
+    X * 2;
+
+end InteractiveRepl

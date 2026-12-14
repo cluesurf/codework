@@ -1,0 +1,15 @@
+-- VDM++ sequences are immutable persistent values; concatenation returns a new sequence.
+class PersistentCollections
+
+functions
+
+  public static DeriveVersion: seq of int * int -> (seq of int * seq of int)
+  DeriveVersion(baseSequence, extraItem) ==
+    let nextSequence = baseSequence ^ [extraItem] in
+      mk_(baseSequence, nextSequence);
+
+values
+
+  public Versions : (seq of int * seq of int) = DeriveVersion([1, 2, 3], 4);
+
+end PersistentCollections

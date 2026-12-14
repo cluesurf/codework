@@ -1,0 +1,16 @@
+module PureFunctions
+exports all
+definitions
+
+functions
+
+  -- VDM-SL `functions` are statically pure; state mutation or I/O is rejected.
+  SquareSum: int * int -> int
+  SquareSum(a, b) ==
+    a * a + b * b;
+
+  Sample: () -> int
+  Sample() ==
+    SquareSum(3, 4);
+
+end PureFunctions

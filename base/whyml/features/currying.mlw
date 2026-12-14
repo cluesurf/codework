@@ -1,0 +1,16 @@
+module Currying
+
+  use int.Int
+
+  let multiply (a : int) (b : int) : int
+    ensures { result = a * b }
+  = a * b
+
+  let verify () : int
+    ensures { result = 18 }
+  = let double = multiply 2 in
+    let answer = double 9 in
+    assert { answer = 18 };
+    answer
+
+end

@@ -1,0 +1,14 @@
+function classify_score(anon score: i64) -> String {
+    return match score {
+        100 => "perfect"
+        80..100 => "strong"
+        60..80 => "passing"
+        else => "retry"
+    }
+}
+
+function main() {
+    for score in [100, 88, 65, 42] {
+        println("{} -> {}", score, classify_score(score))
+    }
+}

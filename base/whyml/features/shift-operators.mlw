@@ -1,0 +1,15 @@
+module ShiftOperators
+
+  use bv.BV32
+
+  let verify () : (t, t, t) =
+    let left_shifted = lsl (of_int 3) 2 in
+    let minus_sixteen = neg (of_int 16) in
+    let arith_right = asr minus_sixteen 2 in
+    let logical_right = lsr minus_sixteen 2 in
+    assert { left_shifted = of_int 12 };
+    assert { arith_right = neg (of_int 4) };
+    assert { logical_right = of_int 1073741820 };
+    (left_shifted, arith_right, logical_right)
+
+end

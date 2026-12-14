@@ -1,0 +1,13 @@
+module Destructuring
+
+provide record Point {
+  x: Number,
+  y: Number,
+}
+
+let point: Point = { x: 3, y: 4 }
+let { x, y } = point
+let (name, score) = ("Ada", 42)
+
+assert x == 3 && y == 4
+assert name == "Ada" && score == 42

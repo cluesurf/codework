@@ -1,0 +1,15 @@
+module NestedBlockComments
+
+  use int.Int
+
+  let active_value () : int
+    ensures { result = 42 }
+  = (* Outer comment wrapping a disabled candidate:
+       (* Inner nested comment around legacy expression: 10 + 20 *)
+       still inside the outer comment block, so this line is ignored *)
+    42
+
+  let verify () : unit =
+    assert { active_value () = 42 }
+
+end

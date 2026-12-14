@@ -1,0 +1,12 @@
+function call_with_shadow(anon adder: function(anon x: i64) -> i64) -> i64 {
+    let base = 100
+    return adder(5)
+}
+
+function main() {
+    let base = 10
+    let add_base = function[base](anon x: i64) -> i64 {
+        return x + base
+    }
+    println("{}", call_with_shadow(add_base))
+}

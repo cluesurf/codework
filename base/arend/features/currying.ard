@@ -1,0 +1,6 @@
+-- Multi-parameter functions in Arend are curried by default.
+\func multiply (a b : Nat) : Nat => a Nat.* b
+
+\func double : Nat -> Nat => multiply 2
+
+\func checkDouble : double 9 = 18 => idp

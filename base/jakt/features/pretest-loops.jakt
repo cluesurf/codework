@@ -1,0 +1,13 @@
+function halvings(anon start: i64) -> i64 {
+    mut value = start
+    mut steps: i64 = 0
+    while value > 1 {
+        value /= 2
+        steps += 1
+    }
+    return steps
+}
+
+function main() {
+    println("{} {}", halvings(16), halvings(1))
+}

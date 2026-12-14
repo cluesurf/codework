@@ -1,0 +1,9 @@
+-- Replacing `(f x)` with a typed hole `_` makes Unison report:
+-- Found hole `_` of expected type `Int` with bindings:
+--   f : Int -> Int
+--   x : Int
+applyTwice : (Int -> Int) -> Int -> Int
+applyTwice f x = f (f x)
+
+result : Int
+result = applyTwice (n -> n + +3) +4

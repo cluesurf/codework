@@ -1,0 +1,26 @@
+export enum PortError {
+    Empty,
+    OutOfRange,
+}
+
+export function parsePort(text: string): i64 throws PortError {
+    if (text.length === 0) {
+        throw PortError.Empty;
+    }
+    const port = i64.parse(text);
+    if (port === null || port < 1 || port > 65535) {
+        throw PortError.OutOfRange;
+    }
+    return port;
+}
+
+export function describePort(text: string): string {
+    try {
+        return `port ${parsePort(text)}`;
+    } catch (error: PortError) {
+        switch (error) {
+            case PortError.Empty: return "empty input";
+            case PortError.OutOfRange: return "out of range";
+        }
+    }
+}

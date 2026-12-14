@@ -1,0 +1,10 @@
+fn first_or_default<T>(items: list<T>, fallback: T) -> T {
+    if items.len() == 0 {
+        return fallback
+    }
+    return items[0]
+}
+
+print(first_or_default([10, 20], 0))
+let empty: list<string> = []
+print(first_or_default(empty, "none"))

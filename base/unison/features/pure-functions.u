@@ -1,0 +1,8 @@
+-- The empty ability braces `{}` guarantee referential transparency:
+-- calling printLine or mutating a Ref inside squareSum fails at compile time.
+squareSum : Int -> Int ->{} Int
+squareSum a b =
+  a * a + b * b
+
+result : Int
+result = squareSum +3 +4

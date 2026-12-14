@@ -1,0 +1,10 @@
+namespace Main;
+
+public function connect(host: String, port: Nat, tls: Bool): String {
+    let scheme = tls ? "https" : "http";
+    return String::concat(scheme, "://", host, ":", port.toString());
+}
+
+public function main(): String {
+    return connect(tls = true, port = 443n, host = "example.com");
+}

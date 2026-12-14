@@ -1,0 +1,11 @@
+pub fn bump_slot(counts: &mut List[i64], get_index: fn() -> usize) -> void:
+    counts[get_index()] += 5
+
+pub fn main() -> void $ Console:
+    mut counts: List[i64] = [10, 20]
+    mut call_counter: i64 = 0
+    get_index := fn() -> usize:
+        call_counter += 1
+        return 1
+    bump_slot(&mut counts, get_index)
+    println("counts=[${counts[0]}, ${counts[1]}] calls=$call_counter")

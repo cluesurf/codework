@@ -1,0 +1,17 @@
+program CaseFolding;
+
+{$APPTYPE CONSOLE}
+
+function RunCounter: Integer;
+var
+  TotalCount: Integer;
+begin
+  TotalCount := 0;
+  Inc(totalcount);
+  Inc(totalcount);
+  Result := TOTALCOUNT;
+end;
+
+begin
+  WriteLn(RunCounter);
+end.

@@ -1,0 +1,28 @@
+class SumTypes
+
+types
+
+  public Circle ::
+    radius : real;
+
+  public Rectangle ::
+    width : real
+    height : real;
+
+  public Shape = Circle | Rectangle;
+
+functions
+
+  public static Area: Shape -> real
+  Area(shape) ==
+    cases shape:
+      mk_Circle(radius) -> 3.141592653589793 * radius * radius,
+      mk_Rectangle(width, height) -> width * height
+    end;
+
+values
+
+  public CircleArea : real = Area(mk_Circle(2.0));
+  public RectangleArea : real = Area(mk_Rectangle(3.0, 4.0));
+
+end SumTypes

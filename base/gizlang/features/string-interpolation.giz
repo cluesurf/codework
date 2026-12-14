@@ -1,0 +1,7 @@
+export function formatStatus(name: string, unreadCount: i64): string {
+    return `Hello, ${name} (${unreadCount} unread)`;
+}
+
+function main(): void {
+    console.log(formatStatus("Ada", 3));
+}

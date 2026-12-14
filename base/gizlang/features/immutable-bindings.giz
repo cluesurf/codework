@@ -1,0 +1,10 @@
+export function nextPortDemo(): i64 {
+    const port: i64 = 8080;
+    const nextPort: i64 = port + 1;
+    // Reassigning `port = 9090` is rejected at compile time.
+    return nextPort;
+}
+
+function main(): void {
+    console.log(nextPortDemo());
+}

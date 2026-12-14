@@ -1,0 +1,10 @@
+import std.stdio (Stdout)
+
+class async Main {
+  fn async main {
+    let port = 8080
+    let next_port = port + 1
+    # port = 9090 # Compile error: cannot assign to immutable binding 'port'
+    Stdout.new.print('${port} -> ${next_port}')
+  }
+}

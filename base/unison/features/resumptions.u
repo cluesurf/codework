@@ -1,0 +1,19 @@
+ability Flip where
+  flip : Boolean
+
+chooseSum : '{Flip} Nat
+chooseSum = do
+  first = if Flip.flip then 10 else 1
+  second = if Flip.flip then 10 else 1
+  first + second
+
+allChoices : '{Flip} a -> [a]
+allChoices comp =
+  step = cases
+    { value } -> [value]
+    { Flip.flip -> resume } ->
+      (handle resume true with step) ++ (handle resume false with step)
+  handle !comp with step
+
+sums : [Nat]
+sums = allChoices chooseSum

@@ -1,0 +1,8 @@
+pub fn add_ten_locally(mut amount: i64) -> i64:
+    amount = amount + 10
+    return amount
+
+pub fn main() -> void $ Console:
+    price := 50
+    updated := add_ten_locally(price)
+    println("returned=$updated price=$price")

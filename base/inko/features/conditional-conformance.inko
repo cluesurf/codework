@@ -1,0 +1,23 @@
+import std.cmp (Equal)
+import std.stdio (Stdout)
+
+class pub Box[T] {
+  let pub @value: T
+}
+
+impl Equal for Box if T: Equal {
+  fn pub ==(other: ref Box[T]) -> Bool {
+    @value == other.value
+  }
+}
+
+class Opaque {}
+
+class async Main {
+  fn async main {
+    let out = Stdout.new
+    out.print('${Box(value: 5) == Box(value: 5)}')
+    out.print('${Box(value: 5) == Box(value: 6)}')
+    # Box(value: Opaque()) == Box(value: Opaque()) # Compile error: Opaque is not Equal
+  }
+}

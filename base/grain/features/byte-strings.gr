@@ -1,0 +1,15 @@
+module ByteStrings
+
+from "bytes" include Bytes
+
+provide let magic = b"PNG\x0A"
+provide let magicLength = Bytes.length(magic)
+provide let octets = [
+  Bytes.getInt8U(0, magic),
+  Bytes.getInt8U(1, magic),
+  Bytes.getInt8U(2, magic),
+  Bytes.getInt8U(3, magic),
+]
+
+assert magicLength == 4
+assert octets == [80, 78, 71, 10]

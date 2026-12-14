@@ -1,0 +1,21 @@
+module BooleanValues
+exports all
+definitions
+
+values
+
+  IsReady: bool = true;
+  HasError: bool = false;
+
+functions
+
+  EvaluateFlags: () -> bool * bool * bool * bool
+  EvaluateFlags() ==
+    mk_(
+      IsReady and not HasError,
+      not IsReady or HasError,
+      false or (3 > 5),
+      is_bool(true)
+    );
+
+end BooleanValues

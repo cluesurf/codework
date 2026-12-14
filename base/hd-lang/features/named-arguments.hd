@@ -1,0 +1,7 @@
+pub fn connect(host: string, port: u16, tls: bool) -> string:
+    scheme := if tls: "https" else: "http"
+    return "$scheme://$host:$port"
+
+pub fn main() -> void $ Console:
+    endpoint := connect(tls=true, port=443, host="example.com")
+    println(endpoint)

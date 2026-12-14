@@ -1,0 +1,23 @@
+class MapLiterals
+
+values
+
+  public Ports : map seq of char to nat = {
+    "http" |-> 80,
+    "https" |-> 443,
+    "ssh" |-> 22
+  };
+
+functions
+
+  public static LookupPort: seq of char -> nat
+  LookupPort(service) ==
+    Ports(service)
+  pre service in set dom Ports;
+
+values
+
+  public HttpsPort : nat = LookupPort("https");
+  public SshPort : nat = LookupPort("ssh");
+
+end MapLiterals

@@ -1,0 +1,11 @@
+function wrapping_add(anon left: u8, anon right: u8) -> u8 {
+    return ((left as! i64) + (right as! i64)) as truncated u8
+}
+
+function wrapping_sub(anon left: u8, anon right: u8) -> u8 {
+    return ((left as! i64) - (right as! i64)) as truncated u8
+}
+
+function main() {
+    println("add={} sub={}", wrapping_add(250u8, 10u8), wrapping_sub(2u8, 5u8))
+}

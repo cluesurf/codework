@@ -1,0 +1,4 @@
+// During build-time evaluation, `read?` loads static assets such as `version.txt`
+// so generated config or typed bindings embed the string with zero runtime disk I/O.
+embeddedVersionText: String = (read?("version.txt")?.text ?? "1.4.0\n").trim()
+byteLength: Int = embeddedVersionText.length // 5 ("1.4.0")

@@ -1,0 +1,18 @@
+-- Export proof obligations with VDMJ/Overture (`pog`) to Isabelle/HOL and discharge
+-- `AddZero` via induction tactic (`by (induct n) simp_all`).
+module TacticScripts
+exports all
+definitions
+
+functions
+
+  Add: nat * nat -> nat
+  Add(a, b) ==
+    if a = 0 then b else 1 + Add(a - 1, b)
+  measure a;
+
+  AddZero: nat -> bool
+  AddZero(n) ==
+    Add(n, 0) = n;
+
+end TacticScripts

@@ -1,0 +1,15 @@
+module ImmutabilityDefault
+
+provide let base = 10
+provide let next = base + 5
+
+provide let countToTwo = () => {
+  let mut count = 0
+  count += 1
+  count += 1
+  count
+}
+
+assert base == 10
+assert next == 15
+assert countToTwo() == 2

@@ -1,0 +1,17 @@
+import std.stdio (Stdout)
+
+fn pub wrapping_add_u8(left: Int, right: Int) -> Int {
+  left.wrapping_add(right) & 0xFF
+}
+
+fn pub wrapping_sub_u8(left: Int, right: Int) -> Int {
+  left.wrapping_sub(right) & 0xFF
+}
+
+class async Main {
+  fn async main {
+    let out = Stdout.new
+    out.print('${wrapping_add_u8(250, 10)}')
+    out.print('${wrapping_sub_u8(2, 5)}')
+  }
+}

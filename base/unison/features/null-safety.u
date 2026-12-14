@@ -1,0 +1,11 @@
+findCity : Text -> Optional Text
+findCity = cases
+  "BKY" -> Some "Berkeley"
+  _ -> None
+
+cityOrUnknown : Text -> Text
+cityOrUnknown code =
+  Optional.getOrElse "unknown" (findCity code)
+
+samples : (Text, Text)
+samples = (cityOrUnknown "BKY", cityOrUnknown "ZZZ")

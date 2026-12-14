@@ -1,0 +1,11 @@
+// Imports only `min` and `max`; referencing `abs` fails at compile time.
+import { min, max } from "./stats.giz";
+
+export function bounds(first: i64, second: i64): [i64, i64] {
+    return [min(first, second), max(first, second)];
+}
+
+function main(): void {
+    const [low, high] = bounds(3, 7);
+    console.log(`${low}, ${high}`);
+}

@@ -1,0 +1,8 @@
+// The official `pkl-lsp` server reports hover signatures and jump-to-definition.
+
+/// Greets a user by name.
+function greet(name: String): String =
+  "Hello, \(name)!"
+
+// Hovering `greet` in an LSP editor shows `(name: String) -> String`.
+message: String = greet("Ada")

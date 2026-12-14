@@ -1,0 +1,17 @@
+export function parsePort(text: string): Result<i64, string> {
+    const parsed = i64.parse(text);
+    if (parsed === null) {
+        return Result.err("invalid port");
+    }
+    if (parsed < 1 || parsed > 65535) {
+        return Result.err("out of range");
+    }
+    return Result.ok(parsed);
+}
+
+function main(): void {
+    const valid = parsePort("8080");
+    const zero = parsePort("0");
+    const invalid = parsePort("abc");
+    console.log(`${valid.isOk()}, ${zero.isErr()}, ${invalid.isErr()}`);
+}

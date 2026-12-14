@@ -1,0 +1,8 @@
+-- Nested \let bindings shadow earlier names with new types and values.
+\func shadowChain : Nat =>
+  \let value : String => "42"
+  \in \let value : Nat => 42
+  \in \let value : Nat => value Nat.* 2
+  \in value
+
+\func checkShadow : shadowChain = 84 => idp

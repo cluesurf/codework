@@ -1,0 +1,25 @@
+import std.stdio (Stdout)
+
+class CounterSlot {
+  let pub mut @value: Int
+}
+
+fn pub bump_slot(counts: mut Array[CounterSlot], get_index: fn () -> Int) {
+  counts.get_mut(get_index.call).or_panic.value += 5
+}
+
+class async Main {
+  fn async main {
+    let counts = [CounterSlot(value: 10), CounterSlot(value: 20)]
+    let mut call_counter = 0
+    let get_index = fn {
+      call_counter += 1
+      1
+    }
+
+    bump_slot(counts, get_index)
+    let first = counts.get(0).or_panic.value
+    let second = counts.get(1).or_panic.value
+    Stdout.new.print('[${first}, ${second}] calls=${call_counter}')
+  }
+}

@@ -1,0 +1,21 @@
+module DecreasesClauses
+
+  use int.Int
+
+  let rec ack (m n : int) : int
+    requires { m >= 0 /\ n >= 0 }
+    variant  { m, n }
+    ensures  { result >= 0 }
+  = if m = 0 then
+      n + 1
+    else if n = 0 then
+      ack (m - 1) 1
+    else
+      ack (m - 1) (ack m (n - 1))
+
+  let verify () : int =
+    let answer = ack 2 3 in
+    assert { answer = 9 };
+    answer
+
+end

@@ -1,0 +1,9 @@
+primes : [Nat]
+primes = [2, 3, 5, 7, 11]
+
+inspectPrimes : (Nat, Nat, Nat)
+inspectPrimes =
+  ( List.size primes
+  , Optional.getOrElse 0 (List.head primes)
+  , Optional.getOrElse 0 (List.last primes)
+  )

@@ -1,0 +1,11 @@
+module GenericTypes
+
+provide let firstOrDefault = (items: List<a>, fallback: a) => {
+  match (items) {
+    [head, ..._] => head,
+    [] => fallback,
+  }
+}
+
+assert firstOrDefault([10, 20], 0) == 10
+assert firstOrDefault([], "none") == "none"

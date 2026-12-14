@@ -1,0 +1,15 @@
+public fun safe_divides(_ divisor: Int, _ dividend: Int) -> Bool {
+  return divisor != 0 && (dividend % divisor == 0)
+}
+
+public fun probe_side_effect(_ probe_count: inout Int) -> Bool {
+  &probe_count += 1
+  return true
+}
+
+public fun main() {
+  let divisible = safe_divides(0, 10)
+  var probe_count = 0
+  let skipped = true || probe_side_effect(&probe_count)
+  print("\(divisible) \(skipped) \(probe_count)")
+}

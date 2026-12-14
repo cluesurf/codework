@@ -1,0 +1,10 @@
+module WildcardPatterns
+
+provide let middle = (triple: (a, b, c)) => {
+  match (triple) {
+    (_, y, _) => y,
+  }
+}
+
+assert middle((1, 42, 9)) == 42
+assert middle(("a", "b", "c")) == "b"

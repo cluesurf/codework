@@ -1,0 +1,20 @@
+module RecursiveTypes
+
+  use int.Int
+
+  type int_list =
+    | Empty
+    | Cons int int_list
+
+  let rec sum_list (xs : int_list) : int
+    variant { xs }
+  = match xs with
+    | Empty -> 0
+    | Cons head tail -> head + sum_list tail
+    end
+
+  let verify () : unit =
+    assert { sum_list (Cons 1 (Cons 2 (Cons 3 Empty))) = 6 };
+    assert { sum_list Empty = 0 }
+
+end

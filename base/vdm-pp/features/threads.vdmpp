@@ -1,0 +1,48 @@
+class PartialSumWorker
+
+instance variables
+
+  private numbers : seq of int;
+  private partial : int := 0;
+  private completed : bool := false;
+
+operations
+
+  public PartialSumWorker: seq of int ==> PartialSumWorker
+  PartialSumWorker(slice) == (
+    numbers := slice;
+    return self
+  );
+
+  public GetPartial: () ==> int
+  GetPartial() ==
+    return partial;
+
+thread
+
+  (
+    for number in numbers do
+      partial := partial + number;
+    completed := true
+  )
+
+sync
+
+  per GetPartial => completed;
+
+end PartialSumWorker
+
+class ThreadedSum
+
+operations
+
+  public Run: () ==> int
+  Run() == (
+    dcl firstWorker : PartialSumWorker := new PartialSumWorker([1, 2, 3]);
+    dcl secondWorker : PartialSumWorker := new PartialSumWorker([4, 5, 6]);
+    start(firstWorker);
+    start(secondWorker);
+    return firstWorker.GetPartial() + secondWorker.GetPartial()
+  );
+
+end ThreadedSum

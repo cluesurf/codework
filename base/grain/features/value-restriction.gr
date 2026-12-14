@@ -1,0 +1,19 @@
+module ValueRestriction
+
+let emptyList = []
+
+provide let usePureEmpty = () => {
+  ([1, ...emptyList], ["a", ...emptyList])
+}
+
+provide record Cell<a> {
+  mut items: List<a>,
+}
+
+// Mutable storage cannot stay polymorphic and locks to List<Number> on first write.
+let box = { items: [] }
+box.items = [1]
+// box.items = ["a"] // Compile-time type error under the value restriction.
+
+assert usePureEmpty() == ([1], ["a"])
+assert box.items == [1]

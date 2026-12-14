@@ -1,0 +1,28 @@
+import std.stdio (Stdout)
+import std.sync (Channel)
+
+enum CounterMessage {
+  case Increment
+  case GetCount(Channel[Int])
+}
+
+class async Counter {
+  let mut @count: Int
+  fn async handle(message: uni CounterMessage) {
+    match message {
+      case Increment -> @count += 1
+      case GetCount(reply) -> reply.send(@count)
+    }
+  }
+}
+
+class async Main {
+  fn async main {
+    let counter = Counter(count: 0)
+    let reply: Channel[Int] = Channel.new(1)
+    counter.handle(recover CounterMessage.Increment)
+    counter.handle(recover CounterMessage.Increment)
+    counter.handle(recover CounterMessage.GetCount(reply))
+    Stdout.new.print('${reply.receive}')
+  }
+}

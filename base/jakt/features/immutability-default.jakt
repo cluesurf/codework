@@ -1,0 +1,9 @@
+function main() {
+    let base = 10
+    let next = base + 5
+    // base = 20 is rejected at compile time because bindings are immutable by default.
+    mut count = 0
+    count += 1
+    count += 1
+    println("{} {} {}", base, next, count)
+}

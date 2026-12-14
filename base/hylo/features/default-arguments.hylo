@@ -1,0 +1,8 @@
+public fun greet(_ name: String, _ punctuation: String = "!") -> String {
+  return "Hello, \(name)\(punctuation)"
+}
+
+public fun main() {
+  print(greet("Ada"))
+  print(greet("Ada", "?"))
+}

@@ -1216,8 +1216,13 @@ def run_linux_installer(
                             shutil.copy2(system_config, source_directory / config_name)
                     build_environment = {
                         "CFLAGS": "-O2 -Wno-implicit-function-declaration -Wno-incompatible-pointer-types -Wno-int-conversion",
+                        "EMACS": "no",
                     }
-                    configure_command = ["./configure", f"--prefix={prefix_directory}"]
+                    configure_command = [
+                        "./configure",
+                        f"--prefix={prefix_directory}",
+                        f"--with-lispdir={prefix_directory}/share/emacs/site-lisp",
+                    ]
                     if architecture == "arm64":
                         configure_command.append("--build=aarch64-unknown-linux-gnu")
                     run_command(
@@ -1229,24 +1234,32 @@ def run_linux_installer(
                     job_count = str(max(1, os.cpu_count() or 2))
                     try:
                         run_command(
-                            ["make", f"-j{job_count}"],
+                            ["make", f"-j{job_count}", "gforth", "gforth-fast"],
                             dry_run=False,
                             environment=build_environment,
                             working_directory=source_directory,
                         )
                     except subprocess.CalledProcessError:
                         run_command(
-                            ["make"],
+                            ["make", "gforth", "gforth-fast"],
                             dry_run=False,
                             environment=build_environment,
                             working_directory=source_directory,
                         )
-                    run_command(
-                        ["make", "install"],
-                        dry_run=False,
-                        environment=build_environment,
-                        working_directory=source_directory,
+                    subprocess.run(
+                        [
+                            "make",
+                            "-k",
+                            "install",
+                            f"elispdir={prefix_directory}/share/emacs/site-lisp",
+                            "EMACS=no",
+                        ],
+                        cwd=str(source_directory),
+                        env={**os.environ, **build_environment},
+                        check=False,
                     )
+                    if not (prefix_directory / "bin" / "gforth").is_file():
+                        raise RuntimeError("gforth binary was not installed into prefix/bin")
                 last_error = None
                 break
             except (subprocess.CalledProcessError, urllib.error.URLError, OSError) as error:

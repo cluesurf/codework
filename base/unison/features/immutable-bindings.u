@@ -1,0 +1,8 @@
+port : Nat
+port = 8080
+
+nextPort : Nat
+nextPort = port + 1
+
+-- Reassigning `port = 9090` in the same scope is rejected at compile time
+-- because every Unison value binding is immutable.

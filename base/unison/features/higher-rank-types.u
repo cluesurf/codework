@@ -1,0 +1,6 @@
+applyToBoth : (forall a. [a] -> Nat) -> [Int] -> [Text] -> (Nat, Nat)
+applyToBoth transform numbers words =
+  (transform numbers, transform words)
+
+counts : (Nat, Nat)
+counts = applyToBoth List.size [+1, +2, +3] ["a", "b"]

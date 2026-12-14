@@ -1,0 +1,26 @@
+fn parse_port(raw: string) -> Result<int, string> {
+    try {
+        let port = int(raw)
+        if port < 1 || port > 65535 {
+            return err("out of range")
+        }
+        return ok(port)
+    } catch _ {
+        return err("invalid port")
+    }
+}
+
+fn check_privileged(port: int) -> Result<int, string> {
+    if port < 1024 {
+        return err("privileged port")
+    }
+    return ok(port)
+}
+
+fn open_port(raw: string) -> Result<int, string> {
+    let port = parse_port(raw)?
+    return check_privileged(port)
+}
+
+print(open_port("8080"))
+print(open_port("80"))

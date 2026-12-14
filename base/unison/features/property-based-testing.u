@@ -1,0 +1,11 @@
+-- Property-based test using Unison's base testing library (`test.verify` and `runs`).
+randomIntList : '{Random} [Int]
+randomIntList = do
+  len = Random.natIn 0 20
+  List.fill len do Random.int
+
+test> reverseInvolutive =
+  test.verify do
+    runs 100 do
+      xs = !randomIntList
+      ensureEqual (List.reverse (List.reverse xs)) xs

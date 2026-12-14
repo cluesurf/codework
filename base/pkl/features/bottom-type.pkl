@@ -1,0 +1,8 @@
+// `nothing` is Pkl's bottom type and a subtype of every type, including `Int`.
+function fail(message: String): nothing =
+  throw(message)
+
+function requirePositive(n: Int): Int =
+  if (n > 0) n else fail("expected positive integer, got \(n)")
+
+valid: Int = requirePositive(8) // 8

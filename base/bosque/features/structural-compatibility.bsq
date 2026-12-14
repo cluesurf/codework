@@ -1,0 +1,15 @@
+namespace Main;
+
+public entity Product {
+    field label: String;
+    field price: Int;
+}
+
+public function printLabel(item: { label: String }): String {
+    return String::concat("Label is ", item.label);
+}
+
+public function main(): String {
+    let product = Product{"Tea", 5i};
+    return printLabel({ label = product.label });
+}

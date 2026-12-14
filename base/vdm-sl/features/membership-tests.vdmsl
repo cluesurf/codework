@@ -1,0 +1,15 @@
+module MembershipTests
+exports all
+definitions
+
+functions
+
+  IsAllowedRole: seq of char -> bool
+  IsAllowedRole(role) ==
+    role in set {"admin", "editor", "viewer"};
+
+  Samples: () -> bool * bool
+  Samples() ==
+    mk_(IsAllowedRole("editor"), IsAllowedRole("guest"));
+
+end MembershipTests

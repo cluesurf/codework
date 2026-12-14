@@ -1,0 +1,9 @@
+public fun read_at(_ numbers: Array<Int>, _ index: Int) -> Int {
+  return numbers[index]
+}
+
+public fun main() {
+  let numbers = [10, 20, 30]
+  print(read_at(numbers, 2))
+  // read_at(numbers, 5) traps at runtime with an out-of-bounds error.
+}

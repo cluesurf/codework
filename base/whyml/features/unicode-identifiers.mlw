@@ -1,0 +1,18 @@
+(* WhyML source identifiers use ASCII letters, digits, _, and ', while
+   UTF-8 Unicode characters are supported in comments and string literals. *)
+module UnicodeIdentifiers
+
+  use real.Real
+
+  let circle_area (radius : real) : real
+    ensures { result = 3.14159 * (radius * radius) }
+  = let pi = 3.14159 in
+    let delta = radius * radius in
+    pi * delta
+
+  let verify () : string =
+    assert { circle_area 2.0 = 12.56636 };
+    assert { circle_area 1.0 = 3.14159 };
+    "π * δ"
+
+end

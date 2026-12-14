@@ -1,0 +1,7 @@
+nickname: String? = null
+
+function displayName(name: String?): String =
+  if (name == null) "guest" else name
+
+guestLabel = displayName(nickname) // "guest"
+userLabel = displayName("Ada")     // "Ada"

@@ -1,0 +1,7 @@
+@ffi("abs")
+fun c_abs(_ value: Int32) -> Int32
+
+public fun main() {
+  print(c_abs(-42))
+  print(c_abs(17))
+}

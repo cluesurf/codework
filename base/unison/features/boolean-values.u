@@ -1,0 +1,15 @@
+isReady : Boolean
+isReady = true
+
+hasError : Boolean
+hasError = false
+
+canProceed : Boolean
+canProceed = isReady && not hasError
+
+blocked : Boolean
+blocked = not isReady || hasError
+
+compareFalse : Boolean
+compareFalse = false || (3 > 5)
+-- Integers like 1 are statically rejected where Boolean is expected.

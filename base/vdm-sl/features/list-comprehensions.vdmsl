@@ -1,0 +1,11 @@
+module ListComprehensions
+exports all
+definitions
+
+functions
+
+  EvenSquares: () -> seq of nat
+  EvenSquares() ==
+    [n * n | n in set {1,...,10} & n mod 2 = 0];
+
+end ListComprehensions

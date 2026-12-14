@@ -1,0 +1,25 @@
+function parse_positive(anon text: String) throws -> i64 {
+    guard not text.is_empty() and text.byte_at(0) != b'-' else {
+        throw Error::from_string_literal("expected positive integer")
+    }
+    mut value: i64 = 0
+    for index in 0..text.length() {
+        let ch = text.byte_at(index)
+        guard ch >= b'0' and ch <= b'9' else { throw Error::from_string_literal("invalid digit") }
+        value = value * 10 + ((ch - b'0') as! i64)
+    }
+    guard value > 0 else { throw Error::from_string_literal("must be positive") }
+    return value
+}
+
+function safe_positive(anon text: String) -> i64 {
+    try {
+        return parse_positive(text)
+    } catch error {
+        return 0
+    }
+}
+
+function main() {
+    println("{} {}", safe_positive("12"), safe_positive("-4"))
+}

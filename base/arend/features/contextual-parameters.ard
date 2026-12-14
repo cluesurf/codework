@@ -1,0 +1,16 @@
+-- Arend resolves class instances automatically when passed as implicit parameters.
+\class Serializer (T : \Type) {
+  | serialize : T -> String
+}
+
+\instance NatSerializer : Serializer Nat
+  | serialize n => \case n \with { | 42 => "42" | _ => "nat" }
+
+\instance StringSerializer : Serializer String
+  | serialize s => s
+
+\func encode {T : \Type} {s : Serializer T} (value : T) : String =>
+  s.serialize value
+
+\func checkNat : encode 42 = "42" => idp
+\func checkStr : encode "ok" = "ok" => idp

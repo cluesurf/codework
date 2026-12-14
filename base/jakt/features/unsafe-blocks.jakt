@@ -1,0 +1,16 @@
+function read_unchecked(anon items: [i64], anon index: usize) -> i64 {
+    let base: raw i64 = &raw items[0]
+    mut value: i64 = 0
+    unsafe {
+        cpp {
+            "value = base[index];"
+        }
+    }
+    // Dereferencing a raw pointer outside an unsafe block is rejected at compile time.
+    return value
+}
+
+function main() {
+    let items = [10, 20, 30]
+    println("{}", read_unchecked(items, 2))
+}

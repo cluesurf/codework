@@ -1,0 +1,14 @@
+public type Book {
+  public let title: String
+  public let pages: Int
+  public memberwise init
+}
+
+public fun summarize(_ book: Book) -> String {
+  return "\(book.title) (\(book.pages) pages)"
+}
+
+public fun main() {
+  let book = Book(title: "SICP", pages: 657)
+  print(summarize(book))
+}

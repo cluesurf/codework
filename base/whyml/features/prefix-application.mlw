@@ -1,0 +1,13 @@
+module PrefixApplication
+
+  use int.Int
+
+  let compute_scaled (a b c : int) : int
+    ensures { result = (a + b) * c }
+  = ( * ) ((+) a b) c
+
+  let verify () : unit =
+    assert { compute_scaled 3 4 5 = 35 };
+    assert { compute_scaled 2 6 3 = 24 }
+
+end

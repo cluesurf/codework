@@ -1,0 +1,15 @@
+export type Shape =
+    | { kind: "circle"; radius: f64 }
+    | { kind: "rectangle"; width: f64; height: f64 };
+
+export function area(shape: Shape): f64 {
+    if (shape.kind === "circle") {
+        return 3.141592653589793 * shape.radius * shape.radius;
+    }
+    return shape.width * shape.height;
+}
+
+function main(): void {
+    console.log(area({ kind: "circle", radius: 2.0 }));
+    console.log(area({ kind: "rectangle", width: 3.0, height: 4.0 }));
+}

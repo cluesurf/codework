@@ -1,0 +1,25 @@
+(* WhyML reserves single-quote prefixes for type variables ('a);
+   distinct characters are modeled via string.Char and Unicode scalars. *)
+module CharacterLiterals
+
+  use int.Int
+  use string.Char
+
+  type unicode_char = {
+    scalar : int;
+    glyph  : string;
+  }
+
+  let code_point_ascii (c : char) : int
+    ensures { result = code c }
+  = code c
+
+  let verify () : (int, int) =
+    let letter = chr 65 in
+    let omega = { scalar = 0x03A9; glyph = "Ω" } in
+    let letter_code = code_point_ascii letter in
+    assert { letter_code = 65 };
+    assert { omega.scalar = 937 };
+    (letter_code, omega.scalar)
+
+end

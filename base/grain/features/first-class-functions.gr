@@ -1,0 +1,12 @@
+module FirstClassFunctions
+
+from "list" include List
+
+let addOne = (x: Number) => x + 1
+let square = (x: Number) => x * x
+
+provide let applyAll = (steps: List<(Number) => Number>, initial: Number) => {
+  List.reduce((acc, step) => step(acc), initial, steps)
+}
+
+assert applyAll([addOne, square], 3) == 16

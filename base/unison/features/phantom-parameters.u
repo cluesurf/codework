@@ -1,0 +1,17 @@
+unique type UserTag = UserTag
+unique type OrderTag = OrderTag
+unique type TaggedId tag = { value : Nat }
+
+findUser : TaggedId UserTag -> Text
+findUser id =
+  "user#" ++ Nat.toText (TaggedId.value id)
+
+userId : TaggedId UserTag
+userId = TaggedId.TaggedId 7
+
+orderId : TaggedId OrderTag
+orderId = TaggedId.TaggedId 7
+
+found : Text
+found = findUser userId
+-- findUser orderId fails at compile time: expected TaggedId UserTag.

@@ -1,0 +1,19 @@
+module TotalityChecking
+
+  use int.Int
+  use list.List
+
+  (* Absence of 'diverges' plus exhaustive patterns proves length is total. *)
+  let rec length (xs : list 'a) : int
+    variant { xs }
+    ensures { result >= 0 }
+  = match xs with
+    | Nil -> 0
+    | Cons _ tail -> 1 + length tail
+    end
+
+  let verify () : int
+    ensures { result = 3 }
+  = length (Cons 1 (Cons 2 (Cons 3 Nil)))
+
+end

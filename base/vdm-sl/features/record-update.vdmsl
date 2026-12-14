@@ -1,0 +1,23 @@
+module RecordUpdate
+exports all
+definitions
+
+types
+
+  Profile ::
+    name : seq of char
+    role : seq of char
+    active : bool;
+
+values
+
+  Original: Profile = mk_Profile("Ada", "member", true);
+  Promoted: Profile = mu(Original, role |-> "admin");
+
+functions
+
+  CheckRoles: () -> seq of char * seq of char
+  CheckRoles() ==
+    mk_(Promoted.role, Original.role);
+
+end RecordUpdate

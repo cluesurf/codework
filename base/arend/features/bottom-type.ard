@@ -1,0 +1,15 @@
+\data Empty
+
+-- Empty has zero constructors, so absurd elimination yields any target type A.
+\func fail {A : \Type} (impossible : Empty) : A =>
+  \case impossible \with {}
+
+\func NotZero (n : Nat) : \Type \elim n
+  | 0 => Empty
+  | suc _ => \Sigma
+
+\func requirePositive (n : Nat) (ok : NotZero n) : Nat \elim n
+  | 0 => fail ok
+  | suc k => suc k
+
+\func checkPositive : requirePositive 8 () = 8 => idp

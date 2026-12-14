@@ -1,0 +1,21 @@
+module ConditionalExpressions
+
+  use int.Int
+
+  let classify (temp : int) : string
+    ensures { temp >= 30 -> result = "hot" }
+    ensures { 15 <= temp < 30 -> result = "mild" }
+    ensures { temp < 15 -> result = "cold" }
+  = let tier =
+      if temp >= 30 then "hot"
+      else if temp >= 15 then "mild"
+      else "cold"
+    in
+    tier
+
+  let verify () : unit =
+    assert { classify 32 = "hot" };
+    assert { classify 20 = "mild" };
+    assert { classify 5 = "cold" }
+
+end

@@ -1,0 +1,9 @@
+class Tuples
+
+values
+
+  public Entry : (seq of char * nat) = mk_("Ada", 1843);
+  public FirstElement : seq of char = Entry.#1;
+  public SecondElement : nat = Entry.#2;
+
+end Tuples

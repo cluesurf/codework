@@ -1,0 +1,15 @@
+public fun deposit(_ account_balance: inout Int, _ amount: Int) {
+  &account_balance += amount
+}
+
+public fun transfer(_ source: inout Int, _ target: inout Int, _ amount: Int) {
+  &source -= amount
+  &target += amount
+}
+
+public fun main() {
+  var balance = 100
+  deposit(&balance, 40)
+  // transfer(&balance, &balance, 20) fails at compile time: overlapping inout access.
+  print(balance)
+}

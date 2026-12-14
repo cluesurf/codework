@@ -1,0 +1,27 @@
+class Records
+
+types
+
+  public Book ::
+    title : seq of char
+    pages : nat;
+
+functions
+
+  private static NatToText: nat -> seq of char
+  NatToText(number) ==
+    let digits = "0123456789" in
+      if number < 10 then [digits(number + 1)]
+      else NatToText(number div 10) ^ [digits((number mod 10) + 1)]
+  measure number;
+
+  public static Summary: Book -> seq of char
+  Summary(book) ==
+    book.title ^ " (" ^ NatToText(book.pages) ^ " pages)";
+
+values
+
+  public SicpBook : Book = mk_Book("SICP", 657);
+  public FormattedSummary : seq of char = Summary(SicpBook);
+
+end Records

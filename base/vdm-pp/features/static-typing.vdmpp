@@ -1,0 +1,13 @@
+class StaticTyping
+
+functions
+
+  public static LineTotal: int * int -> int
+  LineTotal(unitPrice, quantity) ==
+    unitPrice * quantity;
+
+values
+
+  public TotalCost : int = LineTotal(15, 3);
+
+end StaticTyping

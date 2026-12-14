@@ -1,0 +1,10 @@
+module RadixLiterals
+
+provide let binary = 0b101010
+provide let octal = 0o52
+provide let hexadecimal = 0x2A
+
+assert binary == 42
+assert octal == 42
+assert hexadecimal == 42
+assert binary == octal && octal == hexadecimal

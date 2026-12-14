@@ -1,0 +1,8 @@
+-- Explicit level parameter \plevels p lets id apply across any universe level.
+\func id \plevels p {A : \Type p} (x : A) : A => x
+
+\func valueAtZero : Nat => id 42
+\func typeAtOne : \Type 0 => id Nat
+
+\func checkZero : valueAtZero = 42 => idp
+\func checkOne : typeAtOne = Nat => idp

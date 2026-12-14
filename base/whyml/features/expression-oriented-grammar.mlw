@@ -1,0 +1,15 @@
+module ExpressionOrientedGrammar
+
+  use int.Int
+  use int.EuclideanDivision
+
+  let parity (n : int) : string
+    ensures { result = if mod n 2 = 0 then "even" else "odd" }
+  = let tag = if mod n 2 = 0 then "even" else "odd" in
+    tag
+
+  let verify () : unit =
+    assert { parity 4 = "even" };
+    assert { parity 7 = "odd" }
+
+end

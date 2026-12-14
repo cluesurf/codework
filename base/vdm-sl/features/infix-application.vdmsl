@@ -1,0 +1,16 @@
+module InfixApplication
+exports all
+definitions
+
+functions
+
+  -- Binary predicate using VDM-SL infix operators `mod` and `=`.
+  Divides: nat1 * int -> bool
+  Divides(divisor, dividend) ==
+    (dividend mod divisor) = 0;
+
+  CheckSamples: () -> bool * bool
+  CheckSamples() ==
+    mk_(Divides(3, 12), Divides(5, 12));
+
+end InfixApplication

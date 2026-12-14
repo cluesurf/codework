@@ -1,0 +1,20 @@
+module Assertions
+exports all
+definitions
+
+operations
+
+  PositiveRatio: int * int ==> int
+  PositiveRatio(numerator, denominator) == (
+    if denominator <= 0 then
+      error
+    else
+      return numerator div denominator;
+  )
+  pre denominator > 0;
+
+  ValidSample: () ==> int
+  ValidSample() ==
+    return PositiveRatio(10, 2);
+
+end Assertions

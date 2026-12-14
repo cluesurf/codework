@@ -1,0 +1,18 @@
+module ArbitraryPrecisionIntegers
+
+  use int.Int
+  use int.Power
+
+  let rec factorial (n : int) : int
+    requires { n >= 0 }
+    variant  { n }
+  = if n <= 1 then 1 else n * factorial (n - 1)
+
+  let verify () : (int, int) =
+    let big_pow = power 2 100 in
+    let big_fact = factorial 30 in
+    assert { big_pow = 1267650600228229401496703205376 };
+    assert { big_fact = 265252859812191058636308480000000 };
+    (big_pow, big_fact)
+
+end

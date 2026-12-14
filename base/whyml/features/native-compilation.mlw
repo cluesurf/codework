@@ -1,0 +1,10 @@
+(* Workaround: extract verified WhyML to OCaml or C, then compile natively:
+   why3 extract -D ocaml64 native-compilation.mlw -o hello.ml
+   ocamlopt -O2 hello.ml -o hello *)
+module NativeCompilation
+
+  let main () : string
+    ensures { result = "Hello, Ada!" }
+  = "Hello, Ada!"
+
+end

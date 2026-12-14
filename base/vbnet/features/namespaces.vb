@@ -1,4 +1,5 @@
 Imports System
+Imports Microsoft.VisualBasic
 
 Namespace Csv
     Public Module Formatter
@@ -11,7 +12,7 @@ End Namespace
 Namespace Tsv
     Public Module Formatter
         Public Function Format(values As String()) As String
-            Return String.Join(ChrW(9), values)
+            Return String.Join(vbTab, values)
         End Function
     End Module
 End Namespace

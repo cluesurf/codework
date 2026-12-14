@@ -1,0 +1,15 @@
+class Postconditions
+
+functions
+
+  public static AbsVal: int -> int
+  AbsVal(value) ==
+    if value < 0 then -value else value
+  post RESULT >= 0 and (RESULT = value or RESULT = -value);
+
+values
+
+  public AbsNegative : int = AbsVal(-7);
+  public AbsPositive : int = AbsVal(4);
+
+end Postconditions

@@ -1,0 +1,31 @@
+module ShortCircuitLogic
+exports all
+definitions
+
+state Probe of
+  probeCount : nat
+init p == p = mk_Probe(0)
+end
+
+functions
+
+  SafeDivides: int * int -> bool
+  SafeDivides(divisor, dividend) ==
+    divisor <> 0 and (dividend mod divisor = 0);
+
+operations
+
+  ProbeSideEffect: () ==> bool
+  ProbeSideEffect() == (
+    probeCount := probeCount + 1;
+    return true;
+  );
+
+  RunChecks: () ==> bool * bool * nat
+  RunChecks() == (
+    dcl divResult: bool := SafeDivides(0, 10);
+    dcl orResult: bool := true or ProbeSideEffect();
+    return mk_(divResult, orResult, probeCount);
+  );
+
+end ShortCircuitLogic

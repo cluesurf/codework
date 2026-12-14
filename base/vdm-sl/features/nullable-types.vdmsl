@@ -1,0 +1,22 @@
+module NullableTypes
+exports all
+definitions
+
+functions
+
+  FindNick: nat -> [seq of char]
+  FindNick(identifier) ==
+    if identifier = 1 then "ada" else nil;
+
+  NickLength: nat -> nat
+  NickLength(identifier) ==
+    cases FindNick(identifier):
+      nil -> 0,
+      name -> len name
+    end;
+
+  Samples: () -> nat * nat
+  Samples() ==
+    mk_(NickLength(1), NickLength(9));
+
+end NullableTypes

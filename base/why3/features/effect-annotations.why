@@ -1,0 +1,22 @@
+module EffectAnnotations
+
+  use int.Int
+  use int.ComputerDivision
+
+  exception DivZero
+
+  let divide_safe (a b : int) : int
+    ensures { b <> 0 /\ result = div a b }
+    raises  { DivZero -> b = 0 }
+  = if b = 0 then raise DivZero
+    else div a b
+
+  let function add_exact (a b : int) : int
+    ensures { result = a + b }
+  = a + b
+
+  let verify () : (int, int)
+    raises { DivZero }
+  = (divide_safe 10 2, add_exact 3 4)
+
+end

@@ -1,0 +1,18 @@
+struct Profile {
+    city: String
+}
+
+struct User {
+    profile: Profile?
+}
+
+function city_of(anon user: User?) -> String {
+    return user?.profile?.city ?? "unknown"
+}
+
+function main() {
+    let with_city = User(profile: Profile(city: "Berkeley"))
+    let without_profile = User(profile: None)
+    println("{}", city_of(with_city))
+    println("{}", city_of(without_profile))
+}

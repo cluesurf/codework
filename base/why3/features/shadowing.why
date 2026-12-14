@@ -1,0 +1,15 @@
+module Shadowing
+
+  use int.Int
+
+  let parse_forty_two (raw : string) : int =
+    if raw = "42" then 42 else 0
+
+  let verify () : int
+    ensures { result = 84 }
+  = let value = "42" in
+    let value = parse_forty_two value in
+    let value = value * 2 in
+    value
+
+end

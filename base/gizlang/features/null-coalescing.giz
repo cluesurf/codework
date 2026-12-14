@@ -1,0 +1,9 @@
+export function resolveTimeout(setting: i64 | null): i64 {
+    return setting ?? 30;
+}
+
+function main(): void {
+    console.log(resolveTimeout(null));
+    console.log(resolveTimeout(0));
+    console.log(resolveTimeout(10));
+}

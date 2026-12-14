@@ -1,0 +1,11 @@
+module Tuples
+
+  use int.Int
+
+  let verify () : (string, int) =
+    let pair : (string, int) = ("Ada", 1843) in
+    let (first, second) = pair in
+    assert { first = "Ada" /\ second = 1843 };
+    pair
+
+end

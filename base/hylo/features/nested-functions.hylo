@@ -1,0 +1,14 @@
+@ffi("sqrt")
+fun c_sqrt(_ value: Float64) -> Float64
+
+public fun hypotenuse(_ width: Float64, _ height: Float64) -> Float64 {
+  fun square(_ value: Float64) -> Float64 {
+    return value * value
+  }
+  return c_sqrt(square(width) + square(height))
+}
+
+public fun main() {
+  print(hypotenuse(3.0, 4.0))
+  print(hypotenuse(5.0, 12.0))
+}

@@ -1,0 +1,11 @@
+// Capture CPU hotspots directly: giz run --profile integrated-profiler-and-tracer.giz
+export function fib(number: i64): i64 {
+    if (number <= 1) {
+        return number;
+    }
+    return fib(number - 1) + fib(number - 2);
+}
+
+function main(): void {
+    console.log(fib(30));
+}

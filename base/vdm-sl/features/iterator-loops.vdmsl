@@ -1,0 +1,19 @@
+module IteratorLoops
+exports all
+definitions
+
+operations
+
+  TotalChars: seq of (seq of char) ==> nat
+  TotalChars(words) == (
+    dcl total: nat := 0;
+    for word in words do
+      total := total + len word;
+    return total;
+  );
+
+  Samples: () ==> nat * nat
+  Samples() ==
+    return mk_(TotalChars(["ant", "bear", "cat"]), TotalChars([]));
+
+end IteratorLoops

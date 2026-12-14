@@ -1,0 +1,16 @@
+// Inside object bodies, `when (cond) { body } else { alt }` conditionally emits members.
+function recordSign(n: Int): Listing<String> = new {
+  when (n > 0) {
+    "pos"
+  } else {
+    when (n == 0) {
+      "zero"
+    } else {
+      "neg"
+    }
+  }
+}
+
+positive: List<String> = recordSign(4).toList()  // List("pos")
+zero: List<String> = recordSign(0).toList()      // List("zero")
+negative: List<String> = recordSign(-9).toList() // List("neg")

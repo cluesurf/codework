@@ -1,0 +1,20 @@
+module PatternMatching
+
+  use int.Int
+
+  let classify_score (score : int) : string =
+    match score with
+    | 100 -> "perfect"
+    | n ->
+        if n >= 80 then "strong"
+        else if n >= 60 then "passing"
+        else "retry"
+    end
+
+  let verify () : unit =
+    assert { classify_score 100 = "perfect" };
+    assert { classify_score 88 = "strong" };
+    assert { classify_score 65 = "passing" };
+    assert { classify_score 42 = "retry" }
+
+end

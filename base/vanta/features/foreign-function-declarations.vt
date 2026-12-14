@@ -1,0 +1,7 @@
+// Build with LLVM C-interop backend: vanta build --opt foreign-function-declarations.vt -o abs_demo
+@header("stdlib.h")
+@cname("abs")
+extern fn c_abs(value: i32) -> i32
+
+print(c_abs(-42))
+print(c_abs(17))

@@ -1,0 +1,15 @@
+double.doc : Doc
+double.doc = {{
+  Doubles an integer input.
+
+  Parameters:
+  - `n`: signed integer value to scale.
+
+  Returns `n * +2`.
+}}
+
+double : Int -> Int
+double n = n * +2
+
+twelve : Int
+twelve = double +6

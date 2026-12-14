@@ -1,0 +1,7 @@
+// Emit a single standalone static executable with zero external runtime required:
+// vanta build --opt single-static-binary-distribution.vt -o hello && ./hello
+fn banner() -> string {
+    return "Hello, Ada!"
+}
+
+print(banner())

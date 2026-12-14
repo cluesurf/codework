@@ -1,0 +1,12 @@
+// Pkl bounds ordered values using the built-in `Comparable` union
+// (`String | Number | Duration | DataSize`) rather than `<T: Bound>` syntax.
+class Token {
+  id: Int = 1
+}
+
+function largest(first: Comparable, second: Comparable): Comparable =
+  if (first >= second) first else second
+
+maxNumber = largest(7, 12)            // 12
+maxWord = largest("apple", "pear")    // "pear"
+// Passing `new Token {}` is rejected because `Token` is not a `Comparable`.

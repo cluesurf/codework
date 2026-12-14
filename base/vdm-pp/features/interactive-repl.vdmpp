@@ -1,0 +1,12 @@
+-- Start the interactive VDMJ interpreter with:
+--   vdmj -vdmpp -i interactive-repl.vdmpp
+--   > p let x = 21 in x * 2
+--   = 42
+class InteractiveRepl
+
+values
+
+  public X : int = 21;
+  public Doubled : int = X * 2;
+
+end InteractiveRepl

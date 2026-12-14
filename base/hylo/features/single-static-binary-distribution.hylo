@@ -1,0 +1,6 @@
+// Build a statically linked native executable with zero shared-library dependencies:
+// hc -O -Xlinker -static hello.hylo -o hello
+// ldd ./hello -> not a dynamic executable
+public fun main() {
+  print("Hello, Ada!")
+}

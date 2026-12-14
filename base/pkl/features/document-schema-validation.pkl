@@ -1,0 +1,21 @@
+import "pkl:test"
+
+class Invoice {
+  id: String(!isEmpty)
+  items: Listing<Number>(!isEmpty)
+}
+
+validInvoice: Invoice = new {
+  id = "INV-1001"
+  items {
+    19.5
+    42.0
+  }
+}
+
+// Missing `id` triggers a structural validation error on evaluation.
+missingIdError: String = test.catch(() -> new Invoice {
+  items {
+    10.0
+  }
+})

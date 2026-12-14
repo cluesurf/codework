@@ -1,0 +1,12 @@
+fn block_scope_demo() -> (int, int) {
+    let total = 10
+    let mut inner_total = 0
+    {
+        let total = 25
+        inner_total = total
+    }
+    return (inner_total, total)
+}
+
+let (inner_value, outer_value) = block_scope_demo()
+print(inner_value, outer_value)

@@ -1,0 +1,10 @@
+namespace Main;
+
+public function classify(temp: Int): String {
+    let tier = if (temp >= 30i) then "hot" elif (temp >= 15i) then "mild" else "cold";
+    return tier;
+}
+
+public function main(): [String, String, String] {
+    return [classify(32i), classify(20i), classify(5i)];
+}

@@ -1,0 +1,17 @@
+(* Extract one verified WhyML module to multiple target ecosystems:
+   why3 extract -D ocaml64 multi-target-single-codebase.mlw -o greet.ml
+   why3 extract -D c       multi-target-single-codebase.mlw -o greet.c *)
+module MultiTargetSingleCodebase
+
+  use string.String
+
+  let greet (name : string) : string
+    ensures { result = concat "Hello, " (concat name "!") }
+  = concat "Hello, " (concat name "!")
+
+  let verify () : string =
+    let message = greet "Ada" in
+    assert { message = "Hello, Ada!" };
+    message
+
+end

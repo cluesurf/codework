@@ -1,0 +1,13 @@
+module OrPatterns
+
+  let is_weekend (day : string) : bool =
+    match day with
+    | "Sat" | "Sun" -> true
+    | _ -> false
+    end
+
+  let verify () : (bool, bool, bool)
+    ensures { result = (true, true, false) }
+  = (is_weekend "Sat", is_weekend "Sun", is_weekend "Mon")
+
+end

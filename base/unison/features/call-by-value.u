@@ -1,0 +1,10 @@
+addTenLocally : Nat -> Nat
+addTenLocally amount =
+  updated = amount + 10
+  updated
+
+checkPrice : (Nat, Nat)
+checkPrice =
+  price = 50
+  returned = addTenLocally price
+  (returned, price)

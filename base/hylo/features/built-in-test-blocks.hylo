@@ -1,0 +1,13 @@
+// Workaround: co-locate inline assertion tests beside the function and run via `hc`.
+public fun add(_ first: Int, _ second: Int) -> Int {
+  return first + second
+}
+
+fun test_adds_integers() {
+  precondition(add(2, 3) == 5)
+}
+
+public fun main() {
+  test_adds_integers()
+  print("pass")
+}

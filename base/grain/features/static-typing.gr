@@ -1,0 +1,11 @@
+module StaticTyping
+
+provide let lineTotal: (Number, Number) => Number = (
+  unitPrice: Number,
+  quantity: Number,
+) => {
+  unitPrice * quantity
+}
+
+// Passing mismatched types such as lineTotal("15", 3) fails at compile time.
+assert lineTotal(15, 3) == 45

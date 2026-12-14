@@ -1,0 +1,7 @@
+-- Even n is inhabited only when n is a multiple of 2.
+\data Even (n : Nat) \elim n
+  | 0 => evZero
+  | suc (suc k) => evStep (Even k)
+
+\func evenFour : Even 4 => evStep (evStep evZero)
+-- No constructor applies to Even 3, so Even 3 is uninhabited.

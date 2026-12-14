@@ -1,0 +1,14 @@
+let mut call_counter = 0
+
+fn get_index() -> int {
+    call_counter += 1
+    return 1
+}
+
+fn bump_slot(counts: &mut list<int>, select_index: fn() -> int) {
+    counts[select_index()] += 5
+}
+
+let mut counts = [10, 20]
+bump_slot(&mut counts, get_index)
+print(counts, call_counter)

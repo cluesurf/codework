@@ -1,0 +1,9 @@
+-- Unison pins imported namespaces and terms by their cryptographic content hash
+-- (for example `pull @user/constants/releases/1.0.0 lib.constants` or `#hash`).
+-- Editing the upstream definition yields a new hash so mismatched loads fail verification.
+namespace constants where
+  answer : Nat
+  answer = 42
+
+verifiedAnswer : Nat
+verifiedAnswer = constants.answer

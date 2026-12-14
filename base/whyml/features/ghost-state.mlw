@@ -1,0 +1,30 @@
+module GhostState
+
+  use int.Int
+  use array.Array as A
+  use seq.Seq as S
+
+  type bounded_stack = {
+    data                  : A.array int;
+    mutable top           : int;
+    ghost mutable history : S.seq int;
+  } invariant {
+    0 <= top <= A.length data /\
+    S.length history = top /\
+    forall i : int. 0 <= i < top -> A.get data i = S.get history i
+  } by {
+    data = A.make 0 0;
+    top = 0;
+    history = S.empty;
+  }
+
+  let push (s : bounded_stack) (x : int) : unit
+    requires { s.top < A.length s.data }
+    writes   { s.data, s.top, s.history }
+    ensures  { s.history = S.snoc (old s.history) x }
+    ensures  { A.get s.data (s.top - 1) = S.get s.history (s.top - 1) }
+  = A.set s.data s.top x;
+    s.top <- s.top + 1;
+    s.history <- S.snoc s.history x
+
+end

@@ -1,0 +1,20 @@
+module ImmutabilityDefault
+exports all
+definitions
+
+values
+
+  Base: int = 10;
+  Next: int = Base + 5;
+
+operations
+
+  CountDemo: () ==> int * int * nat
+  CountDemo() == (
+    dcl count: nat := 0;
+    count := count + 1;
+    count := count + 1;
+    return mk_(Base, Next, count);
+  );
+
+end ImmutabilityDefault

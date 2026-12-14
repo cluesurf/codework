@@ -1,0 +1,15 @@
+import std.stdio (Stdout)
+
+fn call_with_local_base(adder: fn (Int) -> Int) -> Int {
+  let base = 100
+  let _ = base
+  adder.call(5)
+}
+
+class async Main {
+  fn async main {
+    let base = 10
+    let add_base = fn (value: Int) -> Int { value + base }
+    Stdout.new.print('${call_with_local_base(add_base)}')
+  }
+}

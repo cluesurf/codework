@@ -1,0 +1,24 @@
+import std.stdio (Stdout)
+
+class pub BankAccount {
+  let pub @owner: String
+  let pub mut @balance: Int
+
+  fn pub static new(owner: String, balance: Int) -> BankAccount {
+    BankAccount(owner: owner, balance: balance)
+  }
+
+  fn pub mut deposit(amount: Int) -> Int {
+    @balance += amount
+    @balance
+  }
+}
+
+class async Main {
+  fn async main {
+    let alice = BankAccount.new('Alice', 100)
+    let bob = BankAccount.new('Bob', 20)
+    let updated = alice.deposit(50)
+    Stdout.new.print('${alice.owner}=${updated} ${bob.owner}=${bob.balance}')
+  }
+}

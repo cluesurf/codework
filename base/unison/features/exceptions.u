@@ -1,0 +1,15 @@
+-- Unison models exceptions through the Exception ability and catch expressions.
+parsePositive : Text ->{Exception} Int
+parsePositive text =
+  match Int.fromText text with
+    Some n | n > +0 -> n
+    _ -> Exception.raise (Generic.failure "expected positive integer" text)
+
+safePositive : Text -> Int
+safePositive text =
+  match catch do parsePositive text with
+    Right value -> value
+    Left _ -> +0
+
+samples : (Int, Int)
+samples = (safePositive "12", safePositive "-4")

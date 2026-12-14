@@ -1,0 +1,22 @@
+class Value {}
+
+class TextValue: Value {
+    public text: String
+}
+
+class NumberValue: Value {
+    public number: i64
+}
+
+function string_length_or_minus_one(anon value: Value) -> i64 {
+    return match value as? TextValue {
+        Some(wrapped) => wrapped.text.length() as! i64
+        None => -1
+    }
+}
+
+function main() {
+    let first: Value = TextValue(text: "hello")
+    let second: Value = NumberValue(number: 42)
+    println("{} {}", string_length_or_minus_one(first), string_length_or_minus_one(second))
+}

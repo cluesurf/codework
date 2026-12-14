@@ -1,0 +1,15 @@
+public fun find_city(_ code: String) -> Optional<String> {
+  if code == "BKY" {
+    return Optional<String>("Berkeley")
+  }
+  return Optional<String>()
+}
+
+public fun city_or_unknown(_ code: String) -> String {
+  return find_city(code) ?? "unknown"
+}
+
+public fun main() {
+  print(city_or_unknown("BKY"))
+  print(city_or_unknown("ZZZ"))
+}

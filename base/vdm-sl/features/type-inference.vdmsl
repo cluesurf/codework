@@ -1,0 +1,21 @@
+module TypeInferenceWorkaround
+exports all
+definitions
+
+functions
+
+  SumSeq: seq of int -> int
+  SumSeq(xs) ==
+    if xs = [] then 0 else hd xs + SumSeq(tl xs)
+  measure len xs;
+
+  -- Top-level signatures are explicit, while local `let` bindings infer types from values.
+  SumDoubled: () -> int
+  SumDoubled() ==
+    let
+      numbers = [1, 2, 3],
+      doubled = [n * 2 | n in seq numbers]
+    in
+      SumSeq(doubled);
+
+end TypeInferenceWorkaround

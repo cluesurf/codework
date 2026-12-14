@@ -1,0 +1,14 @@
+namespace Main;
+
+public function httpLabel(code: Int): String {
+    return switch(code) {
+        200i => "ok"
+        | 404i => "not_found"
+        | 500i => "server_error"
+        | _ => "other"
+    };
+}
+
+public function main(): [String, String, String] {
+    return [httpLabel(200i), httpLabel(404i), httpLabel(418i)];
+}

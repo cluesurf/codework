@@ -1,0 +1,21 @@
+module EffectAnnotations
+
+  use int.Int
+  use int.ComputerDivision
+
+  exception RaisesDivZero
+
+  let divide_safe (a b : int) : int
+    ensures { b <> 0 /\ result = div a b }
+    raises  { RaisesDivZero -> b = 0 }
+  = if b = 0 then raise RaisesDivZero else div a b
+
+  (* [let function] requires an empty effect set: no writes, no exceptions. *)
+  let function add_exact (a b : int) : int = a + b
+
+  let verify () : unit
+    raises { RaisesDivZero -> false }
+  = assert { divide_safe 10 2 = 5 };
+    assert { add_exact 3 4 = 7 }
+
+end

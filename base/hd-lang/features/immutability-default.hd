@@ -1,0 +1,9 @@
+pub fn main() -> void $ Console:
+    base := 10
+    next := base + 5
+    # Reassigning an immutable binding is a compile-time error:
+    # base = 20
+    mut count := 0
+    count += 1
+    count += 1
+    println("base=$base next=$next count=$count")

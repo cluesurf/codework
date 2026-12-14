@@ -1,0 +1,10 @@
+// Profile hotspots and write a Chrome Trace JSON file:
+// vanta profile --trace profile.json integrated-profiler-and-tracer.vt
+fn fib(n: int) -> int {
+    if n < 2 {
+        return n
+    }
+    return fib(n - 1) + fib(n - 2)
+}
+
+print(fib(30))

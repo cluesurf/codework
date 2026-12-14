@@ -1,0 +1,9 @@
+export function summarize(): i64 {
+    const count = 42;
+    const scores = [1.5, 2.5];
+    return count + scores.length;
+}
+
+function main(): void {
+    console.log(summarize());
+}

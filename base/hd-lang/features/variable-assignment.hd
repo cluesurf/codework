@@ -1,0 +1,8 @@
+pub fn final_score() -> i64:
+    mut score: i64 = 10
+    score = score + 15
+    score = 40
+    return score
+
+pub fn main() -> void $ Console:
+    println("${final_score()}")

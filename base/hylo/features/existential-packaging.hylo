@@ -1,0 +1,27 @@
+public trait Renderable {
+  fun render() -> String
+}
+
+public type TextNode: Renderable {
+  public var text: String
+  public memberwise init
+  public fun render() -> String { text }
+}
+
+public type NumberNode: Renderable {
+  public var value: Int
+  public memberwise init
+  public fun render() -> String { "\(value)" }
+}
+
+public fun render_all(_ nodes: Array<any Renderable>) -> Array<String> {
+  var output = Array<String>()
+  for let node in nodes { &output.append(node.render()) }
+  return output
+}
+
+public fun main() {
+  let items: Array<any Renderable> = [TextNode(text: "hi"), NumberNode(value: 9)]
+  let rendered = render_all(items)
+  print("\(rendered[0]) \(rendered[1])")
+}

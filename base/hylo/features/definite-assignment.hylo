@@ -1,0 +1,15 @@
+public fun classify_score(_ score: Int) -> String {
+  var status: String
+  if score >= 50 {
+    &status = "high"
+  } else {
+    &status = "low"
+  }
+  // Omitting the else branch is a compile-time definite-initialization error.
+  return status
+}
+
+public fun main() {
+  print(classify_score(72))
+  print(classify_score(30))
+}

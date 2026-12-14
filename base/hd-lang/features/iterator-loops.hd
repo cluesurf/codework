@@ -1,0 +1,9 @@
+pub fn total_chars(words: &List[string]) -> usize:
+    mut total: usize = 0
+    for word in words:
+        total += word.len()
+    return total
+
+pub fn main() -> void $ Console:
+    words := ["ant", "bear", "cat"]
+    println("${total_chars(&words)}")

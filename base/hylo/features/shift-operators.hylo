@@ -1,0 +1,8 @@
+public fun main() {
+  let left_shifted = 3 << 2
+  let signed_value: Int32 = -16
+  let arithmetic_right = signed_value >> 2
+  let unsigned_bits = UInt32(bit_pattern: signed_value)
+  let logical_right = unsigned_bits >> 2
+  print("\(left_shifted) \(arithmetic_right) \(logical_right)")
+}

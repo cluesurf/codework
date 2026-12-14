@@ -1,0 +1,19 @@
+module Ieee754RoundingModes
+
+  use ieee_float.Float64
+  use ieee_float.RoundingMode
+
+  let function round_down () : t =
+    div RTN (1.0 : t) (3.0 : t)
+
+  let function round_up () : t =
+    div RTP (1.0 : t) (3.0 : t)
+
+  lemma upper_exceeds_lower :
+    lt (round_down ()) (round_up ())
+
+  let verify () : bool
+    ensures { result = true }
+  = round_down () .< round_up ()
+
+end

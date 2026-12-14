@@ -1,0 +1,12 @@
+pub fn parse_port(text: string) -> Result[i32, string]:
+    match text.parse_i32():
+        Err(_) => return Err("invalid port")
+        Ok(port) =>
+            if port < 1 || port > 65535:
+                return Err("out of range")
+            return Ok(port)
+
+pub fn main() -> void $ Console:
+    println("${parse_port("8080")}")
+    println("${parse_port("0")}")
+    println("${parse_port("abc")}")

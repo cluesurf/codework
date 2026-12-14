@@ -1,0 +1,12 @@
+namespace Main;
+
+public function sumDoubled(): Int {
+    let values = List<Int>{1i, 2i, 3i};
+    let doubled = values.map<Int>(fn(item) => item * 2i);
+    let total = doubled.reduce<Int>(0i, fn(acc, item) => acc + item);
+    return total;
+}
+
+public function main(): Int {
+    return sumDoubled();
+}

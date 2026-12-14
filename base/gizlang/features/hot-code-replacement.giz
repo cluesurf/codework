@@ -1,0 +1,19 @@
+// Run under `giz live` to hot-swap module handlers while preserving live state.
+export interface WorkerState {
+    count: i64;
+}
+
+export function handleRequestV1(state: mut WorkerState): i64 {
+    state.count += 1;
+    return state.count;
+}
+
+export function handleRequestV2(state: mut WorkerState): i64 {
+    state.count += 10;
+    return state.count;
+}
+
+export function callAfterUpgrade(initialCount: i64): i64 {
+    let state: WorkerState = { count: initialCount };
+    return handleRequestV2(state);
+}

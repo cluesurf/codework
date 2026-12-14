@@ -1,0 +1,16 @@
+class ImmutableBindings
+
+functions
+
+  public static ComputeNextPort: () -> nat
+  ComputeNextPort() ==
+    let port : nat = 8080,
+        nextPort : nat = port + 1 in
+      -- Reassigning `port` inside a `let` expression or `values` section is rejected statically.
+      nextPort;
+
+values
+
+  public ResolvedPort : nat = ComputeNextPort();
+
+end ImmutableBindings

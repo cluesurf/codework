@@ -1,0 +1,12 @@
+circleArea : Float -> Float
+circleArea radius =
+  3.141592653589793 * radius * radius
+
+areaSample : Float
+areaSample = circleArea 2.5
+
+isInf : Boolean
+isInf = Float.isInfinite (1.0 / 0.0)
+
+isNanCheck : Boolean
+isNanCheck = Float.isNaN (0.0 / 0.0)

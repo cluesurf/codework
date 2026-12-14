@@ -1,0 +1,6 @@
+// Cross-compile from one host toolchain without external sysroots:
+// giz build --target x86_64-linux built-in-cross-compilation.giz -o hello-linux
+// giz build --target aarch64-macos built-in-cross-compilation.giz -o hello-macos
+function main(): void {
+    console.log("Hello, Ada!");
+}

@@ -1,0 +1,16 @@
+module ExpressionBlocks
+
+  use int.Int
+
+  let compute_area () : int
+    ensures { result = 42 }
+  = let area = begin
+      let width = 6 in
+      let height = 7 in
+      width * height
+    end in
+    (* width and height are out of scope here. *)
+    assert { area = 42 };
+    area
+
+end

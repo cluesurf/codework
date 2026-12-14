@@ -1,0 +1,11 @@
+function main() {
+    mut level = 1
+    let read_snapshot = function[level]() -> i64 {
+        return level
+    }
+    let read_live = function[&level]() -> i64 {
+        return level
+    }
+    level = 9
+    println("snapshot={} live={}", read_snapshot(), read_live())
+}

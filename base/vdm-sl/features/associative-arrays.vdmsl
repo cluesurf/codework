@@ -1,0 +1,20 @@
+module AssociativeArrays
+exports all
+definitions
+
+functions
+
+  LookupUpdatedScore: seq of char -> nat
+  LookupUpdatedScore(student) ==
+    let
+      scores = {"ada" |-> 95, "lin" |-> 88, "sam" |-> 91},
+      updated = scores ++ {"lin" |-> 92}
+    in
+      updated(student)
+  pre student in set {"ada", "lin", "sam"};
+
+  Samples: () -> nat * nat
+  Samples() ==
+    mk_(LookupUpdatedScore("lin"), LookupUpdatedScore("ada"));
+
+end AssociativeArrays

@@ -1,0 +1,11 @@
+classifySign : Int -> Text
+classifySign n =
+  if n > +0 then
+    "positive"
+  else if n == +0 then
+    "zero"
+  else
+    "negative"
+
+results : (Text, Text, Text)
+results = (classifySign +5, classifySign +0, classifySign -2)

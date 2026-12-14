@@ -1,0 +1,16 @@
+class Vehicle {
+  wheels: Int = 4
+
+  function describe(): String =
+    "\(wheels) wheels"
+}
+
+vehicle = new Vehicle {}
+
+// Amending `vehicle` delegates inherited members while overriding `wheels`.
+bike = (vehicle) {
+  wheels = 2
+}
+
+bikeDescription: String = bike.describe()       // "2 wheels"
+vehicleDescription: String = vehicle.describe() // "4 wheels"

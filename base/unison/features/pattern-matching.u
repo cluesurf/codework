@@ -1,0 +1,14 @@
+classifyScore : Nat -> Text
+classifyScore = cases
+  100 -> "perfect"
+  score | score >= 80 -> "strong"
+  score | score >= 60 -> "passing"
+  _ -> "retry"
+
+samples : (Text, Text, Text, Text)
+samples =
+  ( classifyScore 100
+  , classifyScore 88
+  , classifyScore 65
+  , classifyScore 42
+  )

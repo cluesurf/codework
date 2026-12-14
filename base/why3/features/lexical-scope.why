@@ -1,0 +1,17 @@
+module LexicalScope
+
+  use int.Int
+
+  let base : int = 10
+
+  let add_base (x : int) : int
+    ensures { result = x + 10 }
+  = x + base
+
+  let caller () : int
+    ensures { result = 15 }
+  = let base = 100 in
+    let _ = base in
+    add_base 5
+
+end

@@ -1,0 +1,13 @@
+function total_chars(anon words: [String]) -> usize {
+    mut total: usize = 0
+    for word in words {
+        total += word.length()
+    }
+    return total
+}
+
+function main() {
+    println("{}", total_chars(["ant", "bear", "cat"]))
+    let empty: [String] = []
+    println("{}", total_chars(empty))
+}

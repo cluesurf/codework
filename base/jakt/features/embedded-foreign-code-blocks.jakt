@@ -1,0 +1,14 @@
+function add_fast(anon a: i64, anon b: i64) -> i64 {
+    mut result: i64 = 0
+    unsafe {
+        cpp {
+            "result = a + b;"
+        }
+    }
+    return result
+}
+
+function main() {
+    println("{}", add_fast(7, 5))
+    println("{}", add_fast(-3, 9))
+}

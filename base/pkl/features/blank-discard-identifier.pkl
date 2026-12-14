@@ -1,0 +1,9 @@
+function applyPair<A, B, R>(pair: Pair<A, B>, mapper: (A, B) -> R): R =
+  mapper.apply(pair.first, pair.second)
+
+// `_` discards the first lambda parameter without introducing a binding.
+function secondValue<A, B>(pair: Pair<A, B>): B =
+  applyPair(pair, (_, second) -> second)
+
+numberResult: Int = secondValue(Pair(10, 42))        // 42
+stringResult: String = secondValue(Pair("skip", "keep")) // "keep"

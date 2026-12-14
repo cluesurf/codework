@@ -1,0 +1,20 @@
+fn parse_port(raw: string) -> Result<int, string> {
+    try {
+        let port = int(raw)
+        if port < 1 || port > 65535 {
+            return err("invalid port")
+        }
+        return ok(port)
+    } catch _ {
+        return err("invalid port")
+    }
+}
+
+fn sum_ports(first: string, second: string) -> Result<int, string> {
+    let left = parse_port(first)?
+    let right = parse_port(second)?
+    return ok(left + right)
+}
+
+print(sum_ports("8000", "80"))
+print(sum_ports("bad", "80"))

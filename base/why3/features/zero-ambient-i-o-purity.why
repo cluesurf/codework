@@ -1,0 +1,11 @@
+module ZeroAmbientIoPurity
+
+  (* Why3 provides no ambient clock, filesystem, or environment primitives.
+     Any module without explicit external val bindings is pure by construction. *)
+  let function normalize_name (s : string) : string =
+    if s = " Ada " then "ada" else s
+
+  lemma normalize_deterministic :
+    normalize_name " Ada " = "ada"
+
+end

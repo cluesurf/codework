@@ -1,0 +1,18 @@
+class TypeAliases
+
+types
+
+  public Point2D = real * real;
+
+functions
+
+  public static Manhattan: Point2D -> real
+  Manhattan(point) ==
+    abs point.#1 + abs point.#2;
+
+values
+
+  public RawPair : (real * real) = mk_(3.0, 4.0);
+  public Distance : real = Manhattan(RawPair);
+
+end TypeAliases

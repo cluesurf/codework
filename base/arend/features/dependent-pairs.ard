@@ -1,0 +1,18 @@
+\data List (A : \Type)
+  | nil
+  | \infixr 5 :: A (List A)
+
+\data Vec (A : \Type) (n : Nat) \elim n
+  | 0 => vnil
+  | suc k => vcons A (Vec A k)
+
+-- Dependent Sigma pair bundles exact output length k with Vec Int k.
+\func filter-pos (xs : List Int) : \Sigma (k : Nat) (Vec Int k) \elim xs
+  | nil => (0, vnil)
+  | :: (pos (suc m)) rest =>
+    \let res => filter-pos rest
+    \in (suc res.1, vcons (pos (suc m)) res.2)
+  | :: _ rest => filter-pos rest
+
+\func checkMixed : (filter-pos (neg 1 :: pos 4 :: pos 0 :: pos 7 :: nil)).1 = 2 => idp
+\func checkNegOnly : (filter-pos (neg 3 :: nil)).1 = 0 => idp

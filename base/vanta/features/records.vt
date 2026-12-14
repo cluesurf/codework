@@ -1,0 +1,11 @@
+struct Book {
+    title: string,
+    pages: int,
+}
+
+fn summarize(book: Book) -> string {
+    return "${book.title} (${book.pages} pages)"
+}
+
+let classic = Book(title: "SICP", pages: 657)
+print(summarize(classic))

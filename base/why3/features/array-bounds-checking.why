@@ -1,0 +1,19 @@
+module ArrayBoundsChecking
+
+  use int.Int
+  use array.Array
+
+  let read_at (nums : array int) (index : int) : int
+    requires { 0 <= index < length nums }
+    ensures  { result = nums[index] }
+  = nums[index]
+
+  let verify () : int
+    ensures { result = 30 }
+  = let nums = make 3 10 in
+    nums[1] <- 20;
+    nums[2] <- 30;
+    (* read_at nums 5 fails static bounds verification: 5 < 3 is unprovable *)
+    read_at nums 2
+
+end

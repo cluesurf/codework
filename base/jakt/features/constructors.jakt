@@ -1,0 +1,23 @@
+class Rectangle {
+    public width: i64
+    public height: i64
+    public area: i64
+
+    public function create(anon width: i64, anon height: i64) throws -> Rectangle {
+        guard width > 0 and height > 0 else {
+            throw Error::from_string_literal("dimensions must be positive")
+        }
+        return Rectangle(width, height, area: width * height)
+    }
+}
+
+function main() {
+    try {
+        let rect = Rectangle::create(3, 6)
+        println("{}x{} area={}", rect.width, rect.height, rect.area)
+        let invalid = Rectangle::create(-1, 4)
+        println("{}", invalid.area)
+    } catch error {
+        println("rejected: {}", error)
+    }
+}

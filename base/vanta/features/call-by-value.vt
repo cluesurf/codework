@@ -1,0 +1,10 @@
+fn add_ten_locally(amount: int) -> int {
+    let updated = amount + 10
+    return updated
+}
+
+let price = 50
+let returned_value = add_ten_locally(price)
+
+print(returned_value, price)
+print(add_ten_locally(0))

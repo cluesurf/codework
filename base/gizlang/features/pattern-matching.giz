@@ -1,0 +1,18 @@
+// Workaround: Gizlang uses exhaustive guarded branches for numeric range matching.
+export function classifyScore(score: i64): string {
+    if (score === 100) {
+        return "perfect";
+    } else if (score >= 80 && score <= 99) {
+        return "strong";
+    } else if (score >= 60 && score <= 79) {
+        return "passing";
+    }
+    return "retry";
+}
+
+function main(): void {
+    console.log(classifyScore(100));
+    console.log(classifyScore(88));
+    console.log(classifyScore(65));
+    console.log(classifyScore(42));
+}

@@ -1,0 +1,10 @@
+\data List (A : \Type)
+  | nil
+  | \infixr 5 :: A (List A)
+
+-- Arend verifies structural termination and exhaustive pattern coverage automatically.
+\func length {A : \Type} (xs : List A) : Nat \elim xs
+  | nil => 0
+  | :: _ tail => suc (length tail)
+
+\func checkLength : length (1 :: 2 :: 3 :: nil) = 3 => idp

@@ -1,0 +1,15 @@
+module StaticTyping
+exports all
+definitions
+
+functions
+
+  LineTotal: int * int -> int
+  LineTotal(unitPrice, quantity) ==
+    unitPrice * quantity;
+
+  Sample: () -> int
+  Sample() ==
+    LineTotal(15, 3);
+
+end StaticTyping

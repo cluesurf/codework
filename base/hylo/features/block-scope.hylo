@@ -1,0 +1,14 @@
+public fun block_scope_demo() -> (Int, Int) {
+  let total = 10
+  var inner_total = 0
+  {
+    let total = 25
+    &inner_total = total
+  }
+  return (inner_total, total)
+}
+
+public fun main() {
+  let pair = block_scope_demo()
+  print("\(pair.0) \(pair.1)")
+}

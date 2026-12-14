@@ -1,0 +1,13 @@
+module Parity
+
+provide let parity = (value: Number) => {
+  let label = if (value % 2 == 0) {
+    "even"
+  } else {
+    "odd"
+  }
+  label
+}
+
+assert parity(4) == "even"
+assert parity(7) == "odd"

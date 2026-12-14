@@ -1,0 +1,16 @@
+module ExactRationals
+exports all
+definitions
+
+values
+
+  ExactSum: rat = (1 / 3) + (1 / 6);
+  ExactProduct: rat = (2 / 3) * (9 / 4);
+
+functions
+
+  VerifyExact: () -> bool * bool
+  VerifyExact() ==
+    mk_(ExactSum = 1 / 2, ExactProduct = 3 / 2);
+
+end ExactRationals

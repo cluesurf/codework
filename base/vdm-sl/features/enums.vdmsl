@@ -1,0 +1,23 @@
+module Enums
+exports all
+definitions
+
+types
+
+  TrafficLight = <RED> | <YELLOW> | <GREEN>;
+
+functions
+
+  NextLight: TrafficLight -> TrafficLight
+  NextLight(light) ==
+    cases light:
+      <RED> -> <GREEN>,
+      <GREEN> -> <YELLOW>,
+      <YELLOW> -> <RED>
+    end;
+
+  Cycle: () -> seq of TrafficLight
+  Cycle() ==
+    [NextLight(<RED>), NextLight(<GREEN>), NextLight(<YELLOW>)];
+
+end Enums

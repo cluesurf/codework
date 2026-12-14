@@ -1,0 +1,9 @@
+// Build executable target `greet-cli` directly with the native Hylo toolchain:
+// hc -O Sources/greet-cli/main.hylo -o greet-cli
+public fun greet(_ name: String) -> String {
+  return "Hello, \(name)!"
+}
+
+public fun main() {
+  print(greet("Ada"))
+}

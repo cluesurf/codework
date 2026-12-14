@@ -1,0 +1,24 @@
+-- VDM++ uses prefix syntax for unary operators (abs, not, len, hd) and function calls.
+class PrefixApplication
+
+functions
+
+  public static Add: int * int -> int
+  Add(left, right) ==
+    left + right;
+
+  public static Multiply: int * int -> int
+  Multiply(left, right) ==
+    left * right;
+
+  public static ComputeScaled: int * int * int -> int
+  ComputeScaled(first, second, factor) ==
+    Multiply(Add(first, second), factor);
+
+values
+
+  public FirstScaled : int = ComputeScaled(3, 4, 5);
+  public SecondScaled : int = ComputeScaled(2, 6, 3);
+  public PrefixAbsolute : nat = abs (-35);
+
+end PrefixApplication

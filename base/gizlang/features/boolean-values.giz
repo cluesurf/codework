@@ -1,0 +1,14 @@
+export function evaluateFlags(): [boolean, boolean, boolean] {
+    const isReady: boolean = true;
+    const hasError: boolean = false;
+    const ok: boolean = isReady && !hasError;
+    const failed: boolean = !isReady || hasError;
+    const compared: boolean = false || (3 > 5);
+    // Integers such as `1` are rejected where a `boolean` is required.
+    return [ok, failed, compared];
+}
+
+function main(): void {
+    const [ok, failed, compared] = evaluateFlags();
+    console.log(`${ok}, ${failed}, ${compared}`);
+}

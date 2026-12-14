@@ -1,0 +1,20 @@
+module TotalityChecking
+
+  use int.Int
+  use list.List
+
+  (* Without [diverges], WhyML verifies both case coverage and termination. *)
+  let rec list_length (xs : list 'a) : int
+    variant { xs }
+    ensures { result >= 0 }
+  = match xs with
+    | Nil -> 0
+    | Cons _ tail -> 1 + list_length tail
+    end
+
+  let verify () : int =
+    let total = list_length (Cons 1 (Cons 2 (Cons 3 Nil))) in
+    assert { total = 3 };
+    total
+
+end

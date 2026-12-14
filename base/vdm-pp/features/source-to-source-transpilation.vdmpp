@@ -1,0 +1,15 @@
+-- Transpile typed VDM++ classes into readable Java or C++ via Overture codegen:
+--   overture-codegen -lang java source-to-source-transpilation.vdmpp
+class SourceToSourceTranspilation
+
+functions
+
+  public static Greet: seq of char -> seq of char
+  Greet(name) ==
+    "Hello, " ^ name ^ "!";
+
+values
+
+  public AdaGreeting : seq of char = Greet("Ada");
+
+end SourceToSourceTranspilation

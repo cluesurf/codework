@@ -1,0 +1,27 @@
+unique type PromiseBox s a = { cached : Ref s (Optional a), compute : '{Scope s} a }
+
+delay : '{Scope s} a ->{Scope s} PromiseBox s a
+delay compute =
+  PromiseBox.PromiseBox (Scope.ref None) compute
+
+force : PromiseBox s a ->{Scope s} a
+force promise =
+  match Ref.read (PromiseBox.cached promise) with
+    Some value -> value
+    None ->
+      value = !(PromiseBox.compute promise)
+      Ref.write (PromiseBox.cached promise) (Some value)
+      value
+
+demo : (Nat, Nat, Nat, Nat, Nat)
+demo = Scope.run do
+  runCount = Scope.ref 0
+  deferredTotal = delay do
+    Ref.write runCount (Ref.read runCount + 1)
+    7 * 6
+  beforeForce = Ref.read runCount
+  firstValue = force deferredTotal
+  afterFirst = Ref.read runCount
+  secondValue = force deferredTotal
+  afterSecond = Ref.read runCount
+  (beforeForce, firstValue, afterFirst, secondValue, afterSecond)

@@ -1,0 +1,12 @@
+import std.stdio (Stdout)
+
+fn pub line_total(unit_price: Int, quantity: Int) -> Int {
+  unit_price * quantity
+}
+
+class async Main {
+  fn async main {
+    # Passing mismatched types such as line_total('15', 3) is rejected at compile time.
+    Stdout.new.print('${line_total(15, 3)}')
+  }
+}

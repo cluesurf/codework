@@ -1,0 +1,17 @@
+-- Circle S1 declares a point constructor base and a path constructor loop over I.
+\data S1
+  | base
+  | loop I \with {
+    | left => base
+    | right => base
+  }
+
+\func pmap {A B : \Type} (f : A -> B) {a a' : A} (p : a = a') : f a = f a' =>
+  path (\lam i => f (p @ i))
+
+\func constZero (x : S1) : Nat \elim x
+  | base => 0
+  | loop _ => 0
+
+\func checkBase : constZero base = 0 => idp
+\func checkLoop : pmap constZero (path loop) = idp => idp

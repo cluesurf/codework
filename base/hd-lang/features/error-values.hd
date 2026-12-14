@@ -1,0 +1,12 @@
+fn divide_value(numerator: i64, divisor: i64) -> Result[i64, string]:
+    if divisor == 0:
+        return Err("#DIV/0!")
+    return Ok(numerator / divisor)
+
+pub fn formula(divisor: i64) -> Result[i64, string]:
+    quotient := divide_value(10, divisor)?
+    return Ok(quotient + 5)
+
+pub fn main() -> void $ Console:
+    println("${formula(5)}")
+    println("${formula(0)}")

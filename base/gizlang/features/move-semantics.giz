@@ -1,0 +1,10 @@
+export function consume(text: string): i64 {
+    return text.length;
+}
+
+function main(): void {
+    const ownedText: string = "gizmo";
+    const length = consume(ownedText);
+    // Ownership moved into `consume`; reading `ownedText` here is rejected statically.
+    console.log(length);
+}

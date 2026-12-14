@@ -1,0 +1,6 @@
+primes: List<Int> = List(2, 3, 5, 7, 11)
+
+function inspectPrimes(): List<Int> =
+  List(primes.length, primes.first, primes.last)
+
+summary: List<Int> = inspectPrimes() // List(5, 2, 11)

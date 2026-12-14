@@ -1,0 +1,15 @@
+module Clamp
+
+provide let clamp = (value: Number, low: Number, high: Number) => {
+  if (value < low) {
+    low
+  } else if (value > high) {
+    high
+  } else {
+    value
+  }
+}
+
+assert clamp(15, 0, 10) == 10
+assert clamp(-3, 0, 10) == 0
+assert clamp(7, 0, 10) == 7

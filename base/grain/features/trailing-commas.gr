@@ -1,0 +1,19 @@
+module TrailingCommas
+
+from "array" include Array
+
+provide let colors = [>
+  "red",
+  "green",
+  "blue",
+]
+
+provide let joinTwo = (
+  first: String,
+  second: String,
+) => {
+  first ++ "-" ++ second
+}
+
+assert Array.length(colors) == 3
+assert joinTwo("red", "blue",) == "red-blue"

@@ -1,0 +1,9 @@
+// Compile the exact same Vanta module across backends:
+// Native LLVM:  vanta build --opt multi-target-single-codebase.vt -o greet_opt
+// Native Go:    vanta build --native multi-target-single-codebase.vt -o greet_go
+// Bytecode VM:  vanta run --fast multi-target-single-codebase.vt
+fn greet(name: string) -> string {
+    return "Hello, " + name + "!"
+}
+
+print(greet("Ada"))

@@ -1,0 +1,9 @@
+httpLabel : Nat -> Text
+httpLabel = cases
+  200 -> "ok"
+  404 -> "not_found"
+  500 -> "server_error"
+  _ -> "other"
+
+samples : (Text, Text, Text)
+samples = (httpLabel 200, httpLabel 404, httpLabel 418)

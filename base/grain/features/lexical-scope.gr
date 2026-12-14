@@ -1,0 +1,13 @@
+module LexicalScope
+
+let base = 10
+
+provide let addBase = (x: Number) => x + base
+
+provide let invokeFromCaller = () => {
+  let base = 100
+  let _ = base
+  addBase(5)
+}
+
+assert invokeFromCaller() == 15

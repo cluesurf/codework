@@ -1,0 +1,15 @@
+module UnitType
+
+let mut pingCount = 0
+
+provide let recordPing: () => Void = () => {
+  pingCount += 1
+}
+
+provide let verifyUnit = () => {
+  let done: Void = recordPing()
+  done == void
+}
+
+assert verifyUnit()
+assert pingCount == 1

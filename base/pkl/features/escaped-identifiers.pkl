@@ -1,0 +1,7 @@
+// Backticks allow reserved keywords such as `class` or `function` as identifiers.
+function readEscaped(): String =
+  let (`class` = "widget")
+    `class`
+
+`function` = "widget"
+result = readEscaped() // "widget"

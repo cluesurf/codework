@@ -1,0 +1,27 @@
+namespace Main;
+
+public concept Ordered {
+    abstract method greaterThan(other: This): Bool;
+}
+
+public function largest<T: Ordered>(first: T, second: T): T {
+    return first.greaterThan(second) ? first : second;
+}
+
+public entity Score provides Ordered {
+    field value: Int;
+    override method greaterThan(other: Score): Bool { return this.value > other.value; }
+}
+
+public entity Fruit provides Ordered {
+    field label: String;
+    override method greaterThan(other: Fruit): Bool { return this.label > other.label; }
+}
+
+public function main(): [Score, Fruit] {
+    // Calling largest on an unordered type is rejected at compile time.
+    return [
+        largest<Score>(Score{7i}, Score{12i}),
+        largest<Fruit>(Fruit{"apple"}, Fruit{"pear"}),
+    ];
+}

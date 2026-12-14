@@ -1,0 +1,25 @@
+trait Ordered<T> {
+    function is_greater(this, anon other: T) -> bool
+}
+
+struct Score implements(Ordered<Score>) {
+    value: i64
+    public function is_greater(this, anon other: Score) -> bool => .value > other.value
+}
+
+struct Word implements(Ordered<Word>) {
+    text: String
+    public function is_greater(this, anon other: Word) -> bool => .text > other.text
+}
+
+struct Token {}
+
+function largest<T requires(Ordered<T>)>(anon first: T, anon second: T) -> T {
+    return if first.is_greater(second) { first } else { second }
+}
+
+function main() {
+    println("{}", largest(Score(value: 7), Score(value: 12)).value)
+    println("{}", largest(Word(text: "apple"), Word(text: "pear")).text)
+    // largest(Token(), Token()) is rejected: Token does not implement Ordered.
+}

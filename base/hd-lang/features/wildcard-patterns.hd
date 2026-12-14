@@ -1,0 +1,7 @@
+pub fn middle[A, B, C](triple: (A, B, C)) -> B:
+    match triple:
+        (_, y, _) => return y
+
+pub fn main() -> void $ Console:
+    println("${middle((1, 42, 9))}")
+    println(middle(("a", "b", "c")))

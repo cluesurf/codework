@@ -1,0 +1,4 @@
+function formatStatus(name: String, unreadCount: Int): String =
+  "Hello, \(name) (\(unreadCount) unread)"
+
+status: String = formatStatus("Ada", 3) // "Hello, Ada (3 unread)"

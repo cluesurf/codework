@@ -1,0 +1,11 @@
+ports: Mapping<String, Int> = new {
+  ["http"] = 80
+  ["https"] = 443
+  ["ssh"] = 22
+}
+
+function lookupPort(service: String): Int =
+  ports[service]
+
+httpsPort: Int = lookupPort("https") // 443
+sshPort: Int = lookupPort("ssh")     // 22

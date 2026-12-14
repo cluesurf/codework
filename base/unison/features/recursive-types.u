@@ -1,0 +1,12 @@
+unique type IntList
+  = Empty
+  | Cons Int IntList
+
+sumList : IntList -> Int
+sumList = cases
+  IntList.Empty -> +0
+  IntList.Cons head tail -> head + sumList tail
+
+sample : Int
+sample =
+  sumList (IntList.Cons +1 (IntList.Cons +2 (IntList.Cons +3 IntList.Empty)))

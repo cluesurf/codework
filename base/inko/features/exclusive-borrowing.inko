@@ -1,0 +1,14 @@
+import std.stdio (Stdout)
+
+fn pub append_value(list: mut Array[Int], value: Int) {
+  list.push(value)
+}
+
+class async Main {
+  fn async main {
+    let numbers = [1, 2]
+    append_value(numbers, 9)
+    let out = Stdout.new
+    out.print('size=${numbers.size} last=${numbers.get(2).or_panic}')
+  }
+}

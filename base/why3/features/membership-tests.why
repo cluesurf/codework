@@ -1,0 +1,18 @@
+module MembershipTests
+
+  use list.List
+  use list.Mem
+
+  let allowed_roles : list string =
+    Cons "admin" (Cons "editor" (Cons "viewer" Nil))
+
+  predicate is_allowed_role (role : string) =
+    mem role allowed_roles
+
+  lemma editor_allowed :
+    is_allowed_role "editor"
+
+  lemma guest_rejected :
+    not (is_allowed_role "guest")
+
+end

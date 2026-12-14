@@ -1,0 +1,19 @@
+module StringLiterals
+exports all
+definitions
+
+values
+
+  Greeting: seq of char = "Hello, \"world\"\n";
+
+functions
+
+  GreetingLength: () -> nat
+  GreetingLength() ==
+    len Greeting;
+
+  EndsWithNewline: () -> bool
+  EndsWithNewline() ==
+    Greeting(len Greeting) = '\n';
+
+end StringLiterals

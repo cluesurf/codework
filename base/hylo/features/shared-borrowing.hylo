@@ -1,0 +1,12 @@
+public fun sum_views(_ first: let Int, _ second: let Int) -> Int {
+  return first + second
+}
+
+public fun main() {
+  var score = 10
+  // Multiple simultaneous immutable borrows of score are permitted.
+  let total = sum_views(score, score)
+  // Mutating &score = 20 while an active immutable borrow is live fails compile-time exclusivity.
+  &score = 20
+  print("\(total) \(score)")
+}

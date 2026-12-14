@@ -1,0 +1,22 @@
+import "arena"
+import "raw"
+
+fn build_tokens(pool: arena) -> int {
+    // Allocate 3 contiguous 16-byte Node records (48 bytes total) in the arena.
+    let mut buffer = pool.alloc(raw.alloc(48))
+    for index in 0..3 {
+        let offset = index * 16
+        buffer.put_u32(offset, index + 1)
+        buffer.put_u32(offset + 4, (index + 1) * 10)
+    }
+    let mut total = 0
+    for index in 0..3 {
+        total += buffer.u32_at(index * 16 + 4)
+    }
+    return total
+}
+
+let pool = arena.new()
+let token_sum = build_tokens(pool)
+pool.free()
+print(token_sum)

@@ -1,0 +1,8 @@
+hypotenuse : Float -> Float -> Float
+hypotenuse width height =
+  square : Float -> Float
+  square value = value * value
+  Float.sqrt (square width + square height)
+
+samples : (Float, Float)
+samples = (hypotenuse 3.0 4.0, hypotenuse 5.0 12.0)

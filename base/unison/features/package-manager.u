@@ -1,0 +1,8 @@
+-- Manage Unison projects and dependencies directly inside UCM:
+--   ucm> project.create hello-demo
+--   hello-demo/main> install @unison/base/releases/3.0.0
+--   hello-demo/main> add
+--   hello-demo/main> run main
+main : '{IO, Exception} ()
+main = do
+  printLine "hello-demo ready"

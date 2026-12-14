@@ -1,0 +1,15 @@
+capitalizeWord : Text -> Text
+capitalizeWord word =
+  Text.toUppercase (Text.take 1 word) ++ Text.drop 1 word
+
+normalizeName : Text -> Text
+normalizeName raw =
+  raw
+    |> Text.trim
+    |> Text.split (Char.fromNat 32)
+    |> List.filter (word -> not (Text.isEmpty word))
+    |> List.map capitalizeWord
+    |> Text.join " "
+
+formatted : Text
+formatted = " ada lovelace " |> normalizeName

@@ -1,0 +1,17 @@
+// Curly-brace blocks delimit object bodies and conditional `when` branches.
+function clamp(value: Int, low: Int, high: Int): Int =
+  (new {
+    when (value < low) {
+      result = low
+    } else {
+      when (value > high) {
+        result = high
+      } else {
+        result = value
+      }
+    }
+  }).result
+
+clampedHigh = clamp(15, 0, 10) // 10
+clampedLow = clamp(-3, 0, 10)  // 0
+clampedMid = clamp(7, 0, 10)   // 7

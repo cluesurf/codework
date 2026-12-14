@@ -1,0 +1,23 @@
+import std.stdio (Stdout)
+import std.sync (Channel)
+
+class pub Buffer {
+  let pub mut @text: String
+}
+
+class async Worker {
+  fn async append_bang(buffer: uni Buffer, reply: Channel[String]) {
+    buffer.text = '${buffer.text}!'
+    reply.send(buffer.text)
+  }
+}
+
+class async Main {
+  fn async main {
+    let reply: Channel[String] = Channel.new(1)
+    let buffer = recover Buffer(text: 'hello')
+    Worker().append_bang(buffer, reply)
+    # Reading `buffer` here fails compilation because `uni Buffer` was moved.
+    Stdout.new.print(reply.receive)
+  }
+}

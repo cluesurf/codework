@@ -1,0 +1,10 @@
+namespace Main;
+
+public function secondValue<T, U>(pair: [T, U]): U {
+    let [_, kept] = pair;
+    return kept;
+}
+
+public function main(): [Int, String] {
+    return [secondValue<Int, Int>([10i, 42i]), secondValue<String, String>(["skip", "keep"])];
+}

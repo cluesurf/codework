@@ -1,0 +1,15 @@
+import std.stdio (Stdout)
+
+fn pub odd_square_sum(values: ref Array[Int]) -> Int {
+  values
+    .iter
+    .select(fn (value) { value % 2 != 0 })
+    .map(fn (value) { value * value })
+    .reduce(0, fn (total, value) { total + value })
+}
+
+class async Main {
+  fn async main {
+    Stdout.new.print('${odd_square_sum([1, 2, 3, 4, 5])}')
+  }
+}

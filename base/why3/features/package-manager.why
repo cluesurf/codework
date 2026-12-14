@@ -1,0 +1,11 @@
+module PackageManager
+
+  (* Why3 libraries and prover drivers are managed via opam and why3.conf:
+     opam package manifest (hello-demo.opam):
+       opam-version: "2.0"
+       name: "hello-demo"
+       depends: [ "why3" {>= "1.7"} ]
+     Build & verify with: dune build && why3 prove -L . package-manager.why *)
+  let greeting : string = "hello-demo"
+
+end

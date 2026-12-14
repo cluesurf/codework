@@ -1,0 +1,16 @@
+namespace Main;
+
+public function findCity(code: String): Option<String> {
+    if (code == "BKY") {
+        return some("Berkeley");
+    }
+    return none;
+}
+
+public function cityOrUnknown(code: String): String {
+    return findCity(code) ?| "unknown";
+}
+
+public function main(): [String, String] {
+    return [cityOrUnknown("BKY"), cityOrUnknown("ZZZ")];
+}

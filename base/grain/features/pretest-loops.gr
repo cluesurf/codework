@@ -1,0 +1,16 @@
+module PretestLoops
+
+from "number" include Number
+
+provide let halvings = (start: Number) => {
+  let mut n = start
+  let mut count = 0
+  while (n > 1) {
+    n = Number.trunc(n / 2)
+    count += 1
+  }
+  count
+}
+
+assert halvings(16) == 4
+assert halvings(1) == 0

@@ -1,0 +1,25 @@
+import std.stdio (Stdout)
+import std.sync (Channel)
+
+class async Squarer {
+  fn async square(value: Int, reply: Channel[Int]) { reply.send(value * value) }
+}
+
+fn pub sum_squares_parallel(limit: Int) -> Int {
+  let reply: Channel[Int] = Channel.new(limit)
+  for index in 1.to(limit).iter {
+    Squarer().square(index, reply)
+  }
+
+  let mut total = 0
+  for _ in 1.to(limit).iter {
+    total += reply.receive
+  }
+  total
+}
+
+class async Main {
+  fn async main {
+    Stdout.new.print('${sum_squares_parallel(16)}')
+  }
+}

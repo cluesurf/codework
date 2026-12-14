@@ -1,0 +1,20 @@
+module LiteralPatterns
+exports all
+definitions
+
+functions
+
+  HttpLabel: nat -> seq of char
+  HttpLabel(code) ==
+    cases code:
+      200 -> "ok",
+      404 -> "not_found",
+      500 -> "server_error",
+      others -> "other"
+    end;
+
+  Samples: () -> seq of (seq of char)
+  Samples() ==
+    [HttpLabel(200), HttpLabel(404), HttpLabel(418)];
+
+end LiteralPatterns

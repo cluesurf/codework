@@ -1,0 +1,21 @@
+namespace Main;
+
+recursive function powBigNat(base: BigNat, exponent: Nat, acc: BigNat): BigNat {
+    if (exponent == 0n) {
+        return acc;
+    }
+    return powBigNat[recursive](base, exponent - 1n, acc * base);
+}
+
+recursive function factorial(n: BigNat, acc: BigNat): BigNat {
+    if (n <= 1N) {
+        return acc;
+    }
+    return factorial[recursive](n - 1N, acc * n);
+}
+
+public function main(): [BigNat, BigNat] {
+    let power = powBigNat[recursive](2N, 100n, 1N);
+    let fact30 = factorial[recursive](30N, 1N);
+    return [power, fact30];
+}

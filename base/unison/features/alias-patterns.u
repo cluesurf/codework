@@ -1,0 +1,6 @@
+inspect : (Int, Int) -> (Int, (Int, Int))
+inspect = cases
+  whole@(x, y) -> (x + y, whole)
+
+samples : ((Int, (Int, Int)), (Int, (Int, Int)))
+samples = (inspect (+3, +7), inspect (+0, +5))

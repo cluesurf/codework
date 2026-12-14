@@ -1,0 +1,7 @@
+pub fn square_sum(a: i64, b: i64) -> i64:
+    # Pure functions declare no `$ ...` effects; console I/O is rejected here:
+    # println("side effect")
+    return a * a + b * b
+
+pub fn main() -> void $ Console:
+    println("${square_sum(3, 4)}")

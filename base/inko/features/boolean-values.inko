@@ -1,0 +1,13 @@
+import std.stdio (Stdout)
+
+class async Main {
+  fn async main {
+    let is_ready = true
+    let has_error = false
+    let can_proceed = is_ready and !has_error
+    let failed = !is_ready or has_error
+    let compare = false or (3 > 5)
+    # Using an integer condition such as `if 1 { }` fails type checking because Bool is distinct.
+    Stdout.new.print('${can_proceed} ${failed} ${compare}')
+  }
+}

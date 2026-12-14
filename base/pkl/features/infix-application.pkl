@@ -1,0 +1,10 @@
+// Pkl supports infix function application via the pipe operator `|>`
+// alongside built-in binary infix operators such as `%` and `==`.
+function divides(a: Int, b: Int): Boolean =
+  b % a == 0
+
+function dividesBy(divisor: Int): (Int) -> Boolean =
+  (dividend) -> divides(divisor, dividend)
+
+threeDividesTwelve = 12 |> dividesBy(3) // true
+fiveDividesTwelve = 12 |> dividesBy(5)  // false

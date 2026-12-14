@@ -1,0 +1,22 @@
+module PhantomParameters
+
+  use int.Int
+
+  type user_tag
+  type order_tag
+
+  type tagged_id 'tag = {
+    value : int;
+  }
+
+  let find_user (id : tagged_id user_tag) : string =
+    if id.value = 7 then "user#7" else "user"
+
+  let verify () : string
+    ensures { result = "user#7" }
+  = let uid : tagged_id user_tag = { value = 7 } in
+    let _oid : tagged_id order_tag = { value = 7 } in
+    (* find_user _oid fails type checking: expected tagged_id user_tag *)
+    find_user uid
+
+end

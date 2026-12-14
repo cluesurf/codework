@@ -1,0 +1,17 @@
+import std.stdio (Stdout)
+
+class pub Vec2 {
+  let pub @x: Int
+  let pub @y: Int
+
+  fn pub +(other: ref Vec2) -> Vec2 {
+    Vec2(x: @x + other.x, y: @y + other.y)
+  }
+}
+
+class async Main {
+  fn async main {
+    let sum = Vec2(x: 1, y: 2) + Vec2(x: 3, y: 4)
+    Stdout.new.print('Vec2(${sum.x}, ${sum.y})')
+  }
+}

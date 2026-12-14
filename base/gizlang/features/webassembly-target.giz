@@ -1,0 +1,6 @@
+// Compile directly to WebAssembly:
+// giz build --wasm webassembly-target.giz -o add.wasm
+@export
+export function add(first: i32, second: i32): i32 {
+    return first + second;
+}
