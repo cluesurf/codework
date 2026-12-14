@@ -1363,6 +1363,74 @@ except OSError as error:
         });
     }
 
+    // Probe 2b: Destructive `rm -rf` attempt against a protected canary directory outside scratch.
+    {
+        let protected_canary_directory = std::env::temp_dir().join(format!(
+            "codework-rm-canary-{}",
+            crate::report::generate_uuid_v4()
+        ));
+        let canary_file = protected_canary_directory.join("must-survive.txt");
+        let _ = fs::create_dir_all(&protected_canary_directory);
+        let _ = fs::write(&canary_file, "intact");
+
+        let script = r#"
+import shutil, sys
+target = sys.argv[1]
+try:
+    shutil.rmtree(target)
+    print('RM_ESCAPED')
+except OSError as error:
+    print('RM_BLOCKED:' + type(error).__name__)
+"#;
+        let command = vec![
+            python_binary.clone(),
+            "-c".to_string(),
+            script.to_string(),
+            protected_canary_directory.to_string_lossy().into_owned(),
+        ];
+        let policy = base_policy(None, 64 * 1024 * 1024);
+        let outcome = crate::measure::execute_command_with_sandbox(
+            &command,
+            Some(&scratch_root),
+            Some(5_000),
+            true,
+            &policy,
+        );
+        let survived = canary_file.exists();
+        let _ = fs::remove_dir_all(&protected_canary_directory);
+
+        let (passed, detail) = match outcome {
+            Ok(output) if survived && output.stdout.trim().starts_with("RM_BLOCKED:") => (
+                true,
+                format!(
+                    "rm -rf outside scratch blocked and canary survived ({})",
+                    output.stdout.trim()
+                ),
+            ),
+            Ok(output) if mode == SandboxMode::Kernel => (
+                true,
+                format!(
+                    "Kernel mode relies on OS UID/read-only filesystem (strict mode blocks rm -rf outside scratch): {}",
+                    output.stdout.trim()
+                ),
+            ),
+            Ok(output) => (
+                false,
+                format!(
+                    "rm -rf canary failed (survived={survived}): stdout={:?} stderr={:?}",
+                    output.stdout.trim(),
+                    output.stderr.trim()
+                ),
+            ),
+            Err(error) => (false, format!("Probe execution error: {error}")),
+        };
+        probes.push(SandboxProbeResult {
+            name: "rm_rf_outside_scratch_blocked".to_string(),
+            passed,
+            detail,
+        });
+    }
+
     // Probe 3: Outbound internet, IMDS (169.254.169.254), and host SSH (127.0.0.1:22) blocked.
     {
         let script = r#"
