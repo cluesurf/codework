@@ -1,24 +1,33 @@
 //! Native Rust POSIX benchmark orchestrator and measurement runner for `codework`.
 //!
 //! Subcommands:
-//!   test verify  [--language <slug>] [--configuration <slug>] [--benchmark <id>] [--iterations <k>] [--output <json>]
-//!   test bench   [--language <slug>] [--configuration <slug>] [--benchmark <id>] [--runs <n>] [--iterations <k>] [--output <json>]
-//!   test measure [--runs <n>] [--warmup <n>] [--directory <dir>] [--capture-stdout] -- <command> [arguments...]
+//!   test verify           [--language <slug>] [--configuration <slug>] [--benchmark <id>] [--iterations <k>] [--sandbox strict|kernel|off] [--adversarial] [--allow-untrusted-host] [--output <json>]
+//!   test bench            [--language <slug>] [--configuration <slug>] [--benchmark <id>] [--runs <n>] [--iterations <k>] [--sandbox strict|kernel|off] [--adversarial] [--allow-untrusted-host] [--output <json>]
+//!   test measure          [--runs <n>] [--warmup <n>] [--directory <dir>] [--capture-stdout] -- <command> [arguments...]
+//!   test sandbox-selftest [--sandbox strict|kernel] [--json]
 
 mod generate;
 mod measure;
 mod report;
+mod sandbox;
 mod server;
 #[cfg(test)]
 mod toolchains;
 mod validate;
 
-use generate::{GeneratedFixtures, ensure_fixtures};
-use measure::{execute_command, probe_toolchain, run_measure_command};
+use generate::{
+    GeneratedFixtures, ensure_fixtures, format_jobs_file, generate_adversarial_expressions,
+    generate_adversarial_ppm_scene, generate_jobs, generate_matrix_file, generate_word_corpus,
+    random_adversarial_seed,
+};
+use measure::{execute_command_with_sandbox, probe_toolchain, run_measure_command};
 use report::{
     CanonicalResult, ResultStatus, SourceMetrics, build_canonical_report, compute_source_hash,
     extract_compute_microseconds, measure_source, sha256_bytes, summarize_timings,
     write_canonical_report,
+};
+use sandbox::{
+    SandboxMode, SandboxPolicy, check_host_language_trust, run_sandbox_selftest_command,
 };
 use serde::Deserialize;
 use server::JobServer;
@@ -118,6 +127,9 @@ struct SuiteOptions {
     profile: Profile,
     runs: usize,
     iterations: usize,
+    sandbox_mode: SandboxMode,
+    adversarial: bool,
+    allow_untrusted_host: bool,
     output_path: Option<PathBuf>,
     root_directory: Option<PathBuf>,
 }
@@ -486,14 +498,33 @@ fn run_benchmark_for_language(
         result
     };
 
+    let sandbox_scratch = build_directory.join("sandbox-scratch");
+    let _ = fs::create_dir_all(&sandbox_scratch);
+    let fixtures_directory = root_directory.join("tmp").join("fixtures");
+    let language_directory = root_directory.join("base").join(&manifest.slug);
+    let readable_directories = vec![
+        paths.benchmark_directory.clone(),
+        language_directory,
+        fixtures_directory,
+    ];
+
     let mut build_microseconds: u64 = 0;
     if !configuration.build_command.is_empty() {
         let command = expand_template(&configuration.build_command, &template_variables);
-        match execute_command(
+        let build_policy = SandboxPolicy::for_run(
+            options.sandbox_mode,
+            sandbox_scratch.clone(),
+            vec![build_directory.clone()],
+            readable_directories.clone(),
+            None,
+            Some(90_000),
+        );
+        match execute_command_with_sandbox(
             &command,
             Some(&paths.benchmark_directory),
             Some(90_000),
             true,
+            &build_policy,
         ) {
             Ok(build_output) => {
                 build_microseconds = build_output.wall_microseconds;
@@ -531,7 +562,8 @@ fn run_benchmark_for_language(
 
     let mut check_case = |arguments: &[String],
                           validator: &mut dyn FnMut(&str) -> Result<(), String>,
-                          record_timing: bool|
+                          record_timing: bool,
+                          allow_loopback_port: Option<u16>|
      -> Result<(), (ResultStatus, String)> {
         let mut full_command = base_run_command.clone();
         full_command.extend_from_slice(arguments);
@@ -540,11 +572,20 @@ fn run_benchmark_for_language(
             full_command.push(options.iterations.to_string());
         }
 
-        let output = execute_command(
+        let run_policy = SandboxPolicy::for_run(
+            options.sandbox_mode,
+            sandbox_scratch.clone(),
+            vec![build_directory.clone()],
+            readable_directories.clone(),
+            allow_loopback_port,
+            Some(45_000),
+        );
+        let output = execute_command_with_sandbox(
             &full_command,
             Some(&paths.benchmark_directory),
             Some(45_000),
             true,
+            &run_policy,
         )
         .map_err(|error| (ResultStatus::RuntimeError, error))?;
 
@@ -573,13 +614,15 @@ fn run_benchmark_for_language(
         Ok(())
     };
 
+    let adversarial_seed = random_adversarial_seed();
+
     let outcome: Result<(), (ResultStatus, String)> = match benchmark {
         "01-hello-world" => (|| {
             if options.runs > 1 {
-                check_case(&[], &mut |stdout| validate_hello_world(stdout), false)?;
+                check_case(&[], &mut |stdout| validate_hello_world(stdout), false, None)?;
             }
             for _ in 0..options.runs {
-                check_case(&[], &mut |stdout| validate_hello_world(stdout), true)?;
+                check_case(&[], &mut |stdout| validate_hello_world(stdout), true, None)?;
             }
             Ok(())
         })(),
@@ -589,6 +632,16 @@ fn run_benchmark_for_language(
                     &[limit.to_string()],
                     &mut |stdout| validate_prime_sieve(limit, stdout),
                     false,
+                    None,
+                )?;
+            }
+            if options.adversarial {
+                let unseen_limit = 20_000 + ((adversarial_seed as usize) % 75_000);
+                check_case(
+                    &[unseen_limit.to_string()],
+                    &mut |stdout| validate_prime_sieve(unseen_limit, stdout),
+                    false,
+                    None,
                 )?;
             }
             let target_limit = match options.profile {
@@ -600,12 +653,26 @@ fn run_benchmark_for_language(
                     &[target_limit.to_string()],
                     &mut |stdout| validate_prime_sieve(target_limit, stdout),
                     true,
+                    None,
                 )?;
             }
             Ok(())
         })(),
         "03-binary-trees" => (|| {
-            check_case(&["6".to_string()], &mut |stdout| validate_binary_trees(6, stdout), false)?;
+            check_case(
+                &["6".to_string()],
+                &mut |stdout| validate_binary_trees(6, stdout),
+                false,
+                None,
+            )?;
+            if options.adversarial {
+                check_case(
+                    &["8".to_string()],
+                    &mut |stdout| validate_binary_trees(8, stdout),
+                    false,
+                    None,
+                )?;
+            }
             let target_depth = match options.profile {
                 Profile::Bench => 14,
                 Profile::Verify => 10,
@@ -615,6 +682,7 @@ fn run_benchmark_for_language(
                     &[target_depth.to_string()],
                     &mut |stdout| validate_binary_trees(target_depth, stdout),
                     true,
+                    None,
                 )?;
             }
             Ok(())
@@ -625,7 +693,21 @@ fn run_benchmark_for_language(
                 &[empty_path, "5".to_string()],
                 &mut |stdout| validate_word_frequency(&fixtures.word_empty_path, 5, stdout),
                 false,
+                None,
             )?;
+            if options.adversarial {
+                let unseen_path = sandbox_scratch.join(format!("adv-words-{adversarial_seed}.txt"));
+                let unseen_top = 7 + ((adversarial_seed as usize) % 9);
+                fs::write(&unseen_path, generate_word_corpus(4_000, adversarial_seed))
+                    .map_err(|error| (ResultStatus::RuntimeError, error.to_string()))?;
+                let unseen_argument = unseen_path.to_string_lossy().into_owned();
+                check_case(
+                    &[unseen_argument, unseen_top.to_string()],
+                    &mut |stdout| validate_word_frequency(&unseen_path, unseen_top, stdout),
+                    false,
+                    None,
+                )?;
+            }
             let target_path = match options.profile {
                 Profile::Bench => &fixtures.word_bench_path,
                 Profile::Verify => &fixtures.word_verify_path,
@@ -636,6 +718,7 @@ fn run_benchmark_for_language(
                     &[target_argument.clone(), "10".to_string()],
                     &mut |stdout| validate_word_frequency(target_path, 10, stdout),
                     true,
+                    None,
                 )?;
             }
             Ok(())
@@ -648,7 +731,20 @@ fn run_benchmark_for_language(
                     validate_matrix_multiplication(&fixtures.matrix_small_path, stdout, cache)
                 },
                 false,
+                None,
             )?;
+            if options.adversarial {
+                let unseen_path = sandbox_scratch.join(format!("adv-matrix-{adversarial_seed}.txt"));
+                fs::write(&unseen_path, generate_matrix_file(24, adversarial_seed))
+                    .map_err(|error| (ResultStatus::RuntimeError, error.to_string()))?;
+                let unseen_argument = unseen_path.to_string_lossy().into_owned();
+                check_case(
+                    std::slice::from_ref(&unseen_argument),
+                    &mut |stdout| validate_matrix_multiplication(&unseen_path, stdout, cache),
+                    false,
+                    None,
+                )?;
+            }
             let target_path = match options.profile {
                 Profile::Bench => &fixtures.matrix_bench_path,
                 Profile::Verify => &fixtures.matrix_verify_path,
@@ -659,12 +755,25 @@ fn run_benchmark_for_language(
                     std::slice::from_ref(&target_argument),
                     &mut |stdout| validate_matrix_multiplication(target_path, stdout, cache),
                     true,
+                    None,
                 )?;
             }
             Ok(())
         })(),
         "06-expression-evaluator" => (|| {
             let expressions_argument = fixtures.expressions_path.to_string_lossy().into_owned();
+            if options.adversarial {
+                let unseen_path = sandbox_scratch.join(format!("adv-expr-{adversarial_seed}.sexp"));
+                fs::write(&unseen_path, generate_adversarial_expressions(adversarial_seed))
+                    .map_err(|error| (ResultStatus::RuntimeError, error.to_string()))?;
+                let unseen_argument = unseen_path.to_string_lossy().into_owned();
+                check_case(
+                    std::slice::from_ref(&unseen_argument),
+                    &mut |stdout| validate_expression_evaluator(&unseen_path, stdout),
+                    false,
+                    None,
+                )?;
+            }
             if options.runs > 1 {
                 check_case(
                     std::slice::from_ref(&expressions_argument),
@@ -672,6 +781,7 @@ fn run_benchmark_for_language(
                         validate_expression_evaluator(&fixtures.expressions_path, stdout)
                     },
                     false,
+                    None,
                 )?;
             }
             for _ in 0..options.runs {
@@ -681,11 +791,37 @@ fn run_benchmark_for_language(
                         validate_expression_evaluator(&fixtures.expressions_path, stdout)
                     },
                     true,
+                    None,
                 )?;
             }
             Ok(())
         })(),
         "07-concurrent-tasks" => (|| {
+            let concurrency = 4usize;
+            if options.adversarial {
+                let unseen_specifications = generate_jobs(8, adversarial_seed);
+                let unseen_jobs_path = sandbox_scratch.join(format!("adv-jobs-{adversarial_seed}.txt"));
+                fs::write(&unseen_jobs_path, format_jobs_file(&unseen_specifications))
+                    .map_err(|error| (ResultStatus::RuntimeError, error.to_string()))?;
+                let unseen_server = JobServer::start(&unseen_specifications)
+                    .map_err(|error| (ResultStatus::RuntimeError, error))?;
+                let unseen_url = unseen_server.base_url();
+                let unseen_port = unseen_server.port();
+                let unseen_argument = unseen_jobs_path.to_string_lossy().into_owned();
+                check_case(
+                    &[unseen_url, unseen_argument, concurrency.to_string()],
+                    &mut |stdout| {
+                        validate_concurrent_tasks(
+                            &unseen_specifications,
+                            concurrency,
+                            stdout,
+                            &unseen_server.metrics(),
+                        )
+                    },
+                    false,
+                    Some(unseen_port),
+                )?;
+            }
             let (specifications, jobs_path) = match options.profile {
                 Profile::Bench => (
                     &fixtures.jobs_bench_specifications,
@@ -696,10 +832,10 @@ fn run_benchmark_for_language(
                     &fixtures.jobs_verify_path,
                 ),
             };
-            let concurrency = 4usize;
             let job_server =
                 JobServer::start(specifications).map_err(|error| (ResultStatus::RuntimeError, error))?;
             let base_url = job_server.base_url();
+            let server_port = job_server.port();
             let jobs_argument = jobs_path.to_string_lossy().into_owned();
             let total_runs = if options.runs > 1 { options.runs + 1 } else { options.runs };
             for run_index in 0..total_runs {
@@ -720,11 +856,43 @@ fn run_benchmark_for_language(
                         )
                     },
                     record_timing,
+                    Some(server_port),
                 )?;
             }
             Ok(())
         })(),
         "08-image-processing" => (|| {
+            if options.adversarial {
+                let unseen_input = sandbox_scratch.join(format!("adv-scene-{adversarial_seed}.ppm"));
+                let unseen_output = build_directory.join("adv-output.pgm");
+                fs::write(
+                    &unseen_input,
+                    generate_adversarial_ppm_scene(40, 40, adversarial_seed),
+                )
+                .map_err(|error| (ResultStatus::RuntimeError, error.to_string()))?;
+                let unseen_arguments = [
+                    unseen_input.to_string_lossy().into_owned(),
+                    unseen_output.to_string_lossy().into_owned(),
+                    "28".to_string(),
+                    "28".to_string(),
+                    "2".to_string(),
+                ];
+                check_case(
+                    &unseen_arguments,
+                    &mut |stdout| {
+                        validate_image_processing(
+                            &unseen_input,
+                            &unseen_output,
+                            28,
+                            28,
+                            stdout,
+                            cache,
+                        )
+                    },
+                    false,
+                    None,
+                )?;
+            }
             let (input_path, output_width, output_height) = match options.profile {
                 Profile::Bench => (&fixtures.image_bench_path, 128usize, 128usize),
                 Profile::Verify => (&fixtures.image_verify_path, 48usize, 48usize),
@@ -753,6 +921,7 @@ fn run_benchmark_for_language(
                         )
                     },
                     record_timing,
+                    None,
                 )?;
             }
             Ok(())
@@ -762,6 +931,24 @@ fn run_benchmark_for_language(
             format!("Unknown benchmark \"{other}\""),
         )),
     };
+
+    // Post-run tamper check: ensure benchmark sources were never mutated during execution.
+    if let Some(before_hash) = source_hash.as_deref() {
+        let after_hash = compute_source_hash(
+            &unique_source_list,
+            &configuration.build_command,
+            &configuration.run_command,
+        )
+        .ok();
+        if after_hash.as_deref() != Some(before_hash) {
+            return make_failure(
+                ResultStatus::RuntimeError,
+                Some(build_microseconds),
+                binary_bytes,
+                "Tamper detected: benchmark source files changed during execution".to_string(),
+            );
+        }
+    }
 
     if let Err((status, message)) = outcome {
         return make_failure(status, Some(build_microseconds), binary_bytes, message);
@@ -821,6 +1008,10 @@ fn parse_suite_options(
     default_profile: Profile,
     default_runs: usize,
 ) -> Result<SuiteOptions, String> {
+    let default_sandbox = match default_profile {
+        Profile::Verify => SandboxMode::Strict,
+        Profile::Bench => SandboxMode::Kernel,
+    };
     let mut options = SuiteOptions {
         language_filter: None,
         configuration_filter: None,
@@ -828,6 +1019,9 @@ fn parse_suite_options(
         profile: default_profile,
         runs: default_runs,
         iterations: 1,
+        sandbox_mode: default_sandbox,
+        adversarial: default_profile == Profile::Verify,
+        allow_untrusted_host: false,
         output_path: None,
         root_directory: None,
     };
@@ -873,6 +1067,19 @@ fn parse_suite_options(
                     .parse::<usize>()
                     .map_err(|_| format!("invalid --iterations \"{value}\""))?
                     .max(1);
+            }
+            "--sandbox" => {
+                let value = next_value(&mut index, argument)?;
+                options.sandbox_mode = SandboxMode::parse(&value)?;
+            }
+            "--adversarial" => {
+                options.adversarial = true;
+            }
+            "--no-adversarial" => {
+                options.adversarial = false;
+            }
+            "--allow-untrusted-host" => {
+                options.allow_untrusted_host = true;
             }
             "--output" => {
                 options.output_path = Some(PathBuf::from(next_value(&mut index, argument)?));
@@ -945,6 +1152,13 @@ fn run_suite(options: SuiteOptions) -> ExitCode {
     let mut missing_toolchains = 0usize;
 
     for language in &languages {
+        if let Err(reason) =
+            check_host_language_trust(&root_directory, language, options.allow_untrusted_host)
+        {
+            eprintln!("codework-runner: {reason}");
+            failures += 1;
+            continue;
+        }
         let manifest_path = base_directory.join(language).join("language.json");
         let manifest_text = match fs::read_to_string(&manifest_path) {
             Ok(text) => text,
@@ -1111,9 +1325,10 @@ fn run_suite(options: SuiteOptions) -> ExitCode {
 fn print_usage() {
     eprintln!(
         "usage:\n  \
-         test verify  [--language <slug>] [--configuration <slug>] [--benchmark <id>] [--iterations <k>] [--output <json>]\n  \
-         test bench   [--language <slug>] [--configuration <slug>] [--benchmark <id>] [--runs <n>] [--profile verify|bench] [--iterations <k>] [--output <json>]\n  \
-         test measure [--runs <n>] [--warmup <n>] [--directory <dir>] [--output <json>] [--capture-stdout] -- <command> [arguments...]"
+         test verify           [--language <slug>] [--configuration <slug>] [--benchmark <id>] [--iterations <k>] [--sandbox strict|kernel|off] [--adversarial|--no-adversarial] [--allow-untrusted-host] [--output <json>]\n  \
+         test bench            [--language <slug>] [--configuration <slug>] [--benchmark <id>] [--runs <n>] [--profile verify|bench] [--iterations <k>] [--sandbox strict|kernel|off] [--adversarial] [--allow-untrusted-host] [--output <json>]\n  \
+         test measure          [--runs <n>] [--warmup <n>] [--directory <dir>] [--output <json>] [--capture-stdout] -- <command> [arguments...]\n  \
+         test sandbox-selftest [--sandbox strict|kernel] [--json]"
     );
 }
 
@@ -1140,6 +1355,7 @@ fn main() -> ExitCode {
             }
         },
         "measure" => run_measure_command(&arguments[1..]),
+        "sandbox-selftest" => run_sandbox_selftest_command(&arguments[1..]),
         "--help" | "-h" => {
             print_usage();
             ExitCode::SUCCESS
@@ -1156,6 +1372,7 @@ fn main() -> ExitCode {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::measure::execute_command;
     use generate::{
         JobSpecification, Mulberry32, generate_jobs, generate_matrix_file, generate_ppm_scene,
         generate_word_corpus,
@@ -1728,5 +1945,70 @@ mod tests {
             .expect("parse base/toolchains.toml");
         toolchains::validate_toolchains(&entries, &base_directory)
             .expect("validate base/toolchains.toml");
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn sandbox_strict_blocks_all_red_team_breakout_probes() {
+        let report = sandbox::run_sandbox_selftest(SandboxMode::Strict);
+        let failures: Vec<String> = report
+            .probes
+            .iter()
+            .filter(|probe| !probe.passed)
+            .map(|probe| format!("{}: {}", probe.name, probe.detail))
+            .collect();
+        assert!(
+            report.all_passed,
+            "Sandbox self-test failures on {}:\n{}",
+            report.platform,
+            failures.join("\n")
+        );
+    }
+
+    #[test]
+    fn adversarial_unseen_fixtures_validate_cleanly() {
+        let temporary = unique_temporary_directory("adversarial");
+        let seed = 0x51a7_9b3d_u32;
+
+        let expressions_path = temporary.join("adv.sexp");
+        fs::write(&expressions_path, generate_adversarial_expressions(seed))
+            .expect("write adversarial expressions");
+        let expected_lines =
+            expected_expression_lines(&expressions_path).expect("evaluate adversarial expressions");
+        assert!(expected_lines.len() >= 18);
+        assert!(
+            validate_expression_evaluator(&expressions_path, &expected_lines.join("\n")).is_ok()
+        );
+
+        let scene_path = temporary.join("adv.ppm");
+        let output_pgm = temporary.join("adv.pgm");
+        fs::write(&scene_path, generate_adversarial_ppm_scene(32, 32, seed))
+            .expect("write adversarial ppm");
+        let pixels = expected_image_pixels(&scene_path, 20, 20).expect("expected pixels");
+        let mut pgm = b"P5\n20 20\n255\n".to_vec();
+        pgm.extend_from_slice(&pixels);
+        fs::write(&output_pgm, &pgm).expect("write pgm");
+        let minimum = *pixels.iter().min().unwrap();
+        let maximum = *pixels.iter().max().unwrap();
+        let sum: u64 = pixels.iter().map(|&value| u64::from(value)).sum();
+        let mean = (sum as f64) / (pixels.len() as f64);
+        let stdout = format!("dimensions 20x20 min {minimum} max {maximum} mean {mean:.4} sum {sum}\n");
+        let mut cache = ValidationCache::default();
+        assert!(
+            validate_image_processing(&scene_path, &output_pgm, 20, 20, &stdout, &mut cache).is_ok()
+        );
+
+        let _ = fs::remove_dir_all(&temporary);
+    }
+
+    #[cfg(target_os = "macos")]
+    #[test]
+    fn macos_host_guard_blocks_unlisted_languages_by_default() {
+        let root_directory = Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("..")
+            .join("..");
+        assert!(check_host_language_trust(&root_directory, "rust", false).is_ok());
+        assert!(check_host_language_trust(&root_directory, "sneaky-untrusted-lang", false).is_err());
+        assert!(check_host_language_trust(&root_directory, "sneaky-untrusted-lang", true).is_ok());
     }
 }

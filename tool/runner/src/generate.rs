@@ -361,3 +361,104 @@ pub fn ensure_fixtures(root_directory: &Path) -> Result<GeneratedFixtures, Strin
         image_bench_path,
     })
 }
+
+/// Cryptographically-seeded random u32 from `/dev/urandom` (with time+PID fallback)
+/// used to generate unseen adversarial inputs that defeat hardcoded benchmark answers.
+pub fn random_adversarial_seed() -> u32 {
+    use std::io::Read;
+    let mut bytes = [0u8; 4];
+    if let Ok(mut file) = fs::File::open("/dev/urandom")
+        && file.read_exact(&mut bytes).is_ok()
+    {
+        return u32::from_le_bytes(bytes) | 1;
+    }
+    let nanos = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .unwrap_or_default()
+        .as_nanos();
+    ((nanos as u32) ^ (std::process::id().wrapping_mul(0x9e37_79b9))) | 1
+}
+
+/// Generates a fresh, unseen S-expression suite combining randomized arithmetic,
+/// nested `let` shadowing, `call` builtins, and structured error cases.
+pub fn generate_adversarial_expressions(seed: u32) -> String {
+    let mut random = Mulberry32::new(seed);
+    let mut pick = |low: i64, high: i64| -> i64 {
+        let span = (high - low + 1) as f64;
+        low + (random.next_f64() * span).floor() as i64
+    };
+    let a = pick(3, 47);
+    let b = pick(5, 59);
+    let c = pick(2, 19);
+    let d = pick(11, 83);
+    let e = pick(-25, -3);
+    let f = pick(4, 17);
+    let g = pick(2, 9);
+    let lo = pick(-15, -2);
+    let hi = pick(4, 22);
+    let probe = pick(-40, 40);
+
+    format!(
+        "# Adversarial randomized S-expression suite (seed {seed})\n\
+         {a}\n\
+         (neg {b})\n\
+         (+ {a} {b})\n\
+         (- {d} {a})\n\
+         (* {c} {f})\n\
+         (/ {d} {c})\n\
+         (+ (* {c} {f}) (- {d} {a}))\n\
+         (let x {a} (+ x {b}))\n\
+         (let x {c} (let y (* x {g}) (+ x y)))\n\
+         (let x {d} (+ (let x {c} (* x {f})) x))\n\
+         (call abs (neg {e}))\n\
+         (call min {d} {a})\n\
+         (call max {e} {lo})\n\
+         (call pow {g} 4)\n\
+         (call clamp {probe} {lo} {hi})\n\
+         (/ {a} (- {c} {c}))\n\
+         (+ unknown_adversarial_var {a})\n\
+         (call unknown_fn {a} {b})\n\
+         (+ {a} {b} {c})\n\
+         (let 999 {a} {b})\n"
+    )
+}
+
+/// Generates a randomized P6 PPM image scene whose circle center, radius, and
+/// color gradients depend on `seed`, preventing hardcoded output checksums.
+pub fn generate_adversarial_ppm_scene(width: usize, height: usize, seed: u32) -> Vec<u8> {
+    let mut random = Mulberry32::new(seed);
+    let header = format!("P6\n{width} {height}\n255\n");
+    let mut bytes = Vec::with_capacity(header.len() + width * height * 3);
+    bytes.extend_from_slice(header.as_bytes());
+
+    let width_f64 = width as f64;
+    let height_f64 = height as f64;
+    let center_x = width_f64 * (0.25 + random.next_f64() * 0.5);
+    let center_y = height_f64 * (0.25 + random.next_f64() * 0.5);
+    let radius = width_f64.min(height_f64) * (0.18 + random.next_f64() * 0.22);
+    let red_base = (20.0 + random.next_f64() * 80.0) as i32;
+    let green_base = (30.0 + random.next_f64() * 90.0) as i32;
+    let blue_base = (40.0 + random.next_f64() * 140.0) as i32;
+    let phase = random.next_f64() * PI * 2.0;
+
+    for y in 0..height {
+        let y_f64 = y as f64;
+        for x in 0..width {
+            let x_f64 = x as f64;
+            let distance = (x_f64 - center_x).hypot(y_f64 - center_y);
+            let wave = (((x_f64 / width_f64) * PI * 4.0 + phase).sin() * 45.0) as i32;
+            let mut red = red_base + ((x * 130) / width.max(1)) as i32 + wave;
+            let mut green = green_base + ((y * 120) / height.max(1)) as i32 - wave / 2;
+            let mut blue = blue_base;
+            if distance < radius {
+                red = 235 - ((distance as i32) * 2);
+                green = 90 + (wave.abs());
+                blue = 210;
+            }
+            bytes.push(red.clamp(0, 255) as u8);
+            bytes.push(green.clamp(0, 255) as u8);
+            bytes.push(blue.clamp(0, 255) as u8);
+        }
+    }
+    bytes
+}

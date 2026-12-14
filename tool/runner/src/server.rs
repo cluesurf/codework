@@ -116,6 +116,10 @@ impl JobServer {
         format!("http://127.0.0.1:{}", self.address.port())
     }
 
+    pub fn port(&self) -> u16 {
+        self.address.port()
+    }
+
     pub fn metrics(&self) -> ServerMetrics {
         let hits = self
             .state

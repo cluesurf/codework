@@ -1,10 +1,12 @@
-//! Low-overhead POSIX `fork` + `execvp` + `wait4` measurement kernel.
+//! Low-overhead POSIX `fork` + `execve` + `wait4` measurement kernel.
 //!
 //! Times wall clock via `CLOCK_MONOTONIC_RAW`, collects kernel `rusage`
 //! (user/system time, peak RSS, context switches, page faults), drains
-//! stdout/stderr concurrently without pipe deadlocks, and enforces
-//! optional wall-clock timeouts via `SIGKILL`.
+//! stdout/stderr concurrently with a hard byte cap, isolates every child into
+//! its own process group (`setpgid` + `kill(-pid, SIGKILL)`), enforces kernel
+//! `setrlimit` caps, and delegates OS sandboxing to `sandbox.rs`.
 
+use crate::sandbox::{self, ResourceLimits, SandboxPolicy};
 use serde::Serialize;
 #[cfg(unix)]
 use std::ffi::CString;
@@ -99,6 +101,9 @@ impl WatchdogGuard {
             if !*finished {
                 timed_out.store(true, Ordering::SeqCst);
                 unsafe {
+                    // Kill the entire process group first so forked grandchildren
+                    // cannot outlive the timed-out benchmark, then fallback to pid.
+                    libc::kill(-process_id, libc::SIGKILL);
                     libc::kill(process_id, libc::SIGKILL);
                 }
             }
@@ -171,11 +176,74 @@ fn maximum_rss_to_kilobytes(raw: libc::c_long) -> i64 {
 }
 
 #[cfg(unix)]
-fn read_descriptor_to_string(descriptor: libc::c_int) -> String {
+fn read_descriptor_to_string_capped(descriptor: libc::c_int, maximum_bytes: usize) -> String {
     let mut file = unsafe { fs::File::from_raw_fd(descriptor) };
     let mut bytes = Vec::new();
-    let _ = file.read_to_end(&mut bytes);
-    String::from_utf8_lossy(&bytes).into_owned()
+    let mut chunk = [0u8; 8192];
+    let mut truncated = false;
+    loop {
+        match file.read(&mut chunk) {
+            Ok(0) => break,
+            Ok(count) => {
+                if bytes.len() < maximum_bytes {
+                    let keep = (maximum_bytes - bytes.len()).min(count);
+                    bytes.extend_from_slice(&chunk[..keep]);
+                    if keep < count {
+                        truncated = true;
+                    }
+                } else {
+                    truncated = true;
+                }
+            }
+            Err(error) if error.kind() == std::io::ErrorKind::Interrupted => continue,
+            Err(_) => break,
+        }
+    }
+    let mut text = String::from_utf8_lossy(&bytes).into_owned();
+    if truncated {
+        text.push_str("\n[codework-runner: output truncated at cap]");
+    }
+    text
+}
+
+#[cfg(unix)]
+unsafe fn apply_child_rlimits(limits: &ResourceLimits) {
+    if limits.disable_core_dumps {
+        let zero = libc::rlimit {
+            rlim_cur: 0,
+            rlim_max: 0,
+        };
+        let _ = unsafe { libc::setrlimit(libc::RLIMIT_CORE, &zero) };
+    }
+    if limits.file_size_limit_bytes > 0 {
+        let fsize = libc::rlimit {
+            rlim_cur: limits.file_size_limit_bytes as libc::rlim_t,
+            rlim_max: limits.file_size_limit_bytes as libc::rlim_t,
+        };
+        let _ = unsafe { libc::setrlimit(libc::RLIMIT_FSIZE, &fsize) };
+    }
+    if limits.open_files_limit > 0 {
+        // Respect existing hard limit so setrlimit never fails with EPERM.
+        let mut current = libc::rlimit {
+            rlim_cur: 0,
+            rlim_max: 0,
+        };
+        if unsafe { libc::getrlimit(libc::RLIMIT_NOFILE, &mut current) } == 0 {
+            let target = (limits.open_files_limit as libc::rlim_t).min(current.rlim_max);
+            let nofile = libc::rlimit {
+                rlim_cur: target,
+                rlim_max: target,
+            };
+            let _ = unsafe { libc::setrlimit(libc::RLIMIT_NOFILE, &nofile) };
+        }
+    }
+    if let Some(cpu_seconds) = limits.cpu_seconds_limit {
+        let cpu = libc::rlimit {
+            rlim_cur: cpu_seconds as libc::rlim_t,
+            rlim_max: cpu_seconds as libc::rlim_t,
+        };
+        let _ = unsafe { libc::setrlimit(libc::RLIMIT_CPU, &cpu) };
+    }
 }
 
 #[cfg(unix)]
@@ -185,19 +253,53 @@ pub fn execute_command(
     timeout_milliseconds: Option<u64>,
     capture_output: bool,
 ) -> Result<ExecutionOutput, String> {
+    let policy = SandboxPolicy::off(std::env::temp_dir());
+    execute_command_with_sandbox(
+        command,
+        working_directory,
+        timeout_milliseconds,
+        capture_output,
+        &policy,
+    )
+}
+
+#[cfg(unix)]
+pub fn execute_command_with_sandbox(
+    command: &[String],
+    working_directory: Option<&Path>,
+    timeout_milliseconds: Option<u64>,
+    capture_output: bool,
+    policy: &SandboxPolicy,
+) -> Result<ExecutionOutput, String> {
     if command.is_empty() {
         return Err("empty command".to_string());
     }
 
-    let program = CString::new(command[0].as_str())
-        .map_err(|_| "invalid program string containing NUL".to_string())?;
-    let arguments: Vec<CString> = command
+    #[cfg_attr(not(target_os = "linux"), allow(unused_mut))]
+    let mut prepared = sandbox::prepare_execution(command, working_directory, policy)?;
+
+    let program = CString::new(prepared.executable_path.to_string_lossy().as_ref())
+        .map_err(|_| "invalid executable path containing NUL".to_string())?;
+    let arguments: Vec<CString> = prepared
+        .arguments
         .iter()
         .map(|part| {
             CString::new(part.as_str())
                 .map_err(|_| "invalid argument string containing NUL".to_string())
         })
         .collect::<Result<_, _>>()?;
+    let environment_cstrings: Option<Vec<CString>> = match &prepared.environment {
+        Some(entries) => Some(
+            entries
+                .iter()
+                .map(|entry| {
+                    CString::new(entry.as_str())
+                        .map_err(|_| "invalid environment string containing NUL".to_string())
+                })
+                .collect::<Result<Vec<_>, _>>()?,
+        ),
+        None => None,
+    };
     let directory_cstr = match working_directory {
         Some(path) => Some(
             CString::new(path.to_string_lossy().as_ref())
@@ -205,6 +307,11 @@ pub fn execute_command(
         ),
         None => None,
     };
+
+    #[cfg(all(target_os = "linux", any(target_arch = "x86_64", target_arch = "aarch64")))]
+    let seccomp_filters: Option<Vec<sandbox::SockFilter>> = prepared
+        .apply_linux_seccomp_in_child
+        .then(sandbox::build_linux_seccomp_program);
 
     let mut stdout_pipe = [-1 as libc::c_int; 2];
     let mut stderr_pipe = [-1 as libc::c_int; 2];
@@ -225,6 +332,17 @@ pub fn execute_command(
         arguments.iter().map(|value| value.as_ptr()).collect();
     argument_pointers.push(std::ptr::null());
 
+    let environment_pointers: Option<Vec<*const libc::c_char>> =
+        environment_cstrings.as_ref().map(|entries| {
+            let mut pointers: Vec<*const libc::c_char> =
+                entries.iter().map(|value| value.as_ptr()).collect();
+            pointers.push(std::ptr::null());
+            pointers
+        });
+
+    let resource_limits = prepared.resource_limits;
+    let maximum_output_bytes = prepared.maximum_output_bytes;
+
     let start_nanoseconds = monotonic_raw_nanoseconds();
     let process_id = unsafe { libc::fork() };
     if process_id < 0 {
@@ -240,7 +358,15 @@ pub fn execute_command(
     }
 
     if process_id == 0 {
-        // Strictly async-signal-safe calls only between fork() and execvp().
+        // Strictly async-signal-safe calls only between fork() and execve().
+        unsafe {
+            let _ = libc::setpgid(0, 0);
+        }
+        if let Some(limits) = resource_limits.as_ref() {
+            unsafe {
+                apply_child_rlimits(limits);
+            }
+        }
         if let Some(directory) = directory_cstr.as_ref() {
             let _ = unsafe { libc::chdir(directory.as_ptr()) };
         }
@@ -270,9 +396,38 @@ pub fn execute_command(
                 }
             }
         }
+        #[cfg(all(target_os = "linux", any(target_arch = "x86_64", target_arch = "aarch64")))]
+        if let Some(filters) = seccomp_filters.as_ref() {
+            if !unsafe { sandbox::apply_linux_seccomp_in_child(filters) } {
+                unsafe {
+                    libc::_exit(126);
+                }
+            }
+        }
         unsafe {
-            libc::execvp(program.as_ptr(), argument_pointers.as_ptr());
+            if let Some(env_pointers) = environment_pointers.as_ref() {
+                libc::execve(
+                    program.as_ptr(),
+                    argument_pointers.as_ptr(),
+                    env_pointers.as_ptr(),
+                );
+            } else {
+                libc::execv(program.as_ptr(), argument_pointers.as_ptr());
+            }
             libc::_exit(127);
+        }
+    }
+
+    // Put child into its own process group from parent too to prevent race.
+    unsafe {
+        let _ = libc::setpgid(process_id, process_id);
+    }
+
+    // Close parent's copy of the bwrap seccomp pipe so child receives clean EOF.
+    #[cfg(target_os = "linux")]
+    if let Some(descriptor) = prepared.seccomp_pipe_read_descriptor.take() {
+        unsafe {
+            libc::close(descriptor);
         }
     }
 
@@ -286,8 +441,11 @@ pub fn execute_command(
             libc::close(stderr_pipe[1]);
         }
         let stderr_descriptor = stderr_pipe[0];
-        let stderr_reader = thread::spawn(move || read_descriptor_to_string(stderr_descriptor));
-        let stdout_text = read_descriptor_to_string(stdout_pipe[0]);
+        let stderr_cap = maximum_output_bytes;
+        let stderr_reader = thread::spawn(move || {
+            read_descriptor_to_string_capped(stderr_descriptor, stderr_cap)
+        });
+        let stdout_text = read_descriptor_to_string_capped(stdout_pipe[0], maximum_output_bytes);
         let stderr_text = stderr_reader.join().unwrap_or_default();
         (stdout_text, stderr_text)
     } else {
@@ -305,10 +463,19 @@ pub fn execute_command(
             continue;
         }
         drop(watchdog);
+        unsafe {
+            libc::kill(-process_id, libc::SIGKILL);
+        }
         return Err("wait4() failed".to_string());
     }
     let end_nanoseconds = monotonic_raw_nanoseconds();
     drop(watchdog);
+
+    // Final process-group sweep: kill any detached grandchildren spawned by the child.
+    unsafe {
+        libc::kill(-process_id, libc::SIGKILL);
+    }
+    drop(prepared);
 
     let timed_out = timed_out_flag.load(Ordering::SeqCst);
     let exit_code = if timed_out {
@@ -351,6 +518,17 @@ pub fn execute_command(
         stdout,
         stderr: final_stderr,
     })
+}
+
+#[cfg(not(unix))]
+pub fn execute_command_with_sandbox(
+    command: &[String],
+    working_directory: Option<&Path>,
+    timeout_milliseconds: Option<u64>,
+    capture_output: bool,
+    _policy: &SandboxPolicy,
+) -> Result<ExecutionOutput, String> {
+    execute_command(command, working_directory, timeout_milliseconds, capture_output)
 }
 
 #[cfg(not(unix))]
