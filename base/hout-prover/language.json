@@ -1,0 +1,28 @@
+{
+  "slug": "hout-prover",
+  "name": "Hout",
+  "category": "standard",
+  "tags": [
+    "functional",
+    "garbage_collected",
+    "aot",
+    "external_dependencies"
+  ],
+  "entry": "Test.hs",
+  "codeEntry": "Code.hs",
+  "testEntry": "Test.hs",
+  "versionCommand": [
+    "ghc",
+    "--version"
+  ],
+  "buildCommand": [
+    "ghc",
+    "-O2",
+    "{source}",
+    "-o",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

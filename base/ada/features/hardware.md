@@ -16,6 +16,13 @@ Compute worst-case call stack depth statically for safety-critical embedded targ
 
 Specify big-endian or little-endian byte ordering directly on integer or struct layouts.
 
+## Inline assembly
+
+- Feature slug: `inline-assembly`
+- Support: built in
+
+Embed target instructions with explicit inputs and outputs.
+
 ## Interrupt handler conventions
 
 - Feature slug: `interrupt-handler-conventions`

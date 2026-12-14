@@ -1,0 +1,17 @@
+# A+ Functions
+
+Call protocols closures parameter passing and evaluation order.
+
+## Call by value
+
+- Feature slug: `call-by-value`
+- Support: built in
+
+Evaluate an argument and pass its value.
+
+## Higher order functions
+
+- Feature slug: `higher-order-functions`
+- Support: built in
+
+Accept or return functions.

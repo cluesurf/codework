@@ -1,0 +1,60 @@
+# Anders Verification
+
+Contracts dependent proofs totality and model checking.
+
+## Cubical paths
+
+- Feature slug: `cubical-paths`
+- Support: built in
+- Reference: https://agda.readthedocs.io/en/stable/language/cubical.html
+
+Represent equalities using terms varying over an interval.
+
+## Higher inductive types
+
+- Feature slug: `higher-inductive-types`
+- Support: built in
+
+Specify constructors for paths as well as points.
+
+## Definitional equality
+
+- Feature slug: `definitional-equality`
+- Support: built in
+
+Treat terms related by computation as equal during checking.
+
+## Dependent functions
+
+- Feature slug: `dependent-functions`
+- Support: built in
+
+Let the result type mention an argument value.
+
+## Dependent pairs
+
+- Feature slug: `dependent-pairs`
+- Support: built in
+
+Let the second component type depend on the first value.
+
+## Equality transport
+
+- Feature slug: `equality-transport`
+- Support: built in
+
+Move a proof or value across proven equality.
+
+## Typed holes
+
+- Feature slug: `typed-holes`
+- Support: built in
+
+Report a missing term with its expected type and context.
+
+## Universe polymorphism
+
+- Feature slug: `universe-polymorphism`
+- Support: built in
+
+Abstract a definition over type universe levels.

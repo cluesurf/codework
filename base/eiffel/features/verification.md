@@ -16,6 +16,13 @@ Combine inherited obligations and guarantees across overrides.
 
 Require consistency at defined object boundaries.
 
+## Loop invariants
+
+- Feature slug: `loop-invariants`
+- Support: built in
+
+State properties preserved at each iteration boundary.
+
 ## Old values
 
 - Feature slug: `old-values`

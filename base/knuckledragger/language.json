@@ -1,0 +1,23 @@
+{
+  "slug": "knuckledragger",
+  "name": "Knuckledragger",
+  "category": "standard",
+  "tags": [
+    "single_threaded",
+    "garbage_collected",
+    "interpreted",
+    "external_dependencies"
+  ],
+  "entry": "test.py",
+  "codeEntry": "code.py",
+  "testEntry": "test.py",
+  "versionCommand": [
+    "python3",
+    "-c",
+    "import kdrag; print(kdrag.__name__)"
+  ],
+  "runCommand": [
+    "python3",
+    "{source}"
+  ]
+}

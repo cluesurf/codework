@@ -1,0 +1,27 @@
+{
+  "slug": "holyc",
+  "name": "HolyC",
+  "category": "standard",
+  "tags": [
+    "single_threaded",
+    "manual_memory",
+    "jit",
+    "unsafe"
+  ],
+  "entry": "test.hc",
+  "codeEntry": "code.hc",
+  "testEntry": "test.hc",
+  "versionCommand": [
+    "hcc",
+    "--version"
+  ],
+  "buildCommand": [
+    "hcc",
+    "-o",
+    "{artifact}",
+    "{source}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "slug": "zpl",
+  "name": "ZPL",
+  "category": "standard",
+  "tags": [
+    "multithreaded",
+    "manual_memory",
+    "aot",
+    "standard_library"
+  ],
+  "entry": "test.z",
+  "codeEntry": "code.z",
+  "testEntry": "test.z",
+  "versionCommand": [
+    "zpl",
+    "--version"
+  ],
+  "buildCommand": [
+    "zpl",
+    "-o",
+    "{artifact}",
+    "{source}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

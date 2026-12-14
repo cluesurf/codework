@@ -1,0 +1,28 @@
+{
+  "slug": "qb64",
+  "name": "QB64",
+  "category": "standard",
+  "tags": [
+    "single_threaded",
+    "manual_memory",
+    "aot",
+    "standard_library"
+  ],
+  "entry": "test.bas",
+  "codeEntry": "code.bas",
+  "testEntry": "test.bas",
+  "versionCommand": [
+    "qb64pe",
+    "-v"
+  ],
+  "buildCommand": [
+    "qb64pe",
+    "-x",
+    "{source}",
+    "-o",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

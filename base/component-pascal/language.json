@@ -1,0 +1,25 @@
+{
+  "slug": "component-pascal",
+  "name": "Component Pascal",
+  "category": "standard",
+  "tags": [
+    "single_threaded",
+    "garbage_collected",
+    "aot",
+    "standard_library"
+  ],
+  "entry": "test.cp",
+  "codeEntry": "code.cp",
+  "testEntry": "test.cp",
+  "versionCommand": [
+    "gpcp",
+    "/version"
+  ],
+  "buildCommand": [
+    "gpcp",
+    "{source}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

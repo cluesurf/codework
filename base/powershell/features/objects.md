@@ -1,0 +1,31 @@
+# PowerShell Objects
+
+Classes inheritance traits prototypes and dynamic dispatch.
+
+## Dynamic member lookup
+
+- Feature slug: `dynamic-member-lookup`
+- Support: built in
+
+Translate unresolved member syntax into a subscript operation.
+
+## Classes
+
+- Feature slug: `classes`
+- Support: built in
+
+Define a shared blueprint for instances.
+
+## Constructors
+
+- Feature slug: `constructors`
+- Support: built in
+
+Establish initial object state at creation.
+
+## Open classes
+
+- Feature slug: `open-classes`
+- Support: built in
+
+Add methods to an existing class after its definition.

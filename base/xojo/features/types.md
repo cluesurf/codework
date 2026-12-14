@@ -1,0 +1,24 @@
+# Xojo Types
+
+Static and dynamic typing inference narrowing and type computation.
+
+## Static typing
+
+- Feature slug: `static-typing`
+- Support: built in
+
+Check expression types before execution.
+
+## Dynamic typing
+
+- Feature slug: `dynamic-typing`
+- Support: workaround
+
+Determine applicable operations from values during execution.
+
+## Null safety
+
+- Feature slug: `null-safety`
+- Support: unsupported
+
+Prevent unchecked null dereferences through non-null types or explicit optionals.

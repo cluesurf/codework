@@ -1,13 +1,6 @@
-# Visual Basic .NET Numbers
+# Visual Basic Numbers
 
 Numeric types precision overflow modes arithmetic and units.
-
-## Bitwise operators
-
-- Feature slug: `bitwise-operators`
-- Support: built in
-
-Combine or transform the bits of integer operands.
 
 ## Boolean values
 
@@ -15,13 +8,6 @@ Combine or transform the bits of integer operands.
 - Support: built in
 
 Represent truth and falsity as distinct values.
-
-## Checked arithmetic
-
-- Feature slug: `checked-arithmetic`
-- Support: built in
-
-Detect overflow and signal failure.
 
 ## Decimal arithmetic
 
@@ -36,6 +22,13 @@ Compute using decimal place values.
 - Support: built in
 
 Raise a base to a power with dedicated syntax.
+
+## Fixed point types
+
+- Feature slug: `fixed-point-types`
+- Support: built in
+
+Represent quantities at a declared scale.
 
 ## Fixed width integers
 
@@ -57,17 +50,3 @@ Represent approximate values with a significand and exponent.
 - Support: built in
 
 Divide and round the quotient toward negative infinity.
-
-## Shift operators
-
-- Feature slug: `shift-operators`
-- Support: built in
-
-Move bits by a specified number of positions.
-
-## Arbitrary precision integers
-
-- Feature slug: `arbitrary-precision-integers`
-- Support: library
-
-Grow integer storage to preserve exact results.

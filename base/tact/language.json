@@ -1,0 +1,26 @@
+{
+  "slug": "tact",
+  "name": "Tact",
+  "category": "standard",
+  "tags": [
+    "single_threaded",
+    "aot",
+    "standard_library"
+  ],
+  "entry": "test.tact",
+  "codeEntry": "code.tact",
+  "testEntry": "test.tact",
+  "versionCommand": [
+    "tact",
+    "--version"
+  ],
+  "buildCommand": [
+    "tact",
+    "--config",
+    "{benchmarkDirectory}/tact.config.json"
+  ],
+  "runCommand": [
+    "tact",
+    "{source}"
+  ]
+}

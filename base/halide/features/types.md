@@ -1,0 +1,17 @@
+# Halide Types
+
+Static and dynamic typing inference narrowing and type computation.
+
+## Static typing
+
+- Feature slug: `static-typing`
+- Support: built in
+
+Check expression types before execution.
+
+## Dynamic typing
+
+- Feature slug: `dynamic-typing`
+- Support: unsupported
+
+Determine applicable operations from values during execution.

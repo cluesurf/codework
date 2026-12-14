@@ -1,0 +1,25 @@
+{
+  "slug": "amiga-e",
+  "name": "Amiga E",
+  "category": "standard",
+  "tags": [
+    "single_threaded",
+    "manual_memory",
+    "aot",
+    "standard_library"
+  ],
+  "entry": "test.e",
+  "codeEntry": "code.e",
+  "testEntry": "test.e",
+  "versionCommand": [
+    "ec",
+    "--version"
+  ],
+  "buildCommand": [
+    "ec",
+    "{source}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

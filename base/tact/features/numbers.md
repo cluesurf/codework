@@ -1,0 +1,38 @@
+# Tact Numbers
+
+Numeric types precision overflow modes arithmetic and units.
+
+## Arbitrary precision integers
+
+- Feature slug: `arbitrary-precision-integers`
+- Support: built in
+
+Grow integer storage to preserve exact results.
+
+## Bitwise operators
+
+- Feature slug: `bitwise-operators`
+- Support: built in
+
+Combine or transform the bits of integer operands.
+
+## Boolean values
+
+- Feature slug: `boolean-values`
+- Support: built in
+
+Represent truth and falsity as distinct values.
+
+## Checked arithmetic
+
+- Feature slug: `checked-arithmetic`
+- Support: built in
+
+Detect overflow and signal failure.
+
+## Fixed width integers
+
+- Feature slug: `fixed-width-integers`
+- Support: built in
+
+Choose an integer type with a fixed representation width.

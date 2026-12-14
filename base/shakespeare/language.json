@@ -1,0 +1,28 @@
+{
+  "slug": "shakespeare",
+  "name": "Shakespeare",
+  "category": "standard",
+  "tags": [
+    "single_threaded",
+    "manual_memory",
+    "aot"
+  ],
+  "entry": "test.spl",
+  "codeEntry": "code.spl",
+  "testEntry": "test.spl",
+  "versionCommand": [
+    "spl2c",
+    "--version"
+  ],
+  "buildCommand": [
+    "sh",
+    "-c",
+    "spl2c < \"$1\" > \"$2.c\" && cc \"$2.c\" -lspl -lm -o \"$2\"",
+    "sh",
+    "{source}",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

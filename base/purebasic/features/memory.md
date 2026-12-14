@@ -1,0 +1,31 @@
+# PureBasic Memory
+
+Allocation lifetimes ownership borrowing garbage collection and pointers.
+
+## Manual deallocation
+
+- Feature slug: `manual-deallocation`
+- Support: built in
+
+Explicitly release allocated storage.
+
+## Pointer arithmetic
+
+- Feature slug: `pointer-arithmetic`
+- Support: built in
+
+Advance a pointer by a number of elements.
+
+## Raw pointers
+
+- Feature slug: `raw-pointers`
+- Support: built in
+
+Expose address based access without ordinary reference checks.
+
+## Memory safety without GC
+
+- Feature slug: `memory-safety`
+- Support: unsupported
+
+Guarantee spatial and temporal memory safety statically without tracing collection.

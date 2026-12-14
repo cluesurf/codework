@@ -1,0 +1,18 @@
+# ColdFusion Markup
+
+Document trees schemas stylesheets configuration and build rules.
+
+## Dual content and code modes
+
+- Feature slug: `dual-content-and-code-modes`
+- Support: built in
+- Reference: https://typst.app/docs/reference/syntax/
+
+Switch smoothly between prose markup mode and scripting code mode in one file.
+
+## Embedded UI markup syntax
+
+- Feature slug: `embedded-ui-markup-syntax`
+- Support: built in
+
+Author declarative view trees inline inside general-purpose application code.

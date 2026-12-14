@@ -1,0 +1,22 @@
+{
+  "slug": "curl-lang",
+  "name": "Curl",
+  "category": "standard",
+  "tags": [
+    "single_threaded",
+    "garbage_collected",
+    "jit",
+    "standard_library"
+  ],
+  "entry": "test.curl",
+  "codeEntry": "code.curl",
+  "testEntry": "test.curl",
+  "versionCommand": [
+    "curl-rte",
+    "--version"
+  ],
+  "runCommand": [
+    "curl-rte",
+    "{source}"
+  ]
+}

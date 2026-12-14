@@ -1,0 +1,28 @@
+{
+  "slug": "nax",
+  "name": "Nax",
+  "category": "standard",
+  "tags": [
+    "multithreaded",
+    "garbage_collected",
+    "aot",
+    "standard_library"
+  ],
+  "entry": "test.n",
+  "codeEntry": "code.n",
+  "testEntry": "test.n",
+  "versionCommand": [
+    "nax",
+    "-v"
+  ],
+  "buildCommand": [
+    "nax",
+    "build",
+    "-o",
+    "{artifact}",
+    "{source}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

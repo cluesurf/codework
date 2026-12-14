@@ -1,0 +1,31 @@
+# Hy Errors
+
+Failure representation propagation cleanup and recovery protocols.
+
+## Assertions
+
+- Feature slug: `assertions`
+- Support: built in
+
+Check a condition at a program point.
+
+## Exception chaining
+
+- Feature slug: `exception-chaining`
+- Support: built in
+
+Retain the triggering exception on a new failure.
+
+## Exceptions
+
+- Feature slug: `exceptions`
+- Support: built in
+
+Transfer a failure to a dynamically enclosing handler.
+
+## Finally blocks
+
+- Feature slug: `finally-blocks`
+- Support: built in
+
+Run cleanup on normal and exceptional exits.

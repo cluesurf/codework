@@ -1,13 +1,13 @@
-# Visual Basic .NET Interoperability
+# Visual Basic Interoperability
 
 FFI calling conventions ABI compatibility reflection and runtime hosting.
 
-## Designated entry point
+## Calling convention selection
 
-- Feature slug: `designated-entry-point`
+- Feature slug: `calling-convention-selection`
 - Support: built in
 
-Begin ordinary executable programs at a named function.
+Specify how arguments and results cross a binary boundary.
 
 ## Foreign function declarations
 
@@ -15,10 +15,3 @@ Begin ordinary executable programs at a named function.
 - Support: built in
 
 Declare procedures supplied using an external calling convention.
-
-## Shared polyglot VM hosting
-
-- Feature slug: `shared-polyglot-vm-hosting`
-- Support: built in
-
-Interoperate directly with sibling languages running on the same virtual machine runtime.

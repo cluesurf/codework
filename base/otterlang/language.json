@@ -1,0 +1,28 @@
+{
+  "slug": "otterlang",
+  "name": "OtterLang",
+  "category": "standard",
+  "tags": [
+    "single_threaded",
+    "garbage_collected",
+    "aot",
+    "standard_library"
+  ],
+  "entry": "test.ot",
+  "codeEntry": "code.ot",
+  "testEntry": "test.ot",
+  "versionCommand": [
+    "otter",
+    "--version"
+  ],
+  "buildCommand": [
+    "otter",
+    "build",
+    "{source}",
+    "-o",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

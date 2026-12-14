@@ -1,0 +1,23 @@
+{
+  "slug": "unrealscript",
+  "name": "UnrealScript",
+  "category": "standard",
+  "tags": [
+    "single_threaded",
+    "garbage_collected",
+    "bytecode",
+    "standard_library"
+  ],
+  "entry": "test.uc",
+  "codeEntry": "code.uc",
+  "testEntry": "test.uc",
+  "versionCommand": [
+    "ucc",
+    "--version"
+  ],
+  "runCommand": [
+    "ucc",
+    "make",
+    "{source}"
+  ]
+}

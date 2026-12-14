@@ -1,6 +1,13 @@
-# Visual Basic .NET Collections
+# Visual Basic Collections
 
 Sequences maps sets comprehensions slicing and iterators.
+
+## Configurable index origin
+
+- Feature slug: `configurable-index-origin`
+- Support: built in
+
+Choose the index origin using a system variable.
 
 ## Array bounds checking
 
@@ -9,30 +16,9 @@ Sequences maps sets comprehensions slicing and iterators.
 
 Detect indexing outside a valid range.
 
-## Array literals
+## Custom lower bounds
 
-- Feature slug: `array-literals`
+- Feature slug: `custom-lower-bounds`
 - Support: built in
 
-Construct a sequence of elements in source.
-
-## Iterators
-
-- Feature slug: `iterators`
-- Support: built in
-
-Expose a protocol for obtaining successive elements.
-
-## Associative arrays
-
-- Feature slug: `associative-arrays`
-- Support: library
-
-Index values by keys from a nonpositional domain.
-
-## Map literals
-
-- Feature slug: `map-literals`
-- Support: unsupported
-
-List keys and their values inside a single expression.
+Declare an array whose first index is a chosen value.

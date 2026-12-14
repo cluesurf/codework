@@ -1,0 +1,28 @@
+{
+  "slug": "opa",
+  "name": "Opa",
+  "category": "standard",
+  "tags": [
+    "multithreaded",
+    "garbage_collected",
+    "interpreted",
+    "standard_library"
+  ],
+  "entry": "test.opa",
+  "codeEntry": "code.opa",
+  "testEntry": "test.opa",
+  "versionCommand": [
+    "opa",
+    "--version"
+  ],
+  "buildCommand": [
+    "opa",
+    "{source}",
+    "-o",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "node",
+    "{artifact}"
+  ]
+}

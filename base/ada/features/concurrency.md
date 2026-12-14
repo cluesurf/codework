@@ -30,3 +30,10 @@ Synchronize callers with a task accepting a named entry.
 - Support: built in
 
 Choose among ready communication operations.
+
+## Threads
+
+- Feature slug: `threads`
+- Support: built in
+
+Create independently scheduled execution streams sharing memory.

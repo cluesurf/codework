@@ -1,0 +1,28 @@
+{
+  "slug": "raven",
+  "name": "Raven",
+  "category": "standard",
+  "tags": [
+    "multithreaded",
+    "garbage_collected",
+    "jit",
+    "standard_library"
+  ],
+  "entry": "test.rav",
+  "codeEntry": "code.rav",
+  "testEntry": "test.rav",
+  "versionCommand": [
+    "rvn",
+    "--version"
+  ],
+  "buildCommand": [
+    "rvnc",
+    "{source}",
+    "-o",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "dotnet",
+    "{artifact}"
+  ]
+}

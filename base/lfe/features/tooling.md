@@ -1,0 +1,17 @@
+# LFE Tooling
+
+Formatters language servers package managers testing and diagnostics.
+
+## Interactive REPL
+
+- Feature slug: `interactive-repl`
+- Support: built in
+
+Evaluate expressions and inspect live definitions interactively in a shell.
+
+## Built in package manager
+
+- Feature slug: `package-manager`
+- Support: library
+
+Ship dependency resolution manifests and registry publishing with the core toolchain.

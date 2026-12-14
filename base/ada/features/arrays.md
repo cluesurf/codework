@@ -8,3 +8,10 @@ Multidimensional arrays tensors broadcasting and automatic differentiation.
 - Support: built in
 
 Track guaranteed numeric error bounds across floating-point computations.
+
+## Parallel loops
+
+- Feature slug: `parallel-loops`
+- Support: built in
+
+Specify iterations eligible for simultaneous execution.

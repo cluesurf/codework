@@ -1,13 +1,6 @@
-# Visual Basic .NET Control flow
+# Visual Basic Control flow
 
 Branching loops early exits generators coroutines and continuations.
-
-## Conditional expressions
-
-- Feature slug: `conditional-expressions`
-- Support: built in
-
-Select a branch that yields a value.
 
 ## Conditional statements
 
@@ -15,13 +8,6 @@ Select a branch that yields a value.
 - Support: built in
 
 Select a statement block based on a test.
-
-## Continue
-
-- Feature slug: `continue`
-- Support: built in
-
-Skip the remainder of the current iteration.
 
 ## Counted loops
 
@@ -36,13 +22,6 @@ Iterate a control variable through numeric bounds.
 - Support: built in
 
 Leave a function before the final statement.
-
-## Generators
-
-- Feature slug: `generators`
-- Support: built in
-
-Suspend execution after yielding each element.
 
 ## Iterator loops
 
@@ -71,10 +50,3 @@ Check the condition before each iteration.
 - Support: built in
 
 Transfer directly to a named label.
-
-## Three clause loops
-
-- Feature slug: `three-clause-loops`
-- Support: unsupported
-
-Separate initialization condition and update in a loop header.

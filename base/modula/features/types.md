@@ -1,0 +1,24 @@
+# Modula Types
+
+Static and dynamic typing inference narrowing and type computation.
+
+## Nominal compatibility
+
+- Feature slug: `nominal-compatibility`
+- Support: built in
+
+Use declared type identity to determine compatibility.
+
+## Static typing
+
+- Feature slug: `static-typing`
+- Support: built in
+
+Check expression types before execution.
+
+## Dynamic typing
+
+- Feature slug: `dynamic-typing`
+- Support: unsupported
+
+Determine applicable operations from values during execution.

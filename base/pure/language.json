@@ -1,0 +1,23 @@
+{
+  "slug": "pure",
+  "name": "Pure",
+  "category": "standard",
+  "tags": [
+    "single_threaded",
+    "reference_counted",
+    "jit",
+    "standard_library"
+  ],
+  "entry": "test.pure",
+  "codeEntry": "code.pure",
+  "testEntry": "test.pure",
+  "versionCommand": [
+    "pure",
+    "--version"
+  ],
+  "runCommand": [
+    "pure",
+    "-q",
+    "{source}"
+  ]
+}

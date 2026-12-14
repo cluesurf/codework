@@ -1,0 +1,24 @@
+# HolyC Syntax
+
+Source grammar delimiters identifiers operators and notation.
+
+## Brace delimited blocks
+
+- Feature slug: `brace-delimited-blocks`
+- Support: built in
+
+Group statements and declarations with explicit curly braces.
+
+## Chained comparisons
+
+- Feature slug: `chained-comparisons`
+- Support: built in
+
+Compare adjacent operands with shared middle expressions.
+
+## Line comments
+
+- Feature slug: `line-comments`
+- Support: built in
+
+Ignore text through the end of a line.

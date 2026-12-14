@@ -1,0 +1,25 @@
+{
+  "slug": "darkbasic",
+  "name": "DarkBASIC",
+  "category": "standard",
+  "tags": [
+    "single_threaded",
+    "manual_memory",
+    "aot",
+    "standard_library"
+  ],
+  "entry": "test.dba",
+  "codeEntry": "code.dba",
+  "testEntry": "test.dba",
+  "versionCommand": [
+    "dbpcompiler",
+    "--version"
+  ],
+  "buildCommand": [
+    "dbpcompiler",
+    "{source}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "slug": "cangjie",
+  "name": "Cangjie",
+  "category": "standard",
+  "tags": [
+    "multithreaded",
+    "garbage_collected",
+    "aot",
+    "standard_library"
+  ],
+  "entry": "test.cj",
+  "codeEntry": "code.cj",
+  "testEntry": "test.cj",
+  "versionCommand": [
+    "cjc",
+    "--version"
+  ],
+  "buildCommand": [
+    "cjc",
+    "{source}",
+    "-o",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

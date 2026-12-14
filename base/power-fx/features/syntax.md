@@ -1,0 +1,17 @@
+# Microsoft Power Fx Syntax
+
+Source grammar delimiters identifiers operators and notation.
+
+## Expression oriented grammar
+
+- Feature slug: `expression-oriented-grammar`
+- Support: built in
+
+Allow blocks conditionals and loops to produce values without statement barriers.
+
+## Line comments
+
+- Feature slug: `line-comments`
+- Support: built in
+
+Ignore text through the end of a line.

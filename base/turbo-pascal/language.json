@@ -1,0 +1,29 @@
+{
+  "slug": "turbo-pascal",
+  "name": "Turbo Pascal",
+  "category": "standard",
+  "tags": [
+    "single_threaded",
+    "manual_memory",
+    "aot",
+    "historical"
+  ],
+  "entry": "test.pas",
+  "codeEntry": "code.pas",
+  "testEntry": "test.pas",
+  "versionCommand": [
+    "fpc",
+    "-iV"
+  ],
+  "buildCommand": [
+    "fpc",
+    "-Mtp",
+    "-O2",
+    "-FU{buildDirectory}",
+    "-o{artifact}",
+    "{source}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

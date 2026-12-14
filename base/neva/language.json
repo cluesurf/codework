@@ -1,0 +1,28 @@
+{
+  "slug": "neva",
+  "name": "Neva",
+  "category": "standard",
+  "tags": [
+    "multithreaded",
+    "garbage_collected",
+    "aot",
+    "standard_library"
+  ],
+  "entry": "main.neva",
+  "codeEntry": "code.neva",
+  "testEntry": "test.neva",
+  "versionCommand": [
+    "neva",
+    "version"
+  ],
+  "buildCommand": [
+    "neva",
+    "build",
+    "-o",
+    "{artifact}",
+    "{benchmarkDirectory}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

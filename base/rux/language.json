@@ -1,0 +1,28 @@
+{
+  "slug": "rux",
+  "name": "Rux",
+  "category": "standard",
+  "tags": [
+    "single_threaded",
+    "manual_memory",
+    "aot",
+    "standard_library"
+  ],
+  "entry": "test.rux",
+  "codeEntry": "code.rux",
+  "testEntry": "test.rux",
+  "versionCommand": [
+    "rux",
+    "--version"
+  ],
+  "buildCommand": [
+    "rux",
+    "build",
+    "{source}",
+    "-o",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}
