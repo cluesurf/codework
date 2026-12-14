@@ -67,8 +67,8 @@ main :: proc() {
 		os.exit(1)
 	}
 
-	raw, read_ok := os.read_entire_file(input_path)
-	if !read_ok {
+	raw, read_err := os.read_entire_file(input_path, context.allocator)
+	if read_err != nil {
 		fmt.eprintf("Failed to read %s\n", input_path)
 		os.exit(1)
 	}
@@ -206,7 +206,7 @@ main :: proc() {
 		sum += u64(val)
 	}
 
-	if !os.write_entire_file(output_path, out_buf) {
+	if write_err := os.write_entire_file(output_path, out_buf); write_err != nil {
 		fmt.eprintf("Failed to write %s\n", output_path)
 		os.exit(1)
 	}

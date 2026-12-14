@@ -253,8 +253,8 @@ main :: proc() {
 		os.exit(1)
 	}
 
-	data, ok := os.read_entire_file(jobs_path)
-	if !ok {
+	data, read_err := os.read_entire_file(jobs_path, context.allocator)
+	if read_err != nil {
 		fmt.eprintf("Failed to read %s\n", jobs_path)
 		os.exit(1)
 	}

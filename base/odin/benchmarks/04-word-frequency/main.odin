@@ -25,8 +25,8 @@ main :: proc() {
 		}
 	}
 
-	data, ok := os.read_entire_file(file_path)
-	if !ok {
+	data, read_err := os.read_entire_file(file_path, context.allocator)
+	if read_err != nil {
 		fmt.eprintf("Failed to read %s\n", file_path)
 		os.exit(1)
 	}

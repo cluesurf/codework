@@ -83,7 +83,6 @@ if ($totalJobs > 0) {
             }
 
             curl_multi_remove_handle($mh, $ch);
-            curl_close($ch);
             $inFlight--;
 
             if ($nextIdx < $totalJobs) {

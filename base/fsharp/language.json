@@ -20,5 +20,5 @@
     "-v",
     "q"
   ],
-  "runCommand": ["dotnet", "{artifact}"]
+  "runCommand": ["dotnet", "--roll-forward", "Major", "{artifact}"]
 }

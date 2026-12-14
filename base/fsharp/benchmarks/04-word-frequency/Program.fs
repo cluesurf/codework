@@ -45,7 +45,7 @@ let main argv =
             recordWord ()
 
         let entries = ResizeArray<KeyValuePair<string, int>>(counts)
-        entries.Sort(Comparison(fun a b ->
+        entries.Sort(Comparison(fun (a: KeyValuePair<string, int>) (b: KeyValuePair<string, int>) ->
             let cmp = b.Value.CompareTo(a.Value)
             if cmp <> 0 then cmp else String.CompareOrdinal(a.Key, b.Key)))
 

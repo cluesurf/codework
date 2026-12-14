@@ -144,7 +144,7 @@ clamp_int(Value, _Lo, Hi) when Value > Hi ->
 clamp_int(Value, _Lo, _Hi) ->
     Value.
 
-build_stripes(TotalRows, _Chunk, Start, Index, Acc) when Start >= TotalRows ->
+build_stripes(TotalRows, _Chunk, Start, _Index, Acc) when Start >= TotalRows ->
     lists:reverse(Acc);
 build_stripes(TotalRows, Chunk, Start, Index, Acc) ->
     End = min(Start + Chunk, TotalRows),
