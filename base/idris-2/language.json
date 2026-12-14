@@ -1,0 +1,10 @@
+{
+  "slug": "idris-2",
+  "name": "Idris 2",
+  "category": "standard",
+  "tags": ["functional", "garbage_collected", "aot", "standard_library"],
+  "entry": "Main.idr",
+  "versionCommand": ["idris2", "--version"],
+  "buildCommand": ["idris2", "--build-dir", "{buildDirectory}", "-o", "program", "{source}"],
+  "runCommand": ["{buildDirectory}/exec/program"]
+}

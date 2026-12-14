@@ -6,7 +6,9 @@
  */
 
 import fs from 'node:fs'
+import os from 'node:os'
 import path from 'node:path'
+import { randomUUID } from 'node:crypto'
 import { spawn, spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { ensureFixtures, type GeneratedFixtures } from './generate.ts'
@@ -89,15 +91,30 @@ function probeToolchain(versionCommand: readonly string[]): { ok: boolean; versi
   return { ok: true, version: firstLine.trim() }
 }
 
+const RUST_MEASURER_PATH = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  '..',
+  'tool',
+  'runner',
+  'target',
+  'release',
+  'test',
+)
+
 async function execCommand(
   command: readonly string[],
   cwd: string,
   timeoutMs: number,
   measureRss: boolean,
 ): Promise<{ status: number; stdout: string; stderr: string; elapsedMs: number; peakRssKb: number | null }> {
-  const useMacTime = measureRss && process.platform === 'darwin' && fs.existsSync('/usr/bin/time')
-  const bin = useMacTime ? '/usr/bin/time' : command[0]!
-  const args = useMacTime ? ['-l', ...command] : command.slice(1)
+  const useRustMeasurer = measureRss && fs.existsSync(RUST_MEASURER_PATH)
+  const useMacTime = !useRustMeasurer && measureRss && process.platform === 'darwin' && fs.existsSync('/usr/bin/time')
+  const bin = useRustMeasurer ? RUST_MEASURER_PATH : useMacTime ? '/usr/bin/time' : command[0]!
+  const args = useRustMeasurer
+    ? ['--runs', '1', '--capture-stdout', '--directory', cwd, '--', ...command]
+    : useMacTime
+      ? ['-l', ...command]
+      : command.slice(1)
 
   const started = performance.now()
   return await new Promise(resolve => {
@@ -128,14 +145,40 @@ async function execCommand(
     child.on('close', code => {
       clearTimeout(timer)
       const elapsedMs = performance.now() - started
-      const stdout = Buffer.concat(stdoutChunks).toString('utf8')
-      const stderr = Buffer.concat(stderrChunks).toString('utf8')
+      const rawStdout = Buffer.concat(stdoutChunks).toString('utf8')
+      const rawStderr = Buffer.concat(stderrChunks).toString('utf8')
+      if (useRustMeasurer && !timedOut) {
+        try {
+          const parsed = JSON.parse(rawStdout) as {
+            samples?: Array<{
+              exit_code: number
+              wall_milliseconds: number
+              peak_rss_kilobytes: number
+            }>
+            stdout?: string | null
+            stderr?: string | null
+          }
+          const sample = parsed.samples?.[0]
+          if (sample) {
+            resolve({
+              status: sample.exit_code,
+              stdout: parsed.stdout ?? '',
+              stderr: parsed.stderr ?? '',
+              elapsedMs: sample.wall_milliseconds,
+              peakRssKb: sample.peak_rss_kilobytes,
+            })
+            return
+          }
+        } catch {
+          // Fall through to raw output on parse failure
+        }
+      }
       resolve({
         status: timedOut ? -1 : (code ?? -1),
-        stdout,
-        stderr: timedOut ? `Timed out after ${timeoutMs}ms\n${stderr}` : stderr,
+        stdout: rawStdout,
+        stderr: timedOut ? `Timed out after ${timeoutMs}ms\n${rawStderr}` : rawStderr,
         elapsedMs,
-        peakRssKb: useMacTime ? parsePeakRssKb(stderr) : null,
+        peakRssKb: useMacTime ? parsePeakRssKb(rawStderr) : null,
       })
     })
   })
@@ -152,7 +195,11 @@ async function runBenchmarkForLanguage(options: {
   iterations: number
 }): Promise<BenchmarkReport> {
   const { rootDirectory, manifest, toolchainVersion, benchmark, fixtures, profile, runs, iterations } = options
-  const benchmarkDirectory = path.join(rootDirectory, 'base', manifest.slug, benchmark)
+  const nestedBenchmarkDirectory = path.join(rootDirectory, 'base', manifest.slug, 'benchmarks', benchmark)
+  const legacyBenchmarkDirectory = path.join(rootDirectory, 'base', manifest.slug, benchmark)
+  const benchmarkDirectory = fs.existsSync(nestedBenchmarkDirectory)
+    ? nestedBenchmarkDirectory
+    : legacyBenchmarkDirectory
   const testEntryPath = manifest.testEntry
     ? path.join(benchmarkDirectory, manifest.testEntry)
     : null
@@ -182,6 +229,7 @@ async function runBenchmarkForLanguage(options: {
   const templateVars: Record<string, string> = {
     source: sourcePath,
     code: pureCodePath ?? sourcePath,
+    benchmark,
     benchDir: benchmarkDirectory,
     benchmarkDirectory,
     buildDir: buildDirectory,
@@ -442,13 +490,16 @@ async function main() {
       missingToolchains++
       console.log(`[${language}] toolchain_missing (${manifest.versionCommand.join(' ')})`)
       for (const benchmark of selectedBenchmarks) {
+        const nestedDirectory = path.join(baseDirectory, language, 'benchmarks', benchmark)
+        const legacyDirectory = path.join(baseDirectory, language, benchmark)
+        const benchmarkDirectory = fs.existsSync(nestedDirectory) ? nestedDirectory : legacyDirectory
         const testPath = manifest.testEntry
-          ? path.join(baseDirectory, language, benchmark, manifest.testEntry)
+          ? path.join(benchmarkDirectory, manifest.testEntry)
           : null
         const codePath = manifest.codeEntry
-          ? path.join(baseDirectory, language, benchmark, manifest.codeEntry)
+          ? path.join(benchmarkDirectory, manifest.codeEntry)
           : null
-        const legacyPath = path.join(baseDirectory, language, benchmark, manifest.entry)
+        const legacyPath = path.join(benchmarkDirectory, manifest.entry)
         const sourcePath = testPath && fs.existsSync(testPath) ? testPath : legacyPath
         reports.push({
           language,
@@ -492,23 +543,77 @@ async function main() {
   console.log(`\nSummary: ${passed} passed, ${failures} failed, ${missingToolchains} toolchain(s) not installed locally`)
 
   if (outputPath) {
-    fs.mkdirSync(path.dirname(outputPath), { recursive: true })
-    fs.writeFileSync(
-      outputPath,
-      JSON.stringify(
-        {
-          generatedAt: new Date().toISOString(),
-          platform: `${process.platform}-${process.arch}`,
-          profile,
-          runs,
-          iterations,
-          reports,
+    const cpuModel = os.cpus()[0]?.model?.trim() || `${process.platform}-${process.arch}`
+    const memoryGigabytes = Math.round(os.totalmem() / (1024 * 1024 * 1024))
+    const coreCount = os.cpus().length
+    const machineSlug =
+      process.env.CODEWORK_MACHINE_SLUG ||
+      cpuModel
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '')
+    const machineLabel = process.env.CODEWORK_MACHINE_LABEL || cpuModel
+    const toMicroseconds = (ms: number | undefined): number | null =>
+      ms === undefined || !Number.isFinite(ms) ? null : Math.round(ms * 1000)
+
+    const payload = {
+      schema_version: 1,
+      machine: {
+        slug: machineSlug,
+        label: machineLabel,
+        processor: cpuModel,
+        architecture: process.arch,
+        operating_system: process.platform,
+        operating_system_version: os.release(),
+        memory_gigabytes: memoryGigabytes,
+        core_count: coreCount,
+      },
+      suite_run: {
+        id: randomUUID(),
+        profile,
+        runs,
+        iterations,
+        runner_version: fs.existsSync(RUST_MEASURER_PATH) ? 'codework-runner/0.1.0' : 'node-runner/0.1.0',
+        creation: {
+          timestamp: new Date().toISOString(),
         },
-        null,
-        2,
-      ) + '\n',
-      'utf8',
-    )
+      },
+      results: reports.map(report => {
+        const status =
+          report.status === 'fail'
+            ? report.error?.includes('build')
+              ? 'build_error'
+              : report.error?.includes('mismatch') || report.error?.includes('expected')
+                ? 'output_mismatch'
+                : 'runtime_error'
+            : report.status
+        return {
+          language: report.language,
+          benchmark: report.benchmark,
+          status,
+          toolchain_version: report.toolchainVersion ?? null,
+          build_microseconds: toMicroseconds(report.buildMs),
+          binary_bytes: report.artifactBytes ?? null,
+          median_microseconds: toMicroseconds(report.timing?.medianMs),
+          minimum_microseconds: toMicroseconds(report.timing?.minMs),
+          maximum_microseconds: toMicroseconds(report.timing?.maxMs),
+          mean_microseconds: toMicroseconds(report.timing?.meanMs),
+          standard_deviation_microseconds: toMicroseconds(report.timing?.standardDeviationMs),
+          sample_microseconds: report.timing?.samplesMs
+            ? report.timing.samplesMs.map(sample => Math.round(sample * 1000))
+            : [],
+          peak_memory_kilobytes: report.timing?.peakRssKb ?? null,
+          source_lines: report.codeSource?.nonEmptyLines ?? report.source?.nonEmptyLines ?? null,
+          source_bytes: report.codeSource?.bytes ?? report.source?.bytes ?? null,
+          harness_lines: report.codeSource ? (report.source?.nonEmptyLines ?? null) : null,
+          harness_bytes: report.codeSource ? (report.source?.bytes ?? null) : null,
+          error_message: report.error ?? null,
+        }
+      }),
+    }
+
+    fs.mkdirSync(path.dirname(outputPath), { recursive: true })
+    fs.writeFileSync(outputPath, JSON.stringify(payload, null, 2) + '\n', 'utf8')
     console.log(`Report written: ${outputPath}`)
   }
 

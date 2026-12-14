@@ -1,0 +1,10 @@
+{
+  "slug": "pascal",
+  "name": "Pascal",
+  "category": "standard",
+  "tags": ["multithreaded", "manual_memory", "aot", "standard_library"],
+  "entry": "main.pas",
+  "versionCommand": ["fpc", "-iV"],
+  "buildCommand": ["fpc", "-O3", "-FE{buildDirectory}", "-o{artifact}", "{source}"],
+  "runCommand": ["{artifact}"]
+}

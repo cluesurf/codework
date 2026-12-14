@@ -1,0 +1,10 @@
+{
+  "slug": "futhark",
+  "name": "Futhark",
+  "category": "standard",
+  "tags": ["functional", "data_parallel", "aot", "standard_library"],
+  "entry": "main.fut",
+  "versionCommand": ["futhark", "--version"],
+  "buildCommand": ["futhark", "c", "-o", "{artifact}", "{source}"],
+  "runCommand": ["{artifact}"]
+}

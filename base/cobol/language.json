@@ -1,0 +1,10 @@
+{
+  "slug": "cobol",
+  "name": "COBOL",
+  "category": "standard",
+  "tags": ["event_loop", "manual_memory", "aot", "standard_library"],
+  "entry": "main.cob",
+  "versionCommand": ["cobc", "--version"],
+  "buildCommand": ["cobc", "-x", "-O2", "-o", "{artifact}", "{source}"],
+  "runCommand": ["{artifact}"]
+}

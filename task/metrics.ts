@@ -14,9 +14,12 @@ export interface SourceMetrics {
 export interface TimingStats {
   runs: number
   medianMs: number
+  meanMs: number
+  standardDeviationMs: number
   iqrMs: number
   minMs: number
   maxMs: number
+  samplesMs: number[]
   peakRssKb: number | null
 }
 
@@ -46,7 +49,17 @@ export function summarizeTimings(samplesMs: readonly number[], peakRssKb: number
   const sorted = [...samplesMs].sort((a, b) => a - b)
   const n = sorted.length
   if (n === 0) {
-    return { runs: 0, medianMs: 0, iqrMs: 0, minMs: 0, maxMs: 0, peakRssKb }
+    return {
+      runs: 0,
+      medianMs: 0,
+      meanMs: 0,
+      standardDeviationMs: 0,
+      iqrMs: 0,
+      minMs: 0,
+      maxMs: 0,
+      samplesMs: [],
+      peakRssKb,
+    }
   }
   const quantile = (p: number) => {
     const idx = (n - 1) * p
@@ -55,12 +68,18 @@ export function summarizeTimings(samplesMs: readonly number[], peakRssKb: number
     const frac = idx - lo
     return sorted[lo]! * (1 - frac) + sorted[hi]! * frac
   }
+  const mean = sorted.reduce((acc, value) => acc + value, 0) / n
+  const variance = sorted.reduce((acc, value) => acc + (value - mean) ** 2, 0) / n
+  const standardDeviation = Math.sqrt(variance)
   return {
     runs: n,
-    medianMs: Number(quantile(0.5).toFixed(2)),
-    iqrMs: Number((quantile(0.75) - quantile(0.25)).toFixed(2)),
-    minMs: Number(sorted[0]!.toFixed(2)),
-    maxMs: Number(sorted[n - 1]!.toFixed(2)),
+    medianMs: Number(quantile(0.5).toFixed(3)),
+    meanMs: Number(mean.toFixed(3)),
+    standardDeviationMs: Number(standardDeviation.toFixed(3)),
+    iqrMs: Number((quantile(0.75) - quantile(0.25)).toFixed(3)),
+    minMs: Number(sorted[0]!.toFixed(3)),
+    maxMs: Number(sorted[n - 1]!.toFixed(3)),
+    samplesMs: sorted.map(value => Number(value.toFixed(3))),
     peakRssKb,
   }
 }

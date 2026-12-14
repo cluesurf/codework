@@ -23,12 +23,13 @@ Eight benchmarks cover the major capability axes of modern programming languages
 
 All top-level directories follow ClueSurf 4-letter naming:
 
-- `base/<language>/` — One directory per language containing `language.json` and the 8 benchmark folders (`01-hello-world/` through `08-image-processing/`). Each benchmark folder separates the pure algorithm (`code.<ext>`, displayed on `code.surf` and measured separately in `codeSource`) from the runnable CLI harness (`test.<ext>`, which imports `code.<ext>`, parses arguments, supports `--iterations <k>`, and prints verified output). Legacy single-file `main.<ext>` entries remain supported during migration.
+- `base/<language>/` — One directory per language containing `language.json`, `readme.md` (overview doc), `features/<feature>.md` (standardized feature docs), and `benchmarks/<id>/` (`01-hello-world/` through `08-image-processing/`). Each benchmark folder separates the pure algorithm (`code.<ext>`, displayed on `code.surf` and measured separately in `codeSource`) from the runnable CLI harness (`test.<ext>`, which imports `code.<ext>`, parses arguments, supports `--iterations <k>`, and prints verified output). Legacy single-file `main.<ext>` entries remain supported during migration. See [CONTRIBUTING.md](./CONTRIBUTING.md) to submit a new language or update via pull request.
 - `code/hello-world/` — Cross-language Hello World corpus (1,000+ languages) with deterministic `index.json` manifest for syntax testing and `code.surf` catalog seeding.
 - `code/hello-world-run/` — Cross-language Hello World corpus with per-language `extension` and `run_command` metadata.
 - `code/polyglot-code/` — Compact 27-language side-by-side comparison solving the same three tasks (greeting, Fibonacci, recursive factorial).
 - `rule/<benchmark>/` — Centrally maintained `specification.md` and `benchmark.json` defining exact input formats, algorithms, and tolerances.
-- `task/` — Zero-dependency TypeScript harness: deterministic input generator (`generate.ts`), controlled local HTTP server (`server.ts`), independent validators (`validate.ts`), source metrics (`metrics.ts`), Hello World importer (`import-hello-world.ts`), and unified verifier/runner (`run.ts`).
+- `task/` — Verification harness: deterministic input generator (`generate.ts`), controlled local HTTP server (`server.ts`), independent validators (`validate.ts`), source metrics (`metrics.ts`), corpus importers (`import-hello-world.ts`, `import-corpora.ts`), and unified verifier/runner (`run.ts`).
+- `tool/runner/` — Low-overhead Rust measurement binary (`test`, built to `tool/runner/target/release/test`) using direct POSIX `fork`/`execvp`/`wait4` and `clock_gettime(CLOCK_MONOTONIC_RAW)` to capture wall time, user/system CPU time, peak RSS (`ru_maxrss`), and context switches with zero shell or wrapper overhead.
 - `test/` — Harness and validator checks.
 - `note/` — Public methodology, implementation categories, and submission rules.
 

@@ -1,0 +1,9 @@
+{
+  "slug": "common-lisp",
+  "name": "Common Lisp",
+  "category": "standard",
+  "tags": ["functional", "multithreaded", "garbage_collected", "jit", "standard_library"],
+  "entry": "main.lisp",
+  "versionCommand": ["sbcl", "--version"],
+  "runCommand": ["sbcl", "--script", "{source}"]
+}

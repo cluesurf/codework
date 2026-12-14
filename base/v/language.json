@@ -1,0 +1,10 @@
+{
+  "slug": "v",
+  "name": "V",
+  "category": "standard",
+  "tags": ["multithreaded", "autofree", "aot", "standard_library"],
+  "entry": "main.v",
+  "versionCommand": ["v", "version"],
+  "buildCommand": ["v", "-prod", "-o", "{artifact}", "{source}"],
+  "runCommand": ["{artifact}"]
+}

@@ -1,0 +1,30 @@
+#lang racket
+
+(define args (current-command-line-arguments))
+(define limit
+  (if (> (vector-length args) 0)
+      (let ([parsed (string->number (vector-ref args 0))])
+        (if (and parsed (exact-integer? parsed) (>= parsed 0))
+            parsed
+            1000000))
+      1000000))
+
+(if (< limit 2)
+    (displayln "0 0 0")
+    (let ([is-prime (make-bytes (+ limit 1) 1)])
+      (bytes-set! is-prime 0 0)
+      (bytes-set! is-prime 1 0)
+      (let loop-p ([p 2])
+        (when (<= (* p p) limit)
+          (when (= (bytes-ref is-prime p) 1)
+            (let loop-m ([m (* p p)])
+              (when (<= m limit)
+                (bytes-set! is-prime m 0)
+                (loop-m (+ m p)))))
+          (loop-p (+ p 1))))
+      (let loop-i ([i 2] [count 0] [last-prime 0] [sum 0])
+        (if (> i limit)
+            (printf "~a ~a ~a\n" count last-prime sum)
+            (if (= (bytes-ref is-prime i) 1)
+                (loop-i (+ i 1) (+ count 1) i (+ sum i))
+                (loop-i (+ i 1) count last-prime sum))))))

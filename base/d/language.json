@@ -1,0 +1,10 @@
+{
+  "slug": "d",
+  "name": "D",
+  "category": "standard",
+  "tags": ["multithreaded", "garbage_collected", "aot", "standard_library"],
+  "entry": "main.d",
+  "versionCommand": ["ldc2", "--version"],
+  "buildCommand": ["ldc2", "-O3", "-release", "{source}", "-of={artifact}"],
+  "runCommand": ["{artifact}"]
+}

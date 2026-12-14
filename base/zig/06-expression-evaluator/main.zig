@@ -305,7 +305,7 @@ fn evaluateLine(allocator: std.mem.Allocator, line: []const u8) EvalError!f64 {
 }
 
 pub fn main() !void {
-    var gpa = std.heap.GeneralPurposeAllocator(.{}){};
+    var gpa = std.heap.DebugAllocator(.{}){};
     defer _ = gpa.deinit();
     const allocator = gpa.allocator();
 

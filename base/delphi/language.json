@@ -1,0 +1,10 @@
+{
+  "slug": "delphi",
+  "name": "Delphi",
+  "category": "standard",
+  "tags": ["multithreaded", "manual_memory", "aot", "standard_library"],
+  "entry": "main.dpr",
+  "versionCommand": ["fpc", "-iV"],
+  "buildCommand": ["fpc", "-Mdelphi", "-O3", "-FE{buildDirectory}", "-o{artifact}", "{source}"],
+  "runCommand": ["{artifact}"]
+}

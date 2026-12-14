@@ -1,0 +1,9 @@
+{
+  "slug": "prolog",
+  "name": "Prolog",
+  "category": "standard",
+  "tags": ["logic", "garbage_collected", "multithreaded", "standard_library"],
+  "entry": "main.pl",
+  "versionCommand": ["swipl", "--version"],
+  "runCommand": ["swipl", "-q", "-f", "{source}", "-t", "main", "--"]
+}

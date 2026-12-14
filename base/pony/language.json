@@ -1,0 +1,10 @@
+{
+  "slug": "pony",
+  "name": "Pony",
+  "category": "standard",
+  "tags": ["multithreaded", "async_io", "garbage_collected", "aot", "standard_library"],
+  "entry": "main.pony",
+  "versionCommand": ["ponyc", "--version"],
+  "buildCommand": ["ponyc", "-o", "{buildDirectory}", "{benchmarkDirectory}"],
+  "runCommand": ["{buildDirectory}/{benchmark}"]
+}

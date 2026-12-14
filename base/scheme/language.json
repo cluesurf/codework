@@ -1,0 +1,9 @@
+{
+  "slug": "scheme",
+  "name": "Scheme",
+  "category": "standard",
+  "tags": ["functional", "garbage_collected", "jit", "standard_library"],
+  "entry": "main.scm",
+  "versionCommand": ["chez", "--version"],
+  "runCommand": ["chez", "--script", "{source}"]
+}
