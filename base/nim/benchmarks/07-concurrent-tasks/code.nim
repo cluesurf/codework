@@ -1,4 +1,5 @@
 import std/[algorithm, atomics, monotimes, net, strutils, times]
+import std/typedthreads
 
 type
   JobSpec* = object

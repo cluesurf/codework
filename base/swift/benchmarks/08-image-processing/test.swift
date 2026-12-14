@@ -13,7 +13,7 @@ struct Main {
 
         let inputPath = args[1]
         let outputPath = args[2]
-        _ = args.count > 5 ? max(1, Int(args[5]) ?? 1) : 1
+        let workers = args.count > 5 ? max(1, Int(args[5]) ?? 1) : 1
 
         let rawData: Data
         do {
@@ -23,7 +23,7 @@ struct Main {
             exit(1)
         }
 
-        guard let image = processImage(rawData: rawData, outW: outW, outH: outH) else {
+        guard let image = processImage(rawData: rawData, outW: outW, outH: outH, workers: workers) else {
             fputs("Invalid P6 PPM input\n", stderr)
             exit(1)
         }

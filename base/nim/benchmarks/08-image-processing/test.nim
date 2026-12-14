@@ -10,6 +10,9 @@ proc main() =
   let outputPath = paramStr(2)
   let outW = parseInt(paramStr(3))
   let outH = parseInt(paramStr(4))
+  if outW <= 0 or outH <= 0:
+    stderr.writeLine("Invalid output dimensions")
+    quit(1)
   let workers = if paramCount() >= 5: max(1, parseInt(paramStr(5))) else: 1
 
   let raw = readFile(inputPath)

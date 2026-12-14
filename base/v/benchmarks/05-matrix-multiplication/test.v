@@ -2,15 +2,6 @@ module main
 
 import os
 
-struct MatrixSummary {
-	size   int
-	trace  f64
-	sum    f64
-	first  f64
-	center f64
-	last   f64
-}
-
 fn is_space(b u8) bool {
 	return b == ` ` || b == `\t` || b == `\n` || b == `\r`
 }
@@ -31,44 +22,6 @@ fn next_token(content string, mut pos []int) string {
 	}
 	pos[0] = p
 	return content[start..p]
-}
-
-fn matmul(n int, a []f64, b []f64, mut c []f64) {
-	for i in 0 .. n {
-		i_row := i * n
-		for k in 0 .. n {
-			aik := a[i_row + k]
-			k_row := k * n
-			for j in 0 .. n {
-				c[i_row + j] += aik * b[k_row + j]
-			}
-		}
-	}
-}
-
-fn multiply_matrices(n int, a []f64, b []f64) MatrixSummary {
-	count := n * n
-	mut c := []f64{len: count, init: 0.0}
-	matmul(n, a, b, mut c)
-
-	mut trace := 0.0
-	for i in 0 .. n {
-		trace += c[i * n + i]
-	}
-	mut sum := 0.0
-	for i in 0 .. count {
-		sum += c[i]
-	}
-
-	mid := n / 2
-	return MatrixSummary{
-		size: n
-		trace: trace
-		sum: sum
-		first: c[0]
-		center: c[mid * n + mid]
-		last: c[count - 1]
-	}
 }
 
 fn main() {

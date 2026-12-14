@@ -118,12 +118,8 @@ func runJob(_ job: JobInput, endpoint: ResolvedEndpoint) -> JobResult {
         return JobResult(id: job.id, outcome: .timeout)
     }
 
-    var timedOut = false
     defer {
         close(fd)
-        if timedOut {
-            usleep(5_000)
-        }
     }
 
     var noSigPipe: Int32 = 1
@@ -143,17 +139,14 @@ func runJob(_ job: JobInput, endpoint: ResolvedEndpoint) -> JobResult {
 
     if connectRc < 0 {
         if errno != EINPROGRESS {
-            timedOut = true
             return JobResult(id: job.id, outcome: .timeout)
         }
         if !waitSocket(fd, events: Int16(POLLOUT), deadlineNs: deadlineNs) {
-            timedOut = true
             return JobResult(id: job.id, outcome: .timeout)
         }
         var soError: Int32 = 0
         var errLen = socklen_t(MemoryLayout<Int32>.size)
         if getsockopt(fd, SOL_SOCKET, SO_ERROR, &soError, &errLen) != 0 || soError != 0 {
-            timedOut = true
             return JobResult(id: job.id, outcome: .timeout)
         }
     }
@@ -165,7 +158,6 @@ func runJob(_ job: JobInput, endpoint: ResolvedEndpoint) -> JobResult {
     var sent = 0
     while sent < reqBytes.count {
         if !waitSocket(fd, events: Int16(POLLOUT), deadlineNs: deadlineNs) {
-            timedOut = true
             return JobResult(id: job.id, outcome: .timeout)
         }
         let n = reqBytes.withUnsafeBytes { buf -> Int in
@@ -177,7 +169,6 @@ func runJob(_ job: JobInput, endpoint: ResolvedEndpoint) -> JobResult {
         } else if n < 0 && (errno == EAGAIN || errno == EWOULDBLOCK || errno == EINTR) {
             continue
         } else {
-            timedOut = true
             return JobResult(id: job.id, outcome: .timeout)
         }
     }
@@ -188,7 +179,6 @@ func runJob(_ job: JobInput, endpoint: ResolvedEndpoint) -> JobResult {
 
     while true {
         if !waitSocket(fd, events: Int16(POLLIN), deadlineNs: deadlineNs) {
-            timedOut = true
             return JobResult(id: job.id, outcome: .timeout)
         }
         let n = recv(fd, &recvBuf, recvBuf.count, 0)
@@ -199,7 +189,6 @@ func runJob(_ job: JobInput, endpoint: ResolvedEndpoint) -> JobResult {
         } else if errno == EAGAIN || errno == EWOULDBLOCK || errno == EINTR {
             continue
         } else {
-            timedOut = true
             return JobResult(id: job.id, outcome: .timeout)
         }
     }
@@ -215,19 +204,16 @@ func runJob(_ job: JobInput, endpoint: ResolvedEndpoint) -> JobResult {
         }
     }
     guard headerEnd >= 0 else {
-        timedOut = true
         return JobResult(id: job.id, outcome: .timeout)
     }
 
     let headerText = String(decoding: responseBytes[0..<headerEnd], as: UTF8.self)
-    let headerLines = headerText.split(separator: "\r\n")
+    let headerLines = headerText.split(whereSeparator: \.isNewline)
     guard let statusLine = headerLines.first else {
-        timedOut = true
         return JobResult(id: job.id, outcome: .timeout)
     }
     let statusParts = statusLine.split(separator: " ")
     guard statusParts.count >= 2, let statusCode = Int(statusParts[1]) else {
-        timedOut = true
         return JobResult(id: job.id, outcome: .timeout)
     }
 
@@ -242,7 +228,6 @@ func runJob(_ job: JobInput, endpoint: ResolvedEndpoint) -> JobResult {
     let bodyBytes = isChunked ? decodeChunkedBody(rawBody) : rawBody
     let bodyText = String(decoding: bodyBytes, as: UTF8.self).trimmingCharacters(in: .whitespacesAndNewlines)
     guard let value = Int64(bodyText) else {
-        timedOut = true
         return JobResult(id: job.id, outcome: .timeout)
     }
     return JobResult(id: job.id, outcome: .ok(value))

@@ -36,7 +36,7 @@ primitive BinaryTrees
 
     var depth: U32 = min_depth
     while depth <= effective_max do
-      let iterations = U64(1) << (effective_max - depth + min_depth).u64()
+      let iterations = U64(1) << ((effective_max - depth) + min_depth).u64()
       var total: U64 = 0
       var i: U64 = 0
       while i < iterations do

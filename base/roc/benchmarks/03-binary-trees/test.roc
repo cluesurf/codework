@@ -4,7 +4,7 @@ app [main!] {
 
 import pf.Stdout
 import pf.OsStr exposing [OsStr]
-import code
+import Code
 
 parse_depth : List(OsStr) -> U64
 parse_depth = |args| {
@@ -25,18 +25,18 @@ main! = |args| {
     max_depth = if requested < min_depth + 2 { min_depth + 2 } else { requested }
     stretch_depth = max_depth + 1
 
-    stretch_tree = code.make_tree(stretch_depth)
-    Stdout.line!("stretch tree of depth ${Num.to_str(stretch_depth)}\t check: ${Num.to_str(code.check_tree(stretch_tree))}")?
+    stretch_tree = Code.make_tree(stretch_depth)
+    Stdout.line!("stretch tree of depth ${Num.to_str(stretch_depth)}\t check: ${Num.to_str(Code.check_tree(stretch_tree))}")?
 
-    long_lived_tree = code.make_tree(max_depth)
+    long_lived_tree = Code.make_tree(max_depth)
 
     var $depth = min_depth
     while $depth <= max_depth {
         iterations = Num.shift_left_by(1, Num.to_u8(max_depth - $depth + min_depth))
-        total = code.run_depth($depth, iterations)
+        total = Code.run_depth($depth, iterations)
         Stdout.line!("${Num.to_str(iterations)}\t trees of depth ${Num.to_str($depth)}\t check: ${Num.to_str(total)}")?
         $depth = $depth + 2
     }
 
-    Stdout.line!("long lived tree of depth ${Num.to_str(max_depth)}\t check: ${Num.to_str(code.check_tree(long_lived_tree))}")
+    Stdout.line!("long lived tree of depth ${Num.to_str(max_depth)}\t check: ${Num.to_str(Code.check_tree(long_lived_tree))}")
 }

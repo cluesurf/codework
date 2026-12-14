@@ -3,24 +3,30 @@ module code_module
   use, intrinsic :: iso_fortran_env, only: int64, real64
   implicit none
 
-  integer(c_int), parameter :: AF_INET     = 2
-  integer(c_int), parameter :: SOCK_STREAM = 1
-  integer(c_int), parameter :: F_GETFL     = 3
-  integer(c_int), parameter :: F_SETFL     = 4
-  integer(c_int), parameter :: O_NONBLOCK  = 4
-  integer(c_short), parameter :: POLLIN    = 1_c_short
-  integer(c_short), parameter :: POLLOUT   = 4_c_short
-  integer(c_short), parameter :: POLLERR   = 8_c_short
-  integer(c_short), parameter :: POLLHUP   = 16_c_short
+  integer(c_int), parameter :: AF_INET      = 2
+  integer(c_int), parameter :: SOCK_STREAM  = 1
+  integer(c_int), parameter :: F_GETFL      = 3
+  integer(c_int), parameter :: F_SETFL      = 4
+  integer(c_int), parameter :: O_NONBLOCK   = 4
+  integer(c_int), parameter :: SOL_SOCKET   = 65535
+  integer(c_int), parameter :: SO_ERROR     = 4103
+  integer(c_int), parameter :: SO_NOSIGPIPE = 4130
+  integer(c_int), parameter :: EINTR        = 4
+  integer(c_int), parameter :: EAGAIN       = 35
+  integer(c_int), parameter :: EWOULDBLOCK  = 35
+  integer(c_int), parameter :: EINPROGRESS  = 36
+  integer(c_short), parameter :: POLLIN     = 1_c_short
+  integer(c_short), parameter :: POLLOUT    = 4_c_short
+  integer(c_short), parameter :: POLLERR    = 8_c_short
+  integer(c_short), parameter :: POLLHUP    = 16_c_short
 
+  integer, parameter :: ST_CONNECTING  = 0
   integer, parameter :: ST_WRITING     = 1
   integer, parameter :: ST_READING     = 2
   integer, parameter :: OUT_OK         = 1
   integer, parameter :: OUT_HTTP_ERROR = 2
   integer, parameter :: OUT_TIMEOUT    = 3
 
-  integer, parameter :: MAX_JOBS = 1024
-  integer, parameter :: MAX_CONC = 256
   integer, parameter :: REQ_CAP  = 1024
   integer, parameter :: RESP_CAP = 16384
 
@@ -90,6 +96,26 @@ module code_module
       integer(c_int) :: rc
     end function c_fcntl
 
+    function c_getsockopt(fd, level, optname, optval, optlen) bind(c, name='getsockopt') result(rc)
+      import :: c_int, c_ptr
+      integer(c_int), value :: fd, level, optname
+      type(c_ptr), value :: optval, optlen
+      integer(c_int) :: rc
+    end function c_getsockopt
+
+    function c_setsockopt(fd, level, optname, optval, optlen) bind(c, name='setsockopt') result(rc)
+      import :: c_int, c_ptr
+      integer(c_int), value :: fd, level, optname
+      type(c_ptr), value :: optval
+      integer(c_int), value :: optlen
+      integer(c_int) :: rc
+    end function c_setsockopt
+
+    function c_errno_ptr() bind(c, name='__error') result(ptr)
+      import :: c_ptr
+      type(c_ptr) :: ptr
+    end function c_errno_ptr
+
     function c_send(fd, buf, n, flags) bind(c, name='send') result(rc)
       import :: c_int, c_ptr, c_size_t
       integer(c_int), value :: fd, flags
@@ -125,16 +151,47 @@ module code_module
   character(len=128) :: host_header = ''
   integer :: concurrency_limit = 4
   integer :: job_count = 0
+  integer :: job_cap = 0
   integer :: next_job = 1
   integer :: res_count = 0
   integer :: active_count = 0
   type(sockaddr_in), target :: server_addr
-  type(job_t) :: jobs(MAX_JOBS)
-  type(result_t) :: results(MAX_JOBS)
-  type(active_t) :: slots(MAX_CONC)
+  type(job_t), allocatable :: jobs(:)
+  type(result_t), allocatable :: results(:)
+  type(active_t), allocatable :: slots(:)
   character(len=1), target :: io_buf(4096)
 
 contains
+
+  integer(c_int) function get_errno()
+    type(c_ptr) :: ptr
+    integer(c_int), pointer :: val
+    ptr = c_errno_ptr()
+    call c_f_pointer(ptr, val)
+    get_errno = val
+  end function get_errno
+
+  subroutine add_job(in_id, in_timeout_ms)
+    character(len=*), intent(in) :: in_id
+    integer(int64), intent(in) :: in_timeout_ms
+    integer :: new_cap
+    type(job_t), allocatable :: next_jobs(:)
+
+    if (.not. allocated(jobs)) then
+      job_cap = 256
+      allocate(jobs(job_cap))
+    else if (job_count >= job_cap) then
+      new_cap = job_cap * 2
+      allocate(next_jobs(new_cap))
+      next_jobs(1:job_count) = jobs(1:job_count)
+      call move_alloc(next_jobs, jobs)
+      job_cap = new_cap
+    end if
+
+    job_count = job_count + 1
+    jobs(job_count)%id = in_id
+    jobs(job_count)%timeout_ms = in_timeout_ms
+  end subroutine add_job
 
   subroutine run_jobs(base_url, in_concurrency, ok)
     character(len=*), intent(in) :: base_url
@@ -143,14 +200,20 @@ contains
 
     character(len=128) :: host
     integer :: port, k, n_poll, prc, wait_ms, s_idx, i
+    integer(c_int), target :: so_err, so_len
+    integer(c_int) :: gsrc
     integer(int64) :: now_t, rem_t, min_rem
-    type(pollfd), target :: pfds(MAX_CONC)
-    integer :: pfd_to_slot(MAX_CONC)
+    type(pollfd), allocatable, target :: pfds(:)
+    integer, allocatable :: pfd_to_slot(:)
 
     ok = .false.
-    concurrency_limit = in_concurrency
-    if (concurrency_limit < 1) concurrency_limit = 1
-    if (concurrency_limit > MAX_CONC) concurrency_limit = MAX_CONC
+    if (job_count <= 0) then
+      res_count = 0
+      ok = .true.
+      return
+    end if
+
+    concurrency_limit = max(1, min(in_concurrency, job_count))
 
     call parse_base_url(trim(base_url), host, port, host_header)
     if (trim(host) == 'localhost') host = '127.0.0.1'
@@ -164,6 +227,13 @@ contains
     if (c_inet_pton(AF_INET, trim(host) // c_null_char, c_loc(server_addr%sin_addr)) /= 1) then
       return
     end if
+
+    if (allocated(results)) deallocate(results)
+    if (allocated(slots)) deallocate(slots)
+    allocate(results(job_count))
+    allocate(slots(concurrency_limit))
+    allocate(pfds(concurrency_limit))
+    allocate(pfd_to_slot(concurrency_limit))
 
     next_job = 1
     res_count = 0
@@ -196,7 +266,7 @@ contains
         if (.not. slots(k)%in_use) cycle
         n_poll = n_poll + 1
         pfds(n_poll)%fd = slots(k)%fd
-        if (slots(k)%state == ST_WRITING) then
+        if (slots(k)%state == ST_CONNECTING .or. slots(k)%state == ST_WRITING) then
           pfds(n_poll)%events = POLLOUT
         else
           pfds(n_poll)%events = POLLIN
@@ -214,13 +284,32 @@ contains
           s_idx = pfd_to_slot(i)
           if (.not. slots(s_idx)%in_use) cycle
 
+          if (slots(s_idx)%state == ST_CONNECTING) then
+            so_err = 0_c_int
+            so_len = 4_c_int
+            gsrc = c_getsockopt(slots(s_idx)%fd, SOL_SOCKET, SO_ERROR, c_loc(so_err), c_loc(so_len))
+            if (gsrc /= 0_c_int .or. so_err /= 0_c_int .or. &
+                iand(pfds(i)%revents, POLLERR) /= 0_c_short) then
+              call finish_slot(s_idx, OUT_TIMEOUT, 0_int64)
+            else if (iand(pfds(i)%revents, POLLOUT) /= 0_c_short .or. &
+                     iand(pfds(i)%revents, POLLHUP) /= 0_c_short) then
+              slots(s_idx)%state = ST_WRITING
+              call handle_write(s_idx)
+            end if
+            cycle
+          end if
+
           if (iand(pfds(i)%revents, POLLERR) /= 0_c_short) then
             call finish_slot(s_idx, OUT_TIMEOUT, 0_int64)
             cycle
           end if
 
-          if (slots(s_idx)%state == ST_WRITING .and. iand(pfds(i)%revents, POLLOUT) /= 0_c_short) then
-            call handle_write(s_idx)
+          if (slots(s_idx)%state == ST_WRITING) then
+            if (iand(pfds(i)%revents, POLLOUT) /= 0_c_short) then
+              call handle_write(s_idx)
+            else if (iand(pfds(i)%revents, POLLHUP) /= 0_c_short) then
+              call finish_slot(s_idx, OUT_TIMEOUT, 0_int64)
+            end if
           else if (slots(s_idx)%state == ST_READING .and. &
                    (iand(pfds(i)%revents, POLLIN) /= 0_c_short .or. &
                     iand(pfds(i)%revents, POLLHUP) /= 0_c_short)) then

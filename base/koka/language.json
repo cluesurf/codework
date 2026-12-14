@@ -2,11 +2,11 @@
   "slug": "koka",
   "name": "Koka",
   "category": "standard",
-  "tags": ["functional", "reference_counted", "aot", "standard_library"],
+  "tags": ["functional", "reference_counted", "aot", "standard_library", "native_extensions", "unsafe", "multithreaded"],
   "entry": "main.kk",
   "codeEntry": "code.kk",
   "testEntry": "test.kk",
   "versionCommand": ["koka", "--version"],
-  "buildCommand": ["koka", "-O2", "-o", "{artifact}", "{source}"],
+  "buildCommand": ["koka", "-O2", "--builddir={buildDirectory}", "-o", "{artifact}", "{source}"],
   "runCommand": ["{artifact}"]
 }

@@ -7,7 +7,7 @@ readAllBytes pathText =
     if Handle.isEOF hdl then acc
     else
       chunk = Handle.getSomeBytes hdl 65536
-      go (acc Bytes.++ chunk)
+      go ((Bytes.++) acc chunk)
   res = catch '(go Bytes.empty)
   Handle.close hdl
   match res with
@@ -67,7 +67,7 @@ main = do
   (outBytesList, minByte, maxByte, totalSum) = processImage raw outW outH
 
   header = Text.toUtf8 ("P5\n" ++ Nat.toText outW ++ " " ++ Nat.toText outH ++ "\n255\n")
-  writeAllBytes outPath (header Bytes.++ Bytes.fromList outBytesList)
+  writeAllBytes outPath ((Bytes.++) header (Bytes.fromList outBytesList))
 
   outCount = outW * outH
   mean = Nat.toFloat totalSum / Nat.toFloat outCount

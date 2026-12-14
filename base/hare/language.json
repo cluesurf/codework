@@ -3,10 +3,10 @@
   "name": "Hare",
   "category": "standard",
   "tags": ["event_loop", "manual_memory", "aot", "standard_library"],
-  "entry": "main.ha",
+  "entry": "test.ha",
   "codeEntry": "code.ha",
   "testEntry": "test.ha",
   "versionCommand": ["hare", "version"],
-  "buildCommand": ["hare", "build", "-R", "-o", "{artifact}", "{source}"],
+  "buildCommand": ["hare", "build", "-R", "-o", "{artifact}", "{benchmarkDirectory}"],
   "runCommand": ["{artifact}"]
 }

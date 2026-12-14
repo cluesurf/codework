@@ -71,43 +71,25 @@ def process_image(
                 + fx * fy * gray[row1 + x1]
             )
 
-    # Separable 5x5 Gaussian blur: outer product of [1, 4, 6, 4, 1] / 256.0
-    xm2 = [clamp_int(x - 2, 0, out_w - 1) for x in range(out_w)]
     xm1 = [clamp_int(x - 1, 0, out_w - 1) for x in range(out_w)]
     xp1 = [clamp_int(x + 1, 0, out_w - 1) for x in range(out_w)]
-    xp2 = [clamp_int(x + 2, 0, out_w - 1) for x in range(out_w)]
 
-    horiz = [0.0] * out_pixels
-    for y in range(out_h):
-        row = y * out_w
-        for x in range(out_w):
-            horiz[row + x] = (
-                resized[row + xm2[x]]
-                + 4.0 * resized[row + xm1[x]]
-                + 6.0 * resized[row + x]
-                + 4.0 * resized[row + xp1[x]]
-                + resized[row + xp2[x]]
-            )
-
+    weights = (1.0, 4.0, 6.0, 4.0, 1.0)
     blurred = [0.0] * out_pixels
-    inv_256 = 1.0 / 256.0
     for y in range(out_h):
-        ym2 = clamp_int(y - 2, 0, out_h - 1) * out_w
-        ym1 = clamp_int(y - 1, 0, out_h - 1) * out_w
-        y0 = y * out_w
-        yp1 = clamp_int(y + 1, 0, out_h - 1) * out_w
-        yp2 = clamp_int(y + 2, 0, out_h - 1) * out_w
+        out_row = y * out_w
         for x in range(out_w):
-            blurred[y0 + x] = (
-                horiz[ym2 + x]
-                + 4.0 * horiz[ym1 + x]
-                + 6.0 * horiz[y0 + x]
-                + 4.0 * horiz[yp1 + x]
-                + horiz[yp2 + x]
-            ) * inv_256
+            acc = 0.0
+            for ky in range(-2, 3):
+                sy = clamp_int(y + ky, 0, out_h - 1) * out_w
+                wy = weights[ky + 2]
+                for kx in range(-2, 3):
+                    sx = clamp_int(x + kx, 0, out_w - 1)
+                    acc += resized[sy + sx] * wy * weights[kx + 2]
+            blurred[out_row + x] = acc / 256.0
 
     edges = [0.0] * out_pixels
-    hypot = math.hypot
+    sqrt = math.sqrt
     min_val = math.inf
     max_val = -math.inf
     for y in range(out_h):
@@ -127,7 +109,7 @@ def process_image(
             br = blurred[yp1 + r]
             gx = -tl + tr - 2.0 * ml + 2.0 * mr - bl + br
             gy = -tl - 2.0 * tc - tr + bl + 2.0 * bc + br
-            mag = hypot(gx, gy)
+            mag = sqrt(gx * gx + gy * gy)
             edges[y0 + x] = mag
             if mag < min_val:
                 min_val = mag

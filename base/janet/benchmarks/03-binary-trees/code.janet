@@ -1,6 +1,6 @@
 (defn make-tree [depth]
   (if (<= depth 0)
-    [nil nil]
+    (tuple nil nil)
     [(make-tree (- depth 1)) (make-tree (- depth 1))]))
 
 (defn check-tree [node]

@@ -10,9 +10,10 @@ string inputPath = args[0];
 string outputPath = args[1];
 int outW = int.Parse(args[2], CultureInfo.InvariantCulture);
 int outH = int.Parse(args[3], CultureInfo.InvariantCulture);
+int workers = args.Length >= 5 ? Math.Max(1, int.Parse(args[4], CultureInfo.InvariantCulture)) : 1;
 
 byte[] raw = File.ReadAllBytes(inputPath);
-ImageOutput outImg = Code.ProcessImage(raw, outW, outH);
+ImageOutput outImg = Code.ProcessImage(raw, outW, outH, workers);
 File.WriteAllBytes(outputPath, outImg.PgmBytes);
 
 Console.WriteLine(

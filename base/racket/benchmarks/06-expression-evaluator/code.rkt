@@ -12,7 +12,7 @@
 (struct expr-call (name args) #:transparent)
 
 (define (fail-eval kind)
-  (raise (exn:eval kind (current-continuation-marks) kind)))
+  (raise (exn:eval (symbol->string kind) (current-continuation-marks) kind)))
 
 (define (tokenize-sexp line)
   (define n (string-length line))

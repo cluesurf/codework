@@ -4,8 +4,9 @@ program concurrent_tasks
   implicit none
 
   character(len=512) :: base_url, jobs_path, arg, line
-  integer :: argc, ios, u, concurrency, i
-  integer(int64) :: completed, failed, checksum
+  character(len=128) :: job_id
+  integer :: argc, ios, u, concurrency, i, s_pos, e_pos
+  integer(int64) :: completed, failed, checksum, job_timeout
   logical :: ok
 
   argc = command_argument_count()
@@ -29,12 +30,13 @@ program concurrent_tasks
   do
     read(u, '(A)', iostat=ios) line
     if (ios /= 0) exit
-    line = adjustl(line)
-    if (len_trim(line) == 0) cycle
-    if (line(1:1) == '#') cycle
-    job_count = job_count + 1
-    read(line, *, iostat=ios) jobs(job_count)%id, jobs(job_count)%timeout_ms
-    if (ios /= 0) job_count = job_count - 1
+    call trim_ascii_bounds(line, s_pos, e_pos)
+    if (s_pos > e_pos) cycle
+    if (line(s_pos:s_pos) == '#') cycle
+    read(line(s_pos:e_pos), *, iostat=ios) job_id, job_timeout
+    if (ios == 0) then
+      call add_job(trim(job_id), job_timeout)
+    end if
   end do
   close(u)
 

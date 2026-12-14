@@ -34,7 +34,7 @@ fun is-ident(s : string) : bool
           if !ok then valid := False
         valid
 
-fun parse-num(s : string) : maybe<float64>
+fun parse-num(s : string) : div maybe<float64>
   var cur := s.list
   var neg := False
   match cur

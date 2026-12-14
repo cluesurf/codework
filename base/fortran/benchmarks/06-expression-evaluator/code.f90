@@ -52,7 +52,9 @@ contains
     call tokenize(line)
     tok_pos = 1
 
-    root_idx = parse_expr()
+    if (len_trim(err_code) == 0) then
+      root_idx = parse_expr()
+    end if
     if (len_trim(err_code) == 0 .and. tok_pos <= tok_count) then
       err_code = 'syntax_error'
     end if
@@ -85,6 +87,10 @@ contains
         cycle
       end if
       if (ch == '(' .or. ch == ')') then
+        if (tok_count >= MAX_TOKENS) then
+          err_code = 'syntax_error'
+          return
+        end if
         tok_count = tok_count + 1
         tokens(tok_count) = ch
         i = i + 1
@@ -95,6 +101,10 @@ contains
         if (is_space(line(j:j)) .or. line(j:j) == '(' .or. line(j:j) == ')') exit
         j = j + 1
       end do
+      if (tok_count >= MAX_TOKENS .or. j - i > len(tokens(1))) then
+        err_code = 'syntax_error'
+        return
+      end if
       tok_count = tok_count + 1
       tokens(tok_count) = line(i:j - 1)
       i = j

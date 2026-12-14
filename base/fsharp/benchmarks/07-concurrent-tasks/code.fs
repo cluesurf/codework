@@ -34,7 +34,6 @@ let runJobAsync (client: HttpClient) (sem: SemaphoreSlim) (baseUrl: string) (job
                     let value = Int64.Parse(body.Trim(), CultureInfo.InvariantCulture)
                     return { Id = job.Id; Kind = "ok"; Value = value; Status = 200 }
             with _ ->
-                do! Task.Delay(5)
                 return { Id = job.Id; Kind = "timeout"; Value = 0L; Status = 0 }
         finally
             sem.Release() |> ignore

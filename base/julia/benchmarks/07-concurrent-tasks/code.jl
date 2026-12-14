@@ -56,13 +56,14 @@ function parse_http_response(job_id::String, raw::String)::Tuple{String, Symbol,
 end
 
 function run_job(host::String, port::Int, job_id::String, timeout_ms::Int)::Tuple{String, Symbol, Int}
-    sock = nothing
+    sock_ref = Ref{Union{TCPSocket, Nothing}}(nothing)
     timed_out = Ref(false)
-    timer = Timer(timeout_ms / 1000.0) do _
+    timer = Timer(max(1, timeout_ms) / 1000.0) do _
         timed_out[] = true
-        if sock !== nothing
+        s = sock_ref[]
+        if s !== nothing
             try
-                close(sock)
+                close(s)
             catch
             end
         end
@@ -70,6 +71,23 @@ function run_job(host::String, port::Int, job_id::String, timeout_ms::Int)::Tupl
 
     try
         sock = connect(host, port)
+        if timed_out[]
+            close(timer)
+            try
+                close(sock)
+            catch
+            end
+            return (job_id, :timeout, 0)
+        end
+        sock_ref[] = sock
+        if timed_out[]
+            close(timer)
+            try
+                close(sock)
+            catch
+            end
+            return (job_id, :timeout, 0)
+        end
         req = "GET /job/$(url_encode(job_id)) HTTP/1.1\r\nHost: $host:$port\r\nConnection: close\r\n\r\n"
         write(sock, req)
         raw = read(sock, String)
@@ -84,9 +102,10 @@ function run_job(host::String, port::Int, job_id::String, timeout_ms::Int)::Tupl
         return parse_http_response(job_id, raw)
     catch
         close(timer)
-        if sock !== nothing
+        s = sock_ref[]
+        if s !== nothing
             try
-                close(sock)
+                close(s)
             catch
             end
         end

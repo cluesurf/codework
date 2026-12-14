@@ -2,7 +2,7 @@ def count_word_frequencies(raw, top_n)
   counts = Hash.new(0)
   total = 0
 
-  raw.downcase.scan(/[a-z]+/) do |word|
+  raw.b.downcase(:ascii).scan(/[a-z]+/) do |word|
     counts[word] += 1
     total += 1
   end

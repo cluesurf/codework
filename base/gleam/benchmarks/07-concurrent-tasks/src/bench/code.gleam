@@ -50,6 +50,9 @@ pub type JobResult {
 @external(erlang, "erlang", "binary_to_list")
 fn string_to_charlist(text: String) -> Charlist
 
+@external(erlang, "erlang", "list_to_binary")
+fn bytes_to_string(bytes: List(Int)) -> String
+
 @external(erlang, "inets", "start")
 fn start_inets() -> ErlangTerm
 
@@ -73,8 +76,8 @@ fn local_node() -> Node
 @external(erlang, "erpc", "reqids_new")
 fn reqids_new() -> RequestCollection
 
-@external(erlang, "erpc", "send_request")
-fn erpc_send(node: Node, fun: fn() -> a) -> RequestId
+@external(erlang, "codework_erpc_ffi", "send_safe")
+fn erpc_send_safe(node: Node, fun: fn() -> a, fallback: a) -> RequestId
 
 @external(erlang, "erpc", "reqids_add")
 fn reqids_add(
@@ -83,12 +86,49 @@ fn reqids_add(
   collection: RequestCollection,
 ) -> RequestCollection
 
-@external(erlang, "erpc", "receive_response")
+@external(erlang, "codework_erpc_ffi", "receive_response")
 fn erpc_receive_one(
   collection: RequestCollection,
   timeout_ms: Int,
   delete: Bool,
-) -> #(a, l, RequestCollection)
+) -> Result(#(a, l, RequestCollection), Nil)
+
+fn hex_digit(n: Int) -> Int {
+  case n < 10 {
+    True -> 48 + n
+    False -> 55 + n
+  }
+}
+
+fn is_unreserved(byte: Int) -> Bool {
+  { byte >= 65 && byte <= 90 }
+  || { byte >= 97 && byte <= 122 }
+  || { byte >= 48 && byte <= 57 }
+  || byte == 45
+  || byte == 95
+  || byte == 46
+  || byte == 126
+}
+
+fn percent_encode_bytes(bytes: BitArray, acc: List(Int)) -> List(Int) {
+  case bytes {
+    <<byte, rest:bytes>> ->
+      case is_unreserved(byte) {
+        True -> percent_encode_bytes(rest, [byte, ..acc])
+        False -> {
+          let hi = hex_digit(byte / 16)
+          let lo = hex_digit(byte % 16)
+          percent_encode_bytes(rest, [lo, hi, 37, ..acc])
+        }
+      }
+    _ -> list.reverse(acc)
+  }
+}
+
+fn percent_encode(text: String) -> String {
+  percent_encode_bytes(bit_array.from_string(text), [])
+  |> bytes_to_string
+}
 
 fn strip_trailing_slash(url: String) -> String {
   case string.ends_with(url, "/") {
@@ -125,9 +165,10 @@ fn parse_jobs(text: String) -> List(JobInput) {
 }
 
 fn run_job(base_url: String, job: JobInput) -> JobResult {
-  let url = base_url <> "/job/" <> job.id
+  let url = base_url <> "/job/" <> percent_encode(job.id)
   let headers = [#(string_to_charlist("connection"), string_to_charlist("close"))]
-  let http_options = [Timeout(job.timeout_ms), ConnectTimeout(job.timeout_ms)]
+  let effective_timeout = int.max(1, job.timeout_ms)
+  let http_options = [Timeout(effective_timeout), ConnectTimeout(effective_timeout)]
   let request_options = [BodyFormat(Binary), Sync(True)]
 
   case
@@ -155,21 +196,42 @@ fn run_job(base_url: String, job: JobInput) -> JobResult {
   }
 }
 
+fn remove_first_id(
+  ids: List(String),
+  target: String,
+  acc: List(String),
+) -> List(String) {
+  case ids {
+    [] -> list.reverse(acc)
+    [head, ..tail] ->
+      case head == target {
+        True -> list.append(list.reverse(acc), tail)
+        False -> remove_first_id(tail, target, [head, ..acc])
+      }
+  }
+}
+
 fn fill_workers(
   node: Node,
   base_url: String,
   limit: Int,
   in_flight: Int,
   collection: RequestCollection,
+  active_ids: List(String),
   pending: List(JobInput),
-) -> #(Int, RequestCollection, List(JobInput)) {
+) -> #(Int, RequestCollection, List(String), List(JobInput)) {
   case in_flight >= limit {
-    True -> #(in_flight, collection, pending)
+    True -> #(in_flight, collection, active_ids, pending)
     False ->
       case pending {
-        [] -> #(in_flight, collection, [])
+        [] -> #(in_flight, collection, active_ids, [])
         [job, ..rest] -> {
-          let req_id = erpc_send(node, fn() { run_job(base_url, job) })
+          let req_id =
+            erpc_send_safe(
+              node,
+              fn() { run_job(base_url, job) },
+              JobResult(job.id, JobTimeout),
+            )
           let next_collection = reqids_add(req_id, job.id, collection)
           fill_workers(
             node,
@@ -177,6 +239,7 @@ fn fill_workers(
             limit,
             in_flight + 1,
             next_collection,
+            [job.id, ..active_ids],
             rest,
           )
         }
@@ -190,26 +253,52 @@ fn run_pool(
   limit: Int,
   in_flight: Int,
   collection: RequestCollection,
+  active_ids: List(String),
   pending: List(JobInput),
   done: List(JobResult),
 ) -> List(JobResult) {
-  let #(active, next_collection, next_pending) =
-    fill_workers(node, base_url, limit, in_flight, collection, pending)
+  let #(active, next_collection, next_active_ids, next_pending) =
+    fill_workers(
+      node,
+      base_url,
+      limit,
+      in_flight,
+      collection,
+      active_ids,
+      pending,
+    )
   case active <= 0 {
     True -> done
-    False -> {
-      let #(job_result, _label, reduced_collection) =
-        erpc_receive_one(next_collection, 60_000, True)
-      run_pool(
-        node,
-        base_url,
-        limit,
-        active - 1,
-        reduced_collection,
-        next_pending,
-        [job_result, ..done],
-      )
-    }
+    False ->
+      case erpc_receive_one(next_collection, 60_000, True) {
+        Ok(#(job_result, label, reduced_collection)) ->
+          run_pool(
+            node,
+            base_url,
+            limit,
+            active - 1,
+            reduced_collection,
+            remove_first_id(next_active_ids, label, []),
+            next_pending,
+            [job_result, ..done],
+          )
+        Error(_) -> {
+          let timed_out =
+            list.fold(next_active_ids, done, fn(acc, id) {
+              [JobResult(id, JobTimeout), ..acc]
+            })
+          run_pool(
+            node,
+            base_url,
+            limit,
+            0,
+            reqids_new(),
+            [],
+            next_pending,
+            timed_out,
+          )
+        }
+      }
   }
 }
 
@@ -234,6 +323,7 @@ pub fn run_tasks(
     concurrency,
     0,
     reqids_new(),
+    [],
     jobs,
     [],
   )

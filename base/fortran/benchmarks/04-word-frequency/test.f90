@@ -42,7 +42,7 @@ program word_frequency
 
   limit = min(top_n, entry_count)
   do i = 1, limit
-    write(*, '(A, 1X, I0)') words(order(i))(1:word_lens(order(i))), counts(order(i))
+    write(*, '(A, 1X, I0)') word_text(order(i)), counts(order(i))
   end do
   write(*, '(A, I0, A, I0)') 'total ', total_words, ' unique ', entry_count
 

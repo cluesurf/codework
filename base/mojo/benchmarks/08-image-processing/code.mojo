@@ -130,7 +130,7 @@ fn process_image(
 
     @parameter
     fn blur_row(y: Int):
-        var weights = InlineArray[Float64, 5](1.0, 4.0, 6.0, 4.0, 1.0)
+        var weights: List[Float64] = [1.0, 4.0, 6.0, 4.0, 1.0]
         var row_off = y * out_w
         for x in range(out_w):
             var acc: Float64 = 0.0

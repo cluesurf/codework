@@ -1,6 +1,7 @@
 from std.sys import argv
 from std.collections import List
 from std.math import floor
+from std.memory import Span
 from code import process_image
 
 

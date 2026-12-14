@@ -27,7 +27,7 @@ struct Main {
         }
 
         var jobs: [JobInput] = []
-        for rawLine in jobsText.split(whereSeparator: { $0 == "\n" || $0 == "\r" }) {
+        for rawLine in jobsText.split(whereSeparator: \.isNewline) {
             let line = rawLine.trimmingCharacters(in: .whitespacesAndNewlines)
             if line.isEmpty || line.hasPrefix("#") { continue }
             let parts = line.split(whereSeparator: { $0 == " " || $0 == "\t" })

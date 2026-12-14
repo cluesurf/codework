@@ -15,16 +15,19 @@ contains
     logical, intent(out) :: ok
 
     character(len=32) :: tokens(4)
-    integer :: in_w, in_h, max_val, n_tok, b, dx, dy, x, y, x0, x1, y0, y1, val
-    integer :: xm2, xm1, xp1, xp2, ym2, ym1, yp1, yp2
-    integer(int64) :: i, start_i, offset, p, idx, in_pixels, out_pixels
-    real(real64), allocatable :: gray(:), resized(:), horiz(:), blurred(:), edges(:)
+    integer :: in_w, in_h, max_val, n_tok, b, dx, dy, x, y, x0, x1, y0, y1, val, ios_hdr
+    integer :: kx, ky, sx_i, sy_i, xm1, xp1, ym1, yp1
+    integer(int64) :: i, start_i, offset, p, idx, in_pixels, out_pixels, row_off
+    real(real64), allocatable :: gray(:), resized(:), blurred(:), edges(:)
     integer, allocatable :: sx_x0(:), sx_x1(:)
     real(real64), allocatable :: sx_fx(:), sx_omfx(:)
-    real(real64) :: sx, sy, fx, fy, omfy, r_v, g_v, b_v, inv_256
+    real(real64), parameter :: weights(5) = [1.0_real64, 4.0_real64, 6.0_real64, 4.0_real64, 1.0_real64]
+    real(real64) :: sx, sy, fx, fy, omfy, r_v, g_v, b_v, acc, wy
     real(real64) :: tl, tc, tr, ml, mr, bl, bc, br, gx, gy, mag, min_v, max_v, span, scale
 
     ok = .false.
+    if (out_w <= 0 .or. out_h <= 0) return
+
     i = 1_int64
     n_tok = 0
     do while (n_tok < 4 .and. i <= fsize)
@@ -46,6 +49,7 @@ contains
         i = i + 1_int64
       end do
       if (i > start_i) then
+        if (i - start_i > 32_int64) return
         n_tok = n_tok + 1
         tokens(n_tok) = ''
         do p = start_i, i - 1_int64
@@ -55,13 +59,18 @@ contains
     end do
 
     if (n_tok < 4 .or. trim(tokens(1)) /= 'P6') return
-    read(tokens(2), *) in_w
-    read(tokens(3), *) in_h
-    read(tokens(4), *) max_val
-    if (max_val /= 255) return
+    read(tokens(2), *, iostat=ios_hdr) in_w
+    if (ios_hdr /= 0) return
+    read(tokens(3), *, iostat=ios_hdr) in_h
+    if (ios_hdr /= 0) return
+    read(tokens(4), *, iostat=ios_hdr) max_val
+    if (ios_hdr /= 0) return
+    if (in_w <= 0 .or. in_h <= 0 .or. max_val /= 255) return
     offset = i + 1_int64
 
     in_pixels = int(in_w, int64) * int(in_h, int64)
+    if (offset < 1_int64 .or. offset + in_pixels * 3_int64 - 1_int64 > fsize) return
+
     allocate(gray(0:in_pixels - 1))
     p = offset
     do idx = 0_int64, in_pixels - 1_int64
@@ -73,8 +82,8 @@ contains
     end do
 
     out_pixels = int(out_w, int64) * int(out_h, int64)
-    allocate(resized(0:out_pixels - 1), horiz(0:out_pixels - 1), &
-             blurred(0:out_pixels - 1), edges(0:out_pixels - 1), out_bytes(out_pixels))
+    allocate(resized(0:out_pixels - 1), blurred(0:out_pixels - 1), &
+             edges(0:out_pixels - 1), out_bytes(out_pixels))
     allocate(sx_x0(0:out_w - 1), sx_x1(0:out_w - 1), sx_fx(0:out_w - 1), sx_omfx(0:out_w - 1))
 
     do dx = 0, out_w - 1
@@ -113,32 +122,17 @@ contains
 
     do y = 0, out_h - 1
       do x = 0, out_w - 1
-        xm2 = max(0, min(out_w - 1, x - 2))
-        xm1 = max(0, min(out_w - 1, x - 1))
-        xp1 = max(0, min(out_w - 1, x + 1))
-        xp2 = max(0, min(out_w - 1, x + 2))
-        horiz(int(y, int64) * out_w + x) = &
-          resized(int(y, int64) * out_w + xm2) + &
-          4.0_real64 * resized(int(y, int64) * out_w + xm1) + &
-          6.0_real64 * resized(int(y, int64) * out_w + x) + &
-          4.0_real64 * resized(int(y, int64) * out_w + xp1) + &
-          resized(int(y, int64) * out_w + xp2)
-      end do
-    end do
-
-    inv_256 = 1.0_real64 / 256.0_real64
-    do y = 0, out_h - 1
-      ym2 = max(0, min(out_h - 1, y - 2))
-      ym1 = max(0, min(out_h - 1, y - 1))
-      yp1 = max(0, min(out_h - 1, y + 1))
-      yp2 = max(0, min(out_h - 1, y + 2))
-      do x = 0, out_w - 1
-        blurred(int(y, int64) * out_w + x) = ( &
-          horiz(int(ym2, int64) * out_w + x) + &
-          4.0_real64 * horiz(int(ym1, int64) * out_w + x) + &
-          6.0_real64 * horiz(int(y, int64) * out_w + x) + &
-          4.0_real64 * horiz(int(yp1, int64) * out_w + x) + &
-          horiz(int(yp2, int64) * out_w + x)) * inv_256
+        acc = 0.0_real64
+        do ky = -2, 2
+          sy_i = max(0, min(out_h - 1, y + ky))
+          wy = weights(ky + 3)
+          row_off = int(sy_i, int64) * int(out_w, int64)
+          do kx = -2, 2
+            sx_i = max(0, min(out_w - 1, x + kx))
+            acc = acc + resized(row_off + sx_i) * wy * weights(kx + 3)
+          end do
+        end do
+        blurred(int(y, int64) * int(out_w, int64) + x) = acc / 256.0_real64
       end do
     end do
 

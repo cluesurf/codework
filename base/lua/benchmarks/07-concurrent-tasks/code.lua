@@ -14,6 +14,11 @@ if is_osx then
       uint32_t sin_addr;
       char sin_zero[8];
     };
+    struct timeval {
+      long tv_sec;
+      int tv_usec;
+    };
+    typedef unsigned int nfds_t;
   ]]
 else
   ffi.cdef[[
@@ -23,18 +28,21 @@ else
       uint32_t sin_addr;
       char sin_zero[8];
     };
+    struct timeval {
+      long tv_sec;
+      long tv_usec;
+    };
+    typedef unsigned long nfds_t;
   ]]
 end
 
 ffi.cdef[[
+  typedef void (*sighandler_t)(int);
+  sighandler_t signal(int signum, sighandler_t handler);
   struct pollfd {
     int fd;
     short events;
     short revents;
-  };
-  struct timeval {
-    long tv_sec;
-    int tv_usec;
   };
   int socket(int domain, int type, int protocol);
   int connect(int sockfd, const void *addr, uint32_t addrlen);
@@ -43,13 +51,15 @@ ffi.cdef[[
   long send(int sockfd, const void *buf, size_t len, int flags);
   long recv(int sockfd, void *buf, size_t len, int flags);
   int getsockopt(int sockfd, int level, int optname, void *optval, uint32_t *optlen);
-  int poll(struct pollfd *fds, unsigned long nfds, int timeout);
+  int poll(struct pollfd *fds, nfds_t nfds, int timeout);
   uint32_t inet_addr(const char *cp);
   uint16_t htons(uint16_t hostshort);
   int gettimeofday(struct timeval *tv, void *tz);
 ]]
 
 local C = ffi.C
+local SIGPIPE = 13
+C.signal(SIGPIPE, ffi.cast("sighandler_t", 1))
 local AF_INET = 2
 local SOCK_STREAM = 1
 local F_GETFL = 3
@@ -191,6 +201,9 @@ function M.run_jobs(base_url, jobs, concurrency)
     }
   end
 
+  concurrency = math.max(1, concurrency or 1)
+  local pfds = ffi.new("struct pollfd[?]", concurrency)
+
   while next_job <= #jobs or #active > 0 do
     while #active < concurrency and next_job <= #jobs do
       start_job(jobs[next_job])
@@ -204,7 +217,6 @@ function M.run_jobs(base_url, jobs, concurrency)
     local now = now_ms()
     local min_wait = 50
     local n = #active
-    local pfds = ffi.new("struct pollfd[?]", n)
 
     for i = 1, n do
       local slot = active[i]

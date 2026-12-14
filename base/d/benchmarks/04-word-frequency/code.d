@@ -31,6 +31,7 @@ WordFrequencyResult countWordFrequencies(const(ubyte)[] data, size_t topN) {
         }
         total++;
         wordBuf.length = 0;
+        wordBuf.assumeSafeAppend();
     }
 
     foreach (b; data) {

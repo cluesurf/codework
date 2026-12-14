@@ -103,7 +103,7 @@ export function processImage(raw: Buffer, outWidth: number, outHeight: number): 
       const gy =
         -blurred[ym1 * outWidth + xm1]! - 2 * blurred[ym1 * outWidth + x]! - blurred[ym1 * outWidth + xp1]! +
         blurred[yp1 * outWidth + xm1]! + 2 * blurred[yp1 * outWidth + x]! + blurred[yp1 * outWidth + xp1]!
-      const magnitude = Math.hypot(gx, gy)
+      const magnitude = Math.sqrt(gx * gx + gy * gy)
       edges[y * outWidth + x] = magnitude
       if (magnitude < minValue) minValue = magnitude
       if (magnitude > maxValue) maxValue = magnitude

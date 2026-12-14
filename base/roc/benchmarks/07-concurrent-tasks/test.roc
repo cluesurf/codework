@@ -8,7 +8,7 @@ import pf.Stdout
 import pf.Stderr
 import pf.Sleep
 import pf.OsStr exposing [OsStr]
-import code
+import Code
 
 ActiveWorker : {
     id : Str,
@@ -16,10 +16,10 @@ ActiveWorker : {
     buf : List(U8),
 }
 
-spawn_job! : Str, code.JobInput => Try(ActiveWorker, _)
+spawn_job! : Str, Code.JobInput => Try(ActiveWorker, _)
 spawn_job! = |base_url, job| {
-    url = "${base_url}/job/${code.percent_encode(job.id)}"
-    timeout_str = code.format_timeout_sec(job.timeout_ms)
+    url = "${base_url}/job/${Code.percent_encode(job.id)}"
+    timeout_str = Code.format_timeout_sec(job.timeout_ms)
     child = Cmd.new("curl")
         .args(["-sS", "--max-time", timeout_str, "-w", "\n%{http_code}", url])
         .spawn!()?
@@ -42,15 +42,15 @@ main! = |args| {
         }
     }
 
-    base_url = code.strip_trailing_slash(raw_base_url)
+    base_url = Code.strip_trailing_slash(raw_base_url)
     jobs_bytes = File.read_bytes!(jobs_path)?
     jobs_text = Str.from_utf8(jobs_bytes)?
-    jobs = code.parse_jobs(jobs_text)
+    jobs = Code.parse_jobs(jobs_text)
 
     var $next_idx : U64 = 0
     total_jobs = List.len(jobs)
     var $active : List(ActiveWorker) = []
-    var $results : List(code.JobResult) = []
+    var $results : List(Code.JobResult) = []
 
     while $next_idx < total_jobs || !List.is_empty($active) {
         while List.len($active) < concurrency && $next_idx < total_jobs {
@@ -88,7 +88,7 @@ main! = |args| {
                     }
                     full_buf = List.concat(next_buf, tail)
                     if code_num == 0 {
-                        $results = List.append($results, code.parse_curl_output(worker.id, full_buf))
+                        $results = List.append($results, Code.parse_curl_output(worker.id, full_buf))
                     } else {
                         $results = List.append($results, { id: worker.id, outcome: JobTimeout })
                     }
@@ -104,7 +104,7 @@ main! = |args| {
         }
     }
 
-    sorted = code.sort_results($results)
+    sorted = Code.sort_results($results)
     var $ok_count : U64 = 0
     var $fail_count : U64 = 0
     var $checksum : I64 = 0

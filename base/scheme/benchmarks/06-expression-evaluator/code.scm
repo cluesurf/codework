@@ -200,7 +200,9 @@
                          (raise 'division_by_zero))
                        (when (and (fl= a 0.0) (fl< b 0.0))
                          (raise 'division_by_zero))
-                       (expt a b)))
+                       (if (fl< a 0.0)
+                           (expt a (exact b))
+                           (expt a b))))
                     (else
                      (flmin (flmax (car vals) (cadr vals)) (caddr vals))))))
              (ensure-finite out))))))))

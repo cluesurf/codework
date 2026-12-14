@@ -143,15 +143,17 @@ fn timeval_to_milliseconds(timeval: libc::timeval) -> f64 {
     (timeval.tv_sec as f64) * 1_000.0 + (timeval.tv_usec as f64) / 1_000.0
 }
 
+#[allow(clippy::unnecessary_cast)]
 fn maximum_rss_to_kilobytes(raw: libc::c_long) -> i64 {
     // macOS reports ru_maxrss in bytes; Linux reports it in kilobytes.
+    let value = raw as i64;
     #[cfg(target_os = "macos")]
     {
-        (raw as i64) / 1024
+        value / 1024
     }
     #[cfg(not(target_os = "macos"))]
     {
-        raw as i64
+        value
     }
 }
 

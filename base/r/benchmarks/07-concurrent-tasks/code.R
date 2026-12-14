@@ -24,7 +24,7 @@ decode_chunked <- function(body) {
 }
 
 parse_http_response <- function(job_id, raw_resp) {
-  m <- regexec("^HTTP/[0-9]+\\.[0-9]+\\s+([0-9]+)", raw_resp)
+  m <- regexec("^HTTP/[0-9]+\\.[0-9]+\\s+([0-9]+)", raw_resp, perl = TRUE)
   captures <- regmatches(raw_resp, m)[[1L]]
   if (length(captures) < 2L) {
     return(list(id = job_id, status = "timeout", detail = 0))
@@ -49,7 +49,7 @@ parse_http_response <- function(job_id, raw_resp) {
 
   headers <- tolower(substr(raw_resp, 1L, sep - 1L))
   body <- substr(raw_resp, sep + sep_len, nchar(raw_resp, type = "bytes"))
-  if (grepl("transfer-encoding:[ \t]*chunked", headers)) {
+  if (grepl("transfer-encoding:[ \t]*chunked", headers, perl = TRUE)) {
     body <- decode_chunked(body)
   }
 

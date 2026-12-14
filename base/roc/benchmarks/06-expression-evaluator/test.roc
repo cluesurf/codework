@@ -6,7 +6,7 @@ import pf.File
 import pf.Stdout
 import pf.Stderr
 import pf.OsStr exposing [OsStr]
-import code
+import Code
 
 pad_left_zero : Str, U64 -> Str
 pad_left_zero = |s, width| {
@@ -54,9 +54,9 @@ main! = |args| {
         if Str.is_empty(line) || Str.starts_with(line, "#") {
             continue
         }
-        res_line = match code.eval_line(line) {
+        res_line = match Code.eval_line(line) {
             Ok(v) => "ok ${format_fixed_6(v)}"
-            Err(e) => "error ${code.error_tag(e)}"
+            Err(e) => "error ${Code.error_tag(e)}"
         }
         $out_lines = List.append($out_lines, res_line)
     }

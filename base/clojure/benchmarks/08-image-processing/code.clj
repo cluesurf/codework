@@ -77,8 +77,13 @@
           b (bit-and (int (aget raw (+ p 2))) 0xFF)]
       (aset gray i (+ (* 0.299 r) (* 0.587 g) (* 0.114 b))))))
 
-(defn bilinear-row [^long dy ^long in-w ^long in-h ^long out-w ^long out-h ^doubles gray ^doubles resized]
-  (let [sy (if (> out-h 1) (/ (* (double dy) (double (dec in-h))) (double (dec out-h))) 0.0)
+(defn bilinear-row [dy in-w in-h out-w out-h ^doubles gray ^doubles resized]
+  (let [dy (long dy)
+        in-w (long in-w)
+        in-h (long in-h)
+        out-w (long out-w)
+        out-h (long out-h)
+        sy (if (> out-h 1) (/ (* (double dy) (double (dec in-h))) (double (dec out-h))) 0.0)
         y0 (long (Math/floor sy))
         y1 (Math/min (inc y0) (dec in-h))
         fy (- sy (double y0))
@@ -98,8 +103,11 @@
                  (* fx fy (aget gray (+ row-y1 x1))))]
         (aset resized (+ out-row dx) v)))))
 
-(defn blur-row [^long y ^long out-w ^long out-h ^doubles weights ^doubles resized ^doubles blurred]
-  (let [out-row (* y out-w)
+(defn blur-row [y out-w out-h ^doubles weights ^doubles resized ^doubles blurred]
+  (let [y (long y)
+        out-w (long out-w)
+        out-h (long out-h)
+        out-row (* y out-w)
         max-x (dec out-w)
         max-y (dec out-h)]
     (dotimes [x out-w]
@@ -117,8 +125,11 @@
                     sum))]
         (aset blurred (+ out-row x) (/ acc 256.0))))))
 
-(defn sobel-row [^long y ^long out-w ^long out-h ^doubles blurred ^doubles edges]
-  (let [max-x (dec out-w)
+(defn sobel-row [y out-w out-h ^doubles blurred ^doubles edges]
+  (let [y (long y)
+        out-w (long out-w)
+        out-h (long out-h)
+        max-x (dec out-w)
         max-y (dec out-h)
         ym1 (* (clamp-int (dec y) 0 max-y) out-w)
         y0 (* y out-w)

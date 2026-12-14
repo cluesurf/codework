@@ -98,46 +98,28 @@ function processImage(string $raw, int $outW, int $outH): array {
         }
     }
 
-    $xm2 = [];
     $xm1 = [];
     $xp1 = [];
-    $xp2 = [];
     for ($x = 0; $x < $outW; $x++) {
-        $xm2[$x] = clampInt($x - 2, 0, $outW - 1);
         $xm1[$x] = clampInt($x - 1, 0, $outW - 1);
         $xp1[$x] = clampInt($x + 1, 0, $outW - 1);
-        $xp2[$x] = clampInt($x + 2, 0, $outW - 1);
     }
 
-    $horiz = array_fill(0, $outPixels, 0.0);
-    for ($y = 0; $y < $outH; $y++) {
-        $row = $y * $outW;
-        for ($x = 0; $x < $outW; $x++) {
-            $horiz[$row + $x] =
-                $resized[$row + $xm2[$x]] +
-                4.0 * $resized[$row + $xm1[$x]] +
-                6.0 * $resized[$row + $x] +
-                4.0 * $resized[$row + $xp1[$x]] +
-                $resized[$row + $xp2[$x]];
-        }
-    }
-
+    $weights = [1.0, 4.0, 6.0, 4.0, 1.0];
     $blurred = array_fill(0, $outPixels, 0.0);
-    $inv256 = 1.0 / 256.0;
     for ($y = 0; $y < $outH; $y++) {
-        $ym2 = clampInt($y - 2, 0, $outH - 1) * $outW;
-        $ym1 = clampInt($y - 1, 0, $outH - 1) * $outW;
-        $y0 = $y * $outW;
-        $yp1 = clampInt($y + 1, 0, $outH - 1) * $outW;
-        $yp2 = clampInt($y + 2, 0, $outH - 1) * $outW;
+        $outRow = $y * $outW;
         for ($x = 0; $x < $outW; $x++) {
-            $blurred[$y0 + $x] = (
-                $horiz[$ym2 + $x] +
-                4.0 * $horiz[$ym1 + $x] +
-                6.0 * $horiz[$y0 + $x] +
-                4.0 * $horiz[$yp1 + $x] +
-                $horiz[$yp2 + $x]
-            ) * $inv256;
+            $acc = 0.0;
+            for ($ky = -2; $ky <= 2; $ky++) {
+                $sy = clampInt($y + $ky, 0, $outH - 1) * $outW;
+                $wy = $weights[$ky + 2];
+                for ($kx = -2; $kx <= 2; $kx++) {
+                    $sx = clampInt($x + $kx, 0, $outW - 1);
+                    $acc += $resized[$sy + $sx] * $wy * $weights[$kx + 2];
+                }
+            }
+            $blurred[$outRow + $x] = $acc / 256.0;
         }
     }
 
@@ -161,7 +143,7 @@ function processImage(string $raw, int $outW, int $outH): array {
             $br = $blurred[$yp1 + $r];
             $gx = -$tl + $tr - 2.0 * $ml + 2.0 * $mr - $bl + $br;
             $gy = -$tl - 2.0 * $tc - $tr + $bl + 2.0 * $bc + $br;
-            $mag = hypot($gx, $gy);
+            $mag = sqrt($gx * $gx + $gy * $gy);
             $edges[$y0 + $x] = $mag;
             if ($mag < $minVal) {
                 $minVal = $mag;

@@ -59,8 +59,9 @@ percent_encode = |s| {
 
 format_timeout_sec : U64 -> Str
 format_timeout_sec = |ms| {
-    secs = ms // 1000
-    rem = ms % 1000
+    clamped = if ms < 1 { 1 } else { ms }
+    secs = clamped // 1000
+    rem = clamped % 1000
     var $rem_str = Num.to_str(rem)
     while List.len(Str.to_utf8($rem_str)) < 3 {
         $rem_str = "0${$rem_str}"

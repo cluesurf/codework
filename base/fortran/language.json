@@ -7,6 +7,6 @@
   "codeEntry": "code.f90",
   "testEntry": "test.f90",
   "versionCommand": ["gfortran", "--version"],
-  "buildCommand": ["gfortran", "-O3", "{benchDir}/code.f90", "{benchDir}/test.f90", "-o", "{artifact}"],
+  "buildCommand": ["gfortran", "-O3", "-J", "{buildDirectory}", "{benchmarkDirectory}/code.f90", "{benchmarkDirectory}/test.f90", "-o", "{artifact}"],
   "runCommand": ["{artifact}"]
 }

@@ -1,14 +1,16 @@
 import fs from 'node:fs'
 import { runJobs } from './code.mjs'
 
-const baseUrl = process.argv[2]
+const rawBaseUrl = process.argv[2]
 const jobsPath = process.argv[3]
 const concurrency = Math.max(1, Number(process.argv[4] ?? '4'))
 
-if (!baseUrl || !jobsPath) {
+if (!rawBaseUrl || !jobsPath) {
   console.error('Usage: test.mjs <base_url> <jobs_file> <concurrency>')
   process.exit(1)
 }
+
+const baseUrl = rawBaseUrl.replace(/\/+$/, '')
 
 const jobs = []
 for (const raw of fs.readFileSync(jobsPath, 'utf8').split(/\r?\n/)) {

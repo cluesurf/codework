@@ -7,11 +7,11 @@ raise_eval_error <- function(code) {
 }
 
 is_ident <- function(tok) {
-  grepl("^[A-Za-z_][A-Za-z0-9_]*$", tok)
+  grepl("^[A-Za-z_][A-Za-z0-9_]*$", tok, perl = TRUE)
 }
 
 is_number_token <- function(tok) {
-  grepl("^-?[0-9]+(?:\\.[0-9]+)?$", tok)
+  grepl("^-?[0-9]+(?:\\.[0-9]+)?$", tok, perl = TRUE)
 }
 
 tokenize_sexp <- function(line) {

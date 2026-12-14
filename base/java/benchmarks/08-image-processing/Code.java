@@ -1,9 +1,45 @@
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 
 public class Code {
     public record ImageOutput(byte[] pgmBytes, int minByte, int maxByte, double mean, long pixelSum) {}
+
+    @FunctionalInterface
+    private interface RowRangeTask {
+        void run(int startRow, int endRow);
+    }
+
+    private static void runRowStripes(ExecutorService executor, int workerCount, int rowCount, RowRangeTask task) {
+        if (executor == null || workerCount <= 1 || rowCount <= 1) {
+            task.run(0, rowCount);
+            return;
+        }
+        int stripes = Math.min(workerCount, rowCount);
+        List<Callable<Void>> callables = new ArrayList<>(stripes);
+        for (int w = 0; w < stripes; w++) {
+            final int start = (int) (((long) w * rowCount) / stripes);
+            final int end = (int) (((long) (w + 1) * rowCount) / stripes);
+            callables.add(() -> {
+                task.run(start, end);
+                return null;
+            });
+        }
+        try {
+            for (Future<Void> future : executor.invokeAll(callables)) {
+                future.get();
+            }
+        } catch (Exception e) {
+            if (e instanceof InterruptedException) {
+                Thread.currentThread().interrupt();
+            }
+            throw new RuntimeException(e);
+        }
+    }
 
     private static int clampInt(int value, int lo, int hi) {
         if (value < lo) return lo;
@@ -44,6 +80,10 @@ public class Code {
     }
 
     public static ImageOutput processImage(byte[] raw, int outW, int outH) {
+        return processImage(raw, outW, outH, 1);
+    }
+
+    public static ImageOutput processImage(byte[] raw, int outW, int outH, int workers) {
         P6Header header = parseP6Header(raw);
         int inW = header.width();
         int inH = header.height();
@@ -58,71 +98,89 @@ public class Code {
             gray[i] = 0.299 * r + 0.587 * g + 0.114 * b;
         }
 
+        int workerCount = Math.max(1, workers);
         int outCount = outW * outH;
         double[] resized = new double[outCount];
-        for (int dy = 0; dy < outH; dy++) {
-            double sy = outH > 1 ? (double) dy * (inH - 1) / (outH - 1) : 0.0;
-            int y0 = (int) Math.floor(sy);
-            int y1 = Math.min(y0 + 1, inH - 1);
-            double fy = sy - y0;
-            double oneMinusFy = 1.0 - fy;
-            int rowY0 = y0 * inW;
-            int rowY1 = y1 * inW;
-            int outRow = dy * outW;
-            for (int dx = 0; dx < outW; dx++) {
-                double sx = outW > 1 ? (double) dx * (inW - 1) / (outW - 1) : 0.0;
-                int x0 = (int) Math.floor(sx);
-                int x1 = Math.min(x0 + 1, inW - 1);
-                double fx = sx - x0;
-                double oneMinusFx = 1.0 - fx;
-                resized[outRow + dx] =
-                    oneMinusFx * oneMinusFy * gray[rowY0 + x0] +
-                    fx * oneMinusFy * gray[rowY0 + x1] +
-                    oneMinusFx * fy * gray[rowY1 + x0] +
-                    fx * fy * gray[rowY1 + x1];
-            }
-        }
-
-        double[] weights = {1.0, 4.0, 6.0, 4.0, 1.0};
         double[] blurred = new double[outCount];
-        for (int y = 0; y < outH; y++) {
-            int outRow = y * outW;
-            for (int x = 0; x < outW; x++) {
-                double acc = 0.0;
-                for (int ky = -2; ky <= 2; ky++) {
-                    int sy = clampInt(y + ky, 0, outH - 1) * outW;
-                    double wy = weights[ky + 2];
-                    for (int kx = -2; kx <= 2; kx++) {
-                        int sx = clampInt(x + kx, 0, outW - 1);
-                        acc += resized[sy + sx] * wy * weights[kx + 2];
+        double[] edges = new double[outCount];
+        double[] weights = {1.0, 4.0, 6.0, 4.0, 1.0};
+
+        ExecutorService executor = workerCount > 1 ? Executors.newFixedThreadPool(workerCount) : null;
+        try {
+            runRowStripes(executor, workerCount, outH, (startY, endY) -> {
+                for (int dy = startY; dy < endY; dy++) {
+                    double sy = outH > 1 ? (double) dy * (inH - 1) / (outH - 1) : 0.0;
+                    int y0 = (int) Math.floor(sy);
+                    int y1 = Math.min(y0 + 1, inH - 1);
+                    double fy = sy - y0;
+                    double oneMinusFy = 1.0 - fy;
+                    int rowY0 = y0 * inW;
+                    int rowY1 = y1 * inW;
+                    int outRow = dy * outW;
+                    for (int dx = 0; dx < outW; dx++) {
+                        double sx = outW > 1 ? (double) dx * (inW - 1) / (outW - 1) : 0.0;
+                        int x0 = (int) Math.floor(sx);
+                        int x1 = Math.min(x0 + 1, inW - 1);
+                        double fx = sx - x0;
+                        double oneMinusFx = 1.0 - fx;
+                        resized[outRow + dx] =
+                            oneMinusFx * oneMinusFy * gray[rowY0 + x0] +
+                            fx * oneMinusFy * gray[rowY0 + x1] +
+                            oneMinusFx * fy * gray[rowY1 + x0] +
+                            fx * fy * gray[rowY1 + x1];
                     }
                 }
-                blurred[outRow + x] = acc / 256.0;
+            });
+
+            runRowStripes(executor, workerCount, outH, (startY, endY) -> {
+                for (int y = startY; y < endY; y++) {
+                    int outRow = y * outW;
+                    for (int x = 0; x < outW; x++) {
+                        double acc = 0.0;
+                        for (int ky = -2; ky <= 2; ky++) {
+                            int sy = clampInt(y + ky, 0, outH - 1) * outW;
+                            double wy = weights[ky + 2];
+                            for (int kx = -2; kx <= 2; kx++) {
+                                int sx = clampInt(x + kx, 0, outW - 1);
+                                acc += resized[sy + sx] * wy * weights[kx + 2];
+                            }
+                        }
+                        blurred[outRow + x] = acc / 256.0;
+                    }
+                }
+            });
+
+            runRowStripes(executor, workerCount, outH, (startY, endY) -> {
+                for (int y = startY; y < endY; y++) {
+                    int ym1 = clampInt(y - 1, 0, outH - 1) * outW;
+                    int y0 = y * outW;
+                    int yp1 = clampInt(y + 1, 0, outH - 1) * outW;
+                    for (int x = 0; x < outW; x++) {
+                        int xm1 = clampInt(x - 1, 0, outW - 1);
+                        int xp1 = clampInt(x + 1, 0, outW - 1);
+                        double gx =
+                            -blurred[ym1 + xm1] + blurred[ym1 + xp1] -
+                            2.0 * blurred[y0 + xm1] + 2.0 * blurred[y0 + xp1] -
+                            blurred[yp1 + xm1] + blurred[yp1 + xp1];
+                        double gy =
+                            -blurred[ym1 + xm1] - 2.0 * blurred[ym1 + x] - blurred[ym1 + xp1] +
+                            blurred[yp1 + xm1] + 2.0 * blurred[yp1 + x] + blurred[yp1 + xp1];
+                        edges[y0 + x] = Math.sqrt(gx * gx + gy * gy);
+                    }
+                }
+            });
+        } finally {
+            if (executor != null) {
+                executor.shutdown();
             }
         }
 
-        double[] edges = new double[outCount];
         double minVal = Double.POSITIVE_INFINITY;
         double maxVal = Double.NEGATIVE_INFINITY;
-        for (int y = 0; y < outH; y++) {
-            int ym1 = clampInt(y - 1, 0, outH - 1) * outW;
-            int y0 = y * outW;
-            int yp1 = clampInt(y + 1, 0, outH - 1) * outW;
-            for (int x = 0; x < outW; x++) {
-                int xm1 = clampInt(x - 1, 0, outW - 1);
-                int xp1 = clampInt(x + 1, 0, outW - 1);
-                double gx =
-                    -blurred[ym1 + xm1] + blurred[ym1 + xp1] -
-                    2.0 * blurred[y0 + xm1] + 2.0 * blurred[y0 + xp1] -
-                    blurred[yp1 + xm1] + blurred[yp1 + xp1];
-                double gy =
-                    -blurred[ym1 + xm1] - 2.0 * blurred[ym1 + x] - blurred[ym1 + xp1] +
-                    blurred[yp1 + xm1] + 2.0 * blurred[yp1 + x] + blurred[yp1 + xp1];
-                double mag = Math.hypot(gx, gy);
-                edges[y0 + x] = mag;
-                if (mag < minVal) minVal = mag;
-                if (mag > maxVal) maxVal = mag;
-            }
+        for (int i = 0; i < outCount; i++) {
+            double mag = edges[i];
+            if (mag < minVal) minVal = mag;
+            if (mag > maxVal) maxVal = mag;
         }
 
         byte[] headerBytes = ("P5\n" + outW + " " + outH + "\n255\n").getBytes(StandardCharsets.US_ASCII);

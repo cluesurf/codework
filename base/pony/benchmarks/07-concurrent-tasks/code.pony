@@ -141,7 +141,7 @@ actor JobRunner
   fun ref _close_conn() =>
     match _conn
     | let c: TCPConnection =>
-      c.dispose()
+      c.hard_close()
       _conn = None
     end
 
@@ -257,8 +257,8 @@ actor JobRunner
     trimmed_mut.strip()
     let trimmed: String = consume trimmed_mut
     try
-      let val = trimmed.i64()?
-      JobOutcome(_job.id, 0, val)
+      let parsed_val = trimmed.i64()?
+      JobOutcome(_job.id, 0, parsed_val)
     else
       JobOutcome(_job.id, 2, 0)
     end

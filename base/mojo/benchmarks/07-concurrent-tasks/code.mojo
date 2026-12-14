@@ -28,6 +28,8 @@ import urllib.parse
 import urllib.request
 
 def execute_job(base_url, job_id, timeout_ms):
+    if timeout_ms <= 0:
+        return (job_id, "timeout", 0)
     endpoint = base_url + "/job/" + urllib.parse.quote(job_id, safe="")
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
     try:
@@ -49,7 +51,7 @@ def execute_job(base_url, job_id, timeout_ms):
     var execute_job = ns["execute_job"]
 
     var results = builtins.list()
-    var job_count = Int(builtins.len(py_jobs))
+    var job_count = Int(py=builtins.len(py_jobs))
     if job_count > 0:
         var worker_count = concurrency if concurrency < job_count else job_count
         var executor = futures.ThreadPoolExecutor(max_workers=worker_count)

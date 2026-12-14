@@ -18,13 +18,17 @@ def percent_encode(input : String) : String
 end
 
 def run_job(uri : URI, base_path : String, job_id : String, timeout_ms : Int64) : Tuple(String, String, Int64)
-  client = HTTP::Client.new(uri)
-  span = timeout_ms.milliseconds
-  client.connect_timeout = span
-  client.read_timeout = span
-  client.write_timeout = span
+  return {job_id, "timeout", 0_i64} if timeout_ms <= 0
+
+  client : HTTP::Client? = nil
   begin
-    response = client.get("#{base_path}/job/#{percent_encode(job_id)}")
+    c = HTTP::Client.new(uri)
+    client = c
+    span = timeout_ms.milliseconds
+    c.connect_timeout = span
+    c.read_timeout = span
+    c.write_timeout = span
+    response = c.get("#{base_path}/job/#{percent_encode(job_id)}")
     if response.status_code != 200
       return {job_id, "http_error", response.status_code.to_i64}
     end
@@ -33,7 +37,7 @@ def run_job(uri : URI, base_path : String, job_id : String, timeout_ms : Int64) 
   rescue IO::Error | ArgumentError
     {job_id, "timeout", 0_i64}
   ensure
-    client.close
+    client.try(&.close)
   end
 end
 

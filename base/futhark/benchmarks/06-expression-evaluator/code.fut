@@ -107,7 +107,7 @@ def evaluate_expression [n] (src: [n]u8) : (i64, f64) =
          let st_fk = replicate max_nodes 0i64
          let st_ni = replicate max_nodes 0i64
          let st_ac = replicate max_nodes 0i64
-         let (parse_err, pos, next_node, sp, root_idx, n_kind, n_op, n_num, n_ts, n_tl, n_c0, n_c1, n_c2) =
+         let (parse_err, pos, next_node, sp, root_idx, n_kind, n_op, n_num, n_ts, n_tl, n_c0, n_c1, n_c2, _, _, _) =
            loop (err, pos, nn, sp, root, nk, no, nu, nts, ntl, nc0, nc1, nc2, sfk, sni, sac) =
                 (0i64, 0i64, 0i64, 1i64, -1i64, n_kind, n_op, n_num, n_ts, n_tl, n_c0, n_c1, n_c2, st_fk with [0] = 0, st_ni with [0] = -1, st_ac with [0] = 0)
            while err == 0 && pos < ntoks do
@@ -219,7 +219,7 @@ def evaluate_expression [n] (src: [n]u8) : (i64, f64) =
               let env_s = replicate cap 0i64
               let env_l = replicate cap 0i64
               let env_v = replicate cap 0.0
-              let (eval_err, _, vsp, val_st) =
+              let (eval_err, _, vsp, _, _, _, val_st, _, _, _) =
                 loop (err, esp, vsp, env_top, ev_ni, ev_ph, val_st, env_s, env_l, env_v) =
                      (0i64, 1i64, 0i64, 0i64, ev_ni with [0] = root_idx, ev_ph with [0] = 0, val_st, env_s, env_l, env_v)
                 while err == 0 && esp > 0 do
@@ -243,8 +243,8 @@ def evaluate_expression [n] (src: [n]u8) : (i64, f64) =
                      else if kind == 2 then
                        if ph == 0
                        then
-                         let ev_ni = ev_ni with [esp'] = ni with [esp' + 1] = n_c0[ni]
-                         let ev_ph = ev_ph with [esp'] = 1 with [esp' + 1] = 0
+                         let ev_ni = (ev_ni with [esp'] = ni) with [esp' + 1] = n_c0[ni]
+                         let ev_ph = (ev_ph with [esp'] = 1) with [esp' + 1] = 0
                          in (0i64, esp' + 2, vsp, env_top, ev_ni, ev_ph, val_st, env_s, env_l, env_v)
                        else
                          let v = -val_st[vsp - 1]
@@ -254,8 +254,8 @@ def evaluate_expression [n] (src: [n]u8) : (i64, f64) =
                      else if kind == 3 then
                        if ph == 0
                        then
-                         let ev_ni = ev_ni with [esp'] = ni with [esp' + 1] = n_c1[ni] with [esp' + 2] = n_c0[ni]
-                         let ev_ph = ev_ph with [esp'] = 1 with [esp' + 1] = 0 with [esp' + 2] = 0
+                         let ev_ni = ((ev_ni with [esp'] = ni) with [esp' + 1] = n_c1[ni]) with [esp' + 2] = n_c0[ni]
+                         let ev_ph = ((ev_ph with [esp'] = 1) with [esp' + 1] = 0) with [esp' + 2] = 0
                          in (0i64, esp' + 3, vsp, env_top, ev_ni, ev_ph, val_st, env_s, env_l, env_v)
                        else
                          let r = val_st[vsp - 1]
@@ -275,8 +275,8 @@ def evaluate_expression [n] (src: [n]u8) : (i64, f64) =
                      else if kind == 4 then
                        if ph == 0
                        then
-                         let ev_ni = ev_ni with [esp'] = ni with [esp' + 1] = n_c0[ni]
-                         let ev_ph = ev_ph with [esp'] = 1 with [esp' + 1] = 0
+                         let ev_ni = (ev_ni with [esp'] = ni) with [esp' + 1] = n_c0[ni]
+                         let ev_ph = (ev_ph with [esp'] = 1) with [esp' + 1] = 0
                          in (0i64, esp' + 2, vsp, env_top, ev_ni, ev_ph, val_st, env_s, env_l, env_v)
                        else if ph == 1
                        then
@@ -284,8 +284,8 @@ def evaluate_expression [n] (src: [n]u8) : (i64, f64) =
                          let env_s = env_s with [env_top] = n_ts[ni]
                          let env_l = env_l with [env_top] = n_tl[ni]
                          let env_v = env_v with [env_top] = v
-                         let ev_ni = ev_ni with [esp'] = ni with [esp' + 1] = n_c1[ni]
-                         let ev_ph = ev_ph with [esp'] = 2 with [esp' + 1] = 0
+                         let ev_ni = (ev_ni with [esp'] = ni) with [esp' + 1] = n_c1[ni]
+                         let ev_ph = (ev_ph with [esp'] = 2) with [esp' + 1] = 0
                          in (0i64, esp' + 2, vsp - 1, env_top + 1, ev_ni, ev_ph, val_st, env_s, env_l, env_v)
                        else
                          (0i64, esp', vsp, env_top - 1, ev_ni, ev_ph, val_st, env_s, env_l, env_v)
@@ -311,12 +311,12 @@ def evaluate_expression [n] (src: [n]u8) : (i64, f64) =
                             let ev_ph = ev_ph with [esp'] = 1
                             let ev_ni =
                               if ac == 1 then ev_ni with [esp' + 1] = n_c0[ni]
-                              else if ac == 2 then ev_ni with [esp' + 1] = n_c1[ni] with [esp' + 2] = n_c0[ni]
-                              else ev_ni with [esp' + 1] = n_c2[ni] with [esp' + 2] = n_c1[ni] with [esp' + 3] = n_c0[ni]
+                              else if ac == 2 then (ev_ni with [esp' + 1] = n_c1[ni]) with [esp' + 2] = n_c0[ni]
+                              else ((ev_ni with [esp' + 1] = n_c2[ni]) with [esp' + 2] = n_c1[ni]) with [esp' + 3] = n_c0[ni]
                             let ev_ph =
                               if ac == 1 then ev_ph with [esp' + 1] = 0
-                              else if ac == 2 then ev_ph with [esp' + 1] = 0 with [esp' + 2] = 0
-                              else ev_ph with [esp' + 1] = 0 with [esp' + 2] = 0 with [esp' + 3] = 0
+                              else if ac == 2 then (ev_ph with [esp' + 1] = 0) with [esp' + 2] = 0
+                              else ((ev_ph with [esp' + 1] = 0) with [esp' + 2] = 0) with [esp' + 3] = 0
                             in (0i64, esp' + 1 + ac, vsp, env_top, ev_ni, ev_ph, val_st, env_s, env_l, env_v)
                           else
                             let out =

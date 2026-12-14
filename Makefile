@@ -13,14 +13,14 @@ test:
 
 verify: build
 ifdef LANGUAGE
-	node task/run.ts --language $(LANGUAGE) --profile verify
+	$(RUNNER) verify --language $(LANGUAGE)
 else
-	node task/run.ts --profile verify
+	$(RUNNER) verify
 endif
 
 bench: build
 ifdef LANGUAGE
-	node task/run.ts --language $(LANGUAGE) --runs $(RUNS) --profile $(PROFILE) --output $(OUTPUT)
+	$(RUNNER) bench --language $(LANGUAGE) --runs $(RUNS) --profile $(PROFILE) --output $(OUTPUT)
 else
-	node task/run.ts --runs $(RUNS) --profile $(PROFILE) --output $(OUTPUT)
+	$(RUNNER) bench --runs $(RUNS) --profile $(PROFILE) --output $(OUTPUT)
 endif

@@ -46,7 +46,8 @@ func parseP6Header(_ bytes: UnsafeBufferPointer<UInt8>) -> (width: Int, height: 
     return (width, height, index + 1)
 }
 
-func processImage(rawData: Data, outW: Int, outH: Int) -> ProcessedImage? {
+func processImage(rawData: Data, outW: Int, outH: Int, workers: Int = 1) -> ProcessedImage? {
+    guard outW > 0, outH > 0 else { return nil }
     var inW = 0
     var inH = 0
     var gray: [Double] = []
@@ -56,8 +57,9 @@ func processImage(rawData: Data, outW: Int, outH: Int) -> ProcessedImage? {
         guard let header = parseP6Header(bytes) else { return false }
         inW = header.width
         inH = header.height
+        guard inW > 0, inH > 0 else { return false }
         let pixelCount = inW * inH
-        guard header.offset + pixelCount * 3 <= bytes.count else { return false }
+        guard header.offset <= bytes.count, pixelCount * 3 <= bytes.count - header.offset else { return false }
         gray = [Double](repeating: 0.0, count: pixelCount)
         for i in 0..<pixelCount {
             let p = header.offset + i * 3
@@ -69,70 +71,147 @@ func processImage(rawData: Data, outW: Int, outH: Int) -> ProcessedImage? {
     guard parsed else { return nil }
 
     let outCount = outW * outH
+    let threadCount = max(1, min(workers, outH))
+    let rowsPerWorker = (outH + threadCount - 1) / threadCount
+
     var resized = [Double](repeating: 0.0, count: outCount)
-    for dy in 0..<outH {
-        let sy = outH > 1 ? Double(dy * (inH - 1)) / Double(outH - 1) : 0.0
-        let y0 = Int(floor(sy))
-        let y1 = min(y0 + 1, inH - 1)
-        let fy = sy - Double(y0)
-        let oneMinusFy = 1.0 - fy
-        let rowY0 = y0 * inW
-        let rowY1 = y1 * inW
-        let outRow = dy * outW
-        for dx in 0..<outW {
-            let sx = outW > 1 ? Double(dx * (inW - 1)) / Double(outW - 1) : 0.0
-            let x0 = Int(floor(sx))
-            let x1 = min(x0 + 1, inW - 1)
-            let fx = sx - Double(x0)
-            let oneMinusFx = 1.0 - fx
-            resized[outRow + dx] =
-                oneMinusFx * oneMinusFy * gray[rowY0 + x0] +
-                fx * oneMinusFy * gray[rowY0 + x1] +
-                oneMinusFx * fy * gray[rowY1 + x0] +
-                fx * fy * gray[rowY1 + x1]
+    gray.withUnsafeBufferPointer { grayBuf in
+        resized.withUnsafeMutableBufferPointer { resizedBuf in
+            guard let grayPtr = grayBuf.baseAddress, let resizedPtr = resizedBuf.baseAddress else { return }
+            let runResize: (Int, Int) -> Void = { yStart, yEnd in
+                for dy in yStart..<yEnd {
+                    let sy = outH > 1 ? Double(dy * (inH - 1)) / Double(outH - 1) : 0.0
+                    let y0 = Int(floor(sy))
+                    let y1 = min(y0 + 1, inH - 1)
+                    let fy = sy - Double(y0)
+                    let oneMinusFy = 1.0 - fy
+                    let rowY0 = y0 * inW
+                    let rowY1 = y1 * inW
+                    let outRow = dy * outW
+                    for dx in 0..<outW {
+                        let sx = outW > 1 ? Double(dx * (inW - 1)) / Double(outW - 1) : 0.0
+                        let x0 = Int(floor(sx))
+                        let x1 = min(x0 + 1, inW - 1)
+                        let fx = sx - Double(x0)
+                        let oneMinusFx = 1.0 - fx
+                        resizedPtr[outRow + dx] =
+                            oneMinusFx * oneMinusFy * grayPtr[rowY0 + x0] +
+                            fx * oneMinusFy * grayPtr[rowY0 + x1] +
+                            oneMinusFx * fy * grayPtr[rowY1 + x0] +
+                            fx * fy * grayPtr[rowY1 + x1]
+                    }
+                }
+            }
+            if threadCount <= 1 {
+                runResize(0, outH)
+            } else {
+                DispatchQueue.concurrentPerform(iterations: threadCount) { t in
+                    let yStart = t * rowsPerWorker
+                    if yStart >= outH { return }
+                    let yEnd = min(outH, yStart + rowsPerWorker)
+                    runResize(yStart, yEnd)
+                }
+            }
         }
     }
 
     let weights: [Double] = [1.0, 4.0, 6.0, 4.0, 1.0]
     var blurred = [Double](repeating: 0.0, count: outCount)
-    for y in 0..<outH {
-        let outRow = y * outW
-        for x in 0..<outW {
-            var acc = 0.0
-            for ky in -2...2 {
-                let sy = clampInt(y + ky, 0, outH - 1) * outW
-                let wy = weights[ky + 2]
-                for kx in -2...2 {
-                    let sx = clampInt(x + kx, 0, outW - 1)
-                    acc += resized[sy + sx] * wy * weights[kx + 2]
+    resized.withUnsafeBufferPointer { resizedBuf in
+        blurred.withUnsafeMutableBufferPointer { blurredBuf in
+            weights.withUnsafeBufferPointer { weightsBuf in
+                guard let resizedPtr = resizedBuf.baseAddress,
+                      let blurredPtr = blurredBuf.baseAddress,
+                      let weightsPtr = weightsBuf.baseAddress else { return }
+                let runBlur: (Int, Int) -> Void = { yStart, yEnd in
+                    for y in yStart..<yEnd {
+                        let outRow = y * outW
+                        for x in 0..<outW {
+                            var acc = 0.0
+                            for ky in -2...2 {
+                                let sy = clampInt(y + ky, 0, outH - 1) * outW
+                                let wy = weightsPtr[ky + 2]
+                                for kx in -2...2 {
+                                    let sx = clampInt(x + kx, 0, outW - 1)
+                                    acc += resizedPtr[sy + sx] * wy * weightsPtr[kx + 2]
+                                }
+                            }
+                            blurredPtr[outRow + x] = acc / 256.0
+                        }
+                    }
+                }
+                if threadCount <= 1 {
+                    runBlur(0, outH)
+                } else {
+                    DispatchQueue.concurrentPerform(iterations: threadCount) { t in
+                        let yStart = t * rowsPerWorker
+                        if yStart >= outH { return }
+                        let yEnd = min(outH, yStart + rowsPerWorker)
+                        runBlur(yStart, yEnd)
+                    }
                 }
             }
-            blurred[outRow + x] = acc / 256.0
         }
     }
 
     var edges = [Double](repeating: 0.0, count: outCount)
+    var localMins = [Double](repeating: Double.infinity, count: threadCount)
+    var localMaxs = [Double](repeating: -Double.infinity, count: threadCount)
+
+    blurred.withUnsafeBufferPointer { blurredBuf in
+        edges.withUnsafeMutableBufferPointer { edgesBuf in
+            localMins.withUnsafeMutableBufferPointer { minsBuf in
+                localMaxs.withUnsafeMutableBufferPointer { maxsBuf in
+                    guard let blurredPtr = blurredBuf.baseAddress,
+                          let edgesPtr = edgesBuf.baseAddress,
+                          let minsPtr = minsBuf.baseAddress,
+                          let maxsPtr = maxsBuf.baseAddress else { return }
+                    let runSobel: (Int, Int, Int) -> Void = { yStart, yEnd, worker in
+                        var lmin = Double.infinity
+                        var lmax = -Double.infinity
+                        for y in yStart..<yEnd {
+                            let ym1 = clampInt(y - 1, 0, outH - 1) * outW
+                            let y0 = y * outW
+                            let yp1 = clampInt(y + 1, 0, outH - 1) * outW
+                            for x in 0..<outW {
+                                let xm1 = clampInt(x - 1, 0, outW - 1)
+                                let xp1 = clampInt(x + 1, 0, outW - 1)
+                                let gx =
+                                    -blurredPtr[ym1 + xm1] + blurredPtr[ym1 + xp1] -
+                                    2.0 * blurredPtr[y0 + xm1] + 2.0 * blurredPtr[y0 + xp1] -
+                                    blurredPtr[yp1 + xm1] + blurredPtr[yp1 + xp1]
+                                let gy =
+                                    -blurredPtr[ym1 + xm1] - 2.0 * blurredPtr[ym1 + x] - blurredPtr[ym1 + xp1] +
+                                    blurredPtr[yp1 + xm1] + 2.0 * blurredPtr[yp1 + x] + blurredPtr[yp1 + xp1]
+                                let mag = hypot(gx, gy)
+                                edgesPtr[y0 + x] = mag
+                                if mag < lmin { lmin = mag }
+                                if mag > lmax { lmax = mag }
+                            }
+                        }
+                        minsPtr[worker] = lmin
+                        maxsPtr[worker] = lmax
+                    }
+                    if threadCount <= 1 {
+                        runSobel(0, outH, 0)
+                    } else {
+                        DispatchQueue.concurrentPerform(iterations: threadCount) { t in
+                            let yStart = t * rowsPerWorker
+                            if yStart >= outH { return }
+                            let yEnd = min(outH, yStart + rowsPerWorker)
+                            runSobel(yStart, yEnd, t)
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     var minVal = Double.infinity
     var maxVal = -Double.infinity
-    for y in 0..<outH {
-        let ym1 = clampInt(y - 1, 0, outH - 1) * outW
-        let y0 = y * outW
-        let yp1 = clampInt(y + 1, 0, outH - 1) * outW
-        for x in 0..<outW {
-            let xm1 = clampInt(x - 1, 0, outW - 1)
-            let xp1 = clampInt(x + 1, 0, outW - 1)
-            let gx =
-                -blurred[ym1 + xm1] + blurred[ym1 + xp1] -
-                2.0 * blurred[y0 + xm1] + 2.0 * blurred[y0 + xp1] -
-                blurred[yp1 + xm1] + blurred[yp1 + xp1]
-            let gy =
-                -blurred[ym1 + xm1] - 2.0 * blurred[ym1 + x] - blurred[ym1 + xp1] +
-                blurred[yp1 + xm1] + 2.0 * blurred[yp1 + x] + blurred[yp1 + xp1]
-            let mag = hypot(gx, gy)
-            edges[y0 + x] = mag
-            if mag < minVal { minVal = mag }
-            if mag > maxVal { maxVal = mag }
-        }
+    for t in 0..<threadCount {
+        if localMins[t] < minVal { minVal = localMins[t] }
+        if localMaxs[t] > maxVal { maxVal = localMaxs[t] }
     }
 
     var pixels = [UInt8](repeating: 0, count: outCount)

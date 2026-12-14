@@ -163,8 +163,8 @@ pub fn execute_job(host string, port string, host_header string, job Job) JobRes
 		conn.close() or {}
 	}
 
-	conn.set_write_timeout(rem_ms * time.millisecond)
-	conn.set_read_timeout(rem_ms * time.millisecond)
+	conn.set_write_timeout(time.Duration(rem_ms) * time.millisecond)
+	conn.set_read_timeout(time.Duration(rem_ms) * time.millisecond)
 
 	encoded_id := percent_encode(job.id)
 	request := 'GET /job/${encoded_id} HTTP/1.1\r\nHost: ${host_header}\r\nConnection: close\r\n\r\n'
@@ -185,7 +185,7 @@ pub fn execute_job(host string, port string, host_header string, job Job) JobRes
 				kind: .timeout
 			}
 		}
-		conn.set_read_timeout(rem_ms * time.millisecond)
+		conn.set_read_timeout(time.Duration(rem_ms) * time.millisecond)
 		n := conn.read(mut chunk) or {
 			if err is io.Eof {
 				break

@@ -81,7 +81,7 @@ fun hex-digit-val(c : char) : int
   else if c >= 'A' && c <= 'F' then c.int - 55
   else 0
 
-fun hex-to-bytes-vec(hex : string) : vector<int>
+fun hex-to-bytes-vec(hex : string) : exn vector<int>
   val cs = hex.list.vector
   val n = cs.length / 2
   vector-init(n) fn(i)
@@ -90,7 +90,7 @@ fun hex-to-bytes-vec(hex : string) : vector<int>
 fun is-ws-byte(b : int) : bool
   b == 32 || b == 9 || b == 10 || b == 13
 
-fun parse-p6-header(raw : vector<int>) : exn (int, int, int)
+fun parse-p6-header(raw : vector<int>) : <exn,div> (int, int, int)
   val total = raw.length
   var idx := 0
   var tokens : list<string> := Nil

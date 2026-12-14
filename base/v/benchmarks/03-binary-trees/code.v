@@ -37,7 +37,7 @@ pub fn run_binary_trees(requested int) []string {
 	for depth <= effective_max {
 		iterations := u64(1) << u32(effective_max - depth + min_depth)
 		mut total := u64(0)
-		for _ in 0 .. iterations {
+		for _ in u64(0) .. iterations {
 			tree := make_tree(depth)
 			total += check_tree(tree)
 		}

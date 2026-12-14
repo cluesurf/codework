@@ -1,18 +1,20 @@
+{-# OPTIONS_GHC -fno-cse -fno-full-laziness #-}
 {-# LANGUAGE BangPatterns #-}
 
 module Code (Tree (..), makeTree, checkTree, sumTrees) where
 
-data Tree = Leaf | Node !Tree !Tree
+data Tree = Leaf !Int | Node !Int !Tree !Tree
 
 {-# NOINLINE makeTree #-}
-makeTree :: Int -> Tree
-makeTree !d
-  | d <= 0 = Leaf
-  | otherwise = Node (makeTree (d - 1)) (makeTree (d - 1))
+makeTree :: Int -> Int -> Tree
+makeTree !d !s
+  | d <= 0 = Leaf s
+  | otherwise = Node s (makeTree (d - 1) (s * 2 + 1)) (makeTree (d - 1) (s * 2 + 2))
 
+{-# NOINLINE checkTree #-}
 checkTree :: Tree -> Int
-checkTree Leaf = 1
-checkTree (Node l r) = 1 + checkTree l + checkTree r
+checkTree (Leaf !_) = 1
+checkTree (Node !_ l r) = 1 + checkTree l + checkTree r
 
 sumTrees :: Int -> Int -> Int
 sumTrees !depth !iterations = go 0 depth 0
@@ -20,4 +22,4 @@ sumTrees !depth !iterations = go 0 depth 0
     go :: Int -> Int -> Int -> Int
     go !i !d !acc
       | i >= iterations = acc
-      | otherwise = go (i + 1) d (acc + checkTree (makeTree d))
+      | otherwise = go (i + 1) d (acc + checkTree (makeTree d i))

@@ -3,10 +3,10 @@ import std.conv : to;
 import std.file : read;
 import std.stdio : stderr, writefln;
 
-void main(string[] args) {
+int main(string[] args) {
     if (args.length < 2) {
         stderr.writeln("Usage: program <input_file> [top_n]");
-        return;
+        return 1;
     }
 
     string filePath = args[1];
@@ -23,4 +23,5 @@ void main(string[] args) {
         writefln("%s %d", entry.word, entry.count);
     }
     writefln("total %d unique %d", res.total, res.unique);
+    return 0;
 }

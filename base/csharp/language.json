@@ -11,13 +11,13 @@
   "buildCommand": [
     "dotnet",
     "build",
-    "{benchDir}/program.csproj",
+    "{benchmarkDirectory}/program.csproj",
     "-c",
     "Release",
     "-o",
-    "{buildDir}",
-    "-p:BaseIntermediateOutputPath={buildDir}/obj/",
-    "-p:MSBuildProjectExtensionsPath={buildDir}/obj/",
+    "{buildDirectory}",
+    "-p:BaseIntermediateOutputPath={buildDirectory}/obj/",
+    "-p:MSBuildProjectExtensionsPath={buildDirectory}/obj/",
     "--nologo",
     "-v",
     "q"

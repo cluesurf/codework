@@ -3,10 +3,10 @@
   "name": "D",
   "category": "standard",
   "tags": ["multithreaded", "garbage_collected", "aot", "standard_library"],
-  "entry": "main.d",
+  "entry": "test.d",
   "codeEntry": "code.d",
   "testEntry": "test.d",
   "versionCommand": ["ldc2", "--version"],
-  "buildCommand": ["ldc2", "-O3", "-release", "{benchDir}/code.d", "{benchDir}/test.d", "-of={artifact}"],
+  "buildCommand": ["ldc2", "-O3", "-release", "-I{benchmarkDirectory}", "{code}", "{source}", "-of={artifact}"],
   "runCommand": ["{artifact}"]
 }

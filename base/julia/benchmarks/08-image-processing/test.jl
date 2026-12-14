@@ -12,9 +12,10 @@ function main()
     output_path = ARGS[2]
     out_w = parse(Int, ARGS[3])
     out_h = parse(Int, ARGS[4])
+    workers = length(ARGS) >= 5 ? max(1, parse(Int, ARGS[5])) : 1
 
     raw = read(input_path)
-    pixels, min_byte, max_byte, mean_val, total = process_image(raw, out_w, out_h)
+    pixels, min_byte, max_byte, mean_val, total = process_image(raw, out_w, out_h, workers)
 
     open(output_path, "w") do io
         write(io, "P5\n$(out_w) $(out_h)\n255\n")

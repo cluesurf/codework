@@ -38,7 +38,7 @@ pub fun main()
   val content = read-text-file(file-path.path)
   content.split("\n").foreach fn(raw)
     val line = raw.trim
-    if !line.is-empty && !line.starts-with("#") then
+    if !line.is-empty && !line.starts-with("#").is-just then
       match evaluate(line)
         Err(tag) -> println("error " ++ tag)
         Ok(v) ->

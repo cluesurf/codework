@@ -9,7 +9,7 @@ def check_tree [m] (nodes: [m]i64) : i64 =
   then 0i64
   else
     let stack = replicate m 0i64
-    let (total, _) =
+    let (total, _, _) =
       loop (acc, sp, stack) = (0i64, 1i64, stack) while sp > 0 do
         let sp' = sp - 1
         let idx = stack[sp']
@@ -39,9 +39,9 @@ def run_binary_trees (max_depth: i64) : (i64, []i64, i64) =
   let long_lived = make_tree effective_max
   let steps = (effective_max - min_depth) / 2 + 1
   let depth_totals =
-    tabulate steps (\s ->
+    loop totals = replicate steps 0i64 for s < steps do
       let depth = min_depth + s * 2
       let iterations = 1i64 << (effective_max - depth + min_depth)
-      in sum_trees depth iterations)
+      in totals with [s] = sum_trees depth iterations
   let long_lived_check = check_tree long_lived
   in (stretch_check, depth_totals, long_lived_check)

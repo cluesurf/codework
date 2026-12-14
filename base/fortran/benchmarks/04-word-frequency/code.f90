@@ -2,13 +2,14 @@ module code_module
   use, intrinsic :: iso_fortran_env, only: int64
   implicit none
 
-  integer, parameter :: MAX_WLEN = 128
-
   integer :: table_cap = 0
   integer :: entry_count = 0
   integer :: entry_cap = 0
+  integer :: arena_cap = 0
+  integer :: arena_len = 0
   integer, allocatable :: slots(:)
-  character(len=MAX_WLEN), allocatable :: words(:)
+  character(len=:), allocatable :: arena
+  integer, allocatable :: word_starts(:)
   integer, allocatable :: word_lens(:)
   integer(int64), allocatable :: counts(:)
   integer, allocatable :: order(:)
@@ -19,35 +20,46 @@ contains
     character(len=1), intent(in) :: buf(:)
     integer(int64), intent(in) :: fsize
     integer(int64), intent(out) :: total_words
-    character(len=MAX_WLEN) :: cur_word
-    integer :: i, b, wlen
+    character(len=:), allocatable :: cur_word, next_word
+    integer :: i, b, wlen, cur_cap, next_cap
     integer(int64) :: pos
 
     table_cap = 1024
     entry_cap = 512
     entry_count = 0
+    arena_cap = 16384
+    arena_len = 0
     if (allocated(slots)) deallocate(slots)
-    if (allocated(words)) deallocate(words)
+    if (allocated(arena)) deallocate(arena)
+    if (allocated(word_starts)) deallocate(word_starts)
     if (allocated(word_lens)) deallocate(word_lens)
     if (allocated(counts)) deallocate(counts)
     if (allocated(order)) deallocate(order)
 
     allocate(slots(0:table_cap - 1))
     slots = 0
-    allocate(words(entry_cap), word_lens(entry_cap), counts(entry_cap))
+    allocate(character(len=arena_cap) :: arena)
+    allocate(word_starts(entry_cap), word_lens(entry_cap), counts(entry_cap))
+
+    cur_cap = 256
+    allocate(character(len=cur_cap) :: cur_word)
 
     total_words = 0_int64
     wlen = 0
-    cur_word = ' '
 
     do pos = 1_int64, fsize
       b = iachar(buf(pos))
       if ((b >= 65 .and. b <= 90) .or. (b >= 97 .and. b <= 122)) then
         if (b <= 90) b = b + 32
-        if (wlen < MAX_WLEN) then
-          wlen = wlen + 1
-          cur_word(wlen:wlen) = achar(b)
+        if (wlen == cur_cap) then
+          next_cap = cur_cap * 2
+          allocate(character(len=next_cap) :: next_word)
+          next_word(1:wlen) = cur_word(1:wlen)
+          call move_alloc(next_word, cur_word)
+          cur_cap = next_cap
         end if
+        wlen = wlen + 1
+        cur_word(wlen:wlen) = achar(b)
       else
         if (wlen > 0) then
           call insert_word(cur_word(1:wlen), wlen)
@@ -71,6 +83,15 @@ contains
     end if
   end subroutine count_words
 
+  function word_text(idx) result(res)
+    integer, intent(in) :: idx
+    character(len=:), allocatable :: res
+    integer :: s, wl
+    s = word_starts(idx)
+    wl = word_lens(idx)
+    res = arena(s : s + wl - 1)
+  end function word_text
+
   function hash_word(w, wl) result(h)
     character(len=*), intent(in) :: w
     integer, intent(in) :: wl
@@ -83,8 +104,22 @@ contains
     end do
   end function hash_word
 
+  subroutine grow_arena(needed)
+    integer, intent(in) :: needed
+    integer :: new_cap
+    character(len=:), allocatable :: new_arena
+
+    new_cap = max(arena_cap * 2, needed)
+    allocate(character(len=new_cap) :: new_arena)
+    if (arena_len > 0) then
+      new_arena(1:arena_len) = arena(1:arena_len)
+    end if
+    call move_alloc(new_arena, arena)
+    arena_cap = new_cap
+  end subroutine grow_arena
+
   subroutine rehash()
-    integer :: new_cap, k, slot, mask
+    integer :: new_cap, k, slot, mask, s, wl
     integer(int64) :: h
     integer, allocatable :: new_slots(:)
 
@@ -94,7 +129,9 @@ contains
     mask = new_cap - 1
 
     do k = 1, entry_count
-      h = hash_word(words(k), word_lens(k))
+      s = word_starts(k)
+      wl = word_lens(k)
+      h = hash_word(arena(s : s + wl - 1), wl)
       slot = int(iand(h, int(mask, int64)))
       do while (new_slots(slot) /= 0)
         slot = iand(slot + 1, mask)
@@ -108,16 +145,16 @@ contains
 
   subroutine grow_entries()
     integer :: new_cap
-    character(len=MAX_WLEN), allocatable :: new_words(:)
+    integer, allocatable :: new_starts(:)
     integer, allocatable :: new_lens(:)
     integer(int64), allocatable :: new_counts(:)
 
     new_cap = entry_cap * 2
-    allocate(new_words(new_cap), new_lens(new_cap), new_counts(new_cap))
-    new_words(1:entry_count) = words(1:entry_count)
+    allocate(new_starts(new_cap), new_lens(new_cap), new_counts(new_cap))
+    new_starts(1:entry_count) = word_starts(1:entry_count)
     new_lens(1:entry_count) = word_lens(1:entry_count)
     new_counts(1:entry_count) = counts(1:entry_count)
-    call move_alloc(new_words, words)
+    call move_alloc(new_starts, word_starts)
     call move_alloc(new_lens, word_lens)
     call move_alloc(new_counts, counts)
     entry_cap = new_cap
@@ -127,7 +164,7 @@ contains
     character(len=*), intent(in) :: w
     integer, intent(in) :: wl
     integer(int64) :: h
-    integer :: slot, mask, idx
+    integer :: slot, mask, idx, s
 
     if ((entry_count + 1) * 2 >= table_cap) then
       call rehash()
@@ -140,16 +177,19 @@ contains
       idx = slots(slot)
       if (idx == 0) then
         if (entry_count == entry_cap) call grow_entries()
+        if (arena_len + wl > arena_cap) call grow_arena(arena_len + wl)
         entry_count = entry_count + 1
-        words(entry_count) = ' '
-        words(entry_count)(1:wl) = w(1:wl)
+        word_starts(entry_count) = arena_len + 1
         word_lens(entry_count) = wl
+        arena(arena_len + 1 : arena_len + wl) = w(1:wl)
+        arena_len = arena_len + wl
         counts(entry_count) = 1_int64
         slots(slot) = entry_count
         return
       end if
       if (word_lens(idx) == wl) then
-        if (words(idx)(1:wl) == w(1:wl)) then
+        s = word_starts(idx)
+        if (arena(s : s + wl - 1) == w(1:wl)) then
           counts(idx) = counts(idx) + 1_int64
           return
         end if
@@ -160,10 +200,13 @@ contains
 
   logical function comes_before(a, b)
     integer, intent(in) :: a, b
+    integer :: sa, sb
     if (counts(a) /= counts(b)) then
       comes_before = counts(a) > counts(b)
     else
-      comes_before = words(a)(1:word_lens(a)) < words(b)(1:word_lens(b))
+      sa = word_starts(a)
+      sb = word_starts(b)
+      comes_before = arena(sa : sa + word_lens(a) - 1) < arena(sb : sb + word_lens(b) - 1)
     end if
   end function comes_before
 

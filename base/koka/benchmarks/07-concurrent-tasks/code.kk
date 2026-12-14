@@ -90,6 +90,85 @@ static int cw_parse_base_url(const char* url, char* host, char* port, char* base
   return 0;
 }
 
+static int cw_ascii_lower(int c) {
+  return (c >= 'A' && c <= 'Z') ? (c + 32) : c;
+}
+
+static int cw_contains_ci(const char* hay, size_t hay_len, const char* needle) {
+  size_t nlen = strlen(needle);
+  if (nlen == 0 || hay_len < nlen) return 0;
+  for (size_t i = 0; i + nlen <= hay_len; i++) {
+    size_t j = 0;
+    while (j < nlen && cw_ascii_lower((unsigned char)hay[i + j]) == cw_ascii_lower((unsigned char)needle[j])) j++;
+    if (j == nlen) return 1;
+  }
+  return 0;
+}
+
+static int cw_is_chunked(const char* hdr, size_t hdr_len) {
+  size_t pos = 0;
+  while (pos < hdr_len) {
+    size_t end = pos;
+    while (end < hdr_len && hdr[end] != '\\n') end++;
+    size_t line_len = end - pos;
+    if (line_len > 0 && hdr[pos + line_len - 1] == '\\r') line_len--;
+    if (line_len >= 18) {
+      const char* key = \"transfer-encoding:\";
+      size_t k = 0;
+      while (k < 18 && cw_ascii_lower((unsigned char)hdr[pos + k]) == key[k]) k++;
+      if (k == 18 && cw_contains_ci(hdr + pos + 18, line_len - 18, \"chunked\")) {
+        return 1;
+      }
+    }
+    pos = (end < hdr_len) ? (end + 1) : hdr_len;
+  }
+  return 0;
+}
+
+static int cw_decode_chunked(const char* raw, size_t raw_len, char* out, size_t* out_len) {
+  size_t pos = 0;
+  size_t w = 0;
+  while (pos < raw_len) {
+    size_t line_end = pos;
+    while (line_end + 1 < raw_len && !(raw[line_end] == '\\r' && raw[line_end + 1] == '\\n')) {
+      line_end++;
+    }
+    if (line_end + 1 >= raw_len) return -1;
+    size_t p = pos;
+    while (p < line_end && (raw[p] == ' ' || raw[p] == '\\t')) p++;
+    size_t chunk_sz = 0;
+    int has_digit = 0;
+    while (p < line_end) {
+      char c = raw[p];
+      int d = -1;
+      if (c >= '0' && c <= '9') d = c - '0';
+      else if (c >= 'a' && c <= 'f') d = c - 'a' + 10;
+      else if (c >= 'A' && c <= 'F') d = c - 'A' + 10;
+      else break;
+      has_digit = 1;
+      chunk_sz = chunk_sz * 16 + (size_t)d;
+      p++;
+    }
+    if (!has_digit) return -1;
+    pos = line_end + 2;
+    if (chunk_sz == 0) {
+      out[w] = '\\0';
+      *out_len = w;
+      return 0;
+    }
+    if (pos + chunk_sz > raw_len) return -1;
+    memcpy(out + w, raw + pos, chunk_sz);
+    w += chunk_sz;
+    pos += chunk_sz;
+    if (pos + 1 < raw_len && raw[pos] == '\\r' && raw[pos + 1] == '\\n') {
+      pos += 2;
+    }
+  }
+  out[w] = '\\0';
+  *out_len = w;
+  return 0;
+}
+
 static void cw_run_one(const cw_pool_t* pool, cw_job_t* job) {
   job->kind = 2;
   long long deadline = cw_now_ms() + (long long)job->timeout_ms;
@@ -192,18 +271,34 @@ static void cw_run_one(const cw_pool_t* pool, cw_job_t* job) {
     return;
   }
 
-  char* body = hdr_end + sep_len;
+  size_t hdr_len = (size_t)(hdr_end - buf);
+  char* body_raw = hdr_end + sep_len;
+  size_t body_raw_len = len - (size_t)(body_raw - buf);
+  char* decoded = NULL;
+  char* body = body_raw;
+  if (cw_is_chunked(buf, hdr_len)) {
+    decoded = (char*)malloc(body_raw_len + 1);
+    size_t dlen = 0;
+    if (!decoded || cw_decode_chunked(body_raw, body_raw_len, decoded, &dlen) != 0) {
+      free(decoded);
+      free(buf);
+      return;
+    }
+    body = decoded;
+  }
+
   while (*body == ' ' || *body == '\\t' || *body == '\\r' || *body == '\\n') body++;
   size_t blen = strlen(body);
   while (blen > 0 && (body[blen - 1] == ' ' || body[blen - 1] == '\\t' || body[blen - 1] == '\\r' || body[blen - 1] == '\\n')) {
     body[--blen] = '\\0';
   }
-  if (blen == 0) { free(buf); return; }
+  if (blen == 0) { free(decoded); free(buf); return; }
   char* endp = NULL;
   long long v = strtoll(body, &endp, 10);
-  if (endp == body || *endp != '\\0') { free(buf); return; }
+  if (endp == body || *endp != '\\0') { free(decoded); free(buf); return; }
   job->kind = 0;
   job->val = v;
+  free(decoded);
   free(buf);
 }
 
@@ -252,7 +347,7 @@ static kk_string_t kk_run_http_pool(kk_string_t base_url_s, kk_string_t jobs_s, 
         *sp++ = '\\0';
         while (*sp == ' ' || *sp == '\\t' || *sp == '\\r') sp++;
         int tms = atoi(sp);
-        if (tms > 0) {
+        if (tms >= 0) {
           if (pool.count >= cap) {
             cap *= 2;
             pool.jobs = (cw_job_t*)realloc(pool.jobs, (size_t)cap * sizeof(cw_job_t));

@@ -21,10 +21,20 @@ int main(int argc, char** argv) {
         return 1;
     }
 
-    std::vector<unsigned char> bytes(
-        (std::istreambuf_iterator<char>(input)),
-        std::istreambuf_iterator<char>()
-    );
+    input.seekg(0, std::ios::end);
+    const std::streampos endPos = input.tellg();
+    if (endPos < 0) {
+        std::cerr << "Failed to read " << filePath << '\n';
+        return 1;
+    }
+    const size_t fileSize = static_cast<size_t>(endPos);
+    input.seekg(0, std::ios::beg);
+    std::vector<unsigned char> bytes;
+    bytes.resize(fileSize);
+    if (fileSize > 0 && !input.read(reinterpret_cast<char*>(bytes.data()), static_cast<std::streamsize>(fileSize))) {
+        std::cerr << "Failed to read " << filePath << '\n';
+        return 1;
+    }
 
     FrequencyReport report = countWords(bytes);
 

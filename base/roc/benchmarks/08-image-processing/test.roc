@@ -6,7 +6,7 @@ import pf.File
 import pf.Stdout
 import pf.Stderr
 import pf.OsStr exposing [OsStr]
-import code
+import Code
 
 pad_left_zero : Str, U64 -> Str
 pad_left_zero = |s, width| {
@@ -47,13 +47,13 @@ main! = |args| {
     }
 
     raw = File.read_bytes!(input_path)?
-    (in_w, in_h, offset) = code.parse_p6_header(raw) ? |_| Exit(1, "invalid P6 PPM")
+    (in_w, in_h, offset) = Code.parse_p6_header(raw) ? |_| Exit(1, "invalid P6 PPM")
     in_count = in_w * in_h
     if offset + in_count * 3 > List.len(raw) {
         return Err(Exit(1, "truncated P6 payload"))
     }
 
-    result = code.process_image(raw, in_w, in_h, offset, out_w, out_h)
+    result = Code.process_image(raw, in_w, in_h, offset, out_w, out_h)
     File.write_bytes!(output_path, result.pgm_bytes)?
 
     Stdout.line!("dimensions ${Num.to_str(out_w)}x${Num.to_str(out_h)} min ${Num.to_str(result.min_byte)} max ${Num.to_str(result.max_byte)} mean ${format_fixed_4(result.mean)} sum ${Num.to_str(result.pixel_sum)}")

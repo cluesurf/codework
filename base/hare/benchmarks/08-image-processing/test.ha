@@ -16,7 +16,7 @@ export fn main() void = {
 	const out_w = strconv::stoz(os::args[3])!;
 	const out_h = strconv::stoz(os::args[4])!;
 	if (len(os::args) > 5) {
-		const _w = strconv::stoz(os::args[5]);
+		_ = strconv::stoz(os::args[5]);
 	};
 	if (out_w == 0 || out_h == 0) {
 		fmt::errorln("Invalid output dimensions")!;

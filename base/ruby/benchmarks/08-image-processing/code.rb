@@ -96,46 +96,30 @@ def process_image(raw, out_w, out_h)
     dy += 1
   end
 
-  xm2 = Array.new(out_w) { |x| clamp_int(x - 2, 0, out_w - 1) }
   xm1 = Array.new(out_w) { |x| clamp_int(x - 1, 0, out_w - 1) }
   xp1 = Array.new(out_w) { |x| clamp_int(x + 1, 0, out_w - 1) }
-  xp2 = Array.new(out_w) { |x| clamp_int(x + 2, 0, out_w - 1) }
 
-  horiz = Array.new(out_pixels, 0.0)
-  y = 0
-  while y < out_h
-    row = y * out_w
-    x = 0
-    while x < out_w
-      horiz[row + x] =
-        resized[row + xm2[x]] +
-        4.0 * resized[row + xm1[x]] +
-        6.0 * resized[row + x] +
-        4.0 * resized[row + xp1[x]] +
-        resized[row + xp2[x]]
-      x += 1
-    end
-    y += 1
-  end
-
+  weights = [1.0, 4.0, 6.0, 4.0, 1.0]
   blurred = Array.new(out_pixels, 0.0)
-  inv_256 = 1.0 / 256.0
   y = 0
   while y < out_h
-    ym2 = clamp_int(y - 2, 0, out_h - 1) * out_w
-    ym1 = clamp_int(y - 1, 0, out_h - 1) * out_w
-    y0 = y * out_w
-    yp1 = clamp_int(y + 1, 0, out_h - 1) * out_w
-    yp2 = clamp_int(y + 2, 0, out_h - 1) * out_w
+    out_row = y * out_w
     x = 0
     while x < out_w
-      blurred[y0 + x] = (
-        horiz[ym2 + x] +
-        4.0 * horiz[ym1 + x] +
-        6.0 * horiz[y0 + x] +
-        4.0 * horiz[yp1 + x] +
-        horiz[yp2 + x]
-      ) * inv_256
+      acc = 0.0
+      ky = -2
+      while ky <= 2
+        sy = clamp_int(y + ky, 0, out_h - 1) * out_w
+        wy = weights[ky + 2]
+        kx = -2
+        while kx <= 2
+          sx = clamp_int(x + kx, 0, out_w - 1)
+          acc += resized[sy + sx] * wy * weights[kx + 2]
+          kx += 1
+        end
+        ky += 1
+      end
+      blurred[out_row + x] = acc / 256.0
       x += 1
     end
     y += 1
@@ -163,7 +147,7 @@ def process_image(raw, out_w, out_h)
       br = blurred[yp1 + r]
       gx = -tl + tr - 2.0 * ml + 2.0 * mr - bl + br
       gy = -tl - 2.0 * tc - tr + bl + 2.0 * bc + br
-      mag = Math.hypot(gx, gy)
+      mag = Math.sqrt(gx * gx + gy * gy)
       edges[y0 + x] = mag
       min_val = mag if mag < min_val
       max_val = mag if mag > max_val

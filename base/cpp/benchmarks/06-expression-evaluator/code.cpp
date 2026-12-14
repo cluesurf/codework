@@ -5,7 +5,7 @@
 #include <memory>
 #include <stdexcept>
 #include <string>
-#include <unordered_map>
+#include <utility>
 #include <vector>
 
 struct EvalFailure : std::runtime_error {
@@ -183,14 +183,17 @@ static std::unique_ptr<Expression> parseLine(const std::string& line) {
     return expr;
 }
 
-static double evaluate(const Expression& expr, const std::unordered_map<std::string, double>& env) {
+static double evaluate(const Expression& expr, std::vector<std::pair<std::string, double>>& env) {
     switch (expr.kind) {
         case ExprKind::Number:
             return expr.numberValue;
         case ExprKind::Variable: {
-            auto it = env.find(expr.name);
-            if (it == env.end()) throw EvalFailure("unbound_variable");
-            return it->second;
+            for (size_t i = env.size(); i > 0; --i) {
+                if (env[i - 1].first == expr.name) {
+                    return env[i - 1].second;
+                }
+            }
+            throw EvalFailure("unbound_variable");
         }
         case ExprKind::Negate:
             return -evaluate(*expr.first, env);
@@ -210,9 +213,12 @@ static double evaluate(const Expression& expr, const std::unordered_map<std::str
         }
         case ExprKind::Let: {
             double value = evaluate(*expr.first, env);
-            auto nextEnv = env;
-            nextEnv[expr.name] = value;
-            return evaluate(*expr.second, nextEnv);
+            env.emplace_back(expr.name, value);
+            struct ScopeGuard {
+                std::vector<std::pair<std::string, double>>& stack;
+                ~ScopeGuard() { stack.pop_back(); }
+            } guard{env};
+            return evaluate(*expr.second, env);
         }
         case ExprKind::Call: {
             size_t expected = 0;

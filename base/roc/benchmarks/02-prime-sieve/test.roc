@@ -4,7 +4,7 @@ app [main!] {
 
 import pf.Stdout
 import pf.OsStr exposing [OsStr]
-import code
+import Code
 
 parse_limit : List(OsStr) -> U64
 parse_limit = |args| {
@@ -21,6 +21,6 @@ parse_limit = |args| {
 main! : List(OsStr) => Try({}, _)
 main! = |args| {
     limit = parse_limit(args)
-    (count, last_prime, sum) = code.sieve_primes(limit)
+    (count, last_prime, sum) = Code.sieve_primes(limit)
     Stdout.line!("${Num.to_str(count)} ${Num.to_str(last_prime)} ${Num.to_str(sum)}")
 }

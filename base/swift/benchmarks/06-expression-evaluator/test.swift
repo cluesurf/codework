@@ -19,7 +19,7 @@ struct Main {
 
         let posixLocale = Locale(identifier: "en_US_POSIX")
         var outputLines: [String] = []
-        for rawLine in content.split(omittingEmptySubsequences: false, whereSeparator: { $0 == "\n" || $0 == "\r" }) {
+        for rawLine in content.split(omittingEmptySubsequences: false, whereSeparator: \.isNewline) {
             let line = rawLine.trimmingCharacters(in: .whitespacesAndNewlines)
             if line.isEmpty || line.hasPrefix("#") {
                 continue

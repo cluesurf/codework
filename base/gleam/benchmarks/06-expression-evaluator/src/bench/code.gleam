@@ -32,6 +32,31 @@ pub type EvalError {
 @external(erlang, "erlang", "list_to_binary")
 fn bytes_to_string(bytes: List(Int)) -> String
 
+@external(erlang, "codework_math_ffi", "add")
+fn safe_add(left: Float, right: Float) -> Result(Float, Nil)
+
+@external(erlang, "codework_math_ffi", "subtract")
+fn safe_subtract(left: Float, right: Float) -> Result(Float, Nil)
+
+@external(erlang, "codework_math_ffi", "multiply")
+fn safe_multiply(left: Float, right: Float) -> Result(Float, Nil)
+
+@external(erlang, "codework_math_ffi", "divide")
+fn safe_divide(left: Float, right: Float) -> Result(Float, Nil)
+
+@external(erlang, "codework_math_ffi", "power")
+fn safe_power(base: Float, exponent: Float) -> Result(Float, Nil)
+
+@external(erlang, "codework_math_ffi", "int_to_float")
+fn safe_int_to_float(value: Int) -> Result(Float, Nil)
+
+fn map_math_error(res: Result(Float, Nil), err: EvalError) -> Result(Float, EvalError) {
+  case res {
+    Ok(value) -> Ok(value)
+    Error(_) -> Error(err)
+  }
+}
+
 fn is_whitespace(byte: Int) -> Bool {
   byte == 32
   || byte == 9
@@ -156,7 +181,7 @@ fn parse_number(token: String) -> Result(Float, EvalError) {
     Ok(value) -> Ok(value)
     Error(_) ->
       case int.parse(token) {
-        Ok(value) -> Ok(int.to_float(value))
+        Ok(value) -> map_math_error(safe_int_to_float(value), SyntaxError)
         Error(_) -> Error(SyntaxError)
       }
   }
@@ -292,21 +317,18 @@ fn eval_expr(expr: Expr, env: Dict(String, Float)) -> Result(Float, EvalError) {
       }
     Negate(inner) -> {
       use value <- result.try(eval_expr(inner, env))
-      Ok(0.0 -. value)
+      map_math_error(safe_subtract(0.0, value), DivisionByZero)
     }
     Binary(op, left_expr, right_expr) -> {
       use left <- result.try(eval_expr(left_expr, env))
       use right <- result.try(eval_expr(right_expr, env))
-      case op {
-        Add -> Ok(left +. right)
-        Sub -> Ok(left -. right)
-        Mul -> Ok(left *. right)
-        Div ->
-          case right == 0.0 {
-            True -> Error(DivisionByZero)
-            False -> Ok(left /. right)
-          }
+      let outcome = case op {
+        Add -> safe_add(left, right)
+        Sub -> safe_subtract(left, right)
+        Mul -> safe_multiply(left, right)
+        Div -> safe_divide(left, right)
       }
+      map_math_error(outcome, DivisionByZero)
     }
     Let(name, value_expr, body_expr) -> {
       use value <- result.try(eval_expr(value_expr, env))
@@ -323,11 +345,7 @@ fn eval_expr(expr: Expr, env: Dict(String, Float)) -> Result(Float, EvalError) {
             "abs", [x] -> Ok(float.absolute_value(x))
             "min", [a, b] -> Ok(float.min(a, b))
             "max", [a, b] -> Ok(float.max(a, b))
-            "pow", [a, b] ->
-              case float.power(a, b) {
-                Ok(result_value) -> Ok(result_value)
-                Error(_) -> Error(DivisionByZero)
-              }
+            "pow", [a, b] -> map_math_error(safe_power(a, b), DivisionByZero)
             "clamp", [x, lo, hi] -> Ok(float.min(float.max(x, lo), hi))
             _, _ -> Error(ArityMismatch)
           }

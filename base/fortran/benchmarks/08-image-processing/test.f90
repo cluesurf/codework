@@ -21,14 +21,18 @@ program image_processing
   call get_command_argument(2, output_path)
   call get_command_argument(3, arg)
   read(arg, *, iostat=ios) out_w
-  if (ios /= 0) stop 1
+  if (ios /= 0 .or. out_w <= 0) stop 1
   call get_command_argument(4, arg)
   read(arg, *, iostat=ios) out_h
-  if (ios /= 0) stop 1
+  if (ios /= 0 .or. out_h <= 0) stop 1
 
   open(newunit=u, file=trim(input_path), access='stream', form='unformatted', status='old', iostat=ios)
   if (ios /= 0) stop 1
   inquire(unit=u, size=fsize)
+  if (fsize <= 0_int64) then
+    close(u)
+    stop 1
+  end if
   allocate(raw(fsize))
   read(u) raw
   close(u)

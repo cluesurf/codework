@@ -50,10 +50,28 @@ parse_jobs(Text) ->
     ),
     lists:reverse(Rev).
 
+percent_encode(Bin) ->
+    << <<(encode_byte(B))/binary>> || <<B>> <= Bin >>.
+
+encode_byte(B) when (B >= $A andalso B =< $Z);
+                    (B >= $a andalso B =< $z);
+                    (B >= $0 andalso B =< $9);
+                    B =:= $-; B =:= $_; B =:= $.; B =:= $~ ->
+    <<B>>;
+encode_byte(B) ->
+    Hi = hex_digit(B bsr 4),
+    Lo = hex_digit(B band 15),
+    <<$%, Hi, Lo>>.
+
+hex_digit(N) when N < 10 -> $0 + N;
+hex_digit(N) -> $A + N - 10.
+
 run_job(BaseUrl, Id, TimeoutMs) ->
-    Url = binary_to_list(<<BaseUrl/binary, "/job/", Id/binary>>),
+    EncodedId = percent_encode(Id),
+    Url = binary_to_list(<<BaseUrl/binary, "/job/", EncodedId/binary>>),
     Headers = [{"connection", "close"}],
-    HttpOptions = [{timeout, TimeoutMs}, {connect_timeout, TimeoutMs}],
+    EffectiveTimeout = max(1, TimeoutMs),
+    HttpOptions = [{timeout, EffectiveTimeout}, {connect_timeout, EffectiveTimeout}],
     RequestOptions = [{body_format, binary}, {sync, true}],
     Outcome = case httpc:request(get, {Url, Headers}, HttpOptions, RequestOptions) of
         {ok, {{_Version, 200, _Reason}, _RespHeaders, Body}} ->

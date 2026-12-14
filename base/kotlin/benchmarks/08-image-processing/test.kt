@@ -13,11 +13,10 @@ fun main(args: Array<String>) {
     val outputPath = Path.of(args[1])
     val outW = args[2].toInt()
     val outH = args[3].toInt()
-    @Suppress("UNUSED_VARIABLE")
     val workers = maxOf(1, args.getOrNull(4)?.toIntOrNull() ?: 1)
 
     val raw = Files.readAllBytes(inputPath)
-    val out = processImage(raw, outW, outH)
+    val out = processImage(raw, outW, outH, workers)
     Files.write(outputPath, out.pgmBytes)
 
     val meanStr = String.format(Locale.US, "%.4f", out.mean)

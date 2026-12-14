@@ -33,7 +33,6 @@ static class Code
                 }
                 catch
                 {
-                    await Task.Delay(5);
                     return new JobResult(job.Id, "timeout", 0, 0);
                 }
             }

@@ -7,5 +7,5 @@
   "codeEntry": "code.jl",
   "testEntry": "test.jl",
   "versionCommand": ["julia", "--version"],
-  "runCommand": ["julia", "--startup-file=no", "{source}"]
+  "runCommand": ["julia", "--startup-file=no", "--threads=auto", "{source}"]
 }

@@ -59,30 +59,30 @@ codework/
 │               ├── code.<ext>          Pure algorithm shown on code.surf
 │               └── test.<ext>          CLI harness that invokes code.<ext>
 ├── rule/                               Benchmark specs and machine-readable rules
-├── task/                               Fixtures, HTTP job server, validators, runner
-├── tool/runner/                        Native Rust POSIX measurer (wait4 + monotonic clock)
+├── tool/runner/                        Native Rust POSIX runner, validators, job server, and wait4 measurer
 ├── code/                               Third-party Hello World and polyglot corpora
-├── note/                               Public methodology and fairness rules
-└── test/                               Harness and validator self-tests
+└── note/                               Public methodology and fairness rules
 ```
 
 ## Verification
 
-Timing and peak memory are measured by the native Rust POSIX runner (zero shell overhead, direct wait4 and monotonic clock). The orchestration harness generates deterministic fixtures, runs the local HTTP job server, validates outputs, and delegates every timed run to the Rust binary.
+The native Rust POSIX runner (`tool/runner/`) generates deterministic fixtures, hosts the local HTTP job server, validates every output independently, and measures wall time and peak memory directly via `fork`, `execvp`, `wait4`, and `CLOCK_MONOTONIC_RAW`.
 
 ```bash
 # Build and test the native Rust POSIX runner
 make build
 make test
 
-# Measure any single executable directly with the Rust binary
-tool/runner/target/release/test --runs 5 -- ./program 1000000
-
 # Verify every benchmark for one language
 make verify LANGUAGE=rust
 
 # Run timed repetitions and write a canonical JSON report
 make bench LANGUAGE=rust RUNS=5 OUTPUT=tmp/report.json
+
+# Or invoke the compiled Rust binary directly
+tool/runner/target/release/test verify --language rust
+tool/runner/target/release/test bench --language rust --runs 5 --output tmp/report.json
+tool/runner/target/release/test measure --runs 5 -- ./program 1000000
 ```
 
 Published timings on [code.surf](https://code.surf) are measured independently on dedicated hardware under controlled conditions. Do not commit local report JSON files in pull requests.

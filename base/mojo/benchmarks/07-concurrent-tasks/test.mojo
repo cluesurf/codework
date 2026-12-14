@@ -27,7 +27,7 @@ fn main() raises:
     for res in results:
         var job_id = String(res[0])
         var status = String(res[1])
-        var detail = Int(res[2])
+        var detail = Int(py=res[2])
         if status == "ok":
             completed += 1
             checksum += detail

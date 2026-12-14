@@ -46,65 +46,64 @@ sub is_number {
     return $tok =~ /\A-?\d+(?:\.\d+)?\z/;
 }
 
+sub parse_expr {
+    my ($tokens, $pos_ref, $n) = @_;
+    die "ERR:syntax_error\n" if ${$pos_ref} >= $n;
+    my $tok = $tokens->[${$pos_ref}++];
+    die "ERR:syntax_error\n" if $tok eq ')';
+    if ($tok ne '(') {
+        return ['num', 0.0 + $tok] if is_number($tok);
+        return ['var', $tok] if is_ident($tok);
+        die "ERR:syntax_error\n";
+    }
+    die "ERR:syntax_error\n" if ${$pos_ref} >= $n || $tokens->[${$pos_ref}] eq ')';
+    my $head = $tokens->[${$pos_ref}++];
+
+    if ($head eq 'let') {
+        die "ERR:syntax_error\n" if ${$pos_ref} >= $n;
+        my $name = $tokens->[${$pos_ref}++];
+        die "ERR:syntax_error\n" unless is_ident($name);
+        my $val = parse_expr($tokens, $pos_ref, $n);
+        my $body = parse_expr($tokens, $pos_ref, $n);
+        die "ERR:syntax_error\n" if ${$pos_ref} >= $n || $tokens->[${$pos_ref}++] ne ')';
+        return ['let', $name, $val, $body];
+    }
+
+    if ($head eq 'call') {
+        die "ERR:syntax_error\n" if ${$pos_ref} >= $n;
+        my $name = $tokens->[${$pos_ref}++];
+        die "ERR:syntax_error\n" unless is_ident($name);
+        my @args;
+        while (${$pos_ref} < $n && $tokens->[${$pos_ref}] ne ')') {
+            push @args, parse_expr($tokens, $pos_ref, $n);
+        }
+        die "ERR:syntax_error\n" if ${$pos_ref} >= $n || $tokens->[${$pos_ref}++] ne ')';
+        return ['call', $name, \@args];
+    }
+
+    if ($head eq 'neg' || $head eq '+' || $head eq '-' || $head eq '*' || $head eq '/') {
+        my @args;
+        while (${$pos_ref} < $n && $tokens->[${$pos_ref}] ne ')') {
+            push @args, parse_expr($tokens, $pos_ref, $n);
+        }
+        die "ERR:syntax_error\n" if ${$pos_ref} >= $n || $tokens->[${$pos_ref}++] ne ')';
+        if ($head eq 'neg') {
+            die "ERR:arity_mismatch\n" if @args != 1;
+            return ['neg', $args[0]];
+        }
+        die "ERR:arity_mismatch\n" if @args != 2;
+        return ['bin', $head, $args[0], $args[1]];
+    }
+
+    die "ERR:syntax_error\n";
+}
+
 sub parse_line {
     my ($line) = @_;
     my $tokens = tokenize($line);
     my $pos = 0;
     my $n = scalar(@$tokens);
-
-    my $parse_expr;
-    $parse_expr = sub {
-        die "ERR:syntax_error\n" if $pos >= $n;
-        my $tok = $tokens->[$pos++];
-        die "ERR:syntax_error\n" if $tok eq ')';
-        if ($tok ne '(') {
-            return ['num', 0.0 + $tok] if is_number($tok);
-            return ['var', $tok] if is_ident($tok);
-            die "ERR:syntax_error\n";
-        }
-        die "ERR:syntax_error\n" if $pos >= $n || $tokens->[$pos] eq ')';
-        my $head = $tokens->[$pos++];
-
-        if ($head eq 'let') {
-            die "ERR:syntax_error\n" if $pos >= $n;
-            my $name = $tokens->[$pos++];
-            die "ERR:syntax_error\n" unless is_ident($name);
-            my $val = $parse_expr->();
-            my $body = $parse_expr->();
-            die "ERR:syntax_error\n" if $pos >= $n || $tokens->[$pos++] ne ')';
-            return ['let', $name, $val, $body];
-        }
-
-        if ($head eq 'call') {
-            die "ERR:syntax_error\n" if $pos >= $n;
-            my $name = $tokens->[$pos++];
-            die "ERR:syntax_error\n" unless is_ident($name);
-            my @args;
-            while ($pos < $n && $tokens->[$pos] ne ')') {
-                push @args, $parse_expr->();
-            }
-            die "ERR:syntax_error\n" if $pos >= $n || $tokens->[$pos++] ne ')';
-            return ['call', $name, \@args];
-        }
-
-        if ($head eq 'neg' || $head eq '+' || $head eq '-' || $head eq '*' || $head eq '/') {
-            my @args;
-            while ($pos < $n && $tokens->[$pos] ne ')') {
-                push @args, $parse_expr->();
-            }
-            die "ERR:syntax_error\n" if $pos >= $n || $tokens->[$pos++] ne ')';
-            if ($head eq 'neg') {
-                die "ERR:arity_mismatch\n" if @args != 1;
-                return ['neg', $args[0]];
-            }
-            die "ERR:arity_mismatch\n" if @args != 2;
-            return ['bin', $head, $args[0], $args[1]];
-        }
-
-        die "ERR:syntax_error\n";
-    };
-
-    my $expr = $parse_expr->();
+    my $expr = parse_expr($tokens, \$pos, $n);
     die "ERR:syntax_error\n" if $pos != $n;
     return $expr;
 }

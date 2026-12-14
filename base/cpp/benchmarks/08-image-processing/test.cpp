@@ -15,6 +15,13 @@ int main(int argc, char** argv) {
     const std::string outputPath = argv[2];
     const size_t outWidth = static_cast<size_t>(std::strtoull(argv[3], nullptr, 10));
     const size_t outHeight = static_cast<size_t>(std::strtoull(argv[4], nullptr, 10));
+    size_t workers = 1;
+    if (argc > 5) {
+        long parsedWorkers = std::strtol(argv[5], nullptr, 10);
+        if (parsedWorkers > 1) {
+            workers = static_cast<size_t>(parsedWorkers);
+        }
+    }
 
     if (outWidth == 0 || outHeight == 0) {
         std::cerr << "Invalid output dimensions\n";
@@ -26,13 +33,23 @@ int main(int argc, char** argv) {
         std::cerr << "Failed to open " << inputPath << '\n';
         return 1;
     }
-    std::vector<unsigned char> raw(
-        (std::istreambuf_iterator<char>(input)),
-        std::istreambuf_iterator<char>()
-    );
+    input.seekg(0, std::ios::end);
+    const std::streampos endPos = input.tellg();
+    if (endPos < 0) {
+        std::cerr << "Failed to read " << inputPath << '\n';
+        return 1;
+    }
+    const size_t fileSize = static_cast<size_t>(endPos);
+    input.seekg(0, std::ios::beg);
+    std::vector<unsigned char> raw;
+    raw.resize(fileSize);
+    if (fileSize > 0 && !input.read(reinterpret_cast<char*>(raw.data()), static_cast<std::streamsize>(fileSize))) {
+        std::cerr << "Failed to read " << inputPath << '\n';
+        return 1;
+    }
 
     ProcessedImage result;
-    if (!processImage(raw, outWidth, outHeight, result)) {
+    if (!processImage(raw, outWidth, outHeight, workers, result)) {
         std::cerr << "Expected binary P6 PPM with maxval 255\n";
         return 1;
     }

@@ -36,10 +36,8 @@ fun runJob(client: HttpClient, baseUrl: String, job: JobInput): JobResult {
             val value = response.body().trim().toLong()
             JobResult(job.id, JobOutcome.Ok(value))
         }
-    } catch (_: Exception) {
-        try {
-            Thread.sleep(5)
-        } catch (_: InterruptedException) {
+    } catch (e: Exception) {
+        if (e is InterruptedException) {
             Thread.currentThread().interrupt()
         }
         JobResult(job.id, JobOutcome.Timeout)

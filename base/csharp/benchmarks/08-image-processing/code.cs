@@ -1,11 +1,28 @@
 using System.Globalization;
 using System.Text;
+using System.Threading.Tasks;
 
 readonly record struct ImageOutput(byte[] PgmBytes, int MinByte, int MaxByte, double Mean, long PixelSum);
 
 static class Code
 {
     private static int ClampInt(int value, int lo, int hi) => value < lo ? lo : value > hi ? hi : value;
+
+    private static void RunRows(int workers, int rowCount, Action<int> body)
+    {
+        if (workers <= 1)
+        {
+            for (int y = 0; y < rowCount; y++)
+            {
+                body(y);
+            }
+        }
+        else
+        {
+            var options = new ParallelOptions { MaxDegreeOfParallelism = workers };
+            Parallel.For(0, rowCount, options, body);
+        }
+    }
 
     private static (int width, int height, int offset) ParseP6Header(byte[] raw)
     {
@@ -44,7 +61,7 @@ static class Code
         return (int.Parse(tokens[1], CultureInfo.InvariantCulture), int.Parse(tokens[2], CultureInfo.InvariantCulture), index + 1);
     }
 
-    public static ImageOutput ProcessImage(byte[] raw, int outW, int outH)
+    public static ImageOutput ProcessImage(byte[] raw, int outW, int outH, int workers = 1)
     {
         var (inW, inH, offset) = ParseP6Header(raw);
 
@@ -57,7 +74,7 @@ static class Code
 
         int outCount = outW * outH;
         var resized = new double[outCount];
-        for (int dy = 0; dy < outH; dy++)
+        RunRows(workers, outH, dy =>
         {
             double sy = outH > 1 ? (double)dy * (inH - 1) / (outH - 1) : 0.0;
             int y0 = (int)Math.Floor(sy);
@@ -80,11 +97,11 @@ static class Code
                     oneMinusFx * fy * gray[rowY1 + x0] +
                     fx * fy * gray[rowY1 + x1];
             }
-        }
+        });
 
         double[] weights = [1.0, 4.0, 6.0, 4.0, 1.0];
         var blurred = new double[outCount];
-        for (int y = 0; y < outH; y++)
+        RunRows(workers, outH, y =>
         {
             int outRow = y * outW;
             for (int x = 0; x < outW; x++)
@@ -102,12 +119,10 @@ static class Code
                 }
                 blurred[outRow + x] = acc / 256.0;
             }
-        }
+        });
 
         var edges = new double[outCount];
-        double minVal = double.PositiveInfinity;
-        double maxVal = double.NegativeInfinity;
-        for (int y = 0; y < outH; y++)
+        RunRows(workers, outH, y =>
         {
             int ym1 = ClampInt(y - 1, 0, outH - 1) * outW;
             int y0 = y * outW;
@@ -123,11 +138,17 @@ static class Code
                 double gy =
                     -blurred[ym1 + xm1] - 2.0 * blurred[ym1 + x] - blurred[ym1 + xp1] +
                     blurred[yp1 + xm1] + 2.0 * blurred[yp1 + x] + blurred[yp1 + xp1];
-                double mag = double.Hypot(gx, gy);
-                edges[y0 + x] = mag;
-                if (mag < minVal) minVal = mag;
-                if (mag > maxVal) maxVal = mag;
+                edges[y0 + x] = Math.Sqrt(gx * gx + gy * gy);
             }
+        });
+
+        double minVal = double.PositiveInfinity;
+        double maxVal = double.NegativeInfinity;
+        for (int i = 0; i < outCount; i++)
+        {
+            double mag = edges[i];
+            if (mag < minVal) minVal = mag;
+            if (mag > maxVal) maxVal = mag;
         }
 
         byte[] headerBytes = Encoding.ASCII.GetBytes($"P5\n{outW} {outH}\n255\n");

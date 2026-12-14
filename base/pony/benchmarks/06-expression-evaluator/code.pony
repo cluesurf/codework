@@ -63,7 +63,7 @@ class EnvNode
       value
     else
       match parent
-      | let p: EnvNode => p.lookup(target)
+      | let p: EnvNode box => p.lookup(target)
       else
         None
       end
@@ -389,12 +389,12 @@ primitive ExpressionEvaluator
       end
       EvalOk(out)
     | let l: ExprLet =>
-      let val =
+      let bound_val =
         match _eval(l.value, env)
         | let ok: EvalOk => ok.value
         | let err: EvalErr => return err
         end
-      _eval(l.body, EnvNode(l.name, val, env))
+      _eval(l.body, EnvNode(l.name, bound_val, env))
     | let c: ExprCall =>
       let expected: USize =
         if c.name == "abs" then

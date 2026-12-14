@@ -1,367 +1,1373 @@
-//! Low-overhead benchmark measurement kernel for `codework`.
+//! Native Rust POSIX benchmark orchestrator and measurement runner for `codework`.
 //!
-//! Spawns the target command directly via `fork` + `execvp` (zero shell
-//! overhead, zero `/usr/bin/time` wrapper process), times wall clock via
-//! `clock_gettime(CLOCK_MONOTONIC_RAW)`, and collects kernel `rusage`
-//! (`ru_utime`, `ru_stime`, `ru_maxrss`, context switches, page faults)
-//! from `wait4()`.
-//!
-//! Usage:
-//!   test [--warmup <n>] [--runs <n>] [--directory <path>]
-//!        [--output <json>] [--capture-stdout] -- <command> [arguments...]
+//! Subcommands:
+//!   test verify  [--language <slug>] [--benchmark <id>] [--iterations <k>] [--output <json>]
+//!   test bench   [--language <slug>] [--benchmark <id>] [--runs <n>] [--iterations <k>] [--output <json>]
+//!   test measure [--runs <n>] [--warmup <n>] [--directory <dir>] [--capture-stdout] -- <command> [arguments...]
 
-use serde::Serialize;
-use std::ffi::CString;
+mod generate;
+mod measure;
+mod report;
+mod server;
+mod validate;
+
+use generate::{GeneratedFixtures, ensure_fixtures};
+use measure::{execute_command, probe_toolchain, run_measure_command};
+use report::{
+    CanonicalResult, ResultStatus, SourceMetrics, build_canonical_report, compute_source_hash,
+    extract_compute_microseconds, measure_source, sha256_bytes, summarize_timings,
+    write_canonical_report,
+};
+use serde::Deserialize;
+use server::JobServer;
+use std::collections::{BTreeSet, HashMap};
 use std::fs;
-use std::io::Read;
-use std::os::unix::io::FromRawFd;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::process::ExitCode;
+use validate::{
+    ValidationCache, validate_binary_trees, validate_concurrent_tasks,
+    validate_expression_evaluator, validate_hello_world, validate_image_processing,
+    validate_matrix_multiplication, validate_prime_sieve, validate_word_frequency,
+};
 
-#[derive(Debug, Serialize)]
-struct RunSample {
-    exit_code: i32,
-    wall_milliseconds: f64,
-    user_milliseconds: f64,
-    system_milliseconds: f64,
-    peak_rss_kilobytes: i64,
-    voluntary_context_switches: i64,
-    involuntary_context_switches: i64,
-    minor_page_faults: i64,
-    major_page_faults: i64,
+const BENCHMARKS: &[&str] = &[
+    "01-hello-world",
+    "02-prime-sieve",
+    "03-binary-trees",
+    "04-word-frequency",
+    "05-matrix-multiplication",
+    "06-expression-evaluator",
+    "07-concurrent-tasks",
+    "08-image-processing",
+];
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Profile {
+    Verify,
+    Bench,
 }
 
-#[derive(Debug, Serialize)]
-struct SummaryStatistics {
+impl Profile {
+    fn as_str(self) -> &'static str {
+        match self {
+            Self::Verify => "verify",
+            Self::Bench => "bench",
+        }
+    }
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct LanguageManifest {
+    slug: String,
+    name: String,
+    entry: String,
+    #[serde(default)]
+    code_entry: Option<String>,
+    #[serde(default)]
+    test_entry: Option<String>,
+    #[serde(default)]
+    extra_files: Vec<String>,
+    version_command: Vec<String>,
+    #[serde(default)]
+    build_command: Vec<String>,
+    run_command: Vec<String>,
+    #[serde(default)]
+    artifact_file: Option<String>,
+}
+
+struct SuiteOptions {
+    language_filter: Option<String>,
+    benchmark_filter: Option<String>,
+    profile: Profile,
     runs: usize,
-    median_milliseconds: f64,
-    iqr_milliseconds: f64,
-    min_milliseconds: f64,
-    max_milliseconds: f64,
-    mean_milliseconds: f64,
-    peak_rss_kilobytes: i64,
-    high_variance: bool,
+    iterations: usize,
+    output_path: Option<PathBuf>,
+    root_directory: Option<PathBuf>,
 }
 
-#[derive(Debug, Serialize)]
-struct MeasurementReport {
-    engine: &'static str,
-    clock: &'static str,
-    platform: String,
-    command: Vec<String>,
-    warmup: usize,
-    runs: usize,
-    summary: SummaryStatistics,
-    samples: Vec<RunSample>,
-    stdout: Option<String>,
-    stderr: Option<String>,
+struct BenchmarkPaths {
+    benchmark_directory: PathBuf,
+    source_path: PathBuf,
+    pure_code_path: Option<PathBuf>,
 }
 
-fn monotonic_raw_nanoseconds() -> u64 {
-    let mut ts = libc::timespec {
-        tv_sec: 0,
-        tv_nsec: 0,
+fn resolve_benchmark_paths(
+    root_directory: &Path,
+    manifest: &LanguageManifest,
+    benchmark: &str,
+) -> BenchmarkPaths {
+    let language_root = root_directory.join("base").join(&manifest.slug);
+    let nested = language_root.join("benchmarks").join(benchmark);
+    let benchmark_directory = if nested.exists() {
+        nested
+    } else {
+        language_root.join(benchmark)
     };
-    let rc = unsafe { libc::clock_gettime(libc::CLOCK_MONOTONIC_RAW, &mut ts) };
-    if rc != 0 {
-        panic!("clock_gettime(CLOCK_MONOTONIC_RAW) failed");
+    let test_entry_path = manifest
+        .test_entry
+        .as_deref()
+        .map(|file| benchmark_directory.join(file));
+    let code_entry_path = manifest
+        .code_entry
+        .as_deref()
+        .map(|file| benchmark_directory.join(file));
+    let legacy_entry_path = benchmark_directory.join(&manifest.entry);
+
+    let source_path = match test_entry_path {
+        Some(path) if path.exists() => path,
+        _ => legacy_entry_path,
+    };
+    let pure_code_path = code_entry_path.filter(|path| path.exists());
+
+    BenchmarkPaths {
+        benchmark_directory,
+        source_path,
+        pure_code_path,
     }
-    (ts.tv_sec as u64) * 1_000_000_000u64 + (ts.tv_nsec as u64)
 }
 
-fn timeval_to_milliseconds(tv: libc::timeval) -> f64 {
-    (tv.tv_sec as f64) * 1_000.0 + (tv.tv_usec as f64) / 1_000.0
-}
-
-fn maxrss_to_kilobytes(raw: libc::c_long) -> i64 {
-    // macOS reports ru_maxrss in bytes; Linux reports it in kilobytes.
-    #[cfg(target_os = "macos")]
-    {
-        (raw as i64) / 1024
-    }
-    #[cfg(not(target_os = "macos"))]
-    {
-        raw as i64
-    }
-}
-
-fn execute_once(
-    program: &CString,
-    argv: &[CString],
-    working_directory: Option<&CString>,
-    capture_output: bool,
-) -> Result<(RunSample, Option<String>, Option<String>), String> {
-    let mut stdout_pipe = [-1 as libc::c_int; 2];
-    let mut stderr_pipe = [-1 as libc::c_int; 2];
-
-    if capture_output {
-        if unsafe { libc::pipe(stdout_pipe.as_mut_ptr()) } != 0 {
-            return Err("failed to create stdout pipe".to_string());
-        }
-        if unsafe { libc::pipe(stderr_pipe.as_mut_ptr()) } != 0 {
-            return Err("failed to create stderr pipe".to_string());
-        }
-    }
-
-    let mut argv_ptrs: Vec<*const libc::c_char> = argv.iter().map(|s| s.as_ptr()).collect();
-    argv_ptrs.push(std::ptr::null());
-
-    let start_ns = monotonic_raw_nanoseconds();
-    let pid = unsafe { libc::fork() };
-    if pid < 0 {
-        return Err("fork() failed".to_string());
-    }
-
-    if pid == 0 {
-        // Child process
-        if let Some(dir) = working_directory {
-            let _ = unsafe { libc::chdir(dir.as_ptr()) };
-        }
-        if capture_output {
-            unsafe {
-                libc::dup2(stdout_pipe[1], libc::STDOUT_FILENO);
-                libc::dup2(stderr_pipe[1], libc::STDERR_FILENO);
-                libc::close(stdout_pipe[0]);
-                libc::close(stdout_pipe[1]);
-                libc::close(stderr_pipe[0]);
-                libc::close(stderr_pipe[1]);
+fn expand_template(parts: &[String], variables: &HashMap<&str, String>) -> Vec<String> {
+    parts
+        .iter()
+        .map(|part| {
+            let mut output = String::with_capacity(part.len());
+            let mut rest = part.as_str();
+            while let Some(open) = rest.find('{') {
+                output.push_str(&rest[..open]);
+                let after_open = &rest[open + 1..];
+                if let Some(close) = after_open.find('}') {
+                    let key = &after_open[..close];
+                    if !key.is_empty()
+                        && key
+                            .bytes()
+                            .all(|byte| byte.is_ascii_alphanumeric() || byte == b'_')
+                    {
+                        if let Some(value) = variables.get(key) {
+                            output.push_str(value);
+                        }
+                        rest = &after_open[close + 1..];
+                        continue;
+                    }
+                }
+                output.push('{');
+                rest = after_open;
             }
-        } else {
-            let devnull = CString::new("/dev/null").unwrap();
-            let fd = unsafe { libc::open(devnull.as_ptr(), libc::O_WRONLY) };
-            if fd >= 0 {
-                unsafe {
-                    libc::dup2(fd, libc::STDOUT_FILENO);
-                    libc::dup2(fd, libc::STDERR_FILENO);
-                    libc::close(fd);
+            output.push_str(rest);
+            output
+        })
+        .collect()
+}
+
+fn truncate_chars(text: &str, maximum_characters: usize) -> String {
+    text.chars().take(maximum_characters).collect()
+}
+
+fn empty_result(
+    language: &str,
+    benchmark: &str,
+    status: ResultStatus,
+    toolchain_version: Option<String>,
+    error_message: Option<String>,
+) -> CanonicalResult {
+    CanonicalResult {
+        language: language.to_string(),
+        benchmark: benchmark.to_string(),
+        status,
+        toolchain_version,
+        build_microseconds: None,
+        binary_bytes: None,
+        median_microseconds: None,
+        minimum_microseconds: None,
+        maximum_microseconds: None,
+        mean_microseconds: None,
+        standard_deviation_microseconds: None,
+        sample_microseconds: Vec::new(),
+        compute_microseconds: None,
+        peak_memory_kilobytes: None,
+        source_lines: None,
+        source_bytes: None,
+        harness_lines: None,
+        harness_bytes: None,
+        source_hash: None,
+        spec_hash: None,
+        error_message,
+    }
+}
+
+fn apply_source_metrics(
+    result: &mut CanonicalResult,
+    source_metrics: Option<&SourceMetrics>,
+    code_metrics: Option<&SourceMetrics>,
+) {
+    let primary = code_metrics.or(source_metrics);
+    result.source_lines = primary.map(|metrics| metrics.non_empty_lines);
+    result.source_bytes = primary.map(|metrics| metrics.bytes);
+    if code_metrics.is_some() {
+        result.harness_lines = source_metrics.map(|metrics| metrics.non_empty_lines);
+        result.harness_bytes = source_metrics.map(|metrics| metrics.bytes);
+    }
+}
+
+fn run_benchmark_for_language(
+    root_directory: &Path,
+    manifest: &LanguageManifest,
+    toolchain_version: &str,
+    benchmark: &str,
+    fixtures: &GeneratedFixtures,
+    options: &SuiteOptions,
+    cache: &mut ValidationCache,
+) -> CanonicalResult {
+    let paths = resolve_benchmark_paths(root_directory, manifest, benchmark);
+    if !paths.source_path.exists() {
+        return empty_result(
+            &manifest.slug,
+            benchmark,
+            ResultStatus::MissingImplementation,
+            Some(toolchain_version.to_string()),
+            Some(format!("Missing {}", paths.source_path.display())),
+        );
+    }
+
+    let build_directory = root_directory
+        .join("tmp")
+        .join("build")
+        .join(&manifest.slug)
+        .join(benchmark);
+    if let Err(error) = fs::create_dir_all(&build_directory) {
+        return empty_result(
+            &manifest.slug,
+            benchmark,
+            ResultStatus::BuildError,
+            Some(toolchain_version.to_string()),
+            Some(format!("Failed to create build directory: {error}")),
+        );
+    }
+
+    let artifact_name = manifest.artifact_file.as_deref().unwrap_or("program");
+    let artifact_path = build_directory.join(artifact_name);
+
+    let mut template_variables: HashMap<&str, String> = HashMap::new();
+    let source_string = paths.source_path.to_string_lossy().into_owned();
+    let code_string = paths
+        .pure_code_path
+        .as_ref()
+        .map(|path| path.to_string_lossy().into_owned())
+        .unwrap_or_else(|| source_string.clone());
+    let benchmark_directory_string = paths.benchmark_directory.to_string_lossy().into_owned();
+    let build_directory_string = build_directory.to_string_lossy().into_owned();
+    let root_directory_string = root_directory.to_string_lossy().into_owned();
+
+    template_variables.insert("source", source_string);
+    template_variables.insert("code", code_string);
+    template_variables.insert("benchmark", benchmark.to_string());
+    template_variables.insert("benchDir", benchmark_directory_string.clone());
+    template_variables.insert("benchmarkDirectory", benchmark_directory_string);
+    template_variables.insert("buildDir", build_directory_string.clone());
+    template_variables.insert("buildDirectory", build_directory_string);
+    template_variables.insert("artifact", artifact_path.to_string_lossy().into_owned());
+    template_variables.insert("rootDir", root_directory_string.clone());
+    template_variables.insert("rootDirectory", root_directory_string);
+
+    let mut unique_sources = BTreeSet::new();
+    if let Some(code_path) = &paths.pure_code_path {
+        unique_sources.insert(code_path.clone());
+    }
+    unique_sources.insert(paths.source_path.clone());
+    for extra in &manifest.extra_files {
+        let extra_path = paths.benchmark_directory.join(extra);
+        if extra_path.exists() {
+            unique_sources.insert(extra_path);
+        }
+    }
+    let unique_source_list: Vec<PathBuf> = unique_sources.into_iter().collect();
+    let source_metrics = measure_source(&unique_source_list);
+    let code_metrics = paths
+        .pure_code_path
+        .as_ref()
+        .map(|path| measure_source(std::slice::from_ref(path)));
+
+    let source_hash = compute_source_hash(
+        &unique_source_list,
+        &manifest.build_command,
+        &manifest.run_command,
+    )
+    .ok();
+    let spec_file = root_directory
+        .join("rule")
+        .join(benchmark)
+        .join("benchmark.json");
+    let spec_hash = fs::read(&spec_file).ok().map(|bytes| sha256_bytes(&bytes));
+
+    let make_failure = |status: ResultStatus,
+                        build_microseconds: Option<u64>,
+                        binary_bytes: Option<u64>,
+                        message: String| {
+        let mut result = empty_result(
+            &manifest.slug,
+            benchmark,
+            status,
+            Some(toolchain_version.to_string()),
+            Some(message),
+        );
+        result.build_microseconds = build_microseconds;
+        result.binary_bytes = binary_bytes;
+        result.source_hash = source_hash.clone();
+        result.spec_hash = spec_hash.clone();
+        apply_source_metrics(&mut result, Some(&source_metrics), code_metrics.as_ref());
+        result
+    };
+
+    let mut build_microseconds: u64 = 0;
+    if !manifest.build_command.is_empty() {
+        let command = expand_template(&manifest.build_command, &template_variables);
+        match execute_command(
+            &command,
+            Some(&paths.benchmark_directory),
+            Some(90_000),
+            true,
+        ) {
+            Ok(build_output) => {
+                build_microseconds = build_output.wall_microseconds;
+                if build_output.timed_out || build_output.sample.exit_code != 0 {
+                    let snippet = truncate_chars(&build_output.stderr, 600);
+                    return make_failure(
+                        ResultStatus::BuildError,
+                        Some(build_microseconds),
+                        None,
+                        format!(
+                            "Build failed (exit {}): {snippet}",
+                            build_output.sample.exit_code
+                        ),
+                    );
                 }
             }
-        }
-        unsafe {
-            libc::execvp(program.as_ptr(), argv_ptrs.as_ptr());
-            libc::_exit(127);
+            Err(error) => {
+                return make_failure(
+                    ResultStatus::BuildError,
+                    Some(0),
+                    None,
+                    format!("Build failed: {error}"),
+                );
+            }
         }
     }
 
-    // Parent process
-    let mut captured_stdout = None;
-    let mut captured_stderr = None;
+    let binary_bytes = fs::metadata(&artifact_path).ok().map(|meta| meta.len());
+    let base_run_command = expand_template(&manifest.run_command, &template_variables);
+    let append_iterations = options.iterations > 1 && paths.pure_code_path.is_some();
 
-    if capture_output {
-        unsafe {
-            libc::close(stdout_pipe[1]);
-            libc::close(stderr_pipe[1]);
+    let mut samples_microseconds: Vec<u64> = Vec::with_capacity(options.runs);
+    let mut compute_samples: Vec<u64> = Vec::new();
+    let mut peak_rss_kilobytes: Option<i64> = None;
+
+    let mut check_case = |arguments: &[String],
+                          validator: &mut dyn FnMut(&str) -> Result<(), String>,
+                          record_timing: bool|
+     -> Result<(), (ResultStatus, String)> {
+        let mut full_command = base_run_command.clone();
+        full_command.extend_from_slice(arguments);
+        if append_iterations {
+            full_command.push("--iterations".to_string());
+            full_command.push(options.iterations.to_string());
         }
-        let mut out_file = unsafe { fs::File::from_raw_fd(stdout_pipe[0]) };
-        let mut err_file = unsafe { fs::File::from_raw_fd(stderr_pipe[0]) };
-        let mut out_bytes = Vec::new();
-        let mut err_bytes = Vec::new();
-        let _ = out_file.read_to_end(&mut out_bytes);
-        let _ = err_file.read_to_end(&mut err_bytes);
-        captured_stdout = Some(String::from_utf8_lossy(&out_bytes).into_owned());
-        captured_stderr = Some(String::from_utf8_lossy(&err_bytes).into_owned());
-    }
 
-    let mut status: libc::c_int = 0;
-    let mut usage: libc::rusage = unsafe { std::mem::zeroed() };
-    let waited = unsafe { libc::wait4(pid, &mut status, 0, &mut usage) };
-    let end_ns = monotonic_raw_nanoseconds();
+        let output = execute_command(
+            &full_command,
+            Some(&paths.benchmark_directory),
+            Some(45_000),
+            true,
+        )
+        .map_err(|error| (ResultStatus::RuntimeError, error))?;
 
-    if waited < 0 {
-        return Err("wait4() failed".to_string());
-    }
+        if output.timed_out || output.sample.exit_code != 0 {
+            let snippet = truncate_chars(&output.stderr, 400);
+            return Err((
+                ResultStatus::RuntimeError,
+                format!(
+                    "Exit {} on args [{}]: {snippet}",
+                    output.sample.exit_code,
+                    arguments.join(" ")
+                ),
+            ));
+        }
 
-    let exit_code = if libc::WIFEXITED(status) {
-        libc::WEXITSTATUS(status)
-    } else if libc::WIFSIGNALED(status) {
-        128 + libc::WTERMSIG(status)
-    } else {
-        1
+        validator(&output.stdout).map_err(|reason| (ResultStatus::OutputMismatch, reason))?;
+
+        if record_timing {
+            samples_microseconds.push(output.wall_microseconds);
+            if let Some(compute_us) = extract_compute_microseconds(&output.stderr) {
+                compute_samples.push(compute_us);
+            }
+            let rss = output.sample.peak_rss_kilobytes;
+            peak_rss_kilobytes = Some(peak_rss_kilobytes.map_or(rss, |current| current.max(rss)));
+        }
+        Ok(())
     };
 
-    let wall_ms = (end_ns.saturating_sub(start_ns) as f64) / 1_000_000.0;
-    let sample = RunSample {
-        exit_code,
-        wall_milliseconds: round3(wall_ms),
-        user_milliseconds: round3(timeval_to_milliseconds(usage.ru_utime)),
-        system_milliseconds: round3(timeval_to_milliseconds(usage.ru_stime)),
-        peak_rss_kilobytes: maxrss_to_kilobytes(usage.ru_maxrss),
-        voluntary_context_switches: usage.ru_nvcsw as i64,
-        involuntary_context_switches: usage.ru_nivcsw as i64,
-        minor_page_faults: usage.ru_minflt as i64,
-        major_page_faults: usage.ru_majflt as i64,
+    let outcome: Result<(), (ResultStatus, String)> = match benchmark {
+        "01-hello-world" => (0..options.runs)
+            .try_for_each(|_| check_case(&[], &mut |stdout| validate_hello_world(stdout), true)),
+        "02-prime-sieve" => (|| {
+            for limit in [0usize, 1, 2, 10, 1_000] {
+                check_case(
+                    &[limit.to_string()],
+                    &mut |stdout| validate_prime_sieve(limit, stdout),
+                    false,
+                )?;
+            }
+            let target_limit = match options.profile {
+                Profile::Bench => 1_000_000,
+                Profile::Verify => 100_000,
+            };
+            for _ in 0..options.runs {
+                check_case(
+                    &[target_limit.to_string()],
+                    &mut |stdout| validate_prime_sieve(target_limit, stdout),
+                    true,
+                )?;
+            }
+            Ok(())
+        })(),
+        "03-binary-trees" => (|| {
+            check_case(&["6".to_string()], &mut |stdout| validate_binary_trees(6, stdout), false)?;
+            let target_depth = match options.profile {
+                Profile::Bench => 14,
+                Profile::Verify => 10,
+            };
+            for _ in 0..options.runs {
+                check_case(
+                    &[target_depth.to_string()],
+                    &mut |stdout| validate_binary_trees(target_depth, stdout),
+                    true,
+                )?;
+            }
+            Ok(())
+        })(),
+        "04-word-frequency" => (|| {
+            let empty_path = fixtures.word_empty_path.to_string_lossy().into_owned();
+            check_case(
+                &[empty_path, "5".to_string()],
+                &mut |stdout| validate_word_frequency(&fixtures.word_empty_path, 5, stdout),
+                false,
+            )?;
+            let target_path = match options.profile {
+                Profile::Bench => &fixtures.word_bench_path,
+                Profile::Verify => &fixtures.word_verify_path,
+            };
+            let target_argument = target_path.to_string_lossy().into_owned();
+            for _ in 0..options.runs {
+                check_case(
+                    &[target_argument.clone(), "10".to_string()],
+                    &mut |stdout| validate_word_frequency(target_path, 10, stdout),
+                    true,
+                )?;
+            }
+            Ok(())
+        })(),
+        "05-matrix-multiplication" => (|| {
+            let small_argument = fixtures.matrix_small_path.to_string_lossy().into_owned();
+            check_case(
+                &[small_argument],
+                &mut |stdout| {
+                    validate_matrix_multiplication(&fixtures.matrix_small_path, stdout, cache)
+                },
+                false,
+            )?;
+            let target_path = match options.profile {
+                Profile::Bench => &fixtures.matrix_bench_path,
+                Profile::Verify => &fixtures.matrix_verify_path,
+            };
+            let target_argument = target_path.to_string_lossy().into_owned();
+            for _ in 0..options.runs {
+                check_case(
+                    std::slice::from_ref(&target_argument),
+                    &mut |stdout| validate_matrix_multiplication(target_path, stdout, cache),
+                    true,
+                )?;
+            }
+            Ok(())
+        })(),
+        "06-expression-evaluator" => {
+            let expressions_argument = fixtures.expressions_path.to_string_lossy().into_owned();
+            (0..options.runs).try_for_each(|_| {
+                check_case(
+                    std::slice::from_ref(&expressions_argument),
+                    &mut |stdout| {
+                        validate_expression_evaluator(&fixtures.expressions_path, stdout)
+                    },
+                    true,
+                )
+            })
+        }
+        "07-concurrent-tasks" => (|| {
+            let (specifications, jobs_path) = match options.profile {
+                Profile::Bench => (
+                    &fixtures.jobs_bench_specifications,
+                    &fixtures.jobs_bench_path,
+                ),
+                Profile::Verify => (
+                    &fixtures.jobs_verify_specifications,
+                    &fixtures.jobs_verify_path,
+                ),
+            };
+            let concurrency = 4usize;
+            let job_server =
+                JobServer::start(specifications).map_err(|error| (ResultStatus::RuntimeError, error))?;
+            let base_url = job_server.base_url();
+            let jobs_argument = jobs_path.to_string_lossy().into_owned();
+            for _ in 0..options.runs {
+                job_server.reset_metrics();
+                check_case(
+                    &[
+                        base_url.clone(),
+                        jobs_argument.clone(),
+                        concurrency.to_string(),
+                    ],
+                    &mut |stdout| {
+                        validate_concurrent_tasks(
+                            specifications,
+                            concurrency,
+                            stdout,
+                            &job_server.metrics(),
+                        )
+                    },
+                    true,
+                )?;
+            }
+            Ok(())
+        })(),
+        "08-image-processing" => (|| {
+            let (input_path, output_width, output_height) = match options.profile {
+                Profile::Bench => (&fixtures.image_bench_path, 128usize, 128usize),
+                Profile::Verify => (&fixtures.image_verify_path, 48usize, 48usize),
+            };
+            let output_pgm = build_directory.join("output.pgm");
+            let arguments = [
+                input_path.to_string_lossy().into_owned(),
+                output_pgm.to_string_lossy().into_owned(),
+                output_width.to_string(),
+                output_height.to_string(),
+                "2".to_string(),
+            ];
+            for _ in 0..options.runs {
+                check_case(
+                    &arguments,
+                    &mut |stdout| {
+                        validate_image_processing(
+                            input_path,
+                            &output_pgm,
+                            output_width,
+                            output_height,
+                            stdout,
+                            cache,
+                        )
+                    },
+                    true,
+                )?;
+            }
+            Ok(())
+        })(),
+        other => Err((
+            ResultStatus::RuntimeError,
+            format!("Unknown benchmark \"{other}\""),
+        )),
     };
 
-    Ok((sample, captured_stdout, captured_stderr))
-}
-
-fn round3(value: f64) -> f64 {
-    (value * 1_000.0).round() / 1_000.0
-}
-
-fn quantile(sorted: &[f64], p: f64) -> f64 {
-    if sorted.is_empty() {
-        return 0.0;
+    if let Err((status, message)) = outcome {
+        return make_failure(status, Some(build_microseconds), binary_bytes, message);
     }
-    let idx = ((sorted.len() - 1) as f64) * p;
-    let lo = idx.floor() as usize;
-    let hi = idx.ceil() as usize;
-    let frac = idx - (lo as f64);
-    sorted[lo] * (1.0 - frac) + sorted[hi] * frac
+
+    let summary = summarize_timings(&samples_microseconds);
+    compute_samples.sort_unstable();
+    let compute_microseconds = (!compute_samples.is_empty())
+        .then(|| compute_samples[compute_samples.len() / 2]);
+
+    let mut result = empty_result(
+        &manifest.slug,
+        benchmark,
+        ResultStatus::Pass,
+        Some(toolchain_version.to_string()),
+        None,
+    );
+    result.build_microseconds = Some(build_microseconds);
+    result.binary_bytes = binary_bytes;
+    result.median_microseconds = Some(summary.median_microseconds);
+    result.minimum_microseconds = Some(summary.minimum_microseconds);
+    result.maximum_microseconds = Some(summary.maximum_microseconds);
+    result.mean_microseconds = Some(summary.mean_microseconds);
+    result.standard_deviation_microseconds = Some(summary.standard_deviation_microseconds);
+    result.sample_microseconds = summary.sample_microseconds;
+    result.compute_microseconds = compute_microseconds;
+    result.peak_memory_kilobytes = peak_rss_kilobytes;
+    result.source_hash = source_hash;
+    result.spec_hash = spec_hash;
+    apply_source_metrics(&mut result, Some(&source_metrics), code_metrics.as_ref());
+    result
 }
 
-fn summarize(samples: &[RunSample]) -> SummaryStatistics {
-    let mut walls: Vec<f64> = samples.iter().map(|s| s.wall_milliseconds).collect();
-    walls.sort_by(|a, b| a.total_cmp(b));
-    let median = quantile(&walls, 0.5);
-    let iqr = quantile(&walls, 0.75) - quantile(&walls, 0.25);
-    let mean = if walls.is_empty() {
-        0.0
-    } else {
-        walls.iter().sum::<f64>() / (walls.len() as f64)
+fn find_root_directory(override_directory: Option<&Path>) -> Result<PathBuf, String> {
+    if let Some(directory) = override_directory {
+        return Ok(directory.to_path_buf());
+    }
+    if let Ok(current) = std::env::current_dir()
+        && current.join("base").is_dir()
+    {
+        return Ok(current);
+    }
+    if let Ok(executable) = std::env::current_exe() {
+        for ancestor in executable.ancestors() {
+            if ancestor.join("base").is_dir() && ancestor.join("rule").is_dir() {
+                return Ok(ancestor.to_path_buf());
+            }
+        }
+    }
+    Err("Could not locate codework root directory containing base/".to_string())
+}
+
+fn parse_suite_options(
+    arguments: &[String],
+    default_profile: Profile,
+    default_runs: usize,
+) -> Result<SuiteOptions, String> {
+    let mut options = SuiteOptions {
+        language_filter: None,
+        benchmark_filter: None,
+        profile: default_profile,
+        runs: default_runs,
+        iterations: 1,
+        output_path: None,
+        root_directory: None,
     };
-    let peak_rss = samples
-        .iter()
-        .map(|s| s.peak_rss_kilobytes)
-        .max()
-        .unwrap_or(0);
-    let high_variance = median > 0.0 && (iqr / median) > 0.05;
 
-    SummaryStatistics {
-        runs: samples.len(),
-        median_milliseconds: round3(median),
-        iqr_milliseconds: round3(iqr),
-        min_milliseconds: round3(*walls.first().unwrap_or(&0.0)),
-        max_milliseconds: round3(*walls.last().unwrap_or(&0.0)),
-        mean_milliseconds: round3(mean),
-        peak_rss_kilobytes: peak_rss,
-        high_variance,
-    }
-}
-
-fn main() -> ExitCode {
-    let args: Vec<String> = std::env::args().skip(1).collect();
-    let mut warmup: usize = 0;
-    let mut runs: usize = 1;
-    let mut directory: Option<PathBuf> = None;
-    let mut output_path: Option<PathBuf> = None;
-    let mut capture_stdout = false;
-    let mut command: Vec<String> = Vec::new();
-
-    let mut i = 0;
-    while i < args.len() {
-        match args[i].as_str() {
-            "--warmup" => {
-                i += 1;
-                warmup = args.get(i).and_then(|v| v.parse().ok()).unwrap_or(0);
+    let mut index = 0;
+    while index < arguments.len() {
+        let argument = arguments[index].as_str();
+        let next_value = |position: &mut usize, flag: &str| -> Result<String, String> {
+            *position += 1;
+            arguments
+                .get(*position)
+                .cloned()
+                .ok_or_else(|| format!("missing value for {flag}"))
+        };
+        match argument {
+            "--language" => options.language_filter = Some(next_value(&mut index, argument)?),
+            "--benchmark" => options.benchmark_filter = Some(next_value(&mut index, argument)?),
+            "--profile" => {
+                let value = next_value(&mut index, argument)?;
+                options.profile = match value.as_str() {
+                    "verify" => Profile::Verify,
+                    "bench" => Profile::Bench,
+                    other => {
+                        return Err(format!(
+                            "invalid --profile \"{other}\" (expected verify or bench)"
+                        ));
+                    }
+                };
             }
             "--runs" => {
-                i += 1;
-                runs = args.get(i).and_then(|v| v.parse().ok()).unwrap_or(1).max(1);
+                let value = next_value(&mut index, argument)?;
+                options.runs = value
+                    .parse::<usize>()
+                    .map_err(|_| format!("invalid --runs \"{value}\""))?
+                    .max(1);
             }
-            "--directory" => {
-                i += 1;
-                if let Some(v) = args.get(i) {
-                    directory = Some(PathBuf::from(v));
-                }
+            "--iterations" => {
+                let value = next_value(&mut index, argument)?;
+                options.iterations = value
+                    .parse::<usize>()
+                    .map_err(|_| format!("invalid --iterations \"{value}\""))?
+                    .max(1);
             }
             "--output" => {
-                i += 1;
-                if let Some(v) = args.get(i) {
-                    output_path = Some(PathBuf::from(v));
-                }
+                options.output_path = Some(PathBuf::from(next_value(&mut index, argument)?));
             }
-            "--capture-stdout" => {
-                capture_stdout = true;
+            "--directory" => {
+                options.root_directory = Some(PathBuf::from(next_value(&mut index, argument)?));
             }
-            "--" => {
-                command = args[i + 1..].to_vec();
-                break;
-            }
-            other => {
-                eprintln!("codework-measure: unknown option \"{other}\"");
-                return ExitCode::from(2);
-            }
+            other => return Err(format!("unknown option \"{other}\"")),
         }
-        i += 1;
+        index += 1;
     }
 
-    if command.is_empty() {
-        eprintln!(
-            "usage: codework-measure [--warmup <n>] [--runs <n>] [--directory <path>] [--output <json>] [--capture-stdout] -- <command> [arguments...]"
-        );
-        return ExitCode::from(2);
-    }
+    Ok(options)
+}
 
-    let program = CString::new(command[0].as_str()).expect("invalid program string");
-    let c_argv: Vec<CString> = command
-        .iter()
-        .map(|s| CString::new(s.as_str()).expect("invalid argument string"))
-        .collect();
-    let c_dir = directory
-        .as_ref()
-        .map(|d| CString::new(d.to_string_lossy().as_ref()).expect("invalid directory"));
-
-    for _ in 0..warmup {
-        if let Err(err) = execute_once(&program, &c_argv, c_dir.as_ref(), false) {
-            eprintln!("codework-measure: warmup failed: {err}");
+fn run_suite(options: SuiteOptions) -> ExitCode {
+    let root_directory = match find_root_directory(options.root_directory.as_deref()) {
+        Ok(directory) => directory,
+        Err(error) => {
+            eprintln!("codework-runner: {error}");
             return ExitCode::from(1);
         }
-    }
-
-    let mut samples = Vec::with_capacity(runs);
-    let mut last_stdout = None;
-    let mut last_stderr = None;
-
-    for run_index in 0..runs {
-        let should_capture = capture_stdout && run_index + 1 == runs;
-        match execute_once(&program, &c_argv, c_dir.as_ref(), should_capture) {
-            Ok((sample, out, err)) => {
-                let code = sample.exit_code;
-                samples.push(sample);
-                if should_capture {
-                    last_stdout = out;
-                    last_stderr = err;
-                }
-                if code != 0 {
-                    break;
-                }
-            }
-            Err(err) => {
-                eprintln!("codework-measure: execution failed: {err}");
-                return ExitCode::from(1);
-            }
+    };
+    let fixtures = match ensure_fixtures(&root_directory) {
+        Ok(generated) => generated,
+        Err(error) => {
+            eprintln!("codework-runner: {error}");
+            return ExitCode::from(1);
         }
-    }
-
-    let summary = summarize(&samples);
-    let report = MeasurementReport {
-        engine: "codework-measure",
-        clock: "CLOCK_MONOTONIC_RAW",
-        platform: format!("{}-{}", std::env::consts::OS, std::env::consts::ARCH),
-        command,
-        warmup,
-        runs,
-        summary,
-        samples,
-        stdout: last_stdout,
-        stderr: last_stderr,
     };
 
-    let json = serde_json::to_string_pretty(&report).expect("serialize report");
-    if let Some(path) = output_path {
-        if let Some(parent) = path.parent() {
-            let _ = fs::create_dir_all(parent);
+    let base_directory = root_directory.join("base");
+    let mut languages: Vec<String> = match fs::read_dir(&base_directory) {
+        Ok(entries) => entries
+            .filter_map(Result::ok)
+            .filter_map(|entry| entry.file_name().into_string().ok())
+            .filter(|name| base_directory.join(name).join("language.json").exists())
+            .filter(|name| {
+                options
+                    .language_filter
+                    .as_deref()
+                    .is_none_or(|filter| filter == name)
+            })
+            .collect(),
+        Err(error) => {
+            eprintln!(
+                "codework-runner: failed to read {}: {error}",
+                base_directory.display()
+            );
+            return ExitCode::from(1);
         }
-        fs::write(&path, format!("{json}\n")).expect("write output report");
-    } else {
-        println!("{json}");
+    };
+    languages.sort();
+
+    let selected_benchmarks: Vec<&str> = BENCHMARKS
+        .iter()
+        .copied()
+        .filter(|benchmark| {
+            options
+                .benchmark_filter
+                .as_deref()
+                .is_none_or(|filter| filter == *benchmark)
+        })
+        .collect();
+
+    let mut results: Vec<CanonicalResult> = Vec::new();
+    let mut cache = ValidationCache::default();
+    let mut passed = 0usize;
+    let mut failures = 0usize;
+    let mut missing_toolchains = 0usize;
+
+    for language in &languages {
+        let manifest_path = base_directory.join(language).join("language.json");
+        let manifest_text = match fs::read_to_string(&manifest_path) {
+            Ok(text) => text,
+            Err(error) => {
+                eprintln!(
+                    "codework-runner: failed to read {}: {error}",
+                    manifest_path.display()
+                );
+                failures += 1;
+                continue;
+            }
+        };
+        let manifest: LanguageManifest = match serde_json::from_str(&manifest_text) {
+            Ok(parsed) => parsed,
+            Err(error) => {
+                eprintln!(
+                    "codework-runner: invalid manifest {}: {error}",
+                    manifest_path.display()
+                );
+                failures += 1;
+                continue;
+            }
+        };
+
+        let Some(toolchain_version) = probe_toolchain(&manifest.version_command) else {
+            missing_toolchains += 1;
+            println!(
+                "[{language}] toolchain_missing ({})",
+                manifest.version_command.join(" ")
+            );
+            for &benchmark in &selected_benchmarks {
+                let paths = resolve_benchmark_paths(&root_directory, &manifest, benchmark);
+                let status = if paths.source_path.exists() {
+                    ResultStatus::ToolchainMissing
+                } else {
+                    ResultStatus::MissingImplementation
+                };
+                let mut result = empty_result(language, benchmark, status, None, None);
+                let source_metrics = paths
+                    .source_path
+                    .exists()
+                    .then(|| measure_source(std::slice::from_ref(&paths.source_path)));
+                let code_metrics = paths
+                    .pure_code_path
+                    .as_ref()
+                    .map(|path| measure_source(std::slice::from_ref(path)));
+                apply_source_metrics(&mut result, source_metrics.as_ref(), code_metrics.as_ref());
+                results.push(result);
+            }
+            continue;
+        };
+
+        println!("\n=== {} ({toolchain_version}) ===", manifest.name);
+        for &benchmark in &selected_benchmarks {
+            let result = run_benchmark_for_language(
+                &root_directory,
+                &manifest,
+                &toolchain_version,
+                benchmark,
+                &fixtures,
+                &options,
+                &mut cache,
+            );
+            if result.status == ResultStatus::Pass {
+                passed += 1;
+                let median_ms = (result.median_microseconds.unwrap_or(0) as f64) / 1_000.0;
+                let build_text = match result.build_microseconds.filter(|&value| value > 0) {
+                    Some(build_us) => format!("build {:.2}ms", (build_us as f64) / 1_000.0),
+                    None => "no-build".to_string(),
+                };
+                let rss_text = match result.peak_memory_kilobytes {
+                    Some(rss) => format!("{rss}KB"),
+                    None => "-".to_string(),
+                };
+                let lines = result.source_lines.unwrap_or(0);
+                println!(
+                    "  PASS  {benchmark:<26} {median_ms:>7.3}ms  {build_text:<14} rss {rss_text:>8}  lines {lines:>4}"
+                );
+            } else {
+                failures += 1;
+                let detail = result.error_message.as_deref().unwrap_or("failed");
+                println!("  FAIL  {benchmark:<26} {detail}");
+            }
+            results.push(result);
+        }
     }
 
-    let failed = report.samples.iter().any(|s| s.exit_code != 0);
-    if failed {
+    println!(
+        "\nSummary: {passed} passed, {failures} failed, {missing_toolchains} toolchain(s) not installed locally"
+    );
+
+    if let Some(output_path) = &options.output_path {
+        let canonical_report = build_canonical_report(
+            options.profile.as_str(),
+            options.runs,
+            options.iterations,
+            results,
+        );
+        if let Err(error) = write_canonical_report(output_path, &canonical_report) {
+            eprintln!("codework-runner: {error}");
+            return ExitCode::from(1);
+        }
+        println!("Report written: {}", output_path.display());
+    }
+
+    if failures > 0 {
         ExitCode::from(1)
     } else {
         ExitCode::SUCCESS
+    }
+}
+
+fn print_usage() {
+    eprintln!(
+        "usage:\n  \
+         test verify  [--language <slug>] [--benchmark <id>] [--iterations <k>] [--output <json>]\n  \
+         test bench   [--language <slug>] [--benchmark <id>] [--runs <n>] [--profile verify|bench] [--iterations <k>] [--output <json>]\n  \
+         test measure [--runs <n>] [--warmup <n>] [--directory <dir>] [--output <json>] [--capture-stdout] -- <command> [arguments...]"
+    );
+}
+
+fn main() -> ExitCode {
+    let arguments: Vec<String> = std::env::args().skip(1).collect();
+    let Some(first) = arguments.first().map(String::as_str) else {
+        print_usage();
+        return ExitCode::from(2);
+    };
+
+    match first {
+        "verify" => match parse_suite_options(&arguments[1..], Profile::Verify, 1) {
+            Ok(options) => run_suite(options),
+            Err(error) => {
+                eprintln!("codework-runner: {error}");
+                ExitCode::from(2)
+            }
+        },
+        "bench" => match parse_suite_options(&arguments[1..], Profile::Bench, 5) {
+            Ok(options) => run_suite(options),
+            Err(error) => {
+                eprintln!("codework-runner: {error}");
+                ExitCode::from(2)
+            }
+        },
+        "measure" => run_measure_command(&arguments[1..]),
+        "--help" | "-h" => {
+            print_usage();
+            ExitCode::SUCCESS
+        }
+        other if other.starts_with('-') => run_measure_command(&arguments),
+        other => {
+            eprintln!("codework-runner: unknown subcommand \"{other}\"");
+            print_usage();
+            ExitCode::from(2)
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use generate::{
+        JobSpecification, Mulberry32, generate_jobs, generate_matrix_file, generate_ppm_scene,
+        generate_word_corpus,
+    };
+    use report::{Sha256, generate_uuid_v4};
+    use server::ServerMetrics;
+    use std::io::{Read, Write};
+    use std::net::TcpStream;
+    use std::time::{SystemTime, UNIX_EPOCH};
+    use validate::{
+        expected_binary_trees, expected_expression_lines, expected_image_pixels,
+        expected_matrix_summary, expected_prime_sieve, expected_word_frequency,
+    };
+
+    fn unique_temporary_directory(label: &str) -> PathBuf {
+        let nanos = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .unwrap_or_default()
+            .as_nanos();
+        let directory = std::env::temp_dir().join(format!(
+            "codework-runner-test-{label}-{}-{nanos}",
+            std::process::id()
+        ));
+        fs::create_dir_all(&directory).expect("create temp test directory");
+        directory
+    }
+
+    #[test]
+    fn mulberry32_matches_exact_javascript_sequence() {
+        let mut prng = Mulberry32::new(101);
+        let expected = [
+            0.135_647_859_657_183_3_f64,
+            0.764_801_949_961_111_f64,
+            0.540_608_309_442_177_4_f64,
+        ];
+        for expected_value in expected {
+            let actual = prng.next_f64();
+            assert_eq!(actual.to_bits(), expected_value.to_bits());
+        }
+    }
+
+    #[test]
+    fn sha256_matches_standard_test_vectors() {
+        assert_eq!(
+            sha256_bytes(b""),
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        );
+        assert_eq!(
+            sha256_bytes(b"abc"),
+            "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+        );
+        let mut incremental = Sha256::new();
+        incremental.update(b"abcdefghbcdefghicdefghijdefghijkefghijklfghijklmghijklmnhijklmno");
+        incremental.update(b"ijklmnopjklmnopqklmnopqrlmnopqrsmnopqrstnopqrstu");
+        assert_eq!(
+            incremental.finalize_hex(),
+            "cf5b16a778af8380036ce59e7b0492370b249b11e8f07a51afac45037afee9d1"
+        );
+    }
+
+    #[test]
+    fn uuid_v4_has_valid_version_and_variant() {
+        let first = generate_uuid_v4();
+        let second = generate_uuid_v4();
+        assert_eq!(first.len(), 36);
+        assert_ne!(first, second);
+        assert_eq!(&first[14..15], "4");
+        assert!(matches!(&first[19..20], "8" | "9" | "a" | "b"));
+    }
+
+    #[test]
+    fn compute_microseconds_extracts_stderr_marker() {
+        assert_eq!(
+            extract_compute_microseconds("info\nCODEWORK_COMPUTE_US=4821\ndone\n"),
+            Some(4821)
+        );
+        assert_eq!(extract_compute_microseconds("no marker here"), None);
+    }
+
+    #[test]
+    fn validators_accept_valid_and_reject_invalid_outputs() {
+        let temporary = unique_temporary_directory("validators");
+
+        // 01-hello-world
+        assert!(validate_hello_world("Hello, world!\n").is_ok());
+        assert!(validate_hello_world("Hello, world!\r\n").is_ok());
+        assert!(validate_hello_world("hello world\n").is_err());
+
+        // 02-prime-sieve
+        assert_eq!(expected_prime_sieve(10), (4, 7, 17));
+        assert!(validate_prime_sieve(10, "4 7 17\n").is_ok());
+        assert!(validate_prime_sieve(10, "4 7 18\n").is_err());
+
+        // 03-binary-trees
+        let trees = expected_binary_trees(6);
+        assert!(validate_binary_trees(6, &trees).is_ok());
+        assert!(validate_binary_trees(6, &trees.replace("127", "128")).is_err());
+
+        // 04-word-frequency
+        let words_path = temporary.join("words.txt");
+        fs::write(&words_path, generate_word_corpus(60, 101)).expect("write words");
+        let expected_words = expected_word_frequency(&words_path, 5).expect("expected words");
+        assert!(validate_word_frequency(&words_path, 5, &expected_words).is_ok());
+        assert!(validate_word_frequency(&words_path, 5, "alpha 999999\ntotal 0 unique 0").is_err());
+
+        // 05-matrix-multiplication
+        let matrix_path = temporary.join("matrix.txt");
+        fs::write(&matrix_path, generate_matrix_file(4, 303)).expect("write matrix");
+        let summary = expected_matrix_summary(&matrix_path).expect("expected matrix");
+        let valid_matrix_stdout = format!(
+            "size {}\ntrace {:.6}\nsum {:.6}\ncorners {:.6} {:.6} {:.6}\n",
+            summary.size,
+            summary.trace,
+            summary.sum,
+            summary.corners[0],
+            summary.corners[1],
+            summary.corners[2]
+        );
+        let mut cache = ValidationCache::default();
+        assert!(validate_matrix_multiplication(&matrix_path, &valid_matrix_stdout, &mut cache).is_ok());
+        let bad_matrix_stdout = valid_matrix_stdout.replace("size 4", "size 5");
+        assert!(validate_matrix_multiplication(&matrix_path, &bad_matrix_stdout, &mut cache).is_err());
+
+        // 06-expression-evaluator
+        let expressions_path = temporary.join("expressions.sexp");
+        fs::write(
+            &expressions_path,
+            "# sample\n(+ 12 30)\n(/ 10 (- 5 5))\n(let x 5 (+ x 10))\n(+ 1 2 3)\n",
+        )
+        .expect("write expressions");
+        let expected_expressions =
+            expected_expression_lines(&expressions_path).expect("expected expressions");
+        assert_eq!(
+            expected_expressions,
+            vec![
+                "ok 42.000000",
+                "error division_by_zero",
+                "ok 15.000000",
+                "error arity_mismatch",
+            ]
+        );
+        let valid_expr_stdout = expected_expressions.join("\n");
+        assert!(validate_expression_evaluator(&expressions_path, &valid_expr_stdout).is_ok());
+        assert!(
+            validate_expression_evaluator(
+                &expressions_path,
+                &valid_expr_stdout.replace("42.000000", "43.000000")
+            )
+            .is_err()
+        );
+
+        // 07-concurrent-tasks
+        let specifications = generate_jobs(6, 606);
+        let mut sorted = specifications.clone();
+        sorted.sort_by(|left, right| left.id.cmp(&right.id));
+        let mut lines = Vec::new();
+        let mut ok_count = 0;
+        let mut fail_count = 0;
+        let mut checksum = 0;
+        for specification in &sorted {
+            if specification.delay_milliseconds > specification.timeout_milliseconds + 50 {
+                lines.push(format!("{} timeout", specification.id));
+                fail_count += 1;
+            } else if specification.status != 200 {
+                lines.push(format!("{} http_error {}", specification.id, specification.status));
+                fail_count += 1;
+            } else {
+                lines.push(format!("{} ok {}", specification.id, specification.value));
+                ok_count += 1;
+                checksum += specification.value;
+            }
+        }
+        lines.push(format!("completed {ok_count} failed {fail_count} checksum {checksum}"));
+        let concurrent_stdout = lines.join("\n");
+        let valid_metrics = ServerMetrics {
+            total_requests: 6,
+            maximum_in_flight: 3,
+            hits_by_job: HashMap::new(),
+        };
+        assert!(validate_concurrent_tasks(&specifications, 4, &concurrent_stdout, &valid_metrics).is_ok());
+        let serial_metrics = ServerMetrics {
+            total_requests: 6,
+            maximum_in_flight: 1,
+            hits_by_job: HashMap::new(),
+        };
+        assert!(validate_concurrent_tasks(&specifications, 4, &concurrent_stdout, &serial_metrics).is_err());
+        let overloaded_metrics = ServerMetrics {
+            total_requests: 6,
+            maximum_in_flight: 5,
+            hits_by_job: HashMap::new(),
+        };
+        assert!(
+            validate_concurrent_tasks(&specifications, 4, &concurrent_stdout, &overloaded_metrics)
+                .is_err()
+        );
+
+        // 08-image-processing
+        let input_ppm = temporary.join("scene.ppm");
+        let output_pgm = temporary.join("output.pgm");
+        fs::write(&input_ppm, generate_ppm_scene(16, 16)).expect("write ppm");
+        let expected_pixels = expected_image_pixels(&input_ppm, 12, 12).expect("expected pixels");
+        let mut pgm_bytes = b"P5\n12 12\n255\n".to_vec();
+        // Offset pixel 0 by 1 (within allowed <= 1 tolerance).
+        let mut tolerant_pixels = expected_pixels.clone();
+        tolerant_pixels[0] = tolerant_pixels[0].saturating_add(1);
+        pgm_bytes.extend_from_slice(&tolerant_pixels);
+        fs::write(&output_pgm, &pgm_bytes).expect("write pgm");
+
+        let minimum = *tolerant_pixels.iter().min().unwrap();
+        let maximum = *tolerant_pixels.iter().max().unwrap();
+        let sum: u64 = tolerant_pixels.iter().map(|&value| u64::from(value)).sum();
+        let mean = (sum as f64) / (tolerant_pixels.len() as f64);
+        let image_stdout = format!(
+            "dimensions 12x12 min {minimum} max {maximum} mean {mean:.4} sum {sum}\n"
+        );
+        assert!(
+            validate_image_processing(&input_ppm, &output_pgm, 12, 12, &image_stdout, &mut cache)
+                .is_ok()
+        );
+
+        // Offset pixel 0 by 2 (must fail tolerance check).
+        let mut bad_pgm = b"P5\n12 12\n255\n".to_vec();
+        let mut bad_pixels = expected_pixels;
+        bad_pixels[0] = if bad_pixels[0] <= 253 {
+            bad_pixels[0] + 2
+        } else {
+            bad_pixels[0] - 2
+        };
+        bad_pgm.extend_from_slice(&bad_pixels);
+        fs::write(&output_pgm, &bad_pgm).expect("write bad pgm");
+        assert!(
+            validate_image_processing(&input_ppm, &output_pgm, 12, 12, &image_stdout, &mut cache)
+                .is_err()
+        );
+
+        let _ = fs::remove_dir_all(&temporary);
+    }
+
+    #[test]
+    fn canonical_json_uses_exact_snake_case_keys() {
+        let mut result = empty_result(
+            "rust",
+            "02-prime-sieve",
+            ResultStatus::Pass,
+            Some("rustc 1.86.0".to_string()),
+            None,
+        );
+        result.build_microseconds = Some(97_300);
+        result.binary_bytes = Some(412_000);
+        result.median_microseconds = Some(3_369);
+        result.minimum_microseconds = Some(3_300);
+        result.maximum_microseconds = Some(3_450);
+        result.mean_microseconds = Some(3_375);
+        result.standard_deviation_microseconds = Some(45);
+        result.sample_microseconds = vec![3_300, 3_369, 3_450];
+        result.compute_microseconds = Some(2_900);
+        result.peak_memory_kilobytes = Some(2_976);
+        result.source_lines = Some(31);
+        result.source_bytes = Some(740);
+        result.harness_lines = Some(12);
+        result.harness_bytes = Some(260);
+        result.source_hash = Some(sha256_bytes(b"code"));
+        result.spec_hash = Some(sha256_bytes(b"spec"));
+
+        let canonical = build_canonical_report("bench", 5, 1, vec![result]);
+        let value = serde_json::to_value(&canonical).expect("serialize canonical report");
+
+        assert_eq!(value["schema_version"], 1);
+        let machine = value["machine"].as_object().expect("machine object");
+        for key in [
+            "slug",
+            "label",
+            "processor",
+            "architecture",
+            "operating_system",
+            "operating_system_version",
+            "memory_gigabytes",
+            "core_count",
+        ] {
+            assert!(machine.contains_key(key), "missing machine.{key}");
+        }
+
+        let suite_run = value["suite_run"].as_object().expect("suite_run object");
+        for key in ["id", "profile", "runs", "iterations", "runner_version", "creation"] {
+            assert!(suite_run.contains_key(key), "missing suite_run.{key}");
+        }
+
+        let entry = value["results"][0].as_object().expect("result object");
+        for key in [
+            "language",
+            "benchmark",
+            "status",
+            "toolchain_version",
+            "build_microseconds",
+            "binary_bytes",
+            "median_microseconds",
+            "minimum_microseconds",
+            "maximum_microseconds",
+            "mean_microseconds",
+            "standard_deviation_microseconds",
+            "sample_microseconds",
+            "compute_microseconds",
+            "peak_memory_kilobytes",
+            "source_lines",
+            "source_bytes",
+            "harness_lines",
+            "harness_bytes",
+            "source_hash",
+            "spec_hash",
+            "error_message",
+        ] {
+            assert!(entry.contains_key(key), "missing results[0].{key}");
+        }
+    }
+
+    #[test]
+    fn local_job_server_serves_jobs_and_tracks_metrics() {
+        let specifications = vec![
+            JobSpecification {
+                id: "job-001".to_string(),
+                timeout_milliseconds: 500,
+                delay_milliseconds: 10,
+                status: 200,
+                value: 42,
+            },
+            JobSpecification {
+                id: "job-002".to_string(),
+                timeout_milliseconds: 500,
+                delay_milliseconds: 10,
+                status: 500,
+                value: 0,
+            },
+        ];
+        let server = JobServer::start(&specifications).expect("start job server");
+        let address = server.base_url().replace("http://", "");
+
+        let request = |path: &str| -> String {
+            let mut stream = TcpStream::connect(&address).expect("connect");
+            let payload = format!("GET {path} HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: close\r\n\r\n");
+            stream.write_all(payload.as_bytes()).expect("write request");
+            let mut response = String::new();
+            stream.read_to_string(&mut response).expect("read response");
+            response
+        };
+
+        let ok_response = request("/job/job-001");
+        assert!(ok_response.starts_with("HTTP/1.1 200 OK"));
+        assert!(ok_response.ends_with("\r\n\r\n42\n"));
+
+        let err_response = request("/job/job-002");
+        assert!(err_response.starts_with("HTTP/1.1 500 Error"));
+        assert!(err_response.ends_with("\r\n\r\nfailed\n"));
+
+        let metrics = server.metrics();
+        assert_eq!(metrics.total_requests, 2);
+        assert_eq!(metrics.maximum_in_flight, 1);
+        assert_eq!(metrics.hits_by_job.get("job-001"), Some(&1));
+        assert_eq!(metrics.hits_by_job.get("job-002"), Some(&1));
+    }
+
+    #[test]
+    fn all_repository_language_manifests_deserialize() {
+        let base_directory = Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("..")
+            .join("..")
+            .join("base");
+        if !base_directory.is_dir() {
+            return;
+        }
+        let mut parsed_count = 0usize;
+        for entry in fs::read_dir(&base_directory).expect("read base/") {
+            let path = entry.expect("dir entry").path().join("language.json");
+            if path.exists() {
+                let text = fs::read_to_string(&path).expect("read language.json");
+                let manifest: LanguageManifest = serde_json::from_str(&text)
+                    .unwrap_or_else(|error| panic!("failed to parse {}: {error}", path.display()));
+                assert!(!manifest.slug.is_empty());
+                assert!(!manifest.run_command.is_empty());
+                parsed_count += 1;
+            }
+        }
+        assert!(parsed_count > 0, "expected at least one language.json");
+    }
+
+    #[test]
+    fn measure_captures_output_and_enforces_timeout() {
+        let output = execute_command(
+            &["/bin/echo".to_string(), "Hello, world!".to_string()],
+            None,
+            Some(5_000),
+            true,
+        )
+        .expect("execute echo");
+        assert!(!output.timed_out);
+        assert_eq!(output.sample.exit_code, 0);
+        assert_eq!(output.stdout.trim(), "Hello, world!");
+
+        let timed = execute_command(
+            &["/bin/sleep".to_string(), "5".to_string()],
+            None,
+            Some(60),
+            true,
+        )
+        .expect("execute sleep with timeout");
+        assert!(timed.timed_out);
+        assert_eq!(timed.sample.exit_code, -1);
+    }
+
+    #[test]
+    fn expand_template_substitutes_known_variables() {
+        let mut variables = HashMap::new();
+        variables.insert("source", "/a/test.rs".to_string());
+        variables.insert("artifact", "/b/program".to_string());
+        let expanded = expand_template(
+            &[
+                "rustc".to_string(),
+                "-O".to_string(),
+                "{source}".to_string(),
+                "-o".to_string(),
+                "{artifact}".to_string(),
+            ],
+            &variables,
+        );
+        assert_eq!(expanded, vec!["rustc", "-O", "/a/test.rs", "-o", "/b/program"]);
+    }
+
+    #[test]
+    fn generated_fixtures_match_existing_reference_files_byte_for_byte() {
+        let fixtures_directory = Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("..")
+            .join("..")
+            .join("tmp")
+            .join("fixtures");
+        if !fixtures_directory.is_dir() {
+            return;
+        }
+        let check = |filename: &str, generated: Vec<u8>| {
+            let path = fixtures_directory.join(filename);
+            if path.exists() {
+                let reference = fs::read(&path).expect("read reference fixture");
+                assert_eq!(
+                    sha256_bytes(&generated),
+                    sha256_bytes(&reference),
+                    "fixture mismatch for {filename} (generated {} bytes vs reference {} bytes)",
+                    generated.len(),
+                    reference.len()
+                );
+            }
+        };
+        check("words-verify.txt", generate_word_corpus(6_000, 101).into_bytes());
+        check("words-bench.txt", generate_word_corpus(80_000, 202).into_bytes());
+        check("matrix-16.txt", generate_matrix_file(16, 303).into_bytes());
+        check("matrix-64.txt", generate_matrix_file(64, 404).into_bytes());
+        check("matrix-128.txt", generate_matrix_file(128, 505).into_bytes());
+        check("expressions.sexp", generate::EXPRESSIONS_CONTENT.as_bytes().to_vec());
+        check("jobs-verify.txt", generate::format_jobs_file(&generate_jobs(12, 606)).into_bytes());
+        check("jobs-bench.txt", generate::format_jobs_file(&generate_jobs(24, 707)).into_bytes());
+        check("scene-64.ppm", generate_ppm_scene(64, 64));
+        check("scene-256.ppm", generate_ppm_scene(256, 256));
     }
 }

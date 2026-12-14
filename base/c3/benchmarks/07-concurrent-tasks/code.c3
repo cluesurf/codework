@@ -149,7 +149,7 @@ fn bool header_contains_chunked(char[] headers)
 					break;
 				}
 			}
-			if (match && contains_ignore_case(headers[colon + 1..end - 1], "chunked"))
+			if (match && colon + 1 < end && contains_ignore_case(headers[colon + 1..end - 1], "chunked"))
 			{
 				return true;
 			}
@@ -299,7 +299,7 @@ fn void execute_job(Shared* shared, Job* job, JobResult* out)
 	TcpSocket sock = sock_res;
 	defer (void)sock.close();
 
-	CInt raw_fd = *(CInt*)&sock;
+	CInt raw_fd = (CInt)sock.sock;
 
 	String encoded_id = percent_encode(job.id);
 	defer mem::free(encoded_id.ptr);
@@ -529,7 +529,7 @@ fn void parse_base_url(String base_url, Shared* shared)
 		{
 			if (authority[i] == ']' && authority[i + 1] == ':')
 			{
-				shared.host = authority[1..i - 1];
+				shared.host = i > 1 ? authority[1..i - 1] : "";
 				colon = i + 1;
 				break;
 			}
@@ -559,7 +559,7 @@ fn void parse_base_url(String base_url, Shared* shared)
 	if (colon < authority.len)
 	{
 		long p = 80;
-		if (parse_long_strict(authority[colon + 1..authority.len - 1], &p) && p > 0)
+		if (colon + 1 < authority.len && parse_long_strict(authority[colon + 1..authority.len - 1], &p) && p > 0)
 		{
 			shared.port = (int)p;
 		}

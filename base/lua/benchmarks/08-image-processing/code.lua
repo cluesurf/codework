@@ -90,46 +90,28 @@ function M.process_image(raw, out_w, out_h)
     end
   end
 
-  local xm2 = ffi.new("int[?]", out_w)
   local xm1 = ffi.new("int[?]", out_w)
   local xp1 = ffi.new("int[?]", out_w)
-  local xp2 = ffi.new("int[?]", out_w)
   for x = 0, out_w - 1 do
-    xm2[x] = clamp_int(x - 2, 0, out_w - 1)
     xm1[x] = clamp_int(x - 1, 0, out_w - 1)
     xp1[x] = clamp_int(x + 1, 0, out_w - 1)
-    xp2[x] = clamp_int(x + 2, 0, out_w - 1)
   end
 
-  local horiz = ffi.new("double[?]", out_pixels)
-  for y = 0, out_h - 1 do
-    local row = y * out_w
-    for x = 0, out_w - 1 do
-      horiz[row + x] =
-        resized[row + xm2[x]] +
-        4.0 * resized[row + xm1[x]] +
-        6.0 * resized[row + x] +
-        4.0 * resized[row + xp1[x]] +
-        resized[row + xp2[x]]
-    end
-  end
-
+  local weights = ffi.new("const double[5]", { 1.0, 4.0, 6.0, 4.0, 1.0 })
   local blurred = ffi.new("double[?]", out_pixels)
-  local inv_256 = 1.0 / 256.0
   for y = 0, out_h - 1 do
-    local ym2 = clamp_int(y - 2, 0, out_h - 1) * out_w
-    local ym1 = clamp_int(y - 1, 0, out_h - 1) * out_w
-    local y0 = y * out_w
-    local yp1 = clamp_int(y + 1, 0, out_h - 1) * out_w
-    local yp2 = clamp_int(y + 2, 0, out_h - 1) * out_w
+    local out_row = y * out_w
     for x = 0, out_w - 1 do
-      blurred[y0 + x] = (
-        horiz[ym2 + x] +
-        4.0 * horiz[ym1 + x] +
-        6.0 * horiz[y0 + x] +
-        4.0 * horiz[yp1 + x] +
-        horiz[yp2 + x]
-      ) * inv_256
+      local acc = 0.0
+      for ky = -2, 2 do
+        local sy = clamp_int(y + ky, 0, out_h - 1) * out_w
+        local wy = weights[ky + 2]
+        for kx = -2, 2 do
+          local sx = clamp_int(x + kx, 0, out_w - 1)
+          acc = acc + resized[sy + sx] * wy * weights[kx + 2]
+        end
+      end
+      blurred[out_row + x] = acc / 256.0
     end
   end
 

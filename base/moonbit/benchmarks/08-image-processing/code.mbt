@@ -201,5 +201,5 @@ pub fn process_image(raw : Bytes, out_w : Int, out_h : Int) -> ImageResult {
   }
 
   let mean = sum.to_double() / out_count.to_double()
-  { pgm_bytes: Bytes::from_array(out_bytes), min_byte, max_byte, mean, sum }
+  { pgm_bytes: Bytes::from_array(out_bytes[:]), min_byte, max_byte, mean, sum }
 }

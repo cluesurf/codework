@@ -2,6 +2,7 @@ module Main
 
 import Code
 import Data.Buffer
+import Data.List
 import Data.Maybe
 import Data.String
 import System

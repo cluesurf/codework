@@ -2,14 +2,16 @@ import fs from 'node:fs'
 import { runJobs } from './code.ts'
 import type { JobInput } from './code.ts'
 
-const baseUrl = process.argv[2]
+const rawBaseUrl = process.argv[2]
 const jobsPath = process.argv[3]
 const concurrency = Math.max(1, Number(process.argv[4] ?? '4'))
 
-if (!baseUrl || !jobsPath) {
+if (!rawBaseUrl || !jobsPath) {
   console.error('Usage: test.ts <base_url> <jobs_file> <concurrency>')
   process.exit(1)
 }
+
+const baseUrl = rawBaseUrl.replace(/\/+$/, '')
 
 const jobs: JobInput[] = []
 for (const raw of fs.readFileSync(jobsPath, 'utf8').split(/\r?\n/)) {

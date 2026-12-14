@@ -6,7 +6,7 @@ import pf.File
 import pf.Stdout
 import pf.Stderr
 import pf.OsStr exposing [OsStr]
-import code
+import Code
 
 main! : List(OsStr) => Try({}, _)
 main! = |args| {
@@ -27,7 +27,7 @@ main! = |args| {
     }
 
     bytes = File.read_bytes!(input_path)?
-    (sorted, total_words, unique_words) = code.count_words(bytes)
+    (sorted, total_words, unique_words) = Code.count_words(bytes)
 
     top_entries = List.take_first(sorted, top_n)
     var $lines = List.map(top_entries, |(word, count)| "${word} ${Num.to_str(count)}")

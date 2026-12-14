@@ -8,6 +8,6 @@
   "testEntry": "Test.java",
   "artifactFile": "Test.class",
   "versionCommand": ["javac", "-version"],
-  "buildCommand": ["javac", "-d", "{buildDir}", "{benchDir}/Code.java", "{benchDir}/Test.java"],
-  "runCommand": ["java", "-cp", "{buildDir}", "Test"]
+  "buildCommand": ["javac", "-d", "{buildDirectory}", "{benchmarkDirectory}/Code.java", "{benchmarkDirectory}/Test.java"],
+  "runCommand": ["java", "-cp", "{buildDirectory}", "Test"]
 }

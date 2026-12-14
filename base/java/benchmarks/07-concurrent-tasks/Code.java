@@ -42,9 +42,7 @@ public class Code {
             long value = Long.parseLong(response.body().trim());
             return new JobResult(job.id(), new OkOutcome(value));
         } catch (Exception e) {
-            try {
-                Thread.sleep(5);
-            } catch (InterruptedException ie) {
+            if (e instanceof InterruptedException) {
                 Thread.currentThread().interrupt();
             }
             return new JobResult(job.id(), new TimeoutOutcome());

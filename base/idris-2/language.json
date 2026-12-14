@@ -2,11 +2,12 @@
   "slug": "idris-2",
   "name": "Idris 2",
   "category": "standard",
-  "tags": ["functional", "garbage_collected", "aot", "standard_library"],
+  "tags": ["functional", "garbage_collected", "multithreaded", "aot", "standard_library", "external_dependencies"],
   "entry": "Main.idr",
   "codeEntry": "Code.idr",
   "testEntry": "Test.idr",
+  "artifactFile": "exec/program",
   "versionCommand": ["idris2", "--version"],
   "buildCommand": ["idris2", "--build-dir", "{buildDirectory}", "-o", "program", "{source}"],
-  "runCommand": ["{buildDirectory}/exec/program"]
+  "runCommand": ["{artifact}"]
 }

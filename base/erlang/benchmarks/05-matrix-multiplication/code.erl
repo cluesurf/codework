@@ -2,9 +2,10 @@ solve_matrix(Bytes) ->
     Tokens = binary:split(Bytes, [<<" ">>, <<"\t">>, <<"\n">>, <<"\r">>, <<11>>, <<12>>], [global, trim_all]),
     case parse_matrices(Tokens) of
         {ok, Size, Left, Right} ->
+            RightT = transpose_matrix(Right, Size),
             Mid = Size div 2,
             {Trace, Sum, C00, CMid, CLast} =
-                multiply_cells(Left, Right, Size, Mid, 0, 0, 0.0, 0.0, 0.0, 0.0, 0.0),
+                multiply_cells(Left, RightT, Size, Mid, 0, 0, 0.0, 0.0, 0.0, 0.0, 0.0),
             {ok, Size, Trace, Sum, C00, CMid, CLast};
         error ->
             error
@@ -77,28 +78,39 @@ take_floats([Head | Tail], Remaining, Acc) ->
 take_floats([], _Remaining, _Acc) ->
     error.
 
-dot_product(_Left, _Right, Size, _RowBase, _Col, K, Acc) when K >= Size ->
-    Acc;
-dot_product(Left, Right, Size, RowBase, Col, K, Acc) ->
-    A = element(RowBase + K + 1, Left),
-    B = element(K * Size + Col + 1, Right),
-    dot_product(Left, Right, Size, RowBase, Col, K + 1, Acc + A * B).
+transpose_matrix(Matrix, Size) ->
+    list_to_tuple(transpose_loop(Matrix, Size, Size - 1, Size - 1, [])).
 
-multiply_cells(_Left, _Right, Size, _Mid, Row, _Col, Trace, Sum, C00, CMid, CLast)
+transpose_loop(_Matrix, _Size, Col, _Row, Acc) when Col < 0 ->
+    Acc;
+transpose_loop(Matrix, Size, Col, Row, Acc) when Row < 0 ->
+    transpose_loop(Matrix, Size, Col - 1, Size - 1, Acc);
+transpose_loop(Matrix, Size, Col, Row, Acc) ->
+    Val = element(Row * Size + Col + 1, Matrix),
+    transpose_loop(Matrix, Size, Col, Row - 1, [Val | Acc]).
+
+dot_product(_Left, _RightT, _LeftIdx, _RightIdx, 0, Acc) ->
+    Acc;
+dot_product(Left, RightT, LeftIdx, RightIdx, Remaining, Acc) ->
+    A = element(LeftIdx, Left),
+    B = element(RightIdx, RightT),
+    dot_product(Left, RightT, LeftIdx + 1, RightIdx + 1, Remaining - 1, Acc + A * B).
+
+multiply_cells(_Left, _RightT, Size, _Mid, Row, _Col, Trace, Sum, C00, CMid, CLast)
   when Row >= Size ->
     {Trace, Sum, C00, CMid, CLast};
-multiply_cells(Left, Right, Size, Mid, Row, Col, Trace, Sum, C00, CMid, CLast)
+multiply_cells(Left, RightT, Size, Mid, Row, Col, Trace, Sum, C00, CMid, CLast)
   when Col >= Size ->
-    multiply_cells(Left, Right, Size, Mid, Row + 1, 0, Trace, Sum, C00, CMid, CLast);
-multiply_cells(Left, Right, Size, Mid, Row, Col, Trace, Sum, C00, CMid, CLast) ->
-    Value = dot_product(Left, Right, Size, Row * Size, Col, 0, 0.0),
+    multiply_cells(Left, RightT, Size, Mid, Row + 1, 0, Trace, Sum, C00, CMid, CLast);
+multiply_cells(Left, RightT, Size, Mid, Row, Col, Trace, Sum, C00, CMid, CLast) ->
+    Value = dot_product(Left, RightT, Row * Size + 1, Col * Size + 1, Size, 0.0),
     NextTrace = case Row =:= Col of true -> Trace + Value; false -> Trace end,
     NextC00 = case Row =:= 0 andalso Col =:= 0 of true -> Value; false -> C00 end,
     NextCMid = case Row =:= Mid andalso Col =:= Mid of true -> Value; false -> CMid end,
     NextCLast = case Row =:= Size - 1 andalso Col =:= Size - 1 of true -> Value; false -> CLast end,
     multiply_cells(
         Left,
-        Right,
+        RightT,
         Size,
         Mid,
         Row,

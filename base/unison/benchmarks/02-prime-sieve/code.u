@@ -1,4 +1,4 @@
-sieve : Nat -> (Nat, Nat, Nat)
+sieve : Nat ->{Exception} (Nat, Nat, Nat)
 sieve limit =
   if limit < 2 then (0, 0, 0)
   else
@@ -7,14 +7,12 @@ sieve limit =
       mutable.Array.write isPrime 0 false
       mutable.Array.write isPrime 1 false
 
-      markMultiples : Nat -> Nat -> ()
       markMultiples m step =
         if m <= limit then
           mutable.Array.write isPrime m false
           markMultiples (m + step) step
         else ()
 
-      markPrimes : Nat -> ()
       markPrimes p =
         if p * p <= limit then
           if mutable.Array.read isPrime p then
@@ -25,7 +23,6 @@ sieve limit =
 
       markPrimes 2
 
-      summarize : Nat -> Nat -> Nat -> Nat -> (Nat, Nat, Nat)
       summarize i count lastPrime totalSum =
         if i > limit then (count, lastPrime, totalSum)
         else if mutable.Array.read isPrime i then

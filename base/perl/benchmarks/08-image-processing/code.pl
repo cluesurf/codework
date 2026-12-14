@@ -92,45 +92,28 @@ sub process_image {
         }
     }
 
-    my (@xm2, @xm1, @xp1, @xp2);
+    my (@xm1, @xp1);
     for (my $x = 0; $x < $out_w; $x++) {
-        $xm2[$x] = clamp_int($x - 2, 0, $out_w - 1);
         $xm1[$x] = clamp_int($x - 1, 0, $out_w - 1);
         $xp1[$x] = clamp_int($x + 1, 0, $out_w - 1);
-        $xp2[$x] = clamp_int($x + 2, 0, $out_w - 1);
     }
 
-    my @horiz;
-    $#horiz = $out_pixels - 1;
-    for (my $y = 0; $y < $out_h; $y++) {
-        my $row = $y * $out_w;
-        for (my $x = 0; $x < $out_w; $x++) {
-            $horiz[$row + $x] =
-                $resized[$row + $xm2[$x]] +
-                4.0 * $resized[$row + $xm1[$x]] +
-                6.0 * $resized[$row + $x] +
-                4.0 * $resized[$row + $xp1[$x]] +
-                $resized[$row + $xp2[$x]];
-        }
-    }
-
+    my @weights = (1.0, 4.0, 6.0, 4.0, 1.0);
     my @blurred;
     $#blurred = $out_pixels - 1;
-    my $inv_256 = 1.0 / 256.0;
     for (my $y = 0; $y < $out_h; $y++) {
-        my $ym2 = clamp_int($y - 2, 0, $out_h - 1) * $out_w;
-        my $ym1 = clamp_int($y - 1, 0, $out_h - 1) * $out_w;
-        my $y0  = $y * $out_w;
-        my $yp1 = clamp_int($y + 1, 0, $out_h - 1) * $out_w;
-        my $yp2 = clamp_int($y + 2, 0, $out_h - 1) * $out_w;
+        my $out_row = $y * $out_w;
         for (my $x = 0; $x < $out_w; $x++) {
-            $blurred[$y0 + $x] = (
-                $horiz[$ym2 + $x] +
-                4.0 * $horiz[$ym1 + $x] +
-                6.0 * $horiz[$y0 + $x] +
-                4.0 * $horiz[$yp1 + $x] +
-                $horiz[$yp2 + $x]
-            ) * $inv_256;
+            my $acc = 0.0;
+            for (my $ky = -2; $ky <= 2; $ky++) {
+                my $sy = clamp_int($y + $ky, 0, $out_h - 1) * $out_w;
+                my $wy = $weights[$ky + 2];
+                for (my $kx = -2; $kx <= 2; $kx++) {
+                    my $sx = clamp_int($x + $kx, 0, $out_w - 1);
+                    $acc += $resized[$sy + $sx] * $wy * $weights[$kx + 2];
+                }
+            }
+            $blurred[$out_row + $x] = $acc / 256.0;
         }
     }
 

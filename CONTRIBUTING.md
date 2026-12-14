@@ -68,7 +68,7 @@ Keep one pull request focused on one language, one benchmark family, or one docu
 
 ## Manifest schema (`language.json`)
 
-Every language under `base/<slug>/` must include a valid `language.json` matching `LanguageManifest` in `task/run.ts`:
+Every language under `base/<slug>/` must include a valid `language.json` matching `LanguageManifest` in `tool/runner/src/main.rs`:
 
 ```json
 {
@@ -95,7 +95,7 @@ Every language under `base/<slug>/` must include a valid `language.json` matchin
 | `tags` | Yes | `string[]` | Orthogonal execution and runtime traits declared independently from category. |
 | `entry` | Yes | `string` | Fallback entry file name (for example `test.rs`) used when `testEntry` is absent. |
 | `codeEntry` | Recommended | `string` | Pure algorithm file (for example `code.rs`) displayed on `code.surf` and measured as `source_lines` and `source_bytes`. |
-| `testEntry` | Recommended | `string` | CLI test harness file (for example `test.rs`) executed by `task/run.ts` and measured as `harness_lines` and `harness_bytes`. |
+| `testEntry` | Recommended | `string` | CLI test harness file (for example `test.rs`) executed by the Rust runner (`tool/runner/`) and measured as `harness_lines` and `harness_bytes`. |
 | `extraFiles` | Optional | `string[]` | Additional local helper files inside the benchmark directory included in total `source` metrics. |
 | `versionCommand` | Yes | `string[]` | Command array used to detect whether the toolchain is installed and record its first version line. |
 | `buildCommand` | Optional | `string[]` | Build command array executed in the benchmark directory before running. Omit for interpreted languages. |
@@ -104,7 +104,7 @@ Every language under `base/<slug>/` must include a valid `language.json` matchin
 
 ### Command template placeholders
 
-`task/run.ts` expands placeholders inside `buildCommand` and `runCommand`:
+The native Rust runner (`tool/runner/`) expands placeholders inside `buildCommand` and `runCommand`:
 
 | Placeholder | Expands to |
 | --- | --- |
@@ -137,7 +137,7 @@ If an implementation uses `unsafe`, external libraries, native FFI bindings, SIM
 New benchmark submissions should separate pure problem logic from CLI plumbing:
 
 1. **`code.<ext>`** contains only the algorithm or domain solution. Keep command-line parsing, fixture file loading, timing loops, and stdout formatting out of this file whenever the language allows clean separation. `code.surf` renders this file directly in side-by-side comparisons and records its line and byte counts separately under `source_lines` and `source_bytes`.
-2. **`test.<ext>`** imports or includes `code.<ext>`, parses positional CLI arguments from the spec, loads input fixtures once, handles `--iterations <k>` when passed (running the core computation `k` times and printing the verified output of the final iteration), and writes the exact stdout expected by `task/validate.ts`.
+2. **`test.<ext>`** imports or includes `code.<ext>`, parses positional CLI arguments from the spec, loads input fixtures once, handles `--iterations <k>` when passed (running the core computation `k` times and printing the verified output of the final iteration), and writes the exact stdout expected by `tool/runner/src/validate.rs`.
 
 Example (`base/rust/benchmarks/02-prime-sieve/`):
 
@@ -256,7 +256,7 @@ make bench LANGUAGE=<slug> RUNS=5
 Optional steady-state check if your `test.<ext>` harness supports `--iterations`:
 
 ```bash
-node task/run.ts --language <slug> --benchmark 02-prime-sieve --iterations 5
+tool/runner/target/release/test verify --language <slug> --benchmark 02-prime-sieve --iterations 5
 ```
 
 Checklist before submitting:
@@ -272,7 +272,7 @@ If you do not have a toolchain installed locally for a pure documentation PR, sa
 
 Maintainers review every pull request across four criteria:
 
-1. **Spec compliance.** Does every implemented benchmark follow `rule/<benchmark>/specification.md` and pass `task/run.ts` independently, including edge cases and hidden seeds?
+1. **Spec compliance.** Does every implemented benchmark follow `rule/<benchmark>/specification.md` and pass `make verify` independently, including edge cases and hidden seeds?
 2. **Honest classification.** Do `category`, `tags`, `buildCommand`, and `codeEntry`/`testEntry` accurately reflect what the implementation does?
 3. **Source clarity.** Is `code.<ext>` readable and free of harness clutter so side-by-side comparisons on `code.surf` stay fair?
 4. **Neutral accuracy.** Are `readme.md` and `features/*.md` technically accurate, free of promotional hype, and honest about trade-offs?

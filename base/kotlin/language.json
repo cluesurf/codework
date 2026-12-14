@@ -8,6 +8,6 @@
   "testEntry": "test.kt",
   "artifactFile": "program.jar",
   "versionCommand": ["kotlinc", "-version"],
-  "buildCommand": ["kotlinc", "{benchDir}/code.kt", "{benchDir}/test.kt", "-include-runtime", "-d", "{artifact}"],
+  "buildCommand": ["kotlinc", "{benchmarkDirectory}/code.kt", "{benchmarkDirectory}/test.kt", "-include-runtime", "-d", "{artifact}"],
   "runCommand": ["java", "-jar", "{artifact}"]
 }

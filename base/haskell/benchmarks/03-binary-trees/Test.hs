@@ -26,8 +26,8 @@ main = do
       minDepth = 4
       effectiveMax = max (minDepth + 2) requested
       stretchDepth = effectiveMax + 1
-      !stretchCheck = checkTree (makeTree stretchDepth)
+      !stretchCheck = checkTree (makeTree stretchDepth 0)
   putStrLn ("stretch tree of depth " ++ show stretchDepth ++ "\t check: " ++ show stretchCheck)
-  let !longLived = makeTree effectiveMax
+  let !longLived = makeTree effectiveMax 1
   runDepths minDepth effectiveMax minDepth
   putStrLn ("long lived tree of depth " ++ show effectiveMax ++ "\t check: " ++ show (checkTree longLived))

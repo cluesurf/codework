@@ -24,7 +24,7 @@ fun split-whitespace(text : string) : vector<string>
     _ -> tokens := Cons(cur.reverse.string, tokens)
   vector(tokens.reverse)
 
-fun parse-f64-chars(cs : list<char>) : maybe<float64>
+fun parse-f64-chars(cs : list<char>) : div maybe<float64>
   var cur := cs
   var neg := False
   match cur

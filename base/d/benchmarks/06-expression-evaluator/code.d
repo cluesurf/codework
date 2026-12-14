@@ -361,6 +361,7 @@ double evalExpr(const Expr expr, ref Binding[] env, ref EvalErr err) {
             env ~= Binding(expr.name, val);
             double res = evalExpr(expr.right, env, err);
             env.length = prevLen;
+            env.assumeSafeAppend();
             return res;
         }
         case ExprKind.call: {
@@ -438,6 +439,7 @@ string[] evaluateContent(string content) {
 
         if (expr !is null && err == EvalErr.none) {
             env.length = 0;
+            env.assumeSafeAppend();
             double val = evalExpr(expr, env, err);
             if (err == EvalErr.none) {
                 double normalized = fabs(val) < 1e-12 ? 0.0 : val;

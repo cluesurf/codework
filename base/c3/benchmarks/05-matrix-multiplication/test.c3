@@ -35,7 +35,7 @@ fn char[]? read_all_bytes(String path)
 		{
 			if (err == io::EOF) break;
 			mem::free(buf);
-			return err?;
+			return err~;
 		}
 		if (n_res == 0) break;
 		len += n_res;

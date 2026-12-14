@@ -11,7 +11,7 @@ module Code
   , evaluate
   ) where
 
-import Data.Char (isDigit, isSpace)
+import Data.Char (isSpace)
 import Text.Read (readMaybe)
 
 data BinOp = Add | Sub | Mul | Div
@@ -47,10 +47,13 @@ tokenize (c : cs)
       let (tok, rest) = span (\ch -> not (isSpace ch) && ch /= '(' && ch /= ')') (c : cs)
       in tok : tokenize rest
 
+isAsciiDigit :: Char -> Bool
+isAsciiDigit ch = ch >= '0' && ch <= '9'
+
 isIdent :: String -> Bool
 isIdent [] = False
 isIdent (c : cs) =
-  (isAsciiLetter c || c == '_') && all (\ch -> isAsciiLetter ch || isDigit ch || ch == '_') cs
+  (isAsciiLetter c || c == '_') && all (\ch -> isAsciiLetter ch || isAsciiDigit ch || ch == '_') cs
   where
     isAsciiLetter ch = (ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z')
 
@@ -69,8 +72,6 @@ isNumber tok =
              && all isAsciiDigit intPart
              && all isAsciiDigit fracPart
          _ -> False
-  where
-    isAsciiDigit ch = ch >= '0' && ch <= '9'
 
 parseList :: [String] -> Either EvalError ([Expr], [String])
 parseList [] = Left SyntaxError

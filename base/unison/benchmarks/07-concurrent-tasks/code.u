@@ -98,49 +98,165 @@ parseHttpStatus header =
     _ +: codeText +: _ -> Nat.fromText codeText
     _ -> None
 
-executeHttpJob : Text -> Text -> Text -> JobInput ->{IO} JobResult
-executeHttpJob host port basePath (JobInput.JobInput jid _) =
+asciiLowerChar : Char -> Char
+asciiLowerChar c =
+  n = Char.toNat c
+  if n >= 65 && n <= 90 then Char.fromNat (n + 32)
+  else c
+
+startsWithChars : [Char] -> [Char] -> Boolean
+startsWithChars pre xs = match (pre, xs) with
+  ([], _) -> true
+  (p +: pr, x +: xr) -> p == x && startsWithChars pr xr
+  _ -> false
+
+containsChars : [Char] -> [Char] -> Boolean
+containsChars needle hay =
+  if startsWithChars needle hay then true
+  else match hay with
+    [] -> false
+    _ +: rest -> containsChars needle rest
+
+isChunkedHeader : Text -> Boolean
+isChunkedHeader hdrText =
+  lowerLine line = List.map asciiLowerChar (toCharList (Text.trim line))
+  teKey = toCharList "transfer-encoding:"
+  chunkedKey = toCharList "chunked"
+  checkLines = cases
+    [] -> false
+    line +: rest ->
+      lc = lowerLine line
+      if startsWithChars teKey lc && containsChars chunkedKey lc then true
+      else checkLines rest
+  checkLines (Text.split ?\n hdrText)
+
+findCrlf : [Nat] -> [Nat] -> Optional ([Nat], [Nat])
+findCrlf bs revAcc = match bs with
+  13 +: 10 +: rest -> Some (List.reverse revAcc, rest)
+  b +: rest -> findCrlf rest (b +: revAcc)
+  [] -> None
+
+hexVal : Nat -> Optional Nat
+hexVal b =
+  if b >= 48 && b <= 57 then Some (Nat.drop b 48)
+  else if b >= 65 && b <= 70 then Some (Nat.drop b 55)
+  else if b >= 97 && b <= 102 then Some (Nat.drop b 87)
+  else None
+
+parseHexNat : [Nat] -> Optional Nat
+parseHexNat bs =
+  trimLeading xs = match xs with
+    b +: rest | b == 32 || b == 9 -> trimLeading rest
+    _ -> xs
+  go xs acc hasDigit = match xs with
+    [] -> if hasDigit then Some acc else None
+    b +: rest ->
+      if b == 59 || b == 32 || b == 9 then
+        if hasDigit then Some acc else None
+      else
+        match hexVal b with
+          Some d -> go rest (acc * 16 + d) true
+          None -> None
+  go (trimLeading bs) 0 false
+
+appendRev : [Nat] -> [Nat] -> [Nat]
+appendRev xs acc = match xs with
+  [] -> acc
+  b +: rest -> appendRev rest (b +: acc)
+
+decodeChunkedBytes : [Nat] -> Optional [Nat]
+decodeChunkedBytes raw =
+  go bs acc = match findCrlf bs [] with
+    None -> None
+    Some (sizeBytes, afterSize) ->
+      match parseHexNat sizeBytes with
+        None -> None
+        Some 0 -> Some (List.reverse acc)
+        Some chunkLen ->
+          if List.size afterSize < chunkLen then None
+          else
+            chunk = List.take chunkLen afterSize
+            rem0 = List.drop chunkLen afterSize
+            rem1 = match rem0 with
+              13 +: 10 +: r -> r
+              _ -> rem0
+            go rem1 (appendRev chunk acc)
+  go raw []
+
+parseHttpResponse : Text -> [Nat] ->{Exception} JobResult
+parseHttpResponse jid rawBytes =
+  match findHeaderEnd rawBytes 0 with
+    None -> JobResult.JobResult jid Outcome.JTimeout
+    Some (hdrLen, sepLen) ->
+      hdrText = Text.fromUtf8 (Bytes.fromList (List.take hdrLen rawBytes))
+      bodyRaw = List.drop (hdrLen + sepLen) rawBytes
+      match parseHttpStatus hdrText with
+        None -> JobResult.JobResult jid Outcome.JTimeout
+        Some 200 ->
+          maybeBodyBytes =
+            if isChunkedHeader hdrText then decodeChunkedBytes bodyRaw
+            else Some bodyRaw
+          match maybeBodyBytes with
+            None -> JobResult.JobResult jid Outcome.JTimeout
+            Some bodyBytes ->
+              bodyText = Text.trim (Text.fromUtf8 (Bytes.fromList bodyBytes))
+              match Int.fromText bodyText with
+                Some v -> JobResult.JobResult jid (Outcome.JOk v)
+                None -> JobResult.JobResult jid Outcome.JTimeout
+        Some code -> JobResult.JobResult jid (Outcome.JHttpError code)
+
+closeIfOpen : MVar (Boolean, Optional Socket) ->{IO} ()
+closeIfOpen stateVar =
+  (_, mSock) = MVar.take stateVar
+  MVar.put stateVar (true, None)
+  match mSock with
+    Some sock ->
+      _ = catch do Socket.close sock
+      ()
+    None -> ()
+
+executeHttpJob : Text -> Text -> Text -> JobInput -> MVar (Boolean, Optional Socket) ->{IO} JobResult
+executeHttpJob host port basePath (JobInput.JobInput jid _) stateVar =
   attempt = do
     sock = IO.clientSocket (HostName.HostName host) (ServiceName.ServiceName port)
-    path = basePath ++ "/job/" ++ percentEncode jid
-    req =
-      "GET " ++ path ++ " HTTP/1.1\r\n" ++
-      "Host: " ++ host ++ ":" ++ port ++ "\r\n" ++
-      "Connection: close\r\n\r\n"
-    Socket.send sock (Text.toUtf8 req)
-    readLoop acc =
-      chunk = Socket.receive sock
-      if Bytes.size chunk == 0 then acc
-      else readLoop (acc Bytes.++ chunk)
-    raw = readLoop Bytes.empty
-    Socket.close sock
-    rawBytes = Bytes.toList raw
-    match findHeaderEnd rawBytes 0 with
-      None -> JobResult.JobResult jid Outcome.JTimeout
-      Some (hdrLen, sepLen) ->
-        hdrText = Text.fromUtf8 (Bytes.fromList (List.take hdrLen rawBytes))
-        bodyText = Text.trim (Text.fromUtf8 (Bytes.fromList (List.drop (hdrLen + sepLen) rawBytes)))
-        match parseHttpStatus hdrText with
-          None -> JobResult.JobResult jid Outcome.JTimeout
-          Some 200 ->
-            match Int.fromText bodyText with
-              Some v -> JobResult.JobResult jid (Outcome.JOk v)
-              None -> JobResult.JobResult jid Outcome.JTimeout
-          Some code -> JobResult.JobResult jid (Outcome.JHttpError code)
-  match catch attempt with
+    (alreadyClosed, _) = MVar.take stateVar
+    if alreadyClosed then
+      MVar.put stateVar (true, None)
+      Socket.close sock
+      JobResult.JobResult jid Outcome.JTimeout
+    else
+      MVar.put stateVar (false, Some sock)
+      path = basePath ++ "/job/" ++ percentEncode jid
+      req =
+        "GET " ++ path ++ " HTTP/1.1\r\n" ++
+        "Host: " ++ host ++ ":" ++ port ++ "\r\n" ++
+        "Connection: close\r\n\r\n"
+      Socket.send sock (Text.toUtf8 req)
+      readLoop acc =
+        chunk = Socket.receive sock
+        if Bytes.size chunk == 0 then acc
+        else readLoop ((Bytes.++) acc chunk)
+      raw = readLoop Bytes.empty
+      closeIfOpen stateVar
+      parseHttpResponse jid (Bytes.toList raw)
+  result = match catch attempt with
     Left _ -> JobResult.JobResult jid Outcome.JTimeout
     Right r -> r
+  closeIfOpen stateVar
+  result
 
 runJobWithTimeout : Text -> Text -> Text -> JobInput ->{IO} JobResult
 runJobWithTimeout host port basePath job =
   (JobInput.JobInput jid timeoutMs) = job
   outVar = MVar.newEmpty ()
+  stateVar = MVar.new (false, None)
   _ = IO.forkComp do
-    res = executeHttpJob host port basePath job
+    res = executeHttpJob host port basePath job stateVar
     _ = MVar.tryPut outVar res
     ()
   _ = IO.forkComp do
     sleepMicroseconds (timeoutMs * 1000)
+    closeIfOpen stateVar
     _ = MVar.tryPut outVar (JobResult.JobResult jid Outcome.JTimeout)
     ()
   MVar.take outVar

@@ -72,28 +72,62 @@ fn take_floats(
   }
 }
 
+fn transpose_loop(
+  matrix: TupleArray(Float),
+  size: Int,
+  col: Int,
+  row: Int,
+  acc: List(Float),
+) -> List(Float) {
+  case col < 0 {
+    True -> acc
+    False ->
+      case row < 0 {
+        True -> transpose_loop(matrix, size, col - 1, size - 1, acc)
+        False -> {
+          let value = tuple_get(row * size + col + 1, matrix)
+          transpose_loop(matrix, size, col, row - 1, [value, ..acc])
+        }
+      }
+  }
+}
+
+fn transpose_matrix(
+  matrix: TupleArray(Float),
+  size: Int,
+) -> TupleArray(Float) {
+  transpose_loop(matrix, size, size - 1, size - 1, [])
+  |> list_to_tuple
+}
+
 fn dot_product(
   left: TupleArray(Float),
-  right: TupleArray(Float),
-  size: Int,
-  row_base: Int,
-  col: Int,
-  k: Int,
+  right_t: TupleArray(Float),
+  left_index: Int,
+  right_index: Int,
+  remaining: Int,
   acc: Float,
 ) -> Float {
-  case k >= size {
+  case remaining <= 0 {
     True -> acc
     False -> {
-      let a = tuple_get(row_base + k + 1, left)
-      let b = tuple_get(k * size + col + 1, right)
-      dot_product(left, right, size, row_base, col, k + 1, acc +. a *. b)
+      let a = tuple_get(left_index, left)
+      let b = tuple_get(right_index, right_t)
+      dot_product(
+        left,
+        right_t,
+        left_index + 1,
+        right_index + 1,
+        remaining - 1,
+        acc +. a *. b,
+      )
     }
   }
 }
 
 fn multiply_cells(
   left: TupleArray(Float),
-  right: TupleArray(Float),
+  right_t: TupleArray(Float),
   size: Int,
   mid: Int,
   row: Int,
@@ -111,7 +145,7 @@ fn multiply_cells(
         True ->
           multiply_cells(
             left,
-            right,
+            right_t,
             size,
             mid,
             row + 1,
@@ -123,7 +157,15 @@ fn multiply_cells(
             clast,
           )
         False -> {
-          let value = dot_product(left, right, size, row * size, col, 0, 0.0)
+          let value =
+            dot_product(
+              left,
+              right_t,
+              row * size + 1,
+              col * size + 1,
+              size,
+              0.0,
+            )
           let next_trace = case row == col {
             True -> trace +. value
             False -> trace
@@ -142,7 +184,7 @@ fn multiply_cells(
           }
           multiply_cells(
             left,
-            right,
+            right_t,
             size,
             mid,
             row,
@@ -182,11 +224,12 @@ pub fn solve(
     [] -> Error(Nil)
   })
 
+  let right_t = transpose_matrix(right, size)
   let mid = size / 2
   let #(trace, sum, c00, cmid, clast) =
     multiply_cells(
       left,
-      right,
+      right_t,
       size,
       mid,
       0,

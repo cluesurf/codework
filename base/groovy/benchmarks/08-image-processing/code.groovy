@@ -197,7 +197,7 @@ Map<String, Object> processImage(byte[] raw, int outW, int outH) {
         }
     }
 
-    byte[] pgmHeader = "P5\n${outW} ${outH}\n255\n".getBytes(StandardCharsets.US_ASCII)
+    byte[] pgmHeader = ("P5\n" + outW + " " + outH + "\n255\n").getBytes(StandardCharsets.US_ASCII)
     byte[] combined = new byte[pgmHeader.length + outBytes.length]
     System.arraycopy(pgmHeader, 0, combined, 0, pgmHeader.length)
     System.arraycopy(outBytes, 0, combined, pgmHeader.length, outBytes.length)

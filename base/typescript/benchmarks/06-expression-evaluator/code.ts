@@ -143,7 +143,7 @@ export function evaluate(expr: Expression, environment: ReadonlyMap<string, numb
       return evaluate(expr.body, nextEnvironment)
     }
     case 'call': {
-      const expected = BUILTIN_ARITY[expr.name]
+      const expected = Object.hasOwn(BUILTIN_ARITY, expr.name) ? BUILTIN_ARITY[expr.name] : undefined
       if (expected === undefined) throw new EvalFailure('unknown_function')
       if (expr.args.length !== expected) throw new EvalFailure('arity_mismatch')
       const values = expr.args.map(arg => evaluate(arg, environment))

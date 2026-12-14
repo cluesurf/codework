@@ -3,10 +3,10 @@
   "name": "C3",
   "category": "standard",
   "tags": ["multithreaded", "manual_memory", "aot", "standard_library"],
-  "entry": "main.c3",
+  "entry": "test.c3",
   "codeEntry": "code.c3",
   "testEntry": "test.c3",
   "versionCommand": ["c3c", "--version"],
-  "buildCommand": ["c3c", "compile", "-O3", "-o", "{artifact}", "{source}"],
+  "buildCommand": ["c3c", "compile", "-O3", "-o", "{artifact}", "{code}", "{source}"],
   "runCommand": ["{artifact}"]
 }

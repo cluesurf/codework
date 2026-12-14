@@ -8,7 +8,7 @@
 
 (sb-alien:define-alien-routine ("poll" c-poll) sb-alien:int
   (fds (* pollfd))
-  (nfds sb-alien:unsigned-long)
+  (nfds sb-alien:unsigned-int)
   (timeout sb-alien:int))
 
 (sb-alien:define-alien-routine ("signal" c-signal) sb-alien:long
@@ -98,12 +98,17 @@
                    :port port)))
 
 (defun poll-fd (fd events timeout-ms)
-  (sb-alien:with-alien ((pfd pollfd))
-    (setf (sb-alien:slot pfd 'fd) fd
-          (sb-alien:slot pfd 'events) events
-          (sb-alien:slot pfd 'revents) 0)
-    (let ((rc (c-poll (sb-alien:addr pfd) 1 (max 1 timeout-ms))))
-      (values rc (sb-alien:slot pfd 'revents)))))
+  (let ((deadline (+ (now-ms) (max 1 timeout-ms))))
+    (sb-alien:with-alien ((pfd pollfd))
+      (loop for rem = (max 1 timeout-ms) then (- deadline (now-ms)) do
+        (when (<= rem 0)
+          (return (values 0 0)))
+        (setf (sb-alien:slot pfd 'fd) fd
+              (sb-alien:slot pfd 'events) events
+              (sb-alien:slot pfd 'revents) 0)
+        (let ((rc (c-poll (sb-alien:addr pfd) 1 rem)))
+          (unless (and (= rc -1) (= (sb-alien:get-errno) 4))
+            (return (values rc (sb-alien:slot pfd 'revents)))))))))
 
 (defun octets-to-ascii (octets)
   (let* ((len (length octets))

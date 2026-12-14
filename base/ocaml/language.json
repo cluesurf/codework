@@ -7,6 +7,14 @@
   "codeEntry": "code.ml",
   "testEntry": "test.ml",
   "versionCommand": ["ocamlopt", "-version"],
-  "buildCommand": ["ocamlopt", "-O2", "unix.cmxa", "threads.cmxa", "-I", "+threads", "-I", "{benchDir}", "{benchDir}/code.ml", "{benchDir}/test.ml", "-o", "{artifact}"],
+  "buildCommand": [
+    "sh",
+    "-c",
+    "cp \"$1/code.ml\" \"$2/code.ml\" && cp \"$1/test.ml\" \"$2/test.ml\" && ocamlopt -O2 -I +unix -I +threads -I \"$2\" unix.cmxa threads.cmxa \"$2/code.ml\" \"$2/test.ml\" -o \"$3\"",
+    "sh",
+    "{benchmarkDirectory}",
+    "{buildDirectory}",
+    "{artifact}"
+  ],
   "runCommand": ["{artifact}"]
 }

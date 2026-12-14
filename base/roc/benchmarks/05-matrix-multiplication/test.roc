@@ -6,7 +6,7 @@ import pf.File
 import pf.Stdout
 import pf.Stderr
 import pf.OsStr exposing [OsStr]
-import code
+import Code
 
 is_ws : U8 -> Bool
 is_ws = |b| b == 32 || b == 9 || b == 10 || b == 13
@@ -87,7 +87,7 @@ main! = |args| {
 
     a = List.sublist(numbers, { start: 1, len: count })
     b = List.sublist(numbers, { start: 1 + count, len: count })
-    summary = code.matmul_and_summarize(n, a, b)
+    summary = Code.matmul_and_summarize(n, a, b)
 
     output = Str.join_with([
         "size ${Num.to_str(n)}",

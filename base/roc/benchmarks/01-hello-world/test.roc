@@ -4,9 +4,9 @@ app [main!] {
 
 import pf.Stdout
 import pf.OsStr exposing [OsStr]
-import code
+import Code
 
 main! : List(OsStr) => Try({}, _)
 main! = |_args| {
-    Stdout.line!(code.greeting)
+    Stdout.line!(Code.greeting)
 }

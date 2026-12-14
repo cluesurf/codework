@@ -2,11 +2,11 @@
   "slug": "v",
   "name": "V",
   "category": "standard",
-  "tags": ["multithreaded", "autofree", "aot", "standard_library"],
-  "entry": "main.v",
+  "tags": ["multithreaded", "garbage_collected", "aot", "standard_library"],
+  "entry": "test.v",
   "codeEntry": "code.v",
   "testEntry": "test.v",
   "versionCommand": ["v", "version"],
-  "buildCommand": ["v", "-prod", "-o", "{artifact}", "{source}"],
+  "buildCommand": ["v", "-prod", "-o", "{artifact}", "{benchmarkDirectory}"],
   "runCommand": ["{artifact}"]
 }

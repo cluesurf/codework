@@ -5,7 +5,8 @@
 #include <iomanip>
 #include <iostream>
 #include <string>
-#include <unordered_map>
+#include <utility>
+#include <vector>
 
 static std::string trim(const std::string& input) {
     size_t start = 0;
@@ -34,7 +35,7 @@ int main(int argc, char** argv) {
         if (line.empty() || line[0] == '#') continue;
         try {
             auto expr = parseLine(line);
-            std::unordered_map<std::string, double> env;
+            std::vector<std::pair<std::string, double>> env;
             double value = evaluate(*expr, env);
             double normalized = std::fabs(value) < 1e-12 ? 0.0 : value;
             std::cout << "ok " << normalized << '\n';

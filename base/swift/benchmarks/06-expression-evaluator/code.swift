@@ -36,68 +36,75 @@ func isAsciiWhitespace(_ byte: UInt8) -> Bool {
 }
 
 func tokenize(_ line: String) -> [String] {
-    let bytes = Array(line.utf8)
+    let utf8 = line.utf8
     var tokens: [String] = []
-    var i = 0
-    while i < bytes.count {
-        let ch = bytes[i]
+    var idx = utf8.startIndex
+    let end = utf8.endIndex
+    while idx < end {
+        let ch = utf8[idx]
         if isAsciiWhitespace(ch) {
-            i += 1
+            utf8.formIndex(after: &idx)
             continue
         }
         if ch == 40 {
             tokens.append("(")
-            i += 1
+            utf8.formIndex(after: &idx)
             continue
         }
         if ch == 41 {
             tokens.append(")")
-            i += 1
+            utf8.formIndex(after: &idx)
             continue
         }
-        let start = i
-        while i < bytes.count && !isAsciiWhitespace(bytes[i]) && bytes[i] != 40 && bytes[i] != 41 {
-            i += 1
+        let start = idx
+        while idx < end && !isAsciiWhitespace(utf8[idx]) && utf8[idx] != 40 && utf8[idx] != 41 {
+            utf8.formIndex(after: &idx)
         }
-        tokens.append(String(decoding: bytes[start..<i], as: UTF8.self))
+        tokens.append(String(decoding: utf8[start..<idx], as: UTF8.self))
     }
     return tokens
 }
 
 func isIdent(_ token: String) -> Bool {
-    let bytes = Array(token.utf8)
-    guard !bytes.isEmpty else { return false }
-    let first = bytes[0]
+    let utf8 = token.utf8
+    var idx = utf8.startIndex
+    let end = utf8.endIndex
+    guard idx < end else { return false }
+    let first = utf8[idx]
     let validFirst = (first >= 65 && first <= 90) || (first >= 97 && first <= 122) || first == 95
     if !validFirst { return false }
-    for b in bytes.dropFirst() {
+    utf8.formIndex(after: &idx)
+    while idx < end {
+        let b = utf8[idx]
         let valid = (b >= 65 && b <= 90) || (b >= 97 && b <= 122) || (b >= 48 && b <= 57) || b == 95
         if !valid { return false }
+        utf8.formIndex(after: &idx)
     }
     return true
 }
 
 func isNumberToken(_ token: String) -> Bool {
-    let bytes = Array(token.utf8)
-    guard !bytes.isEmpty else { return false }
-    var i = 0
-    if bytes[i] == 45 {
-        i += 1
-        if i >= bytes.count { return false }
+    let utf8 = token.utf8
+    var idx = utf8.startIndex
+    let end = utf8.endIndex
+    guard idx < end else { return false }
+    if utf8[idx] == 45 {
+        utf8.formIndex(after: &idx)
+        if idx >= end { return false }
     }
-    let intStart = i
-    while i < bytes.count && bytes[i] >= 48 && bytes[i] <= 57 {
-        i += 1
+    let intStart = idx
+    while idx < end && utf8[idx] >= 48 && utf8[idx] <= 57 {
+        utf8.formIndex(after: &idx)
     }
-    if i == intStart { return false }
-    if i == bytes.count { return true }
-    if bytes[i] != 46 { return false }
-    i += 1
-    let fracStart = i
-    while i < bytes.count && bytes[i] >= 48 && bytes[i] <= 57 {
-        i += 1
+    if idx == intStart { return false }
+    if idx == end { return true }
+    if utf8[idx] != 46 { return false }
+    utf8.formIndex(after: &idx)
+    let fracStart = idx
+    while idx < end && utf8[idx] >= 48 && utf8[idx] <= 57 {
+        utf8.formIndex(after: &idx)
     }
-    return i > fracStart && i == bytes.count
+    return idx > fracStart && idx == end
 }
 
 struct Parser {
@@ -194,18 +201,24 @@ struct Parser {
     }
 }
 
-func evalExpr(_ expr: Expr, env: [String: Double]) throws -> Double {
+func evalExpr(_ expr: Expr, env: inout [(String, Double)]) throws -> Double {
     switch expr {
     case .number(let v):
         return v
     case .variable(let name):
-        guard let v = env[name] else { throw EvalError.unboundVariable }
-        return v
+        var idx = env.count - 1
+        while idx >= 0 {
+            if env[idx].0 == name {
+                return env[idx].1
+            }
+            idx -= 1
+        }
+        throw EvalError.unboundVariable
     case .neg(let inner):
-        return -(try evalExpr(inner, env: env))
+        return -(try evalExpr(inner, env: &env))
     case .binary(let op, let left, let right):
-        let l = try evalExpr(left, env: env)
-        let r = try evalExpr(right, env: env)
+        let l = try evalExpr(left, env: &env)
+        let r = try evalExpr(right, env: &env)
         let out: Double
         switch op {
         case .add: out = l + r
@@ -218,10 +231,16 @@ func evalExpr(_ expr: Expr, env: [String: Double]) throws -> Double {
         if !out.isFinite { throw EvalError.divisionByZero }
         return out
     case .letBind(let name, let valueExpr, let bodyExpr):
-        let val = try evalExpr(valueExpr, env: env)
-        var child = env
-        child[name] = val
-        return try evalExpr(bodyExpr, env: child)
+        let val = try evalExpr(valueExpr, env: &env)
+        env.append((name, val))
+        do {
+            let result = try evalExpr(bodyExpr, env: &env)
+            env.removeLast()
+            return result
+        } catch {
+            env.removeLast()
+            throw error
+        }
     case .call(let name, let args):
         let expectedArity: Int
         switch name {
@@ -234,7 +253,7 @@ func evalExpr(_ expr: Expr, env: [String: Double]) throws -> Double {
         var vals: [Double] = []
         vals.reserveCapacity(args.count)
         for arg in args {
-            vals.append(try evalExpr(arg, env: env))
+            vals.append(try evalExpr(arg, env: &env))
         }
         let out: Double
         switch name {
@@ -252,5 +271,6 @@ func evalExpr(_ expr: Expr, env: [String: Double]) throws -> Double {
 func evaluateLine(_ line: String) throws -> Double {
     var parser = Parser(tokens: tokenize(line))
     let expr = try parser.parseLine()
-    return try evalExpr(expr, env: [:])
+    var env: [(String, Double)] = []
+    return try evalExpr(expr, env: &env)
 }

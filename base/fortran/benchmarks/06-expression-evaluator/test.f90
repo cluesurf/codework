@@ -4,8 +4,8 @@ program expression_evaluator
   implicit none
 
   character(len=1024) :: file_path
-  character(len=4096) :: raw_line
-  integer :: argc, ios, u, line_len
+  character(len=16384) :: raw_line
+  integer :: argc, ios, u, s_pos, e_pos
   character(len=32) :: out_err
   real(real64) :: result_val
 
@@ -22,12 +22,11 @@ program expression_evaluator
   do
     read(u, '(A)', iostat=ios) raw_line
     if (ios /= 0) exit
-    raw_line = adjustl(raw_line)
-    line_len = len_trim(raw_line)
-    if (line_len == 0) cycle
-    if (raw_line(1:1) == '#') cycle
+    call trim_ascii_bounds(raw_line, s_pos, e_pos)
+    if (s_pos > e_pos) cycle
+    if (raw_line(s_pos:s_pos) == '#') cycle
 
-    call evaluate_line(raw_line(1:line_len), result_val, out_err)
+    call evaluate_line(raw_line(s_pos:e_pos), result_val, out_err)
 
     if (len_trim(out_err) > 0) then
       write(*, '(A, A)') 'error ', trim(out_err)
@@ -40,6 +39,24 @@ program expression_evaluator
   close(u)
 
 contains
+
+  subroutine trim_ascii_bounds(str, first_pos, last_pos)
+    character(len=*), intent(in) :: str
+    integer, intent(out) :: first_pos, last_pos
+    integer :: c
+    first_pos = 1
+    last_pos = len(str)
+    do while (first_pos <= last_pos)
+      c = iachar(str(first_pos:first_pos))
+      if (c /= 32 .and. c /= 9 .and. c /= 10 .and. c /= 13) exit
+      first_pos = first_pos + 1
+    end do
+    do while (last_pos >= first_pos)
+      c = iachar(str(last_pos:last_pos))
+      if (c /= 32 .and. c /= 9 .and. c /= 10 .and. c /= 13) exit
+      last_pos = last_pos - 1
+    end do
+  end subroutine trim_ascii_bounds
 
   function format_f6(val) result(res)
     real(real64), intent(in) :: val

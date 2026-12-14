@@ -92,7 +92,7 @@ primitive ImagePipeline
         dy = dy + 1
       end
 
-      let weights: Array[F64] val = [1.0; 4.0; 6.0; 4.0; 1.0]
+      let weights: Array[F64] = [1.0; 4.0; 6.0; 4.0; 1.0]
       let blurred = Array[F64].init(0.0, out_count)
       var y: USize = 0
       while y < out_h do

@@ -13,9 +13,10 @@ public class Test {
         Path outputPath = Path.of(args[1]);
         int outW = Integer.parseInt(args[2]);
         int outH = Integer.parseInt(args[3]);
+        int workers = args.length >= 5 ? Math.max(1, Integer.parseInt(args[4])) : 1;
 
         byte[] raw = Files.readAllBytes(inputPath);
-        Code.ImageOutput out = Code.processImage(raw, outW, outH);
+        Code.ImageOutput out = Code.processImage(raw, outW, outH, workers);
         Files.write(outputPath, out.pgmBytes());
 
         System.out.println(

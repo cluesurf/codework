@@ -3,7 +3,7 @@ import re
 from typing import Any
 
 IDENT_RE = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
-NUMBER_RE = re.compile(r"-?\d+(?:\.\d+)?")
+NUMBER_RE = re.compile(r"-?[0-9]+(?:\.[0-9]+)?")
 BUILTIN_ARITY = {
     "abs": 1,
     "min": 2,

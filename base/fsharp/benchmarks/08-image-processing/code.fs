@@ -112,7 +112,7 @@ let processImage (raw: byte[]) (outW: int) (outH: int) (workers: int) : ImageOut
             let gy =
                 -blurred.[ym1 + xm1] - 2.0 * blurred.[ym1 + x] - blurred.[ym1 + xp1] +
                 blurred.[yp1 + xm1] + 2.0 * blurred.[yp1 + x] + blurred.[yp1 + xp1]
-            edges.[y0 + x] <- Double.Hypot(gx, gy))
+            edges.[y0 + x] <- Math.Sqrt(gx * gx + gy * gy))
 
     let mutable minVal = Double.PositiveInfinity
     let mutable maxVal = Double.NegativeInfinity

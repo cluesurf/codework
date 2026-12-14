@@ -61,7 +61,7 @@ const WORD_VOCABULARY: &[&str] = &[
     "mesh", "pulse", "signal", "clock", "scale", "prime",
 ];
 
-const EXPRESSIONS_CONTENT: &str = "\
+pub const EXPRESSIONS_CONTENT: &str = "\
 # Standardized S-expression evaluation suite (valid + error cases)
 42
 -3.5
@@ -142,7 +142,7 @@ pub fn generate_word_corpus(word_count: usize, seed: u32) -> String {
             output.push('\n');
         }
     }
-    if word_count % 12 != 0 {
+    if !output.is_empty() && !output.ends_with('\n') {
         output.push('\n');
     }
     output
@@ -205,7 +205,7 @@ pub fn generate_jobs(count: usize, seed: u32) -> Vec<JobSpecification> {
     specifications
 }
 
-fn format_jobs_file(specifications: &[JobSpecification]) -> String {
+pub fn format_jobs_file(specifications: &[JobSpecification]) -> String {
     let mut output = String::from("# job_id timeout_ms\n");
     for specification in specifications {
         let _ = writeln!(

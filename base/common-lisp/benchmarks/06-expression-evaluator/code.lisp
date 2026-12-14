@@ -197,7 +197,9 @@
                                (fail-eval "division_by_zero"))
                              (when (and (= a 0.0d0) (< b 0.0d0))
                                (fail-eval "division_by_zero"))
-                             (expt a b)))
+                             (if (< a 0.0d0)
+                                 (expt a (truncate b))
+                                 (expt a b))))
                           (t
                            (min (max (first vals) (second vals)) (third vals))))))
                (unless (finite-real-p out) (fail-eval "division_by_zero"))

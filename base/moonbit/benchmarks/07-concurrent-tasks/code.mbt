@@ -101,6 +101,9 @@ fn percent_encode(input : String) -> String {
 }
 
 async fn run_job(base_url : String, job : JobSpec) -> JobResult {
+  if job.timeout_ms <= 0 {
+    return { id: job.id, outcome: Timeout }
+  }
   let url = "\{base_url}/job/\{percent_encode(job.id)}"
   try {
     let outcome = @async.with_timeout(job.timeout_ms, fn() {
@@ -131,7 +134,7 @@ pub async fn run_jobs(
     } else {
       jobs.length()
     }
-    let sem = @semaphore.Semaphore(worker_count)
+    let sem = @semaphore.Semaphore::new(worker_count)
     @async.with_task_group(fn(group) {
       for i = 0; i < jobs.length(); i = i + 1 {
         let job = jobs[i]
