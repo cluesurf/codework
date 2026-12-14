@@ -1,0 +1,27 @@
+// Source node emits a = 6 and b = 4 to Add and Multiply in parallel
+when green flag clicked
+set [a v] to (6)
+set [b v] to (4)
+set [readyCount v] to (0)
+broadcast [inputsReady v]
+
+// Add node computes a + b = 10
+when I receive [inputsReady v]
+set [sumOut v] to ((a) + (b))
+change [readyCount v] by (1)
+if <(readyCount) = (2)> then
+  broadcast [subtractReady v]
+end
+
+// Multiply node computes a * b = 24
+when I receive [inputsReady v]
+set [prodOut v] to ((a) * (b))
+change [readyCount v] by (1)
+if <(readyCount) = (2)> then
+  broadcast [subtractReady v]
+end
+
+// Subtract node fires once both upstream wires arrive
+when I receive [subtractReady v]
+set [result v] to ((prodOut) - (sumOut))
+say (result) // 14

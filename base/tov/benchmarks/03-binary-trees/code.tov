@@ -1,26 +1,25 @@
-// Authored from upstream Tov documentation awaiting maintainer execution verification.
-// Recursive binary tree allocation and checksum traversal using recursive union types.
+// Recursive binary tree allocation and checksum traversal.
 
-export type TreeNode =
-  | { kind: "leaf" }
-  | { kind: "branch", left: TreeNode, right: TreeNode }
+export type TreeNode = {
+  left: TreeNode | undefined
+  right: TreeNode | undefined
+}
 
 export function makeTree(depth: int): TreeNode {
   if (depth <= 0) {
-    return { kind: "leaf" }
+    return { left: undefined, right: undefined }
   }
   return {
-    kind: "branch",
     left: makeTree(depth - 1),
     right: makeTree(depth - 1),
   }
 }
 
 export function checkTree(node: TreeNode): int {
-  switch (node.kind) {
-    case "leaf":
-      return 1
-    case "branch":
-      return 1 + checkTree(node.left) + checkTree(node.right)
+  const left = node.left
+  const right = node.right
+  if (left === undefined || right === undefined) {
+    return 1
   }
+  return 1 + checkTree(left) + checkTree(right)
 }

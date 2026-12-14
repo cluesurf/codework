@@ -1,0 +1,10 @@
+define runScoreUpdates
+set [score v] to (10)
+set [score v] to ((score) + (15))
+// score is 25 after adding 15
+set [score v] to (40)
+set [finalScore v] to (score)
+
+when green flag clicked
+runScoreUpdates
+say (finalScore) // 40

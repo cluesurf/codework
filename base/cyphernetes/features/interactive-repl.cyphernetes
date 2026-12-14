@@ -1,0 +1,9 @@
+// Run interactively inside the built-in REPL (`cyphernetes shell`):
+//   default > CREATE (state:ConfigMap {name: "repl-x", data: {x: 21, doubled: 42}});
+//   default > MATCH (state:ConfigMap {name: "repl-x"}) RETURN state.data.doubled AS answer;
+// Persists state across prompts and prints 42 immediately.
+CREATE (state:ConfigMap {name: "repl-x", data: {x: 21, doubled: 42}});
+
+MATCH (state:ConfigMap {name: "repl-x"})
+WHERE state.data.x = 21
+RETURN state.data.doubled AS answer;

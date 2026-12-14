@@ -1,0 +1,21 @@
+procedure split_lines(text)
+    local lines
+    lines := []
+    text ? {
+        while put(lines, tab(upto('\n'))) do
+            move(1)
+        put(lines, tab(0))
+    }
+    return lines
+end
+
+procedure main()
+    local address, lines
+    # A trailing underscore continues a quoted string across source lines
+    address := "Line 1\n_
+                Line 2"
+    lines := split_lines(address)
+    write(*lines)
+    write(lines[1])
+    write(lines[2])
+end

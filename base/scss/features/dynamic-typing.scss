@@ -1,0 +1,18 @@
+@use "sass:meta";
+@use "sass:string";
+
+@function dynamic-sequence() {
+  $slot: 10;
+  $added: $slot + 5;
+  $first-type: meta.type-of($slot);
+
+  $slot: "ten";
+  $length: string.length($slot);
+  $second-type: meta.type-of($slot);
+
+  @return ($added, $length, $first-type, $second-type);
+}
+
+.dynamic-demo {
+  --results: #{dynamic-sequence()};
+}

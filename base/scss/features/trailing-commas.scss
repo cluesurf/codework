@@ -1,0 +1,19 @@
+@use "sass:list";
+
+$colors: (
+  "red",
+  "green",
+  "blue",
+);
+
+@function join-two(
+  $first,
+  $second,
+) {
+  @return "#{$first}-#{$second}";
+}
+
+.palette {
+  --count: #{list.length($colors)};
+  --pair: #{join-two("red", "blue",)};
+}

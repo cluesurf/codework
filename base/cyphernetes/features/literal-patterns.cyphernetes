@@ -1,0 +1,18 @@
+// Inline property maps match constant integer literals directly in node patterns.
+// http_label: 200 -> "ok", 404 -> "not_found", 500 -> "server_error", else "other"
+MATCH (response:HttpStatus {code: 200})
+SET response.spec.label = "ok"
+RETURN response.spec.code AS code, response.spec.label AS label;
+
+MATCH (response:HttpStatus {code: 404})
+SET response.spec.label = "not_found"
+RETURN response.spec.code AS code, response.spec.label AS label;
+
+MATCH (response:HttpStatus {code: 500})
+SET response.spec.label = "server_error"
+RETURN response.spec.code AS code, response.spec.label AS label;
+
+MATCH (response:HttpStatus)
+WHERE response.spec.code != 200 AND response.spec.code != 404 AND response.spec.code != 500
+SET response.spec.label = "other"
+RETURN response.spec.code AS code, response.spec.label AS label;

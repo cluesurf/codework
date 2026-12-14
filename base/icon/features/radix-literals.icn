@@ -1,0 +1,8 @@
+procedure main()
+    local binary_value, octal_value, hexadecimal_value
+    binary_value := 2r101010
+    octal_value := 8r52
+    hexadecimal_value := 16r2A
+    if binary_value = octal_value = hexadecimal_value = 42 then
+        write(binary_value, " ", octal_value, " ", hexadecimal_value)
+end

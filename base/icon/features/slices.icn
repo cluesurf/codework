@@ -1,0 +1,13 @@
+procedure sum_middle_slice(items)
+    local middle, total, value
+    # Icon lists are 1-based: positions 2..5 span [20, 30, 40]
+    middle := items[2:5]
+    total := 0
+    every value := !middle do
+        total +:= value
+    return total
+end
+
+procedure main()
+    write(sum_middle_slice([10, 20, 30, 40, 50]))
+end

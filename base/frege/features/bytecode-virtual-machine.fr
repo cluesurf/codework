@@ -1,0 +1,7 @@
+-- Compile Frege to portable JVM .class bytecode and run on the Java Virtual Machine:
+--   java -jar fregec.jar BytecodeVirtualMachine.fr
+--   java -cp .:fregec.jar BytecodeVirtualMachine
+module BytecodeVirtualMachine where
+
+main :: IO ()
+main = println "Hello, Ada!"

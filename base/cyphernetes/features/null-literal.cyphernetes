@@ -1,0 +1,14 @@
+// NULL represents an absent property value distinct from "" or 0.
+// display_name(NULL) -> "guest", display_name("Ada") -> "Ada"
+CREATE (guest:ConfigMap {name: "profile-guest", data: {nickname: NULL, displayName: ""}});
+CREATE (ada:ConfigMap {name: "profile-ada", data: {nickname: "Ada", displayName: ""}});
+
+MATCH (profile:ConfigMap)
+WHERE profile.data.nickname = NULL
+SET profile.data.displayName = "guest"
+RETURN profile.metadata.name AS profile, profile.data.displayName AS displayName;
+
+MATCH (profile:ConfigMap)
+WHERE profile.data.nickname != NULL
+SET profile.data.displayName = "Ada"
+RETURN profile.metadata.name AS profile, profile.data.displayName AS displayName;

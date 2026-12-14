@@ -1,0 +1,11 @@
+module TypeInference where
+
+doubledSum =
+  let
+    values  = [1, 2, 3]
+    doubled = map (\n -> n * 2) values
+    total   = sum doubled
+  in total
+
+main :: IO ()
+main = println doubledSum

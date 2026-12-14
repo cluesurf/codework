@@ -1,0 +1,10 @@
+* Explicit line continuation uses + in column 1 of continued lines
+        DEFINE('COMPUTE_CONTINUED_TOTAL()TOTAL')        :(END_TOTAL)
+COMPUTE_CONTINUED_TOTAL
+        TOTAL = 10
++               + 20
++               + 30
+        COMPUTE_CONTINUED_TOTAL = TOTAL                 :(RETURN)
+END_TOTAL
+        OUTPUT = COMPUTE_CONTINUED_TOTAL()
+END

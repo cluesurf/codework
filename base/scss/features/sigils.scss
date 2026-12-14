@@ -1,0 +1,20 @@
+@use "sass:list";
+@use "sass:map";
+
+// SCSS uses $ for variables, % for placeholder selectors, and @ for directives.
+$count: 2;
+$scores: (10, 20);
+$meta: (active: 1);
+
+%active-marker {
+  opacity: map.get($meta, active);
+}
+
+@function summarize-sigils() {
+  @return $count + list.length($scores);
+}
+
+.sigil-demo {
+  @extend %active-marker;
+  --total: #{summarize-sigils()};
+}

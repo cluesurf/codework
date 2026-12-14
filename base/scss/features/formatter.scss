@@ -1,0 +1,8 @@
+// Format deterministically with: npx prettier --parser scss --write formatter.scss
+@function greet($name) {
+  @return "Hello, #{$name}!";
+}
+
+.greeting {
+  content: greet("Ada");
+}

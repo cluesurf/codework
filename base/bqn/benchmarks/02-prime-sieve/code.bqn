@@ -11,7 +11,7 @@ SievePrimes ⇐ {
       cnt ← 1 + ⌊ (limit - p × p) ÷ p
       idxs ← (p × p) + p × ↕cnt
       sieve ↩ 0 ⌾ (idxs⊸⊏) sieve
-    ; @ } @
+    ; @ }
     p ↩ p + 1
     𝕊 @
   } @

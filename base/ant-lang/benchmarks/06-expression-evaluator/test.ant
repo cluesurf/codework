@@ -3,7 +3,7 @@ import "./code.ant" Code
 var path = Array.get(Os.args(), 0) ?? ""
 if path == "" { panic("usage: expression-evaluator <input_file>") }
 
-var content = Result.unwrap(File.readText(path))
+var content = try File.read(path)
 for rawLine in String.lines(content) {
   var trimmed = String.trim(rawLine)
   if String.length(trimmed) == 0 || String.startsWith(trimmed, "#") {
@@ -11,7 +11,7 @@ for rawLine in String.lines(content) {
   }
   var outcome = Code.evaluateLine(trimmed)
   if outcome is Code.EvalOk {
-    println("ok ${Float.format(outcome.value, 6)}")
+    println("ok ${String.fromFloat(outcome.value, 6)}")
   } else {
     println("error ${outcome.tag}")
   }

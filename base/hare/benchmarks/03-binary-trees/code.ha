@@ -8,12 +8,12 @@ export fn make_tree(depth: int) *node = {
 		return alloc(node {
 			left = null,
 			right = null,
-		})!;
+		});
 	};
 	return alloc(node {
 		left = make_tree(depth - 1),
 		right = make_tree(depth - 1),
-	})!;
+	});
 };
 
 export fn check_tree(n: *node) u64 = {

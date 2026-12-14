@@ -1,0 +1,24 @@
+# Clocked sub-sampling of data = [10, 20, 30, 40] gated by boolean mask
+Model {
+  Name "clocked_sampling"
+  System {
+    Name "clocked_sampling"
+    Block { BlockType "Inport" Name "data" Port "1" SampleTime "1" }
+    Block { BlockType "Inport" Name "mask" Port "2" OutDataTypeStr "boolean" SampleTime "1" }
+    Block {
+      BlockType "SubSystem"
+      Name "SampleOnMask"
+      System {
+        Name "SampleOnMask"
+        Block { BlockType "Inport" Name "inData" Port "1" }
+        Block { BlockType "EnablePort" Name "ClockEnable" StatesWhenEnabling "held" }
+        Block { BlockType "Outport" Name "heldSample" Port "1" OutputWhenDisabled "held" InitialOutput "0" }
+        Line { SrcBlock "inData" SrcPort 1 DstBlock "heldSample" DstPort 1 }
+      }
+    }
+    Block { BlockType "Outport" Name "sampledOut" Port "1" }
+    Line { SrcBlock "data" SrcPort 1 DstBlock "SampleOnMask" DstPort 1 }
+    Line { SrcBlock "mask" SrcPort 1 DstBlock "SampleOnMask" DstPort "enable" }
+    Line { SrcBlock "SampleOnMask" SrcPort 1 DstBlock "sampledOut" DstPort 1 }
+  }
+}

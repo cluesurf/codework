@@ -1,0 +1,7 @@
+# Bind an external C wrapper around libc abs(int) via Icon's loadfunc interface
+procedure main()
+    local c_abs
+    c_abs := loadfunc("./libmathbridge.so", "c_abs")
+    write(c_abs(-42))
+    write(c_abs(17))
+end

@@ -1,0 +1,16 @@
+procedure add_three(x)
+    return x + 3
+end
+
+procedure double_value(x)
+    return x * 2
+end
+
+procedure apply_twice(operation, value)
+    return operation(operation(value))
+end
+
+procedure main()
+    write(apply_twice(add_three, 4))
+    write(apply_twice(double_value, 3))
+end

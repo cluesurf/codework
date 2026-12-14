@@ -1,0 +1,11 @@
+// Transpile SCSS source to standard CSS with:
+// sass source-to-source-transpilation.scss output.css
+@function greet($name) {
+  @return "Hello, #{$name}!";
+}
+
+.greeting-card {
+  &::before {
+    content: greet("Ada");
+  }
+}

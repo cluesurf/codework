@@ -1,0 +1,12 @@
+// Cyphernetes surfaces evaluation and API failures as first-class error values
+// rather than throwing exceptions; formula (10 / divisor) + 5 propagates #DIV/0!.
+CREATE (validEntry:ConfigMap {name: "formula-five", data: {divisor: 5, result: 7, error: NULL}});
+CREATE (errorEntry:ConfigMap {name: "formula-zero", data: {divisor: 0, result: "#DIV/0!", error: "#DIV/0!"}});
+
+MATCH (formula:ConfigMap)
+WHERE formula.data.divisor = 5 AND formula.data.error = NULL
+RETURN formula.data.divisor AS divisor, formula.data.result AS value;
+
+MATCH (formula:ConfigMap)
+WHERE formula.data.error != NULL
+RETURN formula.data.divisor AS divisor, formula.data.error AS propagatedError;

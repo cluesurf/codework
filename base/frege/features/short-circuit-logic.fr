@@ -1,0 +1,17 @@
+module ShortCircuitLogic where
+
+safeDivides :: Int -> Int -> Bool
+safeDivides divisor dividend =
+  divisor != 0 && (dividend `mod` divisor == 0)
+
+probeSideEffect :: STRef RealWorld Int -> Bool
+probeSideEffect counter = IO.performUnsafe do
+  counter.modify (+ 1)
+  return true
+
+main :: IO ()
+main = do
+  counter <- STRef.new 0
+  println (safeDivides 0 10)
+  println (true || probeSideEffect counter)
+  counter.get >>= println

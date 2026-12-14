@@ -1,0 +1,11 @@
+@function connect($host, $port, $tls) {
+  $scheme: "http";
+  @if $tls {
+    $scheme: "https";
+  }
+  @return "#{$scheme}://#{$host}:#{$port}";
+}
+
+.endpoint {
+  --url: #{connect($tls: true, $port: 443, $host: "example.com")};
+}

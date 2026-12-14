@@ -1,0 +1,22 @@
+# Single greet(name) model targeting both native C (ert.tlc) and shared C++ library
+Model {
+  Name "greet"
+  ConfigurationSet {
+    Name "NativeC"
+    SystemTargetFile "ert.tlc"
+    TargetLang "C"
+  }
+  ConfigurationSet {
+    Name "SharedCpp"
+    SystemTargetFile "ert_shrlib.tlc"
+    TargetLang "C++"
+  }
+  System {
+    Name "greet"
+    Block { BlockType "Inport" Name "name" Port "1" OutDataTypeStr "string" }
+    Block { BlockType "ComposeString" Name "FormatGreeting" Format "Hello, %s!" }
+    Block { BlockType "Outport" Name "greeting" Port "1" OutDataTypeStr "string" }
+    Line { SrcBlock "name" SrcPort 1 DstBlock "FormatGreeting" DstPort 1 }
+    Line { SrcBlock "FormatGreeting" SrcPort 1 DstBlock "greeting" DstPort 1 }
+  }
+}

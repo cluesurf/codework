@@ -1,0 +1,21 @@
+ORIGIN '~beta/basiclib/betaenv'
+-- program: descriptor --
+(#
+   BankAccount:
+     (# owner: ^text;
+        balance: @integer;
+        init: (# enter (owner[], balance) #);
+        deposit:
+          (# amount: @integer;
+          enter amount
+          do balance + amount -> balance;
+          exit balance
+          #);
+     #);
+   alice, bob: @BankAccount;
+do
+   ('Alice', 100) -> alice.init;
+   ('Bob', 20) -> bob.init;
+   50 -> alice.deposit -> putint; newline;
+   bob.balance -> putint; newline;
+#)

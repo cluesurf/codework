@@ -1,0 +1,12 @@
+# Affine arena version tokens enforce at-most-once consumption while allowing unused arenas to drop
+cap 0x0
+# Arena 0 holds Ticket(42) to be redeemed; Arena 1 holds an unused Ticket(99) dropped silently
+arena 0 len=1 lane=i64x1 mut=true align=64 ver=1
+arena 1 len=1 lane=i64x1 mut=true align=64 ver=1
+
+node $ticket   = ArenaLoadI64   i64x1 fg=1 pol=scalar proof=0 tok=read(0,1) a=0 idx=0
+node $redeemed = ConstI64       i64x1 fg=1 pol=scalar proof=0 tok=pure const=0
+# Consuming version 1 -> 2 transfers ownership; reusing read(0,1) or consume(0,1->2) fails check
+node $mark     = ArenaStoreI64  i64x1 fg=1 pol=scalar proof=0 tok=consume(0,1->2) a=0 idx=0 val=$redeemed
+node $checked  = AssertContract i64x1 fg=1 pol=scalar proof=0 tok=pure a=$ticket b=0
+output $checked

@@ -1,0 +1,15 @@
+$accent-blue: blue;
+$accent-emerald: #10b981;
+
+.panel {
+  --accent: #{$accent-blue};
+
+  &.highlight {
+    --accent: #{$accent-emerald};
+  }
+
+  .badge {
+    color: var(--accent);
+    border: 1px solid var(--accent);
+  }
+}

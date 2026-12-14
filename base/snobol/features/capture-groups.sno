@@ -1,0 +1,12 @@
+* Capture ISO date submatches with conditional . assignment
+        DEFINE('REFORMAT(ISO)D,ISO_PAT,YEAR,MONTH,DAY') :(END_REF)
+REFORMAT
+        D = ANY('0123456789')
+        ISO_PAT = POS(0) (D D D D) . YEAR '-' (D D) . MONTH
++                 '-' (D D) . DAY RPOS(0)
+        ISO ISO_PAT                                     :F(FRETURN)
+        REFORMAT = MONTH '/' DAY '/' YEAR               :(RETURN)
+END_REF
+        OUTPUT = REFORMAT('2026-12-13')
+        OUTPUT = REFORMAT('1999-01-05')
+END

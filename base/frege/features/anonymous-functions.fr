@@ -1,0 +1,10 @@
+module AnonymousFunctions where
+
+makeAdder :: Int -> (Int -> Int)
+makeAdder step = \value -> value + step
+
+main :: IO ()
+main = do
+  let addFive = makeAdder 5
+  println (addFive 7)
+  println (makeAdder 10 3)

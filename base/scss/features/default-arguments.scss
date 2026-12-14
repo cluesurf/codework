@@ -1,0 +1,8 @@
+@function greet($name, $punctuation: "!") {
+  @return "Hello, #{$name}#{$punctuation}";
+}
+
+.greeting {
+  --default: #{greet("Ada")};
+  --custom: #{greet("Ada", "?")};
+}

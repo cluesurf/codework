@@ -1,0 +1,22 @@
+ORIGIN '~beta/basiclib/betaenv'
+-- program: descriptor --
+(#
+   Worker:
+     (# yielded: ^text;
+        emitSteps:
+          (#
+          do 'step-1' -> yielded[];
+             SUSPEND;
+             'step-2' -> yielded[];
+             SUSPEND;
+          #);
+     do emitSteps;
+        'done' -> yielded[];
+     #);
+   co: @| Worker;
+   resume: (# do co exit co.yielded[] #);
+do
+   resume -> putline;
+   resume -> putline;
+   resume -> putline;
+#)

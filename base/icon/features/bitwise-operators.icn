@@ -1,0 +1,9 @@
+procedure main()
+    local mask_a, mask_b
+    mask_a := 2r1100
+    mask_b := 2r1010
+    write("and=", iand(mask_a, mask_b))
+    write("or=", ior(mask_a, mask_b))
+    write("xor=", ixor(mask_a, mask_b))
+    write("not4=", iand(icom(mask_a), 2r1111))
+end

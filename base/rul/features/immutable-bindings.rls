@@ -1,0 +1,10 @@
+# Bind port = 8080 as an immutable constant and derive next_port = 8081
+cap 0x0
+arena 0 len=1 lane=i64x1 mut=false align=64 ver=1
+
+node $port      = ConstI64       i64x1 fg=1 pol=scalar proof=0 tok=pure const=8080
+node $one       = ConstI64       i64x1 fg=1 pol=scalar proof=0 tok=pure const=1
+node $next_port = AddI64         i64x1 fg=1 pol=scalar proof=0 tok=pure a=$port b=$one
+# Rebinding $port = 9090 or mutating mut=false arena 0 fails single-pass verification
+node $checked   = AssertContract i64x1 fg=1 pol=scalar proof=0 tok=pure a=$next_port b=0
+output $checked

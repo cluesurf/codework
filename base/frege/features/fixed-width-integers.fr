@@ -1,0 +1,21 @@
+module FixedWidthIntegers where
+
+pure native byteBytes java.lang.Byte.BYTES :: Int
+pure native charBytes java.lang.Character.BYTES :: Int
+pure native longBytes java.lang.Long.BYTES :: Int
+
+small :: Byte
+small = Byte.maxBound
+
+-- JVM Char is a fixed 16-bit unsigned integer (0..65535).
+port :: Char
+port = Char.maxBound
+
+counter :: Long
+counter = 1000000000000L
+
+main :: IO ()
+main = do
+  println (small, byteBytes)
+  println (ord port, charBytes)
+  println (counter, longBytes)

@@ -1,0 +1,28 @@
+ORIGIN '~beta/basiclib/betaenv';
+INCLUDE '~beta/basiclib/numberio'
+-- program: descriptor --
+(#
+   parsePositive:
+     (# source: @text;
+        value: @integer;
+        notPositive:< exception;
+     enter source
+     do source.reset;
+        source.getint -> value;
+        (if value <= 0 then notPositive if);
+     exit value
+     #);
+   safePositive:
+     (# source: @text;
+        result: @integer;
+     enter source
+     do catch: source -> parsePositive
+          (# notPositive::<
+               (# do true -> continue; 0 -> result; leave catch #);
+          #) -> result;
+     exit result
+     #);
+do
+   '12' -> safePositive -> putint; newline;
+   '-4' -> safePositive -> putint; newline;
+#)

@@ -1,0 +1,29 @@
+ORIGIN '~beta/basiclib/betaenv'
+-- program: descriptor --
+(#
+   findInGrid:
+     (# grid: [6] @integer;
+        target, foundRow, foundCol: @integer;
+     enter (grid, target)
+     do -1 -> foundRow;
+        -1 -> foundCol;
+        outer: (for row: 2 repeat
+           (for col: 3 repeat
+              (if grid[(row - 1) * 3 + col] = target then
+                 row - 1 -> foundRow;
+                 col - 1 -> foundCol;
+                 leave outer;
+              if);
+           for);
+        for);
+     exit (foundRow, foundCol)
+     #);
+   matrix: [6] @integer;
+   r, c: @integer;
+do
+   (for i: 6 repeat i -> matrix[i] for);
+   (matrix, 5) -> findInGrid -> (r, c);
+   r -> putint; ' ' -> put; c -> putint; newline;
+   (matrix, 9) -> findInGrid -> (r, c);
+   r -> putint; ' ' -> put; c -> putint; newline;
+#)

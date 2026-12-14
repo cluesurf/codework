@@ -1,0 +1,15 @@
+// Broadcast queues message delivery for a later VM turn without blocking
+when green flag clicked
+set [counterArg v] to (21)
+set [counterResult v] to (0)
+broadcast [counter.double v]
+say [queued]
+
+// Target receiver handles the queued message asynchronously
+when I receive [counter.double v]
+set [counterResult v] to ((counterArg) * (2))
+broadcast [counter.doubleDone v]
+
+// Continuation receiver runs once the result is ready
+when I receive [counter.doubleDone v]
+say (counterResult) // 42

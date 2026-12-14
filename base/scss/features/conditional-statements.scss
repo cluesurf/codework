@@ -1,0 +1,17 @@
+@use "sass:list";
+
+@function record-sign($number, $log: ()) {
+  @if $number > 0 {
+    @return list.append($log, "pos");
+  } @else if $number == 0 {
+    @return list.append($log, "zero");
+  } @else {
+    @return list.append($log, "neg");
+  }
+}
+
+.sign-demo {
+  --positive: #{record-sign(4)};
+  --zero: #{record-sign(0)};
+  --negative: #{record-sign(-9)};
+}

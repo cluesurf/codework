@@ -1,0 +1,19 @@
+# Masked tail vector add over 5 active elements inside an 8-lane SIMD width (lanes 5..7 masked off)
+cap 0x0
+# Arena 0: dest [1..5, 0, 0, 0], Arena 1: src [10..10], Arena 2: lane indices [0..7]
+arena 0 len=8 lane=i64x8 mut=true  align=64 ver=1
+arena 1 len=8 lane=i64x8 mut=false align=64 ver=1
+arena 2 len=8 lane=i64x8 mut=false align=64 ver=1
+
+node $dest    = ArenaInput     i64x8  fg=1 pol=simd   proof=0 tok=read(0,1) a=0 b=0
+node $src     = ArenaInput     i64x8  fg=1 pol=simd   proof=0 tok=read(1,1) a=1 b=0
+node $lanes   = ArenaInput     i64x8  fg=1 pol=simd   proof=0 tok=read(2,1) a=2 b=0
+node $count   = ConstI64       i64x1  fg=1 pol=simd   proof=0 tok=pure const=5
+node $active  = CmpLt          maskx8 fg=1 pol=simd   proof=0 tok=pure a=$lanes b=$count
+node $summed  = AddI64         i64x8  fg=1 pol=simd   proof=0 tok=pure a=$dest b=$src
+node $masked  = SelectZero     i64x8  fg=1 pol=simd   proof=0 tok=pure a=$active b=$summed
+# Only lanes 0..4 commit [11, 12, 13, 14, 15] with zero out-of-bounds writes
+node $commit  = ArenaMutate    i64x8  fg=1 pol=simd   proof=1 tok=consume(0,1->2) a=0 val=$masked mask=$active
+node $total   = ReduceSum      i64x1  fg=2 pol=simd   proof=0 tok=pure a=$masked b=0
+node $checked = AssertContract i64x1  fg=2 pol=scalar proof=0 tok=pure a=$total b=0
+output $checked

@@ -1,0 +1,18 @@
+@use "sass:meta";
+
+@function add-three($value) {
+  @return $value + 3;
+}
+
+@function double($value) {
+  @return $value * 2;
+}
+
+@function apply-twice($operation, $value) {
+  @return meta.call($operation, meta.call($operation, $value));
+}
+
+.higher-order-demo {
+  --added: #{apply-twice(meta.get-function("add-three"), 4)};
+  --doubled: #{apply-twice(meta.get-function("double"), 3)};
+}

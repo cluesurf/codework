@@ -1,0 +1,31 @@
+# Conditional if / elseif / else branching for record_sign(n, log)
+Model {
+  Name "record_sign"
+  System {
+    Name "record_sign"
+    Block { BlockType "Inport" Name "n" Port "1" }
+    Block { BlockType "If" Name "SignBranch" IfExpression "u1 > 0" ElseIfExpressions "u1 == 0" ShowElse "on" }
+    Block {
+      BlockType "SubSystem" Name "PosAction"
+      System { Name "PosAction" Block { BlockType "ActionPort" Name "ActionPort" } Block { BlockType "StringConstant" Name "Val" String "pos" } Block { BlockType "Outport" Name "label" Port "1" } Line { SrcBlock "Val" SrcPort 1 DstBlock "label" DstPort 1 } }
+    }
+    Block {
+      BlockType "SubSystem" Name "ZeroAction"
+      System { Name "ZeroAction" Block { BlockType "ActionPort" Name "ActionPort" } Block { BlockType "StringConstant" Name "Val" String "zero" } Block { BlockType "Outport" Name "label" Port "1" } Line { SrcBlock "Val" SrcPort 1 DstBlock "label" DstPort 1 } }
+    }
+    Block {
+      BlockType "SubSystem" Name "NegAction"
+      System { Name "NegAction" Block { BlockType "ActionPort" Name "ActionPort" } Block { BlockType "StringConstant" Name "Val" String "neg" } Block { BlockType "Outport" Name "label" Port "1" } Line { SrcBlock "Val" SrcPort 1 DstBlock "label" DstPort 1 } }
+    }
+    Block { BlockType "Merge" Name "log" Inputs "3" }
+    Block { BlockType "Outport" Name "result" Port "1" }
+    Line { SrcBlock "n" SrcPort 1 DstBlock "SignBranch" DstPort 1 }
+    Line { SrcBlock "SignBranch" SrcPort 1 DstBlock "PosAction" DstPort "ifaction" }
+    Line { SrcBlock "SignBranch" SrcPort 2 DstBlock "ZeroAction" DstPort "ifaction" }
+    Line { SrcBlock "SignBranch" SrcPort 3 DstBlock "NegAction" DstPort "ifaction" }
+    Line { SrcBlock "PosAction" SrcPort 1 DstBlock "log" DstPort 1 }
+    Line { SrcBlock "ZeroAction" SrcPort 1 DstBlock "log" DstPort 2 }
+    Line { SrcBlock "NegAction" SrcPort 1 DstBlock "log" DstPort 3 }
+    Line { SrcBlock "log" SrcPort 1 DstBlock "result" DstPort 1 }
+  }
+}

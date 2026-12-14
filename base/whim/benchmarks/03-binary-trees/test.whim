@@ -1,12 +1,12 @@
 use Whim\Env;
 use Whim\Int;
 
-require './code.whim';
+require!(directory!() . '/code.whim');
 
-$args = Env\arguments();
+$args = Env\get_arguments();
 $max_depth = 14;
-if (length!($args) >= 1) {
-  $parsed = Int\parse($args[0]);
+if (length!($args) >= 1u) {
+  $parsed = Int\try_parse($args[0]);
   if ($parsed is int) {
     $max_depth = $parsed;
   }

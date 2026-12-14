@@ -1,0 +1,14 @@
+// Array literals construct ordered JSON sequences with zero-based index access.
+// primes = [2, 3, 5, 7, 11] -> length 5, first 2, last 11.
+CREATE (sequence:ConfigMap {
+  name: "prime-sequence",
+  data: {
+    primes: [2, 3, 5, 7, 11],
+    length: 5
+  }
+});
+
+MATCH (sequence:ConfigMap {name: "prime-sequence"})
+RETURN sequence.data.length AS length,
+       sequence.data.primes[0] AS first,
+       sequence.data.primes[4] AS last;

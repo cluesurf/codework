@@ -1,0 +1,9 @@
+* Column 1 controls comments (*), labels (10), and continuations (+)
+        DEFINE('FIXED_FORM_TOTAL()TOTAL')               :(END_FIXED)
+FIXED_FORM_TOTAL
+* Comment indicator in column 1 is skipped by the translator
+10      TOTAL = 42
+        FIXED_FORM_TOTAL = TOTAL                        :(RETURN)
+END_FIXED
+        OUTPUT = FIXED_FORM_TOTAL()
+END

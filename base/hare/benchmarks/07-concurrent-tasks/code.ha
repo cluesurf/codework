@@ -67,11 +67,11 @@ fn percent_encode(src: []u8) []u8 = {
 			(c >= 0x30u8 && c <= 0x39u8) ||
 			c == 0x2Du8 || c == 0x5Fu8 || c == 0x2Eu8 || c == 0x7Eu8;
 		if (safe) {
-			append(out, c)!;
+			append(out, c);
 		} else {
-			append(out, 0x25u8)!;
-			append(out, hex_bytes[(c >> 4) & 0x0Fu8])!;
-			append(out, hex_bytes[c & 0x0Fu8])!;
+			append(out, 0x25u8);
+			append(out, hex_bytes[(c >> 4) & 0x0Fu8]);
+			append(out, hex_bytes[c & 0x0Fu8]);
 		};
 	};
 	return out;
@@ -188,7 +188,7 @@ fn decode_chunked(raw: []u8) ([]u8 | void) = {
 			free(decoded);
 			return void;
 		};
-		append(decoded, raw[pos..pos + chunk_size]...)!;
+		append(decoded, raw[pos..pos + chunk_size]...);
 		pos += chunk_size;
 		if (pos + 2 <= len(raw) && raw[pos] == 0x0Du8 && raw[pos + 1] == 0x0Au8) {
 			pos += 2;
@@ -398,7 +398,7 @@ export fn run_jobs(
 		id = "",
 		kind = outcome_kind::TIMEOUT,
 		detail = 0,
-	}...], len(jobs))!;
+	}...], len(jobs));
 
 	if (len(jobs) == 0) {
 		return results;
@@ -413,7 +413,7 @@ export fn run_jobs(
 		req = [],
 		sent = 0,
 		resp = [],
-	}...], slot_count)!;
+	}...], slot_count);
 	defer free(slots);
 
 	let next_job = 0z;
@@ -472,7 +472,7 @@ export fn run_jobs(
 				base_path,
 				enc_str,
 				authority,
-			)!;
+			);
 
 			slots[s] = conn_slot {
 				state = slot_state::WRITE,
@@ -522,8 +522,8 @@ export fn run_jobs(
 				fd = slots[s].sock,
 				events = ev,
 				revents = 0,
-			})!;
-			append(fd_slots, s)!;
+			});
+			append(fd_slots, s);
 		};
 
 		if (len(fds) == 0) {
@@ -599,7 +599,7 @@ export fn run_jobs(
 								done_reading = true;
 								break;
 							};
-							append(slots[s].resp, buf[..n]...)!;
+							append(slots[s].resp, buf[..n]...);
 						case io::EOF =>
 							done_reading = true;
 							break;

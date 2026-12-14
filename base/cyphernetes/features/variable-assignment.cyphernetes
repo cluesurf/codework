@@ -1,0 +1,11 @@
+// SET mutates property bindings on matched resources across sequential updates.
+// score starts at 10 -> updated to 25 -> reassigned to 40.
+CREATE (tracker:ConfigMap {name: "score-tracker", data: {score: 10}});
+
+MATCH (tracker:ConfigMap {name: "score-tracker"})
+SET tracker.data.score = 25
+RETURN tracker.data.score AS afterIncrement;
+
+MATCH (tracker:ConfigMap {name: "score-tracker"})
+SET tracker.data.score = 40
+RETURN tracker.data.score AS finalScore;

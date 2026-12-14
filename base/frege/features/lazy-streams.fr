@@ -1,0 +1,10 @@
+module LazyStreams where
+
+naturals :: [Int]
+naturals = [1..]
+
+firstEvenNaturals :: Int -> [Int]
+firstEvenNaturals count = take count (filter even naturals)
+
+main :: IO ()
+main = println (firstEvenNaturals 4)

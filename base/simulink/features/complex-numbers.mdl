@@ -1,0 +1,20 @@
+# Native complex signals: (3+4i) + (1-2i) = 4+2i, product = 11-2i, abs = 5.0
+Model {
+  Name "complex_numbers"
+  System {
+    Name "complex_numbers"
+    Block { BlockType "Constant" Name "first" Value "3+4i" SignalType "complex" }
+    Block { BlockType "Constant" Name "second" Value "1-2i" SignalType "complex" }
+    Block { BlockType "Sum" Name "ComplexSum" Inputs "++" }
+    Block { BlockType "Product" Name "ComplexProduct" Inputs "**" }
+    Block { BlockType "Abs" Name "FirstMagnitude" }
+    Block { BlockType "Outport" Name "sumOut" Port "1" }
+    Block { BlockType "Outport" Name "productOut" Port "2" }
+    Block { BlockType "Outport" Name "magnitudeOut" Port "3" }
+    Line { SrcBlock "first" SrcPort 1 Branch { DstBlock "ComplexSum" DstPort 1 } Branch { DstBlock "ComplexProduct" DstPort 1 } Branch { DstBlock "FirstMagnitude" DstPort 1 } }
+    Line { SrcBlock "second" SrcPort 1 Branch { DstBlock "ComplexSum" DstPort 2 } Branch { DstBlock "ComplexProduct" DstPort 2 } }
+    Line { SrcBlock "ComplexSum" SrcPort 1 DstBlock "sumOut" DstPort 1 }
+    Line { SrcBlock "ComplexProduct" SrcPort 1 DstBlock "productOut" DstPort 1 }
+    Line { SrcBlock "FirstMagnitude" SrcPort 1 DstBlock "magnitudeOut" DstPort 1 }
+  }
+}

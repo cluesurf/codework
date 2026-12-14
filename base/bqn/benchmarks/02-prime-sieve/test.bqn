@@ -1,6 +1,8 @@
 code ← •Import "code.bqn"
 
 ParseInt ← {
+  0 = ≠𝕩 ? 0 ;
+  '-' = 0⊑𝕩 ? - 𝕊 1 ↓ 𝕩 ;
   digits ← 𝕩 - '0'
   +´ digits × 10⋆⌽↕≠digits
 }
@@ -31,11 +33,11 @@ i ← 0
   ;
     pos ↩ pos ∾ ⟨i⊑args⟩
     i ↩ i + 1
-  } @
+  }
   𝕊 @
 } @
 
-limit ← { 0 < ≠pos ? ParseInt 0⊑pos ; 1000000 } @
+limit ← { 0 < ≠pos ? ParseInt 0⊑pos ; 1000000 }
 res ← ⟨0, 0, 0⟩
 k ← 0
 { k < iters ? res ↩ code.SievePrimes limit ⋄ k ↩ k + 1 ⋄ 𝕊 @ ; @ } @

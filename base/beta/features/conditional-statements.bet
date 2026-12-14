@@ -1,0 +1,20 @@
+ORIGIN '~beta/basiclib/betaenv'
+-- program: descriptor --
+(#
+   recordSign:
+     (# n: @integer;
+        log: ^text;
+     enter (n, log[])
+     do (if true
+         // n > 0 then 'pos ' -> log.puttext
+         // n = 0 then 'zero ' -> log.puttext
+         else 'neg ' -> log.puttext
+        if);
+     #);
+   log: @text;
+do
+   (4, log[]) -> recordSign;
+   (0, log[]) -> recordSign;
+   (-9, log[]) -> recordSign;
+   log[] -> putline;
+#)

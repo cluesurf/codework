@@ -1,0 +1,12 @@
+@mixin greet-mixin($tag-value) {
+  --tag: #{$tag-value};
+  --label: var(--tag);
+
+  &::after {
+    content: $tag-value;
+  }
+}
+
+.card {
+  @include greet-mixin("gold");
+}

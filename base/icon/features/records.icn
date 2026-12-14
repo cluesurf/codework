@@ -1,0 +1,11 @@
+record Book(title, pages)
+
+procedure format_book(book)
+    return book.title || " (" || book.pages || " pages)"
+end
+
+procedure main()
+    local book
+    book := Book("SICP", 657)
+    write(format_book(book))
+end

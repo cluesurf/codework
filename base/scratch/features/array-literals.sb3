@@ -1,0 +1,14 @@
+define inspectPrimes
+delete all of [primes v]
+add (2) to [primes v]
+add (3) to [primes v]
+add (5) to [primes v]
+add (7) to [primes v]
+add (11) to [primes v]
+set [count v] to (length of [primes v])
+set [first v] to (item (1) of [primes v])
+set [last v] to (item (count) of [primes v])
+
+when green flag clicked
+inspectPrimes
+say (join (count) (join [, ] (join (first) (join [, ] (last))))) // 5, 2, 11

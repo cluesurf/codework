@@ -1,0 +1,13 @@
+# Add two 4-lane 32-bit float SIMD vectors [1, 2, 3, 4] and [5, 6, 7, 8] -> [6, 8, 10, 12]
+cap 0x0
+arena 0 len=4 lane=f32x4 mut=false align=64 ver=1
+arena 1 len=4 lane=f32x4 mut=false align=64 ver=1
+arena 2 len=4 lane=f32x4 mut=true  align=64 ver=1
+
+node $va      = ArenaInput     f32x4 fg=1 pol=simd   proof=0 tok=read(0,1) a=0 b=0
+node $vb      = ArenaInput     f32x4 fg=1 pol=simd   proof=0 tok=read(1,1) a=1 b=0
+node $vsum    = AddF32         f32x4 fg=1 pol=simd   proof=0 tok=pure a=$va b=$vb
+node $store   = ArenaMutate    f32x4 fg=1 pol=simd   proof=0 tok=consume(2,1->2) a=2 val=$vsum
+node $total   = ReduceSum      f32x1 fg=2 pol=simd   proof=0 tok=pure a=$vsum b=0
+node $checked = AssertContract f32x1 fg=2 pol=scalar proof=0 tok=pure a=$total b=0
+output $checked

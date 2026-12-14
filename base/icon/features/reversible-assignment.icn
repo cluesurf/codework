@@ -1,0 +1,6 @@
+procedure main()
+    local state, final_state
+    state := "initial"
+    final_state := ((state <- "tentative") & &fail) | state
+    write(final_state)
+end

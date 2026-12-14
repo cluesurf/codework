@@ -1,0 +1,12 @@
+// Transitive path patterns compute reachability {B, C, D} from A and detect cycles.
+CREATE (nodeA:GraphNode {name: "A"})->(nodeB:GraphNode {name: "B"})->(nodeC:GraphNode {name: "C"})->(nodeD:GraphNode {name: "D"});
+
+// Reachable nodes from A along directed next edges -> B, C, D.
+MATCH (start:GraphNode {name: "A"})->(hop1:GraphNode)->(hop2:GraphNode)->(hop3:GraphNode)
+RETURN hop1.metadata.name AS first,
+       hop2.metadata.name AS second,
+       hop3.metadata.name AS third;
+
+// Acyclic check: returns empty unless a back-edge (D -> A) closes a cycle.
+MATCH (origin:GraphNode)->(step1:GraphNode)->(step2:GraphNode)->(step3:GraphNode)->(origin)
+RETURN origin.metadata.name AS cycleWitness;

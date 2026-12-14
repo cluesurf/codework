@@ -1,0 +1,21 @@
+# 5 ns inertial delay rejecting 2 ns glitches while passing 10 ns pulses at t + 5 ns
+Model {
+  Name "inertial_delay"
+  System {
+    Name "inertial_delay"
+    Block { BlockType "Inport" Name "input" Port "1" OutDataTypeStr "double" }
+    Block { BlockType "Integrator" Name "PulseWidth" ExternalReset "falling" InitialCondition "0" UpperSaturationLimit "5e-9" LimitOutput "on" }
+    Block { BlockType "Constant" Name "Threshold" Value "5e-9" }
+    Block { BlockType "RelationalOperator" Name "ReachedDelay" Operator ">=" }
+    Block { BlockType "Outport" Name "output" Port "1" OutDataTypeStr "boolean" }
+    Line {
+      SrcBlock "input"
+      SrcPort 1
+      Branch { DstBlock "PulseWidth" DstPort 1 }
+      Branch { DstBlock "PulseWidth" DstPort 2 }
+    }
+    Line { SrcBlock "PulseWidth" SrcPort 1 DstBlock "ReachedDelay" DstPort 1 }
+    Line { SrcBlock "Threshold" SrcPort 1 DstBlock "ReachedDelay" DstPort 2 }
+    Line { SrcBlock "ReachedDelay" SrcPort 1 DstBlock "output" DstPort 1 }
+  }
+}

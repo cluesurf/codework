@@ -1,0 +1,23 @@
+# Physical conserving junction enforcing pinA.current + pinB.current + pinC.current = 0
+Model {
+  Name "flow_connectors"
+  System {
+    Name "flow_connectors"
+    Block { BlockType "Reference" Name "pinA" SourceBlock "fl_lib/Electrical/Electrical Sources/DC Current Source" i0 "3.0" }
+    Block { BlockType "Reference" Name "pinB" SourceBlock "fl_lib/Electrical/Electrical Sources/DC Current Source" i0 "-1.0" }
+    Block { BlockType "Reference" Name "pinC" SourceBlock "fl_lib/Electrical/Electrical Sensors/Current Sensor" }
+    Block { BlockType "Reference" Name "Ground" SourceBlock "fl_lib/Electrical/Electrical Elements/Electrical Reference" }
+    Block { BlockType "Reference" Name "ToSignal" SourceBlock "nesl_utility/PS-Simulink Converter" }
+    Block { BlockType "Outport" Name "pinCCurrent" Port "1" Unit "A" }
+    Line {
+      LineType "Connection"
+      SrcBlock "pinA"
+      SrcPort "RConn1"
+      Branch { DstBlock "pinB" DstPort "RConn1" }
+      Branch { DstBlock "pinC" DstPort "LConn1" }
+    }
+    Line { LineType "Connection" SrcBlock "pinC" SrcPort "RConn1" DstBlock "Ground" DstPort "LConn1" }
+    Line { LineType "Connection" SrcBlock "pinC" SrcPort "RConn2" DstBlock "ToSignal" DstPort "LConn1" }
+    Line { SrcBlock "ToSignal" SrcPort 1 DstBlock "pinCCurrent" DstPort 1 }
+  }
+}

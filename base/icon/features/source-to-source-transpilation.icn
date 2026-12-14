@@ -1,0 +1,9 @@
+# Transpile Icon source to C with iconc -C, then compile and run the generated C:
+#   iconc -C -o greet source-to-source-transpilation.icn
+procedure greet(name)
+    return "Hello, " || name || "!"
+end
+
+procedure main()
+    write(greet("Ada"))
+end

@@ -1,0 +1,12 @@
+# Represent 42 in binary, octal, and hexadecimal and verify all three match
+cap 0x0
+
+node $bin_val = ConstI64       i64x1  fg=1 pol=scalar proof=0 tok=pure const=0b101010
+node $oct_val = ConstI64       i64x1  fg=1 pol=scalar proof=0 tok=pure const=0o52
+node $hex_val = ConstI64       i64x1  fg=1 pol=scalar proof=0 tok=pure const=0x2A
+node $eq_bo   = CmpEq          maskx1 fg=1 pol=scalar proof=0 tok=pure a=$bin_val b=$oct_val
+node $eq_oh   = CmpEq          maskx1 fg=1 pol=scalar proof=0 tok=pure a=$oct_val b=$hex_val
+node $all_eq  = MaskAnd        maskx1 fg=1 pol=scalar proof=0 tok=pure a=$eq_bo b=$eq_oh
+node $value   = SelectZero     i64x1  fg=1 pol=scalar proof=0 tok=pure a=$all_eq b=$hex_val
+node $checked = AssertContract i64x1  fg=1 pol=scalar proof=0 tok=pure a=$value b=0
+output $checked

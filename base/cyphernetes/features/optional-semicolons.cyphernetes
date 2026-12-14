@@ -1,0 +1,13 @@
+// Semicolons are optional at line boundaries when ending a query statement.
+// sumPair(3, 4): left = 3 + 1 = 4, right = 4 + 1 = 5 -> left + right = 9
+// sumPair(0, 0): left = 0 + 1 = 1, right = 0 + 1 = 1 -> left + right = 2
+MATCH (left:ConfigMap {name: "sum-pair-left"})
+SET left.data.value = 4
+RETURN left.data.value AS left
+
+MATCH (right:ConfigMap {name: "sum-pair-right"})
+SET right.data.value = 5
+RETURN right.data.value AS right
+
+MATCH (term:ConfigMap {group: "sum-pair"})
+RETURN SUM{term.data.value} AS pairSum

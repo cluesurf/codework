@@ -1,0 +1,7 @@
+@function format-status($name, $unread-count) {
+  @return "Hello, #{$name} (#{$unread-count} unread)";
+}
+
+.inbox-banner::before {
+  content: format-status("Ada", 3);
+}

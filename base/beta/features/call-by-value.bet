@@ -1,0 +1,16 @@
+ORIGIN '~beta/basiclib/betaenv'
+-- program: descriptor --
+(#
+   addTenLocally:
+     (# amount: @integer;
+     enter amount
+     do amount + 10 -> amount;
+     exit amount
+     #);
+   price, updated: @integer;
+do
+   50 -> price;
+   price -> addTenLocally -> updated;
+   updated -> putint; ' ' -> put;
+   price -> putint; newline;
+#)

@@ -169,16 +169,14 @@ fn int sobel_worker(void* arg)
 	return 0;
 }
 
-alias StageFn = fn int(void* arg);
-
-fn void run_stage(StageFn func, StageTask* tasks, usz thread_count)
+fn void run_stage(ThreadFn func, StageTask* tasks, usz thread_count)
 {
 	if (thread_count <= 1)
 	{
 		func(&tasks[0]);
 		return;
 	}
-	Thread[] threads = mem::alloc_array(Thread, thread_count);
+	Thread[] threads = mem::alloc_array(Thread, (sz)thread_count);
 	defer mem::free(threads.ptr);
 	for (usz i = 0; i < thread_count; i++)
 	{
@@ -201,16 +199,16 @@ struct ImageStats
 fn ImageStats process_image(double* gray, usz in_w, usz in_h, usz out_w, usz out_h, usz workers, char* pixels)
 {
 	usz out_count = out_w * out_h;
-	double* resized = mem::alloc_array(double, out_count).ptr;
-	double* blurred = mem::alloc_array(double, out_count).ptr;
-	double* edges = mem::alloc_array(double, out_count).ptr;
+	double* resized = mem::alloc_array(double, (sz)out_count).ptr;
+	double* blurred = mem::alloc_array(double, (sz)out_count).ptr;
+	double* edges = mem::alloc_array(double, (sz)out_count).ptr;
 	defer mem::free(resized);
 	defer mem::free(blurred);
 	defer mem::free(edges);
 
 	usz thread_count = workers < out_h ? workers : out_h;
 	if (thread_count < 1) thread_count = 1;
-	StageTask* tasks = mem::new_array(StageTask, thread_count).ptr;
+	StageTask* tasks = mem::new_array(StageTask, (sz)thread_count).ptr;
 	defer mem::free(tasks);
 
 	usz rows_per_chunk = (out_h + thread_count - 1) / thread_count;

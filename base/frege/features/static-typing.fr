@@ -1,0 +1,9 @@
+module StaticTyping where
+
+lineTotal :: Int -> Int -> Int
+lineTotal unitPrice quantity = unitPrice * quantity
+
+-- Passing mismatched types such as `lineTotal "15" 3` fails static type checking.
+
+main :: IO ()
+main = println (lineTotal 15 3)

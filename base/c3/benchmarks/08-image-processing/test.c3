@@ -11,20 +11,20 @@ fn char[]? read_all_bytes(String path)
 	File fh = file::open(path, "rb")!;
 	defer (void)fh.close();
 
-	usz len = fh.seek(0, END)!;
-	fh.seek(0, SET)!;
-	if (len == 0)
+	long file_size = fh.size()!;
+	if (file_size <= 0)
 	{
 		char[] empty = {};
 		return empty;
 	}
-	char* buf = mem::alloc_array(char, len).ptr;
+	usz len = (usz)file_size;
+	char* buf = mem::alloc_array(char, (sz)len).ptr;
 	usz total = 0;
 	while (total < len)
 	{
-		usz n = fh.read(buf[total..len - 1])!;
-		if (n == 0) break;
-		total += n;
+		sz n = fh.read(buf[total..len - 1])!;
+		if (n <= 0) break;
+		total += (usz)n;
 	}
 	return buf[:total];
 }
@@ -78,7 +78,7 @@ fn int main(String[] args)
 		return 1;
 	}
 
-	double* gray = mem::alloc_array(double, in_count).ptr;
+	double* gray = mem::alloc_array(double, (sz)in_count).ptr;
 	for (usz i = 0; i < in_count; i++)
 	{
 		usz p = offset + i * 3;
@@ -88,7 +88,7 @@ fn int main(String[] args)
 	defer mem::free(gray);
 
 	usz out_count = out_w * out_h;
-	char* pixels = mem::alloc_array(char, out_count).ptr;
+	char* pixels = mem::alloc_array(char, (sz)out_count).ptr;
 	defer mem::free(pixels);
 
 	ImageStats stats = code::process_image(gray, in_w, in_h, out_w, out_h, workers, pixels);

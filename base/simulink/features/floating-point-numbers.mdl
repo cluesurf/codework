@@ -1,0 +1,28 @@
+# IEEE-754 double circleArea(2.5) = 19.634954084936208, plus Inf and NaN
+Model {
+  Name "floating_point_numbers"
+  ConfigurationSet {
+    Name "IEEE754"
+    SupportNonFinite "on"
+  }
+  System {
+    Name "floating_point_numbers"
+    Block { BlockType "Constant" Name "radius" Value "2.5" OutDataTypeStr "double" }
+    Block { BlockType "Math" Name "RadiusSquared" Operator "square" }
+    Block { BlockType "Gain" Name "ScalePi" Gain "3.141592653589793" OutDataTypeStr "double" }
+    Block { BlockType "Constant" Name "One" Value "1.0" OutDataTypeStr "double" }
+    Block { BlockType "Constant" Name "Zero" Value "0.0" OutDataTypeStr "double" }
+    Block { BlockType "Product" Name "DivInf" Inputs "*/" }
+    Block { BlockType "Product" Name "DivNaN" Inputs "*/" }
+    Block { BlockType "Outport" Name "circleArea" Port "1" }
+    Block { BlockType "Outport" Name "infinityOut" Port "2" }
+    Block { BlockType "Outport" Name "nanOut" Port "3" }
+    Line { SrcBlock "radius" SrcPort 1 DstBlock "RadiusSquared" DstPort 1 }
+    Line { SrcBlock "RadiusSquared" SrcPort 1 DstBlock "ScalePi" DstPort 1 }
+    Line { SrcBlock "ScalePi" SrcPort 1 DstBlock "circleArea" DstPort 1 }
+    Line { SrcBlock "One" SrcPort 1 DstBlock "DivInf" DstPort 1 }
+    Line { SrcBlock "Zero" SrcPort 1 Branch { DstBlock "DivInf" DstPort 2 } Branch { DstBlock "DivNaN" DstPort 1 } Branch { DstBlock "DivNaN" DstPort 2 } }
+    Line { SrcBlock "DivInf" SrcPort 1 DstBlock "infinityOut" DstPort 1 }
+    Line { SrcBlock "DivNaN" SrcPort 1 DstBlock "nanOut" DstPort 1 }
+  }
+}

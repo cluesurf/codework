@@ -1,0 +1,20 @@
+ORIGIN '~beta/basiclib/betaenv'
+-- program: descriptor --
+(#
+   displayName:
+     (# nickname, result: ^text;
+     enter nickname[]
+     do (if nickname[] = NONE then
+           'guest' -> result[];
+        else
+           nickname[] -> result[];
+        if);
+     exit result[]
+     #);
+   nickname: ^text;
+do
+   NONE -> nickname[];
+   nickname[] -> displayName -> putline;
+   'Ada' -> nickname[];
+   nickname[] -> displayName -> putline;
+#)

@@ -1,0 +1,11 @@
+* Build and compose first-class pattern values in ordinary variables
+        DIGITS = SPAN('0123456789')
+        PAIR = DIGITS 'x' DIGITS
+        'size 1920x1080' PAIR . FOUND                   :S(HIT1)F(MISS1)
+HIT1    OUTPUT = FOUND                                  :(TRY2)
+MISS1   OUTPUT = 'no match'
+TRY2    'size wide' PAIR . FOUND                        :S(HIT2)F(MISS2)
+HIT2    OUTPUT = FOUND                                  :(DONE)
+MISS2   OUTPUT = 'no match'
+DONE
+END

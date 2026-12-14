@@ -1,0 +1,26 @@
+# One-pole feedback DSP graph (+ ~ *(0.5)): impulse -> [1.0, 0.5, 0.25, 0.125]
+Model {
+  Name "onePole"
+  ConfigurationSet {
+    Name "DiscreteDSP"
+    Solver "FixedStepDiscrete"
+    FixedStep "1"
+  }
+  System {
+    Name "onePole"
+    Block { BlockType "Inport" Name "impulse" Port "1" SampleTime "1" }
+    Block { BlockType "Sum" Name "Combine" Inputs "++" }
+    Block { BlockType "UnitDelay" Name "DelayOne" InitialCondition "0.0" SampleTime "1" }
+    Block { BlockType "Gain" Name "FeedbackGain" Gain "0.5" }
+    Block { BlockType "Outport" Name "response" Port "1" }
+    Line { SrcBlock "impulse" SrcPort 1 DstBlock "Combine" DstPort 1 }
+    Line {
+      SrcBlock "Combine"
+      SrcPort 1
+      Branch { DstBlock "response" DstPort 1 }
+      Branch { DstBlock "DelayOne" DstPort 1 }
+    }
+    Line { SrcBlock "DelayOne" SrcPort 1 DstBlock "FeedbackGain" DstPort 1 }
+    Line { SrcBlock "FeedbackGain" SrcPort 1 DstBlock "Combine" DstPort 2 }
+  }
+}

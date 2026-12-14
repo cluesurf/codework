@@ -1,0 +1,16 @@
+* Tracing GC via COLLECT() preserves reachable chains and frees cycles
+        DATA('NODE(VAL,NEXT)')
+        TAIL = NODE('tail', '')
+        MIDDLE = NODE('middle', TAIL)
+        HEAD = NODE('head', MIDDLE)
+        TAIL = ''
+        MIDDLE = ''
+        ORPHAN_A = NODE('orphanA', '')
+        ORPHAN_B = NODE('orphanB', ORPHAN_A)
+        NEXT(ORPHAN_A) = ORPHAN_B
+        ORPHAN_A = ''
+        ORPHAN_B = ''
+        FREE_WORDS = COLLECT()
+        OUTPUT = VAL(NEXT(NEXT(HEAD)))
+        OUTPUT = 'free=' FREE_WORDS
+END

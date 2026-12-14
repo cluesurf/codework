@@ -1,0 +1,9 @@
+procedure unique_tag_count()
+    local tags
+    tags := set(["red", "blue", "red", "green"])
+    return *tags
+end
+
+procedure main()
+    write(unique_tag_count())
+end

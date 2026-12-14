@@ -1,0 +1,24 @@
+# Static non-GC buffer scheduling: sumSlice([2, 4, 6]) -> 12, then append 8 -> len 4
+Model {
+  Name "memory_safety"
+  ConfigurationSet {
+    Name "StaticMemory"
+    DynamicMemoryAllocation "off"
+    EnableMemcpy "on"
+  }
+  System {
+    Name "memory_safety"
+    Block { BlockType "Constant" Name "Values" Value "[2, 4, 6]" OutDataTypeStr "int32" }
+    Block { BlockType "Constant" Name "NextItem" Value "8" OutDataTypeStr "int32" }
+    Block { BlockType "Sum" Name "SumSlice" Inputs "+" CollapseMode "All dimensions" }
+    Block { BlockType "Concatenate" Name "AppendElement" NumInputs "2" Mode "Vector" }
+    Block { BlockType "Width" Name "UpdatedLength" }
+    Block { BlockType "Outport" Name "sliceSum" Port "1" }
+    Block { BlockType "Outport" Name "newLength" Port "2" }
+    Line { SrcBlock "Values" SrcPort 1 Branch { DstBlock "SumSlice" DstPort 1 } Branch { DstBlock "AppendElement" DstPort 1 } }
+    Line { SrcBlock "NextItem" SrcPort 1 DstBlock "AppendElement" DstPort 2 }
+    Line { SrcBlock "SumSlice" SrcPort 1 DstBlock "sliceSum" DstPort 1 }
+    Line { SrcBlock "AppendElement" SrcPort 1 DstBlock "UpdatedLength" DstPort 1 }
+    Line { SrcBlock "UpdatedLength" SrcPort 1 DstBlock "newLength" DstPort 1 }
+  }
+}

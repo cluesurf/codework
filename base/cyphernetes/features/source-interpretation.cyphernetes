@@ -1,0 +1,7 @@
+// Execute directly via the Cyphernetes interpreter with zero build artifacts:
+//   cyphernetes query -f source-interpretation.cyphernetes
+// Parses and interprets the source query in one step, emitting "Hello, Ada!".
+CREATE (greeting:ConfigMap {name: "hello-source", data: {message: "Hello, Ada!"}});
+
+MATCH (greeting:ConfigMap {name: "hello-source"})
+RETURN greeting.data.message AS output;

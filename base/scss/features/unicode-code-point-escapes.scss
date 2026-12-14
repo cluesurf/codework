@@ -1,0 +1,9 @@
+@use "sass:string";
+
+// CSS and SCSS escape any Unicode scalar (BMP or astral) with 1 to 6 hex digits.
+$badge: "\03bb\0020\1f680";
+
+.release-badge {
+  content: $badge;
+  --length: #{string.length($badge)};
+}

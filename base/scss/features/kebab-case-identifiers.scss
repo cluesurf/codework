@@ -1,0 +1,8 @@
+@function compute-net-total($gross-amount, $discount-amount) {
+  @return $gross-amount - $discount-amount;
+}
+
+.invoice-summary {
+  --discounted-total: #{compute-net-total(100, 15)};
+  --full-total: #{compute-net-total(40, 0)};
+}

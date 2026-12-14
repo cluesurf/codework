@@ -1,0 +1,13 @@
+* Jump unconditionally to a shared cleanup label via :(CLEANUP)
+        DEFINE('PROCESS(OK1,OK2)STATUS')                :(END_PROC)
+PROCESS EQ(OK1, 1)                                      :S(STEP2)
+        STATUS = 'err1'                                 :(CLEANUP)
+STEP2   EQ(OK2, 1)                                      :S(STEP_OK)
+        STATUS = 'err2'                                 :(CLEANUP)
+STEP_OK STATUS = 'ok'                                   :(CLEANUP)
+CLEANUP PROCESS = STATUS '+cleaned'                     :(RETURN)
+END_PROC
+        OUTPUT = PROCESS(1, 1)
+        OUTPUT = PROCESS(0, 1)
+        OUTPUT = PROCESS(1, 0)
+END

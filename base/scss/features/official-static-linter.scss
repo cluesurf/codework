@@ -1,0 +1,13 @@
+// Run the SCSS static linter: npx stylelint "**/*.scss" (stylelint-config-standard-scss)
+// Declaring an unused `$temporary: 5;` or writing `@if $flag == true` is flagged
+// and simplified directly to `@if $flag` with zero unused locals.
+@function is-ready($flag) {
+  @if $flag {
+    @return true;
+  }
+  @return false;
+}
+
+.status-indicator {
+  --ready: #{is-ready(true)};
+}

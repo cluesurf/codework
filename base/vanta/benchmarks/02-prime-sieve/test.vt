@@ -1,5 +1,5 @@
-import "./code.vt"
+import "./code.vt" as code
 
 let limit = if args.len() > 0 { int(args[0]) } else { 1000000 }
-let result = sieve_primes(limit)
+let result = code.sieve_primes(limit)
 print("${result.count} ${result.last_prime} ${result.total_sum}")

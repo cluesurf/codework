@@ -1,0 +1,13 @@
+define halvings (n)
+set [current v] to (n)
+set [steps v] to (0)
+repeat until <not <(current) > (1)>>
+  set [current v] to ([floor v] of ((current) / (2)))
+  change [steps v] by (1)
+end
+
+when green flag clicked
+halvings (16)
+say (steps) // 4
+halvings (1)
+say (steps) // 0

@@ -1,0 +1,8 @@
+// Build Cyphernetes as a single statically linked Go executable (zero shared libraries):
+//   CGO_ENABLED=0 go build -o ./cyphernetes ./cmd/cyphernetes
+//   ldd ./cyphernetes  -> not a dynamic executable
+//   ./cyphernetes query -f single-static-binary-distribution.cyphernetes -> "Hello, Ada!"
+CREATE (greeting:ConfigMap {name: "hello-ada", data: {message: "Hello, Ada!"}});
+
+MATCH (greeting:ConfigMap {name: "hello-ada"})
+RETURN greeting.data.message AS output;

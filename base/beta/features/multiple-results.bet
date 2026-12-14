@@ -1,0 +1,16 @@
+ORIGIN '~beta/basiclib/betaenv'
+-- program: descriptor --
+(#
+   divmod:
+     (# dividend, divisor, quotient, remainder: @integer;
+     enter (dividend, divisor)
+     do dividend div divisor -> quotient;
+        dividend mod divisor -> remainder;
+     exit (quotient, remainder)
+     #);
+   q, r: @integer;
+do
+   (17, 5) -> divmod -> (q, r);
+   q -> putint; ' ' -> put;
+   r -> putint; newline;
+#)

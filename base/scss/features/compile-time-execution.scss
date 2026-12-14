@@ -1,0 +1,14 @@
+@function factorial($number) {
+  $result: 1;
+  @for $index from 2 through $number {
+    $result: $result * $index;
+  }
+  @return $result;
+}
+
+// Evaluated during SCSS compilation so the emitted CSS embeds the constant 720 directly.
+$fact-6: factorial(6);
+
+.compile-time-table {
+  --fact-6: #{$fact-6};
+}

@@ -1,0 +1,9 @@
+* Define a named record type with DATA() and access fields by name
+        DATA('BOOK(TITLE,PAGES)')
+        DEFINE('FORMAT_BOOK(B)')                        :(END_FMT)
+FORMAT_BOOK
+        FORMAT_BOOK = TITLE(B) ' (' PAGES(B) ' pages)'  :(RETURN)
+END_FMT
+        SICP = BOOK('SICP', 657)
+        OUTPUT = FORMAT_BOOK(SICP)
+END

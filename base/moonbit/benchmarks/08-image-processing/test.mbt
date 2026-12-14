@@ -37,10 +37,19 @@ fn main {
 
   let input_path = args[1]
   let output_path = args[2]
-  let out_w = @strconv.parse_int(args[3]) catch { _ => abort("Invalid out_width") }
-  let out_h = @strconv.parse_int(args[4]) catch { _ => abort("Invalid out_height") }
+  let out_w = match parse_int_opt(args[3]) {
+    Some(v) => v
+    None => abort("Invalid out_width")
+  }
+  let out_h = match parse_int_opt(args[4]) {
+    Some(v) => v
+    None => abort("Invalid out_height")
+  }
   let _workers = if args.length() > 5 {
-    let w = @strconv.parse_int(args[5]) catch { _ => 1 }
+    let w = match parse_int_opt(args[5]) {
+      Some(v) => v
+      None => 1
+    }
     if w < 1 { 1 } else { w }
   } else {
     1

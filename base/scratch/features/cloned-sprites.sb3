@@ -1,0 +1,20 @@
+// Bullet sprite: speed and isClone are sprite-local (for this sprite only)
+when green flag clicked
+delete all of [cloneX v]
+set [isClone v] to (0)
+go to x: (0) y: (0)
+set [speed v] to (5)
+create clone of [myself v]
+set [speed v] to (10)
+create clone of [myself v]
+broadcast [tick v] and wait
+say (cloneX) // 5 10
+
+when I start as a clone
+set [isClone v] to (1)
+
+when I receive [tick v]
+if <(isClone) = (1)> then
+  change x by (speed)
+  add (x position) to [cloneX v]
+end

@@ -4,7 +4,7 @@ export fn sieve_primes(limit: i64) (u64, u64, u64) = {
 	};
 
 	const n: size = limit: size;
-	let is_prime: []u8 = alloc([1u8...], n + 1)!;
+	let is_prime: []u8 = alloc([1u8...], n + 1);
 	defer free(is_prime);
 
 	is_prime[0] = 0;

@@ -1,0 +1,28 @@
+ORIGIN '~beta/basiclib/betaenv'
+-- program: descriptor --
+(#
+   Graph:
+     (# Node:<
+          (# label:<
+               (# result: ^text;
+               do 'plain' -> result[];
+                  INNER;
+               exit result[]
+               #);
+          #);
+        makeNode:
+          (# created: ^Node;
+          do &Node[] -> created[];
+          exit created[]
+          #);
+     #);
+   ColoredGraph: Graph
+     (# Node::<
+          (# label::< (# do 'colored' -> result[] #) #);
+     #);
+   plain: @Graph;
+   colored: @ColoredGraph;
+do
+   (plain.makeNode).label -> putline;
+   (colored.makeNode).label -> putline;
+#)

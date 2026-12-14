@@ -1,0 +1,10 @@
+// RETURN acts as an explicit selection set, omitting unselected fields like budget and email.
+// Result: { departmentName: "Eng", memberName: "Ada" | "Cam" }
+CREATE (department:Department {name: "eng", spec: {id: 10, name: "Eng", budget: 500000}});
+CREATE (department)->(ada:Member {name: "ada", spec: {name: "Ada", email: "ada@example.com"}});
+CREATE (department)->(cam:Member {name: "cam", spec: {name: "Cam", email: "cam@example.com"}});
+
+MATCH (department:Department)->(member:Member)
+WHERE department.spec.id = 10
+RETURN department.spec.name AS departmentName,
+       member.spec.name AS memberName;

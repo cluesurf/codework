@@ -1,0 +1,13 @@
+* Parameters receive copies; updating AMOUNT leaves PRICE unchanged
+        DEFINE('ADD_TEN_LOCALLY(AMOUNT)')               :(END_ADD)
+ADD_TEN_LOCALLY
+        AMOUNT = AMOUNT + 10
+        ADD_TEN_LOCALLY = AMOUNT                        :(RETURN)
+END_ADD
+        PRICE = 50
+        RESULT = ADD_TEN_LOCALLY(PRICE)
+        OUTPUT = 'returned=' RESULT ' price=' PRICE
+        PRICE = 0
+        RESULT = ADD_TEN_LOCALLY(PRICE)
+        OUTPUT = 'returned=' RESULT ' price=' PRICE
+END

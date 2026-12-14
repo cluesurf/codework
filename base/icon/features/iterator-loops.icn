@@ -1,0 +1,12 @@
+procedure total_chars(words)
+    local total, word
+    total := 0
+    every word := !words do
+        total +:= *word
+    return total
+end
+
+procedure main()
+    write(total_chars(["ant", "bear", "cat"]))
+    write(total_chars([]))
+end

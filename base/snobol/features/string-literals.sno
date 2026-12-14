@@ -1,0 +1,8 @@
+* Single quotes embed double quotes; CHAR(10) appends a line feed
+        GREETING = 'Hello, "world"' CHAR(10)
+        GREETING '"world"' CHAR(10) RPOS(0)             :S(LIT_OK)F(LIT_BAD)
+LIT_OK  OUTPUT = 'length=' SIZE(GREETING)
+        OUTPUT = GREETING                               :(LIT_DONE)
+LIT_BAD OUTPUT = 'unexpected content'
+LIT_DONE
+END

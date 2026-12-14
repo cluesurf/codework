@@ -1,0 +1,12 @@
+@function sum-squares($start, $end) {
+  $total: 0;
+  @for $index from $start through $end {
+    $total: $total + ($index * $index);
+  }
+  @return $total;
+}
+
+.loop-demo {
+  --to-five: #{sum-squares(1, 5)};
+  --to-three: #{sum-squares(1, 3)};
+}

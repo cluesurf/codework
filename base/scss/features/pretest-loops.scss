@@ -1,0 +1,15 @@
+@use "sass:math";
+
+@function halvings($number) {
+  $steps: 0;
+  @while $number > 1 {
+    $number: math.floor(math.div($number, 2));
+    $steps: $steps + 1;
+  }
+  @return $steps;
+}
+
+.halvings-demo {
+  --sixteen: #{halvings(16)};
+  --one: #{halvings(1)};
+}

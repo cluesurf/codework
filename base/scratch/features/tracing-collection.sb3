@@ -1,0 +1,23 @@
+// Scratch VM runs on JavaScript tracing GC; deleted clones and unreferenced
+// sprite data are reclaimed automatically while active stage lists survive
+when green flag clicked
+delete all of [chain v]
+add [head] to [chain v]
+add [middle] to [chain v]
+add [tail] to [chain v]
+set [cloneRole v] to [orphanA]
+create clone of [myself v]
+set [cloneRole v] to [orphanB]
+create clone of [myself v]
+broadcast [releaseOrphans v] and wait
+say (item (3) of [chain v]) // tail survives
+
+when I start as a clone
+if <(cloneRole) = [orphanA]> then
+  set [peer v] to [orphanB]
+else
+  set [peer v] to [orphanA]
+end
+
+when I receive [releaseOrphans v]
+delete this clone

@@ -1,0 +1,20 @@
+procedure fibonacci()
+    local a, b, next_value
+    a := 0
+    b := 1
+    repeat {
+        suspend a
+        next_value := a + b
+        a := b
+        b := next_value
+    }
+end
+
+procedure main()
+    local collected, n
+    collected := []
+    every n := fibonacci() \ 6 do
+        put(collected, n)
+    every writes(!collected, " ")
+    write()
+end

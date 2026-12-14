@@ -72,8 +72,8 @@ fn char to_lower_ascii(char c)
 fn String percent_encode(String src)
 {
 	String hex = "0123456789ABCDEF";
-	usz cap = src.len * 3 + 1;
-	char* buf = mem::alloc_array(char, cap).ptr;
+	usz cap = (usz)src.len * 3 + 1;
+	char* buf = mem::alloc_array(char, (sz)cap).ptr;
 	usz out = 0;
 	for (usz i = 0; i < src.len; i++)
 	{
@@ -162,7 +162,7 @@ fn bool parse_hex_usz(char[] s, usz* out)
 {
 	usz start = 0;
 	while (start < s.len && (s[start] == ' ' || s[start] == '\t')) start++;
-	usz end = s.len;
+	usz end = (usz)s.len;
 	while (end > start && (s[end - 1] == ' ' || s[end - 1] == '\t')) end--;
 	if (end <= start) return false;
 
@@ -195,7 +195,7 @@ fn bool parse_hex_usz(char[] s, usz* out)
 
 fn bool decode_chunked(char[] raw, char[]* out_buf)
 {
-	char* decoded = mem::alloc_array(char, raw.len + 1).ptr;
+	char* decoded = mem::alloc_array(char, (sz)(raw.len + 1)).ptr;
 	usz dlen = 0;
 	usz pos = 0;
 	while (pos < raw.len)
@@ -322,15 +322,15 @@ fn void execute_job(Shared* shared, Job* job, JobResult* out)
 		CInt ready = poll(&pfd, 1, (CInt)rem);
 		if (ready <= 0) return;
 		if ((pfd.revents & (POLLERR_FLAG | POLLHUP_FLAG)) != 0) return;
-		usz? w_res = sock.write(req[sent..req.len - 1]);
+		sz? w_res = sock.write(req[sent..req.len - 1]);
 		if (catch err = w_res) return;
-		if (w_res == 0) return;
-		sent += w_res;
+		if (w_res <= 0) return;
+		sent += (usz)w_res;
 	}
 
 	usz resp_cap = 1024;
 	usz resp_len = 0;
-	char* resp = mem::alloc_array(char, resp_cap).ptr;
+	char* resp = mem::alloc_array(char, (sz)resp_cap).ptr;
 	defer mem::free(resp);
 
 	char[4096] chunk;
@@ -341,18 +341,18 @@ fn void execute_job(Shared* shared, Job* job, JobResult* out)
 		PollFd pfd = { raw_fd, POLLIN_FLAG, 0 };
 		CInt ready = poll(&pfd, 1, (CInt)rem);
 		if (ready <= 0) return;
-		usz? r_res = sock.read(chunk[..]);
+		sz? r_res = sock.read(chunk[..]);
 		if (catch err = r_res)
 		{
 			if (err == io::EOF) break;
 			return;
 		}
-		usz n = r_res;
-		if (n == 0) break;
+		if (r_res <= 0) break;
+		usz n = (usz)r_res;
 		if (resp_len + n > resp_cap)
 		{
 			while (resp_len + n > resp_cap) resp_cap *= 2;
-			char* next = mem::alloc_array(char, resp_cap).ptr;
+			char* next = mem::alloc_array(char, (sz)resp_cap).ptr;
 			for (usz k = 0; k < resp_len; k++) next[k] = resp[k];
 			mem::free(resp);
 			resp = next;
@@ -419,7 +419,7 @@ fn void execute_job(Shared* shared, Job* job, JobResult* out)
 
 	usz bstart = 0;
 	while (bstart < body.len && is_space(body[bstart])) bstart++;
-	usz bend = body.len;
+	usz bend = (usz)body.len;
 	while (bend > bstart && is_space(body[bend - 1])) bend--;
 	if (bend <= bstart) return;
 
@@ -452,7 +452,7 @@ fn int worker_main(void* arg)
 
 fn int compare_strings(String a, String b)
 {
-	usz min_len = a.len < b.len ? a.len : b.len;
+	usz min_len = (usz)(a.len < b.len ? a.len : b.len);
 	for (usz i = 0; i < min_len; i++)
 	{
 		if (a[i] < b[i]) return -1;
@@ -463,12 +463,12 @@ fn int compare_strings(String a, String b)
 	return 0;
 }
 
-fn void sort_results(JobResult[] arr, isz lo, isz hi)
+fn void sort_results(JobResult[] arr, sz lo, sz hi)
 {
 	if (lo >= hi) return;
 	JobResult pivot = arr[(usz)(lo + (hi - lo) / 2)];
-	isz i = lo - 1;
-	isz j = hi + 1;
+	sz i = lo - 1;
+	sz j = hi + 1;
 	while (true)
 	{
 		do { i++; } while (compare_strings(arr[(usz)i].id, pivot.id) < 0);
@@ -499,7 +499,7 @@ fn void parse_base_url(String base_url, Shared* shared)
 	{
 		start = 7;
 	}
-	usz slash = base_url.len;
+	usz slash = (usz)base_url.len;
 	for (usz i = start; i < base_url.len; i++)
 	{
 		if (base_url[i] == '/')
@@ -513,7 +513,7 @@ fn void parse_base_url(String base_url, Shared* shared)
 
 	if (slash < base_url.len)
 	{
-		usz path_end = base_url.len;
+		usz path_end = (usz)base_url.len;
 		while (path_end > slash && base_url[path_end - 1] == '/') path_end--;
 		shared.base_path = path_end > slash ? base_url[slash..path_end - 1] : "";
 	}
@@ -522,7 +522,7 @@ fn void parse_base_url(String base_url, Shared* shared)
 		shared.base_path = "";
 	}
 
-	usz colon = authority.len;
+	usz colon = (usz)authority.len;
 	if (authority.len > 0 && authority[0] == '[')
 	{
 		for (usz i = 1; i + 1 < authority.len; i++)
@@ -536,7 +536,7 @@ fn void parse_base_url(String base_url, Shared* shared)
 		}
 		if (colon == authority.len)
 		{
-			usz end = authority.len;
+			usz end = (usz)authority.len;
 			if (authority[end - 1] == ']') end--;
 			shared.host = end > 1 ? authority[1..end - 1] : "";
 			shared.port = 80;
@@ -545,7 +545,7 @@ fn void parse_base_url(String base_url, Shared* shared)
 	}
 	else
 	{
-		for (usz i = authority.len; i > 0; i--)
+		for (usz i = (usz)authority.len; i > 0; i--)
 		{
 			if (authority[i - 1] == ':')
 			{
@@ -587,7 +587,7 @@ fn void run_jobs(Shared* shared, Job* jobs, usz job_count, JobResult* results, u
 	defer shared.lock.destroy();
 
 	usz worker_count = concurrency < job_count ? concurrency : job_count;
-	Thread[] threads = mem::alloc_array(Thread, worker_count);
+	Thread[] threads = mem::alloc_array(Thread, (sz)worker_count);
 	defer mem::free(threads.ptr);
 
 	for (usz i = 0; i < worker_count; i++)
@@ -599,5 +599,5 @@ fn void run_jobs(Shared* shared, Job* jobs, usz job_count, JobResult* results, u
 		threads[i].join()!!;
 	}
 
-	sort_results(results[:job_count], 0, (isz)job_count - 1);
+	sort_results(results[:job_count], 0, (sz)job_count - 1);
 }

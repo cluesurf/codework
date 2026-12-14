@@ -1,0 +1,17 @@
+Literate Greeting
+
+In Bird-track Literate Curry, every executable line starts with a '>' marker
+and is separated from surrounding prose by blank lines.
+
+> module LiterateSource (greet, example) where
+>
+> greet :: String -> String
+> greet name = "Hello, " ++ name ++ "!"
+>
+> example :: String
+> example = greet "Ada"
+>
+> main :: IO ()
+> main = putStrLn example
+
+Evaluating example produces "Hello, Ada!".

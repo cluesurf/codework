@@ -42,7 +42,7 @@ fn int main(String[] args)
 
 	for (int depth = min_depth; depth <= effective_max; depth += 2)
 	{
-		ulong iterations = 1u64 << (ulong)(effective_max - depth + min_depth);
+		ulong iterations = 1UL << (ulong)(effective_max - depth + min_depth);
 		ulong total = code::run_depth(depth, iterations);
 		io::printfn("%d\t trees of depth %d\t check: %d", iterations, depth, total);
 	}

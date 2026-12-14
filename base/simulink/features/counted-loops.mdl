@@ -1,0 +1,25 @@
+# Bounded ForIterator subsystem accumulating sum of squares 1..5 = 55
+Model {
+  Name "sum_squares"
+  System {
+    Name "sum_squares"
+    Block {
+      BlockType "SubSystem"
+      Name "SumSquaresLoop"
+      System {
+        Name "SumSquaresLoop"
+        Block { BlockType "ForIterator" Name "Index" IterationSource "internal" IterationLimit "5" IndexMode "One-based" }
+        Block { BlockType "Product" Name "Square" Inputs "**" }
+        Block { BlockType "Sum" Name "Accumulate" Inputs "++" }
+        Block { BlockType "UnitDelay" Name "RunningTotal" InitialCondition "0" SampleTime "-1" }
+        Block { BlockType "Outport" Name "total" Port "1" }
+        Line { SrcBlock "Index" SrcPort 1 Branch { DstBlock "Square" DstPort 1 } Branch { DstBlock "Square" DstPort 2 } }
+        Line { SrcBlock "Square" SrcPort 1 DstBlock "Accumulate" DstPort 1 }
+        Line { SrcBlock "RunningTotal" SrcPort 1 DstBlock "Accumulate" DstPort 2 }
+        Line { SrcBlock "Accumulate" SrcPort 1 Branch { DstBlock "RunningTotal" DstPort 1 } Branch { DstBlock "total" DstPort 1 } }
+      }
+    }
+    Block { BlockType "Outport" Name "sumOut" Port "1" }
+    Line { SrcBlock "SumSquaresLoop" SrcPort 1 DstBlock "sumOut" DstPort 1 }
+  }
+}

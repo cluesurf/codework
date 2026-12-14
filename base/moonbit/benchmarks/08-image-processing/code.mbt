@@ -12,6 +12,35 @@ fn clamp_int(v : Int, lo : Int, hi : Int) -> Int {
   }
 }
 
+fn parse_int_opt(s : String) -> Int? {
+  let len = s.length()
+  if len == 0 {
+    return None
+  }
+  let mut i = 0
+  let mut neg = false
+  let first = s.code_unit_at(0).to_int()
+  if first == 45 {
+    neg = true
+    i = 1
+  } else if first == 43 {
+    i = 1
+  }
+  if i >= len {
+    return None
+  }
+  let mut val = 0
+  while i < len {
+    let c = s.code_unit_at(i).to_int()
+    if c < 48 || c > 57 {
+      return None
+    }
+    val = val * 10 + (c - 48)
+    i = i + 1
+  }
+  Some(if neg { -val } else { val })
+}
+
 pub fn parse_p6_header(raw : Bytes) -> (Int, Int, Int) {
   let len = raw.length()
   let mut i = 0
@@ -44,14 +73,17 @@ pub fn parse_p6_header(raw : Bytes) -> (Int, Int, Int) {
   if tokens.length() < 4 || tokens[0] != "P6" {
     abort("Invalid P6 PPM header")
   }
-  let width = @strconv.parse_int(tokens[1]) catch {
-    _ => abort("Invalid P6 width")
+  let width = match parse_int_opt(tokens[1]) {
+    Some(v) => v
+    None => abort("Invalid P6 width")
   }
-  let height = @strconv.parse_int(tokens[2]) catch {
-    _ => abort("Invalid P6 height")
+  let height = match parse_int_opt(tokens[2]) {
+    Some(v) => v
+    None => abort("Invalid P6 height")
   }
-  let maxval = @strconv.parse_int(tokens[3]) catch {
-    _ => abort("Invalid P6 maxval")
+  let maxval = match parse_int_opt(tokens[3]) {
+    Some(v) => v
+    None => abort("Invalid P6 maxval")
   }
   if maxval != 255 {
     abort("Unsupported maxval: \{maxval}")

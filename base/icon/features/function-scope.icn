@@ -1,0 +1,12 @@
+procedure pick_label(flag)
+    local label
+    if \flag then {
+        label := "ready"
+    }
+    return label
+end
+
+procedure main()
+    write(pick_label(1))
+    write(image(pick_label(&null)))
+end

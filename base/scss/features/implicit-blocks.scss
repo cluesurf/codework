@@ -1,0 +1,16 @@
+@use "sass:string";
+
+@mixin with-banner($title) {
+  $upper: string.to-upper-case($title);
+  .banner-#{$title} {
+    @content($upper);
+  }
+}
+
+@include with-banner("alert") using ($text) {
+  content: "[#{$text}!]";
+}
+
+@include with-banner("ok") using ($text) {
+  content: "[#{$text}]";
+}

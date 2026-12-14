@@ -1,58 +1,73 @@
-use Whim\Dict;
+use Whim\Comparison\Ordering;
 use Whim\Str;
 use Whim\Vec;
 
-/** Counts ASCII words case-insensitively and returns (top_entries, total_words, unique_words). */
-function count_words(string $content, int $top_n): (vec<(string, int)>, int, int) {
+final readonly class WordEntry {
+  public function __construct(
+    public string $word,
+    public int $count,
+  ) {}
+}
+
+final readonly class WordFrequencyResult {
+  public function __construct(
+    public vec<WordEntry> $top,
+    public int $total_words,
+    public int $unique_words,
+  ) {}
+}
+
+function count_words(string $content, int $top_n): WordFrequencyResult {
   $counts = dict[];
   $total_words = 0;
-  $current = '';
-  $len = length!($content);
+  $len = length!($content) as int;
   $i = 0;
 
   while ($i < $len) {
     $byte = Str\byte_at($content, $i);
-    if ($byte >= 65 && $byte <= 90) {
-      $current = $current . Str\from_byte($byte + 32);
-    } else if ($byte >= 97 && $byte <= 122) {
-      $current = $current . Str\from_byte($byte);
-    } else {
-      if ($current != '') {
-        $prev = Dict\get($counts, $current) ?? 0;
-        $counts[$current] = $prev + 1;
-        $total_words++;
-        $current = '';
+    if (!(($byte >= 65 && $byte <= 90) || ($byte >= 97 && $byte <= 122))) {
+      $i++;
+      continue;
+    }
+    $start = $i;
+    while ($i < $len) {
+      $b = Str\byte_at($content, $i);
+      if (($b >= 65 && $b <= 90) || ($b >= 97 && $b <= 122)) {
+        $i++;
+      } else {
+        break;
       }
     }
-    $i++;
-  }
-
-  if ($current != '') {
-    $prev = Dict\get($counts, $current) ?? 0;
-    $counts[$current] = $prev + 1;
+    $word = Str\lowercase(Str\slice($content, $start, ($i - $start) as uint));
+    if (contains_key!($counts, $word)) {
+      $counts[$word] = $counts[$word] + 1;
+    } else {
+      $counts[$word] = 1;
+    }
     $total_words++;
   }
 
   $entries = vec[];
   foreach ($counts as $word => $count) {
-    $entries[] = ($word, $count);
+    $entries[] = new WordEntry($word, $count);
   }
 
-  $sorted = Vec\sort_by::<(string, int)>($entries, function ((string, int) $a, (string, int) $b): int {
-    ($wa, $ca) = $a;
-    ($wb, $cb) = $b;
-    if ($ca != $cb) {
-      return $cb > $ca ? 1 : -1;
-    }
-    return Str\compare($wa, $wb);
-  });
+  $sorted = Vec\sort::<WordEntry>(
+    $entries,
+    fn(WordEntry $a, WordEntry $b): Ordering => (
+      $a->count != $b->count
+        ? Ordering::from($b->count <=> $a->count)
+        : Ordering::from($a->word <=> $b->word)
+    ),
+  );
 
+  $unique_words = length!($sorted) as int;
   $limit = $top_n;
   if ($limit < 0) {
     $limit = 0;
   }
-  if ($limit > length!($sorted)) {
-    $limit = length!($sorted);
+  if ($limit > $unique_words) {
+    $limit = $unique_words;
   }
 
   $top = vec[];
@@ -62,5 +77,5 @@ function count_words(string $content, int $top_n): (vec<(string, int)>, int, int
     $k++;
   }
 
-  return ($top, $total_words, length!($sorted));
+  return new WordFrequencyResult($top, $total_words, $unique_words);
 }

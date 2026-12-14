@@ -1,0 +1,25 @@
+ORIGIN '~beta/basiclib/betaenv'
+-- program: descriptor --
+(#
+   probeCount: @integer;
+   safeDivides:
+     (# divisor, dividend: @integer;
+        divides: @boolean;
+     enter (divisor, dividend)
+     do ((divisor <> 0) and ((dividend mod divisor) = 0)) -> divides;
+     exit divides
+     #);
+   probeSideEffect:
+     (#
+     do probeCount + 1 -> probeCount;
+     exit true
+     #);
+   divides, shortResult: @boolean;
+do
+   (0, 10) -> safeDivides -> divides;
+   (true or probeSideEffect) -> shortResult;
+   (if (not divides) and shortResult then
+      probeCount -> putint;
+      newline;
+   if);
+#)

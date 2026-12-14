@@ -1,0 +1,18 @@
+@use "sass:map";
+
+$scores: (
+  "ada": 95,
+  "lin": 88,
+  "sam": 91,
+);
+
+$scores: map.set($scores, "lin", 92);
+
+@function lookup-updated-score($name) {
+  @return map.get($scores, $name);
+}
+
+.scores-demo {
+  --lin: #{lookup-updated-score("lin")};
+  --ada: #{lookup-updated-score("ada")};
+}

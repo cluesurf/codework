@@ -1,0 +1,15 @@
+-- Start the Frege REPL and evaluate bindings interactively:
+--   java -jar frege-repl.jar
+--   frege> let x = 21
+--   frege> x * 2
+--   42
+module InteractiveRepl where
+
+x :: Int
+x = 21
+
+result :: Int
+result = x * 2
+
+main :: IO ()
+main = println result

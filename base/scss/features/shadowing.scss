@@ -1,0 +1,12 @@
+$value: "42";
+
+@function shadow-demo() {
+  $value: 42;
+  $value: $value * 2;
+  @return $value;
+}
+
+.shadow-demo {
+  --outer-string: #{$value};
+  --final-value: #{shadow-demo()};
+}

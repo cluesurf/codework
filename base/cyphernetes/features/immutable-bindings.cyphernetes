@@ -1,0 +1,16 @@
+// Immutable Kubernetes ConfigMaps and bound MATCH variables reject reassignment.
+// port = 8080, nextPort = 8081; attempting SET on an immutable entry errors.
+CREATE (server:ConfigMap {
+  name: "server-port",
+  immutable: true,
+  data: {
+    port: 8080,
+    nextPort: 8081
+  }
+});
+
+MATCH (server:ConfigMap {name: "server-port"})
+RETURN server.data.port AS port, server.data.nextPort AS nextPort;
+
+// Reassigning a frozen immutable ConfigMap fails at runtime via API validation:
+// MATCH (server:ConfigMap {name: "server-port"}) SET server.data.port = 9090;

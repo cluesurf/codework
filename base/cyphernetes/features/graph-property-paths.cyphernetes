@@ -1,0 +1,11 @@
+// Directed arrow chains traverse multi-hop management relationships across nodes.
+// (Ada -> Ben -> Cam -> Dee) yields [Ben, Cam, Dee] from Ada and [Dee] from Cam.
+CREATE (ada:Person {name: "Ada"})->(ben:Person {name: "Ben"})->(cam:Person {name: "Cam"})->(dee:Person {name: "Dee"});
+
+MATCH (ada:Person {name: "Ada"})->(direct:Person)->(second:Person)->(third:Person)
+RETURN direct.metadata.name AS levelOne,
+       second.metadata.name AS levelTwo,
+       third.metadata.name AS levelThree;
+
+MATCH (cam:Person {name: "Cam"})->(report:Person)
+RETURN report.metadata.name AS camReport;

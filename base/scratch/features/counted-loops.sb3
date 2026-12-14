@@ -1,0 +1,13 @@
+define sum_squares (start) (stop)
+set [total v] to (0)
+set [i v] to (start)
+repeat (((stop) - (start)) + (1))
+  change [total v] by ((i) * (i))
+  change [i v] by (1)
+end
+
+when green flag clicked
+sum_squares (1) (5)
+say (total) // 55
+sum_squares (1) (3)
+say (total) // 14

@@ -1,0 +1,23 @@
+module Exceptions where
+
+data InvalidInput = pure native java.lang.IllegalArgumentException where
+  pure native new :: String -> InvalidInput
+
+derive Exceptional InvalidInput
+
+parsePositive :: String -> IO Int
+parsePositive text =
+  case text.int of
+    Right n | n > 0 -> return n
+    _               -> throwST (InvalidInput.new ("expected positive integer: " ++ text))
+
+safePositive :: String -> IO Int
+safePositive text = parsePositive text `catch` handleInvalid
+  where
+    handleInvalid :: InvalidInput -> IO Int
+    handleInvalid _ = return 0
+
+main :: IO ()
+main = do
+  safePositive "12" >>= println
+  safePositive "-4" >>= println

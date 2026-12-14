@@ -1,0 +1,13 @@
+* Match arbitrarily nested parentheses with a self-referential *PAREN
+        PAREN = '(' ARBNO(NOTANY('()') | *PAREN) ')'
+        BALANCED = POS(0) PAREN RPOS(0)
+        DEFINE('IS_BALANCED(TEXT)')                     :(END_BAL)
+IS_BALANCED
+        TEXT BALANCED                                   :S(BAL_TRUE)
+        IS_BALANCED = 'false'                           :(RETURN)
+BAL_TRUE
+        IS_BALANCED = 'true'                            :(RETURN)
+END_BAL
+        OUTPUT = IS_BALANCED('(a(b(c)))')
+        OUTPUT = IS_BALANCED('(a(b)')
+END

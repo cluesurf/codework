@@ -1,0 +1,11 @@
+(module
+  (func (export "bitwiseDemo") (result i32 i32 i32 i32)
+    (local $maskA i32)
+    (local $maskB i32)
+    (local.set $maskA (i32.const 0x0C)) ;; 0b1100 (12)
+    (local.set $maskB (i32.const 0x0A)) ;; 0b1010 (10)
+    (i32.and (local.get $maskA) (local.get $maskB)) ;; 0b1000 (8)
+    (i32.or  (local.get $maskA) (local.get $maskB)) ;; 0b1110 (14)
+    (i32.xor (local.get $maskA) (local.get $maskB)) ;; 0b0110 (6)
+    (i32.and (i32.xor (local.get $maskA) (i32.const -1)) (i32.const 0x0F))) ;; 0b0011 (3)
+)

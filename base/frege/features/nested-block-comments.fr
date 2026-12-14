@@ -1,0 +1,11 @@
+module NestedBlockComments where
+
+activeValue :: Int
+activeValue =
+  {- Disabled fallback calculation:
+     {- Nested disabled expression: 100 + 200 -}
+     still inside the outer block comment -}
+  42
+
+main :: IO ()
+main = println activeValue

@@ -1,0 +1,10 @@
+# Compute lineTotal(15, 3) = 45 with explicit static i64x1 lane types on every node
+cap 0x0
+arena 0 len=2 lane=i64x1 mut=false align=64 ver=1
+
+node $unit_price = ArenaLoadI64   i64x1 fg=1 pol=scalar proof=0 tok=read(0,1) a=0 idx=0
+node $quantity   = ArenaLoadI64   i64x1 fg=1 pol=scalar proof=0 tok=read(0,1) a=0 idx=1
+# Passing a mismatched lane such as f64x1 into MulI64 fails single-pass static verification
+node $line_total = MulI64         i64x1 fg=1 pol=scalar proof=0 tok=pure a=$unit_price b=$quantity
+node $checked    = AssertContract i64x1 fg=1 pol=scalar proof=0 tok=pure a=$line_total b=0
+output $checked

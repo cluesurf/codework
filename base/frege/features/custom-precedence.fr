@@ -1,0 +1,12 @@
+module CustomPrecedence where
+
+-- Addition (+) has precedence 13 in Frege; binding +++ at 14 evaluates it first.
+infixl 14 +++
+
+(+++) :: Int -> Int -> Int
+a +++ b = a * b + 1
+
+main :: IO ()
+main = do
+  println (1 + 2 +++ 3)
+  println (2 +++ 3 + 1)

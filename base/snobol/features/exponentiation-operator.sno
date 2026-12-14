@@ -1,0 +1,10 @@
+* Right-associative ** and higher-precedence unary negation
+        RIGHT_ASSOC = 2 ** 3 ** 2
+        UNARY_FIRST = -2 ** 2
+        NEG_POWER = -(2 ** 2)
+        THREE_FOURTH = 3 ** 4
+        OUTPUT = '2 ** 3 ** 2 = ' RIGHT_ASSOC
+        OUTPUT = '-2 ** 2 = ' UNARY_FIRST
+        OUTPUT = '-(2 ** 2) = ' NEG_POWER
+        OUTPUT = '3 ** 4 = ' THREE_FOURTH
+END

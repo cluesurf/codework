@@ -1,0 +1,12 @@
+procedure is_allowed_role(role)
+    local allowed
+    allowed := set(["admin", "editor", "viewer"])
+    if member(allowed, role) then
+        return "true"
+    return "false"
+end
+
+procedure main()
+    write(is_allowed_role("editor"))
+    write(is_allowed_role("guest"))
+end

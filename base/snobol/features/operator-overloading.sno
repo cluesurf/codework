@@ -1,0 +1,16 @@
+* Overload binary + for VEC2 records with DATA() and OPSYN()
+        DATA('VEC2(X,Y)')
+        OPSYN('NUM_ADD', '+', 2)
+        DEFINE('VEC_ADD(A,B)SX,SY')                     :(END_VADD)
+VEC_ADD IDENT(DATATYPE(A), 'VEC2')                      :F(VADD_NUM)
+        IDENT(DATATYPE(B), 'VEC2')                      :F(VADD_NUM)
+        SX = NUM_ADD(X(A), X(B))
+        SY = NUM_ADD(Y(A), Y(B))
+        VEC_ADD = VEC2(SX, SY)                          :(RETURN)
+VADD_NUM
+        VEC_ADD = NUM_ADD(A, B)                         :(RETURN)
+END_VADD
+        OPSYN('+', 'VEC_ADD', 2)
+        SUM = VEC2(1, 2) + VEC2(3, 4)
+        OUTPUT = 'Vec2(' X(SUM) ', ' Y(SUM) ')'
+END

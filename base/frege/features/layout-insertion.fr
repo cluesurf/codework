@@ -1,0 +1,10 @@
+module LayoutInsertion where
+
+rectArea :: Int
+rectArea = width * height
+  where
+    width  = 4
+    height = 5
+
+main :: IO ()
+main = println rectArea

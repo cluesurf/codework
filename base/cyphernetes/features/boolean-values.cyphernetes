@@ -1,0 +1,18 @@
+// Booleans use first-class true and false literals with NOT, AND, and OR.
+// true AND NOT false -> true; false OR (3 > 5) -> false.
+CREATE (flags:ConfigMap {
+  name: "service-flags",
+  data: {
+    isReady: true,
+    hasError: false,
+    retries: 3
+  }
+});
+
+MATCH (flags:ConfigMap {name: "service-flags"})
+WHERE flags.data.isReady = true AND NOT (flags.data.hasError = true)
+RETURN flags.metadata.name AS name, flags.data.isReady AS healthy;
+
+MATCH (flags:ConfigMap {name: "service-flags"})
+WHERE flags.data.hasError = true OR flags.data.retries > 5
+RETURN flags.metadata.name AS failing;

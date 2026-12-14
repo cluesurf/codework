@@ -1,0 +1,10 @@
+// Sass treats hyphens and underscores as identical in variable, function, and mixin names.
+$user_id: 7;
+
+@function get_user_id() {
+  @return $user-id;
+}
+
+.profile-badge {
+  --user-id: #{get-user-id()};
+}

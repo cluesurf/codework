@@ -14,6 +14,35 @@ fn split_lines(text : String) -> Array[String] {
   out
 }
 
+fn parse_int_opt(s : String) -> Int? {
+  let len = s.length()
+  if len == 0 {
+    return None
+  }
+  let mut i = 0
+  let mut neg = false
+  let first = s.code_unit_at(0).to_int()
+  if first == 45 {
+    neg = true
+    i = 1
+  } else if first == 43 {
+    i = 1
+  }
+  if i >= len {
+    return None
+  }
+  let mut val = 0
+  while i < len {
+    let c = s.code_unit_at(i).to_int()
+    if c < 48 || c > 57 {
+      return None
+    }
+    val = val * 10 + (c - 48)
+    i = i + 1
+  }
+  Some(if neg { -val } else { val })
+}
+
 async fn main {
   let args = @env.args()
   if args.length() < 4 {
@@ -22,7 +51,10 @@ async fn main {
 
   let base_url = strip_trailing_slash(args[1])
   let jobs_path = args[2]
-  let raw_conc = @strconv.parse_int(args[3]) catch { _ => 4 }
+  let raw_conc = match parse_int_opt(args[3]) {
+    Some(v) => v
+    None => 4
+  }
   let concurrency = if raw_conc < 1 { 1 } else { raw_conc }
 
   let content = @fs.read_file_to_string(path=jobs_path) catch {
@@ -38,7 +70,10 @@ async fn main {
     }
     let parts = split_fields(line)
     if parts.length() >= 2 {
-      let timeout_ms = @strconv.parse_int(parts[1]) catch { _ => continue }
+      let timeout_ms = match parse_int_opt(parts[1]) {
+        Some(v) => v
+        None => continue
+      }
       jobs.push({ id: parts[0], timeout_ms })
     }
   }

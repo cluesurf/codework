@@ -1,0 +1,16 @@
+// Map literals initialize nested key-value objects inline for direct field lookup.
+// ports = {http: 80, https: 443, ssh: 22} -> ports.https = 443, ports.ssh = 22.
+CREATE (registry:ConfigMap {
+  name: "port-registry",
+  data: {
+    ports: {
+      http: 80,
+      https: 443,
+      ssh: 22
+    }
+  }
+});
+
+MATCH (registry:ConfigMap {name: "port-registry"})
+RETURN registry.data.ports.https AS httpsPort,
+       registry.data.ports.ssh AS sshPort;

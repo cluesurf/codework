@@ -1,0 +1,17 @@
+* Propagate failure with :(FRETURN) and catch it in the caller
+        DEFINE('PARSE_POSITIVE(TEXT)VAL')               :(END_PP)
+PARSE_POSITIVE
+        INTEGER(TEXT)                                   :F(PP_ERR)
+        VAL = +TEXT
+        GT(VAL, 0)                                      :F(PP_ERR)
+        PARSE_POSITIVE = VAL                            :(RETURN)
+PP_ERR  LAST_ERROR = 'non-positive input: ' TEXT        :(FRETURN)
+END_PP
+        DEFINE('SAFE_POSITIVE(TEXT)')                   :(END_SP)
+SAFE_POSITIVE
+        SAFE_POSITIVE = PARSE_POSITIVE(TEXT)            :S(RETURN)
+        SAFE_POSITIVE = 0                               :(RETURN)
+END_SP
+        OUTPUT = SAFE_POSITIVE('12')
+        OUTPUT = SAFE_POSITIVE('-4')
+END

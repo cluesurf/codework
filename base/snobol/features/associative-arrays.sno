@@ -1,0 +1,9 @@
+* Built-in TABLE() associative array keyed by strings
+        SCORES = TABLE()
+        SCORES<'ada'> = 95
+        SCORES<'lin'> = 88
+        SCORES<'sam'> = 91
+        SCORES<'lin'> = 92
+        OUTPUT = 'lin=' SCORES<'lin'>
+        OUTPUT = 'ada=' SCORES<'ada'>
+END

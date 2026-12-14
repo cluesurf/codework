@@ -1,0 +1,12 @@
+# Bounds-checked load from 3-element array [10, 20, 30] at index 2 -> 30
+cap 0x0
+arena 0 len=3 lane=i64x1 mut=false align=64 ver=1
+
+node $len       = ConstI64       i64x1  fg=1 pol=scalar proof=0 tok=pure const=3
+node $index     = ConstI64       i64x1  fg=1 pol=scalar proof=0 tok=pure const=2
+node $in_bounds = CmpLt          maskx1 fg=1 pol=scalar proof=0 tok=pure a=$index b=$len
+node $checked_i = AssertBounds   i64x1  fg=1 pol=scalar proof=1 tok=pure a=$index b=$in_bounds
+# Indexing with 5 fails AssertBounds cleanly instead of reading past arena 0
+node $value     = ArenaLoadI64   i64x1  fg=1 pol=scalar proof=1 tok=read(0,1) a=0 idx=$checked_i
+node $checked   = AssertContract i64x1  fg=1 pol=scalar proof=0 tok=pure a=$value b=0
+output $checked

@@ -1,0 +1,18 @@
+procedure divides(a, b)
+    return if b % a = 0 then "true" else "false"
+end
+
+procedure divider_for(dividend)
+    local divisor
+    divisor := @&source
+    repeat divisor := divides(divisor, dividend) @ &source
+end
+
+procedure main()
+    local check
+    # Icon uses built-in infix operators (%, =, ?, @); @ applies a co-expression in infix form
+    check := create divider_for(12)
+    @check
+    write(3 @ check)
+    write(5 @ check)
+end

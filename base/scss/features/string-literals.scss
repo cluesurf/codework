@@ -1,0 +1,9 @@
+@use "sass:string";
+
+// CSS and SCSS strings escape double quotes with \" and line feeds with \a.
+$greeting: "Hello, \"world\"\a";
+
+.greeting-banner {
+  content: $greeting;
+  --length: #{string.length($greeting)};
+}

@@ -1,0 +1,7 @@
+procedure main()
+    write(2 ^ 3 ^ 2)
+    write(3 ^ 4)
+    # Prefix negation binds tighter than ^ in Icon: (-2) ^ 2 = 4
+    write(-2 ^ 2)
+    write(-(2 ^ 2))
+end

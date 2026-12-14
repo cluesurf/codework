@@ -1,0 +1,14 @@
+$base: 10;
+
+@function add-base($value) {
+  @return $value + $base;
+}
+
+@function call-with-local-base() {
+  $base: 100;
+  @return add-base(5);
+}
+
+.lexical-demo {
+  --result: #{call-with-local-base()};
+}

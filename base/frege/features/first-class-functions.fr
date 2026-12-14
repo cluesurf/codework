@@ -1,0 +1,14 @@
+module FirstClassFunctions where
+
+addOne :: Int -> Int
+addOne x = x + 1
+
+square :: Int -> Int
+square x = x * x
+
+applyAll :: [a -> a] -> a -> a
+applyAll [] value        = value
+applyAll (fn:rest) value = applyAll rest (fn value)
+
+main :: IO ()
+main = println (applyAll [addOne, square] 3)

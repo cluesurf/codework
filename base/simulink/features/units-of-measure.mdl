@@ -1,0 +1,18 @@
+# Compile-time physical unit propagation: 100.0 m / 10.0 s = 10.0 m/s
+Model {
+  Name "units_of_measure"
+  ConfigurationSet {
+    Name "UnitChecking"
+    UnitConsistencyCheck "error"
+  }
+  System {
+    Name "units_of_measure"
+    Block { BlockType "Constant" Name "distance" Value "100.0" OutDataTypeStr "double" Unit "m" }
+    Block { BlockType "Constant" Name "elapsed" Value "10.0" OutDataTypeStr "double" Unit "s" }
+    Block { BlockType "Product" Name "ComputeSpeed" Inputs "*/" }
+    Block { BlockType "Outport" Name "speed" Port "1" OutDataTypeStr "double" Unit "m/s" }
+    Line { SrcBlock "distance" SrcPort 1 DstBlock "ComputeSpeed" DstPort 1 }
+    Line { SrcBlock "elapsed" SrcPort 1 DstBlock "ComputeSpeed" DstPort 2 }
+    Line { SrcBlock "ComputeSpeed" SrcPort 1 DstBlock "speed" DstPort 1 }
+  }
+}

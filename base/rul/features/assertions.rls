@@ -1,0 +1,12 @@
+# Compute positiveRatio(10, 2) = 5 while asserting denominator > 0 before dividing
+cap 0x0
+
+node $numerator   = ConstI64       i64x1  fg=1 pol=scalar proof=0 tok=pure const=10
+node $denominator = ConstI64       i64x1  fg=1 pol=scalar proof=0 tok=pure const=2
+node $zero        = ConstI64       i64x1  fg=1 pol=scalar proof=0 tok=pure const=0
+node $is_pos      = CmpGt          maskx1 fg=1 pol=scalar proof=0 tok=pure a=$denominator b=$zero
+node $safe_den    = AssertContract i64x1  fg=1 pol=scalar proof=1 tok=pure a=$denominator b=$is_pos
+# If denominator <= 0, AssertContract traps before DivI64 runs (and Div traps on 0)
+node $quotient    = DivI64         i64x1  fg=1 pol=scalar proof=1 tok=pure a=$numerator b=$safe_den
+node $checked     = AssertContract i64x1  fg=1 pol=scalar proof=0 tok=pure a=$quotient b=0
+output $checked

@@ -1,0 +1,10 @@
+procedure swap(a, b)
+    a :=: b
+    return [a, b]
+end
+
+procedure main()
+    local pair
+    pair := swap(1, 2)
+    write(pair[1], ", ", pair[2])
+end

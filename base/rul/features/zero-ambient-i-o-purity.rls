@@ -1,0 +1,13 @@
+# Pure normalize_name(" Ada ") -> "ada" under cap 0x0 with zero ambient clock, file, or env I/O
+cap 0x0
+arena 0 len=5 lane=u8x64 mut=false align=64 ver=1
+arena 1 len=5 lane=u8x64 mut=true  align=64 ver=1
+
+node $raw      = ArenaInput     u8x64   fg=1 pol=simd   proof=0 tok=read(0,1) a=0 b=0
+node $alpha    = AsciiAlphaMask maskx64 fg=1 pol=simd   proof=0 tok=pure a=$raw b=0
+node $lowered  = AsciiToLower   u8x64   fg=1 pol=simd   proof=0 tok=consume(1,1->2) a=$raw mask=$alpha
+node $norm_out = ArenaInput     u8x64   fg=2 pol=simd   proof=0 tok=read(1,2) a=1 b=0
+node $norm_len = ReduceCount    i64x1   fg=2 pol=simd   proof=0 tok=pure a=$norm_out b=0
+# Clock, filesystem, and env primitives are unavailable at compile time when cap is 0x0
+node $checked  = AssertContract i64x1   fg=2 pol=scalar proof=0 tok=pure a=$norm_len b=0
+output $checked

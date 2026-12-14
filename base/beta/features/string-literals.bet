@@ -1,0 +1,13 @@
+ORIGIN '~beta/basiclib/betaenv'
+-- program: descriptor --
+(#
+   greeting: @text;
+   endsWithNewline: @boolean;
+do
+   'Hello, \"world\"\n' -> greeting;
+   greeting[] -> puttext;
+   greeting.length -> putint;
+   newline;
+   ((greeting.length -> greeting.inxGet) = ascii.newline) -> endsWithNewline;
+   (if endsWithNewline then 'lf' -> putline if);
+#)

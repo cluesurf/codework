@@ -1,0 +1,10 @@
+-- Sibling modules JsonParser and TomlParser each export `parse :: String -> String`.
+module ImportAliases where
+
+import JsonParser (parse as parseJson)
+import TomlParser (parse as parseToml)
+
+main :: IO ()
+main = do
+  println (parseJson "{}")
+  println (parseToml "a = 1")

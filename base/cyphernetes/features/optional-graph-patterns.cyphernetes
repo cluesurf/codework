@@ -1,0 +1,8 @@
+// Projecting nullable properties preserves matched nodes when optional attributes are absent.
+// Returns (Ada, "ada@example.com") and (Ben, NULL) without dropping Ben.
+CREATE (ada:Person {name: "Ada", spec: {email: "ada@example.com"}});
+CREATE (ben:Person {name: "Ben", spec: {email: NULL}});
+
+MATCH (person:Person)
+RETURN person.metadata.name AS person,
+       person.spec.email AS email;

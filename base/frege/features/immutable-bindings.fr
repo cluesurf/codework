@@ -1,0 +1,13 @@
+module ImmutableBindings where
+
+port :: Int
+port = 8080
+
+nextPort :: Int
+nextPort = port + 1
+
+-- Reassigning `port = 9090` in the same scope is rejected at compile time
+-- because all pure bindings in Frege are immutable.
+
+main :: IO ()
+main = println (port, nextPort)

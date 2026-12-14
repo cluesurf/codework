@@ -1,0 +1,23 @@
+ORIGIN '~beta/basiclib/betaenv'
+-- program: descriptor --
+(#
+   classifySign:
+     (# n: @integer;
+        label: ^text;
+     enter n
+     do (if n > 0 then
+           'positive' -> label[];
+        else
+           (if n < 0 then
+              'negative' -> label[];
+           else
+              'zero' -> label[];
+           if);
+        if);
+     exit label[]
+     #);
+do
+   5 -> classifySign -> putline;
+   -2 -> classifySign -> putline;
+   0 -> classifySign -> putline;
+#)

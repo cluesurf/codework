@@ -1,0 +1,11 @@
+// Graph relationship patterns perform declarative inner joins across resource kinds.
+// Joins people [(1,"Ada",10), (2,"Ben",20), (3,"Cam",10)] with departments [(10,"Eng"), (20,"Ops")].
+CREATE (engineering:Department {name: "department-10", spec: {id: 10, name: "Eng"}});
+CREATE (operations:Department {name: "department-20", spec: {id: 20, name: "Ops"}});
+CREATE (ada:Person {name: "person-1", spec: {id: 1, name: "Ada", departmentId: 10}})->(engineering);
+CREATE (ben:Person {name: "person-2", spec: {id: 2, name: "Ben", departmentId: 20}})->(operations);
+CREATE (cam:Person {name: "person-3", spec: {id: 3, name: "Cam", departmentId: 10}})->(engineering);
+
+MATCH (person:Person)->(department:Department)
+WHERE person.spec.departmentId = department.spec.id
+RETURN person.spec.name AS personName, department.spec.name AS departmentName;

@@ -1,0 +1,15 @@
+// Numbers use IEEE-754 float64 precision in JSON properties and predicates.
+// circleArea(2.5) = 3.141592653589793 * 2.5 * 2.5 -> 19.634954084936208
+// In Go float64 runtime: 1.0 / 0.0 -> +Inf, and NaN != NaN is true.
+CREATE (circle:ConfigMap {
+  name: "circle-measurement",
+  data: {
+    pi: 3.141592653589793,
+    radius: 2.5,
+    area: 19.634954084936208
+  }
+});
+
+MATCH (circle:ConfigMap {name: "circle-measurement"})
+WHERE circle.data.radius = 2.5 AND circle.data.area > 19.63
+RETURN circle.data.radius AS radius, circle.data.area AS area;

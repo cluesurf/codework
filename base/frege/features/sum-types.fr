@@ -1,0 +1,14 @@
+module SumTypes where
+
+data Shape
+  = Circle Double
+  | Rectangle Double Double
+
+area :: Shape -> Double
+area (Circle radius)          = Math.pi * radius * radius
+area (Rectangle width height) = width * height
+
+main :: IO ()
+main = do
+  println (area (Circle 2.0))
+  println (area (Rectangle 3.0 4.0))

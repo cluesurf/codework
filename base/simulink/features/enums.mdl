@@ -1,0 +1,25 @@
+# Enumerated TrafficLight signal cycling Red -> Green -> Yellow -> Red
+Model {
+  Name "nextLight"
+  System {
+    Name "nextLight"
+    Block { BlockType "Inport" Name "light" Port "1" OutDataTypeStr "Enum: TrafficLight" }
+    Block { BlockType "Constant" Name "ToGreen" Value "TrafficLight.Green" OutDataTypeStr "Enum: TrafficLight" }
+    Block { BlockType "Constant" Name "ToYellow" Value "TrafficLight.Yellow" OutDataTypeStr "Enum: TrafficLight" }
+    Block { BlockType "Constant" Name "ToRed" Value "TrafficLight.Red" OutDataTypeStr "Enum: TrafficLight" }
+    Block {
+      BlockType "MultiPortSwitch"
+      Name "CycleLight"
+      Inputs "3"
+      DataPortOrder "Specify indices"
+      DataPortIndices "{TrafficLight.Red, TrafficLight.Green, TrafficLight.Yellow}"
+      OutDataTypeStr "Enum: TrafficLight"
+    }
+    Block { BlockType "Outport" Name "next" Port "1" OutDataTypeStr "Enum: TrafficLight" }
+    Line { SrcBlock "light" SrcPort 1 DstBlock "CycleLight" DstPort 1 }
+    Line { SrcBlock "ToGreen" SrcPort 1 DstBlock "CycleLight" DstPort 2 }
+    Line { SrcBlock "ToYellow" SrcPort 1 DstBlock "CycleLight" DstPort 3 }
+    Line { SrcBlock "ToRed" SrcPort 1 DstBlock "CycleLight" DstPort 4 }
+    Line { SrcBlock "CycleLight" SrcPort 1 DstBlock "next" DstPort 1 }
+  }
+}

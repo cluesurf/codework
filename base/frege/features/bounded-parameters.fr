@@ -1,0 +1,13 @@
+module BoundedParameters where
+
+data Token = Token
+
+largest :: Ord a => a -> a -> a
+largest first second = if first >= second then first else second
+
+-- Calling `largest Token Token` fails at compile time because Token has no Ord instance.
+
+main :: IO ()
+main = do
+  println (largest 7 12)
+  println (largest "apple" "pear")

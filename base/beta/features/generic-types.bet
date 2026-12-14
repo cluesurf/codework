@@ -1,0 +1,28 @@
+ORIGIN '~beta/basiclib/betaenv'
+-- program: descriptor --
+(#
+   (* BETA models generic type parameters via virtual pattern attributes *)
+   FirstOrDefault:
+     (# T:< object;
+        items: [0] ^T;
+        fallback, result: ^T;
+     enter (items, fallback[])
+     do (if items.range > 0 then items[1][] -> result[] else fallback[] -> result[] if);
+     exit result[]
+     #);
+   IntBox: (# value: @integer enter value exit value #);
+   IntFirst: FirstOrDefault (# T::< IntBox #);
+   TextFirst: FirstOrDefault (# T::< text #);
+   nums: [2] ^IntBox;
+   empty: [0] ^text;
+   n1, n2, zero, firstNum: ^IntBox;
+   firstText: ^text;
+do
+   &IntBox[] -> n1[]; 10 -> n1; &IntBox[] -> n2[]; 20 -> n2;
+   &IntBox[] -> zero[]; 0 -> zero;
+   n1[] -> nums[1][]; n2[] -> nums[2][];
+   (nums, zero[]) -> IntFirst -> firstNum[];
+   (empty, 'none') -> TextFirst -> firstText[];
+   firstNum -> putint; newline;
+   firstText[] -> putline;
+#)

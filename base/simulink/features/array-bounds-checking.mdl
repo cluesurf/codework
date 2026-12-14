@@ -1,0 +1,25 @@
+# Bounds-checked selector on [10, 20, 30]: index 2 -> 30, index 5 -> bounds error
+Model {
+  Name "array_bounds_checking"
+  ConfigurationSet {
+    Name "BoundsSafety"
+    ArrayBoundsChecking "error"
+  }
+  System {
+    Name "array_bounds_checking"
+    Block { BlockType "Constant" Name "nums" Value "[10, 20, 30]" OutDataTypeStr "int32" }
+    Block { BlockType "Inport" Name "index" Port "1" OutDataTypeStr "int32" }
+    Block {
+      BlockType "Selector"
+      Name "readAt"
+      NumberOfDimensions "1"
+      IndexMode "Zero-based"
+      IndexOptions "Index vector (port)"
+      InputPortWidth "3"
+    }
+    Block { BlockType "Outport" Name "element" Port "1" OutDataTypeStr "int32" }
+    Line { SrcBlock "nums" SrcPort 1 DstBlock "readAt" DstPort 1 }
+    Line { SrcBlock "index" SrcPort 1 DstBlock "readAt" DstPort 2 }
+    Line { SrcBlock "readAt" SrcPort 1 DstBlock "element" DstPort 1 }
+  }
+}

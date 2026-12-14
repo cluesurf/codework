@@ -1,0 +1,12 @@
+procedure main()
+    local stream, first, second, third
+    stream := create (10 to 30 by 10)
+    first := @stream
+    write("first=", first)
+    second := @stream
+    write("second=", second)
+    third := @stream
+    write("third=", third)
+    if not @stream then
+        write("exhausted")
+end

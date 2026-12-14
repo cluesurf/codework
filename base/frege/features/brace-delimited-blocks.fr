@@ -1,0 +1,18 @@
+module BraceDelimitedBlocks where
+
+clamp :: Int -> Int -> Int -> Int
+clamp value low high = let {
+  tooLow = value < low;
+  tooHigh = value > high
+} in case (tooLow, tooHigh) of {
+  (true, _) -> low;
+  (_, true) -> high;
+  _         -> value
+}
+
+main :: IO ()
+main = do {
+  println (clamp 15 0 10);
+  println (clamp (-3) 0 10);
+  println (clamp 7 0 10)
+}

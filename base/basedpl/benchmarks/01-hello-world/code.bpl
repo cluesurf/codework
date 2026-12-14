@@ -1,3 +1,3 @@
 ⍝ 01-hello-world in BasedPL
 
-Greeting ← { "Hello, world!" }
+greeting ← { "Hello, world!" }

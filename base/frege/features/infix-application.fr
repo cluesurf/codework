@@ -1,0 +1,9 @@
+module InfixApplication where
+
+divides :: Int -> Int -> Bool
+divides a b = b `mod` a == 0
+
+main :: IO ()
+main = do
+  println (3 `divides` 12)
+  println (5 `divides` 12)

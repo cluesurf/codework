@@ -1,0 +1,15 @@
+# CacheLineCounter stored in an explicitly 64-byte aligned arena
+cap 0x0
+arena 0 len=1 lane=i64x1 mut=true align=64 ver=1
+
+node $align_req = ConstI64       i64x1  fg=1 pol=scalar proof=0 tok=pure const=64
+node $mask_63   = ConstI64       i64x1  fg=1 pol=scalar proof=0 tok=pure const=63
+node $zero      = ConstI64       i64x1  fg=1 pol=scalar proof=0 tok=pure const=0
+node $base_addr = ArenaAlignOf   i64x1  fg=1 pol=scalar proof=0 tok=read(0,1) a=0 b=0
+node $rem       = BitAnd         i64x1  fg=1 pol=scalar proof=0 tok=pure a=$base_addr b=$mask_63
+node $aligned   = CmpEq          maskx1 fg=1 pol=scalar proof=0 tok=pure a=$rem b=$zero
+node $one       = ConstI64       i64x1  fg=1 pol=scalar proof=0 tok=pure const=1
+node $stored    = ArenaStoreI64  i64x1  fg=1 pol=scalar proof=0 tok=consume(0,1->2) a=0 idx=0 val=$one
+node $verified  = SelectZero     i64x1  fg=1 pol=scalar proof=0 tok=pure a=$aligned b=$align_req
+node $checked   = AssertContract i64x1  fg=1 pol=scalar proof=0 tok=pure a=$verified b=0
+output $checked

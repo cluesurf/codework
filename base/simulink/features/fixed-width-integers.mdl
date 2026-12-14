@@ -1,0 +1,22 @@
+# Exact fixed-width integer signals: int8 (1 B), uint16 (2 B), int64 (8 B)
+Model {
+  Name "fixed_width_integers"
+  ConfigurationSet {
+    Name "HardwareWordSizes"
+    ProdBitPerChar 8
+    ProdBitPerShort 16
+    ProdBitPerLongLong 64
+  }
+  System {
+    Name "fixed_width_integers"
+    Block { BlockType "Constant" Name "small" Value "127" OutDataTypeStr "int8" }
+    Block { BlockType "Constant" Name "port" Value "65535" OutDataTypeStr "uint16" }
+    Block { BlockType "Constant" Name "counter" Value "1000000000000" OutDataTypeStr "int64" }
+    Block { BlockType "Outport" Name "smallOut" Port "1" OutDataTypeStr "int8" }
+    Block { BlockType "Outport" Name "portOut" Port "2" OutDataTypeStr "uint16" }
+    Block { BlockType "Outport" Name "counterOut" Port "3" OutDataTypeStr "int64" }
+    Line { SrcBlock "small" SrcPort 1 DstBlock "smallOut" DstPort 1 }
+    Line { SrcBlock "port" SrcPort 1 DstBlock "portOut" DstPort 1 }
+    Line { SrcBlock "counter" SrcPort 1 DstBlock "counterOut" DstPort 1 }
+  }
+}

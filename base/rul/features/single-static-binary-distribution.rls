@@ -1,0 +1,12 @@
+# `rul build --static hello.rls -o hello` emits a direct-syscall static ELF64 binary (0 shared libs)
+cap 0x2
+# Arena 0 holds "Hello, Ada!\n"; `ldd ./hello` reports not a dynamic executable
+arena 0 len=12 lane=u8x64 mut=false align=64 ver=1
+
+node $msg      = ArenaInput     u8x64  fg=1 pol=scalar proof=0 tok=read(0,1) a=0 b=0
+node $expected = ConstI64       i64x1  fg=1 pol=scalar proof=0 tok=pure const=12
+node $written  = StdoutWrite    i64x1  fg=1 pol=scalar proof=1 tok=io(0x2) a=$msg len=$expected
+node $flushed  = CmpGe          maskx1 fg=1 pol=scalar proof=0 tok=pure a=$written b=$expected
+node $status   = SelectZero     i64x1  fg=1 pol=scalar proof=0 tok=pure a=$flushed b=$written
+node $checked  = AssertContract i64x1  fg=1 pol=scalar proof=0 tok=pure a=$status b=0
+output $checked

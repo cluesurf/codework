@@ -1,0 +1,10 @@
+define dynamicSequence
+delete all of [results v]
+set [slot v] to (10)
+add ((slot) + (5)) to [results v]
+set [slot v] to [ten]
+add (length of (slot)) to [results v]
+
+when green flag clicked
+dynamicSequence
+say (results) // 15 3

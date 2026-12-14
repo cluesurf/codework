@@ -1,0 +1,9 @@
+procedure main()
+    local left_shifted, arithmetic_right, logical_right
+    left_shifted := ishift(3, 2)
+    arithmetic_right := ishift(-16, -2)
+    logical_right := ishift(iand(-16, 16rFFFFFFFF), -2)
+    write(left_shifted)
+    write(arithmetic_right)
+    write(logical_right)
+end

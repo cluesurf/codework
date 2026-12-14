@@ -1,0 +1,18 @@
+@layer reset, theme;
+
+$reset-color: red;
+$theme-color: blue;
+
+@layer reset {
+  #card {
+    .title {
+      color: $reset-color;
+    }
+  }
+}
+
+@layer theme {
+  .title {
+    color: $theme-color;
+  }
+}

@@ -1,0 +1,11 @@
+/// Doubles a numeric value using SassDoc annotations.
+///
+/// @param {Number} $number - The input value to double.
+/// @return {Number} Twice the input value.
+@function double($number) {
+  @return $number * 2;
+}
+
+.doc-demo {
+  --doubled: #{double(6)};
+}

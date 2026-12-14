@@ -1,0 +1,12 @@
+# Read element from 3-element array [10, 20, 30] under deterministic bounds contract trapping
+cap 0x0
+arena 0 len=3 lane=i64x1 mut=false align=64 ver=1
+
+node $len       = ConstI64       i64x1  fg=1 pol=scalar proof=0 tok=pure const=3
+node $index     = ConstI64       i64x1  fg=1 pol=scalar proof=0 tok=pure const=1
+node $in_bounds = CmpLt          maskx1 fg=1 pol=scalar proof=0 tok=pure a=$index b=$len
+node $valid_idx = AssertBounds   i64x1  fg=1 pol=scalar proof=1 tok=pure a=$index b=$in_bounds
+# Out-of-bounds index 5 trips AssertBounds deterministically instead of reading invalid memory
+node $elem      = ArenaLoadI64   i64x1  fg=1 pol=scalar proof=1 tok=read(0,1) a=0 idx=$valid_idx
+node $checked   = AssertContract i64x1  fg=1 pol=scalar proof=0 tok=pure a=$elem b=0
+output $checked

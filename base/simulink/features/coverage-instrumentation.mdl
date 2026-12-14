@@ -1,0 +1,22 @@
+# Simulink Coverage decision tracking on classify(n) hitting only the positive branch
+Model {
+  Name "classify_coverage"
+  ConfigurationSet {
+    Name "CoverageConfig"
+    CovEnable "on"
+    CovMetricSettings "dc"
+    CovSaveName "covdata"
+  }
+  System {
+    Name "classify_coverage"
+    Block { BlockType "Constant" Name "TestPositive" Value "5" OutDataTypeStr "int32" }
+    Block { BlockType "StringConstant" Name "PositiveBranch" String "positive" }
+    Block { BlockType "StringConstant" Name "NegativeBranch" String "negative" }
+    Block { BlockType "Switch" Name "classify" Criteria "u2 > Threshold" Threshold "0" }
+    Block { BlockType "Outport" Name "label" Port "1" }
+    Line { SrcBlock "PositiveBranch" SrcPort 1 DstBlock "classify" DstPort 1 }
+    Line { SrcBlock "TestPositive" SrcPort 1 DstBlock "classify" DstPort 2 }
+    Line { SrcBlock "NegativeBranch" SrcPort 1 DstBlock "classify" DstPort 3 }
+    Line { SrcBlock "classify" SrcPort 1 DstBlock "label" DstPort 1 }
+  }
+}

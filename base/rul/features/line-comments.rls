@@ -1,0 +1,10 @@
+# Double an integer input loaded from an immutable arena
+cap 0x0
+arena 0 len=1 lane=i64x1 mut=false align=64 ver=1
+
+# Load n (for example 6 or -3) and multiply by 2
+node $n       = ArenaLoadI64   i64x1 fg=1 pol=scalar proof=0 tok=read(0,1) a=0 idx=0
+node $factor  = ConstI64       i64x1 fg=1 pol=scalar proof=0 tok=pure const=2
+node $doubled = MulI64         i64x1 fg=1 pol=scalar proof=0 tok=pure a=$n b=$factor
+node $checked = AssertContract i64x1 fg=1 pol=scalar proof=0 tok=pure a=$doubled b=0
+output $checked # returns 2 * n (12 for 6, -6 for -3)

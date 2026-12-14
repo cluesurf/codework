@@ -1,0 +1,12 @@
+module CharacterLiterals where
+
+letter :: Char
+letter = 'A'
+
+omega :: Char
+omega = 'Ω'
+
+main :: IO ()
+main = do
+  println (ord letter)
+  println (ord omega)

@@ -1,0 +1,15 @@
+* Binary REAL arithmetic and division-by-zero handling via &ERRLIMIT
+        DEFINE('CIRCLE_AREA(RADIUS)')                   :(END_AREA)
+CIRCLE_AREA
+        CIRCLE_AREA = 3.141592653589793 * RADIUS * RADIUS :(RETURN)
+END_AREA
+        OUTPUT = CIRCLE_AREA(2.5)
+        &ERRLIMIT = 2
+        INF_RES = 1.0 / 0.0                             :S(GOT_INF)F(NO_INF)
+GOT_INF OUTPUT = '1.0 / 0.0 = ' INF_RES                 :(TRY_NAN)
+NO_INF  OUTPUT = '1.0 / 0.0 -> ' &ERRTEXT
+TRY_NAN NAN_RES = 0.0 / 0.0                             :S(GOT_NAN)F(NO_NAN)
+GOT_NAN OUTPUT = '0.0 / 0.0 = ' NAN_RES                 :(DONE)
+NO_NAN  OUTPUT = '0.0 / 0.0 -> ' &ERRTEXT
+DONE
+END

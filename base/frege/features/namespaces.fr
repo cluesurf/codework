@@ -1,0 +1,15 @@
+module Namespaces where
+
+-- Each data declaration in Frege creates its own qualified namespace.
+data Csv = Csv where
+  format :: [String] -> String
+  format fields = joined "," fields
+
+data Tsv = Tsv where
+  format :: [String] -> String
+  format fields = joined "\t" fields
+
+main :: IO ()
+main = do
+  println (Csv.format ["a", "b"])
+  println (Tsv.format ["a", "b"])

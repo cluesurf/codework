@@ -16,10 +16,12 @@
     "--version"
   ],
   "buildCommand": [
-    "xu",
-    "build",
-    "{source}",
-    "-o",
+    "sh",
+    "-c",
+    "mkdir -p \"$2/project\" && cp -R \"$1/.\" \"$2/project/\" && cd \"$2/project\" && xu build test.xu -o \"$3\"",
+    "sh",
+    "{benchmarkDirectory}",
+    "{buildDirectory}",
     "{artifact}"
   ],
   "runCommand": [

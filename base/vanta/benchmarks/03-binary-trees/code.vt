@@ -1,22 +1,36 @@
-// 03-binary-trees in Vanta (algebraic enum + exhaustive match + zero-GC ownership)
+// 03-binary-trees in Vanta
 
-enum Tree {
-    Leaf,
-    Node(Tree, Tree),
+struct TreeNode {
+    left: int,
+    right: int,
 }
 
-fn make_tree(depth: int) -> Tree {
+fn build_node(nodes: &mut list<TreeNode>, depth: int) -> int {
     if depth <= 0 {
-        return .Leaf
+        let idx = nodes.len()
+        nodes.push(TreeNode(left: -1, right: -1))
+        return idx
     }
-    .Node(make_tree(depth - 1), make_tree(depth - 1))
+    let left_idx = build_node(nodes, depth - 1)
+    let right_idx = build_node(nodes, depth - 1)
+    let idx = nodes.len()
+    nodes.push(TreeNode(left: left_idx, right: right_idx))
+    return idx
 }
 
-fn check_tree(tree: &Tree) -> int {
-    match tree {
-        .Leaf => 1,
-        .Node(left, right) => 1 + check_tree(left) + check_tree(right),
+fn check_node(nodes: &list<TreeNode>, idx: int) -> int {
+    let left_idx = nodes[idx].left
+    let right_idx = nodes[idx].right
+    if left_idx < 0 {
+        return 1
     }
+    return 1 + check_node(nodes, left_idx) + check_node(nodes, right_idx)
+}
+
+fn make_and_check(depth: int) -> int {
+    let mut nodes: list<TreeNode> = []
+    let root = build_node(&mut nodes, depth)
+    return check_node(&nodes, root)
 }
 
 fn run_binary_trees(requested_depth: int) -> list<string> {
@@ -29,25 +43,24 @@ fn run_binary_trees(requested_depth: int) -> list<string> {
     let stretch_depth = effective_maximum + 1
 
     let mut lines: list<string> = []
-    let stretch_tree = make_tree(stretch_depth)
-    let stretch_check = check_tree(&stretch_tree)
+    let stretch_check = make_and_check(stretch_depth)
     lines.push("stretch tree of depth ${stretch_depth}\t check: ${stretch_check}")
 
-    let long_lived_tree = make_tree(effective_maximum)
+    let mut long_nodes: list<TreeNode> = []
+    let long_root = build_node(&mut long_nodes, effective_maximum)
 
     let mut depth = minimum_depth
     while depth <= effective_maximum {
         let iterations = 1 << (effective_maximum - depth + minimum_depth)
         let mut total = 0
         for _ in 0..iterations {
-            let current = make_tree(depth)
-            total += check_tree(&current)
+            total += make_and_check(depth)
         }
         lines.push("${iterations}\t trees of depth ${depth}\t check: ${total}")
         depth += 2
     }
 
-    let long_check = check_tree(&long_lived_tree)
+    let long_check = check_node(&long_nodes, long_root)
     lines.push("long lived tree of depth ${effective_maximum}\t check: ${long_check}")
-    lines
+    return lines
 }

@@ -1,3 +1,2 @@
-•import "code.bpl"
-
-•out (Greeting 0ₓ)
+code ← •load "./code.bpl"
+_ ← "-" •nput ((code.greeting 0ₓ) , (•ucs 10ₓ))

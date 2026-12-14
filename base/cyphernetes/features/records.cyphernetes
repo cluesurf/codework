@@ -1,0 +1,15 @@
+// Structured resource nodes act as named-field records with dot-path access.
+// Book { title: "SICP", pages: 657 } -> "SICP (657 pages)"
+CREATE (book:Book {
+  name: "sicp",
+  spec: {
+    title: "SICP",
+    pages: 657,
+    summary: "SICP (657 pages)"
+  }
+});
+
+MATCH (book:Book {name: "sicp"})
+RETURN book.spec.title AS title,
+       book.spec.pages AS pages,
+       book.spec.summary AS summary;

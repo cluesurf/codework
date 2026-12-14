@@ -1,0 +1,13 @@
+module ArbitraryPrecisionIntegers where
+
+twoTo100 :: Integer
+twoTo100 = Integer.pow 2n 100
+
+factorial :: Integer -> Integer
+factorial 0n = 1n
+factorial n  = n * factorial (n - 1n)
+
+main :: IO ()
+main = do
+  println twoTo100
+  println (factorial 30n)

@@ -1,0 +1,8 @@
+// Expose only min and max from a module, omitting abs from the forwarded public API.
+@forward "sass:math" show min, max;
+@use "sass:math";
+
+.selective-demo {
+  --smallest: #{math.min(3, 7)};
+  --largest: #{math.max(3, 7)};
+}

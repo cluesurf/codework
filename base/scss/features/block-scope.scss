@@ -1,0 +1,15 @@
+$total: 10;
+
+@function read-inner-total() {
+  $total: 25;
+  @return $total;
+}
+
+@function block-scope-demo() {
+  $inner-total: read-inner-total();
+  @return ($inner-total, $total);
+}
+
+.scope-demo {
+  --pair: #{block-scope-demo()};
+}

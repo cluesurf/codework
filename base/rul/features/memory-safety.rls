@@ -1,0 +1,13 @@
+# Shared read borrow sums [2, 4, 6] = 12, then exclusive consume appends 8 at index 3 without GC
+cap 0x0
+arena 0 len=4 lane=i64x1 mut=true align=64 ver=1
+
+node $slice   = ArenaSlice     i64x1 fg=1 pol=simd   proof=1 tok=read(0,1) a=0 offset=0 len=3
+node $sum     = ReduceSum      i64x1 fg=1 pol=simd   proof=0 tok=pure a=$slice b=0
+# Read borrow at ver=1 ends above; exclusive write advances arena 0 to ver=2 safely
+node $eight   = ConstI64       i64x1 fg=2 pol=scalar proof=0 tok=pure const=8
+node $pushed  = ArenaStoreI64  i64x1 fg=2 pol=scalar proof=1 tok=consume(0,1->2) a=0 idx=3 val=$eight
+node $len_now = ArenaLen       i64x1 fg=2 pol=scalar proof=0 tok=read(0,2) a=0 b=0
+node $total   = AddI64         i64x1 fg=2 pol=scalar proof=0 tok=pure a=$sum b=$len_now
+node $checked = AssertContract i64x1 fg=2 pol=scalar proof=0 tok=pure a=$total b=0
+output $checked

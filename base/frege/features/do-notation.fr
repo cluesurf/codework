@@ -1,0 +1,18 @@
+module DoNotation where
+
+parseInt :: String -> Maybe Int
+parseInt text =
+  case text.int of
+    Right n -> Just n
+    Left _  -> Nothing
+
+addParsed :: String -> String -> Maybe Int
+addParsed left right = do
+  x <- parseInt left
+  y <- parseInt right
+  return (x + y)
+
+main :: IO ()
+main = do
+  println (addParsed "12" "30")
+  println (addParsed "12" "bad")

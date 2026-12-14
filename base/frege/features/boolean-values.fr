@@ -1,0 +1,15 @@
+module BooleanValues where
+
+isReady :: Bool
+isReady = true
+
+hasError :: Bool
+hasError = false
+
+-- Integers such as `1` cannot be used where `Bool` is expected; `if 1 then "yes" else "no"` is a type error.
+
+main :: IO ()
+main = do
+  println (isReady && not hasError)
+  println (not isReady || hasError)
+  println (false || (3 > 5))

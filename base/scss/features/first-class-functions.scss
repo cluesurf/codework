@@ -1,0 +1,26 @@
+@use "sass:meta";
+
+@function add-one($value) {
+  @return $value + 1;
+}
+
+@function square($value) {
+  @return $value * $value;
+}
+
+@function apply-all($functions, $value) {
+  $current: $value;
+  @each $operation in $functions {
+    $current: meta.call($operation, $current);
+  }
+  @return $current;
+}
+
+$pipeline: (
+  meta.get-function("add-one"),
+  meta.get-function("square"),
+);
+
+.pipeline-demo {
+  --result: #{apply-all($pipeline, 3)};
+}

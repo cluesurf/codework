@@ -1,0 +1,16 @@
+# Rul has no null literal; optional city lookup uses an explicit mask and non-null arena fallback
+cap 0x0
+# Arena 0: 3-byte code ("BKY" = 0x424B59); Arena 1: "Berkeley" (len 8); Arena 2: "unknown" (len 7)
+arena 0 len=1 lane=i64x1 mut=false align=64 ver=1
+arena 1 len=8 lane=u8x64 mut=false align=64 ver=1
+arena 2 len=7 lane=u8x64 mut=false align=64 ver=1
+
+node $code     = ArenaLoadI64   i64x1  fg=1 pol=scalar proof=0 tok=read(0,1) a=0 idx=0
+node $bky_code = ConstI64       i64x1  fg=1 pol=scalar proof=0 tok=pure const=0x424B59
+node $found    = CmpEq          maskx1 fg=1 pol=scalar proof=0 tok=pure a=$code b=$bky_code
+node $city_len = ArenaLen       i64x1  fg=1 pol=scalar proof=0 tok=read(1,1) a=1 b=0
+node $fallback = ArenaLen       i64x1  fg=1 pol=scalar proof=0 tok=read(2,1) a=2 b=0
+# Select picks "Berkeley" (len 8) when $found is true or "unknown" (len 7) when absent
+node $resolved = Select         i64x1  fg=1 pol=scalar proof=0 tok=pure mask=$found a=$city_len b=$fallback
+node $checked  = AssertContract i64x1  fg=1 pol=scalar proof=0 tok=pure a=$resolved b=0
+output $checked

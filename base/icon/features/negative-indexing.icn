@@ -1,0 +1,9 @@
+procedure tail_pair(items)
+    return [items[-1], items[-2]]
+end
+
+procedure main()
+    local pair
+    pair := tail_pair([10, 20, 30, 40, 50])
+    write(pair[1], ", ", pair[2])
+end

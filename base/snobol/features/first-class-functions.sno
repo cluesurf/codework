@@ -1,0 +1,20 @@
+* Store function names in an ARRAY and invoke them dynamically via APPLY()
+        DEFINE('ADD_ONE(X)')                            :(END_ADD1)
+ADD_ONE ADD_ONE = X + 1                                 :(RETURN)
+END_ADD1
+        DEFINE('SQUARE(X)')                             :(END_SQ)
+SQUARE  SQUARE = X * X                                  :(RETURN)
+END_SQ
+        DEFINE('APPLY_ALL(FUNCS,COUNT,VAL)I')           :(END_APP)
+APPLY_ALL
+        I = 1
+AA_LOOP GT(I, COUNT)                                    :S(AA_DONE)
+        VAL = APPLY(FUNCS<I>, VAL)
+        I = I + 1                                       :(AA_LOOP)
+AA_DONE APPLY_ALL = VAL                                 :(RETURN)
+END_APP
+        OPS = ARRAY(2)
+        OPS<1> = 'ADD_ONE'
+        OPS<2> = 'SQUARE'
+        OUTPUT = APPLY_ALL(OPS, 2, 3)
+END

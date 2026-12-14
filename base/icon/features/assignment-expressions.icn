@@ -1,0 +1,13 @@
+procedure count_long_words(words)
+    local total, word, length
+    total := 0
+    every word := !words do
+        if (length := *word) > 3 then
+            total +:= 1
+    return total
+end
+
+procedure main()
+    write(count_long_words(["cat", "apple", "dog", "banana"]))
+    write(count_long_words(["a", "to", "be"]))
+end

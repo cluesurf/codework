@@ -1,0 +1,24 @@
+ORIGIN '~beta/basiclib/betaenv'
+-- program: descriptor --
+(#
+   IntOp: (# x, result: @integer enter x do INNER exit result #);
+   addOne: IntOp (# do x + 1 -> result #);
+   square: IntOp (# do x * x -> result #);
+   applyAll:
+     (# ops: [0] ##IntOp;
+        value: @integer;
+        step: ##IntOp;
+     enter (ops, value)
+     do (for i: ops.range repeat
+           ops[i]## -> step##;
+           value -> step -> value;
+        for);
+     exit value
+     #);
+   pipeline: [2] ##IntOp;
+do
+   addOne## -> pipeline[1]##;
+   square## -> pipeline[2]##;
+   (pipeline, 3) -> applyAll -> putint;
+   newline;
+#)

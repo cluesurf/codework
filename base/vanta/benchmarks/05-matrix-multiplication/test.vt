@@ -1,17 +1,24 @@
-import "./code.vt"
+import "io"
+import "./code.vt" as code
 
-let content = fs.read_text(args[0])
-let tokens = content.split_whitespace()
+let content = io.read_file(args[0])
+let tokens = code.split_whitespace(content)
 let size = int(tokens[0])
 let cell_count = size * size
 
-let matrix_a = [float(tokens[1 + i]) for i in 0..cell_count]
-let matrix_b = [float(tokens[1 + cell_count + i]) for i in 0..cell_count]
-let summary = multiply_matrices(size, &matrix_a, &matrix_b)
+let mut matrix_a: list<float> = []
+for i in 0..cell_count {
+    matrix_a.push(float(tokens[1 + i]))
+}
+let mut matrix_b: list<float> = []
+for i in 0..cell_count {
+    matrix_b.push(float(tokens[1 + cell_count + i]))
+}
+let summary = code.multiply_matrices(size, &matrix_a, &matrix_b)
 
 print("size ${summary.size}")
-print("trace ${format_fixed(summary.trace, 6)}")
-print("sum ${format_fixed(summary.total_sum, 6)}")
+print("trace ${code.format_fixed6(summary.trace)}")
+print("sum ${code.format_fixed6(summary.total_sum)}")
 print(
-    "corners ${format_fixed(summary.corner_first, 6)} ${format_fixed(summary.corner_middle, 6)} ${format_fixed(summary.corner_last, 6)}"
+    "corners ${code.format_fixed6(summary.corner_first)} ${code.format_fixed6(summary.corner_middle)} ${code.format_fixed6(summary.corner_last)}"
 )

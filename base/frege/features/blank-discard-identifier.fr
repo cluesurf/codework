@@ -1,0 +1,9 @@
+module BlankDiscardIdentifier where
+
+secondValue :: (a, b) -> b
+secondValue (_, second) = second
+
+main :: IO ()
+main = do
+  println (secondValue (10, 42))
+  println (secondValue ("skip", "keep"))

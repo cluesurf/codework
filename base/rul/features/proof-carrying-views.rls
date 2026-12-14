@@ -1,0 +1,15 @@
+# Swap a=3 (arena 0) and b=9 (arena 1) using linear versioned views and erased proof indices
+cap 0x0
+arena 0 len=1 lane=i64x1 mut=true align=64 ver=1
+arena 1 len=1 lane=i64x1 mut=true align=64 ver=1
+
+node $a_old   = ArenaLoadI64   i64x1 fg=1 pol=scalar proof=1 tok=read(0,1) a=0 idx=0
+node $b_old   = ArenaLoadI64   i64x1 fg=1 pol=scalar proof=2 tok=read(1,1) a=1 idx=0
+# Consume both linear views (1->2) to write swapped values with zero runtime proof overhead
+node $write_a = ArenaStoreI64  i64x1 fg=2 pol=scalar proof=1 tok=consume(0,1->2) a=0 idx=0 val=$b_old
+node $write_b = ArenaStoreI64  i64x1 fg=2 pol=scalar proof=2 tok=consume(1,1->2) a=1 idx=0 val=$a_old
+node $a_new   = ArenaLoadI64   i64x1 fg=3 pol=scalar proof=1 tok=read(0,2) a=0 idx=0
+node $b_new   = ArenaLoadI64   i64x1 fg=3 pol=scalar proof=2 tok=read(1,2) a=1 idx=0
+node $diff    = SubI64         i64x1 fg=3 pol=scalar proof=0 tok=pure a=$a_new b=$b_new
+node $checked = AssertContract i64x1 fg=3 pol=scalar proof=0 tok=pure a=$diff b=0
+output $checked

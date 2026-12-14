@@ -1,0 +1,20 @@
+# Embedded Coder source-to-source transpilation of greet(name) into readable C
+Model {
+  Name "greet_transpile"
+  ConfigurationSet {
+    Name "TranspileToC"
+    SystemTargetFile "ert.tlc"
+    TargetLang "C"
+    GenCodeOnly "on"
+    GenerateComments "on"
+    GenerateReport "on"
+  }
+  System {
+    Name "greet_transpile"
+    Block { BlockType "Inport" Name "name" Port "1" OutDataTypeStr "string" }
+    Block { BlockType "ComposeString" Name "FormatGreeting" Format "Hello, %s!" }
+    Block { BlockType "Outport" Name "greeting" Port "1" OutDataTypeStr "string" }
+    Line { SrcBlock "name" SrcPort 1 DstBlock "FormatGreeting" DstPort 1 }
+    Line { SrcBlock "FormatGreeting" SrcPort 1 DstBlock "greeting" DstPort 1 }
+  }
+}

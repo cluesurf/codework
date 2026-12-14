@@ -1,0 +1,17 @@
+// Cyphernetes structures queries as keyword-delimited clause blocks
+// (MATCH, WHERE, SET, RETURN) rather than braces or significant indentation.
+// classifySign(5) -> "positive", classifySign(-2) -> "negative", classifySign(0) -> "zero"
+MATCH (sample:ConfigMap {app: "classify-sign"})
+WHERE sample.data.value > 0
+SET sample.data.sign = "positive"
+RETURN sample.data.value AS input, sample.data.sign AS sign;
+
+MATCH (sample:ConfigMap {app: "classify-sign"})
+WHERE sample.data.value < 0
+SET sample.data.sign = "negative"
+RETURN sample.data.value AS input, sample.data.sign AS sign;
+
+MATCH (sample:ConfigMap {app: "classify-sign"})
+WHERE sample.data.value = 0
+SET sample.data.sign = "zero"
+RETURN sample.data.value AS input, sample.data.sign AS sign;

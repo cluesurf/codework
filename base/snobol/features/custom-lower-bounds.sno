@@ -1,0 +1,13 @@
+* ARRAY('-2:2') creates a fixed array indexed directly from -2 to 2
+        DEFINE('SUM_EXTREMES()TEMPS')                   :(END_SUM)
+SUM_EXTREMES
+        TEMPS = ARRAY('-2:2')
+        TEMPS<-2> = -10
+        TEMPS<-1> = -5
+        TEMPS<0> = 0
+        TEMPS<1> = 5
+        TEMPS<2> = 10
+        SUM_EXTREMES = TEMPS<-2> + TEMPS<2>             :(RETURN)
+END_SUM
+        OUTPUT = SUM_EXTREMES()
+END

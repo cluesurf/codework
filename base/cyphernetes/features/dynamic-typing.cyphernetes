@@ -1,0 +1,10 @@
+// Resource property values carry dynamic runtime types with no fixed schema lock.
+// slot holds integer 10 (10 + 5 -> 15), then rebinds to "ten" (length -> 3).
+CREATE (holder:ConfigMap {name: "dynamic-slot", data: {slot: 10, sum: 15}});
+
+MATCH (holder:ConfigMap {name: "dynamic-slot"})
+RETURN holder.data.slot AS initialSlot, holder.data.sum AS numericResult;
+
+MATCH (holder:ConfigMap {name: "dynamic-slot"})
+SET holder.data.slot = "ten", holder.data.length = 3
+RETURN holder.data.slot AS reboundSlot, holder.data.length AS textLength;

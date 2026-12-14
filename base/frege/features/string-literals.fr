@@ -1,0 +1,9 @@
+module StringLiterals where
+
+greeting :: String
+greeting = "Hello, \"world\"\n"
+
+main :: IO ()
+main = do
+  putStr greeting
+  println greeting.length

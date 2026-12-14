@@ -1,0 +1,10 @@
+procedure parity(n)
+    local label
+    label := if n % 2 = 0 then "even" else "odd"
+    return label
+end
+
+procedure main()
+    write(parity(4))
+    write(parity(7))
+end

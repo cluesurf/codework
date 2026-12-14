@@ -12,27 +12,27 @@ fn char[]? read_all_bytes(String path)
 
 	usz cap = 4096;
 	usz len = 0;
-	char* buf = mem::alloc_array(char, cap).ptr;
+	char* buf = mem::alloc_array(char, (sz)cap).ptr;
 	while (true)
 	{
 		if (len == cap)
 		{
 			usz next_cap = cap * 2;
-			char* next = mem::alloc_array(char, next_cap).ptr;
+			char* next = mem::alloc_array(char, (sz)next_cap).ptr;
 			for (usz i = 0; i < len; i++) next[i] = buf[i];
 			mem::free(buf);
 			buf = next;
 			cap = next_cap;
 		}
-		usz? n_res = fh.read(buf[len..cap - 1]);
+		sz? n_res = fh.read(buf[len..cap - 1]);
 		if (catch err = n_res)
 		{
 			if (err == io::EOF) break;
 			mem::free(buf);
 			return err~;
 		}
-		if (n_res == 0) break;
-		len += n_res;
+		if (n_res <= 0) break;
+		len += (usz)n_res;
 	}
 	return buf[:len];
 }
@@ -91,7 +91,7 @@ fn int main(String[] args)
 		if (job_count == job_cap)
 		{
 			usz next_cap = job_cap != 0 ? job_cap * 2 : 32;
-			Job* next = mem::alloc_array(Job, next_cap).ptr;
+			Job* next = mem::alloc_array(Job, (sz)next_cap).ptr;
 			for (usz k = 0; k < job_count; k++) next[k] = jobs[k];
 			if (jobs != null) mem::free(jobs);
 			jobs = next;
@@ -105,7 +105,7 @@ fn int main(String[] args)
 	JobResult* results = null;
 	if (job_count > 0)
 	{
-		results = mem::new_array(JobResult, job_count).ptr;
+		results = mem::new_array(JobResult, (sz)job_count).ptr;
 	}
 	defer if (results != null) mem::free(results);
 

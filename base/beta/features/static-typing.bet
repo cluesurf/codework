@@ -1,0 +1,16 @@
+ORIGIN '~beta/basiclib/betaenv'
+-- program: descriptor --
+(#
+   lineTotal:
+     (# unitPrice, quantity, total: @integer;
+     enter (unitPrice, quantity)
+     do unitPrice * quantity -> total;
+     exit total
+     #);
+   amount: @integer;
+do
+   (15, 3) -> lineTotal -> amount;
+   (* Passing a text value where integer is expected fails at compile time *)
+   amount -> putint;
+   newline;
+#)

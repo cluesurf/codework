@@ -1,0 +1,11 @@
+* Backtrack through pattern alternatives using a deferred predicate
+        DEFINE('ALLOWED(C)')                            :(END_ALLOW)
+ALLOWED IDENT(C, 'blue')                                :S(RETURN)F(FRETURN)
+END_ALLOW
+        COLOR = ('red' | 'green' | 'blue') $ C
+        QUERY = COLOR *ALLOWED(C)
+        'red green blue' QUERY                          :S(FOUND)F(NONE)
+FOUND   OUTPUT = 'c = ' C                               :(DONE)
+NONE    OUTPUT = 'no match'
+DONE
+END

@@ -1,0 +1,16 @@
+@use "sass:map";
+
+$ports: (
+  "http": 80,
+  "https": 443,
+  "ssh": 22,
+);
+
+@function lookup-port($service) {
+  @return map.get($ports, $service);
+}
+
+.ports-demo {
+  --https: #{lookup-port("https")};
+  --ssh: #{lookup-port("ssh")};
+}

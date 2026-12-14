@@ -19,7 +19,7 @@ FormatFixed6 ← {
   frac ← 1000000 | scaled
   fraw ← FmtInt frac
   fstr ← ((0 ⌈ 6 - ≠fraw) ⥊ '0') ∾ fraw
-  sign ← { isNeg ∧ (scaled > 0) ? "-" ; "" } @
+  sign ← { isNeg ∧ (scaled > 0) ? "-" ; "" }
   sign ∾ (FmtInt whole) ∾ "." ∾ fstr
 }
 
@@ -82,16 +82,17 @@ EvalStep ← {
       out ← 0
       {
         (k < 0) ∨ found ? @ ;
-        { tok ≡ k⊑names ? found ↩ 1 ⋄ out ↩ k⊑vals ; @ } @
+        { tok ≡ k⊑names ? found ↩ 1 ⋄ out ↩ k⊑vals ; @ }
         k ↩ k - 1
         𝕊 @
       } @
       found ? ⟨out, pos, ""⟩ ; ⟨0, pos, "unbound_variable"⟩
-    } @ ;
+    } ;
     ⟨0, pos, "syntax_error"⟩
-  } @ ;
+  } ;
 
-  (pos ≥ ≠toks) ∨ ((pos⊑toks) ≡ ")") ? ⟨0, pos, "syntax_error"⟩ ;
+  pos ≥ ≠toks ? ⟨0, pos, "syntax_error"⟩ ;
+  (pos⊑toks) ≡ ")" ? ⟨0, pos, "syntax_error"⟩ ;
   head ← pos⊑toks
   pos ↩ pos + 1
 
@@ -105,9 +106,10 @@ EvalStep ← {
     r2 ← EvalStep ⟨toks, 1⊑r1, names ∾ ⟨ident⟩, vals ∾ ⟨0⊑r1⟩⟩
     0 < ≠2⊑r2 ? r2 ;
     endPos ← 1⊑r2
-    (endPos ≥ ≠toks) ∨ ¬((endPos⊑toks) ≡ ")") ? ⟨0, endPos, "syntax_error"⟩ ;
+    endPos ≥ ≠toks ? ⟨0, endPos, "syntax_error"⟩ ;
+    ¬((endPos⊑toks) ≡ ")") ? ⟨0, endPos, "syntax_error"⟩ ;
     ⟨0⊑r2, endPos + 1, ""⟩
-  } @ ;
+  } ;
 
   head ≡ "call" ? {
     pos ≥ ≠toks ? ⟨0, pos, "syntax_error"⟩ ;
@@ -117,22 +119,25 @@ EvalStep ← {
     args ← ⟨⟩
     err ← ""
     {
-      (0 < ≠err) ∨ (pos ≥ ≠toks) ∨ ((pos⊑toks) ≡ ")") ? @ ;
+      0 < ≠err ? @ ;
+      pos ≥ ≠toks ? @ ;
+      (pos⊑toks) ≡ ")" ? @ ;
       r1 ← EvalStep ⟨toks, pos, names, vals⟩
       {
         0 < ≠2⊑r1 ? err ↩ 2⊑r1 ⋄ pos ↩ 1⊑r1 ;
         args ↩ args ∾ ⟨0⊑r1⟩ ⋄ pos ↩ 1⊑r1
-      } @
+      }
       𝕊 @
     } @
     0 < ≠err ? ⟨0, pos, err⟩ ;
-    (pos ≥ ≠toks) ∨ ¬((pos⊑toks) ≡ ")") ? ⟨0, pos, "syntax_error"⟩ ;
+    pos ≥ ≠toks ? ⟨0, pos, "syntax_error"⟩ ;
+    ¬((pos⊑toks) ≡ ")") ? ⟨0, pos, "syntax_error"⟩ ;
     pos ↩ pos + 1
     expected ← {
       fnName ≡ "abs" ? 1 ;
       (fnName ≡ "min") ∨ (fnName ≡ "max") ∨ (fnName ≡ "pow") ? 2 ;
       fnName ≡ "clamp" ? 3 ; ¯1
-    } @
+    }
     expected < 0 ? ⟨0, pos, "unknown_function"⟩ ;
     (≠args) ≠ expected ? ⟨0, pos, "arity_mismatch"⟩ ;
     fnName ≡ "pow" ? {
@@ -141,35 +146,38 @@ EvalStep ← {
       ((a = 0) ∧ (b < 0)) ∨ ((a < 0) ∧ (b ≠ ⌊b)) ? ⟨0, pos, "division_by_zero"⟩ ;
       out ← a ⋆ b
       IsFinite out ? ⟨out, pos, ""⟩ ; ⟨0, pos, "division_by_zero"⟩
-    } @ ;
+    } ;
     out ← {
       fnName ≡ "abs" ? |0⊑args ;
       fnName ≡ "min" ? (0⊑args) ⌊ (1⊑args) ;
       fnName ≡ "max" ? (0⊑args) ⌈ (1⊑args) ;
       ((0⊑args) ⌈ (1⊑args)) ⌊ (2⊑args)
-    } @
+    }
     IsFinite out ? ⟨out, pos, ""⟩ ; ⟨0, pos, "division_by_zero"⟩
-  } @ ;
+  } ;
 
   (head ≡ "neg") ∨ (head ≡ "+") ∨ (head ≡ "-") ∨ (head ≡ "*") ∨ (head ≡ "/") ? {
     args ← ⟨⟩
     err ← ""
     {
-      (0 < ≠err) ∨ (pos ≥ ≠toks) ∨ ((pos⊑toks) ≡ ")") ? @ ;
+      0 < ≠err ? @ ;
+      pos ≥ ≠toks ? @ ;
+      (pos⊑toks) ≡ ")" ? @ ;
       r1 ← EvalStep ⟨toks, pos, names, vals⟩
       {
         0 < ≠2⊑r1 ? err ↩ 2⊑r1 ⋄ pos ↩ 1⊑r1 ;
         args ↩ args ∾ ⟨0⊑r1⟩ ⋄ pos ↩ 1⊑r1
-      } @
+      }
       𝕊 @
     } @
     0 < ≠err ? ⟨0, pos, err⟩ ;
-    (pos ≥ ≠toks) ∨ ¬((pos⊑toks) ≡ ")") ? ⟨0, pos, "syntax_error"⟩ ;
+    pos ≥ ≠toks ? ⟨0, pos, "syntax_error"⟩ ;
+    ¬((pos⊑toks) ≡ ")") ? ⟨0, pos, "syntax_error"⟩ ;
     pos ↩ pos + 1
     head ≡ "neg" ? {
       1 ≠ ≠args ? ⟨0, pos, "arity_mismatch"⟩ ;
       ⟨-0⊑args, pos, ""⟩
-    } @ ;
+    } ;
     2 ≠ ≠args ? ⟨0, pos, "arity_mismatch"⟩ ;
     a ← 0⊑args
     b ← 1⊑args
@@ -179,9 +187,9 @@ EvalStep ← {
       head ≡ "-" ? a - b ;
       head ≡ "*" ? a × b ;
       a ÷ b
-    } @
+    }
     IsFinite out ? ⟨out, pos, ""⟩ ; ⟨0, pos, "division_by_zero"⟩
-  } @ ;
+  } ;
 
   ⟨0, pos, "syntax_error"⟩
 }
@@ -197,6 +205,7 @@ TrimLine ← {
 
 EvaluateLines ⇐ {
   raw ← 𝕩
+  0 = ≠raw ? ⟨⟩ ;
   isLf ← raw = @+10
   rawLines ← (0 ∾ +`¯1 ↓ isLf) ⊔ raw
   out ← ⟨⟩
@@ -205,16 +214,17 @@ EvaluateLines ⇐ {
     i ≥ ≠rawLines ? @ ;
     line ← TrimLine { (≠𝕩) > 0 ? { (¯1⊑𝕩 = @+10) ? ¯1 ↓ 𝕩 ; 𝕩 } 𝕩 ; 𝕩 } (i⊑rawLines)
     {
-      (0 = ≠line) ∨ ('#' = 0⊑line) ? @ ;
+      0 = ≠line ? @ ;
+      '#' = 0⊑line ? @ ;
       toks ← Tokenize line
       r ← EvalStep ⟨toks, 0, ⟨⟩, ⟨⟩⟩
       entry ← {
         0 < ≠2⊑r ? "error " ∾ 2⊑r ;
         (1⊑r) ≠ ≠toks ? "error syntax_error" ;
         "ok " ∾ FormatFixed6 0⊑r
-      } @
+      }
       out ↩ out ∾ ⟨entry⟩
-    } @
+    }
     i ↩ i + 1
     𝕊 @
   } @

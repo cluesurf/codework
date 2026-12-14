@@ -1,14 +1,11 @@
-type SieveResult = { count: int, lastPrime: int, sum: int }
+export type SieveResult = { count: int, lastPrime: int, sum: int }
 
-func sievePrimes(limit: int): SieveResult {
+export func sievePrimes(limit: int): SieveResult {
   if limit < 2 {
     return SieveResult{ count: 0, lastPrime: 0, sum: 0 }
   }
 
-  var isPrime: Array[bool] = []
-  for _ in Iter.range(0, limit + 1) {
-    Array.push(isPrime, true)
-  }
+  var isPrime = Array.filled(limit + 1, true)
   isPrime[0] = false
   isPrime[1] = false
 

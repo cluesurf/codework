@@ -1,0 +1,15 @@
+# Every SSA value uses the $ sigil while columnar collections live in numbered arenas
+cap 0x0
+arena 0 len=2 lane=i64x1 mut=false align=64 ver=1
+arena 1 len=1 lane=i64x1 mut=false align=64 ver=1
+
+# Scalar $count = 2, scores array arena 0 ([10, 20], len 2), meta map arena 1 ({ active = 1 })
+node $count       = ConstI64       i64x1  fg=1 pol=scalar proof=0 tok=pure const=2
+node $one         = ConstI64       i64x1  fg=1 pol=scalar proof=0 tok=pure const=1
+node $scores_len  = ArenaLen       i64x1  fg=1 pol=scalar proof=0 tok=read(0,1) a=0 b=0
+node $meta_active = ArenaLoadI64   i64x1  fg=1 pol=scalar proof=0 tok=read(1,1) a=1 idx=0
+node $active_ok   = CmpEq          maskx1 fg=1 pol=scalar proof=0 tok=pure a=$meta_active b=$one
+node $total       = AddI64         i64x1  fg=1 pol=scalar proof=0 tok=pure a=$count b=$scores_len
+node $guarded     = SelectZero     i64x1  fg=1 pol=scalar proof=0 tok=pure a=$active_ok b=$total
+node $checked     = AssertContract i64x1  fg=1 pol=scalar proof=0 tok=pure a=$guarded b=0
+output $checked

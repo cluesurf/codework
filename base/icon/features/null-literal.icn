@@ -1,0 +1,12 @@
+procedure display_name(nickname)
+    return \nickname | "guest"
+end
+
+procedure main()
+    local nickname
+    nickname := &null
+    write(display_name(nickname))
+    write(display_name("Ada"))
+    write(image(display_name("")))
+    write(display_name(0))
+end

@@ -29,7 +29,7 @@ export fn map_init(cap: size) word_map = {
 		hash = 0,
 		count = 0,
 		occupied = false,
-	}...], cap)!;
+	}...], cap);
 	return word_map {
 		slots = slots,
 		count = 0,
@@ -52,7 +52,7 @@ fn map_grow(m: *word_map) void = {
 		hash = 0,
 		count = 0,
 		occupied = false,
-	}...], new_cap)!;
+	}...], new_cap);
 	const mask = new_cap - 1;
 	for (let i = 0z; i < len(m.slots); i += 1) {
 		if (!m.slots[i].occupied) {
@@ -87,7 +87,7 @@ export fn map_increment(m: *word_map, word_bytes: []u8) void = {
 	};
 	const s = strings::fromutf8(word_bytes)!;
 	m.slots[idx] = entry {
-		word = strings::dup(s)!,
+		word = strings::dup(s),
 		hash = h,
 		count = 1,
 		occupied = true,
@@ -108,7 +108,7 @@ export fn cmp_entries(a: const *opaque, b: const *opaque) int = {
 };
 
 export fn count_words(data: []u8, m: *word_map) u64 = {
-	let word_buf: []u8 = alloc([0u8...], 128)!;
+	let word_buf: []u8 = alloc([0u8...], 128);
 	defer free(word_buf);
 	let word_len: size = 0;
 
@@ -119,7 +119,7 @@ export fn count_words(data: []u8, m: *word_map) u64 = {
 		const is_lower = b >= 0x61u8 && b <= 0x7Au8;
 		if (is_upper || is_lower) {
 			if (word_len == len(word_buf)) {
-				let grown: []u8 = alloc([0u8...], len(word_buf) * 2)!;
+				let grown: []u8 = alloc([0u8...], len(word_buf) * 2);
 				grown[..word_len] = word_buf[..word_len];
 				free(word_buf);
 				word_buf = grown;
@@ -145,7 +145,7 @@ export fn sorted_entries(m: *word_map) []entry = {
 		hash = 0,
 		count = 0,
 		occupied = false,
-	}...], m.count)!;
+	}...], m.count);
 	let pos: size = 0;
 	for (let i = 0z; i < len(m.slots); i += 1) {
 		if (m.slots[i].occupied) {

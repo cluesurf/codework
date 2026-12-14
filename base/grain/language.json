@@ -11,7 +11,7 @@
   "buildCommand": [
     "sh",
     "-c",
-    "mkdir -p \"$2/project\" && cp -R \"$1/.\" \"$2/project/\" && grain compile --release -I \"$2/project\" -o \"$3\" \"$2/project/test.gr\"",
+    "mkdir -p \"$2/project\" && cp -R \"$1/.\" \"$2/project/\" && cd \"$2/project\" && grain compile --release -I \"$2/project\" -o \"$3\" \"$2/project/test.gr\"",
     "sh",
     "{benchmarkDirectory}",
     "{buildDirectory}",

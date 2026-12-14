@@ -1587,6 +1587,7 @@ def run_linux_installer(
         moon_directory = TOOLCHAIN_ROOT / "moon"
         if dry_run:
             print(f"  [dry-run] install MoonBit via https://cli.moonbitlang.com/install/unix.sh -> {moon_directory}")
+            print(f"  [dry-run] pre-warm MoonBit registry and moonbitlang/x + moonbitlang/async cache -> {moon_directory}")
             return
         ensure_toolchain_root(dry_run=False)
         home_moon = Path.home() / ".moon"
@@ -1597,6 +1598,37 @@ def run_linux_installer(
         if moon_directory.exists():
             shutil.rmtree(moon_directory)
         shutil.copytree(home_moon, moon_directory, symlinks=True)
+        # Pre-warm MoonBit registry index and moonbitlang/x + moonbitlang/async packages for offline sandboxes.
+        try:
+            moon_binary = str(moon_directory / "bin" / "moon")
+            warmup_environment = {
+                "MOON_HOME": str(moon_directory),
+                "PATH": f"{moon_directory / 'bin'}:{os.environ.get('PATH', '')}",
+            }
+            run_command(
+                [moon_binary, "update"],
+                dry_run=False,
+                environment=warmup_environment,
+            )
+            concurrent_directory = CODEWORK_ROOT / "base" / "moonbit" / "benchmarks" / "07-concurrent-tasks"
+            if concurrent_directory.is_dir():
+                with tempfile.TemporaryDirectory() as warmup_directory:
+                    project_directory = Path(warmup_directory) / "project"
+                    shutil.copytree(concurrent_directory, project_directory, symlinks=True)
+                    run_command(
+                        [moon_binary, "check"],
+                        dry_run=False,
+                        environment=warmup_environment,
+                        working_directory=project_directory,
+                    )
+                    run_command(
+                        [moon_binary, "build", "--target", "native", "--release"],
+                        dry_run=False,
+                        environment=warmup_environment,
+                        working_directory=project_directory,
+                    )
+        except (subprocess.CalledProcessError, OSError, RuntimeError) as error:
+            print(f"  WARN      moonbit offline cache warmup failed ({error})", file=sys.stderr)
         make_world_readable(moon_directory, dry_run=False)
         install_exec_wrapper(
             moon_directory / "bin" / "moon",
@@ -1606,6 +1638,7 @@ def run_linux_installer(
             extra_directories=[TOOLCHAIN_ROOT / "bin"],
             prepend_path=moon_directory / "bin",
         )
+        make_world_readable(TOOLCHAIN_ROOT / "bin", dry_run=False)
         return
 
     if installer == "purescript":
@@ -1768,7 +1801,24 @@ def run_linux_installer(
             lambda asset: asset.startswith("c6-") and asset.endswith("-x86_64.tar.gz"),
             "c6 x86_64.tar.gz",
         )
-        install_archive_toolchain("c6", url, name, [("c6c", "c6c")], dry_run=False)
+        target_directory = TOOLCHAIN_ROOT / "c6"
+        ensure_toolchain_root(dry_run=False)
+        with tempfile.TemporaryDirectory() as temporary:
+            archive_path = Path(temporary) / name
+            download_file(url, archive_path)
+            extract_archive(archive_path, target_directory)
+        make_world_readable(target_directory, dry_run=False)
+        executable = find_executable(target_directory, "c6c")
+        runtime_path = next(target_directory.rglob("rt.c6"), None)
+        wrapper_environment = {"C6C_RT": str(runtime_path)} if runtime_path is not None else None
+        install_exec_wrapper(
+            executable,
+            "c6c",
+            dry_run=False,
+            environment=wrapper_environment,
+            extra_directories=[TOOLCHAIN_ROOT / "bin"],
+        )
+        make_world_readable(TOOLCHAIN_ROOT / "bin", dry_run=False)
         return
 
     if installer == "vanta":
@@ -1794,7 +1844,30 @@ def run_linux_installer(
             lambda asset: asset.startswith("xu-") and asset.endswith(f"-linux-{xu_architecture}.tar.gz"),
             f"xu linux-{xu_architecture}",
         )
-        install_archive_toolchain("xu", url, name, [("xu", "xu")], dry_run=False)
+        target_directory = TOOLCHAIN_ROOT / "xu"
+        ensure_toolchain_root(dry_run=False)
+        with tempfile.TemporaryDirectory() as temporary:
+            archive_path = Path(temporary) / name
+            download_file(url, archive_path)
+            extract_archive(archive_path, target_directory)
+        make_world_readable(target_directory, dry_run=False)
+        executable = find_executable(target_directory, "xu")
+        stdlib_root: Path | None = None
+        for runtime_directory in target_directory.rglob("runtime"):
+            if runtime_directory.is_dir() and (
+                (runtime_directory / "core").exists() or (runtime_directory / "core.xu").exists()
+            ):
+                stdlib_root = runtime_directory.parent
+                break
+        wrapper_environment = {"XU_STDLIB_ROOT": str(stdlib_root)} if stdlib_root is not None else None
+        install_exec_wrapper(
+            executable,
+            "xu",
+            dry_run=False,
+            environment=wrapper_environment,
+            extra_directories=[TOOLCHAIN_ROOT / "bin"],
+        )
+        make_world_readable(TOOLCHAIN_ROOT / "bin", dry_run=False)
         return
 
     if installer == "whim":

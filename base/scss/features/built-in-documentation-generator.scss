@@ -1,0 +1,14 @@
+// Generate HTML API reference documentation with: npx sassdoc ./src -d ./docs
+
+/// Calculates a tax-inclusive price from a base price and decimal tax rate.
+///
+/// @param {Number} $price - Base price before tax.
+/// @param {Number} $rate - Decimal tax rate (for example 0.08).
+/// @return {Number} Total price including tax.
+@function add-tax($price, $rate) {
+  @return $price * (1 + $rate);
+}
+
+.checkout-summary {
+  --total-with-tax: #{add-tax(100, 0.08)};
+}

@@ -1,0 +1,15 @@
+procedure count_words(words)
+    local counts, word
+    counts := table(0)
+    every word := !words do
+        counts[word] +:= 1
+    return counts
+end
+
+procedure main()
+    local counts
+    counts := count_words(["apple", "pear", "apple"])
+    write("apple=", counts["apple"])
+    write("pear=", counts["pear"])
+    write("banana=", counts["banana"])
+end

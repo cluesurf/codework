@@ -1,0 +1,14 @@
+@use "sass:list";
+
+@function tail-pair($items) {
+  @return (
+    list.nth($items, -1),
+    list.nth($items, -2),
+  );
+}
+
+$numbers: (10, 20, 30, 40, 50);
+
+.tail-demo {
+  --tail-pair: #{tail-pair($numbers)};
+}

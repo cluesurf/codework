@@ -1,0 +1,25 @@
+# Emit healthChanged(80) from Player to connected observer onHealthChanged(h)
+Model {
+  Name "signals_and_slots"
+  System {
+    Name "signals_and_slots"
+    Block { BlockType "Constant" Name "NewHealth" Value "80" OutDataTypeStr "int32" }
+    Block { BlockType "FunctionCaller" Name "PlayerEmit" FunctionPrototype "status = onHealthChanged(newHealth)" }
+    Block {
+      BlockType "SubSystem"
+      Name "ObserverSlot"
+      System {
+        Name "ObserverSlot"
+        Block { BlockType "TriggerPort" Name "healthChanged" TriggerType "function-call" FunctionName "onHealthChanged" }
+        Block { BlockType "ArgIn" Name "newHealth" ArgumentName "newHealth" OutDataTypeStr "int32" }
+        Block { BlockType "ComposeString" Name "FormatStatus" Format "health=%d" }
+        Block { BlockType "ArgOut" Name "status" ArgumentName "status" }
+        Line { SrcBlock "newHealth" SrcPort 1 DstBlock "FormatStatus" DstPort 1 }
+        Line { SrcBlock "FormatStatus" SrcPort 1 DstBlock "status" DstPort 1 }
+      }
+    }
+    Block { BlockType "Outport" Name "observed" Port "1" }
+    Line { SrcBlock "NewHealth" SrcPort 1 DstBlock "PlayerEmit" DstPort 1 }
+    Line { SrcBlock "PlayerEmit" SrcPort 1 DstBlock "observed" DstPort 1 }
+  }
+}

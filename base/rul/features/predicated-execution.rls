@@ -1,0 +1,14 @@
+# Branchless clampPositive(x) via CmpGt + SelectZero (lowers to cmov/csel with zero jumps)
+cap 0x0
+
+node $zero     = ConstI64       i64x1  fg=1 pol=scalar proof=0 tok=pure const=0
+node $pos_in   = ConstI64       i64x1  fg=1 pol=scalar proof=0 tok=pure const=7
+node $neg_in   = ConstI64       i64x1  fg=1 pol=scalar proof=0 tok=pure const=-4
+node $pos_mask = CmpGt          maskx1 fg=1 pol=scalar proof=0 tok=pure a=$pos_in b=$zero
+node $neg_mask = CmpGt          maskx1 fg=1 pol=scalar proof=0 tok=pure a=$neg_in b=$zero
+node $pos_out  = SelectZero     i64x1  fg=1 pol=scalar proof=0 tok=pure a=$pos_mask b=$pos_in
+node $neg_out  = SelectZero     i64x1  fg=1 pol=scalar proof=0 tok=pure a=$neg_mask b=$neg_in
+# $pos_out == 7 and $neg_out == 0 without any conditional branch instruction
+node $total    = AddI64         i64x1  fg=1 pol=scalar proof=0 tok=pure a=$pos_out b=$neg_out
+node $checked  = AssertContract i64x1  fg=1 pol=scalar proof=0 tok=pure a=$total b=0
+output $checked

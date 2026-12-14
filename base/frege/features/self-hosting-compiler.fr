@@ -1,0 +1,11 @@
+-- The Frege compiler (fregec) is self-hosted in Frege itself and bootstraps to a fixpoint:
+--   java -jar fregec-stage1.jar -d build/stage2 frege/compiler/Main.fr
+--   java -cp build/stage2:fregec-stage1.jar frege.compiler.Main -d build/stage3 frege/compiler/Main.fr
+--   diff -r build/stage2 build/stage3
+module SelfHostingCompiler where
+
+stageLabel :: Int -> String
+stageLabel stage = "fregec-stage-" ++ show stage
+
+main :: IO ()
+main = println (stageLabel 2 ++ " == " ++ stageLabel 3)

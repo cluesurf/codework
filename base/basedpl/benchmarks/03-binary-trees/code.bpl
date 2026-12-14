@@ -1,34 +1,38 @@
-⍝ 03-binary-trees in BasedPL (enclosed based arrays as tree nodes)
+⍝ 03-binary-trees in BasedPL
 
-MakeTree ← {
-  ⍵ ≤ 0ₓ : [0ₓ]
-  [(MakeTree (⍵ - 1ₓ)) (MakeTree (⍵ - 1ₓ))]
+make_tree ← {
+  ω ≤ 0ₓ ? [0ₓ] ;
+  [(∇ (ω - 1ₓ)) ; (∇ (ω - 1ₓ))]
 }
 
-CheckTree ← {
-  1ₓ = ≢ ⍵ : 1ₓ
-  1ₓ + (CheckTree (0 ⌷ ⍵)) + (CheckTree (1 ⌷ ⍵))
+check_tree ← {
+  1ₓ = ≢ω ? 1ₓ ;
+  1ₓ + (∇ (0⌷ω)) + (∇ (1⌷ω))
 }
 
-RunBinaryTrees ← {
-  requested ← ⍵
+run_binary_trees ← {
+  requested ← ω
   min_depth ← 4ₓ
   eff_max ← (min_depth + 2ₓ) ⌈ requested
   stretch_depth ← eff_max + 1ₓ
+  tab ← •ucs 9ₓ
 
-  stretch_check ← CheckTree MakeTree stretch_depth
-  lines ← ["stretch tree of depth " , (•fmt_int stretch_depth) , "\t check: " , (•fmt_int stretch_check)]
+  stretch_check ← check_tree (make_tree stretch_depth)
+  out ← [("stretch tree of depth " , (⍬ ⍕ stretch_depth) , tab , " check: " , (⍬ ⍕ stretch_check))]
 
-  long_lived ← MakeTree eff_max
-  depths ← min_depth + 2ₓ × ι (1ₓ + ⌊ (eff_max - min_depth) ÷ 2ₓ)
+  long_lived ← make_tree eff_max
+  depth_count ← 1ₓ + ((eff_max - min_depth) ÷ 2ₓ)
+  depths ← min_depth + (2ₓ × (ι depth_count))
 
-  {
-    depth ← ⍵
-    iterations ← 2ₓ * (eff_max - depth + min_depth)
-    total ← +/ { CheckTree MakeTree depth }¨ ι iterations
-    lines ↩ lines , [(•fmt_int iterations) , "\t trees of depth " , (•fmt_int depth) , "\t check: " , (•fmt_int total)]
-  }¨ depths
+  depth_line ← {
+    depth ← ω
+    iterations ← ⌊ₓ (2 * (eff_max - depth + min_depth))
+    total ← 0ₓ₈ +/ ({ check_tree (make_tree depth) }¨ (ι iterations))
+    (⍬ ⍕ iterations) , tab , " trees of depth " , (⍬ ⍕ depth) , tab , " check: " , (⍬ ⍕ total)
+  }
 
-  long_check ← CheckTree long_lived
-  lines , ["long lived tree of depth " , (•fmt_int eff_max) , "\t check: " , (•fmt_int long_check)]
+  mid_lines ← depth_line¨ depths
+  long_check ← check_tree long_lived
+  last_line ← [("long lived tree of depth " , (⍬ ⍕ eff_max) , tab , " check: " , (⍬ ⍕ long_check))]
+  out , mid_lines , last_line
 }

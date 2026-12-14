@@ -1,0 +1,19 @@
+# Fixed-width integer lanes guarantee exact 1-byte, 2-byte, and 8-byte widths across platforms
+cap 0x0
+arena 0 len=1 lane=i8x1  mut=true align=64 ver=1
+arena 1 len=1 lane=u16x1 mut=true align=64 ver=1
+arena 2 len=1 lane=i64x1 mut=true align=64 ver=1
+
+node $small      = ConstI8        i8x1  fg=1 pol=scalar proof=0 tok=pure const=127
+node $port       = ConstU16       u16x1 fg=1 pol=scalar proof=0 tok=pure const=65535
+node $counter    = ConstI64       i64x1 fg=1 pol=scalar proof=0 tok=pure const=1000000000000
+node $put_small  = ArenaStoreI8   i8x1  fg=1 pol=scalar proof=0 tok=consume(0,1->2) a=0 idx=0 val=$small
+node $put_port   = ArenaStoreU16  u16x1 fg=1 pol=scalar proof=0 tok=consume(1,1->2) a=1 idx=0 val=$port
+node $put_count  = ArenaStoreI64  i64x1 fg=1 pol=scalar proof=0 tok=consume(2,1->2) a=2 idx=0 val=$counter
+node $bytes_i8   = ConstI64       i64x1 fg=2 pol=scalar proof=0 tok=pure const=1
+node $bytes_u16  = ConstI64       i64x1 fg=2 pol=scalar proof=0 tok=pure const=2
+node $bytes_i64  = ConstI64       i64x1 fg=2 pol=scalar proof=0 tok=pure const=8
+node $b01        = AddI64         i64x1 fg=2 pol=scalar proof=0 tok=pure a=$bytes_i8 b=$bytes_u16
+node $total_size = AddI64         i64x1 fg=2 pol=scalar proof=0 tok=pure a=$b01 b=$bytes_i64
+node $checked    = AssertContract i64x1 fg=2 pol=scalar proof=0 tok=pure a=$total_size b=0
+output $checked

@@ -1,0 +1,19 @@
+# Structured Book bus record with title and pages fields
+Model {
+  Name "book_record"
+  System {
+    Name "book_record"
+    Block { BlockType "StringConstant" Name "title" String "SICP" }
+    Block { BlockType "Constant" Name "pages" Value "657" OutDataTypeStr "int32" }
+    Block { BlockType "BusCreator" Name "Book" Inputs "2" OutDataTypeStr "Bus: Book" NonVirtualBus "on" }
+    Block { BlockType "BusSelector" Name "ReadBook" OutputSignals "title,pages" }
+    Block { BlockType "ComposeString" Name "FormatSummary" Format "%s (%d pages)" }
+    Block { BlockType "Outport" Name "summary" Port "1" }
+    Line { Name "title" SrcBlock "title" SrcPort 1 DstBlock "Book" DstPort 1 }
+    Line { Name "pages" SrcBlock "pages" SrcPort 1 DstBlock "Book" DstPort 2 }
+    Line { SrcBlock "Book" SrcPort 1 DstBlock "ReadBook" DstPort 1 }
+    Line { SrcBlock "ReadBook" SrcPort 1 DstBlock "FormatSummary" DstPort 1 }
+    Line { SrcBlock "ReadBook" SrcPort 2 DstBlock "FormatSummary" DstPort 2 }
+    Line { SrcBlock "FormatSummary" SrcPort 1 DstBlock "summary" DstPort 1 }
+  }
+}

@@ -1,0 +1,19 @@
+procedure two_step_fiber()
+    suspend "step1"
+    suspend "step2"
+end
+
+procedure run_two_step_fiber()
+    local fiber, outputs
+    fiber := create two_step_fiber()
+    outputs := []
+    put(outputs, @fiber)
+    put(outputs, @fiber)
+    return outputs
+end
+
+procedure main()
+    local outputs
+    outputs := run_two_step_fiber()
+    write(outputs[1], ", ", outputs[2])
+end

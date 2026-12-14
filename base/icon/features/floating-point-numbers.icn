@@ -1,0 +1,14 @@
+procedure circle_area(radius)
+    return 3.141592653589793 * radius * radius
+end
+
+procedure main()
+    local quotient
+    write(circle_area(2.5))
+    # Icon converts floating-point division by zero to a trapped runtime error
+    &error := 2
+    if not (quotient := 1.0 / 0.0) then
+        write("1.0 / 0.0 trapped: ", &errortext)
+    if not (quotient := 0.0 / 0.0) then
+        write("0.0 / 0.0 trapped: ", &errortext)
+end

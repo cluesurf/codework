@@ -1,0 +1,15 @@
+procedure clamp(value, low, high)
+    if value < low then {
+        return low
+    }
+    if value > high then {
+        return high
+    }
+    return value
+end
+
+procedure main()
+    write(clamp(15, 0, 10))
+    write(clamp(-3, 0, 10))
+    write(clamp(7, 0, 10))
+end

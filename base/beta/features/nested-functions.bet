@@ -1,0 +1,20 @@
+ORIGIN '~beta/basiclib/betaenv';
+INCLUDE '~beta/basiclib/math';
+INCLUDE '~beta/basiclib/numberio'
+-- program: descriptor --
+(#
+   hypotenuse:
+     (# width, height, result: @real;
+        square:
+          (# value: @real;
+          enter value
+          exit value * value
+          #);
+     enter (width, height)
+     do (width -> square) + (height -> square) -> sqrt -> result;
+     exit result
+     #);
+do
+   (3.0, 4.0) -> hypotenuse -> putreal; newline;
+   (5.0, 12.0) -> hypotenuse -> putreal; newline;
+#)

@@ -1,0 +1,20 @@
+* Classify score ranges with anchored SNOBOL4 pattern matching
+        DEFINE('CLASSIFY_SCORE(SCORE)D,P_PERF,P_STR,P_PASS') :(END_CLS)
+CLASSIFY_SCORE
+        D = '0123456789'
+        P_PERF = POS(0) '100' RPOS(0)
+        P_STR = POS(0) ANY('89') ANY(D) RPOS(0)
+        P_PASS = POS(0) ANY('67') ANY(D) RPOS(0)
+        SCORE P_PERF                                    :S(IS_PERF)
+        SCORE P_STR                                     :S(IS_STR)
+        SCORE P_PASS                                    :S(IS_PASS)
+        CLASSIFY_SCORE = 'retry'                        :(RETURN)
+IS_PERF CLASSIFY_SCORE = 'perfect'                      :(RETURN)
+IS_STR  CLASSIFY_SCORE = 'strong'                       :(RETURN)
+IS_PASS CLASSIFY_SCORE = 'passing'                      :(RETURN)
+END_CLS
+        OUTPUT = CLASSIFY_SCORE(100)
+        OUTPUT = CLASSIFY_SCORE(88)
+        OUTPUT = CLASSIFY_SCORE(65)
+        OUTPUT = CLASSIFY_SCORE(42)
+END

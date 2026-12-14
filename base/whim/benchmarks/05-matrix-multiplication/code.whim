@@ -1,3 +1,62 @@
+use Whim\Math;
+use Whim\Str;
+
+final readonly class MatrixSummary {
+  public function __construct(
+    public float $trace,
+    public float $total,
+    public float $c0,
+    public float $cm,
+    public float $cl,
+  ) {}
+}
+
+function split_whitespace(string $text): vec<string> {
+  $tokens = vec[];
+  $len = length!($text) as int;
+  $i = 0;
+  while ($i < $len) {
+    $b = Str\byte_at($text, $i);
+    if ($b == 32 || $b == 9 || $b == 10 || $b == 13) {
+      $i++;
+      continue;
+    }
+    $start = $i;
+    while ($i < $len) {
+      $c = Str\byte_at($text, $i);
+      if ($c == 32 || $c == 9 || $c == 10 || $c == 13) {
+        break;
+      }
+      $i++;
+    }
+    $tokens[] = Str\slice($text, $start, ($i - $start) as uint);
+  }
+  return $tokens;
+}
+
+function format_fixed6(float $value): string {
+  $negative = false;
+  $mag = $value;
+  if ($mag < 0.0) {
+    $negative = true;
+    $mag = -$mag;
+  }
+  $scaled = Math\round($mag * 1000000.0, 0) as int;
+  if ($scaled == 0) {
+    return '0.000000';
+  }
+  $frac = $scaled % 1000000;
+  $whole = (($scaled - $frac) / 1000000) as int;
+  $frac_str = '' . $frac;
+  while ((length!($frac_str) as int) < 6) {
+    $frac_str = '0' . $frac_str;
+  }
+  if ($negative) {
+    return '-' . $whole . '.' . $frac_str;
+  }
+  return $whole . '.' . $frac_str;
+}
+
 /** Multiplies two dense row-major NxN float matrices in i-k-j order. */
 function multiply_matrices(int $size, vec<float> $left, vec<float> $right): vec<float> {
   $total_cells = $size * $size;
@@ -29,8 +88,7 @@ function multiply_matrices(int $size, vec<float> $left, vec<float> $right): vec<
   return $out;
 }
 
-/** Returns (trace, sum, c00, c_mid, c_last) for an NxN matrix. */
-function summarize_matrix(int $size, vec<float> $mat): (float, float, float, float, float) {
+function summarize_matrix(int $size, vec<float> $mat): MatrixSummary {
   $trace = 0.0;
   $total = 0.0;
   $i = 0;
@@ -44,8 +102,8 @@ function summarize_matrix(int $size, vec<float> $mat): (float, float, float, flo
     }
     $i++;
   }
-  $mid = ($size / 2) as int;
-  return (
+  $mid = $size >> 1;
+  return new MatrixSummary(
     $trace,
     $total,
     $mat[0],

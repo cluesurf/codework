@@ -1,0 +1,15 @@
+@use "sass:list";
+
+$primes: [2, 3, 5, 7, 11];
+
+@function inspect-primes($items) {
+  @return (
+    list.length($items),
+    list.nth($items, 1),
+    list.nth($items, -1),
+  );
+}
+
+.primes-demo {
+  --summary: #{inspect-primes($primes)};
+}

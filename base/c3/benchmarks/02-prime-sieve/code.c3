@@ -17,7 +17,7 @@ fn SieveResult sieve_primes(long limit)
 	}
 
 	usz n = (usz)limit;
-	char[] is_prime = mem::alloc_array(char, n + 1);
+	char[] is_prime = mem::alloc_array(char, (sz)(n + 1));
 	defer mem::free(is_prime.ptr);
 
 	for (usz i = 0; i <= n; i++)

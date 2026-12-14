@@ -1,0 +1,10 @@
+* SNOBOL4 line comments begin with * in column 1
+* Double an integer argument and return the product
+        DEFINE('DOUBLE_VALUE(N)')                       :(END_DOUBLE)
+DOUBLE_VALUE
+* Multiply N by 2 and return the result
+        DOUBLE_VALUE = 2 * N                            :(RETURN)
+END_DOUBLE
+        OUTPUT = DOUBLE_VALUE(6)
+        OUTPUT = DOUBLE_VALUE(-3)
+END

@@ -64,7 +64,7 @@ fn alloc_expr(kind: expr_kind) *expr = {
 		left = null,
 		right = null,
 		args = [],
-	})!;
+	});
 };
 
 export fn free_expr(e: nullable *expr) void = {
@@ -148,7 +148,7 @@ export fn tokenize(line: []u8, out: *[][]u8) void = {
 			continue;
 		};
 		if (ch == 0x28u8 || ch == 0x29u8) {
-			append(*out, line[i..i + 1])!;
+			append(*out, line[i..i + 1]);
 			i += 1;
 			continue;
 		};
@@ -160,7 +160,7 @@ export fn tokenize(line: []u8, out: *[][]u8) void = {
 			};
 			i += 1;
 		};
-		append(*out, line[start..i])!;
+		append(*out, line[start..i]);
 	};
 };
 
@@ -292,7 +292,7 @@ export fn parse_expr(p: *parser, err: *eval_err) nullable *expr = {
 			case let a: *expr =>
 				yield a;
 			};
-			append(args, arg)!;
+			append(args, arg);
 		};
 		if (p.pos >= len(p.tokens) || !tok_eq_str(p.tokens[p.pos], ")")) {
 			for (let i = 0z; i < len(args); i += 1) {
@@ -328,7 +328,7 @@ export fn parse_expr(p: *parser, err: *eval_err) nullable *expr = {
 			case let a: *expr =>
 				yield a;
 			};
-			append(args, arg)!;
+			append(args, arg);
 		};
 		if (p.pos >= len(p.tokens) || !tok_eq_str(p.tokens[p.pos], ")")) {
 			for (let i = 0z; i < len(args); i += 1) {
@@ -461,7 +461,7 @@ export fn eval_expr(e: *expr, env: *[]binding, err: *eval_err) f64 = {
 		if (*err != eval_err::NONE) {
 			return 0.0;
 		};
-		append(*env, binding { name = e.name, value = val })!;
+		append(*env, binding { name = e.name, value = val });
 		const res = eval_expr(e.right as *expr, env, err);
 		*env = (*env)[..len(*env) - 1];
 		return res;

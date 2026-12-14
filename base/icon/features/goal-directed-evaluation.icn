@@ -1,0 +1,10 @@
+procedure find_first_even(items)
+    local x
+    if (x := !items) & (x % 2 = 0) then
+        return x
+    fail
+end
+
+procedure main()
+    write(find_first_even([3, 5, 8, 9]))
+end

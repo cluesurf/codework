@@ -1,0 +1,17 @@
+# Simscape acausal Resistor (10 Ohm) solved bidirectionally for current and voltage
+Model {
+  Name "acausal_resistor"
+  System {
+    Name "acausal_resistor"
+    Block { BlockType "Reference" Name "VoltageDrive" SourceBlock "fl_lib/Electrical/Electrical Sources/DC Voltage Source" v0 "5.0" }
+    Block { BlockType "Reference" Name "ResistorSolveI" SourceBlock "fl_lib/Electrical/Electrical Elements/Resistor" R "10.0" }
+    Block { BlockType "Reference" Name "CurrentDrive" SourceBlock "fl_lib/Electrical/Electrical Sources/DC Current Source" i0 "0.5" }
+    Block { BlockType "Reference" Name "ResistorSolveV" SourceBlock "fl_lib/Electrical/Electrical Elements/Resistor" R "10.0" }
+    Block { BlockType "Reference" Name "Ground" SourceBlock "fl_lib/Electrical/Electrical Elements/Electrical Reference" }
+    Block { BlockType "Reference" Name "Solver" SourceBlock "nesl_utility/Solver Configuration" }
+    Line { LineType "Connection" SrcBlock "VoltageDrive" SrcPort "LConn1" DstBlock "ResistorSolveI" DstPort "LConn1" }
+    Line { LineType "Connection" SrcBlock "ResistorSolveI" SrcPort "RConn1" Branch { DstBlock "VoltageDrive" DstPort "RConn1" } Branch { DstBlock "Ground" DstPort "LConn1" } Branch { DstBlock "Solver" DstPort "RConn1" } }
+    Line { LineType "Connection" SrcBlock "CurrentDrive" SrcPort "LConn1" DstBlock "ResistorSolveV" DstPort "LConn1" }
+    Line { LineType "Connection" SrcBlock "ResistorSolveV" SrcPort "RConn1" Branch { DstBlock "CurrentDrive" DstPort "RConn1" } Branch { DstBlock "Ground" DstPort "LConn1" } }
+  }
+}

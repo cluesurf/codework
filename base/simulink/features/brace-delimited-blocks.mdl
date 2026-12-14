@@ -1,0 +1,22 @@
+# Explicit curly-brace blocks defining clamp(value, low, high)
+Model {
+  Name "clamp"
+  System {
+    Name "clamp"
+    Block { BlockType "Inport" Name "value" Port "1" }
+    Block { BlockType "Inport" Name "low" Port "2" }
+    Block { BlockType "Inport" Name "high" Port "3" }
+    Block { BlockType "RelationalOperator" Name "BelowLow" Operator "<" }
+    Block { BlockType "RelationalOperator" Name "AboveHigh" Operator ">" }
+    Block { BlockType "Switch" Name "ClampLow" Criteria "u2 ~= 0" }
+    Block { BlockType "Switch" Name "ClampHigh" Criteria "u2 ~= 0" }
+    Block { BlockType "Outport" Name "clamped" Port "1" }
+    Line { SrcBlock "value" SrcPort 1 Branch { DstBlock "BelowLow" DstPort 1 } Branch { DstBlock "AboveHigh" DstPort 1 } Branch { DstBlock "ClampHigh" DstPort 3 } }
+    Line { SrcBlock "low" SrcPort 1 Branch { DstBlock "BelowLow" DstPort 2 } Branch { DstBlock "ClampLow" DstPort 1 } }
+    Line { SrcBlock "high" SrcPort 1 Branch { DstBlock "AboveHigh" DstPort 2 } Branch { DstBlock "ClampHigh" DstPort 1 } }
+    Line { SrcBlock "AboveHigh" SrcPort 1 DstBlock "ClampHigh" DstPort 2 }
+    Line { SrcBlock "BelowLow" SrcPort 1 DstBlock "ClampLow" DstPort 2 }
+    Line { SrcBlock "ClampHigh" SrcPort 1 DstBlock "ClampLow" DstPort 3 }
+    Line { SrcBlock "ClampLow" SrcPort 1 DstBlock "clamped" DstPort 1 }
+  }
+}

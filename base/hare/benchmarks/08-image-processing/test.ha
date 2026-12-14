@@ -41,7 +41,7 @@ export fn main() void = {
 		os::exit(1);
 	};
 
-	let gray: []f64 = alloc([0.0...], in_count)!;
+	let gray: []f64 = alloc([0.0...], in_count);
 	defer free(gray);
 	for (let i = 0z; i < in_count; i += 1) {
 		const p = offset + i * 3;
@@ -49,7 +49,7 @@ export fn main() void = {
 	};
 
 	const out_count = out_w * out_h;
-	let pixels: []u8 = alloc([0u8...], out_count)!;
+	let pixels: []u8 = alloc([0u8...], out_count);
 	defer free(pixels);
 
 	const stats = process_image(gray, in_w, in_h, out_w, out_h, pixels);
@@ -61,7 +61,7 @@ export fn main() void = {
 		fmt::errorfln("Failed to open {} for writing", output_path)!;
 		os::exit(1);
 	};
-	const header = fmt::asprintf("P5\n{} {}\n255\n", out_w, out_h)!;
+	const header = fmt::asprintf("P5\n{} {}\n255\n", out_w, out_h);
 	defer free(header);
 	io::writeall(out_fh, strings::toutf8(header))!;
 	io::writeall(out_fh, pixels)!;

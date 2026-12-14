@@ -1,0 +1,17 @@
+record Node(value, next)
+
+procedure main()
+    local head, middle, tail, orphan_a, orphan_b
+    tail := Node("tail", &null)
+    middle := Node("middle", tail)
+    head := Node("head", middle)
+
+    orphan_a := Node("orphan-a", &null)
+    orphan_b := Node("orphan-b", orphan_a)
+    orphan_a.next := orphan_b
+    orphan_a := &null
+    orphan_b := &null
+
+    collect()
+    write(head.next.next.value)
+end

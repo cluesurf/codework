@@ -1,0 +1,17 @@
+module Enums where
+
+data TrafficLight = Red | Yellow | Green
+derive Eq TrafficLight
+derive Show TrafficLight
+derive Enum TrafficLight
+
+nextLight :: TrafficLight -> TrafficLight
+nextLight Red    = Green
+nextLight Green  = Yellow
+nextLight Yellow = Red
+
+main :: IO ()
+main = do
+  println (nextLight Red)
+  println (nextLight Green)
+  println (nextLight Yellow)

@@ -10,7 +10,7 @@
   "buildCommand": [
     "sh",
     "-c",
-    "mkdir -p \"$2/project\" && cp -R \"$1/.\" \"$2/project/\" && if [ -f \"$2/project/code.roc\" ] && [ ! -f \"$2/project/Code.roc\" ]; then cp \"$2/project/code.roc\" \"$2/project/Code.roc\"; fi && roc build --optimize --output \"$3\" \"$2/project/test.roc\"",
+    "mkdir -p \"$2/project\" && cp -R \"$1/.\" \"$2/project/\" && if [ -f \"$2/project/code.roc\" ] && [ ! -f \"$2/project/Code.roc\" ]; then cp \"$2/project/code.roc\" \"$2/project/Code.roc\"; fi && roc build --output \"$3\" \"$2/project/test.roc\"",
     "sh",
     "{benchmarkDirectory}",
     "{buildDirectory}",

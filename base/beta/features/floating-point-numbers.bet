@@ -1,0 +1,21 @@
+ORIGIN '~beta/basiclib/betaenv';
+INCLUDE '~beta/basiclib/numberio'
+-- program: descriptor --
+(#
+   circleArea:
+     (# radius, area: @real;
+     enter radius
+     do 3.141592653589793 * radius * radius -> area;
+     exit area
+     #);
+   area, posInf, notANum: @real;
+   isNaN: @boolean;
+do
+   2.5 -> circleArea -> area;
+   1.0 / 0.0 -> posInf;
+   0.0 / 0.0 -> notANum;
+   (notANum <> notANum) -> isNaN;
+   area -> putreal; newline;
+   posInf -> putreal; newline;
+   (if isNaN then 'NaN' -> putline if);
+#)

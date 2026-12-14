@@ -1,0 +1,15 @@
+# Structure-of-Arrays layout for 4 Particle { x, y, mass } records in separate f32x4 columns
+cap 0x0
+# Arena 0: x = [1, 2, 3, 4], Arena 1: y, Arena 2: mass
+arena 0 len=4 lane=f32x4 mut=true  align=64 ver=1
+arena 1 len=4 lane=f32x4 mut=false align=64 ver=1
+arena 2 len=4 lane=f32x4 mut=false align=64 ver=1
+
+node $x_col   = ArenaInput     f32x4 fg=1 pol=simd   proof=0 tok=read(0,1) a=0 b=0
+node $delta   = ConstF32       f32x1 fg=1 pol=simd   proof=0 tok=pure const=10.0
+node $x_next  = AddF32         f32x4 fg=1 pol=simd   proof=0 tok=pure a=$x_col b=$delta
+node $commit  = ArenaMutate    f32x4 fg=1 pol=simd   proof=0 tok=consume(0,1->2) a=0 val=$x_next
+# Contiguous x column is now [11, 12, 13, 14]; read particle[2].x -> 13.0
+node $p2_x    = ArenaLoadF32   f32x1 fg=2 pol=scalar proof=1 tok=read(0,2) a=0 idx=2
+node $checked = AssertContract f32x1 fg=2 pol=scalar proof=0 tok=pure a=$p2_x b=0
+output $checked

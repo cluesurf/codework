@@ -64,9 +64,9 @@ export type image_stats = struct {
 
 export fn process_image(gray: []f64, in_w: size, in_h: size, out_w: size, out_h: size, pixels: []u8) image_stats = {
 	const out_count = out_w * out_h;
-	let resized: []f64 = alloc([0.0...], out_count)!;
-	let blurred: []f64 = alloc([0.0...], out_count)!;
-	let edges: []f64 = alloc([0.0...], out_count)!;
+	let resized: []f64 = alloc([0.0...], out_count);
+	let blurred: []f64 = alloc([0.0...], out_count);
+	let edges: []f64 = alloc([0.0...], out_count);
 	defer free(resized);
 	defer free(blurred);
 	defer free(edges);

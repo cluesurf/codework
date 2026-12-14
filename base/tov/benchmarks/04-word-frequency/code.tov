@@ -1,4 +1,3 @@
-// Authored from upstream Tov documentation awaiting maintainer execution verification.
 // ASCII word frequency counter with deterministic count-desc and ASCII-asc ordering.
 
 export type WordCount = {
@@ -12,14 +11,14 @@ export type WordFrequencyResult = {
   uniqueWords: int
 }
 
-export function countWordFrequencies(bytes: Uint8Array): WordFrequencyResult {
+export function countWordFrequencies(text: string): WordFrequencyResult {
   const counts = new Map<string, int>()
   let totalWords: int = 0
   let i: int = 0
-  const len: int = bytes.length
+  const len: int = text.length
 
   while (i < len) {
-    let b = bytes[i]!
+    let b = text.charCodeAt(i)
     const isUpper = b >= 65 && b <= 90
     const isLower = b >= 97 && b <= 122
     if (!isUpper && !isLower) {
@@ -27,20 +26,17 @@ export function countWordFrequencies(bytes: Uint8Array): WordFrequencyResult {
       continue
     }
 
-    let word = ""
+    const start: int = i
     while (i < len) {
-      b = bytes[i]!
-      if (b >= 65 && b <= 90) {
-        word += String.fromCharCode(b + 32)
-        i++
-      } else if (b >= 97 && b <= 122) {
-        word += String.fromCharCode(b)
+      b = text.charCodeAt(i)
+      if ((b >= 65 && b <= 90) || (b >= 97 && b <= 122)) {
         i++
       } else {
         break
       }
     }
 
+    const word = text.slice(start, i).toLowerCase()
     totalWords++
     counts.set(word, (counts.get(word) ?? 0) + 1)
   }

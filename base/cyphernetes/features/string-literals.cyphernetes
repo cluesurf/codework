@@ -1,0 +1,13 @@
+// Double-quoted strings support standard escape sequences including \" and \n.
+// greeting holds Hello, "world" followed by a line feed (length 15).
+CREATE (banner:ConfigMap {
+  name: "greeting-banner",
+  data: {
+    greeting: "Hello, \"world\"\n",
+    length: 15
+  }
+});
+
+MATCH (banner:ConfigMap {name: "greeting-banner"})
+WHERE banner.data.greeting CONTAINS "\"world\""
+RETURN banner.data.greeting AS greeting, banner.data.length AS length;

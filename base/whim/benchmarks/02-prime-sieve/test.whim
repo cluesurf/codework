@@ -1,16 +1,16 @@
 use Whim\Env;
 use Whim\Int;
 
-require './code.whim';
+require!(directory!() . '/code.whim');
 
-$args = Env\arguments();
+$args = Env\get_arguments();
 $limit = 1000000;
-if (length!($args) >= 1) {
-  $parsed = Int\parse($args[0]);
+if (length!($args) >= 1u) {
+  $parsed = Int\try_parse($args[0]);
   if ($parsed is int) {
     $limit = $parsed;
   }
 }
 
-($count, $last_prime, $total) = sieve_primes($limit);
-write_line!($count . ' ' . $last_prime . ' ' . $total);
+$result = sieve_primes($limit);
+write_line!($result->count . ' ' . $result->last_prime . ' ' . $result->total);

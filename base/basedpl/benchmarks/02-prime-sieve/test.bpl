@@ -1,6 +1,6 @@
-•import "code.bpl"
-
-args ← •args
-limit ← { 0ₓ < ≢ ⍵ : •parse_int (0 ⌷ ⍵) ◇ 1000000ₓ } args
-result ← SievePrimes limit
-•out (•fmt_int (0 ⌷ result)) , " " , (•fmt_int (1 ⌷ result)) , " " , (•fmt_int (2 ⌷ result))
+code ← •load "./code.bpl"
+args ← •host "args"
+parse_int ← { ⌊ₓ (0⌷(1⌷(•vfi ω))) }
+limit ← { (0ₓ < ≢ω) ? parse_int (0⌷ω) ; 1000000ₓ } args
+result ← code.sieve_primes limit
+_ ← "-" •nput ((⍬ ⍕ result) , (•ucs 10ₓ))

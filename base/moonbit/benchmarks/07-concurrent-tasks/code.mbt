@@ -100,6 +100,35 @@ fn percent_encode(input : String) -> String {
   sb.to_string()
 }
 
+fn parse_int64_opt(s : String) -> Int64? {
+  let len = s.length()
+  if len == 0 {
+    return None
+  }
+  let mut i = 0
+  let mut neg = false
+  let first = s.code_unit_at(0).to_int()
+  if first == 45 {
+    neg = true
+    i = 1
+  } else if first == 43 {
+    i = 1
+  }
+  if i >= len {
+    return None
+  }
+  let mut val : Int64 = 0L
+  while i < len {
+    let c = s.code_unit_at(i).to_int()
+    if c < 48 || c > 57 {
+      return None
+    }
+    val = val * 10L + (c - 48).to_int64()
+    i = i + 1
+  }
+  Some(if neg { -val } else { val })
+}
+
 async fn run_job(base_url : String, job : JobSpec) -> JobResult {
   if job.timeout_ms <= 0 {
     return { id: job.id, outcome: Timeout }
@@ -112,8 +141,10 @@ async fn run_job(base_url : String, job : JobSpec) -> JobResult {
         HttpError(response.code)
       } else {
         let text = trim_ascii(body.text())
-        let val = @strconv.parse_int64(text) catch { _ => return Timeout }
-        Ok(val)
+        match parse_int64_opt(text) {
+          Some(val) => Ok(val)
+          None => Timeout
+        }
       }
     })
     { id: job.id, outcome }

@@ -1,0 +1,14 @@
+procedure dynamic_sequence()
+    local slot, numeric_sum, text_length
+    slot := 10
+    numeric_sum := slot + 5
+    slot := "ten"
+    text_length := *slot
+    return [numeric_sum, text_length]
+end
+
+procedure main()
+    local results
+    results := dynamic_sequence()
+    write(results[1], ", ", results[2])
+end

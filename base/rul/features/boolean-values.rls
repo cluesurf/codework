@@ -1,0 +1,17 @@
+# Distinct maskx1 boolean values support NOT, AND, and OR without implicit integer coercion
+cap 0x0
+
+node $is_ready  = ConstBool      maskx1 fg=1 pol=scalar proof=0 tok=pure const=true
+node $has_error = ConstBool      maskx1 fg=1 pol=scalar proof=0 tok=pure const=false
+node $no_error  = MaskNot        maskx1 fg=1 pol=scalar proof=0 tok=pure a=$has_error b=0
+node $can_run   = MaskAnd        maskx1 fg=1 pol=scalar proof=0 tok=pure a=$is_ready b=$no_error
+node $three     = ConstI64       i64x1  fg=1 pol=scalar proof=0 tok=pure const=3
+node $five      = ConstI64       i64x1  fg=1 pol=scalar proof=0 tok=pure const=5
+node $gt_check  = CmpGt          maskx1 fg=1 pol=scalar proof=0 tok=pure a=$three b=$five
+node $bad_path  = MaskOr         maskx1 fg=1 pol=scalar proof=0 tok=pure a=$has_error b=$gt_check
+node $not_bad   = MaskNot        maskx1 fg=1 pol=scalar proof=0 tok=pure a=$bad_path b=0
+node $all_ok    = MaskAnd        maskx1 fg=1 pol=scalar proof=0 tok=pure a=$can_run b=$not_bad
+node $one       = ConstI64       i64x1  fg=1 pol=scalar proof=0 tok=pure const=1
+node $flag      = SelectZero     i64x1  fg=1 pol=scalar proof=0 tok=pure a=$all_ok b=$one
+node $checked   = AssertContract i64x1  fg=1 pol=scalar proof=0 tok=pure a=$flag b=0
+output $checked

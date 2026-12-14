@@ -1,0 +1,10 @@
+module LineComments where
+
+-- Multiply the given integer by two.
+doubleValue :: Int -> Int
+doubleValue n = 2 * n -- multiply input by 2
+
+main :: IO ()
+main = do
+  println (doubleValue 6)
+  println (doubleValue (-3))

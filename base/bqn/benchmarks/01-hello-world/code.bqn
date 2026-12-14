@@ -1,1 +1,1 @@
-Greet ⇐ { "Hello, world!" }
+Greet ⇐ { 𝕩 ⋄ "Hello, world!" }

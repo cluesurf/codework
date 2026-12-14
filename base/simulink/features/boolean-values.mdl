@@ -1,0 +1,25 @@
+# Strict boolean flags and logical NOT, AND, OR operations
+Model {
+  Name "boolean_values"
+  ConfigurationSet {
+    Name "StrictBoolean"
+    BooleanDataType "on"
+  }
+  System {
+    Name "boolean_values"
+    Block { BlockType "Constant" Name "isReady" Value "true" OutDataTypeStr "boolean" }
+    Block { BlockType "Constant" Name "hasError" Value "false" OutDataTypeStr "boolean" }
+    Block { BlockType "Logic" Name "NotError" Operator "NOT" OutDataTypeStr "boolean" }
+    Block { BlockType "Logic" Name "NotReady" Operator "NOT" OutDataTypeStr "boolean" }
+    Block { BlockType "Logic" Name "CanProceed" Operator "AND" OutDataTypeStr "boolean" }
+    Block { BlockType "Logic" Name "IsBlocked" Operator "OR" OutDataTypeStr "boolean" }
+    Block { BlockType "Outport" Name "proceed" Port "1" OutDataTypeStr "boolean" }
+    Block { BlockType "Outport" Name "blocked" Port "2" OutDataTypeStr "boolean" }
+    Line { SrcBlock "isReady" SrcPort 1 Branch { DstBlock "CanProceed" DstPort 1 } Branch { DstBlock "NotReady" DstPort 1 } }
+    Line { SrcBlock "hasError" SrcPort 1 Branch { DstBlock "NotError" DstPort 1 } Branch { DstBlock "IsBlocked" DstPort 2 } }
+    Line { SrcBlock "NotError" SrcPort 1 DstBlock "CanProceed" DstPort 2 }
+    Line { SrcBlock "NotReady" SrcPort 1 DstBlock "IsBlocked" DstPort 1 }
+    Line { SrcBlock "CanProceed" SrcPort 1 DstBlock "proceed" DstPort 1 }
+    Line { SrcBlock "IsBlocked" SrcPort 1 DstBlock "blocked" DstPort 1 }
+  }
+}

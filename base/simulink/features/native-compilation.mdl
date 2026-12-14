@@ -1,0 +1,23 @@
+# Simulink Coder standalone native executable printing "Hello, Ada!"
+Model {
+  Name "hello"
+  ConfigurationSet {
+    Name "NativeExecutable"
+    SystemTargetFile "grt.tlc"
+    TargetLang "C"
+    GenCodeOnly "off"
+    BuildConfiguration "Faster Runs"
+  }
+  System {
+    Name "hello"
+    Block { BlockType "StringConstant" Name "Message" String "Hello, Ada!" }
+    Block { BlockType "Display" Name "PrintGreeting" }
+    Block { BlockType "Outport" Name "greeting" Port "1" }
+    Line {
+      SrcBlock "Message"
+      SrcPort 1
+      Branch { DstBlock "PrintGreeting" DstPort 1 }
+      Branch { DstBlock "greeting" DstPort 1 }
+    }
+  }
+}

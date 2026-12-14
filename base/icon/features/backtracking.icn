@@ -1,0 +1,14 @@
+procedure color()
+    suspend "red" | "green" | "blue"
+end
+
+procedure allowed(choice)
+    if choice == "blue" then return choice
+    fail
+end
+
+procedure main()
+    local choice
+    if (choice := color()) & allowed(choice) then
+        write(choice)
+end

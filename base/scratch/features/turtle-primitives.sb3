@@ -1,0 +1,14 @@
+when green flag clicked
+erase all
+delete all of [vertices v]
+go to x: (0) y: (0)
+point in direction (0)
+pen down
+repeat (4)
+  move (10) steps
+  turn cw (90) degrees
+  add (join (round (x position)) (join [, ] (round (y position)))) to [vertices v]
+end
+pen up
+set [finalHeading v] to (direction)
+say (join (vertices) (join [ heading ] (finalHeading)))

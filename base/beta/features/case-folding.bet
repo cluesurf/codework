@@ -1,0 +1,14 @@
+ORIGIN '~beta/basiclib/betaenv'
+-- program: descriptor --
+(#
+   runCounter:
+     (# TotalCount: @integer;
+     do 0 -> TotalCount;
+        totalcount + 1 -> totalcount;
+        totalcount + 1 -> totalcount;
+     exit TOTALCOUNT
+     #);
+do
+   runCounter -> putint;
+   newline;
+#)

@@ -1,0 +1,25 @@
+# Triggers structured diagnostic ID Simulink:DataType:DataTypeMismatch
+Model {
+  Name "structured_error_codes"
+  ConfigurationSet {
+    Name "Diagnostics"
+    StrictBusMsg "ErrorLevel1"
+    SignalResolutionControl "UseLocalSettings"
+  }
+  System {
+    Name "structured_error_codes"
+    Block {
+      BlockType "StringConstant"
+      Name "TextSource"
+      String "abc"
+    }
+    Block {
+      BlockType "SignalSpecification"
+      Name "IntegerSink"
+      OutDataTypeStr "int32"
+    }
+    Block { BlockType "Outport" Name "value" Port "1" OutDataTypeStr "int32" }
+    Line { SrcBlock "TextSource" SrcPort 1 DstBlock "IntegerSink" DstPort 1 }
+    Line { SrcBlock "IntegerSink" SrcPort 1 DstBlock "value" DstPort 1 }
+  }
+}

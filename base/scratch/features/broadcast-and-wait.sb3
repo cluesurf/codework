@@ -1,0 +1,11 @@
+when green flag clicked
+delete all of [log v]
+broadcast [tick v] and wait
+add [done] to [log v]
+say (log) // workerA workerB done
+
+when I receive [tick v]
+add [workerA] to [log v]
+
+when I receive [tick v]
+add [workerB] to [log v]

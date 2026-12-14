@@ -1,0 +1,18 @@
+# IEEE-754 f64 circleArea(2.5) = 19.634954084936208 plus Infinity and NaN checks
+cap 0x0
+
+node $pi       = ConstF64       f64x1  fg=1 pol=scalar proof=0 tok=pure const=3.141592653589793
+node $radius   = ConstF64       f64x1  fg=1 pol=scalar proof=0 tok=pure const=2.5
+node $r_sq     = Mul            f64x1  fg=1 pol=scalar proof=0 tok=pure a=$radius b=$radius
+node $area     = Mul            f64x1  fg=1 pol=scalar proof=0 tok=pure a=$pi b=$r_sq
+node $one      = ConstF64       f64x1  fg=2 pol=scalar proof=0 tok=pure const=1.0
+node $zero     = ConstF64       f64x1  fg=2 pol=scalar proof=0 tok=pure const=0.0
+node $pos_inf  = Div            f64x1  fg=2 pol=scalar proof=0 tok=pure a=$one b=$zero
+node $nan_val  = Div            f64x1  fg=2 pol=scalar proof=0 tok=pure a=$zero b=$zero
+node $inf_fin  = CheckFiniteF64 maskx1 fg=2 pol=scalar proof=0 tok=pure a=$pos_inf b=0
+node $nan_self = CmpNe          maskx1 fg=2 pol=scalar proof=0 tok=pure a=$nan_val b=$nan_val
+node $not_fin  = MaskNot        maskx1 fg=2 pol=scalar proof=0 tok=pure a=$inf_fin b=0
+node $ieee_ok  = MaskAnd        maskx1 fg=2 pol=scalar proof=0 tok=pure a=$not_fin b=$nan_self
+node $selected = SelectZero     f64x1  fg=2 pol=scalar proof=0 tok=pure a=$ieee_ok b=$area
+node $checked  = AssertContract f64x1  fg=2 pol=scalar proof=0 tok=pure a=$selected b=0
+output $checked

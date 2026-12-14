@@ -1,0 +1,17 @@
+global probe_count
+
+procedure safe_divides(divisor, dividend)
+    return (divisor ~= 0) & (dividend % divisor = 0)
+end
+
+procedure probe_side_effect()
+    probe_count +:= 1
+    return 1
+end
+
+procedure main()
+    probe_count := 0
+    if safe_divides(0, 10) then write("true") else write("false")
+    if 1 | probe_side_effect() then write("true")
+    write("probe_count=", probe_count)
+end

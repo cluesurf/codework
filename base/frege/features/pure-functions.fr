@@ -1,0 +1,10 @@
+module PureFunctions where
+
+squareSum :: Int -> Int -> Int
+squareSum a b = a * a + b * b
+
+-- Calling `println` inside `squareSum` fails static type checking because
+-- `println` produces `IO ()`, which cannot unify with pure `Int`.
+
+main :: IO ()
+main = println (squareSum 3 4)

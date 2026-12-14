@@ -1,0 +1,15 @@
+module LexicalScope where
+
+base :: Int
+base = 10
+
+addBase :: Int -> Int
+addBase x = x + base
+
+callWithShadowedBase :: Int
+callWithShadowedBase =
+  let base = 100
+  in addBase 5
+
+main :: IO ()
+main = println callWithShadowedBase

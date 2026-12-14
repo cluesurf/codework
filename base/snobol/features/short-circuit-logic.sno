@@ -1,0 +1,20 @@
+* Failure aborts left-to-right evaluation before the right operand runs
+        DEFINE('SAFE_DIVIDES(DIVISOR,DIVIDEND)')        :(END_SD)
+SAFE_DIVIDES
+        NE(DIVISOR, 0) EQ(REMDR(DIVIDEND, DIVISOR), 0)  :S(SD_YES)
+        SAFE_DIVIDES = 'false'                          :(RETURN)
+SD_YES  SAFE_DIVIDES = 'true'                           :(RETURN)
+END_SD
+        DEFINE('PROBE_SIDE_EFFECT()')                   :(END_PR)
+PROBE_SIDE_EFFECT
+        PROBE_COUNT = PROBE_COUNT + 1                   :(RETURN)
+END_PR
+        PROBE_COUNT = 0
+        OUTPUT = SAFE_DIVIDES(0, 10)
+        OUTPUT = SAFE_DIVIDES(2, 10)
+        IDENT(1, 1)                                     :S(OR_TRUE)
+        PROBE_SIDE_EFFECT()                             :S(OR_TRUE)
+        OR_RESULT = 'false'                             :(OR_DONE)
+OR_TRUE OR_RESULT = 'true'
+OR_DONE OUTPUT = OR_RESULT ' probe=' PROBE_COUNT
+END

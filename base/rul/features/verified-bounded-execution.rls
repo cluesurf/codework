@@ -1,0 +1,14 @@
+# Packet header scan over at most 8 bytes is statically bounded in Rul's acyclic SSA-DAG
+cap 0x0
+arena 0 len=8 lane=u8x64 mut=false align=64 ver=1
+
+node $hdr      = ArenaInput     u8x64   fg=1 pol=simd   proof=1 tok=read(0,1) a=0 b=0
+node $max_hops = ConstI64       i64x1   fg=1 pol=scalar proof=0 tok=pure const=8
+node $tag      = ConstU8        u8x1    fg=1 pol=simd   proof=0 tok=pure const=0x45
+node $matches  = CmpEq          maskx64 fg=1 pol=simd   proof=0 tok=pure a=$hdr b=$tag
+node $hits     = ReduceCount    i64x1   fg=1 pol=simd   proof=0 tok=pure a=$matches b=0
+# Unbounded while loops have no valid encoding in Rul and are rejected before load
+node $bounded  = CmpLe          maskx1  fg=1 pol=scalar proof=1 tok=pure a=$hits b=$max_hops
+node $accepted = SelectZero     i64x1   fg=1 pol=scalar proof=0 tok=pure a=$bounded b=$hits
+node $checked  = AssertContract i64x1   fg=1 pol=scalar proof=0 tok=pure a=$accepted b=0
+output $checked

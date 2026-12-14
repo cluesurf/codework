@@ -1,0 +1,11 @@
+procedure inspect_primes()
+    local primes
+    primes := [2, 3, 5, 7, 11]
+    return [*primes, primes[1], primes[-1]]
+end
+
+procedure main()
+    local summary
+    summary := inspect_primes()
+    write(summary[1], ", ", summary[2], ", ", summary[3])
+end

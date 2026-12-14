@@ -1,0 +1,19 @@
+# Fixed-Point Designer Money type with 0.01 scale: 12.50 + 3.75 = 16.25, 10.00 * 2 = 20.00
+Model {
+  Name "fixed_point_money"
+  System {
+    Name "fixed_point_money"
+    Block { BlockType "Constant" Name "PriceA" Value "12.50" OutDataTypeStr "fixdt(0, 17, 0.01, 0)" }
+    Block { BlockType "Constant" Name "PriceB" Value "3.75" OutDataTypeStr "fixdt(0, 17, 0.01, 0)" }
+    Block { BlockType "Constant" Name "UnitPrice" Value "10.00" OutDataTypeStr "fixdt(0, 17, 0.01, 0)" }
+    Block { BlockType "Sum" Name "AddMoney" Inputs "++" OutDataTypeStr "fixdt(0, 17, 0.01, 0)" }
+    Block { BlockType "Gain" Name "DoubleMoney" Gain "2" OutDataTypeStr "fixdt(0, 17, 0.01, 0)" }
+    Block { BlockType "Outport" Name "sumOut" Port "1" OutDataTypeStr "fixdt(0, 17, 0.01, 0)" }
+    Block { BlockType "Outport" Name "doubledOut" Port "2" OutDataTypeStr "fixdt(0, 17, 0.01, 0)" }
+    Line { SrcBlock "PriceA" SrcPort 1 DstBlock "AddMoney" DstPort 1 }
+    Line { SrcBlock "PriceB" SrcPort 1 DstBlock "AddMoney" DstPort 2 }
+    Line { SrcBlock "UnitPrice" SrcPort 1 DstBlock "DoubleMoney" DstPort 1 }
+    Line { SrcBlock "AddMoney" SrcPort 1 DstBlock "sumOut" DstPort 1 }
+    Line { SrcBlock "DoubleMoney" SrcPort 1 DstBlock "doubledOut" DstPort 1 }
+  }
+}

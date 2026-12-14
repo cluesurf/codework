@@ -1,0 +1,15 @@
+@function clamp($value, $low, $high) {
+  @if $value < $low {
+    @return $low;
+  }
+  @if $value > $high {
+    @return $high;
+  }
+  @return $value;
+}
+
+.bounds-demo {
+  --clamped-high: #{clamp(15, 0, 10)};
+  --clamped-low: #{clamp(-3, 0, 10)};
+  --clamped-mid: #{clamp(7, 0, 10)};
+}

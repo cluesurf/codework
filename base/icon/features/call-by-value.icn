@@ -1,0 +1,11 @@
+procedure add_ten_locally(amount)
+    amount := amount + 10
+    return amount
+end
+
+procedure main()
+    local price, updated
+    price := 50
+    updated := add_ten_locally(price)
+    write("returned=", updated, " price=", price)
+end

@@ -1,0 +1,21 @@
+ORIGIN '~beta/basiclib/betaenv'
+-- program: descriptor --
+(#
+   Animal:
+     (# sound:<
+          (# voice: ^text;
+          do 'silent' -> voice[];
+             INNER;
+          exit voice[]
+          #);
+     #);
+   Dog: Animal (# sound::< (# do 'woof' -> voice[] #) #);
+   Cat: Animal (# sound::< (# do 'meow' -> voice[] #) #);
+   pets: [2] ^Animal;
+do
+   &Dog[] -> pets[1][];
+   &Cat[] -> pets[2][];
+   (for i: pets.range repeat
+      pets[i].sound -> putline;
+   for);
+#)

@@ -1,0 +1,10 @@
+* FENCE blocks backtracking into earlier alternatives on failure
+        PAT = ('a' | 'ab') FENCE 'c'
+        'abc' PAT . MATCHED                             :S(OK1)F(FAIL1)
+OK1     OUTPUT = 'abc -> ' MATCHED                      :(TRY2)
+FAIL1   OUTPUT = 'abc -> fail'
+TRY2    'ac' PAT . MATCHED                              :S(OK2)F(FAIL2)
+OK2     OUTPUT = 'ac -> ' MATCHED                       :(DONE)
+FAIL2   OUTPUT = 'ac -> fail'
+DONE
+END

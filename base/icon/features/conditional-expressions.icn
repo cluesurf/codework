@@ -1,0 +1,16 @@
+procedure classify(temperature)
+    local tier
+    tier := if temperature >= 30 then
+        "hot"
+    else if temperature >= 15 then
+        "mild"
+    else
+        "cold"
+    return tier
+end
+
+procedure main()
+    write(classify(32))
+    write(classify(20))
+    write(classify(5))
+end

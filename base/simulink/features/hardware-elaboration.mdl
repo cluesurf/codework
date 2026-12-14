@@ -1,0 +1,28 @@
+# Parameterized HDL Coder ShiftRegister(stages = 3, width = 8) elaborated at compile time
+Model {
+  Name "shift_register_elab"
+  System {
+    Name "shift_register_elab"
+    Block { BlockType "Inport" Name "din" Port "1" OutDataTypeStr "fixdt(0, 8, 0)" }
+    Block {
+      BlockType "SubSystem" Name "ShiftRegister"
+      MaskVariables "stages=@1;width=@2;" MaskValueString "3|8"
+      MaskInitialization "build_shift_register(gcb, stages, width);"
+      System {
+        Name "ShiftRegister"
+        Block { BlockType "Inport" Name "in" Port "1" }
+        Block { BlockType "Delay" Name "Stage1" DelayLength "1" OutDataTypeStr "fixdt(0, 8, 0)" }
+        Block { BlockType "Delay" Name "Stage2" DelayLength "1" OutDataTypeStr "fixdt(0, 8, 0)" }
+        Block { BlockType "Delay" Name "Stage3" DelayLength "1" OutDataTypeStr "fixdt(0, 8, 0)" }
+        Block { BlockType "Outport" Name "out" Port "1" }
+        Line { SrcBlock "in" SrcPort 1 DstBlock "Stage1" DstPort 1 }
+        Line { SrcBlock "Stage1" SrcPort 1 DstBlock "Stage2" DstPort 1 }
+        Line { SrcBlock "Stage2" SrcPort 1 DstBlock "Stage3" DstPort 1 }
+        Line { SrcBlock "Stage3" SrcPort 1 DstBlock "out" DstPort 1 }
+      }
+    }
+    Block { BlockType "Outport" Name "dout" Port "1" OutDataTypeStr "fixdt(0, 8, 0)" }
+    Line { SrcBlock "din" SrcPort 1 DstBlock "ShiftRegister" DstPort 1 }
+    Line { SrcBlock "ShiftRegister" SrcPort 1 DstBlock "dout" DstPort 1 }
+  }
+}

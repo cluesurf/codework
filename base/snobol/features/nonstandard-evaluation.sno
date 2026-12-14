@@ -1,0 +1,10 @@
+* Compile expression text into a deferred EXPRESSION and evaluate it
+        DEFINE('LABEL_EXPR(SRC)DEFERRED,VAL')           :(END_LBL)
+LABEL_EXPR
+        DEFERRED = CONVERT(SRC, 'EXPRESSION')
+        VAL = EVAL(DEFERRED)
+        LABEL_EXPR = SRC ' = ' VAL                      :(RETURN)
+END_LBL
+        OUTPUT = LABEL_EXPR('2 + 3')
+        OUTPUT = LABEL_EXPR('4 * 5')
+END

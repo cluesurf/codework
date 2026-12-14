@@ -1,0 +1,10 @@
+module GenericTypes where
+
+firstOrDefault :: [a] -> a -> a
+firstOrDefault [] fallback       = fallback
+firstOrDefault (headItem:_) _    = headItem
+
+main :: IO ()
+main = do
+  println (firstOrDefault [10, 20] 0)
+  println (firstOrDefault [] "none")

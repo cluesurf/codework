@@ -1,5 +1,4 @@
-// Authored from upstream Tov documentation awaiting maintainer execution verification.
-// Sieve of Eratosthenes using typed byte storage and 64-bit integer summation.
+// Sieve of Eratosthenes using a boolean composite array and 64-bit integer summation.
 
 export type SieveSummary = {
   count: int
@@ -12,17 +11,14 @@ export function primeSieve(limit: int): SieveSummary {
     return { count: 0, lastPrime: 0, sum: 0 }
   }
 
-  const isPrime = new Uint8Array(limit + 1)
-  for (let i: int = 2; i <= limit; i++) {
-    isPrime[i] = 1
-  }
+  const composite: bool[] = new Array<bool>(limit + 1)
 
   let p: int = 2
   while (p * p <= limit) {
-    if (isPrime[p] === 1) {
+    if (!composite[p]) {
       let m: int = p * p
       while (m <= limit) {
-        isPrime[m] = 0
+        composite[m] = true
         m += p
       }
     }
@@ -33,7 +29,7 @@ export function primeSieve(limit: int): SieveSummary {
   let lastPrime: int = 0
   let sum: int = 0
   for (let n: int = 2; n <= limit; n++) {
-    if (isPrime[n] === 1) {
+    if (!composite[n]) {
       count++
       lastPrime = n
       sum += n

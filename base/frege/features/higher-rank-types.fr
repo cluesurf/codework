@@ -1,0 +1,9 @@
+module HigherRankTypes where
+
+applyToBoth :: (forall a. [a] -> Int) -> [Int] -> [String] -> (Int, Int)
+applyToBoth transform numbers words = (transform numbers, transform words)
+
+-- Passing a monomorphic `[Int] -> Int` function fails at compile time.
+
+main :: IO ()
+main = println (applyToBoth length [1, 2, 3] ["a", "b"])

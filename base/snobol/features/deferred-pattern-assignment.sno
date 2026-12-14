@@ -1,0 +1,14 @@
+* Deferred assignment . updates HEAD only if the entire match succeeds
+        KEY_PAT = SPAN(&LCASE) . HEAD '='
+        HEAD = 'init'
+        SUBJECT = 'port=80'
+        SUBJECT KEY_PAT                                 :S(M1)F(F1)
+M1      OUTPUT = 'matched head=' HEAD                   :(NEXT)
+F1      OUTPUT = 'failed head=' HEAD
+NEXT    HEAD = 'init'
+        SUBJECT = 'port80'
+        SUBJECT KEY_PAT                                 :S(M2)F(F2)
+M2      OUTPUT = 'matched head=' HEAD                   :(DONE)
+F2      OUTPUT = 'failed head=' HEAD
+DONE
+END

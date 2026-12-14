@@ -1,0 +1,16 @@
+$card-breakpoint: 400px;
+
+.card-shell {
+  container-name: card-panel;
+  container-type: inline-size;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+
+  @container card-panel (min-width: #{$card-breakpoint}) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,17 @@
+module OperatorOverloading where
+
+data Vec2 = Vec2 Int Int
+derive Eq Vec2
+derive Ord Vec2
+derive Show Vec2
+
+instance Num Vec2 where
+  Vec2 x1 y1 + Vec2 x2 y2 = Vec2 (x1 + x2) (y1 + y2)
+  Vec2 x1 y1 - Vec2 x2 y2 = Vec2 (x1 - x2) (y1 - y2)
+  Vec2 x1 y1 * Vec2 x2 y2 = Vec2 (x1 * x2) (y1 * y2)
+  negate (Vec2 x y)       = Vec2 (negate x) (negate y)
+  fromInt n               = Vec2 n n
+  fromInteger n           = Vec2 (fromInteger n) (fromInteger n)
+
+main :: IO ()
+main = println (Vec2 1 2 + Vec2 3 4)

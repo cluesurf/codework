@@ -1,0 +1,9 @@
+module Tuples where
+
+author :: (String, Int)
+author = ("Ada", 1843)
+
+main :: IO ()
+main = do
+  println (fst author)
+  println (snd author)

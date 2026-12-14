@@ -1,0 +1,25 @@
+# String literal with escaped quotes and newline escape
+Model {
+  Name "string_literals"
+  System {
+    Name "string_literals"
+    Block {
+      BlockType "StringConstant"
+      Name "greeting"
+      String "Hello, \"world\"\n"
+    }
+    Block {
+      BlockType "StringLength"
+      Name "GreetingLength"
+    }
+    Block { BlockType "Outport" Name "textOut" Port "1" }
+    Block { BlockType "Outport" Name "lengthOut" Port "2" }
+    Line {
+      SrcBlock "greeting"
+      SrcPort 1
+      Branch { DstBlock "textOut" DstPort 1 }
+      Branch { DstBlock "GreetingLength" DstPort 1 }
+    }
+    Line { SrcBlock "GreetingLength" SrcPort 1 DstBlock "lengthOut" DstPort 1 }
+  }
+}

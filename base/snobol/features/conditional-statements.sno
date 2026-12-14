@@ -1,0 +1,20 @@
+* Multi-way conditional statements using predicates and :S/:F gotos
+        DEFINE('RECORD_SIGN(N,LOG)IDX')                 :(END_SIGN)
+RECORD_SIGN
+        IDX = LOG<'len'> + 1
+        LOG<'len'> = IDX
+        GT(N, 0)                                        :S(SIGN_POS)
+        EQ(N, 0)                                        :S(SIGN_ZERO)
+        LOG<IDX> = 'neg'                                :(RETURN)
+SIGN_POS
+        LOG<IDX> = 'pos'                                :(RETURN)
+SIGN_ZERO
+        LOG<IDX> = 'zero'                               :(RETURN)
+END_SIGN
+        LOG = TABLE()
+        LOG<'len'> = 0
+        RECORD_SIGN(4, LOG)
+        RECORD_SIGN(0, LOG)
+        RECORD_SIGN(-9, LOG)
+        OUTPUT = LOG<1> ' ' LOG<2> ' ' LOG<3>
+END

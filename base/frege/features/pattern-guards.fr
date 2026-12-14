@@ -1,0 +1,13 @@
+module PatternGuards where
+
+comparePair :: (Int, Int) -> String
+comparePair (x, y)
+  | x == y    = "equal"
+  | x > y     = "greater"
+  | otherwise = "less"
+
+main :: IO ()
+main = do
+  println (comparePair (3, 3))
+  println (comparePair (5, 2))
+  println (comparePair (1, 4))

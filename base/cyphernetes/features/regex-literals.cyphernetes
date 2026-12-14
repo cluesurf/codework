@@ -1,0 +1,8 @@
+// The =~ operator evaluates regular expression patterns directly in WHERE.
+// Matches "1.4.2" (release-valid) and rejects "v1.4" (release-invalid).
+CREATE (valid:ConfigMap {name: "release-valid", data: {version: "1.4.2"}});
+CREATE (invalid:ConfigMap {name: "release-invalid", data: {version: "v1.4"}});
+
+MATCH (release:ConfigMap)
+WHERE release.data.version =~ "^[0-9]+\.[0-9]+\.[0-9]+$"
+RETURN release.metadata.name AS release, release.data.version AS version;

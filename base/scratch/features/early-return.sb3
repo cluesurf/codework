@@ -1,0 +1,20 @@
+define first_even
+set [i v] to (1)
+repeat (length of [nums v])
+  set [value v] to (item (i) of [nums v])
+  if <((value) mod (2)) = (0)> then
+    set [result v] to (value)
+    stop [this script v]
+  end
+  change [i v] by (1)
+end
+set [result v] to (-1)
+
+when green flag clicked
+delete all of [nums v]
+add (1) to [nums v]
+add (3) to [nums v]
+add (8) to [nums v]
+add (10) to [nums v]
+first_even
+say (result) // 8

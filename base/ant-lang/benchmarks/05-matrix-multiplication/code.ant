@@ -1,17 +1,14 @@
-type MatrixSummary = {
+export type MatrixSummary = {
   size: int,
-  trace: float,
-  sum: float,
-  c00: float,
-  cmid: float,
-  clast: float,
+  trace: float64,
+  sum: float64,
+  c00: float64,
+  cmid: float64,
+  clast: float64,
 }
 
-func multiplyMatrices(n: int, a: Array[float], b: Array[float]): MatrixSummary {
-  var c: Array[float] = []
-  for _ in Iter.range(0, n * n) {
-    Array.push(c, 0.0)
-  }
+export func multiplyMatrices(n: int, a: Array[float64], b: Array[float64]): MatrixSummary {
+  var c = Array.filled(n * n, 0.0)
 
   for i in Iter.range(0, n) {
     var rowA = i * n

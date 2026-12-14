@@ -1,0 +1,12 @@
+procedure sum_all(values[])
+    local total, value
+    total := 0
+    every value := !values do
+        total +:= value
+    return total
+end
+
+procedure main()
+    write(sum_all(1, 2, 3, 4))
+    write(sum_all())
+end

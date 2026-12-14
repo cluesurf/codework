@@ -1,0 +1,9 @@
+module WildcardPatterns where
+
+middle :: (a, b, c) -> b
+middle (_, y, _) = y
+
+main :: IO ()
+main = do
+  println (middle (1, 42, 9))
+  println (middle ("a", "b", "c"))

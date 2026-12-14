@@ -1,0 +1,10 @@
+// Text inputs hold literal quotes; newline is initialized to LF in project.json
+when green flag clicked
+set [quoteText v] to [Hello, "world"]
+set [greeting v] to (join (quoteText) (newline))
+set [greetingLength v] to (length of (greeting))
+set [openQuote v] to (letter (8) of (greeting))
+set [closeQuote v] to (letter (14) of (greeting))
+if <<(greetingLength) = (15)> and <(openQuote) = (closeQuote)>> then
+  say (greeting)
+end

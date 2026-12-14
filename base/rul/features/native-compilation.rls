@@ -1,0 +1,10 @@
+# Compile directly with `rul build hello.rls -o hello` to a native Linux ELF64 executable (no LLVM)
+cap 0x2
+# Arena 0 holds UTF-8 bytes "Hello, Ada!\n" (12 bytes)
+arena 0 len=12 lane=u8x64 mut=false align=64 ver=1
+
+node $msg     = ArenaInput     u8x64 fg=1 pol=scalar proof=0 tok=read(0,1) a=0 b=0
+node $len     = ConstI64       i64x1 fg=1 pol=scalar proof=0 tok=pure const=12
+node $written = StdoutWrite    i64x1 fg=1 pol=scalar proof=1 tok=io(0x2) a=$msg len=$len
+node $checked = AssertContract i64x1 fg=1 pol=scalar proof=0 tok=pure a=$written b=0
+output $checked

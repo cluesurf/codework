@@ -1,0 +1,17 @@
+ORIGIN '~beta/basiclib/betaenv'
+-- program: descriptor --
+(#
+   small: @int8;
+   port: @int16u;
+   counter: @int64;
+   int8Bytes: (# exit 1 #);
+   int16uBytes: (# exit 2 #);
+   int64Bytes: (# exit 8 #);
+do
+   127 -> small;
+   65535 -> port;
+   1000000000000 -> counter;
+   small -> putint; ' ' -> put; int8Bytes -> putint; newline;
+   port -> putint; ' ' -> put; int16uBytes -> putint; newline;
+   (if counter > 0 then int64Bytes -> putint; newline if);
+#)

@@ -107,7 +107,7 @@ fn void token_push(TokenList* list, char* ptr, usz len)
 	if (list.len == list.cap)
 	{
 		usz next_cap = list.cap != 0 ? list.cap * 2 : 32;
-		Token* next = mem::alloc_array(Token, next_cap).ptr;
+		Token* next = mem::alloc_array(Token, (sz)next_cap).ptr;
 		for (usz i = 0; i < list.len; i++) next[i] = list.items[i];
 		if (list.items != null) mem::free(list.items);
 		list.items = next;
@@ -216,7 +216,7 @@ fn bool is_number_tok(Token t)
 
 fn char* dup_tok(Token t)
 {
-	char* s = mem::alloc_array(char, t.len + 1).ptr;
+	char* s = mem::alloc_array(char, (sz)(t.len + 1)).ptr;
 	for (usz i = 0; i < t.len; i++) s[i] = t.ptr[i];
 	s[t.len] = '\0';
 	return s;
@@ -342,7 +342,7 @@ fn Expr* parse_expr(Parser* p, EvalErr* err)
 			if (arg_count == arg_cap)
 			{
 				usz next_cap = arg_cap != 0 ? arg_cap * 2 : 4;
-				Expr** next = mem::alloc_array(Expr*, next_cap).ptr;
+				Expr** next = mem::alloc_array(Expr*, (sz)next_cap).ptr;
 				for (usz k = 0; k < arg_count; k++) next[k] = args[k];
 				if (args != null) mem::free(args);
 				args = next;
@@ -387,7 +387,7 @@ fn Expr* parse_expr(Parser* p, EvalErr* err)
 			if (arg_count == arg_cap)
 			{
 				usz next_cap = arg_cap != 0 ? arg_cap * 2 : 4;
-				Expr** next = mem::alloc_array(Expr*, next_cap).ptr;
+				Expr** next = mem::alloc_array(Expr*, (sz)next_cap).ptr;
 				for (usz k = 0; k < arg_count; k++) next[k] = args[k];
 				if (args != null) mem::free(args);
 				args = next;
@@ -454,7 +454,7 @@ fn void env_push(Env* env, char* name, usz name_len, double value)
 	if (env.len == env.cap)
 	{
 		usz next_cap = env.cap != 0 ? env.cap * 2 : 16;
-		Binding* next = mem::alloc_array(Binding, next_cap).ptr;
+		Binding* next = mem::alloc_array(Binding, (sz)next_cap).ptr;
 		for (usz i = 0; i < env.len; i++) next[i] = env.items[i];
 		if (env.items != null) mem::free(env.items);
 		env.items = next;

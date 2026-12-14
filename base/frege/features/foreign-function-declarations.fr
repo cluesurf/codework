@@ -1,0 +1,9 @@
+-- Bind an external C abs(int) wrapper (exposed via JNI class LibC) using Frege's native FFI.
+module ForeignFunctionDeclarations where
+
+pure native cAbs LibC.abs :: Int -> Int
+
+main :: IO ()
+main = do
+  println (cAbs (-42))
+  println (cAbs 17)

@@ -1,0 +1,12 @@
+$first: "Ada";
+$last: "Lovelace";
+$full-name: $first + " " + $last;
+
+@function concat-pair($left, $right) {
+  @return $left + $right;
+}
+
+.author-label {
+  --full-name: #{$full-name};
+  --version: #{concat-pair("v", "2")};
+}

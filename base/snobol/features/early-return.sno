@@ -1,0 +1,23 @@
+* Exit a function immediately with :(RETURN) on the first even element
+        DEFINE('FIRST_EVEN(NUMS,COUNT)I,VAL')           :(END_EVEN)
+FIRST_EVEN
+        I = 1
+FE_LOOP GT(I, COUNT)                                    :S(FE_NONE)
+        VAL = NUMS<I>
+        EQ(REMDR(VAL, 2), 0)                            :F(FE_NEXT)
+        FIRST_EVEN = VAL                                :(RETURN)
+FE_NEXT I = I + 1                                       :(FE_LOOP)
+FE_NONE FIRST_EVEN = -1                                 :(RETURN)
+END_EVEN
+        A = ARRAY(4)
+        A<1> = 1
+        A<2> = 3
+        A<3> = 8
+        A<4> = 10
+        B = ARRAY(3)
+        B<1> = 1
+        B<2> = 3
+        B<3> = 5
+        OUTPUT = FIRST_EVEN(A, 4)
+        OUTPUT = FIRST_EVEN(B, 3)
+END

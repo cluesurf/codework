@@ -1,0 +1,19 @@
+// Across files, @use aliases colliding module namespaces with `as`:
+// @use "json-parser" as json-parser;
+// @use "toml-parser" as toml-parser;
+@use "sass:string" as text-operations;
+@use "sass:list" as list-operations;
+
+@function parse-json($text) {
+  @return if(text-operations.index($text, "{") == 1, "json_ok", "json_error");
+}
+
+@function parse-toml($text) {
+  @return if(text-operations.index($text, "=") != null, "toml_ok", "toml_error");
+}
+
+.parser-demo {
+  --json: #{parse-json("{}")};
+  --toml: #{parse-toml("a = 1")};
+  --item-count: #{list-operations.length(("a", "b"))};
+}

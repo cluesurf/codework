@@ -1,0 +1,22 @@
+ORIGIN '~beta/basiclib/betaenv';
+INCLUDE '~beta/basiclib/numberio'
+-- program: descriptor --
+(#
+   Account: (# id: @integer enter id #);
+   Customer: (# id: @integer enter id #);
+   closeAccount:
+     (# target: ^Account;
+        message: @text;
+     enter target[]
+     do 'closed-' -> message.puttext;
+        target.id -> message.putint;
+     exit message[]
+     #);
+   acct: @Account;
+   cust: @Customer;
+do
+   1 -> acct;
+   1 -> cust;
+   acct[] -> closeAccount -> putline;
+   (* Passing cust[] to closeAccount fails nominal type checking *)
+#)

@@ -1,0 +1,13 @@
+module LazyPatterns where
+
+-- An irrefutable pattern defers matching the tuple until x or y is forced.
+ignorePair :: (Int, Int) -> String
+ignorePair ~(x, y) = "ok"
+
+useFirst :: (Int, Int) -> Int
+useFirst ~(x, _) = x
+
+main :: IO ()
+main = do
+  println (ignorePair (error "unevaluated"))
+  println (useFirst (7, 9))

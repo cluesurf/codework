@@ -1,0 +1,15 @@
+procedure classify_score(score)
+    return case score of {
+        100 : "perfect"
+        80 to 99 : "strong"
+        60 to 79 : "passing"
+        default : "retry"
+    }
+end
+
+procedure main()
+    write(classify_score(100))
+    write(classify_score(88))
+    write(classify_score(65))
+    write(classify_score(42))
+end

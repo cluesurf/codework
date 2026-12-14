@@ -1,0 +1,15 @@
+* Out-of-bounds array subscripts fail cleanly instead of reading memory
+        DEFINE('READ_AT(NUMS,INDEX)')                   :(END_READ)
+READ_AT READ_AT = NUMS<INDEX>                           :S(RETURN)F(FRETURN)
+END_READ
+        NUMS = ARRAY('0:2')
+        NUMS<0> = 10
+        NUMS<1> = 20
+        NUMS<2> = 30
+        OUTPUT = READ_AT(NUMS, 2)
+        VAL = READ_AT(NUMS, 5)                          :S(READ_OK)F(READ_OOB)
+READ_OK OUTPUT = VAL                                    :(DONE)
+READ_OOB
+        OUTPUT = 'index out of bounds: 5'
+DONE
+END

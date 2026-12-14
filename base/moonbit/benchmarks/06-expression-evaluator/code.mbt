@@ -134,6 +134,58 @@ priv struct Parser {
   mut pos : Int
 }
 
+fn parse_double_opt(s : String) -> Double? {
+  let len = s.length()
+  if len == 0 {
+    return None
+  }
+  let mut i = 0
+  let mut neg = false
+  let first = s.code_unit_at(0).to_int()
+  if first == 45 {
+    neg = true
+    i = 1
+  } else if first == 43 {
+    i = 1
+  }
+  if i >= len {
+    return None
+  }
+  let mut int_part = 0.0
+  let mut digits = 0
+  while i < len {
+    let c = s.code_unit_at(i).to_int()
+    if c >= 48 && c <= 57 {
+      int_part = int_part * 10.0 + (c - 48).to_double()
+      digits = digits + 1
+      i = i + 1
+    } else {
+      break
+    }
+  }
+  let mut frac_part = 0.0
+  let mut frac_scale = 1.0
+  if i < len && s.code_unit_at(i).to_int() == 46 {
+    i = i + 1
+    while i < len {
+      let c = s.code_unit_at(i).to_int()
+      if c >= 48 && c <= 57 {
+        frac_part = frac_part * 10.0 + (c - 48).to_double()
+        frac_scale = frac_scale * 10.0
+        digits = digits + 1
+        i = i + 1
+      } else {
+        break
+      }
+    }
+  }
+  if digits == 0 || i != len {
+    return None
+  }
+  let val = int_part + frac_part / frac_scale
+  Some(if neg { -val } else { val })
+}
+
 fn parse_expr(self : Parser) -> Result[Expr, String] {
   if self.pos >= self.tokens.length() {
     return Err("syntax_error")
@@ -146,10 +198,10 @@ fn parse_expr(self : Parser) -> Result[Expr, String] {
   }
   if tok != "(" {
     if is_number(tok) {
-      let val = @strconv.parse_double(tok) catch {
-        _ => return Err("syntax_error")
+      match parse_double_opt(tok) {
+        Some(val) => return Ok(Num(val))
+        None => return Err("syntax_error")
       }
-      return Ok(Num(val))
     }
     if is_ident(tok) {
       return Ok(Var(tok))

@@ -1,0 +1,7 @@
+// Packaged as a portable .sb3 archive (project.json opcode graph)
+// and loaded by the managed Scratch VM across browser runtimes
+define greet (name)
+say (join [Hello, ] (join (name) [!]))
+
+when green flag clicked
+greet [Ada] // VM executes looks_say -> "Hello, Ada!"

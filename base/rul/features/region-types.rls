@@ -1,0 +1,14 @@
+# Region arena 0 holds two nodes (7, 8), computes their sum 15, and forbids escaping handles
+cap 0x0
+arena 0 len=2 lane=i64x1 mut=true align=64 ver=1
+
+node $left    = ConstI64       i64x1 fg=1 pol=scalar proof=0 tok=pure const=7
+node $right   = ConstI64       i64x1 fg=1 pol=scalar proof=0 tok=pure const=8
+node $put0    = ArenaStoreI64  i64x1 fg=1 pol=scalar proof=1 tok=consume(0,1->2) a=0 idx=0 val=$left
+node $put1    = ArenaStoreI64  i64x1 fg=1 pol=scalar proof=1 tok=consume(0,2->3) a=0 idx=1 val=$right
+node $n_left  = ArenaLoadI64   i64x1 fg=2 pol=scalar proof=1 tok=read(0,3) a=0 idx=0
+node $n_right = ArenaLoadI64   i64x1 fg=2 pol=scalar proof=1 tok=read(0,3) a=0 idx=1
+node $sum     = AddI64         i64x1 fg=2 pol=scalar proof=0 tok=pure a=$n_left b=$n_right
+# Only scalar values may cross output; arena 0 pointers cannot escape region scope
+node $checked = AssertContract i64x1 fg=2 pol=scalar proof=0 tok=pure a=$sum b=0
+output $checked

@@ -1,0 +1,14 @@
+ORIGIN '~beta/basiclib/betaenv'
+-- program: descriptor --
+(#
+   updateScore:
+     (# score: @integer;
+     do 10 -> score;
+        score + 15 -> score;
+        40 -> score;
+     exit score
+     #);
+do
+   updateScore -> putint;
+   newline;
+#)

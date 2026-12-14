@@ -19,11 +19,11 @@ struct WordMap
 
 fn ulong fnv1a(char* data, usz len)
 {
-	ulong h = 14695981039346656037u64;
+	ulong h = 14695981039346656037UL;
 	for (usz i = 0; i < len; i++)
 	{
 		h ^= (ulong)(char)data[i];
-		h *= 1099511628211u64;
+		h *= 1099511628211UL;
 	}
 	return h;
 }
@@ -41,13 +41,13 @@ fn void map_init(WordMap* map, usz initial_cap)
 {
 	map.capacity = initial_cap;
 	map.size = 0;
-	map.slots = mem::new_array(Entry, initial_cap).ptr;
+	map.slots = mem::new_array(Entry, (sz)initial_cap).ptr;
 }
 
 fn void map_grow(WordMap* map)
 {
 	usz new_cap = map.capacity * 2;
-	Entry* new_slots = mem::new_array(Entry, new_cap).ptr;
+	Entry* new_slots = mem::new_array(Entry, (sz)new_cap).ptr;
 	usz mask = new_cap - 1;
 	for (usz i = 0; i < map.capacity; i++)
 	{
@@ -86,7 +86,7 @@ fn void map_increment(WordMap* map, char* word, usz len)
 		idx = (idx + 1) & mask;
 	}
 
-	char* copy = mem::alloc_array(char, len + 1).ptr;
+	char* copy = mem::alloc_array(char, (sz)(len + 1)).ptr;
 	for (usz i = 0; i < len; i++)
 	{
 		copy[i] = word[i];
@@ -127,12 +127,12 @@ fn int compare_entries(Entry* a, Entry* b)
 	return 0;
 }
 
-fn void sort_entries(Entry[] arr, isz lo, isz hi)
+fn void sort_entries(Entry[] arr, sz lo, sz hi)
 {
 	if (lo >= hi) return;
 	Entry pivot = arr[(usz)(lo + (hi - lo) / 2)];
-	isz i = lo - 1;
-	isz j = hi + 1;
+	sz i = lo - 1;
+	sz j = hi + 1;
 	while (true)
 	{
 		do { i++; } while (compare_entries(&arr[(usz)i], &pivot) < 0);
@@ -150,7 +150,7 @@ fn ulong count_words(char[] data, WordMap* map)
 {
 	usz word_cap = 128;
 	usz word_len = 0;
-	char* word_buf = mem::alloc_array(char, word_cap).ptr;
+	char* word_buf = mem::alloc_array(char, (sz)word_cap).ptr;
 	defer mem::free(word_buf);
 
 	ulong total = 0;
@@ -164,7 +164,7 @@ fn ulong count_words(char[] data, WordMap* map)
 			if (word_len == word_cap)
 			{
 				usz next_cap = word_cap * 2;
-				char* next = mem::alloc_array(char, next_cap).ptr;
+				char* next = mem::alloc_array(char, (sz)next_cap).ptr;
 				for (usz k = 0; k < word_len; k++) next[k] = word_buf[k];
 				mem::free(word_buf);
 				word_buf = next;

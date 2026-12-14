@@ -1,0 +1,10 @@
+@function classify($temperature) {
+  $tier: if($temperature >= 30, "hot", if($temperature >= 15, "mild", "cold"));
+  @return $tier;
+}
+
+.weather {
+  --high: #{classify(32)};
+  --medium: #{classify(20)};
+  --low: #{classify(5)};
+}

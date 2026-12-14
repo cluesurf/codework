@@ -1,0 +1,23 @@
+module TracingCollection where
+
+data Node = Node { value :: String, next :: Maybe Node }
+
+data WeakReference a = native java.lang.ref.WeakReference where
+  native new :: a -> STMutable s (WeakReference a)
+  native get :: Mutable s (WeakReference a) -> ST s (Maybe a)
+
+native systemGc java.lang.System.gc :: IO ()
+
+main :: IO ()
+main = do
+  let chain = Node "head" (Just (Node "middle" (Just (Node "tail" Nothing))))
+  weakOrphan <- do
+    let orphanA = Node "orphanA" (Just orphanB)
+        orphanB = Node "orphanB" (Just orphanA)
+    WeakReference.new orphanA
+  systemGc
+  reclaimed <- weakOrphan.get
+  case chain of
+    Node _ (Just (Node _ (Just tailNode))) ->
+      println (tailNode.value ++ ", orphanCleared=" ++ show (maybe true (const false) reclaimed))
+    _ -> return ()

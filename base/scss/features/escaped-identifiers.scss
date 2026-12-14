@@ -1,0 +1,10 @@
+// CSS and SCSS identifiers escape reserved characters or code points with backslashes.
+@function read-escaped() {
+  $\63 lass: "widget";
+  @return $\63 lass;
+}
+
+.component\:\@class {
+  --kind: #{read-escaped()};
+  content: read-escaped();
+}

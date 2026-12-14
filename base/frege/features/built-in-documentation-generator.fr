@@ -1,0 +1,16 @@
+-- Generate browsable HTML API documentation with FregeDoc:
+--   java -cp fregec.jar frege.tools.doc.Utilities -d doc BuiltInDocumentationGenerator.fr
+module BuiltInDocumentationGenerator where
+
+{--
+  Apply a fractional tax rate to a base price.
+
+  @param price base price before tax
+  @param rate tax rate (for example 0.08 for 8 percent)
+  @return total price including tax
+-}
+public addTax :: Double -> Double -> Double
+addTax price rate = price * (1.0 + rate)
+
+main :: IO ()
+main = println (addTax 100.0 0.08)

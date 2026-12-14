@@ -1,0 +1,16 @@
+define isAllowedRole (role)
+if <[roles v] contains (role)?> then
+  set [allowed v] to [true]
+else
+  set [allowed v] to [false]
+end
+
+when green flag clicked
+delete all of [roles v]
+add [admin] to [roles v]
+add [editor] to [roles v]
+add [viewer] to [roles v]
+isAllowedRole [editor]
+say (allowed) // true
+isAllowedRole [guest]
+say (allowed) // false

@@ -19,7 +19,7 @@ FormatFixed6 ← {
   frac ← 1000000 | scaled
   fraw ← FmtInt frac
   fstr ← ((0 ⌈ 6 - ≠fraw) ⥊ '0') ∾ fraw
-  sign ← { isNeg ∧ (scaled > 0) ? "-" ; "" } @
+  sign ← { isNeg ∧ (scaled > 0) ? "-" ; "" }
   sign ∾ (FmtInt whole) ∾ "." ∾ fstr
 }
 

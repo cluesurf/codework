@@ -1,0 +1,7 @@
+module Ranges where
+
+sumEvenRange :: Int -> Int -> Int -> Int
+sumEvenRange start stop step = sum [start, start + step .. stop]
+
+main :: IO ()
+main = println (sumEvenRange 2 10 2)

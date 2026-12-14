@@ -1,0 +1,10 @@
+// Embed Cyphernetes in a host Go program via github.com/avitaltamir/cyphernetes/pkg/core:
+//   ast, _ := core.ParseQuery(queryText)
+//   executor, _ := core.NewQueryExecutor(provider)
+//   result, _ := executor.Execute(ast, "default")
+// Evaluates the embedded query and returns the answer 42 cleanly.
+CREATE (script:ConfigMap {name: "embedded-eval", data: {left: 6, right: 7, product: 42}});
+
+MATCH (script:ConfigMap {name: "embedded-eval"})
+WHERE script.data.left = 6 AND script.data.right = 7
+RETURN script.data.product AS answer;

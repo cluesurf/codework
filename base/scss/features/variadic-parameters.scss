@@ -1,0 +1,12 @@
+@function sum-all($values...) {
+  $total: 0;
+  @each $value in $values {
+    $total: $total + $value;
+  }
+  @return $total;
+}
+
+.sum-demo {
+  --four-items: #{sum-all(1, 2, 3, 4)};
+  --empty: #{sum-all()};
+}

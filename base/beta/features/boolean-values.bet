@@ -1,0 +1,15 @@
+ORIGIN '~beta/basiclib/betaenv'
+-- program: descriptor --
+(#
+   isReady, hasError, canProceed, blocked, comparison: @boolean;
+do
+   true -> isReady;
+   false -> hasError;
+   (isReady and (not hasError)) -> canProceed;
+   ((not isReady) or hasError) -> blocked;
+   (false or (3 > 5)) -> comparison;
+   (* BETA requires booleans in conditions; (if 1 then newline if) fails type checking *)
+   (if canProceed then 'true' -> putline if);
+   (if not blocked then 'false' -> putline if);
+   (if not comparison then 'false' -> putline if);
+#)

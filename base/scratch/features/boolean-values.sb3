@@ -1,0 +1,21 @@
+// Hexagonal boolean inputs only accept boolean blocks, not integer reporters
+define checkFlags <isReady> <hasError>
+if <<isReady> and <not <hasError>>> then
+  set [canProceed v] to [true]
+else
+  set [canProceed v] to [false]
+end
+if <<not <isReady>> or <hasError>> then
+  set [isBlocked v] to [true]
+else
+  set [isBlocked v] to [false]
+end
+if <<hasError> or <(3) > (5)>> then
+  set [fallback v] to [true]
+else
+  set [fallback v] to [false]
+end
+
+when green flag clicked
+checkFlags <(1) = (1)> <(1) = (0)>
+say (join (canProceed) (join [, ] (isBlocked))) // true, false

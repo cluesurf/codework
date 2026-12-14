@@ -1,0 +1,13 @@
+// Internal module (_math-internal.scss) defines clamp-range, and facade (_prelude.scss)
+// publicly reexports it with: @forward "math-internal" show clamp-range;
+@forward "sass:math" show clamp;
+@use "sass:math";
+
+@function clamp-range($value, $low, $high) {
+  @return math.clamp($low, $value, $high);
+}
+
+.reexport-demo {
+  --clamped-high: #{clamp-range(15, 0, 10)};
+  --clamped-low: #{clamp-range(-2, 0, 10)};
+}

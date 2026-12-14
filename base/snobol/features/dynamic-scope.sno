@@ -1,0 +1,14 @@
+* SNOBOL4 locals are dynamically scoped across active callees
+        DEFINE('SCALED(VALUE)')                         :(END_SCALED)
+SCALED  SCALED = VALUE * SCALE                          :(RETURN)
+END_SCALED
+        DEFINE('WITH_SCALE_TEN(VALUE)SCALE')            :(END_TEN)
+WITH_SCALE_TEN
+        SCALE = 10
+        WITH_SCALE_TEN = SCALED(VALUE)                  :(RETURN)
+END_TEN
+        SCALE = 2
+        OUTPUT = SCALED(4)
+        OUTPUT = WITH_SCALE_TEN(4)
+        OUTPUT = SCALED(4)
+END

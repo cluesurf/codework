@@ -15,9 +15,16 @@
     "c6c",
     "--version"
   ],
+  "buildCommand": [
+    "sh",
+    "-c",
+    "mkdir -p \"$2/project\" && cp -R \"$1/.\" \"$2/project/\" && cd \"$2/project\" && c6c -O2 -o \"$3\" test.c6",
+    "sh",
+    "{benchmarkDirectory}",
+    "{buildDirectory}",
+    "{artifact}"
+  ],
   "runCommand": [
-    "c6c",
-    "-run",
-    "{source}"
+    "{artifact}"
   ]
 }

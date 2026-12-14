@@ -1,0 +1,21 @@
+ORIGIN '~beta/basiclib/betaenv'
+-- program: descriptor --
+(#
+   base: @integer;
+   addBase:
+     (# x, sum: @integer;
+     enter x
+     do x + base -> sum;
+     exit sum
+     #);
+   caller:
+     (# base, result: @integer;
+     do 100 -> base;
+        5 -> addBase -> result;
+     exit result
+     #);
+do
+   10 -> base;
+   caller -> putint;
+   newline;
+#)

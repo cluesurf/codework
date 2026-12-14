@@ -1,0 +1,7 @@
+module ListComprehensions where
+
+evenSquares :: [Int] -> [Int]
+evenSquares values = [n * n | n <- values, even n]
+
+main :: IO ()
+main = println (evenSquares [1..10])

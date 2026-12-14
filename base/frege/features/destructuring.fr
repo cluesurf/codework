@@ -1,0 +1,13 @@
+module Destructuring where
+
+data Point = Point Int Int
+
+describe :: (Int, Int, String, Int)
+describe =
+  let
+    Point x y     = Point 3 4
+    (name, score) = ("Ada", 42)
+  in (x, y, name, score)
+
+main :: IO ()
+main = println describe

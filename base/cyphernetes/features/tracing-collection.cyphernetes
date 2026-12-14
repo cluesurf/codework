@@ -1,0 +1,11 @@
+// Cyphernetes runs on Go's concurrent tri-color tracing garbage collector
+// and queries Kubernetes ownership graphs by reachability from live bases.
+// Reachable chain head -> middle -> tail survives while orphanA <-> orphanB is reclaimed.
+MATCH (head:Deployment {name: "head"})->(middle:ReplicaSet)->(tail:Pod)
+RETURN head.metadata.name AS baseNode,
+       middle.metadata.name AS middleNode,
+       tail.metadata.name AS tailNode;
+
+// Reclaim unreachable cyclic orphans not owned by any live base deployment.
+MATCH (orphanA:ConfigMap {group: "orphan"})->(orphanB:ConfigMap {group: "orphan"})->(orphanA)
+DELETE orphanA, orphanB;

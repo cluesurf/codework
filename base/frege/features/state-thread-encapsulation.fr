@@ -1,0 +1,13 @@
+module StateThreadEncapsulation where
+
+sumMutably :: [Int] -> Int
+sumMutably items = ST.run do
+  accumulator <- STRef.new 0
+  mapM_ (\item -> accumulator.modify (+ item)) items
+  accumulator.get
+
+-- Returning `accumulator` directly from `ST.run` is rejected by rank-2 typing
+-- because the state token `s` cannot escape `forall s. ST s a`.
+
+main :: IO ()
+main = println (sumMutably [2, 4, 6])

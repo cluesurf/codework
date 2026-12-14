@@ -1,0 +1,11 @@
+module Records where
+
+data Book = Book { title :: String, pages :: Int }
+derive Eq Book
+derive Show Book
+
+summarizeBook :: Book -> String
+summarizeBook book = book.title ++ " (" ++ show book.pages ++ " pages)"
+
+main :: IO ()
+main = println (summarizeBook (Book { title = "SICP", pages = 657 }))

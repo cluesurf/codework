@@ -1,0 +1,24 @@
+ORIGIN '~beta/basiclib/betaenv'
+-- program: descriptor --
+(#
+   Transaction:
+     (# log: @text;
+        run:<
+          (#
+          do 'begin ' -> log.puttext;
+             INNER;
+             'commit' -> log.puttext;
+          #);
+     #);
+   Transfer: Transaction
+     (# run::<
+          (#
+          do 'transfer ' -> log.puttext;
+          #);
+     #);
+   tx: @Transaction;
+   tr: @Transfer;
+do
+   tr.run; tr.log[] -> putline;
+   tx.run; tx.log[] -> putline;
+#)

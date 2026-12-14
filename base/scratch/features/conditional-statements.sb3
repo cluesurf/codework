@@ -1,0 +1,17 @@
+define record_sign (n)
+if <(n) > (0)> then
+  add [pos] to [log v]
+else
+  if <(n) = (0)> then
+    add [zero] to [log v]
+  else
+    add [neg] to [log v]
+  end
+end
+
+when green flag clicked
+delete all of [log v]
+record_sign (4)
+record_sign (0)
+record_sign (-9)
+say (log) // pos zero neg

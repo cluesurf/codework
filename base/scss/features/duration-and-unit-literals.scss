@@ -1,0 +1,20 @@
+@use "sass:math";
+
+// CSS and SCSS support native time units (s, ms) with automatic compatible conversion.
+$two-minutes: 120s;
+$thirty-seconds: 30s;
+$timeout: $two-minutes + $thirty-seconds;
+
+@function to-millis($duration) {
+  @return math.div(0ms + $duration, 1ms);
+}
+
+@function to-seconds($duration) {
+  @return math.div(0s + $duration, 1s);
+}
+
+.animation-timing {
+  transition-duration: $timeout;
+  --timeout-ms: #{to-millis($timeout)};
+  --timeout-s: #{to-seconds($timeout)};
+}

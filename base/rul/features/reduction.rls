@@ -1,0 +1,15 @@
+# Reduce 2x3 matrix [[1, 2, 3], [4, 5, 6]] across rows -> [6, 15] and overall -> 21
+cap 0x0
+arena 0 len=6 lane=i64x1 mut=false align=64 ver=1
+arena 1 len=2 lane=i64x1 mut=true  align=64 ver=1
+
+node $row0    = ArenaSlice     i64x1 fg=1 pol=simd   proof=1 tok=read(0,1) a=0 offset=0 len=3
+node $row1    = ArenaSlice     i64x1 fg=1 pol=simd   proof=1 tok=read(0,1) a=0 offset=3 len=3
+node $sum0    = ReduceSum      i64x1 fg=1 pol=simd   proof=0 tok=pure a=$row0 b=0
+node $sum1    = ReduceSum      i64x1 fg=1 pol=simd   proof=0 tok=pure a=$row1 b=0
+node $put0    = ArenaStoreI64  i64x1 fg=2 pol=scalar proof=0 tok=consume(1,1->2) a=1 idx=0 val=$sum0
+node $put1    = ArenaStoreI64  i64x1 fg=2 pol=scalar proof=0 tok=consume(1,2->3) a=1 idx=1 val=$sum1
+node $rows    = ArenaInput     i64x1 fg=3 pol=simd   proof=0 tok=read(1,3) a=1 b=0
+node $total   = ReduceSum      i64x1 fg=3 pol=simd   proof=0 tok=pure a=$rows b=0
+node $checked = AssertContract i64x1 fg=3 pol=scalar proof=0 tok=pure a=$total b=0
+output $checked

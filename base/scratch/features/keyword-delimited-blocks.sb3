@@ -1,0 +1,18 @@
+define classifySign (n)
+if <(n) > (0)> then
+  set [sign v] to [positive]
+else
+  if <(n) < (0)> then
+    set [sign v] to [negative]
+  else
+    set [sign v] to [zero]
+  end
+end
+
+when green flag clicked
+classifySign (5)
+say (sign) // positive
+classifySign (-2)
+say (sign) // negative
+classifySign (0)
+say (sign) // zero

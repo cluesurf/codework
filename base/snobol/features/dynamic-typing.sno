@@ -1,0 +1,9 @@
+* Type tags belong to runtime values, allowing rebinding across types
+        SLOT = 10
+        SUM = SLOT + 5
+        TYPE1 = DATATYPE(SLOT)
+        SLOT = 'ten'
+        LENGTH = SIZE(SLOT)
+        TYPE2 = DATATYPE(SLOT)
+        OUTPUT = TYPE1 ':' SUM ' ' TYPE2 ':' LENGTH
+END

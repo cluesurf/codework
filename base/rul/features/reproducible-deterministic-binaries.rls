@@ -1,0 +1,12 @@
+# `rul build --deterministic` emits identical 16-byte instruction frames with zero paths or timestamps
+cap 0x2
+# Arena 0 holds "Hello, Ada!\n" (12 bytes); builds from two directories yield matching SHA-256 hashes
+arena 0 len=12 lane=u8x64 mut=false align=64 ver=1
+
+node $msg     = ArenaInput     u8x64  fg=1 pol=scalar proof=0 tok=read(0,1) a=0 b=0
+node $len     = ConstI64       i64x1  fg=1 pol=scalar proof=0 tok=pure const=12
+node $written = StdoutWrite    i64x1  fg=1 pol=scalar proof=1 tok=io(0x2) a=$msg len=$len
+node $ok      = CmpEq          maskx1 fg=1 pol=scalar proof=0 tok=pure a=$written b=$len
+node $exit_ok = SelectZero     i64x1  fg=1 pol=scalar proof=0 tok=pure a=$ok b=$written
+node $checked = AssertContract i64x1  fg=1 pol=scalar proof=0 tok=pure a=$exit_ok b=0
+output $checked

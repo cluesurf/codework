@@ -1,0 +1,14 @@
+// SCSS inherits CSS ASCII case-folding for selectors, properties, units, and keywords
+// while Sass $variables remain case-sensitive.
+$total-count: 0;
+$total-count: $total-count + 1;
+$total-count: $total-count + 1;
+
+SECTION.summary {
+  COLOR: SteelBlue;
+  color: steelblue;
+  LINE-HEIGHT: $total-count;
+  MARGIN-TOP: 8PX;
+  margin-bottom: 8px;
+  BACKGROUND: RGB(240, 248, 255);
+}

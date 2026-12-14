@@ -21,7 +21,7 @@
   "buildCommand": [
     "sh",
     "-c",
-    "mkdir -p \"$2/project\" && cp -R \"$1/.\" \"$2/project/\" && cd \"$2/project\" && xgo build -o \"$3\" .",
+    "mkdir -p \"$2/project\" && cp -R \"$1/.\" \"$2/project/\" && cd \"$2/project\" && GOTOOLCHAIN=local xgo build -o \"$3\" .",
     "sh",
     "{benchmarkDirectory}",
     "{buildDirectory}",

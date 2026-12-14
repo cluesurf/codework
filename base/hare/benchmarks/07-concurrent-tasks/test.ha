@@ -75,7 +75,7 @@ export fn main() void = {
 		const id_str = strings::fromutf8(content[start..id_end])!;
 		const t_str = strings::fromutf8(content[t_start..t_end])!;
 		const timeout_ms = strconv::stoi64(t_str)!;
-		append(jobs, job_input { id = id_str, timeout_ms = timeout_ms })!;
+		append(jobs, job_input { id = id_str, timeout_ms = timeout_ms });
 	};
 
 	const results = run_jobs(addr, port, authority, base_path, jobs, concurrency);

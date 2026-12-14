@@ -1,0 +1,24 @@
+ORIGIN '~beta/basiclib/betaenv'
+-- program: descriptor --
+(#
+   doGC: external (# #);
+   Node:
+     (# value: ^text;
+        next: ^Node;
+     #);
+   head, middle, tail, orphanA, orphanB: ^Node;
+do
+   &Node[] -> head[]; 'head' -> head.value[];
+   &Node[] -> middle[]; 'middle' -> middle.value[];
+   &Node[] -> tail[]; 'tail' -> tail.value[];
+   middle[] -> head.next[];
+   tail[] -> middle.next[];
+   &Node[] -> orphanA[]; 'orphanA' -> orphanA.value[];
+   &Node[] -> orphanB[]; 'orphanB' -> orphanB.value[];
+   orphanB[] -> orphanA.next[];
+   orphanA[] -> orphanB.next[];
+   NONE -> orphanA[];
+   NONE -> orphanB[];
+   doGC;
+   head.next.next.value[] -> putline;
+#)

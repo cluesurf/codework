@@ -1,0 +1,16 @@
+module HigherKindedParameters where
+
+import Prelude hiding (Functor, fmap)
+
+data Option a = None | Some a
+derive Show Option
+
+class Functor f where
+  fmap :: (a -> b) -> f a -> f b
+
+instance Functor Option where
+  fmap fn (Some value) = Some (fn value)
+  fmap _  None         = None
+
+main :: IO ()
+main = println (fmap (\x -> x + 1) (Some 4))

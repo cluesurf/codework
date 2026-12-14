@@ -1,0 +1,11 @@
+* Bind a user-defined function to binary operator # via OPSYN()
+        DEFINE('DIVIDES(A,B)')                          :(END_DIV)
+DIVIDES EQ(REMDR(B, A), 0)                              :S(DIV_TRUE)
+        DIVIDES = 'false'                               :(RETURN)
+DIV_TRUE
+        DIVIDES = 'true'                                :(RETURN)
+END_DIV
+        OPSYN('#', 'DIVIDES', 2)
+        OUTPUT = 3 # 12
+        OUTPUT = 5 # 12
+END

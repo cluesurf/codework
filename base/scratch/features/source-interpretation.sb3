@@ -1,0 +1,6 @@
+// Clicking the green flag or any block stack interprets blocks directly
+// inside the Scratch VM with zero compile or link step
+when green flag clicked
+set [recipient v] to [Ada]
+set [message v] to (join [Hello, ] (join (recipient) [!]))
+say (message) // Hello, Ada!

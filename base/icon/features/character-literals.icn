@@ -1,0 +1,16 @@
+procedure code_point(symbol)
+    local bytes
+    bytes := string(symbol)
+    if *bytes = 1 then
+        return ord(bytes)
+    return (ord(bytes[1]) - 192) * 64 + (ord(bytes[2]) - 128)
+end
+
+procedure main()
+    local letter, omega
+    # Single quotes build a distinct cset value rather than a string
+    letter := 'A'
+    omega := "Ω"
+    write(type(letter), " ", code_point(letter))
+    write("omega ", code_point(omega))
+end

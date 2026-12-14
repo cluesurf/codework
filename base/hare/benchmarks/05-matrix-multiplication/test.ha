@@ -61,9 +61,9 @@ export fn main() void = {
 	};
 
 	const count = n * n;
-	let a: []f64 = alloc([0.0...], count)!;
-	let b: []f64 = alloc([0.0...], count)!;
-	let c: []f64 = alloc([0.0...], count)!;
+	let a: []f64 = alloc([0.0...], count);
+	let b: []f64 = alloc([0.0...], count);
+	let c: []f64 = alloc([0.0...], count);
 	defer free(a);
 	defer free(b);
 	defer free(c);

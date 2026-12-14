@@ -1,4 +1,3 @@
-// Authored from upstream Tov documentation awaiting maintainer execution verification.
 // Dense square f64 matrix multiplication in cache-friendly i-k-j order.
 
 export type MatrixSummary = {
@@ -10,9 +9,9 @@ export type MatrixSummary = {
   cornerLast: f64
 }
 
-export function multiplyMatrices(size: int, matrixA: Float64Array, matrixB: Float64Array): MatrixSummary {
+export function multiplyMatrices(size: int, matrixA: f64[], matrixB: f64[]): MatrixSummary {
   const total: int = size * size
-  const matrixC = new Float64Array(total)
+  const matrixC: f64[] = new Array<f64>(total)
 
   for (let i: int = 0; i < size; i++) {
     const rowA: int = i * size

@@ -1,0 +1,16 @@
+global base
+
+procedure add_base(x)
+    return x + base
+end
+
+procedure call_with_local_base()
+    local base
+    base := 100
+    return add_base(5)
+end
+
+procedure main()
+    base := 10
+    write(call_with_local_base())
+end

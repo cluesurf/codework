@@ -1,0 +1,19 @@
+global call_counter
+
+procedure get_index()
+    call_counter +:= 1
+    return 2
+end
+
+procedure bump_slot(counts, index_function)
+    counts[index_function()] +:= 5
+    return counts
+end
+
+procedure main()
+    local counts
+    call_counter := 0
+    counts := [10, 20]
+    bump_slot(counts, get_index)
+    write(counts[1], ", ", counts[2], " calls=", call_counter)
+end

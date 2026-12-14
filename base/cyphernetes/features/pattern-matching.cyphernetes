@@ -1,0 +1,21 @@
+// Graph pattern matching combines structural node kinds with value ranges.
+// classifyScore: 100 -> "perfect", 80..99 -> "strong", 60..79 -> "passing", <60 -> "retry"
+MATCH (exam:ExamResult)
+WHERE exam.spec.score = 100
+SET exam.spec.tier = "perfect"
+RETURN exam.spec.score AS score, exam.spec.tier AS tier;
+
+MATCH (exam:ExamResult)
+WHERE exam.spec.score >= 80 AND exam.spec.score <= 99
+SET exam.spec.tier = "strong"
+RETURN exam.spec.score AS score, exam.spec.tier AS tier;
+
+MATCH (exam:ExamResult)
+WHERE exam.spec.score >= 60 AND exam.spec.score <= 79
+SET exam.spec.tier = "passing"
+RETURN exam.spec.score AS score, exam.spec.tier AS tier;
+
+MATCH (exam:ExamResult)
+WHERE exam.spec.score < 60
+SET exam.spec.tier = "retry"
+RETURN exam.spec.score AS score, exam.spec.tier AS tier;

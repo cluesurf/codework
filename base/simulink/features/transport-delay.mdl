@@ -1,0 +1,18 @@
+# Pure 5 ns transport delay preserving a 2 ns pulse verbatim from 15 ns to 17 ns
+Model {
+  Name "transport_delay"
+  System {
+    Name "transport_delay"
+    Block { BlockType "Inport" Name "input" Port "1" }
+    Block {
+      BlockType "TransportDelay"
+      Name "Delay5ns"
+      DelayTime "5e-9"
+      InitialOutput "0"
+      BufferSize "1024"
+    }
+    Block { BlockType "Outport" Name "output" Port "1" }
+    Line { SrcBlock "input" SrcPort 1 DstBlock "Delay5ns" DstPort 1 }
+    Line { SrcBlock "Delay5ns" SrcPort 1 DstBlock "output" DstPort 1 }
+  }
+}

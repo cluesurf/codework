@@ -1,0 +1,13 @@
+* Drive a pattern generator forward until the *IS_EVEN(X) goal succeeds
+        DEFINE('IS_EVEN(VAL)')                          :(END_EVEN)
+IS_EVEN EQ(REMDR(+VAL, 2), 0)                           :S(RETURN)F(FRETURN)
+END_EVEN
+        DEFINE('FIND_FIRST_EVEN(NUMS)BOUND,GEN,X')      :(END_FIND)
+FIND_FIRST_EVEN
+        BOUND = POS(0) | ' '
+        GEN = BOUND SPAN('0123456789') $ X (' ' | RPOS(0)) *IS_EVEN(X)
+        NUMS GEN                                        :F(FRETURN)
+        FIND_FIRST_EVEN = +X                            :(RETURN)
+END_FIND
+        OUTPUT = FIND_FIRST_EVEN('3 5 8 9')
+END

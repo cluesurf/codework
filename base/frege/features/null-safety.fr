@@ -1,0 +1,13 @@
+module NullSafety where
+
+findCity :: String -> Maybe String
+findCity "BKY" = Just "Berkeley"
+findCity _     = Nothing
+
+cityOrUnknown :: String -> String
+cityOrUnknown code = maybe "unknown" id (findCity code)
+
+main :: IO ()
+main = do
+  println (cityOrUnknown "BKY")
+  println (cityOrUnknown "ZZZ")

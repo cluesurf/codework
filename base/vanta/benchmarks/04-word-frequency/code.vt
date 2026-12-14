@@ -1,5 +1,7 @@
 // 04-word-frequency in Vanta
 
+import "raw"
+
 struct WordCount {
     word: string,
     count: int,
@@ -12,18 +14,14 @@ struct FrequencySummary {
 }
 
 fn is_ascii_letter(code: int) -> bool {
-    (code >= 65 && code <= 90) || (code >= 97 && code <= 122)
+    return (code >= 65 && code <= 90) || (code >= 97 && code <= 122)
 }
 
-fn to_ascii_lower(code: int) -> int {
-    if code >= 65 && code <= 90 { code + 32 } else { code }
-}
-
-fn precedes(left: &WordCount, right: &WordCount) -> bool {
+fn precedes(left: WordCount, right: WordCount) -> bool {
     if left.count != right.count {
         return left.count > right.count
     }
-    left.word < right.word
+    return left.word < right.word
 }
 
 fn sort_entries(entries: list<WordCount>) -> list<WordCount> {
@@ -32,18 +30,20 @@ fn sort_entries(entries: list<WordCount>) -> list<WordCount> {
         return entries
     }
     let middle = size / 2
-    let left = sort_entries(entries[0..middle])
-    let right = sort_entries(entries[middle..size])
+    let left = sort_entries(entries[0:middle])
+    let right = sort_entries(entries[middle:size])
     let mut merged: list<WordCount> = []
     let mut left_index = 0
     let mut right_index = 0
 
     while left_index < left.len() && right_index < right.len() {
-        if precedes(&left[left_index], &right[right_index]) {
-            merged.push(left[left_index])
+        let l_item = left[left_index]
+        let r_item = right[right_index]
+        if precedes(l_item, r_item) {
+            merged.push(l_item)
             left_index += 1
         } else {
-            merged.push(right[right_index])
+            merged.push(r_item)
             right_index += 1
         }
     }
@@ -55,32 +55,35 @@ fn sort_entries(entries: list<WordCount>) -> list<WordCount> {
         merged.push(right[right_index])
         right_index += 1
     }
-    merged
+    return merged
 }
 
-fn count_word_frequencies(raw: list<int>, top_count: int) -> FrequencySummary {
+fn count_word_frequencies(text: string, top_count: int) -> FrequencySummary {
+    let buf = raw.from_string(text)
+    let total_bytes = buf.len()
     let mut counts: map<string, int> = {}
-    let mut buffer: list<int> = []
     let mut total_words = 0
+    let mut i = 0
 
-    for code in raw {
-        if is_ascii_letter(code) {
-            buffer.push(to_ascii_lower(code))
-        } else if buffer.len() > 0 {
-            let word = string.from_bytes(buffer)
-            counts[word] = (counts.get(word) ?? 0) + 1
-            total_words += 1
-            buffer = []
+    while i < total_bytes {
+        if !is_ascii_letter(buf.get(i)) {
+            i += 1
+            continue
         }
-    }
-
-    if buffer.len() > 0 {
-        let word = string.from_bytes(buffer)
-        counts[word] = (counts.get(word) ?? 0) + 1
+        let start = i
+        while i < total_bytes && is_ascii_letter(buf.get(i)) {
+            i += 1
+        }
+        let word = buf.slice(start, i).to_string().lower()
+        let prev = counts.get(word) ?? 0
+        counts[word] = prev + 1
         total_words += 1
     }
 
-    let entries = [WordCount { word: key, count: counts[key] } for key in counts.keys()]
+    let mut entries: list<WordCount> = []
+    for key in counts.keys() {
+        entries.push(WordCount(word: key, count: counts.get(key) ?? 0))
+    }
     let sorted = sort_entries(entries)
     let limit = if top_count < 0 {
         0
@@ -90,9 +93,9 @@ fn count_word_frequencies(raw: list<int>, top_count: int) -> FrequencySummary {
         sorted.len()
     }
 
-    FrequencySummary {
-        entries: sorted[0..limit],
+    return FrequencySummary(
+        entries: sorted[0:limit],
         total_words: total_words,
         unique_words: sorted.len(),
-    }
+    )
 }

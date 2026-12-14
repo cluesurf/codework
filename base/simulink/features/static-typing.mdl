@@ -1,0 +1,14 @@
+# Static int32 signatures for lineTotal(unitPrice, quantity)
+Model {
+  Name "lineTotal"
+  System {
+    Name "lineTotal"
+    Block { BlockType "Inport" Name "unitPrice" Port "1" OutDataTypeStr "int32" }
+    Block { BlockType "Inport" Name "quantity" Port "2" OutDataTypeStr "int32" }
+    Block { BlockType "Product" Name "Multiply" Inputs "**" OutDataTypeStr "int32" }
+    Block { BlockType "Outport" Name "total" Port "1" OutDataTypeStr "int32" }
+    Line { SrcBlock "unitPrice" SrcPort 1 DstBlock "Multiply" DstPort 1 }
+    Line { SrcBlock "quantity" SrcPort 1 DstBlock "Multiply" DstPort 2 }
+    Line { SrcBlock "Multiply" SrcPort 1 DstBlock "total" DstPort 1 }
+  }
+}

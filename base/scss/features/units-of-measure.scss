@@ -1,0 +1,18 @@
+@use "sass:math";
+
+// Sass performs compile-time dimensional analysis across arbitrary unit expressions.
+$distance: 100m;
+$elapsed: 10s;
+$speed: math.div($distance, $elapsed);
+$speed-magnitude: math.div($speed * 1s, 1m);
+$travel-in-3s: $speed * 3s;
+
+// Adding incompatible units (5m + 2s) is rejected at compile time.
+$can-add-meter-and-second: math.compatible(5m, 2s);
+
+.units-demo {
+  --speed-value: #{$speed-magnitude};
+  --speed-unit: "#{math.unit($speed)}";
+  --distance-in-3s: #{$travel-in-3s};
+  --compatible-units: #{$can-add-meter-and-second};
+}

@@ -2,25 +2,24 @@ use Whim\Env;
 use Whim\File;
 use Whim\Int;
 
-require './code.whim';
+require!(directory!() . '/code.whim');
 
-$args = Env\arguments();
-assert!(length!($args) >= 1);
+$args = Env\get_arguments();
+assert!(length!($args) >= 1u);
 
 $input_path = $args[0];
 $top_n = 10;
-if (length!($args) >= 2) {
-  $parsed = Int\parse($args[1]);
+if (length!($args) >= 2u) {
+  $parsed = Int\try_parse($args[1]);
   if ($parsed is int) {
     $top_n = $parsed;
   }
 }
 
 $content = File\read($input_path);
-($top, $total_words, $unique_words) = count_words($content, $top_n);
+$result = count_words($content, $top_n);
 
-foreach ($top as $entry) {
-  ($word, $count) = $entry;
-  write_line!($word . ' ' . $count);
+foreach ($result->top as $entry) {
+  write_line!($entry->word . ' ' . $entry->count);
 }
-write_line!('total ' . $total_words . ' unique ' . $unique_words);
+write_line!('total ' . $result->total_words . ' unique ' . $result->unique_words);

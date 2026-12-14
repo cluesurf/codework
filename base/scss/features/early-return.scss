@@ -1,0 +1,13 @@
+@function first-even($numbers) {
+  @each $number in $numbers {
+    @if $number % 2 == 0 {
+      @return $number;
+    }
+  }
+  @return -1;
+}
+
+.early-return-demo {
+  --found: #{first-even((1, 3, 8, 10))};
+  --missing: #{first-even((1, 3, 5))};
+}

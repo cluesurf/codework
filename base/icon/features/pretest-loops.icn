@@ -1,0 +1,14 @@
+procedure halvings(n)
+    local steps
+    steps := 0
+    while n > 1 do {
+        n /:= 2
+        steps +:= 1
+    }
+    return steps
+end
+
+procedure main()
+    write(halvings(16))
+    write(halvings(1))
+end

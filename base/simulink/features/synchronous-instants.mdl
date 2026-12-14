@@ -1,0 +1,23 @@
+# Instantaneous same-tick broadcast: BranchA emits ready and BranchB emits done at tick 0
+Model {
+  Name "synchronous_instants"
+  ConfigurationSet {
+    Name "SynchronousTick"
+    Solver "FixedStepDiscrete"
+    FixedStep "1"
+  }
+  System {
+    Name "synchronous_instants"
+    Block { BlockType "Constant" Name "BranchA" Value "true" OutDataTypeStr "boolean" SampleTime "1" }
+    Block { BlockType "Logic" Name "BranchB" Operator "AND" Inputs "1" OutDataTypeStr "boolean" SampleTime "1" }
+    Block { BlockType "Outport" Name "ready" Port "1" OutDataTypeStr "boolean" }
+    Block { BlockType "Outport" Name "done" Port "2" OutDataTypeStr "boolean" }
+    Line {
+      SrcBlock "BranchA"
+      SrcPort 1
+      Branch { DstBlock "ready" DstPort 1 }
+      Branch { DstBlock "BranchB" DstPort 1 }
+    }
+    Line { SrcBlock "BranchB" SrcPort 1 DstBlock "done" DstPort 1 }
+  }
+}

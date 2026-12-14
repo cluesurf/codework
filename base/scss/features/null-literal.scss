@@ -1,0 +1,14 @@
+$nickname: null;
+
+@function display-name($name) {
+  @if $name == null {
+    @return "guest";
+  }
+  @return $name;
+}
+
+.user-chip {
+  --fallback: #{display-name($nickname)};
+  --named: #{display-name("Ada")};
+  content: $nickname;
+}

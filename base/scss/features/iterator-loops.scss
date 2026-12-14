@@ -1,0 +1,16 @@
+@use "sass:string";
+
+@function total-chars($words) {
+  $sum: 0;
+  @each $word in $words {
+    $sum: $sum + string.length($word);
+  }
+  @return $sum;
+}
+
+$words: ("ant", "bear", "cat");
+
+.word-count {
+  --filled: #{total-chars($words)};
+  --empty: #{total-chars(())};
+}

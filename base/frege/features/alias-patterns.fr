@@ -1,0 +1,9 @@
+module AliasPatterns where
+
+inspect :: (Int, Int) -> (Int, (Int, Int))
+inspect whole@(x, y) = (x + y, whole)
+
+main :: IO ()
+main = do
+  println (inspect (3, 7))
+  println (inspect (0, 5))

@@ -1,0 +1,19 @@
+# Enable built-in Simulink Profiler to capture hotspots for fib(30)
+Model {
+  Name "profile_fib"
+  ConfigurationSet {
+    Name "ProfilerConfig"
+    Profile "on"
+    SimulationMode "normal"
+    LoggingToFile "on"
+    LoggingFileName "fib_profile.mat"
+  }
+  System {
+    Name "profile_fib"
+    Block { BlockType "Constant" Name "InputN" Value "30" OutDataTypeStr "int32" }
+    Block { BlockType "MATLABFcn" Name "fib" MATLABFcn "fib(u)" OutputDimensions "1" }
+    Block { BlockType "Outport" Name "result" Port "1" }
+    Line { SrcBlock "InputN" SrcPort 1 DstBlock "fib" DstPort 1 }
+    Line { SrcBlock "fib" SrcPort 1 DstBlock "result" DstPort 1 }
+  }
+}

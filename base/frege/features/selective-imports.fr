@@ -1,0 +1,16 @@
+-- Module Stats exports `min`, `max`, and `abs`.
+module SelectiveImports where
+
+import Prelude hiding (min, max, abs)
+import Stats (min, max)
+
+lowest :: Int
+lowest = min 3 7
+
+highest :: Int
+highest = max 3 7
+
+-- Referencing `abs (-3)` fails at compile time because `abs` was not imported.
+
+main :: IO ()
+main = println (lowest, highest)

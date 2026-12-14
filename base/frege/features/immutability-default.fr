@@ -1,0 +1,18 @@
+module ImmutabilityDefault where
+
+base :: Int
+base = 10
+
+next :: Int
+next = base + 5
+
+-- Pure bindings cannot be reassigned; explicit local mutation uses STRef inside ST.
+count :: Int
+count = ST.run do
+  counter <- STRef.new 0
+  counter.modify (+ 1)
+  counter.modify (+ 1)
+  counter.get
+
+main :: IO ()
+main = println (base, next, count)

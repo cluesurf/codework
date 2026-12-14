@@ -1,10 +1,28 @@
 // CLI harness for 02-prime-sieve in Tov.
-import * as process from "node:process"
 import { primeSieve } from "./code"
 
+function parseDecimalInt(text: string, fallback: int): int {
+  if (text.length === 0) return fallback
+  let sign: int = 1
+  let start: int = 0
+  if (text.charCodeAt(0) === 45) {
+    sign = -1
+    start = 1
+  }
+  if (start >= text.length) return fallback
+  let value: int = 0
+  for (let i: int = start; i < text.length; i++) {
+    const code = text.charCodeAt(i)
+    if (code < 48 || code > 57) return fallback
+    value = value * 10 + (code - 48)
+  }
+  return sign * value
+}
+
 function main() {
-  const limitArg = process.argv[2]
-  const limit: int = limitArg !== undefined ? parseInt(limitArg, 10) : 1000000
+  const args = process.argv.slice(2)
+  const limitArg = args[0]
+  const limit: int = limitArg !== undefined ? parseDecimalInt(limitArg, 1000000) : 1000000
   const result = primeSieve(limit)
   console.log(`${result.count} ${result.lastPrime} ${result.sum}`)
 }

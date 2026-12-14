@@ -1,0 +1,23 @@
+# Thermal-liquid mixing junction combining 1 kg/s at 300 K and 1 kg/s at 400 K -> 350 K
+Model {
+  Name "stream_connectors"
+  System {
+    Name "stream_connectors"
+    Block { BlockType "Reference" Name "SupplyCold" SourceBlock "fl_lib/Thermal Liquid/Sources/Mass Flow Rate Source (TL)" mdot "1.0" T "300" }
+    Block { BlockType "Reference" Name "SupplyHot" SourceBlock "fl_lib/Thermal Liquid/Sources/Mass Flow Rate Source (TL)" mdot "1.0" T "400" }
+    Block { BlockType "Reference" Name "OutletSensor" SourceBlock "fl_lib/Thermal Liquid/Sensors/Temperature Sensor (TL)" }
+    Block { BlockType "Reference" Name "Reservoir" SourceBlock "fl_lib/Thermal Liquid/Elements/Reservoir (TL)" }
+    Block { BlockType "Reference" Name "ToSignal" SourceBlock "nesl_utility/PS-Simulink Converter" }
+    Block { BlockType "Outport" Name "outletTemp" Port "1" Unit "K" }
+    Line {
+      LineType "Connection"
+      SrcBlock "SupplyCold"
+      SrcPort "RConn1"
+      Branch { DstBlock "SupplyHot" DstPort "RConn1" }
+      Branch { DstBlock "OutletSensor" DstPort "LConn1" }
+    }
+    Line { LineType "Connection" SrcBlock "OutletSensor" SrcPort "RConn1" DstBlock "Reservoir" DstPort "LConn1" }
+    Line { LineType "Connection" SrcBlock "OutletSensor" SrcPort "RConn2" DstBlock "ToSignal" DstPort "LConn1" }
+    Line { SrcBlock "ToSignal" SrcPort 1 DstBlock "outletTemp" DstPort 1 }
+  }
+}

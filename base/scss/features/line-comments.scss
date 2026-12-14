@@ -1,0 +1,9 @@
+// Doubles a numeric value for layout spacing calculations.
+@function double-value($number) {
+  @return $number * 2; // Multiply the input by 2
+}
+
+.spacing-demo {
+  --positive: #{double-value(6)};
+  --negative: #{double-value(-3)};
+}

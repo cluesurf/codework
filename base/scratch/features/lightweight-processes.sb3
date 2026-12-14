@@ -1,0 +1,17 @@
+// Clones run as isolated VM-scheduled scripts with sprite-local variables
+when green flag clicked
+delete all of [inbox v]
+set [left v] to (6)
+set [right v] to (7)
+create clone of [myself v]
+set [left v] to (3)
+set [right v] to (5)
+create clone of [myself v]
+wait until <(length of [inbox v]) = (2)>
+set [total v] to ((item (1) of [inbox v]) + (item (2) of [inbox v]))
+say (total) // 57
+
+when I start as a clone
+set [product v] to ((left) * (right))
+add (product) to [inbox v]
+delete this clone

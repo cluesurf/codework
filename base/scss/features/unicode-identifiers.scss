@@ -1,0 +1,10 @@
+@function circle-area($radius) {
+  $π: 3.14159;
+  $δ: $radius * $radius;
+  @return $π * $δ;
+}
+
+.circle-metrics {
+  --area-two: #{circle-area(2)};
+  --area-one: #{circle-area(1)};
+}

@@ -1,0 +1,13 @@
+// AND and OR short-circuit left-to-right inside WHERE predicates.
+// safeDivides(0, 10) stops at divisor != 0; true OR probe skips right branch.
+CREATE (zeroCase:ConfigMap {name: "div-zero", data: {divisor: 0, dividend: 10, divides: false}});
+CREATE (validCase:ConfigMap {name: "div-valid", data: {divisor: 2, dividend: 10, divides: true}});
+CREATE (probe:ConfigMap {name: "probe-guard", data: {ready: true, probeCount: 0}});
+
+MATCH (check:ConfigMap)
+WHERE check.data.divisor != 0 AND check.data.divides = true
+RETURN check.metadata.name AS matched, check.data.divisor AS divisor;
+
+MATCH (guard:ConfigMap {name: "probe-guard"})
+WHERE guard.data.ready = true OR guard.data.probeCount > 0
+RETURN guard.data.ready AS result, guard.data.probeCount AS probeCount;

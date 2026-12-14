@@ -1,0 +1,14 @@
+# Reactive derived signal total = price * quantity updating from 30 to 50
+Model {
+  Name "reactive_declarations"
+  System {
+    Name "reactive_declarations"
+    Block { BlockType "Constant" Name "price" Value "10" }
+    Block { BlockType "Step" Name "quantity" Time "1" Before "3" After "5" }
+    Block { BlockType "Product" Name "ComputeTotal" Inputs "**" }
+    Block { BlockType "Outport" Name "total" Port "1" }
+    Line { SrcBlock "price" SrcPort 1 DstBlock "ComputeTotal" DstPort 1 }
+    Line { SrcBlock "quantity" SrcPort 1 DstBlock "ComputeTotal" DstPort 2 }
+    Line { SrcBlock "ComputeTotal" SrcPort 1 DstBlock "total" DstPort 1 }
+  }
+}

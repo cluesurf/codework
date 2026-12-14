@@ -4,22 +4,22 @@ var args = Os.args()
 var path = Array.get(args, 0) ?? ""
 if path == "" { panic("usage: matrix-multiplication <input_file>") }
 
-var content = Result.unwrap(File.readText(path))
-var tokens = String.splitWhitespace(content)
-var n = Result.unwrap(Int.parse(tokens[0]))
+var content = try File.read(path)
+var tokens = String.fields(content)
+var n = String.toInt(tokens[0]) ?? 0
 var count = n * n
 
-var a: Array[float] = []
-var b: Array[float] = []
+var a: Array[float64] = []
+var b: Array[float64] = []
 for i in Iter.range(0, count) {
-  Array.push(a, Result.unwrap(Float.parse(tokens[1 + i])))
+  Array.push(a, String.toFloat(tokens[1 + i]) ?? 0.0)
 }
 for j in Iter.range(0, count) {
-  Array.push(b, Result.unwrap(Float.parse(tokens[1 + count + j])))
+  Array.push(b, String.toFloat(tokens[1 + count + j]) ?? 0.0)
 }
 
 var res = Code.multiplyMatrices(n, a, b)
 println("size ${res.size}")
-println("trace ${Float.format(res.trace, 6)}")
-println("sum ${Float.format(res.sum, 6)}")
-println("corners ${Float.format(res.c00, 6)} ${Float.format(res.cmid, 6)} ${Float.format(res.clast, 6)}")
+println("trace ${String.fromFloat(res.trace, 6)}")
+println("sum ${String.fromFloat(res.sum, 6)}")
+println("corners ${String.fromFloat(res.c00, 6)} ${String.fromFloat(res.cmid, 6)} ${String.fromFloat(res.clast, 6)}")

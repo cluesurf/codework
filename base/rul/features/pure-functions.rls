@@ -1,0 +1,11 @@
+# Pure squareSum(3, 4) = 25 under cap 0x0 with tok=pure on every instruction
+cap 0x0
+
+node $a       = ConstI64       i64x1 fg=1 pol=scalar proof=0 tok=pure const=3
+node $b       = ConstI64       i64x1 fg=1 pol=scalar proof=0 tok=pure const=4
+node $a_sq    = MulI64         i64x1 fg=1 pol=scalar proof=0 tok=pure a=$a b=$a
+node $b_sq    = MulI64         i64x1 fg=1 pol=scalar proof=0 tok=pure a=$b b=$b
+node $sum     = AddI64         i64x1 fg=1 pol=scalar proof=0 tok=pure a=$a_sq b=$b_sq
+# Any tok=io(0x2) console write or global mutation fails verification under cap 0x0
+node $checked = AssertContract i64x1 fg=1 pol=scalar proof=0 tok=pure a=$sum b=0
+output $checked

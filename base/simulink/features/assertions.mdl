@@ -1,0 +1,24 @@
+# Assert denominator > 0 before computing numerator / denominator
+Model {
+  Name "positiveRatio"
+  System {
+    Name "positiveRatio"
+    Block { BlockType "Inport" Name "numerator" Port "1" }
+    Block { BlockType "Inport" Name "denominator" Port "2" }
+    Block { BlockType "Constant" Name "Zero" Value "0" }
+    Block { BlockType "RelationalOperator" Name "IsPositive" Operator ">" }
+    Block { BlockType "Assertion" Name "AssertPositive" Enabled "on" StopWhenAssertionFail "on" }
+    Block { BlockType "Product" Name "Divide" Inputs "*/" }
+    Block { BlockType "Outport" Name "ratio" Port "1" }
+    Line { SrcBlock "numerator" SrcPort 1 DstBlock "Divide" DstPort 1 }
+    Line {
+      SrcBlock "denominator"
+      SrcPort 1
+      Branch { DstBlock "IsPositive" DstPort 1 }
+      Branch { DstBlock "Divide" DstPort 2 }
+    }
+    Line { SrcBlock "Zero" SrcPort 1 DstBlock "IsPositive" DstPort 2 }
+    Line { SrcBlock "IsPositive" SrcPort 1 DstBlock "AssertPositive" DstPort 1 }
+    Line { SrcBlock "Divide" SrcPort 1 DstBlock "ratio" DstPort 1 }
+  }
+}

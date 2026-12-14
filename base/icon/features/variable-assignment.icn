@@ -1,0 +1,11 @@
+procedure update_score()
+    local score
+    score := 10
+    score := score + 15
+    score := 40
+    return score
+end
+
+procedure main()
+    write(update_score())
+end

@@ -1,0 +1,10 @@
+# Every SSA identifier is single-assignment and cannot be bound twice
+cap 0x0
+
+node $answer   = ConstI64       i64x1  fg=1 pol=scalar proof=0 tok=pure const=42
+node $expected = ConstI64       i64x1  fg=1 pol=scalar proof=0 tok=pure const=42
+node $matches  = CmpEq          maskx1 fg=1 pol=scalar proof=0 tok=pure a=$answer b=$expected
+node $verified = SelectZero     i64x1  fg=1 pol=scalar proof=0 tok=pure a=$matches b=$answer
+# A second definition of $answer = 99 is rejected by the linear SSA verifier
+node $checked  = AssertContract i64x1  fg=1 pol=scalar proof=0 tok=pure a=$verified b=0
+output $checked

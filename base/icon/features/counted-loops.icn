@@ -1,0 +1,12 @@
+procedure sum_squares(low, high)
+    local total, i
+    total := 0
+    every i := low to high by 1 do
+        total +:= i * i
+    return total
+end
+
+procedure main()
+    write(sum_squares(1, 5))
+    write(sum_squares(1, 3))
+end

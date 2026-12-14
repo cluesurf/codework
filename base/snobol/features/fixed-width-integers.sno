@@ -1,0 +1,16 @@
+* SNOBOL4 INTEGER uses a fixed machine word (64-bit in CSNOBOL4)
+        DATA('SIZED_INT(BYTES,VALUE)')
+        DEFINE('MAKE_INT(BYTES,LO,HI,VAL)')             :(END_MI)
+MAKE_INT
+        GE(VAL, LO) LE(VAL, HI)                         :F(FRETURN)
+        MAKE_INT = SIZED_INT(BYTES, +VAL)               :(RETURN)
+END_MI
+        MAX64 = 9223372036854775807
+        SMALL = MAKE_INT(1, -128, 127, 127)
+        PORT = MAKE_INT(2, 0, 65535, 65535)
+        COUNTER = MAKE_INT(8, -MAX64, MAX64, 1000000000000)
+        OUTPUT = 'small=' VALUE(SMALL) ' bytes=' BYTES(SMALL)
+        OUTPUT = 'port=' VALUE(PORT) ' bytes=' BYTES(PORT)
+        OUTPUT = 'counter=' VALUE(COUNTER) ' bytes=' BYTES(COUNTER)
+        OUTPUT = 'runtime_type=' DATATYPE(VALUE(COUNTER))
+END

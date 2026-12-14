@@ -1,0 +1,11 @@
+module RecordUpdate where
+
+data Profile = Profile { name :: String, role :: String, active :: Bool }
+derive Show Profile
+
+main :: IO ()
+main = do
+  let original = Profile { name = "Ada", role = "member", active = true }
+  let promoted = original.{ role = "admin" }
+  println promoted
+  println original.role

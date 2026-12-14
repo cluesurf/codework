@@ -1,9 +1,10 @@
-import "./code.vt"
+import "io"
+import "./code.vt" as code
 
 let input_path = args[0]
 let top_count = if args.len() > 1 { int(args[1]) } else { 10 }
-let raw = fs.read_bytes(input_path)
-let summary = count_word_frequencies(raw, top_count)
+let text = io.read_file(input_path)
+let summary = code.count_word_frequencies(text, top_count)
 
 for entry in summary.entries {
     print("${entry.word} ${entry.count}")

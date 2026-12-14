@@ -1,0 +1,19 @@
+module ResultTypes where
+
+data Result e a = Err e | Ok a
+derive Eq Result
+derive Show Result
+
+parsePort :: String -> Result String Int
+parsePort text =
+  case text.int of
+    Left _ -> Err "invalid port"
+    Right port
+      | port >= 1 && port <= 65535 -> Ok port
+      | otherwise                  -> Err "out of range"
+
+main :: IO ()
+main = do
+  println (parsePort "8080")
+  println (parsePort "0")
+  println (parsePort "abc")

@@ -1,0 +1,13 @@
+// some-sass-language-server provides LSP hover signatures and go-to-definition
+// from call sites directly to Sass @function and @mixin declarations.
+
+/// Formats a greeting banner string.
+/// @param {String} $name - Person to greet.
+/// @return {String} Greeting message.
+@function greet($name) {
+  @return "Hello, #{$name}!";
+}
+
+.welcome-banner::before {
+  content: greet("Ada");
+}

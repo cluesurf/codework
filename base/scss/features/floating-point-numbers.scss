@@ -1,0 +1,15 @@
+@use "sass:math";
+@use "sass:meta";
+
+@function circle-area($radius) {
+  @return 3.141592653589793 * $radius * $radius;
+}
+
+$positive-infinity: math.div(1.0, 0.0);
+$not-a-number: math.div(0.0, 0.0);
+
+.float-demo {
+  --circle-area: #{circle-area(2.5)};
+  --infinity: #{meta.inspect($positive-infinity)};
+  --is-nan: #{$not-a-number != $not-a-number};
+}

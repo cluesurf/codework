@@ -1,0 +1,11 @@
+module StrictnessAnnotations where
+
+-- Bang patterns force accumulator evaluation at each recursive step.
+strictSum :: Int -> [Int] -> Int
+strictSum !accumulator []     = accumulator
+strictSum !accumulator (x:xs) = strictSum (accumulator + x) xs
+
+-- Calling `strictSum (error "boom") []` forces `error "boom"` immediately.
+
+main :: IO ()
+main = println (strictSum 0 [1, 2, 3, 4, 5])

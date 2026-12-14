@@ -1,0 +1,12 @@
+# Bounded arena capability descriptor enforces [0..4) spatial bounds and prevents pointer forging
+cap 0x0
+arena 0 len=4 lane=i64x1 mut=false align=64 ver=1
+
+node $bound   = ConstI64       i64x1  fg=1 pol=scalar proof=0 tok=pure const=4
+node $idx_ok  = ConstI64       i64x1  fg=1 pol=scalar proof=0 tok=pure const=3
+node $in_cap  = CmpLt          maskx1 fg=1 pol=scalar proof=0 tok=pure a=$idx_ok b=$bound
+node $safe_i  = AssertBounds   i64x1  fg=1 pol=scalar proof=1 tok=pure a=$idx_ok b=$in_cap
+# Accessing buf[4] or casting an integer to an arena handle is impossible in Rul's sealed ISA
+node $val     = ArenaLoadI64   i64x1  fg=1 pol=scalar proof=1 tok=read(0,1) a=0 idx=$safe_i
+node $checked = AssertContract i64x1  fg=1 pol=scalar proof=0 tok=pure a=$val b=0
+output $checked

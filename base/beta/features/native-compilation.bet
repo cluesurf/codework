@@ -1,0 +1,7 @@
+(* Compile directly to native machine code: beta -o hello native-compilation.bet *)
+ORIGIN '~beta/basiclib/betaenv'
+-- program: descriptor --
+(#
+do
+   'Hello, Ada!' -> putline;
+#)

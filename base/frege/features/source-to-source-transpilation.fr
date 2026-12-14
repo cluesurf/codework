@@ -1,0 +1,11 @@
+-- Frege transpiles typed .fr source into readable Java source (.java) before JVM bytecode:
+--   java -jar fregec.jar -j SourceToSourceTranspilation.fr
+--   javac -cp fregec.jar SourceToSourceTranspilation.java
+--   java -cp .:fregec.jar SourceToSourceTranspilation
+module SourceToSourceTranspilation where
+
+greet :: String -> String
+greet name = "Hello, " ++ name ++ "!"
+
+main :: IO ()
+main = println (greet "Ada")

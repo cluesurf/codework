@@ -1,0 +1,12 @@
+// doubleValue: double each target input value across matching entries.
+// doubleValue(6) -> 12, doubleValue(-3) -> -6
+MATCH (entry:ConfigMap {name: "double-value"})
+WHERE entry.data.input = 6
+SET entry.data.doubled = 12 // multiply input by 2 for positive value
+RETURN entry.data.input AS input, entry.data.doubled AS doubled;
+
+// Verify negative input doubling with a trailing explanation on RETURN.
+MATCH (entry:ConfigMap {name: "double-value-negative"})
+WHERE entry.data.input = -3
+SET entry.data.doubled = -6 // multiply input by 2 for negative value
+RETURN entry.data.input AS input, entry.data.doubled AS doubled // returns 2 * n

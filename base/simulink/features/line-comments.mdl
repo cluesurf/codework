@@ -1,0 +1,24 @@
+# Computes doubleValue(n) by scaling the input signal by 2
+Model {
+  Name "doubleValue"
+  System {
+    Name "doubleValue"
+    Block {
+      BlockType "Inport"
+      Name "n"
+      Port "1"
+    }
+    Block {
+      BlockType "Gain"
+      Name "MultiplyByTwo"
+      Gain "2" # multiply input n by 2
+    }
+    Block {
+      BlockType "Outport"
+      Name "result"
+      Port "1"
+    }
+    Line { SrcBlock "n" SrcPort 1 DstBlock "MultiplyByTwo" DstPort 1 }
+    Line { SrcBlock "MultiplyByTwo" SrcPort 1 DstBlock "result" DstPort 1 } # return 2 * n
+  }
+}

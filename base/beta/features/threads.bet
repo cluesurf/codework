@@ -1,0 +1,24 @@
+ORIGIN '~beta/basiclib/systemenv'
+-- program: descriptor --
+systemenv
+  (#
+     SumWorker: System
+       (# values: [3] @integer;
+          partial: @integer;
+       do 0 -> partial;
+          (for i: 3 repeat partial + values[i] -> partial for);
+       #);
+     left, right: @| SumWorker;
+     total: @integer;
+  do
+     1 -> left.values[1]; 2 -> left.values[2]; 3 -> left.values[3];
+     4 -> right.values[1]; 5 -> right.values[2]; 6 -> right.values[3];
+     conc
+       (#
+       do left[] -> start;
+          right[] -> start;
+       #);
+     left.partial + right.partial -> total;
+     total -> putint;
+     newline;
+  #)

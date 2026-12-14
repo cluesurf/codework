@@ -1,0 +1,19 @@
+// Each @use module qualifies members under its own namespace (for example csv.format, tsv.format).
+@use "sass:list";
+@use "sass:string";
+
+@function join-delimited($items, $delimiter) {
+  $output: "";
+  @for $index from 1 through list.length($items) {
+    $prefix: if($index == 1, "", $delimiter);
+    $output: "#{$output}#{$prefix}#{list.nth($items, $index)}";
+  }
+  @return $output;
+}
+
+.namespace-demo {
+  --list-position: #{list.index(("a", "b"), "b")};
+  --string-position: #{string.index("a,b", ",")};
+  --csv: #{join-delimited(("a", "b"), ",")};
+  --tsv: #{join-delimited(("a", "b"), "\9")};
+}

@@ -1,0 +1,28 @@
+# Parallel Add (10) and Multiply (24) wired into Subtract (24 - 10 = 14)
+Model {
+  Name "visual_dataflow"
+  System {
+    Name "visual_dataflow"
+    Block { BlockType "Constant" Name "a" Value "6" }
+    Block { BlockType "Constant" Name "b" Value "4" }
+    Block { BlockType "Sum" Name "Add" Inputs "++" }
+    Block { BlockType "Product" Name "Multiply" Inputs "**" }
+    Block { BlockType "Sum" Name "Subtract" Inputs "+-" }
+    Block { BlockType "Outport" Name "result" Port "1" }
+    Line {
+      SrcBlock "a"
+      SrcPort 1
+      Branch { DstBlock "Add" DstPort 1 }
+      Branch { DstBlock "Multiply" DstPort 1 }
+    }
+    Line {
+      SrcBlock "b"
+      SrcPort 1
+      Branch { DstBlock "Add" DstPort 2 }
+      Branch { DstBlock "Multiply" DstPort 2 }
+    }
+    Line { SrcBlock "Multiply" SrcPort 1 DstBlock "Subtract" DstPort 1 }
+    Line { SrcBlock "Add" SrcPort 1 DstBlock "Subtract" DstPort 2 }
+    Line { SrcBlock "Subtract" SrcPort 1 DstBlock "result" DstPort 1 }
+  }
+}

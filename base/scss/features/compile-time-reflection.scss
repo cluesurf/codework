@@ -1,0 +1,24 @@
+@use "sass:list";
+@use "sass:map";
+@use "sass:meta";
+
+$user-schema: (
+  id: 1,
+  name: "Ada",
+);
+
+@function field-names($record) {
+  @if meta.type-of($record) != "map" {
+    @error "Expected a map schema for reflection.";
+  }
+  @return map.keys($record);
+}
+
+@function field-count($record) {
+  @return list.length(field-names($record));
+}
+
+.reflection-demo {
+  --fields: #{field-names($user-schema)};
+  --count: #{field-count($user-schema)};
+}

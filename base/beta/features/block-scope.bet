@@ -1,0 +1,18 @@
+ORIGIN '~beta/basiclib/betaenv'
+-- program: descriptor --
+(#
+   blockScopeDemo:
+     (# total, innerTotal: @integer;
+     do 10 -> total;
+        (# total: @integer;
+        do 25 -> total;
+           total -> innerTotal;
+        #);
+     exit (innerTotal, total)
+     #);
+   innerValue, outerValue: @integer;
+do
+   blockScopeDemo -> (innerValue, outerValue);
+   innerValue -> putint; ' ' -> put;
+   outerValue -> putint; newline;
+#)

@@ -1,0 +1,14 @@
+@mixin timestamped($text) {
+  --tag: "[2026] #{$text}";
+  &::before {
+    content: "[2026] #{$text}";
+  }
+}
+
+.note {
+  @include timestamped("hello");
+}
+
+.alert {
+  @include timestamped("disk");
+}

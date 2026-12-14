@@ -1,0 +1,12 @@
+procedure format_total(price, tax)
+    local subtotal, total
+    subtotal := price
+    total := subtotal +
+        tax
+    return total
+end
+
+procedure main()
+    write(format_total(100, 8))
+    write(format_total(25, 0))
+end

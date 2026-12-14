@@ -1,0 +1,25 @@
+# Separate algorithm bright(x, y) = input(x, y) * 2 from explicit 4x4 L1-tiled SIMD schedule
+cap 0x0
+# Arena 0: 2x2 image [[1, 2], [3, 4]] stored as f32x4; Arena 1: scalar out; Arena 2: tiled out
+arena 0 len=4 lane=f32x4 mut=false align=64 ver=1
+arena 1 len=4 lane=f32x4 mut=true  align=64 ver=1
+arena 2 len=4 lane=f32x4 mut=true  align=64 ver=1
+
+node $pixels    = ArenaInput     f32x4  fg=1 pol=scalar proof=0 tok=read(0,1) a=0 b=0
+node $gain      = ConstF32       f32x1  fg=1 pol=scalar proof=0 tok=pure const=2.0
+# Default scalar schedule
+node $ref_out   = MulF32         f32x4  fg=1 pol=scalar proof=0 tok=pure a=$pixels b=$gain
+node $save_ref  = ArenaMutate    f32x4  fg=1 pol=scalar proof=0 tok=consume(1,1->2) a=1 val=$ref_out
+# Explicit L1 4x4 tile + SIMD inner-axis schedule over identical math
+node $tile_in   = ArenaInput     f32x4  fg=2 pol=l1     proof=0 tok=read(0,1) a=0 b=0 tile=4x4
+node $simd_out  = MulF32         f32x4  fg=2 pol=simd   proof=0 tok=pure a=$tile_in b=$gain
+node $save_simd = ArenaMutate    f32x4  fg=2 pol=simd   proof=0 tok=consume(2,1->2) a=2 val=$simd_out
+# Verify bit-identical outputs across both schedules
+node $same      = CmpEq          maskx4 fg=3 pol=simd   proof=0 tok=pure a=$ref_out b=$simd_out
+node $matched   = ReduceCount    i64x1  fg=3 pol=simd   proof=0 tok=pure a=$same b=0
+node $expected  = ConstI64       i64x1  fg=3 pol=scalar proof=0 tok=pure const=4
+node $all_same  = CmpEq          maskx1 fg=3 pol=scalar proof=0 tok=pure a=$matched b=$expected
+node $sum       = ReduceSum      f32x1  fg=3 pol=simd   proof=0 tok=pure a=$simd_out b=0
+node $gated     = SelectZero     f32x1  fg=3 pol=scalar proof=0 tok=pure a=$all_same b=$sum
+node $checked   = AssertContract f32x1  fg=3 pol=scalar proof=0 tok=pure a=$gated b=0
+output $checked

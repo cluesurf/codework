@@ -1,0 +1,17 @@
+procedure emit_steps()
+    "step-1" @ &source
+    "step-2" @ &source
+end
+
+procedure worker()
+    emit_steps()
+    return "done"
+end
+
+procedure main()
+    local coroutine
+    coroutine := create worker()
+    write(@coroutine)
+    write(@coroutine)
+    write(@coroutine)
+end

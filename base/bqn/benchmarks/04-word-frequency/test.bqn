@@ -18,12 +18,12 @@ i ← 0
   ;
     pos ↩ pos ∾ ⟨i⊑args⟩
     i ↩ i + 1
-  } @
+  }
   𝕊 @
 } @
 
 inputPath ← 0⊑pos
-topN ← { 1 < ≠pos ? ParseInt 1⊑pos ; 10 } @
+topN ← { 1 < ≠pos ? ParseInt 1⊑pos ; 10 }
 raw ← •FBytes inputPath
 lines ← ⟨⟩
 k ← 0

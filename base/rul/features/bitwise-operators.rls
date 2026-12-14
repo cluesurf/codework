@@ -1,0 +1,16 @@
+# Compute bitwise AND (8), OR (14), XOR (6), and 4-bit masked NOT (3) on 0b1100 and 0b1010
+cap 0x0
+
+node $mask_a  = ConstI64       i64x1 fg=1 pol=scalar proof=0 tok=pure const=0b1100
+node $mask_b  = ConstI64       i64x1 fg=1 pol=scalar proof=0 tok=pure const=0b1010
+node $nibble  = ConstI64       i64x1 fg=1 pol=scalar proof=0 tok=pure const=0b1111
+node $and_res = BitAnd         i64x1 fg=1 pol=scalar proof=0 tok=pure a=$mask_a b=$mask_b
+node $or_res  = BitOr          i64x1 fg=1 pol=scalar proof=0 tok=pure a=$mask_a b=$mask_b
+node $xor_res = BitXor         i64x1 fg=1 pol=scalar proof=0 tok=pure a=$mask_a b=$mask_b
+node $inv_a   = BitNot         i64x1 fg=1 pol=scalar proof=0 tok=pure a=$mask_a b=0
+node $not4    = BitAnd         i64x1 fg=1 pol=scalar proof=0 tok=pure a=$inv_a b=$nibble
+node $s0      = AddI64         i64x1 fg=1 pol=scalar proof=0 tok=pure a=$and_res b=$or_res
+node $s1      = AddI64         i64x1 fg=1 pol=scalar proof=0 tok=pure a=$xor_res b=$not4
+node $total   = AddI64         i64x1 fg=1 pol=scalar proof=0 tok=pure a=$s0 b=$s1
+node $checked = AssertContract i64x1 fg=1 pol=scalar proof=0 tok=pure a=$total b=0
+output $checked

@@ -1,0 +1,18 @@
+// COUNT{node} and SUM{node.field} aggregate matched nodes per department group.
+// Eng -> headcount 2, totalSalary 240 (> 200); Ops -> headcount 2, totalSalary 200.
+MATCH (department:Department {name: "Eng"})->(employee:Employee)
+RETURN department.metadata.name AS department,
+       COUNT{employee} AS headcount,
+       SUM{employee.spec.salary} AS totalSalary;
+
+MATCH (department:Department {name: "Ops"})->(employee:Employee)
+RETURN department.metadata.name AS department,
+       COUNT{employee} AS headcount,
+       SUM{employee.spec.salary} AS totalSalary;
+
+// Filter grouped department summaries to budgets exceeding 200 -> [("Eng", 2, 240)].
+MATCH (summary:DepartmentSummary)
+WHERE summary.spec.totalSalary > 200
+RETURN summary.metadata.name AS department,
+       summary.spec.headcount AS headcount,
+       summary.spec.totalSalary AS totalSalary;

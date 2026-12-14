@@ -1,7 +1,15 @@
-/** Sieve of Eratosthenes returning (count, last_prime, sum). */
-function sieve_primes(int $limit): (int, int, int) {
+final readonly class SieveResult {
+  public function __construct(
+    public int $count,
+    public int $last_prime,
+    public int $total,
+  ) {}
+}
+
+/** Sieve of Eratosthenes returning SieveResult(count, last_prime, total). */
+function sieve_primes(int $limit): SieveResult {
   if ($limit < 2) {
-    return (0, 0, 0);
+    return new SieveResult(0, 0, 0);
   }
 
   $is_prime = vec[];
@@ -38,5 +46,5 @@ function sieve_primes(int $limit): (int, int, int) {
     $k++;
   }
 
-  return ($count, $last_prime, $total);
+  return new SieveResult($count, $last_prime, $total);
 }

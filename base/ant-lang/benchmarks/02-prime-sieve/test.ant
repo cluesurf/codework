@@ -1,6 +1,6 @@
 import "./code.ant" Code
 
 var rawLimit = Array.get(Os.args(), 0) ?? "1000000"
-var limit = Result.unwrapOr(Int.parse(rawLimit), 1000000)
+var limit = String.toInt(rawLimit) ?? 1000000
 var res = Code.sievePrimes(limit)
 println("${res.count} ${res.lastPrime} ${res.sum}")

@@ -1,0 +1,18 @@
+@use "sass:meta";
+
+$is-ready: true;
+$has-error: false;
+
+$can-proceed: $is-ready and not $has-error;
+$is-blocked: (not $is-ready) or $has-error;
+$comparison: false or (3 > 5);
+$true-is-bool: meta.type-of(true) == "bool";
+$one-is-bool: meta.type-of(1) == "bool";
+
+.boolean-demo {
+  --can-proceed: #{$can-proceed};
+  --is-blocked: #{$is-blocked};
+  --comparison: #{$comparison};
+  --true-is-bool: #{$true-is-bool};
+  --one-is-bool: #{$one-is-bool};
+}

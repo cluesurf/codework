@@ -1,0 +1,10 @@
+// Declarative MATCH/WHERE/RETURN clauses compile into Kubernetes API queries.
+// Filters employees in "Eng" and projects name and salary -> ["Ada" (140), "Cam" (110)].
+CREATE (ada:Employee {name: "Ada", spec: {department: "Eng", salary: 140}});
+CREATE (ben:Employee {name: "Ben", spec: {department: "Ops", salary: 95}});
+CREATE (cam:Employee {name: "Cam", spec: {department: "Eng", salary: 110}});
+
+MATCH (employee:Employee)
+WHERE employee.spec.department = "Eng"
+RETURN employee.metadata.name AS name,
+       employee.spec.salary AS salary;
