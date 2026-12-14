@@ -1,0 +1,27 @@
+csv: THEORY
+BEGIN
+  format(items: list[string]): RECURSIVE string =
+    CASES items OF
+      null: "",
+      cons(h, t): IF null?(t) THEN h ELSE h o "," o format(t) ENDIF
+    ENDCASES
+  MEASURE length(items)
+END csv
+
+tsv: THEORY
+BEGIN
+  format(items: list[string]): RECURSIVE string =
+    CASES items OF
+      null: "",
+      cons(h, t): IF null?(t) THEN h ELSE h o "\t" o format(t) ENDIF
+    ENDCASES
+  MEASURE length(items)
+END tsv
+
+namespaces_main: THEORY
+BEGIN
+  IMPORTING csv, tsv
+
+  check_csv: LEMMA csv.format((: "a", "b" :)) = "a,b"
+  check_tsv: LEMMA tsv.format((: "a", "b" :)) = "a\tb"
+END namespaces_main

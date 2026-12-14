@@ -1,0 +1,16 @@
+dependent_functions[A: TYPE]: THEORY
+BEGIN
+  % Parameter type depends on n so xs is guaranteed non-empty (length = n + 1).
+  head(n: nat)(xs: {l: list[A] | length(l) = n + 1}): A =
+    car(xs)
+END dependent_functions
+
+dependent_functions_demo: THEORY
+BEGIN
+  IMPORTING dependent_functions[int]
+
+  sample: {l: list[int] | length(l) = 2} = (: 10, 20 :)
+
+  check_head: LEMMA head(1)(sample) = 10
+  % Calling head(0)(null) fails static TCC verification (0 = 1).
+END dependent_functions_demo

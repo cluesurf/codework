@@ -1,0 +1,22 @@
+import System.*
+import System.Console.*
+import System.Result.*
+
+func parsePort(raw: string) -> Result<int, string> {
+    return try Convert.ToInt32(raw) match {
+        Ok(let port) => if port >= 1 && port <= 65535 { Ok(port) } else { Failure("out of range") }
+        Failure(_) => Failure("invalid port")
+    }
+}
+
+func checkPrivileged(port: int) -> Result<int, string> =>
+    if port < 1024 { Failure("privileged port") } else { Ok(port) }
+
+func openPort(raw: string) -> Result<int, string> {
+    let port = parsePort(raw)?
+    let verified = checkPrivileged(port)?
+    return Ok(verified)
+}
+
+WriteLine(openPort("8080"))
+WriteLine(openPort("80"))

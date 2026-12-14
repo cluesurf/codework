@@ -1,0 +1,17 @@
+using System.Console;
+
+module Program {
+  TryParsePort(text : string, port : out int) : bool {
+    int.TryParse(text, out port)
+  }
+
+  Main() : void {
+    mutable validPort = 0;
+    def okFirst = TryParsePort("8080", out validPort);
+    WriteLine($"$okFirst, port=$validPort");
+
+    mutable badPort = 0;
+    def okSecond = TryParsePort("abc", out badPort);
+    WriteLine($"$okSecond, port=$badPort");
+  }
+}

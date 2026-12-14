@@ -1,0 +1,10 @@
+import fmt
+
+fn middle<T>((T, T, T) triple): T {
+    var (_, second, _) = triple
+    return second
+}
+
+fn main() {
+    fmt.printf('%d %s\n', middle<int>((1, 42, 9)), middle<string>(('a', 'b', 'c')))
+}

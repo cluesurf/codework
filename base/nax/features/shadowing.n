@@ -1,0 +1,15 @@
+import fmt
+import strings
+
+fn main() {
+    var value = '42'
+    {
+        var value = strings.to_int(value) catch e {
+            0
+        }
+        {
+            var value = value * 2
+            fmt.printf('%d\n', value)
+        }
+    }
+}

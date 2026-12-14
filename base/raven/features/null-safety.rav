@@ -1,0 +1,14 @@
+import System.Console.*
+import System.Optional.*
+
+func findCity(code: string) -> Optional<string> =>
+    if code == "BKY" { Some("Berkeley") } else { None }
+
+func cityOrUnknown(code: string) -> string =>
+    match findCity(code) {
+        Some(let city) => city
+        None => "unknown"
+    }
+
+WriteLine(cityOrUnknown("BKY"))
+WriteLine(cityOrUnknown("ZZZ"))

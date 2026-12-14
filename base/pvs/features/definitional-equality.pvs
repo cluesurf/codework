@@ -1,0 +1,10 @@
+definitional_equality: THEORY
+BEGIN
+  add_eval: LEMMA 2 + 3 = 5
+
+  append_eval: LEMMA
+    append((: 1, 2 :), (: 3 :)) = (: 1, 2, 3 :)
+
+%|- add_eval : PROOF (eval-formula) QED
+%|- append_eval : PROOF (eval-formula) QED
+END definitional_equality

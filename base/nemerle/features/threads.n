@@ -1,0 +1,28 @@
+using System.Console;
+using System.Threading;
+
+module Program {
+  SumSlice(values : array[int]) : int {
+    mutable total = 0;
+    foreach (value in values) {
+      total += value;
+    }
+    total
+  }
+
+  ThreadedSum(left : array[int], right : array[int]) : int {
+    mutable leftTotal = 0;
+    mutable rightTotal = 0;
+    def workerA = Thread(ThreadStart(fun () { leftTotal = SumSlice(left); }));
+    def workerB = Thread(ThreadStart(fun () { rightTotal = SumSlice(right); }));
+    workerA.Start();
+    workerB.Start();
+    workerA.Join();
+    workerB.Join();
+    leftTotal + rightTotal
+  }
+
+  Main() : void {
+    WriteLine(ThreadedSum(array[1, 2, 3], array[4, 5, 6]));
+  }
+}

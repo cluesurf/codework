@@ -1,0 +1,16 @@
+import fmt
+
+fn block_scope_demo(): (int, int) {
+    var total = 10
+    var inner_total = 0
+    {
+        var total = 25
+        inner_total = total
+    }
+    return (inner_total, total)
+}
+
+fn main() {
+    var (inner_val, outer_val) = block_scope_demo()
+    fmt.printf('(%d, %d)\n', inner_val, outer_val)
+}

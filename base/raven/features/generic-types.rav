@@ -1,0 +1,10 @@
+import System.Console.*
+
+func firstOrDefault<T>(items: T[], fallback: T) -> T =>
+    if items.Length > 0 { items[0] } else { fallback }
+
+let numbers: int[] = [10, 20]
+let empty: string[] = []
+
+WriteLine(firstOrDefault(numbers, 0))
+WriteLine(firstOrDefault(empty, "none"))

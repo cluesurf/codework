@@ -1,0 +1,9 @@
+import fmt
+
+const PORT = 8080
+
+fn main() {
+    var next_port = PORT + 1
+    // PORT = 9090 -> compile-time error: cannot reassign a const binding
+    fmt.printf('port=%d next=%d\n', PORT, next_port)
+}

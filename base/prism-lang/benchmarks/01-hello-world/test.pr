@@ -1,30 +1,4 @@
--- Upstream example: examples/ad.pr
--- Forward-mode automatic differentiation falls out of dual numbers: pair every
--- value with its derivative and let the algebra carry the chain rule for you.
-
-type Dual = D(Float, Float)
-
-fn re(d) =
-  match d of
-    D(x, _) => x
-
-fn im(d) =
-  match d of
-    D(_, x) => x
-
-instance numDual : Num(Dual)
-  fn plus(p, q) = D(re(p) + re(q), im(p) + im(q))
-  fn minus(p, q) = D(re(p) - re(q), im(p) - im(q))
-  fn times(p, q) = D(re(p) * re(q), re(p) * im(q) + im(p) * re(q))
-  fn negated(p) = D(-re(p), -im(p))
-  fn from_int(x) = D(to_float(x), 0.0)
-
-fn poly(x : a) : a given Num(a) =
-  plus(times(times(x, x), x), times(from_int(2), x))
+import Code
 
 fn main() =
-  let value = poly(5.0)
-  let slope = poly(D(5.0, 1.0))
-  println("poly(5)         = {value}")
-  println("poly(5)  [dual] = {re(slope)}")
-  println("poly'(5)        = {im(slope)}")
+  println(Code.greeting())

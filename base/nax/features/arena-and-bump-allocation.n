@@ -1,0 +1,39 @@
+import fmt
+
+type node_t = struct {
+    i64 id
+    i64 value
+}
+
+type bump_arena_t = struct {
+    [u8; 256] buffer
+    int offset
+}
+
+fn bump_arena_t.alloc(int bytes): rawptr<u8> {
+    var slot = &self.buffer[self.offset]
+    self.offset += bytes
+    return slot
+}
+
+fn bump_arena_t.reset() {
+    self.offset = 0
+}
+
+fn build_tokens(ptr<bump_arena_t> arena): i64 {
+    i64 sum = 0
+    for int i = 0; i < 3; i += 1 {
+        var node = arena.alloc(@sizeof(node_t)) as rawptr<node_t>
+        *node = node_t{id: i as i64, value: ((i + 1) * 10) as i64}
+        sum += (*node).value
+    }
+    return sum
+}
+
+fn main() {
+    var arena = new bump_arena_t()
+    var sum = build_tokens(arena)
+    var used_before = arena.offset
+    arena.reset()
+    fmt.printf('sum=%d used_before=%d used_after=%d\n', sum, used_before, arena.offset)
+}

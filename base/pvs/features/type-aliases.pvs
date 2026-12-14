@@ -1,0 +1,9 @@
+type_aliases: THEORY
+BEGIN
+  point_2d: TYPE = [real, real]
+
+  manhattan(p: point_2d): real = abs(p`1) + abs(p`2)
+
+  % point_2d and [real, real] are transparently interchangeable.
+  check_manhattan: LEMMA manhattan((3.0, 4.0)) = 7.0
+END type_aliases

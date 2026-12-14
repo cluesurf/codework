@@ -1,0 +1,21 @@
+using System.Collections.Generic;
+using System.Console;
+using System.Linq;
+
+module Program {
+  Fibonacci() : IEnumerable[int] {
+    mutable current = 0;
+    mutable next = 1;
+    while (true) {
+      yield current;
+      def combined = current + next;
+      current = next;
+      next = combined;
+    }
+  }
+
+  Main() : void {
+    def firstSix = Fibonacci().Take(6).ToArray();
+    WriteLine(string.Join(", ", firstSix));
+  }
+}

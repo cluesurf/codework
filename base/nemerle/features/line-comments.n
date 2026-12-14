@@ -1,0 +1,13 @@
+using System.Console;
+
+module Program {
+  // Returns twice the supplied integer argument.
+  DoubleValue(n : int) : int {
+    2 * n // Multiply the input by 2
+  }
+
+  Main() : void {
+    WriteLine(DoubleValue(6));
+    WriteLine(DoubleValue(-3));
+  }
+}

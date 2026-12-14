@@ -1,0 +1,11 @@
+findCity := (code: string): string | undefined ->
+  if code === "BKY"
+    "Berkeley"
+  else
+    undefined
+
+cityOrUnknown := (code: string): string ->
+  findCity(code) ?? "unknown"
+
+console.log cityOrUnknown("BKY")
+console.log cityOrUnknown("ZZZ")

@@ -1,0 +1,10 @@
+infix_application: THEORY
+BEGIN
+  % PVS supports infix calls for overloadable operator symbols such as ||.
+  divides(a: posnat, b: int): bool = (mod(b, a) = 0)
+
+  ||(a: posnat, b: int): bool = divides(a, b)
+
+  check_divides_true: LEMMA (3 || 12) = TRUE
+  check_divides_false: LEMMA (5 || 12) = FALSE
+END infix_application

@@ -1,0 +1,13 @@
+totality_checking: THEORY
+BEGIN
+  % Every PVS function is checked for exhaustive coverage and termination.
+  list_length(xs: list[int]): RECURSIVE nat =
+    CASES xs OF
+      null: 0,
+      cons(head, tail): 1 + list_length(tail)
+    ENDCASES
+  MEASURE xs BY <<
+
+  check_three: LEMMA list_length((: 1, 2, 3 :)) = 3
+  check_empty: LEMMA list_length(null) = 0
+END totality_checking

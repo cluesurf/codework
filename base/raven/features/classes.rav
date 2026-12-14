@@ -1,0 +1,14 @@
+import System.Console.*
+
+class BankAccount(val Owner: string, var Balance: int) {
+    func Deposit(amount: int) -> int {
+        Balance += amount
+        return Balance
+    }
+}
+
+let alice = BankAccount("Alice", 100)
+let bob = BankAccount("Bob", 20)
+
+WriteLine(alice.Deposit(50))
+WriteLine(bob.Balance)

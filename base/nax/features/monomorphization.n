@@ -1,0 +1,11 @@
+import fmt
+
+fn add_pair<T>(T left, T right): T {
+    return left + right
+}
+
+fn main() {
+    i32 sum_int = add_pair<i32>(4, 7)
+    f64 sum_float = add_pair<f64>(1.5, 3.0)
+    fmt.printf('%d (bytes=%d) %.1f (bytes=%d)\n', sum_int, @sizeof(i32), sum_float, @sizeof(f64))
+}

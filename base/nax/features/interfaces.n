@@ -1,0 +1,22 @@
+import fmt
+
+type greeter_t = interface {
+    fn greet(string name): string
+}
+
+type friendly_greeter_t: greeter_t = struct {
+    string prefix
+}
+
+fn friendly_greeter_t.greet(string name): string {
+    return fmt.sprintf('%s, %s!', self.prefix, name)
+}
+
+fn say_hello(greeter_t greeter, string name): string {
+    return greeter.greet(name)
+}
+
+fn main() {
+    var friendly = friendly_greeter_t{prefix: 'Hello'}
+    fmt.printf('%s\n', say_hello(friendly, 'Ada'))
+}

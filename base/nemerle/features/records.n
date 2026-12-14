@@ -1,0 +1,19 @@
+using System.Console;
+using Nemerle.Utility;
+
+[Record]
+public class Book {
+  [Accessor] title : string;
+  [Accessor] pages : int;
+
+  public Summary() : string {
+    $"$Title ($Pages pages)"
+  }
+}
+
+module Program {
+  Main() : void {
+    def book = Book("SICP", 657);
+    WriteLine(book.Summary());
+  }
+}

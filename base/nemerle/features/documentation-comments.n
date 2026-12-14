@@ -1,0 +1,18 @@
+using System.Console;
+
+public module MathOperations {
+  /// <summary>
+  /// Doubles the supplied integer value.
+  /// </summary>
+  /// <param name="n">The integer value to double.</param>
+  /// <returns>The value multiplied by two.</returns>
+  public Double(n : int) : int {
+    n * 2
+  }
+}
+
+module Program {
+  Main() : void {
+    WriteLine(MathOperations.Double(6));
+  }
+}

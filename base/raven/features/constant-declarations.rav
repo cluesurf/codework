@@ -1,0 +1,7 @@
+import System.Console.*
+
+const MaxRetries: int = 3
+
+func totalAttempts(extra: int) -> int => MaxRetries + extra
+
+WriteLine(totalAttempts(2))

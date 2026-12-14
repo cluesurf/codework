@@ -1,0 +1,17 @@
+using System.Console;
+
+module Program {
+  Halvings(mutable n : int) : int {
+    mutable steps = 0;
+    while (n > 1) {
+      n /= 2;
+      steps += 1;
+    }
+    steps
+  }
+
+  Main() : void {
+    WriteLine(Halvings(16));
+    WriteLine(Halvings(1));
+  }
+}

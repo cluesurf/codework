@@ -1,0 +1,11 @@
+using System.Console;
+
+module Program {
+  Main() : void {
+    def sum = 0.1m + 0.2m;
+    def exact = sum == 0.3m;
+    def invoiceTotal = 19.99m * 3m;
+    WriteLine($"0.1 + 0.2 == 0.3 -> $exact");
+    WriteLine($"19.99 * 3 = $invoiceTotal");
+  }
+}

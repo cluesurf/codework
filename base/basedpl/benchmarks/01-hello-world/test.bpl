@@ -1,3 +1,3 @@
-avg←+/÷≢
-avg 2 4 9
-+/ι10
+•import "code.bpl"
+
+•out (Greeting 0ₓ)

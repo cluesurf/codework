@@ -1,0 +1,15 @@
+import fmt
+
+fn read_at([int] nums, int index): int! {
+    return nums[index]
+}
+
+fn main() {
+    var nums = [10, 20, 30]
+    var ok_val = read_at(nums, 2) catch e { -1 }
+    var bad_val = read_at(nums, 5) catch e {
+        fmt.printf('bounds error: %s\n', e.msg())
+        -1
+    }
+    fmt.printf('%d %d\n', ok_val, bad_val)
+}

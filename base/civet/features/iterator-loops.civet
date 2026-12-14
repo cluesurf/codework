@@ -1,0 +1,8 @@
+totalChars := (words: Iterable<string>): number ->
+  let total = 0
+  for word of words
+    total += word.length
+  total
+
+console.log totalChars(["ant", "bear", "cat"])
+console.log totalChars([])

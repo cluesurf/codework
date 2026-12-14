@@ -1,0 +1,7 @@
+import fmt
+
+// Emits a single self-contained native binary with zero external shared libraries:
+// nax build -o hello main.n && file ./hello && ./hello
+fn main() {
+    fmt.printf('Hello, Ada!\n')
+}

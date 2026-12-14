@@ -1,0 +1,9 @@
+immutable_bindings: THEORY
+BEGIN
+  port: int = 8080
+  next_port: int = port + 1
+
+  % PVS forbids reassignment statements; trying to reassign port to 9090
+  % is rejected statically during parsing and typechecking.
+  check_port: LEMMA next_port = 8081
+END immutable_bindings

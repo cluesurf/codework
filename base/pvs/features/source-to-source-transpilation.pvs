@@ -1,0 +1,8 @@
+% Transpile directly to readable C (pvs2c / generate-c-file) or Common Lisp (pvs2cl):
+%   M-x generate-c-file on source_to_source_transpilation
+source_to_source_transpilation: THEORY
+BEGIN
+  greet(name: string): string = "Hello, " o name o "!"
+
+  check_greet: LEMMA greet("Ada") = "Hello, Ada!"
+END source_to_source_transpilation

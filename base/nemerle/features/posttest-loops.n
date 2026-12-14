@@ -1,0 +1,17 @@
+using System.Console;
+
+module Program {
+  CountDigits(mutable n : int) : int {
+    mutable digits = 0;
+    do {
+      digits += 1;
+      n /= 10;
+    } while (n > 0);
+    digits
+  }
+
+  Main() : void {
+    WriteLine(CountDigits(0));
+    WriteLine(CountDigits(4096));
+  }
+}

@@ -1,0 +1,12 @@
+classify := (temperature: number): string ->
+  tier := if temperature >= 30
+    "hot"
+  else if temperature >= 15
+    "mild"
+  else
+    "cold"
+  tier
+
+console.log classify(32)
+console.log classify(20)
+console.log classify(5)

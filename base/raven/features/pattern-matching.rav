@@ -1,0 +1,14 @@
+import System.Console.*
+
+func classifyScore(score: int) -> string =>
+    match score {
+        100 => "perfect"
+        80..=99 => "strong"
+        60..=79 => "passing"
+        _ => "retry"
+    }
+
+WriteLine(classifyScore(100))
+WriteLine(classifyScore(88))
+WriteLine(classifyScore(65))
+WriteLine(classifyScore(42))

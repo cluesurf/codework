@@ -1,0 +1,13 @@
+import System.Console.*
+
+func parity(number: int) -> string {
+    let label = if number % 2 == 0 {
+        "even"
+    } else {
+        "odd"
+    }
+    return label
+}
+
+WriteLine(parity(4))
+WriteLine(parity(7))

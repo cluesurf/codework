@@ -1,0 +1,19 @@
+using System.Console;
+
+module Program {
+  Clamp(value : int, low : int, high : int) : int {
+    if (value < low) {
+      low
+    } else if (value > high) {
+      high
+    } else {
+      value
+    }
+  }
+
+  Main() : void {
+    WriteLine(Clamp(15, 0, 10));
+    WriteLine(Clamp(-3, 0, 10));
+    WriteLine(Clamp(7, 0, 10));
+  }
+}

@@ -1,0 +1,13 @@
+import fmt
+
+fn display_name(string? nickname): string {
+    if nickname is string {
+        return nickname
+    }
+    return 'guest'
+}
+
+fn main() {
+    string? nickname = null
+    fmt.printf('%s %s\n', display_name(nickname), display_name('Ada'))
+}

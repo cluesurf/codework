@@ -1,0 +1,11 @@
+exponentiation_operator: THEORY
+BEGIN
+  % Exponentiation ^ is right-associative and binds tighter than unary minus.
+  tower: nat = 2 ^ 3 ^ 2
+  neg_square: int = -2 ^ 2
+  three_fourth: nat = 3 ^ 4
+
+  check_tower: LEMMA tower = 2 ^ (3 ^ 2) AND tower = 512
+  check_neg: LEMMA neg_square = -4
+  check_pow: LEMMA three_fourth = 81
+END exponentiation_operator

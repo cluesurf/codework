@@ -1,0 +1,22 @@
+using System.Collections.Generic;
+using System.Console;
+
+module Program {
+  RecordSign(n : int, log : List[string]) : void {
+    if (n > 0) {
+      log.Add("pos");
+    } else if (n == 0) {
+      log.Add("zero");
+    } else {
+      log.Add("neg");
+    }
+  }
+
+  Main() : void {
+    def log = List();
+    RecordSign(4, log);
+    RecordSign(0, log);
+    RecordSign(-9, log);
+    WriteLine(string.Join(", ", log));
+  }
+}

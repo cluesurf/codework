@@ -1,0 +1,12 @@
+operator_overloading: THEORY
+BEGIN
+  vec2: TYPE = [# x: int, y: int #]
+
+  +(a, b: vec2): vec2 =
+    (# x := a`x + b`x, y := a`y + b`y #)
+
+  u: vec2 = (# x := 1, y := 2 #)
+  v: vec2 = (# x := 3, y := 4 #)
+
+  check_sum: LEMMA u + v = (# x := 4, y := 6 #)
+END operator_overloading

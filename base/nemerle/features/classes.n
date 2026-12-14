@@ -1,0 +1,28 @@
+using System.Console;
+
+public class BankAccount {
+  public Owner : string;
+  mutable balance : int;
+
+  public this(owner : string, initialBalance : int) {
+    Owner = owner;
+    balance = initialBalance;
+  }
+
+  public Balance : int {
+    get { balance }
+  }
+
+  public Deposit(amount : int) : int {
+    balance += amount;
+    balance
+  }
+}
+
+module Program {
+  Main() : void {
+    def alice = BankAccount("Alice", 100);
+    def bob = BankAccount("Bob", 20);
+    WriteLine($"Alice=$(alice.Deposit(50)), Bob=$(bob.Balance)");
+  }
+}

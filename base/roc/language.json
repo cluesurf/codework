@@ -3,10 +3,18 @@
   "name": "Roc",
   "category": "standard",
   "tags": ["functional", "reference_counted", "aot", "standard_library"],
-  "entry": "main.roc",
-  "codeEntry": "Code.roc",
+  "entry": "test.roc",
+  "codeEntry": "code.roc",
   "testEntry": "test.roc",
   "versionCommand": ["roc", "version"],
-  "buildCommand": ["roc", "build", "--optimize", "--output", "{artifact}", "{source}"],
+  "buildCommand": [
+    "sh",
+    "-c",
+    "mkdir -p \"$2/project\" && cp -R \"$1/.\" \"$2/project/\" && if [ -f \"$2/project/code.roc\" ] && [ ! -f \"$2/project/Code.roc\" ]; then cp \"$2/project/code.roc\" \"$2/project/Code.roc\"; fi && roc build --optimize --output \"$3\" \"$2/project/test.roc\"",
+    "sh",
+    "{benchmarkDirectory}",
+    "{buildDirectory}",
+    "{artifact}"
+  ],
   "runCommand": ["{artifact}"]
 }

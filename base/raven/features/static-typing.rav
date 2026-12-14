@@ -1,0 +1,8 @@
+import System.Console.*
+
+func lineTotal(unitPrice: int, quantity: int) -> int =>
+    unitPrice * quantity
+
+let total: int = lineTotal(15, 3)
+// let invalid = lineTotal("15", 3) // Compile error: cannot convert string to int
+WriteLine(total)

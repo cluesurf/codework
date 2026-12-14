@@ -1,0 +1,11 @@
+using System.Console;
+
+module Program {
+  Main() : void {
+    def address = @"Line 1
+Line 2";
+    def lines = address.Split(array['\n']);
+    WriteLine(address);
+    WriteLine($"lines=$(lines.Length)");
+  }
+}

@@ -1,0 +1,17 @@
+import fmt
+
+fn join_two(
+    string first,
+    string second,
+): string {
+    return fmt.sprintf('%s-%s', first, second)
+}
+
+fn main() {
+    var colors = [
+        'red',
+        'green',
+        'blue',
+    ]
+    fmt.printf('%d %s\n', colors.len(), join_two('red', 'blue',))
+}

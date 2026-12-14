@@ -1,0 +1,15 @@
+import System.Console.*
+
+func sumPositive(items: int[]) -> int {
+    var total = 0
+    for item in items {
+        if item < 0 {
+            continue
+        }
+        total += item
+    }
+    return total
+}
+
+WriteLine(sumPositive([3, -1, 4, -2, 5]))
+WriteLine(sumPositive([-5, -1]))

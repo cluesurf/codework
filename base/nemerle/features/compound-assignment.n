@@ -1,0 +1,18 @@
+using System.Console;
+
+module Program {
+  BumpSlot(counts : array[int], getIndex : void -> int) : void {
+    counts[getIndex()] += 5;
+  }
+
+  Main() : void {
+    def counts = array[10, 20];
+    mutable callCounter = 0;
+    def getIndex() : int {
+      callCounter += 1;
+      1
+    }
+    BumpSlot(counts, getIndex);
+    WriteLine($"[$(counts[0]), $(counts[1])], calls=$callCounter");
+  }
+}

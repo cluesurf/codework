@@ -1,0 +1,10 @@
+import fmt
+
+// Multiply an integer input by two.
+fn double_value(int n): int {
+    return 2 * n // scale input by 2
+}
+
+fn main() {
+    fmt.printf('%d %d\n', double_value(6), double_value(-3))
+}

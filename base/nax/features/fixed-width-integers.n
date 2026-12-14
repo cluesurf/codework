@@ -1,0 +1,8 @@
+import fmt
+
+fn main() {
+    i8 small = 127
+    u16 port = 65535
+    i64 counter = 1000000000000
+    fmt.printf('i8=%d (%dB) u16=%d (%dB) i64=%d (%dB)\n', small, @sizeof(i8), port, @sizeof(u16), counter, @sizeof(i64))
+}

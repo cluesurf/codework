@@ -1,0 +1,28 @@
+using System;
+using System.Console;
+
+public class Node {
+  public Value : string;
+  public mutable Next : Node;
+  public this(value : string) { Value = value; }
+}
+
+module Program {
+  CreateOrphanCycle() : WeakReference {
+    def orphanA = Node("orphanA");
+    def orphanB = Node("orphanB");
+    orphanA.Next = orphanB;
+    orphanB.Next = orphanA;
+    WeakReference(orphanA)
+  }
+
+  Main() : void {
+    def head = Node("head");
+    head.Next = Node("middle");
+    head.Next.Next = Node("tail");
+    def weakOrphan = CreateOrphanCycle();
+    GC.Collect();
+    GC.WaitForPendingFinalizers();
+    WriteLine($"tail=$(head.Next.Next.Value), orphanAlive=$(weakOrphan.IsAlive)");
+  }
+}

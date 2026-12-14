@@ -1,0 +1,13 @@
+using Nemerle;
+using Nemerle.Compiler;
+
+// Compiled into a macro library and applied to methods as [DoubleResult].
+[MacroUsage(MacroPhase.WithTypedMembers, MacroTargets.Method)]
+macro DoubleResult(_typeBuilder : TypeBuilder, method : MethodBuilder) {
+  method.Body = <[ 2 * $(method.Body) ]>;
+}
+
+// Consumer usage with -r:DoubleResultMacro.dll:
+// [DoubleResult]
+// public Add(a : int, b : int) : int { a + b }
+// Add(3, 4) -> 14, Add(5, 0) -> 10

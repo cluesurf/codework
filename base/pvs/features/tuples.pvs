@@ -1,0 +1,9 @@
+tuples: THEORY
+BEGIN
+  pioneer: [string, nat] = ("Ada", 1843)
+
+  first_element: string = pioneer`1
+  second_element: nat = pioneer`2
+
+  check_tuple: LEMMA first_element = "Ada" AND second_element = 1843
+END tuples

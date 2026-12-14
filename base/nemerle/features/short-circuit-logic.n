@@ -1,0 +1,20 @@
+using System.Console;
+
+module Program {
+  mutable probeCount : int = 0;
+
+  SafeDivides(divisor : int, dividend : int) : bool {
+    divisor != 0 && (dividend % divisor == 0)
+  }
+
+  ProbeSideEffect() : bool {
+    probeCount += 1;
+    true
+  }
+
+  Main() : void {
+    def divides = SafeDivides(0, 10);
+    def skipped = true || ProbeSideEffect();
+    WriteLine($"divides=$divides, skipped=$skipped, probeCount=$probeCount");
+  }
+}

@@ -1,0 +1,8 @@
+addTenLocally := (amount: number): number ->
+  amount = amount + 10
+  amount
+
+let price = 50
+updated := addTenLocally price
+
+console.log updated, price

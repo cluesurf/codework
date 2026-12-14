@@ -1,0 +1,13 @@
+using System.Console;
+
+module Program {
+  SecondValue[First, Second](pair : First * Second) : Second {
+    def (_, second) = pair;
+    second
+  }
+
+  Main() : void {
+    WriteLine(SecondValue((10, 42)));
+    WriteLine(SecondValue(("skip", "keep")));
+  }
+}

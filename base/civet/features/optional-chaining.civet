@@ -1,0 +1,11 @@
+interface Profile
+  city?: string
+
+interface User
+  profile?: Profile
+
+cityOf := (user: User): string ->
+  user.profile?.city ?? "unknown"
+
+console.log cityOf({ profile: { city: "Berkeley" } })
+console.log cityOf({})

@@ -1,0 +1,13 @@
+import fmt
+
+fn make_adder(int step): fn(int): int {
+    return fn(int value): int {
+        return value + step
+    }
+}
+
+fn main() {
+    var add_five = make_adder(5)
+    var add_ten = make_adder(10)
+    fmt.printf('%d %d\n', add_five(7), add_ten(3))
+}

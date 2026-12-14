@@ -1,0 +1,27 @@
+import fmt
+
+type calc_error_t = struct {
+    string code
+}
+
+type calc_value_t = int|calc_error_t
+
+fn safe_div(int numerator, int divisor): calc_value_t {
+    if divisor == 0 {
+        return calc_error_t{code: '#DIV/0!'}
+    }
+    return numerator / divisor
+}
+
+fn add_value(calc_value_t left, int right): calc_value_t {
+    if left is calc_error_t {
+        return left
+    }
+    return (left as int) + right
+}
+
+fn main() {
+    var good = add_value(safe_div(10, 5), 5)
+    var bad = add_value(safe_div(10, 0), 5)
+    fmt.printf('%d %s\n', good as int, (bad as calc_error_t).code)
+}

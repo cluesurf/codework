@@ -1,0 +1,19 @@
+import System.Console.*
+
+enum TrafficLight {
+    Red
+    Yellow
+    Green
+}
+
+// Exhaustive match over closed enum with no wildcard fallback.
+func nextLight(light: TrafficLight) -> TrafficLight =>
+    match light {
+        .Red => .Green
+        .Green => .Yellow
+        .Yellow => .Red
+    }
+
+WriteLine(nextLight(TrafficLight.Red))
+WriteLine(nextLight(TrafficLight.Green))
+WriteLine(nextLight(TrafficLight.Yellow))

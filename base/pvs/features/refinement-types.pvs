@@ -1,0 +1,9 @@
+refinement_types: THEORY
+BEGIN
+  non_zero: TYPE = {x: int | x /= 0}
+
+  divide(n: int, d: non_zero): rat = n / d
+
+  check_divide: LEMMA divide(20, 4) = 5
+  % divide(20, 0) fails static verification with unprovable TCC: 0 /= 0.
+END refinement_types

@@ -1,0 +1,13 @@
+import System.Console.*
+
+func blockScopeDemo() -> (int, int) {
+    let total = 10
+    let innerTotal = {
+        let total = 25
+        total
+    }
+    return (innerTotal, total)
+}
+
+let (inner, outer) = blockScopeDemo()
+WriteLine("(${inner}, ${outer})")

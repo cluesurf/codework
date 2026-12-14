@@ -1,0 +1,10 @@
+import System.Console.*
+
+record class Point(X: int, Y: int)
+
+let first = Point(3, 4)
+let second = Point(3, 4)
+let moved = first with { Y = 9 }
+
+WriteLine(first == second)
+WriteLine(moved)

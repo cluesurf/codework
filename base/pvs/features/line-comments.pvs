@@ -1,0 +1,9 @@
+line_comments: THEORY
+BEGIN
+  % Return twice the given integer value without modifying the input.
+  double_value(n: int): int =
+    2 * n  % multiply the parameter by 2
+
+  check_positive: LEMMA double_value(6) = 12
+  check_negative: LEMMA double_value(-3) = -6
+END line_comments

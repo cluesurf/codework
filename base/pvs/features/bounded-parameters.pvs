@@ -1,0 +1,27 @@
+bounded_order[T: TYPE, leq: (total_order?[T])]: THEORY
+BEGIN
+  largest(first, second: T): T =
+    IF leq(first, second) THEN second ELSE first ENDIF
+END bounded_order
+
+bounded_parameters_demo: THEORY
+BEGIN
+  str_leq_at(a, b: string, i: nat): RECURSIVE bool =
+    IF i >= a`length THEN TRUE
+    ELSIF i >= b`length THEN FALSE
+    ELSIF code(a`seq(i)) < code(b`seq(i)) THEN TRUE
+    ELSIF code(a`seq(i)) > code(b`seq(i)) THEN FALSE
+    ELSE str_leq_at(a, b, i + 1)
+    ENDIF
+  MEASURE IF i < a`length THEN a`length - i ELSE 0 ENDIF
+
+  str_leq(a, b: string): bool = str_leq_at(a, b, 0)
+
+  IMPORTING bounded_order[int, <=], bounded_order[string, str_leq]
+
+  % Unordered types like token lack a total_order? witness for bounded_order.
+  token: TYPE+
+
+  check_int: LEMMA largest(7, 12) = 12
+  check_str: LEMMA largest("apple", "pear") = "pear"
+END bounded_parameters_demo

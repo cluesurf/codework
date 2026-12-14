@@ -1,0 +1,10 @@
+interface Named
+  name: string
+
+interface Aged
+  age: number
+
+badge := (person: Named & Aged): string ->
+  `${person.name} (${person.age})`
+
+console.log badge({ name: "Ada", age: 36 })

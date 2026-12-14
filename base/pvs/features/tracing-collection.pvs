@@ -1,0 +1,28 @@
+chain: DATATYPE
+BEGIN
+  end_node(value: string): end_node?
+  link_node(value: string, next_node: chain): link_node?
+END chain
+
+orphan_cycle: CODATATYPE
+BEGIN
+  cycle_node(tag: string, peer: orphan_cycle): cycle_node?
+END orphan_cycle
+
+tracing_collection: THEORY
+BEGIN
+  IMPORTING chain, orphan_cycle
+
+  % PVSio executes on a tracing-GC Common Lisp heap that retains reachable
+  % bindings like head_chain while reclaiming unreachable cyclic allocations.
+  tail_value(c: chain): RECURSIVE string =
+    CASES c OF
+      end_node(v): v,
+      link_node(v, nxt): tail_value(nxt)
+    ENDCASES
+  MEASURE c BY <<
+
+  head_chain: chain = link_node("head", link_node("middle", end_node("tail")))
+
+  check_tail: LEMMA tail_value(head_chain) = "tail"
+END tracing_collection

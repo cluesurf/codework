@@ -1,0 +1,14 @@
+using System.Console;
+
+module Program {
+  Main() : void {
+    def isReady : bool = true;
+    def hasError : bool = false;
+    def canProceed = isReady && !hasError;
+    def failed = !isReady || hasError;
+    def comparison = false || (3 > 5);
+    def isBoolType = isReady.GetType() == typeof(bool);
+    // if (1) WriteLine("yes") else WriteLine("no"); // compile error: int is not bool
+    WriteLine($"canProceed=$canProceed, failed=$failed, cmp=$comparison, bool=$isBoolType");
+  }
+}

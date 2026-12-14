@@ -1,0 +1,9 @@
+import System.Console.*
+
+func connect(host: string, port: int, tls: bool) -> string {
+    let scheme = if tls { "https" } else { "http" }
+    return "${scheme}://${host}:${port}"
+}
+
+let endpoint = connect(tls: true, port: 443, host: "example.com")
+WriteLine(endpoint)

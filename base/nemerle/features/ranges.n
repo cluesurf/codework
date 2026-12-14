@@ -1,0 +1,15 @@
+using System.Console;
+
+module Program {
+  SumEvenRange(start : int, stop : int, step : int) : int {
+    mutable total = 0;
+    foreach (value in $[start, start + step .. stop]) {
+      total += value;
+    }
+    total
+  }
+
+  Main() : void {
+    WriteLine(SumEvenRange(2, 10, 2));
+  }
+}

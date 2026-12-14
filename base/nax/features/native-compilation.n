@@ -1,0 +1,7 @@
+import fmt
+
+// Compile directly to a standalone native binary without LLVM:
+// nax build -o hello main.n && ./hello
+fn main() {
+    fmt.printf('Hello, Ada!\n')
+}

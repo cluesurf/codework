@@ -1,0 +1,9 @@
+import System.Console.*
+
+record class Book(Title: string, Pages: int)
+
+func summary(book: Book) -> string =>
+    "${book.Title} (${book.Pages} pages)"
+
+let book = Book("SICP", 657)
+WriteLine(summary(book))

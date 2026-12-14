@@ -1,0 +1,13 @@
+recordSign := (value: number, log: string[]): void ->
+  if value > 0
+    log.push "pos"
+  else if value === 0
+    log.push "zero"
+  else
+    log.push "neg"
+
+const entries: string[] = []
+recordSign 4, entries
+recordSign 0, entries
+recordSign -9, entries
+console.log entries

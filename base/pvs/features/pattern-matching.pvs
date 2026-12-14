@@ -1,0 +1,16 @@
+pattern_matching: THEORY
+BEGIN
+  % COND enforces disjoint and exhaustive branch coverage via TCCs.
+  classify_score(score: int): string =
+    COND
+      score = 100 -> "perfect",
+      80 <= score AND score <= 99 -> "strong",
+      60 <= score AND score <= 79 -> "passing",
+      score < 60 OR score > 100 -> "retry"
+    ENDCOND
+
+  check_perfect: LEMMA classify_score(100) = "perfect"
+  check_strong: LEMMA classify_score(88) = "strong"
+  check_passing: LEMMA classify_score(65) = "passing"
+  check_retry: LEMMA classify_score(42) = "retry"
+END pattern_matching

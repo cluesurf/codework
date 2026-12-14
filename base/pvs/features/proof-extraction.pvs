@@ -1,0 +1,12 @@
+% Extract executable C or Common Lisp via PVS2C (generate-c-file) or pvs2cl;
+% all theorems and proof witnesses are erased from the generated code.
+proof_extraction: THEORY
+BEGIN
+  max_nat(a, b: nat): nat =
+    IF a >= b THEN a ELSE b ENDIF
+
+  max_ge_left: THEOREM
+    FORALL (a, b: nat): max_nat(a, b) >= a
+
+  check_max: LEMMA max_nat(3, 8) = 8
+END proof_extraction

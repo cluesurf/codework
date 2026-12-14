@@ -1,0 +1,10 @@
+import System.Console.*
+
+func sumPair(a: int, b: int) -> int {
+    let left = a + 1
+    let right = b + 1
+    return left + right
+}
+
+WriteLine(sumPair(3, 4))
+WriteLine(sumPair(0, 0))

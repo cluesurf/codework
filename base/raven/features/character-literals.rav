@@ -1,0 +1,9 @@
+import System.Console.*
+
+func codePoint(symbol: char) -> int => (int)symbol
+
+let letter: char = 'A'
+let omega: char = 'Ω'
+
+WriteLine(codePoint(letter))
+WriteLine(codePoint(omega))

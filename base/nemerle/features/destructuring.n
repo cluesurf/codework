@@ -1,0 +1,16 @@
+using System.Console;
+
+[Record]
+public class Point {
+  public X : int;
+  public Y : int;
+}
+
+module Program {
+  Main() : void {
+    def point = Point(3, 4);
+    def Point where (X = x, Y = y) = point;
+    def (name, score) = ("Ada", 42);
+    WriteLine($"Point($x, $y) -> $name: $score");
+  }
+}

@@ -1,0 +1,16 @@
+first_class_functions: THEORY
+BEGIN
+  add_one(x: int): int = x + 1
+  square(x: int): int = x * x
+
+  apply_all(operations: list[[int -> int]], acc: int): RECURSIVE int =
+    CASES operations OF
+      null: acc,
+      cons(step_op, rest): apply_all(rest, step_op(acc))
+    ENDCASES
+  MEASURE length(operations)
+
+  pipeline: list[[int -> int]] = (: add_one, square :)
+
+  check_pipeline: LEMMA apply_all(pipeline, 3) = 16
+END first_class_functions

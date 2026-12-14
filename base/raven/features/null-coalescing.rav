@@ -1,0 +1,8 @@
+import System.Console.*
+
+func resolveTimeout(timeout: int?) -> int =>
+    timeout ?? 30
+
+WriteLine(resolveTimeout(null))
+WriteLine(resolveTimeout(0))
+WriteLine(resolveTimeout(10))

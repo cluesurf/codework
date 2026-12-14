@@ -461,6 +461,29 @@ def install_archive_toolchain(
     return target_directory
 
 
+def install_single_binary_toolchain(
+    slug: str,
+    url: str,
+    binary_name: str,
+    link_name: str,
+    dry_run: bool,
+) -> Path:
+    target_directory = TOOLCHAIN_ROOT / slug
+    binary_directory = target_directory / "bin"
+    binary_path = binary_directory / binary_name
+    if dry_run:
+        print(f"  [dry-run] download {url} -> {binary_path}")
+        print(f"  [dry-run] expose {link_name} ({binary_name})")
+        return target_directory
+    ensure_toolchain_root(dry_run=False)
+    binary_directory.mkdir(parents=True, exist_ok=True)
+    download_file(url, binary_path)
+    os.chmod(binary_path, 0o755)
+    make_world_readable(target_directory, dry_run=False)
+    install_symlink(binary_path, link_name, dry_run=False)
+    return target_directory
+
+
 def detect_swift_platform_tag() -> tuple[str, str]:
     """Return (swift_release_name, tarball_platform_slug) for the current Linux distro."""
     os_release_path = Path("/etc/os-release")
@@ -508,8 +531,10 @@ def run_linux_installer(
 
     if installer == "gleam":
         triple = "aarch64-unknown-linux-musl" if architecture == "arm64" else "x86_64-unknown-linux-musl"
+        xdg_cache_directory = TOOLCHAIN_ROOT / "xdg-cache"
         if dry_run:
             print(f"  [dry-run] fetch gleam-lang/gleam latest ({triple}) -> {TOOLCHAIN_ROOT / 'gleam'}")
+            print(f"  [dry-run] pre-warm Gleam Hex/gleam_stdlib offline cache -> {xdg_cache_directory / 'gleam'}")
             return
         _, name, url = select_github_asset(
             "gleam-lang/gleam",
@@ -517,6 +542,49 @@ def run_linux_installer(
             triple,
         )
         install_archive_toolchain("gleam", url, name, [("gleam", "gleam")], dry_run=False)
+        # Pre-warm Hex registry and gleam_stdlib packages into $XDG_CACHE_HOME/gleam for offline sandboxes.
+        try:
+            hello_directory = CODEWORK_ROOT / "base" / "gleam" / "benchmarks" / "01-hello-world"
+            if hello_directory.is_dir():
+                xdg_cache_directory.mkdir(parents=True, exist_ok=True)
+                gleam_binary = shutil.which("gleam") or str(find_executable(TOOLCHAIN_ROOT / "gleam", "gleam"))
+                warmup_environment = {"XDG_CACHE_HOME": str(xdg_cache_directory)}
+                with tempfile.TemporaryDirectory() as warmup_directory:
+                    project_directory = Path(warmup_directory) / "project"
+                    shutil.copytree(hello_directory, project_directory, symlinks=True)
+                    run_command(
+                        [gleam_binary, "deps", "download"],
+                        dry_run=False,
+                        environment=warmup_environment,
+                        working_directory=project_directory,
+                    )
+                    if has_command("erl"):
+                        run_command(
+                            [gleam_binary, "build", "--target", "erlang"],
+                            dry_run=False,
+                            environment=warmup_environment,
+                            working_directory=project_directory,
+                        )
+                    if has_command("node"):
+                        run_command(
+                            [gleam_binary, "build", "--target", "javascript"],
+                            dry_run=False,
+                            environment=warmup_environment,
+                            working_directory=project_directory,
+                        )
+                    generated_manifest = project_directory / "manifest.toml"
+                    if generated_manifest.is_file():
+                        shutil.copy2(generated_manifest, TOOLCHAIN_ROOT / "gleam" / "warmup-manifest.toml")
+                    warmup_packages_source = project_directory / "build" / "packages"
+                    warmup_packages_target = TOOLCHAIN_ROOT / "gleam" / "warmup-packages"
+                    if warmup_packages_source.is_dir():
+                        if warmup_packages_target.exists():
+                            shutil.rmtree(warmup_packages_target)
+                        shutil.copytree(warmup_packages_source, warmup_packages_target, symlinks=True)
+                make_world_readable(xdg_cache_directory, dry_run=False)
+                make_world_readable(TOOLCHAIN_ROOT / "gleam", dry_run=False)
+        except (subprocess.CalledProcessError, OSError, RuntimeError) as error:
+            print(f"  WARN      gleam offline cache warmup failed ({error})", file=sys.stderr)
         return
 
     if installer == "dart":
@@ -988,8 +1056,10 @@ def run_linux_installer(
 
     if installer == "roc":
         roc_arch = "arm64" if architecture == "arm64" else "x86_64"
+        xdg_cache_directory = TOOLCHAIN_ROOT / "xdg-cache"
         if dry_run:
             print(f"  [dry-run] fetch roc-lang/roc latest (linux_{roc_arch}) -> {TOOLCHAIN_ROOT / 'roc'}")
+            print(f"  [dry-run] pre-warm Roc basic-cli platform cache -> {xdg_cache_directory / 'roc'}")
             return
         _, name, url = select_github_asset(
             "roc-lang/roc",
@@ -997,6 +1067,31 @@ def run_linux_installer(
             f"roc linux_{roc_arch}",
         )
         install_archive_toolchain("roc", url, name, [("roc", "roc")], dry_run=False)
+        # Pre-warm Roc basic-cli platform tarball into $XDG_CACHE_HOME/roc for offline sandboxes.
+        try:
+            hello_directory = CODEWORK_ROOT / "base" / "roc" / "benchmarks" / "01-hello-world"
+            if (hello_directory / "test.roc").is_file():
+                xdg_cache_directory.mkdir(parents=True, exist_ok=True)
+                roc_binary = shutil.which("roc") or str(find_executable(TOOLCHAIN_ROOT / "roc", "roc"))
+                warmup_environment = {"XDG_CACHE_HOME": str(xdg_cache_directory)}
+                with tempfile.TemporaryDirectory() as warmup_directory:
+                    project_directory = Path(warmup_directory) / "project"
+                    shutil.copytree(hello_directory, project_directory, symlinks=True)
+                    run_command(
+                        [
+                            roc_binary,
+                            "build",
+                            "--output",
+                            str(project_directory / "hello"),
+                            str(project_directory / "test.roc"),
+                        ],
+                        dry_run=False,
+                        environment=warmup_environment,
+                        working_directory=project_directory,
+                    )
+                make_world_readable(xdg_cache_directory, dry_run=False)
+        except (subprocess.CalledProcessError, OSError, RuntimeError) as error:
+            print(f"  WARN      roc offline cache warmup failed ({error})", file=sys.stderr)
         return
 
     if installer == "janet":
@@ -1526,6 +1621,284 @@ def run_linux_installer(
         install_archive_toolchain("purescript", url, name, [("purs", "purs")], dry_run=False)
         if has_command("npm") and not has_command("spago"):
             run_command(["npm", "install", "-g", "spago"], dry_run=False, needs_sudo=True)
+        return
+
+    if installer == "wasmtime":
+        wasmtime_architecture = "aarch64-linux" if architecture == "arm64" else "x86_64-linux"
+        if dry_run:
+            print(f"  [dry-run] fetch bytecodealliance/wasmtime latest (*-{wasmtime_architecture}.tar.xz) -> {TOOLCHAIN_ROOT / 'wasmtime'}")
+            return
+        _, name, url = select_github_asset(
+            "bytecodealliance/wasmtime",
+            lambda asset: (
+                asset.startswith("wasmtime-")
+                and asset.endswith(f"-{wasmtime_architecture}.tar.xz")
+                and "c-api" not in asset
+                and "min" not in asset
+            ),
+            f"wasmtime {wasmtime_architecture}",
+        )
+        install_archive_toolchain("wasmtime", url, name, [("wasmtime", "wasmtime")], dry_run=False)
+        return
+
+    if installer == "grain":
+        grain_architecture = "arm64" if architecture == "arm64" else "x64"
+        asset_name = f"grain-linux-{grain_architecture}.tar.gz"
+        if dry_run:
+            print(f"  [dry-run] fetch grain-lang/grain latest ({asset_name}) -> {TOOLCHAIN_ROOT / 'grain'}")
+            return
+        _, name, url = select_github_asset(
+            "grain-lang/grain",
+            lambda asset: (
+                asset == asset_name
+                or (asset.startswith("grain-") and asset.endswith(f"-linux-{grain_architecture}.tar.gz"))
+            ),
+            asset_name,
+        )
+        install_archive_toolchain("grain", url, name, [("grain", "grain")], dry_run=False)
+        return
+
+    if installer == "uiua":
+        if architecture == "x64":
+            preferred_asset = "uiua-bin-x86_64-unknown-linux-gnu-no-audio.zip"
+            fallback_asset = "uiua-bin-x86_64-unknown-linux-gnu.zip"
+            if dry_run:
+                print(f"  [dry-run] fetch uiua-lang/uiua latest ({preferred_asset}) -> {TOOLCHAIN_ROOT / 'uiua'}")
+                return
+            tag, assets = list_github_release_assets("uiua-lang/uiua")
+            asset_map = dict(assets)
+            if preferred_asset in asset_map:
+                selected_name = preferred_asset
+                selected_url = asset_map[preferred_asset]
+            elif fallback_asset in asset_map:
+                selected_name = fallback_asset
+                selected_url = asset_map[fallback_asset]
+            else:
+                raise RuntimeError(f"no uiua Linux x64 archive found in uiua-lang/uiua release {tag}")
+            install_archive_toolchain("uiua", selected_url, selected_name, [("uiua", "uiua")], dry_run=False)
+            return
+        uiua_directory = TOOLCHAIN_ROOT / "uiua"
+        if dry_run:
+            print(f"  [dry-run] cargo install uiua --no-default-features --root {uiua_directory}")
+            return
+        ensure_toolchain_root(dry_run=False)
+        cargo_binary = shutil.which("cargo") or str(Path.home() / ".cargo" / "bin" / "cargo")
+        if not Path(cargo_binary).is_file():
+            run_install_script(
+                "https://sh.rustup.rs",
+                ["-y", "--profile", "minimal", "--default-toolchain", "stable"],
+                dry_run=False,
+            )
+            cargo_binary = shutil.which("cargo") or str(Path.home() / ".cargo" / "bin" / "cargo")
+        if not Path(cargo_binary).is_file():
+            raise RuntimeError("cargo is required to build uiua on Linux arm64")
+        cargo_environment = {"PATH": f"{Path(cargo_binary).parent}:{os.environ.get('PATH', '')}"}
+        run_command(
+            [cargo_binary, "install", "uiua", "--no-default-features", "--root", str(uiua_directory)],
+            dry_run=False,
+            environment=cargo_environment,
+        )
+        make_world_readable(uiua_directory, dry_run=False)
+        uiua_binary = find_executable(uiua_directory, "uiua")
+        install_symlink(uiua_binary, "uiua", dry_run=False)
+        return
+
+    if installer == "bqn":
+        bqn_directory = TOOLCHAIN_ROOT / "bqn"
+        if dry_run:
+            print(f"  [dry-run] clone https://github.com/dzaima/CBQN.git and build BQN -> {bqn_directory}")
+            return
+        ensure_apt_packages(["build-essential", "git", "libffi-dev"], accept_prompts, dry_run=False)
+        ensure_toolchain_root(dry_run=False)
+        with tempfile.TemporaryDirectory() as temporary:
+            source_directory = Path(temporary) / "CBQN"
+            run_command(
+                ["git", "clone", "--depth", "1", "https://github.com/dzaima/CBQN.git", str(source_directory)],
+                dry_run=False,
+            )
+            job_count = str(max(1, os.cpu_count() or 2))
+            run_command(["make", f"-j{job_count}"], dry_run=False, working_directory=source_directory)
+            built_binary = source_directory / "BQN"
+            if not built_binary.is_file():
+                built_binary = find_executable(source_directory, "BQN")
+            binary_directory = bqn_directory / "bin"
+            binary_directory.mkdir(parents=True, exist_ok=True)
+            destination_binary = binary_directory / "bqn"
+            shutil.copy2(built_binary, destination_binary)
+            os.chmod(destination_binary, 0o755)
+        make_world_readable(bqn_directory, dry_run=False)
+        install_symlink(bqn_directory / "bin" / "bqn", "bqn", dry_run=False)
+        return
+
+    if installer == "xgo":
+        xgo_architecture = "arm64" if architecture == "arm64" else "amd64"
+        if dry_run:
+            print(f"  [dry-run] fetch goplus/xgo latest (xgo*.linux-{xgo_architecture}.tar.gz) -> {TOOLCHAIN_ROOT / 'xgo'}")
+            return
+        _, name, url = select_github_asset(
+            "goplus/xgo",
+            lambda asset: asset.startswith("xgo") and asset.endswith(f".linux-{xgo_architecture}.tar.gz"),
+            f"xgo linux-{xgo_architecture}",
+        )
+        install_archive_toolchain("xgo", url, name, [("xgo", "xgo")], dry_run=False)
+        return
+
+    if installer == "basedpl":
+        asset_name = "bpl-linux-arm64" if architecture == "arm64" else "bpl-linux-x86_64"
+        if dry_run:
+            print(f"  [dry-run] fetch AnswerDotAI/basedpl latest ({asset_name}) -> {TOOLCHAIN_ROOT / 'basedpl' / 'bin' / 'bpl'}")
+            return
+        _, _, url = select_github_asset(
+            "AnswerDotAI/basedpl",
+            lambda asset: asset == asset_name,
+            asset_name,
+        )
+        install_single_binary_toolchain("basedpl", url, "bpl", "bpl", dry_run=False)
+        return
+
+    if installer == "c6":
+        if architecture != "x64":
+            print("  SKIP      c6 upstream releases currently publish Linux x64 prebuilt binaries only")
+            return
+        if dry_run:
+            print(f"  [dry-run] fetch c6lang/c6 latest (c6-*-x86_64.tar.gz) -> {TOOLCHAIN_ROOT / 'c6'}")
+            return
+        _, name, url = select_github_asset(
+            "c6lang/c6",
+            lambda asset: asset.startswith("c6-") and asset.endswith("-x86_64.tar.gz"),
+            "c6 x86_64.tar.gz",
+        )
+        install_archive_toolchain("c6", url, name, [("c6c", "c6c")], dry_run=False)
+        return
+
+    if installer == "vanta":
+        vanta_architecture = "arm64" if architecture == "arm64" else "amd64"
+        if dry_run:
+            print(f"  [dry-run] fetch vantamaxx/vanta latest (vanta-*-linux-{vanta_architecture}.tar.gz) -> {TOOLCHAIN_ROOT / 'vanta'}")
+            return
+        _, name, url = select_github_asset(
+            "vantamaxx/vanta",
+            lambda asset: asset.startswith("vanta-") and asset.endswith(f"-linux-{vanta_architecture}.tar.gz"),
+            f"vanta linux-{vanta_architecture}",
+        )
+        install_archive_toolchain("vanta", url, name, [("vanta", "vanta")], dry_run=False)
+        return
+
+    if installer == "xu":
+        xu_architecture = "arm64" if architecture == "arm64" else "x64"
+        if dry_run:
+            print(f"  [dry-run] fetch xulang-org/xu latest (xu-*-linux-{xu_architecture}.tar.gz) -> {TOOLCHAIN_ROOT / 'xu'}")
+            return
+        _, name, url = select_github_asset(
+            "xulang-org/xu",
+            lambda asset: asset.startswith("xu-") and asset.endswith(f"-linux-{xu_architecture}.tar.gz"),
+            f"xu linux-{xu_architecture}",
+        )
+        install_archive_toolchain("xu", url, name, [("xu", "xu")], dry_run=False)
+        return
+
+    if installer == "whim":
+        whim_triple = "aarch64-unknown-linux-gnu" if architecture == "arm64" else "x86_64-unknown-linux-gnu"
+        if dry_run:
+            print(f"  [dry-run] fetch carthage-software/whim latest (whim-*-{whim_triple}.tar.gz) -> {TOOLCHAIN_ROOT / 'whim'}")
+            return
+        _, name, url = select_github_asset(
+            "carthage-software/whim",
+            lambda asset: asset.startswith("whim-") and asset.endswith(f"-{whim_triple}.tar.gz"),
+            f"whim {whim_triple}",
+        )
+        install_archive_toolchain("whim", url, name, [("whim", "whim")], dry_run=False)
+        return
+
+    if installer == "echolang":
+        asset_name = "echo-linux-arm64.tar.gz" if architecture == "arm64" else "echo-linux-x86_64.tar.gz"
+        if dry_run:
+            print(f"  [dry-run] fetch echolang/echo latest ({asset_name}) -> {TOOLCHAIN_ROOT / 'echolang'} (linked as echoc)")
+            return
+        _, name, url = select_github_asset(
+            "echolang/echo",
+            lambda asset: asset == asset_name,
+            asset_name,
+        )
+        target_directory = TOOLCHAIN_ROOT / "echolang"
+        ensure_toolchain_root(dry_run=False)
+        with tempfile.TemporaryDirectory() as temporary:
+            archive_path = Path(temporary) / name
+            download_file(url, archive_path)
+            extract_archive(archive_path, target_directory)
+        make_world_readable(target_directory, dry_run=False)
+        # Never shadow POSIX /bin/echo: expose the compiler strictly as /usr/local/bin/echoc.
+        try:
+            executable = find_executable(target_directory, "echoc")
+        except RuntimeError:
+            executable = find_executable(target_directory, "echo")
+        install_symlink(executable, "echoc", dry_run=False)
+        return
+
+    if installer == "ant-lang":
+        asset_name = "ant_linux_arm64" if architecture == "arm64" else "ant_linux_amd64"
+        if dry_run:
+            print(f"  [dry-run] fetch ant-src/ant latest ({asset_name}) -> {TOOLCHAIN_ROOT / 'ant-lang' / 'bin' / 'ant'}")
+            return
+        _, _, url = select_github_asset(
+            "ant-src/ant",
+            lambda asset: asset == asset_name,
+            asset_name,
+        )
+        install_single_binary_toolchain("ant-lang", url, "ant", "ant", dry_run=False)
+        return
+
+    if installer == "tov":
+        if architecture != "x64":
+            print("  SKIP      tov upstream releases currently publish Linux x64 prebuilt binaries only")
+            return
+        if dry_run:
+            print(f"  [dry-run] fetch richiemcilroy/Tov latest (tov-linux-x86_64.tar.gz) -> {TOOLCHAIN_ROOT / 'tov'}")
+            return
+        _, name, url = select_github_asset(
+            "richiemcilroy/Tov",
+            lambda asset: asset == "tov-linux-x86_64.tar.gz",
+            "tov-linux-x86_64.tar.gz",
+        )
+        install_archive_toolchain("tov", url, name, [("tov", "tov")], dry_run=False)
+        return
+
+    if installer == "prism-lang":
+        prism_triple = "aarch64-unknown-linux-gnu" if architecture == "arm64" else "x86_64-unknown-linux-gnu"
+        if dry_run:
+            print(f"  [dry-run] fetch sdiehl/prism latest (prism-*-{prism_triple}.tar.gz) -> {TOOLCHAIN_ROOT / 'prism-lang'}")
+            return
+        _, name, url = select_github_asset(
+            "sdiehl/prism",
+            lambda asset: asset.startswith("prism-") and asset.endswith(f"-{prism_triple}.tar.gz"),
+            f"prism {prism_triple}",
+        )
+        install_archive_toolchain("prism-lang", url, name, [("prism", "prism")], dry_run=False)
+        return
+
+    if installer == "mojo":
+        venv_directory = TOOLCHAIN_ROOT / "mojo"
+        if dry_run:
+            print(f"  [dry-run] install Modular Mojo Python wheel into {venv_directory}")
+            return
+        ensure_apt_packages(["python3-venv", "python3-pip"], accept_prompts, dry_run=False)
+        ensure_toolchain_root(dry_run=False)
+        if venv_directory.exists():
+            shutil.rmtree(venv_directory)
+        run_command(["python3", "-m", "venv", str(venv_directory)], dry_run=False)
+        run_command(
+            [str(venv_directory / "bin" / "pip"), "install", "--no-cache-dir", "--upgrade", "pip", "mojo"],
+            dry_run=False,
+        )
+        mojo_binary = find_executable(venv_directory, "mojo")
+        make_world_readable(venv_directory, dry_run=False)
+        install_exec_wrapper(
+            mojo_binary,
+            "mojo",
+            dry_run=False,
+            extra_directories=[TOOLCHAIN_ROOT / "bin"],
+            prepend_path=venv_directory / "bin",
+        )
         return
 
     raise RuntimeError(f"unknown linux_installer recipe: {installer}")

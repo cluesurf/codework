@@ -1,0 +1,11 @@
+import System.*
+import System.Console.*
+
+// Raven supports native binary (0b) and hexadecimal (0x) integer literals;
+// octal strings convert through System.Convert.ToInt32.
+let fromBinary = 0b101010
+let fromOctal = Convert.ToInt32("52", 8)
+let fromHex = 0x2A
+
+let allEqual = fromBinary == 42 && fromOctal == 42 && fromHex == 42
+WriteLine("${fromBinary}, ${fromOctal}, ${fromHex}, equal=${allEqual}")

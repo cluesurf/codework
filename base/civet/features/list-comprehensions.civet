@@ -1,0 +1,4 @@
+evenSquares := (start: number, end: number): number[] ->
+  for value of [start..end] when value % 2 === 0 then value * value
+
+console.log evenSquares(1, 10)

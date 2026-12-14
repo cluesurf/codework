@@ -1,0 +1,16 @@
+using System.Console;
+
+module Program {
+  IsWeekend(day : string) : bool {
+    match (day) {
+      | "Sat" | "Sun" => true
+      | _ => false
+    }
+  }
+
+  Main() : void {
+    WriteLine(IsWeekend("Sat"));
+    WriteLine(IsWeekend("Sun"));
+    WriteLine(IsWeekend("Mon"));
+  }
+}

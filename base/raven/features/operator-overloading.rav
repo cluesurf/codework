@@ -1,0 +1,9 @@
+import System.Console.*
+
+record struct Vec2(X: int, Y: int) {
+    static func +(left: Vec2, right: Vec2) -> Vec2 =>
+        Vec2(left.X + right.X, left.Y + right.Y)
+}
+
+let sum = Vec2(1, 2) + Vec2(3, 4)
+WriteLine("Vec2(${sum.X}, ${sum.Y})")

@@ -1,0 +1,15 @@
+import fmt
+
+fn code_point(string text): u32 {
+    var bytes = text as [u8]
+    if bytes[0] < 0x80 {
+        return bytes[0] as u32
+    }
+    return (((bytes[0] & 0x1F) as u32) << 6) | ((bytes[1] & 0x3F) as u32)
+}
+
+fn main() {
+    u8 letter = 'A'.ascii()
+    string omega = 'Ω'
+    fmt.printf('%d %d\n', letter as u32, code_point(omega))
+}

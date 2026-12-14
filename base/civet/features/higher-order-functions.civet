@@ -1,0 +1,5 @@
+applyTwice := (transform: (value: number) => number, value: number): number ->
+  transform(transform(value))
+
+console.log applyTwice((value) -> value + 3, 4)
+console.log applyTwice((value) -> value * 2, 3)

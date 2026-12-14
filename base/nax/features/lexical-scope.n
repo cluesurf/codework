@@ -1,0 +1,17 @@
+import fmt
+
+var base = 10
+
+fn add_base(int x): int {
+    return x + base
+}
+
+fn run_caller(): (int, int) {
+    var base = 100
+    return (add_base(5), base)
+}
+
+fn main() {
+    var (from_outer, local_base) = run_caller()
+    fmt.printf('add_base=%d caller_base=%d\n', from_outer, local_base)
+}

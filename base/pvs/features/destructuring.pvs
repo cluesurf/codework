@@ -1,0 +1,19 @@
+point: DATATYPE
+BEGIN
+  mk_point(px: int, py: int): point?
+END point
+
+destructuring: THEORY
+BEGIN
+  IMPORTING point
+
+  unpacked: [int, int, string, int] =
+    LET pt: point = mk_point(3, 4),
+        pair: [string, int] = ("Ada", 42),
+        (name, score) = pair
+    IN CASES pt OF
+         mk_point(x, y): (x, y, name, score)
+       ENDCASES
+
+  check_unpacked: LEMMA unpacked = (3, 4, "Ada", 42)
+END destructuring

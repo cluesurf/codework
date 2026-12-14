@@ -1,0 +1,13 @@
+factorial := (limit: bigint): bigint ->
+  let product = 1n
+  let step = 2n
+  while step <= limit
+    product *= step
+    step += 1n
+  product
+
+power := 2n ** 100n
+factorialThirty := factorial(30n)
+
+console.log power.toString()
+console.log factorialThirty.toString()

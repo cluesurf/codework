@@ -1,0 +1,16 @@
+arbitrary_precision_integers: THEORY
+BEGIN
+  big_power: posnat = 2 ^ 100
+
+  factorial(n: nat): RECURSIVE posnat =
+    IF n = 0 THEN 1
+    ELSE n * factorial(n - 1)
+    ENDIF
+  MEASURE n
+
+  check_power: LEMMA
+    big_power = 1267650600228229401496703205376
+
+  check_factorial: LEMMA
+    factorial(30) = 265252859812191058636308480000000
+END arbitrary_precision_integers

@@ -1,0 +1,12 @@
+using System.Console;
+
+module Program {
+  Greet(name : string, punctuation : string = "!") : string {
+    $"Hello, $name$punctuation"
+  }
+
+  Main() : void {
+    WriteLine(Greet("Ada"));
+    WriteLine(Greet("Ada", "?"));
+  }
+}

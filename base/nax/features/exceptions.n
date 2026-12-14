@@ -1,0 +1,22 @@
+import fmt
+import strings
+
+fn parse_positive(string text): int! {
+    var value = strings.to_int(text)
+    if value <= 0 {
+        throw errorf('expected positive integer')
+    }
+    return value
+}
+
+fn safe_positive(string text): int {
+    try {
+        return parse_positive(text)
+    } catch e {
+        return 0
+    }
+}
+
+fn main() {
+    fmt.printf('%d %d\n', safe_positive('12'), safe_positive('-4'))
+}

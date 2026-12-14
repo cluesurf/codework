@@ -1,0 +1,14 @@
+parsePositive := (text: string): number ->
+  parsed := Number(text)
+  if !Number.isFinite(parsed) || parsed <= 0
+    throw new Error(`Expected a positive number, got ${text}`)
+  parsed
+
+safePositive := (text: string): number ->
+  try
+    parsePositive(text)
+  catch
+    0
+
+console.log safePositive("12")
+console.log safePositive("-4")

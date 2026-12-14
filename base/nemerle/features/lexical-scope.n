@@ -1,0 +1,19 @@
+using System.Console;
+
+module Program {
+  baseOffset : int = 10;
+
+  AddBase(value : int) : int {
+    value + baseOffset
+  }
+
+  RunCaller() : int {
+    def baseOffset = 100;
+    _ = baseOffset;
+    AddBase(5)
+  }
+
+  Main() : void {
+    WriteLine(RunCaller());
+  }
+}

@@ -1,0 +1,13 @@
+lexical_scope: THEORY
+BEGIN
+  base: int = 10
+
+  add_base(x: int): int = x + base
+
+  caller(x: int): int =
+    LET base: int = 100 IN
+      add_base(x)
+
+  % add_base resolves base to its lexical definition (10), not caller's 100.
+  check_lexical: LEMMA caller(5) = 15
+END lexical_scope

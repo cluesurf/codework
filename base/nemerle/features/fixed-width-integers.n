@@ -1,0 +1,12 @@
+using System.Console;
+
+module Program {
+  Main() : void {
+    def small : sbyte = 127;
+    def port : ushort = 65535;
+    def counter : long = 1000000000000L;
+    WriteLine($"sbyte: value=$small, bytes=$(sizeof(sbyte))");
+    WriteLine($"ushort: value=$port, bytes=$(sizeof(ushort))");
+    WriteLine($"long: value=$counter, bytes=$(sizeof(long))");
+  }
+}

@@ -1,0 +1,9 @@
+parity := (value: number): string ->
+  label := if value % 2 === 0
+    "even"
+  else
+    "odd"
+  label
+
+console.log parity(4)
+console.log parity(7)

@@ -1,0 +1,12 @@
+expression_oriented_grammar: THEORY
+BEGIN
+  parity(n: int): string =
+    LET label: string =
+      IF mod(n, 2) = 0 THEN "even"
+      ELSE "odd"
+      ENDIF
+    IN label
+
+  check_even: LEMMA parity(4) = "even"
+  check_odd: LEMMA parity(7) = "odd"
+END expression_oriented_grammar

@@ -1,0 +1,7 @@
+import fmt
+
+fn main() {
+    var badge = "\u03BB \U0001F680"
+    var bytes = badge as [u8]
+    fmt.printf('%s (bytes=%d)\n', badge, bytes.len())
+}

@@ -1,0 +1,11 @@
+import fmt
+
+fn sum_pair(int a, int b): int {
+    var left = a + 1
+    var right = b + 1
+    return left + right
+}
+
+fn main() {
+    fmt.printf('%d %d\n', sum_pair(3, 4), sum_pair(0, 0))
+}

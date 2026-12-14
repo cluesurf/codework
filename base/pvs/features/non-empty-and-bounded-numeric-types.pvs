@@ -1,0 +1,9 @@
+non_empty_and_bounded_numeric_types: THEORY
+BEGIN
+  percentage: TYPE = subrange(0, 100)
+
+  scale_score(p: percentage): percentage = p
+
+  check_valid: LEMMA scale_score(75) = 75
+  % scale_score(120) generates an unprovable range TCC: 120 <= 100.
+END non_empty_and_bounded_numeric_types

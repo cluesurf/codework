@@ -1,0 +1,21 @@
+using System.Console;
+
+public class Animal {
+  public virtual Sound() : string { "..." }
+}
+
+public class Dog : Animal {
+  public override Sound() : string { "woof" }
+}
+
+public class Cat : Animal {
+  public override Sound() : string { "meow" }
+}
+
+module Program {
+  Main() : void {
+    def animals : list[Animal] = [Dog(), Cat()];
+    def sounds = animals.Map(animal => animal.Sound());
+    WriteLine(string.Join(", ", sounds));
+  }
+}

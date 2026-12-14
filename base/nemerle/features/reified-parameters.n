@@ -1,0 +1,13 @@
+using System.Console;
+
+module Program {
+  FilterByType[T](items : list[object]) : list[T] {
+    $[item :> T | item in items, item is T]
+  }
+
+  Main() : void {
+    def mixed : list[object] = [1 : object, "red", 2, "blue"];
+    WriteLine(string.Join(", ", FilterByType.[string](mixed)));
+    WriteLine(string.Join(", ", FilterByType.[int](mixed)));
+  }
+}

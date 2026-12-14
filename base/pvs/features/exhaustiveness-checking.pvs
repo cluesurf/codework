@@ -1,0 +1,17 @@
+exhaustiveness_checking: THEORY
+BEGIN
+  traffic_light: TYPE = {Red, Yellow, Green}
+
+  % Omitting any constructor without an ELSE arm is rejected by PVS typechecking.
+  next_light(light: traffic_light): traffic_light =
+    CASES light OF
+      Red: Green,
+      Green: Yellow,
+      Yellow: Red
+    ENDCASES
+
+  check_cycle: LEMMA
+    next_light(Red) = Green AND
+    next_light(Green) = Yellow AND
+    next_light(Yellow) = Red
+END exhaustiveness_checking

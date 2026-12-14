@@ -1,0 +1,22 @@
+dependent_pairs: THEORY
+BEGIN
+  % Dependent tuple type linking first component n to the vector's exact length.
+  sized_vec: TYPE = [n: nat, {xs: list[int] | length(xs) = n}]
+
+  keep_pos(xs: list[int]): RECURSIVE list[int] =
+    CASES xs OF
+      null: null,
+      cons(h, t):
+        IF h > 0 THEN cons(h, keep_pos(t))
+        ELSE keep_pos(t)
+        ENDIF
+    ENDCASES
+  MEASURE length(xs)
+
+  filter_pos(xs: list[int]): sized_vec =
+    LET kept = keep_pos(xs) IN
+      (length(kept), kept)
+
+  check_filtered: LEMMA filter_pos((: -1, 4, 0, 7 :)) = (2, (: 4, 7 :))
+  check_empty: LEMMA filter_pos((: -3 :)) = (0, null)
+END dependent_pairs

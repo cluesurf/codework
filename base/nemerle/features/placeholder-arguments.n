@@ -1,0 +1,10 @@
+using System.Console;
+
+module Program {
+  Main() : void {
+    def incremented = [1, 2, 3].Map(_ + 1);
+    def difference = _ - _;
+    WriteLine(string.Join(", ", incremented));
+    WriteLine(difference(10, 4));
+  }
+}

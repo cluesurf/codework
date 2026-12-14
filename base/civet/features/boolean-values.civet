@@ -1,0 +1,15 @@
+requireBoolean := (flag: boolean): boolean ->
+  flag
+
+isReady := true
+hasError := false
+
+canProceed := isReady && !hasError
+failed := !isReady || hasError
+comparison := hasError || 3 > 5
+
+// Static type error: number is not assignable to boolean
+// requireBoolean 1
+
+console.log canProceed, failed, comparison
+console.log typeof true === "boolean", requireBoolean(canProceed)

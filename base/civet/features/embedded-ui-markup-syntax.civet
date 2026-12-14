@@ -1,0 +1,8 @@
+// Civet compiles inline JSX directly to typed TypeScript/JavaScript elements
+export UserBadge := (name: string, active: boolean) ->
+  <div class={if active then "badge" else "badge inactive"}>
+    <span>{name}</span>
+  </div>
+
+badge := UserBadge("Ada", true)
+console.log badge

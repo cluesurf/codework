@@ -1,0 +1,7 @@
+// Civet's official language server maps .civet spans to TypeScript for hover and go-to-definition.
+// Hovering `greet` reports: (name: string) => string
+export greet := (name: string): string ->
+  `Hello, ${name}!`
+
+message := greet "Ada"
+console.log message

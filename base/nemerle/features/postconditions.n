@@ -1,0 +1,17 @@
+using System.Console;
+using Nemerle.Assertions;
+
+public module MathContracts {
+  public AbsVal(x : int) : int
+    ensures value >= 0 && (value == x || value == -x)
+  {
+    if (x < 0) -x else x
+  }
+}
+
+module Program {
+  Main() : void {
+    WriteLine(MathContracts.AbsVal(-7));
+    WriteLine(MathContracts.AbsVal(4));
+  }
+}

@@ -1,0 +1,13 @@
+using System.Console;
+
+module Program {
+  Summarize() : int {
+    def count = 42;
+    def scores = [1.5, 2.5];
+    count + scores.Length
+  }
+
+  Main() : void {
+    WriteLine(Summarize());
+  }
+}

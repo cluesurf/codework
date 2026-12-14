@@ -1,0 +1,15 @@
+function* fibonacci(): Generator<number>
+  let current = 0
+  let next = 1
+  while true
+    yield current
+    [current, next] = [next, current + next]
+
+function take<T>(count: number, sequence: Iterable<T>): T[]
+  const results: T[] = []
+  for value of sequence
+    break if results.length >= count
+    results.push(value)
+  results
+
+console.log take(6, fibonacci())

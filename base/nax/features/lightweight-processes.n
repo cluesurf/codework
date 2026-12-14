@@ -1,0 +1,16 @@
+import fmt
+
+fn sum_spawned_products(): int {
+    var results = chan_new<int>(2)
+    go fn() {
+        results.send(6 * 7)
+    }()
+    go fn() {
+        results.send(3 * 5)
+    }()
+    return results.recv() + results.recv()
+}
+
+fn main() {
+    fmt.printf('%d\n', sum_spawned_products())
+}

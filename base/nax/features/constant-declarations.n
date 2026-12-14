@@ -1,0 +1,11 @@
+import fmt
+
+const MAX_RETRIES = 3
+
+fn total_attempts(int extra): int {
+    return MAX_RETRIES + extra
+}
+
+fn main() {
+    fmt.printf('%d\n', total_attempts(2))
+}

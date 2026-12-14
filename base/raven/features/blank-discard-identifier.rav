@@ -1,0 +1,9 @@
+import System.Console.*
+
+func secondValue<TFirst, TSecond>(pair: (TFirst, TSecond)) -> TSecond {
+    let (_, second) = pair
+    return second
+}
+
+WriteLine(secondValue((10, 42)))
+WriteLine(secondValue(("skip", "keep")))

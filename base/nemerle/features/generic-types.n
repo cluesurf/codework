@@ -1,0 +1,15 @@
+using System.Console;
+
+module Program {
+  FirstOrDefault[T](items : list[T], fallback : T) : T {
+    match (items) {
+      | head :: _ => head
+      | [] => fallback
+    }
+  }
+
+  Main() : void {
+    WriteLine(FirstOrDefault([10, 20], 0));
+    WriteLine(FirstOrDefault([], "none"));
+  }
+}

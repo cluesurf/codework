@@ -1,0 +1,10 @@
+import System.Console.*
+
+func formatId(identifier: int | string) -> string =>
+    match identifier {
+        int number => "#${number}"
+        string name => "@${name}"
+    }
+
+WriteLine(formatId(42))
+WriteLine(formatId("ada"))

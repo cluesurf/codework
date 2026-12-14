@@ -1,0 +1,14 @@
+colors := [
+  "red",
+  "green",
+  "blue",
+]
+
+joinTwo := (
+  first: string,
+  second: string,
+): string ->
+  `${first}-${second}`
+
+console.log colors.length
+console.log joinTwo("red", "blue",)

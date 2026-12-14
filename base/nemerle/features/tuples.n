@@ -1,0 +1,10 @@
+using System.Console;
+
+module Program {
+  Main() : void {
+    def pioneer : string * int = ("Ada", 1843);
+    def name = pioneer[0];
+    def year = pioneer[1];
+    WriteLine($"first=$name, second=$year");
+  }
+}

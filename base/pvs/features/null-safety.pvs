@@ -1,0 +1,17 @@
+null_safety: THEORY
+BEGIN
+  % Prelude lift[T] represents optional values with up(x) and bottom.
+  find_city(code: string): lift[string] =
+    IF code = "BKY" THEN up("Berkeley")
+    ELSE bottom
+    ENDIF
+
+  city_or_unknown(code: string): string =
+    CASES find_city(code) OF
+      up(city): city,
+      bottom: "unknown"
+    ENDCASES
+
+  check_found: LEMMA city_or_unknown("BKY") = "Berkeley"
+  check_missing: LEMMA city_or_unknown("ZZZ") = "unknown"
+END null_safety

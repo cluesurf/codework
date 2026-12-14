@@ -1,0 +1,22 @@
+import fmt
+
+fn add_one(int n): int {
+    return n + 1
+}
+
+fn square(int n): int {
+    return n * n
+}
+
+fn apply_all([fn(int): int] ops, int start): int {
+    var acc = start
+    for op in ops {
+        acc = op(acc)
+    }
+    return acc
+}
+
+fn main() {
+    [fn(int): int] steps = [add_one, square]
+    fmt.printf('%d\n', apply_all(steps, 3))
+}

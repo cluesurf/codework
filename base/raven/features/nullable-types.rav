@@ -1,0 +1,14 @@
+import System.Console.*
+
+func findNick(id: int) -> string? =>
+    if id == 1 { "ada" } else { null }
+
+func nickLength(id: int) -> int {
+    if let nickname: string = findNick(id) {
+        return nickname.Length
+    }
+    return 0
+}
+
+WriteLine(nickLength(1))
+WriteLine(nickLength(9))

@@ -1,0 +1,16 @@
+import System.*
+import System.Console.*
+
+union Shape {
+    case Circle(radius: double)
+    case Rect(width: double, height: double)
+}
+
+func area(shape: Shape) -> double =>
+    match shape {
+        Circle(let radius) => Math.PI * radius * radius
+        Rect(let width, let height) => width * height
+    }
+
+WriteLine(area(Shape.Rect(3.0, 4.0)))
+WriteLine(area(Shape.Circle(2.0)))

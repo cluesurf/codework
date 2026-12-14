@@ -1,0 +1,8 @@
+import fmt
+
+#linkid abs
+fn c_abs(i32 value): i32
+
+fn main() {
+    fmt.printf('%d %d\n', c_abs(-42), c_abs(17))
+}

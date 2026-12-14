@@ -1,0 +1,13 @@
+type NumericStep = (value: number) => number
+
+addOne := (value: number): number -> value + 1
+square := (value: number): number -> value * value
+
+applyAll := (steps: readonly NumericStep[], initial: number): number ->
+  let current = initial
+  for step of steps
+    current = step(current)
+  current
+
+const operations: NumericStep[] = [addOne, square]
+console.log applyAll(operations, 3)

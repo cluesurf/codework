@@ -1,0 +1,14 @@
+import fmt
+
+fn greet(string name, ...[string] punctuation): string {
+    var mark = '!'
+    if punctuation.len() > 0 {
+        mark = punctuation[0]
+    }
+    return fmt.sprintf('Hello, %s%s', name, mark)
+}
+
+fn main() {
+    fmt.printf('%s\n', greet('Ada'))
+    fmt.printf('%s\n', greet('Ada', '?'))
+}

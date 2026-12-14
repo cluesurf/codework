@@ -1,0 +1,8 @@
+import fmt
+
+fn main() {
+    i32 left_val = 3 << 2
+    i32 arith_right = -16 >> 2
+    u32 logical_right = ((-16 as i32) as u32) >> 2
+    fmt.printf('%d %d %d\n', left_val, arith_right, logical_right)
+}

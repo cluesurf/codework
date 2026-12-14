@@ -1,0 +1,10 @@
+using System.Console;
+
+module Program {
+  Main() : void {
+    def port = 8080;
+    def nextPort = port + 1;
+    // port = 9090; // compile error: cannot assign to immutable local 'port'
+    WriteLine($"$port -> $nextPort");
+  }
+}

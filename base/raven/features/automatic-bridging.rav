@@ -1,0 +1,14 @@
+import System.Console.*
+import System.Globalization.*
+import System.Text.*
+
+// Raven bridges native string directly onto System.String and .NET BCL APIs
+// without manual wrapper types or conversion boilerplate.
+func bridgedLength(text: string) -> int =>
+    StringBuilder(text).Length
+
+func bridgedUpper(text: string) -> string =>
+    CultureInfo.InvariantCulture.TextInfo.ToUpper(text)
+
+WriteLine(bridgedLength("hello"))
+WriteLine(bridgedUpper("hello"))

@@ -1,0 +1,13 @@
+immutability_default: THEORY
+BEGIN
+  % Every PVS binding is immutable by default; state changes produce new values.
+  base: int = 10
+  next: int = base + 5
+
+  % Pure counter transitions model controlled updates without in-place mutation.
+  increment(count: nat): nat = count + 1
+  count: nat = increment(increment(0))
+
+  check_bindings: LEMMA
+    base = 10 AND next = 15 AND count = 2
+END immutability_default

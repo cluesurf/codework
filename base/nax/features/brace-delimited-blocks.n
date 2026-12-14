@@ -1,0 +1,15 @@
+import fmt
+
+fn clamp(int value, int low, int high): int {
+    if value < low {
+        return low
+    } else if value > high {
+        return high
+    } else {
+        return value
+    }
+}
+
+fn main() {
+    fmt.printf('%d %d %d\n', clamp(15, 0, 10), clamp(-3, 0, 10), clamp(7, 0, 10))
+}

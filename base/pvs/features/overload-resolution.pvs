@@ -1,0 +1,22 @@
+overload_resolution: THEORY
+BEGIN
+  digit_char(d: below(10)): string =
+    (# length := 1, seq := LAMBDA (i: below(1)): char(48 + d) #)
+
+  nat_str(n: nat): RECURSIVE string =
+    IF n < 10 THEN digit_char(n)
+    ELSE nat_str(floor(n / 10)) o digit_char(mod(n, 10))
+    ENDIF
+  MEASURE n
+
+  int_str(n: int): string =
+    IF n < 0 THEN "-" o nat_str(-n) ELSE nat_str(n) ENDIF
+
+  describe(value: int): string = "int: " o int_str(value)
+  describe(value: string): string = "text: " o value
+  describe(first, second: int): string = "pair: " o int_str(first + second)
+
+  check_int: LEMMA describe(42) = "int: 42"
+  check_str: LEMMA describe("hi") = "text: hi"
+  check_pair: LEMMA describe(3, 4) = "pair: 7"
+END overload_resolution

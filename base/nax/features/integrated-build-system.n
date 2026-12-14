@@ -1,0 +1,7 @@
+import fmt
+
+// package.toml defines package "greet-cli" with entry main.n.
+// Build directly with the bundled compiler: nax build -o greet-cli main.n
+fn main() {
+    fmt.printf('greet-cli ready\n')
+}

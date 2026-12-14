@@ -1,0 +1,20 @@
+import fmt
+
+fn find_nick(int id): string? {
+    if id == 1 {
+        return 'ada'
+    }
+    return null
+}
+
+fn nick_length(int id): int {
+    string? nick = find_nick(id)
+    if nick is string {
+        return nick.len()
+    }
+    return 0
+}
+
+fn main() {
+    fmt.printf('%d %d\n', nick_length(1), nick_length(9))
+}

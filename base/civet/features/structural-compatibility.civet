@@ -1,0 +1,11 @@
+interface Labeled
+  label: string
+
+class Product
+  @(@label: string, @price: number)
+
+printLabel := (item: Labeled): string ->
+  `Label is ${item.label}`
+
+tea := new Product("Tea", 5)
+console.log printLabel(tea)

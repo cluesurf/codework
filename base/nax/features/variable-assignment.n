@@ -1,0 +1,12 @@
+import fmt
+
+fn compute_score(): int {
+    var score = 10
+    score = score + 15
+    score = 40
+    return score
+}
+
+fn main() {
+    fmt.printf('%d\n', compute_score())
+}

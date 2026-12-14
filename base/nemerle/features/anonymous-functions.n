@@ -1,0 +1,13 @@
+using System.Console;
+
+module Program {
+  MakeAdder(step : int) : int -> int {
+    fun (value) { value + step }
+  }
+
+  Main() : void {
+    def addFive = MakeAdder(5);
+    WriteLine(addFive(7));
+    WriteLine(MakeAdder(10)(3));
+  }
+}

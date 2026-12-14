@@ -1,0 +1,16 @@
+import System.Console.*
+
+// External modules cannot add subtypes outside the permits list.
+sealed interface Payment permits Cash, Card {}
+
+record class Cash(Amount: int) : Payment
+record class Card(Amount: int, LastFour: string) : Payment
+
+func fee(payment: Payment) -> int =>
+    match payment {
+        Cash(_) => 0
+        Card(let amount, _) => amount * 3 / 100
+    }
+
+WriteLine(fee(Cash(100)))
+WriteLine(fee(Card(100, "4242")))

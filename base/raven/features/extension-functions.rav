@@ -1,0 +1,11 @@
+import System.*
+import System.Console.*
+
+extension for string {
+    func words() -> string[] =>
+        self.Split(' ', StringSplitOptions.RemoveEmptyEntries)
+}
+
+let parts = "alpha beta gamma".words()
+WriteLine(parts.Length)
+WriteLine(string.Join(", ", parts))

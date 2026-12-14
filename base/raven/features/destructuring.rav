@@ -1,0 +1,8 @@
+import System.Console.*
+
+record struct Point(X: int, Y: int)
+
+let (x, y) = Point(3, 4)
+let (name, score) = ("Ada", 42)
+
+WriteLine("x=${x}, y=${y}, name=${name}, score=${score}")

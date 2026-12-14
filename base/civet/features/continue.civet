@@ -1,0 +1,9 @@
+sumPositive := (items: readonly number[]): number ->
+  let total = 0
+  for value of items
+    continue if value < 0
+    total += value
+  total
+
+console.log sumPositive([3, -1, 4, -2, 5])
+console.log sumPositive([-5, -1])

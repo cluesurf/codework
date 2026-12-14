@@ -1,0 +1,17 @@
+using Nemerle;
+
+// Extends Nemerle grammar with a new statement production linked to expansion code.
+macro Repeat(count, body)
+syntax ("repeat", count, "times", "do", body)
+{
+  <[
+    for (mutable iteration = 0; iteration < $count; iteration++) {
+      $body
+    }
+  ]>
+}
+
+// Consumer usage:
+// mutable total = 0;
+// repeat 3 times do total += 1; // total == 3
+// repeat 0 times do total += 1; // total == 0

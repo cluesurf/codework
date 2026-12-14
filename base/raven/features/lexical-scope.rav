@@ -1,0 +1,12 @@
+import System.Console.*
+
+const baseValue: int = 10
+
+func addBase(value: int) -> int => value + baseValue
+
+func caller() -> int {
+    let baseValue = 100
+    return addBase(5)
+}
+
+WriteLine(caller())

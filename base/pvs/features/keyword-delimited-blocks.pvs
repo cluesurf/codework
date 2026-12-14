@@ -1,0 +1,15 @@
+keyword_delimited_blocks: THEORY
+BEGIN
+  classify_sign(n: int): string =
+    IF n > 0 THEN
+      "positive"
+    ELSIF n < 0 THEN
+      "negative"
+    ELSE
+      "zero"
+    ENDIF
+
+  check_positive: LEMMA classify_sign(5) = "positive"
+  check_negative: LEMMA classify_sign(-2) = "negative"
+  check_zero: LEMMA classify_sign(0) = "zero"
+END keyword_delimited_blocks

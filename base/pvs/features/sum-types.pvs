@@ -1,0 +1,19 @@
+shape: DATATYPE
+BEGIN
+  circle(radius: nonneg_real): circle?
+  rectangle(width: nonneg_real, height: nonneg_real): rectangle?
+END shape
+
+sum_types: THEORY
+BEGIN
+  IMPORTING shape
+
+  area(s: shape): nonneg_real =
+    CASES s OF
+      circle(r): 3.141592653589793 * r * r,
+      rectangle(w, h): w * h
+    ENDCASES
+
+  check_circle: LEMMA abs(area(circle(2.0)) - 12.56637) < 0.00001
+  check_rect: LEMMA area(rectangle(3.0, 4.0)) = 12.0
+END sum_types

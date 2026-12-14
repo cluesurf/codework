@@ -1,0 +1,14 @@
+using System.Console;
+
+module Program {
+  AddTenLocally(mutable amount : int) : int {
+    amount = amount + 10;
+    amount
+  }
+
+  Main() : void {
+    def price = 50;
+    def updated = AddTenLocally(price);
+    WriteLine($"returned=$updated, price=$price");
+  }
+}

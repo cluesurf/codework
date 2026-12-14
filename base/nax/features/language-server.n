@@ -1,0 +1,10 @@
+import fmt
+
+// nls (Nax Language Server) reports hover signature: fn greet(string name): string
+fn greet(string name): string {
+    return fmt.sprintf('Hello, %s!', name)
+}
+
+fn main() {
+    fmt.printf('%s\n', greet('Ada'))
+}

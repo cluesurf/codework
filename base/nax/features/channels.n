@@ -1,0 +1,10 @@
+import fmt
+
+fn main() {
+    var ch = chan_new<int>()
+    go fn() {
+        ch.send(21)
+    }()
+    var value = ch.recv()
+    fmt.printf('%d\n', value * 2)
+}

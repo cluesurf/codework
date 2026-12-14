@@ -1,0 +1,28 @@
+zero_ambient_i_o_purity: THEORY
+BEGIN
+  EXPORTING normalize_name
+
+  % Pure PVS theories cannot invoke clock, filesystem, or environment I/O.
+  to_lower(c: char): char =
+    IF code(c) >= 65 AND code(c) <= 90 THEN char(code(c) + 32) ELSE c ENDIF
+
+  strip_left(s: string, i: upto(s`length)): RECURSIVE upto(s`length) =
+    IF i = s`length OR code(s`seq(i)) /= 32 THEN i
+    ELSE strip_left(s, i + 1)
+    ENDIF
+  MEASURE s`length - i
+
+  strip_right(s: string, j: upto(s`length)): RECURSIVE upto(s`length) =
+    IF j = 0 OR code(s`seq(j - 1)) /= 32 THEN j
+    ELSE strip_right(s, j - 1)
+    ENDIF
+  MEASURE j
+
+  normalize_name(s: string): string =
+    LET lo = strip_left(s, 0),
+        hi = strip_right(s, s`length),
+        len = IF hi > lo THEN hi - lo ELSE 0 ENDIF
+    IN (# length := len, seq := LAMBDA (k: below(len)): to_lower(s`seq(lo + k)) #)
+
+  check_normalize: LEMMA normalize_name(" Ada ") = "ada"
+END zero_ambient_i_o_purity

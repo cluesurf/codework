@@ -1,0 +1,18 @@
+generic_list[T: TYPE]: THEORY
+BEGIN
+  first_or_default(items: list[T], fallback: T): T =
+    CASES items OF
+      null: fallback,
+      cons(h, t): h
+    ENDCASES
+END generic_list
+
+generic_types_demo: THEORY
+BEGIN
+  IMPORTING generic_list[int], generic_list[string]
+
+  empty_strings: list[string] = null
+
+  check_int: LEMMA first_or_default((: 10, 20 :), 0) = 10
+  check_str: LEMMA first_or_default(empty_strings, "none") = "none"
+END generic_types_demo

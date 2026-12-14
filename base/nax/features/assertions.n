@@ -1,0 +1,15 @@
+import fmt
+
+fn positive_ratio(int numerator, int denominator): int {
+    assert(denominator > 0)
+    return numerator / denominator
+}
+
+fn main() {
+    fmt.printf('%d\n', positive_ratio(10, 2))
+    var failed = positive_ratio(10, 0) catch e {
+        fmt.printf('assertion failed: %s\n', e.msg())
+        0
+    }
+    fmt.printf('%d\n', failed)
+}

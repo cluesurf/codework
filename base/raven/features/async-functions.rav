@@ -1,0 +1,10 @@
+import System.Console.*
+import System.Threading.Tasks.*
+
+async func fetchGreeting(name: string) -> Task<string> {
+    await Task.Delay(1)
+    return "Hello, ${name}!"
+}
+
+let greeting = await fetchGreeting("Ada")
+WriteLine(greeting)

@@ -1,0 +1,10 @@
+using System.Console;
+
+module Program {
+  Main() : void {
+    def numbers = [1, 2, 3];
+    def doubled = numbers.Map(item => item * 2);
+    def total = doubled.FoldLeft(0, (item, sum) => sum + item);
+    WriteLine(total);
+  }
+}

@@ -1,0 +1,19 @@
+shape: DATATYPE
+BEGIN
+  circle(r: nonneg_real): circle?
+  rect(w: nonneg_real, h: nonneg_real): rect?
+END shape
+
+constructor_patterns: THEORY
+BEGIN
+  IMPORTING shape
+
+  area(s: shape): nonneg_real =
+    CASES s OF
+      circle(r): 3.141592653589793 * r * r,
+      rect(w, h): w * h
+    ENDCASES
+
+  check_rect: LEMMA area(rect(3, 4)) = 12
+  check_circle: LEMMA abs(area(circle(2)) - 12.566) < 0.001
+END constructor_patterns

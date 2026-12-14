@@ -1,0 +1,14 @@
+using System.Console;
+
+module Program {
+  SumTo(n : int, accumulator : long) : long {
+    if (n <= 0)
+      accumulator
+    else
+      SumTo(n - 1, accumulator + n)
+  }
+
+  Main() : void {
+    WriteLine(SumTo(100000, 0L));
+  }
+}

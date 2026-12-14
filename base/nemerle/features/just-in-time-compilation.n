@@ -1,0 +1,17 @@
+// The .NET CLR / Mono JIT compiles hot CIL methods to native code at runtime.
+using System.Console;
+
+module Program {
+  SumStep(limit : int) : long {
+    mutable total : long = 0L;
+    for (mutable value = 1; value <= limit; value++) {
+      total += value;
+    }
+    total
+  }
+
+  Main() : void {
+    _ = SumStep(1000); // Warmup triggers JIT compilation of the hot loop
+    WriteLine(SumStep(100000));
+  }
+}

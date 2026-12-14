@@ -1,0 +1,13 @@
+using System.Console;
+
+module Program {
+  InspectPrimes() : int * int * int {
+    def primes = array[2, 3, 5, 7, 11];
+    (primes.Length, primes[0], primes[primes.Length - 1])
+  }
+
+  Main() : void {
+    def (length, first, last) = InspectPrimes();
+    WriteLine($"($length, $first, $last)");
+  }
+}

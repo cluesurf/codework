@@ -1,0 +1,9 @@
+import System.Console.*
+
+let small: sbyte = 127
+let port: ushort = 65535
+let counter: long = 1_000_000_000_000L
+
+WriteLine("sbyte: size=${sizeof(sbyte)}, value=${small}, max=${sbyte.MaxValue}")
+WriteLine("ushort: size=${sizeof(ushort)}, value=${port}, max=${ushort.MaxValue}")
+WriteLine("long: size=${sizeof(long)}, value=${counter}")

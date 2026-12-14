@@ -1,0 +1,23 @@
+import fmt
+
+type circle_t = struct {
+    f64 radius
+}
+
+type rect_t = struct {
+    f64 width
+    f64 height
+}
+
+type shape_t = circle_t|rect_t
+
+fn area(shape_t shape): f64 {
+    return match {
+        shape is circle_t -> 3.141592653589793 * (shape as circle_t).radius * (shape as circle_t).radius
+        _ -> (shape as rect_t).width * (shape as rect_t).height
+    }
+}
+
+fn main() {
+    fmt.printf('%.5f %.1f\n', area(circle_t{radius: 2.0}), area(rect_t{width: 3.0, height: 4.0}))
+}

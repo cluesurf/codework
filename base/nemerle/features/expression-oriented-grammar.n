@@ -1,0 +1,13 @@
+using System.Console;
+
+module Program {
+  Parity(number : int) : string {
+    def label = if (number % 2 == 0) "even" else "odd";
+    label
+  }
+
+  Main() : void {
+    WriteLine(Parity(4));
+    WriteLine(Parity(7));
+  }
+}

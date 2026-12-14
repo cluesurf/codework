@@ -1,0 +1,20 @@
+import fmt
+
+fn find_city(string code): string? {
+    if code == 'BKY' {
+        return 'Berkeley'
+    }
+    return null
+}
+
+fn city_or_unknown(string code): string {
+    var found = find_city(code)
+    if found is string {
+        return found
+    }
+    return 'unknown'
+}
+
+fn main() {
+    fmt.printf('%s %s\n', city_or_unknown('BKY'), city_or_unknown('ZZZ'))
+}

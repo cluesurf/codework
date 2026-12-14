@@ -1,0 +1,21 @@
+using System.Console;
+
+module Program {
+  Describe(value : int) : string {
+    $"int: $value"
+  }
+
+  Describe(value : string) : string {
+    $"text: $value"
+  }
+
+  Describe(first : int, second : int) : string {
+    $"pair: $(first + second)"
+  }
+
+  Main() : void {
+    WriteLine(Describe(42));
+    WriteLine(Describe("hi"));
+    WriteLine(Describe(3, 4));
+  }
+}

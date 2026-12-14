@@ -1,0 +1,11 @@
+using System.Console;
+
+module Program {
+  Main() : void {
+    def binary = 0b101010;
+    def octal = 0o52;
+    def hexadecimal = 0x2A;
+    def allEqual = binary == octal && octal == hexadecimal && hexadecimal == 42;
+    WriteLine($"$binary, $octal, $hexadecimal, equal=$allEqual");
+  }
+}

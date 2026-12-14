@@ -1,0 +1,11 @@
+import System.Console.*
+
+let numbers = [1, 2, 3]
+let doubled = [for item in numbers => item * 2]
+
+var sum = 0
+for value in doubled {
+    sum += value
+}
+
+WriteLine(sum)

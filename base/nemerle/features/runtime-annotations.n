@@ -1,0 +1,24 @@
+using System;
+using System.Console;
+
+[AttributeUsage(AttributeTargets.Method)]
+public class RouteAttribute : Attribute {
+  public Path : string;
+
+  public this(path : string) {
+    Path = path;
+  }
+}
+
+public class Endpoints {
+  [Route("/health")]
+  public HealthCheck() : string { "ok" }
+}
+
+module Program {
+  Main() : void {
+    def method = typeof(Endpoints).GetMethod("HealthCheck");
+    def route = method.GetCustomAttributes(typeof(RouteAttribute), false)[0] :> RouteAttribute;
+    WriteLine(route.Path);
+  }
+}

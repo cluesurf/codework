@@ -1,0 +1,21 @@
+import co
+import fmt
+
+fn emit_steps(chan<string> out) {
+    out.send('step-1')
+    co.yield()
+    out.send('step-2')
+    co.yield()
+}
+
+fn main() {
+    var out = chan_new<string>()
+    go fn() {
+        emit_steps(out)
+        out.send('done')
+        out.close()
+    }()
+    for step in out {
+        fmt.printf('%s\n', step)
+    }
+}

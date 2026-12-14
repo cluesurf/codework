@@ -1,0 +1,15 @@
+enums: THEORY
+BEGIN
+  traffic_light: TYPE = {Red, Yellow, Green}
+
+  next_light(light: traffic_light): traffic_light =
+    CASES light OF
+      Red: Green,
+      Green: Yellow,
+      Yellow: Red
+    ENDCASES
+
+  check_red: LEMMA next_light(Red) = Green
+  check_green: LEMMA next_light(Green) = Yellow
+  check_yellow: LEMMA next_light(Yellow) = Red
+END enums

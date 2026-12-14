@@ -1,0 +1,14 @@
+import fmt
+
+fn lookup_port(string service): int {
+    {string:int} ports = {
+        'http': 80,
+        'https': 443,
+        'ssh': 22,
+    }
+    return ports[service]
+}
+
+fn main() {
+    fmt.printf('%d %d\n', lookup_port('https'), lookup_port('ssh'))
+}

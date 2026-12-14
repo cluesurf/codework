@@ -1,0 +1,15 @@
+using System;
+using System.Console;
+
+module Program {
+  CodePoint(character : char) : int {
+    Convert.ToInt32(character)
+  }
+
+  Main() : void {
+    def letter : char = 'A';
+    def omega : char = 'Ω';
+    WriteLine($"$letter -> $(CodePoint(letter))");
+    WriteLine($"$omega -> $(CodePoint(omega))");
+  }
+}

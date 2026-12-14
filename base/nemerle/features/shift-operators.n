@@ -1,0 +1,10 @@
+using System.Console;
+
+module Program {
+  Main() : void {
+    def leftShifted = 3 << 2;
+    def arithmeticRight = -16 >> 2;
+    def logicalRight = unchecked((-16) :> uint) >> 2;
+    WriteLine($"left=$leftShifted, arithRight=$arithmeticRight, logicalRight=$logicalRight");
+  }
+}

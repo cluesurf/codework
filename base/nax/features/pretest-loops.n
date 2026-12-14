@@ -1,0 +1,15 @@
+import fmt
+
+fn halvings(int n): int {
+    var steps = 0
+    var current = n
+    for current > 1 {
+        current = current / 2
+        steps += 1
+    }
+    return steps
+}
+
+fn main() {
+    fmt.printf('%d %d\n', halvings(16), halvings(1))
+}

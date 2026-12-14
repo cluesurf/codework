@@ -1,0 +1,11 @@
+pure_functions: THEORY
+BEGIN
+  % All functions in PVS logic are pure and referentially transparent;
+  % console I/O and global mutation cannot be written inside a specification.
+  square_sum(a, b: int): int = a * a + b * b
+
+  check_example: LEMMA square_sum(3, 4) = 25
+
+  referential_transparency: THEOREM
+    FORALL (a, b: int): square_sum(a, b) = a * a + b * b
+END pure_functions

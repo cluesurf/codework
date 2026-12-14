@@ -1,0 +1,23 @@
+json_parser: THEORY
+BEGIN
+  parse(src: string): string =
+    IF src = "{}" THEN "json_ok" ELSE "json_err" ENDIF
+END json_parser
+
+toml_parser: THEORY
+BEGIN
+  parse(src: string): string =
+    IF src = "a = 1" THEN "toml_ok" ELSE "toml_err" ENDIF
+END toml_parser
+
+import_aliases: THEORY
+BEGIN
+  jp: THEORY = json_parser
+  tp: THEORY = toml_parser
+
+  parse_json(src: string): string = jp.parse(src)
+  parse_toml(src: string): string = tp.parse(src)
+
+  check_json: LEMMA parse_json("{}") = "json_ok"
+  check_toml: LEMMA parse_toml("a = 1") = "toml_ok"
+END import_aliases

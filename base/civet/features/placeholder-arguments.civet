@@ -1,0 +1,9 @@
+// `&` builds a single-argument function and `(-)` builds a two-argument subtraction function
+const increment: (value: number) => number = & + 1
+const difference: (left: number, right: number) => number = (-)
+
+incremented := [1, 2, 3].map(increment)
+delta := difference(10, 4)
+
+console.log incremented
+console.log delta

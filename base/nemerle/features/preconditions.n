@@ -1,0 +1,20 @@
+using System.Console;
+using Nemerle.Assertions;
+
+public module DivisionContracts {
+  public SafeDiv(a : int, b : int) : int
+    requires b != 0
+  {
+    a / b
+  }
+}
+
+module Program {
+  Main() : void {
+    def divisor = 2;
+    when (divisor != 0) {
+      WriteLine(DivisionContracts.SafeDiv(10, divisor));
+    }
+    // DivisionContracts.SafeDiv(10, 0); // throws Nemerle.Core.AssertionException
+  }
+}

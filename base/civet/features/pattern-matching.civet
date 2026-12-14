@@ -1,0 +1,15 @@
+classifyScore := (score: number): string ->
+  switch true
+    when score === 100
+      "perfect"
+    when 80 <= score <= 99
+      "strong"
+    when 60 <= score <= 79
+      "passing"
+    else
+      "retry"
+
+console.log classifyScore(100)
+console.log classifyScore(88)
+console.log classifyScore(65)
+console.log classifyScore(42)

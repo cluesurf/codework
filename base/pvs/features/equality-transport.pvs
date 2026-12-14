@@ -1,0 +1,17 @@
+equality_transport: THEORY
+BEGIN
+  % The equality witness n = m discharges the index subtype TCC i < n
+  % to transport a length-n vector into length-m with every element preserved.
+  transport(n: nat, m: {k: nat | n = k},
+            v: ARRAY[below(n) -> int]): ARRAY[below(m) -> int] =
+    LAMBDA (i: below(m)): v(i)
+
+  sample: ARRAY[below(2 + 1) -> int] =
+    LAMBDA (i: below(3)): i * 10
+
+  transported: ARRAY[below(3) -> int] = transport(2 + 1, 3, sample)
+
+  transport_refl: LEMMA
+    FORALL (n: nat, v: ARRAY[below(n) -> int]):
+      transport(n, n, v) = v
+END equality_transport

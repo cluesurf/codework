@@ -1,0 +1,13 @@
+import fmt
+
+fn sum_all(...[int] values): int {
+    var total = 0
+    for value in values {
+        total += value
+    }
+    return total
+}
+
+fn main() {
+    fmt.printf('%d %d\n', sum_all(1, 2, 3, 4), sum_all())
+}

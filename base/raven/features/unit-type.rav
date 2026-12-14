@@ -1,0 +1,12 @@
+import System.Console.*
+
+func recordPing() -> unit {
+    ()
+}
+
+func verifyUnit() -> bool {
+    let done: unit = recordPing()
+    return done == ()
+}
+
+WriteLine(verifyUnit())

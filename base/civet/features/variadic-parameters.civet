@@ -1,0 +1,8 @@
+sumAll := (...values: number[]): number ->
+  let total = 0
+  for value of values
+    total += value
+  total
+
+console.log sumAll(1, 2, 3, 4)
+console.log sumAll()

@@ -1,0 +1,11 @@
+using System.Console;
+
+module Program {
+  EvenSquares() : list[int] {
+    $[n * n | n in $[1..10], n % 2 == 0]
+  }
+
+  Main() : void {
+    WriteLine(string.Join(", ", EvenSquares()));
+  }
+}

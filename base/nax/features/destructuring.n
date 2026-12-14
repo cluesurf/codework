@@ -1,0 +1,17 @@
+import fmt
+
+type point_t = struct {
+    int x
+    int y
+}
+
+fn point_t.coords(): (int, int) {
+    return (self.x, self.y)
+}
+
+fn main() {
+    var point = point_t{x: 3, y: 4}
+    var (x, y) = point.coords()
+    var (name, score) = ('Ada', 42)
+    fmt.printf('x=%d y=%d name=%s score=%d\n', x, y, name, score)
+}

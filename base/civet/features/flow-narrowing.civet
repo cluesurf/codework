@@ -1,0 +1,8 @@
+measure := (value: string | number): number ->
+  if typeof value === "string"
+    value.length
+  else
+    value
+
+console.log measure("ada")
+console.log measure(42)

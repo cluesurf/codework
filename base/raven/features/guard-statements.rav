@@ -1,0 +1,15 @@
+import System.Console.*
+import System.Optional.*
+
+func nonEmpty(text: string) -> Optional<string> =>
+    if text.Length == 0 { None } else { Some(text) }
+
+func parseUsername(raw: string) -> Optional<string> {
+    let Some(username) = nonEmpty(raw) else {
+        return None
+    }
+    return Some("@${username}")
+}
+
+WriteLine(parseUsername("ada"))
+WriteLine(parseUsername(""))

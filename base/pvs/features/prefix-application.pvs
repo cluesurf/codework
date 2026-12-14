@@ -1,0 +1,8 @@
+prefix_application: THEORY
+BEGIN
+  % Binary operators in PVS can also be applied in prefix function position.
+  compute_scaled(a, b, c: int): int = *(+(a, b), c)
+
+  check_first: LEMMA compute_scaled(3, 4, 5) = 35
+  check_second: LEMMA compute_scaled(2, 6, 3) = 24
+END prefix_application

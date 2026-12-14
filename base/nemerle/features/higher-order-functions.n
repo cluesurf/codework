@@ -1,0 +1,12 @@
+using System.Console;
+
+module Program {
+  ApplyTwice(operation : int -> int, value : int) : int {
+    operation(operation(value))
+  }
+
+  Main() : void {
+    WriteLine(ApplyTwice(x => x + 3, 4));
+    WriteLine(ApplyTwice(x => x * 2, 3));
+  }
+}

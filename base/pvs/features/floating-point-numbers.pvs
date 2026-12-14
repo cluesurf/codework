@@ -1,0 +1,17 @@
+% Uses the NASA PVSlib IEEE-754 double-precision library (float@ieee754_double).
+floating_point_numbers: THEORY
+BEGIN
+  IMPORTING float@ieee754_double
+
+  pi_approx: binary64 = RtoD(3.141592653589793)
+
+  circle_area(radius: binary64): binary64 =
+    mul_ieee754(mul_ieee754(pi_approx, radius), radius)
+
+  sample_area: binary64 = circle_area(RtoD(2.5))
+  overflow_val: binary64 = div_ieee754(RtoD(1), RtoD(0))
+  indeterminate: binary64 = div_ieee754(RtoD(0), RtoD(0))
+
+  check_infinity: LEMMA infinite?(overflow_val)
+  check_nan: LEMMA nan?(indeterminate)
+END floating_point_numbers

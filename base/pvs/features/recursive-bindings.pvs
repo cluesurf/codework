@@ -1,0 +1,11 @@
+recursive_bindings: THEORY
+BEGIN
+  factorial(n: nat): RECURSIVE posnat =
+    IF n = 0 THEN 1
+    ELSE n * factorial(n - 1)
+    ENDIF
+  MEASURE n
+
+  check_five: LEMMA factorial(5) = 120
+  check_zero: LEMMA factorial(0) = 1
+END recursive_bindings

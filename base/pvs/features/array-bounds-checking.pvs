@@ -1,0 +1,11 @@
+array_bounds_checking: THEORY
+BEGIN
+  nums: ARRAY[below(3) -> int] =
+    LAMBDA (i: below(3)):
+      COND i = 0 -> 10, i = 1 -> 20, i = 2 -> 30 ENDCOND
+
+  read_at(arr: ARRAY[below(3) -> int], index: below(3)): int = arr(index)
+
+  check_valid: LEMMA read_at(nums, 2) = 30
+  % read_at(nums, 5) fails static bounds TCC verification: 5 < 3.
+END array_bounds_checking

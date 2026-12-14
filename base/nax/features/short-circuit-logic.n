@@ -1,0 +1,18 @@
+import fmt
+
+var probe_count = 0
+
+fn probe_side_effect(): bool {
+    probe_count += 1
+    return true
+}
+
+fn safe_divides(int divisor, int dividend): bool {
+    return divisor != 0 && (dividend % divisor == 0)
+}
+
+fn main() {
+    var zero_ok = safe_divides(0, 10)
+    var skipped = true || probe_side_effect()
+    fmt.printf('%v %v probe_count=%d\n', zero_ok, skipped, probe_count)
+}

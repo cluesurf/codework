@@ -1,0 +1,16 @@
+import System.Console.*
+
+func classify(temperature: int) -> string {
+    let tier = if temperature >= 30 {
+        "hot"
+    } else if temperature >= 15 {
+        "mild"
+    } else {
+        "cold"
+    }
+    return tier
+}
+
+WriteLine(classify(32))
+WriteLine(classify(20))
+WriteLine(classify(5))

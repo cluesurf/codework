@@ -1,0 +1,10 @@
+anonymous_functions: THEORY
+BEGIN
+  make_adder(step: int): [int -> int] =
+    LAMBDA (x: int): x + step
+
+  add_five: [int -> int] = make_adder(5)
+
+  check_add_five: LEMMA add_five(7) = 12
+  check_add_ten: LEMMA make_adder(10)(3) = 13
+END anonymous_functions

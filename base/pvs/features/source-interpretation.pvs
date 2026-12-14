@@ -1,0 +1,8 @@
+% Interpret directly from source via PVSio with zero compiled artifacts:
+%   pvsio source_interpretation.pvs -e 'main'
+source_interpretation: THEORY
+BEGIN
+  greeting: string = "Hello, Ada!"
+
+  main: void = println(greeting)
+END source_interpretation

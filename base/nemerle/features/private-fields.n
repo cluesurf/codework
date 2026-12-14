@@ -1,0 +1,19 @@
+using System.Console;
+
+public class SecretCounter {
+  private mutable count : int = 0;
+
+  public Next() : int {
+    count += 1;
+    count
+  }
+}
+
+module Program {
+  Main() : void {
+    def counter = SecretCounter();
+    WriteLine(counter.Next());
+    WriteLine(counter.Next());
+    // WriteLine(counter.count); // compile error: field 'count' is private
+  }
+}

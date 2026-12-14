@@ -1,0 +1,8 @@
+import fmt
+
+fn main() {
+    var count = 10
+    rawptr<int> raw = &count
+    *raw = 25
+    fmt.printf('count=%d\n', count)
+}

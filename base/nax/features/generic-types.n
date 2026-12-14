@@ -1,0 +1,14 @@
+import fmt
+
+fn first_or_default<T>([T] items, T fallback): T {
+    if items.len() == 0 {
+        return fallback
+    }
+    return items[0]
+}
+
+fn main() {
+    [int] nums = [10, 20]
+    [string] empty = []
+    fmt.printf('%d %s\n', first_or_default<int>(nums, 0), first_or_default<string>(empty, 'none'))
+}

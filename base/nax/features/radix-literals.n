@@ -1,0 +1,9 @@
+import fmt
+
+fn main() {
+    var binary_value = 0b101010
+    var octal_value = 0o52
+    var hex_value = 0x2A
+    var all_equal = binary_value == 42 && octal_value == 42 && hex_value == 42
+    fmt.printf('%d %d %d %v\n', binary_value, octal_value, hex_value, all_equal)
+}

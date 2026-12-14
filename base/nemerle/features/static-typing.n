@@ -1,0 +1,12 @@
+using System.Console;
+
+module Program {
+  LineTotal(unitPrice : int, quantity : int) : int {
+    unitPrice * quantity
+  }
+
+  Main() : void {
+    WriteLine(LineTotal(15, 3));
+    // LineTotal("15", 3); // compile error: expected int, got string
+  }
+}

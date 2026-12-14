@@ -1,0 +1,12 @@
+interface Point
+  x: number
+  y: number
+
+const point: Point = { x: 3, y: 4 }
+const entry: [string, number] = ["Ada", 42]
+
+{ x, y } := point
+[name, score] := entry
+
+console.log x, y
+console.log name, score

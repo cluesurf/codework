@@ -1,0 +1,7 @@
+lineTotal := (unitPrice: number, quantity: number): number ->
+  unitPrice * quantity
+
+// TypeScript rejects mismatched types after Civet transpiles:
+// lineTotal("15", 3)
+
+console.log lineTotal(15, 3)

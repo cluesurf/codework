@@ -1,0 +1,14 @@
+import fmt
+
+fn classify_score(int score): string {
+    return match {
+        score == 100 -> 'perfect'
+        score >= 80 && score <= 99 -> 'strong'
+        score >= 60 && score <= 79 -> 'passing'
+        _ -> 'retry'
+    }
+}
+
+fn main() {
+    fmt.printf('%s %s %s %s\n', classify_score(100), classify_score(88), classify_score(65), classify_score(42))
+}

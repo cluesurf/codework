@@ -1,0 +1,14 @@
+import System.Console.*
+
+func totalCharacters(words: string[]) -> int {
+    var total = 0
+    for word in words {
+        total += word.Length
+    }
+    return total
+}
+
+let words: string[] = ["ant", "bear", "cat"]
+let empty: string[] = []
+WriteLine(totalCharacters(words))
+WriteLine(totalCharacters(empty))

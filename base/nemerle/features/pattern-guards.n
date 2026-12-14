@@ -1,0 +1,17 @@
+using System.Console;
+
+module Program {
+  ComparePair(pair : int * int) : string {
+    match (pair) {
+      | (x, y) when x == y => "equal"
+      | (x, y) when x > y => "greater"
+      | _ => "less"
+    }
+  }
+
+  Main() : void {
+    WriteLine(ComparePair((3, 3)));
+    WriteLine(ComparePair((5, 2)));
+    WriteLine(ComparePair((1, 4)));
+  }
+}

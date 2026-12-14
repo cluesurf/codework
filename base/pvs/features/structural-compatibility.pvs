@@ -1,0 +1,16 @@
+structural_compatibility: THEORY
+BEGIN
+  labeled: TYPE = [# label: string #]
+  product: TYPE = [# label: string, price: int #]
+
+  % Record types are structural by field names and types; projection
+  % adapts wider product records to any function expecting labeled.
+  project_label(p: product): labeled = (# label := p`label #)
+  CONVERSION project_label
+
+  print_label(item: labeled): string = "Label is " o item`label
+
+  tea: product = (# label := "Tea", price := 5 #)
+
+  check_print: LEMMA print_label(tea) = "Label is Tea"
+END structural_compatibility

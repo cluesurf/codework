@@ -1,0 +1,13 @@
+using System.Console;
+
+module Program {
+  DisplayName(nickname : string) : string {
+    if (nickname == null) "guest" else nickname
+  }
+
+  Main() : void {
+    def nickname : string = null;
+    WriteLine(DisplayName(nickname));
+    WriteLine(DisplayName("Ada"));
+  }
+}

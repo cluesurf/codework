@@ -1,0 +1,12 @@
+using System.Console;
+
+module Program {
+  FormatTag(prefix : string, text : string) : string {
+    prefix + text
+  }
+
+  Main() : void {
+    def infoLog = FormatTag("[info] ", _);
+    WriteLine(infoLog("ready"));
+  }
+}

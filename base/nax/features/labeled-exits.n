@@ -1,0 +1,19 @@
+import fmt
+
+// Exit both nested loops in one step via an early return without sentinel flags.
+fn find_in_grid([[int]] grid, int target): (int, int) {
+    for row_index, row in grid {
+        for col_index, cell in row {
+            if cell == target {
+                return (row_index, col_index)
+            }
+        }
+    }
+    return (-1, -1)
+}
+
+fn main() {
+    var (r1, c1) = find_in_grid([[1, 2, 3], [4, 5, 6]], 5)
+    var (r2, c2) = find_in_grid([[1, 2], [3, 4]], 9)
+    fmt.printf('(%d, %d) (%d, %d)\n', r1, c1, r2, c2)
+}

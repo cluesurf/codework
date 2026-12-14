@@ -1,0 +1,16 @@
+#pragma indent
+using System.Console
+
+module Program
+  ClassifySign(number : int) : string
+    if (number > 0)
+      "positive"
+    else if (number < 0)
+      "negative"
+    else
+      "zero"
+
+  Main() : void
+    WriteLine(ClassifySign(5))
+    WriteLine(ClassifySign(0))
+    WriteLine(ClassifySign(-2))

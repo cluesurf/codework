@@ -1,0 +1,24 @@
+math_internal: THEORY
+BEGIN
+  clamp(x, lo, hi: int): int =
+    IF x < lo THEN lo
+    ELSIF x > hi THEN hi
+    ELSE x
+    ENDIF
+END math_internal
+
+math_prelude: THEORY
+BEGIN
+  EXPORTING clamp
+  IMPORTING math_internal
+
+  clamp(x, lo, hi: int): int = math_internal.clamp(x, lo, hi)
+END math_prelude
+
+reexports_main: THEORY
+BEGIN
+  IMPORTING math_prelude
+
+  check_high: LEMMA math_prelude.clamp(15, 0, 10) = 10
+  check_low: LEMMA math_prelude.clamp(-2, 0, 10) = 0
+END reexports_main

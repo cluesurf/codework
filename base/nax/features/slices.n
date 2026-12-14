@@ -1,0 +1,15 @@
+import fmt
+
+fn sum_slice([int] view): int {
+    var total = 0
+    for value in view {
+        total += value
+    }
+    return total
+}
+
+fn main() {
+    var items = [10, 20, 30, 40, 50]
+    var middle = items[1..4]
+    fmt.printf('%d\n', sum_slice(middle))
+}

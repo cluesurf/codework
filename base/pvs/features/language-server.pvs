@@ -1,0 +1,9 @@
+% Official VSCode-PVS / pvs-server LSP exposes hover signatures,
+% go-to-definition, live typechecking, and proof navigation.
+% Hovering greet reports greet: [string -> string] and its source span.
+language_server: THEORY
+BEGIN
+  greet(name: string): string = "Hello, " o name o "!"
+
+  check_greet: LEMMA greet("Ada") = "Hello, Ada!"
+END language_server

@@ -1,0 +1,19 @@
+namespace Csv {
+    public func Format(items: string[]) -> string =>
+        string.Join(",", items)
+}
+
+namespace Tsv {
+    public func Format(items: string[]) -> string =>
+        string.Join("\t", items)
+}
+
+namespace Demo {
+    import System.Console.*
+
+    func Main() -> () {
+        let fields: string[] = ["a", "b"]
+        WriteLine(Csv.Format(fields))
+        WriteLine(Tsv.Format(fields))
+    }
+}

@@ -1,0 +1,6 @@
+import System.Console.*
+
+func formatStatus(name: string, unreadCount: int) -> string =>
+    "Hello, ${name} (${unreadCount} unread)"
+
+WriteLine(formatStatus("Ada", 3))

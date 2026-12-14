@@ -1,0 +1,16 @@
+using System;
+using System.Console;
+
+public module StringExtensions {
+  public Words(this text : string) : array[string] {
+    text.Split(array[' '], StringSplitOptions.RemoveEmptyEntries)
+  }
+}
+
+module Program {
+  Main() : void {
+    def parts = "alpha beta gamma".Words();
+    def joined = string.Join(", ", parts);
+    WriteLine($"count=$(parts.Length): $joined");
+  }
+}

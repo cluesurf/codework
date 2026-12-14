@@ -1,0 +1,13 @@
+using System.Console;
+
+module Program {
+  Connect(host : string, port : int, tls : bool) : string {
+    def scheme = if (tls) "https" else "http";
+    $"$scheme://$host:$port"
+  }
+
+  Main() : void {
+    def endpoint = Connect(tls = true, port = 443, host = "example.com");
+    WriteLine(endpoint);
+  }
+}

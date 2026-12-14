@@ -1,0 +1,6 @@
+makeAdder := (step: number): ((value: number) => number) ->
+  (value: number) -> value + step
+
+addFive := makeAdder 5
+console.log addFive(7)
+console.log makeAdder(10)(3)

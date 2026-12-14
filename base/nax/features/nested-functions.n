@@ -1,0 +1,13 @@
+import fmt
+import libc
+
+fn hypotenuse(f64 width, f64 height): f64 {
+    var square = fn(f64 value): f64 {
+        return value * value
+    }
+    return libc.sqrt(square(width) + square(height))
+}
+
+fn main() {
+    fmt.printf('%.1f %.1f\n', hypotenuse(3.0, 4.0), hypotenuse(5.0, 12.0))
+}

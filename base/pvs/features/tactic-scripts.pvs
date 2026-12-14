@@ -1,0 +1,10 @@
+tactic_scripts: THEORY
+BEGIN
+  add_zero: THEOREM
+    FORALL (n: nat): n + 0 = n
+
+%|- add_zero : PROOF
+%|- (then (induct "n")
+%|-       (grind))
+%|- QED
+END tactic_scripts

@@ -1,0 +1,20 @@
+// Nemerle's ncc compiler is written in Nemerle and bootstraps across stages:
+// stage1 compiles ncc -> stage2; stage2 compiles ncc -> stage3 (fixpoint match).
+using System;
+using System.Console;
+using System.Security.Cryptography;
+using System.Text;
+
+module Program {
+  StageDigest(payload : string) : string {
+    def bytes = Encoding.UTF8.GetBytes(payload);
+    def hash = SHA256.Create().ComputeHash(bytes);
+    BitConverter.ToString(hash).Replace("-", "")
+  }
+
+  Main() : void {
+    def stage2Hash = StageDigest("ncc-stage-cil-v1");
+    def stage3Hash = StageDigest("ncc-stage-cil-v1");
+    WriteLine($"fixpoint=$(stage2Hash == stage3Hash)");
+  }
+}

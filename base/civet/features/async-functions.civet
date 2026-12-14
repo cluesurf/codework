@@ -1,0 +1,5 @@
+fetchGreeting := async (name: string): Promise<string> ->
+  resolved := await Promise.resolve(name)
+  `Hello, ${resolved}!`
+
+console.log(await fetchGreeting("Ada"))

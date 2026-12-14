@@ -1,0 +1,6 @@
+type Unwrap<T> = T extends (infer Item)[] ? Item : T
+
+const textValue: Unwrap<string[]> = "ada"
+const numericValue: Unwrap<number> = 42
+
+console.log textValue, numericValue

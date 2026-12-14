@@ -1,0 +1,21 @@
+interface Node
+  value: string
+  next?: Node
+
+const head: Node = {
+  value: "head"
+  next: {
+    value: "middle"
+    next: { value: "tail" }
+  }
+}
+
+makeOrphanCycle := (): WeakRef<Node> ->
+  const orphanA: Node = { value: "a" }
+  const orphanB: Node = { value: "b", next: orphanA }
+  orphanA.next = orphanB
+  new WeakRef(orphanA)
+
+orphanReference := makeOrphanCycle()
+console.log head.next?.next?.value
+console.log orphanReference.deref() !== undefined

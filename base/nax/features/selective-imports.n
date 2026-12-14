@@ -1,0 +1,9 @@
+import fmt
+import stats as stats_mod
+
+fn main() {
+    var min = stats_mod.min
+    var max = stats_mod.max
+    // abs(-3) -> compile-time error: abs is not bound in this scope
+    fmt.printf('%d %d\n', min(3, 7), max(3, 7))
+}

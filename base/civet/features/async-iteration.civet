@@ -1,0 +1,13 @@
+async function* countUp(limit: number): AsyncGenerator<number>
+  return if limit < 1
+  for step of [1..limit]
+    yield await Promise.resolve(step)
+
+sumAsyncStream := async (limit: number): Promise<number> ->
+  let total = 0
+  for await value of countUp(limit)
+    total += value
+  total
+
+console.log(await sumAsyncStream(3))
+console.log(await sumAsyncStream(0))

@@ -1,0 +1,18 @@
+import System.Console.*
+
+func safeDivides(divisor: int, dividend: int) -> bool =>
+    divisor != 0 && (dividend % divisor == 0)
+
+func runDemo() -> () {
+    var probeCount = 0
+    func probeSideEffect() -> bool {
+        probeCount += 1
+        return true
+    }
+
+    let dividesZero = safeDivides(0, 10)
+    let shortCircuited = true || probeSideEffect()
+    WriteLine("divides=${dividesZero}, skipped=${shortCircuited}, probes=${probeCount}")
+}
+
+runDemo()

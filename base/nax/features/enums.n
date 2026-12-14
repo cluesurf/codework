@@ -1,0 +1,22 @@
+import fmt
+
+type traffic_light_t = enum {
+    red,
+    yellow,
+    green,
+}
+
+fn next_light(traffic_light_t light): traffic_light_t {
+    return match light {
+        traffic_light_t.red -> traffic_light_t.green
+        traffic_light_t.green -> traffic_light_t.yellow
+        traffic_light_t.yellow -> traffic_light_t.red
+    }
+}
+
+fn main() {
+    var first = next_light(traffic_light_t.red)
+    var second = next_light(first)
+    var third = next_light(second)
+    fmt.printf('%v %v %v\n', first, second, third)
+}

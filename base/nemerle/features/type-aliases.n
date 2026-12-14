@@ -1,0 +1,15 @@
+using System;
+using System.Console;
+
+type Point2D = double * double;
+
+module Program {
+  Manhattan(point : Point2D) : double {
+    def (x, y) = point;
+    Math.Abs(x) + Math.Abs(y)
+  }
+
+  Main() : void {
+    WriteLine(Manhattan((3.0, 4.0)));
+  }
+}

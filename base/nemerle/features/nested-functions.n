@@ -1,0 +1,16 @@
+using System;
+using System.Console;
+
+module Program {
+  Hypotenuse(width : double, height : double) : double {
+    def square(value : double) : double {
+      value * value
+    }
+    Math.Sqrt(square(width) + square(height))
+  }
+
+  Main() : void {
+    WriteLine(Hypotenuse(3.0, 4.0));
+    WriteLine(Hypotenuse(5.0, 12.0));
+  }
+}

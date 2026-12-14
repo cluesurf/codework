@@ -1,0 +1,7 @@
+import System.Console.*
+
+let port = 8080
+let nextPort = port + 1
+// port = 9090 // Compile error: immutable 'let' binding cannot be reassigned
+
+WriteLine("${port} -> ${nextPort}")

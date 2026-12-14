@@ -1,0 +1,14 @@
+import System.Console.*
+
+// Parameters are passed by value and immutable by default in Raven;
+// updating a local copy leaves the caller's variable untouched.
+func addTenLocally(amount: int) -> int {
+    var localAmount = amount
+    localAmount = localAmount + 10
+    return localAmount
+}
+
+let price = 50
+let updated = addTenLocally(price)
+
+WriteLine("returned=${updated}, price=${price}")

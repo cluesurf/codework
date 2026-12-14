@@ -1,0 +1,11 @@
+import System.*
+import System.Console.*
+
+class Token {}
+
+func largest<T: IComparable<T>>(first: T, second: T) -> T =>
+    if first.CompareTo(second) >= 0 { first } else { second }
+
+WriteLine(largest(7, 12))
+WriteLine(largest("apple", "pear"))
+// largest(Token(), Token()) // Compile error: Token does not satisfy IComparable<Token>

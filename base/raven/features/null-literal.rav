@@ -1,0 +1,9 @@
+import System.Console.*
+
+func displayName(nickname: string?) -> string =>
+    nickname ?? "guest"
+
+let nickname: string? = null
+
+WriteLine(displayName(nickname))
+WriteLine(displayName("Ada"))

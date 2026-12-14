@@ -1,0 +1,12 @@
+import System.Console.*
+
+func comparePair(pair: (int, int)) -> string =>
+    match pair {
+        (let x, let y) when x == y => "equal"
+        (let x, let y) when x > y => "greater"
+        _ => "less"
+    }
+
+WriteLine(comparePair((3, 3)))
+WriteLine(comparePair((5, 2)))
+WriteLine(comparePair((1, 4)))

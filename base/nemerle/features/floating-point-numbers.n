@@ -1,0 +1,15 @@
+using System.Console;
+
+module Program {
+  CircleArea(radius : double) : double {
+    3.141592653589793 * radius * radius
+  }
+
+  Main() : void {
+    def area = CircleArea(2.5);
+    def infinity = 1.0 / 0.0;
+    def notANumber = 0.0 / 0.0;
+    WriteLine($"area=$area");
+    WriteLine($"infinity=$(double.IsPositiveInfinity(infinity)), isNaN=$(double.IsNaN(notANumber)), selfNeq=$(notANumber != notANumber)");
+  }
+}

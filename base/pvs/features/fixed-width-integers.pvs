@@ -1,0 +1,21 @@
+% Uses PVS Prelude bitvector library (bv) and bounded integer subtypes.
+fixed_width_integers: THEORY
+BEGIN
+  IMPORTING bv[8], bv[16], bv[64]
+
+  int8: TYPE = subrange(-128, 127)
+  uint16: TYPE = below(65536)
+  int64: TYPE = subrange(-(2 ^ 63), 2 ^ 63 - 1)
+
+  small: int8 = 127
+  port: uint16 = 65535
+  counter: int64 = 1000000000000
+
+  byte_size(bits: {n: posnat | mod(n, 8) = 0}): posnat = floor(bits / 8)
+
+  check_sizes: LEMMA
+    byte_size(8) = 1 AND byte_size(16) = 2 AND byte_size(64) = 8
+
+  check_values: LEMMA
+    small = 127 AND port = 65535 AND counter = 1000000000000
+END fixed_width_integers

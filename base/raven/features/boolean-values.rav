@@ -1,0 +1,12 @@
+import System.Console.*
+
+let isReady = true
+let hasError = false
+
+let canRun = isReady && !hasError
+let blocked = !isReady || hasError
+let compared = false || (3 > 5)
+let isBool = typeof(bool) == isReady.GetType()
+// if 1 { } // Compile error: conditions require strict bool, not int
+
+WriteLine("canRun=${canRun}, blocked=${blocked}, compared=${compared}, isBool=${isBool}")

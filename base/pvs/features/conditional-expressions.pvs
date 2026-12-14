@@ -1,0 +1,14 @@
+conditional_expressions: THEORY
+BEGIN
+  classify(temp: int): string =
+    LET tier: string =
+      IF temp >= 30 THEN "hot"
+      ELSIF temp >= 15 THEN "mild"
+      ELSE "cold"
+      ENDIF
+    IN tier
+
+  check_hot: LEMMA classify(32) = "hot"
+  check_mild: LEMMA classify(20) = "mild"
+  check_cold: LEMMA classify(5) = "cold"
+END conditional_expressions

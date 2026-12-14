@@ -1,0 +1,18 @@
+using Nemerle;
+using Nemerle.Compiler;
+using Nemerle.Compiler.Parsetree;
+
+// Unquote-splicing (..$) inserts each AST element inline into the enclosing list.
+macro WithMiddleElements() {
+  def middle : list[PExpr] = [<[ 2 ]>, <[ 3 ]>, <[ 4 ]>];
+  <[ [1, ..$middle, 5] ]>
+}
+
+macro WithEmptyMiddle() {
+  def empty : list[PExpr] = [];
+  <[ [1, ..$empty, 5] ]>
+}
+
+// Consumer usage:
+// WithMiddleElements() -> [1, 2, 3, 4, 5]
+// WithEmptyMiddle() -> [1, 5]

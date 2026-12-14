@@ -1,0 +1,10 @@
+type Direction = "north" | "south" | "east" | "west"
+
+step := (direction: Direction): [number, number] ->
+  switch direction
+    when "north" then [0, 1]
+    when "south" then [0, -1]
+    when "east" then [1, 0]
+    when "west" then [-1, 0]
+
+console.log step("north")

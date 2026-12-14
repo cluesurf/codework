@@ -1,0 +1,22 @@
+tree: DATATYPE
+BEGIN
+  node(children: list[tree]): node?
+END tree
+
+% Rejected by PVS strict positivity check (recursive type in arrow domain):
+% bad: DATATYPE
+% BEGIN
+%   wrap(predicate: [bad -> bool]): wrap?
+% END bad
+
+positivity_checking: THEORY
+BEGIN
+  IMPORTING tree
+
+  leaf: tree = node(null)
+  branch: tree = node((: leaf, leaf :))
+
+  is_leaf(t: tree): bool = null?(children(t))
+
+  check_tree: LEMMA is_leaf(leaf) AND NOT is_leaf(branch)
+END positivity_checking

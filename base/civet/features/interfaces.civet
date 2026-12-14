@@ -1,0 +1,9 @@
+interface Greeter
+  greet(name: string): string
+
+class FriendlyGreeter implements Greeter
+  greet(name: string): string
+    `Hello, ${name}!`
+
+const greeter: Greeter = new FriendlyGreeter()
+console.log greeter.greet("Ada")

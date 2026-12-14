@@ -1,0 +1,19 @@
+using System.Console;
+
+module Program {
+  ClassifyScore(score : int) : string {
+    match (score) {
+      | 100 => "perfect"
+      | value when value >= 80 && value <= 99 => "strong"
+      | value when value >= 60 && value <= 79 => "passing"
+      | _ => "retry"
+    }
+  }
+
+  Main() : void {
+    WriteLine(ClassifyScore(100));
+    WriteLine(ClassifyScore(88));
+    WriteLine(ClassifyScore(65));
+    WriteLine(ClassifyScore(42));
+  }
+}

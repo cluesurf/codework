@@ -1,0 +1,25 @@
+using System;
+using System.Console;
+
+public class Rectangle {
+  public Width : int;
+  public Height : int;
+  public Area : int;
+
+  public this(width : int, height : int) {
+    when (width <= 0 || height <= 0) {
+      throw ArgumentOutOfRangeException("width", "Dimensions must be positive");
+    }
+    Width = width;
+    Height = height;
+    Area = width * height;
+  }
+}
+
+module Program {
+  Main() : void {
+    def box = Rectangle(3, 6);
+    WriteLine($"width=$(box.Width), height=$(box.Height), area=$(box.Area)");
+    try { _ = Rectangle(-1, 4); } catch { | ex is ArgumentOutOfRangeException => WriteLine(ex.Message); }
+  }
+}

@@ -1,0 +1,21 @@
+using System;
+using System.Console;
+
+variant Shape {
+  | Circle { radius : double; }
+  | Rect { width : double; height : double; }
+}
+
+module Program {
+  Area(shape : Shape) : double {
+    match (shape) {
+      | Shape.Circle(radius) => Math.PI * radius * radius
+      | Shape.Rect(width, height) => width * height
+    }
+  }
+
+  Main() : void {
+    WriteLine(Area(Shape.Rect(3.0, 4.0)));
+    WriteLine(Area(Shape.Circle(2.0)).ToString("F3"));
+  }
+}

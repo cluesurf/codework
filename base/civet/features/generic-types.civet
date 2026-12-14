@@ -1,0 +1,5 @@
+function firstOrDefault<T>(items: readonly T[], fallback: T): T
+  if items.length > 0 then items[0] else fallback
+
+console.log firstOrDefault([10, 20], 0)
+console.log firstOrDefault<string>([], "none")

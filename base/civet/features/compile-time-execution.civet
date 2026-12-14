@@ -1,0 +1,11 @@
+// Compile with: civet --comptime -c compile-time-execution.civet
+FACT_6 := comptime do
+  factorial := (value: number): number ->
+    return 1 if value < 2
+    let product = 1
+    for step of [2..value]
+      product *= step
+    product
+  factorial(6)
+
+console.log FACT_6

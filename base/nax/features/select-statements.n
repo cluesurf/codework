@@ -1,0 +1,20 @@
+import fmt
+
+fn select_ready_channel(): string {
+    var ch_a = chan_new<string>(1)
+    var ch_b = chan_new<string>(1)
+    ch_a.send('readyA')
+    select {
+        ch_a.on_recv() -> msg {
+            return msg
+        }
+        ch_b.on_recv() -> msg {
+            return msg
+        }
+    }
+    return ''
+}
+
+fn main() {
+    fmt.printf('%s\n', select_ready_channel())
+}

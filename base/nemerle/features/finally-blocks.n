@@ -1,0 +1,26 @@
+using System;
+using System.Collections.Generic;
+using System.Console;
+
+module Program {
+  RunWithCleanup(shouldFail : bool, log : List[string]) : void {
+    try {
+      log.Add("open");
+      when (shouldFail) {
+        throw InvalidOperationException("failure");
+      }
+    } finally {
+      log.Add("closed");
+    }
+  }
+
+  Main() : void {
+    def okLog = List();
+    RunWithCleanup(false, okLog);
+    WriteLine(string.Join(", ", okLog));
+
+    def failLog = List();
+    try { RunWithCleanup(true, failLog); } catch { | _ is InvalidOperationException => () }
+    WriteLine(string.Join(", ", failLog));
+  }
+}

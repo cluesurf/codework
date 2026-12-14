@@ -1,0 +1,12 @@
+import fmt
+
+fn add_ten_locally(int amount): int {
+    amount = amount + 10
+    return amount
+}
+
+fn main() {
+    var price = 50
+    var updated = add_ten_locally(price)
+    fmt.printf('returned=%d caller_price=%d\n', updated, price)
+}

@@ -1,0 +1,15 @@
+import fmt
+
+fn total_chars([string] words): int {
+    var sum = 0
+    for word in words {
+        sum += word.len()
+    }
+    return sum
+}
+
+fn main() {
+    var words = ['ant', 'bear', 'cat']
+    [string] empty = []
+    fmt.printf('%d %d\n', total_chars(words), total_chars(empty))
+}

@@ -1,0 +1,28 @@
+peano: DATATYPE
+BEGIN
+  zero: zero?
+  s(pred_val: peano): s?
+END peano
+
+term_rewriting: THEORY
+BEGIN
+  IMPORTING peano
+
+  add(x, y: peano): RECURSIVE peano =
+    CASES x OF
+      zero: y,
+      s(p): s(add(p, y))
+    ENDCASES
+  MEASURE x BY <<
+
+  add_zero: LEMMA FORALL (y: peano): add(zero, y) = y
+  add_succ: LEMMA FORALL (x, y: peano): add(s(x), y) = s(add(x, y))
+
+  AUTO_REWRITE+ add_zero, add_succ
+
+  reduce_two_plus_one: THEOREM
+    add(s(s(zero)), s(zero)) = s(s(s(zero)))
+
+  reduce_zero_plus_one: LEMMA
+    add(zero, s(zero)) = s(zero)
+END term_rewriting

@@ -1,0 +1,10 @@
+interface SplitResult
+  head: number | undefined
+  tail: number[]
+
+split := (values: readonly number[]): SplitResult ->
+  [head, ...tail] := values
+  { head, tail }
+
+console.log split([10, 20, 30, 40])
+console.log split([7])

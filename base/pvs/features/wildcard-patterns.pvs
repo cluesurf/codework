@@ -1,0 +1,16 @@
+wildcard_patterns[A, B, C: TYPE]: THEORY
+BEGIN
+  % PVS destructures tuples without unused-variable warnings on discarded slots
+  % and supports ELSE as a wildcard catch-all arm in CASES expressions.
+  middle(triple: [A, B, C]): B =
+    LET (ignored_first, y, ignored_third) = triple IN y
+END wildcard_patterns
+
+wildcard_patterns_demo: THEORY
+BEGIN
+  IMPORTING wildcard_patterns[int, int, int],
+            wildcard_patterns[string, string, string]
+
+  check_int: LEMMA middle((1, 42, 9)) = 42
+  check_str: LEMMA middle(("a", "b", "c")) = "b"
+END wildcard_patterns_demo

@@ -1,0 +1,7 @@
+// Official Raven Language Server (Raven.LanguageServer / raven-vscode)
+// Hover on greet reports: func greet(name: string) -> string
+import System.Console.*
+
+func greet(name: string) -> string => "Hello, ${name}!"
+
+WriteLine(greet("Ada"))

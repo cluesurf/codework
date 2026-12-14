@@ -1,0 +1,11 @@
+import fmt
+
+fn main() {
+    var mask_a = 0b1100
+    var mask_b = 0b1010
+    var and_val = mask_a & mask_b
+    var or_val = mask_a | mask_b
+    var xor_val = mask_a ^ mask_b
+    var not_val = (~mask_a) & 0b1111
+    fmt.printf('%d %d %d %d\n', and_val, or_val, xor_val, not_val)
+}

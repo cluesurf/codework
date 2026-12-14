@@ -1,0 +1,19 @@
+import System.*
+import System.Console.*
+import System.Result.*
+
+func parsePort(raw: string) -> Result<int, string> {
+    return try Convert.ToInt32(raw) match {
+        Ok(let port) => Ok(port)
+        Failure(_) => Failure("invalid port")
+    }
+}
+
+func sumPorts(first: string, second: string) -> Result<int, string> {
+    let left = parsePort(first)?
+    let right = parsePort(second)?
+    return Ok(left + right)
+}
+
+WriteLine(sumPorts("8000", "80"))
+WriteLine(sumPorts("bad", "80"))

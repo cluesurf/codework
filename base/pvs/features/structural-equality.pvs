@@ -1,0 +1,16 @@
+node: DATATYPE
+BEGIN
+  mk_node(label: string, values: list[int]): node?
+END node
+
+structural_equality: THEORY
+BEGIN
+  IMPORTING node
+
+  left_node: node = mk_node("a", (: 1, 2 :))
+  right_node: node = mk_node("a", (: 1, 2 :))
+  other_node: node = mk_node("a", (: 1, 3 :))
+
+  check_equal: LEMMA left_node = right_node
+  check_unequal: LEMMA left_node /= other_node
+END structural_equality

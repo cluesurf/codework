@@ -1,0 +1,7 @@
+sumEvenRange := (start: number, end: number, step: number): number ->
+  let total = 0
+  for value of [start..end] by step
+    total += value
+  total
+
+console.log sumEvenRange(2, 10, 2)

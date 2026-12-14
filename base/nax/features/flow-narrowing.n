@@ -1,0 +1,14 @@
+import fmt
+
+type text_or_num_t = string|int
+
+fn measure(text_or_num_t value): int {
+    if value is string {
+        return value.len()
+    }
+    return value as int
+}
+
+fn main() {
+    fmt.printf('%d %d\n', measure('ada'), measure(42))
+}

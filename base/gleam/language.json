@@ -22,7 +22,7 @@
   "buildCommand": [
     "sh",
     "-c",
-    "mkdir -p \"$2/project\" && cp -R \"$1/.\" \"$2/project/\" && cd \"$2/project\" && gleam build",
+    "mkdir -p \"$2/project/build\" && cp -R \"$1/.\" \"$2/project/\" && if [ -f /opt/toolchains/gleam/warmup-manifest.toml ] && [ ! -f \"$2/project/manifest.toml\" ]; then cp /opt/toolchains/gleam/warmup-manifest.toml \"$2/project/manifest.toml\"; fi && if [ -d /opt/toolchains/gleam/warmup-packages ] && [ ! -d \"$2/project/build/packages\" ]; then cp -R /opt/toolchains/gleam/warmup-packages \"$2/project/build/packages\"; fi && cd \"$2/project\" && gleam build",
     "sh",
     "{benchmarkDirectory}",
     "{buildDirectory}"
@@ -30,7 +30,7 @@
   "runCommand": [
     "sh",
     "-c",
-    "cd \"$1/project\" && exec gleam run --no-print-progress -m bench/runner -- \"$@\"",
+    "dir=\"$1\"; shift; cd \"$dir/project\" && exec gleam run --no-print-progress -m bench/runner -- \"$@\"",
     "sh",
     "{buildDirectory}"
   ],
@@ -46,7 +46,7 @@
       "buildCommand": [
         "sh",
         "-c",
-        "mkdir -p \"$2/project\" && cp -R \"$1/.\" \"$2/project/\" && cd \"$2/project\" && gleam build --target erlang",
+        "mkdir -p \"$2/project/build\" && cp -R \"$1/.\" \"$2/project/\" && if [ -f /opt/toolchains/gleam/warmup-manifest.toml ] && [ ! -f \"$2/project/manifest.toml\" ]; then cp /opt/toolchains/gleam/warmup-manifest.toml \"$2/project/manifest.toml\"; fi && if [ -d /opt/toolchains/gleam/warmup-packages ] && [ ! -d \"$2/project/build/packages\" ]; then cp -R /opt/toolchains/gleam/warmup-packages \"$2/project/build/packages\"; fi && cd \"$2/project\" && gleam build --target erlang",
         "sh",
         "{benchmarkDirectory}",
         "{buildDirectory}"
@@ -54,7 +54,7 @@
       "runCommand": [
         "sh",
         "-c",
-        "cd \"$1/project\" && exec gleam run --no-print-progress --target erlang -m bench/runner -- \"$@\"",
+        "dir=\"$1\"; shift; cd \"$dir/project\" && exec gleam run --no-print-progress --target erlang -m bench/runner -- \"$@\"",
         "sh",
         "{buildDirectory}"
       ],
@@ -75,7 +75,7 @@
       "buildCommand": [
         "sh",
         "-c",
-        "mkdir -p \"$2/project\" && cp -R \"$1/.\" \"$2/project/\" && cd \"$2/project\" && gleam build --target javascript",
+        "mkdir -p \"$2/project/build\" && cp -R \"$1/.\" \"$2/project/\" && if [ -f /opt/toolchains/gleam/warmup-manifest.toml ] && [ ! -f \"$2/project/manifest.toml\" ]; then cp /opt/toolchains/gleam/warmup-manifest.toml \"$2/project/manifest.toml\"; fi && if [ -d /opt/toolchains/gleam/warmup-packages ] && [ ! -d \"$2/project/build/packages\" ]; then cp -R /opt/toolchains/gleam/warmup-packages \"$2/project/build/packages\"; fi && cd \"$2/project\" && gleam build --target javascript",
         "sh",
         "{benchmarkDirectory}",
         "{buildDirectory}"
@@ -83,7 +83,7 @@
       "runCommand": [
         "sh",
         "-c",
-        "cd \"$1/project\" && exec gleam run --no-print-progress --target javascript -m bench/runner -- \"$@\"",
+        "dir=\"$1\"; shift; cd \"$dir/project\" && exec gleam run --no-print-progress --target javascript -m bench/runner -- \"$@\"",
         "sh",
         "{buildDirectory}"
       ],

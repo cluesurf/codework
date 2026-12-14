@@ -1,0 +1,9 @@
+import System.Console.*
+
+func inspectPrimes() -> (int, int, int) {
+    let primes: int[] = [2, 3, 5, 7, 11]
+    return (primes.Length, primes[0], primes[^1])
+}
+
+let (count, first, last) = inspectPrimes()
+WriteLine("(${count}, ${first}, ${last})")

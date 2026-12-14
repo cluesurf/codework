@@ -1,0 +1,14 @@
+using System.Console;
+
+module Program {
+  Main() : void {
+    def baseAmount = 10;
+    def next = baseAmount + 5;
+    // baseAmount = 20; // compile error: def bindings are immutable
+
+    mutable count = 0;
+    count += 1;
+    count += 1;
+    WriteLine($"base=$baseAmount, next=$next, count=$count");
+  }
+}

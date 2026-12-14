@@ -1,0 +1,9 @@
+using System.Console;
+
+module Program {
+  Main() : void {
+    def greeting = "Hello, \"world\"\n";
+    Write(greeting);
+    WriteLine($"length=$(greeting.Length)");
+  }
+}

@@ -1,0 +1,13 @@
+shadowing: THEORY
+BEGIN
+  parse_int(raw: string): int =
+    IF raw = "42" THEN 42 ELSE 0 ENDIF
+
+  final_value: int =
+    LET value: string = "42" IN
+      LET value: int = parse_int(value) IN
+        LET value: int = value * 2 IN
+          value
+
+  check_shadowing: LEMMA final_value = 84
+END shadowing

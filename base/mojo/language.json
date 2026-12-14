@@ -3,10 +3,18 @@
   "name": "Mojo",
   "category": "standard",
   "tags": ["multithreaded", "ownership", "aot", "standard_library"],
-  "entry": "main.mojo",
+  "entry": "test.mojo",
   "codeEntry": "code.mojo",
   "testEntry": "test.mojo",
   "versionCommand": ["mojo", "--version"],
-  "buildCommand": ["mojo", "build", "{source}", "-o", "{artifact}"],
+  "buildCommand": [
+    "sh",
+    "-c",
+    "mkdir -p \"$2/project\" && cp -R \"$1/.\" \"$2/project/\" && mojo build \"$2/project/test.mojo\" -o \"$3\"",
+    "sh",
+    "{benchmarkDirectory}",
+    "{buildDirectory}",
+    "{artifact}"
+  ],
   "runCommand": ["{artifact}"]
 }

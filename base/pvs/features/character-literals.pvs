@@ -1,0 +1,17 @@
+unicode_char: DATATYPE
+BEGIN
+  mk_uchar(code_point: below(1114112)): uchar?
+END unicode_char
+
+character_literals: THEORY
+BEGIN
+  IMPORTING unicode_char
+
+  % Prelude char represents a single byte character; code extracts its scalar value.
+  a_text: string = "A"
+  letter: char = a_text`seq(0)
+  omega: unicode_char = mk_uchar(937)
+
+  check_letter: LEMMA code(letter) = 65
+  check_omega: LEMMA code_point(omega) = 937
+END character_literals

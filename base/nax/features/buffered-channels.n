@@ -1,0 +1,15 @@
+import fmt
+
+fn send_and_drain_buffered(): [int] {
+    var ch = chan_new<int>(2)
+    ch.send(10)
+    ch.send(20)
+    var first = ch.recv()
+    var second = ch.recv()
+    return [first, second]
+}
+
+fn main() {
+    var drained = send_and_drain_buffered()
+    fmt.printf('[%d, %d]\n', drained[0], drained[1])
+}

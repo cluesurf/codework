@@ -1,0 +1,9 @@
+import System.Console.*
+
+func makeAdder(step: int) -> (int -> int) =>
+    (value: int) => value + step
+
+let addFive = makeAdder(5)
+
+WriteLine(addFive(7))
+WriteLine(makeAdder(10)(3))

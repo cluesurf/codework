@@ -1,0 +1,20 @@
+fixed_vec[T: TYPE, N: nat]: THEORY
+BEGIN
+  vec: TYPE = ARRAY[below(N) -> T]
+
+  len(v: vec): nat = N
+END fixed_vec
+
+const_generics_demo: THEORY
+BEGIN
+  IMPORTING fixed_vec[int, 3]
+
+  safe_head(n: posnat, v: ARRAY[below(n) -> int]): int = v(0)
+
+  sample: vec =
+    LAMBDA (i: below(3)):
+      COND i = 0 -> 1, i = 1 -> 2, i = 2 -> 3 ENDCOND
+
+  check_len: LEMMA len(sample) = 3
+  check_head: LEMMA safe_head(3, sample) = 1
+END const_generics_demo

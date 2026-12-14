@@ -1,0 +1,8 @@
+partial_application: THEORY
+BEGIN
+  format_tag(prefix: string)(text: string): string = prefix o text
+
+  info_log: [string -> string] = format_tag("[info] ")
+
+  check_log: LEMMA info_log("ready") = "[info] ready"
+END partial_application

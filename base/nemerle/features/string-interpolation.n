@@ -1,0 +1,11 @@
+using System.Console;
+
+module Program {
+  FormatStatus(name : string, unreadCount : int) : string {
+    $"Hello, $name ($unreadCount unread)"
+  }
+
+  Main() : void {
+    WriteLine(FormatStatus("Ada", 3));
+  }
+}

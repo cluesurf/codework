@@ -1,0 +1,18 @@
+namespace JsonParser {
+    public func Parse(input: string) -> string => "json_ok"
+}
+
+namespace TomlParser {
+    public func Parse(input: string) -> string => "toml_ok"
+}
+
+namespace Demo {
+    import System.Console.*
+    alias parseJson = JsonParser.Parse
+    alias parseToml = TomlParser.Parse
+
+    func Main() -> () {
+        WriteLine(parseJson("{}"))
+        WriteLine(parseToml("a = 1"))
+    }
+}

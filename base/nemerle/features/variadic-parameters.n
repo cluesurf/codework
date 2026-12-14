@@ -1,0 +1,16 @@
+using System.Console;
+
+module Program {
+  SumAll(params values : array[int]) : int {
+    mutable total = 0;
+    foreach (value in values) {
+      total += value;
+    }
+    total
+  }
+
+  Main() : void {
+    WriteLine(SumAll(1, 2, 3, 4));
+    WriteLine(SumAll());
+  }
+}

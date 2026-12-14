@@ -1,0 +1,13 @@
+unit_type: THEORY
+BEGIN
+  unit: TYPE = {tt}
+
+  record_ping: unit = tt
+
+  verify_unit: bool =
+    LET done: unit = record_ping IN
+      done = tt
+
+  check_verify: LEMMA verify_unit = TRUE
+  check_unique: THEOREM FORALL (u: unit): u = tt
+END unit_type

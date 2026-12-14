@@ -1,0 +1,9 @@
+% Workaround: transpile this theory to C via PVS2C (generate-c-file), then
+% compile the generated C source into a standalone native binary:
+%   cc -O2 native_compilation.c pvslib.c -o hello && ./hello
+native_compilation: THEORY
+BEGIN
+  greeting: string = "Hello, Ada!"
+
+  main: void = println(greeting)
+END native_compilation

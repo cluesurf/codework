@@ -1,0 +1,18 @@
+import System.Collections.Generic.*
+import System.Console.*
+
+func recordSign(number: int, entries: List<string>) -> () {
+    if number > 0 {
+        entries.Add("pos")
+    } else if number == 0 {
+        entries.Add("zero")
+    } else {
+        entries.Add("neg")
+    }
+}
+
+let entries = List<string>()
+recordSign(4, entries)
+recordSign(0, entries)
+recordSign(-9, entries)
+WriteLine(string.Join(", ", entries))

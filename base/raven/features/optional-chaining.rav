@@ -1,0 +1,11 @@
+import System.Console.*
+
+record class Profile(City: string?)
+record class User(Profile: Profile?)
+
+func cityOf(user: User?) -> string =>
+    user?.Profile?.City ?? "unknown"
+
+WriteLine(cityOf(User(Profile("Berkeley"))))
+WriteLine(cityOf(User(null)))
+WriteLine(cityOf(null))

@@ -1,0 +1,18 @@
+using System.Console;
+
+module Program {
+  HttpLabel(code : int) : string {
+    match (code) {
+      | 200 => "ok"
+      | 404 => "not_found"
+      | 500 => "server_error"
+      | _ => "other"
+    }
+  }
+
+  Main() : void {
+    WriteLine(HttpLabel(200));
+    WriteLine(HttpLabel(404));
+    WriteLine(HttpLabel(418));
+  }
+}

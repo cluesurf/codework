@@ -1,0 +1,8 @@
+import fmt
+
+// Cross-compile with built-in assembler and linkers (no external sysroot):
+// nax build --target linux_amd64 -o hello-linux main.n
+// nax build --target darwin_arm64 -o hello-macos main.n
+fn main() {
+    fmt.printf('Hello, Ada!\n')
+}

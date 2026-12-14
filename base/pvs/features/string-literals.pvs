@@ -1,0 +1,7 @@
+string_literals: THEORY
+BEGIN
+  greeting: string = "Hello, \"world\"\n"
+
+  check_length: LEMMA greeting`length = 15
+  check_trailing_lf: LEMMA code(greeting`seq(14)) = 10
+END string_literals

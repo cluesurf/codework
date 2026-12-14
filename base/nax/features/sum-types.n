@@ -1,0 +1,24 @@
+import fmt
+
+type circle_t = struct {
+    f64 radius
+}
+
+type rectangle_t = struct {
+    f64 width
+    f64 height
+}
+
+type shape_t = circle_t|rectangle_t
+
+fn area(shape_t shape): f64 {
+    if shape is circle_t {
+        return 3.141592653589793 * shape.radius * shape.radius
+    }
+    var rect = shape as rectangle_t
+    return rect.width * rect.height
+}
+
+fn main() {
+    fmt.printf('%.5f %.1f\n', area(circle_t{radius: 2.0}), area(rectangle_t{width: 3.0, height: 4.0}))
+}

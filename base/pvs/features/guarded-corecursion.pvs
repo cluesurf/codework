@@ -1,0 +1,24 @@
+stream: CODATATYPE
+BEGIN
+  scons(shead: int, stail: stream): scons?
+END stream
+
+guarded_corecursion: THEORY
+BEGIN
+  IMPORTING stream
+
+  % Coinductive invariant guards every step behind scons; an unguarded
+  % self-reference like bad = stail(bad) cannot satisfy productivity.
+  is_ones(s: stream): COINDUCTIVE bool =
+    shead(s) = 1 AND is_ones(stail(s))
+
+  ones: (is_ones)
+
+  take(n: nat, s: stream): RECURSIVE list[int] =
+    IF n = 0 THEN null
+    ELSE cons(shead(s), take(n - 1, stail(s)))
+    ENDIF
+  MEASURE n
+
+  check_ones: LEMMA take(3, ones) = (: 1, 1, 1 :)
+END guarded_corecursion

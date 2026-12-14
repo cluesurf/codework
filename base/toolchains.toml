@@ -231,8 +231,10 @@ choco = "golang"
 name = "Grain"
 family = "systems"
 probe = ["grain", "--version"]
+companions = ["wasmtime"]
 brew = "grain-lang/tap/grain"
 scoop = "grain"
+linux_installer = "grain"
 manual = "https://grain-lang.org/docs/getting_grain"
 
 [hare]
@@ -269,7 +271,8 @@ manual = "https://docs.inko-lang.org/manual/latest/getting-started/installation/
 name = "Mojo"
 family = "systems"
 probe = ["mojo", "--version"]
-manual = "Install via Pixi or Magic: https://docs.modular.com/mojo/manual/get-started/"
+linux_installer = "mojo"
+manual = "Install via pip (`pip install mojo`) or Pixi: https://docs.modular.com/mojo/manual/get-started/"
 
 [nasm]
 name = "NASM"
@@ -390,6 +393,16 @@ family = "systems"
 probe = ["valec", "--version"]
 manual = "https://vale.dev/download"
 
+[wasmtime]
+name = "Wasmtime"
+family = "systems"
+runtime = true
+probe = ["wasmtime", "--version"]
+brew = "wasmtime"
+scoop = "wasmtime"
+linux_installer = "wasmtime"
+manual = "https://wasmtime.dev/"
+
 [x86-64]
 name = "x86-64 Assembly (GCC)"
 family = "systems"
@@ -400,6 +413,14 @@ dnf = "gcc"
 pacman = "gcc"
 scoop = "gcc"
 choco = "mingw"
+
+[xgo]
+name = "XGo"
+family = "systems"
+probe = ["xgo", "version"]
+companions = ["go"]
+linux_installer = "xgo"
+manual = "https://github.com/goplus/xgo"
 
 [yasm]
 name = "YASM"
@@ -988,6 +1009,7 @@ family = "functional"
 probe = ["bqn", "-p", "•platform"]
 pacman = "cbqn"
 scoop = "cbqn"
+linux_installer = "bqn"
 manual = "https://github.com/dzaima/CBQN"
 
 [common-lisp]
@@ -1156,6 +1178,7 @@ name = "Uiua"
 family = "functional"
 probe = ["uiua", "--version"]
 cargo = "uiua"
+linux_installer = "uiua"
 
 [unison]
 name = "Unison"
@@ -2022,3 +2045,70 @@ name = "Zed"
 family = "functional"
 probe = ["zedc", "--version"]
 manual = "https://github.com/ZedPL/zedc"
+
+# ==============================================================================
+# emerging-2026
+# ==============================================================================
+
+[basedpl]
+name = "BasedPL"
+family = "emerging-2026"
+probe = ["bpl", "--version"]
+linux_installer = "basedpl"
+manual = "https://github.com/AnswerDotAI/basedpl"
+
+[c6]
+name = "C6"
+family = "emerging-2026"
+probe = ["c6c", "--version"]
+linux_installer = "c6"
+manual = "https://github.com/c6lang/c6"
+
+[vanta]
+name = "Vanta"
+family = "emerging-2026"
+probe = ["vanta", "--version"]
+linux_installer = "vanta"
+manual = "https://github.com/vantamaxx/vanta"
+
+[xu]
+name = "Xu"
+family = "emerging-2026"
+probe = ["xu", "--version"]
+linux_installer = "xu"
+manual = "https://github.com/xulang-org/xu"
+
+[whim]
+name = "Whim"
+family = "emerging-2026"
+probe = ["whim", "--version"]
+linux_installer = "whim"
+manual = "https://github.com/carthage-software/whim"
+
+[echolang]
+name = "Echo"
+family = "emerging-2026"
+probe = ["echoc", "--version"]
+linux_installer = "echolang"
+manual = "https://github.com/echolang/echo"
+
+[ant-lang]
+name = "Ant"
+family = "emerging-2026"
+probe = ["ant", "--version"]
+linux_installer = "ant-lang"
+manual = "https://github.com/ant-src/ant"
+
+[tov]
+name = "Tov"
+family = "emerging-2026"
+probe = ["tov", "--version"]
+linux_installer = "tov"
+manual = "https://github.com/richiemcilroy/Tov"
+
+[prism-lang]
+name = "Prism"
+family = "emerging-2026"
+probe = ["prism", "--version"]
+linux_installer = "prism-lang"
+manual = "https://github.com/sdiehl/prism"

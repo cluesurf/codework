@@ -1,0 +1,25 @@
+using System;
+using System.Console;
+
+module Program {
+  ParsePositive(text : string) : int {
+    def value = int.Parse(text);
+    when (value <= 0) {
+      throw ArgumentOutOfRangeException("text", "Expected a positive integer");
+    }
+    value
+  }
+
+  SafePositive(text : string) : int {
+    try {
+      ParsePositive(text)
+    } catch {
+      | _ is Exception => 0
+    }
+  }
+
+  Main() : void {
+    WriteLine(SafePositive("12"));
+    WriteLine(SafePositive("-4"));
+  }
+}

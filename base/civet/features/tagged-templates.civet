@@ -1,0 +1,13 @@
+escapeValue := (raw: unknown): string ->
+  String(raw).replaceAll("<", "&lt;").replaceAll(">", "&gt;")
+
+escapeHtml := (parts: TemplateStringsArray, ...values: unknown[]): string ->
+  let output = ""
+  for part, index of parts
+    output += part
+    if index < values.length
+      output += escapeValue(values[index])
+  output
+
+rendered := escapeHtml`<p>${"<script>"}</p>`
+console.log rendered

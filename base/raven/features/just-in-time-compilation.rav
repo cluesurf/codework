@@ -1,0 +1,14 @@
+// The .NET RyuJIT compiler tiers hot loops into native machine code at runtime.
+import System.Console.*
+import System.Runtime.CompilerServices.*
+
+func sumStep(limit: int) -> long {
+    var total: long = 0L
+    for value in 1..=limit {
+        total += value
+    }
+    return total
+}
+
+WriteLine(sumStep(100_000))
+WriteLine("jit=${RuntimeFeature.IsDynamicCodeCompiled}")

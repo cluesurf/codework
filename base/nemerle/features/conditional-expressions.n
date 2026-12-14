@@ -1,0 +1,17 @@
+using System.Console;
+
+module Program {
+  Classify(temperature : int) : string {
+    def tier =
+      if (temperature >= 30) "hot"
+      else if (temperature >= 15) "mild"
+      else "cold";
+    tier
+  }
+
+  Main() : void {
+    WriteLine(Classify(32));
+    WriteLine(Classify(20));
+    WriteLine(Classify(5));
+  }
+}

@@ -1,0 +1,22 @@
+namespace Stats {
+    public func Min(first: int, second: int) -> int =>
+        if first < second { first } else { second }
+
+    public func Max(first: int, second: int) -> int =>
+        if first > second { first } else { second }
+
+    public func Abs(value: int) -> int =>
+        if value < 0 { -value } else { value }
+}
+
+namespace Demo {
+    import System.Console.*
+    import Stats.Min
+    import Stats.Max
+
+    func Main() -> () {
+        WriteLine(Min(3, 7))
+        WriteLine(Max(3, 7))
+        // Abs(-3) // Compile error: 'Abs' is not imported into scope
+    }
+}

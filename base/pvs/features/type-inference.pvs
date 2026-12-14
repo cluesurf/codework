@@ -1,0 +1,24 @@
+type_inference: THEORY
+BEGIN
+  double_all(xs: list[int]): RECURSIVE list[int] =
+    CASES xs OF
+      null: null,
+      cons(h, t): cons(h * 2, double_all(t))
+    ENDCASES
+  MEASURE length(xs)
+
+  sum_ints(xs: list[int]): RECURSIVE int =
+    CASES xs OF
+      null: 0,
+      cons(h, t): h + sum_ints(t)
+    ENDCASES
+  MEASURE length(xs)
+
+  total: int =
+    LET nums = (: 1, 2, 3 :),
+        doubled = double_all(nums),
+        acc = sum_ints(doubled)
+    IN acc
+
+  check_total: LEMMA total = 12
+END type_inference

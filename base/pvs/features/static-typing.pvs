@@ -1,0 +1,7 @@
+static_typing: THEORY
+BEGIN
+  line_total(unit_price, quantity: int): int = unit_price * quantity
+
+  % Typechecking verifies signatures statically and rejects non-int arguments.
+  check_total: LEMMA line_total(15, 3) = 45
+END static_typing

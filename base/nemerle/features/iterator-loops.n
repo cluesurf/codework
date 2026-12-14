@@ -1,0 +1,16 @@
+using System.Console;
+
+module Program {
+  TotalChars(words : list[string]) : int {
+    mutable total = 0;
+    foreach (word in words) {
+      total += word.Length;
+    }
+    total
+  }
+
+  Main() : void {
+    WriteLine(TotalChars(["ant", "bear", "cat"]));
+    WriteLine(TotalChars([]));
+  }
+}

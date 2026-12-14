@@ -1,0 +1,14 @@
+import fmt
+
+type id_t = int|string
+
+fn format_id(id_t id): string {
+    if id is int {
+        return fmt.sprintf('#%d', id)
+    }
+    return fmt.sprintf('@%s', id as string)
+}
+
+fn main() {
+    fmt.printf('%s %s\n', format_id(42), format_id('ada'))
+}

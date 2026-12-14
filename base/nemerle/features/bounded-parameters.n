@@ -1,0 +1,19 @@
+using System;
+using System.Console;
+
+public struct Token {
+}
+
+module Program {
+  Largest[T](first : T, second : T) : T
+    where T : IComparable[T]
+  {
+    if (first.CompareTo(second) >= 0) first else second
+  }
+
+  Main() : void {
+    WriteLine(Largest(7, 12));
+    WriteLine(Largest("apple", "pear"));
+    // Largest(Token(), Token()); // compile error: Token does not implement IComparable[Token]
+  }
+}

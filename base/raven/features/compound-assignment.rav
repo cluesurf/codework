@@ -1,0 +1,19 @@
+import System.Console.*
+
+func bumpSlot(counts: int[], getIndex: () -> int) -> () {
+    counts[getIndex()] += 5
+}
+
+func runDemo() -> () {
+    var callCounter = 0
+    let counts: int[] = [10, 20]
+    let selectIndex = () => {
+        callCounter += 1
+        1
+    }
+
+    bumpSlot(counts, selectIndex)
+    WriteLine("[${counts[0]}, ${counts[1]}], calls=${callCounter}")
+}
+
+runDemo()

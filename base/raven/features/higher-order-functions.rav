@@ -1,0 +1,7 @@
+import System.Console.*
+
+func applyTwice(transform: int -> int, value: int) -> int =>
+    transform(transform(value))
+
+WriteLine(applyTwice(x => x + 3, 4))
+WriteLine(applyTwice(x => x * 2, 3))

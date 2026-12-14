@@ -1,0 +1,13 @@
+let probeCount = 0
+
+safeDivides := (divisor: number, dividend: number): boolean ->
+  divisor !== 0 && dividend % divisor === 0
+
+probeSideEffect := (): boolean ->
+  probeCount += 1
+  true
+
+divisible := safeDivides 0, 10
+shortCircuited := true || probeSideEffect()
+
+console.log divisible, shortCircuited, probeCount

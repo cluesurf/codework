@@ -1,0 +1,21 @@
+import System.*
+import System.Console.*
+
+class Node(val Value: string, var Next: Node? = null)
+
+func createOrphanCycle() -> WeakReference<Node> {
+    let orphanA = Node("a")
+    let orphanB = Node("b", orphanA)
+    orphanA.Next = orphanB
+    return WeakReference<Node>(orphanA)
+}
+
+let head = Node("head", Node("middle", Node("tail")))
+let weakOrphan = createOrphanCycle()
+
+GC.Collect()
+GC.WaitForPendingFinalizers()
+
+var survivor: Node? = null
+let orphanAlive = weakOrphan.TryGetTarget(out survivor)
+WriteLine("tail=${head.Next?.Next?.Value}, orphanAlive=${orphanAlive}")

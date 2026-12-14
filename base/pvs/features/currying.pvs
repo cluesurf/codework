@@ -1,0 +1,9 @@
+currying: THEORY
+BEGIN
+  multiply(a: int)(b: int): int = a * b
+
+  double_val: [int -> int] = multiply(2)
+
+  check_double: LEMMA double_val(9) = 18
+  check_curried: LEMMA multiply(2)(9) = 18
+END currying

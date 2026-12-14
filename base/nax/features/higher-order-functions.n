@@ -1,0 +1,11 @@
+import fmt
+
+fn apply_twice(fn(int): int func, int value): int {
+    return func(func(value))
+}
+
+fn main() {
+    var a = apply_twice(fn(int x): int { return x + 3 }, 4)
+    var b = apply_twice(fn(int x): int { return x * 2 }, 3)
+    fmt.printf('%d %d\n', a, b)
+}

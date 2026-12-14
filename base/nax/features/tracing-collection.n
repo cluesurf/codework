@@ -1,0 +1,24 @@
+import fmt
+import runtime
+
+type node_t = struct {
+    string value
+    ptr<node_t>? next
+}
+
+fn make_orphan_cycle() {
+    var orphan_a = new node_t(value = 'orphanA', next = null)
+    var orphan_b = new node_t(value = 'orphanB', next = orphan_a)
+    orphan_a.next = orphan_b
+}
+
+fn main() {
+    var tail = new node_t(value = 'tail', next = null)
+    var middle = new node_t(value = 'middle', next = tail)
+    var head = new node_t(value = 'head', next = middle)
+    make_orphan_cycle()
+    runtime.gc()
+    var mid = head.next as ptr<node_t>
+    var end = mid.next as ptr<node_t>
+    fmt.printf('survived=%s\n', end.value)
+}

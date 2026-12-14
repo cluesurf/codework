@@ -1,0 +1,12 @@
+findNick := (id: number): string | null ->
+  if id === 1 then "ada" else null
+
+nickLength := (id: number): number ->
+  nickname := findNick id
+  if nickname === null
+    0
+  else
+    nickname.length
+
+console.log nickLength(1)
+console.log nickLength(9)

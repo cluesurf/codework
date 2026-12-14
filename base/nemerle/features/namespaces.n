@@ -1,0 +1,25 @@
+using System.Console;
+
+namespace Csv {
+  public module Formatter {
+    public Format(values : list[string]) : string {
+      string.Join(",", values)
+    }
+  }
+}
+
+namespace Tsv {
+  public module Formatter {
+    public Format(values : list[string]) : string {
+      string.Join("\t", values)
+    }
+  }
+}
+
+module Program {
+  Main() : void {
+    def columns = ["a", "b"];
+    WriteLine(Csv.Formatter.Format(columns));
+    WriteLine(Tsv.Formatter.Format(columns));
+  }
+}

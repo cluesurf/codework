@@ -1,0 +1,15 @@
+type ReadOnly<T> = {
+  readonly [Key in keyof T]: T[Key]
+}
+
+interface Endpoint
+  host: string
+  port: number
+
+const endpoint: ReadOnly<Endpoint> = {
+  host: "localhost"
+  port: 8080
+}
+
+// endpoint.port = 9090 -> compile-time readonly error
+console.log `${endpoint.host}:${endpoint.port}`

@@ -1,0 +1,12 @@
+record_update: THEORY
+BEGIN
+  profile: TYPE = [# name: string, role: string, active: bool #]
+
+  original: profile = (# name := "Ada", role := "member", active := TRUE #)
+  promoted: profile = original WITH [role := "admin"]
+
+  check_promoted: LEMMA
+    promoted = (# name := "Ada", role := "admin", active := TRUE #)
+
+  check_original_unchanged: LEMMA original`role = "member"
+END record_update

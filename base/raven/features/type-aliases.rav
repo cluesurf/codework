@@ -1,0 +1,9 @@
+import System.*
+import System.Console.*
+
+alias Point2D = (double, double)
+
+func manhattan(point: Point2D) -> double =>
+    Math.Abs(point.Item1) + Math.Abs(point.Item2)
+
+WriteLine(manhattan((3.0, 4.0)))

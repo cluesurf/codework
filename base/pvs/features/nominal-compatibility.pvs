@@ -1,0 +1,28 @@
+account: DATATYPE
+BEGIN
+  mk_account(acct_id: nat): account?
+END account
+
+customer: DATATYPE
+BEGIN
+  mk_customer(cust_id: nat): customer?
+END customer
+
+nominal_compatibility: THEORY
+BEGIN
+  IMPORTING account, customer
+
+  digit_char(d: below(10)): string =
+    (# length := 1, seq := LAMBDA (i: below(1)): char(48 + d) #)
+
+  nat_str(n: nat): RECURSIVE string =
+    IF n < 10 THEN digit_char(n)
+    ELSE nat_str(floor(n / 10)) o digit_char(mod(n, 10))
+    ENDIF
+  MEASURE n
+
+  close_account(a: account): string = "closed-" o nat_str(acct_id(a))
+
+  check_account: LEMMA close_account(mk_account(1)) = "closed-1"
+  % close_account(mk_customer(1)) is rejected: account and customer are nominal types.
+END nominal_compatibility

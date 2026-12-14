@@ -1,0 +1,9 @@
+// Compile to portable CIL bytecode (.exe/.dll) and run on the CLR or Mono VM:
+// ncc bytecode-virtual-machine.n -out:hello.exe && mono hello.exe
+using System.Console;
+
+module Program {
+  Main() : void {
+    WriteLine("Hello, Ada!");
+  }
+}

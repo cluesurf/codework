@@ -1,0 +1,15 @@
+import System.Console.*
+
+// Raven permits trailing commas in collection literals and enum declarations
+// (parameter and argument lists omit trailing commas).
+let colors: string[] = [
+    "red",
+    "green",
+    "blue",
+]
+
+func joinTwo(first: string, second: string) -> string =>
+    "${first}-${second}"
+
+WriteLine(colors.Length)
+WriteLine(joinTwo(colors[0], colors[2]))

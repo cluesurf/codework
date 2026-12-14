@@ -1,0 +1,11 @@
+import fmt
+
+fn main() {
+    [int; 4] values = [10, 20, 30, 40]
+    rawptr<int> base_ptr = &values[0]
+    var stride = @sizeof(int) as anyptr
+    var ptr_two = ((base_ptr as anyptr) + (2 as anyptr) * stride) as rawptr<int>
+    var ptr_three = ((base_ptr as anyptr) + (3 as anyptr) * stride) as rawptr<int>
+    var diff = ((ptr_three as anyptr) - (base_ptr as anyptr)) / stride
+    fmt.printf('at_two=%d diff=%d\n', *ptr_two, diff as int)
+}

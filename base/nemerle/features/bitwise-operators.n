@@ -1,0 +1,13 @@
+using System.Console;
+
+module Program {
+  Main() : void {
+    def maskA = 0b1100;
+    def maskB = 0b1010;
+    def bitAnd = maskA & maskB;
+    def bitOr = maskA | maskB;
+    def bitXor = maskA ^ maskB;
+    def maskedNot = (~maskA) & 0b1111;
+    WriteLine($"and=$bitAnd, or=$bitOr, xor=$bitXor, not=$maskedNot");
+  }
+}

@@ -1,0 +1,15 @@
+using Nemerle;
+using Nemerle.Compiler;
+using Nemerle.Compiler.Parsetree;
+
+// Quasiquotation keeps '*' and 'x' literal while injecting scale = 3.
+macro ScaleByThree() {
+  def scale = 3;
+  def form : PExpr = <[ $(scale : int) * x ]>;
+  Message.Hint($"quoted AST: $form");
+  form
+}
+
+// Consumer usage:
+// def x = 5;
+// ScaleByThree() // expands to (3 * x) and evaluates to 15

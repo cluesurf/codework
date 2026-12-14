@@ -1,0 +1,11 @@
+% Generate typeset LaTeX or HTML API reference directly with PVS:
+%   M-x html-pvs-file  or  M-x latex-theory  (pvs-latex)
+built_in_documentation_generator: THEORY
+BEGIN
+  % @summary Compute the tax-inclusive total for a price at a fractional rate.
+  % @param price Non-negative base price before tax.
+  % @param rate Non-negative fractional tax rate (for example 0.08).
+  add_tax(price, rate: nonneg_real): nonneg_real = price * (1 + rate)
+
+  check_tax: LEMMA add_tax(100, 0.08) = 108
+END built_in_documentation_generator

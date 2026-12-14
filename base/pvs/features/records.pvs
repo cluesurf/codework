@@ -1,0 +1,20 @@
+records: THEORY
+BEGIN
+  book: TYPE = [# title: string, pages: nat #]
+
+  digit_char(d: below(10)): string =
+    (# length := 1, seq := LAMBDA (i: below(1)): char(48 + d) #)
+
+  nat_str(n: nat): RECURSIVE string =
+    IF n < 10 THEN digit_char(n)
+    ELSE nat_str(floor(n / 10)) o digit_char(mod(n, 10))
+    ENDIF
+  MEASURE n
+
+  summary(b: book): string =
+    b`title o " (" o nat_str(b`pages) o " pages)"
+
+  sicp: book = (# title := "SICP", pages := 657 #)
+
+  check_summary: LEMMA summary(sicp) = "SICP (657 pages)"
+END records

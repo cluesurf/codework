@@ -1,0 +1,13 @@
+ranges: THEORY
+BEGIN
+  stepped_range(lo, hi: int, step: posnat): set[subrange(lo, hi)] =
+    {k: subrange(lo, hi) | mod(k - lo, step) = 0}
+
+  sum_even_range(current, stop: int, step: posnat): RECURSIVE int =
+    IF current > stop THEN 0
+    ELSE current + sum_even_range(current + step, stop, step)
+    ENDIF
+  MEASURE IF current <= stop THEN stop - current + 1 ELSE 0 ENDIF
+
+  check_sum: LEMMA sum_even_range(2, 10, 2) = 30
+END ranges

@@ -1,0 +1,18 @@
+import fmt
+
+pub type color_t = struct {
+    u8 red
+    u8 green
+    u8 blue
+}
+
+#linkid luminance
+pub fn luminance(color_t color): u8 {
+    var sum = (color.red as u16) + (color.green as u16) + (color.blue as u16)
+    return (sum / 3) as u8
+}
+
+fn main() {
+    var gray = color_t{red: 128, green: 128, blue: 128}
+    fmt.printf('%d\n', luminance(gray))
+}

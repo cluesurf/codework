@@ -7,5 +7,7 @@ func secondValue[A any, B any](pair (A, B)) B {
 	return kept
 }
 
-println secondValue((10, 42))
-println secondValue(("skip", "keep"))
+firstPair := (10, 42)
+secondPair := ("skip", "keep")
+println secondValue(firstPair)
+println secondValue(secondPair)

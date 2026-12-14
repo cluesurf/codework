@@ -1,0 +1,24 @@
+using System.Console;
+
+public enum TrafficLight {
+  | Red
+  | Yellow
+  | Green
+}
+
+module Program {
+  NextLight(light : TrafficLight) : TrafficLight {
+    match (light) {
+      | TrafficLight.Red => TrafficLight.Green
+      | TrafficLight.Green => TrafficLight.Yellow
+      | TrafficLight.Yellow => TrafficLight.Red
+      | _ => TrafficLight.Red
+    }
+  }
+
+  Main() : void {
+    WriteLine(NextLight(TrafficLight.Red));
+    WriteLine(NextLight(TrafficLight.Green));
+    WriteLine(NextLight(TrafficLight.Yellow));
+  }
+}

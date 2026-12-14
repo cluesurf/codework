@@ -3,10 +3,18 @@
   "name": "Futhark",
   "category": "standard",
   "tags": ["functional", "data_parallel", "aot", "standard_library"],
-  "entry": "main.fut",
+  "entry": "test.fut",
   "codeEntry": "code.fut",
   "testEntry": "test.fut",
   "versionCommand": ["futhark", "--version"],
-  "buildCommand": ["futhark", "c", "-o", "{artifact}", "{source}"],
+  "buildCommand": [
+    "sh",
+    "-c",
+    "mkdir -p \"$2/project\" && cp -R \"$1/.\" \"$2/project/\" && futhark c -o \"$3\" \"$2/project/test.fut\"",
+    "sh",
+    "{benchmarkDirectory}",
+    "{buildDirectory}",
+    "{artifact}"
+  ],
   "runCommand": ["{artifact}"]
 }

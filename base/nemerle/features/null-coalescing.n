@@ -1,0 +1,13 @@
+using System.Console;
+
+module Program {
+  ResolveTimeout(timeout : int?) : int {
+    timeout ?? 30
+  }
+
+  Main() : void {
+    WriteLine(ResolveTimeout(null));
+    WriteLine(ResolveTimeout(0));
+    WriteLine(ResolveTimeout(10));
+  }
+}

@@ -1,0 +1,17 @@
+import fmt
+
+fn safe_call(bool trigger_panic): string {
+    try {
+        if trigger_panic {
+            panic('boom')
+        }
+        return 'ok'
+    } catch e {
+        return fmt.sprintf('recovered: %s', e.msg())
+    }
+}
+
+fn main() {
+    fmt.printf('%s\n', safe_call(false))
+    fmt.printf('%s\n', safe_call(true))
+}

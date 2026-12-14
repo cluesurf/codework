@@ -1,0 +1,23 @@
+using System.Console;
+using Nemerle.Utility;
+
+[Record]
+public class Vec2 {
+  [Accessor] x : int;
+  [Accessor] y : int;
+
+  public static @+(left : Vec2, right : Vec2) : Vec2 {
+    Vec2(left.X + right.X, left.Y + right.Y)
+  }
+
+  public override ToString() : string {
+    $"Vec2($X, $Y)"
+  }
+}
+
+module Program {
+  Main() : void {
+    def sum = Vec2(1, 2) + Vec2(3, 4);
+    WriteLine(sum);
+  }
+}

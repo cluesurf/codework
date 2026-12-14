@@ -1,0 +1,12 @@
+import System.Console.*
+
+func circleArea(radius: double) -> double =>
+    3.141592653589793 * radius * radius
+
+let infinity = 1.0 / 0.0
+let indeterminate = 0.0 / 0.0
+
+WriteLine(circleArea(2.5))
+WriteLine(double.IsInfinity(infinity))
+WriteLine(double.IsNaN(indeterminate))
+WriteLine(indeterminate != indeterminate)

@@ -1,0 +1,7 @@
+import System.Console.*
+
+func greet(name: string, punctuation: string = "!") -> string =>
+    "Hello, ${name}${punctuation}"
+
+WriteLine(greet("Ada"))
+WriteLine(greet("Ada", "?"))

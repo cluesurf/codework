@@ -1,0 +1,17 @@
+using System.Console;
+
+module Program {
+  BlockScopeDemo() : int * int {
+    def total = 10;
+    def innerTotal = {
+      def total = 25;
+      total
+    };
+    (innerTotal, total)
+  }
+
+  Main() : void {
+    def (innerTotal, outerTotal) = BlockScopeDemo();
+    WriteLine($"($innerTotal, $outerTotal)");
+  }
+}

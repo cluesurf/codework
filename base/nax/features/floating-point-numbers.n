@@ -1,0 +1,14 @@
+import fmt
+
+fn circle_area(f64 radius): f64 {
+    return 3.141592653589793 * radius * radius
+}
+
+fn main() {
+    var area = circle_area(2.5)
+    var zero = 0.0
+    var inf = 1.0 / zero
+    var nan_val = zero / zero
+    var is_nan = nan_val != nan_val
+    fmt.printf('%.15f inf=%v is_nan=%v\n', area, inf, is_nan)
+}

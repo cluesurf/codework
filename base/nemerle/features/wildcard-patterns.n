@@ -1,0 +1,14 @@
+using System.Console;
+
+module Program {
+  Middle[First, Second, Third](triple : First * Second * Third) : Second {
+    match (triple) {
+      | (_, second, _) => second
+    }
+  }
+
+  Main() : void {
+    WriteLine(Middle((1, 42, 9)));
+    WriteLine(Middle(("a", "b", "c")));
+  }
+}

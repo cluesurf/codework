@@ -1,0 +1,9 @@
+import System.Console.*
+
+func middle<TFirst, TSecond, TThird>(triple: (TFirst, TSecond, TThird)) -> TSecond =>
+    match triple {
+        (_, let second, _) => second
+    }
+
+WriteLine(middle((1, 42, 9)))
+WriteLine(middle(("a", "b", "c")))

@@ -1,0 +1,17 @@
+step_sig: THEORY
+BEGIN
+  delta: int
+END step_sig
+
+make_counter[S: THEORY step_sig]: THEORY
+BEGIN
+  increment(n: int): int = n + S.delta
+END make_counter
+
+module_functors: THEORY
+BEGIN
+  step_five: THEORY = step_sig {{ delta := 5 }}
+  counter_by_five: THEORY = make_counter[step_five]
+
+  check_increment: LEMMA counter_by_five.increment(10) = 15
+END module_functors

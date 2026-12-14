@@ -1,0 +1,15 @@
+import fmt
+
+type book_t = struct {
+    string title
+    int pages
+}
+
+fn format_book(book_t book): string {
+    return fmt.sprintf('%s (%d pages)', book.title, book.pages)
+}
+
+fn main() {
+    var sicp = book_t{title: 'SICP', pages: 657}
+    fmt.printf('%s\n', format_book(sicp))
+}

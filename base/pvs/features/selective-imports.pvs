@@ -1,0 +1,17 @@
+stats: THEORY
+BEGIN
+  EXPORTING stat_min, stat_max
+
+  stat_min(a, b: int): int = IF a <= b THEN a ELSE b ENDIF
+  stat_max(a, b: int): int = IF a >= b THEN a ELSE b ENDIF
+  stat_abs(x: int): nat = IF x < 0 THEN -x ELSE x ENDIF
+END stats
+
+selective_imports: THEORY
+BEGIN
+  IMPORTING stats
+
+  check_min: LEMMA stat_min(3, 7) = 3
+  check_max: LEMMA stat_max(3, 7) = 7
+  % stat_abs(-3) is rejected: omitted from stats's EXPORTING clause.
+END selective_imports

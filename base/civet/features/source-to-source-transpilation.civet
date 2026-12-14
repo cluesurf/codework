@@ -1,0 +1,6 @@
+// Transpile to TypeScript: civet -c source-to-source-transpilation.civet -o greet.ts
+// Or emit JavaScript directly: civet --js -c source-to-source-transpilation.civet -o greet.mjs
+export function greet(name: string): string
+  `Hello, ${name}!`
+
+console.log greet("Ada")

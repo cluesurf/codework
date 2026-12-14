@@ -1,0 +1,18 @@
+using System;
+using System.Console;
+
+module Program {
+  StringLengthOrMinusOne(value : object) : int {
+    try {
+      def text = value :> string;
+      text.Length
+    } catch {
+      | _ is InvalidCastException => -1
+    }
+  }
+
+  Main() : void {
+    WriteLine(StringLengthOrMinusOne("hello"));
+    WriteLine(StringLengthOrMinusOne(42));
+  }
+}

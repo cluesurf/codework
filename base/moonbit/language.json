@@ -3,35 +3,77 @@
   "name": "MoonBit",
   "category": "standard",
   "tags": ["garbage_collected", "standard_library"],
-  "entry": "main.mbt",
+  "entry": "test.mbt",
   "codeEntry": "code.mbt",
   "testEntry": "test.mbt",
+  "extraFiles": ["moon.mod", "moon.pkg"],
   "versionCommand": ["moon", "version"],
-  "runCommand": ["moon", "run", "{source}"],
+  "buildCommand": [
+    "sh",
+    "-c",
+    "mkdir -p \"$2/project\" && cp -R \"$1/.\" \"$2/project/\" && cd \"$2/project\" && moon build --target native --release && bin=\"$(find _build/native/release/build target/native/release/build -maxdepth 3 -type f -perm -111 ! -name '*.so' ! -name '*.dylib' 2>/dev/null | head -n 1)\" && test -n \"$bin\" && cp \"$bin\" \"$3\" && chmod +x \"$3\"",
+    "sh",
+    "{benchmarkDirectory}",
+    "{buildDirectory}",
+    "{artifact}"
+  ],
+  "runCommand": ["{artifact}"],
   "defaultConfiguration": "native",
   "configurations": [
     {
       "slug": "native",
       "label": "Native",
       "versionCommand": ["moon", "version"],
-      "buildCommand": ["moon", "build", "--target", "native", "--release"],
-      "runCommand": ["moon", "run", "--target", "native", "--release", "{source}"],
+      "buildCommand": [
+        "sh",
+        "-c",
+        "mkdir -p \"$2/project\" && cp -R \"$1/.\" \"$2/project/\" && cd \"$2/project\" && moon build --target native --release && bin=\"$(find _build/native/release/build target/native/release/build -maxdepth 3 -type f -perm -111 ! -name '*.so' ! -name '*.dylib' 2>/dev/null | head -n 1)\" && test -n \"$bin\" && cp \"$bin\" \"$3\" && chmod +x \"$3\"",
+        "sh",
+        "{benchmarkDirectory}",
+        "{buildDirectory}",
+        "{artifact}"
+      ],
+      "runCommand": ["{artifact}"],
       "tags": ["compiled", "native", "aot", "garbage_collected"]
     },
     {
       "slug": "wasm",
       "label": "WebAssembly (wasm-gc)",
+      "artifactFile": "program.wasm",
       "versionCommand": ["moon", "version"],
-      "buildCommand": ["moon", "build", "--target", "wasm-gc", "--release"],
-      "runCommand": ["moon", "run", "--target", "wasm-gc", "--release", "{source}"],
+      "buildCommand": [
+        "sh",
+        "-c",
+        "mkdir -p \"$2/project\" && cp -R \"$1/.\" \"$2/project/\" && cd \"$2/project\" && moon build --target wasm-gc --release && wasm=\"$(find _build/wasm-gc/release/build target/wasm-gc/release/build -maxdepth 3 -type f -name '*.wasm' 2>/dev/null | head -n 1)\" && test -n \"$wasm\" && cp \"$wasm\" \"$3\"",
+        "sh",
+        "{benchmarkDirectory}",
+        "{buildDirectory}",
+        "{artifact}"
+      ],
+      "runCommand": [
+        "sh",
+        "-c",
+        "project=\"$1/project\"; shift; cd \"$project\" && exec moon run --target wasm-gc --release . -- \"$@\"",
+        "sh",
+        "{buildDirectory}"
+      ],
       "tags": ["compiled", "wasm", "garbage_collected"]
     },
     {
       "slug": "javascript",
       "label": "JavaScript",
+      "artifactFile": "program.js",
       "versionCommand": ["moon", "version"],
-      "buildCommand": ["moon", "build", "--target", "js", "--release"],
-      "runCommand": ["moon", "run", "--target", "js", "--release", "{source}"],
+      "buildCommand": [
+        "sh",
+        "-c",
+        "mkdir -p \"$2/project\" && cp -R \"$1/.\" \"$2/project/\" && cd \"$2/project\" && moon build --target js --release && js=\"$(find _build/js/release/build target/js/release/build -maxdepth 3 -type f -name '*.js' 2>/dev/null | head -n 1)\" && test -n \"$js\" && cp \"$js\" \"$3\"",
+        "sh",
+        "{benchmarkDirectory}",
+        "{buildDirectory}",
+        "{artifact}"
+      ],
+      "runCommand": ["node", "{artifact}"],
       "tags": ["transpiled", "javascript", "jit"]
     }
   ]

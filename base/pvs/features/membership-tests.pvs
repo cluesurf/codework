@@ -1,0 +1,10 @@
+membership_tests: THEORY
+BEGIN
+  allowed_roles: finite_set[string] =
+    {r: string | r = "admin" OR r = "editor" OR r = "viewer"}
+
+  is_allowed_role(role: string): bool = member(role, allowed_roles)
+
+  check_editor: LEMMA is_allowed_role("editor") = TRUE
+  check_guest: LEMMA is_allowed_role("guest") = FALSE
+END membership_tests

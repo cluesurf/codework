@@ -1,0 +1,11 @@
+base := 10
+
+addBase := (value: number): number ->
+  value + base
+
+runWithShadow := (): number ->
+  base := 100
+  void base
+  addBase 5
+
+console.log runWithShadow()

@@ -1,0 +1,11 @@
+import fmt
+
+fn inspect_primes(): (int, int, int) {
+    var primes = [2, 3, 5, 7, 11]
+    return (primes.len(), primes[0], primes[primes.len() - 1])
+}
+
+fn main() {
+    var (count, first, last) = inspect_primes()
+    fmt.printf('(%d, %d, %d)\n', count, first, last)
+}

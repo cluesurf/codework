@@ -1,0 +1,16 @@
+import fmt
+
+fn bump_slot([int] counts, fn(): int get_index) {
+    counts[get_index()] += 5
+}
+
+fn main() {
+    var counts = [10, 20]
+    var call_counter = 0
+    var get_index = fn(): int {
+        call_counter += 1
+        return 1
+    }
+    bump_slot(counts, get_index)
+    fmt.printf('[%d, %d] calls=%d\n', counts[0], counts[1], call_counter)
+}

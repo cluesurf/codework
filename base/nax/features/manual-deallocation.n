@@ -1,0 +1,17 @@
+import fmt
+import libc
+
+fn main() {
+    var elem_size = @sizeof(i64) as u64
+    rawptr<i64> buf = libc.malloc(4 * elem_size) as rawptr<i64>
+    var seed = [5, 10, 15, 20]
+    i64 total = 0
+    for int i = 0; i < 4; i += 1 {
+        var slot = ((buf as anyptr) + ((i as u64) * elem_size) as anyptr) as rawptr<i64>
+        *slot = seed[i] as i64
+        total += *slot
+    }
+    libc.free(buf as anyptr)
+    buf = null
+    fmt.printf('sum=%d freed=%v\n', total, buf == null)
+}

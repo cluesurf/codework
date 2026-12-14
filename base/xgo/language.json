@@ -11,16 +11,21 @@
   "entry": "test.xgo",
   "codeEntry": "code.xgo",
   "testEntry": "test.xgo",
+  "extraFiles": [
+    "go.mod"
+  ],
   "versionCommand": [
     "xgo",
     "version"
   ],
   "buildCommand": [
-    "xgo",
-    "build",
-    "-o",
-    "{artifact}",
-    "{benchmarkDirectory}"
+    "sh",
+    "-c",
+    "mkdir -p \"$2/project\" && cp -R \"$1/.\" \"$2/project/\" && cd \"$2/project\" && xgo build -o \"$3\" .",
+    "sh",
+    "{benchmarkDirectory}",
+    "{buildDirectory}",
+    "{artifact}"
   ],
   "runCommand": [
     "{artifact}"

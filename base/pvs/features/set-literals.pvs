@@ -1,0 +1,9 @@
+set_literals: THEORY
+BEGIN
+  tags: finite_set[string] =
+    {t: string | t = "red" OR t = "blue" OR t = "red" OR t = "green"}
+
+  unique_tag_count: nat = card(tags)
+
+  check_count: LEMMA unique_tag_count = 3
+END set_literals

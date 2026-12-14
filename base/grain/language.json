@@ -8,6 +8,14 @@
   "testEntry": "test.gr",
   "artifactFile": "program.wasm",
   "versionCommand": ["grain", "--version"],
-  "buildCommand": ["grain", "compile", "--release", "-I", "{benchmarkDirectory}", "-o", "{artifact}", "{source}"],
+  "buildCommand": [
+    "sh",
+    "-c",
+    "mkdir -p \"$2/project\" && cp -R \"$1/.\" \"$2/project/\" && grain compile --release -I \"$2/project\" -o \"$3\" \"$2/project/test.gr\"",
+    "sh",
+    "{benchmarkDirectory}",
+    "{buildDirectory}",
+    "{artifact}"
+  ],
   "runCommand": ["wasmtime", "--dir=.", "{artifact}"]
 }

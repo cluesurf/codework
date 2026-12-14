@@ -1,0 +1,28 @@
+arith_expr: DATATYPE
+BEGIN
+  lit(val: int): lit?
+  sym(name: string): sym?
+  plus(left, right: arith_expr): plus?
+END arith_expr
+
+repeated_replacement: THEORY
+BEGIN
+  IMPORTING arith_expr
+
+  simplify(e: arith_expr): RECURSIVE arith_expr =
+    CASES e OF
+      lit(v): lit(v),
+      sym(s): sym(s),
+      plus(l, r):
+        LET sl = simplify(l), sr = simplify(r) IN
+          IF sl = lit(0) THEN sr ELSIF sr = lit(0) THEN sl ELSE plus(sl, sr) ENDIF
+    ENDCASES
+  MEASURE e BY <<
+
+  AUTO_REWRITE+ simplify
+
+  a: arith_expr = sym("a")
+  b: arith_expr = sym("b")
+  check_nested: LEMMA simplify(plus(plus(plus(a, lit(0)), plus(lit(0), b)), lit(0))) = plus(a, b)
+  check_chained: LEMMA simplify(plus(lit(0), plus(lit(0), sym("c")))) = sym("c")
+END repeated_replacement

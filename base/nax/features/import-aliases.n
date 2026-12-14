@@ -1,0 +1,9 @@
+import fmt
+import json_parser as json_mod
+import toml_parser as toml_mod
+
+fn main() {
+    var parse_json = json_mod.parse
+    var parse_toml = toml_mod.parse
+    fmt.printf('%s %s\n', parse_json('{}'), parse_toml('a = 1'))
+}

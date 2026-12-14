@@ -1,0 +1,15 @@
+using Nemerle;
+
+// Macro-introduced local 'temp' is hygienically isolated from caller bindings.
+macro Swap(left, right) {
+  <[
+    def temp = $left;
+    $left = $right;
+    $right = temp;
+  ]>
+}
+
+// Consumer usage:
+// mutable temp = 10;
+// mutable other = 25;
+// Swap(temp, other); // exchanges cleanly: temp == 25, other == 10

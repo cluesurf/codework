@@ -1,0 +1,16 @@
+import fmt
+import unsafe
+
+fn read_unchecked([int] items, int index): int {
+    // Low-level pointer indexing crosses the unsafe boundary via rawptr and import unsafe.
+    rawptr<int> base_ptr = &items[0]
+    var stride = @sizeof(int) as anyptr
+    var target = ((base_ptr as anyptr) + (index as anyptr) * stride) as rawptr<int>
+    return *target
+}
+
+fn main() {
+    var items = [10, 20, 30]
+    var copy = unsafe.vec_new<int>(&items[0] as ptr<int>, items.len()) catch e { items }
+    fmt.printf('%d %d\n', read_unchecked(items, 2), copy[2])
+}

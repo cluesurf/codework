@@ -1,0 +1,8 @@
+higher_order_functions: THEORY
+BEGIN
+  apply_twice(transform: [int -> int], value: int): int =
+    transform(transform(value))
+
+  check_add: LEMMA apply_twice(LAMBDA (x: int): x + 3, 4) = 10
+  check_double: LEMMA apply_twice(LAMBDA (x: int): x * 2, 3) = 12
+END higher_order_functions

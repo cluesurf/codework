@@ -1,0 +1,19 @@
+using System.Console;
+
+module Program {
+  FindNick(id : int) : string {
+    if (id == 1) "ada" else null
+  }
+
+  NickLength(id : int) : int {
+    match (FindNick(id)) {
+      | null => 0
+      | nick => nick.Length
+    }
+  }
+
+  Main() : void {
+    WriteLine(NickLength(1));
+    WriteLine(NickLength(9));
+  }
+}

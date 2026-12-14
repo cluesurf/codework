@@ -1,0 +1,9 @@
+displayName := (nickname: string | null): string ->
+  if nickname === null
+    "guest"
+  else
+    nickname
+
+const nickname: string | null = null
+console.log displayName(nickname)
+console.log displayName("Ada")

@@ -1,0 +1,15 @@
+import System.Console.*
+
+interface Greeter {
+    func Greet(name: string) -> string
+}
+
+class FriendlyGreeter : Greeter {
+    func Greet(name: string) -> string => "Hello, ${name}!"
+}
+
+func welcome(greeter: Greeter, name: string) -> string =>
+    greeter.Greet(name)
+
+let greeter: Greeter = FriendlyGreeter()
+WriteLine(welcome(greeter, "Ada"))

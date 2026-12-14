@@ -1,0 +1,27 @@
+import fmt
+import strings
+
+fn parse_port(string raw): int! {
+    return strings.to_int(raw)
+}
+
+fn check_privileged(int port): int! {
+    if port < 1024 {
+        throw errorf('privileged port')
+    }
+    return port
+}
+
+fn open_port(string raw): int! {
+    var port = parse_port(raw)
+    return check_privileged(port)
+}
+
+fn main() {
+    var ok_port = open_port('8080') catch e { -1 }
+    var blocked = open_port('80') catch e {
+        fmt.printf('err: %s\n', e.msg())
+        -1
+    }
+    fmt.printf('%d %d\n', ok_port, blocked)
+}

@@ -1,0 +1,16 @@
+using System.Console;
+
+module Program {
+  SwapValues(left : ref int, right : ref int) : void {
+    def saved = left;
+    left = right;
+    right = saved;
+  }
+
+  Main() : void {
+    mutable alpha = 10;
+    mutable beta = 25;
+    SwapValues(ref alpha, ref beta);
+    WriteLine($"alpha=$alpha, beta=$beta");
+  }
+}

@@ -1,0 +1,4 @@
+formatStatus := (name: string, unreadCount: number): string ->
+  `Hello, ${name} (${unreadCount} unread)`
+
+console.log formatStatus("Ada", 3)

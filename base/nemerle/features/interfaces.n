@@ -1,0 +1,18 @@
+using System.Console;
+
+public interface Greeter {
+  Greet(name : string) : string;
+}
+
+public class FriendlyGreeter : Greeter {
+  public Greet(name : string) : string {
+    $"Hello, $name!"
+  }
+}
+
+module Program {
+  Main() : void {
+    def greeter : Greeter = FriendlyGreeter();
+    WriteLine(greeter.Greet("Ada"));
+  }
+}

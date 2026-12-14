@@ -1,0 +1,11 @@
+import fmt
+
+fn main() {
+    var numbers = [1, 2, 3]
+    var total = 0
+    for item in numbers {
+        var doubled = item * 2
+        total += doubled
+    }
+    fmt.printf('%d\n', total)
+}

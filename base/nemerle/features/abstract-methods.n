@@ -1,0 +1,26 @@
+using System.Console;
+using System.Globalization;
+
+public abstract class Shape {
+  public abstract Area() : double;
+
+  public Summary() : string {
+    string.Format(CultureInfo.InvariantCulture, "area={0:F1}", Area())
+  }
+}
+
+[Record]
+public class Rectangle : Shape {
+  width : double;
+  height : double;
+
+  public override Area() : double { width * height }
+}
+
+module Program {
+  Main() : void {
+    def shape : Shape = Rectangle(4.0, 5.0);
+    WriteLine(shape.Summary());
+    // def invalid = Shape(); // compile error: cannot instantiate abstract class
+  }
+}

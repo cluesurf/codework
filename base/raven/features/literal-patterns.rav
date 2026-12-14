@@ -1,0 +1,13 @@
+import System.Console.*
+
+func httpLabel(code: int) -> string =>
+    match code {
+        200 => "ok"
+        404 => "not_found"
+        500 => "server_error"
+        _ => "other"
+    }
+
+WriteLine(httpLabel(200))
+WriteLine(httpLabel(404))
+WriteLine(httpLabel(418))

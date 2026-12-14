@@ -1,0 +1,13 @@
+boolean_values: THEORY
+BEGIN
+  is_ready: bool = TRUE
+  has_error: bool = FALSE
+
+  ready_ok: bool = is_ready AND NOT has_error
+  failed: bool = NOT is_ready OR has_error
+  compared: bool = FALSE OR (3 > 5)
+
+  % Integers like 1 are not interchangeable with bool in PVS.
+  check_booleans: LEMMA
+    ready_ok = TRUE AND failed = FALSE AND compared = FALSE
+END boolean_values

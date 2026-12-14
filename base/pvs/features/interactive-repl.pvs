@@ -1,0 +1,12 @@
+% Run interactively in the built-in PVSio ground evaluator REPL:
+%   pvsio interactive_repl
+%   <PVSio> x;          ==> 21
+%   <PVSio> x * 2;      ==> 42
+interactive_repl: THEORY
+BEGIN
+  x: int = 21
+
+  doubled: int = x * 2
+
+  check_repl: LEMMA doubled = 42
+END interactive_repl

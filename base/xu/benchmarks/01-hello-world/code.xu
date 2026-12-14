@@ -1,17 +1,3 @@
-@main
-
-@obligation
-struct BusLock {
-    channel int
-}
-
-fn (l BusLock) release() {
-    ch := l.channel
-    println("bus channel #${ch} released")
-}
-
-fn main() int {
-    lock := BusLock{channel: 3}
-    lock.release()
-    << 0
+fn greeting() string {
+    << "Hello, world!"
 }

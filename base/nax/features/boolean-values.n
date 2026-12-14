@@ -1,0 +1,11 @@
+import fmt
+
+fn main() {
+    bool is_ready = true
+    bool has_error = false
+    bool can_run = is_ready && !has_error
+    bool failed = !is_ready || has_error
+    bool cmp = false || (3 > 5)
+    // Numeric integers like 1 cannot be used where a bool is required.
+    fmt.printf('%v %v %v\n', can_run, failed, cmp)
+}

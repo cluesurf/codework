@@ -1,0 +1,10 @@
+using System.Console;
+
+module Program {
+  Main() : void {
+    def rawPath = @"C:\users\ada\notes.txt";
+    def recursiveRaw = <#C:\users\ada\notes.txt#>;
+    WriteLine(rawPath);
+    WriteLine($"same=$(rawPath == recursiveRaw)");
+  }
+}

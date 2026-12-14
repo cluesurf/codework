@@ -1,0 +1,26 @@
+meters: DATATYPE
+BEGIN
+  mk_meters(amount: int): meters?
+END meters
+
+implicit_conversions: THEORY
+BEGIN
+  IMPORTING meters
+
+  nat_str(n: nat): RECURSIVE string =
+    LET digit: string =
+      (# length := 1, seq := LAMBDA (i: below(1)): char(48 + mod(n, 10)) #)
+    IN IF n < 10 THEN digit ELSE nat_str(floor(n / 10)) o digit ENDIF
+  MEASURE n
+
+  int_to_meters(n: int): meters = mk_meters(n)
+  CONVERSION int_to_meters
+
+  walk_distance(d: meters): string =
+    IF amount(d) < 0 THEN "-" o nat_str(-amount(d)) o "m"
+    ELSE nat_str(amount(d)) o "m"
+    ENDIF
+
+  check_implicit: LEMMA walk_distance(5) = "5m"
+  check_explicit: LEMMA walk_distance(mk_meters(12)) = "12m"
+END implicit_conversions

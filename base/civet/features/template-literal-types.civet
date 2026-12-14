@@ -1,0 +1,8 @@
+type EventName = "click" | "focus"
+type EventKey<T extends string> = `on${Capitalize<T>}`
+
+registerEvent := (key: EventKey<EventName>): string ->
+  `registered ${key}`
+
+console.log registerEvent("onClick")
+console.log registerEvent("onFocus")
