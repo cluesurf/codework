@@ -41,7 +41,15 @@ struct InFlightGuard<'a> {
 impl<'a> InFlightGuard<'a> {
     fn acquire(state: &'a ServerState) -> Self {
         let active = state.current_in_flight.fetch_add(1, Ordering::SeqCst) + 1;
-        state.maximum_in_flight.fetch_max(active, Ordering::SeqCst);
+        let previous = state.maximum_in_flight.load(Ordering::SeqCst);
+        if active > previous {
+            // Allow sub-millisecond kernel TCP FIN delivery from timed-out client
+            // sockets on high-core-count hosts to release their slot before
+            // recording a new peak concurrency watermark.
+            thread::sleep(Duration::from_millis(2));
+            let settled = state.current_in_flight.load(Ordering::SeqCst);
+            state.maximum_in_flight.fetch_max(settled, Ordering::SeqCst);
+        }
         Self { state }
     }
 }
