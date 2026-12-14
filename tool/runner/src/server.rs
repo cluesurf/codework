@@ -333,11 +333,15 @@ fn handle_connection(mut stream: TcpStream, state: &ServerState) {
     if let Ok(mut hits) = state.hits_by_job.lock() {
         *hits.entry(job_id).or_insert(0) += 1;
     }
-    let _in_flight = InFlightGuard::acquire(state);
+    let in_flight = InFlightGuard::acquire(state);
 
     if !wait_or_disconnect(&stream, specification.delay_milliseconds, &state.shutdown) {
         return;
     }
+
+    // Release the in-flight slot BEFORE sending the HTTP response so fast native
+    // clients on high-core-count hosts cannot race request N+1 ahead of Drop.
+    drop(in_flight);
 
     if specification.status == 200 {
         let body = format!("{}\n", specification.value);
