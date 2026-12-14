@@ -64,6 +64,46 @@ codework/
 └── note/                               Public methodology and fairness rules
 ```
 
+## Installing toolchains
+
+Language install scripts live under [`task/install.sh`](./task/install.sh) (macOS and Linux, zero dependencies, no Rust, Node, or Python required) and [`task/install.ps1`](./task/install.ps1) (Windows PowerShell). Recipes live in readable family files under [`task/install/languages/`](./task/install/languages/) and [`base/toolchains.json`](./base/toolchains.json), and every executed command is printed transparently before running.
+
+```bash
+# List available languages and their exact install commands
+make install:languages LIST=1
+
+# Check installed versions and missing commands across all or selected languages
+make install:languages CHECK=1
+make install:languages CHECK=1 NAME=c,rust,go,python,zig
+
+# Preview exact commands without installing anything
+make install:languages DRY_RUN=1 NAME=go,rust,zig,haxe,gleam
+make install:languages DRY_RUN=1 FAMILY=systems
+
+# Install specific languages, a family, or every registered language
+make install:languages NAME=go,rust,zig
+make install:languages FAMILY=systems
+make install:languages ALL=1
+
+# Or invoke the POSIX shell script directly (macOS, Linux, Git Bash, WSL)
+sh task/install.sh --name go,rust,zig --dry-run
+sh task/install.sh --family functional --manager brew
+```
+
+On Windows PowerShell, run [`task/install.ps1`](./task/install.ps1) directly:
+
+```powershell
+# List or inspect installed toolchains and resolved commands
+pwsh task/install.ps1 -List
+pwsh task/install.ps1 -Check -Name c,rust,go,python,zig
+
+# Preview or install selected languages, a family, or all languages
+pwsh task/install.ps1 -Name go,rust,zig -DryRun
+pwsh task/install.ps1 -Name go,rust,zig
+pwsh task/install.ps1 -Family systems -Manager scoop
+pwsh task/install.ps1 -All
+```
+
 ## Verification
 
 The native Rust POSIX runner (`tool/runner/`) generates deterministic fixtures, hosts the local HTTP job server, validates every output independently, and measures wall time and peak memory directly via `fork`, `execvp`, `wait4`, and `CLOCK_MONOTONIC_RAW`.

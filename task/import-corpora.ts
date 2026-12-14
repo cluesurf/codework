@@ -14,8 +14,14 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
-const CODEWORK_DIR = path.resolve(HERE, '..')
-const GITHUB_ROOT = '/Users/lancepollard/base/land/code/github.com'
+const CODEWORK_DIRECTORY = path.resolve(HERE, '..')
+const GITHUB_ROOT = process.argv[2] ?? process.env.CORPORA_GITHUB_ROOT
+
+if (!GITHUB_ROOT) {
+  console.error('Usage: tsx task/import-corpora.ts <path-to-github-clones-root>')
+  console.error('Or set CORPORA_GITHUB_ROOT=/path/to/github.com')
+  process.exit(1)
+}
 
 function importHelloWorldRun() {
   const sourceDir = path.join(GITHUB_ROOT, 'MdSagorMunshi', 'hello-world-in-every-language')
@@ -25,7 +31,7 @@ function importHelloWorldRun() {
     return
   }
 
-  const targetDir = path.join(CODEWORK_DIR, 'code', 'hello-world-run')
+  const targetDir = path.join(CODEWORK_DIRECTORY, 'code', 'hello-world-run')
   fs.mkdirSync(targetDir, { recursive: true })
   const lic = path.join(sourceDir, 'LICENSE')
   if (fs.existsSync(lic)) {
@@ -124,7 +130,7 @@ function importPolyglotCode() {
     'main.ts': 'typescript',
   }
 
-  const targetDir = path.join(CODEWORK_DIR, 'code', 'polyglot-code')
+  const targetDir = path.join(CODEWORK_DIRECTORY, 'code', 'polyglot-code')
   fs.mkdirSync(targetDir, { recursive: true })
   const lic = path.join(sourceDir, 'LICENSE')
   if (fs.existsSync(lic)) {

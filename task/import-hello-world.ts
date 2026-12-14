@@ -14,9 +14,8 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
-const CODEWORK_DIR = path.resolve(HERE, '..')
-const DEFAULT_SOURCE = '/Users/lancepollard/base/land/code/github.com/leachim6/hello-world'
-const TARGET_DIR = path.join(CODEWORK_DIR, 'code', 'hello-world')
+const CODEWORK_DIRECTORY = path.resolve(HERE, '..')
+const TARGET_DIRECTORY = path.join(CODEWORK_DIRECTORY, 'code', 'hello-world')
 
 const BUCKET_DIRS = [
   '#',
@@ -65,31 +64,36 @@ function isProbablyUtf8Text(buf: Buffer): boolean {
 }
 
 function main() {
-  const sourceArg = process.argv[2] ?? DEFAULT_SOURCE
-  if (!fs.existsSync(sourceArg)) {
-    console.error(`Source repo not found: ${sourceArg}`)
+  const sourceDirectory = process.argv[2] ?? process.env.HELLO_WORLD_SOURCE
+  if (!sourceDirectory) {
+    console.error('Usage: tsx task/import-hello-world.ts <path-to-leachim6-hello-world-clone>')
+    console.error('Or set HELLO_WORLD_SOURCE=/path/to/hello-world')
+    process.exit(1)
+  }
+  if (!fs.existsSync(sourceDirectory)) {
+    console.error(`Source repository not found: ${sourceDirectory}`)
     process.exit(1)
   }
 
-  fs.mkdirSync(TARGET_DIR, { recursive: true })
+  fs.mkdirSync(TARGET_DIRECTORY, { recursive: true })
 
   // Copy upstream LICENSE for attribution compliance
-  const upstreamLicense = fs.existsSync(path.join(sourceArg, 'license'))
-    ? path.join(sourceArg, 'license')
-    : path.join(sourceArg, 'LICENSE')
+  const upstreamLicense = fs.existsSync(path.join(sourceDirectory, 'license'))
+    ? path.join(sourceDirectory, 'license')
+    : path.join(sourceDirectory, 'LICENSE')
   if (fs.existsSync(upstreamLicense)) {
-    fs.copyFileSync(upstreamLicense, path.join(TARGET_DIR, 'UPSTREAM-LICENSE'))
+    fs.copyFileSync(upstreamLicense, path.join(TARGET_DIRECTORY, 'UPSTREAM-LICENSE'))
   }
 
   const entries: HelloWorldManifestEntry[] = []
   const usedSlugs = new Map<string, number>()
 
   for (const bucket of BUCKET_DIRS) {
-    const srcBucket = path.join(sourceArg, bucket)
+    const srcBucket = path.join(sourceDirectory, bucket)
     if (!fs.existsSync(srcBucket) || !fs.statSync(srcBucket).isDirectory()) {
       continue
     }
-    const destBucket = path.join(TARGET_DIR, bucket)
+    const destBucket = path.join(TARGET_DIRECTORY, bucket)
     fs.mkdirSync(destBucket, { recursive: true })
 
     const files = fs.readdirSync(srcBucket).sort((a, b) => a.localeCompare(b))
@@ -135,13 +139,13 @@ function main() {
   }
 
   fs.writeFileSync(
-    path.join(TARGET_DIR, 'index.json'),
+    path.join(TARGET_DIRECTORY, 'index.json'),
     `${JSON.stringify(manifest, null, 2)}\n`,
     'utf8',
   )
 
   console.log(
-    `Imported ${manifest.total_count} Hello World programs (${manifest.text_count} UTF-8 text, ${manifest.binary_count} binary) into ${TARGET_DIR}`,
+    `Imported ${manifest.total_count} Hello World programs (${manifest.text_count} UTF-8 text, ${manifest.binary_count} binary) into ${TARGET_DIRECTORY}`,
   )
 }
 

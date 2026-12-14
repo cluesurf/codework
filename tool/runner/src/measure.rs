@@ -6,15 +6,22 @@
 //! optional wall-clock timeouts via `SIGKILL`.
 
 use serde::Serialize;
+#[cfg(unix)]
 use std::ffi::CString;
 use std::fs;
+#[cfg(unix)]
 use std::io::Read;
+#[cfg(unix)]
 use std::os::unix::io::FromRawFd;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
+#[cfg(unix)]
 use std::sync::atomic::{AtomicBool, Ordering};
+#[cfg(unix)]
 use std::sync::{Arc, Condvar, Mutex};
+#[cfg(unix)]
 use std::thread;
+#[cfg(unix)]
 use std::time::Duration;
 
 #[derive(Debug, Clone, Serialize)]
@@ -67,11 +74,13 @@ struct MeasurementReport {
     stderr: Option<String>,
 }
 
+#[cfg(unix)]
 struct WatchdogGuard {
     state: Arc<(Mutex<bool>, Condvar)>,
     handle: Option<thread::JoinHandle<()>>,
 }
 
+#[cfg(unix)]
 impl WatchdogGuard {
     fn start(
         process_id: libc::pid_t,
@@ -101,6 +110,7 @@ impl WatchdogGuard {
     }
 }
 
+#[cfg(unix)]
 impl Drop for WatchdogGuard {
     fn drop(&mut self) {
         let (lock, condition) = &*self.state;
@@ -129,6 +139,7 @@ pub fn quantile(sorted: &[f64], probability: f64) -> f64 {
     sorted[lower] * (1.0 - fraction) + sorted[upper] * fraction
 }
 
+#[cfg(unix)]
 fn monotonic_raw_nanoseconds() -> u64 {
     let mut timespec = libc::timespec {
         tv_sec: 0,
@@ -139,10 +150,12 @@ fn monotonic_raw_nanoseconds() -> u64 {
     (timespec.tv_sec as u64) * 1_000_000_000 + (timespec.tv_nsec as u64)
 }
 
+#[cfg(unix)]
 fn timeval_to_milliseconds(timeval: libc::timeval) -> f64 {
     (timeval.tv_sec as f64) * 1_000.0 + (timeval.tv_usec as f64) / 1_000.0
 }
 
+#[cfg(unix)]
 #[allow(clippy::unnecessary_cast)]
 fn maximum_rss_to_kilobytes(raw: libc::c_long) -> i64 {
     // macOS reports ru_maxrss in bytes; Linux reports it in kilobytes.
@@ -157,6 +170,7 @@ fn maximum_rss_to_kilobytes(raw: libc::c_long) -> i64 {
     }
 }
 
+#[cfg(unix)]
 fn read_descriptor_to_string(descriptor: libc::c_int) -> String {
     let mut file = unsafe { fs::File::from_raw_fd(descriptor) };
     let mut bytes = Vec::new();
@@ -164,6 +178,7 @@ fn read_descriptor_to_string(descriptor: libc::c_int) -> String {
     String::from_utf8_lossy(&bytes).into_owned()
 }
 
+#[cfg(unix)]
 pub fn execute_command(
     command: &[String],
     working_directory: Option<&Path>,
@@ -338,6 +353,126 @@ pub fn execute_command(
     })
 }
 
+#[cfg(not(unix))]
+pub fn execute_command(
+    command: &[String],
+    working_directory: Option<&Path>,
+    timeout_milliseconds: Option<u64>,
+    capture_output: bool,
+) -> Result<ExecutionOutput, String> {
+    use std::io::Read;
+    use std::process::{Command, Stdio};
+    use std::thread;
+    use std::time::{Duration, Instant};
+
+    if command.is_empty() {
+        return Err("empty command".to_string());
+    }
+
+    let mut builder = Command::new(&command[0]);
+    builder.args(&command[1..]);
+    if let Some(directory) = working_directory {
+        builder.current_dir(directory);
+    }
+    builder.stdin(Stdio::null());
+    if capture_output {
+        builder.stdout(Stdio::piped()).stderr(Stdio::piped());
+    } else {
+        builder.stdout(Stdio::null()).stderr(Stdio::null());
+    }
+
+    let started = Instant::now();
+    let mut child = builder
+        .spawn()
+        .map_err(|error| format!("failed to spawn {}: {error}", command[0]))?;
+
+    let stdout_reader = child.stdout.take().map(|mut handle| {
+        thread::spawn(move || {
+            let mut bytes = Vec::new();
+            let _ = handle.read_to_end(&mut bytes);
+            String::from_utf8_lossy(&bytes).into_owned()
+        })
+    });
+    let stderr_reader = child.stderr.take().map(|mut handle| {
+        thread::spawn(move || {
+            let mut bytes = Vec::new();
+            let _ = handle.read_to_end(&mut bytes);
+            String::from_utf8_lossy(&bytes).into_owned()
+        })
+    });
+
+    let mut timed_out = false;
+    let exit_status = if let Some(limit) = timeout_milliseconds {
+        let deadline = started + Duration::from_millis(limit);
+        loop {
+            match child.try_wait() {
+                Ok(Some(status)) => break Some(status),
+                Ok(None) => {
+                    if Instant::now() >= deadline {
+                        timed_out = true;
+                        let _ = child.kill();
+                        let _ = child.wait();
+                        break None;
+                    }
+                    thread::sleep(Duration::from_millis(5));
+                }
+                Err(error) => return Err(format!("wait failed: {error}")),
+            }
+        }
+    } else {
+        Some(
+            child
+                .wait()
+                .map_err(|error| format!("wait failed: {error}"))?,
+        )
+    };
+
+    let elapsed = started.elapsed();
+    let stdout = stdout_reader
+        .and_then(|handle| handle.join().ok())
+        .unwrap_or_default();
+    let stderr = stderr_reader
+        .and_then(|handle| handle.join().ok())
+        .unwrap_or_default();
+
+    let exit_code = if timed_out {
+        -1
+    } else {
+        exit_status.and_then(|status| status.code()).unwrap_or(1)
+    };
+
+    let elapsed_nanoseconds = elapsed.as_nanos() as u64;
+    let wall_microseconds = (elapsed_nanoseconds + 500) / 1_000;
+    let wall_milliseconds = round_three((elapsed_nanoseconds as f64) / 1_000_000.0);
+
+    let sample = RunSample {
+        exit_code,
+        wall_milliseconds,
+        user_milliseconds: 0.0,
+        system_milliseconds: 0.0,
+        peak_rss_kilobytes: 0,
+        voluntary_context_switches: 0,
+        involuntary_context_switches: 0,
+        minor_page_faults: 0,
+        major_page_faults: 0,
+    };
+
+    let final_stderr = if timed_out {
+        let limit = timeout_milliseconds.unwrap_or(0);
+        format!("Timed out after {limit}ms\n{stderr}")
+    } else {
+        stderr
+    };
+
+    Ok(ExecutionOutput {
+        sample,
+        wall_microseconds,
+        timed_out,
+        stdout,
+        stderr: final_stderr,
+    })
+}
+
 pub fn probe_toolchain(version_command: &[String]) -> Option<String> {
     let output = execute_command(version_command, None, Some(10_000), true).ok()?;
     if output.timed_out || output.sample.exit_code != 0 {
@@ -469,9 +604,14 @@ pub fn run_measure_command(arguments: &[String]) -> ExitCode {
         }
     }
 
+    #[cfg(unix)]
+    let clock = "CLOCK_MONOTONIC_RAW";
+    #[cfg(not(unix))]
+    let clock = "std::time::Instant";
+
     let report = MeasurementReport {
         engine: "codework-measure",
-        clock: "CLOCK_MONOTONIC_RAW",
+        clock,
         platform: format!("{}-{}", std::env::consts::OS, std::env::consts::ARCH),
         command,
         warmup,

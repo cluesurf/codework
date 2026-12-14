@@ -1638,6 +1638,7 @@ mod tests {
         assert_eq!(parsed.configuration_filter.as_deref(), Some("jit"));
     }
 
+    #[cfg(unix)]
     #[test]
     fn measure_captures_output_and_enforces_timeout() {
         let output = execute_command(
@@ -1713,5 +1714,168 @@ mod tests {
         check("jobs-bench.txt", generate::format_jobs_file(&generate_jobs(24, 707)).into_bytes());
         check("scene-64.ppm", generate_ppm_scene(64, 64));
         check("scene-256.ppm", generate_ppm_scene(256, 256));
+    }
+
+    #[test]
+    fn toolchains_catalog_matches_repository_languages() {
+        #[derive(Deserialize)]
+        struct RecipeEntry {
+            manager: String,
+            #[serde(default)]
+            package: Option<String>,
+            #[serde(default)]
+            program: Option<String>,
+            #[serde(default)]
+            arguments: Vec<String>,
+        }
+
+        #[derive(Deserialize)]
+        struct ToolchainEntry {
+            slug: String,
+            name: String,
+            family: String,
+            probe: Vec<String>,
+            #[serde(default)]
+            macos: Vec<RecipeEntry>,
+            #[serde(default)]
+            linux: Vec<RecipeEntry>,
+            #[serde(default)]
+            windows: Vec<RecipeEntry>,
+            #[serde(default)]
+            manual: Option<String>,
+        }
+
+        #[derive(Deserialize)]
+        struct ToolchainCatalog {
+            schema_version: u32,
+            toolchains: Vec<ToolchainEntry>,
+        }
+
+        let base_directory = Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("..")
+            .join("..")
+            .join("base");
+        let catalog_path = base_directory.join("toolchains.json");
+        let raw_text = fs::read_to_string(&catalog_path).expect("read base/toolchains.json");
+        let catalog: ToolchainCatalog =
+            serde_json::from_str(&raw_text).expect("parse base/toolchains.json");
+
+        assert_eq!(catalog.schema_version, 1);
+        assert!(
+            catalog.toolchains.len() >= 100,
+            "expected at least 100 toolchain entries, got {}",
+            catalog.toolchains.len()
+        );
+
+        let allowed_managers: BTreeSet<&str> = [
+            "brew",
+            "brew_cask",
+            "apt",
+            "dnf",
+            "pacman",
+            "winget",
+            "scoop",
+            "choco",
+            "rustup",
+            "cargo",
+            "npm",
+            "pip",
+            "pipx",
+            "dotnet",
+            "opam",
+            "elan",
+            "ghcup",
+            "command",
+        ]
+        .into_iter()
+        .collect();
+        let forbidden_shell_characters = [';', '&', '|', '`', '$', '(', ')', '<', '>', '\n', '\r'];
+
+        let mut seen_slugs = BTreeSet::new();
+        for entry in &catalog.toolchains {
+            assert!(!entry.slug.trim().is_empty(), "empty toolchain slug");
+            assert!(
+                seen_slugs.insert(entry.slug.clone()),
+                "duplicate toolchain slug \"{}\"",
+                entry.slug
+            );
+            assert!(
+                base_directory.join(&entry.slug).is_dir(),
+                "toolchain slug \"{}\" does not match a directory in base/",
+                entry.slug
+            );
+            assert!(
+                !entry.name.trim().is_empty(),
+                "empty toolchain name for \"{}\"",
+                entry.slug
+            );
+            assert!(
+                !entry.family.trim().is_empty()
+                    && entry
+                        .family
+                        .bytes()
+                        .all(|byte| byte.is_ascii_lowercase() || byte == b'-'),
+                "invalid family \"{}\" for \"{}\"",
+                entry.family,
+                entry.slug
+            );
+            assert!(
+                !entry.probe.is_empty() && !entry.probe[0].trim().is_empty(),
+                "empty probe for \"{}\"",
+                entry.slug
+            );
+
+            let total_recipes = entry.macos.len() + entry.linux.len() + entry.windows.len();
+            assert!(
+                total_recipes > 0
+                    || entry
+                        .manual
+                        .as_deref()
+                        .is_some_and(|text| !text.trim().is_empty()),
+                "toolchain \"{}\" has neither install recipes nor manual guidance",
+                entry.slug
+            );
+
+            for recipe in entry
+                .macos
+                .iter()
+                .chain(entry.linux.iter())
+                .chain(entry.windows.iter())
+            {
+                assert!(
+                    allowed_managers.contains(recipe.manager.as_str()),
+                    "unknown manager \"{}\" in \"{}\"",
+                    recipe.manager,
+                    entry.slug
+                );
+                if recipe.manager == "command" {
+                    let program = recipe.program.as_deref().unwrap_or("");
+                    assert!(
+                        !program.trim().is_empty()
+                            && !program.chars().any(char::is_whitespace)
+                            && !program.contains(forbidden_shell_characters),
+                        "invalid command program \"{program}\" in \"{}\"",
+                        entry.slug
+                    );
+                    for argument in &recipe.arguments {
+                        assert!(
+                            !argument.contains(forbidden_shell_characters),
+                            "shell metacharacter in command argument \"{argument}\" in \"{}\"",
+                            entry.slug
+                        );
+                    }
+                } else {
+                    let package = recipe.package.as_deref().unwrap_or("");
+                    assert!(
+                        !package.trim().is_empty()
+                            && !package.chars().any(char::is_whitespace)
+                            && !package.contains(forbidden_shell_characters),
+                        "invalid package \"{package}\" in \"{}\" ({})",
+                        entry.slug,
+                        recipe.manager
+                    );
+                }
+            }
+        }
     }
 }

@@ -3,11 +3,13 @@
 
 use crate::measure::quantile;
 use serde::Serialize;
+#[cfg(unix)]
 use std::ffi::CStr;
 use std::fmt::Write as _;
 use std::fs::{self, File};
 use std::io::Read;
 use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicU64, Ordering};
 use std::time::{SystemTime, UNIX_EPOCH};
 
 pub const RUNNER_VERSION: &str = "codework-runner/0.1.0";
@@ -204,9 +206,26 @@ pub fn compute_source_hash(
 // Pure-Rust UUIDv4 via /dev/urandom and ISO-8601 UTC timestamps.
 
 pub fn generate_uuid_v4() -> String {
+    static FALLBACK_COUNTER: AtomicU64 = AtomicU64::new(1);
     let mut bytes = [0u8; 16];
-    if let Ok(mut file) = File::open("/dev/urandom") {
-        let _ = file.read_exact(&mut bytes);
+    let filled_from_system = File::open("/dev/urandom")
+        .and_then(|mut file| file.read_exact(&mut bytes))
+        .is_ok();
+    if !filled_from_system {
+        let nanos = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .unwrap_or_default()
+            .as_nanos();
+        let sequence = FALLBACK_COUNTER.fetch_add(1, Ordering::Relaxed);
+        let mut hasher = Sha256::new();
+        hasher.update(&nanos.to_le_bytes());
+        hasher.update(&std::process::id().to_le_bytes());
+        hasher.update(&sequence.to_le_bytes());
+        let hex = hasher.finalize_hex();
+        for (index, slot) in bytes.iter_mut().enumerate() {
+            let offset = index * 2;
+            *slot = u8::from_str_radix(&hex[offset..offset + 2], 16).unwrap_or(0);
+        }
     }
     bytes[6] = (bytes[6] & 0x0f) | 0x40;
     bytes[8] = (bytes[8] & 0x3f) | 0x80;
@@ -366,6 +385,7 @@ fn slugify(value: &str) -> String {
     output.trim_end_matches('-').to_string()
 }
 
+#[cfg(unix)]
 fn kernel_release() -> String {
     let mut utsname: libc::utsname = unsafe { std::mem::zeroed() };
     if unsafe { libc::uname(&mut utsname) } != 0 {
@@ -374,6 +394,11 @@ fn kernel_release() -> String {
     unsafe { CStr::from_ptr(utsname.release.as_ptr()) }
         .to_string_lossy()
         .into_owned()
+}
+
+#[cfg(not(unix))]
+fn kernel_release() -> String {
+    std::env::consts::OS.to_string()
 }
 
 #[cfg(target_os = "macos")]
@@ -434,7 +459,7 @@ fn detect_processor_and_memory() -> (Option<String>, u64) {
     (processor, memory_gigabytes)
 }
 
-#[cfg(not(target_os = "macos"))]
+#[cfg(all(unix, not(target_os = "macos")))]
 fn detect_processor_and_memory() -> (Option<String>, u64) {
     let processor = fs::read_to_string("/proc/cpuinfo").ok().and_then(|text| {
         text.lines().find_map(|line| {
@@ -451,6 +476,14 @@ fn detect_processor_and_memory() -> (Option<String>, u64) {
         0
     };
     (processor, memory_gigabytes)
+}
+
+#[cfg(not(unix))]
+fn detect_processor_and_memory() -> (Option<String>, u64) {
+    let processor = std::env::var("PROCESSOR_IDENTIFIER")
+        .ok()
+        .filter(|value| !value.trim().is_empty());
+    (processor, 0)
 }
 
 pub fn detect_machine_report() -> MachineReport {

@@ -9,6 +9,7 @@ use serde::Serialize;
 use std::collections::HashMap;
 use std::io::{Read, Write};
 use std::net::{SocketAddr, TcpListener, TcpStream};
+#[cfg(unix)]
 use std::os::unix::io::AsRawFd;
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
@@ -209,6 +210,7 @@ fn read_request_path(stream: &mut TcpStream) -> Option<String> {
 
 /// Sleeps for `delay_milliseconds` while returning `false` immediately if the
 /// client closes the TCP connection (e.g. client-side timeout) or server stops.
+#[cfg(unix)]
 fn wait_or_disconnect(stream: &TcpStream, delay_milliseconds: u64, shutdown: &AtomicBool) -> bool {
     let deadline = Instant::now() + Duration::from_millis(delay_milliseconds);
     let descriptor = stream.as_raw_fd();
@@ -252,6 +254,32 @@ fn wait_or_disconnect(stream: &TcpStream, delay_milliseconds: u64, shutdown: &At
                     }
                 }
             }
+        }
+    }
+}
+
+#[cfg(not(unix))]
+fn wait_or_disconnect(stream: &TcpStream, delay_milliseconds: u64, shutdown: &AtomicBool) -> bool {
+    let deadline = Instant::now() + Duration::from_millis(delay_milliseconds);
+    let _ = stream.set_read_timeout(Some(Duration::from_millis(25)));
+    let mut peek_byte = [0u8; 1];
+
+    loop {
+        if shutdown.load(Ordering::SeqCst) {
+            return false;
+        }
+        if Instant::now() >= deadline {
+            return true;
+        }
+        match stream.peek(&mut peek_byte) {
+            Ok(0) => return false,
+            Ok(_) => thread::sleep(Duration::from_millis(10)),
+            Err(error)
+                if matches!(
+                    error.kind(),
+                    std::io::ErrorKind::TimedOut | std::io::ErrorKind::WouldBlock
+                ) => {}
+            Err(_) => return false,
         }
     }
 }
