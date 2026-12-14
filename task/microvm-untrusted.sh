@@ -19,6 +19,14 @@ FIRECRACKER_VERSION="v1.18.0"
 FIRECRACKER_SHA256_AARCH64="2a6130ff0338901ff9d7fbd73ce046c6b1c6123889dc84a34d678aa53bd0c0c2"
 FIRECRACKER_SHA256_X86_64="1ac8eec866dd5eea14efecf6323e22b23eea24054545338a5b34bc5bca6623cd"
 STATE_DIRECTORY="/opt/firecracker"
+ACTIVE_WORKDIR=""
+
+cleanup_workdir() {
+  if [ -n "${ACTIVE_WORKDIR:-}" ] && [ -d "$ACTIVE_WORKDIR" ]; then
+    rm -rf "$ACTIVE_WORKDIR"
+  fi
+}
+trap cleanup_workdir EXIT
 
 usage() {
   cat <<'EOF'
@@ -68,7 +76,7 @@ setup_firecracker() {
   fi
 
   workdir="$(mktemp -d)"
-  trap 'rm -rf "$workdir"' EXIT
+  ACTIVE_WORKDIR="$workdir"
 
   echo "firecracker: downloading ${download_url}"
   curl -fsSL -o "${workdir}/${tarball_name}" "$download_url"
@@ -156,7 +164,7 @@ run_firecracker() {
   fi
 
   workdir="$(mktemp -d)"
-  trap 'rm -rf "$workdir"' EXIT
+  ACTIVE_WORKDIR="$workdir"
 
   source_image="${workdir}/source.ext4"
   scratch_image="${workdir}/scratch.ext4"
