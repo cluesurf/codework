@@ -4,6 +4,14 @@ Thank you for contributing to `codework`. This repository is the open, pull-requ
 
 Every language entry, feature example, and benchmark implementation enters through a pull request here rather than through browser editing on `code.surf`. Every pull request gets reviewed against the live specs and receives a clear response.
 
+## Start small and contribute in pieces
+
+You do not need to finish an entire language, all eight benchmarks, or every feature guide in one pull request. Incremental contributions are encouraged and normal:
+
+- A first pull request can be as small as `language.json`, a short `readme.md`, and `01-hello-world`.
+- You can add benchmarks one at a time, fill in `features/*.md` gradually, or contribute a single benchmark fix for a language someone else started.
+- Unimplemented benchmarks and unwritten feature notes are completely fine and are never treated as a reason to hold up a clean partial PR.
+
 ## Inclusion criteria
 
 `codework` aims to document and verify real programming languages broadly and fairly. A language qualifies if it has a public specification, compiler, interpreter, prover, or toolchain that a reviewer can inspect and verify independently.
