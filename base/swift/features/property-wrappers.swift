@@ -20,7 +20,6 @@ struct Clamped {
 }
 
 struct Volume { @Clamped(0...100) var level: Int = 50 }
-
 var volume = Volume()
 volume.level = 140
 print(volume.level, volume.$level)

@@ -22,5 +22,4 @@ let all_choices thunk =
         | _ -> None);
     }
 
-let () =
-  List.iter (Printf.printf "%d ") (all_choices choose_sum)
+let () = List.iter (Printf.printf "%d ") (all_choices choose_sum)
