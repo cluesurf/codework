@@ -253,7 +253,7 @@ pub fn main(init: std.process.Init) !void {
     const content = try std.Io.Dir.cwd().readFileAlloc(io, args[2], allocator, .unlimited);
     defer allocator.free(content);
 
-    var jobs: std.ArrayListUnmanaged(JobInput) = .{};
+    var jobs: std.ArrayListUnmanaged(JobInput) = .empty;
     defer jobs.deinit(allocator);
 
     var lines = std.mem.splitScalar(u8, content, '\n');

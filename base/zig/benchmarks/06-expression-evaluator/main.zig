@@ -74,7 +74,7 @@ fn isNumberLiteral(token: []const u8) bool {
 }
 
 fn tokenize(allocator: std.mem.Allocator, line: []const u8) ![]const []const u8 {
-    var tokens: std.ArrayListUnmanaged([]const u8) = .{};
+    var tokens: std.ArrayListUnmanaged([]const u8) = .empty;
     var index: usize = 0;
     while (index < line.len) {
         const ch = line[index];
@@ -147,7 +147,7 @@ const Parser = struct {
             const name = self.tokens[self.position];
             self.position += 1;
             if (!isIdentifier(name)) return error.SyntaxError;
-            var args: std.ArrayListUnmanaged(*const Expr) = .{};
+            var args: std.ArrayListUnmanaged(*const Expr) = .empty;
             while (self.position < self.tokens.len and !std.mem.eql(u8, self.tokens[self.position], ")")) {
                 try args.append(self.allocator, try self.parseExpr());
             }
@@ -174,7 +174,7 @@ const Parser = struct {
             null;
 
         if (is_neg or maybe_op != null) {
-            var args: std.ArrayListUnmanaged(*const Expr) = .{};
+            var args: std.ArrayListUnmanaged(*const Expr) = .empty;
             while (self.position < self.tokens.len and !std.mem.eql(u8, self.tokens[self.position], ")")) {
                 try args.append(self.allocator, try self.parseExpr());
             }

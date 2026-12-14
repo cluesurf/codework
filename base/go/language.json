@@ -4,7 +4,9 @@
   "category": "standard",
   "tags": ["multithreaded", "garbage_collected", "aot", "standard_library"],
   "entry": "main.go",
+  "codeEntry": "code.go",
+  "testEntry": "test.go",
   "versionCommand": ["go", "version"],
-  "buildCommand": ["go", "build", "-o", "{artifact}", "{source}"],
+  "buildCommand": ["go", "build", "-o", "{artifact}", "{benchDir}/code.go", "{benchDir}/test.go"],
   "runCommand": ["{artifact}"]
 }
