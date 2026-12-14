@@ -1,0 +1,2 @@
+(defn greet []
+  "Hello, world!")
