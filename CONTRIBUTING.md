@@ -234,14 +234,15 @@ Write as a clear technical reference, not an advertisement:
 Before opening a pull request, run the harness unit tests and the verifier for your language:
 
 ```bash
-# Verify harness fixtures and validators
-npm test
+# Build and test the native Rust POSIX runner
+make build
+make test
 
 # Verify every implemented benchmark for your language
-node task/run.ts --language <slug>
+make verify LANGUAGE=<slug>
 
-# Or verify one benchmark while iterating
-node task/run.ts --language <slug> --benchmark 02-prime-sieve
+# Or run timed repetitions for your language
+make bench LANGUAGE=<slug> RUNS=5
 ```
 
 Optional steady-state check if your `test.<ext>` harness supports `--iterations`:

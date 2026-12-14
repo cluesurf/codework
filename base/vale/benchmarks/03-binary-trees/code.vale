@@ -1,0 +1,41 @@
+import stdlib.*;
+
+struct TreeNode {
+  left Opt<^TreeNode>;
+  right Opt<^TreeNode>;
+}
+
+func makeTree(depth int) ^TreeNode {
+  if (depth == 0) {
+    return TreeNode(None<^TreeNode>(), None<^TreeNode>());
+  }
+  return TreeNode(Some<^TreeNode>(makeTree(depth - 1)), Some<^TreeNode>(makeTree(depth - 1)));
+}
+
+func checkTree(node &TreeNode) i64 {
+  if (node.left.isEmpty() or node.right.isEmpty()) {
+    return 1i64;
+  }
+  return 1i64 + checkTree(node.left.get()) + checkTree(node.right.get());
+}
+
+func shiftLeftOne(bits int) i64 {
+  res = 1i64;
+  i = 0;
+  while (i < bits) {
+    set res = res * 2i64;
+    set i = i + 1;
+  }
+  return res;
+}
+
+func checkDepthBatch(depth int, iterations i64) i64 {
+  total = 0i64;
+  iter = 0i64;
+  while (iter < iterations) {
+    tree = makeTree(depth);
+    set total = total + checkTree(&tree);
+    set iter = iter + 1i64;
+  }
+  return total;
+}

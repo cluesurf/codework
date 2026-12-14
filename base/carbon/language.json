@@ -4,6 +4,8 @@
   "category": "standard",
   "tags": ["multithreaded", "manual_memory", "aot", "standard_library"],
   "entry": "main.carbon",
+  "codeEntry": "code.carbon",
+  "testEntry": "test.carbon",
   "versionCommand": ["carbon", "--version"],
   "buildCommand": ["carbon", "compile", "{source}", "--output={artifact}"],
   "runCommand": ["{artifact}"]

@@ -4,6 +4,8 @@
   "category": "standard",
   "tags": ["multithreaded", "manual_memory", "aot", "standard_library"],
   "entry": "main.adb",
+  "codeEntry": "code.adb",
+  "testEntry": "test.adb",
   "versionCommand": ["gnatmake", "--version"],
   "buildCommand": ["gnatmake", "-O3", "-D", "{buildDirectory}", "-o", "{artifact}", "{source}"],
   "runCommand": ["{artifact}"]

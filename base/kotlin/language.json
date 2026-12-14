@@ -4,8 +4,10 @@
   "category": "standard",
   "tags": ["multithreaded", "garbage_collected", "jit", "standard_library"],
   "entry": "main.kt",
+  "codeEntry": "code.kt",
+  "testEntry": "test.kt",
   "artifactFile": "program.jar",
   "versionCommand": ["kotlinc", "-version"],
-  "buildCommand": ["kotlinc", "{source}", "-include-runtime", "-d", "{artifact}"],
+  "buildCommand": ["kotlinc", "{benchDir}/code.kt", "{benchDir}/test.kt", "-include-runtime", "-d", "{artifact}"],
   "runCommand": ["java", "-jar", "{artifact}"]
 }

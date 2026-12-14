@@ -4,8 +4,10 @@
   "category": "standard",
   "tags": ["multithreaded", "garbage_collected", "jit", "standard_library"],
   "entry": "Main.scala",
+  "codeEntry": "code.scala",
+  "testEntry": "test.scala",
   "artifactFile": "program.jar",
   "versionCommand": ["scala-cli", "version"],
-  "buildCommand": ["scala-cli", "package", "{source}", "-o", "{artifact}", "--assembly", "--force"],
+  "buildCommand": ["scala-cli", "package", "{benchDir}/code.scala", "{benchDir}/test.scala", "-o", "{artifact}", "--assembly", "--force"],
   "runCommand": ["java", "-jar", "{artifact}"]
 }

@@ -4,7 +4,9 @@
   "category": "standard",
   "tags": ["multithreaded", "reference_counted", "aot", "standard_library"],
   "entry": "main.swift",
+  "codeEntry": "code.swift",
+  "testEntry": "test.swift",
   "versionCommand": ["swiftc", "--version"],
-  "buildCommand": ["swiftc", "-O", "{source}", "-o", "{artifact}"],
+  "buildCommand": ["swiftc", "-O", "{benchDir}/code.swift", "{benchDir}/test.swift", "-o", "{artifact}"],
   "runCommand": ["{artifact}"]
 }

@@ -1,0 +1,32 @@
+import stdlib.*;
+import stdlib.command.*;
+import code.*;
+
+exported func main() {
+  min_depth = 4;
+  requested = 14;
+  if (numMainArgs() > 1) {
+    maybe_req = int(getMainArg(1));
+    if (not maybe_req.isEmpty()) {
+      set requested = maybe_req.get();
+    }
+  }
+
+  effective_max = if (requested < min_depth + 2) { min_depth + 2 } else { requested };
+  stretch_depth = effective_max + 1;
+
+  stretch = makeTree(stretch_depth);
+  println("stretch tree of depth " + str(stretch_depth) + "\t check: " + str(checkTree(&stretch)));
+
+  long_lived = makeTree(effective_max);
+
+  depth = min_depth;
+  while (depth <= effective_max) {
+    iterations = shiftLeftOne(effective_max - depth + min_depth);
+    total = checkDepthBatch(depth, iterations);
+    println(str(iterations) + "\t trees of depth " + str(depth) + "\t check: " + str(total));
+    set depth = depth + 2;
+  }
+
+  println("long lived tree of depth " + str(effective_max) + "\t check: " + str(checkTree(&long_lived)));
+}

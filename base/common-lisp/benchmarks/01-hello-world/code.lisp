@@ -1,0 +1,2 @@
+(defun greet ()
+  "Hello, world!")

@@ -1,0 +1,21 @@
+import stdlib.*;
+import stdlib.command.*;
+import code.*;
+
+func parseI64OrDefault(s str, fallback i64) i64 {
+  maybeVal = i64(s);
+  if (not maybeVal.isEmpty()) {
+    return maybeVal.get();
+  }
+  return fallback;
+}
+
+exported func main() {
+  limit = 1000000i64;
+  if (numMainArgs() > 1) {
+    set limit = parseI64OrDefault(getMainArg(1), 1000000i64);
+  }
+
+  res = primeSieve(limit);
+  println(str(res.count) + " " + str(res.last_prime) + " " + str(res.sum));
+}

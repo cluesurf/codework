@@ -4,6 +4,8 @@
   "category": "standard",
   "tags": ["multithreaded", "garbage_collected", "aot", "standard_library"],
   "entry": "main.nim",
+  "codeEntry": "code.nim",
+  "testEntry": "test.nim",
   "versionCommand": ["nim", "--version"],
   "buildCommand": ["nim", "c", "-d:release", "--threads:on", "--nimcache:{buildDir}/nimcache", "-o:{artifact}", "{source}"],
   "runCommand": ["{artifact}"]

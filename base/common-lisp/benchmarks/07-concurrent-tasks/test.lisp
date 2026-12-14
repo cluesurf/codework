@@ -1,0 +1,47 @@
+(load (merge-pathnames "code.lisp" *load-truename*))
+
+(defun load-jobs (path)
+  (let ((jobs nil))
+    (with-open-file (stream path :direction :input :external-format :utf-8)
+      (loop for raw = (read-line stream nil nil)
+            while raw do
+        (let ((line (trim-ws raw)))
+          (when (and (> (length line) 0) (char/= (char line 0) #\#))
+            (let ((parts (split-ws line)))
+              (when (>= (length parts) 2)
+                (let ((timeout (ignore-errors (parse-integer (second parts)))))
+                  (when timeout
+                    (push (make-job :id (first parts) :timeout-ms timeout) jobs)))))))))
+    (coerce (nreverse jobs) 'vector)))
+
+(defun main ()
+  (ignore-errors (c-signal 13 1))
+  (let ((args (cdr sb-ext:*posix-argv*)))
+    (when (< (length args) 3)
+      (format *error-output* "Usage: test.lisp <base_url> <jobs_file> <concurrency>~%")
+      (sb-ext:exit :code 1))
+    (let* ((ep (parse-base-url (first args)))
+           (jobs (load-jobs (second args)))
+           (concurrency (max 1 (parse-integer (third args))))
+           (results (run-concurrent-jobs ep jobs concurrency))
+           (n-jobs (length results))
+           (completed 0)
+           (failed 0)
+           (checksum 0))
+      (dotimes (i n-jobs)
+        (let ((r (aref results i)))
+          (case (job-result-kind r)
+            (:ok
+             (incf completed)
+             (incf checksum (job-result-detail r))
+             (format t "~A ok ~D~%" (job-result-id r) (job-result-detail r)))
+            (:http-error
+             (incf failed)
+             (format t "~A http_error ~D~%" (job-result-id r) (job-result-detail r)))
+            (otherwise
+             (incf failed)
+             (format t "~A timeout~%" (job-result-id r))))))
+      (format t "completed ~D failed ~D checksum ~D~%" completed failed checksum)))
+  (finish-output))
+
+(main)

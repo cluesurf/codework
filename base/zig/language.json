@@ -4,6 +4,8 @@
   "category": "standard",
   "tags": ["multithreaded", "manual_memory", "aot", "standard_library"],
   "entry": "main.zig",
+  "codeEntry": "code.zig",
+  "testEntry": "test.zig",
   "versionCommand": ["zig", "version"],
   "buildCommand": ["zig", "build-exe", "-OReleaseFast", "-femit-bin={artifact}", "{source}"],
   "runCommand": ["{artifact}"]

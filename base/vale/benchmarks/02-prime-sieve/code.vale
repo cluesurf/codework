@@ -1,0 +1,46 @@
+import stdlib.*;
+
+struct SieveResult {
+  count i64;
+  last_prime i64;
+  sum i64;
+}
+
+func primeSieve(limit i64) SieveResult {
+  if (limit < 2i64) {
+    return SieveResult(0i64, 0i64, 0i64);
+  }
+
+  n = int(limit);
+  is_prime = Array<mut, bool>(n + 1, &!{ true });
+  set is_prime[0] = false;
+  set is_prime[1] = false;
+
+  p = 2i64;
+  while (p * p <= limit) {
+    if (is_prime[int(p)]) {
+      m = p * p;
+      while (m <= limit) {
+        set is_prime[int(m)] = false;
+        set m = m + p;
+      }
+    }
+    set p = p + 1i64;
+  }
+
+  count = 0i64;
+  last_prime = 0i64;
+  sum = 0i64;
+
+  i = 2i64;
+  while (i <= limit) {
+    if (is_prime[int(i)]) {
+      set count = count + 1i64;
+      set last_prime = i;
+      set sum = sum + i;
+    }
+    set i = i + 1i64;
+  }
+
+  return SieveResult(count, last_prime, sum);
+}
