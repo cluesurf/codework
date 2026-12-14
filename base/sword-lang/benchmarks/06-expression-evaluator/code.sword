@@ -1,0 +1,337 @@
+import "std/mem"
+import "std/collections"
+import "std/fmt"
+import "std/num"
+
+enum EvalErrorKind {
+    SyntaxError
+    UnboundVariable
+    UnknownFunction
+    ArityMismatch
+    DivisionByZero
+}
+
+enum TokenKind {
+    LParen
+    RParen
+    Number
+    Ident
+    Op
+}
+
+struct Token {
+    kind  TokenKind
+    text  string
+    value f64
+}
+
+enum ExprKind {
+    Num
+    Var
+    Neg
+    Bin
+    Let
+    Call
+}
+
+struct Expr {
+    kind      ExprKind
+    value     f64
+    name      string
+    op        string
+    left      ?*Expr
+    right     ?*Expr
+    args      collections.List[*Expr]
+}
+
+struct Parser {
+    alloc  *mem.Allocator
+    tokens []Token
+    index  int
+}
+
+struct EvalResult {
+    ok    bool
+    value f64
+    err   EvalErrorKind
+}
+
+func ErrorTag(err EvalErrorKind) string {
+    switch err {
+    case EvalErrorKind.SyntaxError:
+        return "syntax_error"
+    case EvalErrorKind.UnboundVariable:
+        return "unbound_variable"
+    case EvalErrorKind.UnknownFunction:
+        return "unknown_function"
+    case EvalErrorKind.ArityMismatch:
+        return "arity_mismatch"
+    case EvalErrorKind.DivisionByZero:
+        return "division_by_zero"
+    }
+}
+
+func isDigit(b u8) bool {
+    return b >= 48 && b <= 57
+}
+
+func isIdentStart(b u8) bool {
+    return (b >= 65 && b <= 90) || (b >= 97 && b <= 122) || b == 95
+}
+
+func isIdentChar(b u8) bool {
+    return isIdentStart(b) || isDigit(b)
+}
+
+func tokenize(alloc *mem.Allocator, source string) !collections.List[Token] {
+    bytes := source.Bytes()
+    mut tokens := collections.NewList[Token](alloc)
+    mut i := 0
+    for i < bytes.len {
+        b := bytes[i]
+        if b == 32 || b == 9 || b == 13 || b == 10 {
+            i = i + 1
+        } else if b == 40 {
+            try tokens.Push(Token{kind: TokenKind.LParen, text: "(", value: 0.0})
+            i = i + 1
+        } else if b == 41 {
+            try tokens.Push(Token{kind: TokenKind.RParen, text: ")", value: 0.0})
+            i = i + 1
+        } else if isDigit(b) || (b == 45 && i+1 < bytes.len && isDigit(bytes[i+1])) {
+            start := i
+            if b == 45 { i = i + 1 }
+            for i < bytes.len && isDigit(bytes[i]) { i = i + 1 }
+            if i < bytes.len && bytes[i] == 46 {
+                i = i + 1
+                if i >= bytes.len || !isDigit(bytes[i]) {
+                    return error.SyntaxError
+                }
+                for i < bytes.len && isDigit(bytes[i]) { i = i + 1 }
+            }
+            if i < bytes.len && isIdentStart(bytes[i]) {
+                return error.SyntaxError
+            }
+            slice := source[start..i]
+            val := fmt.ParseF64(slice) orelse return error.SyntaxError
+            try tokens.Push(Token{kind: TokenKind.Number, text: slice, value: val})
+        } else if b == 43 || b == 45 || b == 42 || b == 47 {
+            try tokens.Push(Token{kind: TokenKind.Op, text: source[i..i+1], value: 0.0})
+            i = i + 1
+        } else if isIdentStart(b) {
+            start := i
+            for i < bytes.len && isIdentChar(bytes[i]) { i = i + 1 }
+            try tokens.Push(Token{kind: TokenKind.Ident, text: source[start..i], value: 0.0})
+        } else {
+            return error.SyntaxError
+        }
+    }
+    return tokens
+}
+
+func newExpr(alloc *mem.Allocator, kind ExprKind) !*Expr {
+    mut node := mem.Create[Expr](alloc) orelse return error.OutOfMemory
+    node.kind = kind
+    node.value = 0.0
+    node.name = ""
+    node.op = ""
+    node.left = nil
+    node.right = nil
+    node.args = collections.NewList[*Expr](alloc)
+    return node
+}
+
+func parseExpr(mut p *Parser) !*Expr {
+    if p.index >= p.tokens.len {
+        return error.SyntaxError
+    }
+    tok := p.tokens[p.index]
+    p.index = p.index + 1
+    switch tok.kind {
+    case TokenKind.Number:
+        mut node := try newExpr(p.alloc, ExprKind.Num)
+        node.value = tok.value
+        return node
+    case TokenKind.Ident:
+        mut node := try newExpr(p.alloc, ExprKind.Var)
+        node.name = tok.text
+        return node
+    case TokenKind.LParen:
+        return try parseList(p)
+    case TokenKind.RParen, TokenKind.Op:
+        return error.SyntaxError
+    }
+}
+
+func parseList(mut p *Parser) !*Expr {
+    if p.index >= p.tokens.len {
+        return error.SyntaxError
+    }
+    head := p.tokens[p.index]
+    p.index = p.index + 1
+
+    if head.kind == TokenKind.Op {
+        mut args := collections.NewList[*Expr](p.alloc)
+        for p.index < p.tokens.len {
+            if p.tokens[p.index].kind == TokenKind.RParen {
+                p.index = p.index + 1
+                if args.Len() != 2 { return error.ArityMismatch }
+                mut node := try newExpr(p.alloc, ExprKind.Bin)
+                node.op = head.text
+                node.left = args.Get(0)
+                node.right = args.Get(1)
+                return node
+            }
+            try args.Push(try parseExpr(p))
+        }
+        return error.SyntaxError
+    }
+
+    if head.kind == TokenKind.Ident {
+        if head.text == "neg" {
+            mut args := collections.NewList[*Expr](p.alloc)
+            for p.index < p.tokens.len {
+                if p.tokens[p.index].kind == TokenKind.RParen {
+                    p.index = p.index + 1
+                    if args.Len() != 1 { return error.ArityMismatch }
+                    mut node := try newExpr(p.alloc, ExprKind.Neg)
+                    node.left = args.Get(0)
+                    return node
+                }
+                try args.Push(try parseExpr(p))
+            }
+            return error.SyntaxError
+        }
+        if head.text == "let" {
+            if p.index >= p.tokens.len || p.tokens[p.index].kind != TokenKind.Ident {
+                return error.SyntaxError
+            }
+            name := p.tokens[p.index].text
+            p.index = p.index + 1
+            valExpr := try parseExpr(p)
+            bodyExpr := try parseExpr(p)
+            if p.index >= p.tokens.len || p.tokens[p.index].kind != TokenKind.RParen {
+                return error.SyntaxError
+            }
+            p.index = p.index + 1
+            mut node := try newExpr(p.alloc, ExprKind.Let)
+            node.name = name
+            node.left = valExpr
+            node.right = bodyExpr
+            return node
+        }
+        if head.text == "call" {
+            if p.index >= p.tokens.len || p.tokens[p.index].kind != TokenKind.Ident {
+                return error.SyntaxError
+            }
+            fnName := p.tokens[p.index].text
+            p.index = p.index + 1
+            mut node := try newExpr(p.alloc, ExprKind.Call)
+            node.name = fnName
+            for p.index < p.tokens.len {
+                if p.tokens[p.index].kind == TokenKind.RParen {
+                    p.index = p.index + 1
+                    return node
+                }
+                try node.args.Push(try parseExpr(p))
+            }
+            return error.SyntaxError
+        }
+    }
+
+    return error.SyntaxError
+}
+
+func evalExpr(alloc *mem.Allocator, expr *Expr, env *collections.Map[string, f64]) EvalResult {
+    switch expr.kind {
+    case ExprKind.Num:
+        return EvalResult{ok: true, value: expr.value, err: EvalErrorKind.SyntaxError}
+    case ExprKind.Var:
+        found := env.Get(expr.name) orelse return EvalResult{ok: false, value: 0.0, err: EvalErrorKind.UnboundVariable}
+        return EvalResult{ok: true, value: found, err: EvalErrorKind.SyntaxError}
+    case ExprKind.Neg:
+        left := expr.left orelse return EvalResult{ok: false, value: 0.0, err: EvalErrorKind.SyntaxError}
+        inner := evalExpr(alloc, left, env)
+        if !inner.ok { return inner }
+        return EvalResult{ok: true, value: -inner.value, err: EvalErrorKind.SyntaxError}
+    case ExprKind.Bin:
+        lNode := expr.left orelse return EvalResult{ok: false, value: 0.0, err: EvalErrorKind.SyntaxError}
+        rNode := expr.right orelse return EvalResult{ok: false, value: 0.0, err: EvalErrorKind.SyntaxError}
+        a := evalExpr(alloc, lNode, env)
+        if !a.ok { return a }
+        b := evalExpr(alloc, rNode, env)
+        if !b.ok { return b }
+        mut res := f64(0.0)
+        if expr.op == "+" { res = a.value + b.value }
+        else if expr.op == "-" { res = a.value - b.value }
+        else if expr.op == "*" { res = a.value * b.value }
+        else if expr.op == "/" {
+            if b.value == 0.0 { return EvalResult{ok: false, value: 0.0, err: EvalErrorKind.DivisionByZero} }
+            res = a.value / b.value
+        } else {
+            return EvalResult{ok: false, value: 0.0, err: EvalErrorKind.SyntaxError}
+        }
+        if !num.IsFinite(res) { return EvalResult{ok: false, value: 0.0, err: EvalErrorKind.DivisionByZero} }
+        return EvalResult{ok: true, value: res, err: EvalErrorKind.SyntaxError}
+    case ExprKind.Let:
+        valNode := expr.left orelse return EvalResult{ok: false, value: 0.0, err: EvalErrorKind.SyntaxError}
+        bodyNode := expr.right orelse return EvalResult{ok: false, value: 0.0, err: EvalErrorKind.SyntaxError}
+        val := evalExpr(alloc, valNode, env)
+        if !val.ok { return val }
+        mut nextEnv := env.Clone(alloc) orelse return EvalResult{ok: false, value: 0.0, err: EvalErrorKind.SyntaxError}
+        _ = nextEnv.Put(expr.name, val.value)
+        return evalExpr(alloc, bodyNode, &nextEnv)
+    case ExprKind.Call:
+        mut vals := collections.NewList[f64](alloc)
+        for i in 0..expr.args.Len() {
+            r := evalExpr(alloc, expr.args.Get(i), env)
+            if !r.ok { return r }
+            _ = vals.Push(r.value)
+        }
+        argc := vals.Len()
+        mut res := f64(0.0)
+        if expr.name == "abs" {
+            if argc != 1 { return EvalResult{ok: false, value: 0.0, err: EvalErrorKind.ArityMismatch} }
+            res = num.Abs(vals.Get(0))
+        } else if expr.name == "min" {
+            if argc != 2 { return EvalResult{ok: false, value: 0.0, err: EvalErrorKind.ArityMismatch} }
+            res = if vals.Get(0) < vals.Get(1) { vals.Get(0) } else { vals.Get(1) }
+        } else if expr.name == "max" {
+            if argc != 2 { return EvalResult{ok: false, value: 0.0, err: EvalErrorKind.ArityMismatch} }
+            res = if vals.Get(0) > vals.Get(1) { vals.Get(0) } else { vals.Get(1) }
+        } else if expr.name == "pow" {
+            if argc != 2 { return EvalResult{ok: false, value: 0.0, err: EvalErrorKind.ArityMismatch} }
+            res = num.Pow(vals.Get(0), vals.Get(1))
+        } else if expr.name == "clamp" {
+            if argc != 3 { return EvalResult{ok: false, value: 0.0, err: EvalErrorKind.ArityMismatch} }
+            hi := if vals.Get(0) > vals.Get(1) { vals.Get(0) } else { vals.Get(1) }
+            res = if hi < vals.Get(2) { hi } else { vals.Get(2) }
+        } else {
+            return EvalResult{ok: false, value: 0.0, err: EvalErrorKind.UnknownFunction}
+        }
+        if !num.IsFinite(res) { return EvalResult{ok: false, value: 0.0, err: EvalErrorKind.DivisionByZero} }
+        return EvalResult{ok: true, value: res, err: EvalErrorKind.SyntaxError}
+    }
+}
+
+func EvaluateLine(alloc *mem.Allocator, line string) EvalResult {
+    tokens := tokenize(alloc, line) orelse return EvalResult{ok: false, value: 0.0, err: EvalErrorKind.SyntaxError}
+    if tokens.Len() == 0 {
+        return EvalResult{ok: false, value: 0.0, err: EvalErrorKind.SyntaxError}
+    }
+    mut parser := Parser{alloc: alloc, tokens: tokens.Slice(), index: 0}
+    ast := parseExpr(&parser) orelse |err| {
+        if err == error.ArityMismatch {
+            return EvalResult{ok: false, value: 0.0, err: EvalErrorKind.ArityMismatch}
+        }
+        return EvalResult{ok: false, value: 0.0, err: EvalErrorKind.SyntaxError}
+    }
+    if parser.index != parser.tokens.len {
+        return EvalResult{ok: false, value: 0.0, err: EvalErrorKind.SyntaxError}
+    }
+    mut env := collections.NewMap[string, f64](alloc)
+    res := evalExpr(alloc, ast, &env)
+    if res.ok && res.value > -0.0000005 && res.value < 0.0000005 {
+        return EvalResult{ok: true, value: 0.0, err: EvalErrorKind.SyntaxError}
+    }
+    return res
+}

@@ -1,0 +1,238 @@
+use std/{fmt, math, strconv}
+
+enum EvalError {
+    SyntaxError
+    UnboundVariable
+    UnknownFunction
+    ArityMismatch
+    DivisionByZero
+}
+
+struct Expr {
+    kind: String
+    num: float = 0.0
+    text: String = ""
+    args: List<Expr> = List<Expr>.new()
+}
+
+fn isIdent(tok: str) -> bool {
+    if tok.len() == 0 { return false }
+    let b0 = tok.byteAt(0)
+    let ok0 = (b0 >= 65 && b0 <= 90) || (b0 >= 97 && b0 <= 122) || b0 == 95
+    if !ok0 { return false }
+    for i in 1..tok.len() {
+        let b = tok.byteAt(i)
+        let ok = (b >= 65 && b <= 90) || (b >= 97 && b <= 122) || (b >= 48 && b <= 57) || b == 95
+        if !ok { return false }
+    }
+    return true
+}
+
+fn isNumber(tok: str) -> bool {
+    if tok.len() == 0 { return false }
+    var i = 0
+    if tok.byteAt(0) == 45 {
+        if tok.len() == 1 { return false }
+        i = 1
+    }
+    var before = 0
+    while i < tok.len() && tok.byteAt(i) >= 48 && tok.byteAt(i) <= 57 {
+        before += 1
+        i += 1
+    }
+    if before == 0 { return false }
+    if i == tok.len() { return true }
+    if tok.byteAt(i) != 46 { return false }
+    i += 1
+    var after = 0
+    while i < tok.len() && tok.byteAt(i) >= 48 && tok.byteAt(i) <= 57 {
+        after += 1
+        i += 1
+    }
+    return after > 0 && i == tok.len()
+}
+
+fn tokenize(line: str) -> List<String> {
+    var tokens = List<String>.new()
+    var i = 0
+    while i < line.len() {
+        let b = line.byteAt(i)
+        if b == 32 || b == 9 || b == 10 || b == 13 {
+            i += 1
+        } else if b == 40 {
+            tokens.push("(")
+            i += 1
+        } else if b == 41 {
+            tokens.push(")")
+            i += 1
+        } else {
+            let start = i
+            while i < line.len() {
+                let c = line.byteAt(i)
+                if c == 32 || c == 9 || c == 10 || c == 13 || c == 40 || c == 41 { break }
+                i += 1
+            }
+            tokens.push(line.slice(start, i).toString())
+        }
+    }
+    return tokens
+}
+
+struct Parser {
+    tokens: List<String>
+    pos: int = 0
+
+    fn parseExpr(inout self) -> Expr ! EvalError {
+        if self.pos >= self.tokens.len() { return EvalError.SyntaxError }
+        let tok = self.tokens[self.pos]
+        self.pos += 1
+        if tok == ")" { return EvalError.SyntaxError }
+
+        if tok != "(" {
+            if isNumber(tok) {
+                let v = strconv.parseFloat(tok) catch _ { return EvalError.SyntaxError }
+                return Expr{kind: "num", num: v}
+            }
+            if isIdent(tok) {
+                return Expr{kind: "var", text: tok}
+            }
+            return EvalError.SyntaxError
+        }
+
+        if self.pos >= self.tokens.len() || self.tokens[self.pos] == ")" {
+            return EvalError.SyntaxError
+        }
+        let head = self.tokens[self.pos]
+        self.pos += 1
+
+        if head == "let" {
+            if self.pos >= self.tokens.len() { return EvalError.SyntaxError }
+            let name = self.tokens[self.pos]
+            self.pos += 1
+            if !isIdent(name) { return EvalError.SyntaxError }
+            let valExpr = try self.parseExpr()
+            let bodyExpr = try self.parseExpr()
+            if self.pos >= self.tokens.len() || self.tokens[self.pos] != ")" {
+                return EvalError.SyntaxError
+            }
+            self.pos += 1
+            return Expr{kind: "let", text: name, args: [valExpr, bodyExpr]}
+        }
+
+        if head == "call" {
+            if self.pos >= self.tokens.len() { return EvalError.SyntaxError }
+            let name = self.tokens[self.pos]
+            self.pos += 1
+            if !isIdent(name) { return EvalError.SyntaxError }
+            var args = List<Expr>.new()
+            while self.pos < self.tokens.len() && self.tokens[self.pos] != ")" {
+                args.push(try self.parseExpr())
+            }
+            if self.pos >= self.tokens.len() || self.tokens[self.pos] != ")" {
+                return EvalError.SyntaxError
+            }
+            self.pos += 1
+            return Expr{kind: "call", text: name, args: args}
+        }
+
+        if head == "neg" || head == "+" || head == "-" || head == "*" || head == "/" {
+            var args = List<Expr>.new()
+            while self.pos < self.tokens.len() && self.tokens[self.pos] != ")" {
+                args.push(try self.parseExpr())
+            }
+            if self.pos >= self.tokens.len() || self.tokens[self.pos] != ")" {
+                return EvalError.SyntaxError
+            }
+            self.pos += 1
+            if head == "neg" {
+                if args.len() != 1 { return EvalError.ArityMismatch }
+                return Expr{kind: "neg", args: args}
+            }
+            if args.len() != 2 { return EvalError.ArityMismatch }
+            return Expr{kind: "bin", text: head, args: args}
+        }
+
+        return EvalError.SyntaxError
+    }
+}
+
+fn evalExpr(expr: Expr, env: Map<String, float>) -> float ! EvalError {
+    if expr.kind == "num" { return expr.num }
+    if expr.kind == "var" {
+        let found = env.get(expr.text)
+        if found == none { return EvalError.UnboundVariable }
+        return found.unwrap()
+    }
+    if expr.kind == "neg" {
+        return -(try evalExpr(expr.args[0], env))
+    }
+    if expr.kind == "bin" {
+        let left = try evalExpr(expr.args[0], env)
+        let right = try evalExpr(expr.args[1], env)
+        var out = 0.0
+        if expr.text == "+" { out = left + right }
+        else if expr.text == "-" { out = left - right }
+        else if expr.text == "*" { out = left * right }
+        else {
+            if right == 0.0 { return EvalError.DivisionByZero }
+            out = left / right
+        }
+        if !math.isFinite(out) { return EvalError.DivisionByZero }
+        return out
+    }
+    if expr.kind == "let" {
+        let val = try evalExpr(expr.args[0], env)
+        var child = env.clone()
+        child.set(expr.text, val)
+        return try evalExpr(expr.args[1], child)
+    }
+    if expr.kind == "call" {
+        var expected = -1
+        if expr.text == "abs" { expected = 1 }
+        else if expr.text == "min" || expr.text == "max" || expr.text == "pow" { expected = 2 }
+        else if expr.text == "clamp" { expected = 3 }
+        if expected < 0 { return EvalError.UnknownFunction }
+        if expr.args.len() != expected { return EvalError.ArityMismatch }
+
+        var vals = List<float>.new()
+        for arg in expr.args {
+            vals.push(try evalExpr(arg, env))
+        }
+
+        var out = 0.0
+        if expr.text == "abs" { out = math.abs(vals[0]) }
+        else if expr.text == "min" { out = if vals[0] < vals[1] { vals[0] } else { vals[1] } }
+        else if expr.text == "max" { out = if vals[0] > vals[1] { vals[0] } else { vals[1] } }
+        else if expr.text == "pow" { out = math.pow(vals[0], vals[1]) }
+        else {
+            let lo = if vals[0] > vals[1] { vals[0] } else { vals[1] }
+            out = if lo < vals[2] { lo } else { vals[2] }
+        }
+        if !math.isFinite(out) { return EvalError.DivisionByZero }
+        return out
+    }
+    return EvalError.SyntaxError
+}
+
+fn errorTag(err: EvalError) -> str {
+    if err == EvalError.UnboundVariable { return "unbound_variable" }
+    if err == EvalError.UnknownFunction { return "unknown_function" }
+    if err == EvalError.ArityMismatch { return "arity_mismatch" }
+    if err == EvalError.DivisionByZero { return "division_by_zero" }
+    return "syntax_error"
+}
+
+fn evaluateLine(line: str) -> String {
+    var parser = Parser{tokens: tokenize(line)}
+    let expr = parser.parseExpr() catch e {
+        return "error ${errorTag(e)}"
+    }
+    if parser.pos != parser.tokens.len() {
+        return "error syntax_error"
+    }
+    let val = evalExpr(expr, Map<String, float>.new()) catch e {
+        return "error ${errorTag(e)}"
+    }
+    let normalized = if math.abs(val) < 1e-12 { 0.0 } else { val }
+    return fmt.format("ok %.6f", normalized)
+}

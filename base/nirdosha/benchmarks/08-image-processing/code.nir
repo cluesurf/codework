@@ -1,0 +1,183 @@
+// 08-image-processing in Nirdosha
+
+struct P6Header {
+    width: i64,
+    height: i64,
+    data_offset: i64,
+}
+
+struct ImageOutput {
+    pgm_bytes: Vec(u8),
+    minimum_byte: i64,
+    maximum_byte: i64,
+    mean: f64,
+    pixel_sum: i64,
+}
+
+fn clamp_index(value: i64, lower: i64, upper: i64) -> i64 effect(pure) {
+    if value < lower { return lower }
+    if value > upper { return upper }
+    return value
+}
+
+fn parse_p6_header(raw: Vec(u8)) -> P6Header effect(pure) {
+    let mut tokens: Vec(str) = vec_new()
+    let mut index: i64 = 0
+    let length: i64 = vec_len(raw)
+
+    while vec_len(tokens) < 4 && index < length {
+        while index < length {
+            let code: u8 = raw[index]
+            if code != 32 && code != 9 && code != 10 && code != 13 { break }
+            index = index + 1
+        }
+        if index < length && raw[index] == 35 {
+            while index < length && raw[index] != 10 {
+                index = index + 1
+            }
+            continue
+        }
+        let start: i64 = index
+        while index < length {
+            let code: u8 = raw[index]
+            if code == 32 || code == 9 || code == 10 || code == 13 || code == 35 { break }
+            index = index + 1
+        }
+        if index > start {
+            vec_push(tokens, bytes_to_str(vec_slice(raw, start, index)))
+        }
+    }
+
+    return P6Header(parse_i64(tokens[1]), parse_i64(tokens[2]), index + 1)
+}
+
+fn process_image(raw: Vec(u8), output_width: i64, output_height: i64) -> ImageOutput effect(pure) {
+    let header: P6Header = parse_p6_header(raw)
+    let input_width: i64 = header.width
+    let input_height: i64 = header.height
+    let input_pixels: i64 = input_width * input_height
+
+    let mut grayscale: Vec(f64) = vec_filled(input_pixels, 0.0)
+    let mut pixel: i64 = 0
+    while pixel < input_pixels {
+        let base: i64 = header.data_offset + pixel * 3
+        let red: f64 = raw[base] as f64
+        let green: f64 = raw[base + 1] as f64
+        let blue: f64 = raw[base + 2] as f64
+        grayscale[pixel] = 0.299 * red + 0.587 * green + 0.114 * blue
+        pixel = pixel + 1
+    }
+
+    let output_pixels: i64 = output_width * output_height
+    let mut resized: Vec(f64) = vec_filled(output_pixels, 0.0)
+    let mut dy: i64 = 0
+    while dy < output_height {
+        let sy: f64 = if output_height > 1 {
+            (dy as f64) * ((input_height - 1) as f64) / ((output_height - 1) as f64)
+        } else {
+            0.0
+        }
+        let y0: i64 = floor_f64(sy) as i64
+        let y1: i64 = clamp_index(y0 + 1, 0, input_height - 1)
+        let fy: f64 = sy - (y0 as f64)
+
+        let mut dx: i64 = 0
+        while dx < output_width {
+            let sx: f64 = if output_width > 1 {
+                (dx as f64) * ((input_width - 1) as f64) / ((output_width - 1) as f64)
+            } else {
+                0.0
+            }
+            let x0: i64 = floor_f64(sx) as i64
+            let x1: i64 = clamp_index(x0 + 1, 0, input_width - 1)
+            let fx: f64 = sx - (x0 as f64)
+
+            let top: f64 = grayscale[y0 * input_width + x0] * (1.0 - fx) + grayscale[y0 * input_width + x1] * fx
+            let bottom: f64 = grayscale[y1 * input_width + x0] * (1.0 - fx) + grayscale[y1 * input_width + x1] * fx
+            resized[dy * output_width + dx] = top * (1.0 - fy) + bottom * fy
+            dx = dx + 1
+        }
+        dy = dy + 1
+    }
+
+    let weights: Vec(f64) = [1.0, 4.0, 6.0, 4.0, 1.0]
+    let mut blurred: Vec(f64) = vec_filled(output_pixels, 0.0)
+    let mut y: i64 = 0
+    while y < output_height {
+        let mut x: i64 = 0
+        while x < output_width {
+            let mut total: f64 = 0.0
+            let mut ky: i64 = -2
+            while ky <= 2 {
+                let sample_y: i64 = clamp_index(y + ky, 0, output_height - 1)
+                let wy: f64 = weights[ky + 2]
+                let mut kx: i64 = -2
+                while kx <= 2 {
+                    let sample_x: i64 = clamp_index(x + kx, 0, output_width - 1)
+                    total = total + resized[sample_y * output_width + sample_x] * wy * weights[kx + 2]
+                    kx = kx + 1
+                }
+                ky = ky + 1
+            }
+            blurred[y * output_width + x] = total / 256.0
+            x = x + 1
+        }
+        y = y + 1
+    }
+
+    let mut magnitudes: Vec(f64) = vec_filled(output_pixels, 0.0)
+    let mut minimum_mag: f64 = 1.0e300
+    let mut maximum_mag: f64 = -1.0e300
+    y = 0
+    while y < output_height {
+        let ym1: i64 = clamp_index(y - 1, 0, output_height - 1)
+        let yp1: i64 = clamp_index(y + 1, 0, output_height - 1)
+        let mut x: i64 = 0
+        while x < output_width {
+            let xm1: i64 = clamp_index(x - 1, 0, output_width - 1)
+            let xp1: i64 = clamp_index(x + 1, 0, output_width - 1)
+
+            let tl: f64 = blurred[ym1 * output_width + xm1]
+            let tc: f64 = blurred[ym1 * output_width + x]
+            let tr: f64 = blurred[ym1 * output_width + xp1]
+            let ml: f64 = blurred[y * output_width + xm1]
+            let mr: f64 = blurred[y * output_width + xp1]
+            let bl: f64 = blurred[yp1 * output_width + xm1]
+            let bc: f64 = blurred[yp1 * output_width + x]
+            let br: f64 = blurred[yp1 * output_width + xp1]
+
+            let gx: f64 = -tl + tr - 2.0 * ml + 2.0 * mr - bl + br
+            let gy: f64 = -tl - 2.0 * tc - tr + bl + 2.0 * bc + br
+            let magnitude: f64 = sqrt_f64(gx * gx + gy * gy)
+            magnitudes[y * output_width + x] = magnitude
+            if magnitude < minimum_mag { minimum_mag = magnitude }
+            if magnitude > maximum_mag { maximum_mag = magnitude }
+            x = x + 1
+        }
+        y = y + 1
+    }
+
+    let header_text: str = format_str("P5\n{} {}\n255\n", output_width, output_height)
+    let mut pgm_bytes: Vec(u8) = str_bytes(header_text)
+    let span: f64 = maximum_mag - minimum_mag
+    let mut minimum_byte: i64 = 255
+    let mut maximum_byte: i64 = 0
+    let mut pixel_sum: i64 = 0
+
+    let mut index: i64 = 0
+    while index < output_pixels {
+        let mut value: i64 = 0
+        if span >= 1.0e-12 {
+            let scaled: i64 = floor_f64((magnitudes[index] - minimum_mag) * 255.0 / span + 0.5) as i64
+            value = clamp_index(scaled, 0, 255)
+        }
+        vec_push(pgm_bytes, value as u8)
+        if value < minimum_byte { minimum_byte = value }
+        if value > maximum_byte { maximum_byte = value }
+        pixel_sum = pixel_sum + value
+        index = index + 1
+    }
+
+    let mean: f64 = if output_pixels > 0 { (pixel_sum as f64) / (output_pixels as f64) } else { 0.0 }
+    return ImageOutput(pgm_bytes, minimum_byte, maximum_byte, mean, pixel_sum)
+}

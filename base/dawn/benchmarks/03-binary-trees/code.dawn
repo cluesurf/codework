@@ -1,0 +1,45 @@
+pub type Tree =
+  | Leaf
+  | Node(left: Tree, right: Tree)
+
+pub fn makeTree(depth: Int) -> Tree =
+  if depth <= 0 {
+    Leaf
+  } else {
+    Node(makeTree(depth - 1), makeTree(depth - 1))
+  }
+
+pub fn checkTree(tree: Tree) -> Int =
+  match tree {
+    Leaf -> 1
+    Node(left, right) -> 1 + checkTree(left) + checkTree(right)
+  }
+
+fn runIterations(depth: Int, remaining: Int, acc: Int) -> Int =
+  if remaining <= 0 {
+    acc
+  } else {
+    runIterations(depth, remaining - 1, acc + checkTree(makeTree(depth)))
+  }
+
+fn sweepDepths(depth: Int, effectiveMax: Int, minDepth: Int, lines: List[String]) -> List[String] =
+  if depth > effectiveMax {
+    lines
+  } else {
+    let iterations = 1 << (effectiveMax - depth + minDepth)
+    let total = runIterations(depth, iterations, 0)
+    let line = "${iterations}\t trees of depth ${depth}\t check: ${total}"
+    sweepDepths(depth + 2, effectiveMax, minDepth, list.append(lines, [line]))
+  }
+
+pub fn runBinaryTrees(maxDepth: Int) -> List[String] = {
+  let minDepth = 4
+  let effectiveMax = if maxDepth < minDepth + 2 { minDepth + 2 } else { maxDepth }
+  let stretchDepth = effectiveMax + 1
+  let stretchCheck = makeTree(stretchDepth) |> checkTree
+  let stretchLine = "stretch tree of depth ${stretchDepth}\t check: ${stretchCheck}"
+  let longLived = makeTree(effectiveMax)
+  let middleLines = sweepDepths(minDepth, effectiveMax, minDepth, [stretchLine])
+  let longLine = "long lived tree of depth ${effectiveMax}\t check: ${checkTree(longLived)}"
+  list.append(middleLines, [longLine])
+}

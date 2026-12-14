@@ -1,0 +1,49 @@
+/* Verification scene for 3x3 Sobel 2D stencil on a vertical step edge (expected Gx=4, Gy=0, |G|=4) */
+@property --p-tl { syntax: "<number>"; initial-value: 0.0; inherits: true; }
+@property --p-tc { syntax: "<number>"; initial-value: 0.0; inherits: true; }
+@property --p-tr { syntax: "<number>"; initial-value: 1.0; inherits: true; }
+@property --p-ml { syntax: "<number>"; initial-value: 0.0; inherits: true; }
+@property --p-mc { syntax: "<number>"; initial-value: 0.5; inherits: true; }
+@property --p-mr { syntax: "<number>"; initial-value: 1.0; inherits: true; }
+@property --p-bl { syntax: "<number>"; initial-value: 0.0; inherits: true; }
+@property --p-bc { syntax: "<number>"; initial-value: 0.0; inherits: true; }
+@property --p-br { syntax: "<number>"; initial-value: 1.0; inherits: true; }
+
+@property --sobel-gx { syntax: "<number>"; initial-value: 0.0; inherits: true; }
+@property --sobel-gy { syntax: "<number>"; initial-value: 0.0; inherits: true; }
+@property --sobel-mag { syntax: "<number>"; initial-value: 0.0; inherits: true; }
+@property --expected-mag { syntax: "<number>"; initial-value: 4.0; inherits: true; }
+
+@scene {
+  sphere#computed-edge;
+  sphere#reference-edge;
+}
+
+scene {
+  background: #09090b;
+  floor: #18181b;
+  --sobel-gx: calc(
+    -1 * var(--p-tl) + 1 * var(--p-tr)
+    - 2 * var(--p-ml) + 2 * var(--p-mr)
+    - 1 * var(--p-bl) + 1 * var(--p-br)
+  );
+  --sobel-gy: calc(
+    -1 * var(--p-tl) - 2 * var(--p-tc) - 1 * var(--p-tr)
+    + 1 * var(--p-bl) + 2 * var(--p-bc) + 1 * var(--p-br)
+  );
+  --sobel-mag: hypot(var(--sobel-gx), var(--sobel-gy));
+}
+
+#computed-edge {
+  translate: -0.9 1.2 0;
+  radius: calc(0.15 + var(--sobel-mag) * 0.12);
+  color: #10b981;
+  material: emissive(1.0);
+}
+
+#reference-edge {
+  translate: 0.9 1.2 0;
+  radius: calc(0.15 + var(--expected-mag) * 0.12);
+  color: #38bdf8;
+  material: emissive(1.0);
+}

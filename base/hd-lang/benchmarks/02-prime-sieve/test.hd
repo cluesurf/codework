@@ -1,0 +1,11 @@
+use std.env.{args}
+use code.{sieve_primes}
+
+pub fn main() -> void $ Console + Env:
+    argv := args()
+    mut limit: i64 = 1000000
+    if argv.len() > 1:
+        limit = argv[1].parse_i64().unwrap_or(1000000)
+
+    res := sieve_primes(limit)
+    println("${res.count} ${res.last_prime} ${res.sum}")

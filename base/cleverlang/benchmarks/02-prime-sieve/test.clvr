@@ -1,0 +1,13 @@
+import code.{sievePrimes}
+
+export fun main(io: Io): Unit {
+  val args = io.args()
+  val limit: U64 = if (args.len() > 1u64) {
+    args[1u64].parseU64().unwrapOr(1000000u64)
+  } else {
+    1000000u64
+  }
+
+  val res = sievePrimes(limit)
+  io.println("${res.count} ${res.lastPrime} ${res.sum}")
+}

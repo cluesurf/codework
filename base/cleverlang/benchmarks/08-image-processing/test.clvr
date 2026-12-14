@@ -1,0 +1,21 @@
+import code.{processPpm}
+
+export fun main(io: Io): Unit {
+  val args = io.args()
+  if (args.len() < 5u64) {
+    io.eprintln("Usage: image-processing <input_ppm> <output_pgm> <out_w> <out_h> [workers]")
+    return
+  }
+
+  val inputPath = &args[1u64]
+  val outputPath = &args[2u64]
+  val outW = args[3u64].parseU64().expect("out_w")
+  val outH = args[4u64].parseU64().expect("out_h")
+  val workers = if (args.len() > 5u64) { args[5u64].parseU64().unwrapOr(1u64) } else { 1u64 }
+
+  val raw = io.fs().readBytes(inputPath).expect("read PPM input")
+  val stats = processPpm(&raw, outW, outH, workers)
+  io.fs().writeBytes(outputPath, &stats.pgmBytes).expect("write PGM output")
+
+  io.println("dimensions ${stats.width}x${stats.height} min ${stats.minU8} max ${stats.maxU8} mean ${stats.mean.formatFixed(4u32)} sum ${stats.sum}")
+}

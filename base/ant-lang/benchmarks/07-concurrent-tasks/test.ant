@@ -1,0 +1,44 @@
+import "./code.ant" Code
+
+var args = Os.args()
+var baseUrl = Array.get(args, 0) ?? ""
+var jobsPath = Array.get(args, 1) ?? ""
+var concurrency = Result.unwrapOr(Int.parse(Array.get(args, 2) ?? "1"), 1)
+if baseUrl == "" || jobsPath == "" {
+  panic("usage: concurrent-tasks <base_url> <jobs_file> <concurrency>")
+}
+
+var text = Result.unwrap(File.readText(jobsPath))
+var jobs: Array[Code.Job] = []
+for rawLine in String.lines(text) {
+  var trimmed = String.trim(rawLine)
+  if String.length(trimmed) == 0 || String.startsWith(trimmed, "#") {
+    continue
+  }
+  var parts = String.splitWhitespace(trimmed)
+  if Array.length(parts) >= 2 {
+    var timeoutMs = Result.unwrapOr(Int.parse(parts[1]), 1000)
+    Array.push(jobs, Code.Job{ id: parts[0], timeoutMs: timeoutMs })
+  }
+}
+
+var results = Code.runJobs(baseUrl, jobs, concurrency)
+var completed = 0
+var failed = 0
+var checksum = 0
+
+for item in results {
+  if item.outcome is Code.OutcomeOk {
+    println("${item.id} ok ${item.outcome.value}")
+    completed += 1
+    checksum += item.outcome.value
+  } else if item.outcome is Code.OutcomeHttpErr {
+    println("${item.id} http_error ${item.outcome.status}")
+    failed += 1
+  } else {
+    println("${item.id} timeout")
+    failed += 1
+  }
+}
+
+println("completed ${completed} failed ${failed} checksum ${checksum}")

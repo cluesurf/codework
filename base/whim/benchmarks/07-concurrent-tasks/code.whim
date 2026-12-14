@@ -1,0 +1,69 @@
+use Whim\Http;
+use Whim\Int;
+use Whim\Str;
+use Whim\Task;
+use Whim\Vec;
+
+final readonly class JobResult {
+  public function __construct(
+    public string $job_id,
+    public string $status,
+    public int $detail,
+  ) {}
+}
+
+async function run_job(string $base_url, string $job_id, int $timeout_ms): JobResult {
+  if ($timeout_ms <= 0) {
+    return new JobResult($job_id, 'timeout', 0);
+  }
+  $url = $base_url . '/job/' . Http\encode_component($job_id);
+  $response = await Http\get_with_timeout($url, $timeout_ms);
+  if ($response == null) {
+    return new JobResult($job_id, 'timeout', 0);
+  }
+  if ($response->status != 200) {
+    return new JobResult($job_id, 'http_error', $response->status);
+  }
+  $parsed = Int\parse(Str\trim($response->body));
+  if ($parsed is int) {
+    return new JobResult($job_id, 'ok', $parsed);
+  }
+  return new JobResult($job_id, 'timeout', 0);
+}
+
+async function run_all_jobs(
+  string $base_url,
+  vec<(string, int)> $jobs,
+  int $concurrency,
+): vec<JobResult> {
+  if (length!($jobs) == 0) {
+    return vec[];
+  }
+
+  $workers = $concurrency < 1 ? 1 : $concurrency;
+  if ($workers > length!($jobs)) {
+    $workers = length!($jobs);
+  }
+
+  $semaphore = Task\semaphore($workers);
+  $handles = vec[];
+
+  foreach ($jobs as $job) {
+    ($job_id, $timeout_ms) = $job;
+    $handles[] = Task\spawn(async function () use ($semaphore, $base_url, $job_id, $timeout_ms): JobResult {
+      await $semaphore->acquire();
+      $result = await run_job($base_url, $job_id, $timeout_ms);
+      $semaphore->release();
+      return $result;
+    });
+  }
+
+  $results = vec[];
+  foreach ($handles as $handle) {
+    $results[] = await $handle;
+  }
+
+  return Vec\sort_by::<JobResult>($results, function (JobResult $a, JobResult $b): int {
+    return Str\compare($a->job_id, $b->job_id);
+  });
+}

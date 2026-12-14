@@ -1,0 +1,143 @@
+// Five-stage P6 PPM to P5 PGM image pipeline in J++.
+
+fn clamp_int(v, lo, hi) {
+    if v < lo { lo } else if v > hi { hi } else { v }
+}
+
+fn is_hdr_ws(b) { b == 32 || b == 9 || b == 10 || b == 13 }
+
+fn skip_hdr_ws(buf, i) {
+    if i < len(buf) && is_hdr_ws(buf[i]) { skip_hdr_ws(buf, i + 1) } else { i }
+}
+
+fn skip_comment_line(buf, i) {
+    if i < len(buf) && buf[i] != 10 { skip_comment_line(buf, i + 1) } else { i }
+}
+
+fn scan_hdr_token(buf, i) {
+    if i < len(buf) && !is_hdr_ws(buf[i]) && buf[i] != 35 { scan_hdr_token(buf, i + 1) } else { i }
+}
+
+fn read_p6_tokens(buf, i, tokens) {
+    if len(tokens) >= 4 || i >= len(buf) {
+        {tokens: tokens, offset: i + 1}
+    } else {
+        let j = skip_hdr_ws(buf, i);
+        if j < len(buf) && buf[j] == 35 {
+            read_p6_tokens(buf, skip_comment_line(buf, j), tokens)
+        } else {
+            let end_idx = scan_hdr_token(buf, j);
+            if end_idx > j {
+                let tok = ascii_from_bytes(slice(buf, j, end_idx));
+                read_p6_tokens(buf, end_idx, append(tokens, tok))
+            } else {
+                {tokens: tokens, offset: end_idx + 1}
+            }
+        }
+    }
+}
+
+fn gaussian_pixel(resized, out_w, out_h, x, y, weights) {
+    let offsets = [-2, -1, 0, 1, 2];
+    let acc = fold(offsets, 0.0, fn(row_acc, ky) {
+        let sy = clamp_int(y + ky, 0, out_h - 1);
+        let wy = weights[ky + 2];
+        fold(offsets, row_acc, fn(col_acc, kx) {
+            let sx = clamp_int(x + kx, 0, out_w - 1);
+            col_acc + resized[sy * out_w + sx] * wy * weights[kx + 2]
+        })
+    });
+    acc / 256.0
+}
+
+fn process_image(raw, out_w, out_h) {
+    let hdr = read_p6_tokens(raw, 0, []);
+    let in_w = parse_int(hdr.tokens[1]);
+    let in_h = parse_int(hdr.tokens[2]);
+    let in_count = in_w * in_h;
+
+    let gray = map(range(0, in_count), fn(p) {
+        let off = hdr.offset + p * 3;
+        0.299 * raw[off] + 0.587 * raw[off + 1] + 0.114 * raw[off + 2]
+    });
+
+    let out_count = out_w * out_h;
+    let resized = map(range(0, out_count), fn(idx) {
+        let dy = floor_div(idx, out_w);
+        let dx = idx % out_w;
+        let sy = if out_h > 1 { dy * (in_h - 1) / (out_h - 1) } else { 0.0 };
+        let sx = if out_w > 1 { dx * (in_w - 1) / (out_w - 1) } else { 0.0 };
+        let y0 = math_floor(sy);
+        let y1 = if y0 + 1 < in_h { y0 + 1 } else { in_h - 1 };
+        let x0 = math_floor(sx);
+        let x1 = if x0 + 1 < in_w { x0 + 1 } else { in_w - 1 };
+        let fy = sy - y0;
+        let fx = sx - x0;
+        let v00 = gray[y0 * in_w + x0];
+        let v10 = gray[y0 * in_w + x1];
+        let v01 = gray[y1 * in_w + x0];
+        let v11 = gray[y1 * in_w + x1];
+        (1.0 - fx) * (1.0 - fy) * v00
+            + fx * (1.0 - fy) * v10
+            + (1.0 - fx) * fy * v01
+            + fx * fy * v11
+    });
+
+    let weights = [1.0, 4.0, 6.0, 4.0, 1.0];
+    let blurred = map(range(0, out_count), fn(idx) {
+        let y = floor_div(idx, out_w);
+        let x = idx % out_w;
+        gaussian_pixel(resized, out_w, out_h, x, y, weights)
+    });
+
+    let edges = map(range(0, out_count), fn(idx) {
+        let y = floor_div(idx, out_w);
+        let x = idx % out_w;
+        let ym1 = clamp_int(y - 1, 0, out_h - 1) * out_w;
+        let y0 = y * out_w;
+        let yp1 = clamp_int(y + 1, 0, out_h - 1) * out_w;
+        let xm1 = clamp_int(x - 1, 0, out_w - 1);
+        let xp1 = clamp_int(x + 1, 0, out_w - 1);
+        let gx = -blurred[ym1 + xm1] + blurred[ym1 + xp1]
+            - 2.0 * blurred[y0 + xm1] + 2.0 * blurred[y0 + xp1]
+            - blurred[yp1 + xm1] + blurred[yp1 + xp1];
+        let gy = -blurred[ym1 + xm1] - 2.0 * blurred[ym1 + x] - blurred[ym1 + xp1]
+            + blurred[yp1 + xm1] + 2.0 * blurred[yp1 + x] + blurred[yp1 + xp1];
+        math_sqrt(gx * gx + gy * gy)
+    });
+
+    let extrema = fold(edges, {min_v: edges[0], max_v: edges[0]}, fn(acc, m) {
+        {
+            min_v: if m < acc.min_v { m } else { acc.min_v },
+            max_v: if m > acc.max_v { m } else { acc.max_v }
+        }
+    });
+
+    let span = extrema.max_v - extrema.min_v;
+    let pixels = map(edges, fn(m) {
+        if span < 1e-12 {
+            0
+        } else {
+            clamp_int(math_floor((m - extrema.min_v) * 255.0 / span + 0.5), 0, 255)
+        }
+    });
+
+    let stats = fold(pixels, {min_b: 255, max_b: 0, sum: 0}, fn(acc, v) {
+        {
+            min_b: if v < acc.min_b { v } else { acc.min_b },
+            max_b: if v > acc.max_b { v } else { acc.max_b },
+            sum: acc.sum + v
+        }
+    });
+
+    let header_bytes = to_bytes(format("P5\n{0} {1}\n255\n", [out_w, out_h]));
+    {
+        pgm_bytes: concat_bytes(header_bytes, pixels),
+        width: out_w,
+        height: out_h,
+        min_byte: stats.min_b,
+        max_byte: stats.max_b,
+        mean: stats.sum / out_count,
+        sum: stats.sum
+    }
+}

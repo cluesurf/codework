@@ -1,0 +1,20 @@
+-- CLI harness for 08-image-processing in Prism.
+import Os
+import Fs
+import Array
+import Format
+import Code
+
+fn main() =
+  let cli_args = Os.args()
+  if Array.length(cli_args) < 5 then
+    println("Usage: program <input_ppm> <output_pgm> <out_width> <out_height> [workers]")
+    Os.exit(1)
+  else
+    let raw = Fs.read_bytes(Array.get(cli_args, 1))
+    let out_w = parse_int_or(Array.get(cli_args, 3), 1)
+    let out_h = parse_int_or(Array.get(cli_args, 4), 1)
+    match Code.process_image(raw, out_w, out_h) of
+      ImageResult(pgm, width, height, min_b, max_b, mean, total_sum) =>
+        Fs.write_bytes(Array.get(cli_args, 2), pgm)
+        println("dimensions {width}x{height} min {min_b} max {max_b} mean {Format.fixed(mean, 4)} sum {total_sum}")

@@ -1,0 +1,34 @@
+namespace Bench.WordFrequencyMain
+using Pop.Fs
+using Pop.Process
+using Words = Bench.WordFrequency
+
+function main()
+    local args = Process.args()
+    if Array.length(args) < 2 then
+        print("usage: word-frequency <input_file> [top_n]")
+        Process.exit(1)
+    end
+
+    local topN = 10
+    if Array.length(args) > 2 then
+        topN = Int.parse(args[2]) ?? 10
+    end
+
+    local raw = Fs.readBytes(args[1])
+    match raw
+    when Result.Ok(bytes) then
+        local summary = Words.countWords(bytes)
+        local limit = if topN < summary.uniqueWords then topN else summary.uniqueWords
+        local i = 0
+        while i < limit do
+            local entry = summary.entries[i]
+            print(`{entry.word} {entry.count}`)
+            i = i + 1
+        end
+        print(`total {summary.totalWords} unique {summary.uniqueWords}`)
+    when Result.Err(err) then
+        print(`error: {err}`)
+        Process.exit(1)
+    end
+end

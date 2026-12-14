@@ -1,0 +1,183 @@
+import Std.Array.{Array}
+import Std.Bytes.{Bytes}
+
+type ImageStats(
+  width: Int,
+  height: Int,
+  min_u8: Int,
+  max_u8: Int,
+  mean: Float,
+  sum: Int,
+  pgm_bytes: Bytes,
+)
+
+fn is_ws(b: Int) -> Bool {
+  b == 32 || b == 9 || b == 10 || b == 13
+}
+
+fn clamp_int(v: Int, lo: Int, hi: Int) -> Int {
+  if v < lo { lo } else if v > hi { hi } else { v }
+}
+
+fn skip_comment_line(bytes: Bytes, pos: Int, n: Int) -> Int {
+  if pos < n && Bytes.get(bytes, pos) != 10 {
+    skip_comment_line(bytes, pos + 1, n)
+  } else {
+    pos
+  }
+}
+
+fn skip_ws_and_comments(bytes: Bytes, pos: Int, n: Int) -> Int {
+  if pos >= n {
+    pos
+  } else {
+    b = Bytes.get(bytes, pos)
+    if b == 35 {
+      skip_ws_and_comments(bytes, skip_comment_line(bytes, pos + 1, n), n)
+    } else if is_ws(b) {
+      skip_ws_and_comments(bytes, pos + 1, n)
+    } else {
+      pos
+    }
+  }
+}
+
+fn scan_token_end(bytes: Bytes, pos: Int, n: Int) -> Int {
+  if pos < n && !is_ws(Bytes.get(bytes, pos)) && Bytes.get(bytes, pos) != 35 {
+    scan_token_end(bytes, pos + 1, n)
+  } else {
+    pos
+  }
+}
+
+fn read_ppm_token(bytes: Bytes, pos: Int) -> (String, Int) {
+  n = Bytes.length(bytes)
+  start = skip_ws_and_comments(bytes, pos, n)
+  end = scan_token_end(bytes, start, n)
+  (Bytes.slice(bytes, start, end) |> Bytes.to_ascii_string, end)
+}
+
+fn blur_pixel(resized: Array[Float], weights: Array[Float], x: Int, y: Int, w: Int, h: Int) -> Float {
+  fn loop_ky(ky: Int, acc: Float) -> Float {
+    if ky > 2 {
+      acc / 256.0
+    } else {
+      sy = clamp_int(y + ky, 0, h - 1)
+      wy = Array.get(weights, ky + 2)
+      fn loop_kx(kx: Int, row_acc: Float) -> Float {
+        if kx > 2 {
+          row_acc
+        } else {
+          sx = clamp_int(x + kx, 0, w - 1)
+          v = Array.get(resized, sy * w + sx)
+          loop_kx(kx + 1, row_acc + v * (wy * Array.get(weights, kx + 2)))
+        }
+      }
+      loop_ky(ky + 1, loop_kx(-2, acc))
+    }
+  }
+  loop_ky(-2, 0.0)
+}
+
+fn sobel_pixel(blurred: Array[Float], x: Int, y: Int, w: Int, h: Int) -> Float {
+  ym = clamp_int(y - 1, 0, h - 1)
+  yp = clamp_int(y + 1, 0, h - 1)
+  xm = clamp_int(x - 1, 0, w - 1)
+  xp = clamp_int(x + 1, 0, w - 1)
+  tl = Array.get(blurred, ym * w + xm)
+  tc = Array.get(blurred, ym * w + x)
+  tr = Array.get(blurred, ym * w + xp)
+  ml = Array.get(blurred, y * w + xm)
+  mr = Array.get(blurred, y * w + xp)
+  bl = Array.get(blurred, yp * w + xm)
+  bc = Array.get(blurred, yp * w + x)
+  br = Array.get(blurred, yp * w + xp)
+  gx = 0.0 - tl + tr - 2.0 * ml + 2.0 * mr - bl + br
+  gy = 0.0 - tl - 2.0 * tc - tr + bl + 2.0 * bc + br
+  Float.sqrt(gx * gx + gy * gy)
+}
+
+## Execute the 5-stage PPM -> PGM grayscale, resize, Gaussian blur, Sobel, and normalize pipeline.
+fn process_ppm(bytes: Bytes, out_w: Int, out_h: Int, _workers: Int) -> ImageStats {
+  (_, p1) = read_ppm_token(bytes, 0)
+  (w_str, p2) = read_ppm_token(bytes, p1)
+  (h_str, p3) = read_ppm_token(bytes, p2)
+  (_, p4) = read_ppm_token(bytes, p3)
+  in_w = Int.parse(w_str) |> Option.or(1)
+  in_h = Int.parse(h_str) |> Option.or(1)
+  pixel_start = if p4 < Bytes.length(bytes) && is_ws(Bytes.get(bytes, p4)) { p4 + 1 } else { p4 }
+
+  in_pixels = in_w * in_h
+  gray = Array.init(in_pixels, |i| {
+    r = Int.to_float(Bytes.get(bytes, pixel_start + i * 3))
+    g = Int.to_float(Bytes.get(bytes, pixel_start + i * 3 + 1))
+    b = Int.to_float(Bytes.get(bytes, pixel_start + i * 3 + 2))
+    0.299 * r + 0.587 * g + 0.114 * b
+  })
+
+  out_pixels = out_w * out_h
+  resized = Array.init(out_pixels, |idx| {
+    dy = idx / out_w
+    dx = idx % out_w
+    sy = if out_h > 1 { Int.to_float(dy * (in_h - 1)) / Int.to_float(out_h - 1) } else { 0.0 }
+    sx = if out_w > 1 { Int.to_float(dx * (in_w - 1)) / Int.to_float(out_w - 1) } else { 0.0 }
+    y0 = Float.to_int(Float.floor(sy))
+    x0 = Float.to_int(Float.floor(sx))
+    y1 = if y0 + 1 < in_h { y0 + 1 } else { in_h - 1 }
+    x1 = if x0 + 1 < in_w { x0 + 1 } else { in_w - 1 }
+    fy = sy - Int.to_float(y0)
+    fx = sx - Int.to_float(x0)
+    v00 = Array.get(gray, y0 * in_w + x0)
+    v10 = Array.get(gray, y0 * in_w + x1)
+    v01 = Array.get(gray, y1 * in_w + x0)
+    v11 = Array.get(gray, y1 * in_w + x1)
+    top = v00 * (1.0 - fx) + v10 * fx
+    bot = v01 * (1.0 - fx) + v11 * fx
+    top * (1.0 - fy) + bot * fy
+  })
+
+  weights = Array.from_list([1.0, 4.0, 6.0, 4.0, 1.0])
+  blurred = Array.init(out_pixels, |idx| blur_pixel(resized, weights, idx % out_w, idx / out_w, out_w, out_h))
+  sobel = Array.init(out_pixels, |idx| sobel_pixel(blurred, idx % out_w, idx / out_w, out_w, out_h))
+
+  fn find_bounds(i: Int, lo: Float, hi: Float) -> (Float, Float) {
+    if i >= out_pixels {
+      (lo, hi)
+    } else {
+      v = Array.get(sobel, i)
+      find_bounds(i + 1, if v < lo { v } else { lo }, if v > hi { v } else { hi })
+    }
+  }
+  (min_v, max_v) = find_bounds(0, 1.0e300, -1.0e300)
+  span = max_v - min_v
+
+  norm = Array.init(out_pixels, |i| {
+    if span < 1.0e-12 {
+      0
+    } else {
+      clamp_int(Float.to_int(Float.floor((Array.get(sobel, i) - min_v) * 255.0 / span + 0.5)), 0, 255)
+    }
+  })
+
+  fn stats_loop(i: Int, lo: Int, hi: Int, total: Int) -> (Int, Int, Int) {
+    if i >= out_pixels {
+      (lo, hi, total)
+    } else {
+      px = Array.get(norm, i)
+      stats_loop(i + 1, if px < lo { px } else { lo }, if px > hi { px } else { hi }, total + px)
+    }
+  }
+  (min_u8, max_u8, sum) = stats_loop(0, 255, 0, 0)
+  header = String.to_bytes("P5\n#{out_w} #{out_h}\n255\n")
+  pgm_bytes = Bytes.concat(header, Bytes.from_array(norm))
+
+  ImageStats(
+    width: out_w,
+    height: out_h,
+    min_u8:,
+    max_u8:,
+    mean: Int.to_float(sum) / Int.to_float(out_pixels),
+    sum:,
+    pgm_bytes:,
+  )
+}

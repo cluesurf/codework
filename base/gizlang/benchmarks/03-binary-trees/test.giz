@@ -1,0 +1,22 @@
+import {makeTree, checkTree, checkDepth} from "./code.giz";
+
+function main(): void {
+    const args: Vec<string> = sys.args();
+    const requested: i64 = args.length > 1 ? (i64.parse(args[1]) ?? 14) : 14;
+    const minDepth: i64 = 4;
+    const effectiveMax: i64 = requested < minDepth + 2 ? minDepth + 2 : requested;
+    const stretchDepth: i64 = effectiveMax + 1;
+
+    const stretchTree = makeTree(stretchDepth);
+    console.log(`stretch tree of depth ${stretchDepth}\t check: ${checkTree(stretchTree)}`);
+
+    const longLivedTree = makeTree(effectiveMax);
+
+    for (let depth: i64 = minDepth; depth <= effectiveMax; depth += 2) {
+        const iterations: i64 = 1 << (effectiveMax - depth + minDepth);
+        const total = checkDepth(depth, iterations);
+        console.log(`${iterations}\t trees of depth ${depth}\t check: ${total}`);
+    }
+
+    console.log(`long lived tree of depth ${effectiveMax}\t check: ${checkTree(longLivedTree)}`);
+}

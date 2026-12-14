@@ -1,0 +1,35 @@
+import "std.fs"
+import "std.result"
+import "std.sanitize"
+import "./code"
+
+fn main() -> int uses IO, Args, Fs {
+    let argv: list[tainted[str]] = tainted_args()
+    if argv.len() < 2 {
+        println("Usage: expression-evaluator <input_file>")
+        return 1
+    }
+
+    let path: str = sanitize_path(argv.get(1))
+    let content: str = result_unwrap(fs_read_text(path))
+    let lines: list[str] = str_lines(content)
+
+    let mut i: int = 0
+    while i < lines.len() {
+        let trimmed: str = str_trim(lines.get(i).clone())
+        if trimmed.len() > 0 && !str_starts_with(trimmed.clone(), "#") {
+            let res: Result[float, str] = evaluate_line(trimmed)
+            if result_is_ok(res) {
+                let mut v: float = result_unwrap(res)
+                if v == 0.0 {
+                    v = 0.0
+                }
+                println("ok " + float_format(v, 6))
+            } else {
+                println("error " + result_unwrap_err(res))
+            }
+        }
+        i = i + 1
+    }
+    return 0
+}

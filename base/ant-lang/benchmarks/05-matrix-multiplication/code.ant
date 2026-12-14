@@ -1,0 +1,46 @@
+type MatrixSummary = {
+  size: int,
+  trace: float,
+  sum: float,
+  c00: float,
+  cmid: float,
+  clast: float,
+}
+
+func multiplyMatrices(n: int, a: Array[float], b: Array[float]): MatrixSummary {
+  var c: Array[float] = []
+  for _ in Iter.range(0, n * n) {
+    Array.push(c, 0.0)
+  }
+
+  for i in Iter.range(0, n) {
+    var rowA = i * n
+    for k in Iter.range(0, n) {
+      var aik = a[rowA + k]
+      var rowB = k * n
+      for j in Iter.range(0, n) {
+        c[rowA + j] += aik * b[rowB + j]
+      }
+    }
+  }
+
+  var trace = 0.0
+  for d in Iter.range(0, n) {
+    trace += c[d * n + d]
+  }
+
+  var total = 0.0
+  for idx in Iter.range(0, n * n) {
+    total += c[idx]
+  }
+
+  var mid = n / 2
+  MatrixSummary{
+    size: n,
+    trace: trace,
+    sum: total,
+    c00: c[0],
+    cmid: c[mid * n + mid],
+    clast: c[(n - 1) * n + (n - 1)],
+  }
+}

@@ -1,0 +1,37 @@
+import "std.result"
+import "std.sanitize"
+import "./code"
+
+fn main() -> int uses IO, Args {
+    let argv: list[tainted[str]] = tainted_args()
+    let mut max_depth: int = 14
+    if argv.len() > 1 {
+        let parsed: Result[int, str] = int_parse(sanitize_alnum(argv.get(1)))
+        max_depth = result_unwrap_or(parsed, 14)
+    }
+
+    let min_depth: int = 4
+    let mut effective_max: int = max_depth
+    if min_depth + 2 > effective_max {
+        effective_max = min_depth + 2
+    }
+    let stretch_depth: int = effective_max + 1
+
+    let stretch_tree: TreeNode = make_tree(stretch_depth)
+    let stretch_check: int = check_tree(stretch_tree)
+    println("stretch tree of depth " + stretch_depth.to_str() + "\t check: " + stretch_check.to_str())
+
+    let long_lived_tree: TreeNode = make_tree(effective_max)
+
+    let mut depth: int = min_depth
+    while depth <= effective_max {
+        let iterations: int = pow2(effective_max - depth + min_depth)
+        let total: int = run_depth_iterations(depth, iterations)
+        println(iterations.to_str() + "\t trees of depth " + depth.to_str() + "\t check: " + total.to_str())
+        depth = depth + 2
+    }
+
+    let long_check: int = check_tree(long_lived_tree)
+    println("long lived tree of depth " + effective_max.to_str() + "\t check: " + long_check.to_str())
+    return 0
+}

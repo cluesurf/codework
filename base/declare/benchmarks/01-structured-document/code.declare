@@ -1,0 +1,117 @@
+// Structured benchmark summary card in Declare
+// Expresses heading, escaped constraint expression (<, >, &), aligned numeric rows, and code/math blocks.
+
+View BenchmarkSummaryCard [
+    width = 768,
+    padding = 24,
+    fill = white,
+    textColor = "#18181b",
+
+    title: string = "02. Prime Sieve Summary",
+    constraintText: string = "Bounds: 2 <= n < 1000000 & limit > 1",
+    codeSnippet: string = "for (let p = 2; p * p <= limit; p += 1) { if (prime[p]) markMultiples(p); }",
+    formulaText: string = "pi(1000000) = 78498, sum(p <= 1000000) = 37550402023",
+    rows: Array<{ language: string; medianMicroseconds: number; peakMemoryKilobytes: number; status: string }> = [
+        { language: "Rust", medianMicroseconds: 1420, peakMemoryKilobytes: 2816, status: "pass" },
+        { language: "iyi", medianMicroseconds: 1680, peakMemoryKilobytes: 3240, status: "pass" },
+        { language: "Dawn", medianMicroseconds: 2190, peakMemoryKilobytes: 4120, status: "pass" },
+        { language: "Xu", medianMicroseconds: 1510, peakMemoryKilobytes: 2640, status: "pass" },
+    ],
+
+    escapeText(raw: string): string {
+        return raw.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")
+    },
+
+    formatNumber(value: number): string {
+        return value.toLocaleString("en-US")
+    },
+
+    Text [
+        x = 24,
+        y = 24,
+        fontSize = 22,
+        fontWeight = 600,
+        text = { title }
+    ],
+
+    Text [
+        x = 24,
+        y = 56,
+        fontSize = 14,
+        textColor = "#52525b",
+        text = { escapeText(constraintText) }
+    ],
+
+    // Table header with right-aligned numeric columns
+    View [
+        x = 24,
+        y = 92,
+        width = 720,
+        height = 36,
+        fill = "#f4f4f5",
+
+        Text [ x = 12, y = 10, fontWeight = 600, text = "Language" ],
+        Text [ x = 360, y = 10, width = 140, textAlign = right, fontWeight = 600, text = "Median (us)" ],
+        Text [ x = 516, y = 10, width = 120, textAlign = right, fontWeight = 600, text = "Peak (KB)" ],
+        Text [ x = 648, y = 10, width = 64, fontWeight = 600, text = "Status" ]
+    ],
+
+    // Data rows with tabular right-aligned numeric columns
+    View [
+        x = 24,
+        y = 128,
+        width = 720,
+        height = { rows.length * 36 },
+
+        for (row, index) in { rows } [
+            View [
+                x = 0,
+                y = { index * 36 },
+                width = 720,
+                height = 36,
+                fill = { index % 2 === 0 ? "#ffffff" : "#f4f4f5" },
+
+                Text [ x = 12, y = 10, text = { row.language } ],
+                Text [ x = 360, y = 10, width = 140, textAlign = right, fontFamily = monospace, text = { formatNumber(row.medianMicroseconds) } ],
+                Text [ x = 516, y = 10, width = 120, textAlign = right, fontFamily = monospace, text = { formatNumber(row.peakMemoryKilobytes) } ],
+                Text [ x = 648, y = 10, width = 64, text = { row.status } ]
+            ]
+        ]
+    ],
+
+    // Code block
+    View [
+        x = 24,
+        y = { 144 + rows.length * 36 },
+        width = 720,
+        height = 48,
+        fill = "#18181b",
+
+        Text [
+            x = 16,
+            y = 14,
+            fontFamily = monospace,
+            fontSize = 14,
+            textColor = "#fafafa",
+            text = { escapeText(codeSnippet) }
+        ]
+    ],
+
+    // Math summary block
+    View [
+        x = 24,
+        y = { 204 + rows.length * 36 },
+        width = 720,
+        height = 44,
+        fill = "#f4f4f5",
+
+        Text [
+            x = 16,
+            y = 12,
+            fontFamily = monospace,
+            fontSize = 14,
+            textColor = "#18181b",
+            text = { formulaText }
+        ]
+    ]
+]

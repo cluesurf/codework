@@ -1,0 +1,45 @@
+import importlib.machinery
+import importlib.util
+import os
+import sys
+
+
+def load_solution():
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "code.vl")
+    loader = importlib.machinery.SourceFileLoader("benchmark_code", path)
+    spec = importlib.util.spec_from_loader("benchmark_code", loader)
+    module = importlib.util.module_from_spec(spec)
+    loader.exec_module(module)
+    return module
+
+
+def main() -> None:
+    if len(sys.argv) < 5:
+        sys.stderr.write(
+            "Usage: test.vl <input_ppm> <output_pgm> <out_width> <out_height> [workers]\n"
+        )
+        sys.exit(1)
+
+    solution = load_solution()
+    input_path = sys.argv[1]
+    output_path = sys.argv[2]
+    out_w = int(sys.argv[3])
+    out_h = int(sys.argv[4])
+
+    with open(input_path, "rb") as handle:
+        raw = handle.read()
+
+    pixels, min_b, max_b, mean, total = solution.process_image(raw, out_w, out_h)
+    header = ("P5\n%d %d\n255\n" % (out_w, out_h)).encode("ascii")
+    with open(output_path, "wb") as handle:
+        handle.write(header)
+        handle.write(pixels)
+
+    print(
+        "dimensions %dx%d min %d max %d mean %.4f sum %d"
+        % (out_w, out_h, min_b, max_b, mean, total)
+    )
+
+
+if __name__ == "__main__":
+    main()

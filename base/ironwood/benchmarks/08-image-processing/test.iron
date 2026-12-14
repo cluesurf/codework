@@ -1,0 +1,35 @@
+package org.codework.benchmark;
+
+import ironwood.io.FileInputStream;
+import ironwood.io.FileOutputStream;
+import ironwood.io.IOException;
+
+public class Test {
+
+    public static void main(String[] args) throws IOException {
+        String inputPath = args[0];
+        String outputPath = args[1];
+        int outputWidth = Integer.parseInt(args[2]);
+        int outputHeight = Integer.parseInt(args[3]);
+
+        FileInputStream input = new FileInputStream(inputPath);
+        defer input.close();
+        byte[] raw = input.readAllBytes();
+
+        Code.ImageOutput result = Code.processImage(raw, outputWidth, outputHeight);
+
+        FileOutputStream output = new FileOutputStream(outputPath);
+        defer output.close();
+        output.write(result.pgmBytes);
+
+        System.out.printf(
+            "dimensions %dx%d min %d max %d mean %.4f sum %d\n",
+            outputWidth,
+            outputHeight,
+            result.minimumByte,
+            result.maximumByte,
+            result.mean,
+            result.pixelSum
+        );
+    }
+}

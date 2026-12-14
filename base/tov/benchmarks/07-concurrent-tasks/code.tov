@@ -1,0 +1,59 @@
+// Authored from upstream Tov documentation awaiting maintainer execution verification.
+// Bounded-concurrency HTTP job runner using async/await and fetch().
+
+export type JobInput = {
+  id: string
+  timeoutMs: int
+}
+
+export type JobResult =
+  | { id: string, status: "ok", value: int }
+  | { id: string, status: "http_error", code: int }
+  | { id: string, status: "timeout" }
+
+export async function runSingleJob(baseUrl: string, job: JobInput): Promise<JobResult> {
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), job.timeoutMs)
+  try {
+    const response = await fetch(`${baseUrl}/job/${encodeURIComponent(job.id)}`, {
+      signal: controller.signal,
+    })
+    if (response.status !== 200) {
+      await response.text().catch(() => "")
+      return { id: job.id, status: "http_error", code: response.status }
+    }
+    const body = (await response.text()).trim()
+    return { id: job.id, status: "ok", value: parseInt(body, 10) }
+  } catch {
+    return { id: job.id, status: "timeout" }
+  } finally {
+    clearTimeout(timer)
+  }
+}
+
+export async function runJobs(baseUrl: string, jobs: JobInput[], concurrency: int): Promise<JobResult[]> {
+  const results: JobResult[] = []
+  let nextIndex: int = 0
+  const workerCount: int = Math.min(concurrency, Math.max(1, jobs.length))
+
+  async function worker(): Promise<void> {
+    while (true) {
+      const index = nextIndex
+      nextIndex++
+      if (index >= jobs.length) {
+        return
+      }
+      const outcome = await runSingleJob(baseUrl, jobs[index]!)
+      results.push(outcome)
+    }
+  }
+
+  const workers: Promise<void>[] = []
+  for (let i: int = 0; i < workerCount; i++) {
+    workers.push(worker())
+  }
+  await Promise.all(workers)
+
+  results.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
+  return results
+}

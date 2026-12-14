@@ -1,0 +1,27 @@
+import Std.Platform.{Platform}
+import Std.Console.{Console}
+import Std.Process.{Process}
+import Std.Files.{Files}
+import Code
+
+fn main() {
+  with Platform {
+    console <- Console
+    process <- Process
+    files <- Files
+    args = process.args()
+    (List.get(args, 1), List.get(args, 2), List.get(args, 3), List.get(args, 4)) match {
+      (Some(input_path), Some(output_path), Some(w_str), Some(h_str)) -> {
+        out_w = Int.parse(w_str) |> Option.or(1)
+        out_h = Int.parse(h_str) |> Option.or(1)
+        workers = List.get(args, 5) |> Option.and_then(Int.parse) |> Option.or(1)
+        raw = files.read_bytes(input_path)
+        stats = Code.process_ppm(raw, out_w, out_h, workers)
+        files.write_bytes(output_path, stats.pgm_bytes)
+        mean_str = Float.format_fixed(stats.mean, 4)
+        console.print_line("dimensions #{stats.width}x#{stats.height} min #{stats.min_u8} max #{stats.max_u8} mean #{mean_str} sum #{stats.sum}")
+      }
+      _ -> console.print_error_line("Usage: image-processing <input_ppm> <output_pgm> <out_w> <out_h> [workers]")
+    }
+  }
+}

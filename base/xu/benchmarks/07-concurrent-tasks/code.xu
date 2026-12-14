@@ -1,0 +1,80 @@
+#http
+#strconv
+#strings
+
+struct JobSpec {
+    job_id string
+    timeout_ms i64
+}
+
+struct JobResult {
+    job_id string
+    status string
+    detail i64
+}
+
+struct WorkItem {
+    index int
+    job_id string
+    timeout_ms i64
+}
+
+fn run_job(base_url string, job_id string, timeout_ms i64) JobResult {
+    if timeout_ms <= 0 {
+        << JobResult{job_id: job_id, status: "timeout", detail: 0}
+    }
+    encoded := http.url_encode(job_id)
+    url := "${base_url}/job/${encoded}"
+    resp := http.get_timeout(url, timeout_ms) >>> (err) {
+        << JobResult{job_id: job_id, status: "timeout", detail: 0}
+    }
+    if resp.status != 200 {
+        << JobResult{job_id: job_id, status: "http_error", detail: resp.status}
+    }
+    val := strconv.parse_i64(strings.trim(resp.body)) >>> (err) {
+        << JobResult{job_id: job_id, status: "timeout", detail: 0}
+    }
+    << JobResult{job_id: job_id, status: "ok", detail: val}
+}
+
+fn worker_loop(base_url string, jobs chan WorkItem, out chan JobResult) {
+    while true {
+        item := <-jobs >>> (closed) { <- }
+        res := run_job(base_url, item.job_id, item.timeout_ms)
+        out <- res
+    }
+}
+
+fn run_all_jobs(base_url string, specs &[$]JobSpec, concurrency int) []JobResult {
+    if specs.len == 0 { << []JobResult{} }
+
+    $workers := concurrency
+    if workers < 1 { workers = 1 }
+    if workers > specs.len { workers = specs.len }
+
+    jobs_ch := chan WorkItem{cap: specs.len}
+    out_ch := chan JobResult{cap: specs.len}
+
+    for i in 0:specs.len {
+        jobs_ch <- WorkItem{index: i, job_id: specs[i].job_id, timeout_ms: specs[i].timeout_ms}
+    }
+    jobs_ch.close()
+
+    xu.scope {
+        for w in 0:workers {
+            xu worker_loop(base_url, jobs_ch, out_ch)
+        }
+    }
+
+    $results := []JobResult{}
+    for i in 0:specs.len {
+        results.push(<-out_ch)
+    }
+
+    results.sort_by(fn (a &JobResult, b &JobResult) int {
+        if a.job_id < b.job_id { << -1 }
+        if a.job_id > b.job_id { << 1 }
+        << 0
+    })
+    << results
+}

@@ -1,0 +1,39 @@
+enum IntList {
+  Nil,
+  Cons(head: I64, tail: Box<IntList>),
+}
+
+export fun isSorted(xs: &IntList): Bool =
+  when (xs) {
+    is IntList.Nil -> true
+    is IntList.Cons(h, t) ->
+      when (&*t) {
+        is IntList.Nil -> true
+        is IntList.Cons(h2, _) -> *h <= *h2 && isSorted(&*t)
+      }
+  }
+
+export fun contains(xs: &IntList, target: I64): Bool =
+  when (xs) {
+    is IntList.Nil -> false
+    is IntList.Cons(h, t) -> *h == target || contains(&*t, target)
+  }
+
+export fun insertSorted(x: I64, xs: IntList): IntList =
+  when (xs) {
+    is IntList.Nil -> IntList.Cons(x, Box.new(IntList.Nil))
+    is IntList.Cons(h, t) ->
+      if (x <= h) {
+        IntList.Cons(x, Box.new(IntList.Cons(h, t)))
+      } else {
+        IntList.Cons(h, Box.new(insertSorted(x, *t)))
+      }
+  }
+
+law insert_preserves_sorted(x: I64, xs: IntList):
+  !isSorted(&xs) || isSorted(&insertSorted(x, xs))
+  proof by induction xs
+
+law insert_membership(x: I64, y: I64, xs: IntList):
+  contains(&insertSorted(x, xs), y) == (y == x || contains(&xs, y))
+  proof by induction xs

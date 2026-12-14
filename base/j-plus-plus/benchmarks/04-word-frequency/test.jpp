@@ -1,0 +1,25 @@
+import "./code.jpp";
+budget {calls: 0, cost: 0.0, depth: 2000000};
+
+let argv = env_args();
+let path = argv[1];
+let top_n = if len(argv) > 2 { parse_int(argv[2]) } else { 10 };
+
+let raw = read_bytes(path);
+let stats = count_words(raw);
+let limit = if top_n < stats.unique_words { top_n } else { stats.unique_words };
+
+fn print_top(entries, idx, limit) {
+    if idx >= limit {
+        unit
+    } else {
+        let entry = entries[idx];
+        println(format("{0} {1}", [entry.word, entry.count]));
+        print_top(entries, idx + 1, limit)
+    }
+}
+
+let _ = print_top(stats.entries, 0, limit);
+println(format("total {0} unique {1}", [stats.total_words, stats.unique_words]));
+
+{total: stats.total_words, unique: stats.unique_words, top: slice(stats.entries, 0, limit)}

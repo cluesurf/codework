@@ -1,0 +1,35 @@
+-- CLI harness for 03-binary-trees in Prism.
+import Os
+import Array
+import Code
+
+fn sum_trees(depth : Int, remaining : Int, acc : I64) : I64 =
+  if remaining <= 0 then acc
+  else sum_trees(depth, remaining - 1, acc + Code.check_tree(Code.make_tree(depth)))
+
+fn sweep_depths(depth : Int, min_depth : Int, max_depth : Int) : Unit =
+  if depth > max_depth then ()
+  else
+    let iterations = bit_shift_left(1, max_depth - depth + min_depth)
+    let total = sum_trees(depth, iterations, 0)
+    println("{iterations}\t trees of depth {depth}\t check: {total}")
+    sweep_depths(depth + 2, min_depth, max_depth)
+
+fn main() =
+  let cli_args = Os.args()
+  let min_depth = 4
+  let requested =
+    if Array.length(cli_args) > 1 then
+      parse_int_or(Array.get(cli_args, 1), 14)
+    else
+      14
+  let effective_max = if requested < min_depth + 2 then min_depth + 2 else requested
+  let stretch_depth = effective_max + 1
+
+  let stretch_check = Code.check_tree(Code.make_tree(stretch_depth))
+  println("stretch tree of depth {stretch_depth}\t check: {stretch_check}")
+
+  let long_lived = Code.make_tree(effective_max)
+  sweep_depths(min_depth, min_depth, effective_max)
+  let long_check = Code.check_tree(long_lived)
+  println("long lived tree of depth {effective_max}\t check: {long_check}")

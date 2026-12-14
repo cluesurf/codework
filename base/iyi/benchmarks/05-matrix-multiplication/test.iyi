@@ -1,0 +1,24 @@
+module main
+
+import code::{multiply_matrices, summarize_matrix}
+import std/format::{sprintf}
+
+args = Program.args
+if args.size < 1
+  puts "Usage: test.iyi <input_file>"
+  exit 1
+end
+
+tokens = File.read(args[0]).split
+size = tokens[0].to_i32
+count = size * size
+left = Array(Float64).new(count) { |i| tokens[1 + i].to_f64 }
+right = Array(Float64).new(count) { |i| tokens[1 + count + i].to_f64 }
+
+product = multiply_matrices(size, left, right)
+trace, total, c0, cm, cl = summarize_matrix(size, product)
+
+puts "size #{size}"
+puts sprintf("trace %.6f", trace)
+puts sprintf("sum %.6f", total)
+puts sprintf("corners %.6f %.6f %.6f", c0, cm, cl)

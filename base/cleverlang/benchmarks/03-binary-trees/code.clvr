@@ -1,0 +1,35 @@
+enum TreeNode {
+  Leaf,
+  Branch(left: Box<TreeNode>, right: Box<TreeNode>),
+}
+
+export fun makeTree(depth: U32): TreeNode {
+  if (depth == 0u32) {
+    TreeNode.Leaf
+  } else {
+    TreeNode.Branch(
+      Box.new(makeTree(depth - 1u32)),
+      Box.new(makeTree(depth - 1u32))
+    )
+  }
+}
+
+export fun checkTree(node: &TreeNode): U64 {
+  when (node) {
+    is TreeNode.Leaf -> 1u64
+    is TreeNode.Branch(left, right) -> 1u64 + checkTree(&*left) + checkTree(&*right)
+  }
+}
+
+export fun runDepthIterations(depth: U32, iterations: U32): U64 {
+  var total: U64 = 0u64
+  for (i in 0u32 until iterations) {
+    val tree = makeTree(depth)
+    total = total + checkTree(&tree)
+  }
+  total
+}
+
+law leaf_check_one():
+  checkTree(&makeTree(0u32)) == 1u64
+  proof by simp

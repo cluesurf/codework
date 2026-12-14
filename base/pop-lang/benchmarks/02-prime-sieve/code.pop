@@ -1,0 +1,52 @@
+namespace Bench.PrimeSieve
+
+public record SieveResult
+    count: Int64
+    lastPrime: Int64
+    sum: Int64
+end
+
+public function sievePrimes(limit: Int64): SieveResult
+    if limit < 2 then
+        return SieveResult {
+            count = 0,
+            lastPrime = 0,
+            sum = 0,
+        }
+    end
+
+    local isPrime = Array.filled(limit + 1, true)
+    isPrime[0] = false
+    isPrime[1] = false
+
+    local p: Int64 = 2
+    while p * p <= limit do
+        if isPrime[p] then
+            local m = p * p
+            while m <= limit do
+                isPrime[m] = false
+                m = m + p
+            end
+        end
+        p = p + 1
+    end
+
+    local count: Int64 = 0
+    local lastPrime: Int64 = 0
+    local sum: Int64 = 0
+    local n: Int64 = 2
+    while n <= limit do
+        if isPrime[n] then
+            count = count + 1
+            lastPrime = n
+            sum = sum + n
+        end
+        n = n + 1
+    end
+
+    return SieveResult {
+        count = count,
+        lastPrime = lastPrime,
+        sum = sum,
+    }
+end

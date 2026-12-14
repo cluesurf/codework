@@ -1,0 +1,113 @@
+// BOF harness for 07-concurrent-tasks in Entropia.
+use bof;
+use_c "stdlib/win32/fileapi.h";
+use_c "stdlib/win32/memoryapi.h";
+use code;
+
+fn parse_port(url: char*, host_out: char*) -> u16 {
+    var i: u64 = 0;
+    // Skip http:// prefix if present.
+    if url[0] == 'h' && url[4] == ':' { i = 7; }
+    var h: u64 = 0;
+    while url[i] != (char)0 && url[i] != ':' && url[i] != '/' {
+        host_out[h] = url[i];
+        h = h + 1;
+        i = i + 1;
+    }
+    host_out[h] = (char)0;
+    var port: u16 = 80;
+    if url[i] == ':' {
+        i = i + 1;
+        var p: u32 = 0;
+        while url[i] >= '0' && url[i] <= '9' {
+            p = p * 10 + (u32)(url[i] - '0');
+            i = i + 1;
+        }
+        port = (u16)p;
+    }
+    ret port;
+}
+
+fn go(args: char*, len: int) -> void {
+    var parser: datap;
+    BeaconDataParse(&parser, args, len);
+    var base_url: char* = BeaconDataExtract(&parser, 0);
+    var jobs_path: char* = BeaconDataExtract(&parser, 0);
+    var concurrency_in: int = BeaconDataInt(&parser);
+    var concurrency: u64 = 4;
+    if concurrency_in > 0 { concurrency = (u64)concurrency_in; }
+
+    var host: char[128];
+    var port: u16 = parse_port(base_url, (char*)host);
+
+    var handle: void* = (void*)Kernel32.CreateFileA(
+        jobs_path, GENERIC_READ, FILE_SHARE_READ, (void*)0, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, (void*)0);
+    if (u64)handle == 0xFFFFFFFFFFFFFFFF { ret; }
+    var file_size: u32 = Kernel32.GetFileSize(handle, (u32*)0);
+    var raw: u8* = (u8*)Kernel32.VirtualAlloc(
+        (void*)0, (u64)file_size + 1, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
+    var read_len: u32 = 0;
+    Kernel32.ReadFile(handle, (void*)raw, file_size, &read_len, (void*)0);
+    Kernel32.CloseHandle(handle);
+
+    var jobs: JobEntry* = (JobEntry*)Kernel32.VirtualAlloc(
+        (void*)0, 4096 * (u64)sizeof(JobEntry), MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
+    var job_count: u64 = 0;
+
+    var line_start: u64 = 0;
+    var i: u64 = 0;
+    while i <= (u64)read_len {
+        if i == (u64)read_len || raw[i] == 10 {
+            var s: u64 = line_start;
+            var e: u64 = i;
+            line_start = i + 1;
+            while s < e && (raw[s] == 32 || raw[s] == 9 || raw[s] == 13) { s = s + 1; }
+            while e > s && (raw[e - 1] == 32 || raw[e - 1] == 9 || raw[e - 1] == 13) { e = e - 1; }
+            if s < e && raw[s] != 35 {
+                var k: u64 = 0;
+                while s < e && raw[s] != 32 && raw[s] != 9 && k < 63 {
+                    jobs[job_count].id[k] = (char)raw[s];
+                    k = k + 1;
+                    s = s + 1;
+                }
+                jobs[job_count].id[k] = (char)0;
+                while s < e && (raw[s] == 32 || raw[s] == 9) { s = s + 1; }
+                var t_ms: u32 = 0;
+                while s < e && raw[s] >= 48 && raw[s] <= 57 {
+                    t_ms = t_ms * 10 + (u32)(raw[s] - 48);
+                    s = s + 1;
+                }
+                jobs[job_count].timeout_ms = t_ms;
+                job_count = job_count + 1;
+            }
+        }
+        i = i + 1;
+    }
+
+    run_jobs((char*)host, port, jobs, job_count, concurrency);
+
+    var completed: u64 = 0;
+    var failed: u64 = 0;
+    var checksum: i64 = 0;
+    var r: u64 = 0;
+    while r < job_count {
+        if jobs[r].status == 0 {
+            completed = completed + 1;
+            checksum = checksum + jobs[r].detail;
+            BeaconPrintf(CALLBACK_OUTPUT, str.format("{s} ok {d}\n", (char*)jobs[r].id, jobs[r].detail));
+        } else if jobs[r].status == 1 {
+            failed = failed + 1;
+            BeaconPrintf(CALLBACK_OUTPUT, str.format("{s} http_error {d}\n", (char*)jobs[r].id, jobs[r].detail));
+        } else {
+            failed = failed + 1;
+            BeaconPrintf(CALLBACK_OUTPUT, str.format("{s} timeout\n", (char*)jobs[r].id));
+        }
+        r = r + 1;
+    }
+    BeaconPrintf(CALLBACK_OUTPUT, str.format("completed {u} failed {u} checksum {d}\n",
+                                             completed, failed, checksum));
+
+    Kernel32.VirtualFree((void*)jobs, 0, MEM_RELEASE);
+    Kernel32.VirtualFree((void*)raw, 0, MEM_RELEASE);
+    ret;
+}

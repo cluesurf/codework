@@ -1,0 +1,200 @@
+-- Authored from upstream Prism documentation awaiting maintainer execution verification.
+-- Five-stage P6 PPM to P5 PGM numerical image processing pipeline.
+
+import Array
+import Bytes
+import String
+import Math
+
+pub type ProcessedImage = ImageResult(Bytes, Int, Int, Int, Int, Float, I64)
+
+fn clamp_int(value : Int, low : Int, high : Int) : Int =
+  if value < low then low
+  else if value > high then high
+  else value
+
+fn skip_ws(raw : Bytes, len : Int, i : Int) : Int =
+  if i >= len then i
+  else
+    let b = Bytes.get(raw, i)
+    if b == 32 || b == 9 || b == 10 || b == 13 then skip_ws(raw, len, i + 1)
+    else i
+
+fn skip_comment(raw : Bytes, len : Int, i : Int) : Int =
+  if i >= len then i
+  else if Bytes.get(raw, i) == 10 then i + 1
+  else skip_comment(raw, len, i + 1)
+
+fn read_header_tok(raw : Bytes, len : Int, i : Int, acc : Int) : (Int, Int) =
+  if i >= len then (acc, i)
+  else
+    let b = Bytes.get(raw, i)
+    if b == 32 || b == 9 || b == 10 || b == 13 || b == 35 then (acc, i)
+    else if b >= 48 && b <= 57 then read_header_tok(raw, len, i + 1, acc * 10 + (b - 48))
+    else read_header_tok(raw, len, i + 1, acc)
+
+fn parse_p6_tokens(raw : Bytes, len : Int, i : Int, count : Int, width : Int, height : Int) : (Int, Int, Int) =
+  if count >= 4 then (width, height, i + 1)
+  else
+    let s = skip_ws(raw, len, i)
+    if s < len && Bytes.get(raw, s) == 35 then
+      parse_p6_tokens(raw, len, skip_comment(raw, len, s), count, width, height)
+    else
+      let (val, next_i) = read_header_tok(raw, len, s, 0)
+      let next_w = if count == 1 then val else width
+      let next_h = if count == 2 then val else height
+      parse_p6_tokens(raw, len, next_i, count + 1, next_w, next_h)
+
+fn fill_gray(raw : Bytes, offset : Int, gray : Array(Float), total : Int, i : Int) : Unit =
+  if i >= total then ()
+  else
+    let p = offset + i * 3
+    let v = 0.299 * to_float(Bytes.get(raw, p))
+      + 0.587 * to_float(Bytes.get(raw, p + 1))
+      + 0.114 * to_float(Bytes.get(raw, p + 2))
+    Array.set(gray, i, v)
+    fill_gray(raw, offset, gray, total, i + 1)
+
+fn resize_cols(
+  gray : Array(Float),
+  resized : Array(Float),
+  in_w : Int,
+  out_w : Int,
+  y0 : Int,
+  y1 : Int,
+  fy : Float,
+  dy : Int,
+  dx : Int
+) : Unit =
+  if dx >= out_w then ()
+  else
+    let sx = if out_w > 1 then to_float(dx * (in_w - 1)) / to_float(out_w - 1) else 0.0
+    let x0 = Math.floor_int(sx)
+    let x1 = clamp_int(x0 + 1, 0, in_w - 1)
+    let fx = sx - to_float(x0)
+    let blended = (1.0 - fx) * (1.0 - fy) * Array.get(gray, y0 * in_w + x0)
+      + fx * (1.0 - fy) * Array.get(gray, y0 * in_w + x1)
+      + (1.0 - fx) * fy * Array.get(gray, y1 * in_w + x0)
+      + fx * fy * Array.get(gray, y1 * in_w + x1)
+    Array.set(resized, dy * out_w + dx, blended)
+    resize_cols(gray, resized, in_w, out_w, y0, y1, fy, dy, dx + 1)
+
+fn resize_rows(
+  gray : Array(Float),
+  resized : Array(Float),
+  in_w : Int,
+  in_h : Int,
+  out_w : Int,
+  out_h : Int,
+  dy : Int
+) : Unit =
+  if dy >= out_h then ()
+  else
+    let sy = if out_h > 1 then to_float(dy * (in_h - 1)) / to_float(out_h - 1) else 0.0
+    let y0 = Math.floor_int(sy)
+    let y1 = clamp_int(y0 + 1, 0, in_h - 1)
+    let fy = sy - to_float(y0)
+    resize_cols(gray, resized, in_w, out_w, y0, y1, fy, dy, 0)
+    resize_rows(gray, resized, in_w, in_h, out_w, out_h, dy + 1)
+
+fn gaussian_weight(k : Int) : Float =
+  if k == -2 || k == 2 then 1.0
+  else if k == -1 || k == 1 then 4.0
+  else 6.0
+
+fn blur_pixel_kx(resized : Array(Float), out_w : Int, sy : Int, wy : Float, x : Int, kx : Int, acc : Float) : Float =
+  if kx > 2 then acc
+  else
+    let sx = clamp_int(x + kx, 0, out_w - 1)
+    let next_acc = acc + Array.get(resized, sy * out_w + sx) * wy * gaussian_weight(kx)
+    blur_pixel_kx(resized, out_w, sy, wy, x, kx + 1, next_acc)
+
+fn blur_pixel_ky(resized : Array(Float), out_w : Int, out_h : Int, y : Int, x : Int, ky : Int, acc : Float) : Float =
+  if ky > 2 then acc / 256.0
+  else
+    let sy = clamp_int(y + ky, 0, out_h - 1)
+    let wy = gaussian_weight(ky)
+    let row_sum = blur_pixel_kx(resized, out_w, sy, wy, x, -2, acc)
+    blur_pixel_ky(resized, out_w, out_h, y, x, ky + 1, row_sum)
+
+fn blur_all(resized : Array(Float), blurred : Array(Float), out_w : Int, out_h : Int, idx : Int) : Unit =
+  if idx >= out_w * out_h then ()
+  else
+    let y = idx / out_w
+    let x = idx % out_w
+    Array.set(blurred, idx, blur_pixel_ky(resized, out_w, out_h, y, x, -2, 0.0))
+    blur_all(resized, blurred, out_w, out_h, idx + 1)
+
+fn sobel_all(
+  blurred : Array(Float),
+  edges : Array(Float),
+  out_w : Int,
+  out_h : Int,
+  idx : Int,
+  min_v : Float,
+  max_v : Float
+) : (Float, Float) =
+  if idx >= out_w * out_h then (min_v, max_v)
+  else
+    let y = idx / out_w
+    let x = idx % out_w
+    let ym1 = clamp_int(y - 1, 0, out_h - 1) * out_w
+    let y0 = y * out_w
+    let yp1 = clamp_int(y + 1, 0, out_h - 1) * out_w
+    let xm1 = clamp_int(x - 1, 0, out_w - 1)
+    let xp1 = clamp_int(x + 1, 0, out_w - 1)
+    let gx = -Array.get(blurred, ym1 + xm1) + Array.get(blurred, ym1 + xp1)
+      - 2.0 * Array.get(blurred, y0 + xm1) + 2.0 * Array.get(blurred, y0 + xp1)
+      - Array.get(blurred, yp1 + xm1) + Array.get(blurred, yp1 + xp1)
+    let gy = -Array.get(blurred, ym1 + xm1) - 2.0 * Array.get(blurred, ym1 + x) - Array.get(blurred, ym1 + xp1)
+      + Array.get(blurred, yp1 + xm1) + 2.0 * Array.get(blurred, yp1 + x) + Array.get(blurred, yp1 + xp1)
+    let mag = Math.sqrt(gx * gx + gy * gy)
+    Array.set(edges, idx, mag)
+    let next_min = if mag < min_v then mag else min_v
+    let next_max = if mag > max_v then mag else max_v
+    sobel_all(blurred, edges, out_w, out_h, idx + 1, next_min, next_max)
+
+fn normalize_pixels(
+  edges : Array(Float),
+  pixels : Array(Int),
+  out_count : Int,
+  min_v : Float,
+  span : Float,
+  i : Int,
+  min_b : Int,
+  max_b : Int,
+  sum : I64
+) : (Int, Int, I64) =
+  if i >= out_count then (min_b, max_b, sum)
+  else
+    let val =
+      if span < 1e-12 then 0
+      else clamp_int(Math.floor_int((Array.get(edges, i) - min_v) * 255.0 / span + 0.5), 0, 255)
+    Array.set(pixels, i, val)
+    let next_min = if val < min_b then val else min_b
+    let next_max = if val > max_b then val else max_b
+    normalize_pixels(edges, pixels, out_count, min_v, span, i + 1, next_min, next_max, sum + to_i64(val))
+
+pub fn process_image(raw : Bytes, out_w : Int, out_h : Int) : ProcessedImage =
+  let (in_w, in_h, offset) = parse_p6_tokens(raw, Bytes.length(raw), 0, 0, 0, 0)
+  let in_count = in_w * in_h
+  let out_count = out_w * out_h
+
+  let gray = Array.replicate(in_count, 0.0)
+  fill_gray(raw, offset, gray, in_count, 0)
+
+  let resized = Array.replicate(out_count, 0.0)
+  resize_rows(gray, resized, in_w, in_h, out_w, out_h, 0)
+
+  let blurred = Array.replicate(out_count, 0.0)
+  blur_all(resized, blurred, out_w, out_h, 0)
+
+  let edges = Array.replicate(out_count, 0.0)
+  let (min_v, max_v) = sobel_all(blurred, edges, out_w, out_h, 0, 1e308, -1e308)
+
+  let pixels = Array.replicate(out_count, 0)
+  let (min_b, max_b, total_sum) = normalize_pixels(edges, pixels, out_count, min_v, max_v - min_v, 0, 255, 0, 0)
+
+  let header = String.to_bytes("P5\n{out_w} {out_h}\n255\n")
+  let pgm = Bytes.concat(header, Bytes.from_int_array(pixels))
+  ImageResult(pgm, out_w, out_h, min_b, max_b, to_float(total_sum) / to_float(out_count), total_sum)

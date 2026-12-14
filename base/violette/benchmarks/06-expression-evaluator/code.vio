@@ -1,0 +1,295 @@
+package main
+
+using math (abs, pow, is_finite)
+
+variant EvalResult {
+    Win(Float64),
+    Fail(String),
+}
+
+struct Binding {
+    name: String,
+    value: Float64,
+}
+
+struct ParseOutcome {
+    result: EvalResult,
+    next_index: Int64,
+}
+
+func is_digit(character: Char) -> Bool {
+    return character >= '0' && character <= '9'
+}
+
+func is_ident_start(character: Char) -> Bool {
+    return (character >= 'A' && character <= 'Z')
+        || (character >= 'a' && character <= 'z')
+        || character == '_'
+}
+
+func is_ident_part(character: Char) -> Bool {
+    return is_ident_start(character) || is_digit(character)
+}
+
+func is_valid_identifier(token: String) -> Bool {
+    if token.is_empty() {
+        return false
+    }
+    let characters = token.chars()
+    if !is_ident_start(characters[0]) {
+        return false
+    }
+    for index in 1..characters.len() {
+        if !is_ident_part(characters[index]) {
+            return false
+        }
+    }
+    return true
+}
+
+func is_valid_number(token: String) -> Bool {
+    if token.is_empty() {
+        return false
+    }
+    let characters = token.chars()
+    let mut index: Int64 = 0
+    if characters[0] == '-' {
+        index = 1
+        if index >= characters.len() {
+            return false
+        }
+    }
+    let mut seen_digit = false
+    let mut seen_dot = false
+    while index < characters.len() {
+        let character = characters[index]
+        if is_digit(character) {
+            seen_digit = true
+        } else if character == '.' && !seen_dot && seen_digit {
+            seen_dot = true
+            if index + 1 >= characters.len() || !is_digit(characters[index + 1]) {
+                return false
+            }
+        } else {
+            return false
+        }
+        index = index + 1
+    }
+    return seen_digit
+}
+
+func tokenize(line: String) -> [String] {
+    let mut tokens: [String] = []
+    let mut current = ""
+    for character in line.chars() {
+        if character == '(' || character == ')' {
+            if !current.is_empty() {
+                tokens.push(current)
+                current = ""
+            }
+            tokens.push(character.to_string())
+        } else if character == ' ' || character == '\t' || character == '\r' || character == '\n' {
+            if !current.is_empty() {
+                tokens.push(current)
+                current = ""
+            }
+        } else {
+            current = current + character.to_string()
+        }
+    }
+    if !current.is_empty() {
+        tokens.push(current)
+    }
+    return tokens
+}
+
+func lookup_binding(bindings: [Binding], name: String) -> EvalResult {
+    let mut index = bindings.len() - 1
+    while index >= 0 {
+        if bindings[index].name == name {
+            return EvalResult.Win(bindings[index].value)
+        }
+        index = index - 1
+    }
+    return EvalResult.Fail("unbound_variable")
+}
+
+func finish_finite(value: Float64, next_index: Int64) -> ParseOutcome {
+    if !is_finite(value) {
+        return ParseOutcome { result: EvalResult.Fail("division_by_zero"), next_index: next_index }
+    }
+    return ParseOutcome { result: EvalResult.Win(value), next_index: next_index }
+}
+
+func evaluate_form(tokens: [String], start_index: Int64, bindings: [Binding]) -> ParseOutcome {
+    if start_index >= tokens.len() {
+        return ParseOutcome { result: EvalResult.Fail("syntax_error"), next_index: start_index }
+    }
+
+    let token = tokens[start_index]
+    let mut cursor = start_index + 1
+
+    if token == ")" {
+        return ParseOutcome { result: EvalResult.Fail("syntax_error"), next_index: cursor }
+    }
+
+    if token != "(" {
+        if is_valid_number(token) {
+            return finish_finite(token.parse_float64(), cursor)
+        }
+        if is_valid_identifier(token) {
+            return ParseOutcome { result: lookup_binding(bindings, token), next_index: cursor }
+        }
+        return ParseOutcome { result: EvalResult.Fail("syntax_error"), next_index: cursor }
+    }
+
+    if cursor >= tokens.len() || tokens[cursor] == ")" {
+        return ParseOutcome { result: EvalResult.Fail("syntax_error"), next_index: cursor }
+    }
+
+    let head = tokens[cursor]
+    cursor = cursor + 1
+
+    if head == "let" {
+        if cursor >= tokens.len() || !is_valid_identifier(tokens[cursor]) {
+            return ParseOutcome { result: EvalResult.Fail("syntax_error"), next_index: cursor }
+        }
+        let name = tokens[cursor]
+        cursor = cursor + 1
+        let value_step = evaluate_form(tokens, cursor, bindings)
+        let bound_value = match value_step.result {
+            Win(number) => number,
+            Fail(reason) => return ParseOutcome { result: EvalResult.Fail(reason), next_index: value_step.next_index },
+        }
+        let mut inner_bindings = bindings.clone()
+        inner_bindings.push(Binding { name: name, value: bound_value })
+        let body_step = evaluate_form(tokens, value_step.next_index, inner_bindings)
+        let body_value = match body_step.result {
+            Win(number) => number,
+            Fail(reason) => return ParseOutcome { result: EvalResult.Fail(reason), next_index: body_step.next_index },
+        }
+        if body_step.next_index >= tokens.len() || tokens[body_step.next_index] != ")" {
+            return ParseOutcome { result: EvalResult.Fail("syntax_error"), next_index: body_step.next_index }
+        }
+        return finish_finite(body_value, body_step.next_index + 1)
+    }
+
+    if head == "call" {
+        if cursor >= tokens.len() || !is_valid_identifier(tokens[cursor]) {
+            return ParseOutcome { result: EvalResult.Fail("syntax_error"), next_index: cursor }
+        }
+        let function_name = tokens[cursor]
+        cursor = cursor + 1
+        let mut arguments: [Float64] = []
+        while cursor < tokens.len() && tokens[cursor] != ")" {
+            let argument_step = evaluate_form(tokens, cursor, bindings)
+            let number = match argument_step.result {
+                Win(value) => value,
+                Fail(reason) => return ParseOutcome { result: EvalResult.Fail(reason), next_index: argument_step.next_index },
+            }
+            arguments.push(number)
+            cursor = argument_step.next_index
+        }
+        if cursor >= tokens.len() || tokens[cursor] != ")" {
+            return ParseOutcome { result: EvalResult.Fail("syntax_error"), next_index: cursor }
+        }
+        cursor = cursor + 1
+
+        if function_name == "abs" {
+            if arguments.len() != 1 {
+                return ParseOutcome { result: EvalResult.Fail("arity_mismatch"), next_index: cursor }
+            }
+            return finish_finite(abs(arguments[0]), cursor)
+        }
+        if function_name == "min" {
+            if arguments.len() != 2 {
+                return ParseOutcome { result: EvalResult.Fail("arity_mismatch"), next_index: cursor }
+            }
+            let selected = if arguments[0] < arguments[1]: arguments[0] else: arguments[1]
+            return finish_finite(selected, cursor)
+        }
+        if function_name == "max" {
+            if arguments.len() != 2 {
+                return ParseOutcome { result: EvalResult.Fail("arity_mismatch"), next_index: cursor }
+            }
+            let selected = if arguments[0] > arguments[1]: arguments[0] else: arguments[1]
+            return finish_finite(selected, cursor)
+        }
+        if function_name == "pow" {
+            if arguments.len() != 2 {
+                return ParseOutcome { result: EvalResult.Fail("arity_mismatch"), next_index: cursor }
+            }
+            return finish_finite(pow(arguments[0], arguments[1]), cursor)
+        }
+        if function_name == "clamp" {
+            if arguments.len() != 3 {
+                return ParseOutcome { result: EvalResult.Fail("arity_mismatch"), next_index: cursor }
+            }
+            let raised = if arguments[0] > arguments[1]: arguments[0] else: arguments[1]
+            let clamped = if raised < arguments[2]: raised else: arguments[2]
+            return finish_finite(clamped, cursor)
+        }
+        return ParseOutcome { result: EvalResult.Fail("unknown_function"), next_index: cursor }
+    }
+
+    if head != "neg" && head != "+" && head != "-" && head != "*" && head != "/" {
+        return ParseOutcome { result: EvalResult.Fail("syntax_error"), next_index: cursor }
+    }
+
+    let mut operands: [Float64] = []
+    while cursor < tokens.len() && tokens[cursor] != ")" {
+        let operand_step = evaluate_form(tokens, cursor, bindings)
+        let number = match operand_step.result {
+            Win(value) => value,
+            Fail(reason) => return ParseOutcome { result: EvalResult.Fail(reason), next_index: operand_step.next_index },
+        }
+        operands.push(number)
+        cursor = operand_step.next_index
+    }
+    if cursor >= tokens.len() || tokens[cursor] != ")" {
+        return ParseOutcome { result: EvalResult.Fail("syntax_error"), next_index: cursor }
+    }
+    cursor = cursor + 1
+
+    if head == "neg" {
+        if operands.len() != 1 {
+            return ParseOutcome { result: EvalResult.Fail("arity_mismatch"), next_index: cursor }
+        }
+        return finish_finite(-operands[0], cursor)
+    }
+
+    if operands.len() != 2 {
+        return ParseOutcome { result: EvalResult.Fail("arity_mismatch"), next_index: cursor }
+    }
+
+    if head == "+" {
+        return finish_finite(operands[0] + operands[1], cursor)
+    }
+    if head == "-" {
+        return finish_finite(operands[0] - operands[1], cursor)
+    }
+    if head == "*" {
+        return finish_finite(operands[0] * operands[1], cursor)
+    }
+    if operands[1] == 0.0 {
+        return ParseOutcome { result: EvalResult.Fail("division_by_zero"), next_index: cursor }
+    }
+    return finish_finite(operands[0] / operands[1], cursor)
+}
+
+func evaluate_line(line: String) -> String {
+    let tokens = tokenize(line)
+    if tokens.len() == 0 {
+        return "error syntax_error"
+    }
+    let outcome = evaluate_form(tokens, 0, [])
+    return match outcome.result {
+        Win(value) => if outcome.next_index != tokens.len() {
+            "error syntax_error"
+        } else {
+            let normalized = if value == 0.0: 0.0 else: value
+            "ok " + normalized.format_fixed(6)
+        },
+        Fail(reason) => "error " + reason,
+    }
+}

@@ -1,0 +1,41 @@
+// 05-matrix-multiplication in Vanta
+
+struct MatrixSummary {
+    size: int,
+    trace: float,
+    total_sum: float,
+    corner_first: float,
+    corner_middle: float,
+    corner_last: float,
+}
+
+fn multiply_matrices(size: int, matrix_a: &list<float>, matrix_b: &list<float>) -> MatrixSummary
+    requires size >= 1
+{
+    let cell_count = size * size
+    let mut product = [0.0 for _ in 0..cell_count]
+
+    for row in 0..size {
+        let row_offset = row * size
+        for pivot in 0..size {
+            let factor = matrix_a[row_offset + pivot]
+            let b_offset = pivot * size
+            for column in 0..size {
+                product[row_offset + column] += factor * matrix_b[b_offset + column]
+            }
+        }
+    }
+
+    let trace = [product[i * size + i] for i in 0..size] |> sum()
+    let total_sum = product |> sum()
+    let middle = size / 2
+
+    MatrixSummary {
+        size: size,
+        trace: trace,
+        total_sum: total_sum,
+        corner_first: product[0],
+        corner_middle: product[middle * size + middle],
+        corner_last: product[(size - 1) * size + (size - 1)],
+    }
+}

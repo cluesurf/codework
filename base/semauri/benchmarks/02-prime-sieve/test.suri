@@ -1,0 +1,10 @@
+use "code.suri".
+
+let args be command line arguments.
+let limit be 1000000.
+if count of args is greater than 0:
+  let limit be parse integer from (item at 0 of args).
+end.
+
+let result be invoke sieve_primes to limit.
+print join text of (list of to text of result.count, to text of result.last_prime, to text of result.total_sum) with " ".

@@ -1,0 +1,69 @@
+use std/{http, strconv, time}
+
+struct JobSpec {
+    jobId: String
+    timeoutMs: int
+}
+
+struct JobResult {
+    jobId: String
+    status: String
+    detail: int = 0
+}
+
+fn runJob(baseUrl: str, spec: JobSpec) -> JobResult {
+    if spec.timeoutMs <= 0 {
+        return JobResult{jobId: spec.jobId, status: "timeout"}
+    }
+    let url = "${baseUrl}/job/${http.encodeComponent(spec.jobId)}"
+    let resp = http.get(url, timeout: time.milliseconds(spec.timeoutMs)) catch _ {
+        return JobResult{jobId: spec.jobId, status: "timeout"}
+    }
+    if resp.status != 200 {
+        return JobResult{jobId: spec.jobId, status: "http_error", detail: resp.status}
+    }
+    let val = strconv.parseInt(resp.body.trim()) catch _ {
+        return JobResult{jobId: spec.jobId, status: "timeout"}
+    }
+    return JobResult{jobId: spec.jobId, status: "ok", detail: val}
+}
+
+fn runAllJobs(baseUrl: str, jobs: List<JobSpec>, concurrency: int) -> List<JobResult> {
+    if jobs.len() == 0 {
+        return List<JobResult>.new()
+    }
+
+    var workers = concurrency
+    if workers < 1 { workers = 1 }
+    if workers > jobs.len() { workers = jobs.len() }
+
+    let workCh = Channel<JobSpec>.new(jobs.len())
+    let outCh = Channel<JobResult>.new(jobs.len())
+
+    for job in jobs {
+        workCh.send(job)
+    }
+    workCh.close()
+
+    scope {
+        for _ in 0..workers {
+            go {
+                while true {
+                    let next = workCh.recv() ?? break
+                    outCh.send(runJob(baseUrl, next))
+                }
+            }
+        }
+    }
+
+    var results = List<JobResult>.new()
+    for _ in 0..jobs.len() {
+        let item = outCh.recv()
+        if item != none {
+            results.push(item.unwrap())
+        }
+    }
+
+    results.sortBy((a, b) => a.jobId.compare(b.jobId))
+    return results
+}

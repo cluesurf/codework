@@ -1,0 +1,41 @@
+import "std/io"
+import "std/mem"
+import "std/os"
+import "std/fs"
+import "std/fmt"
+import "./code"
+
+func main() !int {
+    mut alloc := mem.HeapAllocator()
+    args := os.Args()
+    if args.len < 5 {
+        return 1
+    }
+
+    inPath := args[1]
+    outPath := args[2]
+    outW := int(try fmt.ParseI64(args[3]))
+    outH := int(try fmt.ParseI64(args[4]))
+    mut workers := 1
+    if args.len > 5 {
+        workers = int(fmt.ParseI64(args[5]) orelse 1)
+    }
+
+    raw := try fs.ReadBytes(&alloc, inPath)
+    defer mem.Free(&alloc, raw)
+
+    res := try code.ProcessImage(&alloc, raw, outW, outH, workers)
+    defer mem.Free(&alloc, res.pgmBytes)
+
+    try fs.WriteBytes(outPath, res.pgmBytes)
+    try io.Printf(
+        "dimensions {}x{} min {} max {} mean {.4} sum {}\n",
+        res.width,
+        res.height,
+        res.minByte,
+        res.maxByte,
+        res.mean,
+        res.sum,
+    )
+    return 0
+}

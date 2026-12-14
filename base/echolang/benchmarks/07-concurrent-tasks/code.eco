@@ -1,0 +1,111 @@
+struct JobSpec
+{
+    string $identifier;
+    int64 $timeout_milliseconds;
+}
+
+enum JobOutcome
+{
+    case ok(int64 $value);
+    case httpError(int64 $status);
+    case timeout;
+}
+
+struct JobResult
+{
+    string $identifier;
+    JobOutcome $outcome;
+}
+
+function execute_http_job(const string& $base_url, const JobSpec& $job) : JobResult
+{
+    string $url = "{$base_url}/job/{$job->identifier}";
+    HttpResponse $response = guard http_get($url, $job->timeout_milliseconds) else ($error) {
+        return JobResult($job->identifier, .timeout);
+    };
+
+    if ($response->status != 200) {
+        return JobResult($job->identifier, .httpError($response->status));
+    }
+
+    int64 $value = parse_int64($response->body->trim());
+    return JobResult($job->identifier, .ok($value));
+}
+
+function sort_job_results(array<JobResult> $results) : array<JobResult>
+{
+    array<JobResult> $ordered = $results->clone();
+    for (int64 $outer = 1; $outer < $ordered->len(); $outer += 1) {
+        JobResult $current = $ordered[$outer];
+        int64 $inner = $outer - 1;
+        while ($inner >= 0 && $ordered[$inner]->identifier > $current->identifier) {
+            $ordered[$inner + 1] = $ordered[$inner];
+            $inner -= 1;
+        }
+        $ordered[$inner + 1] = $current;
+    }
+    return $ordered;
+}
+
+function run_concurrent_jobs(
+    const string& $base_url,
+    const array<JobSpec>& $jobs,
+    int64 $concurrency
+) : array<string>
+{
+    int64 $job_count = $jobs->len();
+    int64 $worker_count = $concurrency < 1 ? 1 : $concurrency;
+    if ($worker_count > $job_count) {
+        $worker_count = $job_count;
+    }
+
+    array<JobResult> $results = array_fill($job_count, JobResult('', .timeout));
+    AtomicInt64 $next_index = AtomicInt64(0);
+    array<ThreadHandle> $handles = [];
+
+    for (int64 $worker = 0; $worker < $worker_count; $worker += 1) {
+        ThreadHandle $handle = thread_spawn(function () use ($base_url, $jobs, $job_count, $next_index, $results) : void {
+            while (true) {
+                int64 $index = $next_index->fetch_add(1);
+                if ($index >= $job_count) {
+                    break;
+                }
+                $results[$index] = execute_http_job($base_url, $jobs[$index]);
+            }
+        });
+        $handles->push(mv $handle);
+    }
+
+    for (int64 $worker = 0; $worker < $handles->len(); $worker += 1) {
+        $handles[$worker]->join();
+    }
+
+    array<JobResult> $ordered = sort_job_results($results);
+    array<string> $lines = [];
+    int64 $completed_count = 0;
+    int64 $failed_count = 0;
+    int64 $checksum = 0;
+
+    for (int64 $index = 0; $index < $ordered->len(); $index += 1) {
+        JobResult $item = $ordered[$index];
+        string $line = match ($item->outcome) {
+            .ok($value) => {
+                $completed_count += 1;
+                $checksum += $value;
+                "{$item->identifier} ok {$value}"
+            },
+            .httpError($status) => {
+                $failed_count += 1;
+                "{$item->identifier} http_error {$status}"
+            },
+            .timeout => {
+                $failed_count += 1;
+                "{$item->identifier} timeout"
+            },
+        };
+        $lines->push($line);
+    }
+
+    $lines->push("completed {$completed_count} failed {$failed_count} checksum {$checksum}");
+    return $lines;
+}

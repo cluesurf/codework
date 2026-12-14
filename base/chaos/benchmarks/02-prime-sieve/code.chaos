@@ -1,0 +1,39 @@
+// Authored from upstream Chaos documentation awaiting maintainer execution verification.
+// Sieve of Eratosthenes implemented in pure Chaos without external model calls.
+
+fn prime_sieve(limit: Int) {
+  if limit < 2 {
+    { count: 0, last_prime: 0, sum: 0 }
+  } else {
+    let flags = list_fill(limit + 1, true)
+    list_set(flags, 0, false)
+    list_set(flags, 1, false)
+
+    let p = 2
+    while p * p <= limit {
+      if flags[p] {
+        let m = p * p
+        while m <= limit {
+          list_set(flags, m, false)
+          m = m + p
+        }
+      }
+      p = p + 1
+    }
+
+    let count = 0
+    let last_prime = 0
+    let sum = 0
+    let n = 2
+    while n <= limit {
+      if flags[n] {
+        count = count + 1
+        last_prime = n
+        sum = sum + n
+      }
+      n = n + 1
+    }
+
+    { count: count, last_prime: last_prime, sum: sum }
+  }
+}

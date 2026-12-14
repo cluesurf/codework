@@ -1,0 +1,17 @@
+use Whim\Env;
+use Whim\File;
+use Whim\Str;
+
+require './code.whim';
+
+$args = Env\arguments();
+assert!(length!($args) >= 1);
+
+$lines = Str\split(File\read($args[0]), "\n");
+foreach ($lines as $raw) {
+  $trimmed = Str\trim($raw);
+  if ($trimmed == '' || Str\starts_with($trimmed, '#')) {
+    continue;
+  }
+  write_line!(evaluate_line($trimmed));
+}

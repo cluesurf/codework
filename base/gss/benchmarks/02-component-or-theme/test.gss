@@ -1,0 +1,76 @@
+/* Harness testing light/dark token switching and empty/pass/fail status badges */
+@property --surface-bg {
+  syntax: "<color>";
+  initial-value: #ffffff;
+  inherits: true;
+}
+
+@property --badge-pass {
+  syntax: "<color>";
+  initial-value: #10b981;
+  inherits: true;
+}
+
+@property --badge-fail {
+  syntax: "<color>";
+  initial-value: #e11d48;
+  inherits: true;
+}
+
+@property --badge-empty {
+  syntax: "<color>";
+  initial-value: #71717a;
+  inherits: true;
+}
+
+@scene {
+  cube#panel-light;
+  cube#panel-dark;
+  sphere#state-empty;
+  sphere#state-pass;
+  sphere#state-fail;
+}
+
+scene {
+  background: light-dark(#fafafa, #09090b);
+  floor: light-dark(#e4e4e7, #18181b);
+  --surface-bg: light-dark(#ffffff, #18181b);
+  --badge-pass: light-dark(#059669, #34d399);
+  --badge-fail: light-dark(#e11d48, #fb7185);
+  --badge-empty: light-dark(#71717a, #a1a1aa);
+}
+
+#panel-light {
+  translate: -1.4 1.0 0;
+  size: 2.2 1.2 0.12;
+  color: #ffffff;
+  material: matte(0.85);
+}
+
+#panel-dark {
+  translate: 1.4 1.0 0;
+  size: 2.2 1.2 0.12;
+  color: #18181b;
+  material: matte(0.85);
+}
+
+#state-empty {
+  translate: -1.4 1.0 0.24;
+  radius: 0.24;
+  color: var(--badge-empty);
+  material: matte(0.8);
+}
+
+#state-pass {
+  translate: 0.9 1.0 0.24;
+  radius: 0.24;
+  color: var(--badge-pass);
+  material: jelly(0.5);
+}
+
+#state-fail {
+  translate: 1.9 1.0 0.24;
+  radius: 0.24;
+  color: var(--badge-fail);
+  material: emissive(0.9);
+}

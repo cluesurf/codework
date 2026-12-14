@@ -1,0 +1,38 @@
+// Authored from upstream Vx documentation awaiting maintainer execution verification.
+// Complete binary tree construction and checksum traversal in host DRAM.
+
+struct TreeNode {
+  left: i32,
+  right: i32,
+}
+
+struct TreeArena {
+  nodes: Vec<TreeNode, Memory::CPU_DRAM>,
+}
+
+fn build_node(arena: &mut TreeArena, depth: i32) -> i32 {
+  if depth <= 0 {
+    let idx = arena.nodes.len() as i32;
+    arena.nodes.push(TreeNode { left: -1, right: -1 });
+    return idx;
+  }
+  let left_idx = build_node(arena, depth - 1);
+  let right_idx = build_node(arena, depth - 1);
+  let idx = arena.nodes.len() as i32;
+  arena.nodes.push(TreeNode { left: left_idx, right: right_idx });
+  return idx;
+}
+
+fn check_node(arena: &TreeArena, idx: i32) -> i64 {
+  let node = arena.nodes[idx as usize];
+  if node.left < 0 {
+    return 1;
+  }
+  return 1 + check_node(arena, node.left) + check_node(arena, node.right);
+}
+
+fn build_and_check(depth: i32) -> i64 {
+  let mut arena = TreeArena { nodes: Vec<TreeNode, Memory::CPU_DRAM>::new() };
+  let top = build_node(&mut arena, depth);
+  return check_node(&arena, top);
+}

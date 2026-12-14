@@ -1,0 +1,57 @@
+package org.codework.benchmark;
+
+import ironwood.io.FileInputStream;
+import ironwood.io.IOException;
+import ironwood.util.ArrayList;
+
+public class Test {
+
+    private static ArrayList<String> splitWhitespace(String text) {
+        ArrayList<String> tokens = new ArrayList<String>();
+        StringBuilder builder = new StringBuilder();
+        for (int index = 0; index < text.length(); index++) {
+            char ch = text.charAt(index);
+            if (ch == ' ' || ch == '\n' || ch == '\r' || ch == '\t') {
+                if (builder.length() > 0) {
+                    tokens.add(builder.toString());
+                    builder.setLength(0);
+                }
+            } else {
+                builder.append(ch);
+            }
+        }
+        if (builder.length() > 0) {
+            tokens.add(builder.toString());
+        }
+        return tokens;
+    }
+
+    public static void main(String[] args) throws IOException {
+        FileInputStream stream = new FileInputStream(args[0]);
+        defer stream.close();
+        String content = new String(stream.readAllBytes());
+        ArrayList<String> tokens = splitWhitespace(content);
+
+        int size = Integer.parseInt(tokens.get(0));
+        int cellCount = size * size;
+        double[] matrixA = new double[cellCount];
+        double[] matrixB = new double[cellCount];
+        for (int index = 0; index < cellCount; index++) {
+            matrixA[index] = Double.parseDouble(tokens.get(1 + index));
+        }
+        for (int index = 0; index < cellCount; index++) {
+            matrixB[index] = Double.parseDouble(tokens.get(1 + cellCount + index));
+        }
+
+        Code.MatrixSummary summary = Code.multiplyMatrices(size, matrixA, matrixB);
+        System.out.println("size " + summary.size);
+        System.out.printf("trace %.6f\n", summary.trace);
+        System.out.printf("sum %.6f\n", summary.totalSum);
+        System.out.printf(
+            "corners %.6f %.6f %.6f\n",
+            summary.cornerFirst,
+            summary.cornerMiddle,
+            summary.cornerLast
+        );
+    }
+}

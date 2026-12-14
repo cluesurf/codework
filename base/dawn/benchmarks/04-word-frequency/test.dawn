@@ -1,0 +1,27 @@
+use std/env
+use std/fs
+use std/int
+use std/list
+use code
+
+pub fn main() -> Unit !io = {
+  let args = env.args()
+  match args {
+    [] -> println("Usage: test.dawn <input_file> [top_n]")
+    [path, ..rest] -> {
+      let topN = match rest {
+        [nArg, ..] -> int.parse(nArg) |> option.unwrapOr(10)
+        [] -> 10
+      }
+      let data = fs.readBytes(path)
+      match code.countWords(data, topN) {
+        FrequencyReport(top, totalWords, uniqueWords) -> {
+          top |> list.each(item => match item {
+            WordCount(w, c) -> println("${w} ${c}")
+          })
+          println("total ${totalWords} unique ${uniqueWords}")
+        }
+      }
+    }
+  }
+}

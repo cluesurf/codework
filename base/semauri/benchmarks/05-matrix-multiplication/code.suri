@@ -1,0 +1,46 @@
+# Dense row-major square matrix multiplication in Semauri.
+
+define function multiply_matrices taking n as number and a as list and b as list:
+  let total_cells be n times n.
+  let c be list filled with 0.0 of length total_cells.
+
+  let i be 0.
+  while i is less than n:
+    let row_a be i times n.
+    let k be 0.
+    while k is less than n:
+      let aik be item at (row_a plus k) of a.
+      let row_b be k times n.
+      let j be 0.
+      while j is less than n:
+        let idx be row_a plus j.
+        let prev be item at idx of c.
+        let prod be aik times (item at (row_b plus j) of b).
+        let c be list with c setting index idx to (prev plus prod).
+        let j be j plus 1.
+      end.
+      let k be k plus 1.
+    end.
+    let i be i plus 1.
+  end.
+
+  let trace be 0.0.
+  let d be 0.
+  while d is less than n:
+    let trace be trace plus (item at ((d times n) plus d) of c).
+    let d be d plus 1.
+  end.
+
+  let total_sum be sum of c.
+  let mid be floor of (n divided by 2).
+  let last_idx be ((n minus 1) times n) plus (n minus 1).
+  let mid_idx be (mid times n) plus mid.
+
+  return record with
+    size as n,
+    trace as trace,
+    total_sum as total_sum,
+    c00 as (item at 0 of c),
+    cmid as (item at mid_idx of c),
+    clast as (item at last_idx of c).
+end.

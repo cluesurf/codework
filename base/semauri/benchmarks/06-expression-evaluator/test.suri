@@ -1,0 +1,18 @@
+# Run with --allow file_read
+use "code.suri".
+
+let args be command line arguments.
+assert count of args is at least 1.
+let content be read text from file (item at 0 of args).
+
+for each raw_line in split lines of content:
+  let trimmed be trim whitespace of raw_line.
+  if (count of trimmed is greater than 0) and (starts with trimmed prefix "#" is equal to false):
+    let res be invoke evaluate_line to trimmed.
+    if res.ok is equal to true:
+      print concat text "ok ", format decimal res.value to 6 places.
+    otherwise:
+      print concat text "error ", res.error.
+    end.
+  end.
+end.

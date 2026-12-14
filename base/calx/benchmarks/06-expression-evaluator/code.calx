@@ -1,0 +1,304 @@
+import std.math
+
+pub enum EvalError {
+    SyntaxError,
+    UnboundVariable,
+    UnknownFunction,
+    ArityMismatch,
+    DivisionByZero,
+}
+
+pub enum Token {
+    LParen,
+    RParen,
+    Number(f64),
+    Ident(String),
+    Op(String),
+}
+
+pub enum Expr {
+    Num(f64),
+    Var(String),
+    Neg(Box<Expr>),
+    Bin(String, Box<Expr>, Box<Expr>),
+    Let(String, Box<Expr>, Box<Expr>),
+    Call(String, List<Expr>),
+}
+
+pub fn error_tag(err: EvalError) -> String {
+    match err {
+        EvalError.SyntaxError => "syntax_error",
+        EvalError.UnboundVariable => "unbound_variable",
+        EvalError.UnknownFunction => "unknown_function",
+        EvalError.ArityMismatch => "arity_mismatch",
+        EvalError.DivisionByZero => "division_by_zero",
+    }
+}
+
+fn is_digit(b: u8) -> bool {
+    return b >= 48u8 && b <= 57u8
+}
+
+fn is_ident_start(b: u8) -> bool {
+    return (b >= 65u8 && b <= 90u8) || (b >= 97u8 && b <= 122u8) || b == 95u8
+}
+
+fn is_ident_char(b: u8) -> bool {
+    return is_ident_start(b) || is_digit(b)
+}
+
+fn tokenize(source: &String) -> List<Token> ! EvalError {
+    let bytes = source.as_bytes()
+    let mut tokens: List<Token> = List.new()
+    let mut i: i64 = 0
+    while i < bytes.len() {
+        let b = bytes[i]
+        if b == 32u8 || b == 9u8 || b == 13u8 || b == 10u8 {
+            i += 1
+        } else if b == 40u8 {
+            tokens.push(Token.LParen)
+            i += 1
+        } else if b == 41u8 {
+            tokens.push(Token.RParen)
+            i += 1
+        } else if is_digit(b) || (b == 45u8 && i + 1 < bytes.len() && is_digit(bytes[i + 1])) {
+            let start = i
+            if b == 45u8 {
+                i += 1
+            }
+            while i < bytes.len() && is_digit(bytes[i]) {
+                i += 1
+            }
+            if i < bytes.len() && bytes[i] == 46u8 {
+                i += 1
+                if i >= bytes.len() || !is_digit(bytes[i]) {
+                    fail EvalError.SyntaxError
+                }
+                while i < bytes.len() && is_digit(bytes[i]) {
+                    i += 1
+                }
+            }
+            if i < bytes.len() && is_ident_start(bytes[i]) {
+                fail EvalError.SyntaxError
+            }
+            let slice = source.slice(start, i)
+            let value = match slice.parse_f64() {
+                Some(v) => v,
+                None => fail EvalError.SyntaxError,
+            }
+            tokens.push(Token.Number(value))
+        } else if b == 43u8 || b == 45u8 || b == 42u8 || b == 47u8 {
+            tokens.push(Token.Op(source.slice(i, i + 1)))
+            i += 1
+        } else if is_ident_start(b) {
+            let start = i
+            while i < bytes.len() && is_ident_char(bytes[i]) {
+                i += 1
+            }
+            tokens.push(Token.Ident(source.slice(start, i)))
+        } else {
+            fail EvalError.SyntaxError
+        }
+    }
+    return tokens
+}
+
+struct Parser {
+    tokens: List<Token>,
+    index: i64,
+}
+
+fn parse_expr(p: &mut Parser) -> Expr ! EvalError {
+    if p.index >= p.tokens.len() {
+        fail EvalError.SyntaxError
+    }
+    let tok = p.tokens[p.index]
+    p.index += 1
+    match tok {
+        Token.Number(v) => return Expr.Num(v),
+        Token.Ident(name) => return Expr.Var(name),
+        Token.LParen => return parse_list(p),
+        Token.RParen => fail EvalError.SyntaxError,
+        Token.Op(_) => fail EvalError.SyntaxError,
+    }
+}
+
+fn parse_list(p: &mut Parser) -> Expr ! EvalError {
+    if p.index >= p.tokens.len() {
+        fail EvalError.SyntaxError
+    }
+    let head = p.tokens[p.index]
+    p.index += 1
+    match head {
+        Token.Op(op) => {
+            let mut items: List<Expr> = List.new()
+            while p.index < p.tokens.len() {
+                match p.tokens[p.index] {
+                    Token.RParen => {
+                        p.index += 1
+                        if items.len() != 2 {
+                            fail EvalError.ArityMismatch
+                        }
+                        return Expr.Bin(op, Box.new(items[0]), Box.new(items[1]))
+                    },
+                    _ => items.push(try parse_expr(p)),
+                }
+            }
+            fail EvalError.SyntaxError
+        },
+        Token.Ident(word) => {
+            if word == "neg" {
+                let mut items: List<Expr> = List.new()
+                while p.index < p.tokens.len() {
+                    match p.tokens[p.index] {
+                        Token.RParen => {
+                            p.index += 1
+                            if items.len() != 1 {
+                                fail EvalError.ArityMismatch
+                            }
+                            return Expr.Neg(Box.new(items[0]))
+                        },
+                        _ => items.push(try parse_expr(p)),
+                    }
+                }
+                fail EvalError.SyntaxError
+            } else if word == "let" {
+                if p.index >= p.tokens.len() {
+                    fail EvalError.SyntaxError
+                }
+                let name = match p.tokens[p.index] {
+                    Token.Ident(id) => {
+                        p.index += 1
+                        id
+                    },
+                    _ => fail EvalError.SyntaxError,
+                }
+                let val_expr = try parse_expr(p)
+                let body_expr = try parse_expr(p)
+                if p.index >= p.tokens.len() {
+                    fail EvalError.SyntaxError
+                }
+                match p.tokens[p.index] {
+                    Token.RParen => {
+                        p.index += 1
+                        return Expr.Let(name, Box.new(val_expr), Box.new(body_expr))
+                    },
+                    _ => fail EvalError.SyntaxError,
+                }
+            } else if word == "call" {
+                if p.index >= p.tokens.len() {
+                    fail EvalError.SyntaxError
+                }
+                let fname = match p.tokens[p.index] {
+                    Token.Ident(id) => {
+                        p.index += 1
+                        id
+                    },
+                    _ => fail EvalError.SyntaxError,
+                }
+                let mut args: List<Expr> = List.new()
+                while p.index < p.tokens.len() {
+                    match p.tokens[p.index] {
+                        Token.RParen => {
+                            p.index += 1
+                            return Expr.Call(fname, args)
+                        },
+                        _ => args.push(try parse_expr(p)),
+                    }
+                }
+                fail EvalError.SyntaxError
+            } else {
+                fail EvalError.SyntaxError
+            }
+        },
+        _ => fail EvalError.SyntaxError,
+    }
+}
+
+fn eval_expr(expr: &Expr, env: &Map<String, f64>) -> f64 ! EvalError {
+    match expr {
+        Expr.Num(v) => return v,
+        Expr.Var(name) => {
+            match env.get(name) {
+                Some(v) => return v,
+                None => fail EvalError.UnboundVariable,
+            }
+        },
+        Expr.Neg(inner) => {
+            let v = try eval_expr(inner, env)
+            return -v
+        },
+        Expr.Bin(op, left, right) => {
+            let a = try eval_expr(left, env)
+            let b = try eval_expr(right, env)
+            let res = if op == "+" {
+                a + b
+            } else if op == "-" {
+                a - b
+            } else if op == "*" {
+                a * b
+            } else if op == "/" {
+                if b == 0.0 {
+                    fail EvalError.DivisionByZero
+                }
+                a / b
+            } else {
+                fail EvalError.SyntaxError
+            }
+            if !std.math.is_finite(res) {
+                fail EvalError.DivisionByZero
+            }
+            return res
+        },
+        Expr.Let(name, val_expr, body_expr) => {
+            let val = try eval_expr(val_expr, env)
+            let mut next_env = env.clone()
+            next_env.insert(name.clone(), val)
+            return try eval_expr(body_expr, &next_env)
+        },
+        Expr.Call(name, arg_exprs) => {
+            let mut vals: List<f64> = List.new()
+            for arg in arg_exprs {
+                vals.push(try eval_expr(arg, env))
+            }
+            let res = if name == "abs" {
+                if vals.len() != 1 { fail EvalError.ArityMismatch }
+                std.math.abs(vals[0])
+            } else if name == "min" {
+                if vals.len() != 2 { fail EvalError.ArityMismatch }
+                if vals[0] < vals[1] { vals[0] } else { vals[1] }
+            } else if name == "max" {
+                if vals.len() != 2 { fail EvalError.ArityMismatch }
+                if vals[0] > vals[1] { vals[0] } else { vals[1] }
+            } else if name == "pow" {
+                if vals.len() != 2 { fail EvalError.ArityMismatch }
+                std.math.pow(vals[0], vals[1])
+            } else if name == "clamp" {
+                if vals.len() != 3 { fail EvalError.ArityMismatch }
+                let hi = if vals[0] > vals[1] { vals[0] } else { vals[1] }
+                if hi < vals[2] { hi } else { vals[2] }
+            } else {
+                fail EvalError.UnknownFunction
+            }
+            if !std.math.is_finite(res) {
+                fail EvalError.DivisionByZero
+            }
+            return res
+        },
+    }
+}
+
+pub fn evaluate_line(line: &String) -> f64 ! EvalError {
+    let tokens = try tokenize(line)
+    if tokens.len() == 0 {
+        fail EvalError.SyntaxError
+    }
+    let mut parser = Parser { tokens: tokens, index: 0 }
+    let ast = try parse_expr(&mut parser)
+    if parser.index != parser.tokens.len() {
+        fail EvalError.SyntaxError
+    }
+    let env: Map<String, f64> = Map.new()
+    let val = try eval_expr(&ast, &env)
+    return if val == 0.0 { 0.0 } else { val }
+}

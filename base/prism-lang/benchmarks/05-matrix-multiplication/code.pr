@@ -1,0 +1,76 @@
+-- Authored from upstream Prism documentation awaiting maintainer execution verification.
+-- Dense square Float matrix multiplication in row-major i-k-j order.
+
+import Array
+
+pub type MatrixSummary = MatrixResult(Int, Float, Float, Float, Float, Float)
+
+fn inner_j(
+  matrix_c : Array(Float),
+  matrix_b : Array(Float),
+  row_c : Int,
+  row_b : Int,
+  a_ik : Float,
+  size : Int,
+  j : Int
+) : Unit =
+  if j >= size then ()
+  else
+    let prev = Array.get(matrix_c, row_c + j)
+    Array.set(matrix_c, row_c + j, prev + a_ik * Array.get(matrix_b, row_b + j))
+    inner_j(matrix_c, matrix_b, row_c, row_b, a_ik, size, j + 1)
+
+fn middle_k(
+  matrix_c : Array(Float),
+  matrix_a : Array(Float),
+  matrix_b : Array(Float),
+  row_a : Int,
+  row_c : Int,
+  size : Int,
+  k : Int
+) : Unit =
+  if k >= size then ()
+  else
+    let a_ik = Array.get(matrix_a, row_a + k)
+    inner_j(matrix_c, matrix_b, row_c, k * size, a_ik, size, 0)
+    middle_k(matrix_c, matrix_a, matrix_b, row_a, row_c, size, k + 1)
+
+fn outer_i(
+  matrix_c : Array(Float),
+  matrix_a : Array(Float),
+  matrix_b : Array(Float),
+  size : Int,
+  i : Int
+) : Unit =
+  if i >= size then ()
+  else
+    middle_k(matrix_c, matrix_a, matrix_b, i * size, i * size, size, 0)
+    outer_i(matrix_c, matrix_a, matrix_b, size, i + 1)
+
+fn sum_trace(matrix_c : Array(Float), size : Int, i : Int, acc : Float) : Float =
+  if i >= size then acc
+  else sum_trace(matrix_c, size, i + 1, acc + Array.get(matrix_c, i * size + i))
+
+fn sum_all(matrix_c : Array(Float), total : Int, i : Int, acc : Float) : Float =
+  if i >= total then acc
+  else sum_all(matrix_c, total, i + 1, acc + Array.get(matrix_c, i))
+
+pub fn multiply_matrices(
+  size : Int,
+  matrix_a : Array(Float),
+  matrix_b : Array(Float)
+) : MatrixSummary =
+  let total = size * size
+  let matrix_c = Array.replicate(total, 0.0)
+  outer_i(matrix_c, matrix_a, matrix_b, size, 0)
+  let trace = sum_trace(matrix_c, size, 0, 0.0)
+  let sum = sum_all(matrix_c, total, 0, 0.0)
+  let mid = size / 2
+  MatrixResult(
+    size,
+    trace,
+    sum,
+    Array.get(matrix_c, 0),
+    Array.get(matrix_c, mid * size + mid),
+    Array.get(matrix_c, (size - 1) * size + (size - 1))
+  )

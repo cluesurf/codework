@@ -1,0 +1,32 @@
+import std.env
+import std.fs
+import code
+
+fn main() -> () ! String {
+    let args: List<String> = std.env.args()
+    if args.len() < 2 {
+        fail "usage: word-frequency <input_file> [top_n]"
+    }
+    let path = args[1]
+    let top_n: i64 = if args.len() > 2 {
+        match args[2].parse_i64() {
+            Some(v) => v,
+            None => 10,
+        }
+    } else {
+        10
+    }
+
+    let bytes = try std.fs.read_bytes(&path)
+    let stats = code.count_words(&bytes)
+    let limit = if top_n < stats.unique_words { top_n } else { stats.unique_words }
+
+    let mut i: i64 = 0
+    while i < limit {
+        let entry = &stats.entries[i]
+        println("{entry.word} {entry.count}")
+        i += 1
+    }
+    println("total {stats.total_words} unique {stats.unique_words}")
+    return ()
+}

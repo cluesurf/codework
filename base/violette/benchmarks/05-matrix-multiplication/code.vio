@@ -1,0 +1,46 @@
+package main
+
+struct MatrixSummary {
+    size: Int64,
+    trace: Float64,
+    total_sum: Float64,
+    corner_first: Float64,
+    corner_middle: Float64,
+    corner_last: Float64,
+}
+
+func multiply_matrices(size: Int64, left: [Float64], right: [Float64]) -> MatrixSummary {
+    let cell_count = size * size
+    let mut product = Array.filled(cell_count, 0.0)
+
+    for row in 0..size {
+        let row_offset = row * size
+        for pivot in 0..size {
+            let factor = left[row_offset + pivot]
+            let right_offset = pivot * size
+            for column in 0..size {
+                product[row_offset + column] = product[row_offset + column] + factor * right[right_offset + column]
+            }
+        }
+    }
+
+    let mut trace = 0.0
+    for index in 0..size {
+        trace = trace + product[index * size + index]
+    }
+
+    let mut total_sum = 0.0
+    for index in 0..cell_count {
+        total_sum = total_sum + product[index]
+    }
+
+    let middle = size / 2
+    return MatrixSummary {
+        size: size,
+        trace: trace,
+        total_sum: total_sum,
+        corner_first: product[0],
+        corner_middle: product[middle * size + middle],
+        corner_last: product[(size - 1) * size + (size - 1)],
+    }
+}

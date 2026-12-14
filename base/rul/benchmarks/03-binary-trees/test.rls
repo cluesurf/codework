@@ -1,0 +1,22 @@
+# Rul CLI harness for 03-binary-trees (<program> [max_depth])
+cap 0x1
+
+arena 0 len=65536 lane=i32x16 mut=true align=64 ver=1
+arena 1 len=65536 lane=i32x16 mut=true align=64 ver=1
+arena 2 len=65536 lane=i32x16 mut=true align=64 ver=1
+arena 3 len=65536 lane=i32x16 mut=true align=64 ver=1
+
+node $n0  = CliArgI64      i64x1  fg=1 pol=scalar proof=0 tok=io(0x1) idx=1 default=14
+node $n1  = ConstI64       i64x1  fg=1 pol=scalar proof=0 tok=pure const=4
+node $n2  = ConstI64       i64x1  fg=1 pol=scalar proof=0 tok=pure const=6
+node $n3  = MaxI64         i64x1  fg=1 pol=scalar proof=0 tok=pure a=$n2 b=$n0
+node $n4  = AddI64         i64x1  fg=1 pol=scalar proof=0 tok=pure a=$n3 const=1
+node $n5  = TreeBuildArena i32x16 fg=2 pol=simd   proof=1 tok=consume(0,1->2) a=0 b=1 depth=$n4
+node $n6  = TreeCheckArena i64x1  fg=2 pol=simd   proof=1 tok=read(0,2) a=0 b=1 root=0
+node $n7  = StdoutFmt      i64x1  fg=2 pol=scalar proof=0 tok=io(0x1) a=$n4 b=$n6 fmt="stretch tree of depth %d\t check: %d\n"
+node $n8  = TreeBuildArena i32x16 fg=3 pol=simd   proof=1 tok=consume(2,1->2) a=2 b=3 depth=$n3
+node $n9  = TreeSweepPrint i64x1  fg=4 pol=simd   proof=2 tok=io(0x1) min=$n1 max=$n3 step=2 fmt="%d\t trees of depth %d\t check: %d\n"
+node $n10 = TreeCheckArena i64x1  fg=5 pol=simd   proof=1 tok=read(2,2) a=2 b=3 root=0
+node $n11 = StdoutFmt      i64x1  fg=5 pol=scalar proof=0 tok=io(0x1) a=$n3 b=$n10 fmt="long lived tree of depth %d\t check: %d\n"
+node $n12 = AssertContract i64x1  fg=5 pol=scalar proof=0 tok=pure a=$n11 b=0
+output $n12

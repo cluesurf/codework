@@ -1,0 +1,53 @@
+pub struct MatrixSummary {
+    size: i64,
+    trace: f64,
+    sum: f64,
+    c00: f64,
+    cmid: f64,
+    clast: f64,
+}
+
+pub fn multiply_matrices(n: i64, a: &List<f64>, b: &List<f64>) -> MatrixSummary {
+    let mut c: List<f64> = List.filled(n * n, 0.0)
+
+    let mut i: i64 = 0
+    while i < n {
+        let row_a = i * n
+        let mut k: i64 = 0
+        while k < n {
+            let aik = a[row_a + k]
+            let row_b = k * n
+            let mut j: i64 = 0
+            while j < n {
+                c[row_a + j] += aik * b[row_b + j]
+                j += 1
+            }
+            k += 1
+        }
+        i += 1
+    }
+
+    let mut trace: f64 = 0.0
+    let mut d: i64 = 0
+    while d < n {
+        trace += c[d * n + d]
+        d += 1
+    }
+
+    let mut total: f64 = 0.0
+    let mut idx: i64 = 0
+    while idx < n * n {
+        total += c[idx]
+        idx += 1
+    }
+
+    let mid = n / 2
+    return MatrixSummary {
+        size: n,
+        trace: trace,
+        sum: total,
+        c00: c[0],
+        cmid: c[mid * n + mid],
+        clast: c[(n - 1) * n + (n - 1)],
+    }
+}

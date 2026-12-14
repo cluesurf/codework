@@ -1,0 +1,17 @@
+use Whim\Env;
+use Whim\Int;
+
+require './code.whim';
+
+$args = Env\arguments();
+$max_depth = 14;
+if (length!($args) >= 1) {
+  $parsed = Int\parse($args[0]);
+  if ($parsed is int) {
+    $max_depth = $parsed;
+  }
+}
+
+foreach (run_binary_trees($max_depth) as $line) {
+  write_line!($line);
+}

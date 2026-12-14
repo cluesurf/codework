@@ -1,0 +1,25 @@
+// CLI harness for 04-word-frequency in Vx.
+import std::env;
+import std::fs;
+import code;
+
+fn main() -> i32 {
+  let cli_args = env::args();
+  if cli_args.len() < 2 {
+    print("Usage: program <input_file> [top_n]");
+    return 1;
+  }
+  let top_n: i64 = if cli_args.len() > 2 { cli_args[2].parse_i64() } else { 10 };
+  let bytes = fs::read_bytes(&cli_args[1]);
+  let result = code::count_word_frequencies(&bytes);
+
+  let limit = if top_n < result.unique_words { top_n } else { result.unique_words };
+  let mut i: i64 = 0;
+  while i < limit {
+    let entry = &result.entries[i as usize];
+    print(entry.word, " ", entry.count);
+    i = i + 1;
+  }
+  print("total ", result.total_words, " unique ", result.unique_words);
+  return 0;
+}

@@ -1,0 +1,242 @@
+// Authored from upstream Vx documentation awaiting maintainer execution verification.
+// Recursive-descent S-expression parser and lexical-scope evaluator in host DRAM.
+
+import std::math;
+
+struct EvaluationOutcome {
+  ok: bool,
+  value: f64,
+  error_tag: String,
+}
+
+struct BindingEntry {
+  name: String,
+  value: f64,
+}
+
+struct ParserState {
+  tokens: Vec<String, Memory::CPU_DRAM>,
+  position: usize,
+}
+
+fn is_space(b: u8) -> bool {
+  return b == 32 || b == 9 || b == 10 || b == 13;
+}
+
+fn is_digit(b: u8) -> bool {
+  return b >= 48 && b <= 57;
+}
+
+fn is_identifier_start(b: u8) -> bool {
+  return (b >= 65 && b <= 90) || (b >= 97 && b <= 122) || b == 95;
+}
+
+fn is_identifier(token: &String) -> bool {
+  let bytes = token.as_bytes();
+  if bytes.len() == 0 || !is_identifier_start(bytes[0]) {
+    return false;
+  }
+  let mut i: usize = 1;
+  while i < bytes.len() {
+    let c = bytes[i];
+    if !is_identifier_start(c) && !is_digit(c) {
+      return false;
+    }
+    i = i + 1;
+  }
+  return true;
+}
+
+fn is_number(token: &String) -> bool {
+  let bytes = token.as_bytes();
+  if bytes.len() == 0 { return false; }
+  let mut i: usize = 0;
+  if bytes[0] == 45 {
+    i = 1;
+    if i >= bytes.len() { return false; }
+  }
+  let mut saw_dot = false;
+  let mut integer_digits: usize = 0;
+  let mut fraction_digits: usize = 0;
+  while i < bytes.len() {
+    let c = bytes[i];
+    if c == 46 {
+      if saw_dot { return false; }
+      saw_dot = true;
+    } else if is_digit(c) {
+      if saw_dot { fraction_digits = fraction_digits + 1; }
+      else { integer_digits = integer_digits + 1; }
+    } else {
+      return false;
+    }
+    i = i + 1;
+  }
+  if integer_digits == 0 { return false; }
+  if saw_dot && fraction_digits == 0 { return false; }
+  return true;
+}
+
+fn tokenize(source: &String) -> Vec<String, Memory::CPU_DRAM> {
+  let bytes = source.as_bytes();
+  let mut tokens = Vec<String, Memory::CPU_DRAM>::new();
+  let mut i: usize = 0;
+  while i < bytes.len() {
+    while i < bytes.len() && is_space(bytes[i]) { i = i + 1; }
+    if i >= bytes.len() { break; }
+    if bytes[i] == 40 || bytes[i] == 41 {
+      tokens.push(source.slice(i, i + 1));
+      i = i + 1;
+    } else {
+      let start = i;
+      while i < bytes.len() && !is_space(bytes[i]) && bytes[i] != 40 && bytes[i] != 41 {
+        i = i + 1;
+      }
+      tokens.push(source.slice(start, i));
+    }
+  }
+  return tokens;
+}
+
+fn make_error(tag: String) -> EvaluationOutcome {
+  return EvaluationOutcome { ok: false, value: 0.0, error_tag: tag };
+}
+
+fn make_ok(value: f64) -> EvaluationOutcome {
+  return EvaluationOutcome { ok: true, value, error_tag: "" };
+}
+
+fn evaluate_tokens(
+  state: &mut ParserState,
+  environment: &mut Vec<BindingEntry, Memory::CPU_DRAM>,
+) -> EvaluationOutcome {
+  if state.position >= state.tokens.len() {
+    return make_error("syntax_error");
+  }
+  let token = state.tokens[state.position];
+  state.position = state.position + 1;
+
+  if token == ")" {
+    return make_error("syntax_error");
+  }
+  if token != "(" {
+    if is_number(&token) {
+      return make_ok(token.parse_f64());
+    }
+    if is_identifier(&token) {
+      let mut idx = environment.len();
+      while idx > 0 {
+        idx = idx - 1;
+        if environment[idx].name == token {
+          return make_ok(environment[idx].value);
+        }
+      }
+      return make_error("unbound_variable");
+    }
+    return make_error("syntax_error");
+  }
+
+  if state.position >= state.tokens.len() || state.tokens[state.position] == ")" {
+    return make_error("syntax_error");
+  }
+  let head = state.tokens[state.position];
+  state.position = state.position + 1;
+
+  if head == "let" {
+    if state.position >= state.tokens.len() {
+      return make_error("syntax_error");
+    }
+    let name = state.tokens[state.position];
+    state.position = state.position + 1;
+    if !is_identifier(&name) {
+      return make_error("syntax_error");
+    }
+    let bound = evaluate_tokens(state, environment);
+    if !bound.ok { return bound; }
+    environment.push(BindingEntry { name, value: bound.value });
+    let body = evaluate_tokens(state, environment);
+    environment.pop();
+    if state.position >= state.tokens.len() || state.tokens[state.position] != ")" {
+      return make_error("syntax_error");
+    }
+    state.position = state.position + 1;
+    return body;
+  }
+
+  if head == "call" {
+    if state.position >= state.tokens.len() {
+      return make_error("syntax_error");
+    }
+    let function_name = state.tokens[state.position];
+    state.position = state.position + 1;
+    if !is_identifier(&function_name) {
+      return make_error("syntax_error");
+    }
+    let mut values = Vec<f64, Memory::CPU_DRAM>::new();
+    while state.position < state.tokens.len() && state.tokens[state.position] != ")" {
+      let item = evaluate_tokens(state, environment);
+      if !item.ok { return item; }
+      values.push(item.value);
+    }
+    if state.position >= state.tokens.len() || state.tokens[state.position] != ")" {
+      return make_error("syntax_error");
+    }
+    state.position = state.position + 1;
+
+    let expected: i64 = if function_name == "abs" { 1 }
+      else if function_name == "min" || function_name == "max" || function_name == "pow" { 2 }
+      else if function_name == "clamp" { 3 }
+      else { -1 };
+    if expected < 0 { return make_error("unknown_function"); }
+    if (values.len() as i64) != expected { return make_error("arity_mismatch"); }
+
+    let output: f64 = if function_name == "abs" { math::abs(values[0]) }
+      else if function_name == "min" { math::min(values[0], values[1]) }
+      else if function_name == "max" { math::max(values[0], values[1]) }
+      else if function_name == "pow" { math::pow(values[0], values[1]) }
+      else { math::min(math::max(values[0], values[1]), values[2]) };
+    if !math::is_finite(output) { return make_error("division_by_zero"); }
+    return make_ok(output);
+  }
+
+  if head == "neg" || head == "+" || head == "-" || head == "*" || head == "/" {
+    let mut values = Vec<f64, Memory::CPU_DRAM>::new();
+    while state.position < state.tokens.len() && state.tokens[state.position] != ")" {
+      let item = evaluate_tokens(state, environment);
+      if !item.ok { return item; }
+      values.push(item.value);
+    }
+    if state.position >= state.tokens.len() || state.tokens[state.position] != ")" {
+      return make_error("syntax_error");
+    }
+    state.position = state.position + 1;
+
+    if head == "neg" {
+      if values.len() != 1 { return make_error("arity_mismatch"); }
+      let output = -values[0];
+      if !math::is_finite(output) { return make_error("division_by_zero"); }
+      return make_ok(output);
+    }
+    if values.len() != 2 { return make_error("arity_mismatch"); }
+    let output: f64 = if head == "+" { values[0] + values[1] }
+      else if head == "-" { values[0] - values[1] }
+      else if head == "*" { values[0] * values[1] }
+      else {
+        if values[1] == 0.0 { return make_error("division_by_zero"); }
+        values[0] / values[1]
+      };
+    if !math::is_finite(output) { return make_error("division_by_zero"); }
+    return make_ok(output);
+  }
+
+  return make_error("syntax_error");
+}
+
+fn evaluate_line(line: &String) -> EvaluationOutcome {
+  let mut state = ParserState { tokens: tokenize(line), position: 0 };
+  let mut environment = Vec<BindingEntry, Memory::CPU_DRAM>::new();
+  let outcome = evaluate_tokens(&mut state, &mut environment);
+  if outcome.ok && state.position != state.tokens.len() {
+    return make_error("syntax_error");
+  }
+  return outcome;
+}

@@ -1,0 +1,174 @@
+struct P6Header
+{
+    int64 $width;
+    int64 $height;
+    int64 $data_offset;
+}
+
+struct ImageOutput
+{
+    array<uint8> $pgm_bytes;
+    int64 $minimum_byte;
+    int64 $maximum_byte;
+    float64 $mean;
+    int64 $pixel_sum;
+}
+
+function clamp_index(int64 $value, int64 $lower, int64 $upper) : int64
+{
+    if ($value < $lower) { return $lower; }
+    if ($value > $upper) { return $upper; }
+    return $value;
+}
+
+function parse_p6_header(const array<uint8>& $raw) : P6Header
+{
+    array<string> $tokens = [];
+    int64 $index = 0;
+    int64 $length = $raw->len();
+
+    while ($tokens->len() < 4 && $index < $length) {
+        while ($index < $length) {
+            uint8 $byte = $raw[$index];
+            if ($byte != 32 && $byte != 9 && $byte != 10 && $byte != 13) {
+                break;
+            }
+            $index += 1;
+        }
+        if ($index < $length && $raw[$index] == 35) {
+            while ($index < $length && $raw[$index] != 10) {
+                $index += 1;
+            }
+            continue;
+        }
+        int64 $start = $index;
+        while ($index < $length) {
+            uint8 $byte = $raw[$index];
+            if ($byte == 32 || $byte == 9 || $byte == 10 || $byte == 13 || $byte == 35) {
+                break;
+            }
+            $index += 1;
+        }
+        if ($index > $start) {
+            $tokens->push(string_from_bytes($raw->slice($start, $index)));
+        }
+    }
+
+    return P6Header(parse_int64($tokens[1]), parse_int64($tokens[2]), $index + 1);
+}
+
+function process_image(
+    const array<uint8>& $raw,
+    int64 $output_width,
+    int64 $output_height
+) : ImageOutput
+{
+    P6Header $header = parse_p6_header($raw);
+    int64 $input_width = $header->width;
+    int64 $input_height = $header->height;
+    int64 $input_pixels = $input_width * $input_height;
+
+    array<float64> $grayscale = array_fill($input_pixels, 0.0);
+    for (int64 $index = 0; $index < $input_pixels; $index += 1) {
+        int64 $offset = $header->data_offset + $index * 3;
+        float64 $red = $raw[$offset] as float64;
+        float64 $green = $raw[$offset + 1] as float64;
+        float64 $blue = $raw[$offset + 2] as float64;
+        $grayscale[$index] = 0.299 * $red + 0.587 * $green + 0.114 * $blue;
+    }
+
+    int64 $output_pixels = $output_width * $output_height;
+    array<float64> $resized = array_fill($output_pixels, 0.0);
+
+    for (int64 $dy = 0; $dy < $output_height; $dy += 1) {
+        float64 $sy = $output_height > 1
+            ? ($dy as float64) * (($input_height - 1) as float64) / (($output_height - 1) as float64)
+            : 0.0;
+        int64 $y0 = math_floor($sy) as int64;
+        int64 $y1 = clamp_index($y0 + 1, 0, $input_height - 1);
+        float64 $fy = $sy - ($y0 as float64);
+
+        for (int64 $dx = 0; $dx < $output_width; $dx += 1) {
+            float64 $sx = $output_width > 1
+                ? ($dx as float64) * (($input_width - 1) as float64) / (($output_width - 1) as float64)
+                : 0.0;
+            int64 $x0 = math_floor($sx) as int64;
+            int64 $x1 = clamp_index($x0 + 1, 0, $input_width - 1);
+            float64 $fx = $sx - ($x0 as float64);
+
+            float64 $top = $grayscale[$y0 * $input_width + $x0] * (1.0 - $fx)
+                + $grayscale[$y0 * $input_width + $x1] * $fx;
+            float64 $bottom = $grayscale[$y1 * $input_width + $x0] * (1.0 - $fx)
+                + $grayscale[$y1 * $input_width + $x1] * $fx;
+            $resized[$dy * $output_width + $dx] = $top * (1.0 - $fy) + $bottom * $fy;
+        }
+    }
+
+    array<float64> $kernel = [1.0, 4.0, 6.0, 4.0, 1.0];
+    array<float64> $blurred = array_fill($output_pixels, 0.0);
+    for (int64 $y = 0; $y < $output_height; $y += 1) {
+        for (int64 $x = 0; $x < $output_width; $x += 1) {
+            float64 $sum = 0.0;
+            for (int64 $ky = -2; $ky <= 2; $ky += 1) {
+                int64 $sample_y = clamp_index($y + $ky, 0, $output_height - 1);
+                float64 $wy = $kernel[$ky + 2];
+                for (int64 $kx = -2; $kx <= 2; $kx += 1) {
+                    int64 $sample_x = clamp_index($x + $kx, 0, $output_width - 1);
+                    $sum += $resized[$sample_y * $output_width + $sample_x] * $wy * $kernel[$kx + 2];
+                }
+            }
+            $blurred[$y * $output_width + $x] = $sum / 256.0;
+        }
+    }
+
+    array<float64> $magnitudes = array_fill($output_pixels, 0.0);
+    float64 $minimum_mag = 1.0e300;
+    float64 $maximum_mag = -1.0e300;
+
+    for (int64 $y = 0; $y < $output_height; $y += 1) {
+        int64 $ym1 = clamp_index($y - 1, 0, $output_height - 1);
+        int64 $yp1 = clamp_index($y + 1, 0, $output_height - 1);
+        for (int64 $x = 0; $x < $output_width; $x += 1) {
+            int64 $xm1 = clamp_index($x - 1, 0, $output_width - 1);
+            int64 $xp1 = clamp_index($x + 1, 0, $output_width - 1);
+
+            float64 $tl = $blurred[$ym1 * $output_width + $xm1];
+            float64 $tc = $blurred[$ym1 * $output_width + $x];
+            float64 $tr = $blurred[$ym1 * $output_width + $xp1];
+            float64 $ml = $blurred[$y * $output_width + $xm1];
+            float64 $mr = $blurred[$y * $output_width + $xp1];
+            float64 $bl = $blurred[$yp1 * $output_width + $xm1];
+            float64 $bc = $blurred[$yp1 * $output_width + $x];
+            float64 $br = $blurred[$yp1 * $output_width + $xp1];
+
+            float64 $gx = -$tl + $tr - 2.0 * $ml + 2.0 * $mr - $bl + $br;
+            float64 $gy = -$tl - 2.0 * $tc - $tr + $bl + 2.0 * $bc + $br;
+            float64 $magnitude = math_sqrt($gx * $gx + $gy * $gy);
+            $magnitudes[$y * $output_width + $x] = $magnitude;
+            if ($magnitude < $minimum_mag) { $minimum_mag = $magnitude; }
+            if ($magnitude > $maximum_mag) { $maximum_mag = $magnitude; }
+        }
+    }
+
+    string $header_text = "P5\n{$output_width} {$output_height}\n255\n";
+    array<uint8> $pgm_bytes = $header_text->bytes();
+    float64 $span = $maximum_mag - $minimum_mag;
+    int64 $minimum_byte = 255;
+    int64 $maximum_byte = 0;
+    int64 $pixel_sum = 0;
+
+    for (int64 $index = 0; $index < $output_pixels; $index += 1) {
+        int64 $value = 0;
+        if ($span >= 1.0e-12) {
+            int64 $scaled = math_floor(($magnitudes[$index] - $minimum_mag) * 255.0 / $span + 0.5) as int64;
+            $value = clamp_index($scaled, 0, 255);
+        }
+        $pgm_bytes->push($value as uint8);
+        if ($value < $minimum_byte) { $minimum_byte = $value; }
+        if ($value > $maximum_byte) { $maximum_byte = $value; }
+        $pixel_sum += $value;
+    }
+
+    float64 $mean = $output_pixels > 0 ? ($pixel_sum as float64) / ($output_pixels as float64) : 0.0;
+    return ImageOutput($pgm_bytes, $minimum_byte, $maximum_byte, $mean, $pixel_sum);
+}

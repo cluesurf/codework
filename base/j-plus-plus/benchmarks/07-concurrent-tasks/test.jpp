@@ -1,0 +1,41 @@
+import "./code.jpp";
+budget {calls: 0, cost: 0.0, depth: 500000};
+
+let argv = env_args();
+let base_url = argv[1];
+let jobs_path = argv[2];
+let concurrency = parse_int(argv[3]);
+
+let text = read_text(jobs_path);
+let active_lines = filter(
+    map(split_lines(text), fn(raw) { trim(raw) }),
+    fn(line) { len(line) > 0 && !starts_with(line, "#") }
+);
+
+let jobs = map(active_lines, fn(line) {
+    let parts = split_whitespace(line);
+    {id: parts[0], timeout_ms: parse_int(parts[1])}
+});
+
+let results = run_jobs(base_url, jobs, concurrency);
+
+let summary = fold(results, {completed: 0, failed: 0, checksum: 0}, fn(acc, item) {
+    if item.status == "ok" {
+        println(format("{0} ok {1}", [item.id, item.value]));
+        {completed: acc.completed + 1, failed: acc.failed, checksum: acc.checksum + item.value}
+    } else if item.status == "http_error" {
+        println(format("{0} http_error {1}", [item.id, item.code]));
+        {completed: acc.completed, failed: acc.failed + 1, checksum: acc.checksum}
+    } else {
+        println(format("{0} timeout", [item.id]));
+        {completed: acc.completed, failed: acc.failed + 1, checksum: acc.checksum}
+    }
+});
+
+println(format("completed {0} failed {1} checksum {2}", [
+    summary.completed,
+    summary.failed,
+    summary.checksum
+]));
+
+summary

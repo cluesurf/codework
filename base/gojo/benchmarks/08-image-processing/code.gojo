@@ -1,0 +1,158 @@
+use std/{math, strconv}
+
+enum ImageError {
+    InvalidHeader
+}
+
+struct HeaderInfo {
+    width: int
+    height: int
+    offset: int
+}
+
+struct ImageResult {
+    pixels: Bytes
+    minByte: int
+    maxByte: int
+    mean: float
+    sum: int
+}
+
+fn clampInt(v: int, lo: int, hi: int) -> int {
+    if v < lo { return lo }
+    if v > hi { return hi }
+    return v
+}
+
+fn parseP6Header(buf: Bytes) -> HeaderInfo ! ImageError {
+    var i = 0
+    var tokens = List<String>.new()
+    while tokens.len() < 4 && i < buf.len() {
+        while i < buf.len() && (buf[i] == 32 || buf[i] == 9 || buf[i] == 10 || buf[i] == 13) {
+            i += 1
+        }
+        if i < buf.len() && buf[i] == 35 {
+            while i < buf.len() && buf[i] != 10 { i += 1 }
+            continue
+        }
+        let start = i
+        while i < buf.len() && buf[i] != 32 && buf[i] != 9 && buf[i] != 10 && buf[i] != 13 && buf[i] != 35 {
+            i += 1
+        }
+        if i > start {
+            tokens.push(String.fromBytes(buf.slice(start, i)))
+        }
+    }
+    if tokens.len() < 4 || tokens[0] != "P6" { return ImageError.InvalidHeader }
+    let w = strconv.parseInt(tokens[1]) catch _ { return ImageError.InvalidHeader }
+    let h = strconv.parseInt(tokens[2]) catch _ { return ImageError.InvalidHeader }
+    let mv = strconv.parseInt(tokens[3]) catch _ { return ImageError.InvalidHeader }
+    if mv != 255 { return ImageError.InvalidHeader }
+    return HeaderInfo{width: w, height: h, offset: i + 1}
+}
+
+fn processImage(raw: Bytes, outW: int, outH: int) -> ImageResult ! ImageError {
+    let hdr = try parseP6Header(raw)
+    let inW = hdr.width
+    let inH = hdr.height
+    let inPixels = inW * inH
+
+    var gray = List<float>.filled(inPixels, 0.0)
+    var p = hdr.offset
+    for i in 0..inPixels {
+        gray[i] = 0.299 * float(raw[p]) + 0.587 * float(raw[p + 1]) + 0.114 * float(raw[p + 2])
+        p += 3
+    }
+
+    let outPixels = outW * outH
+    var resized = List<float>.filled(outPixels, 0.0)
+    for dy in 0..outH {
+        let sy = if outH > 1 { float(dy * (inH - 1)) / float(outH - 1) } else { 0.0 }
+        let y0 = int(math.floor(sy))
+        let y1 = if y0 + 1 < inH { y0 + 1 } else { inH - 1 }
+        let fy = sy - float(y0)
+        for dx in 0..outW {
+            let sx = if outW > 1 { float(dx * (inW - 1)) / float(outW - 1) } else { 0.0 }
+            let x0 = int(math.floor(sx))
+            let x1 = if x0 + 1 < inW { x0 + 1 } else { inW - 1 }
+            let fx = sx - float(x0)
+            resized[dy * outW + dx] =
+                (1.0 - fx) * (1.0 - fy) * gray[y0 * inW + x0] +
+                fx * (1.0 - fy) * gray[y0 * inW + x1] +
+                (1.0 - fx) * fy * gray[y1 * inW + x0] +
+                fx * fy * gray[y1 * inW + x1]
+        }
+    }
+
+    let weights = [1.0, 4.0, 6.0, 4.0, 1.0]
+    var blurred = List<float>.filled(outPixels, 0.0)
+    for y in 0..outH {
+        for x in 0..outW {
+            var acc = 0.0
+            for ky in 0..5 {
+                let syRow = clampInt(y + ky - 2, 0, outH - 1) * outW
+                let wy = weights[ky]
+                for kx in 0..5 {
+                    let sxCol = clampInt(x + kx - 2, 0, outW - 1)
+                    acc += resized[syRow + sxCol] * wy * weights[kx]
+                }
+            }
+            blurred[y * outW + x] = acc / 256.0
+        }
+    }
+
+    var edges = List<float>.filled(outPixels, 0.0)
+    var minV = 1.0e308
+    var maxV = -1.0e308
+    for y in 0..outH {
+        let ym1 = clampInt(y - 1, 0, outH - 1) * outW
+        let y0 = y * outW
+        let yp1 = clampInt(y + 1, 0, outH - 1) * outW
+        for x in 0..outW {
+            let xl = clampInt(x - 1, 0, outW - 1)
+            let xr = clampInt(x + 1, 0, outW - 1)
+            let tl = blurred[ym1 + xl]
+            let tc = blurred[ym1 + x]
+            let tr = blurred[ym1 + xr]
+            let ml = blurred[y0 + xl]
+            let mr = blurred[y0 + xr]
+            let bl = blurred[yp1 + xl]
+            let bc = blurred[yp1 + x]
+            let br = blurred[yp1 + xr]
+            let gx = -tl + tr - 2.0 * ml + 2.0 * mr - bl + br
+            let gy = -tl - 2.0 * tc - tr + bl + 2.0 * bc + br
+            let mag = math.sqrt(gx * gx + gy * gy)
+            edges[y0 + x] = mag
+            if mag < minV { minV = mag }
+            if mag > maxV { maxV = mag }
+        }
+    }
+
+    var pixels = Bytes.filled(outPixels, 0)
+    let span = maxV - minV
+    var minB = 255
+    var maxB = 0
+    var sum = 0
+
+    if span < 1.0e-12 {
+        minB = 0
+        maxB = 0
+    } else {
+        let scale = 255.0 / span
+        for i in 0..outPixels {
+            let v = clampInt(int(math.floor((edges[i] - minV) * scale + 0.5)), 0, 255)
+            pixels[i] = byte(v)
+            if v < minB { minB = v }
+            if v > maxB { maxB = v }
+            sum += v
+        }
+    }
+
+    return ImageResult{
+        pixels: pixels,
+        minByte: minB,
+        maxByte: maxB,
+        mean: float(sum) / float(outPixels),
+        sum: sum,
+    }
+}

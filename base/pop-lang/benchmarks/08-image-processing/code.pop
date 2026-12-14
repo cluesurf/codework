@@ -1,0 +1,191 @@
+namespace Bench.ImageProcessing
+using Pop.Text
+using Pop.Math
+
+public record ProcessedImage
+    pgmBytes: Bytes
+    width: Int
+    height: Int
+    minByte: Int
+    maxByte: Int
+    mean: Float
+    sum: Int64
+end
+
+private record P6Header
+    width: Int
+    height: Int
+    offset: Int
+end
+
+private function clampInt(v: Int, lo: Int, hi: Int): Int
+    if v < lo then return lo end
+    if v > hi then return hi end
+    return v
+end
+
+private function parseP6Header(buf: Bytes): Result<P6Header, String>
+    local n = Bytes.length(Bytes.view(buf))
+    local i = 0
+    local tokens: Array<String> = {}
+    while Array.length(tokens) < 4 and i < n do
+        while i < n and (Bytes.get(buf, i) == 32 or Bytes.get(buf, i) == 9 or Bytes.get(buf, i) == 10 or Bytes.get(buf, i) == 13) do
+            i = i + 1
+        end
+        if i < n and Bytes.get(buf, i) == 35 then
+            while i < n and Bytes.get(buf, i) ~= 10 do
+                i = i + 1
+            end
+            continue
+        end
+        local start = i
+        while i < n and Bytes.get(buf, i) ~= 32 and Bytes.get(buf, i) ~= 9 and Bytes.get(buf, i) ~= 10 and Bytes.get(buf, i) ~= 13 and Bytes.get(buf, i) ~= 35 do
+            i = i + 1
+        end
+        if i > start then
+            Array.push(tokens, Text.fromAsciiSlice(buf, start, i))
+        end
+    end
+    if Array.length(tokens) < 4 or tokens[0] ~= "P6" then
+        return Result.Err("invalid P6 PPM header")
+    end
+    local w = Int.parse(tokens[1]) ?? 0
+    local h = Int.parse(tokens[2]) ?? 0
+    local maxv = Int.parse(tokens[3]) ?? 0
+    if w <= 0 or h <= 0 or maxv ~= 255 then
+        return Result.Err("unsupported P6 header")
+    end
+    return Result.Ok(P6Header { width = w, height = h, offset = i + 1 })
+end
+
+public function processImage(raw: Bytes, outW: Int, outH: Int): Result<ProcessedImage, String>
+    local hdr: P6Header
+    match parseP6Header(raw)
+    when Result.Ok(h) then hdr = h
+    when Result.Err(msg) then return Result.Err(msg)
+    end
+
+    local inW = hdr.width
+    local inH = hdr.height
+    local inCount = inW * inH
+    if Bytes.length(Bytes.view(raw)) < hdr.offset + inCount * 3 then
+        return Result.Err("truncated P6 pixel payload")
+    end
+
+    local gray = Array.filled(inCount, 0.0)
+    local p = 0
+    while p < inCount do
+        local off = hdr.offset + p * 3
+        gray[p] = 0.299 * Float.fromInt(Bytes.get(raw, off))
+            + 0.587 * Float.fromInt(Bytes.get(raw, off + 1))
+            + 0.114 * Float.fromInt(Bytes.get(raw, off + 2))
+        p = p + 1
+    end
+
+    local outCount = outW * outH
+    local resized = Array.filled(outCount, 0.0)
+    local dy = 0
+    while dy < outH do
+        local sy = if outH > 1 then Float.fromInt(dy) * Float.fromInt(inH - 1) / Float.fromInt(outH - 1) else 0.0
+        local y0 = Math.floorInt(sy)
+        local y1 = if y0 + 1 < inH then y0 + 1 else inH - 1
+        local fy = sy - Float.fromInt(y0)
+        local dx = 0
+        while dx < outW do
+            local sx = if outW > 1 then Float.fromInt(dx) * Float.fromInt(inW - 1) / Float.fromInt(outW - 1) else 0.0
+            local x0 = Math.floorInt(sx)
+            local x1 = if x0 + 1 < inW then x0 + 1 else inW - 1
+            local fx = sx - Float.fromInt(x0)
+            local v00 = gray[y0 * inW + x0]
+            local v10 = gray[y0 * inW + x1]
+            local v01 = gray[y1 * inW + x0]
+            local v11 = gray[y1 * inW + x1]
+            resized[dy * outW + dx] = (1.0 - fx) * (1.0 - fy) * v00
+                + fx * (1.0 - fy) * v10
+                + (1.0 - fx) * fy * v01
+                + fx * fy * v11
+            dx = dx + 1
+        end
+        dy = dy + 1
+    end
+
+    local weights = { 1.0, 4.0, 6.0, 4.0, 1.0 }
+    local blurred = Array.filled(outCount, 0.0)
+    local y = 0
+    while y < outH do
+        local x = 0
+        while x < outW do
+            local acc = 0.0
+            local ky = -2
+            while ky <= 2 do
+                local sy = clampInt(y + ky, 0, outH - 1)
+                local wy = weights[ky + 2]
+                local kx = -2
+                while kx <= 2 do
+                    local sx = clampInt(x + kx, 0, outW - 1)
+                    acc = acc + resized[sy * outW + sx] * wy * weights[kx + 2]
+                    kx = kx + 1
+                end
+                ky = ky + 1
+            end
+            blurred[y * outW + x] = acc / 256.0
+            x = x + 1
+        end
+        y = y + 1
+    end
+
+    local edges = Array.filled(outCount, 0.0)
+    local minV = 1.0e308
+    local maxV = -1.0e308
+    local syIdx = 0
+    while syIdx < outH do
+        local ym1 = clampInt(syIdx - 1, 0, outH - 1) * outW
+        local y0 = syIdx * outW
+        local yp1 = clampInt(syIdx + 1, 0, outH - 1) * outW
+        local sxIdx = 0
+        while sxIdx < outW do
+            local xm1 = clampInt(sxIdx - 1, 0, outW - 1)
+            local xp1 = clampInt(sxIdx + 1, 0, outW - 1)
+            local gx = -blurred[ym1 + xm1] + blurred[ym1 + xp1]
+                - 2.0 * blurred[y0 + xm1] + 2.0 * blurred[y0 + xp1]
+                - blurred[yp1 + xm1] + blurred[yp1 + xp1]
+            local gy = -blurred[ym1 + xm1] - 2.0 * blurred[ym1 + sxIdx] - blurred[ym1 + xp1]
+                + blurred[yp1 + xm1] + 2.0 * blurred[yp1 + sxIdx] + blurred[yp1 + xp1]
+            local mag = Math.sqrt(gx * gx + gy * gy)
+            edges[y0 + sxIdx] = mag
+            if mag < minV then minV = mag end
+            if mag > maxV then maxV = mag end
+            sxIdx = sxIdx + 1
+        end
+        syIdx = syIdx + 1
+    end
+
+    local span = maxV - minV
+    local pgm = Bytes.withCapacity(32 + outCount)
+    Bytes.append(pgm, Text.encodeUtf8(`P5\n{outW} {outH}\n255\n`))
+    local minByte = 255
+    local maxByte = 0
+    local sum: Int64 = 0
+    local idx = 0
+    while idx < outCount do
+        local val = 0
+        if span >= 1e-12 then
+            val = clampInt(Math.floorInt((edges[idx] - minV) * 255.0 / span + 0.5), 0, 255)
+        end
+        Bytes.push(pgm, UInt8(val))
+        if val < minByte then minByte = val end
+        if val > maxByte then maxByte = val end
+        sum = sum + Int64(val)
+        idx = idx + 1
+    end
+
+    return Result.Ok(ProcessedImage {
+        pgmBytes = pgm,
+        width = outW,
+        height = outH,
+        minByte = minByte,
+        maxByte = maxByte,
+        mean = Float.fromInt64(sum) / Float.fromInt(outCount),
+        sum = sum,
+    })
+end

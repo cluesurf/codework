@@ -1,0 +1,155 @@
+// Authored from upstream Entropia documentation awaiting maintainer execution verification.
+// ASCII word frequency counter with open-addressed FNV-1a table and deterministic sorting.
+
+use_c "stdlib/win32/memoryapi.h";
+
+struct WordEntry {
+    word: char*,
+    length: u64,
+    count: u64,
+}
+
+struct FrequencyTable {
+    entries: WordEntry*,
+    unique_words: u64,
+    total_words: u64,
+    word_pool: char*,
+}
+
+fn is_ascii_letter(b: u8) -> int {
+    if (b >= 65 && b <= 90) || (b >= 97 && b <= 122) {
+        ret 1;
+    }
+    ret 0;
+}
+
+fn lower_byte(b: u8) -> u8 {
+    if b >= 65 && b <= 90 {
+        ret b + 32;
+    }
+    ret b;
+}
+
+fn fnv1a(buf: char*, len: u64) -> u64 {
+    var h: u64 = 14695981039346656037;
+    var i: u64 = 0;
+    while i < len {
+        h = (h ^ (u64)((u8)buf[i])) * 1099511628211;
+        i = i + 1;
+    }
+    ret h;
+}
+
+fn compare_words(a: char*, a_len: u64, b: char*, b_len: u64) -> int {
+    var limit: u64 = a_len;
+    if b_len < limit {
+        limit = b_len;
+    }
+    var i: u64 = 0;
+    while i < limit {
+        var ca: u8 = (u8)a[i];
+        var cb: u8 = (u8)b[i];
+        if ca < cb { ret -1; }
+        if ca > cb { ret 1; }
+        i = i + 1;
+    }
+    if a_len < b_len { ret -1; }
+    if a_len > b_len { ret 1; }
+    ret 0;
+}
+
+fn comes_before(a: WordEntry*, b: WordEntry*) -> int {
+    if a.count != b.count {
+        if a.count > b.count { ret 1; }
+        ret 0;
+    }
+    if compare_words(a.word, a.length, b.word, b.length) < 0 {
+        ret 1;
+    }
+    ret 0;
+}
+
+fn count_word_frequencies(data: u8*, data_len: u64) -> FrequencyTable {
+    var capacity: u64 = 65536;
+    var entries: WordEntry* = (WordEntry*)Kernel32.VirtualAlloc(
+        (void*)0, capacity * (u64)sizeof(WordEntry), MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
+    var buckets: i64* = (i64*)Kernel32.VirtualAlloc(
+        (void*)0, capacity * 2 * 8, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
+    var pool: char* = (char*)Kernel32.VirtualAlloc(
+        (void*)0, data_len + 65536, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
+
+    var mask: u64 = capacity * 2 - 1;
+    var b_idx: u64 = 0;
+    while b_idx <= mask {
+        buckets[b_idx] = -1;
+        b_idx = b_idx + 1;
+    }
+
+    var unique_words: u64 = 0;
+    var total_words: u64 = 0;
+    var pool_pos: u64 = 0;
+    var i: u64 = 0;
+
+    while i < data_len {
+        while i < data_len && is_ascii_letter(data[i]) == 0 {
+            i = i + 1;
+        }
+        if i >= data_len {
+            break;
+        }
+        var word_start: u64 = pool_pos;
+        while i < data_len && is_ascii_letter(data[i]) != 0 {
+            pool[pool_pos] = (char)lower_byte(data[i]);
+            pool_pos = pool_pos + 1;
+            i = i + 1;
+        }
+        var word_len: u64 = pool_pos - word_start;
+        pool[pool_pos] = (char)0;
+        pool_pos = pool_pos + 1;
+        total_words = total_words + 1;
+
+        var word_ptr: char* = (char*)((u64)pool + word_start);
+        var slot: u64 = fnv1a(word_ptr, word_len) & mask;
+        var found: i64 = -1;
+        while buckets[slot] >= 0 {
+            var idx: i64 = buckets[slot];
+            if compare_words(entries[idx].word, entries[idx].length, word_ptr, word_len) == 0 {
+                found = idx;
+                break;
+            }
+            slot = (slot + 1) & mask;
+        }
+        if found >= 0 {
+            entries[found].count = entries[found].count + 1;
+            pool_pos = word_start;
+        } else {
+            entries[unique_words].word = word_ptr;
+            entries[unique_words].length = word_len;
+            entries[unique_words].count = 1;
+            buckets[slot] = (i64)unique_words;
+            unique_words = unique_words + 1;
+        }
+    }
+
+    Kernel32.VirtualFree((void*)buckets, 0, MEM_RELEASE);
+
+    // Insertion sort entries by count descending then ASCII ascending.
+    var s_i: u64 = 1;
+    while s_i < unique_words {
+        var key: WordEntry = entries[s_i];
+        var j: u64 = s_i;
+        while j > 0 && comes_before(&key, &entries[j - 1]) != 0 {
+            entries[j] = entries[j - 1];
+            j = j - 1;
+        }
+        entries[j] = key;
+        s_i = s_i + 1;
+    }
+
+    var table: FrequencyTable;
+    table.entries = entries;
+    table.unique_words = unique_words;
+    table.total_words = total_words;
+    table.word_pool = pool;
+    ret table;
+}

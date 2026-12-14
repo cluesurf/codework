@@ -1,0 +1,12 @@
+import code
+
+fn main() {
+    let arguments: Vec(str) = cli_args()
+    let mut limit: i64 = 1000000
+    if vec_len(arguments) > 1 {
+        limit = parse_i64(arguments[1])
+    }
+
+    let result: SieveResult = code.sieve_primes(limit)
+    print(format_str("{} {} {}", result.count, result.last_prime, result.total_sum))
+}

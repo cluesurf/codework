@@ -1,0 +1,53 @@
+// 03-binary-trees in Vanta (algebraic enum + exhaustive match + zero-GC ownership)
+
+enum Tree {
+    Leaf,
+    Node(Tree, Tree),
+}
+
+fn make_tree(depth: int) -> Tree {
+    if depth <= 0 {
+        return .Leaf
+    }
+    .Node(make_tree(depth - 1), make_tree(depth - 1))
+}
+
+fn check_tree(tree: &Tree) -> int {
+    match tree {
+        .Leaf => 1,
+        .Node(left, right) => 1 + check_tree(left) + check_tree(right),
+    }
+}
+
+fn run_binary_trees(requested_depth: int) -> list<string> {
+    let minimum_depth = 4
+    let effective_maximum = if requested_depth < minimum_depth + 2 {
+        minimum_depth + 2
+    } else {
+        requested_depth
+    }
+    let stretch_depth = effective_maximum + 1
+
+    let mut lines: list<string> = []
+    let stretch_tree = make_tree(stretch_depth)
+    let stretch_check = check_tree(&stretch_tree)
+    lines.push("stretch tree of depth ${stretch_depth}\t check: ${stretch_check}")
+
+    let long_lived_tree = make_tree(effective_maximum)
+
+    let mut depth = minimum_depth
+    while depth <= effective_maximum {
+        let iterations = 1 << (effective_maximum - depth + minimum_depth)
+        let mut total = 0
+        for _ in 0..iterations {
+            let current = make_tree(depth)
+            total += check_tree(&current)
+        }
+        lines.push("${iterations}\t trees of depth ${depth}\t check: ${total}")
+        depth += 2
+    }
+
+    let long_check = check_tree(&long_lived_tree)
+    lines.push("long lived tree of depth ${effective_maximum}\t check: ${long_check}")
+    lines
+}

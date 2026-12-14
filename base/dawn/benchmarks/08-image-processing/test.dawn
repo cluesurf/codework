@@ -1,0 +1,25 @@
+use std/bytes
+use std/env
+use std/float
+use std/fs
+use std/int
+use std/string
+use code
+
+pub fn main() -> Unit !io = {
+  match env.args() {
+    [inputPath, outputPath, wStr, hStr, ..] -> {
+      let outW = int.parse(wStr) |> option.unwrapOr(1)
+      let outH = int.parse(hStr) |> option.unwrapOr(1)
+      let raw = fs.readBytes(inputPath)
+      match code.processImage(raw, outW, outH) {
+        ImageOutput(pixels, minB, maxB, mean, sum) -> {
+          let header = string.toUtf8("P5\n${outW} ${outH}\n255\n")
+          fs.writeBytes(outputPath, bytes.concat(header, pixels))
+          println("dimensions ${outW}x${outH} min ${minB} max ${maxB} mean ${float.formatFixed(mean, 4)} sum ${sum}")
+        }
+      }
+    }
+    _ -> println("Usage: test.dawn <input_ppm> <output_pgm> <out_width> <out_height> [workers]")
+  }
+}

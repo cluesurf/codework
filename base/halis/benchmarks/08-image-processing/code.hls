@@ -1,0 +1,205 @@
+# Pure 5-stage PPM -> PGM image processing pipeline (zero ambient effects)
+
+import "std.math"
+import "std.result"
+
+struct ImageStats {
+    width: int,
+    height: int,
+    min_u8: int,
+    max_u8: int,
+    mean: float,
+    sum: int,
+    pgm_bytes: list[int]
+}
+
+struct TokenCursor {
+    token: str,
+    next_pos: int
+}
+
+fn is_ws(b: int) -> bool {
+    return b == 32 || b == 9 || b == 10 || b == 13
+}
+
+fn clamp_int(v: int, lo: int, hi: int) -> int {
+    if v < lo {
+        return lo
+    }
+    if v > hi {
+        return hi
+    }
+    return v
+}
+
+fn read_ppm_token(bytes: list[int], start_pos: int) -> TokenCursor {
+    let n: int = bytes.len()
+    let mut pos: int = start_pos
+    while pos < n {
+        if bytes.get(pos) == 35 {
+            while pos < n && bytes.get(pos) != 10 {
+                pos = pos + 1
+            }
+        } else if is_ws(bytes.get(pos)) {
+            pos = pos + 1
+        } else {
+            break
+        }
+    }
+    let tok_bytes: list[int] = []
+    while pos < n && !is_ws(bytes.get(pos)) && bytes.get(pos) != 35 {
+        tok_bytes.push(bytes.get(pos))
+        pos = pos + 1
+    }
+    return TokenCursor { token: bytes_to_ascii(tok_bytes), next_pos: pos }
+}
+
+fn process_ppm(bytes: list[int], out_w: int, out_h: int, workers: int) -> Result[ImageStats, str] {
+    let t_magic: TokenCursor = read_ppm_token(bytes.clone(), 0)
+    if t_magic.token != "P6" {
+        return Result.Err("invalid PPM magic")
+    }
+    let t_w: TokenCursor = read_ppm_token(bytes.clone(), t_magic.next_pos)
+    let t_h: TokenCursor = read_ppm_token(bytes.clone(), t_w.next_pos)
+    let t_max: TokenCursor = read_ppm_token(bytes.clone(), t_h.next_pos)
+
+    let in_w: int = result_unwrap(int_parse(t_w.token))
+    let in_h: int = result_unwrap(int_parse(t_h.token))
+    let mut pos: int = t_max.next_pos
+    if pos < bytes.len() && is_ws(bytes.get(pos)) {
+        pos = pos + 1
+    }
+
+    let in_pixels: int = in_w * in_h
+    let gray: list[float] = []
+    let mut i: int = 0
+    while i < in_pixels {
+        let r: float = bytes.get(pos + i * 3).to_float()
+        let g: float = bytes.get(pos + i * 3 + 1).to_float()
+        let b: float = bytes.get(pos + i * 3 + 2).to_float()
+        gray.push(0.299 * r + 0.587 * g + 0.114 * b)
+        i = i + 1
+    }
+
+    let out_pixels: int = out_w * out_h
+    let resized: list[float] = []
+    let mut dy: int = 0
+    while dy < out_h {
+        let mut sy: float = 0.0
+        if out_h > 1 {
+            sy = (dy * (in_h - 1)).to_float() / (out_h - 1).to_float()
+        }
+        let y0: int = math_floor(sy)
+        let mut y1: int = y0 + 1
+        if y1 >= in_h { y1 = in_h - 1 }
+        let fy: float = sy - y0.to_float()
+
+        let mut dx: int = 0
+        while dx < out_w {
+            let mut sx: float = 0.0
+            if out_w > 1 {
+                sx = (dx * (in_w - 1)).to_float() / (out_w - 1).to_float()
+            }
+            let x0: int = math_floor(sx)
+            let mut x1: int = x0 + 1
+            if x1 >= in_w { x1 = in_w - 1 }
+            let fx: float = sx - x0.to_float()
+
+            let v00: float = gray.get(y0 * in_w + x0)
+            let v10: float = gray.get(y0 * in_w + x1)
+            let v01: float = gray.get(y1 * in_w + x0)
+            let v11: float = gray.get(y1 * in_w + x1)
+            let top: float = v00 * (1.0 - fx) + v10 * fx
+            let bot: float = v01 * (1.0 - fx) + v11 * fx
+            resized.push(top * (1.0 - fy) + bot * fy)
+            dx = dx + 1
+        }
+        dy = dy + 1
+    }
+
+    let weights: list[float] = [1.0, 4.0, 6.0, 4.0, 1.0]
+    let blurred: list[float] = []
+    let mut y: int = 0
+    while y < out_h {
+        let mut x: int = 0
+        while x < out_w {
+            let mut acc: float = 0.0
+            let mut ky: int = -2
+            while ky <= 2 {
+                let sy: int = clamp_int(y + ky, 0, out_h - 1)
+                let wy: float = weights.get(ky + 2)
+                let mut kx: int = -2
+                while kx <= 2 {
+                    let sx: int = clamp_int(x + kx, 0, out_w - 1)
+                    acc = acc + resized.get(sy * out_w + sx) * (wy * weights.get(kx + 2))
+                    kx = kx + 1
+                }
+                ky = ky + 1
+            }
+            blurred.push(acc / 256.0)
+            x = x + 1
+        }
+        y = y + 1
+    }
+
+    let sobel: list[float] = []
+    let mut min_v: float = 1.0e300
+    let mut max_v: float = -1.0e300
+    y = 0
+    while y < out_h {
+        let ym: int = clamp_int(y - 1, 0, out_h - 1)
+        let yp: int = clamp_int(y + 1, 0, out_h - 1)
+        let mut x: int = 0
+        while x < out_w {
+            let xm: int = clamp_int(x - 1, 0, out_w - 1)
+            let xp: int = clamp_int(x + 1, 0, out_w - 1)
+            let tl: float = blurred.get(ym * out_w + xm)
+            let tc: float = blurred.get(ym * out_w + x)
+            let tr: float = blurred.get(ym * out_w + xp)
+            let ml: float = blurred.get(y * out_w + xm)
+            let mr: float = blurred.get(y * out_w + xp)
+            let bl: float = blurred.get(yp * out_w + xm)
+            let bc: float = blurred.get(yp * out_w + x)
+            let br: float = blurred.get(yp * out_w + xp)
+
+            let gx: float = -tl + tr - 2.0 * ml + 2.0 * mr - bl + br
+            let gy: float = -tl - 2.0 * tc - tr + bl + 2.0 * bc + br
+            let mag: float = math_sqrt(gx * gx + gy * gy)
+            sobel.push(mag)
+            if mag < min_v { min_v = mag }
+            if mag > max_v { max_v = mag }
+            x = x + 1
+        }
+        y = y + 1
+    }
+
+    let header_str: str = "P5\n" + out_w.to_str() + " " + out_h.to_str() + "\n255\n"
+    let pgm: list[int] = str_bytes(header_str)
+    let span: float = max_v - min_v
+    let mut min_u8: int = 255
+    let mut max_u8: int = 0
+    let mut total: int = 0
+
+    let mut idx: int = 0
+    while idx < out_pixels {
+        let mut px: int = 0
+        if span >= 1.0e-12 {
+            px = clamp_int(math_floor((sobel.get(idx) - min_v) * 255.0 / span + 0.5), 0, 255)
+        }
+        pgm.push(px)
+        if px < min_u8 { min_u8 = px }
+        if px > max_u8 { max_u8 = px }
+        total = total + px
+        idx = idx + 1
+    }
+
+    return Result.Ok(ImageStats {
+        width: out_w,
+        height: out_h,
+        min_u8: min_u8,
+        max_u8: max_u8,
+        mean: total.to_float() / out_pixels.to_float(),
+        sum: total,
+        pgm_bytes: pgm
+    })
+}

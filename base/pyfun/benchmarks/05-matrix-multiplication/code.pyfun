@@ -1,0 +1,44 @@
+# 05-matrix-multiplication in Pyfun
+
+type MatrixSummary = {
+  size: int,
+  trace: float,
+  total_sum: float,
+  corner_first: float,
+  corner_middle: float,
+  corner_last: float
+}
+
+let pure multiply_matrices size matrix_a matrix_b =
+  let cell_count = size * size
+  let mut product = [0.0 for _ in range cell_count]
+  let mut row = 0
+  while row < size:
+    let row_offset = row * size
+    let mut pivot = 0
+    while pivot < size:
+      let factor = matrix_a[row_offset + pivot]
+      let b_offset = pivot * size
+      let mut column = 0
+      while column < size:
+        product[row_offset + column] <- product[row_offset + column] + factor * matrix_b[b_offset + column]
+        column <- column + 1
+      pivot <- pivot + 1
+    row <- row + 1
+  let mut trace = 0.0
+  let mut index = 0
+  while index < size:
+    trace <- trace + product[index * size + index]
+    index <- index + 1
+  let mut total_sum = 0.0
+  for value in product:
+    total_sum <- total_sum + value
+  let middle = size // 2
+  MatrixSummary {
+    size = size,
+    trace = trace,
+    total_sum = total_sum,
+    corner_first = product[0],
+    corner_middle = product[middle * size + middle],
+    corner_last = product[(size - 1) * size + (size - 1)]
+  }

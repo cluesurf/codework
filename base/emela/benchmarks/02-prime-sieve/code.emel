@@ -1,0 +1,53 @@
+import Std.Array.{Array}
+
+## Summary statistics produced by the Sieve of Eratosthenes.
+type SieveResult(count: Int, last_prime: Int, sum: Int)
+
+fn mark_multiples(flags: Array[Bool], m: Int, p: Int, limit: Int) -> Array[Bool] {
+  if m > limit {
+    flags
+  } else {
+    Array.set(flags, m, False)
+    mark_multiples(flags, m + p, p, limit)
+  }
+}
+
+fn mark_composites(flags: Array[Bool], p: Int, limit: Int) -> Array[Bool] {
+  if p * p > limit {
+    flags
+  } else {
+    if Array.get(flags, p) {
+      mark_multiples(flags, p * p, p, limit)
+    }
+    mark_composites(flags, p + 1, limit)
+  }
+}
+
+fn collect_primes(flags: Array[Bool], i: Int, limit: Int, count: Int, last: Int, total: Int) -> SieveResult {
+  if i > limit {
+    SieveResult(count: count, last_prime: last, sum: total)
+  } else if Array.get(flags, i) {
+    collect_primes(flags, i + 1, limit, count + 1, i, total + i)
+  } else {
+    collect_primes(flags, i + 1, limit, count, last, total)
+  }
+}
+
+## Run the Sieve of Eratosthenes up to `limit`.
+fn sieve_primes(limit: Int) -> SieveResult {
+  if limit < 2 {
+    SieveResult(count: 0, last_prime: 0, sum: 0)
+  } else {
+    flags = Array.filled(limit + 1, True)
+    Array.set(flags, 0, False)
+    Array.set(flags, 1, False)
+    marked = mark_composites(flags, 2, limit)
+    collect_primes(marked, 2, limit, 0, 0, 0)
+  }
+}
+
+@test
+fn sieve_ten() {
+  res = sieve_primes(10)
+  assert res == SieveResult(count: 4, last_prime: 7, sum: 17)
+}

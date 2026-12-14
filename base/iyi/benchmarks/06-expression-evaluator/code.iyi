@@ -1,0 +1,225 @@
+module code
+
+import std/format::{sprintf}
+
+pub class EvalError < Exception
+  getter tag : String
+
+  def initialize(@tag : String)
+    super(@tag)
+  end
+end
+
+pub class Expr
+  getter kind : String
+  getter num : Float64
+  getter text : String
+  getter args : Array(Expr)
+
+  def initialize(@kind : String, @num : Float64 = 0.0, @text : String = "", @args : Array(Expr) = Array(Expr).new)
+  end
+end
+
+def is_ident(tok : String) : Bool
+  return false if tok.empty?
+  bytes = tok.to_slice
+  first = bytes[0]
+  ok_first = (first >= 65_u8 && first <= 90_u8) || (first >= 97_u8 && first <= 122_u8) || first == 95_u8
+  return false unless ok_first
+  i = 1
+  while i < bytes.size
+    b = bytes[i]
+    ok = (b >= 65_u8 && b <= 90_u8) || (b >= 97_u8 && b <= 122_u8) || (b >= 48_u8 && b <= 57_u8) || b == 95_u8
+    return false unless ok
+    i += 1
+  end
+  true
+end
+
+def is_number(tok : String) : Bool
+  return false if tok.empty?
+  bytes = tok.to_slice
+  i = 0
+  if bytes[0] == 45_u8
+    return false if bytes.size == 1
+    i = 1
+  end
+  digits_before = 0
+  while i < bytes.size && bytes[i] >= 48_u8 && bytes[i] <= 57_u8
+    digits_before += 1
+    i += 1
+  end
+  return false if digits_before == 0
+  return true if i == bytes.size
+  return false unless bytes[i] == 46_u8
+  i += 1
+  digits_after = 0
+  while i < bytes.size && bytes[i] >= 48_u8 && bytes[i] <= 57_u8
+    digits_after += 1
+    i += 1
+  end
+  digits_after > 0 && i == bytes.size
+end
+
+def tokenize(line : String) : Array(String)
+  tokens = Array(String).new
+  bytes = line.to_slice
+  i = 0
+  while i < bytes.size
+    b = bytes[i]
+    if b == 32_u8 || b == 9_u8 || b == 10_u8 || b == 13_u8
+      i += 1
+    elsif b == 40_u8
+      tokens << "("
+      i += 1
+    elsif b == 41_u8
+      tokens << ")"
+      i += 1
+    else
+      start = i
+      while i < bytes.size
+        c = bytes[i]
+        break if c == 32_u8 || c == 9_u8 || c == 10_u8 || c == 13_u8 || c == 40_u8 || c == 41_u8
+        i += 1
+      end
+      tokens << String.new(bytes[start, i - start])
+    end
+  end
+  tokens
+end
+
+class Parser
+  def initialize(@tokens : Array(String))
+    @pos = 0
+  end
+
+  def parse_all : Expr
+    expr = parse_expr
+    raise EvalError.new("syntax_error") if @pos != @tokens.size
+    expr
+  end
+
+  def parse_expr : Expr
+    raise EvalError.new("syntax_error") if @pos >= @tokens.size
+    tok = @tokens[@pos]
+    @pos += 1
+    raise EvalError.new("syntax_error") if tok == ")"
+
+    if tok != "("
+      if is_number(tok)
+        return Expr.new("num", tok.to_f64)
+      elsif is_ident(tok)
+        return Expr.new("var", 0.0, tok)
+      else
+        raise EvalError.new("syntax_error")
+      end
+    end
+
+    raise EvalError.new("syntax_error") if @pos >= @tokens.size || @tokens[@pos] == ")"
+    head = @tokens[@pos]
+    @pos += 1
+
+    if head == "let"
+      raise EvalError.new("syntax_error") if @pos >= @tokens.size
+      name = @tokens[@pos]
+      @pos += 1
+      raise EvalError.new("syntax_error") unless is_ident(name)
+      val_expr = parse_expr
+      body_expr = parse_expr
+      raise EvalError.new("syntax_error") if @pos >= @tokens.size || @tokens[@pos] != ")"
+      @pos += 1
+      return Expr.new("let", 0.0, name, [val_expr, body_expr])
+    elsif head == "call"
+      raise EvalError.new("syntax_error") if @pos >= @tokens.size
+      name = @tokens[@pos]
+      @pos += 1
+      raise EvalError.new("syntax_error") unless is_ident(name)
+      args = Array(Expr).new
+      while @pos < @tokens.size && @tokens[@pos] != ")"
+        args << parse_expr
+      end
+      raise EvalError.new("syntax_error") if @pos >= @tokens.size || @tokens[@pos] != ")"
+      @pos += 1
+      return Expr.new("call", 0.0, name, args)
+    elsif head == "neg" || head == "+" || head == "-" || head == "*" || head == "/"
+      args = Array(Expr).new
+      while @pos < @tokens.size && @tokens[@pos] != ")"
+        args << parse_expr
+      end
+      raise EvalError.new("syntax_error") if @pos >= @tokens.size || @tokens[@pos] != ")"
+      @pos += 1
+      if head == "neg"
+        raise EvalError.new("arity_mismatch") if args.size != 1
+        return Expr.new("neg", 0.0, "", args)
+      end
+      raise EvalError.new("arity_mismatch") if args.size != 2
+      return Expr.new("bin", 0.0, head, args)
+    end
+
+    raise EvalError.new("syntax_error")
+  end
+end
+
+def eval_expr(expr : Expr, env : Hash(String, Float64)) : Float64
+  case expr.kind
+  when "num"
+    expr.num
+  when "var"
+    val = env[expr.text]?
+    raise EvalError.new("unbound_variable") if val.nil?
+    val
+  when "neg"
+    -eval_expr(expr.args[0], env)
+  when "bin"
+    left = eval_expr(expr.args[0], env)
+    right = eval_expr(expr.args[1], env)
+    out = case expr.text
+          when "+" then left + right
+          when "-" then left - right
+          when "*" then left * right
+          else
+            raise EvalError.new("division_by_zero") if right == 0.0
+            left / right
+          end
+    raise EvalError.new("division_by_zero") unless out.finite?
+    out
+  when "let"
+    val = eval_expr(expr.args[0], env)
+    child = env.dup
+    child[expr.text] = val
+    eval_expr(expr.args[1], child)
+  when "call"
+    expected = case expr.text
+               when "abs" then 1
+               when "min", "max", "pow" then 2
+               when "clamp" then 3
+               else
+                 raise EvalError.new("unknown_function")
+               end
+    raise EvalError.new("arity_mismatch") if expr.args.size != expected
+    vals = expr.args.map { |a| eval_expr(a, env) }
+    out = case expr.text
+          when "abs" then vals[0].abs
+          when "min" then vals[0] < vals[1] ? vals[0] : vals[1]
+          when "max" then vals[0] > vals[1] ? vals[0] : vals[1]
+          when "pow" then vals[0] ** vals[1]
+          else
+            lo = vals[0] > vals[1] ? vals[0] : vals[1]
+            lo < vals[2] ? lo : vals[2]
+          end
+    raise EvalError.new("division_by_zero") unless out.finite?
+    out
+  else
+    raise EvalError.new("syntax_error")
+  end
+end
+
+pub def evaluate_line(line : String) : String
+  tokens = tokenize(line)
+  expr = Parser.new(tokens).parse_all
+  val = eval_expr(expr, Hash(String, Float64).new)
+  normalized = val.abs < 1e-12 ? 0.0 : val
+  sprintf("ok %.6f", normalized)
+rescue err : EvalError
+  "error #{err.tag}"
+end

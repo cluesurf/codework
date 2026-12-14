@@ -1,0 +1,51 @@
+// BOF harness for 03-binary-trees in Entropia.
+use bof;
+use code;
+
+fn go(args: char*, len: int) -> void {
+    var min_depth: int = 4;
+    var requested: int = 14;
+    if len > 0 {
+        var parser: datap;
+        BeaconDataParse(&parser, args, len);
+        requested = BeaconDataInt(&parser);
+    }
+
+    var effective_max: int = requested;
+    if effective_max < min_depth + 2 {
+        effective_max = min_depth + 2;
+    }
+    var stretch_depth: int = effective_max + 1;
+    var heap: void* = (void*)Kernel32.GetProcessHeap();
+
+    var stretch: TreeNode* = make_tree(heap, stretch_depth);
+    var stretch_check: u64 = check_tree(stretch);
+    free_tree(heap, stretch);
+    BeaconPrintf(CALLBACK_OUTPUT, str.format("stretch tree of depth {d}\t check: {u}\n",
+                                             stretch_depth, stretch_check));
+
+    var long_lived: TreeNode* = make_tree(heap, effective_max);
+
+    var depth: int = min_depth;
+    while depth <= effective_max {
+        var shift: u64 = (u64)(effective_max - depth + min_depth);
+        var iterations: u64 = 1 << shift;
+        var total: u64 = 0;
+        var i: u64 = 0;
+        while i < iterations {
+            var temp: TreeNode* = make_tree(heap, depth);
+            total = total + check_tree(temp);
+            free_tree(heap, temp);
+            i = i + 1;
+        }
+        BeaconPrintf(CALLBACK_OUTPUT, str.format("{u}\t trees of depth {d}\t check: {u}\n",
+                                                 iterations, depth, total));
+        depth = depth + 2;
+    }
+
+    var long_check: u64 = check_tree(long_lived);
+    free_tree(heap, long_lived);
+    BeaconPrintf(CALLBACK_OUTPUT, str.format("long lived tree of depth {d}\t check: {u}\n",
+                                             effective_max, long_check));
+    ret;
+}

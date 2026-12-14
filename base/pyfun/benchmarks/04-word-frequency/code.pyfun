@@ -1,0 +1,74 @@
+# 04-word-frequency in Pyfun
+
+extern pure chr_of: int -> str = builtins.chr
+extern pure ord_of: str -> int = builtins.ord
+
+type WordCount = { word: str, count: int }
+type FrequencySummary = { entries: List WordCount, total_words: int, unique_words: int }
+
+let pure is_ascii_letter code =
+  (code >= 65 && code <= 90) || (code >= 97 && code <= 122)
+
+let pure to_ascii_lower code =
+  if code >= 65 && code <= 90:
+    code + 32
+  else:
+    code
+
+let pure entry_precedes left right =
+  if left.count != right.count:
+    left.count > right.count
+  else:
+    left.word < right.word
+
+let rec pure merge_sorted left right =
+  match (left, right):
+    case ([], ys): ys
+    case (xs, []): xs
+    case ([x, ...xs], [y, ...ys]):
+      if entry_precedes x y:
+        [x, ...merge_sorted xs right]
+      else:
+        [y, ...merge_sorted left ys]
+
+let rec pure sort_entries entries =
+  let size = List.len entries
+  if size <= 1:
+    entries
+  else:
+    let middle = size // 2
+    let left_sorted = List.take middle entries |> sort_entries
+    let right_sorted = List.drop middle entries |> sort_entries
+    merge_sorted left_sorted right_sorted
+
+let pure count_word_frequencies raw_bytes top_count =
+  let mut counts = Dict.empty ()
+  let mut total_words = 0
+  let mut buffer = ""
+  for byte_code in raw_bytes:
+    if is_ascii_letter byte_code:
+      buffer <- buffer + chr_of (to_ascii_lower byte_code)
+    else:
+      if String.len buffer > 0:
+        let current = Dict.get buffer counts |> Option.with_default 0
+        counts <- Dict.insert buffer (current + 1) counts
+        total_words <- total_words + 1
+        buffer <- ""
+  if String.len buffer > 0:
+    let current = Dict.get buffer counts |> Option.with_default 0
+    counts <- Dict.insert buffer (current + 1) counts
+    total_words <- total_words + 1
+  let entries =
+    Dict.items counts
+    |> List.map (fn pair -> WordCount { word = pair.0, count = pair.1 })
+    |> sort_entries
+  let selected =
+    if top_count <= 0:
+      []
+    else:
+      List.take top_count entries
+  FrequencySummary {
+    entries = selected,
+    total_words = total_words,
+    unique_words = List.len entries
+  }

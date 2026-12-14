@@ -1,0 +1,32 @@
+# Run with --allow file_read
+use "code.suri".
+
+let args be command line arguments.
+assert count of args is at least 1.
+let content be read text from file (item at 0 of args).
+let tokens be split whitespace of content.
+
+let n be parse integer from (item at 0 of tokens).
+let total_cells be n times n.
+let a be empty list.
+let b be empty list.
+
+let i be 0.
+while i is less than total_cells:
+  let val be parse number from (item at (1 plus i) of tokens).
+  let a be append val to a.
+  let i be i plus 1.
+end.
+
+let j be 0.
+while j is less than total_cells:
+  let val be parse number from (item at (1 plus total_cells plus j) of tokens).
+  let b be append val to b.
+  let j be j plus 1.
+end.
+
+let res be invoke multiply_matrices with n and a and b.
+print concat text "size ", to text of res.size.
+print concat text "trace ", format decimal res.trace to 6 places.
+print concat text "sum ", format decimal res.total_sum to 6 places.
+print concat text "corners ", format decimal res.c00 to 6 places, " ", format decimal res.cmid to 6 places, " ", format decimal res.clast to 6 places.

@@ -1,0 +1,48 @@
+pub struct MatrixSummary {
+    pub trace: f64,
+    pub sum: f64,
+    pub c0: f64,
+    pub cm: f64,
+    pub cl: f64,
+}
+
+pub fn multiply_matrices(size: i64, left: &Vec<f64>, right: &Vec<f64>) -> Vec<f64> !{} {
+    val total_cells: i64 = size * size;
+    var out: Vec<f64> = Vec::with_capacity(total_cells);
+    for _ in 0..total_cells {
+        out.push(0.0);
+    }
+
+    for i in 0..size {
+        val row_a = i * size;
+        val row_c = i * size;
+        for k in 0..size {
+            val aik = left[row_a + k];
+            val row_b = k * size;
+            for j in 0..size {
+                out[row_c + j] += aik * right[row_b + j];
+            }
+        }
+    }
+    return out;
+}
+
+pub fn summarize_matrix(size: i64, mat: &Vec<f64>) -> MatrixSummary !{} {
+    var trace: f64 = 0.0;
+    var sum: f64 = 0.0;
+    for i in 0..size {
+        trace += mat[i * size + i];
+        val row = i * size;
+        for j in 0..size {
+            sum += mat[row + j];
+        }
+    }
+    val mid = size / 2;
+    return MatrixSummary {
+        trace: trace,
+        sum: sum,
+        c0: mat[0],
+        cm: mat[mid * size + mid],
+        cl: mat[(size - 1) * size + (size - 1)],
+    };
+}

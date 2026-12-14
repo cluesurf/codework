@@ -1,0 +1,21 @@
+import {evaluateLine} from "./code.giz";
+
+function main(): void {
+    const args: Vec<string> = sys.args();
+    if (args.length < 2) {
+        sys.exit(1);
+    }
+    const content: string = sys.readFile(args[1])!;
+    for (const rawLine of content.lines()) {
+        const trimmed = rawLine.trim();
+        if (trimmed.length === 0 || trimmed.startsWith("#")) {
+            continue;
+        }
+        try {
+            const val = evaluateLine(trimmed);
+            console.log(`ok ${val.toFixed(6)}`);
+        } catch (err) {
+            console.log(`error ${err}`);
+        }
+    }
+}

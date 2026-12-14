@@ -1,0 +1,50 @@
+use std/env
+use std/fs
+use std/int
+use std/list
+use std/string
+use code
+
+fn parseJobLine(raw: String) -> Option[JobSpec] = {
+  let line = string.trim(raw)
+  if string.isEmpty(line) || string.startsWith(line, "#") {
+    None
+  } else {
+    match string.splitWhitespace(line) {
+      [jobId, timeoutStr, ..] ->
+        int.parse(timeoutStr) |> option.map(ms => JobSpec(jobId, ms))
+      _ -> None
+    }
+  }
+}
+
+pub fn main() -> Unit !io !net = {
+  match env.args() {
+    [baseUrl, jobsPath, concStr, ..] -> {
+      let cleanUrl = string.trimEnd(baseUrl, "/")
+      let concurrency = int.parse(concStr) |> option.unwrapOr(1)
+      let jobs = fs.readText(jobsPath)
+        |> string.lines
+        |> list.filterMap(parseJobLine)
+      let results = code.runAllJobs(cleanUrl, jobs, concurrency)
+      let (completed, failed, checksum) = results |> list.fold((0, 0, 0), (acc, r) =>
+        match (acc, r) {
+          ((c, f, s), JobResult(id, OkValue(v))) -> {
+            println("${id} ok ${v}")
+            (c + 1, f, s + v)
+          }
+          ((c, f, s), JobResult(id, HttpError(code))) -> {
+            println("${id} http_error ${code}")
+            (c, f + 1, s)
+          }
+          ((c, f, s), JobResult(id, Timeout)) -> {
+            println("${id} timeout")
+            (c, f + 1, s)
+          }
+        }
+      )
+      println("completed ${completed} failed ${failed} checksum ${checksum}")
+    }
+    _ -> println("Usage: test.dawn <base_url> <jobs_file> <concurrency>")
+  }
+}

@@ -1,0 +1,52 @@
+import "std/mem"
+
+struct MatrixSummary {
+    size  i64
+    trace f64
+    sum   f64
+    c00   f64
+    cmid  f64
+    clast f64
+}
+
+func MultiplyMatrices(alloc *mem.Allocator, n i64, a []f64, b []f64) !MatrixSummary {
+    totalCells := int(n * n)
+    mut c := mem.Alloc[f64](alloc, totalCells) orelse return error.OutOfMemory
+    defer mem.Free(alloc, c)
+
+    for idx in 0..totalCells {
+        c[idx] = 0.0
+    }
+
+    for i in 0..int(n) {
+        rowA := i * int(n)
+        for k in 0..int(n) {
+            aik := a[rowA+k]
+            rowB := k * int(n)
+            for j in 0..int(n) {
+                c[rowA+j] = c[rowA+j] + aik*b[rowB+j]
+            }
+        }
+    }
+
+    mut trace := f64(0.0)
+    for d in 0..int(n) {
+        trace = trace + c[d*int(n)+d]
+    }
+
+    mut total := f64(0.0)
+    for idx in 0..totalCells {
+        total = total + c[idx]
+    }
+
+    mid := int(n / 2)
+    last := int(n - 1)
+    return MatrixSummary{
+        size:  n,
+        trace: trace,
+        sum:   total,
+        c00:   c[0],
+        cmid:  c[mid*int(n)+mid],
+        clast: c[last*int(n)+last],
+    }
+}

@@ -1,0 +1,89 @@
+// Authored from upstream Chaos documentation awaiting maintainer execution verification.
+// ASCII word frequency counter with deterministic count-desc and ASCII-asc ordering.
+
+fn is_ascii_letter(code: Int) -> Bool {
+  (code >= 65 && code <= 90) || (code >= 97 && code <= 122)
+}
+
+fn lower_ascii(code: Int) -> String {
+  if code >= 65 && code <= 90 {
+    char_from_code(code + 32)
+  } else {
+    char_from_code(code)
+  }
+}
+
+fn compare_entries(a, b) -> Int {
+  if a.count != b.count {
+    if a.count > b.count { -1 } else { 1 }
+  } else {
+    if a.word < b.word { -1 } else if a.word > b.word { 1 } else { 0 }
+  }
+}
+
+fn merge_sorted(left, right) {
+  let out = []
+  let i = 0
+  let j = 0
+  while i < len(left) && j < len(right) {
+    if compare_entries(left[i], right[j]) <= 0 {
+      list_push(out, left[i])
+      i = i + 1
+    } else {
+      list_push(out, right[j])
+      j = j + 1
+    }
+  }
+  while i < len(left) {
+    list_push(out, left[i])
+    i = i + 1
+  }
+  while j < len(right) {
+    list_push(out, right[j])
+    j = j + 1
+  }
+  out
+}
+
+fn sort_entries(entries) {
+  let n = len(entries)
+  if n <= 1 {
+    entries
+  } else {
+    let mid = n / 2
+    let left = sort_entries(list_slice(entries, 0, mid))
+    let right = sort_entries(list_slice(entries, mid, n))
+    merge_sorted(left, right)
+  }
+}
+
+fn count_word_frequencies(text: String) {
+  let counts = map_new()
+  let total_words = 0
+  let i = 0
+  let n = str_byte_len(text)
+
+  while i < n {
+    let code = str_byte_at(text, i)
+    if !is_ascii_letter(code) {
+      i = i + 1
+    } else {
+      let word = ""
+      while i < n && is_ascii_letter(str_byte_at(text, i)) {
+        word = word + lower_ascii(str_byte_at(text, i))
+        i = i + 1
+      }
+      total_words = total_words + 1
+      let prev = map_get(counts, word, 0)
+      map_set(counts, word, prev + 1)
+    }
+  }
+
+  let entries = []
+  for key in map_keys(counts) {
+    list_push(entries, { word: key, count: map_get(counts, key, 0) })
+  }
+
+  let sorted = sort_entries(entries)
+  { entries: sorted, total_words: total_words, unique_words: len(sorted) }
+}

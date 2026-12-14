@@ -1,0 +1,65 @@
+import { Fs } from "std/fs"
+import { runJobs, Job, Outcome } from "./code"
+
+export function run(args: Array<string>): int uses io, fs, net {
+  if (args.length < 4) {
+    print("usage: concurrent-tasks <base_url> <jobs_file> <concurrency>")
+    return 1
+  }
+
+  const baseUrl = args[1]
+  const concurrency = match Int.parse(args[3]) {
+    Some(v) => v,
+    None => 1,
+  }
+
+  match Fs.readText(args[2]) {
+    Err(msg) => {
+      print(msg)
+      return 1
+    }
+    Ok(text) => {
+      let jobs: Array<Job> = []
+      for (const rawLine of String.lines(text)) {
+        const trimmed = String.trim(rawLine)
+        if (trimmed.length == 0 || String.startsWith(trimmed, "#")) {
+          continue
+        }
+        const parts = String.splitWhitespace(trimmed)
+        if (parts.length >= 2) {
+          const timeoutMs = match Int.parse(parts[1]) {
+            Some(v) => v,
+            None => 1000,
+          }
+          jobs.push({ id: parts[0], timeoutMs: timeoutMs })
+        }
+      }
+
+      const results = runJobs(baseUrl, jobs, concurrency)
+      let completed = 0
+      let failed = 0
+      let checksum = 0
+
+      for (const item of results) {
+        match item.outcome {
+          Outcome.Ok(val) => {
+            print(`${item.id} ok ${val}`)
+            completed = completed + 1
+            checksum = checksum + val
+          }
+          Outcome.HttpError(code) => {
+            print(`${item.id} http_error ${code}`)
+            failed = failed + 1
+          }
+          Outcome.Timeout => {
+            print(`${item.id} timeout`)
+            failed = failed + 1
+          }
+        }
+      }
+
+      print(`completed ${completed} failed ${failed} checksum ${checksum}`)
+      return 0
+    }
+  }
+}

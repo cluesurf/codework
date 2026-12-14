@@ -1,0 +1,78 @@
+type MatrixSummary = {
+    size: int64
+    trace: float64
+    sum: float64
+    corner_first: float64
+    corner_mid: float64
+    corner_last: float64
+}
+
+fun multiply_matrices(n: int64, a: List[float64], b: List[float64]) -> MatrixSummary {
+    let count = n * n
+    let c: List[float64] = []
+    let fill: int64 = 0
+    while fill < count {
+        c.push(0.0)
+        fill += 1
+    }
+
+    let i: int64 = 0
+    while i < n {
+        let row_i = i * n
+        let k: int64 = 0
+        while k < n {
+            let aik = a[row_i + k]
+            let row_k = k * n
+            let j: int64 = 0
+            while j < n {
+                c[row_i + j] += aik * b[row_k + j]
+                j += 1
+            }
+            k += 1
+        }
+        i += 1
+    }
+
+    let trace: float64 = 0.0
+    let d: int64 = 0
+    while d < n {
+        trace += c[d * n + d]
+        d += 1
+    }
+
+    let total: float64 = 0.0
+    for val in c {
+        total += val
+    }
+
+    let mid = n / 2
+    return MatrixSummary {
+        size: n,
+        trace,
+        sum: total,
+        corner_first: c[0],
+        corner_mid: c[mid * n + mid],
+        corner_last: c[(n - 1) * n + (n - 1)],
+    }
+}
+
+fun parse_and_multiply(text: string) -> MatrixSummary! {
+    let tokens = text.split_whitespace()
+    let n = tokens[0].parse_int64()!
+    let count = n * n
+    let a: List[float64] = []
+    let b: List[float64] = []
+
+    let i: int64 = 0
+    while i < count {
+        a.push(tokens[1 + i].parse_float64()!)
+        i += 1
+    }
+    let j: int64 = 0
+    while j < count {
+        b.push(tokens[1 + count + j].parse_float64()!)
+        j += 1
+    }
+
+    return multiply_matrices(n, a, b)
+}

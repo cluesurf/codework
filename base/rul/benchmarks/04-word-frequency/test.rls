@@ -1,0 +1,22 @@
+# Rul CLI harness for 04-word-frequency (<program> <input_file> [top_n])
+cap 0x3
+
+arena 0 len=1048576 lane=u8x64  mut=true align=64 ver=1
+arena 1 len=1048576 lane=u8x64  mut=true align=64 ver=1
+arena 2 len=131072  lane=i64x8  mut=true align=64 ver=1
+arena 3 len=131072  lane=i64x8  mut=true align=64 ver=1
+
+node $n0  = CliArgStr       u8x64  fg=1 pol=scalar proof=0 tok=io(0x1) idx=1
+node $n1  = CliArgI64       i64x1  fg=1 pol=scalar proof=0 tok=io(0x1) idx=2 default=10
+node $n2  = FileReadBytes   u8x64  fg=1 pol=simd   proof=0 tok=consume(0,1->2) path=$n0 dst=0
+node $n3  = AsciiAlphaMask  maskx64 fg=2 pol=simd  proof=0 tok=read(0,2) a=0 b=0
+node $n4  = AsciiToLower    u8x64  fg=2 pol=simd   proof=0 tok=consume(1,1->2) a=0 mask=$n3
+node $n5  = WordSpanHash    i64x8  fg=3 pol=simd   proof=1 tok=consume(2,1->2) a=1 mask=$n3
+node $n6  = HashTableCount  i64x8  fg=3 pol=scalar proof=2 tok=consume(3,1->2) keys=2 counts=3
+node $n7  = SortEntriesDesc i64x8  fg=4 pol=simd   proof=2 tok=consume(3,2->3) keys=2 counts=3 tie=ascii_asc
+node $n8  = StdoutTopWords  i64x1  fg=5 pol=scalar proof=2 tok=io(0x1) keys=2 counts=3 limit=$n1 fmt="%s %d\n"
+node $n9  = ReduceSum       i64x1  fg=5 pol=simd   proof=0 tok=read(3,3) a=3 b=0
+node $n10 = ReduceNonZero   i64x1  fg=5 pol=simd   proof=0 tok=read(3,3) a=3 b=0
+node $n11 = StdoutFmt       i64x1  fg=5 pol=scalar proof=0 tok=io(0x1) a=$n9 b=$n10 fmt="total %d unique %d\n"
+node $n12 = AssertContract  i64x1  fg=5 pol=scalar proof=0 tok=pure a=$n11 b=0
+output $n12

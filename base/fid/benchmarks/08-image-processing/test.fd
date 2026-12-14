@@ -1,0 +1,30 @@
+use code with {};
+use std::env with { IO };
+use std::fmt with {};
+use std::fs with { FS };
+
+fn main() -> i64 !{ IO, FS } {
+    val args = env::args();
+    if args.len() < 5 {
+        println("Usage: test.fd <input_ppm> <output_pgm> <out_width> <out_height> [workers]");
+        return 1;
+    }
+
+    val input_path = args[1];
+    val output_path = args[2];
+    val out_w = args[3].parse_i64().unwrap();
+    val out_h = args[4].parse_i64().unwrap();
+
+    val raw = fs::read_bytes(input_path).unwrap();
+    val res = code::process_image(&raw, out_w, out_h).unwrap();
+
+    val header = f"P5\n{out_w} {out_h}\n255\n".to_bytes();
+    var out: Vec<u8> = Vec::with_capacity(header.len() + res.pixels.len());
+    for b in header { out.push(b); }
+    for b in res.pixels { out.push(b); }
+    fs::write_bytes(output_path, &out).unwrap();
+
+    val mean_s = fmt::float_fixed(res.mean, 4);
+    println(f"dimensions {out_w}x{out_h} min {res.min_byte} max {res.max_byte} mean {mean_s} sum {res.sum}");
+    return 0;
+}

@@ -1,0 +1,13 @@
+package main
+
+using os (args)
+using code (run_binary_trees)
+
+func main() {
+    let arguments = args()
+    let requested_depth = if arguments.len() > 1: arguments[1].parse_int64() else: 14
+    let lines = run_binary_trees(requested_depth)
+    for line in lines {
+        println(line)
+    }
+}

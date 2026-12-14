@@ -1,0 +1,110 @@
+// 04-word-frequency in Nirdosha
+
+struct WordCount {
+    word: str,
+    count: i64,
+}
+
+struct FrequencySummary {
+    entries: Vec(WordCount),
+    total_words: i64,
+    unique_words: i64,
+}
+
+fn is_ascii_letter(byte_code: u8) -> bool effect(pure) {
+    return (byte_code >= 65 && byte_code <= 90) || (byte_code >= 97 && byte_code <= 122)
+}
+
+fn to_ascii_lower(byte_code: u8) -> u8 effect(pure) {
+    if byte_code >= 65 && byte_code <= 90 {
+        return byte_code + 32
+    }
+    return byte_code
+}
+
+fn precedes(left: WordCount, right: WordCount) -> bool effect(pure) {
+    if left.count != right.count {
+        return left.count > right.count
+    }
+    return left.word < right.word
+}
+
+fn sort_entries(entries: Vec(WordCount)) -> Vec(WordCount) effect(pure) {
+    let size: i64 = vec_len(entries)
+    if size <= 1 {
+        return entries
+    }
+    let middle: i64 = size / 2
+    let left: Vec(WordCount) = sort_entries(vec_slice(entries, 0, middle))
+    let right: Vec(WordCount) = sort_entries(vec_slice(entries, middle, size))
+
+    let mut merged: Vec(WordCount) = vec_new()
+    let mut left_index: i64 = 0
+    let mut right_index: i64 = 0
+    while left_index < vec_len(left) && right_index < vec_len(right) {
+        if precedes(left[left_index], right[right_index]) {
+            vec_push(merged, left[left_index])
+            left_index = left_index + 1
+        } else {
+            vec_push(merged, right[right_index])
+            right_index = right_index + 1
+        }
+    }
+    while left_index < vec_len(left) {
+        vec_push(merged, left[left_index])
+        left_index = left_index + 1
+    }
+    while right_index < vec_len(right) {
+        vec_push(merged, right[right_index])
+        right_index = right_index + 1
+    }
+    return merged
+}
+
+fn count_word_frequencies(raw: Vec(u8), top_count: i64) -> FrequencySummary effect(pure) {
+    let mut table: Map(str, i64) = map_new()
+    let mut buffer: Vec(u8) = vec_new()
+    let mut total_words: i64 = 0
+
+    let mut index: i64 = 0
+    while index < vec_len(raw) {
+        let code: u8 = raw[index]
+        if is_ascii_letter(code) {
+            vec_push(buffer, to_ascii_lower(code))
+        } else if vec_len(buffer) > 0 {
+            let word: str = bytes_to_str(buffer)
+            let previous: i64 = map_get_or(table, word, 0)
+            map_set(table, word, previous + 1)
+            total_words = total_words + 1
+            buffer = vec_new()
+        }
+        index = index + 1
+    }
+
+    if vec_len(buffer) > 0 {
+        let word: str = bytes_to_str(buffer)
+        let previous: i64 = map_get_or(table, word, 0)
+        map_set(table, word, previous + 1)
+        total_words = total_words + 1
+    }
+
+    let keys: Vec(str) = map_keys(table)
+    let mut entries: Vec(WordCount) = vec_new()
+    let mut key_index: i64 = 0
+    while key_index < vec_len(keys) {
+        let key: str = keys[key_index]
+        vec_push(entries, WordCount(key, map_get_or(table, key, 0)))
+        key_index = key_index + 1
+    }
+
+    let sorted: Vec(WordCount) = sort_entries(entries)
+    let mut limit: i64 = top_count
+    if limit > vec_len(sorted) {
+        limit = vec_len(sorted)
+    }
+    if limit < 0 {
+        limit = 0
+    }
+
+    return FrequencySummary(vec_slice(sorted, 0, limit), total_words, vec_len(sorted))
+}

@@ -1,0 +1,33 @@
+-- CLI harness for 06-expression-evaluator in Prism.
+import Os
+import Fs
+import Array
+import List
+import String
+import Math
+import Format
+import Code
+
+fn process_lines(lines : List(String)) : Unit =
+  match lines of
+    [] => ()
+    raw :: rest =>
+      let line = String.trim(raw)
+      if String.length(line) > 0 && !String.starts_with(line, "#") then
+        match Code.evaluate_line(line) of
+          Ok(val) =>
+            let normalized = if Math.abs(val) < 1e-12 then 0.0 else val
+            println("ok {Format.fixed(normalized, 6)}")
+          Err(err) =>
+            println("error {Code.error_tag(err)}")
+      else ()
+      process_lines(rest)
+
+fn main() =
+  let cli_args = Os.args()
+  if Array.length(cli_args) < 2 then
+    println("Usage: program <input_file>")
+    Os.exit(1)
+  else
+    let content = Fs.read_to_string(Array.get(cli_args, 1))
+    process_lines(String.lines(content))

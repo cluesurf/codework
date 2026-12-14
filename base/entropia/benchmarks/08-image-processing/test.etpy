@@ -1,0 +1,42 @@
+// BOF harness for 08-image-processing in Entropia.
+use bof;
+use_c "stdlib/win32/fileapi.h";
+use_c "stdlib/win32/memoryapi.h";
+use code;
+
+fn go(args: char*, len: int) -> void {
+    var parser: datap;
+    BeaconDataParse(&parser, args, len);
+    var input_path: char* = BeaconDataExtract(&parser, 0);
+    var output_path: char* = BeaconDataExtract(&parser, 0);
+    var out_w: int = BeaconDataInt(&parser);
+    var out_h: int = BeaconDataInt(&parser);
+
+    var in_handle: void* = (void*)Kernel32.CreateFileA(
+        input_path, GENERIC_READ, FILE_SHARE_READ, (void*)0, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, (void*)0);
+    if (u64)in_handle == 0xFFFFFFFFFFFFFFFF { ret; }
+    var file_size: u32 = Kernel32.GetFileSize(in_handle, (u32*)0);
+    var raw: u8* = (u8*)Kernel32.VirtualAlloc(
+        (void*)0, (u64)file_size + 1, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
+    var read_len: u32 = 0;
+    Kernel32.ReadFile(in_handle, (void*)raw, file_size, &read_len, (void*)0);
+    Kernel32.CloseHandle(in_handle);
+
+    var result: ProcessedImage = process_image(raw, (u64)read_len, (u64)out_w, (u64)out_h);
+
+    var out_handle: void* = (void*)Kernel32.CreateFileA(
+        output_path, GENERIC_WRITE, 0, (void*)0, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, (void*)0);
+    if (u64)out_handle != 0xFFFFFFFFFFFFFFFF {
+        var written: u32 = 0;
+        Kernel32.WriteFile(out_handle, (void*)result.pgm_bytes, (u32)result.pgm_length, &written, (void*)0);
+        Kernel32.CloseHandle(out_handle);
+    }
+
+    BeaconPrintf(CALLBACK_OUTPUT, str.format(
+        "dimensions {u}x{u} min {u} max {u} mean {f:.4} sum {u}\n",
+        result.width, result.height, (u64)result.min_byte, (u64)result.max_byte, result.mean, result.sum));
+
+    Kernel32.VirtualFree((void*)result.pgm_bytes, 0, MEM_RELEASE);
+    Kernel32.VirtualFree((void*)raw, 0, MEM_RELEASE);
+    ret;
+}

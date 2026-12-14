@@ -1,0 +1,359 @@
+# S-expression parser and lexical evaluator in Semauri.
+
+define function is_digit taking code as number:
+  return (code is at least 48) and (code is at most 57).
+end.
+
+define function is_ident_start taking code as number:
+  return ((code is at least 65) and (code is at most 90))
+    or ((code is at least 97) and (code is at most 122))
+    or (code is equal to 95).
+end.
+
+define function is_ident_char taking code as number:
+  return (invoke is_ident_start to code) or (invoke is_digit to code).
+end.
+
+define function make_ok taking value as number:
+  return record with ok as true, value as value, error as "".
+end.
+
+define function make_err taking tag as text:
+  return record with ok as false, value as 0.0, error as tag.
+end.
+
+define function tokenize taking source as text:
+  let bytes be utf8 bytes of source.
+  let n be count of bytes.
+  let tokens be empty list.
+  let i be 0.
+
+  while i is less than n:
+    let b be item at i of bytes.
+    if (b is equal to 32) or (b is equal to 9) or (b is equal to 13) or (b is equal to 10):
+      let i be i plus 1.
+    otherwise:
+      if b is equal to 40:
+        let tokens be append (record with kind as "lparen", text as "(") to tokens.
+        let i be i plus 1.
+      otherwise:
+        if b is equal to 41:
+          let tokens be append (record with kind as "rparen", text as ")") to tokens.
+          let i be i plus 1.
+        otherwise:
+          let next_is_digit be false.
+          if (b is equal to 45) and ((i plus 1) is less than n):
+            let next_is_digit be invoke is_digit to (item at (i plus 1) of bytes).
+          end.
+          if (invoke is_digit to b is equal to true) or (next_is_digit is equal to true):
+            let start be i.
+            if b is equal to 45:
+              let i be i plus 1.
+            end.
+            while (i is less than n) and (invoke is_digit to (item at i of bytes) is equal to true):
+              let i be i plus 1.
+            end.
+            if (i is less than n) and ((item at i of bytes) is equal to 46):
+              let i be i plus 1.
+              if (i is at least n) or (invoke is_digit to (item at i of bytes) is equal to false):
+                return record with ok as false, tokens as empty list, error as "syntax_error".
+              end.
+              while (i is less than n) and (invoke is_digit to (item at i of bytes) is equal to true):
+                let i be i plus 1.
+              end.
+            end.
+            if (i is less than n) and (invoke is_ident_start to (item at i of bytes) is equal to true):
+              return record with ok as false, tokens as empty list, error as "syntax_error".
+            end.
+            let num_text be slice text of source from start to i.
+            let tokens be append (record with kind as "number", text as num_text) to tokens.
+          otherwise:
+            if (b is equal to 43) or (b is equal to 45) or (b is equal to 42) or (b is equal to 47):
+              let op_text be slice text of source from i to (i plus 1).
+              let tokens be append (record with kind as "op", text as op_text) to tokens.
+              let i be i plus 1.
+            otherwise:
+              if invoke is_ident_start to b is equal to true:
+                let start be i.
+                while (i is less than n) and (invoke is_ident_char to (item at i of bytes) is equal to true):
+                  let i be i plus 1.
+                end.
+                let id_text be slice text of source from start to i.
+                let tokens be append (record with kind as "ident", text as id_text) to tokens.
+              otherwise:
+                return record with ok as false, tokens as empty list, error as "syntax_error".
+              end.
+            end.
+          end.
+        end.
+      end.
+    end.
+  end.
+
+  return record with ok as true, tokens as tokens, error as "".
+end.
+
+define function parse_expr taking tokens as list and index as number:
+  if index is at least (count of tokens):
+    return record with ok as false, node as empty, next as index, error as "syntax_error".
+  end.
+  let tok be item at index of tokens.
+  let pos be index plus 1.
+
+  if tok.kind is equal to "number":
+    let val be parse number from tok.text.
+    return record with ok as true, node as (record with kind as "num", value as val), next as pos, error as "".
+  end.
+  if tok.kind is equal to "ident":
+    return record with ok as true, node as (record with kind as "var", name as tok.text), next as pos, error as "".
+  end.
+  if tok.kind is equal to "lparen":
+    return invoke parse_list with tokens and pos.
+  end.
+  return record with ok as false, node as empty, next as pos, error as "syntax_error".
+end.
+
+define function parse_list taking tokens as list and index as number:
+  if index is at least (count of tokens):
+    return record with ok as false, node as empty, next as index, error as "syntax_error".
+  end.
+  let head be item at index of tokens.
+  let pos be index plus 1.
+
+  if head.kind is equal to "op":
+    let args be empty list.
+    while pos is less than (count of tokens):
+      let cur be item at pos of tokens.
+      if cur.kind is equal to "rparen":
+        if count of args is not equal to 2:
+          return record with ok as false, node as empty, next as (pos plus 1), error as "arity_mismatch".
+        end.
+        let node be record with kind as "bin", op as head.text, left as (item at 0 of args), right as (item at 1 of args).
+        return record with ok as true, node as node, next as (pos plus 1), error as "".
+      end.
+      let child be invoke parse_expr with tokens and pos.
+      if child.ok is equal to false:
+        return child.
+      end.
+      let args be append child.node to args.
+      let pos be child.next.
+    end.
+    return record with ok as false, node as empty, next as pos, error as "syntax_error".
+  end.
+
+  if head.kind is equal to "ident":
+    if head.text is equal to "neg":
+      let args be empty list.
+      while pos is less than (count of tokens):
+        let cur be item at pos of tokens.
+        if cur.kind is equal to "rparen":
+          if count of args is not equal to 1:
+            return record with ok as false, node as empty, next as (pos plus 1), error as "arity_mismatch".
+          end.
+          let node be record with kind as "neg", inner as (item at 0 of args).
+          return record with ok as true, node as node, next as (pos plus 1), error as "".
+        end.
+        let child be invoke parse_expr with tokens and pos.
+        if child.ok is equal to false:
+          return child.
+        end.
+        let args be append child.node to args.
+        let pos be child.next.
+      end.
+      return record with ok as false, node as empty, next as pos, error as "syntax_error".
+    end.
+
+    if head.text is equal to "let":
+      if pos is at least (count of tokens):
+        return record with ok as false, node as empty, next as pos, error as "syntax_error".
+      end.
+      let id_tok be item at pos of tokens.
+      if id_tok.kind is not equal to "ident":
+        return record with ok as false, node as empty, next as pos, error as "syntax_error".
+      end.
+      let val_res be invoke parse_expr with tokens and (pos plus 1).
+      if val_res.ok is equal to false:
+        return val_res.
+      end.
+      let body_res be invoke parse_expr with tokens and val_res.next.
+      if body_res.ok is equal to false:
+        return body_res.
+      end.
+      if (body_res.next is at least (count of tokens)) or ((item at body_res.next of tokens).kind is not equal to "rparen"):
+        return record with ok as false, node as empty, next as body_res.next, error as "syntax_error".
+      end.
+      let node be record with kind as "let", name as id_tok.text, value_expr as val_res.node, body_expr as body_res.node.
+      return record with ok as true, node as node, next as (body_res.next plus 1), error as "".
+    end.
+
+    if head.text is equal to "call":
+      if pos is at least (count of tokens):
+        return record with ok as false, node as empty, next as pos, error as "syntax_error".
+      end.
+      let fn_tok be item at pos of tokens.
+      if fn_tok.kind is not equal to "ident":
+        return record with ok as false, node as empty, next as pos, error as "syntax_error".
+      end.
+      let pos be pos plus 1.
+      let args be empty list.
+      while pos is less than (count of tokens):
+        let cur be item at pos of tokens.
+        if cur.kind is equal to "rparen":
+          let node be record with kind as "call", name as fn_tok.text, args as args.
+          return record with ok as true, node as node, next as (pos plus 1), error as "".
+        end.
+        let child be invoke parse_expr with tokens and pos.
+        if child.ok is equal to false:
+          return child.
+        end.
+        let args be append child.node to args.
+        let pos be child.next.
+      end.
+      return record with ok as false, node as empty, next as pos, error as "syntax_error".
+    end.
+  end.
+
+  return record with ok as false, node as empty, next as pos, error as "syntax_error".
+end.
+
+define function eval_expr taking node as record and env as dictionary:
+  if node.kind is equal to "num":
+    return invoke make_ok to node.value.
+  end.
+  if node.kind is equal to "var":
+    if dictionary contains node.name in env is equal to false:
+      return invoke make_err to "unbound_variable".
+    end.
+    return invoke make_ok to (dictionary lookup node.name in env default 0.0).
+  end.
+  if node.kind is equal to "neg":
+    let inner be invoke eval_expr with node.inner and env.
+    if inner.ok is equal to false:
+      return inner.
+    end.
+    return invoke make_ok to (0.0 minus inner.value).
+  end.
+  if node.kind is equal to "bin":
+    let left be invoke eval_expr with node.left and env.
+    if left.ok is equal to false:
+      return left.
+    end.
+    let right be invoke eval_expr with node.right and env.
+    if right.ok is equal to false:
+      return right.
+    end.
+    let res be 0.0.
+    if node.op is equal to "+":
+      let res be left.value plus right.value.
+    otherwise:
+      if node.op is equal to "-":
+        let res be left.value minus right.value.
+      otherwise:
+        if node.op is equal to "*":
+          let res be left.value times right.value.
+        otherwise:
+          if node.op is equal to "/":
+            if right.value is equal to 0.0:
+              return invoke make_err to "division_by_zero".
+            end.
+            let res be left.value divided by right.value.
+          otherwise:
+            return invoke make_err to "syntax_error".
+          end.
+        end.
+      end.
+    end.
+    if is finite number res is equal to false:
+      return invoke make_err to "division_by_zero".
+    end.
+    return invoke make_ok to res.
+  end.
+  if node.kind is equal to "let":
+    let bound be invoke eval_expr with node.value_expr and env.
+    if bound.ok is equal to false:
+      return bound.
+    end.
+    let next_env be dictionary set node.name to bound.value in env.
+    return invoke eval_expr with node.body_expr and next_env.
+  end.
+  if node.kind is equal to "call":
+    let vals be empty list.
+    for each arg in node.args:
+      let r be invoke eval_expr with arg and env.
+      if r.ok is equal to false:
+        return r.
+      end.
+      let vals be append r.value to vals.
+    end.
+    let argc be count of vals.
+    let res be 0.0.
+    if node.name is equal to "abs":
+      if argc is not equal to 1: return invoke make_err to "arity_mismatch". end.
+      let res be absolute value of (item at 0 of vals).
+    otherwise:
+      if node.name is equal to "min":
+        if argc is not equal to 2: return invoke make_err to "arity_mismatch". end.
+        let a be item at 0 of vals.
+        let b be item at 1 of vals.
+        let res be a.
+        if b is less than a: let res be b. end.
+      otherwise:
+        if node.name is equal to "max":
+          if argc is not equal to 2: return invoke make_err to "arity_mismatch". end.
+          let a be item at 0 of vals.
+          let b be item at 1 of vals.
+          let res be a.
+          if b is greater than a: let res be b. end.
+        otherwise:
+          if node.name is equal to "pow":
+            if argc is not equal to 2: return invoke make_err to "arity_mismatch". end.
+            let res be power of (item at 0 of vals) to (item at 1 of vals).
+          otherwise:
+            if node.name is equal to "clamp":
+              if argc is not equal to 3: return invoke make_err to "arity_mismatch". end.
+              let x be item at 0 of vals.
+              let lo be item at 1 of vals.
+              let hi be item at 2 of vals.
+              let res be x.
+              if res is less than lo: let res be lo. end.
+              if res is greater than hi: let res be hi. end.
+            otherwise:
+              return invoke make_err to "unknown_function".
+            end.
+          end.
+        end.
+      end.
+    end.
+    if is finite number res is equal to false:
+      return invoke make_err to "division_by_zero".
+    end.
+    return invoke make_ok to res.
+  end.
+  return invoke make_err to "syntax_error".
+end.
+
+define function evaluate_line taking line as text:
+  let tok_res be invoke tokenize to line.
+  if tok_res.ok is equal to false:
+    return invoke make_err to tok_res.error.
+  end.
+  if count of tok_res.tokens is equal to 0:
+    return invoke make_err to "syntax_error".
+  end.
+  let parsed be invoke parse_expr with tok_res.tokens and 0.
+  if parsed.ok is equal to false:
+    return invoke make_err to parsed.error.
+  end.
+  if parsed.next is not equal to (count of tok_res.tokens):
+    return invoke make_err to "syntax_error".
+  end.
+  let evaluated be invoke eval_expr with parsed.node and empty dictionary.
+  if evaluated.ok is equal to false:
+    return evaluated.
+  end.
+  let v be evaluated.value.
+  if (v is greater than -0.0000005) and (v is less than 0.0000005):
+    let v be 0.0.
+  end.
+  return invoke make_ok to v.
+end.

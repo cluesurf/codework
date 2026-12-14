@@ -1,0 +1,73 @@
+export type WordEntry = {
+  word: string,
+  count: int,
+}
+
+export type WordSummary = {
+  entries: Array<WordEntry>,
+  totalWords: int,
+  uniqueWords: int,
+}
+
+function isAsciiLetter(b: byte): bool {
+  return (b >= 65 && b <= 90) || (b >= 97 && b <= 122)
+}
+
+function toAsciiLower(b: byte): byte {
+  if (b >= 65 && b <= 90) {
+    return b + 32
+  }
+  return b
+}
+
+export function countWords(bytes: Array<byte>): WordSummary {
+  let counts: Map<string, int> = Map.empty()
+  let buf: Array<byte> = []
+  let totalWords = 0
+
+  let i = 0
+  while (i < bytes.length) {
+    const b = bytes[i]
+    if (isAsciiLetter(b)) {
+      buf.push(toAsciiLower(b))
+    } else if (buf.length > 0) {
+      const word = String.fromAscii(buf)
+      const prev = match counts.get(word) {
+        Some(c) => c,
+        None => 0,
+      }
+      counts.set(word, prev + 1)
+      totalWords = totalWords + 1
+      buf = []
+    }
+    i = i + 1
+  }
+
+  if (buf.length > 0) {
+    const word = String.fromAscii(buf)
+    const prev = match counts.get(word) {
+      Some(c) => c,
+      None => 0,
+    }
+    counts.set(word, prev + 1)
+    totalWords = totalWords + 1
+  }
+
+  let entries: Array<WordEntry> = []
+  for (const pair of counts.entries()) {
+    entries.push({ word: pair.key, count: pair.value })
+  }
+
+  entries.sort((a: WordEntry, b: WordEntry): int => {
+    if (a.count != b.count) {
+      return b.count - a.count
+    }
+    return String.compareAscii(a.word, b.word)
+  })
+
+  return {
+    entries: entries,
+    totalWords: totalWords,
+    uniqueWords: entries.length,
+  }
+}

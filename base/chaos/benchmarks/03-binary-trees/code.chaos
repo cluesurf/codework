@@ -1,0 +1,22 @@
+// Authored from upstream Chaos documentation awaiting maintainer execution verification.
+// Recursive complete binary tree allocation and checksum traversal.
+
+fn make_tree(depth: Int) {
+  if depth <= 0 {
+    { leaf: true, left: null, right: null }
+  } else {
+    {
+      leaf: false,
+      left: make_tree(depth - 1),
+      right: make_tree(depth - 1)
+    }
+  }
+}
+
+fn check_tree(node) -> Int {
+  if node.leaf {
+    1
+  } else {
+    1 + check_tree(node.left) + check_tree(node.right)
+  }
+}

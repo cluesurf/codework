@@ -1,0 +1,256 @@
+enum Token {
+  LParen,
+  RParen,
+  Number(value: F64),
+  Ident(name: String),
+  Op(symbol: String),
+}
+
+enum Expr {
+  Num(value: F64),
+  Var(name: String),
+  Neg(inner: Box<Expr>),
+  Bin(op: String, left: Box<Expr>, right: Box<Expr>),
+  Let(name: String, valueExpr: Box<Expr>, bodyExpr: Box<Expr>),
+  Call(name: String, args: Vec<Expr>),
+}
+
+fun isDigit(b: U8): Bool = b >= 48u8 && b <= 57u8
+
+fun isIdentStart(b: U8): Bool =
+  (b >= 65u8 && b <= 90u8) || (b >= 97u8 && b <= 122u8) || b == 95u8
+
+fun isIdentPart(b: U8): Bool = isIdentStart(b) || isDigit(b)
+
+fun tokenize(src: &String): Result<Vec<Token>, String> {
+  val bytes = src.asBytes()
+  val n = bytes.len()
+  var i: U64 = 0u64
+  var out = Vec.new<Token>()
+
+  while (i < n) {
+    val b = bytes[i]
+    if (b == 32u8 || b == 9u8 || b == 13u8 || b == 10u8) {
+      i = i + 1u64
+    } else if (b == 40u8) {
+      out.push(Token.LParen)
+      i = i + 1u64
+    } else if (b == 41u8) {
+      out.push(Token.RParen)
+      i = i + 1u64
+    } else if (isDigit(b) || (b == 45u8 && i + 1u64 < n && isDigit(bytes[i + 1u64]))) {
+      val start = i
+      if (b == 45u8) { i = i + 1u64 }
+      while (i < n && isDigit(bytes[i])) { i = i + 1u64 }
+      if (i < n && bytes[i] == 46u8) {
+        i = i + 1u64
+        if (i >= n || !isDigit(bytes[i])) { return Result.Err("syntax_error") }
+        while (i < n && isDigit(bytes[i])) { i = i + 1u64 }
+      }
+      if (i < n && (isIdentStart(bytes[i]) || bytes[i] == 46u8)) {
+        return Result.Err("syntax_error")
+      }
+      val parsed = src.slice(start, i).parseF64()
+      when (parsed) {
+        is Result.Ok(v) -> out.push(Token.Number(v))
+        is Result.Err(_) -> return Result.Err("syntax_error")
+      }
+    } else if (b == 43u8 || b == 45u8 || b == 42u8 || b == 47u8) {
+      out.push(Token.Op(src.slice(i, i + 1u64)))
+      i = i + 1u64
+    } else if (isIdentStart(b)) {
+      val start = i
+      while (i < n && isIdentPart(bytes[i])) { i = i + 1u64 }
+      out.push(Token.Ident(src.slice(start, i)))
+    } else {
+      return Result.Err("syntax_error")
+    }
+  }
+
+  Result.Ok(out)
+}
+
+fun parseExpr(tokens: &Vec<Token>, pos: &mut U64): Result<Expr, String> {
+  if (*pos >= tokens.len()) { return Result.Err("syntax_error") }
+
+  when (&tokens[*pos]) {
+    is Token.Number(v) -> {
+      *pos = *pos + 1u64
+      Result.Ok(Expr.Num(*v))
+    }
+    is Token.Ident(name) -> {
+      *pos = *pos + 1u64
+      Result.Ok(Expr.Var(name.clone()))
+    }
+    is Token.LParen -> {
+      *pos = *pos + 1u64
+      if (*pos >= tokens.len()) { return Result.Err("syntax_error") }
+      when (&tokens[*pos]) {
+        is Token.Op(sym) -> {
+          val op = sym.clone()
+          *pos = *pos + 1u64
+          var args = Vec.new<Expr>()
+          while (*pos < tokens.len()) {
+            when (&tokens[*pos]) {
+              is Token.RParen -> {
+                *pos = *pos + 1u64
+                if (args.len() != 2u64) { return Result.Err("arity_mismatch") }
+                return Result.Ok(Expr.Bin(op, Box.new(args[0u64].clone()), Box.new(args[1u64].clone())))
+              }
+              else -> {
+                val arg = parseExpr(tokens, pos)?
+                args.push(arg)
+              }
+            }
+          }
+          Result.Err("syntax_error")
+        }
+        is Token.Ident(keyword) -> {
+          val kw = keyword.clone()
+          *pos = *pos + 1u64
+          if (kw == "neg") {
+            var args = Vec.new<Expr>()
+            while (*pos < tokens.len()) {
+              when (&tokens[*pos]) {
+                is Token.RParen -> {
+                  *pos = *pos + 1u64
+                  if (args.len() != 1u64) { return Result.Err("arity_mismatch") }
+                  return Result.Ok(Expr.Neg(Box.new(args[0u64].clone())))
+                }
+                else -> args.push(parseExpr(tokens, pos)?)
+              }
+            }
+            Result.Err("syntax_error")
+          } else if (kw == "let") {
+            if (*pos >= tokens.len()) { return Result.Err("syntax_error") }
+            val varName = when (&tokens[*pos]) {
+              is Token.Ident(s) -> s.clone()
+              else -> return Result.Err("syntax_error")
+            }
+            *pos = *pos + 1u64
+            val valExpr = parseExpr(tokens, pos)?
+            val bodyExpr = parseExpr(tokens, pos)?
+            if (*pos >= tokens.len()) { return Result.Err("syntax_error") }
+            when (&tokens[*pos]) {
+              is Token.RParen -> {
+                *pos = *pos + 1u64
+                Result.Ok(Expr.Let(varName, Box.new(valExpr), Box.new(bodyExpr)))
+              }
+              else -> Result.Err("syntax_error")
+            }
+          } else if (kw == "call") {
+            if (*pos >= tokens.len()) { return Result.Err("syntax_error") }
+            val fnName = when (&tokens[*pos]) {
+              is Token.Ident(s) -> s.clone()
+              else -> return Result.Err("syntax_error")
+            }
+            *pos = *pos + 1u64
+            var args = Vec.new<Expr>()
+            while (*pos < tokens.len()) {
+              when (&tokens[*pos]) {
+                is Token.RParen -> {
+                  *pos = *pos + 1u64
+                  return Result.Ok(Expr.Call(fnName, args))
+                }
+                else -> args.push(parseExpr(tokens, pos)?)
+              }
+            }
+            Result.Err("syntax_error")
+          } else {
+            Result.Err("syntax_error")
+          }
+        }
+        else -> Result.Err("syntax_error")
+      }
+    }
+    else -> Result.Err("syntax_error")
+  }
+}
+
+fun evalExpr(expr: &Expr, env: &Map<String, F64>): Result<F64, String> {
+  when (expr) {
+    is Expr.Num(v) -> Result.Ok(*v)
+    is Expr.Var(name) -> {
+      when (env.get(name)) {
+        is Option.Some(v) -> Result.Ok(v)
+        is Option.None -> Result.Err("unbound_variable")
+      }
+    }
+    is Expr.Neg(inner) -> {
+      val v = -evalExpr(&*inner, env)?
+      if (!v.isFinite()) { return Result.Err("division_by_zero") }
+      Result.Ok(v)
+    }
+    is Expr.Bin(op, left, right) -> {
+      val a = evalExpr(&*left, env)?
+      val b = evalExpr(&*right, env)?
+      val res = when (op) {
+        "+" -> a + b
+        "-" -> a - b
+        "*" -> a * b
+        "/" -> {
+          if (b == 0.0) { return Result.Err("division_by_zero") }
+          a / b
+        }
+        else -> return Result.Err("syntax_error")
+      }
+      if (!res.isFinite()) { return Result.Err("division_by_zero") }
+      Result.Ok(res)
+    }
+    is Expr.Let(name, valExpr, bodyExpr) -> {
+      val v = evalExpr(&*valExpr, env)?
+      var nextEnv = env.clone()
+      nextEnv.insert(name.clone(), v)
+      evalExpr(&*bodyExpr, &nextEnv)
+    }
+    is Expr.Call(name, args) -> {
+      when (name) {
+        "abs" -> {
+          if (args.len() != 1u64) { return Result.Err("arity_mismatch") }
+          Result.Ok(evalExpr(&args[0u64], env)?.abs())
+        }
+        "min" -> {
+          if (args.len() != 2u64) { return Result.Err("arity_mismatch") }
+          val a = evalExpr(&args[0u64], env)?
+          val b = evalExpr(&args[1u64], env)?
+          Result.Ok(if (a < b) { a } else { b })
+        }
+        "max" -> {
+          if (args.len() != 2u64) { return Result.Err("arity_mismatch") }
+          val a = evalExpr(&args[0u64], env)?
+          val b = evalExpr(&args[1u64], env)?
+          Result.Ok(if (a > b) { a } else { b })
+        }
+        "pow" -> {
+          if (args.len() != 2u64) { return Result.Err("arity_mismatch") }
+          val a = evalExpr(&args[0u64], env)?
+          val b = evalExpr(&args[1u64], env)?
+          val res = a.pow(b)
+          if (!res.isFinite()) { return Result.Err("division_by_zero") }
+          Result.Ok(res)
+        }
+        "clamp" -> {
+          if (args.len() != 3u64) { return Result.Err("arity_mismatch") }
+          val x = evalExpr(&args[0u64], env)?
+          val lo = evalExpr(&args[1u64], env)?
+          val hi = evalExpr(&args[2u64], env)?
+          val step = if (x > lo) { x } else { lo }
+          Result.Ok(if (step < hi) { step } else { hi })
+        }
+        else -> Result.Err("unknown_function")
+      }
+    }
+  }
+}
+
+export fun evaluateLine(line: &String): Result<F64, String> {
+  val tokens = tokenize(line)?
+  if (tokens.len() == 0u64) { return Result.Err("syntax_error") }
+  var pos: U64 = 0u64
+  val ast = parseExpr(&tokens, &mut pos)?
+  if (pos != tokens.len()) { return Result.Err("syntax_error") }
+  val env = Map.new<String, F64>()
+  val value = evalExpr(&ast, &env)?
+  if (!value.isFinite()) { return Result.Err("division_by_zero") }
+  Result.Ok(if (value == 0.0) { 0.0 } else { value })
+}

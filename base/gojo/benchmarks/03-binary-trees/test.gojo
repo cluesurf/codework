@@ -1,0 +1,12 @@
+use std/{os, strconv}
+
+fn main() {
+    let args = os.args()
+    var maxDepth = 14
+    if args.len() > 1 {
+        maxDepth = strconv.parseInt(args[1]) catch _ { 14 }
+    }
+    for line in runBinaryTrees(maxDepth) {
+        println(line)
+    }
+}

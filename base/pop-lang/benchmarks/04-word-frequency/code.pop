@@ -1,0 +1,74 @@
+namespace Bench.WordFrequency
+using Pop.Text
+
+public record WordEntry
+    word: String
+    count: Int64
+end
+
+public record WordSummary
+    entries: Array<WordEntry>
+    totalWords: Int64
+    uniqueWords: Int64
+end
+
+private function isAsciiLetter(b: UInt8): Bool
+    return (b >= 65 and b <= 90) or (b >= 97 and b <= 122)
+end
+
+private function toAsciiLower(b: UInt8): UInt8
+    if b >= 65 and b <= 90 then
+        return b + 32
+    end
+    return b
+end
+
+public function countWords(raw: Bytes): WordSummary
+    local counts: Map<String, Int64> = Map.empty()
+    local buf: Array<UInt8> = {}
+    local totalWords: Int64 = 0
+    local n = Bytes.length(Bytes.view(raw))
+
+    local i = 0
+    while i < n do
+        local b = Bytes.get(raw, i)
+        if isAsciiLetter(b) then
+            Array.push(buf, toAsciiLower(b))
+        elseif Array.length(buf) > 0 then
+            local word = Text.fromAsciiBytes(buf)
+            local prev = Map.get(counts, word) ?? 0
+            Map.set(counts, word, prev + 1)
+            totalWords = totalWords + 1
+            buf = {}
+        end
+        i = i + 1
+    end
+
+    if Array.length(buf) > 0 then
+        local word = Text.fromAsciiBytes(buf)
+        local prev = Map.get(counts, word) ?? 0
+        Map.set(counts, word, prev + 1)
+        totalWords = totalWords + 1
+    end
+
+    local entries: Array<WordEntry> = {}
+    for pair in Map.entries(counts) do
+        Array.push(entries, WordEntry {
+            word = pair.key,
+            count = pair.value,
+        })
+    end
+
+    Array.sortBy(entries, function(a: WordEntry, b: WordEntry): Int
+        if a.count ~= b.count then
+            return if b.count > a.count then 1 else -1
+        end
+        return Text.compareAscii(a.word, b.word)
+    end)
+
+    return WordSummary {
+        entries = entries,
+        totalWords = totalWords,
+        uniqueWords = Array.length(entries),
+    }
+end

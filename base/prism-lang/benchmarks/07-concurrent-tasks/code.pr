@@ -1,0 +1,68 @@
+-- Authored from upstream Prism documentation awaiting maintainer execution verification.
+-- Bounded-concurrency HTTP job runner using algebraic Async/Http effects and pool scheduling.
+
+import List
+import String
+import Http
+import Async
+
+pub type JobRequest = Job(String, Int)
+
+pub type JobStatus =
+  | JobOk(I64)
+  | JobHttpError(Int)
+  | JobTimeout
+
+pub type JobOutcome = Outcome(String, JobStatus)
+
+fn run_single_job(base_url : String, job : JobRequest) : JobOutcome =
+  match job of
+    Job(job_id, timeout_ms) =>
+      let endpoint = "{base_url}/job/{Http.url_encode(job_id)}"
+      match Http.get_timeout(endpoint, timeout_ms) of
+        HttpTimeout => Outcome(job_id, JobTimeout)
+        HttpError(_) => Outcome(job_id, JobTimeout)
+        HttpResponse(status, body) =>
+          if status != 200 then Outcome(job_id, JobHttpError(status))
+          else
+            match String.parse_i64(String.trim(body)) of
+              Some(value) => Outcome(job_id, JobOk(value))
+              None => Outcome(job_id, JobTimeout)
+
+fn outcome_id(o : JobOutcome) : String =
+  match o of
+    Outcome(id, _) => id
+
+fn merge_outcomes(xs : List(JobOutcome), ys : List(JobOutcome)) : List(JobOutcome) =
+  match (xs, ys) of
+    ([], _) => ys
+    (_, []) => xs
+    (x :: xrest, y :: yrest) =>
+      if String.compare_ascii(outcome_id(x), outcome_id(y)) <= 0 then
+        x :: merge_outcomes(xrest, ys)
+      else
+        y :: merge_outcomes(xs, yrest)
+
+fn split_outcomes(xs : List(JobOutcome)) : (List(JobOutcome), List(JobOutcome)) =
+  match xs of
+    [] => ([], [])
+    [x] => ([x], [])
+    x :: y :: rest =>
+      let (l, r) = split_outcomes(rest)
+      (x :: l, y :: r)
+
+fn sort_outcomes(xs : List(JobOutcome)) : List(JobOutcome) =
+  match xs of
+    [] => []
+    [x] => [x]
+    _ =>
+      let (l, r) = split_outcomes(xs)
+      merge_outcomes(sort_outcomes(l), sort_outcomes(r))
+
+pub fn run_jobs(
+  base_url : String,
+  jobs : List(JobRequest),
+  concurrency : Int
+) : List(JobOutcome) =
+  let results = Async.map_bounded(concurrency, jobs, fn(job) = run_single_job(base_url, job))
+  sort_outcomes(results)

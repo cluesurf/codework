@@ -1,0 +1,10 @@
+package org.codework.benchmark;
+
+public class Test {
+
+    public static void main(String[] args) {
+        int limit = args.length > 0 ? Integer.parseInt(args[0]) : 1000000;
+        Code.SieveResult result = Code.sievePrimes(limit);
+        System.out.println(result.count + " " + result.lastPrime + " " + result.totalSum);
+    }
+}

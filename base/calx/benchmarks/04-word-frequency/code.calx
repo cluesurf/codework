@@ -1,0 +1,74 @@
+pub struct WordEntry {
+    word: String,
+    count: i64,
+}
+
+pub struct WordStats {
+    entries: List<WordEntry>,
+    total_words: i64,
+    unique_words: i64,
+}
+
+fn is_ascii_letter(b: u8) -> bool {
+    return (b >= 65u8 && b <= 90u8) || (b >= 97u8 && b <= 122u8)
+}
+
+fn to_ascii_lower(b: u8) -> u8 {
+    if b >= 65u8 && b <= 90u8 {
+        return b + 32u8
+    }
+    return b
+}
+
+pub fn count_words(bytes: &List<u8>) -> WordStats {
+    let mut counts: Map<String, i64> = Map.new()
+    let mut current: List<u8> = List.new()
+    let mut total_words: i64 = 0
+
+    let mut i: i64 = 0
+    while i < bytes.len() {
+        let b = bytes[i]
+        if is_ascii_letter(b) {
+            current.push(to_ascii_lower(b))
+        } else if current.len() > 0 {
+            let word = String.from_utf8_unchecked(&current)
+            let prev = match counts.get(&word) {
+                Some(c) => c,
+                None => 0,
+            }
+            counts.insert(word, prev + 1)
+            total_words += 1
+            current.clear()
+        }
+        i += 1
+    }
+
+    if current.len() > 0 {
+        let word = String.from_utf8_unchecked(&current)
+        let prev = match counts.get(&word) {
+            Some(c) => c,
+            None => 0,
+        }
+        counts.insert(word, prev + 1)
+        total_words += 1
+    }
+
+    let mut entries: List<WordEntry> = List.new()
+    for (word, count) in counts.entries() {
+        entries.push(WordEntry { word: word, count: count })
+    }
+
+    entries.sort_by(fn(a: &WordEntry, b: &WordEntry) -> i32 {
+        if a.count != b.count {
+            return if b.count > a.count { 1 } else { -1 }
+        }
+        return a.word.compare(&b.word)
+    })
+
+    let unique_words = entries.len()
+    return WordStats {
+        entries: entries,
+        total_words: total_words,
+        unique_words: unique_words,
+    }
+}

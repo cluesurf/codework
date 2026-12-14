@@ -1,0 +1,23 @@
+package org.codework.benchmark;
+
+import ironwood.io.FileInputStream;
+import ironwood.io.IOException;
+
+public class Test {
+
+    public static void main(String[] args) throws IOException {
+        String inputPath = args[0];
+        int topCount = args.length > 1 ? Integer.parseInt(args[1]) : 10;
+
+        FileInputStream stream = new FileInputStream(inputPath);
+        defer stream.close();
+        byte[] bytes = stream.readAllBytes();
+
+        Code.FrequencySummary summary = Code.countWordFrequencies(bytes, topCount);
+        for (int index = 0; index < summary.entries.size(); index++) {
+            Code.WordCount entry = summary.entries.get(index);
+            System.out.println(entry.word + " " + entry.count);
+        }
+        System.out.println("total " + summary.totalWords + " unique " + summary.uniqueWords);
+    }
+}

@@ -1,0 +1,11 @@
+(import "./code.ptc")
+
+(let* ((argv (cli-args))
+       (limit (if (> (length argv) 0)
+                  (string->number (car argv))
+                  1000000))
+       (result (sieve-primes limit)))
+  (echo (format "~a ~a ~a"
+                (car result)
+                (cadr result)
+                (caddr result))))

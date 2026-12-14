@@ -1,0 +1,157 @@
+// Authored from upstream Chaos documentation awaiting maintainer execution verification.
+// Five-stage P6 PPM to P5 PGM numerical image processing pipeline.
+
+fn clamp_int(value: Int, low: Int, high: Int) -> Int {
+  if value < low { low } else if value > high { high } else { value }
+}
+
+fn parse_p6_header(raw) {
+  let i = 0
+  let n = bytes_len(raw)
+  let tokens = []
+  while len(tokens) < 4 && i < n {
+    while i < n && (bytes_at(raw, i) == 32 || bytes_at(raw, i) == 9 || bytes_at(raw, i) == 10 || bytes_at(raw, i) == 13) {
+      i = i + 1
+    }
+    if i < n && bytes_at(raw, i) == 35 {
+      while i < n && bytes_at(raw, i) != 10 {
+        i = i + 1
+      }
+    } else {
+      let token = ""
+      while i < n && bytes_at(raw, i) != 32 && bytes_at(raw, i) != 9 && bytes_at(raw, i) != 10 && bytes_at(raw, i) != 13 && bytes_at(raw, i) != 35 {
+        token = token + char_from_code(bytes_at(raw, i))
+        i = i + 1
+      }
+      if len(token) > 0 {
+        list_push(tokens, token)
+      }
+    }
+  }
+  { width: to_int(tokens[1]), height: to_int(tokens[2]), offset: i + 1 }
+}
+
+fn process_image(raw, out_w: Int, out_h: Int) {
+  let header = parse_p6_header(raw)
+  let in_w = header.width
+  let in_h = header.height
+  let offset = header.offset
+  let in_count = in_w * in_h
+  let out_count = out_w * out_h
+
+  let gray = list_fill(in_count, 0.0)
+  let i = 0
+  while i < in_count {
+    let p = offset + i * 3
+    let value = 0.299 * to_float(bytes_at(raw, p))
+      + 0.587 * to_float(bytes_at(raw, p + 1))
+      + 0.114 * to_float(bytes_at(raw, p + 2))
+    list_set(gray, i, value)
+    i = i + 1
+  }
+
+  let resized = list_fill(out_count, 0.0)
+  let dy = 0
+  while dy < out_h {
+    let sy = if out_h > 1 { to_float(dy * (in_h - 1)) / to_float(out_h - 1) } else { 0.0 }
+    let y0 = math_floor_int(sy)
+    let y1 = clamp_int(y0 + 1, 0, in_h - 1)
+    let fy = sy - to_float(y0)
+    let dx = 0
+    while dx < out_w {
+      let sx = if out_w > 1 { to_float(dx * (in_w - 1)) / to_float(out_w - 1) } else { 0.0 }
+      let x0 = math_floor_int(sx)
+      let x1 = clamp_int(x0 + 1, 0, in_w - 1)
+      let fx = sx - to_float(x0)
+      let blended = (1.0 - fx) * (1.0 - fy) * gray[y0 * in_w + x0]
+        + fx * (1.0 - fy) * gray[y0 * in_w + x1]
+        + (1.0 - fx) * fy * gray[y1 * in_w + x0]
+        + fx * fy * gray[y1 * in_w + x1]
+      list_set(resized, dy * out_w + dx, blended)
+      dx = dx + 1
+    }
+    dy = dy + 1
+  }
+
+  let weights = [1.0, 4.0, 6.0, 4.0, 1.0]
+  let blurred = list_fill(out_count, 0.0)
+  let y = 0
+  while y < out_h {
+    let x = 0
+    while x < out_w {
+      let acc = 0.0
+      let ky = -2
+      while ky <= 2 {
+        let sy = clamp_int(y + ky, 0, out_h - 1)
+        let wy = weights[ky + 2]
+        let kx = -2
+        while kx <= 2 {
+          let sx = clamp_int(x + kx, 0, out_w - 1)
+          acc = acc + resized[sy * out_w + sx] * wy * weights[kx + 2]
+          kx = kx + 1
+        }
+        ky = ky + 1
+      }
+      list_set(blurred, y * out_w + x, acc / 256.0)
+      x = x + 1
+    }
+    y = y + 1
+  }
+
+  let edges = list_fill(out_count, 0.0)
+  let min_v = 1e308
+  let max_v = -1e308
+  let sy_idx = 0
+  while sy_idx < out_h {
+    let ym1 = clamp_int(sy_idx - 1, 0, out_h - 1) * out_w
+    let y0 = sy_idx * out_w
+    let yp1 = clamp_int(sy_idx + 1, 0, out_h - 1) * out_w
+    let sx_idx = 0
+    while sx_idx < out_w {
+      let xm1 = clamp_int(sx_idx - 1, 0, out_w - 1)
+      let xp1 = clamp_int(sx_idx + 1, 0, out_w - 1)
+      let gx = -blurred[ym1 + xm1] + blurred[ym1 + xp1]
+        - 2.0 * blurred[y0 + xm1] + 2.0 * blurred[y0 + xp1]
+        - blurred[yp1 + xm1] + blurred[yp1 + xp1]
+      let gy = -blurred[ym1 + xm1] - 2.0 * blurred[ym1 + sx_idx] - blurred[ym1 + xp1]
+        + blurred[yp1 + xm1] + 2.0 * blurred[yp1 + sx_idx] + blurred[yp1 + xp1]
+      let mag = math_sqrt(gx * gx + gy * gy)
+      list_set(edges, y0 + sx_idx, mag)
+      if mag < min_v { min_v = mag }
+      if mag > max_v { max_v = mag }
+      sx_idx = sx_idx + 1
+    }
+    sy_idx = sy_idx + 1
+  }
+
+  let span = max_v - min_v
+  let pixels = list_fill(out_count, 0)
+  let min_byte = 255
+  let max_byte = 0
+  let total_sum = 0
+  let p_idx = 0
+  while p_idx < out_count {
+    let val = if span < 1e-12 {
+      0
+    } else {
+      clamp_int(math_floor_int((edges[p_idx] - min_v) * 255.0 / span + 0.5), 0, 255)
+    }
+    list_set(pixels, p_idx, val)
+    if val < min_byte { min_byte = val }
+    if val > max_byte { max_byte = val }
+    total_sum = total_sum + val
+    p_idx = p_idx + 1
+  }
+
+  let header_str = "P5\n" + to_string(out_w) + " " + to_string(out_h) + "\n255\n"
+  let pgm_bytes = bytes_concat(bytes_from_ascii(header_str), bytes_from_list(pixels))
+  {
+    pgm_bytes: pgm_bytes,
+    width: out_w,
+    height: out_h,
+    min_byte: min_byte,
+    max_byte: max_byte,
+    mean: to_float(total_sum) / to_float(out_count),
+    sum: total_sum
+  }
+}

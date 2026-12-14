@@ -1,0 +1,41 @@
+// CLI harness for 05-matrix-multiplication in Vx.
+import std::env;
+import std::fs;
+import std::fmt;
+import code;
+
+fn main() -> i32 {
+  let cli_args = env::args();
+  if cli_args.len() < 2 {
+    print("Usage: program <input_file>");
+    return 1;
+  }
+
+  let text = fs::read_to_string(&cli_args[1]);
+  let tokens = text.split_whitespace();
+  let size: i64 = tokens[0].parse_i64();
+  let count = (size * size) as usize;
+
+  let mut matrix_a = Buffer<f64, Memory::CPU_DRAM>::fill(count, 0.0);
+  let mut matrix_b = Buffer<f64, Memory::CPU_DRAM>::fill(count, 0.0);
+  let mut i: usize = 0;
+  while i < count {
+    matrix_a[i] = tokens[1 + i].parse_f64();
+    matrix_b[i] = tokens[1 + count + i].parse_f64();
+    i = i + 1;
+  }
+
+  let result = code::multiply_matrices(size, &matrix_a, &matrix_b);
+  print("size ", result.size);
+  print("trace ", fmt::fixed(result.trace, 6));
+  print("sum ", fmt::fixed(result.sum, 6));
+  print(
+    "corners ",
+    fmt::fixed(result.corner_first, 6),
+    " ",
+    fmt::fixed(result.corner_mid, 6),
+    " ",
+    fmt::fixed(result.corner_last, 6),
+  );
+  return 0;
+}

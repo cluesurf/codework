@@ -1,0 +1,53 @@
+struct TreeNode {
+    has_children bool
+    left Opt#Box#TreeNode
+    right Opt#Box#TreeNode
+}
+
+fn make_tree(depth int) Box#TreeNode {
+    if depth <= 0 {
+        << Box.new(TreeNode{has_children: false, left: Opt.none(), right: Opt.none()})
+    }
+    l := make_tree(depth - 1)
+    r := make_tree(depth - 1)
+    << Box.new(TreeNode{has_children: true, left: Opt.some(l), right: Opt.some(r)})
+}
+
+fn check_tree(node &TreeNode) i64 {
+    if !node.has_children {
+        << 1
+    }
+    << 1 + check_tree(node.left.ref()) + check_tree(node.right.ref())
+}
+
+fn run_binary_trees(max_depth int) []string {
+    min_depth := 4
+    $effective_max := max_depth
+    if effective_max < min_depth + 2 {
+        effective_max = min_depth + 2
+    }
+    stretch_depth := effective_max + 1
+
+    $lines := []string{}
+    stretch := make_tree(stretch_depth)
+    sc := check_tree(&*stretch)
+    lines.push("stretch tree of depth ${stretch_depth}\t check: ${sc}")
+
+    long_lived := make_tree(effective_max)
+
+    $depth := min_depth
+    while depth <= effective_max {
+        iterations := 1 << (effective_max - depth + min_depth)
+        $total := 0
+        for i in 0:iterations {
+            t := make_tree(depth)
+            total += check_tree(&*t)
+        }
+        lines.push("${iterations}\t trees of depth ${depth}\t check: ${total}")
+        depth += 2
+    }
+
+    lc := check_tree(&*long_lived)
+    lines.push("long lived tree of depth ${effective_max}\t check: ${lc}")
+    << lines
+}

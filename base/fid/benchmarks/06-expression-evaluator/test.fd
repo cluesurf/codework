@@ -1,0 +1,21 @@
+use code with {};
+use std::env with { IO };
+use std::fs with { FS };
+
+fn main() -> i64 !{ IO, FS } {
+    val args = env::args();
+    if args.len() < 2 {
+        println("Usage: test.fd <input_file>");
+        return 1;
+    }
+
+    val text = fs::read_text(args[1]).unwrap();
+    for raw in text.lines() {
+        val trimmed = raw.trim();
+        if trimmed.len() == 0 || trimmed.starts_with("#") {
+            continue;
+        }
+        println(code::evaluate_line(trimmed));
+    }
+    return 0;
+}

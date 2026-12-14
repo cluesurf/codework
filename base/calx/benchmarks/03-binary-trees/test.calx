@@ -1,0 +1,36 @@
+import std.env
+import code
+
+fn main() {
+    let args: List<String> = std.env.args()
+    let requested: i64 = if args.len() > 1 {
+        match args[1].parse_i64() {
+            Some(v) => v,
+            None => 14,
+        }
+    } else {
+        14
+    }
+
+    let min_depth: i64 = 4
+    let effective_max: i64 = if requested < min_depth + 2 { min_depth + 2 } else { requested }
+    let stretch_depth: i64 = effective_max + 1
+
+    let stretch_tree = code.make_tree(stretch_depth)
+    let stretch_check = code.check_tree(&stretch_tree)
+    println("stretch tree of depth {stretch_depth}\t check: {stretch_check}")
+
+    let long_lived_tree = code.make_tree(effective_max)
+
+    let mut depth: i64 = min_depth
+    while depth <= effective_max {
+        let shift: i64 = effective_max - depth + min_depth
+        let iterations: i64 = 1 << shift
+        let total = code.run_depth(depth, iterations)
+        println("{iterations}\t trees of depth {depth}\t check: {total}")
+        depth += 2
+    }
+
+    let long_check = code.check_tree(&long_lived_tree)
+    println("long lived tree of depth {effective_max}\t check: {long_check}")
+}

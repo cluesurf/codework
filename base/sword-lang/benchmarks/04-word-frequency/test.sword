@@ -1,0 +1,34 @@
+import "std/io"
+import "std/mem"
+import "std/os"
+import "std/fs"
+import "std/fmt"
+import "./code"
+
+func main() !int {
+    mut alloc := mem.HeapAllocator()
+    args := os.Args()
+    if args.len < 2 {
+        return 1
+    }
+
+    mut topN := i64(10)
+    if args.len > 2 {
+        topN = fmt.ParseI64(args[2]) orelse 10
+    }
+
+    raw := try fs.ReadBytes(&alloc, args[1])
+    defer mem.Free(&alloc, raw)
+
+    mut stats := try code.CountWords(&alloc, raw)
+    defer stats.entries.Deinit()
+
+    limit := if topN < stats.uniqueWords { topN } else { stats.uniqueWords }
+    for i in 0..int(limit) {
+        entry := stats.entries.Get(i)
+        try io.Printf("{} {}\n", entry.word, entry.count)
+    }
+
+    try io.Printf("total {} unique {}\n", stats.totalWords, stats.uniqueWords)
+    return 0
+}

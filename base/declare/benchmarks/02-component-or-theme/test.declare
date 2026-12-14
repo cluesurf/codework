@@ -1,0 +1,30 @@
+include [ "code.declare" ]
+
+// Exercises empty state, populated state with pass/fail badges, and light/dark theme switching
+App [
+    width = 768,
+    height = 760,
+    fill = "#e4e4e7",
+
+    isDark: boolean = false,
+
+    onClick() { isDark = !isDark },
+
+    RunStatusPanel [
+        x = 24,
+        y = 24,
+        darkMode = { isDark },
+        runs = { [] }
+    ],
+
+    RunStatusPanel [
+        x = 24,
+        y = 396,
+        darkMode = { isDark },
+        runs = { [
+            { id: "02", benchmark: "prime-sieve", status: "pass", durationUs: 1420 },
+            { id: "03", benchmark: "binary-trees", status: "pass", durationUs: 8610 },
+            { id: "07", benchmark: "concurrent-tasks", status: "fail", durationUs: 50000 },
+        ] }
+    ]
+]

@@ -1,0 +1,28 @@
+# Rul columnar SIMD image processing pipeline kernel (08-image-processing)
+# Stages: RGB->Rec.601 grayscale -> bilinear resize -> 5x5 Gaussian blur -> 3x3 Sobel magnitude -> uint8 normalize
+cap 0x0
+
+arena 0 len=786432 lane=u8x64 mut=false align=64 ver=1
+arena 1 len=262144 lane=f64x8 mut=true  align=64 ver=1
+arena 2 len=262144 lane=f64x8 mut=true  align=64 ver=1
+arena 3 len=262144 lane=f64x8 mut=true  align=64 ver=1
+arena 4 len=262144 lane=f64x8 mut=true  align=64 ver=1
+arena 5 len=262144 lane=u8x64 mut=true  align=64 ver=1
+
+node $n0  = ConstF64        f64x1 fg=1 pol=simd   proof=0 tok=pure const=0.299
+node $n1  = ConstF64        f64x1 fg=1 pol=simd   proof=0 tok=pure const=0.587
+node $n2  = ConstF64        f64x1 fg=1 pol=simd   proof=0 tok=pure const=0.114
+node $n3  = ArenaInput      u8x64 fg=1 pol=simd   proof=0 tok=read(0,1) a=0 b=0
+node $n4  = Rec601Grayscale f64x8 fg=1 pol=simd   proof=1 tok=consume(1,1->2) rgb=0 dst=1 wr=$n0 wg=$n1 wb=$n2
+node $n5  = BilinearResize  f64x8 fg=2 pol=simd   proof=1 tok=consume(2,1->2) src=1 dst=2
+node $n6  = GaussianBlur5x5 f64x8 fg=3 pol=simd   proof=2 tok=consume(3,1->2) src=2 dst=3 border=clamp denom=256.0
+node $n7  = SobelMag3x3     f64x8 fg=4 pol=simd   proof=2 tok=consume(4,1->2) src=3 dst=4 border=clamp
+node $n8  = ArenaInput      f64x8 fg=5 pol=simd   proof=0 tok=read(4,2) a=4 b=0
+node $n9  = ReduceMin       f64x1 fg=5 pol=simd   proof=0 tok=pure a=$n8 b=0
+node $n10 = ReduceMax       f64x1 fg=5 pol=simd   proof=0 tok=pure a=$n8 b=0
+node $n11 = SubF64          f64x1 fg=5 pol=scalar proof=0 tok=pure a=$n10 b=$n9
+node $n12 = NormalizeU8     u8x64 fg=5 pol=simd   proof=0 tok=consume(5,1->2) src=4 dst=5 min=$n9 span=$n11 eps=1.0e-12
+node $n13 = ArenaInput      u8x64 fg=6 pol=simd   proof=0 tok=read(5,2) a=5 b=0
+node $n14 = ReduceSum       i64x1 fg=6 pol=simd   proof=0 tok=pure a=$n13 b=0
+node $n15 = AssertContract  i64x1 fg=6 pol=scalar proof=0 tok=pure a=$n14 b=0
+output $n15

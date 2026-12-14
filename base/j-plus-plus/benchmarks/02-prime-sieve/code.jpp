@@ -1,0 +1,44 @@
+// Sieve of Eratosthenes in J++.
+
+fn mark_multiples(flags, limit, p, m) {
+    if m > limit {
+        flags
+    } else {
+        let next = set_at(flags, m, false);
+        mark_multiples(next, limit, p, m + p)
+    }
+}
+
+fn run_sieve(flags, limit, p) {
+    if p * p > limit {
+        flags
+    } else {
+        let updated = if flags[p] {
+            mark_multiples(flags, limit, p, p * p)
+        } else {
+            flags
+        };
+        run_sieve(updated, limit, p + 1)
+    }
+}
+
+fn collect_primes(flags, limit, n, count, last_prime, sum) {
+    if n > limit {
+        {count: count, last_prime: last_prime, sum: sum}
+    } else if flags[n] {
+        collect_primes(flags, limit, n + 1, count + 1, n, sum + n)
+    } else {
+        collect_primes(flags, limit, n + 1, count, last_prime, sum)
+    }
+}
+
+fn sieve_primes(limit) {
+    if limit < 2 {
+        {count: 0, last_prime: 0, sum: 0}
+    } else {
+        let initial = repeat(true, limit + 1);
+        let flags0 = set_at(set_at(initial, 0, false), 1, false);
+        let sieved = run_sieve(flags0, limit, 2);
+        collect_primes(sieved, limit, 2, 0, 0, 0)
+    }
+}

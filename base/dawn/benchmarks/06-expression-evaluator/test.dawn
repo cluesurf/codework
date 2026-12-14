@@ -1,0 +1,19 @@
+use std/env
+use std/fs
+use std/list
+use std/string
+use code
+
+pub fn main() -> Unit !io = {
+  let args = env.args()
+  match args {
+    [] -> println("Usage: test.dawn <input_file>")
+    [path, ..] -> {
+      fs.readText(path)
+        |> string.lines
+        |> list.map(string.trim)
+        |> list.filter(line => !string.isEmpty(line) && !string.startsWith(line, "#"))
+        |> list.each(line => println(code.evaluateLine(line)))
+    }
+  }
+}

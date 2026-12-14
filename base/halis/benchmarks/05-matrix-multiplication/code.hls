@@ -1,0 +1,91 @@
+# Pure dense row-major IEEE-754 float64 matrix multiplication (i-k-j order)
+
+import "std.result"
+
+struct MatrixSummary {
+    size: int,
+    trace: float,
+    sum: float,
+    corner_first: float,
+    corner_mid: float,
+    corner_last: float
+}
+
+fn multiply_matrices(n: int, a: list[float], b: list[float]) -> MatrixSummary {
+    let count: int = n * n
+    let c: list[float] = []
+    let mut fill: int = 0
+    while fill < count {
+        c.push(0.0)
+        fill = fill + 1
+    }
+
+    let mut i: int = 0
+    while i < n {
+        let row_i: int = i * n
+        let mut k: int = 0
+        while k < n {
+            let aik: float = a.get(row_i + k)
+            let row_k: int = k * n
+            let mut j: int = 0
+            while j < n {
+                let idx: int = row_i + j
+                c.set(idx, c.get(idx) + aik * b.get(row_k + j))
+                j = j + 1
+            }
+            k = k + 1
+        }
+        i = i + 1
+    }
+
+    let mut trace: float = 0.0
+    let mut d: int = 0
+    while d < n {
+        trace = trace + c.get(d * n + d)
+        d = d + 1
+    }
+
+    let mut total: float = 0.0
+    let mut idx: int = 0
+    while idx < count {
+        total = total + c.get(idx)
+        idx = idx + 1
+    }
+
+    let mid: int = n / 2
+    return MatrixSummary {
+        size: n,
+        trace: trace,
+        sum: total,
+        corner_first: c.get(0),
+        corner_mid: c.get(mid * n + mid),
+        corner_last: c.get((n - 1) * n + (n - 1))
+    }
+}
+
+fn parse_and_multiply(text: str) -> Result[MatrixSummary, str] {
+    let tokens: list[str] = str_split_whitespace(text)
+    let n_res: Result[int, str] = int_parse(tokens.get(0).clone())
+    n_res?
+    let n: int = result_unwrap(n_res)
+    let count: int = n * n
+
+    let a: list[float] = []
+    let b: list[float] = []
+    let mut i: int = 0
+    while i < count {
+        let v_res: Result[float, str] = float_parse(tokens.get(1 + i).clone())
+        v_res?
+        a.push(result_unwrap(v_res))
+        i = i + 1
+    }
+    let mut j: int = 0
+    while j < count {
+        let v_res: Result[float, str] = float_parse(tokens.get(1 + count + j).clone())
+        v_res?
+        b.push(result_unwrap(v_res))
+        j = j + 1
+    }
+
+    return Result.Ok(multiply_matrices(n, a, b))
+}

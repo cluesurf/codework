@@ -1,0 +1,43 @@
+struct SieveResult {
+    count: i64,
+    last_prime: i64,
+    sum: i64,
+}
+
+pub fn sieve_primes(limit: i64) -> SieveResult {
+    if limit < 2 {
+        return SieveResult { count: 0, last_prime: 0, sum: 0 }
+    }
+
+    let size: i64 = limit + 1
+    let mut is_prime: List<u8> = List.filled(size, 1u8)
+    is_prime[0] = 0u8
+    is_prime[1] = 0u8
+
+    let mut p: i64 = 2
+    while p * p <= limit {
+        if is_prime[p] != 0u8 {
+            let mut m: i64 = p * p
+            while m <= limit {
+                is_prime[m] = 0u8
+                m += p
+            }
+        }
+        p += 1
+    }
+
+    let mut count: i64 = 0
+    let mut last_prime: i64 = 0
+    let mut sum: i64 = 0
+    let mut n: i64 = 2
+    while n <= limit {
+        if is_prime[n] != 0u8 {
+            count += 1
+            last_prime = n
+            sum += n
+        }
+        n += 1
+    }
+
+    return SieveResult { count: count, last_prime: last_prime, sum: sum }
+}

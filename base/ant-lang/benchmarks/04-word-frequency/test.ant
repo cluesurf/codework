@@ -1,0 +1,16 @@
+import "./code.ant" Code
+
+var args = Os.args()
+var path = Array.get(args, 0) ?? ""
+if path == "" { panic("usage: word-frequency <input_file> [top_n]") }
+var topN = Result.unwrapOr(Int.parse(Array.get(args, 1) ?? "10"), 10)
+
+var raw = Result.unwrap(File.readBytes(path))
+var stats = Code.countWords(raw)
+var limit = if topN < stats.uniqueWords { topN } else { stats.uniqueWords }
+
+for i in Iter.range(0, limit) {
+  var entry = stats.entries[i]
+  println("${entry.word} ${entry.count}")
+}
+println("total ${stats.totalWords} unique ${stats.uniqueWords}")

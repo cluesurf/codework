@@ -1,0 +1,76 @@
+use std::http with { Net };
+use std::sync with {};
+
+pub struct JobSpec {
+    pub job_id: String,
+    pub timeout_ms: i64,
+}
+
+pub struct JobResult {
+    pub job_id: String,
+    pub status: String,
+    pub detail: i64,
+}
+
+pub fn run_job(base_url: str, spec: &JobSpec) -> JobResult !{ Net } {
+    if spec.timeout_ms <= 0 {
+        return JobResult { job_id: spec.job_id, status: String::from("timeout"), detail: 0 };
+    }
+    val encoded = http::url_encode(&spec.job_id);
+    val url = f"{base_url}/job/{encoded}";
+    val resp = http::get_timeout(&url, spec.timeout_ms);
+    if resp.is_err() {
+        return JobResult { job_id: spec.job_id, status: String::from("timeout"), detail: 0 };
+    }
+    val ok_resp = resp.unwrap();
+    if ok_resp.status != 200 {
+        return JobResult { job_id: spec.job_id, status: String::from("http_error"), detail: ok_resp.status };
+    }
+    val parsed = ok_resp.body.trim().parse_i64();
+    if parsed.is_err() {
+        return JobResult { job_id: spec.job_id, status: String::from("timeout"), detail: 0 };
+    }
+    return JobResult { job_id: spec.job_id, status: String::from("ok"), detail: parsed.unwrap() };
+}
+
+pub fn run_all_jobs(base_url: str, jobs: &Vec<JobSpec>, concurrency: i64) -> Vec<JobResult> !{ Net } {
+    if jobs.len() == 0 {
+        return Vec::new();
+    }
+
+    var workers: i64 = concurrency;
+    if workers < 1 { workers = 1; }
+    if workers > jobs.len() { workers = jobs.len(); }
+
+    val queue = sync::Channel::<JobSpec>::bounded(jobs.len());
+    val out = sync::Channel::<JobResult>::bounded(jobs.len());
+
+    for job in jobs {
+        queue.send(job);
+    }
+    queue.close();
+
+    var handles: Vec<sync::TaskHandle> = Vec::new();
+    for _ in 0..workers {
+        handles.push(sync::spawn(|| {
+            while true {
+                val next = queue.recv();
+                if next.is_none() { break; }
+                val spec = next.unwrap();
+                out.send(run_job(base_url, &spec));
+            }
+        }));
+    }
+
+    for h in handles {
+        h.join();
+    }
+
+    var results: Vec<JobResult> = Vec::new();
+    for _ in 0..jobs.len() {
+        results.push(out.recv().unwrap());
+    }
+
+    results.sort_by(|a, b| a.job_id.compare(&b.job_id));
+    return results;
+}

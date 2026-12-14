@@ -1,0 +1,224 @@
+type TokLParen = { kind: string }
+type TokRParen = { kind: string }
+type TokNumber = { value: float }
+type TokIdent = { name: string }
+type TokOp = { symbol: string }
+type Token = TokLParen | TokRParen | TokNumber | TokIdent | TokOp
+
+type ExprNum = { value: float }
+type ExprVar = { name: string }
+type ExprNeg = { inner: Expr }
+type ExprBin = { op: string, left: Expr, right: Expr }
+type ExprLet = { name: string, valueExpr: Expr, bodyExpr: Expr }
+type ExprCall = { name: string, args: Array[Expr] }
+type Expr = ExprNum | ExprVar | ExprNeg | ExprBin | ExprLet | ExprCall
+
+type EvalOk = { value: float }
+type EvalErr = { tag: string }
+type EvalOutcome = EvalOk | EvalErr
+
+type ParserState = { tokens: Array[Token], index: int }
+
+func isDigit(b: int): bool { b >= 48 && b <= 57 }
+func isIdentStart(b: int): bool { (b >= 65 && b <= 90) || (b >= 97 && b <= 122) || b == 95 }
+func isIdentChar(b: int): bool { isIdentStart(b) || isDigit(b) }
+
+func tokenize(source: string): Result[Array[Token], string] {
+  var bytes = String.toBytes(source)
+  var tokens: Array[Token] = []
+  var i = 0
+  var n = Array.length(bytes)
+  while i < n {
+    var b = bytes[i]
+    if b == 32 || b == 9 || b == 13 || b == 10 {
+      i += 1
+    } else if b == 40 {
+      Array.push(tokens, TokLParen{ kind: "(" })
+      i += 1
+    } else if b == 41 {
+      Array.push(tokens, TokRParen{ kind: ")" })
+      i += 1
+    } else if isDigit(b) || (b == 45 && i + 1 < n && isDigit(bytes[i + 1])) {
+      var start = i
+      if b == 45 { i += 1 }
+      while i < n && isDigit(bytes[i]) { i += 1 }
+      if i < n && bytes[i] == 46 {
+        i += 1
+        if i >= n || !isDigit(bytes[i]) { return Err("syntax_error") }
+        while i < n && isDigit(bytes[i]) { i += 1 }
+      }
+      if i < n && isIdentStart(bytes[i]) { return Err("syntax_error") }
+      var parsed = Float.parse(String.slice(source, start, i))
+      if parsed is Err { return Err("syntax_error") }
+      Array.push(tokens, TokNumber{ value: parsed.value })
+    } else if b == 43 || b == 45 || b == 42 || b == 47 {
+      Array.push(tokens, TokOp{ symbol: String.slice(source, i, i + 1) })
+      i += 1
+    } else if isIdentStart(b) {
+      var start = i
+      while i < n && isIdentChar(bytes[i]) { i += 1 }
+      Array.push(tokens, TokIdent{ name: String.slice(source, start, i) })
+    } else {
+      return Err("syntax_error")
+    }
+  }
+  Ok(tokens)
+}
+
+func parseExpr(p: ParserState): Result[Expr, string] {
+  if p.index >= Array.length(p.tokens) { return Err("syntax_error") }
+  var tok = p.tokens[p.index]
+  p.index += 1
+  if tok is TokNumber { return Ok(ExprNum{ value: tok.value }) }
+  if tok is TokIdent { return Ok(ExprVar{ name: tok.name }) }
+  if tok is TokLParen { return parseList(p) }
+  Err("syntax_error")
+}
+
+func parseList(p: ParserState): Result[Expr, string] {
+  if p.index >= Array.length(p.tokens) { return Err("syntax_error") }
+  var head = p.tokens[p.index]
+  p.index += 1
+
+  if head is TokOp {
+    var args: Array[Expr] = []
+    while p.index < Array.length(p.tokens) {
+      if p.tokens[p.index] is TokRParen {
+        p.index += 1
+        if Array.length(args) != 2 { return Err("arity_mismatch") }
+        return Ok(ExprBin{ op: head.symbol, left: args[0], right: args[1] })
+      }
+      var next = try parseExpr(p)
+      Array.push(args, next)
+    }
+    return Err("syntax_error")
+  }
+
+  if head is TokIdent {
+    if head.name == "neg" {
+      var args: Array[Expr] = []
+      while p.index < Array.length(p.tokens) {
+        if p.tokens[p.index] is TokRParen {
+          p.index += 1
+          if Array.length(args) != 1 { return Err("arity_mismatch") }
+          return Ok(ExprNeg{ inner: args[0] })
+        }
+        Array.push(args, try parseExpr(p))
+      }
+      return Err("syntax_error")
+    }
+
+    if head.name == "let" {
+      if p.index >= Array.length(p.tokens) { return Err("syntax_error") }
+      var nameTok = p.tokens[p.index]
+      if !(nameTok is TokIdent) { return Err("syntax_error") }
+      p.index += 1
+      var valExpr = try parseExpr(p)
+      var bodyExpr = try parseExpr(p)
+      if p.index >= Array.length(p.tokens) || !(p.tokens[p.index] is TokRParen) {
+        return Err("syntax_error")
+      }
+      p.index += 1
+      return Ok(ExprLet{ name: nameTok.name, valueExpr: valExpr, bodyExpr: bodyExpr })
+    }
+
+    if head.name == "call" {
+      if p.index >= Array.length(p.tokens) { return Err("syntax_error") }
+      var fnTok = p.tokens[p.index]
+      if !(fnTok is TokIdent) { return Err("syntax_error") }
+      p.index += 1
+      var args: Array[Expr] = []
+      while p.index < Array.length(p.tokens) {
+        if p.tokens[p.index] is TokRParen {
+          p.index += 1
+          return Ok(ExprCall{ name: fnTok.name, args: args })
+        }
+        Array.push(args, try parseExpr(p))
+      }
+      return Err("syntax_error")
+    }
+  }
+
+  Err("syntax_error")
+}
+
+func evalExpr(expr: Expr, env: Map[string, float]): Result[float, string] {
+  if expr is ExprNum { return Ok(expr.value) }
+  if expr is ExprVar {
+    var found = env[expr.name]
+    if found == null { return Err("unbound_variable") }
+    return Ok(found)
+  }
+  if expr is ExprNeg {
+    var v = try evalExpr(expr.inner, env)
+    return Ok(-v)
+  }
+  if expr is ExprBin {
+    var a = try evalExpr(expr.left, env)
+    var b = try evalExpr(expr.right, env)
+    var res = 0.0
+    if expr.op == "+" { res = a + b }
+    else if expr.op == "-" { res = a - b }
+    else if expr.op == "*" { res = a * b }
+    else if expr.op == "/" {
+      if b == 0.0 { return Err("division_by_zero") }
+      res = a / b
+    } else {
+      return Err("syntax_error")
+    }
+    if !Math.isFinite(res) { return Err("division_by_zero") }
+    return Ok(res)
+  }
+  if expr is ExprLet {
+    var val = try evalExpr(expr.valueExpr, env)
+    var nextEnv = Map.clone(env)
+    nextEnv[expr.name] = val
+    return evalExpr(expr.bodyExpr, nextEnv)
+  }
+  if expr is ExprCall {
+    var vals: Array[float] = []
+    for arg in expr.args {
+      Array.push(vals, try evalExpr(arg, env))
+    }
+    var argc = Array.length(vals)
+    var res = 0.0
+    if expr.name == "abs" {
+      if argc != 1 { return Err("arity_mismatch") }
+      res = Math.abs(vals[0])
+    } else if expr.name == "min" {
+      if argc != 2 { return Err("arity_mismatch") }
+      res = if vals[0] < vals[1] { vals[0] } else { vals[1] }
+    } else if expr.name == "max" {
+      if argc != 2 { return Err("arity_mismatch") }
+      res = if vals[0] > vals[1] { vals[0] } else { vals[1] }
+    } else if expr.name == "pow" {
+      if argc != 2 { return Err("arity_mismatch") }
+      res = Math.pow(vals[0], vals[1])
+    } else if expr.name == "clamp" {
+      if argc != 3 { return Err("arity_mismatch") }
+      var hi = if vals[0] > vals[1] { vals[0] } else { vals[1] }
+      res = if hi < vals[2] { hi } else { vals[2] }
+    } else {
+      return Err("unknown_function")
+    }
+    if !Math.isFinite(res) { return Err("division_by_zero") }
+    return Ok(res)
+  }
+  Err("syntax_error")
+}
+
+func evaluateLine(line: string): EvalOutcome {
+  var tokRes = tokenize(line)
+  if tokRes is Err { return EvalErr{ tag: tokRes.error } }
+  var tokens = tokRes.value
+  if Array.length(tokens) == 0 { return EvalErr{ tag: "syntax_error" } }
+  var parser = ParserState{ tokens: tokens, index: 0 }
+  var astRes = parseExpr(parser)
+  if astRes is Err { return EvalErr{ tag: astRes.error } }
+  if parser.index != Array.length(parser.tokens) { return EvalErr{ tag: "syntax_error" } }
+  var env: Map[string, float] = Map{}
+  var res = evalExpr(astRes.value, env)
+  if res is Err { return EvalErr{ tag: res.error } }
+  var v = res.value
+  EvalOk{ value: if v > -0.0000005 && v < 0.0000005 { 0.0 } else { v } }
+}

@@ -1,0 +1,84 @@
+#include "code.c6"
+#include <inttypes.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(int argc, char **argv)
+{
+    if (argc < 4) {
+        fprintf(stderr, "Usage: concurrent-tasks <base_url> <jobs_file> <concurrency>\n");
+        return 1;
+    }
+
+    const char *base_url = argv[1];
+    const char *jobs_path = argv[2];
+    int concurrency = atoi(argv[3]);
+
+    FILE *fp = fopen(jobs_path, "r");
+    if (!fp) {
+        fprintf(stderr, "Failed to open jobs file\n");
+        return 1;
+    }
+    defer fclose(fp);
+
+    size_t cap = 64;
+    size_t count = 0;
+    JobSpec *jobs = (JobSpec *)calloc(cap, sizeof(JobSpec));
+    if (!jobs) {
+        return 1;
+    }
+    defer free(jobs);
+
+    char line[512] = { 0 };
+    while (fgets(line, sizeof(line), fp) != NULL) {
+        const char *p = line;
+        while (*p == ' ' || *p == '\t' || *p == '\r' || *p == '\n') {
+            p++;
+        }
+        if (*p == '\0' || *p == '#') {
+            continue;
+        }
+        char id[128] = { 0 };
+        int timeout_ms = 0;
+        if (sscanf(p, "%127s %d", id, &timeout_ms) != 2) {
+            continue;
+        }
+        if (count >= cap) {
+            cap *= 2;
+            JobSpec *grown = (JobSpec *)realloc(jobs, cap * sizeof(JobSpec));
+            if (!grown) {
+                return 1;
+            }
+            jobs = grown;
+        }
+        memset(&jobs[count], 0, sizeof(JobSpec));
+        strcpy(jobs[count].id, id);
+        jobs[count].timeout_ms = timeout_ms;
+        count++;
+    }
+
+    run_concurrent_jobs(base_url, jobs, count, concurrency) catch e {
+        fprintf(stderr, "error (%d): %s\n", e.id, e.msg);
+        return 1;
+    };
+
+    uint64_t ok_count = 0;
+    uint64_t fail_count = 0;
+    int64_t checksum = 0;
+    for (size_t i = 0; i < count; i++) {
+        if (jobs[i].status == JOB_OK) {
+            printf("%s ok %" PRId64 "\n", jobs[i].id, jobs[i].value);
+            ok_count++;
+            checksum += jobs[i].value;
+        } else if (jobs[i].status == JOB_HTTP_ERROR) {
+            printf("%s http_error %d\n", jobs[i].id, jobs[i].http_code);
+            fail_count++;
+        } else {
+            printf("%s timeout\n", jobs[i].id);
+            fail_count++;
+        }
+    }
+    printf("completed %" PRIu64 " failed %" PRIu64 " checksum %" PRId64 "\n",
+           ok_count, fail_count, checksum);
+    return 0;
+}

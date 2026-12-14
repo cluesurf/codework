@@ -1,0 +1,10 @@
+module main
+
+import code::{run_binary_trees}
+
+args = Program.args
+max_depth = args.size >= 1 ? args[0].to_i32 : 14
+lines = run_binary_trees(max_depth)
+lines.each do |line|
+  puts line
+end

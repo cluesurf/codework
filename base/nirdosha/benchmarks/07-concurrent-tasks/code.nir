@@ -1,0 +1,139 @@
+// 07-concurrent-tasks in Nirdosha (data-race-free threads + typed channels + nfr tracking)
+
+struct JobSpec {
+    identifier: str,
+    timeout_milliseconds: i64,
+}
+
+enum JobOutcome {
+    OkValue(i64),
+    HttpError(i64),
+    TimedOut,
+}
+
+struct JobResult {
+    identifier: str,
+    outcome: JobOutcome,
+}
+
+fn execute_job(base_url: str, job: JobSpec) -> JobResult {
+    let url: str = format_str("{}/job/{}", base_url, job.identifier)
+    match http_get_timeout(url, job.timeout_milliseconds) {
+        Ok(response) => {
+            if response.status != 200 {
+                return JobResult(job.identifier, HttpError(response.status))
+            }
+            let value: i64 = parse_i64(str_trim(response.body))
+            return JobResult(job.identifier, OkValue(value))
+        },
+        Err(_) => return JobResult(job.identifier, TimedOut()),
+    }
+}
+
+fn sort_results(results: Vec(JobResult)) -> Vec(JobResult) effect(pure) {
+    let mut ordered: Vec(JobResult) = vec_clone(results)
+    let mut outer: i64 = 1
+    while outer < vec_len(ordered) {
+        let current: JobResult = ordered[outer]
+        let mut inner: i64 = outer - 1
+        while inner >= 0 && ordered[inner].identifier > current.identifier {
+            ordered[inner + 1] = ordered[inner]
+            inner = inner - 1
+        }
+        ordered[inner + 1] = current
+        outer = outer + 1
+    }
+    return ordered
+}
+
+fn run_concurrent_jobs(
+    base_url: str,
+    jobs: Vec(JobSpec),
+    concurrency: i64
+) -> Vec(str) nfr(concurrency_max: 256) {
+    let job_count: i64 = vec_len(jobs)
+    let mut worker_count: i64 = concurrency
+    if worker_count < 1 {
+        worker_count = 1
+    }
+    if worker_count > job_count {
+        worker_count = job_count
+    }
+
+    let (job_tx, job_rx) = channel_new()
+    let (res_tx, res_rx) = channel_new()
+
+    let mut handles: Vec(Thread) = vec_new()
+    let mut worker: i64 = 0
+    while worker < worker_count {
+        let worker_rx = channel_clone_rx(job_rx)
+        let worker_tx = channel_clone_tx(res_tx)
+        let origin: str = base_url
+        let handle: Thread = thread_spawn(fn() {
+            while true {
+                match channel_recv(worker_rx) {
+                    Ok(job) => {
+                        let outcome: JobResult = execute_job(origin, job)
+                        channel_send(worker_tx, outcome)
+                    },
+                    Err(_) => break,
+                }
+            }
+        })
+        vec_push(handles, handle)
+        worker = worker + 1
+    }
+
+    let mut enqueue_index: i64 = 0
+    while enqueue_index < job_count {
+        channel_send(job_tx, jobs[enqueue_index])
+        enqueue_index = enqueue_index + 1
+    }
+    channel_close(job_tx)
+
+    let mut collected: Vec(JobResult) = vec_new()
+    let mut received: i64 = 0
+    while received < job_count {
+        match channel_recv(res_rx) {
+            Ok(item) => vec_push(collected, item),
+            Err(_) => break,
+        }
+        received = received + 1
+    }
+
+    let mut join_index: i64 = 0
+    while join_index < vec_len(handles) {
+        thread_join(handles[join_index])
+        join_index = join_index + 1
+    }
+
+    let ordered: Vec(JobResult) = sort_results(collected)
+    let mut lines: Vec(str) = vec_new()
+    let mut completed_count: i64 = 0
+    let mut failed_count: i64 = 0
+    let mut checksum: i64 = 0
+
+    let mut index: i64 = 0
+    while index < vec_len(ordered) {
+        let item: JobResult = ordered[index]
+        match item.outcome {
+            OkValue(value) => {
+                completed_count = completed_count + 1
+                checksum = checksum + value
+                vec_push(lines, format_str("{} ok {}", item.identifier, value))
+            },
+            HttpError(status) => {
+                failed_count = failed_count + 1
+                vec_push(lines, format_str("{} http_error {}", item.identifier, status))
+            },
+            TimedOut() => {
+                failed_count = failed_count + 1
+                vec_push(lines, format_str("{} timeout", item.identifier))
+            },
+        }
+        index = index + 1
+    }
+
+    vec_push(lines, format_str("completed {} failed {} checksum {}", completed_count, failed_count, checksum))
+    return lines
+}

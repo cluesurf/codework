@@ -1,0 +1,19 @@
+import code
+
+fn main() {
+    let arguments: Vec(str) = cli_args()
+    match read_file_text(arguments[1]) {
+        Ok(content) => {
+            let lines: Vec(str) = str_lines(content)
+            let mut index: i64 = 0
+            while index < vec_len(lines) {
+                let trimmed: str = str_trim(lines[index])
+                if str_len(trimmed) > 0 && !str_starts_with(trimmed, "#") {
+                    print(code.evaluate_line(trimmed))
+                }
+                index = index + 1
+            }
+        },
+        Err(error) => print(format_str("error {}", error)),
+    }
+}

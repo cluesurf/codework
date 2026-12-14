@@ -1,0 +1,74 @@
+use std.http.{Http, Response}
+use std.time.{Clock, sleep!}
+
+pub struct Job:
+    id: string
+    timeout_ms: i64
+
+pub enum JobOutcome:
+    Ok(i64)
+    HttpError(i32)
+    Timeout
+
+pub struct JobResult:
+    id: string
+    outcome: JobOutcome
+
+pub fn parse_jobs(text: &string) -> List[Job]:
+    mut jobs: List[Job] = []
+    for raw in text.lines():
+        line := raw.trim()
+        if line.len() == 0 || line.starts_with("#"):
+            continue
+        parts := line.split_whitespace()
+        if parts.len() >= 2:
+            timeout_ms := parts[1].parse_i64().unwrap_or(1000)
+            jobs.push(Job { id: parts[0].clone(), timeout_ms: timeout_ms })
+    return jobs
+
+fn fetch_one!(base_url: &string, job: &Job) -> JobResult $ Http + Clock:
+    http := $.use(Http)
+    url := "$base_url/job/${job.id}"
+
+    outcome := race!(
+        fn!() -> JobOutcome $ Http:
+            match http.get!(url):
+                Ok(resp) =>
+                    if resp.status == 200:
+                        val := resp.body.trim().parse_i64().unwrap_or(0)
+                        return JobOutcome::Ok(val)
+                    return JobOutcome::HttpError(resp.status)
+                Err(_) => return JobOutcome::Timeout
+        ,
+        fn!() -> JobOutcome $ Clock:
+            sleep!(job.timeout_ms)
+            return JobOutcome::Timeout
+    )
+    return JobResult { id: job.id.clone(), outcome: outcome }
+
+pub fn run_jobs!(base_url: &string, jobs: &List[Job], concurrency: i64) -> List[JobResult] $ Http + Clock:
+    limit := if concurrency < 1: 1 else: concurrency
+    mut results: List[JobResult] = []
+    mut offset: i64 = 0
+
+    while offset < jobs.len():
+        end := if offset + limit < jobs.len(): offset + limit else: jobs.len()
+        mut batch_tasks: List[fn!() -> JobResult $ Http + Clock] = []
+        mut idx := offset
+        while idx < end:
+            job_copy := jobs[idx].clone()
+            url_copy := base_url.clone()
+            batch_tasks.push(fn!() -> JobResult $ Http + Clock:
+                return fetch_one!(&url_copy, &job_copy)
+            )
+            idx += 1
+
+        batch_done := join!(batch_tasks)
+        for item in batch_done:
+            results.push(item)
+        offset = end
+
+    results.sort_by(fn(a: &JobResult, b: &JobResult) -> i32:
+        return a.id.compare(&b.id)
+    )
+    return results

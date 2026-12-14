@@ -1,0 +1,18 @@
+// Test assertions for BenchmarkResult wire encoding (code.schema in same package)
+
+package codework_record_model
+
+type RecordModelAssertion
+{
+    name                  string(64)
+    input                 BenchmarkResult
+    expected_status       ResultStatus
+    expected_sample_count uint32 | min = 0, max = MaxSampleCount
+    expect_error_present  bool
+}
+
+type RecordModelSuite
+{
+    suite_id   string(64)
+    assertions [..32]RecordModelAssertion
+}

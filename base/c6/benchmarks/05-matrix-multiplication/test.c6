@@ -1,0 +1,22 @@
+#include "code.c6"
+#include <stdio.h>
+
+int main(int argc, char **argv)
+{
+    if (argc < 2) {
+        fprintf(stderr, "Usage: matrix-multiplication <input_file>\n");
+        return 1;
+    }
+
+    MatrixSummary summary = multiply_matrices_from_file(argv[1]) catch e {
+        fprintf(stderr, "matrix error (%d): %s\n", e.id, e.msg);
+        return 1;
+    };
+
+    printf("size %zu\n", summary.size);
+    printf("trace %.6f\n", summary.trace);
+    printf("sum %.6f\n", summary.sum);
+    printf("corners %.6f %.6f %.6f\n",
+           summary.corner_first, summary.corner_mid, summary.corner_last);
+    return 0;
+}

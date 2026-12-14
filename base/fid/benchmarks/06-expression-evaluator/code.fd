@@ -1,0 +1,250 @@
+use std::fmt with {};
+use std::math with {};
+
+pub struct Expr {
+    pub kind: String,
+    pub num: f64,
+    pub text: String,
+    pub args: Vec<Expr>,
+}
+
+fn is_ident(tok: str) -> bool !{} {
+    if tok.len() == 0 { return false; }
+    val b0 = tok.byte_at(0);
+    val ok0 = (b0 >= 65 && b0 <= 90) || (b0 >= 97 && b0 <= 122) || b0 == 95;
+    if !ok0 { return false; }
+    for i in 1..tok.len() {
+        val b = tok.byte_at(i);
+        val ok = (b >= 65 && b <= 90) || (b >= 97 && b <= 122) || (b >= 48 && b <= 57) || b == 95;
+        if !ok { return false; }
+    }
+    return true;
+}
+
+fn is_number(tok: str) -> bool !{} {
+    if tok.len() == 0 { return false; }
+    var i: i64 = 0;
+    if tok.byte_at(0) == 45 {
+        if tok.len() == 1 { return false; }
+        i = 1;
+    }
+    var before: i64 = 0;
+    while i < tok.len() && tok.byte_at(i) >= 48 && tok.byte_at(i) <= 57 {
+        before += 1;
+        i += 1;
+    }
+    if before == 0 { return false; }
+    if i == tok.len() { return true; }
+    if tok.byte_at(i) != 46 { return false; }
+    i += 1;
+    var after: i64 = 0;
+    while i < tok.len() && tok.byte_at(i) >= 48 && tok.byte_at(i) <= 57 {
+        after += 1;
+        i += 1;
+    }
+    return after > 0 && i == tok.len();
+}
+
+fn tokenize(line: str) -> Vec<String> !{} {
+    var tokens: Vec<String> = Vec::new();
+    var i: i64 = 0;
+    while i < line.len() {
+        val b = line.byte_at(i);
+        if b == 32 || b == 9 || b == 10 || b == 13 {
+            i += 1;
+        } else if b == 40 {
+            tokens.push(String::from("("));
+            i += 1;
+        } else if b == 41 {
+            tokens.push(String::from(")"));
+            i += 1;
+        } else {
+            val start = i;
+            while i < line.len() {
+                val c = line.byte_at(i);
+                if c == 32 || c == 9 || c == 10 || c == 13 || c == 40 || c == 41 { break; }
+                i += 1;
+            }
+            tokens.push(line.slice(start, i));
+        }
+    }
+    return tokens;
+}
+
+struct ParseState {
+    tokens: Vec<String>,
+    pos: i64,
+}
+
+fn parse_expr(st: &mut ParseState) -> Result<Expr, String> !{} {
+    if st.pos >= st.tokens.len() { return Result::Err(String::from("syntax_error")); }
+    val tok = st.tokens[st.pos];
+    st.pos += 1;
+    if tok == ")" { return Result::Err(String::from("syntax_error")); }
+
+    if tok != "(" {
+        if is_number(tok) {
+            val parsed = tok.parse_f64();
+            if parsed.is_err() { return Result::Err(String::from("syntax_error")); }
+            return Result::Ok(Expr { kind: String::from("num"), num: parsed.unwrap(), text: String::from(""), args: Vec::new() });
+        }
+        if is_ident(tok) {
+            return Result::Ok(Expr { kind: String::from("var"), num: 0.0, text: tok, args: Vec::new() });
+        }
+        return Result::Err(String::from("syntax_error"));
+    }
+
+    if st.pos >= st.tokens.len() || st.tokens[st.pos] == ")" {
+        return Result::Err(String::from("syntax_error"));
+    }
+    val head = st.tokens[st.pos];
+    st.pos += 1;
+
+    if head == "let" {
+        if st.pos >= st.tokens.len() { return Result::Err(String::from("syntax_error")); }
+        val name = st.tokens[st.pos];
+        st.pos += 1;
+        if !is_ident(name) { return Result::Err(String::from("syntax_error")); }
+        val val_r = parse_expr(st);
+        if val_r.is_err() { return val_r; }
+        val body_r = parse_expr(st);
+        if body_r.is_err() { return body_r; }
+        if st.pos >= st.tokens.len() || st.tokens[st.pos] != ")" {
+            return Result::Err(String::from("syntax_error"));
+        }
+        st.pos += 1;
+        var pair: Vec<Expr> = Vec::new();
+        pair.push(val_r.unwrap());
+        pair.push(body_r.unwrap());
+        return Result::Ok(Expr { kind: String::from("let"), num: 0.0, text: name, args: pair });
+    }
+
+    if head == "call" {
+        if st.pos >= st.tokens.len() { return Result::Err(String::from("syntax_error")); }
+        val name = st.tokens[st.pos];
+        st.pos += 1;
+        if !is_ident(name) { return Result::Err(String::from("syntax_error")); }
+        var args: Vec<Expr> = Vec::new();
+        while st.pos < st.tokens.len() && st.tokens[st.pos] != ")" {
+            val arg_r = parse_expr(st);
+            if arg_r.is_err() { return arg_r; }
+            args.push(arg_r.unwrap());
+        }
+        if st.pos >= st.tokens.len() || st.tokens[st.pos] != ")" {
+            return Result::Err(String::from("syntax_error"));
+        }
+        st.pos += 1;
+        return Result::Ok(Expr { kind: String::from("call"), num: 0.0, text: name, args: args });
+    }
+
+    if head == "neg" || head == "+" || head == "-" || head == "*" || head == "/" {
+        var args: Vec<Expr> = Vec::new();
+        while st.pos < st.tokens.len() && st.tokens[st.pos] != ")" {
+            val arg_r = parse_expr(st);
+            if arg_r.is_err() { return arg_r; }
+            args.push(arg_r.unwrap());
+        }
+        if st.pos >= st.tokens.len() || st.tokens[st.pos] != ")" {
+            return Result::Err(String::from("syntax_error"));
+        }
+        st.pos += 1;
+        if head == "neg" {
+            if args.len() != 1 { return Result::Err(String::from("arity_mismatch")); }
+            return Result::Ok(Expr { kind: String::from("neg"), num: 0.0, text: String::from(""), args: args });
+        }
+        if args.len() != 2 { return Result::Err(String::from("arity_mismatch")); }
+        return Result::Ok(Expr { kind: String::from("bin"), num: 0.0, text: head, args: args });
+    }
+
+    return Result::Err(String::from("syntax_error"));
+}
+
+fn eval_expr(expr: &Expr, env: &HashMap<String, f64>) -> Result<f64, String> !{} {
+    if expr.kind == "num" { return Result::Ok(expr.num); }
+    if expr.kind == "var" {
+        val found = env.get(&expr.text);
+        if found.is_none() { return Result::Err(String::from("unbound_variable")); }
+        return Result::Ok(found.unwrap());
+    }
+    if expr.kind == "neg" {
+        val inner = eval_expr(&expr.args[0], env);
+        if inner.is_err() { return inner; }
+        return Result::Ok(-inner.unwrap());
+    }
+    if expr.kind == "bin" {
+        val lr = eval_expr(&expr.args[0], env);
+        if lr.is_err() { return lr; }
+        val rr = eval_expr(&expr.args[1], env);
+        if rr.is_err() { return rr; }
+        val left = lr.unwrap();
+        val right = rr.unwrap();
+        var out: f64 = 0.0;
+        if expr.text == "+" { out = left + right; }
+        else if expr.text == "-" { out = left - right; }
+        else if expr.text == "*" { out = left * right; }
+        else {
+            if right == 0.0 { return Result::Err(String::from("division_by_zero")); }
+            out = left / right;
+        }
+        if !math::is_finite(out) { return Result::Err(String::from("division_by_zero")); }
+        return Result::Ok(out);
+    }
+    if expr.kind == "let" {
+        val vr = eval_expr(&expr.args[0], env);
+        if vr.is_err() { return vr; }
+        var child = env.clone();
+        child.insert(expr.text, vr.unwrap());
+        return eval_expr(&expr.args[1], &child);
+    }
+    if expr.kind == "call" {
+        var expected: i64 = -1;
+        if expr.text == "abs" { expected = 1; }
+        else if expr.text == "min" || expr.text == "max" || expr.text == "pow" { expected = 2; }
+        else if expr.text == "clamp" { expected = 3; }
+        if expected < 0 { return Result::Err(String::from("unknown_function")); }
+        if expr.args.len() != expected { return Result::Err(String::from("arity_mismatch")); }
+
+        var vals: Vec<f64> = Vec::new();
+        for i in 0..expr.args.len() {
+            val ar = eval_expr(&expr.args[i], env);
+            if ar.is_err() { return ar; }
+            vals.push(ar.unwrap());
+        }
+
+        var out: f64 = 0.0;
+        if expr.text == "abs" { out = math::abs(vals[0]); }
+        else if expr.text == "min" { out = if vals[0] < vals[1] { vals[0] } else { vals[1] }; }
+        else if expr.text == "max" { out = if vals[0] > vals[1] { vals[0] } else { vals[1] }; }
+        else if expr.text == "pow" { out = math::pow(vals[0], vals[1]); }
+        else {
+            val lo = if vals[0] > vals[1] { vals[0] } else { vals[1] };
+            out = if lo < vals[2] { lo } else { vals[2] };
+        }
+        if !math::is_finite(out) { return Result::Err(String::from("division_by_zero")); }
+        return Result::Ok(out);
+    }
+    return Result::Err(String::from("syntax_error"));
+}
+
+pub fn evaluate_line(line: str) -> String !{} {
+    var st = ParseState { tokens: tokenize(line), pos: 0 };
+    val parsed = parse_expr(&mut st);
+    if parsed.is_err() {
+        val tag = parsed.unwrap_err();
+        return f"error {tag}";
+    }
+    if st.pos != st.tokens.len() {
+        return String::from("error syntax_error");
+    }
+    val expr = parsed.unwrap();
+    val env: HashMap<String, f64> = HashMap::new();
+    val res = eval_expr(&expr, &env);
+    if res.is_err() {
+        val tag = res.unwrap_err();
+        return f"error {tag}";
+    }
+    val v = res.unwrap();
+    val normalized = if math::abs(v) < 1e-12 { 0.0 } else { v };
+    val formatted = fmt::float_fixed(normalized, 6);
+    return f"ok {formatted}";
+}

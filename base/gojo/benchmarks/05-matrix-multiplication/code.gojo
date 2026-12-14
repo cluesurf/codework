@@ -1,0 +1,43 @@
+struct MatrixSummary {
+    trace: float
+    sum: float
+    c0: float
+    cm: float
+    cl: float
+}
+
+fn multiplyMatrices(size: int, left: List<float>, right: List<float>) -> List<float> {
+    var out = List<float>.filled(size * size, 0.0)
+    for i in 0..size {
+        let rowA = i * size
+        let rowC = i * size
+        for k in 0..size {
+            let aik = left[rowA + k]
+            let rowB = k * size
+            for j in 0..size {
+                out[rowC + j] += aik * right[rowB + j]
+            }
+        }
+    }
+    return out
+}
+
+fn summarizeMatrix(size: int, mat: List<float>) -> MatrixSummary {
+    var trace = 0.0
+    var total = 0.0
+    for i in 0..size {
+        trace += mat[i * size + i]
+        let row = i * size
+        for j in 0..size {
+            total += mat[row + j]
+        }
+    }
+    let mid = size / 2
+    return MatrixSummary{
+        trace: trace,
+        sum: total,
+        c0: mat[0],
+        cm: mat[mid * size + mid],
+        cl: mat[(size - 1) * size + (size - 1)],
+    }
+}

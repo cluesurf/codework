@@ -1,0 +1,37 @@
+namespace Bench.ImageProcessingMain
+using Pop.Fs
+using Pop.Process
+using Image = Bench.ImageProcessing
+
+function main()
+    local args = Process.args()
+    if Array.length(args) < 5 then
+        print("usage: image-processing <input_ppm> <output_pgm> <out_width> <out_height> [workers]")
+        Process.exit(1)
+    end
+
+    local inPath = args[1]
+    local outPath = args[2]
+    local outW = Int.parse(args[3]) ?? 0
+    local outH = Int.parse(args[4]) ?? 0
+
+    match Fs.readBytes(inPath)
+    when Result.Ok(raw) then
+        match Image.processImage(raw, outW, outH)
+        when Result.Ok(result) then
+            match Fs.writeBytes(outPath, result.pgmBytes)
+            when Result.Ok(_) then
+                print(`dimensions {result.width}x{result.height} min {result.minByte} max {result.maxByte} mean {Float.formatFixed(result.mean, 4)} sum {result.sum}`)
+            when Result.Err(err) then
+                print(`error: {err}`)
+                Process.exit(1)
+            end
+        when Result.Err(err) then
+            print(`error: {err}`)
+            Process.exit(1)
+        end
+    when Result.Err(err) then
+        print(`error: {err}`)
+        Process.exit(1)
+    end
+end

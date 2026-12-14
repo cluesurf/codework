@@ -1,0 +1,27 @@
+# Rul dense row-major f64 matrix multiplication kernel (05-matrix-multiplication)
+# Arena 0: matrix A (N*N f64), Arena 1: matrix B (N*N f64), Arena 2: matrix C (N*N f64)
+cap 0x0
+
+arena 0 len=65536 lane=f64x8 mut=false align=64 ver=1
+arena 1 len=65536 lane=f64x8 mut=false align=64 ver=1
+arena 2 len=65536 lane=f64x8 mut=true  align=64 ver=1
+arena 3 len=5     lane=f64x1 mut=true  align=64 ver=1
+
+node $n0  = ConstI64       i64x1 fg=1 pol=scalar proof=0 tok=pure const=256
+node $n1  = ArenaFillF64   f64x8 fg=1 pol=simd   proof=0 tok=consume(2,1->2) a=2 const=0.0
+node $n2  = MatMulIKJ      f64x8 fg=2 pol=simd   proof=1 tok=consume(2,2->3) a=0 b=1 c=2 dim=$n0
+node $n3  = ArenaInput     f64x8 fg=3 pol=simd   proof=0 tok=read(2,3) a=2 b=0
+node $n4  = ReduceDiagSum  f64x1 fg=3 pol=simd   proof=1 tok=read(2,3) a=2 dim=$n0
+node $n5  = ReduceSum      f64x1 fg=3 pol=simd   proof=0 tok=pure a=$n3 b=0
+node $n6  = DivI64         i64x1 fg=3 pol=scalar proof=0 tok=pure a=$n0 const=2
+node $n7  = ArenaLoadF64   f64x1 fg=3 pol=scalar proof=1 tok=read(2,3) a=2 idx=0
+node $n8  = ArenaLoadDiag  f64x1 fg=3 pol=scalar proof=1 tok=read(2,3) a=2 dim=$n0 idx=$n6
+node $n9  = SubI64         i64x1 fg=3 pol=scalar proof=0 tok=pure a=$n0 const=1
+node $n10 = ArenaLoadDiag  f64x1 fg=3 pol=scalar proof=1 tok=read(2,3) a=2 dim=$n0 idx=$n9
+node $n11 = ArenaStoreF64  f64x1 fg=4 pol=scalar proof=0 tok=consume(3,1->2) a=3 idx=0 val=$n4
+node $n12 = ArenaStoreF64  f64x1 fg=4 pol=scalar proof=0 tok=consume(3,2->3) a=3 idx=1 val=$n5
+node $n13 = ArenaStoreF64  f64x1 fg=4 pol=scalar proof=0 tok=consume(3,3->4) a=3 idx=2 val=$n7
+node $n14 = ArenaStoreF64  f64x1 fg=4 pol=scalar proof=0 tok=consume(3,4->5) a=3 idx=3 val=$n8
+node $n15 = ArenaStoreF64  f64x1 fg=4 pol=scalar proof=0 tok=consume(3,5->6) a=3 idx=4 val=$n10
+node $n16 = AssertContract f64x1 fg=4 pol=scalar proof=0 tok=pure a=$n5 b=0
+output $n16

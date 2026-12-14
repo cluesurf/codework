@@ -1,0 +1,53 @@
+package main
+
+variant Tree {
+    Leaf,
+    Node(Tree, Tree),
+}
+
+func make_tree(depth: Int64) -> Tree {
+    if depth <= 0 {
+        return Tree.Leaf
+    }
+    return Tree.Node(make_tree(depth - 1), make_tree(depth - 1))
+}
+
+func check_tree(tree: Tree) -> Int64 {
+    return match tree {
+        Leaf => 1,
+        Node(left, right) => 1 + check_tree(left) + check_tree(right),
+    }
+}
+
+func run_binary_trees(requested_depth: Int64) -> [String] {
+    let minimum_depth: Int64 = 4
+    let effective_maximum = if requested_depth < minimum_depth + 2: minimum_depth + 2 else: requested_depth
+    let stretch_depth = effective_maximum + 1
+
+    let mut lines: [String] = []
+    let stretch_check = stretch_depth ~> make_tree ~> check_tree
+    lines.push("stretch tree of depth " + stretch_depth.to_string() + "\t check: " + stretch_check.to_string())
+
+    let long_lived_tree = make_tree(effective_maximum)
+
+    let mut depth = minimum_depth
+    while depth <= effective_maximum {
+        let iterations: Int64 = 1 << (effective_maximum - depth + minimum_depth)
+        let mut total: Int64 = 0
+        for _ in 0..iterations {
+            total = total + check_tree(make_tree(depth))
+        }
+        lines.push(
+            iterations.to_string()
+            + "\t trees of depth "
+            + depth.to_string()
+            + "\t check: "
+            + total.to_string()
+        )
+        depth = depth + 2
+    }
+
+    let long_check = check_tree(long_lived_tree)
+    lines.push("long lived tree of depth " + effective_maximum.to_string() + "\t check: " + long_check.to_string())
+    return lines
+}

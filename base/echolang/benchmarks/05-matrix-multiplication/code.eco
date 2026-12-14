@@ -1,0 +1,50 @@
+struct MatrixSummary
+{
+    int64 $size;
+    float64 $trace;
+    float64 $total_sum;
+    float64 $corner_first;
+    float64 $corner_middle;
+    float64 $corner_last;
+}
+
+function multiply_matrices(
+    int64 $size,
+    const array<float64>& $matrix_a,
+    const array<float64>& $matrix_b
+) : MatrixSummary
+{
+    int64 $cell_count = $size * $size;
+    array<float64> $product = array_fill($cell_count, 0.0);
+
+    for (int64 $row = 0; $row < $size; $row += 1) {
+        int64 $row_offset = $row * $size;
+        for (int64 $pivot = 0; $pivot < $size; $pivot += 1) {
+            float64 $factor = $matrix_a[$row_offset + $pivot];
+            int64 $b_offset = $pivot * $size;
+            for (int64 $column = 0; $column < $size; $column += 1) {
+                $product[$row_offset + $column] += $factor * $matrix_b[$b_offset + $column];
+            }
+        }
+    }
+
+    float64 $trace = 0.0;
+    for (int64 $index = 0; $index < $size; $index += 1) {
+        $trace += $product[$index * $size + $index];
+    }
+
+    float64 $total_sum = 0.0;
+    for (int64 $index = 0; $index < $cell_count; $index += 1) {
+        $total_sum += $product[$index];
+    }
+
+    int64 $middle = $size / 2;
+    return MatrixSummary(
+        $size,
+        $trace,
+        $total_sum,
+        $product[0],
+        $product[$middle * $size + $middle],
+        $product[($size - 1) * $size + ($size - 1)]
+    );
+}

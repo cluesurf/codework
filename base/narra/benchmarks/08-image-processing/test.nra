@@ -1,0 +1,42 @@
+import { Fs } from "std/fs"
+import { Float } from "std/float"
+import { processImage } from "./code"
+
+export function run(args: Array<string>): int uses io, fs {
+  if (args.length < 5) {
+    print("usage: image-processing <input_ppm> <output_pgm> <out_width> <out_height> [workers]")
+    return 1
+  }
+
+  const inPath = args[1]
+  const outPath = args[2]
+  const outW = match Int.parse(args[3]) { Some(v) => v, None => 0 }
+  const outH = match Int.parse(args[4]) { Some(v) => v, None => 0 }
+
+  match Fs.readBytes(inPath) {
+    Err(msg) => {
+      print(msg)
+      return 1
+    }
+    Ok(raw) => {
+      match processImage(raw, outW, outH) {
+        Err(msg) => {
+          print(msg)
+          return 1
+        }
+        Ok(result) => {
+          match Fs.writeBytes(outPath, result.pgmBytes) {
+            Err(msg) => {
+              print(msg)
+              return 1
+            }
+            Ok(_) => {
+              print(`dimensions ${result.width}x${result.height} min ${result.minByte} max ${result.maxByte} mean ${Float.formatFixed(result.mean, 4)} sum ${result.sum}`)
+              return 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

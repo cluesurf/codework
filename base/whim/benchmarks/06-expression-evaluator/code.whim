@@ -1,0 +1,333 @@
+use Whim\Dict;
+use Whim\Float;
+use Whim\Math;
+use Whim\Str;
+
+final readonly class NumExpr {
+  public function __construct(public float $value) {}
+}
+
+final readonly class VarExpr {
+  public function __construct(public string $name) {}
+}
+
+final readonly class NegExpr {
+  public function __construct(public mixed $inner) {}
+}
+
+final readonly class BinExpr {
+  public function __construct(
+    public string $op,
+    public mixed $left,
+    public mixed $right,
+  ) {}
+}
+
+final readonly class LetExpr {
+  public function __construct(
+    public string $name,
+    public mixed $value_expr,
+    public mixed $body_expr,
+  ) {}
+}
+
+final readonly class CallExpr {
+  public function __construct(
+    public string $name,
+    public vec<mixed> $args,
+  ) {}
+}
+
+final readonly class EvalErr {
+  public function __construct(public string $tag) {}
+}
+
+function is_ident(string $tok): bool {
+  $n = length!($tok);
+  if ($n == 0) {
+    return false;
+  }
+  $b0 = Str\byte_at($tok, 0);
+  $ok0 = ($b0 >= 65 && $b0 <= 90) || ($b0 >= 97 && $b0 <= 122) || $b0 == 95;
+  if (!$ok0) {
+    return false;
+  }
+  $i = 1;
+  while ($i < $n) {
+    $b = Str\byte_at($tok, $i);
+    $ok = ($b >= 65 && $b <= 90) || ($b >= 97 && $b <= 122) || ($b >= 48 && $b <= 57) || $b == 95;
+    if (!$ok) {
+      return false;
+    }
+    $i++;
+  }
+  return true;
+}
+
+function is_number(string $tok): bool {
+  $n = length!($tok);
+  if ($n == 0) {
+    return false;
+  }
+  $i = 0;
+  if (Str\byte_at($tok, 0) == 45) {
+    if ($n == 1) {
+      return false;
+    }
+    $i = 1;
+  }
+  $before = 0;
+  while ($i < $n && Str\byte_at($tok, $i) >= 48 && Str\byte_at($tok, $i) <= 57) {
+    $before++;
+    $i++;
+  }
+  if ($before == 0) {
+    return false;
+  }
+  if ($i == $n) {
+    return true;
+  }
+  if (Str\byte_at($tok, $i) != 46) {
+    return false;
+  }
+  $i++;
+  $after = 0;
+  while ($i < $n && Str\byte_at($tok, $i) >= 48 && Str\byte_at($tok, $i) <= 57) {
+    $after++;
+    $i++;
+  }
+  return $after > 0 && $i == $n;
+}
+
+function tokenize(string $line): vec<string> {
+  $tokens = vec[];
+  $n = length!($line);
+  $i = 0;
+  while ($i < $n) {
+    $b = Str\byte_at($line, $i);
+    if ($b == 32 || $b == 9 || $b == 10 || $b == 13) {
+      $i++;
+    } else if ($b == 40) {
+      $tokens[] = '(';
+      $i++;
+    } else if ($b == 41) {
+      $tokens[] = ')';
+      $i++;
+    } else {
+      $start = $i;
+      while ($i < $n) {
+        $c = Str\byte_at($line, $i);
+        if ($c == 32 || $c == 9 || $c == 10 || $c == 13 || $c == 40 || $c == 41) {
+          break;
+        }
+        $i++;
+      }
+      $tokens[] = Str\slice($line, $start as uint, ($i - $start) as uint);
+    }
+  }
+  return $tokens;
+}
+
+function parse_expr(vec<string> $tokens, int $pos): (mixed, int) {
+  $total = length!($tokens);
+  if ($pos >= $total) {
+    return (new EvalErr('syntax_error'), $pos);
+  }
+  $tok = $tokens[$pos];
+  $pos++;
+  if ($tok == ')') {
+    return (new EvalErr('syntax_error'), $pos);
+  }
+
+  if ($tok != '(') {
+    if (is_number($tok)) {
+      $parsed = Float\parse($tok);
+      if ($parsed is float) {
+        return (new NumExpr($parsed), $pos);
+      }
+      return (new EvalErr('syntax_error'), $pos);
+    }
+    if (is_ident($tok)) {
+      return (new VarExpr($tok), $pos);
+    }
+    return (new EvalErr('syntax_error'), $pos);
+  }
+
+  if ($pos >= $total || $tokens[$pos] == ')') {
+    return (new EvalErr('syntax_error'), $pos);
+  }
+  $head = $tokens[$pos];
+  $pos++;
+
+  if ($head == 'let') {
+    if ($pos >= $total) {
+      return (new EvalErr('syntax_error'), $pos);
+    }
+    $name = $tokens[$pos];
+    $pos++;
+    if (!is_ident($name)) {
+      return (new EvalErr('syntax_error'), $pos);
+    }
+    ($val_expr, $pos) = parse_expr($tokens, $pos);
+    if ($val_expr is EvalErr) {
+      return ($val_expr, $pos);
+    }
+    ($body_expr, $pos) = parse_expr($tokens, $pos);
+    if ($body_expr is EvalErr) {
+      return ($body_expr, $pos);
+    }
+    if ($pos >= $total || $tokens[$pos] != ')') {
+      return (new EvalErr('syntax_error'), $pos);
+    }
+    return (new LetExpr($name, $val_expr, $body_expr), $pos + 1);
+  }
+
+  if ($head == 'call') {
+    if ($pos >= $total) {
+      return (new EvalErr('syntax_error'), $pos);
+    }
+    $name = $tokens[$pos];
+    $pos++;
+    if (!is_ident($name)) {
+      return (new EvalErr('syntax_error'), $pos);
+    }
+    $args = vec[];
+    while ($pos < $total && $tokens[$pos] != ')') {
+      ($arg, $pos) = parse_expr($tokens, $pos);
+      if ($arg is EvalErr) {
+        return ($arg, $pos);
+      }
+      $args[] = $arg;
+    }
+    if ($pos >= $total || $tokens[$pos] != ')') {
+      return (new EvalErr('syntax_error'), $pos);
+    }
+    return (new CallExpr($name, $args), $pos + 1);
+  }
+
+  if ($head == 'neg' || $head == '+' || $head == '-' || $head == '*' || $head == '/') {
+    $args = vec[];
+    while ($pos < $total && $tokens[$pos] != ')') {
+      ($arg, $pos) = parse_expr($tokens, $pos);
+      if ($arg is EvalErr) {
+        return ($arg, $pos);
+      }
+      $args[] = $arg;
+    }
+    if ($pos >= $total || $tokens[$pos] != ')') {
+      return (new EvalErr('syntax_error'), $pos);
+    }
+    $pos++;
+    if ($head == 'neg') {
+      if (length!($args) != 1) {
+        return (new EvalErr('arity_mismatch'), $pos);
+      }
+      return (new NegExpr($args[0]), $pos);
+    }
+    if (length!($args) != 2) {
+      return (new EvalErr('arity_mismatch'), $pos);
+    }
+    return (new BinExpr($head, $args[0], $args[1]), $pos);
+  }
+
+  return (new EvalErr('syntax_error'), $pos);
+}
+
+function eval_expr(mixed $expr, dict<string, float> $env): float|EvalErr {
+  return match ($expr) {
+    $n @ NumExpr => $n->value,
+    $v @ VarExpr => {
+      $found = Dict\get($env, $v->name);
+      $found is float ? $found : new EvalErr('unbound_variable');
+    },
+    $neg @ NegExpr => {
+      $inner = eval_expr($neg->inner, $env);
+      $inner is EvalErr ? $inner : -$inner;
+    },
+    $bin @ BinExpr => {
+      $left = eval_expr($bin->left, $env);
+      if ($left is EvalErr) {
+        return $left;
+      }
+      $right = eval_expr($bin->right, $env);
+      if ($right is EvalErr) {
+        return $right;
+      }
+      $out = match ($bin->op) {
+        '+' => $left + $right,
+        '-' => $left - $right,
+        '*' => $left * $right,
+        '/' => {
+          if ($right == 0.0) {
+            return new EvalErr('division_by_zero');
+          }
+          $left / $right;
+        },
+        $_ => return new EvalErr('syntax_error'),
+      };
+      Float\is_finite($out) ? $out : new EvalErr('division_by_zero');
+    },
+    $let_node @ LetExpr => {
+      $val = eval_expr($let_node->value_expr, $env);
+      if ($val is EvalErr) {
+        return $val;
+      }
+      $child = $env;
+      $child[$let_node->name] = $val;
+      eval_expr($let_node->body_expr, $child);
+    },
+    $call @ CallExpr => {
+      $expected = match ($call->name) {
+        'abs' => 1,
+        'min' => 2,
+        'max' => 2,
+        'pow' => 2,
+        'clamp' => 3,
+        $_ => -1,
+      };
+      if ($expected < 0) {
+        return new EvalErr('unknown_function');
+      }
+      if (length!($call->args) != $expected) {
+        return new EvalErr('arity_mismatch');
+      }
+      $vals = vec[];
+      foreach ($call->args as $arg) {
+        $ev = eval_expr($arg, $env);
+        if ($ev is EvalErr) {
+          return $ev;
+        }
+        $vals[] = $ev;
+      }
+      $out = match ($call->name) {
+        'abs' => Math\abs($vals[0]),
+        'min' => $vals[0] < $vals[1] ? $vals[0] : $vals[1],
+        'max' => $vals[0] > $vals[1] ? $vals[0] : $vals[1],
+        'pow' => Math\pow($vals[0], $vals[1]),
+        $_ => {
+          $lo = $vals[0] > $vals[1] ? $vals[0] : $vals[1];
+          $lo < $vals[2] ? $lo : $vals[2];
+        },
+      };
+      Float\is_finite($out) ? $out : new EvalErr('division_by_zero');
+    },
+    $_ => new EvalErr('syntax_error'),
+  };
+}
+
+function evaluate_line(string $line): string {
+  $tokens = tokenize($line);
+  ($expr, $end_pos) = parse_expr($tokens, 0);
+  if ($expr is EvalErr) {
+    return 'error ' . $expr->tag;
+  }
+  if ($end_pos != length!($tokens)) {
+    return 'error syntax_error';
+  }
+  $result = eval_expr($expr, dict[]);
+  if ($result is EvalErr) {
+    return 'error ' . $result->tag;
+  }
+  $normalized = Math\abs($result) < 1e-12 ? 0.0 : $result;
+  return 'ok ' . Float\format($normalized, 6);
+}

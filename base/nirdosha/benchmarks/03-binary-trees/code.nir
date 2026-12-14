@@ -1,0 +1,54 @@
+// 03-binary-trees in Nirdosha (affine box ownership, zero GC)
+
+enum Tree {
+    Leaf,
+    Node(box Tree, box Tree),
+}
+
+fn make_tree(depth: i64) -> box Tree effect(pure) {
+    if depth <= 0 {
+        return box Tree.Leaf()
+    }
+    return box Tree.Node(make_tree(depth - 1), make_tree(depth - 1))
+}
+
+fn check_tree(node: &Tree) -> i64 effect(pure) {
+    match node {
+        Tree.Leaf() => return 1,
+        Tree.Node(left, right) => return 1 + check_tree(left) + check_tree(right),
+    }
+}
+
+fn run_binary_trees(requested_depth: i64) -> Vec(str) effect(pure) {
+    let minimum_depth: i64 = 4
+    let mut effective_maximum: i64 = requested_depth
+    if effective_maximum < minimum_depth + 2 {
+        effective_maximum = minimum_depth + 2
+    }
+    let stretch_depth: i64 = effective_maximum + 1
+
+    let mut lines: Vec(str) = vec_new()
+    let stretch_tree: box Tree = make_tree(stretch_depth)
+    let stretch_check: i64 = check_tree(&stretch_tree)
+    vec_push(lines, format_str("stretch tree of depth {}\t check: {}", stretch_depth, stretch_check))
+
+    let long_lived_tree: box Tree = make_tree(effective_maximum)
+
+    let mut depth: i64 = minimum_depth
+    while depth <= effective_maximum {
+        let iterations: i64 = 1 << (effective_maximum - depth + minimum_depth)
+        let mut total: i64 = 0
+        let mut step: i64 = 0
+        while step < iterations {
+            let current: box Tree = make_tree(depth)
+            total = total + check_tree(&current)
+            step = step + 1
+        }
+        vec_push(lines, format_str("{}\t trees of depth {}\t check: {}", iterations, depth, total))
+        depth = depth + 2
+    }
+
+    let long_check: i64 = check_tree(&long_lived_tree)
+    vec_push(lines, format_str("long lived tree of depth {}\t check: {}", effective_maximum, long_check))
+    return lines
+}

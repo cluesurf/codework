@@ -1,0 +1,66 @@
+# 07-concurrent-tasks in Pyfun (Python ThreadPoolExecutor + urllib via extern)
+
+extern http_fetch_job: str -> float -> Tuple int str = _pyfun_http.fetch_job
+extern map_concurrent: int -> (JobSpec -> JobResult) -> List JobSpec -> List JobResult = _pyfun_pool.map_bounded
+extern pure parse_int: str -> int = builtins.int
+
+type JobSpec = { identifier: str, timeout_milliseconds: int }
+
+type JobOutcome =
+  | OkValue int
+  | HttpError int
+  | TimedOut
+
+type JobResult = { identifier: str, outcome: JobOutcome }
+
+let execute_job base_url job =
+  let url = f"{base_url}/job/{job.identifier}"
+  let timeout_seconds = float job.timeout_milliseconds / 1000.0
+  let (status, body) = http_fetch_job url timeout_seconds
+  let outcome =
+    if status == 0:
+      TimedOut
+    else:
+      if status == 200:
+        OkValue (parse_int (String.trim body))
+      else:
+        HttpError status
+  JobResult { identifier = job.identifier, outcome = outcome }
+
+let pure sort_results results =
+  let mut ordered = List.copy results
+  let mut outer = 1
+  while outer < List.len ordered:
+    let current = ordered[outer]
+    let mut inner = outer - 1
+    while inner >= 0 && ordered[inner].identifier > current.identifier:
+      ordered[inner + 1] <- ordered[inner]
+      inner <- inner - 1
+    ordered[inner + 1] <- current
+    outer <- outer + 1
+  ordered
+
+let run_concurrent_jobs base_url jobs concurrency =
+  let worker_count =
+    if concurrency < 1: 1
+    else:
+      if concurrency > List.len jobs: List.len jobs
+      else: concurrency
+  let results = map_concurrent worker_count (execute_job base_url) jobs |> sort_results
+  let mut lines = []
+  let mut completed_count = 0
+  let mut failed_count = 0
+  let mut checksum = 0
+  for item in results:
+    match item.outcome:
+      case OkValue value:
+        completed_count <- completed_count + 1
+        checksum <- checksum + value
+        lines <- List.append lines f"{item.identifier} ok {value}"
+      case HttpError status:
+        failed_count <- failed_count + 1
+        lines <- List.append lines f"{item.identifier} http_error {status}"
+      case TimedOut:
+        failed_count <- failed_count + 1
+        lines <- List.append lines f"{item.identifier} timeout"
+  List.append lines f"completed {completed_count} failed {failed_count} checksum {checksum}"

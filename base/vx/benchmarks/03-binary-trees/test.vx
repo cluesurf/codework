@@ -1,0 +1,34 @@
+// CLI harness for 03-binary-trees in Vx.
+import std::env;
+import code;
+
+fn main() -> i32 {
+  let cli_args = env::args();
+  let min_depth: i32 = 4;
+  let requested: i32 = if cli_args.len() > 1 { cli_args[1].parse_i32() } else { 14 };
+  let effective_max: i32 = if requested < min_depth + 2 { min_depth + 2 } else { requested };
+  let stretch_depth: i32 = effective_max + 1;
+
+  let stretch_check = code::build_and_check(stretch_depth);
+  print("stretch tree of depth ", stretch_depth, "\t check: ", stretch_check);
+
+  let mut long_lived = code::TreeArena { nodes: Vec<code::TreeNode, Memory::CPU_DRAM>::new() };
+  let long_top = code::build_node(&mut long_lived, effective_max);
+
+  let mut depth: i32 = min_depth;
+  while depth <= effective_max {
+    let iterations: i64 = 1 << ((effective_max - depth + min_depth) as u32);
+    let mut total: i64 = 0;
+    let mut i: i64 = 0;
+    while i < iterations {
+      total = total + code::build_and_check(depth);
+      i = i + 1;
+    }
+    print(iterations, "\t trees of depth ", depth, "\t check: ", total);
+    depth = depth + 2;
+  }
+
+  let long_check = code::check_node(&long_lived, long_top);
+  print("long lived tree of depth ", effective_max, "\t check: ", long_check);
+  return 0;
+}

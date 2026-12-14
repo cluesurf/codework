@@ -1,0 +1,32 @@
+use "code.suri".
+
+let args be command line arguments.
+let requested be 14.
+if count of args is greater than 0:
+  let requested be parse integer from (item at 0 of args).
+end.
+
+let min_depth be 4.
+let effective_max be requested.
+if effective_max is less than (min_depth plus 2):
+  let effective_max be min_depth plus 2.
+end.
+let stretch_depth be effective_max plus 1.
+
+let stretch_tree be invoke make_tree to stretch_depth.
+let stretch_check be invoke check_tree to stretch_tree.
+print concat text "stretch tree of depth ", to text of stretch_depth, "\t check: ", to text of stretch_check.
+
+let long_lived_tree be invoke make_tree to effective_max.
+
+let depth be min_depth.
+while depth is at most effective_max:
+  let shift be effective_max minus depth plus min_depth.
+  let iterations be invoke power_of_two to shift.
+  let total be invoke check_depth with depth and iterations.
+  print concat text to text of iterations, "\t trees of depth ", to text of depth, "\t check: ", to text of total.
+  let depth be depth plus 2.
+end.
+
+let long_check be invoke check_tree to long_lived_tree.
+print concat text "long lived tree of depth ", to text of effective_max, "\t check: ", to text of long_check.

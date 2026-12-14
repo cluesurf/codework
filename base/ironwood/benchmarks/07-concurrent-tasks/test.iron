@@ -1,0 +1,34 @@
+package org.codework.benchmark;
+
+import ironwood.io.FileInputStream;
+import ironwood.io.IOException;
+import ironwood.util.ArrayList;
+
+public class Test {
+
+    public static void main(String[] args) throws IOException {
+        String baseUrl = args[0];
+        String jobsPath = args[1];
+        int concurrency = Integer.parseInt(args[2]);
+
+        FileInputStream stream = new FileInputStream(jobsPath);
+        defer stream.close();
+        String content = new String(stream.readAllBytes());
+        String[] rawLines = content.split("\n");
+
+        ArrayList<Code.JobSpec> jobs = new ArrayList<Code.JobSpec>();
+        for (int index = 0; index < rawLines.length; index++) {
+            String trimmed = rawLines[index].trim();
+            if (trimmed.isEmpty() || trimmed.startsWith("#")) {
+                continue;
+            }
+            String[] parts = trimmed.split("\\s+");
+            jobs.add(new Code.JobSpec(parts[0], Long.parseLong(parts[1])));
+        }
+
+        ArrayList<String> lines = Code.runConcurrentJobs(baseUrl, jobs, concurrency);
+        for (int index = 0; index < lines.size(); index++) {
+            System.out.println(lines.get(index));
+        }
+    }
+}

@@ -1,0 +1,130 @@
+# Channel-isolated bounded-concurrency HTTP worker pool (data-race free by construction)
+
+import "std.result"
+import "std.net"
+import "std.conc"
+
+struct Job {
+    id: str,
+    timeout_ms: int
+}
+
+enum JobOutcome {
+    OkVal(int),
+    HttpError(int),
+    Timeout
+}
+
+struct JobResult {
+    id: str,
+    outcome: JobOutcome
+}
+
+fn parse_jobs(text: str) -> list[Job] {
+    let jobs: list[Job] = []
+    let lines: list[str] = str_lines(text)
+    let mut i: int = 0
+    while i < lines.len() {
+        let line: str = str_trim(lines.get(i).clone())
+        if line.len() > 0 && !str_starts_with(line.clone(), "#") {
+            let parts: list[str] = str_split_whitespace(line)
+            if parts.len() >= 2 {
+                let timeout_ms: int = result_unwrap_or(int_parse(parts.get(1).clone()), 1000)
+                jobs.push(Job { id: parts.get(0).clone(), timeout_ms: timeout_ms })
+            }
+        }
+        i = i + 1
+    }
+    return jobs
+}
+
+fn execute_job(base_url: str, job: Job) -> JobResult uses Net, Clock {
+    let url: str = base_url + "/job/" + job.id.clone()
+    let resp_r: Result[HttpResponse, str] = http_get_timeout(url, job.timeout_ms)
+    if !result_is_ok(resp_r) {
+        return JobResult { id: job.id, outcome: JobOutcome.Timeout }
+    }
+    let resp: HttpResponse = result_unwrap(resp_r)
+    if resp.status == 200 {
+        let parsed: Result[int, str] = int_parse(str_trim(resp.body))
+        if result_is_ok(parsed) {
+            return JobResult { id: job.id, outcome: JobOutcome.OkVal(result_unwrap(parsed)) }
+        }
+        return JobResult { id: job.id, outcome: JobOutcome.Timeout }
+    }
+    return JobResult { id: job.id, outcome: JobOutcome.HttpError(resp.status) }
+}
+
+fn sort_results_by_id(items: list[JobResult]) -> list[JobResult] {
+    let out: list[JobResult] = items
+    let n: int = out.len()
+    let mut i: int = 1
+    while i < n {
+        let cur: JobResult = out.get(i).clone()
+        let mut j: int = i - 1
+        while j >= 0 && str_compare(cur.id.clone(), out.get(j).id.clone()) < 0 {
+            out.set(j + 1, out.get(j).clone())
+            j = j - 1
+        }
+        out.set(j + 1, cur)
+        i = i + 1
+    }
+    return out
+}
+
+fn run_jobs(base_url: str, jobs: list[Job], concurrency: int) -> list[JobResult] uses Net, Clock, Conc {
+    let mut workers: int = concurrency
+    if workers < 1 {
+        workers = 1
+    }
+    if workers > jobs.len() && jobs.len() > 0 {
+        workers = jobs.len()
+    }
+
+    let work_ch: chan[Job] = chan_new(jobs.len() + 1)
+    let done_ch: chan[JobResult] = chan_new(jobs.len() + 1)
+
+    let mut i: int = 0
+    while i < jobs.len() {
+        chan_send(work_ch.clone(), jobs.get(i).clone())
+        i = i + 1
+    }
+    chan_close(work_ch.clone())
+
+    let handles: list[TaskHandle] = []
+    let mut w: int = 0
+    while w < workers {
+        let rx: chan[Job] = work_ch.clone()
+        let tx: chan[JobResult] = done_ch.clone()
+        let url_copy: str = base_url.clone()
+        handles.push(task_spawn(fn() -> void uses Net, Clock, Conc {
+            while true {
+                let next_job: Result[Job, str] = chan_recv(rx.clone())
+                if !result_is_ok(next_job) {
+                    return
+                }
+                let res: JobResult = execute_job(url_copy.clone(), result_unwrap(next_job))
+                chan_send(tx.clone(), res)
+            }
+        }))
+        w = w + 1
+    }
+
+    let mut h: int = 0
+    while h < handles.len() {
+        task_join(handles.get(h).clone())
+        h = h + 1
+    }
+
+    let results: list[JobResult] = []
+    let mut r: int = 0
+    while r < jobs.len() {
+        let item: Result[JobResult, str] = chan_recv(done_ch.clone())
+        if result_is_ok(item) {
+            results.push(result_unwrap(item))
+        }
+        r = r + 1
+    }
+
+    return sort_results_by_id(results)
+}

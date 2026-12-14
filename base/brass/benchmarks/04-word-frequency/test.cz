@@ -1,0 +1,35 @@
+import std.env
+import std.fs.{ read_file }
+import code.{ count_words }
+
+fun main() {
+    let args = env.args()
+    if len(args) < 1 {
+        println("Usage: word-frequency <input_file> [top_n]")
+        return
+    }
+
+    let path = args[0]
+    let top_n: int64 = 10
+    if len(args) > 1 {
+        match args[1].parse_int64() {
+            Ok { value } => top_n = value,
+            Err { error } => {},
+        }
+    }
+
+    match read_file(path) {
+        Ok { value } => {
+            let summary = count_words(value)
+            let limit = if top_n < summary.unique_words { top_n } else { summary.unique_words }
+            let i: int64 = 0
+            while i < limit {
+                let entry = summary.entries[i]
+                println("{entry.word} {entry.count}")
+                i += 1
+            }
+            println("total {summary.total_words} unique {summary.unique_words}")
+        },
+        Err { error } => println("read failed: {error}"),
+    }
+}

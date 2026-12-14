@@ -1,0 +1,48 @@
+// Authored from upstream Tov documentation awaiting maintainer execution verification.
+// Dense square f64 matrix multiplication in cache-friendly i-k-j order.
+
+export type MatrixSummary = {
+  size: int
+  trace: f64
+  sum: f64
+  cornerFirst: f64
+  cornerMid: f64
+  cornerLast: f64
+}
+
+export function multiplyMatrices(size: int, matrixA: Float64Array, matrixB: Float64Array): MatrixSummary {
+  const total: int = size * size
+  const matrixC = new Float64Array(total)
+
+  for (let i: int = 0; i < size; i++) {
+    const rowA: int = i * size
+    const rowC: int = i * size
+    for (let k: int = 0; k < size; k++) {
+      const aIk: f64 = matrixA[rowA + k]!
+      const rowB: int = k * size
+      for (let j: int = 0; j < size; j++) {
+        matrixC[rowC + j] = matrixC[rowC + j]! + aIk * matrixB[rowB + j]!
+      }
+    }
+  }
+
+  let trace: f64 = 0.0
+  for (let i: int = 0; i < size; i++) {
+    trace += matrixC[i * size + i]!
+  }
+
+  let sum: f64 = 0.0
+  for (let idx: int = 0; idx < total; idx++) {
+    sum += matrixC[idx]!
+  }
+
+  const mid: int = Math.floor(size / 2)
+  return {
+    size,
+    trace,
+    sum,
+    cornerFirst: matrixC[0]!,
+    cornerMid: matrixC[mid * size + mid]!,
+    cornerLast: matrixC[(size - 1) * size + (size - 1)]!,
+  }
+}

@@ -1,0 +1,29 @@
+# Rul columnar prime sieve kernel (02-prime-sieve)
+# Pure arena computation: sieve flags in arena 0, prime indices in arena 1
+cap 0x0
+
+arena 0 len=1000001 lane=u8x64 mut=true  align=64 ver=1
+arena 1 len=1000001 lane=i64x8 mut=false align=64 ver=1
+arena 2 len=3       lane=i64x1 mut=true  align=64 ver=1
+
+node $n0  = ConstI64       i64x1  fg=1 pol=scalar proof=0 tok=pure const=1000000
+node $n1  = ConstI64       i64x1  fg=1 pol=scalar proof=0 tok=pure const=2
+node $n2  = CmpLt          maskx1 fg=1 pol=scalar proof=0 tok=pure a=$n0 b=$n1
+node $n3  = ArenaFillU8    u8x64  fg=1 pol=simd   proof=0 tok=consume(0,1->2) a=0 const=1
+node $n4  = ArenaStoreU8   u8x1   fg=1 pol=scalar proof=0 tok=consume(0,2->3) a=0 idx=0 val=0
+node $n5  = ArenaStoreU8   u8x1   fg=1 pol=scalar proof=0 tok=consume(0,3->4) a=0 idx=1 val=0
+node $n6  = SieveMarkLoop  u8x64  fg=1 pol=simd   proof=1 tok=consume(0,4->5) a=0 limit=$n0 start=$n1
+node $n7  = ArenaInput     u8x64  fg=2 pol=simd   proof=0 tok=read(0,5) a=0 b=0
+node $n8  = ArenaInput     i64x8  fg=2 pol=simd   proof=0 tok=read(1,1) a=1 b=0
+node $n9  = ConstU8        u8x1   fg=2 pol=simd   proof=0 tok=pure const=1
+node $n10 = CmpEq          maskx8 fg=2 pol=simd   proof=0 tok=pure a=$n7 b=$n9
+node $n11 = SelectZero     i64x8  fg=2 pol=simd   proof=0 tok=pure a=$n10 b=$n8
+node $n12 = ReduceCount    i64x1  fg=2 pol=simd   proof=0 tok=pure a=$n10 b=0
+node $n13 = ReduceMax      i64x1  fg=2 pol=simd   proof=0 tok=pure a=$n11 b=0
+node $n14 = ReduceSum      i64x1  fg=2 pol=simd   proof=0 tok=pure a=$n11 b=0
+node $n15 = SelectZero     i64x1  fg=3 pol=scalar proof=0 tok=pure a=$n2 b=$n12
+node $n16 = ArenaStoreI64  i64x1  fg=3 pol=scalar proof=0 tok=consume(2,1->2) a=2 idx=0 val=$n12
+node $n17 = ArenaStoreI64  i64x1  fg=3 pol=scalar proof=0 tok=consume(2,2->3) a=2 idx=1 val=$n13
+node $n18 = ArenaStoreI64  i64x1  fg=3 pol=scalar proof=0 tok=consume(2,3->4) a=2 idx=2 val=$n14
+node $n19 = AssertContract i64x1  fg=3 pol=scalar proof=0 tok=pure a=$n14 b=$n13
+output $n19

@@ -1,0 +1,19 @@
+module main
+
+import code::{count_words}
+
+args = Program.args
+if args.size < 1
+  puts "Usage: test.iyi <input_file> [top_n]"
+  exit 1
+end
+
+input_path = args[0]
+top_n = args.size >= 2 ? args[1].to_i32 : 10
+raw = File.read(input_path).to_slice
+
+top, total_words, unique_words = count_words(raw, top_n)
+top.each do |entry|
+  puts "#{entry.word} #{entry.count}"
+end
+puts "total #{total_words} unique #{unique_words}"

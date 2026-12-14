@@ -1,0 +1,13 @@
+import Code
+
+extern argv: List str = sys.argv
+extern pure parse_int: str -> int = builtins.int
+
+let limit =
+  if List.len argv > 1:
+    parse_int argv[1]
+  else:
+    1000000
+
+let result = Code.sieve_primes limit
+print f"{result.count} {result.last_prime} {result.total_sum}"

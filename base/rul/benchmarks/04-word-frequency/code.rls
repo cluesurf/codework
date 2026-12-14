@@ -1,0 +1,19 @@
+# Rul columnar ASCII word frequency kernel (04-word-frequency)
+# Arena 0: raw input bytes; Arena 1: normalized lowercase bytes; Arena 2/3: hash table keys & counts
+cap 0x0
+
+arena 0 len=1048576 lane=u8x64  mut=false align=64 ver=1
+arena 1 len=1048576 lane=u8x64  mut=true  align=64 ver=1
+arena 2 len=131072  lane=i64x8  mut=true  align=64 ver=1
+arena 3 len=131072  lane=i64x8  mut=true  align=64 ver=1
+
+node $n0  = ArenaInput      u8x64  fg=1 pol=simd   proof=0 tok=read(0,1) a=0 b=0
+node $n1  = AsciiAlphaMask  maskx64 fg=1 pol=simd  proof=0 tok=pure a=$n0 b=0
+node $n2  = AsciiToLower    u8x64  fg=1 pol=simd   proof=0 tok=consume(1,1->2) a=$n0 mask=$n1
+node $n3  = WordSpanHash    i64x8  fg=2 pol=simd   proof=1 tok=consume(2,1->2) a=1 mask=$n1
+node $n4  = HashTableCount  i64x8  fg=2 pol=scalar proof=2 tok=consume(3,1->2) keys=2 counts=3
+node $n5  = SortEntriesDesc i64x8  fg=3 pol=simd   proof=2 tok=consume(3,2->3) keys=2 counts=3 tie=ascii_asc
+node $n6  = ReduceSum       i64x1  fg=3 pol=simd   proof=0 tok=read(3,3) a=3 b=0
+node $n7  = ReduceNonZero   i64x1  fg=3 pol=simd   proof=0 tok=read(3,3) a=3 b=0
+node $n8  = AssertContract  i64x1  fg=3 pol=scalar proof=0 tok=pure a=$n6 b=$n7
+output $n8

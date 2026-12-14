@@ -1,0 +1,59 @@
+type Job = { id: string, timeoutMs: int }
+type OutcomeOk = { value: int }
+type OutcomeHttpErr = { status: int }
+type OutcomeTimeout = {}
+type Outcome = OutcomeOk | OutcomeHttpErr | OutcomeTimeout
+type JobResult = { id: string, outcome: Outcome }
+
+func executeJob(baseUrl: string, job: Job): JobResult {
+  var done: Channel[Outcome] = Channel.new()
+  var ctx = Context.withTimeout(Time.duration(milliseconds: job.timeoutMs))
+  go {
+    var resp = Http.get("${baseUrl}/job/${job.id}", ctx)
+    if resp is Err {
+      Channel.send(done, OutcomeTimeout{})
+      return
+    }
+    if resp.value.status != 200 {
+      Channel.send(done, OutcomeHttpErr{ status: resp.value.status })
+      return
+    }
+    var parsed = Int.parse(String.trim(resp.value.body))
+    if parsed is Ok {
+      Channel.send(done, OutcomeOk{ value: parsed.value })
+    } else {
+      Channel.send(done, OutcomeTimeout{})
+    }
+  }
+  var outcome: Outcome = OutcomeTimeout{}
+  select {
+    var res = Channel.receive(done) { outcome = res }
+    Time.sleep(Time.duration(milliseconds: job.timeoutMs)) { outcome = OutcomeTimeout{} }
+  }
+  JobResult{ id: job.id, outcome: outcome }
+}
+
+func runJobs(baseUrl: string, jobs: Array[Job], concurrency: int): Array[JobResult] {
+  var limit = if concurrency < 1 { 1 } else { concurrency }
+  var sem: Channel[bool] = Channel.buffered(limit)
+  var lock = RwMutex.new()
+  var results: Array[JobResult] = []
+  var wg = WaitGroup.new()
+
+  for job in jobs {
+    Channel.send(sem, true)
+    WaitGroup.add(wg, 1)
+    var current = job
+    go {
+      defer {
+        _ = Channel.receive(sem)
+        WaitGroup.done(wg)
+      }
+      var res = executeJob(baseUrl, current)
+      RwMutex.withWrite(lock, { Array.push(results, res) })
+    }
+  }
+
+  WaitGroup.wait(wg)
+  Array.sortBy(results, func(a: JobResult, b: JobResult): int { String.compare(a.id, b.id) })
+}

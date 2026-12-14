@@ -1,0 +1,118 @@
+package main
+
+using net (http_get_with_timeout)
+using thread (spawn_worker, join_all, atomic_int_new)
+
+struct JobSpec {
+    identifier: String,
+    timeout_milliseconds: Int64,
+}
+
+variant JobOutcome {
+    OkValue(Int64),
+    HttpError(Int64),
+    TimedOut,
+}
+
+struct JobResult {
+    identifier: String,
+    outcome: JobOutcome,
+}
+
+func execute_job(base_url: String, job: JobSpec) -> JobResult {
+    let target_url = base_url + "/job/" + job.identifier
+    let response = http_get_with_timeout(target_url, job.timeout_milliseconds)
+    return match response {
+        Win(reply) => if reply.status == 200 {
+            JobResult {
+                identifier: job.identifier,
+                outcome: JobOutcome.OkValue(reply.body.trim().parse_int64()),
+            }
+        } else {
+            JobResult {
+                identifier: job.identifier,
+                outcome: JobOutcome.HttpError(reply.status),
+            }
+        },
+        Fail(_) => JobResult {
+            identifier: job.identifier,
+            outcome: JobOutcome.TimedOut,
+        },
+    }
+}
+
+func sort_results(results: [JobResult]) -> [JobResult] {
+    let mut ordered = results.clone()
+    let count = ordered.len()
+    for outer in 1..count {
+        let current = ordered[outer]
+        let mut inner = outer - 1
+        while inner >= 0 && ordered[inner].identifier > current.identifier {
+            ordered[inner + 1] = ordered[inner]
+            inner = inner - 1
+        }
+        ordered[inner + 1] = current
+    }
+    return ordered
+}
+
+func run_concurrent_jobs(base_url: String, jobs: [JobSpec], concurrency: Int64) -> [String] {
+    let job_count = jobs.len()
+    let bounded = if concurrency < 1: 1 else: concurrency
+    let worker_count = if bounded < job_count: bounded else: job_count
+
+    let mut results = Array.filled(
+        job_count,
+        JobResult { identifier: "", outcome: JobOutcome.TimedOut },
+    )
+    let next_index = atomic_int_new(0)
+    let mut handles = []
+
+    for _ in 0..worker_count {
+        let handle = spawn_worker(func() {
+            while true {
+                let index = next_index.fetch_add(1)
+                if index >= job_count {
+                    break
+                }
+                results[index] = execute_job(base_url, jobs[index])
+            }
+        })
+        handles.push(handle)
+    }
+    join_all(handles)
+
+    let ordered = sort_results(results)
+    let mut lines: [String] = []
+    let mut completed_count: Int64 = 0
+    let mut failed_count: Int64 = 0
+    let mut checksum: Int64 = 0
+
+    for item in ordered {
+        match item.outcome {
+            OkValue(value) => {
+                completed_count = completed_count + 1
+                checksum = checksum + value
+                lines.push(item.identifier + " ok " + value.to_string())
+            },
+            HttpError(status) => {
+                failed_count = failed_count + 1
+                lines.push(item.identifier + " http_error " + status.to_string())
+            },
+            TimedOut => {
+                failed_count = failed_count + 1
+                lines.push(item.identifier + " timeout")
+            },
+        }
+    }
+
+    lines.push(
+        "completed "
+        + completed_count.to_string()
+        + " failed "
+        + failed_count.to_string()
+        + " checksum "
+        + checksum.to_string()
+    )
+    return lines
+}

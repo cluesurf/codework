@@ -1,0 +1,25 @@
+pub struct TreeNode:
+    left: TreeNode?
+    right: TreeNode?
+
+pub fn make_tree(depth: i32) -> TreeNode:
+    if depth == 0:
+        return TreeNode { left: null, right: null }
+    return TreeNode {
+        left: make_tree(depth - 1),
+        right: make_tree(depth - 1),
+    }
+
+pub fn check_tree(node: &TreeNode) -> i64:
+    match (&node.left, &node.right):
+        (left?, right?) => 1 + check_tree(left) + check_tree(right)
+        _ => 1
+
+pub fn run_depth_iterations(depth: i32, iterations: i32) -> i64:
+    mut total: i64 = 0
+    mut i: i32 = 0
+    while i < iterations:
+        tree := make_tree(depth)
+        total += check_tree(&tree)
+        i += 1
+    return total

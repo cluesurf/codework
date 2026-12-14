@@ -1,0 +1,40 @@
+#include "code.c6"
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(int argc, char **argv)
+{
+    if (argc < 2) {
+        fprintf(stderr, "Usage: expression-evaluator <input_file>\n");
+        return 1;
+    }
+
+    FILE *fp = fopen(argv[1], "r");
+    if (!fp) {
+        fprintf(stderr, "Failed to open input file\n");
+        return 1;
+    }
+    defer fclose(fp);
+
+    char line[65536] = { 0 };
+    while (fgets(line, sizeof(line), fp) != NULL) {
+        const char *p = line;
+        while (*p == ' ' || *p == '\t' || *p == '\r' || *p == '\n') {
+            p++;
+        }
+        if (*p == '\0' || *p == '#') {
+            continue;
+        }
+
+        double val = evaluate_expression_line(p) catch e {
+            printf("error %s\n", e.msg);
+            continue;
+        };
+        if (val == 0.0) {
+            val = 0.0;
+        }
+        printf("ok %.6f\n", val);
+    }
+
+    return 0;
+}

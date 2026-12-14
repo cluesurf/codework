@@ -1,0 +1,153 @@
+struct ImageStats {
+  width: U64,
+  height: U64,
+  minU8: U8,
+  maxU8: U8,
+  mean: F64,
+  sum: U64,
+  pgmBytes: Vec<U8>,
+}
+
+fun isWs(b: U8): Bool = b == 32u8 || b == 9u8 || b == 10u8 || b == 13u8
+
+fun clampIndex(v: I64, lo: I64, hi: I64): U64 {
+  if (v < lo) { lo.toU64() }
+  else if (v > hi) { hi.toU64() }
+  else { v.toU64() }
+}
+
+law clamp_in_bounds(v: I64, lo: I64, hi: I64):
+  lo > hi || (lo < 0i64) || (clampIndex(v, lo, hi) >= lo.toU64() && clampIndex(v, lo, hi) <= hi.toU64())
+  proof by bv
+
+fun readToken(bytes: &Vec<U8>, pos: &mut U64): String {
+  val n = bytes.len()
+  while (*pos < n) {
+    if (bytes[*pos] == 35u8) {
+      while (*pos < n && bytes[*pos] != 10u8) { *pos = *pos + 1u64 }
+    } else if (isWs(bytes[*pos])) {
+      *pos = *pos + 1u64
+    } else {
+      break
+    }
+  }
+  val start = *pos
+  while (*pos < n && !isWs(bytes[*pos]) && bytes[*pos] != 35u8) {
+    *pos = *pos + 1u64
+  }
+  String.fromAsciiSlice(bytes, start, *pos)
+}
+
+export fun processPpm(bytes: &Vec<U8>, outW: U64, outH: U64, workers: U64): ImageStats {
+  var pos: U64 = 0u64
+  val _magic = readToken(bytes, &mut pos)
+  val inW = readToken(bytes, &mut pos).parseU64().expect("ppm width")
+  val inH = readToken(bytes, &mut pos).parseU64().expect("ppm height")
+  val _maxval = readToken(bytes, &mut pos)
+  if (pos < bytes.len() && isWs(bytes[pos])) {
+    pos = pos + 1u64
+  }
+
+  val inPixels = inW * inH
+  var gray = Vec.filled<F64>(inPixels, 0.0)
+  for (i in 0u64 until inPixels) {
+    val r = bytes[pos + i * 3u64].toF64()
+    val g = bytes[pos + i * 3u64 + 1u64].toF64()
+    val b = bytes[pos + i * 3u64 + 2u64].toF64()
+    gray[i] = 0.299 * r + 0.587 * g + 0.114 * b
+  }
+
+  val outPixels = outW * outH
+  var resized = Vec.filled<F64>(outPixels, 0.0)
+  for (dy in 0u64 until outH) {
+    val sy = if (outH > 1u64) { dy.toF64() * (inH - 1u64).toF64() / (outH - 1u64).toF64() } else { 0.0 }
+    val y0 = sy.floor().toU64()
+    val y1 = if (y0 + 1u64 < inH) { y0 + 1u64 } else { inH - 1u64 }
+    val fy = sy - y0.toF64()
+    for (dx in 0u64 until outW) {
+      val sx = if (outW > 1u64) { dx.toF64() * (inW - 1u64).toF64() / (outW - 1u64).toF64() } else { 0.0 }
+      val x0 = sx.floor().toU64()
+      val x1 = if (x0 + 1u64 < inW) { x0 + 1u64 } else { inW - 1u64 }
+      val fx = sx - x0.toF64()
+
+      val v00 = gray[y0 * inW + x0]
+      val v10 = gray[y0 * inW + x1]
+      val v01 = gray[y1 * inW + x0]
+      val v11 = gray[y1 * inW + x1]
+      val top = v00 * (1.0 - fx) + v10 * fx
+      val bot = v01 * (1.0 - fx) + v11 * fx
+      resized[dy * outW + dx] = top * (1.0 - fy) + bot * fy
+    }
+  }
+
+  val weights: Array<F64, 5> = [1.0, 4.0, 6.0, 4.0, 1.0]
+  var blurred = Vec.filled<F64>(outPixels, 0.0)
+  val hiY = (outH - 1u64).toI64()
+  val hiX = (outW - 1u64).toI64()
+
+  for (y in 0u64 until outH) {
+    for (x in 0u64 until outW) {
+      var acc: F64 = 0.0
+      var ky: I64 = -2i64
+      while (ky <= 2i64) {
+        val sy = clampIndex(y.toI64() + ky, 0i64, hiY)
+        val wy = weights[(ky + 2i64).toU64()]
+        var kx: I64 = -2i64
+        while (kx <= 2i64) {
+          val sx = clampIndex(x.toI64() + kx, 0i64, hiX)
+          acc = acc + resized[sy * outW + sx] * (wy * weights[(kx + 2i64).toU64()])
+          kx = kx + 1i64
+        }
+        ky = ky + 1i64
+      }
+      blurred[y * outW + x] = acc / 256.0
+    }
+  }
+
+  var sobel = Vec.filled<F64>(outPixels, 0.0)
+  var minV: F64 = 1.0e300
+  var maxV: F64 = -1.0e300
+  for (y in 0u64 until outH) {
+    val ym = clampIndex(y.toI64() - 1i64, 0i64, hiY)
+    val yp = clampIndex(y.toI64() + 1i64, 0i64, hiY)
+    for (x in 0u64 until outW) {
+      val xm = clampIndex(x.toI64() - 1i64, 0i64, hiX)
+      val xp = clampIndex(x.toI64() + 1i64, 0i64, hiX)
+      val tl = blurred[ym * outW + xm]
+      val tc = blurred[ym * outW + x]
+      val tr = blurred[ym * outW + xp]
+      val ml = blurred[y * outW + xm]
+      val mr = blurred[y * outW + xp]
+      val bl = blurred[yp * outW + xm]
+      val bc = blurred[yp * outW + x]
+      val br = blurred[yp * outW + xp]
+
+      val gx = -tl + tr - 2.0 * ml + 2.0 * mr - bl + br
+      val gy = -tl - 2.0 * tc - tr + bl + 2.0 * bc + br
+      val mag = (gx * gx + gy * gy).sqrt()
+      sobel[y * outW + x] = mag
+      if (mag < minV) { minV = mag }
+      if (mag > maxV) { maxV = mag }
+    }
+  }
+
+  var pgm = "P5\n${outW} ${outH}\n255\n".asBytes().clone()
+  val span = maxV - minV
+  var minU8: U8 = 255u8
+  var maxU8: U8 = 0u8
+  var sum: U64 = 0u64
+
+  for (idx in 0u64 until outPixels) {
+    val px: U8 = if (span < 1.0e-12) {
+      0u8
+    } else {
+      clampIndex(((sobel[idx] - minV) * 255.0 / span + 0.5).floor().toI64(), 0i64, 255i64).toU8()
+    }
+    pgm.push(px)
+    if (px < minU8) { minU8 = px }
+    if (px > maxU8) { maxU8 = px }
+    sum = sum + px.toU64()
+  }
+
+  ImageStats(outW, outH, minU8, maxU8, sum.toF64() / outPixels.toF64(), sum, pgm)
+}

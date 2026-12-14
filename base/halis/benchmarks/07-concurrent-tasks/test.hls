@@ -1,0 +1,48 @@
+import "std.fs"
+import "std.result"
+import "std.sanitize"
+import "./code"
+
+fn main() -> int uses IO, Args, Fs, Net, Clock, Conc {
+    let argv: list[tainted[str]] = tainted_args()
+    if argv.len() < 4 {
+        println("Usage: concurrent-tasks <base_url> <jobs_file> <concurrency>")
+        return 1
+    }
+
+    let base_url: str = sanitize_url(argv.get(1))
+    let jobs_path: str = sanitize_path(argv.get(2))
+    let concurrency: int = result_unwrap_or(int_parse(sanitize_alnum(argv.get(3))), 1)
+
+    let jobs_text: str = result_unwrap(fs_read_text(jobs_path))
+    let jobs: list[Job] = parse_jobs(jobs_text)
+    let results: list[JobResult] = run_jobs(base_url, jobs, concurrency)
+
+    let mut ok_count: int = 0
+    let mut fail_count: int = 0
+    let mut checksum: int = 0
+    let mut i: int = 0
+
+    while i < results.len() {
+        let res: JobResult = results.get(i).clone()
+        match res.outcome {
+            OkVal(v) => {
+                println(res.id + " ok " + v.to_str())
+                ok_count = ok_count + 1
+                checksum = checksum + v
+            },
+            HttpError(code) => {
+                println(res.id + " http_error " + code.to_str())
+                fail_count = fail_count + 1
+            },
+            Timeout => {
+                println(res.id + " timeout")
+                fail_count = fail_count + 1
+            }
+        }
+        i = i + 1
+    }
+
+    println("completed " + ok_count.to_str() + " failed " + fail_count.to_str() + " checksum " + checksum.to_str())
+    return 0
+}

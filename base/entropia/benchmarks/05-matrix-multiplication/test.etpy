@@ -1,0 +1,100 @@
+// BOF harness for 05-matrix-multiplication in Entropia.
+use bof;
+use_c "stdlib/win32/fileapi.h";
+use code;
+
+fn skip_ws(buf: u8*, len: u64, pos: u64) -> u64 {
+    var i: u64 = pos;
+    while i < len && (buf[i] == 32 || buf[i] == 9 || buf[i] == 10 || buf[i] == 13) {
+        i = i + 1;
+    }
+    ret i;
+}
+
+fn parse_next_u64(buf: u8*, len: u64, pos: u64*) -> u64 {
+    var i: u64 = skip_ws(buf, len, *pos);
+    var value: u64 = 0;
+    while i < len && buf[i] >= 48 && buf[i] <= 57 {
+        value = value * 10 + (u64)(buf[i] - 48);
+        i = i + 1;
+    }
+    *pos = i;
+    ret value;
+}
+
+fn parse_next_f64(buf: u8*, len: u64, pos: u64*) -> f64 {
+    var i: u64 = skip_ws(buf, len, *pos);
+    var sign: f64 = 1.0;
+    if i < len && buf[i] == 45 {
+        sign = -1.0;
+        i = i + 1;
+    }
+    var val: f64 = 0.0;
+    while i < len && buf[i] >= 48 && buf[i] <= 57 {
+        val = val * 10.0 + (f64)(buf[i] - 48);
+        i = i + 1;
+    }
+    if i < len && buf[i] == 46 {
+        i = i + 1;
+        var scale: f64 = 0.1;
+        while i < len && buf[i] >= 48 && buf[i] <= 57 {
+            val = val + (f64)(buf[i] - 48) * scale;
+            scale = scale * 0.1;
+            i = i + 1;
+        }
+    }
+    *pos = i;
+    ret sign * val;
+}
+
+fn go(args: char*, len: int) -> void {
+    var parser: datap;
+    BeaconDataParse(&parser, args, len);
+    var path: char* = BeaconDataExtract(&parser, 0);
+
+    var handle: void* = (void*)Kernel32.CreateFileA(
+        path, GENERIC_READ, FILE_SHARE_READ, (void*)0, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, (void*)0);
+    if (u64)handle == 0xFFFFFFFFFFFFFFFF {
+        ret;
+    }
+    var file_size: u32 = Kernel32.GetFileSize(handle, (u32*)0);
+    var raw: u8* = (u8*)Kernel32.VirtualAlloc(
+        (void*)0, (u64)file_size + 1, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
+    var read_len: u32 = 0;
+    Kernel32.ReadFile(handle, (void*)raw, file_size, &read_len, (void*)0);
+    Kernel32.CloseHandle(handle);
+
+    var cursor: u64 = 0;
+    var size: u64 = parse_next_u64(raw, (u64)read_len, &cursor);
+    var count: u64 = size * size;
+
+    var matrix_a: f64* = (f64*)Kernel32.VirtualAlloc(
+        (void*)0, count * 8, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
+    var matrix_b: f64* = (f64*)Kernel32.VirtualAlloc(
+        (void*)0, count * 8, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
+
+    var idx: u64 = 0;
+    while idx < count {
+        matrix_a[idx] = parse_next_f64(raw, (u64)read_len, &cursor);
+        idx = idx + 1;
+    }
+    idx = 0;
+    while idx < count {
+        matrix_b[idx] = parse_next_f64(raw, (u64)read_len, &cursor);
+        idx = idx + 1;
+    }
+
+    var result: MatrixSummary = multiply_matrices(size, matrix_a, matrix_b);
+    BeaconPrintf(CALLBACK_OUTPUT, str.format("size {u}\n", result.size));
+    BeaconPrintf(CALLBACK_OUTPUT, str.format("trace {f:.6}\n", result.trace));
+    BeaconPrintf(CALLBACK_OUTPUT, str.format("sum {f:.6}\n", result.sum));
+    BeaconPrintf(CALLBACK_OUTPUT, str.format("corners {f:.6} {f:.6} {f:.6}\n",
+                                             result.corner_first,
+                                             result.corner_mid,
+                                             result.corner_last));
+
+    Kernel32.VirtualFree((void*)matrix_a, 0, MEM_RELEASE);
+    Kernel32.VirtualFree((void*)matrix_b, 0, MEM_RELEASE);
+    Kernel32.VirtualFree((void*)raw, 0, MEM_RELEASE);
+    ret;
+}

@@ -1,0 +1,24 @@
+import std.env
+import std.fs.{ read_bytes, write_bytes }
+import std.fmt.{ format_float }
+import code.{ process_ppm }
+
+fun main() {
+    let args = env.args()
+    if len(args) < 4 {
+        println("Usage: image-processing <input_ppm> <output_pgm> <out_w> <out_h> [workers]")
+        return
+    }
+
+    let input_path = args[0]
+    let output_path = args[1]
+    let out_w = args[2].parse_int64()!
+    let out_h = args[3].parse_int64()!
+    let workers: int64 = if len(args) > 4 { args[4].parse_int64()! } else { 1 }
+
+    let raw = read_bytes(input_path)!
+    let stats = process_ppm(raw, out_w, out_h, workers)!
+    write_bytes(output_path, stats.pgm_bytes)!
+
+    println("dimensions {stats.width}x{stats.height} min {stats.min_u8} max {stats.max_u8} mean {format_float(stats.mean, 4)} sum {stats.sum}")
+}

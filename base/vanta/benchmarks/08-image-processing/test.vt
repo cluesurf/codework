@@ -1,0 +1,14 @@
+import "./code.vt"
+
+let input_path = args[0]
+let output_path = args[1]
+let output_width = int(args[2])
+let output_height = int(args[3])
+
+let raw = fs.read_bytes(input_path)
+let result = process_image(&raw, output_width, output_height)
+fs.write_bytes(output_path, &result.pgm_bytes)
+
+print(
+    "dimensions ${output_width}x${output_height} min ${result.minimum_byte} max ${result.maximum_byte} mean ${format_fixed(result.mean, 4)} sum ${result.pixel_sum}"
+)

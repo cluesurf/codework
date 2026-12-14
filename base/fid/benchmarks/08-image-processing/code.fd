@@ -1,0 +1,162 @@
+use std::math with {};
+
+pub struct HeaderInfo {
+    pub width: i64,
+    pub height: i64,
+    pub offset: i64,
+}
+
+pub struct ImageResult {
+    pub pixels: Vec<u8>,
+    pub min_byte: i64,
+    pub max_byte: i64,
+    pub mean: f64,
+    pub sum: i64,
+}
+
+fn clamp_i64(v: i64, lo: i64, hi: i64) -> i64 !{} {
+    if v < lo { return lo; }
+    if v > hi { return hi; }
+    return v;
+}
+
+fn parse_p6_header(buf: &Vec<u8>) -> Result<HeaderInfo, String> !{} {
+    var i: i64 = 0;
+    var tokens: Vec<String> = Vec::new();
+    while tokens.len() < 4 && i < buf.len() {
+        while i < buf.len() && (buf[i] == 32 || buf[i] == 9 || buf[i] == 10 || buf[i] == 13) {
+            i += 1;
+        }
+        if i < buf.len() && buf[i] == 35 {
+            while i < buf.len() && buf[i] != 10 { i += 1; }
+            continue;
+        }
+        val start = i;
+        while i < buf.len() && buf[i] != 32 && buf[i] != 9 && buf[i] != 10 && buf[i] != 13 && buf[i] != 35 {
+            i += 1;
+        }
+        if i > start {
+            tokens.push(String::from_utf8_slice(buf, start, i));
+        }
+    }
+    if tokens.len() < 4 || tokens[0] != "P6" {
+        return Result::Err(String::from("Invalid P6 header"));
+    }
+    val w = tokens[1].parse_i64().unwrap();
+    val h = tokens[2].parse_i64().unwrap();
+    val mv = tokens[3].parse_i64().unwrap();
+    if mv != 255 {
+        return Result::Err(String::from("Expected maxval 255"));
+    }
+    return Result::Ok(HeaderInfo { width: w, height: h, offset: i + 1 });
+}
+
+pub fn process_image(raw: &Vec<u8>, out_w: i64, out_h: i64) -> Result<ImageResult, String> !{} {
+    val hdr_r = parse_p6_header(raw);
+    if hdr_r.is_err() { return Result::Err(hdr_r.unwrap_err()); }
+    val hdr = hdr_r.unwrap();
+    val in_w = hdr.width;
+    val in_h = hdr.height;
+    val in_pixels = in_w * in_h;
+
+    var gray: Vec<f64> = Vec::with_capacity(in_pixels);
+    var p = hdr.offset;
+    for _ in 0..in_pixels {
+        val g = 0.299 * (raw[p] as f64) + 0.587 * (raw[p + 1] as f64) + 0.114 * (raw[p + 2] as f64);
+        gray.push(g);
+        p += 3;
+    }
+
+    val out_pixels = out_w * out_h;
+    var resized: Vec<f64> = Vec::with_capacity(out_pixels);
+    for dy in 0..out_h {
+        val sy = if out_h > 1 { ((dy * (in_h - 1)) as f64) / ((out_h - 1) as f64) } else { 0.0 };
+        val y0 = math::floor(sy) as i64;
+        val y1 = if y0 + 1 < in_h { y0 + 1 } else { in_h - 1 };
+        val fy = sy - (y0 as f64);
+        for dx in 0..out_w {
+            val sx = if out_w > 1 { ((dx * (in_w - 1)) as f64) / ((out_w - 1) as f64) } else { 0.0 };
+            val x0 = math::floor(sx) as i64;
+            val x1 = if x0 + 1 < in_w { x0 + 1 } else { in_w - 1 };
+            val fx = sx - (x0 as f64);
+            val v = (1.0 - fx) * (1.0 - fy) * gray[y0 * in_w + x0]
+                + fx * (1.0 - fy) * gray[y0 * in_w + x1]
+                + (1.0 - fx) * fy * gray[y1 * in_w + x0]
+                + fx * fy * gray[y1 * in_w + x1];
+            resized.push(v);
+        }
+    }
+
+    val weights: [f64; 5] = [1.0, 4.0, 6.0, 4.0, 1.0];
+    var blurred: Vec<f64> = Vec::with_capacity(out_pixels);
+    for y in 0..out_h {
+        for x in 0..out_w {
+            var acc: f64 = 0.0;
+            for ky in 0..5 {
+                val sy_row = clamp_i64(y + ky - 2, 0, out_h - 1) * out_w;
+                val wy = weights[ky];
+                for kx in 0..5 {
+                    val sx_col = clamp_i64(x + kx - 2, 0, out_w - 1);
+                    acc += resized[sy_row + sx_col] * wy * weights[kx];
+                }
+            }
+            blurred.push(acc / 256.0);
+        }
+    }
+
+    var edges: Vec<f64> = Vec::with_capacity(out_pixels);
+    var min_v: f64 = 1.0e308;
+    var max_v: f64 = -1.0e308;
+    for y in 0..out_h {
+        val ym1 = clamp_i64(y - 1, 0, out_h - 1) * out_w;
+        val y0 = y * out_w;
+        val yp1 = clamp_i64(y + 1, 0, out_h - 1) * out_w;
+        for x in 0..out_w {
+            val xl = clamp_i64(x - 1, 0, out_w - 1);
+            val xr = clamp_i64(x + 1, 0, out_w - 1);
+            val tl = blurred[ym1 + xl];
+            val tc = blurred[ym1 + x];
+            val tr = blurred[ym1 + xr];
+            val ml = blurred[y0 + xl];
+            val mr = blurred[y0 + xr];
+            val bl = blurred[yp1 + xl];
+            val bc = blurred[yp1 + x];
+            val br = blurred[yp1 + xr];
+            val gx = -tl + tr - 2.0 * ml + 2.0 * mr - bl + br;
+            val gy = -tl - 2.0 * tc - tr + bl + 2.0 * bc + br;
+            val mag = math::sqrt(gx * gx + gy * gy);
+            edges.push(mag);
+            if mag < min_v { min_v = mag; }
+            if mag > max_v { max_v = mag; }
+        }
+    }
+
+    var pixels: Vec<u8> = Vec::with_capacity(out_pixels);
+    val span = max_v - min_v;
+    var min_b: i64 = 255;
+    var max_b: i64 = 0;
+    var sum: i64 = 0;
+
+    if span < 1.0e-12 {
+        min_b = 0;
+        max_b = 0;
+        for _ in 0..out_pixels { pixels.push(0); }
+    } else {
+        val scale = 255.0 / span;
+        for i in 0..out_pixels {
+            val v = clamp_i64(math::floor((edges[i] - min_v) * scale + 0.5) as i64, 0, 255);
+            pixels.push(v as u8);
+            if v < min_b { min_b = v; }
+            if v > max_b { max_b = v; }
+            sum += v;
+        }
+    }
+
+    return Result::Ok(ImageResult {
+        pixels: pixels,
+        min_byte: min_b,
+        max_byte: max_b,
+        mean: (sum as f64) / (out_pixels as f64),
+        sum: sum,
+    });
+}

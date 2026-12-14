@@ -1,0 +1,26 @@
+use Whim\Env;
+use Whim\File;
+use Whim\Int;
+
+require './code.whim';
+
+$args = Env\arguments();
+assert!(length!($args) >= 1);
+
+$input_path = $args[0];
+$top_n = 10;
+if (length!($args) >= 2) {
+  $parsed = Int\parse($args[1]);
+  if ($parsed is int) {
+    $top_n = $parsed;
+  }
+}
+
+$content = File\read($input_path);
+($top, $total_words, $unique_words) = count_words($content, $top_n);
+
+foreach ($top as $entry) {
+  ($word, $count) = $entry;
+  write_line!($word . ' ' . $count);
+}
+write_line!('total ' . $total_words . ' unique ' . $unique_words);

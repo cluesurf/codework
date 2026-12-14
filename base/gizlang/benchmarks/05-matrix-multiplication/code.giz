@@ -1,0 +1,43 @@
+export interface MatrixSummary {
+    size: i64;
+    trace: f64;
+    sum: f64;
+    c00: f64;
+    cmid: f64;
+    clast: f64;
+}
+
+export function multiplyMatrices(n: i64, a: Vec<f64>, b: Vec<f64>): MatrixSummary {
+    let c: Vec<f64> = Vec.filled(n * n, 0.0);
+
+    for (let i: i64 = 0; i < n; i += 1) {
+        const rowA = i * n;
+        for (let k: i64 = 0; k < n; k += 1) {
+            const aik = a[rowA + k];
+            const rowB = k * n;
+            for (let j: i64 = 0; j < n; j += 1) {
+                c[rowA + j] += aik * b[rowB + j];
+            }
+        }
+    }
+
+    let trace: f64 = 0.0;
+    for (let d: i64 = 0; d < n; d += 1) {
+        trace += c[d * n + d];
+    }
+
+    let sum: f64 = 0.0;
+    for (let idx: i64 = 0; idx < n * n; idx += 1) {
+        sum += c[idx];
+    }
+
+    const mid: i64 = n / 2;
+    return {
+        size: n,
+        trace,
+        sum,
+        c00: c[0],
+        cmid: c[mid * n + mid],
+        clast: c[(n - 1) * n + (n - 1)],
+    };
+}

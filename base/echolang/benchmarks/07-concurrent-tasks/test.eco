@@ -1,0 +1,27 @@
+use "code.eco";
+
+array<string> $arguments = cli_args();
+string $base_url = $arguments[1];
+string $jobs_path = $arguments[2];
+int64 $concurrency = parse_int64($arguments[3]);
+
+string $content = guard read_file_text($jobs_path) else ($error) {
+    echo "error {$error}";
+    return;
+};
+
+array<JobSpec> $jobs = [];
+array<string> $raw_lines = $content->lines();
+for (int64 $index = 0; $index < $raw_lines->len(); $index += 1) {
+    string $trimmed = $raw_lines[$index]->trim();
+    if ($trimmed->empty() || $trimmed->starts_with('#')) {
+        continue;
+    }
+    array<string> $parts = split_whitespace($trimmed);
+    $jobs->push(JobSpec($parts[0], parse_int64($parts[1])));
+}
+
+array<string> $output = run_concurrent_jobs($base_url, $jobs, $concurrency);
+for (int64 $index = 0; $index < $output->len(); $index += 1) {
+    echo $output[$index];
+}

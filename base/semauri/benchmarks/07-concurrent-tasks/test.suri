@@ -1,0 +1,45 @@
+# Run with --allow file_read --allow network
+use "code.suri".
+
+let args be command line arguments.
+assert count of args is at least 3.
+let base_url be item at 0 of args.
+let jobs_path be item at 1 of args.
+let concurrency be parse integer from (item at 2 of args).
+
+let content be read text from file jobs_path.
+let jobs be empty list.
+
+for each raw_line in split lines of content:
+  let trimmed be trim whitespace of raw_line.
+  if (count of trimmed is greater than 0) and (starts with trimmed prefix "#" is equal to false):
+    let parts be split whitespace of trimmed.
+    if count of parts is at least 2:
+      let job be record with id as (item at 0 of parts), timeout_ms as (parse integer from (item at 1 of parts)).
+      let jobs be append job to jobs.
+    end.
+  end.
+end.
+
+let results be invoke run_jobs with base_url and jobs and concurrency.
+let completed be 0.
+let failed be 0.
+let checksum be 0.
+
+for each item in results:
+  if item.status is equal to "ok":
+    print concat text item.id, " ok ", to text of item.value.
+    let completed be completed plus 1.
+    let checksum be checksum plus item.value.
+  otherwise:
+    if item.status is equal to "http_error":
+      print concat text item.id, " http_error ", to text of item.code.
+      let failed be failed plus 1.
+    otherwise:
+      print concat text item.id, " timeout".
+      let failed be failed plus 1.
+    end.
+  end.
+end.
+
+print concat text "completed ", to text of completed, " failed ", to text of failed, " checksum ", to text of checksum.

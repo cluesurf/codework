@@ -1,0 +1,55 @@
+#include <stdint.h>
+#include <stdlib.h>
+
+struct TreeNode {
+    TreeNode *left;
+    TreeNode *right;
+};
+
+TreeNode *make_tree(int depth)
+{
+    TreeNode *node = (TreeNode *)malloc(sizeof(TreeNode));
+    if (!node) {
+        return NULL;
+    }
+    if (depth == 0) {
+        node->left = NULL;
+        node->right = NULL;
+        return node;
+    }
+    node->left = make_tree(depth - 1);
+    node->right = make_tree(depth - 1);
+    return node;
+}
+
+int64_t check_tree(const TreeNode *node)
+{
+    if (!node) {
+        return 0;
+    }
+    if (!node->left) {
+        return 1;
+    }
+    return 1 + check_tree(node->left) + check_tree(node->right);
+}
+
+void free_tree(TreeNode *node)
+{
+    if (!node) {
+        return;
+    }
+    free_tree(node->left);
+    free_tree(node->right);
+    free(node);
+}
+
+int64_t run_depth_iterations(int depth, int iterations)
+{
+    int64_t total = 0;
+    for (int i = 0; i < iterations; i++) {
+        TreeNode *tree = make_tree(depth);
+        defer free_tree(tree);
+        total += check_tree(tree);
+    }
+    return total;
+}

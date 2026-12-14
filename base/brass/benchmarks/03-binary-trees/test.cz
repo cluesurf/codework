@@ -1,0 +1,34 @@
+import std.env
+import code.{ make_tree, run_depth_iterations }
+
+fun main() {
+    let args = env.args()
+    let max_depth: int32 = 14
+    if len(args) > 0 {
+        match args[0].parse_int32() {
+            Ok { value } => max_depth = value,
+            Err { error } => {},
+        }
+    }
+
+    const min_depth: int32 = 4
+    let effective_max = if min_depth + 2 > max_depth { min_depth + 2 } else { max_depth }
+    let stretch_depth = effective_max + 1
+
+    let stretch_tree = make_tree(stretch_depth)
+    let stretch_check = stretch_tree.check()
+    println("stretch tree of depth {stretch_depth}\t check: {stretch_check}")
+
+    let long_lived_tree = make_tree(effective_max)
+
+    let depth = min_depth
+    while depth <= effective_max {
+        let iterations: int32 = 1 << (effective_max - depth + min_depth)
+        let total = run_depth_iterations(depth, iterations)
+        println("{iterations}\t trees of depth {depth}\t check: {total}")
+        depth += 2
+    }
+
+    let long_check = long_lived_tree.check()
+    println("long lived tree of depth {effective_max}\t check: {long_check}")
+}

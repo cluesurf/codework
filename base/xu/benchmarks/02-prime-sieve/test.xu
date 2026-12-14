@@ -1,0 +1,20 @@
+@main
+#os
+#strconv
+#./code
+
+fn main() int {
+    args := os.args()
+    $limit := 1000000
+    if args.len > 1 {
+        limit = strconv.parse_i64(args[1]) >>> (err) {
+            limit = 1000000
+        }
+    }
+    res := code.sieve_primes(limit)
+    c := res.count
+    lp := res.last_prime
+    s := res.sum
+    println("${c} ${lp} ${s}")
+    << 0
+}

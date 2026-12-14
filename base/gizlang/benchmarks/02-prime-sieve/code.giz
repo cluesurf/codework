@@ -1,0 +1,40 @@
+export interface SieveResult {
+    count: i64;
+    lastPrime: i64;
+    sum: i64;
+}
+
+export function sievePrimes(limit: i64): SieveResult {
+    if (limit < 2) {
+        return { count: 0, lastPrime: 0, sum: 0 };
+    }
+
+    let isPrime: Vec<u8> = Vec.filled(limit + 1, 1);
+    isPrime[0] = 0;
+    isPrime[1] = 0;
+
+    let p: i64 = 2;
+    while (p * p <= limit) {
+        if (isPrime[p] !== 0) {
+            let m: i64 = p * p;
+            while (m <= limit) {
+                isPrime[m] = 0;
+                m += p;
+            }
+        }
+        p += 1;
+    }
+
+    let count: i64 = 0;
+    let lastPrime: i64 = 0;
+    let sum: i64 = 0;
+    for (let n: i64 = 2; n <= limit; n += 1) {
+        if (isPrime[n] !== 0) {
+            count += 1;
+            lastPrime = n;
+            sum += n;
+        }
+    }
+
+    return { count, lastPrime, sum };
+}

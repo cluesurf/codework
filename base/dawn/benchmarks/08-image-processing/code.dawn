@@ -1,0 +1,126 @@
+use std/array
+use std/bytes
+use std/int
+use std/math
+use std/string
+
+pub type ImageOutput =
+  | ImageOutput(pixels: Bytes, minByte: Int, maxByte: Int, mean: Float, sum: Int)
+
+fn clampInt(v: Int, lo: Int, hi: Int) -> Int =
+  if v < lo { lo } else if v > hi { hi } else { v }
+
+fn isSpace(b: Byte) -> Bool = b == 32 || b == 9 || b == 10 || b == 13
+
+fn skipSpaces(buf: Bytes, i: Int, n: Int) -> Int =
+  if i < n && isSpace(bytes.get(buf, i)) { skipSpaces(buf, i + 1, n) } else { i }
+
+fn skipLine(buf: Bytes, i: Int, n: Int) -> Int =
+  if i < n && bytes.get(buf, i) != 10 { skipLine(buf, i + 1, n) } else { i }
+
+fn readTokenEnd(buf: Bytes, i: Int, n: Int) -> Int =
+  if i < n && !isSpace(bytes.get(buf, i)) && bytes.get(buf, i) != 35 {
+    readTokenEnd(buf, i + 1, n)
+  } else {
+    i
+  }
+
+fn readHeaderTokens(buf: Bytes, i: Int, n: Int, tokens: List[String]) -> (List[String], Int) =
+  if list.length(tokens) >= 4 || i >= n {
+    (list.reverse(tokens), i + 1)
+  } else {
+    let pos = skipSpaces(buf, i, n)
+    if pos < n && bytes.get(buf, pos) == 35 {
+      readHeaderTokens(buf, skipLine(buf, pos, n), n, tokens)
+    } else {
+      let end = readTokenEnd(buf, pos, n)
+      let tok = bytes.slice(buf, pos, end) |> string.fromUtf8Lossy
+      readHeaderTokens(buf, end, n, [tok, ..tokens])
+    }
+  }
+
+pub fn processImage(raw: Bytes, outW: Int, outH: Int) -> ImageOutput = {
+  let (tokens, offset) = readHeaderTokens(raw, 0, bytes.length(raw), [])
+  let inW = int.parse(list.getOr(tokens, 1, "1")) |> option.unwrapOr(1)
+  let inH = int.parse(list.getOr(tokens, 2, "1")) |> option.unwrapOr(1)
+  let inPixels = inW * inH
+
+  let gray = array.tabulate(inPixels, i => {
+    let p = offset + i * 3
+    0.299 * int.toFloat(bytes.get(raw, p)) +
+    0.587 * int.toFloat(bytes.get(raw, p + 1)) +
+    0.114 * int.toFloat(bytes.get(raw, p + 2))
+  })
+
+  let outPixels = outW * outH
+  let resized = array.tabulate(outPixels, idx => {
+    let dy = idx / outW
+    let dx = idx % outW
+    let sx = if outW > 1 { int.toFloat(dx * (inW - 1)) / int.toFloat(outW - 1) } else { 0.0 }
+    let sy = if outH > 1 { int.toFloat(dy * (inH - 1)) / int.toFloat(outH - 1) } else { 0.0 }
+    let x0 = math.floorToInt(sx)
+    let y0 = math.floorToInt(sy)
+    let x1 = if x0 + 1 < inW { x0 + 1 } else { inW - 1 }
+    let y1 = if y0 + 1 < inH { y0 + 1 } else { inH - 1 }
+    let fx = sx - int.toFloat(x0)
+    let fy = sy - int.toFloat(y0)
+    (1.0 - fx) * (1.0 - fy) * array.get(gray, y0 * inW + x0) +
+    fx * (1.0 - fy) * array.get(gray, y0 * inW + x1) +
+    (1.0 - fx) * fy * array.get(gray, y1 * inW + x0) +
+    fx * fy * array.get(gray, y1 * inW + x1)
+  })
+
+  let w = [1.0, 4.0, 6.0, 4.0, 1.0] |> array.fromList
+  let blurred = array.tabulate(outPixels, idx => {
+    let y = idx / outW
+    let x = idx % outW
+    let kernelSum = list.range(-2, 3) |> list.fold(0.0, (accY, ky) => {
+      let syRow = clampInt(y + ky, 0, outH - 1) * outW
+      let wy = array.get(w, ky + 2)
+      list.range(-2, 3) |> list.fold(accY, (accX, kx) => {
+        let sxCol = clampInt(x + kx, 0, outW - 1)
+        accX + array.get(resized, syRow + sxCol) * wy * array.get(w, kx + 2)
+      })
+    })
+    kernelSum / 256.0
+  })
+
+  let edges = array.tabulate(outPixels, idx => {
+    let y = idx / outW
+    let x = idx % outW
+    let ym1 = clampInt(y - 1, 0, outH - 1) * outW
+    let y0 = y * outW
+    let yp1 = clampInt(y + 1, 0, outH - 1) * outW
+    let xl = clampInt(x - 1, 0, outW - 1)
+    let xr = clampInt(x + 1, 0, outW - 1)
+    let tl = array.get(blurred, ym1 + xl)
+    let tc = array.get(blurred, ym1 + x)
+    let tr = array.get(blurred, ym1 + xr)
+    let ml = array.get(blurred, y0 + xl)
+    let mr = array.get(blurred, y0 + xr)
+    let bl = array.get(blurred, yp1 + xl)
+    let bc = array.get(blurred, yp1 + x)
+    let br = array.get(blurred, yp1 + xr)
+    let gx = -tl + tr - 2.0 * ml + 2.0 * mr - bl + br
+    let gy = -tl - 2.0 * tc - tr + bl + 2.0 * bc + br
+    math.sqrt(gx * gx + gy * gy)
+  })
+
+  let (minV, maxV) = array.fold(edges, (1.0e308, -1.0e308), (acc, v) =>
+    match acc { (lo, hi) -> (if v < lo { v } else { lo }, if v > hi { v } else { hi }) }
+  )
+  let span = maxV - minV
+  let outBuf = bytes.make(outPixels, 0)
+
+  if span < 1.0e-12 {
+    ImageOutput(outBuf, 0, 0, 0.0, 0)
+  } else {
+    let scale = 255.0 / span
+    let (minB, maxB, sum) = list.range(0, outPixels) |> list.fold((255, 0, 0), (acc, i) => {
+      let v = clampInt(math.floorToInt((array.get(edges, i) - minV) * scale + 0.5), 0, 255)
+      bytes.set(outBuf, i, v)
+      match acc { (lo, hi, s) -> (if v < lo { v } else { lo }, if v > hi { v } else { hi }, s + v) }
+    })
+    ImageOutput(outBuf, minB, maxB, int.toFloat(sum) / int.toFloat(outPixels), sum)
+  }
+}

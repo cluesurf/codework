@@ -1,0 +1,19 @@
+package main
+
+using os (args)
+using code (sieve_primes)
+
+func format_result(result: SieveResult) -> String {
+    return result.count.to_string()
+        + " "
+        + result.last_prime.to_string()
+        + " "
+        + result.total_sum.to_string()
+}
+
+func main() {
+    let arguments = args()
+    let limit = if arguments.len() > 1: arguments[1].parse_int64() else: 1000000
+    let output = limit ~> sieve_primes ~> format_result
+    println(output)
+}

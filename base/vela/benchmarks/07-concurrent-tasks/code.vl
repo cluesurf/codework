@@ -1,0 +1,37 @@
+from concurrent.futures import ThreadPoolExecutor
+import urllib.error
+import urllib.parse
+import urllib.request
+
+
+def run_job(base_url: str, job_id: str, timeout_ms: int) -> tuple[str, str, int]:
+    if timeout_ms <= 0:
+        return (job_id, "timeout", 0)
+    url = base_url + "/job/" + urllib.parse.quote(job_id, safe="")
+    timeout_sec = timeout_ms / 1000.0
+    try:
+        with urllib.request.urlopen(url, timeout=timeout_sec) as resp:
+            status = resp.status
+            body = resp.read().decode("utf-8").strip()
+            if status != 200:
+                return (job_id, "http_error", status)
+            return (job_id, "ok", int(body))
+    except urllib.error.HTTPError as err:
+        return (job_id, "http_error", err.code)
+    except Exception:
+        return (job_id, "timeout", 0)
+
+
+def run_all_jobs(
+    base_url: str, jobs: list[tuple[str, int]], concurrency: int
+) -> list[tuple[str, str, int]]:
+    if not jobs:
+        return []
+    workers = max(1, min(concurrency, len(jobs)))
+    results: list[tuple[str, str, int]] = []
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        futures = [pool.submit(run_job, base_url, jid, ms) for jid, ms in jobs]
+        for fut in futures:
+            results.append(fut.result())
+    results.sort(key=lambda item: item[0])
+    return results

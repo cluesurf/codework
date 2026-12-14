@@ -1,0 +1,76 @@
+enum ProcessPhase {
+  Idle,
+  Waiting,
+  Critical,
+}
+
+enum LockOwner {
+  Nobody,
+  First,
+  Second,
+}
+
+struct ProtocolState {
+  processOne: ProcessPhase,
+  processTwo: ProcessPhase,
+  lockOwner: LockOwner,
+}
+
+enum Action {
+  RequestOne,
+  EnterOne,
+  LeaveOne,
+  RequestTwo,
+  EnterTwo,
+  LeaveTwo,
+}
+
+export fun initialState(): ProtocolState =
+  ProtocolState(ProcessPhase.Idle, ProcessPhase.Idle, LockOwner.Nobody)
+
+export fun safetyInvariant(s: &ProtocolState): Bool =
+  (s.processOne != ProcessPhase.Critical || s.lockOwner == LockOwner.First) &&
+  (s.processTwo != ProcessPhase.Critical || s.lockOwner == LockOwner.Second)
+
+export fun mutualExclusion(s: &ProtocolState): Bool =
+  !(s.processOne == ProcessPhase.Critical && s.processTwo == ProcessPhase.Critical)
+
+export fun stepAction(s: ProtocolState, action: Action): ProtocolState =
+  when (action) {
+    is Action.RequestOne ->
+      if (s.processOne == ProcessPhase.Idle) {
+        ProtocolState(ProcessPhase.Waiting, s.processTwo, s.lockOwner)
+      } else { s }
+    is Action.EnterOne ->
+      if (s.processOne == ProcessPhase.Waiting && s.lockOwner == LockOwner.Nobody) {
+        ProtocolState(ProcessPhase.Critical, s.processTwo, LockOwner.First)
+      } else { s }
+    is Action.LeaveOne ->
+      if (s.processOne == ProcessPhase.Critical && s.lockOwner == LockOwner.First) {
+        ProtocolState(ProcessPhase.Idle, s.processTwo, LockOwner.Nobody)
+      } else { s }
+    is Action.RequestTwo ->
+      if (s.processTwo == ProcessPhase.Idle) {
+        ProtocolState(s.processOne, ProcessPhase.Waiting, s.lockOwner)
+      } else { s }
+    is Action.EnterTwo ->
+      if (s.processTwo == ProcessPhase.Waiting && s.lockOwner == LockOwner.Nobody) {
+        ProtocolState(s.processOne, ProcessPhase.Critical, LockOwner.Second)
+      } else { s }
+    is Action.LeaveTwo ->
+      if (s.processTwo == ProcessPhase.Critical && s.lockOwner == LockOwner.Second) {
+        ProtocolState(s.processOne, ProcessPhase.Idle, LockOwner.Nobody)
+      } else { s }
+  }
+
+law initial_satisfies_invariant():
+  safetyInvariant(&initialState())
+  proof by simp
+
+law invariant_implies_mutex(s: ProtocolState):
+  !safetyInvariant(&s) || mutualExclusion(&s)
+  proof by decide
+
+law step_preserves_invariant(s: ProtocolState, action: Action):
+  !safetyInvariant(&s) || safetyInvariant(&stepAction(s, action))
+  proof by decide

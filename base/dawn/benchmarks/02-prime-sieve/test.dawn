@@ -1,0 +1,15 @@
+use std/env
+use std/int
+use code
+
+pub fn main() -> Unit !io = {
+  let args = env.args()
+  let limit = match args {
+    [arg, ..] -> int.parse(arg) |> option.unwrapOr(1000000)
+    [] -> 1000000
+  }
+  match code.sievePrimes(limit) {
+    SieveSummary(count, lastPrime, sum) ->
+      println("${count} ${lastPrime} ${sum}")
+  }
+}

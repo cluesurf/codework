@@ -1,0 +1,48 @@
+## Heap-allocated binary tree node.
+enum TreeNode {
+  Leaf
+  Branch(left: TreeNode, right: TreeNode)
+}
+
+## Allocate a complete binary tree of the requested depth.
+fn make_tree(depth: Int) -> TreeNode {
+  if depth == 0 {
+    Leaf
+  } else {
+    Branch(left: make_tree(depth - 1), right: make_tree(depth - 1))
+  }
+}
+
+## Return the node count of a binary tree.
+fn check_tree(node: TreeNode) -> Int {
+  node match {
+    Leaf                 -> 1
+    Branch(left:, right:) -> 1 + check_tree(left) + check_tree(right)
+  }
+}
+
+fn pow2(exp: Int, acc: Int) -> Int {
+  if exp <= 0 {
+    acc
+  } else {
+    pow2(exp - 1, acc * 2)
+  }
+}
+
+fn run_depth_loop(depth: Int, remaining: Int, acc: Int) -> Int {
+  if remaining <= 0 {
+    acc
+  } else {
+    run_depth_loop(depth, remaining - 1, acc + check_tree(make_tree(depth)))
+  }
+}
+
+## Allocate and check `iterations` fresh binary trees of `depth`.
+fn run_depth_iterations(depth: Int, iterations: Int) -> Int {
+  run_depth_loop(depth, iterations, 0)
+}
+
+@test
+fn check_depth_three() {
+  assert check_tree(make_tree(3)) == 15
+}

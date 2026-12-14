@@ -1,0 +1,52 @@
+-- CLI harness for 07-concurrent-tasks in Prism.
+import Os
+import Fs
+import Array
+import List
+import String
+import Code
+
+fn parse_jobs(lines : List(String), acc : List(JobRequest)) : List(JobRequest) =
+  match lines of
+    [] => List.reverse(acc)
+    raw :: rest =>
+      let line = String.trim(raw)
+      if String.length(line) == 0 || String.starts_with(line, "#") then
+        parse_jobs(rest, acc)
+      else
+        let parts = String.split_whitespace(line)
+        if Array.length(parts) >= 2 then
+          let job = Job(Array.get(parts, 0), parse_int_or(Array.get(parts, 1), 1000))
+          parse_jobs(rest, job :: acc)
+        else
+          parse_jobs(rest, acc)
+
+fn report_outcomes(items : List(JobOutcome), completed : Int, failed : Int, checksum : I64) : Unit =
+  match items of
+    [] =>
+      println("completed {completed} failed {failed} checksum {checksum}")
+    Outcome(job_id, status) :: rest =>
+      match status of
+        JobOk(val) =>
+          println("{job_id} ok {val}")
+          report_outcomes(rest, completed + 1, failed, checksum + val)
+        JobHttpError(code) =>
+          println("{job_id} http_error {code}")
+          report_outcomes(rest, completed, failed + 1, checksum)
+        JobTimeout =>
+          println("{job_id} timeout")
+          report_outcomes(rest, completed, failed + 1, checksum)
+
+fn main() =
+  let cli_args = Os.args()
+  if Array.length(cli_args) < 4 then
+    println("Usage: program <base_url> <jobs_file> <concurrency>")
+    Os.exit(1)
+  else
+    let base_url = String.trim_end(Array.get(cli_args, 1), "/")
+    let jobs_text = Fs.read_to_string(Array.get(cli_args, 2))
+    let raw_conc = parse_int_or(Array.get(cli_args, 3), 4)
+    let concurrency = if raw_conc < 1 then 1 else raw_conc
+    let jobs = parse_jobs(String.lines(jobs_text), [])
+    let results = Code.run_jobs(base_url, jobs, concurrency)
+    report_outcomes(results, 0, 0, 0)

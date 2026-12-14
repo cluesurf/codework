@@ -1,0 +1,46 @@
+// ASCII word frequency counting and deterministic sorting in J++.
+
+fn is_ascii_letter(b) {
+    (b >= 65 && b <= 90) || (b >= 97 && b <= 122)
+}
+
+fn to_ascii_lower(b) {
+    if b >= 65 && b <= 90 { b + 32 } else { b }
+}
+
+fn record_word(counts, buf, total) {
+    if len(buf) == 0 {
+        {counts: counts, total: total}
+    } else {
+        let word = ascii_from_bytes(buf);
+        let prev = if has(counts, word) { counts[word] } else { 0 };
+        {counts: map_set(counts, word, prev + 1), total: total + 1}
+    }
+}
+
+fn scan_bytes(bytes, idx, buf, counts, total) {
+    if idx >= len(bytes) {
+        record_word(counts, buf, total)
+    } else {
+        let b = bytes[idx];
+        if is_ascii_letter(b) {
+            scan_bytes(bytes, idx + 1, append(buf, to_ascii_lower(b)), counts, total)
+        } else {
+            let flushed = record_word(counts, buf, total);
+            scan_bytes(bytes, idx + 1, [], flushed.counts, flushed.total)
+        }
+    }
+}
+
+fn count_words(bytes) {
+    let scanned = scan_bytes(bytes, 0, [], {}, 0);
+    let pairs = map(map_entries(scanned.counts), fn(e) { {word: e.key, count: e.value} });
+    let sorted = sort_by(pairs, fn(a, b) {
+        if a.count != b.count {
+            if b.count > a.count { 1 } else { -1 }
+        } else {
+            compare_ascii(a.word, b.word)
+        }
+    });
+    {entries: sorted, total_words: scanned.total, unique_words: len(sorted)}
+}

@@ -1,0 +1,17 @@
+import "./code.vt"
+
+let content = fs.read_text(args[0])
+let tokens = content.split_whitespace()
+let size = int(tokens[0])
+let cell_count = size * size
+
+let matrix_a = [float(tokens[1 + i]) for i in 0..cell_count]
+let matrix_b = [float(tokens[1 + cell_count + i]) for i in 0..cell_count]
+let summary = multiply_matrices(size, &matrix_a, &matrix_b)
+
+print("size ${summary.size}")
+print("trace ${format_fixed(summary.trace, 6)}")
+print("sum ${format_fixed(summary.total_sum, 6)}")
+print(
+    "corners ${format_fixed(summary.corner_first, 6)} ${format_fixed(summary.corner_middle, 6)} ${format_fixed(summary.corner_last, 6)}"
+)

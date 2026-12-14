@@ -1,0 +1,108 @@
+package main
+
+struct WordCount {
+    word: String,
+    count: Int64,
+}
+
+struct FrequencySummary {
+    entries: [WordCount],
+    total_words: Int64,
+    unique_words: Int64,
+}
+
+func is_ascii_letter(byte_value: Int64) -> Bool {
+    return (byte_value >= 65 && byte_value <= 90) || (byte_value >= 97 && byte_value <= 122)
+}
+
+func to_ascii_lower(byte_value: Int64) -> Int64 {
+    return if byte_value >= 65 && byte_value <= 90: byte_value + 32 else: byte_value
+}
+
+func compare_entries(left: WordCount, right: WordCount) -> Int64 {
+    if left.count > right.count {
+        return -1
+    }
+    if left.count < right.count {
+        return 1
+    }
+    if left.word < right.word {
+        return -1
+    }
+    if left.word > right.word {
+        return 1
+    }
+    return 0
+}
+
+func sort_entries(entries: [WordCount]) -> [WordCount] {
+    let count = entries.len()
+    if count <= 1 {
+        return entries
+    }
+    let middle = count / 2
+    let left = sort_entries(entries[0..middle])
+    let right = sort_entries(entries[middle..count])
+    let mut merged: [WordCount] = []
+    let mut left_index = 0
+    let mut right_index = 0
+    while left_index < left.len() && right_index < right.len() {
+        if compare_entries(left[left_index], right[right_index]) <= 0 {
+            merged.push(left[left_index])
+            left_index = left_index + 1
+        } else {
+            merged.push(right[right_index])
+            right_index = right_index + 1
+        }
+    }
+    while left_index < left.len() {
+        merged.push(left[left_index])
+        left_index = left_index + 1
+    }
+    while right_index < right.len() {
+        merged.push(right[right_index])
+        right_index = right_index + 1
+    }
+    return merged
+}
+
+func count_word_frequencies(content: [Byte], top_count: Int64) -> FrequencySummary {
+    let mut table = Map.new()
+    let mut buffer: [Byte] = []
+    let mut total_words: Int64 = 0
+
+    for byte_value in content {
+        let code = byte_value.to_int64()
+        if is_ascii_letter(code) {
+            buffer.push(to_ascii_lower(code).to_byte())
+        } else if buffer.len() > 0 {
+            let word = String.from_bytes(buffer)
+            let previous = table.get_or(word, 0)
+            table.set(word, previous + 1)
+            total_words = total_words + 1
+            buffer = []
+        }
+    }
+
+    if buffer.len() > 0 {
+        let word = String.from_bytes(buffer)
+        let previous = table.get_or(word, 0)
+        table.set(word, previous + 1)
+        total_words = total_words + 1
+    }
+
+    let mut entries: [WordCount] = []
+    for key in table.keys() {
+        entries.push(WordCount { word: key, count: table.get_or(key, 0) })
+    }
+
+    let sorted = sort_entries(entries)
+    let limit = if top_count < sorted.len(): top_count else: sorted.len()
+    let selected = if limit > 0: sorted[0..limit] else: []
+
+    return FrequencySummary {
+        entries: selected,
+        total_words: total_words,
+        unique_words: sorted.len(),
+    }
+}

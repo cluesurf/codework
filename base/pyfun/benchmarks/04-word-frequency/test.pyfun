@@ -1,0 +1,18 @@
+import Code
+
+extern argv: List str = sys.argv
+extern pure parse_int: str -> int = builtins.int
+extern read_file_bytes: str -> List int = pathlib.Path.read_bytes
+
+let input_path = argv[1]
+let top_count =
+  if List.len argv > 2:
+    parse_int argv[2]
+  else:
+    10
+
+let raw_bytes = read_file_bytes input_path
+let summary = Code.count_word_frequencies raw_bytes top_count
+for entry in summary.entries:
+  print f"{entry.word} {entry.count}"
+print f"total {summary.total_words} unique {summary.unique_words}"

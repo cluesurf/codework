@@ -1,0 +1,49 @@
+import Std.Bytes.{Bytes}
+import Std.Map.{Map}
+
+type WordEntry(word: String, count: Int)
+type WordSummary(entries: List[WordEntry], total_words: Int, unique_words: Int)
+
+fn flush_word(buf: List[Int], counts: Map[String, Int], total: Int) -> (Map[String, Int], Int) {
+  buf match {
+    [] -> (counts, total)
+    _  -> {
+      word = buf |> List.reverse |> Bytes.from_list |> Bytes.to_ascii_string
+      prev = Map.get(counts, word) |> Option.or(0)
+      (Map.insert(counts, word, prev + 1), total + 1)
+    }
+  }
+}
+
+fn scan_bytes(bytes: Bytes, i: Int, len: Int, buf: List[Int], counts: Map[String, Int], total: Int) -> (Map[String, Int], Int) {
+  if i >= len {
+    flush_word(buf, counts, total)
+  } else {
+    b = Bytes.get(bytes, i)
+    if b >= 65 && b <= 90 {
+      scan_bytes(bytes, i + 1, len, [b + 32, ..buf], counts, total)
+    } else if b >= 97 && b <= 122 {
+      scan_bytes(bytes, i + 1, len, [b, ..buf], counts, total)
+    } else {
+      (next_counts, next_total) = flush_word(buf, counts, total)
+      scan_bytes(bytes, i + 1, len, [], next_counts, next_total)
+    }
+  }
+}
+
+fn compare_entries(a: WordEntry, b: WordEntry) -> Ordering {
+  if a.count != b.count {
+    if a.count > b.count { Less } else { Greater }
+  } else {
+    String.compare(a.word, b.word)
+  }
+}
+
+## Count ASCII words in `bytes` and return deterministically sorted frequency summary.
+fn count_words(bytes: Bytes) -> WordSummary {
+  (counts, total) = scan_bytes(bytes, 0, Bytes.length(bytes), [], Map.empty(), 0)
+  entries = Map.entries(counts)
+    |> List.map(|(word, count)| WordEntry(word:, count:))
+    |> List.sort_by(compare_entries)
+  WordSummary(entries:, total_words: total, unique_words: List.length(entries))
+}

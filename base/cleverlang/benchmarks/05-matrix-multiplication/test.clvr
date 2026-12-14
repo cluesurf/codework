@@ -1,0 +1,17 @@
+import code.{parseAndMultiply}
+
+export fun main(io: Io): Unit {
+  val args = io.args()
+  if (args.len() < 2u64) {
+    io.eprintln("Usage: matrix-multiplication <input_file>")
+    return
+  }
+
+  val content = io.fs().readText(&args[1u64]).expect("read matrix file")
+  val summary = parseAndMultiply(&content)
+
+  io.println("size ${summary.size}")
+  io.println("trace ${summary.trace.formatFixed(6u32)}")
+  io.println("sum ${summary.sum.formatFixed(6u32)}")
+  io.println("corners ${summary.cornerFirst.formatFixed(6u32)} ${summary.cornerMid.formatFixed(6u32)} ${summary.cornerLast.formatFixed(6u32)}")
+}

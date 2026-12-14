@@ -1,0 +1,157 @@
+// Authored from upstream Tov documentation awaiting maintainer execution verification.
+// Five-stage P6 PPM to P5 PGM numerical image processing pipeline.
+
+export type ProcessedImage = {
+  pgmBytes: Uint8Array
+  width: int
+  height: int
+  minimumByte: int
+  maximumByte: int
+  mean: f64
+  sum: int
+}
+
+function clampIndex(value: int, low: int, high: int): int {
+  if (value < low) return low
+  if (value > high) return high
+  return value
+}
+
+function parseP6Header(raw: Uint8Array): { width: int, height: int, dataOffset: int } {
+  let i: int = 0
+  const tokens: string[] = []
+  while (tokens.length < 4 && i < raw.length) {
+    while (i < raw.length && (raw[i] === 32 || raw[i] === 9 || raw[i] === 10 || raw[i] === 13)) {
+      i++
+    }
+    if (i < raw.length && raw[i] === 35) {
+      while (i < raw.length && raw[i] !== 10) {
+        i++
+      }
+      continue
+    }
+    let token = ""
+    while (i < raw.length && raw[i] !== 32 && raw[i] !== 9 && raw[i] !== 10 && raw[i] !== 13 && raw[i] !== 35) {
+      token += String.fromCharCode(raw[i]!)
+      i++
+    }
+    if (token.length > 0) {
+      tokens.push(token)
+    }
+  }
+  const width: int = parseInt(tokens[1]!, 10)
+  const height: int = parseInt(tokens[2]!, 10)
+  return { width, height, dataOffset: i + 1 }
+}
+
+export function processImage(raw: Uint8Array, outWidth: int, outHeight: int): ProcessedImage {
+  const header = parseP6Header(raw)
+  const inWidth = header.width
+  const inHeight = header.height
+  const offset = header.dataOffset
+  const inCount: int = inWidth * inHeight
+  const outCount: int = outWidth * outHeight
+
+  const gray = new Float64Array(inCount)
+  for (let i: int = 0; i < inCount; i++) {
+    const p: int = offset + i * 3
+    gray[i] = 0.299 * raw[p]! + 0.587 * raw[p + 1]! + 0.114 * raw[p + 2]!
+  }
+
+  const resized = new Float64Array(outCount)
+  for (let dy: int = 0; dy < outHeight; dy++) {
+    const sy: f64 = outHeight > 1 ? (dy * (inHeight - 1)) / (outHeight - 1) : 0.0
+    const y0: int = Math.floor(sy)
+    const y1: int = clampIndex(y0 + 1, 0, inHeight - 1)
+    const fy: f64 = sy - y0
+    for (let dx: int = 0; dx < outWidth; dx++) {
+      const sx: f64 = outWidth > 1 ? (dx * (inWidth - 1)) / (outWidth - 1) : 0.0
+      const x0: int = Math.floor(sx)
+      const x1: int = clampIndex(x0 + 1, 0, inWidth - 1)
+      const fx: f64 = sx - x0
+      const v00 = gray[y0 * inWidth + x0]!
+      const v10 = gray[y0 * inWidth + x1]!
+      const v01 = gray[y1 * inWidth + x0]!
+      const v11 = gray[y1 * inWidth + x1]!
+      resized[dy * outWidth + dx] =
+        (1.0 - fx) * (1.0 - fy) * v00 +
+        fx * (1.0 - fy) * v10 +
+        (1.0 - fx) * fy * v01 +
+        fx * fy * v11
+    }
+  }
+
+  const weights: f64[] = [1.0, 4.0, 6.0, 4.0, 1.0]
+  const blurred = new Float64Array(outCount)
+  for (let y: int = 0; y < outHeight; y++) {
+    for (let x: int = 0; x < outWidth; x++) {
+      let acc: f64 = 0.0
+      for (let ky: int = -2; ky <= 2; ky++) {
+        const sy = clampIndex(y + ky, 0, outHeight - 1)
+        const wy = weights[ky + 2]!
+        for (let kx: int = -2; kx <= 2; kx++) {
+          const sx = clampIndex(x + kx, 0, outWidth - 1)
+          acc += resized[sy * outWidth + sx]! * wy * weights[kx + 2]!
+        }
+      }
+      blurred[y * outWidth + x] = acc / 256.0
+    }
+  }
+
+  const edges = new Float64Array(outCount)
+  let minimumValue: f64 = Infinity
+  let maximumValue: f64 = -Infinity
+  for (let y: int = 0; y < outHeight; y++) {
+    const ym1 = clampIndex(y - 1, 0, outHeight - 1) * outWidth
+    const y0 = y * outWidth
+    const yp1 = clampIndex(y + 1, 0, outHeight - 1) * outWidth
+    for (let x: int = 0; x < outWidth; x++) {
+      const xm1 = clampIndex(x - 1, 0, outWidth - 1)
+      const xp1 = clampIndex(x + 1, 0, outWidth - 1)
+      const gx =
+        -blurred[ym1 + xm1]! + blurred[ym1 + xp1]! -
+        2.0 * blurred[y0 + xm1]! + 2.0 * blurred[y0 + xp1]! -
+        blurred[yp1 + xm1]! + blurred[yp1 + xp1]!
+      const gy =
+        -blurred[ym1 + xm1]! - 2.0 * blurred[ym1 + x]! - blurred[ym1 + xp1]! +
+        blurred[yp1 + xm1]! + 2.0 * blurred[yp1 + x]! + blurred[yp1 + xp1]!
+      const magnitude = Math.hypot(gx, gy)
+      edges[y0 + x] = magnitude
+      if (magnitude < minimumValue) minimumValue = magnitude
+      if (magnitude > maximumValue) maximumValue = magnitude
+    }
+  }
+
+  const headerText = `P5\n${outWidth} ${outHeight}\n255\n`
+  const headerBytes = Buffer.from(headerText, "ascii")
+  const pgmBytes = new Uint8Array(headerBytes.length + outCount)
+  for (let i: int = 0; i < headerBytes.length; i++) {
+    pgmBytes[i] = headerBytes[i]!
+  }
+
+  const span: f64 = maximumValue - minimumValue
+  let minimumByte: int = 255
+  let maximumByte: int = 0
+  let sum: int = 0
+  for (let i: int = 0; i < outCount; i++) {
+    let byteValue: int = 0
+    if (span >= 1e-12) {
+      const scaled = Math.floor(((edges[i]! - minimumValue) * 255.0) / span + 0.5)
+      byteValue = clampIndex(scaled, 0, 255)
+    }
+    pgmBytes[headerBytes.length + i] = byteValue
+    if (byteValue < minimumByte) minimumByte = byteValue
+    if (byteValue > maximumByte) maximumByte = byteValue
+    sum += byteValue
+  }
+
+  return {
+    pgmBytes,
+    width: outWidth,
+    height: outHeight,
+    minimumByte,
+    maximumByte,
+    mean: sum / outCount,
+    sum,
+  }
+}

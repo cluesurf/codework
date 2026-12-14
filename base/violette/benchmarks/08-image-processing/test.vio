@@ -1,0 +1,34 @@
+package main
+
+using os (args, open_file, write_bytes)
+using code (process_image)
+
+func main() {
+    let arguments = args()
+    let input_path = arguments[1]
+    let output_path = arguments[2]
+    let output_width = arguments[3].parse_int64()
+    let output_height = arguments[4].parse_int64()
+
+    let input_file = open_file(input_path)
+    defer input_file.close()
+    let raw = input_file.read_all_bytes()
+
+    let result = process_image(raw, output_width, output_height)
+    write_bytes(output_path, result.pgm_bytes)
+
+    println(
+        "dimensions "
+        + output_width.to_string()
+        + "x"
+        + output_height.to_string()
+        + " min "
+        + result.minimum_byte.to_string()
+        + " max "
+        + result.maximum_byte.to_string()
+        + " mean "
+        + result.mean.format_fixed(4)
+        + " sum "
+        + result.pixel_sum.to_string()
+    )
+}

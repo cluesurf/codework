@@ -1,0 +1,14 @@
+use code with {};
+use std::env with { IO };
+
+fn main() !{ IO } {
+    val args = env::args();
+    var max_depth: i64 = 14;
+    if args.len() > 1 {
+        max_depth = args[1].parse_i64().unwrap_or(14);
+    }
+    val lines = code::run_binary_trees(max_depth);
+    for line in lines {
+        println(line);
+    }
+}

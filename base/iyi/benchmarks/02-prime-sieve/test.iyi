@@ -1,0 +1,8 @@
+module main
+
+import code::{sieve_primes}
+
+args = Program.args
+limit = args.size >= 1 ? args[0].to_i64 : 1_000_000_i64
+count, last_prime, total = sieve_primes(limit)
+puts "#{count} #{last_prime} #{total}"

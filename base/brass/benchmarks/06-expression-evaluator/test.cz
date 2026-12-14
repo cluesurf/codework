@@ -1,0 +1,27 @@
+import std.env
+import std.fs.{ read_file }
+import std.fmt.{ format_float }
+import code.{ evaluate_line }
+
+fun main() {
+    let args = env.args()
+    if len(args) < 1 {
+        println("Usage: expression-evaluator <input_file>")
+        return
+    }
+
+    let content = read_file(args[0])!
+    for raw in content.split("\n") {
+        let trimmed = raw.trim()
+        if len(trimmed) == 0 || trimmed.starts_with("#") {
+            continue
+        }
+        match evaluate_line(trimmed) {
+            Ok { value } => {
+                let norm = if value == 0.0 { 0.0 } else { value }
+                println("ok {format_float(norm, 6)}")
+            },
+            Err { error } => println("error {error}"),
+        }
+    }
+}

@@ -1,0 +1,44 @@
+-- Authored from upstream Prism documentation awaiting maintainer execution verification.
+-- Sieve of Eratosthenes using mutable array state inside a pure function boundary.
+
+import Array
+
+pub type SieveSummary = Summary(I64, I64, I64)
+
+fn mark_multiples(flags : Array(Bool), limit : Int, step : Int, current : Int) : Unit =
+  if current > limit then ()
+  else
+    Array.set(flags, current, false)
+    mark_multiples(flags, limit, step, current + step)
+
+fn sieve_loop(flags : Array(Bool), limit : Int, p : Int) : Unit =
+  if p * p > limit then ()
+  else
+    if Array.get(flags, p) then
+      mark_multiples(flags, limit, p, p * p)
+    else ()
+    sieve_loop(flags, limit, p + 1)
+
+fn collect_loop(
+  flags : Array(Bool),
+  limit : Int,
+  n : Int,
+  count : I64,
+  last_prime : I64,
+  total : I64
+) : SieveSummary =
+  if n > limit then Summary(count, last_prime, total)
+  else if Array.get(flags, n) then
+    let n64 = to_i64(n)
+    collect_loop(flags, limit, n + 1, count + 1, n64, total + n64)
+  else
+    collect_loop(flags, limit, n + 1, count, last_prime, total)
+
+pub fn prime_sieve(limit : Int) : SieveSummary =
+  if limit < 2 then Summary(0, 0, 0)
+  else
+    let flags = Array.replicate(limit + 1, true)
+    Array.set(flags, 0, false)
+    Array.set(flags, 1, false)
+    sieve_loop(flags, limit, 2)
+    collect_loop(flags, limit, 2, 0, 0, 0)

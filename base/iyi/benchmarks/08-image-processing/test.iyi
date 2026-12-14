@@ -1,0 +1,26 @@
+module main
+
+import code::{process_image}
+import std/format::{sprintf}
+
+args = Program.args
+if args.size < 4
+  puts "Usage: test.iyi <input_ppm> <output_pgm> <out_width> <out_height> [workers]"
+  exit 1
+end
+
+input_path = args[0]
+output_path = args[1]
+out_w = args[2].to_i32
+out_h = args[3].to_i32
+
+raw = File.read(input_path).to_slice
+pixels, min_b, max_b, mean, total = process_image(raw, out_w, out_h)
+
+header = "P5\n#{out_w} #{out_h}\n255\n".to_slice
+out_buf = Bytes.new(header.size + pixels.size)
+out_buf.copy_from(header.to_unsafe, header.size)
+(out_buf + header.size).copy_from(pixels.to_unsafe, pixels.size)
+File.write(output_path, out_buf)
+
+puts sprintf("dimensions %dx%d min %d max %d mean %.4f sum %d", out_w, out_h, min_b, max_b, mean, total)

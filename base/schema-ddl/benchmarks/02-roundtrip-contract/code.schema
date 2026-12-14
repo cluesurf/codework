@@ -1,0 +1,94 @@
+// Bit-packed roundtrip contract and validation model (02-roundtrip-contract)
+
+package codework_roundtrip_contract
+
+const MaxValidationIssues = 16
+const MaxWirePayloadBytes = 4096
+
+enum ResultStatus
+{
+    Pass,
+    BuildError,
+    RuntimeError,
+    OutputMismatch,
+    ToolchainMissing,
+    MissingImplementation,
+}
+
+enum ValidationErrorCode
+{
+    InvalidStatus,
+    MissingMachine,
+    MissingLanguage,
+    EmptySamplesOnPass,
+    UnexpectedErrorOnPass,
+    UnknownSchemaVersion,
+}
+
+type MachineMetadata
+{
+    slug             string(64)
+    label            string(128)
+    processor        string(128)
+    architecture     string(32)
+    operating_system string(32)
+    memory_gigabytes uint32 | min = 1, max = 4096
+    core_count       uint32 | min = 1, max = 512
+}
+
+type BenchmarkResult
+{
+    schema_version      uint32 | min = 1, max = 16
+    machine             MachineMetadata
+    language            string(64)
+    benchmark           string(64)
+    status              ResultStatus
+    has_median          bool
+    if has_median
+    {
+        median_microseconds uint64
+    }
+    sample_microseconds [..64]uint64
+    has_error           bool
+    if has_error
+    {
+        error_message string(256)
+    }
+}
+
+type ValidationIssue
+{
+    code       ValidationErrorCode
+    field_path string(64)
+    detail     string(256)
+}
+
+type ValidRoundtripOutcome
+{
+    canonical_payload BenchmarkResult
+    wire_bit_length   uint32 | min = 1, max = 32768
+}
+
+type InvalidRoundtripOutcome
+{
+    issues [..16]ValidationIssue
+}
+
+union RoundtripOutcome
+{
+    valid   ValidRoundtripOutcome
+    invalid InvalidRoundtripOutcome
+}
+
+type RoundtripRequest
+{
+    request_id bits(32)
+    payload    BenchmarkResult
+}
+
+type RoundtripResponse
+{
+    request_id bits(32)
+    valid      bool
+    outcome    RoundtripOutcome
+}

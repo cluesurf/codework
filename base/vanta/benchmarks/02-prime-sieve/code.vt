@@ -1,0 +1,48 @@
+// 02-prime-sieve in Vanta
+
+struct SieveResult {
+    count: int,
+    last_prime: int,
+    total_sum: int,
+}
+
+fn sieve_primes(limit: int) -> SieveResult
+    ensures result.count >= 0
+{
+    if limit < 2 {
+        return SieveResult { count: 0, last_prime: 0, total_sum: 0 }
+    }
+
+    let mut is_prime = [true for _ in 0..(limit + 1)]
+    is_prime[0] = false
+    is_prime[1] = false
+
+    let mut factor = 2
+    while factor * factor <= limit {
+        if is_prime[factor] {
+            let mut multiple = factor * factor
+            while multiple <= limit {
+                is_prime[multiple] = false
+                multiple += factor
+            }
+        }
+        factor += 1
+    }
+
+    let mut count = 0
+    let mut last_prime = 0
+    let mut total_sum = 0
+    for candidate in 2..(limit + 1) {
+        if is_prime[candidate] {
+            count += 1
+            last_prime = candidate
+            total_sum += candidate
+        }
+    }
+
+    SieveResult {
+        count: count,
+        last_prime: last_prime,
+        total_sum: total_sum,
+    }
+}

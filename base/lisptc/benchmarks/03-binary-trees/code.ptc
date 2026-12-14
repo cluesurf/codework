@@ -1,0 +1,30 @@
+(defun make-tree (depth)
+  "Construct a complete binary tree of the given depth."
+  (if (= depth 0)
+      (cons nil nil)
+      (cons (make-tree (- depth 1))
+            (make-tree (- depth 1)))))
+
+(defun check-tree (node)
+  "Count all nodes in a binary tree."
+  (if (null? (car node))
+      1
+      (+ 1 (check-tree (car node)) (check-tree (cdr node)))))
+
+(defun run-depth-iterations (depth iterations)
+  "Allocate and check iterations binary trees of the given depth."
+  (let ((total 0)
+        (i 0))
+    (while (< i iterations)
+      (setq total (+ total (check-tree (make-tree depth))))
+      (setq i (+ i 1)))
+    total))
+
+(defun pow2 (exp)
+  "Compute 2^exp as an exact integer."
+  (let ((acc 1)
+        (k 0))
+    (while (< k exp)
+      (setq acc (* acc 2))
+      (setq k (+ k 1)))
+    acc))

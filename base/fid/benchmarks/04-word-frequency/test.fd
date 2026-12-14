@@ -1,0 +1,24 @@
+use code with {};
+use std::env with { IO };
+use std::fs with { FS };
+
+fn main() -> i64 !{ IO, FS } {
+    val args = env::args();
+    if args.len() < 2 {
+        println("Usage: test.fd <input_file> [top_n]");
+        return 1;
+    }
+
+    var top_n: i64 = 10;
+    if args.len() > 2 {
+        top_n = args[2].parse_i64().unwrap_or(10);
+    }
+
+    val raw = fs::read_bytes(args[1]).unwrap();
+    val report = code::count_words(&raw, top_n);
+    for entry in report.top {
+        println(f"{entry.word} {entry.count}");
+    }
+    println(f"total {report.total_words} unique {report.unique_words}");
+    return 0;
+}

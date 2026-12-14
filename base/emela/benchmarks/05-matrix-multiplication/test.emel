@@ -1,0 +1,26 @@
+import Std.Platform.{Platform}
+import Std.Console.{Console}
+import Std.Process.{Process}
+import Std.Files.{Files}
+import Code
+
+fn main() {
+  with Platform {
+    console <- Console
+    process <- Process
+    files <- Files
+    List.get(process.args(), 1) match {
+      None -> console.print_error_line("Usage: matrix-multiplication <input_file>")
+      Some(path) -> {
+        summary = files.read_text(path) |> Code.parse_and_multiply
+        console.print_line("size #{summary.size}")
+        console.print_line("trace #{Float.format_fixed(summary.trace, 6)}")
+        console.print_line("sum #{Float.format_fixed(summary.sum, 6)}")
+        c0 = Float.format_fixed(summary.corner_first, 6)
+        cm = Float.format_fixed(summary.corner_mid, 6)
+        cn = Float.format_fixed(summary.corner_last, 6)
+        console.print_line("corners #{c0} #{cm} #{cn}")
+      }
+    }
+  }
+}

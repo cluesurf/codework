@@ -1,0 +1,249 @@
+# 06-expression-evaluator in Pyfun
+
+extern pure is_finite: float -> bool = math.isfinite
+extern pure float_abs: float -> float = builtins.abs
+extern pure float_pow: float -> float -> float = math.pow
+extern pure parse_float: str -> float = builtins.float
+extern pure ord_of: str -> int = builtins.ord
+
+type EvalError =
+  | SyntaxError
+  | UnboundVariable
+  | UnknownFunction
+  | ArityMismatch
+  | DivisionByZero
+
+type StepResult =
+  | StepOk float int
+  | StepErr EvalError
+
+type Binding = { name: str, value: float }
+
+let pure error_tag error =
+  match error:
+    case SyntaxError: "syntax_error"
+    case UnboundVariable: "unbound_variable"
+    case UnknownFunction: "unknown_function"
+    case ArityMismatch: "arity_mismatch"
+    case DivisionByZero: "division_by_zero"
+
+let pure is_digit code =
+  code >= 48 && code <= 57
+
+let pure is_ident_start code =
+  (code >= 65 && code <= 90) || (code >= 97 && code <= 122) || code == 95
+
+let pure is_valid_identifier token =
+  let length = String.len token
+  if length == 0:
+    false
+  else:
+    if !is_ident_start (ord_of token[0]):
+      false
+    else:
+      let mut valid = true
+      let mut index = 1
+      while index < length && valid:
+        let code = ord_of token[index]
+        if !is_ident_start code && !is_digit code:
+          valid <- false
+        index <- index + 1
+      valid
+
+let pure is_valid_number token =
+  let length = String.len token
+  if length == 0:
+    false
+  else:
+    let mut index = 0
+    if token[0] == "-":
+      index <- 1
+    if index >= length:
+      false
+    else:
+      let mut seen_digit = false
+      let mut seen_dot = false
+      let mut valid = true
+      while index < length && valid:
+        let ch = token[index]
+        if is_digit (ord_of ch):
+          seen_digit <- true
+        else:
+          if ch == "." && !seen_dot && seen_digit:
+            seen_dot <- true
+            if index + 1 >= length || !is_digit (ord_of token[index + 1]):
+              valid <- false
+          else:
+            valid <- false
+        index <- index + 1
+      valid && seen_digit
+
+let pure tokenize line =
+  let mut tokens = []
+  let mut current = ""
+  for ch in line:
+    if ch == "(" || ch == ")":
+      if String.len current > 0:
+        tokens <- List.append tokens current
+        current <- ""
+      tokens <- List.append tokens ch
+    else:
+      if ch == " " || ch == "\t" || ch == "\r" || ch == "\n":
+        if String.len current > 0:
+          tokens <- List.append tokens current
+          current <- ""
+      else:
+        current <- current + ch
+  if String.len current > 0:
+    tokens <- List.append tokens current
+  tokens
+
+let pure lookup_binding bindings name =
+  let mut index = List.len bindings - 1
+  let mut found = None
+  while index >= 0 && Option.is_none found:
+    if bindings[index].name == name:
+      found <- Some bindings[index].value
+    index <- index - 1
+  found
+
+let pure finite_step value next_index =
+  if is_finite value:
+    StepOk value next_index
+  else:
+    StepErr DivisionByZero
+
+let rec pure evaluate_form tokens start_index bindings =
+  if start_index >= List.len tokens:
+    StepErr SyntaxError
+  else:
+    let token = tokens[start_index]
+    let cursor = start_index + 1
+    if token == ")":
+      StepErr SyntaxError
+    else:
+      if token != "(":
+        if is_valid_number token:
+          finite_step (parse_float token) cursor
+        else:
+          if is_valid_identifier token:
+            match lookup_binding bindings token:
+              case Some val: StepOk val cursor
+              case None: StepErr UnboundVariable
+          else:
+            StepErr SyntaxError
+      else:
+        if cursor >= List.len tokens || tokens[cursor] == ")":
+          StepErr SyntaxError
+        else:
+          let head = tokens[cursor]
+          let after_head = cursor + 1
+          match head:
+            case "let":
+              if after_head >= List.len tokens || !is_valid_identifier tokens[after_head]:
+                StepErr SyntaxError
+              else:
+                let ident = tokens[after_head]
+                match evaluate_form tokens (after_head + 1) bindings:
+                  case StepErr err: StepErr err
+                  case StepOk bound_val next_pos:
+                    let extended = List.append bindings (Binding { name = ident, value = bound_val })
+                    match evaluate_form tokens next_pos extended:
+                      case StepErr err: StepErr err
+                      case StepOk body_val end_pos:
+                        if end_pos >= List.len tokens || tokens[end_pos] != ")":
+                          StepErr SyntaxError
+                        else:
+                          finite_step body_val (end_pos + 1)
+            case "call":
+              if after_head >= List.len tokens || !is_valid_identifier tokens[after_head]:
+                StepErr SyntaxError
+              else:
+                let fn_name = tokens[after_head]
+                let mut pos = after_head + 1
+                let mut args = []
+                let mut failure = None
+                while pos < List.len tokens && tokens[pos] != ")" && Option.is_none failure:
+                  match evaluate_form tokens pos bindings:
+                    case StepErr err: failure <- Some err
+                    case StepOk val next_pos:
+                      args <- List.append args val
+                      pos <- next_pos
+                match failure:
+                  case Some err: StepErr err
+                  case None:
+                    if pos >= List.len tokens || tokens[pos] != ")":
+                      StepErr SyntaxError
+                    else:
+                      let after_close = pos + 1
+                      match fn_name:
+                        case "abs":
+                          if List.len args != 1: StepErr ArityMismatch
+                          else: finite_step (float_abs args[0]) after_close
+                        case "min":
+                          if List.len args != 2: StepErr ArityMismatch
+                          else: finite_step (if args[0] < args[1]: args[0] else: args[1]) after_close
+                        case "max":
+                          if List.len args != 2: StepErr ArityMismatch
+                          else: finite_step (if args[0] > args[1]: args[0] else: args[1]) after_close
+                        case "pow":
+                          if List.len args != 2: StepErr ArityMismatch
+                          else: finite_step (float_pow args[0] args[1]) after_close
+                        case "clamp":
+                          if List.len args != 3: StepErr ArityMismatch
+                          else:
+                            let raised = if args[0] > args[1]: args[0] else: args[1]
+                            let clamped = if raised < args[2]: raised else: args[2]
+                            finite_step clamped after_close
+                        case _: StepErr UnknownFunction
+            case "neg" | "+" | "-" | "*" | "/":
+              let mut pos = after_head
+              let mut operands = []
+              let mut failure = None
+              while pos < List.len tokens && tokens[pos] != ")" && Option.is_none failure:
+                match evaluate_form tokens pos bindings:
+                  case StepErr err: failure <- Some err
+                  case StepOk val next_pos:
+                    operands <- List.append operands val
+                    pos <- next_pos
+              match failure:
+                case Some err: StepErr err
+                case None:
+                  if pos >= List.len tokens || tokens[pos] != ")":
+                    StepErr SyntaxError
+                  else:
+                    let after_close = pos + 1
+                    match head:
+                      case "neg":
+                        if List.len operands != 1: StepErr ArityMismatch
+                        else: finite_step (-operands[0]) after_close
+                      case "+":
+                        if List.len operands != 2: StepErr ArityMismatch
+                        else: finite_step (operands[0] + operands[1]) after_close
+                      case "-":
+                        if List.len operands != 2: StepErr ArityMismatch
+                        else: finite_step (operands[0] - operands[1]) after_close
+                      case "*":
+                        if List.len operands != 2: StepErr ArityMismatch
+                        else: finite_step (operands[0] * operands[1]) after_close
+                      case "/":
+                        if List.len operands != 2: StepErr ArityMismatch
+                        else:
+                          if operands[1] == 0.0: StepErr DivisionByZero
+                          else: finite_step (operands[0] / operands[1]) after_close
+                      case _: StepErr SyntaxError
+            case _: StepErr SyntaxError
+
+let pure evaluate_line line =
+  let tokens = tokenize line
+  if List.len tokens == 0:
+    "error syntax_error"
+  else:
+    match evaluate_form tokens 0 []:
+      case StepErr err: f"error {error_tag err}"
+      case StepOk value next_pos:
+        if next_pos != List.len tokens:
+          "error syntax_error"
+        else:
+          let normalized = if value == 0.0: 0.0 else: value
+          f"ok {normalized:.6f}"

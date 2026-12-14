@@ -1,0 +1,16 @@
+import Code
+
+extern argv: List str = sys.argv
+extern pure parse_int: str -> int = builtins.int
+extern read_file_bytes: str -> List int = pathlib.Path.read_bytes
+extern write_file_bytes: str -> List int -> unit = _pyfun_fs.write_bytes
+
+let input_path = argv[1]
+let output_path = argv[2]
+let output_width = parse_int argv[3]
+let output_height = parse_int argv[4]
+
+let raw = read_file_bytes input_path
+let result = Code.process_image raw output_width output_height
+write_file_bytes output_path result.pgm_bytes
+print f"dimensions {output_width}x{output_height} min {result.minimum_byte} max {result.maximum_byte} mean {result.mean:.4f} sum {result.pixel_sum}"

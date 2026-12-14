@@ -1,0 +1,47 @@
+import { Http } from "std/http"
+import { Task } from "std/task"
+
+export type Job = {
+  id: string,
+  timeoutMs: int,
+}
+
+export enum Outcome {
+  Ok(value: int),
+  HttpError(status: int),
+  Timeout,
+}
+
+export type JobResult = {
+  id: string,
+  outcome: Outcome,
+}
+
+export function executeJob(baseUrl: string, job: Job): JobResult uses net {
+  const url = `${baseUrl}/job/${job.id}`
+  match Http.get(url, { timeoutMs: job.timeoutMs }) {
+    Ok(resp) => {
+      if (resp.status != 200) {
+        return { id: job.id, outcome: Outcome.HttpError(resp.status) }
+      }
+      match Int.parse(String.trim(resp.body)) {
+        Some(v) => { return { id: job.id, outcome: Outcome.Ok(v) } }
+        None => { return { id: job.id, outcome: Outcome.Timeout } }
+      }
+    }
+    Err(_) => {
+      return { id: job.id, outcome: Outcome.Timeout }
+    }
+  }
+}
+
+export function runJobs(baseUrl: string, jobs: Array<Job>, concurrency: int): Array<JobResult> uses net {
+  const limit = if (concurrency < 1) { 1 } else { concurrency }
+  let results = Task.mapBounded(jobs, limit, (job: Job): JobResult uses net => {
+    return executeJob(baseUrl, job)
+  })
+  results.sort((a: JobResult, b: JobResult): int => {
+    return String.compareAscii(a.id, b.id)
+  })
+  return results
+}

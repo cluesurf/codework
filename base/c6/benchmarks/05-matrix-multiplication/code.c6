@@ -1,0 +1,87 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+struct MatrixSummary {
+    size_t size;
+    double trace;
+    double sum;
+    double corner_first;
+    double corner_mid;
+    double corner_last;
+};
+
+MatrixSummary!error multiply_matrices_from_file(const char *path)
+{
+    FILE *fp = fopen(path, "r");
+    if (!fp) {
+        return err(1, "failed to open matrix file");
+    }
+    defer fclose(fp);
+
+    size_t n = 0;
+    if (fscanf(fp, "%zu", &n) != 1 || n == 0) {
+        return err(2, "invalid matrix dimension");
+    }
+
+    size_t count = n * n;
+    double *a = (double *)malloc(count * sizeof(double));
+    if (!a) {
+        return err(3, "allocation failed");
+    }
+    defer free(a);
+
+    double *b = (double *)malloc(count * sizeof(double));
+    if (!b) {
+        return err(3, "allocation failed");
+    }
+    defer free(b);
+
+    double *c = (double *)calloc(count, sizeof(double));
+    if (!c) {
+        return err(3, "allocation failed");
+    }
+    defer free(c);
+
+    for (size_t i = 0; i < count; i++) {
+        if (fscanf(fp, "%lf", &a[i]) != 1) {
+            return err(4, "unexpected EOF reading matrix A");
+        }
+    }
+    for (size_t i = 0; i < count; i++) {
+        if (fscanf(fp, "%lf", &b[i]) != 1) {
+            return err(4, "unexpected EOF reading matrix B");
+        }
+    }
+
+    for (size_t i = 0; i < n; i++) {
+        size_t row_i = i * n;
+        for (size_t k = 0; k < n; k++) {
+            double aik = a[row_i + k];
+            size_t row_k = k * n;
+            for (size_t j = 0; j < n; j++) {
+                c[row_i + j] += aik * b[row_k + j];
+            }
+        }
+    }
+
+    double trace = 0.0;
+    for (size_t i = 0; i < n; i++) {
+        trace += c[i * n + i];
+    }
+
+    double total = 0.0;
+    for (size_t i = 0; i < count; i++) {
+        total += c[i];
+    }
+
+    size_t mid = n / 2;
+    MatrixSummary out = {
+        n,
+        trace,
+        total,
+        c[0],
+        c[mid * n + mid],
+        c[(n - 1) * n + (n - 1)]
+    };
+    return out;
+}

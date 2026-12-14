@@ -1,0 +1,49 @@
+// BOF harness for 04-word-frequency in Entropia.
+use bof;
+use_c "stdlib/win32/fileapi.h";
+use code;
+
+fn go(args: char*, len: int) -> void {
+    var parser: datap;
+    BeaconDataParse(&parser, args, len);
+    var path: char* = BeaconDataExtract(&parser, 0);
+    var top_n: int = BeaconDataInt(&parser);
+    if top_n <= 0 {
+        top_n = 10;
+    }
+
+    var handle: void* = (void*)Kernel32.CreateFileA(
+        path, GENERIC_READ, FILE_SHARE_READ, (void*)0, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, (void*)0);
+    if (u64)handle == 0xFFFFFFFFFFFFFFFF {
+        BeaconPrintf(CALLBACK_OUTPUT, "total 0 unique 0\n");
+        ret;
+    }
+
+    var file_size: u32 = Kernel32.GetFileSize(handle, (u32*)0);
+    var buffer: u8* = (u8*)Kernel32.VirtualAlloc(
+        (void*)0, (u64)file_size + 1, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
+    var bytes_read: u32 = 0;
+    Kernel32.ReadFile(handle, (void*)buffer, file_size, &bytes_read, (void*)0);
+    Kernel32.CloseHandle(handle);
+
+    var table: FrequencyTable = count_word_frequencies(buffer, (u64)bytes_read);
+    var limit: u64 = (u64)top_n;
+    if table.unique_words < limit {
+        limit = table.unique_words;
+    }
+    var i: u64 = 0;
+    while i < limit {
+        BeaconPrintf(CALLBACK_OUTPUT, str.format("{s} {u}\n",
+                                                 table.entries[i].word,
+                                                 table.entries[i].count));
+        i = i + 1;
+    }
+    BeaconPrintf(CALLBACK_OUTPUT, str.format("total {u} unique {u}\n",
+                                             table.total_words,
+                                             table.unique_words));
+
+    Kernel32.VirtualFree((void*)table.entries, 0, MEM_RELEASE);
+    Kernel32.VirtualFree((void*)table.word_pool, 0, MEM_RELEASE);
+    Kernel32.VirtualFree((void*)buffer, 0, MEM_RELEASE);
+    ret;
+}

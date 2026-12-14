@@ -1,0 +1,63 @@
+// Authored from upstream Entropia documentation awaiting maintainer execution verification.
+// Dense square f64 matrix multiplication in cache-friendly i-k-j order.
+
+use_c "stdlib/win32/memoryapi.h";
+
+struct MatrixSummary {
+    size: u64,
+    trace: f64,
+    sum: f64,
+    corner_first: f64,
+    corner_mid: f64,
+    corner_last: f64,
+}
+
+fn multiply_matrices(size: u64, matrix_a: f64*, matrix_b: f64*) -> MatrixSummary {
+    var total: u64 = size * size;
+    var matrix_c: f64* = (f64*)Kernel32.VirtualAlloc(
+        (void*)0, total * 8, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
+
+    var i: u64 = 0;
+    while i < size {
+        var row_a: u64 = i * size;
+        var row_c: u64 = i * size;
+        var k: u64 = 0;
+        while k < size {
+            var a_ik: f64 = matrix_a[row_a + k];
+            var row_b: u64 = k * size;
+            var j: u64 = 0;
+            while j < size {
+                matrix_c[row_c + j] = matrix_c[row_c + j] + a_ik * matrix_b[row_b + j];
+                j = j + 1;
+            }
+            k = k + 1;
+        }
+        i = i + 1;
+    }
+
+    var trace: f64 = 0.0;
+    var d: u64 = 0;
+    while d < size {
+        trace = trace + matrix_c[d * size + d];
+        d = d + 1;
+    }
+
+    var sum: f64 = 0.0;
+    var idx: u64 = 0;
+    while idx < total {
+        sum = sum + matrix_c[idx];
+        idx = idx + 1;
+    }
+
+    var mid: u64 = size / 2;
+    var summary: MatrixSummary;
+    summary.size = size;
+    summary.trace = trace;
+    summary.sum = sum;
+    summary.corner_first = matrix_c[0];
+    summary.corner_mid = matrix_c[mid * size + mid];
+    summary.corner_last = matrix_c[(size - 1) * size + (size - 1)];
+
+    Kernel32.VirtualFree((void*)matrix_c, 0, MEM_RELEASE);
+    ret summary;
+}

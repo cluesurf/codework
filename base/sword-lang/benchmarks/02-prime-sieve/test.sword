@@ -1,0 +1,18 @@
+import "std/io"
+import "std/mem"
+import "std/os"
+import "std/fmt"
+import "./code"
+
+func main() !int {
+    mut alloc := mem.HeapAllocator()
+    args := os.Args()
+    mut limit := i64(1000000)
+    if args.len > 1 {
+        limit = fmt.ParseI64(args[1]) orelse 1000000
+    }
+
+    res := try code.SievePrimes(&alloc, limit)
+    try io.Printf("{} {} {}\n", res.count, res.lastPrime, res.sum)
+    return 0
+}

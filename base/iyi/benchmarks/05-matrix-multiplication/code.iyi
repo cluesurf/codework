@@ -1,0 +1,43 @@
+module code
+
+pub def multiply_matrices(size : Int32, left : Array(Float64), right : Array(Float64)) : Array(Float64)
+  out = Array(Float64).new(size * size, 0.0)
+  i = 0
+  while i < size
+    row_a = i * size
+    row_c = i * size
+    k = 0
+    while k < size
+      aik = left[row_a + k]
+      row_b = k * size
+      j = 0
+      while j < size
+        out[row_c + j] += aik * right[row_b + j]
+        j += 1
+      end
+      k += 1
+    end
+    i += 1
+  end
+  out
+end
+
+pub def summarize_matrix(size : Int32, mat : Array(Float64)) : Tuple(Float64, Float64, Float64, Float64, Float64)
+  trace = 0.0
+  total = 0.0
+  i = 0
+  while i < size
+    trace += mat[i * size + i]
+    j = 0
+    while j < size
+      total += mat[i * size + j]
+      j += 1
+    end
+    i += 1
+  end
+  mid = size // 2
+  c0 = mat[0]
+  cm = mat[mid * size + mid]
+  cl = mat[(size - 1) * size + (size - 1)]
+  {trace, total, c0, cm, cl}
+end

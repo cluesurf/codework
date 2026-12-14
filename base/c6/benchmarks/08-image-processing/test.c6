@@ -1,0 +1,27 @@
+#include "code.c6"
+#include <inttypes.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(int argc, char **argv)
+{
+    if (argc < 5) {
+        fprintf(stderr, "Usage: image-processing <input_ppm> <output_pgm> <out_w> <out_h> [workers]\n");
+        return 1;
+    }
+
+    const char *input_path = argv[1];
+    const char *output_path = argv[2];
+    int out_w = atoi(argv[3]);
+    int out_h = atoi(argv[4]);
+    int workers = argc > 5 ? atoi(argv[5]) : 1;
+
+    ImageStats stats = process_image(input_path, output_path, out_w, out_h, workers) catch e {
+        fprintf(stderr, "image error (%d): %s\n", e.id, e.msg);
+        return 1;
+    };
+
+    printf("dimensions %dx%d min %d max %d mean %.4f sum %" PRIu64 "\n",
+           stats.width, stats.height, stats.min_u8, stats.max_u8, stats.mean, stats.sum);
+    return 0;
+}

@@ -1,0 +1,20 @@
+package main
+
+using os (args, open_file)
+using code (count_word_frequencies)
+
+func main() {
+    let arguments = args()
+    let input_path = arguments[1]
+    let top_count = if arguments.len() > 2: arguments[2].parse_int64() else: 10
+
+    let file = open_file(input_path)
+    defer file.close()
+    let raw_bytes = file.read_all_bytes()
+
+    let summary = count_word_frequencies(raw_bytes, top_count)
+    for entry in summary.entries {
+        println(entry.word + " " + entry.count.to_string())
+    }
+    println("total " + summary.total_words.to_string() + " unique " + summary.unique_words.to_string())
+}

@@ -1,0 +1,26 @@
+@main
+#fs
+#os
+#strings
+#./code
+
+fn main() int {
+    args := os.args()
+    if args.len < 2 {
+        println("Usage: test.xu <input_file>")
+        << 1
+    }
+
+    text := fs.read_text(args[1]) >>> (err) {
+        println("read error: " + err.msg())
+        << 1
+    }
+
+    lines := strings.split(text, "\n")
+    for i in 0:lines.len {
+        trimmed := strings.trim(lines[i])
+        if trimmed.len == 0 || trimmed.starts_with("#") { -> }
+        println(code.evaluate_line(trimmed))
+    }
+    << 0
+}

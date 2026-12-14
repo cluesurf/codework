@@ -1,0 +1,337 @@
+import { Math } from "std/math"
+
+export enum EvalError {
+  SyntaxError,
+  UnboundVariable,
+  UnknownFunction,
+  ArityMismatch,
+  DivisionByZero,
+}
+
+enum Token {
+  LParen,
+  RParen,
+  Number(value: float),
+  Ident(name: string),
+  Op(symbol: string),
+}
+
+enum Expr {
+  Num(value: float),
+  Var(name: string),
+  Neg(inner: Expr),
+  Bin(op: string, left: Expr, right: Expr),
+  Let(name: string, valueExpr: Expr, bodyExpr: Expr),
+  Call(name: string, args: Array<Expr>),
+}
+
+export function errorTag(err: EvalError): string {
+  return match err {
+    EvalError.SyntaxError => "syntax_error",
+    EvalError.UnboundVariable => "unbound_variable",
+    EvalError.UnknownFunction => "unknown_function",
+    EvalError.ArityMismatch => "arity_mismatch",
+    EvalError.DivisionByZero => "division_by_zero",
+  }
+}
+
+function isDigit(b: byte): bool {
+  return b >= 48 && b <= 57
+}
+
+function isIdentStart(b: byte): bool {
+  return (b >= 65 && b <= 90) || (b >= 97 && b <= 122) || b == 95
+}
+
+function isIdentChar(b: byte): bool {
+  return isIdentStart(b) || isDigit(b)
+}
+
+function tokenize(source: string): Result<Array<Token>, EvalError> {
+  const bytes = String.toBytes(source)
+  let tokens: Array<Token> = []
+  let i = 0
+  while (i < bytes.length) {
+    const b = bytes[i]
+    if (b == 32 || b == 9 || b == 13 || b == 10) {
+      i = i + 1
+    } else if (b == 40) {
+      tokens.push(Token.LParen)
+      i = i + 1
+    } else if (b == 41) {
+      tokens.push(Token.RParen)
+      i = i + 1
+    } else if (isDigit(b) || (b == 45 && i + 1 < bytes.length && isDigit(bytes[i + 1]))) {
+      const start = i
+      if (b == 45) {
+        i = i + 1
+      }
+      while (i < bytes.length && isDigit(bytes[i])) {
+        i = i + 1
+      }
+      if (i < bytes.length && bytes[i] == 46) {
+        i = i + 1
+        if (i >= bytes.length || !isDigit(bytes[i])) {
+          return Err(EvalError.SyntaxError)
+        }
+        while (i < bytes.length && isDigit(bytes[i])) {
+          i = i + 1
+        }
+      }
+      if (i < bytes.length && isIdentStart(bytes[i])) {
+        return Err(EvalError.SyntaxError)
+      }
+      const slice = String.slice(source, start, i)
+      match Float.parse(slice) {
+        Some(v) => { tokens.push(Token.Number(v)) }
+        None => { return Err(EvalError.SyntaxError) }
+      }
+    } else if (b == 43 || b == 45 || b == 42 || b == 47) {
+      tokens.push(Token.Op(String.slice(source, i, i + 1)))
+      i = i + 1
+    } else if (isIdentStart(b)) {
+      const start = i
+      while (i < bytes.length && isIdentChar(bytes[i])) {
+        i = i + 1
+      }
+      tokens.push(Token.Ident(String.slice(source, start, i)))
+    } else {
+      return Err(EvalError.SyntaxError)
+    }
+  }
+  return Ok(tokens)
+}
+
+type ParserState = {
+  tokens: Array<Token>,
+  index: int,
+}
+
+function parseExpr(mutable state: ParserState): Result<Expr, EvalError> {
+  if (state.index >= state.tokens.length) {
+    return Err(EvalError.SyntaxError)
+  }
+  const tok = state.tokens[state.index]
+  state.index = state.index + 1
+  return match tok {
+    Token.Number(v) => Ok(Expr.Num(v)),
+    Token.Ident(name) => Ok(Expr.Var(name)),
+    Token.LParen => parseList(mutable state),
+    Token.RParen => Err(EvalError.SyntaxError),
+    Token.Op(_) => Err(EvalError.SyntaxError),
+  }
+}
+
+function parseList(mutable state: ParserState): Result<Expr, EvalError> {
+  if (state.index >= state.tokens.length) {
+    return Err(EvalError.SyntaxError)
+  }
+  const head = state.tokens[state.index]
+  state.index = state.index + 1
+  return match head {
+    Token.Op(op) => {
+      let args: Array<Expr> = []
+      while (state.index < state.tokens.length) {
+        match state.tokens[state.index] {
+          Token.RParen => {
+            state.index = state.index + 1
+            if (args.length != 2) {
+              return Err(EvalError.ArityMismatch)
+            }
+            return Ok(Expr.Bin(op, args[0], args[1]))
+          }
+          _ => {
+            match parseExpr(mutable state) {
+              Ok(e) => { args.push(e) }
+              Err(err) => { return Err(err) }
+            }
+          }
+        }
+      }
+      return Err(EvalError.SyntaxError)
+    }
+    Token.Ident(word) => {
+      if (word == "neg") {
+        let args: Array<Expr> = []
+        while (state.index < state.tokens.length) {
+          match state.tokens[state.index] {
+            Token.RParen => {
+              state.index = state.index + 1
+              if (args.length != 1) {
+                return Err(EvalError.ArityMismatch)
+              }
+              return Ok(Expr.Neg(args[0]))
+            }
+            _ => {
+              match parseExpr(mutable state) {
+                Ok(e) => { args.push(e) }
+                Err(err) => { return Err(err) }
+              }
+            }
+          }
+        }
+        return Err(EvalError.SyntaxError)
+      } else if (word == "let") {
+        if (state.index >= state.tokens.length) {
+          return Err(EvalError.SyntaxError)
+        }
+        const name = match state.tokens[state.index] {
+          Token.Ident(id) => {
+            state.index = state.index + 1
+            id
+          }
+          _ => { return Err(EvalError.SyntaxError) }
+        }
+        const valExpr = match parseExpr(mutable state) {
+          Ok(e) => e,
+          Err(err) => { return Err(err) }
+        }
+        const bodyExpr = match parseExpr(mutable state) {
+          Ok(e) => e,
+          Err(err) => { return Err(err) }
+        }
+        if (state.index >= state.tokens.length) {
+          return Err(EvalError.SyntaxError)
+        }
+        return match state.tokens[state.index] {
+          Token.RParen => {
+            state.index = state.index + 1
+            Ok(Expr.Let(name, valExpr, bodyExpr))
+          }
+          _ => Err(EvalError.SyntaxError),
+        }
+      } else if (word == "call") {
+        if (state.index >= state.tokens.length) {
+          return Err(EvalError.SyntaxError)
+        }
+        const fnName = match state.tokens[state.index] {
+          Token.Ident(id) => {
+            state.index = state.index + 1
+            id
+          }
+          _ => { return Err(EvalError.SyntaxError) }
+        }
+        let args: Array<Expr> = []
+        while (state.index < state.tokens.length) {
+          match state.tokens[state.index] {
+            Token.RParen => {
+              state.index = state.index + 1
+              return Ok(Expr.Call(fnName, args))
+            }
+            _ => {
+              match parseExpr(mutable state) {
+                Ok(e) => { args.push(e) }
+                Err(err) => { return Err(err) }
+              }
+            }
+          }
+        }
+        return Err(EvalError.SyntaxError)
+      } else {
+        return Err(EvalError.SyntaxError)
+      }
+    }
+    _ => Err(EvalError.SyntaxError),
+  }
+}
+
+function evalExpr(expr: Expr, env: Map<string, float>): Result<float, EvalError> {
+  return match expr {
+    Expr.Num(v) => Ok(v),
+    Expr.Var(name) => match env.get(name) {
+      Some(v) => Ok(v),
+      None => Err(EvalError.UnboundVariable),
+    },
+    Expr.Neg(inner) => match evalExpr(inner, env) {
+      Ok(v) => Ok(-v),
+      Err(err) => Err(err),
+    },
+    Expr.Bin(op, left, right) => {
+      const a = match evalExpr(left, env) { Ok(v) => v, Err(err) => { return Err(err) } }
+      const b = match evalExpr(right, env) { Ok(v) => v, Err(err) => { return Err(err) } }
+      let res = 0.0
+      if (op == "+") {
+        res = a + b
+      } else if (op == "-") {
+        res = a - b
+      } else if (op == "*") {
+        res = a * b
+      } else if (op == "/") {
+        if (b == 0.0) {
+          return Err(EvalError.DivisionByZero)
+        }
+        res = a / b
+      } else {
+        return Err(EvalError.SyntaxError)
+      }
+      if (!Math.isFinite(res)) {
+        return Err(EvalError.DivisionByZero)
+      }
+      return Ok(res)
+    }
+    Expr.Let(name, valExpr, bodyExpr) => {
+      const val = match evalExpr(valExpr, env) { Ok(v) => v, Err(err) => { return Err(err) } }
+      let nextEnv = env.clone()
+      nextEnv.set(name, val)
+      return evalExpr(bodyExpr, nextEnv)
+    }
+    Expr.Call(name, argExprs) => {
+      let vals: Array<float> = []
+      let i = 0
+      while (i < argExprs.length) {
+        match evalExpr(argExprs[i], env) {
+          Ok(v) => { vals.push(v) }
+          Err(err) => { return Err(err) }
+        }
+        i = i + 1
+      }
+      let res = 0.0
+      if (name == "abs") {
+        if (vals.length != 1) { return Err(EvalError.ArityMismatch) }
+        res = Math.abs(vals[0])
+      } else if (name == "min") {
+        if (vals.length != 2) { return Err(EvalError.ArityMismatch) }
+        res = if (vals[0] < vals[1]) { vals[0] } else { vals[1] }
+      } else if (name == "max") {
+        if (vals.length != 2) { return Err(EvalError.ArityMismatch) }
+        res = if (vals[0] > vals[1]) { vals[0] } else { vals[1] }
+      } else if (name == "pow") {
+        if (vals.length != 2) { return Err(EvalError.ArityMismatch) }
+        res = Math.pow(vals[0], vals[1])
+      } else if (name == "clamp") {
+        if (vals.length != 3) { return Err(EvalError.ArityMismatch) }
+        const hi = if (vals[0] > vals[1]) { vals[0] } else { vals[1] }
+        res = if (hi < vals[2]) { hi } else { vals[2] }
+      } else {
+        return Err(EvalError.UnknownFunction)
+      }
+      if (!Math.isFinite(res)) {
+        return Err(EvalError.DivisionByZero)
+      }
+      return Ok(res)
+    }
+  }
+}
+
+export function evaluateLine(line: string): Result<float, EvalError> {
+  const tokens = match tokenize(line) {
+    Ok(t) => t,
+    Err(err) => { return Err(err) }
+  }
+  if (tokens.length == 0) {
+    return Err(EvalError.SyntaxError)
+  }
+  let state: ParserState = { tokens: tokens, index: 0 }
+  const ast = match parseExpr(mutable state) {
+    Ok(e) => e,
+    Err(err) => { return Err(err) }
+  }
+  if (state.index != state.tokens.length) {
+    return Err(EvalError.SyntaxError)
+  }
+  const env: Map<string, float> = Map.empty()
+  return match evalExpr(ast, env) {
+    Ok(v) => Ok(if (v == 0.0) { 0.0 } else { v }),
+    Err(err) => Err(err),
+  }
+}

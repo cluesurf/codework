@@ -1,0 +1,196 @@
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+struct WordEntry {
+    char *word;
+    uint64_t count;
+    uint64_t hash;
+    int used;
+};
+
+struct WordMap {
+    WordEntry *slots;
+    size_t capacity;
+    size_t unique_words;
+    uint64_t total_words;
+};
+
+static uint64_t fnv1a_hash(const char *s, size_t len)
+{
+    uint64_t h = 14695981039346656037ULL;
+    for (size_t i = 0; i < len; i++) {
+        h ^= (uint8_t)s[i];
+        h *= 1099511628211ULL;
+    }
+    return h;
+}
+
+static int word_map_grow(WordMap *self)
+{
+    size_t next_cap = self->capacity == 0 ? 1024 : self->capacity * 2;
+    WordEntry *next_slots = (WordEntry *)calloc(next_cap, sizeof(WordEntry));
+    if (!next_slots) {
+        return -1;
+    }
+
+    size_t mask = next_cap - 1;
+    for (size_t i = 0; i < self->capacity; i++) {
+        if (!self->slots[i].used) {
+            continue;
+        }
+        size_t idx = (size_t)(self->slots[i].hash & mask);
+        while (next_slots[idx].used) {
+            idx = (idx + 1) & mask;
+        }
+        next_slots[idx] = self->slots[i];
+    }
+
+    free(self->slots);
+    self->slots = next_slots;
+    self->capacity = next_cap;
+    return 0;
+}
+
+static int word_map_add(WordMap *self, const char *word, size_t len)
+{
+    if ((self->unique_words + 1) * 10 >= self->capacity * 7) {
+        if (word_map_grow(self) != 0) {
+            return -1;
+        }
+    }
+
+    uint64_t h = fnv1a_hash(word, len);
+    size_t mask = self->capacity - 1;
+    size_t idx = (size_t)(h & mask);
+    while (self->slots[idx].used) {
+        if (self->slots[idx].hash == h &&
+            strlen(self->slots[idx].word) == len &&
+            memcmp(self->slots[idx].word, word, len) == 0) {
+            self->slots[idx].count++;
+            self->total_words++;
+            return 0;
+        }
+        idx = (idx + 1) & mask;
+    }
+
+    char *copy = (char *)malloc(len + 1);
+    if (!copy) {
+        return -1;
+    }
+    memcpy(copy, word, len);
+    copy[len] = '\0';
+
+    self->slots[idx].word = copy;
+    self->slots[idx].count = 1;
+    self->slots[idx].hash = h;
+    self->slots[idx].used = 1;
+    self->unique_words++;
+    self->total_words++;
+    return 0;
+}
+
+void word_map_free(WordMap *self)
+{
+    if (!self || !self->slots) {
+        return;
+    }
+    for (size_t i = 0; i < self->capacity; i++) {
+        if (self->slots[i].used) {
+            free(self->slots[i].word);
+        }
+    }
+    free(self->slots);
+    self->slots = NULL;
+    self->capacity = 0;
+}
+
+static int compare_word_entries(const void *a, const void *b)
+{
+    const WordEntry *ea = (const WordEntry *)a;
+    const WordEntry *eb = (const WordEntry *)b;
+    if (ea->count != eb->count) {
+        return ea->count < eb->count ? 1 : -1;
+    }
+    return strcmp(ea->word, eb->word);
+}
+
+int!error count_words_from_file(const char *path, WordMap *map, WordEntry **sorted_out)
+{
+    FILE *fp = fopen(path, "rb");
+    if (!fp) {
+        return err(1, "failed to open input file");
+    }
+    defer fclose(fp);
+
+    if (fseek(fp, 0, SEEK_END) != 0) {
+        return err(2, "failed to seek input file");
+    }
+    long file_size = ftell(fp);
+    if (file_size < 0) {
+        return err(2, "failed to measure input file");
+    }
+    rewind(fp);
+
+    size_t len = (size_t)file_size;
+    unsigned char *buf = (unsigned char *)malloc(len + 1);
+    if (!buf) {
+        return err(3, "allocation failed");
+    }
+    defer free(buf);
+
+    size_t got = len > 0 ? fread(buf, 1, len, fp) : 0;
+    buf[got] = '\0';
+
+    size_t word_cap = 256;
+    char *word_buf = (char *)malloc(word_cap);
+    if (!word_buf) {
+        return err(3, "allocation failed");
+    }
+    defer free(word_buf);
+
+    size_t word_len = 0;
+    for (size_t i = 0; i < got; i++) {
+        unsigned char c = buf[i];
+        if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z')) {
+            if (word_len + 1 >= word_cap) {
+                word_cap *= 2;
+                char *grown = (char *)realloc(word_buf, word_cap);
+                if (!grown) {
+                    return err(3, "reallocation failed");
+                }
+                word_buf = grown;
+            }
+            word_buf[word_len++] = (char)((c >= 'A' && c <= 'Z') ? (c + 32) : c);
+        } else if (word_len > 0) {
+            if (word_map_add(map, word_buf, word_len) != 0) {
+                return err(4, "map insert failed");
+            }
+            word_len = 0;
+        }
+    }
+    if (word_len > 0) {
+        if (word_map_add(map, word_buf, word_len) != 0) {
+            return err(4, "map insert failed");
+        }
+    }
+
+    WordEntry *items = NULL;
+    if (map->unique_words > 0) {
+        items = (WordEntry *)malloc(map->unique_words * sizeof(WordEntry));
+        if (!items) {
+            return err(3, "allocation failed");
+        }
+        size_t pos = 0;
+        for (size_t i = 0; i < map->capacity; i++) {
+            if (map->slots[i].used) {
+                items[pos++] = map->slots[i];
+            }
+        }
+        qsort(items, map->unique_words, sizeof(WordEntry), compare_word_entries);
+    }
+
+    *sorted_out = items;
+    return 0;
+}

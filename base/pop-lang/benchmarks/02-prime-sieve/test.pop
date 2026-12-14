@@ -1,0 +1,14 @@
+namespace Bench.PrimeSieveMain
+using Pop.Process
+using Sieve = Bench.PrimeSieve
+
+function main()
+    local args = Process.args()
+    local limit: Int64 = 1000000
+    if Array.length(args) > 1 then
+        limit = Int64.parse(args[1]) ?? 1000000
+    end
+
+    local res = Sieve.sievePrimes(limit)
+    print(`{res.count} {res.lastPrime} {res.sum}`)
+end

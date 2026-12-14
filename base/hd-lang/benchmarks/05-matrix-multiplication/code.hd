@@ -1,0 +1,64 @@
+pub struct MatrixSummary:
+    size: i64
+    trace: f64
+    sum: f64
+    corner_first: f64
+    corner_mid: f64
+    corner_last: f64
+
+pub fn multiply_matrices(n: i64, a: &List[f64], b: &List[f64]) -> MatrixSummary:
+    count := n * n
+    mut c: List[f64] = List::filled(count, 0.0)
+
+    mut i: i64 = 0
+    while i < n:
+        row_i := i * n
+        mut k: i64 = 0
+        while k < n:
+            aik := a[row_i + k]
+            row_k := k * n
+            mut j: i64 = 0
+            while j < n:
+                c[row_i + j] += aik * b[row_k + j]
+                j += 1
+            k += 1
+        i += 1
+
+    mut trace: f64 = 0.0
+    mut idx: i64 = 0
+    while idx < n:
+        trace += c[idx * n + idx]
+        idx += 1
+
+    mut total: f64 = 0.0
+    for val in &c:
+        total += val
+
+    mid := n / 2
+    return MatrixSummary {
+        size: n,
+        trace: trace,
+        sum: total,
+        corner_first: c[0],
+        corner_mid: c[mid * n + mid],
+        corner_last: c[(n - 1) * n + (n - 1)],
+    }
+
+pub fn parse_and_multiply(text: &string) -> MatrixSummary:
+    tokens := text.split_whitespace()
+    n := tokens[0].parse_i64().expect("matrix size")
+    count := n * n
+    mut a: List[f64] = List::with_capacity(count)
+    mut b: List[f64] = List::with_capacity(count)
+
+    mut i: i64 = 0
+    while i < count:
+        a.push(tokens[1 + i].parse_f64().expect("matrix A value"))
+        i += 1
+
+    mut j: i64 = 0
+    while j < count:
+        b.push(tokens[1 + count + j].parse_f64().expect("matrix B value"))
+        j += 1
+
+    return multiply_matrices(n, &a, &b)

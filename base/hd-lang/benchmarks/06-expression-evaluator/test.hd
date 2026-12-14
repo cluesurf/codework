@@ -1,0 +1,22 @@
+use std.env.{args}
+use std.fs.{read_file}
+use std.fmt.{format_f64}
+use code.{evaluate_line}
+
+pub fn main() -> void $ Console + Env + Fs:
+    argv := args()
+    if argv.len() < 2:
+        eprintln("Usage: expression-evaluator <input_file>")
+        return
+
+    content := read_file(argv[1]).expect("read expressions file")
+    for raw_line in content.lines():
+        trimmed := raw_line.trim()
+        if trimmed.len() == 0 || trimmed.starts_with("#"):
+            continue
+        match evaluate_line(&trimmed):
+            Ok(val) =>
+                normalized := if val == 0.0: 0.0 else: val
+                println("ok ${format_f64(normalized, 6)}")
+            Err(tag) =>
+                println("error $tag")

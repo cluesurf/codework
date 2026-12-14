@@ -1,0 +1,48 @@
+use std/{os, strconv}
+
+fn main() {
+    let args = os.args()
+    if args.len() < 4 {
+        eprintln("Usage: test.gojo <base_url> <jobs_file> <concurrency>")
+        os.exit(1)
+    }
+
+    let baseUrl = args[1].trimEnd("/")
+    let text = os.readText(args[2]) catch e {
+        eprintln("read error:", e)
+        os.exit(1)
+    }
+    var concurrency = strconv.parseInt(args[3]) catch _ { 1 }
+    if concurrency < 1 { concurrency = 1 }
+
+    var jobs = List<JobSpec>.new()
+    for raw in text.lines() {
+        let line = raw.trim()
+        if line.len() == 0 || line.startsWith("#") { continue }
+        let parts = line.splitWhitespace()
+        if parts.len() >= 2 {
+            let ms = strconv.parseInt(parts[1]) catch _ { continue }
+            jobs.push(JobSpec{jobId: parts[0].toString(), timeoutMs: ms})
+        }
+    }
+
+    let results = runAllJobs(baseUrl, jobs, concurrency)
+    var completed = 0
+    var failed = 0
+    var checksum = 0
+
+    for res in results {
+        if res.status == "ok" {
+            completed += 1
+            checksum += res.detail
+            println("${res.jobId} ok ${res.detail}")
+        } else if res.status == "http_error" {
+            failed += 1
+            println("${res.jobId} http_error ${res.detail}")
+        } else {
+            failed += 1
+            println("${res.jobId} timeout")
+        }
+    }
+    println("completed ${completed} failed ${failed} checksum ${checksum}")
+}

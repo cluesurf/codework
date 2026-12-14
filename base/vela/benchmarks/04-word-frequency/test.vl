@@ -1,0 +1,33 @@
+import importlib.machinery
+import importlib.util
+import os
+import sys
+
+
+def load_solution():
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "code.vl")
+    loader = importlib.machinery.SourceFileLoader("benchmark_code", path)
+    spec = importlib.util.spec_from_loader("benchmark_code", loader)
+    module = importlib.util.module_from_spec(spec)
+    loader.exec_module(module)
+    return module
+
+
+def main() -> None:
+    if len(sys.argv) < 2:
+        sys.stderr.write("Usage: test.vl <input_file> [top_n]\n")
+        sys.exit(1)
+
+    solution = load_solution()
+    top_n = int(sys.argv[2]) if len(sys.argv) > 2 else 10
+    with open(sys.argv[1], "rb") as handle:
+        raw = handle.read()
+
+    top, total_words, unique_words = solution.count_words(raw, top_n)
+    for word, count in top:
+        print(word, count)
+    print("total", total_words, "unique", unique_words)
+
+
+if __name__ == "__main__":
+    main()

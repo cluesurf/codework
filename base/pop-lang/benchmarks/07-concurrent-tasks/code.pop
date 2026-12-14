@@ -1,0 +1,48 @@
+namespace Bench.ConcurrentTasks
+using Pop.Net
+using Pop.Text
+using Pop.Async
+
+public record Job
+    id: String
+    timeoutMs: Int64
+end
+
+public union Outcome
+    Ok(value: Int64)
+    HttpError(status: Int)
+    Timeout
+end
+
+public record JobResult
+    id: String
+    outcome: Outcome
+end
+
+public function executeJob(baseUrl: String, job: Job): JobResult
+    local url = `{baseUrl}/job/{job.id}`
+    match Net.Http.get(url, job.timeoutMs)
+    when Result.Ok(resp) then
+        if resp.status ~= 200 then
+            return JobResult { id = job.id, outcome = Outcome.HttpError(resp.status) }
+        end
+        local parsed = Int64.parse(Text.trim(resp.body))
+        if parsed ~= nil then
+            return JobResult { id = job.id, outcome = Outcome.Ok(parsed) }
+        end
+        return JobResult { id = job.id, outcome = Outcome.Timeout }
+    when Result.Err(_) then
+        return JobResult { id = job.id, outcome = Outcome.Timeout }
+    end
+end
+
+public function runJobs(baseUrl: String, jobs: Array<Job>, concurrency: Int): Array<JobResult>
+    local limit = if concurrency < 1 then 1 else concurrency
+    local results = Async.mapBounded(jobs, limit, function(job: Job): JobResult
+        return executeJob(baseUrl, job)
+    end)
+    Array.sortBy(results, function(a: JobResult, b: JobResult): Int
+        return Text.compareAscii(a.id, b.id)
+    end)
+    return results
+end

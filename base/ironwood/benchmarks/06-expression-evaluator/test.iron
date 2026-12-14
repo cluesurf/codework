@@ -1,0 +1,22 @@
+package org.codework.benchmark;
+
+import ironwood.io.FileInputStream;
+import ironwood.io.IOException;
+
+public class Test {
+
+    public static void main(String[] args) throws IOException {
+        FileInputStream stream = new FileInputStream(args[0]);
+        defer stream.close();
+        String content = new String(stream.readAllBytes());
+        String[] lines = content.split("\n");
+
+        for (int index = 0; index < lines.length; index++) {
+            String trimmed = lines[index].trim();
+            if (trimmed.isEmpty() || trimmed.startsWith("#")) {
+                continue;
+            }
+            System.out.println(Code.evaluateLine(trimmed));
+        }
+    }
+}

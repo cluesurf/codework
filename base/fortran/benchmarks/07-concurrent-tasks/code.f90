@@ -7,14 +7,27 @@ module code_module
   integer(c_int), parameter :: SOCK_STREAM  = 1
   integer(c_int), parameter :: F_GETFL      = 3
   integer(c_int), parameter :: F_SETFL      = 4
+#ifdef __APPLE__
   integer(c_int), parameter :: O_NONBLOCK   = 4
   integer(c_int), parameter :: SOL_SOCKET   = 65535
   integer(c_int), parameter :: SO_ERROR     = 4103
   integer(c_int), parameter :: SO_NOSIGPIPE = 4130
+  integer(c_int), parameter :: SEND_FLAGS   = 0
   integer(c_int), parameter :: EINTR        = 4
   integer(c_int), parameter :: EAGAIN       = 35
   integer(c_int), parameter :: EWOULDBLOCK  = 35
   integer(c_int), parameter :: EINPROGRESS  = 36
+#else
+  integer(c_int), parameter :: O_NONBLOCK   = 2048
+  integer(c_int), parameter :: SOL_SOCKET   = 1
+  integer(c_int), parameter :: SO_ERROR     = 4
+  integer(c_int), parameter :: SO_NOSIGPIPE = 0
+  integer(c_int), parameter :: SEND_FLAGS   = 16384
+  integer(c_int), parameter :: EINTR        = 4
+  integer(c_int), parameter :: EAGAIN       = 11
+  integer(c_int), parameter :: EWOULDBLOCK  = 11
+  integer(c_int), parameter :: EINPROGRESS  = 115
+#endif
   integer(c_short), parameter :: POLLIN     = 1_c_short
   integer(c_short), parameter :: POLLOUT    = 4_c_short
   integer(c_short), parameter :: POLLERR    = 8_c_short
@@ -31,8 +44,12 @@ module code_module
   integer, parameter :: RESP_CAP = 16384
 
   type, bind(c) :: sockaddr_in
+#ifdef __APPLE__
     integer(c_int8_t) :: sin_len
     integer(c_int8_t) :: sin_family
+#else
+    integer(c_int16_t) :: sin_family
+#endif
     integer(c_int8_t) :: sin_port_hi
     integer(c_int8_t) :: sin_port_lo
     integer(c_int32_t) :: sin_addr
@@ -111,7 +128,11 @@ module code_module
       integer(c_int) :: rc
     end function c_setsockopt
 
+#ifdef __APPLE__
     function c_errno_ptr() bind(c, name='__error') result(ptr)
+#else
+    function c_errno_ptr() bind(c, name='__errno_location') result(ptr)
+#endif
       import :: c_ptr
       type(c_ptr) :: ptr
     end function c_errno_ptr
@@ -218,8 +239,12 @@ contains
     call parse_base_url(trim(base_url), host, port, host_header)
     if (trim(host) == 'localhost') host = '127.0.0.1'
 
+#ifdef __APPLE__
     server_addr%sin_len = 16_c_int8_t
     server_addr%sin_family = int(AF_INET, c_int8_t)
+#else
+    server_addr%sin_family = int(AF_INET, c_int16_t)
+#endif
     server_addr%sin_port_hi = to_i8(port / 256)
     server_addr%sin_port_lo = to_i8(mod(port, 256))
     server_addr%sin_addr = 0_c_int32_t
@@ -396,7 +421,9 @@ contains
         cycle
       end if
 
+#ifdef __APPLE__
       rc = c_setsockopt(fd, SOL_SOCKET, SO_NOSIGPIPE, c_loc(opt_one), 4_c_int)
+#endif
       fl = c_fcntl(fd, F_GETFL, 0_c_int)
       rc = c_fcntl(fd, F_SETFL, ior(fl, O_NONBLOCK))
       rc = c_connect(fd, c_loc(server_addr), 16_c_int)
@@ -466,7 +493,7 @@ contains
     do j = 1, rem
       io_buf(j) = slots(s)%req(slots(s)%req_sent + j : slots(s)%req_sent + j)
     end do
-    sent = c_send(slots(s)%fd, c_loc(io_buf(1)), int(rem, c_size_t), 0_c_int)
+    sent = c_send(slots(s)%fd, c_loc(io_buf(1)), int(rem, c_size_t), SEND_FLAGS)
     if (sent > 0) then
       slots(s)%req_sent = slots(s)%req_sent + int(sent)
       if (slots(s)%req_sent >= slots(s)%req_len) then

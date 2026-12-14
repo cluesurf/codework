@@ -1,0 +1,33 @@
+use std/{fmt, os, strconv}
+
+fn main() {
+    let args = os.args()
+    if args.len() < 2 {
+        eprintln("Usage: test.gojo <input_file>")
+        os.exit(1)
+    }
+
+    let text = os.readText(args[1]) catch e {
+        eprintln("read error:", e)
+        os.exit(1)
+    }
+
+    let tokens = text.splitWhitespace()
+    let size = strconv.parseInt(tokens[0]) catch _ { os.exit(1) }
+    let count = size * size
+    var left = List<float>.filled(count, 0.0)
+    var right = List<float>.filled(count, 0.0)
+
+    for i in 0..count {
+        left[i] = strconv.parseFloat(tokens[1 + i]) catch _ { os.exit(1) }
+        right[i] = strconv.parseFloat(tokens[1 + count + i]) catch _ { os.exit(1) }
+    }
+
+    let product = multiplyMatrices(size, left, right)
+    let summary = summarizeMatrix(size, product)
+
+    println("size ${size}")
+    println(fmt.format("trace %.6f", summary.trace))
+    println(fmt.format("sum %.6f", summary.sum))
+    println(fmt.format("corners %.6f %.6f %.6f", summary.c0, summary.cm, summary.cl))
+}

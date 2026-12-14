@@ -1,0 +1,29 @@
+// CLI harness for 03-binary-trees in Tov.
+import * as process from "node:process"
+import { makeTree, checkTree } from "./code"
+
+function main() {
+  const minDepth: int = 4
+  const depthArg = process.argv[2]
+  const requested: int = depthArg !== undefined ? parseInt(depthArg, 10) : 14
+  const effectiveMax: int = requested < minDepth + 2 ? minDepth + 2 : requested
+  const stretchDepth: int = effectiveMax + 1
+
+  const stretchCheck = checkTree(makeTree(stretchDepth))
+  console.log(`stretch tree of depth ${stretchDepth}\t check: ${stretchCheck}`)
+
+  const longLivedTree = makeTree(effectiveMax)
+
+  for (let depth: int = minDepth; depth <= effectiveMax; depth += 2) {
+    const iterations: int = 1 << (effectiveMax - depth + minDepth)
+    let total: int = 0
+    for (let i: int = 0; i < iterations; i++) {
+      total += checkTree(makeTree(depth))
+    }
+    console.log(`${iterations}\t trees of depth ${depth}\t check: ${total}`)
+  }
+
+  console.log(`long lived tree of depth ${effectiveMax}\t check: ${checkTree(longLivedTree)}`)
+}
+
+main()

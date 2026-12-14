@@ -1,0 +1,45 @@
+import * as Http from "gizlang/http";
+import * as Task from "gizlang/task";
+
+export interface Job {
+    id: string;
+    timeoutMs: i64;
+}
+
+export type Outcome =
+    | { kind: "ok"; value: i64 }
+    | { kind: "http_error"; status: i32 }
+    | { kind: "timeout" };
+
+export interface JobResult {
+    id: string;
+    outcome: Outcome;
+}
+
+export function executeJob(baseUrl: string, job: Job): JobResult {
+    const url = `${baseUrl}/job/${job.id}`;
+    try {
+        const resp = Http.get(url, { timeoutMs: job.timeoutMs });
+        if (resp.status !== 200) {
+            return { id: job.id, outcome: { kind: "http_error", status: resp.status } };
+        }
+        const parsed = i64.parse(resp.body.trim());
+        if (parsed === null) {
+            return { id: job.id, outcome: { kind: "timeout" } };
+        }
+        return { id: job.id, outcome: { kind: "ok", value: parsed } };
+    } catch (_) {
+        return { id: job.id, outcome: { kind: "timeout" } };
+    }
+}
+
+export function runJobs(baseUrl: string, jobs: Vec<Job>, concurrency: i64): Vec<JobResult> {
+    const limit: i64 = concurrency < 1 ? 1 : concurrency;
+    let results: Vec<JobResult> = Task.mapBounded(jobs, limit, (job: Job): JobResult => {
+        return executeJob(baseUrl, job);
+    });
+    results.sort((a: JobResult, b: JobResult): i32 => {
+        return a.id < b.id ? -1 : (a.id > b.id ? 1 : 0);
+    });
+    return results;
+}

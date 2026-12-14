@@ -1,0 +1,14 @@
+use std/env
+use std/int
+use std/list
+use code
+
+pub fn main() -> Unit !io = {
+  let args = env.args()
+  let maxDepth = match args {
+    [arg, ..] -> int.parse(arg) |> option.unwrapOr(14)
+    [] -> 14
+  }
+  code.runBinaryTrees(maxDepth)
+    |> list.each(line => println(line))
+}

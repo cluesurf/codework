@@ -1,0 +1,114 @@
+package org.codework.benchmark;
+
+import ironwood.net.HttpClient;
+import ironwood.net.HttpResponse;
+import ironwood.util.ArrayList;
+import ironwood.util.concurrent.AtomicInteger;
+import ironwood.util.concurrent.ThreadPool;
+
+public class Code {
+
+    public static final class JobSpec {
+        public final String identifier;
+        public final long timeoutMilliseconds;
+
+        public JobSpec(String identifier, long timeoutMilliseconds) {
+            this.identifier = identifier;
+            this.timeoutMilliseconds = timeoutMilliseconds;
+        }
+    }
+
+    public static final class JobResult {
+        public final String identifier;
+        public final int kind;
+        public final long value;
+
+        public JobResult(String identifier, int kind, long value) {
+            this.identifier = identifier;
+            this.kind = kind;
+            this.value = value;
+        }
+    }
+
+    private static final int KIND_OK = 0;
+    private static final int KIND_HTTP_ERROR = 1;
+    private static final int KIND_TIMEOUT = 2;
+
+    private static JobResult executeJob(HttpClient client, String baseUrl, JobSpec job) {
+        try {
+            HttpResponse response = client.get(baseUrl + "/job/" + job.identifier, job.timeoutMilliseconds);
+            if (response.statusCode() != 200) {
+                return new JobResult(job.identifier, KIND_HTTP_ERROR, response.statusCode());
+            }
+            long parsed = Long.parseLong(response.body().trim());
+            return new JobResult(job.identifier, KIND_OK, parsed);
+        } catch (Exception error) {
+            return new JobResult(job.identifier, KIND_TIMEOUT, 0L);
+        }
+    }
+
+    public static ArrayList<String> runConcurrentJobs(
+        String baseUrl,
+        ArrayList<JobSpec> jobs,
+        int concurrency
+    ) {
+        int jobCount = jobs.size();
+        int workerCount = concurrency < 1 ? 1 : concurrency;
+        if (workerCount > jobCount) {
+            workerCount = jobCount;
+        }
+
+        JobResult[] results = new JobResult[jobCount];
+        AtomicInteger nextIndex = new AtomicInteger(0);
+        HttpClient client = new HttpClient();
+        defer client.close();
+        ThreadPool pool = new ThreadPool(workerCount);
+        defer pool.shutdown();
+
+        for (int worker = 0; worker < workerCount; worker++) {
+            pool.submit(() -> {
+                while (true) {
+                    int index = nextIndex.getAndIncrement();
+                    if (index >= jobCount) {
+                        break;
+                    }
+                    results[index] = executeJob(client, baseUrl, jobs.get(index));
+                }
+            });
+        }
+        pool.awaitAll();
+
+        for (int outer = 1; outer < jobCount; outer++) {
+            JobResult current = results[outer];
+            int inner = outer - 1;
+            while (inner >= 0 && results[inner].identifier.compareTo(current.identifier) > 0) {
+                results[inner + 1] = results[inner];
+                inner--;
+            }
+            results[inner + 1] = current;
+        }
+
+        ArrayList<String> lines = new ArrayList<String>();
+        int completedCount = 0;
+        int failedCount = 0;
+        long checksum = 0L;
+
+        for (int index = 0; index < jobCount; index++) {
+            JobResult item = results[index];
+            if (item.kind == KIND_OK) {
+                completedCount++;
+                checksum += item.value;
+                lines.add(item.identifier + " ok " + item.value);
+            } else if (item.kind == KIND_HTTP_ERROR) {
+                failedCount++;
+                lines.add(item.identifier + " http_error " + item.value);
+            } else {
+                failedCount++;
+                lines.add(item.identifier + " timeout");
+            }
+        }
+
+        lines.add("completed " + completedCount + " failed " + failedCount + " checksum " + checksum);
+        return lines;
+    }
+}

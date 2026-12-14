@@ -1,0 +1,12 @@
+// CLI harness for 02-prime-sieve in Tov.
+import * as process from "node:process"
+import { primeSieve } from "./code"
+
+function main() {
+  const limitArg = process.argv[2]
+  const limit: int = limitArg !== undefined ? parseInt(limitArg, 10) : 1000000
+  const result = primeSieve(limit)
+  console.log(`${result.count} ${result.lastPrime} ${result.sum}`)
+}
+
+main()

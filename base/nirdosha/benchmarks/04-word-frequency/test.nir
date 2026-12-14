@@ -1,0 +1,24 @@
+import code
+
+fn main() {
+    let arguments: Vec(str) = cli_args()
+    let input_path: str = arguments[1]
+    let mut top_count: i64 = 10
+    if vec_len(arguments) > 2 {
+        top_count = parse_i64(arguments[2])
+    }
+
+    match read_file_bytes(input_path) {
+        Ok(raw) => {
+            let summary: FrequencySummary = code.count_word_frequencies(raw, top_count)
+            let mut index: i64 = 0
+            while index < vec_len(summary.entries) {
+                let entry: WordCount = summary.entries[index]
+                print(format_str("{} {}", entry.word, entry.count))
+                index = index + 1
+            }
+            print(format_str("total {} unique {}", summary.total_words, summary.unique_words))
+        },
+        Err(error) => print(format_str("error {}", error)),
+    }
+}

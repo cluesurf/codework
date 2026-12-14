@@ -1,0 +1,356 @@
+namespace Bench.ExpressionEvaluator
+using Pop.Text
+using Pop.Math
+
+public union EvalError
+    SyntaxError
+    UnboundVariable
+    UnknownFunction
+    ArityMismatch
+    DivisionByZero
+end
+
+private union Token
+    LParen
+    RParen
+    Number(value: Float)
+    Ident(name: String)
+    Op(symbol: String)
+end
+
+private union Expr
+    Num(value: Float)
+    Var(name: String)
+    Neg(inner: Expr)
+    Bin(op: String, left: Expr, right: Expr)
+    Let(name: String, valueExpr: Expr, bodyExpr: Expr)
+    Call(name: String, args: Array<Expr>)
+end
+
+private record ParserState
+    tokens: Array<Token>
+    index: Int = 0
+end
+
+public function errorTag(err: EvalError): String
+    match err
+    when EvalError.SyntaxError then return "syntax_error"
+    when EvalError.UnboundVariable then return "unbound_variable"
+    when EvalError.UnknownFunction then return "unknown_function"
+    when EvalError.ArityMismatch then return "arity_mismatch"
+    when EvalError.DivisionByZero then return "division_by_zero"
+    end
+end
+
+private function isDigit(b: UInt8): Bool
+    return b >= 48 and b <= 57
+end
+
+private function isIdentStart(b: UInt8): Bool
+    return (b >= 65 and b <= 90) or (b >= 97 and b <= 122) or b == 95
+end
+
+private function isIdentChar(b: UInt8): Bool
+    return isIdentStart(b) or isDigit(b)
+end
+
+private function tokenize(source: String): Result<Array<Token>, EvalError>
+    local bytes = Text.encodeUtf8(source)
+    local n = Bytes.length(Bytes.view(bytes))
+    local tokens: Array<Token> = {}
+    local i = 0
+    while i < n do
+        local b = Bytes.get(bytes, i)
+        if b == 32 or b == 9 or b == 13 or b == 10 then
+            i = i + 1
+        elseif b == 40 then
+            Array.push(tokens, Token.LParen)
+            i = i + 1
+        elseif b == 41 then
+            Array.push(tokens, Token.RParen)
+            i = i + 1
+        elseif isDigit(b) or (b == 45 and i + 1 < n and isDigit(Bytes.get(bytes, i + 1))) then
+            local start = i
+            if b == 45 then
+                i = i + 1
+            end
+            while i < n and isDigit(Bytes.get(bytes, i)) do
+                i = i + 1
+            end
+            if i < n and Bytes.get(bytes, i) == 46 then
+                i = i + 1
+                if i >= n or not isDigit(Bytes.get(bytes, i)) then
+                    return Result.Err(EvalError.SyntaxError)
+                end
+                while i < n and isDigit(Bytes.get(bytes, i)) do
+                    i = i + 1
+                end
+            end
+            if i < n and isIdentStart(Bytes.get(bytes, i)) then
+                return Result.Err(EvalError.SyntaxError)
+            end
+            local parsed = Float.parse(Text.slice(source, start, i))
+            if parsed == nil then
+                return Result.Err(EvalError.SyntaxError)
+            end
+            Array.push(tokens, Token.Number(parsed))
+        elseif b == 43 or b == 45 or b == 42 or b == 47 then
+            Array.push(tokens, Token.Op(Text.slice(source, i, i + 1)))
+            i = i + 1
+        elseif isIdentStart(b) then
+            local start = i
+            while i < n and isIdentChar(Bytes.get(bytes, i)) do
+                i = i + 1
+            end
+            Array.push(tokens, Token.Ident(Text.slice(source, start, i)))
+        else
+            return Result.Err(EvalError.SyntaxError)
+        end
+    end
+    return Result.Ok(tokens)
+end
+
+private function parseExpr(state: ParserState): Result<Expr, EvalError>
+    if state.index >= Array.length(state.tokens) then
+        return Result.Err(EvalError.SyntaxError)
+    end
+    local tok = state.tokens[state.index]
+    state.index = state.index + 1
+    match tok
+    when Token.Number(v) then return Result.Ok(Expr.Num(v))
+    when Token.Ident(name) then return Result.Ok(Expr.Var(name))
+    when Token.LParen then return parseList(state)
+    when Token.RParen then return Result.Err(EvalError.SyntaxError)
+    when Token.Op(_) then return Result.Err(EvalError.SyntaxError)
+    end
+end
+
+private function parseList(state: ParserState): Result<Expr, EvalError>
+    if state.index >= Array.length(state.tokens) then
+        return Result.Err(EvalError.SyntaxError)
+    end
+    local head = state.tokens[state.index]
+    state.index = state.index + 1
+    match head
+    when Token.Op(op) then
+        local args: Array<Expr> = {}
+        while state.index < Array.length(state.tokens) do
+            match state.tokens[state.index]
+            when Token.RParen then
+                state.index = state.index + 1
+                if Array.length(args) ~= 2 then
+                    return Result.Err(EvalError.ArityMismatch)
+                end
+                return Result.Ok(Expr.Bin(op, args[0], args[1]))
+            else
+                match parseExpr(state)
+                when Result.Ok(e) then Array.push(args, e)
+                when Result.Err(err) then return Result.Err(err)
+                end
+            end
+        end
+        return Result.Err(EvalError.SyntaxError)
+    when Token.Ident(word) then
+        if word == "neg" then
+            local args: Array<Expr> = {}
+            while state.index < Array.length(state.tokens) do
+                match state.tokens[state.index]
+                when Token.RParen then
+                    state.index = state.index + 1
+                    if Array.length(args) ~= 1 then
+                        return Result.Err(EvalError.ArityMismatch)
+                    end
+                    return Result.Ok(Expr.Neg(args[0]))
+                else
+                    match parseExpr(state)
+                    when Result.Ok(e) then Array.push(args, e)
+                    when Result.Err(err) then return Result.Err(err)
+                    end
+                end
+            end
+            return Result.Err(EvalError.SyntaxError)
+        elseif word == "let" then
+            if state.index >= Array.length(state.tokens) then
+                return Result.Err(EvalError.SyntaxError)
+            end
+            local name = ""
+            match state.tokens[state.index]
+            when Token.Ident(id) then
+                state.index = state.index + 1
+                name = id
+            else
+                return Result.Err(EvalError.SyntaxError)
+            end
+            local valRes = parseExpr(state)
+            local valExpr: Expr
+            match valRes
+            when Result.Ok(e) then valExpr = e
+            when Result.Err(err) then return Result.Err(err)
+            end
+            local bodyRes = parseExpr(state)
+            local bodyExpr: Expr
+            match bodyRes
+            when Result.Ok(e) then bodyExpr = e
+            when Result.Err(err) then return Result.Err(err)
+            end
+            if state.index >= Array.length(state.tokens) then
+                return Result.Err(EvalError.SyntaxError)
+            end
+            match state.tokens[state.index]
+            when Token.RParen then
+                state.index = state.index + 1
+                return Result.Ok(Expr.Let(name, valExpr, bodyExpr))
+            else
+                return Result.Err(EvalError.SyntaxError)
+            end
+        elseif word == "call" then
+            if state.index >= Array.length(state.tokens) then
+                return Result.Err(EvalError.SyntaxError)
+            end
+            local fnName = ""
+            match state.tokens[state.index]
+            when Token.Ident(id) then
+                state.index = state.index + 1
+                fnName = id
+            else
+                return Result.Err(EvalError.SyntaxError)
+            end
+            local args: Array<Expr> = {}
+            while state.index < Array.length(state.tokens) do
+                match state.tokens[state.index]
+                when Token.RParen then
+                    state.index = state.index + 1
+                    return Result.Ok(Expr.Call(fnName, args))
+                else
+                    match parseExpr(state)
+                    when Result.Ok(e) then Array.push(args, e)
+                    when Result.Err(err) then return Result.Err(err)
+                    end
+                end
+            end
+            return Result.Err(EvalError.SyntaxError)
+        else
+            return Result.Err(EvalError.SyntaxError)
+        end
+    else
+        return Result.Err(EvalError.SyntaxError)
+    end
+end
+
+private function evalExpr(expr: Expr, env: Map<String, Float>): Result<Float, EvalError>
+    match expr
+    when Expr.Num(v) then
+        return Result.Ok(v)
+    when Expr.Var(name) then
+        local found = Map.get(env, name)
+        if found == nil then
+            return Result.Err(EvalError.UnboundVariable)
+        end
+        return Result.Ok(found)
+    when Expr.Neg(inner) then
+        match evalExpr(inner, env)
+        when Result.Ok(v) then return Result.Ok(-v)
+        when Result.Err(err) then return Result.Err(err)
+        end
+    when Expr.Bin(op, left, right) then
+        local a = 0.0
+        match evalExpr(left, env)
+        when Result.Ok(v) then a = v
+        when Result.Err(err) then return Result.Err(err)
+        end
+        local b = 0.0
+        match evalExpr(right, env)
+        when Result.Ok(v) then b = v
+        when Result.Err(err) then return Result.Err(err)
+        end
+        local res = 0.0
+        if op == "+" then
+            res = a + b
+        elseif op == "-" then
+            res = a - b
+        elseif op == "*" then
+            res = a * b
+        elseif op == "/" then
+            if b == 0.0 then
+                return Result.Err(EvalError.DivisionByZero)
+            end
+            res = a / b
+        else
+            return Result.Err(EvalError.SyntaxError)
+        end
+        if not Math.isFinite(res) then
+            return Result.Err(EvalError.DivisionByZero)
+        end
+        return Result.Ok(res)
+    when Expr.Let(name, valExpr, bodyExpr) then
+        local val = 0.0
+        match evalExpr(valExpr, env)
+        when Result.Ok(v) then val = v
+        when Result.Err(err) then return Result.Err(err)
+        end
+        local nextEnv = Map.clone(env)
+        Map.set(nextEnv, name, val)
+        return evalExpr(bodyExpr, nextEnv)
+    when Expr.Call(name, argExprs) then
+        local vals: Array<Float> = {}
+        for arg in argExprs do
+            match evalExpr(arg, env)
+            when Result.Ok(v) then Array.push(vals, v)
+            when Result.Err(err) then return Result.Err(err)
+            end
+        end
+        local argc = Array.length(vals)
+        local res = 0.0
+        if name == "abs" then
+            if argc ~= 1 then return Result.Err(EvalError.ArityMismatch) end
+            res = Math.abs(vals[0])
+        elseif name == "min" then
+            if argc ~= 2 then return Result.Err(EvalError.ArityMismatch) end
+            res = if vals[0] < vals[1] then vals[0] else vals[1]
+        elseif name == "max" then
+            if argc ~= 2 then return Result.Err(EvalError.ArityMismatch) end
+            res = if vals[0] > vals[1] then vals[0] else vals[1]
+        elseif name == "pow" then
+            if argc ~= 2 then return Result.Err(EvalError.ArityMismatch) end
+            res = Math.pow(vals[0], vals[1])
+        elseif name == "clamp" then
+            if argc ~= 3 then return Result.Err(EvalError.ArityMismatch) end
+            local hi = if vals[0] > vals[1] then vals[0] else vals[1]
+            res = if hi < vals[2] then hi else vals[2]
+        else
+            return Result.Err(EvalError.UnknownFunction)
+        end
+        if not Math.isFinite(res) then
+            return Result.Err(EvalError.DivisionByZero)
+        end
+        return Result.Ok(res)
+    end
+end
+
+public function evaluateLine(line: String): Result<Float, EvalError>
+    local tokens: Array<Token> = {}
+    match tokenize(line)
+    when Result.Ok(t) then tokens = t
+    when Result.Err(err) then return Result.Err(err)
+    end
+    if Array.length(tokens) == 0 then
+        return Result.Err(EvalError.SyntaxError)
+    end
+    local state = ParserState { tokens = tokens, index = 0 }
+    local ast: Expr
+    match parseExpr(state)
+    when Result.Ok(e) then ast = e
+    when Result.Err(err) then return Result.Err(err)
+    end
+    if state.index ~= Array.length(state.tokens) then
+        return Result.Err(EvalError.SyntaxError)
+    end
+    local env: Map<String, Float> = Map.empty()
+    match evalExpr(ast, env)
+    when Result.Ok(v) then
+        local normalized = if v > -0.0000005 and v < 0.0000005 then 0.0 else v
+        return Result.Ok(normalized)
+    when Result.Err(err) then
+        return Result.Err(err)
+    end
+end

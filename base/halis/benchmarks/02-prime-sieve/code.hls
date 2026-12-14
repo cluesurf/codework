@@ -1,0 +1,47 @@
+# Pure Sieve of Eratosthenes — no `uses` clause, guaranteed pure by Halis
+
+struct SieveResult {
+    count: int,
+    last_prime: int,
+    sum: int
+}
+
+fn sieve_primes(limit: int) -> SieveResult {
+    if limit < 2 {
+        return SieveResult { count: 0, last_prime: 0, sum: 0 }
+    }
+
+    let flags: list[bool] = []
+    let mut i: int = 0
+    while i <= limit {
+        flags.push(i >= 2)
+        i = i + 1
+    }
+
+    let mut p: int = 2
+    while p * p <= limit {
+        if flags.get(p) {
+            let mut multiple: int = p * p
+            while multiple <= limit {
+                flags.set(multiple, false)
+                multiple = multiple + p
+            }
+        }
+        p = p + 1
+    }
+
+    let mut count: int = 0
+    let mut last_prime: int = 0
+    let mut total: int = 0
+    let mut k: int = 2
+    while k <= limit {
+        if flags.get(k) {
+            count = count + 1
+            last_prime = k
+            total = total + k
+        }
+        k = k + 1
+    }
+
+    return SieveResult { count: count, last_prime: last_prime, sum: total }
+}

@@ -1,0 +1,51 @@
+use code with { Net };
+use std::env with { IO };
+use std::fs with { FS };
+
+fn main() -> i64 !{ IO, FS, Net } {
+    val args = env::args();
+    if args.len() < 4 {
+        println("Usage: test.fd <base_url> <jobs_file> <concurrency>");
+        return 1;
+    }
+
+    val base_url = args[1].trim_end("/");
+    val jobs_text = fs::read_text(args[2]).unwrap();
+    var concurrency = args[3].parse_i64().unwrap_or(1);
+    if concurrency < 1 { concurrency = 1; }
+
+    var jobs: Vec<code::JobSpec> = Vec::new();
+    for raw in jobs_text.lines() {
+        val line = raw.trim();
+        if line.len() == 0 || line.starts_with("#") { continue; }
+        val parts = line.split_whitespace();
+        if parts.len() >= 2 {
+            val ms = parts[1].parse_i64();
+            if ms.is_ok() {
+                jobs.push(code::JobSpec { job_id: parts[0], timeout_ms: ms.unwrap() });
+            }
+        }
+    }
+
+    val results = code::run_all_jobs(base_url, &jobs, concurrency);
+    var completed: i64 = 0;
+    var failed: i64 = 0;
+    var checksum: i64 = 0;
+
+    for r in results {
+        if r.status == "ok" {
+            completed += 1;
+            checksum += r.detail;
+            println(f"{r.job_id} ok {r.detail}");
+        } else if r.status == "http_error" {
+            failed += 1;
+            println(f"{r.job_id} http_error {r.detail}");
+        } else {
+            failed += 1;
+            println(f"{r.job_id} timeout");
+        }
+    }
+
+    println(f"completed {completed} failed {failed} checksum {checksum}");
+    return 0;
+}

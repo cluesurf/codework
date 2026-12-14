@@ -1,0 +1,42 @@
+/** Sieve of Eratosthenes returning (count, last_prime, sum). */
+function sieve_primes(int $limit): (int, int, int) {
+  if ($limit < 2) {
+    return (0, 0, 0);
+  }
+
+  $is_prime = vec[];
+  $i = 0;
+  while ($i <= $limit) {
+    $is_prime[] = true;
+    $i++;
+  }
+  $is_prime[0] = false;
+  $is_prime[1] = false;
+
+  $p = 2;
+  while ($p * $p <= $limit) {
+    if ($is_prime[$p]) {
+      $m = $p * $p;
+      while ($m <= $limit) {
+        $is_prime[$m] = false;
+        $m = $m + $p;
+      }
+    }
+    $p++;
+  }
+
+  $count = 0;
+  $last_prime = 0;
+  $total = 0;
+  $k = 2;
+  while ($k <= $limit) {
+    if ($is_prime[$k]) {
+      $count++;
+      $last_prime = $k;
+      $total = $total + $k;
+    }
+    $k++;
+  }
+
+  return ($count, $last_prime, $total);
+}

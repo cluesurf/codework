@@ -1,0 +1,39 @@
+type SieveResult = { count: int, lastPrime: int, sum: int }
+
+func sievePrimes(limit: int): SieveResult {
+  if limit < 2 {
+    return SieveResult{ count: 0, lastPrime: 0, sum: 0 }
+  }
+
+  var isPrime: Array[bool] = []
+  for _ in Iter.range(0, limit + 1) {
+    Array.push(isPrime, true)
+  }
+  isPrime[0] = false
+  isPrime[1] = false
+
+  var p = 2
+  while p * p <= limit {
+    if isPrime[p] {
+      var m = p * p
+      while m <= limit {
+        isPrime[m] = false
+        m += p
+      }
+    }
+    p += 1
+  }
+
+  var count = 0
+  var lastPrime = 0
+  var sum = 0
+  for n in Iter.range(2, limit + 1) {
+    if isPrime[n] {
+      count += 1
+      lastPrime = n
+      sum += n
+    }
+  }
+
+  SieveResult{ count: count, lastPrime: lastPrime, sum: sum }
+}

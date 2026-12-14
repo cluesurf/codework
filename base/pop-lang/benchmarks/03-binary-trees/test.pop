@@ -1,0 +1,30 @@
+namespace Bench.BinaryTreesMain
+using Pop.Process
+using Trees = Bench.BinaryTrees
+
+function main()
+    local args = Process.args()
+    local requested = 14
+    if Array.length(args) > 1 then
+        requested = Int.parse(args[1]) ?? 14
+    end
+
+    local minDepth = 4
+    local effectiveMax = if requested < minDepth + 2 then minDepth + 2 else requested
+    local stretchDepth = effectiveMax + 1
+
+    local stretchTree = Trees.makeTree(stretchDepth)
+    print(`stretch tree of depth {stretchDepth}\t check: {Trees.checkTree(stretchTree)}`)
+
+    local longLivedTree = Trees.makeTree(effectiveMax)
+
+    local depth = minDepth
+    while depth <= effectiveMax do
+        local iterations = Int.shiftLeft(1, effectiveMax - depth + minDepth)
+        local total = Trees.checkDepth(depth, iterations)
+        print(`{iterations}\t trees of depth {depth}\t check: {total}`)
+        depth = depth + 2
+    end
+
+    print(`long lived tree of depth {effectiveMax}\t check: {Trees.checkTree(longLivedTree)}`)
+end

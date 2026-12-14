@@ -1,0 +1,98 @@
+// 04-word-frequency in Vanta
+
+struct WordCount {
+    word: string,
+    count: int,
+}
+
+struct FrequencySummary {
+    entries: list<WordCount>,
+    total_words: int,
+    unique_words: int,
+}
+
+fn is_ascii_letter(code: int) -> bool {
+    (code >= 65 && code <= 90) || (code >= 97 && code <= 122)
+}
+
+fn to_ascii_lower(code: int) -> int {
+    if code >= 65 && code <= 90 { code + 32 } else { code }
+}
+
+fn precedes(left: &WordCount, right: &WordCount) -> bool {
+    if left.count != right.count {
+        return left.count > right.count
+    }
+    left.word < right.word
+}
+
+fn sort_entries(entries: list<WordCount>) -> list<WordCount> {
+    let size = entries.len()
+    if size <= 1 {
+        return entries
+    }
+    let middle = size / 2
+    let left = sort_entries(entries[0..middle])
+    let right = sort_entries(entries[middle..size])
+    let mut merged: list<WordCount> = []
+    let mut left_index = 0
+    let mut right_index = 0
+
+    while left_index < left.len() && right_index < right.len() {
+        if precedes(&left[left_index], &right[right_index]) {
+            merged.push(left[left_index])
+            left_index += 1
+        } else {
+            merged.push(right[right_index])
+            right_index += 1
+        }
+    }
+    while left_index < left.len() {
+        merged.push(left[left_index])
+        left_index += 1
+    }
+    while right_index < right.len() {
+        merged.push(right[right_index])
+        right_index += 1
+    }
+    merged
+}
+
+fn count_word_frequencies(raw: list<int>, top_count: int) -> FrequencySummary {
+    let mut counts: map<string, int> = {}
+    let mut buffer: list<int> = []
+    let mut total_words = 0
+
+    for code in raw {
+        if is_ascii_letter(code) {
+            buffer.push(to_ascii_lower(code))
+        } else if buffer.len() > 0 {
+            let word = string.from_bytes(buffer)
+            counts[word] = (counts.get(word) ?? 0) + 1
+            total_words += 1
+            buffer = []
+        }
+    }
+
+    if buffer.len() > 0 {
+        let word = string.from_bytes(buffer)
+        counts[word] = (counts.get(word) ?? 0) + 1
+        total_words += 1
+    }
+
+    let entries = [WordCount { word: key, count: counts[key] } for key in counts.keys()]
+    let sorted = sort_entries(entries)
+    let limit = if top_count < 0 {
+        0
+    } else if top_count < sorted.len() {
+        top_count
+    } else {
+        sorted.len()
+    }
+
+    FrequencySummary {
+        entries: sorted[0..limit],
+        total_words: total_words,
+        unique_words: sorted.len(),
+    }
+}

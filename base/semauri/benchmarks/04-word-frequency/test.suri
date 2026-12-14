@@ -1,0 +1,27 @@
+# Run with --allow file_read
+use "code.suri".
+
+let args be command line arguments.
+assert count of args is at least 1.
+let input_path be item at 0 of args.
+let top_n be 10.
+if count of args is greater than 1:
+  let top_n be parse integer from (item at 1 of args).
+end.
+
+let raw_bytes be read bytes from file input_path.
+let stats be invoke count_words to raw_bytes.
+
+let limit be top_n.
+if stats.unique_words is less than limit:
+  let limit be stats.unique_words.
+end.
+
+let i be 0.
+while i is less than limit:
+  let entry be item at i of stats.entries.
+  print concat text entry.word, " ", to text of entry.count.
+  let i be i plus 1.
+end.
+
+print concat text "total ", to text of stats.total_words, " unique ", to text of stats.unique_words.

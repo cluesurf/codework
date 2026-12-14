@@ -1,0 +1,222 @@
+#include <arpa/inet.h>
+#include <errno.h>
+#include <netdb.h>
+#include <poll.h>
+#include <pthread.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/socket.h>
+#include <sys/time.h>
+#include <unistd.h>
+
+enum JobStatus {
+    JOB_OK = 0,
+    JOB_HTTP_ERROR = 1,
+    JOB_TIMEOUT = 2
+};
+
+struct JobSpec {
+    char id[128];
+    int timeout_ms;
+    int status;
+    int http_code;
+    int64_t value;
+};
+
+struct WorkerPool {
+    const char *host;
+    int port;
+    JobSpec *jobs;
+    size_t count;
+    size_t next_index;
+    pthread_mutex_t lock;
+};
+
+static int64_t monotonic_ms(void)
+{
+    struct timeval tv = { 0, 0 };
+    gettimeofday(&tv, NULL);
+    return (int64_t)tv.tv_sec * 1000LL + (int64_t)(tv.tv_usec / 1000);
+}
+
+static int parse_base_url(const char *url, char *host_out, size_t host_cap, int *port_out)
+{
+    const char *p = url;
+    if (strncmp(p, "http://", 7) == 0) {
+        p += 7;
+    }
+    const char *colon = strchr(p, ':');
+    const char *slash = strchr(p, '/');
+    size_t host_len = 0;
+    int port = 80;
+
+    if (colon && (!slash || colon < slash)) {
+        host_len = (size_t)(colon - p);
+        port = atoi(colon + 1);
+    } else if (slash) {
+        host_len = (size_t)(slash - p);
+    } else {
+        host_len = strlen(p);
+    }
+
+    if (host_len == 0 || host_len >= host_cap) {
+        return -1;
+    }
+    memcpy(host_out, p, host_len);
+    host_out[host_len] = '\0';
+    *port_out = port;
+    return 0;
+}
+
+static void execute_http_job(const char *host, int port, JobSpec *job)
+{
+    int64_t deadline = monotonic_ms() + job->timeout_ms;
+    int fd = socket(AF_INET, SOCK_STREAM, 0);
+    if (fd < 0) {
+        job->status = JOB_TIMEOUT;
+        return;
+    }
+    defer close(fd);
+
+    struct sockaddr_in addr = { 0 };
+    addr.sin_family = AF_INET;
+    addr.sin_port = htons((uint16_t)port);
+    if (inet_pton(AF_INET, host, &addr.sin_addr) != 1) {
+        struct hostent *he = gethostbyname(host);
+        if (!he || !he->h_addr_list[0]) {
+            job->status = JOB_TIMEOUT;
+            return;
+        }
+        memcpy(&addr.sin_addr, he->h_addr_list[0], sizeof(addr.sin_addr));
+    }
+
+    struct timeval tv = { job->timeout_ms / 1000, (job->timeout_ms % 1000) * 1000 };
+    setsockopt(fd, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof(tv));
+    setsockopt(fd, SOL_SOCKET, SO_SNDTIMEO, &tv, sizeof(tv));
+
+    if (connect(fd, (struct sockaddr *)&addr, sizeof(addr)) != 0) {
+        job->status = JOB_TIMEOUT;
+        return;
+    }
+
+    char request[512] = { 0 };
+    int req_len = snprintf(
+        request,
+        sizeof(request),
+        "GET /job/%s HTTP/1.1\r\nHost: %s:%d\r\nConnection: close\r\n\r\n",
+        job->id,
+        host,
+        port
+    );
+    if (send(fd, request, (size_t)req_len, 0) != req_len) {
+        job->status = JOB_TIMEOUT;
+        return;
+    }
+
+    char response[8192] = { 0 };
+    size_t total = 0;
+    while (total + 1 < sizeof(response)) {
+        int64_t remaining = deadline - monotonic_ms();
+        if (remaining <= 0) {
+            job->status = JOB_TIMEOUT;
+            return;
+        }
+        struct pollfd pfd = { fd, POLLIN, 0 };
+        int ready = poll(&pfd, 1, (int)remaining);
+        if (ready <= 0) {
+            job->status = JOB_TIMEOUT;
+            return;
+        }
+        ssize_t got = recv(fd, response + total, sizeof(response) - 1 - total, 0);
+        if (got < 0) {
+            job->status = JOB_TIMEOUT;
+            return;
+        }
+        if (got == 0) {
+            break;
+        }
+        total += (size_t)got;
+    }
+    response[total] = '\0';
+
+    int http_code = 0;
+    if (sscanf(response, "HTTP/%*d.%*d %d", &http_code) != 1) {
+        job->status = JOB_TIMEOUT;
+        return;
+    }
+    if (http_code != 200) {
+        job->status = JOB_HTTP_ERROR;
+        job->http_code = http_code;
+        return;
+    }
+
+    const char *body = strstr(response, "\r\n\r\n");
+    if (!body) {
+        job->status = JOB_TIMEOUT;
+        return;
+    }
+    body += 4;
+    job->status = JOB_OK;
+    job->value = strtoll(body, NULL, 10);
+}
+
+static void *worker_entry(void *arg)
+{
+    WorkerPool *pool = (WorkerPool *)arg;
+    for (;;) {
+        pthread_mutex_lock(&pool->lock);
+        size_t idx = pool->next_index;
+        if (idx < pool->count) {
+            pool->next_index++;
+        }
+        pthread_mutex_unlock(&pool->lock);
+
+        if (idx >= pool->count) {
+            break;
+        }
+        execute_http_job(pool->host, pool->port, &pool->jobs[idx]);
+    }
+    return NULL;
+}
+
+static int compare_jobs(const void *a, const void *b)
+{
+    const JobSpec *ja = (const JobSpec *)a;
+    const JobSpec *jb = (const JobSpec *)b;
+    return strcmp(ja->id, jb->id);
+}
+
+int!error run_concurrent_jobs(const char *base_url, JobSpec *jobs, size_t count, int concurrency)
+{
+    char host[256] = { 0 };
+    int port = 80;
+    if (parse_base_url(base_url, host, sizeof(host), &port) != 0) {
+        return err(1, "invalid base URL");
+    }
+
+    int worker_count = concurrency > 0 ? concurrency : 1;
+    if ((size_t)worker_count > count && count > 0) {
+        worker_count = (int)count;
+    }
+
+    WorkerPool pool = { host, port, jobs, count, 0, PTHREAD_MUTEX_INITIALIZER };
+    defer pthread_mutex_destroy(&pool.lock);
+
+    pthread_t *threads = (pthread_t *)calloc((size_t)worker_count, sizeof(pthread_t));
+    if (!threads) {
+        return err(2, "allocation failed");
+    }
+    defer free(threads);
+
+    for (int i = 0; i < worker_count; i++) {
+        pthread_create(&threads[i], NULL, worker_entry, &pool);
+    }
+    for (int i = 0; i < worker_count; i++) {
+        pthread_join(threads[i], NULL);
+    }
+
+    qsort(jobs, count, sizeof(JobSpec), compare_jobs);
+    return 0;
+}

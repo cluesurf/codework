@@ -1,0 +1,26 @@
+import code.{countWords}
+
+export fun main(io: Io): Unit {
+  val args = io.args()
+  if (args.len() < 2u64) {
+    io.eprintln("Usage: word-frequency <input_file> [top_n]")
+    return
+  }
+
+  val path = &args[1u64]
+  val topN: U64 = if (args.len() > 2u64) {
+    args[2u64].parseU64().unwrapOr(10u64)
+  } else {
+    10u64
+  }
+
+  val bytes = io.fs().readBytes(path).expect("read input file")
+  val summary = countWords(&bytes)
+
+  val limit = if (topN < summary.uniqueWords) { topN } else { summary.uniqueWords }
+  for (i in 0u64 until limit) {
+    val entry = &summary.entries[i]
+    io.println("${entry.word} ${entry.count}")
+  }
+  io.println("total ${summary.totalWords} unique ${summary.uniqueWords}")
+}

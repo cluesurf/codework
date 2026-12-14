@@ -1,0 +1,30 @@
+use Whim\Env;
+use Whim\File;
+use Whim\Float;
+use Whim\Int;
+use Whim\Str;
+
+require './code.whim';
+
+$args = Env\arguments();
+assert!(length!($args) >= 4);
+
+$input_path = $args[0];
+$output_path = $args[1];
+$out_w = Int\parse($args[2]);
+$out_h = Int\parse($args[3]);
+assert!($out_w is int && $out_h is int);
+
+$raw = File\read_bytes($input_path);
+($pixels, $min_b, $max_b, $mean, $total) = process_image($raw, $out_w, $out_h);
+
+$header = "P5\n" . $out_w . ' ' . $out_h . "\n255\n";
+File\write_bytes($output_path, $header . Str\from_bytes($pixels));
+
+write_line!(
+  'dimensions ' . $out_w . 'x' . $out_h
+    . ' min ' . $min_b
+    . ' max ' . $max_b
+    . ' mean ' . Float\format($mean, 4)
+    . ' sum ' . $total
+);

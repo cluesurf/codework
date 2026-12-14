@@ -1,0 +1,36 @@
+import { Fs } from "std/fs"
+import { Float } from "std/float"
+import { evaluateLine, errorTag } from "./code"
+
+export function run(args: Array<string>): int uses io, fs {
+  if (args.length < 2) {
+    print("usage: expression-evaluator <input_file>")
+    return 1
+  }
+
+  match Fs.readText(args[1]) {
+    Err(msg) => {
+      print(msg)
+      return 1
+    }
+    Ok(text) => {
+      const lines = String.lines(text)
+      for (const rawLine of lines) {
+        const trimmed = String.trim(rawLine)
+        if (trimmed.length == 0 || String.startsWith(trimmed, "#")) {
+          continue
+        }
+        match evaluateLine(trimmed) {
+          Ok(val) => {
+            const normalized = if (val > -0.0000005 && val < 0.0000005) { 0.0 } else { val }
+            print(`ok ${Float.formatFixed(normalized, 6)}`)
+          }
+          Err(err) => {
+            print(`error ${errorTag(err)}`)
+          }
+        }
+      }
+      return 0
+    }
+  }
+}

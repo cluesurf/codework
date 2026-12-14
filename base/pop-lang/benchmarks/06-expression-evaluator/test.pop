@@ -1,0 +1,32 @@
+namespace Bench.ExpressionEvaluatorMain
+using Pop.Fs
+using Pop.Process
+using Pop.Text
+using Eval = Bench.ExpressionEvaluator
+
+function main()
+    local args = Process.args()
+    if Array.length(args) < 2 then
+        print("usage: expression-evaluator <input_file>")
+        Process.exit(1)
+    end
+
+    match Fs.readText(args[1])
+    when Result.Ok(content) then
+        for rawLine in Text.lines(content) do
+            local trimmed = Text.trim(rawLine)
+            if Text.length(trimmed) == 0 or Text.startsWith(trimmed, "#") then
+                continue
+            end
+            match Eval.evaluateLine(trimmed)
+            when Result.Ok(val) then
+                print(`ok {Float.formatFixed(val, 6)}`)
+            when Result.Err(err) then
+                print(`error {Eval.errorTag(err)}`)
+            end
+        end
+    when Result.Err(err) then
+        print(`error: {err}`)
+        Process.exit(1)
+    end
+end

@@ -1,0 +1,72 @@
+(defun ascii-letter-lower (code)
+  "Convert ASCII letter byte to lowercase byte, or nil if not an ASCII letter."
+  (cond
+    ((and (>= code 65) (<= code 90)) (+ code 32))
+    ((and (>= code 97) (<= code 122)) code)
+    (t nil)))
+
+(defun entry-before? (a b)
+  "Order (word . count) by count descending, then word ascending ASCII."
+  (let ((ca (cdr a))
+        (cb (cdr b)))
+    (cond
+      ((> ca cb) t)
+      ((< ca cb) nil)
+      (t (< (car a) (car b))))))
+
+(defun merge-sorted (left right)
+  "Merge two sorted (word . count) lists."
+  (cond
+    ((null? left) right)
+    ((null? right) left)
+    ((entry-before? (car left) (car right))
+     (cons (car left) (merge-sorted (cdr left) right)))
+    (t
+     (cons (car right) (merge-sorted left (cdr right))))))
+
+(defun split-list (xs)
+  "Split list into two balanced halves."
+  (let ((a nil)
+        (b nil)
+        (toggle t))
+    (dolist (x xs)
+      (if toggle
+          (setq a (cons x a))
+          (setq b (cons x b)))
+      (setq toggle (not toggle)))
+    (cons a b)))
+
+(defun sort-entries (xs)
+  "Deterministic merge sort over word frequency entries."
+  (if (or (null? xs) (null? (cdr xs)))
+      xs
+      (let ((halves (split-list xs)))
+        (merge-sorted (sort-entries (car halves))
+                      (sort-entries (cdr halves))))))
+
+(defun count-words-text (text)
+  "Count ASCII words in text and return (sorted-entries total unique)."
+  (let ((table (make-hash-table))
+        (chars nil)
+        (total 0)
+        (len (string-length text))
+        (i 0))
+    (while (< i len)
+      (let ((lower (ascii-letter-lower (char-code-at text i))))
+        (if lower
+            (setq chars (cons lower chars))
+            (when (not (null? chars))
+              (let* ((word (bytes->string (nreverse chars)))
+                     (prev (or (hash-ref table word) 0)))
+                (hash-set! table word (+ prev 1))
+                (setq total (+ total 1))
+                (setq chars nil)))))
+      (setq i (+ i 1)))
+    (when (not (null? chars))
+      (let* ((word (bytes->string (nreverse chars)))
+             (prev (or (hash-ref table word) 0)))
+        (hash-set! table word (+ prev 1))
+        (setq total (+ total 1))))
+    (let* ((entries (hash-entries table))
+           (sorted (sort-entries entries)))
+      (list sorted total (length entries)))))

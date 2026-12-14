@@ -1,0 +1,19 @@
+# Run with --allow file_read --allow file_write
+use "code.suri".
+
+let args be command line arguments.
+assert count of args is at least 4.
+let in_path be item at 0 of args.
+let out_path be item at 1 of args.
+let out_w be parse integer from (item at 2 of args).
+let out_h be parse integer from (item at 3 of args).
+
+let raw be read bytes from file in_path.
+let res be invoke process_image with raw and out_w and out_h.
+write bytes res.pgm_bytes to file out_path.
+
+print concat text "dimensions ", to text of res.width, "x", to text of res.height,
+  " min ", to text of res.min_byte,
+  " max ", to text of res.max_byte,
+  " mean ", format decimal res.mean to 4 places,
+  " sum ", to text of res.pixel_sum.

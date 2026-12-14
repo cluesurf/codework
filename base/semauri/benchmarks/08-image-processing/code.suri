@@ -1,0 +1,185 @@
+# Five-stage P6 PPM to P5 PGM image processing pipeline in Semauri.
+
+define function clamp_number taking v as number and lo as number and hi as number:
+  if v is less than lo: return lo. end.
+  if v is greater than hi: return hi. end.
+  return v.
+end.
+
+define function parse_p6_header taking buf as list:
+  let n be count of buf.
+  let i be 0.
+  let tokens be empty list.
+
+  while (count of tokens is less than 4) and (i is less than n):
+    while (i is less than n) and (((item at i of buf) is equal to 32) or ((item at i of buf) is equal to 9) or ((item at i of buf) is equal to 10) or ((item at i of buf) is equal to 13)):
+      let i be i plus 1.
+    end.
+    if (i is less than n) and ((item at i of buf) is equal to 35):
+      while (i is less than n) and ((item at i of buf) is not equal to 10):
+        let i be i plus 1.
+      end.
+    otherwise:
+      let start be i.
+      while (i is less than n) and ((item at i of buf) is not equal to 32) and ((item at i of buf) is not equal to 9) and ((item at i of buf) is not equal to 10) and ((item at i of buf) is not equal to 13) and ((item at i of buf) is not equal to 35):
+        let i be i plus 1.
+      end.
+      if i is greater than start:
+        let slice be slice list of buf from start to i.
+        let tokens be append (ascii text from bytes of slice) to tokens.
+      end.
+    end.
+  end.
+
+  assert count of tokens is equal to 4.
+  assert item at 0 of tokens is equal to "P6".
+  let width be parse integer from (item at 1 of tokens).
+  let height be parse integer from (item at 2 of tokens).
+  let maxval be parse integer from (item at 3 of tokens).
+  assert maxval is equal to 255.
+
+  return record with width as width, height as height, offset as (i plus 1).
+end.
+
+define function process_image taking raw as list and out_w as number and out_h as number:
+  let hdr be invoke parse_p6_header to raw.
+  let in_w be hdr.width.
+  let in_h be hdr.height.
+  let in_count be in_w times in_h.
+
+  let gray be list filled with 0.0 of length in_count.
+  let p be 0.
+  while p is less than in_count:
+    let off be hdr.offset plus (p times 3).
+    let r be item at off of raw.
+    let g be item at (off plus 1) of raw.
+    let b be item at (off plus 2) of raw.
+    let lum be (0.299 times r) plus (0.587 times g) plus (0.114 times b).
+    let gray be list with gray setting index p to lum.
+    let p be p plus 1.
+  end.
+
+  let out_count be out_w times out_h.
+  let resized be list filled with 0.0 of length out_count.
+  let dy be 0.
+  while dy is less than out_h:
+    let sy be 0.0.
+    if out_h is greater than 1:
+      let sy be (dy times (in_h minus 1)) divided by (out_h minus 1).
+    end.
+    let y0 be floor of sy.
+    let y1 be y0 plus 1.
+    if y1 is at least in_h: let y1 be in_h minus 1. end.
+    let fy be sy minus y0.
+    let dx be 0.
+    while dx is less than out_w:
+      let sx be 0.0.
+      if out_w is greater than 1:
+        let sx be (dx times (in_w minus 1)) divided by (out_w minus 1).
+      end.
+      let x0 be floor of sx.
+      let x1 be x0 plus 1.
+      if x1 is at least in_w: let x1 be in_w minus 1. end.
+      let fx be sx minus x0.
+      let v00 be item at ((y0 times in_w) plus x0) of gray.
+      let v10 be item at ((y0 times in_w) plus x1) of gray.
+      let v01 be item at ((y1 times in_w) plus x0) of gray.
+      let v11 be item at ((y1 times in_w) plus x1) of gray.
+      let blend be ((1.0 minus fx) times (1.0 minus fy) times v00)
+        plus (fx times (1.0 minus fy) times v10)
+        plus ((1.0 minus fx) times fy times v01)
+        plus (fx times fy times v11).
+      let resized be list with resized setting index ((dy times out_w) plus dx) to blend.
+      let dx be dx plus 1.
+    end.
+    let dy be dy plus 1.
+  end.
+
+  let weights be a list of 1.0, 4.0, 6.0, 4.0, 1.0.
+  let blurred be list filled with 0.0 of length out_count.
+  let y be 0.
+  while y is less than out_h:
+    let x be 0.
+    while x is less than out_w:
+      let acc be 0.0.
+      let ky be -2.
+      while ky is at most 2:
+        let sy be invoke clamp_number with (y plus ky) and 0 and (out_h minus 1).
+        let wy be item at (ky plus 2) of weights.
+        let kx be -2.
+        while kx is at most 2:
+          let sx be invoke clamp_number with (x plus kx) and 0 and (out_w minus 1).
+          let wx be item at (kx plus 2) of weights.
+          let acc be acc plus ((item at ((sy times out_w) plus sx) of resized) times wy times wx).
+          let kx be kx plus 1.
+        end.
+        let ky be ky plus 1.
+      end.
+      let blurred be list with blurred setting index ((y times out_w) plus x) to (acc divided by 256.0).
+      let x be x plus 1.
+    end.
+    let y be y plus 1.
+  end.
+
+  let edges be list filled with 0.0 of length out_count.
+  let min_v be 1.0e308.
+  let max_v be -1.0e308.
+  let sy_i be 0.
+  while sy_i is less than out_h:
+    let ym1 be (invoke clamp_number with (sy_i minus 1) and 0 and (out_h minus 1)) times out_w.
+    let y0 be sy_i times out_w.
+    let yp1 be (invoke clamp_number with (sy_i plus 1) and 0 and (out_h minus 1)) times out_w.
+    let sx_i be 0.
+    while sx_i is less than out_w:
+      let xm1 be invoke clamp_number with (sx_i minus 1) and 0 and (out_w minus 1).
+      let xp1 be invoke clamp_number with (sx_i plus 1) and 0 and (out_w minus 1).
+      let gx be (0.0 minus (item at (ym1 plus xm1) of blurred))
+        plus (item at (ym1 plus xp1) of blurred)
+        minus (2.0 times (item at (y0 plus xm1) of blurred))
+        plus (2.0 times (item at (y0 plus xp1) of blurred))
+        minus (item at (yp1 plus xm1) of blurred)
+        plus (item at (yp1 plus xp1) of blurred).
+      let gy be (0.0 minus (item at (ym1 plus xm1) of blurred))
+        minus (2.0 times (item at (ym1 plus sx_i) of blurred))
+        minus (item at (ym1 plus xp1) of blurred)
+        plus (item at (yp1 plus xm1) of blurred)
+        plus (2.0 times (item at (yp1 plus sx_i) of blurred))
+        plus (item at (yp1 plus xp1) of blurred).
+      let mag be square root of ((gx times gx) plus (gy times gy)).
+      let edges be list with edges setting index (y0 plus sx_i) to mag.
+      if mag is less than min_v: let min_v be mag. end.
+      if mag is greater than max_v: let max_v be mag. end.
+      let sx_i be sx_i plus 1.
+    end.
+    let sy_i be sy_i plus 1.
+  end.
+
+  let span be max_v minus min_v.
+  let header_text be concat text "P5\n", to text of out_w, " ", to text of out_h, "\n255\n".
+  let pgm_bytes be utf8 bytes of header_text.
+  let min_byte be 255.
+  let max_byte be 0.
+  let pixel_sum be 0.
+  let idx be 0.
+  while idx is less than out_count:
+    let val be 0.
+    if span is at least 1e-12:
+      let scaled be floor of ((((item at idx of edges) minus min_v) times 255.0 divided by span) plus 0.5).
+      let val be invoke clamp_number with scaled and 0 and 255.
+    end.
+    let pgm_bytes be append val to pgm_bytes.
+    if val is less than min_byte: let min_byte be val. end.
+    if val is greater than max_byte: let max_byte be val. end.
+    let pixel_sum be pixel_sum plus val.
+    let idx be idx plus 1.
+  end.
+
+  return record with
+    pgm_bytes as pgm_bytes,
+    width as out_w,
+    height as out_h,
+    min_byte as min_byte,
+    max_byte as max_byte,
+    mean as (pixel_sum divided by out_count),
+    pixel_sum as pixel_sum.
+end.

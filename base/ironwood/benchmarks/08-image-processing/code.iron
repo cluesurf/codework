@@ -1,0 +1,175 @@
+package org.codework.benchmark;
+
+import ironwood.util.ArrayList;
+
+public class Code {
+
+    public static final class ImageOutput {
+        public final byte[] pgmBytes;
+        public final int minimumByte;
+        public final int maximumByte;
+        public final double mean;
+        public final long pixelSum;
+
+        public ImageOutput(byte[] pgmBytes, int minimumByte, int maximumByte, double mean, long pixelSum) {
+            this.pgmBytes = pgmBytes;
+            this.minimumByte = minimumByte;
+            this.maximumByte = maximumByte;
+            this.mean = mean;
+            this.pixelSum = pixelSum;
+        }
+    }
+
+    private static final class P6Header {
+        public final int width;
+        public final int height;
+        public final int dataOffset;
+
+        public P6Header(int width, int height, int dataOffset) {
+            this.width = width;
+            this.height = height;
+            this.dataOffset = dataOffset;
+        }
+    }
+
+    private static int clampIndex(int value, int lower, int upper) {
+        if (value < lower) { return lower; }
+        if (value > upper) { return upper; }
+        return value;
+    }
+
+    private static P6Header parseP6Header(byte[] raw) {
+        ArrayList<String> tokens = new ArrayList<String>();
+        int index = 0;
+        int length = raw.length;
+        while (tokens.size() < 4 && index < length) {
+            while (index < length) {
+                int code = raw[index] & 0xFF;
+                if (code != 32 && code != 9 && code != 10 && code != 13) { break; }
+                index++;
+            }
+            if (index < length && (raw[index] & 0xFF) == 35) {
+                while (index < length && (raw[index] & 0xFF) != 10) { index++; }
+                continue;
+            }
+            int start = index;
+            while (index < length) {
+                int code = raw[index] & 0xFF;
+                if (code == 32 || code == 9 || code == 10 || code == 13 || code == 35) { break; }
+                index++;
+            }
+            if (index > start) {
+                tokens.add(new String(raw, start, index - start));
+            }
+        }
+        return new P6Header(
+            Integer.parseInt(tokens.get(1)),
+            Integer.parseInt(tokens.get(2)),
+            index + 1
+        );
+    }
+
+    public static ImageOutput processImage(byte[] raw, int outputWidth, int outputHeight) {
+        P6Header header = parseP6Header(raw);
+        int inputWidth = header.width;
+        int inputHeight = header.height;
+        int inputPixels = inputWidth * inputHeight;
+        double[] grayscale = new double[inputPixels];
+
+        for (int index = 0; index < inputPixels; index++) {
+            int offset = header.dataOffset + index * 3;
+            double red = raw[offset] & 0xFF;
+            double green = raw[offset + 1] & 0xFF;
+            double blue = raw[offset + 2] & 0xFF;
+            grayscale[index] = 0.299 * red + 0.587 * green + 0.114 * blue;
+        }
+
+        int outputPixels = outputWidth * outputHeight;
+        double[] resized = new double[outputPixels];
+        for (int dy = 0; dy < outputHeight; dy++) {
+            double sy = outputHeight > 1 ? (double) dy * (inputHeight - 1) / (outputHeight - 1) : 0.0;
+            int y0 = (int) Math.floor(sy);
+            int y1 = clampIndex(y0 + 1, 0, inputHeight - 1);
+            double fy = sy - y0;
+            for (int dx = 0; dx < outputWidth; dx++) {
+                double sx = outputWidth > 1 ? (double) dx * (inputWidth - 1) / (outputWidth - 1) : 0.0;
+                int x0 = (int) Math.floor(sx);
+                int x1 = clampIndex(x0 + 1, 0, inputWidth - 1);
+                double fx = sx - x0;
+                double top = grayscale[y0 * inputWidth + x0] * (1.0 - fx) + grayscale[y0 * inputWidth + x1] * fx;
+                double bottom = grayscale[y1 * inputWidth + x0] * (1.0 - fx) + grayscale[y1 * inputWidth + x1] * fx;
+                resized[dy * outputWidth + dx] = top * (1.0 - fy) + bottom * fy;
+            }
+        }
+
+        double[] kernel = { 1.0, 4.0, 6.0, 4.0, 1.0 };
+        double[] blurred = new double[outputPixels];
+        for (int y = 0; y < outputHeight; y++) {
+            for (int x = 0; x < outputWidth; x++) {
+                double total = 0.0;
+                for (int ky = -2; ky <= 2; ky++) {
+                    int sampleY = clampIndex(y + ky, 0, outputHeight - 1);
+                    double wy = kernel[ky + 2];
+                    for (int kx = -2; kx <= 2; kx++) {
+                        int sampleX = clampIndex(x + kx, 0, outputWidth - 1);
+                        total += resized[sampleY * outputWidth + sampleX] * wy * kernel[kx + 2];
+                    }
+                }
+                blurred[y * outputWidth + x] = total / 256.0;
+            }
+        }
+
+        double[] magnitudes = new double[outputPixels];
+        double minimumMag = Double.POSITIVE_INFINITY;
+        double maximumMag = Double.NEGATIVE_INFINITY;
+        for (int y = 0; y < outputHeight; y++) {
+            int ym1 = clampIndex(y - 1, 0, outputHeight - 1);
+            int yp1 = clampIndex(y + 1, 0, outputHeight - 1);
+            for (int x = 0; x < outputWidth; x++) {
+                int xm1 = clampIndex(x - 1, 0, outputWidth - 1);
+                int xp1 = clampIndex(x + 1, 0, outputWidth - 1);
+
+                double tl = blurred[ym1 * outputWidth + xm1];
+                double tc = blurred[ym1 * outputWidth + x];
+                double tr = blurred[ym1 * outputWidth + xp1];
+                double ml = blurred[y * outputWidth + xm1];
+                double mr = blurred[y * outputWidth + xp1];
+                double bl = blurred[yp1 * outputWidth + xm1];
+                double bc = blurred[yp1 * outputWidth + x];
+                double br = blurred[yp1 * outputWidth + xp1];
+
+                double gx = -tl + tr - 2.0 * ml + 2.0 * mr - bl + br;
+                double gy = -tl - 2.0 * tc - tr + bl + 2.0 * bc + br;
+                double magnitude = Math.sqrt(gx * gx + gy * gy);
+                magnitudes[y * outputWidth + x] = magnitude;
+                if (magnitude < minimumMag) { minimumMag = magnitude; }
+                if (magnitude > maximumMag) { maximumMag = magnitude; }
+            }
+        }
+
+        byte[] headerBytes = ("P5\n" + outputWidth + " " + outputHeight + "\n255\n").getBytes();
+        byte[] pgmBytes = new byte[headerBytes.length + outputPixels];
+        for (int index = 0; index < headerBytes.length; index++) {
+            pgmBytes[index] = headerBytes[index];
+        }
+
+        double span = maximumMag - minimumMag;
+        int minimumByte = 255;
+        int maximumByte = 0;
+        long pixelSum = 0L;
+        for (int index = 0; index < outputPixels; index++) {
+            int value = 0;
+            if (span >= 1.0e-12) {
+                int scaled = (int) Math.floor((magnitudes[index] - minimumMag) * 255.0 / span + 0.5);
+                value = clampIndex(scaled, 0, 255);
+            }
+            pgmBytes[headerBytes.length + index] = (byte) value;
+            if (value < minimumByte) { minimumByte = value; }
+            if (value > maximumByte) { maximumByte = value; }
+            pixelSum += value;
+        }
+
+        double mean = outputPixels > 0 ? (double) pixelSum / outputPixels : 0.0;
+        return new ImageOutput(pgmBytes, minimumByte, maximumByte, mean, pixelSum);
+    }
+}

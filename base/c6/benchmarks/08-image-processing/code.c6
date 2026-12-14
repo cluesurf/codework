@@ -1,0 +1,239 @@
+#include <ctype.h>
+#include <math.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+struct ImageStats {
+    int width;
+    int height;
+    int min_u8;
+    int max_u8;
+    double mean;
+    uint64_t sum;
+};
+
+static int read_ppm_token(FILE *fp, char *buf, size_t cap)
+{
+    int c = 0;
+    for (;;) {
+        c = fgetc(fp);
+        if (c == EOF) {
+            return -1;
+        }
+        if (c == '#') {
+            while (c != EOF && c != '\n') {
+                c = fgetc(fp);
+            }
+            continue;
+        }
+        if (!isspace(c)) {
+            break;
+        }
+    }
+
+    size_t len = 0;
+    while (c != EOF && !isspace(c) && c != '#') {
+        if (len + 1 < cap) {
+            buf[len++] = (char)c;
+        }
+        c = fgetc(fp);
+    }
+    if (c == '#') {
+        ungetc(c, fp);
+    }
+    buf[len] = '\0';
+    return 0;
+}
+
+static int clamp_int(int v, int lo, int hi)
+{
+    if (v < lo) {
+        return lo;
+    }
+    if (v > hi) {
+        return hi;
+    }
+    return v;
+}
+
+ImageStats!error process_image(
+    const char *input_path,
+    const char *output_path,
+    int out_w,
+    int out_h,
+    int workers
+)
+{
+    (void)workers;
+    FILE *in_fp = fopen(input_path, "rb");
+    if (!in_fp) {
+        return err(1, "failed to open input PPM");
+    }
+    defer fclose(in_fp);
+
+    char tok[64] = { 0 };
+    if (read_ppm_token(in_fp, tok, sizeof(tok)) != 0 || tok[0] != 'P' || tok[1] != '6') {
+        return err(2, "invalid PPM magic");
+    }
+    if (read_ppm_token(in_fp, tok, sizeof(tok)) != 0) {
+        return err(2, "missing width");
+    }
+    int in_w = atoi(tok);
+    if (read_ppm_token(in_fp, tok, sizeof(tok)) != 0) {
+        return err(2, "missing height");
+    }
+    int in_h = atoi(tok);
+    if (read_ppm_token(in_fp, tok, sizeof(tok)) != 0) {
+        return err(2, "missing maxval");
+    }
+
+    size_t in_pixels = (size_t)in_w * (size_t)in_h;
+    uint8_t *rgb = (uint8_t *)malloc(in_pixels * 3);
+    if (!rgb) {
+        return err(3, "allocation failed");
+    }
+    defer free(rgb);
+
+    if (fread(rgb, 1, in_pixels * 3, in_fp) != in_pixels * 3) {
+        return err(4, "short read on PPM pixels");
+    }
+
+    double *gray = (double *)malloc(in_pixels * sizeof(double));
+    if (!gray) {
+        return err(3, "allocation failed");
+    }
+    defer free(gray);
+
+    for (size_t i = 0; i < in_pixels; i++) {
+        double r = (double)rgb[i * 3];
+        double g = (double)rgb[i * 3 + 1];
+        double b = (double)rgb[i * 3 + 2];
+        gray[i] = 0.299 * r + 0.587 * g + 0.114 * b;
+    }
+
+    size_t out_pixels = (size_t)out_w * (size_t)out_h;
+    double *resized = (double *)malloc(out_pixels * sizeof(double));
+    double *blurred = (double *)malloc(out_pixels * sizeof(double));
+    double *sobel = (double *)malloc(out_pixels * sizeof(double));
+    uint8_t *output = (uint8_t *)malloc(out_pixels);
+    if (!resized || !blurred || !sobel || !output) {
+        free(resized);
+        free(blurred);
+        free(sobel);
+        free(output);
+        return err(3, "allocation failed");
+    }
+    defer free(resized);
+    defer free(blurred);
+    defer free(sobel);
+    defer free(output);
+
+    for (int dy = 0; dy < out_h; dy++) {
+        double sy = out_h > 1 ? ((double)dy * (double)(in_h - 1)) / (double)(out_h - 1) : 0.0;
+        int y0 = (int)floor(sy);
+        int y1 = y0 + 1 < in_h ? y0 + 1 : in_h - 1;
+        double fy = sy - (double)y0;
+        for (int dx = 0; dx < out_w; dx++) {
+            double sx = out_w > 1 ? ((double)dx * (double)(in_w - 1)) / (double)(out_w - 1) : 0.0;
+            int x0 = (int)floor(sx);
+            int x1 = x0 + 1 < in_w ? x0 + 1 : in_w - 1;
+            double fx = sx - (double)x0;
+
+            double v00 = gray[(size_t)y0 * (size_t)in_w + (size_t)x0];
+            double v10 = gray[(size_t)y0 * (size_t)in_w + (size_t)x1];
+            double v01 = gray[(size_t)y1 * (size_t)in_w + (size_t)x0];
+            double v11 = gray[(size_t)y1 * (size_t)in_w + (size_t)x1];
+            double top = v00 * (1.0 - fx) + v10 * fx;
+            double bot = v01 * (1.0 - fx) + v11 * fx;
+            resized[(size_t)dy * (size_t)out_w + (size_t)dx] = top * (1.0 - fy) + bot * fy;
+        }
+    }
+
+    static const double weights[5] = { 1.0, 4.0, 6.0, 4.0, 1.0 };
+    for (int y = 0; y < out_h; y++) {
+        for (int x = 0; x < out_w; x++) {
+            double acc = 0.0;
+            for (int ky = -2; ky <= 2; ky++) {
+                int sy = clamp_int(y + ky, 0, out_h - 1);
+                double wy = weights[ky + 2];
+                for (int kx = -2; kx <= 2; kx++) {
+                    int sx = clamp_int(x + kx, 0, out_w - 1);
+                    acc += resized[(size_t)sy * (size_t)out_w + (size_t)sx] * (wy * weights[kx + 2]);
+                }
+            }
+            blurred[(size_t)y * (size_t)out_w + (size_t)x] = acc / 256.0;
+        }
+    }
+
+    double min_v = 1e300;
+    double max_v = -1e300;
+    for (int y = 0; y < out_h; y++) {
+        int ym = clamp_int(y - 1, 0, out_h - 1);
+        int yp = clamp_int(y + 1, 0, out_h - 1);
+        for (int x = 0; x < out_w; x++) {
+            int xm = clamp_int(x - 1, 0, out_w - 1);
+            int xp = clamp_int(x + 1, 0, out_w - 1);
+            double tl = blurred[(size_t)ym * (size_t)out_w + (size_t)xm];
+            double tc = blurred[(size_t)ym * (size_t)out_w + (size_t)x];
+            double tr = blurred[(size_t)ym * (size_t)out_w + (size_t)xp];
+            double ml = blurred[(size_t)y * (size_t)out_w + (size_t)xm];
+            double mr = blurred[(size_t)y * (size_t)out_w + (size_t)xp];
+            double bl = blurred[(size_t)yp * (size_t)out_w + (size_t)xm];
+            double bc = blurred[(size_t)yp * (size_t)out_w + (size_t)x];
+            double br = blurred[(size_t)yp * (size_t)out_w + (size_t)xp];
+
+            double gx = -tl + tr - 2.0 * ml + 2.0 * mr - bl + br;
+            double gy = -tl - 2.0 * tc - tr + bl + 2.0 * bc + br;
+            double mag = sqrt(gx * gx + gy * gy);
+            sobel[(size_t)y * (size_t)out_w + (size_t)x] = mag;
+            if (mag < min_v) {
+                min_v = mag;
+            }
+            if (mag > max_v) {
+                max_v = mag;
+            }
+        }
+    }
+
+    double span = max_v - min_v;
+    int min_u8 = 255;
+    int max_u8 = 0;
+    uint64_t sum = 0;
+    for (size_t i = 0; i < out_pixels; i++) {
+        int px = 0;
+        if (span >= 1e-12) {
+            px = clamp_int((int)floor((sobel[i] - min_v) * 255.0 / span + 0.5), 0, 255);
+        }
+        output[i] = (uint8_t)px;
+        if (px < min_u8) {
+            min_u8 = px;
+        }
+        if (px > max_u8) {
+            max_u8 = px;
+        }
+        sum += (uint64_t)px;
+    }
+
+    FILE *out_fp = fopen(output_path, "wb");
+    if (!out_fp) {
+        return err(5, "failed to open output PGM");
+    }
+    errdefer remove(output_path);
+    defer fclose(out_fp);
+
+    fprintf(out_fp, "P5\n%d %d\n255\n", out_w, out_h);
+    if (fwrite(output, 1, out_pixels, out_fp) != out_pixels) {
+        return err(6, "short write on PGM output");
+    }
+
+    ImageStats stats = {
+        out_w,
+        out_h,
+        min_u8,
+        max_u8,
+        (double)sum / (double)out_pixels,
+        sum
+    };
+    return stats;
+}

@@ -1,0 +1,176 @@
+// 08-image-processing in Vanta (par for multi-core pipeline)
+
+struct P6Header {
+    width: int,
+    height: int,
+    data_offset: int,
+}
+
+struct ImageOutput {
+    pgm_bytes: list<int>,
+    minimum_byte: int,
+    maximum_byte: int,
+    mean: float,
+    pixel_sum: int,
+}
+
+fn clamp_index(value: int, lower: int, upper: int) -> int {
+    if value < lower { return lower }
+    if value > upper { return upper }
+    value
+}
+
+fn parse_p6_header(raw: &list<int>) -> P6Header {
+    let mut tokens: list<string> = []
+    let mut index = 0
+    let length = raw.len()
+
+    while tokens.len() < 4 && index < length {
+        while index < length {
+            let code = raw[index]
+            if code != 32 && code != 9 && code != 10 && code != 13 { break }
+            index += 1
+        }
+        if index < length && raw[index] == 35 {
+            while index < length && raw[index] != 10 {
+                index += 1
+            }
+            continue
+        }
+        let start = index
+        while index < length {
+            let code = raw[index]
+            if code == 32 || code == 9 || code == 10 || code == 13 || code == 35 { break }
+            index += 1
+        }
+        if index > start {
+            tokens.push(string.from_bytes(raw[start..index]))
+        }
+    }
+
+    P6Header {
+        width: int(tokens[1]),
+        height: int(tokens[2]),
+        data_offset: index + 1,
+    }
+}
+
+fn process_image(raw: &list<int>, output_width: int, output_height: int) -> ImageOutput
+    requires output_width >= 1 && output_height >= 1
+{
+    let header = parse_p6_header(raw)
+    let input_width = header.width
+    let input_height = header.height
+    let input_pixels = input_width * input_height
+    let mut grayscale = [0.0 for _ in 0..input_pixels]
+
+    par for pixel in 0..input_pixels {
+        let base = header.data_offset + pixel * 3
+        grayscale[pixel] =
+            0.299 * float(raw[base]) + 0.587 * float(raw[base + 1]) + 0.114 * float(raw[base + 2])
+    }
+
+    let output_pixels = output_width * output_height
+    let mut resized = [0.0 for _ in 0..output_pixels]
+
+    par for dy in 0..output_height {
+        let sy = if output_height > 1 {
+            float(dy) * float(input_height - 1) / float(output_height - 1)
+        } else {
+            0.0
+        }
+        let y0 = int(math.floor(sy))
+        let y1 = clamp_index(y0 + 1, 0, input_height - 1)
+        let fy = sy - float(y0)
+
+        for dx in 0..output_width {
+            let sx = if output_width > 1 {
+                float(dx) * float(input_width - 1) / float(output_width - 1)
+            } else {
+                0.0
+            }
+            let x0 = int(math.floor(sx))
+            let x1 = clamp_index(x0 + 1, 0, input_width - 1)
+            let fx = sx - float(x0)
+
+            let top = grayscale[y0 * input_width + x0] * (1.0 - fx) + grayscale[y0 * input_width + x1] * fx
+            let bottom = grayscale[y1 * input_width + x0] * (1.0 - fx) + grayscale[y1 * input_width + x1] * fx
+            resized[dy * output_width + dx] = top * (1.0 - fy) + bottom * fy
+        }
+    }
+
+    let weights = [1.0, 4.0, 6.0, 4.0, 1.0]
+    let mut blurred = [0.0 for _ in 0..output_pixels]
+
+    par for y in 0..output_height {
+        for x in 0..output_width {
+            let mut total = 0.0
+            for ky in -2..3 {
+                let sample_y = clamp_index(y + ky, 0, output_height - 1)
+                let wy = weights[ky + 2]
+                for kx in -2..3 {
+                    let sample_x = clamp_index(x + kx, 0, output_width - 1)
+                    total += resized[sample_y * output_width + sample_x] * wy * weights[kx + 2]
+                }
+            }
+            blurred[y * output_width + x] = total / 256.0
+        }
+    }
+
+    let mut magnitudes = [0.0 for _ in 0..output_pixels]
+    par for y in 0..output_height {
+        let ym1 = clamp_index(y - 1, 0, output_height - 1)
+        let yp1 = clamp_index(y + 1, 0, output_height - 1)
+        for x in 0..output_width {
+            let xm1 = clamp_index(x - 1, 0, output_width - 1)
+            let xp1 = clamp_index(x + 1, 0, output_width - 1)
+
+            let tl = blurred[ym1 * output_width + xm1]
+            let tc = blurred[ym1 * output_width + x]
+            let tr = blurred[ym1 * output_width + xp1]
+            let ml = blurred[y * output_width + xm1]
+            let mr = blurred[y * output_width + xp1]
+            let bl = blurred[yp1 * output_width + xm1]
+            let bc = blurred[yp1 * output_width + x]
+            let br = blurred[yp1 * output_width + xp1]
+
+            let gx = -tl + tr - 2.0 * ml + 2.0 * mr - bl + br
+            let gy = -tl - 2.0 * tc - tr + bl + 2.0 * bc + br
+            magnitudes[y * output_width + x] = math.sqrt(gx * gx + gy * gy)
+        }
+    }
+
+    let mut minimum_mag = magnitudes[0]
+    let mut maximum_mag = magnitudes[0]
+    for value in magnitudes {
+        if value < minimum_mag { minimum_mag = value }
+        if value > maximum_mag { maximum_mag = value }
+    }
+
+    let mut pgm_bytes = "P5\n${output_width} ${output_height}\n255\n".bytes()
+    let span = maximum_mag - minimum_mag
+    let mut minimum_byte = 255
+    let mut maximum_byte = 0
+    let mut pixel_sum = 0
+
+    for magnitude in magnitudes {
+        let value = if span < 1.0e-12 {
+            0
+        } else {
+            clamp_index(int(math.floor((magnitude - minimum_mag) * 255.0 / span + 0.5)), 0, 255)
+        }
+        pgm_bytes.push(value)
+        if value < minimum_byte { minimum_byte = value }
+        if value > maximum_byte { maximum_byte = value }
+        pixel_sum += value
+    }
+
+    let mean = float(pixel_sum) / float(output_pixels)
+    ImageOutput {
+        pgm_bytes: pgm_bytes,
+        minimum_byte: minimum_byte,
+        maximum_byte: maximum_byte,
+        mean: mean,
+        pixel_sum: pixel_sum,
+    }
+}

@@ -1,0 +1,21 @@
+// CLI harness for 04-word-frequency in Chaos.
+import "./code.chaos" as bench
+
+let argv = cli_args()
+if len(argv) < 2 {
+  print("Usage: program <input_file> [top_n]")
+  exit(1)
+}
+
+let text = read_file(argv[1])
+let top_n = if len(argv) > 2 { to_int(argv[2]) } else { 10 }
+let result = bench.count_word_frequencies(text)
+
+let limit = if top_n < result.unique_words { top_n } else { result.unique_words }
+let i = 0
+while i < limit {
+  let entry = result.entries[i]
+  print(entry.word + " " + to_string(entry.count))
+  i = i + 1
+}
+print("total " + to_string(result.total_words) + " unique " + to_string(result.unique_words))

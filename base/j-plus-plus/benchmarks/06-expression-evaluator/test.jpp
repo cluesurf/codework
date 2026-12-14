@@ -1,0 +1,22 @@
+import "./code.jpp";
+budget {calls: 0, cost: 0.0, depth: 2000000};
+
+let argv = env_args();
+let text = read_text(argv[1]);
+let lines = filter(
+    map(split_lines(text), fn(raw) { trim(raw) }),
+    fn(line) { len(line) > 0 && !starts_with(line, "#") }
+);
+
+let outcomes = map(lines, fn(line) {
+    let res = evaluate_line(line);
+    if res.ok {
+        println(format("ok {0}", [format_fixed(res.value, 6)]));
+        {status: "ok", value: res.value}
+    } else {
+        println(format("error {0}", [res.error]));
+        {status: "error", error: res.error}
+    }
+});
+
+{count: len(outcomes), outcomes: outcomes}

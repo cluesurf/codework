@@ -1,0 +1,44 @@
+use std/array
+
+pub type SieveSummary =
+  | SieveSummary(count: Int, lastPrime: Int, sum: Int)
+
+fn markMultiples(flags: MutArray[Bool], step: Int, current: Int, limit: Int) -> Unit =
+  if current > limit {
+    ()
+  } else {
+    array.set(flags, current, false)
+    markMultiples(flags, step, current + step, limit)
+  }
+
+fn sieveLoop(flags: MutArray[Bool], p: Int, limit: Int) -> Unit =
+  if p * p > limit {
+    ()
+  } else {
+    if array.get(flags, p) {
+      markMultiples(flags, p, p * p, limit)
+    } else {
+      ()
+    }
+    sieveLoop(flags, p + 1, limit)
+  }
+
+fn accumulate(flags: MutArray[Bool], i: Int, limit: Int, count: Int, lastPrime: Int, sum: Int) -> SieveSummary =
+  if i > limit {
+    SieveSummary(count, lastPrime, sum)
+  } else if array.get(flags, i) {
+    accumulate(flags, i + 1, limit, count + 1, i, sum + i)
+  } else {
+    accumulate(flags, i + 1, limit, count, lastPrime, sum)
+  }
+
+pub fn sievePrimes(limit: Int) -> SieveSummary =
+  if limit < 2 {
+    SieveSummary(0, 0, 0)
+  } else {
+    let flags = array.make(limit + 1, true)
+    array.set(flags, 0, false)
+    array.set(flags, 1, false)
+    sieveLoop(flags, 2, limit)
+    accumulate(flags, 2, limit, 0, 0, 0)
+  }

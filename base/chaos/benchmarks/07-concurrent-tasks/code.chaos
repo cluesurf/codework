@@ -1,0 +1,59 @@
+// Authored from upstream Chaos documentation awaiting maintainer execution verification.
+// Bounded-concurrency HTTP job runner using async worker tasks.
+
+async fn run_single_job(base_url: String, job) {
+  let endpoint = base_url + "/job/" + url_encode(job.id)
+  let response = await http_get(endpoint, timeout_ms=job.timeout_ms)
+  if response.timed_out || response.error != null {
+    { id: job.id, status: "timeout", detail: 0 }
+  } else if response.status != 200 {
+    { id: job.id, status: "http_error", detail: response.status }
+  } else {
+    { id: job.id, status: "ok", detail: to_int(str_trim(response.body)) }
+  }
+}
+
+async fn run_jobs(base_url: String, jobs, concurrency: Int) {
+  let results = []
+  if len(jobs) == 0 {
+    return results
+  }
+
+  let cursor = { index: 0 }
+  let worker_count = if concurrency < len(jobs) { concurrency } else { len(jobs) }
+
+  async fn worker() {
+    while true {
+      let current = cursor.index
+      if current >= len(jobs) {
+        break
+      }
+      cursor.index = current + 1
+      let outcome = await run_single_job(base_url, jobs[current])
+      list_push(results, outcome)
+    }
+  }
+
+  let tasks = []
+  let i = 0
+  while i < worker_count {
+    list_push(tasks, async_spawn(worker))
+    i = i + 1
+  }
+  await async_gather(tasks)
+
+  // Insertion sort by job id ASCII ascending.
+  let idx = 1
+  while idx < len(results) {
+    let key = results[idx]
+    let j = idx - 1
+    while j >= 0 && results[j].id > key.id {
+      list_set(results, j + 1, results[j])
+      j = j - 1
+    }
+    list_set(results, j + 1, key)
+    idx = idx + 1
+  }
+
+  results
+}

@@ -1,0 +1,58 @@
+package org.codework.benchmark;
+
+import ironwood.lang.Memory;
+import ironwood.util.ArrayList;
+
+public class Code {
+
+    public static final class TreeNode {
+        public final TreeNode left;
+        public final TreeNode right;
+
+        public TreeNode(TreeNode left, TreeNode right) {
+            this.left = left;
+            this.right = right;
+        }
+    }
+
+    public static TreeNode makeTree(int depth) {
+        if (depth <= 0) {
+            return new TreeNode(null, null);
+        }
+        return new TreeNode(makeTree(depth - 1), makeTree(depth - 1));
+    }
+
+    public static long checkTree(TreeNode node) {
+        if (node.left == null) {
+            return 1L;
+        }
+        return 1L + checkTree(node.left) + checkTree(node.right);
+    }
+
+    public static ArrayList<String> runBinaryTrees(int requestedDepth) {
+        int minimumDepth = 4;
+        int effectiveMaximum = requestedDepth < minimumDepth + 2 ? minimumDepth + 2 : requestedDepth;
+        int stretchDepth = effectiveMaximum + 1;
+
+        ArrayList<String> lines = new ArrayList<String>();
+        long stretchCheck = checkTree(makeTree(stretchDepth));
+        Memory.collect();
+        lines.add("stretch tree of depth " + stretchDepth + "\t check: " + stretchCheck);
+
+        TreeNode longLivedTree = makeTree(effectiveMaximum);
+
+        for (int depth = minimumDepth; depth <= effectiveMaximum; depth += 2) {
+            int iterations = 1 << (effectiveMaximum - depth + minimumDepth);
+            long total = 0L;
+            for (int step = 0; step < iterations; step++) {
+                total += checkTree(makeTree(depth));
+            }
+            Memory.collect();
+            lines.add(iterations + "\t trees of depth " + depth + "\t check: " + total);
+        }
+
+        long longCheck = checkTree(longLivedTree);
+        lines.add("long lived tree of depth " + effectiveMaximum + "\t check: " + longCheck);
+        return lines;
+    }
+}

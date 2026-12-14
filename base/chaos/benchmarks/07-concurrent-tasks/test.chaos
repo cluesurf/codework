@@ -1,0 +1,46 @@
+// CLI harness for 07-concurrent-tasks in Chaos.
+import "./code.chaos" as bench
+
+let argv = cli_args()
+if len(argv) < 4 {
+  print("Usage: program <base_url> <jobs_file> <concurrency>")
+  exit(1)
+}
+
+let base_url = str_trim_end_char(argv[1], "/")
+let jobs_text = read_file(argv[2])
+let parsed_concurrency = to_int(argv[3])
+let concurrency = if parsed_concurrency < 1 { 1 } else { parsed_concurrency }
+
+let jobs = []
+for raw in str_split_lines(jobs_text) {
+  let line = str_trim(raw)
+  if len(line) == 0 || str_starts_with(line, "#") {
+    continue
+  }
+  let parts = str_split_whitespace(line)
+  if len(parts) >= 2 {
+    list_push(jobs, { id: parts[0], timeout_ms: to_int(parts[1]) })
+  }
+}
+
+let results = await_sync(bench.run_jobs(base_url, jobs, concurrency))
+let completed = 0
+let failed = 0
+let checksum = 0
+
+for item in results {
+  if item.status == "ok" {
+    completed = completed + 1
+    checksum = checksum + item.detail
+    print(item.id + " ok " + to_string(item.detail))
+  } else if item.status == "http_error" {
+    failed = failed + 1
+    print(item.id + " http_error " + to_string(item.detail))
+  } else {
+    failed = failed + 1
+    print(item.id + " timeout")
+  }
+}
+
+print("completed " + to_string(completed) + " failed " + to_string(failed) + " checksum " + to_string(checksum))

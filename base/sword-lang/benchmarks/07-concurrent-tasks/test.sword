@@ -1,0 +1,62 @@
+import "std/io"
+import "std/mem"
+import "std/os"
+import "std/fs"
+import "std/fmt"
+import "std/strings"
+import "std/collections"
+import "./code"
+
+func main() !int {
+    mut alloc := mem.HeapAllocator()
+    args := os.Args()
+    if args.len < 4 {
+        return 1
+    }
+
+    baseUrl := args[1]
+    text := try fs.ReadText(&alloc, args[2])
+    concurrency := int(fmt.ParseI64(args[3]) orelse 1)
+
+    mut jobs := collections.NewList[code.Job](&alloc)
+    defer jobs.Deinit()
+
+    lines := try strings.Lines(&alloc, text)
+    for i in 0..lines.len {
+        trimmed := strings.Trim(lines[i])
+        if trimmed.len == 0 || strings.StartsWith(trimmed, "#") {
+            continue
+        }
+        parts := try strings.SplitWhitespace(&alloc, trimmed)
+        if parts.len >= 2 {
+            timeoutMs := fmt.ParseI64(parts[1]) orelse 1000
+            try jobs.Push(code.Job{id: parts[0], timeoutMs: timeoutMs})
+        }
+    }
+
+    results := try code.RunJobs(&alloc, baseUrl, jobs.Slice(), concurrency)
+    defer mem.Free(&alloc, results)
+
+    mut completed := i64(0)
+    mut failed := i64(0)
+    mut checksum := i64(0)
+
+    for i in 0..results.len {
+        item := results[i]
+        switch item.kind {
+        case code.OutcomeKind.Ok:
+            try io.Printf("{} ok {}\n", item.id, item.value)
+            completed = completed + 1
+            checksum = checksum + item.value
+        case code.OutcomeKind.HttpError:
+            try io.Printf("{} http_error {}\n", item.id, item.status)
+            failed = failed + 1
+        case code.OutcomeKind.Timeout:
+            try io.Printf("{} timeout\n", item.id)
+            failed = failed + 1
+        }
+    }
+
+    try io.Printf("completed {} failed {} checksum {}\n", completed, failed, checksum)
+    return 0
+}

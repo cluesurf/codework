@@ -1,0 +1,24 @@
+import code.{evaluateLine}
+
+export fun main(io: Io): Unit {
+  val args = io.args()
+  if (args.len() < 2u64) {
+    io.eprintln("Usage: expression-evaluator <input_file>")
+    return
+  }
+
+  val content = io.fs().readText(&args[1u64]).expect("read expressions file")
+  for (rawLine in content.lines()) {
+    val trimmed = rawLine.trim()
+    if (trimmed.len() == 0u64 || trimmed.startsWith("#")) {
+      continue
+    }
+    when (evaluateLine(&trimmed)) {
+      is Result.Ok(v) -> {
+        val norm = if (v == 0.0) { 0.0 } else { v }
+        io.println("ok ${norm.formatFixed(6u32)}")
+      }
+      is Result.Err(tag) -> io.println("error ${tag}")
+    }
+  }
+}

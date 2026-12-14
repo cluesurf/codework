@@ -1,0 +1,44 @@
+import "std/mem"
+
+struct TreeNode {
+    left  ?*TreeNode
+    right ?*TreeNode
+}
+
+func MakeTree(alloc *mem.Allocator, depth i64) !*TreeNode {
+    mut node := mem.Create[TreeNode](alloc) orelse return error.OutOfMemory
+    if depth <= 0 {
+        node.left = nil
+        node.right = nil
+        return node
+    }
+    node.left = try MakeTree(alloc, depth-1)
+    node.right = try MakeTree(alloc, depth-1)
+    return node
+}
+
+func CheckTree(node *TreeNode) i64 {
+    left := node.left orelse return 1
+    right := node.right orelse return 1
+    return 1 + CheckTree(left) + CheckTree(right)
+}
+
+func FreeTree(alloc *mem.Allocator, node *TreeNode) {
+    if left := node.left; left != nil {
+        FreeTree(alloc, left)
+    }
+    if right := node.right; right != nil {
+        FreeTree(alloc, right)
+    }
+    mem.Destroy(alloc, node)
+}
+
+func CheckDepth(alloc *mem.Allocator, depth i64, iterations i64) !i64 {
+    mut total := i64(0)
+    for _ in 0..int(iterations) {
+        tree := try MakeTree(alloc, depth)
+        total = total + CheckTree(tree)
+        FreeTree(alloc, tree)
+    }
+    return total
+}

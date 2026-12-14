@@ -1,0 +1,262 @@
+package org.codework.benchmark;
+
+import ironwood.util.ArrayList;
+
+public class Code {
+
+    private static final class EvalException extends Exception {
+        public final String tag;
+
+        public EvalException(String tag) {
+            super(tag);
+            this.tag = tag;
+        }
+    }
+
+    private static final class Binding {
+        public final String name;
+        public final double value;
+
+        public Binding(String name, double value) {
+            this.name = name;
+            this.value = value;
+        }
+    }
+
+    private static final class Step {
+        public final double value;
+        public final int nextIndex;
+
+        public Step(double value, int nextIndex) {
+            this.value = value;
+            this.nextIndex = nextIndex;
+        }
+    }
+
+    private static boolean isDigit(char ch) {
+        return ch >= '0' && ch <= '9';
+    }
+
+    private static boolean isIdentStart(char ch) {
+        return (ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z') || ch == '_';
+    }
+
+    private static boolean isValidIdentifier(String token) {
+        if (token.isEmpty() || !isIdentStart(token.charAt(0))) {
+            return false;
+        }
+        for (int index = 1; index < token.length(); index++) {
+            char ch = token.charAt(index);
+            if (!isIdentStart(ch) && !isDigit(ch)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private static boolean isValidNumber(String token) {
+        int length = token.length();
+        if (length == 0) {
+            return false;
+        }
+        int index = 0;
+        if (token.charAt(0) == '-') {
+            index = 1;
+            if (index >= length) {
+                return false;
+            }
+        }
+        boolean seenDigit = false;
+        boolean seenDot = false;
+        while (index < length) {
+            char ch = token.charAt(index);
+            if (isDigit(ch)) {
+                seenDigit = true;
+            } else if (ch == '.' && !seenDot && seenDigit) {
+                seenDot = true;
+                if (index + 1 >= length || !isDigit(token.charAt(index + 1))) {
+                    return false;
+                }
+            } else {
+                return false;
+            }
+            index++;
+        }
+        return seenDigit;
+    }
+
+    private static ArrayList<String> tokenize(String line) {
+        ArrayList<String> tokens = new ArrayList<String>();
+        StringBuilder current = new StringBuilder();
+        for (int index = 0; index < line.length(); index++) {
+            char ch = line.charAt(index);
+            if (ch == '(' || ch == ')') {
+                if (current.length() > 0) {
+                    tokens.add(current.toString());
+                    current.setLength(0);
+                }
+                tokens.add(String.valueOf(ch));
+            } else if (ch == ' ' || ch == '\t' || ch == '\r' || ch == '\n') {
+                if (current.length() > 0) {
+                    tokens.add(current.toString());
+                    current.setLength(0);
+                }
+            } else {
+                current.append(ch);
+            }
+        }
+        if (current.length() > 0) {
+            tokens.add(current.toString());
+        }
+        return tokens;
+    }
+
+    private static double requireFinite(double value) throws EvalException {
+        if (Double.isNaN(value) || Double.isInfinite(value)) {
+            throw new EvalException("division_by_zero");
+        }
+        return value;
+    }
+
+    private static double lookup(ArrayList<Binding> bindings, String name) throws EvalException {
+        for (int index = bindings.size() - 1; index >= 0; index--) {
+            Binding binding = bindings.get(index);
+            if (binding.name.equals(name)) {
+                return binding.value;
+            }
+        }
+        throw new EvalException("unbound_variable");
+    }
+
+    private static Step evaluateForm(
+        ArrayList<String> tokens,
+        int startIndex,
+        ArrayList<Binding> bindings
+    ) throws EvalException {
+        if (startIndex >= tokens.size()) {
+            throw new EvalException("syntax_error");
+        }
+        String token = tokens.get(startIndex);
+        int cursor = startIndex + 1;
+
+        if (token.equals(")")) {
+            throw new EvalException("syntax_error");
+        }
+        if (!token.equals("(")) {
+            if (isValidNumber(token)) {
+                return new Step(requireFinite(Double.parseDouble(token)), cursor);
+            }
+            if (isValidIdentifier(token)) {
+                return new Step(lookup(bindings, token), cursor);
+            }
+            throw new EvalException("syntax_error");
+        }
+
+        if (cursor >= tokens.size() || tokens.get(cursor).equals(")")) {
+            throw new EvalException("syntax_error");
+        }
+        String head = tokens.get(cursor++);
+
+        if (head.equals("let")) {
+            if (cursor >= tokens.size() || !isValidIdentifier(tokens.get(cursor))) {
+                throw new EvalException("syntax_error");
+            }
+            String name = tokens.get(cursor++);
+            Step valueStep = evaluateForm(tokens, cursor, bindings);
+            bindings.add(new Binding(name, valueStep.value));
+            defer bindings.remove(bindings.size() - 1);
+            Step bodyStep = evaluateForm(tokens, valueStep.nextIndex, bindings);
+            if (bodyStep.nextIndex >= tokens.size() || !tokens.get(bodyStep.nextIndex).equals(")")) {
+                throw new EvalException("syntax_error");
+            }
+            return new Step(requireFinite(bodyStep.value), bodyStep.nextIndex + 1);
+        }
+
+        if (head.equals("call")) {
+            if (cursor >= tokens.size() || !isValidIdentifier(tokens.get(cursor))) {
+                throw new EvalException("syntax_error");
+            }
+            String functionName = tokens.get(cursor++);
+            ArrayList<Double> arguments = new ArrayList<Double>();
+            while (cursor < tokens.size() && !tokens.get(cursor).equals(")")) {
+                Step argumentStep = evaluateForm(tokens, cursor, bindings);
+                arguments.add(argumentStep.value);
+                cursor = argumentStep.nextIndex;
+            }
+            if (cursor >= tokens.size() || !tokens.get(cursor).equals(")")) {
+                throw new EvalException("syntax_error");
+            }
+            cursor++;
+
+            if (functionName.equals("abs")) {
+                if (arguments.size() != 1) { throw new EvalException("arity_mismatch"); }
+                return new Step(requireFinite(Math.abs(arguments.get(0))), cursor);
+            }
+            if (functionName.equals("min")) {
+                if (arguments.size() != 2) { throw new EvalException("arity_mismatch"); }
+                return new Step(requireFinite(Math.min(arguments.get(0), arguments.get(1))), cursor);
+            }
+            if (functionName.equals("max")) {
+                if (arguments.size() != 2) { throw new EvalException("arity_mismatch"); }
+                return new Step(requireFinite(Math.max(arguments.get(0), arguments.get(1))), cursor);
+            }
+            if (functionName.equals("pow")) {
+                if (arguments.size() != 2) { throw new EvalException("arity_mismatch"); }
+                return new Step(requireFinite(Math.pow(arguments.get(0), arguments.get(1))), cursor);
+            }
+            if (functionName.equals("clamp")) {
+                if (arguments.size() != 3) { throw new EvalException("arity_mismatch"); }
+                double clamped = Math.min(Math.max(arguments.get(0), arguments.get(1)), arguments.get(2));
+                return new Step(requireFinite(clamped), cursor);
+            }
+            throw new EvalException("unknown_function");
+        }
+
+        if (!head.equals("neg") && !head.equals("+") && !head.equals("-") && !head.equals("*") && !head.equals("/")) {
+            throw new EvalException("syntax_error");
+        }
+
+        ArrayList<Double> operands = new ArrayList<Double>();
+        while (cursor < tokens.size() && !tokens.get(cursor).equals(")")) {
+            Step operandStep = evaluateForm(tokens, cursor, bindings);
+            operands.add(operandStep.value);
+            cursor = operandStep.nextIndex;
+        }
+        if (cursor >= tokens.size() || !tokens.get(cursor).equals(")")) {
+            throw new EvalException("syntax_error");
+        }
+        cursor++;
+
+        if (head.equals("neg")) {
+            if (operands.size() != 1) { throw new EvalException("arity_mismatch"); }
+            return new Step(requireFinite(-operands.get(0)), cursor);
+        }
+        if (operands.size() != 2) {
+            throw new EvalException("arity_mismatch");
+        }
+        double left = operands.get(0);
+        double right = operands.get(1);
+        if (head.equals("+")) { return new Step(requireFinite(left + right), cursor); }
+        if (head.equals("-")) { return new Step(requireFinite(left - right), cursor); }
+        if (head.equals("*")) { return new Step(requireFinite(left * right), cursor); }
+        if (right == 0.0) { throw new EvalException("division_by_zero"); }
+        return new Step(requireFinite(left / right), cursor);
+    }
+
+    public static String evaluateLine(String line) {
+        ArrayList<String> tokens = tokenize(line);
+        if (tokens.isEmpty()) {
+            return "error syntax_error";
+        }
+        try {
+            Step step = evaluateForm(tokens, 0, new ArrayList<Binding>());
+            if (step.nextIndex != tokens.size()) {
+                return "error syntax_error";
+            }
+            double normalized = step.value == 0.0 ? 0.0 : step.value;
+            return String.format("ok %.6f", normalized);
+        } catch (EvalException error) {
+            return "error " + error.tag;
+        }
+    }
+}

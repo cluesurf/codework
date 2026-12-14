@@ -1,0 +1,60 @@
+class TreeNode
+{
+    public TreeNode? $left;
+    public TreeNode? $right;
+
+    public function __construct(TreeNode? $left, TreeNode? $right)
+    {
+        $this->left = $left;
+        $this->right = $right;
+    }
+}
+
+function make_tree(int64 $depth) : TreeNode
+{
+    if ($depth <= 0) {
+        return TreeNode(null, null);
+    }
+
+    return TreeNode(make_tree($depth - 1), make_tree($depth - 1));
+}
+
+function check_tree(TreeNode $node) : int64
+{
+    TreeNode? $left = $node->left;
+    TreeNode? $right = $node->right;
+    if ($left == null || $right == null) {
+        return 1;
+    }
+
+    return 1 + check_tree($left) + check_tree($right);
+}
+
+function run_binary_trees(int64 $requested_depth) : array<string>
+{
+    int64 $minimum_depth = 4;
+    int64 $effective_maximum = $requested_depth;
+    if ($effective_maximum < $minimum_depth + 2) {
+        $effective_maximum = $minimum_depth + 2;
+    }
+    int64 $stretch_depth = $effective_maximum + 1;
+
+    array<string> $lines = [];
+    int64 $stretch_check = check_tree(make_tree($stretch_depth));
+    $lines->push("stretch tree of depth {$stretch_depth}\t check: {$stretch_check}");
+
+    TreeNode $long_lived_tree = make_tree($effective_maximum);
+
+    for (int64 $depth = $minimum_depth; $depth <= $effective_maximum; $depth += 2) {
+        int64 $iterations = 1 << ($effective_maximum - $depth + $minimum_depth);
+        int64 $total = 0;
+        for (int64 $step = 0; $step < $iterations; $step += 1) {
+            $total += check_tree(make_tree($depth));
+        }
+        $lines->push("{$iterations}\t trees of depth {$depth}\t check: {$total}");
+    }
+
+    int64 $long_check = check_tree($long_lived_tree);
+    $lines->push("long lived tree of depth {$effective_maximum}\t check: {$long_check}");
+    return $lines;
+}

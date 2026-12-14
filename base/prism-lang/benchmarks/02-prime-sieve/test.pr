@@ -1,0 +1,14 @@
+-- CLI harness for 02-prime-sieve in Prism.
+import Os
+import Code
+
+fn main() =
+  let cli_args = Os.args()
+  let limit =
+    if Array.length(cli_args) > 1 then
+      parse_int_or(Array.get(cli_args, 1), 1000000)
+    else
+      1000000
+  match Code.prime_sieve(limit) of
+    Summary(count, last_prime, total) =>
+      println("{count} {last_prime} {total}")

@@ -1,0 +1,162 @@
+use std.math.{floor, sqrt}
+
+pub struct ImageStats:
+    width: i64
+    height: i64
+    min_u8: i64
+    max_u8: i64
+    mean: f64
+    sum: i64
+    pgm_bytes: List[u8]
+
+fn is_ws(b: u8) -> bool:
+    return b == 32 || b == 9 || b == 10 || b == 13
+
+fn read_ppm_token(bytes: &List[u8], pos: &mut i64) -> string:
+    n := bytes.len()
+    while *pos < n:
+        if bytes[*pos] == 35:
+            while *pos < n && bytes[*pos] != 10:
+                *pos += 1
+        elif is_ws(bytes[*pos]):
+            *pos += 1
+        else:
+            break
+
+    start := *pos
+    while *pos < n && !is_ws(bytes[*pos]) && bytes[*pos] != 35:
+        *pos += 1
+    return string::from_ascii(&bytes.slice(start, *pos))
+
+fn clamp_index(v: i64, lo: i64, hi: i64) -> i64:
+    if v < lo:
+        return lo
+    if v > hi:
+        return hi
+    return v
+
+pub fn process_ppm_bytes(bytes: &List[u8], out_w: i64, out_h: i64, _workers: i64) -> ImageStats:
+    mut pos: i64 = 0
+    _magic := read_ppm_token(bytes, &mut pos)
+    in_w := read_ppm_token(bytes, &mut pos).parse_i64().expect("ppm width")
+    in_h := read_ppm_token(bytes, &mut pos).parse_i64().expect("ppm height")
+    _maxval := read_ppm_token(bytes, &mut pos)
+    if pos < bytes.len() && is_ws(bytes[pos]):
+        pos += 1
+
+    in_pixels := in_w * in_h
+    mut gray: List[f64] = List::filled(in_pixels, 0.0)
+    mut i: i64 = 0
+    while i < in_pixels:
+        r := bytes[pos + i * 3] as f64
+        g := bytes[pos + i * 3 + 1] as f64
+        b := bytes[pos + i * 3 + 2] as f64
+        gray[i] = 0.299 * r + 0.587 * g + 0.114 * b
+        i += 1
+
+    out_pixels := out_w * out_h
+    mut resized: List[f64] = List::filled(out_pixels, 0.0)
+    mut dy: i64 = 0
+    while dy < out_h:
+        sy := if out_h > 1: (dy as f64) * ((in_h - 1) as f64) / ((out_h - 1) as f64) else: 0.0
+        y0 := floor(sy) as i64
+        y1 := if y0 + 1 < in_h: y0 + 1 else: in_h - 1
+        fy := sy - (y0 as f64)
+        mut dx: i64 = 0
+        while dx < out_w:
+            sx := if out_w > 1: (dx as f64) * ((in_w - 1) as f64) / ((out_w - 1) as f64) else: 0.0
+            x0 := floor(sx) as i64
+            x1 := if x0 + 1 < in_w: x0 + 1 else: in_w - 1
+            fx := sx - (x0 as f64)
+
+            v00 := gray[y0 * in_w + x0]
+            v10 := gray[y0 * in_w + x1]
+            v01 := gray[y1 * in_w + x0]
+            v11 := gray[y1 * in_w + x1]
+            top := v00 * (1.0 - fx) + v10 * fx
+            bot := v01 * (1.0 - fx) + v11 * fx
+            resized[dy * out_w + dx] = top * (1.0 - fy) + bot * fy
+            dx += 1
+        dy += 1
+
+    weights: List[f64] = [1.0, 4.0, 6.0, 4.0, 1.0]
+    mut blurred: List[f64] = List::filled(out_pixels, 0.0)
+    mut y: i64 = 0
+    while y < out_h:
+        mut x: i64 = 0
+        while x < out_w:
+            mut acc: f64 = 0.0
+            mut ky: i64 = -2
+            while ky <= 2:
+                sy := clamp_index(y + ky, 0, out_h - 1)
+                wy := weights[ky + 2]
+                mut kx: i64 = -2
+                while kx <= 2:
+                    sx := clamp_index(x + kx, 0, out_w - 1)
+                    acc += resized[sy * out_w + sx] * (wy * weights[kx + 2])
+                    kx += 1
+                ky += 1
+            blurred[y * out_w + x] = acc / 256.0
+            x += 1
+        y += 1
+
+    mut sobel: List[f64] = List::filled(out_pixels, 0.0)
+    mut min_v: f64 = 1.0e300
+    mut max_v: f64 = -1.0e300
+    y = 0
+    while y < out_h:
+        ym := clamp_index(y - 1, 0, out_h - 1)
+        yp := clamp_index(y + 1, 0, out_h - 1)
+        mut x: i64 = 0
+        while x < out_w:
+            xm := clamp_index(x - 1, 0, out_w - 1)
+            xp := clamp_index(x + 1, 0, out_w - 1)
+            tl := blurred[ym * out_w + xm]
+            tc := blurred[ym * out_w + x]
+            tr := blurred[ym * out_w + xp]
+            ml := blurred[y * out_w + xm]
+            mr := blurred[y * out_w + xp]
+            bl := blurred[yp * out_w + xm]
+            bc := blurred[yp * out_w + x]
+            br := blurred[yp * out_w + xp]
+
+            gx := -tl + tr - 2.0 * ml + 2.0 * mr - bl + br
+            gy := -tl - 2.0 * tc - tr + bl + 2.0 * bc + br
+            mag := sqrt(gx * gx + gy * gy)
+            sobel[y * out_w + x] = mag
+            if mag < min_v:
+                min_v = mag
+            if mag > max_v:
+                max_v = mag
+            x += 1
+        y += 1
+
+    header := "P5\n$out_w $out_h\n255\n"
+    mut pgm: List[u8] = header.as_bytes().clone()
+    span := max_v - min_v
+    mut min_u8: i64 = 255
+    mut max_u8: i64 = 0
+    mut sum: i64 = 0
+
+    mut idx: i64 = 0
+    while idx < out_pixels:
+        mut px: i64 = 0
+        if span >= 1.0e-12:
+            px = clamp_index(floor((sobel[idx] - min_v) * 255.0 / span + 0.5) as i64, 0, 255)
+        pgm.push(px as u8)
+        if px < min_u8:
+            min_u8 = px
+        if px > max_u8:
+            max_u8 = px
+        sum += px
+        idx += 1
+
+    return ImageStats {
+        width: out_w,
+        height: out_h,
+        min_u8: min_u8,
+        max_u8: max_u8,
+        mean: (sum as f64) / (out_pixels as f64),
+        sum: sum,
+        pgm_bytes: pgm,
+    }

@@ -1,0 +1,77 @@
+import Std.Array.{Array}
+
+type MatrixSummary(
+  size: Int,
+  trace: Float,
+  sum: Float,
+  corner_first: Float,
+  corner_mid: Float,
+  corner_last: Float,
+)
+
+fn inner_j(c: Array[Float], b: Array[Float], row_i: Int, row_k: Int, aik: Float, j: Int, n: Int) {
+  if j < n {
+    idx = row_i + j
+    Array.set(c, idx, Array.get(c, idx) + aik * Array.get(b, row_k + j))
+    inner_j(c, b, row_i, row_k, aik, j + 1, n)
+  }
+}
+
+fn inner_k(a: Array[Float], b: Array[Float], c: Array[Float], row_i: Int, k: Int, n: Int) {
+  if k < n {
+    aik = Array.get(a, row_i + k)
+    inner_j(c, b, row_i, k * n, aik, 0, n)
+    inner_k(a, b, c, row_i, k + 1, n)
+  }
+}
+
+fn outer_i(a: Array[Float], b: Array[Float], c: Array[Float], i: Int, n: Int) {
+  if i < n {
+    inner_k(a, b, c, i * n, 0, n)
+    outer_i(a, b, c, i + 1, n)
+  }
+}
+
+fn sum_diag(c: Array[Float], d: Int, n: Int, acc: Float) -> Float {
+  if d >= n {
+    acc
+  } else {
+    sum_diag(c, d + 1, n, acc + Array.get(c, d * n + d))
+  }
+}
+
+fn sum_all(c: Array[Float], i: Int, count: Int, acc: Float) -> Float {
+  if i >= count {
+    acc
+  } else {
+    sum_all(c, i + 1, count, acc + Array.get(c, i))
+  }
+}
+
+## Multiply dense row-major square f64 matrices A and B in i-k-j order.
+fn multiply_matrices(n: Int, a: Array[Float], b: Array[Float]) -> MatrixSummary {
+  count = n * n
+  c = Array.filled(count, 0.0)
+  outer_i(a, b, c, 0, n)
+  trace = sum_diag(c, 0, n, 0.0)
+  total = sum_all(c, 0, count, 0.0)
+  mid = n / 2
+  MatrixSummary(
+    size: n,
+    trace:,
+    sum: total,
+    corner_first: Array.get(c, 0),
+    corner_mid: Array.get(c, mid * n + mid),
+    corner_last: Array.get(c, (n - 1) * n + (n - 1)),
+  )
+}
+
+## Parse N, A, and B from whitespace-separated text and compute the summary.
+fn parse_and_multiply(text: String) -> MatrixSummary {
+  tokens = String.split_whitespace(text) |> Array.from_list
+  n = Array.get(tokens, 0) |> Int.parse |> Option.or(1)
+  count = n * n
+  a = Array.init(count, |i| Array.get(tokens, 1 + i) |> Float.parse |> Option.or(0.0))
+  b = Array.init(count, |j| Array.get(tokens, 1 + count + j) |> Float.parse |> Option.or(0.0))
+  multiply_matrices(n, a, b)
+}

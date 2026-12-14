@@ -1,0 +1,501 @@
+#include <ctype.h>
+#include <math.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+enum ExprKind {
+    EXPR_NUMBER = 0,
+    EXPR_VAR = 1,
+    EXPR_NEG = 2,
+    EXPR_BIN = 3,
+    EXPR_LET = 4,
+    EXPR_CALL = 5
+};
+
+struct Expr {
+    int kind;
+    double number;
+    char *name;
+    char op;
+    Expr *first;
+    Expr *second;
+    Expr **args;
+    size_t arg_count;
+};
+
+struct Token {
+    int kind; /* 1='(', 2=')', 3=number, 4=ident, 5=op */
+    double number;
+    char *text;
+};
+
+struct TokenList {
+    Token *items;
+    size_t count;
+    size_t capacity;
+};
+
+struct Binding {
+    const char *name;
+    double value;
+    const Binding *parent;
+};
+
+static void free_tokens(TokenList *list)
+{
+    for (size_t i = 0; i < list->count; i++) {
+        free(list->items[i].text);
+    }
+    free(list->items);
+    list->items = NULL;
+    list->count = 0;
+    list->capacity = 0;
+}
+
+static void free_expr(Expr *e)
+{
+    if (!e) {
+        return;
+    }
+    free(e->name);
+    free_expr(e->first);
+    free_expr(e->second);
+    for (size_t i = 0; i < e->arg_count; i++) {
+        free_expr(e->args[i]);
+    }
+    free(e->args);
+    free(e);
+}
+
+static int push_token(TokenList *list, Token tok)
+{
+    if (list->count >= list->capacity) {
+        size_t next_cap = list->capacity == 0 ? 32 : list->capacity * 2;
+        Token *grown = (Token *)realloc(list->items, next_cap * sizeof(Token));
+        if (!grown) {
+            return -1;
+        }
+        list->items = grown;
+        list->capacity = next_cap;
+    }
+    list->items[list->count++] = tok;
+    return 0;
+}
+
+static int tokenize_line(const char *src, TokenList *out)
+{
+    size_t i = 0;
+    while (src[i] != '\0') {
+        while (src[i] == ' ' || src[i] == '\t' || src[i] == '\r' || src[i] == '\n') {
+            i++;
+        }
+        if (src[i] == '\0') {
+            break;
+        }
+        char c = src[i];
+        if (c == '(' || c == ')') {
+            Token tok = { c == '(' ? 1 : 2, 0.0, NULL };
+            if (push_token(out, tok) != 0) {
+                return -1;
+            }
+            i++;
+            continue;
+        }
+        if ((c >= '0' && c <= '9') ||
+            (c == '-' && src[i + 1] >= '0' && src[i + 1] <= '9')) {
+            size_t start = i;
+            if (src[i] == '-') {
+                i++;
+            }
+            while (src[i] >= '0' && src[i] <= '9') {
+                i++;
+            }
+            if (src[i] == '.') {
+                i++;
+                if (!(src[i] >= '0' && src[i] <= '9')) {
+                    return -1;
+                }
+                while (src[i] >= '0' && src[i] <= '9') {
+                    i++;
+                }
+            }
+            if (isalpha((unsigned char)src[i]) || src[i] == '_' || src[i] == '.') {
+                return -1;
+            }
+            size_t len = i - start;
+            char *buf = (char *)malloc(len + 1);
+            if (!buf) {
+                return -1;
+            }
+            memcpy(buf, src + start, len);
+            buf[len] = '\0';
+            double val = strtod(buf, NULL);
+            free(buf);
+            Token tok = { 3, val, NULL };
+            if (push_token(out, tok) != 0) {
+                return -1;
+            }
+            continue;
+        }
+        if (c == '+' || c == '-' || c == '*' || c == '/') {
+            char *buf = (char *)malloc(2);
+            if (!buf) {
+                return -1;
+            }
+            buf[0] = c;
+            buf[1] = '\0';
+            Token tok = { 5, 0.0, buf };
+            if (push_token(out, tok) != 0) {
+                free(buf);
+                return -1;
+            }
+            i++;
+            continue;
+        }
+        if (isalpha((unsigned char)c) || c == '_') {
+            size_t start = i;
+            while (isalnum((unsigned char)src[i]) || src[i] == '_') {
+                i++;
+            }
+            size_t len = i - start;
+            char *buf = (char *)malloc(len + 1);
+            if (!buf) {
+                return -1;
+            }
+            memcpy(buf, src + start, len);
+            buf[len] = '\0';
+            Token tok = { 4, 0.0, buf };
+            if (push_token(out, tok) != 0) {
+                free(buf);
+                return -1;
+            }
+            continue;
+        }
+        return -1;
+    }
+    return 0;
+}
+
+static char *dup_string(const char *s)
+{
+    size_t len = strlen(s);
+    char *copy = (char *)malloc(len + 1);
+    if (!copy) {
+        return NULL;
+    }
+    memcpy(copy, s, len + 1);
+    return copy;
+}
+
+static Expr *!error parse_expr(const TokenList *tokens, size_t *pos)
+{
+    if (*pos >= tokens->count) {
+        return err(1, "syntax_error");
+    }
+    Token tok = tokens->items[*pos];
+    if (tok.kind == 3) {
+        (*pos)++;
+        Expr *e = (Expr *)calloc(1, sizeof(Expr));
+        e->kind = EXPR_NUMBER;
+        e->number = tok.number;
+        return e;
+    }
+    if (tok.kind == 4) {
+        (*pos)++;
+        Expr *e = (Expr *)calloc(1, sizeof(Expr));
+        e->kind = EXPR_VAR;
+        e->name = dup_string(tok.text);
+        return e;
+    }
+    if (tok.kind != 1) {
+        return err(1, "syntax_error");
+    }
+    (*pos)++;
+    if (*pos >= tokens->count || tokens->items[*pos].kind == 2) {
+        return err(1, "syntax_error");
+    }
+
+    Token head = tokens->items[*pos];
+    (*pos)++;
+
+    if (head.kind == 5) {
+        char op = head.text[0];
+        Expr *args_arr[64] = { NULL };
+        size_t n_args = 0;
+        while (*pos < tokens->count && tokens->items[*pos].kind != 2) {
+            Expr *arg = parse_expr(tokens, pos) catch e {
+                for (size_t k = 0; k < n_args; k++) {
+                    free_expr(args_arr[k]);
+                }
+                return err(e.id, e.msg);
+            };
+            if (n_args < 64) {
+                args_arr[n_args++] = arg;
+            } else {
+                free_expr(arg);
+                n_args++;
+            }
+        }
+        if (*pos >= tokens->count || tokens->items[*pos].kind != 2) {
+            for (size_t k = 0; k < n_args && k < 64; k++) {
+                free_expr(args_arr[k]);
+            }
+            return err(1, "syntax_error");
+        }
+        (*pos)++;
+        if (n_args != 2) {
+            for (size_t k = 0; k < n_args && k < 64; k++) {
+                free_expr(args_arr[k]);
+            }
+            return err(4, "arity_mismatch");
+        }
+        Expr *e = (Expr *)calloc(1, sizeof(Expr));
+        e->kind = EXPR_BIN;
+        e->op = op;
+        e->first = args_arr[0];
+        e->second = args_arr[1];
+        return e;
+    }
+
+    if (head.kind != 4) {
+        return err(1, "syntax_error");
+    }
+
+    if (strcmp(head.text, "neg") == 0) {
+        Expr *args_arr[16] = { NULL };
+        size_t n_args = 0;
+        while (*pos < tokens->count && tokens->items[*pos].kind != 2) {
+            Expr *arg = parse_expr(tokens, pos) catch e {
+                for (size_t k = 0; k < n_args; k++) {
+                    free_expr(args_arr[k]);
+                }
+                return err(e.id, e.msg);
+            };
+            if (n_args < 16) {
+                args_arr[n_args++] = arg;
+            } else {
+                free_expr(arg);
+                n_args++;
+            }
+        }
+        if (*pos >= tokens->count || tokens->items[*pos].kind != 2) {
+            for (size_t k = 0; k < n_args && k < 16; k++) {
+                free_expr(args_arr[k]);
+            }
+            return err(1, "syntax_error");
+        }
+        (*pos)++;
+        if (n_args != 1) {
+            for (size_t k = 0; k < n_args && k < 16; k++) {
+                free_expr(args_arr[k]);
+            }
+            return err(4, "arity_mismatch");
+        }
+        Expr *e = (Expr *)calloc(1, sizeof(Expr));
+        e->kind = EXPR_NEG;
+        e->first = args_arr[0];
+        return e;
+    }
+
+    if (strcmp(head.text, "let") == 0) {
+        if (*pos >= tokens->count || tokens->items[*pos].kind != 4) {
+            return err(1, "syntax_error");
+        }
+        char *var_name = dup_string(tokens->items[*pos].text);
+        (*pos)++;
+        Expr *val_expr = parse_expr(tokens, pos) catch e {
+            free(var_name);
+            return err(e.id, e.msg);
+        };
+        Expr *body_expr = parse_expr(tokens, pos) catch e {
+            free(var_name);
+            free_expr(val_expr);
+            return err(e.id, e.msg);
+        };
+        if (*pos >= tokens->count || tokens->items[*pos].kind != 2) {
+            free(var_name);
+            free_expr(val_expr);
+            free_expr(body_expr);
+            return err(1, "syntax_error");
+        }
+        (*pos)++;
+        Expr *e = (Expr *)calloc(1, sizeof(Expr));
+        e->kind = EXPR_LET;
+        e->name = var_name;
+        e->first = val_expr;
+        e->second = body_expr;
+        return e;
+    }
+
+    if (strcmp(head.text, "call") == 0) {
+        if (*pos >= tokens->count || tokens->items[*pos].kind != 4) {
+            return err(1, "syntax_error");
+        }
+        char *fn_name = dup_string(tokens->items[*pos].text);
+        (*pos)++;
+        size_t cap = 8;
+        size_t n_args = 0;
+        Expr **args = (Expr **)malloc(cap * sizeof(Expr *));
+        while (*pos < tokens->count && tokens->items[*pos].kind != 2) {
+            Expr *arg = parse_expr(tokens, pos) catch e {
+                free(fn_name);
+                for (size_t k = 0; k < n_args; k++) {
+                    free_expr(args[k]);
+                }
+                free(args);
+                return err(e.id, e.msg);
+            };
+            if (n_args >= cap) {
+                cap *= 2;
+                args = (Expr **)realloc(args, cap * sizeof(Expr *));
+            }
+            args[n_args++] = arg;
+        }
+        if (*pos >= tokens->count || tokens->items[*pos].kind != 2) {
+            free(fn_name);
+            for (size_t k = 0; k < n_args; k++) {
+                free_expr(args[k]);
+            }
+            free(args);
+            return err(1, "syntax_error");
+        }
+        (*pos)++;
+        Expr *e = (Expr *)calloc(1, sizeof(Expr));
+        e->kind = EXPR_CALL;
+        e->name = fn_name;
+        e->args = args;
+        e->arg_count = n_args;
+        return e;
+    }
+
+    return err(1, "syntax_error");
+}
+
+static double!error eval_expr(const Expr *e, const Binding *env)
+{
+    if (e->kind == EXPR_NUMBER) {
+        return e->number;
+    }
+    if (e->kind == EXPR_VAR) {
+        const Binding *cur = env;
+        while (cur) {
+            if (strcmp(cur->name, e->name) == 0) {
+                return cur->value;
+            }
+            cur = cur->parent;
+        }
+        return err(2, "unbound_variable");
+    }
+    if (e->kind == EXPR_NEG) {
+        double v = try eval_expr(e->first, env);
+        double res = -v;
+        if (!isfinite(res)) {
+            return err(5, "division_by_zero");
+        }
+        return res;
+    }
+    if (e->kind == EXPR_BIN) {
+        double a = try eval_expr(e->first, env);
+        double b = try eval_expr(e->second, env);
+        double res = 0.0;
+        if (e->op == '+') {
+            res = a + b;
+        } else if (e->op == '-') {
+            res = a - b;
+        } else if (e->op == '*') {
+            res = a * b;
+        } else if (e->op == '/') {
+            if (b == 0.0) {
+                return err(5, "division_by_zero");
+            }
+            res = a / b;
+        }
+        if (!isfinite(res)) {
+            return err(5, "division_by_zero");
+        }
+        return res;
+    }
+    if (e->kind == EXPR_LET) {
+        double val = try eval_expr(e->first, env);
+        Binding next = { e->name, val, env };
+        return eval_expr(e->second, &next);
+    }
+    if (e->kind == EXPR_CALL) {
+        double vals[8] = { 0.0 };
+        if (strcmp(e->name, "abs") == 0) {
+            if (e->arg_count != 1) {
+                return err(4, "arity_mismatch");
+            }
+            vals[0] = try eval_expr(e->args[0], env);
+            return fabs(vals[0]);
+        }
+        if (strcmp(e->name, "min") == 0) {
+            if (e->arg_count != 2) {
+                return err(4, "arity_mismatch");
+            }
+            vals[0] = try eval_expr(e->args[0], env);
+            vals[1] = try eval_expr(e->args[1], env);
+            return vals[0] < vals[1] ? vals[0] : vals[1];
+        }
+        if (strcmp(e->name, "max") == 0) {
+            if (e->arg_count != 2) {
+                return err(4, "arity_mismatch");
+            }
+            vals[0] = try eval_expr(e->args[0], env);
+            vals[1] = try eval_expr(e->args[1], env);
+            return vals[0] > vals[1] ? vals[0] : vals[1];
+        }
+        if (strcmp(e->name, "pow") == 0) {
+            if (e->arg_count != 2) {
+                return err(4, "arity_mismatch");
+            }
+            vals[0] = try eval_expr(e->args[0], env);
+            vals[1] = try eval_expr(e->args[1], env);
+            double res = pow(vals[0], vals[1]);
+            if (!isfinite(res)) {
+                return err(5, "division_by_zero");
+            }
+            return res;
+        }
+        if (strcmp(e->name, "clamp") == 0) {
+            if (e->arg_count != 3) {
+                return err(4, "arity_mismatch");
+            }
+            vals[0] = try eval_expr(e->args[0], env);
+            vals[1] = try eval_expr(e->args[1], env);
+            vals[2] = try eval_expr(e->args[2], env);
+            double lo_applied = vals[0] > vals[1] ? vals[0] : vals[1];
+            return lo_applied < vals[2] ? lo_applied : vals[2];
+        }
+        return err(3, "unknown_function");
+    }
+    return err(1, "syntax_error");
+}
+
+double!error evaluate_expression_line(const char *line)
+{
+    TokenList tokens = { NULL, 0, 0 };
+    defer free_tokens(&tokens);
+
+    if (tokenize_line(line, &tokens) != 0 || tokens.count == 0) {
+        return err(1, "syntax_error");
+    }
+
+    size_t pos = 0;
+    Expr *root = try parse_expr(&tokens, &pos);
+    defer free_expr(root);
+
+    if (pos != tokens.count) {
+        return err(1, "syntax_error");
+    }
+
+    double val = try eval_expr(root, NULL);
+    if (!isfinite(val)) {
+        return err(5, "division_by_zero");
+    }
+    if (val == 0.0) {
+        val = 0.0;
+    }
+    return val;
+}

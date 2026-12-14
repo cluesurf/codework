@@ -1,0 +1,35 @@
+// CLI harness for 08-image-processing in Vx.
+import std::env;
+import std::fs;
+import std::fmt;
+import code;
+
+fn main() -> i32 {
+  let cli_args = env::args();
+  if cli_args.len() < 5 {
+    print("Usage: program <input_ppm> <output_pgm> <out_width> <out_height> [workers]");
+    return 1;
+  }
+
+  let raw = fs::read_bytes(&cli_args[1]);
+  let out_width = cli_args[3].parse_i64() as usize;
+  let out_height = cli_args[4].parse_i64() as usize;
+  let result = code::process_image(&raw, out_width, out_height);
+  fs::write_bytes(&cli_args[2], &result.pgm_bytes);
+
+  print(
+    "dimensions ",
+    result.width,
+    "x",
+    result.height,
+    " min ",
+    result.minimum_byte,
+    " max ",
+    result.maximum_byte,
+    " mean ",
+    fmt::fixed(result.mean, 4),
+    " sum ",
+    result.sum,
+  );
+  return 0;
+}

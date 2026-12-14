@@ -1,0 +1,75 @@
+import "std/mem"
+import "std/bytes"
+import "std/collections"
+import "std/strings"
+
+struct WordEntry {
+    word  string
+    count i64
+}
+
+struct WordStats {
+    entries     collections.List[WordEntry]
+    totalWords  i64
+    uniqueWords i64
+}
+
+func isAsciiLetter(b u8) bool {
+    return (b >= 65 && b <= 90) || (b >= 97 && b <= 122)
+}
+
+func toAsciiLower(b u8) u8 {
+    if b >= 65 && b <= 90 {
+        return b + 32
+    }
+    return b
+}
+
+func CountWords(alloc *mem.Allocator, raw []u8) !WordStats {
+    mut counts := collections.NewMap[string, i64](alloc)
+    defer counts.Deinit()
+
+    mut buf := bytes.NewBuffer(alloc)
+    defer buf.Deinit()
+    mut totalWords := i64(0)
+
+    for i in 0..raw.len {
+        b := raw[i]
+        if isAsciiLetter(b) {
+            try buf.Push(toAsciiLower(b))
+        } else if buf.Len() > 0 {
+            word := try buf.ToOwnedString(alloc)
+            prev := counts.Get(word) orelse 0
+            try counts.Put(word, prev+1)
+            totalWords = totalWords + 1
+            buf.Reset()
+        }
+    }
+
+    if buf.Len() > 0 {
+        word := try buf.ToOwnedString(alloc)
+        prev := counts.Get(word) orelse 0
+        try counts.Put(word, prev+1)
+        totalWords = totalWords + 1
+    }
+
+    mut entries := collections.NewList[WordEntry](alloc)
+    for k, v in counts.Entries() {
+        try entries.Push(WordEntry{word: k, count: v})
+    }
+
+    collections.SortBy(entries.Slice(), func(a WordEntry, b WordEntry) int {
+        if a.count != b.count {
+            if b.count > a.count { return 1 }
+            return -1
+        }
+        return strings.Compare(a.word, b.word)
+    })
+
+    uniqueWords := i64(entries.Len())
+    return WordStats{
+        entries:     entries,
+        totalWords:  totalWords,
+        uniqueWords: uniqueWords,
+    }
+}

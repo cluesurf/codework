@@ -1,0 +1,14 @@
+package org.codework.benchmark;
+
+import ironwood.util.ArrayList;
+
+public class Test {
+
+    public static void main(String[] args) {
+        int requestedDepth = args.length > 0 ? Integer.parseInt(args[0]) : 14;
+        ArrayList<String> lines = Code.runBinaryTrees(requestedDepth);
+        for (int index = 0; index < lines.size(); index++) {
+            System.out.println(lines.get(index));
+        }
+    }
+}

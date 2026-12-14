@@ -1,0 +1,41 @@
+import code.{JobOutcome, parseJobs, runJobs}
+
+export fun main(io: Io): Unit {
+  val args = io.args()
+  if (args.len() < 4u64) {
+    io.eprintln("Usage: concurrent-tasks <base_url> <jobs_file> <concurrency>")
+    return
+  }
+
+  val baseUrl = &args[1u64]
+  val jobsText = io.fs().readText(&args[2u64]).expect("read jobs file")
+  val concurrency = args[3u64].parseU64().unwrapOr(1u64)
+
+  val jobs = parseJobs(&jobsText)
+  val results = runJobs(&io, baseUrl, &jobs, concurrency)
+
+  var okCount: U64 = 0u64
+  var failCount: U64 = 0u64
+  var checksum: I64 = 0i64
+
+  for (i in 0u64 until results.len()) {
+    val res = &results[i]
+    when (&res.outcome) {
+      is JobOutcome.Ok(v) -> {
+        io.println("${res.id} ok ${*v}")
+        okCount = okCount + 1u64
+        checksum = checksum + *v
+      }
+      is JobOutcome.HttpError(code) -> {
+        io.println("${res.id} http_error ${*code}")
+        failCount = failCount + 1u64
+      }
+      is JobOutcome.Timeout -> {
+        io.println("${res.id} timeout")
+        failCount = failCount + 1u64
+      }
+    }
+  }
+
+  io.println("completed ${okCount} failed ${failCount} checksum ${checksum}")
+}

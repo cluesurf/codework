@@ -1,0 +1,21 @@
+import Code
+
+extern argv: List str = sys.argv
+extern pure parse_int: str -> int = builtins.int
+extern read_file_text: str -> str = pathlib.Path.read_text
+
+let base_url = argv[1]
+let jobs_path = argv[2]
+let concurrency = parse_int argv[3]
+
+let content = read_file_text jobs_path
+let mut jobs = []
+for line in String.lines content:
+  let trimmed = String.trim line
+  if String.len trimmed > 0 && !String.starts_with "#" trimmed:
+    let parts = String.split_whitespace trimmed
+    jobs <- List.append jobs (Code.JobSpec { identifier = parts[0], timeout_milliseconds = parse_int parts[1] })
+
+let lines = Code.run_concurrent_jobs base_url jobs concurrency
+for line in lines:
+  print line

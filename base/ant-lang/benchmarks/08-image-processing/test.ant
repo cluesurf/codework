@@ -1,0 +1,15 @@
+import "./code.ant" Code
+
+var args = Os.args()
+var inPath = Array.get(args, 0) ?? ""
+var outPath = Array.get(args, 1) ?? ""
+var outW = Result.unwrapOr(Int.parse(Array.get(args, 2) ?? "0"), 0)
+var outH = Result.unwrapOr(Int.parse(Array.get(args, 3) ?? "0"), 0)
+if inPath == "" || outPath == "" || outW <= 0 || outH <= 0 {
+  panic("usage: image-processing <input_ppm> <output_pgm> <out_width> <out_height> [workers]")
+}
+
+var raw = Result.unwrap(File.readBytes(inPath))
+var result = Result.unwrap(Code.processImage(raw, outW, outH))
+_ = Result.unwrap(File.writeBytes(outPath, result.pgmBytes))
+println("dimensions ${result.width}x${result.height} min ${result.minByte} max ${result.maxByte} mean ${Float.format(result.mean, 4)} sum ${result.sum}")

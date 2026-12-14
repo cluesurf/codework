@@ -1,0 +1,61 @@
+struct MatrixSummary {
+  size: U64,
+  trace: F64,
+  sum: F64,
+  cornerFirst: F64,
+  cornerMid: F64,
+  cornerLast: F64,
+}
+
+export fun multiplyMatrices(n: U64, a: &Vec<F64>, b: &Vec<F64>): MatrixSummary {
+  val count = n * n
+  var c = Vec.filled<F64>(count, 0.0)
+
+  for (i in 0u64 until n) {
+    val rowI = i * n
+    for (k in 0u64 until n) {
+      val aik = a[rowI + k]
+      val rowK = k * n
+      for (j in 0u64 until n) {
+        c[rowI + j] = c[rowI + j] + aik * b[rowK + j]
+      }
+    }
+  }
+
+  var trace: F64 = 0.0
+  for (d in 0u64 until n) {
+    trace = trace + c[d * n + d]
+  }
+
+  var total: F64 = 0.0
+  for (idx in 0u64 until count) {
+    total = total + c[idx]
+  }
+
+  val mid = n / 2u64
+  MatrixSummary(
+    n,
+    trace,
+    total,
+    c[0u64],
+    c[mid * n + mid],
+    c[(n - 1u64) * n + (n - 1u64)]
+  )
+}
+
+export fun parseAndMultiply(text: &String): MatrixSummary {
+  val tokens = text.splitWhitespace()
+  val n = tokens[0u64].parseU64().expect("matrix size")
+  val count = n * n
+  var a = Vec.withCapacity<F64>(count)
+  var b = Vec.withCapacity<F64>(count)
+
+  for (i in 0u64 until count) {
+    a.push(tokens[1u64 + i].parseF64().expect("matrix A value"))
+  }
+  for (j in 0u64 until count) {
+    b.push(tokens[1u64 + count + j].parseF64().expect("matrix B value"))
+  }
+
+  multiplyMatrices(n, &a, &b)
+}

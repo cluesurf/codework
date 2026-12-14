@@ -1,0 +1,16 @@
+module main
+
+import code::{evaluate_line}
+
+args = Program.args
+if args.size < 1
+  puts "Usage: test.iyi <input_file>"
+  exit 1
+end
+
+content = File.read(args[0])
+content.each_line do |raw|
+  trimmed = raw.strip
+  next if trimmed.empty? || trimmed.starts_with?('#')
+  puts evaluate_line(trimmed)
+end

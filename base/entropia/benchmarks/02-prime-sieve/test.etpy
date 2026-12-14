@@ -1,0 +1,22 @@
+// BOF harness for 02-prime-sieve in Entropia.
+use bof;
+use code;
+
+fn go(args: char*, len: int) -> void {
+    var limit: u64 = 1000000;
+    if len > 0 {
+        var parser: datap;
+        BeaconDataParse(&parser, args, len);
+        var arg_val: int = BeaconDataInt(&parser);
+        if arg_val >= 0 {
+            limit = (u64)arg_val;
+        }
+    }
+
+    var result: SieveSummary = prime_sieve(limit);
+    BeaconPrintf(CALLBACK_OUTPUT, str.format("{u} {u} {u}\n",
+                                             result.count,
+                                             result.last_prime,
+                                             result.sum));
+    ret;
+}

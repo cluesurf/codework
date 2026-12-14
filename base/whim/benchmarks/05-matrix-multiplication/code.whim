@@ -1,0 +1,55 @@
+/** Multiplies two dense row-major NxN float matrices in i-k-j order. */
+function multiply_matrices(int $size, vec<float> $left, vec<float> $right): vec<float> {
+  $total_cells = $size * $size;
+  $out = vec[];
+  $idx = 0;
+  while ($idx < $total_cells) {
+    $out[] = 0.0;
+    $idx++;
+  }
+
+  $i = 0;
+  while ($i < $size) {
+    $row_a = $i * $size;
+    $row_c = $i * $size;
+    $k = 0;
+    while ($k < $size) {
+      $aik = $left[$row_a + $k];
+      $row_b = $k * $size;
+      $j = 0;
+      while ($j < $size) {
+        $out[$row_c + $j] = $out[$row_c + $j] + $aik * $right[$row_b + $j];
+        $j++;
+      }
+      $k++;
+    }
+    $i++;
+  }
+
+  return $out;
+}
+
+/** Returns (trace, sum, c00, c_mid, c_last) for an NxN matrix. */
+function summarize_matrix(int $size, vec<float> $mat): (float, float, float, float, float) {
+  $trace = 0.0;
+  $total = 0.0;
+  $i = 0;
+  while ($i < $size) {
+    $trace = $trace + $mat[$i * $size + $i];
+    $row = $i * $size;
+    $j = 0;
+    while ($j < $size) {
+      $total = $total + $mat[$row + $j];
+      $j++;
+    }
+    $i++;
+  }
+  $mid = ($size / 2) as int;
+  return (
+    $trace,
+    $total,
+    $mat[0],
+    $mat[$mid * $size + $mid],
+    $mat[($size - 1) * $size + ($size - 1)],
+  );
+}

@@ -1,0 +1,37 @@
+enum Unary {
+  Zero,
+  Succ(pred: Box<Unary>),
+}
+
+export fun addUnary(a: Unary, b: Unary): Unary =
+  when (a) {
+    is Unary.Zero -> b
+    is Unary.Succ(p) -> Unary.Succ(Box.new(addUnary(*p, b)))
+  }
+
+export fun addU64(a: U64, b: U64): U64 = a + b
+
+law add_unary_zero_left(a: Unary):
+  addUnary(Unary.Zero, a) == a
+  proof by simp
+
+law add_unary_zero_right(a: Unary):
+  addUnary(a, Unary.Zero) == a
+  proof by induction a
+
+law add_unary_succ_right(a: Unary, b: Unary):
+  addUnary(a, Unary.Succ(Box.new(b))) == Unary.Succ(Box.new(addUnary(a, b)))
+  proof by induction a
+
+law add_unary_commutativity(a: Unary, b: Unary):
+  addUnary(a, b) == addUnary(b, a)
+  proof by induction a
+
+law add_u64_zero_right(a: U64):
+  addU64(a, 0u64) == a
+  proof by bv
+
+law add_u64_commutativity(a: U64, b: U64):
+  (a > 0x7fffffffffffffffu64 || b > 0x7fffffffffffffffu64) ||
+  addU64(a, b) == addU64(b, a)
+  proof by bv

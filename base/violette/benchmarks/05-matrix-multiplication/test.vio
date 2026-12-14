@@ -1,0 +1,55 @@
+package main
+
+using os (args, open_file)
+using code (multiply_matrices)
+
+func split_whitespace(text: String) -> [String] {
+    let mut tokens: [String] = []
+    let mut current = ""
+    for character in text.chars() {
+        if character == ' ' || character == '\n' || character == '\r' || character == '\t' {
+            if !current.is_empty() {
+                tokens.push(current)
+                current = ""
+            }
+        } else {
+            current = current + character.to_string()
+        }
+    }
+    if !current.is_empty() {
+        tokens.push(current)
+    }
+    return tokens
+}
+
+func main() {
+    let arguments = args()
+    let file = open_file(arguments[1])
+    defer file.close()
+    let tokens = file.read_all_text() ~> split_whitespace
+
+    let size = tokens[0].parse_int64()
+    let cell_count = size * size
+    let mut left: [Float64] = []
+    let mut right: [Float64] = []
+
+    for index in 0..cell_count {
+        left.push(tokens[1 + index].parse_float64())
+    }
+    for index in 0..cell_count {
+        right.push(tokens[1 + cell_count + index].parse_float64())
+    }
+
+    let summary = multiply_matrices(size, left, right)
+    println("size " + summary.size.to_string())
+    println("trace " + summary.trace.format_fixed(6))
+    println("sum " + summary.total_sum.format_fixed(6))
+    println(
+        "corners "
+        + summary.corner_first.format_fixed(6)
+        + " "
+        + summary.corner_middle.format_fixed(6)
+        + " "
+        + summary.corner_last.format_fixed(6)
+    )
+}

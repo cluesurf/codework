@@ -1,0 +1,16 @@
+use "code.eco";
+
+array<string> $arguments = cli_args();
+string $content = guard read_file_text($arguments[1]) else ($error) {
+    echo "error {$error}";
+    return;
+};
+
+array<string> $lines = $content->lines();
+for (int64 $index = 0; $index < $lines->len(); $index += 1) {
+    string $trimmed = $lines[$index]->trim();
+    if ($trimmed->empty() || $trimmed->starts_with('#')) {
+        continue;
+    }
+    echo evaluate_expression_line($trimmed);
+}

@@ -1,0 +1,26 @@
+// Bounded concurrent HTTP task runner in J++.
+
+fn execute_job(base_url, job) {
+    let url = format("{0}/job/{1}", [base_url, job.id]);
+    let resp = http_get_timeout(url, job.timeout_ms);
+    if resp.timed_out {
+        {id: job.id, status: "timeout", code: 0, value: 0}
+    } else if resp.status != 200 {
+        {id: job.id, status: "http_error", code: resp.status, value: 0}
+    } else {
+        let parsed = try_parse_int(trim(resp.body));
+        if parsed.ok {
+            {id: job.id, status: "ok", code: 200, value: parsed.value}
+        } else {
+            {id: job.id, status: "timeout", code: 0, value: 0}
+        }
+    }
+}
+
+fn run_jobs(base_url, jobs, concurrency) {
+    let limit = if concurrency < 1 { 1 } else { concurrency };
+    let results = map_bounded(jobs, limit, fn(job) {
+        execute_job(base_url, job)
+    });
+    sort_by(results, fn(a, b) { compare_ascii(a.id, b.id) })
+}

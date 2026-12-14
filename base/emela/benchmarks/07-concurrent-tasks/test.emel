@@ -1,0 +1,45 @@
+import Std.Platform.{Platform}
+import Std.Console.{Console}
+import Std.Process.{Process}
+import Std.Files.{Files}
+import Code
+
+fn summarize(results: List[Code.JobResult], ok_count: Int, fail_count: Int, checksum: Int) -> (Int, Int, Int) {
+  console <- Console
+  results match {
+    [] -> (ok_count, fail_count, checksum)
+    [res, ..rest] -> res.outcome match {
+      Code.OkVal(value:) -> {
+        console.print_line("#{res.id} ok #{value}")
+        summarize(rest, ok_count + 1, fail_count, checksum + value)
+      }
+      Code.HttpError(status:) -> {
+        console.print_line("#{res.id} http_error #{status}")
+        summarize(rest, ok_count, fail_count + 1, checksum)
+      }
+      Code.Timeout -> {
+        console.print_line("#{res.id} timeout")
+        summarize(rest, ok_count, fail_count + 1, checksum)
+      }
+    }
+  }
+}
+
+fn main() {
+  with Platform {
+    console <- Console
+    process <- Process
+    files <- Files
+    args = process.args()
+    (List.get(args, 1), List.get(args, 2), List.get(args, 3)) match {
+      (Some(base_url), Some(jobs_path), Some(conc_str)) -> {
+        concurrency = Int.parse(conc_str) |> Option.or(1)
+        jobs = files.read_text(jobs_path) |> Code.parse_jobs
+        results = Code.run_jobs(base_url, jobs, concurrency)
+        (ok_count, fail_count, checksum) = summarize(results, 0, 0, 0)
+        console.print_line("completed #{ok_count} failed #{fail_count} checksum #{checksum}")
+      }
+      _ -> console.print_error_line("Usage: concurrent-tasks <base_url> <jobs_file> <concurrency>")
+    }
+  }
+}

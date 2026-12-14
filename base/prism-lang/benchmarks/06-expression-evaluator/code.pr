@@ -1,0 +1,232 @@
+-- Authored from upstream Prism documentation awaiting maintainer execution verification.
+-- Recursive-descent S-expression parser and lexical-scope evaluator with algebraic ADTs.
+
+import List
+import String
+import Bytes
+import Math
+
+pub type BinOp = Add | Sub | Mul | Div
+
+pub type Expr =
+  | Num(Float)
+  | Var(String)
+  | Neg(Expr)
+  | Bin(BinOp, Expr, Expr)
+  | Let(String, Expr, Expr)
+  | Call(String, List(Expr))
+
+pub type EvalError =
+  | SyntaxError
+  | UnboundVariable
+  | UnknownFunction
+  | ArityMismatch
+  | DivisionByZero
+
+pub type Outcome(a) =
+  | Ok(a)
+  | Err(EvalError)
+
+pub fn error_tag(err : EvalError) : String =
+  match err of
+    SyntaxError => "syntax_error"
+    UnboundVariable => "unbound_variable"
+    UnknownFunction => "unknown_function"
+    ArityMismatch => "arity_mismatch"
+    DivisionByZero => "division_by_zero"
+
+fn is_space(b : Int) : Bool =
+  b == 32 || b == 9 || b == 10 || b == 13
+
+fn is_digit(b : Int) : Bool =
+  b >= 48 && b <= 57
+
+fn is_ident_start(b : Int) : Bool =
+  (b >= 65 && b <= 90) || (b >= 97 && b <= 122) || b == 95
+
+fn is_ident_bytes(raw : Bytes, len : Int, i : Int) : Bool =
+  if i >= len then true
+  else
+    let b = Bytes.get(raw, i)
+    if is_ident_start(b) || is_digit(b) then is_ident_bytes(raw, len, i + 1)
+    else false
+
+fn is_ident(tok : String) : Bool =
+  let raw = String.to_bytes(tok)
+  let len = Bytes.length(raw)
+  if len == 0 || !is_ident_start(Bytes.get(raw, 0)) then false
+  else is_ident_bytes(raw, len, 1)
+
+fn check_number(raw : Bytes, len : Int, i : Int, saw_dot : Bool, int_d : Int, frac_d : Int) : Bool =
+  if i >= len then int_d > 0 && (!saw_dot || frac_d > 0)
+  else
+    let b = Bytes.get(raw, i)
+    if b == 46 then
+      if saw_dot then false else check_number(raw, len, i + 1, true, int_d, frac_d)
+    else if is_digit(b) then
+      if saw_dot then check_number(raw, len, i + 1, saw_dot, int_d, frac_d + 1)
+      else check_number(raw, len, i + 1, saw_dot, int_d + 1, frac_d)
+    else false
+
+fn is_number(tok : String) : Bool =
+  let raw = String.to_bytes(tok)
+  let len = Bytes.length(raw)
+  if len == 0 then false
+  else if Bytes.get(raw, 0) == 45 then
+    if len <= 1 then false else check_number(raw, len, 1, false, 0, 0)
+  else check_number(raw, len, 0, false, 0, 0)
+
+fn read_atom(raw : Bytes, len : Int, i : Int, acc : List(Int)) : (String, Int) =
+  if i >= len then (Bytes.to_ascii_string(List.reverse(acc)), i)
+  else
+    let b = Bytes.get(raw, i)
+    if is_space(b) || b == 40 || b == 41 then
+      (Bytes.to_ascii_string(List.reverse(acc)), i)
+    else
+      read_atom(raw, len, i + 1, b :: acc)
+
+fn tokenize_loop(raw : Bytes, len : Int, i : Int, acc : List(String)) : List(String) =
+  if i >= len then List.reverse(acc)
+  else
+    let b = Bytes.get(raw, i)
+    if is_space(b) then tokenize_loop(raw, len, i + 1, acc)
+    else if b == 40 then tokenize_loop(raw, len, i + 1, "(" :: acc)
+    else if b == 41 then tokenize_loop(raw, len, i + 1, ")" :: acc)
+    else
+      let (atom, next_i) = read_atom(raw, len, i, [])
+      tokenize_loop(raw, len, next_i, atom :: acc)
+
+fn tokenize(line : String) : List(String) =
+  let raw = String.to_bytes(line)
+  tokenize_loop(raw, Bytes.length(raw), 0, [])
+
+fn parse_args(tokens : List(String), acc : List(Expr)) : Outcome((List(Expr), List(String))) =
+  match tokens of
+    [] => Err(SyntaxError)
+    ")" :: rest => Ok((List.reverse(acc), rest))
+    _ =>
+      match parse_expr(tokens) of
+        Err(e) => Err(e)
+        Ok((expr, rest)) => parse_args(rest, expr :: acc)
+
+fn parse_expr(tokens : List(String)) : Outcome((Expr, List(String))) =
+  match tokens of
+    [] => Err(SyntaxError)
+    ")" :: _ => Err(SyntaxError)
+    "(" :: [] => Err(SyntaxError)
+    "(" :: ")" :: _ => Err(SyntaxError)
+    "(" :: "let" :: name :: rest =>
+      if !is_ident(name) then Err(SyntaxError)
+      else
+        match parse_expr(rest) of
+          Err(e) => Err(e)
+          Ok((val_expr, after_val)) =>
+            match parse_expr(after_val) of
+              Err(e) => Err(e)
+              Ok((body_expr, after_body)) =>
+                match after_body of
+                  ")" :: tail => Ok((Let(name, val_expr, body_expr), tail))
+                  _ => Err(SyntaxError)
+    "(" :: "call" :: fn_name :: rest =>
+      if !is_ident(fn_name) then Err(SyntaxError)
+      else
+        match parse_args(rest, []) of
+          Err(e) => Err(e)
+          Ok((args, tail)) => Ok((Call(fn_name, args), tail))
+    "(" :: head :: rest =>
+      if head == "neg" || head == "+" || head == "-" || head == "*" || head == "/" then
+        match parse_args(rest, []) of
+          Err(e) => Err(e)
+          Ok((args, tail)) =>
+            if head == "neg" then
+              match args of
+                [inner] => Ok((Neg(inner), tail))
+                _ => Err(ArityMismatch)
+            else
+              match args of
+                [left, right] =>
+                  let op =
+                    if head == "+" then Add
+                    else if head == "-" then Sub
+                    else if head == "*" then Mul
+                    else Div
+                  Ok((Bin(op, left, right), tail))
+                _ => Err(ArityMismatch)
+      else Err(SyntaxError)
+    tok :: rest =>
+      if is_number(tok) then
+        match String.parse_float(tok) of
+          Some(v) => Ok((Num(v), rest))
+          None => Err(SyntaxError)
+      else if is_ident(tok) then Ok((Var(tok), rest))
+      else Err(SyntaxError)
+
+fn lookup(environment : List((String, Float)), name : String) : Outcome(Float) =
+  match environment of
+    [] => Err(UnboundVariable)
+    (k, v) :: rest =>
+      if k == name then Ok(v) else lookup(rest, name)
+
+fn eval_list(exprs : List(Expr), environment : List((String, Float)), acc : List(Float)) : Outcome(List(Float)) =
+  match exprs of
+    [] => Ok(List.reverse(acc))
+    e :: rest =>
+      match eval_expr(e, environment) of
+        Err(err) => Err(err)
+        Ok(v) => eval_list(rest, environment, v :: acc)
+
+fn check_finite(v : Float) : Outcome(Float) =
+  if Math.is_finite(v) then Ok(v) else Err(DivisionByZero)
+
+fn eval_expr(expr : Expr, environment : List((String, Float))) : Outcome(Float) =
+  match expr of
+    Num(v) => Ok(v)
+    Var(name) => lookup(environment, name)
+    Neg(inner) =>
+      match eval_expr(inner, environment) of
+        Err(e) => Err(e)
+        Ok(v) => check_finite(-v)
+    Bin(op, left, right) =>
+      match eval_expr(left, environment) of
+        Err(e) => Err(e)
+        Ok(l) =>
+          match eval_expr(right, environment) of
+            Err(e) => Err(e)
+            Ok(r) =>
+              match op of
+                Add => check_finite(l + r)
+                Sub => check_finite(l - r)
+                Mul => check_finite(l * r)
+                Div => if r == 0.0 then Err(DivisionByZero) else check_finite(l / r)
+    Let(name, value_expr, body_expr) =>
+      match eval_expr(value_expr, environment) of
+        Err(e) => Err(e)
+        Ok(v) => eval_expr(body_expr, (name, v) :: environment)
+    Call(fn_name, args) =>
+      let expected =
+        if fn_name == "abs" then 1
+        else if fn_name == "min" || fn_name == "max" || fn_name == "pow" then 2
+        else if fn_name == "clamp" then 3
+        else -1
+      if expected < 0 then Err(UnknownFunction)
+      else if List.length(args) != expected then Err(ArityMismatch)
+      else
+        match eval_list(args, environment, []) of
+          Err(e) => Err(e)
+          Ok(vals) =>
+            match (fn_name, vals) of
+              ("abs", [x]) => check_finite(Math.abs(x))
+              ("min", [a, b]) => check_finite(Math.min(a, b))
+              ("max", [a, b]) => check_finite(Math.max(a, b))
+              ("pow", [a, b]) => check_finite(Math.pow(a, b))
+              ("clamp", [x, lo, hi]) => check_finite(Math.min(Math.max(x, lo), hi))
+              _ => Err(ArityMismatch)
+
+pub fn evaluate_line(line : String) : Outcome(Float) =
+  let tokens = tokenize(line)
+  match parse_expr(tokens) of
+    Err(e) => Err(e)
+    Ok((expr, remaining)) =>
+      match remaining of
+        [] => eval_expr(expr, [])
+        _ => Err(SyntaxError)

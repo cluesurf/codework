@@ -1,0 +1,36 @@
+import "std.fs"
+import "std.result"
+import "std.sanitize"
+import "./code"
+
+fn main() -> int uses IO, Args, Fs {
+    let argv: list[tainted[str]] = tainted_args()
+    if argv.len() < 2 {
+        println("Usage: word-frequency <input_file> [top_n]")
+        return 1
+    }
+
+    let path: str = sanitize_path(argv.get(1))
+    let mut top_n: int = 10
+    if argv.len() > 2 {
+        let parsed: Result[int, str] = int_parse(sanitize_alnum(argv.get(2)))
+        top_n = result_unwrap_or(parsed, 10)
+    }
+
+    let raw_res: Result[list[int], str] = fs_read_bytes(path)
+    let bytes: list[int] = result_unwrap(raw_res)
+    let summary: WordSummary = count_words(bytes)
+
+    let mut limit: int = top_n
+    if summary.unique_words < limit {
+        limit = summary.unique_words
+    }
+    let mut i: int = 0
+    while i < limit {
+        let entry: WordEntry = summary.entries.get(i).clone()
+        println(entry.word + " " + entry.count.to_str())
+        i = i + 1
+    }
+    println("total " + summary.total_words.to_str() + " unique " + summary.unique_words.to_str())
+    return 0
+}

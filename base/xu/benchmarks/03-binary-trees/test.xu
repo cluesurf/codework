@@ -1,0 +1,19 @@
+@main
+#os
+#strconv
+#./code
+
+fn main() int {
+    args := os.args()
+    $max_depth := 14
+    if args.len > 1 {
+        max_depth = strconv.parse_int(args[1]) >>> (err) {
+            max_depth = 14
+        }
+    }
+    lines := code.run_binary_trees(max_depth)
+    for i in 0:lines.len {
+        println(lines[i])
+    }
+    << 0
+}

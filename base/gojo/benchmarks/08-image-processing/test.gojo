@@ -1,0 +1,32 @@
+use std/{fmt, os, strconv}
+
+fn main() {
+    let args = os.args()
+    if args.len() < 5 {
+        eprintln("Usage: test.gojo <input_ppm> <output_pgm> <out_width> <out_height> [workers]")
+        os.exit(1)
+    }
+
+    let inputPath = args[1]
+    let outputPath = args[2]
+    let outW = strconv.parseInt(args[3]) catch _ { os.exit(1) }
+    let outH = strconv.parseInt(args[4]) catch _ { os.exit(1) }
+
+    let raw = os.readBytes(inputPath) catch e {
+        eprintln("read error:", e)
+        os.exit(1)
+    }
+
+    let res = processImage(raw, outW, outH) catch e {
+        eprintln("process error:", e)
+        os.exit(1)
+    }
+
+    let header = "P5\n${outW} ${outH}\n255\n".toBytes()
+    os.writeBytes(outputPath, header.concat(res.pixels)) catch e {
+        eprintln("write error:", e)
+        os.exit(1)
+    }
+
+    println(fmt.format("dimensions %dx%d min %d max %d mean %.4f sum %d", outW, outH, res.minByte, res.maxByte, res.mean, res.sum))
+}

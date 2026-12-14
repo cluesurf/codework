@@ -1,0 +1,17 @@
+import "std.result"
+import "std.sanitize"
+import "./code"
+
+fn main() -> int uses IO, Args {
+    let argv: list[tainted[str]] = tainted_args()
+    let mut limit: int = 1000000
+    if argv.len() > 1 {
+        let clean: str = sanitize_alnum(argv.get(1))
+        let parsed: Result[int, str] = int_parse(clean)
+        limit = result_unwrap_or(parsed, 1000000)
+    }
+
+    let res: SieveResult = sieve_primes(limit)
+    println(res.count.to_str() + " " + res.last_prime.to_str() + " " + res.sum.to_str())
+    return 0
+}

@@ -1,0 +1,9 @@
+import "./code.jpp";
+budget {calls: 0, cost: 0.0, depth: 2000000};
+
+let argv = env_args();
+let limit = if len(argv) > 1 { parse_int(argv[1]) } else { 1000000 };
+let res = sieve_primes(limit);
+
+println(format("{0} {1} {2}", [res.count, res.last_prime, res.sum]));
+res

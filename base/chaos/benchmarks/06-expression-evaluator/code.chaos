@@ -1,0 +1,231 @@
+// Authored from upstream Chaos documentation awaiting maintainer execution verification.
+// Recursive-descent S-expression parser and lexical-scope evaluator.
+
+fn is_space(ch: String) -> Bool {
+  ch == " " || ch == "\t" || ch == "\r" || ch == "\n"
+}
+
+fn is_digit(ch: String) -> Bool {
+  ch >= "0" && ch <= "9"
+}
+
+fn is_ident_start(ch: String) -> Bool {
+  (ch >= "a" && ch <= "z") || (ch >= "A" && ch <= "Z") || ch == "_"
+}
+
+fn is_ident(tok: String) -> Bool {
+  let n = len(tok)
+  if n == 0 || !is_ident_start(str_char_at(tok, 0)) {
+    false
+  } else {
+    let i = 1
+    let valid = true
+    while i < n && valid {
+      let c = str_char_at(tok, i)
+      if !is_ident_start(c) && !is_digit(c) {
+        valid = false
+      }
+      i = i + 1
+    }
+    valid
+  }
+}
+
+fn is_number(tok: String) -> Bool {
+  let n = len(tok)
+  if n == 0 {
+    false
+  } else {
+    let i = if str_char_at(tok, 0) == "-" { 1 } else { 0 }
+    if i >= n {
+      false
+    } else {
+      let saw_dot = false
+      let int_digits = 0
+      let frac_digits = 0
+      let valid = true
+      while i < n && valid {
+        let c = str_char_at(tok, i)
+        if c == "." {
+          if saw_dot { valid = false } else { saw_dot = true }
+        } else if is_digit(c) {
+          if saw_dot { frac_digits = frac_digits + 1 } else { int_digits = int_digits + 1 }
+        } else {
+          valid = false
+        }
+        i = i + 1
+      }
+      valid && int_digits > 0 && (!saw_dot || frac_digits > 0)
+    }
+  }
+}
+
+fn tokenize(line: String) {
+  let tokens = []
+  let i = 0
+  let n = len(line)
+  while i < n {
+    let ch = str_char_at(line, i)
+    if is_space(ch) {
+      i = i + 1
+    } else if ch == "(" || ch == ")" {
+      list_push(tokens, ch)
+      i = i + 1
+    } else {
+      let word = ""
+      while i < n {
+        let c = str_char_at(line, i)
+        if is_space(c) || c == "(" || c == ")" {
+          break
+        }
+        word = word + c
+        i = i + 1
+      }
+      list_push(tokens, word)
+    }
+  }
+  tokens
+}
+
+fn lookup_binding(environment, name: String) {
+  let i = len(environment) - 1
+  let found = null
+  while i >= 0 && found == null {
+    if environment[i].name == name {
+      found = { ok: true, value: environment[i].value }
+    }
+    i = i - 1
+  }
+  if found == null { { ok: false, tag: "unbound_variable" } } else { found }
+}
+
+fn eval_tokens(state, environment) {
+  if state.position >= len(state.tokens) {
+    return { ok: false, tag: "syntax_error" }
+  }
+  let tok = state.tokens[state.position]
+  state.position = state.position + 1
+
+  if tok == ")" {
+    return { ok: false, tag: "syntax_error" }
+  }
+  if tok != "(" {
+    if is_number(tok) {
+      return { ok: true, value: to_float(tok) }
+    }
+    if is_ident(tok) {
+      return lookup_binding(environment, tok)
+    }
+    return { ok: false, tag: "syntax_error" }
+  }
+
+  if state.position >= len(state.tokens) || state.tokens[state.position] == ")" {
+    return { ok: false, tag: "syntax_error" }
+  }
+  let head = state.tokens[state.position]
+  state.position = state.position + 1
+
+  if head == "let" {
+    if state.position >= len(state.tokens) {
+      return { ok: false, tag: "syntax_error" }
+    }
+    let name = state.tokens[state.position]
+    state.position = state.position + 1
+    if !is_ident(name) {
+      return { ok: false, tag: "syntax_error" }
+    }
+    let bound = eval_tokens(state, environment)
+    if !bound.ok { return bound }
+    list_push(environment, { name: name, value: bound.value })
+    let body = eval_tokens(state, environment)
+    list_pop(environment)
+    if state.position >= len(state.tokens) || state.tokens[state.position] != ")" {
+      return { ok: false, tag: "syntax_error" }
+    }
+    state.position = state.position + 1
+    return body
+  }
+
+  if head == "call" {
+    if state.position >= len(state.tokens) {
+      return { ok: false, tag: "syntax_error" }
+    }
+    let fn_name = state.tokens[state.position]
+    state.position = state.position + 1
+    if !is_ident(fn_name) {
+      return { ok: false, tag: "syntax_error" }
+    }
+    let values = []
+    while state.position < len(state.tokens) && state.tokens[state.position] != ")" {
+      let evaluated = eval_tokens(state, environment)
+      if !evaluated.ok { return evaluated }
+      list_push(values, evaluated.value)
+    }
+    if state.position >= len(state.tokens) || state.tokens[state.position] != ")" {
+      return { ok: false, tag: "syntax_error" }
+    }
+    state.position = state.position + 1
+
+    let expected = if fn_name == "abs" { 1 }
+      else if fn_name == "min" || fn_name == "max" || fn_name == "pow" { 2 }
+      else if fn_name == "clamp" { 3 }
+      else { -1 }
+
+    if expected < 0 { return { ok: false, tag: "unknown_function" } }
+    if len(values) != expected { return { ok: false, tag: "arity_mismatch" } }
+
+    let out = if fn_name == "abs" { math_abs(values[0]) }
+      else if fn_name == "min" { math_min(values[0], values[1]) }
+      else if fn_name == "max" { math_max(values[0], values[1]) }
+      else if fn_name == "pow" { math_pow(values[0], values[1]) }
+      else { math_min(math_max(values[0], values[1]), values[2]) }
+
+    if !math_is_finite(out) { return { ok: false, tag: "division_by_zero" } }
+    return { ok: true, value: out }
+  }
+
+  if head == "neg" || head == "+" || head == "-" || head == "*" || head == "/" {
+    let values = []
+    while state.position < len(state.tokens) && state.tokens[state.position] != ")" {
+      let evaluated = eval_tokens(state, environment)
+      if !evaluated.ok { return evaluated }
+      list_push(values, evaluated.value)
+    }
+    if state.position >= len(state.tokens) || state.tokens[state.position] != ")" {
+      return { ok: false, tag: "syntax_error" }
+    }
+    state.position = state.position + 1
+
+    if head == "neg" {
+      if len(values) != 1 { return { ok: false, tag: "arity_mismatch" } }
+      let out = -values[0]
+      if !math_is_finite(out) { return { ok: false, tag: "division_by_zero" } }
+      return { ok: true, value: out }
+    }
+    if len(values) != 2 { return { ok: false, tag: "arity_mismatch" } }
+    let out = if head == "+" { values[0] + values[1] }
+      else if head == "-" { values[0] - values[1] }
+      else if head == "*" { values[0] * values[1] }
+      else {
+        if values[1] == 0.0 { return { ok: false, tag: "division_by_zero" } }
+        values[0] / values[1]
+      }
+    if !math_is_finite(out) { return { ok: false, tag: "division_by_zero" } }
+    return { ok: true, value: out }
+  }
+
+  { ok: false, tag: "syntax_error" }
+}
+
+fn evaluate_line(line: String) {
+  let tokens = tokenize(line)
+  let state = { tokens: tokens, position: 0 }
+  let result = eval_tokens(state, [])
+  if !result.ok {
+    result
+  } else if state.position != len(tokens) {
+    { ok: false, tag: "syntax_error" }
+  } else {
+    result
+  }
+}

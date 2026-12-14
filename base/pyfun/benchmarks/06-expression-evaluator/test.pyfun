@@ -1,0 +1,10 @@
+import Code
+
+extern argv: List str = sys.argv
+extern read_file_text: str -> str = pathlib.Path.read_text
+
+let content = read_file_text argv[1]
+for line in String.lines content:
+  let trimmed = String.trim line
+  if String.len trimmed > 0 && !String.starts_with "#" trimmed:
+    print (Code.evaluate_line trimmed)

@@ -1,0 +1,12 @@
+use code with {};
+use std::env with { IO };
+
+fn main() !{ IO } {
+    val args = env::args();
+    var limit: i64 = 1000000;
+    if args.len() > 1 {
+        limit = args[1].parse_i64().unwrap_or(1000000);
+    }
+    val res = code::sieve_primes(limit);
+    println(f"{res.count} {res.last_prime} {res.sum}");
+}

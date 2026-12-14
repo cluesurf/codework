@@ -1,0 +1,30 @@
+export type TreeNode =
+    | { kind: "leaf" }
+    | { kind: "node"; left: TreeNode; right: TreeNode };
+
+export function makeTree(depth: i64): TreeNode {
+    if (depth <= 0) {
+        return { kind: "leaf" };
+    }
+    return {
+        kind: "node",
+        left: makeTree(depth - 1),
+        right: makeTree(depth - 1),
+    };
+}
+
+export function checkTree(node: TreeNode): i64 {
+    if (node.kind === "leaf") {
+        return 1;
+    }
+    return 1 + checkTree(node.left) + checkTree(node.right);
+}
+
+export function checkDepth(depth: i64, iterations: i64): i64 {
+    let total: i64 = 0;
+    for (let i: i64 = 0; i < iterations; i += 1) {
+        const tree = makeTree(depth);
+        total += checkTree(tree);
+    }
+    return total;
+}

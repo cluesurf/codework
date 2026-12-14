@@ -1,0 +1,30 @@
+import "./code.jpp";
+budget {calls: 0, cost: 0.0, depth: 5000000};
+
+let argv = env_args();
+let in_path = argv[1];
+let out_path = argv[2];
+let out_w = parse_int(argv[3]);
+let out_h = parse_int(argv[4]);
+
+let raw = read_bytes(in_path);
+let res = process_image(raw, out_w, out_h);
+let _ = write_bytes(out_path, res.pgm_bytes);
+
+println(format("dimensions {0}x{1} min {2} max {3} mean {4} sum {5}", [
+    res.width,
+    res.height,
+    res.min_byte,
+    res.max_byte,
+    format_fixed(res.mean, 4),
+    res.sum
+]));
+
+{
+    width: res.width,
+    height: res.height,
+    min_byte: res.min_byte,
+    max_byte: res.max_byte,
+    mean: res.mean,
+    sum: res.sum
+}

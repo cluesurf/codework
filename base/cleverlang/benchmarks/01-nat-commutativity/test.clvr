@@ -1,0 +1,30 @@
+import code.{Unary, addUnary, addU64}
+
+fun fromU32(n: U32): Unary =
+  if (n == 0u32) {
+    Unary.Zero
+  } else {
+    Unary.Succ(Box.new(fromU32(n - 1u32)))
+  }
+
+law witness_unary_identity():
+  addUnary(fromU32(3u32), Unary.Zero) == fromU32(3u32)
+  proof by simp
+
+law witness_unary_comm():
+  addUnary(fromU32(2u32), fromU32(3u32)) == addUnary(fromU32(3u32), fromU32(2u32))
+  proof by simp
+
+law witness_u64_comm():
+  addU64(17u64, 25u64) == addU64(25u64, 17u64) && addU64(42u64, 0u64) == 42u64
+  proof by bv
+
+export fun main(io: Io): Unit {
+  val two = fromU32(2u32)
+  val three = fromU32(3u32)
+  val lhs = addUnary(two, three)
+  val rhs = addUnary(three, two)
+  if (lhs == rhs && addU64(17u64, 25u64) == addU64(25u64, 17u64)) {
+    io.println("verified nat commutativity")
+  }
+}

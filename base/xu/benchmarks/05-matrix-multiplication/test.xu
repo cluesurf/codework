@@ -1,0 +1,39 @@
+@main
+#fmt
+#fs
+#os
+#strconv
+#strings
+#./code
+
+fn main() int {
+    args := os.args()
+    if args.len < 2 {
+        println("Usage: test.xu <input_file>")
+        << 1
+    }
+
+    text := fs.read_text(args[1]) >>> (err) {
+        println("read error: " + err.msg())
+        << 1
+    }
+
+    tokens := strings.fields(text)
+    size := strconv.parse_int(tokens[0]) >>> (err) { << 1 }
+    count := size * size
+    $left := make([]f64, count)
+    $right := make([]f64, count)
+    for i in 0:count {
+        left[i] = strconv.parse_f64(tokens[1 + i]) >>> (err) { << 1 }
+        right[i] = strconv.parse_f64(tokens[1 + count + i]) >>> (err) { << 1 }
+    }
+
+    product := code.multiply_matrices(size, &left, &right)
+    summary := code.summarize_matrix(size, &product)
+
+    println("size ${size}")
+    println(fmt.sprintf("trace %.6f", summary.trace))
+    println(fmt.sprintf("sum %.6f", summary.sum))
+    println(fmt.sprintf("corners %.6f %.6f %.6f", summary.c0, summary.cm, summary.cl))
+    << 0
+}

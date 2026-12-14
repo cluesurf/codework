@@ -1,0 +1,110 @@
+# Pure ASCII word frequency counter with deterministic merge sort
+
+struct WordEntry {
+    word: str,
+    count: int
+}
+
+struct WordSummary {
+    entries: list[WordEntry],
+    total_words: int,
+    unique_words: int
+}
+
+fn entry_before(a: WordEntry, b: WordEntry) -> bool {
+    if a.count != b.count {
+        return a.count > b.count
+    }
+    return str_compare(a.word, b.word) < 0
+}
+
+fn sort_entries(items: list[WordEntry]) -> list[WordEntry] {
+    let n: int = items.len()
+    if n <= 1 {
+        return items
+    }
+    let mid: int = n / 2
+    let left_raw: list[WordEntry] = []
+    let right_raw: list[WordEntry] = []
+    let mut i: int = 0
+    while i < mid {
+        left_raw.push(items.get(i).clone())
+        i = i + 1
+    }
+    while i < n {
+        right_raw.push(items.get(i).clone())
+        i = i + 1
+    }
+
+    let left: list[WordEntry] = sort_entries(left_raw)
+    let right: list[WordEntry] = sort_entries(right_raw)
+    let out: list[WordEntry] = []
+    let mut li: int = 0
+    let mut ri: int = 0
+    while li < left.len() && ri < right.len() {
+        if entry_before(left.get(li).clone(), right.get(ri).clone()) {
+            out.push(left.get(li).clone())
+            li = li + 1
+        } else {
+            out.push(right.get(ri).clone())
+            ri = ri + 1
+        }
+    }
+    while li < left.len() {
+        out.push(left.get(li).clone())
+        li = li + 1
+    }
+    while ri < right.len() {
+        out.push(right.get(ri).clone())
+        ri = ri + 1
+    }
+    return out
+}
+
+fn count_words(bytes: list[int]) -> WordSummary {
+    let counts: map[str, int] = map_new()
+    let buf: list[int] = []
+    let mut total_words: int = 0
+    let mut i: int = 0
+
+    while i < bytes.len() {
+        let b: int = bytes.get(i)
+        if b >= 65 && b <= 90 {
+            buf.push(b + 32)
+        } else if b >= 97 && b <= 122 {
+            buf.push(b)
+        } else if buf.len() > 0 {
+            let word: str = bytes_to_ascii(buf.clone())
+            let prev: int = map_get_or(counts, word.clone(), 0)
+            map_set(counts, word, prev + 1)
+            total_words = total_words + 1
+            buf.clear()
+        }
+        i = i + 1
+    }
+
+    if buf.len() > 0 {
+        let word: str = bytes_to_ascii(buf.clone())
+        let prev: int = map_get_or(counts, word.clone(), 0)
+        map_set(counts, word, prev + 1)
+        total_words = total_words + 1
+    }
+
+    let keys: list[str] = map_keys(counts)
+    let raw_entries: list[WordEntry] = []
+    let mut k: int = 0
+    while k < keys.len() {
+        let w: str = keys.get(k).clone()
+        let c: int = map_get_or(counts, w.clone(), 0)
+        raw_entries.push(WordEntry { word: w, count: c })
+        k = k + 1
+    }
+
+    let sorted: list[WordEntry] = sort_entries(raw_entries)
+    let unique: int = sorted.len()
+    return WordSummary {
+        entries: sorted,
+        total_words: total_words,
+        unique_words: unique
+    }
+}

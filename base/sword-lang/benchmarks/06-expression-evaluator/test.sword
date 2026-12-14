@@ -1,0 +1,33 @@
+import "std/io"
+import "std/mem"
+import "std/os"
+import "std/fs"
+import "std/strings"
+import "./code"
+
+func main() !int {
+    mut alloc := mem.HeapAllocator()
+    args := os.Args()
+    if args.len < 2 {
+        return 1
+    }
+
+    content := try fs.ReadText(&alloc, args[1])
+    lines := try strings.Lines(&alloc, content)
+
+    for i in 0..lines.len {
+        trimmed := strings.Trim(lines[i])
+        if trimmed.len == 0 || strings.StartsWith(trimmed, "#") {
+            continue
+        }
+        mut lineBacking := [65536]u8{}
+        mut lineArena := mem.NewArena(lineBacking[..])
+        res := code.EvaluateLine(&lineArena, trimmed)
+        if res.ok {
+            try io.Printf("ok {.6}\n", res.value)
+        } else {
+            try io.Printf("error {}\n", code.ErrorTag(res.err))
+        }
+    }
+    return 0
+}

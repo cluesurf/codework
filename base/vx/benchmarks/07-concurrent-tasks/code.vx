@@ -1,0 +1,73 @@
+// Authored from upstream Vx documentation awaiting maintainer execution verification.
+// Bounded-concurrency HTTP job runner dispatched across host CPU workers.
+
+import std::net::http;
+import std::sync::atomic;
+
+struct JobRequest {
+  id: String,
+  timeout_ms: i64,
+}
+
+struct JobOutcome {
+  id: String,
+  status: i32, // 0 = ok, 1 = http_error, 2 = timeout
+  detail: i64,
+}
+
+fn execute_job(base_url: &String, job: &JobRequest) -> JobOutcome {
+  let endpoint = base_url + "/job/" + http::url_encode(&job.id);
+  let response = http::get_with_timeout(&endpoint, job.timeout_ms);
+  if response.timed_out || response.has_error {
+    return JobOutcome { id: job.id, status: 2, detail: 0 };
+  }
+  if response.status_code != 200 {
+    return JobOutcome { id: job.id, status: 1, detail: response.status_code as i64 };
+  }
+  return JobOutcome { id: job.id, status: 0, detail: response.body.trim().parse_i64() };
+}
+
+fn run_jobs(
+  base_url: &String,
+  jobs: &Vec<JobRequest, Memory::CPU_DRAM>,
+  concurrency: usize,
+) -> Vec<JobOutcome, Memory::CPU_DRAM> {
+  let count = jobs.len();
+  let mut outcomes = Vec<JobOutcome, Memory::CPU_DRAM>::with_length(count);
+  if count == 0 {
+    return outcomes;
+  }
+
+  let worker_count = if concurrency < count { concurrency } else { count };
+  let next_index = atomic::AtomicUsize::new(0);
+
+  let mut worker_id: usize = 0;
+  while worker_id < worker_count {
+    spawn on(Topology::CPU[0]) {
+      while true {
+        let index = next_index.fetch_add(1);
+        if index >= count {
+          break;
+        }
+        outcomes[index] = execute_job(base_url, &jobs[index]);
+      }
+    }
+    worker_id = worker_id + 1;
+  }
+  sync on(Topology::CPU[0]);
+
+  // Insertion sort by job id ASCII ascending.
+  let mut i: usize = 1;
+  while i < count {
+    let key = outcomes[i];
+    let mut j = i;
+    while j > 0 && outcomes[j - 1].id > key.id {
+      outcomes[j] = outcomes[j - 1];
+      j = j - 1;
+    }
+    outcomes[j] = key;
+    i = i + 1;
+  }
+
+  return outcomes;
+}

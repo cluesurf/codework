@@ -1,0 +1,36 @@
+import "std/io"
+import "std/mem"
+import "std/os"
+import "std/fmt"
+import "./code"
+
+func main() !int {
+    mut alloc := mem.HeapAllocator()
+    args := os.Args()
+    mut requested := i64(14)
+    if args.len > 1 {
+        requested = fmt.ParseI64(args[1]) orelse 14
+    }
+
+    minDepth := i64(4)
+    effectiveMax := if requested < minDepth+2 { minDepth + 2 } else { requested }
+    stretchDepth := effectiveMax + 1
+
+    stretchTree := try code.MakeTree(&alloc, stretchDepth)
+    try io.Printf("stretch tree of depth {}\t check: {}\n", stretchDepth, code.CheckTree(stretchTree))
+    code.FreeTree(&alloc, stretchTree)
+
+    longLivedTree := try code.MakeTree(&alloc, effectiveMax)
+    defer code.FreeTree(&alloc, longLivedTree)
+
+    mut depth := minDepth
+    for depth <= effectiveMax {
+        iterations := i64(1) << u64(effectiveMax-depth+minDepth)
+        total := try code.CheckDepth(&alloc, depth, iterations)
+        try io.Printf("{}\t trees of depth {}\t check: {}\n", iterations, depth, total)
+        depth = depth + 2
+    }
+
+    try io.Printf("long lived tree of depth {}\t check: {}\n", effectiveMax, code.CheckTree(longLivedTree))
+    return 0
+}

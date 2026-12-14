@@ -1,0 +1,12 @@
+use "code.eco";
+
+array<string> $arguments = cli_args();
+int64 $requested_depth = 14;
+if ($arguments->len() > 1) {
+    $requested_depth = parse_int64($arguments[1]);
+}
+
+array<string> $lines = run_binary_trees($requested_depth);
+for (int64 $index = 0; $index < $lines->len(); $index += 1) {
+    echo $lines[$index];
+}

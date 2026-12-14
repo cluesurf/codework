@@ -1,0 +1,26 @@
+import code.{Action, initialState, safetyInvariant, mutualExclusion, stepAction}
+
+fun runSampleTrace(): Bool {
+  var state = initialState()
+  state = stepAction(state, Action.RequestOne)
+  state = stepAction(state, Action.RequestTwo)
+  state = stepAction(state, Action.EnterOne)
+  val safeMid = safetyInvariant(&state) && mutualExclusion(&state)
+  state = stepAction(state, Action.EnterTwo)
+  val blocked = safetyInvariant(&state) && mutualExclusion(&state)
+  state = stepAction(state, Action.LeaveOne)
+  state = stepAction(state, Action.EnterTwo)
+  val enteredTwo = safetyInvariant(&state) && mutualExclusion(&state)
+  state = stepAction(state, Action.LeaveTwo)
+  safeMid && blocked && enteredTwo && safetyInvariant(&state)
+}
+
+law sample_trace_safe():
+  runSampleTrace()
+  proof by decide
+
+export fun main(io: Io): Unit {
+  if (runSampleTrace()) {
+    io.println("verified mutual exclusion invariant")
+  }
+}

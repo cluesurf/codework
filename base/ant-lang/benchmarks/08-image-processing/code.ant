@@ -1,0 +1,133 @@
+type P6Header = { width: int, height: int, offset: int }
+type ProcessedImage = {
+  pgmBytes: Array[int],
+  width: int,
+  height: int,
+  minByte: int,
+  maxByte: int,
+  mean: float,
+  sum: int,
+}
+
+func clampInt(v: int, lo: int, hi: int): int {
+  if v < lo { lo } else if v > hi { hi } else { v }
+}
+
+func parseP6Header(buf: Array[int]): Result[P6Header, string] {
+  var i = 0
+  var n = Array.length(buf)
+  var tokens: Array[string] = []
+  while Array.length(tokens) < 4 && i < n {
+    while i < n && (buf[i] == 32 || buf[i] == 9 || buf[i] == 10 || buf[i] == 13) { i += 1 }
+    if i < n && buf[i] == 35 {
+      while i < n && buf[i] != 10 { i += 1 }
+      continue
+    }
+    var start = i
+    while i < n && buf[i] != 32 && buf[i] != 9 && buf[i] != 10 && buf[i] != 13 && buf[i] != 35 { i += 1 }
+    if i > start {
+      var slice: Array[int] = []
+      for k in Iter.range(start, i) { Array.push(slice, buf[k]) }
+      Array.push(tokens, String.fromBytes(slice))
+    }
+  }
+  if Array.length(tokens) < 4 || tokens[0] != "P6" { return Err("invalid P6 header") }
+  var w = try Int.parse(tokens[1])
+  var h = try Int.parse(tokens[2])
+  var maxv = try Int.parse(tokens[3])
+  if w <= 0 || h <= 0 || maxv != 255 { return Err("unsupported P6 header") }
+  Ok(P6Header{ width: w, height: h, offset: i + 1 })
+}
+
+func processImage(raw: Array[int], outW: int, outH: int): Result[ProcessedImage, string] {
+  var hdr = try parseP6Header(raw)
+  var inW = hdr.width
+  var inH = hdr.height
+  var inCount = inW * inH
+  if Array.length(raw) < hdr.offset + inCount * 3 { return Err("truncated P6 data") }
+
+  var gray: Array[float] = []
+  for p in Iter.range(0, inCount) {
+    var off = hdr.offset + p * 3
+    Array.push(gray, 0.299 * Float.fromInt(raw[off]) + 0.587 * Float.fromInt(raw[off + 1]) + 0.114 * Float.fromInt(raw[off + 2]))
+  }
+
+  var outCount = outW * outH
+  var resized: Array[float] = []
+  for dy in Iter.range(0, outH) {
+    var sy = if outH > 1 { Float.fromInt(dy) * Float.fromInt(inH - 1) / Float.fromInt(outH - 1) } else { 0.0 }
+    var y0 = Math.floorInt(sy)
+    var y1 = if y0 + 1 < inH { y0 + 1 } else { inH - 1 }
+    var fy = sy - Float.fromInt(y0)
+    for dx in Iter.range(0, outW) {
+      var sx = if outW > 1 { Float.fromInt(dx) * Float.fromInt(inW - 1) / Float.fromInt(outW - 1) } else { 0.0 }
+      var x0 = Math.floorInt(sx)
+      var x1 = if x0 + 1 < inW { x0 + 1 } else { inW - 1 }
+      var fx = sx - Float.fromInt(x0)
+      var v00 = gray[y0 * inW + x0]
+      var v10 = gray[y0 * inW + x1]
+      var v01 = gray[y1 * inW + x0]
+      var v11 = gray[y1 * inW + x1]
+      Array.push(resized, (1.0 - fx) * (1.0 - fy) * v00 + fx * (1.0 - fy) * v10 + (1.0 - fx) * fy * v01 + fx * fy * v11)
+    }
+  }
+
+  var weights = [1.0, 4.0, 6.0, 4.0, 1.0]
+  var blurred: Array[float] = []
+  for y in Iter.range(0, outH) {
+    for x in Iter.range(0, outW) {
+      var acc = 0.0
+      for ky in Iter.range(-2, 3) {
+        var sy = clampInt(y + ky, 0, outH - 1)
+        var wy = weights[ky + 2]
+        for kx in Iter.range(-2, 3) {
+          var sx = clampInt(x + kx, 0, outW - 1)
+          acc += resized[sy * outW + sx] * wy * weights[kx + 2]
+        }
+      }
+      Array.push(blurred, acc / 256.0)
+    }
+  }
+
+  var edges: Array[float] = []
+  var minV = 1.0e308
+  var maxV = -1.0e308
+  for y in Iter.range(0, outH) {
+    var ym1 = clampInt(y - 1, 0, outH - 1) * outW
+    var y0 = y * outW
+    var yp1 = clampInt(y + 1, 0, outH - 1) * outW
+    for x in Iter.range(0, outW) {
+      var xm1 = clampInt(x - 1, 0, outW - 1)
+      var xp1 = clampInt(x + 1, 0, outW - 1)
+      var gx = -blurred[ym1 + xm1] + blurred[ym1 + xp1] - 2.0 * blurred[y0 + xm1] + 2.0 * blurred[y0 + xp1] - blurred[yp1 + xm1] + blurred[yp1 + xp1]
+      var gy = -blurred[ym1 + xm1] - 2.0 * blurred[ym1 + x] - blurred[ym1 + xp1] + blurred[yp1 + xm1] + 2.0 * blurred[yp1 + x] + blurred[yp1 + xp1]
+      var mag = Math.sqrt(gx * gx + gy * gy)
+      Array.push(edges, mag)
+      if mag < minV { minV = mag }
+      if mag > maxV { maxV = mag }
+    }
+  }
+
+  var span = maxV - minV
+  var pgm = String.toBytes("P5\n${outW} ${outH}\n255\n")
+  var minByte = 255
+  var maxByte = 0
+  var sum = 0
+  for i in Iter.range(0, outCount) {
+    var val = if span < 1e-12 { 0 } else { clampInt(Math.floorInt((edges[i] - minV) * 255.0 / span + 0.5), 0, 255) }
+    Array.push(pgm, val)
+    if val < minByte { minByte = val }
+    if val > maxByte { maxByte = val }
+    sum += val
+  }
+
+  Ok(ProcessedImage{
+    pgmBytes: pgm,
+    width: outW,
+    height: outH,
+    minByte: minByte,
+    maxByte: maxByte,
+    mean: Float.fromInt(sum) / Float.fromInt(outCount),
+    sum: sum,
+  })
+}

@@ -1,0 +1,30 @@
+# Bounded concurrent HTTP task dispatcher in Semauri.
+# Requires --allow network when executed.
+
+define function execute_job taking base_url as text and job as record:
+  let url be concat text base_url, "/job/", job.id.
+  let response be http get url with timeout job.timeout_ms milliseconds.
+  if response.timed_out is equal to true:
+    return record with id as job.id, status as "timeout", code as 0, value as 0.
+  end.
+  if response.status_code is not equal to 200:
+    return record with id as job.id, status as "http_error", code as response.status_code, value as 0.
+  end.
+  let trimmed be trim whitespace of response.body.
+  let parsed be parse integer from trimmed.
+  return record with id as job.id, status as "ok", code as 200, value as parsed.
+end.
+
+define function run_jobs taking base_url as text and jobs as list and concurrency as number:
+  let limit be concurrency.
+  if limit is less than 1:
+    let limit be 1.
+  end.
+  let raw_results be run concurrently over jobs with max workers limit using job:
+    return invoke execute_job with base_url and job.
+  end.
+  let sorted_results be sort raw_results comparing a and b by:
+    return compare ascii a.id and b.id.
+  end.
+  return sorted_results.
+end.

@@ -1,0 +1,42 @@
+export type SieveResult = {
+  count: int,
+  lastPrime: int,
+  sum: int,
+}
+
+export function sievePrimes(limit: int): SieveResult {
+  if (limit < 2) {
+    return { count: 0, lastPrime: 0, sum: 0 }
+  }
+
+  let isPrime: Array<bool> = Array.filled(limit + 1, true)
+  isPrime[0] = false
+  isPrime[1] = false
+
+  let p = 2
+  while (p * p <= limit) {
+    if (isPrime[p]) {
+      let m = p * p
+      while (m <= limit) {
+        isPrime[m] = false
+        m = m + p
+      }
+    }
+    p = p + 1
+  }
+
+  let count = 0
+  let lastPrime = 0
+  let sum = 0
+  let n = 2
+  while (n <= limit) {
+    if (isPrime[n]) {
+      count = count + 1
+      lastPrime = n
+      sum = sum + n
+    }
+    n = n + 1
+  }
+
+  return { count: count, lastPrime: lastPrime, sum: sum }
+}

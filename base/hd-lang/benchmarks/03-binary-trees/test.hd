@@ -1,0 +1,28 @@
+use std.env.{args}
+use code.{make_tree, check_tree, run_depth_iterations}
+
+pub fn main() -> void $ Console + Env:
+    argv := args()
+    mut max_depth: i32 = 14
+    if argv.len() > 1:
+        max_depth = argv[1].parse_i32().unwrap_or(14)
+
+    min_depth: i32 = 4
+    effective_max := if min_depth + 2 > max_depth: min_depth + 2 else: max_depth
+    stretch_depth := effective_max + 1
+
+    stretch_tree := make_tree(stretch_depth)
+    stretch_check := check_tree(&stretch_tree)
+    println("stretch tree of depth $stretch_depth\t check: $stretch_check")
+
+    long_lived_tree := make_tree(effective_max)
+
+    mut depth := min_depth
+    while depth <= effective_max:
+        iterations: i32 = 1 << (effective_max - depth + min_depth)
+        total := run_depth_iterations(depth, iterations)
+        println("$iterations\t trees of depth $depth\t check: $total")
+        depth += 2
+
+    long_check := check_tree(&long_lived_tree)
+    println("long lived tree of depth $effective_max\t check: $long_check")

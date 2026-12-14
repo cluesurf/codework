@@ -1,0 +1,26 @@
+import code
+
+fn main() {
+    let arguments: Vec(str) = cli_args()
+    let input_path: str = arguments[1]
+    let output_path: str = arguments[2]
+    let output_width: i64 = parse_i64(arguments[3])
+    let output_height: i64 = parse_i64(arguments[4])
+
+    match read_file_bytes(input_path) {
+        Ok(raw) => {
+            let result: ImageOutput = code.process_image(raw, output_width, output_height)
+            write_file_bytes(output_path, result.pgm_bytes)
+            print(format_str(
+                "dimensions {}x{} min {} max {} mean {} sum {}",
+                output_width,
+                output_height,
+                result.minimum_byte,
+                result.maximum_byte,
+                format_fixed(result.mean, 4),
+                result.pixel_sum
+            ))
+        },
+        Err(error) => print(format_str("error {}", error)),
+    }
+}

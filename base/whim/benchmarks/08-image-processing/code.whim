@@ -1,0 +1,188 @@
+use Whim\Int;
+use Whim\Math;
+use Whim\Str;
+
+function clamp_int(int $v, int $lo, int $hi): int {
+  if ($v < $lo) {
+    return $lo;
+  }
+  if ($v > $hi) {
+    return $hi;
+  }
+  return $v;
+}
+
+function parse_p6_header(string $buf): (int, int, int) {
+  $n = length!($buf);
+  $i = 0;
+  $tokens = vec[];
+  while (length!($tokens) < 4 && $i < $n) {
+    while ($i < $n) {
+      $b = Str\byte_at($buf, $i);
+      if ($b == 32 || $b == 9 || $b == 10 || $b == 13) {
+        $i++;
+      } else {
+        break;
+      }
+    }
+    if ($i < $n && Str\byte_at($buf, $i) == 35) {
+      while ($i < $n && Str\byte_at($buf, $i) != 10) {
+        $i++;
+      }
+      continue;
+    }
+    $start = $i;
+    while ($i < $n) {
+      $b = Str\byte_at($buf, $i);
+      if ($b == 32 || $b == 9 || $b == 10 || $b == 13 || $b == 35) {
+        break;
+      }
+      $i++;
+    }
+    if ($i > $start) {
+      $tokens[] = Str\slice($buf, $start as uint, ($i - $start) as uint);
+    }
+  }
+
+  assert!(length!($tokens) == 4 && $tokens[0] == 'P6');
+  $in_w = Int\parse($tokens[1]);
+  $in_h = Int\parse($tokens[2]);
+  $maxval = Int\parse($tokens[3]);
+  assert!($in_w is int && $in_h is int && $maxval is int && $maxval == 255);
+  return ($in_w, $in_h, $i + 1);
+}
+
+function process_image(string $raw, int $out_w, int $out_h): (vec<int>, int, int, float, int) {
+  ($in_w, $in_h, $offset) = parse_p6_header($raw);
+  $in_pixels = $in_w * $in_h;
+
+  $gray = vec[];
+  $p = $offset;
+  $idx = 0;
+  while ($idx < $in_pixels) {
+    $r = Str\byte_at($raw, $p) as float;
+    $g = Str\byte_at($raw, $p + 1) as float;
+    $b = Str\byte_at($raw, $p + 2) as float;
+    $gray[] = 0.299 * $r + 0.587 * $g + 0.114 * $b;
+    $p = $p + 3;
+    $idx++;
+  }
+
+  $out_pixels = $out_w * $out_h;
+  $resized = vec[];
+  $dy = 0;
+  while ($dy < $out_h) {
+    $sy = $out_h > 1 ? (($dy * ($in_h - 1)) as float) / (($out_h - 1) as float) : 0.0;
+    $y0 = Math\floor($sy) as int;
+    $y1 = ($y0 + 1 < $in_h) ? $y0 + 1 : $in_h - 1;
+    $fy = $sy - ($y0 as float);
+    $dx = 0;
+    while ($dx < $out_w) {
+      $sx = $out_w > 1 ? (($dx * ($in_w - 1)) as float) / (($out_w - 1) as float) : 0.0;
+      $x0 = Math\floor($sx) as int;
+      $x1 = ($x0 + 1 < $in_w) ? $x0 + 1 : $in_w - 1;
+      $fx = $sx - ($x0 as float);
+      $resized[] =
+        (1.0 - $fx) * (1.0 - $fy) * $gray[$y0 * $in_w + $x0] +
+        $fx * (1.0 - $fy) * $gray[$y0 * $in_w + $x1] +
+        (1.0 - $fx) * $fy * $gray[$y1 * $in_w + $x0] +
+        $fx * $fy * $gray[$y1 * $in_w + $x1];
+      $dx++;
+    }
+    $dy++;
+  }
+
+  $weights = vec[1.0, 4.0, 6.0, 4.0, 1.0];
+  $blurred = vec[];
+  $y = 0;
+  while ($y < $out_h) {
+    $x = 0;
+    while ($x < $out_w) {
+      $acc = 0.0;
+      $ky = -2;
+      while ($ky <= 2) {
+        $sy_row = clamp_int($y + $ky, 0, $out_h - 1) * $out_w;
+        $wy = $weights[$ky + 2];
+        $kx = -2;
+        while ($kx <= 2) {
+          $sx_col = clamp_int($x + $kx, 0, $out_w - 1);
+          $acc = $acc + $resized[$sy_row + $sx_col] * $wy * $weights[$kx + 2];
+          $kx++;
+        }
+        $ky++;
+      }
+      $blurred[] = $acc / 256.0;
+      $x++;
+    }
+    $y++;
+  }
+
+  $edges = vec[];
+  $min_v = 1.0e308;
+  $max_v = -1.0e308;
+  $y = 0;
+  while ($y < $out_h) {
+    $ym1 = clamp_int($y - 1, 0, $out_h - 1) * $out_w;
+    $y0 = $y * $out_w;
+    $yp1 = clamp_int($y + 1, 0, $out_h - 1) * $out_w;
+    $x = 0;
+    while ($x < $out_w) {
+      $xl = clamp_int($x - 1, 0, $out_w - 1);
+      $xr = clamp_int($x + 1, 0, $out_w - 1);
+      $tl = $blurred[$ym1 + $xl];
+      $tc = $blurred[$ym1 + $x];
+      $tr = $blurred[$ym1 + $xr];
+      $ml = $blurred[$y0 + $xl];
+      $mr = $blurred[$y0 + $xr];
+      $bl = $blurred[$yp1 + $xl];
+      $bc = $blurred[$yp1 + $x];
+      $br = $blurred[$yp1 + $xr];
+      $gx = -$tl + $tr - 2.0 * $ml + 2.0 * $mr - $bl + $br;
+      $gy = -$tl - 2.0 * $tc - $tr + $bl + 2.0 * $bc + $br;
+      $mag = Math\sqrt($gx * $gx + $gy * $gy);
+      $edges[] = $mag;
+      if ($mag < $min_v) {
+        $min_v = $mag;
+      }
+      if ($mag > $max_v) {
+        $max_v = $mag;
+      }
+      $x++;
+    }
+    $y++;
+  }
+
+  $pixels = vec[];
+  $span = $max_v - $min_v;
+  $min_b = 255;
+  $max_b = 0;
+  $total = 0;
+
+  if ($span < 1.0e-12) {
+    $min_b = 0;
+    $max_b = 0;
+    $i = 0;
+    while ($i < $out_pixels) {
+      $pixels[] = 0;
+      $i++;
+    }
+  } else {
+    $scale = 255.0 / $span;
+    $i = 0;
+    while ($i < $out_pixels) {
+      $v = clamp_int(Math\floor(($edges[$i] - $min_v) * $scale + 0.5) as int, 0, 255);
+      $pixels[] = $v;
+      if ($v < $min_b) {
+        $min_b = $v;
+      }
+      if ($v > $max_b) {
+        $max_b = $v;
+      }
+      $total = $total + $v;
+      $i++;
+    }
+  }
+
+  $mean = ($total as float) / ($out_pixels as float);
+  return ($pixels, $min_b, $max_b, $mean, $total);
+}

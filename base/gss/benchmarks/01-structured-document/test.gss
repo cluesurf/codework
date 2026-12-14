@@ -1,0 +1,60 @@
+/* Test harness verifying structured document geometry, aligned numeric columns, and blocks */
+@property --col-median-x {
+  syntax: "<number>";
+  initial-value: 1.1;
+  inherits: true;
+}
+
+@property --col-memory-x {
+  syntax: "<number>";
+  initial-value: 2.2;
+  inherits: true;
+}
+
+@scene {
+  cube#card-frame;
+  cube#heading-bar;
+  cube#constraint-strip;
+  cube#row-1.data-row;
+  cube#row-2.data-row;
+  cube#row-3.data-row;
+  cube#metric-1a.numeric-bar;
+  cube#metric-1b.numeric-bar;
+  cube#metric-2a.numeric-bar;
+  cube#metric-2b.numeric-bar;
+  cube#metric-3a.numeric-bar;
+  cube#metric-3b.numeric-bar;
+  cube#code-block;
+  cube#math-block;
+  sphere#verify-ok;
+}
+
+scene {
+  background: #f4f4f5;
+  floor: #e4e4e7;
+}
+
+#card-frame { translate: 0 1.4 0; size: 5.2 2.8 0.12; color: #ffffff; material: matte(0.85); }
+#heading-bar { translate: 0 2.45 0.08; size: 4.8 0.34 0.06; color: #18181b; }
+#constraint-strip { translate: 0 2.08 0.08; size: 4.8 0.2 0.04; color: #52525b; }
+.data-row { size: 4.8 0.28 0.04; color: #f4f4f5; }
+.data-row:nth-child(even) { color: #ffffff; }
+#row-1 { translate: 0 1.72 0.07; }
+#row-2 { translate: 0 1.38 0.07; }
+#row-3 { translate: 0 1.04 0.07; }
+.numeric-bar { size: 0.72 0.16 0.08; color: #2563eb; material: metal(0.25); }
+#metric-1a { translate: var(--col-median-x) 1.72 0.11; scale: 0.65 1 1; }
+#metric-1b { translate: var(--col-memory-x) 1.72 0.11; scale: 0.55 1 1; }
+#metric-2a { translate: var(--col-median-x) 1.38 0.11; scale: 0.82 1 1; }
+#metric-2b { translate: var(--col-memory-x) 1.38 0.11; scale: 0.70 1 1; }
+#metric-3a { translate: var(--col-median-x) 1.04 0.11; scale: 0.94 1 1; }
+#metric-3b { translate: var(--col-memory-x) 1.04 0.11; scale: 0.80 1 1; }
+#code-block { translate: -1.18 0.48 0.09; size: 2.3 0.44 0.08; color: #18181b; }
+#math-block { translate: 1.18 0.48 0.09; size: 2.3 0.44 0.08; color: #3f3f46; }
+
+#verify-ok {
+  translate: 2.35 2.45 0.14;
+  radius: 0.1;
+  color: #10b981;
+  material: emissive(1.2);
+}

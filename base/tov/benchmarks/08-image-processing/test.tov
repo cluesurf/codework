@@ -1,0 +1,27 @@
+// CLI harness for 08-image-processing in Tov.
+import * as fs from "node:fs"
+import * as process from "node:process"
+import { processImage } from "./code"
+
+function main() {
+  const inputPath = process.argv[2]
+  const outputPath = process.argv[3]
+  const widthArg = process.argv[4]
+  const heightArg = process.argv[5]
+  if (inputPath === undefined || outputPath === undefined || widthArg === undefined || heightArg === undefined) {
+    console.error("Usage: program <input_ppm> <output_pgm> <out_width> <out_height> [workers]")
+    process.exit(1)
+  }
+
+  const outWidth: int = parseInt(widthArg, 10)
+  const outHeight: int = parseInt(heightArg, 10)
+  const raw = fs.readFileSync(inputPath)
+  const result = processImage(raw, outWidth, outHeight)
+  fs.writeFileSync(outputPath, result.pgmBytes)
+
+  console.log(
+    `dimensions ${result.width}x${result.height} min ${result.minimumByte} max ${result.maximumByte} mean ${result.mean.toFixed(4)} sum ${result.sum}`
+  )
+}
+
+main()

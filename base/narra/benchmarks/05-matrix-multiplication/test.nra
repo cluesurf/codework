@@ -1,0 +1,43 @@
+import { Fs } from "std/fs"
+import { Float } from "std/float"
+import { multiplyMatrices } from "./code"
+
+export function run(args: Array<string>): int uses io, fs {
+  if (args.length < 2) {
+    print("usage: matrix-multiplication <input_file>")
+    return 1
+  }
+
+  match Fs.readText(args[1]) {
+    Err(msg) => {
+      print(msg)
+      return 1
+    }
+    Ok(text) => {
+      const tokens = String.splitWhitespace(text)
+      const n = match Int.parse(tokens[0]) {
+        Some(v) => v,
+        None => 0,
+      }
+      const count = n * n
+      let a: Array<float> = []
+      let b: Array<float> = []
+      let i = 0
+      while (i < count) {
+        a.push(Float.parseOr(tokens[1 + i], 0.0))
+        i = i + 1
+      }
+      let j = 0
+      while (j < count) {
+        b.push(Float.parseOr(tokens[1 + count + j], 0.0))
+        j = j + 1
+      }
+      const res = multiplyMatrices(n, a, b)
+      print(`size ${res.size}`)
+      print(`trace ${Float.formatFixed(res.trace, 6)}`)
+      print(`sum ${Float.formatFixed(res.sum, 6)}`)
+      print(`corners ${Float.formatFixed(res.c00, 6)} ${Float.formatFixed(res.cmid, 6)} ${Float.formatFixed(res.clast, 6)}`)
+      return 0
+    }
+  }
+}

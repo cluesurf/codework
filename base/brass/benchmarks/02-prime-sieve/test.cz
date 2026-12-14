@@ -1,0 +1,16 @@
+import std.env
+import code.{ sieve_primes }
+
+fun main() {
+    let args = env.args()
+    let limit: int64 = 1000000
+    if len(args) > 0 {
+        match args[0].parse_int64() {
+            Ok { value } => limit = value,
+            Err { error } => {},
+        }
+    }
+
+    let res = sieve_primes(limit)
+    println("{res.count} {res.last_prime} {res.sum}")
+}

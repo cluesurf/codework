@@ -1,0 +1,227 @@
+use std/float
+use std/list
+use std/map
+use std/math
+use std/string
+
+pub type Expr =
+  | Num(value: Float)
+  | Var(name: String)
+  | Neg(inner: Expr)
+  | Bin(op: String, left: Expr, right: Expr)
+  | Let(name: String, valueExpr: Expr, bodyExpr: Expr)
+  | Call(name: String, args: List[Expr])
+
+pub type EvalError =
+  | SyntaxError
+  | UnboundVariable
+  | UnknownFunction
+  | ArityMismatch
+  | DivisionByZero
+
+fn isIdentStart(c: Char) -> Bool =
+  (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || c == '_'
+
+fn isIdentChar(c: Char) -> Bool =
+  isIdentStart(c) || (c >= '0' && c <= '9')
+
+fn isIdent(tok: String) -> Bool = {
+  let chars = string.chars(tok)
+  match chars {
+    [] -> false
+    [first, ..rest] -> isIdentStart(first) && list.all(rest, isIdentChar)
+  }
+}
+
+fn isDigits(chars: List[Char]) -> Bool =
+  match chars {
+    [] -> false
+    _ -> list.all(chars, c => c >= '0' && c <= '9')
+  }
+
+fn isNumber(tok: String) -> Bool = {
+  let chars = match string.chars(tok) {
+    ['-', ..rest] -> rest
+    other -> other
+  }
+  match string.split(string.fromChars(chars), ".") {
+    [whole] -> isDigits(string.chars(whole))
+    [whole, frac] -> isDigits(string.chars(whole)) && isDigits(string.chars(frac))
+    _ -> false
+  }
+}
+
+fn tokenize(line: String) -> List[String] =
+  line
+    |> string.replace("(", " ( ")
+    |> string.replace(")", " ) ")
+    |> string.splitWhitespace
+
+fn parseMany(tokens: List[String], acc: List[Expr]) -> Result[(List[Expr], List[String]), EvalError] =
+  match tokens {
+    [] -> Err(SyntaxError)
+    [")", ..rest] -> Ok((list.reverse(acc), rest))
+    _ -> match parseExpr(tokens) {
+      Err(e) -> Err(e)
+      Ok((expr, rest)) -> parseMany(rest, [expr, ..acc])
+    }
+  }
+
+fn parseExpr(tokens: List[String]) -> Result[(Expr, List[String]), EvalError] =
+  match tokens {
+    [] -> Err(SyntaxError)
+    [")", ..] -> Err(SyntaxError)
+    ["(", ..rest] -> match rest {
+      [] -> Err(SyntaxError)
+      [")", ..] -> Err(SyntaxError)
+      ["let", name, ..afterName] ->
+        if !isIdent(name) {
+          Err(SyntaxError)
+        } else {
+          match parseExpr(afterName) {
+            Err(e) -> Err(e)
+            Ok((valExpr, afterVal)) -> match parseExpr(afterVal) {
+              Err(e) -> Err(e)
+              Ok((bodyExpr, [")", ..tail])) -> Ok((Let(name, valExpr, bodyExpr), tail))
+              Ok(_) -> Err(SyntaxError)
+            }
+          }
+        }
+      ["call", name, ..afterName] ->
+        if !isIdent(name) {
+          Err(SyntaxError)
+        } else {
+          match parseMany(afterName, []) {
+            Err(e) -> Err(e)
+            Ok((args, tail)) -> Ok((Call(name, args), tail))
+          }
+        }
+      [op, ..afterOp] ->
+        if op == "neg" || op == "+" || op == "-" || op == "*" || op == "/" {
+          match parseMany(afterOp, []) {
+            Err(e) -> Err(e)
+            Ok((args, tail)) ->
+              if op == "neg" {
+                match args {
+                  [a] -> Ok((Neg(a), tail))
+                  _ -> Err(ArityMismatch)
+                }
+              } else {
+                match args {
+                  [a, b] -> Ok((Bin(op, a, b), tail))
+                  _ -> Err(ArityMismatch)
+                }
+              }
+          }
+        } else {
+          Err(SyntaxError)
+        }
+    }
+    [atom, ..rest] ->
+      if isNumber(atom) {
+        match float.parse(atom) {
+          Some(v) -> Ok((Num(v), rest))
+          None -> Err(SyntaxError)
+        }
+      } else if isIdent(atom) {
+        Ok((Var(atom), rest))
+      } else {
+        Err(SyntaxError)
+      }
+  }
+
+fn evalArgs(args: List[Expr], env: Map[String, Float], acc: List[Float]) -> Result[List[Float], EvalError] =
+  match args {
+    [] -> Ok(list.reverse(acc))
+    [head, ..tail] -> match evalExpr(head, env) {
+      Err(e) -> Err(e)
+      Ok(v) -> evalArgs(tail, env, [v, ..acc])
+    }
+  }
+
+fn checkFinite(v: Float) -> Result[Float, EvalError] =
+  if float.isFinite(v) { Ok(v) } else { Err(DivisionByZero) }
+
+fn evalExpr(expr: Expr, env: Map[String, Float]) -> Result[Float, EvalError] =
+  match expr {
+    Num(v) -> Ok(v)
+    Var(name) -> match map.get(env, name) {
+      Some(v) -> Ok(v)
+      None -> Err(UnboundVariable)
+    }
+    Neg(inner) -> match evalExpr(inner, env) {
+      Err(e) -> Err(e)
+      Ok(v) -> Ok(-v)
+    }
+    Bin(op, leftExpr, rightExpr) -> match evalExpr(leftExpr, env) {
+      Err(e) -> Err(e)
+      Ok(left) -> match evalExpr(rightExpr, env) {
+        Err(e) -> Err(e)
+        Ok(right) -> match op {
+          "+" -> checkFinite(left + right)
+          "-" -> checkFinite(left - right)
+          "*" -> checkFinite(left * right)
+          "/" -> if right == 0.0 { Err(DivisionByZero) } else { checkFinite(left / right) }
+          _ -> Err(SyntaxError)
+        }
+      }
+    }
+    Let(name, valExpr, bodyExpr) -> match evalExpr(valExpr, env) {
+      Err(e) -> Err(e)
+      Ok(val) -> evalExpr(bodyExpr, map.insert(env, name, val))
+    }
+    Call(name, args) -> {
+      let expected = match name {
+        "abs" -> Ok(1)
+        "min" -> Ok(2)
+        "max" -> Ok(2)
+        "pow" -> Ok(2)
+        "clamp" -> Ok(3)
+        _ -> Err(UnknownFunction)
+      }
+      match expected {
+        Err(e) -> Err(e)
+        Ok(arity) ->
+          if list.length(args) != arity {
+            Err(ArityMismatch)
+          } else {
+            match evalArgs(args, env, []) {
+              Err(e) -> Err(e)
+              Ok(vals) -> match (name, vals) {
+                ("abs", [x]) -> checkFinite(math.abs(x))
+                ("min", [a, b]) -> checkFinite(if a < b { a } else { b })
+                ("max", [a, b]) -> checkFinite(if a > b { a } else { b })
+                ("pow", [a, b]) -> checkFinite(math.pow(a, b))
+                ("clamp", [x, lo, hi]) -> {
+                  let raised = if x > lo { x } else { lo }
+                  checkFinite(if raised < hi { raised } else { hi })
+                }
+                _ -> Err(ArityMismatch)
+              }
+            }
+          }
+      }
+    }
+  }
+
+fn errorTag(err: EvalError) -> String =
+  match err {
+    SyntaxError -> "syntax_error"
+    UnboundVariable -> "unbound_variable"
+    UnknownFunction -> "unknown_function"
+    ArityMismatch -> "arity_mismatch"
+    DivisionByZero -> "division_by_zero"
+  }
+
+pub fn evaluateLine(line: String) -> String =
+  match parseExpr(tokenize(line)) {
+    Err(e) -> "error ${errorTag(e)}"
+    Ok((expr, [])) -> match evalExpr(expr, map.empty()) {
+      Err(e) -> "error ${errorTag(e)}"
+      Ok(val) -> {
+        let normalized = if math.abs(val) < 1e-12 { 0.0 } else { val }
+        "ok ${float.formatFixed(normalized, 6)}"
+      }
+    }
+    Ok(_) -> "error syntax_error"
+  }

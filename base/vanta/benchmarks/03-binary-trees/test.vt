@@ -1,0 +1,6 @@
+import "./code.vt"
+
+let requested_depth = if args.len() > 0 { int(args[0]) } else { 14 }
+for line in run_binary_trees(requested_depth) {
+    print(line)
+}

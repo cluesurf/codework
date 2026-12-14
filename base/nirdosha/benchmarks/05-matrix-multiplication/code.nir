@@ -1,0 +1,57 @@
+// 05-matrix-multiplication in Nirdosha
+
+struct MatrixSummary {
+    size: i64,
+    trace: f64,
+    total_sum: f64,
+    corner_first: f64,
+    corner_middle: f64,
+    corner_last: f64,
+}
+
+fn multiply_matrices(size: i64, matrix_a: Vec(f64), matrix_b: Vec(f64)) -> MatrixSummary effect(pure) {
+    let cell_count: i64 = size * size
+    let mut product: Vec(f64) = vec_filled(cell_count, 0.0)
+
+    let mut row: i64 = 0
+    while row < size {
+        let row_offset: i64 = row * size
+        let mut pivot: i64 = 0
+        while pivot < size {
+            let factor: f64 = matrix_a[row_offset + pivot]
+            let b_offset: i64 = pivot * size
+            let mut column: i64 = 0
+            while column < size {
+                product[row_offset + column] =
+                    product[row_offset + column] + factor * matrix_b[b_offset + column]
+                column = column + 1
+            }
+            pivot = pivot + 1
+        }
+        row = row + 1
+    }
+
+    let mut trace: f64 = 0.0
+    let mut index: i64 = 0
+    while index < size {
+        trace = trace + product[index * size + index]
+        index = index + 1
+    }
+
+    let mut total_sum: f64 = 0.0
+    let mut cell: i64 = 0
+    while cell < cell_count {
+        total_sum = total_sum + product[cell]
+        cell = cell + 1
+    }
+
+    let middle: i64 = size / 2
+    return MatrixSummary(
+        size,
+        trace,
+        total_sum,
+        product[0],
+        product[middle * size + middle],
+        product[(size - 1) * size + (size - 1)]
+    )
+}

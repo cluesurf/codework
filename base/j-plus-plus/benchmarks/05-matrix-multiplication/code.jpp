@@ -1,0 +1,32 @@
+// Dense row-major square matrix multiplication in J++.
+
+fn dot_row_col(n, a, b, row_a, j, k, acc) {
+    if k >= n {
+        acc
+    } else {
+        dot_row_col(n, a, b, row_a, j, k + 1, acc + a[row_a + k] * b[k * n + j])
+    }
+}
+
+fn multiply_matrices(n, a, b) {
+    let indices = range(0, n * n);
+    let c = map(indices, fn(idx) {
+        let i = floor_div(idx, n);
+        let j = idx % n;
+        dot_row_col(n, a, b, i * n, j, 0, 0.0)
+    });
+
+    let trace = fold(range(0, n), 0.0, fn(acc, d) { acc + c[d * n + d] });
+    let total = fold(c, 0.0, fn(acc, v) { acc + v });
+    let mid = floor_div(n, 2);
+    let last = n - 1;
+
+    {
+        size: n,
+        trace: trace,
+        sum: total,
+        c00: c[0],
+        cmid: c[mid * n + mid],
+        clast: c[last * n + last]
+    }
+}

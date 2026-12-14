@@ -1,0 +1,24 @@
+// Conformance vectors validating valid and invalid roundtrip contracts (code.schema in same package)
+
+package codework_roundtrip_contract
+
+type RoundtripVector
+{
+    case_id                     string(64)
+    request                     RoundtripRequest
+    expect_valid                bool
+    if expect_valid
+    {
+        expected_wire_bit_length uint32 | min = 1, max = 32768
+    }
+    else
+    {
+        expected_errors [..16]ValidationErrorCode
+    }
+}
+
+type RoundtripConformanceSuite
+{
+    suite_name string(64)
+    vectors    [..32]RoundtripVector
+}

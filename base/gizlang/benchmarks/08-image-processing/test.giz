@@ -1,0 +1,18 @@
+import {processImage} from "./code.giz";
+
+function main(): void {
+    const args: Vec<string> = sys.args();
+    if (args.length < 5) {
+        sys.exit(1);
+    }
+
+    const inPath = args[1];
+    const outPath = args[2];
+    const outW: i64 = i64.parse(args[3]) ?? 0;
+    const outH: i64 = i64.parse(args[4]) ?? 0;
+
+    const raw = sys.readBytes(inPath)!;
+    const result = processImage(raw, outW, outH)!;
+    sys.writeBytes(outPath, result.pgmBytes)!;
+    console.log(`dimensions ${result.width}x${result.height} min ${result.minByte} max ${result.maxByte} mean ${result.mean.toFixed(4)} sum ${result.sum}`);
+}

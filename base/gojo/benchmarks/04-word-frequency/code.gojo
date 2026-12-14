@@ -1,0 +1,61 @@
+struct WordEntry {
+    word: String
+    count: int
+}
+
+struct FrequencyReport {
+    top: List<WordEntry>
+    totalWords: int
+    uniqueWords: int
+}
+
+fn countWords(data: Bytes, topN: int) -> FrequencyReport {
+    var counts = Map<String, int>.new()
+    var totalWords = 0
+    var buf = List<byte>.new()
+
+    for i in 0..data.len() {
+        let b = data[i]
+        if b >= 65 && b <= 90 {
+            buf.push(b + 32)
+        } else if b >= 97 && b <= 122 {
+            buf.push(b)
+        } else if buf.len() > 0 {
+            let word = String.fromBytes(buf)
+            let prev = counts.get(word) ?? 0
+            counts.set(word, prev + 1)
+            totalWords += 1
+            buf.clear()
+        }
+    }
+
+    if buf.len() > 0 {
+        let word = String.fromBytes(buf)
+        let prev = counts.get(word) ?? 0
+        counts.set(word, prev + 1)
+        totalWords += 1
+    }
+
+    var entries = List<WordEntry>.new()
+    for (word, count) in counts.entries() {
+        entries.push(WordEntry{word: word, count: count})
+    }
+
+    entries.sortBy((a, b) => {
+        if a.count != b.count {
+            return if b.count > a.count { 1 } else { -1 }
+        }
+        return a.word.compare(b.word)
+    })
+
+    let uniqueWords = entries.len()
+    var limit = topN
+    if limit < 0 { limit = 0 }
+    if limit > uniqueWords { limit = uniqueWords }
+
+    return FrequencyReport{
+        top: entries.slice(0, limit),
+        totalWords: totalWords,
+        uniqueWords: uniqueWords,
+    }
+}

@@ -1,0 +1,53 @@
+use std/array
+
+pub type MatrixSummary =
+  | MatrixSummary(size: Int, trace: Float, total: Float, c0: Float, cm: Float, cl: Float)
+
+fn innerJ(out: MutArray[Float], right: Array[Float], rowC: Int, rowB: Int, aik: Float, j: Int, size: Int) -> Unit =
+  if j >= size {
+    ()
+  } else {
+    let prev = array.get(out, rowC + j)
+    array.set(out, rowC + j, prev + aik * array.get(right, rowB + j))
+    innerJ(out, right, rowC, rowB, aik, j + 1, size)
+  }
+
+fn middleK(out: MutArray[Float], left: Array[Float], right: Array[Float], rowA: Int, rowC: Int, k: Int, size: Int) -> Unit =
+  if k >= size {
+    ()
+  } else {
+    let aik = array.get(left, rowA + k)
+    innerJ(out, right, rowC, k * size, aik, 0, size)
+    middleK(out, left, right, rowA, rowC, k + 1, size)
+  }
+
+fn outerI(out: MutArray[Float], left: Array[Float], right: Array[Float], i: Int, size: Int) -> Unit =
+  if i >= size {
+    ()
+  } else {
+    let row = i * size
+    middleK(out, left, right, row, row, 0, size)
+    outerI(out, left, right, i + 1, size)
+  }
+
+pub fn multiplyMatrices(size: Int, left: Array[Float], right: Array[Float]) -> Array[Float] = {
+  let out = array.make(size * size, 0.0)
+  outerI(out, left, right, 0, size)
+  array.freeze(out)
+}
+
+fn sumLoop(mat: Array[Float], i: Int, totalCount: Int, acc: Float) -> Float =
+  if i >= totalCount { acc } else { sumLoop(mat, i + 1, totalCount, acc + array.get(mat, i)) }
+
+fn traceLoop(mat: Array[Float], i: Int, size: Int, acc: Float) -> Float =
+  if i >= size { acc } else { traceLoop(mat, i + 1, size, acc + array.get(mat, i * size + i)) }
+
+pub fn summarizeMatrix(size: Int, mat: Array[Float]) -> MatrixSummary = {
+  let trace = traceLoop(mat, 0, size, 0.0)
+  let total = sumLoop(mat, 0, size * size, 0.0)
+  let mid = size / 2
+  let c0 = array.get(mat, 0)
+  let cm = array.get(mat, mid * size + mid)
+  let cl = array.get(mat, (size - 1) * size + (size - 1))
+  MatrixSummary(size, trace, total, c0, cm, cl)
+}

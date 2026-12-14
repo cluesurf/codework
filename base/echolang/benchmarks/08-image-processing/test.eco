@@ -1,0 +1,19 @@
+use "code.eco";
+
+array<string> $arguments = cli_args();
+string $input_path = $arguments[1];
+string $output_path = $arguments[2];
+int64 $output_width = parse_int64($arguments[3]);
+int64 $output_height = parse_int64($arguments[4]);
+
+array<uint8> $raw = guard read_file_bytes($input_path) else ($error) {
+    echo "error {$error}";
+    return;
+};
+
+ImageOutput $result = process_image($raw, $output_width, $output_height);
+write_file_bytes($output_path, $result->pgm_bytes);
+
+echo "dimensions {$output_width}x{$output_height} min {$result->minimum_byte} max {$result->maximum_byte} mean "
+    . format_fixed($result->mean, 4)
+    . " sum {$result->pixel_sum}";

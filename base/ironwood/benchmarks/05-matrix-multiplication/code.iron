@@ -1,0 +1,65 @@
+package org.codework.benchmark;
+
+public class Code {
+
+    public static final class MatrixSummary {
+        public final int size;
+        public final double trace;
+        public final double totalSum;
+        public final double cornerFirst;
+        public final double cornerMiddle;
+        public final double cornerLast;
+
+        public MatrixSummary(
+            int size,
+            double trace,
+            double totalSum,
+            double cornerFirst,
+            double cornerMiddle,
+            double cornerLast
+        ) {
+            this.size = size;
+            this.trace = trace;
+            this.totalSum = totalSum;
+            this.cornerFirst = cornerFirst;
+            this.cornerMiddle = cornerMiddle;
+            this.cornerLast = cornerLast;
+        }
+    }
+
+    public static MatrixSummary multiplyMatrices(int size, double[] matrixA, double[] matrixB) {
+        int cellCount = size * size;
+        double[] product = new double[cellCount];
+
+        for (int row = 0; row < size; row++) {
+            int rowOffset = row * size;
+            for (int pivot = 0; pivot < size; pivot++) {
+                double factor = matrixA[rowOffset + pivot];
+                int bOffset = pivot * size;
+                for (int column = 0; column < size; column++) {
+                    product[rowOffset + column] += factor * matrixB[bOffset + column];
+                }
+            }
+        }
+
+        double trace = 0.0;
+        for (int index = 0; index < size; index++) {
+            trace += product[index * size + index];
+        }
+
+        double totalSum = 0.0;
+        for (int index = 0; index < cellCount; index++) {
+            totalSum += product[index];
+        }
+
+        int middle = size / 2;
+        return new MatrixSummary(
+            size,
+            trace,
+            totalSum,
+            product[0],
+            product[middle * size + middle],
+            product[(size - 1) * size + (size - 1)]
+        );
+    }
+}

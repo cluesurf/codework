@@ -1,0 +1,59 @@
+export interface WordEntry {
+    word: string;
+    count: i64;
+}
+
+export interface WordSummary {
+    entries: Vec<WordEntry>;
+    totalWords: i64;
+    uniqueWords: i64;
+}
+
+function isAsciiLetter(b: u8): boolean {
+    return (b >= 65 && b <= 90) || (b >= 97 && b <= 122);
+}
+
+function toAsciiLower(b: u8): u8 {
+    return b >= 65 && b <= 90 ? b + 32 : b;
+}
+
+export function countWords(bytes: Vec<u8>): WordSummary {
+    let counts: Map<string, i64> = new Map();
+    let buf: Vec<u8> = [];
+    let totalWords: i64 = 0;
+
+    for (const b of bytes) {
+        if (isAsciiLetter(b)) {
+            buf.push(toAsciiLower(b));
+        } else if (buf.length > 0) {
+            const word = string.fromAscii(buf);
+            counts.set(word, (counts.get(word) ?? 0) + 1);
+            totalWords += 1;
+            buf = [];
+        }
+    }
+
+    if (buf.length > 0) {
+        const word = string.fromAscii(buf);
+        counts.set(word, (counts.get(word) ?? 0) + 1);
+        totalWords += 1;
+    }
+
+    let entries: Vec<WordEntry> = [];
+    for (const [word, count] of counts.entries()) {
+        entries.push({ word, count });
+    }
+
+    entries.sort((a: WordEntry, b: WordEntry): i32 => {
+        if (a.count !== b.count) {
+            return b.count > a.count ? 1 : -1;
+        }
+        return a.word < b.word ? -1 : (a.word > b.word ? 1 : 0);
+    });
+
+    return {
+        entries,
+        totalWords,
+        uniqueWords: entries.length,
+    };
+}

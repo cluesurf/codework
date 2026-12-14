@@ -1,0 +1,238 @@
+use std.collections.{Map}
+use std.math.{abs, pow, is_finite}
+
+enum Token:
+    LParen
+    RParen
+    Number(f64)
+    Ident(string)
+    Op(string)
+
+enum Expr:
+    Number(f64)
+    Var(string)
+    Neg(Expr)
+    Bin(string, Expr, Expr)
+    Let(string, Expr, Expr)
+    Call(string, List[Expr])
+
+fn is_digit(b: u8) -> bool:
+    return b >= 48 && b <= 57
+
+fn is_ident_start(b: u8) -> bool:
+    return (b >= 65 && b <= 90) || (b >= 97 && b <= 122) || b == 95
+
+fn is_ident_part(b: u8) -> bool:
+    return is_ident_start(b) || is_digit(b)
+
+fn tokenize(src: &string) -> Result[List[Token], string]:
+    bytes := src.as_bytes()
+    n := bytes.len()
+    mut i: i64 = 0
+    mut out: List[Token] = []
+
+    while i < n:
+        b := bytes[i]
+        if b == 32 || b == 9 || b == 13 || b == 10:
+            i += 1
+        elif b == 40:
+            out.push(Token::LParen)
+            i += 1
+        elif b == 41:
+            out.push(Token::RParen)
+            i += 1
+        elif is_digit(b) || (b == 45 && i + 1 < n && is_digit(bytes[i + 1])):
+            start := i
+            if b == 45:
+                i += 1
+            while i < n && is_digit(bytes[i]):
+                i += 1
+            if i < n && bytes[i] == 46:
+                i += 1
+                if i >= n || !is_digit(bytes[i]):
+                    return Err("syntax_error")
+                while i < n && is_digit(bytes[i]):
+                    i += 1
+            if i < n && (is_ident_start(bytes[i]) || bytes[i] == 46):
+                return Err("syntax_error")
+            num := src.slice(start, i).parse_f64().map_err(fn(_: string) -> string: "syntax_error")?
+            out.push(Token::Number(num))
+        elif b == 43 || b == 45 || b == 42 || b == 47:
+            out.push(Token::Op(src.slice(i, i + 1)))
+            i += 1
+        elif is_ident_start(b):
+            start := i
+            while i < n && is_ident_part(bytes[i]):
+                i += 1
+            out.push(Token::Ident(src.slice(start, i)))
+        else:
+            return Err("syntax_error")
+
+    return Ok(out)
+
+fn parse_expr(tokens: &List[Token], pos: &mut i64) -> Result[Expr, string]:
+    if *pos >= tokens.len():
+        return Err("syntax_error")
+
+    tok := &tokens[*pos]
+    match tok:
+        Token::Number(v) =>
+            *pos += 1
+            return Ok(Expr::Number(*v))
+        Token::Ident(name) =>
+            *pos += 1
+            return Ok(Expr::Var(name.clone()))
+        Token::LParen =>
+            *pos += 1
+            if *pos >= tokens.len():
+                return Err("syntax_error")
+            head := &tokens[*pos]
+            match head:
+                Token::Op(op) =>
+                    op_name := op.clone()
+                    *pos += 1
+                    mut args: List[Expr] = []
+                    while *pos < tokens.len():
+                        match &tokens[*pos]:
+                            Token::RParen =>
+                                *pos += 1
+                                if args.len() != 2:
+                                    return Err("arity_mismatch")
+                                return Ok(Expr::Bin(op_name, args[0].clone(), args[1].clone()))
+                            _ =>
+                                args.push(parse_expr(tokens, pos)?)
+                    return Err("syntax_error")
+                Token::Ident(keyword) =>
+                    kw := keyword.clone()
+                    *pos += 1
+                    if kw == "neg":
+                        mut args: List[Expr] = []
+                        while *pos < tokens.len():
+                            match &tokens[*pos]:
+                                Token::RParen =>
+                                    *pos += 1
+                                    if args.len() != 1:
+                                        return Err("arity_mismatch")
+                                    return Ok(Expr::Neg(args[0].clone()))
+                                _ =>
+                                    args.push(parse_expr(tokens, pos)?)
+                        return Err("syntax_error")
+                    elif kw == "let":
+                        if *pos >= tokens.len():
+                            return Err("syntax_error")
+                        var_name := match &tokens[*pos]:
+                            Token::Ident(s) => s.clone()
+                            _ => return Err("syntax_error")
+                        *pos += 1
+                        val_expr := parse_expr(tokens, pos)?
+                        body_expr := parse_expr(tokens, pos)?
+                        if *pos >= tokens.len():
+                            return Err("syntax_error")
+                        match &tokens[*pos]:
+                            Token::RParen =>
+                                *pos += 1
+                                return Ok(Expr::Let(var_name, val_expr, body_expr))
+                            _ => return Err("syntax_error")
+                    elif kw == "call":
+                        if *pos >= tokens.len():
+                            return Err("syntax_error")
+                        fn_name := match &tokens[*pos]:
+                            Token::Ident(s) => s.clone()
+                            _ => return Err("syntax_error")
+                        *pos += 1
+                        mut args: List[Expr] = []
+                        while *pos < tokens.len():
+                            match &tokens[*pos]:
+                                Token::RParen =>
+                                    *pos += 1
+                                    return Ok(Expr::Call(fn_name, args))
+                                _ =>
+                                    args.push(parse_expr(tokens, pos)?)
+                        return Err("syntax_error")
+                    else:
+                        return Err("syntax_error")
+                _ => return Err("syntax_error")
+        _ => return Err("syntax_error")
+
+fn eval_expr(expr: &Expr, env: &Map[string, f64]) -> Result[f64, string]:
+    match expr:
+        Expr::Number(v) => return Ok(*v)
+        Expr::Var(name) =>
+            match env.get(name):
+                val? => return Ok(val)
+                null => return Err("unbound_variable")
+        Expr::Neg(inner) =>
+            v := -eval_expr(inner, env)?
+            if !is_finite(v):
+                return Err("division_by_zero")
+            return Ok(v)
+        Expr::Bin(op, left, right) =>
+            a := eval_expr(left, env)?
+            b := eval_expr(right, env)?
+            res := match op:
+                "+" => a + b
+                "-" => a - b
+                "*" => a * b
+                "/" =>
+                    if b == 0.0:
+                        return Err("division_by_zero")
+                    a / b
+                _ => return Err("syntax_error")
+            if !is_finite(res):
+                return Err("division_by_zero")
+            return Ok(res)
+        Expr::Let(name, val_expr, body_expr) =>
+            val := eval_expr(val_expr, env)?
+            mut child_env := env.clone()
+            child_env.insert(name.clone(), val)
+            return eval_expr(body_expr, &child_env)
+        Expr::Call(name, args) =>
+            match name:
+                "abs" =>
+                    if args.len() != 1:
+                        return Err("arity_mismatch")
+                    return Ok(abs(eval_expr(&args[0], env)?))
+                "min" =>
+                    if args.len() != 2:
+                        return Err("arity_mismatch")
+                    a := eval_expr(&args[0], env)?
+                    b := eval_expr(&args[1], env)?
+                    return Ok(if a < b: a else: b)
+                "max" =>
+                    if args.len() != 2:
+                        return Err("arity_mismatch")
+                    a := eval_expr(&args[0], env)?
+                    b := eval_expr(&args[1], env)?
+                    return Ok(if a > b: a else: b)
+                "pow" =>
+                    if args.len() != 2:
+                        return Err("arity_mismatch")
+                    a := eval_expr(&args[0], env)?
+                    b := eval_expr(&args[1], env)?
+                    res := pow(a, b)
+                    if !is_finite(res):
+                        return Err("division_by_zero")
+                    return Ok(res)
+                "clamp" =>
+                    if args.len() != 3:
+                        return Err("arity_mismatch")
+                    x := eval_expr(&args[0], env)?
+                    lo := eval_expr(&args[1], env)?
+                    hi := eval_expr(&args[2], env)?
+                    step := if x > lo: x else: lo
+                    return Ok(if step < hi: step else: hi)
+                _ => return Err("unknown_function")
+
+pub fn evaluate_line(line: &string) -> Result[f64, string]:
+    tokens := tokenize(line)?
+    if tokens.len() == 0:
+        return Err("syntax_error")
+    mut pos: i64 = 0
+    ast := parse_expr(&tokens, &mut pos)?
+    if pos != tokens.len():
+        return Err("syntax_error")
+    env: Map[string, f64] = Map::new()
+    val := eval_expr(&ast, &env)?
+    if !is_finite(val):
+        return Err("division_by_zero")
+    return Ok(if val == 0.0: 0.0 else: val)

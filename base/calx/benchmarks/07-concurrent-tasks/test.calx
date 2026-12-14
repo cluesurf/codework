@@ -1,0 +1,59 @@
+import std.env
+import std.fs
+import code
+
+fn main() -> () ! String {
+    let args: List<String> = std.env.args()
+    if args.len() < 4 {
+        fail "usage: concurrent-tasks <base_url> <jobs_file> <concurrency>"
+    }
+
+    let base_url = args[1]
+    let jobs_text = try std.fs.read_text(&args[2])
+    let concurrency = match args[3].parse_i64() {
+        Some(v) => v,
+        None => fail "invalid concurrency",
+    }
+
+    let mut jobs: List<code.Job> = List.new()
+    for raw_line in jobs_text.lines() {
+        let trimmed = raw_line.trim()
+        if trimmed.len() == 0 || trimmed.starts_with("#") {
+            continue
+        }
+        let parts = trimmed.split_whitespace()
+        if parts.len() >= 2 {
+            let timeout_ms = match parts[1].parse_i64() {
+                Some(v) => v,
+                None => 1000,
+            }
+            jobs.push(code.Job { id: parts[0], timeout_ms: timeout_ms })
+        }
+    }
+
+    let results = code.run_jobs(&base_url, &jobs, concurrency)
+    let mut completed: i64 = 0
+    let mut failed: i64 = 0
+    let mut checksum: i64 = 0
+
+    for item in results {
+        match item.outcome {
+            code.Outcome.Ok(val) => {
+                println("{item.id} ok {val}")
+                completed += 1
+                checksum += val
+            },
+            code.Outcome.HttpError(status) => {
+                println("{item.id} http_error {status}")
+                failed += 1
+            },
+            code.Outcome.Timeout => {
+                println("{item.id} timeout")
+                failed += 1
+            },
+        }
+    }
+
+    println("completed {completed} failed {failed} checksum {checksum}")
+    return ()
+}

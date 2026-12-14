@@ -1,0 +1,37 @@
+import code
+
+fn main() {
+    let arguments: Vec(str) = cli_args()
+    match read_file_text(arguments[1]) {
+        Ok(content) => {
+            let tokens: Vec(str) = split_whitespace(content)
+            let size: i64 = parse_i64(tokens[0])
+            let cell_count: i64 = size * size
+
+            let mut matrix_a: Vec(f64) = vec_new()
+            let mut matrix_b: Vec(f64) = vec_new()
+            let mut index: i64 = 0
+            while index < cell_count {
+                vec_push(matrix_a, parse_f64(tokens[1 + index]))
+                index = index + 1
+            }
+            index = 0
+            while index < cell_count {
+                vec_push(matrix_b, parse_f64(tokens[1 + cell_count + index]))
+                index = index + 1
+            }
+
+            let summary: MatrixSummary = code.multiply_matrices(size, matrix_a, matrix_b)
+            print(format_str("size {}", summary.size))
+            print(format_str("trace {}", format_fixed(summary.trace, 6)))
+            print(format_str("sum {}", format_fixed(summary.total_sum, 6)))
+            print(format_str(
+                "corners {} {} {}",
+                format_fixed(summary.corner_first, 6),
+                format_fixed(summary.corner_middle, 6),
+                format_fixed(summary.corner_last, 6)
+            ))
+        },
+        Err(error) => print(format_str("error {}", error)),
+    }
+}

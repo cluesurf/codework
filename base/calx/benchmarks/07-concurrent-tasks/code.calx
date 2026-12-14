@@ -1,0 +1,64 @@
+import std.http
+import std.pool
+import std.time
+
+pub struct Job {
+    id: String,
+    timeout_ms: i64,
+}
+
+pub enum Outcome {
+    Ok(i64),
+    HttpError(i32),
+    Timeout,
+}
+
+pub struct JobResult {
+    id: String,
+    outcome: Outcome,
+}
+
+pub fn execute_job(base_url: &String, job: &Job) -> JobResult {
+    let url = "{base_url}/job/{job.id}"
+    let timeout = std.time.Duration.from_millis(job.timeout_ms)
+    match std.http.get_with_timeout(&url, timeout) {
+        Ok(resp) => {
+            if resp.status != 200 {
+                return JobResult { id: job.id.clone(), outcome: Outcome.HttpError(resp.status) }
+            }
+            let body = resp.body.trim()
+            match body.parse_i64() {
+                Some(val) => return JobResult { id: job.id.clone(), outcome: Outcome.Ok(val) },
+                None => return JobResult { id: job.id.clone(), outcome: Outcome.Timeout },
+            }
+        },
+        Err(_) => return JobResult { id: job.id.clone(), outcome: Outcome.Timeout },
+    }
+}
+
+pub fn run_jobs(base_url: &String, jobs: &List<Job>, concurrency: i64) -> List<JobResult> {
+    let worker_count = if concurrency < 1 { 1 } else if concurrency > jobs.len() { jobs.len() } else { concurrency }
+    let mut results: List<JobResult> = List.with_capacity(jobs.len())
+    if worker_count == 0 {
+        return results
+    }
+
+    let pool = std.pool.ThreadPool.new(worker_count)
+    let mut handles: List<std.pool.Task<JobResult>> = List.with_capacity(jobs.len())
+    for job in jobs {
+        let base_copy = base_url.clone()
+        let job_copy = Job { id: job.id.clone(), timeout_ms: job.timeout_ms }
+        handles.push(pool.spawn(fn() -> JobResult {
+            return execute_job(&base_copy, &job_copy)
+        }))
+    }
+
+    for handle in handles {
+        results.push(handle.join())
+    }
+
+    results.sort_by(fn(a: &JobResult, b: &JobResult) -> i32 {
+        return a.id.compare(&b.id)
+    })
+    return results
+}

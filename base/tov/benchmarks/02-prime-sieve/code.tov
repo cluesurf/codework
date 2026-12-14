@@ -1,0 +1,44 @@
+// Authored from upstream Tov documentation awaiting maintainer execution verification.
+// Sieve of Eratosthenes using typed byte storage and 64-bit integer summation.
+
+export type SieveSummary = {
+  count: int
+  lastPrime: int
+  sum: int
+}
+
+export function primeSieve(limit: int): SieveSummary {
+  if (limit < 2) {
+    return { count: 0, lastPrime: 0, sum: 0 }
+  }
+
+  const isPrime = new Uint8Array(limit + 1)
+  for (let i: int = 2; i <= limit; i++) {
+    isPrime[i] = 1
+  }
+
+  let p: int = 2
+  while (p * p <= limit) {
+    if (isPrime[p] === 1) {
+      let m: int = p * p
+      while (m <= limit) {
+        isPrime[m] = 0
+        m += p
+      }
+    }
+    p++
+  }
+
+  let count: int = 0
+  let lastPrime: int = 0
+  let sum: int = 0
+  for (let n: int = 2; n <= limit; n++) {
+    if (isPrime[n] === 1) {
+      count++
+      lastPrime = n
+      sum += n
+    }
+  }
+
+  return { count, lastPrime, sum }
+}

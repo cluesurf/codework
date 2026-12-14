@@ -1,0 +1,16 @@
+import code
+
+fn main() {
+    let arguments: Vec(str) = cli_args()
+    let mut requested_depth: i64 = 14
+    if vec_len(arguments) > 1 {
+        requested_depth = parse_i64(arguments[1])
+    }
+
+    let lines: Vec(str) = code.run_binary_trees(requested_depth)
+    let mut index: i64 = 0
+    while index < vec_len(lines) {
+        print(lines[index])
+        index = index + 1
+    }
+}

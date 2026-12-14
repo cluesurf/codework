@@ -1,0 +1,203 @@
+import "std/mem"
+import "std/fmt"
+import "std/num"
+import "std/bytes"
+import "std/collections"
+
+struct ProcessedImage {
+    pgmBytes []u8
+    width    int
+    height   int
+    minByte  u8
+    maxByte  u8
+    mean     f64
+    sum      i64
+}
+
+struct P6Header {
+    width  int
+    height int
+    offset int
+}
+
+func clampInt(v int, lo int, hi int) int {
+    if v < lo { return lo }
+    if v > hi { return hi }
+    return v
+}
+
+func parseP6Header(alloc *mem.Allocator, buf []u8) !P6Header {
+    mut i := 0
+    mut tokens := collections.NewList[string](alloc)
+    defer tokens.Deinit()
+
+    for tokens.Len() < 4 && i < buf.len {
+        for i < buf.len && (buf[i] == 32 || buf[i] == 9 || buf[i] == 10 || buf[i] == 13) {
+            i = i + 1
+        }
+        if i < buf.len && buf[i] == 35 {
+            for i < buf.len && buf[i] != 10 { i = i + 1 }
+            continue
+        }
+        start := i
+        for i < buf.len && buf[i] != 32 && buf[i] != 9 && buf[i] != 10 && buf[i] != 13 && buf[i] != 35 {
+            i = i + 1
+        }
+        if i > start {
+            try tokens.Push(string(buf[start..i]))
+        }
+    }
+
+    if tokens.Len() < 4 || tokens.Get(0) != "P6" {
+        return error.InvalidHeader
+    }
+    w := int(try fmt.ParseI64(tokens.Get(1)))
+    h := int(try fmt.ParseI64(tokens.Get(2)))
+    maxv := int(try fmt.ParseI64(tokens.Get(3)))
+    if w <= 0 || h <= 0 || maxv != 255 {
+        return error.InvalidHeader
+    }
+    return P6Header{width: w, height: h, offset: i + 1}
+}
+
+func resizeChunk(gray []f64, inW int, inH int, outW int, outH int, rowStart int, mut out []f64) {
+    rows := out.len / outW
+    for localY in 0..rows {
+        dy := rowStart + localY
+        sy := if outH > 1 { f64(dy) * f64(inH-1) / f64(outH-1) } else { 0.0 }
+        y0 := int(num.Floor(sy))
+        y1 := if y0+1 < inH { y0 + 1 } else { inH - 1 }
+        fy := sy - f64(y0)
+        for dx in 0..outW {
+            sx := if outW > 1 { f64(dx) * f64(inW-1) / f64(outW-1) } else { 0.0 }
+            x0 := int(num.Floor(sx))
+            x1 := if x0+1 < inW { x0 + 1 } else { inW - 1 }
+            fx := sx - f64(x0)
+            v00 := gray[y0*inW+x0]
+            v10 := gray[y0*inW+x1]
+            v01 := gray[y1*inW+x0]
+            v11 := gray[y1*inW+x1]
+            out[localY*outW+dx] = (1.0-fx)*(1.0-fy)*v00 + fx*(1.0-fy)*v10 + (1.0-fx)*fy*v01 + fx*fy*v11
+        }
+    }
+}
+
+func blurChunk(resized []f64, outW int, outH int, rowStart int, mut out []f64) {
+    weights := [5]f64{1.0, 4.0, 6.0, 4.0, 1.0}
+    rows := out.len / outW
+    for localY in 0..rows {
+        y := rowStart + localY
+        for x in 0..outW {
+            mut acc := f64(0.0)
+            for ky in -2..3 {
+                sy := clampInt(y+ky, 0, outH-1)
+                wy := weights[ky+2]
+                for kx in -2..3 {
+                    sx := clampInt(x+kx, 0, outW-1)
+                    acc = acc + resized[sy*outW+sx]*wy*weights[kx+2]
+                }
+            }
+            out[localY*outW+x] = acc / 256.0
+        }
+    }
+}
+
+func sobelChunk(blurred []f64, outW int, outH int, rowStart int, mut out []f64) {
+    rows := out.len / outW
+    for localY in 0..rows {
+        y := rowStart + localY
+        ym1 := clampInt(y-1, 0, outH-1) * outW
+        y0 := y * outW
+        yp1 := clampInt(y+1, 0, outH-1) * outW
+        for x in 0..outW {
+            xm1 := clampInt(x-1, 0, outW-1)
+            xp1 := clampInt(x+1, 0, outW-1)
+            gx := -blurred[ym1+xm1] + blurred[ym1+xp1] - 2.0*blurred[y0+xm1] + 2.0*blurred[y0+xp1] - blurred[yp1+xm1] + blurred[yp1+xp1]
+            gy := -blurred[ym1+xm1] - 2.0*blurred[ym1+x] - blurred[ym1+xp1] + blurred[yp1+xm1] + 2.0*blurred[yp1+x] + blurred[yp1+xp1]
+            out[localY*outW+x] = num.Sqrt(gx*gx + gy*gy)
+        }
+    }
+}
+
+func ProcessImage(alloc *mem.Allocator, raw []u8, outW int, outH int, workers int) !ProcessedImage {
+    hdr := try parseP6Header(alloc, raw)
+    inW := hdr.width
+    inH := hdr.height
+    inCount := inW * inH
+    if raw.len < hdr.offset+inCount*3 {
+        return error.TruncatedPayload
+    }
+
+    mut gray := mem.Alloc[f64](alloc, inCount) orelse return error.OutOfMemory
+    defer mem.Free(alloc, gray)
+    for p in 0..inCount {
+        off := hdr.offset + p*3
+        gray[p] = 0.299*f64(raw[off]) + 0.587*f64(raw[off+1]) + 0.114*f64(raw[off+2])
+    }
+
+    outCount := outW * outH
+    threadCount := clampInt(workers, 1, outH)
+    rowsPerChunk := (outH + threadCount - 1) / threadCount
+    chunkElems := rowsPerChunk * outW
+
+    mut resized := mem.Alloc[f64](alloc, outCount) orelse return error.OutOfMemory
+    defer mem.Free(alloc, resized)
+    scope {
+        for off, part in resized.chunks(chunkElems) {
+            spawn resizeChunk(gray, inW, inH, outW, outH, off/outW, part)
+        }
+    }
+
+    mut blurred := mem.Alloc[f64](alloc, outCount) orelse return error.OutOfMemory
+    defer mem.Free(alloc, blurred)
+    scope {
+        for off, part in blurred.chunks(chunkElems) {
+            spawn blurChunk(resized, outW, outH, off/outW, part)
+        }
+    }
+
+    mut edges := mem.Alloc[f64](alloc, outCount) orelse return error.OutOfMemory
+    defer mem.Free(alloc, edges)
+    scope {
+        for off, part in edges.chunks(chunkElems) {
+            spawn sobelChunk(blurred, outW, outH, off/outW, part)
+        }
+    }
+
+    mut minV := edges[0]
+    mut maxV := edges[0]
+    for i in 1..outCount {
+        if edges[i] < minV { minV = edges[i] }
+        if edges[i] > maxV { maxV = edges[i] }
+    }
+
+    span := maxV - minV
+    mut outBuf := bytes.NewBuffer(alloc)
+    header := try fmt.Sprintf(alloc, "P5\n{} {}\n255\n", outW, outH)
+    try outBuf.WriteSlice(header.Bytes())
+
+    mut minByte := u8(255)
+    mut maxByte := u8(0)
+    mut sum := i64(0)
+    for i in 0..outCount {
+        mut val := u8(0)
+        if span >= 1e-12 {
+            scaled := int(num.Floor((edges[i]-minV)*255.0/span + 0.5))
+            val = u8(clampInt(scaled, 0, 255))
+        }
+        try outBuf.Push(val)
+        if val < minByte { minByte = val }
+        if val > maxByte { maxByte = val }
+        sum = sum + i64(val)
+    }
+
+    return ProcessedImage{
+        pgmBytes: try outBuf.ToOwnedSlice(alloc),
+        width:    outW,
+        height:   outH,
+        minByte:  minByte,
+        maxByte:  maxByte,
+        mean:     f64(sum) / f64(outCount),
+        sum:      sum,
+    }
+}

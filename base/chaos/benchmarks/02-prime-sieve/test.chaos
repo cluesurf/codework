@@ -1,0 +1,7 @@
+// CLI harness for 02-prime-sieve in Chaos.
+import "./code.chaos" as bench
+
+let argv = cli_args()
+let limit = if len(argv) > 1 { to_int(argv[1]) } else { 1000000 }
+let result = bench.prime_sieve(limit)
+print(to_string(result.count) + " " + to_string(result.last_prime) + " " + to_string(result.sum))

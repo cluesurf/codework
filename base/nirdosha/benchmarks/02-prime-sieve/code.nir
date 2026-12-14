@@ -1,0 +1,44 @@
+// 02-prime-sieve in Nirdosha
+
+struct SieveResult {
+    count: i64,
+    last_prime: i64,
+    total_sum: i64,
+}
+
+fn sieve_primes(limit: i64) -> SieveResult effect(pure) {
+    if limit < 2 {
+        return SieveResult(0, 0, 0)
+    }
+
+    let mut is_prime: Vec(bool) = vec_filled(limit + 1, true)
+    is_prime[0] = false
+    is_prime[1] = false
+
+    let mut factor: i64 = 2
+    while factor * factor <= limit {
+        if is_prime[factor] {
+            let mut multiple: i64 = factor * factor
+            while multiple <= limit {
+                is_prime[multiple] = false
+                multiple = multiple + factor
+            }
+        }
+        factor = factor + 1
+    }
+
+    let mut count: i64 = 0
+    let mut last_prime: i64 = 0
+    let mut total_sum: i64 = 0
+    let mut candidate: i64 = 2
+    while candidate <= limit {
+        if is_prime[candidate] {
+            count = count + 1
+            last_prime = candidate
+            total_sum = total_sum + candidate
+        }
+        candidate = candidate + 1
+    }
+
+    return SieveResult(count, last_prime, total_sum)
+}

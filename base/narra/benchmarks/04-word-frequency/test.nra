@@ -1,0 +1,36 @@
+import { Fs } from "std/fs"
+import { countWords } from "./code"
+
+export function run(args: Array<string>): int uses io, fs {
+  if (args.length < 2) {
+    print("usage: word-frequency <input_file> [top_n]")
+    return 1
+  }
+
+  let topN = 10
+  if (args.length > 2) {
+    match Int.parse(args[2]) {
+      Some(v) => { topN = v }
+      None => {}
+    }
+  }
+
+  match Fs.readBytes(args[1]) {
+    Err(msg) => {
+      print(msg)
+      return 1
+    }
+    Ok(bytes) => {
+      const summary = countWords(bytes)
+      const limit = if (topN < summary.uniqueWords) { topN } else { summary.uniqueWords }
+      let i = 0
+      while (i < limit) {
+        const entry = summary.entries[i]
+        print(`${entry.word} ${entry.count}`)
+        i = i + 1
+      }
+      print(`total ${summary.totalWords} unique ${summary.uniqueWords}`)
+      return 0
+    }
+  }
+}

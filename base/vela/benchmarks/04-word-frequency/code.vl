@@ -1,0 +1,25 @@
+def count_words(raw: bytes, top_n: int) -> tuple[list[tuple[str, int]], int, int]:
+    counts: dict[str, int] = {}
+    total_words = 0
+    buf = bytearray()
+
+    for b in raw:
+        if 65 <= b <= 90:
+            buf.append(b + 32)
+        elif 97 <= b <= 122:
+            buf.append(b)
+        else:
+            if len(buf) > 0:
+                word = buf.decode("ascii")
+                counts[word] = counts.get(word, 0) + 1
+                total_words += 1
+                buf.clear()
+
+    if len(buf) > 0:
+        word = buf.decode("ascii")
+        counts[word] = counts.get(word, 0) + 1
+        total_words += 1
+
+    entries = sorted(counts.items(), key=lambda pair: (-pair[1], pair[0]))
+    limit = max(0, min(top_n, len(entries)))
+    return (entries[:limit], total_words, len(counts))

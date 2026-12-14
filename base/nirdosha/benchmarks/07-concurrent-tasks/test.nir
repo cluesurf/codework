@@ -1,0 +1,32 @@
+import code
+
+fn main() {
+    let arguments: Vec(str) = cli_args()
+    let base_url: str = arguments[1]
+    let jobs_path: str = arguments[2]
+    let concurrency: i64 = parse_i64(arguments[3])
+
+    match read_file_text(jobs_path) {
+        Ok(content) => {
+            let raw_lines: Vec(str) = str_lines(content)
+            let mut jobs: Vec(JobSpec) = vec_new()
+            let mut index: i64 = 0
+            while index < vec_len(raw_lines) {
+                let trimmed: str = str_trim(raw_lines[index])
+                if str_len(trimmed) > 0 && !str_starts_with(trimmed, "#") {
+                    let parts: Vec(str) = split_whitespace(trimmed)
+                    vec_push(jobs, JobSpec(parts[0], parse_i64(parts[1])))
+                }
+                index = index + 1
+            }
+
+            let output: Vec(str) = code.run_concurrent_jobs(base_url, jobs, concurrency)
+            let mut line_index: i64 = 0
+            while line_index < vec_len(output) {
+                print(output[line_index])
+                line_index = line_index + 1
+            }
+        },
+        Err(error) => print(format_str("error {}", error)),
+    }
+}

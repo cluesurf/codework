@@ -1,0 +1,60 @@
+@main
+#fs
+#os
+#strconv
+#strings
+#./code
+
+fn main() int {
+    args := os.args()
+    if args.len < 4 {
+        println("Usage: test.xu <base_url> <jobs_file> <concurrency>")
+        << 1
+    }
+
+    base_url := strings.trim_right(args[1], "/")
+    jobs_text := fs.read_text(args[2]) >>> (err) {
+        println("read error: " + err.msg())
+        << 1
+    }
+    $concurrency := strconv.parse_int(args[3]) >>> (err) { concurrency = 1 }
+    if concurrency < 1 { concurrency = 1 }
+
+    $specs := []code.JobSpec{}
+    lines := strings.split(jobs_text, "\n")
+    for i in 0:lines.len {
+        trimmed := strings.trim(lines[i])
+        if trimmed.len == 0 || trimmed.starts_with("#") { -> }
+        parts := strings.fields(trimmed)
+        if parts.len >= 2 {
+            ms := strconv.parse_i64(parts[1]) >>> (err) { -> }
+            specs.push(code.JobSpec{job_id: parts[0], timeout_ms: ms})
+        }
+    }
+
+    results := code.run_all_jobs(base_url, &specs, concurrency)
+    $completed := 0
+    $failed := 0
+    $checksum := 0
+
+    for i in 0:results.len {
+        r := &results[i]
+        id := r.job_id
+        if r.status == "ok" {
+            completed += 1
+            checksum += r.detail
+            d := r.detail
+            println("${id} ok ${d}")
+        } else if r.status == "http_error" {
+            failed += 1
+            d := r.detail
+            println("${id} http_error ${d}")
+        } else {
+            failed += 1
+            println("${id} timeout")
+        }
+    }
+
+    println("completed ${completed} failed ${failed} checksum ${checksum}")
+    << 0
+}

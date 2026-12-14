@@ -1,0 +1,9 @@
+import "./code.vt"
+
+let content = fs.read_text(args[0])
+for line in content.lines() {
+    let trimmed = line.trim()
+    if trimmed.len() > 0 && !trimmed.starts_with("#") {
+        print(evaluate_line(trimmed))
+    }
+}

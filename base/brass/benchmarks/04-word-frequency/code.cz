@@ -1,0 +1,55 @@
+type WordEntry = {
+    word: string
+    count: int64
+}
+
+type WordSummary = {
+    entries: List[WordEntry]
+    total_words: int64
+    unique_words: int64
+}
+
+fun count_words(text: string) -> WordSummary {
+    let counts: Map[string, int64] = {}
+    let buf: List[uint8] = []
+    let total_words: int64 = 0
+
+    for b in text.bytes() {
+        if b >= 65 && b <= 90 {
+            buf.push(b + 32)
+        } else if b >= 97 && b <= 122 {
+            buf.push(b)
+        } else if len(buf) > 0 {
+            let word = string.from_bytes(buf)
+            let prev = counts.get(word) ?? 0
+            counts.set(word, prev + 1)
+            total_words += 1
+            buf.clear()
+        }
+    }
+
+    if len(buf) > 0 {
+        let word = string.from_bytes(buf)
+        let prev = counts.get(word) ?? 0
+        counts.set(word, prev + 1)
+        total_words += 1
+    }
+
+    let entries: List[WordEntry] = []
+    for [word, count] in counts.entries() {
+        entries.push(WordEntry { word, count })
+    }
+
+    entries.sort_by(fun(a: WordEntry, b: WordEntry) -> int32 {
+        if a.count != b.count {
+            return if a.count > b.count { -1 } else { 1 }
+        }
+        return a.word.compare(b.word)
+    })
+
+    return WordSummary {
+        entries,
+        total_words,
+        unique_words: len(entries),
+    }
+}

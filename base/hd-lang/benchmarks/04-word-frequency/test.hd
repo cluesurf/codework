@@ -1,0 +1,26 @@
+use std.env.{args}
+use std.fs.{read_bytes}
+use code.{count_words}
+
+pub fn main() -> void $ Console + Env + Fs:
+    argv := args()
+    if argv.len() < 2:
+        eprintln("Usage: word-frequency <input_file> [top_n]")
+        return
+
+    path := argv[1]
+    mut top_n: i64 = 10
+    if argv.len() > 2:
+        top_n = argv[2].parse_i64().unwrap_or(10)
+
+    bytes := read_bytes(path).expect("read input file")
+    summary := count_words(&bytes)
+
+    limit := if top_n < summary.unique_words: top_n else: summary.unique_words
+    mut i: i64 = 0
+    while i < limit:
+        entry := &summary.entries[i]
+        println("${entry.word} ${entry.count}")
+        i += 1
+
+    println("total ${summary.total_words} unique ${summary.unique_words}")

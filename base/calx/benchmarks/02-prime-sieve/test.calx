@@ -1,0 +1,17 @@
+import std.env
+import code
+
+fn main() {
+    let args: List<String> = std.env.args()
+    let limit: i64 = if args.len() > 1 {
+        match args[1].parse_i64() {
+            Some(v) => v,
+            None => 1000000,
+        }
+    } else {
+        1000000
+    }
+
+    let res = code.sieve_primes(limit)
+    println("{res.count} {res.last_prime} {res.sum}")
+}

@@ -1,0 +1,34 @@
+pub struct SieveResult:
+    count: i64
+    last_prime: i64
+    sum: i64
+
+pub fn sieve_primes(limit: i64) -> SieveResult:
+    if limit < 2:
+        return SieveResult { count: 0, last_prime: 0, sum: 0 }
+
+    mut is_prime: List[bool] = List::filled(limit + 1, true)
+    is_prime[0] = false
+    is_prime[1] = false
+
+    mut p: i64 = 2
+    while p * p <= limit:
+        if is_prime[p]:
+            mut m := p * p
+            while m <= limit:
+                is_prime[m] = false
+                m += p
+        p += 1
+
+    mut count: i64 = 0
+    mut last_prime: i64 = 0
+    mut sum: i64 = 0
+    mut i: i64 = 2
+    while i <= limit:
+        if is_prime[i]:
+            count += 1
+            last_prime = i
+            sum += i
+        i += 1
+
+    return SieveResult { count: count, last_prime: last_prime, sum: sum }

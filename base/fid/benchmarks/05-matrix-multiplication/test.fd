@@ -1,0 +1,36 @@
+use code with {};
+use std::env with { IO };
+use std::fmt with {};
+use std::fs with { FS };
+
+fn main() -> i64 !{ IO, FS } {
+    val args = env::args();
+    if args.len() < 2 {
+        println("Usage: test.fd <input_file>");
+        return 1;
+    }
+
+    val text = fs::read_text(args[1]).unwrap();
+    val tokens = text.split_whitespace();
+    val size = tokens[0].parse_i64().unwrap();
+    val count = size * size;
+
+    var left: Vec<f64> = Vec::with_capacity(count);
+    var right: Vec<f64> = Vec::with_capacity(count);
+    for i in 0..count {
+        left.push(tokens[1 + i].parse_f64().unwrap());
+        right.push(tokens[1 + count + i].parse_f64().unwrap());
+    }
+
+    val product = code::multiply_matrices(size, &left, &right);
+    val summary = code::summarize_matrix(size, &product);
+
+    println(f"size {size}");
+    println(fmt::fixed("trace ", summary.trace, 6));
+    println(fmt::fixed("sum ", summary.sum, 6));
+    val c0s = fmt::float_fixed(summary.c0, 6);
+    val cms = fmt::float_fixed(summary.cm, 6);
+    val cls = fmt::float_fixed(summary.cl, 6);
+    println(f"corners {c0s} {cms} {cls}");
+    return 0;
+}

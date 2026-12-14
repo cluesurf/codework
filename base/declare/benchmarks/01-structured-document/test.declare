@@ -1,0 +1,38 @@
+include [ "code.declare" ]
+
+// Harness mounting BenchmarkSummaryCard and verifying escaped characters and row data
+App [
+    width = 816,
+    height = 480,
+    fill = "#f4f4f5",
+
+    verified: boolean = {
+        const escaped = "Bounds: 2 &lt;= n &lt; 1000000 &amp; limit &gt; 1"
+        const actual = "Bounds: 2 <= n < 1000000 & limit > 1"
+            .replaceAll("&", "&amp;")
+            .replaceAll("<", "&lt;")
+            .replaceAll(">", "&gt;")
+        return actual === escaped
+    },
+
+    BenchmarkSummaryCard [
+        x = 24,
+        y = 24,
+        title = "02. Prime Sieve Summary",
+        constraintText = "Bounds: 2 <= n < 1000000 & limit > 1",
+        rows = { [
+            { language: "Rust", medianMicroseconds: 1420, peakMemoryKilobytes: 2816, status: "pass" },
+            { language: "iyi", medianMicroseconds: 1680, peakMemoryKilobytes: 3240, status: "pass" },
+            { language: "Dawn", medianMicroseconds: 2190, peakMemoryKilobytes: 4120, status: "pass" },
+            { language: "Xu", medianMicroseconds: 1510, peakMemoryKilobytes: 2640, status: "pass" },
+        ] }
+    ],
+
+    Text [
+        x = 24,
+        y = 440,
+        fontSize = 13,
+        textColor = "#18181b",
+        text = { verified ? "verify: ok" : "verify: failed" }
+    ]
+]

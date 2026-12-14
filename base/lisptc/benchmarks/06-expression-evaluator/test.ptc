@@ -1,0 +1,12 @@
+(import "./code.ptc")
+
+(let* ((argv (cli-args))
+       (lines (string-split-lines (read-file (car argv)))))
+  (dolist (raw lines)
+    (let ((trimmed (string-trim raw)))
+      (when (and (> (string-length trimmed) 0)
+                 (not (= (char-code-at trimmed 0) 35)))
+        (let ((res (evaluate-line trimmed)))
+          (if (eq? (car res) 'ok)
+              (echo (format "ok ~,6f" (cadr res)))
+              (echo (format "error ~a" (cadr res)))))))))

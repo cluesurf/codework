@@ -1,0 +1,29 @@
+export enum Tree {
+  Leaf,
+  Node(left: Tree, right: Tree),
+}
+
+export function makeTree(depth: int): Tree {
+  if (depth <= 0) {
+    return Tree.Leaf
+  }
+  return Tree.Node(makeTree(depth - 1), makeTree(depth - 1))
+}
+
+export function checkTree(node: Tree): int {
+  return match node {
+    Tree.Leaf => 1,
+    Tree.Node(left, right) => 1 + checkTree(left) + checkTree(right),
+  }
+}
+
+export function checkDepth(depth: int, iterations: int): int {
+  let total = 0
+  let i = 0
+  while (i < iterations) {
+    const tree = makeTree(depth)
+    total = total + checkTree(tree)
+    i = i + 1
+  }
+  return total
+}

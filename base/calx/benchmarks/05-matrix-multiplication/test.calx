@@ -1,0 +1,52 @@
+import std.env
+import std.fs
+import std.io
+import code
+
+fn main() -> () ! String {
+    let args: List<String> = std.env.args()
+    if args.len() < 2 {
+        fail "usage: matrix-multiplication <input_file>"
+    }
+
+    let content = try std.fs.read_text(&args[1])
+    let tokens = content.split_whitespace()
+    if tokens.len() < 3 {
+        fail "invalid matrix input"
+    }
+
+    let n = match tokens[0].parse_i64() {
+        Some(v) => v,
+        None => fail "invalid matrix size",
+    }
+    let count = n * n
+    let mut a: List<f64> = List.with_capacity(count)
+    let mut b: List<f64> = List.with_capacity(count)
+
+    let mut i: i64 = 0
+    while i < count {
+        let val = match tokens[1 + i].parse_f64() {
+            Some(v) => v,
+            None => fail "invalid float in matrix A",
+        }
+        a.push(val)
+        i += 1
+    }
+
+    let mut j: i64 = 0
+    while j < count {
+        let val = match tokens[1 + count + j].parse_f64() {
+            Some(v) => v,
+            None => fail "invalid float in matrix B",
+        }
+        b.push(val)
+        j += 1
+    }
+
+    let res = code.multiply_matrices(n, &a, &b)
+    println("size {res.size}")
+    println("trace {std.io.format_f64(res.trace, 6)}")
+    println("sum {std.io.format_f64(res.sum, 6)}")
+    println("corners {std.io.format_f64(res.c00, 6)} {std.io.format_f64(res.cmid, 6)} {std.io.format_f64(res.clast, 6)}")
+    return ()
+}

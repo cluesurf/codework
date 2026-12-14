@@ -1,0 +1,14 @@
+import Code
+
+extern argv: List str = sys.argv
+extern pure parse_int: str -> int = builtins.int
+
+let requested_depth =
+  if List.len argv > 1:
+    parse_int argv[1]
+  else:
+    14
+
+let lines = Code.run_binary_trees requested_depth
+for line in lines:
+  print line

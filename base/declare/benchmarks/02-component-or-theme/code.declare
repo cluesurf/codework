@@ -1,0 +1,152 @@
+// Theme-aware benchmark run panel with conditional empty vs populated list and status badges
+
+View RunStatusPanel [
+    width = 720,
+    height = 360,
+
+    darkMode: boolean = false,
+    runs: Array<{ id: string; benchmark: string; status: "pass" | "fail" | "empty"; durationUs: number }> = [],
+
+    // Single source of truth for light/dark responsive design tokens
+    surfaceBg: string = { darkMode ? "#09090b" : "#ffffff" },
+    subtleBg: string = { darkMode ? "#18181b" : "#f4f4f5" },
+    primaryInk: string = { darkMode ? "#fafafa" : "#18181b" },
+    mutedInk: string = { darkMode ? "#a1a1aa" : "#52525b" },
+
+    badgeFill(status: "pass" | "fail" | "empty"): string {
+        if (status === "pass") return darkMode ? "#064e3b" : "#d1fae5"
+        if (status === "fail") return darkMode ? "#881337" : "#ffe4e6"
+        return darkMode ? "#27272a" : "#e4e4e7"
+    },
+
+    badgeInk(status: "pass" | "fail" | "empty"): string {
+        if (status === "pass") return darkMode ? "#a7f3d0" : "#065f46"
+        if (status === "fail") return darkMode ? "#fecdd3" : "#9f1239"
+        return darkMode ? "#d4d4d8" : "#3f3f46"
+    },
+
+    fill = { surfaceBg },
+    textColor = { primaryInk },
+
+    View [
+        x = 24,
+        y = 20,
+        width = 672,
+        height = 40,
+
+        Text [
+            x = 0,
+            y = 8,
+            fontSize = 18,
+            fontWeight = 600,
+            textColor = { primaryInk },
+            text = { runs.length === 0 ? "Benchmark Runs (Empty)" : `Benchmark Runs (${runs.length})` }
+        ],
+
+        View [
+            x = 552,
+            y = 4,
+            width = 120,
+            height = 32,
+            fill = { subtleBg },
+            onClick() { darkMode = !darkMode },
+
+            Text [
+                x = center,
+                y = center,
+                fontSize = 13,
+                textColor = { primaryInk },
+                text = { darkMode ? "Light Theme" : "Dark Theme" }
+            ]
+        ]
+    ],
+
+    // Conditional empty state vs populated run list
+    View [
+        x = 24,
+        y = 76,
+        width = 672,
+        height = 240,
+        visible = { runs.length === 0 },
+        fill = { subtleBg },
+
+        Text [
+            x = center,
+            y = 92,
+            fontSize = 16,
+            textColor = { mutedInk },
+            text = "No benchmark runs recorded"
+        ],
+
+        View [
+            x = center,
+            y = 130,
+            width = 88,
+            height = 28,
+            fill = { badgeFill("empty") },
+
+            Text [
+                x = center,
+                y = center,
+                fontSize = 12,
+                fontWeight = 600,
+                textColor = { badgeInk("empty") },
+                text = "EMPTY"
+            ]
+        ]
+    ],
+
+    View [
+        x = 24,
+        y = 76,
+        width = 672,
+        height = 240,
+        visible = { runs.length > 0 },
+
+        for (item, index) in { runs } [
+            View [
+                x = 0,
+                y = { index * 48 },
+                width = 672,
+                height = 40,
+                fill = { subtleBg },
+
+                Text [
+                    x = 16,
+                    y = 10,
+                    fontSize = 15,
+                    textColor = { primaryInk },
+                    text = { `${item.id} ${item.benchmark}` }
+                ],
+
+                Text [
+                    x = 460,
+                    y = 10,
+                    width = 100,
+                    textAlign = right,
+                    fontFamily = monospace,
+                    fontSize = 14,
+                    textColor = { mutedInk },
+                    text = { `${item.durationUs} us` }
+                ],
+
+                View [
+                    x = 576,
+                    y = 6,
+                    width = 80,
+                    height = 28,
+                    fill = { badgeFill(item.status) },
+
+                    Text [
+                        x = center,
+                        y = center,
+                        fontSize = 12,
+                        fontWeight = 600,
+                        textColor = { badgeInk(item.status) },
+                        text = { item.status.toUpperCase() }
+                    ]
+                ]
+            ]
+        ]
+    ]
+]

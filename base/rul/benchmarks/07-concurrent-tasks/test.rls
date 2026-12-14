@@ -1,0 +1,26 @@
+# Rul CLI harness for 07-concurrent-tasks (<program> <base_url> <jobs_file> <concurrency>)
+# Capabilities: 0x1 (CLI/stdout) | 0x2 (FS) | 0x4 (HTTP/Net) = 0x7
+cap 0x7
+
+arena 0 len=4096 lane=i64x8  mut=true align=64 ver=1
+arena 1 len=4096 lane=i32x16 mut=true align=64 ver=1
+arena 2 len=4096 lane=i64x8  mut=true align=64 ver=1
+
+node $n0  = CliArgStr        u8x64  fg=1 pol=scalar proof=0 tok=io(0x1) idx=1
+node $n1  = CliArgStr        u8x64  fg=1 pol=scalar proof=0 tok=io(0x1) idx=2
+node $n2  = CliArgI64        i64x1  fg=1 pol=scalar proof=0 tok=io(0x1) idx=3 default=1
+node $n3  = FileParseJobs    i64x1  fg=1 pol=scalar proof=0 tok=consume(0,1->2) path=$n1 dst=0
+node $n4  = HttpPoolDispatch i32x16 fg=2 pol=par    proof=1 tok=io(0x4) url=$n0 jobs=0 count=$n3 conc=$n2 status=1 vals=2
+node $n5  = SortByJobIdAsc   i64x8  fg=3 pol=scalar proof=1 tok=consume(2,1->2) jobs=0 status=1 vals=2 count=$n3
+node $n6  = StdoutJobLines   i64x1  fg=4 pol=scalar proof=0 tok=io(0x1) jobs=0 status=1 vals=2 count=$n3
+node $n7  = ConstI32         i32x1  fg=4 pol=simd   proof=0 tok=pure const=200
+node $n8  = ArenaInput       i32x16 fg=4 pol=simd   proof=0 tok=read(1,1) a=1 b=0
+node $n9  = CmpEq            maskx8 fg=4 pol=simd   proof=0 tok=pure a=$n8 b=$n7
+node $n10 = ArenaInput       i64x8  fg=4 pol=simd   proof=0 tok=read(2,2) a=2 b=0
+node $n11 = SelectZero       i64x8  fg=4 pol=simd   proof=0 tok=pure a=$n9 b=$n10
+node $n12 = ReduceCount      i64x1  fg=4 pol=simd   proof=0 tok=pure a=$n9 b=0
+node $n13 = SubI64           i64x1  fg=4 pol=scalar proof=0 tok=pure a=$n3 b=$n12
+node $n14 = ReduceSum        i64x1  fg=4 pol=simd   proof=0 tok=pure a=$n11 b=0
+node $n15 = StdoutFmt3       i64x1  fg=5 pol=scalar proof=0 tok=io(0x1) a=$n12 b=$n13 c=$n14 fmt="completed %d failed %d checksum %d\n"
+node $n16 = AssertContract   i64x1  fg=5 pol=scalar proof=0 tok=pure a=$n15 b=0
+output $n16

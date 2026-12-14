@@ -1,0 +1,341 @@
+// Authored from upstream Entropia documentation awaiting maintainer execution verification.
+// Recursive-descent S-expression parser and lexical-scope evaluator for freestanding x86-64.
+
+struct TokenSpan {
+    start: u64,
+    length: u64,
+}
+
+struct EnvEntry {
+    start: u64,
+    length: u64,
+    value: f64,
+}
+
+struct EvalResult {
+    status: int, // 0=ok, 1=syntax_error, 2=unbound_variable, 3=unknown_function, 4=arity_mismatch, 5=division_by_zero
+    value: f64,
+}
+
+fn is_space(b: u8) -> int {
+    if b == 32 || b == 9 || b == 10 || b == 13 { ret 1; }
+    ret 0;
+}
+
+fn is_digit(b: u8) -> int {
+    if b >= 48 && b <= 57 { ret 1; }
+    ret 0;
+}
+
+fn is_ident_start(b: u8) -> int {
+    if (b >= 65 && b <= 90) || (b >= 97 && b <= 122) || b == 95 { ret 1; }
+    ret 0;
+}
+
+fn span_equals(buf: u8*, span: TokenSpan, literal: char*, lit_len: u64) -> int {
+    if span.length != lit_len { ret 0; }
+    var i: u64 = 0;
+    while i < lit_len {
+        if buf[span.start + i] != (u8)literal[i] { ret 0; }
+        i = i + 1;
+    }
+    ret 1;
+}
+
+fn spans_equal(buf: u8*, a: TokenSpan, b: TokenSpan) -> int {
+    if a.length != b.length { ret 0; }
+    var i: u64 = 0;
+    while i < a.length {
+        if buf[a.start + i] != buf[b.start + i] { ret 0; }
+        i = i + 1;
+    }
+    ret 1;
+}
+
+fn is_ident(buf: u8*, span: TokenSpan) -> int {
+    if span.length == 0 || is_ident_start(buf[span.start]) == 0 { ret 0; }
+    var i: u64 = 1;
+    while i < span.length {
+        var c: u8 = buf[span.start + i];
+        if is_ident_start(c) == 0 && is_digit(c) == 0 { ret 0; }
+        i = i + 1;
+    }
+    ret 1;
+}
+
+fn is_number(buf: u8*, span: TokenSpan) -> int {
+    if span.length == 0 { ret 0; }
+    var i: u64 = 0;
+    if buf[span.start] == 45 {
+        i = 1;
+        if i >= span.length { ret 0; }
+    }
+    var saw_dot: int = 0;
+    var int_digits: u64 = 0;
+    var frac_digits: u64 = 0;
+    while i < span.length {
+        var c: u8 = buf[span.start + i];
+        if c == 46 {
+            if saw_dot != 0 { ret 0; }
+            saw_dot = 1;
+        } else if is_digit(c) != 0 {
+            if saw_dot != 0 { frac_digits = frac_digits + 1; }
+            else { int_digits = int_digits + 1; }
+        } else {
+            ret 0;
+        }
+        i = i + 1;
+    }
+    if int_digits == 0 { ret 0; }
+    if saw_dot != 0 && frac_digits == 0 { ret 0; }
+    ret 1;
+}
+
+fn parse_f64_span(buf: u8*, span: TokenSpan) -> f64 {
+    var i: u64 = 0;
+    var sign: f64 = 1.0;
+    if buf[span.start] == 45 {
+        sign = -1.0;
+        i = 1;
+    }
+    var value: f64 = 0.0;
+    while i < span.length && buf[span.start + i] != 46 {
+        value = value * 10.0 + (f64)(buf[span.start + i] - 48);
+        i = i + 1;
+    }
+    if i < span.length && buf[span.start + i] == 46 {
+        i = i + 1;
+        var scale: f64 = 0.1;
+        while i < span.length {
+            value = value + (f64)(buf[span.start + i] - 48) * scale;
+            scale = scale * 0.1;
+            i = i + 1;
+        }
+    }
+    ret sign * value;
+}
+
+fn is_finite_f64(v: f64) -> int {
+    if v != v { ret 0; }
+    if v > 1.7976931348623157e308 || v < -1.7976931348623157e308 { ret 0; }
+    ret 1;
+}
+
+fn abs_f64(v: f64) -> f64 {
+    if v < 0.0 { ret -v; }
+    ret v;
+}
+
+fn pow_f64(base: f64, exp: f64) -> f64 {
+    var int_exp: i64 = (i64)exp;
+    if (f64)int_exp == exp {
+        var negative: int = 0;
+        var n: i64 = int_exp;
+        if n < 0 {
+            negative = 1;
+            n = -n;
+        }
+        var acc: f64 = 1.0;
+        var factor: f64 = base;
+        while n > 0 {
+            if (n & 1) != 0 { acc = acc * factor; }
+            factor = factor * factor;
+            n = n >> 1;
+        }
+        if negative != 0 {
+            if acc == 0.0 { ret 1.0 / 0.0; }
+            ret 1.0 / acc;
+        }
+        ret acc;
+    }
+    ret msvcrt.pow(base, exp);
+}
+
+fn tokenize_line(buf: u8*, len: u64, tokens: TokenSpan*, capacity: u64) -> u64 {
+    var count: u64 = 0;
+    var i: u64 = 0;
+    while i < len && count < capacity {
+        while i < len && is_space(buf[i]) != 0 { i = i + 1; }
+        if i >= len { break; }
+        if buf[i] == 40 || buf[i] == 41 {
+            tokens[count].start = i;
+            tokens[count].length = 1;
+            count = count + 1;
+            i = i + 1;
+        } else {
+            var start: u64 = i;
+            while i < len && is_space(buf[i]) == 0 && buf[i] != 40 && buf[i] != 41 {
+                i = i + 1;
+            }
+            tokens[count].start = start;
+            tokens[count].length = i - start;
+            count = count + 1;
+        }
+    }
+    ret count;
+}
+
+fn eval_expr(
+    buf: u8*,
+    tokens: TokenSpan*,
+    token_count: u64,
+    pos: u64*,
+    env: EnvEntry*,
+    env_len: u64*
+) -> EvalResult {
+    var res: EvalResult;
+    res.status = 1;
+    res.value = 0.0;
+
+    if *pos >= token_count { ret res; }
+    var tok: TokenSpan = tokens[*pos];
+    *pos = *pos + 1;
+
+    if span_equals(buf, tok, ")", 1) != 0 { ret res; }
+    if span_equals(buf, tok, "(", 1) == 0 {
+        if is_number(buf, tok) != 0 {
+            res.status = 0;
+            res.value = parse_f64_span(buf, tok);
+            ret res;
+        }
+        if is_ident(buf, tok) != 0 {
+            var idx: u64 = *env_len;
+            while idx > 0 {
+                idx = idx - 1;
+                var bound_span: TokenSpan;
+                bound_span.start = env[idx].start;
+                bound_span.length = env[idx].length;
+                if spans_equal(buf, bound_span, tok) != 0 {
+                    res.status = 0;
+                    res.value = env[idx].value;
+                    ret res;
+                }
+            }
+            res.status = 2;
+            ret res;
+        }
+        ret res;
+    }
+
+    if *pos >= token_count || span_equals(buf, tokens[*pos], ")", 1) != 0 { ret res; }
+    var head: TokenSpan = tokens[*pos];
+    *pos = *pos + 1;
+
+    if span_equals(buf, head, "let", 3) != 0 {
+        if *pos >= token_count { ret res; }
+        var name: TokenSpan = tokens[*pos];
+        *pos = *pos + 1;
+        if is_ident(buf, name) == 0 { ret res; }
+        var val_res: EvalResult = eval_expr(buf, tokens, token_count, pos, env, env_len);
+        if val_res.status != 0 { ret val_res; }
+        var slot: u64 = *env_len;
+        env[slot].start = name.start;
+        env[slot].length = name.length;
+        env[slot].value = val_res.value;
+        *env_len = slot + 1;
+        var body_res: EvalResult = eval_expr(buf, tokens, token_count, pos, env, env_len);
+        *env_len = slot;
+        if *pos >= token_count || span_equals(buf, tokens[*pos], ")", 1) == 0 {
+            res.status = 1;
+            ret res;
+        }
+        *pos = *pos + 1;
+        ret body_res;
+    }
+
+    if span_equals(buf, head, "call", 4) != 0 {
+        if *pos >= token_count { ret res; }
+        var fn_name: TokenSpan = tokens[*pos];
+        *pos = *pos + 1;
+        if is_ident(buf, fn_name) == 0 { ret res; }
+        var vals: f64[16];
+        var argc: u64 = 0;
+        while *pos < token_count && span_equals(buf, tokens[*pos], ")", 1) == 0 {
+            var arg_res: EvalResult = eval_expr(buf, tokens, token_count, pos, env, env_len);
+            if arg_res.status != 0 { ret arg_res; }
+            if argc < 16 { vals[argc] = arg_res.value; }
+            argc = argc + 1;
+        }
+        if *pos >= token_count || span_equals(buf, tokens[*pos], ")", 1) == 0 { ret res; }
+        *pos = *pos + 1;
+
+        var expected: u64 = 0;
+        var kind: int = 0;
+        if span_equals(buf, fn_name, "abs", 3) != 0 { expected = 1; kind = 1; }
+        else if span_equals(buf, fn_name, "min", 3) != 0 { expected = 2; kind = 2; }
+        else if span_equals(buf, fn_name, "max", 3) != 0 { expected = 2; kind = 3; }
+        else if span_equals(buf, fn_name, "pow", 3) != 0 { expected = 2; kind = 4; }
+        else if span_equals(buf, fn_name, "clamp", 5) != 0 { expected = 3; kind = 5; }
+        else { res.status = 3; ret res; }
+
+        if argc != expected { res.status = 4; ret res; }
+        var out: f64 = 0.0;
+        if kind == 1 { out = abs_f64(vals[0]); }
+        else if kind == 2 { out = vals[0]; if vals[1] < out { out = vals[1]; } }
+        else if kind == 3 { out = vals[0]; if vals[1] > out { out = vals[1]; } }
+        else if kind == 4 { out = pow_f64(vals[0], vals[1]); }
+        else {
+            out = vals[0];
+            if vals[1] > out { out = vals[1]; }
+            if vals[2] < out { out = vals[2]; }
+        }
+        if is_finite_f64(out) == 0 { res.status = 5; ret res; }
+        res.status = 0;
+        res.value = out;
+        ret res;
+    }
+
+    var op_kind: int = 0;
+    if span_equals(buf, head, "neg", 3) != 0 { op_kind = 1; }
+    else if span_equals(buf, head, "+", 1) != 0 { op_kind = 2; }
+    else if span_equals(buf, head, "-", 1) != 0 { op_kind = 3; }
+    else if span_equals(buf, head, "*", 1) != 0 { op_kind = 4; }
+    else if span_equals(buf, head, "/", 1) != 0 { op_kind = 5; }
+    else { ret res; }
+
+    var vals: f64[8];
+    var argc: u64 = 0;
+    while *pos < token_count && span_equals(buf, tokens[*pos], ")", 1) == 0 {
+        var arg_res: EvalResult = eval_expr(buf, tokens, token_count, pos, env, env_len);
+        if arg_res.status != 0 { ret arg_res; }
+        if argc < 8 { vals[argc] = arg_res.value; }
+        argc = argc + 1;
+    }
+    if *pos >= token_count || span_equals(buf, tokens[*pos], ")", 1) == 0 { ret res; }
+    *pos = *pos + 1;
+
+    if op_kind == 1 {
+        if argc != 1 { res.status = 4; ret res; }
+        var neg_v: f64 = -vals[0];
+        if is_finite_f64(neg_v) == 0 { res.status = 5; ret res; }
+        res.status = 0;
+        res.value = neg_v;
+        ret res;
+    }
+    if argc != 2 { res.status = 4; ret res; }
+    var out: f64 = 0.0;
+    if op_kind == 2 { out = vals[0] + vals[1]; }
+    else if op_kind == 3 { out = vals[0] - vals[1]; }
+    else if op_kind == 4 { out = vals[0] * vals[1]; }
+    else {
+        if vals[1] == 0.0 { res.status = 5; ret res; }
+        out = vals[0] / vals[1];
+    }
+    if is_finite_f64(out) == 0 { res.status = 5; ret res; }
+    res.status = 0;
+    res.value = out;
+    ret res;
+}
+
+fn evaluate_line(buf: u8*, len: u64) -> EvalResult {
+    var tokens: TokenSpan[1024];
+    var env: EnvEntry[256];
+    var token_count: u64 = tokenize_line(buf, len, (TokenSpan*)tokens, 1024);
+    var pos: u64 = 0;
+    var env_len: u64 = 0;
+    var result: EvalResult = eval_expr(buf, (TokenSpan*)tokens, token_count, &pos, (EnvEntry*)env, &env_len);
+    if result.status == 0 && pos != token_count {
+        result.status = 1;
+    }
+    ret result;
+}

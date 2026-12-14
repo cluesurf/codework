@@ -1,0 +1,29 @@
+def multiply_matrices(size: int, left: list[float], right: list[float]) -> list[float]:
+    out = [0.0] * (size * size)
+    for i in range(size):
+        row_a = i * size
+        row_c = i * size
+        for k in range(size):
+            aik = left[row_a + k]
+            row_b = k * size
+            for j in range(size):
+                out[row_c + j] += aik * right[row_b + j]
+    return out
+
+
+def summarize_matrix(size: int, mat: list[float]) -> tuple[float, float, float, float, float]:
+    trace = 0.0
+    total = 0.0
+    for i in range(size):
+        trace += mat[i * size + i]
+        row = i * size
+        for j in range(size):
+            total += mat[row + j]
+    mid = size // 2
+    return (
+        trace,
+        total,
+        mat[0],
+        mat[mid * size + mid],
+        mat[(size - 1) * size + (size - 1)],
+    )

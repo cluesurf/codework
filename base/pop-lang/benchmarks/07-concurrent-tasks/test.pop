@@ -1,0 +1,57 @@
+namespace Bench.ConcurrentTasksMain
+using Pop.Fs
+using Pop.Process
+using Pop.Text
+using Tasks = Bench.ConcurrentTasks
+
+function main()
+    local args = Process.args()
+    if Array.length(args) < 4 then
+        print("usage: concurrent-tasks <base_url> <jobs_file> <concurrency>")
+        Process.exit(1)
+    end
+
+    local baseUrl = args[1]
+    local concurrency = Int.parse(args[3]) ?? 1
+
+    match Fs.readText(args[2])
+    when Result.Ok(content) then
+        local jobs: Array<Tasks.Job> = {}
+        for rawLine in Text.lines(content) do
+            local trimmed = Text.trim(rawLine)
+            if Text.length(trimmed) == 0 or Text.startsWith(trimmed, "#") then
+                continue
+            end
+            local parts = Text.splitWhitespace(trimmed)
+            if Array.length(parts) >= 2 then
+                local timeoutMs = Int64.parse(parts[1]) ?? 1000
+                Array.push(jobs, Tasks.Job { id = parts[0], timeoutMs = timeoutMs })
+            end
+        end
+
+        local results = Tasks.runJobs(baseUrl, jobs, concurrency)
+        local completed: Int64 = 0
+        local failed: Int64 = 0
+        local checksum: Int64 = 0
+
+        for item in results do
+            match item.outcome
+            when Tasks.Outcome.Ok(val) then
+                print(`{item.id} ok {val}`)
+                completed = completed + 1
+                checksum = checksum + val
+            when Tasks.Outcome.HttpError(code) then
+                print(`{item.id} http_error {code}`)
+                failed = failed + 1
+            when Tasks.Outcome.Timeout then
+                print(`{item.id} timeout`)
+                failed = failed + 1
+            end
+        end
+
+        print(`completed {completed} failed {failed} checksum {checksum}`)
+    when Result.Err(err) then
+        print(`error: {err}`)
+        Process.exit(1)
+    end
+end

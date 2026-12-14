@@ -1,0 +1,51 @@
+use Whim\Env;
+use Whim\File;
+use Whim\Int;
+use Whim\Str;
+use Whim\Task;
+
+require './code.whim';
+
+$args = Env\arguments();
+assert!(length!($args) >= 3);
+
+$base_url = Str\trim_right($args[0], '/');
+$jobs_path = $args[1];
+$parsed_conc = Int\parse($args[2]);
+$concurrency = ($parsed_conc is int && $parsed_conc > 0) ? $parsed_conc : 1;
+
+$jobs = vec[];
+foreach (Str\split(File\read($jobs_path), "\n") as $raw) {
+  $line = Str\trim($raw);
+  if ($line == '' || Str\starts_with($line, '#')) {
+    continue;
+  }
+  $parts = Str\split_whitespace($line);
+  if (length!($parts) >= 2) {
+    $ms = Int\parse($parts[1]);
+    if ($ms is int) {
+      $jobs[] = ($parts[0], $ms);
+    }
+  }
+}
+
+$results = Task\block_on(run_all_jobs($base_url, $jobs, $concurrency));
+$completed = 0;
+$failed = 0;
+$checksum = 0;
+
+foreach ($results as $res) {
+  if ($res->status == 'ok') {
+    $completed++;
+    $checksum = $checksum + $res->detail;
+    write_line!($res->job_id . ' ok ' . $res->detail);
+  } else if ($res->status == 'http_error') {
+    $failed++;
+    write_line!($res->job_id . ' http_error ' . $res->detail);
+  } else {
+    $failed++;
+    write_line!($res->job_id . ' timeout');
+  }
+}
+
+write_line!('completed ' . $completed . ' failed ' . $failed . ' checksum ' . $checksum);

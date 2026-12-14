@@ -1,0 +1,24 @@
+import code.{IntList, isSorted, contains, insertSorted}
+
+fun buildSample(): IntList {
+  val s0 = IntList.Nil
+  val s1 = insertSorted(10i64, s0)
+  val s2 = insertSorted(3i64, s1)
+  val s3 = insertSorted(7i64, s2)
+  insertSorted(15i64, s3)
+}
+
+law sample_is_sorted():
+  isSorted(&buildSample())
+  proof by simp
+
+law sample_contains_inserted():
+  contains(&buildSample(), 7i64) && !contains(&buildSample(), 9i64)
+  proof by simp
+
+export fun main(io: Io): Unit {
+  val list = buildSample()
+  if (isSorted(&list) && contains(&list, 7i64) && contains(&list, 3i64)) {
+    io.println("verified sorted insert")
+  }
+}

@@ -1,0 +1,22 @@
+# Rul columnar S-expression parser and evaluator kernel (06-expression-evaluator)
+# Arena 0: UTF-8 source bytes; Arena 1: flat token stream; Arena 2: AST pool; Arena 3: lexical env; Arena 4: status/value output
+cap 0x0
+
+arena 0 len=131072 lane=u8x64  mut=false align=64 ver=1
+arena 1 len=32768  lane=i64x8  mut=true  align=64 ver=1
+arena 2 len=32768  lane=i64x8  mut=true  align=64 ver=1
+arena 3 len=4096   lane=f64x8  mut=true  align=64 ver=1
+arena 4 len=4096   lane=f64x1  mut=true  align=64 ver=1
+arena 5 len=4096   lane=i32x16 mut=true  align=64 ver=1
+
+node $n0  = ArenaInput      u8x64  fg=1 pol=simd   proof=0 tok=read(0,1) a=0 b=0
+node $n1  = SexpSkipComment maskx64 fg=1 pol=simd  proof=0 tok=pure a=$n0 b=0
+node $n2  = SexpTokenize    i64x8  fg=2 pol=scalar proof=1 tok=consume(1,1->2) src=0 mask=$n1 dst=1
+node $n3  = SexpParseAst    i64x8  fg=2 pol=scalar proof=1 tok=consume(2,1->2) tokens=1 dst=2 err=5
+node $n4  = SexpEvalEnv     f64x1  fg=3 pol=scalar proof=2 tok=consume(4,1->2) ast=2 env=3 dst=4 err=5
+node $n5  = CheckFiniteF64  maskx8 fg=3 pol=simd   proof=0 tok=read(4,2) a=4 b=0
+node $n6  = MarkDivZeroErr  i32x16 fg=3 pol=simd   proof=0 tok=consume(5,1->2) mask=$n5 dst=5 code=5
+node $n7  = NormNegZeroF64  f64x8  fg=3 pol=simd   proof=0 tok=consume(4,2->3) a=4 b=0
+node $n8  = ReduceCount     i64x1  fg=4 pol=simd   proof=0 tok=read(5,2) a=5 b=0
+node $n9  = AssertContract  i64x1  fg=4 pol=scalar proof=0 tok=pure a=$n8 b=0
+output $n9

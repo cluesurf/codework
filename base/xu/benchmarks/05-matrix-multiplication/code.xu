@@ -1,0 +1,43 @@
+struct MatrixSummary {
+    trace f64
+    sum f64
+    c0 f64
+    cm f64
+    cl f64
+}
+
+fn multiply_matrices(size int, left &[$]f64, right &[$]f64) []f64 {
+    $out := make([]f64, size * size)
+    for i in 0:size {
+        row_a := i * size
+        row_c := i * size
+        for k in 0:size {
+            aik := left[row_a + k]
+            row_b := k * size
+            for j in 0:size {
+                out[row_c + j] += aik * right[row_b + j]
+            }
+        }
+    }
+    << out
+}
+
+fn summarize_matrix(size int, mat &[$]f64) MatrixSummary {
+    $trace := 0.0
+    $sum := 0.0
+    for i in 0:size {
+        trace += mat[i * size + i]
+        row := i * size
+        for j in 0:size {
+            sum += mat[row + j]
+        }
+    }
+    mid := size / 2
+    << MatrixSummary{
+        trace: trace,
+        sum: sum,
+        c0: mat[0],
+        cm: mat[mid * size + mid],
+        cl: mat[(size - 1) * size + (size - 1)],
+    }
+}

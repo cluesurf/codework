@@ -1,0 +1,159 @@
+export interface ProcessedImage {
+    pgmBytes: Vec<u8>;
+    width: i64;
+    height: i64;
+    minByte: u8;
+    maxByte: u8;
+    mean: f64;
+    sum: i64;
+}
+
+interface P6Header {
+    width: i64;
+    height: i64;
+    offset: i64;
+}
+
+function clampI64(v: i64, lo: i64, hi: i64): i64 {
+    return v < lo ? lo : (v > hi ? hi : v);
+}
+
+function parseP6Header(buf: Vec<u8>): P6Header throws string {
+    let i: i64 = 0;
+    const n: i64 = buf.length;
+    let tokens: Vec<string> = [];
+    while (tokens.length < 4 && i < n) {
+        while (i < n && (buf[i] === 32 || buf[i] === 9 || buf[i] === 10 || buf[i] === 13)) {
+            i += 1;
+        }
+        if (i < n && buf[i] === 35) {
+            while (i < n && buf[i] !== 10) { i += 1; }
+            continue;
+        }
+        const start = i;
+        while (i < n && buf[i] !== 32 && buf[i] !== 9 && buf[i] !== 10 && buf[i] !== 13 && buf[i] !== 35) {
+            i += 1;
+        }
+        if (i > start) {
+            tokens.push(string.fromAscii(buf.slice(start, i)));
+        }
+    }
+    if (tokens.length < 4 || tokens[0] !== "P6") {
+        throw "invalid P6 PPM header";
+    }
+    const width: i64 = i64.parse(tokens[1]) ?? 0;
+    const height: i64 = i64.parse(tokens[2]) ?? 0;
+    const maxval: i64 = i64.parse(tokens[3]) ?? 0;
+    if (width <= 0 || height <= 0 || maxval !== 255) {
+        throw "unsupported P6 header";
+    }
+    return { width, height, offset: i + 1 };
+}
+
+export function processImage(raw: Vec<u8>, outW: i64, outH: i64): ProcessedImage throws string {
+    const hdr = parseP6Header(raw);
+    const inW = hdr.width;
+    const inH = hdr.height;
+    const inCount = inW * inH;
+    if (raw.length < hdr.offset + inCount * 3) {
+        throw "truncated P6 pixel payload";
+    }
+
+    let gray: Vec<f64> = Vec.filled(inCount, 0.0);
+    for (let p: i64 = 0; p < inCount; p += 1) {
+        const off = hdr.offset + p * 3;
+        gray[p] = 0.299 * (raw[off] as f64)
+            + 0.587 * (raw[off + 1] as f64)
+            + 0.114 * (raw[off + 2] as f64);
+    }
+
+    const outCount = outW * outH;
+    let resized: Vec<f64> = Vec.filled(outCount, 0.0);
+    for (let dy: i64 = 0; dy < outH; dy += 1) {
+        const sy: f64 = outH > 1 ? ((dy as f64) * ((inH - 1) as f64) / ((outH - 1) as f64)) : 0.0;
+        const y0: i64 = Math.floor(sy) as i64;
+        const y1: i64 = y0 + 1 < inH ? y0 + 1 : inH - 1;
+        const fy: f64 = sy - (y0 as f64);
+        for (let dx: i64 = 0; dx < outW; dx += 1) {
+            const sx: f64 = outW > 1 ? ((dx as f64) * ((inW - 1) as f64) / ((outW - 1) as f64)) : 0.0;
+            const x0: i64 = Math.floor(sx) as i64;
+            const x1: i64 = x0 + 1 < inW ? x0 + 1 : inW - 1;
+            const fx: f64 = sx - (x0 as f64);
+            const v00 = gray[y0 * inW + x0];
+            const v10 = gray[y0 * inW + x1];
+            const v01 = gray[y1 * inW + x0];
+            const v11 = gray[y1 * inW + x1];
+            resized[dy * outW + dx] = (1.0 - fx) * (1.0 - fy) * v00
+                + fx * (1.0 - fy) * v10
+                + (1.0 - fx) * fy * v01
+                + fx * fy * v11;
+        }
+    }
+
+    const weights: Vec<f64> = [1.0, 4.0, 6.0, 4.0, 1.0];
+    let blurred: Vec<f64> = Vec.filled(outCount, 0.0);
+    for (let y: i64 = 0; y < outH; y += 1) {
+        for (let x: i64 = 0; x < outW; x += 1) {
+            let acc: f64 = 0.0;
+            for (let ky: i64 = -2; ky <= 2; ky += 1) {
+                const sy = clampI64(y + ky, 0, outH - 1);
+                const wy = weights[ky + 2];
+                for (let kx: i64 = -2; kx <= 2; kx += 1) {
+                    const sx = clampI64(x + kx, 0, outW - 1);
+                    acc += resized[sy * outW + sx] * wy * weights[kx + 2];
+                }
+            }
+            blurred[y * outW + x] = acc / 256.0;
+        }
+    }
+
+    let edges: Vec<f64> = Vec.filled(outCount, 0.0);
+    let minV: f64 = 1.0e308;
+    let maxV: f64 = -1.0e308;
+    for (let y: i64 = 0; y < outH; y += 1) {
+        const ym1 = clampI64(y - 1, 0, outH - 1) * outW;
+        const y0 = y * outW;
+        const yp1 = clampI64(y + 1, 0, outH - 1) * outW;
+        for (let x: i64 = 0; x < outW; x += 1) {
+            const xm1 = clampI64(x - 1, 0, outW - 1);
+            const xp1 = clampI64(x + 1, 0, outW - 1);
+            const gx = -blurred[ym1 + xm1] + blurred[ym1 + xp1]
+                - 2.0 * blurred[y0 + xm1] + 2.0 * blurred[y0 + xp1]
+                - blurred[yp1 + xm1] + blurred[yp1 + xp1];
+            const gy = -blurred[ym1 + xm1] - 2.0 * blurred[ym1 + x] - blurred[ym1 + xp1]
+                + blurred[yp1 + xm1] + 2.0 * blurred[yp1 + x] + blurred[yp1 + xp1];
+            const mag = Math.sqrt(gx * gx + gy * gy);
+            edges[y0 + x] = mag;
+            if (mag < minV) { minV = mag; }
+            if (mag > maxV) { maxV = mag; }
+        }
+    }
+
+    const span = maxV - minV;
+    const headerBytes = `P5\n${outW} ${outH}\n255\n`.toBytes();
+    let pgmBytes: Vec<u8> = [];
+    for (const hb of headerBytes) { pgmBytes.push(hb); }
+
+    let minByte: u8 = 255;
+    let maxByte: u8 = 0;
+    let sum: i64 = 0;
+    for (let i: i64 = 0; i < outCount; i += 1) {
+        const val: u8 = span < 1e-12
+            ? 0
+            : (clampI64(Math.floor((edges[i] - minV) * 255.0 / span + 0.5) as i64, 0, 255) as u8);
+        pgmBytes.push(val);
+        if (val < minByte) { minByte = val; }
+        if (val > maxByte) { maxByte = val; }
+        sum += val as i64;
+    }
+
+    return {
+        pgmBytes,
+        width: outW,
+        height: outH,
+        minByte,
+        maxByte,
+        mean: (sum as f64) / (outCount as f64),
+        sum,
+    };
+}

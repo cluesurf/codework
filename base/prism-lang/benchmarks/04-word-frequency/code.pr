@@ -1,0 +1,79 @@
+-- Authored from upstream Prism documentation awaiting maintainer execution verification.
+-- ASCII word frequency counter with deterministic count-desc and ASCII-asc sorting.
+
+import Map
+import List
+import Bytes
+import String
+
+pub type WordCount = Entry(String, Int)
+pub type FrequencyResult = Frequencies(List(WordCount), Int, Int)
+
+fn is_ascii_letter(b : Int) : Bool =
+  (b >= 65 && b <= 90) || (b >= 97 && b <= 122)
+
+fn lower_ascii(b : Int) : Int =
+  if b >= 65 && b <= 90 then b + 32 else b
+
+fn entry_before(a : WordCount, b : WordCount) : Bool =
+  match (a, b) of
+    (Entry(wa, ca), Entry(wb, cb)) =>
+      if ca != cb then ca > cb
+      else String.compare_ascii(wa, wb) < 0
+
+fn merge_entries(xs : List(WordCount), ys : List(WordCount)) : List(WordCount) =
+  match (xs, ys) of
+    ([], _) => ys
+    (_, []) => xs
+    (x :: xrest, y :: yrest) =>
+      if entry_before(x, y) then x :: merge_entries(xrest, ys)
+      else y :: merge_entries(xs, yrest)
+
+fn split_list(xs : List(a)) : (List(a), List(a)) =
+  match xs of
+    [] => ([], [])
+    [x] => ([x], [])
+    x :: y :: rest =>
+      let (left, right) = split_list(rest)
+      (x :: left, y :: right)
+
+fn sort_entries(xs : List(WordCount)) : List(WordCount) =
+  match xs of
+    [] => []
+    [x] => [x]
+    _ =>
+      let (left, right) = split_list(xs)
+      merge_entries(sort_entries(left), sort_entries(right))
+
+fn read_word(raw : Bytes, len : Int, i : Int, buf : List(Int)) : (String, Int) =
+  if i >= len then (Bytes.to_ascii_string(List.reverse(buf)), i)
+  else
+    let b = Bytes.get(raw, i)
+    if is_ascii_letter(b) then read_word(raw, len, i + 1, lower_ascii(b) :: buf)
+    else (Bytes.to_ascii_string(List.reverse(buf)), i)
+
+fn scan_bytes(
+  raw : Bytes,
+  len : Int,
+  i : Int,
+  counts : Map(String, Int),
+  total : Int
+) : (Map(String, Int), Int) =
+  if i >= len then (counts, total)
+  else
+    let b = Bytes.get(raw, i)
+    if !is_ascii_letter(b) then scan_bytes(raw, len, i + 1, counts, total)
+    else
+      let (word, next_i) = read_word(raw, len, i, [])
+      let prev = Map.get_or(counts, word, 0)
+      let updated = Map.insert(counts, word, prev + 1)
+      scan_bytes(raw, len, next_i, updated, total + 1)
+
+pub fn count_word_frequencies(raw : Bytes) : FrequencyResult =
+  let (counts, total_words) = scan_bytes(raw, Bytes.length(raw), 0, Map.empty(), 0)
+  let raw_entries = List.map(Map.to_list(counts), fn(pair) =
+    let (word, count) = pair
+    Entry(word, count)
+  )
+  let sorted = sort_entries(raw_entries)
+  Frequencies(sorted, total_words, List.length(sorted))

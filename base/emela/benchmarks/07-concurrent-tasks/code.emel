@@ -1,0 +1,70 @@
+import Std.Http.{Http, ConnectionFailed, TimedOut}
+import Std.Http.Request.{Request, Get}
+import Std.Task.{Task, Semaphore}
+import Std.Time.{Duration}
+
+type Job(id: String, timeout_ms: Int)
+
+enum JobOutcome {
+  OkVal(value: Int)
+  HttpError(status: Int)
+  Timeout
+}
+
+type JobResult(id: String, outcome: JobOutcome)
+
+## Parse non-empty, non-comment `<job_id> <timeout_ms>` lines.
+fn parse_jobs(text: String) -> List[Job] {
+  String.split(text, "\n")
+    |> List.filter_map(|raw| {
+      line = String.trim(raw)
+      if String.length(line) == 0 || String.starts_with(line, "#") {
+        None
+      } else {
+        String.split_whitespace(line) match {
+          [id, ms_str, .._] -> {
+            timeout_ms = Int.parse(ms_str) |> Option.or(1000)
+            Some(Job(id:, timeout_ms:))
+          }
+          _ -> None
+        }
+      }
+    })
+}
+
+## Issue GET `<base_url>/job/<id>` with per-job timeout via the Http effect.
+fn fetch_job(base_url: String, job: Job) -> JobResult {
+  http <- Http
+  req = Request.new(Get, "#{base_url}/job/#{job.id}")
+    |> Request.with_timeout(Duration.milliseconds(job.timeout_ms))
+  outcome = {
+    resp = http.send(req)
+    if resp.status == 200 {
+      String.trim(resp.body) |> Int.parse match {
+        Some(value) -> OkVal(value:)
+        None        -> Timeout
+      }
+    } else {
+      HttpError(status: resp.status)
+    }
+  } escape {
+    ConnectionFailed(url: _, message: _) -> Timeout
+    TimedOut -> Timeout
+  }
+  JobResult(id: job.id, outcome:)
+}
+
+## Execute jobs under a bounded `Semaphore` inside a structured `Task.group`.
+fn run_jobs(base_url: String, jobs: List[Job], concurrency: Int) -> List[JobResult] {
+  limit = if concurrency < 1 { 1 } else { concurrency }
+  sem = Semaphore.new(limit)
+  results = Task.group(|group| {
+    handles = List.map(jobs, |job| {
+      group.spawn(|| {
+        Semaphore.with_permit(sem, || fetch_job(base_url, job))
+      })
+    })
+    List.map(handles, |h| h.await())
+  })
+  List.sort_by(results, |a, b| String.compare(a.id, b.id))
+}

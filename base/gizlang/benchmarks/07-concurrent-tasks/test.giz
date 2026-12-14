@@ -1,0 +1,46 @@
+import {runJobs, Job} from "./code.giz";
+
+function main(): void {
+    const args: Vec<string> = sys.args();
+    if (args.length < 4) {
+        sys.exit(1);
+    }
+
+    const baseUrl = args[1];
+    const text = sys.readFile(args[2])!;
+    const concurrency: i64 = i64.parse(args[3]) ?? 1;
+
+    let jobs: Vec<Job> = [];
+    for (const rawLine of text.lines()) {
+        const trimmed = rawLine.trim();
+        if (trimmed.length === 0 || trimmed.startsWith("#")) {
+            continue;
+        }
+        const parts = trimmed.splitWhitespace();
+        if (parts.length >= 2) {
+            const timeoutMs: i64 = i64.parse(parts[1]) ?? 1000;
+            jobs.push({ id: parts[0], timeoutMs });
+        }
+    }
+
+    const results = runJobs(baseUrl, jobs, concurrency);
+    let completed: i64 = 0;
+    let failed: i64 = 0;
+    let checksum: i64 = 0;
+
+    for (const item of results) {
+        if (item.outcome.kind === "ok") {
+            console.log(`${item.id} ok ${item.outcome.value}`);
+            completed += 1;
+            checksum += item.outcome.value;
+        } else if (item.outcome.kind === "http_error") {
+            console.log(`${item.id} http_error ${item.outcome.status}`);
+            failed += 1;
+        } else {
+            console.log(`${item.id} timeout`);
+            failed += 1;
+        }
+    }
+
+    console.log(`completed ${completed} failed ${failed} checksum ${checksum}`);
+}

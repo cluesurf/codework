@@ -1,0 +1,38 @@
+# Rul CLI harness for 08-image-processing (<program> <input_ppm> <output_pgm> <out_w> <out_h> [workers])
+cap 0x3
+
+arena 0 len=786432 lane=u8x64 mut=true align=64 ver=1
+arena 1 len=262144 lane=f64x8 mut=true align=64 ver=1
+arena 2 len=262144 lane=f64x8 mut=true align=64 ver=1
+arena 3 len=262144 lane=f64x8 mut=true align=64 ver=1
+arena 4 len=262144 lane=f64x8 mut=true align=64 ver=1
+arena 5 len=262144 lane=u8x64 mut=true align=64 ver=1
+
+node $n0  = CliArgStr       u8x64 fg=1 pol=scalar proof=0 tok=io(0x1) idx=1
+node $n1  = CliArgStr       u8x64 fg=1 pol=scalar proof=0 tok=io(0x1) idx=2
+node $n2  = CliArgI64       i64x1 fg=1 pol=scalar proof=0 tok=io(0x1) idx=3
+node $n3  = CliArgI64       i64x1 fg=1 pol=scalar proof=0 tok=io(0x1) idx=4
+node $n4  = CliArgI64       i64x1 fg=1 pol=scalar proof=0 tok=io(0x1) idx=5 default=1
+node $n5  = FileReadPpmP6   i64x2 fg=1 pol=simd   proof=0 tok=consume(0,1->2) path=$n0 dst=0
+node $n6  = ConstF64        f64x1 fg=2 pol=simd   proof=0 tok=pure const=0.299
+node $n7  = ConstF64        f64x1 fg=2 pol=simd   proof=0 tok=pure const=0.587
+node $n8  = ConstF64        f64x1 fg=2 pol=simd   proof=0 tok=pure const=0.114
+node $n9  = Rec601Grayscale f64x8 fg=2 pol=simd   proof=1 tok=consume(1,1->2) rgb=0 dst=1 dims=$n5 wr=$n6 wg=$n7 wb=$n8
+node $n10 = BilinearResize  f64x8 fg=3 pol=simd   proof=1 tok=consume(2,1->2) src=1 dst=2 in_dims=$n5 out_w=$n2 out_h=$n3
+node $n11 = GaussianBlur5x5 f64x8 fg=4 pol=simd   proof=2 tok=consume(3,1->2) src=2 dst=3 w=$n2 h=$n3 border=clamp denom=256.0
+node $n12 = SobelMag3x3     f64x8 fg=5 pol=simd   proof=2 tok=consume(4,1->2) src=3 dst=4 w=$n2 h=$n3 border=clamp
+node $n13 = ArenaInput      f64x8 fg=6 pol=simd   proof=0 tok=read(4,2) a=4 b=0
+node $n14 = ReduceMin       f64x1 fg=6 pol=simd   proof=0 tok=pure a=$n13 b=0
+node $n15 = ReduceMax       f64x1 fg=6 pol=simd   proof=0 tok=pure a=$n13 b=0
+node $n16 = SubF64          f64x1 fg=6 pol=scalar proof=0 tok=pure a=$n15 b=$n14
+node $n17 = NormalizeU8     u8x64 fg=6 pol=simd   proof=0 tok=consume(5,1->2) src=4 dst=5 min=$n14 span=$n16 eps=1.0e-12
+node $n18 = FileWritePgmP5  i64x1 fg=7 pol=scalar proof=0 tok=io(0x2) path=$n1 src=5 w=$n2 h=$n3
+node $n19 = ArenaInput      u8x64 fg=7 pol=simd   proof=0 tok=read(5,2) a=5 b=0
+node $n20 = ReduceMinU8     i64x1 fg=7 pol=simd   proof=0 tok=pure a=$n19 b=0
+node $n21 = ReduceMaxU8     i64x1 fg=7 pol=simd   proof=0 tok=pure a=$n19 b=0
+node $n22 = ReduceSum       i64x1 fg=7 pol=simd   proof=0 tok=pure a=$n19 b=0
+node $n23 = MulI64          i64x1 fg=7 pol=scalar proof=0 tok=pure a=$n2 b=$n3
+node $n24 = DivF64          f64x1 fg=7 pol=scalar proof=0 tok=pure a=$n22 b=$n23
+node $n25 = StdoutImgStats  i64x1 fg=7 pol=scalar proof=0 tok=io(0x1) w=$n2 h=$n3 min=$n20 max=$n21 mean=$n24 sum=$n22 fmt="dimensions %dx%d min %d max %d mean %.4f sum %d\n"
+node $n26 = AssertContract  i64x1 fg=7 pol=scalar proof=0 tok=pure a=$n25 b=0
+output $n26

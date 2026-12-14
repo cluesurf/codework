@@ -1,0 +1,104 @@
+// 07-concurrent-tasks in Vanta (lightweight fibers + channels)
+
+struct JobSpec {
+    identifier: string,
+    timeout_milliseconds: int,
+}
+
+enum JobOutcome {
+    OkValue(int),
+    HttpError(int),
+    TimedOut,
+}
+
+struct JobResult {
+    identifier: string,
+    outcome: JobOutcome,
+}
+
+fn execute_job(base_url: string, job: JobSpec) -> JobResult {
+    let url = "${base_url}/job/${job.identifier}"
+    match http.get(url, timeout_ms: job.timeout_milliseconds) {
+        .Ok(response) => if response.status != 200 {
+            JobResult { identifier: job.identifier, outcome: .HttpError(response.status) }
+        } else {
+            JobResult { identifier: job.identifier, outcome: .OkValue(int(response.body.trim())) }
+        },
+        .Err(_) => JobResult { identifier: job.identifier, outcome: .TimedOut },
+    }
+}
+
+fn sort_results(results: list<JobResult>) -> list<JobResult> {
+    let mut ordered = results.clone()
+    for outer in 1..ordered.len() {
+        let current = ordered[outer]
+        let mut inner = outer - 1
+        while inner >= 0 && ordered[inner].identifier > current.identifier {
+            ordered[inner + 1] = ordered[inner]
+            inner -= 1
+        }
+        ordered[inner + 1] = current
+    }
+    ordered
+}
+
+fn run_concurrent_jobs(base_url: string, jobs: list<JobSpec>, concurrency: int) -> list<string>
+    requires concurrency >= 1
+{
+    let job_count = jobs.len()
+    let worker_count = math.min(math.max(1, concurrency), math.max(1, job_count))
+
+    let work_channel = chan<JobSpec?>(job_count + worker_count)
+    let result_channel = chan<JobResult>(job_count)
+
+    for _ in 0..worker_count {
+        spawn fn() => {
+            while true {
+                let maybe_job = work_channel.recv()
+                match maybe_job {
+                    none => break,
+                    job => result_channel.send(execute_job(base_url, job)),
+                }
+            }
+        }
+    }
+
+    for job in jobs {
+        work_channel.send(job)
+    }
+    for _ in 0..worker_count {
+        work_channel.send(none)
+    }
+
+    let mut collected: list<JobResult> = []
+    for _ in 0..job_count {
+        collected.push(result_channel.recv())
+    }
+
+    let ordered = sort_results(collected)
+    let mut lines: list<string> = []
+    let mut completed_count = 0
+    let mut failed_count = 0
+    let mut checksum = 0
+
+    for item in ordered {
+        match item.outcome {
+            .OkValue(value) => {
+                completed_count += 1
+                checksum += value
+                lines.push("${item.identifier} ok ${value}")
+            },
+            .HttpError(status) => {
+                failed_count += 1
+                lines.push("${item.identifier} http_error ${status}")
+            },
+            .TimedOut => {
+                failed_count += 1
+                lines.push("${item.identifier} timeout")
+            },
+        }
+    }
+
+    lines.push("completed ${completed_count} failed ${failed_count} checksum ${checksum}")
+    lines
+}

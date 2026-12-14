@@ -1,0 +1,28 @@
+// CLI harness for 03-binary-trees in Chaos.
+import "./code.chaos" as bench
+
+let argv = cli_args()
+let min_depth = 4
+let requested = if len(argv) > 1 { to_int(argv[1]) } else { 14 }
+let effective_max = if requested < min_depth + 2 { min_depth + 2 } else { requested }
+let stretch_depth = effective_max + 1
+
+let stretch_check = bench.check_tree(bench.make_tree(stretch_depth))
+print("stretch tree of depth " + to_string(stretch_depth) + "\t check: " + to_string(stretch_check))
+
+let long_lived = bench.make_tree(effective_max)
+
+let depth = min_depth
+while depth <= effective_max {
+  let iterations = pow_int(2, effective_max - depth + min_depth)
+  let total = 0
+  let i = 0
+  while i < iterations {
+    total = total + bench.check_tree(bench.make_tree(depth))
+    i = i + 1
+  }
+  print(to_string(iterations) + "\t trees of depth " + to_string(depth) + "\t check: " + to_string(total))
+  depth = depth + 2
+}
+
+print("long lived tree of depth " + to_string(effective_max) + "\t check: " + to_string(bench.check_tree(long_lived)))

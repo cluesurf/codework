@@ -1,0 +1,52 @@
+// CLI harness for 07-concurrent-tasks in Vx.
+import std::env;
+import std::fs;
+import code;
+
+fn main() -> i32 {
+  let cli_args = env::args();
+  if cli_args.len() < 4 {
+    print("Usage: program <base_url> <jobs_file> <concurrency>");
+    return 1;
+  }
+
+  let base_url = cli_args[1].trim_end_matches("/");
+  let jobs_text = fs::read_to_string(&cli_args[2]);
+  let parsed = cli_args[3].parse_i64();
+  let concurrency: usize = if parsed < 1 { 1 } else { parsed as usize };
+
+  let mut jobs = Vec<code::JobRequest, Memory::CPU_DRAM>::new();
+  for raw in jobs_text.lines() {
+    let line = raw.trim();
+    if line.len() == 0 || line.starts_with("#") { continue; }
+    let parts = line.split_whitespace();
+    if parts.len() >= 2 {
+      jobs.push(code::JobRequest { id: parts[0], timeout_ms: parts[1].parse_i64() });
+    }
+  }
+
+  let results = code::run_jobs(&base_url, &jobs, concurrency);
+  let mut completed: i64 = 0;
+  let mut failed: i64 = 0;
+  let mut checksum: i64 = 0;
+
+  let mut i: usize = 0;
+  while i < results.len() {
+    let item = &results[i];
+    if item.status == 0 {
+      completed = completed + 1;
+      checksum = checksum + item.detail;
+      print(item.id, " ok ", item.detail);
+    } else if item.status == 1 {
+      failed = failed + 1;
+      print(item.id, " http_error ", item.detail);
+    } else {
+      failed = failed + 1;
+      print(item.id, " timeout");
+    }
+    i = i + 1;
+  }
+
+  print("completed ", completed, " failed ", failed, " checksum ", checksum);
+  return 0;
+}

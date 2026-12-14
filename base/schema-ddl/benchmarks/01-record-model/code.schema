@@ -1,0 +1,96 @@
+// Bit-packed BenchmarkResult record model for codework pack-data-schema (01-record-model)
+
+package codework_record_model
+
+const SchemaVersionCurrent = 1
+const MaxCoreCount = 512
+const MaxMemoryGigabytes = 4096
+const MaxSampleCount = 64
+
+enum ResultStatus
+{
+    Pass,
+    BuildError,
+    RuntimeError,
+    OutputMismatch,
+    ToolchainMissing,
+    MissingImplementation,
+}
+
+flags BenchmarkMetricFlags
+{
+    HasToolchainVersion,
+    HasBuildMicroseconds,
+    HasBinaryBytes,
+    HasTimingSummary,
+    HasPeakMemory,
+    HasErrorMessage,
+}
+
+type MachineMetadata
+{
+    slug             string(64)
+    label            string(128)
+    processor        string(128)
+    architecture     string(32)
+    operating_system string(32)
+    memory_gigabytes uint32 | min = 1, max = MaxMemoryGigabytes
+    core_count       uint32 | min = 1, max = MaxCoreCount
+}
+
+type TimingSummary
+{
+    median_microseconds             uint64
+    minimum_microseconds            uint64
+    maximum_microseconds            uint64
+    mean_microseconds               uint64
+    standard_deviation_microseconds uint64
+}
+
+type BenchmarkResult
+{
+    schema_version uint32 | min = 1, max = 16
+    machine        MachineMetadata
+    language       string(64)
+    benchmark      string(64)
+    status         ResultStatus
+    metric_flags   BenchmarkMetricFlags
+
+    has_toolchain_version bool
+    if has_toolchain_version
+    {
+        toolchain_version string(64)
+    }
+
+    has_build_microseconds bool
+    if has_build_microseconds
+    {
+        build_microseconds uint64
+    }
+
+    has_binary_bytes bool
+    if has_binary_bytes
+    {
+        binary_bytes uint64
+    }
+
+    has_timing_summary bool
+    if has_timing_summary
+    {
+        timings TimingSummary
+    }
+
+    sample_microseconds [..64]uint64
+
+    has_peak_memory bool
+    if has_peak_memory
+    {
+        peak_memory_kilobytes uint64
+    }
+
+    has_error_message bool
+    if has_error_message
+    {
+        error_message string(256)
+    }
+}

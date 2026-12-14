@@ -1,0 +1,59 @@
+use std/concurrent
+use std/http
+use std/int
+use std/list
+use std/string
+
+pub type JobSpec =
+  | JobSpec(jobId: String, timeoutMs: Int)
+
+pub type JobOutcome =
+  | OkValue(value: Int)
+  | HttpError(status: Int)
+  | Timeout
+
+pub type JobResult =
+  | JobResult(jobId: String, outcome: JobOutcome)
+
+pub fn runJob(baseUrl: String, spec: JobSpec) -> JobResult !net =
+  match spec {
+    JobSpec(jobId, timeoutMs) ->
+      if timeoutMs <= 0 {
+        JobResult(jobId, Timeout)
+      } else {
+        let url = "${baseUrl}/job/${http.encodeComponent(jobId)}"
+        match http.getWithTimeout(url, timeoutMs) {
+          Err(_) -> JobResult(jobId, Timeout)
+          Ok(resp) ->
+            if resp.status != 200 {
+              JobResult(jobId, HttpError(resp.status))
+            } else {
+              match int.parse(string.trim(resp.body)) {
+                Some(v) -> JobResult(jobId, OkValue(v))
+                None -> JobResult(jobId, Timeout)
+              }
+            }
+        }
+      }
+  }
+
+fn compareResult(a: JobResult, b: JobResult) -> Int =
+  match (a, b) {
+    (JobResult(idA, _), JobResult(idB, _)) -> string.compare(idA, idB)
+  }
+
+pub fn runAllJobs(baseUrl: String, jobs: List[JobSpec], concurrency: Int) -> List[JobResult] !net = {
+  let workers = if concurrency < 1 { 1 } else { concurrency }
+  let sem = concurrent.semaphore(workers)
+  let tasks = jobs |> list.map(job =>
+    concurrent.spawn(() => {
+      concurrent.acquire(sem)
+      let res = runJob(baseUrl, job)
+      concurrent.release(sem)
+      res
+    })
+  )
+  tasks
+    |> list.map(concurrent.await)
+    |> list.sortBy(compareResult)
+}

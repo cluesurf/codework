@@ -1,0 +1,33 @@
+namespace Bench.BinaryTrees
+
+public union Tree
+    Leaf
+    Node(left: Tree, right: Tree)
+end
+
+public function makeTree(depth: Int): Tree
+    if depth <= 0 then
+        return Tree.Leaf
+    end
+    return Tree.Node(makeTree(depth - 1), makeTree(depth - 1))
+end
+
+public function checkTree(node: Tree): Int64
+    match node
+    when Tree.Leaf then
+        return 1
+    when Tree.Node(left, right) then
+        return 1 + checkTree(left) + checkTree(right)
+    end
+end
+
+public function checkDepth(depth: Int, iterations: Int): Int64
+    local total: Int64 = 0
+    local i = 0
+    while i < iterations do
+        local tree = makeTree(depth)
+        total = total + checkTree(tree)
+        i = i + 1
+    end
+    return total
+end

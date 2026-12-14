@@ -1,0 +1,79 @@
+// Authored from upstream Vx documentation awaiting maintainer execution verification.
+// ASCII word frequency counter with deterministic count-desc and ASCII-asc sorting.
+
+struct WordCount {
+  word: String,
+  count: i64,
+}
+
+struct FrequencyResult {
+  entries: Vec<WordCount, Memory::CPU_DRAM>,
+  total_words: i64,
+  unique_words: i64,
+}
+
+fn is_ascii_letter(b: u8) -> bool {
+  return (b >= 65 && b <= 90) || (b >= 97 && b <= 122);
+}
+
+fn lower_ascii(b: u8) -> u8 {
+  if b >= 65 && b <= 90 {
+    return b + 32;
+  }
+  return b;
+}
+
+fn count_word_frequencies(data: &Buffer<u8, Memory::CPU_DRAM>) -> FrequencyResult {
+  let mut counts = HashMap<String, i64, Memory::CPU_DRAM>::new();
+  let mut total_words: i64 = 0;
+  let mut i: usize = 0;
+  let len = data.len();
+
+  while i < len {
+    while i < len && !is_ascii_letter(data[i]) {
+      i = i + 1;
+    }
+    if i >= len {
+      break;
+    }
+    let mut bytes = Vec<u8, Memory::CPU_DRAM>::new();
+    while i < len && is_ascii_letter(data[i]) {
+      bytes.push(lower_ascii(data[i]));
+      i = i + 1;
+    }
+    let word = String::from_utf8_unchecked(bytes);
+    total_words = total_words + 1;
+    let prev = counts.get_or_default(&word, 0);
+    counts.insert(word, prev + 1);
+  }
+
+  let mut entries = Vec<WordCount, Memory::CPU_DRAM>::new();
+  for (word, count) in counts.iter() {
+    entries.push(WordCount { word, count });
+  }
+
+  // Insertion sort by count descending then word ASCII ascending.
+  let mut idx: usize = 1;
+  while idx < entries.len() {
+    let key = entries[idx];
+    let mut j = idx;
+    while j > 0 {
+      let prev = entries[j - 1];
+      let before = if key.count != prev.count {
+        key.count > prev.count
+      } else {
+        key.word < prev.word
+      };
+      if !before {
+        break;
+      }
+      entries[j] = prev;
+      j = j - 1;
+    }
+    entries[j] = key;
+    idx = idx + 1;
+  }
+
+  let unique_words = entries.len() as i64;
+  return FrequencyResult { entries, total_words, unique_words };
+}

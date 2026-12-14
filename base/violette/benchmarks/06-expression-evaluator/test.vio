@@ -1,0 +1,19 @@
+package main
+
+using os (args, open_file)
+using code (evaluate_line)
+
+func main() {
+    let arguments = args()
+    let file = open_file(arguments[1])
+    defer file.close()
+    let content = file.read_all_text()
+
+    for line in content.lines() {
+        let trimmed = line.trim()
+        if trimmed.is_empty() || trimmed.starts_with("#") {
+            continue
+        }
+        println(evaluate_line(trimmed))
+    }
+}

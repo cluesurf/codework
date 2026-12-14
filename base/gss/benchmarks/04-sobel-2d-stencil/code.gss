@@ -1,0 +1,96 @@
+/* 3x3 Sobel 2D edge-magnitude stencil with clamped border coordinates in GSS */
+@property --img-width {
+  syntax: "<number>";
+  initial-value: 64;
+  inherits: true;
+}
+
+@property --img-height {
+  syntax: "<number>";
+  initial-value: 64;
+  inherits: true;
+}
+
+@property --sample-x {
+  syntax: "<number>";
+  initial-value: 32;
+  inherits: true;
+}
+
+@property --sample-y {
+  syntax: "<number>";
+  initial-value: 32;
+  inherits: true;
+}
+
+/* Clamped 3x3 neighborhood intensities (0.0 .. 1.0) */
+@property --p-tl { syntax: "<number>"; initial-value: 0.0; inherits: true; }
+@property --p-tc { syntax: "<number>"; initial-value: 0.0; inherits: true; }
+@property --p-tr { syntax: "<number>"; initial-value: 1.0; inherits: true; }
+@property --p-ml { syntax: "<number>"; initial-value: 0.0; inherits: true; }
+@property --p-mc { syntax: "<number>"; initial-value: 0.5; inherits: true; }
+@property --p-mr { syntax: "<number>"; initial-value: 1.0; inherits: true; }
+@property --p-bl { syntax: "<number>"; initial-value: 0.0; inherits: true; }
+@property --p-bc { syntax: "<number>"; initial-value: 0.0; inherits: true; }
+@property --p-br { syntax: "<number>"; initial-value: 1.0; inherits: true; }
+
+@property --sobel-gx { syntax: "<number>"; initial-value: 0.0; inherits: true; }
+@property --sobel-gy { syntax: "<number>"; initial-value: 0.0; inherits: true; }
+@property --sobel-mag { syntax: "<number>"; initial-value: 0.0; inherits: true; }
+
+@scene {
+  cube#tap-tl.stencil-tap;
+  cube#tap-tc.stencil-tap;
+  cube#tap-tr.stencil-tap;
+  cube#tap-ml.stencil-tap;
+  cube#tap-mc.stencil-tap;
+  cube#tap-mr.stencil-tap;
+  cube#tap-bl.stencil-tap;
+  cube#tap-bc.stencil-tap;
+  cube#tap-br.stencil-tap;
+  sphere#edge-magnitude;
+}
+
+scene {
+  background: #09090b;
+  floor: #18181b;
+  /* Clamped border indices via min/max: clamp(coord +/- 1, 0, dim - 1) */
+  --cx-left: max(0, calc(var(--sample-x) - 1));
+  --cx-right: min(calc(var(--img-width) - 1), calc(var(--sample-x) + 1));
+  --cy-top: max(0, calc(var(--sample-y) - 1));
+  --cy-bot: min(calc(var(--img-height) - 1), calc(var(--sample-y) + 1));
+  /* 3x3 Sobel kernels: Gx = [-1 0 1; -2 0 2; -1 0 1], Gy = [-1 -2 -1; 0 0 0; 1 2 1] */
+  --sobel-gx: calc(
+    -1 * var(--p-tl) + 1 * var(--p-tr)
+    - 2 * var(--p-ml) + 2 * var(--p-mr)
+    - 1 * var(--p-bl) + 1 * var(--p-br)
+  );
+  --sobel-gy: calc(
+    -1 * var(--p-tl) - 2 * var(--p-tc) - 1 * var(--p-tr)
+    + 1 * var(--p-bl) + 2 * var(--p-bc) + 1 * var(--p-br)
+  );
+  --sobel-mag: hypot(var(--sobel-gx), var(--sobel-gy));
+}
+
+.stencil-tap {
+  size: 0.42 0.42 0.14;
+  color: #3f3f46;
+  material: matte(0.75);
+}
+
+#tap-tl { translate: -0.6 1.8 0; scale: 1 1 calc(0.2 + var(--p-tl)); }
+#tap-tc { translate:  0.0 1.8 0; scale: 1 1 calc(0.2 + var(--p-tc)); }
+#tap-tr { translate:  0.6 1.8 0; scale: 1 1 calc(0.2 + var(--p-tr)); }
+#tap-ml { translate: -0.6 1.2 0; scale: 1 1 calc(0.2 + var(--p-ml)); }
+#tap-mc { translate:  0.0 1.2 0; scale: 1 1 calc(0.2 + var(--p-mc)); }
+#tap-mr { translate:  0.6 1.2 0; scale: 1 1 calc(0.2 + var(--p-mr)); }
+#tap-bl { translate: -0.6 0.6 0; scale: 1 1 calc(0.2 + var(--p-bl)); }
+#tap-bc { translate:  0.0 0.6 0; scale: 1 1 calc(0.2 + var(--p-bc)); }
+#tap-br { translate:  0.6 0.6 0; scale: 1 1 calc(0.2 + var(--p-br)); }
+
+#edge-magnitude {
+  translate: 1.8 1.2 0;
+  radius: calc(0.15 + min(var(--sobel-mag), 4.0) * 0.12);
+  color: #38bdf8;
+  material: emissive(calc(var(--sobel-mag) / 4.0));
+}

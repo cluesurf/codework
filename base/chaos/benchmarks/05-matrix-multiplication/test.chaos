@@ -1,0 +1,34 @@
+// CLI harness for 05-matrix-multiplication in Chaos.
+import "./code.chaos" as bench
+
+let argv = cli_args()
+if len(argv) < 2 {
+  print("Usage: program <input_file>")
+  exit(1)
+}
+
+let tokens = str_split_whitespace(str_trim(read_file(argv[1])))
+let size = to_int(tokens[0])
+let count = size * size
+
+let matrix_a = []
+let matrix_b = []
+let i = 0
+while i < count {
+  list_push(matrix_a, to_float(tokens[1 + i]))
+  list_push(matrix_b, to_float(tokens[1 + count + i]))
+  i = i + 1
+}
+
+let result = bench.multiply_matrices(size, matrix_a, matrix_b)
+print("size " + to_string(result.size))
+print("trace " + format_fixed(result.trace, 6))
+print("sum " + format_fixed(result.sum, 6))
+print(
+  "corners "
+  + format_fixed(result.corner_first, 6)
+  + " "
+  + format_fixed(result.corner_mid, 6)
+  + " "
+  + format_fixed(result.corner_last, 6)
+)

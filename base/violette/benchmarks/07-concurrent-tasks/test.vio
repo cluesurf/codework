@@ -1,0 +1,36 @@
+package main
+
+using os (args, open_file)
+using code (JobSpec, run_concurrent_jobs)
+
+func parse_jobs(content: String) -> [JobSpec] {
+    let mut jobs: [JobSpec] = []
+    for line in content.lines() {
+        let trimmed = line.trim()
+        if trimmed.is_empty() || trimmed.starts_with("#") {
+            continue
+        }
+        let parts = trimmed.split_whitespace()
+        jobs.push(JobSpec {
+            identifier: parts[0],
+            timeout_milliseconds: parts[1].parse_int64(),
+        })
+    }
+    return jobs
+}
+
+func main() {
+    let arguments = args()
+    let base_url = arguments[1]
+    let jobs_path = arguments[2]
+    let concurrency = arguments[3].parse_int64()
+
+    let file = open_file(jobs_path)
+    defer file.close()
+    let jobs = file.read_all_text() ~> parse_jobs
+
+    let lines = run_concurrent_jobs(base_url, jobs, concurrency)
+    for line in lines {
+        println(line)
+    }
+}

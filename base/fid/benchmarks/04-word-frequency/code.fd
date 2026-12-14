@@ -1,0 +1,66 @@
+pub struct WordCount {
+    pub word: String,
+    pub count: i64,
+}
+
+pub struct FrequencyReport {
+    pub top: Vec<WordCount>,
+    pub total_words: i64,
+    pub unique_words: i64,
+}
+
+pub fn count_words(data: &Vec<u8>, top_n: i64) -> FrequencyReport !{} {
+    var counts: HashMap<String, i64> = HashMap::new();
+    var total_words: i64 = 0;
+    var buf: Vec<u8> = Vec::new();
+
+    for b in data {
+        if b >= 65 && b <= 90 {
+            buf.push(b + 32);
+        } else if b >= 97 && b <= 122 {
+            buf.push(b);
+        } else if buf.len() > 0 {
+            val word = String::from_utf8_lossy(&buf);
+            val prev = counts.get(&word).unwrap_or(0);
+            counts.insert(word, prev + 1);
+            total_words += 1;
+            buf.clear();
+        }
+    }
+
+    if buf.len() > 0 {
+        val word = String::from_utf8_lossy(&buf);
+        val prev = counts.get(&word).unwrap_or(0);
+        counts.insert(word, prev + 1);
+        total_words += 1;
+    }
+
+    var entries: Vec<WordCount> = Vec::new();
+    for entry in counts.entries() {
+        entries.push(WordCount { word: entry.key, count: entry.value });
+    }
+
+    entries.sort_by(|a, b| {
+        if a.count != b.count {
+            if b.count > a.count { return 1; }
+            return -1;
+        }
+        return a.word.compare(&b.word);
+    });
+
+    val unique_words: i64 = entries.len();
+    var limit: i64 = top_n;
+    if limit < 0 { limit = 0; }
+    if limit > unique_words { limit = unique_words; }
+
+    var top: Vec<WordCount> = Vec::new();
+    for i in 0..limit {
+        top.push(entries[i]);
+    }
+
+    return FrequencyReport {
+        top: top,
+        total_words: total_words,
+        unique_words: unique_words,
+    };
+}

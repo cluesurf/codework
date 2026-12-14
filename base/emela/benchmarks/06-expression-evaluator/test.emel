@@ -1,0 +1,26 @@
+import Std.Platform.{Platform}
+import Std.Console.{Console}
+import Std.Process.{Process}
+import Std.Files.{Files}
+import Code
+
+fn main() {
+  with Platform {
+    console <- Console
+    process <- Process
+    files <- Files
+    List.get(process.args(), 1) match {
+      None -> console.print_error_line("Usage: expression-evaluator <input_file>")
+      Some(path) -> {
+        files.read_text(path)
+          |> String.split("\n")
+          |> List.each(|raw| {
+            trimmed = String.trim(raw)
+            if String.length(trimmed) > 0 && !String.starts_with(trimmed, "#") {
+              console.print_line(Code.evaluate_line_formatted(trimmed))
+            }
+          })
+      }
+    }
+  }
+}

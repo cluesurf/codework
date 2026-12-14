@@ -1,0 +1,103 @@
+module code
+
+import std/socket::{TCPSocket}
+import std/format::{sprintf}
+
+pub struct JobResult
+  getter job_id : String
+  getter status : String
+  getter detail : Int64
+
+  def initialize(@job_id : String, @status : String, @detail : Int64)
+  end
+end
+
+def percent_encode(input : String) : String
+  String.build do |io|
+    input.to_slice.each do |b|
+      if (b >= 65_u8 && b <= 90_u8) || (b >= 97_u8 && b <= 122_u8) ||
+         (b >= 48_u8 && b <= 57_u8) || b == 45_u8 || b == 95_u8 || b == 46_u8 || b == 126_u8
+        io.write_byte(b)
+      else
+        io << sprintf("%%%02X", b)
+      end
+    end
+  end
+end
+
+def parse_origin(base_url : String) : Tuple(String, Int32, String)
+  stripped = base_url.starts_with?("http://") ? base_url[7..] : base_url
+  slash = stripped.index('/')
+  host_port = slash ? stripped[0, slash] : stripped
+  base_path = slash ? stripped[slash..].rstrip('/') : ""
+  colon = host_port.index(':')
+  host = colon ? host_port[0, colon] : host_port
+  port = colon ? host_port[(colon + 1)..].to_i32 : 80
+  {host, port, base_path}
+end
+
+pub def run_job(host : String, port : Int32, base_path : String, job_id : String, timeout_ms : Int64) : JobResult
+  return JobResult.new(job_id, "timeout", 0_i64) if timeout_ms <= 0_i64
+
+  socket : TCPSocket? = nil
+  begin
+    conn = TCPSocket.new(host, port, connect_timeout_ms: timeout_ms)
+    socket = conn
+    conn.read_timeout_ms = timeout_ms
+    conn.write_timeout_ms = timeout_ms
+    req_path = "#{base_path}/job/#{percent_encode(job_id)}"
+    conn.write("GET #{req_path} HTTP/1.1\r\nHost: #{host}:#{port}\r\nConnection: close\r\n\r\n")
+    raw = conn.read_all
+    sep = raw.index("\r\n\r\n")
+    return JobResult.new(job_id, "timeout", 0_i64) if sep.nil?
+
+    header_block = raw[0, sep]
+    body = raw[(sep + 4)..].strip
+    status_line = header_block.lines.first? || ""
+    parts = status_line.split
+    return JobResult.new(job_id, "timeout", 0_i64) if parts.size < 2
+
+    status_code = parts[1].to_i64
+    if status_code != 200_i64
+      return JobResult.new(job_id, "http_error", status_code)
+    end
+    JobResult.new(job_id, "ok", body.to_i64)
+  rescue
+    JobResult.new(job_id, "timeout", 0_i64)
+  ensure
+    socket.try(&.close)
+  end
+end
+
+pub def run_all_jobs(base_url : String, jobs : Array(Tuple(String, Int64)), concurrency : Int32) : Array(JobResult)
+  host, port, base_path = parse_origin(base_url.rstrip('/'))
+  results = Array(JobResult).new(jobs.size) { |i| JobResult.new(jobs[i][0], "timeout", 0_i64) }
+  return results if jobs.empty?
+
+  queue = Channel(Tuple(Int32, String, Int64)).new(jobs.size)
+  jobs.each_with_index do |job, idx|
+    queue.send({idx, job[0], job[1]})
+  end
+  queue.close
+
+  workers = concurrency < jobs.size ? concurrency : jobs.size
+  workers = 1 if workers < 1
+
+  group do |g|
+    w = 0
+    while w < workers
+      g.spawn do
+        loop do
+          item = queue.receive?
+          break if item.nil?
+          idx, job_id, timeout_ms = item
+          results[idx] = run_job(host, port, base_path, job_id, timeout_ms)
+        end
+      end
+      w += 1
+    end
+  end
+
+  results.sort! { |a, b| a.job_id <=> b.job_id }
+  results
+end

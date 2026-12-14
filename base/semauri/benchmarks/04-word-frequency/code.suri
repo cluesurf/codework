@@ -1,0 +1,55 @@
+# ASCII word frequency counter with deterministic sorting in Semauri.
+
+define function is_ascii_letter taking code as number:
+  return ((code is at least 65) and (code is at most 90)) or ((code is at least 97) and (code is at most 122)).
+end.
+
+define function to_ascii_lower taking code as number:
+  if (code is at least 65) and (code is at most 90):
+    return code plus 32.
+  end.
+  return code.
+end.
+
+define function count_words taking bytes as list:
+  let counts be empty dictionary.
+  let current be empty list.
+  let total_words be 0.
+
+  for each b in bytes:
+    if invoke is_ascii_letter to b is equal to true:
+      let lower_b be invoke to_ascii_lower to b.
+      let current be append lower_b to current.
+    otherwise:
+      if count of current is greater than 0:
+        let word be ascii text from bytes of current.
+        let prev be dictionary lookup word in counts default 0.
+        let counts be dictionary set word to (prev plus 1) in counts.
+        let total_words be total_words plus 1.
+        let current be empty list.
+      end.
+    end.
+  end.
+
+  if count of current is greater than 0:
+    let word be ascii text from bytes of current.
+    let prev be dictionary lookup word in counts default 0.
+    let counts be dictionary set word to (prev plus 1) in counts.
+    let total_words be total_words plus 1.
+  end.
+
+  let entries be empty list.
+  for each pair in dictionary entries of counts:
+    let entry be record with word as pair.key, count as pair.value.
+    let entries be append entry to entries.
+  end.
+
+  let sorted_entries be sort entries comparing a and b by:
+    if a.count is not equal to b.count:
+      return b.count minus a.count.
+    end.
+    return compare ascii a.word and b.word.
+  end.
+
+  return record with entries as sorted_entries, total_words as total_words, unique_words as (count of sorted_entries).
+end.

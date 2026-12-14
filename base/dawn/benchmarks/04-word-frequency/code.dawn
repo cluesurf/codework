@@ -1,0 +1,57 @@
+use std/bytes
+use std/list
+use std/map
+use std/string
+
+pub type WordCount =
+  | WordCount(word: String, count: Int)
+
+pub type FrequencyReport =
+  | FrequencyReport(top: List[WordCount], totalWords: Int, uniqueWords: Int)
+
+fn recordWord(counts: Map[String, Int], buf: List[Byte], total: Int) -> (Map[String, Int], Int) =
+  match buf {
+    [] -> (counts, total)
+    _ -> {
+      let word = buf |> list.reverse |> bytes.fromList |> string.fromUtf8Lossy
+      let nextCount = match map.get(counts, word) {
+        Some(c) -> c + 1
+        None -> 1
+      }
+      (map.insert(counts, word, nextCount), total + 1)
+    }
+  }
+
+fn scanBytes(data: Bytes, idx: Int, len: Int, current: List[Byte], counts: Map[String, Int], total: Int) -> (Map[String, Int], Int) =
+  if idx >= len {
+    recordWord(counts, current, total)
+  } else {
+    let b = bytes.get(data, idx)
+    if b >= 65 && b <= 90 {
+      scanBytes(data, idx + 1, len, [b + 32, ..current], counts, total)
+    } else if b >= 97 && b <= 122 {
+      scanBytes(data, idx + 1, len, [b, ..current], counts, total)
+    } else {
+      let (nextCounts, nextTotal) = recordWord(counts, current, total)
+      scanBytes(data, idx + 1, len, [], nextCounts, nextTotal)
+    }
+  }
+
+fn compareEntry(a: WordCount, b: WordCount) -> Int =
+  match (a, b) {
+    (WordCount(wa, ca), WordCount(wb, cb)) ->
+      if ca != cb {
+        if cb > ca { 1 } else { -1 }
+      } else {
+        string.compare(wa, wb)
+      }
+  }
+
+pub fn countWords(data: Bytes, topN: Int) -> FrequencyReport = {
+  let (counts, totalWords) = scanBytes(data, 0, bytes.length(data), [], map.empty(), 0)
+  let entries = map.entries(counts)
+    |> list.map(pair => match pair { (w, c) -> WordCount(w, c) })
+    |> list.sortBy(compareEntry)
+  let limit = if topN < 0 { 0 } else { topN }
+  FrequencyReport(list.take(entries, limit), totalWords, map.size(counts))
+}

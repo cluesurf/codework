@@ -1,0 +1,47 @@
+import "std/mem"
+
+struct SieveResult {
+    count     i64
+    lastPrime i64
+    sum       i64
+}
+
+func SievePrimes(alloc *mem.Allocator, limit i64) !SieveResult {
+    if limit < 2 {
+        return SieveResult{count: 0, lastPrime: 0, sum: 0}
+    }
+
+    mut isPrime := mem.Alloc[u8](alloc, int(limit+1)) orelse return error.OutOfMemory
+    defer mem.Free(alloc, isPrime)
+
+    for i in 0..isPrime.len {
+        isPrime[i] = 1
+    }
+    isPrime[0] = 0
+    isPrime[1] = 0
+
+    mut p := i64(2)
+    for p*p <= limit {
+        if isPrime[p] != 0 {
+            mut m := p * p
+            for m <= limit {
+                isPrime[m] = 0
+                m = m + p
+            }
+        }
+        p = p + 1
+    }
+
+    mut count := i64(0)
+    mut lastPrime := i64(0)
+    mut sum := i64(0)
+    for n in 2..int(limit+1) {
+        if isPrime[n] != 0 {
+            count = count + 1
+            lastPrime = i64(n)
+            sum = sum + i64(n)
+        }
+    }
+
+    return SieveResult{count: count, lastPrime: lastPrime, sum: sum}
+}

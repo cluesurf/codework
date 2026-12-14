@@ -1,0 +1,47 @@
+// Authored from upstream Entropia documentation awaiting maintainer execution verification.
+// Recursive complete binary tree allocation and traversal using HeapAlloc and HeapFree.
+
+use_c "stdlib/win32/heapapi.h";
+
+struct TreeNode {
+    left: TreeNode*,
+    right: TreeNode*,
+}
+
+fn make_tree(heap: void*, depth: int) -> TreeNode* {
+    var node: TreeNode* = (TreeNode*)Kernel32.HeapAlloc(
+        heap, 0, (u64)sizeof(TreeNode));
+    if (u64)node == 0 {
+        ret (TreeNode*)0;
+    }
+    if depth <= 0 {
+        node.left = (TreeNode*)0;
+        node.right = (TreeNode*)0;
+        ret node;
+    }
+    node.left = make_tree(heap, depth - 1);
+    node.right = make_tree(heap, depth - 1);
+    ret node;
+}
+
+fn check_tree(node: TreeNode*) -> u64 {
+    if (u64)node == 0 {
+        ret 0;
+    }
+    if (u64)node.left == 0 {
+        ret 1;
+    }
+    ret 1 + check_tree(node.left) + check_tree(node.right);
+}
+
+fn free_tree(heap: void*, node: TreeNode*) -> void {
+    if (u64)node == 0 {
+        ret;
+    }
+    if (u64)node.left != 0 {
+        free_tree(heap, node.left);
+        free_tree(heap, node.right);
+    }
+    Kernel32.HeapFree(heap, 0, (void*)node);
+    ret;
+}

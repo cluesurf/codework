@@ -1,0 +1,19 @@
+import Code
+
+extern argv: List str = sys.argv
+extern pure parse_int: str -> int = builtins.int
+extern pure parse_float: str -> float = builtins.float
+extern read_file_text: str -> str = pathlib.Path.read_text
+
+let content = read_file_text argv[1]
+let tokens = String.split_whitespace content
+let size = parse_int tokens[0]
+let cell_count = size * size
+let matrix_a = List.slice 1 (1 + cell_count) tokens |> List.map parse_float
+let matrix_b = List.slice (1 + cell_count) (1 + 2 * cell_count) tokens |> List.map parse_float
+
+let summary = Code.multiply_matrices size matrix_a matrix_b
+print f"size {summary.size}"
+print f"trace {summary.trace:.6f}"
+print f"sum {summary.total_sum:.6f}"
+print f"corners {summary.corner_first:.6f} {summary.corner_middle:.6f} {summary.corner_last:.6f}"

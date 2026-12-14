@@ -1,0 +1,249 @@
+// 06-expression-evaluator in Vanta (Result + ? propagation + exhaustive match)
+
+enum EvalError {
+    SyntaxError,
+    UnboundVariable,
+    UnknownFunction,
+    ArityMismatch,
+    DivisionByZero,
+}
+
+struct Binding {
+    name: string,
+    value: float,
+}
+
+struct EvalStep {
+    value: float,
+    next_index: int,
+}
+
+fn error_tag(error: EvalError) -> string {
+    match error {
+        .SyntaxError => "syntax_error",
+        .UnboundVariable => "unbound_variable",
+        .UnknownFunction => "unknown_function",
+        .ArityMismatch => "arity_mismatch",
+        .DivisionByZero => "division_by_zero",
+    }
+}
+
+fn is_digit(code: int) -> bool {
+    code >= 48 && code <= 57
+}
+
+fn is_ident_start(code: int) -> bool {
+    (code >= 65 && code <= 90) || (code >= 97 && code <= 122) || code == 95
+}
+
+fn is_valid_identifier(token: string) -> bool {
+    let bytes = token.bytes()
+    if bytes.len() == 0 || !is_ident_start(bytes[0]) {
+        return false
+    }
+    for index in 1..bytes.len() {
+        let code = bytes[index]
+        if !is_ident_start(code) && !is_digit(code) {
+            return false
+        }
+    }
+    true
+}
+
+fn is_valid_number(token: string) -> bool {
+    let bytes = token.bytes()
+    let length = bytes.len()
+    if length == 0 {
+        return false
+    }
+    let mut index = if bytes[0] == 45 { 1 } else { 0 }
+    if index >= length {
+        return false
+    }
+    let mut seen_digit = false
+    let mut seen_dot = false
+    while index < length {
+        let code = bytes[index]
+        if is_digit(code) {
+            seen_digit = true
+        } else if code == 46 && !seen_dot && seen_digit {
+            seen_dot = true
+            if index + 1 >= length || !is_digit(bytes[index + 1]) {
+                return false
+            }
+        } else {
+            return false
+        }
+        index += 1
+    }
+    seen_digit
+}
+
+fn tokenize(line: string) -> list<string> {
+    let mut tokens: list<string> = []
+    let mut buffer: list<int> = []
+    for code in line.bytes() {
+        if code == 40 || code == 41 {
+            if buffer.len() > 0 {
+                tokens.push(string.from_bytes(buffer))
+                buffer = []
+            }
+            tokens.push(if code == 40 { "(" } else { ")" })
+        } else if code == 32 || code == 9 || code == 10 || code == 13 {
+            if buffer.len() > 0 {
+                tokens.push(string.from_bytes(buffer))
+                buffer = []
+            }
+        } else {
+            buffer.push(code)
+        }
+    }
+    if buffer.len() > 0 {
+        tokens.push(string.from_bytes(buffer))
+    }
+    tokens
+}
+
+fn lookup_binding(bindings: &list<Binding>, name: string) -> Result<float, EvalError> {
+    let mut index = bindings.len() - 1
+    while index >= 0 {
+        if bindings[index].name == name {
+            return .Ok(bindings[index].value)
+        }
+        index -= 1
+    }
+    .Err(.UnboundVariable)
+}
+
+fn finite_step(value: float, next_index: int) -> Result<EvalStep, EvalError> {
+    if !math.is_finite(value) {
+        return .Err(.DivisionByZero)
+    }
+    .Ok(EvalStep { value: value, next_index: next_index })
+}
+
+fn evaluate_form(
+    tokens: &list<string>,
+    start_index: int,
+    bindings: &list<Binding>
+) -> Result<EvalStep, EvalError> {
+    if start_index >= tokens.len() {
+        return .Err(.SyntaxError)
+    }
+    let token = tokens[start_index]
+    let mut cursor = start_index + 1
+
+    if token == ")" {
+        return .Err(.SyntaxError)
+    }
+    if token != "(" {
+        if is_valid_number(token) {
+            return finite_step(float(token), cursor)
+        }
+        if is_valid_identifier(token) {
+            let value = lookup_binding(bindings, token)?
+            return .Ok(EvalStep { value: value, next_index: cursor })
+        }
+        return .Err(.SyntaxError)
+    }
+
+    if cursor >= tokens.len() || tokens[cursor] == ")" {
+        return .Err(.SyntaxError)
+    }
+    let head = tokens[cursor]
+    cursor += 1
+
+    if head == "let" {
+        if cursor >= tokens.len() || !is_valid_identifier(tokens[cursor]) {
+            return .Err(.SyntaxError)
+        }
+        let name = tokens[cursor]
+        cursor += 1
+        let value_step = evaluate_form(tokens, cursor, bindings)?
+        let mut extended = bindings.clone()
+        extended.push(Binding { name: name, value: value_step.value })
+        let body_step = evaluate_form(tokens, value_step.next_index, &extended)?
+        if body_step.next_index >= tokens.len() || tokens[body_step.next_index] != ")" {
+            return .Err(.SyntaxError)
+        }
+        return finite_step(body_step.value, body_step.next_index + 1)
+    }
+
+    if head == "call" {
+        if cursor >= tokens.len() || !is_valid_identifier(tokens[cursor]) {
+            return .Err(.SyntaxError)
+        }
+        let function_name = tokens[cursor]
+        cursor += 1
+        let mut arguments: list<float> = []
+        while cursor < tokens.len() && tokens[cursor] != ")" {
+            let argument_step = evaluate_form(tokens, cursor, bindings)?
+            arguments.push(argument_step.value)
+            cursor = argument_step.next_index
+        }
+        if cursor >= tokens.len() || tokens[cursor] != ")" {
+            return .Err(.SyntaxError)
+        }
+        cursor += 1
+
+        return match function_name {
+            "abs" => if arguments.len() != 1 { .Err(.ArityMismatch) } else { finite_step(math.abs(arguments[0]), cursor) },
+            "min" => if arguments.len() != 2 { .Err(.ArityMismatch) } else { finite_step(math.min(arguments[0], arguments[1]), cursor) },
+            "max" => if arguments.len() != 2 { .Err(.ArityMismatch) } else { finite_step(math.max(arguments[0], arguments[1]), cursor) },
+            "pow" => if arguments.len() != 2 { .Err(.ArityMismatch) } else { finite_step(math.pow(arguments[0], arguments[1]), cursor) },
+            "clamp" => if arguments.len() != 3 {
+                .Err(.ArityMismatch)
+            } else {
+                finite_step(math.min(math.max(arguments[0], arguments[1]), arguments[2]), cursor)
+            },
+            _ => .Err(.UnknownFunction),
+        }
+    }
+
+    if head != "neg" && head != "+" && head != "-" && head != "*" && head != "/" {
+        return .Err(.SyntaxError)
+    }
+
+    let mut operands: list<float> = []
+    while cursor < tokens.len() && tokens[cursor] != ")" {
+        let operand_step = evaluate_form(tokens, cursor, bindings)?
+        operands.push(operand_step.value)
+        cursor = operand_step.next_index
+    }
+    if cursor >= tokens.len() || tokens[cursor] != ")" {
+        return .Err(.SyntaxError)
+    }
+    cursor += 1
+
+    if head == "neg" {
+        if operands.len() != 1 { return .Err(.ArityMismatch) }
+        return finite_step(-operands[0], cursor)
+    }
+    if operands.len() != 2 {
+        return .Err(.ArityMismatch)
+    }
+    match head {
+        "+" => finite_step(operands[0] + operands[1], cursor),
+        "-" => finite_step(operands[0] - operands[1], cursor),
+        "*" => finite_step(operands[0] * operands[1], cursor),
+        "/" => if operands[1] == 0.0 { .Err(.DivisionByZero) } else { finite_step(operands[0] / operands[1], cursor) },
+        _ => .Err(.SyntaxError),
+    }
+}
+
+fn evaluate_line(line: string) -> string {
+    let tokens = tokenize(line)
+    if tokens.len() == 0 {
+        return "error syntax_error"
+    }
+    let empty: list<Binding> = []
+    match evaluate_form(&tokens, 0, &empty) {
+        .Err(error) => "error ${error_tag(error)}",
+        .Ok(step) => if step.next_index != tokens.len() {
+            "error syntax_error"
+        } else {
+            let normalized = if step.value == 0.0 { 0.0 } else { step.value }
+            "ok ${format_fixed(normalized, 6)}"
+        },
+    }
+}

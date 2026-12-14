@@ -1,0 +1,15 @@
+import { sievePrimes } from "./code"
+
+export function run(args: Array<string>): int uses io {
+  let limit = 1000000
+  if (args.length > 1) {
+    match Int.parse(args[1]) {
+      Some(v) => { limit = v }
+      None => {}
+    }
+  }
+
+  const res = sievePrimes(limit)
+  print(`${res.count} ${res.lastPrime} ${res.sum}`)
+  return 0
+}

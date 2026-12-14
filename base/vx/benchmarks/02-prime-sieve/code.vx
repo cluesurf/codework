@@ -1,0 +1,45 @@
+// Authored from upstream Vx documentation awaiting maintainer execution verification.
+// Sieve of Eratosthenes operating on host DRAM dense byte buffers.
+
+struct SieveSummary {
+  count: i64,
+  last_prime: i64,
+  sum: i64,
+}
+
+fn prime_sieve(limit: i64) -> SieveSummary {
+  if limit < 2 {
+    return SieveSummary { count: 0, last_prime: 0, sum: 0 };
+  }
+
+  let mut is_prime = Buffer<u8, Memory::CPU_DRAM>::fill((limit + 1) as usize, 1);
+  is_prime[0] = 0;
+  is_prime[1] = 0;
+
+  let mut p: i64 = 2;
+  while p * p <= limit {
+    if is_prime[p as usize] != 0 {
+      let mut m: i64 = p * p;
+      while m <= limit {
+        is_prime[m as usize] = 0;
+        m = m + p;
+      }
+    }
+    p = p + 1;
+  }
+
+  let mut count: i64 = 0;
+  let mut last_prime: i64 = 0;
+  let mut sum: i64 = 0;
+  let mut n: i64 = 2;
+  while n <= limit {
+    if is_prime[n as usize] != 0 {
+      count = count + 1;
+      last_prime = n;
+      sum = sum + n;
+    }
+    n = n + 1;
+  }
+
+  return SieveSummary { count, last_prime, sum };
+}

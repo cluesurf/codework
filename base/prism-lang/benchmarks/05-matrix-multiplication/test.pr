@@ -1,0 +1,35 @@
+-- CLI harness for 05-matrix-multiplication in Prism.
+import Os
+import Fs
+import Array
+import String
+import Format
+import Code
+
+fn load_floats(tokens : Array(String), start : Int, count : Int, idx : Int, dest : Array(Float)) : Unit =
+  if idx >= count then ()
+  else
+    Array.set(dest, idx, parse_float_or(Array.get(tokens, start + idx), 0.0))
+    load_floats(tokens, start, count, idx + 1, dest)
+
+fn main() =
+  let cli_args = Os.args()
+  if Array.length(cli_args) < 2 then
+    println("Usage: program <input_file>")
+    Os.exit(1)
+  else
+    let text = String.trim(Fs.read_to_string(Array.get(cli_args, 1)))
+    let tokens = String.split_whitespace(text)
+    let size = parse_int_or(Array.get(tokens, 0), 1)
+    let count = size * size
+    let matrix_a = Array.replicate(count, 0.0)
+    let matrix_b = Array.replicate(count, 0.0)
+    load_floats(tokens, 1, count, 0, matrix_a)
+    load_floats(tokens, 1 + count, count, 0, matrix_b)
+
+    match Code.multiply_matrices(size, matrix_a, matrix_b) of
+      MatrixResult(n, trace, sum, c0, cmid, clast) =>
+        println("size {n}")
+        println("trace {Format.fixed(trace, 6)}")
+        println("sum {Format.fixed(sum, 6)}")
+        println("corners {Format.fixed(c0, 6)} {Format.fixed(cmid, 6)} {Format.fixed(clast, 6)}")

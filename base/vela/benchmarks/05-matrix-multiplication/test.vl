@@ -1,0 +1,40 @@
+import importlib.machinery
+import importlib.util
+import os
+import sys
+
+
+def load_solution():
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "code.vl")
+    loader = importlib.machinery.SourceFileLoader("benchmark_code", path)
+    spec = importlib.util.spec_from_loader("benchmark_code", loader)
+    module = importlib.util.module_from_spec(spec)
+    loader.exec_module(module)
+    return module
+
+
+def main() -> None:
+    if len(sys.argv) < 2:
+        sys.stderr.write("Usage: test.vl <input_file>\n")
+        sys.exit(1)
+
+    solution = load_solution()
+    with open(sys.argv[1], "r", encoding="utf-8") as handle:
+        tokens = handle.read().split()
+
+    size = int(tokens[0])
+    count = size * size
+    left = [float(x) for x in tokens[1 : 1 + count]]
+    right = [float(x) for x in tokens[1 + count : 1 + 2 * count]]
+
+    product = solution.multiply_matrices(size, left, right)
+    trace, total, c0, cm, cl = solution.summarize_matrix(size, product)
+
+    print("size", size)
+    print("trace %.6f" % trace)
+    print("sum %.6f" % total)
+    print("corners %.6f %.6f %.6f" % (c0, cm, cl))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,40 @@
+struct SieveResult {
+    count: int = 0
+    lastPrime: int = 0
+    sum: int = 0
+}
+
+fn sievePrimes(limit: int) -> SieveResult {
+    if limit < 2 {
+        return SieveResult{count: 0, lastPrime: 0, sum: 0}
+    }
+
+    var isPrime = List<bool>.filled(limit + 1, true)
+    isPrime[0] = false
+    isPrime[1] = false
+
+    var p = 2
+    while p * p <= limit {
+        if isPrime[p] {
+            var m = p * p
+            while m <= limit {
+                isPrime[m] = false
+                m += p
+            }
+        }
+        p += 1
+    }
+
+    var count = 0
+    var lastPrime = 0
+    var sum = 0
+    for i in 2..(limit + 1) {
+        if isPrime[i] {
+            count += 1
+            lastPrime = i
+            sum += i
+        }
+    }
+
+    return SieveResult{count: count, lastPrime: lastPrime, sum: sum}
+}

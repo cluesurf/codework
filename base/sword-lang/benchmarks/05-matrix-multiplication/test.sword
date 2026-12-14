@@ -1,0 +1,39 @@
+import "std/io"
+import "std/mem"
+import "std/os"
+import "std/fs"
+import "std/fmt"
+import "std/strings"
+import "./code"
+
+func main() !int {
+    mut alloc := mem.HeapAllocator()
+    args := os.Args()
+    if args.len < 2 {
+        return 1
+    }
+
+    text := try fs.ReadText(&alloc, args[1])
+    tokens := try strings.SplitWhitespace(&alloc, text)
+    n := try fmt.ParseI64(tokens[0])
+    count := int(n * n)
+
+    mut a := mem.Alloc[f64](&alloc, count) orelse return error.OutOfMemory
+    mut b := mem.Alloc[f64](&alloc, count) orelse return error.OutOfMemory
+    defer mem.Free(&alloc, a)
+    defer mem.Free(&alloc, b)
+
+    for i in 0..count {
+        a[i] = try fmt.ParseF64(tokens[1+i])
+    }
+    for j in 0..count {
+        b[j] = try fmt.ParseF64(tokens[1+count+j])
+    }
+
+    res := try code.MultiplyMatrices(&alloc, n, a, b)
+    try io.Printf("size {}\n", res.size)
+    try io.Printf("trace {.6}\n", res.trace)
+    try io.Printf("sum {.6}\n", res.sum)
+    try io.Printf("corners {.6} {.6} {.6}\n", res.c00, res.cmid, res.clast)
+    return 0
+}

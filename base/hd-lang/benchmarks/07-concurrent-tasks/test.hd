@@ -1,0 +1,37 @@
+use std.env.{args}
+use std.fs.{read_file}
+use std.http.{Http}
+use std.time.{Clock}
+use code.{JobOutcome, parse_jobs, run_jobs!}
+
+pub fn main() -> void $ Console + Env + Fs + Http + Clock:
+    argv := args()
+    if argv.len() < 4:
+        eprintln("Usage: concurrent-tasks <base_url> <jobs_file> <concurrency>")
+        return
+
+    base_url := argv[1]
+    jobs_text := read_file(argv[2]).expect("read jobs file")
+    concurrency := argv[3].parse_i64().unwrap_or(1)
+
+    jobs := parse_jobs(&jobs_text)
+    results := run_jobs!(&base_url, &jobs, concurrency)
+
+    mut ok_count: i64 = 0
+    mut fail_count: i64 = 0
+    mut checksum: i64 = 0
+
+    for res in &results:
+        match &res.outcome:
+            JobOutcome::Ok(val) =>
+                println("${res.id} ok $val")
+                ok_count += 1
+                checksum += *val
+            JobOutcome::HttpError(code) =>
+                println("${res.id} http_error $code")
+                fail_count += 1
+            JobOutcome::Timeout =>
+                println("${res.id} timeout")
+                fail_count += 1
+
+    println("completed $ok_count failed $fail_count checksum $checksum")

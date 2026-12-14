@@ -1,0 +1,22 @@
+use std.env.{args}
+use std.fs.{read_bytes, write_bytes}
+use std.fmt.{format_f64}
+use code.{process_ppm_bytes}
+
+pub fn main() -> void $ Console + Env + Fs:
+    argv := args()
+    if argv.len() < 5:
+        eprintln("Usage: image-processing <input_ppm> <output_pgm> <out_w> <out_h> [workers]")
+        return
+
+    input_path := argv[1]
+    output_path := argv[2]
+    out_w := argv[3].parse_i64().expect("out_w")
+    out_h := argv[4].parse_i64().expect("out_h")
+    workers := if argv.len() > 5: argv[5].parse_i64().unwrap_or(1) else: 1
+
+    bytes := read_bytes(input_path).expect("read PPM input")
+    stats := process_ppm_bytes(&bytes, out_w, out_h, workers)
+    write_bytes(output_path, &stats.pgm_bytes).expect("write PGM output")
+
+    println("dimensions ${stats.width}x${stats.height} min ${stats.min_u8} max ${stats.max_u8} mean ${format_f64(stats.mean, 4)} sum ${stats.sum}")

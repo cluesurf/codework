@@ -1,0 +1,288 @@
+// 06-expression-evaluator in Nirdosha
+
+enum EvalError {
+    SyntaxError,
+    UnboundVariable,
+    UnknownFunction,
+    ArityMismatch,
+    DivisionByZero,
+}
+
+struct Binding {
+    name: str,
+    value: f64,
+}
+
+struct EvalStep {
+    value: f64,
+    next_index: i64,
+}
+
+fn error_tag(error: EvalError) -> str effect(pure) {
+    match error {
+        SyntaxError() => return "syntax_error",
+        UnboundVariable() => return "unbound_variable",
+        UnknownFunction() => return "unknown_function",
+        ArityMismatch() => return "arity_mismatch",
+        DivisionByZero() => return "division_by_zero",
+    }
+}
+
+fn is_digit(code: u8) -> bool effect(pure) {
+    return code >= 48 && code <= 57
+}
+
+fn is_ident_start(code: u8) -> bool effect(pure) {
+    return (code >= 65 && code <= 90) || (code >= 97 && code <= 122) || code == 95
+}
+
+fn is_valid_identifier(token: str) -> bool effect(pure) {
+    let bytes: Vec(u8) = str_bytes(token)
+    if vec_len(bytes) == 0 || !is_ident_start(bytes[0]) {
+        return false
+    }
+    let mut index: i64 = 1
+    while index < vec_len(bytes) {
+        let code: u8 = bytes[index]
+        if !is_ident_start(code) && !is_digit(code) {
+            return false
+        }
+        index = index + 1
+    }
+    return true
+}
+
+fn is_valid_number(token: str) -> bool effect(pure) {
+    let bytes: Vec(u8) = str_bytes(token)
+    let length: i64 = vec_len(bytes)
+    if length == 0 {
+        return false
+    }
+    let mut index: i64 = 0
+    if bytes[0] == 45 {
+        index = 1
+        if index >= length {
+            return false
+        }
+    }
+    let mut seen_digit: bool = false
+    let mut seen_dot: bool = false
+    while index < length {
+        let code: u8 = bytes[index]
+        if is_digit(code) {
+            seen_digit = true
+        } else if code == 46 && !seen_dot && seen_digit {
+            seen_dot = true
+            if index + 1 >= length || !is_digit(bytes[index + 1]) {
+                return false
+            }
+        } else {
+            return false
+        }
+        index = index + 1
+    }
+    return seen_digit
+}
+
+fn tokenize(line: str) -> Vec(str) effect(pure) {
+    let mut tokens: Vec(str) = vec_new()
+    let bytes: Vec(u8) = str_bytes(line)
+    let mut buffer: Vec(u8) = vec_new()
+    let mut index: i64 = 0
+    while index < vec_len(bytes) {
+        let code: u8 = bytes[index]
+        if code == 40 || code == 41 {
+            if vec_len(buffer) > 0 {
+                vec_push(tokens, bytes_to_str(buffer))
+                buffer = vec_new()
+            }
+            if code == 40 {
+                vec_push(tokens, "(")
+            } else {
+                vec_push(tokens, ")")
+            }
+        } else if code == 32 || code == 9 || code == 10 || code == 13 {
+            if vec_len(buffer) > 0 {
+                vec_push(tokens, bytes_to_str(buffer))
+                buffer = vec_new()
+            }
+        } else {
+            vec_push(buffer, code)
+        }
+        index = index + 1
+    }
+    if vec_len(buffer) > 0 {
+        vec_push(tokens, bytes_to_str(buffer))
+    }
+    return tokens
+}
+
+fn lookup_binding(bindings: Vec(Binding), name: str) -> Result(f64, EvalError) effect(pure) {
+    let mut index: i64 = vec_len(bindings) - 1
+    while index >= 0 {
+        if bindings[index].name == name {
+            return Ok(bindings[index].value)
+        }
+        index = index - 1
+    }
+    return Err(UnboundVariable())
+}
+
+fn finite_step(value: f64, next_index: i64) -> Result(EvalStep, EvalError) effect(pure) {
+    if !is_finite(value) {
+        return Err(DivisionByZero())
+    }
+    return Ok(EvalStep(value, next_index))
+}
+
+fn evaluate_form(tokens: Vec(str), start_index: i64, bindings: Vec(Binding)) -> Result(EvalStep, EvalError) effect(pure) {
+    if start_index >= vec_len(tokens) {
+        return Err(SyntaxError())
+    }
+    let token: str = tokens[start_index]
+    let mut cursor: i64 = start_index + 1
+
+    if token == ")" {
+        return Err(SyntaxError())
+    }
+    if token != "(" {
+        if is_valid_number(token) {
+            return finite_step(parse_f64(token), cursor)
+        }
+        if is_valid_identifier(token) {
+            match lookup_binding(bindings, token) {
+                Ok(value) => return Ok(EvalStep(value, cursor)),
+                Err(error) => return Err(error),
+            }
+        }
+        return Err(SyntaxError())
+    }
+
+    if cursor >= vec_len(tokens) || tokens[cursor] == ")" {
+        return Err(SyntaxError())
+    }
+    let head: str = tokens[cursor]
+    cursor = cursor + 1
+
+    if head == "let" {
+        if cursor >= vec_len(tokens) || !is_valid_identifier(tokens[cursor]) {
+            return Err(SyntaxError())
+        }
+        let name: str = tokens[cursor]
+        cursor = cursor + 1
+        match evaluate_form(tokens, cursor, bindings) {
+            Err(error) => return Err(error),
+            Ok(bound_step) => {
+                let mut extended: Vec(Binding) = vec_clone(bindings)
+                vec_push(extended, Binding(name, bound_step.value))
+                match evaluate_form(tokens, bound_step.next_index, extended) {
+                    Err(error) => return Err(error),
+                    Ok(body_step) => {
+                        if body_step.next_index >= vec_len(tokens) || tokens[body_step.next_index] != ")" {
+                            return Err(SyntaxError())
+                        }
+                        return finite_step(body_step.value, body_step.next_index + 1)
+                    },
+                }
+            },
+        }
+    }
+
+    if head == "call" {
+        if cursor >= vec_len(tokens) || !is_valid_identifier(tokens[cursor]) {
+            return Err(SyntaxError())
+        }
+        let fn_name: str = tokens[cursor]
+        cursor = cursor + 1
+        let mut arguments: Vec(f64) = vec_new()
+        while cursor < vec_len(tokens) && tokens[cursor] != ")" {
+            match evaluate_form(tokens, cursor, bindings) {
+                Err(error) => return Err(error),
+                Ok(arg_step) => {
+                    vec_push(arguments, arg_step.value)
+                    cursor = arg_step.next_index
+                },
+            }
+        }
+        if cursor >= vec_len(tokens) || tokens[cursor] != ")" {
+            return Err(SyntaxError())
+        }
+        cursor = cursor + 1
+
+        if fn_name == "abs" {
+            if vec_len(arguments) != 1 { return Err(ArityMismatch()) }
+            return finite_step(abs_f64(arguments[0]), cursor)
+        }
+        if fn_name == "min" {
+            if vec_len(arguments) != 2 { return Err(ArityMismatch()) }
+            let chosen: f64 = if arguments[0] < arguments[1] { arguments[0] } else { arguments[1] }
+            return finite_step(chosen, cursor)
+        }
+        if fn_name == "max" {
+            if vec_len(arguments) != 2 { return Err(ArityMismatch()) }
+            let chosen: f64 = if arguments[0] > arguments[1] { arguments[0] } else { arguments[1] }
+            return finite_step(chosen, cursor)
+        }
+        if fn_name == "pow" {
+            if vec_len(arguments) != 2 { return Err(ArityMismatch()) }
+            return finite_step(pow_f64(arguments[0], arguments[1]), cursor)
+        }
+        if fn_name == "clamp" {
+            if vec_len(arguments) != 3 { return Err(ArityMismatch()) }
+            let raised: f64 = if arguments[0] > arguments[1] { arguments[0] } else { arguments[1] }
+            let clamped: f64 = if raised < arguments[2] { raised } else { arguments[2] }
+            return finite_step(clamped, cursor)
+        }
+        return Err(UnknownFunction())
+    }
+
+    if head != "neg" && head != "+" && head != "-" && head != "*" && head != "/" {
+        return Err(SyntaxError())
+    }
+
+    let mut operands: Vec(f64) = vec_new()
+    while cursor < vec_len(tokens) && tokens[cursor] != ")" {
+        match evaluate_form(tokens, cursor, bindings) {
+            Err(error) => return Err(error),
+            Ok(op_step) => {
+                vec_push(operands, op_step.value)
+                cursor = op_step.next_index
+            },
+        }
+    }
+    if cursor >= vec_len(tokens) || tokens[cursor] != ")" {
+        return Err(SyntaxError())
+    }
+    cursor = cursor + 1
+
+    if head == "neg" {
+        if vec_len(operands) != 1 { return Err(ArityMismatch()) }
+        return finite_step(-operands[0], cursor)
+    }
+    if vec_len(operands) != 2 {
+        return Err(ArityMismatch())
+    }
+    if head == "+" { return finite_step(operands[0] + operands[1], cursor) }
+    if head == "-" { return finite_step(operands[0] - operands[1], cursor) }
+    if head == "*" { return finite_step(operands[0] * operands[1], cursor) }
+    if operands[1] == 0.0 { return Err(DivisionByZero()) }
+    return finite_step(operands[0] / operands[1], cursor)
+}
+
+fn evaluate_line(line: str) -> str effect(pure) {
+    let tokens: Vec(str) = tokenize(line)
+    if vec_len(tokens) == 0 {
+        return "error syntax_error"
+    }
+    let empty: Vec(Binding) = vec_new()
+    match evaluate_form(tokens, 0, empty) {
+        Err(error) => return format_str("error {}", error_tag(error)),
+        Ok(step) => {
+            if step.next_index != vec_len(tokens) {
+                return "error syntax_error"
+            }
+            let normalized: f64 = if step.value == 0.0 { 0.0 } else { step.value }
+            return format_str("ok {}", format_fixed(normalized, 6))
+        },
+    }
+}

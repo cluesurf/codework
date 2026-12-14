@@ -1,0 +1,23 @@
+import "./code.jpp";
+budget {calls: 0, cost: 0.0, depth: 2000000};
+
+let argv = env_args();
+let text = read_text(argv[1]);
+let tokens = split_whitespace(text);
+let n = parse_int(tokens[0]);
+let count = n * n;
+
+let a = map(range(0, count), fn(i) { parse_float(tokens[1 + i]) });
+let b = map(range(0, count), fn(j) { parse_float(tokens[1 + count + j]) });
+let res = multiply_matrices(n, a, b);
+
+println(format("size {0}", [res.size]));
+println(format("trace {0}", [format_fixed(res.trace, 6)]));
+println(format("sum {0}", [format_fixed(res.sum, 6)]));
+println(format("corners {0} {1} {2}", [
+    format_fixed(res.c00, 6),
+    format_fixed(res.cmid, 6),
+    format_fixed(res.clast, 6)
+]));
+
+res

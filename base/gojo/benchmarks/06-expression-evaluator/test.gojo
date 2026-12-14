@@ -1,0 +1,22 @@
+use std/os
+
+fn main() {
+    let args = os.args()
+    if args.len() < 2 {
+        eprintln("Usage: test.gojo <input_file>")
+        os.exit(1)
+    }
+
+    let text = os.readText(args[1]) catch e {
+        eprintln("read error:", e)
+        os.exit(1)
+    }
+
+    for raw in text.lines() {
+        let trimmed = raw.trim()
+        if trimmed.len() == 0 || trimmed.startsWith("#") {
+            continue
+        }
+        println(evaluateLine(trimmed))
+    }
+}

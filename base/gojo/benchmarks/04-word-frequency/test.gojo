@@ -1,0 +1,25 @@
+use std/{os, strconv}
+
+fn main() {
+    let args = os.args()
+    if args.len() < 2 {
+        eprintln("Usage: test.gojo <input_file> [top_n]")
+        os.exit(1)
+    }
+
+    var topN = 10
+    if args.len() > 2 {
+        topN = strconv.parseInt(args[2]) catch _ { 10 }
+    }
+
+    let raw = os.readBytes(args[1]) catch e {
+        eprintln("read error:", e)
+        os.exit(1)
+    }
+
+    let report = countWords(raw, topN)
+    for entry in report.top {
+        println("${entry.word} ${entry.count}")
+    }
+    println("total ${report.totalWords} unique ${report.uniqueWords}")
+}

@@ -1,0 +1,150 @@
+// Authored from upstream Entropia documentation awaiting maintainer execution verification.
+// Bounded-concurrency HTTP job runner using WinHTTP and Win32 worker threads.
+
+use_c "stdlib/win32/winhttp.h";
+use_c "stdlib/win32/synchapi.h";
+
+struct JobEntry {
+    id: char[64],
+    timeout_ms: u32,
+    status: int, // 0=ok, 1=http_error, 2=timeout
+    detail: i64,
+}
+
+struct WorkerContext {
+    host: char*,
+    port: u16,
+    jobs: JobEntry*,
+    job_count: u64,
+    next_index: i64*,
+}
+
+fn parse_body_i64(buf: u8*, len: u32) -> i64 {
+    var i: u32 = 0;
+    while i < len && (buf[i] == 32 || buf[i] == 9 || buf[i] == 10 || buf[i] == 13) { i = i + 1; }
+    var sign: i64 = 1;
+    if i < len && buf[i] == 45 { sign = -1; i = i + 1; }
+    var val: i64 = 0;
+    while i < len && buf[i] >= 48 && buf[i] <= 57 {
+        val = val * 10 + (i64)(buf[i] - 48);
+        i = i + 1;
+    }
+    ret sign * val;
+}
+
+fn run_single_job(host: char*, port: u16, job: JobEntry*) -> void {
+    var session: void* = (void*)WinHttp.WinHttpOpen(
+        "entropia-bench", WINHTTP_ACCESS_TYPE_NO_PROXY, (void*)0, (void*)0, 0);
+    if (u64)session == 0 {
+        job.status = 2;
+        job.detail = 0;
+        ret;
+    }
+    WinHttp.WinHttpSetTimeouts(
+        session, (int)job.timeout_ms, (int)job.timeout_ms, (int)job.timeout_ms, (int)job.timeout_ms);
+
+    var conn: void* = (void*)WinHttp.WinHttpConnect(session, host, port, 0);
+    var path: char* = str.format("/job/{s}", (char*)job.id);
+    var req: void* = (void*)WinHttp.WinHttpOpenRequest(
+        conn, "GET", path, (void*)0, (void*)0, (void*)0, 0);
+
+    var sent: int = WinHttp.WinHttpSendRequest(req, (void*)0, 0, (void*)0, 0, 0, 0);
+    var received: int = 0;
+    if sent != 0 {
+        received = WinHttp.WinHttpReceiveResponse(req, (void*)0);
+    }
+
+    if sent == 0 || received == 0 {
+        job.status = 2;
+        job.detail = 0;
+    } else {
+        var status_code: u32 = 0;
+        var status_size: u32 = 4;
+        WinHttp.WinHttpQueryHeaders(
+            req, WINHTTP_QUERY_STATUS_CODE | WINHTTP_QUERY_FLAG_NUMBER,
+            (void*)0, (void*)&status_code, &status_size, (void*)0);
+
+        if status_code != 200 {
+            job.status = 1;
+            job.detail = (i64)status_code;
+        } else {
+            var body: u8[128];
+            var read_bytes: u32 = 0;
+            WinHttp.WinHttpReadData(req, (void*)body, 127, &read_bytes);
+            job.status = 0;
+            job.detail = parse_body_i64((u8*)body, read_bytes);
+        }
+    }
+
+    if (u64)req != 0 { WinHttp.WinHttpCloseHandle(req); }
+    if (u64)conn != 0 { WinHttp.WinHttpCloseHandle(conn); }
+    WinHttp.WinHttpCloseHandle(session);
+    ret;
+}
+
+fn worker_entry(param: void*) -> u32 {
+    var ctx: WorkerContext* = (WorkerContext*)param;
+    while 1 != 0 {
+        var idx: i64 = Kernel32.InterlockedIncrement64(ctx.next_index) - 1;
+        if (u64)idx >= ctx.job_count {
+            break;
+        }
+        run_single_job(ctx.host, ctx.port, &ctx.jobs[idx]);
+    }
+    ret 0;
+}
+
+fn compare_job_ids(a: char*, b: char*) -> int {
+    var i: u64 = 0;
+    while a[i] != (char)0 && b[i] != (char)0 {
+        if (u8)a[i] < (u8)b[i] { ret -1; }
+        if (u8)a[i] > (u8)b[i] { ret 1; }
+        i = i + 1;
+    }
+    if (u8)a[i] < (u8)b[i] { ret -1; }
+    if (u8)a[i] > (u8)b[i] { ret 1; }
+    ret 0;
+}
+
+fn run_jobs(host: char*, port: u16, jobs: JobEntry*, job_count: u64, concurrency: u64) -> void {
+    if job_count == 0 { ret; }
+    var worker_count: u64 = concurrency;
+    if worker_count > job_count { worker_count = job_count; }
+    if worker_count > 64 { worker_count = 64; }
+
+    var next_index: i64 = 0;
+    var ctx: WorkerContext;
+    ctx.host = host;
+    ctx.port = port;
+    ctx.jobs = jobs;
+    ctx.job_count = job_count;
+    ctx.next_index = &next_index;
+
+    var threads: void*[64];
+    var i: u64 = 0;
+    while i < worker_count {
+        threads[i] = (void*)Kernel32.CreateThread(
+            (void*)0, 0, (void*)worker_entry, (void*)&ctx, 0, (u32*)0);
+        i = i + 1;
+    }
+    Kernel32.WaitForMultipleObjects((u32)worker_count, (void**)threads, 1, 0xFFFFFFFF);
+    i = 0;
+    while i < worker_count {
+        Kernel32.CloseHandle(threads[i]);
+        i = i + 1;
+    }
+
+    // Insertion sort jobs by id ASCII ascending.
+    var s: u64 = 1;
+    while s < job_count {
+        var key: JobEntry = jobs[s];
+        var j: u64 = s;
+        while j > 0 && compare_job_ids((char*)jobs[j - 1].id, (char*)key.id) > 0 {
+            jobs[j] = jobs[j - 1];
+            j = j - 1;
+        }
+        jobs[j] = key;
+        s = s + 1;
+    }
+    ret;
+}

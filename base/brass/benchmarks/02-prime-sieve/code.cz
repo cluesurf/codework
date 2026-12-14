@@ -1,0 +1,45 @@
+type SieveResult = {
+    count: int64
+    last_prime: int64
+    sum: int64
+}
+
+fun sieve_primes(limit: int64) -> SieveResult {
+    if limit < 2 {
+        return SieveResult { count: 0, last_prime: 0, sum: 0 }
+    }
+
+    let is_prime = []
+    let i: int64 = 0
+    while i <= limit {
+        is_prime.push(i >= 2)
+        i += 1
+    }
+
+    let p: int64 = 2
+    while p * p <= limit {
+        if is_prime[p] {
+            let m = p * p
+            while m <= limit {
+                is_prime[m] = false
+                m += p
+            }
+        }
+        p += 1
+    }
+
+    let count: int64 = 0
+    let last_prime: int64 = 0
+    let sum: int64 = 0
+    let k: int64 = 2
+    while k <= limit {
+        if is_prime[k] {
+            count += 1
+            last_prime = k
+            sum += k
+        }
+        k += 1
+    }
+
+    return SieveResult { count, last_prime, sum }
+}

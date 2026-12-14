@@ -1,0 +1,114 @@
+struct WordEntry
+{
+    string $word;
+    int64 $count;
+}
+
+struct FrequencySummary
+{
+    array<WordEntry> $entries;
+    int64 $total_words;
+    int64 $unique_words;
+}
+
+function is_ascii_letter(uint8 $byte) : bool
+{
+    return ($byte >= 65 && $byte <= 90) || ($byte >= 97 && $byte <= 122);
+}
+
+function to_ascii_lower(uint8 $byte) : uint8
+{
+    if ($byte >= 65 && $byte <= 90) {
+        return ($byte + 32) as uint8;
+    }
+    return $byte;
+}
+
+function entry_precedes(const WordEntry& $left, const WordEntry& $right) : bool
+{
+    if ($left->count != $right->count) {
+        return $left->count > $right->count;
+    }
+    return $left->word < $right->word;
+}
+
+function sort_word_entries(array<WordEntry> $entries) : array<WordEntry>
+{
+    int64 $length = $entries->len();
+    if ($length <= 1) {
+        return $entries;
+    }
+
+    int64 $middle = $length / 2;
+    array<WordEntry> $left = sort_word_entries($entries->slice(0, $middle));
+    array<WordEntry> $right = sort_word_entries($entries->slice($middle, $length));
+
+    array<WordEntry> $merged = [];
+    int64 $left_index = 0;
+    int64 $right_index = 0;
+
+    while ($left_index < $left->len() && $right_index < $right->len()) {
+        if (entry_precedes($left[$left_index], $right[$right_index])) {
+            $merged->push($left[$left_index]);
+            $left_index += 1;
+        } else {
+            $merged->push($right[$right_index]);
+            $right_index += 1;
+        }
+    }
+    while ($left_index < $left->len()) {
+        $merged->push($left[$left_index]);
+        $left_index += 1;
+    }
+    while ($right_index < $right->len()) {
+        $merged->push($right[$right_index]);
+        $right_index += 1;
+    }
+
+    return $merged;
+}
+
+function count_word_frequencies(const array<uint8>& $bytes, int64 $top_count) : FrequencySummary
+{
+    map<string, int64> $counts = [];
+    array<uint8> $buffer = [];
+    int64 $total_words = 0;
+
+    for (int64 $index = 0; $index < $bytes->len(); $index += 1) {
+        uint8 $byte = $bytes[$index];
+        if (is_ascii_letter($byte)) {
+            $buffer->push(to_ascii_lower($byte));
+        } else if ($buffer->len() > 0) {
+            string $word = string_from_bytes($buffer);
+            int64 $current = $counts->get_or($word, 0);
+            $counts[$word] = $current + 1;
+            $total_words += 1;
+            $buffer->clear();
+        }
+    }
+
+    if ($buffer->len() > 0) {
+        string $word = string_from_bytes($buffer);
+        int64 $current = $counts->get_or($word, 0);
+        $counts[$word] = $current + 1;
+        $total_words += 1;
+    }
+
+    array<WordEntry> $entries = [];
+    array<string> $keys = $counts->keys();
+    for (int64 $index = 0; $index < $keys->len(); $index += 1) {
+        string $key = $keys[$index];
+        $entries->push(WordEntry($key, $counts[$key]));
+    }
+
+    array<WordEntry> $sorted = sort_word_entries($entries);
+    int64 $limit = $top_count;
+    if ($limit > $sorted->len()) {
+        $limit = $sorted->len();
+    }
+    if ($limit < 0) {
+        $limit = 0;
+    }
+
+    return FrequencySummary($sorted->slice(0, $limit), $total_words, $sorted->len());
+}

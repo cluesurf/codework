@@ -1,0 +1,66 @@
+use Whim\Dict;
+use Whim\Str;
+use Whim\Vec;
+
+/** Counts ASCII words case-insensitively and returns (top_entries, total_words, unique_words). */
+function count_words(string $content, int $top_n): (vec<(string, int)>, int, int) {
+  $counts = dict[];
+  $total_words = 0;
+  $current = '';
+  $len = length!($content);
+  $i = 0;
+
+  while ($i < $len) {
+    $byte = Str\byte_at($content, $i);
+    if ($byte >= 65 && $byte <= 90) {
+      $current = $current . Str\from_byte($byte + 32);
+    } else if ($byte >= 97 && $byte <= 122) {
+      $current = $current . Str\from_byte($byte);
+    } else {
+      if ($current != '') {
+        $prev = Dict\get($counts, $current) ?? 0;
+        $counts[$current] = $prev + 1;
+        $total_words++;
+        $current = '';
+      }
+    }
+    $i++;
+  }
+
+  if ($current != '') {
+    $prev = Dict\get($counts, $current) ?? 0;
+    $counts[$current] = $prev + 1;
+    $total_words++;
+  }
+
+  $entries = vec[];
+  foreach ($counts as $word => $count) {
+    $entries[] = ($word, $count);
+  }
+
+  $sorted = Vec\sort_by::<(string, int)>($entries, function ((string, int) $a, (string, int) $b): int {
+    ($wa, $ca) = $a;
+    ($wb, $cb) = $b;
+    if ($ca != $cb) {
+      return $cb > $ca ? 1 : -1;
+    }
+    return Str\compare($wa, $wb);
+  });
+
+  $limit = $top_n;
+  if ($limit < 0) {
+    $limit = 0;
+  }
+  if ($limit > length!($sorted)) {
+    $limit = length!($sorted);
+  }
+
+  $top = vec[];
+  $k = 0;
+  while ($k < $limit) {
+    $top[] = $sorted[$k];
+    $k++;
+  }
+
+  return ($top, $total_words, length!($sorted));
+}

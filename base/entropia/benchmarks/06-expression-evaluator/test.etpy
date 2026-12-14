@@ -1,0 +1,56 @@
+// BOF harness for 06-expression-evaluator in Entropia.
+use bof;
+use_c "stdlib/win32/fileapi.h";
+use_c "stdlib/win32/memoryapi.h";
+use code;
+
+fn go(args: char*, len: int) -> void {
+    var parser: datap;
+    BeaconDataParse(&parser, args, len);
+    var path: char* = BeaconDataExtract(&parser, 0);
+
+    var handle: void* = (void*)Kernel32.CreateFileA(
+        path, GENERIC_READ, FILE_SHARE_READ, (void*)0, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, (void*)0);
+    if (u64)handle == 0xFFFFFFFFFFFFFFFF { ret; }
+
+    var file_size: u32 = Kernel32.GetFileSize(handle, (u32*)0);
+    var raw: u8* = (u8*)Kernel32.VirtualAlloc(
+        (void*)0, (u64)file_size + 1, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
+    var read_len: u32 = 0;
+    Kernel32.ReadFile(handle, (void*)raw, file_size, &read_len, (void*)0);
+    Kernel32.CloseHandle(handle);
+
+    var line_start: u64 = 0;
+    var i: u64 = 0;
+    while i <= (u64)read_len {
+        if i == (u64)read_len || raw[i] == 10 {
+            var s: u64 = line_start;
+            var e: u64 = i;
+            line_start = i + 1;
+            while s < e && (raw[s] == 32 || raw[s] == 9 || raw[s] == 13) { s = s + 1; }
+            while e > s && (raw[e - 1] == 32 || raw[e - 1] == 9 || raw[e - 1] == 13) { e = e - 1; }
+            if s < e && raw[s] != 35 {
+                var res: EvalResult = evaluate_line((u8*)((u64)raw + s), e - s);
+                if res.status == 0 {
+                    var normalized: f64 = res.value;
+                    if abs_f64(normalized) < 1e-12 { normalized = 0.0; }
+                    BeaconPrintf(CALLBACK_OUTPUT, str.format("ok {f:.6}\n", normalized));
+                } else if res.status == 1 {
+                    BeaconPrintf(CALLBACK_OUTPUT, "error syntax_error\n");
+                } else if res.status == 2 {
+                    BeaconPrintf(CALLBACK_OUTPUT, "error unbound_variable\n");
+                } else if res.status == 3 {
+                    BeaconPrintf(CALLBACK_OUTPUT, "error unknown_function\n");
+                } else if res.status == 4 {
+                    BeaconPrintf(CALLBACK_OUTPUT, "error arity_mismatch\n");
+                } else {
+                    BeaconPrintf(CALLBACK_OUTPUT, "error division_by_zero\n");
+                }
+            }
+        }
+        i = i + 1;
+    }
+
+    Kernel32.VirtualFree((void*)raw, 0, MEM_RELEASE);
+    ret;
+}

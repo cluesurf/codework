@@ -1,0 +1,10 @@
+use "code.eco";
+
+array<string> $arguments = cli_args();
+int64 $limit = 1000000;
+if ($arguments->len() > 1) {
+    $limit = parse_int64($arguments[1]);
+}
+
+SieveResult $result = sieve_primes($limit);
+echo "{$result->count} {$result->last_prime} {$result->total_sum}";

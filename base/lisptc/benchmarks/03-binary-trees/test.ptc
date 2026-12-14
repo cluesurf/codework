@@ -1,0 +1,23 @@
+(import "./code.ptc")
+
+(let* ((argv (cli-args))
+       (max-depth (if (> (length argv) 0)
+                      (string->number (car argv))
+                      14))
+       (min-depth 4)
+       (effective-max (if (> (+ min-depth 2) max-depth)
+                          (+ min-depth 2)
+                          max-depth))
+       (stretch-depth (+ effective-max 1))
+       (stretch-check (check-tree (make-tree stretch-depth)))
+       (long-lived-tree (make-tree effective-max)))
+  (echo (format "stretch tree of depth ~a\t check: ~a" stretch-depth stretch-check))
+  (let ((depth min-depth))
+    (while (<= depth effective-max)
+      (let* ((iterations (pow2 (+ (- effective-max depth) min-depth)))
+             (total (run-depth-iterations depth iterations)))
+        (echo (format "~a\t trees of depth ~a\t check: ~a" iterations depth total)))
+      (setq depth (+ depth 2))))
+  (echo (format "long lived tree of depth ~a\t check: ~a"
+                effective-max
+                (check-tree long-lived-tree))))

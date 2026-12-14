@@ -1,0 +1,38 @@
+import Std.Platform.{Platform}
+import Std.Console.{Console}
+import Std.Process.{Process}
+import Code
+
+fn sweep_depths(depth: Int, effective_max: Int, min_depth: Int) {
+  console <- Console
+  if depth <= effective_max {
+    iterations = Code.pow2(effective_max - depth + min_depth, 1)
+    total = Code.run_depth_iterations(depth, iterations)
+    console.print_line("#{iterations}\t trees of depth #{depth}\t check: #{total}")
+    sweep_depths(depth + 2, effective_max, min_depth)
+  }
+}
+
+fn main() {
+  with Platform {
+    console <- Console
+    process <- Process
+    max_depth = process.args()
+      |> List.get(1)
+      |> Option.and_then(Int.parse)
+      |> Option.or(14)
+
+    min_depth = 4
+    effective_max = if min_depth + 2 > max_depth { min_depth + 2 } else { max_depth }
+    stretch_depth = effective_max + 1
+
+    stretch_check = Code.make_tree(stretch_depth) |> Code.check_tree
+    console.print_line("stretch tree of depth #{stretch_depth}\t check: #{stretch_check}")
+
+    long_lived_tree = Code.make_tree(effective_max)
+    sweep_depths(min_depth, effective_max, min_depth)
+
+    long_check = Code.check_tree(long_lived_tree)
+    console.print_line("long lived tree of depth #{effective_max}\t check: #{long_check}")
+  }
+}

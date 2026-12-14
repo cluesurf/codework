@@ -1,0 +1,192 @@
+import { Math } from "std/math"
+
+export type ProcessedImage = {
+  pgmBytes: Array<byte>,
+  width: int,
+  height: int,
+  minByte: int,
+  maxByte: int,
+  mean: float,
+  sum: int,
+}
+
+type P6Header = {
+  width: int,
+  height: int,
+  offset: int,
+}
+
+function clampInt(v: int, lo: int, hi: int): int {
+  if (v < lo) { return lo }
+  if (v > hi) { return hi }
+  return v
+}
+
+function parseP6Header(buf: Array<byte>): Result<P6Header, string> {
+  let i = 0
+  let tokens: Array<string> = []
+  while (tokens.length < 4 && i < buf.length) {
+    while (i < buf.length && (buf[i] == 32 || buf[i] == 9 || buf[i] == 10 || buf[i] == 13)) {
+      i = i + 1
+    }
+    if (i < buf.length && buf[i] == 35) {
+      while (i < buf.length && buf[i] != 10) {
+        i = i + 1
+      }
+      continue
+    }
+    const start = i
+    while (i < buf.length && buf[i] != 32 && buf[i] != 9 && buf[i] != 10 && buf[i] != 13 && buf[i] != 35) {
+      i = i + 1
+    }
+    if (i > start) {
+      tokens.push(String.fromAscii(Array.slice(buf, start, i)))
+    }
+  }
+
+  if (tokens.length < 4 || tokens[0] != "P6") {
+    return Err("invalid P6 PPM header")
+  }
+  const width = match Int.parse(tokens[1]) { Some(v) => v, None => { return Err("invalid width") } }
+  const height = match Int.parse(tokens[2]) { Some(v) => v, None => { return Err("invalid height") } }
+  const maxval = match Int.parse(tokens[3]) { Some(v) => v, None => { return Err("invalid maxval") } }
+  if (width <= 0 || height <= 0 || maxval != 255) {
+    return Err("unsupported P6 header")
+  }
+  return Ok({ width: width, height: height, offset: i + 1 })
+}
+
+export function processImage(raw: Array<byte>, outW: int, outH: int): Result<ProcessedImage, string> {
+  const header = match parseP6Header(raw) {
+    Ok(h) => h,
+    Err(msg) => { return Err(msg) }
+  }
+  const inW = header.width
+  const inH = header.height
+  const inCount = inW * inH
+  if (raw.length < header.offset + inCount * 3) {
+    return Err("truncated P6 pixel payload")
+  }
+
+  let gray: Array<float> = Array.filled(inCount, 0.0)
+  let p = 0
+  while (p < inCount) {
+    const off = header.offset + p * 3
+    gray[p] = 0.299 * Float.fromInt(raw[off])
+      + 0.587 * Float.fromInt(raw[off + 1])
+      + 0.114 * Float.fromInt(raw[off + 2])
+    p = p + 1
+  }
+
+  const outCount = outW * outH
+  let resized: Array<float> = Array.filled(outCount, 0.0)
+  let dy = 0
+  while (dy < outH) {
+    const sy = if (outH > 1) { Float.fromInt(dy) * Float.fromInt(inH - 1) / Float.fromInt(outH - 1) } else { 0.0 }
+    const y0 = Math.floorToInt(sy)
+    const y1 = if (y0 + 1 < inH) { y0 + 1 } else { inH - 1 }
+    const fy = sy - Float.fromInt(y0)
+    let dx = 0
+    while (dx < outW) {
+      const sx = if (outW > 1) { Float.fromInt(dx) * Float.fromInt(inW - 1) / Float.fromInt(outW - 1) } else { 0.0 }
+      const x0 = Math.floorToInt(sx)
+      const x1 = if (x0 + 1 < inW) { x0 + 1 } else { inW - 1 }
+      const fx = sx - Float.fromInt(x0)
+      const v00 = gray[y0 * inW + x0]
+      const v10 = gray[y0 * inW + x1]
+      const v01 = gray[y1 * inW + x0]
+      const v11 = gray[y1 * inW + x1]
+      resized[dy * outW + dx] = (1.0 - fx) * (1.0 - fy) * v00
+        + fx * (1.0 - fy) * v10
+        + (1.0 - fx) * fy * v01
+        + fx * fy * v11
+      dx = dx + 1
+    }
+    dy = dy + 1
+  }
+
+  const weights: Array<float> = [1.0, 4.0, 6.0, 4.0, 1.0]
+  let blurred: Array<float> = Array.filled(outCount, 0.0)
+  let y = 0
+  while (y < outH) {
+    let x = 0
+    while (x < outW) {
+      let acc = 0.0
+      let ky = -2
+      while (ky <= 2) {
+        const sy = clampInt(y + ky, 0, outH - 1)
+        const wy = weights[ky + 2]
+        let kx = -2
+        while (kx <= 2) {
+          const sx = clampInt(x + kx, 0, outW - 1)
+          acc = acc + resized[sy * outW + sx] * wy * weights[kx + 2]
+          kx = kx + 1
+        }
+        ky = ky + 1
+      }
+      blurred[y * outW + x] = acc / 256.0
+      x = x + 1
+    }
+    y = y + 1
+  }
+
+  let edges: Array<float> = Array.filled(outCount, 0.0)
+  let minV = 1.0e308
+  let maxV = -1.0e308
+  let syIdx = 0
+  while (syIdx < outH) {
+    const ym1 = clampInt(syIdx - 1, 0, outH - 1) * outW
+    const y0 = syIdx * outW
+    const yp1 = clampInt(syIdx + 1, 0, outH - 1) * outW
+    let sxIdx = 0
+    while (sxIdx < outW) {
+      const xm1 = clampInt(sxIdx - 1, 0, outW - 1)
+      const xp1 = clampInt(sxIdx + 1, 0, outW - 1)
+      const gx = -blurred[ym1 + xm1] + blurred[ym1 + xp1]
+        - 2.0 * blurred[y0 + xm1] + 2.0 * blurred[y0 + xp1]
+        - blurred[yp1 + xm1] + blurred[yp1 + xp1]
+      const gy = -blurred[ym1 + xm1] - 2.0 * blurred[ym1 + sxIdx] - blurred[ym1 + xp1]
+        + blurred[yp1 + xm1] + 2.0 * blurred[yp1 + sxIdx] + blurred[yp1 + xp1]
+      const mag = Math.sqrt(gx * gx + gy * gy)
+      edges[y0 + sxIdx] = mag
+      if (mag < minV) { minV = mag }
+      if (mag > maxV) { maxV = mag }
+      sxIdx = sxIdx + 1
+    }
+    syIdx = syIdx + 1
+  }
+
+  const span = maxV - minV
+  const headerBytes = String.toBytes(`P5\n${outW} ${outH}\n255\n`)
+  let pgmBytes: Array<byte> = []
+  for (const hb of headerBytes) {
+    pgmBytes.push(hb)
+  }
+
+  let minByte = 255
+  let maxByte = 0
+  let sum = 0
+  let idx = 0
+  while (idx < outCount) {
+    let val = 0
+    if (span >= 1e-12) {
+      const scaled = Math.floorToInt((edges[idx] - minV) * 255.0 / span + 0.5)
+      val = clampInt(scaled, 0, 255)
+    }
+    pgmBytes.push(Byte.fromInt(val))
+    if (val < minByte) { minByte = val }
+    if (val > maxByte) { maxByte = val }
+    sum = sum + val
+    idx = idx + 1
+  }
+
+  return Ok({
+    pgmBytes: pgmBytes,
+    width: outW,
+    height: outH,
+    minByte: minByte,
+    maxByte: maxByte,
+    mean: Float.fromInt(sum) / Float.fromInt(outCount),
+    sum: sum,
+  })
+}

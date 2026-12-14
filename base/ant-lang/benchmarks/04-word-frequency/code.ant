@@ -1,0 +1,45 @@
+type WordEntry = { word: string, count: int }
+type WordStats = { entries: Array[WordEntry], totalWords: int, uniqueWords: int }
+
+func isAsciiLetter(code: int): bool {
+  (code >= 65 && code <= 90) || (code >= 97 && code <= 122)
+}
+
+func toAsciiLower(code: int): int {
+  if code >= 65 && code <= 90 { code + 32 } else { code }
+}
+
+func countWords(bytes: Array[int]): WordStats {
+  var counts: Map[string, int] = Map{}
+  var buf: Array[int] = []
+  var totalWords = 0
+
+  for b in bytes {
+    if isAsciiLetter(b) {
+      Array.push(buf, toAsciiLower(b))
+    } else if Array.length(buf) > 0 {
+      var word = String.fromBytes(buf)
+      counts[word] = (counts[word] ?? 0) + 1
+      totalWords += 1
+      buf = []
+    }
+  }
+
+  if Array.length(buf) > 0 {
+    var word = String.fromBytes(buf)
+    counts[word] = (counts[word] ?? 0) + 1
+    totalWords += 1
+  }
+
+  var entries: Array[WordEntry] = []
+  for pair in Map.entries(counts) {
+    Array.push(entries, WordEntry{ word: pair.key, count: pair.value })
+  }
+
+  var sorted = Array.sortBy(entries, func(a: WordEntry, b: WordEntry): int {
+    if a.count != b.count { return b.count - a.count }
+    String.compare(a.word, b.word)
+  })
+
+  WordStats{ entries: sorted, totalWords: totalWords, uniqueWords: Array.length(sorted) }
+}

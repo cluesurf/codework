@@ -1,0 +1,17 @@
+import Std.Platform.{Platform}
+import Std.Console.{Console}
+import Std.Process.{Process}
+import Code
+
+fn main() {
+  with Platform {
+    console <- Console
+    process <- Process
+    limit = process.args()
+      |> List.get(1)
+      |> Option.and_then(Int.parse)
+      |> Option.or(1000000)
+    res = Code.sieve_primes(limit)
+    console.print_line("#{res.count} #{res.last_prime} #{res.sum}")
+  }
+}

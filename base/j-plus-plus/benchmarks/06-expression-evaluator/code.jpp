@@ -1,0 +1,276 @@
+// S-expression parser and lexical evaluator in J++.
+
+fn is_digit(b) { b >= 48 && b <= 57 }
+fn is_ident_start(b) { (b >= 65 && b <= 90) || (b >= 97 && b <= 122) || b == 95 }
+fn is_ident_char(b) { is_ident_start(b) || is_digit(b) }
+fn is_ws(b) { b == 32 || b == 9 || b == 13 || b == 10 }
+
+fn scan_digits(bytes, i) {
+    if i < len(bytes) && is_digit(bytes[i]) { scan_digits(bytes, i + 1) } else { i }
+}
+
+fn scan_ident(bytes, i) {
+    if i < len(bytes) && is_ident_char(bytes[i]) { scan_ident(bytes, i + 1) } else { i }
+}
+
+fn tokenize_loop(source, bytes, i, tokens) {
+    let n = len(bytes);
+    if i >= n {
+        {ok: true, tokens: tokens}
+    } else {
+        let b = bytes[i];
+        if is_ws(b) {
+            tokenize_loop(source, bytes, i + 1, tokens)
+        } else if b == 40 {
+            tokenize_loop(source, bytes, i + 1, append(tokens, {kind: "lparen"}))
+        } else if b == 41 {
+            tokenize_loop(source, bytes, i + 1, append(tokens, {kind: "rparen"}))
+        } else if is_digit(b) || (b == 45 && i + 1 < n && is_digit(bytes[i + 1])) {
+            let after_sign = if b == 45 { i + 1 } else { i };
+            let after_int = scan_digits(bytes, after_sign);
+            let after_num = if after_int < n && bytes[after_int] == 46 {
+                let frac_start = after_int + 1;
+                if frac_start >= n || !is_digit(bytes[frac_start]) {
+                    -1
+                } else {
+                    scan_digits(bytes, frac_start)
+                }
+            } else {
+                after_int
+            };
+            if after_num < 0 || (after_num < n && is_ident_start(bytes[after_num])) {
+                {ok: false, error: "syntax_error"}
+            } else {
+                let val = parse_float(str_slice(source, i, after_num));
+                tokenize_loop(source, bytes, after_num, append(tokens, {kind: "number", value: val}))
+            }
+        } else if b == 43 || b == 45 || b == 42 || b == 47 {
+            tokenize_loop(source, bytes, i + 1, append(tokens, {kind: "op", symbol: str_slice(source, i, i + 1)}))
+        } else if is_ident_start(b) {
+            let end_idx = scan_ident(bytes, i);
+            tokenize_loop(source, bytes, end_idx, append(tokens, {kind: "ident", name: str_slice(source, i, end_idx)}))
+        } else {
+            {ok: false, error: "syntax_error"}
+        }
+    }
+}
+
+fn parse_args_until_rparen(tokens, pos, args) {
+    if pos >= len(tokens) {
+        {ok: false, error: "syntax_error"}
+    } else if tokens[pos].kind == "rparen" {
+        {ok: true, args: args, next: pos + 1}
+    } else {
+        let item = parse_expr(tokens, pos);
+        if !item.ok {
+            item
+        } else {
+            parse_args_until_rparen(tokens, item.next, append(args, item.node))
+        }
+    }
+}
+
+fn parse_list(tokens, pos) {
+    if pos >= len(tokens) {
+        {ok: false, error: "syntax_error"}
+    } else {
+        let head = tokens[pos];
+        let rest = pos + 1;
+        if head.kind == "op" {
+            let collected = parse_args_until_rparen(tokens, rest, []);
+            if !collected.ok {
+                collected
+            } else if len(collected.args) != 2 {
+                {ok: false, error: "arity_mismatch"}
+            } else {
+                {
+                    ok: true,
+                    node: {kind: "bin", op: head.symbol, left: collected.args[0], right: collected.args[1]},
+                    next: collected.next
+                }
+            }
+        } else if head.kind == "ident" && head.name == "neg" {
+            let collected = parse_args_until_rparen(tokens, rest, []);
+            if !collected.ok {
+                collected
+            } else if len(collected.args) != 1 {
+                {ok: false, error: "arity_mismatch"}
+            } else {
+                {ok: true, node: {kind: "neg", inner: collected.args[0]}, next: collected.next}
+            }
+        } else if head.kind == "ident" && head.name == "let" {
+            if rest >= len(tokens) || tokens[rest].kind != "ident" {
+                {ok: false, error: "syntax_error"}
+            } else {
+                let name = tokens[rest].name;
+                let val_res = parse_expr(tokens, rest + 1);
+                if !val_res.ok {
+                    val_res
+                } else {
+                    let body_res = parse_expr(tokens, val_res.next);
+                    if !body_res.ok {
+                        body_res
+                    } else if body_res.next >= len(tokens) || tokens[body_res.next].kind != "rparen" {
+                        {ok: false, error: "syntax_error"}
+                    } else {
+                        {
+                            ok: true,
+                            node: {kind: "let", name: name, value_expr: val_res.node, body_expr: body_res.node},
+                            next: body_res.next + 1
+                        }
+                    }
+                }
+            }
+        } else if head.kind == "ident" && head.name == "call" {
+            if rest >= len(tokens) || tokens[rest].kind != "ident" {
+                {ok: false, error: "syntax_error"}
+            } else {
+                let fn_name = tokens[rest].name;
+                let collected = parse_args_until_rparen(tokens, rest + 1, []);
+                if !collected.ok {
+                    collected
+                } else {
+                    {ok: true, node: {kind: "call", name: fn_name, args: collected.args}, next: collected.next}
+                }
+            }
+        } else {
+            {ok: false, error: "syntax_error"}
+        }
+    }
+}
+
+fn parse_expr(tokens, pos) {
+    if pos >= len(tokens) {
+        {ok: false, error: "syntax_error"}
+    } else {
+        let tok = tokens[pos];
+        if tok.kind == "number" {
+            {ok: true, node: {kind: "num", value: tok.value}, next: pos + 1}
+        } else if tok.kind == "ident" {
+            {ok: true, node: {kind: "var", name: tok.name}, next: pos + 1}
+        } else if tok.kind == "lparen" {
+            parse_list(tokens, pos + 1)
+        } else {
+            {ok: false, error: "syntax_error"}
+        }
+    }
+}
+
+fn eval_list(exprs, env, idx, acc) {
+    if idx >= len(exprs) {
+        {ok: true, values: acc}
+    } else {
+        let res = eval_expr(exprs[idx], env);
+        if !res.ok {
+            res
+        } else {
+            eval_list(exprs, env, idx + 1, append(acc, res.value))
+        }
+    }
+}
+
+fn check_finite(val) {
+    if is_finite(val) {
+        {ok: true, value: val}
+    } else {
+        {ok: false, error: "division_by_zero"}
+    }
+}
+
+fn eval_expr(expr, env) {
+    if expr.kind == "num" {
+        {ok: true, value: expr.value}
+    } else if expr.kind == "var" {
+        if has(env, expr.name) {
+            {ok: true, value: env[expr.name]}
+        } else {
+            {ok: false, error: "unbound_variable"}
+        }
+    } else if expr.kind == "neg" {
+        let r = eval_expr(expr.inner, env);
+        if !r.ok { r } else { {ok: true, value: -r.value} }
+    } else if expr.kind == "bin" {
+        let l = eval_expr(expr.left, env);
+        if !l.ok {
+            l
+        } else {
+            let r = eval_expr(expr.right, env);
+            if !r.ok {
+                r
+            } else if expr.op == "+" {
+                check_finite(l.value + r.value)
+            } else if expr.op == "-" {
+                check_finite(l.value - r.value)
+            } else if expr.op == "*" {
+                check_finite(l.value * r.value)
+            } else if expr.op == "/" {
+                if r.value == 0.0 {
+                    {ok: false, error: "division_by_zero"}
+                } else {
+                    check_finite(l.value / r.value)
+                }
+            } else {
+                {ok: false, error: "syntax_error"}
+            }
+        }
+    } else if expr.kind == "let" {
+        let bound = eval_expr(expr.value_expr, env);
+        if !bound.ok {
+            bound
+        } else {
+            eval_expr(expr.body_expr, map_set(env, expr.name, bound.value))
+        }
+    } else if expr.kind == "call" {
+        let evaluated = eval_list(expr.args, env, 0, []);
+        if !evaluated.ok {
+            evaluated
+        } else {
+            let vs = evaluated.values;
+            let argc = len(vs);
+            if expr.name == "abs" {
+                if argc != 1 { {ok: false, error: "arity_mismatch"} } else { check_finite(math_abs(vs[0])) }
+            } else if expr.name == "min" {
+                if argc != 2 { {ok: false, error: "arity_mismatch"} } else { check_finite(if vs[0] < vs[1] { vs[0] } else { vs[1] }) }
+            } else if expr.name == "max" {
+                if argc != 2 { {ok: false, error: "arity_mismatch"} } else { check_finite(if vs[0] > vs[1] { vs[0] } else { vs[1] }) }
+            } else if expr.name == "pow" {
+                if argc != 2 { {ok: false, error: "arity_mismatch"} } else { check_finite(math_pow(vs[0], vs[1])) }
+            } else if expr.name == "clamp" {
+                if argc != 3 {
+                    {ok: false, error: "arity_mismatch"}
+                } else {
+                    let hi = if vs[0] > vs[1] { vs[0] } else { vs[1] };
+                    check_finite(if hi < vs[2] { hi } else { vs[2] })
+                }
+            } else {
+                {ok: false, error: "unknown_function"}
+            }
+        }
+    } else {
+        {ok: false, error: "syntax_error"}
+    }
+}
+
+fn evaluate_line(line) {
+    let tok_res = tokenize_loop(line, to_bytes(line), 0, []);
+    if !tok_res.ok {
+        tok_res
+    } else if len(tok_res.tokens) == 0 {
+        {ok: false, error: "syntax_error"}
+    } else {
+        let parsed = parse_expr(tok_res.tokens, 0);
+        if !parsed.ok {
+            parsed
+        } else if parsed.next != len(tok_res.tokens) {
+            {ok: false, error: "syntax_error"}
+        } else {
+            let res = eval_expr(parsed.node, {});
+            if !res.ok {
+                res
+            } else {
+                let v = if res.value > -0.0000005 && res.value < 0.0000005 { 0.0 } else { res.value };
+                {ok: true, value: v}
+            }
+        }
+    }
+}

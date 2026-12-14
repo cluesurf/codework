@@ -1,0 +1,27 @@
+import std.env
+import std.fs
+import std.io
+import code
+
+fn main() -> () ! String {
+    let args: List<String> = std.env.args()
+    if args.len() < 5 {
+        fail "usage: image-processing <input_ppm> <output_pgm> <out_width> <out_height> [workers]"
+    }
+
+    let in_path = args[1]
+    let out_path = args[2]
+    let out_w = match args[3].parse_i64() { Some(v) => v, None => fail "invalid out_width" }
+    let out_h = match args[4].parse_i64() { Some(v) => v, None => fail "invalid out_height" }
+    let workers: i64 = if args.len() > 5 {
+        match args[5].parse_i64() { Some(v) => v, None => 1 }
+    } else {
+        1
+    }
+
+    let raw = try std.fs.read_bytes(&in_path)
+    let result = try code.process_image(&raw, out_w, out_h, workers)
+    try std.fs.write_bytes(&out_path, &result.pgm_bytes)
+    println("dimensions {result.width}x{result.height} min {result.min_byte} max {result.max_byte} mean {std.io.format_f64(result.mean, 4)} sum {result.sum}")
+    return ()
+}

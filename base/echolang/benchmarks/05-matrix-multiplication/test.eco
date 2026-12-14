@@ -1,0 +1,29 @@
+use "code.eco";
+
+array<string> $arguments = cli_args();
+string $content = guard read_file_text($arguments[1]) else ($error) {
+    echo "error {$error}";
+    return;
+};
+
+array<string> $tokens = split_whitespace($content);
+int64 $size = parse_int64($tokens[0]);
+int64 $cell_count = $size * $size;
+
+array<float64> $matrix_a = [];
+array<float64> $matrix_b = [];
+for (int64 $index = 0; $index < $cell_count; $index += 1) {
+    $matrix_a->push(parse_float64($tokens[1 + $index]));
+}
+for (int64 $index = 0; $index < $cell_count; $index += 1) {
+    $matrix_b->push(parse_float64($tokens[1 + $cell_count + $index]));
+}
+
+MatrixSummary $summary = multiply_matrices($size, $matrix_a, $matrix_b);
+echo "size {$summary->size}";
+echo "trace " . format_fixed($summary->trace, 6);
+echo "sum " . format_fixed($summary->total_sum, 6);
+echo "corners "
+    . format_fixed($summary->corner_first, 6) . " "
+    . format_fixed($summary->corner_middle, 6) . " "
+    . format_fixed($summary->corner_last, 6);

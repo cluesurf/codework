@@ -1,0 +1,111 @@
+package org.codework.benchmark;
+
+import ironwood.util.ArrayList;
+import ironwood.util.HashMap;
+
+public class Code {
+
+    public static final class WordCount {
+        public final String word;
+        public final long count;
+
+        public WordCount(String word, long count) {
+            this.word = word;
+            this.count = count;
+        }
+    }
+
+    public static final class FrequencySummary {
+        public final ArrayList<WordCount> entries;
+        public final long totalWords;
+        public final long uniqueWords;
+
+        public FrequencySummary(ArrayList<WordCount> entries, long totalWords, long uniqueWords) {
+            this.entries = entries;
+            this.totalWords = totalWords;
+            this.uniqueWords = uniqueWords;
+        }
+    }
+
+    private static boolean precedes(WordCount left, WordCount right) {
+        if (left.count != right.count) {
+            return left.count > right.count;
+        }
+        return left.word.compareTo(right.word) < 0;
+    }
+
+    private static void mergeSort(WordCount[] items, WordCount[] scratch, int start, int end) {
+        if (end - start <= 1) {
+            return;
+        }
+        int middle = start + (end - start) / 2;
+        mergeSort(items, scratch, start, middle);
+        mergeSort(items, scratch, middle, end);
+
+        int leftIndex = start;
+        int rightIndex = middle;
+        int writeIndex = start;
+        while (leftIndex < middle && rightIndex < end) {
+            if (precedes(items[leftIndex], items[rightIndex])) {
+                scratch[writeIndex++] = items[leftIndex++];
+            } else {
+                scratch[writeIndex++] = items[rightIndex++];
+            }
+        }
+        while (leftIndex < middle) {
+            scratch[writeIndex++] = items[leftIndex++];
+        }
+        while (rightIndex < end) {
+            scratch[writeIndex++] = items[rightIndex++];
+        }
+        for (int index = start; index < end; index++) {
+            items[index] = scratch[index];
+        }
+    }
+
+    public static FrequencySummary countWordFrequencies(byte[] bytes, int topCount) {
+        HashMap<String, Long> table = new HashMap<String, Long>();
+        StringBuilder builder = new StringBuilder();
+        long totalWords = 0L;
+
+        for (int index = 0; index < bytes.length; index++) {
+            int code = bytes[index] & 0xFF;
+            if (code >= 65 && code <= 90) {
+                builder.append((char) (code + 32));
+            } else if (code >= 97 && code <= 122) {
+                builder.append((char) code);
+            } else if (builder.length() > 0) {
+                String word = builder.toString();
+                builder.setLength(0);
+                Long previous = table.get(word);
+                table.put(word, previous == null ? 1L : previous.longValue() + 1L);
+                totalWords++;
+            }
+        }
+
+        if (builder.length() > 0) {
+            String word = builder.toString();
+            Long previous = table.get(word);
+            table.put(word, previous == null ? 1L : previous.longValue() + 1L);
+            totalWords++;
+        }
+
+        int unique = table.size();
+        WordCount[] entries = new WordCount[unique];
+        int cursor = 0;
+        for (String key : table.keySet()) {
+            entries[cursor++] = new WordCount(key, table.get(key).longValue());
+        }
+
+        WordCount[] scratch = new WordCount[unique];
+        mergeSort(entries, scratch, 0, unique);
+
+        int limit = topCount < 0 ? 0 : (topCount < unique ? topCount : unique);
+        ArrayList<WordCount> selected = new ArrayList<WordCount>();
+        for (int index = 0; index < limit; index++) {
+            selected.add(entries[index]);
+        }
+
+        return new FrequencySummary(selected, totalWords, unique);
+    }
+}

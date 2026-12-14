@@ -1,0 +1,53 @@
+struct WordCount {
+  word: String,
+  count: U64,
+}
+
+struct WordSummary {
+  entries: Vec<WordCount>,
+  totalWords: U64,
+  uniqueWords: U64,
+}
+
+export fun countWords(bytes: &Vec<U8>): WordSummary {
+  var counts = Map.new<String, U64>()
+  var buf = Vec.new<U8>()
+  var totalWords: U64 = 0u64
+
+  for (i in 0u64 until bytes.len()) {
+    val b = bytes[i]
+    if (b >= 65u8 && b <= 90u8) {
+      buf.push(b + 32u8)
+    } else if (b >= 97u8 && b <= 122u8) {
+      buf.push(b)
+    } else if (buf.len() > 0u64) {
+      val word = String.fromAscii(&buf)
+      val prev = counts.get(&word).unwrapOr(0u64)
+      counts.insert(word, prev + 1u64)
+      totalWords = totalWords + 1u64
+      buf.clear()
+    }
+  }
+
+  if (buf.len() > 0u64) {
+    val word = String.fromAscii(&buf)
+    val prev = counts.get(&word).unwrapOr(0u64)
+    counts.insert(word, prev + 1u64)
+    totalWords = totalWords + 1u64
+  }
+
+  var entries = Vec.new<WordCount>()
+  for (pair in counts.entries()) {
+    entries.push(WordCount(pair.key, pair.value))
+  }
+
+  entries.sortBy { a, b ->
+    if (a.count != b.count) {
+      if (a.count > b.count) { -1i32 } else { 1i32 }
+    } else {
+      a.word.compare(&b.word)
+    }
+  }
+
+  WordSummary(entries, totalWords, entries.len())
+}

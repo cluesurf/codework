@@ -1,0 +1,21 @@
+# Rul arena-backed binary tree allocator and traversal kernel (03-binary-trees)
+# Arena 0 holds left child indices, arena 1 holds right child indices (-1 = leaf)
+cap 0x0
+
+arena 0 len=65536 lane=i32x16 mut=true  align=64 ver=1
+arena 1 len=65536 lane=i32x16 mut=true  align=64 ver=1
+arena 2 len=65536 lane=i64x8  mut=true  align=64 ver=1
+
+node $n0  = ConstI64       i64x1  fg=1 pol=scalar proof=0 tok=pure const=14
+node $n1  = ConstI64       i64x1  fg=1 pol=scalar proof=0 tok=pure const=4
+node $n2  = ConstI64       i64x1  fg=1 pol=scalar proof=0 tok=pure const=6
+node $n3  = MaxI64         i64x1  fg=1 pol=scalar proof=0 tok=pure a=$n2 b=$n0
+node $n4  = AddI64         i64x1  fg=1 pol=scalar proof=0 tok=pure a=$n3 const=1
+node $n5  = TreeBuildArena i32x16 fg=2 pol=simd   proof=1 tok=consume(0,1->2) a=0 b=1 depth=$n4
+node $n6  = TreeCheckArena i64x1  fg=2 pol=simd   proof=1 tok=read(0,2) a=0 b=1 root=0
+node $n7  = TreeBuildArena i32x16 fg=3 pol=simd   proof=1 tok=consume(0,2->3) a=0 b=1 depth=$n3
+node $n8  = TreeSweepLoop  i64x8  fg=4 pol=simd   proof=2 tok=consume(2,1->2) min=$n1 max=$n3 step=2
+node $n9  = TreeCheckArena i64x1  fg=5 pol=simd   proof=1 tok=read(0,3) a=0 b=1 root=0
+node $n10 = AddI64         i64x1  fg=5 pol=scalar proof=0 tok=pure a=$n6 b=$n9
+node $n11 = AssertContract i64x1  fg=5 pol=scalar proof=0 tok=pure a=$n10 b=0
+output $n11

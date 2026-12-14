@@ -1,0 +1,34 @@
+import "std.fs"
+import "std.result"
+import "std.sanitize"
+import "./code"
+
+fn main() -> int uses IO, Args, Fs {
+    let argv: list[tainted[str]] = tainted_args()
+    if argv.len() < 5 {
+        println("Usage: image-processing <input_ppm> <output_pgm> <out_w> <out_h> [workers]")
+        return 1
+    }
+
+    let input_path: str = sanitize_path(argv.get(1))
+    let output_path: str = sanitize_path(argv.get(2))
+    let out_w: int = result_unwrap(int_parse(sanitize_alnum(argv.get(3))))
+    let out_h: int = result_unwrap(int_parse(sanitize_alnum(argv.get(4))))
+    let mut workers: int = 1
+    if argv.len() > 5 {
+        workers = result_unwrap_or(int_parse(sanitize_alnum(argv.get(5))), 1)
+    }
+
+    let raw: list[int] = result_unwrap(fs_read_bytes(input_path))
+    let stats: ImageStats = result_unwrap(process_ppm(raw, out_w, out_h, workers))
+    let _wr: Result[void, str] = fs_write_bytes(output_path, stats.pgm_bytes)
+
+    println(
+        "dimensions " + stats.width.to_str() + "x" + stats.height.to_str()
+        + " min " + stats.min_u8.to_str()
+        + " max " + stats.max_u8.to_str()
+        + " mean " + float_format(stats.mean, 4)
+        + " sum " + stats.sum.to_str()
+    )
+    return 0
+}

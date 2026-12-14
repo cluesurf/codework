@@ -1,0 +1,41 @@
+import std.env
+import std.fs.{ read_file }
+import code.{ JobOutcome, parse_jobs, run_jobs }
+
+fun main() {
+    let args = env.args()
+    if len(args) < 3 {
+        println("Usage: concurrent-tasks <base_url> <jobs_file> <concurrency>")
+        return
+    }
+
+    let base_url = args[0]
+    let jobs_text = read_file(args[1])!
+    let concurrency = args[2].parse_int64()!
+
+    let jobs = parse_jobs(jobs_text)
+    let results = run_jobs(base_url, jobs, concurrency)
+
+    let ok_count: int64 = 0
+    let fail_count: int64 = 0
+    let checksum: int64 = 0
+
+    for res in results {
+        match res.outcome {
+            JobOutcome.OkVal { value } => {
+                println("{res.id} ok {value}")
+                ok_count += 1
+                checksum += value
+            },
+            JobOutcome.HttpErr { status } => {
+                println("{res.id} http_error {status}")
+                fail_count += 1
+            },
+            JobOutcome.Timeout => {
+                println("{res.id} timeout")
+                fail_count += 1
+            },
+        }
+    }
+    println("completed {ok_count} failed {fail_count} checksum {checksum}")
+}

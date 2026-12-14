@@ -1,0 +1,20 @@
+use "code.eco";
+
+array<string> $arguments = cli_args();
+string $input_path = $arguments[1];
+int64 $top_count = 10;
+if ($arguments->len() > 2) {
+    $top_count = parse_int64($arguments[2]);
+}
+
+array<uint8> $raw = guard read_file_bytes($input_path) else ($error) {
+    echo "error {$error}";
+    return;
+};
+
+FrequencySummary $summary = count_word_frequencies($raw, $top_count);
+for (int64 $index = 0; $index < $summary->entries->len(); $index += 1) {
+    WordEntry $entry = $summary->entries[$index];
+    echo "{$entry->word} {$entry->count}";
+}
+echo "total {$summary->total_words} unique {$summary->unique_words}";

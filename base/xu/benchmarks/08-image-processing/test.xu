@@ -1,0 +1,42 @@
+@main
+#fmt
+#fs
+#os
+#strconv
+#./code
+
+fn main() int {
+    args := os.args()
+    if args.len < 5 {
+        println("Usage: test.xu <input_ppm> <output_pgm> <out_width> <out_height> [workers]")
+        << 1
+    }
+
+    input_path := args[1]
+    output_path := args[2]
+    out_w := strconv.parse_int(args[3]) >>> (err) { << 1 }
+    out_h := strconv.parse_int(args[4]) >>> (err) { << 1 }
+
+    raw := fs.read_bytes(input_path) >>> (err) {
+        println("read error: " + err.msg())
+        << 1
+    }
+
+    res := code.process_image(&raw, out_w, out_h) >>> (err) {
+        println("process error: " + err.msg())
+        << 1
+    }
+
+    header := "P5\n${out_w} ${out_h}\n255\n".to_bytes()
+    $out := make([]u8, header.len + res.pixels.len)
+    for i in 0:header.len { out[i] = header[i] }
+    for i in 0:res.pixels.len { out[header.len + i] = res.pixels[i] }
+
+    fs.write_bytes(output_path, &out) >>> (err) {
+        println("write error: " + err.msg())
+        << 1
+    }
+
+    println(fmt.sprintf("dimensions %dx%d min %d max %d mean %.4f sum %d", out_w, out_h, res.min_byte, res.max_byte, res.mean, res.sum))
+    << 0
+}

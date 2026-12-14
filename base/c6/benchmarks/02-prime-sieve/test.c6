@@ -1,0 +1,20 @@
+#include "code.c6"
+#include <inttypes.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(int argc, char **argv)
+{
+    int64_t limit = 1000000;
+    if (argc > 1) {
+        limit = strtoll(argv[1], NULL, 10);
+    }
+
+    SieveResult res = sieve_primes(limit) catch e {
+        fprintf(stderr, "sieve error (%d): %s\n", e.id, e.msg);
+        return 1;
+    };
+
+    printf("%" PRIu64 " %" PRIu64 " %" PRIu64 "\n", res.count, res.last_prime, res.sum);
+    return 0;
+}

@@ -1,0 +1,39 @@
+# Sieve of Eratosthenes in Semauri.
+
+define function sieve_primes taking limit as number:
+  if limit is less than 2:
+    return record with count as 0, last_prime as 0, total_sum as 0.
+  end.
+
+  let flags be list filled with true of length (limit plus 1).
+  let flags be list with flags setting index 0 to false.
+  let flags be list with flags setting index 1 to false.
+
+  let current_flags be flags.
+  let p be 2.
+  while (p times p) is at most limit:
+    if item at p of current_flags is equal to true:
+      let m be p times p.
+      while m is at most limit:
+        let current_flags be list with current_flags setting index m to false.
+        let m be m plus p.
+      end.
+    end.
+    let p be p plus 1.
+  end.
+
+  let prime_count be 0.
+  let last_prime be 0.
+  let prime_sum be 0.
+  let n be 2.
+  while n is at most limit:
+    if item at n of current_flags is equal to true:
+      let prime_count be prime_count plus 1.
+      let last_prime be n.
+      let prime_sum be prime_sum plus n.
+    end.
+    let n be n plus 1.
+  end.
+
+  return record with count as prime_count, last_prime as last_prime, total_sum as prime_sum.
+end.

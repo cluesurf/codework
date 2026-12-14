@@ -1,0 +1,61 @@
+pub struct TreeNode {
+    pub has_children: bool,
+    pub left: Option<Box<TreeNode>>,
+    pub right: Option<Box<TreeNode>>,
+}
+
+pub fn make_tree(depth: i64) -> Box<TreeNode> !{} {
+    if depth <= 0 {
+        return Box::new(TreeNode {
+            has_children: false,
+            left: Option::None,
+            right: Option::None,
+        });
+    }
+    return Box::new(TreeNode {
+        has_children: true,
+        left: Option::Some(make_tree(depth - 1)),
+        right: Option::Some(make_tree(depth - 1)),
+    });
+}
+
+pub fn check_tree(node: &TreeNode) -> i64 !{} {
+    if !node.has_children {
+        return 1;
+    }
+    val l = node.left.as_ref().unwrap();
+    val r = node.right.as_ref().unwrap();
+    return 1 + check_tree(l) + check_tree(r);
+}
+
+pub fn run_binary_trees(max_depth: i64) -> Vec<String> !{} {
+    val min_depth: i64 = 4;
+    var effective_max: i64 = max_depth;
+    if effective_max < min_depth + 2 {
+        effective_max = min_depth + 2;
+    }
+    val stretch_depth: i64 = effective_max + 1;
+
+    var lines: Vec<String> = Vec::new();
+    val stretch = make_tree(stretch_depth);
+    val stretch_check = check_tree(&stretch);
+    lines.push(f"stretch tree of depth {stretch_depth}\t check: {stretch_check}");
+
+    val long_lived = make_tree(effective_max);
+
+    var depth: i64 = min_depth;
+    while depth <= effective_max {
+        val iterations: i64 = 1 << (effective_max - depth + min_depth);
+        var total: i64 = 0;
+        for _ in 0..iterations {
+            val t = make_tree(depth);
+            total += check_tree(&t);
+        }
+        lines.push(f"{iterations}\t trees of depth {depth}\t check: {total}");
+        depth += 2;
+    }
+
+    val long_check = check_tree(&long_lived);
+    lines.push(f"long lived tree of depth {effective_max}\t check: {long_check}");
+    return lines;
+}

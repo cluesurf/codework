@@ -1,0 +1,22 @@
+// CLI harness for 08-image-processing in Chaos.
+import "./code.chaos" as bench
+
+let argv = cli_args()
+if len(argv) < 5 {
+  print("Usage: program <input_ppm> <output_pgm> <out_width> <out_height> [workers]")
+  exit(1)
+}
+
+let raw = read_file_bytes(argv[1])
+let out_w = to_int(argv[3])
+let out_h = to_int(argv[4])
+let result = bench.process_image(raw, out_w, out_h)
+write_file_bytes(argv[2], result.pgm_bytes)
+
+print(
+  "dimensions " + to_string(result.width) + "x" + to_string(result.height)
+  + " min " + to_string(result.min_byte)
+  + " max " + to_string(result.max_byte)
+  + " mean " + format_fixed(result.mean, 4)
+  + " sum " + to_string(result.sum)
+)

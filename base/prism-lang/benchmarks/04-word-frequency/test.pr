@@ -1,0 +1,31 @@
+-- CLI harness for 04-word-frequency in Prism.
+import Os
+import Fs
+import Array
+import List
+import Code
+
+fn print_top(entries : List(WordCount), remaining : Int) : Unit =
+  if remaining <= 0 then ()
+  else
+    match entries of
+      [] => ()
+      Entry(word, count) :: rest =>
+        println("{word} {count}")
+        print_top(rest, remaining - 1)
+
+fn main() =
+  let cli_args = Os.args()
+  if Array.length(cli_args) < 2 then
+    println("Usage: program <input_file> [top_n]")
+    Os.exit(1)
+  else
+    let input_path = Array.get(cli_args, 1)
+    let top_n =
+      if Array.length(cli_args) > 2 then parse_int_or(Array.get(cli_args, 2), 10)
+      else 10
+    let raw = Fs.read_bytes(input_path)
+    match Code.count_word_frequencies(raw) of
+      Frequencies(entries, total_words, unique_words) =>
+        print_top(entries, top_n)
+        println("total {total_words} unique {unique_words}")

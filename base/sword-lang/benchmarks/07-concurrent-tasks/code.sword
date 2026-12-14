@@ -1,0 +1,74 @@
+import "std/mem"
+import "std/collections"
+import "std/fmt"
+import "std/http"
+import "std/strings"
+import "std/time"
+
+struct Job {
+    id        string
+    timeoutMs i64
+}
+
+enum OutcomeKind {
+    Ok
+    HttpError
+    Timeout
+}
+
+struct JobResult {
+    id     string
+    kind   OutcomeKind
+    status i32
+    value  i64
+}
+
+func ExecuteJob(alloc *mem.Allocator, baseUrl string, job Job) JobResult {
+    url := fmt.Sprintf(alloc, "{}/job/{}", baseUrl, job.id) orelse {
+        return JobResult{id: job.id, kind: OutcomeKind.Timeout, status: 0, value: 0}
+    }
+    resp := http.FetchWithTimeout(alloc, url, time.Millis(job.timeoutMs)) orelse {
+        return JobResult{id: job.id, kind: OutcomeKind.Timeout, status: 0, value: 0}
+    }
+    if resp.Status != 200 {
+        return JobResult{id: job.id, kind: OutcomeKind.HttpError, status: resp.Status, value: 0}
+    }
+    val := fmt.ParseI64(strings.Trim(resp.Body)) orelse {
+        return JobResult{id: job.id, kind: OutcomeKind.Timeout, status: 0, value: 0}
+    }
+    return JobResult{id: job.id, kind: OutcomeKind.Ok, status: 200, value: val}
+}
+
+func RunJobs(alloc *mem.Allocator, baseUrl string, jobs []Job, concurrency int) ![]JobResult {
+    mut results := mem.Alloc[JobResult](alloc, jobs.len) orelse return error.OutOfMemory
+    if jobs.len == 0 {
+        return results
+    }
+
+    workers := if concurrency < 1 { 1 } else if concurrency > jobs.len { jobs.len } else { concurrency }
+    mut queue := make(chan int, jobs.len)
+    for i in 0..jobs.len {
+        queue <- i
+    }
+    close(queue)
+
+    mut outLock := shared[[]JobResult]{value: results}
+    scope {
+        for _ in 0..workers {
+            spawn func() {
+                mut workerAlloc := mem.HeapAllocator()
+                for idx in queue {
+                    res := ExecuteJob(&workerAlloc, baseUrl, jobs[idx])
+                    outLock.With(func(mut dst []JobResult) {
+                        dst[idx] = res
+                    })
+                }
+            }()
+        }
+    }
+
+    collections.SortBy(results, func(a JobResult, b JobResult) int {
+        return strings.Compare(a.id, b.id)
+    })
+    return results
+}

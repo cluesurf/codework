@@ -1,0 +1,290 @@
+import std.math.{ abs, pow, is_finite }
+
+type Token =
+    | LParen
+    | RParen
+    | Number { value: float64 }
+    | Ident { name: string }
+    | Op { symbol: string }
+
+type Expr =
+    | Num { value: float64 }
+    | Var { name: string }
+    | Neg { inner: Expr }
+    | Bin { op: string, left: Expr, right: Expr }
+    | Let { name: string, value_expr: Expr, body_expr: Expr }
+    | Call { name: string, args: List[Expr] }
+
+fun _is_digit(b: uint8) -> bool {
+    return b >= 48 && b <= 57
+}
+
+fun _is_ident_start(b: uint8) -> bool {
+    return (b >= 65 && b <= 90) || (b >= 97 && b <= 122) || b == 95
+}
+
+fun _is_ident_part(b: uint8) -> bool {
+    return _is_ident_start(b) || _is_digit(b)
+}
+
+fun _tokenize(src: string) -> List[Token]! {
+    let bytes = src.bytes()
+    let n = len(bytes)
+    let i: int64 = 0
+    let tokens: List[Token] = []
+
+    while i < n {
+        let b = bytes[i]
+        if b == 32 || b == 9 || b == 13 || b == 10 {
+            i += 1
+        } else if b == 40 {
+            tokens.push(Token.LParen)
+            i += 1
+        } else if b == 41 {
+            tokens.push(Token.RParen)
+            i += 1
+        } else if _is_digit(b) || (b == 45 && i + 1 < n && _is_digit(bytes[i + 1])) {
+            let start = i
+            if b == 45 {
+                i += 1
+            }
+            while i < n && _is_digit(bytes[i]) {
+                i += 1
+            }
+            if i < n && bytes[i] == 46 {
+                i += 1
+                if i >= n || !_is_digit(bytes[i]) {
+                    return error("syntax_error")
+                }
+                while i < n && _is_digit(bytes[i]) {
+                    i += 1
+                }
+            }
+            if i < n && (_is_ident_start(bytes[i]) || bytes[i] == 46) {
+                return error("syntax_error")
+            }
+            match src.slice(start, i).parse_float64() {
+                Ok { value } => tokens.push(Token.Number { value }),
+                Err { error } => return error("syntax_error"),
+            }
+        } else if b == 43 || b == 45 || b == 42 || b == 47 {
+            tokens.push(Token.Op { symbol: src.slice(i, i + 1) })
+            i += 1
+        } else if _is_ident_start(b) {
+            let start = i
+            while i < n && _is_ident_part(bytes[i]) {
+                i += 1
+            }
+            tokens.push(Token.Ident { name: src.slice(start, i) })
+        } else {
+            return error("syntax_error")
+        }
+    }
+
+    return tokens
+}
+
+fun _parse_expr(tokens: List[Token], pos: ref(mut(int64))) -> Expr! {
+    if pos >= len(tokens) {
+        return error("syntax_error")
+    }
+
+    match tokens[pos] {
+        Token.Number { value } => {
+            pos += 1
+            return Expr.Num { value }
+        },
+        Token.Ident { name } => {
+            pos += 1
+            return Expr.Var { name }
+        },
+        Token.LParen => {
+            pos += 1
+            if pos >= len(tokens) {
+                return error("syntax_error")
+            }
+            match tokens[pos] {
+                Token.Op { symbol } => {
+                    pos += 1
+                    let args: List[Expr] = []
+                    while pos < len(tokens) {
+                        match tokens[pos] {
+                            Token.RParen => {
+                                pos += 1
+                                if len(args) != 2 {
+                                    return error("arity_mismatch")
+                                }
+                                return Expr.Bin { op: symbol, left: args[0], right: args[1] }
+                            },
+                            _ => args.push(_parse_expr(tokens, pos)!),
+                        }
+                    }
+                    return error("syntax_error")
+                },
+                Token.Ident { name } => {
+                    pos += 1
+                    if name == "neg" {
+                        let args: List[Expr] = []
+                        while pos < len(tokens) {
+                            match tokens[pos] {
+                                Token.RParen => {
+                                    pos += 1
+                                    if len(args) != 1 {
+                                        return error("arity_mismatch")
+                                    }
+                                    return Expr.Neg { inner: args[0] }
+                                },
+                                _ => args.push(_parse_expr(tokens, pos)!),
+                            }
+                        }
+                        return error("syntax_error")
+                    } else if name == "let" {
+                        if pos >= len(tokens) {
+                            return error("syntax_error")
+                        }
+                        let var_name = match tokens[pos] {
+                            Token.Ident { name } => name,
+                            _ => return error("syntax_error"),
+                        }
+                        pos += 1
+                        let val_expr = _parse_expr(tokens, pos)!
+                        let body_expr = _parse_expr(tokens, pos)!
+                        if pos >= len(tokens) {
+                            return error("syntax_error")
+                        }
+                        match tokens[pos] {
+                            Token.RParen => {
+                                pos += 1
+                                return Expr.Let { name: var_name, value_expr: val_expr, body_expr }
+                            },
+                            _ => return error("syntax_error"),
+                        }
+                    } else if name == "call" {
+                        if pos >= len(tokens) {
+                            return error("syntax_error")
+                        }
+                        let fn_name = match tokens[pos] {
+                            Token.Ident { name } => name,
+                            _ => return error("syntax_error"),
+                        }
+                        pos += 1
+                        let args: List[Expr] = []
+                        while pos < len(tokens) {
+                            match tokens[pos] {
+                                Token.RParen => {
+                                    pos += 1
+                                    return Expr.Call { name: fn_name, args }
+                                },
+                                _ => args.push(_parse_expr(tokens, pos)!),
+                            }
+                        }
+                        return error("syntax_error")
+                    }
+                    return error("syntax_error")
+                },
+                _ => return error("syntax_error"),
+            }
+        },
+        _ => return error("syntax_error"),
+    }
+}
+
+fun _eval_expr(expr: Expr, env: Map[string, float64]) -> float64! {
+    match expr {
+        Expr.Num { value } => return value,
+        Expr.Var { name } => {
+            if let v = env.get(name) {
+                return v
+            }
+            return error("unbound_variable")
+        },
+        Expr.Neg { inner } => {
+            let v = -_eval_expr(inner, env)!
+            if !is_finite(v) {
+                return error("division_by_zero")
+            }
+            return v
+        },
+        Expr.Bin { op, left, right } => {
+            let a = _eval_expr(left, env)!
+            let b = _eval_expr(right, env)!
+            let res = match op {
+                "+" => a + b,
+                "-" => a - b,
+                "*" => a * b,
+                "/" => {
+                    if b == 0.0 {
+                        return error("division_by_zero")
+                    }
+                    a / b
+                },
+                _ => return error("syntax_error"),
+            }
+            if !is_finite(res) {
+                return error("division_by_zero")
+            }
+            return res
+        },
+        Expr.Let { name, value_expr, body_expr } => {
+            let val = _eval_expr(value_expr, env)!
+            let next_env = env.clone()
+            next_env.set(name, val)
+            return _eval_expr(body_expr, next_env)
+        },
+        Expr.Call { name, args } => {
+            match name {
+                "abs" => {
+                    if len(args) != 1 { return error("arity_mismatch") }
+                    return abs(_eval_expr(args[0], env)!)
+                },
+                "min" => {
+                    if len(args) != 2 { return error("arity_mismatch") }
+                    let a = _eval_expr(args[0], env)!
+                    let b = _eval_expr(args[1], env)!
+                    return if a < b { a } else { b }
+                },
+                "max" => {
+                    if len(args) != 2 { return error("arity_mismatch") }
+                    let a = _eval_expr(args[0], env)!
+                    let b = _eval_expr(args[1], env)!
+                    return if a > b { a } else { b }
+                },
+                "pow" => {
+                    if len(args) != 2 { return error("arity_mismatch") }
+                    let a = _eval_expr(args[0], env)!
+                    let b = _eval_expr(args[1], env)!
+                    let res = pow(a, b)
+                    if !is_finite(res) { return error("division_by_zero") }
+                    return res
+                },
+                "clamp" => {
+                    if len(args) != 3 { return error("arity_mismatch") }
+                    let x = _eval_expr(args[0], env)!
+                    let lo = _eval_expr(args[1], env)!
+                    let hi = _eval_expr(args[2], env)!
+                    let step = if x > lo { x } else { lo }
+                    return if step < hi { step } else { hi }
+                },
+                _ => return error("unknown_function"),
+            }
+        },
+    }
+}
+
+fun evaluate_line(line: string) -> float64! {
+    let tokens = _tokenize(line)!
+    if len(tokens) == 0 {
+        return error("syntax_error")
+    }
+    let pos: int64 = 0
+    let ast = _parse_expr(tokens, pos)!
+    if pos != len(tokens) {
+        return error("syntax_error")
+    }
+    let env: Map[string, float64] = {}
+    let val = _eval_expr(ast, env)!
+    if !is_finite(val) {
+        return error("division_by_zero")
+    }
+    return if val == 0.0 { 0.0 } else { val }
+}

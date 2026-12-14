@@ -1,0 +1,24 @@
+import "std.fs"
+import "std.result"
+import "std.sanitize"
+import "./code"
+
+fn main() -> int uses IO, Args, Fs {
+    let argv: list[tainted[str]] = tainted_args()
+    if argv.len() < 2 {
+        println("Usage: matrix-multiplication <input_file>")
+        return 1
+    }
+
+    let path: str = sanitize_path(argv.get(1))
+    let text_res: Result[str, str] = fs_read_text(path)
+    let text: str = result_unwrap(text_res)
+    let sum_res: Result[MatrixSummary, str] = parse_and_multiply(text)
+    let s: MatrixSummary = result_unwrap(sum_res)
+
+    println("size " + s.size.to_str())
+    println("trace " + float_format(s.trace, 6))
+    println("sum " + float_format(s.sum, 6))
+    println("corners " + float_format(s.corner_first, 6) + " " + float_format(s.corner_mid, 6) + " " + float_format(s.corner_last, 6))
+    return 0
+}

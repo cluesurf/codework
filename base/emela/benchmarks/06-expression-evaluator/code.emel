@@ -1,0 +1,251 @@
+import Std.Bytes.{Bytes}
+import Std.Map.{Map}
+
+enum EvalError {
+  SyntaxError
+  UnboundVariable
+  UnknownFunction
+  ArityMismatch
+  DivisionByZero
+}
+
+enum Token {
+  LParen
+  RParen
+  Number(value: Float)
+  Ident(name: String)
+  Op(symbol: String)
+}
+
+enum Expr {
+  Num(value: Float)
+  Var(name: String)
+  Neg(inner: Expr)
+  Bin(op: String, left: Expr, right: Expr)
+  Let(name: String, value_expr: Expr, body_expr: Expr)
+  Call(name: String, args: List[Expr])
+}
+
+fn is_digit(b: Int) -> Bool {
+  b >= 48 && b <= 57
+}
+
+fn is_ident_start(b: Int) -> Bool {
+  (b >= 65 && b <= 90) || (b >= 97 && b <= 122) || b == 95
+}
+
+fn is_ident_part(b: Int) -> Bool {
+  is_ident_start(b) || is_digit(b)
+}
+
+fn scan_digits(bytes: Bytes, i: Int, n: Int) -> Int {
+  if i < n && is_digit(Bytes.get(bytes, i)) {
+    scan_digits(bytes, i + 1, n)
+  } else {
+    i
+  }
+}
+
+fn scan_ident(bytes: Bytes, i: Int, n: Int) -> Int {
+  if i < n && is_ident_part(Bytes.get(bytes, i)) {
+    scan_ident(bytes, i + 1, n)
+  } else {
+    i
+  }
+}
+
+fn tokenize_loop(src: String, bytes: Bytes, i: Int, n: Int, acc: List[Token]) -> List[Token] {
+  if i >= n {
+    List.reverse(acc)
+  } else {
+    b = Bytes.get(bytes, i)
+    if b == 32 || b == 9 || b == 13 || b == 10 {
+      tokenize_loop(src, bytes, i + 1, n, acc)
+    } else if b == 40 {
+      tokenize_loop(src, bytes, i + 1, n, [LParen, ..acc])
+    } else if b == 41 {
+      tokenize_loop(src, bytes, i + 1, n, [RParen, ..acc])
+    } else if is_digit(b) || (b == 45 && i + 1 < n && is_digit(Bytes.get(bytes, i + 1))) {
+      after_sign = if b == 45 { i + 1 } else { i }
+      after_int = scan_digits(bytes, after_sign, n)
+      end = if after_int < n && Bytes.get(bytes, after_int) == 46 {
+        if after_int + 1 >= n || !is_digit(Bytes.get(bytes, after_int + 1)) {
+          raise SyntaxError
+        }
+        scan_digits(bytes, after_int + 1, n)
+      } else {
+        after_int
+      }
+      if end < n && (is_ident_start(Bytes.get(bytes, end)) || Bytes.get(bytes, end) == 46) {
+        raise SyntaxError
+      }
+      String.slice(src, i, end) |> Float.parse match {
+        Some(v) -> tokenize_loop(src, bytes, end, n, [Number(value: v), ..acc])
+        None    -> raise SyntaxError
+      }
+    } else if b == 43 || b == 45 || b == 42 || b == 47 {
+      sym = String.slice(src, i, i + 1)
+      tokenize_loop(src, bytes, i + 1, n, [Op(symbol: sym), ..acc])
+    } else if is_ident_start(b) {
+      end = scan_ident(bytes, i, n)
+      name = String.slice(src, i, end)
+      tokenize_loop(src, bytes, end, n, [Ident(name:), ..acc])
+    } else {
+      raise SyntaxError
+    }
+  }
+}
+
+fn parse_args(tokens: List[Token], acc: List[Expr]) -> (List[Expr], List[Token]) {
+  tokens match {
+    []              -> raise SyntaxError
+    [RParen, ..rest] -> (List.reverse(acc), rest)
+    _               -> {
+      (arg, next) = parse_expr(tokens)
+      parse_args(next, [arg, ..acc])
+    }
+  }
+}
+
+fn parse_expr(tokens: List[Token]) -> (Expr, List[Token]) {
+  tokens match {
+    []                     -> raise SyntaxError
+    [Number(value:), ..rest] -> (Num(value:), rest)
+    [Ident(name:), ..rest]   -> (Var(name:), rest)
+    [LParen, ..after_open]   -> after_open match {
+      [Op(symbol:), ..tail] -> {
+        (args, rest) = parse_args(tail, [])
+        args match {
+          [left, right] -> (Bin(op: symbol, left:, right:), rest)
+          _             -> raise ArityMismatch
+        }
+      }
+      [Ident(name: "neg"), ..tail] -> {
+        (args, rest) = parse_args(tail, [])
+        args match {
+          [inner] -> (Neg(inner:), rest)
+          _       -> raise ArityMismatch
+        }
+      }
+      [Ident(name: "let"), Ident(name: var_name), ..tail] -> {
+        (value_expr, after_val) = parse_expr(tail)
+        (body_expr, after_body) = parse_expr(after_val)
+        after_body match {
+          [RParen, ..rest] -> (Let(name: var_name, value_expr:, body_expr:), rest)
+          _                -> raise SyntaxError
+        }
+      }
+      [Ident(name: "call"), Ident(name: fn_name), ..tail] -> {
+        (args, rest) = parse_args(tail, [])
+        (Call(name: fn_name, args:), rest)
+      }
+      _ -> raise SyntaxError
+    }
+    _ -> raise SyntaxError
+  }
+}
+
+fn eval_expr(expr: Expr, env: Map[String, Float]) -> Float {
+  expr match {
+    Num(value:) -> value
+    Var(name:) -> Map.get(env, name) match {
+      Some(v) -> v
+      None    -> raise UnboundVariable
+    }
+    Neg(inner:) -> {
+      v = 0.0 - eval_expr(inner, env)
+      if !Float.is_finite(v) { raise DivisionByZero }
+      v
+    }
+    Bin(op:, left:, right:) -> {
+      a = eval_expr(left, env)
+      b = eval_expr(right, env)
+      res = op match {
+        "+" -> a + b
+        "-" -> a - b
+        "*" -> a * b
+        "/" -> {
+          if b == 0.0 { raise DivisionByZero }
+          a / b
+        }
+        _   -> raise SyntaxError
+      }
+      if !Float.is_finite(res) { raise DivisionByZero }
+      res
+    }
+    Let(name:, value_expr:, body_expr:) -> {
+      v = eval_expr(value_expr, env)
+      eval_expr(body_expr, Map.insert(env, name, v))
+    }
+    Call(name:, args:) -> name match {
+      "abs" -> args match {
+        [x] -> Float.abs(eval_expr(x, env))
+        _   -> raise ArityMismatch
+      }
+      "min" -> args match {
+        [a, b] -> {
+          va = eval_expr(a, env)
+          vb = eval_expr(b, env)
+          if va < vb { va } else { vb }
+        }
+        _ -> raise ArityMismatch
+      }
+      "max" -> args match {
+        [a, b] -> {
+          va = eval_expr(a, env)
+          vb = eval_expr(b, env)
+          if va > vb { va } else { vb }
+        }
+        _ -> raise ArityMismatch
+      }
+      "pow" -> args match {
+        [a, b] -> {
+          res = Float.pow(eval_expr(a, env), eval_expr(b, env))
+          if !Float.is_finite(res) { raise DivisionByZero }
+          res
+        }
+        _ -> raise ArityMismatch
+      }
+      "clamp" -> args match {
+        [x, lo, hi] -> {
+          vx = eval_expr(x, env)
+          vlo = eval_expr(lo, env)
+          vhi = eval_expr(hi, env)
+          step = if vx > vlo { vx } else { vlo }
+          if step < vhi { step } else { vhi }
+        }
+        _ -> raise ArityMismatch
+      }
+      _ -> raise UnknownFunction
+    }
+  }
+}
+
+## Evaluate one S-expression line and format either `ok <value>` or `error <tag>`.
+fn evaluate_line_formatted(line: String) -> String {
+  {
+    bytes = String.to_bytes(line)
+    tokens = tokenize_loop(line, bytes, 0, Bytes.length(bytes), [])
+    tokens match {
+      [] -> raise SyntaxError
+      _  -> {
+        (ast, rest) = parse_expr(tokens)
+        rest match {
+          [] -> {
+            v = eval_expr(ast, Map.empty())
+            if !Float.is_finite(v) { raise DivisionByZero }
+            norm = if v == 0.0 { 0.0 } else { v }
+            "ok #{Float.format_fixed(norm, 6)}"
+          }
+          _ -> raise SyntaxError
+        }
+      }
+    }
+  } escape {
+    SyntaxError     -> "error syntax_error"
+    UnboundVariable -> "error unbound_variable"
+    UnknownFunction -> "error unknown_function"
+    ArityMismatch   -> "error arity_mismatch"
+    DivisionByZero  -> "error division_by_zero"
+  }
+}

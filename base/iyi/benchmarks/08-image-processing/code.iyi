@@ -1,0 +1,156 @@
+module code
+
+def clamp_int(v : Int32, lo : Int32, hi : Int32) : Int32
+  return lo if v < lo
+  return hi if v > hi
+  v
+end
+
+def parse_p6_header(buf : Bytes) : Tuple(Int32, Int32, Int32)
+  i = 0
+  tokens = Array(String).new
+  while tokens.size < 4 && i < buf.size
+    while i < buf.size && (buf[i] == 32_u8 || buf[i] == 9_u8 || buf[i] == 10_u8 || buf[i] == 13_u8)
+      i += 1
+    end
+    if i < buf.size && buf[i] == 35_u8
+      while i < buf.size && buf[i] != 10_u8
+        i += 1
+      end
+      next
+    end
+    start = i
+    while i < buf.size && buf[i] != 32_u8 && buf[i] != 9_u8 && buf[i] != 10_u8 && buf[i] != 13_u8 && buf[i] != 35_u8
+      i += 1
+    end
+    if i > start
+      tokens << String.new(buf[start, i - start])
+    end
+  end
+  raise "Expected binary P6 PPM with maxval 255" if tokens.size < 4 || tokens[0] != "P6" || tokens[3].to_i32 != 255
+  {tokens[1].to_i32, tokens[2].to_i32, i + 1}
+end
+
+pub def process_image(raw : Bytes, out_w : Int32, out_h : Int32) : Tuple(Bytes, Int32, Int32, Float64, Int64)
+  in_w, in_h, offset = parse_p6_header(raw)
+  in_pixels = in_w * in_h
+
+  gray = Array(Float64).new(in_pixels, 0.0)
+  p = offset
+  idx = 0
+  while idx < in_pixels
+    gray[idx] = 0.299 * raw[p].to_f64 + 0.587 * raw[p + 1].to_f64 + 0.114 * raw[p + 2].to_f64
+    p += 3
+    idx += 1
+  end
+
+  out_pixels = out_w * out_h
+  resized = Array(Float64).new(out_pixels, 0.0)
+  dy = 0
+  while dy < out_h
+    sy = out_h > 1 ? (dy.to_f64 * (in_h - 1).to_f64) / (out_h - 1).to_f64 : 0.0
+    y0 = sy.floor.to_i32
+    y1 = y0 + 1 < in_h ? y0 + 1 : in_h - 1
+    fy = sy - y0.to_f64
+    dx = 0
+    while dx < out_w
+      sx = out_w > 1 ? (dx.to_f64 * (in_w - 1).to_f64) / (out_w - 1).to_f64 : 0.0
+      x0 = sx.floor.to_i32
+      x1 = x0 + 1 < in_w ? x0 + 1 : in_w - 1
+      fx = sx - x0.to_f64
+      v00 = gray[y0 * in_w + x0]
+      v10 = gray[y0 * in_w + x1]
+      v01 = gray[y1 * in_w + x0]
+      v11 = gray[y1 * in_w + x1]
+      resized[dy * out_w + dx] =
+        (1.0 - fx) * (1.0 - fy) * v00 +
+        fx * (1.0 - fy) * v10 +
+        (1.0 - fx) * fy * v01 +
+        fx * fy * v11
+      dx += 1
+    end
+    dy += 1
+  end
+
+  weights = [1.0, 4.0, 6.0, 4.0, 1.0]
+  blurred = Array(Float64).new(out_pixels, 0.0)
+  y = 0
+  while y < out_h
+    x = 0
+    while x < out_w
+      acc = 0.0
+      ky = -2
+      while ky <= 2
+        sy_idx = clamp_int(y + ky, 0, out_h - 1) * out_w
+        wy = weights[ky + 2]
+        kx = -2
+        while kx <= 2
+          sx_idx = clamp_int(x + kx, 0, out_w - 1)
+          acc += resized[sy_idx + sx_idx] * wy * weights[kx + 2]
+          kx += 1
+        end
+        ky += 1
+      end
+      blurred[y * out_w + x] = acc / 256.0
+      x += 1
+    end
+    y += 1
+  end
+
+  edges = Array(Float64).new(out_pixels, 0.0)
+  min_v = Float64::INFINITY
+  max_v = -Float64::INFINITY
+  y = 0
+  while y < out_h
+    ym1 = clamp_int(y - 1, 0, out_h - 1) * out_w
+    y0 = y * out_w
+    yp1 = clamp_int(y + 1, 0, out_h - 1) * out_w
+    x = 0
+    while x < out_w
+      xl = clamp_int(x - 1, 0, out_w - 1)
+      xr = clamp_int(x + 1, 0, out_w - 1)
+      tl = blurred[ym1 + xl]
+      tc = blurred[ym1 + x]
+      tr = blurred[ym1 + xr]
+      ml = blurred[y0 + xl]
+      mr = blurred[y0 + xr]
+      bl = blurred[yp1 + xl]
+      bc = blurred[yp1 + x]
+      br = blurred[yp1 + xr]
+      gx = -tl + tr - 2.0 * ml + 2.0 * mr - bl + br
+      gy = -tl - 2.0 * tc - tr + bl + 2.0 * bc + br
+      mag = Math.sqrt(gx * gx + gy * gy)
+      edges[y0 + x] = mag
+      min_v = mag if mag < min_v
+      max_v = mag if mag > max_v
+      x += 1
+    end
+    y += 1
+  end
+
+  pixels = Bytes.new(out_pixels, 0_u8)
+  span = max_v - min_v
+  min_b = 255
+  max_b = 0
+  total = 0_i64
+
+  if span < 1e-12
+    min_b = 0
+    max_b = 0
+  else
+    scale = 255.0 / span
+    i = 0
+    while i < out_pixels
+      v = ((edges[i] - min_v) * scale + 0.5).floor.to_i32
+      v = clamp_int(v, 0, 255)
+      pixels[i] = v.to_u8
+      min_b = v if v < min_b
+      max_b = v if v > max_b
+      total += v.to_i64
+      i += 1
+    end
+  end
+
+  mean = total.to_f64 / out_pixels.to_f64
+  {pixels, min_b, max_b, mean, total}
+end

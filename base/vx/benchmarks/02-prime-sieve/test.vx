@@ -1,0 +1,16 @@
+// CLI harness for 02-prime-sieve in Vx.
+import std::env;
+import code;
+
+fn main() -> i32 {
+  let cli_args = env::args();
+  let limit: i64 = if cli_args.len() > 1 {
+    cli_args[1].parse_i64()
+  } else {
+    1000000
+  };
+
+  let result = code::prime_sieve(limit);
+  print(result.count, " ", result.last_prime, " ", result.sum);
+  return 0;
+}

@@ -1,0 +1,64 @@
+// Authored from upstream Vx documentation awaiting maintainer execution verification.
+// Dense square f64 matrix multiplication with explicit host DRAM placement.
+
+struct MatrixSummary {
+  size: i64,
+  trace: f64,
+  sum: f64,
+  corner_first: f64,
+  corner_mid: f64,
+  corner_last: f64,
+}
+
+fn multiply_matrices(
+  size: i64,
+  matrix_a: &Buffer<f64, Memory::CPU_DRAM>,
+  matrix_b: &Buffer<f64, Memory::CPU_DRAM>,
+) -> MatrixSummary {
+  let total = (size * size) as usize;
+  let mut matrix_c = Buffer<f64, Memory::CPU_DRAM>::fill(total, 0.0);
+
+  spawn on(Topology::CPU[0]) {
+    let mut i: i64 = 0;
+    while i < size {
+      let row_a = (i * size) as usize;
+      let row_c = (i * size) as usize;
+      let mut k: i64 = 0;
+      while k < size {
+        let a_ik = matrix_a[row_a + (k as usize)];
+        let row_b = (k * size) as usize;
+        let mut j: i64 = 0;
+        while j < size {
+          matrix_c[row_c + (j as usize)] = matrix_c[row_c + (j as usize)] + a_ik * matrix_b[row_b + (j as usize)];
+          j = j + 1;
+        }
+        k = k + 1;
+      }
+      i = i + 1;
+    }
+  }
+
+  let mut trace: f64 = 0.0;
+  let mut d: i64 = 0;
+  while d < size {
+    trace = trace + matrix_c[(d * size + d) as usize];
+    d = d + 1;
+  }
+
+  let mut sum: f64 = 0.0;
+  let mut idx: usize = 0;
+  while idx < total {
+    sum = sum + matrix_c[idx];
+    idx = idx + 1;
+  }
+
+  let mid = size / 2;
+  return MatrixSummary {
+    size,
+    trace,
+    sum,
+    corner_first: matrix_c[0],
+    corner_mid: matrix_c[(mid * size + mid) as usize],
+    corner_last: matrix_c[((size - 1) * size + (size - 1)) as usize],
+  };
+}

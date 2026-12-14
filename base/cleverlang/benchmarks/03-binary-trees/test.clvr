@@ -1,0 +1,31 @@
+import code.{makeTree, checkTree, runDepthIterations}
+
+export fun main(io: Io): Unit {
+  val args = io.args()
+  val maxDepth: U32 = if (args.len() > 1u64) {
+    args[1u64].parseU32().unwrapOr(14u32)
+  } else {
+    14u32
+  }
+
+  val minDepth: U32 = 4u32
+  val effectiveMax: U32 = if (minDepth + 2u32 > maxDepth) { minDepth + 2u32 } else { maxDepth }
+  val stretchDepth: U32 = effectiveMax + 1u32
+
+  val stretchTree = makeTree(stretchDepth)
+  val stretchCheck = checkTree(&stretchTree)
+  io.println("stretch tree of depth ${stretchDepth}\t check: ${stretchCheck}")
+
+  val longLivedTree = makeTree(effectiveMax)
+
+  var depth = minDepth
+  while (depth <= effectiveMax) {
+    val iterations: U32 = 1u32 << (effectiveMax - depth + minDepth)
+    val total = runDepthIterations(depth, iterations)
+    io.println("${iterations}\t trees of depth ${depth}\t check: ${total}")
+    depth = depth + 2u32
+  }
+
+  val longCheck = checkTree(&longLivedTree)
+  io.println("long lived tree of depth ${effectiveMax}\t check: ${longCheck}")
+}

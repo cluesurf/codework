@@ -1,0 +1,38 @@
+# 03-binary-trees in Pyfun
+
+type Tree = Leaf | Node Tree Tree
+
+let rec pure make_tree depth =
+  if depth <= 0:
+    Leaf
+  else:
+    Node (make_tree (depth - 1)) (make_tree (depth - 1))
+
+let rec pure check_tree tree =
+  match tree:
+    case Leaf: 1
+    case Node left right: 1 + check_tree left + check_tree right
+
+let pure run_binary_trees requested_depth =
+  let minimum_depth = 4
+  let effective_maximum =
+    if requested_depth < minimum_depth + 2:
+      minimum_depth + 2
+    else:
+      requested_depth
+  let stretch_depth = effective_maximum + 1
+  let stretch_check = make_tree stretch_depth |> check_tree
+  let mut lines = [f"stretch tree of depth {stretch_depth}\t check: {stretch_check}"]
+  let long_lived_tree = make_tree effective_maximum
+  let mut depth = minimum_depth
+  while depth <= effective_maximum:
+    let iterations = 1 << (effective_maximum - depth + minimum_depth)
+    let mut total = 0
+    let mut step = 0
+    while step < iterations:
+      total <- total + (make_tree depth |> check_tree)
+      step <- step + 1
+    lines <- List.append lines f"{iterations}\t trees of depth {depth}\t check: {total}"
+    depth <- depth + 2
+  let long_check = check_tree long_lived_tree
+  List.append lines f"long lived tree of depth {effective_maximum}\t check: {long_check}"

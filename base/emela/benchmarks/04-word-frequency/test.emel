@@ -1,0 +1,28 @@
+import Std.Platform.{Platform}
+import Std.Console.{Console}
+import Std.Process.{Process}
+import Std.Files.{Files}
+import Code
+
+fn main() {
+  with Platform {
+    console <- Console
+    process <- Process
+    files <- Files
+    args = process.args()
+    List.get(args, 1) match {
+      None -> console.print_error_line("Usage: word-frequency <input_file> [top_n]")
+      Some(path) -> {
+        top_n = List.get(args, 2)
+          |> Option.and_then(Int.parse)
+          |> Option.or(10)
+        raw = files.read_bytes(path)
+        summary = Code.count_words(raw)
+        summary.entries
+          |> List.take(top_n)
+          |> List.each(|e| console.print_line("#{e.word} #{e.count}"))
+        console.print_line("total #{summary.total_words} unique #{summary.unique_words}")
+      }
+    }
+  }
+}

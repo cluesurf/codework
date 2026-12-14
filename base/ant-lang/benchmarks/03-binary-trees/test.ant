@@ -1,0 +1,22 @@
+import "./code.ant" Code
+
+var rawDepth = Array.get(Os.args(), 0) ?? "14"
+var requested = Result.unwrapOr(Int.parse(rawDepth), 14)
+var minDepth = 4
+var effectiveMax = if requested < minDepth + 2 { minDepth + 2 } else { requested }
+var stretchDepth = effectiveMax + 1
+
+var stretchTree = Code.makeTree(stretchDepth)
+println("stretch tree of depth ${stretchDepth}\t check: ${Code.checkTree(stretchTree)}")
+
+var longLivedTree = Code.makeTree(effectiveMax)
+
+var depth = minDepth
+while depth <= effectiveMax {
+  var iterations = 1 << (effectiveMax - depth + minDepth)
+  var total = Code.checkDepth(depth, iterations)
+  println("${iterations}\t trees of depth ${depth}\t check: ${total}")
+  depth += 2
+}
+
+println("long lived tree of depth ${effectiveMax}\t check: ${Code.checkTree(longLivedTree)}")

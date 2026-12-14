@@ -1,0 +1,59 @@
+struct Job {
+  id: String,
+  timeoutMs: U64,
+}
+
+enum JobOutcome {
+  Ok(value: I64),
+  HttpError(status: U32),
+  Timeout,
+}
+
+struct JobResult {
+  id: String,
+  outcome: JobOutcome,
+}
+
+export fun parseJobs(text: &String): Vec<Job> {
+  var jobs = Vec.new<Job>()
+  for (raw in text.lines()) {
+    val line = raw.trim()
+    if (line.len() == 0u64 || line.startsWith("#")) {
+      continue
+    }
+    val parts = line.splitWhitespace()
+    if (parts.len() >= 2u64) {
+      val timeoutMs = parts[1u64].parseU64().unwrapOr(1000u64)
+      jobs.push(Job(parts[0u64].clone(), timeoutMs))
+    }
+  }
+  jobs
+}
+
+fun executeJob(net: &Net, baseUrl: &String, job: &Job): JobResult {
+  val url = "${baseUrl}/job/${job.id}"
+  when (net.httpGetWithTimeout(&url, job.timeoutMs)) {
+    is Result.Ok(resp) -> {
+      if (resp.status == 200u32) {
+        when (resp.body.trim().parseI64()) {
+          is Result.Ok(v) -> JobResult(job.id.clone(), JobOutcome.Ok(v))
+          is Result.Err(_) -> JobResult(job.id.clone(), JobOutcome.Timeout)
+        }
+      } else {
+        JobResult(job.id.clone(), JobOutcome.HttpError(resp.status))
+      }
+    }
+    is Result.Err(_) -> JobResult(job.id.clone(), JobOutcome.Timeout)
+  }
+}
+
+export fun runJobs(io: &Io, baseUrl: &String, jobs: &Vec<Job>, concurrency: U64): Vec<JobResult> {
+  val limit = if (concurrency < 1u64) { 1u64 } else { concurrency }
+  val net = io.net()
+  var results = io.tasks().mapBounded(jobs, limit) { job ->
+    executeJob(&net, baseUrl, job)
+  }
+
+  results.sortBy { a, b -> a.id.compare(&b.id) }
+  results
+}

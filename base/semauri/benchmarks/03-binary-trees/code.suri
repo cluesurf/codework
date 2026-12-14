@@ -1,0 +1,42 @@
+# Complete binary tree allocation and checksum in Semauri.
+
+define function make_tree taking depth as number:
+  if depth is at most 0:
+    return record with is_leaf as true, left as empty, right as empty.
+  end.
+  let next_depth be depth minus 1.
+  let left_child be invoke make_tree to next_depth.
+  let right_child be invoke make_tree to next_depth.
+  return record with is_leaf as false, left as left_child, right as right_child.
+end.
+
+define function check_tree taking node as record:
+  if node.is_leaf is equal to true:
+    return 1.
+  end.
+  let left_sum be invoke check_tree to node.left.
+  let right_sum be invoke check_tree to node.right.
+  return 1 plus left_sum plus right_sum.
+end.
+
+define function power_of_two taking exponent as number:
+  let acc be 1.
+  let step be 0.
+  while step is less than exponent:
+    let acc be acc times 2.
+    let step be step plus 1.
+  end.
+  return acc.
+end.
+
+define function check_depth taking depth as number and iterations as number:
+  let total be 0.
+  let i be 0.
+  while i is less than iterations:
+    let tree be invoke make_tree to depth.
+    let check_val be invoke check_tree to tree.
+    let total be total plus check_val.
+    let i be i plus 1.
+  end.
+  return total.
+end.

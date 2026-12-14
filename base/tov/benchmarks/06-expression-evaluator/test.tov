@@ -1,0 +1,29 @@
+// CLI harness for 06-expression-evaluator in Tov.
+import * as fs from "node:fs"
+import * as process from "node:process"
+import { evaluateLine } from "./code"
+
+function main() {
+  const inputPath = process.argv[2]
+  if (inputPath === undefined) {
+    console.error("Usage: program <input_file>")
+    process.exit(1)
+  }
+
+  const lines = fs.readFileSync(inputPath, "utf8").split(/\r?\n/)
+  for (const raw of lines) {
+    const line = raw.trim()
+    if (line.length === 0 || line.startsWith("#")) {
+      continue
+    }
+    const outcome = evaluateLine(line)
+    if (outcome.kind === "ok") {
+      const normalized: f64 = Math.abs(outcome.value) < 1e-12 ? 0.0 : outcome.value
+      console.log(`ok ${normalized.toFixed(6)}`)
+    } else {
+      console.log(`error ${outcome.tag}`)
+    }
+  }
+}
+
+main()

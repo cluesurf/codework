@@ -1,0 +1,23 @@
+// CLI harness for 06-expression-evaluator in Chaos.
+import "./code.chaos" as bench
+
+let argv = cli_args()
+if len(argv) < 2 {
+  print("Usage: program <input_file>")
+  exit(1)
+}
+
+let lines = str_split_lines(read_file(argv[1]))
+for raw in lines {
+  let line = str_trim(raw)
+  if len(line) == 0 || str_starts_with(line, "#") {
+    continue
+  }
+  let outcome = bench.evaluate_line(line)
+  if outcome.ok {
+    let normalized = if math_abs(outcome.value) < 1e-12 { 0.0 } else { outcome.value }
+    print("ok " + format_fixed(normalized, 6))
+  } else {
+    print("error " + outcome.tag)
+  }
+}

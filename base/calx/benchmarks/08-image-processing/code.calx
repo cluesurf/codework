@@ -1,0 +1,182 @@
+import std.math
+
+pub struct ProcessedImage {
+    pgm_bytes: List<u8>,
+    width: i64,
+    height: i64,
+    min_byte: u8,
+    max_byte: u8,
+    mean: f64,
+    sum: i64,
+}
+
+struct P6Header {
+    width: i64,
+    height: i64,
+    offset: i64,
+}
+
+fn clamp_i64(v: i64, lo: i64, hi: i64) -> i64 {
+    if v < lo { return lo }
+    if v > hi { return hi }
+    return v
+}
+
+fn parse_p6_header(buf: &List<u8>) -> P6Header ! String {
+    let mut i: i64 = 0
+    let mut tokens: List<String> = List.new()
+    while tokens.len() < 4 && i < buf.len() {
+        while i < buf.len() && (buf[i] == 32u8 || buf[i] == 9u8 || buf[i] == 10u8 || buf[i] == 13u8) {
+            i += 1
+        }
+        if i < buf.len() && buf[i] == 35u8 {
+            while i < buf.len() && buf[i] != 10u8 {
+                i += 1
+            }
+            continue
+        }
+        let start = i
+        while i < buf.len() && buf[i] != 32u8 && buf[i] != 9u8 && buf[i] != 10u8 && buf[i] != 13u8 && buf[i] != 35u8 {
+            i += 1
+        }
+        if i > start {
+            tokens.push(String.from_utf8_unchecked(&buf.slice(start, i)))
+        }
+    }
+
+    if tokens.len() < 4 || tokens[0] != "P6" {
+        fail "invalid P6 PPM header"
+    }
+    let width = match tokens[1].parse_i64() { Some(v) => v, None => fail "invalid width" }
+    let height = match tokens[2].parse_i64() { Some(v) => v, None => fail "invalid height" }
+    let maxval = match tokens[3].parse_i64() { Some(v) => v, None => fail "invalid maxval" }
+    if width <= 0 || height <= 0 || maxval != 255 {
+        fail "unsupported P6 header values"
+    }
+    return P6Header { width: width, height: height, offset: i + 1 }
+}
+
+pub fn process_image(raw: &List<u8>, out_w: i64, out_h: i64, _workers: i64) -> ProcessedImage ! String {
+    let header = try parse_p6_header(raw)
+    let in_w = header.width
+    let in_h = header.height
+    let in_count = in_w * in_h
+    if raw.len() < header.offset + in_count * 3 {
+        fail "truncated P6 pixel payload"
+    }
+
+    let mut gray: List<f64> = List.filled(in_count, 0.0)
+    parallel for idx in 0..in_count {
+        let p = header.offset + idx * 3
+        gray[idx] = 0.299 * (raw[p] as f64) + 0.587 * (raw[p + 1] as f64) + 0.114 * (raw[p + 2] as f64)
+    }
+
+    let out_count = out_w * out_h
+    let mut resized: List<f64> = List.filled(out_count, 0.0)
+    parallel for dy in 0..out_h {
+        let sy = if out_h > 1 { (dy as f64) * ((in_h - 1) as f64) / ((out_h - 1) as f64) } else { 0.0 }
+        let y0 = std.math.floor(sy) as i64
+        let y1 = if y0 + 1 < in_h { y0 + 1 } else { in_h - 1 }
+        let fy = sy - (y0 as f64)
+        let mut dx: i64 = 0
+        while dx < out_w {
+            let sx = if out_w > 1 { (dx as f64) * ((in_w - 1) as f64) / ((out_w - 1) as f64) } else { 0.0 }
+            let x0 = std.math.floor(sx) as i64
+            let x1 = if x0 + 1 < in_w { x0 + 1 } else { in_w - 1 }
+            let fx = sx - (x0 as f64)
+            let v00 = gray[y0 * in_w + x0]
+            let v10 = gray[y0 * in_w + x1]
+            let v01 = gray[y1 * in_w + x0]
+            let v11 = gray[y1 * in_w + x1]
+            resized[dy * out_w + dx] = (1.0 - fx) * (1.0 - fy) * v00
+                + fx * (1.0 - fy) * v10
+                + (1.0 - fx) * fy * v01
+                + fx * fy * v11
+            dx += 1
+        }
+    }
+
+    let weights: [f64; 5] = [1.0, 4.0, 6.0, 4.0, 1.0]
+    let mut blurred: List<f64> = List.filled(out_count, 0.0)
+    parallel for y in 0..out_h {
+        let mut x: i64 = 0
+        while x < out_w {
+            let mut acc: f64 = 0.0
+            let mut ky: i64 = -2
+            while ky <= 2 {
+                let sy = clamp_i64(y + ky, 0, out_h - 1)
+                let wy = weights[ky + 2]
+                let mut kx: i64 = -2
+                while kx <= 2 {
+                    let sx = clamp_i64(x + kx, 0, out_w - 1)
+                    acc += resized[sy * out_w + sx] * wy * weights[kx + 2]
+                    kx += 1
+                }
+                ky += 1
+            }
+            blurred[y * out_w + x] = acc / 256.0
+            x += 1
+        }
+    }
+
+    let mut edges: List<f64> = List.filled(out_count, 0.0)
+    parallel for y in 0..out_h {
+        let ym1 = clamp_i64(y - 1, 0, out_h - 1) * out_w
+        let y0 = y * out_w
+        let yp1 = clamp_i64(y + 1, 0, out_h - 1) * out_w
+        let mut x: i64 = 0
+        while x < out_w {
+            let xm1 = clamp_i64(x - 1, 0, out_w - 1)
+            let xp1 = clamp_i64(x + 1, 0, out_w - 1)
+            let gx = -blurred[ym1 + xm1] + blurred[ym1 + xp1]
+                - 2.0 * blurred[y0 + xm1] + 2.0 * blurred[y0 + xp1]
+                - blurred[yp1 + xm1] + blurred[yp1 + xp1]
+            let gy = -blurred[ym1 + xm1] - 2.0 * blurred[ym1 + x] - blurred[ym1 + xp1]
+                + blurred[yp1 + xm1] + 2.0 * blurred[yp1 + x] + blurred[yp1 + xp1]
+            edges[y0 + x] = std.math.sqrt(gx * gx + gy * gy)
+            x += 1
+        }
+    }
+
+    let mut min_v: f64 = edges[0]
+    let mut max_v: f64 = edges[0]
+    let mut k: i64 = 1
+    while k < out_count {
+        if edges[k] < min_v { min_v = edges[k] }
+        if edges[k] > max_v { max_v = edges[k] }
+        k += 1
+    }
+
+    let span = max_v - min_v
+    let header_str = "P5\n{out_w} {out_h}\n255\n"
+    let mut pgm: List<u8> = List.with_capacity(header_str.len() + out_count)
+    pgm.extend_from_slice(header_str.as_bytes())
+
+    let mut min_byte: u8 = 255u8
+    let mut max_byte: u8 = 0u8
+    let mut sum: i64 = 0
+    let mut idx: i64 = 0
+    while idx < out_count {
+        let val: u8 = if span < 1e-12 {
+            0u8
+        } else {
+            let scaled = std.math.floor((edges[idx] - min_v) * 255.0 / span + 0.5)
+            if scaled < 0.0 { 0u8 } else if scaled > 255.0 { 255u8 } else { scaled as u8 }
+        }
+        pgm.push(val)
+        if val < min_byte { min_byte = val }
+        if val > max_byte { max_byte = val }
+        sum += val as i64
+        idx += 1
+    }
+
+    return ProcessedImage {
+        pgm_bytes: pgm,
+        width: out_w,
+        height: out_h,
+        min_byte: min_byte,
+        max_byte: max_byte,
+        mean: (sum as f64) / (out_count as f64),
+        sum: sum,
+    }
+}

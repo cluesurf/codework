@@ -1,0 +1,31 @@
+pub enum Tree {
+    Leaf,
+    Node(Box<Tree>, Box<Tree>),
+}
+
+pub fn make_tree(depth: i64) -> Tree {
+    if depth <= 0 {
+        return Tree.Leaf
+    }
+    let left = Box.new(make_tree(depth - 1))
+    let right = Box.new(make_tree(depth - 1))
+    return Tree.Node(left, right)
+}
+
+pub fn check_tree(node: &Tree) -> i64 {
+    match node {
+        Tree.Leaf => 1,
+        Tree.Node(left, right) => 1 + check_tree(left) + check_tree(right),
+    }
+}
+
+pub fn run_depth(depth: i64, iterations: i64) -> i64 {
+    let mut total: i64 = 0
+    let mut i: i64 = 0
+    while i < iterations {
+        let tree = make_tree(depth)
+        total += check_tree(&tree)
+        i += 1
+    }
+    return total
+}

@@ -1,0 +1,48 @@
+package org.codework.benchmark;
+
+public class Code {
+
+    public static final class SieveResult {
+        public final long count;
+        public final long lastPrime;
+        public final long totalSum;
+
+        public SieveResult(long count, long lastPrime, long totalSum) {
+            this.count = count;
+            this.lastPrime = lastPrime;
+            this.totalSum = totalSum;
+        }
+    }
+
+    public static SieveResult sievePrimes(int limit) {
+        if (limit < 2) {
+            return new SieveResult(0L, 0L, 0L);
+        }
+
+        boolean[] isPrime = new boolean[limit + 1];
+        for (int index = 2; index <= limit; index++) {
+            isPrime[index] = true;
+        }
+
+        for (int factor = 2; (long) factor * factor <= limit; factor++) {
+            if (isPrime[factor]) {
+                for (int multiple = factor * factor; multiple <= limit; multiple += factor) {
+                    isPrime[multiple] = false;
+                }
+            }
+        }
+
+        long count = 0L;
+        long lastPrime = 0L;
+        long totalSum = 0L;
+        for (int candidate = 2; candidate <= limit; candidate++) {
+            if (isPrime[candidate]) {
+                count++;
+                lastPrime = candidate;
+                totalSum += candidate;
+            }
+        }
+
+        return new SieveResult(count, lastPrime, totalSum);
+    }
+}

@@ -1,0 +1,49 @@
+use std.collections.{Map}
+
+pub struct WordCount:
+    word: string
+    count: i64
+
+pub struct WordSummary:
+    entries: List[WordCount]
+    total_words: i64
+    unique_words: i64
+
+pub fn count_words(bytes: &List[u8]) -> WordSummary:
+    mut counts: Map[string, i64] = Map::new()
+    mut current: List[u8] = []
+    mut total_words: i64 = 0
+
+    for b in bytes:
+        if b >= 65 && b <= 90:
+            current.push(b + 32)
+        elif b >= 97 && b <= 122:
+            current.push(b)
+        elif current.len() > 0:
+            word := string::from_ascii(&current)
+            prev := counts.get(&word).unwrap_or(0)
+            counts.insert(word, prev + 1)
+            total_words += 1
+            current.clear()
+
+    if current.len() > 0:
+        word := string::from_ascii(&current)
+        prev := counts.get(&word).unwrap_or(0)
+        counts.insert(word, prev + 1)
+        total_words += 1
+
+    mut entries: List[WordCount] = []
+    for (word, count) in counts.entries():
+        entries.push(WordCount { word: word, count: count })
+
+    entries.sort_by(fn(a: &WordCount, b: &WordCount) -> i32:
+        if a.count != b.count:
+            return if a.count > b.count: -1 else: 1
+        return a.word.compare(&b.word)
+    )
+
+    return WordSummary {
+        entries: entries,
+        total_words: total_words,
+        unique_words: counts.len(),
+    }

@@ -1,0 +1,31 @@
+use std/array
+use std/env
+use std/float
+use std/fs
+use std/int
+use std/list
+use std/string
+use code
+
+pub fn main() -> Unit !io = {
+  let args = env.args()
+  match args {
+    [] -> println("Usage: test.dawn <input_file>")
+    [path, ..] -> {
+      let tokens = fs.readText(path) |> string.splitWhitespace |> array.fromList
+      let size = int.parse(array.get(tokens, 0)) |> option.unwrapOr(1)
+      let count = size * size
+      let left = array.tabulate(count, i => float.parse(array.get(tokens, 1 + i)) |> option.unwrapOr(0.0))
+      let right = array.tabulate(count, i => float.parse(array.get(tokens, 1 + count + i)) |> option.unwrapOr(0.0))
+      let product = code.multiplyMatrices(size, left, right)
+      match code.summarizeMatrix(size, product) {
+        MatrixSummary(n, trace, total, c0, cm, cl) -> {
+          println("size ${n}")
+          println("trace ${float.formatFixed(trace, 6)}")
+          println("sum ${float.formatFixed(total, 6)}")
+          println("corners ${float.formatFixed(c0, 6)} ${float.formatFixed(cm, 6)} ${float.formatFixed(cl, 6)}")
+        }
+      }
+    }
+  }
+}

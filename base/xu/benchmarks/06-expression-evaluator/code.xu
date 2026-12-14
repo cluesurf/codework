@@ -1,0 +1,225 @@
+#errors
+#fmt
+#math
+#strconv
+
+struct Expr {
+    kind string
+    num f64
+    text string
+    args []Expr
+}
+
+fn is_ident(tok string) bool {
+    if tok.len == 0 { << false }
+    b0 := tok.byte_at(0)
+    ok0 := (b0 >= 65 && b0 <= 90) || (b0 >= 97 && b0 <= 122) || b0 == 95
+    if !ok0 { << false }
+    for i in 1:tok.len {
+        b := tok.byte_at(i)
+        ok := (b >= 65 && b <= 90) || (b >= 97 && b <= 122) || (b >= 48 && b <= 57) || b == 95
+        if !ok { << false }
+    }
+    << true
+}
+
+fn is_number(tok string) bool {
+    if tok.len == 0 { << false }
+    $i := 0
+    if tok.byte_at(0) == 45 {
+        if tok.len == 1 { << false }
+        i = 1
+    }
+    $before := 0
+    while i < tok.len && tok.byte_at(i) >= 48 && tok.byte_at(i) <= 57 {
+        before += 1
+        i += 1
+    }
+    if before == 0 { << false }
+    if i == tok.len { << true }
+    if tok.byte_at(i) != 46 { << false }
+    i += 1
+    $after := 0
+    while i < tok.len && tok.byte_at(i) >= 48 && tok.byte_at(i) <= 57 {
+        after += 1
+        i += 1
+    }
+    << after > 0 && i == tok.len
+}
+
+fn tokenize(line string) []string {
+    $tokens := []string{}
+    $i := 0
+    while i < line.len {
+        b := line.byte_at(i)
+        if b == 32 || b == 9 || b == 10 || b == 13 {
+            i += 1
+            ->
+        }
+        if b == 40 {
+            tokens.push("(")
+            i += 1
+            ->
+        }
+        if b == 41 {
+            tokens.push(")")
+            i += 1
+            ->
+        }
+        start := i
+        while i < line.len {
+            c := line.byte_at(i)
+            if c == 32 || c == 9 || c == 10 || c == 13 || c == 40 || c == 41 { <- }
+            i += 1
+        }
+        tokens.push(line[start:i])
+    }
+    << tokens
+}
+
+struct Parser {
+    tokens []string
+    pos int
+}
+
+fn (p $&Parser) parse_expr() Expr {
+    if p.pos >= p.tokens.len { >> errors.new("syntax_error") }
+    tok := p.tokens[p.pos]
+    p.pos += 1
+    if tok == ")" { >> errors.new("syntax_error") }
+
+    if tok != "(" {
+        if is_number(tok) {
+            val := strconv.parse_f64(tok) >>>
+            << Expr{kind: "num", num: val, text: "", args: []Expr{}}
+        }
+        if is_ident(tok) {
+            << Expr{kind: "var", num: 0.0, text: tok, args: []Expr{}}
+        }
+        >> errors.new("syntax_error")
+    }
+
+    if p.pos >= p.tokens.len || p.tokens[p.pos] == ")" { >> errors.new("syntax_error") }
+    head := p.tokens[p.pos]
+    p.pos += 1
+
+    if head == "let" {
+        if p.pos >= p.tokens.len { >> errors.new("syntax_error") }
+        name := p.tokens[p.pos]
+        p.pos += 1
+        if !is_ident(name) { >> errors.new("syntax_error") }
+        val_expr := p.parse_expr() >>>
+        body_expr := p.parse_expr() >>>
+        if p.pos >= p.tokens.len || p.tokens[p.pos] != ")" { >> errors.new("syntax_error") }
+        p.pos += 1
+        << Expr{kind: "let", num: 0.0, text: name, args: [val_expr, body_expr]}
+    }
+
+    if head == "call" {
+        if p.pos >= p.tokens.len { >> errors.new("syntax_error") }
+        name := p.tokens[p.pos]
+        p.pos += 1
+        if !is_ident(name) { >> errors.new("syntax_error") }
+        $args := []Expr{}
+        while p.pos < p.tokens.len && p.tokens[p.pos] != ")" {
+            arg := p.parse_expr() >>>
+            args.push(arg)
+        }
+        if p.pos >= p.tokens.len || p.tokens[p.pos] != ")" { >> errors.new("syntax_error") }
+        p.pos += 1
+        << Expr{kind: "call", num: 0.0, text: name, args: args}
+    }
+
+    if head == "neg" || head == "+" || head == "-" || head == "*" || head == "/" {
+        $args := []Expr{}
+        while p.pos < p.tokens.len && p.tokens[p.pos] != ")" {
+            arg := p.parse_expr() >>>
+            args.push(arg)
+        }
+        if p.pos >= p.tokens.len || p.tokens[p.pos] != ")" { >> errors.new("syntax_error") }
+        p.pos += 1
+        if head == "neg" {
+            if args.len != 1 { >> errors.new("arity_mismatch") }
+            << Expr{kind: "neg", num: 0.0, text: "", args: args}
+        }
+        if args.len != 2 { >> errors.new("arity_mismatch") }
+        << Expr{kind: "bin", num: 0.0, text: head, args: args}
+    }
+
+    >> errors.new("syntax_error")
+}
+
+fn eval_expr(expr &Expr, env &map[string]f64) f64 {
+    if expr.kind == "num" { << expr.num }
+    if expr.kind == "var" {
+        if !env.contains(expr.text) { >> errors.new("unbound_variable") }
+        << env[expr.text]
+    }
+    if expr.kind == "neg" {
+        v := eval_expr(&expr.args[0], env) >>>
+        << -v
+    }
+    if expr.kind == "bin" {
+        left := eval_expr(&expr.args[0], env) >>>
+        right := eval_expr(&expr.args[1], env) >>>
+        $out := 0.0
+        if expr.text == "+" { out = left + right }
+        else if expr.text == "-" { out = left - right }
+        else if expr.text == "*" { out = left * right }
+        else {
+            if right == 0.0 { >> errors.new("division_by_zero") }
+            out = left / right
+        }
+        if !math.is_finite(out) { >> errors.new("division_by_zero") }
+        << out
+    }
+    if expr.kind == "let" {
+        val := eval_expr(&expr.args[0], env) >>>
+        $child := env.clone()
+        child[expr.text] = val
+        << eval_expr(&expr.args[1], &child) >>>
+    }
+    if expr.kind == "call" {
+        $expected := -1
+        if expr.text == "abs" { expected = 1 }
+        else if expr.text == "min" || expr.text == "max" || expr.text == "pow" { expected = 2 }
+        else if expr.text == "clamp" { expected = 3 }
+        if expected < 0 { >> errors.new("unknown_function") }
+        if expr.args.len != expected { >> errors.new("arity_mismatch") }
+
+        $vals := []f64{}
+        for i in 0:expr.args.len {
+            v := eval_expr(&expr.args[i], env) >>>
+            vals.push(v)
+        }
+
+        $out := 0.0
+        if expr.text == "abs" { out = math.abs(vals[0]) }
+        else if expr.text == "min" { out = if vals[0] < vals[1] { vals[0] } else { vals[1] } }
+        else if expr.text == "max" { out = if vals[0] > vals[1] { vals[0] } else { vals[1] } }
+        else if expr.text == "pow" { out = math.pow(vals[0], vals[1]) }
+        else {
+            lo := if vals[0] > vals[1] { vals[0] } else { vals[1] }
+            out = if lo < vals[2] { lo } else { vals[2] }
+        }
+        if !math.is_finite(out) { >> errors.new("division_by_zero") }
+        << out
+    }
+    >> errors.new("syntax_error")
+}
+
+fn evaluate_line(line string) string {
+    $parser := Parser{tokens: tokenize(line), pos: 0}
+    expr := parser.parse_expr() >>> (err) {
+        << "error " + err.msg()
+    }
+    if parser.pos != parser.tokens.len {
+        << "error syntax_error"
+    }
+    env := map[string]f64{}
+    val := eval_expr(&expr, &env) >>> (err) {
+        << "error " + err.msg()
+    }
+    normalized := if math.abs(val) < 1e-12 { 0.0 } else { val }
+    << fmt.sprintf("ok %.6f", normalized)
+}
