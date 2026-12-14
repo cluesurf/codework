@@ -1,14 +1,64 @@
--- CLI harness for 02-prime-sieve in Prism.
-import Os
-import Code
+type SieveSummary = Summary(Int, Int, Int)
+
+fn parse_int_or(s : String, fallback : Int) : Int =
+  let n = byte_len(s)
+  if n == 0 then
+    fallback
+  else
+    var i := 0
+    var sign := 1
+    if byte_at(s, 0) == 45 then
+      sign := -1
+      i := 1
+    else ()
+    if i >= n then
+      fallback
+    else
+      var value := 0
+      while i < n do
+        let b = byte_at(s, i)
+        if b < 48 || b > 57 then
+          return fallback
+        else ()
+        value := value * 10 + (b - 48)
+        i += 1
+      sign * value
+
+fn prime_sieve(limit : Int) : SieveSummary =
+  if limit < 2 then
+    Summary(0, 0, 0)
+  else
+    var flags := array_new(limit + 1, true)
+    flags := array_set(flags, 0, false)
+    flags := array_set(flags, 1, false)
+    var p := 2
+    while p * p <= limit do
+      if array_get(flags, p) then
+        var m := p * p
+        while m <= limit do
+          flags := array_set(flags, m, false)
+          m += p
+      else ()
+      p += 1
+    var count := 0
+    var last_prime := 0
+    var total := 0
+    var n := 2
+    while n <= limit do
+      if array_get(flags, n) then
+        count += 1
+        last_prime := n
+        total += n
+      else ()
+      n += 1
+    Summary(count, last_prime, total)
 
 fn main() =
-  let cli_args = Os.args()
   let limit =
-    if Array.length(cli_args) > 1 then
-      parse_int_or(Array.get(cli_args, 1), 1000000)
+    if args_count() > 0 then
+      parse_int_or(arg(0), 1000000)
     else
       1000000
-  match Code.prime_sieve(limit) of
+  match prime_sieve(limit) of
     Summary(count, last_prime, total) =>
-      println("{count} {last_prime} {total}")
+      println("{show_int(count)} {show_int(last_prime)} {show_int(total)}")

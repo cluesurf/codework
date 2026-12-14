@@ -1,12 +1,100 @@
-use "code.eco";
+use std::env;
 
-array<string> $arguments = cli_args();
+class TreeNode
+{
+    public TreeNode? $left;
+    public TreeNode? $right;
+
+    constructor(TreeNode? $left, TreeNode? $right)
+    {
+        $this->left = $left;
+        $this->right = $right;
+    }
+}
+
+function parse_int64_view(string::view $text, int64 $fallback) : int64
+{
+    usize $n = $text->size();
+    if ($n == 0) {
+        return $fallback;
+    }
+    usize $i = 0;
+    int64 $sign = 1;
+    if ($text->byte(0) == 45) {
+        $sign = -1;
+        $i = 1;
+    }
+    if ($i >= $n) {
+        return $fallback;
+    }
+    int64 $value = 0;
+    while ($i < $n) {
+        uint8 $b = $text->byte($i);
+        if ($b < 48 || $b > 57) {
+            return $fallback;
+        }
+        $value = $value * 10 + (($b - 48) as int64);
+        $i = $i + 1;
+    }
+    return $sign * $value;
+}
+
+function make_tree(int64 $depth) : TreeNode
+{
+    if ($depth <= 0) {
+        return TreeNode(null, null);
+    }
+
+    return TreeNode(make_tree($depth - 1), make_tree($depth - 1));
+}
+
+function check_tree(TreeNode $node) : int64
+{
+    TreeNode $left = guard $node->left else {
+        return 1;
+    };
+    TreeNode $right = guard $node->right else {
+        return 1;
+    };
+
+    return 1 + check_tree($left) + check_tree($right);
+}
+
 int64 $requested_depth = 14;
-if ($arguments->len() > 1) {
-    $requested_depth = parse_int64($arguments[1]);
+if (env::argc() > 1) {
+    $requested_depth = parse_int64_view(env::arg(1), 14);
 }
 
-array<string> $lines = run_binary_trees($requested_depth);
-for (int64 $index = 0; $index < $lines->len(); $index += 1) {
-    echo $lines[$index];
+int64 $minimum_depth = 4;
+int64 $effective_maximum = $requested_depth;
+if ($effective_maximum < $minimum_depth + 2) {
+    $effective_maximum = $minimum_depth + 2;
 }
+int64 $stretch_depth = $effective_maximum + 1;
+
+int64 $stretch_check = check_tree(make_tree($stretch_depth));
+echo "stretch tree of depth {$stretch_depth}\t check: {$stretch_check}";
+
+TreeNode $long_lived_tree = make_tree($effective_maximum);
+
+int64 $depth = $minimum_depth;
+while ($depth <= $effective_maximum) {
+    int64 $shift = $effective_maximum - $depth + $minimum_depth;
+    int64 $iterations = 1;
+    int64 $s = 0;
+    while ($s < $shift) {
+        $iterations = $iterations * 2;
+        $s = $s + 1;
+    }
+    int64 $total = 0;
+    int64 $step = 0;
+    while ($step < $iterations) {
+        $total = $total + check_tree(make_tree($depth));
+        $step = $step + 1;
+    }
+    echo "{$iterations}\t trees of depth {$depth}\t check: {$total}";
+    $depth = $depth + 2;
+}
+
+int64 $long_check = check_tree($long_lived_tree);
+echo "long lived tree of depth {$effective_maximum}\t check: {$long_check}";

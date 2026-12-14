@@ -1,35 +1,69 @@
--- CLI harness for 03-binary-trees in Prism.
-import Os
-import Array
-import Code
+type Tree = Leaf | Branch(Tree, Tree)
 
-fn sum_trees(depth : Int, remaining : Int, acc : I64) : I64 =
-  if remaining <= 0 then acc
-  else sum_trees(depth, remaining - 1, acc + Code.check_tree(Code.make_tree(depth)))
-
-fn sweep_depths(depth : Int, min_depth : Int, max_depth : Int) : Unit =
-  if depth > max_depth then ()
+fn parse_int_or(s : String, fallback : Int) : Int =
+  let n = byte_len(s)
+  if n == 0 then
+    fallback
   else
-    let iterations = bit_shift_left(1, max_depth - depth + min_depth)
-    let total = sum_trees(depth, iterations, 0)
-    println("{iterations}\t trees of depth {depth}\t check: {total}")
-    sweep_depths(depth + 2, min_depth, max_depth)
+    var i := 0
+    var sign := 1
+    if byte_at(s, 0) == 45 then
+      sign := -1
+      i := 1
+    else ()
+    if i >= n then
+      fallback
+    else
+      var value := 0
+      while i < n do
+        let b = byte_at(s, i)
+        if b < 48 || b > 57 then
+          return fallback
+        else ()
+        value := value * 10 + (b - 48)
+        i += 1
+      sign * value
+
+fn make_tree(depth : Int) : Tree =
+  if depth <= 0 then
+    Leaf
+  else
+    Branch(make_tree(depth - 1), make_tree(depth - 1))
+
+fn check_tree(tree : Tree) : Int =
+  match tree of
+    Leaf => 1
+    Branch(left, right) => 1 + check_tree(left) + check_tree(right)
+
+fn sum_trees(depth : Int, iterations : Int) : Int =
+  var total := 0
+  var i := 0
+  while i < iterations do
+    total += check_tree(make_tree(depth))
+    i += 1
+  total
 
 fn main() =
-  let cli_args = Os.args()
   let min_depth = 4
   let requested =
-    if Array.length(cli_args) > 1 then
-      parse_int_or(Array.get(cli_args, 1), 14)
+    if args_count() > 0 then
+      parse_int_or(arg(0), 14)
     else
       14
   let effective_max = if requested < min_depth + 2 then min_depth + 2 else requested
   let stretch_depth = effective_max + 1
 
-  let stretch_check = Code.check_tree(Code.make_tree(stretch_depth))
-  println("stretch tree of depth {stretch_depth}\t check: {stretch_check}")
+  let stretch_check = check_tree(make_tree(stretch_depth))
+  println("stretch tree of depth {show_int(stretch_depth)}\t check: {show_int(stretch_check)}")
 
-  let long_lived = Code.make_tree(effective_max)
-  sweep_depths(min_depth, min_depth, effective_max)
-  let long_check = Code.check_tree(long_lived)
-  println("long lived tree of depth {effective_max}\t check: {long_check}")
+  let long_lived = make_tree(effective_max)
+
+  var depth := min_depth
+  while depth <= effective_max do
+    let iterations = int_pow(2, effective_max - depth + min_depth)
+    let total = sum_trees(depth, iterations)
+    println("{show_int(iterations)}\t trees of depth {show_int(depth)}\t check: {show_int(total)}")
+    depth += 2
+
+  let long_check = check_tree(long_lived)
+  println("long lived tree of depth {show_int(effective_max)}\t check: {show_int(long_check)}")

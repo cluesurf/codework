@@ -3,7 +3,7 @@ class TreeNode
     public TreeNode? $left;
     public TreeNode? $right;
 
-    public function __construct(TreeNode? $left, TreeNode? $right)
+    constructor(TreeNode? $left, TreeNode? $right)
     {
         $this->left = $left;
         $this->right = $right;
@@ -21,11 +21,12 @@ function make_tree(int64 $depth) : TreeNode
 
 function check_tree(TreeNode $node) : int64
 {
-    TreeNode? $left = $node->left;
-    TreeNode? $right = $node->right;
-    if ($left == null || $right == null) {
+    TreeNode $left = guard $node->left else {
         return 1;
-    }
+    };
+    TreeNode $right = guard $node->right else {
+        return 1;
+    };
 
     return 1 + check_tree($left) + check_tree($right);
 }
@@ -39,19 +40,29 @@ function run_binary_trees(int64 $requested_depth) : array<string>
     }
     int64 $stretch_depth = $effective_maximum + 1;
 
-    array<string> $lines = [];
+    array<string> $lines = array<string>();
     int64 $stretch_check = check_tree(make_tree($stretch_depth));
     $lines->push("stretch tree of depth {$stretch_depth}\t check: {$stretch_check}");
 
     TreeNode $long_lived_tree = make_tree($effective_maximum);
 
-    for (int64 $depth = $minimum_depth; $depth <= $effective_maximum; $depth += 2) {
-        int64 $iterations = 1 << ($effective_maximum - $depth + $minimum_depth);
+    int64 $depth = $minimum_depth;
+    while ($depth <= $effective_maximum) {
+        int64 $shift = $effective_maximum - $depth + $minimum_depth;
+        int64 $iterations = 1;
+        int64 $s = 0;
+        while ($s < $shift) {
+            $iterations = $iterations * 2;
+            $s = $s + 1;
+        }
         int64 $total = 0;
-        for (int64 $step = 0; $step < $iterations; $step += 1) {
-            $total += check_tree(make_tree($depth));
+        int64 $step = 0;
+        while ($step < $iterations) {
+            $total = $total + check_tree(make_tree($depth));
+            $step = $step + 1;
         }
         $lines->push("{$iterations}\t trees of depth {$depth}\t check: {$total}");
+        $depth = $depth + 2;
     }
 
     int64 $long_check = check_tree($long_lived_tree);

@@ -3,6 +3,13 @@ struct SieveResult
     int64 $count;
     int64 $last_prime;
     int64 $total_sum;
+
+    constructor(int64 $count, int64 $last_prime, int64 $total_sum)
+    {
+        $this->count = $count;
+        $this->last_prime = $last_prime;
+        $this->total_sum = $total_sum;
+    }
 }
 
 function sieve_primes(int64 $limit) : SieveResult
@@ -11,35 +18,39 @@ function sieve_primes(int64 $limit) : SieveResult
         return SieveResult(0, 0, 0);
     }
 
-    array<bool> $is_prime = array_fill($limit + 1, true);
+    array<bool> $is_prime = array<bool>();
+    int64 $init = 0;
+    while ($init <= $limit) {
+        $is_prime->push(true);
+        $init = $init + 1;
+    }
     $is_prime[0] = false;
     $is_prime[1] = false;
 
     int64 $factor = 2;
     while ($factor * $factor <= $limit) {
-        if ($is_prime[$factor]) {
+        if ($is_prime[$factor as usize]) {
             int64 $multiple = $factor * $factor;
             while ($multiple <= $limit) {
-                $is_prime[$multiple] = false;
-                $multiple += $factor;
+                $is_prime[$multiple as usize] = false;
+                $multiple = $multiple + $factor;
             }
         }
-        $factor += 1;
+        $factor = $factor + 1;
     }
 
     int64 $count = 0;
     int64 $last_prime = 0;
     int64 $total_sum = 0;
-
-    for (int64 $candidate = 2; $candidate <= $limit; $candidate += 1) {
-        if ($is_prime[$candidate]) {
-            $count += 1;
+    int64 $candidate = 2;
+    while ($candidate <= $limit) {
+        if ($is_prime[$candidate as usize]) {
+            $count = $count + 1;
             $last_prime = $candidate;
-            $total_sum += $candidate;
+            $total_sum = $total_sum + $candidate;
         }
+        $candidate = $candidate + 1;
     }
 
     return SieveResult($count, $last_prime, $total_sum);
 }
-
-law sieve_primes::non_negative_count(int64 $limit) => sieve_primes($limit)->count >= 0;

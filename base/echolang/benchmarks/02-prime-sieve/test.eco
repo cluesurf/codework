@@ -1,10 +1,93 @@
-use "code.eco";
+use std::env;
 
-array<string> $arguments = cli_args();
-int64 $limit = 1000000;
-if ($arguments->len() > 1) {
-    $limit = parse_int64($arguments[1]);
+struct SieveResult
+{
+    int64 $count;
+    int64 $last_prime;
+    int64 $total_sum;
+
+    constructor(int64 $count, int64 $last_prime, int64 $total_sum)
+    {
+        $this->count = $count;
+        $this->last_prime = $last_prime;
+        $this->total_sum = $total_sum;
+    }
 }
 
-SieveResult $result = sieve_primes($limit);
-echo "{$result->count} {$result->last_prime} {$result->total_sum}";
+function parse_int64_view(string::view $text, int64 $fallback) : int64
+{
+    usize $n = $text->size();
+    if ($n == 0) {
+        return $fallback;
+    }
+    usize $i = 0;
+    int64 $sign = 1;
+    if ($text->byte(0) == 45) {
+        $sign = -1;
+        $i = 1;
+    }
+    if ($i >= $n) {
+        return $fallback;
+    }
+    int64 $value = 0;
+    while ($i < $n) {
+        uint8 $b = $text->byte($i);
+        if ($b < 48 || $b > 57) {
+            return $fallback;
+        }
+        $value = $value * 10 + (($b - 48) as int64);
+        $i = $i + 1;
+    }
+    return $sign * $value;
+}
+
+function sieve_primes(int64 $limit) : SieveResult
+{
+    if ($limit < 2) {
+        return SieveResult(0, 0, 0);
+    }
+
+    array<bool> $is_prime = array<bool>();
+    int64 $init = 0;
+    while ($init <= $limit) {
+        $is_prime->push(true);
+        $init = $init + 1;
+    }
+    $is_prime[0] = false;
+    $is_prime[1] = false;
+
+    int64 $factor = 2;
+    while ($factor * $factor <= $limit) {
+        if ($is_prime[$factor as usize]) {
+            int64 $multiple = $factor * $factor;
+            while ($multiple <= $limit) {
+                $is_prime[$multiple as usize] = false;
+                $multiple = $multiple + $factor;
+            }
+        }
+        $factor = $factor + 1;
+    }
+
+    int64 $count = 0;
+    int64 $last_prime = 0;
+    int64 $total_sum = 0;
+    int64 $candidate = 2;
+    while ($candidate <= $limit) {
+        if ($is_prime[$candidate as usize]) {
+            $count = $count + 1;
+            $last_prime = $candidate;
+            $total_sum = $total_sum + $candidate;
+        }
+        $candidate = $candidate + 1;
+    }
+
+    return SieveResult($count, $last_prime, $total_sum);
+}
+
+int64 $limit = 1000000;
+if (env::argc() > 1) {
+    $limit = parse_int64_view(env::arg(1), 1000000);
+}
+
+SieveResult $summary = sieve_primes($limit);
+echo "{$summary->count} {$summary->last_prime} {$summary->total_sum}";

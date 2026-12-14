@@ -1,15 +1,12 @@
--- Authored from upstream Prism documentation awaiting maintainer execution verification.
--- Recursive complete binary tree allocation and checksum traversal with algebraic data types.
+type Tree = Leaf | Branch(Tree, Tree)
 
-pub type Tree =
-  | Leaf
-  | Branch(Tree, Tree)
+fn make_tree(depth : Int) : Tree =
+  if depth <= 0 then
+    Leaf
+  else
+    Branch(make_tree(depth - 1), make_tree(depth - 1))
 
-pub fn make_tree(depth : Int) : Tree =
-  if depth <= 0 then Leaf
-  else Branch(make_tree(depth - 1), make_tree(depth - 1))
-
-pub fn check_tree(tree : Tree) : I64 =
+fn check_tree(tree : Tree) : Int =
   match tree of
     Leaf => 1
     Branch(left, right) => 1 + check_tree(left) + check_tree(right)
