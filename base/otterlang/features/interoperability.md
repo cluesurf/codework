@@ -15,3 +15,10 @@ Begin ordinary executable programs at a named function.
 - Support: built in
 
 Declare procedures supplied using an external calling convention.
+
+## Zero overhead FFI
+
+- Feature slug: `zero-overhead-ffi`
+- Support: built in
+
+Invoke native C functions directly without marshaling wrappers or runtime locks.

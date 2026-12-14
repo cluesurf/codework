@@ -24,6 +24,13 @@ Restrict a stream to instants selected by another stream.
 
 Refer to the preceding value on a stream clock.
 
+## Stream connectors
+
+- Feature slug: `stream-connectors`
+- Support: built in
+
+Represent transported quantities using flow dependent mixing.
+
 ## Synchronous instants
 
 - Feature slug: `synchronous-instants`

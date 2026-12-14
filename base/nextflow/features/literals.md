@@ -9,6 +9,13 @@ Source representations for text strings numbers bytes and symbols.
 
 Include literal line breaks inside a string.
 
+## Regex literals
+
+- Feature slug: `regex-literals`
+- Support: built in
+
+Parse regular expressions directly in source.
+
 ## String interpolation
 
 - Feature slug: `string-interpolation`

@@ -16,6 +16,13 @@ Select a branch that yields a value.
 
 Select a statement block based on a test.
 
+## Continue
+
+- Feature slug: `continue`
+- Support: built in
+
+Skip the remainder of the current iteration.
+
 ## Early return
 
 - Feature slug: `early-return`
@@ -23,9 +30,30 @@ Select a statement block based on a test.
 
 Leave a function before the final statement.
 
+## Expression blocks
+
+- Feature slug: `expression-blocks`
+- Support: built in
+
+Use a sequence of statements with a final result as an expression.
+
+## Guard statements
+
+- Feature slug: `guard-statements`
+- Support: built in
+
+Require an exit on failed conditions and retain successful bindings.
+
 ## Iterator loops
 
 - Feature slug: `iterator-loops`
 - Support: built in
 
 Consume elements through an iteration protocol.
+
+## Pretest loops
+
+- Feature slug: `pretest-loops`
+- Support: built in
+
+Check the condition before each iteration.

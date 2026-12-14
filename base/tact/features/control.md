@@ -9,12 +9,33 @@ Branching loops early exits generators coroutines and continuations.
 
 Select a statement block based on a test.
 
+## Continue
+
+- Feature slug: `continue`
+- Support: built in
+
+Skip the remainder of the current iteration.
+
+## Counted loops
+
+- Feature slug: `counted-loops`
+- Support: built in
+
+Iterate a control variable through numeric bounds.
+
 ## Early return
 
 - Feature slug: `early-return`
 - Support: built in
 
 Leave a function before the final statement.
+
+## Posttest loops
+
+- Feature slug: `posttest-loops`
+- Support: built in
+
+Run a body before testing continuation.
 
 ## Pretest loops
 

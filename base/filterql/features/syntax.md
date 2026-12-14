@@ -16,12 +16,26 @@ Allow blocks conditionals and loops to produce values without statement barriers
 
 Close compound blocks with explicit end keywords instead of braces or indentation.
 
+## Optional semicolons
+
+- Feature slug: `optional-semicolons`
+- Support: built in
+
+Allow statement terminators to be omitted at line boundaries.
+
 ## Brace delimited blocks
 
 - Feature slug: `brace-delimited-blocks`
 - Support: unsupported
 
 Group statements and declarations with explicit curly braces.
+
+## Line comments
+
+- Feature slug: `line-comments`
+- Support: unsupported
+
+Ignore text through the end of a line.
 
 ## Significant indentation
 

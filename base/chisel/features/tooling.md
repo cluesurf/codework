@@ -22,3 +22,10 @@ Define build graphs targets and compilation steps directly inside the standard t
 - Support: built in
 
 Provide official IDE completion navigation refactoring and live diagnostics via LSP.
+
+## Built in test blocks
+
+- Feature slug: `built-in-test-blocks`
+- Support: library
+
+Declare tests directly alongside definitions with dedicated syntax.

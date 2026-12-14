@@ -24,6 +24,13 @@ Select where a producer is evaluated within consumer loops.
 
 Describe tiling fusion and placement separately from algorithm definitions.
 
+## First class index domains
+
+- Feature slug: `first-class-index-domains`
+- Support: built in
+
+Represent the index set separately from the array it indexes.
+
 ## Forward and reverse mode AD
 
 - Feature slug: `forward-and-reverse-mode-ad`

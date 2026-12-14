@@ -15,3 +15,10 @@ Select a statement block based on a test.
 - Support: built in
 
 Leave a function before the final statement.
+
+## Pretest loops
+
+- Feature slug: `pretest-loops`
+- Support: unsupported
+
+Check the condition before each iteration.

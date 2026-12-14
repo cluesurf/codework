@@ -16,6 +16,13 @@ Include literal line breaks inside a string.
 
 Express absence through a dedicated literal.
 
+## Raw strings
+
+- Feature slug: `raw-strings`
+- Support: built in
+
+Suppress ordinary backslash processing in text.
+
 ## String literals
 
 - Feature slug: `string-literals`

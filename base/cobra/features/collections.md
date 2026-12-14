@@ -23,6 +23,13 @@ Construct elements through generators and filters.
 
 List keys and their values inside a single expression.
 
+## Set literals
+
+- Feature slug: `set-literals`
+- Support: built in
+
+Construct a collection of distinct values directly.
+
 ## Slices
 
 - Feature slug: `slices`

@@ -23,12 +23,26 @@ Balance opening and closing comment delimiters inside comments.
 
 Permit a final comma after the last item in lists parameters and records.
 
+## Unicode identifiers
+
+- Feature slug: `unicode-identifiers`
+- Support: built in
+
+Allow letters outside ASCII in names.
+
 ## Brace delimited blocks
 
 - Feature slug: `brace-delimited-blocks`
 - Support: unsupported
 
 Group statements and declarations with explicit curly braces.
+
+## Explicit line continuation
+
+- Feature slug: `explicit-line-continuation`
+- Support: unsupported
+
+Escape a newline to keep reading the statement.
 
 ## Significant indentation
 

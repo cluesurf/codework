@@ -16,6 +16,13 @@ Define a function directly inside an expression.
 
 Supply a value for an omitted parameter.
 
+## Higher order functions
+
+- Feature slug: `higher-order-functions`
+- Support: built in
+
+Accept or return functions.
+
 ## Short circuit logic
 
 - Feature slug: `short-circuit-logic`

@@ -29,3 +29,10 @@ Leave a function before the final statement.
 - Support: built in
 
 Check the condition before each iteration.
+
+## Unconditional goto
+
+- Feature slug: `unconditional-goto`
+- Support: unsupported
+
+Transfer directly to a named label.

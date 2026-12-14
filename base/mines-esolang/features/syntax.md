@@ -9,6 +9,13 @@ Source grammar delimiters identifiers operators and notation.
 
 Ignore text through the end of a line.
 
+## Optional semicolons
+
+- Feature slug: `optional-semicolons`
+- Support: built in
+
+Allow statement terminators to be omitted at line boundaries.
+
 ## Brace delimited blocks
 
 - Feature slug: `brace-delimited-blocks`

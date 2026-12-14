@@ -2,6 +2,20 @@
 
 Source representations for text strings numbers bytes and symbols.
 
+## Multiline strings
+
+- Feature slug: `multiline-strings`
+- Support: built in
+
+Include literal line breaks inside a string.
+
+## Numeric suffixes
+
+- Feature slug: `numeric-suffixes`
+- Support: built in
+
+Choose a numeric type at the literal site.
+
 ## String interpolation
 
 - Feature slug: `string-interpolation`

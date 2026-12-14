@@ -57,3 +57,10 @@ Write text directly in a program.
 - Support: built in
 
 Spell arbitrary Unicode scalar values inside text literals by code point.
+
+## Null literal
+
+- Feature slug: `null-literal`
+- Support: unsupported
+
+Express absence through a dedicated literal.

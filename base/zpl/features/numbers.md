@@ -9,6 +9,13 @@ Numeric types precision overflow modes arithmetic and units.
 
 Represent truth and falsity as distinct values.
 
+## Complex numbers
+
+- Feature slug: `complex-numbers`
+- Support: built in
+
+Support arithmetic over real and imaginary components.
+
 ## Fixed width integers
 
 - Feature slug: `fixed-width-integers`

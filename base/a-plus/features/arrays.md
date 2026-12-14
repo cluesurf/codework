@@ -10,6 +10,13 @@ Multidimensional arrays tensors broadcasting and automatic differentiation.
 
 Return indices that would order the input.
 
+## Rank operator
+
+- Feature slug: `rank-operator`
+- Support: built in
+
+Apply a verb to cells of chosen dimensionality.
+
 ## Array broadcasting
 
 - Feature slug: `array-broadcasting`

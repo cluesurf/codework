@@ -2,6 +2,13 @@
 
 Variable scoping assignment destructuring and lexical visibility.
 
+## Blank discard identifier
+
+- Feature slug: `blank-discard-identifier`
+- Support: built in
+
+Ignore an unused value or binding explicitly with a dedicated placeholder name.
+
 ## Block scope
 
 - Feature slug: `block-scope`
@@ -22,6 +29,13 @@ Forbid reassignment of a bound name.
 - Support: built in
 
 Resolve free names using surrounding source scopes.
+
+## Shadowing
+
+- Feature slug: `shadowing`
+- Support: built in
+
+Introduce a new binding with an existing spelling.
 
 ## Variable assignment
 

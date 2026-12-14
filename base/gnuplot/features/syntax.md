@@ -9,6 +9,13 @@ Source grammar delimiters identifiers operators and notation.
 
 Group statements and declarations with explicit curly braces.
 
+## Command substitution
+
+- Feature slug: `command-substitution`
+- Support: built in
+
+Capture the output of a command inside an expression.
+
 ## Explicit line continuation
 
 - Feature slug: `explicit-line-continuation`

@@ -15,3 +15,10 @@ Expose program structure using ordinary language data.
 - Support: built in
 
 Evaluate language text or forms during execution.
+
+## Hygienic macros
+
+- Feature slug: `hygienic-macros`
+- Support: unsupported
+
+Preserve binding relationships across expansion.

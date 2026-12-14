@@ -15,3 +15,10 @@ Ship dependency resolution manifests and registry publishing with the core toolc
 - Support: built in
 
 Evaluate expressions and inspect live definitions interactively in a shell.
+
+## Language server protocol
+
+- Feature slug: `language-server`
+- Support: library
+
+Provide official IDE completion navigation refactoring and live diagnostics via LSP.

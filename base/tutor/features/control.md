@@ -16,6 +16,13 @@ Select a statement block based on a test.
 
 Iterate a control variable through numeric bounds.
 
+## Early return
+
+- Feature slug: `early-return`
+- Support: built in
+
+Leave a function before the final statement.
+
 ## Unconditional goto
 
 - Feature slug: `unconditional-goto`

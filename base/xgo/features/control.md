@@ -29,3 +29,24 @@ Leave a function before the final statement.
 - Support: built in
 
 Consume elements through an iteration protocol.
+
+## Labeled exits
+
+- Feature slug: `labeled-exits`
+- Support: built in
+
+Leave a chosen enclosing loop or block.
+
+## Pretest loops
+
+- Feature slug: `pretest-loops`
+- Support: built in
+
+Check the condition before each iteration.
+
+## Three clause loops
+
+- Feature slug: `three-clause-loops`
+- Support: built in
+
+Separate initialization condition and update in a loop header.

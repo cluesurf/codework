@@ -2,6 +2,20 @@
 
 Compilation strategies virtual machines targets and binary distribution.
 
+## Bytecode virtual machine
+
+- Feature slug: `bytecode-virtual-machine`
+- Support: built in
+
+Execute portable instruction bytecode inside a managed runtime engine.
+
+## Single static binary distribution
+
+- Feature slug: `single-static-binary-distribution`
+- Support: built in
+
+Ship a self-contained executable requiring no external runtime or shared libraries.
+
 ## Source interpretation
 
 - Feature slug: `source-interpretation`
@@ -15,3 +29,10 @@ Execute scripts directly from source text or syntax trees without an explicit bu
 - Support: built in
 
 Compile modules directly to portable WebAssembly binaries for browsers and WASI.
+
+## Native compilation
+
+- Feature slug: `native-compilation`
+- Support: unsupported
+
+Compile source code ahead of time into standalone native machine-code executables.

@@ -9,6 +9,13 @@ Classes inheritance traits prototypes and dynamic dispatch.
 
 Define a shared blueprint for instances.
 
+## Constructors
+
+- Feature slug: `constructors`
+- Support: built in
+
+Establish initial object state at creation.
+
 ## Private fields
 
 - Feature slug: `private-fields`

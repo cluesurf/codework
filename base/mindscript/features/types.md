@@ -15,3 +15,31 @@ Mix annotated and dynamically checked regions.
 - Support: built in
 
 Distinguish references that permit null.
+
+## Structural compatibility
+
+- Feature slug: `structural-compatibility`
+- Support: built in
+
+Compare available members to decide compatibility.
+
+## Type aliases
+
+- Feature slug: `type-aliases`
+- Support: built in
+
+Give another name to an existing type.
+
+## Type inference
+
+- Feature slug: `type-inference`
+- Support: built in
+
+Deduce expression and declaration types without explicit annotations.
+
+## Union types
+
+- Feature slug: `union-types`
+- Support: built in
+
+Accept values from any listed alternative.

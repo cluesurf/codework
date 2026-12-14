@@ -22,3 +22,17 @@ Represent truth and falsity as distinct values.
 - Support: built in
 
 Choose an integer type with a fixed representation width.
+
+## Shift operators
+
+- Feature slug: `shift-operators`
+- Support: built in
+
+Move bits by a specified number of positions.
+
+## Floating point numbers
+
+- Feature slug: `floating-point-numbers`
+- Support: unsupported
+
+Represent approximate values with a significand and exponent.

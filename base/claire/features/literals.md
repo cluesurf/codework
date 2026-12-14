@@ -15,3 +15,10 @@ Represent one character or code unit as a distinct value.
 - Support: built in
 
 Write text directly in a program.
+
+## Symbol literals
+
+- Feature slug: `symbol-literals`
+- Support: built in
+
+Denote interned names as data.

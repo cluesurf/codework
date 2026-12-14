@@ -15,3 +15,10 @@ Declare named alternatives.
 - Support: built in
 
 Construct an object by listing properties inline.
+
+## Records
+
+- Feature slug: `records`
+- Support: built in
+
+Group named fields in one value.

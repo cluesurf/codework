@@ -8,3 +8,10 @@ FFI calling conventions ABI compatibility reflection and runtime hosting.
 - Support: built in
 
 Begin ordinary executable programs at a named function.
+
+## Foreign function declarations
+
+- Feature slug: `foreign-function-declarations`
+- Support: built in
+
+Declare procedures supplied using an external calling convention.

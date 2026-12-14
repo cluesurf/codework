@@ -15,3 +15,17 @@ Write text directly in a program.
 - Support: workaround
 
 Include literal line breaks inside a string.
+
+## String interpolation
+
+- Feature slug: `string-interpolation`
+- Support: workaround
+
+Evaluate expressions inside text.
+
+## Null literal
+
+- Feature slug: `null-literal`
+- Support: unsupported
+
+Express absence through a dedicated literal.

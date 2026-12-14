@@ -23,12 +23,26 @@ Ignore text through the end of a line.
 
 Balance opening and closing comment delimiters inside comments.
 
+## Optional semicolons
+
+- Feature slug: `optional-semicolons`
+- Support: built in
+
+Allow statement terminators to be omitted at line boundaries.
+
 ## Significant indentation
 
 - Feature slug: `significant-indentation`
 - Support: built in
 
 Use indentation to delimit blocks.
+
+## Unicode identifiers
+
+- Feature slug: `unicode-identifiers`
+- Support: built in
+
+Allow letters outside ASCII in names.
 
 ## Brace delimited blocks
 

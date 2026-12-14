@@ -2,6 +2,13 @@
 
 Composite structures algebraic sums memory layouts and properties.
 
+## Anonymous records
+
+- Feature slug: `anonymous-records`
+- Support: built in
+
+Construct a structural record without declaring a named type.
+
 ## Object literals
 
 - Feature slug: `object-literals`

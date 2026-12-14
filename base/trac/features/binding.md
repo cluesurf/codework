@@ -15,3 +15,10 @@ Resolve a binding from the active call chain.
 - Support: built in
 
 Make definitions visible within their own initializers.
+
+## Lexical scope
+
+- Feature slug: `lexical-scope`
+- Support: unsupported
+
+Resolve free names using surrounding source scopes.

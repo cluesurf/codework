@@ -30,6 +30,13 @@ Interleave name fragments with argument holes.
 
 Group statements and declarations with explicit curly braces.
 
+## Documentation comments
+
+- Feature slug: `documentation-comments`
+- Support: unsupported
+
+Associate structured documentation with a declaration.
+
 ## Significant indentation
 
 - Feature slug: `significant-indentation`

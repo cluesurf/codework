@@ -16,6 +16,13 @@ Close compound blocks with explicit end keywords instead of braces or indentatio
 
 Ignore text through the end of a line.
 
+## Unicode identifiers
+
+- Feature slug: `unicode-identifiers`
+- Support: built in
+
+Allow letters outside ASCII in names.
+
 ## Brace delimited blocks
 
 - Feature slug: `brace-delimited-blocks`

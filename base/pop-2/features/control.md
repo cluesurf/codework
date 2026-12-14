@@ -16,6 +16,20 @@ Select a branch that yields a value.
 
 Select a statement block based on a test.
 
+## Counted loops
+
+- Feature slug: `counted-loops`
+- Support: built in
+
+Iterate a control variable through numeric bounds.
+
+## Early return
+
+- Feature slug: `early-return`
+- Support: built in
+
+Leave a function before the final statement.
+
 ## Pretest loops
 
 - Feature slug: `pretest-loops`

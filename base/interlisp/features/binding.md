@@ -8,3 +8,17 @@ Variable scoping assignment destructuring and lexical visibility.
 - Support: built in
 
 Resolve a binding from the active call chain.
+
+## Recursive bindings
+
+- Feature slug: `recursive-bindings`
+- Support: built in
+
+Make definitions visible within their own initializers.
+
+## Lexical scope
+
+- Feature slug: `lexical-scope`
+- Support: workaround
+
+Resolve free names using surrounding source scopes.

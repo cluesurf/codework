@@ -30,6 +30,13 @@ Add call syntax to a type outside its definition.
 
 Store pass and return callable values.
 
+## Function composition
+
+- Feature slug: `function-composition`
+- Support: built in
+
+Combine functions by connecting output to input.
+
 ## Higher order functions
 
 - Feature slug: `higher-order-functions`

@@ -22,3 +22,10 @@ Write text directly in a program.
 - Support: built in
 
 Spell arbitrary Unicode scalar values inside text literals by code point.
+
+## Multiline strings
+
+- Feature slug: `multiline-strings`
+- Support: unsupported
+
+Include literal line breaks inside a string.

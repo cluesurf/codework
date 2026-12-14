@@ -8,3 +8,10 @@ Macros staging compile-time execution and syntax extension.
 - Support: built in
 
 Introduce new grammar productions linked to expansion code.
+
+## Text macros
+
+- Feature slug: `text-macros`
+- Support: library
+
+Replace token sequences before ordinary parsing.

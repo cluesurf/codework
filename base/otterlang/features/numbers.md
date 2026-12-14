@@ -2,6 +2,13 @@
 
 Numeric types precision overflow modes arithmetic and units.
 
+## Bitwise operators
+
+- Feature slug: `bitwise-operators`
+- Support: built in
+
+Combine or transform the bits of integer operands.
+
 ## Boolean values
 
 - Feature slug: `boolean-values`

@@ -8,3 +8,10 @@ Numeric types precision overflow modes arithmetic and units.
 - Support: workaround
 
 Represent truth and falsity as distinct values.
+
+## Floating point numbers
+
+- Feature slug: `floating-point-numbers`
+- Support: workaround
+
+Represent approximate values with a significand and exponent.

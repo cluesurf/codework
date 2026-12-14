@@ -2,6 +2,20 @@
 
 Source representations for text strings numbers bytes and symbols.
 
+## Null literal
+
+- Feature slug: `null-literal`
+- Support: built in
+
+Express absence through a dedicated literal.
+
+## Regex literals
+
+- Feature slug: `regex-literals`
+- Support: built in
+
+Parse regular expressions directly in source.
+
 ## String literals
 
 - Feature slug: `string-literals`

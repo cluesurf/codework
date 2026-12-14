@@ -16,6 +16,13 @@ Evaluate an argument and pass its value.
 
 Supply a value for an omitted parameter.
 
+## Overload resolution
+
+- Feature slug: `overload-resolution`
+- Support: built in
+
+Select a declaration by applicable parameter signatures.
+
 ## Short circuit logic
 
 - Feature slug: `short-circuit-logic`

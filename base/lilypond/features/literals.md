@@ -15,3 +15,10 @@ Include literal line breaks inside a string.
 - Support: built in
 
 Write text directly in a program.
+
+## Symbol literals
+
+- Feature slug: `symbol-literals`
+- Support: built in
+
+Denote interned names as data.

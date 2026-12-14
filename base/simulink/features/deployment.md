@@ -9,6 +9,13 @@ Compilation strategies virtual machines targets and binary distribution.
 
 Compile one shared source tree cleanly to multiple distinct runtime ecosystems.
 
+## Native compilation
+
+- Feature slug: `native-compilation`
+- Support: library
+
+Compile source code ahead of time into standalone native machine-code executables.
+
 ## Source to source transpilation
 
 - Feature slug: `source-to-source-transpilation`

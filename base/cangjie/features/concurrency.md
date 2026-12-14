@@ -8,3 +8,10 @@ Processes actors channels async tasks transactions and distribution.
 - Support: built in
 
 Spawn runtime scheduled isolated computations.
+
+## Structured concurrency
+
+- Feature slug: `structured-concurrency`
+- Support: built in
+
+Tie child tasks to a lexical parent lifetime.

@@ -9,6 +9,13 @@ Variable scoping assignment destructuring and lexical visibility.
 
 Limit a binding to a syntactic block.
 
+## Constant declarations
+
+- Feature slug: `constant-declarations`
+- Support: built in
+
+Associate a name with a compile time constant.
+
 ## Lexical scope
 
 - Feature slug: `lexical-scope`
@@ -22,3 +29,10 @@ Resolve free names using surrounding source scopes.
 - Support: built in
 
 Replace the current value of a mutable binding.
+
+## Immutable bindings
+
+- Feature slug: `immutable-bindings`
+- Support: unsupported
+
+Forbid reassignment of a bound name.

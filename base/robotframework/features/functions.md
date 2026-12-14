@@ -22,3 +22,10 @@ Identify arguments by parameter name.
 - Support: built in
 
 Accept an arbitrary number of trailing arguments.
+
+## First class functions
+
+- Feature slug: `first-class-functions`
+- Support: unsupported
+
+Store pass and return callable values.

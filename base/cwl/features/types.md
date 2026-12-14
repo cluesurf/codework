@@ -9,6 +9,13 @@ Static and dynamic typing inference narrowing and type computation.
 
 Distinguish references that permit null.
 
+## Static typing
+
+- Feature slug: `static-typing`
+- Support: built in
+
+Check expression types before execution.
+
 ## Union types
 
 - Feature slug: `union-types`

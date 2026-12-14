@@ -16,9 +16,30 @@ Bind a parameter to a caller storage location.
 
 Evaluate an argument and pass its value.
 
+## Default arguments
+
+- Feature slug: `default-arguments`
+- Support: built in
+
+Supply a value for an omitted parameter.
+
 ## Named arguments
 
 - Feature slug: `named-arguments`
 - Support: built in
 
 Identify arguments by parameter name.
+
+## First class functions
+
+- Feature slug: `first-class-functions`
+- Support: unsupported
+
+Store pass and return callable values.
+
+## Operator overloading
+
+- Feature slug: `operator-overloading`
+- Support: unsupported
+
+Define operator behavior for user types.

@@ -15,3 +15,10 @@ Guarantee reproducible configuration output by disallowing network or ambient I/
 - Support: built in
 
 Validate tree structure element order and value types against formal grammars.
+
+## XML namespaces
+
+- Feature slug: `xml-namespaces`
+- Support: built in
+
+Qualify element and attribute vocabularies using URI-scoped prefixes.

@@ -15,3 +15,10 @@ Select a branch that yields a value.
 - Support: built in
 
 Capture a continuation as an invocable value.
+
+## Unconditional goto
+
+- Feature slug: `unconditional-goto`
+- Support: unsupported
+
+Transfer directly to a named label.

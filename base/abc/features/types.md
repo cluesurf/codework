@@ -22,3 +22,10 @@ Deduce expression and declaration types without explicit annotations.
 - Support: unsupported
 
 Determine applicable operations from values during execution.
+
+## Null safety
+
+- Feature slug: `null-safety`
+- Support: unsupported
+
+Prevent unchecked null dereferences through non-null types or explicit optionals.

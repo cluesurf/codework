@@ -9,6 +9,13 @@ Source grammar delimiters identifiers operators and notation.
 
 Treat upper and lower case spellings as the same identifier.
 
+## Infix application
+
+- Feature slug: `infix-application`
+- Support: built in
+
+Place a function between two operands.
+
 ## Keyword delimited blocks
 
 - Feature slug: `keyword-delimited-blocks`

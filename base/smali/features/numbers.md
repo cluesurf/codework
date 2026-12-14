@@ -9,6 +9,13 @@ Numeric types precision overflow modes arithmetic and units.
 
 Combine or transform the bits of integer operands.
 
+## Boolean values
+
+- Feature slug: `boolean-values`
+- Support: built in
+
+Represent truth and falsity as distinct values.
+
 ## Fixed width integers
 
 - Feature slug: `fixed-width-integers`

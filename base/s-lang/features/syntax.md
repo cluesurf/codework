@@ -16,6 +16,13 @@ Embed verbatim target-language blocks inside host declarations.
 
 Group statements and declarations with explicit curly braces.
 
+## Infix application
+
+- Feature slug: `infix-application`
+- Support: built in
+
+Place a function between two operands.
+
 ## Line comments
 
 - Feature slug: `line-comments`

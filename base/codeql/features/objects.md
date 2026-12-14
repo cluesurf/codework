@@ -16,6 +16,13 @@ Require subclasses to implement a declared operation.
 
 Define a shared blueprint for instances.
 
+## Final methods
+
+- Feature slug: `final-methods`
+- Support: built in
+
+Prevent further overrides.
+
 ## Multiple inheritance
 
 - Feature slug: `multiple-inheritance`

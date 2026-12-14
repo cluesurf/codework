@@ -9,6 +9,13 @@ Source representations for text strings numbers bytes and symbols.
 
 Write a calendar value directly in source.
 
+## Digit separators
+
+- Feature slug: `digit-separators`
+- Support: built in
+
+Group digits without changing the value.
+
 ## Multiline strings
 
 - Feature slug: `multiline-strings`

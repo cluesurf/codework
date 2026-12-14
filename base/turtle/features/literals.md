@@ -22,3 +22,10 @@ Write text directly in a program.
 - Support: built in
 
 Spell arbitrary Unicode scalar values inside text literals by code point.
+
+## Date literals
+
+- Feature slug: `date-literals`
+- Support: library
+
+Write a calendar value directly in source.

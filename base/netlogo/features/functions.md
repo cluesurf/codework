@@ -29,3 +29,10 @@ Accept or return functions.
 - Support: built in
 
 Skip the right operand when the left decides the result.
+
+## Variadic parameters
+
+- Feature slug: `variadic-parameters`
+- Support: built in
+
+Accept an arbitrary number of trailing arguments.

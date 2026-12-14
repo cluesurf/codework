@@ -15,3 +15,10 @@ Represent truth and falsity as distinct values.
 - Support: built in
 
 Choose an integer type with a fixed representation width.
+
+## Floating point numbers
+
+- Feature slug: `floating-point-numbers`
+- Support: built in
+
+Represent approximate values with a significand and exponent.

@@ -23,6 +23,13 @@ Ignore text through the end of a line.
 
 Allow statement terminators to be omitted at line boundaries.
 
+## Pipeline operator
+
+- Feature slug: `pipeline-operator`
+- Support: built in
+
+Feed a result into the next call.
+
 ## Significant indentation
 
 - Feature slug: `significant-indentation`

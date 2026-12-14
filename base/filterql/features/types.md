@@ -9,6 +9,13 @@ Static and dynamic typing inference narrowing and type computation.
 
 Check expression types before execution.
 
+## Type inference
+
+- Feature slug: `type-inference`
+- Support: built in
+
+Deduce expression and declaration types without explicit annotations.
+
 ## Dynamic typing
 
 - Feature slug: `dynamic-typing`

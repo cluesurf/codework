@@ -22,3 +22,10 @@ Guarantee spatial and temporal memory safety statically without tracing collecti
 - Support: unsupported
 
 Explicitly release allocated storage.
+
+## Raw pointers
+
+- Feature slug: `raw-pointers`
+- Support: unsupported
+
+Expose address based access without ordinary reference checks.

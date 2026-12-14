@@ -15,3 +15,10 @@ Guarantee reproducible configuration output by disallowing network or ambient I/
 - Support: library
 
 Validate tree structure element order and value types against formal grammars.
+
+## Hierarchical element trees
+
+- Feature slug: `hierarchical-element-trees`
+- Support: workaround
+
+Represent structured documents as nested tagged elements with named attributes.

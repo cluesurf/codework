@@ -29,3 +29,10 @@ Choose an integer type with a fixed representation width.
 - Support: built in
 
 Represent approximate values with a significand and exponent.
+
+## Boolean values
+
+- Feature slug: `boolean-values`
+- Support: workaround
+
+Represent truth and falsity as distinct values.

@@ -2,12 +2,26 @@
 
 Static and dynamic typing inference narrowing and type computation.
 
+## Flow narrowing
+
+- Feature slug: `flow-narrowing`
+- Support: built in
+
+Refine known types along branches of control flow.
+
 ## Local inference
 
 - Feature slug: `local-inference`
 - Support: built in
 
 Infer a binding type from its initializer and context.
+
+## Null coalescing
+
+- Feature slug: `null-coalescing`
+- Support: built in
+
+Provide a fallback specifically for absence.
 
 ## Null safety
 
@@ -23,6 +37,13 @@ Prevent unchecked null dereferences through non-null types or explicit optionals
 
 Distinguish references that permit null.
 
+## Optional chaining
+
+- Feature slug: `optional-chaining`
+- Support: built in
+
+Skip a member access when its receiver is absent.
+
 ## Static typing
 
 - Feature slug: `static-typing`
@@ -30,9 +51,37 @@ Distinguish references that permit null.
 
 Check expression types before execution.
 
+## Type aliases
+
+- Feature slug: `type-aliases`
+- Support: built in
+
+Give another name to an existing type.
+
 ## Type inference
 
 - Feature slug: `type-inference`
 - Support: built in
 
 Deduce expression and declaration types without explicit annotations.
+
+## Union types
+
+- Feature slug: `union-types`
+- Support: built in
+
+Accept values from any listed alternative.
+
+## Unit type
+
+- Feature slug: `unit-type`
+- Support: built in
+
+Represent completion with one uninformative value.
+
+## Dynamic typing
+
+- Feature slug: `dynamic-typing`
+- Support: unsupported
+
+Determine applicable operations from values during execution.

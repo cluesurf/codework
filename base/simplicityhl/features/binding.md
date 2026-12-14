@@ -2,12 +2,26 @@
 
 Variable scoping assignment destructuring and lexical visibility.
 
+## Blank discard identifier
+
+- Feature slug: `blank-discard-identifier`
+- Support: built in
+
+Ignore an unused value or binding explicitly with a dedicated placeholder name.
+
 ## Block scope
 
 - Feature slug: `block-scope`
 - Support: built in
 
 Limit a binding to a syntactic block.
+
+## Constant declarations
+
+- Feature slug: `constant-declarations`
+- Support: built in
+
+Associate a name with a compile time constant.
 
 ## Destructuring
 
@@ -43,3 +57,10 @@ Resolve free names using surrounding source scopes.
 - Support: built in
 
 Introduce a new binding with an existing spelling.
+
+## Variable assignment
+
+- Feature slug: `variable-assignment`
+- Support: unsupported
+
+Replace the current value of a mutable binding.

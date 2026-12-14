@@ -2,6 +2,13 @@
 
 Source representations for text strings numbers bytes and symbols.
 
+## Multiline strings
+
+- Feature slug: `multiline-strings`
+- Support: built in
+
+Include literal line breaks inside a string.
+
 ## String literals
 
 - Feature slug: `string-literals`
@@ -15,3 +22,10 @@ Write text directly in a program.
 - Support: built in
 
 Spell arbitrary Unicode scalar values inside text literals by code point.
+
+## Null literal
+
+- Feature slug: `null-literal`
+- Support: unsupported
+
+Express absence through a dedicated literal.

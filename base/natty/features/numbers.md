@@ -22,3 +22,10 @@ Represent truth and falsity as distinct values.
 - Support: built in
 
 Represent fractions with integer numerator and denominator.
+
+## Floating point numbers
+
+- Feature slug: `floating-point-numbers`
+- Support: unsupported
+
+Represent approximate values with a significand and exponent.

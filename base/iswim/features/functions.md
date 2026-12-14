@@ -43,3 +43,10 @@ Accept or return functions.
 - Support: built in
 
 Declare a named function within another function.
+
+## Operator overloading
+
+- Feature slug: `operator-overloading`
+- Support: unsupported
+
+Define operator behavior for user types.

@@ -9,6 +9,21 @@ Static and dynamic typing inference narrowing and type computation.
 
 Compute a type by testing assignability.
 
+## Mapped types
+
+- Feature slug: `mapped-types`
+- Support: built in
+- Reference: https://www.typescriptlang.org/docs/handbook/2/mapped-types
+
+Iterate over property keys to build another type.
+
+## Template literal types
+
+- Feature slug: `template-literal-types`
+- Support: built in
+
+Construct string types by interpolating other types.
+
 ## Literal types
 
 - Feature slug: `literal-types`
@@ -29,6 +44,13 @@ Check expression types before execution.
 - Support: built in
 
 Give another name to an existing type.
+
+## Type inference
+
+- Feature slug: `type-inference`
+- Support: built in
+
+Deduce expression and declaration types without explicit annotations.
 
 ## Union types
 

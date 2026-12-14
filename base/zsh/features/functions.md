@@ -2,6 +2,13 @@
 
 Call protocols closures parameter passing and evaluation order.
 
+## Anonymous functions
+
+- Feature slug: `anonymous-functions`
+- Support: built in
+
+Define a function directly inside an expression.
+
 ## Default arguments
 
 - Feature slug: `default-arguments`
@@ -22,3 +29,10 @@ Skip the right operand when the left decides the result.
 - Support: built in
 
 Accept an arbitrary number of trailing arguments.
+
+## First class functions
+
+- Feature slug: `first-class-functions`
+- Support: unsupported
+
+Store pass and return callable values.

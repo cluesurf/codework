@@ -2,9 +2,16 @@
 
 Allocation lifetimes ownership borrowing garbage collection and pointers.
 
+## Memory safety without GC
+
+- Feature slug: `memory-safety`
+- Support: built in
+
+Guarantee spatial and temporal memory safety statically without tracing collection.
+
 ## Manual deallocation
 
 - Feature slug: `manual-deallocation`
-- Support: built in
+- Support: unsupported
 
 Explicitly release allocated storage.

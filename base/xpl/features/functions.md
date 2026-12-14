@@ -15,3 +15,17 @@ Evaluate an argument and pass its value.
 - Support: built in
 
 Declare a named function within another function.
+
+## First class functions
+
+- Feature slug: `first-class-functions`
+- Support: unsupported
+
+Store pass and return callable values.
+
+## Operator overloading
+
+- Feature slug: `operator-overloading`
+- Support: unsupported
+
+Define operator behavior for user types.

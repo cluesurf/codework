@@ -9,6 +9,13 @@ Source representations for text strings numbers bytes and symbols.
 
 Include literal line breaks inside a string.
 
+## Raw strings
+
+- Feature slug: `raw-strings`
+- Support: built in
+
+Suppress ordinary backslash processing in text.
+
 ## String interpolation
 
 - Feature slug: `string-interpolation`

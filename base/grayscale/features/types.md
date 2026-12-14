@@ -9,6 +9,20 @@ Static and dynamic typing inference narrowing and type computation.
 
 Check expression types before execution.
 
+## Type aliases
+
+- Feature slug: `type-aliases`
+- Support: built in
+
+Give another name to an existing type.
+
+## Type inference
+
+- Feature slug: `type-inference`
+- Support: built in
+
+Deduce expression and declaration types without explicit annotations.
+
 ## Dynamic typing
 
 - Feature slug: `dynamic-typing`

@@ -2,6 +2,13 @@
 
 Relational algebra graph traversal record streams and query plans.
 
+## Grouping and aggregation
+
+- Feature slug: `grouping-and-aggregation`
+- Support: built in
+
+Compute results for groups defined by key expressions.
+
 ## Query expressions
 
 - Feature slug: `query-expressions`
@@ -15,3 +22,10 @@ Translate query clauses into method calls on a provider.
 - Support: built in
 
 Request an explicit nested projection of fields.
+
+## Declarative joins
+
+- Feature slug: `declarative-joins`
+- Support: unsupported
+
+Combine rows using matching conditions.

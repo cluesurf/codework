@@ -23,6 +23,20 @@ Ignore text through the end of a line.
 
 Allow statement terminators to be omitted at line boundaries.
 
+## Sigils
+
+- Feature slug: `sigils`
+- Support: built in
+
+Mark a variable category directly on its name.
+
+## Trailing commas
+
+- Feature slug: `trailing-commas`
+- Support: built in
+
+Permit a final comma after the last item in lists parameters and records.
+
 ## Significant indentation
 
 - Feature slug: `significant-indentation`

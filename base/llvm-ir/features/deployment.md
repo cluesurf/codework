@@ -9,6 +9,13 @@ Compilation strategies virtual machines targets and binary distribution.
 
 Target foreign operating systems and CPU architectures from one host toolchain.
 
+## Multi target single codebase
+
+- Feature slug: `multi-target-single-codebase`
+- Support: built in
+
+Compile one shared source tree cleanly to multiple distinct runtime ecosystems.
+
 ## Freestanding bare metal mode
 
 - Feature slug: `freestanding-bare-metal-mode`

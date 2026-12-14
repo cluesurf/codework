@@ -23,12 +23,35 @@ Let the result type mention an argument value.
 
 Let the second component type depend on the first value.
 
+## Equality transport
+
+- Feature slug: `equality-transport`
+- Support: built in
+
+Move a proof or value across proven equality.
+
+## Proof irrelevance
+
+- Feature slug: `proof-irrelevance`
+- Support: built in
+- Reference: https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/
+
+Treat proofs of the same proposition as indistinguishable by conversion.
+
 ## Tactic scripts
 
 - Feature slug: `tactic-scripts`
 - Support: built in
 
 Construct proofs through operations on goals.
+
+## Totality checking
+
+- Feature slug: `totality-checking`
+- Support: built in
+- Reference: https://idris2.readthedocs.io/en/latest/tutorial/theorems.html
+
+Check coverage and termination of definitions.
 
 ## Typed holes
 

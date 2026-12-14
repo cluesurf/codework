@@ -2,6 +2,13 @@
 
 Source representations for text strings numbers bytes and symbols.
 
+## Null literal
+
+- Feature slug: `null-literal`
+- Support: built in
+
+Express absence through a dedicated literal.
+
 ## String literals
 
 - Feature slug: `string-literals`
@@ -15,3 +22,10 @@ Write text directly in a program.
 - Support: built in
 
 Denote interned names as data.
+
+## Character literals
+
+- Feature slug: `character-literals`
+- Support: unsupported
+
+Represent one character or code unit as a distinct value.

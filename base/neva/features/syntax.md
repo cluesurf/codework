@@ -9,6 +9,13 @@ Source grammar delimiters identifiers operators and notation.
 
 Group statements and declarations with explicit curly braces.
 
+## Documentation comments
+
+- Feature slug: `documentation-comments`
+- Support: built in
+
+Associate structured documentation with a declaration.
+
 ## Line comments
 
 - Feature slug: `line-comments`
@@ -29,6 +36,13 @@ Allow statement terminators to be omitted at line boundaries.
 - Support: built in
 
 Feed a result into the next call.
+
+## Trailing commas
+
+- Feature slug: `trailing-commas`
+- Support: built in
+
+Permit a final comma after the last item in lists parameters and records.
 
 ## Significant indentation
 

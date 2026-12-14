@@ -44,9 +44,39 @@ Restrict production of infinite structures to ensure progress.
 
 Make constructor availability depend on index values.
 
+## Positivity checking
+
+- Feature slug: `positivity-checking`
+- Support: built in
+
+Restrict recursive occurrences in inductive declarations.
+
+## Proof irrelevance
+
+- Feature slug: `proof-irrelevance`
+- Support: built in
+- Reference: https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/
+
+Treat proofs of the same proposition as indistinguishable by conversion.
+
+## Totality checking
+
+- Feature slug: `totality-checking`
+- Support: built in
+- Reference: https://idris2.readthedocs.io/en/latest/tutorial/theorems.html
+
+Check coverage and termination of definitions.
+
 ## Typed holes
 
 - Feature slug: `typed-holes`
 - Support: built in
 
 Report a missing term with its expected type and context.
+
+## Universe polymorphism
+
+- Feature slug: `universe-polymorphism`
+- Support: built in
+
+Abstract a definition over type universe levels.

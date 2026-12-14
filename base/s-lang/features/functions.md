@@ -37,6 +37,13 @@ Accept or return functions.
 
 Return several results through the call protocol.
 
+## Named arguments
+
+- Feature slug: `named-arguments`
+- Support: built in
+
+Identify arguments by parameter name.
+
 ## Short circuit logic
 
 - Feature slug: `short-circuit-logic`

@@ -9,6 +9,20 @@ Numeric types precision overflow modes arithmetic and units.
 
 Choose integer widths beyond standard machine sizes.
 
+## Boolean values
+
+- Feature slug: `boolean-values`
+- Support: built in
+
+Represent truth and falsity as distinct values.
+
+## Complex numbers
+
+- Feature slug: `complex-numbers`
+- Support: built in
+
+Support arithmetic over real and imaginary components.
+
 ## Fixed width integers
 
 - Feature slug: `fixed-width-integers`

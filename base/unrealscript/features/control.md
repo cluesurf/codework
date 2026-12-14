@@ -44,6 +44,14 @@ Run a body before testing continuation.
 
 Check the condition before each iteration.
 
+## Stackful coroutines
+
+- Feature slug: `stackful-coroutines`
+- Support: built in
+- Reference: https://www.lua.org/manual/5.5/manual.html
+
+Suspend a nested call chain as a unit.
+
 ## Switch fallthrough
 
 - Feature slug: `switch-fallthrough`

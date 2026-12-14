@@ -23,6 +23,13 @@ Ignore text through the end of a line.
 
 Group statements and declarations with explicit curly braces.
 
+## Nested block comments
+
+- Feature slug: `nested-block-comments`
+- Support: unsupported
+
+Balance opening and closing comment delimiters inside comments.
+
 ## Significant indentation
 
 - Feature slug: `significant-indentation`

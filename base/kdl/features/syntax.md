@@ -44,6 +44,13 @@ Ignore text through the end of a line.
 
 Balance opening and closing comment delimiters inside comments.
 
+## Optional semicolons
+
+- Feature slug: `optional-semicolons`
+- Support: built in
+
+Allow statement terminators to be omitted at line boundaries.
+
 ## Unicode identifiers
 
 - Feature slug: `unicode-identifiers`
@@ -57,3 +64,10 @@ Allow letters outside ASCII in names.
 - Support: unsupported
 
 Use indentation to delimit blocks.
+
+## Trailing commas
+
+- Feature slug: `trailing-commas`
+- Support: unsupported
+
+Permit a final comma after the last item in lists parameters and records.

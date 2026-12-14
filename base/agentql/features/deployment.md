@@ -15,3 +15,10 @@ Compile one shared source tree cleanly to multiple distinct runtime ecosystems.
 - Support: built in
 
 Execute scripts directly from source text or syntax trees without an explicit build step.
+
+## Native compilation
+
+- Feature slug: `native-compilation`
+- Support: unsupported
+
+Compile source code ahead of time into standalone native machine-code executables.

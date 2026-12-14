@@ -30,6 +30,13 @@ Test whether a collection contains a value or key.
 
 Describe a sequence through bounds and possibly a step.
 
+## Set literals
+
+- Feature slug: `set-literals`
+- Support: built in
+
+Construct a collection of distinct values directly.
+
 ## Slices
 
 - Feature slug: `slices`

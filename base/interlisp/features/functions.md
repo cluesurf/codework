@@ -29,3 +29,10 @@ Accept or return functions.
 - Support: built in
 
 Accept an arbitrary number of trailing arguments.
+
+## Operator overloading
+
+- Feature slug: `operator-overloading`
+- Support: unsupported
+
+Define operator behavior for user types.

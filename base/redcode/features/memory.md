@@ -2,12 +2,12 @@
 
 Allocation lifetimes ownership borrowing garbage collection and pointers.
 
-## Manual deallocation
+## Memory safety without GC
 
-- Feature slug: `manual-deallocation`
+- Feature slug: `memory-safety`
 - Support: built in
 
-Explicitly release allocated storage.
+Guarantee spatial and temporal memory safety statically without tracing collection.
 
 ## Pointer arithmetic
 
@@ -22,3 +22,17 @@ Advance a pointer by a number of elements.
 - Support: built in
 
 Expose address based access without ordinary reference checks.
+
+## Manual deallocation
+
+- Feature slug: `manual-deallocation`
+- Support: unsupported
+
+Explicitly release allocated storage.
+
+## Tracing collection
+
+- Feature slug: `tracing-collection`
+- Support: unsupported
+
+Reclaim objects unreachable from runtime roots.

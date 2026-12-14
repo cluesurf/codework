@@ -16,6 +16,13 @@ Group statements and declarations with explicit curly braces.
 
 Allow blocks conditionals and loops to produce values without statement barriers.
 
+## Infix application
+
+- Feature slug: `infix-application`
+- Support: built in
+
+Place a function between two operands.
+
 ## Line comments
 
 - Feature slug: `line-comments`

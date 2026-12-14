@@ -9,6 +9,13 @@ Branching loops early exits generators coroutines and continuations.
 
 Select a statement block based on a test.
 
+## Counted loops
+
+- Feature slug: `counted-loops`
+- Support: built in
+
+Iterate a control variable through numeric bounds.
+
 ## Early return
 
 - Feature slug: `early-return`

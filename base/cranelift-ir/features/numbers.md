@@ -2,6 +2,20 @@
 
 Numeric types precision overflow modes arithmetic and units.
 
+## Bitwise operators
+
+- Feature slug: `bitwise-operators`
+- Support: built in
+
+Combine or transform the bits of integer operands.
+
+## Boolean values
+
+- Feature slug: `boolean-values`
+- Support: built in
+
+Represent truth and falsity as distinct values.
+
 ## Fixed width integers
 
 - Feature slug: `fixed-width-integers`
@@ -15,3 +29,24 @@ Choose an integer type with a fixed representation width.
 - Support: built in
 
 Represent approximate values with a significand and exponent.
+
+## Saturating arithmetic
+
+- Feature slug: `saturating-arithmetic`
+- Support: built in
+
+Clamp overflowing results to representation limits.
+
+## Shift operators
+
+- Feature slug: `shift-operators`
+- Support: built in
+
+Move bits by a specified number of positions.
+
+## Wrapping arithmetic
+
+- Feature slug: `wrapping-arithmetic`
+- Support: built in
+
+Explicitly compute modulo the representation size.

@@ -22,3 +22,10 @@ Make declared variables read-only unless mutability is requested explicitly.
 - Support: built in
 
 Make definitions visible within their own initializers.
+
+## Variable assignment
+
+- Feature slug: `variable-assignment`
+- Support: unsupported
+
+Replace the current value of a mutable binding.

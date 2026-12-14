@@ -22,3 +22,10 @@ Select a declaration by applicable parameter signatures.
 - Support: built in
 
 Skip the right operand when the left decides the result.
+
+## First class functions
+
+- Feature slug: `first-class-functions`
+- Support: unsupported
+
+Store pass and return callable values.

@@ -22,3 +22,10 @@ Evaluate expressions inside text.
 - Support: built in
 
 Write text directly in a program.
+
+## Character literals
+
+- Feature slug: `character-literals`
+- Support: unsupported
+
+Represent one character or code unit as a distinct value.

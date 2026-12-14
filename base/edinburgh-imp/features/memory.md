@@ -16,6 +16,13 @@ Explicitly release allocated storage.
 
 Expose address based access without ordinary reference checks.
 
+## Memory safety without GC
+
+- Feature slug: `memory-safety`
+- Support: unsupported
+
+Guarantee spatial and temporal memory safety statically without tracing collection.
+
 ## Tracing collection
 
 - Feature slug: `tracing-collection`

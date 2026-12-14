@@ -31,6 +31,13 @@ Represent transported quantities using flow dependent mixing.
 
 Derive active event sources from application state.
 
+## Synchronous instants
+
+- Feature slug: `synchronous-instants`
+- Support: built in
+
+Treat reactions within a logical tick as simultaneous.
+
 ## Visual dataflow
 
 - Feature slug: `visual-dataflow`

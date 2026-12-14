@@ -15,3 +15,10 @@ Run ordinary language computations during compilation.
 - Support: built in
 
 Replace token sequences before ordinary parsing.
+
+## Hygienic macros
+
+- Feature slug: `hygienic-macros`
+- Support: unsupported
+
+Preserve binding relationships across expansion.

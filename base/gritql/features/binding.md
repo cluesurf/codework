@@ -22,3 +22,17 @@ Forbid reassignment of a bound name.
 - Support: built in
 
 Resolve free names using surrounding source scopes.
+
+## Shadowing
+
+- Feature slug: `shadowing`
+- Support: built in
+
+Introduce a new binding with an existing spelling.
+
+## Variable assignment
+
+- Feature slug: `variable-assignment`
+- Support: built in
+
+Replace the current value of a mutable binding.

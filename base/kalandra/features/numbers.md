@@ -15,3 +15,10 @@ Represent truth and falsity as distinct values.
 - Support: built in
 
 Represent approximate values with a significand and exponent.
+
+## Fixed width integers
+
+- Feature slug: `fixed-width-integers`
+- Support: unsupported
+
+Choose an integer type with a fixed representation width.

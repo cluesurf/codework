@@ -29,3 +29,10 @@ Use indentation to delimit blocks.
 - Support: unsupported
 
 Group statements and declarations with explicit curly braces.
+
+## Nested block comments
+
+- Feature slug: `nested-block-comments`
+- Support: unsupported
+
+Balance opening and closing comment delimiters inside comments.

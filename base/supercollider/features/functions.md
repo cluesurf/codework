@@ -58,6 +58,13 @@ Define operator behavior for user types.
 
 Fix some arguments and return a residual function.
 
+## Trailing closures
+
+- Feature slug: `trailing-closures`
+- Support: built in
+
+Place a final callable argument outside parentheses.
+
 ## Variadic parameters
 
 - Feature slug: `variadic-parameters`

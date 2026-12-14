@@ -31,6 +31,13 @@ Define a shared blueprint for instances.
 
 Linearize ancestors to determine lookup precedence.
 
+## Multiple dispatch
+
+- Feature slug: `multiple-dispatch`
+- Support: built in
+
+Select an implementation using several runtime argument types.
+
 ## Multiple inheritance
 
 - Feature slug: `multiple-inheritance`

@@ -8,3 +8,17 @@ Composite structures algebraic sums memory layouts and properties.
 - Support: built in
 
 Specify a required storage alignment.
+
+## Packed records
+
+- Feature slug: `packed-records`
+- Support: built in
+
+Reduce automatic padding between fields.
+
+## Records
+
+- Feature slug: `records`
+- Support: built in
+
+Group named fields in one value.

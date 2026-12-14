@@ -16,6 +16,13 @@ Insert retains and releases for object lifetimes.
 
 Reclaim objects unreachable from runtime roots.
 
+## Memory safety without GC
+
+- Feature slug: `memory-safety`
+- Support: unsupported
+
+Guarantee spatial and temporal memory safety statically without tracing collection.
+
 ## Manual deallocation
 
 - Feature slug: `manual-deallocation`

@@ -9,6 +9,13 @@ Variable scoping assignment destructuring and lexical visibility.
 
 Share a local binding across blocks of a function.
 
+## Lexical scope
+
+- Feature slug: `lexical-scope`
+- Support: built in
+
+Resolve free names using surrounding source scopes.
+
 ## Variable assignment
 
 - Feature slug: `variable-assignment`

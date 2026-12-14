@@ -23,6 +23,20 @@ Skip the remainder of the current iteration.
 
 Leave a function before the final statement.
 
+## Iterator loops
+
+- Feature slug: `iterator-loops`
+- Support: built in
+
+Consume elements through an iteration protocol.
+
+## Labeled exits
+
+- Feature slug: `labeled-exits`
+- Support: built in
+
+Leave a chosen enclosing loop or block.
+
 ## Pretest loops
 
 - Feature slug: `pretest-loops`

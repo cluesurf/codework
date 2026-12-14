@@ -9,6 +9,20 @@ Regex grammars term rewriting and symbolic evaluation rules.
 
 Build reusable matching objects using ordinary expressions.
 
+## Atomic groups
+
+- Feature slug: `atomic-groups`
+- Support: built in
+
+Prevent backtracking into a successful subpattern.
+
+## Capture groups
+
+- Feature slug: `capture-groups`
+- Support: built in
+
+Bind parts of a text match for later use.
+
 ## Lookaround
 
 - Feature slug: `lookaround`

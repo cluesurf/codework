@@ -9,6 +9,13 @@ Source representations for text strings numbers bytes and symbols.
 
 Represent one character or code unit as a distinct value.
 
+## String concatenation operator
+
+- Feature slug: `string-concatenation-operator`
+- Support: built in
+
+Join text using operator syntax.
+
 ## String literals
 
 - Feature slug: `string-literals`

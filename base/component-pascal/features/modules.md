@@ -15,3 +15,10 @@ Choose a local name for an imported binding.
 - Support: built in
 
 Group names under a qualification path.
+
+## Selective imports
+
+- Feature slug: `selective-imports`
+- Support: built in
+
+Bring selected exported names into scope.

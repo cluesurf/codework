@@ -2,6 +2,20 @@
 
 Numeric types precision overflow modes arithmetic and units.
 
+## Boolean values
+
+- Feature slug: `boolean-values`
+- Support: built in
+
+Represent truth and falsity as distinct values.
+
+## Exponentiation operator
+
+- Feature slug: `exponentiation-operator`
+- Support: built in
+
+Raise a base to a power with dedicated syntax.
+
 ## Fixed width integers
 
 - Feature slug: `fixed-width-integers`

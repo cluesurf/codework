@@ -15,3 +15,17 @@ Bind a parameter to a caller storage location.
 - Support: built in
 
 Evaluate an argument and pass its value.
+
+## Nested functions
+
+- Feature slug: `nested-functions`
+- Support: built in
+
+Declare a named function within another function.
+
+## Operator overloading
+
+- Feature slug: `operator-overloading`
+- Support: unsupported
+
+Define operator behavior for user types.

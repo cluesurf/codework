@@ -22,3 +22,10 @@ Evaluate an argument and pass its value.
 - Support: built in
 
 Declare a named function within another function.
+
+## Operator overloading
+
+- Feature slug: `operator-overloading`
+- Support: unsupported
+
+Define operator behavior for user types.

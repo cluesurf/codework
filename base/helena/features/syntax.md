@@ -16,6 +16,13 @@ Group statements and declarations with explicit curly braces.
 
 Capture the output of a command inside an expression.
 
+## Kebab case identifiers
+
+- Feature slug: `kebab-case-identifiers`
+- Support: built in
+
+Permit hyphens inside ordinary identifier names without confusion with subtraction.
+
 ## Keyword delimited blocks
 
 - Feature slug: `keyword-delimited-blocks`
@@ -37,9 +44,23 @@ Ignore text through the end of a line.
 
 Allow statement terminators to be omitted at line boundaries.
 
+## Sigils
+
+- Feature slug: `sigils`
+- Support: built in
+
+Mark a variable category directly on its name.
+
 ## Significant indentation
 
 - Feature slug: `significant-indentation`
 - Support: unsupported
 
 Use indentation to delimit blocks.
+
+## Trailing commas
+
+- Feature slug: `trailing-commas`
+- Support: unsupported
+
+Permit a final comma after the last item in lists parameters and records.

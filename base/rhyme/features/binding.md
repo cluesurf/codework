@@ -15,3 +15,17 @@ Forbid reassignment of a bound name.
 - Support: built in
 
 Make declared variables read-only unless mutability is requested explicitly.
+
+## Lexical scope
+
+- Feature slug: `lexical-scope`
+- Support: built in
+
+Resolve free names using surrounding source scopes.
+
+## Variable assignment
+
+- Feature slug: `variable-assignment`
+- Support: unsupported
+
+Replace the current value of a mutable binding.

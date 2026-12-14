@@ -9,6 +9,13 @@ Numeric types precision overflow modes arithmetic and units.
 
 Combine or transform the bits of integer operands.
 
+## Boolean values
+
+- Feature slug: `boolean-values`
+- Support: built in
+
+Represent truth and falsity as distinct values.
+
 ## Exponentiation operator
 
 - Feature slug: `exponentiation-operator`
@@ -29,3 +36,10 @@ Choose an integer type with a fixed representation width.
 - Support: built in
 
 Represent approximate values with a significand and exponent.
+
+## Shift operators
+
+- Feature slug: `shift-operators`
+- Support: built in
+
+Move bits by a specified number of positions.

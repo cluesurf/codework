@@ -22,3 +22,10 @@ Choose an integer type with a fixed representation width.
 - Support: built in
 
 Represent approximate values with a significand and exponent.
+
+## Bitwise operators
+
+- Feature slug: `bitwise-operators`
+- Support: unsupported
+
+Combine or transform the bits of integer operands.

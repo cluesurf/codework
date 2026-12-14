@@ -16,6 +16,13 @@ Ignore an unused value or binding explicitly with a dedicated placeholder name.
 
 Limit a binding to a syntactic block.
 
+## Compound assignment
+
+- Feature slug: `compound-assignment`
+- Support: built in
+
+Combine an operation and assignment with a single evaluation of the target location.
+
 ## Constant declarations
 
 - Feature slug: `constant-declarations`
@@ -29,6 +36,13 @@ Associate a name with a compile time constant.
 - Support: built in
 
 Resolve free names using surrounding source scopes.
+
+## Parallel assignment
+
+- Feature slug: `parallel-assignment`
+- Support: built in
+
+Evaluate right sides before writing multiple destinations.
 
 ## Variable assignment
 

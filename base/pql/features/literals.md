@@ -2,6 +2,20 @@
 
 Source representations for text strings numbers bytes and symbols.
 
+## Duration and unit literals
+
+- Feature slug: `duration-and-unit-literals`
+- Support: built in
+
+Write time or physical quantities directly as typed literals in source.
+
+## Multiline strings
+
+- Feature slug: `multiline-strings`
+- Support: built in
+
+Include literal line breaks inside a string.
+
 ## Null literal
 
 - Feature slug: `null-literal`

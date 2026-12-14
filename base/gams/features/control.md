@@ -2,6 +2,13 @@
 
 Branching loops early exits generators coroutines and continuations.
 
+## Conditional expressions
+
+- Feature slug: `conditional-expressions`
+- Support: built in
+
+Select a branch that yields a value.
+
 ## Conditional statements
 
 - Feature slug: `conditional-statements`
@@ -22,6 +29,13 @@ Iterate a control variable through numeric bounds.
 - Support: built in
 
 Consume elements through an iteration protocol.
+
+## Posttest loops
+
+- Feature slug: `posttest-loops`
+- Support: built in
+
+Run a body before testing continuation.
 
 ## Pretest loops
 

@@ -9,6 +9,13 @@ Compilation strategies virtual machines targets and binary distribution.
 
 Target foreign operating systems and CPU architectures from one host toolchain.
 
+## Freestanding bare metal mode
+
+- Feature slug: `freestanding-bare-metal-mode`
+- Support: built in
+
+Compile without an operating system allocator or standard library runtime.
+
 ## Native compilation
 
 - Feature slug: `native-compilation`

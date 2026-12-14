@@ -9,6 +9,13 @@ Source representations for text strings numbers bytes and symbols.
 
 Vary delimiter length to embed otherwise conflicting text.
 
+## Multiline strings
+
+- Feature slug: `multiline-strings`
+- Support: built in
+
+Include literal line breaks inside a string.
+
 ## Verbatim raw block literals
 
 - Feature slug: `verbatim-raw-block-literals`

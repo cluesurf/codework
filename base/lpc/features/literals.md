@@ -16,6 +16,13 @@ Represent one character or code unit as a distinct value.
 
 Read a text body up to a chosen marker line.
 
+## String concatenation operator
+
+- Feature slug: `string-concatenation-operator`
+- Support: built in
+
+Join text using operator syntax.
+
 ## String literals
 
 - Feature slug: `string-literals`

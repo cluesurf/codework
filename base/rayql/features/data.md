@@ -9,6 +9,13 @@ Composite structures algebraic sums memory layouts and properties.
 
 Supply automatic initial values for omitted fields in struct or record literals.
 
+## Enums
+
+- Feature slug: `enums`
+- Support: built in
+
+Declare named alternatives.
+
 ## Records
 
 - Feature slug: `records`

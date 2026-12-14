@@ -15,3 +15,10 @@ Close compound blocks with explicit end keywords instead of braces or indentatio
 - Support: unsupported
 
 Group statements and declarations with explicit curly braces.
+
+## Significant indentation
+
+- Feature slug: `significant-indentation`
+- Support: unsupported
+
+Use indentation to delimit blocks.

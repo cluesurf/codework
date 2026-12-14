@@ -9,6 +9,13 @@ Source grammar delimiters identifiers operators and notation.
 
 Ignore text through the end of a line.
 
+## Prefix application
+
+- Feature slug: `prefix-application`
+- Support: built in
+
+Place an operator before its operands.
+
 ## S-expressions
 
 - Feature slug: `s-expressions`

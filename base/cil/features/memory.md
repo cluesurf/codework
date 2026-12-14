@@ -2,6 +2,13 @@
 
 Allocation lifetimes ownership borrowing garbage collection and pointers.
 
+## Pointer arithmetic
+
+- Feature slug: `pointer-arithmetic`
+- Support: built in
+
+Advance a pointer by a number of elements.
+
 ## Raw pointers
 
 - Feature slug: `raw-pointers`

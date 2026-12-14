@@ -2,6 +2,13 @@
 
 Variable scoping assignment destructuring and lexical visibility.
 
+## Immutable bindings
+
+- Feature slug: `immutable-bindings`
+- Support: built in
+
+Forbid reassignment of a bound name.
+
 ## Lexical scope
 
 - Feature slug: `lexical-scope`

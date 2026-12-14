@@ -15,3 +15,10 @@ Check expression types before execution.
 - Support: built in
 
 Deduce expression and declaration types without explicit annotations.
+
+## Dynamic typing
+
+- Feature slug: `dynamic-typing`
+- Support: unsupported
+
+Determine applicable operations from values during execution.

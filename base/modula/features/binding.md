@@ -2,6 +2,13 @@
 
 Variable scoping assignment destructuring and lexical visibility.
 
+## Block scope
+
+- Feature slug: `block-scope`
+- Support: built in
+
+Limit a binding to a syntactic block.
+
 ## Constant declarations
 
 - Feature slug: `constant-declarations`

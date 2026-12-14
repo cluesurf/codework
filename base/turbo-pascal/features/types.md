@@ -29,3 +29,10 @@ Give another name to an existing type.
 - Support: unsupported
 
 Determine applicable operations from values during execution.
+
+## Null safety
+
+- Feature slug: `null-safety`
+- Support: unsupported
+
+Prevent unchecked null dereferences through non-null types or explicit optionals.

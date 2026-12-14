@@ -2,6 +2,13 @@
 
 Structural matching guards exhaustiveness and custom recognizers.
 
+## Constructor patterns
+
+- Feature slug: `constructor-patterns`
+- Support: built in
+
+Select an alternative and unpack its arguments.
+
 ## Extractors
 
 - Feature slug: `extractors`
@@ -36,6 +43,13 @@ Add a boolean condition after structural matching.
 - Support: built in
 
 Decompose structured values and branch exhaustively over data shapes.
+
+## Sequence patterns
+
+- Feature slug: `sequence-patterns`
+- Support: built in
+
+Match ordered components with optional variable length parts.
 
 ## Wildcard patterns
 

@@ -2,6 +2,13 @@
 
 Static and dynamic typing inference narrowing and type computation.
 
+## Dynamic typing
+
+- Feature slug: `dynamic-typing`
+- Support: built in
+
+Determine applicable operations from values during execution.
+
 ## Gradual typing
 
 - Feature slug: `gradual-typing`
@@ -22,3 +29,10 @@ Check expression types before execution.
 - Support: built in
 
 Deduce expression and declaration types without explicit annotations.
+
+## Null safety
+
+- Feature slug: `null-safety`
+- Support: unsupported
+
+Prevent unchecked null dereferences through non-null types or explicit optionals.

@@ -2,6 +2,13 @@
 
 Source grammar delimiters identifiers operators and notation.
 
+## Documentation comments
+
+- Feature slug: `documentation-comments`
+- Support: built in
+
+Associate structured documentation with a declaration.
+
 ## Line comments
 
 - Feature slug: `line-comments`

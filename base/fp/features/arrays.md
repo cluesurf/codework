@@ -22,3 +22,10 @@ Combine pairwise operations with a chosen reduction.
 - Support: built in
 
 Combine array elements using a reducing function.
+
+## Outer product
+
+- Feature slug: `outer-product`
+- Support: workaround
+
+Apply an operation to every cross pair of elements.

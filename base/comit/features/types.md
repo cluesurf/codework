@@ -9,9 +9,23 @@ Static and dynamic typing inference narrowing and type computation.
 
 Determine applicable operations from values during execution.
 
+## Null safety
+
+- Feature slug: `null-safety`
+- Support: unsupported
+
+Prevent unchecked null dereferences through non-null types or explicit optionals.
+
 ## Static typing
 
 - Feature slug: `static-typing`
 - Support: unsupported
 
 Check expression types before execution.
+
+## Type inference
+
+- Feature slug: `type-inference`
+- Support: unsupported
+
+Deduce expression and declaration types without explicit annotations.

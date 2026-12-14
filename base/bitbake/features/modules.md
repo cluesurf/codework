@@ -15,3 +15,17 @@ Select definitions using build time predicates.
 - Support: built in
 
 Group names under a qualification path.
+
+## Submodules
+
+- Feature slug: `submodules`
+- Support: built in
+
+Nest separately addressable modules inside a module.
+
+## Import aliases
+
+- Feature slug: `import-aliases`
+- Support: unsupported
+
+Choose a local name for an imported binding.

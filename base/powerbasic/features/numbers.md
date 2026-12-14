@@ -9,6 +9,13 @@ Numeric types precision overflow modes arithmetic and units.
 
 Combine or transform the bits of integer operands.
 
+## Decimal arithmetic
+
+- Feature slug: `decimal-arithmetic`
+- Support: built in
+
+Compute using decimal place values.
+
 ## Exponentiation operator
 
 - Feature slug: `exponentiation-operator`

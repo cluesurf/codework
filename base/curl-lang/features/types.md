@@ -22,3 +22,10 @@ Mix annotated and dynamically checked regions.
 - Support: built in
 
 Check expression types before execution.
+
+## Null safety
+
+- Feature slug: `null-safety`
+- Support: unsupported
+
+Prevent unchecked null dereferences through non-null types or explicit optionals.

@@ -24,3 +24,11 @@ Condition a quantum operation on extra control qubits.
 - Support: built in
 
 Allocate qubits with a bounded lexical lifetime.
+
+## Reversible procedure calls
+
+- Feature slug: `reversible-procedure-calls`
+- Support: built in
+- Reference: https://static.aminer.org/pdf/20170130/pdfs/popl/9yh4dqunnmfhvzee62lwsfriaoxjgbp0.pdf#page=3
+
+Invoke the inverse of a procedure through uncall.

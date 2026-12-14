@@ -15,3 +15,10 @@ Translate query clauses into method calls on a provider.
 - Support: built in
 
 Request an explicit nested projection of fields.
+
+## Grouping and aggregation
+
+- Feature slug: `grouping-and-aggregation`
+- Support: workaround
+
+Compute results for groups defined by key expressions.

@@ -23,6 +23,13 @@ Allow statement terminators to be omitted at line boundaries.
 
 Use indentation to delimit blocks.
 
+## Trailing commas
+
+- Feature slug: `trailing-commas`
+- Support: built in
+
+Permit a final comma after the last item in lists parameters and records.
+
 ## Brace delimited blocks
 
 - Feature slug: `brace-delimited-blocks`

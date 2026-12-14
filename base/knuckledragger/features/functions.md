@@ -2,6 +2,13 @@
 
 Call protocols closures parameter passing and evaluation order.
 
+## Anonymous functions
+
+- Feature slug: `anonymous-functions`
+- Support: built in
+
+Define a function directly inside an expression.
+
 ## Default arguments
 
 - Feature slug: `default-arguments`
@@ -29,3 +36,31 @@ Accept or return functions.
 - Support: built in
 
 Identify arguments by parameter name.
+
+## Nested functions
+
+- Feature slug: `nested-functions`
+- Support: built in
+
+Declare a named function within another function.
+
+## Operator overloading
+
+- Feature slug: `operator-overloading`
+- Support: built in
+
+Define operator behavior for user types.
+
+## Short circuit logic
+
+- Feature slug: `short-circuit-logic`
+- Support: built in
+
+Skip the right operand when the left decides the result.
+
+## Variadic parameters
+
+- Feature slug: `variadic-parameters`
+- Support: built in
+
+Accept an arbitrary number of trailing arguments.

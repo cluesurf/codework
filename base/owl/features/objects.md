@@ -15,3 +15,17 @@ Define a shared blueprint for instances.
 - Support: built in
 
 Derive a class from several bases.
+
+## Interfaces
+
+- Feature slug: `interfaces`
+- Support: unsupported
+
+Declare a contract implemented by concrete types.
+
+## Traits
+
+- Feature slug: `traits`
+- Support: unsupported
+
+Package behavior and requirements for composition.

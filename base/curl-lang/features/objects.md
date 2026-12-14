@@ -29,3 +29,10 @@ Establish initial object state at creation.
 - Support: built in
 
 Derive a class from several bases.
+
+## Virtual methods
+
+- Feature slug: `virtual-methods`
+- Support: built in
+
+Select a method using the runtime receiver.

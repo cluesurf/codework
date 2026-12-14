@@ -9,6 +9,13 @@ Source grammar delimiters identifiers operators and notation.
 
 Allow blocks conditionals and loops to produce values without statement barriers.
 
+## Infix application
+
+- Feature slug: `infix-application`
+- Support: built in
+
+Place a function between two operands.
+
 ## Line comments
 
 - Feature slug: `line-comments`

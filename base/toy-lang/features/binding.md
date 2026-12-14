@@ -23,12 +23,26 @@ Combine an operation and assignment with a single evaluation of the target locat
 
 Associate a name with a compile time constant.
 
+## Immutable bindings
+
+- Feature slug: `immutable-bindings`
+- Support: built in
+
+Forbid reassignment of a bound name.
+
 ## Lexical scope
 
 - Feature slug: `lexical-scope`
 - Support: built in
 
 Resolve free names using surrounding source scopes.
+
+## Shadowing
+
+- Feature slug: `shadowing`
+- Support: built in
+
+Introduce a new binding with an existing spelling.
 
 ## Variable assignment
 

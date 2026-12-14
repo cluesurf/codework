@@ -43,3 +43,17 @@ Balance opening and closing comment delimiters inside comments.
 - Support: built in
 
 Allow letters outside ASCII in names.
+
+## Brace delimited blocks
+
+- Feature slug: `brace-delimited-blocks`
+- Support: unsupported
+
+Group statements and declarations with explicit curly braces.
+
+## Significant indentation
+
+- Feature slug: `significant-indentation`
+- Support: unsupported
+
+Use indentation to delimit blocks.

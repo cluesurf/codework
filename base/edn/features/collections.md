@@ -29,3 +29,10 @@ List keys and their values inside a single expression.
 - Support: built in
 
 Construct a collection of distinct values directly.
+
+## Persistent collections
+
+- Feature slug: `persistent-collections`
+- Support: library
+
+Share structure across immutable versions.

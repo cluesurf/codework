@@ -9,6 +9,13 @@ Allocation lifetimes ownership borrowing garbage collection and pointers.
 
 Guarantee spatial and temporal memory safety statically without tracing collection.
 
+## Deterministic destruction
+
+- Feature slug: `deterministic-destruction`
+- Support: unsupported
+
+Run destruction logic when an owned value leaves its lifetime.
+
 ## Manual deallocation
 
 - Feature slug: `manual-deallocation`

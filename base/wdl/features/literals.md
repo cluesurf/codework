@@ -9,6 +9,13 @@ Source representations for text strings numbers bytes and symbols.
 
 Include literal line breaks inside a string.
 
+## Null literal
+
+- Feature slug: `null-literal`
+- Support: built in
+
+Express absence through a dedicated literal.
+
 ## String interpolation
 
 - Feature slug: `string-interpolation`

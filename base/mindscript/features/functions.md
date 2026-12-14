@@ -9,6 +9,20 @@ Call protocols closures parameter passing and evaluation order.
 
 Define a function directly inside an expression.
 
+## Call by value
+
+- Feature slug: `call-by-value`
+- Support: built in
+
+Evaluate an argument and pass its value.
+
+## Default arguments
+
+- Feature slug: `default-arguments`
+- Support: built in
+
+Supply a value for an omitted parameter.
+
 ## First class functions
 
 - Feature slug: `first-class-functions`
@@ -22,6 +36,13 @@ Store pass and return callable values.
 - Support: built in
 
 Accept or return functions.
+
+## Nested functions
+
+- Feature slug: `nested-functions`
+- Support: built in
+
+Declare a named function within another function.
 
 ## Short circuit logic
 

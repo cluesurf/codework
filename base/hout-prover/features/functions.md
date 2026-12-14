@@ -2,6 +2,13 @@
 
 Call protocols closures parameter passing and evaluation order.
 
+## Anonymous functions
+
+- Feature slug: `anonymous-functions`
+- Support: built in
+
+Define a function directly inside an expression.
+
 ## Currying
 
 - Feature slug: `currying`
@@ -16,9 +23,23 @@ Represent a multiargument computation as successive unary calls.
 
 Store pass and return callable values.
 
+## Function composition
+
+- Feature slug: `function-composition`
+- Support: built in
+
+Combine functions by connecting output to input.
+
 ## Higher order functions
 
 - Feature slug: `higher-order-functions`
 - Support: built in
 
 Accept or return functions.
+
+## Partial application
+
+- Feature slug: `partial-application`
+- Support: built in
+
+Fix some arguments and return a residual function.

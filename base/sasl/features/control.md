@@ -8,3 +8,10 @@ Branching loops early exits generators coroutines and continuations.
 - Support: built in
 
 Select a branch that yields a value.
+
+## Unconditional goto
+
+- Feature slug: `unconditional-goto`
+- Support: unsupported
+
+Transfer directly to a named label.

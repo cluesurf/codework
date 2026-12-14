@@ -8,3 +8,10 @@ Call protocols closures parameter passing and evaluation order.
 - Support: built in
 
 Skip the right operand when the left decides the result.
+
+## Operator overloading
+
+- Feature slug: `operator-overloading`
+- Support: unsupported
+
+Define operator behavior for user types.

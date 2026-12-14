@@ -9,6 +9,13 @@ Numeric types precision overflow modes arithmetic and units.
 
 Combine or transform the bits of integer operands.
 
+## Boolean values
+
+- Feature slug: `boolean-values`
+- Support: built in
+
+Represent truth and falsity as distinct values.
+
 ## Fixed width integers
 
 - Feature slug: `fixed-width-integers`
@@ -22,3 +29,17 @@ Choose an integer type with a fixed representation width.
 - Support: built in
 
 Represent approximate values with a significand and exponent.
+
+## Floor division
+
+- Feature slug: `floor-division`
+- Support: built in
+
+Divide and round the quotient toward negative infinity.
+
+## Shift operators
+
+- Feature slug: `shift-operators`
+- Support: built in
+
+Move bits by a specified number of positions.

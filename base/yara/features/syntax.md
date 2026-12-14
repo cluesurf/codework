@@ -23,6 +23,13 @@ Ignore text through the end of a line.
 
 Mark a variable category directly on its name.
 
+## Chained comparisons
+
+- Feature slug: `chained-comparisons`
+- Support: unsupported
+
+Compare adjacent operands with shared middle expressions.
+
 ## Significant indentation
 
 - Feature slug: `significant-indentation`

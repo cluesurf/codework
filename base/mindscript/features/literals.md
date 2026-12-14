@@ -16,6 +16,13 @@ Include literal line breaks inside a string.
 
 Express absence through a dedicated literal.
 
+## String interpolation
+
+- Feature slug: `string-interpolation`
+- Support: built in
+
+Evaluate expressions inside text.
+
 ## String literals
 
 - Feature slug: `string-literals`

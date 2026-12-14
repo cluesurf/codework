@@ -15,3 +15,10 @@ Construct a sequence of elements in source.
 - Support: built in
 
 Test whether a collection contains a value or key.
+
+## Ranges
+
+- Feature slug: `ranges`
+- Support: built in
+
+Describe a sequence through bounds and possibly a step.

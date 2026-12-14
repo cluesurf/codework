@@ -16,6 +16,13 @@ Group statements and declarations with explicit curly braces.
 
 Compare adjacent operands with shared middle expressions.
 
+## Infix application
+
+- Feature slug: `infix-application`
+- Support: built in
+
+Place a function between two operands.
+
 ## Line comments
 
 - Feature slug: `line-comments`

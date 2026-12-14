@@ -29,3 +29,10 @@ Store pass and return callable values.
 - Support: built in
 
 Accept or return functions.
+
+## Partial application
+
+- Feature slug: `partial-application`
+- Support: built in
+
+Fix some arguments and return a residual function.

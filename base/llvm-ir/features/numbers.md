@@ -9,6 +9,13 @@ Numeric types precision overflow modes arithmetic and units.
 
 Choose integer widths beyond standard machine sizes.
 
+## Bitwise operators
+
+- Feature slug: `bitwise-operators`
+- Support: built in
+
+Combine or transform the bits of integer operands.
+
 ## Fixed width integers
 
 - Feature slug: `fixed-width-integers`
@@ -29,3 +36,10 @@ Represent approximate values with a significand and exponent.
 - Support: built in
 
 Provide native 16-bit floating-point storage and arithmetic for graphics and ML.
+
+## Shift operators
+
+- Feature slug: `shift-operators`
+- Support: built in
+
+Move bits by a specified number of positions.

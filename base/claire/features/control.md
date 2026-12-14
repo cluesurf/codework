@@ -9,6 +9,13 @@ Branching loops early exits generators coroutines and continuations.
 
 Select a branch that yields a value.
 
+## Early return
+
+- Feature slug: `early-return`
+- Support: built in
+
+Leave a function before the final statement.
+
 ## Iterator loops
 
 - Feature slug: `iterator-loops`

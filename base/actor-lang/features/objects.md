@@ -30,6 +30,13 @@ Establish initial object state at creation.
 
 Customize creation and behavior of classes themselves.
 
+## Missing message hooks
+
+- Feature slug: `missing-message-hooks`
+- Support: built in
+
+Intercept sends for which ordinary lookup fails.
+
 ## Open classes
 
 - Feature slug: `open-classes`
@@ -43,3 +50,10 @@ Add methods to an existing class after its definition.
 - Support: built in
 
 Select a method using the runtime receiver.
+
+## Multiple inheritance
+
+- Feature slug: `multiple-inheritance`
+- Support: unsupported
+
+Derive a class from several bases.

@@ -16,6 +16,13 @@ Specify ordering constraints on concurrent atomic operations.
 
 Explicitly release allocated storage.
 
+## Pointer arithmetic
+
+- Feature slug: `pointer-arithmetic`
+- Support: built in
+
+Advance a pointer by a number of elements.
+
 ## Raw pointers
 
 - Feature slug: `raw-pointers`

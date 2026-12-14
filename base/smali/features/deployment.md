@@ -22,3 +22,10 @@ Compile hot execution paths dynamically to native machine code at runtime.
 - Support: built in
 
 Compile managed virtual-machine applications ahead of time into instant-start binaries.
+
+## Native compilation
+
+- Feature slug: `native-compilation`
+- Support: unsupported
+
+Compile source code ahead of time into standalone native machine-code executables.

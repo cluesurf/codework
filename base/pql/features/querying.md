@@ -36,3 +36,17 @@ Translate query clauses into method calls on a provider.
 - Support: built in
 
 Request an explicit nested projection of fields.
+
+## Three valued logic
+
+- Feature slug: `three-valued-logic`
+- Support: built in
+
+Propagate unknown separately from true and false.
+
+## Window functions
+
+- Feature slug: `window-functions`
+- Support: workaround
+
+Compute across related rows while preserving row identity.

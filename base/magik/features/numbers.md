@@ -16,6 +16,13 @@ Grow integer storage to preserve exact results.
 
 Represent truth and falsity as distinct values.
 
+## Fixed width integers
+
+- Feature slug: `fixed-width-integers`
+- Support: built in
+
+Choose an integer type with a fixed representation width.
+
 ## Floating point numbers
 
 - Feature slug: `floating-point-numbers`

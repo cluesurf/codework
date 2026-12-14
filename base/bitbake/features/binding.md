@@ -9,6 +9,20 @@ Variable scoping assignment destructuring and lexical visibility.
 
 Combine an operation and assignment with a single evaluation of the target location.
 
+## Dynamic scope
+
+- Feature slug: `dynamic-scope`
+- Support: built in
+
+Resolve a binding from the active call chain.
+
+## Lexical scope
+
+- Feature slug: `lexical-scope`
+- Support: built in
+
+Resolve free names using surrounding source scopes.
+
 ## Variable assignment
 
 - Feature slug: `variable-assignment`

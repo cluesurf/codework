@@ -36,3 +36,10 @@ Accept or return functions.
 - Support: built in
 
 Fix some arguments and return a residual function.
+
+## Operator overloading
+
+- Feature slug: `operator-overloading`
+- Support: unsupported
+
+Define operator behavior for user types.

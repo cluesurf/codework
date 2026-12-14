@@ -9,6 +9,13 @@ Variable scoping assignment destructuring and lexical visibility.
 
 Share a local binding across blocks of a function.
 
+## Immutable bindings
+
+- Feature slug: `immutable-bindings`
+- Support: built in
+
+Forbid reassignment of a bound name.
+
 ## Lexical scope
 
 - Feature slug: `lexical-scope`

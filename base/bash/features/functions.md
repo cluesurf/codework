@@ -22,3 +22,17 @@ Skip the right operand when the left decides the result.
 - Support: built in
 
 Accept an arbitrary number of trailing arguments.
+
+## Default arguments
+
+- Feature slug: `default-arguments`
+- Support: workaround
+
+Supply a value for an omitted parameter.
+
+## First class functions
+
+- Feature slug: `first-class-functions`
+- Support: unsupported
+
+Store pass and return callable values.

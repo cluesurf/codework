@@ -23,6 +23,13 @@ Prevent unchecked null dereferences through non-null types or explicit optionals
 
 Check expression types before execution.
 
+## Type aliases
+
+- Feature slug: `type-aliases`
+- Support: unsupported
+
+Give another name to an existing type.
+
 ## Type inference
 
 - Feature slug: `type-inference`

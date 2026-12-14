@@ -16,9 +16,30 @@ Infer a binding type from its initializer and context.
 
 Check expression types before execution.
 
+## Structural compatibility
+
+- Feature slug: `structural-compatibility`
+- Support: built in
+
+Compare available members to decide compatibility.
+
+## Type aliases
+
+- Feature slug: `type-aliases`
+- Support: built in
+
+Give another name to an existing type.
+
 ## Type inference
 
 - Feature slug: `type-inference`
 - Support: built in
 
 Deduce expression and declaration types without explicit annotations.
+
+## Type erasure
+
+- Feature slug: `type-erasure`
+- Support: unsupported
+
+Remove selected static type information during translation.

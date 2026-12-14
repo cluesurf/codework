@@ -16,9 +16,37 @@ Combine sums products and recursion into data definitions.
 
 Automatically synthesize equality hashing copying and formatting for value records.
 
+## Enums
+
+- Feature slug: `enums`
+- Support: built in
+
+Declare named alternatives.
+
 ## Records
 
 - Feature slug: `records`
 - Support: built in
 
 Group named fields in one value.
+
+## Sealed hierarchies
+
+- Feature slug: `sealed-hierarchies`
+- Support: built in
+
+Restrict which declarations may directly extend a type.
+
+## Tagged unions
+
+- Feature slug: `tagged-unions`
+- Support: built in
+
+Associate alternative specific payloads with tags.
+
+## Tuples
+
+- Feature slug: `tuples`
+- Support: built in
+
+Group positional values of potentially different types.

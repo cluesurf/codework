@@ -2,6 +2,13 @@
 
 Variable scoping assignment destructuring and lexical visibility.
 
+## Destructuring
+
+- Feature slug: `destructuring`
+- Support: built in
+
+Bind component names from a structured value.
+
 ## Immutable bindings
 
 - Feature slug: `immutable-bindings`

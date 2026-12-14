@@ -23,6 +23,13 @@ Prevent unchecked null dereferences through non-null types or explicit optionals
 
 Check expression types before execution.
 
+## Type aliases
+
+- Feature slug: `type-aliases`
+- Support: built in
+
+Give another name to an existing type.
+
 ## Type inference
 
 - Feature slug: `type-inference`
@@ -36,3 +43,10 @@ Deduce expression and declaration types without explicit annotations.
 - Support: built in
 
 Represent completion with one uninformative value.
+
+## Dynamic typing
+
+- Feature slug: `dynamic-typing`
+- Support: unsupported
+
+Determine applicable operations from values during execution.

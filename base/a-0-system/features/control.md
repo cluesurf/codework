@@ -15,3 +15,10 @@ Select a statement block based on a test.
 - Support: built in
 
 Transfer directly to a named label.
+
+## Counted loops
+
+- Feature slug: `counted-loops`
+- Support: workaround
+
+Iterate a control variable through numeric bounds.

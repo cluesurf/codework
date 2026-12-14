@@ -36,3 +36,10 @@ Declare a named function within another function.
 - Support: built in
 
 Designate parameters for writing a result.
+
+## Operator overloading
+
+- Feature slug: `operator-overloading`
+- Support: unsupported
+
+Define operator behavior for user types.

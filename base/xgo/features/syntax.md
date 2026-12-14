@@ -16,6 +16,13 @@ Infer statement boundaries from tokens and line breaks.
 
 Group statements and declarations with explicit curly braces.
 
+## Documentation comments
+
+- Feature slug: `documentation-comments`
+- Support: built in
+
+Associate structured documentation with a declaration.
+
 ## Line comments
 
 - Feature slug: `line-comments`

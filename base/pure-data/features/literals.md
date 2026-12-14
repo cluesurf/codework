@@ -8,3 +8,10 @@ Source representations for text strings numbers bytes and symbols.
 - Support: built in
 
 Denote interned names as data.
+
+## String literals
+
+- Feature slug: `string-literals`
+- Support: unsupported
+
+Write text directly in a program.

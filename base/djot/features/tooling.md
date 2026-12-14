@@ -22,3 +22,10 @@ Provide official IDE completion navigation refactoring and live diagnostics via 
 - Support: library
 
 Ship one canonical opinionated code formatter as part of the standard toolchain.
+
+## Official static linter
+
+- Feature slug: `official-static-linter`
+- Support: library
+
+Ship idiomatic bug and style lint checks maintained alongside the compiler.

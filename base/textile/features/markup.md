@@ -2,6 +2,13 @@
 
 Document trees schemas stylesheets configuration and build rules.
 
+## Hermetic configuration evaluation
+
+- Feature slug: `hermetic-configuration-evaluation`
+- Support: built in
+
+Guarantee reproducible configuration output by disallowing network or ambient I/O.
+
 ## Entity references and CDATA
 
 - Feature slug: `entity-references-and-cdata`
@@ -15,3 +22,11 @@ Substitute named character entities or embed raw unparsed character blocks.
 - Support: built in
 
 Represent structured documents as nested tagged elements with named attributes.
+
+## Dual content and code modes
+
+- Feature slug: `dual-content-and-code-modes`
+- Support: unsupported
+- Reference: https://typst.app/docs/reference/syntax/
+
+Switch smoothly between prose markup mode and scripting code mode in one file.

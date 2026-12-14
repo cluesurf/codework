@@ -30,6 +30,13 @@ Leave a function before the final statement.
 
 Consume elements through an iteration protocol.
 
+## Labeled exits
+
+- Feature slug: `labeled-exits`
+- Support: built in
+
+Leave a chosen enclosing loop or block.
+
 ## Pretest loops
 
 - Feature slug: `pretest-loops`

@@ -16,6 +16,13 @@ Permit hyphens inside ordinary identifier names without confusion with subtracti
 
 Ignore text through the end of a line.
 
+## Nested block comments
+
+- Feature slug: `nested-block-comments`
+- Support: built in
+
+Balance opening and closing comment delimiters inside comments.
+
 ## Prefix application
 
 - Feature slug: `prefix-application`

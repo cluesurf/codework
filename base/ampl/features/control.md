@@ -29,3 +29,10 @@ Iterate a control variable through numeric bounds.
 - Support: built in
 
 Consume elements through an iteration protocol.
+
+## Pretest loops
+
+- Feature slug: `pretest-loops`
+- Support: built in
+
+Check the condition before each iteration.

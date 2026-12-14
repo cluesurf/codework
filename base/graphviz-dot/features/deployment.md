@@ -9,6 +9,13 @@ Compilation strategies virtual machines targets and binary distribution.
 
 Compile into another high-level target language such as JavaScript C or Rust.
 
+## WebAssembly compilation
+
+- Feature slug: `webassembly-target`
+- Support: library
+
+Compile modules directly to portable WebAssembly binaries for browsers and WASI.
+
 ## Native compilation
 
 - Feature slug: `native-compilation`

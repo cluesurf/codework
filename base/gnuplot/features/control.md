@@ -16,6 +16,13 @@ Select a branch that yields a value.
 
 Select a statement block based on a test.
 
+## Continue
+
+- Feature slug: `continue`
+- Support: built in
+
+Skip the remainder of the current iteration.
+
 ## Counted loops
 
 - Feature slug: `counted-loops`

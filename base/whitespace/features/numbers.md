@@ -9,6 +9,13 @@ Numeric types precision overflow modes arithmetic and units.
 
 Grow integer storage to preserve exact results.
 
+## Boolean values
+
+- Feature slug: `boolean-values`
+- Support: unsupported
+
+Represent truth and falsity as distinct values.
+
 ## Floating point numbers
 
 - Feature slug: `floating-point-numbers`

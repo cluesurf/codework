@@ -22,3 +22,17 @@ Guarantee spatial and temporal memory safety statically without tracing collecti
 - Support: unsupported
 
 Explicitly release allocated storage.
+
+## Pointer arithmetic
+
+- Feature slug: `pointer-arithmetic`
+- Support: unsupported
+
+Advance a pointer by a number of elements.
+
+## Raw pointers
+
+- Feature slug: `raw-pointers`
+- Support: unsupported
+
+Expose address based access without ordinary reference checks.

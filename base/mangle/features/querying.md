@@ -36,3 +36,17 @@ Translate query clauses into method calls on a provider.
 - Support: built in
 
 Derive facts until no new facts follow.
+
+## Selection sets
+
+- Feature slug: `selection-sets`
+- Support: built in
+
+Request an explicit nested projection of fields.
+
+## Stratified negation
+
+- Feature slug: `stratified-negation`
+- Support: built in
+
+Order rule groups so negated relations are settled first.

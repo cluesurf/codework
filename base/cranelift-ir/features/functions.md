@@ -15,3 +15,10 @@ Return several results through the call protocol.
 - Support: built in
 
 Guarantee bounded continuation space for tail calls.
+
+## First class functions
+
+- Feature slug: `first-class-functions`
+- Support: unsupported
+
+Store pass and return callable values.

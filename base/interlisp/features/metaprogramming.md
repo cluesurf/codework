@@ -43,3 +43,10 @@ Customize how source characters become forms.
 - Support: built in
 
 Evaluate language text or forms during execution.
+
+## Hygienic macros
+
+- Feature slug: `hygienic-macros`
+- Support: unsupported
+
+Preserve binding relationships across expansion.

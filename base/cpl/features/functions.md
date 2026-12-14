@@ -9,6 +9,13 @@ Call protocols closures parameter passing and evaluation order.
 
 Define a function directly inside an expression.
 
+## Call by name
+
+- Feature slug: `call-by-name`
+- Support: built in
+
+Reevaluate an argument expression on each use.
+
 ## Call by reference
 
 - Feature slug: `call-by-reference`
@@ -43,3 +50,10 @@ Accept or return functions.
 - Support: built in
 
 Declare a named function within another function.
+
+## Operator overloading
+
+- Feature slug: `operator-overloading`
+- Support: unsupported
+
+Define operator behavior for user types.

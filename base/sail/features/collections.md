@@ -16,6 +16,13 @@ Detect indexing outside a valid range.
 
 Construct a sequence of elements in source.
 
+## Associative arrays
+
+- Feature slug: `associative-arrays`
+- Support: built in
+
+Index values by keys from a nonpositional domain.
+
 ## Custom lower bounds
 
 - Feature slug: `custom-lower-bounds`

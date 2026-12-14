@@ -37,6 +37,13 @@ Evaluate expressions inside text.
 
 Write text directly in a program.
 
+## Word lists
+
+- Feature slug: `word-lists`
+- Support: built in
+
+Split literal text into a list at whitespace.
+
 ## Regex literals
 
 - Feature slug: `regex-literals`

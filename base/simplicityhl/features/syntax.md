@@ -23,6 +23,20 @@ Allow blocks conditionals and loops to produce values without statement barriers
 
 Ignore text through the end of a line.
 
+## Trailing commas
+
+- Feature slug: `trailing-commas`
+- Support: built in
+
+Permit a final comma after the last item in lists parameters and records.
+
+## Optional semicolons
+
+- Feature slug: `optional-semicolons`
+- Support: unsupported
+
+Allow statement terminators to be omitted at line boundaries.
+
 ## Significant indentation
 
 - Feature slug: `significant-indentation`

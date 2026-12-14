@@ -8,3 +8,10 @@ Parametric polymorphism constraints variance and type classes.
 - Support: built in
 
 Abstract definitions over types.
+
+## Type classes
+
+- Feature slug: `type-classes`
+- Support: unsupported
+
+Resolve overloaded operations through instances.

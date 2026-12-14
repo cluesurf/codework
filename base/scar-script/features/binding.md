@@ -9,6 +9,20 @@ Variable scoping assignment destructuring and lexical visibility.
 
 Limit a binding to a syntactic block.
 
+## Compound assignment
+
+- Feature slug: `compound-assignment`
+- Support: built in
+
+Combine an operation and assignment with a single evaluation of the target location.
+
+## Constant declarations
+
+- Feature slug: `constant-declarations`
+- Support: built in
+
+Associate a name with a compile time constant.
+
 ## Immutable bindings
 
 - Feature slug: `immutable-bindings`

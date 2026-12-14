@@ -15,3 +15,10 @@ Forbid reassignment of a bound name.
 - Support: built in
 
 Resolve free names using surrounding source scopes.
+
+## Variable assignment
+
+- Feature slug: `variable-assignment`
+- Support: unsupported
+
+Replace the current value of a mutable binding.

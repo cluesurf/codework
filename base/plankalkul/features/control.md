@@ -23,6 +23,13 @@ Iterate a control variable through numeric bounds.
 
 Leave a function before the final statement.
 
+## Posttest loops
+
+- Feature slug: `posttest-loops`
+- Support: built in
+
+Run a body before testing continuation.
+
 ## Pretest loops
 
 - Feature slug: `pretest-loops`

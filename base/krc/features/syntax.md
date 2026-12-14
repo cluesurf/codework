@@ -16,6 +16,13 @@ Allow blocks conditionals and loops to produce values without statement barriers
 
 Place a function between two operands.
 
+## Line comments
+
+- Feature slug: `line-comments`
+- Support: built in
+
+Ignore text through the end of a line.
+
 ## Significant indentation
 
 - Feature slug: `significant-indentation`

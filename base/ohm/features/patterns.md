@@ -8,3 +8,10 @@ Structural matching guards exhaustiveness and custom recognizers.
 - Support: built in
 
 Decompose structured values and branch exhaustively over data shapes.
+
+## Range patterns
+
+- Feature slug: `range-patterns`
+- Support: built in
+
+Select values in a compile time interval.

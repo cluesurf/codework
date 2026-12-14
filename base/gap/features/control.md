@@ -16,6 +16,13 @@ Select a statement block based on a test.
 
 Skip the remainder of the current iteration.
 
+## Counted loops
+
+- Feature slug: `counted-loops`
+- Support: built in
+
+Iterate a control variable through numeric bounds.
+
 ## Early return
 
 - Feature slug: `early-return`

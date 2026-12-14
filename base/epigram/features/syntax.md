@@ -16,6 +16,13 @@ Allow blocks conditionals and loops to produce values without statement barriers
 
 Ignore text through the end of a line.
 
+## Nested block comments
+
+- Feature slug: `nested-block-comments`
+- Support: built in
+
+Balance opening and closing comment delimiters inside comments.
+
 ## Significant indentation
 
 - Feature slug: `significant-indentation`

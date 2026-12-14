@@ -36,3 +36,10 @@ Declare a contract implemented by concrete types.
 - Support: built in
 
 Limit field access to a declaring context.
+
+## Virtual methods
+
+- Feature slug: `virtual-methods`
+- Support: built in
+
+Select a method using the runtime receiver.

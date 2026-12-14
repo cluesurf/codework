@@ -8,3 +8,10 @@ FFI calling conventions ABI compatibility reflection and runtime hosting.
 - Support: built in
 
 Embed the language interpreter directly inside a host application with a small C API.
+
+## Foreign function declarations
+
+- Feature slug: `foreign-function-declarations`
+- Support: built in
+
+Declare procedures supplied using an external calling convention.

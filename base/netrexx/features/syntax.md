@@ -16,6 +16,13 @@ Treat upper and lower case spellings as the same identifier.
 
 Reserve a word only in specific syntactic positions.
 
+## Infix application
+
+- Feature slug: `infix-application`
+- Support: built in
+
+Place a function between two operands.
+
 ## Keyword delimited blocks
 
 - Feature slug: `keyword-delimited-blocks`

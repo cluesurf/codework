@@ -23,6 +23,13 @@ Combine an operation and assignment with a single evaluation of the target locat
 
 Share a local binding across blocks of a function.
 
+## Recursive bindings
+
+- Feature slug: `recursive-bindings`
+- Support: built in
+
+Make definitions visible within their own initializers.
+
 ## Variable assignment
 
 - Feature slug: `variable-assignment`

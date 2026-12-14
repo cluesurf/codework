@@ -22,3 +22,10 @@ Iterate a control variable through numeric bounds.
 - Support: built in
 
 Transfer directly to a named label.
+
+## Early return
+
+- Feature slug: `early-return`
+- Support: unsupported
+
+Leave a function before the final statement.

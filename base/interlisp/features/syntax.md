@@ -9,6 +9,13 @@ Source grammar delimiters identifiers operators and notation.
 
 Allow blocks conditionals and loops to produce values without statement barriers.
 
+## Prefix application
+
+- Feature slug: `prefix-application`
+- Support: built in
+
+Place an operator before its operands.
+
 ## S-expressions
 
 - Feature slug: `s-expressions`

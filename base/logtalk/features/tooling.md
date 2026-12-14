@@ -43,3 +43,10 @@ Ship idiomatic bug and style lint checks maintained alongside the compiler.
 - Support: built in
 
 Verify invariants across automatically generated and shrunk random inputs.
+
+## Language server protocol
+
+- Feature slug: `language-server`
+- Support: library
+
+Provide official IDE completion navigation refactoring and live diagnostics via LSP.

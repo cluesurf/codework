@@ -23,9 +23,23 @@ Mix annotated and dynamically checked regions.
 
 Check expression types before execution.
 
+## Type inference
+
+- Feature slug: `type-inference`
+- Support: built in
+
+Deduce expression and declaration types without explicit annotations.
+
 ## Union types
 
 - Feature slug: `union-types`
 - Support: built in
 
 Accept values from any listed alternative.
+
+## Null safety
+
+- Feature slug: `null-safety`
+- Support: unsupported
+
+Prevent unchecked null dereferences through non-null types or explicit optionals.

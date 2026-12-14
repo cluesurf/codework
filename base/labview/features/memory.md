@@ -9,6 +9,13 @@ Allocation lifetimes ownership borrowing garbage collection and pointers.
 
 Guarantee spatial and temporal memory safety statically without tracing collection.
 
+## Copy on write
+
+- Feature slug: `copy-on-write`
+- Support: built in
+
+Share backing storage until a mutation requires separation.
+
 ## Manual deallocation
 
 - Feature slug: `manual-deallocation`

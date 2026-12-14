@@ -22,3 +22,24 @@ Make declared variables read-only unless mutability is requested explicitly.
 - Support: built in
 
 Resolve free names using surrounding source scopes.
+
+## Recursive bindings
+
+- Feature slug: `recursive-bindings`
+- Support: built in
+
+Make definitions visible within their own initializers.
+
+## Shadowing
+
+- Feature slug: `shadowing`
+- Support: built in
+
+Introduce a new binding with an existing spelling.
+
+## Variable assignment
+
+- Feature slug: `variable-assignment`
+- Support: unsupported
+
+Replace the current value of a mutable binding.

@@ -43,3 +43,10 @@ Consume elements through an iteration protocol.
 - Support: built in
 
 Check the condition before each iteration.
+
+## Unconditional goto
+
+- Feature slug: `unconditional-goto`
+- Support: unsupported
+
+Transfer directly to a named label.

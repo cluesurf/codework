@@ -17,6 +17,13 @@ Describe support constraints used to transform sampled parameters.
 
 Compute predictions or summaries for each draw.
 
+## Inference queries
+
+- Feature slug: `inference-queries`
+- Support: built in
+
+Compute or approximate distributions over returned results.
+
 ## Log density accumulation
 
 - Feature slug: `log-density-accumulation`

@@ -15,3 +15,10 @@ Guarantee spatial and temporal memory safety statically without tracing collecti
 - Support: unsupported
 
 Explicitly release allocated storage.
+
+## Tracing collection
+
+- Feature slug: `tracing-collection`
+- Support: unsupported
+
+Reclaim objects unreachable from runtime roots.

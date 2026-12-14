@@ -8,3 +8,10 @@ Multidimensional arrays tensors broadcasting and automatic differentiation.
 - Support: built in
 
 Express multi-axis tensor contractions and transpositions through compact index labels.
+
+## Reduction
+
+- Feature slug: `reduction`
+- Support: built in
+
+Combine array elements using a reducing function.

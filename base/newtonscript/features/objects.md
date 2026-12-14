@@ -9,9 +9,23 @@ Classes inheritance traits prototypes and dynamic dispatch.
 
 Change delegation relationships by replacing parent references.
 
+## Dynamic member lookup
+
+- Feature slug: `dynamic-member-lookup`
+- Support: built in
+
+Translate unresolved member syntax into a subscript operation.
+
 ## Prototype delegation
 
 - Feature slug: `prototype-delegation`
 - Support: built in
 
 Look up missing properties through linked objects.
+
+## Classes
+
+- Feature slug: `classes`
+- Support: unsupported
+
+Define a shared blueprint for instances.

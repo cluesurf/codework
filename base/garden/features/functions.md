@@ -2,6 +2,20 @@
 
 Call protocols closures parameter passing and evaluation order.
 
+## Anonymous functions
+
+- Feature slug: `anonymous-functions`
+- Support: built in
+
+Define a function directly inside an expression.
+
+## Call by value
+
+- Feature slug: `call-by-value`
+- Support: built in
+
+Evaluate an argument and pass its value.
+
 ## First class functions
 
 - Feature slug: `first-class-functions`
@@ -15,3 +29,10 @@ Store pass and return callable values.
 - Support: built in
 
 Accept or return functions.
+
+## Short circuit logic
+
+- Feature slug: `short-circuit-logic`
+- Support: built in
+
+Skip the right operand when the left decides the result.

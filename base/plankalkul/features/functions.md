@@ -29,3 +29,17 @@ Designate parameters for writing a result.
 - Support: unsupported
 
 Store pass and return callable values.
+
+## Operator overloading
+
+- Feature slug: `operator-overloading`
+- Support: unsupported
+
+Define operator behavior for user types.
+
+## Short circuit logic
+
+- Feature slug: `short-circuit-logic`
+- Support: unsupported
+
+Skip the right operand when the left decides the result.

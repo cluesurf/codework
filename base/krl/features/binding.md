@@ -1,0 +1,17 @@
+# KRL Binding
+
+Variable scoping assignment destructuring and lexical visibility.
+
+## Dynamic scope
+
+- Feature slug: `dynamic-scope`
+- Support: built in
+
+Resolve a binding from the active call chain.
+
+## Lexical scope
+
+- Feature slug: `lexical-scope`
+- Support: workaround
+
+Resolve free names using surrounding source scopes.

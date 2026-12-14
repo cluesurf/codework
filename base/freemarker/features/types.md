@@ -23,6 +23,13 @@ Provide a fallback specifically for absence.
 
 Prevent unchecked null dereferences through non-null types or explicit optionals.
 
+## Optional chaining
+
+- Feature slug: `optional-chaining`
+- Support: built in
+
+Skip a member access when its receiver is absent.
+
 ## Static typing
 
 - Feature slug: `static-typing`

@@ -9,6 +9,13 @@ Numeric types precision overflow modes arithmetic and units.
 
 Compute floating-point results at user-selected decimal or binary precision.
 
+## Boolean values
+
+- Feature slug: `boolean-values`
+- Support: built in
+
+Represent truth and falsity as distinct values.
+
 ## Decimal arithmetic
 
 - Feature slug: `decimal-arithmetic`

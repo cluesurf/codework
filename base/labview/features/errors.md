@@ -9,6 +9,13 @@ Failure representation propagation cleanup and recovery protocols.
 
 Propagate failures through ordinary formula values.
 
+## Structured error codes
+
+- Feature slug: `structured-error-codes`
+- Support: built in
+
+Assign stable documented identifiers to compiler and runtime diagnostics.
+
 ## Exceptions
 
 - Feature slug: `exceptions`

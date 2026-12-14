@@ -15,3 +15,10 @@ Raise a base to a power with dedicated syntax.
 - Support: built in
 
 Represent approximate values with a significand and exponent.
+
+## Boolean values
+
+- Feature slug: `boolean-values`
+- Support: unsupported
+
+Represent truth and falsity as distinct values.

@@ -9,6 +9,13 @@ Source grammar delimiters identifiers operators and notation.
 
 Associate structured documentation with a declaration.
 
+## Infix application
+
+- Feature slug: `infix-application`
+- Support: built in
+
+Place a function between two operands.
+
 ## Line comments
 
 - Feature slug: `line-comments`

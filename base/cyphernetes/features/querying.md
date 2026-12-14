@@ -2,6 +2,13 @@
 
 Relational algebra graph traversal record streams and query plans.
 
+## Relational transitive closure
+
+- Feature slug: `relational-transitive-closure`
+- Support: built in
+
+Describe reachability by repeatedly composing a relation.
+
 ## Declarative joins
 
 - Feature slug: `declarative-joins`
@@ -22,6 +29,13 @@ Match graph walks described by path expressions.
 - Support: built in
 
 Compute results for groups defined by key expressions.
+
+## Optional graph patterns
+
+- Feature slug: `optional-graph-patterns`
+- Support: built in
+
+Retain bindings when a graph subpattern has no match.
 
 ## Query expressions
 

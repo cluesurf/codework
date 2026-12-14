@@ -8,3 +8,10 @@ Sequences maps sets comprehensions slicing and iterators.
 - Support: built in
 
 Detect indexing outside a valid range.
+
+## Set literals
+
+- Feature slug: `set-literals`
+- Support: built in
+
+Construct a collection of distinct values directly.

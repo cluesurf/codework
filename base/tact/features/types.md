@@ -2,6 +2,20 @@
 
 Static and dynamic typing inference narrowing and type computation.
 
+## Local inference
+
+- Feature slug: `local-inference`
+- Support: built in
+
+Infer a binding type from its initializer and context.
+
+## Non-null assertions
+
+- Feature slug: `non-null-assertions`
+- Support: built in
+
+Treat an optional value as present at an explicit use.
+
 ## Null safety
 
 - Feature slug: `null-safety`
@@ -22,3 +36,17 @@ Distinguish references that permit null.
 - Support: built in
 
 Check expression types before execution.
+
+## Type inference
+
+- Feature slug: `type-inference`
+- Support: built in
+
+Deduce expression and declaration types without explicit annotations.
+
+## Dynamic typing
+
+- Feature slug: `dynamic-typing`
+- Support: unsupported
+
+Determine applicable operations from values during execution.

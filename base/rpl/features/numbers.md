@@ -17,6 +17,13 @@ Check dimensional consistency through static annotations.
 
 Grow integer storage to preserve exact results.
 
+## Boolean values
+
+- Feature slug: `boolean-values`
+- Support: built in
+
+Represent truth and falsity as distinct values.
+
 ## Complex numbers
 
 - Feature slug: `complex-numbers`

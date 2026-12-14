@@ -8,3 +8,10 @@ Failure representation propagation cleanup and recovery protocols.
 - Support: built in
 
 Assign stable documented identifiers to compiler and runtime diagnostics.
+
+## Exceptions
+
+- Feature slug: `exceptions`
+- Support: unsupported
+
+Transfer a failure to a dynamically enclosing handler.

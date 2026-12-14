@@ -15,3 +15,17 @@ Check expression types before execution.
 - Support: unsupported
 
 Determine applicable operations from values during execution.
+
+## Null safety
+
+- Feature slug: `null-safety`
+- Support: unsupported
+
+Prevent unchecked null dereferences through non-null types or explicit optionals.
+
+## Type inference
+
+- Feature slug: `type-inference`
+- Support: unsupported
+
+Deduce expression and declaration types without explicit annotations.

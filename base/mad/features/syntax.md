@@ -16,6 +16,13 @@ Declare how user operators group with surrounding expressions.
 
 Assign syntactic meaning to character positions on a line.
 
+## Infix application
+
+- Feature slug: `infix-application`
+- Support: built in
+
+Place a function between two operands.
+
 ## Keyword delimited blocks
 
 - Feature slug: `keyword-delimited-blocks`

@@ -15,3 +15,10 @@ Group statements and declarations with explicit curly braces.
 - Support: built in
 
 Ignore text through the end of a line.
+
+## Significant indentation
+
+- Feature slug: `significant-indentation`
+- Support: unsupported
+
+Use indentation to delimit blocks.

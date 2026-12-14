@@ -9,6 +9,13 @@ Source grammar delimiters identifiers operators and notation.
 
 Group statements and declarations with explicit curly braces.
 
+## Infix application
+
+- Feature slug: `infix-application`
+- Support: built in
+
+Place a function between two operands.
+
 ## Keyword delimited blocks
 
 - Feature slug: `keyword-delimited-blocks`

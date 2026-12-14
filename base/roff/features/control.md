@@ -8,3 +8,10 @@ Branching loops early exits generators coroutines and continuations.
 - Support: built in
 
 Select a statement block based on a test.
+
+## Iterator loops
+
+- Feature slug: `iterator-loops`
+- Support: built in
+
+Consume elements through an iteration protocol.

@@ -16,12 +16,26 @@ Combine sums products and recursion into data definitions.
 
 Declare named alternatives.
 
+## Named tuples
+
+- Feature slug: `named-tuples`
+- Support: built in
+
+Provide field names alongside positional structure.
+
 ## Records
 
 - Feature slug: `records`
 - Support: built in
 
 Group named fields in one value.
+
+## Structural equality
+
+- Feature slug: `structural-equality`
+- Support: built in
+
+Compare values by recursively comparing components.
 
 ## Tagged unions
 
@@ -36,3 +50,10 @@ Associate alternative specific payloads with tags.
 - Support: built in
 
 Group positional values of potentially different types.
+
+## Default field values
+
+- Feature slug: `default-field-values`
+- Support: library
+
+Supply automatic initial values for omitted fields in struct or record literals.

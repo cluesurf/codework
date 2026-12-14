@@ -15,3 +15,10 @@ Resolve free names using surrounding source scopes.
 - Support: built in
 
 Replace the current value of a mutable binding.
+
+## Compound assignment
+
+- Feature slug: `compound-assignment`
+- Support: unsupported
+
+Combine an operation and assignment with a single evaluation of the target location.

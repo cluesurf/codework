@@ -37,3 +37,10 @@ Commit to choices made since entering a predicate.
 - Support: built in
 
 Represent unknown values to be determined through constraints.
+
+## Unification
+
+- Feature slug: `unification`
+- Support: built in
+
+Find compatible bindings that make terms equal.
