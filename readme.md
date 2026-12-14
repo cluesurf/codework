@@ -25,7 +25,7 @@ Eight shared benchmarks cover the main capability axes of executable general-pur
 
 Top-level directories use 4-letter names matching ClueSurf repository layout:
 
-- `base/<language>/` holds one folder per language containing `language.json`, `readme.md`, optional standardized feature guides under `features/<feature>.md`, and benchmark folders under `benchmarks/<id>/`. Each benchmark separates the pure algorithm (`code.<ext>`, displayed on `code.surf` and measured separately in `codeSource`) from the CLI test harness (`test.<ext>`, which invokes `code.<ext>`, parses arguments, supports `--iterations <k>`, and prints verified output). Legacy single-file `main.<ext>` layouts remain supported during migration.
+- `base/<language>/` holds one folder per language containing `language.json`, `readme.md`, optional standardized feature guides under `features/<feature>.md`, and benchmark folders under `benchmarks/<id>/`. Each benchmark separates the pure algorithm (`code.<ext>`, displayed on `code.surf` and measured as `source_lines` and `source_bytes`) from the CLI test harness (`test.<ext>`, which invokes `code.<ext>`, parses arguments, supports `--iterations <k>`, prints verified output, and is measured separately as `harness_lines` and `harness_bytes`).
 - `code/hello-world/` holds an adapted cross-language Hello World corpus with a deterministic `index.json` manifest for syntax testing and catalog seeding.
 - `code/hello-world-run/` holds a Hello World corpus annotated with file extensions and run commands.
 - `code/polyglot-code/` holds a side-by-side comparison corpus solving three matched tasks (greeting, Fibonacci, recursive factorial).
@@ -57,6 +57,14 @@ node task/run.ts --language rust --runs 5 --iterations 10 --profile bench --outp
 ```
 
 Official published timings on [code.surf](https://code.surf) are executed independently on dedicated benchmark hardware under identical conditions. Do not commit benchmark report JSON files in pull requests.
+
+## Canonical report format (`schema_version: 1`)
+
+When run with `--output <path>`, `task/run.ts` writes a `snake_case` JSON report containing three top-level structures:
+
+- `machine`: `slug`, `label`, `processor`, `architecture`, `operating_system`, `operating_system_version`, `memory_gigabytes`, `core_count`.
+- `suite_run`: UUIDv4 `id`, `profile` (`verify` or `bench`), `runs`, `iterations`, `runner_version`, and `creation.timestamp`.
+- `results[]`: one entry per `(language, benchmark)` with `status` (`pass`, `build_error`, `runtime_error`, `output_mismatch`, `toolchain_missing`, `missing_implementation`), `toolchain_version`, exact integer microsecond timings (`build_microseconds`, `median_microseconds`, `minimum_microseconds`, `maximum_microseconds`, `mean_microseconds`, `standard_deviation_microseconds`, `sample_microseconds`), `binary_bytes`, `peak_memory_kilobytes`, `source_lines`, `source_bytes`, `harness_lines`, `harness_bytes`, and `error_message`.
 
 ## Contributing
 

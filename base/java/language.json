@@ -4,8 +4,10 @@
   "category": "standard",
   "tags": ["multithreaded", "garbage_collected", "jit", "standard_library"],
   "entry": "Main.java",
-  "artifactFile": "Main.class",
+  "codeEntry": "Code.java",
+  "testEntry": "Test.java",
+  "artifactFile": "Test.class",
   "versionCommand": ["javac", "-version"],
-  "buildCommand": ["javac", "-d", "{buildDir}", "{source}"],
-  "runCommand": ["java", "-cp", "{buildDir}", "Main"]
+  "buildCommand": ["javac", "-d", "{buildDir}", "{benchDir}/Code.java", "{benchDir}/Test.java"],
+  "runCommand": ["java", "-cp", "{buildDir}", "Test"]
 }

@@ -4,6 +4,8 @@
   "category": "standard",
   "tags": ["multithreaded", "async", "garbage_collected", "aot", "standard_library"],
   "entry": "main.dart",
+  "codeEntry": "code.dart",
+  "testEntry": "test.dart",
   "versionCommand": ["dart", "--version"],
   "buildCommand": ["dart", "compile", "exe", "{source}", "-o", "{artifact}"],
   "runCommand": ["{artifact}"]

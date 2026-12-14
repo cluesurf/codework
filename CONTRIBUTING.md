@@ -45,8 +45,8 @@ base/<slug>/
     <feature-slug>.md          # optional standardized feature explanation and code example
   benchmarks/
     01-hello-world/
-      code.<ext>               # pure algorithm displayed on code.surf and measured in codeSource
-      test.<ext>               # CLI harness calling code.<ext>, parsing args, supporting --iterations
+      code.<ext>               # pure algorithm displayed on code.surf (source_lines / source_bytes)
+      test.<ext>               # CLI harness calling code.<ext> (harness_lines / harness_bytes)
     02-prime-sieve/
       code.<ext>
       test.<ext>
@@ -68,7 +68,7 @@ Every language under `base/<slug>/` must include a valid `language.json` matchin
   "name": "Rust",
   "category": "standard",
   "tags": ["multithreaded", "ownership", "aot", "standard_library"],
-  "entry": "main.rs",
+  "entry": "test.rs",
   "codeEntry": "code.rs",
   "testEntry": "test.rs",
   "versionCommand": ["rustc", "--version"],
@@ -85,9 +85,9 @@ Every language under `base/<slug>/` must include a valid `language.json` matchin
 | `name` | Yes | `string` | Display name shown on `code.surf` and runner output. |
 | `category` | Yes | `"standard" \| "idiomatic" \| "optimized"` | Primary comparison category declared for the implementation. |
 | `tags` | Yes | `string[]` | Orthogonal execution and runtime traits declared independently from category. |
-| `entry` | Yes | `string` | Fallback entry file name (for example `main.rs`) used when `testEntry` is absent. |
-| `codeEntry` | Recommended | `string` | Pure algorithm file (for example `code.rs`) displayed on `code.surf` and measured separately in `codeSource`. |
-| `testEntry` | Recommended | `string` | CLI test harness file (for example `test.rs`) executed by `task/run.ts`. |
+| `entry` | Yes | `string` | Fallback entry file name (for example `test.rs`) used when `testEntry` is absent. |
+| `codeEntry` | Recommended | `string` | Pure algorithm file (for example `code.rs`) displayed on `code.surf` and measured as `source_lines` and `source_bytes`. |
+| `testEntry` | Recommended | `string` | CLI test harness file (for example `test.rs`) executed by `task/run.ts` and measured as `harness_lines` and `harness_bytes`. |
 | `extraFiles` | Optional | `string[]` | Additional local helper files inside the benchmark directory included in total `source` metrics. |
 | `versionCommand` | Yes | `string[]` | Command array used to detect whether the toolchain is installed and record its first version line. |
 | `buildCommand` | Optional | `string[]` | Build command array executed in the benchmark directory before running. Omit for interpreted languages. |
@@ -128,7 +128,7 @@ If an implementation uses `unsafe`, external libraries, native FFI bindings, SIM
 
 New benchmark submissions should separate pure problem logic from CLI plumbing:
 
-1. **`code.<ext>`** contains only the algorithm or domain solution. Keep command-line parsing, fixture file loading, timing loops, and stdout formatting out of this file whenever the language allows clean separation. `code.surf` renders this file directly in side-by-side comparisons and records its line, byte, and token counts separately under `codeSource`.
+1. **`code.<ext>`** contains only the algorithm or domain solution. Keep command-line parsing, fixture file loading, timing loops, and stdout formatting out of this file whenever the language allows clean separation. `code.surf` renders this file directly in side-by-side comparisons and records its line and byte counts separately under `source_lines` and `source_bytes`.
 2. **`test.<ext>`** imports or includes `code.<ext>`, parses positional CLI arguments from the spec, loads input fixtures once, handles `--iterations <k>` when passed (running the core computation `k` times and printing the verified output of the final iteration), and writes the exact stdout expected by `task/validate.ts`.
 
 Example (`base/rust/benchmarks/02-prime-sieve/`):
