@@ -1,0 +1,15 @@
+@words: {
+  ant: 3;
+  bear: 4;
+  cat: 3;
+};
+
+each(@words, {
+  .word-@{key} {
+    --length: @value;
+  }
+});
+
+.summary {
+  --total-length: (@words[ant] + @words[bear] + @words[cat]); // 10
+}

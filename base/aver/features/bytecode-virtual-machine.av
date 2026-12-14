@@ -1,0 +1,17 @@
+// Run on Aver's bytecode virtual machine with: aver run hello.av
+module BytecodeVmHello
+    intent = "Runs on Aver's portable bytecode VM to print Hello, Ada!"
+    exposes [greeting, main]
+    effects [Console.print]
+
+fn greeting() -> String
+    ? "Returns the greeting message."
+    "Hello, Ada!"
+
+verify greeting
+    greeting() => "Hello, Ada!"
+
+fn main() -> Unit
+    ? "Prints the greeting on the managed bytecode VM."
+    ! [Console.print]
+    Console.print(greeting())

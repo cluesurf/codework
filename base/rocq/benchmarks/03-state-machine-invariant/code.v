@@ -65,7 +65,7 @@ Proof.
     + intro H. discriminate H.
     + exact H2.
   - split.
-    + intro _. reflexivity.
+    + intros _. reflexivity.
     + intro Hc2. specialize (H2 Hc2). discriminate H2.
   - split.
     + intro H. discriminate H.
@@ -75,7 +75,7 @@ Proof.
     + intro H. discriminate H.
   - split.
     + intro Hc1. specialize (H1 Hc1). discriminate H1.
-    + intro _. reflexivity.
+    + intros _. reflexivity.
   - split.
     + intro Hc1. specialize (H1 Hc1). discriminate H1.
     + intro H. discriminate H.

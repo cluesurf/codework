@@ -7,5 +7,5 @@ Pos ← ▽ ¬ ↥ (= Idx ⇡⧻Args) (= (+1 Idx) ⇡⧻Args) Args
 InputPath ← °□ ⊢ Pos
 
 Raw ← &fras InputPath
-Lines ← ⍥(◌ EvaluateLines Raw) Iters []
+Lines ← ⍥(EvaluateLines Raw ◌) Iters []
 ≡(&p °□) Lines

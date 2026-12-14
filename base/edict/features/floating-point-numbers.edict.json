@@ -1,0 +1,17 @@
+{
+  "kind": "module",
+  "id": "mod-floats",
+  "name": "floats",
+  "definitions": [
+    {
+      "kind": "fn", "id": "fn-circle-area", "name": "circle_area", "effects": ["pure"],
+      "params": [{ "kind": "param", "id": "p-r", "name": "radius", "type": { "kind": "basic", "name": "Float" } }],
+      "returnType": { "kind": "basic", "name": "Float" },
+      "body": [{ "kind": "binop", "id": "op-area", "op": "*", "left": { "kind": "literal", "id": "l-pi", "value": 3.141592653589793 }, "right": { "kind": "binop", "id": "op-r2", "op": "*", "left": { "kind": "ident", "id": "ir1", "name": "radius" }, "right": { "kind": "ident", "id": "ir2", "name": "radius" } } }]
+    },
+    {
+      "kind": "fn", "id": "fn-ieee-check", "name": "ieee_check", "effects": ["pure"], "params": [], "returnType": { "kind": "basic", "name": "Float" },
+      "body": [{ "kind": "call", "id": "c-area", "fn": { "kind": "ident", "id": "ica", "name": "circle_area" }, "args": [{ "kind": "literal", "id": "l-25", "value": 2.5 }] }]
+    }
+  ]
+}

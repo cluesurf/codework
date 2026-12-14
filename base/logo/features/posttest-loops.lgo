@@ -1,0 +1,11 @@
+TO COUNTDIGITS :n
+  LOCALMAKE "count 0
+  DO.WHILE [
+    MAKE "count :count + 1
+    MAKE "n INT (:n / 10)
+  ] [:n > 0]
+  OUTPUT :count
+END
+
+PRINT COUNTDIGITS 0
+PRINT COUNTDIGITS 4096

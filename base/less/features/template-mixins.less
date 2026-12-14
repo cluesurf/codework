@@ -1,0 +1,8 @@
+.greet-mixin() {
+  --label: @tag;
+}
+
+.card {
+  @tag: "gold";
+  .greet-mixin(); // resolves @tag from .card => "gold"
+}

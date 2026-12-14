@@ -1,0 +1,16 @@
+const int ETHERTYPE_IPV4 = 0x0800;
+int etherType = 0x0800;
+bool ipv4Parsed = false;
+
+process PacketParser() {
+  state Start, ParseEthernet, ParseIpv4, Accept;
+  init Start;
+  trans
+    Start -> ParseEthernet {},
+    ParseEthernet -> ParseIpv4 { guard etherType == ETHERTYPE_IPV4; },
+    ParseEthernet -> Accept { guard etherType != ETHERTYPE_IPV4; },
+    ParseIpv4 -> Accept { assign ipv4Parsed = true; };
+}
+
+Parser = PacketParser();
+system Parser;

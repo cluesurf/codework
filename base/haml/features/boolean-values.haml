@@ -1,0 +1,6 @@
+- is_ready = true
+- has_error = false
+- can_run = is_ready && !has_error
+- blocked = !is_ready || has_error
+- int_is_bool = 1.is_a?(TrueClass) || 1.is_a?(FalseClass)
+%p= "can_run=#{can_run}, blocked=#{blocked}, int_is_bool=#{int_is_bool}"

@@ -1,0 +1,19 @@
+{
+  "kind": "fn",
+  "id": "fn-line-total",
+  "name": "line_total",
+  "params": [
+    { "kind": "param", "id": "p-unit", "name": "unit_price", "type": { "kind": "basic", "name": "Int" } },
+    { "kind": "param", "id": "p-qty", "name": "quantity", "type": { "kind": "basic", "name": "Int" } }
+  ],
+  "effects": ["pure"],
+  "returnType": { "kind": "basic", "name": "Int" },
+  "contracts": [],
+  "body": [
+    {
+      "kind": "binop", "id": "op-mul", "op": "*",
+      "left": { "kind": "ident", "id": "id-u", "name": "unit_price" },
+      "right": { "kind": "ident", "id": "id-q", "name": "quantity" }
+    }
+  ]
+}

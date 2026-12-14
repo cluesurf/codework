@@ -1,0 +1,8 @@
+import csv;
+import tsv;
+
+fn main() {
+  row_csv := csv.format("ada");
+  row_tsv := tsv.format("ada");
+  print(f"{row_csv} | {row_tsv}");
+}

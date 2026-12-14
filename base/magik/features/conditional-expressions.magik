@@ -1,0 +1,12 @@
+_block
+  _local temp << 22
+  _constant tier << _if temp >= 30 _then
+    >> "hot"
+  _elif temp >= 15 _then
+    >> "mild"
+  _else
+    >> "cold"
+  _endif
+  write(tier)
+_endblock
+$

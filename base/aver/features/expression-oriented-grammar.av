@@ -1,0 +1,15 @@
+module ExpressionOriented
+    intent = "Binds a parity label directly from a match expression."
+    exposes [parityLabel]
+    effects []
+
+fn parityLabel(n: Int) -> String
+    ? "Evaluates match directly as an expression without mutable temporaries."
+    label = match Int.mod(n, 2) == 0
+        true -> "even"
+        false -> "odd"
+    label
+
+verify parityLabel
+    parityLabel(4) => "even"
+    parityLabel(7) => "odd"

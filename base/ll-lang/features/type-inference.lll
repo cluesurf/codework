@@ -1,0 +1,8 @@
+module TypeInference
+
+sumDoubled =
+    let nums = [1, 2, 3]
+    let doubled = List.map (\x. x * 2) nums
+    List.fold (\acc x. acc + x) 0 doubled
+
+result = sumDoubled

@@ -1,0 +1,29 @@
+Plugin Sys::Stdio
+
+callCounter : Global I32 = 0;
+
+I32
+GetIndex
+()
+{
+    callCounter += 1;
+    Return 1;
+}
+
+Void
+BumpSlot
+counts : I32*
+()
+{
+    counts[GetIndex()] += 5;
+}
+
+I32
+main
+()
+{
+    counts : I32[3] = { 10, 20, 30 };
+    BumpSlot(counts);
+    cout.expect("%d %d\n").write(counts[1], callCounter);
+    Return 0;
+}

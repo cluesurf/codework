@@ -1,0 +1,12 @@
+module MapLiterals
+    intent = "Constructs an inline Map literal and looks up a key."
+    exposes [httpsPort]
+    effects []
+
+fn httpsPort() -> Option<Int>
+    ? "Initializes a service port map and looks up https."
+    ports = {"http" => 80, "https" => 443, "ssh" => 22}
+    Map.get(ports, "https")
+
+verify httpsPort
+    httpsPort() => Option.Some(443)

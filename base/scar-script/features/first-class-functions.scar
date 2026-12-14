@@ -1,0 +1,14 @@
+func addOne(x: int) int {
+  return x + 1
+}
+
+func square(x: int) int {
+  return x * x
+}
+
+val ops = [addOne, square]
+mut current = 3
+for op in ops {
+  current = op(current)
+}
+print(current)

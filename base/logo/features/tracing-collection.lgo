@@ -1,0 +1,13 @@
+MAKE "tail [end]
+MAKE "middle FPUT "mid :tail
+MAKE "head FPUT "start :middle
+
+MAKE "orphanA ARRAY 1
+MAKE "orphanB ARRAY 1
+SETITEM 1 :orphanA :orphanB
+SETITEM 1 :orphanB :orphanA
+ERASE "orphanA
+ERASE "orphanB
+
+GC
+PRINT :head

@@ -1,0 +1,6 @@
+def makeAdder (step:Int) : Int -> Int :=
+  \x -> x + step;
+
+def addFive : Int -> Int := makeAdder 5;
+
+def main (_:Int) : Int := addFive 7

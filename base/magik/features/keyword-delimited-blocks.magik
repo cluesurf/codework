@@ -1,0 +1,12 @@
+_global classify_sign << _proc(n)
+  _if n > 0 _then
+    >> "positive"
+  _elif n < 0 _then
+    >> "negative"
+  _else
+    >> "zero"
+  _endif
+_endproc
+$
+write(classify_sign(5), " ", classify_sign(-2), " ", classify_sign(0))
+$

@@ -1,0 +1,9 @@
+_block
+  _local words << {"ant", "bear", "cat"}
+  _local total << 0
+  _for word _over words.fast_elements() _loop
+    total +<< word.size
+  _endloop
+  write(total)
+_endblock
+$

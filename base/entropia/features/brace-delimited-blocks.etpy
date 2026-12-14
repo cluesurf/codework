@@ -1,0 +1,13 @@
+fn clamp(value: int, low: int, high: int) -> int {
+    if value < low {
+        ret low;
+    } else if value > high {
+        ret high;
+    } else {
+        ret value;
+    }
+}
+
+fn main() -> int {
+    ret clamp(120, 0, 100);
+}

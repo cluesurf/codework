@@ -1,0 +1,8 @@
+module SharedGreet
+
+-- Compile one .lll source to multiple ecosystems:
+-- lllc build --target ts shared-greet.lll && lllc build --target fs shared-greet.lll
+greet(name Str) Str =
+    "Hello, " + name + "!"
+
+result = greet "Ada"

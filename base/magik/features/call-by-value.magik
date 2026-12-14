@@ -1,0 +1,11 @@
+_global add_ten_locally << _proc(amount)
+  amount << amount + 10
+  >> amount
+_endproc
+$
+_block
+  _local price << 50
+  _local updated << add_ten_locally(price)
+  write("updated=", updated, " price=", price)
+_endblock
+$

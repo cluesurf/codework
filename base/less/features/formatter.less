@@ -1,0 +1,10 @@
+@accent: #2563eb;
+
+.greet(@name) {
+  color: @accent;
+  content: "Hello, @{name}!";
+}
+
+.banner::before {
+  .greet("Ada");
+}

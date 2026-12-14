@@ -1,0 +1,17 @@
+fn find_city(code: string) -> ?string {
+  if code == "BKY" {
+    return some("Berkeley");
+  }
+  return none;
+}
+
+fn resolve_city(code: string) -> string {
+  match find_city(code) {
+    some(city) => return city,
+    none => return "unknown",
+  }
+}
+
+fn main() {
+  print(f"{resolve_city("BKY")}, {resolve_city("ZZZ")}");
+}

@@ -1,0 +1,5 @@
+(let form '(+ 2 3)
+  (prn (car form))
+  (let transformed (cons '* (cdr form))
+    (prn transformed)
+    (prn (eval transformed))))

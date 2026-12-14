@@ -6,7 +6,7 @@ customProd = code.renderService(code.prod, {
     replicas = 5
     port = 9090
     memoryLimitMb = 4096
-    healthcheck = {
+    healthcheck: {
         path = "/readyz"
     }
 })

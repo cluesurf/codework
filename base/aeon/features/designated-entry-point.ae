@@ -1,0 +1,5 @@
+def print_line : (s:String) -> Unit := native "print";
+
+def main (_:Int) : Int :=
+  let _ : Unit = print_line "ready" in
+  0

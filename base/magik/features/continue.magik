@@ -1,0 +1,12 @@
+_block
+  _local items << {3, -1, 4, -2, 5}
+  _local total << 0
+  _for item _over items.fast_elements() _loop
+    _if item < 0 _then
+      _continue
+    _endif
+    total +<< item
+  _endloop
+  write(total)
+_endblock
+$

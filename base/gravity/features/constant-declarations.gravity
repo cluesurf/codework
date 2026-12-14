@@ -1,0 +1,11 @@
+var MAX_RETRIES {
+    get { return 3 }
+}
+
+func totalAttempts(extra) {
+    return MAX_RETRIES + extra
+}
+
+func main() {
+    System.print(totalAttempts(2))
+}

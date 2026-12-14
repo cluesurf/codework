@@ -1,0 +1,9 @@
+from Standard.Base import all
+
+type Node
+    Value label items
+
+main =
+    left = Node.Value "a" [1, 2]
+    right = Node.Value "a" [1, 2]
+    IO.println (left == right)

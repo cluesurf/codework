@@ -1,0 +1,9 @@
+// Compiling with `simc hello.simf` yields an identical SHA-256 CMR across build hosts
+fn main() {
+    let msg: [u8; 11] = [
+        0x48, 0x65, 0x6c, 0x6c, 0x6f, 0x2c, 0x20, 0x41, 0x64, 0x61, 0x21,
+    ]; // "Hello, Ada!"
+    let [first, _, _, _, _, _, _, _, _, _, last]: [u8; 11] = msg;
+    assert!(jet::eq_8(first, 0x48));
+    assert!(jet::eq_8(last, 0x21));
+}

@@ -1,0 +1,10 @@
+var base: int = 10;
+
+fn addBase(x: int) -> int {
+    ret x + base;
+}
+
+fn caller() -> int {
+    var base: int = 100;
+    ret addBase(5);
+}

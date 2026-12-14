@@ -1,0 +1,22 @@
+$ include "seed7_05.s7i";
+
+const proc: recordSign (in integer: n, inout array string: log) is func
+  begin
+    if n > 0 then
+      log &:= "pos";
+    elsif n = 0 then
+      log &:= "zero";
+    else
+      log &:= "neg";
+    end if;
+  end func;
+
+const proc: main is func
+  local
+    var array string: log is 0 times "";
+  begin
+    recordSign(4, log);
+    recordSign(0, log);
+    recordSign(-2, log);
+    writeln(join(log, ","));
+  end func;

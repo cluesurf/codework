@@ -1,0 +1,13 @@
+fn first_or_default<T>(items: [T], fallback: T) -> T {
+  if items.len == 0 {
+    return fallback;
+  }
+  return items[0];
+}
+
+fn main() {
+  num := first_or_default([10, 20], 0);
+  empty: [string] = [];
+  label := first_or_default(empty, "none");
+  print(f"{num} {label}");
+}

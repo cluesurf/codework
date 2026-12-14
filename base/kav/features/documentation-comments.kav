@@ -1,0 +1,15 @@
+/%
+Doubles an integer value.
+
+Parameters:
+- `n`: input integer to double.
+
+Returns `2 * n`.
+%/
+pub fn double(n: int) -> int {
+    n * 2
+}
+
+pub fn main() -> int {
+    double(6)
+}

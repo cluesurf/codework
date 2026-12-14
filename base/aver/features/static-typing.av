@@ -1,0 +1,12 @@
+module StaticTyping
+    intent = "Computes an integer line total with static type checks."
+    exposes [lineTotal]
+    effects []
+
+fn lineTotal(unitPrice: Int, quantity: Int) -> Int
+    ? "Multiplies unit price by quantity."
+    unitPrice * quantity
+
+verify lineTotal
+    lineTotal(15, 3) => 45
+    lineTotal(0, 7) => 0

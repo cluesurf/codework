@@ -1,0 +1,30 @@
+Plugin Sys::Stdio
+
+Class
+SecretCounter
+{
+    Private
+    {
+        count : I32 = 0; Block
+    }
+    Public
+    {
+        I32
+        Next
+        ()
+        {
+            This->count += 1;
+            Return This->count;
+        }
+    }
+};
+
+I32
+main
+()
+{
+    counter : SecretCounter;
+    // counter.count is inaccessible outside SecretCounter.
+    cout.expect("%d %d\n").write(counter.Next(), counter.Next());
+    Return 0;
+}

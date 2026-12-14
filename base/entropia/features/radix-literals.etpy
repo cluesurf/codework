@@ -1,0 +1,9 @@
+fn main() -> int {
+    var bin_val: int = 0b101010;
+    var oct_val: int = 0o52;
+    var hex_val: int = 0x2A;
+    if bin_val == oct_val && oct_val == hex_val && hex_val == 42 {
+        ret hex_val;
+    }
+    ret 0;
+}

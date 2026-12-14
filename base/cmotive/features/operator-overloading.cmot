@@ -1,0 +1,33 @@
+Plugin Sys::Stdio
+
+Class
+Vec2
+{
+    Public
+    {
+        x : I32 = 0; Block
+        y : I32 = 0; Block
+
+        Vec2
+        Operation+
+        other : Vec2
+        ()
+        {
+            res : Vec2;
+            res.x = This->x + other.x;
+            res.y = This->y + other.y;
+            Return res;
+        }
+    }
+};
+
+I32
+main
+()
+{
+    a : Vec2; a.x = 1; a.y = 2;
+    b : Vec2; b.x = 3; b.y = 4;
+    sum : Vec2 = a + b;
+    cout.expect("%d %d\n").write(sum.x, sum.y);
+    Return 0;
+}

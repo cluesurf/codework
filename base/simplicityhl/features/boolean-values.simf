@@ -1,0 +1,18 @@
+fn bool_not(x: bool) -> bool {
+    match x { true => false, false => true }
+}
+
+fn bool_and(a: bool, b: bool) -> bool {
+    match a { true => b, false => false }
+}
+
+fn bool_or(a: bool, b: bool) -> bool {
+    match a { true => true, false => b }
+}
+
+fn main() {
+    let is_ready: bool = true;
+    let has_error: bool = false;
+    assert!(bool_and(is_ready, bool_not(has_error)));
+    assert!(bool_not(bool_or(bool_not(is_ready), has_error)));
+}

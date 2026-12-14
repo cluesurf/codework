@@ -1,0 +1,15 @@
+export function buildReachableChain() {
+  const tail = { name: 'tail', next: null }
+  const middle = { name: 'middle', next: tail }
+  const head = { name: 'head', next: middle }
+  {
+    const orphanA = { name: 'orphanA', next: null }
+    const orphanB = { name: 'orphanB', next: orphanA }
+    orphanA.next = orphanB
+  }
+  return head
+}
+
+export const headNode = buildReachableChain()
+
+<p>{headNode.name} -&gt; {headNode.next.name} -&gt; {headNode.next.next.name}</p>

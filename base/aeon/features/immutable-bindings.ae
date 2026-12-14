@@ -1,0 +1,5 @@
+def port : Int := 8080;
+def nextPort : Int := port + 1;
+
+# Reassigning port := 9090 is rejected at parse/type-check time
+def main (_:Int) : Int := nextPort

@@ -1,8 +1,8 @@
 (fn tokenize [source]
   (local tokens [])
-  (local length (length source))
+  (local source-length (length source))
   (var index 1)
-  (while (<= index length)
+  (while (<= index source-length)
     (local ch (string.sub source index index))
     (if (string.match ch "%s")
         (set index (+ index 1))
@@ -12,7 +12,7 @@
           (set index (+ index 1)))
         (do
           (var end index)
-          (while (and (<= end length)
+          (while (and (<= end source-length)
                       (not (string.match (string.sub source end end) "[%s()]")))
             (set end (+ end 1)))
           (table.insert tokens (string.sub source index (- end 1)))

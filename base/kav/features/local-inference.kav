@@ -1,0 +1,10 @@
+use <prelude.kav>
+use <list.kav> as list
+
+pub fn summarize() -> int {
+    val count = 42
+    val scores = Cons(15, Cons(25, Nil))
+    val n = list::length(scores)
+    val _ = list::free(scores)
+    count + n
+}

@@ -1,0 +1,11 @@
+TO HALVINGS :n
+  LOCALMAKE "steps 0
+  WHILE [:n > 1] [
+    MAKE "n INT (:n / 2)
+    MAKE "steps :steps + 1
+  ]
+  OUTPUT :steps
+END
+
+PRINT HALVINGS 1
+PRINT HALVINGS 16

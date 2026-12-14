@@ -1,0 +1,5 @@
+def recordPing (_:Unit) : Unit := ();
+
+def main (_:Int) : Bool :=
+  let done : Unit = recordPing () in
+  done = ()

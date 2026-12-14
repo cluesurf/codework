@@ -1,0 +1,8 @@
+func applyTwice(fn, value) {
+    return fn(fn(value))
+}
+
+func main() {
+    var result = applyTwice(func(x) { return x + 3 }, 4)
+    System.print(result)
+}

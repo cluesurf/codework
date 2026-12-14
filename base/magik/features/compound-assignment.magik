@@ -1,0 +1,17 @@
+_global call_counter << 0
+$
+_global get_index << _proc()
+  call_counter +<< 1
+  >> 2
+_endproc
+$
+_global bump_slot << _proc(counts, index_fn)
+  counts[index_fn()] +<< 5
+_endproc
+$
+_block
+  _local counts << {10, 20, 30}
+  bump_slot(counts, get_index)
+  write("slot=", counts[2], " calls=", call_counter)
+_endblock
+$

@@ -1,0 +1,20 @@
+$ include "seed7_05.s7i";
+
+const type: Greeter is new interface;
+const func string: greet (in Greeter: self, in string: name) is DYNAMIC;
+
+const type: FriendlyGreeter is new struct
+    var string: prefix is "Hello";
+  end struct;
+type_implements_interface(FriendlyGreeter, Greeter);
+
+const func string: greet (in FriendlyGreeter: self, in string: name) is
+  return self.prefix & ", " & name & "!";
+
+const func string: runGreeter (in Greeter: g) is
+  return greet(g, "Ada");
+
+const proc: main is func
+  begin
+    writeln(runGreeter(FriendlyGreeter.value));
+  end func;

@@ -1,0 +1,34 @@
+$ include "seed7_05.s7i";
+
+const type: Node is new interface;
+const type: ChainNode is new struct
+    var string: label is "";
+    var array Node: links is 0 times Node.value;
+  end struct;
+type_implements_interface(ChainNode, Node);
+
+const proc: allocateOrphanCycle is func
+  local
+    var ChainNode: orphanA is ChainNode.value;
+    var ChainNode: orphanB is ChainNode.value;
+  begin
+    orphanA.label := "A";
+    orphanB.label := "B";
+    orphanA.links &:= orphanB;
+    orphanB.links &:= orphanA;
+  end func;
+
+const proc: main is func
+  local
+    var ChainNode: tail is ChainNode.value;
+    var ChainNode: middle is ChainNode.value;
+    var ChainNode: head is ChainNode.value;
+  begin
+    tail.label := "tail";
+    middle.label := "middle";
+    middle.links &:= tail;
+    head.label := "head";
+    head.links &:= middle;
+    allocateOrphanCycle;
+    writeln(head.label <& " -> " <& middle.label <& " -> " <& tail.label);
+  end func;

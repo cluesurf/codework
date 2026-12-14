@@ -8,5 +8,12 @@
   "codeEntry": "code.als",
   "testEntry": "test.als",
   "versionCommand": ["alloy", "version"],
-  "runCommand": ["alloy", "exec", "{source}"]
+  "runCommand": [
+    "sh",
+    "-c",
+    "mkdir -p \"$2/project\" && cp -R \"$1/.\" \"$2/project/\" && cd \"$2/project\" && alloy exec -f -o \"$2/out\" test.als",
+    "sh",
+    "{benchmarkDirectory}",
+    "{buildDirectory}"
+  ]
 }

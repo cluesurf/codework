@@ -1,0 +1,11 @@
+inductive Vec [A] : (n:Int | n >= 0) -> * =
+  | VNil : Vec A 0
+  | VCons [n:Int | n >= 0] (head:A) (tail:Vec A n) : Vec A (n + 1);
+
+def head [A] [n:Int | n >= 0] (v:Vec A (n + 1)) : A :=
+  match v with
+  | VCons x _ -> x;
+
+def main (_:Int) : Int :=
+  let xs : Vec Int 2 = VCons 10 (VCons 20 VNil) in
+  head xs

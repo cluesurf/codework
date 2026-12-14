@@ -1,0 +1,11 @@
+fn main() -> int {
+    var greeting: char* = "Hello, \"world\"\n";
+    var length: u64 = 0;
+    while greeting[length] != (char)0 {
+        length = length + 1;
+    }
+    if length > 0 && greeting[length - 1] == '\n' {
+        ret (int)length;
+    }
+    ret 0;
+}

@@ -1,0 +1,27 @@
+Plugin Sys::Stdio
+
+I32
+Clamp
+value : I32
+low : I32
+high : I32
+()
+{
+    If ( value < low )
+    {
+        Return low;
+    }
+    If ( value > high )
+    {
+        Return high;
+    }
+    Return value;
+}
+
+I32
+main
+()
+{
+    cout.expect("%d\n").write(Clamp(15, 0, 10));
+    Return 0;
+}

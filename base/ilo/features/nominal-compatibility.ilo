@@ -1,0 +1,11 @@
+^26.5
+type Account { id:n }
+type Customer { id:n }
+
+closeAccount account:Account >t;
+  fmt "closed account #{account.id}"
+
+main >t;
+  acct = Account { id: 1 };
+  -- closeAccount (Customer { id: 1 }) is rejected by nominal type identity
+  closeAccount acct

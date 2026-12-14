@@ -1,0 +1,23 @@
+Plugin Sys::Stdio
+
+I32
+CountDigits
+n : I32
+()
+{
+    digits : I32 = 0;
+    Do
+    {
+        n = n / 10;
+        digits += 1;
+    } While ( n != 0 );
+    Return digits;
+}
+
+I32
+main
+()
+{
+    cout.expect("%d %d\n").write(CountDigits(0), CountDigits(4096));
+    Return 0;
+}

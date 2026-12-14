@@ -1,0 +1,7 @@
+^26.5
+applyTwice fn:(n>n) value:n >n;
+  fn fn value
+
+main >n;
+  -- Applies (x -> x + 3) twice to 4, returning 10
+  applyTwice (\x:n -> +x 3) 4

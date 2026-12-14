@@ -7,15 +7,15 @@
   "codeEntry": "code.scala",
   "testEntry": "test.scala",
   "artifactFile": "program.jar",
-  "versionCommand": ["scala-cli", "version"],
+  "versionCommand": ["sh", "-c", "if command -v scalac >/dev/null 2>&1; then exec scalac -version; else exec scala-cli version; fi"],
   "buildCommand": [
     "sh",
     "-c",
-    "cp \"$1/code.scala\" \"$2/code.scala\" && cp \"$1/test.scala\" \"$2/test.scala\" && cd \"$2\" && SCALA_CLI_HOME=\"$2/scala-cli-home\" scala-cli --power package --server=false \"$2/code.scala\" \"$2/test.scala\" -o \"$3\" --assembly --preamble=false --force",
+    "cp \"$1/code.scala\" \"$2/code.scala\" && cp \"$1/test.scala\" \"$2/test.scala\" && mkdir -p \"$2/classes\" && if command -v scalac >/dev/null 2>&1 && [ -d /opt/toolchains/scala3/runtime-lib ]; then scalac -d \"$2/classes\" \"$2/code.scala\" \"$2/test.scala\" && jar cf \"$3\" -C \"$2/classes\" .; else cd \"$2\" && SCALA_CLI_HOME=\"$2/scala-cli-home\" scala-cli --power package --server=false \"$2/code.scala\" \"$2/test.scala\" -o \"$3\" --assembly --preamble=false --force; fi",
     "sh",
     "{benchmarkDirectory}",
     "{buildDirectory}",
     "{artifact}"
   ],
-  "runCommand": ["java", "-jar", "{artifact}"]
+  "runCommand": ["java", "-cp", "{artifact}:/opt/toolchains/scala3/runtime-lib/*", "Test"]
 }

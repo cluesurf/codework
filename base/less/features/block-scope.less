@@ -1,0 +1,10 @@
+.scope-demo {
+  @total: 10;
+
+  .inner {
+    @total: 25;
+    --inner-total: @total; // 25
+  }
+
+  --outer-total: @total; // remains 10
+}

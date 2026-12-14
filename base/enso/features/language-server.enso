@@ -1,0 +1,9 @@
+from Standard.Base import all
+
+## Greets a person by name.
+greet (name : Text) -> Text =
+    "Hello, " + name
+
+main =
+    # Enso Language Server reports inferred signature and definition span for `greet`.
+    IO.println (greet "Ada")

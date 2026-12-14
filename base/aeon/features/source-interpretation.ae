@@ -1,0 +1,6 @@
+# Execute directly without a compile step: aeon hello.ae
+def print_line : (s:String) -> Unit := native "print";
+
+def main (_:Int) : Int :=
+  let _ : Unit = print_line "Hello, Ada!" in
+  0

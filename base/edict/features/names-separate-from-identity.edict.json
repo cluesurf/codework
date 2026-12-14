@@ -1,0 +1,21 @@
+{
+  "kind": "module",
+  "id": "mod-identity",
+  "name": "node_identity",
+  "definitions": [
+    {
+      "kind": "fn", "id": "fn-inc-canonical", "name": "add_one", "aliases": ["increment"], "effects": ["pure"],
+      "params": [{ "kind": "param", "id": "p-n", "name": "n", "type": { "kind": "basic", "name": "Int" } }],
+      "returnType": { "kind": "basic", "name": "Int" },
+      "body": [{ "kind": "binop", "id": "op-inc", "op": "+", "left": { "kind": "ident", "id": "id-n", "name": "n" }, "right": { "kind": "literal", "id": "lit-1", "value": 1 } }]
+    },
+    {
+      "kind": "fn", "id": "fn-verify-alias", "name": "verify_alias", "effects": ["pure"], "params": [], "returnType": { "kind": "basic", "name": "Bool" },
+      "body": [{
+        "kind": "binop", "id": "eq-both", "op": "==",
+        "left": { "kind": "call", "id": "c-1", "fn": { "kind": "ident", "id": "ref-1", "refId": "fn-inc-canonical", "name": "add_one" }, "args": [{ "kind": "literal", "id": "l-5a", "value": 5 }] },
+        "right": { "kind": "call", "id": "c-2", "fn": { "kind": "ident", "id": "ref-2", "refId": "fn-inc-canonical", "name": "increment" }, "args": [{ "kind": "literal", "id": "l-5b", "value": 5 }] }
+      }]
+    }
+  ]
+}

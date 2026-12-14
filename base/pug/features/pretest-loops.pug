@@ -1,0 +1,10 @@
+mixin halvings(start)
+  - let n = start
+  - let count = 0
+  while n > 1
+    - n = Math.floor(n / 2)
+    - count += 1
+  p= `${start} -> ${count}`
+
++halvings(16)
++halvings(1)

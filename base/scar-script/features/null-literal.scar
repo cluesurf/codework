@@ -1,0 +1,11 @@
+val nickname: str? = null
+
+func display_name(name: str?) str {
+  if name == null {
+    return "guest"
+  }
+  return name
+}
+
+print(display_name(nickname))
+print(display_name(""))

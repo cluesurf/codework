@@ -1,0 +1,8 @@
+* Compiled with STOW/CATALOG into a portable Natural GP bytecode object
+* and executed directly by the Natural runtime virtual machine.
+DEFINE DATA LOCAL
+1 #MESSAGE (A20) CONST <'Hello, Ada!'>
+END-DEFINE
+
+WRITE #MESSAGE
+END

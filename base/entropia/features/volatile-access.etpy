@@ -1,0 +1,7 @@
+fn pulseStatus(statusRegister: volatile u32*) -> u32 {
+    *statusRegister = 0x1;
+    *statusRegister = 0x2;
+    var first: u32 = *statusRegister;
+    var second: u32 = *statusRegister;
+    ret first + second;
+}

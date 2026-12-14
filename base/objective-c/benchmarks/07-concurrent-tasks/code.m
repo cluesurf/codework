@@ -5,6 +5,7 @@
 #include <inttypes.h>
 #include <netdb.h>
 #include <poll.h>
+#include <pthread.h>
 #include <signal.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -15,27 +16,67 @@
 #include <time.h>
 #include <unistd.h>
 
-typedef NS_ENUM(NSInteger, JobOutcomeKind) {
+#if defined(__has_feature) && __has_feature(objc_arc)
+#define OBJC_ARC_ENABLED 1
+#define OBJC_AUTORELEASE(x) (x)
+#define OBJC_RELEASE(x) ((void)0)
+#define OBJC_POOL_BEGIN @autoreleasepool {
+#define OBJC_POOL_END }
+#else
+#define OBJC_ARC_ENABLED 0
+#define OBJC_AUTORELEASE(x) [(x) autorelease]
+#define OBJC_RELEASE(x) [(x) release]
+#define OBJC_POOL_BEGIN { NSAutoreleasePool *_objc_pool = [[NSAutoreleasePool alloc] init];
+#define OBJC_POOL_END [_objc_pool drain]; }
+#endif
+
+typedef enum {
     JobOutcomeOk,
     JobOutcomeHttpError,
     JobOutcomeTimeout
-};
+} JobOutcomeKind;
 
-@interface JobSpec : NSObject
+@interface JobSpec : NSObject {
+    NSString *_jobId;
+    int64_t _timeoutMs;
+}
 @property (nonatomic, copy) NSString *jobId;
 @property (nonatomic, assign) int64_t timeoutMs;
 @end
 
 @implementation JobSpec
+@synthesize jobId = _jobId;
+@synthesize timeoutMs = _timeoutMs;
+
+#if !OBJC_ARC_ENABLED
+- (void)dealloc {
+    [_jobId release];
+    [super dealloc];
+}
+#endif
 @end
 
-@interface JobResult : NSObject
+@interface JobResult : NSObject {
+    NSString *_jobId;
+    JobOutcomeKind _kind;
+    int64_t _detail;
+}
 @property (nonatomic, copy) NSString *jobId;
 @property (nonatomic, assign) JobOutcomeKind kind;
 @property (nonatomic, assign) int64_t detail;
 @end
 
 @implementation JobResult
+@synthesize jobId = _jobId;
+@synthesize kind = _kind;
+@synthesize detail = _detail;
+
+#if !OBJC_ARC_ENABLED
+- (void)dealloc {
+    [_jobId release];
+    [super dealloc];
+}
+#endif
 @end
 
 typedef struct {
@@ -77,6 +118,35 @@ static BOOL waitSocket(int fd, short events, int64_t deadlineMs) {
         }
         return NO;
     }
+}
+
+static NSString *percentEncodeSegment(NSString *input) {
+    const char *utf8 = input.UTF8String;
+    if (!utf8) {
+        return @"";
+    }
+    size_t len = strlen(utf8);
+    char *buf = (char *)malloc(len * 3 + 1);
+    if (!buf) {
+        return input;
+    }
+    static const char hex[] = "0123456789ABCDEF";
+    size_t out = 0;
+    for (size_t i = 0; i < len; i++) {
+        unsigned char c = (unsigned char)utf8[i];
+        if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') ||
+            (c >= '0' && c <= '9') || c == '-' || c == '.' || c == '_' || c == '~') {
+            buf[out++] = (char)c;
+        } else {
+            buf[out++] = '%';
+            buf[out++] = hex[(c >> 4) & 0xF];
+            buf[out++] = hex[c & 0xF];
+        }
+    }
+    buf[out] = '\0';
+    NSString *encoded = [NSString stringWithUTF8String:buf];
+    free(buf);
+    return encoded ? encoded : input;
 }
 
 static NSData *decodeChunkedBody(const uint8_t *raw, NSUInteger rawLen) {
@@ -128,7 +198,7 @@ static NSData *decodeChunkedBody(const uint8_t *raw, NSUInteger rawLen) {
 }
 
 static JobResult *executeJob(JobSpec *job, const ResolvedEndpoint *endpoint) {
-    JobResult *result = [[JobResult alloc] init];
+    JobResult *result = OBJC_AUTORELEASE([[JobResult alloc] init]);
     result.jobId = job.jobId;
     result.kind = JobOutcomeTimeout;
     result.detail = 0;
@@ -167,8 +237,7 @@ static JobResult *executeJob(JobSpec *job, const ResolvedEndpoint *endpoint) {
         }
     }
 
-    NSCharacterSet *allowed = [NSCharacterSet URLPathAllowedCharacterSet];
-    NSString *encodedId = [job.jobId stringByAddingPercentEncodingWithAllowedCharacters:allowed] ?: job.jobId;
+    NSString *encodedId = percentEncodeSegment(job.jobId);
     NSString *requestStr = [NSString stringWithFormat:@"GET %s/job/%@ HTTP/1.1\r\nHost: %s\r\nConnection: close\r\n\r\n",
                             endpoint->basePath,
                             encodedId,
@@ -241,23 +310,24 @@ static JobResult *executeJob(JobSpec *job, const ResolvedEndpoint *endpoint) {
         return result;
     }
 
-    NSString *headerText = [[NSString alloc] initWithBytes:respBytes
-                                                    length:(NSUInteger)hdrEnd
-                                                  encoding:NSUTF8StringEncoding];
+    NSString *headerText = OBJC_AUTORELEASE([[NSString alloc] initWithBytes:respBytes
+                                                                     length:(NSUInteger)hdrEnd
+                                                                   encoding:NSUTF8StringEncoding]);
     if (!headerText) {
         return result;
     }
 
-    NSArray<NSString *> *headerLines = [headerText componentsSeparatedByString:@"\n"];
+    NSArray *headerLines = [headerText componentsSeparatedByString:@"\n"];
     if (headerLines.count == 0) {
         return result;
     }
-    NSString *statusLine = [headerLines[0] stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
-    NSArray<NSString *> *statusParts = [statusLine componentsSeparatedByCharactersInSet:[NSCharacterSet whitespaceCharacterSet]];
+    NSString *statusLine = [[headerLines objectAtIndex:0] stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
+    NSArray *statusParts = [statusLine componentsSeparatedByCharactersInSet:[NSCharacterSet whitespaceCharacterSet]];
     NSInteger statusCode = 0;
     for (NSUInteger i = 1; i < statusParts.count; i++) {
-        if (statusParts[i].length > 0) {
-            statusCode = statusParts[i].integerValue;
+        NSString *part = [statusParts objectAtIndex:i];
+        if (part.length > 0) {
+            statusCode = part.integerValue;
             break;
         }
     }
@@ -273,8 +343,9 @@ static JobResult *executeJob(JobSpec *job, const ResolvedEndpoint *endpoint) {
 
     BOOL isChunked = NO;
     for (NSUInteger i = 1; i < headerLines.count; i++) {
-        NSString *lower = headerLines[i].lowercaseString;
-        if ([lower containsString:@"transfer-encoding:"] && [lower containsString:@"chunked"]) {
+        NSString *lower = [[headerLines objectAtIndex:i] lowercaseString];
+        if ([lower rangeOfString:@"transfer-encoding:"].location != NSNotFound &&
+            [lower rangeOfString:@"chunked"].location != NSNotFound) {
             isChunked = YES;
             break;
         }
@@ -290,7 +361,7 @@ static JobResult *executeJob(JobSpec *job, const ResolvedEndpoint *endpoint) {
         return result;
     }
 
-    NSString *bodyStr = [[NSString alloc] initWithData:bodyData encoding:NSUTF8StringEncoding];
+    NSString *bodyStr = OBJC_AUTORELEASE([[NSString alloc] initWithData:bodyData encoding:NSUTF8StringEncoding]);
     NSString *trimmed = [bodyStr stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
     if (trimmed.length == 0) {
         return result;
@@ -314,7 +385,7 @@ static BOOL resolveEndpoint(NSString *baseUrlStr, ResolvedEndpoint *out) {
     int portNum = url.port ? url.port.intValue : 80;
     NSString *portStr = [NSString stringWithFormat:@"%d", portNum];
 
-    NSString *basePath = url.path ?: @"";
+    NSString *basePath = url.path ? url.path : @"";
     if ([basePath isEqualToString:@"/"]) {
         basePath = @"";
     }
@@ -344,16 +415,60 @@ static BOOL resolveEndpoint(NSString *baseUrlStr, ResolvedEndpoint *out) {
     return YES;
 }
 
-static NSArray<JobResult *> *runJobs(NSArray<JobSpec *> *jobs, const ResolvedEndpoint *endpoint, NSUInteger concurrency) {
-    NSMutableArray<JobResult *> *results = [NSMutableArray arrayWithCapacity:jobs.count];
+static NSInteger compareJobResults(id lhs, id rhs, void *context) {
+    (void)context;
+    JobResult *a = (JobResult *)lhs;
+    JobResult *b = (JobResult *)rhs;
+    return [a.jobId compare:b.jobId options:NSLiteralSearch];
+}
+
+#if !(defined(__APPLE__) && OBJC_ARC_ENABLED)
+typedef struct {
+    NSArray *jobs;
+    NSMutableArray *results;
+    const ResolvedEndpoint *endpoint;
+    NSLock *lock;
+    NSUInteger nextIndex;
+} JobWorkerContext;
+
+static void *jobWorkerMain(void *arg) {
+    JobWorkerContext *ctx = (JobWorkerContext *)arg;
+    OBJC_POOL_BEGIN
+        for (;;) {
+            [ctx->lock lock];
+            NSUInteger idx = ctx->nextIndex;
+            if (idx < ctx->jobs.count) {
+                ctx->nextIndex++;
+            }
+            [ctx->lock unlock];
+
+            if (idx >= ctx->jobs.count) {
+                break;
+            }
+            OBJC_POOL_BEGIN
+                JobSpec *spec = [ctx->jobs objectAtIndex:idx];
+                JobResult *res = executeJob(spec, ctx->endpoint);
+                [ctx->lock lock];
+                [ctx->results replaceObjectAtIndex:idx withObject:res];
+                [ctx->lock unlock];
+            OBJC_POOL_END
+        }
+    OBJC_POOL_END
+    return NULL;
+}
+#endif
+
+static NSArray *runJobs(NSArray *jobs, const ResolvedEndpoint *endpoint, NSUInteger concurrency) {
+    NSMutableArray *results = [NSMutableArray arrayWithCapacity:jobs.count];
     for (NSUInteger i = 0; i < jobs.count; i++) {
         [results addObject:(id)[NSNull null]];
     }
 
     if (jobs.count > 0) {
         NSUInteger workerCount = concurrency < jobs.count ? concurrency : jobs.count;
-        __block NSUInteger nextIndex = 0;
         NSLock *lock = [[NSLock alloc] init];
+#if defined(__APPLE__) && OBJC_ARC_ENABLED
+        __block NSUInteger nextIndex = 0;
         dispatch_group_t group = dispatch_group_create();
         dispatch_queue_t queue = dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0);
 
@@ -371,9 +486,9 @@ static NSArray<JobResult *> *runJobs(NSArray<JobSpec *> *jobs, const ResolvedEnd
                         if (idx >= jobs.count) {
                             break;
                         }
-                        JobResult *res = executeJob(jobs[idx], endpoint);
+                        JobResult *res = executeJob([jobs objectAtIndex:idx], endpoint);
                         [lock lock];
-                        results[idx] = res;
+                        [results replaceObjectAtIndex:idx withObject:res];
                         [lock unlock];
                     }
                 }
@@ -381,10 +496,32 @@ static NSArray<JobResult *> *runJobs(NSArray<JobSpec *> *jobs, const ResolvedEnd
         }
 
         dispatch_group_wait(group, DISPATCH_TIME_FOREVER);
+#else
+        JobWorkerContext ctx;
+        ctx.jobs = jobs;
+        ctx.results = results;
+        ctx.endpoint = endpoint;
+        ctx.lock = lock;
+        ctx.nextIndex = 0;
 
-        [results sortUsingComparator:^NSComparisonResult(JobResult *a, JobResult *b) {
-            return [a.jobId compare:b.jobId options:NSLiteralSearch];
-        }];
+        pthread_t *threads = (pthread_t *)calloc(workerCount, sizeof(pthread_t));
+        NSUInteger spawned = 0;
+        for (NSUInteger w = 0; w < workerCount; w++) {
+            if (pthread_create(&threads[spawned], NULL, jobWorkerMain, &ctx) == 0) {
+                spawned++;
+            }
+        }
+        if (spawned == 0) {
+            jobWorkerMain(&ctx);
+        }
+        for (NSUInteger w = 0; w < spawned; w++) {
+            pthread_join(threads[w], NULL);
+        }
+        free(threads);
+#endif
+        OBJC_RELEASE(lock);
+
+        [results sortUsingFunction:compareJobResults context:NULL];
     }
 
     return results;

@@ -1,0 +1,14 @@
+// Pure by construction: no clock, filesystem, or environment jets exist
+fn normalize_name(raw: [u8; 5]) -> [u8; 3] {
+    let [lead, c0, c1, c2, trail]: [u8; 5] = raw;
+    assert!(jet::eq_8(lead, 0x20));
+    assert!(jet::eq_8(trail, 0x20));
+    [c0, c1, c2]
+}
+
+fn main() {
+    let padded: [u8; 5] = [0x20, 0x41, 0x64, 0x61, 0x20]; // " Ada "
+    let [c0, _, c2]: [u8; 3] = normalize_name(padded);
+    assert!(jet::eq_8(c0, 0x41));
+    assert!(jet::eq_8(c2, 0x61));
+}

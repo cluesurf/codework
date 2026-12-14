@@ -1,0 +1,19 @@
+{
+  "kind": "fn",
+  "id": "fn-boolean-logic",
+  "name": "check_flags",
+  "params": [],
+  "effects": ["pure"],
+  "returnType": { "kind": "tuple", "elements": [{ "kind": "basic", "name": "Bool" }, { "kind": "basic", "name": "Bool" }] },
+  "body": [
+    { "kind": "let", "id": "l-ready", "name": "is_ready", "type": { "kind": "basic", "name": "Bool" }, "value": { "kind": "literal", "id": "b-true", "value": true } },
+    { "kind": "let", "id": "l-err", "name": "has_error", "type": { "kind": "basic", "name": "Bool" }, "value": { "kind": "literal", "id": "b-false", "value": false } },
+    {
+      "kind": "tuple_expr", "id": "tup-flags",
+      "elements": [
+        { "kind": "binop", "id": "op-ok", "op": "and", "left": { "kind": "ident", "id": "ir1", "name": "is_ready" }, "right": { "kind": "unop", "id": "not-e", "op": "not", "operand": { "kind": "ident", "id": "ie1", "name": "has_error" } } },
+        { "kind": "binop", "id": "op-bad", "op": "or", "left": { "kind": "unop", "id": "not-r", "op": "not", "operand": { "kind": "ident", "id": "ir2", "name": "is_ready" } }, "right": { "kind": "ident", "id": "ie2", "name": "has_error" } }
+      ]
+    }
+  ]
+}

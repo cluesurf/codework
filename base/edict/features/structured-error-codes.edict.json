@@ -1,0 +1,21 @@
+{
+  "kind": "module",
+  "id": "mod-error-code",
+  "name": "type_error_demo",
+  "definitions": [
+    {
+      "kind": "fn", "id": "fn-bad-assign", "name": "bad_assign", "effects": ["pure"], "params": [],
+      "returnType": { "kind": "basic", "name": "Int" },
+      "body": [
+        { "kind": "let", "id": "let-count", "name": "count", "type": { "kind": "basic", "name": "Int" }, "value": { "kind": "literal", "id": "lit-abc", "value": "abc" } },
+        { "kind": "ident", "id": "id-count", "name": "count" }
+      ]
+    }
+  ],
+  "expectedDiagnostic": {
+    "error": "type_mismatch",
+    "nodeId": "let-count",
+    "expected": { "kind": "basic", "name": "Int" },
+    "actual": { "kind": "basic", "name": "String" }
+  }
+}

@@ -1,0 +1,11 @@
+module NullSafety
+
+findCity(code Str) Maybe[Str] =
+    if code == "BKY" then Some "Berkeley" else None
+
+resolveCity(code Str) Str =
+    match findCity code with
+    | Some city -> city
+    | None -> "unknown"
+
+cities = [resolveCity "BKY", resolveCity "ZZZ"]

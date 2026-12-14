@@ -1,0 +1,8 @@
+_global greet << _proc(name, _optional punctuation)
+  _default punctuation << "!"
+  >> write_string("Hello, ", name, punctuation)
+_endproc
+$
+write(greet("Ada"))
+write(greet("Ada", "?"))
+$

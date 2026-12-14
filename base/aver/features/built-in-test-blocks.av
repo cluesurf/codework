@@ -1,0 +1,12 @@
+module BuiltInTests
+    intent = "Colocates executable verify blocks directly beside functions."
+    exposes [add]
+    effects []
+
+fn add(a: Int, b: Int) -> Int
+    ? "Adds two integers."
+    a + b
+
+verify add
+    add(2, 3) => 5
+    add(-1, 1) => 0

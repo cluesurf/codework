@@ -1,0 +1,7 @@
+module TranspileGreet
+
+-- Transpile to readable TypeScript: lllc build --target ts transpile-greet.lll
+greet(name Str) Str =
+    "Hello, " + name + "!"
+
+message = greet "Ada"

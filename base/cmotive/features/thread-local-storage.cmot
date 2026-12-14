@@ -1,0 +1,27 @@
+Plugin Sys::Stdio
+
+threadCounter : ThreadStore I32 = 0;
+
+I32
+StepThreadCounter
+steps : I32
+()
+{
+    localCounter : Tstore I32 = 0;
+    i : I32 = 0;
+    For ( i = 0; i < steps; i++ )
+    {
+        threadCounter += 1;
+        localCounter += 1;
+    }
+    Return localCounter;
+}
+
+I32
+main
+()
+{
+    countA : I32 = StepThreadCounter(3);
+    cout.expect("%d\n").write(countA);
+    Return 0;
+}

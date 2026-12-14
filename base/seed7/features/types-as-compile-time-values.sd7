@@ -1,0 +1,22 @@
+$ include "seed7_05.s7i";
+
+const func type: PairOf (in type: elemType) is func
+  result
+    var type: pairType is void;
+  begin
+    pairType := new struct
+        var elemType: first is elemType.value;
+        var elemType: second is elemType.value;
+      end struct;
+  end func;
+
+const type: IntPair is PairOf(integer);
+
+const proc: main is func
+  local
+    var IntPair: p is IntPair.value;
+  begin
+    p.first := 4;
+    p.second := 9;
+    writeln(p.first <& ", " <& p.second);
+  end func;

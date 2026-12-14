@@ -1,0 +1,7 @@
+extern fn abs(value: i32) -> i32
+
+pub fn demo() -> (i32, i32) {
+    val a = abs(-42)
+    val b = abs(17)
+    (a, b)
+}

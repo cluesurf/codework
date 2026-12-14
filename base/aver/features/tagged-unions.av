@@ -1,0 +1,18 @@
+module TaggedUnions
+    intent = "Extracts payloads safely from a tagged Shape union."
+    exposes [Shape, area]
+    effects []
+
+type Shape
+    Circle(Float)
+    Rect(Float, Float)
+
+fn area(shape: Shape) -> Float
+    ? "Exhaustively matches each tagged variant and unpacks its payload."
+    match shape
+        Shape.Circle(radius) -> 3.1415925 * radius * radius
+        Shape.Rect(width, height) -> width * height
+
+verify area
+    area(Shape.Circle(2.0)) => 12.56637
+    area(Shape.Rect(3.0, 4.0)) => 12.0

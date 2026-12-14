@@ -1,0 +1,18 @@
+$ include "seed7_05.s7i";
+
+const func integer: addOne (in integer: x) is return x + 1;
+const func integer: square (in integer: x) is return x * x;
+
+const proc: main is func
+  local
+    var integer: value is 3;
+    const proc: applyAddOne is func begin value := addOne(value); end func;
+    const proc: applySquare is func begin value := square(value); end func;
+    const array proc: steps is [] (applyAddOne, applySquare);
+    var proc: step is noop;
+  begin
+    for step range steps do
+      step;
+    end for;
+    writeln(value);
+  end func;

@@ -1,0 +1,19 @@
+$ include "seed7_05.s7i";
+$ include "bigint.s7i";
+
+const func bigInteger: factorial (in integer: n) is func
+  result
+    var bigInteger: acc is 1_;
+  local
+    var integer: k is 0;
+  begin
+    for k range 2 to n do
+      acc *:= bigInteger(k);
+    end for;
+  end func;
+
+const proc: main is func
+  begin
+    writeln(2_ ** 100);
+    writeln(factorial(30));
+  end func;

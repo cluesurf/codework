@@ -1,0 +1,18 @@
+module ConstructorPatterns
+    intent = "Matches qualified variant constructors to unpack payloads."
+    exposes [Shape, area]
+    effects []
+
+type Shape
+    Circle(Float)
+    Rect(Float, Float)
+
+fn area(shape: Shape) -> Float
+    ? "Unpacks Circle(r) and Rect(w, h) using constructor patterns."
+    match shape
+        Shape.Circle(r) -> 3.1415925 * r * r
+        Shape.Rect(w, h) -> w * h
+
+verify area
+    area(Shape.Circle(1.0)) => 3.1415925
+    area(Shape.Rect(4.0, 5.0)) => 20.0

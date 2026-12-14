@@ -1,0 +1,9 @@
+export function UserBadge({ name, active }) {
+  return (
+    <div className={active ? 'badge active' : 'badge'}>
+      <span>{name}</span>
+    </div>
+  )
+}
+
+<UserBadge name="Ada" active={true} />

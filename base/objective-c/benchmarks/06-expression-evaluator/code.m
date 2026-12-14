@@ -4,30 +4,44 @@
 #include <stdlib.h>
 #include <string.h>
 
-typedef NS_ENUM(NSInteger, ExprKind) {
+#if defined(__has_feature) && __has_feature(objc_arc)
+#define OBJC_ARC_ENABLED 1
+#define OBJC_AUTORELEASE(x) (x)
+#define OBJC_RELEASE(x) ((void)0)
+#define OBJC_POOL_BEGIN @autoreleasepool {
+#define OBJC_POOL_END }
+#else
+#define OBJC_ARC_ENABLED 0
+#define OBJC_AUTORELEASE(x) [(x) autorelease]
+#define OBJC_RELEASE(x) [(x) release]
+#define OBJC_POOL_BEGIN { NSAutoreleasePool *_objc_pool = [[NSAutoreleasePool alloc] init];
+#define OBJC_POOL_END [_objc_pool drain]; }
+#endif
+
+typedef enum {
     ExprKindNum,
     ExprKindVar,
     ExprKindNeg,
     ExprKindBin,
     ExprKindLet,
     ExprKindCall
-};
+} ExprKind;
 
-typedef NS_ENUM(NSInteger, BinOp) {
+typedef enum {
     BinOpAdd,
     BinOpSub,
     BinOpMul,
     BinOpDiv
-};
+} BinOp;
 
-typedef NS_ENUM(NSInteger, EvalError) {
+typedef enum {
     EvalErrorNone = 0,
     EvalErrorSyntax,
     EvalErrorUnboundVar,
     EvalErrorUnknownFn,
     EvalErrorArity,
     EvalErrorDivZero
-};
+} EvalError;
 
 static const char *errorTag(EvalError err) {
     switch (err) {
@@ -40,25 +54,62 @@ static const char *errorTag(EvalError err) {
     }
 }
 
-@interface ExprNode : NSObject
+@interface ExprNode : NSObject {
+    ExprKind _kind;
+    double _num;
+    NSString *_name;
+    BinOp _op;
+    ExprNode *_left;
+    ExprNode *_right;
+    NSArray *_args;
+}
 @property (nonatomic, assign) ExprKind kind;
 @property (nonatomic, assign) double num;
 @property (nonatomic, copy) NSString *name;
 @property (nonatomic, assign) BinOp op;
-@property (nonatomic, strong) ExprNode *left;
-@property (nonatomic, strong) ExprNode *right;
-@property (nonatomic, copy) NSArray<ExprNode *> *args;
+@property (nonatomic, retain) ExprNode *left;
+@property (nonatomic, retain) ExprNode *right;
+@property (nonatomic, copy) NSArray *args;
 @end
 
 @implementation ExprNode
+@synthesize kind = _kind;
+@synthesize num = _num;
+@synthesize name = _name;
+@synthesize op = _op;
+@synthesize left = _left;
+@synthesize right = _right;
+@synthesize args = _args;
+
+#if !OBJC_ARC_ENABLED
+- (void)dealloc {
+    [_name release];
+    [_left release];
+    [_right release];
+    [_args release];
+    [super dealloc];
+}
+#endif
 @end
 
-@interface EnvBinding : NSObject
+@interface EnvBinding : NSObject {
+    NSString *_name;
+    double _value;
+}
 @property (nonatomic, copy) NSString *name;
 @property (nonatomic, assign) double value;
 @end
 
 @implementation EnvBinding
+@synthesize name = _name;
+@synthesize value = _value;
+
+#if !OBJC_ARC_ENABLED
+- (void)dealloc {
+    [_name release];
+    [super dealloc];
+}
+#endif
 @end
 
 static BOOL isIdentToken(NSString *tok) {
@@ -125,8 +176,8 @@ static BOOL isNumberToken(NSString *tok) {
     return fracDigits > 0 && i == len;
 }
 
-static NSArray<NSString *> *tokenizeLine(NSString *line) {
-    NSMutableArray<NSString *> *tokens = [NSMutableArray array];
+static NSArray *tokenizeLine(NSString *line) {
+    NSMutableArray *tokens = [NSMutableArray array];
     NSData *utf8 = [line dataUsingEncoding:NSUTF8StringEncoding];
     const uint8_t *bytes = (const uint8_t *)utf8.bytes;
     NSUInteger len = utf8.length;
@@ -154,23 +205,36 @@ static NSArray<NSString *> *tokenizeLine(NSString *line) {
             return nil;
         }
         [tokens addObject:tok];
+        OBJC_RELEASE(tok);
     }
     return tokens;
 }
 
-@interface TokenParser : NSObject
-@property (nonatomic, copy) NSArray<NSString *> *tokens;
+@interface TokenParser : NSObject {
+    NSArray *_tokens;
+    NSUInteger _pos;
+}
+@property (nonatomic, copy) NSArray *tokens;
 @property (nonatomic, assign) NSUInteger pos;
 @end
 
 @implementation TokenParser
+@synthesize tokens = _tokens;
+@synthesize pos = _pos;
+
+#if !OBJC_ARC_ENABLED
+- (void)dealloc {
+    [_tokens release];
+    [super dealloc];
+}
+#endif
 
 - (ExprNode *)parseExprWithError:(EvalError *)err {
     if (self.pos >= self.tokens.count) {
         *err = EvalErrorSyntax;
         return nil;
     }
-    NSString *tok = self.tokens[self.pos++];
+    NSString *tok = [self.tokens objectAtIndex:self.pos++];
     if ([tok isEqualToString:@")"]) {
         *err = EvalErrorSyntax;
         return nil;
@@ -187,30 +251,30 @@ static NSArray<NSString *> *tokenizeLine(NSString *line) {
             ExprNode *node = [[ExprNode alloc] init];
             node.kind = ExprKindNum;
             node.num = v;
-            return node;
+            return OBJC_AUTORELEASE(node);
         }
         if (isIdentToken(tok)) {
             ExprNode *node = [[ExprNode alloc] init];
             node.kind = ExprKindVar;
             node.name = tok;
-            return node;
+            return OBJC_AUTORELEASE(node);
         }
         *err = EvalErrorSyntax;
         return nil;
     }
 
-    if (self.pos >= self.tokens.count || [self.tokens[self.pos] isEqualToString:@")"]) {
+    if (self.pos >= self.tokens.count || [[self.tokens objectAtIndex:self.pos] isEqualToString:@")"]) {
         *err = EvalErrorSyntax;
         return nil;
     }
-    NSString *head = self.tokens[self.pos++];
+    NSString *head = [self.tokens objectAtIndex:self.pos++];
 
     if ([head isEqualToString:@"let"]) {
         if (self.pos >= self.tokens.count) {
             *err = EvalErrorSyntax;
             return nil;
         }
-        NSString *varName = self.tokens[self.pos++];
+        NSString *varName = [self.tokens objectAtIndex:self.pos++];
         if (!isIdentToken(varName)) {
             *err = EvalErrorSyntax;
             return nil;
@@ -223,7 +287,7 @@ static NSArray<NSString *> *tokenizeLine(NSString *line) {
         if (!body) {
             return nil;
         }
-        if (self.pos >= self.tokens.count || ![self.tokens[self.pos] isEqualToString:@")"]) {
+        if (self.pos >= self.tokens.count || ![[self.tokens objectAtIndex:self.pos] isEqualToString:@")"]) {
             *err = EvalErrorSyntax;
             return nil;
         }
@@ -233,7 +297,7 @@ static NSArray<NSString *> *tokenizeLine(NSString *line) {
         node.name = varName;
         node.left = val;
         node.right = body;
-        return node;
+        return OBJC_AUTORELEASE(node);
     }
 
     if ([head isEqualToString:@"call"]) {
@@ -241,20 +305,20 @@ static NSArray<NSString *> *tokenizeLine(NSString *line) {
             *err = EvalErrorSyntax;
             return nil;
         }
-        NSString *fnName = self.tokens[self.pos++];
+        NSString *fnName = [self.tokens objectAtIndex:self.pos++];
         if (!isIdentToken(fnName)) {
             *err = EvalErrorSyntax;
             return nil;
         }
-        NSMutableArray<ExprNode *> *args = [NSMutableArray array];
-        while (self.pos < self.tokens.count && ![self.tokens[self.pos] isEqualToString:@")"]) {
+        NSMutableArray *args = [NSMutableArray array];
+        while (self.pos < self.tokens.count && ![[self.tokens objectAtIndex:self.pos] isEqualToString:@")"]) {
             ExprNode *arg = [self parseExprWithError:err];
             if (!arg) {
                 return nil;
             }
             [args addObject:arg];
         }
-        if (self.pos >= self.tokens.count || ![self.tokens[self.pos] isEqualToString:@")"]) {
+        if (self.pos >= self.tokens.count || ![[self.tokens objectAtIndex:self.pos] isEqualToString:@")"]) {
             *err = EvalErrorSyntax;
             return nil;
         }
@@ -263,7 +327,7 @@ static NSArray<NSString *> *tokenizeLine(NSString *line) {
         node.kind = ExprKindCall;
         node.name = fnName;
         node.args = args;
-        return node;
+        return OBJC_AUTORELEASE(node);
     }
 
     BOOL isNeg = [head isEqualToString:@"neg"];
@@ -273,15 +337,15 @@ static NSArray<NSString *> *tokenizeLine(NSString *line) {
     BOOL isDiv = [head isEqualToString:@"/"];
 
     if (isNeg || isAdd || isSub || isMul || isDiv) {
-        NSMutableArray<ExprNode *> *args = [NSMutableArray array];
-        while (self.pos < self.tokens.count && ![self.tokens[self.pos] isEqualToString:@")"]) {
+        NSMutableArray *args = [NSMutableArray array];
+        while (self.pos < self.tokens.count && ![[self.tokens objectAtIndex:self.pos] isEqualToString:@")"]) {
             ExprNode *arg = [self parseExprWithError:err];
             if (!arg) {
                 return nil;
             }
             [args addObject:arg];
         }
-        if (self.pos >= self.tokens.count || ![self.tokens[self.pos] isEqualToString:@")"]) {
+        if (self.pos >= self.tokens.count || ![[self.tokens objectAtIndex:self.pos] isEqualToString:@")"]) {
             *err = EvalErrorSyntax;
             return nil;
         }
@@ -294,8 +358,8 @@ static NSArray<NSString *> *tokenizeLine(NSString *line) {
             }
             ExprNode *node = [[ExprNode alloc] init];
             node.kind = ExprKindNeg;
-            node.left = args[0];
-            return node;
+            node.left = [args objectAtIndex:0];
+            return OBJC_AUTORELEASE(node);
         }
 
         if (args.count != 2) {
@@ -305,9 +369,9 @@ static NSArray<NSString *> *tokenizeLine(NSString *line) {
         ExprNode *node = [[ExprNode alloc] init];
         node.kind = ExprKindBin;
         node.op = isAdd ? BinOpAdd : isSub ? BinOpSub : isMul ? BinOpMul : BinOpDiv;
-        node.left = args[0];
-        node.right = args[1];
-        return node;
+        node.left = [args objectAtIndex:0];
+        node.right = [args objectAtIndex:1];
+        return OBJC_AUTORELEASE(node);
     }
 
     *err = EvalErrorSyntax;
@@ -316,13 +380,13 @@ static NSArray<NSString *> *tokenizeLine(NSString *line) {
 
 @end
 
-static double evalExpr(ExprNode *node, NSMutableArray<EnvBinding *> *env, EvalError *err) {
+static double evalExpr(ExprNode *node, NSMutableArray *env, EvalError *err) {
     switch (node.kind) {
         case ExprKindNum:
             return node.num;
         case ExprKindVar: {
             for (NSInteger i = (NSInteger)env.count - 1; i >= 0; i--) {
-                EnvBinding *binding = env[(NSUInteger)i];
+                EnvBinding *binding = [env objectAtIndex:(NSUInteger)i];
                 if ([binding.name isEqualToString:node.name]) {
                     return binding.value;
                 }
@@ -380,6 +444,7 @@ static double evalExpr(ExprNode *node, NSMutableArray<EnvBinding *> *env, EvalEr
             binding.name = node.name;
             binding.value = val;
             [env addObject:binding];
+            OBJC_RELEASE(binding);
             double res = evalExpr(node.right, env, err);
             [env removeLastObject];
             return res;
@@ -412,7 +477,7 @@ static double evalExpr(ExprNode *node, NSMutableArray<EnvBinding *> *env, EvalEr
             }
             double vals[3] = {0.0, 0.0, 0.0};
             for (NSUInteger i = 0; i < expected; i++) {
-                vals[i] = evalExpr(node.args[i], env, err);
+                vals[i] = evalExpr([node.args objectAtIndex:i], env, err);
                 if (*err != EvalErrorNone) {
                     return 0.0;
                 }
@@ -440,15 +505,15 @@ static double evalExpr(ExprNode *node, NSMutableArray<EnvBinding *> *env, EvalEr
     return 0.0;
 }
 
-static double evaluateLine(NSString *line, NSMutableArray<EnvBinding *> *env, EvalError *err) {
+static double evaluateLine(NSString *line, NSMutableArray *env, EvalError *err) {
     *err = EvalErrorNone;
-    NSArray<NSString *> *tokens = tokenizeLine(line);
+    NSArray *tokens = tokenizeLine(line);
     if (!tokens) {
         *err = EvalErrorSyntax;
         return 0.0;
     }
 
-    TokenParser *parser = [[TokenParser alloc] init];
+    TokenParser *parser = OBJC_AUTORELEASE([[TokenParser alloc] init]);
     parser.tokens = tokens;
     parser.pos = 0;
     ExprNode *expr = [parser parseExprWithError:err];

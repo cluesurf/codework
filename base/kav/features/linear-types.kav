@@ -1,0 +1,14 @@
+pub linear datatype FileHandle {
+    | FileHandle(int)
+}
+
+pub fn close_handle(handle: FileHandle) -> one {
+    val ~FileHandle(_) = handle
+    one
+}
+
+pub fn use_file(fd: int) -> one {
+    val handle = FileHandle(fd)
+    // Must be consumed exactly once: omitting or repeating close_handle fails
+    close_handle(handle)
+}

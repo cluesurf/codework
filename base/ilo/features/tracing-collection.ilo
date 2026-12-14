@@ -1,0 +1,19 @@
+^26.5
+type Node { label:t next:O Node }
+
+buildLiveChain >Node;
+  tail = Node { label: "tail", next: None };
+  middle = Node { label: "middle", next: Some tail };
+  Node { label: "head", next: Some middle }
+
+makeOrphanCycle >_;
+  a := Node { label: "orphanA", next: None };
+  b := Node { label: "orphanB", next: Some a };
+  a := Node { label: "orphanA", next: Some b };
+  _
+
+main >t;
+  head = buildLiveChain;
+  makeOrphanCycle;
+  -- Tracing GC keeps head -> middle -> tail and reclaims unreachable orphan cycle
+  head.label

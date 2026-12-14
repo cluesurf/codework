@@ -1,0 +1,6 @@
+func makeAdder(step: int) func(int) int {
+  return (x: int) => x + step
+}
+
+val addFive = makeAdder(5)
+print(addFive(7))

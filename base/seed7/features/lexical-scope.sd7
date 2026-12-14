@@ -1,0 +1,20 @@
+$ include "seed7_05.s7i";
+
+const integer: base is 10;
+
+const func integer: addBase (in integer: x) is
+  return x + base;
+
+const func integer: caller is func
+  result
+    var integer: answer is 0;
+  local
+    const integer: base is 100;
+  begin
+    answer := addBase(5);
+  end func;
+
+const proc: main is func
+  begin
+    writeln(caller);
+  end func;

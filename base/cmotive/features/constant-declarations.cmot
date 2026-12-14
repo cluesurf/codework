@@ -1,0 +1,19 @@
+Plugin Sys::Stdio
+
+MAX_RETRIES : Const I32 = 3;
+
+I32
+TotalAttempts
+extra : I32
+()
+{
+    Return MAX_RETRIES + extra;
+}
+
+I32
+main
+()
+{
+    cout.expect("%d\n").write(TotalAttempts(2));
+    Return 0;
+}

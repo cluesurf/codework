@@ -1,0 +1,15 @@
+_block
+  _local grid << {{1, 2, 3}, {4, 5, 6}}
+  _local target << 5
+  _local found << _unset
+  _for r, row _over grid.fast_keys_and_elements() _loop @outer
+    _for c, val _over row.fast_keys_and_elements() _loop
+      _if val = target _then
+        found << {r, c}
+        _leave @outer
+      _endif
+    _endloop
+  _endloop
+  write(found)
+_endblock
+$

@@ -1,0 +1,9 @@
+from Standard.Base import all
+
+main =
+    is_ready = True
+    has_error = False
+    can_run = is_ready && has_error.not
+    failed = is_ready.not || has_error
+    # Integer 1 is not a Boolean and fails type checks where Boolean is required
+    IO.println [can_run, failed]

@@ -1,0 +1,14 @@
+.describe(@value) when (isnumber(@value)) {
+  content: "int: @{value}";
+}
+.describe(@value) when (isstring(@value)) {
+  content: "text: @{value}";
+}
+.describe(@first; @second) when (isnumber(@first)) and (isnumber(@second)) {
+  @sum: (@first + @second);
+  content: "pair: @{sum}";
+}
+
+.item-a::after { .describe(7); }
+.item-b::after { .describe("ok"); }
+.item-c::after { .describe(3; 4); }

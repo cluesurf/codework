@@ -1,7 +1,7 @@
 #import "code.m"
 
 int main(int argc, const char *argv[]) {
-    @autoreleasepool {
+    OBJC_POOL_BEGIN
         if (argc < 4) {
             fprintf(stderr, "Usage: program <base_url> <jobs_file> <concurrency>\n");
             return 1;
@@ -29,16 +29,16 @@ int main(int argc, const char *argv[]) {
             return 1;
         }
 
-        NSMutableArray<JobSpec *> *jobs = [NSMutableArray array];
+        NSMutableArray *jobs = [NSMutableArray array];
         NSCharacterSet *ws = [NSCharacterSet whitespaceAndNewlineCharacterSet];
-        NSArray<NSString *> *lines = [jobsContent componentsSeparatedByCharactersInSet:[NSCharacterSet newlineCharacterSet]];
+        NSArray *lines = [jobsContent componentsSeparatedByCharactersInSet:[NSCharacterSet newlineCharacterSet]];
         for (NSString *rawLine in lines) {
             NSString *line = [rawLine stringByTrimmingCharactersInSet:ws];
             if (line.length == 0 || [line hasPrefix:@"#"]) {
                 continue;
             }
-            NSArray<NSString *> *parts = [line componentsSeparatedByCharactersInSet:[NSCharacterSet whitespaceCharacterSet]];
-            NSMutableArray<NSString *> *filtered = [NSMutableArray array];
+            NSArray *parts = [line componentsSeparatedByCharactersInSet:[NSCharacterSet whitespaceCharacterSet]];
+            NSMutableArray *filtered = [NSMutableArray array];
             for (NSString *p in parts) {
                 if (p.length > 0) {
                     [filtered addObject:p];
@@ -46,13 +46,14 @@ int main(int argc, const char *argv[]) {
             }
             if (filtered.count >= 2) {
                 JobSpec *spec = [[JobSpec alloc] init];
-                spec.jobId = filtered[0];
-                spec.timeoutMs = strtoll(filtered[1].UTF8String, NULL, 10);
+                spec.jobId = [filtered objectAtIndex:0];
+                spec.timeoutMs = strtoll([[filtered objectAtIndex:1] UTF8String], NULL, 10);
                 [jobs addObject:spec];
+                OBJC_RELEASE(spec);
             }
         }
 
-        NSArray<JobResult *> *results = runJobs(jobs, &endpoint, concurrency);
+        NSArray *results = runJobs(jobs, &endpoint, concurrency);
 
         size_t completed = 0;
         size_t failed = 0;
@@ -72,6 +73,6 @@ int main(int argc, const char *argv[]) {
             }
         }
         printf("completed %zu failed %zu checksum %" PRId64 "\n", completed, failed, checksum);
-    }
+    OBJC_POOL_END
     return 0;
 }

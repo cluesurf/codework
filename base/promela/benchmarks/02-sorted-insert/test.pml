@@ -1,11 +1,10 @@
 #include "code.pml"
 
 inline check_insert(arr, length, key) {
-  byte before_len = length;
-  byte v = 0;
-  byte before_counts[7];
-  byte after_count = 0;
-  bool ok = false;
+  before_len = length;
+  v = 0;
+  after_count = 0;
+  ok = false;
 
   do
   :: v <= 6 ->
@@ -35,13 +34,18 @@ inline check_insert(arr, length, key) {
 
 init {
   byte items[8];
-  byte len = 0;
+  byte count = 0;
+  byte before_len = 0;
+  byte v = 0;
+  byte before_counts[7];
+  byte after_count = 0;
+  bool ok = false;
 
-  check_insert(items, len, 3);
-  check_insert(items, len, 1);
-  check_insert(items, len, 5);
-  check_insert(items, len, 2);
-  check_insert(items, len, 2);
-  check_insert(items, len, 0);
-  check_insert(items, len, 6)
+  check_insert(items, count, 3);
+  check_insert(items, count, 1);
+  check_insert(items, count, 5);
+  check_insert(items, count, 2);
+  check_insert(items, count, 2);
+  check_insert(items, count, 0);
+  check_insert(items, count, 6)
 }

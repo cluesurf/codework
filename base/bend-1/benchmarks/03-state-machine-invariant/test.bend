@@ -28,12 +28,15 @@ def check_sample_trace():
   s5 = step_action(s4, 4)
   return safety_invariant(s5) & mutual_exclusion(s5)
 
-def main:
-  base_ok = safety_invariant(initial_state()) & mutual_exclusion(initial_state())
-  trace_ok = check_sample_trace()
-  step_ok = bend p1 = 0:
+def check_all_p1():
+  bend p1 = 0:
     when p1 < 3:
       return check_all_p2(p1) & fork(p1 + 1)
     else:
       return 1
+
+def main:
+  base_ok = safety_invariant(initial_state()) & mutual_exclusion(initial_state())
+  trace_ok = check_sample_trace()
+  step_ok = check_all_p1()
   return base_ok & trace_ok & step_ok

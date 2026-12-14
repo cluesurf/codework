@@ -1,0 +1,17 @@
+struct ScopePair {
+    inner: int,
+    outer: int,
+}
+
+fn checkScope() -> ScopePair {
+    var total: int = 10;
+    var innerTotal: int = 0;
+    {
+        var total: int = 25;
+        innerTotal = total;
+    }
+    var result: ScopePair;
+    result.inner = innerTotal;
+    result.outer = total;
+    ret result;
+}

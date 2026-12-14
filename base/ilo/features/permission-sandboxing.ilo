@@ -1,0 +1,12 @@
+^26.5
+-- Run with: ilo run --allow-read=./config.json sandbox.ilo
+-- FsRead succeeds for ./config.json; Net is denied without --allow-net
+loadConfig >R t t with FsRead;
+  rd! "./config.json"
+
+fetchRemote >R t t with Net;
+  get! "https://example.com"
+
+main >R t t with FsRead;
+  cfg = loadConfig!;
+  Ok cfg

@@ -1,0 +1,23 @@
+Plugin Sys::Stdio
+
+Void
+RecordSign
+n : I32
+log : Char**
+index : I32*
+()
+{
+    If ( n > 0 )
+    {
+        log[*index] = "pos";
+    }
+    Elif ( n == 0 )
+    {
+        log[*index] = "zero";
+    }
+    Else
+    {
+        log[*index] = "neg";
+    }
+    *index += 1;
+}

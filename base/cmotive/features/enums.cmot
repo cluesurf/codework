@@ -1,0 +1,32 @@
+Plugin Sys::Stdio
+
+Enum TrafficLight
+{
+    Red,
+    Yellow,
+    Green
+};
+
+I32
+NextLight
+light : I32
+()
+{
+    Switch ( light )
+    {
+        Case Red:
+            Return Green;
+        Case Green:
+            Return Yellow;
+        Default:
+            Return Red;
+    }
+}
+
+I32
+main
+()
+{
+    cout.expect("%d\n").write(NextLight(Red));
+    Return 0;
+}

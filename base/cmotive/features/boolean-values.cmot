@@ -1,0 +1,13 @@
+Plugin Sys::Stdio
+
+I32
+main
+()
+{
+    isReady : Boolean = True;
+    hasError : Boolean = False;
+    ok : Boolean = isReady && (Not hasError);
+    bad : Boolean = (Not isReady) || hasError;
+    cout.expect("%d %d\n").write((I32)ok, (I32)bad);
+    Return 0;
+}

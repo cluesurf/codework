@@ -1,0 +1,15 @@
+// Gravity VM integers are fixed 64-bit signed values (Int, 8 bytes);
+// narrower widths are checked against their exact bit bounds.
+func checkWidth(value, minVal, maxVal, bytes) {
+    if (value < minVal || value > maxVal) {
+        Fiber.abort("Out of range for \(bytes)-byte integer")
+    }
+    return [value, bytes]
+}
+
+func main() {
+    var small = checkWidth(127, -128, 127, 1)
+    var port = checkWidth(65535, 0, 65535, 2)
+    var counter = checkWidth(1000000000000, -9223372036854775807, 9223372036854775807, 8)
+    System.print("Int8=\(small[0])(\(small[1])B) UInt16=\(port[0])(\(port[1])B) Int64=\(counter[0])(\(counter[1])B)")
+}

@@ -1,0 +1,27 @@
+{
+  "kind": "fn",
+  "id": "fn-area-match",
+  "name": "area",
+  "params": [{ "kind": "param", "id": "p-shape", "name": "shape", "type": { "kind": "named", "name": "Shape" } }],
+  "effects": ["pure"],
+  "returnType": { "kind": "basic", "name": "Float" },
+  "body": [
+    {
+      "kind": "match",
+      "id": "m-ctor",
+      "target": { "kind": "ident", "id": "id-shape", "name": "shape" },
+      "arms": [
+        {
+          "kind": "arm", "id": "arm-circle",
+          "pattern": { "kind": "constructor", "name": "Circle", "fields": [{ "kind": "binding", "name": "r" }] },
+          "body": [{ "kind": "binop", "id": "c-area", "op": "*", "left": { "kind": "literal", "id": "l-pi", "value": 3.14159265 }, "right": { "kind": "binop", "id": "r2", "op": "*", "left": { "kind": "ident", "id": "ir1", "name": "r" }, "right": { "kind": "ident", "id": "ir2", "name": "r" } } }]
+        },
+        {
+          "kind": "arm", "id": "arm-rect",
+          "pattern": { "kind": "constructor", "name": "Rect", "fields": [{ "kind": "binding", "name": "w" }, { "kind": "binding", "name": "h" }] },
+          "body": [{ "kind": "binop", "id": "r-area", "op": "*", "left": { "kind": "ident", "id": "iw", "name": "w" }, "right": { "kind": "ident", "id": "ih", "name": "h" } }]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+fn count_item(_item: u32, acc: u32) -> u32 {
+    let (_, next): (bool, u32) = jet::add_32(acc, 1);
+    next
+}
+
+// All SimplicityHL programs are total over statically bounded structures
+fn length(xs: List<u32, 8>) -> u32 {
+    fold::<count_item, 8>(xs, 0)
+}
+
+fn main() {
+    let items: List<u32, 8> = list![1, 2, 3];
+    assert!(jet::eq_32(length(items), 3));
+}

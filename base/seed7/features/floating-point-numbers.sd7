@@ -1,0 +1,14 @@
+$ include "seed7_05.s7i";
+$ include "float.s7i";
+
+const func float: circleArea (in float: radius) is
+  return 3.141592653589793 * radius * radius;
+
+const proc: main is func
+  local
+    const float: infVal is 1.0 / 0.0;
+    const float: nanVal is 0.0 / 0.0;
+  begin
+    writeln(circleArea(2.5));
+    writeln(infVal <& ", " <& nanVal <& ", nan<>nan=" <& (nanVal <> nanVal));
+  end func;

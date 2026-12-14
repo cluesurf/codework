@@ -1,0 +1,12 @@
+Plugin Sys::Stdio
+
+I32
+main
+()
+{
+    small : Char = 127;
+    port : U16 = 65535;
+    counter : I64 = 1000000000000LL;
+    cout.expect("%lu %lu %lu\n").write(Sizeof(small), Sizeof(port), Sizeof(counter));
+    Return 0;
+}

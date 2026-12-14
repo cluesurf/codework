@@ -1,0 +1,8 @@
+def addTenLocally (amount:Int) : Int :=
+  let amount : Int = amount + 10 in
+  amount;
+
+def main (_:Int) : (Int, Int) :=
+  let price : Int = 50 in
+  let updated : Int = addTenLocally price in
+  (updated, price)

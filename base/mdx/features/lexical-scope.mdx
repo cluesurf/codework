@@ -1,0 +1,12 @@
+export const base = 10
+
+export function addBase(x) {
+  return x + base
+}
+
+export function runWithShadow() {
+  const base = 100
+  return addBase(5)
+}
+
+<p>Lexical sum: {runWithShadow()}</p>

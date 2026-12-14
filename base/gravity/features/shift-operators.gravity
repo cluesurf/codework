@@ -1,0 +1,6 @@
+func main() {
+    var left = 3 << 2
+    var arithRight = -16 >> 2
+    var logicRight = (-16 & 0xFFFFFFFF) >> 2
+    System.print("\(left), \(arithRight), \(logicRight)")
+}

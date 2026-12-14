@@ -1,0 +1,10 @@
+^26.5
+classifyScore score:n >t;
+  ?score
+    100 -> "perfect"
+    80..99 -> "strong"
+    60..79 -> "passing"
+    _ -> "retry"
+
+main >L t;
+  [classifyScore 100, classifyScore 88, classifyScore 65, classifyScore 42]

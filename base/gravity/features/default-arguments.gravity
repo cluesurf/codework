@@ -1,0 +1,8 @@
+func greet(name, punctuation = "!") {
+    return "Hello, \(name)\(punctuation)"
+}
+
+func main() {
+    System.print(greet("Ada"))
+    System.print(greet("Ada", "?"))
+}

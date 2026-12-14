@@ -1,0 +1,11 @@
+Plugin Sys::Stdio
+
+I32
+main
+()
+{
+    letter : Char = 'A';
+    omega : Char32 = U'\u03A9';
+    cout.expect("%d %u\n").write((I32)letter, (U32)omega);
+    Return 0;
+}

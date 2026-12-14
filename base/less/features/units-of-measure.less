@@ -1,0 +1,9 @@
+@distance: 100m;
+@elapsed: 10s;
+@speed: unit((@distance / @elapsed), m);
+
+.physics {
+  --distance-cm: convert(@distance, cm); // 10000cm
+  --elapsed-ms: convert(@elapsed, ms);   // 10000ms
+  --rate: @speed;
+}

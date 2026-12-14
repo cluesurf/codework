@@ -1,0 +1,15 @@
+module Postconditions
+    intent = "Checks absVal postconditions with a universal verify law."
+    exposes [absVal]
+    effects []
+
+fn absVal(x: Int) -> Int
+    ? "Returns the non-negative magnitude of x."
+    match x >= 0
+        true -> x
+        false -> 0 - x
+
+verify absVal law postcondition
+    given x: Int = -5..5
+    res = absVal(x)
+    Bool.and(res >= 0, Bool.or(res == x, res == 0 - x)) => true

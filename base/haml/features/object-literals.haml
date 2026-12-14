@@ -1,0 +1,6 @@
+:ruby
+  user = Object.new
+  def user.name = "Ada"
+  def user.role = "admin"
+  def user.greet = "Hello, #{name}"
+%p{ data: { role: user.role } }= user.greet

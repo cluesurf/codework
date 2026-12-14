@@ -1,0 +1,49 @@
+Plugin Sys::Stdio
+
+Class
+Shape
+{
+    Public
+    {
+        Overridable
+        Double
+        Area
+        () = 0;
+
+        Void
+        PrintSummary
+        ()
+        {
+            cout.expect("area=%.1f\n").write(This->Area());
+        }
+    }
+};
+
+Class
+Rectangle
+Inherits
+Shape Public
+{
+    Public
+    {
+        width : Double = 4.0; Block
+        height : Double = 5.0; Block
+
+        Overridable
+        Double
+        Area
+        ()
+        {
+            Return This->width * This->height;
+        }
+    }
+};
+
+I32
+main
+()
+{
+    rect : Rectangle;
+    rect.PrintSummary();
+    Return 0;
+}

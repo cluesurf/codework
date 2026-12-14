@@ -1,0 +1,17 @@
+struct Node {
+  label: string,
+  next: ?Node,
+}
+
+fn main() -> string {
+  tail := Node { label: "tail", next: none };
+  middle := Node { label: "middle", next: some(tail) };
+  head := Node { label: "head", next: some(middle) };
+  {
+    orphan_a := Node { label: "a", next: none };
+    orphan_b := Node { label: "b", next: some(orphan_a) };
+    orphan_a.next = some(orphan_b);
+  }
+  // Unreachable orphan_a <-> orphan_b cycle is reclaimed; head chain survives.
+  return head.label;
+}

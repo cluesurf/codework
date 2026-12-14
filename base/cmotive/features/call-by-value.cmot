@@ -1,0 +1,20 @@
+Plugin Sys::Stdio
+
+I32
+AddTenLocally
+amount : I32
+()
+{
+    amount = amount + 10;
+    Return amount;
+}
+
+I32
+main
+()
+{
+    price : I32 = 50;
+    updated : I32 = AddTenLocally(price);
+    cout.expect("%d %d\n").write(updated, price);
+    Return 0;
+}

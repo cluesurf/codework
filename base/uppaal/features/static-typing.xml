@@ -1,0 +1,6 @@
+int lineTotal(int unitPrice, int quantity) {
+  return unitPrice * quantity;
+}
+
+int total = lineTotal(15, 3); // 45
+// Mismatched argument types fail static checking prior to verification.

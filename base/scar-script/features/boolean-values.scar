@@ -1,0 +1,7 @@
+val isReady: bool = true
+val hasError: bool = false
+val canRun: bool = isReady && !hasError
+val blocked: bool = !isReady || hasError
+// Integers cannot be used directly as booleans: `if 1 { print(1) }` fails type checking.
+print(canRun)
+print(blocked)

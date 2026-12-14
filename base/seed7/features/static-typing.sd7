@@ -1,0 +1,9 @@
+$ include "seed7_05.s7i";
+
+const func integer: lineTotal (in integer: unitPrice, in integer: quantity) is
+  return unitPrice * quantity;
+
+const proc: main is func
+  begin
+    writeln(lineTotal(15, 3));
+  end func;

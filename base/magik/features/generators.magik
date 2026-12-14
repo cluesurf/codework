@@ -1,0 +1,17 @@
+_global fibonacci << _iter _proc()
+  _local (a, b) << (0, 1)
+  _loop
+    _loopbody(a)
+    (a, b) << (b, a + b)
+  _endloop
+_endproc
+$
+_block
+  _local out << rope.new()
+  _for value _over fibonacci() _loop
+    out.add_last(value)
+    _if out.size = 6 _then _leave _endif
+  _endloop
+  write(out)
+_endblock
+$

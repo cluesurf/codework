@@ -1,0 +1,24 @@
+{
+  "kind": "module",
+  "id": "mod-closures",
+  "name": "closures",
+  "definitions": [
+    {
+      "kind": "fn", "id": "fn-make-adder", "name": "make_adder", "effects": ["pure"],
+      "params": [{ "kind": "param", "id": "p-step", "name": "step", "type": { "kind": "basic", "name": "Int" } }],
+      "returnType": { "kind": "fn_type", "params": [{ "kind": "basic", "name": "Int" }], "effects": ["pure"], "returnType": { "kind": "basic", "name": "Int" } },
+      "body": [{
+        "kind": "lambda", "id": "lam-adder",
+        "params": [{ "kind": "param", "id": "p-n", "name": "n", "type": { "kind": "basic", "name": "Int" } }],
+        "body": [{ "kind": "binop", "id": "op-add", "op": "+", "left": { "kind": "ident", "id": "id-n", "name": "n" }, "right": { "kind": "ident", "id": "id-s", "name": "step" } }]
+      }]
+    },
+    {
+      "kind": "fn", "id": "fn-run", "name": "run", "effects": ["pure"], "params": [], "returnType": { "kind": "basic", "name": "Int" },
+      "body": [
+        { "kind": "let", "id": "l-add5", "name": "add_five", "value": { "kind": "call", "id": "c-ma", "fn": { "kind": "ident", "id": "ima", "name": "make_adder" }, "args": [{ "kind": "literal", "id": "l-5", "value": 5 }] } },
+        { "kind": "call", "id": "c-a5", "fn": { "kind": "ident", "id": "ia5", "name": "add_five" }, "args": [{ "kind": "literal", "id": "l-7", "value": 7 }] }
+      ]
+    }
+  ]
+}

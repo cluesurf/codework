@@ -1,0 +1,22 @@
+$ include "seed7_05.s7i";
+
+const func integer: checkedAddU8 (in integer: a, in integer: b) is func
+  result
+    var integer: sum is 0;
+  begin
+    sum := a + b;
+    if sum < 0 or sum > 255 then
+      raise OVERFLOW_ERROR;
+    end if;
+  end func;
+
+const proc: main is func
+  begin
+    writeln(checkedAddU8(200, 50));
+    block
+      writeln(checkedAddU8(250, 10));
+    exception
+      catch OVERFLOW_ERROR:
+        writeln("overflow detected");
+    end block;
+  end func;

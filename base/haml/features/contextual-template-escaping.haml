@@ -1,0 +1,5 @@
+- untrusted = "<script>alert(1)</script>"
+- raw_link = "javascript:alert(1)"
+- safe_href = raw_link.start_with?("http://", "https://") ? raw_link : "#"
+%p&= untrusted
+%a{ href: safe_href }&= untrusted

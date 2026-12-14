@@ -1,0 +1,9 @@
+^26.5
+-- Generic helper parameterized over element type T
+firstOrDefault items:L T fallback:T >T;
+  ?== len items 0 fallback items[0]
+
+main >b;
+  firstNum = firstOrDefault [10, 20] 0;
+  firstStr = firstOrDefault [] "none";
+  && == firstNum 10 == firstStr "none"

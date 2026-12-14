@@ -3,7 +3,7 @@
 #include <stdlib.h>
 
 int main(int argc, const char *argv[]) {
-    @autoreleasepool {
+    OBJC_POOL_BEGIN
         const int minDepth = 4;
         int requested = 14;
         if (argc > 1) {
@@ -13,14 +13,15 @@ int main(int argc, const char *argv[]) {
         int effectiveMax = requested < (minDepth + 2) ? (minDepth + 2) : requested;
         int stretchDepth = effectiveMax + 1;
 
-        @autoreleasepool {
-            TreeNode *stretchTree = [TreeNode newTreeWithDepth:stretchDepth];
+        OBJC_POOL_BEGIN
+            TreeNode *stretchTree = [TreeNode createTreeWithDepth:stretchDepth];
             printf("stretch tree of depth %d\t check: %llu\n",
                    stretchDepth,
                    (unsigned long long)[stretchTree checkSum]);
-        }
+            OBJC_RELEASE(stretchTree);
+        OBJC_POOL_END
 
-        TreeNode *longLivedTree = [TreeNode newTreeWithDepth:effectiveMax];
+        TreeNode *longLivedTree = [TreeNode createTreeWithDepth:effectiveMax];
 
         for (int depth = minDepth; depth <= effectiveMax; depth += 2) {
             uint64_t iterations = 1ULL << (unsigned)(effectiveMax - depth + minDepth);
@@ -34,6 +35,7 @@ int main(int argc, const char *argv[]) {
         printf("long lived tree of depth %d\t check: %llu\n",
                effectiveMax,
                (unsigned long long)[longLivedTree checkSum]);
-    }
+        OBJC_RELEASE(longLivedTree);
+    OBJC_POOL_END
     return 0;
 }

@@ -1,0 +1,8 @@
+type NonZero = {x:Int | x != 0};
+
+def divide (n:Int) (d:NonZero) : Int :=
+  n / d;
+
+def main (_:Int) : Int :=
+  # divide 20 0 is rejected statically by Z3
+  divide 20 4

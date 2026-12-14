@@ -1,0 +1,10 @@
+$ include "seed7_05.s7i";
+
+const proc: main is func
+  local
+    const integer: binVal is 2#101010;
+    const integer: octVal is 8#52;
+    const integer: hexVal is 16#2A;
+  begin
+    writeln(binVal = 42 and octVal = 42 and hexVal = 42);
+  end func;

@@ -1,0 +1,14 @@
+from Standard.Base import all
+from Standard.Base.Runtime.Ref import Ref
+
+safe_divides divisor dividend =
+    (divisor != 0) && ((dividend % divisor) == 0)
+
+main =
+    probe_count = Ref.new 0
+    probe_side_effect =
+        probe_count.put (probe_count.get + 1)
+        True
+    divides = safe_divides 0 10
+    short_or = True || probe_side_effect
+    IO.println [divides, short_or, probe_count.get]

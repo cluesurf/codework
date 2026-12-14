@@ -1,0 +1,10 @@
+// Transpiles via `lessc` to standard CSS with resolved variables
+@target-name: "Ada";
+
+.greet(@name) {
+  content: "Hello, @{name}!";
+}
+
+.output::before {
+  .greet(@target-name);
+}

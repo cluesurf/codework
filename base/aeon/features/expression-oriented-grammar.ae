@@ -1,0 +1,5 @@
+def parity (n:Int) : String :=
+  let label : String = if n % 2 = 0 then "even" else "odd" in
+  label;
+
+def main (_:Int) : String := parity 42

@@ -1,0 +1,17 @@
+# Magik enforces bounds-checked memory safety in its VM without raw pointers;
+# reading a slice before mutating the rope keeps all accesses valid.
+_global sum_slice << _proc(values, start_idx, stop_idx)
+  _local total << 0
+  _for i _over start_idx.upto(stop_idx) _loop
+    total +<< values[i]
+  _endloop
+  >> total
+_endproc
+$
+_block
+  _local numbers << rope.new_with(10, 20, 30, 40)
+  _local slice_sum << sum_slice(numbers, 2, 3)
+  numbers.add_last(50)
+  write("slice_sum=", slice_sum, " size=", numbers.size)
+_endblock
+$

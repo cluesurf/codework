@@ -1,0 +1,16 @@
+$ include "seed7_05.s7i";
+
+const func integer: activeValue is func
+  result
+    var integer: answer is 0;
+  begin
+    (* Disabled legacy branch:
+       (* inner block comment: answer := 99; *)
+       still inside the outer comment *)
+    answer := 42;
+  end func;
+
+const proc: main is func
+  begin
+    writeln(activeValue);
+  end func;

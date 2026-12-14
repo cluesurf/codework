@@ -1,0 +1,8 @@
+fn checkFlags() -> bool {
+    var isReady: bool = true;
+    var hasError: bool = false;
+    var ok: bool = isReady && !hasError;
+    var fail: bool = !isReady || hasError;
+    // var bad: bool = 1; // rejected by strict boolean typing
+    ret ok && !fail;
+}

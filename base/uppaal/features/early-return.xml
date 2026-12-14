@@ -1,0 +1,8 @@
+int first_even(const int nums[5]) {
+  for (i : int[0, 4]) {
+    if (nums[i] % 2 == 0) {
+      return nums[i];
+    }
+  }
+  return -1;
+}

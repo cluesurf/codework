@@ -1,0 +1,20 @@
+Plugin Sys::Stdio
+
+Class
+Book
+{
+    Public
+    {
+        title : Const Char* = "SICP"; Block
+        pages : Const I32 = 657; Block
+    }
+};
+
+I32
+main
+()
+{
+    book : Book;
+    cout.expect("%s (%d pages)\n").write(book.title, book.pages);
+    Return 0;
+}

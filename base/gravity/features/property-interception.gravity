@@ -1,0 +1,22 @@
+class Interceptor {
+    var target
+    var accessedKeys = []
+
+    func init(target) {
+        self.target = target
+    }
+
+    func load(key) {
+        accessedKeys.push(key)
+        if (target.hasKey(key)) {
+            return target[key]
+        }
+        return "missing:\(key)"
+    }
+}
+
+func main() {
+    var proxy = Interceptor(["host": "db"])
+    System.print("\(proxy.host) | \(proxy.port)")
+    System.print(proxy.accessedKeys.join(", "))
+}

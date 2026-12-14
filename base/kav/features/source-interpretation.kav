@@ -1,0 +1,10 @@
+use <buffer.kav> as buf
+
+// Execute directly via Kav's built-in source interpreter:
+//   kav -i hello.kav
+pub fn main(w: World) -> World {
+    val _ = buf::stdout(w)
+        |> buf::puts("Hello, Ada!\n")
+        |> buf::close()
+    w
+}

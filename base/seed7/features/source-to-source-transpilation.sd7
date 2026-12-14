@@ -1,0 +1,10 @@
+# Transpile to C source with `s7c -c greet.sd7`, then compile and execute.
+$ include "seed7_05.s7i";
+
+const func string: greet (in string: name) is
+  return "Hello, " & name & "!";
+
+const proc: main is func
+  begin
+    writeln(greet("Ada"));
+  end func;

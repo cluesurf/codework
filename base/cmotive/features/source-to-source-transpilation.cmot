@@ -1,0 +1,18 @@
+// CMotive lowers typed .CMOT source into portable C via the native C frontend.
+Plugin Sys::Stdio
+
+Char*
+Greet
+name : Char*
+()
+{
+    Return "Hello, Ada!";
+}
+
+I32
+main
+()
+{
+    cout.expect("%s\n").write(Greet("Ada"));
+    Return 0;
+}

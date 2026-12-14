@@ -1,0 +1,12 @@
+func sumSlice(values: [int]) int {
+  mut total = 0
+  for v in values {
+    total += v
+  }
+  return total
+}
+
+mut items = [10, 20, 30]
+val before = sumSlice(items)
+items.push(40)
+print("{before}, {sumSlice(items)}")

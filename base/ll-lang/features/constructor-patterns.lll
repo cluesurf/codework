@@ -1,0 +1,12 @@
+module ConstructorPatterns
+
+Shape =
+    | Circle Float
+    | Rect Float Float
+
+area(shape Shape) Float =
+    match shape with
+    | Circle r -> 3.141592653589793 * r * r
+    | Rect w h -> w * h
+
+rectArea = area (Rect 4.0 5.0)

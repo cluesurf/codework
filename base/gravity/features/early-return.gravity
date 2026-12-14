@@ -1,0 +1,13 @@
+func first_even(nums) {
+    for (var n in nums) {
+        if (n % 2 == 0) {
+            return n
+        }
+    }
+    return -1
+}
+
+func main() {
+    System.print(first_even([3, 7, 8, 10]))
+    System.print(first_even([1, 5, 9]))
+}

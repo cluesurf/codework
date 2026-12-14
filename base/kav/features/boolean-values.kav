@@ -1,0 +1,8 @@
+pub fn evaluate_flags() -> (bool, bool) {
+    val is_ready: bool = true
+    val has_error: bool = false
+    val can_proceed = is_ready && !has_error
+    val is_blocked = !is_ready || has_error
+    // Integers such as 1 are rejected where bool is required
+    (can_proceed, is_blocked)
+}

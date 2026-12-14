@@ -1,0 +1,18 @@
+{
+  "kind": "fn",
+  "id": "fn-check-acyclic",
+  "name": "check_acyclic_4",
+  "params": [
+    { "kind": "param", "id": "p-n0", "name": "n0", "type": { "kind": "refined", "id": "r0", "variable": "v", "base": { "kind": "basic", "name": "Int" }, "predicate": { "kind": "binop", "id": "b0", "op": "and", "left": { "kind": "binop", "id": "g0", "op": ">=", "left": { "kind": "ident", "id": "v0", "name": "v" }, "right": { "kind": "literal", "id": "z0", "value": 0 } }, "right": { "kind": "binop", "id": "l0", "op": "<", "left": { "kind": "ident", "id": "v0b", "name": "v" }, "right": { "kind": "literal", "id": "f0", "value": 4 } } } } },
+    { "kind": "param", "id": "p-n1", "name": "n1", "type": { "kind": "basic", "name": "Int" } }
+  ],
+  "effects": ["pure"],
+  "returnType": { "kind": "basic", "name": "Bool" },
+  "contracts": [
+    {
+      "kind": "post", "id": "post-no-2cycle",
+      "condition": { "kind": "binop", "id": "neq-cyc", "op": "!=", "left": { "kind": "ident", "id": "in0", "name": "n0" }, "right": { "kind": "ident", "id": "in1", "name": "n1" } }
+    }
+  ],
+  "body": [{ "kind": "binop", "id": "chk", "op": "!=", "left": { "kind": "ident", "id": "in0b", "name": "n0" }, "right": { "kind": "ident", "id": "in1b", "name": "n1" } }]
+}

@@ -1,0 +1,26 @@
+condition.define_condition(:bad_cell, :error, {:raw})
+$
+_global parse_row << _proc(values)
+  _local out << rope.new()
+  _for raw _over values.fast_elements() _loop
+    _local cell << _catch @skip_entry
+      _catch @use_zero
+        _local n << raw.as_number()
+        _if n _is _unset _then
+          condition.raise(:bad_cell, :raw, raw)
+        _endif
+        >> n
+      _endcatch
+    _endcatch
+    _if cell _isnt :skip _then out.add_last(cell) _endif
+  _endloop
+  >> out
+_endproc
+$
+_block
+  _handling bad_cell _with _proc(cond)
+    _throw @use_zero _with 0
+  _endproc
+  write(parse_row({"4", "bad", "6"}))
+_endblock
+$

@@ -1,0 +1,14 @@
+.safe-divides(@divisor; @dividend) when not (@divisor = 0) and (mod(@dividend, @divisor) = 0) {
+  --divides: true;
+}
+.safe-divides(@divisor; @dividend) when (default()) {
+  --divides: false;
+}
+
+.check-zero {
+  .safe-divides(0; 10); // short-circuits before mod(10, 0) => false
+}
+
+.check-valid {
+  .safe-divides(5; 10); // true
+}

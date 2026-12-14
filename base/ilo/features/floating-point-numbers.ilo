@@ -1,0 +1,10 @@
+^26.5
+circleArea radius:n >n;
+  *3.141592653589793 *radius radius
+
+main >b;
+  area = circleArea 2.5;
+  infVal = /1.0 0.0;
+  nanVal = /0.0 0.0;
+  -- IEEE-754: area ~= 19.634954084936208, infVal == Infinity, nanVal != nanVal
+  && >area 19.63 != nanVal nanVal

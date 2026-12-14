@@ -1,0 +1,19 @@
+$ include "seed7_05.s7i";
+
+const proc: swapValues (inout integer: left, inout integer: right) is func
+  local
+    var integer: saved is 0;
+  begin
+    saved := left;
+    left := right;
+    right := saved;
+  end func;
+
+const proc: main is func
+  local
+    var integer: alpha is 10;
+    var integer: beta is 25;
+  begin
+    swapValues(alpha, beta);
+    writeln(alpha <& ", " <& beta);
+  end func;

@@ -1,0 +1,6 @@
+_global apply_twice << _proc(fn, value)
+  >> fn(fn(value))
+_endproc
+$
+write(apply_twice(_proc(x) >> x + 3 _endproc, 4))
+$

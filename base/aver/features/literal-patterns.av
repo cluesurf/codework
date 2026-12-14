@@ -1,0 +1,18 @@
+module LiteralPatterns
+    intent = "Matches integer status code literals directly in pattern arms."
+    exposes [httpLabel]
+    effects []
+
+fn httpLabel(code: Int) -> String
+    ? "Maps common HTTP status codes directly via literal patterns."
+    match code
+        200 -> "ok"
+        404 -> "not found"
+        500 -> "server error"
+        _ -> "other"
+
+verify httpLabel
+    httpLabel(200) => "ok"
+    httpLabel(404) => "not found"
+    httpLabel(500) => "server error"
+    httpLabel(418) => "other"

@@ -1,0 +1,17 @@
+// Export proofs to Lean 4 or Dafny via `aver proof max_nat.av`
+// Compile runnable code with proof blocks erased via `aver compile max_nat.av`
+module ProofExtraction
+    intent = "Pairs maxNat with a universal law exported to Lean and stripped at runtime."
+    exposes [maxNat]
+    effects []
+
+fn maxNat(a: Int, b: Int) -> Int
+    ? "Returns the larger of two non-negative integers."
+    match a >= b
+        true -> a
+        false -> b
+
+verify maxNat law maxGeLeft
+    given a: Int = 0..5
+    given b: Int = 0..5
+    maxNat(a, b) >= a => true

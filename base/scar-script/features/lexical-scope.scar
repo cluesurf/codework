@@ -1,0 +1,12 @@
+val base = 10
+
+func addBase(x: int) int {
+  return x + base
+}
+
+func caller() int {
+  val base = 100
+  return addBase(5)
+}
+
+print(caller())

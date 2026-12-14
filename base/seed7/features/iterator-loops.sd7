@@ -1,0 +1,13 @@
+$ include "seed7_05.s7i";
+
+const proc: main is func
+  local
+    const array string: words is [] ("ant", "bear", "cat");
+    var string: word is "";
+    var integer: total is 0;
+  begin
+    for word range words do
+      total +:= length(word);
+    end for;
+    writeln(total);
+  end func;

@@ -1,0 +1,12 @@
+HOME
+SETHEADING 0
+MAKE "vertices []
+
+REPEAT 4 [
+  FORWARD 10
+  RIGHT 90
+  MAKE "vertices LPUT POS :vertices
+]
+
+PRINT :vertices
+PRINT HEADING

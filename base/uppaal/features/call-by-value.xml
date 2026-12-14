@@ -1,0 +1,10 @@
+int addTenLocally(int amount) {
+  amount = amount + 10;
+  return amount;
+}
+
+int runCheck() {
+  int price = 50;
+  int updated = addTenLocally(price); // updated == 60, price remains 50
+  return updated + price;
+}

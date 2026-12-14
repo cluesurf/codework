@@ -1,0 +1,23 @@
+use <prelude.kav>
+
+newtype Circle = int
+
+pub datatype AnyShape {
+    | [t: utype] AnyShape(t, fn(t) -> int) : AnyShape
+}
+
+fn circle_area(c: Circle) -> int {
+    val Circle(r) = c
+    314 * r * r / 100
+}
+
+pub fn inspect_shape[t: utype](shape: t, area_of: fn(t) -> int) -> int {
+    area_of(shape)
+}
+
+pub fn open_and_inspect() -> int {
+    val boxed = AnyShape(Circle(3), circle_area)
+    case boxed of {
+    | AnyShape(shape, area_of) => inspect_shape(shape, area_of)
+    }
+}

@@ -1,0 +1,14 @@
+inductive Option [T] =
+  | None
+  | Some (value:T);
+
+def findCity (code:String) : Option String :=
+  if code = "BKY" then Some "Berkeley" else None;
+
+def resolveCity (code:String) : String :=
+  match findCity code with
+  | Some city -> city
+  | None -> "unknown";
+
+def main (_:Int) : (String, String) :=
+  (resolveCity "BKY", resolveCity "ZZZ")

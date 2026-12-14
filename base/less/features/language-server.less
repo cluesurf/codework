@@ -1,0 +1,11 @@
+// Hover and go-to-definition resolve .greet(@name) via Less LSP
+@greeting-color: #27272a;
+
+.greet(@name) {
+  color: @greeting-color;
+  content: "Hello, @{name}!";
+}
+
+.hero-greeting::before {
+  .greet("Ada");
+}

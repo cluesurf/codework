@@ -1,0 +1,10 @@
+module CallByValue
+
+addTenLocally(amount Int) Int =
+    let updated = amount + 10
+    updated
+
+price = 50
+newPrice = addTenLocally price
+-- Returns (60, 50): caller's price remains unchanged
+outcome = (newPrice, price)

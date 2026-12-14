@@ -1,0 +1,7 @@
+// Required entry point compiled into the root Simplicity combinator
+fn main() {
+    let status: [u8; 5] = [0x72, 0x65, 0x61, 0x64, 0x79]; // "ready"
+    let [first, _, _, _, last]: [u8; 5] = status;
+    assert!(jet::eq_8(first, 0x72));
+    assert!(jet::eq_8(last, 0x79));
+}

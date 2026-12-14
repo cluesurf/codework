@@ -1,0 +1,12 @@
+$ include "seed7_05.s7i";
+
+const proc: main is func
+  local
+    var hash [string] integer: scores is (hash [string] integer).value;
+  begin
+    scores @:= ["ada"] 95;
+    scores @:= ["lin"] 88;
+    scores @:= ["sam"] 91;
+    scores @:= ["lin"] 92;
+    writeln(scores["lin"]);
+  end func;

@@ -1,0 +1,16 @@
+// Gravity enforces memory safety in its register VM without raw pointers;
+// reading a slice before mutating the list keeps bounds and lifetimes valid.
+func sumSlice(values, start, stop) {
+    var total = 0
+    for (var i in start..<stop) {
+        total += values[i]
+    }
+    return total
+}
+
+func main() {
+    var numbers = [10, 20, 30, 40]
+    var sliceSum = sumSlice(numbers, 1, 3)
+    numbers.push(50)
+    System.print("sliceSum=\(sliceSum) len=\(numbers.count)")
+}

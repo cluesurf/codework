@@ -1,0 +1,11 @@
+typedef int[-128, 127] Int8;
+typedef int[0, 65535] UInt16;
+typedef int[-32768, 32767] Int16;
+
+Int8 small = 127;
+UInt16 port = 65535;
+Int16 counter = 10000;
+
+int checkedBounds() {
+  return small + counter;
+}

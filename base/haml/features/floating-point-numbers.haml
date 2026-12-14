@@ -1,0 +1,8 @@
+- circle_area = ->(r) { 3.141592653589793 * r * r }
+- area = circle_area.call(2.5)
+- overflow = 1.0 / 0.0
+- indeterminate = 0.0 / 0.0
+%ul
+  %li= area
+  %li= overflow
+  %li= indeterminate != indeterminate

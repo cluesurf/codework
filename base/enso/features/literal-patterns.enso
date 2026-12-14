@@ -1,0 +1,6 @@
+http_label code =
+    case code of
+        200 -> "ok"
+        404 -> "not found"
+        500 -> "server error"
+        _ -> "other"

@@ -1,0 +1,8 @@
+const int nums[3] = {10, 20, 30};
+
+int readAt(int index) {
+  return nums[index];
+}
+
+int valid = readAt(2); // 30
+// readAt(5) halts UPPAAL verification with an out-of-bounds error.

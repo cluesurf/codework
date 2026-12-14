@@ -1,0 +1,13 @@
+const int SIGN_NEG = -1;
+const int SIGN_ZERO = 0;
+const int SIGN_POS = 1;
+
+void record_sign(int n, int &log[4], int &len) {
+  if (n > 0) {
+    log[len++] = SIGN_POS;
+  } else if (n == 0) {
+    log[len++] = SIGN_ZERO;
+  } else {
+    log[len++] = SIGN_NEG;
+  }
+}

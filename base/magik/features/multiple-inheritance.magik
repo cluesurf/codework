@@ -1,0 +1,15 @@
+def_slotted_exemplar(:printable, {})
+$
+_method printable.print_label() >> "label" _endmethod
+$
+def_slotted_exemplar(:serializable, {})
+$
+_method serializable.to_bytes() >> {1, 2} _endmethod
+$
+def_slotted_exemplar(:document, {}, {:printable, :serializable})
+$
+_block
+  _local doc << document.new()
+  write(doc.print_label(), " ", doc.to_bytes())
+_endblock
+$

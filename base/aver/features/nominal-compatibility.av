@@ -1,0 +1,17 @@
+module NominalCompatibility
+    intent = "Separates Account and Customer nominally despite identical fields."
+    exposes [Account, Customer, closeAccount]
+    effects []
+
+record Account
+    id: Int
+
+record Customer
+    id: Int
+
+fn closeAccount(account: Account) -> Int
+    ? "Accepts only Account; passing Customer(id = 1) is a type error."
+    account.id
+
+verify closeAccount
+    closeAccount(Account(id = 1)) => 1

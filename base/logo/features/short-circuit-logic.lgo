@@ -1,0 +1,15 @@
+MAKE "probeCount 0
+
+TO PROBESIDEEFFECT
+  MAKE "probeCount :probeCount + 1
+  OUTPUT "TRUE
+END
+
+TO SAFEDIVIDES :divisor :dividend
+  IF :divisor = 0 [OUTPUT "FALSE]
+  OUTPUT (REMAINDER :dividend :divisor) = 0
+END
+
+PRINT SAFEDIVIDES 0 10
+PRINT IFELSE "TRUE ["TRUE] [PROBESIDEEFFECT]
+PRINT :probeCount

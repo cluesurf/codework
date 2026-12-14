@@ -1,0 +1,11 @@
+^26.5
+addOne x:n >n; +x 1
+square x:n >n; *x x
+
+applyAll value:n >n;
+  ops = [addOne, square];
+  fold ops value \acc fn -> fn acc
+
+main >n;
+  -- Transforms 3 -> 4 -> 16
+  applyAll 3

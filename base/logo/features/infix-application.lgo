@@ -1,0 +1,10 @@
+TO DIVIDES :a :b
+  OUTPUT (REMAINDER :b :a) = 0
+END
+
+TO INFIX :left :op :right
+  OUTPUT RUN (LIST :op :left :right)
+END
+
+PRINT INFIX 3 "DIVIDES 12
+PRINT (REMAINDER 12 3) = 0

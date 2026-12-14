@@ -1,0 +1,31 @@
+use <prelude.kav>
+use <list.kav> as list
+use <fmt.kav> as fmt
+
+pub datatype Renderable {
+    | [a: utype] Pack(a, fn(a) -> cstr) : Renderable
+}
+
+newtype TextNode = cstr
+newtype NumberNode = int
+
+fn render_text(node: TextNode) -> cstr {
+    val TextNode(s) = node
+    s
+}
+
+fn render_num(node: NumberNode) -> cstr {
+    val NumberNode(n) = node
+    fmt::int(n)
+}
+
+pub fn render(item: Renderable) -> cstr {
+    case item of {
+    | Pack(value, show) => show(value)
+    }
+}
+
+pub fn render_all() -> List[cstr, 2] {
+    val items = Cons(Pack(TextNode("hi"), render_text), Cons(Pack(NumberNode(9), render_num), Nil))
+    list::map(items, render)
+}

@@ -1,0 +1,18 @@
+Plugin Sys::Stdio
+
+Plugswitch
+Plugcase OS:WIN32
+    PlatformSep : Const Char* = "\\";
+Plugcase OS:UNIX
+    PlatformSep : Const Char* = "/";
+Plugdefault
+    PlatformSep : Const Char* = "/";
+Plugend
+
+I32
+main
+()
+{
+    cout.expect("%s\n").write(PlatformSep);
+    Return 0;
+}

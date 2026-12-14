@@ -1,0 +1,15 @@
+module BooleanValues
+    intent = "Evaluates strict Bool values using Bool.and, Bool.or, and Bool.not."
+    exposes [checkFlags]
+    effects []
+
+fn checkFlags() -> Tuple<Bool, Bool>
+    ? "Integers like 1 are rejected where Bool is required."
+    isReady: Bool = true
+    hasError: Bool = false
+    ok = Bool.and(isReady, Bool.not(hasError))
+    bad = Bool.or(Bool.not(isReady), hasError)
+    (ok, bad)
+
+verify checkFlags
+    checkFlags() => (true, false)

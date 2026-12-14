@@ -1,0 +1,10 @@
+module ShortCircuit
+
+safeDivides(divisor Int)(dividend Int) Bool =
+    divisor != 0 && (dividend % divisor == 0)
+
+probeSideEffect(count Int) Bool =
+    count + 1 > 0
+
+-- Left operand determines both outcomes, preventing division by zero and skipping probe
+checks = (safeDivides 0 10, true || probeSideEffect 0)

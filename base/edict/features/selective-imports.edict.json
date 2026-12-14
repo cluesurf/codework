@@ -1,0 +1,21 @@
+{
+  "kind": "module",
+  "id": "mod-selective",
+  "name": "selective_imports",
+  "imports": [
+    { "kind": "import", "id": "imp-stats", "module": "stats", "names": ["min", "max"] }
+  ],
+  "definitions": [
+    {
+      "kind": "fn", "id": "fn-lowest", "name": "lowest", "effects": ["pure"], "params": [],
+      "returnType": { "kind": "basic", "name": "Int" },
+      "body": [
+        {
+          "kind": "call", "id": "c-min",
+          "fn": { "kind": "ident", "id": "id-min", "name": "min" },
+          "args": [{ "kind": "literal", "id": "l-3", "value": 3 }, { "kind": "literal", "id": "l-7", "value": 7 }]
+        }
+      ]
+    }
+  ]
+}

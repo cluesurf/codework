@@ -1,0 +1,22 @@
+{
+  "kind": "fn",
+  "id": "fn-block-scope",
+  "name": "block_scope",
+  "params": [],
+  "effects": ["pure"],
+  "returnType": { "kind": "tuple", "elements": [{ "kind": "basic", "name": "Int" }, { "kind": "basic", "name": "Int" }] },
+  "body": [
+    { "kind": "let", "id": "l-outer", "name": "total", "value": { "kind": "literal", "id": "n-10", "value": 10 } },
+    {
+      "kind": "let", "id": "l-inner-val", "name": "inner_total",
+      "value": {
+        "kind": "block", "id": "blk-1",
+        "body": [
+          { "kind": "let", "id": "l-inner", "name": "total", "value": { "kind": "literal", "id": "n-25", "value": 25 } },
+          { "kind": "ident", "id": "id-t-in", "name": "total" }
+        ]
+      }
+    },
+    { "kind": "tuple_expr", "id": "tup-res", "elements": [{ "kind": "ident", "id": "id-iv", "name": "inner_total" }, { "kind": "ident", "id": "id-t-out", "name": "total" }] }
+  ]
+}

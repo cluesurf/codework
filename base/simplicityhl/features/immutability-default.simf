@@ -1,0 +1,10 @@
+fn main() {
+    let base: u32 = 10;
+    let (_, next): (bool, u32) = jet::add_32(base, 5);
+    // Pure functional stepping replaces mutable variables
+    let counter: u32 = 0;
+    let (_, counter): (bool, u32) = jet::add_32(counter, 1);
+    let (_, counter): (bool, u32) = jet::add_32(counter, 1);
+    assert!(jet::eq_32(next, 15));
+    assert!(jet::eq_32(counter, 2));
+}

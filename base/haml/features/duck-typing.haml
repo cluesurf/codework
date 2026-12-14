@@ -1,0 +1,12 @@
+:ruby
+  class Dog
+    def speak = "woof"
+  end
+  class Robot
+    def speak = "beep"
+  end
+  def announce(speaker)
+    speaker.speak
+  end
+%p= announce(Dog.new)
+%p= announce(Robot.new)

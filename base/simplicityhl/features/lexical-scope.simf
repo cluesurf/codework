@@ -1,0 +1,15 @@
+mod param {
+    const BASE: u32 = 10;
+}
+
+fn add_base(x: u32) -> u32 {
+    let (_, sum): (bool, u32) = jet::add_32(x, param::BASE);
+    sum
+}
+
+fn main() {
+    let base: u32 = 100;
+    let result: u32 = add_base(5);
+    assert!(jet::eq_32(base, 100));
+    assert!(jet::eq_32(result, 15));
+}

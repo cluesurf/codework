@@ -1,0 +1,7 @@
+import { min, max } from "stats"
+
+val lowest = min(3, 7)
+val highest = max(3, 7)
+// Compile-time error: `abs` was not imported from `stats`.
+// val invalid = abs(-3)
+print("{lowest}, {highest}")

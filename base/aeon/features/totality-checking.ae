@@ -1,0 +1,7 @@
+@total
+def length [A] (xs:List A) : Int decreasing_by [xs] :=
+  match xs with
+  | [] -> 0
+  | _ :: tail -> 1 + length tail;
+
+def main (_:Int) : Int := length [1, 2, 3]

@@ -1,0 +1,6 @@
+export const untrusted = '<script>alert(1)</script>'
+export const rawHref = 'javascript:alert(1)'
+export const safeHref = /^https?:/i.test(rawHref) ? rawHref : '#blocked'
+
+<p>{untrusted}</p>
+<a href={safeHref}>Visit link</a>

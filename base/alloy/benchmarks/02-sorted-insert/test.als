@@ -2,14 +2,18 @@ module test
 
 open code
 
+one sig Case {
+  before: seq Int,
+  after: seq Int,
+  key: Int
+}
+
 assert insertPreservesSorted {
-  all s, r: seq Int, key: Int |
-    sortedInsert[s, key, r] implies isSorted[r]
+  sortedInsert[Case.before, Case.key, Case.after] implies isSorted[Case.after]
 }
 
 assert insertPreservesMembership {
-  all s, r: seq Int, key: Int |
-    sortedInsert[s, key, r] implies preservesMembership[s, key, r]
+  sortedInsert[Case.before, Case.key, Case.after] implies preservesMembership[Case.before, Case.key, Case.after]
 }
 
 check insertPreservesSorted for 4 Int, 4 seq

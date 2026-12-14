@@ -1,0 +1,10 @@
+func circleArea(radius) {
+    return 3.141592653589793 * radius * radius
+}
+
+func main() {
+    var area = circleArea(2.5)
+    var inf = 1.0 / 0.0
+    var nan = 0.0 / 0.0
+    System.print("area=\(area) inf=\(inf) nanSelfNeq=\(nan != nan)")
+}

@@ -1,0 +1,7 @@
+^26.5
+-- Doubles the input integer using prefix multiplication
+doubleValue n:n >n;
+  *n 2 -- multiply n by 2 and return directly
+
+main >n;
+  doubleValue 21

@@ -1,0 +1,16 @@
+^26.5
+parsePort raw:t >R n t;
+  p = int! raw;
+  && >=p 1 <=p 65535 Ok p;
+  Err "port out of range"
+
+checkPrivileged port:n >R n t;
+  <port 1024 Err "privileged port";
+  Ok port
+
+loadPort raw:t >R n t;
+  port = parsePort! raw;
+  checkPrivileged! port
+
+main >R n t;
+  loadPort "8080"

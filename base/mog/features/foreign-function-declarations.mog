@@ -1,0 +1,10 @@
+// Declared in libc.mogdecl and linked via the C ABI.
+capability libc {
+  fn abs(value: i32) -> i32;
+}
+
+requires libc;
+
+pub fn check_abs() -> [i32] {
+  return [libc.abs(-42), libc.abs(17)];
+}

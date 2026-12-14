@@ -1,0 +1,9 @@
+module GenericFirst
+
+firstOrDefault(items List[T])(fallback T) T =
+    match items with
+    | [] -> fallback
+    | head :: _ -> head
+
+firstNum = firstOrDefault [10, 20] 0
+firstStr = firstOrDefault [] "none"

@@ -1,0 +1,7 @@
+@primes: 2, 3, 5, 7, 11;
+
+.prime-stats {
+  --count: length(@primes);                   // 5
+  --first: extract(@primes, 1);               // 2
+  --last:  extract(@primes, length(@primes)); // 11
+}

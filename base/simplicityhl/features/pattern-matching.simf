@@ -1,0 +1,20 @@
+fn classify_score(score: u32) -> u8 {
+    // 3 = perfect, 2 = strong, 1 = passing, 0 = retry
+    match jet::eq_32(score, 100) {
+        true => 3,
+        false => match jet::le_32(80, score) {
+            true => 2,
+            false => match jet::le_32(60, score) {
+                true => 1,
+                false => 0,
+            },
+        },
+    }
+}
+
+fn main() {
+    assert!(jet::eq_8(classify_score(100), 3));
+    assert!(jet::eq_8(classify_score(88), 2));
+    assert!(jet::eq_8(classify_score(65), 1));
+    assert!(jet::eq_8(classify_score(42), 0));
+}

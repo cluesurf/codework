@@ -1,0 +1,9 @@
+^26.5
+-- Local bindings deduce list, element, and accumulator types from initializers
+sumDoubled >n;
+  nums = [1, 2, 3];
+  doubled = map nums \x -> *x 2;
+  fold doubled 0 \acc x -> +acc x
+
+main >n;
+  sumDoubled

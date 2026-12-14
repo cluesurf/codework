@@ -1,0 +1,9 @@
+export const isReady = true
+export const hasError = false
+export const canProceed = isReady && !hasError
+export const blocked = !isReady || hasError
+export const intIsBool = typeof 1 === 'boolean'
+
+- Proceed: `{String(canProceed)}`
+- Blocked: `{String(blocked)}`
+- Strict boolean: `{String(intIsBool)}`

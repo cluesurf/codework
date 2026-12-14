@@ -1,0 +1,15 @@
+.record-sign(@n) {
+  & when (@n > 0) {
+    --sign: "pos";
+  }
+  & when (@n = 0) {
+    --sign: "zero";
+  }
+  & when (@n < 0) {
+    --sign: "neg";
+  }
+}
+
+.delta-positive { .record-sign(4); }
+.delta-zero     { .record-sign(0); }
+.delta-negative { .record-sign(-2); }

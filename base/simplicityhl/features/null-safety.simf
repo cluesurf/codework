@@ -1,0 +1,19 @@
+fn find_city(code: u32) -> Option<u32> {
+    // 0x424b59 = "BKY", 0x01 = Berkeley code
+    match jet::eq_32(code, 0x424b59) {
+        true => Some(0x01),
+        false => None,
+    }
+}
+
+fn resolve_city(code: u32) -> u32 {
+    match find_city(code) {
+        Some(city: u32) => city,
+        None => 0x00,
+    }
+}
+
+fn main() {
+    assert!(jet::eq_32(resolve_city(0x424b59), 0x01));
+    assert!(jet::eq_32(resolve_city(0x5a5a5a), 0x00));
+}

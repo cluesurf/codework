@@ -1,0 +1,7 @@
+fn inspect_widths() -> [int] {
+  small: i8 = 127;
+  port: u16 = 65535;
+  counter: i64 = 1_000_000_000_000;
+  // Fixed platform-independent byte widths: 1, 2, 8.
+  return [sizeof(small), sizeof(port), sizeof(counter)];
+}

@@ -1,0 +1,12 @@
+module PureFunctions
+    intent = "Enforces referential transparency through an empty module effect set."
+    exposes [squareSum]
+    effects []
+
+fn squareSum(a: Int, b: Int) -> Int
+    ? "Pure computation; calling Console.print here is rejected at compile time."
+    a * a + b * b
+
+verify squareSum
+    squareSum(3, 4) => 25
+    squareSum(0, 5) => 25

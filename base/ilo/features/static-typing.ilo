@@ -1,0 +1,8 @@
+^26.5
+-- Explicit numeric parameter and return types checked ahead of execution
+lineTotal unitPrice:n quantity:n >n;
+  *unitPrice quantity
+
+main >n;
+  -- lineTotal "15" 3 is rejected statically before execution
+  lineTotal 15 3

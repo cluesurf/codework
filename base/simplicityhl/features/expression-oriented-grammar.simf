@@ -1,0 +1,14 @@
+fn parity_tag(n: u32) -> u32 {
+    let is_even: bool = jet::eq_32(jet::modulo_32(n, 2), 0);
+    // ASCII "even" = 0x6576656e, "odd\0" = 0x6f646400
+    let label: u32 = match is_even {
+        true => 0x6576656e,
+        false => 0x6f646400,
+    };
+    label
+}
+
+fn main() {
+    assert!(jet::eq_32(parity_tag(8), 0x6576656e));
+    assert!(jet::eq_32(parity_tag(9), 0x6f646400));
+}

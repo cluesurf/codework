@@ -1,0 +1,11 @@
+pub fn clamp(value: int, low: int, high: int) -> int {
+    if value < low then {
+        low
+    } else {
+        if value > high then {
+            high
+        } else {
+            value
+        }
+    }
+}

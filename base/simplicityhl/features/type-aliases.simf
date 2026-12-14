@@ -1,0 +1,12 @@
+type Point2D = (u32, u32);
+
+fn manhattan(p: Point2D) -> u32 {
+    let (x, y): (u32, u32) = p;
+    let (_, dist): (bool, u32) = jet::add_32(x, y);
+    dist
+}
+
+fn main() {
+    let plain: (u32, u32) = (3, 4);
+    assert!(jet::eq_32(manhattan(plain), 7));
+}

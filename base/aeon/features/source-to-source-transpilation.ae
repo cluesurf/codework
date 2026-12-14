@@ -1,0 +1,6 @@
+# Transpile to readable Python: aeon --export-python greet.ae
+def greet (name:String) : String :=
+  "Hello, " ++ name ++ "!";
+
+def main (_:Int) : String :=
+  greet "Ada"

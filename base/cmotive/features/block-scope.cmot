@@ -1,0 +1,15 @@
+Plugin Sys::Stdio
+
+I32
+main
+()
+{
+    total : I32 = 10;
+    innerTotal : I32 = 0;
+    {
+        total : I32 = 25;
+        innerTotal = total;
+    }
+    cout.expect("%d %d\n").write(innerTotal, total);
+    Return 0;
+}

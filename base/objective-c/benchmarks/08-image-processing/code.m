@@ -1,8 +1,19 @@
 #import <Foundation/Foundation.h>
 #include <math.h>
+#include <pthread.h>
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
+
+#if defined(__has_feature) && __has_feature(objc_arc)
+#define OBJC_ARC_ENABLED 1
+#define OBJC_POOL_BEGIN @autoreleasepool {
+#define OBJC_POOL_END }
+#else
+#define OBJC_ARC_ENABLED 0
+#define OBJC_POOL_BEGIN { NSAutoreleasePool *_objc_pool = [[NSAutoreleasePool alloc] init];
+#define OBJC_POOL_END [_objc_pool drain]; }
+#endif
 
 typedef struct {
     size_t width;
@@ -74,6 +85,154 @@ typedef struct {
     double localMax;
 } RowRange;
 
+typedef struct {
+    size_t inW;
+    size_t inH;
+    size_t outW;
+    size_t outH;
+    const double *gray;
+    double *resized;
+    double *blurred;
+    double *edges;
+    RowRange *ranges;
+} ImagePipelineCtx;
+
+static void runResizeRange(const ImagePipelineCtx *ctx, size_t idx) {
+    size_t inW = ctx->inW;
+    size_t inH = ctx->inH;
+    size_t outW = ctx->outW;
+    size_t outH = ctx->outH;
+    const double *gray = ctx->gray;
+    double *resized = ctx->resized;
+    size_t yStart = ctx->ranges[idx].yStart;
+    size_t yEnd = ctx->ranges[idx].yEnd;
+    for (size_t dy = yStart; dy < yEnd; dy++) {
+        double sy = outH > 1 ? ((double)dy * (double)(inH - 1)) / (double)(outH - 1) : 0.0;
+        size_t y0 = (size_t)floor(sy);
+        size_t y1 = y0 + 1 < inH ? y0 + 1 : inH - 1;
+        double fy = sy - (double)y0;
+        double *rowOut = resized + dy * outW;
+        for (size_t dx = 0; dx < outW; dx++) {
+            double sx = outW > 1 ? ((double)dx * (double)(inW - 1)) / (double)(outW - 1) : 0.0;
+            size_t x0 = (size_t)floor(sx);
+            size_t x1 = x0 + 1 < inW ? x0 + 1 : inW - 1;
+            double fx = sx - (double)x0;
+            double v00 = gray[y0 * inW + x0];
+            double v10 = gray[y0 * inW + x1];
+            double v01 = gray[y1 * inW + x0];
+            double v11 = gray[y1 * inW + x1];
+            rowOut[dx] = (1.0 - fx) * (1.0 - fy) * v00
+                + fx * (1.0 - fy) * v10
+                + (1.0 - fx) * fy * v01
+                + fx * fy * v11;
+        }
+    }
+}
+
+static void runBlurRange(const ImagePipelineCtx *ctx, size_t idx) {
+    static const double weights[5] = {1.0, 4.0, 6.0, 4.0, 1.0};
+    size_t outW = ctx->outW;
+    size_t outH = ctx->outH;
+    const double *resized = ctx->resized;
+    double *blurred = ctx->blurred;
+    long long maxX = (long long)outW - 1;
+    long long maxY = (long long)outH - 1;
+    size_t yStart = ctx->ranges[idx].yStart;
+    size_t yEnd = ctx->ranges[idx].yEnd;
+    for (size_t y = yStart; y < yEnd; y++) {
+        double *rowOut = blurred + y * outW;
+        for (size_t x = 0; x < outW; x++) {
+            double acc = 0.0;
+            for (long long ky = -2; ky <= 2; ky++) {
+                size_t sy = clampSize((long long)y + ky, 0, maxY);
+                double wy = weights[ky + 2];
+                const double *srcRow = resized + sy * outW;
+                for (long long kx = -2; kx <= 2; kx++) {
+                    size_t sx = clampSize((long long)x + kx, 0, maxX);
+                    acc += srcRow[sx] * wy * weights[kx + 2];
+                }
+            }
+            rowOut[x] = acc / 256.0;
+        }
+    }
+}
+
+static void runSobelRange(const ImagePipelineCtx *ctx, size_t idx) {
+    size_t outW = ctx->outW;
+    size_t outH = ctx->outH;
+    const double *blurred = ctx->blurred;
+    double *edges = ctx->edges;
+    long long maxX = (long long)outW - 1;
+    long long maxY = (long long)outH - 1;
+    size_t yStart = ctx->ranges[idx].yStart;
+    size_t yEnd = ctx->ranges[idx].yEnd;
+    double localMin = INFINITY;
+    double localMax = -INFINITY;
+    for (size_t y = yStart; y < yEnd; y++) {
+        size_t ym1 = clampSize((long long)y - 1, 0, maxY) * outW;
+        size_t y0 = y * outW;
+        size_t yp1 = clampSize((long long)y + 1, 0, maxY) * outW;
+        double *rowOut = edges + y0;
+        for (size_t x = 0; x < outW; x++) {
+            size_t xm1 = clampSize((long long)x - 1, 0, maxX);
+            size_t xp1 = clampSize((long long)x + 1, 0, maxX);
+            double gx = -blurred[ym1 + xm1] + blurred[ym1 + xp1]
+                - 2.0 * blurred[y0 + xm1] + 2.0 * blurred[y0 + xp1]
+                - blurred[yp1 + xm1] + blurred[yp1 + xp1];
+            double gy = -blurred[ym1 + xm1] - 2.0 * blurred[ym1 + x] - blurred[ym1 + xp1]
+                + blurred[yp1 + xm1] + 2.0 * blurred[yp1 + x] + blurred[yp1 + xp1];
+            double mag = hypot(gx, gy);
+            rowOut[x] = mag;
+            if (mag < localMin) localMin = mag;
+            if (mag > localMax) localMax = mag;
+        }
+    }
+    ctx->ranges[idx].localMin = localMin;
+    ctx->ranges[idx].localMax = localMax;
+}
+
+#if !(defined(__APPLE__) && OBJC_ARC_ENABLED)
+typedef void (*RangeStageFn)(const ImagePipelineCtx *, size_t);
+
+typedef struct {
+    const ImagePipelineCtx *ctx;
+    size_t idx;
+    RangeStageFn fn;
+} StageTaskArg;
+
+static void *stageWorkerMain(void *arg) {
+    StageTaskArg *task = (StageTaskArg *)arg;
+    task->fn(task->ctx, task->idx);
+    return NULL;
+}
+
+static void runParallelStage(const ImagePipelineCtx *ctx, size_t activeTasks, RangeStageFn fn) {
+    if (activeTasks <= 1) {
+        fn(ctx, 0);
+        return;
+    }
+    pthread_t *threads = (pthread_t *)calloc(activeTasks, sizeof(pthread_t));
+    StageTaskArg *args = (StageTaskArg *)calloc(activeTasks, sizeof(StageTaskArg));
+    size_t spawned = 0;
+    for (size_t i = 1; i < activeTasks; i++) {
+        args[i].ctx = ctx;
+        args[i].idx = i;
+        args[i].fn = fn;
+        if (pthread_create(&threads[spawned], NULL, stageWorkerMain, &args[i]) == 0) {
+            spawned++;
+        } else {
+            fn(ctx, i);
+        }
+    }
+    fn(ctx, 0);
+    for (size_t i = 0; i < spawned; i++) {
+        pthread_join(threads[i], NULL);
+    }
+    free(args);
+    free(threads);
+}
+#endif
+
 static ProcessedImage processImage(const uint8_t *raw, size_t rawLen, size_t outW, size_t outH, size_t workers) {
     ProcessedImage result = {outW, outH, NULL, 0, 0, 0.0, 0, NO};
 
@@ -138,97 +297,34 @@ static ProcessedImage processImage(const uint8_t *raw, size_t rawLen, size_t out
         activeTasks++;
     }
 
-    dispatch_queue_t queue = dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0);
+    ImagePipelineCtx ctx;
+    ctx.inW = inW;
+    ctx.inH = inH;
+    ctx.outW = outW;
+    ctx.outH = outH;
+    ctx.gray = gray;
+    ctx.resized = resized;
+    ctx.blurred = blurred;
+    ctx.edges = edges;
+    ctx.ranges = ranges;
 
-    void (^runResize)(size_t) = ^(size_t idx) {
-        size_t yStart = ranges[idx].yStart;
-        size_t yEnd = ranges[idx].yEnd;
-        for (size_t dy = yStart; dy < yEnd; dy++) {
-            double sy = outH > 1 ? ((double)dy * (double)(inH - 1)) / (double)(outH - 1) : 0.0;
-            size_t y0 = (size_t)floor(sy);
-            size_t y1 = y0 + 1 < inH ? y0 + 1 : inH - 1;
-            double fy = sy - (double)y0;
-            double *rowOut = resized + dy * outW;
-            for (size_t dx = 0; dx < outW; dx++) {
-                double sx = outW > 1 ? ((double)dx * (double)(inW - 1)) / (double)(outW - 1) : 0.0;
-                size_t x0 = (size_t)floor(sx);
-                size_t x1 = x0 + 1 < inW ? x0 + 1 : inW - 1;
-                double fx = sx - (double)x0;
-                double v00 = gray[y0 * inW + x0];
-                double v10 = gray[y0 * inW + x1];
-                double v01 = gray[y1 * inW + x0];
-                double v11 = gray[y1 * inW + x1];
-                rowOut[dx] = (1.0 - fx) * (1.0 - fy) * v00
-                    + fx * (1.0 - fy) * v10
-                    + (1.0 - fx) * fy * v01
-                    + fx * fy * v11;
-            }
-        }
-    };
-
-    void (^runBlur)(size_t) = ^(size_t idx) {
-        static const double weights[5] = {1.0, 4.0, 6.0, 4.0, 1.0};
-        long long maxX = (long long)outW - 1;
-        long long maxY = (long long)outH - 1;
-        size_t yStart = ranges[idx].yStart;
-        size_t yEnd = ranges[idx].yEnd;
-        for (size_t y = yStart; y < yEnd; y++) {
-            double *rowOut = blurred + y * outW;
-            for (size_t x = 0; x < outW; x++) {
-                double acc = 0.0;
-                for (long long ky = -2; ky <= 2; ky++) {
-                    size_t sy = clampSize((long long)y + ky, 0, maxY);
-                    double wy = weights[ky + 2];
-                    const double *srcRow = resized + sy * outW;
-                    for (long long kx = -2; kx <= 2; kx++) {
-                        size_t sx = clampSize((long long)x + kx, 0, maxX);
-                        acc += srcRow[sx] * wy * weights[kx + 2];
-                    }
-                }
-                rowOut[x] = acc / 256.0;
-            }
-        }
-    };
-
-    void (^runSobel)(size_t) = ^(size_t idx) {
-        long long maxX = (long long)outW - 1;
-        long long maxY = (long long)outH - 1;
-        size_t yStart = ranges[idx].yStart;
-        size_t yEnd = ranges[idx].yEnd;
-        double localMin = INFINITY;
-        double localMax = -INFINITY;
-        for (size_t y = yStart; y < yEnd; y++) {
-            size_t ym1 = clampSize((long long)y - 1, 0, maxY) * outW;
-            size_t y0 = y * outW;
-            size_t yp1 = clampSize((long long)y + 1, 0, maxY) * outW;
-            double *rowOut = edges + y0;
-            for (size_t x = 0; x < outW; x++) {
-                size_t xm1 = clampSize((long long)x - 1, 0, maxX);
-                size_t xp1 = clampSize((long long)x + 1, 0, maxX);
-                double gx = -blurred[ym1 + xm1] + blurred[ym1 + xp1]
-                    - 2.0 * blurred[y0 + xm1] + 2.0 * blurred[y0 + xp1]
-                    - blurred[yp1 + xm1] + blurred[yp1 + xp1];
-                double gy = -blurred[ym1 + xm1] - 2.0 * blurred[ym1 + x] - blurred[ym1 + xp1]
-                    + blurred[yp1 + xm1] + 2.0 * blurred[yp1 + x] + blurred[yp1 + xp1];
-                double mag = hypot(gx, gy);
-                rowOut[x] = mag;
-                if (mag < localMin) localMin = mag;
-                if (mag > localMax) localMax = mag;
-            }
-        }
-        ranges[idx].localMin = localMin;
-        ranges[idx].localMax = localMax;
-    };
-
+#if defined(__APPLE__) && OBJC_ARC_ENABLED
     if (activeTasks <= 1) {
-        runResize(0);
-        runBlur(0);
-        runSobel(0);
+        runResizeRange(&ctx, 0);
+        runBlurRange(&ctx, 0);
+        runSobelRange(&ctx, 0);
     } else {
-        dispatch_apply(activeTasks, queue, runResize);
-        dispatch_apply(activeTasks, queue, runBlur);
-        dispatch_apply(activeTasks, queue, runSobel);
+        dispatch_queue_t queue = dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0);
+        const ImagePipelineCtx *ctxPtr = &ctx;
+        dispatch_apply(activeTasks, queue, ^(size_t idx) { runResizeRange(ctxPtr, idx); });
+        dispatch_apply(activeTasks, queue, ^(size_t idx) { runBlurRange(ctxPtr, idx); });
+        dispatch_apply(activeTasks, queue, ^(size_t idx) { runSobelRange(ctxPtr, idx); });
     }
+#else
+    runParallelStage(&ctx, activeTasks, runResizeRange);
+    runParallelStage(&ctx, activeTasks, runBlurRange);
+    runParallelStage(&ctx, activeTasks, runSobelRange);
+#endif
 
     double minV = INFINITY;
     double maxV = -INFINITY;

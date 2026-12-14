@@ -1,0 +1,13 @@
+^26.5
+-- Optional text type O t forces explicit presence handling
+findCity code:t >O t;
+  == code "BKY" Some "Berkeley";
+  None
+
+resolveCity code:t >t;
+  ?findCity code
+    Some name -> name
+    None -> "unknown"
+
+main >L t;
+  [resolveCity "BKY", resolveCity "ZZZ"]

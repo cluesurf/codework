@@ -1,0 +1,21 @@
+{
+  "kind": "module",
+  "id": "mod-ocap",
+  "name": "ocap_reader",
+  "definitions": [
+    {
+      "kind": "record", "id": "rec-reader", "name": "FileReader",
+      "fields": [{ "kind": "field", "id": "f-path", "name": "path", "type": { "kind": "basic", "name": "String" } }]
+    },
+    {
+      "kind": "fn", "id": "fn-count-lines", "name": "count_lines",
+      "effects": ["reads"],
+      "params": [{ "kind": "param", "id": "p-r", "name": "reader", "type": { "kind": "named", "name": "FileReader" } }],
+      "returnType": { "kind": "basic", "name": "Int" },
+      "body": [
+        { "kind": "let", "id": "l-text", "name": "content", "value": { "kind": "call", "id": "c-rd", "fn": { "kind": "ident", "id": "ird", "name": "read_with_capability" }, "args": [{ "kind": "ident", "id": "ir", "name": "reader" }] } },
+        { "kind": "call", "id": "c-lines", "fn": { "kind": "ident", "id": "ilines", "name": "count_newlines" }, "args": [{ "kind": "ident", "id": "ic", "name": "content" }] }
+      ]
+    }
+  ]
+}

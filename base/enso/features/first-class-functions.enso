@@ -1,0 +1,9 @@
+from Standard.Base import all
+
+add_one x = x + 1
+square x = x * x
+
+main =
+    ops = [add_one, square]
+    result = ops.fold 3 (acc -> fn -> fn acc)
+    IO.println result

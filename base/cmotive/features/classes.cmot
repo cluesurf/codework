@@ -1,0 +1,31 @@
+Plugin Sys::Stdio
+
+Class
+BankAccount
+{
+    Public
+    {
+        owner : Char* = ""; Block
+        balance : I32 = 0; Block
+
+        I32
+        Deposit
+        amount : I32
+        ()
+        {
+            This->balance += amount;
+            Return This->balance;
+        }
+    }
+};
+
+I32
+main
+()
+{
+    a : BankAccount; a.owner = "Ada";
+    b : BankAccount; b.owner = "Grace";
+    a.Deposit(50);
+    cout.expect("%d %d\n").write(a.balance, b.balance);
+    Return 0;
+}

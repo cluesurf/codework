@@ -7,5 +7,5 @@
   "codeEntry": "code.rexx",
   "testEntry": "test.rexx",
   "versionCommand": ["rexx", "-v"],
-  "runCommand": ["rexx", "{source}"]
+  "runCommand": ["sh", "-c", "dir=\"$1\"; src=\"$2\"; shift 2; cd \"$dir\" && exec rexx \"$src\" \"$@\"", "_", "{benchmarkDirectory}", "{source}"]
 }

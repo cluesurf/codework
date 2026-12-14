@@ -1,0 +1,21 @@
+class BankAccount {
+    var owner
+    var balance
+
+    func init(owner, balance) {
+        self.owner = owner
+        self.balance = balance
+    }
+
+    func deposit(amount) {
+        balance += amount
+        return balance
+    }
+}
+
+func main() {
+    var ada = BankAccount("Ada", 100)
+    var bob = BankAccount("Bob", 100)
+    ada.deposit(50)
+    System.print("\(ada.owner)=\(ada.balance) \(bob.owner)=\(bob.balance)")
+}

@@ -1,0 +1,8 @@
+int halvings(int n) {
+  int steps = 0;
+  while (n > 1) {
+    n = n / 2;
+    steps++;
+  }
+  return steps; // halvings(1) == 0, halvings(8) == 3
+}

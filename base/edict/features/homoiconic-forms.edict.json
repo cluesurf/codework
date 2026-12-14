@@ -1,0 +1,23 @@
+{
+  "kind": "module",
+  "id": "mod-homoiconic",
+  "name": "homoiconic_ast",
+  "definitions": [
+    {
+      "kind": "record", "id": "rec-binop", "name": "BinOpNode",
+      "fields": [
+        { "kind": "field", "id": "f-op", "name": "op", "type": { "kind": "basic", "name": "String" } },
+        { "kind": "field", "id": "f-l", "name": "left", "type": { "kind": "basic", "name": "Int" } },
+        { "kind": "field", "id": "f-r", "name": "right", "type": { "kind": "basic", "name": "Int" } }
+      ]
+    },
+    {
+      "kind": "fn", "id": "fn-rewrite-mul", "name": "rewrite_to_mul", "effects": ["pure"], "params": [], "returnType": { "kind": "basic", "name": "Int" },
+      "body": [
+        { "kind": "let", "id": "l-add", "name": "expr", "value": { "kind": "record_expr", "id": "mk-add", "name": "BinOpNode", "fields": [{ "name": "op", "value": { "kind": "literal", "id": "lp", "value": "+" } }, { "name": "left", "value": { "kind": "literal", "id": "l2", "value": 2 } }, { "name": "right", "value": { "kind": "literal", "id": "l3", "value": 3 } }] } },
+        { "kind": "let", "id": "l-mul", "name": "rewritten", "value": { "kind": "record_expr", "id": "mk-mul", "name": "BinOpNode", "fields": [{ "name": "op", "value": { "kind": "literal", "id": "lm", "value": "*" } }, { "name": "left", "value": { "kind": "access", "id": "al", "target": { "kind": "ident", "id": "ie1", "name": "expr" }, "field": "left" } }, { "name": "right", "value": { "kind": "access", "id": "ar", "target": { "kind": "ident", "id": "ie2", "name": "expr" }, "field": "right" } }] } },
+        { "kind": "binop", "id": "eval-mul", "op": "*", "left": { "kind": "access", "id": "al2", "target": { "kind": "ident", "id": "ir1", "name": "rewritten" }, "field": "left" }, "right": { "kind": "access", "id": "ar2", "target": { "kind": "ident", "id": "ir2", "name": "rewritten" }, "field": "right" } }
+      ]
+    }
+  ]
+}

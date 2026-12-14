@@ -1,0 +1,10 @@
+int add(int x, int y) { return x + y; }
+int mul(int x, int y) { return x * y; }
+
+int computeScaled(int a, int b, int c) {
+  return mul(add(a, b), c);
+}
+
+int scaled = computeScaled(3, 4, 5); // 35
+int negated = -scaled;               // prefix unary minus (-35)
+bool positive = not (scaled <= 0);   // prefix logical negation (true)

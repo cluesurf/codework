@@ -1,0 +1,22 @@
+Plugin Sys::Stdio
+
+Char*
+DisplayName
+nickname : Char*
+()
+{
+    If ( nickname == Null )
+    {
+        Return "guest";
+    }
+    Return nickname;
+}
+
+I32
+main
+()
+{
+    nickname : Char* = Null;
+    cout.expect("%s\n").write(DisplayName(nickname));
+    Return 0;
+}

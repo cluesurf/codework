@@ -1,0 +1,17 @@
+var callCounter: int = 0;
+
+fn getIndex() -> int {
+    callCounter += 1;
+    ret 1;
+}
+
+fn bumpSlot(counts: int*) -> void {
+    counts[getIndex()] += 5;
+    ret;
+}
+
+fn main() -> int {
+    var counts: int[3] = [10, 20, 30];
+    bumpSlot(&counts[0]);
+    ret counts[1] + callCounter;
+}

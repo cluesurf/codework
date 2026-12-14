@@ -1,0 +1,21 @@
+class Rectangle {
+    var width
+    var height
+    var area
+
+    func init(width, height) {
+        if (width <= 0 || height <= 0) {
+            Fiber.abort("Dimensions must be positive")
+        }
+        self.width = width
+        self.height = height
+        self.area = width * height
+    }
+}
+
+func main() {
+    var rect = Rectangle(3, 6)
+    System.print("area=\(rect.area)")
+    var invalid = Fiber.create(func() { return Rectangle(-1, 4) })
+    System.print("rejected=\(invalid.try() == null)")
+}

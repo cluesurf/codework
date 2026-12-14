@@ -1,0 +1,13 @@
+.counter {
+  @value: 10;
+
+  .add(@delta) {
+    --step: @delta;
+  }
+
+  & {
+    .add(5);
+    .add(3);
+    --total: (@value + 5 + 3); // 18
+  }
+}

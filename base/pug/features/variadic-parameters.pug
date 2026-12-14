@@ -1,0 +1,5 @@
+mixin sumAll(...values)
+  - const total = values.reduce((acc, n) => acc + n, 0)
+  p.sum= total
+
++sumAll(1, 2, 3, 4)

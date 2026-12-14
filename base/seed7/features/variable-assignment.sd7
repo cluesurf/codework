@@ -1,0 +1,14 @@
+$ include "seed7_05.s7i";
+
+const func integer: computeScore is func
+  result
+    var integer: score is 10;
+  begin
+    score := score + 15;
+    score := 40;
+  end func;
+
+const proc: main is func
+  begin
+    writeln(computeScore);
+  end func;

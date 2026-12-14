@@ -1,0 +1,10 @@
+.dynamic-demo {
+  @slot: 10;
+  --as-number: (@slot + 5); // 15
+
+  .rebound {
+    @slot: "ten";
+    --is-string: isstring(@slot);
+    content: @slot;
+  }
+}

@@ -1,0 +1,7 @@
+fn main() {
+    let bin_val: u8 = 0b0010_1010;
+    let hex_val: u8 = 0x2a;
+    let dec_val: u8 = 42;
+    assert!(jet::eq_8(bin_val, hex_val));
+    assert!(jet::eq_8(hex_val, dec_val));
+}

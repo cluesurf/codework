@@ -1,0 +1,28 @@
+{
+  "kind": "module",
+  "id": "mod-traffic",
+  "name": "traffic",
+  "definitions": [
+    {
+      "kind": "enum", "id": "enum-light", "name": "TrafficLight",
+      "variants": [
+        { "kind": "variant", "id": "v-red", "name": "Red", "fields": [] },
+        { "kind": "variant", "id": "v-yellow", "name": "Yellow", "fields": [] },
+        { "kind": "variant", "id": "v-green", "name": "Green", "fields": [] }
+      ]
+    },
+    {
+      "kind": "fn", "id": "fn-next-light", "name": "next_light", "effects": ["pure"],
+      "params": [{ "kind": "param", "id": "p-l", "name": "light", "type": { "kind": "named", "name": "TrafficLight" } }],
+      "returnType": { "kind": "named", "name": "TrafficLight" },
+      "body": [{
+        "kind": "match", "id": "m-l", "target": { "kind": "ident", "id": "id-l", "name": "light" },
+        "arms": [
+          { "kind": "arm", "id": "a-r", "pattern": { "kind": "constructor", "name": "Red", "fields": [] }, "body": [{ "kind": "enum_constructor", "id": "e-g", "enumName": "TrafficLight", "variant": "Green", "fields": [] }] },
+          { "kind": "arm", "id": "a-g", "pattern": { "kind": "constructor", "name": "Green", "fields": [] }, "body": [{ "kind": "enum_constructor", "id": "e-y", "enumName": "TrafficLight", "variant": "Yellow", "fields": [] }] },
+          { "kind": "arm", "id": "a-y", "pattern": { "kind": "constructor", "name": "Yellow", "fields": [] }, "body": [{ "kind": "enum_constructor", "id": "e-r", "enumName": "TrafficLight", "variant": "Red", "fields": [] }] }
+        ]
+      }]
+    }
+  ]
+}

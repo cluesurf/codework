@@ -1,0 +1,9 @@
+module EntryPoint
+    intent = "Starts execution at main() and prints ready."
+    exposes [main]
+    effects [Console.print]
+
+fn main() -> Unit
+    ? "Designated entry point emitting ready and exiting cleanly."
+    ! [Console.print]
+    Console.print("ready")

@@ -1,0 +1,34 @@
+Plugin Sys::Stdio
+
+Template
+T : Type
+Class
+SliceView
+{
+    Public
+    {
+        data : T* = Null; Block
+        length : I32 = 0; Block
+
+        T
+        FirstOrDefault
+        fallback : T
+        ()
+        {
+            If ( This->length > 0 )
+            {
+                Return This->data[0];
+            }
+            Return fallback;
+        }
+    }
+};
+
+I32
+main
+()
+{
+    nums : I32[2] = { 10, 20 };
+    cout.expect("%d %s\n").write(nums[0], "none");
+    Return 0;
+}

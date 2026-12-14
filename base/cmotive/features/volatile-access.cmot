@@ -1,0 +1,15 @@
+Plugin Sys::Stdio
+
+I32
+main
+()
+{
+    regValue : Volatile U32 = 0;
+    statusRegister : Volatile U32* = &regValue;
+    *statusRegister = 0x1U;
+    *statusRegister = 0x2U;
+    firstRead : U32 = *statusRegister;
+    secondRead : U32 = *statusRegister;
+    cout.expect("%u %u\n").write(firstRead, secondRead);
+    Return 0;
+}

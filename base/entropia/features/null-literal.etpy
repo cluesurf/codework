@@ -1,0 +1,12 @@
+fn display_name(nickname: char*) -> char* {
+    if nickname == null {
+        ret "guest";
+    }
+    ret nickname;
+}
+
+fn main() -> int {
+    var nickname: char* = null;
+    var shown: char* = display_name(nickname);
+    ret (int)shown[0];
+}

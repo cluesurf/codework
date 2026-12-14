@@ -1,0 +1,14 @@
+use <maybe.kav> as maybe
+use <str.kav> as str
+
+pub fn find_city(code: cstr) -> maybe::Maybe[cstr] {
+    if str::equal(code, "BKY") then maybe::Some("Berkeley")
+    else maybe::None
+}
+
+pub fn city_or_default(code: cstr) -> cstr {
+    case find_city(code) of {
+    | ~maybe::Some(city) => city
+    | ~maybe::None => "unknown"
+    }
+}

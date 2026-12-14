@@ -1,0 +1,14 @@
+_block
+  _local base << 10
+  _local add_base << _proc(x)
+    _import base
+    >> x + base
+  _endproc
+  _local caller << _proc()
+    _import add_base
+    _local base << 100
+    >> add_base(5)
+  _endproc
+  write(caller())
+_endblock
+$

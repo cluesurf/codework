@@ -1,0 +1,10 @@
+^26.5
+type Shape = Circle n | Rectangle n n
+
+area s:Shape >n;
+  ?s
+    Circle radius -> *3.141592653589793 *radius radius
+    Rectangle width height -> *width height
+
+main >L n;
+  [area Circle 2.0, area Rectangle 3.0 4.0]

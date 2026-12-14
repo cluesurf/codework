@@ -1,0 +1,14 @@
+mut probeCount = 0
+
+func safeDivides(divisor: int, dividend: int) bool {
+  return divisor != 0 && (dividend % divisor == 0)
+}
+
+func probeSideEffect() bool {
+  probeCount += 1
+  return true
+}
+
+val divided = safeDivides(0, 10)
+val skipped = true || probeSideEffect()
+print("{divided}, {skipped}, {probeCount}")

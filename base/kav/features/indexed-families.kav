@@ -1,0 +1,10 @@
+use <prelude.kav>
+
+pub datatype Even[n: nat] {
+    | EvZero : Even[0]
+    | [m: nat] EvStep(Even[m]) : Even[m + 2]
+}
+
+pub fn witness_four() -> Even[4] {
+    EvStep(EvStep(EvZero))
+}

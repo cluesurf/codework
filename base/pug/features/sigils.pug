@@ -1,0 +1,8 @@
+- const $count = 2
+- const scores = [10, 20]
+- const meta = { active: 1 }
+- const total = $count + scores.length
+
+section#summary.metrics(data-active=meta.active)
+  p.total= total
+  span.note #{$count} + #{scores.length} = #{total}

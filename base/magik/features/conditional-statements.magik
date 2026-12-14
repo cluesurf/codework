@@ -1,0 +1,18 @@
+_global record_sign << _proc(n, log)
+  _if n > 0 _then
+    log.add_last("pos")
+  _elif n = 0 _then
+    log.add_last("zero")
+  _else
+    log.add_last("neg")
+  _endif
+_endproc
+$
+_block
+  _local log << rope.new()
+  record_sign(4, log)
+  record_sign(0, log)
+  record_sign(-2, log)
+  write(log)
+_endblock
+$

@@ -1,0 +1,12 @@
+// Transpile to readable Rust source with: aver compile greet.av --out out/
+module SourceTranspile
+    intent = "Transpiles typed Aver functions into readable Rust code."
+    exposes [greet]
+    effects []
+
+fn greet(name: String) -> String
+    ? "Returns a greeting formatted for the given name."
+    "Hello, {name}!"
+
+verify greet
+    greet("Ada") => "Hello, Ada!"

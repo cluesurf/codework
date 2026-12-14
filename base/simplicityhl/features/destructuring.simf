@@ -1,0 +1,12 @@
+type Point = (u32, u32);
+
+fn main() {
+    let point: Point = (3, 4);
+    let (x, y): (u32, u32) = point;
+    let pair: ([u8; 3], u32) = ([0x41, 0x64, 0x61], 42); // ("Ada", 42)
+    let ([first_char, _, _], score): ([u8; 3], u32) = pair;
+    assert!(jet::eq_32(x, 3));
+    assert!(jet::eq_32(y, 4));
+    assert!(jet::eq_8(first_char, 0x41));
+    assert!(jet::eq_32(score, 42));
+}

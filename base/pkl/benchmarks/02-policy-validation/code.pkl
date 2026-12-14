@@ -20,14 +20,12 @@ function validateService(
   runAsUser: Int,
   imageTag: String
 ): PolicyResult =
-  let (
-    portErr = if (port >= 1 && port <= 65535) List() else List("port_out_of_range"),
-    replicaErr = if (replicas >= 1 && (environment != "prod" || replicas >= 2)) List() else List("prod_replicas_below_minimum"),
-    userErr = if (runAsNonRoot && runAsUser > 0) List() else List("root_user_disallowed"),
-    tagErr = if (!imageTag.trim().isEmpty) List() else List("empty_image_tag")
-  )
-    let (all = portErr + replicaErr + userErr + tagErr)
-      new PolicyResult {
-        valid = all.isEmpty
-        violations = all
-      }
+  let (portErr = if (port >= 1 && port <= 65535) List() else List("port_out_of_range"))
+    let (replicaErr = if (replicas >= 1 && (environment != "prod" || replicas >= 2)) List() else List("prod_replicas_below_minimum"))
+      let (userErr = if (runAsNonRoot && runAsUser > 0) List() else List("root_user_disallowed"))
+        let (tagErr = if (!imageTag.trim().isEmpty) List() else List("empty_image_tag"))
+          let (all = portErr + replicaErr + userErr + tagErr)
+            new PolicyResult {
+              valid = all.isEmpty
+              violations = all
+            }

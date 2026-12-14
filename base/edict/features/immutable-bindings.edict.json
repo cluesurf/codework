@@ -1,0 +1,16 @@
+{
+  "kind": "fn",
+  "id": "fn-next-port",
+  "name": "next_port",
+  "params": [],
+  "effects": ["pure"],
+  "returnType": { "kind": "basic", "name": "Int" },
+  "body": [
+    { "kind": "let", "id": "l-port", "name": "port", "type": { "kind": "basic", "name": "Int" }, "value": { "kind": "literal", "id": "lit-8080", "value": 8080 } },
+    {
+      "kind": "let", "id": "l-next", "name": "next_port",
+      "value": { "kind": "binop", "id": "op-inc", "op": "+", "left": { "kind": "ident", "id": "id-port", "name": "port" }, "right": { "kind": "literal", "id": "lit-1", "value": 1 } }
+    },
+    { "kind": "ident", "id": "id-next", "name": "next_port" }
+  ]
+}

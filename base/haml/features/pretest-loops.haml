@@ -1,0 +1,11 @@
+:ruby
+  def halvings(n)
+    count = 0
+    while n > 1
+      n /= 2
+      count += 1
+    end
+    count
+  end
+%p= halvings(16)
+%p= halvings(1)

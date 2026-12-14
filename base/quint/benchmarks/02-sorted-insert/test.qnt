@@ -8,14 +8,14 @@ module test {
     List(1, 2, 2, 4)
   )
 
-  pure val keys: Set[int] = Set(0, 1, 2, 3, 5, 6)
+  pure val probeKeys: Set[int] = Set(0, 1, 2, 3, 5, 6)
 
   val sortedInsertInvariant: bool =
     samples.indices().forall(i => {
-      val seq = samples[i]
-      keys.forall(k => {
-        val out = sortedInsert(seq, k)
-        isSorted(seq) and isSorted(out) and preservesMembership(seq, k, out)
+      val current = samples[i]
+      probeKeys.forall(k => {
+        val inserted = sortedInsert(current, k)
+        isSorted(current) and isSorted(inserted) and preservesMembership(current, k, inserted)
       })
     })
 

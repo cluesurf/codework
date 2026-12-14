@@ -1,0 +1,14 @@
+module TrafficEnums
+
+TrafficLight =
+    | Red
+    | Yellow
+    | Green
+
+nextLight(light TrafficLight) TrafficLight =
+    match light with
+    | Red -> Green
+    | Green -> Yellow
+    | Yellow -> Red
+
+next = nextLight Red

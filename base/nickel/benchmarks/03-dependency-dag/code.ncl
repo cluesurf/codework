@@ -7,7 +7,7 @@ let Stage = {
 }
 in
 
-let stages = {
+let stage_definitions = {
   compile | Stage = {
     name = "compile",
     depends_on = [],
@@ -42,7 +42,7 @@ let rec visit = fun visiting order name =>
   else if contains order name then
     order
   else
-    let stage = std.record.get name stages in
+    let stage = std.record.get name stage_definitions in
     let after_deps =
       std.array.fold_left
         (fun acc dep => visit (visiting @ [name]) acc dep)
@@ -53,6 +53,6 @@ let rec visit = fun visiting order name =>
 in
 
 {
-  stages = stages,
+  stages = stage_definitions,
   execution_order = visit [] [] "package",
 }

@@ -1,0 +1,19 @@
+let mut probeCount: i32 = 0
+
+fn safeDivides(divisor: i32, dividend: i32) -> bool {
+  return divisor != 0 && (dividend % divisor == 0)
+}
+
+fn probeSideEffect() -> bool {
+  probeCount += 1
+  return true
+}
+
+fn main() -> i32 {
+  let zeroCheck = safeDivides(0, 10)
+  let skipped = true || probeSideEffect()
+  println(zeroCheck)
+  println(skipped)
+  println(probeCount)
+  return 0
+}

@@ -1,0 +1,30 @@
+Plugin Sys::Stdio
+
+I32
+ParsePositive
+value : I32
+()
+{
+    If ( value <= 0 )
+    {
+        Throw "non-positive";
+    }
+    Return value;
+}
+
+I32
+main
+()
+{
+    result : I32 = 0;
+    Try
+    {
+        result = ParsePositive(-4);
+    }
+    Catch ( Error )
+    {
+        result = 0;
+    }
+    cout.expect("%d %d\n").write(result, ParsePositive(12));
+    Return 0;
+}

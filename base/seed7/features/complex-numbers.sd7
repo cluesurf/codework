@@ -1,0 +1,13 @@
+$ include "seed7_05.s7i";
+$ include "float.s7i";
+$ include "complex.s7i";
+
+const proc: main is func
+  local
+    const complex: first is complex(3.0, 4.0);
+    const complex: second is complex(1.0, -2.0);
+  begin
+    writeln(first + second);
+    writeln(first * second);
+    writeln(abs(first));
+  end func;

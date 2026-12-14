@@ -1,0 +1,6 @@
+mixin greetMixin(card)
+  span.label= card.tag
+
+- const card = { tag: "gold" }
+article.card
+  +greetMixin(card)

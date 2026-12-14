@@ -1,0 +1,18 @@
+Plugin Sys::Stdio
+
+// Multiplies the input integer by two.
+I32
+DoubleValue
+n : I32
+()
+{
+    Return n * 2; // Multiply by 2 to double the value
+}
+
+I32
+main
+()
+{
+    cout.expect("%d\n").write(DoubleValue(6));
+    Return 0;
+}

@@ -1,0 +1,5 @@
+TO APPLYTWICE :fn :value
+  OUTPUT INVOKE :fn (INVOKE :fn :value)
+END
+
+PRINT APPLYTWICE [? + 3] 4

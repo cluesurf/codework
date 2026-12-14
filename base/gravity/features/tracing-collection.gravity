@@ -1,0 +1,21 @@
+class Node {
+    var label
+    var next = null
+    func init(label) { self.label = label }
+}
+
+func spawnOrphanCycle() {
+    var orphanA = Node("orphanA")
+    var orphanB = Node("orphanB")
+    orphanA.next = orphanB
+    orphanB.next = orphanA
+}
+
+func main() {
+    var head = Node("head")
+    head.next = Node("middle")
+    head.next.next = Node("tail")
+    spawnOrphanCycle()
+    // Gravity's mark-and-sweep GC traces from roots and reclaims orphanA <-> orphanB
+    System.print("\(head.label) -> \(head.next.label) -> \(head.next.next.label)")
+}

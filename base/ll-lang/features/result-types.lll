@@ -1,0 +1,9 @@
+module ResultTypes
+
+parsePort(text Str) Result[Int, Str] =
+    match Int.parse text with
+    | Some port if port >= 1 && port <= 65535 -> Ok port
+    | Some _ -> Err "port out of range"
+    | None -> Err "not an integer"
+
+samples = [parsePort "8080", parsePort "0", parsePort "abc"]

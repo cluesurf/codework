@@ -1,0 +1,21 @@
+{
+  "kind": "fn",
+  "id": "fn-classify-score",
+  "name": "classify_score",
+  "params": [{ "kind": "param", "id": "p-score", "name": "score", "type": { "kind": "basic", "name": "Int" } }],
+  "effects": ["pure"],
+  "returnType": { "kind": "basic", "name": "String" },
+  "body": [
+    {
+      "kind": "match",
+      "id": "m-score",
+      "target": { "kind": "ident", "id": "id-score", "name": "score" },
+      "arms": [
+        { "kind": "arm", "id": "a-100", "pattern": { "kind": "literal_pattern", "value": 100 }, "body": [{ "kind": "literal", "id": "l-perf", "value": "perfect" }] },
+        { "kind": "arm", "id": "a-80", "pattern": { "kind": "range_pattern", "low": 80, "high": 99 }, "body": [{ "kind": "literal", "id": "l-str", "value": "strong" }] },
+        { "kind": "arm", "id": "a-60", "pattern": { "kind": "range_pattern", "low": 60, "high": 79 }, "body": [{ "kind": "literal", "id": "l-pass", "value": "passing" }] },
+        { "kind": "arm", "id": "a-any", "pattern": { "kind": "wildcard" }, "body": [{ "kind": "literal", "id": "l-ret", "value": "retry" }] }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+$ include "seed7_05.s7i";
+
+const proc: declareFirstOrDefault (in type: elemType) is func
+  begin
+    const func elemType: firstOrDefault (in array elemType: items, in elemType: fallback) is func
+      result
+        var elemType: chosen is fallback;
+      begin
+        if length(items) > 0 then
+          chosen := items[1];
+        end if;
+      end func;
+  end func;
+
+declareFirstOrDefault(integer);
+declareFirstOrDefault(string);
+
+const proc: main is func
+  begin
+    writeln(firstOrDefault([] (10, 20), 0));
+    writeln(firstOrDefault(0 times "", "none"));
+  end func;

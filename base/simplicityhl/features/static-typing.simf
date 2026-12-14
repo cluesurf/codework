@@ -1,0 +1,9 @@
+fn line_total(unit_price: u32, quantity: u32) -> u32 {
+    let (_, total): (u32, u32) = <(u32, u32)>::into(jet::multiply_32(unit_price, quantity));
+    total
+}
+
+fn main() {
+    let amount: u32 = line_total(15, 3);
+    assert!(jet::eq_32(amount, 45));
+}

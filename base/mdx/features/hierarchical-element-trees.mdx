@@ -1,0 +1,12 @@
+export const catalog = (
+  <catalog version="1">
+    <book id="b1">
+      <title>Signals</title>
+    </book>
+  </catalog>
+)
+
+export const book = catalog.props.children
+
+- Book ID: `{book.props.id}`
+- Title: `{book.props.children.props.children}`

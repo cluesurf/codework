@@ -1,0 +1,12 @@
+struct Book {
+  title: string,
+  pages: int,
+}
+
+fn describe_book() -> string {
+  book := Book {
+    title: "SICP",
+    pages: 657,
+  };
+  return f"{book.title} ({book.pages} pages)";
+}

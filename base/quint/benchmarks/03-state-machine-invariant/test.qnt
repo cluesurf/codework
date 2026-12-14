@@ -6,18 +6,18 @@ module test {
 
   run mutexInterleavingTest = {
     init
-      .then(assert(safetyInvariant))
+      .expect(safetyInvariant)
       .then(request1)
-      .then(assert(safetyInvariant))
+      .expect(safetyInvariant)
       .then(request2)
-      .then(assert(safetyInvariant))
-      .then(enter2)
-      .then(assert(safetyInvariant))
-      .then(exit2)
-      .then(assert(safetyInvariant))
+      .expect(safetyInvariant)
       .then(enter1)
-      .then(assert(safetyInvariant))
+      .expect(safetyInvariant)
       .then(exit1)
-      .then(assert(safetyInvariant))
+      .expect(safetyInvariant)
+      .then(enter2)
+      .expect(safetyInvariant)
+      .then(exit2)
+      .expect(safetyInvariant)
   }
 }

@@ -1,0 +1,17 @@
+fn join_two(
+    first: u32,
+    second: u32,
+) -> (u32, u32) {
+    (first, second,)
+}
+
+fn main() {
+    let colors: [u32; 3] = [
+        0xff0000,
+        0x00ff00,
+        0x0000ff,
+    ];
+    let [red, _, blue]: [u32; 3] = colors;
+    let pair: (u32, u32) = join_two(red, blue,);
+    assert!(jet::eq_32(pair.0, 0xff0000));
+}

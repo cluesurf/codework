@@ -1,0 +1,8 @@
+func main() {
+    var isReady = true
+    var hasError = false
+    var canProceed = isReady && !hasError
+    var failed = !isReady || hasError
+    var intIsBool = (1 is Bool)
+    System.print("canProceed=\(canProceed) failed=\(failed) intIsBool=\(intIsBool)")
+}

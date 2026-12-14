@@ -1,0 +1,18 @@
+-
+  function parsePositive(text) {
+    const value = Number(text);
+    if (!Number.isFinite(value) || value <= 0) {
+      throw new Error("Expected positive number");
+    }
+    return value;
+  }
+  function safeParse(text) {
+    try {
+      return parsePositive(text);
+    } catch (err) {
+      return 0;
+    }
+  }
+
+p= safeParse("-4")
+p= safeParse("12")

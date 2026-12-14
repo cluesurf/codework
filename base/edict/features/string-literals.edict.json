@@ -1,0 +1,18 @@
+{
+  "kind": "fn",
+  "id": "fn-greeting-literal",
+  "name": "greeting_literal",
+  "params": [],
+  "effects": ["pure"],
+  "returnType": { "kind": "basic", "name": "String" },
+  "body": [
+    {
+      "kind": "let",
+      "id": "let-greeting",
+      "name": "greeting",
+      "type": { "kind": "basic", "name": "String" },
+      "value": { "kind": "literal", "id": "lit-hello", "value": "Hello, \"world\"\n" }
+    },
+    { "kind": "ident", "id": "id-greeting", "name": "greeting" }
+  ]
+}

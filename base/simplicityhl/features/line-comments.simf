@@ -1,0 +1,9 @@
+// Doubles an unsigned 32-bit integer
+fn double_value(n: u32) -> u32 {
+    let (_, doubled): (bool, u32) = jet::add_32(n, n); // multiply n by 2
+    doubled
+}
+
+fn main() {
+    assert!(jet::eq_32(double_value(21), 42));
+}

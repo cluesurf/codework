@@ -1,0 +1,17 @@
+$ include "seed7_05.s7i";
+
+const func string: describe (in integer: value) is
+  return "int: " & str(value);
+
+const func string: describe (in string: value) is
+  return "text: " & value;
+
+const func string: describe (in integer: first, in integer: second) is
+  return "pair: " & str(first + second);
+
+const proc: main is func
+  begin
+    writeln(describe(7));
+    writeln(describe("Ada"));
+    writeln(describe(3, 4));
+  end func;

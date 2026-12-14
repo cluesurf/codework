@@ -1,0 +1,6 @@
+int testIncrements() {
+  int counter = 5;
+  int before = counter++; // before == 5, counter == 6
+  int after = ++counter;  // after == 7, counter == 7
+  return before + after + counter;
+}

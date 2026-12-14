@@ -1,0 +1,16 @@
+$ include "seed7_05.s7i";
+
+const func integer: halvings (val integer: n) is func
+  result
+    var integer: steps is 0;
+  begin
+    while n > 1 do
+      n := n div 2;
+      steps +:= 1;
+    end while;
+  end func;
+
+const proc: main is func
+  begin
+    writeln(halvings(1) <& ", " <& halvings(16));
+  end func;

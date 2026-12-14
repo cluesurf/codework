@@ -1,0 +1,11 @@
+^26.5
+addTenLocally amount:n >n;
+  local := amount;
+  local := +local 10;
+  local
+
+main >L n;
+  price = 50;
+  updated = addTenLocally price;
+  -- Caller variable price stays 50 while updated is 60
+  [updated, price]

@@ -1,0 +1,8 @@
+export function inspectSlot() {
+  let slot = 10
+  const sum = slot + 5
+  slot = 'ten'
+  return `${sum} / ${slot.length}`
+}
+
+<p>{inspectSlot()}</p>

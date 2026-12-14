@@ -1,0 +1,10 @@
+module BootstrapCheck
+
+-- Self-hosted lllc fixpoint pipeline:
+-- stage1: lllc build --target fs compiler/Main.lll -o stage2
+-- stage2: stage2 build --target fs compiler/Main.lll -o stage3
+-- diff stage2 stage3 confirms identical fixpoint output
+isFixpoint(stage2Hash Str)(stage3Hash Str) Bool =
+    stage2Hash == stage3Hash
+
+verified = isFixpoint "sha256-fixpoint" "sha256-fixpoint"

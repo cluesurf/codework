@@ -1,0 +1,18 @@
+int quotient = 0;
+
+int safe_div(int a, int b) {
+  return a / b;
+}
+
+process Divider(int a, int b) {
+  state Ready, Done;
+  init Ready;
+  trans
+    Ready -> Done {
+      guard b != 0; // Precondition eliminates division by zero
+      assign quotient = safe_div(a, b);
+    };
+}
+
+Ok = Divider(20, 4);
+system Ok;

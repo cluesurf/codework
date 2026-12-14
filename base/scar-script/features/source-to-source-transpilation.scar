@@ -1,0 +1,7 @@
+// Transpile typed Scar Script into readable Go source code:
+// scar transpile greet.scar --target go -o greet.go && go run greet.go
+func greet(name: str) str {
+  return "Hello, {name}!"
+}
+
+print(greet("Ada"))

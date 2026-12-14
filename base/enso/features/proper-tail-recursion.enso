@@ -1,0 +1,5 @@
+sum_to n acc=0 =
+    if n == 0 then acc else
+        @Tail_Call sum_to (n - 1) (acc + n)
+
+total = sum_to 100000

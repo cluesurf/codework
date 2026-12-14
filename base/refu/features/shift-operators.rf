@@ -1,0 +1,9 @@
+fn main() -> i32 {
+  let left: i32 = 3 << 2
+  let arithRight: i32 = -16 >> 2
+  let logicalRight: u32 = ((-16) as u32) >> 2
+  println(left)
+  println(arithRight)
+  println(logicalRight)
+  return 0
+}

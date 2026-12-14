@@ -1,0 +1,14 @@
+mixin httpLabel(code)
+  case code
+    when 200
+      span ok
+    when 404
+      span not found
+    when 500
+      span server error
+    default
+      span other
+
++httpLabel(200)
++httpLabel(404)
++httpLabel(418)

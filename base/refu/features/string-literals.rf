@@ -1,0 +1,8 @@
+fn main() -> i32 {
+  let greeting: string = "Hello, \"world\"\n"
+  let length = greeting.len()
+  let endsWithNewline = greeting[length - 1] == '\n'
+  println(length)
+  println(endsWithNewline)
+  return 0
+}

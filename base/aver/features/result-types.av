@@ -1,0 +1,20 @@
+module ResultTypes
+    intent = "Validates TCP ports with explicit Result.Ok and Result.Err values."
+    exposes [parsePort]
+    effects []
+
+fn validatePort(port: Int) -> Result<Int, String>
+    ? "Ensures port lies within 1..65535."
+    match Bool.and(port >= 1, port <= 65535)
+        true -> Result.Ok(port)
+        false -> Result.Err("Port out of range")
+
+fn parsePort(text: String) -> Result<Int, String>
+    ? "Parses text as an integer and validates port bounds."
+    match Int.fromString(text)
+        Result.Ok(n) -> validatePort(n)
+        Result.Err(msg) -> Result.Err(msg)
+
+verify parsePort
+    parsePort("8080") => Result.Ok(8080)
+    parsePort("0") => Result.Err("Port out of range")

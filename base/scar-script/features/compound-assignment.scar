@@ -1,0 +1,14 @@
+mut callCounter = 0
+
+func nextIndex() int {
+  callCounter += 1
+  return 1
+}
+
+func bumpSlot(counts: mut [int], getIndex: func() int) {
+  counts[getIndex()] += 5
+}
+
+mut counts = [10, 20, 30]
+bumpSlot(counts, nextIndex)
+print("{counts[1]}, {callCounter}")

@@ -1,0 +1,16 @@
+$ include "seed7_05.s7i";
+
+const func integer: countDigits (val integer: n) is func
+  result
+    var integer: digits is 0;
+  begin
+    repeat
+      n := n div 10;
+      digits +:= 1;
+    until n = 0;
+  end func;
+
+const proc: main is func
+  begin
+    writeln(countDigits(0) <& ", " <& countDigits(2048));
+  end func;

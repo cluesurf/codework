@@ -1,0 +1,14 @@
+enum TrafficLight {
+    Red,
+    Yellow,
+    Green,
+}
+
+fn nextLight(light: TrafficLight) -> TrafficLight {
+    if light == TrafficLight.Red {
+        ret TrafficLight.Green;
+    } else if light == TrafficLight.Green {
+        ret TrafficLight.Yellow;
+    }
+    ret TrafficLight.Red;
+}

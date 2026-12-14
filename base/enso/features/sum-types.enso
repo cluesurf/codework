@@ -1,0 +1,13 @@
+from Standard.Base import all
+
+type Shape
+    Circle radius
+    Rectangle width height
+
+area shape =
+    case shape of
+        Shape.Circle radius -> Math.pi * radius * radius
+        Shape.Rectangle width height -> width * height
+
+circle_area = area (Shape.Circle 2.0)
+rect_area = area (Shape.Rectangle 3.0 4.0)

@@ -1,0 +1,16 @@
+clock t;
+bool req = false;
+bool ack = false;
+
+process Handshake() {
+  state Idle, WaitAck { t <= 2 }, Done;
+  init Idle;
+  trans
+    Idle -> WaitAck { assign req = true, ack = false, t = 0; },
+    WaitAck -> Done { guard t == 2; assign ack = true; };
+}
+
+H = Handshake();
+system H;
+// TCTL property: H.WaitAck --> H.Done
+// Invariant: A[] (H.Done imply (req && ack && t == 2))

@@ -1,0 +1,9 @@
+def classifyScore (score:Int) : String :=
+  match score with
+  | 100 -> "perfect"
+  | s if s >= 80 -> "strong"
+  | s if s >= 60 -> "passing"
+  | _ -> "retry";
+
+def main (_:Int) : List String :=
+  [classifyScore 100, classifyScore 88, classifyScore 65, classifyScore 42]

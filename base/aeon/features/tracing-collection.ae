@@ -1,0 +1,5 @@
+def runGcDemo : (u:Unit) -> (Int, Int) :=
+  native "lambda _: (lambda gc: (lambda chain, a, b: (a.__setitem__('next', b), b.__setitem__('next', a), (len(chain), gc.collect()))[2])(['head', 'middle', 'tail'], {}, {}))(__import__('gc'))";
+
+def main (_:Int) : (Int, Int) :=
+  runGcDemo ()

@@ -1,0 +1,6 @@
+TO SUMTO :n :acc
+  IF :n = 0 [OUTPUT :acc]
+  OUTPUT SUMTO (:n - 1) (:acc + :n)
+END
+
+PRINT SUMTO 100000 0

@@ -1,0 +1,6 @@
+module HigherOrder
+
+applyTwice(fn Int -> Int)(value Int) Int =
+    fn (fn value)
+
+result = applyTwice (\x. x + 3) 4

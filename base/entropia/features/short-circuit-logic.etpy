@@ -1,0 +1,19 @@
+var probeCount: int = 0;
+
+fn probeSideEffect() -> bool {
+    probeCount += 1;
+    ret true;
+}
+
+fn safeDivides(divisor: int, dividend: int) -> bool {
+    ret divisor != 0 && (dividend % divisor == 0);
+}
+
+fn main() -> int {
+    var div_ok: bool = safeDivides(0, 10);
+    var short_or: bool = true || probeSideEffect();
+    if !div_ok && short_or && probeCount == 0 {
+        ret 1;
+    }
+    ret 0;
+}

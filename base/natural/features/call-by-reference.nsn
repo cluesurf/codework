@@ -1,0 +1,12 @@
+* Invoked via CALLNAT 'SWAPVALS' #ALPHA #BETA (pass by reference)
+DEFINE DATA PARAMETER
+1 #LEFT (I4)
+1 #RIGHT (I4)
+LOCAL
+1 #HOLD (I4)
+END-DEFINE
+
+#HOLD  := #LEFT
+#LEFT  := #RIGHT
+#RIGHT := #HOLD
+END

@@ -1,0 +1,11 @@
+fn add_doubled(item: u32, acc: u32) -> u32 {
+    let (_, doubled) = jet::add_32(item, item);
+    let (_, sum) = jet::add_32(acc, doubled);
+    sum
+}
+
+fn main() {
+    let nums = [1, 2, 3];
+    let total = array_fold::<add_doubled, 3>(nums, 0);
+    assert!(jet::eq_32(total, 12));
+}

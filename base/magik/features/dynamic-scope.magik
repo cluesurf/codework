@@ -1,0 +1,14 @@
+_dynamic !scale! << 2
+$
+_global scaled << _proc(value)
+  _dynamic !scale!
+  >> value * !scale!
+_endproc
+$
+_global with_scale_ten << _proc(value)
+  _dynamic !scale! << 10
+  >> scaled(value)
+_endproc
+$
+write("dynamic=", with_scale_ten(4), " top=", scaled(4))
+$

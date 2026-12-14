@@ -1,0 +1,8 @@
+from Standard.Base import all
+
+main =
+    nums = [10, 20, 30]
+    view = nums.slice 0 nums.length
+    total = view.fold 0 (+)
+    updated = nums + [40]
+    IO.println [total, updated]

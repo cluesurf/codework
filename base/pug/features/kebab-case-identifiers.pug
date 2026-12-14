@@ -1,0 +1,9 @@
+mixin compute-net-total(grossAmount, discountAmount)
+  - const netTotal = grossAmount - discountAmount
+  data.net-total(
+    data-gross-amount=grossAmount
+    data-discount-amount=discountAmount
+    value=netTotal
+  )= netTotal
+
++compute-net-total(120, 35)

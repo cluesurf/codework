@@ -1,0 +1,15 @@
+const int N = 4;
+const int nextNode[N] = {1, 2, 0, 3}; // 0 -> 1 -> 2 -> 0 cycle
+
+process GraphWalker(int start) {
+  int cur = start;
+  state Walk, CycleFound;
+  init Walk;
+  trans
+    Walk -> Walk { guard nextNode[cur] != start; assign cur = nextNode[cur]; },
+    Walk -> CycleFound { guard nextNode[cur] == start; };
+}
+
+W = GraphWalker(0);
+system W;
+// Query: E<> W.CycleFound (returns concrete 3-node cycle witness)

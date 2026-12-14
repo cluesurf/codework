@@ -1,0 +1,13 @@
+fn main() -> i32 {
+  let maskA: u8 = 0b1100
+  let maskB: u8 = 0b1010
+  let andBits: u8 = maskA & maskB
+  let orBits: u8 = maskA | maskB
+  let xorBits: u8 = maskA ^ maskB
+  let notBits: u8 = (~maskA) & 0b1111
+  println(andBits)
+  println(orBits)
+  println(xorBits)
+  println(notBits)
+  return 0
+}

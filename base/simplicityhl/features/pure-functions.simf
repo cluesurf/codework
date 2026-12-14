@@ -1,0 +1,10 @@
+fn square_sum(a: u32, b: u32) -> u64 {
+    let a2: u64 = jet::multiply_32(a, a);
+    let b2: u64 = jet::multiply_32(b, b);
+    let (_, sum): (bool, u64) = jet::add_64(a2, b2);
+    sum
+}
+
+fn main() {
+    assert!(jet::eq_64(square_sum(3, 4), 25));
+}

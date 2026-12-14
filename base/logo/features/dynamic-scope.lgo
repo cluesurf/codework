@@ -1,0 +1,13 @@
+MAKE "scale 2
+
+TO SCALED :value
+  OUTPUT :value * :scale
+END
+
+TO WITHSCALETEN :value
+  LOCALMAKE "scale 10
+  OUTPUT SCALED :value
+END
+
+PRINT WITHSCALETEN 4
+PRINT SCALED 4

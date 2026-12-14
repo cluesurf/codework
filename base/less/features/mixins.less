@@ -1,0 +1,11 @@
+.timestamped(@text) {
+  content: "[2026] @{text}";
+}
+
+.note::before {
+  .timestamped("hello"); // "[2026] hello"
+}
+
+.alert::before {
+  .timestamped("disk");  // "[2026] disk"
+}

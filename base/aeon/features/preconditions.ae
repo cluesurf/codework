@@ -1,0 +1,9 @@
+def safe_div (a:Int) (b:Int | b != 0) : Int :=
+  a / b;
+
+def guarded_div (a:Int) (b:Int) : Int :=
+  if b != 0 then safe_div a b else 0;
+
+def main (_:Int) : Int :=
+  # safe_div 10 0 is rejected statically because b != 0 fails
+  guarded_div 20 4

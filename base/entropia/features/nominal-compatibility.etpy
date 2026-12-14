@@ -1,0 +1,18 @@
+struct Account {
+    id: int,
+}
+
+struct Customer {
+    id: int,
+}
+
+fn closeAccount(account: Account) -> int {
+    ret account.id;
+}
+
+fn main() -> int {
+    var acc: Account;
+    acc.id = 1;
+    // var cust: Customer; closeAccount(cust); // compile error
+    ret closeAccount(acc);
+}

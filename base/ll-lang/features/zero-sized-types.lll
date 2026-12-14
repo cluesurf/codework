@@ -1,0 +1,12 @@
+module ZeroSizedTypes
+
+tag Verified
+
+Token =
+    value Str[Verified]
+
+-- Verified is a compile-time phantom marker occupying 0 bytes at runtime
+issueToken(raw Str) Token =
+    Token { value = raw[Verified] }
+
+token = issueToken "tok-42"

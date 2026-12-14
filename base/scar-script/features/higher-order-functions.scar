@@ -1,0 +1,6 @@
+func applyTwice(fn: func(int) int, value: int) int {
+  return fn(fn(value))
+}
+
+val result = applyTwice((x: int) => x + 3, 4)
+print(result)

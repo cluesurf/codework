@@ -1,0 +1,20 @@
+use <buffer.kav> as buf
+
+pub linear datatype ScopeGuard {
+    | ScopeGuard(cstr)
+}
+
+pub fn release(guard_val: ScopeGuard, out: buf::Buffer) -> buf::Buffer {
+    val ~ScopeGuard(name) = guard_val
+    out |> buf::puts("drop:") |> buf::puts(name) |> buf::puts("\n")
+}
+
+pub fn main(w: World) -> World {
+    val outer = ScopeGuard("outer")
+    val inner = ScopeGuard("inner")
+    val _ = buf::stdout(w)
+        |> release(inner)
+        |> release(outer)
+        |> buf::close()
+    w
+}

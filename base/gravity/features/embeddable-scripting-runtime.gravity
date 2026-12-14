@@ -1,0 +1,12 @@
+// Host C99 embedding via <gravity_compiler.h> and <gravity_vm.h>:
+// gravity_compiler_t *compiler = gravity_compiler_create(&delegate);
+// gravity_closure_t *closure = gravity_compiler_run(compiler, "func main() { return 6 * 7 }", len, 0, true, true);
+// gravity_vm *vm = gravity_vm_new(&delegate);
+// gravity_compiler_transfer(compiler, vm);
+// gravity_vm_runmain(vm, closure);
+// gravity_value_t result = gravity_vm_result(vm); // 42
+// gravity_vm_free(vm);
+
+func main() {
+    return 6 * 7
+}

@@ -1,0 +1,16 @@
+var probeCount = 0
+
+func safeDivides(divisor, dividend) {
+    return divisor != 0 && (dividend % divisor == 0)
+}
+
+func probeSideEffect() {
+    probeCount += 1
+    return true
+}
+
+func main() {
+    var divided = safeDivides(0, 10)
+    var skipped = true || probeSideEffect()
+    System.print("divided=\(divided) skipped=\(skipped) probes=\(probeCount)")
+}

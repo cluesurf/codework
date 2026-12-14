@@ -1,0 +1,5 @@
+pub fn char_codes() -> (int, int) {
+    val letter: u8 = 'A'
+    val omega_code: int = 937 // Unicode scalar for 'Ω'
+    (letter as int, omega_code)
+}

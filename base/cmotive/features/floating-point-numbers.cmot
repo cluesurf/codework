@@ -1,0 +1,20 @@
+Plugin Sys::Stdio
+
+Double
+CircleArea
+radius : Double
+()
+{
+    Return 3.141592653589793 * radius * radius;
+}
+
+I32
+main
+()
+{
+    area : Double = CircleArea(2.5);
+    posInf : Double = 1.0 / 0.0;
+    nanVal : Double = 0.0 / 0.0;
+    cout.expect("%.6f %d\n").write(area, (I32)(nanVal != nanVal));
+    Return 0;
+}

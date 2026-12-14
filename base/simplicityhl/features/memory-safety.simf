@@ -1,0 +1,15 @@
+fn sum_elem(x: u32, acc: u32) -> u32 {
+    let (_, total): (bool, u32) = jet::add_32(acc, x);
+    total
+}
+
+fn main() {
+    // Pure value semantics guarantee memory safety without pointers or GC
+    let values: [u32; 3] = [10, 20, 30];
+    let total: u32 = array_fold::<sum_elem, 3>(values, 0);
+    let [a, b, _]: [u32; 3] = values;
+    let updated: [u32; 3] = [a, b, 35];
+    let [_, _, last]: [u32; 3] = updated;
+    assert!(jet::eq_32(total, 60));
+    assert!(jet::eq_32(last, 35));
+}

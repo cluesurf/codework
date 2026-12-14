@@ -1,0 +1,16 @@
+from Standard.Base import all
+
+type Port_Error
+    Invalid message
+    Privileged port
+
+parse_port (raw : Text) -> Integer ! Port_Error =
+    n = Integer.parse raw . catch _ -> Error.throw (Port_Error.Invalid raw)
+    if (n >= 1) && (n <= 65535) then n else Error.throw (Port_Error.Invalid raw)
+
+check_privileged (port : Integer) -> Integer ! Port_Error =
+    if port < 1024 then Error.throw (Port_Error.Privileged port) else port
+
+validate_port (raw : Text) -> Integer ! Port_Error =
+    port = parse_port raw
+    check_privileged port

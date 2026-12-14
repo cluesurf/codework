@@ -1,0 +1,22 @@
+Plugin Sys::Stdio
+
+I32
+SumPowersOfTwo
+()
+{
+    sum : I32 = 0;
+    x : I32 = 1;
+    For ( x = 1; x < 100; x *= 2 )
+    {
+        sum += x;
+    }
+    Return sum;
+}
+
+I32
+main
+()
+{
+    cout.expect("%d\n").write(SumPowersOfTwo());
+    Return 0;
+}

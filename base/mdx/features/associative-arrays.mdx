@@ -1,0 +1,7 @@
+export const scores = { ada: 95, lin: 88, sam: 91 }
+export function readUpdatedLin() {
+  scores['lin'] = 92
+  return scores['lin']
+}
+
+<p>Lin score: {readUpdatedLin()}</p>

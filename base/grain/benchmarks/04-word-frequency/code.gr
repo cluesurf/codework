@@ -4,6 +4,7 @@ from "array" include Array
 from "buffer" include Buffer
 from "bytes" include Bytes
 from "map" include Map
+from "uint8" include Uint8
 
 provide let countWords = (content: Bytes, topCount: Number) => {
   let counts = Map.make()
@@ -13,11 +14,11 @@ provide let countWords = (content: Bytes, topCount: Number) => {
 
   let mut index = 0
   while (index < length) {
-    let raw = Bytes.getInt8U(index, content)
+    let raw = Uint8.toNumber(Bytes.getUint8(index, content))
     if (raw >= 65 && raw <= 90) {
-      Buffer.addInt8(raw + 32, current)
+      Buffer.addUint8(Uint8.fromNumber(raw + 32), current)
     } else if (raw >= 97 && raw <= 122) {
-      Buffer.addInt8(raw, current)
+      Buffer.addUint8(Uint8.fromNumber(raw), current)
     } else if (Buffer.length(current) > 0) {
       let word = Buffer.toString(current)
       Buffer.clear(current)

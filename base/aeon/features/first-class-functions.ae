@@ -1,0 +1,11 @@
+def addOne (x:Int) : Int := x + 1;
+def square (x:Int) : Int := x * x;
+
+def applyAll (fns:List (Int -> Int)) (value:Int) : Int :=
+  match fns with
+  | [] -> value
+  | f :: rest -> applyAll rest (f value);
+
+def main (_:Int) : Int :=
+  let pipeline : List (Int -> Int) = [addOne, square] in
+  applyAll pipeline 3

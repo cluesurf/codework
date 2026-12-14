@@ -1,0 +1,18 @@
+{
+  "kind": "fn",
+  "id": "fn-safe-divides",
+  "name": "safe_divides",
+  "params": [
+    { "kind": "param", "id": "p-div", "name": "divisor", "type": { "kind": "basic", "name": "Int" } },
+    { "kind": "param", "id": "p-num", "name": "dividend", "type": { "kind": "basic", "name": "Int" } }
+  ],
+  "effects": ["pure"],
+  "returnType": { "kind": "basic", "name": "Bool" },
+  "body": [
+    {
+      "kind": "binop", "id": "op-and", "op": "and",
+      "left": { "kind": "binop", "id": "cmp-nz", "op": "!=", "left": { "kind": "ident", "id": "id-d1", "name": "divisor" }, "right": { "kind": "literal", "id": "l-0", "value": 0 } },
+      "right": { "kind": "binop", "id": "cmp-mod", "op": "==", "left": { "kind": "binop", "id": "op-mod", "op": "%", "left": { "kind": "ident", "id": "id-n", "name": "dividend" }, "right": { "kind": "ident", "id": "id-d2", "name": "divisor" } }, "right": { "kind": "literal", "id": "l-0b", "value": 0 } }
+    }
+  ]
+}

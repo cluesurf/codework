@@ -4,6 +4,20 @@
 #include <stdlib.h>
 #include <string.h>
 
+#if defined(__has_feature) && __has_feature(objc_arc)
+#define OBJC_ARC_ENABLED 1
+#define OBJC_AUTORELEASE(x) (x)
+#define OBJC_RELEASE(x) ((void)0)
+#define OBJC_POOL_BEGIN @autoreleasepool {
+#define OBJC_POOL_END }
+#else
+#define OBJC_ARC_ENABLED 0
+#define OBJC_AUTORELEASE(x) [(x) autorelease]
+#define OBJC_RELEASE(x) [(x) release]
+#define OBJC_POOL_BEGIN { NSAutoreleasePool *_objc_pool = [[NSAutoreleasePool alloc] init];
+#define OBJC_POOL_END [_objc_pool drain]; }
+#endif
+
 typedef struct {
     char *word;
     size_t len;
@@ -99,22 +113,58 @@ static void mapFree(WordMap *map) {
     free(map->slots);
 }
 
-@interface WordEntry : NSObject
+@interface WordEntry : NSObject {
+    NSString *_word;
+    uint64_t _count;
+}
 @property (nonatomic, copy) NSString *word;
 @property (nonatomic, assign) uint64_t count;
 @end
 
 @implementation WordEntry
+@synthesize word = _word;
+@synthesize count = _count;
+
+#if !OBJC_ARC_ENABLED
+- (void)dealloc {
+    [_word release];
+    [super dealloc];
+}
+#endif
 @end
 
-@interface FrequencyResult : NSObject
-@property (nonatomic, strong) NSArray<WordEntry *> *entries;
+@interface FrequencyResult : NSObject {
+    NSArray *_entries;
+    uint64_t _total;
+    size_t _unique;
+}
+@property (nonatomic, retain) NSArray *entries;
 @property (nonatomic, assign) uint64_t total;
 @property (nonatomic, assign) size_t unique;
 @end
 
 @implementation FrequencyResult
+@synthesize entries = _entries;
+@synthesize total = _total;
+@synthesize unique = _unique;
+
+#if !OBJC_ARC_ENABLED
+- (void)dealloc {
+    [_entries release];
+    [super dealloc];
+}
+#endif
 @end
+
+static NSInteger compareWordEntries(id lhs, id rhs, void *context) {
+    (void)context;
+    WordEntry *a = (WordEntry *)lhs;
+    WordEntry *b = (WordEntry *)rhs;
+    if (b.count != a.count) {
+        return b.count > a.count ? NSOrderedDescending : NSOrderedAscending;
+    }
+    return [a.word compare:b.word options:NSLiteralSearch];
+}
 
 static FrequencyResult *countWordsInData(NSData *data) {
     const uint8_t *bytes = (const uint8_t *)data.bytes;
@@ -159,22 +209,18 @@ static FrequencyResult *countWordsInData(NSData *data) {
         total++;
     }
 
-    NSMutableArray<WordEntry *> *entries = [NSMutableArray arrayWithCapacity:map.size];
+    NSMutableArray *entries = [NSMutableArray arrayWithCapacity:map.size];
     for (size_t i = 0; i < map.capacity; i++) {
         if (map.slots[i].word) {
             WordEntry *entry = [[WordEntry alloc] init];
             entry.word = [NSString stringWithUTF8String:map.slots[i].word];
             entry.count = map.slots[i].count;
             [entries addObject:entry];
+            OBJC_RELEASE(entry);
         }
     }
 
-    [entries sortUsingComparator:^NSComparisonResult(WordEntry *a, WordEntry *b) {
-        if (b.count != a.count) {
-            return b.count > a.count ? NSOrderedDescending : NSOrderedAscending;
-        }
-        return [a.word compare:b.word options:NSLiteralSearch];
-    }];
+    [entries sortUsingFunction:compareWordEntries context:NULL];
 
     FrequencyResult *result = [[FrequencyResult alloc] init];
     result.entries = entries;
@@ -183,5 +229,5 @@ static FrequencyResult *countWordsInData(NSData *data) {
 
     free(wordBuf);
     mapFree(&map);
-    return result;
+    return OBJC_AUTORELEASE(result);
 }

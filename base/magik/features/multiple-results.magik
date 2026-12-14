@@ -1,0 +1,9 @@
+_global divmod << _proc(dividend, divisor)
+  >> dividend _div divisor, dividend _mod divisor
+_endproc
+$
+_block
+  _local (q, r) << divmod(17, 5)
+  write("q=", q, " r=", r)
+_endblock
+$

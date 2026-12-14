@@ -8,5 +8,5 @@ InputPath ← °□ ⊢ Pos
 TopN ← ⨬(10|⋕ °□ ⊡1 Pos) >1 ⧻ Pos
 
 Raw ← &fras InputPath
-Lines ← ⍥(◌ CountWords TopN Raw) Iters []
+Lines ← ⍥(CountWords TopN Raw ◌) Iters []
 ≡(&p °□) Lines

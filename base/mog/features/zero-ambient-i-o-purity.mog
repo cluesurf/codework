@@ -1,0 +1,8 @@
+// No `requires` declaration: Mog grants zero ambient clock, filesystem, or env primitives.
+pub fn normalize_name(s: string) -> string {
+  return s.trim().to_lower();
+}
+
+fn main() -> string {
+  return normalize_name(" Ada ");
+}

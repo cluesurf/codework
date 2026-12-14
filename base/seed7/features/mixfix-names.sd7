@@ -1,0 +1,18 @@
+$ include "seed7_05.s7i";
+
+$ syntax expr: .if.().then.().else.() is -> 25;
+
+const func integer: if (in boolean: cond) then (ref func integer: a) else (ref func integer: b) is func
+  result
+    var integer: chosen is 0;
+  begin
+    case cond of
+      when {TRUE}:  chosen := a;
+      when {FALSE}: chosen := b;
+    end case;
+  end func;
+
+const proc: main is func
+  begin
+    writeln(if TRUE then 10 else 20);
+  end func;

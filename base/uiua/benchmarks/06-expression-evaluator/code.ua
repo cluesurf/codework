@@ -7,7 +7,7 @@ FormatFixedSix ← |1 (
     ⨬("" | "-") × ⊃(<0 | >0 ⌊ +0.5 × 1000000 ⌵)
   | ⌊ ÷ 1000000 ⌊ +0.5 × 1000000 ⌵
   | PadSix $"_" ◿ 1000000 ⌊ +0.5 × 1000000 ⌵
-  ) ⨬(∘ | ◌ 0) < 1e-12 ⌵ .
+  ) ⨬(∘ | 0 ◌) < 1e-12 ⌵ .
 )
 
 IsWs ← |1 (
@@ -29,14 +29,14 @@ IsIdentRest ← |1 (
 IsIdent ← |1 (
   ⨬(
     × ⊃(IsIdentFirst ⊢ | /× IsIdentRest ↘1) - @\0
-  | ◌ 0
+  | 0 ◌
   ) =0 ⧻ .
 )
 
 IsDigits ← |1 (
   ⨬(
     /× × ⊃(≥48|≤57) - @\0
-  | ◌ 0
+  | 0 ◌
   ) =0 ⧻ .
 )
 
@@ -47,24 +47,24 @@ CheckDotNumber ← |2 (
 IsNumberBody ← |1 (
   ⨬(
     ⨬(
-      ◌◌ 0
+      0 ◌◌
     | CheckDotNumber ⊃(⊢ ∘ | ⋅∘)
     ) =1 ⧻ .
-  | ◌ IsDigits
+  | IsDigits ◌
   ) =0 ⧻ . ⊚ =@. .
 )
 
 IsNumber ← |1 (
   ⨬(
     IsNumberBody ⨬(∘ | ↘1) =@- ⊢ .
-  | ◌ 0
+  | 0 ◌
   ) =0 ⧻ .
 )
 
 Tokenize ← |1 (
   ⨬(
     ⊜□ ⊃(¬ IsWs | ∘) /◇⊂ ≡(⨬(□ $"_" | □ $" _ ") ↥ ⊃(=@( | =@)) .)
-  | ◌ []
+  | [] ◌
   ) =0 ⧻ .
 )
 
@@ -94,7 +94,7 @@ WithBinding ← |3 (
 )
 
 IsFinite ← |1 (
-  ¬ ↥ ⊃(= ∞ ⌵ | ≠ . .)
+  ¬ ↥ ⊃(= ∞ ⌵ | ≠ .)
 )
 
 CheckFiniteRes ← |2 (
@@ -106,7 +106,7 @@ CheckFiniteRes ← |2 (
 
 CurTok ← |1 (°□ ⊡ ⊃(Pos | Toks))
 AtEnd ← |1 (≥ ⊃(⧻ Toks | Pos))
-AtClose ← |1 (⨬(≍ ")" CurTok | ◌ 0) ⊃(AtEnd | ∘))
+AtClose ← |1 (⨬(≍ ")" CurTok | 0 ◌) ⊃(AtEnd | ∘))
 StepPos ← |1 (WithPos ⊃(+1 Pos | ∘))
 
 LookupVar ← |2 (
@@ -185,10 +185,10 @@ FinishOp ← |2 (
 ExpectedArity ← |1 (
   ⨬(
     ⨬(
-      ⨬(◌ ¯1 | ◌ 3) ≍ "clamp" .
-    | ◌ 2
+      ⨬(¯1 ◌ | 3 ◌) ≍ "clamp" .
+    | 2 ◌
     ) ↥ ⊃(≍ "min" | ↥ ⊃(≍ "max" | ≍ "pow")) .
-  | ◌ 1
+  | 1 ◌
   ) ≍ "abs" .
 )
 
@@ -307,7 +307,7 @@ EvalStep ← |1 (
 TrimLine ← |1 (
   ⨬(
     ↘ ⊃(⊢ ∘ | ↙ ⊃(+1 ⊣ ∘ | ⋅∘))
-  | ◌◌ ""
+  | "" ◌◌
   ) ⊃(=0 ⧻ ∘ | ∘ | ⋅∘) ⊃(⊚ ¬ IsWs | ∘)
 )
 
@@ -315,7 +315,7 @@ FormatLineRes ← |2 (
   ⨬(
     ⨬(
       □ $"ok _" FormatFixedSix ResVal ⋅∘
-    | ◌◌ □ "error syntax_error"
+    | □ "error syntax_error" ◌◌
     ) ⊃(≠ ⊃(∘ | ResPos ⋅∘) | ∘ | ⋅∘)
   | □ $"error _" ResErr ⋅∘
   ) ⊃(>0 ⧻ ResErr ⋅∘ | ∘ | ⋅∘)
@@ -330,9 +330,9 @@ EvaluateLines ← |1 (
     ▽ ⊃(≡(>0 ⧻ °□) | ∘) ≡(
       ⨬(
         EvalOneLine
-      | ◌ □ ""
+      | □ "" ◌
       ) ⊃(↥ ⊃(=0 ⧻ | =@# ⊢ ⊂ : " ") | ∘) TrimLine °□
     ) ⊜□ ≠@\n .
-  | ◌ []
+  | [] ◌
   ) =0 ⧻ .
 )

@@ -1,0 +1,8 @@
+def isReady : Bool := true;
+def hasError : Bool := false;
+
+def canProceed : Bool := isReady && !hasError;
+def blocked : Bool := !isReady || hasError;
+
+# Using integer 1 where Bool is required fails type checking
+def main (_:Int) : (Bool, Bool) := (canProceed, blocked)

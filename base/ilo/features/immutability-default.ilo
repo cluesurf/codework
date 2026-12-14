@@ -1,0 +1,12 @@
+^26.5
+-- Bindings with = are immutable; explicit mutable cells use :=
+runBindings >L n;
+  base = 10;
+  next = +base 5;
+  counter := 0;
+  counter := +counter 1;
+  counter := +counter 1;
+  [base, next, counter]
+
+main >L n;
+  runBindings

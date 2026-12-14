@@ -1,0 +1,9 @@
+_global compute_score << _proc()
+  _local score << 10
+  score << score + 15
+  score << 40
+  >> score
+_endproc
+$
+write(compute_score())
+$

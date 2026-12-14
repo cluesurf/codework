@@ -1,0 +1,11 @@
+import stats { min, max }
+
+fn main() -> i32 {
+  let low = min(3, 7)
+  let high = max(3, 7)
+  // Compile-time error: `abs` was not imported from `stats`.
+  // let invalid = abs(-3)
+  println(low)
+  println(high)
+  return 0
+}

@@ -1,0 +1,19 @@
+$ include "seed7_05.s7i";
+
+var integer: tick is 0;
+
+const func integer: nextTick is func
+  result
+    var integer: current is 0;
+  begin
+    tick +:= 1;
+    current := tick;
+  end func;
+
+const func integer: repeatTwice (ref func integer: valueExpression) is
+  return valueExpression + valueExpression;
+
+const proc: main is func
+  begin
+    writeln(repeatTwice(nextTick));
+  end func;

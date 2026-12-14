@@ -1,0 +1,10 @@
+$ include "seed7_05.s7i";
+
+# Returns twice the given integer value.
+const func integer: doubleValue (in integer: n) is
+  return 2 * n; # multiply input by 2
+
+const proc: main is func
+  begin
+    writeln(doubleValue(21));
+  end func;

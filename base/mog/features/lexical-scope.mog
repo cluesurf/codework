@@ -1,0 +1,11 @@
+base := 10;
+
+fn add_base(x: int) -> int {
+  return x + base;
+}
+
+fn caller() -> int {
+  base := 100;
+  // Resolves outer base (10), returning 15.
+  return add_base(5);
+}

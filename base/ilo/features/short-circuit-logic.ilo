@@ -1,0 +1,11 @@
+^26.5
+safeDivides divisor:n dividend:n >b;
+  && != divisor 0 == %dividend divisor 0
+
+probeSideEffect count:n >b;
+  next = +count 1;
+  > next 0
+
+main >L b;
+  -- Left operands determine both results, skipping division by zero and probeSideEffect
+  [safeDivides 0 10, || true probeSideEffect 0]

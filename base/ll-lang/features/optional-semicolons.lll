@@ -1,0 +1,8 @@
+module SumPair
+
+sumPair(a Int)(b Int) Int =
+    let left = a + 1
+    let right = b + 1
+    left + right
+
+result = sumPair 10 20

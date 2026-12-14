@@ -1,0 +1,15 @@
+Plugin Sys::Stdio
+
+I32
+main
+()
+{
+    maskA : U32 = 0xCU;
+    maskB : U32 = 0xAU;
+    bitAnd : U32 = maskA & maskB;
+    bitOr : U32 = maskA | maskB;
+    bitXor : U32 = maskA ^ maskB;
+    bitNot : U32 = (~maskA) & 0xFU;
+    cout.expect("%u %u %u %u\n").write(bitAnd, bitOr, bitXor, bitNot);
+    Return 0;
+}

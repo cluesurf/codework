@@ -64,7 +64,7 @@ first≢second : First ≡ Second → ⊥
 first≢second ()
 
 invariant-implies-mutex : ∀ {state} → Invariant state → MutualExclusion state
-invariant-implies-mutex (h1 , h2) (c1 , c2) with h1 c1 | h2 c2
+invariant-implies-mutex {mkState p1 p2 owner} (h1 , h2) (c1 , c2) with h1 c1 | h2 c2
 ... | refl | eq = first≢second eq
 
 initial-invariant : Invariant initialState

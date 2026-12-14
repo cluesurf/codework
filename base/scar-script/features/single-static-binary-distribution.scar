@@ -1,0 +1,4 @@
+// Build a fully statically linked executable with zero external shared libs:
+// scar build --static hello.scar -o hello
+// file hello && ldd hello
+print("Hello, Ada!")

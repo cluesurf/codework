@@ -1,0 +1,8 @@
+def list_len : (xs:List Int) -> Int := native "len";
+def list_first : (xs:List Int) -> Int := native "lambda xs: xs[0]";
+def list_last : (xs:List Int) -> Int := native "lambda xs: xs[-1]";
+
+def primes : List Int := [2, 3, 5, 7, 11];
+
+def main (_:Int) : (Int, Int, Int) :=
+  (list_len primes, list_first primes, list_last primes)

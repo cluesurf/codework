@@ -1,0 +1,33 @@
+Plugin Sys::Stdio
+#include "Sys/Thread.HMOT"
+
+slotA : Global I32 = 0;
+slotB : Global I32 = 0;
+
+Void
+SumFirstHalf
+()
+{
+    slotA = 1 + 2 + 3;
+}
+
+Void
+SumSecondHalf
+()
+{
+    slotB = 4 + 5 + 6;
+}
+
+I32
+main
+()
+{
+    t1 : Thread;
+    t2 : Thread;
+    t1.Start(SumFirstHalf);
+    t2.Start(SumSecondHalf);
+    t1.Join();
+    t2.Join();
+    cout.expect("%d\n").write(slotA + slotB);
+    Return 0;
+}

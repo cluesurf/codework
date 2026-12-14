@@ -1,0 +1,13 @@
+module WildcardPatterns
+    intent = "Discards unused tuple positions with wildcard patterns."
+    exposes [middle]
+    effects []
+
+fn middle(triple: Tuple<Int, Int, Int>) -> Int
+    ? "Extracts the second element while ignoring the first and third."
+    match triple
+        (_, y, _) -> y
+
+verify middle
+    middle((10, 20, 30)) => 20
+    middle((1, 99, 2)) => 99

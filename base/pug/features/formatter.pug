@@ -1,0 +1,6 @@
+//- Canonical 2-space Pug formatting via prettier-plugin-pug
+mixin greet(name)
+  p.greeting(lang="en")= `Hello, ${name}!`
+
+main
+  +greet("Ada")

@@ -1,0 +1,18 @@
+fn bounded_step(acc: u32, limit: u32, idx: u4) -> Either<u32, u32> {
+    let i: u32 = jet::left_pad_low_4_32(idx);
+    match jet::le_32(limit, i) {
+        true => Left(acc),
+        false => {
+            let (_, next): (bool, u32) = jet::add_32(acc, i);
+            Right(next)
+        },
+    }
+}
+
+fn main() {
+    // Only well-nested match and for_while regions compile; cross-jumps cannot be formed
+    match for_while::<bounded_step>(0, 4) {
+        Left(sum: u32) => assert!(jet::eq_32(sum, 6)),
+        Right(sum: u32) => assert!(jet::eq_32(sum, 6)),
+    }
+}

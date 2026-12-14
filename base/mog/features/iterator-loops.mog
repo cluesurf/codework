@@ -1,0 +1,8 @@
+fn total_word_length() -> int {
+  words := ["ant", "bear", "cat"];
+  total := 0;
+  for word in words {
+    total = total + word.len;
+  }
+  return total;
+}

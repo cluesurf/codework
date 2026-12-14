@@ -1,0 +1,14 @@
+val colors = [
+  "red",
+  "green",
+  "blue",
+]
+
+func joinTwo(
+  first: str,
+  second: str,
+) str {
+  return "{first}, {second}"
+}
+
+print(joinTwo(colors[0], colors[2]))

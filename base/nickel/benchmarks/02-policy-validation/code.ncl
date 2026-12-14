@@ -16,37 +16,37 @@ let is_non_empty_tag = fun tag =>
   std.is_string tag && std.string.length (std.string.trim tag) > 0
 in
 
-let Port = std.contract.from_predicate is_valid_port in
-let NonRootUid = std.contract.from_predicate (fun uid => is_integer uid && uid > 0) in
-let NonEmptyTag = std.contract.from_predicate is_non_empty_tag in
+let port_contract = std.contract.from_predicate is_valid_port in
+let non_root_uid_contract = std.contract.from_predicate (fun uid => is_integer uid && uid > 0) in
+let non_empty_tag_contract = std.contract.from_predicate is_non_empty_tag in
 
-let ServiceContract = {
+let service_contract = {
   environment | [| 'dev, 'prod |],
-  port | Port,
+  port | port_contract,
   replicas | Number,
   run_as_non_root | std.contract.from_predicate (fun flag => flag == true),
-  run_as_user | NonRootUid,
-  image_tag | NonEmptyTag,
+  run_as_user | non_root_uid_contract,
+  image_tag | non_empty_tag_contract,
 }
 in
 
-let validate_service = fun svc =>
-  let violations =
+let validate_service_fn = fun svc =>
+  let found_violations =
     (if is_valid_port svc.port then [] else ["port_out_of_range"])
     @ (if is_valid_replicas svc.environment svc.replicas then [] else ["prod_replicas_below_minimum"])
     @ (if is_non_root_user svc.run_as_non_root svc.run_as_user then [] else ["root_user_disallowed"])
     @ (if is_non_empty_tag svc.image_tag then [] else ["empty_image_tag"])
   in
   {
-    valid = std.array.length violations == 0,
-    violations = violations,
+    valid = std.array.length found_violations == 0,
+    violations = found_violations,
   }
 in
 
 {
-  Port = Port,
-  NonRootUid = NonRootUid,
-  NonEmptyTag = NonEmptyTag,
-  ServiceContract = ServiceContract,
-  validate_service = validate_service,
+  Port = port_contract,
+  NonRootUid = non_root_uid_contract,
+  NonEmptyTag = non_empty_tag_contract,
+  ServiceContract = service_contract,
+  validate_service = validate_service_fn,
 }

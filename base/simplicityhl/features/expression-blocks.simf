@@ -1,0 +1,9 @@
+fn main() {
+    let area: u32 = {
+        let width: u32 = 6;
+        let height: u32 = 7;
+        let (_, product): (u32, u32) = <(u32, u32)>::into(jet::multiply_32(width, height));
+        product
+    };
+    assert!(jet::eq_32(area, 42));
+}

@@ -1,0 +1,20 @@
+module ExhaustivenessChecking
+    intent = "Proves every TrafficLight variant is handled without a wildcard."
+    exposes [TrafficLight, nextLight]
+    effects []
+
+type TrafficLight
+    Red
+    Yellow
+    Green
+
+fn nextLight(light: TrafficLight) -> TrafficLight
+    ? "Omitting any TrafficLight variant fails compile-time exhaustiveness."
+    match light
+        TrafficLight.Red -> TrafficLight.Green
+        TrafficLight.Yellow -> TrafficLight.Red
+        TrafficLight.Green -> TrafficLight.Yellow
+
+verify nextLight
+    nextLight(TrafficLight.Red) => TrafficLight.Green
+    nextLight(TrafficLight.Yellow) => TrafficLight.Red

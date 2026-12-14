@@ -1,0 +1,11 @@
+^26.5
+evalFlags >L b;
+  isReady = true;
+  hasError = false;
+  canRun = && isReady !hasError;
+  blocked = || !isReady hasError;
+  -- Integers like 1 are rejected where b (boolean) is required
+  [canRun, blocked]
+
+main >L b;
+  evalFlags

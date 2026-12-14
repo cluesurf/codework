@@ -1,0 +1,17 @@
+{
+  "kind": "fn",
+  "id": "fn-summarize",
+  "name": "summarize",
+  "params": [],
+  "effects": ["pure"],
+  "returnType": { "kind": "basic", "name": "Int" },
+  "body": [
+    { "kind": "let", "id": "l-count", "name": "count", "value": { "kind": "literal", "id": "lit-42", "value": 42 } },
+    { "kind": "let", "id": "l-scores", "name": "scores", "value": { "kind": "array", "id": "arr-s", "elements": [{ "kind": "literal", "id": "f1", "value": 1.5 }, { "kind": "literal", "id": "f2", "value": 2.5 }] } },
+    {
+      "kind": "binop", "id": "op-sum", "op": "+",
+      "left": { "kind": "ident", "id": "id-cnt", "name": "count" },
+      "right": { "kind": "call", "id": "c-len", "fn": { "kind": "ident", "id": "id-len", "name": "array_length" }, "args": [{ "kind": "ident", "id": "id-sc", "name": "scores" }] }
+    }
+  ]
+}

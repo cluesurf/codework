@@ -1,0 +1,8 @@
+func lineTotal(unitPrice: int, quantity: int) int {
+  return unitPrice * quantity
+}
+
+val total: int = lineTotal(15, 3)
+// Compile-time error: expected int, got str.
+// val bad = lineTotal("15", 3)
+print(total)

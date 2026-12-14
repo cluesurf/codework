@@ -1,0 +1,14 @@
+module OptionalSemicolons
+    intent = "Uses newline-terminated bindings with no semicolons."
+    exposes [sumPair]
+    effects []
+
+fn sumPair(a: Int, b: Int) -> Int
+    ? "Adds one to each operand and returns their sum."
+    left = a + 1
+    right = b + 1
+    left + right
+
+verify sumPair
+    sumPair(4, 5) => 11
+    sumPair(0, 0) => 2

@@ -1,0 +1,5 @@
+MAKE "sum 0
+FOR [i 1 5 1] [
+  MAKE "sum :sum + (:i * :i)
+]
+PRINT :sum

@@ -1,0 +1,7 @@
+// Compiled directly to a native binary: entc compile hello.etpy --type=exe
+use_c "stdio.h";
+
+fn main() -> int {
+    puts("Hello, Ada!");
+    ret 0;
+}

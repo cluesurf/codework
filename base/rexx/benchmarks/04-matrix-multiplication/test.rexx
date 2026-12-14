@@ -1,4 +1,4 @@
-/* Harness for ooREXX matrix multiplication */
+/* Harness for Classic/Regina REXX matrix multiplication */
 signal on novalue
 numeric digits 17
 parse arg raw_args
@@ -24,27 +24,11 @@ if \datatype(iterations, "W") | iterations < 1 then iterations = 1
 fsize = stream(input_path, "C", "QUERY SIZE")
 raw_text = charin(input_path, 1, fsize)
 call stream input_path, "C", "CLOSE"
+flat_text = space(translate(raw_text, "   ", "0A0D09"x))
 
-n = word(raw_text, 1)
-total = n * n
-a = .array~new(total)
-b = .array~new(total)
-do idx = 1 to total
-  a[idx] = word(raw_text, 1 + idx)
+res = ""
+do iter = 1 to iterations
+  res = "./code.rexx"(flat_text)
 end
-do idx = 1 to total
-  b[idx] = word(raw_text, 1 + total + idx)
-end
-
-res = .nil
-do iterations
-  res = multiply_matrices(n, a, b)
-end
-
-say "size" res[1]
-say "trace" format_fixed6(res[2])
-say "sum" format_fixed6(res[3])
-say "corners" format_fixed6(res[4]) format_fixed6(res[5]) format_fixed6(res[6])
+say res
 exit 0
-
-::requires 'code.rexx'

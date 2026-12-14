@@ -1,0 +1,10 @@
+$ include "seed7_05.s7i";
+
+const proc: main is func
+  local
+    const char: letter is 'A';
+    const char: omega is 'Ω';
+  begin
+    writeln(ord(letter));
+    writeln(ord(omega));
+  end func;

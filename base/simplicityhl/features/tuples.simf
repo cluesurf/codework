@@ -1,0 +1,8 @@
+fn main() {
+    // ("Ada", 1843) packed as a fixed-arity heterogeneous tuple
+    let pioneer: ([u8; 3], u16) = ([0x41, 0x64, 0x61], 1843);
+    let [initial, _, _]: [u8; 3] = pioneer.0;
+    let year: u16 = pioneer.1;
+    assert!(jet::eq_8(initial, 0x41));
+    assert!(jet::eq_16(year, 1843));
+}

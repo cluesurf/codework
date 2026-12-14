@@ -1,0 +1,23 @@
+{
+  "kind": "module",
+  "id": "mod-sandbox",
+  "name": "sandboxed_reader",
+  "capabilities": [
+    { "kind": "fs_read", "path": "./config.json" }
+  ],
+  "definitions": [
+    {
+      "kind": "fn", "id": "fn-load-cfg", "name": "load_config",
+      "effects": ["reads"],
+      "params": [],
+      "returnType": { "kind": "basic", "name": "String" },
+      "body": [
+        {
+          "kind": "call", "id": "c-read",
+          "fn": { "kind": "ident", "id": "id-read", "name": "host_read_file" },
+          "args": [{ "kind": "literal", "id": "lit-cfg", "value": "./config.json" }]
+        }
+      ]
+    }
+  ]
+}

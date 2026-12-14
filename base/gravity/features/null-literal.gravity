@@ -1,0 +1,13 @@
+func display_name(nickname) {
+    if (nickname == null) {
+        return "guest"
+    }
+    return nickname
+}
+
+func main() {
+    var nickname = null
+    System.print(display_name(nickname))
+    System.print(display_name(""))
+    System.print(display_name("Ada"))
+}

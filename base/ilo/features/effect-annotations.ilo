@@ -1,0 +1,12 @@
+^26.5
+-- Effectful function declares RaisesDivZero in its signature
+divideSafe a:n b:n >R n t with RaisesDivZero;
+  == b 0 Err "division by zero";
+  Ok /a b
+
+-- Pure function carries an empty effect set and cannot call divideSafe unhandled
+addExact a:n b:n >n;
+  +a b
+
+main >n;
+  addExact 12 30

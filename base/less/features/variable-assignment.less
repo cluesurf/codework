@@ -1,0 +1,7 @@
+.score-board {
+  @score: 10;
+  @updated: (@score + 15);
+  @score: 40;
+  --previous: @updated;
+  --final-score: @score; // 40
+}

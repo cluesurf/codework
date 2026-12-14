@@ -1,0 +1,7 @@
+extern "C" fn abs(value: i32) -> i32;
+
+fn main() -> int {
+    var a: i32 = abs(-42);
+    var b: i32 = abs(17);
+    ret (int)(a + b);
+}

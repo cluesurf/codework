@@ -1,7 +1,7 @@
 #import "code.m"
 
 int main(int argc, const char *argv[]) {
-    @autoreleasepool {
+    OBJC_POOL_BEGIN
         if (argc < 2) {
             fprintf(stderr, "Usage: program <input_file> [top_n]\n");
             return 1;
@@ -30,10 +30,10 @@ int main(int argc, const char *argv[]) {
 
         size_t printCount = topN < result.entries.count ? topN : result.entries.count;
         for (size_t i = 0; i < printCount; i++) {
-            WordEntry *entry = result.entries[i];
+            WordEntry *entry = [result.entries objectAtIndex:i];
             printf("%s %llu\n", entry.word.UTF8String, (unsigned long long)entry.count);
         }
         printf("total %llu unique %zu\n", (unsigned long long)result.total, result.unique);
-    }
+    OBJC_POOL_END
     return 0;
 }

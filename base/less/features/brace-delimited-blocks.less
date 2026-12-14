@@ -1,0 +1,15 @@
+.clamp(@value, @low, @high) {
+  & when (@value < @low) {
+    --clamped: @low;
+  }
+  & when (@value > @high) {
+    --clamped: @high;
+  }
+  & when (@value >= @low) and (@value <= @high) {
+    --clamped: @value;
+  }
+}
+
+.gauge {
+  .clamp(120, 0, 100);
+}

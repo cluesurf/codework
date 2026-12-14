@@ -1,0 +1,9 @@
+module BooleanValues
+
+isReady = true
+hasError = false
+
+canProceed = isReady && !hasError
+isBlocked = !isReady || hasError
+-- Using an integer like 1 where Bool is required fails type checking
+results = (canProceed, isBlocked)

@@ -1,0 +1,7 @@
+MAKE "count 2
+MAKE "scores [10 20]
+PPROP "meta "active 1
+
+MAKE "total :count + COUNT :scores
+PRINT :total
+PRINT GPROP "meta "active

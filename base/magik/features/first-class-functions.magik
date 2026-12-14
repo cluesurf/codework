@@ -1,0 +1,11 @@
+_block
+  _local add_one << _proc(x) >> x + 1 _endproc
+  _local square << _proc(x) >> x * x _endproc
+  _local ops << {add_one, square}
+  _local value << 3
+  _for fn _over ops.fast_elements() _loop
+    value << fn(value)
+  _endloop
+  write(value)
+_endblock
+$

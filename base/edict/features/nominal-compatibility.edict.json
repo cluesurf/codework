@@ -1,0 +1,15 @@
+{
+  "kind": "module",
+  "id": "mod-nominal",
+  "name": "nominal_types",
+  "definitions": [
+    { "kind": "record", "id": "rec-account", "name": "Account", "fields": [{ "kind": "field", "id": "f-aid", "name": "id", "type": { "kind": "basic", "name": "Int" } }] },
+    { "kind": "record", "id": "rec-customer", "name": "Customer", "fields": [{ "kind": "field", "id": "f-cid", "name": "id", "type": { "kind": "basic", "name": "Int" } }] },
+    {
+      "kind": "fn", "id": "fn-close-account", "name": "close_account", "effects": ["pure"],
+      "params": [{ "kind": "param", "id": "p-acc", "name": "account", "type": { "kind": "named", "name": "Account" } }],
+      "returnType": { "kind": "basic", "name": "Int" },
+      "body": [{ "kind": "access", "id": "acc-id", "target": { "kind": "ident", "id": "id-acc", "name": "account" }, "field": "id" }]
+    }
+  ]
+}

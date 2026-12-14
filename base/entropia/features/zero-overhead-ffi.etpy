@@ -1,0 +1,5 @@
+extern "C" fn hypot(x: f64, y: f64) -> f64;
+
+fn triangleHypotenuse() -> f64 {
+    ret hypot(3.0, 4.0);
+}

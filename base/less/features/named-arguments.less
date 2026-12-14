@@ -1,0 +1,8 @@
+.connect(@host; @port; @tls) {
+  @scheme: if(@tls, "https", "http");
+  --url: "@{scheme}://@{host}:@{port}";
+}
+
+.api-client {
+  .connect(@tls: true; @port: 443; @host: "example.com");
+}

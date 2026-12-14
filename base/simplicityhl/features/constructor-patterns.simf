@@ -1,0 +1,21 @@
+type Shape = Either<u32, (u32, u32)>;
+
+fn area(shape: Shape) -> u32 {
+    match shape {
+        Left(r: u32) => {
+            let (_, r2): (u32, u32) = <(u32, u32)>::into(jet::multiply_32(r, r));
+            let (_, res): (u32, u32) = <(u32, u32)>::into(jet::multiply_32(3, r2));
+            res
+        },
+        Right(rect: (u32, u32)) => {
+            let (w, h): (u32, u32) = rect;
+            let (_, res): (u32, u32) = <(u32, u32)>::into(jet::multiply_32(w, h));
+            res
+        },
+    }
+}
+
+fn main() {
+    assert!(jet::eq_32(area(Left(2)), 12));
+    assert!(jet::eq_32(area(Right((3, 4))), 12));
+}

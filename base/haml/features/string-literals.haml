@@ -1,0 +1,5 @@
+- greeting = "Hello, \"world\"\n"
+- ends_with_lf = greeting.end_with?("\n")
+- has_quotes = greeting.include?("\"world\"")
+%pre= greeting
+%p= "#{ends_with_lf} #{has_quotes}"

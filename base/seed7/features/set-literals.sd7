@@ -1,0 +1,10 @@
+$ include "seed7_05.s7i";
+
+const type: stringSet is set of string;
+
+const proc: main is func
+  local
+    const stringSet: tags is {"red", "blue", "red", "green"};
+  begin
+    writeln(card(tags));
+  end func;

@@ -1,0 +1,23 @@
+// Red = Left(()), Yellow = Right(Left(())), Green = Right(Right(()))
+type TrafficLight = Either<(), Either<(), ()>>;
+
+fn next_light(light: TrafficLight) -> TrafficLight {
+    match light {
+        Left((): ()) => Right(Right(())),
+        Right(inner: Either<(), ()>) => match inner {
+            Left((): ()) => Left(()),
+            Right((): ()) => Right(Left(())),
+        },
+    }
+}
+
+fn main() {
+    let next: TrafficLight = next_light(Left(()));
+    match next {
+        Right(inner: Either<(), ()>) => match inner {
+            Right((): ()) => (),
+            Left((): ()) => assert!(false),
+        },
+        Left((): ()) => assert!(false),
+    }
+}

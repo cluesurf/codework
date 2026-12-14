@@ -1,0 +1,22 @@
+$ include "seed7_05.s7i";
+
+$ syntax expr: .repeat.().times.do.().end.repeat is -> 25;
+
+const proc: repeat (in integer: count) times do (in proc: body) end repeat is func
+  local
+    var integer: idx is 0;
+  begin
+    for idx range 1 to count do
+      body;
+    end for;
+  end func;
+
+const proc: main is func
+  local
+    var integer: total is 0;
+  begin
+    repeat 3 times do
+      total +:= 1;
+    end repeat;
+    writeln(total);
+  end func;

@@ -1,0 +1,19 @@
+enum TrafficLight {
+    Red,
+    Yellow,
+    Green
+}
+
+func nextLight(light) {
+    switch (light) {
+        case TrafficLight.Red: return TrafficLight.Green
+        case TrafficLight.Green: return TrafficLight.Yellow
+        default: return TrafficLight.Red
+    }
+}
+
+func main() {
+    var cur = TrafficLight.Red
+    cur = nextLight(cur)
+    System.print(cur == TrafficLight.Green)
+}

@@ -1,0 +1,26 @@
+{
+  "kind": "module",
+  "id": "mod-shapes",
+  "name": "shapes",
+  "definitions": [
+    {
+      "kind": "enum", "id": "enum-shape", "name": "Shape",
+      "variants": [
+        { "kind": "variant", "id": "v-circle", "name": "Circle", "fields": [{ "kind": "field", "id": "f-r", "name": "radius", "type": { "kind": "basic", "name": "Float" } }] },
+        { "kind": "variant", "id": "v-rect", "name": "Rectangle", "fields": [{ "kind": "field", "id": "f-w", "name": "width", "type": { "kind": "basic", "name": "Float" } }, { "kind": "field", "id": "f-h", "name": "height", "type": { "kind": "basic", "name": "Float" } }] }
+      ]
+    },
+    {
+      "kind": "fn", "id": "fn-area", "name": "area", "effects": ["pure"],
+      "params": [{ "kind": "param", "id": "p-s", "name": "shape", "type": { "kind": "named", "name": "Shape" } }],
+      "returnType": { "kind": "basic", "name": "Float" },
+      "body": [{
+        "kind": "match", "id": "m-s", "target": { "kind": "ident", "id": "id-s", "name": "shape" },
+        "arms": [
+          { "kind": "arm", "id": "a-c", "pattern": { "kind": "constructor", "name": "Circle", "fields": [{ "kind": "binding", "name": "r" }] }, "body": [{ "kind": "binop", "id": "op-pi", "op": "*", "left": { "kind": "literal", "id": "l-pi", "value": 3.14159265 }, "right": { "kind": "binop", "id": "op-r2", "op": "*", "left": { "kind": "ident", "id": "ir1", "name": "r" }, "right": { "kind": "ident", "id": "ir2", "name": "r" } } }] },
+          { "kind": "arm", "id": "a-r", "pattern": { "kind": "constructor", "name": "Rectangle", "fields": [{ "kind": "binding", "name": "w" }, { "kind": "binding", "name": "h" }] }, "body": [{ "kind": "binop", "id": "op-wh", "op": "*", "left": { "kind": "ident", "id": "iw", "name": "w" }, "right": { "kind": "ident", "id": "ih", "name": "h" } }] }
+        ]
+      }]
+    }
+  ]
+}

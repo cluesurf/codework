@@ -1,0 +1,6 @@
+# Dispatches hot summation loop to a JIT-compiled native kernel via Python FFI
+def sum_step : (n:Int | n >= 0) -> Int :=
+  native "__import__('numba').njit(lambda n: (n * (n + 1)) // 2)";
+
+def main (_:Int) : Int :=
+  sum_step 100000

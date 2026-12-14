@@ -1,0 +1,7 @@
+import project.Json_Parser as Json_Parser
+import project.Toml_Parser as Toml_Parser
+
+parse_both json_text toml_text =
+    parse_json = Json_Parser.parse
+    parse_toml = Toml_Parser.parse
+    [parse_json json_text, parse_toml toml_text]

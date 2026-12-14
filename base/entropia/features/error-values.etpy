@@ -1,0 +1,26 @@
+struct CellValue {
+    number: int,
+    error: char*,
+}
+
+fn divCell(numerator: int, divisor: int) -> CellValue {
+    var out: CellValue;
+    if divisor == 0 {
+        out.number = 0;
+        out.error = "#DIV/0!";
+        ret out;
+    }
+    out.number = numerator / divisor;
+    out.error = null;
+    ret out;
+}
+
+fn addCell(left: CellValue, right: int) -> CellValue {
+    if left.error != null {
+        ret left;
+    }
+    var out: CellValue;
+    out.number = left.number + right;
+    out.error = null;
+    ret out;
+}

@@ -1,0 +1,13 @@
+func classifyScore(score: int) str {
+  return match score {
+    100 => "perfect",
+    80..99 => "strong",
+    60..79 => "passing",
+    _ => "retry",
+  }
+}
+
+print(classifyScore(100))
+print(classifyScore(88))
+print(classifyScore(65))
+print(classifyScore(42))

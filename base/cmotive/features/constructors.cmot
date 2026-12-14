@@ -1,0 +1,35 @@
+Plugin Sys::Stdio
+
+Class
+Rectangle
+{
+    Public
+    {
+        width : I32 = 0; Block
+        height : I32 = 0; Block
+        area : I32 = 0; Block
+
+        Rectangle
+        w : I32
+        h : I32
+        ()
+        {
+            If ( (w <= 0) || (h <= 0) )
+            {
+                Throw "dimensions must be positive";
+            }
+            This->width = w;
+            This->height = h;
+            This->area = w * h;
+        }
+    }
+};
+
+I32
+main
+()
+{
+    rect : Rectangle = New (3, 6);
+    cout.expect("%d\n").write(rect.area);
+    Return 0;
+}

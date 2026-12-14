@@ -1,0 +1,14 @@
+.shadow-demo {
+  @value: "42";
+  --raw: @value;
+
+  .parsed {
+    @value: 42;
+    --int: @value;
+
+    .doubled {
+      @value: (42 * 2);
+      --result: @value; // 84
+    }
+  }
+}

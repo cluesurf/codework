@@ -1,0 +1,14 @@
+#csv {
+  .format(@a; @b) {
+    content: "@{a},@{b}";
+  }
+}
+
+#tsv {
+  .format(@a; @b) {
+    content: "@{a}\t@{b}";
+  }
+}
+
+.main-csv::after { #csv.format("ada"; "95"); }
+.main-tsv::after { #tsv.format("ada"; "95"); }

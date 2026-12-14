@@ -1,0 +1,10 @@
+fn add_ten_locally(amount: int) -> int {
+    val updated = amount + 10
+    updated
+}
+
+pub fn demo() -> (int, int) {
+    val price = 50
+    val result = add_ten_locally(price)
+    (result, price)
+}

@@ -1,0 +1,10 @@
+fn record_ping() -> () {
+    ()
+}
+
+fn main() {
+    let done: () = record_ping();
+    let unit_val: () = ();
+    let () = done;
+    let () = unit_val;
+}

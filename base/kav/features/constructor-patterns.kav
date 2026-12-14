@@ -1,0 +1,11 @@
+pub datatype Shape {
+    | Circle(int)
+    | Rect(int, int)
+}
+
+pub fn area(shape: Shape) -> int {
+    case shape of {
+    | Circle(r) => 314159 * r * r / 100000
+    | Rect(w, h) => w * h
+    }
+}

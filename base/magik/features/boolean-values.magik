@@ -1,0 +1,9 @@
+_block
+  _local is_ready << _true
+  _local has_error << _false
+  _local ok << is_ready _and _not has_error
+  _local fail << (_not is_ready) _or has_error
+  _local int_is_bool << 1.is_kind_of?(boolean)
+  write("ok=", ok, " fail=", fail, " int_is_bool=", int_is_bool)
+_endblock
+$

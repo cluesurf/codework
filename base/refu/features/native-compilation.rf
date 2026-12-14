@@ -1,0 +1,6 @@
+// Compile directly to a standalone native binary via LLVM:
+// refu --backend=llvm hello.rf -o hello && ./hello
+fn main() -> i32 {
+  println("Hello, Ada!")
+  return 0
+}

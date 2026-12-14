@@ -1,0 +1,10 @@
+class Int {
+    func isEvenNumber() {
+        return self % 2 == 0
+    }
+}
+
+func main() {
+    System.print(4.isEvenNumber())
+    System.print(7.isEvenNumber())
+}

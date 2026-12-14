@@ -1,4 +1,4 @@
-/* Harness for ooREXX hello world */
+/* Harness for Classic/Regina REXX hello world */
 signal on novalue
 parse arg raw_args
 
@@ -16,10 +16,8 @@ end
 if \datatype(iterations, "W") | iterations < 1 then iterations = 1
 
 msg = ""
-do iterations
-  msg = hello_world()
+do iter = 1 to iterations
+  msg = "./code.rexx"()
 end
 say msg
 exit 0
-
-::requires 'code.rexx'

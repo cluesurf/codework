@@ -1,0 +1,15 @@
+def sumSlice (xs:List Int) : Int :=
+  match xs with
+  | [] -> 0
+  | head :: tail -> head + sumSlice tail;
+
+def appendValue (xs:List Int) (value:Int) : List Int :=
+  match xs with
+  | [] -> [value]
+  | head :: tail -> head :: appendValue tail value;
+
+def main (_:Int) : (Int, List Int) :=
+  let data : List Int = [4, 6, 10] in
+  let total : Int = sumSlice data in
+  let updated : List Int = appendValue data 5 in
+  (total, updated)

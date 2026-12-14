@@ -1,0 +1,13 @@
+Plugin Sys::Stdio
+
+I32
+main
+()
+{
+    values : I32[4] = { 10, 20, 30, 40 };
+    ptr : I32* = &values[0];
+    third : I32 = *(ptr + 2);
+    diff : I64 = (ptr + 3) - ptr;
+    cout.expect("%d %lld\n").write(third, diff);
+    Return 0;
+}

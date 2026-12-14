@@ -1,0 +1,9 @@
+@two-minutes: 120s;
+@thirty-seconds: 30s;
+@timeout: (@two-minutes + @thirty-seconds);
+@timeout-ms: convert(@timeout, ms);
+
+.toast {
+  animation-duration: @timeout;
+  --timeout-ms: @timeout-ms;
+}

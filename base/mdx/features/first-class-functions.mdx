@@ -1,0 +1,6 @@
+export const addOne = (n) => n + 1
+export const square = (n) => n * n
+export const ops = [addOne, square]
+export const result = ops.reduce((acc, fn) => fn(acc), 3)
+
+<p>Pipeline output: {result}</p>

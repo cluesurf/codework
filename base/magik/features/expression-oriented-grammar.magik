@@ -1,0 +1,10 @@
+_block
+  _local n << 14
+  _constant label << _if n _mod 2 = 0 _then
+    >> "even"
+  _else
+    >> "odd"
+  _endif
+  write(label)
+_endblock
+$

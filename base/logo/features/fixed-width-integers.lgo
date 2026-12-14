@@ -1,0 +1,12 @@
+TO MAKEFIXED :name :val :bytes
+  PPROP :name "value :val
+  PPROP :name "bytes :bytes
+END
+
+MAKEFIXED "small 127 1
+MAKEFIXED "port 65535 2
+MAKEFIXED "counter 1000000000000 8
+
+PRINT (LIST GPROP "small "value GPROP "small "bytes)
+PRINT (LIST GPROP "port "value GPROP "port "bytes)
+PRINT (LIST GPROP "counter "value GPROP "counter "bytes)

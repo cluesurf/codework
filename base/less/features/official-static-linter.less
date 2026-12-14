@@ -1,0 +1,11 @@
+// Stylelint flags unused variable @temp and redundant boolean comparison
+@temp: 5;
+@flag: true;
+
+.lint-sample(@active) when (@active = true) {
+  color: #18181b;
+}
+
+.notice {
+  .lint-sample(@flag);
+}

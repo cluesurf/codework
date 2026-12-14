@@ -1,0 +1,18 @@
+let mut callCounter: i32 = 0
+
+fn nextIndex() -> i32 {
+  callCounter += 1
+  return 1
+}
+
+fn bumpSlot(counts: &mut [i32], getIndex: fn() -> i32) {
+  counts[getIndex()] += 5
+}
+
+fn main() -> i32 {
+  let mut counts: [i32] = [10, 20, 30]
+  bumpSlot(&mut counts, nextIndex)
+  println(counts[1])
+  println(callCounter)
+  return 0
+}

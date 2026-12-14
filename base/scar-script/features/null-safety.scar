@@ -1,0 +1,10 @@
+func findCity(code: str) str? {
+  if code == "BKY" {
+    return "Berkeley"
+  }
+  return null
+}
+
+val first = findCity("BKY") ?? "unknown"
+val second = findCity("ZZZ") ?? "unknown"
+print("{first}, {second}")

@@ -1,0 +1,12 @@
+TO PARSEPOSITIVE :text
+  IF NOT NUMBERP :text [(THROW "invalid 0)]
+  IF :text <= 0 [(THROW "invalid 0)]
+  OUTPUT :text
+END
+
+TO SAFEPARSE :text
+  OUTPUT CATCH "invalid [PARSEPOSITIVE :text]
+END
+
+PRINT SAFEPARSE "-4
+PRINT SAFEPARSE "12

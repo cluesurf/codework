@@ -1,0 +1,20 @@
+module ShortCircuitLogic
+    intent = "Short-circuits divisor checks before calling Int.mod."
+    exposes [safeDivides]
+    effects []
+
+fn dividesEvenly(divisor: Int, dividend: Int) -> Bool
+    ? "Checks whether dividend mod divisor equals zero."
+    match Int.mod(dividend, divisor)
+        Result.Ok(rem) -> rem == 0
+        Result.Err(_) -> false
+
+fn safeDivides(divisor: Int, dividend: Int) -> Bool
+    ? "Short-circuits on divisor == 0 before evaluating division."
+    match divisor != 0
+        false -> false
+        true -> dividesEvenly(divisor, dividend)
+
+verify safeDivides
+    safeDivides(0, 10) => false
+    safeDivides(5, 10) => true

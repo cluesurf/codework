@@ -1,0 +1,16 @@
+module ErrorPropagation
+
+parsePort(raw Str) Result[Int, Str] =
+    match Int.parse raw with
+    | Some p if p >= 1 && p <= 65535 -> Ok p
+    | _ -> Err "invalid port"
+
+checkPrivileged(port Int) Result[Int, Str] =
+    if port < 1024 then Err "privileged port" else Ok port
+
+validatePort(raw Str) Result[Int, Str] =
+    match parsePort raw with
+    | Err msg -> Err msg
+    | Ok port -> checkPrivileged port
+
+result = validatePort "8080"

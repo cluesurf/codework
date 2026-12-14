@@ -1,0 +1,12 @@
+// Run directly without separate compilation: verifyta hello.xta hello.q
+bool greeted = false;
+
+process HelloAda() {
+  state Start, Printed;
+  init Start;
+  trans Start -> Printed { assign greeted = true; };
+}
+
+H = HelloAda();
+system H;
+// Query: E<> H.Printed

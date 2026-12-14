@@ -1,0 +1,8 @@
+^26.5
+-- Compile to WebAssembly: ilo build --target wasm add.ilo -o add.wasm
+-- Exported add(20, 22) returns 42 inside any Wasm host
+add a:n b:n >n;
+  +a b
+
+main >n;
+  add 20 22

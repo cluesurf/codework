@@ -1,0 +1,16 @@
+int probeCount = 0;
+
+bool safeDivides(int divisor, int dividend) {
+  return divisor != 0 && (dividend % divisor == 0);
+}
+
+bool probeSideEffect() {
+  probeCount++;
+  return true;
+}
+
+bool runChecks() {
+  bool a = safeDivides(0, 10);        // false; skips modulo by zero
+  bool b = true || probeSideEffect(); // true; probeCount remains 0
+  return !a && b && probeCount == 0;
+}

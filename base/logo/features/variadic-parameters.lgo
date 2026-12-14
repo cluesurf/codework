@@ -1,0 +1,7 @@
+TO SUMALL [:values]
+  LOCALMAKE "total 0
+  FOREACH :values [MAKE "total :total + ?]
+  OUTPUT :total
+END
+
+PRINT (SUMALL 1 2 3 4)

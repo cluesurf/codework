@@ -1,0 +1,21 @@
+$ include "seed7_05.s7i";
+
+const type: Book is new struct
+    var string: title is "";
+    var integer: pages is 0;
+  end struct;
+
+const func Book: book (in string: title, in integer: pages) is func
+  result
+    var Book: b is Book.value;
+  begin
+    b.title := title;
+    b.pages := pages;
+  end func;
+
+const proc: main is func
+  local
+    const Book: sicp is book("SICP", 657);
+  begin
+    writeln(sicp.title <& " (" <& sicp.pages <& " pages)");
+  end func;

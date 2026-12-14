@@ -1,0 +1,6 @@
+-# Haml compiles templates into readable Ruby buffer source via Haml::Template
+:ruby
+  def greet(name)
+    "Hello, #{name}!"
+  end
+%p.greeting= greet("Ada")

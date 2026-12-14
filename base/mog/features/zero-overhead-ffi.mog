@@ -1,0 +1,10 @@
+// Direct QBE native call to libm `hypot` with zero marshaling or heap allocation.
+capability libm {
+  fn hypot(x: f64, y: f64) -> f64;
+}
+
+requires libm;
+
+pub fn hypotenuse() -> f64 {
+  return libm.hypot(3.0, 4.0);
+}

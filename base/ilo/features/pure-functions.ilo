@@ -1,0 +1,7 @@
+^26.5
+-- Pure signature forbids console I/O and global mutation statically
+squareSum a:n b:n >n;
+  +*a a *b b
+
+main >n;
+  squareSum 3 4

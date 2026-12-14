@@ -1,0 +1,10 @@
+from Standard.Base import all
+
+factorial n acc=1 =
+    if n <= 1 then acc else
+        @Tail_Call factorial (n - 1) (acc * n)
+
+main =
+    big_power = 2 ^ 100
+    fact_30 = factorial 30
+    IO.println [big_power, fact_30]

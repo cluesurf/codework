@@ -1,0 +1,9 @@
+def base : Int := 10;
+
+def addBase (x:Int) : Int := x + base;
+
+def caller (_:Unit) : Int :=
+  let base : Int = 100 in
+  addBase 5;
+
+def main (_:Int) : Int := caller ()

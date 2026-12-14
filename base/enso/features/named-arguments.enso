@@ -1,0 +1,5 @@
+connect host port tls =
+    scheme = if tls then "https" else "http"
+    scheme + "://" + host + ":" + port.to_text
+
+url = connect tls=True port=443 host="example.com"

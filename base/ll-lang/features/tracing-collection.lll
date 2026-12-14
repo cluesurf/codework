@@ -1,0 +1,13 @@
+module TracingCollection
+
+Node =
+    label Str
+    next Maybe[Node]
+
+buildChain =
+    let tail = Node { label = "tail", next = None }
+    let middle = Node { label = "middle", next = Some tail }
+    Node { label = "head", next = Some middle }
+
+-- Unreachable allocations are reclaimed by the target runtime tracing GC
+liveHead = buildChain

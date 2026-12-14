@@ -1,0 +1,15 @@
+module StringLiterals
+    intent = "Builds a quoted string literal with escape sequences."
+    exposes [greeting, hasLineFeed]
+    effects []
+
+fn greeting() -> String
+    ? "Contains an escaped double quote and trailing newline."
+    "Hello, \"world\"\n"
+
+fn hasLineFeed(text: String) -> Bool
+    ? "Checks that the string ends with a line feed."
+    String.endsWith(text, "\n")
+
+verify hasLineFeed
+    hasLineFeed(greeting()) => true

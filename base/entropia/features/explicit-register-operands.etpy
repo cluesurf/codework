@@ -1,0 +1,11 @@
+fn addRegisters(a: u64, b: u64) -> u64 {
+    var result: u64 = 0;
+    asm {
+        "mov rax, rcx\n"
+        "add rax, rdx",
+        in("rcx") a,
+        in("rdx") b,
+        out("rax") result,
+    };
+    ret result;
+}

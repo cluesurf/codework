@@ -1,0 +1,9 @@
+module FirstClassFunctions
+
+addOne(x Int) Int = x + 1
+square(x Int) Int = x * x
+
+ops = [addOne, square]
+
+-- Applies addOne then square to 3: 3 -> 4 -> 16
+result = List.fold (\acc fn. fn acc) 3 ops

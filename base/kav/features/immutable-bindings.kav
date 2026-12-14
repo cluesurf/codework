@@ -1,0 +1,6 @@
+pub fn demo() -> int {
+    val port = 8080
+    val next_port = port + 1
+    // Reassigning `port = 9090` is rejected at compile time
+    next_port
+}

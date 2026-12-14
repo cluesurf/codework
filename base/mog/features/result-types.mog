@@ -1,0 +1,12 @@
+fn parse_port(text: string) -> Result<int> {
+  parsed := int.parse(text);
+  match parsed {
+    ok(port) => {
+      if (port >= 1) && (port <= 65535) {
+        return ok(port);
+      }
+      return err("port out of range");
+    },
+    err(e) => return err(e),
+  }
+}

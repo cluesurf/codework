@@ -1,0 +1,9 @@
+_pragma(classify_level=basic)
+_method integer.double()
+  ## Doubles _self and returns 2 * _self.
+  ## @return {integer} twice the receiver value
+  >> _self * 2
+_endmethod
+$
+write(6.double())
+$

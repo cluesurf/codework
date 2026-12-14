@@ -1,0 +1,15 @@
+Plugin Sys::Stdio
+
+Extern
+I32
+abs
+value : I32
+();
+
+I32
+main
+()
+{
+    cout.expect("%d %d\n").write(abs(-42), abs(17));
+    Return 0;
+}

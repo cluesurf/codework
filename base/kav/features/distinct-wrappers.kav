@@ -1,0 +1,13 @@
+pub newtype Celsius = int
+pub newtype Fahrenheit = int
+
+pub fn is_boiling(temp: Celsius) -> bool {
+    val Celsius(value) = temp
+    value >= 100
+}
+
+pub fn demo() -> bool {
+    val boiling = is_boiling(Celsius(100))
+    // is_boiling(100) and is_boiling(Fahrenheit(100)) fail type checking
+    boiling
+}

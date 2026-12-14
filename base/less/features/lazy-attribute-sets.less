@@ -1,0 +1,8 @@
+@config: {
+  ok: 42;
+  unused: @undefined-error-trigger;
+};
+
+.selected {
+  --ok: @config[ok]; // selects only ok (42) without forcing unused
+}

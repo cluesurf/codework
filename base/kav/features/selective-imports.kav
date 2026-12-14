@@ -1,0 +1,8 @@
+use <stats.kav> as stats
+
+// Only min and max are bound locally; abs remains unimported in this scope.
+pub fn bounds(a: int, b: int) -> (int, int) {
+    val min = stats::min
+    val max = stats::max
+    (min(a, b), max(a, b))
+}

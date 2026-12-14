@@ -1,0 +1,23 @@
+{
+  "kind": "module",
+  "id": "mod-gc",
+  "name": "tracing_collection",
+  "definitions": [
+    {
+      "kind": "record", "id": "rec-node", "name": "Node",
+      "fields": [
+        { "kind": "field", "id": "f-label", "name": "label", "type": { "kind": "basic", "name": "String" } },
+        { "kind": "field", "id": "f-next", "name": "next", "type": { "kind": "option", "inner": { "kind": "named", "name": "Node" } } }
+      ]
+    },
+    {
+      "kind": "fn", "id": "fn-live-chain", "name": "build_live_chain", "effects": ["pure"], "params": [], "returnType": { "kind": "named", "name": "Node" },
+      "body": [
+        { "kind": "let", "id": "l-tail", "name": "tail", "value": { "kind": "record_expr", "id": "mk-tail", "name": "Node", "fields": [{ "name": "label", "value": { "kind": "literal", "id": "lt", "value": "tail" } }, { "name": "next", "value": { "kind": "enum_constructor", "id": "n0", "enumName": "Option", "variant": "None", "fields": [] } }] } },
+        { "kind": "let", "id": "l-mid", "name": "middle", "value": { "kind": "record_expr", "id": "mk-mid", "name": "Node", "fields": [{ "name": "label", "value": { "kind": "literal", "id": "lm", "value": "middle" } }, { "name": "next", "value": { "kind": "enum_constructor", "id": "s1", "enumName": "Option", "variant": "Some", "fields": [{ "name": "value", "value": { "kind": "ident", "id": "it", "name": "tail" } }] } }] } },
+        { "kind": "let", "id": "l-orphan", "name": "orphan", "value": { "kind": "record_expr", "id": "mk-orp", "name": "Node", "fields": [{ "name": "label", "value": { "kind": "literal", "id": "lo", "value": "orphan" } }, { "name": "next", "value": { "kind": "enum_constructor", "id": "n1", "enumName": "Option", "variant": "None", "fields": [] } }] } },
+        { "kind": "record_expr", "id": "mk-head", "name": "Node", "fields": [{ "name": "label", "value": { "kind": "literal", "id": "lh", "value": "head" } }, { "name": "next", "value": { "kind": "enum_constructor", "id": "s2", "enumName": "Option", "variant": "Some", "fields": [{ "name": "value", "value": { "kind": "ident", "id": "im", "name": "middle" } }] } }] }
+      ]
+    }
+  ]
+}

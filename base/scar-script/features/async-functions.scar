@@ -1,0 +1,11 @@
+async func resolveName(name: str) str {
+  return "Hello, {name}!"
+}
+
+async func fetchGreeting(name: str) str {
+  val greeting = await resolveName(name)
+  return greeting
+}
+
+val message = await fetchGreeting("Ada")
+print(message)

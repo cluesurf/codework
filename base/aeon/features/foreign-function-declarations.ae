@@ -1,0 +1,5 @@
+def c_abs : (value:Int) -> Int :=
+  native "__import__('ctypes').CDLL(None).abs";
+
+def main (_:Int) : (Int, Int) :=
+  (c_abs (-42), c_abs 17)

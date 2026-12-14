@@ -1,0 +1,12 @@
+void swapValues(int &left, int &right) {
+  int hold = left;
+  left = right;
+  right = hold;
+}
+
+int alpha = 10;
+int beta = 25;
+
+void runSwap() {
+  swapValues(alpha, beta); // alpha becomes 25, beta becomes 10
+}

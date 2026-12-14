@@ -8,10 +8,7 @@ data Bool : Set where
   true  : Bool
   false : Bool
 
-data _≡_ {A : Set} (x : A) : A → Set where
-  refl : x ≡ x
-
-infix 4 _≡_
+open import Agda.Builtin.Equality public
 
 data List (A : Set) : Set where
   []  : List A
@@ -71,7 +68,8 @@ insert-preserves-sorted x (a ∷ b ∷ rest) (sorted-cons hab hrest) with lessOr
 ... | false = insert-sorted-helper x a b rest eq hab (insert-preserves-sorted x (b ∷ rest) hrest)
 
 insert-member-to : ∀ x y xs → Member y (insert x xs) → (y ≡ x) ⊎ Member y xs
-insert-member-to x y [] here = inj₁ refl
+insert-member-to x .x [] here = inj₁ refl
+insert-member-to x y [] (there ())
 insert-member-to x y (head ∷ tail) m with lessOrEqual x head
 insert-member-to x .x (head ∷ tail) here | true = inj₁ refl
 insert-member-to x y (head ∷ tail) (there m) | true = inj₂ m
@@ -82,6 +80,7 @@ insert-member-to x y (head ∷ tail) (there m) | false with insert-member-to x y
 
 insert-member-from : ∀ x y xs → (y ≡ x) ⊎ Member y xs → Member y (insert x xs)
 insert-member-from x .x [] (inj₁ refl) = here
+insert-member-from x y [] (inj₂ ())
 insert-member-from x y (head ∷ tail) m with lessOrEqual x head
 insert-member-from x .x (head ∷ tail) (inj₁ refl) | true = here
 insert-member-from x y (head ∷ tail) (inj₂ m) | true = there m

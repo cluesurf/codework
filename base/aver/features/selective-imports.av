@@ -1,0 +1,13 @@
+// In stats.av: module Stats exposes [min, max] (abs is omitted from exposes)
+module SelectiveImports
+    intent = "Consumes only symbols explicitly exposed by Stats."
+    exposes [pickMin]
+    depends [Stats]
+    effects []
+
+fn pickMin() -> Int
+    ? "Calls exposed Stats.min; referencing unexposed Stats.abs is a compile error."
+    Stats.min(3, 7)
+
+verify pickMin
+    pickMin() => 3

@@ -1,0 +1,11 @@
+.greet(@name; @punctuation: "!") {
+  content: "Hello, @{name}@{punctuation}";
+}
+
+.welcome::before {
+  .greet("Ada");
+}
+
+.question::before {
+  .greet("Ada"; "?");
+}

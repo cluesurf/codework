@@ -1,0 +1,15 @@
+class SecretCounter {
+    private var count = 0
+
+    func next() {
+        count += 1
+        return count
+    }
+}
+
+func main() {
+    var counter = SecretCounter()
+    System.print(counter.next())
+    System.print(counter.next())
+    // Direct access to counter.count fails outside SecretCounter
+}

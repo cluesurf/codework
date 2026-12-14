@@ -1,0 +1,7 @@
+^26.5
+-- Compiled directly via Cranelift AOT: ilo build native-compilation.ilo -o hello
+hello >t;
+  "Hello, Ada!"
+
+main >_ with Io;
+  prt! hello

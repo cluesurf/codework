@@ -1,0 +1,15 @@
+mod param {
+    const INPUT: u32 = 4;
+}
+
+mod witness {
+    const EXPECTED: u64 = 16;
+}
+
+fn square(x: u32) -> u64 {
+    jet::multiply_32(x, x)
+}
+
+fn main() {
+    assert!(jet::eq_64(square(param::INPUT), witness::EXPECTED));
+}

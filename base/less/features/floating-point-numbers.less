@@ -1,0 +1,9 @@
+.circle-area(@radius) {
+  @pi: 3.141592653589793;
+  --area: (@pi * @radius * @radius); // 19.634954084936208
+}
+
+.circle-sample {
+  .circle-area(2.5);
+  --over: (1.0 / 0.0);
+}

@@ -1,0 +1,23 @@
+$ include "seed7_05.s7i";
+
+var integer: callCounter is 0;
+
+const func integer: getIndex is func
+  result
+    var integer: idx is 2;
+  begin
+    callCounter +:= 1;
+  end func;
+
+const proc: bumpSlot (inout array integer: counts, ref func integer: indexFn) is func
+  begin
+    counts[indexFn] +:= 5;
+  end func;
+
+const proc: main is func
+  local
+    var array integer: counts is [] (10, 20, 30);
+  begin
+    bumpSlot(counts, getIndex);
+    writeln(counts[2] <& ", calls=" <& callCounter);
+  end func;

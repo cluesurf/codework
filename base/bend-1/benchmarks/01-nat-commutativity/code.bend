@@ -4,10 +4,10 @@ type Unary:
 
 def to_unary(n):
   bend k = n:
-    when k == 0:
-      return Unary/Zero
-    else:
+    when k > 0:
       return Unary/Succ { predecessor: fork(k - 1) }
+    else:
+      return Unary/Zero
 
 def from_unary(u):
   fold u:

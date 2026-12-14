@@ -1,0 +1,13 @@
+fn circleArea(radius: f64) -> f64 {
+    ret 3.141592653589793 * radius * radius;
+}
+
+fn inspectFloats() -> f64 {
+    var area: f64 = circleArea(2.5);
+    var inf: f64 = 1.0 / 0.0;
+    var nan: f64 = 0.0 / 0.0;
+    if inf > area && nan != nan {
+        ret area;
+    }
+    ret 0.0;
+}

@@ -1,0 +1,8 @@
+^26.5
+-- Single source compiled to native Cranelift and WebAssembly:
+-- ilo build greet.ilo -o greet && ilo build --target wasm greet.ilo -o greet.wasm
+greet name:t >t;
+  + + "Hello, " name "!"
+
+main >t;
+  greet "Ada"

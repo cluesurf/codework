@@ -1,0 +1,10 @@
+from Standard.Base import all
+
+circle_area radius =
+    3.141592653589793 * radius * radius
+
+main =
+    area = circle_area 2.5
+    pos_inf = 1.0 / 0.0
+    not_a_num = 0.0 / 0.0
+    IO.println [area, pos_inf, not_a_num != not_a_num]

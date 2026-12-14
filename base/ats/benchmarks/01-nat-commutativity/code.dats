@@ -2,7 +2,7 @@ dataprop ADD (int, int, int) =
   | {b:nat} ADDzero (0, b, b) of ()
   | {a:nat; b:nat; r:int} ADDsucc (a + 1, b, r + 1) of ADD (a, b, r)
 
-prfun add_zero_left {a:nat} () : ADD (0, a, a) =
+prfn add_zero_left {a:nat} () : ADD (0, a, a) =
   ADDzero ()
 
 prfun add_zero_right {a:nat} .<a>. () : ADD (a, 0, a) =

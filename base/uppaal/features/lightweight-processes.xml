@@ -1,0 +1,19 @@
+chan doneA, doneB;
+int resA = 0, resB = 0, total = 0;
+
+process WorkerA() {
+  state Run, End; init Run;
+  trans Run -> End { sync doneA!; assign resA = 6 * 7; };
+}
+process WorkerB() {
+  state Run, End; init Run;
+  trans Run -> End { sync doneB!; assign resB = 3 * 5; };
+}
+process Parent() {
+  state WaitA, WaitB, Sum; init WaitA;
+  trans
+    WaitA -> WaitB { sync doneA?; },
+    WaitB -> Sum { sync doneB?; assign total = resA + resB; }; // 57
+}
+
+system WorkerA, WorkerB, Parent;

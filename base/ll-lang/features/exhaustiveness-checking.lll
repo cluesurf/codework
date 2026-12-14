@@ -1,0 +1,13 @@
+module ExhaustiveMatch
+
+TrafficLight =
+    | Red
+    | Yellow
+    | Green
+
+-- Omitting any variant fails exhaustiveness checking without a wildcard
+nextLight(light TrafficLight) TrafficLight =
+    match light with
+    | Red -> Green
+    | Yellow -> Red
+    | Green -> Yellow

@@ -1,0 +1,9 @@
+const MAX_RETRIES: int = 3;
+
+fn totalAttempts(extra: int) -> int {
+    ret MAX_RETRIES + extra;
+}
+
+fn main() -> int {
+    ret totalAttempts(2);
+}

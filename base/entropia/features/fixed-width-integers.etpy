@@ -1,0 +1,16 @@
+struct Widths {
+    small_bytes: u64,
+    port_bytes: u64,
+    counter_bytes: u64,
+}
+
+fn reportWidths() -> Widths {
+    var small: i8 = 127;
+    var port: u16 = 65535;
+    var counter: i64 = 1000000000000;
+    var out: Widths;
+    out.small_bytes = sizeof(small);
+    out.port_bytes = sizeof(port);
+    out.counter_bytes = sizeof(counter);
+    ret out;
+}

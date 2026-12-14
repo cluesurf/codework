@@ -1,0 +1,8 @@
+use <buffer.kav> as buf
+
+pub fn main(w: World) -> World {
+    val _ = buf::stdout(w)
+        |> buf::puts("ready\n")
+        |> buf::close()
+    w
+}

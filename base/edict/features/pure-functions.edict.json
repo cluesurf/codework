@@ -1,0 +1,19 @@
+{
+  "kind": "fn",
+  "id": "fn-square-sum",
+  "name": "square_sum",
+  "params": [
+    { "kind": "param", "id": "p-a", "name": "a", "type": { "kind": "basic", "name": "Int" } },
+    { "kind": "param", "id": "p-b", "name": "b", "type": { "kind": "basic", "name": "Int" } }
+  ],
+  "effects": ["pure"],
+  "returnType": { "kind": "basic", "name": "Int" },
+  "contracts": [],
+  "body": [
+    {
+      "kind": "binop", "id": "op-sum", "op": "+",
+      "left": { "kind": "binop", "id": "op-aa", "op": "*", "left": { "kind": "ident", "id": "ia1", "name": "a" }, "right": { "kind": "ident", "id": "ia2", "name": "a" } },
+      "right": { "kind": "binop", "id": "op-bb", "op": "*", "left": { "kind": "ident", "id": "ib1", "name": "b" }, "right": { "kind": "ident", "id": "ib2", "name": "b" } }
+    }
+  ]
+}

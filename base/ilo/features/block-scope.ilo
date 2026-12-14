@@ -1,0 +1,12 @@
+^26.5
+scopedTotals >L n;
+  total = 10;
+  innerTotal = (
+    total = 25;
+    total
+  );
+  -- Outer total remains 10 after inner block closes
+  [innerTotal, total]
+
+main >L n;
+  scopedTotals

@@ -1,0 +1,11 @@
+pub typedef Point2D = (int, int)
+
+pub fn manhattan(p: Point2D) -> int {
+    val (x, y) = p
+    x + y
+}
+
+pub fn demo() -> int {
+    val raw: (int, int) = (3, 4)
+    manhattan(raw)
+}

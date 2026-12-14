@@ -1,0 +1,9 @@
+.circle-area(@radius) {
+  @π: 3.14159;
+  @δ: (@radius * @radius);
+  --area: (@π * @δ);
+}
+
+.disk {
+  .circle-area(3);
+}

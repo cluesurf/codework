@@ -11,7 +11,7 @@
   "buildCommand": [
     "sh",
     "-c",
-    "mkdir -p \"$2/project\" && cp -R \"$1/.\" \"$2/project/\" && if [ ! -f \"$2/project/rescript.json\" ]; then printf '{\"name\":\"bench\",\"sources\":\".\",\"package-specs\":{\"module\":\"esmodule\",\"in-source\":true},\"suffix\":\".res.mjs\"}\\n' > \"$2/project/rescript.json\"; fi && rescript build -C \"$2/project\"",
+    "mkdir -p \"$2/project\" && cp -R \"$1/.\" \"$2/project/\" && if [ ! -f \"$2/project/rescript.json\" ]; then printf '{\"name\":\"bench\",\"sources\":\".\",\"package-specs\":{\"module\":\"esmodule\",\"in-source\":true},\"suffix\":\".res.mjs\"}\\n' > \"$2/project/rescript.json\"; fi && d=\"$(dirname \"$(readlink -f \"$(command -v rescript)\")\")\" && while [ \"$d\" != \"/\" ]; do if [ -d \"$d/node_modules/@rescript/runtime\" ]; then ln -sfn \"$d/node_modules\" \"$2/project/node_modules\"; break; fi; if [ -d \"$d/@rescript/runtime\" ]; then ln -sfn \"$d\" \"$2/project/node_modules\"; break; fi; d=\"$(dirname \"$d\")\"; done && cd \"$2/project\" && rescript build",
     "sh",
     "{benchmarkDirectory}",
     "{buildDirectory}"

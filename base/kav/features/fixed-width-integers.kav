@@ -1,0 +1,9 @@
+use <prelude.kav>
+
+pub fn fixed_widths() -> (i8, u16, i64) {
+    val small: i8 = 127
+    val port: u16 = 65535
+    val counter: i64 = 1000000000000
+    // Guaranteed widths: i8 = 1 byte, u16 = 2 bytes, i64 = 8 bytes
+    (small, port, counter)
+}

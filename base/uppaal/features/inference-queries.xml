@@ -1,0 +1,17 @@
+bool a = false, b = false;
+
+process TwoCoins() {
+  state S0, Done;
+  branchpoint Toss;
+  init S0;
+  trans
+    S0 -> Toss {},
+    Toss -> Done { probability 25; assign a = true, b = true; },
+    Toss -> Done { probability 25; assign a = true, b = false; },
+    Toss -> Done { probability 25; assign a = false, b = true; },
+    Toss -> Done { probability 25; assign a = false, b = false; };
+}
+
+C = TwoCoins();
+system C;
+// SMC posterior P(a | a || b): Pr[<=1](<> C.Done && a) / Pr[<=1](<> C.Done && (a || b))

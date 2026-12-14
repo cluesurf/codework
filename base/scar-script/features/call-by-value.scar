@@ -1,0 +1,8 @@
+func addTenLocally(mut amount: int) int {
+  amount = amount + 10
+  return amount
+}
+
+val price = 50
+val adjusted = addTenLocally(price)
+print("{adjusted}, {price}")

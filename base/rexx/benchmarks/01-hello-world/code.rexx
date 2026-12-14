@@ -1,3 +1,2 @@
-/* Pure hello-world routine in ooREXX */
-::routine hello_world public
-  return "Hello, world!"
+/* Pure hello-world routine in Classic/Regina REXX */
+return "Hello, world!"

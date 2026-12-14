@@ -1,0 +1,18 @@
+from Standard.Base import all
+from Standard.Base.Runtime.Ref import Ref
+polyglot java import java.lang.System
+
+type Link
+    Value label next
+
+make_orphan_cycle =
+    a = Ref.new Nothing
+    b = Ref.new (Link.Value "orphanB" a)
+    a.put (Link.Value "orphanA" b)
+    Nothing
+
+main =
+    head = Link.Value "head" (Link.Value "middle" (Link.Value "tail" Nothing))
+    make_orphan_cycle
+    System.gc
+    IO.println head.label

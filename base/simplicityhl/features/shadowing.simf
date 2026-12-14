@@ -1,0 +1,9 @@
+fn main() {
+    let value: [u8; 2] = [0x34, 0x32]; // ASCII "42"
+    let [tens, ones]: [u8; 2] = value;
+    assert!(jet::eq_8(tens, 0x34));
+    assert!(jet::eq_8(ones, 0x32));
+    let value: u32 = 42;
+    let (_, value): (bool, u32) = jet::add_32(value, value);
+    assert!(jet::eq_32(value, 84));
+}

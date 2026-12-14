@@ -1,0 +1,11 @@
+fn lineTotal(unitPrice: i32, quantity: i32) -> i32 {
+  return unitPrice * quantity
+}
+
+fn main() -> i32 {
+  let total: i32 = lineTotal(15, 3)
+  // Compile-time error: mismatched argument type.
+  // let bad = lineTotal("15", 3)
+  println(total)
+  return 0
+}

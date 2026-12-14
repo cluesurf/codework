@@ -1,0 +1,9 @@
+module ArrayLiterals
+
+primes = [2, 3, 5, 7, 11]
+
+summary =
+    let count = List.length primes
+    let first = List.head primes
+    let last = List.last primes
+    (count, first, last)

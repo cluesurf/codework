@@ -1,0 +1,12 @@
+// SimplicityHL resolves explicitly referenced jets and params only
+mod stats {
+    const FLOOR: u32 = 3;
+    const CEIL: u32 = 7;
+}
+
+fn main() {
+    let low: u32 = jet::min_32(stats::FLOOR, stats::CEIL);
+    let high: u32 = jet::max_32(stats::FLOOR, stats::CEIL);
+    assert!(jet::eq_32(low, 3));
+    assert!(jet::eq_32(high, 7));
+}

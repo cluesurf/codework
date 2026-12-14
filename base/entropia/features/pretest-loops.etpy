@@ -1,0 +1,14 @@
+fn halvings(n: int) -> int {
+    var steps: int = 0;
+    while n > 1 {
+        n = n / 2;
+        steps = steps + 1;
+    }
+    ret steps;
+}
+
+fn main() -> int {
+    var zero_steps: int = halvings(1);
+    var three_steps: int = halvings(8);
+    ret zero_steps + three_steps;
+}

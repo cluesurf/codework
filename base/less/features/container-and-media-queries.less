@@ -1,0 +1,13 @@
+.card-shell {
+  container-name: card;
+  container-type: inline-size;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+
+  @container card (min-width: 400px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

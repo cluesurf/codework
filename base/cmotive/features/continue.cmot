@@ -1,0 +1,20 @@
+Plugin Sys::Stdio
+
+I32
+main
+()
+{
+    items : I32[5] = { 3, -1, 4, -2, 5 };
+    sum : I32 = 0;
+    i : I32 = 0;
+    For ( i = 0; i < 5; i++ )
+    {
+        If ( items[i] < 0 )
+        {
+            Continue;
+        }
+        sum += items[i];
+    }
+    cout.expect("%d\n").write(sum);
+    Return 0;
+}

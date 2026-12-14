@@ -1,0 +1,9 @@
+use bof;
+
+fn go(args: char*, len: int) -> void {
+    var label: char* = "pi";
+    var value: f64 = 3.14159;
+    var row: char* = str.format("{s:<6} {f:.2}", label, value);
+    BeaconPrintf(CALLBACK_OUTPUT, str.format("{s}\n", row));
+    ret;
+}

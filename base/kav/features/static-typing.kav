@@ -1,0 +1,9 @@
+pub fn line_total(unit_price: int, quantity: int) -> int {
+    unit_price * quantity
+}
+
+pub fn main() -> int {
+    val total: int = line_total(15, 3)
+    // line_total("15", 3) is rejected at compile time
+    total
+}

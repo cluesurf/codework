@@ -1,0 +1,12 @@
+:ruby
+  Node = Struct.new(:name, :next_node)
+  tail = Node.new("tail", nil)
+  middle = Node.new("middle", tail)
+  head = Node.new("head", middle)
+  tap do
+    orphan_a = Node.new("A", nil)
+    orphan_b = Node.new("B", orphan_a)
+    orphan_a.next_node = orphan_b
+  end
+  GC.start
+%p= "#{head.name} -> #{head.next_node.name} -> #{head.next_node.next_node.name}"

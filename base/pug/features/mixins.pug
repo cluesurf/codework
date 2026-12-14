@@ -1,0 +1,8 @@
+mixin timestamped(text)
+  span.stamped= "[2026] " + text
+
+article.note
+  +timestamped("hello")
+
+aside.alert
+  +timestamped("disk")

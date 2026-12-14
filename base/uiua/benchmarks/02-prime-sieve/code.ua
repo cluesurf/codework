@@ -3,7 +3,7 @@ RangeStep ← |3 (
 )
 
 Multiples ← |2 (
-  RangeStep ⊃(× . .|∘|⋅∘)
+  RangeStep ⊃(× .|∘|⋅∘)
 )
 
 MarkMultiples ← |3 (
@@ -17,8 +17,8 @@ SievePrimes ← |1 (
   ⨬(
     [⊃(⧻|⊣|/+)] ⊚ ⋅⋅∘ ⍢(
       ⊃(+1|⋅∘|MarkMultiples)
-    | ≤ : × . .
+    | ≤ : × .
     ) ⊃(2|∘|⍜(↙2|×0) ▽ : 1 +1)
-  | ◌ [0 0 0]
+  | [0 0 0] ◌
   ) <2 .
 )

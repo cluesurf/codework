@@ -1,0 +1,29 @@
+Plugin Sys::Stdio
+
+I32
+Process
+ok1 : Boolean
+ok2 : Boolean
+()
+{
+    status : I32 = -1;
+    If ( Not ok1 )
+    {
+        Goto cleanup;
+    }
+    If ( Not ok2 )
+    {
+        Goto cleanup;
+    }
+    status = 0;
+cleanup:
+    cout.expect("cleaned=%d\n").write(status);
+    Return status;
+}
+
+I32
+main
+()
+{
+    Return Process(True, False) == -1 ? 0 : 1;
+}

@@ -1,0 +1,17 @@
+chan ping;
+bool sent = false;
+bool received = false;
+
+process Sender() {
+  state Ready, Done;
+  init Ready;
+  trans Ready -> Done { sync ping!; assign sent = true; };
+}
+
+process Receiver() {
+  state Wait, Done;
+  init Wait;
+  trans Wait -> Done { sync ping?; assign received = true; };
+}
+
+system Sender, Receiver;

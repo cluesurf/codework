@@ -1,0 +1,10 @@
+Plugin Sys::Stdio
+
+I32
+main
+()
+{
+    greeting : Char* = "Hello, \"world\"\n";
+    cout.expect("%s").write(greeting);
+    Return 0;
+}

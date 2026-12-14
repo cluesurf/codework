@@ -1,0 +1,11 @@
+_global factorial << _proc(n)
+  _local acc << 1
+  _for i _over 2.upto(n) _loop
+    acc *<< i
+  _endloop
+  >> acc
+_endproc
+$
+write("2**100=", 2 ** 100)
+write("30!=", factorial(30))
+$

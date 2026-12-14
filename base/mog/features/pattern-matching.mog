@@ -1,0 +1,14 @@
+fn classify_score(score: int) -> string {
+  match score {
+    100 => return "perfect",
+    80..=99 => return "strong",
+    60..=79 => return "passing",
+    _ => return "retry",
+  }
+}
+
+fn main() {
+  for s in [100, 88, 65, 42] {
+    print(classify_score(s));
+  }
+}

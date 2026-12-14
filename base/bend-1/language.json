@@ -11,7 +11,7 @@
   "runCommand": [
     "sh",
     "-c",
-    "cat \"$1\" \"$2\" > \"$3/program.bend\" && bend run-rs \"$3/program.bend\"",
+    "mkdir -p \"$3/project\" && { cat \"$1\"; printf '\\n'; cat \"$2\"; } > \"$3/project/program.bend\" && cd \"$3/project\" && HOME=\"$3/project\" TMPDIR=\"$3/project\" bend run-rs \"$3/project/program.bend\"",
     "sh",
     "{code}",
     "{source}",

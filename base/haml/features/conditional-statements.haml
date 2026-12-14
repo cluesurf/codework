@@ -1,0 +1,9 @@
+- log = []
+- [4, 0, -2].each do |n|
+  - if n > 0
+    - log << "pos"
+  - elsif n == 0
+    - log << "zero"
+  - else
+    - log << "neg"
+%p= log.join(", ")

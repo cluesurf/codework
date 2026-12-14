@@ -3,7 +3,7 @@
 #include <stdio.h>
 
 int main(int argc, const char *argv[]) {
-    @autoreleasepool {
+    OBJC_POOL_BEGIN
         if (argc < 5) {
             fprintf(stderr, "Usage: program <input_ppm> <output_pgm> <out_width> <out_height> [workers]\n");
             return 1;
@@ -55,6 +55,6 @@ int main(int argc, const char *argv[]) {
                image.sum);
 
         free(image.pixels);
-    }
+    OBJC_POOL_END
     return 0;
 }

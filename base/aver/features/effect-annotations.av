@@ -1,0 +1,18 @@
+module EffectAnnotations
+    intent = "Contrasts an effectful function with a pure function signature."
+    exposes [addExact, divideAndLog]
+    effects [Console.print]
+
+fn addExact(a: Int, b: Int) -> Int
+    ? "Pure function with an empty effect set."
+    a + b
+
+fn divideAndLog(a: Int, b: Int) -> Result<Int, String>
+    ? "Declares Console.print explicitly in its effect signature."
+    ! [Console.print]
+    res = Int.div(a, b)
+    Console.print("checked")
+    res
+
+verify addExact
+    addExact(4, 5) => 9

@@ -1,0 +1,23 @@
+Plugin Sys::Stdio
+
+I32
+Halvings
+n : I32
+()
+{
+    steps : I32 = 0;
+    While ( n > 1 )
+    {
+        n = n / 2;
+        steps += 1;
+    }
+    Return steps;
+}
+
+I32
+main
+()
+{
+    cout.expect("%d %d\n").write(Halvings(1), Halvings(16));
+    Return 0;
+}

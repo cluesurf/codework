@@ -82,7 +82,7 @@ let validateService
 
         let violations = portErrors # replicaErrors # userErrors # tagErrors
 
-        in  { valid = List/null Text violations, violations }
+        in  { valid = Natural/isZero (List/length Text violations), violations }
 
 in  { Environment
     , ContainerUser

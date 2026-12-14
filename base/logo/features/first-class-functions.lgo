@@ -1,0 +1,12 @@
+TO ADDONE :x
+  OUTPUT :x + 1
+END
+
+TO SQUARE :x
+  OUTPUT :x * :x
+END
+
+MAKE "ops [ADDONE SQUARE]
+MAKE "val 3
+FOREACH :ops [MAKE "val INVOKE ? :val]
+PRINT :val

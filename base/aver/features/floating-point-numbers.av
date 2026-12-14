@@ -1,0 +1,17 @@
+module FloatingPointNumbers
+    intent = "Computes circle area and inspects IEEE-754 Infinity and NaN."
+    exposes [circleArea, checkSpecials]
+    effects []
+
+fn circleArea(radius: Float) -> Float
+    ? "Computes pi * radius^2 with IEEE-754 Float arithmetic."
+    3.141592653589793 * radius * radius
+
+fn checkSpecials() -> Tuple<Bool, Bool>
+    ? "Verifies 1.0 / 0.0 is infinite and 0.0 / 0.0 is NaN (NaN != NaN)."
+    posInf = 1.0 / 0.0
+    nanVal = 0.0 / 0.0
+    (posInf > 1.0e300, nanVal != nanVal)
+
+verify checkSpecials
+    checkSpecials() => (true, true)

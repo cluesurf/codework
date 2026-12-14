@@ -1,0 +1,25 @@
+{
+  "kind": "module",
+  "id": "mod-cbv",
+  "name": "call_by_value",
+  "definitions": [
+    {
+      "kind": "fn", "id": "fn-add10", "name": "add_ten_locally", "effects": ["pure"],
+      "params": [{ "kind": "param", "id": "p-amt", "name": "amount", "type": { "kind": "basic", "name": "Int" } }],
+      "returnType": { "kind": "basic", "name": "Int" },
+      "body": [
+        { "kind": "let", "id": "l-amt", "name": "updated", "value": { "kind": "binop", "id": "op-10", "op": "+", "left": { "kind": "ident", "id": "ia", "name": "amount" }, "right": { "kind": "literal", "id": "l-10", "value": 10 } } },
+        { "kind": "ident", "id": "iu", "name": "updated" }
+      ]
+    },
+    {
+      "kind": "fn", "id": "fn-check", "name": "check", "effects": ["pure"], "params": [],
+      "returnType": { "kind": "tuple", "elements": [{ "kind": "basic", "name": "Int" }, { "kind": "basic", "name": "Int" }] },
+      "body": [
+        { "kind": "let", "id": "l-price", "name": "price", "value": { "kind": "literal", "id": "l-50", "value": 50 } },
+        { "kind": "let", "id": "l-res", "name": "result", "value": { "kind": "call", "id": "c-a10", "fn": { "kind": "ident", "id": "ia10", "name": "add_ten_locally" }, "args": [{ "kind": "ident", "id": "ip1", "name": "price" }] } },
+        { "kind": "tuple_expr", "id": "tup-out", "elements": [{ "kind": "ident", "id": "ir", "name": "result" }, { "kind": "ident", "id": "ip2", "name": "price" }] }
+      ]
+    }
+  ]
+}

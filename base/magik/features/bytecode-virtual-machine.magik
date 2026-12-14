@@ -1,0 +1,8 @@
+# Smallworld Magik compiles source chunks to portable VM bytecode
+# (JVM bytecode in Magik 5) and executes them on the managed runtime.
+_global hello << _proc()
+  write("Hello, Ada!")
+_endproc
+$
+hello()
+$

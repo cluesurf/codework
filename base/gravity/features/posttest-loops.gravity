@@ -1,0 +1,13 @@
+func count_digits(n) {
+    var digits = 0
+    repeat {
+        digits += 1
+        n = n / 10
+    } while (n > 0)
+    return digits
+}
+
+func main() {
+    System.print(count_digits(0))
+    System.print(count_digits(9042))
+}

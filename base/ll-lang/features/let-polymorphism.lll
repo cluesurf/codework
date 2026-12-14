@@ -1,0 +1,6 @@
+module LetPolymorphism
+
+checkIdentity =
+    let id = \x. x
+    -- Local polymorphic binding instantiates at both Int and Str
+    (id 42, id "ok")

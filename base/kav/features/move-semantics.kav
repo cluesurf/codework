@@ -1,0 +1,15 @@
+pub linear datatype TextBuffer {
+    | TextBuffer(cstr, int)
+}
+
+pub fn consume(text: TextBuffer) -> int {
+    val ~TextBuffer(_, length) = text
+    length
+}
+
+pub fn demo() -> int {
+    val owned = TextBuffer("hello", 5)
+    val size = consume(owned)
+    // Reading `owned` after moving it into consume() is rejected statically
+    size
+}

@@ -1,0 +1,10 @@
+module BrandedTypes
+
+tag UserId
+tag OrderId
+
+fetchOrder(orderId Int[OrderId]) Str =
+    "order-" + Int.toString orderId
+
+-- Zero-cost tag accepted at compile time; fetchOrder (7[UserId]) is rejected
+order = fetchOrder (7[OrderId])

@@ -1,0 +1,8 @@
+double circleArea(double radius) {
+  return 3.141592653589793 * radius * radius;
+}
+
+double area = circleArea(2.5); // 19.634954084936208
+double infVal = 1.0 / 0.0;     // Infinity
+double nanVal = 0.0 / 0.0;     // NaN
+bool nanDiffers = (nanVal != nanVal);

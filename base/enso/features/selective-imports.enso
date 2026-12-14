@@ -1,0 +1,5 @@
+from project.Stats import min, max
+
+bounds a b =
+    # Only min and max are imported; abs is unbound in this module.
+    [min a b, max a b]

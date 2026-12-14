@@ -1,0 +1,5 @@
+val port = 8080
+val nextPort = port + 1
+// Compile-time error: cannot reassign immutable `val` binding.
+// port = 9090
+print(nextPort)

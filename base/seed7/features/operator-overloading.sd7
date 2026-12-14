@@ -1,0 +1,24 @@
+$ include "seed7_05.s7i";
+
+const type: Vec2 is new struct
+    var integer: x is 0;
+    var integer: y is 0;
+  end struct;
+
+const func Vec2: vec2 (in integer: x, in integer: y) is func
+  result
+    var Vec2: v is Vec2.value;
+  begin
+    v.x := x;
+    v.y := y;
+  end func;
+
+const func Vec2: (in Vec2: a) + (in Vec2: b) is
+  return vec2(a.x + b.x, a.y + b.y);
+
+const proc: main is func
+  local
+    const Vec2: sum is vec2(1, 2) + vec2(3, 4);
+  begin
+    writeln(sum.x <& ", " <& sum.y);
+  end func;

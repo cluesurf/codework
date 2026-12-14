@@ -1,0 +1,17 @@
+fn classify_temp(temp: u32) -> u8 {
+    // 2 = "hot", 1 = "mild", 0 = "cold"
+    let tier: u8 = match jet::le_32(30, temp) {
+        true => 2,
+        false => match jet::le_32(15, temp) {
+            true => 1,
+            false => 0,
+        },
+    };
+    tier
+}
+
+fn main() {
+    assert!(jet::eq_8(classify_temp(32), 2));
+    assert!(jet::eq_8(classify_temp(20), 1));
+    assert!(jet::eq_8(classify_temp(10), 0));
+}

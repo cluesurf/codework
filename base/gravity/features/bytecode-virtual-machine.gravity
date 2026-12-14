@@ -1,0 +1,10 @@
+// Compile to portable Gravity register-VM bytecode and execute:
+//   gravity -c hello.gravity -o hello.g
+//   gravity -x hello.g
+func hello() {
+    System.print("Hello, Ada!")
+}
+
+func main() {
+    hello()
+}

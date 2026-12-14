@@ -1,0 +1,27 @@
+def_slotted_exemplar(:bank_account, {
+  {:owner, _unset, :readable},
+  {:balance, 0, :readable}
+})
+$
+_method bank_account.new(owner, balance)
+  >> _clone.init(owner, balance)
+_endmethod
+$
+_method bank_account.init(owner, balance)
+  .owner << owner
+  .balance << balance
+  >> _self
+_endmethod
+$
+_method bank_account.deposit(amount)
+  .balance +<< amount
+  >> .balance
+_endmethod
+$
+_block
+  _local ada << bank_account.new("Ada", 100)
+  _local bob << bank_account.new("Bob", 100)
+  ada.deposit(50)
+  write(ada.owner, "=", ada.balance, " ", bob.owner, "=", bob.balance)
+_endblock
+$

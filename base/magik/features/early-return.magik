@@ -1,0 +1,11 @@
+_global first_even << _proc(nums)
+  _for n _over nums.fast_elements() _loop
+    _if n _mod 2 = 0 _then
+      _return n
+    _endif
+  _endloop
+  >> -1
+_endproc
+$
+write(first_even({3, 7, 8, 10}), " ", first_even({1, 5, 9}))
+$

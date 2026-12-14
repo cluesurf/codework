@@ -1,0 +1,7 @@
+MAKE "maskA 12 ; 0b1100
+MAKE "maskB 10 ; 0b1010
+
+PRINT BITAND :maskA :maskB
+PRINT BITOR :maskA :maskB
+PRINT BITXOR :maskA :maskB
+PRINT BITAND (BITNOT :maskA) 15

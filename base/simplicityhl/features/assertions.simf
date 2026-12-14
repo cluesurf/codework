@@ -1,0 +1,8 @@
+fn positive_ratio(numerator: u32, denominator: u32) -> u32 {
+    assert!(jet::lt_32(0, denominator));
+    jet::divide_32(numerator, denominator)
+}
+
+fn main() {
+    assert!(jet::eq_32(positive_ratio(20, 4), 5));
+}

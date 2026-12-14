@@ -1,0 +1,9 @@
+_block
+  _local small_vec << signed_byte_vector.new_with(127)
+  _local port_vec << unsigned_short_vector.new_with(65535)
+  _local counter_vec << signed_long_vector.new_with(1000000000000)
+  write("Int8=", small_vec[1], " (1 byte)")
+  write("UInt16=", port_vec[1], " (2 bytes)")
+  write("Int64=", counter_vec[1], " (8 bytes)")
+_endblock
+$

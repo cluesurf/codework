@@ -1,0 +1,15 @@
+struct Node {
+  label: str
+  next: Node?
+}
+
+val tail = Node{ label: "tail", next: null }
+val middle = Node{ label: "middle", next: tail }
+val head = Node{ label: "head", next: middle }
+{
+  mut orphanA = Node{ label: "a", next: null }
+  mut orphanB = Node{ label: "b", next: orphanA }
+  orphanA.next = orphanB
+}
+gc.collect()
+print(head.label)

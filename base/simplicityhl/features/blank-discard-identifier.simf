@@ -1,0 +1,8 @@
+fn second_value(pair: (u32, u32)) -> u32 {
+    let (_, second): (u32, u32) = pair;
+    second
+}
+
+fn main() {
+    assert!(jet::eq_32(second_value((10, 42)), 42));
+}

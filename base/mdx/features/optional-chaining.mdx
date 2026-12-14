@@ -1,0 +1,6 @@
+export function readCity(user) {
+  return user?.profile?.city ?? 'unknown'
+}
+
+- Missing profile: `{readCity({ profile: null })}`
+- Present profile: `{readCity({ profile: { city: 'London' } })}`

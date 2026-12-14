@@ -1,0 +1,19 @@
+fn inspect_byte(acc: u32, header: [u8; 8], idx: u4) -> Either<u32, u32> {
+    let done: bool = jet::le_32(8, jet::left_pad_low_4_32(idx));
+    match done {
+        true => Left(acc),
+        false => {
+            let (_, next): (bool, u32) = jet::add_32(acc, 1);
+            Right(next)
+        },
+    }
+}
+
+fn main() {
+    // Statically bounded to <= 8 steps; unbounded while loops are disallowed
+    let header: [u8; 8] = [1, 2, 3, 4, 5, 6, 7, 8];
+    match for_while::<inspect_byte>(0, header) {
+        Left(count: u32) => assert!(jet::eq_32(count, 8)),
+        Right(count: u32) => assert!(jet::eq_32(count, 8)),
+    }
+}

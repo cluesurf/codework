@@ -1,0 +1,9 @@
+module BlockScope
+
+scopedTotals =
+    let total = 10
+    let innerTotal =
+        let total = 25
+        total
+    -- Outer total stays 10 after the indented block ends
+    (innerTotal, total)

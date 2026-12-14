@@ -1,0 +1,23 @@
+// Left(radius) for Circle, Right((width, height)) for Rectangle
+type Shape = Either<u32, (u32, u32)>;
+
+fn area_scaled(shape: Shape) -> u32 {
+    match shape {
+        Left(r: u32) => {
+            let (_, r2): (u32, u32) = <(u32, u32)>::into(jet::multiply_32(r, r));
+            let (_, a): (u32, u32) = <(u32, u32)>::into(jet::multiply_32(314159, r2));
+            a
+        },
+        Right(dims: (u32, u32)) => {
+            let (w, h): (u32, u32) = dims;
+            let (_, raw): (u32, u32) = <(u32, u32)>::into(jet::multiply_32(w, h));
+            let (_, a): (u32, u32) = <(u32, u32)>::into(jet::multiply_32(raw, 100000));
+            a
+        },
+    }
+}
+
+fn main() {
+    assert!(jet::eq_32(area_scaled(Left(2)), 1256636));
+    assert!(jet::eq_32(area_scaled(Right((3, 4))), 1200000));
+}

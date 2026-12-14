@@ -1,0 +1,13 @@
+module PhantomParameters
+
+tag UserTag
+tag OrderTag
+
+TaggedId[Tag] =
+    value Int[Tag]
+
+findUser(id TaggedId[UserTag]) Str =
+    "user-" + Int.toString id.value
+
+-- Passing TaggedId { value = 7[OrderTag] } to findUser fails at compile time
+user = findUser (TaggedId { value = 7[UserTag] })

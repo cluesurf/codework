@@ -1,0 +1,8 @@
+pub fn demo() -> (int, int) {
+    val total = 10
+    val inner_total = {
+        val total = 25
+        total
+    }
+    (inner_total, total)
+}

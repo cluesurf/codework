@@ -1,0 +1,13 @@
+def_mixin(:timestamped)
+$
+_method timestamped.tag(text)
+  >> write_string("[2026] ", text)
+_endmethod
+$
+def_slotted_exemplar(:note, {}, {:timestamped})
+$
+def_slotted_exemplar(:alert, {}, {:timestamped})
+$
+write(note.tag("hello"))
+write(alert.tag("disk"))
+$

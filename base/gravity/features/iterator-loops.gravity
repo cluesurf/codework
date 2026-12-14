@@ -1,0 +1,8 @@
+func main() {
+    var words = ["ant", "bear", "cat"]
+    var total = 0
+    for (var word in words) {
+        total += word.length
+    }
+    System.print(total)
+}

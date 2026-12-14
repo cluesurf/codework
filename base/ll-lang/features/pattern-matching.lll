@@ -1,0 +1,10 @@
+module ScoreClassifier
+
+classifyScore(score Int) Str =
+    match score with
+    | 100 -> "perfect"
+    | s if s >= 80 && s <= 99 -> "strong"
+    | s if s >= 60 && s <= 79 -> "passing"
+    | _ -> "retry"
+
+labels = [classifyScore 100, classifyScore 88, classifyScore 65, classifyScore 42]

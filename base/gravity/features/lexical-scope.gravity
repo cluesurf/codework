@@ -1,0 +1,14 @@
+var base = 10
+
+func addBase(x) {
+    return x + base
+}
+
+func runWithShadow() {
+    var base = 100
+    return addBase(5)
+}
+
+func main() {
+    System.print(runWithShadow())
+}

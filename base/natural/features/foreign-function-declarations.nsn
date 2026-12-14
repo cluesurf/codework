@@ -1,0 +1,12 @@
+DEFINE DATA LOCAL
+1 #NEG (I4) INIT <-42>
+1 #POS (I4) INIT <17>
+1 #OUT1 (I4)
+1 #OUT2 (I4)
+END-DEFINE
+
+* Call external C library entry point linked with Natural runtime
+CALL 'abs' #NEG #OUT1
+CALL 'abs' #POS #OUT2
+WRITE #OUT1 #OUT2
+END

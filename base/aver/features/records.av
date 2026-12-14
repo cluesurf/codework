@@ -1,0 +1,15 @@
+module Records
+    intent = "Defines an immutable Book record with named field access."
+    exposes [Book, summary]
+    effects []
+
+record Book
+    title: String
+    pages: Int
+
+fn summary(book: Book) -> String
+    ? "Formats the book title and page count."
+    "{book.title} ({book.pages} pages)"
+
+verify summary
+    summary(Book(title = "SICP", pages = 657)) => "SICP (657 pages)"

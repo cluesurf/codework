@@ -1,0 +1,13 @@
+def_package(:csv)
+$
+_package csv
+_global format << _proc(x) >> write_string("csv:", x) _endproc
+$
+def_package(:tsv)
+$
+_package tsv
+_global format << _proc(x) >> write_string("tsv:", x) _endproc
+$
+_package user
+write(csv:format("row"), " | ", tsv:format("row"))
+$

@@ -1,0 +1,9 @@
+pub fn bitmask_ops() -> (u32, u32, u32, u32) {
+    val mask_a: u32 = 12 // 0b1100
+    val mask_b: u32 = 10 // 0b1010
+    val and_val = mask_a & mask_b
+    val or_val = mask_a | mask_b
+    val xor_val = mask_a ^ mask_b
+    val not_val = (~mask_a) & 15
+    (and_val, or_val, xor_val, not_val)
+}

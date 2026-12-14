@@ -1,0 +1,17 @@
+chan sendVal;
+int payload = 0;
+int doubled = 0;
+
+process Producer() {
+  state Start, Sent;
+  init Start;
+  trans Start -> Sent { sync sendVal!; assign payload = 21; };
+}
+
+process Consumer() {
+  state Wait, Done;
+  init Wait;
+  trans Wait -> Done { sync sendVal?; assign doubled = payload * 2; };
+}
+
+system Producer, Consumer;

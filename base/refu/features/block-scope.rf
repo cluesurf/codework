@@ -1,0 +1,16 @@
+fn scopedTotals() -> (i32, i32) {
+  let total: i32 = 10
+  let mut innerTotal: i32 = 0
+  {
+    let total: i32 = 25
+    innerTotal = total
+  }
+  return (innerTotal, total)
+}
+
+fn main() -> i32 {
+  let pair = scopedTotals()
+  println(pair.0)
+  println(pair.1)
+  return 0
+}

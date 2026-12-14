@@ -1,0 +1,13 @@
+-
+  let probeCount = 0;
+  function safeDivides(divisor, dividend) {
+    return divisor !== 0 && dividend % divisor === 0;
+  }
+  function probeSideEffect() {
+    probeCount += 1;
+    return true;
+  }
+  const divisible = safeDivides(0, 10);
+  const shortCircuited = true || probeSideEffect();
+
+p= `${divisible} ${shortCircuited} ${probeCount}`

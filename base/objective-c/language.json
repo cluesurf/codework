@@ -7,6 +7,6 @@
   "codeEntry": "code.m",
   "testEntry": "test.m",
   "versionCommand": ["clang", "--version"],
-  "buildCommand": ["clang", "-O3", "-fobjc-arc", "-framework", "Foundation", "{source}", "-o", "{artifact}"],
+  "buildCommand": ["sh", "-c", "if [ \"$(uname -s)\" = \"Darwin\" ]; then exec clang -O3 -fobjc-arc -framework Foundation \"$1\" -o \"$2\"; else flags=\"\"; for f in $(gnustep-config --objc-flags); do case \"$f\" in -I*|-D*|-fconstant-string-class=*|-fgnu-runtime|-fobjc-exceptions) flags=\"$flags $f\" ;; esac; done; libs=\"\"; for f in $(gnustep-config --base-libs); do case \"$f\" in -L*|-l*|-Wl,*|-pthread|-rdynamic) libs=\"$libs $f\" ;; esac; done; exec clang -O3 -fobjc-runtime=gcc $flags \"$1\" -o \"$2\" $libs -lpthread -lm; fi", "_", "{source}", "{artifact}"],
   "runCommand": ["{artifact}"]
 }

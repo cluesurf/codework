@@ -1,0 +1,17 @@
+export function parsePositive(text) {
+  const value = Number(text)
+  if (!Number.isFinite(value) || value <= 0) {
+    throw new Error('Expected positive number')
+  }
+  return value
+}
+
+export function safeParse(text) {
+  try {
+    return parsePositive(text)
+  } catch {
+    return 0
+  }
+}
+
+<p>{safeParse('-4')} / {safeParse('12')}</p>

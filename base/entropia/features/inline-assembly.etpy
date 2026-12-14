@@ -1,0 +1,9 @@
+fn addAsm(a: u64, b: u64) -> u64 {
+    var sum: u64 = a;
+    asm {
+        "add {0}, {1}",
+        inout(reg) sum,
+        in(reg) b,
+    };
+    ret sum;
+}

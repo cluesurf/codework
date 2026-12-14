@@ -1,0 +1,8 @@
+-# Silent Haml comment above the Ruby block
+:ruby
+  # Full-line Ruby comment above double_value
+  def double_value(n)
+    2 * n # Multiply input n by 2
+  end
+/ HTML comment emitted to output
+%p= double_value(21)

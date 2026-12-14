@@ -1,0 +1,13 @@
+module Main
+    intent = "Calls qualified format functions from separate Csv and Tsv modules."
+    exposes [main]
+    depends [Csv, Tsv]
+    effects [Console.print]
+
+// In csv.av: module Csv exposes [format] -> fn format(x: String) -> String
+// In tsv.av: module Tsv exposes [format] -> fn format(x: String) -> String
+fn main() -> Unit
+    ? "Invokes both Csv.format and Tsv.format without ambiguity."
+    ! [Console.print]
+    Console.print(Csv.format("ada"))
+    Console.print(Tsv.format("ada"))

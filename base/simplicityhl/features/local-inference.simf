@@ -1,0 +1,12 @@
+fn summarize() -> u32 {
+    let count = 42;
+    let scores = [15, 25]; // scaled tenths: 1.5, 2.5
+    let [first_score, _] = scores;
+    assert!(jet::eq_32(first_score, 15));
+    let (_, total) = jet::add_32(count, 2);
+    total
+}
+
+fn main() {
+    assert!(jet::eq_32(summarize(), 44));
+}

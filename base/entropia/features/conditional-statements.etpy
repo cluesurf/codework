@@ -1,0 +1,12 @@
+fn record_sign(n: int, log: char**, count: int*) -> void {
+    var idx: int = *count;
+    if n > 0 {
+        log[idx] = "pos";
+    } else if n == 0 {
+        log[idx] = "zero";
+    } else {
+        log[idx] = "neg";
+    }
+    *count = idx + 1;
+    ret;
+}

@@ -1,0 +1,9 @@
+typedef int[0, 100] Percentage;
+
+int scaleScore(Percentage p) {
+  return p * 10;
+}
+
+Percentage valid = 85;
+int scaled = scaleScore(valid); // 850
+// Values outside [0, 100] such as 120 trigger a range check violation.

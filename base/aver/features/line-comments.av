@@ -1,0 +1,13 @@
+module LineComments
+    intent = "Demonstrates full-line and trailing line comments."
+    exposes [doubleValue]
+    effects []
+
+// Multiplies an integer by two without side effects.
+fn doubleValue(n: Int) -> Int
+    ? "Returns twice the input integer."
+    n * 2 // Multiply by 2 to double the input.
+
+verify doubleValue
+    doubleValue(6) => 12
+    doubleValue(-4) => -8

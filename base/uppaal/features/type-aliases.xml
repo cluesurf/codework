@@ -1,0 +1,12 @@
+typedef double Point2D[2];
+
+double absVal(double v) {
+  return v < 0.0 ? -v : v;
+}
+
+double manhattan(Point2D p) {
+  return absVal(p[0]) + absVal(p[1]);
+}
+
+double coords[2] = {3.0, 4.0};
+double dist = manhattan(coords); // 7.0

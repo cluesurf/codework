@@ -1,0 +1,10 @@
+^26.5
+parsePort raw:t >R n t;
+  ?int raw
+    Err _ -> Err "invalid integer"
+    Ok port ->
+      && >=port 1 <=port 65535 Ok port;
+      Err "port out of range"
+
+main >L (R n t);
+  [parsePort "8080", parsePort "0", parsePort "abc"]

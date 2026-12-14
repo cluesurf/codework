@@ -1,0 +1,15 @@
+.MACRO MAKEGETTERS :type :fields
+  LOCALMAKE "code []
+  FOR [i 1 (COUNT :fields)] [
+    LOCALMAKE "field ITEM :i :fields
+    LOCALMAKE "name WORD (WORD :type ".get) :field
+    LOCALMAKE "body (LIST [obj] (LIST "OUTPUT "ITEM :i ":obj))
+    MAKE "code SENTENCE :code (LIST "DEFINE (WORD "\" :name) :body)
+  ]
+  OUTPUT :code
+END
+
+MAKEGETTERS "Point [X Y]
+MAKE "pt [3 8]
+PRINT Point.getX :pt
+PRINT Point.getY :pt

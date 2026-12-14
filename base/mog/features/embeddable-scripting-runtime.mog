@@ -1,0 +1,5 @@
+// Host compiles and invokes this script in-process via Mog's C API:
+// mog_vm *vm = mog_vm_new(); int64_t out = mog_eval_i64(vm, src); mog_vm_free(vm);
+pub fn evaluate() -> int {
+  return 6 * 7;
+}

@@ -1,0 +1,5 @@
+def applyTwice (f:Int -> Int) (value:Int) : Int :=
+  f (f value);
+
+def main (_:Int) : Int :=
+  applyTwice (\x -> x + 3) 4

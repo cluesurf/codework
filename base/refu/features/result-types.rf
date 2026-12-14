@@ -1,0 +1,19 @@
+type PortResult = Ok(i32) | Err(string)
+
+fn parsePort(text: string) -> PortResult {
+  if !isDigits(text) {
+    return Err("not a valid integer")
+  }
+  let port: i32 = parseInt(text)
+  if port < 1 || port > 65535 {
+    return Err("port out of range 1..65535")
+  }
+  return Ok(port)
+}
+
+fn main() -> i32 {
+  let okPort = parsePort("8080")
+  let zeroPort = parsePort("0")
+  let badPort = parsePort("abc")
+  return 0
+}

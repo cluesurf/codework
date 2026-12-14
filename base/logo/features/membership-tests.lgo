@@ -1,0 +1,6 @@
+TO ISALLOWEDROLE :role
+  OUTPUT MEMBERP :role [admin editor viewer]
+END
+
+PRINT ISALLOWEDROLE "editor
+PRINT ISALLOWEDROLE "guest

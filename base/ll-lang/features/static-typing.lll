@@ -1,0 +1,7 @@
+module LineTotal
+
+lineTotal(unitPrice Int)(quantity Int) Int =
+    unitPrice * quantity
+
+-- Type checker verifies signatures ahead of execution; lineTotal "15" 3 is rejected
+result = lineTotal 15 3

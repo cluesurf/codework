@@ -1,0 +1,15 @@
+// Separate packages qualify identically named Format symbols:
+// Package Csv; -> Csv::Format(x)   |   Package Tsv; -> Tsv::Format(x)
+Package App::Main;
+Plugin Sys::Stdio
+Plugin Csv
+Plugin Tsv
+
+I32
+main
+()
+{
+    cout.expect("%s\n").write(Csv::Format("ada"));
+    cout.expect("%s\n").write(Tsv::Format("ada"));
+    Return 0;
+}

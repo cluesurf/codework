@@ -1,0 +1,9 @@
+module StructuredErrors
+
+-- Assigning a Str to an Int binding triggers a machine-parseable one-line code:
+-- E001 7:15 TypeMismatch expected Int, got Str
+expectedPort(raw Int) Int =
+    raw
+
+-- Failing call example: expectedPort "abc" -> E001 TypeMismatch
+validPort = expectedPort 8080

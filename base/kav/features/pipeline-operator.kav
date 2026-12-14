@@ -1,0 +1,13 @@
+use <str.kav> as str
+
+pub fn format_name(raw: cstr) -> cstr {
+    raw
+        |> str::trim()
+        |> str::split_words()
+        |> str::capitalize_all()
+        |> str::join(" ")
+}
+
+pub fn demo() -> cstr {
+    format_name(" ada lovelace ")
+}

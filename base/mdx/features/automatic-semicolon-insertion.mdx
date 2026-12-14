@@ -1,0 +1,7 @@
+export function formatTotal(price, tax) {
+  const subtotal = price
+  const total = subtotal + tax
+  return total
+}
+
+<p>Total: {formatTotal(42, 8)}</p>

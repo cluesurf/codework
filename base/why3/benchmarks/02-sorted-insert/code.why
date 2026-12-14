@@ -7,8 +7,11 @@ theory Code
   predicate is_sorted (xs : list int) =
     match xs with
     | Nil -> true
-    | Cons _ Nil -> true
-    | Cons x (Cons y rest) -> x <= y /\ is_sorted (Cons y rest)
+    | Cons x tail ->
+        match tail with
+        | Nil -> true
+        | Cons y _ -> x <= y /\ is_sorted tail
+        end
     end
 
   function insert_sorted (x : int) (xs : list int) : list int =

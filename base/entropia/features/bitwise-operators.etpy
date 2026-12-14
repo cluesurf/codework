@@ -1,0 +1,17 @@
+struct BitResults {
+    and_val: u32,
+    or_val: u32,
+    xor_val: u32,
+    not_val: u32,
+}
+
+fn evaluateBits() -> BitResults {
+    var maskA: u32 = 0b1100;
+    var maskB: u32 = 0b1010;
+    var res: BitResults;
+    res.and_val = maskA & maskB;
+    res.or_val = maskA | maskB;
+    res.xor_val = maskA ^ maskB;
+    res.not_val = (~maskA) & 0b1111;
+    ret res;
+}

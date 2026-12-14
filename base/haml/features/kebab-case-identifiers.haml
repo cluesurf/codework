@@ -1,0 +1,5 @@
+- gross_amount = 120
+- discount_amount = 35
+- net_total = gross_amount - discount_amount
+%data.compute-net-total{ "data-gross-amount" => gross_amount, "data-discount-amount" => discount_amount, value: net_total }
+  = net_total

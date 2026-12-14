@@ -1,0 +1,8 @@
+^26.5
+parityLabel value:n >t;
+  -- Conditional expression produces the binding value directly
+  label = ?== %value 2 0 "even" "odd";
+  label
+
+main >L t;
+  [parityLabel 4, parityLabel 7]

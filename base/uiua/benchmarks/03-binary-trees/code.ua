@@ -1,14 +1,14 @@
 MakeTree ← |1 (
   ⨬(
     □ [⊃(MakeTree|MakeTree) -1]
-  | ◌ □ []
+  | □ [] ◌
   ) ≤0 .
 )
 
 CheckTree ← |1 (
   ⨬(
     +1 /+ ≡CheckTree °□
-  | ◌ 1
+  | 1 ◌
   ) =0 ⧻ °□ .
 )
 

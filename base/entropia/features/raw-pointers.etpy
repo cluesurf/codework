@@ -1,0 +1,6 @@
+fn updateThroughPointer() -> int {
+    var count: int = 10;
+    var ptr: int* = &count;
+    *ptr = 25;
+    ret count;
+}

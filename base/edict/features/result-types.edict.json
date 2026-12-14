@@ -1,0 +1,20 @@
+{
+  "kind": "fn",
+  "id": "fn-parse-port",
+  "name": "parse_port",
+  "params": [{ "kind": "param", "id": "p-raw", "name": "port", "type": { "kind": "basic", "name": "Int" } }],
+  "effects": ["pure"],
+  "returnType": { "kind": "result", "ok": { "kind": "basic", "name": "Int" }, "err": { "kind": "basic", "name": "String" } },
+  "body": [
+    {
+      "kind": "if", "id": "if-range",
+      "condition": {
+        "kind": "binop", "id": "op-in", "op": "and",
+        "left": { "kind": "binop", "id": "ge-1", "op": ">=", "left": { "kind": "ident", "id": "ip1", "name": "port" }, "right": { "kind": "literal", "id": "l-1", "value": 1 } },
+        "right": { "kind": "binop", "id": "le-max", "op": "<=", "left": { "kind": "ident", "id": "ip2", "name": "port" }, "right": { "kind": "literal", "id": "l-max", "value": 65535 } }
+      },
+      "then": [{ "kind": "enum_constructor", "id": "ok-p", "enumName": "Result", "variant": "Ok", "fields": [{ "name": "value", "value": { "kind": "ident", "id": "ip3", "name": "port" } }] }],
+      "else": [{ "kind": "enum_constructor", "id": "err-p", "enumName": "Result", "variant": "Err", "fields": [{ "name": "error", "value": { "kind": "literal", "id": "l-err", "value": "port out of range" } }] }]
+    }
+  ]
+}

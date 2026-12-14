@@ -1,0 +1,21 @@
+module UnitType
+    intent = "Returns and verifies the single-inhabitant Unit type."
+    exposes [recordPing, checkUnit]
+    effects [Console.print]
+
+fn recordPing() -> Unit
+    ? "Emits a ping and completes with Unit."
+    ! [Console.print]
+    Console.print("ping")
+
+fn unitValue() -> Unit
+    ? "Pure helper returning the unique Unit value."
+    Unit
+
+fn checkUnit() -> Bool
+    ? "Confirms two Unit values compare equal."
+    done = unitValue()
+    done == Unit
+
+verify checkUnit
+    checkUnit() => true

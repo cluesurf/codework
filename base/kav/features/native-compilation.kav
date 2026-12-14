@@ -1,0 +1,10 @@
+use <buffer.kav> as buf
+
+// Compile to a standalone native x86-64 binary via QBE:
+//   kav -o hello hello.kav && ./hello
+pub fn main(w: World) -> World {
+    val _ = buf::stdout(w)
+        |> buf::puts("Hello, Ada!\n")
+        |> buf::close()
+    w
+}

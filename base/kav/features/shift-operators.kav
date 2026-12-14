@@ -1,0 +1,7 @@
+pub fn shift_demo() -> (i32, i32, u32) {
+    val left: i32 = 3 << 2
+    val arith_right: i32 = -16 >> 2
+    val unsigned_bits: u32 = (-16) as u32
+    val logical_right: u32 = unsigned_bits >> 2
+    (left, arith_right, logical_right)
+}

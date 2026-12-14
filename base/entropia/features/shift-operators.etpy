@@ -1,0 +1,13 @@
+struct ShiftResults {
+    left: i32,
+    arith_right: i32,
+    logic_right: u32,
+}
+
+fn runShifts() -> ShiftResults {
+    var out: ShiftResults;
+    out.left = 3 << 2;
+    out.arith_right = -16 >> 2;
+    out.logic_right = ((u32)(-16)) >> 2;
+    ret out;
+}

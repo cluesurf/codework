@@ -1,0 +1,13 @@
+-
+  const tail = { name: "tail", next: null };
+  const middle = { name: "middle", next: tail };
+  const head = { name: "head", next: middle };
+  {
+    let orphanA = { name: "A", peer: null };
+    let orphanB = { name: "B", peer: orphanA };
+    orphanA.peer = orphanB;
+    orphanA = null;
+    orphanB = null;
+  }
+
+p= `${head.name} -> ${head.next.name} -> ${head.next.next.name}`

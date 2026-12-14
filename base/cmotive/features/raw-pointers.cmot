@@ -1,0 +1,12 @@
+Plugin Sys::Stdio
+
+I32
+main
+()
+{
+    count : I32 = 10;
+    ptr : I32* = &count;
+    *ptr = 25;
+    cout.expect("%d\n").write(count);
+    Return 0;
+}

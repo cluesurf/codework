@@ -1,0 +1,12 @@
+module TaggedUnions
+
+Shape =
+    | Circle Float
+    | Rect Float Float
+
+area(shape Shape) Float =
+    match shape with
+    | Circle radius -> 3.141592653589793 * radius * radius
+    | Rect width height -> width * height
+
+areas = [area (Circle 2.0), area (Rect 3.0 4.0)]

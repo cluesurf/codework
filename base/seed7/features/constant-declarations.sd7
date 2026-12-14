@@ -1,0 +1,11 @@
+$ include "seed7_05.s7i";
+
+const integer: MAX_RETRIES is 3;
+
+const func integer: totalAttempts (in integer: extra) is
+  return MAX_RETRIES + extra;
+
+const proc: main is func
+  begin
+    writeln(totalAttempts(2));
+  end func;

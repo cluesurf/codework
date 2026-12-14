@@ -1,0 +1,12 @@
+# Bindings are immutable by default in Aeon
+def base : Int := 10;
+def next : Int := base + 5;
+
+# Explicit mutable counter via native state cell
+def new_counter : (n:Int) -> Top := native "lambda n: [n]";
+def inc_counter : (c:Top) -> Int := native "lambda c: (c.__setitem__(0, c[0] + 1), c[0])[1]";
+
+def main (_:Int) : Int :=
+  let counter = new_counter 0 in
+  let _ = inc_counter counter in
+  inc_counter counter

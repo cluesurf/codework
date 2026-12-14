@@ -1,0 +1,19 @@
+{
+  "kind": "fn",
+  "id": "fn-middle",
+  "name": "middle",
+  "params": [{
+    "kind": "param", "id": "p-triple", "name": "triple",
+    "type": { "kind": "tuple", "elements": [{ "kind": "basic", "name": "Int" }, { "kind": "basic", "name": "Int" }, { "kind": "basic", "name": "Int" }] }
+  }],
+  "effects": ["pure"],
+  "returnType": { "kind": "basic", "name": "Int" },
+  "body": [{
+    "kind": "match", "id": "m-triple", "target": { "kind": "ident", "id": "id-t", "name": "triple" },
+    "arms": [{
+      "kind": "arm", "id": "arm-mid",
+      "pattern": { "kind": "tuple_pattern", "elements": [{ "kind": "wildcard" }, { "kind": "binding", "name": "y" }, { "kind": "wildcard" }] },
+      "body": [{ "kind": "ident", "id": "id-y", "name": "y" }]
+    }]
+  }]
+}

@@ -1,0 +1,11 @@
+module Records
+
+Book =
+    title Str
+    pages Int
+
+formatBook(book Book) Str =
+    book.title + " (" + Int.toString book.pages + " pages)"
+
+sicp = Book { title = "SICP", pages = 657 }
+summary = formatBook sicp

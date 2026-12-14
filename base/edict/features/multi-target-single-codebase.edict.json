@@ -1,0 +1,23 @@
+{
+  "kind": "module",
+  "id": "mod-shared-greet",
+  "name": "shared_greet",
+  "targets": ["wasm", "js-host"],
+  "definitions": [
+    {
+      "kind": "fn", "id": "fn-greet", "name": "greet",
+      "params": [{ "kind": "param", "id": "p-name", "name": "name", "type": { "kind": "basic", "name": "String" } }],
+      "effects": ["pure"],
+      "returnType": { "kind": "basic", "name": "String" },
+      "body": [
+        {
+          "kind": "call", "id": "c-concat-1", "fn": { "kind": "ident", "id": "id-cat1", "name": "string_concat" },
+          "args": [
+            { "kind": "literal", "id": "l-hi", "value": "Hello, " },
+            { "kind": "call", "id": "c-concat-2", "fn": { "kind": "ident", "id": "id-cat2", "name": "string_concat" }, "args": [{ "kind": "ident", "id": "id-n", "name": "name" }, { "kind": "literal", "id": "l-bang", "value": "!" }] }
+          ]
+        }
+      ]
+    }
+  ]
+}

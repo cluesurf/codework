@@ -1,0 +1,21 @@
+$ include "seed7_05.s7i";
+
+const type: TrafficLight is new enum
+    Red, Yellow, Green
+  end enum;
+
+const func TrafficLight: nextLight (in TrafficLight: light) is func
+  result
+    var TrafficLight: next is Red;
+  begin
+    case light of
+      when {Red}:    next := Green;
+      when {Green}:  next := Yellow;
+      when {Yellow}: next := Red;
+    end case;
+  end func;
+
+const proc: main is func
+  begin
+    writeln(ord(nextLight(Red)));
+  end func;

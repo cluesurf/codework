@@ -2,12 +2,13 @@ module Test
 
 from "array" include Array
 from "bytes" include Bytes
+from "int64" include Int64
 from "number" include Number
 from "result" include Result
 from "string" include String
 from "sys/file" include File
 from "sys/process" include Process
-from "./code" include Code
+from "./code.gr" include Code
 
 let formatFixed6 = (value: Number) => {
   let negative = value < 0.0
@@ -26,7 +27,7 @@ let formatFixed6 = (value: Number) => {
 let arguments = Result.unwrap(Process.argv())
 let handle = Result.unwrap(File.pathOpen(File.pwdfd, [], arguments[1], [], [File.FdRead], [], []))
 let stat = Result.unwrap(File.fdFilestats(handle))
-let (rawBytes, _) = Result.unwrap(File.fdRead(handle, stat.size))
+let (rawBytes, _) = Result.unwrap(File.fdRead(handle, Int64.toNumber(stat.size)))
 ignore(File.fdClose(handle))
 
 Array.forEach(rawLine => {

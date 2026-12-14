@@ -1,0 +1,6 @@
+TO MAKEADDER :step
+  OUTPUT FPUT [x] (LIST ":x "+ :step)
+END
+
+MAKE "addFive MAKEADDER 5
+PRINT INVOKE :addFive 7

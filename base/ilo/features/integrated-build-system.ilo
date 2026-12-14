@@ -1,0 +1,7 @@
+^26.5
+-- Built directly with the integrated ilo toolchain: ilo build greet-cli.ilo -o greet-cli
+greet name:t >t;
+  fmt "Hello, {name}!"
+
+main >_ with Io;
+  prt! greet "Ada"

@@ -1,0 +1,9 @@
+^26.5
+type Book { title:t pages:n }
+
+summarize book:Book >t;
+  fmt "{book.title} ({book.pages} pages)"
+
+main >t;
+  book = Book { title: "SICP", pages: 657 };
+  summarize book

@@ -1,0 +1,9 @@
+use <maybe.kav> as maybe
+use <str.kav> as str
+
+pub fn parse_username(raw: cstr) -> maybe::Maybe[cstr] {
+    guard {
+    | str::empty(raw) => maybe::None
+    | _ => maybe::Some(str::concat("@", raw))
+    }
+}

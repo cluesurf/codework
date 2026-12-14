@@ -1,0 +1,21 @@
+{
+  "kind": "module",
+  "id": "mod-zero-ambient",
+  "name": "pure_text",
+  "imports": [],
+  "definitions": [
+    {
+      "kind": "fn", "id": "fn-normalize", "name": "normalize_name",
+      "effects": ["pure"],
+      "params": [{ "kind": "param", "id": "p-s", "name": "s", "type": { "kind": "basic", "name": "String" } }],
+      "returnType": { "kind": "basic", "name": "String" },
+      "body": [
+        {
+          "kind": "call", "id": "c-trim",
+          "fn": { "kind": "ident", "id": "id-trim", "name": "string_trim" },
+          "args": [{ "kind": "ident", "id": "id-s", "name": "s" }]
+        }
+      ]
+    }
+  ]
+}

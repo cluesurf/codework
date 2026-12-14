@@ -1,0 +1,19 @@
+Plugin Sys::Stdio
+
+I32
+RunScore
+()
+{
+    score : I32 = 10;
+    score = score + 15;
+    score = 40;
+    Return score;
+}
+
+I32
+main
+()
+{
+    cout.expect("%d\n").write(RunScore());
+    Return 0;
+}

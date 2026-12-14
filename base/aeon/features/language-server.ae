@@ -1,0 +1,7 @@
+# Hovering `greet` in an LSP editor reports `(name:String) -> String`
+def greet (name:String) : String :=
+  "Hello, " ++ name;
+
+def main (_:Int) : String :=
+  # Go-to-definition on `greet` jumps directly to line 2
+  greet "Ada"

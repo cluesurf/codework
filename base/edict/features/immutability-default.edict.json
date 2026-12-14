@@ -1,0 +1,15 @@
+{
+  "kind": "fn",
+  "id": "fn-immutability",
+  "name": "immutability_demo",
+  "params": [],
+  "effects": ["pure"],
+  "returnType": { "kind": "basic", "name": "Int" },
+  "body": [
+    { "kind": "let", "id": "l-base", "name": "base", "value": { "kind": "literal", "id": "n-10", "value": 10 } },
+    { "kind": "let", "id": "l-next", "name": "next", "value": { "kind": "binop", "id": "op-add", "op": "+", "left": { "kind": "ident", "id": "id-b", "name": "base" }, "right": { "kind": "literal", "id": "n-5", "value": 5 } } },
+    { "kind": "let", "id": "l-cnt", "name": "counter", "mutable": true, "value": { "kind": "literal", "id": "n-0", "value": 0 } },
+    { "kind": "assign", "id": "as-cnt", "name": "counter", "value": { "kind": "literal", "id": "n-2", "value": 2 } },
+    { "kind": "binop", "id": "op-res", "op": "+", "left": { "kind": "ident", "id": "id-n", "name": "next" }, "right": { "kind": "ident", "id": "id-c", "name": "counter" } }
+  ]
+}

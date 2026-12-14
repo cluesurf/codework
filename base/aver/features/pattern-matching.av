@@ -1,0 +1,24 @@
+module PatternMatching
+    intent = "Classifies exam scores using exhaustive match branches."
+    exposes [classifyScore]
+    effects []
+
+fn classifyBand(score: Int) -> String
+    ? "Maps non-perfect scores into strong, passing, or retry."
+    match score >= 80
+        true -> "strong"
+        false -> match score >= 60
+            true -> "passing"
+            false -> "retry"
+
+fn classifyScore(score: Int) -> String
+    ? "Matches exact 100 first, then delegates to score bands."
+    match score
+        100 -> "perfect"
+        other -> classifyBand(other)
+
+verify classifyScore
+    classifyScore(100) => "perfect"
+    classifyScore(88) => "strong"
+    classifyScore(65) => "passing"
+    classifyScore(42) => "retry"

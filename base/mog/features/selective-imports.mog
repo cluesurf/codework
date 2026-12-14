@@ -1,0 +1,8 @@
+import stats { min, max };
+
+fn main() -> int {
+  low := min(3, 7);
+  high := max(3, 7);
+  // Calling abs(-3) is an unbound-name error because only min and max were imported.
+  return low + high;
+}

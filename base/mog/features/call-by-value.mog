@@ -1,0 +1,11 @@
+fn add_ten_locally(amount: int) -> int {
+  amount = amount + 10;
+  return amount;
+}
+
+fn main() {
+  price := 50;
+  updated := add_ten_locally(price);
+  // updated is 60 while price remains 50.
+  print(f"{updated} {price}");
+}

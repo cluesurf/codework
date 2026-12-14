@@ -1,0 +1,14 @@
+use_c "stdlib/win32/heapapi.h";
+
+fn sumHeapArray() -> int {
+    var heap: void* = (void*)Kernel32.GetProcessHeap();
+    var buf: int* = (int*)Kernel32.HeapAlloc(heap, 0, (u64)(4 * sizeof(int)));
+    buf[0] = 5;
+    buf[1] = 10;
+    buf[2] = 15;
+    buf[3] = 20;
+    var total: int = buf[0] + buf[1] + buf[2] + buf[3];
+    Kernel32.HeapFree(heap, 0, (void*)buf);
+    buf = (int*)0;
+    ret total;
+}

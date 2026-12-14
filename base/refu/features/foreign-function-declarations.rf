@@ -1,0 +1,10 @@
+// Foreign C binding resolved against libc by the native linker.
+foreign_import fn abs(value: i32) -> i32
+
+fn main() -> i32 {
+  let first: i32 = abs(-42)
+  let second: i32 = abs(17)
+  println(first)
+  println(second)
+  return 0
+}

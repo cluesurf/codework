@@ -1,0 +1,8 @@
+const int hexVal = 0x2A;
+const int binVal = (1 << 5) | (1 << 3) | (1 << 1); // 0b101010 = 42
+const int octVal = (5 * 8) + 2;                    // 0o52 = 42
+const int decVal = 42;
+
+bool allEqual() {
+  return hexVal == decVal && binVal == decVal && octVal == decVal;
+}

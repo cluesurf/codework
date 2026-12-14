@@ -1,0 +1,13 @@
+module DocumentationComments
+    intent = "Attaches structured ? intent documentation to functions."
+    exposes [double]
+    effects []
+
+fn double(n: Int) -> Int
+    ? "Doubles the integer parameter n and returns 2 * n."
+      "Parameter n: any signed integer. Returns: Int equal to n * 2."
+    n * 2
+
+verify double
+    double(6) => 12
+    double(0) => 0

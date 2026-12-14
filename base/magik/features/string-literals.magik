@@ -1,0 +1,7 @@
+_block
+  _local greeting << write_string("Hello, ""world""", %newline)
+  write("size=", greeting.size)
+  write("has_world=", greeting.index_of_seq("""world""") ~= _unset)
+  write("ends_lf=", greeting.last = %newline)
+_endblock
+$

@@ -1,0 +1,7 @@
+const int port = 8080;
+const int nextPort = port + 1;
+
+int readPort() {
+  // port = 9090; // Compile-time error: assignment to const variable
+  return nextPort; // 8081
+}

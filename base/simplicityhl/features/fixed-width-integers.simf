@@ -1,0 +1,8 @@
+fn main() {
+    let small: u8 = 127;                    // 1 byte
+    let port: u16 = 65535;                  // 2 bytes
+    let counter: u64 = 1_000_000_000_000;   // 8 bytes
+    assert!(jet::eq_8(small, 127));
+    assert!(jet::eq_16(port, 65535));
+    assert!(jet::eq_64(counter, 1_000_000_000_000));
+}

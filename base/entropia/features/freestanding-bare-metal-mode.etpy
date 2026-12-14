@@ -1,0 +1,5 @@
+// Compiled with: entc compile mmio.etpy --type=shellcode --freestanding
+@export
+fn add_mmio(a: u32, b: u32) -> u32 {
+    ret a + b;
+}

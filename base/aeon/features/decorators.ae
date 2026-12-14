@@ -1,0 +1,12 @@
+def history : Top := native "[]";
+
+def traceCalls (fn:Int -> Int) : Int -> Int :=
+  \x ->
+    let _ = native "lambda v: history.append(v)" x in
+    fn x;
+
+@traceCalls
+def triple (x:Int) : Int := x * 3;
+
+def main (_:Int) : (Int, Int) :=
+  (triple 4, triple 7)

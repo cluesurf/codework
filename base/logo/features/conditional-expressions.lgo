@@ -1,0 +1,3 @@
+MAKE "temp 22
+MAKE "tier IFELSE :temp >= 30 ["hot] [IFELSE :temp >= 15 ["mild] ["cold]]
+PRINT :tier

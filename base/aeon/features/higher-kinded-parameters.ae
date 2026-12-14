@@ -1,0 +1,14 @@
+inductive Option [A] =
+  | None
+  | Some (value:A);
+
+class Functor [F: * -> *] {
+  fmap : forall A B. (A -> B) -> F A -> F B
+};
+
+instance Functor Option {
+  def fmap [A] [B] (f:A -> B) (opt:Option A) : Option B :=
+    match opt with
+    | None -> None
+    | Some x -> Some (f x)
+};

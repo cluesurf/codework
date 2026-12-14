@@ -1,0 +1,8 @@
+import { count, inc } from './counter.js'
+
+export function incrementAndRead() {
+  inc()
+  return count
+}
+
+<p>Live count: {incrementAndRead()}</p>

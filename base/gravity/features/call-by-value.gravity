@@ -1,0 +1,10 @@
+func addTenLocally(amount) {
+    amount = amount + 10
+    return amount
+}
+
+func main() {
+    var price = 50
+    var updated = addTenLocally(price)
+    System.print("updated=\(updated) price=\(price)")
+}

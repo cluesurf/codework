@@ -1,0 +1,6 @@
+fn check_greeting() -> bool {
+  greeting := "Hello, \"world\"\n";
+  has_quote := greeting.contains("\"");
+  ends_lf := greeting.ends_with("\n");
+  return has_quote && ends_lf;
+}

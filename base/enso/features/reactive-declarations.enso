@@ -1,0 +1,11 @@
+from Standard.Base import all
+from Standard.Base.Runtime.Ref import Ref
+
+main =
+    price = Ref.new 10
+    quantity = Ref.new 3
+    total = _ -> price.get * quantity.get
+    before = total Nothing
+    quantity.put 5
+    after = total Nothing
+    IO.println [before, after]

@@ -1,0 +1,16 @@
+{
+  "kind": "module",
+  "id": "mod-first-class",
+  "name": "first_class",
+  "definitions": [
+    { "kind": "fn", "id": "fn-add1", "name": "add_one", "effects": ["pure"], "params": [{ "kind": "param", "id": "p1", "name": "x", "type": { "kind": "basic", "name": "Int" } }], "returnType": { "kind": "basic", "name": "Int" }, "body": [{ "kind": "binop", "id": "o1", "op": "+", "left": { "kind": "ident", "id": "ix1", "name": "x" }, "right": { "kind": "literal", "id": "l1", "value": 1 } }] },
+    { "kind": "fn", "id": "fn-sq", "name": "square", "effects": ["pure"], "params": [{ "kind": "param", "id": "p2", "name": "x", "type": { "kind": "basic", "name": "Int" } }], "returnType": { "kind": "basic", "name": "Int" }, "body": [{ "kind": "binop", "id": "o2", "op": "*", "left": { "kind": "ident", "id": "ix2", "name": "x" }, "right": { "kind": "ident", "id": "ix3", "name": "x" } }] },
+    {
+      "kind": "fn", "id": "fn-run", "name": "run_pipeline", "effects": ["pure"], "params": [], "returnType": { "kind": "basic", "name": "Int" },
+      "body": [
+        { "kind": "let", "id": "l-ops", "name": "ops", "value": { "kind": "array", "id": "arr-ops", "elements": [{ "kind": "ident", "id": "ref-a1", "name": "add_one" }, { "kind": "ident", "id": "ref-sq", "name": "square" }] } },
+        { "kind": "call", "id": "c-fold", "fn": { "kind": "ident", "id": "id-fold", "name": "fold" }, "args": [{ "kind": "ident", "id": "id-ops", "name": "ops" }, { "kind": "literal", "id": "l-3", "value": 3 }, { "kind": "lambda", "id": "lam-ap", "params": [{ "kind": "param", "id": "pa", "name": "acc" }, { "kind": "param", "id": "pf", "name": "f" }], "body": [{ "kind": "call", "id": "c-f", "fn": { "kind": "ident", "id": "if", "name": "f" }, "args": [{ "kind": "ident", "id": "ia", "name": "acc" }] }] }] }
+      ]
+    }
+  ]
+}

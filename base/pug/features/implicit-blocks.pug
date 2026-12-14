@@ -1,0 +1,11 @@
+mixin withBanner(title)
+  - const heading = title.toUpperCase()
+  p.banner
+    | [#{heading}
+    if block
+      |  
+      block
+    | ]
+
++withBanner("alert")
+  em active

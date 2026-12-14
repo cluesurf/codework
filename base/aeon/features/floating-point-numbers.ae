@@ -1,0 +1,8 @@
+def circleArea (radius:Float) : Float :=
+  3.141592653589793 * radius * radius;
+
+def main (_:Int) : (Float, Bool) :=
+  let area : Float = circleArea 2.5 in
+  let posInf : Float = 1.0 / 0.0 in
+  let nanVal : Float = 0.0 / 0.0 in
+  (area, posInf > area && nanVal != nanVal)

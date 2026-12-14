@@ -1,0 +1,10 @@
+use <str.kav> as str
+
+// Pure function with no World token: cannot access clock, filesystem, or env.
+pub fn normalize_name(s: cstr) -> cstr {
+    str::trim(s)
+}
+
+pub fn demo() -> cstr {
+    normalize_name(" Ada ")
+}

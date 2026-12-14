@@ -1,0 +1,27 @@
+Plugin Sys::Stdio
+
+base : Global I32 = 10;
+
+I32
+AddBase
+x : I32
+()
+{
+    Return x + base;
+}
+
+I32
+Caller
+()
+{
+    base : I32 = 100;
+    Return AddBase(5);
+}
+
+I32
+main
+()
+{
+    cout.expect("%d\n").write(Caller());
+    Return 0;
+}

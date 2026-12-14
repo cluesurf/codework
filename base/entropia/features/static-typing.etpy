@@ -1,0 +1,9 @@
+fn lineTotal(unitPrice: int, quantity: int) -> int {
+    ret unitPrice * quantity;
+}
+
+fn main() -> int {
+    var total: int = lineTotal(15, 3);
+    // lineTotal("15", 3); // rejected at compile time
+    ret total;
+}

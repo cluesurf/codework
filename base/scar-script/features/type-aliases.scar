@@ -1,0 +1,10 @@
+type Point2D = (dec, dec)
+
+func manhattan(p: Point2D) dec {
+  val dx = if p.0 < 0.0 { -p.0 } else { p.0 }
+  val dy = if p.1 < 0.0 { -p.1 } else { p.1 }
+  return dx + dy
+}
+
+val coords: (dec, dec) = (3.0, 4.0)
+print(manhattan(coords))

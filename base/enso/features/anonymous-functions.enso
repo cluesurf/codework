@@ -1,0 +1,5 @@
+make_adder step =
+    x -> x + step
+
+add_five = make_adder 5
+result = add_five 7

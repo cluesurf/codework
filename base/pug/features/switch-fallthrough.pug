@@ -1,0 +1,16 @@
+-
+  function permissions(role) {
+    const list = [];
+    switch (role) {
+      case "admin":
+        list.push("delete");
+      case "editor":
+        list.push("write");
+      case "viewer":
+        list.push("read");
+    }
+    return list;
+  }
+
+p= permissions("admin").join(", ")
+p= permissions("editor").join(", ")

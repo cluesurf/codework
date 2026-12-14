@@ -1,0 +1,12 @@
+_global make_adder << _proc(step)
+  >> _proc(x)
+    _import step
+    >> x + step
+  _endproc
+_endproc
+$
+_block
+  _local add_five << make_adder(5)
+  write(add_five(7))
+_endblock
+$

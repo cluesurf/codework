@@ -1,0 +1,9 @@
+from Standard.Base import all
+
+sum_step n acc=0 =
+    if n == 0 then acc else
+        @Tail_Call sum_step (n - 1) (acc + n)
+
+main =
+    # GraalVM Truffle JIT tiers up this hot tail-recursive loop to native machine code.
+    IO.println (sum_step 100000)

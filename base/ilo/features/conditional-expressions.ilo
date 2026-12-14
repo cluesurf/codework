@@ -1,0 +1,7 @@
+^26.5
+classifyTemp temp:n >t;
+  tier = ? >=temp 30 "hot" (? >=temp 15 "mild" "cold");
+  tier
+
+main >L t;
+  [classifyTemp 33, classifyTemp 20, classifyTemp 8]

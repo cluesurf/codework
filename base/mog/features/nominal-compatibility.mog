@@ -1,0 +1,16 @@
+struct Account {
+  id: int,
+}
+
+struct Customer {
+  id: int,
+}
+
+fn close_account(account: Account) -> int {
+  return account.id;
+}
+
+fn main() -> int {
+  // Accepted: Account; passing Customer { id: 1 } is rejected at compile time.
+  return close_account(Account { id: 1 });
+}

@@ -1,0 +1,14 @@
+bool heads = false;
+
+process CoinFlip() {
+  state Start, Done;
+  branchpoint Flip;
+  init Start;
+  trans
+    Start -> Flip {},
+    Flip -> Done { probability 50; assign heads = true; },
+    Flip -> Done { probability 50; assign heads = false; };
+}
+
+Coin = CoinFlip();
+system Coin;

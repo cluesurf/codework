@@ -1,0 +1,10 @@
+func makeAdder(step) {
+    return func(x) {
+        return x + step
+    }
+}
+
+func main() {
+    var addFive = makeAdder(5)
+    System.print(addFive(7))
+}

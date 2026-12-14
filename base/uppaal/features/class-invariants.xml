@@ -1,0 +1,16 @@
+process Account() {
+  int balance = 100;
+
+  void deposit(int n) { if (n > 0) balance += n; }
+  void withdraw(int n) { if (n > 0 && balance >= n) balance -= n; }
+
+  state Active;
+  init Active;
+  trans
+    Active -> Active { assign deposit(25); },
+    Active -> Active { guard balance >= 40; assign withdraw(40); };
+}
+
+Acc = Account();
+system Acc;
+// State invariant query: A[] Acc.balance >= 0

@@ -1,0 +1,7 @@
+module ParityLabel
+
+parityLabel(n Int) Str =
+    let label = if n % 2 == 0 then "even" else "odd"
+    label
+
+labels = [parityLabel 4, parityLabel 7]

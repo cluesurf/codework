@@ -1,0 +1,11 @@
+func addOne(x) { return x + 1 }
+func square(x) { return x * x }
+
+func main() {
+    var steps = [addOne, square]
+    var value = 3
+    for (var fn in steps) {
+        value = fn(value)
+    }
+    System.print(value)
+}

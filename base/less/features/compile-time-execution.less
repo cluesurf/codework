@@ -1,0 +1,10 @@
+.factorial(@n; @acc: 1) when (@n > 1) {
+  .factorial((@n - 1); (@acc * @n));
+}
+.factorial(@n; @acc: 1) when (@n <= 1) {
+  --factorial-6: @acc; // emits 720 at compile time
+}
+
+.math-table {
+  .factorial(6);
+}

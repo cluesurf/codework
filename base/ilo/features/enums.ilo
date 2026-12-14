@@ -1,0 +1,11 @@
+^26.5
+type TrafficLight = Red | Yellow | Green
+
+nextLight light:TrafficLight >TrafficLight;
+  ?light
+    Red -> Green
+    Green -> Yellow
+    Yellow -> Red
+
+main >TrafficLight;
+  nextLight Red

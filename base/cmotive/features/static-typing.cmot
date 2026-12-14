@@ -1,0 +1,19 @@
+Plugin Sys::Stdio
+
+I32
+LineTotal
+unitPrice : I32
+quantity : I32
+()
+{
+    Return unitPrice * quantity;
+}
+
+I32
+main
+()
+{
+    total : I32 = LineTotal(15, 3);
+    cout.expect("%d\n").write(total);
+    Return 0;
+}

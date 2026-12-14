@@ -1,0 +1,7 @@
+module PartialApplication
+
+formatTag(prefix Str)(text Str) Str =
+    prefix + text
+
+infoLog = formatTag "[info] "
+message = infoLog "ready"

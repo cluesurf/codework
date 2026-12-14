@@ -1,0 +1,9 @@
+use <prelude.kav>
+use <list.kav> as list
+
+pub fn sum_doubled() -> int {
+    val nums = Cons(1, Cons(2, Cons(3, Nil)))
+    val doubled = list::map(nums, fn(x) { x * 2 })
+    val total = list::foldl(doubled, 0, fn(acc, x) { acc + x })
+    total
+}

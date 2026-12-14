@@ -1,0 +1,11 @@
+module ImmutabilityDefault
+
+-- Bindings are immutable by default; state advances by returning updated values
+base = 10
+next = base + 5
+
+incrementTwice(counter Int) Int =
+    let first = counter + 1
+    first + 1
+
+finalCount = incrementTwice 0

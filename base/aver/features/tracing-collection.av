@@ -1,0 +1,24 @@
+module TracingCollection
+    intent = "Builds reachable and unreachable node chains for tracing GC."
+    exposes [Node, buildLiveChain]
+    effects []
+
+record Node
+    label: String
+    next: Option<Node>
+
+fn makeOrphan() -> String
+    ? "Allocates temporary nodes that become unreachable after return."
+    orphanB = Node(label = "orphanB", next = Option.None)
+    orphanA = Node(label = "orphanA", next = Option.Some(orphanB))
+    orphanA.label
+
+fn buildLiveChain() -> Node
+    ? "Keeps head -> middle -> tail reachable while orphan nodes are reclaimed."
+    _ = makeOrphan()
+    tail = Node(label = "tail", next = Option.None)
+    middle = Node(label = "middle", next = Option.Some(tail))
+    Node(label = "head", next = Option.Some(middle))
+
+verify buildLiveChain
+    buildLiveChain().label => "head"

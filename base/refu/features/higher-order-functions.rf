@@ -1,0 +1,13 @@
+fn applyTwice(f: fn(i32) -> i32, value: i32) -> i32 {
+  return f(f(value))
+}
+
+fn addThree(x: i32) -> i32 {
+  return x + 3
+}
+
+fn main() -> i32 {
+  let result = applyTwice(addThree, 4)
+  println(result)
+  return 0
+}

@@ -1,0 +1,11 @@
+mixin classifySign(n)
+  if n > 0
+    span positive
+  else if n === 0
+    span zero
+  else
+    span negative
+
++classifySign(5)
++classifySign(0)
++classifySign(-3)

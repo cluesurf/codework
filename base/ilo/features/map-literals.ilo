@@ -1,0 +1,9 @@
+^26.5
+httpsPort >O n;
+  ports = {"http": 80, "https": 443, "ssh": 22};
+  get ports "https"
+
+main >n;
+  ?httpsPort
+    Some p -> p
+    None -> 0

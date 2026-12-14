@@ -1,4 +1,23 @@
 load code.maude
 
-search initState =>* S:State such that bothInCS(S:State) = true .
+red in META-LEVEL :
+  (metaSearch(
+    upModule('PETERSON-MUTEX, false),
+    'initState.State,
+    'state['F1:Bool, 'F2:Bool, 'T:Nat, 'cs.Loc, 'cs.Loc],
+    nil,
+    '*,
+    unbounded,
+    0
+  ) == (failure).ResultTriple?)
+  and
+  (metaSearch(
+    upModule('PETERSON-MUTEX, false),
+    'initState.State,
+    'state['F1:Bool, 'F2:Bool, 'T:Nat, 'cs.Loc, 'idle.Loc],
+    nil,
+    '*,
+    unbounded,
+    0
+  ) =/= (failure).ResultTriple?) .
 q

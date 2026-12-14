@@ -1,0 +1,13 @@
+/%
+Adds a percentage tax to a base price.
+
+Parameters:
+- `price`: base amount in cents.
+- `rate`: integer tax rate percentage.
+
+Returns the total amount including tax.
+%/
+pub fn add_tax(price: int, rate: int) -> int {
+    price + (price * rate) / 100
+}
+// Generate API documentation: kav -d tax.kav

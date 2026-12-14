@@ -1,0 +1,9 @@
+pub fn demo() -> int {
+    val base = 10
+    val add_base = fn(x: int) { x + base }
+    val result = {
+        val base = 100
+        add_base(5)
+    }
+    result
+}

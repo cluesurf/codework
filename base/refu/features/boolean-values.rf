@@ -1,0 +1,10 @@
+fn main() -> i32 {
+  let isReady: bool = true
+  let hasError: bool = false
+  let canProceed: bool = isReady && !hasError
+  let blocked: bool = !isReady || hasError
+  // Integers do not coerce to bool: `if 1 { return 1 }` is a static type error.
+  println(canProceed)
+  println(blocked)
+  return 0
+}

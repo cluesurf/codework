@@ -1,0 +1,5 @@
+def secondValue [A] [B] (pair:(A, B)) : B :=
+  match pair with
+  | (_, second) -> second;
+
+def main (_:Int) : Int := secondValue (10, 42)

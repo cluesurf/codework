@@ -1,0 +1,19 @@
+fn sum_squares_step(acc: u32, _ctx: (), idx: u4) -> Either<u32, u32> {
+    let i: u32 = jet::left_pad_low_4_32(idx);
+    match jet::le_32(5, i) {
+        true => Left(acc),
+        false => {
+            let (_, n): (bool, u32) = jet::add_32(i, 1);
+            let (_, sq): (u32, u32) = <(u32, u32)>::into(jet::multiply_32(n, n));
+            let (_, next): (bool, u32) = jet::add_32(acc, sq);
+            Right(next)
+        },
+    }
+}
+
+fn main() {
+    match for_while::<sum_squares_step>(0, ()) {
+        Left(total: u32) => assert!(jet::eq_32(total, 55)),
+        Right(total: u32) => assert!(jet::eq_32(total, 55)),
+    }
+}

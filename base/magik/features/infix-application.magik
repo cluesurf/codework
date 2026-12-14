@@ -1,0 +1,20 @@
+def_slotted_exemplar(:factor, {{:value, 1, :readable}})
+$
+_method factor.new(n)
+  >> _clone.init(n)
+_endmethod
+$
+_method factor.init(n)
+  .value << n
+  >> _self
+_endmethod
+$
+_global divides << _proc(a, b)
+  >> b _mod a = 0
+_endproc
+$
+define_binary_operator_case(:|/|, factor, integer,
+  _proc(a, b) >> divides(a.value, b) _endproc)
+$
+write(factor.new(3) / 12, " ", factor.new(5) / 12)
+$

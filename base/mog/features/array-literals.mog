@@ -1,0 +1,14 @@
+struct ArraySummary {
+  length: int,
+  first: int,
+  last: int,
+}
+
+fn inspect_primes() -> ArraySummary {
+  primes := [2, 3, 5, 7, 11];
+  return ArraySummary {
+    length: primes.len,
+    first: primes[0],
+    last: primes[primes.len - 1],
+  };
+}

@@ -1,0 +1,16 @@
+_global odd_squares << _iter _proc(items)
+  _for x _over items.fast_elements() _loop
+    _if x _mod 2 ~= 0 _then
+      _loopbody(x * x)
+    _endif
+  _endloop
+_endproc
+$
+_block
+  _local total << 0
+  _for sq _over odd_squares({1, 2, 3, 4, 5}) _loop
+    total +<< sq
+  _endloop
+  write(total)
+_endblock
+$

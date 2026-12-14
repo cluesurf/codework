@@ -1,0 +1,13 @@
+module DistinctWrappers
+
+opaque Celsius = Float
+opaque Fahrenheit = Float
+
+makeCelsius(v Float) Celsius = Celsius v
+
+isBoiling(temp Celsius) Bool =
+    match temp with
+    | Celsius c -> c >= 100.0
+
+-- Raw 100.0 and Fahrenheit 100.0 are rejected statically
+boiling = isBoiling (makeCelsius 100.0)

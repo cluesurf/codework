@@ -1,0 +1,12 @@
+mixin findDivisor(nums, d)
+  - let match = null
+  each n in nums
+    if match === null && n % d === 0
+      - match = n
+  else
+    p.empty none
+  if nums.length > 0
+    p.result= match === null ? "none" : match
+
++findDivisor([3, 5, 7], 2)
++findDivisor([], 2)

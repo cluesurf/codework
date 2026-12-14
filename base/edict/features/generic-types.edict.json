@@ -1,0 +1,20 @@
+{
+  "kind": "fn",
+  "id": "fn-first-or-default",
+  "name": "first_or_default",
+  "typeParams": ["T"],
+  "params": [
+    { "kind": "param", "id": "p-items", "name": "items", "type": { "kind": "array", "element": { "kind": "named", "name": "T" } } },
+    { "kind": "param", "id": "p-fallback", "name": "fallback", "type": { "kind": "named", "name": "T" } }
+  ],
+  "effects": ["pure"],
+  "returnType": { "kind": "named", "name": "T" },
+  "body": [
+    {
+      "kind": "if", "id": "if-empty",
+      "condition": { "kind": "binop", "id": "cmp-len", "op": ">", "left": { "kind": "call", "id": "c-len", "fn": { "kind": "ident", "id": "id-len", "name": "array_length" }, "args": [{ "kind": "ident", "id": "id-it", "name": "items" }] }, "right": { "kind": "literal", "id": "l-0", "value": 0 } },
+      "then": [{ "kind": "call", "id": "c-get", "fn": { "kind": "ident", "id": "id-get", "name": "array_get" }, "args": [{ "kind": "ident", "id": "id-it2", "name": "items" }, { "kind": "literal", "id": "l-idx", "value": 0 }] }],
+      "else": [{ "kind": "ident", "id": "id-fb", "name": "fallback" }]
+    }
+  ]
+}

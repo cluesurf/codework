@@ -1,0 +1,9 @@
+func main() {
+    var worker = Fiber.create(func() {
+        Fiber.yield("step1")
+        Fiber.yield("step2")
+    })
+    var first = worker.call()
+    var second = worker.call()
+    System.print("\(first), \(second)")
+}

@@ -1,0 +1,21 @@
+{
+  "kind": "module",
+  "id": "mod-book",
+  "name": "books",
+  "definitions": [
+    {
+      "kind": "record", "id": "rec-book", "name": "Book",
+      "fields": [
+        { "kind": "field", "id": "f-title", "name": "title", "type": { "kind": "basic", "name": "String" } },
+        { "kind": "field", "id": "f-pages", "name": "pages", "type": { "kind": "basic", "name": "Int" } }
+      ]
+    },
+    {
+      "kind": "fn", "id": "fn-summary", "name": "book_summary", "effects": ["pure"], "params": [], "returnType": { "kind": "basic", "name": "String" },
+      "body": [
+        { "kind": "let", "id": "l-book", "name": "book", "value": { "kind": "record_expr", "id": "mk-book", "name": "Book", "fields": [{ "name": "title", "value": { "kind": "literal", "id": "l-t", "value": "SICP" } }, { "name": "pages", "value": { "kind": "literal", "id": "l-p", "value": 657 } }] } },
+        { "kind": "call", "id": "c-fmt", "fn": { "kind": "ident", "id": "id-fmt", "name": "string_concat" }, "args": [{ "kind": "access", "id": "ac-t", "target": { "kind": "ident", "id": "ib1", "name": "book" }, "field": "title" }, { "kind": "literal", "id": "l-s", "value": " (657 pages)" }] }
+      ]
+    }
+  ]
+}

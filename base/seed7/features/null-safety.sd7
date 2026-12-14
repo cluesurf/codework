@@ -1,0 +1,31 @@
+$ include "seed7_05.s7i";
+
+const type: OptString is new struct
+    var boolean: present is FALSE;
+    var string: value is "";
+  end struct;
+
+const func OptString: findCity (in string: code) is func
+  result
+    var OptString: city is OptString.value;
+  begin
+    if code = "BKY" then
+      city.present := TRUE;
+      city.value := "Berkeley";
+    end if;
+  end func;
+
+const func string: unwrapOr (in OptString: opt, in string: fallback) is func
+  result
+    var string: chosen is fallback;
+  begin
+    if opt.present then
+      chosen := opt.value;
+    end if;
+  end func;
+
+const proc: main is func
+  begin
+    writeln(unwrapOr(findCity("BKY"), "unknown"));
+    writeln(unwrapOr(findCity("ZZZ"), "unknown"));
+  end func;

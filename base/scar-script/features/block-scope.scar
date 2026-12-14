@@ -1,0 +1,12 @@
+func scopedTotals() (int, int) {
+  val total = 10
+  mut innerTotal = 0
+  {
+    val total = 25
+    innerTotal = total
+  }
+  return innerTotal, total
+}
+
+val inner, outer = scopedTotals()
+print("{inner}, {outer}")

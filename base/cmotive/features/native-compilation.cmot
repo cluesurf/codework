@@ -1,0 +1,10 @@
+// Lower to C and compile to a standalone native binary: cmotive hello.CMOT -o hello
+Plugin Sys::Stdio
+
+I32
+main
+()
+{
+    cout.expect("%s\n").write("Hello, Ada!");
+    Return 0;
+}

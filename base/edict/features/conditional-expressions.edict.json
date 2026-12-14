@@ -1,0 +1,25 @@
+{
+  "kind": "fn",
+  "id": "fn-tier",
+  "name": "temperature_tier",
+  "params": [{ "kind": "param", "id": "p-temp", "name": "temp", "type": { "kind": "basic", "name": "Int" } }],
+  "effects": ["pure"],
+  "returnType": { "kind": "basic", "name": "String" },
+  "body": [
+    {
+      "kind": "let", "id": "l-tier", "name": "tier",
+      "value": {
+        "kind": "if", "id": "if-hot",
+        "condition": { "kind": "binop", "id": "ge-30", "op": ">=", "left": { "kind": "ident", "id": "it1", "name": "temp" }, "right": { "kind": "literal", "id": "l-30", "value": 30 } },
+        "then": [{ "kind": "literal", "id": "l-hot", "value": "hot" }],
+        "else": [{
+          "kind": "if", "id": "if-mild",
+          "condition": { "kind": "binop", "id": "ge-15", "op": ">=", "left": { "kind": "ident", "id": "it2", "name": "temp" }, "right": { "kind": "literal", "id": "l-15", "value": 15 } },
+          "then": [{ "kind": "literal", "id": "l-mild", "value": "mild" }],
+          "else": [{ "kind": "literal", "id": "l-cold", "value": "cold" }]
+        }]
+      }
+    },
+    { "kind": "ident", "id": "id-tier", "name": "tier" }
+  ]
+}

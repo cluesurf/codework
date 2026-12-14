@@ -1,0 +1,6 @@
+@minimize(3 * x + 4 * y)
+def optimalPair (x:Int | 0 <= x && x <= 10) (y:Int | 0 <= y && y <= 10 && x + 2 * y >= 10) : (Int, Int) :=
+  (x, y);
+
+def main (_:Int) : (Int, Int) :=
+  optimalPair 0 5

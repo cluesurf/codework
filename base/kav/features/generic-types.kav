@@ -1,0 +1,19 @@
+use <prelude.kav>
+use <list.kav> as list
+
+pub fn first_or_default[a: utype, n: nat](items: !List[a, n], fallback: a) -> a {
+    case items of {
+    | Nil => fallback
+    | Cons(head, _) => head
+    }
+}
+
+pub fn demo() -> (int, cstr) {
+    val nums = Cons(10, Cons(20, Nil))
+    val empty: List[cstr, 0] = Nil
+    val first_num = first_or_default(nums, 0)
+    val first_str = first_or_default(empty, "none")
+    val _ = list::free(nums)
+    val _ = list::free(empty)
+    (first_num, first_str)
+}

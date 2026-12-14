@@ -1,0 +1,9 @@
+# Save and resume the live Smallworld Magik object image (.msf):
+#   runalias -i snap.msf
+_global session_counter << 42
+$
+save_image("snap.msf")
+$
+# Relaunching from snap.msf restores session_counter intact:
+write("restored session_counter=", session_counter)
+$

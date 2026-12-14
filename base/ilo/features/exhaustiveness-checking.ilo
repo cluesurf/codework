@@ -1,0 +1,12 @@
+^26.5
+type TrafficLight = Red | Yellow | Green
+
+-- Omitting any variant is a compile-time exhaustiveness error
+nextLight light:TrafficLight >TrafficLight;
+  ?light
+    Red -> Green
+    Yellow -> Red
+    Green -> Yellow
+
+main >TrafficLight;
+  nextLight Yellow

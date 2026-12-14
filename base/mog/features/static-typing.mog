@@ -1,0 +1,8 @@
+fn line_total(unit_price: int, quantity: int) -> int {
+  return unit_price * quantity;
+}
+
+fn main() -> int {
+  // Verified statically: evaluates to 45; line_total("15", 3) is rejected.
+  return line_total(15, 3);
+}

@@ -1,0 +1,15 @@
+module BlockScope
+    intent = "Confines match-arm bindings strictly to their enclosing arm."
+    exposes [scopedTotals]
+    effects []
+
+fn scopedTotals() -> Tuple<Int, Int>
+    ? "Computes an inner arm binding while keeping outer total at 10."
+    total = 10
+    innerTotal = match true
+        true -> 25
+        false -> total
+    (innerTotal, total)
+
+verify scopedTotals
+    scopedTotals() => (25, 10)

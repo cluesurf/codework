@@ -1,0 +1,20 @@
+$ include "seed7_05.s7i";
+
+var integer: probeCount is 0;
+
+const func boolean: probeSideEffect is func
+  result
+    var boolean: flag is TRUE;
+  begin
+    probeCount +:= 1;
+  end func;
+
+const func boolean: safeDivides (in integer: divisor, in integer: dividend) is
+  return divisor <> 0 and dividend rem divisor = 0;
+
+const proc: main is func
+  begin
+    writeln(safeDivides(0, 10));
+    writeln(TRUE or probeSideEffect);
+    writeln(probeCount);
+  end func;

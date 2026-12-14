@@ -1,0 +1,7 @@
+from Standard.Base import all
+
+safe_call trigger_panic =
+    action =
+        if trigger_panic then Panic.throw "boom" else "ok"
+    Panic.catch Any action caught ->
+        "recovered: " + caught.payload.to_text

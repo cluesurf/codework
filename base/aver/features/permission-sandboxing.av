@@ -1,0 +1,11 @@
+// Capability policy in aver.toml grants Disk.readText on ./config.json
+// and denies Http.get at the sandbox boundary.
+module SandboxedRead
+    intent = "Reads ./config.json under declared Disk capability only."
+    exposes [loadConfig]
+    effects [Disk.readText]
+
+fn loadConfig() -> Result<String, String>
+    ? "Permits Disk.readText while omitting Http prevents network calls."
+    ! [Disk.readText]
+    Disk.readText("./config.json")

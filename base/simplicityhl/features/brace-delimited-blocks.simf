@@ -1,0 +1,17 @@
+fn clamp(value: u32, low: u32, high: u32) -> u32 {
+    match jet::lt_32(value, low) {
+        true => { low },
+        false => {
+            match jet::lt_32(high, value) {
+                true => { high },
+                false => { value },
+            }
+        },
+    }
+}
+
+fn main() {
+    assert!(jet::eq_32(clamp(5, 10, 20), 10));
+    assert!(jet::eq_32(clamp(25, 10, 20), 20));
+    assert!(jet::eq_32(clamp(15, 10, 20), 15));
+}

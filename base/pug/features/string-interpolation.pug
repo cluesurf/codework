@@ -1,0 +1,7 @@
+- const formatStatus = (name, unreadCount) => `Hello, ${name} (${unreadCount} unread)`
+
+mixin statusBadge(name, unreadCount)
+  p Hello, #{name} (#{unreadCount} unread)
+
+p= formatStatus("Ada", 3)
++statusBadge("Ada", 3)

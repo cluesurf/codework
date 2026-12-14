@@ -1,0 +1,6 @@
+def applyToTen (f:Int -> Int) : Int := f 10;
+
+# Parameter x is checked against Int inward; result Int synthesizes outward
+def result := applyToTen (\x -> x + 1);
+
+def main (_:Int) : Int := result

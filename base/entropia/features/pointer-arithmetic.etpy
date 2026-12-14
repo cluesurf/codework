@@ -1,0 +1,13 @@
+struct PtrProbe {
+    third_elem: int,
+    span: i64,
+}
+
+fn inspectArray() -> PtrProbe {
+    var values: int[4] = [10, 20, 30, 40];
+    var ptr: int* = &values[0];
+    var out: PtrProbe;
+    out.third_elem = *(ptr + 2);
+    out.span = (ptr + 3) - ptr;
+    ret out;
+}

@@ -1,0 +1,11 @@
+fn sumPair(a: i32, b: i32) -> i32 {
+  let left = a + 1
+  let right = b + 1
+  return left + right
+}
+
+fn main() -> i32 {
+  let total = sumPair(4, 5)
+  println(total)
+  return 0
+}

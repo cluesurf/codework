@@ -1,0 +1,11 @@
+def_slotted_exemplar(:vehicle, {{:wheels, 4}})
+$
+_method vehicle.describe()
+  >> write_string(.wheels, " wheels")
+_endmethod
+$
+def_slotted_exemplar(:bike, {{:wheels, 2}}, {:vehicle})
+$
+write("vehicle=", vehicle.describe())
+write("bike=", bike.describe())
+$

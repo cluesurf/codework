@@ -1,0 +1,9 @@
+@ports: {
+  http: 80;
+  https: 443;
+  ssh: 22;
+};
+
+.service-config {
+  --https-port: @ports[https]; // 443
+}

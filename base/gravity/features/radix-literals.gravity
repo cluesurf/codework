@@ -1,0 +1,7 @@
+func main() {
+    var binary = 0b101010
+    var octal = 0o52
+    var hex = 0x2A
+    var allEqual = (binary == 42) && (octal == 42) && (hex == 42)
+    System.print("\(binary) \(octal) \(hex) equal=\(allEqual)")
+}

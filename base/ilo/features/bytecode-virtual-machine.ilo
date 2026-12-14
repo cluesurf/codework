@@ -1,0 +1,8 @@
+^26.5
+-- Emit portable VM bytecode: ilo compile hello.ilo -o hello.ilob
+-- Execute on managed bytecode VM: ilo vm hello.ilob
+hello >t;
+  "Hello, Ada!"
+
+main >_ with Io;
+  prt! hello

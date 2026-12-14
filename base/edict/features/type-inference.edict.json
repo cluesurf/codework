@@ -1,0 +1,13 @@
+{
+  "kind": "fn",
+  "id": "fn-sum-doubled",
+  "name": "sum_doubled",
+  "params": [],
+  "effects": ["pure"],
+  "returnType": { "kind": "basic", "name": "Int" },
+  "body": [
+    { "kind": "let", "id": "l-nums", "name": "nums", "value": { "kind": "array", "id": "a-1", "elements": [{ "kind": "literal", "id": "n1", "value": 1 }, { "kind": "literal", "id": "n2", "value": 2 }, { "kind": "literal", "id": "n3", "value": 3 }] } },
+    { "kind": "let", "id": "l-dbl", "name": "doubled", "value": { "kind": "call", "id": "c-map", "fn": { "kind": "ident", "id": "id-map", "name": "map" }, "args": [{ "kind": "ident", "id": "id-nums", "name": "nums" }, { "kind": "lambda", "id": "lam-2x", "params": [{ "kind": "param", "id": "px", "name": "x" }], "body": [{ "kind": "binop", "id": "op-2x", "op": "*", "left": { "kind": "ident", "id": "ix", "name": "x" }, "right": { "kind": "literal", "id": "l2", "value": 2 } }] }] } },
+    { "kind": "call", "id": "c-sum", "fn": { "kind": "ident", "id": "id-sum", "name": "sum" }, "args": [{ "kind": "ident", "id": "id-dbl", "name": "doubled" }] }
+  ]
+}

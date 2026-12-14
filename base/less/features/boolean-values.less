@@ -1,0 +1,12 @@
+@is-ready: true;
+@has-error: false;
+
+.status-panel {
+  & when (@is-ready = true) and not (@has-error = true) {
+    --can-proceed: true;
+  }
+  & when not (@is-ready = true), (@has-error = true) {
+    --blocked: true;
+  }
+  --strict-bool: boolean(1 = true); // false
+}

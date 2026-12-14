@@ -1,0 +1,17 @@
+struct FloatPair {
+    x: f64,
+    y: f64,
+}
+
+type Point2D = FloatPair;
+
+fn manhattan(p: Point2D) -> f64 {
+    ret p.x + p.y;
+}
+
+fn main() -> int {
+    var raw: FloatPair;
+    raw.x = 3.0;
+    raw.y = 4.0;
+    ret (int)manhattan(raw);
+}

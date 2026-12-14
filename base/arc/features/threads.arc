@@ -1,0 +1,6 @@
+(with (left 0 right 0)
+  (let t1 (thread (= left (apply + '(1 2 3))))
+    (let t2 (thread (= right (apply + '(4 5 6))))
+      (while (or (no (dead t1)) (no (dead t2)))
+        (sleep 0.001))
+      (prn (+ left right)))))

@@ -1,0 +1,16 @@
+.http-label(200) {
+  content: "OK";
+}
+.http-label(404) {
+  content: "Not Found";
+}
+.http-label(500) {
+  content: "Server Error";
+}
+.http-label(@_) {
+  content: "other";
+}
+
+.status-ok::after    { .http-label(200); }
+.status-miss::after  { .http-label(404); }
+.status-other::after { .http-label(418); }

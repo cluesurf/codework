@@ -1,0 +1,6 @@
+MAKE "isReady "TRUE
+MAKE "hasError "FALSE
+
+PRINT AND :isReady (NOT :hasError)
+PRINT OR (NOT :isReady) :hasError
+CATCH "ERROR [PRINT AND 1 :isReady]

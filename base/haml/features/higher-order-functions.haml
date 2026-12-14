@@ -1,0 +1,6 @@
+:ruby
+  def apply_twice(fn, value)
+    fn.call(fn.call(value))
+  end
+- add_three = ->(x) { x + 3 }
+%p= apply_twice(add_three, 4)

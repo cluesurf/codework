@@ -1,0 +1,13 @@
+int count = 10;
+
+process MakeCounter(const int delta) {
+  state Ready, Done;
+  init Ready;
+  trans
+    Ready -> Done {
+      assign count = count + delta;
+    };
+}
+
+StepFive = MakeCounter(5); // Updates count from 10 to 15
+system StepFive;

@@ -1,0 +1,12 @@
+from Standard.Base import all
+
+load_raw flag =
+    if flag then 21 else "bad"
+
+double_count (n : Integer) -> Integer =
+    n * 2
+
+main =
+    ok = double_count (load_raw True)
+    # double_count (load_raw False) fails with a type error at the boundary
+    IO.println ok

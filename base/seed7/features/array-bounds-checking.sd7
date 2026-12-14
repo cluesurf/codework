@@ -1,0 +1,17 @@
+$ include "seed7_05.s7i";
+
+const func integer: readAt (in array integer: nums, in integer: index) is
+  return nums[index];
+
+const proc: main is func
+  local
+    const array integer: nums is [0] (10, 20, 30);
+  begin
+    writeln(readAt(nums, 2));
+    block
+      writeln(readAt(nums, 5));
+    exception
+      catch INDEX_ERROR:
+        writeln("index out of bounds");
+    end block;
+  end func;

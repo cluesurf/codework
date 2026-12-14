@@ -1,0 +1,11 @@
+from Standard.Base import all
+
+type Book
+    Value title pages
+
+    summary self =
+        self.title + " (" + self.pages.to_text + " pages)"
+
+main =
+    book = Book.Value "SICP" 657
+    IO.println book.summary

@@ -1,0 +1,19 @@
+module TypeInference
+    intent = "Sums doubled integers using inferred local bindings."
+    exposes [sumDoubled]
+    effects []
+
+fn sumDoubled(items: List<Int>) -> Int
+    ? "Recursively doubles each item and sums the total."
+    match items
+        [] -> 0
+        [head, ..tail] -> head * 2 + sumDoubled(tail)
+
+fn total() -> Int
+    ? "Infers list and integer binding types from initializers."
+    numbers = [1, 2, 3]
+    sum = sumDoubled(numbers)
+    sum
+
+verify total
+    total() => 12

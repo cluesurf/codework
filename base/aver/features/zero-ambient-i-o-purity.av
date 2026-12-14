@@ -1,0 +1,11 @@
+module ZeroAmbientIo
+    intent = "Normalizes a name with zero ambient I/O capabilities."
+    exposes [normalizeName]
+    effects []
+
+fn normalizeName(s: String) -> String
+    ? "Pure module with effects [] cannot access clock, disk, or env."
+    String.trim(s)
+
+verify normalizeName
+    normalizeName(" Ada ") => "Ada"

@@ -1,0 +1,14 @@
+type Book {
+  title: string,
+  pages: i32,
+}
+
+fn summarize(book: Book) -> string {
+  return book.title + " (" + toString(book.pages) + " pages)"
+}
+
+fn main() -> i32 {
+  let book = Book { title: "SICP", pages: 657 }
+  println(summarize(book))
+  return 0
+}

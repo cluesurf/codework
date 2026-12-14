@@ -1,0 +1,7 @@
+^26.5
+-- Binary module pinned to edition ^26.5 importing a ^26.0 library module
+use "./lib-v26-0.ilo" as legacy
+
+-- lib-v26-0.ilo begins with ^26.0 and defines: greet name:t >t; fmt "Hello, {name}!"
+main >t;
+  legacy.greet "Ada"

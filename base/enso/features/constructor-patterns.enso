@@ -1,0 +1,10 @@
+from Standard.Base import all
+
+type Shape
+    Circle r
+    Rect w h
+
+area shape =
+    case shape of
+        Shape.Circle r -> Math.pi * r * r
+        Shape.Rect w h -> w * h

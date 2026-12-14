@@ -1,0 +1,14 @@
+Plugin Sys::Stdio
+
+I32
+main
+()
+{
+    nums : I32* = New I32[4];
+    nums[0] = 5; nums[1] = 10; nums[2] = 15; nums[3] = 20;
+    sum : I32 = nums[0] + nums[1] + nums[2] + nums[3];
+    Delete nums;
+    nums = Null;
+    cout.expect("%d\n").write(sum);
+    Return 0;
+}

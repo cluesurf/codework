@@ -19,6 +19,10 @@
     "{buildDirectory}",
     "-p:BaseIntermediateOutputPath={buildDirectory}/obj/",
     "-p:MSBuildProjectExtensionsPath={buildDirectory}/obj/",
+    "-p:UseSharedCompilation=false",
+    "-p:NuGetAudit=false",
+    "-p:RestoreIgnoreFailedSources=true",
+    "--disable-build-servers",
     "--nologo",
     "-v",
     "q"

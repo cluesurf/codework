@@ -1,0 +1,22 @@
+module ArrayLiterals
+    intent = "Constructs a list literal and reports length, first, and last elements."
+    exposes [lastOr, inspectPrimes]
+    effects []
+
+fn lastOr(items: List<Int>, fallback: Int) -> Int
+    ? "Returns the final element of a list."
+    match items
+        [] -> fallback
+        [only] -> only
+        [_, ..rest] -> lastOr(rest, fallback)
+
+fn inspectPrimes() -> Tuple<Int, Int, Int>
+    ? "Returns (length, first, last) for [2, 3, 5, 7, 11]."
+    primes = [2, 3, 5, 7, 11]
+    first = match primes
+        [head, .._] -> head
+        [] -> 0
+    (List.len(primes), first, lastOr(primes, 0))
+
+verify inspectPrimes
+    inspectPrimes() => (5, 2, 11)

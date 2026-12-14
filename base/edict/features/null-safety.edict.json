@@ -1,0 +1,30 @@
+{
+  "kind": "module",
+  "id": "mod-null-safe",
+  "name": "null_safe",
+  "definitions": [
+    {
+      "kind": "fn", "id": "fn-find-city", "name": "find_city", "effects": ["pure"],
+      "params": [{ "kind": "param", "id": "p-code", "name": "code", "type": { "kind": "basic", "name": "String" } }],
+      "returnType": { "kind": "option", "inner": { "kind": "basic", "name": "String" } },
+      "body": [{
+        "kind": "if", "id": "if-bky",
+        "condition": { "kind": "binop", "id": "eq-bky", "op": "==", "left": { "kind": "ident", "id": "id-c", "name": "code" }, "right": { "kind": "literal", "id": "l-bky", "value": "BKY" } },
+        "then": [{ "kind": "enum_constructor", "id": "some-b", "enumName": "Option", "variant": "Some", "fields": [{ "name": "value", "value": { "kind": "literal", "id": "l-berk", "value": "Berkeley" } }] }],
+        "else": [{ "kind": "enum_constructor", "id": "none-b", "enumName": "Option", "variant": "None", "fields": [] }]
+      }]
+    },
+    {
+      "kind": "fn", "id": "fn-city-or-unknown", "name": "city_or_unknown", "effects": ["pure"],
+      "params": [{ "kind": "param", "id": "p-c2", "name": "code", "type": { "kind": "basic", "name": "String" } }],
+      "returnType": { "kind": "basic", "name": "String" },
+      "body": [{
+        "kind": "match", "id": "m-opt", "target": { "kind": "call", "id": "c-fc", "fn": { "kind": "ident", "id": "id-fc", "name": "find_city" }, "args": [{ "kind": "ident", "id": "id-c2", "name": "code" }] },
+        "arms": [
+          { "kind": "arm", "id": "a-some", "pattern": { "kind": "constructor", "name": "Some", "fields": [{ "kind": "binding", "name": "city" }] }, "body": [{ "kind": "ident", "id": "id-city", "name": "city" }] },
+          { "kind": "arm", "id": "a-none", "pattern": { "kind": "constructor", "name": "None", "fields": [] }, "body": [{ "kind": "literal", "id": "l-unk", "value": "unknown" }] }
+        ]
+      }]
+    }
+  ]
+}

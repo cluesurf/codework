@@ -17,8 +17,15 @@ datatype pstate (p1: int, p2: int, owner: int) =
 typedef SafeState =
   [p1,p2,owner:int | safe (p1, p2, owner)] pstate (p1, p2, owner)
 
-prfun safe_implies_mutex {p1,p2,owner:int | safe (p1, p2, owner)} ()
+prfn safe_implies_mutex {p1,p2,owner:int | safe (p1, p2, owner)} ()
   : [mutex (p1, p2)] void = ()
+
+fun verify_safe_mutex {p1,p2,owner:int | safe (p1, p2, owner)}
+  (state: pstate (p1, p2, owner)) : void = let
+  prval () = safe_implies_mutex {p1, p2, owner} ()
+in
+  ()
+end
 
 fun initial_state () : SafeState =
   PState (0, 0, 0)

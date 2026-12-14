@@ -1,0 +1,16 @@
+class Dog {
+    func speak() { return "woof" }
+}
+
+class Robot {
+    func speak() { return "beep" }
+}
+
+func announce(speaker) {
+    return speaker.speak()
+}
+
+func main() {
+    System.print(announce(Dog()))
+    System.print(announce(Robot()))
+}

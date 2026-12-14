@@ -1,0 +1,14 @@
+type Shape = Circle(f64) | Rect(f64, f64)
+
+fn area(shape: Shape) -> f64 {
+  match shape {
+    Circle(radius) => return 3.141592653589793 * radius * radius,
+    Rect(width, height) => return width * height,
+  }
+}
+
+fn main() -> i32 {
+  println(area(Circle(2.0)))
+  println(area(Rect(3.0, 4.0)))
+  return 0
+}

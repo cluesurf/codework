@@ -1,0 +1,13 @@
+from Standard.Base import all
+from Standard.Base.Runtime.Ref import Ref
+
+repeat_twice ~value_expression =
+    value_expression + value_expression
+
+main =
+    counter = Ref.new 0
+    next_tick =
+        counter.put (counter.get + 1)
+        counter.get
+    total = repeat_twice next_tick
+    IO.println total

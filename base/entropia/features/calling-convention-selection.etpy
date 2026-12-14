@@ -1,0 +1,12 @@
+@callconv("C")
+fn addIntegers(left: i32, right: i32) -> i32 {
+    ret left + right;
+}
+
+fn invokeCallback(cb: @callconv("C") fn(i32, i32) -> i32) -> i32 {
+    ret cb(19, 23);
+}
+
+fn main() -> int {
+    ret (int)invokeCallback(addIntegers);
+}

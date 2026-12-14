@@ -1,0 +1,8 @@
+const int COLD = 0;
+const int MILD = 1;
+const int HOT = 2;
+
+int classifyTier(int temp) {
+  const int tier = (temp >= 30) ? HOT : ((temp >= 15) ? MILD : COLD);
+  return tier;
+}

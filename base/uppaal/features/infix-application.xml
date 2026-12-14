@@ -1,0 +1,8 @@
+// UPPAAL applies binary operators (%, ==, and, imply, <?) in infix position.
+bool divides(int a, int b) {
+  return b % a == 0;
+}
+
+bool exact = (12 % 3 == 0) and divides(3, 12);
+bool chain = divides(4, 12) imply divides(2, 12);
+int lower = 3 <? 12;

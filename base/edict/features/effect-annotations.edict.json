@@ -1,0 +1,21 @@
+{
+  "kind": "module",
+  "id": "mod-effects",
+  "name": "effect_annotations",
+  "definitions": [
+    {
+      "kind": "fn", "id": "fn-divide-safe", "name": "divide_safe",
+      "effects": ["fails"],
+      "params": [{ "kind": "param", "id": "pa", "name": "a", "type": { "kind": "basic", "name": "Int" } }, { "kind": "param", "id": "pb", "name": "b", "type": { "kind": "basic", "name": "Int" } }],
+      "returnType": { "kind": "basic", "name": "Int" },
+      "body": [{ "kind": "binop", "id": "op-div", "op": "/", "left": { "kind": "ident", "id": "ia", "name": "a" }, "right": { "kind": "ident", "id": "ib", "name": "b" } }]
+    },
+    {
+      "kind": "fn", "id": "fn-add-exact", "name": "add_exact",
+      "effects": ["pure"],
+      "params": [{ "kind": "param", "id": "pa2", "name": "a", "type": { "kind": "basic", "name": "Int" } }, { "kind": "param", "id": "pb2", "name": "b", "type": { "kind": "basic", "name": "Int" } }],
+      "returnType": { "kind": "basic", "name": "Int" },
+      "body": [{ "kind": "binop", "id": "op-add", "op": "+", "left": { "kind": "ident", "id": "ia2", "name": "a" }, "right": { "kind": "ident", "id": "ib2", "name": "b" } }]
+    }
+  ]
+}

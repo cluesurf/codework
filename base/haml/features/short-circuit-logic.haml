@@ -1,0 +1,12 @@
+:ruby
+  @probe_count = 0
+  def safe_divides(divisor, dividend)
+    divisor != 0 && (dividend % divisor == 0)
+  end
+  def probe_side_effect
+    @probe_count += 1
+    true
+  end
+  divisible = safe_divides(0, 10)
+  short_circuited = true || probe_side_effect
+%p= "#{divisible} #{short_circuited} #{@probe_count}"

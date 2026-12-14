@@ -1,0 +1,16 @@
+type Shape = Circle(f64) | Rect(f64, f64)
+
+fn area(shape: Shape) -> f64 {
+  match shape {
+    Circle(r) => return 3.141592653589793 * r * r,
+    Rect(w, h) => return w * h,
+  }
+}
+
+fn main() -> i32 {
+  let disc = Circle(3.0)
+  let boxShape = Rect(4.0, 5.0)
+  println(area(disc))
+  println(area(boxShape))
+  return 0
+}

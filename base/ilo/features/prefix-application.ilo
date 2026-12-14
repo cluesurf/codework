@@ -1,0 +1,7 @@
+^26.5
+-- Polish prefix operators eliminate precedence ambiguity without parentheses
+computeScaled a:n b:n c:n >n;
+  *+a b c
+
+main >n;
+  computeScaled 3 4 5

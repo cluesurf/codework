@@ -1,0 +1,21 @@
+module Enums
+    intent = "Cycles a three-state TrafficLight enum."
+    exposes [TrafficLight, nextLight]
+    effects []
+
+type TrafficLight
+    Red
+    Yellow
+    Green
+
+fn nextLight(light: TrafficLight) -> TrafficLight
+    ? "Advances Red -> Green -> Yellow -> Red."
+    match light
+        TrafficLight.Red -> TrafficLight.Green
+        TrafficLight.Green -> TrafficLight.Yellow
+        TrafficLight.Yellow -> TrafficLight.Red
+
+verify nextLight
+    nextLight(TrafficLight.Red) => TrafficLight.Green
+    nextLight(TrafficLight.Green) => TrafficLight.Yellow
+    nextLight(TrafficLight.Yellow) => TrafficLight.Red

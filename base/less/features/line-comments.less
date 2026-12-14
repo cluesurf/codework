@@ -1,0 +1,8 @@
+// Doubles the numeric input inside a CSS custom property
+.double-value(@n) {
+  --doubled: (@n * 2); // multiply n by 2
+}
+
+.metric {
+  .double-value(21);
+}

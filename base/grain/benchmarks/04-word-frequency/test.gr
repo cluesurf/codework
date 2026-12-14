@@ -1,16 +1,17 @@
 module Test
 
 from "array" include Array
+from "int64" include Int64
 from "number" include Number
 from "result" include Result
 from "sys/file" include File
 from "sys/process" include Process
-from "./code" include Code
+from "./code.gr" include Code
 
 let arguments = Result.unwrap(Process.argv())
 let inputPath = arguments[1]
 let topCount = if (Array.length(arguments) >= 3) {
-  match (Number.parseInt(arguments[2], 10)) {
+  match (Number.parseInt(arguments[2], radix=10)) {
     Ok(value) => value,
     Err(_) => 10,
   }
@@ -20,7 +21,7 @@ let topCount = if (Array.length(arguments) >= 3) {
 
 let handle = Result.unwrap(File.pathOpen(File.pwdfd, [], inputPath, [], [File.FdRead], [], []))
 let stat = Result.unwrap(File.fdFilestats(handle))
-let (bytes, _) = Result.unwrap(File.fdRead(handle, stat.size))
+let (bytes, _) = Result.unwrap(File.fdRead(handle, Int64.toNumber(stat.size)))
 ignore(File.fdClose(handle))
 
 let (entries, totalWords, uniqueWords) = Code.countWords(bytes, topCount)

@@ -1,0 +1,17 @@
+.compute-score() {
+  @score: 21;
+}
+
+.ignore-first(@lazy-value; @fallback) {
+  --result: @fallback;
+}
+
+.add-self(@lazy-value) {
+  --result: (@lazy-value + @lazy-value);
+}
+
+.lazy-demo {
+  .compute-score();
+  .ignore-first(@unused-score; 0);
+  .add-self(@score); // evaluates @score once (21) => 42
+}

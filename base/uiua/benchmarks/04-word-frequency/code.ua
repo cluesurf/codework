@@ -41,6 +41,6 @@ CountNonEmpty ← |2 (
 CountWords ← |2 (
   ⨬(
     CountNonEmpty
-  | ◌◌ [□ "total 0 unique 0"]
+  | [□ "total 0 unique 0"] ◌◌
   ) ⊃(=0 ⧻ ⋅∘|∘|⋅∘) ⊙ExtractWords
 )

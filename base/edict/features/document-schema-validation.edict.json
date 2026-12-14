@@ -1,0 +1,24 @@
+{
+  "kind": "module",
+  "id": "mod-invoice-schema",
+  "name": "invoice_schema",
+  "definitions": [
+    {
+      "kind": "record", "id": "rec-invoice", "name": "Invoice",
+      "fields": [
+        { "kind": "field", "id": "f-id", "name": "id", "type": { "kind": "basic", "name": "String" } },
+        { "kind": "field", "id": "f-items", "name": "items", "type": { "kind": "array", "element": { "kind": "basic", "name": "Float" } } }
+      ]
+    },
+    {
+      "kind": "fn", "id": "fn-validate-invoice", "name": "validate_invoice", "effects": ["pure"],
+      "params": [{ "kind": "param", "id": "p-inv", "name": "invoice", "type": { "kind": "named", "name": "Invoice" } }],
+      "returnType": { "kind": "basic", "name": "Bool" },
+      "contracts": [{
+        "kind": "pre", "id": "pre-inv",
+        "condition": { "kind": "binop", "id": "inv-ok", "op": "and", "left": { "kind": "binop", "id": "id-ne", "op": ">", "left": { "kind": "call", "id": "c-sl", "fn": { "kind": "ident", "id": "isl", "name": "string_length" }, "args": [{ "kind": "access", "id": "a-id", "target": { "kind": "ident", "id": "ii1", "name": "invoice" }, "field": "id" }] }, "right": { "kind": "literal", "id": "l0", "value": 0 } }, "right": { "kind": "binop", "id": "it-ge1", "op": ">=", "left": { "kind": "call", "id": "c-al", "fn": { "kind": "ident", "id": "ial", "name": "array_length" }, "args": [{ "kind": "access", "id": "a-it", "target": { "kind": "ident", "id": "ii2", "name": "invoice" }, "field": "items" }] }, "right": { "kind": "literal", "id": "l1", "value": 1 } } }
+      }],
+      "body": [{ "kind": "literal", "id": "b-ok", "value": true }]
+    }
+  ]
+}

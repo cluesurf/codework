@@ -1,0 +1,14 @@
+struct Pair {
+  inner: int,
+  outer: int,
+}
+
+fn scoped_totals() -> Pair {
+  total := 10;
+  inner_total := 0;
+  {
+    total := 25;
+    inner_total = total;
+  }
+  return Pair { inner: inner_total, outer: total };
+}

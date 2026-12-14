@@ -1,0 +1,8 @@
+bool isReady = true;
+bool hasError = false;
+
+bool checkFlags() {
+  bool ok = isReady && !hasError;     // true
+  bool bad = !isReady || hasError;    // false
+  return ok && !bad;
+}

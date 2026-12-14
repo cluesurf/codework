@@ -1,0 +1,10 @@
+fn first_even(nums: int*, len: int) -> int {
+    var i: int = 0;
+    while i < len {
+        if nums[i] % 2 == 0 {
+            ret nums[i];
+        }
+        i = i + 1;
+    }
+    ret -1;
+}

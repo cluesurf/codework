@@ -1,0 +1,11 @@
+module LexicalScope
+
+base = 10
+
+addBase(x Int) Int =
+    x + base
+
+caller =
+    let base = 100
+    -- Resolves base from addBase's defining scope (10), returning 15
+    addBase 5

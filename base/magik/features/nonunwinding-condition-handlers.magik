@@ -1,0 +1,16 @@
+condition.define_condition(:low_disk, :warning, {:free_megabytes})
+$
+_global check_disk << _proc(free_mb)
+  _if free_mb < 50 _then
+    condition.raise(:low_disk, :free_megabytes, free_mb)
+  _endif
+  >> write_string("continued with ", free_mb, " MB free")
+_endproc
+$
+_block
+  _handling low_disk _with _proc(cond)
+    write("warn: ", cond[:free_megabytes])
+  _endproc
+  write(check_disk(12))
+_endblock
+$

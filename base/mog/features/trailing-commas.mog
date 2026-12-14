@@ -1,0 +1,15 @@
+fn join_two(
+  first: string,
+  second: string,
+) -> string {
+  return f"{first}-{second}";
+}
+
+fn main() {
+  colors := [
+    "red",
+    "green",
+    "blue",
+  ];
+  print(join_two(colors[0], colors[2]));
+}

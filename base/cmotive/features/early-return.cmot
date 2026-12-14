@@ -1,0 +1,27 @@
+Plugin Sys::Stdio
+
+I32
+FirstEven
+nums : I32*
+len : I32
+()
+{
+    i : I32 = 0;
+    For ( i = 0; i < len; i++ )
+    {
+        If ( nums[i] % 2 == 0 )
+        {
+            Return nums[i];
+        }
+    }
+    Return -1;
+}
+
+I32
+main
+()
+{
+    nums : I32[4] = { 3, 7, 8, 10 };
+    cout.expect("%d\n").write(FirstEven(nums, 4));
+    Return 0;
+}

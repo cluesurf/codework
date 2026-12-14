@@ -56,7 +56,20 @@
 
 (defthm trace-preserves-invariant
   (implies (safety-invariant-p s)
-           (safety-invariant-p (run-trace s actions))))
+           (safety-invariant-p (run-trace s actions)))
+  :hints (("Goal"
+           :induct (run-trace s actions)
+           :in-theory (disable safety-invariant-p step-action))))
 
 (defthm reachable-mutual-exclusion
-  (mutual-exclusion-p (run-trace (initial-state) actions)))
+  (mutual-exclusion-p (run-trace (initial-state) actions))
+  :hints (("Goal"
+           :in-theory (disable safety-invariant-p
+                               mutual-exclusion-p
+                               initial-state
+                               run-trace)
+           :use ((:instance initial-invariant)
+                 (:instance trace-preserves-invariant
+                            (s (initial-state)))
+                 (:instance invariant-implies-mutex
+                            (s (run-trace (initial-state) actions)))))))

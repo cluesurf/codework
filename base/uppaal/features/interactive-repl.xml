@@ -1,0 +1,13 @@
+// Interactive simulation & query session in UPPAAL / verifyta
+int x = 21;
+int doubled = 0;
+
+process Session() {
+  state Ready, Eval;
+  init Ready;
+  trans Ready -> Eval { assign doubled = x * 2; };
+}
+
+S = Session();
+system S;
+// Interactive query: E<> (S.Eval && doubled == 42)

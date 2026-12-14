@@ -1,0 +1,11 @@
+module Main
+
+-- Csv module defines: format(x Str) Str = x + ","
+-- Tsv module defines: format(x Str) Str = x + "\t"
+import Csv
+import Tsv
+
+formatBoth(value Str) (Str, Str) =
+    (Csv.format value, Tsv.format value)
+
+Main = formatBoth "item"

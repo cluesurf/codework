@@ -1,0 +1,7 @@
+module WildcardPatterns
+
+middle(triple (A, B, C)) B =
+    match triple with
+    | (_, y, _) -> y
+
+result = middle (10, 20, 30)

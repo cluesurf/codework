@@ -1,0 +1,9 @@
+TO ADDTENLOCALLY :amount
+  MAKE "amount :amount + 10
+  OUTPUT :amount
+END
+
+MAKE "price 50
+MAKE "updated ADDTENLOCALLY :price
+PRINT :updated
+PRINT :price

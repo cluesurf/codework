@@ -1,0 +1,14 @@
+fn firstOrDefault<T>(items: [T], fallback: T) -> T {
+  if items.len() == 0 {
+    return fallback
+  }
+  return items[0]
+}
+
+fn main() -> i32 {
+  let num: i32 = firstOrDefault([10, 20], 0)
+  let label: string = firstOrDefault([], "none")
+  println(num)
+  println(label)
+  return 0
+}

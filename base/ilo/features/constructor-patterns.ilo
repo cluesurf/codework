@@ -1,0 +1,10 @@
+^26.5
+type Shape = Circle n | Rect n n
+
+area shape:Shape >n;
+  ?shape
+    Circle r -> *3.141592653589793 *r r
+    Rect w h -> *w h
+
+main >n;
+  area Rect 4.0 5.0

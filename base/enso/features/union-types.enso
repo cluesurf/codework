@@ -1,0 +1,6 @@
+from Standard.Base import all
+
+format_id (id : Integer | Text) -> Text =
+    case id of
+        n : Integer -> "#" + n.to_text
+        s : Text -> "@" + s

@@ -1,0 +1,13 @@
+^26.5
+base = 10
+
+addBase x:n >n;
+  +x base
+
+caller >n;
+  -- Local base shadows only inside caller, not inside addBase
+  base = 100;
+  addBase 5
+
+main >n;
+  caller

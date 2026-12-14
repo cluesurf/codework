@@ -1,4 +1,4 @@
-/* Harness for ooREXX word frequency */
+/* Harness for Classic/Regina REXX word frequency */
 signal on novalue
 parse arg raw_args
 
@@ -31,20 +31,9 @@ if input_path \== "" then do
   call stream input_path, "C", "CLOSE"
 end
 
-res = .nil
-do iterations
-  res = count_words(content)
+res = ""
+do iter = 1 to iterations
+  res = "./code.rexx"(content, top_n)
 end
-
-entries = res[1]
-total = res[2]
-unique = res[3]
-lim = min(top_n, unique)
-do k = 1 to lim
-  pair = entries[k]
-  say pair[1] pair[2]
-end
-say "total" total "unique" unique
+say res
 exit 0
-
-::requires 'code.rexx'

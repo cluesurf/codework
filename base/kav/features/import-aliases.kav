@@ -1,0 +1,8 @@
+use <json_parser.kav> as json_parser
+use <toml_parser.kav> as toml_parser
+
+pub fn parse_both(json_src: cstr, toml_src: cstr) -> (int, int) {
+    val parse_json = json_parser::parse
+    val parse_toml = toml_parser::parse
+    (parse_json(json_src), parse_toml(toml_src))
+}

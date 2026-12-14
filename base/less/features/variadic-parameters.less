@@ -1,0 +1,14 @@
+.sum-all(@values...) {
+  .loop(@i; @acc) when (@i <= length(@values)) {
+    @item: extract(@values, @i);
+    .loop((@i + 1); (@acc + @item));
+  }
+  .loop(@i; @acc) when (@i > length(@values)) {
+    --sum: @acc;
+  }
+  .loop(1; 0);
+}
+
+.totals {
+  .sum-all(1, 2, 3, 4); // --sum: 10
+}

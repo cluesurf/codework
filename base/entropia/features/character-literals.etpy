@@ -1,0 +1,13 @@
+struct CodePoints {
+    letter_cp: u32,
+    omega_cp: u32,
+}
+
+fn inspectChars() -> CodePoints {
+    var letter: char = 'A';
+    var omega: u32 = 'Ω';
+    var out: CodePoints;
+    out.letter_cp = (u32)letter;
+    out.omega_cp = omega;
+    ret out;
+}

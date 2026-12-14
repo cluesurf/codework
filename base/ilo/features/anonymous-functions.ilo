@@ -1,0 +1,7 @@
+^26.5
+makeAdder step:n >(n>n);
+  \x:n -> +x step
+
+main >n;
+  addFive = makeAdder 5;
+  addFive 7

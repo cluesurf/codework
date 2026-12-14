@@ -1,0 +1,29 @@
+{
+  "kind": "module",
+  "id": "mod-err-prop",
+  "name": "error_propagation",
+  "definitions": [
+    {
+      "kind": "fn", "id": "fn-check-priv", "name": "check_privileged", "effects": ["pure"],
+      "params": [{ "kind": "param", "id": "p-port", "name": "port", "type": { "kind": "basic", "name": "Int" } }],
+      "returnType": { "kind": "result", "ok": { "kind": "basic", "name": "Int" }, "err": { "kind": "basic", "name": "String" } },
+      "body": [{
+        "kind": "if", "id": "if-priv", "condition": { "kind": "binop", "id": "ge-1024", "op": ">=", "left": { "kind": "ident", "id": "ip", "name": "port" }, "right": { "kind": "literal", "id": "l-1024", "value": 1024 } },
+        "then": [{ "kind": "enum_constructor", "id": "ok-v", "enumName": "Result", "variant": "Ok", "fields": [{ "name": "value", "value": { "kind": "ident", "id": "ip2", "name": "port" } }] }],
+        "else": [{ "kind": "enum_constructor", "id": "err-v", "enumName": "Result", "variant": "Err", "fields": [{ "name": "error", "value": { "kind": "literal", "id": "l-priv", "value": "privileged port" } }] }]
+      }]
+    },
+    {
+      "kind": "fn", "id": "fn-open-port", "name": "open_port", "effects": ["pure"],
+      "params": [{ "kind": "param", "id": "p-raw", "name": "raw", "type": { "kind": "basic", "name": "String" } }],
+      "returnType": { "kind": "result", "ok": { "kind": "basic", "name": "Int" }, "err": { "kind": "basic", "name": "String" } },
+      "body": [{
+        "kind": "match", "id": "m-parse", "target": { "kind": "call", "id": "c-pp", "fn": { "kind": "ident", "id": "ipp", "name": "parse_port" }, "args": [{ "kind": "ident", "id": "ir", "name": "raw" }] },
+        "arms": [
+          { "kind": "arm", "id": "a-ok", "pattern": { "kind": "constructor", "name": "Ok", "fields": [{ "kind": "binding", "name": "port" }] }, "body": [{ "kind": "call", "id": "c-cp", "fn": { "kind": "ident", "id": "icp", "name": "check_privileged" }, "args": [{ "kind": "ident", "id": "ip3", "name": "port" }] }] },
+          { "kind": "arm", "id": "a-err", "pattern": { "kind": "constructor", "name": "Err", "fields": [{ "kind": "binding", "name": "msg" }] }, "body": [{ "kind": "enum_constructor", "id": "prop-err", "enumName": "Result", "variant": "Err", "fields": [{ "name": "error", "value": { "kind": "ident", "id": "im", "name": "msg" } }] }] }
+        ]
+      }]
+    }
+  ]
+}

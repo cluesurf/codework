@@ -1,0 +1,15 @@
+@repr(C)
+struct PacketHeader {
+    tag: u8,
+    flags: u8,
+    length: u16,
+}
+
+fn verifyLayout() -> bool {
+    var header: PacketHeader;
+    var base: u64 = (u64)&header;
+    var off_tag: u64 = (u64)&header.tag - base;
+    var off_flags: u64 = (u64)&header.flags - base;
+    var off_length: u64 = (u64)&header.length - base;
+    ret sizeof(PacketHeader) == 4 && off_tag == 0 && off_flags == 1 && off_length == 2;
+}

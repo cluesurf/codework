@@ -1,0 +1,13 @@
+// One shared .av module targets bytecode VM, Rust, and WebAssembly:
+// aver run greet.av | aver compile greet.av --target rust | --target wasm
+module SharedGreeting
+    intent = "Compiles one shared greeting module across VM, Rust, and WASM."
+    exposes [greet]
+    effects []
+
+fn greet(name: String) -> String
+    ? "Returns a greeting string identically on every backend."
+    "Hello, " + name + "!"
+
+verify greet
+    greet("Ada") => "Hello, Ada!"

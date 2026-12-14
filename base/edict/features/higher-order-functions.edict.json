@@ -1,0 +1,20 @@
+{
+  "kind": "module",
+  "id": "mod-hof",
+  "name": "higher_order",
+  "definitions": [
+    {
+      "kind": "fn", "id": "fn-apply-twice", "name": "apply_twice", "effects": ["pure"],
+      "params": [
+        { "kind": "param", "id": "p-fn", "name": "func", "type": { "kind": "fn_type", "params": [{ "kind": "basic", "name": "Int" }], "effects": ["pure"], "returnType": { "kind": "basic", "name": "Int" } } },
+        { "kind": "param", "id": "p-val", "name": "value", "type": { "kind": "basic", "name": "Int" } }
+      ],
+      "returnType": { "kind": "basic", "name": "Int" },
+      "body": [{ "kind": "call", "id": "c-out", "fn": { "kind": "ident", "id": "f1", "name": "func" }, "args": [{ "kind": "call", "id": "c-in", "fn": { "kind": "ident", "id": "f2", "name": "func" }, "args": [{ "kind": "ident", "id": "iv", "name": "value" }] }] }]
+    },
+    {
+      "kind": "fn", "id": "fn-demo", "name": "demo", "effects": ["pure"], "params": [], "returnType": { "kind": "basic", "name": "Int" },
+      "body": [{ "kind": "call", "id": "c-at", "fn": { "kind": "ident", "id": "iat", "name": "apply_twice" }, "args": [{ "kind": "lambda", "id": "lam-add3", "params": [{ "kind": "param", "id": "px", "name": "x" }], "body": [{ "kind": "binop", "id": "op-p3", "op": "+", "left": { "kind": "ident", "id": "ix", "name": "x" }, "right": { "kind": "literal", "id": "l3", "value": 3 } }] }, { "kind": "literal", "id": "l4", "value": 4 }] }]
+    }
+  ]
+}

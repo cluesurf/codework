@@ -1,0 +1,26 @@
+module ErrorPropagation
+    intent = "Propagates typed Result errors across functions with ?."
+    exposes [parsePort, checkPrivileged, openServicePort]
+    effects []
+
+fn parsePort(raw: String) -> Result<Int, String>
+    ? "Parses a positive integer port."
+    port = Int.fromString(raw)?
+    match Bool.and(port >= 1, port <= 65535)
+        true -> Result.Ok(port)
+        false -> Result.Err("Out of range")
+
+fn checkPrivileged(port: Int) -> Result<Int, String>
+    ? "Rejects privileged ports below 1024."
+    match port >= 1024
+        true -> Result.Ok(port)
+        false -> Result.Err("Privileged port")
+
+fn openServicePort(raw: String) -> Result<Int, String>
+    ? "Short-circuits on the first Err via ?."
+    port = parsePort(raw)?
+    checkPrivileged(port)
+
+verify openServicePort
+    openServicePort("8080") => Result.Ok(8080)
+    openServicePort("80") => Result.Err("Privileged port")

@@ -1,0 +1,17 @@
+def_slotted_exemplar(:secret_counter, {{:count, 0}})
+$
+_method secret_counter.new()
+  >> _clone
+_endmethod
+$
+_method secret_counter.next()
+  .count +<< 1
+  >> .count
+_endmethod
+$
+_block
+  _local counter << secret_counter.new()
+  write(counter.next(), " ", counter.next())
+  # External counter.count raises :does_not_understand
+_endblock
+$

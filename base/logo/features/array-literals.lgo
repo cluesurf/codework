@@ -1,0 +1,3 @@
+MAKE "primes {2 3 5 7 11}
+MAKE "len COUNT :primes
+PRINT (LIST :len (ITEM 1 :primes) (ITEM :len :primes))

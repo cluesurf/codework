@@ -1,0 +1,60 @@
+Plugin Sys::Stdio
+
+Class
+Animal
+{
+    Public
+    {
+        Overridable
+        Char*
+        Sound
+        ()
+        {
+            Return "...";
+        }
+    }
+};
+
+Class
+Dog
+Inherits
+Animal Public
+{
+    Public
+    {
+        Overridable
+        Char*
+        Sound
+        ()
+        {
+            Return "woof";
+        }
+    }
+};
+
+Class
+Cat
+Inherits
+Animal Public
+{
+    Public
+    {
+        Overridable
+        Char*
+        Sound
+        ()
+        {
+            Return "meow";
+        }
+    }
+};
+
+I32
+main
+()
+{
+    pets : Animal*[2] = { New Dog(), New Cat() };
+    cout.expect("%s %s\n").write(pets[0]->Sound(), pets[1]->Sound());
+    Delete pets[0]; Delete pets[1];
+    Return 0;
+}

@@ -1,0 +1,13 @@
+.compare-pair(@x; @y) when (@x = @y) {
+  content: "equal";
+}
+.compare-pair(@x; @y) when (@x > @y) {
+  content: "greater";
+}
+.compare-pair(@x; @y) when (@x < @y) {
+  content: "less";
+}
+
+.pair-a::after { .compare-pair(5; 5); }
+.pair-b::after { .compare-pair(8; 3); }
+.pair-c::after { .compare-pair(2; 9); }

@@ -1,0 +1,12 @@
+int callCounter = 0;
+
+int getIndex() {
+  callCounter++;
+  return 1;
+}
+
+void bumpSlot(int &counts[3]) {
+  counts[getIndex()] += 5; // Evaluates getIndex() once; callCounter == 1
+}
+
+int counts[3] = {10, 20, 30};

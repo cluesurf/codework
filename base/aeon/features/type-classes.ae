@@ -1,0 +1,14 @@
+class Printable [T] {
+  render : T -> String
+};
+
+instance Printable Int {
+  def render (x:Int) : String := native "str" x
+};
+
+instance Printable Bool {
+  def render (b:Bool) : String := if b then "true" else "false"
+};
+
+def formatPair [A] [B] (Printable A, Printable B) => (a:A) (b:B) : String :=
+  render a ++ ":" ++ render b;

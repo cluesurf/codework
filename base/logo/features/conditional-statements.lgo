@@ -1,0 +1,18 @@
+MAKE "log []
+
+TO RECORDSIGN :n
+  IFELSE :n > 0 [
+    MAKE "log LPUT "pos :log
+  ] [
+    IFELSE :n = 0 [
+      MAKE "log LPUT "zero :log
+    ] [
+      MAKE "log LPUT "neg :log
+    ]
+  ]
+END
+
+RECORDSIGN 5
+RECORDSIGN 0
+RECORDSIGN -2
+PRINT :log

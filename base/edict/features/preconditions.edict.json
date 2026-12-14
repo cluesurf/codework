@@ -1,0 +1,20 @@
+{
+  "kind": "module",
+  "id": "mod-pre",
+  "name": "preconditions",
+  "definitions": [
+    {
+      "kind": "fn", "id": "fn-safe-div", "name": "safe_div", "effects": ["pure"],
+      "params": [{ "kind": "param", "id": "pa", "name": "a", "type": { "kind": "basic", "name": "Int" } }, { "kind": "param", "id": "pb", "name": "b", "type": { "kind": "basic", "name": "Int" } }],
+      "returnType": { "kind": "basic", "name": "Int" },
+      "contracts": [{ "kind": "pre", "id": "pre-nz", "condition": { "kind": "binop", "id": "cmp-b", "op": "!=", "left": { "kind": "ident", "id": "ib1", "name": "b" }, "right": { "kind": "literal", "id": "l0", "value": 0 } } }],
+      "body": [{ "kind": "binop", "id": "op-div", "op": "/", "left": { "kind": "ident", "id": "ia", "name": "a" }, "right": { "kind": "ident", "id": "ib2", "name": "b" } }]
+    },
+    {
+      "kind": "fn", "id": "fn-guarded", "name": "guarded_div", "effects": ["pure"],
+      "params": [{ "kind": "param", "id": "pa2", "name": "a", "type": { "kind": "basic", "name": "Int" } }, { "kind": "param", "id": "pb2", "name": "b", "type": { "kind": "basic", "name": "Int" } }],
+      "returnType": { "kind": "basic", "name": "Int" },
+      "body": [{ "kind": "if", "id": "if-nz", "condition": { "kind": "binop", "id": "cmp-g", "op": "!=", "left": { "kind": "ident", "id": "ib3", "name": "b" }, "right": { "kind": "literal", "id": "l0b", "value": 0 } }, "then": [{ "kind": "call", "id": "c-sd", "fn": { "kind": "ident", "id": "isd", "name": "safe_div" }, "args": [{ "kind": "ident", "id": "ia2", "name": "a" }, { "kind": "ident", "id": "ib4", "name": "b" }] }], "else": [{ "kind": "literal", "id": "l0c", "value": 0 }] }]
+    }
+  ]
+}

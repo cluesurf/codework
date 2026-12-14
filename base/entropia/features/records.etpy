@@ -1,0 +1,11 @@
+struct Book {
+    title: char*,
+    pages: int,
+}
+
+fn formatBook() -> char* {
+    var book: Book;
+    book.title = "SICP";
+    book.pages = 657;
+    ret str.format("{s} ({d} pages)", book.title, book.pages);
+}

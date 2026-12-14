@@ -1,0 +1,12 @@
+use <buffer.kav> as buf
+
+pub fn greet_world(world0: World) -> World {
+    val _ = buf::stdout(world0)
+        |> buf::puts("hello\n")
+        |> buf::close()
+    world0
+}
+
+pub fn main(w: World) -> World {
+    greet_world(w)
+}

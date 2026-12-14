@@ -1,0 +1,14 @@
+func emitSteps() {
+    Fiber.yield("first")
+    Fiber.yield("second")
+}
+
+func main() {
+    var coro = Fiber.create(func() {
+        emitSteps()
+        return "done"
+    })
+    System.print(coro.call())
+    System.print(coro.call())
+    System.print(coro.call())
+}

@@ -1,0 +1,11 @@
+from Standard.Base import all
+
+type Parse_Result
+    Ok port
+    Err message
+
+parse_port text =
+    parsed = Integer.parse text . catch _ -> Nothing
+    case parsed of
+        Nothing -> Parse_Result.Err "not an integer"
+        n -> if (n >= 1) && (n <= 65535) then Parse_Result.Ok n else Parse_Result.Err "out of range"

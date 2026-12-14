@@ -1,0 +1,7 @@
+module StringLiterals
+
+greeting = "Hello, \"world\"\n"
+
+hasEscapedQuote = Str.contains "\"" greeting
+endsWithLineFeed = Str.endsWith "\n" greeting
+valid = hasEscapedQuote && endsWithLineFeed

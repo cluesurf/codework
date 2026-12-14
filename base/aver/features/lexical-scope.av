@@ -1,0 +1,18 @@
+module LexicalScope
+    intent = "Resolves module bindings lexically from definition site."
+    exposes [addBase, runCaller]
+    effects []
+
+base = 10
+
+fn addBase(x: Int) -> Int
+    ? "Adds the enclosing module binding base (10)."
+    x + base
+
+fn runCaller() -> Int
+    ? "Calls addBase while holding a separate local value of 100."
+    callerBase = 100
+    addBase(5)
+
+verify runCaller
+    runCaller() => 15

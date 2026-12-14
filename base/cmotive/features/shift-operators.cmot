@@ -1,0 +1,13 @@
+Plugin Sys::Stdio
+
+I32
+main
+()
+{
+    left : I32 = 3 << 2;
+    arithRight : I32 = -16 >> 2;
+    bits : U32 = (U32)(-16);
+    logicRight : U32 = bits >> 2;
+    cout.expect("%d %d %u\n").write(left, arithRight, logicRight);
+    Return 0;
+}

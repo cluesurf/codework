@@ -1,0 +1,5 @@
+def describeAny : (value:Top) -> String :=
+  native "lambda v: 'bool' if isinstance(v, bool) else ('int' if isinstance(v, int) else 'str')";
+
+def main (_:Int) : (String, String, String) :=
+  (describeAny 42, describeAny "ok", describeAny true)

@@ -1,0 +1,17 @@
+var colors = [
+    "red",
+    "green",
+    "blue",
+]
+
+func joinTwo(
+    first,
+    second,
+) {
+    return "\(first)-\(second)"
+}
+
+func main() {
+    System.print(colors.count)
+    System.print(joinTwo(colors[0], colors[2]))
+}

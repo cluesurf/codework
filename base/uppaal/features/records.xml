@@ -1,0 +1,10 @@
+typedef struct {
+  int titleId; // 1 represents "SICP"
+  int pages;
+} Book;
+
+const Book sicp = { 1, 657 };
+
+int pageCount(Book b) {
+  return b.pages; // 657
+}

@@ -1,0 +1,9 @@
+fn main() -> i32 {
+  let mut count: i32 = 10
+  let ptr: *mut i32 = &mut count as *mut i32
+  unsafe {
+    *ptr = 25
+  }
+  println(count)
+  return 0
+}

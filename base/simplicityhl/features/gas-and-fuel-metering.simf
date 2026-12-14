@@ -1,0 +1,18 @@
+fn spin_step(acc: u32, target: u32, idx: u4) -> Either<u32, u32> {
+    let i: u32 = jet::left_pad_low_4_32(idx);
+    match jet::le_32(target, i) {
+        true => Left(acc),
+        false => {
+            let (_, next): (bool, u32) = jet::add_32(acc, 1);
+            Right(next)
+        },
+    }
+}
+
+fn main() {
+    // Bit Machine statically bounds worst-case weight before execution
+    match for_while::<spin_step>(0, 5) {
+        Left(ticks: u32) => assert!(jet::eq_32(ticks, 5)),
+        Right(ticks: u32) => assert!(jet::eq_32(ticks, 5)),
+    }
+}

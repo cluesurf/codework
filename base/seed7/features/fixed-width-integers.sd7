@@ -1,0 +1,13 @@
+$ include "seed7_05.s7i";
+$ include "bytedata.s7i";
+
+const proc: main is func
+  local
+    const string: smallBytes is bytes(127, SIGNED, BE, 1);
+    const string: portBytes is bytes(65535, UNSIGNED, BE, 2);
+    const string: counterBytes is bytes(1000000000000, SIGNED, BE, 8);
+  begin
+    writeln(length(smallBytes) <& " byte: " <& bytes2Int(smallBytes, SIGNED, BE));
+    writeln(length(portBytes) <& " bytes: " <& bytes2Int(portBytes, UNSIGNED, BE));
+    writeln(length(counterBytes) <& " bytes: " <& bytes2Int(counterBytes, SIGNED, BE));
+  end func;

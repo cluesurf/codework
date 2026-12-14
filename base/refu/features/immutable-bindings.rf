@@ -1,0 +1,12 @@
+fn nextServicePort() -> i32 {
+  let port: i32 = 8080
+  let nextPort: i32 = port + 1
+  // Compile-time error: cannot assign to immutable binding `port`.
+  // port = 9090
+  return nextPort
+}
+
+fn main() -> i32 {
+  println(nextServicePort())
+  return 0
+}

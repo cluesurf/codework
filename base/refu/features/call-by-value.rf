@@ -1,0 +1,12 @@
+fn addTenLocally(mut amount: i32) -> i32 {
+  amount = amount + 10
+  return amount
+}
+
+fn main() -> i32 {
+  let price: i32 = 50
+  let adjusted = addTenLocally(price)
+  println(adjusted)
+  println(price)
+  return 0
+}

@@ -1,0 +1,12 @@
+Plugin Sys::Stdio
+
+I32
+main
+()
+{
+    counter : I32 = 5;
+    before : I32 = counter++;
+    after : I32 = ++counter;
+    cout.expect("%d %d %d\n").write(before, after, counter);
+    Return 0;
+}

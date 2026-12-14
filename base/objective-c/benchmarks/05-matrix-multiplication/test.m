@@ -1,8 +1,16 @@
 #import "code.m"
 #include <stdio.h>
 
+#if defined(__has_feature) && __has_feature(objc_arc)
+#define OBJC_POOL_BEGIN @autoreleasepool {
+#define OBJC_POOL_END }
+#else
+#define OBJC_POOL_BEGIN { NSAutoreleasePool *_objc_pool = [[NSAutoreleasePool alloc] init];
+#define OBJC_POOL_END [_objc_pool drain]; }
+#endif
+
 int main(int argc, const char *argv[]) {
-    @autoreleasepool {
+    OBJC_POOL_BEGIN
         if (argc < 2) {
             fprintf(stderr, "Usage: program <input_file>\n");
             return 1;
@@ -62,6 +70,6 @@ int main(int argc, const char *argv[]) {
         printf("trace %.6f\n", summary.trace);
         printf("sum %.6f\n", summary.sum);
         printf("corners %.6f %.6f %.6f\n", summary.c00, summary.cmid, summary.clast);
-    }
+    OBJC_POOL_END
     return 0;
 }

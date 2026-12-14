@@ -1,0 +1,9 @@
+module FloatingPoint
+
+circleArea(radius Float) Float =
+    3.141592653589793 * radius * radius
+
+area = circleArea 2.5
+posInf = 1.0 / 0.0
+notANum = 0.0 / 0.0
+checks = (area > 19.63, notANum != notANum)

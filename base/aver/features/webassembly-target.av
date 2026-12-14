@@ -1,0 +1,12 @@
+// Compile to WebAssembly GC / wasip2 with: aver compile add.av --target wasm
+module WasmAdd
+    intent = "Exports a pure add function compiled to WebAssembly."
+    exposes [add]
+    effects []
+
+fn add(a: Int, b: Int) -> Int
+    ? "Returns a + b for export in the .wasm module."
+    a + b
+
+verify add
+    add(20, 22) => 42

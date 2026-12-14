@@ -1,0 +1,11 @@
+def probeCount : Top := native "[0]";
+def probeSideEffect : (u:Unit) -> Bool :=
+  native "lambda _: (probeCount.__setitem__(0, probeCount[0] + 1), True)[1]";
+
+def safeDivides (divisor:Int) (dividend:Int) : Bool :=
+  divisor != 0 && (dividend % divisor = 0);
+
+def main (_:Int) : Bool :=
+  let safe : Bool = safeDivides 0 10 in
+  let skipped : Bool = true || probeSideEffect () in
+  !safe && skipped

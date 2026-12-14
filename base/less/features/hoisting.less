@@ -1,0 +1,9 @@
+.hoisted-demo {
+  .double-value(6);
+  content: @banner;
+
+  @banner: "ready";
+  .double-value(@n) {
+    --doubled: (@n * 2); // 12
+  }
+}

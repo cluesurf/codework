@@ -1,0 +1,6 @@
+export function resolveTimeout(setting) {
+  return setting ?? 30
+}
+
+- Explicit zero: `{resolveTimeout(0)}`
+- Null setting: `{resolveTimeout(null)}`

@@ -1,0 +1,25 @@
+def_slotted_exemplar(:node, {{:name, _unset, :readable}, {:next, _unset, :writable}})
+$
+_method node.new(name)
+  >> _clone.init(name)
+_endmethod
+$
+_method node.init(name)
+  .name << name
+  >> _self
+_endmethod
+$
+_block
+  _local head << node.new("head")
+  head.next << node.new("middle")
+  head.next.next << node.new("tail")
+  _block
+    _local orphan_a << node.new("orphanA")
+    _local orphan_b << node.new("orphanB")
+    orphan_a.next << orphan_b
+    orphan_b.next << orphan_a
+  _endblock
+  system.gc()
+  write(head.name, " -> ", head.next.name, " -> ", head.next.next.name)
+_endblock
+$

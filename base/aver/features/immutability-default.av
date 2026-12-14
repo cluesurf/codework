@@ -1,0 +1,19 @@
+module ImmutabilityDefault
+    intent = "All bindings in Aver are immutable by default with value updates."
+    exposes [deriveAndCount]
+    effects []
+
+record Counter
+    value: Int
+
+fn deriveAndCount() -> Tuple<Int, Int>
+    ? "Derives next from immutable base and steps a counter functionally."
+    base = 10
+    next = base + 5
+    c0 = Counter(value = 0)
+    c1 = Counter.update(c0, value = c0.value + 1)
+    c2 = Counter.update(c1, value = c1.value + 1)
+    (next, c2.value)
+
+verify deriveAndCount
+    deriveAndCount() => (15, 2)

@@ -1,0 +1,7 @@
+- words = ["ant", "bear", "cat"]
+- total_length = 0
+%ul
+  - words.each do |word|
+    - total_length += word.length
+    %li= word
+%p.total= total_length

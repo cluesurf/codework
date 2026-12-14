@@ -1,0 +1,14 @@
+def map [A] [B] (f:A -> B) (xs:List A) : List B :=
+  match xs with
+  | [] -> []
+  | x :: rest -> f x :: map f rest;
+
+def sumList (xs:List Int) : Int :=
+  match xs with
+  | [] -> 0
+  | x :: rest -> x + sumList rest;
+
+def main (_:Int) : Int :=
+  let nums = [1, 2, 3] in
+  let doubled = map (\x -> x * 2) nums in
+  sumList doubled

@@ -1,0 +1,12 @@
+fn main() {
+    let mask_a: u8 = 0b0000_1100;
+    let mask_b: u8 = 0b0000_1010;
+    let bit_and: u8 = jet::and_8(mask_a, mask_b);
+    let bit_or: u8 = jet::or_8(mask_a, mask_b);
+    let bit_xor: u8 = jet::xor_8(mask_a, mask_b);
+    let bit_not4: u8 = jet::and_8(jet::complement_8(mask_a), 0b0000_1111);
+    assert!(jet::eq_8(bit_and, 8));
+    assert!(jet::eq_8(bit_or, 14));
+    assert!(jet::eq_8(bit_xor, 6));
+    assert!(jet::eq_8(bit_not4, 3));
+}

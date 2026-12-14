@@ -1,0 +1,9 @@
+def firstOrDefault [T] (items:List T) (fallback:T) : T :=
+  match items with
+  | [] -> fallback
+  | head :: _ -> head;
+
+def main (_:Int) : (Int, String) :=
+  let firstNum : Int = firstOrDefault [10, 20] 0 in
+  let firstStr : String = firstOrDefault [] "none" in
+  (firstNum, firstStr)

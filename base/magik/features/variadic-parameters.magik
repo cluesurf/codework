@@ -1,0 +1,10 @@
+_global sum_all << _proc(_gather values)
+  _local total << 0
+  _for v _over values.fast_elements() _loop
+    total +<< v
+  _endloop
+  >> total
+_endproc
+$
+write(sum_all(1, 2, 3, 4))
+$

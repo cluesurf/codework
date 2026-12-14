@@ -1,0 +1,17 @@
+module SignificantIndentation
+    intent = "Classifies integer sign using indentation-delimited match blocks."
+    exposes [classifySign]
+    effects []
+
+fn classifySign(n: Int) -> String
+    ? "Uses leading indentation instead of braces or end keywords."
+    match n > 0
+        true -> "positive"
+        false -> match n == 0
+            true -> "zero"
+            false -> "negative"
+
+verify classifySign
+    classifySign(5) => "positive"
+    classifySign(0) => "zero"
+    classifySign(-3) => "negative"

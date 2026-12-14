@@ -1,0 +1,9 @@
+^26.5
+checkGreeting >b;
+  greeting = "Hello, \"world\"\n";
+  hasQuote = cnts greeting "\"";
+  endsFeed = endw greeting "\n";
+  && hasQuote endsFeed
+
+main >b;
+  checkGreeting

@@ -1,0 +1,14 @@
+func parsePort(text: str) Result<int, str> {
+  val parsed, ok = int.parse(text)
+  if !ok {
+    return Err("invalid integer: {text}")
+  }
+  if parsed < 1 || parsed > 65535 {
+    return Err("port out of range: {parsed}")
+  }
+  return Ok(parsed)
+}
+
+print(parsePort("8080"))
+print(parsePort("0"))
+print(parsePort("abc"))

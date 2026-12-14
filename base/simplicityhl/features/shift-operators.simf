@@ -1,0 +1,10 @@
+fn main() {
+    let left: u32 = jet::left_shift_32(2, 3);
+    let raw_neg16: u32 = 0xffff_fff0;
+    let logical_right: u32 = jet::right_shift_32(2, raw_neg16);
+    // Sign-extending arithmetic right shift of -16 by 2 gives -4 (0xffff_fffc)
+    let arith_right: u32 = jet::or_32(logical_right, 0xc000_0000);
+    assert!(jet::eq_32(left, 12));
+    assert!(jet::eq_32(logical_right, 1073741820));
+    assert!(jet::eq_32(arith_right, 0xffff_fffc));
+}

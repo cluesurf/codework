@@ -1,0 +1,17 @@
+chan bus;
+int sharedVal = 0;
+int receivedVal = 0;
+
+process Produce(chan &sendOnly) {
+  state S0, S1; init S0;
+  trans S0 -> S1 { sync sendOnly!; assign sharedVal = 42; };
+}
+
+process Consume(chan &recvOnly) {
+  state R0, R1; init R0;
+  trans R0 -> R1 { sync recvOnly?; assign receivedVal = sharedVal; };
+}
+
+P = Produce(bus);
+C = Consume(bus);
+system P, C;

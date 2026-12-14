@@ -1,0 +1,8 @@
+int leftShifted = 3 << 2;     // 12
+int arithRight = (-16) >> 2;  // -4
+
+int logicalRightShift32(int value, int shift) {
+  return (value >> shift) & ((1 << (32 - shift)) - 1);
+}
+
+int logicalRight = logicalRightShift32(-16, 2); // 1073741820

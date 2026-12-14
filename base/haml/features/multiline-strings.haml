@@ -1,0 +1,7 @@
+:ruby
+  address = <<~TEXT
+    Line 1
+    Line 2
+  TEXT
+%pre.address= address
+%p= address.include?("\n")

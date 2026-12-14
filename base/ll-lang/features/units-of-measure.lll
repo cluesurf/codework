@@ -1,0 +1,10 @@
+module UnitsOfMeasure
+
+tag Meter
+tag Second
+
+speed(distance Float[Meter])(elapsed Float[Second]) Float[Meter/Second] =
+    distance / elapsed
+
+-- 5.0[Meter] + 2.0[Second] is rejected statically as a unit mismatch
+velocity = speed (100.0[Meter]) (10.0[Second])

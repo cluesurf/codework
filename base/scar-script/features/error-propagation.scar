@@ -1,0 +1,19 @@
+func parsePort(raw: str) Result<int, str> {
+  val port, ok = int.parse(raw)
+  if !ok || port < 1 || port > 65535 {
+    return Err("invalid port")
+  }
+  return Ok(port)
+}
+
+func checkPrivileged(port: int) Result<int, str> {
+  if port < 1024 {
+    return Err("privileged port requires root")
+  }
+  return Ok(port)
+}
+
+func openPort(raw: str) Result<int, str> {
+  val port = parsePort(raw)?
+  return checkPrivileged(port)
+}

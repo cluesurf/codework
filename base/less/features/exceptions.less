@@ -1,0 +1,9 @@
+.parse-positive(@value) when (isnumber(@value)) and (@value > 0) {
+  --parsed: @value;
+}
+.parse-positive(@value) when (default()) {
+  --parsed: 0; // fallback when input is non-positive or invalid
+}
+
+.negative-input { .parse-positive(-4); }
+.positive-input { .parse-positive(12); }

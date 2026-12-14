@@ -1,0 +1,8 @@
+fn middle(triple: (u32, u32, u32)) -> u32 {
+    let (_, y, _): (u32, u32, u32) = triple;
+    y
+}
+
+fn main() {
+    assert!(jet::eq_32(middle((10, 20, 30)), 20));
+}

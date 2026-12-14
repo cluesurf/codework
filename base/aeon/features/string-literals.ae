@@ -1,0 +1,7 @@
+def str_len : (s:String) -> Int := native "len";
+def ends_with_nl : (s:String) -> Bool := native "lambda s: s.endswith('\n')";
+
+def greeting : String := "Hello, \"world\"\n";
+
+def main (_:Int) : Bool :=
+  str_len greeting = 15 && ends_with_nl greeting

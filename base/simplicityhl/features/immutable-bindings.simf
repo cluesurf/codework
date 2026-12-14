@@ -1,0 +1,7 @@
+fn main() {
+    let port: u16 = 8080;
+    let (_, next_port): (bool, u16) = jet::add_16(port, 1);
+    // port = 9090; is rejected at compile time (all bindings are immutable)
+    assert!(jet::eq_16(port, 8080));
+    assert!(jet::eq_16(next_port, 8081));
+}

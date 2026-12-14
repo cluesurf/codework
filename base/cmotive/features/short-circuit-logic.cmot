@@ -1,0 +1,30 @@
+Plugin Sys::Stdio
+
+probeCount : Global I32 = 0;
+
+Boolean
+ProbeSideEffect
+()
+{
+    probeCount += 1;
+    Return True;
+}
+
+Boolean
+SafeDivides
+divisor : I32
+dividend : I32
+()
+{
+    Return (divisor != 0) && (dividend % divisor == 0);
+}
+
+I32
+main
+()
+{
+    divisible : Boolean = SafeDivides(0, 10);
+    skipped : Boolean = True || ProbeSideEffect();
+    cout.expect("%d %d\n").write((I32)divisible, probeCount);
+    Return 0;
+}

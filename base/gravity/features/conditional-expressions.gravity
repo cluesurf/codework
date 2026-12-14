@@ -1,0 +1,10 @@
+func classifyTemp(temp) {
+    var tier = (temp >= 30) ? "hot" : ((temp >= 15) ? "mild" : "cold")
+    return tier
+}
+
+func main() {
+    System.print(classifyTemp(34))
+    System.print(classifyTemp(20))
+    System.print(classifyTemp(5))
+}

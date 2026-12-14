@@ -1,0 +1,17 @@
+// Host grants only a scoped read-only FileReader for /tmp/data.txt.
+capability file_reader {
+  fn read_line() -> ?string;
+}
+
+requires file_reader;
+
+pub fn count_lines(reader: file_reader) -> int {
+  lines := 0;
+  while true {
+    match reader.read_line() {
+      some(_) => lines = lines + 1,
+      none => return lines,
+    }
+  }
+  return lines;
+}

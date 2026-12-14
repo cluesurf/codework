@@ -1,0 +1,18 @@
+// Compile to a standalone native binary via Rust codegen:
+// aver compile hello.av --out build/ && cargo build --release
+module NativeHello
+    intent = "Prints Hello, Ada! in a natively compiled executable."
+    exposes [greeting, main]
+    effects [Console.print]
+
+fn greeting() -> String
+    ? "Returns the greeting line."
+    "Hello, Ada!"
+
+verify greeting
+    greeting() => "Hello, Ada!"
+
+fn main() -> Unit
+    ? "Writes the greeting to standard output."
+    ! [Console.print]
+    Console.print(greeting())

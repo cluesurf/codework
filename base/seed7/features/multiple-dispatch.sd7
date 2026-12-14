@@ -1,0 +1,22 @@
+$ include "seed7_05.s7i";
+
+const type: SpaceBody is new interface;
+const func string: collide (in SpaceBody: a, in SpaceBody: b) is DYNAMIC;
+
+const type: Asteroid is new struct var integer: mass is 10; end struct;
+const type: Ship is new struct var string: name is "Vega"; end struct;
+type_implements_interface(Asteroid, SpaceBody);
+type_implements_interface(Ship, SpaceBody);
+
+const func string: collide (in Asteroid: a, in Asteroid: b) is return "shatter";
+const func string: collide (in Asteroid: a, in Ship: b) is return "hull hit";
+const func string: collide (in Ship: a, in Asteroid: b) is return "shields up";
+const func string: collide (in Ship: a, in Ship: b) is return "dock";
+
+const proc: main is func
+  local
+    var SpaceBody: first is Asteroid.value;
+    var SpaceBody: second is Ship.value;
+  begin
+    writeln(collide(first, second));
+  end func;

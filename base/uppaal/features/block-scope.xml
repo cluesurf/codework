@@ -1,0 +1,15 @@
+typedef struct {
+  int innerTotal;
+  int outerTotal;
+} Totals;
+
+Totals checkBlockScope() {
+  int total = 10;
+  int innerTotal = 0;
+  {
+    int total = 25;
+    innerTotal = total;
+  }
+  Totals out = { innerTotal, total }; // { 25, 10 }
+  return out;
+}

@@ -1,0 +1,28 @@
+$ include "seed7_05.s7i";
+
+const func integer: parsePositive (in string: text) is func
+  result
+    var integer: n is 0;
+  begin
+    n := integer(text);
+    if n <= 0 then
+      raise RANGE_ERROR;
+    end if;
+  end func;
+
+const func integer: parseOrZero (in string: text) is func
+  result
+    var integer: n is 0;
+  begin
+    block
+      n := parsePositive(text);
+    exception
+      catch RANGE_ERROR:
+        n := 0;
+    end block;
+  end func;
+
+const proc: main is func
+  begin
+    writeln(parseOrZero("-4") <& ", " <& parseOrZero("12"));
+  end func;

@@ -1,0 +1,4 @@
+classify_score score =
+    case score of
+        100 -> "perfect"
+        n -> if n >= 80 then "strong" else if n >= 60 then "passing" else "retry"

@@ -1,0 +1,14 @@
+def_slotted_exemplar(:dog, {})
+$
+_method dog.speak() >> "woof" _endmethod
+$
+def_slotted_exemplar(:robot, {})
+$
+_method robot.speak() >> "beep" _endmethod
+$
+_global announce << _proc(speaker)
+  >> speaker.speak()
+_endproc
+$
+write(announce(dog), " ", announce(robot))
+$

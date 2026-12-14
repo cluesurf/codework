@@ -8,5 +8,5 @@ InputPath ← °□ ⊢ Pos
 
 Raw ← &fras InputPath
 Data ← ParseMatrices Raw
-Lines ← ⍥(◌ MultiplyMatrices Data) Iters []
+Lines ← ⍥(MultiplyMatrices Data ◌) Iters []
 ≡(&p °□) Lines

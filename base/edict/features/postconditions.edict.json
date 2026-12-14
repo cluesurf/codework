@@ -1,0 +1,25 @@
+{
+  "kind": "fn",
+  "id": "fn-abs-val",
+  "name": "abs_val",
+  "params": [{ "kind": "param", "id": "p-x", "name": "x", "type": { "kind": "basic", "name": "Int" } }],
+  "effects": ["pure"],
+  "returnType": { "kind": "basic", "name": "Int" },
+  "contracts": [
+    {
+      "kind": "post", "id": "post-abs",
+      "condition": {
+        "kind": "binop", "id": "and-post", "op": "and",
+        "left": { "kind": "binop", "id": "ge-0", "op": ">=", "left": { "kind": "ident", "id": "ir1", "name": "result" }, "right": { "kind": "literal", "id": "l-0", "value": 0 } },
+        "right": { "kind": "binop", "id": "or-eq", "op": "or", "left": { "kind": "binop", "id": "eq-x", "op": "==", "left": { "kind": "ident", "id": "ir2", "name": "result" }, "right": { "kind": "ident", "id": "ix1", "name": "x" } }, "right": { "kind": "binop", "id": "eq-nx", "op": "==", "left": { "kind": "ident", "id": "ir3", "name": "result" }, "right": { "kind": "unop", "id": "neg-x", "op": "-", "operand": { "kind": "ident", "id": "ix2", "name": "x" } } } }
+      }
+    }
+  ],
+  "body": [
+    {
+      "kind": "if", "id": "if-neg", "condition": { "kind": "binop", "id": "lt-0", "op": "<", "left": { "kind": "ident", "id": "ix3", "name": "x" }, "right": { "kind": "literal", "id": "l-0b", "value": 0 } },
+      "then": [{ "kind": "unop", "id": "u-neg", "op": "-", "operand": { "kind": "ident", "id": "ix4", "name": "x" } }],
+      "else": [{ "kind": "ident", "id": "ix5", "name": "x" }]
+    }
+  ]
+}

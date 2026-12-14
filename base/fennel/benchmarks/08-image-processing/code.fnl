@@ -4,27 +4,27 @@
       value))
 
 (fn process-ppm [raw-bytes out-width out-height]
-  (local length (length raw-bytes))
+  (local byte-length (length raw-bytes))
   (var offset 1)
   (local tokens [])
-  (while (and (< (length tokens) 4) (<= offset length))
+  (while (and (< (length tokens) 4) (<= offset byte-length))
     (local current (string.byte raw-bytes offset))
     (if (= current 35)
         (do
-          (while (and (<= offset length) (~= (string.byte raw-bytes offset) 10))
+          (while (and (<= offset byte-length) (~= (string.byte raw-bytes offset) 10))
             (set offset (+ offset 1)))
           (set offset (+ offset 1)))
         (or (= current 32) (= current 9) (= current 10) (= current 13))
         (set offset (+ offset 1))
         (do
           (local start offset)
-          (while (<= offset length)
+          (while (<= offset byte-length)
             (local ch (string.byte raw-bytes offset))
             (if (or (= ch 32) (= ch 9) (= ch 10) (= ch 13) (= ch 35))
                 (lua "break")
                 (set offset (+ offset 1))))
           (table.insert tokens (string.sub raw-bytes start (- offset 1))))))
-  (when (<= offset length)
+  (when (<= offset byte-length)
     (set offset (+ offset 1)))
 
   (local in-width (tonumber (. tokens 2)))

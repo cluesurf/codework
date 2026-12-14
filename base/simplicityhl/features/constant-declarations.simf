@@ -1,0 +1,12 @@
+mod param {
+    const MAX_RETRIES: u32 = 3;
+}
+
+fn total_attempts(extra: u32) -> u32 {
+    let (_, total): (bool, u32) = jet::add_32(param::MAX_RETRIES, extra);
+    total
+}
+
+fn main() {
+    assert!(jet::eq_32(total_attempts(2), 5));
+}

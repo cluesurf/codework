@@ -1,0 +1,10 @@
+^26.5
+-- Plain bindings reject reassignment at compile time
+nextPortNum >n;
+  port = 8080;
+  nextPort = +port 1;
+  -- port = 9090 fails verification because port is immutable
+  nextPort
+
+main >n;
+  nextPortNum

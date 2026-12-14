@@ -1,0 +1,6 @@
+extern fn kavstrlen(s: cstr) -> int
+
+pub fn demo() -> int {
+    val greeting: cstr = "Hello, \"world\"\n"
+    kavstrlen(greeting)
+}

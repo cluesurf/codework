@@ -1,0 +1,20 @@
+{
+  "kind": "module",
+  "id": "mod-wasm-add",
+  "name": "wasm_add",
+  "imports": [],
+  "definitions": [
+    {
+      "kind": "fn", "id": "fn-add", "name": "add",
+      "params": [
+        { "kind": "param", "id": "p-a", "name": "a", "type": { "kind": "basic", "name": "Int" } },
+        { "kind": "param", "id": "p-b", "name": "b", "type": { "kind": "basic", "name": "Int" } }
+      ],
+      "effects": ["pure"],
+      "returnType": { "kind": "basic", "name": "Int" },
+      "body": [
+        { "kind": "binop", "id": "op-add", "op": "+", "left": { "kind": "ident", "id": "ia", "name": "a" }, "right": { "kind": "ident", "id": "ib", "name": "b" } }
+      ]
+    }
+  ]
+}

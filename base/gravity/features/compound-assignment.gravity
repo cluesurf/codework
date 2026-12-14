@@ -1,0 +1,16 @@
+var callCounter = 0
+
+func getIndex() {
+    callCounter += 1
+    return 1
+}
+
+func bumpSlot(counts, indexFn) {
+    counts[indexFn()] += 5
+}
+
+func main() {
+    var counts = [10, 20, 30]
+    bumpSlot(counts, getIndex)
+    System.print("slot=\(counts[1]) calls=\(callCounter)")
+}

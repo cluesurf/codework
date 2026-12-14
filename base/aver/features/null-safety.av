@@ -1,0 +1,18 @@
+module NullSafety
+    intent = "Resolves optional city lookups with Option instead of null."
+    exposes [findCity, cityOrUnknown]
+    effects []
+
+fn findCity(code: String) -> Option<String>
+    ? "Returns Option.Some for known codes and Option.None otherwise."
+    match code
+        "BKY" -> Option.Some("Berkeley")
+        _ -> Option.None
+
+fn cityOrUnknown(code: String) -> String
+    ? "Unwraps the optional city with a safe fallback."
+    Option.withDefault(findCity(code), "unknown")
+
+verify cityOrUnknown
+    cityOrUnknown("BKY") => "Berkeley"
+    cityOrUnknown("ZZZ") => "unknown"

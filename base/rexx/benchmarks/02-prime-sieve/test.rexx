@@ -1,4 +1,4 @@
-/* Harness for ooREXX prime sieve */
+/* Harness for Classic/Regina REXX prime sieve */
 signal on novalue
 numeric digits 18
 parse arg raw_args
@@ -24,10 +24,8 @@ end
 if \datatype(iterations, "W") | iterations < 1 then iterations = 1
 
 res = ""
-do iterations
-  res = sieve_primes(limit)
+do iter = 1 to iterations
+  res = "./code.rexx"(limit)
 end
 say res
 exit 0
-
-::requires 'code.rexx'

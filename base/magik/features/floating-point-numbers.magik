@@ -1,0 +1,11 @@
+_global circle_area << _proc(radius)
+  >> 3.141592653589793 * radius * radius
+_endproc
+$
+_block
+  _local area << circle_area(2.5)
+  _local inf << 1.0 / 0.0
+  _local nan << 0.0 / 0.0
+  write("area=", area, " inf=", inf, " nan_neq=", nan ~= nan)
+_endblock
+$

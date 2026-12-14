@@ -1,0 +1,6 @@
+:ruby
+  def with_banner(title)
+    "[#{yield(title.upcase)}]"
+  end
+- result = with_banner("alert") { |label| ">> #{label} <<" }
+%p.banner= result

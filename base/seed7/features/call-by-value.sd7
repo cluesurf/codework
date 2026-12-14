@@ -1,0 +1,17 @@
+$ include "seed7_05.s7i";
+
+const func integer: addTenLocally (val integer: amount) is func
+  result
+    var integer: total is 0;
+  begin
+    amount +:= 10;
+    total := amount;
+  end func;
+
+const proc: main is func
+  local
+    var integer: price is 50;
+  begin
+    writeln(addTenLocally(price));
+    writeln(price);
+  end func;

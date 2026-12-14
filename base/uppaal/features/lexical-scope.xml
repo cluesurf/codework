@@ -1,0 +1,10 @@
+int base = 10;
+
+int addBase(int x) {
+  return x + base; // Resolves surrounding global base (10)
+}
+
+int caller() {
+  int base = 100;
+  return addBase(5); // Returns 15, unaffected by caller's local base
+}
