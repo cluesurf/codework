@@ -1,0 +1,49 @@
+load @term/base/console
+  find log
+
+load @term/base/file
+  find read-bytes
+  find write-bytes
+
+load @term/base/text/number
+  find parse-integer
+  find to-fixed
+
+load ./code
+  find image-result
+  find process-image
+
+bind read-arguments
+  like list, like text
+  case node
+    role typescript
+      process.argv.slice(2)
+  case browser
+    role typescript
+      []
+  case rust
+    role rust
+      std::rc::Rc::new(std::cell::RefCell::new(std::env::args().skip(1).collect::<Vec<String>>()))
+  case swift
+    role swift
+      SeedList<String>(Array(CommandLine.arguments.dropFirst()))
+  case kotlin
+    role kotlin
+      mutableListOf<String>()
+
+task run
+  mark async
+  mark roam
+  like void
+
+  save arguments, read-arguments()
+  save input-path, arguments.0
+  save output-path, arguments.1
+  save output-width, parse-integer(arguments.2, 10)
+  save output-height, parse-integer(arguments.3, 10)
+
+  save raw, read-bytes(input-path, wait true)
+  save result, process-image(raw, output-width, output-height)
+
+  write-bytes(output-path, result.pgm-bytes, wait true)
+  log('dimensions {result.output-width}x{result.output-height} min {result.minimum-byte} max {result.maximum-byte} mean {to-fixed(result.mean, 4)} sum {result.pixel-sum}')

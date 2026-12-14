@@ -4,7 +4,9 @@
   "category": "standard",
   "tags": ["event_loop", "manual_memory", "aot", "standard_library"],
   "entry": "main.f90",
+  "codeEntry": "code.f90",
+  "testEntry": "test.f90",
   "versionCommand": ["gfortran", "--version"],
-  "buildCommand": ["gfortran", "-O3", "{source}", "-o", "{artifact}"],
+  "buildCommand": ["gfortran", "-O3", "{benchDir}/code.f90", "{benchDir}/test.f90", "-o", "{artifact}"],
   "runCommand": ["{artifact}"]
 }

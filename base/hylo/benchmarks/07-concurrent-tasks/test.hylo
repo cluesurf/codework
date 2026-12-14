@@ -1,0 +1,83 @@
+@ffi("fopen")
+fun c_fopen(_ path: MemoryAddress, _ mode: MemoryAddress) -> MemoryAddress
+
+@ffi("fclose")
+fun c_fclose(_ stream: MemoryAddress) -> Int32
+
+@ffi("fseek")
+fun c_fseek(_ stream: MemoryAddress, _ offset: Int64, _ whence: Int32) -> Int32
+
+@ffi("ftell")
+fun c_ftell(_ stream: MemoryAddress) -> Int64
+
+@ffi("fread")
+fun c_fread(_ ptr: MemoryAddress, _ size: Int, _ count: Int, _ stream: MemoryAddress) -> Int
+
+@ffi("strtol")
+fun c_strtol(_ s: MemoryAddress, _ endptr: PointerToMutable<MemoryAddress>, _ base: Int32) -> Int
+
+@ffi("exit")
+fun c_exit(_ code: Int32) -> Never
+
+@ffi("hylo_runtime_argc")
+fun runtime_argc() -> Int32
+
+@ffi("hylo_runtime_argv")
+fun runtime_argv(_ index: Int32) -> MemoryAddress
+
+fun read_all_bytes(_ path_ptr: MemoryAddress) -> Array<UInt8> {
+  let mode = "rb"
+  let fp = mode.with_c_string(fun(_ m) { c_fopen(path_ptr, m) })
+  if fp == MemoryAddress.null() {
+    c_exit(1)
+  }
+  _ = c_fseek(fp, 0, 2)
+  let file_size = Int(c_ftell(fp))
+  _ = c_fseek(fp, 0, 0)
+  var buf = Array<UInt8>(count: file_size, initialized_with: fun(_) { 0 })
+  if file_size > 0 {
+    _ = buf.with_unsafe_mutable_buffer(fun(_ span) {
+      c_fread(span.base_address(), 1, file_size, fp)
+    })
+  }
+  _ = c_fclose(fp)
+  return buf
+}
+
+fun arg_string(_ index: Int32) -> String {
+  let ptr = runtime_argv(index)
+  return String(c_string: ptr)
+}
+
+public fun main() {
+  if runtime_argc() < 4 {
+    c_exit(1)
+  }
+  let base_url = arg_string(1)
+  let jobs = parse_jobs(read_all_bytes(runtime_argv(2)))
+  var end = MemoryAddress.null()
+  let parsed_conc = Int(c_strtol(runtime_argv(3), &end, 10))
+  let concurrency = if parsed_conc > 1 { parsed_conc } else { 1 }
+
+  let results = run_jobs(base_url, jobs, concurrency)
+  var ok_count = 0
+  var fail_count = 0
+  var checksum: Int64 = 0
+  var r_idx = 0
+  while r_idx < results.count() {
+    let r = results[r_idx]
+    if r.kind == 0 {
+      &ok_count += 1
+      &checksum += r.detail
+      print("\(r.id) ok \(r.detail)")
+    } else if r.kind == 1 {
+      &fail_count += 1
+      print("\(r.id) http_error \(r.detail)")
+    } else {
+      &fail_count += 1
+      print("\(r.id) timeout")
+    }
+    &r_idx += 1
+  }
+  print("completed \(ok_count) failed \(fail_count) checksum \(checksum)")
+}

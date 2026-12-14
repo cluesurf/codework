@@ -1,0 +1,70 @@
+load @term/base/bit
+  find shift-left
+
+load @term/base/console
+  find log
+
+load @term/base/text/number
+  find parse-integer
+
+load ./code
+  find tree-node
+  find build-tree
+  find check-tree
+  find check-depth-batch
+
+bind read-arguments
+  like list, like text
+  case node
+    role typescript
+      process.argv.slice(2)
+  case browser
+    role typescript
+      []
+  case rust
+    role rust
+      std::rc::Rc::new(std::cell::RefCell::new(std::env::args().skip(1).collect::<Vec<String>>()))
+  case swift
+    role swift
+      SeedList<String>(Array(CommandLine.arguments.dropFirst()))
+  case kotlin
+    role kotlin
+      mutableListOf<String>()
+
+task run
+  mark roam
+  like void
+
+  save arguments, read-arguments()
+  save requested-depth, 14
+
+  fork test, is-above(arguments.length, 0)
+    hold
+      save requested-depth, parse-integer(arguments.0, 10)
+
+  save minimum-depth, 4
+  save effective-maximum, requested-depth
+
+  fork test, is-below(effective-maximum, add(minimum-depth, 2))
+    hold
+      save effective-maximum, add(minimum-depth, 2)
+
+  save stretch-depth, add(effective-maximum, 1)
+  save stretch-check, check-tree(build-tree(stretch-depth))
+  log('stretch tree of depth {stretch-depth}\t check: {stretch-check}')
+
+  save long-lived-tree, build-tree(effective-maximum)
+  save depth, minimum-depth
+
+  walk test
+    hook test, is-maximum(depth, effective-maximum)
+    hook hold
+      save exponent, add(subtract(effective-maximum, depth), minimum-depth)
+      save iterations, shift-left(1, exponent)
+      save total, check-depth-batch(depth, iterations)
+
+      log('{iterations}\t trees of depth {depth}\t check: {total}')
+      save depth, add(depth, 2)
+
+  save long-lived-check, check-tree(long-lived-tree)
+  log('long lived tree of depth {effective-maximum}\t check: {long-lived-check}')

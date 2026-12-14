@@ -4,6 +4,8 @@
   "category": "standard",
   "tags": ["multithreaded", "async_io", "garbage_collected", "aot", "standard_library"],
   "entry": "main.pony",
+  "codeEntry": "code.pony",
+  "testEntry": "test.pony",
   "versionCommand": ["ponyc", "--version"],
   "buildCommand": ["ponyc", "-o", "{buildDirectory}", "{benchmarkDirectory}"],
   "runCommand": ["{buildDirectory}/{benchmark}"]

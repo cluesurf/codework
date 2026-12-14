@@ -4,6 +4,8 @@
   "category": "standard",
   "tags": ["event_loop", "manual_memory", "aot", "standard_library"],
   "entry": "main.cob",
+  "codeEntry": "code.cob",
+  "testEntry": "test.cob",
   "versionCommand": ["cobc", "--version"],
   "buildCommand": ["cobc", "-x", "-O2", "-o", "{artifact}", "{source}"],
   "runCommand": ["{artifact}"]

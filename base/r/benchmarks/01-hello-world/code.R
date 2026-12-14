@@ -1,0 +1,3 @@
+greet <- function() {
+  "Hello, world!"
+}

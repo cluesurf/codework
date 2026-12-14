@@ -1,0 +1,48 @@
+load @term/base/bytes
+  find to-byte-list
+
+load @term/base/console
+  find log
+
+load @term/base/file
+  find read-bytes
+
+load @term/base/text/number
+  find to-fixed
+
+load ./code
+  find matrix-summary
+  find multiply-matrices-from-bytes
+
+bind read-arguments
+  like list, like text
+  case node
+    role typescript
+      process.argv.slice(2)
+  case browser
+    role typescript
+      []
+  case rust
+    role rust
+      std::rc::Rc::new(std::cell::RefCell::new(std::env::args().skip(1).collect::<Vec<String>>()))
+  case swift
+    role swift
+      SeedList<String>(Array(CommandLine.arguments.dropFirst()))
+  case kotlin
+    role kotlin
+      mutableListOf<String>()
+
+task run
+  mark async
+  mark roam
+  like void
+
+  save arguments, read-arguments()
+  save input-path, arguments.0
+  save input-bytes, to-byte-list(read-bytes(input-path, wait true))
+  save summary, multiply-matrices-from-bytes(input-bytes)
+
+  log('size {summary.dimension}')
+  log('trace {to-fixed(summary.trace-sum, 6)}')
+  log('sum {to-fixed(summary.total-sum, 6)}')
+  log('corners {to-fixed(summary.corner-first, 6)} {to-fixed(summary.corner-middle, 6)} {to-fixed(summary.corner-last, 6)}')

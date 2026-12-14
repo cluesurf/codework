@@ -1,0 +1,47 @@
+form tree-node
+  case leaf
+  case branch
+    link left, like tree-node
+    link right, like tree-node
+
+task build-tree
+  take depth, like number
+  like tree-node
+
+  fork test, is-maximum(depth, 0)
+    hold
+      back make leaf
+
+  back
+    make branch
+      bind left, build-tree(subtract(depth, 1))
+      bind right, build-tree(subtract(depth, 1))
+
+task check-tree
+  take node, like tree-node
+  like number
+
+  sift node
+    case leaf
+      back 1
+    case branch
+      link left
+      link right
+      back add(1, add(check-tree(left), check-tree(right)))
+
+task check-depth-batch
+  mark roam
+  take depth, like number
+  take iterations, like number
+  like number
+
+  save total, 0
+  save step, 0
+
+  walk test
+    hook test, is-below(step, iterations)
+    hook hold
+      save total, add(total, check-tree(build-tree(depth)))
+      save step, add(step, 1)
+
+  back total

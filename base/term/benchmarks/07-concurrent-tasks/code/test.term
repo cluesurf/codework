@@ -1,0 +1,75 @@
+load @term/base/console
+  find log
+
+load @term/base/file
+  find read, name read-file
+
+load @term/base/text/number
+  find parse-integer
+
+load ./code
+  find job-outcome
+  find job-result
+  find parse-jobs
+  find run-concurrent-jobs
+
+bind read-arguments
+  like list, like text
+  case node
+    role typescript
+      process.argv.slice(2)
+  case browser
+    role typescript
+      []
+  case rust
+    role rust
+      std::rc::Rc::new(std::cell::RefCell::new(std::env::args().skip(1).collect::<Vec<String>>()))
+  case swift
+    role swift
+      SeedList<String>(Array(CommandLine.arguments.dropFirst()))
+  case kotlin
+    role kotlin
+      mutableListOf<String>()
+
+task run
+  mark async
+  mark roam
+  like void
+
+  save arguments, read-arguments()
+  save base-url, arguments.0
+  save jobs-path, arguments.1
+  save concurrency, 4
+
+  fork test, is-above(arguments.length, 2)
+    hold
+      save concurrency, parse-integer(arguments.2, 10)
+
+  fork test, is-below(concurrency, 1)
+    hold
+      save concurrency, 1
+
+  save jobs, parse-jobs(read-file(jobs-path, wait true))
+  save sorted, run-concurrent-jobs(base-url, jobs, concurrency, wait true)
+
+  save completed, 0
+  save failed, 0
+  save checksum, 0
+
+  walk sorted
+    take entry, like job-result
+    sift entry.outcome
+      case ok
+        link value
+        save completed, add(completed, 1)
+        save checksum, add(checksum, value)
+        log('{entry.identifier} ok {value}')
+      case http-error
+        link status
+        save failed, add(failed, 1)
+        log('{entry.identifier} http_error {status}')
+      case timed-out
+        save failed, add(failed, 1)
+        log('{entry.identifier} timeout')
+
+  log('completed {completed} failed {failed} checksum {checksum}')

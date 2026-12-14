@@ -4,6 +4,8 @@
   "category": "standard",
   "tags": ["compiled", "native", "async", "reference_counted", "standard_library"],
   "entry": "code/main.term",
+  "codeEntry": "code/code.term",
+  "testEntry": "code/test.term",
   "versionCommand": ["term", "--version"],
   "buildCommand": ["node", "{rootDir}/base/term/build.ts", "{source}", "{buildDir}", "{artifact}"],
   "runCommand": ["{artifact}"],

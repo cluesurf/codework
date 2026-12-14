@@ -1,0 +1,69 @@
+form sieve-result
+  link count, like number
+  link last-prime, like number
+  link total, like number
+
+task prime-sieve
+  mark roam
+  take limit, like number
+  like sieve-result
+
+  fork test, is-below(limit, 2)
+    hold
+      back
+        make sieve-result
+          bind count, 0
+          bind last-prime, 0
+          bind total, 0
+
+  save sieve, like list, like boolean
+    make list
+  save index, 0
+
+  walk test
+    hook test, is-maximum(index, limit)
+    hook hold
+      sieve.push(true)
+      save index, add(index, 1)
+
+  save sieve.0, false
+  save sieve.1, false
+
+  save candidate, 2
+
+  walk test
+    hook test, is-maximum(multiply(candidate, candidate), limit)
+    hook hold
+      fork test, sieve.{candidate}
+        hold
+          save multiple, multiply(candidate, candidate)
+
+          walk test
+            hook test, is-maximum(multiple, limit)
+            hook hold
+              save sieve.{multiple}, false
+              save multiple, add(multiple, candidate)
+
+      save candidate, add(candidate, 1)
+
+  save count, 0
+  save last-prime, 0
+  save total, 0
+  save current, 2
+
+  walk test
+    hook test, is-maximum(current, limit)
+    hook hold
+      fork test, sieve.{current}
+        hold
+          save count, add(count, 1)
+          save last-prime, current
+          save total, add(total, current)
+
+      save current, add(current, 1)
+
+  back
+    make sieve-result
+      bind count, count
+      bind last-prime, last-prime
+      bind total, total

@@ -1,0 +1,389 @@
+@ffi("strtod")
+fun c_strtod(_ s: MemoryAddress, _ endptr: PointerToMutable<MemoryAddress>) -> Float64
+
+@ffi("pow")
+fun c_pow(_ base: Float64, _ exp: Float64) -> Float64
+
+public type EvalStatus {
+  public var ok: Bool
+  public var value: Float64
+  public var error_tag: String
+
+  public memberwise init
+}
+
+type ExprNode {
+  public var kind: Int // 0:num, 1:var, 2:neg, 3:add, 4:sub, 5:mul, 6:div, 7:let, 8:call
+  public var num_val: Float64
+  public var name: String
+  public var children: Array<Int>
+
+  public memberwise init
+}
+
+fun ok_status(_ v: Float64) -> EvalStatus {
+  return EvalStatus(ok: true, value: v, error_tag: "")
+}
+
+fun err_status(_ tag: String) -> EvalStatus {
+  return EvalStatus(ok: false, value: 0.0, error_tag: tag)
+}
+
+fun is_finite_f64(_ v: Float64) -> Bool {
+  return v == v && (v - v) == 0.0
+}
+
+public fun is_ws(_ b: UInt8) -> Bool {
+  return b == 32 || b == 9 || b == 10 || b == 13 || b == 11 || b == 12
+}
+
+fun is_ident(_ tok: String) -> Bool {
+  let bytes = tok.utf8()
+  if bytes.is_empty() {
+    return false
+  }
+  let first = bytes[0]
+  let valid_first = (first >= 65 && first <= 90) || (first >= 97 && first <= 122) || first == 95
+  if !valid_first {
+    return false
+  }
+  var i = 1
+  while i < bytes.count() {
+    let b = bytes[i]
+    let valid = (b >= 65 && b <= 90) || (b >= 97 && b <= 122) || (b >= 48 && b <= 57) || b == 95
+    if !valid {
+      return false
+    }
+    &i += 1
+  }
+  return true
+}
+
+fun is_number_token(_ tok: String) -> Bool {
+  let bytes = tok.utf8()
+  if bytes.is_empty() {
+    return false
+  }
+  var i = 0
+  if bytes[i] == 45 {
+    &i += 1
+    if i >= bytes.count() {
+      return false
+    }
+  }
+  let int_start = i
+  while i < bytes.count() && bytes[i] >= 48 && bytes[i] <= 57 {
+    &i += 1
+  }
+  if i == int_start {
+    return false
+  }
+  if i == bytes.count() {
+    return true
+  }
+  if bytes[i] != 46 {
+    return false
+  }
+  &i += 1
+  let frac_start = i
+  while i < bytes.count() && bytes[i] >= 48 && bytes[i] <= 57 {
+    &i += 1
+  }
+  return i > frac_start && i == bytes.count()
+}
+
+fun parse_f64(_ tok: String) -> Float64 {
+  var buf = Array<UInt8>()
+  let bytes = tok.utf8()
+  var i = 0
+  while i < bytes.count() {
+    &buf.append(bytes[i])
+    &i += 1
+  }
+  &buf.append(0)
+  var end = MemoryAddress.null()
+  return buf.with_unsafe_mutable_buffer(fun(_ span) {
+    c_strtod(span.base_address(), &end)
+  })
+}
+
+fun tokenize_line(_ bytes: Array<UInt8>, _ start: Int, _ end: Int) -> Array<String> {
+  var tokens = Array<String>()
+  var i = start
+  while i < end {
+    let b = bytes[i]
+    if is_ws(b) {
+      &i += 1
+      continue
+    }
+    if b == 40 {
+      &tokens.append("(")
+      &i += 1
+      continue
+    }
+    if b == 41 {
+      &tokens.append(")")
+      &i += 1
+      continue
+    }
+    let tok_start = i
+    while i < end && !is_ws(bytes[i]) && bytes[i] != 40 && bytes[i] != 41 {
+      &i += 1
+    }
+    var slice = Array<UInt8>()
+    var k = tok_start
+    while k < i {
+      &slice.append(bytes[k])
+      &k += 1
+    }
+    &tokens.append(String(decoding_utf8: slice))
+  }
+  return tokens
+}
+
+type ParseResult {
+  public var ok: Bool
+  public var node_id: Int
+  public var error_tag: String
+
+  public memberwise init
+}
+
+fun parse_expr(
+  _ tokens: Array<String>,
+  _ pos: inout Int,
+  _ arena: inout Array<ExprNode>
+) -> ParseResult {
+  if pos >= tokens.count() {
+    return ParseResult(ok: false, node_id: -1, error_tag: "syntax_error")
+  }
+  let tok = tokens[pos]
+  &pos += 1
+
+  if tok == ")" {
+    return ParseResult(ok: false, node_id: -1, error_tag: "syntax_error")
+  }
+  if tok != "(" {
+    if is_number_token(tok) {
+      let id = arena.count()
+      &arena.append(ExprNode(kind: 0, num_val: parse_f64(tok), name: "", children: Array<Int>()))
+      return ParseResult(ok: true, node_id: id, error_tag: "")
+    }
+    if is_ident(tok) {
+      let id = arena.count()
+      &arena.append(ExprNode(kind: 1, num_val: 0.0, name: tok, children: Array<Int>()))
+      return ParseResult(ok: true, node_id: id, error_tag: "")
+    }
+    return ParseResult(ok: false, node_id: -1, error_tag: "syntax_error")
+  }
+
+  if pos >= tokens.count() || tokens[pos] == ")" {
+    return ParseResult(ok: false, node_id: -1, error_tag: "syntax_error")
+  }
+  let head = tokens[pos]
+  &pos += 1
+
+  if head == "let" {
+    if pos >= tokens.count() {
+      return ParseResult(ok: false, node_id: -1, error_tag: "syntax_error")
+    }
+    let var_name = tokens[pos]
+    &pos += 1
+    if !is_ident(var_name) {
+      return ParseResult(ok: false, node_id: -1, error_tag: "syntax_error")
+    }
+    let val_res = parse_expr(tokens, &pos, &arena)
+    if !val_res.ok {
+      return val_res
+    }
+    let body_res = parse_expr(tokens, &pos, &arena)
+    if !body_res.ok {
+      return body_res
+    }
+    if pos >= tokens.count() || tokens[pos] != ")" {
+      return ParseResult(ok: false, node_id: -1, error_tag: "syntax_error")
+    }
+    &pos += 1
+    var ch = Array<Int>()
+    &ch.append(val_res.node_id)
+    &ch.append(body_res.node_id)
+    let id = arena.count()
+    &arena.append(ExprNode(kind: 7, num_val: 0.0, name: var_name, children: ch))
+    return ParseResult(ok: true, node_id: id, error_tag: "")
+  }
+
+  if head == "call" {
+    if pos >= tokens.count() {
+      return ParseResult(ok: false, node_id: -1, error_tag: "syntax_error")
+    }
+    let fn_name = tokens[pos]
+    &pos += 1
+    if !is_ident(fn_name) {
+      return ParseResult(ok: false, node_id: -1, error_tag: "syntax_error")
+    }
+    var ch = Array<Int>()
+    while pos < tokens.count() && tokens[pos] != ")" {
+      let arg_res = parse_expr(tokens, &pos, &arena)
+      if !arg_res.ok {
+        return arg_res
+      }
+      &ch.append(arg_res.node_id)
+    }
+    if pos >= tokens.count() || tokens[pos] != ")" {
+      return ParseResult(ok: false, node_id: -1, error_tag: "syntax_error")
+    }
+    &pos += 1
+    let id = arena.count()
+    &arena.append(ExprNode(kind: 8, num_val: 0.0, name: fn_name, children: ch))
+    return ParseResult(ok: true, node_id: id, error_tag: "")
+  }
+
+  if head == "neg" || head == "+" || head == "-" || head == "*" || head == "/" {
+    var ch = Array<Int>()
+    while pos < tokens.count() && tokens[pos] != ")" {
+      let arg_res = parse_expr(tokens, &pos, &arena)
+      if !arg_res.ok {
+        return arg_res
+      }
+      &ch.append(arg_res.node_id)
+    }
+    if pos >= tokens.count() || tokens[pos] != ")" {
+      return ParseResult(ok: false, node_id: -1, error_tag: "syntax_error")
+    }
+    &pos += 1
+    if head == "neg" {
+      if ch.count() != 1 {
+        return ParseResult(ok: false, node_id: -1, error_tag: "arity_mismatch")
+      }
+      let id = arena.count()
+      &arena.append(ExprNode(kind: 2, num_val: 0.0, name: "", children: ch))
+      return ParseResult(ok: true, node_id: id, error_tag: "")
+    }
+    if ch.count() != 2 {
+      return ParseResult(ok: false, node_id: -1, error_tag: "arity_mismatch")
+    }
+    let op_kind = if head == "+" { 3 } else if head == "-" { 4 } else if head == "*" { 5 } else { 6 }
+    let id = arena.count()
+    &arena.append(ExprNode(kind: op_kind, num_val: 0.0, name: "", children: ch))
+    return ParseResult(ok: true, node_id: id, error_tag: "")
+  }
+
+  return ParseResult(ok: false, node_id: -1, error_tag: "syntax_error")
+}
+
+fun eval_node(
+  _ arena: Array<ExprNode>,
+  _ node_id: Int,
+  _ env: Dictionary<String, Float64>
+) -> EvalStatus {
+  let node = arena[node_id]
+  if node.kind == 0 {
+    return ok_status(node.num_val)
+  }
+  if node.kind == 1 {
+    if let val = env[node.name] {
+      return ok_status(val)
+    }
+    return err_status("unbound_variable")
+  }
+  if node.kind == 2 {
+    let inner = eval_node(arena, node.children[0], env)
+    if !inner.ok {
+      return inner
+    }
+    return ok_status(-inner.value)
+  }
+  if node.kind >= 3 && node.kind <= 6 {
+    let left = eval_node(arena, node.children[0], env)
+    if !left.ok {
+      return left
+    }
+    let right = eval_node(arena, node.children[1], env)
+    if !right.ok {
+      return right
+    }
+    var out = 0.0
+    if node.kind == 3 {
+      &out = left.value + right.value
+    } else if node.kind == 4 {
+      &out = left.value - right.value
+    } else if node.kind == 5 {
+      &out = left.value * right.value
+    } else {
+      if right.value == 0.0 {
+        return err_status("division_by_zero")
+      }
+      &out = left.value / right.value
+    }
+    if !is_finite_f64(out) {
+      return err_status("division_by_zero")
+    }
+    return ok_status(out)
+  }
+  if node.kind == 7 {
+    let val_res = eval_node(arena, node.children[0], env)
+    if !val_res.ok {
+      return val_res
+    }
+    var child_env = env
+    &child_env[node.name] = val_res.value
+    return eval_node(arena, node.children[1], child_env)
+  }
+  if node.kind == 8 {
+    var expected = -1
+    if node.name == "abs" {
+      &expected = 1
+    } else if node.name == "min" || node.name == "max" || node.name == "pow" {
+      &expected = 2
+    } else if node.name == "clamp" {
+      &expected = 3
+    } else {
+      return err_status("unknown_function")
+    }
+    if node.children.count() != expected {
+      return err_status("arity_mismatch")
+    }
+    var vals = Array<Float64>()
+    var i = 0
+    while i < node.children.count() {
+      let arg_res = eval_node(arena, node.children[i], env)
+      if !arg_res.ok {
+        return arg_res
+      }
+      &vals.append(arg_res.value)
+      &i += 1
+    }
+    var out = 0.0
+    if node.name == "abs" {
+      &out = if vals[0] < 0.0 { -vals[0] } else { vals[0] }
+    } else if node.name == "min" {
+      &out = if vals[0] < vals[1] { vals[0] } else { vals[1] }
+    } else if node.name == "max" {
+      &out = if vals[0] > vals[1] { vals[0] } else { vals[1] }
+    } else if node.name == "pow" {
+      &out = c_pow(vals[0], vals[1])
+    } else {
+      let clamped_lo = if vals[0] > vals[1] { vals[0] } else { vals[1] }
+      &out = if clamped_lo < vals[2] { clamped_lo } else { vals[2] }
+    }
+    if !is_finite_f64(out) {
+      return err_status("division_by_zero")
+    }
+    return ok_status(out)
+  }
+  return err_status("syntax_error")
+}
+
+public fun eval_line(_ bytes: Array<UInt8>, _ start: Int, _ end: Int) -> EvalStatus {
+  let tokens = tokenize_line(bytes, start, end)
+  var tok_pos = 0
+  var arena = Array<ExprNode>()
+  let parsed = parse_expr(tokens, &tok_pos, &arena)
+  if !parsed.ok {
+    return err_status(parsed.error_tag)
+  }
+  if tok_pos != tokens.count() {
+    return err_status("syntax_error")
+  }
+  return eval_node(arena, parsed.node_id, Dictionary<String, Float64>())
+}

@@ -1,0 +1,62 @@
+program concurrent_tasks
+  use, intrinsic :: iso_fortran_env, only: int64
+  use code_module
+  implicit none
+
+  character(len=512) :: base_url, jobs_path, arg, line
+  integer :: argc, ios, u, concurrency, i
+  integer(int64) :: completed, failed, checksum
+  logical :: ok
+
+  argc = command_argument_count()
+  if (argc < 2) then
+    write(*, '(A)') 'Usage: program <base_url> <jobs_file> [concurrency]'
+    stop 1
+  end if
+
+  call get_command_argument(1, base_url)
+  call get_command_argument(2, jobs_path)
+  concurrency = 4
+  if (argc >= 3) then
+    call get_command_argument(3, arg)
+    read(arg, *, iostat=ios) concurrency
+    if (ios /= 0 .or. concurrency < 1) concurrency = 1
+  end if
+
+  open(newunit=u, file=trim(jobs_path), status='old', action='read', iostat=ios)
+  if (ios /= 0) stop 1
+  job_count = 0
+  do
+    read(u, '(A)', iostat=ios) line
+    if (ios /= 0) exit
+    line = adjustl(line)
+    if (len_trim(line) == 0) cycle
+    if (line(1:1) == '#') cycle
+    job_count = job_count + 1
+    read(line, *, iostat=ios) jobs(job_count)%id, jobs(job_count)%timeout_ms
+    if (ios /= 0) job_count = job_count - 1
+  end do
+  close(u)
+
+  call run_jobs(trim(base_url), concurrency, ok)
+  if (.not. ok) stop 1
+
+  completed = 0_int64
+  failed = 0_int64
+  checksum = 0_int64
+  do i = 1, res_count
+    if (results(i)%kind == OUT_OK) then
+      completed = completed + 1_int64
+      checksum = checksum + results(i)%detail
+      write(*, '(A, A, I0)') trim(results(i)%id), ' ok ', results(i)%detail
+    else if (results(i)%kind == OUT_HTTP_ERROR) then
+      failed = failed + 1_int64
+      write(*, '(A, A, I0)') trim(results(i)%id), ' http_error ', results(i)%detail
+    else
+      failed = failed + 1_int64
+      write(*, '(A, A)') trim(results(i)%id), ' timeout'
+    end if
+  end do
+  write(*, '(A, I0, A, I0, A, I0)') 'completed ', completed, ' failed ', failed, ' checksum ', checksum
+
+end program concurrent_tasks

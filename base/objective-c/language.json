@@ -4,6 +4,8 @@
   "category": "standard",
   "tags": ["multithreaded", "reference_counted", "aot", "standard_library"],
   "entry": "main.m",
+  "codeEntry": "code.m",
+  "testEntry": "test.m",
   "versionCommand": ["clang", "--version"],
   "buildCommand": ["clang", "-O3", "-fobjc-arc", "-framework", "Foundation", "{source}", "-o", "{artifact}"],
   "runCommand": ["{artifact}"]

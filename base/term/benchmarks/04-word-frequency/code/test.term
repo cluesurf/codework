@@ -1,0 +1,66 @@
+load @term/base/bytes
+  find to-byte-list
+
+load @term/base/console
+  find log
+
+load @term/base/file
+  find read-bytes
+
+load @term/base/text/number
+  find parse-integer
+
+load ./code
+  find word-entry
+  find word-frequency-result
+  find count-word-frequencies
+
+bind read-arguments
+  like list, like text
+  case node
+    role typescript
+      process.argv.slice(2)
+  case browser
+    role typescript
+      []
+  case rust
+    role rust
+      std::rc::Rc::new(std::cell::RefCell::new(std::env::args().skip(1).collect::<Vec<String>>()))
+  case swift
+    role swift
+      SeedList<String>(Array(CommandLine.arguments.dropFirst()))
+  case kotlin
+    role kotlin
+      mutableListOf<String>()
+
+task run
+  mark async
+  mark roam
+  like void
+
+  save arguments, read-arguments()
+  save input-path, arguments.0
+  save top-count, 10
+
+  fork test, is-above(arguments.length, 1)
+    hold
+      save top-count, parse-integer(arguments.1, 10)
+
+  save input-bytes, to-byte-list(read-bytes(input-path, wait true))
+  save result, count-word-frequencies(input-bytes)
+  save limit, top-count
+
+  fork test, is-above(limit, result.unique-words)
+    hold
+      save limit, result.unique-words
+
+  save output-index, 0
+
+  walk test
+    hook test, is-below(output-index, limit)
+    hook hold
+      save entry, result.entries.{output-index}
+      log('{entry.word} {entry.count}')
+      save output-index, add(output-index, 1)
+
+  log('total {result.total-words} unique {result.unique-words}')

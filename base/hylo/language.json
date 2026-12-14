@@ -4,6 +4,8 @@
   "category": "standard",
   "tags": ["multithreaded", "ownership", "aot", "standard_library"],
   "entry": "main.hylo",
+  "codeEntry": "code.hylo",
+  "testEntry": "test.hylo",
   "versionCommand": ["hc", "--version"],
   "buildCommand": ["hc", "-O", "{source}", "-o", "{artifact}"],
   "runCommand": ["{artifact}"]

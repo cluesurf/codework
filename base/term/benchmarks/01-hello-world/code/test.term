@@ -1,0 +1,10 @@
+load @term/base/console
+  find log
+
+load ./code
+  find greeting
+
+task run
+  like void
+
+  log(greeting())

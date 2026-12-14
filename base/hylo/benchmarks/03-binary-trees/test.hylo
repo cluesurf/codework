@@ -1,0 +1,40 @@
+@ffi("strtol")
+fun c_strtol(_ s: MemoryAddress, _ endptr: PointerToMutable<MemoryAddress>, _ base: Int32) -> Int
+
+@ffi("hylo_runtime_argc")
+fun runtime_argc() -> Int32
+
+@ffi("hylo_runtime_argv")
+fun runtime_argv(_ index: Int32) -> MemoryAddress
+
+fun parse_max_depth() -> Int {
+  if runtime_argc() <= 1 {
+    return 14
+  }
+  var end = MemoryAddress.null()
+  return Int(c_strtol(runtime_argv(1), &end, 10))
+}
+
+public fun main() {
+  let requested_depth = parse_max_depth()
+  let min_depth = 4
+  let max_depth = if requested_depth < min_depth + 2 { min_depth + 2 } else { requested_depth }
+  let stretch_depth = max_depth + 1
+
+  let stretch_tree = make_tree(stretch_depth)
+  print("stretch tree of depth \(stretch_depth)\t check: \(check_tree(stretch_tree))")
+  free_tree(stretch_tree)
+
+  let long_lived_tree = make_tree(max_depth)
+
+  var depth = min_depth
+  while depth <= max_depth {
+    let iterations = 1 << (max_depth - depth + min_depth)
+    let total = run_depth(depth, iterations)
+    print("\(iterations)\t trees of depth \(depth)\t check: \(total)")
+    &depth += 2
+  }
+
+  print("long lived tree of depth \(max_depth)\t check: \(check_tree(long_lived_tree))")
+  free_tree(long_lived_tree)
+}
