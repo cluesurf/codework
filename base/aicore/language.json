@@ -1,0 +1,28 @@
+{
+  "slug": "aicore",
+  "name": "AICore",
+  "category": "standard",
+  "tags": [
+    "single_threaded",
+    "ownership",
+    "aot",
+    "standard_library"
+  ],
+  "entry": "test.aic",
+  "codeEntry": "code.aic",
+  "testEntry": "test.aic",
+  "versionCommand": [
+    "aic",
+    "--version"
+  ],
+  "buildCommand": [
+    "aic",
+    "build",
+    "{source}",
+    "-o",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

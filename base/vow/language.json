@@ -1,0 +1,29 @@
+{
+  "slug": "vow",
+  "name": "Vow",
+  "category": "standard",
+  "tags": [
+    "single_threaded",
+    "ownership",
+    "aot",
+    "standard_library"
+  ],
+  "entry": "test.vow",
+  "codeEntry": "code.vow",
+  "testEntry": "test.vow",
+  "versionCommand": [
+    "vowc",
+    "--version"
+  ],
+  "buildCommand": [
+    "vowc",
+    "build",
+    "--no-verify",
+    "{source}",
+    "-o",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

@@ -1,0 +1,11 @@
+# Starter Canlang page awaiting maintainer PR verification
+app Hello
+Given
+ Message { body:text="Hello, world!" }
+ policy Message read=members
+When
+ scenario greet() by=members
+  do return "Hello, world!"
+Then
+ page / title="Hello, world!"
+  text "Hello, world!"

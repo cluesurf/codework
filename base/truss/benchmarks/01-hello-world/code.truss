@@ -1,0 +1,12 @@
+// Starter stub awaiting maintainer PR verification in a Truss package layout
+contract Greeting {
+    function greeting() -> String
+        ensures result == "Hello, world!"
+        terminates
+}
+
+implementation InlineGreeting of Greeting {
+    function greeting() -> String {
+        "Hello, world!"
+    }
+}

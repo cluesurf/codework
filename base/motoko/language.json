@@ -1,0 +1,14 @@
+{
+  "slug": "motoko",
+  "name": "Motoko",
+  "category": "standard",
+  "domainPack": "pack-contract-zk",
+  "tags": ["actor", "garbage_collected", "aot", "standard_library"],
+  "entry": "test.mo",
+  "codeEntry": "code.mo",
+  "testEntry": "test.mo",
+  "artifactFile": "program.wasm",
+  "versionCommand": ["moc", "--version"],
+  "buildCommand": ["moc", "-c", "{code}", "-o", "{artifact}"],
+  "runCommand": ["moc", "-r", "{source}"]
+}

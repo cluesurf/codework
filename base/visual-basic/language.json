@@ -1,0 +1,20 @@
+{
+  "slug": "visual-basic",
+  "name": "Visual Basic",
+  "category": "standard",
+  "tags": ["single_threaded", "reference_counted", "aot", "standard_library"],
+  "entry": "test.bas",
+  "codeEntry": "code.bas",
+  "testEntry": "test.bas",
+  "extraFiles": ["program.vbp"],
+  "artifactFile": "program.exe",
+  "versionCommand": ["vb6", "/?"],
+  "buildCommand": [
+    "vb6",
+    "/make",
+    "{benchmarkDirectory}/program.vbp",
+    "/outdir",
+    "{buildDirectory}"
+  ],
+  "runCommand": ["{artifact}"]
+}

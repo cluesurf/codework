@@ -1,0 +1,14 @@
+{
+  "slug": "bicep",
+  "name": "Bicep",
+  "category": "standard",
+  "domainPack": "pack-infra-config",
+  "tags": ["declarative", "static_typing", "aot", "standard_library"],
+  "entry": "test.bicep",
+  "codeEntry": "code.bicep",
+  "testEntry": "test.bicep",
+  "artifactFile": "template.json",
+  "versionCommand": ["bicep", "--version"],
+  "buildCommand": ["bicep", "build", "{code}", "--outfile", "{artifact}"],
+  "runCommand": ["bicep", "test", "{source}"]
+}

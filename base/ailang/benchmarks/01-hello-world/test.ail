@@ -1,0 +1,11 @@
+module examples/hello_world
+
+import std/io (println)
+
+func greeting() -> string {
+  "Hello, world!"
+}
+
+export func main() -> () ! {IO} {
+  println(greeting())
+}

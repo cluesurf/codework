@@ -1,0 +1,14 @@
+{
+  "slug": "p4",
+  "name": "P4",
+  "category": "standard",
+  "domainPack": "pack-scientific-hdl-gpu",
+  "tags": ["hardware_description", "dataflow", "aot", "standard_library"],
+  "entry": "test.p4",
+  "codeEntry": "code.p4",
+  "testEntry": "test.p4",
+  "artifactFile": "pipeline.json",
+  "versionCommand": ["p4c", "--version"],
+  "buildCommand": ["p4c", "--target", "bmv2", "--arch", "v1model", "-I", "{benchmarkDirectory}", "-o", "{buildDirectory}", "{source}"],
+  "runCommand": ["p4test", "--std", "p4-16", "-I", "{benchmarkDirectory}", "{source}"]
+}

@@ -1,0 +1,20 @@
+{
+  "kind": "module",
+  "id": "mod-hello-code",
+  "name": "hello_code",
+  "imports": [],
+  "definitions": [
+    {
+      "kind": "fn",
+      "id": "fn-greeting",
+      "name": "greeting",
+      "params": [],
+      "effects": ["pure"],
+      "returnType": { "kind": "basic", "name": "String" },
+      "contracts": [],
+      "body": [
+        { "kind": "literal", "id": "lit-hello", "value": "Hello, world!" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+module Hello
+    intent =
+        "Prints the standard greeting line."
+    effects [Console]
+
+fn greeting() -> String
+    ? "Returns the exact Hello World greeting."
+    "Hello, world!"
+
+verify greeting
+    greeting() => "Hello, world!"
+
+fn main() -> Unit
+    ? "Writes the greeting line to stdout."
+    ! [Console.print]
+    Console.print(greeting())

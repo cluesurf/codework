@@ -1,0 +1,28 @@
+{
+  "slug": "lume",
+  "name": "Lume",
+  "category": "standard",
+  "tags": [
+    "single_threaded",
+    "garbage_collected",
+    "aot",
+    "standard_library"
+  ],
+  "entry": "test.lm",
+  "codeEntry": "code.lm",
+  "testEntry": "test.lm",
+  "versionCommand": [
+    "lume",
+    "version"
+  ],
+  "buildCommand": [
+    "lume",
+    "build",
+    "{source}",
+    "-o",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

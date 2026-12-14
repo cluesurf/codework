@@ -1,0 +1,7 @@
+module hello_code version "1.0.0";
+
+function greeting() returns String
+    ensures result == "Hello, world!"
+{
+    return "Hello, world!";
+}

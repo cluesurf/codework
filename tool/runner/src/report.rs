@@ -537,6 +537,8 @@ pub struct SuiteRunReport {
 #[derive(Debug, Clone, Serialize)]
 pub struct CanonicalResult {
     pub language: String,
+    pub configuration: String,
+    pub configuration_label: Option<String>,
     pub benchmark: String,
     pub status: ResultStatus,
     pub toolchain_version: Option<String>,

@@ -1,0 +1,3 @@
+use code;
+
+say greeting();

@@ -1,0 +1,17 @@
+// Starter stub awaiting maintainer PR verification for Intent print builtin and module import syntax
+module hello version "1.0.0";
+
+function greeting() returns String
+    ensures result == "Hello, world!"
+{
+    return "Hello, world!";
+}
+
+entry function main() returns Int {
+    print(greeting());
+    return 0;
+}
+
+test "greeting matches required output" {
+    assert(greeting() == "Hello, world!");
+}

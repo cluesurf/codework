@@ -1,0 +1,7 @@
+fn greeting() -> string {
+  return "Hello, world!"
+}
+
+shadow greeting {
+  assert (== (greeting) "Hello, world!")
+}

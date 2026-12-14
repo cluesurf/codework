@@ -1,0 +1,24 @@
+{
+  "slug": "prove",
+  "name": "Prove",
+  "category": "standard",
+  "tags": [
+    "single_threaded",
+    "aot",
+    "standard_library"
+  ],
+  "entry": "test.prv",
+  "codeEntry": "code.prv",
+  "testEntry": "test.prv",
+  "versionCommand": [
+    "proof",
+    "--version"
+  ],
+  "buildCommand": [
+    "proof",
+    "build"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

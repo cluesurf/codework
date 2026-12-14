@@ -1,0 +1,27 @@
+{
+  "slug": "hale",
+  "name": "Hale",
+  "category": "standard",
+  "tags": [
+    "multithreaded",
+    "aot",
+    "standard_library"
+  ],
+  "entry": "test.hl",
+  "codeEntry": "code.hl",
+  "testEntry": "test.hl",
+  "versionCommand": [
+    "hale",
+    "--version"
+  ],
+  "buildCommand": [
+    "hale",
+    "build",
+    "{source}",
+    "-o",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

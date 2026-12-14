@@ -1,0 +1,23 @@
+{
+  "slug": "ll-lang",
+  "name": "ll-lang",
+  "category": "standard",
+  "tags": [
+    "single_threaded",
+    "garbage_collected",
+    "aot",
+    "standard_library"
+  ],
+  "entry": "test.lll",
+  "codeEntry": "code.lll",
+  "testEntry": "test.lll",
+  "versionCommand": [
+    "lllc",
+    "--version"
+  ],
+  "runCommand": [
+    "lllc",
+    "run",
+    "{source}"
+  ]
+}

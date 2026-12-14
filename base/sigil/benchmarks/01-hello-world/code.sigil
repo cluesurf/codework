@@ -1,0 +1,12 @@
+module hello_code
+  targets server
+  trust none
+
+fn greeting() -> String
+  intent "Return the standard greeting line"
+  requires none
+  ensures !result.is_empty()
+  effects none
+{
+  return "Hello, world!";
+}

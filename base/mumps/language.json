@@ -1,0 +1,26 @@
+{
+  "slug": "mumps",
+  "name": "MUMPS",
+  "category": "standard",
+  "tags": ["single_threaded", "manual_memory", "aot", "standard_library"],
+  "entry": "test.m",
+  "codeEntry": "code.m",
+  "testEntry": "test.m",
+  "versionCommand": ["yottadb", "-version"],
+  "buildCommand": [
+    "sh",
+    "-c",
+    "cp \"$2\" \"$1/code.m\" && cp \"$3\" \"$1/test.m\" && ydb_routines=\"$1\" yottadb -run %XCMD 'ZCOMPILE \"code.m\" ZCOMPILE \"test.m\"'",
+    "sh",
+    "{buildDirectory}",
+    "{code}",
+    "{source}"
+  ],
+  "runCommand": [
+    "sh",
+    "-c",
+    "dir=\"$1\"; shift; ydb_routines=\"$dir\" yottadb -run MAIN^test -- \"$@\"",
+    "sh",
+    "{buildDirectory}"
+  ]
+}

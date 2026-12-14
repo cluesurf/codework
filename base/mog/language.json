@@ -1,0 +1,28 @@
+{
+  "slug": "mog",
+  "name": "Mog",
+  "category": "standard",
+  "tags": [
+    "single_threaded",
+    "garbage_collected",
+    "aot",
+    "standard_library"
+  ],
+  "entry": "test.mog",
+  "codeEntry": "code.mog",
+  "testEntry": "test.mog",
+  "versionCommand": [
+    "mog",
+    "--version"
+  ],
+  "buildCommand": [
+    "mog",
+    "build",
+    "{source}",
+    "-o",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

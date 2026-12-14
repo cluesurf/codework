@@ -1,0 +1,14 @@
+{
+  "slug": "elm",
+  "name": "Elm",
+  "category": "standard",
+  "domainPack": "pack-markup-ui",
+  "tags": ["functional", "ui_component", "declarative", "garbage_collected", "aot", "standard_library"],
+  "entry": "Test.elm",
+  "codeEntry": "Code.elm",
+  "testEntry": "Test.elm",
+  "artifactFile": "program.js",
+  "versionCommand": ["elm", "--version"],
+  "buildCommand": ["elm", "make", "{code}", "--optimize", "--output={artifact}"],
+  "runCommand": ["elm-test", "{source}"]
+}

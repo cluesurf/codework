@@ -1,0 +1,11 @@
+{
+  "slug": "raku",
+  "name": "Raku",
+  "category": "standard",
+  "tags": ["multithreaded", "async", "garbage_collected", "jit", "standard_library"],
+  "entry": "test.raku",
+  "codeEntry": "code.rakumod",
+  "testEntry": "test.raku",
+  "versionCommand": ["raku", "--version"],
+  "runCommand": ["raku", "-I", "{benchmarkDirectory}", "{source}"]
+}

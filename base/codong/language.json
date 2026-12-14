@@ -1,0 +1,28 @@
+{
+  "slug": "codong",
+  "name": "Codong",
+  "category": "standard",
+  "tags": [
+    "single_threaded",
+    "garbage_collected",
+    "aot",
+    "standard_library"
+  ],
+  "entry": "test.cod",
+  "codeEntry": "code.cod",
+  "testEntry": "test.cod",
+  "versionCommand": [
+    "codong",
+    "--version"
+  ],
+  "buildCommand": [
+    "codong",
+    "build",
+    "{source}",
+    "-o",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

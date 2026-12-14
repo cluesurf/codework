@@ -1,0 +1,21 @@
+{
+  "slug": "ml",
+  "name": "ML",
+  "category": "standard",
+  "tags": ["single_threaded", "garbage_collected", "aot", "standard_library"],
+  "entry": "test.ml",
+  "codeEntry": "code.ml",
+  "testEntry": "test.ml",
+  "versionCommand": ["polyc", "--version"],
+  "buildCommand": [
+    "sh",
+    "-c",
+    "cat \"$1\" \"$2\" > \"$3/program.ml\" && polyc -o \"$4\" \"$3/program.ml\"",
+    "sh",
+    "{code}",
+    "{source}",
+    "{buildDirectory}",
+    "{artifact}"
+  ],
+  "runCommand": ["{artifact}"]
+}

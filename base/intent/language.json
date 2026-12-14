@@ -1,0 +1,28 @@
+{
+  "slug": "intent",
+  "name": "Intent",
+  "category": "standard",
+  "tags": [
+    "single_threaded",
+    "ownership",
+    "aot",
+    "standard_library"
+  ],
+  "entry": "test.intent",
+  "codeEntry": "code.intent",
+  "testEntry": "test.intent",
+  "versionCommand": [
+    "intentc",
+    "--version"
+  ],
+  "buildCommand": [
+    "intentc",
+    "build",
+    "{source}",
+    "-o",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

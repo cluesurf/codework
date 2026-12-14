@@ -1,0 +1,12 @@
+{
+  "slug": "openqasm",
+  "name": "OpenQASM",
+  "category": "standard",
+  "domainPack": "pack-assembly",
+  "tags": ["quantum", "assembly", "single_threaded", "interpreted", "standard_library"],
+  "entry": "test.qasm",
+  "codeEntry": "code.qasm",
+  "testEntry": "test.qasm",
+  "versionCommand": ["openqasm3", "--version"],
+  "runCommand": ["openqasm3", "check", "{source}"]
+}

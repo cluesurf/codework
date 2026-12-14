@@ -1,0 +1,27 @@
+{
+  "slug": "vb-net",
+  "name": "Visual Basic .NET",
+  "category": "standard",
+  "tags": ["multithreaded", "garbage_collected", "jit", "standard_library"],
+  "entry": "test.vb",
+  "codeEntry": "code.vb",
+  "testEntry": "test.vb",
+  "extraFiles": ["program.vbproj"],
+  "artifactFile": "program.dll",
+  "versionCommand": ["dotnet", "--version"],
+  "buildCommand": [
+    "dotnet",
+    "build",
+    "{benchmarkDirectory}/program.vbproj",
+    "-c",
+    "Release",
+    "-o",
+    "{buildDirectory}",
+    "-p:BaseIntermediateOutputPath={buildDirectory}/obj/",
+    "-p:MSBuildProjectExtensionsPath={buildDirectory}/obj/",
+    "--nologo",
+    "-v",
+    "q"
+  ],
+  "runCommand": ["dotnet", "--roll-forward", "Major", "{artifact}"]
+}

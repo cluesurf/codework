@@ -1,0 +1,27 @@
+{
+  "slug": "laze",
+  "name": "Laze",
+  "category": "standard",
+  "tags": [
+    "single_threaded",
+    "manual_memory",
+    "aot",
+    "standard_library"
+  ],
+  "entry": "test.laze",
+  "codeEntry": "code.laze",
+  "testEntry": "test.laze",
+  "versionCommand": [
+    "python3",
+    "--version"
+  ],
+  "buildCommand": [
+    "python3",
+    "laze/lazec.py",
+    "{source}",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

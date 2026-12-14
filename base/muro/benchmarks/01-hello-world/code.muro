@@ -1,0 +1,5 @@
+-- Starter stub awaiting maintainer PR verification for Muro string/bytes literals
+data Greeting : spec Type :=
+  | hello : Greeting
+
+def greeting : run Greeting := hello

@@ -1,0 +1,26 @@
+{
+  "kind": "module",
+  "id": "mod-hello-world",
+  "name": "hello_world",
+  "imports": [],
+  "definitions": [
+    {
+      "kind": "fn",
+      "id": "fn-main",
+      "name": "main",
+      "params": [],
+      "effects": ["io"],
+      "returnType": { "kind": "basic", "name": "Int" },
+      "contracts": [],
+      "body": [
+        {
+          "kind": "call",
+          "id": "call-print",
+          "fn": { "kind": "ident", "id": "id-print", "name": "print" },
+          "args": [{ "kind": "literal", "id": "lit-msg", "value": "Hello, world!" }]
+        },
+        { "kind": "literal", "id": "lit-zero", "value": 0 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+; Sieve of Eratosthenes in ISO MUMPS (YottaDB)
+SIEVE(LIMIT)
+ NEW COMP,P,M,N,CNT,LAST,SUM
+ IF LIMIT<2 QUIT "0 0 0"
+ SET P=2
+ FOR  QUIT:((P*P)>LIMIT)  DO
+ . IF '$DATA(COMP(P)) DO
+ . . SET M=P*P
+ . . FOR  QUIT:(M>LIMIT)  DO
+ . . . SET COMP(M)=1
+ . . . SET M=M+P
+ . SET P=P+1
+ SET CNT=0,LAST=0,SUM=0
+ FOR N=2:1:LIMIT DO
+ . IF '$DATA(COMP(N)) DO
+ . . SET CNT=CNT+1
+ . . SET LAST=N
+ . . SET SUM=SUM+N
+ QUIT CNT_" "_LAST_" "_SUM

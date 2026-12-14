@@ -1,0 +1,26 @@
+{
+  "slug": "tacit",
+  "name": "Tacit",
+  "category": "standard",
+  "tags": [
+    "single_threaded",
+    "manual_memory",
+    "aot",
+    "standard_library"
+  ],
+  "entry": "test.tac",
+  "codeEntry": "code.tac",
+  "testEntry": "test.tac",
+  "versionCommand": [
+    "tacit",
+    "version"
+  ],
+  "buildCommand": [
+    "tacit",
+    "compile",
+    "{benchmarkDirectory}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

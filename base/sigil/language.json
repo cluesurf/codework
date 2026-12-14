@@ -1,0 +1,28 @@
+{
+  "slug": "sigil",
+  "name": "Sigil",
+  "category": "standard",
+  "tags": [
+    "single_threaded",
+    "ownership",
+    "aot",
+    "standard_library"
+  ],
+  "entry": "test.sigil",
+  "codeEntry": "code.sigil",
+  "testEntry": "test.sigil",
+  "versionCommand": [
+    "sigil",
+    "--version"
+  ],
+  "buildCommand": [
+    "sigil",
+    "build",
+    "{source}",
+    "-o",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

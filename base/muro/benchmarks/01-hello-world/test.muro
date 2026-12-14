@@ -1,0 +1,6 @@
+-- Starter stub awaiting maintainer PR verification for Muro book imports
+data Greeting : spec Type :=
+  | hello : Greeting
+
+def greeting : run Greeting := hello
+def greeting_ok : evidence {greeting == hello : Greeting} := refl

@@ -1,0 +1,28 @@
+{
+  "slug": "ilo",
+  "name": "ilo",
+  "category": "standard",
+  "tags": [
+    "single_threaded",
+    "garbage_collected",
+    "aot",
+    "standard_library"
+  ],
+  "entry": "test.ilo",
+  "codeEntry": "code.ilo",
+  "testEntry": "test.ilo",
+  "versionCommand": [
+    "ilo",
+    "--version"
+  ],
+  "buildCommand": [
+    "ilo",
+    "build",
+    "{source}",
+    "-o",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

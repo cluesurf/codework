@@ -1,0 +1,30 @@
+{
+  "slug": "thermite",
+  "name": "Thermite",
+  "category": "standard",
+  "tags": [
+    "single_threaded",
+    "ownership",
+    "aot",
+    "standard_library"
+  ],
+  "entry": "test.th",
+  "codeEntry": "code.th",
+  "testEntry": "test.th",
+  "versionCommand": [
+    "forge",
+    "--version"
+  ],
+  "buildCommand": [
+    "forge",
+    "build",
+    "{source}",
+    "--entry",
+    "main",
+    "--out",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "slug": "q",
+  "name": "q",
+  "category": "standard",
+  "tags": ["single_threaded", "reference_counted", "interpreted", "standard_library"],
+  "entry": "test.q",
+  "codeEntry": "code.q",
+  "testEntry": "test.q",
+  "artifactFile": "program.q",
+  "versionCommand": [
+    "sh",
+    "-c",
+    "printf '0N!.z.K;exit 0\\n' | q -q"
+  ],
+  "buildCommand": [
+    "sh",
+    "-c",
+    "cat \"$1\" \"$2\" > \"$3\"",
+    "sh",
+    "{code}",
+    "{source}",
+    "{artifact}"
+  ],
+  "runCommand": ["q", "{artifact}", "-q"]
+}

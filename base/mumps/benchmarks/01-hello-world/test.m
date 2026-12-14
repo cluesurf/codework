@@ -1,0 +1,19 @@
+; Harness for MUMPS hello world
+MAIN
+ NEW ARGS,N,I,TOK,ITERS,MSG
+ SET ARGS=$ZCMDLINE
+ SET ITERS=1
+ SET N=$LENGTH(ARGS," ")
+ SET I=1
+ FOR  QUIT:(I>N)  DO
+ . SET TOK=$PIECE(ARGS," ",I)
+ . IF TOK="" SET I=I+1 QUIT
+ . IF (TOK="--iterations")&(I<N) DO  QUIT
+ . . NEW VAL SET VAL=+$PIECE(ARGS," ",I+1)
+ . . IF VAL>0 SET ITERS=VAL
+ . . SET I=I+2
+ . SET I=I+1
+ SET MSG=""
+ FOR I=1:1:ITERS SET MSG=$$GREET^code()
+ WRITE MSG,!
+ QUIT

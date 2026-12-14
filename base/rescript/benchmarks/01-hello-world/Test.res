@@ -1,0 +1,1 @@
+Console.log(Code.greeting())

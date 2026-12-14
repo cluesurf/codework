@@ -1,0 +1,14 @@
+// Starter stub awaiting maintainer PR verification for Sigil module import syntax
+module hello_test
+  targets server
+  trust none
+
+fn main() -> Int
+  intent "Print the standard greeting line"
+  requires none
+  ensures result == 0
+  effects console
+{
+  console.log(&"Hello, world!");
+  return 0;
+}

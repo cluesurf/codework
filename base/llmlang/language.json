@@ -1,0 +1,27 @@
+{
+  "slug": "llmlang",
+  "name": "LLMLang",
+  "category": "standard",
+  "tags": [
+    "multithreaded",
+    "ownership",
+    "aot",
+    "standard_library"
+  ],
+  "entry": "test.llm",
+  "codeEntry": "code.llm",
+  "testEntry": "test.llm",
+  "versionCommand": [
+    "llmlang",
+    "--version"
+  ],
+  "buildCommand": [
+    "llmlang",
+    "{source}",
+    "-o",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

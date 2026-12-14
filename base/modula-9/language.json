@@ -1,0 +1,27 @@
+{
+  "slug": "modula-9",
+  "name": "Modula-9",
+  "category": "standard",
+  "tags": [
+    "multithreaded",
+    "manual_memory",
+    "aot",
+    "standard_library"
+  ],
+  "entry": "test.m9",
+  "codeEntry": "code.m9",
+  "testEntry": "test.m9",
+  "versionCommand": [
+    "m9c",
+    "--version"
+  ],
+  "buildCommand": [
+    "m9c",
+    "-o",
+    "{artifact}",
+    "{source}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

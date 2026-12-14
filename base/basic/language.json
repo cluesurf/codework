@@ -1,0 +1,23 @@
+{
+  "slug": "basic",
+  "name": "BASIC",
+  "category": "standard",
+  "tags": ["single_threaded", "manual_memory", "aot", "standard_library"],
+  "entry": "test.bas",
+  "codeEntry": "code.bas",
+  "testEntry": "test.bas",
+  "versionCommand": ["fbc", "-version"],
+  "buildCommand": [
+    "fbc",
+    "-lang",
+    "fb",
+    "-O",
+    "2",
+    "-i",
+    "{benchmarkDirectory}",
+    "{source}",
+    "-x",
+    "{artifact}"
+  ],
+  "runCommand": ["{artifact}"]
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "edict",
+  "name": "Edict",
+  "category": "standard",
+  "tags": [
+    "single_threaded",
+    "garbage_collected",
+    "standard_library"
+  ],
+  "entry": "test.edict.json",
+  "codeEntry": "code.edict.json",
+  "testEntry": "test.edict.json",
+  "versionCommand": [
+    "npx",
+    "--yes",
+    "edict-lang",
+    "--version"
+  ],
+  "runCommand": [
+    "npx",
+    "--yes",
+    "edict-lang",
+    "run",
+    "{source}"
+  ]
+}

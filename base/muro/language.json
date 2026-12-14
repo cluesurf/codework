@@ -1,0 +1,24 @@
+{
+  "slug": "muro",
+  "name": "Muro",
+  "category": "standard",
+  "domainPack": "pack-formal",
+  "tags": [
+    "single_threaded",
+    "ownership",
+    "aot",
+    "standard_library"
+  ],
+  "entry": "test.muro",
+  "codeEntry": "code.muro",
+  "testEntry": "test.muro",
+  "versionCommand": [
+    "muro",
+    "--version"
+  ],
+  "runCommand": [
+    "muro",
+    "check",
+    "{source}"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "slug": "gallowglass",
+  "name": "Gallowglass",
+  "category": "standard",
+  "tags": [
+    "single_threaded",
+    "garbage_collected",
+    "interpreted",
+    "standard_library"
+  ],
+  "entry": "test.gls",
+  "codeEntry": "code.gls",
+  "testEntry": "test.gls",
+  "versionCommand": [
+    "python3",
+    "--version"
+  ],
+  "runCommand": [
+    "make",
+    "reaver-run",
+    "SRC={source}"
+  ]
+}

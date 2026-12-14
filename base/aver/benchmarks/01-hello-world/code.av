@@ -1,0 +1,11 @@
+module HelloCode
+    intent =
+        "Returns the standard greeting line."
+    exposes [greeting]
+
+fn greeting() -> String
+    ? "Returns the exact Hello World greeting."
+    "Hello, world!"
+
+verify greeting
+    greeting() => "Hello, world!"

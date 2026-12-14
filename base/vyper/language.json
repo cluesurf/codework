@@ -1,0 +1,14 @@
+{
+  "slug": "vyper",
+  "name": "Vyper",
+  "category": "standard",
+  "domainPack": "pack-contract-zk",
+  "tags": ["single_threaded", "aot", "standard_library"],
+  "entry": "test.py",
+  "codeEntry": "code.vy",
+  "testEntry": "test.py",
+  "artifactFile": "bytecode.hex",
+  "versionCommand": ["vyper", "--version"],
+  "buildCommand": ["vyper", "{code}"],
+  "runCommand": ["pytest", "-q", "{source}"]
+}

@@ -1,0 +1,25 @@
+{
+  "slug": "millipede",
+  "name": "Millipede",
+  "category": "standard",
+  "domainPack": "pack-formal",
+  "tags": [
+    "single_threaded",
+    "ownership",
+    "aot",
+    "standard_library"
+  ],
+  "entry": "test.lean",
+  "codeEntry": "code.lean",
+  "testEntry": "test.lean",
+  "versionCommand": [
+    "lake",
+    "--version"
+  ],
+  "runCommand": [
+    "lake",
+    "env",
+    "lean",
+    "{source}"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "slug": "rescript",
+  "name": "ReScript",
+  "category": "standard",
+  "tags": ["functional", "async", "garbage_collected", "jit", "standard_library"],
+  "entry": "Test.res",
+  "codeEntry": "Code.res",
+  "testEntry": "Test.res",
+  "artifactFile": "Test.res.mjs",
+  "versionCommand": ["rescript", "--version"],
+  "buildCommand": ["rescript", "build", "-C", "{benchmarkDirectory}"],
+  "runCommand": ["node", "{benchmarkDirectory}/Test.res.mjs"]
+}

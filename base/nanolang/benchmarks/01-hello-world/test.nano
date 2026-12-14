@@ -1,0 +1,14 @@
+fn greeting() -> string {
+  return "Hello, world!"
+}
+
+shadow greeting {
+  assert (== (greeting) "Hello, world!")
+}
+
+fn main() -> int {
+  (println (greeting))
+  return 0
+}
+
+shadow main { assert true }

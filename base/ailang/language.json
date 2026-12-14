@@ -1,0 +1,25 @@
+{
+  "slug": "ailang",
+  "name": "AILANG",
+  "category": "standard",
+  "tags": [
+    "single_threaded",
+    "garbage_collected",
+    "interpreted",
+    "standard_library"
+  ],
+  "entry": "test.ail",
+  "codeEntry": "code.ail",
+  "testEntry": "test.ail",
+  "versionCommand": [
+    "ailang",
+    "--version"
+  ],
+  "runCommand": [
+    "ailang",
+    "run",
+    "--caps",
+    "IO",
+    "{source}"
+  ]
+}

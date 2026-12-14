@@ -406,8 +406,15 @@ fn run_benchmark_for_language(
     };
 
     let outcome: Result<(), (ResultStatus, String)> = match benchmark {
-        "01-hello-world" => (0..options.runs)
-            .try_for_each(|_| check_case(&[], &mut |stdout| validate_hello_world(stdout), true)),
+        "01-hello-world" => (|| {
+            if options.runs > 1 {
+                check_case(&[], &mut |stdout| validate_hello_world(stdout), false)?;
+            }
+            for _ in 0..options.runs {
+                check_case(&[], &mut |stdout| validate_hello_world(stdout), true)?;
+            }
+            Ok(())
+        })(),
         "02-prime-sieve" => (|| {
             for limit in [0usize, 1, 2, 10, 1_000] {
                 check_case(
@@ -488,18 +495,28 @@ fn run_benchmark_for_language(
             }
             Ok(())
         })(),
-        "06-expression-evaluator" => {
+        "06-expression-evaluator" => (|| {
             let expressions_argument = fixtures.expressions_path.to_string_lossy().into_owned();
-            (0..options.runs).try_for_each(|_| {
+            if options.runs > 1 {
+                check_case(
+                    std::slice::from_ref(&expressions_argument),
+                    &mut |stdout| {
+                        validate_expression_evaluator(&fixtures.expressions_path, stdout)
+                    },
+                    false,
+                )?;
+            }
+            for _ in 0..options.runs {
                 check_case(
                     std::slice::from_ref(&expressions_argument),
                     &mut |stdout| {
                         validate_expression_evaluator(&fixtures.expressions_path, stdout)
                     },
                     true,
-                )
-            })
-        }
+                )?;
+            }
+            Ok(())
+        })(),
         "07-concurrent-tasks" => (|| {
             let (specifications, jobs_path) = match options.profile {
                 Profile::Bench => (
@@ -516,7 +533,9 @@ fn run_benchmark_for_language(
                 JobServer::start(specifications).map_err(|error| (ResultStatus::RuntimeError, error))?;
             let base_url = job_server.base_url();
             let jobs_argument = jobs_path.to_string_lossy().into_owned();
-            for _ in 0..options.runs {
+            let total_runs = if options.runs > 1 { options.runs + 1 } else { options.runs };
+            for run_index in 0..total_runs {
+                let record_timing = options.runs <= 1 || run_index > 0;
                 job_server.reset_metrics();
                 check_case(
                     &[
@@ -532,7 +551,7 @@ fn run_benchmark_for_language(
                             &job_server.metrics(),
                         )
                     },
-                    true,
+                    record_timing,
                 )?;
             }
             Ok(())
@@ -550,7 +569,9 @@ fn run_benchmark_for_language(
                 output_height.to_string(),
                 "2".to_string(),
             ];
-            for _ in 0..options.runs {
+            let total_runs = if options.runs > 1 { options.runs + 1 } else { options.runs };
+            for run_index in 0..total_runs {
+                let record_timing = options.runs <= 1 || run_index > 0;
                 check_case(
                     &arguments,
                     &mut |stdout| {
@@ -563,7 +584,7 @@ fn run_benchmark_for_language(
                             cache,
                         )
                     },
-                    true,
+                    record_timing,
                 )?;
             }
             Ok(())

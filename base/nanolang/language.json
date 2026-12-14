@@ -1,0 +1,27 @@
+{
+  "slug": "nanolang",
+  "name": "NanoLang",
+  "category": "standard",
+  "tags": [
+    "single_threaded",
+    "reference_counted",
+    "aot",
+    "standard_library"
+  ],
+  "entry": "test.nano",
+  "codeEntry": "code.nano",
+  "testEntry": "test.nano",
+  "versionCommand": [
+    "nanoc",
+    "--version"
+  ],
+  "buildCommand": [
+    "nanoc",
+    "{source}",
+    "-o",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

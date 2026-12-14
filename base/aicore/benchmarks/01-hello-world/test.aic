@@ -1,0 +1,11 @@
+module hello.main;
+import std.io;
+
+fn greeting() -> String {
+    "Hello, world!"
+}
+
+fn main() -> Int effects { io } capabilities { io } {
+    println_str(greeting());
+    0
+}

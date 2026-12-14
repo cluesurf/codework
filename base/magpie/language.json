@@ -1,0 +1,27 @@
+{
+  "slug": "magpie",
+  "name": "Magpie",
+  "category": "standard",
+  "tags": [
+    "single_threaded",
+    "ownership",
+    "aot",
+    "standard_library"
+  ],
+  "entry": "test.mp",
+  "codeEntry": "code.mp",
+  "testEntry": "test.mp",
+  "versionCommand": [
+    "magpie",
+    "--version"
+  ],
+  "buildCommand": [
+    "magpie",
+    "build",
+    "--entry",
+    "{source}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

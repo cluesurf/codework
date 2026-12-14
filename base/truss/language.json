@@ -1,0 +1,28 @@
+{
+  "slug": "truss",
+  "name": "Truss",
+  "category": "standard",
+  "tags": [
+    "single_threaded",
+    "ownership",
+    "aot",
+    "standard_library"
+  ],
+  "entry": "test.truss",
+  "codeEntry": "code.truss",
+  "testEntry": "test.truss",
+  "versionCommand": [
+    "truss",
+    "--version"
+  ],
+  "buildCommand": [
+    "truss",
+    "build",
+    "{benchmarkDirectory}",
+    "-o",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

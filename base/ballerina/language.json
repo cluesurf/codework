@@ -1,0 +1,13 @@
+{
+  "slug": "ballerina",
+  "name": "Ballerina",
+  "category": "standard",
+  "tags": ["multithreaded", "async", "garbage_collected", "jit", "standard_library"],
+  "entry": "test.bal",
+  "codeEntry": "code.bal",
+  "testEntry": "test.bal",
+  "artifactFile": "program.jar",
+  "versionCommand": ["bal", "version"],
+  "buildCommand": ["bal", "build", "--offline", "-o", "{artifact}", "{benchmarkDirectory}"],
+  "runCommand": ["java", "-jar", "{artifact}"]
+}

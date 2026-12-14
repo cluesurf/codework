@@ -1,0 +1,11 @@
+{
+  "slug": "apex",
+  "name": "Apex",
+  "category": "standard",
+  "tags": ["single_threaded", "garbage_collected", "bytecode", "standard_library"],
+  "entry": "test.cls",
+  "codeEntry": "code.cls",
+  "testEntry": "test.cls",
+  "versionCommand": ["sf", "--version"],
+  "runCommand": ["sf", "apex", "run", "--file", "{source}"]
+}
