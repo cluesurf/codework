@@ -1,0 +1,11 @@
+// Compile from two directories with deterministic output and compare SHA-256 hashes:
+//   c6c -O2 reproducible-deterministic-binaries.c6 -o dir1/hello
+//   c6c -O2 reproducible-deterministic-binaries.c6 -o dir2/hello
+//   sha256sum dir1/hello dir2/hello
+#include <stdio.h>
+
+int main(void)
+{
+    puts("Hello, Ada!");
+    return 0;
+}

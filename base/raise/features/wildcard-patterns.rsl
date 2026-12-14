@@ -1,0 +1,17 @@
+scheme WILDCARD_PATTERNS =
+  class
+    value
+      middle_int : Int >< Int >< Int -> Int
+      middle_int(triple) is
+        case triple of
+          (_, y, _) -> y
+        end,
+
+      middle_text : Text >< Text >< Text -> Text
+      middle_text(triple) is
+        let (_, y, _) = triple in y end
+
+    test_case
+      [int_triple] middle_int((1, 42, 9)) = 42,
+      [text_triple] middle_text(("a", "b", "c")) = "b"
+  end

@@ -1,0 +1,13 @@
+type Point2D = (f64, f64)
+
+fn manhattan(point: Point2D) -> f64 {
+    let (x, y) = point
+    let ax = if x < 0.0 { -x } else { x }
+    let ay = if y < 0.0 { -y } else { y }
+    return ax + ay
+}
+
+fn main() {
+    let raw_pair: (f64, f64) = (3.0, 4.0)
+    println("{manhattan(raw_pair)}")
+}

@@ -1,0 +1,7 @@
+fun format_summary(entry: { name: string, score: int64 }) -> string {
+    return "{entry.name}: {entry.score}"
+}
+
+fun main() {
+    println(format_summary({ name: "Ada", score: 95 }))
+}

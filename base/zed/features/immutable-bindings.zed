@@ -1,0 +1,6 @@
+main() -> int {
+  port = 8080;
+  nextPort = port + 1;
+  // Reassigning `port = 9090;` is rejected at compile time in Zed's acyclic DAG.
+  nextPort
+}

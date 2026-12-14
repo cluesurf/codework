@@ -1,0 +1,16 @@
+type Shape =
+    | Circle { r: float64 }
+    | Rect { w: float64, h: float64 }
+
+fun area(shape: Shape) -> float64 {
+    return match shape {
+        Shape.Circle { r } => 3.141592653589793 * r * r,
+        Shape.Rect { w, h } => w * h,
+    }
+}
+
+fun main() {
+    const rect_area = area(Shape.Rect { w: 3.0, h: 4.0 })
+    const circle_area = area(Shape.Circle { r: 2.0 })
+    println("{rect_area} {circle_area}")
+}

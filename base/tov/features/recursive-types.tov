@@ -1,0 +1,18 @@
+export type IntList =
+  | { kind: "empty" }
+  | { kind: "cons", head: int, tail: IntList }
+
+export function sumList(list: IntList): int {
+  switch (list.kind) {
+    case "empty": return 0
+    case "cons": return list.head + sumList(list.tail)
+  }
+}
+
+const sample: IntList = {
+  kind: "cons",
+  head: 1,
+  tail: { kind: "cons", head: 2, tail: { kind: "cons", head: 3, tail: { kind: "empty" } } },
+}
+console.log(sumList(sample))
+console.log(sumList({ kind: "empty" }))

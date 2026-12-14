@@ -1,0 +1,24 @@
+{
+  "slug": "webassembly",
+  "name": "WebAssembly",
+  "category": "standard",
+  "domainPack": "pack-assembly",
+  "tags": [
+    "assembly",
+    "webassembly",
+    "sandboxed",
+    "jit",
+    "aot"
+  ],
+  "entry": "test.wat",
+  "codeEntry": "code.wat",
+  "testEntry": "test.wat",
+  "versionCommand": [
+    "wasmtime",
+    "--version"
+  ],
+  "runCommand": [
+    "wasmtime",
+    "{source}"
+  ]
+}

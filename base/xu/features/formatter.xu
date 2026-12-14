@@ -1,0 +1,12 @@
+// Format source files deterministically in place with `xu fmt -w greet.xu`.
+@main
+
+fn greet(name string) string {
+    << "Hello, ${name}!"
+}
+
+fn main() int {
+    message := greet("Ada")
+    println(message)
+    << 0
+}

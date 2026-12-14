@@ -1,0 +1,15 @@
+module expression_oriented_grammar
+
+fn parity(value: Int) -> String {
+    let label = if value % 2 == 0 {
+        "even"
+    } else {
+        "odd"
+    }
+    label
+}
+
+test "binds directly from conditional expression" {
+    assert_eq(parity(4), "even")
+    assert_eq(parity(7), "odd")
+}

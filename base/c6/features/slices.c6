@@ -1,0 +1,19 @@
+#include <stddef.h>
+#include <stdio.h>
+
+int sum_slice(int[:] items)
+{
+    int total = 0;
+    for (size_t i = 0; i < items.len; i++) {
+        total += items[i];
+    }
+    return total;
+}
+
+int main(void)
+{
+    int items[5] = { 10, 20, 30, 40, 50 };
+    int[:] middle = items[1..4];
+    printf("%d\n", sum_slice(middle));
+    return 0;
+}

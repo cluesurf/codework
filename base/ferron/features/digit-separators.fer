@@ -1,0 +1,7 @@
+use std.env.Env
+
+fn main(env: Env) -> Unit {
+  let one_million = 1_000_000
+  let same = one_million == 1000000
+  env.console.print("{one_million} {same}")  // 1000000 true
+}

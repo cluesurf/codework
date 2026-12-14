@@ -1,0 +1,11 @@
+export fun findNick(id: U64): String? =
+  if (id == 1u64) { "ada" } else { null }
+
+export fun nickLength(id: U64): U64 {
+  val nick: String? = findNick(id)
+  nick?.len() ?: 0u64
+}
+
+export fun main(io: Io): Unit {
+  io.println("${nickLength(1u64)} ${nickLength(9u64)}")
+}

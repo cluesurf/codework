@@ -1,0 +1,12 @@
+@main
+
+fn append_value(list $&[]int, value int) {
+    list.push(value)
+}
+
+fn main() int {
+    $items := [1, 2]
+    append_value($&items, 9)
+    println("${items[0]} ${items[1]} ${items[2]}")
+    << 0
+}

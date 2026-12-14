@@ -1,0 +1,16 @@
+enum TrafficLight {
+  Red,
+  Yellow,
+  Green,
+}
+
+export fun nextLight(light: TrafficLight): TrafficLight =
+  when (light) {
+    is TrafficLight.Red -> TrafficLight.Green
+    is TrafficLight.Green -> TrafficLight.Yellow
+    is TrafficLight.Yellow -> TrafficLight.Red
+  }
+
+law exhaustive_cycle(light: TrafficLight):
+  nextLight(light) != light
+  proof by decide

@@ -1,0 +1,17 @@
+export fun recordSign(n: I64, log: &mut Vec<String>): Unit {
+  if (n > 0i64) {
+    log.push("pos")
+  } else if (n == 0i64) {
+    log.push("zero")
+  } else {
+    log.push("neg")
+  }
+}
+
+export fun main(io: Io): Unit {
+  var log = Vec.new<String>()
+  recordSign(4i64, &mut log)
+  recordSign(0i64, &mut log)
+  recordSign(-9i64, &mut log)
+  io.println("${log[0u64]} ${log[1u64]} ${log[2u64]}")
+}

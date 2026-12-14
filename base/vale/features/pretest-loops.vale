@@ -1,0 +1,17 @@
+import stdlib.*;
+
+func halvings(n_in int) int {
+  n = n_in;
+  count = 0;
+  while (n > 1) {
+    set n = n / 2;
+    set count = count + 1;
+  }
+  return count;
+}
+
+exported func main() {
+  vassert(halvings(16) == 4, "16 halves 4 times");
+  vassert(halvings(1) == 0, "1 executes 0 iterations");
+  println("{halvings(16)} {halvings(1)}");
+}

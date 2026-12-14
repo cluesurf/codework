@@ -1,0 +1,28 @@
+// Idiomatic workaround: combine an explicit discriminant enum with a payload struct.
+pub enum ShapeKind { Circle, Rectangle }
+
+pub struct Shape {
+    pub kind: ShapeKind,
+    pub radius: f64,
+    pub width: f64,
+    pub height: f64,
+}
+
+pub fn circle(radius: f64) -> Shape !{} {
+    return Shape { kind: ShapeKind::Circle, radius: radius, width: 0.0, height: 0.0 };
+}
+
+pub fn rectangle(width: f64, height: f64) -> Shape !{} {
+    return Shape { kind: ShapeKind::Rectangle, radius: 0.0, width: width, height: height };
+}
+
+pub fn area(shape: &Shape) -> f64 !{} {
+    if shape.kind == ShapeKind::Circle {
+        return 3.141592653589793 * shape.radius * shape.radius;
+    }
+    return shape.width * shape.height;
+}
+
+fn main() !{ IO } {
+    println(f"{area(&circle(2.0))} {area(&rectangle(3.0, 4.0))}");
+}

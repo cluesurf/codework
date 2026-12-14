@@ -1,0 +1,18 @@
+fn find_nick(id: i32) -> String? {
+    if id == 1 {
+        return Some("ada")
+    }
+    return None
+}
+
+fn nick_length(id: i32) -> usize {
+    // Calling `.len()` directly on `String?` is rejected at compile time.
+    return match find_nick(id) {
+        Some(nick) => nick.len(),
+        None => 0usize,
+    }
+}
+
+fn main() {
+    println("{nick_length(1)} {nick_length(9)}")
+}

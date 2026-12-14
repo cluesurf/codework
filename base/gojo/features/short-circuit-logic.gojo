@@ -1,0 +1,16 @@
+// && and || skip evaluating the right operand when the left decides the result.
+fn safeDivides(divisor: int, dividend: int) -> bool {
+    return divisor != 0 && (dividend % divisor == 0)
+}
+
+fn probeSideEffect(inout probeCount: int) -> bool {
+    probeCount += 1
+    return true
+}
+
+fn main() {
+    var probeCount = 0
+    let divZero = safeDivides(0, 10)
+    let skipped = true || probeSideEffect(&probeCount)
+    println(divZero, skipped, probeCount)
+}

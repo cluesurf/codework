@@ -1,0 +1,13 @@
+fn record_ping() -> Unit {
+  ()
+}
+
+fn verify_unit() -> Bool {
+  done = record_ping()
+  done == ()
+}
+
+@test
+fn unit_value_equality() {
+  assert verify_unit() == True
+}

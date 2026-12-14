@@ -1,0 +1,12 @@
+#include <stdbool.h>
+#include <stdio.h>
+
+int main(void)
+{
+    int from_binary = 0b101010;
+    int from_octal = 0o52;
+    int from_hex = 0x2A;
+    bool all_equal = (from_binary == from_octal) && (from_octal == from_hex);
+    printf("%d %d %d equal=%d\n", from_binary, from_octal, from_hex, all_equal);
+    return 0;
+}

@@ -1,0 +1,14 @@
+scheme PERSISTENT_COLLECTIONS =
+  class
+    value
+      derive_version : Int* >< Int -> Int* >< Int*
+      derive_version(base, item) is
+        let next = base ^ <. item .> in
+          (base, next)
+        end
+
+    test_case
+      [preserves_base]
+        derive_version(<. 1, 2, 3 .>, 4) =
+          (<. 1, 2, 3 .>, <. 1, 2, 3, 4 .>)
+  end

@@ -1,0 +1,19 @@
+scheme CONDITIONAL_EXPRESSIONS =
+  class
+    value
+      classify : Int -> Text
+      classify(temp) is
+        let tier =
+          if temp >= 30 then "hot"
+          elsif temp >= 15 then "mild"
+          else "cold"
+          end
+        in
+          tier
+        end
+
+    test_case
+      [hot] classify(32) = "hot",
+      [mild] classify(20) = "mild",
+      [cold] classify(5) = "cold"
+  end

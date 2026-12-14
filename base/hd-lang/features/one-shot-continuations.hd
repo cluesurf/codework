@@ -1,5 +1,5 @@
 trait AskName:
-    fn ask!(&self) -> string
+    fn ask!(&mut self) -> string
 
 fn greet_user!() -> string $ AskName:
     name := $.use(AskName).ask!()

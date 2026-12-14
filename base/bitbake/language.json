@@ -1,0 +1,25 @@
+{
+  "slug": "bitbake",
+  "name": "BitBake",
+  "category": "standard",
+  "domainPack": "pack-infra-config",
+  "tags": [
+    "declarative",
+    "build",
+    "dataflow",
+    "interpreted",
+    "standard_library"
+  ],
+  "entry": "test.bb",
+  "codeEntry": "code.bb",
+  "testEntry": "test.bb",
+  "versionCommand": [
+    "bitbake",
+    "--version"
+  ],
+  "runCommand": [
+    "bitbake",
+    "-e",
+    "{code}"
+  ]
+}

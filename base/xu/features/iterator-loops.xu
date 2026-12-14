@@ -1,0 +1,18 @@
+@main
+
+fn total_chars(words &[$]string) int {
+    $total := 0
+    for word in words {
+        total += word.len
+    }
+    << total
+}
+
+fn main() int {
+    words := ["ant", "bear", "cat"]
+    empty := []string{}
+    a := total_chars(&words)
+    b := total_chars(&empty)
+    println("${a} ${b}")
+    << 0
+}

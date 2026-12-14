@@ -1,0 +1,18 @@
+#include <stdlib.h>
+
+int!error parse_port(const char *text)
+{
+    char *end = NULL;
+    long value = strtol(text, &end, 10);
+    if (end == text || *end != '\0' || value < 1 || value > 65535) {
+        return err(1, "invalid port");
+    }
+    return (int)value;
+}
+
+int!error sum_ports(const char *first, const char *second)
+{
+    int a = try parse_port(first);
+    int b = try parse_port(second);
+    return a + b;
+}

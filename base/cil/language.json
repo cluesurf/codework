@@ -1,0 +1,29 @@
+{
+  "slug": "cil",
+  "name": "CIL",
+  "category": "standard",
+  "domainPack": "pack-assembly",
+  "tags": [
+    "assembly",
+    "dotnet",
+    "bytecode",
+    "garbage_collected",
+    "jit"
+  ],
+  "entry": "test.il",
+  "codeEntry": "code.il",
+  "testEntry": "test.il",
+  "versionCommand": [
+    "ilasm",
+    "--version"
+  ],
+  "buildCommand": [
+    "ilasm",
+    "{source}",
+    "/output={artifact}.dll"
+  ],
+  "runCommand": [
+    "dotnet",
+    "{artifact}.dll"
+  ]
+}

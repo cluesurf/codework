@@ -1,0 +1,24 @@
+// Concurrent tasks may share immutable slices; unsynchronized writes fail check.
+fn sumSlice(values: []int) -> int {
+    var total = 0
+    for n in values {
+        total += n
+    }
+    return total
+}
+
+fn parallelReadSum(values: []int) -> (int, int) {
+    var sumA = 0
+    var sumB = 0
+    scope {
+        go { sumA = sumSlice(values) }
+        go { sumB = sumSlice(values) }
+    }
+    // Sharing one mutable var across two concurrent tasks fails typechecking.
+    return (sumA, sumB)
+}
+
+fn main() {
+    let (a, b) = parallelReadSum([2, 4, 6])
+    println(a, b)
+}

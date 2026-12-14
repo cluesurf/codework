@@ -1,0 +1,22 @@
+import stdlib.*;
+
+func parsePort(text str) Result<int, str> {
+  maybe_num = int(text);
+  if (maybe_num.isEmpty()) {
+    return Err<int, str>("invalid port");
+  }
+  port = maybe_num.get();
+  if (port < 1 or port > 65535) {
+    return Err<int, str>("out of range");
+  }
+  return Ok<int, str>(port);
+}
+
+exported func main() {
+  ok_res = parsePort("8080");
+  zero_res = parsePort("0");
+  bad_res = parsePort("abc");
+  vassert(ok_res.is_ok() and ok_res.expect() == 8080, "expected Ok(8080)");
+  vassert(not zero_res.is_ok() and not bad_res.is_ok(), "invalid ports must return Err");
+  println("port validated");
+}

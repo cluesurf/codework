@@ -1,0 +1,8 @@
+function summarize() : int64
+{
+    $count = 42;
+    $scores = [1.5, 2.5];
+    return ($count as int64) + $scores->len();
+}
+
+echo summarize();

@@ -1,0 +1,15 @@
+fn sum_slice(values: []i64) -> i64 {
+    total := 0
+    for value in values {
+        total += value
+    }
+    total
+}
+
+fn main() {
+    items := [5]i64{10, 20, 30, 40, 50}
+    middle := items[1..4]
+    total := sum_slice(middle)
+    assert total == 90
+    print(middle, total)
+}

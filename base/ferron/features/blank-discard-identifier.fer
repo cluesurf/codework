@@ -1,0 +1,11 @@
+use std.env.Env
+
+fn second_value[A, B](pair: (A, B)) -> B {
+  let (_, value) = pair
+  return value
+}
+
+fn main(env: Env) -> Unit {
+  env.console.print("{second_value((10, 42))}")           // 42
+  env.console.print("{second_value(("skip", "keep"))}")   // keep
+}

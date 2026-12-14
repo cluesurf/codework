@@ -1,0 +1,9 @@
+module single_static_binary_distribution
+
+// Build a single standalone executable bundling runtime and stdlib:
+//   keel build --release hello.keel -o ./hello
+//   otool -L ./hello  # minimal system libs only, zero external runtime
+//   ./hello
+fn main() {
+    println("Hello, Ada!")
+}

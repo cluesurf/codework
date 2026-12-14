@@ -1,0 +1,13 @@
+@main
+
+fn summarize() int {
+    count := 42
+    scores := [1.5, 2.5]
+    << count + scores.len
+}
+
+fn main() int {
+    total := summarize()
+    println("${total}")
+    << 0
+}

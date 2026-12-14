@@ -1,0 +1,20 @@
+// Workaround: built-in containers ([]T, Vec[T], ?T) are parameterized, while
+// per-type helper functions provide static type safety when user generics are limited.
+fn firstIntOrDefault(items: []int, fallback: int) -> int {
+    if items.len() == 0 {
+        return fallback
+    }
+    return items[0]
+}
+
+fn firstStrOrDefault(items: []str, fallback: str) -> str {
+    if items.len() == 0 {
+        return fallback
+    }
+    return items[0]
+}
+
+fn main() {
+    println(firstIntOrDefault([10, 20], 0))
+    println(firstStrOrDefault([], "none"))
+}

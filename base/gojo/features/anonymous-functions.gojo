@@ -1,0 +1,11 @@
+// Anonymous arrow closures capture enclosing values for later invocation.
+fn makeAdder(step: int) -> fn(int) -> int {
+    return (value: int) => value + step
+}
+
+fn main() {
+    let addFive = makeAdder(5)
+    let addTen = makeAdder(10)
+    println(addFive(7))
+    println(addTen(3))
+}

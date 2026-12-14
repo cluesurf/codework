@@ -1,0 +1,8 @@
+function middle<A, B, C>((A, B, C) $triple): B {
+  return match ($triple) {
+    ($_, $y, $_) => $y,
+  };
+}
+
+assert!(middle::<int, int, int>((1, 42, 9)) == 42);
+assert!(middle::<string, string, string>(('a', 'b', 'c')) == 'b');

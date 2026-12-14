@@ -1,0 +1,11 @@
+// Build one statically linked binary with zero external shared library dependencies:
+//   c6c -static single-static-binary-distribution.c6 -o hello
+//   ldd ./hello
+//   ./hello
+#include <stdio.h>
+
+int main(void)
+{
+    puts("Hello, Ada!");
+    return 0;
+}

@@ -1,0 +1,10 @@
+fn summarize() -> i64 {
+    count := 42
+    scores := []f64{1.5, 2.5}
+    count + len(scores)
+}
+
+fn main() {
+    assert summarize() == 44
+    print(summarize())
+}

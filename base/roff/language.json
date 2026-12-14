@@ -1,0 +1,25 @@
+{
+  "slug": "roff",
+  "name": "ROFF",
+  "category": "standard",
+  "domainPack": "pack-markup-ui",
+  "tags": [
+    "markup",
+    "typesetting",
+    "macros",
+    "standard_library"
+  ],
+  "entry": "test.1",
+  "codeEntry": "code.1",
+  "testEntry": "test.1",
+  "versionCommand": [
+    "groff",
+    "--version"
+  ],
+  "runCommand": [
+    "groff",
+    "-man",
+    "-Tutf8",
+    "{code}"
+  ]
+}

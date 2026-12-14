@@ -1,0 +1,8 @@
+firstOrDefault(items: [T], fallback: T) -> T = items[0] else #outOfBounds -> fallback;
+
+main() -> (int, Utf8String) {
+  firstNum = firstOrDefault([10, 20], 0);
+  emptyText: [Utf8String] = [];
+  firstWord = firstOrDefault(emptyText, "none");
+  (firstNum, firstWord)
+}

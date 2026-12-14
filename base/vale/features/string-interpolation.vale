@@ -1,0 +1,11 @@
+import stdlib.*;
+
+func formatStatus(name str, unread_count int) str {
+  return "Hello, {name} ({unread_count} unread)";
+}
+
+exported func main() {
+  status = formatStatus("Ada", 3);
+  vassert(status == "Hello, Ada (3 unread)", "unexpected status string");
+  println(status);
+}

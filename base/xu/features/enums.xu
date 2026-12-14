@@ -1,0 +1,31 @@
+@main
+
+enum TrafficLight {
+    Red,
+    Yellow,
+    Green,
+}
+
+fn next_light(light TrafficLight) TrafficLight {
+    match light {
+        TrafficLight.Red => << TrafficLight.Green,
+        TrafficLight.Green => << TrafficLight.Yellow,
+        TrafficLight.Yellow => << TrafficLight.Red,
+    }
+}
+
+fn light_name(light TrafficLight) string {
+    match light {
+        TrafficLight.Red => << "Red",
+        TrafficLight.Yellow => << "Yellow",
+        TrafficLight.Green => << "Green",
+    }
+}
+
+fn main() int {
+    a := next_light(TrafficLight.Red)
+    b := next_light(a)
+    c := next_light(b)
+    println("${light_name(a)} ${light_name(b)} ${light_name(c)}")
+    << 0
+}

@@ -8,13 +8,13 @@ module BankAccount()
         self:-balance := init_balance;
     end proc;
 
-    export Deposit := proc(amount::numeric)
-        balance := balance + amount;
-        return balance;
+    export Deposit::static := proc(self::BankAccount, amount::numeric)
+        self:-balance := self:-balance + amount;
+        return self:-balance;
     end proc;
 end module:
 
 alice := Object(BankAccount, "Alice", 100):
 bob := Object(BankAccount, "Bob", 20):
-print(alice:-Deposit(50)); # 150
+print(Deposit(alice, 50)); # 150
 print(bob:-balance);       # 20

@@ -1,0 +1,9 @@
+const isReady: bool = true
+const hasError: bool = false
+
+const canProceed: bool = isReady && !hasError
+const blocked: bool = !isReady || hasError
+const compare: bool = false || (3 > 5)
+// const invalid: bool = 1 // Compile error: int is not assignable to bool.
+
+console.log(canProceed, blocked, compare)

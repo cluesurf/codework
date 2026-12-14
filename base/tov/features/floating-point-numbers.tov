@@ -1,0 +1,10 @@
+export function circleArea(radius: f64): f64 {
+  return 3.141592653589793 * radius * radius
+}
+
+const posInfinity: f64 = 1.0 / 0.0
+const notANumber: f64 = 0.0 / 0.0
+
+console.log(circleArea(2.5))
+console.log(posInfinity)
+console.log(Number.isNaN(notANumber))

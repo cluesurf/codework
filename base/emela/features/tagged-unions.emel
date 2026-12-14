@@ -1,0 +1,17 @@
+enum Shape {
+  Circle(radius: Float)
+  Rect(width: Float, height: Float)
+}
+
+fn area(shape: Shape) -> Float {
+  shape match {
+    Circle(radius:)       -> 3.141592653589793 * radius * radius
+    Rect(width:, height:) -> width * height
+  }
+}
+
+@test
+fn tagged_union_dispatch() {
+  assert Float.abs(area(Circle(radius: 2.0)) - 12.56637) < 0.0001
+  assert area(Rect(width: 3.0, height: 4.0)) == 12.0
+}

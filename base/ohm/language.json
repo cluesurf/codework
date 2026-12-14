@@ -1,0 +1,28 @@
+{
+  "slug": "ohm",
+  "name": "Ohm",
+  "category": "standard",
+  "domainPack": "pack-grammar-logic",
+  "tags": [
+    "declarative",
+    "grammar",
+    "peg",
+    "packrat",
+    "garbage_collected",
+    "jit",
+    "external_dependencies"
+  ],
+  "entry": "test.ohm",
+  "codeEntry": "code.ohm",
+  "testEntry": "test.ohm",
+  "versionCommand": [
+    "node",
+    "--version"
+  ],
+  "runCommand": [
+    "node",
+    "-e",
+    "require('ohm-js').grammar(require('fs').readFileSync(process.argv[1],'utf8'))",
+    "{code}"
+  ]
+}

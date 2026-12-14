@@ -1,0 +1,23 @@
+#include <stdbool.h>
+#include <stdio.h>
+
+static int probe_count = 0;
+
+bool safe_divides(int divisor, int dividend)
+{
+    return divisor != 0 && (dividend % divisor == 0);
+}
+
+bool probe_side_effect(void)
+{
+    probe_count += 1;
+    return true;
+}
+
+int main(void)
+{
+    bool divisible = safe_divides(0, 10);
+    bool skipped = true || probe_side_effect();
+    printf("divisible=%d skipped=%d probes=%d\n", divisible, skipped, probe_count);
+    return 0;
+}

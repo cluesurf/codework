@@ -1,0 +1,11 @@
+scheme POSTCONDITIONS =
+  class
+    value
+      abs_val : Int -> Int
+      abs_val(x) as result
+        post result >= 0 /\ (result = x \/ result = -x)
+
+    axiom
+      [neg_branch] abs_val(-7) = 7,
+      [pos_branch] abs_val(4) = 4
+  end

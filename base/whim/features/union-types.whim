@@ -1,0 +1,9 @@
+function format_id(int|string $id): string {
+  if ($id is int) {
+    return '#' . $id;
+  }
+  return '@' . $id;
+}
+
+assert!(format_id(42) == '#42');
+assert!(format_id('ada') == '@ada');

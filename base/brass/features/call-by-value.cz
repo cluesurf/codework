@@ -1,0 +1,10 @@
+fun add_ten_locally(amount: mut(int64)) -> int64 {
+    amount = amount + 10
+    return amount
+}
+
+fun main() {
+    const price: int64 = 50
+    const updated = add_ten_locally(price)
+    println("returned={updated} price={price}")
+}

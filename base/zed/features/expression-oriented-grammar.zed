@@ -1,0 +1,6 @@
+parity(n: int) -> Utf8String {
+  label = if n mod 2 == 0 then "even" else "odd";
+  label
+}
+
+main() -> (Utf8String, Utf8String) = (parity(4), parity(7));

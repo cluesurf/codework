@@ -1,0 +1,8 @@
+// Run `whim lsp` for live hover types, diagnostics, and go-to-definition.
+// Hover on `greet` reports: function greet(string $name): string
+function greet(string $name): string {
+  return 'Hello, ' . $name . '!';
+}
+
+$message = greet('Ada');
+assert!($message == 'Hello, Ada!');

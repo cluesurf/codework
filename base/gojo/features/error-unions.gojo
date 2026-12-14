@@ -1,0 +1,21 @@
+// Error unions pair a concrete success payload with an exact error enum.
+use std/strconv
+
+enum PortError {
+    InvalidPort
+    OutOfRange
+}
+
+fn parsePort(text: str) -> u16 ! PortError {
+    let n = strconv.parseInt(text) catch _ { return PortError.InvalidPort }
+    if n < 1 || n > 65535 {
+        return PortError.OutOfRange
+    }
+    return u16(n)
+}
+
+fn main() {
+    let ok = parsePort("8080") catch _ { 0 }
+    let bad = parsePort("0") catch _ { 0 }
+    println(ok, bad)
+}

@@ -1,0 +1,33 @@
+{
+  "slug": "cilk",
+  "name": "Cilk",
+  "category": "standard",
+  "tags": [
+    "parallel",
+    "systems",
+    "multithreaded",
+    "manual_memory",
+    "llvm",
+    "aot",
+    "native",
+    "c"
+  ],
+  "entry": "test.c",
+  "codeEntry": "code.c",
+  "testEntry": "test.c",
+  "versionCommand": [
+    "clang",
+    "--version"
+  ],
+  "buildCommand": [
+    "clang",
+    "-fopencilk",
+    "-O2",
+    "{source}",
+    "-o",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

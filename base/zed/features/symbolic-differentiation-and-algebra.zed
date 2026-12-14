@@ -1,0 +1,6 @@
+main() -> rat {
+  poly = ((x: rat) -> x^3 + 2r * x^2 - 5r * x + 1r)::zir;
+  deriv = simplify(derivative(poly));
+  df = compile(deriv);
+  df(2r)
+}

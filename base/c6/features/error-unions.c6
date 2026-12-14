@@ -1,0 +1,20 @@
+#include <stdint.h>
+#include <stdlib.h>
+
+enum PortError {
+    ERR_INVALID_PORT = 1,
+    ERR_OUT_OF_RANGE = 2
+};
+
+uint16_t!error parse_port(const char *text)
+{
+    char *end = NULL;
+    long value = strtol(text, &end, 10);
+    if (end == text || *end != '\0') {
+        return err(ERR_INVALID_PORT, "InvalidPort");
+    }
+    if (value < 1 || value > 65535) {
+        return err(ERR_OUT_OF_RANGE, "OutOfRange");
+    }
+    return (uint16_t)value;
+}

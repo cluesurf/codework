@@ -1,0 +1,15 @@
+// Hot arithmetic loops compile to native machine code on Brass's LLVM JIT.
+fun sum_step(n: int64) -> int64 {
+    let total: int64 = 0
+    let i: int64 = 1
+    while i <= n {
+        total += i
+        i += 1
+    }
+    return total
+}
+
+fun main() {
+    const total = sum_step(100000)
+    println("{total}")
+}

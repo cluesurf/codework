@@ -1,0 +1,5 @@
+PAIR = ("Ada", 1843)
+FIRST = PAIR[0]
+SECOND = PAIR[1]
+
+print(FIRST, SECOND)  # Ada 1843

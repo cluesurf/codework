@@ -1,0 +1,9 @@
+module tuples
+
+test "packs and accesses heterogeneous tuple elements by position" {
+    let pioneer: (String, Int) = ("Ada", 1843)
+    let first = pioneer.0
+    let second = pioneer.1
+    assert_eq(first, "Ada")
+    assert_eq(second, 1843)
+}

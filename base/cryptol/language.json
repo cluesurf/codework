@@ -1,0 +1,25 @@
+{
+  "slug": "cryptol",
+  "name": "Cryptol",
+  "category": "dsl",
+  "domainPack": "pack-formal",
+  "tags": [
+    "functional",
+    "formal_specification",
+    "smt",
+    "declarative",
+    "interpreted"
+  ],
+  "entry": "Test.cry",
+  "codeEntry": "Code.cry",
+  "testEntry": "Test.cry",
+  "versionCommand": [
+    "cryptol",
+    "--version"
+  ],
+  "runCommand": [
+    "cryptol",
+    "-b",
+    "{source}"
+  ]
+}

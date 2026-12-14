@@ -1,0 +1,13 @@
+module structured_concurrency
+
+fn scoped_sum() -> Int {
+    scope(|s| {
+        let left = s.spawn(|| 2 * 21)
+        let right = s.spawn(|| 1 + 1)
+        left.join() + right.join()
+    })
+}
+
+test "joins all child tasks before leaving the lexical scope" {
+    assert_eq(scoped_sum(), 44)
+}

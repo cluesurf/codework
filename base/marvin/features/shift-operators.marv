@@ -1,0 +1,9 @@
+fn main() {
+    left_shifted := i32(3) << 2
+    arith_right := i32(-16) >> 2
+    logical_right := u32(i32(-16)) >> 2
+    assert left_shifted == 12
+    assert arith_right == -4
+    assert logical_right == 1073741820
+    print(left_shifted, arith_right, logical_right)
+}

@@ -1,0 +1,15 @@
+pub fn safe_divides(divisor: i64, dividend: i64) -> bool !{} {
+    return divisor != 0 && (dividend % divisor == 0);
+}
+
+fn probe_side_effect(probe_count: &mut i64) -> bool !{} {
+    *probe_count += 1;
+    return true;
+}
+
+fn main() !{ IO } {
+    var probe_count: i64 = 0;
+    val divisible = safe_divides(0, 10);
+    val shorted = true || probe_side_effect(&mut probe_count);
+    println(f"divisible={divisible} shorted={shorted} probes={probe_count}");
+}

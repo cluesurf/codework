@@ -1,0 +1,12 @@
+main() -> (int, int, int) {
+  base = 10;
+  next = base + 5;
+  // Zed forbids arbitrary mutable places; iterative state advances across loop generations.
+  count = loop i {
+    initial acc = 0;
+    while i < 2;
+    acc' = acc + 1;
+    acc'
+  };
+  (base, next, count)
+}

@@ -1,0 +1,17 @@
+pub fn parse_port(text: str) -> Result<i64, String> !{} {
+    val parsed = text.parse_i64();
+    if parsed.is_err() {
+        return Result::Err(String::from("invalid port"));
+    }
+    val port = parsed.unwrap();
+    if port < 1 || port > 65535 {
+        return Result::Err(String::from("out of range"));
+    }
+    return Result::Ok(port);
+}
+
+fn main() !{ IO } {
+    println(f"valid={parse_port("8080").unwrap()}");
+    println(f"zero={parse_port("0").unwrap_err()}");
+    println(f"text={parse_port("abc").unwrap_err()}");
+}

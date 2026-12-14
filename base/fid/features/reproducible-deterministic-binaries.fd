@@ -1,0 +1,6 @@
+// Emit bit-for-bit identical binaries across directories and timestamps:
+//   fid emit --deterministic reproducible-deterministic-binaries.fd -o build_dir_1/hello
+//   fid emit --deterministic reproducible-deterministic-binaries.fd -o build_dir_2/hello
+fn main() !{ IO } {
+    println("Hello, Ada!");
+}

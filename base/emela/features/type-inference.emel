@@ -1,0 +1,10 @@
+fn sum_doubled() -> Int {
+  numbers = [1, 2, 3]
+  doubled = List.map(numbers, |n| n * 2)
+  List.fold(doubled, from: 0, f: |acc, n| acc + n)
+}
+
+@test
+fn inferred_pipeline_sum() {
+  assert sum_doubled() == 12
+}

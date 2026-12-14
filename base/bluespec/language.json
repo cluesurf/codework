@@ -1,0 +1,35 @@
+{
+  "slug": "bluespec",
+  "name": "Bluespec",
+  "category": "dsl",
+  "tags": [
+    "hardware_description",
+    "functional",
+    "declarative",
+    "transpiler",
+    "static_typing"
+  ],
+  "entry": "Test.bsv",
+  "codeEntry": "Code.bsv",
+  "testEntry": "Test.bsv",
+  "versionCommand": [
+    "bsc",
+    "-v"
+  ],
+  "buildCommand": [
+    "bsc",
+    "-sim",
+    "-g",
+    "mkTest",
+    "-u",
+    "{source}"
+  ],
+  "runCommand": [
+    "bsc",
+    "-sim",
+    "-e",
+    "mkTest",
+    "-o",
+    "{artifact}"
+  ]
+}

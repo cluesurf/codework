@@ -1,0 +1,18 @@
+use std.env.Env
+
+fn bump_slot[F](counts: mut List[Int], get_index: F) -> Unit
+  where F: Callable[(), Int] {
+  // Evaluates get_index() once and adds 5 in place to that element.
+  counts[get_index()] += 5
+}
+
+fn main(env: Env) -> Unit {
+  var counts = [10, 20]
+  var call_counter = 0
+  let get_index = || {
+    call_counter += 1
+    1
+  }
+  bump_slot(mut counts, get_index)
+  env.console.print("counts={counts}, calls={call_counter}")  // [10, 25], 1
+}

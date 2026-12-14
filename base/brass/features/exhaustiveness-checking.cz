@@ -1,0 +1,18 @@
+type TrafficLight =
+    | Red
+    | Yellow
+    | Green
+
+fun next_light(light: TrafficLight) -> TrafficLight {
+    // Omitting any TrafficLight variant causes a compile-time exhaustiveness error.
+    return match light {
+        TrafficLight.Red => TrafficLight.Green,
+        TrafficLight.Green => TrafficLight.Yellow,
+        TrafficLight.Yellow => TrafficLight.Red,
+    }
+}
+
+fun main() {
+    const next_state = next_light(TrafficLight.Red)
+    println("{next_state}")
+}

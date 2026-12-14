@@ -1,0 +1,17 @@
+import stdlib.*;
+import stdlib.collections.list.*;
+import csv;
+import tsv;
+
+// Modules `csv` and `tsv` each export `format(&List<str>) str` under distinct paths.
+exported func main() {
+  items = List<str>();
+  items.add("a");
+  items.add("b");
+
+  csv_row = csv.format(&items);
+  tsv_row = tsv.format(&items);
+  vassert(csv_row == "a,b", "expected comma-separated row");
+  vassert(tsv_row == "a\tb", "expected tab-separated row");
+  println(csv_row + " | " + tsv_row);
+}

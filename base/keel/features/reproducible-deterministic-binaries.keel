@@ -1,0 +1,9 @@
+module reproducible_deterministic_binaries
+
+// Compile twice from separate directories and verify bit-identical SHA-256 digests:
+//   keel build --release hello.keel -o build_dir_1/hello
+//   keel build --release hello.keel -o build_dir_2/hello
+//   shasum -a 256 build_dir_1/hello build_dir_2/hello
+fn main() {
+    println("Hello, Ada!")
+}

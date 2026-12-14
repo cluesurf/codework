@@ -1,0 +1,12 @@
+type Point2D = (Float, Float)
+
+fn manhattan(point: Point2D) -> Float {
+  (x, y) = point
+  Float.abs(x) + Float.abs(y)
+}
+
+@test
+fn alias_interchangeable_with_tuple() {
+  raw_pair = (3.0, 4.0)
+  assert manhattan(raw_pair) == 7.0
+}

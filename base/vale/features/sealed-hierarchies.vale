@@ -1,0 +1,25 @@
+import stdlib.*;
+
+// External modules cannot implement a sealed interface.
+sealed interface Payment {}
+
+struct Cash { amount int; }
+impl Payment for Cash;
+
+struct Card { amount int; last_four str; }
+impl Payment for Card;
+
+func fee(payment &Payment) int {
+  if (payment is Cash) {
+    return 0;
+  }
+  card = payment as &Card;
+  return (card.amount * 3) / 100;
+}
+
+exported func main() {
+  cash = Cash(100);
+  card = Card(100, "4242");
+  vassert(fee(&cash) == 0 and fee(&card) == 3, "payment fee mismatch");
+  println("{fee(&cash)} {fee(&card)}");
+}

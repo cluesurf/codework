@@ -1,0 +1,15 @@
+#include <stdint.h>
+#include <stdio.h>
+
+uint32_t code_point(uint32_t ch)
+{
+    return ch;
+}
+
+int main(void)
+{
+    char letter = 'A';
+    uint32_t omega = U'Ω';
+    printf("%u %u\n", code_point((uint32_t)letter), code_point(omega));
+    return 0;
+}

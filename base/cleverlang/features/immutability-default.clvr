@@ -1,0 +1,9 @@
+export fun immutabilityDemo(): (I64, I64, I64) {
+  val base = 10i64
+  val next = base + 5i64
+  // base = 20i64 // Compile-time error: val bindings are immutable by default.
+  var count = 0i64
+  count = count + 1i64
+  count = count + 1i64
+  (base, next, count)
+}

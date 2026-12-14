@@ -1,0 +1,30 @@
+{
+  "slug": "powerbuilder",
+  "name": "PowerBuilder",
+  "category": "standard",
+  "tags": [
+    "object_oriented",
+    "event_driven",
+    "garbage_collected",
+    "bytecode",
+    "standard_library"
+  ],
+  "entry": "test.sra",
+  "codeEntry": "code.sru",
+  "testEntry": "test.sra",
+  "versionCommand": [
+    "pbc220",
+    "/v"
+  ],
+  "buildCommand": [
+    "pbc220",
+    "/d",
+    "{benchmarkDirectory}",
+    "/o",
+    "{artifact}",
+    "{source}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

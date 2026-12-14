@@ -1,0 +1,24 @@
+import stdlib.*;
+
+sealed interface Shape {}
+
+struct Circle { radius float; }
+impl Shape for Circle;
+
+struct Rect { width float; height float; }
+impl Shape for Rect;
+
+func area(shape &Shape) float {
+  return match (shape) {
+    Circle(r) => 3.14159 * r * r,
+    Rect(w, h) => w * h,
+  };
+}
+
+exported func main() {
+  rect = Rect(3.0, 4.0);
+  circle = Circle(2.0);
+  vassert(area(&rect) == 12.0, "expected 12.0");
+  vassert(area(&circle) > 12.56 and area(&circle) < 12.57, "expected ~12.566");
+  println("{area(&rect)} {area(&circle)}");
+}

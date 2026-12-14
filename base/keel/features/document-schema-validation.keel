@@ -1,0 +1,17 @@
+module document_schema_validation
+
+schema Invoice {
+    id: String @min_len(1)
+    items: List[Int] @non_empty
+}
+
+fn validate_invoice(raw_json: String) -> Invoice ! Err {
+    Invoice.from_json(raw_json)
+}
+
+test "validates conforming invoice documents and rejects missing fields" {
+    let valid = validate_invoice("{\"id\":\"INV-1\",\"items\":[10,25]}")
+    assert(valid.is_ok())
+    let missing_id = validate_invoice("{\"items\":[10]}")
+    assert(missing_id.is_err())
+}

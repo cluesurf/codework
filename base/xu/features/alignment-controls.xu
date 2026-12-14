@@ -1,0 +1,14 @@
+@main
+
+@repr("C", align: 64)
+struct CacheLineCounter {
+    count i64
+}
+
+fn main() int {
+    counter := CacheLineCounter{count: 0}
+    alignment := alignof(CacheLineCounter)
+    address := u64(&counter as *raw CacheLineCounter)
+    println("align=${alignment} mod64=${address % 64}")
+    << 0
+}

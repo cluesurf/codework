@@ -1,0 +1,13 @@
+# Compile unchanged module_a once to a declaration + object artifact:
+# iyi build --emit-iyimod module_a.iyimod src/module_a.iyi
+# Editing module_b body rebuilds only module_b against module_a.iyimod:
+# iyi build --use-iyimod module_a.iyimod -o app src/module_b.iyi
+module module_b
+
+import module_a::{base_offset}
+
+pub def compute(delta : Int32) : Int32
+  base_offset + delta
+end
+
+puts compute(5)

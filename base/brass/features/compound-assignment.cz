@@ -1,0 +1,15 @@
+fun bump_slot(counts: ref(mut(List[int64])), get_index: fun() -> int64) {
+    counts[get_index()] += 5
+}
+
+fun main() {
+    let counts: List[int64] = [10, 20]
+    let call_counter: int64 = 0
+    bump_slot(counts, fun() -> int64 {
+        call_counter += 1
+        return 1
+    })
+    const first = counts[0]
+    const second = counts[1]
+    println("{first} {second} calls={call_counter}")
+}

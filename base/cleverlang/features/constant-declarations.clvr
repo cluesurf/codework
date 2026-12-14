@@ -1,0 +1,7 @@
+const MAX_RETRIES: U64 = 3u64
+
+export fun totalAttempts(extra: U64): U64 = MAX_RETRIES + extra
+
+law total_attempts_example():
+  totalAttempts(2u64) == 5u64
+  proof by simp

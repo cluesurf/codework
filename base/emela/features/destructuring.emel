@@ -1,0 +1,13 @@
+type Point(x: Int, y: Int)
+
+fn unpack_values() -> (Int, Int, String, Int) {
+  point = Point(x: 3, y: 4)
+  Point(x:, y:) = point
+  (name, score) = ("Ada", 42)
+  (x, y, name, score)
+}
+
+@test
+fn destructuring_record_and_pair() {
+  assert unpack_values() == (3, 4, "Ada", 42)
+}

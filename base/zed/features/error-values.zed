@@ -1,0 +1,9 @@
+evalFormula(divisor: int) -> int | #divByZero {
+  quotient = 10 div divisor;
+  match quotient {
+    #divByZero -> #divByZero,
+    v -> v + 5,
+  }
+}
+
+main() -> (int | #divByZero, int | #divByZero) = (evalFormula(5), evalFormula(0));

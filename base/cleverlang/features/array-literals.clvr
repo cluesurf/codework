@@ -1,0 +1,9 @@
+export fun inspectPrimes(): (U64, I64, I64) {
+  val primes: Array<I64, 5> = [2i64, 3i64, 5i64, 7i64, 11i64]
+  (primes.len(), primes[0u64], primes[primes.len() - 1u64])
+}
+
+export fun main(io: Io): Unit {
+  val info = inspectPrimes()
+  io.println("(${info.0}, ${info.1}, ${info.2})")
+}

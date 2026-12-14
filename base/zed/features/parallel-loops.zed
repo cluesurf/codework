@@ -1,0 +1,6 @@
+// Every `for` comprehension in Zed is iteration-independent and auto-parallelized across cores.
+parallelSquare(xs: [int]) -> [int] = for x in xs {
+  x * x
+};
+
+main() -> ([int], [int]) = (parallelSquare([1, 2, 3, 4, 5, 6]), parallelSquare([]));

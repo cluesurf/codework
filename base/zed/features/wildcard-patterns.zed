@@ -1,0 +1,9 @@
+middle(triple: (A, B, C)) -> B = match triple {
+  (_, y, _) -> y,
+};
+
+main() -> (int, Utf8String) {
+  num = middle((1, 42, 9));
+  word = middle(("a", "b", "c"));
+  (num, word)
+}

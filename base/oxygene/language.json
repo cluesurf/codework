@@ -1,0 +1,29 @@
+{
+  "slug": "oxygene",
+  "name": "Oxygene",
+  "category": "standard",
+  "tags": [
+    "object_oriented",
+    "design_by_contract",
+    "garbage_collected",
+    "llvm",
+    "jvm",
+    "wasm",
+    "aot",
+    "standard_library"
+  ],
+  "entry": "Program.oxygene",
+  "codeEntry": "Code.oxygene",
+  "testEntry": "Program.oxygene",
+  "versionCommand": [
+    "ebuild",
+    "--version"
+  ],
+  "buildCommand": [
+    "ebuild",
+    "{source}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

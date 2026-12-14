@@ -1,0 +1,9 @@
+fn main() !{ IO } {
+    val mask_a: u8 = 0b1100;
+    val mask_b: u8 = 0b1010;
+    val both = mask_a & mask_b;
+    val either = mask_a | mask_b;
+    val exclusive = mask_a ^ mask_b;
+    val inverted = (~mask_a) & 0b1111;
+    println(f"and={both} or={either} xor={exclusive} not4={inverted}");
+}

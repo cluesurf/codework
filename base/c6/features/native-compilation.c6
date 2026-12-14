@@ -1,0 +1,10 @@
+// Compile directly into a standalone native x86-64 executable:
+//   c6c native-compilation.c6 -o hello
+//   ./hello
+#include <stdio.h>
+
+int main(void)
+{
+    puts("Hello, Ada!");
+    return 0;
+}

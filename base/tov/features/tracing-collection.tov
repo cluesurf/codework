@@ -1,0 +1,18 @@
+type Node = {
+  value: string
+  next: Node | null
+}
+
+const head: Node = {
+  value: "head",
+  next: { value: "middle", next: { value: "tail", next: null } },
+}
+
+function createOrphanCycle(): void {
+  const orphanA: Node = { value: "a", next: null }
+  const orphanB: Node = { value: "b", next: orphanA }
+  orphanA.next = orphanB
+}
+
+createOrphanCycle()
+console.log(head.next?.next?.value)

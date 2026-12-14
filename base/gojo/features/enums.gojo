@@ -1,0 +1,19 @@
+// Enums restrict values to a closed set of named alternatives.
+enum TrafficLight {
+    Red
+    Yellow
+    Green
+}
+
+fn nextLight(light: TrafficLight) -> TrafficLight {
+    return match light {
+        .Red => .Green
+        .Green => .Yellow
+        .Yellow => .Red
+    }
+}
+
+fn main() {
+    let next = nextLight(TrafficLight.Red)
+    println(next == TrafficLight.Green)
+}

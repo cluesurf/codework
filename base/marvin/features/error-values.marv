@@ -1,0 +1,22 @@
+fn divide_checked(numerator: i64, divisor: i64) -> (i64, str) {
+    if divisor == 0 {
+        return (0, "#DIV/0!")
+    }
+    (numerator / divisor, "")
+}
+
+fn compute_formula(divisor: i64) -> (i64, str) {
+    quotient, err := divide_checked(10, divisor)
+    if err != "" {
+        return (0, err)
+    }
+    (quotient + 5, "")
+}
+
+fn main() {
+    value, err := compute_formula(5)
+    assert value == 7 && err == ""
+    _, div_err := compute_formula(0)
+    assert div_err == "#DIV/0!"
+    print(value, div_err)
+}

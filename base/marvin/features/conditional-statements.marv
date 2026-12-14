@@ -1,0 +1,18 @@
+fn record_sign(n: i64, log: *Vec[str]) {
+    if n > 0 {
+        log.push("pos")
+    } else if n == 0 {
+        log.push("zero")
+    } else {
+        log.push("neg")
+    }
+}
+
+fn main() {
+    log := vec[str]()
+    record_sign(4, &log)
+    record_sign(0, &log)
+    record_sign(-9, &log)
+    assert log[0] == "pos" && log[1] == "zero" && log[2] == "neg"
+    print(log[..])
+}

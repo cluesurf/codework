@@ -1,0 +1,20 @@
+// Marvin anonymous functions are non-capturing code pointers; state travels via explicit data.
+struct Adder {
+    step: i64,
+    apply: fn(i64, i64) -> i64,
+}
+
+fn make_adder(step: i64) -> Adder {
+    Adder{
+        step: step,
+        apply: fn(delta: i64, value: i64) -> i64 { value + delta },
+    }
+}
+
+fn main() {
+    add_five := make_adder(5)
+    add_ten := make_adder(10)
+    assert add_five.apply(add_five.step, 7) == 12
+    assert add_ten.apply(add_ten.step, 3) == 13
+    print(add_five.apply(add_five.step, 7), add_ten.apply(add_ten.step, 3))
+}

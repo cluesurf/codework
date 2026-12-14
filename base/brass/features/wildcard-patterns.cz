@@ -1,0 +1,11 @@
+fun middle(triple) {
+    return match triple {
+        [_, y, _] => y,
+    }
+}
+
+fun main() {
+    const mid_num = middle([1, 42, 9])
+    const mid_str = middle(["a", "b", "c"])
+    println("{mid_num} {mid_str}")
+}

@@ -1,0 +1,25 @@
+module error_propagation
+
+fn parse_port(raw: String) -> Int ! String {
+    if let Some(port) = raw.to_int() {
+        return ok(port)
+    }
+    err("invalid port")
+}
+
+fn check_privileged(port: Int) -> Int ! String {
+    if port < 1024 {
+        return err("privileged port")
+    }
+    ok(port)
+}
+
+fn open_port(raw: String) -> Int ! String {
+    let port = parse_port(raw)?
+    check_privileged(port)
+}
+
+test "propagates typed errors statically through signatures" {
+    assert_eq(open_port("8080").unwrap(), 8080)
+    assert(open_port("80").is_err())
+}

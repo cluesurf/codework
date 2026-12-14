@@ -1,0 +1,14 @@
+#include <stdio.h>
+
+int apply_twice(closure int(int) fn, int value)
+{
+    return fn(fn(value));
+}
+
+int main(void)
+{
+    int first = apply_twice(int(int x) { return x + 3; }, 4);
+    int second = apply_twice(int(int x) { return x * 2; }, 3);
+    printf("%d %d\n", first, second);
+    return 0;
+}

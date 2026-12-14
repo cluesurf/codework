@@ -1,0 +1,9 @@
+fn add(a: Int, b: Int) -> Int {
+  a + b
+}
+
+# Run with `emela test` (zero external test framework required).
+@test
+fn adds_integers() {
+  assert add(2, 3) == 5
+}

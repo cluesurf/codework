@@ -1,0 +1,33 @@
+{
+  "slug": "oz",
+  "name": "Oz",
+  "category": "standard",
+  "tags": [
+    "functional",
+    "logic",
+    "constraint",
+    "concurrent",
+    "dataflow",
+    "garbage_collected",
+    "bytecode_vm",
+    "standard_library"
+  ],
+  "entry": "test.oz",
+  "codeEntry": "code.oz",
+  "testEntry": "test.oz",
+  "versionCommand": [
+    "ozc",
+    "--version"
+  ],
+  "buildCommand": [
+    "ozc",
+    "-x",
+    "{source}",
+    "-o",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "ozengine",
+    "{artifact}"
+  ]
+}

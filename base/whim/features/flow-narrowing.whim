@@ -1,0 +1,9 @@
+function measure(string|int $value): int {
+  if ($value is string) {
+    return length!($value);
+  }
+  return $value;
+}
+
+assert!(measure('ada') == 3);
+assert!(measure(42) == 42);

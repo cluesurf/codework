@@ -1,0 +1,23 @@
+cap FileReader {
+    fn read_lines(&self) -> Vec<String> !{};
+}
+
+pub fn count_lines(reader: &FileReader) -> i64 !{} {
+    // Only the passed FileReader capability exists; opening /etc/passwd is impossible.
+    return reader.read_lines().len();
+}
+
+struct ScopedFile {
+    lines: Vec<String>,
+}
+
+impl FileReader for ScopedFile {
+    fn read_lines(&self) -> Vec<String> !{} {
+        return self.lines;
+    }
+}
+
+fn main() !{ IO } {
+    val reader = ScopedFile { lines: [String::from("a"), String::from("b")] };
+    println(f"{count_lines(&reader)}");
+}

@@ -1,0 +1,25 @@
+{
+  "slug": "nextflow",
+  "name": "Nextflow",
+  "category": "dsl",
+  "domainPack": "pack-infra-config",
+  "tags": [
+    "workflow",
+    "dataflow",
+    "bioinformatics",
+    "jvm",
+    "garbage_collected"
+  ],
+  "entry": "main.nf",
+  "codeEntry": "main.nf",
+  "testEntry": "main.nf",
+  "versionCommand": [
+    "nextflow",
+    "-version"
+  ],
+  "runCommand": [
+    "nextflow",
+    "run",
+    "{source}"
+  ]
+}

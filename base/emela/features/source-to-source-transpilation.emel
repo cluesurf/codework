@@ -1,0 +1,12 @@
+# Transpile typed Emela source into readable JavaScript (Node 22+ / Bun):
+# emela build --target js
+# node target/emela/js/main.mjs
+
+pub fn greet(name: String) -> String {
+  "Hello, #{name}!"
+}
+
+@test
+fn transpiled_greeting() {
+  assert greet("Ada") == "Hello, Ada!"
+}

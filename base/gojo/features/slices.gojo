@@ -1,0 +1,14 @@
+// Slices borrow a contiguous sub-range without copying the backing array.
+fn sumSlice(values: []int) -> int {
+    var total = 0
+    for n in values {
+        total += n
+    }
+    return total
+}
+
+fn main() {
+    let items = [10, 20, 30, 40, 50]
+    let middle = items[1..4]
+    println(sumSlice(middle))
+}

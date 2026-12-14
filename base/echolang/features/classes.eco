@@ -1,0 +1,22 @@
+class BankAccount
+{
+    public string $owner;
+    public int32 $balance;
+
+    public function __construct(string $owner, int32 $balance)
+    {
+        $this->owner = $owner;
+        $this->balance = $balance;
+    }
+
+    public function deposit(int32 $amount) : int32
+    {
+        $this->balance += $amount;
+        return $this->balance;
+    }
+}
+
+BankAccount $alice = BankAccount("Alice", 100);
+BankAccount $bob = BankAccount("Bob", 20);
+int32 $updated = $alice->deposit(50);
+echo "alice={$updated} bob={$bob->balance}";

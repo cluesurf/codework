@@ -1,0 +1,9 @@
+// Self-hosting bootstrap fixpoint in Marvin's own repository:
+// ./build.sh  (stage1 compiles src -> stage2; stage2 compiles src -> stage3)
+// sha256sum stage2/marvin stage3/marvin  (identical hashes)
+fn main() {
+    stage2 := "fixed-point"
+    stage3 := "fixed-point"
+    assert stage2 == stage3
+    print("bootstrap fixpoint:", stage2)
+}

@@ -1,0 +1,13 @@
+use std.env.Env
+
+fn main(env: Env) -> Unit {
+  let is_ready: Bool = true
+  let has_error: Bool = false
+
+  // `&&`, `||`, and `!` accept strictly `Bool` (integers like `1` fail to compile).
+  let can_proceed = is_ready && !has_error
+  let is_blocked = !is_ready || has_error
+  let cmp_false = has_error || (3 > 5)
+
+  env.console.print("{can_proceed} {is_blocked} {cmp_false}")  // true false false
+}

@@ -1,0 +1,10 @@
+module value_demo
+
+pub def add_ten_locally(amount : Int32) : Int32
+  amount = amount + 10
+  amount
+end
+
+price = 50
+result = add_ten_locally(price)
+puts "returned=#{result} caller_price=#{price}"

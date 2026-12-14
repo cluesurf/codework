@@ -1,0 +1,25 @@
+{
+  "slug": "pig-latin",
+  "name": "Pig Latin",
+  "category": "standard",
+  "tags": [
+    "query",
+    "dataflow",
+    "hadoop",
+    "jvm",
+    "batch"
+  ],
+  "entry": "test.pig",
+  "codeEntry": "code.pig",
+  "testEntry": "test.pig",
+  "versionCommand": [
+    "pig",
+    "-version"
+  ],
+  "runCommand": [
+    "pig",
+    "-x",
+    "local",
+    "{source}"
+  ]
+}

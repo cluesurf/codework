@@ -1,0 +1,17 @@
+type Labeled = {
+  label: string
+}
+
+export class Product {
+  constructor(
+    public label: string,
+    public price: int,
+  ) {}
+}
+
+export function printLabel(item: Labeled): string {
+  return `Label is ${item.label}`
+}
+
+const tea = new Product("Tea", 5)
+console.log(printLabel(tea))

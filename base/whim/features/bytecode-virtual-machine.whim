@@ -1,0 +1,7 @@
+// Whim compiles source into portable VM bytecode executed by its Rust VM.
+// Run with `whim run hello.whim` or inspect bytecode with `whim disasm hello.whim`.
+function hello(): void {
+  write_line!('Hello, Ada!');
+}
+
+hello();

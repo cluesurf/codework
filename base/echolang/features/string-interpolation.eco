@@ -1,0 +1,6 @@
+function format_status(string $name, int32 $unread_count) : string
+{
+    return "Hello, {$name} ({$unread_count} unread)";
+}
+
+echo format_status("Ada", 3);

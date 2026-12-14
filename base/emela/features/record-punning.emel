@@ -1,0 +1,14 @@
+type Endpoint(host: String, port: Int)
+
+fn round_trip_endpoint() -> (String, Int) {
+  host = "api.local"
+  port = 443
+  endpoint = Endpoint(host:, port:)
+  Endpoint(host:, port:) = endpoint
+  (host, port)
+}
+
+@test
+fn record_field_punning() {
+  assert round_trip_endpoint() == ("api.local", 443)
+}

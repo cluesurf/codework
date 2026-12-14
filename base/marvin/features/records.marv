@@ -1,0 +1,15 @@
+struct Book {
+    title: str,
+    pages: i64,
+}
+
+fn summarize_book(book: Book) -> str {
+    fmt(book.title, " (", book.pages, " pages)")
+}
+
+fn main() {
+    sicp := Book{title: "SICP", pages: 657}
+    summary := summarize_book(sicp)
+    assert summary == "SICP (657 pages)"
+    print(summary)
+}

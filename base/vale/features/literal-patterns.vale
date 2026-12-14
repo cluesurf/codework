@@ -1,0 +1,17 @@
+import stdlib.*;
+
+func httpLabel(code int) str {
+  return match (code) {
+    200 => "ok",
+    404 => "not_found",
+    500 => "server_error",
+    _ => "other",
+  };
+}
+
+exported func main() {
+  vassert(httpLabel(200) == "ok", "200 -> ok");
+  vassert(httpLabel(404) == "not_found", "404 -> not_found");
+  vassert(httpLabel(418) == "other", "418 -> other");
+  println(httpLabel(200) + " " + httpLabel(404) + " " + httpLabel(418));
+}

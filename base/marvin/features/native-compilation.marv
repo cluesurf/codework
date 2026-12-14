@@ -1,0 +1,6 @@
+// Compile directly to a standalone native x86-64 binary (no LLVM, libc, or external linker):
+// marvin build native-compilation.marv -o hello
+// ./hello
+fn main() {
+    print("Hello, Ada!")
+}

@@ -1,0 +1,12 @@
+struct Book {
+  title: String,
+  pages: U64,
+}
+
+export fun summarizeBook(book: &Book): String =
+  "${book.title} (${book.pages} pages)"
+
+export fun main(io: Io): Unit {
+  val book = Book("SICP", 657u64)
+  io.println(summarizeBook(&book))
+}

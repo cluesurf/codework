@@ -1,0 +1,17 @@
+fn safe_divide(numerator: Int, divisor: Int) -> Result[Int, String] {
+  if divisor == 0 {
+    Err("#DIV/0!")
+  } else {
+    Ok(numerator / divisor)
+  }
+}
+
+fn evaluate_formula(divisor: Int) -> Result[Int, String] {
+  safe_divide(10, divisor) |> Result.map(|quotient| quotient + 5)
+}
+
+@test
+fn error_value_flows_through_addition() {
+  assert evaluate_formula(5) == Ok(7)
+  assert evaluate_formula(0) == Err("#DIV/0!")
+}

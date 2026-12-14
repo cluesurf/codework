@@ -1,0 +1,16 @@
+import stdlib.*;
+
+struct Vec2 imm {
+  x int;
+  y int;
+}
+
+func +(a Vec2, b Vec2) Vec2 {
+  return Vec2(a.x + b.x, a.y + b.y);
+}
+
+exported func main() {
+  sum = Vec2(1, 2) + Vec2(3, 4);
+  vassert(sum.x == 4 and sum.y == 6, "expected Vec2(4, 6)");
+  println("({sum.x}, {sum.y})");
+}

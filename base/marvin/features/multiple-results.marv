@@ -1,0 +1,10 @@
+fn divmod(dividend: i64, divisor: i64) -> (i64, i64) {
+    (dividend / divisor, dividend % divisor)
+}
+
+fn main() {
+    quotient, remainder := divmod(17, 5)
+    assert quotient == 3
+    assert remainder == 2
+    print(quotient, remainder)
+}

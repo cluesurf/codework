@@ -1,0 +1,17 @@
+use std.env.Env
+
+fn run_demo() -> Int {
+  let base = 10
+  let add_base = |x: Int| x + base
+  let result = {
+    // Inner shadowing does not affect `add_base`'s lexical capture of `base = 10`.
+    let base = 100
+    let _ = base
+    add_base(5)
+  }
+  return result
+}
+
+fn main(env: Env) -> Unit {
+  env.console.print("{run_demo()}")  // 15
+}

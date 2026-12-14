@@ -1,0 +1,12 @@
+# Import only `min` and `max` from the `Stats` module; `abs` stays unbound.
+import Stats.{min, max}
+
+fn range_bounds(left: Int, right: Int) -> (Int, Int) {
+  (min(left, right), max(left, right))
+}
+
+@test
+fn only_selected_symbols_imported() {
+  assert range_bounds(3, 7) == (3, 7)
+  # Calling `abs(-3)` here is a compile-time unbound identifier error.
+}

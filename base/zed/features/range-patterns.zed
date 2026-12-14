@@ -1,0 +1,7 @@
+grade(score: int[0..=100]) -> Utf8String = match score {
+  (90..=100) -> "A",
+  (80..=89) -> "B",
+  (0..=79) -> "C",
+};
+
+main() -> (Utf8String, Utf8String, Utf8String) = (grade(95), grade(80), grade(65));

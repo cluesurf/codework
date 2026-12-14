@@ -1,0 +1,22 @@
+#include <stdio.h>
+
+struct Node {
+    const char *label;
+};
+
+int main(void)
+{
+    @Node strong_ref = new @Node { .label = "cache" };
+    weak @Node weak_ref = strong_ref;
+
+    @Node alive = weak_ref.upgrade();
+    if (alive != NULL) {
+        printf("alive=%s\n", alive->label);
+    }
+
+    drop alive;
+    drop strong_ref;
+    @Node expired = weak_ref.upgrade();
+    printf("expired=%d\n", expired == NULL);
+    return 0;
+}

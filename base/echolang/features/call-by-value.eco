@@ -1,0 +1,9 @@
+function add_ten_locally(int32 $amount) : int32
+{
+    $amount = $amount + 10;
+    return $amount;
+}
+
+int32 $price = 50;
+int32 $updated = add_ten_locally($price);
+echo "returned={$updated} caller_price={$price}";

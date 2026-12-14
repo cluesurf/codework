@@ -1,0 +1,22 @@
+function parse_port(string $text) : result<uint16, string>
+{
+    int64 $parsed = guard try_parse_int64($text) else {
+        return .error("invalid port");
+    };
+    if ($parsed < 1 || $parsed > 65535) {
+        return .error("out of range");
+    }
+    return .ok($parsed as uint16);
+}
+
+function format_port(string $raw) : string
+{
+    return match (parse_port($raw)) {
+        .ok($port) => "Ok({$port})",
+        .error($message) => "Err({$message})",
+    };
+}
+
+echo format_port("8080");
+echo format_port("0");
+echo format_port("abc");

@@ -1,0 +1,11 @@
+pub fn add_ten_locally(input: i64) -> i64 !{} {
+    var amount: i64 = input;
+    amount = amount + 10;
+    return amount;
+}
+
+fn main() !{ IO } {
+    val price: i64 = 50;
+    val updated = add_ten_locally(price);
+    println(f"returned={updated} price={price}");
+}

@@ -1,0 +1,29 @@
+{
+  "slug": "sather",
+  "name": "Sather",
+  "category": "standard",
+  "tags": [
+    "object_oriented",
+    "design_by_contract",
+    "garbage_collected",
+    "transpiler",
+    "c",
+    "self_hosting"
+  ],
+  "entry": "test.sa",
+  "codeEntry": "code.sa",
+  "testEntry": "test.sa",
+  "versionCommand": [
+    "sacomp",
+    "-version"
+  ],
+  "buildCommand": [
+    "sacomp",
+    "-o",
+    "{artifact}",
+    "{source}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

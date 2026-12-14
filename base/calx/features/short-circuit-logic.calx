@@ -1,0 +1,15 @@
+fn safe_divides(divisor: i32, dividend: i32) -> bool {
+    return divisor != 0 && (dividend % divisor == 0)
+}
+
+fn main() {
+    var probe_count = 0
+    let probe_side_effect = || -> bool {
+        probe_count += 1
+        return true
+    }
+
+    let divides = safe_divides(0, 10)
+    let skipped = true || probe_side_effect()
+    println("divides={divides} skipped={skipped} probes={probe_count}")
+}

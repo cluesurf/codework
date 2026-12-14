@@ -1,0 +1,17 @@
+import stdlib.*;
+
+struct Token {}
+
+// Concept-function bound requires `<` to be defined for type T.
+func largest<T>(first T, second T) T
+where func <(T, T)bool {
+  return if (first < second) { second } else { first };
+}
+
+exported func main() {
+  big_num = largest<int>(7, 12);
+  big_word = largest<str>("apple", "pear");
+  // largest<Token>(Token(), Token()) fails compilation because `<` is absent for Token.
+  vassert(big_num == 12 and big_word == "pear", "bounded generic mismatch");
+  println("{big_num} {big_word}");
+}

@@ -1,0 +1,19 @@
+// Nullable ?str values require explicit none handling before reading length.
+fn findNick(id: int) -> ?str {
+    if id == 1 {
+        return "ada"
+    }
+    return none
+}
+
+fn nickLength(id: int) -> int {
+    let nick = findNick(id)
+    if nick == none {
+        return 0
+    }
+    return nick.unwrap().len()
+}
+
+fn main() {
+    println(nickLength(1), nickLength(9))
+}

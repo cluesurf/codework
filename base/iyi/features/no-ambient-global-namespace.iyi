@@ -1,0 +1,28 @@
+module app_demo
+
+pub struct Platform
+  getter clock : Proc(String)
+  getter io : Proc(String, Nil)
+
+  def initialize(@clock : Proc(String), @io : Proc(String, Nil))
+  end
+end
+
+pub class App
+  pub class Greeter
+    def initialize(@platform : Platform)
+    end
+    pub def hello : String
+      "hello at #{@platform.clock.call}"
+    end
+  end
+
+  def initialize(@platform : Platform)
+  end
+  pub def greeter : Greeter
+    Greeter.new(@platform)
+  end
+end
+
+fake_platform = Platform.new(-> : String { "12:00" }, ->(msg : String) : Nil { puts msg })
+puts App.new(fake_platform).greeter.hello

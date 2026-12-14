@@ -1,0 +1,14 @@
+module channels
+
+fn channel_round_trip() -> Int {
+    let channel: Chan[Int] = Chan.bounded(1)
+    scope(|s| {
+        let _producer = s.spawn(|| channel.send(21))
+        let received = channel.recv()
+        received * 2
+    })
+}
+
+test "passes typed messages safely across a bounded channel" {
+    assert_eq(channel_round_trip(), 42)
+}

@@ -1,0 +1,14 @@
+// Echo uses the `$` sigil across scalar, array, and map variable bindings.
+function summarize_sigils() : int64
+{
+    int64 $count = 2;
+    array<int32> $scores = [10, 20];
+    map<string, int32> $meta = ['active' => 1];
+
+    if ($meta['active'] == 1) {
+        return $count + $scores->len();
+    }
+    return $count;
+}
+
+echo summarize_sigils();

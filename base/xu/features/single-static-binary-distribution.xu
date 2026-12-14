@@ -1,0 +1,8 @@
+// Build a fully static native executable with zero shared-library dependencies:
+// xu build --static hello.xu -o hello && ldd ./hello && ./hello
+@main
+
+fn main() int {
+    println("Hello, Ada!")
+    << 0
+}

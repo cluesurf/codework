@@ -1,0 +1,7 @@
+module string_literals
+
+test "interprets escape sequences inside quoted string literals" {
+    let greeting = "Hello, \"world\"\n"
+    assert_eq(greeting.len(), 15)
+    assert_eq(greeting[14], b'\n')
+}

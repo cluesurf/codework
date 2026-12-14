@@ -1,0 +1,6 @@
+// Compile to WebAssembly with:
+//   zedc build webassembly-target.zed --target wasm --standalone -o add.wasm
+@export("wasm", name: "add")
+add(a: i32, b: i32) -> i32 = a + b;
+
+main() -> i32 = add(20, 22);

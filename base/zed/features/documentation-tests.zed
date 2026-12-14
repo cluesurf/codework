@@ -1,0 +1,11 @@
+//! Verified by `zedc doc --test --dot-assign`.
+
+/// Doubles an integer value.
+///
+/// ## Examples
+/// ```zed
+/// main() -> bool = double(4) == 8;
+/// ```
+double(n: int) -> int = n * 2;
+
+main() -> int = double(4);

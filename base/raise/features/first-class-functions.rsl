@@ -1,0 +1,18 @@
+scheme FIRST_CLASS_FUNCTIONS =
+  class
+    value
+      add_one : Int -> Int
+      add_one(x) is x + 1,
+
+      square : Int -> Int
+      square(x) is x * x,
+
+      apply_all : (Int -> Int)* >< Int -> Int
+      apply_all(ops, acc) is
+        if ops = <. .> then acc
+        else apply_all(tl ops, (hd ops)(acc))
+        end
+
+    test_case
+      [pipeline_three] apply_all(<. add_one, square .>, 3) = 16
+  end

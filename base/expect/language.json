@@ -1,0 +1,24 @@
+{
+  "slug": "expect",
+  "name": "Expect",
+  "category": "specialized",
+  "tags": [
+    "single_threaded",
+    "interpreted",
+    "reference_counted",
+    "automation",
+    "tcl"
+  ],
+  "entry": "test.exp",
+  "codeEntry": "code.exp",
+  "testEntry": "test.exp",
+  "versionCommand": [
+    "expect",
+    "-v"
+  ],
+  "runCommand": [
+    "expect",
+    "-f",
+    "{source}"
+  ]
+}

@@ -1,0 +1,14 @@
+import stdlib.*;
+
+func updateScore() int {
+  score = 10;
+  set score = score + 15;
+  set score = 40;
+  return score;
+}
+
+exported func main() {
+  final_score = updateScore();
+  vassert(final_score == 40, "expected final score 40");
+  println(final_score);
+}

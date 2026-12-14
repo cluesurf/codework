@@ -1,0 +1,8 @@
+// Compile OS-free bare-metal object code with zero libc or heap linkage:
+// xu build --target freestanding --no-std mmio.xu -o mmio.o
+@no_std
+
+@export("add_mmio")
+pub fn add_mmio(first u32, second u32) u32 {
+    << first + second
+}

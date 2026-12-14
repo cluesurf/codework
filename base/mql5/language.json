@@ -1,0 +1,27 @@
+{
+  "slug": "mql5",
+  "name": "MQL5",
+  "category": "dsl",
+  "tags": [
+    "dsl",
+    "object_oriented",
+    "event_driven",
+    "manual_memory",
+    "bytecode_vm"
+  ],
+  "entry": "test.mq5",
+  "codeEntry": "code.mqh",
+  "testEntry": "test.mq5",
+  "versionCommand": [
+    "metaeditor64",
+    "/version"
+  ],
+  "buildCommand": [
+    "metaeditor64",
+    "/compile:{source}"
+  ],
+  "runCommand": [
+    "terminal64",
+    "{artifact}"
+  ]
+}

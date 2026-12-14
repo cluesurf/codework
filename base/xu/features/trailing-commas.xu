@@ -1,0 +1,22 @@
+@main
+
+fn join_two(
+    first string,
+    second string,
+) string {
+    << "${first}-${second}"
+}
+
+fn main() int {
+    colors := [
+        "red",
+        "green",
+        "blue",
+    ]
+    pair := join_two(
+        colors[0],
+        colors[2],
+    )
+    println("${colors.len} ${pair}")
+    << 0
+}

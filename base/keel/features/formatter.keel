@@ -1,0 +1,14 @@
+module formatter
+
+// Run `keel fmt formatter.keel` to normalize spacing and indentation deterministically.
+pub fn greet(name: String) -> String {
+    if name.is_empty() {
+        "Hello, world!"
+    } else {
+        "Hello, {name}!"
+    }
+}
+
+test "formats greet cleanly into canonical Keel style" {
+    assert_eq(greet("Ada"), "Hello, Ada!")
+}

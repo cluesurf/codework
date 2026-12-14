@@ -1,0 +1,21 @@
+// Functions behave as ordinary values stored in slices and applied in sequence.
+fn addOne(n: int) -> int {
+    return n + 1
+}
+
+fn square(n: int) -> int {
+    return n * n
+}
+
+fn applyAll(ops: []fn(int) -> int, start: int) -> int {
+    var value = start
+    for op in ops {
+        value = op(value)
+    }
+    return value
+}
+
+fn main() {
+    let ops = [addOne, square]
+    println(applyAll(ops, 3))
+}

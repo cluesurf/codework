@@ -1,0 +1,14 @@
+import stdlib.*;
+
+struct Point {
+  x int;
+  y int;
+}
+
+exported func main() {
+  Point[x, y] = Point(3, 4);
+  [name, score] = ["Ada", 42];
+  vassert(x == 3 and y == 4, "point destructure mismatch");
+  vassert(name == "Ada" and score == 42, "pair destructure mismatch");
+  println("{x},{y} {name}:{score}");
+}

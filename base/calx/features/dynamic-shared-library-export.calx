@@ -1,0 +1,11 @@
+// Build shared library: calx build --shared multiply.calx -o libmultiply.so
+// C callers resolve the unmangled symbol via dlsym("multiplyValues").
+@export("C")
+pub fn multiplyValues(a: i32, b: i32) -> i32 {
+    return a * b
+}
+
+@test
+fn exports_product() {
+    assert(multiplyValues(6, 7) == 42)
+}

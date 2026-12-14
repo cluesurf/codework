@@ -1,0 +1,6 @@
+// Cross-compile from one standalone toolchain binary with no external sysroot:
+// marvin build --target linux hello.marv -o hello-linux
+// marvin build --target windows hello.marv -o hello.exe
+fn main() {
+    print("Hello, Ada!")
+}

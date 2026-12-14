@@ -1,0 +1,14 @@
+scheme INFIX_DIVIDES =
+  class
+    value
+      -- RSL lets specifications define built-in infix operator symbols
+      << : Int >< Int -> Bool
+      a << b is a ~= 0 /\ b \ a = 0,
+
+      divides : Int >< Int -> Bool
+      divides(a, b) is a << b
+
+    test_case
+      [three_divides_twelve] (3 << 12) = true,
+      [five_not_dividing_twelve] (5 << 12) = false
+  end

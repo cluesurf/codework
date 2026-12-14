@@ -1,0 +1,26 @@
+{
+  "slug": "faust",
+  "name": "FAUST",
+  "category": "dsl",
+  "tags": [
+    "functional",
+    "dataflow",
+    "real_time",
+    "transpiler",
+    "simd",
+    "wasm"
+  ],
+  "entry": "test.dsp",
+  "codeEntry": "code.dsp",
+  "testEntry": "test.dsp",
+  "versionCommand": [
+    "faust",
+    "--version"
+  ],
+  "runCommand": [
+    "faust",
+    "-lang",
+    "cpp",
+    "{source}"
+  ]
+}

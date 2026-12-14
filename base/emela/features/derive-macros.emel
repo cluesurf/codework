@@ -1,0 +1,10 @@
+#[derive(Eq, Show)]
+type User(name: String)
+
+@test
+fn derived_equality_and_show() {
+  first = User(name: "Ada")
+  second = User(name: "Ada")
+  assert first == second
+  assert "#{first}" == "User(name: \"Ada\")"
+}

@@ -1,0 +1,14 @@
+final readonly class Rectangle {
+  public int $area;
+
+  public function __construct(
+    public int $width,
+    public int $height,
+  ) {
+    assert!($width > 0 && $height > 0);
+    $this->area = $width * $height;
+  }
+}
+
+$rect = new Rectangle(3, 6);
+assert!($rect->width == 3 && $rect->height == 6 && $rect->area == 18);

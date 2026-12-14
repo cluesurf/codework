@@ -1,0 +1,10 @@
+module slice_demo
+
+pub def sum_middle_slice(items : Array(Int32)) : Int32
+  middle = items.to_slice[1, 3]
+  total = 0
+  middle.each { |value| total += value }
+  total
+end
+
+puts sum_middle_slice([10, 20, 30, 40, 50])

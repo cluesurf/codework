@@ -1,0 +1,16 @@
+use std.env.Env
+
+#[must_consume]
+struct Ticket {
+  id: Int,
+}
+
+fn redeem(ticket: take Ticket) -> String {
+  return "redeemed-{ticket.id}"
+}
+
+fn main(env: Env) -> Unit {
+  let ticket = Ticket { id: 42 }
+  env.console.print(redeem(move ticket))  // redeemed-42
+  // Reusing `ticket` after `move` is a compile-time use-after-move error.
+}

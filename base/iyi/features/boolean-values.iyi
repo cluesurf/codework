@@ -1,0 +1,17 @@
+module bool_demo
+
+pub def require_bool(flag : Bool) : Bool
+  flag
+end
+
+pub def check_flags : Tuple(Bool, Bool, Bool, Bool)
+  is_ready = true
+  has_error = false
+  can_run = is_ready && !has_error
+  blocked = !is_ready || has_error
+  comparison = false || (3 > 5)
+  # Passing integer 1 to require_bool(1) fails static Bool type checking.
+  {can_run, blocked, comparison, typeof(require_bool(true)) == Bool}
+end
+
+puts check_flags

@@ -1,0 +1,11 @@
+module line_comments
+
+// Computes twice the supplied integer value.
+fn double_value(n: Int) -> Int {
+    n * 2 // multiply input by 2
+}
+
+test "ignores line comments during compilation" {
+    assert_eq(double_value(6), 12)
+    assert_eq(double_value(-3), -6)
+}

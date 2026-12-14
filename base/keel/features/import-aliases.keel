@@ -1,0 +1,16 @@
+module import_aliases
+
+import json_parser.{parse} as parse_json
+import toml_parser.{parse} as parse_toml
+
+fn parse_both() -> (String, String) {
+    let from_json = parse_json("{}")
+    let from_toml = parse_toml("a = 1")
+    (from_json, from_toml)
+}
+
+test "disambiguates identically named imports via local aliases" {
+    let (json_status, toml_status) = parse_both()
+    assert_eq(json_status, "json_ok")
+    assert_eq(toml_status, "toml_ok")
+}

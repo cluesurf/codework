@@ -1,0 +1,12 @@
+// stats.tov exports min, max, and abs; callers import only needed symbols:
+// import { min, max } from "./stats"
+export function min(a: int, b: int): int {
+  return a < b ? a : b
+}
+
+export function max(a: int, b: int): int {
+  return a > b ? a : b
+}
+
+// Referencing unimported abs(-3) in the caller is a compile-time error.
+console.log(min(3, 7), max(3, 7))

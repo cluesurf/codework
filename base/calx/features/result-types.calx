@@ -1,0 +1,22 @@
+fn parse_port(text: String) -> u16 ! String {
+    let parsed = i32.parse(text) else {
+        fail "invalid port"
+    }
+    if parsed < 1 || parsed > 65535 {
+        fail "out of range"
+    }
+    return parsed as u16
+}
+
+fn show_port(raw: String) {
+    match parse_port(raw) {
+        Ok(port) => println("Ok({port})"),
+        Err(message) => println("Err({message})"),
+    }
+}
+
+fn main() {
+    show_port("8080")
+    show_port("0")
+    show_port("abc")
+}

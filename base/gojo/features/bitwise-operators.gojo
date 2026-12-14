@@ -1,0 +1,12 @@
+// Bitwise operators transform integer operands bit-by-bit.
+fn main() {
+    let maskA: u8 = 0b1100
+    let maskB: u8 = 0b1010
+
+    let andBits = maskA & maskB
+    let orBits = maskA | maskB
+    let xorBits = maskA ^ maskB
+    let notBits = (~maskA) & 0b1111
+
+    println(andBits, orBits, xorBits, notBits)
+}

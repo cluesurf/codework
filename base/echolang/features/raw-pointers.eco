@@ -1,0 +1,8 @@
+int32 $count = 10;
+
+unsafe {
+    ptr<int32> $raw_ptr = &$count;
+    *$raw_ptr = 25;
+}
+
+echo "count={$count}";

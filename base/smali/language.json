@@ -1,0 +1,32 @@
+{
+  "slug": "smali",
+  "name": "Smali",
+  "category": "standard",
+  "domainPack": "pack-assembly",
+  "tags": [
+    "assembly",
+    "android",
+    "bytecode",
+    "garbage_collected"
+  ],
+  "entry": "test.smali",
+  "codeEntry": "code.smali",
+  "testEntry": "test.smali",
+  "versionCommand": [
+    "smali",
+    "--version"
+  ],
+  "buildCommand": [
+    "smali",
+    "assemble",
+    "{source}",
+    "-o",
+    "{artifact}.dex"
+  ],
+  "runCommand": [
+    "dalvikvm",
+    "-cp",
+    "{artifact}.dex",
+    "Main"
+  ]
+}

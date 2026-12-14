@@ -1,0 +1,19 @@
+scheme IMMUTABILITY_DEFAULT =
+  class
+    variable
+      count : Int := 0
+
+    value
+      base : Int = 10,
+      next : Int = base + 5,
+
+      increment_twice : Unit -> write count Int
+      increment_twice() is
+        count := count + 1 ;
+        count := count + 1 ;
+        count
+
+    test_case
+      [immutable_values] base = 10 /\ next = 15,
+      [explicit_mutation] increment_twice() = 2
+  end

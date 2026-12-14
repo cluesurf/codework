@@ -1,0 +1,25 @@
+@main
+
+fn sender(ch chan string, done chan string) {
+    ch <- "ping"
+    done <- "sent"
+}
+
+fn rendezvous_transfer() string {
+    ch := chan string{cap: 0}
+    done := chan string{cap: 1}
+    $received := ""
+    xu.scope {
+        xu sender(ch, done)
+        received = <-ch
+    }
+    status := <-done
+    println("transfer=${status}")
+    << received
+}
+
+fn main() int {
+    msg := rendezvous_transfer()
+    println(msg)
+    << 0
+}

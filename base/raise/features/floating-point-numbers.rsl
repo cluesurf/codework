@@ -1,0 +1,17 @@
+scheme FLOATING_POINT_NUMBERS =
+  class
+    value
+      pi : Real = 3.141592653589793,
+
+      circle_area : Real -> Real
+      circle_area(radius) is pi * radius * radius,
+
+      -- RSL guards real division statically rather than yielding unchecked Inf/NaN.
+      safe_ratio : Real >< Real -~-> Real
+      safe_ratio(a, b) is a / b
+      pre b ~= 0.0
+
+    test_case
+      [area_radius_two_point_five]
+        abs (circle_area(2.5) - 19.634954084936208) < 0.000001
+  end

@@ -1,0 +1,14 @@
+@main
+
+fn update_score() int {
+    $score := 10
+    score = score + 15
+    score = 40
+    << score
+}
+
+fn main() int {
+    final_score := update_score()
+    println("${final_score}")
+    << 0
+}

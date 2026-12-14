@@ -1,0 +1,17 @@
+@main
+
+fn block_scope_demo() (int, int) {
+    total := 10
+    $inner_total := 0
+    {
+        total := 25
+        inner_total = total
+    }
+    << (inner_total, total)
+}
+
+fn main() int {
+    inner_val, outer_val := block_scope_demo()
+    println("${inner_val} ${outer_val}")
+    << 0
+}

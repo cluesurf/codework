@@ -1,0 +1,23 @@
+{
+  "slug": "qmake",
+  "name": "QMake",
+  "category": "standard",
+  "domainPack": "pack-infra-config",
+  "tags": [
+    "declarative",
+    "build",
+    "interpreted",
+    "standard_library"
+  ],
+  "entry": "test.pro",
+  "codeEntry": "code.pro",
+  "testEntry": "test.pro",
+  "versionCommand": [
+    "qmake",
+    "-v"
+  ],
+  "runCommand": [
+    "qmake",
+    "{code}"
+  ]
+}

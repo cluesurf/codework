@@ -1,0 +1,29 @@
+{
+  "slug": "borgo",
+  "name": "Borgo",
+  "category": "standard",
+  "tags": [
+    "functional",
+    "transpiler",
+    "garbage_collected",
+    "aot",
+    "standard_library"
+  ],
+  "entry": "test.brg",
+  "codeEntry": "code.brg",
+  "testEntry": "test.brg",
+  "versionCommand": [
+    "borgo",
+    "--version"
+  ],
+  "buildCommand": [
+    "borgo",
+    "build",
+    "{source}"
+  ],
+  "runCommand": [
+    "go",
+    "run",
+    "{buildDirectory}"
+  ]
+}

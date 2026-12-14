@@ -1,0 +1,15 @@
+function join_two(
+  string $first,
+  string $second,
+): string {
+  return $first . '-' . $second;
+}
+
+$colors = vec[
+  'red',
+  'green',
+  'blue',
+];
+
+assert!(length!($colors) == 3);
+assert!(join_two('red', 'blue',) == 'red-blue');

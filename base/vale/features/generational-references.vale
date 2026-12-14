@@ -1,0 +1,16 @@
+import stdlib.*;
+
+struct Ship {
+  name str;
+}
+
+exported func main() {
+  ship = Ship("Vega");
+  ref_ship = &ship; // captures the allocation's current generation ID
+
+  vassert(ref_ship.name == "Vega", "live generational reference reads Vega");
+  println(ref_ship.name);
+
+  drop(ship); // destroys Ship and increments the slot generation
+  // Dereferencing `ref_ship.name` now deterministically traps on generation mismatch.
+}

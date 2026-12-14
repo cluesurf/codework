@@ -1,0 +1,13 @@
+use std.env.Env
+
+// `take` transfers ownership of the argument into `consume`.
+fn consume(text: take String) -> Int {
+  return text.len()
+}
+
+fn main(env: Env) -> Unit {
+  let owned_text = "hello"
+  let size = consume(move owned_text)
+  // Reading `owned_text` after `move` is rejected statically by the compiler.
+  env.console.print("length={size}")  // length=5
+}

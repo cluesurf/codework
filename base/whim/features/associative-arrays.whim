@@ -1,0 +1,12 @@
+function lookup_updated_score(string $name): int {
+  $scores = dict[
+    'ada' => 95,
+    'lin' => 88,
+    'sam' => 91,
+  ];
+  $scores['lin'] = 92;
+  return $scores[$name];
+}
+
+assert!(lookup_updated_score('lin') == 92);
+assert!(lookup_updated_score('ada') == 95);

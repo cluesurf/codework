@@ -1,0 +1,23 @@
+import stdlib.*;
+
+func joinTwo(
+  first str,
+  second str,
+) str {
+  return first + "-" + second;
+}
+
+exported func main() {
+  colors = [#](
+    "red",
+    "green",
+    "blue",
+  );
+  joined = joinTwo(
+    "red",
+    "blue",
+  );
+  vassert(colors.len() == 3, "expected 3 colors");
+  vassert(joined == "red-blue", "expected red-blue");
+  println(joined);
+}

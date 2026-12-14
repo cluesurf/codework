@@ -1,0 +1,15 @@
+module record_demo
+
+pub struct Book
+  getter title : String
+  getter pages : Int32
+
+  def initialize(@title : String, @pages : Int32)
+  end
+end
+
+pub def describe_book(book : Book) : String
+  "#{book.title} (#{book.pages} pages)"
+end
+
+puts describe_book(Book.new("SICP", 657))

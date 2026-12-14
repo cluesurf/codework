@@ -1,0 +1,11 @@
+module null_coalescing
+
+fn resolve_timeout(configured: Option[Int]) -> Int {
+    configured ?? 30
+}
+
+test "replaces None while preserving explicit zero values" {
+    assert_eq(resolve_timeout(None), 30)
+    assert_eq(resolve_timeout(Some(0)), 0)
+    assert_eq(resolve_timeout(Some(10)), 10)
+}

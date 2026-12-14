@@ -1,0 +1,11 @@
+export type Book = {
+  readonly title: string
+  readonly pages: int
+}
+
+export function summarize(book: Book): string {
+  return `${book.title} (${book.pages} pages)`
+}
+
+const sicp: Book = { title: "SICP", pages: 657 }
+console.log(summarize(sicp))

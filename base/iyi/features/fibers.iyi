@@ -1,0 +1,26 @@
+module fiber_demo
+
+pub def run_two_step_fiber : Array(String)
+  output = Channel(String).new(1)
+  resume = Channel(Nil).new(1)
+  steps = Array(String).new
+
+  group do |g|
+    g.spawn do
+      resume.receive
+      output.send("step1")
+      Fiber.yield
+      resume.receive
+      output.send("step2")
+    end
+
+    resume.send(nil)
+    steps << output.receive
+    resume.send(nil)
+    steps << output.receive
+  end
+
+  steps
+end
+
+puts run_two_step_fiber.join(",")

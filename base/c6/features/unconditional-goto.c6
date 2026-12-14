@@ -1,0 +1,23 @@
+#include <stdbool.h>
+#include <stdio.h>
+
+const char *process(bool ok1, bool ok2)
+{
+    const char *result = "ok+cleaned";
+    if (!ok1) {
+        result = "err1+cleaned";
+        goto cleanup;
+    }
+    if (!ok2) {
+        result = "err2+cleaned";
+        goto cleanup;
+    }
+cleanup:
+    return result;
+}
+
+int main(void)
+{
+    printf("%s %s\n", process(true, true), process(false, true));
+    return 0;
+}

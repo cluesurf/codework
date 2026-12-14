@@ -1,0 +1,11 @@
+pub fn longest<'a>(first: &'a str, second: &'a str) -> &'a str !{} {
+    if first.len() >= second.len() {
+        return first;
+    }
+    return second;
+}
+
+fn main() !{ IO } {
+    val winner = longest("ada", "lovelace");
+    println(winner);
+}

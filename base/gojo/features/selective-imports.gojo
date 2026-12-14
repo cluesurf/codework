@@ -1,0 +1,12 @@
+// Destructured imports bring only the listed symbols into local scope.
+use ./stats.{min, max}
+
+fn main() {
+    let low = min(3, 7)
+    let high = max(3, 7)
+
+    // Compile error: `abs` was not imported from ./stats.
+    // let magnitude = abs(-3)
+
+    println(low, high)
+}

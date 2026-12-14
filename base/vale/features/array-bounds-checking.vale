@@ -1,0 +1,13 @@
+import stdlib.*;
+
+func readAt(nums &[#3]int, index int) int {
+  return nums[index];
+}
+
+exported func main() {
+  nums = [#3](10, 20, 30);
+  valid = readAt(&nums, 2);
+  vassert(valid == 30, "expected 30 at index 2");
+  // readAt(&nums, 5) traps deterministically with a runtime bounds error.
+  println(valid);
+}

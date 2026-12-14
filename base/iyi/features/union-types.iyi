@@ -1,0 +1,12 @@
+module union_demo
+
+pub def format_id(id : Int32 | String) : String
+  if id.is_a?(Int32)
+    "##{id}"
+  else
+    "@#{id}"
+  end
+end
+
+puts format_id(42)
+puts format_id("ada")

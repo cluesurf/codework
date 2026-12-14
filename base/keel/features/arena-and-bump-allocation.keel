@@ -1,0 +1,25 @@
+module arena_and_bump_allocation
+
+import std.os
+
+struct TokenNode {
+    label: String
+    weight: Int
+}
+
+fn build_tokens() -> Int {
+    let before = os.arena_used()
+    let total = arena {
+        let first = TokenNode { label: "tok-" + "1", weight: 10 }
+        let second = TokenNode { label: "tok-" + "2", weight: 20 }
+        let third = TokenNode { label: "tok-" + "3", weight: 30 }
+        assert(os.arena_used() > before)
+        first.weight + second.weight + third.weight
+    }
+    assert_eq(os.arena_used(), before)
+    total
+}
+
+test "reclaims arena allocations in O(1) at block exit" {
+    assert_eq(build_tokens(), 60)
+}

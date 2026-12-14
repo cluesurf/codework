@@ -1,0 +1,13 @@
+export function deposit(inout accountBalance: int, amount: int): void {
+  accountBalance += amount
+}
+
+export function transfer(inout source: int, inout target: int, amount: int): void {
+  source -= amount
+  target += amount
+}
+
+let balance: int = 100
+deposit(&balance, 40)
+// transfer(&balance, &balance, 10) // Compile error: aliased exclusive inout parameters.
+console.log(balance)

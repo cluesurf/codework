@@ -1,0 +1,11 @@
+async function resolveName(name: string): Promise<string> {
+  return Promise.resolve(name)
+}
+
+export async function fetchGreeting(name: string): Promise<string> {
+  const resolved = await resolveName(name)
+  return `Hello, ${resolved}!`
+}
+
+const message = await fetchGreeting("Ada")
+console.log(message)

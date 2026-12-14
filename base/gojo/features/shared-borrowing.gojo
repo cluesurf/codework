@@ -1,0 +1,16 @@
+// Multiple read-only borrows coexist while blocking writes until they end.
+fn readPair(a: &int, b: &int) -> int {
+    return *a + *b
+}
+
+fn main() {
+    var score = 10
+    let refA = &score
+    let refB = &score
+    let sum = readPair(refA, refB)
+
+    // Compile error while refA or refB is still live:
+    // score = 20
+
+    println(sum)
+}

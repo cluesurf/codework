@@ -1,0 +1,13 @@
+function first_or_default<T>(const array<T>& $items, T $fallback) : T
+{
+    if ($items->len() == 0) {
+        return $fallback;
+    }
+    return $items[0];
+}
+
+array<int32> $numbers = [10, 20];
+array<string> $empty_words = [];
+
+echo first_or_default($numbers, 0);
+echo first_or_default($empty_words, "none");

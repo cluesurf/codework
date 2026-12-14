@@ -1,0 +1,11 @@
+function display_name(null|string $nickname): string {
+  if ($nickname == null) {
+    return 'guest';
+  }
+  return $nickname;
+}
+
+$nickname = null;
+assert!(display_name($nickname) == 'guest');
+assert!(display_name('') == '');
+assert!(display_name('Ada') == 'Ada');

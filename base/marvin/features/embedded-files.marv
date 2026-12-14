@@ -1,0 +1,12 @@
+const VERSION_BYTES = embed("version.txt")
+
+fn embedded_version_text() -> str {
+    trim(VERSION_BYTES)
+}
+
+fn main() {
+    version := embedded_version_text()
+    assert version == "1.4.0"
+    assert len(version) == 5
+    print(version, len(version))
+}

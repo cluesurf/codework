@@ -1,0 +1,15 @@
+fun lookup_updated_score(name: string) -> int64 {
+    let scores: Map[string, int64] = {
+        "ada": 95,
+        "lin": 88,
+        "sam": 91,
+    }
+    scores.set("lin", 92)
+    return scores.get(name) ?? 0
+}
+
+fun main() {
+    const lin_score = lookup_updated_score("lin")
+    const ada_score = lookup_updated_score("ada")
+    println("{lin_score} {ada_score}")
+}

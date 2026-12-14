@@ -1,0 +1,24 @@
+{
+  "slug": "simulink",
+  "name": "Simulink",
+  "category": "specialized",
+  "tags": [
+    "dataflow",
+    "real_time",
+    "state_machine",
+    "transpiler"
+  ],
+  "entry": "test.mdl",
+  "codeEntry": "code.mdl",
+  "testEntry": "test.mdl",
+  "versionCommand": [
+    "matlab",
+    "-batch",
+    "disp(ver('Simulink').Version)"
+  ],
+  "runCommand": [
+    "matlab",
+    "-batch",
+    "sim('{source}')"
+  ]
+}

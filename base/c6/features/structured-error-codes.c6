@@ -1,0 +1,25 @@
+#include <stdio.h>
+
+// Assigning `int count = "abc";` emits a stable c6c type-mismatch diagnostic.
+enum DiagnosticCode {
+    ERR_TYPE_MISMATCH = 1001,
+    ERR_OUT_OF_RANGE = 1002
+};
+
+int!error check_number(int valid)
+{
+    if (!valid) {
+        return err(ERR_TYPE_MISMATCH, "expected integer value");
+    }
+    return 42;
+}
+
+int main(void)
+{
+    int value = check_number(0) catch e {
+        printf("code=%d message=%s\n", e.id, e.msg);
+        return 0;
+    };
+    printf("%d\n", value);
+    return 0;
+}

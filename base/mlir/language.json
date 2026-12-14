@@ -1,0 +1,24 @@
+{
+  "slug": "mlir",
+  "name": "MLIR",
+  "category": "standard",
+  "domainPack": "pack-assembly",
+  "tags": [
+    "assembly",
+    "ssa",
+    "dialects",
+    "heterogeneous",
+    "aot"
+  ],
+  "entry": "test.mlir",
+  "codeEntry": "code.mlir",
+  "testEntry": "test.mlir",
+  "versionCommand": [
+    "mlir-opt",
+    "--version"
+  ],
+  "runCommand": [
+    "mlir-opt",
+    "{source}"
+  ]
+}

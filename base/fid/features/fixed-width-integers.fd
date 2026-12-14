@@ -1,0 +1,11 @@
+use std::mem with {};
+
+fn main() !{ IO } {
+    val small: i8 = 127;
+    val port: u16 = 65535;
+    val counter: i64 = 1_000_000_000_000;
+    const SIZE_I8 = comptime mem::size_of::<i8>();
+    const SIZE_U16 = comptime mem::size_of::<u16>();
+    const SIZE_I64 = comptime mem::size_of::<i64>();
+    println(f"i8={SIZE_I8}B ({small}) u16={SIZE_U16}B ({port}) i64={SIZE_I64}B ({counter})");
+}

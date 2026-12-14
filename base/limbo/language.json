@@ -1,0 +1,30 @@
+{
+  "slug": "limbo",
+  "name": "Limbo",
+  "category": "standard",
+  "tags": [
+    "concurrent",
+    "systems",
+    "distributed",
+    "reference_counted",
+    "bytecode_vm",
+    "jit"
+  ],
+  "entry": "test.b",
+  "codeEntry": "code.b",
+  "testEntry": "test.b",
+  "versionCommand": [
+    "limbo",
+    "-V"
+  ],
+  "buildCommand": [
+    "limbo",
+    "-o",
+    "{artifact}",
+    "{source}"
+  ],
+  "runCommand": [
+    "emu",
+    "{artifact}"
+  ]
+}

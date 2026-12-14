@@ -1,0 +1,16 @@
+enum TrafficLight {
+  case Red;
+  case Yellow;
+  case Green;
+}
+
+function next_light(TrafficLight $light): TrafficLight {
+  // Every variant is handled directly with no wildcard fallback.
+  return match ($light) {
+    TrafficLight::Red => TrafficLight::Green,
+    TrafficLight::Green => TrafficLight::Yellow,
+    TrafficLight::Yellow => TrafficLight::Red,
+  };
+}
+
+assert!(next_light(TrafficLight::Red) == TrafficLight::Green);

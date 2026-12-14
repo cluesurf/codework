@@ -1,0 +1,15 @@
+const colors: string[] = [
+  "red",
+  "green",
+  "blue",
+]
+
+export function joinTwo(
+  first: string,
+  second: string,
+): string {
+  return `${first}-${second}`
+}
+
+console.log(colors.length)
+console.log(joinTwo(colors[0]!, colors[2]!,))

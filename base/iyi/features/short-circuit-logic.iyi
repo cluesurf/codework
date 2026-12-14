@@ -1,0 +1,19 @@
+module short_circuit_demo
+
+pub class ProbeCounter
+  getter probe_count : Int32 = 0
+
+  pub def probe_side_effect : Bool
+    @probe_count += 1
+    true
+  end
+end
+
+pub def safe_divides(divisor : Int32, dividend : Int32) : Bool
+  divisor != 0 && (dividend % divisor == 0)
+end
+
+counter = ProbeCounter.new
+puts safe_divides(0, 10)
+puts true || counter.probe_side_effect
+puts counter.probe_count

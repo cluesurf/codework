@@ -1,0 +1,14 @@
+use std.env.Env
+
+fn block_scope_demo() -> (Int, Int) {
+  let total = 10
+  let inner_total = {
+    let total = 25
+    total
+  }
+  return (inner_total, total)
+}
+
+fn main(env: Env) -> Unit {
+  env.console.print("{block_scope_demo()}")  // (25, 10)
+}

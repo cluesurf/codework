@@ -1,0 +1,24 @@
+{
+  "slug": "graphviz-dot",
+  "name": "Graphviz DOT",
+  "category": "standard",
+  "domainPack": "pack-markup-ui",
+  "tags": [
+    "diagramming",
+    "declarative",
+    "graph",
+    "standard_library"
+  ],
+  "entry": "test.dot",
+  "codeEntry": "code.dot",
+  "testEntry": "test.dot",
+  "versionCommand": [
+    "dot",
+    "-V"
+  ],
+  "runCommand": [
+    "dot",
+    "-Tsvg",
+    "{code}"
+  ]
+}

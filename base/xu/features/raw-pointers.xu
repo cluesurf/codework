@@ -1,0 +1,11 @@
+@main
+
+fn main() int {
+    $count := 10
+    ptr := ($&count) as *raw int
+    unsafe {
+        *ptr = 25
+    }
+    println("count=${count}")
+    << 0
+}

@@ -1,0 +1,15 @@
+scheme EXPRESSION_BLOCKS =
+  class
+    value
+      area : Int =
+        let
+          width = 6,
+          height = 7
+        in
+          width * height
+        end
+      -- width and height are strictly local to the let block.
+
+    test_case
+      [computed_area] area = 42
+  end

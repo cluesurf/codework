@@ -1,0 +1,25 @@
+#include <stdio.h>
+
+struct Counter {
+    int count;
+};
+
+void Counter_increment_copy(Counter self)
+{
+    self.count += 1;
+}
+
+void Counter_increment_in_place(Counter *self)
+{
+    self->count += 1;
+}
+
+int main(void)
+{
+    Counter counter = { .count = 0 };
+    counter.increment_copy();
+    printf("after copy=%d\n", counter.count);
+    counter.increment_in_place();
+    printf("after in_place=%d\n", counter.count);
+    return 0;
+}

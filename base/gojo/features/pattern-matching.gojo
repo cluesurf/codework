@@ -1,0 +1,28 @@
+// Workaround: numeric range classification maps into a closed enum first,
+// then dispatches exhaustively over the enum variants with match.
+enum ScoreBand {
+    Perfect
+    Strong
+    Passing
+    Retry
+}
+
+fn toBand(score: int) -> ScoreBand {
+    if score == 100 { return .Perfect }
+    if score >= 80 && score <= 99 { return .Strong }
+    if score >= 60 && score <= 79 { return .Passing }
+    return .Retry
+}
+
+fn classifyScore(score: int) -> str {
+    return match toBand(score) {
+        .Perfect => "perfect"
+        .Strong => "strong"
+        .Passing => "passing"
+        .Retry => "retry"
+    }
+}
+
+fn main() {
+    println(classifyScore(100), classifyScore(88), classifyScore(65), classifyScore(42))
+}

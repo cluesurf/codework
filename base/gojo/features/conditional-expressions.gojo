@@ -1,0 +1,15 @@
+// Inline if/else if/else expressions initialize immutable variables directly.
+fn classify(temp: int) -> str {
+    let tier = if temp >= 30 {
+        "hot"
+    } else if temp >= 15 {
+        "mild"
+    } else {
+        "cold"
+    }
+    return tier
+}
+
+fn main() {
+    println(classify(32), classify(20), classify(5))
+}

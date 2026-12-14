@@ -1,0 +1,12 @@
+scheme STRING_LITERALS =
+  class
+    value
+      greeting : Text = "Hello, \"world\"\n",
+
+      greeting_length : Unit -> Nat
+      greeting_length() is len greeting
+
+    test_case
+      [starts_with_h] greeting(1) = 'H',
+      [exact_length] greeting_length() = 15
+  end

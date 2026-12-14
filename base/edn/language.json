@@ -1,0 +1,24 @@
+{
+  "slug": "edn",
+  "name": "EDN",
+  "category": "standard",
+  "tags": [
+    "data_serialization",
+    "configuration",
+    "extensible",
+    "standard_library"
+  ],
+  "entry": "test.edn",
+  "codeEntry": "code.edn",
+  "testEntry": "test.edn",
+  "versionCommand": [
+    "bb",
+    "--version"
+  ],
+  "runCommand": [
+    "bb",
+    "-e",
+    "(clojure.edn/read-string (slurp (first *command-line-args*)))",
+    "{code}"
+  ]
+}

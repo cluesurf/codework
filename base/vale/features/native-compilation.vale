@@ -1,0 +1,7 @@
+import stdlib.*;
+
+// Compile ahead-of-time to a standalone native executable via LLVM:
+// valec build native-compilation.vale --output_dir build && ./build/main
+exported func main() {
+  println("Hello, Ada!");
+}

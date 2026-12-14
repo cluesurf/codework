@@ -1,0 +1,10 @@
+// Array literals build ordered fixed sequences directly in source.
+fn inspectPrimes() -> (int, int, int) {
+    let primes = [2, 3, 5, 7, 11]
+    return (primes.len(), primes[0], primes[primes.len() - 1])
+}
+
+fn main() {
+    let (count, first, last) = inspectPrimes()
+    println(count, first, last)
+}

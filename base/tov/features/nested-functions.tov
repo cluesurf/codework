@@ -1,0 +1,9 @@
+export function hypotenuse(width: f64, height: f64): f64 {
+  function square(value: f64): f64 {
+    return value * value
+  }
+  return Math.sqrt(square(width) + square(height))
+}
+
+console.log(hypotenuse(3.0, 4.0))
+console.log(hypotenuse(5.0, 12.0))

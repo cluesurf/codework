@@ -1,0 +1,25 @@
+{
+  "slug": "lilypond",
+  "name": "LilyPond",
+  "category": "dsl",
+  "domainPack": "pack-markup-ui",
+  "tags": [
+    "typesetting",
+    "declarative",
+    "garbage_collected",
+    "interpreted"
+  ],
+  "entry": "test.ly",
+  "codeEntry": "code.ly",
+  "testEntry": "test.ly",
+  "versionCommand": [
+    "lilypond",
+    "--version"
+  ],
+  "runCommand": [
+    "lilypond",
+    "-o",
+    "{artifact}",
+    "{source}"
+  ]
+}

@@ -1,0 +1,20 @@
+enum TrafficLight {
+    Red,
+    Yellow,
+    Green,
+}
+
+fn next_light(light: TrafficLight) -> TrafficLight {
+    match light {
+        Red => Green
+        Green => Yellow
+        Yellow => Red
+    }
+}
+
+fn main() {
+    assert next_light(Red) == Green
+    assert next_light(Green) == Yellow
+    assert next_light(Yellow) == Red
+    print(next_light(Red), next_light(Green), next_light(Yellow))
+}

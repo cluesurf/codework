@@ -1,0 +1,13 @@
+function add_pair<T : numeric>(T $left, T $right) : T
+{
+    return $left + $right;
+}
+
+int32 $int_sum = add_pair<int32>(4, 7);
+float64 $float_sum = add_pair<float64>(1.5, 3.0);
+
+usize $int_bytes = mem::size<int32>();
+usize $float_bytes = mem::size<float64>();
+
+echo "int32={$int_sum} ({$int_bytes} bytes)";
+echo "float64={$float_sum} ({$float_bytes} bytes)";

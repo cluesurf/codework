@@ -1,0 +1,12 @@
+module foreign_function_declarations
+
+@unsafe extern "C" fn c_abs(value: Int) -> Int = "abs"
+
+pub fn abs_from_c(value: Int) -> Int {
+    unsafe { c_abs(value) }
+}
+
+test "calls external libc function across C FFI boundary" {
+    assert_eq(abs_from_c(-42), 42)
+    assert_eq(abs_from_c(17), 17)
+}

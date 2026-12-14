@@ -1,0 +1,11 @@
+function make_adder(int32 $step) : function<int32(int32)>
+{
+    return (int32 $value) => $value + $step;
+}
+
+function<int32(int32)> $add_five = make_adder(5);
+function<int32(int32)> $add_ten = make_adder(10);
+int32 $first = $add_five(7);
+int32 $second = $add_ten(3);
+
+echo "{$first} {$second}";

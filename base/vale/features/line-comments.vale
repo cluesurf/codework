@@ -1,0 +1,13 @@
+import stdlib.*;
+
+// Return twice the provided integer value.
+func doubleValue(n int) int {
+  return 2 * n; // multiply input by 2
+}
+
+exported func main() {
+  pos = doubleValue(6);  // evaluates to 12
+  neg = doubleValue(-3); // evaluates to -6
+  vassert(pos == 12 and neg == -6, "unexpected doubled values");
+  println(str(pos) + ", " + str(neg));
+}

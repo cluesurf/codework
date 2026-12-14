@@ -1,0 +1,14 @@
+fn display_name(nickname: *str) -> str {
+    if nickname == nil {
+        return "guest"
+    }
+    *nickname
+}
+
+fn main() {
+    absent: *str = nil
+    ada := "Ada"
+    assert display_name(absent) == "guest"
+    assert display_name(&ada) == "Ada"
+    print(display_name(absent), display_name(&ada))
+}

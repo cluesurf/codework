@@ -1,0 +1,11 @@
+type Book(title: String, pages: Int)
+
+fn format_book(book: Book) -> String {
+  "#{book.title} (#{book.pages} pages)"
+}
+
+@test
+fn book_summary() {
+  sicp = Book(title: "SICP", pages: 657)
+  assert format_book(sicp) == "SICP (657 pages)"
+}

@@ -1,0 +1,13 @@
+fun total_chars(words: List[string]) -> int64 {
+    let total: int64 = 0
+    for word in words {
+        total += len(word)
+    }
+    return total
+}
+
+fun main() {
+    const filled = total_chars(["ant", "bear", "cat"])
+    const empty = total_chars([])
+    println("{filled} {empty}")
+}

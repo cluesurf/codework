@@ -1,0 +1,10 @@
+// ?? supplies a fallback only for none while preserving explicit 0 values.
+fn resolveTimeout(configured: ?int) -> int {
+    return configured ?? 30
+}
+
+fn main() {
+    println(resolveTimeout(none))
+    println(resolveTimeout(0))
+    println(resolveTimeout(10))
+}

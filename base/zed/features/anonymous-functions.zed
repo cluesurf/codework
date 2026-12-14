@@ -1,0 +1,6 @@
+makeAdder(step: int) -> int -> int = x -> x + step;
+
+main() -> (int, int) {
+  addFive = makeAdder(5);
+  (addFive(7), makeAdder(10)(3))
+}

@@ -1,0 +1,19 @@
+#include <stdio.h>
+
+const char *classify_score(int score)
+{
+    const char *status;
+    if (score >= 50) {
+        status = "high";
+    } else {
+        status = "low";
+    }
+    // Omitting the else assignment triggers a definite-assignment diagnostic.
+    return status;
+}
+
+int main(void)
+{
+    printf("%s %s\n", classify_score(72), classify_score(30));
+    return 0;
+}

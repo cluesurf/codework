@@ -1,0 +1,8 @@
+type Point2D = (f64, f64);
+
+manhattan(p: Point2D) -> f64 {
+  (x, y) = p;
+  x.abs + y.abs
+}
+
+main() -> f64 = manhattan((3.0, 4.0));

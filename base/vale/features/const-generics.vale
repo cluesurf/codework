@@ -1,0 +1,20 @@
+import stdlib.*;
+
+struct FixedVec<T, N int> {
+  data [#N]T;
+}
+
+func len<T, N int>(self &FixedVec<T, N>) int {
+  return N;
+}
+
+func head<T, N int>(self &FixedVec<T, N>) T {
+  vassert(N > 0, "FixedVec must be non-empty");
+  return self.data[0];
+}
+
+exported func main() {
+  vec = FixedVec<int, 3>([#](1, 2, 3));
+  vassert(vec.len() == 3 and vec.head() == 1, "const-generic FixedVec mismatch");
+  println("len={vec.len()} head={vec.head()}");
+}

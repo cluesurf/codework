@@ -1,0 +1,22 @@
+struct Account {
+  balance: I64,
+}
+
+export fun validAccount(account: &Account): Bool = account.balance >= 0i64
+
+export fun deposit(account: Account, amount: I64): Account
+  requires validAccount(&account)
+  requires amount >= 0i64
+  ensures validAccount(&result)
+= Account(account.balance + amount)
+
+export fun withdraw(account: Account, amount: I64): Account
+  requires validAccount(&account)
+  requires amount >= 0i64 && amount <= account.balance
+  ensures validAccount(&result)
+= Account(account.balance - amount)
+
+law withdraw_preserves_invariant(balance: I64, amount: I64):
+  balance < 0i64 || amount < 0i64 || amount > balance ||
+  validAccount(&withdraw(Account(balance), amount))
+  proof by bv

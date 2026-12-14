@@ -1,0 +1,32 @@
+use std.actor.{ActorError, Channel, Pid, Sender}
+use std.env.Env
+
+type CounterMsg: send =
+  | Increment(delta: Int)
+  | Current(reply: Sender[Int])
+
+// `value` is private actor state; callers interact only via typed messages.
+actor Counter() receives CounterMsg {
+  var value: Int = 0
+
+  on Increment(delta) {
+    value += delta
+  }
+
+  on Current(reply) {
+    reply.send(value)?
+    exit
+  }
+}
+
+fn main(env: Env) -> Result[Unit, ActorError] {
+  with scope = env.actors.scope()? {
+    let replies: Channel[Int] = env.actors.channel(capacity: 1)?
+    let counter: Pid[CounterMsg] = scope.spawn(Counter())?
+    counter.send(Increment(3))?
+    counter.send(Increment(4))?
+    counter.send(Current(reply: replies.sender))?
+    env.console.print("{replies.receiver.receive()?}")  // 7
+  }
+  return Ok(Unit)
+}

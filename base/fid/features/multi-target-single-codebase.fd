@@ -1,0 +1,10 @@
+// Build one shared source tree for multiple targets:
+//   fid emit multi-target-single-codebase.fd -o greet-native
+//   fid emit --target=wasm32 multi-target-single-codebase.fd -o greet.wasm
+pub fn greet(name: str) -> String !{} {
+    return f"Hello, {name}!";
+}
+
+fn main() !{ IO } {
+    println(greet("Ada"));
+}

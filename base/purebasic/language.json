@@ -1,0 +1,30 @@
+{
+  "slug": "purebasic",
+  "name": "PureBasic",
+  "category": "standard",
+  "tags": [
+    "imperative",
+    "systems",
+    "manual_memory",
+    "aot",
+    "native",
+    "multithreaded",
+    "standard_library"
+  ],
+  "entry": "test.pb",
+  "codeEntry": "code.pbi",
+  "testEntry": "test.pb",
+  "versionCommand": [
+    "pbcompiler",
+    "--version"
+  ],
+  "buildCommand": [
+    "pbcompiler",
+    "{source}",
+    "-e",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

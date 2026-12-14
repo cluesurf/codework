@@ -1,0 +1,7 @@
+fn main() !{ IO } {
+    val port: i64 = 8080;
+    val next_port = port + 1;
+    // Reassigning an immutable val binding fails at compile time:
+    // port = 9090;
+    println(f"{next_port}");
+}

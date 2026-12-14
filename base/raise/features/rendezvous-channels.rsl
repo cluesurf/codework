@@ -1,0 +1,21 @@
+scheme RENDEZVOUS_CHANNELS =
+  class
+    channel
+      sync_ch : Text
+
+    variable
+      log : Text* := <. .>
+
+    value
+      sender : Unit -> out sync_ch write log Unit
+      sender() is
+        sync_ch ! "ping" ;
+        log := log ^ <. "sent" .>,
+
+      rendezvous_transfer : Unit -> in sync_ch out sync_ch write log Text
+      rendezvous_transfer() is
+        local variable received : Text := "" in
+          (sender() ++ (received := sync_ch ?)) ;
+          received
+        end
+  end

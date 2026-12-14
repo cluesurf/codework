@@ -1,0 +1,14 @@
+use std.env.Env
+
+fn total_chars(words: List[String]) -> Int {
+  var count = 0
+  for word in words {
+    count += word.len()
+  }
+  return count
+}
+
+fn main(env: Env) -> Unit {
+  env.console.print("{total_chars(["ant", "bear", "cat"])}")  // 10
+  env.console.print("{total_chars([])}")                      // 0
+}

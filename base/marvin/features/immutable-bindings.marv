@@ -1,0 +1,10 @@
+// Compile-time constants declared with `const` cannot be reassigned.
+// Writing `PORT = 9090` fails at compile time with E0701 (constant-not-assignable).
+const PORT = 8080
+
+fn main() {
+    next_port := PORT + 1
+    assert PORT == 8080
+    assert next_port == 8081
+    print(PORT, next_port)
+}

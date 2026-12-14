@@ -1,0 +1,13 @@
+comptime fn factorial(n: i64) -> i64 !{} {
+    var result: i64 = 1;
+    for i in 2..=n {
+        result *= i;
+    }
+    return result;
+}
+
+const FACT_6: i64 = comptime factorial(6);
+
+fn main() !{ IO } {
+    println(f"{FACT_6}");
+}

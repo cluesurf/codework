@@ -1,0 +1,28 @@
+scheme JSON_PARSER =
+  class
+    value
+      parse : Text -> Text
+      parse(_) is "json_ok"
+  end
+
+scheme TOML_PARSER =
+  class
+    value
+      parse : Text -> Text
+      parse(_) is "toml_ok"
+  end
+
+scheme JSON_ALIASED =
+  use parse_json for parse in JSON_PARSER
+
+scheme TOML_ALIASED =
+  use parse_toml for parse in TOML_PARSER
+
+scheme IMPORT_ALIASES =
+  extend JSON_ALIASED with
+  extend TOML_ALIASED with
+  class
+    test_case
+      [json_alias] parse_json("{}") = "json_ok",
+      [toml_alias] parse_toml("a = 1") = "toml_ok"
+  end

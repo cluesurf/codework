@@ -1,0 +1,24 @@
+enum TrafficLight
+{
+    case red;
+    case yellow;
+    case green;
+}
+
+function next_light(TrafficLight $light) : TrafficLight
+{
+    // Leaving any case unhandled fails compilation without a wildcard arm.
+    return match ($light) {
+        TrafficLight::red => TrafficLight::green,
+        TrafficLight::green => TrafficLight::yellow,
+        TrafficLight::yellow => TrafficLight::red,
+    };
+}
+
+TrafficLight $next = next_light(.red);
+string $label = match ($next) {
+    .red => "Red",
+    .yellow => "Yellow",
+    .green => "Green",
+};
+echo $label;

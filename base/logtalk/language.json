@@ -1,0 +1,27 @@
+{
+  "slug": "logtalk",
+  "name": "Logtalk",
+  "category": "standard",
+  "tags": [
+    "logic",
+    "object_oriented",
+    "garbage_collected",
+    "interpreted",
+    "standard_library"
+  ],
+  "entry": "test.lgt",
+  "codeEntry": "code.lgt",
+  "testEntry": "test.lgt",
+  "versionCommand": [
+    "swilgt",
+    "-q",
+    "-g",
+    "current_logtalk_flag(version_data, V), write(V), nl, halt"
+  ],
+  "runCommand": [
+    "swilgt",
+    "-q",
+    "-g",
+    "logtalk_load('{source}'), halt"
+  ]
+}

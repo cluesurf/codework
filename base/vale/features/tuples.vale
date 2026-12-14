@@ -1,0 +1,9 @@
+import stdlib.*;
+
+exported func main() {
+  pair = ("Ada", 1843);
+  first = pair.0;
+  second = pair.1;
+  vassert(first == "Ada" and second == 1843, "tuple element mismatch");
+  println("{first} ({second})");
+}

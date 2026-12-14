@@ -1,0 +1,16 @@
+scheme CHANNELS =
+  class
+    channel
+      ch : Int
+
+    value
+      round_trip : Unit -> in ch out ch Int
+      round_trip() is
+        local variable doubled : Int := 0 in
+          ((ch ! 21) ++ (let n = ch ? in doubled := n * 2 end)) ;
+          doubled
+        end
+
+    axiom
+      [channel_doubled] round_trip() = 42
+  end

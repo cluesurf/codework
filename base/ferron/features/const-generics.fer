@@ -1,0 +1,20 @@
+use std.env.Env
+
+struct FixedVec[T, N: Int] {
+  items: Array[T, N],
+}
+
+impl[T, N: Int] FixedVec[T, N] {
+  fn len(self) -> Int {
+    return N
+  }
+
+  fn head(self) -> Option[T] {
+    return self.items.to_list().first()
+  }
+}
+
+fn main(env: Env) -> Unit {
+  let vec: FixedVec[Int, 3] = FixedVec { items: [1, 2, 3] }
+  env.console.print("len={vec.len()}, head={vec.head()}")  // len=3, head=Some(1)
+}

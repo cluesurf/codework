@@ -1,0 +1,14 @@
+module lexical_demo
+
+def make_base_adder : Proc(Int32, Int32)
+  base = 10
+  ->(x : Int32) : Int32 { x + base }
+end
+
+pub def call_from_shadowed_scope : Int32
+  add_base = make_base_adder
+  base = 100
+  add_base.call(5)
+end
+
+puts call_from_shadowed_scope

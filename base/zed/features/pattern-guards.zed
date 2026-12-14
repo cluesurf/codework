@@ -1,0 +1,8 @@
+comparePair(pair: (int, int)) -> Utf8String = match pair {
+  (x, y) where x == y -> "equal",
+  (x, y) where x > y -> "greater",
+  _ -> "less",
+};
+
+main() -> (Utf8String, Utf8String, Utf8String) =
+  (comparePair((3, 3)), comparePair((5, 2)), comparePair((1, 4)));

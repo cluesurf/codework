@@ -1,0 +1,18 @@
+// Idiomatic workaround: ordered range guards emulate structural range matching.
+pub fn classify_score(score: i64) -> str !{} {
+    if score == 100 {
+        return "perfect";
+    } else if score >= 80 && score <= 99 {
+        return "strong";
+    } else if score >= 60 && score <= 79 {
+        return "passing";
+    } else {
+        return "retry";
+    }
+}
+
+fn main() !{ IO } {
+    for score in [100, 88, 65, 42] {
+        println(f"{score} -> {classify_score(score)}");
+    }
+}

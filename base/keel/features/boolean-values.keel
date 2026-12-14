@@ -1,0 +1,10 @@
+module boolean_values
+
+test "enforces strict Bool operands for logical operations" {
+    let is_ready: Bool = true
+    let has_error: Bool = false
+    assert(is_ready && !has_error)
+    assert(!(!is_ready || has_error))
+    assert(!(false || (3 > 5)))
+    // if 1 {} // compile error: expected Bool, found Int
+}

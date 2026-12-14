@@ -1,0 +1,10 @@
+export function sumSquares(start: int, end: int): int {
+  let total: int = 0
+  for (let i: int = start; i <= end; i += 1) {
+    total += i * i
+  }
+  return total
+}
+
+console.log(sumSquares(1, 5))
+console.log(sumSquares(1, 3))

@@ -1,0 +1,9 @@
+use std.env.Env
+
+fn main(env: Env) -> Unit {
+  // Ferron string literals span multiple source lines directly.
+  let address = "Line 1
+Line 2"
+  let lines = address.lines()
+  env.console.print("{lines.len()}: {lines}")  // 2: ["Line 1", "Line 2"]
+}

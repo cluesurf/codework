@@ -1,0 +1,11 @@
+// Compile to WebAssembly (`webassembly-target.wasm` + `webassembly-target.mjs`):
+// marvin build --target wasm webassembly-target.marv
+fn add(a: i64, b: i64) -> i64 {
+    a + b
+}
+
+fn main() {
+    result := add(20, 22)
+    assert result == 42
+    print(result)
+}

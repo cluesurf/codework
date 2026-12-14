@@ -1,0 +1,26 @@
+{
+  "slug": "surrealql",
+  "name": "SurrealQL",
+  "category": "standard",
+  "tags": [
+    "query",
+    "graph",
+    "document",
+    "declarative",
+    "interpreted"
+  ],
+  "entry": "test.surql",
+  "codeEntry": "code.surql",
+  "testEntry": "test.surql",
+  "versionCommand": [
+    "surreal",
+    "version"
+  ],
+  "runCommand": [
+    "surreal",
+    "sql",
+    "--endpoint",
+    "memory",
+    "{source}"
+  ]
+}

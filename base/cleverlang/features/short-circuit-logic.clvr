@@ -1,0 +1,14 @@
+export fun safeDivides(divisor: I64, dividend: I64): Bool =
+  divisor != 0i64 && (dividend % divisor == 0i64)
+
+fun probeSideEffect(probeCount: &mut U64): Bool {
+  *probeCount = *probeCount + 1u64
+  true
+}
+
+export fun shortCircuitDemo(): (Bool, Bool, U64) {
+  var probeCount: U64 = 0u64
+  val safe = safeDivides(0i64, 10i64)
+  val skipped = true || probeSideEffect(&mut probeCount)
+  (safe, skipped, probeCount)
+}

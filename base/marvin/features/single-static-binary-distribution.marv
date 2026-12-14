@@ -1,0 +1,6 @@
+// Produces one static executable with zero shared-library dependencies:
+// marvin build single-static-binary-distribution.marv -o hello
+// ldd ./hello  -> not a dynamic executable
+fn main() {
+    print("Hello, Ada!")
+}

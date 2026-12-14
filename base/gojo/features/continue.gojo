@@ -1,0 +1,16 @@
+// continue skips the remaining loop body and advances to the next element.
+fn sumPositive(items: []int) -> int {
+    var total = 0
+    for item in items {
+        if item < 0 {
+            continue
+        }
+        total += item
+    }
+    return total
+}
+
+fn main() {
+    println(sumPositive([3, -1, 4, -2, 5]))
+    println(sumPositive([-5, -1]))
+}

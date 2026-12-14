@@ -1,0 +1,19 @@
+import Std.State.{State}
+
+fn safe_divides(divisor: Int, dividend: Int) -> Bool {
+  divisor != 0 && (dividend % divisor == 0)
+}
+
+fn probe_side_effect() -> Bool uses State[Int] {
+  state <- State
+  state.set(state.get() + 1)
+  True
+}
+
+@test
+fn short_circuit_skips_rhs() {
+  assert safe_divides(0, 10) == False
+  (outcome, probe_count) = State.run(0, || True || probe_side_effect())
+  assert outcome == True
+  assert probe_count == 0
+}

@@ -1,0 +1,10 @@
+# Double an integer value by multiplying it by two.
+fn double_value(n: Int) -> Int {
+  n * 2 # trailing comment ignored to end of line
+}
+
+@test
+fn double_value_cases() {
+  assert double_value(6) == 12
+  assert double_value(-3) == -6
+}

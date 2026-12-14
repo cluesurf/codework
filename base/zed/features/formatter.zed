@@ -1,0 +1,7 @@
+// Formatted with `zedc fmt` into canonical 2-space `CanonFmt(DotAssign)` layout.
+greet(name: Utf8String) -> Utf8String {
+  message = "Hello, ${name}!";
+  message
+}
+
+main() -> Utf8String = greet("Ada");

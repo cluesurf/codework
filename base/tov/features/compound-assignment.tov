@@ -1,0 +1,14 @@
+let callCounter: int = 0
+
+function getIndex(): int {
+  callCounter += 1
+  return 1
+}
+
+export function bumpSlot(counts: int[], indexFn: () => int): void {
+  counts[indexFn()] += 5
+}
+
+const counts: int[] = [10, 20]
+bumpSlot(counts, getIndex)
+console.log(counts[0], counts[1], callCounter)

@@ -1,0 +1,28 @@
+{
+  "slug": "clojurescript",
+  "name": "ClojureScript",
+  "category": "standard",
+  "tags": [
+    "functional",
+    "garbage_collected",
+    "transpiler",
+    "javascript",
+    "standard_library"
+  ],
+  "entry": "test.cljs",
+  "codeEntry": "code.cljs",
+  "testEntry": "test.cljs",
+  "versionCommand": [
+    "clj",
+    "--version"
+  ],
+  "runCommand": [
+    "clj",
+    "-M",
+    "-m",
+    "cljs.main",
+    "-re",
+    "node",
+    "{source}"
+  ]
+}

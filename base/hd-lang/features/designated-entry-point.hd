@@ -1,2 +1,6 @@
+# Execution starts at the designated `main` function and exits with status 0.
+fn startup_banner() -> string:
+    return "ready"
+
 pub fn main() -> void $ Console:
-    println("ready")
+    println(startup_banner())

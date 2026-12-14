@@ -1,0 +1,15 @@
+module secret_counter_demo
+
+pub class SecretCounter
+  @count : Int32 = 0
+
+  pub def next : Int32
+    @count += 1
+    @count
+  end
+end
+
+counter = SecretCounter.new
+puts counter.next
+puts counter.next
+# Accessing counter.count outside SecretCounter fails because @count has no getter.

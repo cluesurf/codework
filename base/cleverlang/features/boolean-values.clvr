@@ -1,0 +1,12 @@
+export fun checkFlags(): (Bool, Bool) {
+  val isReady: Bool = true
+  val hasError: Bool = false
+  val ok = isReady && !hasError
+  val failed = !isReady || hasError || (3i64 > 5i64)
+  // if (1i64) { return (true, false) } // Compile-time error: Bool is distinct from integer types.
+  (ok, failed)
+}
+
+law boolean_flags_verified():
+  checkFlags() == (true, false)
+  proof by simp

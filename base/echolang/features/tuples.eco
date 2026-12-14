@@ -1,0 +1,9 @@
+function format_pair((string, int32) $pair) : string
+{
+    string $first = $pair->0;
+    int32 $second = $pair->1;
+    return "{$first} ({$second})";
+}
+
+(string, int32) $pioneer = ("Ada", 1843);
+echo format_pair($pioneer);

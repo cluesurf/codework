@@ -1,0 +1,22 @@
+use std.env.Env
+
+fn parse_port(raw: String) -> Result[Int, String] {
+  return Int.parse(raw).map_err(|_| "invalid port")
+}
+
+fn check_privileged(port: Int) -> Result[Int, String] {
+  if port < 1024 {
+    return Err("privileged port")
+  }
+  return Ok(port)
+}
+
+fn open_port(raw: String) -> Result[Int, String] {
+  let port = parse_port(raw)?
+  return check_privileged(port)
+}
+
+fn main(env: Env) -> Unit {
+  env.console.print("{open_port("8080")}")  // Ok(8080)
+  env.console.print("{open_port("80")}")    // Err("privileged port")
+}

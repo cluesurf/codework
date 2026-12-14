@@ -1,0 +1,14 @@
+fun block_scope_demo() -> [int64, int64] {
+    const total: int64 = 10
+    let inner_total: int64 = 0
+    {
+        const total: int64 = 25
+        inner_total = total
+    }
+    return [inner_total, total]
+}
+
+fun main() {
+    const [inner_val, outer_val] = block_scope_demo()
+    println("{inner_val} {outer_val}")
+}

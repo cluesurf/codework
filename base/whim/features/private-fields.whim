@@ -1,0 +1,13 @@
+class SecretCounter {
+  private int $count = 0;
+
+  public function next(): int {
+    $this->count++;
+    return $this->count;
+  }
+}
+
+$counter = new SecretCounter();
+assert!($counter->next() == 1);
+assert!($counter->next() == 2);
+// Reading or writing $counter->count outside SecretCounter is a compile error.

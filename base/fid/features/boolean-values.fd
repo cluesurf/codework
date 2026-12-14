@@ -1,0 +1,10 @@
+fn main() !{ IO } {
+    val is_ready: bool = true;
+    val has_error: bool = false;
+    val can_run = is_ready && !has_error;
+    val failed = !is_ready || has_error;
+    val compared = false || (3 > 5);
+    // Integers are not accepted where bool is required:
+    // if 1 { println("invalid"); }
+    println(f"can_run={can_run} failed={failed} compared={compared}");
+}

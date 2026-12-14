@@ -1,0 +1,13 @@
+// calx.toml manifest in project root:
+// [package]
+// name = "greet-cli"
+// version = "0.1.0"
+//
+// [[bin]]
+// name = "greet-cli"
+// path = "src/main.calx"
+//
+// Build natively with: calx build --release
+fn main() {
+    println("Hello from greet-cli!")
+}

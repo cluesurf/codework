@@ -1,0 +1,8 @@
+$is_ready = true;
+$has_error = false;
+
+assert!(($is_ready && !$has_error) == true);
+assert!((!$is_ready || $has_error) == false);
+assert!((false || (3 > 5)) == false);
+assert!($is_ready is bool);
+// Integers like 1 are rejected where bool is required.

@@ -1,0 +1,12 @@
+scheme TYPE_ALIASES =
+  class
+    type
+      Point2D = Real >< Real
+
+    value
+      manhattan : Point2D -> Real
+      manhattan(x, y) is abs x + abs y
+
+    test_case
+      [interchangeable_tuple] manhattan((3.0, 4.0)) = 7.0
+  end

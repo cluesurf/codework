@@ -1,0 +1,8 @@
+safe_div(a: int, b: int where b != 0) -> int = a div b;
+
+guarded_div(a: int, b: int) -> int = if b != 0 then safe_div(a, b) else 0;
+
+main() -> (int, int) {
+  // An unguarded call `safe_div(10, 0)` is rejected statically by precondition verification.
+  (safe_div(10, 2), guarded_div(10, 0))
+}

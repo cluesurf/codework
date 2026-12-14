@@ -1,0 +1,8 @@
+fn main() {
+    let greeting = "Hello, \"world\"\n"
+    let length = greeting.len()
+    let ends_with_newline = greeting.ends_with("\n")
+
+    println("length={length} newline={ends_with_newline}")
+    print("{greeting}")
+}

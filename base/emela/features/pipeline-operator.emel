@@ -1,0 +1,22 @@
+fn capitalize_word(word: String) -> String {
+  if String.length(word) == 0 {
+    ""
+  } else {
+    head = String.slice(word, 0, 1) |> String.to_upper
+    tail = String.slice(word, 1, String.length(word)) |> String.to_lower
+    "#{head}#{tail}"
+  }
+}
+
+fn normalize_name(raw: String) -> String {
+  raw
+    |> String.trim
+    |> String.split_whitespace
+    |> List.map(capitalize_word)
+    |> String.join(" ")
+}
+
+@test
+fn normalize_ada() {
+  assert (" ada lovelace " |> normalize_name) == "Ada Lovelace"
+}

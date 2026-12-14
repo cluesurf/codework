@@ -1,0 +1,9 @@
+fn apply_twice(transform: fn(i32) -> i32, value: i32) -> i32 {
+    return transform(transform(value))
+}
+
+fn main() {
+    let added = apply_twice(|x: i32| x + 3, 4)
+    let doubled = apply_twice(|x: i32| x * 2, 3)
+    println("{added} {doubled}")
+}

@@ -1,0 +1,25 @@
+use std.os
+
+struct Channel {
+    payload: i64,
+    ready: bool,
+}
+
+fn producer(channel: *Channel) {
+    channel.payload = 42
+    // Marvin atomics are sequentially consistent, establishing release-acquire ordering.
+    atomic_store(&channel.ready, true)
+}
+
+fn main() {
+    channel := Channel{payload: 0, ready: false}
+    worker, ok := thread_spawn(producer, &channel)
+    assert ok
+    while !atomic_load(&channel.ready) {
+    }
+    observed := channel.payload
+    thread_join(&worker)
+    region_free(&worker.region)
+    assert observed == 42
+    print(observed)
+}

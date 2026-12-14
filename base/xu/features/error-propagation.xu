@@ -1,0 +1,32 @@
+@main
+#errors
+#strconv
+
+fn parse_port(raw string) int {
+    port := strconv.parse_int(raw) >>>
+    if port < 1 || port > 65535 {
+        >> errors.new("port out of range")
+    }
+    << port
+}
+
+fn check_privileged(port int) int {
+    if port < 1024 {
+        >> errors.new("privileged port")
+    }
+    << port
+}
+
+fn open_port(raw string) int {
+    port := parse_port(raw) >>>
+    << check_privileged(port) >>>
+}
+
+fn main() int {
+    ok := open_port("8080") >>> (err) {
+        println("error: ${err.msg()}")
+        << 1
+    }
+    println("opened ${ok}")
+    << 0
+}

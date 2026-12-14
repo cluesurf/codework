@@ -1,0 +1,9 @@
+pub fn summarize() -> i64 !{} {
+    val count = 42;
+    val scores = [1.5, 2.5];
+    return count + scores.len();
+}
+
+fn main() !{ IO } {
+    println(f"{summarize()}");
+}

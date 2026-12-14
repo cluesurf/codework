@@ -1,0 +1,26 @@
+{
+  "slug": "mermaid",
+  "name": "Mermaid",
+  "category": "standard",
+  "domainPack": "pack-markup-ui",
+  "tags": [
+    "diagramming",
+    "declarative",
+    "markdown",
+    "standard_library"
+  ],
+  "entry": "test.mmd",
+  "codeEntry": "code.mmd",
+  "testEntry": "test.mmd",
+  "versionCommand": [
+    "mmdc",
+    "--version"
+  ],
+  "runCommand": [
+    "mmdc",
+    "-i",
+    "{code}",
+    "-o",
+    "{buildDirectory}/out.svg"
+  ]
+}

@@ -1,0 +1,7 @@
+fn main() !{ IO } {
+    val greeting: str = "Hello, \"world\"\n";
+    val size = greeting.len();
+    val ends_lf = greeting.ends_with("\n");
+    println(f"len={size} ends_with_lf={ends_lf}");
+    print(greeting);
+}

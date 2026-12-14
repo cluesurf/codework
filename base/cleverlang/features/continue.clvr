@@ -1,0 +1,15 @@
+export fun sumPositive(items: &Vec<I64>): I64 {
+  var total: I64 = 0i64
+  for (item in items) {
+    if (*item < 0i64) {
+      continue
+    }
+    total = total + *item
+  }
+  total
+}
+
+export fun main(io: Io): Unit {
+  val items: Vec<I64> = [3i64, -1i64, 4i64, -2i64, 5i64]
+  io.println("${sumPositive(&items)}")
+}

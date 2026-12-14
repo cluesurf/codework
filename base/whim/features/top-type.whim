@@ -1,0 +1,12 @@
+function describe_any(mixed $value): string {
+  return match ($value) {
+    $n @ int => '' . $n,
+    $s @ string => $s,
+    $b @ bool => $b ? 'true' : 'false',
+    $_ => 'other',
+  };
+}
+
+assert!(describe_any(42) == '42');
+assert!(describe_any('ok') == 'ok');
+assert!(describe_any(true) == 'true');

@@ -1,0 +1,20 @@
+# Workaround: iyi matches numeric values and ranges exhaustively with `case`/`when`.
+module score_demo
+
+pub def classify_score(score : Int32) : String
+  case score
+  when 100
+    "perfect"
+  when 80..99
+    "strong"
+  when 60..79
+    "passing"
+  else
+    "retry"
+  end
+end
+
+puts classify_score(100)
+puts classify_score(88)
+puts classify_score(65)
+puts classify_score(42)

@@ -1,0 +1,11 @@
+# Compile directly to a standalone native binary via C11:
+# emela build --target native
+# ./target/emela/native/hello
+import Std.Console.{Console, SystemConsole}
+
+fn main() {
+  with SystemConsole {
+    console <- Console
+    console.print_line("Hello, Ada!")
+  }
+}

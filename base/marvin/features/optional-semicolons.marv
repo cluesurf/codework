@@ -1,0 +1,16 @@
+fn sum_pair(a: i64, b: i64) -> i64 {
+    left := a + 1
+    right := b + 1
+    left + right
+}
+
+fn sum_pair_semicolons(a: i64, b: i64) -> i64 {
+    left := a + 1; right := b + 1; return left + right
+}
+
+fn main() {
+    assert sum_pair(3, 4) == 9
+    assert sum_pair(0, 0) == 2
+    assert sum_pair_semicolons(3, 4) == 9
+    print(sum_pair(3, 4), sum_pair(0, 0))
+}

@@ -1,0 +1,7 @@
+pub fn format_status(name: str, unread_count: i64) -> String !{} {
+    return f"Hello, {name} ({unread_count} unread)";
+}
+
+fn main() !{ IO } {
+    println(format_status("Ada", 3));
+}

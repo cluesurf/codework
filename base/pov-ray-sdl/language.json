@@ -1,0 +1,25 @@
+{
+  "slug": "pov-ray-sdl",
+  "name": "POV-Ray SDL",
+  "category": "dsl",
+  "domainPack": "pack-scientific-hdl-gpu",
+  "tags": [
+    "declarative",
+    "ray_tracing",
+    "procedural",
+    "interpreted"
+  ],
+  "entry": "test.pov",
+  "codeEntry": "code.pov",
+  "testEntry": "test.pov",
+  "versionCommand": [
+    "povray",
+    "--version"
+  ],
+  "runCommand": [
+    "povray",
+    "+I{source}",
+    "+O{artifact}.png",
+    "-D"
+  ]
+}

@@ -1,0 +1,9 @@
+// Pure module: without `Env`, `Fs`, or `Clock` parameters, I/O is impossible.
+pub fn normalize_name(text: String) -> String {
+  return text.trim().to_lower()
+}
+
+#[test("normalizes names deterministically")]
+fn normalizes_ada() -> Unit {
+  expect.equal(normalize_name(" Ada "), "ada")
+}

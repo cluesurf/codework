@@ -1,0 +1,9 @@
+// Execute directly via the built-in interpreter with zero build artifacts on disk:
+//   fid run source-interpretation.fd
+fn greeting(name: str) -> String !{} {
+    return f"Hello, {name}!";
+}
+
+fn main() !{ IO } {
+    println(greeting("Ada"));
+}

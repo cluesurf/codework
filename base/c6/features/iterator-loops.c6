@@ -1,0 +1,19 @@
+#include <stddef.h>
+#include <stdio.h>
+#include <string.h>
+
+size_t total_chars(const char *[:] words)
+{
+    size_t total = 0;
+    foreach (const char *word in words) {
+        total += strlen(word);
+    }
+    return total;
+}
+
+int main(void)
+{
+    const char *words[3] = { "ant", "bear", "cat" };
+    printf("%zu\n", total_chars(words[0..3]));
+    return 0;
+}

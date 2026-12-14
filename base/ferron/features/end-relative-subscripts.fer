@@ -1,0 +1,10 @@
+use std.env.Env
+
+fn last_two(values: List[Int]) -> (Int, Int) {
+  // `^k` indexes from the end of a list (`len - k`).
+  return (values[^1], values[^2])
+}
+
+fn main(env: Env) -> Unit {
+  env.console.print("{last_two([10, 20, 30, 40, 50])}")  // (50, 40)
+}

@@ -1,0 +1,27 @@
+enum FormulaError {
+    DivZero,
+}
+
+fn safe_divide(numerator: i32, divisor: i32) -> i32 ! FormulaError {
+    if divisor == 0 {
+        fail FormulaError.DivZero
+    }
+    return numerator / divisor
+}
+
+fn evaluate_formula(divisor: i32) -> i32 ! FormulaError {
+    let quotient = try safe_divide(10, divisor)
+    return quotient + 5
+}
+
+fn format_result(res: i32 ! FormulaError) -> String {
+    return match res {
+        Ok(value) => "{value}",
+        Err(FormulaError.DivZero) => "#DIV/0!",
+    }
+}
+
+fn main() {
+    println("{format_result(evaluate_formula(5))}")
+    println("{format_result(evaluate_formula(0))}")
+}

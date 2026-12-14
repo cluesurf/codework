@@ -1,0 +1,16 @@
+module pretest_loops
+
+fn halvings(n: Int) -> Int {
+    let mut current = n
+    let mut steps = 0
+    while current > 1 {
+        current /= 2
+        steps += 1
+    }
+    steps
+}
+
+test "evaluates while condition before entering loop body" {
+    assert_eq(halvings(16), 4)
+    assert_eq(halvings(1), 0)
+}

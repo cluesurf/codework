@@ -1,0 +1,14 @@
+// Struct records group named typed fields with direct dot access.
+struct Book {
+    title: String
+    pages: int
+}
+
+fn formatBook(book: Book) -> String {
+    return "${book.title} (${book.pages} pages)"
+}
+
+fn main() {
+    let sicp = Book{title: "SICP", pages: 657}
+    println(formatBook(sicp))
+}

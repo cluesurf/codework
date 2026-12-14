@@ -1,0 +1,8 @@
+// Project manifest `tov.json` declares the entry target for `tov build`:
+// { "name": "greet-cli", "entry": "src/main.tov", "out": "greet-cli" }
+// Build and run with: tov build src/main.tov -o greet-cli && ./greet-cli
+export function greet(name: string): string {
+  return `Hello, ${name}!`
+}
+
+console.log(greet("Ada"))

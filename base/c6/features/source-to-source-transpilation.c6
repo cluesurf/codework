@@ -1,0 +1,15 @@
+// Transpile .c6 source into readable C99 and compile with any C compiler:
+//   c6c --emit-c source-to-source-transpilation.c6 -o greet.c
+//   cc -O2 greet.c -o greet && ./greet
+#include <stdio.h>
+
+const char *greet(const char *name)
+{
+    return @f"Hello, {name}!";
+}
+
+int main(void)
+{
+    puts(greet("Ada"));
+    return 0;
+}

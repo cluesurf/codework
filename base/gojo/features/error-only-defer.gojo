@@ -1,0 +1,24 @@
+// errdefer runs cleanup only when the enclosing function returns an error.
+enum InitError {
+    SetupFailed
+}
+
+struct Handle {
+    id: int
+    active: bool = true
+
+    fn rollback(inout self) {
+        self.active = false
+    }
+}
+
+fn createHandle(shouldFail: bool) -> Handle ! InitError {
+    var handle = Handle{id: 1}
+    errdefer {
+        handle.rollback()
+    }
+    if shouldFail {
+        return InitError.SetupFailed
+    }
+    return handle
+}

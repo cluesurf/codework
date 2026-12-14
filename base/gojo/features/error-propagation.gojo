@@ -1,0 +1,27 @@
+// Typed T ! E error unions propagate failures statically across call boundaries.
+use std/strconv
+
+enum PortError {
+    InvalidPort
+    PrivilegedPort
+}
+
+fn parsePort(raw: str) -> u16 ! PortError {
+    let n = strconv.parseInt(raw) catch _ { return PortError.InvalidPort }
+    if n < 1 || n > 65535 {
+        return PortError.InvalidPort
+    }
+    return u16(n)
+}
+
+fn checkPrivileged(port: u16) -> u16 ! PortError {
+    if port < 1024 {
+        return PortError.PrivilegedPort
+    }
+    return port
+}
+
+fn openPort(raw: str) -> u16 ! PortError {
+    let port = try parsePort(raw)
+    return try checkPrivileged(port)
+}

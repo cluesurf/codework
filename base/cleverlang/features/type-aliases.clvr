@@ -1,0 +1,9 @@
+type Point2D = (F64, F64)
+
+export fun manhattan(p: Point2D): F64 =
+  p.0.abs() + p.1.abs()
+
+export fun main(io: Io): Unit {
+  val originOffset = (3.0, 4.0)
+  io.println("${manhattan(originOffset)}")
+}

@@ -1,0 +1,18 @@
+module null_safety
+
+fn find_city(code: String) -> Option[String] {
+    if code == "BKY" {
+        Some("Berkeley")
+    } else {
+        None
+    }
+}
+
+fn city_or_unknown(code: String) -> String {
+    find_city(code) ?? "unknown"
+}
+
+test "checks Option presence statically before dereferencing" {
+    assert_eq(city_or_unknown("BKY"), "Berkeley")
+    assert_eq(city_or_unknown("ZZZ"), "unknown")
+}

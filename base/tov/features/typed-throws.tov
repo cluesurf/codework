@@ -1,0 +1,29 @@
+export type PortErrorKind = "Empty" | "OutOfRange"
+
+export class PortError extends Error {
+  constructor(readonly kind: PortErrorKind) {
+    super(kind)
+    this.name = "PortError"
+  }
+}
+
+export function parsePort(text: string): int throws PortError {
+  if (text.length === 0) throw new PortError("Empty")
+  const value = parseInt(text, 10)
+  if (Number.isNaN(value) || value < 1 || value > 65535) throw new PortError("OutOfRange")
+  return value
+}
+
+export function describePort(text: string): string {
+  try {
+    return `port ${try parsePort(text)}`
+  } catch (err) {
+    const kind: PortErrorKind = err.kind
+    switch (kind) {
+      case "Empty": return "empty input"
+      case "OutOfRange": return "out of range"
+    }
+  }
+}
+
+console.log(describePort("8080"), describePort(""))

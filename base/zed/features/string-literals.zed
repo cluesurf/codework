@@ -1,0 +1,6 @@
+greeting() -> Utf8String = "Hello, \"world\"\n";
+
+main() -> (Utf8String, int) {
+  text = greeting();
+  (text, text.len)
+}

@@ -1,0 +1,31 @@
+{
+  "slug": "seed7",
+  "name": "Seed7",
+  "category": "standard",
+  "tags": [
+    "imperative",
+    "object_oriented",
+    "macro",
+    "garbage_collected",
+    "interpreted",
+    "aot",
+    "c",
+    "standard_library"
+  ],
+  "entry": "test.sd7",
+  "codeEntry": "code.s7i",
+  "testEntry": "test.sd7",
+  "versionCommand": [
+    "s7",
+    "-v"
+  ],
+  "buildCommand": [
+    "s7c",
+    "-O2",
+    "{source}"
+  ],
+  "runCommand": [
+    "s7",
+    "{source}"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "slug": "scilab",
+  "name": "Scilab",
+  "category": "standard",
+  "tags": [
+    "array",
+    "reference_counted",
+    "interpreted",
+    "standard_library"
+  ],
+  "entry": "test.sce",
+  "codeEntry": "code.sce",
+  "testEntry": "test.sce",
+  "versionCommand": [
+    "scilab-cli",
+    "-version"
+  ],
+  "runCommand": [
+    "scilab-cli",
+    "-nb",
+    "-f",
+    "{source}"
+  ]
+}

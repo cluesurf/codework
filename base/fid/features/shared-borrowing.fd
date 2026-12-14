@@ -1,0 +1,9 @@
+fn main() !{ IO } {
+    var score: i64 = 10;
+    val ref_a = &score;
+    val ref_b = &score;
+    // Mutating score while ref_a or ref_b is active fails compilation:
+    // score = 20;
+    val sum = *ref_a + *ref_b;
+    println(f"{sum}");
+}

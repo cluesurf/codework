@@ -1,0 +1,22 @@
+@main
+
+struct SideEffectProbe {
+    count int
+}
+
+fn (p $&SideEffectProbe) trigger() bool {
+    p.count += 1
+    << true
+}
+
+fn safe_divides(divisor int, dividend int) bool {
+    << divisor != 0 && (dividend % divisor == 0)
+}
+
+fn main() int {
+    $probe := SideEffectProbe{count: 0}
+    div_ok := safe_divides(0, 10)
+    or_ok := true || probe.trigger()
+    println("div=${div_ok} or=${or_ok} probe=${probe.count}")
+    << 0
+}

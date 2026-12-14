@@ -1,0 +1,12 @@
+const ports: Record<string, int> = {
+  http: 80,
+  https: 443,
+  ssh: 22,
+}
+
+export function lookupPort(service: string): int | undefined {
+  return ports[service]
+}
+
+console.log(lookupPort("https"))
+console.log(lookupPort("ssh"))

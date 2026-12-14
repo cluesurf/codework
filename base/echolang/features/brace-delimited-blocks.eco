@@ -1,0 +1,14 @@
+function clamp(int32 $value, int32 $low, int32 $high) : int32
+{
+    if ($value < $low) {
+        return $low;
+    } else if ($value > $high) {
+        return $high;
+    } else {
+        return $value;
+    }
+}
+
+echo clamp(15, 0, 10);
+echo clamp(-3, 0, 10);
+echo clamp(7, 0, 10);

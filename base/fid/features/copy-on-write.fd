@@ -1,0 +1,9 @@
+fn main() !{ IO } {
+    val original: Vec<i64> = [10, 20, 30];
+    // Assignment shares the underlying buffer with zero allocation.
+    var copy = original;
+    // Mutating copy clones storage lazily, leaving original intact.
+    copy[0] = 99;
+    println(f"original=[{original[0]}, {original[1]}, {original[2]}]");
+    println(f"copy=[{copy[0]}, {copy[1]}, {copy[2]}]");
+}

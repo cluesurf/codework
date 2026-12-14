@@ -1,0 +1,19 @@
+@main
+
+@obligation
+struct FileHandle {
+    fd int
+}
+
+fn (h FileHandle) close() {
+    descriptor := h.fd
+    println("closed fd=${descriptor}")
+}
+
+fn main() int {
+    handle1 := FileHandle{fd: 7}
+    handle2 := handle1
+    // `handle1` was moved into `handle2`; calling `handle1.close()` fails compilation.
+    handle2.close()
+    << 0
+}

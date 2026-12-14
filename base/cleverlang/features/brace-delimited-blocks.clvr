@@ -1,0 +1,15 @@
+export fun clamp(value: I64, low: I64, high: I64): I64 {
+  if (value < low) {
+    return low
+  }
+  if (value > high) {
+    return high
+  }
+  value
+}
+
+export fun main(io: Io): Unit {
+  io.println("${clamp(15i64, 0i64, 10i64)}")
+  io.println("${clamp(-3i64, 0i64, 10i64)}")
+  io.println("${clamp(7i64, 0i64, 10i64)}")
+}

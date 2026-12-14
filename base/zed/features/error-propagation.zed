@@ -1,0 +1,17 @@
+type OpenResult = int[1024..=65535] | #invalidPort | #privilegedPort;
+
+parsePort(raw: Utf8String) -> int[1..=65535] | #invalidPort = match raw {
+  "8080" -> 8080,
+  "80" -> 80,
+  _ -> #invalidPort,
+};
+
+checkPrivileged(port: int[1..=65535]) -> int[1024..=65535] | #privilegedPort =
+  if port < 1024 then #privilegedPort else port;
+
+openPort(raw: Utf8String) -> OpenResult = match parsePort(raw) {
+  #invalidPort -> #invalidPort,
+  port -> checkPrivileged(port),
+};
+
+main() -> (OpenResult, OpenResult) = (openPort("8080"), openPort("80"));

@@ -1,0 +1,17 @@
+use std.env.Env
+
+fn inner() -> Iter[Int] {
+  yield 1
+  yield 2
+}
+
+fn all_items() -> Iter[Int] {
+  yield 0
+  yield from inner()
+  yield 3
+}
+
+fn main(env: Env) -> Unit {
+  let collected: List[Int] = all_items().collect()
+  env.console.print("{collected}")  // [0, 1, 2, 3]
+}

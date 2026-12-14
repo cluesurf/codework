@@ -1,0 +1,16 @@
+struct ScopeGuard { name: Utf8String }
+
+dropLabel(guard: ScopeGuard) -> Utf8String = "drop:${guard.name}";
+
+// Perceus deterministic resource cleanup runs in strict reverse initialization order on scope exit.
+runNestedScopes() -> [Utf8String] {
+  outer = ScopeGuard(name: "outer");
+  innerDrop = {
+    inner = ScopeGuard(name: "inner");
+    dropLabel(inner)
+  };
+  outerDrop = dropLabel(outer);
+  [innerDrop, outerDrop]
+}
+
+main() -> [Utf8String] = runNestedScopes();

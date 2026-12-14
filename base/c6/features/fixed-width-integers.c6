@@ -1,0 +1,13 @@
+#include <stdint.h>
+#include <stdio.h>
+
+int main(void)
+{
+    int8_t small = 127;
+    uint16_t port = 65535;
+    int64_t counter = 1000000000000LL;
+    printf("int8=%zu uint16=%zu int64=%zu\n",
+        sizeof(small), sizeof(port), sizeof(counter));
+    printf("values=%d %u %lld\n", small, port, (long long)counter);
+    return 0;
+}

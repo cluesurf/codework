@@ -1,0 +1,26 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+int!error parse_port(const char *raw)
+{
+    char *end = NULL;
+    long value = strtol(raw, &end, 10);
+    if (end == raw || *end != '\0' || value < 1 || value > 65535) {
+        return err(1, "invalid port");
+    }
+    return (int)value;
+}
+
+int!error check_privileged(int port)
+{
+    if (port < 1024) {
+        return err(2, "privileged port");
+    }
+    return port;
+}
+
+int!error open_port(const char *raw)
+{
+    int port = try parse_port(raw);
+    return check_privileged(port);
+}

@@ -1,0 +1,16 @@
+fn block_scope_demo() -> (i64, i64) {
+    total := 10
+    inner_total := 0
+    {
+        total := 25
+        inner_total = total
+    }
+    (inner_total, total)
+}
+
+fn main() {
+    inner_val, outer_val := block_scope_demo()
+    assert inner_val == 25
+    assert outer_val == 10
+    print(inner_val, outer_val)
+}

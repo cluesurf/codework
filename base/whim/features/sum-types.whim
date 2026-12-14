@@ -1,0 +1,20 @@
+interface Shape for Circle, Rectangle {}
+
+final readonly class Circle implements Shape {
+  public function __construct(public float $radius) {}
+}
+
+final readonly class Rectangle implements Shape {
+  public function __construct(public float $width, public float $height) {}
+}
+
+function area(Shape $shape): float {
+  return match ($shape) {
+    $c @ Circle => 3.141592653589793 * $c->radius * $c->radius,
+    $r @ Rectangle => $r->width * $r->height,
+  };
+}
+
+assert!(area(new Rectangle(3.0, 4.0)) == 12.0);
+$circle_area = area(new Circle(2.0));
+assert!($circle_area > 12.566 && $circle_area < 12.567);

@@ -1,0 +1,25 @@
+struct PointStruct
+{
+    int32 $x;
+}
+
+class PointClass
+{
+    public int32 $x;
+
+    public function __construct(int32 $x)
+    {
+        $this->x = $x;
+    }
+}
+
+PointStruct $original_struct = PointStruct(1);
+PointStruct $copy_struct = $original_struct;
+$copy_struct->x = 99;
+
+PointClass $original_class = PointClass(1);
+PointClass $copy_class = $original_class;
+$copy_class->x = 99;
+
+echo "struct={$original_struct->x},{$copy_struct->x}";
+echo "class={$original_class->x},{$copy_class->x}";

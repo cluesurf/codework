@@ -1,0 +1,13 @@
+function sum_positive(vec<int> $items): int {
+  $total = 0;
+  foreach ($items as $item) {
+    if ($item < 0) {
+      continue;
+    }
+    $total = $total + $item;
+  }
+  return $total;
+}
+
+assert!(sum_positive(vec[3, -1, 4, -2, 5]) == 12);
+assert!(sum_positive(vec[-5, -1]) == 0);

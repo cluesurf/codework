@@ -1,0 +1,9 @@
+const maskA: u32 = 0b1100
+const maskB: u32 = 0b1010
+
+const andBits: u32 = maskA & maskB
+const orBits: u32 = maskA | maskB
+const xorBits: u32 = maskA ^ maskB
+const notBits: u32 = (~maskA) & 0xF
+
+console.log(andBits, orBits, xorBits, notBits)

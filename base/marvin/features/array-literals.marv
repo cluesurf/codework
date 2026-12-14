@@ -1,0 +1,10 @@
+fn inspect_primes() -> (i64, i64, i64) {
+    primes := [5]i64{2, 3, 5, 7, 11}
+    (len(primes), primes[0], primes[len(primes) - 1])
+}
+
+fn main() {
+    count, first, last := inspect_primes()
+    assert count == 5 && first == 2 && last == 11
+    print(count, first, last)
+}

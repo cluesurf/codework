@@ -1,0 +1,19 @@
+import stdlib.*;
+import stdlib.collections.list.*;
+
+func totalChars(words &List<str>) int {
+  total = 0;
+  foreach word in words {
+    set total = total + word.len();
+  }
+  return total;
+}
+
+exported func main() {
+  words = List<str>();
+  foreach w in [#]("ant", "bear", "cat") { words.add(w); }
+  empty = List<str>();
+  vassert(totalChars(&words) == 10, "expected 10");
+  vassert(totalChars(&empty) == 0, "expected 0");
+  println(totalChars(&words));
+}

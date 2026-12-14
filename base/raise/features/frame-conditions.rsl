@@ -1,0 +1,21 @@
+scheme FRAME_CONDITIONS =
+  class
+    variable
+      px : Int := 0,
+      qx : Int := 5
+
+    value
+      -- Write frame restricts set_px to mutating px only; writing qx is rejected.
+      set_px : Int -> write px Unit
+      set_px(v) is px := v
+
+    axiom
+      [disjoint_preserved]
+        (qx = 5) => (set_px(9) ; qx = 5)
+
+    test_case
+      [check_frame]
+        qx := 5 ;
+        set_px(9) ;
+        px = 9 /\ qx = 5
+  end

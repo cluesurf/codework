@@ -1,0 +1,8 @@
+import stdlib.*;
+
+exported func main() {
+  greeting = "Hello, \"world\"\n";
+  vassert(greeting.len() == 15, "expected 15 bytes including newline");
+  vassert(greeting.charAt(14).toAscii() == 10, "expected trailing line feed");
+  print(greeting);
+}

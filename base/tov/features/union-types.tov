@@ -1,0 +1,9 @@
+export function formatId(id: int | string): string {
+  if (typeof id === "string") {
+    return `@${id}`
+  }
+  return `#${id}`
+}
+
+console.log(formatId(42))
+console.log(formatId("ada"))

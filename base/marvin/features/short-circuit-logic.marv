@@ -1,0 +1,18 @@
+fn safe_divides(divisor: i64, dividend: i64) -> bool {
+    divisor != 0 && dividend % divisor == 0
+}
+
+fn probe_side_effect(probe_count: *i64) -> bool {
+    *probe_count += 1
+    true
+}
+
+fn main() {
+    probe_count := 0
+    divisible := safe_divides(0, 10)
+    skipped := true || probe_side_effect(&probe_count)
+    assert !divisible
+    assert skipped
+    assert probe_count == 0
+    print(divisible, skipped, probe_count)
+}

@@ -1,0 +1,13 @@
+@main
+
+fn read_at(numbers &[$]int, index int) int {
+    << numbers[index]
+}
+
+fn main() int {
+    numbers := [10, 20, 30]
+    valid := read_at(&numbers, 2)
+    // Calling `read_at(&numbers, 5)` traps immediately with a runtime bounds error.
+    println("${valid}")
+    << 0
+}

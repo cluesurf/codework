@@ -1,0 +1,14 @@
+struct FileHandle { path: Utf8String }
+
+type LinearHandle = FileHandle with mustConsume(by: [closeHandle], else: "file handle must be closed once");
+
+openHandle(path: Utf8String) -> LinearHandle = FileHandle(path:);
+
+closeHandle(handle: LinearHandle) -> Utf8String = "closed:${handle.path}";
+
+withHandle(path: Utf8String) -> Utf8String {
+  handle = openHandle(path);
+  closeHandle(handle)
+}
+
+main() -> Utf8String = withHandle("/tmp/report.txt");

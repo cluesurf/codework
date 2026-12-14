@@ -1,0 +1,20 @@
+class TokenIssuer {
+  final public function algorithm(): string {
+    return 'SHA-256';
+  }
+
+  public function label(): string {
+    return 'base';
+  }
+}
+
+class CustomIssuer extends TokenIssuer {
+  public function label(): string {
+    return 'custom';
+  }
+  // Overriding final method algorithm() is rejected at compile time.
+}
+
+$issuer = new CustomIssuer();
+assert!($issuer->algorithm() == 'SHA-256');
+assert!($issuer->label() == 'custom');

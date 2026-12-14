@@ -1,0 +1,24 @@
+{
+  "slug": "clash",
+  "name": "Clash",
+  "category": "dsl",
+  "tags": [
+    "hardware_description",
+    "functional",
+    "declarative",
+    "transpiler",
+    "static_typing"
+  ],
+  "entry": "Test.hs",
+  "codeEntry": "Code.hs",
+  "testEntry": "Test.hs",
+  "versionCommand": [
+    "clash",
+    "--version"
+  ],
+  "runCommand": [
+    "clash",
+    "--verilog",
+    "{source}"
+  ]
+}

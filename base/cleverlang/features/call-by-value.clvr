@@ -1,0 +1,15 @@
+export fun addTenLocally(amount: I64): I64 {
+  var localAmount = amount
+  localAmount = localAmount + 10i64
+  localAmount
+}
+
+export fun inspectPrice(): (I64, I64) {
+  val price: I64 = 50i64
+  val updated = addTenLocally(price)
+  (updated, price)
+}
+
+law caller_price_unchanged():
+  inspectPrice() == (60i64, 50i64)
+  proof by simp

@@ -1,0 +1,10 @@
+// Compute twice the given integer value.
+fun double_value(n: int64) -> int64 {
+    return 2 * n // multiply input by two
+}
+
+fun main() {
+    const pos = double_value(6)
+    const neg = double_value(-3)
+    println("{pos} {neg}")
+}

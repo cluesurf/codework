@@ -1,0 +1,16 @@
+import stdlib.*;
+
+func addTenLocally(amount_in int) int {
+  amount = amount_in;
+  set amount = amount + 10;
+  return amount;
+}
+
+exported func main() {
+  price = 50;
+  adjusted = addTenLocally(price);
+  zero_case = addTenLocally(0);
+  vassert(adjusted == 60 and price == 50, "caller price must stay 50");
+  vassert(zero_case == 10, "expected 10");
+  println("adjusted={adjusted} price={price}");
+}

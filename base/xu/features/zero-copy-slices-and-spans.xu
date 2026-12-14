@@ -1,0 +1,18 @@
+@main
+
+fn sum_span(values &[$]int) int {
+    $total := 0
+    for value in values {
+        total += value
+    }
+    << total
+}
+
+fn main() int {
+    data := [10, 20, 30, 40, 50]
+    middle := data[1:4]
+    total := sum_span(middle)
+    same_addr := (&middle[0] as *raw int) == (&data[1] as *raw int)
+    println("sum=${total} zero_copy=${same_addr}")
+    << 0
+}

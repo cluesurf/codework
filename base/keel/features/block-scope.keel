@@ -1,0 +1,16 @@
+module block_scope
+
+fn block_scope_demo() -> (Int, Int) {
+    let total = 10
+    let inner_total = {
+        let total = 25
+        total
+    }
+    (inner_total, total)
+}
+
+test "confines shadowed bindings to their enclosing block" {
+    let (inner_total, outer_total) = block_scope_demo()
+    assert_eq(inner_total, 25)
+    assert_eq(outer_total, 10)
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "freemarker",
+  "name": "FreeMarker",
+  "category": "standard",
+  "domainPack": "pack-markup-ui",
+  "tags": [
+    "templating",
+    "jvm",
+    "garbage_collected",
+    "interpreted",
+    "external_dependencies"
+  ],
+  "entry": "test.ftl",
+  "codeEntry": "code.ftl",
+  "testEntry": "test.ftl",
+  "versionCommand": [
+    "java",
+    "-version"
+  ],
+  "runCommand": [
+    "java",
+    "-jar",
+    "freemarker-cli.jar",
+    "{code}"
+  ]
+}

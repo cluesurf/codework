@@ -1,0 +1,11 @@
+module early_return_demo
+
+pub def first_even(numbers : Array(Int32)) : Int32
+  numbers.each do |number|
+    return number if number % 2 == 0
+  end
+  -1
+end
+
+puts first_even([1, 3, 8, 10])
+puts first_even([1, 3, 5])

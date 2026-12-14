@@ -1,0 +1,28 @@
+import Std.Array.{Array}
+import Std.Gc.{Gc, Weak}
+
+type Node(value: String, link: Array[Option[Node]])
+
+fn make_orphan_cycle() -> (Weak[Node], Weak[Node]) {
+  orphan_a = Node(value: "orphanA", link: Array.filled(1, None))
+  orphan_b = Node(value: "orphanB", link: Array.filled(1, Some(orphan_a)))
+  Array.set(orphan_a.link, 0, Some(orphan_b))
+  (Weak.from(orphan_a), Weak.from(orphan_b))
+}
+
+fn verify_tracing_gc() -> (String, Bool) {
+  tail = Node(value: "tail", link: Array.filled(1, None))
+  middle = Node(value: "middle", link: Array.filled(1, Some(tail)))
+  head = Node(value: "head", link: Array.filled(1, Some(middle)))
+  (weak_a, weak_b) = make_orphan_cycle()
+  Gc.collect()
+  tail_value = Array.get(head.link, 0) match {
+    Some(mid) -> Array.get(mid.link, 0) match {
+      Some(end) -> end.value
+      None      -> ""
+    }
+    None -> ""
+  }
+  reclaimed = Weak.upgrade(weak_a) == None && Weak.upgrade(weak_b) == None
+  (tail_value, reclaimed)
+}

@@ -1,0 +1,26 @@
+struct Node {
+    value: i64,
+    next: *Node,
+}
+
+// Objects allocated while region `r` is active are reclaimed in bulk by reset(&r).
+// Returning a *Node past reset(&r) is invalid (flagged by MARVIN_CHECK_MEMORY=1).
+fn sum_in_region() -> i64 {
+    r: Region
+    enter(&r)
+    first := new[Node]()
+    second := new[Node]()
+    first.value = 7
+    second.value = 8
+    first.next = second
+    total := first.value + first.next.value
+    leave()
+    reset(&r)
+    assert used(&r) == 0
+    total
+}
+
+fn main() {
+    assert sum_in_region() == 15
+    print(sum_in_region())
+}

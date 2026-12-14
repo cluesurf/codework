@@ -1,0 +1,11 @@
+use std.env.Env
+
+fn summarize() -> Int {
+  let count = 42
+  let scores = [1.5, 2.5]
+  return count + scores.len()
+}
+
+fn main(env: Env) -> Unit {
+  env.console.print("{summarize()}")  // 44
+}

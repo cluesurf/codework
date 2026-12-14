@@ -1,0 +1,22 @@
+@main
+
+fn scoped_sum() int {
+    results := chan int{cap: 2}
+    xu.scope {
+        xu {
+            results <- 2 * 21
+        }
+        xu {
+            results <- 1 + 1
+        }
+    }
+    first := <-results
+    second := <-results
+    << first + second
+}
+
+fn main() int {
+    total := scoped_sum()
+    println("${total}")
+    << 0
+}

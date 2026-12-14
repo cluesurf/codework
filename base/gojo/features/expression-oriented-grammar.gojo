@@ -1,0 +1,14 @@
+// Conditional expressions yield values directly into immutable bindings.
+fn parity(n: int) -> str {
+    let label = if n % 2 == 0 {
+        "even"
+    } else {
+        "odd"
+    }
+    return label
+}
+
+fn main() {
+    println(parity(4))
+    println(parity(7))
+}

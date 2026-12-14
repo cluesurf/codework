@@ -1,0 +1,23 @@
+import stdlib.*;
+import stdlib.collections.list.*;
+
+func sumPositive(items &List<int>) int {
+  total = 0;
+  foreach item in items {
+    if (item < 0) {
+      continue;
+    }
+    set total = total + item;
+  }
+  return total;
+}
+
+exported func main() {
+  mixed = List<int>();
+  foreach v in [#](3, -1, 4, -2, 5) { mixed.add(v); }
+  negs = List<int>();
+  foreach v in [#](-5, -1) { negs.add(v); }
+  vassert(sumPositive(&mixed) == 12, "expected 12");
+  vassert(sumPositive(&negs) == 0, "expected 0");
+  println(sumPositive(&mixed));
+}

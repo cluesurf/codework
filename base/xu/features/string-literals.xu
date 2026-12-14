@@ -1,0 +1,9 @@
+@main
+
+fn main() int {
+    greeting := "Hello, \"world\"\n"
+    size := greeting.len
+    ends_lf := greeting.byte_at(size - 1) == 10
+    println("len=${size} lf=${ends_lf}")
+    << 0
+}

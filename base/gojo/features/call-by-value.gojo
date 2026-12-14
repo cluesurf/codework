@@ -1,0 +1,12 @@
+// Scalar arguments are passed by value, leaving caller variables untouched.
+fn addTenLocally(amount: int) -> int {
+    var updated = amount
+    updated = updated + 10
+    return updated
+}
+
+fn main() {
+    let price = 50
+    let result = addTenLocally(price)
+    println(result, price)
+}

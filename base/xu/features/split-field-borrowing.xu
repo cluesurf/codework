@@ -1,0 +1,19 @@
+@main
+
+struct Stats {
+    wins int
+    losses int
+}
+
+fn bump_both(wins $&int, losses $&int) {
+    *wins += 1
+    *losses += 1
+}
+
+fn main() int {
+    $stats := Stats{wins: 3, losses: 1}
+    // Xu proves `stats.wins` and `stats.losses` are disjoint fields.
+    bump_both($&stats.wins, $&stats.losses)
+    println("wins=${stats.wins} losses=${stats.losses}")
+    << 0
+}

@@ -1,0 +1,20 @@
+#include <stdio.h>
+
+async const char *resolve_name(const char *name)
+{
+    return name;
+}
+
+async const char *fetch_greeting(const char *name)
+{
+    const char *resolved = await resolve_name(name);
+    return @f"Hello, {resolved}!";
+}
+
+int main(void)
+{
+    task greeting_task = fetch_greeting("Ada");
+    const char *greeting = await greeting_task;
+    printf("%s\n", greeting);
+    return 0;
+}

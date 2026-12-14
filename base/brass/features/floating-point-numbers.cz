@@ -1,0 +1,14 @@
+import std.math.{ is_nan }
+
+fun circle_area(radius: float64) -> float64 {
+    return 3.141592653589793 * radius * radius
+}
+
+fun main() {
+    const area = circle_area(2.5)
+    const inf = 1.0 / 0.0
+    const nan = 0.0 / 0.0
+    const nan_flag = is_nan(nan)
+    const nan_neq = nan != nan
+    println("area={area} inf={inf} is_nan={nan_flag} nan_neq={nan_neq}")
+}

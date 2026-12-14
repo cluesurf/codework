@@ -1,0 +1,9 @@
+#include <math.h>
+#include <stdio.h>
+
+int main(void)
+{
+    // C headers are parsed directly by c6c without manual extern wrappers.
+    printf("%.1f\n", sqrt(81.0));
+    return 0;
+}

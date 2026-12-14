@@ -1,0 +1,14 @@
+fn first_or_default[T](items: []T, fallback: T) -> T {
+    if len(items) == 0 {
+        return fallback
+    }
+    items[0]
+}
+
+fn main() {
+    first_num := first_or_default([]i64{10, 20}, 0)
+    first_label := first_or_default([]str{}, "none")
+    assert first_num == 10
+    assert first_label == "none"
+    print(first_num, first_label)
+}

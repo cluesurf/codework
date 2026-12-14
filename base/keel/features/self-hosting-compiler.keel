@@ -1,0 +1,13 @@
+module self_hosting_compiler
+
+// Bootstrap fixpoint verification from the Keel repository root:
+//   stage0 (Rust) compiles compiler/main.keel -> stage1 compiler (keel1)
+//   stage1 (Keel) compiles compiler/main.keel -> stage2 C11 + compiler (keel2)
+//   stage2 (Keel) compiles compiler/main.keel -> stage3 C11; assert stage1.c == stage2.c
+pub fn compiler_stage_label(stage: Int) -> String {
+    "keel-stage-{stage}"
+}
+
+test "identifies bootstrap fixpoint stages" {
+    assert_eq(compiler_stage_label(2), "keel-stage-2")
+}

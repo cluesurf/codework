@@ -1,0 +1,22 @@
+@main
+
+const BASE = 10
+
+fn add_base(value int) int {
+    << value + BASE
+}
+
+fn call_with_local_shadow() int {
+    base := 100
+    result := add_base(5)
+    if base > 0 {
+        << result
+    }
+    << result
+}
+
+fn main() int {
+    out := call_with_local_shadow()
+    println("${out}")
+    << 0
+}

@@ -1,0 +1,12 @@
+fun display_name(nickname: string?) -> string {
+    if let name = nickname {
+        return name
+    }
+    return "guest"
+}
+
+fun main() {
+    const nickname: string? = null
+    println(display_name(nickname))
+    println(display_name("Ada"))
+}

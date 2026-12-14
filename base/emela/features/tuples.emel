@@ -1,0 +1,13 @@
+fn inspect_pioneer() -> (String, Int) {
+  entry = ("Ada", 1843)
+  (name, year) = entry
+  (name, year)
+}
+
+@test
+fn tuple_positional_access() {
+  entry = ("Ada", 1843)
+  assert entry.0 == "Ada"
+  assert entry.1 == 1843
+  assert inspect_pioneer() == ("Ada", 1843)
+}

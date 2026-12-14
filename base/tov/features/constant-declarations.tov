@@ -1,0 +1,7 @@
+const MAX_RETRIES: int = 3
+
+export function totalAttempts(extra: int): int {
+  return MAX_RETRIES + extra
+}
+
+console.log(totalAttempts(2))

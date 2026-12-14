@@ -1,0 +1,14 @@
+module compound_demo
+
+pub def bump_slot(counts : Array(Int32), get_index : Proc(Int32)) : Nil
+  counts[get_index.call] += 5
+end
+
+counts = [10, 20]
+call_counter = 0
+get_index = -> : Int32 {
+  call_counter += 1
+  1
+}
+bump_slot(counts, get_index)
+puts "#{counts[1]} calls=#{call_counter}"

@@ -1,0 +1,15 @@
+enum Shape {
+  Circle(radius: F64),
+  Rect(width: F64, height: F64),
+}
+
+export fun area(shape: Shape): F64 =
+  when (shape) {
+    is Shape.Circle(radius) -> 3.141592653589793 * radius * radius
+    is Shape.Rect(width, height) -> width * height
+  }
+
+export fun main(io: Io): Unit {
+  io.println("${area(Shape.Circle(2.0))}")
+  io.println("${area(Shape.Rect(3.0, 4.0))}")
+}

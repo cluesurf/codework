@@ -1,0 +1,12 @@
+fun main() {
+    const is_ready: bool = true
+    const has_error: bool = false
+
+    const can_run = is_ready && !has_error
+    const blocked = !is_ready || has_error
+    const comparison = false || (3 > 5)
+    const bool_kind = typeof(true)
+
+    // Integers such as 1 are statically rejected where bool is required.
+    println("can_run={can_run} blocked={blocked} cmp={comparison} type={bool_kind}")
+}

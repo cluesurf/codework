@@ -1,0 +1,13 @@
+// Exclusive inout borrowing permits in-place mutation while blocking aliases.
+fn appendValue(inout list: Vec[int], value: int) {
+    list.push(value)
+}
+
+fn main() {
+    var items = Vec[int].new()
+    items.push(1)
+    items.push(2)
+
+    appendValue(&items, 9)
+    println(items[0], items[1], items[2])
+}

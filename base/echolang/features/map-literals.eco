@@ -1,0 +1,12 @@
+function lookup_port(string $service) : int32
+{
+    map<string, int32> $ports = [
+        'http' => 80,
+        'https' => 443,
+        'ssh' => 22,
+    ];
+    return $ports[$service];
+}
+
+echo lookup_port("https");
+echo lookup_port("ssh");

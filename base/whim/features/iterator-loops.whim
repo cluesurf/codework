@@ -1,0 +1,10 @@
+function total_chars(vec<string> $words): int {
+  $total = 0;
+  foreach ($words as $word) {
+    $total = $total + length!($word);
+  }
+  return $total;
+}
+
+assert!(total_chars(vec['ant', 'bear', 'cat']) == 10);
+assert!(total_chars(vec[]) == 0);

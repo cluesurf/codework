@@ -1,0 +1,11 @@
+type Named = { name: Utf8String };
+
+type Aged = { age: int };
+
+badge(person: Named & Aged) -> Utf8String = "${person.name} (${person.age})";
+
+main() -> Utf8String {
+  ada = { name: "Ada", age: 36 };
+  // Passing `{ name: "Ada" }` without `age` is a compile-time type error.
+  badge(ada)
+}

@@ -1,0 +1,10 @@
+scheme IMMUTABLE_BINDINGS =
+  class
+    value
+      port : Int = 8080,
+      next_port : Int = port + 1
+      -- Assigning `port := 9090` is a static error: value bindings are immutable.
+
+    test_case
+      [derived_port] next_port = 8081
+  end

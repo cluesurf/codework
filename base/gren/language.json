@@ -1,0 +1,29 @@
+{
+  "slug": "gren",
+  "name": "Gren",
+  "category": "standard",
+  "tags": [
+    "functional",
+    "garbage_collected",
+    "javascript",
+    "aot",
+    "standard_library"
+  ],
+  "entry": "src/Main.gren",
+  "codeEntry": "src/Code.gren",
+  "testEntry": "tests/Test.gren",
+  "versionCommand": [
+    "gren",
+    "--version"
+  ],
+  "buildCommand": [
+    "gren",
+    "make",
+    "{code}",
+    "--output={artifact}"
+  ],
+  "runCommand": [
+    "node",
+    "{artifact}"
+  ]
+}

@@ -1,0 +1,8 @@
+sameIdentity(a: #ready | #paused, b: #ready | #paused) -> bool = a == b;
+
+main() -> (bool, bool) {
+  left = #ready;
+  right = #ready;
+  paused = #paused;
+  (sameIdentity(left, right), sameIdentity(left, paused))
+}

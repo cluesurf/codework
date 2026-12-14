@@ -1,0 +1,17 @@
+fn parse_port(text: String) -> Result[Int, String] {
+  Int.parse(text) match {
+    None -> Err("invalid port")
+    Some(port) -> if port >= 1 && port <= 65535 {
+      Ok(port)
+    } else {
+      Err("out of range")
+    }
+  }
+}
+
+@test
+fn parse_port_variants() {
+  assert parse_port("8080") == Ok(8080)
+  assert parse_port("0") == Err("out of range")
+  assert parse_port("abc") == Err("invalid port")
+}

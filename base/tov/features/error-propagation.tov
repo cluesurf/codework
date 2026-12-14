@@ -1,0 +1,26 @@
+export class PortError extends Error {
+  constructor(message: string) {
+    super(message)
+    this.name = "PortError"
+  }
+}
+
+export function parsePort(raw: string): int throws PortError {
+  const value = parseInt(raw, 10)
+  if (Number.isNaN(value)) {
+    throw new PortError("invalid port")
+  }
+  return value
+}
+
+export function checkPrivileged(port: int): int throws PortError {
+  if (port < 1024) {
+    throw new PortError("privileged port")
+  }
+  return port
+}
+
+export function openPort(raw: string): int throws PortError {
+  const port = try parsePort(raw)
+  return try checkPrivileged(port)
+}

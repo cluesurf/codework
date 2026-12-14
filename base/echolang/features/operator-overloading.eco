@@ -1,0 +1,13 @@
+struct Vec2
+{
+    int32 $x;
+    int32 $y;
+}
+
+operator (Vec2 $left) + (Vec2 $right) : Vec2
+{
+    return Vec2($left->x + $right->x, $left->y + $right->y);
+}
+
+Vec2 $sum = Vec2(1, 2) + Vec2(3, 4);
+echo "Vec2({$sum->x}, {$sum->y})";

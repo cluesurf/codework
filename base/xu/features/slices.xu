@@ -1,0 +1,17 @@
+@main
+
+fn sum_slice(values &[$]int) int {
+    $total := 0
+    for value in values {
+        total += value
+    }
+    << total
+}
+
+fn main() int {
+    items := [10, 20, 30, 40, 50]
+    middle := items[1:4]
+    total := sum_slice(middle)
+    println("${total}")
+    << 0
+}

@@ -1,0 +1,9 @@
+fn main() {
+    let port = 8080
+    let next_port = port + 1
+
+    // Rejected at compile time: `port` was declared immutable with `let`.
+    // port = 9090
+
+    println("port={port} next_port={next_port}")
+}

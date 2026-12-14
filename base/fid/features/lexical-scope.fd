@@ -1,0 +1,14 @@
+const BASE: i64 = 10;
+
+pub fn add_base(x: i64) -> i64 !{} {
+    return x + BASE;
+}
+
+pub fn call_with_shadow() -> i64 !{} {
+    val BASE: i64 = 100;
+    return add_base(5);
+}
+
+fn main() !{ IO } {
+    println(f"{call_with_shadow()}");
+}

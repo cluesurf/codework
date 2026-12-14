@@ -1,0 +1,10 @@
+module main
+
+import json_parser::{parse as parse_json}
+import toml_parser::{parse as parse_toml}
+
+pub def parse_both : Tuple(String, String)
+  {parse_json("{}"), parse_toml("a = 1")}
+end
+
+puts parse_both

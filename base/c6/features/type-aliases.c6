@@ -1,0 +1,15 @@
+#include <math.h>
+#include <stdio.h>
+
+typedef (double, double) Point2D;
+
+double manhattan(Point2D point)
+{
+    return fabs(point.0) + fabs(point.1);
+}
+
+int main(void)
+{
+    printf("%.1f\n", manhattan((3.0, 4.0)));
+    return 0;
+}

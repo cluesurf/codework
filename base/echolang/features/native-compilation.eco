@@ -1,0 +1,8 @@
+// Compile directly via LLVM into a standalone native binary:
+// echoc build hello.eco -o hello && ./hello
+function greet(string $name) : string
+{
+    return "Hello, {$name}!";
+}
+
+echo greet("Ada");

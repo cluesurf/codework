@@ -1,0 +1,21 @@
+module deferred_statements
+
+fn record_trace(inout trace: List[String]) {
+    trace.push("open")
+    defer trace.push("close")
+    trace.push("work")
+}
+
+fn run_with_trace() -> List[String] {
+    let mut trace: List[String] = List.new()
+    record_trace(inout trace)
+    trace
+}
+
+test "runs deferred statements automatically on scope exit" {
+    let trace = run_with_trace()
+    assert_eq(trace.len(), 3)
+    assert_eq(trace[0], "open")
+    assert_eq(trace[1], "work")
+    assert_eq(trace[2], "close")
+}

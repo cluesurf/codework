@@ -1,0 +1,14 @@
+#include <stdint.h>
+#include <stdio.h>
+
+int main(void)
+{
+    uint32_t mask_a = 0b1100u;
+    uint32_t mask_b = 0b1010u;
+    uint32_t both = mask_a & mask_b;
+    uint32_t either = mask_a | mask_b;
+    uint32_t exclusive = mask_a ^ mask_b;
+    uint32_t inverted = (~mask_a) & 0b1111u;
+    printf("%u %u %u %u\n", both, either, exclusive, inverted);
+    return 0;
+}

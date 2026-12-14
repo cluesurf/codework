@@ -1,0 +1,13 @@
+// `marvin check --json -W` reports exact file/line/col spans plus a `fix` edit.
+// Misspelling `total_count` as `total_cout` emits E0301 with `"fix":"write 'total_count'"`.
+// Assigning to `const LIMIT = 1` emits E0701 advising a mutable binding or copy.
+fn increment_total() -> i64 {
+    total_count := 1
+    total_count += 1
+    total_count
+}
+
+fn main() {
+    assert increment_total() == 2
+    print(increment_total())
+}

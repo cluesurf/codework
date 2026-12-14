@@ -1,0 +1,18 @@
+module result_types
+
+fn parse_port(text: String) -> Result[Int] {
+    let value = match text.to_int() {
+        Some(n) => n
+        None => { return err("invalid port") }
+    }
+    if value < 1 || value > 65535 {
+        return err("out of range")
+    }
+    ok(value)
+}
+
+test "returns tagged Ok and Err values without exceptions" {
+    assert_eq(parse_port("8080").unwrap(), 8080)
+    assert(parse_port("0").is_err())
+    assert(parse_port("abc").is_err())
+}

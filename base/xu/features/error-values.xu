@@ -1,0 +1,27 @@
+@main
+#errors
+
+fn safe_divide(numerator int, divisor int) int {
+    if divisor == 0 {
+        >> errors.new("#DIV/0!")
+    }
+    << numerator / divisor
+}
+
+fn evaluate_formula(divisor int) int {
+    quotient := safe_divide(10, divisor) >>>
+    << quotient + 5
+}
+
+fn main() int {
+    valid := evaluate_formula(5) >>> (err) {
+        println(err.msg())
+        << 1
+    }
+    fallback := evaluate_formula(0) >>> (err) {
+        println("ok=${valid} err=${err.msg()}")
+        << 0
+    }
+    println("${fallback}")
+    << 0
+}

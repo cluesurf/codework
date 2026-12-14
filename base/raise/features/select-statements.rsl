@@ -1,0 +1,20 @@
+scheme SELECT_STATEMENTS =
+  class
+    channel
+      ch_a : Text,
+      ch_b : Text
+
+    value
+      select_ready : Unit -> in ch_a, ch_b Text
+      select_ready() is
+        (let msg = ch_a ? in msg end)
+        []
+        (let msg = ch_b ? in msg end),
+
+      run_select : Unit -> in ch_a, ch_b out ch_a Text
+      run_select() is
+        local variable chosen : Text := "" in
+          ((ch_a ! "readyA") ++ (chosen := select_ready())) ;
+          chosen
+        end
+  end

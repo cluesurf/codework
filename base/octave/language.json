@@ -1,0 +1,24 @@
+{
+  "slug": "octave",
+  "name": "GNU Octave",
+  "category": "standard",
+  "tags": [
+    "array",
+    "reference_counted",
+    "interpreted",
+    "standard_library"
+  ],
+  "entry": "test.m",
+  "codeEntry": "code.m",
+  "testEntry": "test.m",
+  "versionCommand": [
+    "octave",
+    "--version"
+  ],
+  "runCommand": [
+    "octave",
+    "--no-gui",
+    "--quiet",
+    "{source}"
+  ]
+}

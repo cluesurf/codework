@@ -1,0 +1,26 @@
+@main
+
+struct ScopeGuard {
+    name string
+    events chan string
+}
+
+fn (g ScopeGuard) drop() {
+    g.events <- "drop:" + g.name
+}
+
+fn main() int {
+    events := chan string{cap: 2}
+    {
+        outer := ScopeGuard{name: "outer", events: events}
+        {
+            inner := ScopeGuard{name: "inner", events: events}
+            println("active=${inner.name}")
+        }
+        println("active=${outer.name}")
+    }
+    first := <-events
+    second := <-events
+    println("${first} ${second}")
+    << 0
+}

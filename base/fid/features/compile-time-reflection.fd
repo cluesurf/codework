@@ -1,0 +1,24 @@
+use std::reflect with {};
+
+pub struct User {
+    pub id: i64,
+    pub name: str,
+}
+
+comptime fn field_names<T>() -> Vec<str> !{} {
+    var names: Vec<str> = Vec::new();
+    for field in reflect::fields_of::<T>() {
+        names.push(field.name);
+    }
+    return names;
+}
+
+comptime fn field_count<T>() -> i64 !{} {
+    return reflect::fields_of::<T>().len();
+}
+
+fn main() !{ IO } {
+    const NAMES = comptime field_names::<User>();
+    const COUNT = comptime field_count::<User>();
+    println(f"count={COUNT} fields={NAMES[0]},{NAMES[1]}");
+}

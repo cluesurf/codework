@@ -1,0 +1,11 @@
+timeoutMs() -> int with units("ms") {
+  timeout = (2 with units("min")) + (30 with units("s"));
+  timeout.to("ms")
+}
+
+timeoutSeconds() -> int with units("s") {
+  timeout = (2 with units("min")) + (30 with units("s"));
+  timeout.to("s")
+}
+
+main() -> (int with units("ms"), int with units("s")) = (timeoutMs(), timeoutSeconds());

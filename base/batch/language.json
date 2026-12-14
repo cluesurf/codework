@@ -1,0 +1,24 @@
+{
+  "slug": "batch",
+  "name": "Batchfile",
+  "category": "specialized",
+  "tags": [
+    "single_threaded",
+    "interpreted",
+    "shell",
+    "windows"
+  ],
+  "entry": "test.bat",
+  "codeEntry": "code.bat",
+  "testEntry": "test.bat",
+  "versionCommand": [
+    "cmd.exe",
+    "/c",
+    "ver"
+  ],
+  "runCommand": [
+    "cmd.exe",
+    "/c",
+    "{source}"
+  ]
+}

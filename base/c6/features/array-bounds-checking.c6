@@ -1,0 +1,16 @@
+#include <stddef.h>
+#include <stdio.h>
+
+int read_at(int[:] nums, size_t index)
+{
+    // Slice indexing performs a runtime bounds check and traps on out-of-range access.
+    return nums[index];
+}
+
+int main(void)
+{
+    int nums[3] = { 10, 20, 30 };
+    printf("valid=%d\n", read_at(nums[0..3], 2));
+    // Calling `read_at(nums[0..3], 5)` traps with a bounds error.
+    return 0;
+}

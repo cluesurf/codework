@@ -1,0 +1,11 @@
+module assertions
+
+fn positive_ratio(numerator: Int, denominator: Int) -> Int {
+    assert(denominator > 0)
+    numerator / denominator
+}
+
+test "checks runtime preconditions with assert" {
+    assert_eq(positive_ratio(10, 2), 5)
+    // positive_ratio(10, 0) traps with an assertion failure
+}

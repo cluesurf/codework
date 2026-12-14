@@ -1,0 +1,24 @@
+import stdlib.*;
+
+// Module-private field count is encapsulated behind exported constructor and next().
+struct SecretCounter {
+  count! int;
+}
+
+exported func makeSecretCounter() SecretCounter {
+  return SecretCounter(0);
+}
+
+exported func next(self &!SecretCounter) int {
+  set self.count = self.count + 1;
+  return self.count;
+}
+
+exported func main() {
+  counter = makeSecretCounter();
+  first = counter.next();
+  second = counter.next();
+  // Outside this module, reading or writing `counter.count` directly is rejected.
+  vassert(first == 1 and second == 2, "counter sequence mismatch");
+  println("{first} {second}");
+}

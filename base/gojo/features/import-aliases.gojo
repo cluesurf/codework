@@ -1,0 +1,14 @@
+// Local aliases disambiguate identical exported names from distinct modules.
+use ./json_parser as jsonParser
+use ./toml_parser as tomlParser
+
+fn parseBoth() -> (String, String) {
+    let jsonResult = jsonParser.parse("{}")
+    let tomlResult = tomlParser.parse("a = 1")
+    return (jsonResult, tomlResult)
+}
+
+fn main() {
+    let (j, t) = parseBoth()
+    println(j, t)
+}

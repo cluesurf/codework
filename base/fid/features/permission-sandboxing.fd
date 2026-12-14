@@ -1,0 +1,16 @@
+use std::fs with { FS };
+
+pub fn read_config() -> Result<String, String> !{ FS } {
+    return fs::read_text("./config.json");
+}
+
+fn main() !{ IO, FS } {
+    val loaded = read_config();
+    println(f"config_ok={loaded.is_ok()}");
+    sandbox {
+        // Inside sandbox, Net and FS capabilities are revoked at compile time:
+        // http::get("https://example.com");
+        val pure_check: i64 = 1 + 1;
+        val _ = pure_check;
+    }
+}

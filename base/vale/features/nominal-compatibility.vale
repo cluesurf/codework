@@ -1,0 +1,21 @@
+import stdlib.*;
+
+struct Account {
+  id int;
+}
+
+struct Customer {
+  id int;
+}
+
+func closeAccount(account &Account) str {
+  return "closed-" + str(account.id);
+}
+
+exported func main() {
+  acct = Account(1);
+  msg = closeAccount(&acct);
+  // closeAccount(&Customer(1)) fails compilation despite identical field layout.
+  vassert(msg == "closed-1", "expected closed-1");
+  println(msg);
+}

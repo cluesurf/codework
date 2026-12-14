@@ -1,0 +1,9 @@
+fn positive_ratio(numerator: Int, denominator: Int) -> Int {
+  assert denominator > 0
+  numerator / denominator
+}
+
+@test
+fn positive_ratio_valid() {
+  assert positive_ratio(10, 2) == 5
+}

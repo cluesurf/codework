@@ -1,0 +1,17 @@
+struct Account
+{
+    int32 $id;
+}
+
+struct Customer
+{
+    int32 $id;
+}
+
+function close_account(Account $account) : string
+{
+    return "closed-{$account->id}";
+}
+
+echo close_account(Account(1));
+// Passing `Customer(1)` fails compilation despite identical field layout.

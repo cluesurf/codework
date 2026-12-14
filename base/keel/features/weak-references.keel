@@ -1,0 +1,15 @@
+module weak_references
+
+struct Node {
+    label: String
+}
+
+test "reclaims strong target so weak upgrade returns None" {
+    let weak_node = {
+        let strong = Shared.new(Node { label: "cache" })
+        let weak = strong.downgrade()
+        assert_eq(weak.upgrade().unwrap().label, "cache")
+        weak
+    }
+    assert(weak_node.upgrade().is_none())
+}

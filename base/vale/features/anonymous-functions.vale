@@ -1,0 +1,13 @@
+import stdlib.*;
+
+func makeAdder(step int) {
+  return (x int) => { x + step };
+}
+
+exported func main() {
+  add_five = makeAdder(5);
+  first = add_five(7);
+  second = makeAdder(10)(3);
+  vassert(first == 12 and second == 13, "unexpected closure results");
+  println("{first} {second}");
+}

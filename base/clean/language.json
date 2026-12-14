@@ -1,0 +1,31 @@
+{
+  "slug": "clean",
+  "name": "Clean",
+  "category": "standard",
+  "tags": [
+    "functional",
+    "lazy",
+    "linear_types",
+    "garbage_collected",
+    "aot",
+    "standard_library"
+  ],
+  "entry": "test.icl",
+  "codeEntry": "code.icl",
+  "testEntry": "test.icl",
+  "versionCommand": [
+    "clm",
+    "-h"
+  ],
+  "buildCommand": [
+    "clm",
+    "-I",
+    "{benchmarkDirectory}",
+    "test",
+    "-o",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

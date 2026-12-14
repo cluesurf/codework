@@ -1,0 +1,22 @@
+scheme TYPE_INFERENCE =
+  class
+    value
+      sum_list : Int* -> Int
+      sum_list(xs) is
+        if xs = <. .> then 0
+        else hd xs + sum_list(tl xs)
+        end,
+
+      -- Local let bindings deduce their types without redundant annotations.
+      sum_doubled : Int* -> Int
+      sum_doubled(nums) is
+        let
+          doubled = <. n * 2 | n in nums .>,
+          total = sum_list(doubled)
+        in
+          total
+        end
+
+    test_case
+      [doubled_sum] sum_doubled(<. 1, 2, 3 .>) = 12
+  end

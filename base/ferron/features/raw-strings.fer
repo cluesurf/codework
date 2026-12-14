@@ -1,0 +1,7 @@
+use std.env.Env
+
+fn main(env: Env) -> Unit {
+  // Raw strings preserve backslashes and braces verbatim.
+  let raw_path = r"C:\users\ada\notes.txt"
+  env.console.print(raw_path)  // C:\users\ada\notes.txt
+}

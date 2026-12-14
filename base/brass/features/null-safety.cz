@@ -1,0 +1,15 @@
+fun find_city(code: string) -> string? {
+    if code == "BKY" {
+        return "Berkeley"
+    }
+    return null
+}
+
+fun city_or_unknown(code: string) -> string {
+    return find_city(code) ?? "unknown"
+}
+
+fun main() {
+    println(city_or_unknown("BKY"))
+    println(city_or_unknown("ZZZ"))
+}

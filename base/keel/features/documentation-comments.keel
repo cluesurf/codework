@@ -1,0 +1,14 @@
+module documentation_comments
+
+/// Doubles the supplied integer value.
+///
+/// Parameters:
+/// - `n`: input integer to double
+/// Returns: twice `n`.
+pub fn double(n: Int) -> Int {
+    n * 2
+}
+
+test "doubles input while attaching doc comments" {
+    assert_eq(double(6), 12)
+}

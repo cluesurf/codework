@@ -1,0 +1,11 @@
+function display_name(string? $nickname) : string
+{
+    if ($nickname == null) {
+        return "guest";
+    }
+    return $nickname;
+}
+
+string? $nickname = null;
+echo display_name($nickname);
+echo display_name("Ada");

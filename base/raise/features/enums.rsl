@@ -1,0 +1,19 @@
+scheme TRAFFIC_LIGHT =
+  class
+    type
+      TrafficLight == red | yellow | green
+
+    value
+      next_light : TrafficLight -> TrafficLight
+      next_light(light) is
+        case light of
+          red -> green,
+          green -> yellow,
+          yellow -> red
+        end
+
+    test_case
+      [red_to_green] next_light(red) = green,
+      [green_to_yellow] next_light(green) = yellow,
+      [yellow_to_red] next_light(yellow) = red
+  end

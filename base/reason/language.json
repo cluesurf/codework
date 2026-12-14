@@ -1,0 +1,29 @@
+{
+  "slug": "reason",
+  "name": "Reason",
+  "category": "standard",
+  "tags": [
+    "functional",
+    "garbage_collected",
+    "aot",
+    "native",
+    "javascript",
+    "standard_library"
+  ],
+  "entry": "test.re",
+  "codeEntry": "code.re",
+  "testEntry": "test.re",
+  "versionCommand": [
+    "refmt",
+    "--version"
+  ],
+  "buildCommand": [
+    "dune",
+    "build"
+  ],
+  "runCommand": [
+    "dune",
+    "exec",
+    "{source}"
+  ]
+}

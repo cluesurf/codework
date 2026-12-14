@@ -1,0 +1,9 @@
+pub fn second_value<A, B>(pair: (A, B)) -> B !{} {
+    val (_, second) = pair;
+    return second;
+}
+
+fn main() !{ IO } {
+    println(f"{second_value((10, 42))}");
+    println(second_value(("skip", "keep")));
+}

@@ -1,0 +1,13 @@
+import stdlib.*;
+
+func positiveRatio(numerator int, denominator int) int {
+  vassert(denominator > 0, "denominator must be positive");
+  return numerator / denominator;
+}
+
+exported func main() {
+  quotient = positiveRatio(10, 2);
+  vassert(quotient == 5, "expected 5");
+  // positiveRatio(10, 0) aborts at runtime with an assertion failure.
+  println(quotient);
+}

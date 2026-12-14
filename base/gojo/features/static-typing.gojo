@@ -1,0 +1,8 @@
+// Explicit parameter and return types are checked before compilation.
+fn lineTotal(unitPrice: int, quantity: int) -> int {
+    return unitPrice * quantity
+}
+
+fn main() {
+    println(lineTotal(15, 3))
+}

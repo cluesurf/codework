@@ -1,0 +1,17 @@
+type FileReader(read_all: () -> String)
+
+## Pure signature `uses {}`: no ambient filesystem or network capability exists.
+fn count_lines(reader: FileReader) -> Int uses {} {
+  content = (reader.read_all)()
+  if String.length(content) == 0 {
+    0
+  } else {
+    String.split(content, "\n") |> List.length
+  }
+}
+
+@test
+fn capability_bounds_authority() {
+  data_reader = FileReader(read_all: || "a\nb\nc\nd\ne\nf\ng\nh\ni\nj\nk\nl")
+  assert count_lines(data_reader) == 12
+}

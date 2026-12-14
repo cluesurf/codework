@@ -1,0 +1,16 @@
+module sendable_types
+
+struct JobPacket {
+    id: Int
+}
+
+struct UnsafeCursor {
+    scratch: Buf
+}
+
+test "allows Sendable values across concurrency boundaries and rejects Buf" {
+    let packet_box = Mutex.new(JobPacket { id: 7 })
+    let guard = packet_box.lock()
+    assert_eq(guard.id, 7)
+    // let bad = Mutex.new(UnsafeCursor { scratch: Buf.new(16) }) // compile error: not Sendable
+}

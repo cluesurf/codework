@@ -1,0 +1,23 @@
+{
+  "slug": "netlogo",
+  "name": "NetLogo",
+  "category": "specialized",
+  "tags": [
+    "agent_oriented",
+    "jvm",
+    "garbage_collected",
+    "interpreted"
+  ],
+  "entry": "test.nlogo",
+  "codeEntry": "code.nls",
+  "testEntry": "test.nlogo",
+  "versionCommand": [
+    "netlogo-headless",
+    "--version"
+  ],
+  "runCommand": [
+    "netlogo-headless",
+    "--model",
+    "{source}"
+  ]
+}

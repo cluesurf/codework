@@ -1,0 +1,19 @@
+use std.env.Env
+
+fn record_sign(n: Int, log: mut List[String]) -> Unit {
+  if n > 0 {
+    log.push("pos")
+  } else if n == 0 {
+    log.push("zero")
+  } else {
+    log.push("neg")
+  }
+}
+
+fn main(env: Env) -> Unit {
+  var log: List[String] = []
+  record_sign(4, mut log)
+  record_sign(0, mut log)
+  record_sign(-9, mut log)
+  env.console.print("{log}")  // ["pos", "zero", "neg"]
+}

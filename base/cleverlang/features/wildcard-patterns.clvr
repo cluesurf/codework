@@ -1,0 +1,9 @@
+export fun middle<A, B, C>(triple: (A, B, C)): B {
+  val (_, y, _) = triple
+  y
+}
+
+export fun main(io: Io): Unit {
+  io.println("${middle((1i64, 42i64, 9i64))}")
+  io.println(middle(("a", "b", "c")))
+}

@@ -1,0 +1,15 @@
+use std.env.Env
+use std.fs.Path
+use std.io.IoError
+
+fn main(env: Env) -> Result[Unit, IoError] {
+  // Nested `with` scopes close affine resources in strict reverse LIFO order.
+  with outer = env.fs.open(Path.from("outer.log"), "w")? {
+    outer.write_text("open:outer\n")?
+    with inner = env.fs.open(Path.from("inner.log"), "w")? {
+      inner.write_text("open:inner\n")?
+    }  // `inner` closes deterministically here first
+  }    // `outer` closes deterministically here second
+  env.console.print("dropped in order: inner, outer")
+  return Ok(Unit)
+}

@@ -1,0 +1,11 @@
+// Compile with Ferron's WebAssembly backend (`ferron build --target wasm64`)
+// exporting `add(20, 22) -> 42` for host invocation.
+#[symbol("add")]
+pub fn add(a: Int, b: Int) -> Int {
+  return a + b
+}
+
+#[test("exports add for wasm host")]
+fn exports_add() -> Unit {
+  expect.equal(add(20, 22), 42)
+}

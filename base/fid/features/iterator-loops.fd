@@ -1,0 +1,12 @@
+pub fn total_chars(words: &Vec<str>) -> i64 !{} {
+    var total: i64 = 0;
+    for word in words {
+        total += word.len();
+    }
+    return total;
+}
+
+fn main() !{ IO } {
+    val words: Vec<str> = ["ant", "bear", "cat"];
+    println(f"{total_chars(&words)}");
+}

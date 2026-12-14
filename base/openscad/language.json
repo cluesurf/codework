@@ -1,0 +1,25 @@
+{
+  "slug": "openscad",
+  "name": "OpenSCAD",
+  "category": "dsl",
+  "domainPack": "pack-scientific-hdl-gpu",
+  "tags": [
+    "declarative",
+    "functional",
+    "cad",
+    "interpreted"
+  ],
+  "entry": "test.scad",
+  "codeEntry": "code.scad",
+  "testEntry": "test.scad",
+  "versionCommand": [
+    "openscad",
+    "--version"
+  ],
+  "runCommand": [
+    "openscad",
+    "-o",
+    "{artifact}.stl",
+    "{source}"
+  ]
+}

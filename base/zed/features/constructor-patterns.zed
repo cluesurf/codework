@@ -1,0 +1,8 @@
+type Shape = #circle(f64) | #rect(f64, f64);
+
+area(shape: Shape) -> f64 = match shape {
+  #circle(r) -> 3.141592653589793 * r * r,
+  #rect(w, h) -> w * h,
+};
+
+main() -> (f64, f64) = (area(#rect(3.0, 4.0)), area(#circle(2.0)));

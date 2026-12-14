@@ -1,0 +1,10 @@
+// Compile-time constants are fixed with const and folded into expressions.
+const MAX_RETRIES = 3
+
+fn totalAttempts(extra: int) -> int {
+    return MAX_RETRIES + extra
+}
+
+fn main() {
+    println(totalAttempts(2))
+}

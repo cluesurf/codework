@@ -1,0 +1,18 @@
+struct ScopeGuard {
+  name: String,
+}
+
+fun releaseGuard(guard: ScopeGuard, log: &mut Vec<String>): Unit {
+  log.push("drop:${guard.name}")
+}
+
+export fun destructionOrder(): Vec<String> {
+  var log = Vec.new<String>()
+  val outer = ScopeGuard("outer")
+  defer releaseGuard(outer, &mut log)
+  {
+    val inner = ScopeGuard("inner")
+    defer releaseGuard(inner, &mut log)
+  }
+  log
+}

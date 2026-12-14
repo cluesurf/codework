@@ -1,0 +1,28 @@
+// Panics record call stacks automatically (`at file:line in fn`).
+fn parse_digit(text: str, trace: *Vec[str]) -> (i64, str) {
+    if len(text) == 1 && is_digit(text[0]) { return (i64(text[0] - '0'), "") }
+    trace.push("parse_digit")
+    (0, "InvalidDigit")
+}
+
+fn parse_port(text: str, trace: *Vec[str]) -> (i64, str) {
+    digit, err := parse_digit(text, trace)
+    if err != "" { trace.push("parse_port"); return (0, err) }
+    (digit, "")
+}
+
+fn load_port(text: str, trace: *Vec[str]) -> (i64, str) {
+    port, err := parse_port(text, trace)
+    if err != "" { trace.push("load_port"); return (0, err) }
+    (port, "")
+}
+
+fn main() {
+    ok_trace := vec[str]()
+    ok_val, ok_err := load_port("8", &ok_trace)
+    assert ok_val == 8 && ok_err == ""
+    err_trace := vec[str]()
+    _, bad_err := load_port("x", &err_trace)
+    assert bad_err == "InvalidDigit" && len(err_trace) == 3
+    print(bad_err, err_trace[..])
+}

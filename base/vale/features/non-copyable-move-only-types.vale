@@ -1,0 +1,20 @@
+import stdlib.*;
+
+// Mutable structs in Vale are move-only by default and never implicitly copied.
+struct FileHandle {
+  fd int;
+}
+
+func closeHandle(handle FileHandle) int {
+  [fd] = handle;
+  return fd;
+}
+
+exported func main() {
+  handle1 = FileHandle(3);
+  handle2 = handle1; // moves single ownership from handle1 to handle2
+  closed = closeHandle(handle2);
+  // Passing `handle1` here fails compilation with a use-after-move error.
+  vassert(closed == 3, "expected fd 3");
+  println("closed once: {closed}");
+}

@@ -1,0 +1,17 @@
+scheme PRECONDITIONS =
+  class
+    value
+      safe_div : Int >< Int -~-> Int
+      safe_div(a, b) is a / b
+      pre b ~= 0,
+
+      guarded_div : Int >< Int -> Int
+      guarded_div(a, b) is
+        if b ~= 0 then safe_div(a, b)
+        else 0
+        end
+
+    test_case
+      [valid_divisor] safe_div(10, 2) = 5,
+      [guarded_zero] guarded_div(10, 0) = 0
+  end

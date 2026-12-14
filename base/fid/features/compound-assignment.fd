@@ -1,0 +1,14 @@
+pub fn bump_slot(counts: &mut Vec<i64>, get_index: fn() -> i64) !{} {
+    counts[get_index()] += 5;
+}
+
+fn main() !{ IO } {
+    var counts: Vec<i64> = [10, 20];
+    var call_counter: i64 = 0;
+    val get_index = || -> i64 {
+        call_counter += 1;
+        return 1;
+    };
+    bump_slot(&mut counts, get_index);
+    println(f"counts=[{counts[0]}, {counts[1]}] calls={call_counter}");
+}

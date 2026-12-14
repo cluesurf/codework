@@ -1,0 +1,21 @@
+scheme SUM_TYPES =
+  class
+    type
+      Shape ==
+        circle(radius : Real) |
+        rectangle(width : Real, height : Real)
+
+    value
+      pi : Real = 3.141592653589793,
+
+      area : Shape -> Real
+      area(shape) is
+        case shape of
+          circle(r) -> pi * r * r,
+          rectangle(w, h) -> w * h
+        end
+
+    test_case
+      [rect_area] area(rectangle(3.0, 4.0)) = 12.0,
+      [circle_area] abs (area(circle(2.0)) - 12.56637) < 0.001
+  end

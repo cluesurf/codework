@@ -1,0 +1,17 @@
+scheme OLD_VALUES =
+  class
+    variable
+      counter : Int := 10
+
+    value
+      -- Hooked counter` refers to the entry state before bump executes.
+      bump : Int -> write counter Unit
+      bump(delta)
+        post counter = counter` + delta
+
+    test_case
+      [entry_plus_delta]
+        counter := 10 ;
+        bump(3) ;
+        counter = 13
+  end

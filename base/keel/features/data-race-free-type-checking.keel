@@ -1,0 +1,26 @@
+module data_race_free_type_checking
+
+fn sum_frozen(values: Frozen[List[Int]]) -> Int {
+    let mut total = 0
+    for item in values {
+        total += item
+    }
+    total
+}
+
+fn parallel_read_sum(items: List[Int]) -> List[Int] {
+    let shared_slice = Frozen.new(items)
+    scope(|s| {
+        let first = s.spawn(|| sum_frozen(shared_slice))
+        let second = s.spawn(|| sum_frozen(shared_slice))
+        let results = [first.join(), second.join()]
+        results
+    })
+}
+
+test "permits shared immutable reads and rejects unsynchronized mutable capture" {
+    let totals = parallel_read_sum([2, 4, 6])
+    assert_eq(totals[0], 12)
+    assert_eq(totals[1], 12)
+    // Capturing a plain `let mut total = 0` inside s.spawn(|| total += 1) fails Syncable checking.
+}

@@ -1,0 +1,15 @@
+fn parallel_square(xs: &List<i32>) -> List<i32> {
+    var ys: List<i32> = List.filled(xs.len(), 0)
+    parallel for k in 0usize..xs.len() {
+        ys[k] = xs[k] * xs[k]
+    }
+    return ys
+}
+
+fn main() {
+    let input: List<i32> = [1, 2, 3, 4, 5, 6]
+    let squared = parallel_square(&input)
+    for value in squared {
+        println("{value}")
+    }
+}

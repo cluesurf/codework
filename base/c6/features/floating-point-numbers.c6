@@ -1,0 +1,19 @@
+#include <math.h>
+#include <stdbool.h>
+#include <stdio.h>
+
+double circle_area(double radius)
+{
+    return 3.141592653589793 * radius * radius;
+}
+
+int main(void)
+{
+    double zero = 0.0;
+    double area = circle_area(2.5);
+    double pos_inf = 1.0 / zero;
+    double nan_val = zero / zero;
+    bool is_nan_flag = isnan(nan_val);
+    printf("area=%.15f inf=%d nan=%d\n", area, isinf(pos_inf), is_nan_flag);
+    return 0;
+}

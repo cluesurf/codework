@@ -1,0 +1,18 @@
+import stdlib.*;
+
+func classifyScore(score int) str {
+  return match (score) {
+    100 => "perfect",
+    s if s >= 80 => "strong",
+    s if s >= 60 => "passing",
+    _ => "retry",
+  };
+}
+
+exported func main() {
+  vassert(classifyScore(100) == "perfect", "100 -> perfect");
+  vassert(classifyScore(88) == "strong", "88 -> strong");
+  vassert(classifyScore(65) == "passing", "65 -> passing");
+  vassert(classifyScore(42) == "retry", "42 -> retry");
+  println(classifyScore(88));
+}

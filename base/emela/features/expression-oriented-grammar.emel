@@ -1,0 +1,14 @@
+fn parity(value: Int) -> String {
+  label = if value % 2 == 0 {
+    "even"
+  } else {
+    "odd"
+  }
+  label
+}
+
+@test
+fn parity_labels() {
+  assert parity(4) == "even"
+  assert parity(7) == "odd"
+}

@@ -1,0 +1,17 @@
+export fun joinTwo(
+  first: &String,
+  second: &String,
+): String = "${first}-${second}"
+
+export fun main(io: Io): Unit {
+  val colors: Array<String, 3> = [
+    "red",
+    "green",
+    "blue",
+  ]
+  val pair = joinTwo(
+    &colors[0u64],
+    &colors[2u64],
+  )
+  io.println("${colors.len()} ${pair}")
+}

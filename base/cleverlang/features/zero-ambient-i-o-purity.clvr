@@ -1,0 +1,8 @@
+// Pure module: no Io, Fs, Clock, or Net capability is passed, so hidden I/O is impossible.
+export fun normalizeName(input: &String): String =
+  input.trim().toLowerCase()
+
+export fun main(io: Io): Unit {
+  val raw = " Ada "
+  io.println(normalizeName(&raw))
+}

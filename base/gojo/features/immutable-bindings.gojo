@@ -1,0 +1,10 @@
+// Immutable let bindings allow reads while rejecting reassignment statically.
+fn main() {
+    let port = 8080
+    let nextPort = port + 1
+
+    // Rejected at compile time: cannot assign to immutable binding `port`.
+    // port = 9090
+
+    println(nextPort)
+}

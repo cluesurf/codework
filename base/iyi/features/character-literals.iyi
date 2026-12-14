@@ -1,0 +1,10 @@
+module char_demo
+
+pub def code_point(character : Char) : Int32
+  character.ord
+end
+
+letter : Char = 'A'
+omega : Char = 'Ω'
+puts code_point(letter)
+puts code_point(omega)

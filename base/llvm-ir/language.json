@@ -1,0 +1,30 @@
+{
+  "slug": "llvm-ir",
+  "name": "LLVM IR",
+  "category": "standard",
+  "domainPack": "pack-assembly",
+  "tags": [
+    "assembly",
+    "ssa",
+    "manual_memory",
+    "aot",
+    "jit"
+  ],
+  "entry": "test.ll",
+  "codeEntry": "code.ll",
+  "testEntry": "test.ll",
+  "versionCommand": [
+    "llc",
+    "--version"
+  ],
+  "buildCommand": [
+    "clang",
+    "-O2",
+    "-o",
+    "{artifact}",
+    "{source}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

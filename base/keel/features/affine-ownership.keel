@@ -1,0 +1,18 @@
+module affine_ownership
+
+struct Ticket {
+    id: Int
+}
+
+fn redeem(ticket: Own[Ticket]) -> String {
+    "redeemed-{ticket.get().id}"
+}
+
+test "allows discarding an unused ticket while rejecting use after move" {
+    let unused = Own.new(Ticket { id: 1 })
+    let active = Own.new(Ticket { id: 42 })
+    let receipt = redeem(active)
+    // redeem(active) // compile error: use of moved value
+    assert_eq(receipt, "redeemed-42")
+    let _ = unused
+}

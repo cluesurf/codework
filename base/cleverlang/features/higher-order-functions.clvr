@@ -1,0 +1,8 @@
+export fun applyTwice(fn: (I64) -> I64, value: I64): I64 =
+  fn(fn(value))
+
+export fun main(io: Io): Unit {
+  val added = applyTwice({ x -> x + 3i64 }, 4i64)
+  val doubled = applyTwice({ x -> x * 2i64 }, 3i64)
+  io.println("${added} ${doubled}")
+}

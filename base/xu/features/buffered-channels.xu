@@ -1,0 +1,16 @@
+@main
+
+fn send_and_drain_buffered() []int {
+    ch := chan int{cap: 2}
+    ch <- 10
+    ch <- 20
+    first := <-ch
+    second := <-ch
+    << [first, second]
+}
+
+fn main() int {
+    values := send_and_drain_buffered()
+    println("${values[0]} ${values[1]}")
+    << 0
+}

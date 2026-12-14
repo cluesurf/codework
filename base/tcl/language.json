@@ -1,0 +1,24 @@
+{
+  "slug": "tcl",
+  "name": "Tcl",
+  "category": "standard",
+  "tags": [
+    "interpreted",
+    "bytecode_vm",
+    "reference_counted",
+    "embeddable",
+    "standard_library"
+  ],
+  "entry": "test.tcl",
+  "codeEntry": "code.tcl",
+  "testEntry": "test.tcl",
+  "versionCommand": [
+    "tclsh",
+    "-e",
+    "puts $tcl_patchLevel"
+  ],
+  "runCommand": [
+    "tclsh",
+    "{source}"
+  ]
+}

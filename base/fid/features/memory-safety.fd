@@ -1,0 +1,15 @@
+pub fn sum_slice(values: &Vec<i64>) -> i64 !{} {
+    var total: i64 = 0;
+    for value in values {
+        total += value;
+    }
+    return total;
+}
+
+fn main() !{ IO } {
+    var numbers: Vec<i64> = [2, 4, 6];
+    val sum = sum_slice(&numbers);
+    // The immutable borrow ends before numbers is mutated without GC.
+    numbers.push(8);
+    println(f"sum={sum} len={numbers.len()}");
+}

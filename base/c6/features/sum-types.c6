@@ -1,0 +1,30 @@
+#include <stdio.h>
+
+enum ShapeTag {
+    SHAPE_CIRCLE,
+    SHAPE_RECTANGLE
+};
+
+struct Shape {
+    ShapeTag tag;
+    union {
+        double radius;
+        struct { double width; double height; } rect;
+    } payload;
+};
+
+double area(Shape shape)
+{
+    if (shape.tag == SHAPE_CIRCLE) {
+        return 3.141592653589793 * shape.payload.radius * shape.payload.radius;
+    }
+    return shape.payload.rect.width * shape.payload.rect.height;
+}
+
+int main(void)
+{
+    Shape circle = { .tag = SHAPE_CIRCLE, .payload = { .radius = 2.0 } };
+    Shape rect = { .tag = SHAPE_RECTANGLE, .payload = { .rect = { 3.0, 4.0 } } };
+    printf("%.5f %.1f\n", area(circle), area(rect));
+    return 0;
+}

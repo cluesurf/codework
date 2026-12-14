@@ -1,0 +1,16 @@
+fun sum_positive(items: List[int64]) -> int64 {
+    let total: int64 = 0
+    for item in items {
+        if item < 0 {
+            continue
+        }
+        total += item
+    }
+    return total
+}
+
+fun main() {
+    const mixed = sum_positive([3, -1, 4, -2, 5])
+    const none = sum_positive([-5, -1])
+    println("{mixed} {none}")
+}

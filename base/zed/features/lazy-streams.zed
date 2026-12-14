@@ -1,0 +1,9 @@
+firstEvenNaturals(naturals: Stream(int), count: int[0..]) -> [int] =
+  naturals.where(n -> n mod 2 == 0).take(count).orderedValues;
+
+main() -> [int] {
+  evens = for i in 1..=8 where i mod 2 == 0 {
+    i
+  };
+  evens
+}

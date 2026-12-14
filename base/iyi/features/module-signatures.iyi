@@ -1,0 +1,26 @@
+# Compiled to counter.iyimod containing only `pub` interface declarations.
+# Internal helpers like `reset` are excluded from the module signature.
+module counter
+
+pub struct Counter
+  getter count : Int32
+
+  def initialize(@count : Int32)
+  end
+end
+
+pub def zero : Counter
+  Counter.new(0)
+end
+
+pub def inc(current : Counter) : Counter
+  Counter.new(current.count + 1)
+end
+
+pub def value(current : Counter) : Int32
+  current.count
+end
+
+def reset(_current : Counter) : Counter
+  Counter.new(0)
+end

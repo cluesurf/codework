@@ -1,0 +1,18 @@
+@main
+
+fn sum_slice(values &[$]int) int {
+    $total := 0
+    for value in values {
+        total += value
+    }
+    << total
+}
+
+fn main() int {
+    $values := [2, 4, 6]
+    total := sum_slice(&values)
+    // Shared borrow ended above, so exclusive mutation is statically safe.
+    values.push(8)
+    println("sum=${total} len=${values.len}")
+    << 0
+}

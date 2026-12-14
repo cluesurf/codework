@@ -1,0 +1,11 @@
+function block_scope_demo(): (int, int) {
+  $total = 10;
+  $inner = fn(): int {
+    $total = 25;
+    return $total;
+  };
+  $inner_total = $inner();
+  return ($inner_total, $total);
+}
+
+assert!(block_scope_demo() == (25, 10));

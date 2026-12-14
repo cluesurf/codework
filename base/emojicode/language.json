@@ -1,0 +1,28 @@
+{
+  "slug": "emojicode",
+  "name": "Emojicode",
+  "category": "esoteric",
+  "tags": [
+    "esolang",
+    "compiled",
+    "llvm",
+    "reference_counted",
+    "object_oriented"
+  ],
+  "entry": "test.emojic",
+  "codeEntry": "code.emojic",
+  "testEntry": "test.emojic",
+  "versionCommand": [
+    "emojicodec",
+    "-v"
+  ],
+  "buildCommand": [
+    "emojicodec",
+    "{source}",
+    "-o",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

@@ -1,0 +1,23 @@
+type Node = {
+    value: string
+    next: Node?
+}
+
+fun make_orphan_cycle() {
+    let orphan_a = Node { value: "a", next: null }
+    let orphan_b = Node { value: "b", next: orphan_a }
+    orphan_a.next = orphan_b
+}
+
+fun main() {
+    const tail = Node { value: "tail", next: null }
+    const middle = Node { value: "middle", next: tail }
+    const head = Node { value: "head", next: middle }
+    // The unreachable orphan cycle is reclaimed automatically by Brass tracing GC.
+    make_orphan_cycle()
+    if let second = head.next {
+        if let third = second.next {
+            println(third.value)
+        }
+    }
+}

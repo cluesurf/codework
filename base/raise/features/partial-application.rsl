@@ -1,0 +1,11 @@
+scheme PARTIAL_APPLICATION =
+  class
+    value
+      format_tag : Text -> Text -> Text
+      format_tag(prefix)(body) is prefix ^ body,
+
+      info_log : Text -> Text = format_tag("[info] ")
+
+    test_case
+      [tagged_ready] info_log("ready") = "[info] ready"
+  end

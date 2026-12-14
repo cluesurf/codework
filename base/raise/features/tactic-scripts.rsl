@@ -1,0 +1,13 @@
+-- Translate to PVS via `rsltc -pvs ADD_ZERO.rsl` and discharge the proof
+-- obligation in the PVS prover with the interactive tactic script:
+--   (skosimp*) (assert)
+scheme ADD_ZERO =
+  class
+    value
+      add_zero : Nat -> Bool
+      add_zero(n) is n + 0 = n
+
+    axiom
+      [add_zero_identity]
+        all n : Nat :- add_zero(n)
+  end

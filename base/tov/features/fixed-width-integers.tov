@@ -1,0 +1,7 @@
+const small: i8 = 127
+const port: u16 = 65535
+const counter: i64 = 1000000000000
+
+// Byte widths: i8 = 1 byte, u16 = 2 bytes, i64 = 8 bytes.
+const widths: [int, int, int] = [1, 2, 8]
+console.log(small, port, counter, widths)

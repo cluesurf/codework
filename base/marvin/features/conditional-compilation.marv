@@ -1,0 +1,14 @@
+when TARGET_OS == Windows {
+    fn platform_sep() -> str {
+        "\\"
+    }
+} else {
+    fn platform_sep() -> str {
+        "/"
+    }
+}
+
+fn main() {
+    sep := platform_sep()
+    print(sep)
+}

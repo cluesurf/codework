@@ -1,0 +1,16 @@
+// requires declares caller obligations verified statically by `gojo claims`.
+fn safeDiv(a: int, b: int) -> int requires b != 0 {
+    return a / b
+}
+
+fn divideChecked(a: int, b: int) -> ?int {
+    if b != 0 {
+        return safeDiv(a, b)
+    }
+    return none
+}
+
+fn main() {
+    println(divideChecked(10, 2) ?? -1)
+    println(divideChecked(10, 0) ?? -1)
+}

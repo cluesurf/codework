@@ -13,6 +13,6 @@ impl Ask for FixedAsk:
         return self.value
 
 pub fn main() -> void $ Console:
-    provider := FixedAsk { value: "Ada" }
+    provider := box(FixedAsk { value: "Ada" })
     $.with(Ask=provider):
         println(greet!())

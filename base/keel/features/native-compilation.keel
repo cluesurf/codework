@@ -1,0 +1,8 @@
+module native_compilation
+
+// Compile to a standalone native binary:
+//   keel build --release native-compilation.keel -o hello
+//   ./hello
+fn main() {
+    println("Hello, Ada!")
+}

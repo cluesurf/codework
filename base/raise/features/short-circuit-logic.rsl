@@ -1,0 +1,22 @@
+scheme SHORT_CIRCUIT_LOGIC =
+  class
+    variable
+      probe_count : Int := 0
+
+    value
+      safe_divides : Int >< Int -> Bool
+      safe_divides(divisor, dividend) is
+        divisor ~= 0 /\ (dividend \ divisor = 0),
+
+      probe_side_effect : Unit -> write probe_count Bool
+      probe_side_effect() is
+        probe_count := probe_count + 1 ;
+        true
+
+    test_case
+      [no_zero_division] safe_divides(0, 10) = false,
+      [skips_right_or]
+        let ok = true \/ probe_side_effect() in
+          ok /\ probe_count = 0
+        end
+  end

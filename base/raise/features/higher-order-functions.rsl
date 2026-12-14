@@ -1,0 +1,10 @@
+scheme HIGHER_ORDER_FUNCTIONS =
+  class
+    value
+      apply_twice : (Int -> Int) >< Int -> Int
+      apply_twice(transform, value) is transform(transform(value))
+
+    test_case
+      [add_three_twice] apply_twice(\- x : Int :- x + 3, 4) = 10,
+      [double_twice] apply_twice(\- x : Int :- x * 2, 3) = 12
+  end

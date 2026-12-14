@@ -1,0 +1,14 @@
+pub fn block_scope_demo() -> (i64, i64) !{} {
+    val total: i64 = 10;
+    var inner_total: i64 = 0;
+    {
+        val total: i64 = 25;
+        inner_total = total;
+    }
+    return (inner_total, total);
+}
+
+fn main() !{ IO } {
+    val (inner, outer) = block_scope_demo();
+    println(f"({inner}, {outer})");
+}

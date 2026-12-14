@@ -1,0 +1,19 @@
+import std.thread
+
+fn scoped_sum() -> i32 {
+    var left_result = 0
+    var right_result = 0
+
+    std.thread.scope(|group| {
+        let first = group.spawn(|| 2 * 21)
+        let second = group.spawn(|| 1 + 1)
+        left_result = first.join()
+        right_result = second.join()
+    })
+
+    return left_result + right_result
+}
+
+fn main() {
+    println("{scoped_sum()}")
+}

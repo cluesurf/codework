@@ -1,0 +1,24 @@
+use std::cell with {};
+
+struct ScopeGuard {
+    name: str,
+    log: &cell::RefCell<Vec<String>>,
+}
+
+impl Drop for ScopeGuard {
+    fn drop(&mut self) {
+        self.log.borrow_mut().push(f"drop:{self.name}");
+    }
+}
+
+fn main() !{ IO } {
+    val log = cell::RefCell::new(Vec::<String>::new());
+    {
+        val outer = ScopeGuard { name: "outer", log: &log };
+        {
+            val inner = ScopeGuard { name: "inner", log: &log };
+        }
+    }
+    val events = log.borrow();
+    println(f"{events[0]} {events[1]}");
+}

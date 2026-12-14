@@ -1,0 +1,10 @@
+fn read_at(nums: [3]i64, index: i64) -> i64 {
+    nums[index]
+}
+
+fn main() {
+    nums := [3]i64{10, 20, 30}
+    assert read_at(nums, 2) == 30
+    // Calling read_at(nums, 5) halts with: panic: index out of bounds
+    print(read_at(nums, 2))
+}

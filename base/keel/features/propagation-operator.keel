@@ -1,0 +1,19 @@
+module propagation_operator
+
+fn parse_port(raw: String) -> Int ! String {
+    if let Some(value) = raw.to_int() {
+        return ok(value)
+    }
+    err("invalid port")
+}
+
+fn sum_ports(first: String, second: String) -> Int ! String {
+    let left = parse_port(first)?
+    let right = parse_port(second)?
+    ok(left + right)
+}
+
+test "short-circuits on the first error using ?" {
+    assert_eq(sum_ports("8000", "80").unwrap(), 8080)
+    assert(sum_ports("bad", "80").is_err())
+}

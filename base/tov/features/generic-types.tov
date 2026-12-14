@@ -1,0 +1,9 @@
+export function firstOrDefault<T>(items: T[], fallback: T): T {
+  if (items.length === 0) {
+    return fallback
+  }
+  return items[0]!
+}
+
+console.log(firstOrDefault<int>([10, 20], 0))
+console.log(firstOrDefault<string>([], "none"))

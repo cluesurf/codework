@@ -1,0 +1,25 @@
+class EventLog
+{
+    public array<string> $entries;
+    public function __construct() { $this->entries = []; }
+}
+
+class TrackedBuffer
+{
+    public string $label;
+    public EventLog $log;
+    public function __construct(string $label, EventLog $log)
+    {
+        $this->label = $label;
+        $this->log = $log;
+    }
+    destructor() { $this->log->entries->push("deinit:{$this->label}"); }
+}
+
+EventLog $log = EventLog();
+TrackedBuffer? $first = TrackedBuffer("alpha", $log);
+TrackedBuffer? $second = $first;
+$first = null;
+echo "after_first={$log->entries->len()}";
+$second = null;
+echo "after_second={$log->entries[0]}";

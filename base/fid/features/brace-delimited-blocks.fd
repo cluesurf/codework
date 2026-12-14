@@ -1,0 +1,15 @@
+pub fn clamp(value: i64, low: i64, high: i64) -> i64 !{} {
+    if value < low {
+        return low;
+    } else if value > high {
+        return high;
+    } else {
+        return value;
+    }
+}
+
+fn main() !{ IO } {
+    println(f"{clamp(15, 0, 10)}");
+    println(f"{clamp(-3, 0, 10)}");
+    println(f"{clamp(7, 0, 10)}");
+}

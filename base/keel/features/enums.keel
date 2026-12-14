@@ -1,0 +1,21 @@
+module enums
+
+enum TrafficLight {
+    Red
+    Yellow
+    Green
+}
+
+fn next_light(light: TrafficLight) -> TrafficLight {
+    match light {
+        TrafficLight.Red => TrafficLight.Green
+        TrafficLight.Green => TrafficLight.Yellow
+        TrafficLight.Yellow => TrafficLight.Red
+    }
+}
+
+test "cycles cleanly across every enum alternative" {
+    assert(next_light(TrafficLight.Red) == TrafficLight.Green)
+    assert(next_light(TrafficLight.Green) == TrafficLight.Yellow)
+    assert(next_light(TrafficLight.Yellow) == TrafficLight.Red)
+}

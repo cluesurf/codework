@@ -1,0 +1,33 @@
+{
+  "slug": "halide",
+  "name": "Halide",
+  "category": "dsl",
+  "tags": [
+    "functional",
+    "data_parallel",
+    "simd",
+    "gpu",
+    "llvm",
+    "aot",
+    "jit"
+  ],
+  "entry": "test.cpp",
+  "codeEntry": "code.cpp",
+  "testEntry": "test.cpp",
+  "versionCommand": [
+    "clang++",
+    "--version"
+  ],
+  "buildCommand": [
+    "clang++",
+    "-std=c++17",
+    "-O2",
+    "{source}",
+    "-lHalide",
+    "-o",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "./{artifact}"
+  ]
+}

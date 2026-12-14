@@ -1,0 +1,14 @@
+fn main() {
+    let values = [1, 2, 3]
+    var doubled: List<i32> = List.new()
+    for n in values {
+        doubled.push(n * 2)
+    }
+
+    var sum = 0
+    for n in doubled {
+        sum += n
+    }
+
+    println("{sum}")
+}

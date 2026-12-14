@@ -1,0 +1,12 @@
+export fun totalChars(words: &Vec<String>): U64 {
+  var sum: U64 = 0u64
+  for (word in words) {
+    sum = sum + word.len()
+  }
+  sum
+}
+
+export fun main(io: Io): Unit {
+  val words: Vec<String> = ["ant", "bear", "cat"]
+  io.println("${totalChars(&words)}")
+}

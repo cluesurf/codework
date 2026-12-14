@@ -1,0 +1,10 @@
+@main
+#simd
+
+fn main() int {
+    left := simd.f32x4(1.0, 2.0, 3.0, 4.0)
+    right := simd.f32x4(5.0, 6.0, 7.0, 8.0)
+    sum := left + right
+    println("${sum[0]} ${sum[1]} ${sum[2]} ${sum[3]}")
+    << 0
+}

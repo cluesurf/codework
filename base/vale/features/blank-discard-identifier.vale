@@ -1,0 +1,13 @@
+import stdlib.*;
+
+func secondValue<A, B>(pair [A, B]) B {
+  [_, second] = pair;
+  return second;
+}
+
+exported func main() {
+  num = secondValue<int, int>([10, 42]);
+  word = secondValue<str, str>(["skip", "keep"]);
+  vassert(num == 42 and word == "keep", "unexpected second elements");
+  println("{num} {word}");
+}

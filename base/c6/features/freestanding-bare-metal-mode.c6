@@ -1,0 +1,8 @@
+// Compile without libc or standard runtime:
+//   c6c -ffreestanding -nostdlib -c freestanding-bare-metal-mode.c6 -o mmio.o
+#include <stdint.h>
+
+uint32_t add_mmio(uint32_t a, uint32_t b)
+{
+    return a + b;
+}

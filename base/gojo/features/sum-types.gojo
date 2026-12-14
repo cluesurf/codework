@@ -1,0 +1,17 @@
+// Algebraic sum types attach distinct payload shapes to enum variants.
+enum Shape {
+    Circle(radius: f64)
+    Rectangle(width: f64, height: f64)
+}
+
+fn area(shape: Shape) -> f64 {
+    return match shape {
+        .Circle(r) => 3.141592653589793 * r * r
+        .Rectangle(w, h) => w * h
+    }
+}
+
+fn main() {
+    println(area(Shape.Circle(2.0)))
+    println(area(Shape.Rectangle(3.0, 4.0)))
+}

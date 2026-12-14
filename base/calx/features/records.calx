@@ -1,0 +1,13 @@
+struct Book {
+    title: String,
+    pages: i32,
+}
+
+fn format_book(book: &Book) -> String {
+    return "{book.title} ({book.pages} pages)"
+}
+
+fn main() {
+    let sicp = Book { title: "SICP", pages: 657 }
+    println("{format_book(&sicp)}")
+}

@@ -1,0 +1,30 @@
+{
+  "slug": "wing",
+  "name": "Wing",
+  "category": "standard",
+  "tags": [
+    "distributed",
+    "async",
+    "garbage_collected",
+    "javascript",
+    "transpiler",
+    "standard_library"
+  ],
+  "entry": "test.w",
+  "codeEntry": "code.w",
+  "testEntry": "test.w",
+  "versionCommand": [
+    "wing",
+    "--version"
+  ],
+  "buildCommand": [
+    "wing",
+    "compile",
+    "{source}"
+  ],
+  "runCommand": [
+    "wing",
+    "test",
+    "{source}"
+  ]
+}

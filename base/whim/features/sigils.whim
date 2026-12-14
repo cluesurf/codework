@@ -1,0 +1,11 @@
+// Whim marks every local variable binding with the leading `$` sigil,
+// separating variables from functions, types, and constants.
+function summarize_sigils(): int {
+  $count = 2;
+  $scores = vec[10, 20];
+  $meta = dict['active' => 1];
+  assert!($meta['active'] == 1);
+  return $count + length!($scores);
+}
+
+assert!(summarize_sigils() == 4);

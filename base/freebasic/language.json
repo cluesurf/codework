@@ -1,0 +1,34 @@
+{
+  "slug": "freebasic",
+  "name": "FreeBASIC",
+  "category": "standard",
+  "tags": [
+    "imperative",
+    "object_oriented",
+    "manual_memory",
+    "aot",
+    "native",
+    "self_hosting",
+    "standard_library"
+  ],
+  "entry": "test.bas",
+  "codeEntry": "code.bi",
+  "testEntry": "test.bas",
+  "versionCommand": [
+    "fbc",
+    "-version"
+  ],
+  "buildCommand": [
+    "fbc",
+    "-lang",
+    "fb",
+    "-O",
+    "2",
+    "{source}",
+    "-x",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

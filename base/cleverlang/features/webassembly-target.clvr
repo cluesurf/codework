@@ -1,0 +1,6 @@
+// Compile directly to a standalone .wasm module: clever build --target wasm
+export fun add(a: I32, b: I32): I32 = a + b
+
+law add_sample():
+  add(20i32, 22i32) == 42i32
+  proof by simp

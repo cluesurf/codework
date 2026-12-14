@@ -1,0 +1,8 @@
+// Format deterministically in place with: gojo fmt formatter.gojo
+fn greet(name: str) -> String {
+    return "Hello, ${name}!"
+}
+
+fn main() {
+    println(greet("Ada"))
+}

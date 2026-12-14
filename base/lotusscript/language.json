@@ -1,0 +1,24 @@
+{
+  "slug": "lotusscript",
+  "name": "LotusScript",
+  "category": "standard",
+  "tags": [
+    "object_oriented",
+    "event_driven",
+    "scripting",
+    "reference_counted",
+    "bytecode_vm"
+  ],
+  "entry": "test.lss",
+  "codeEntry": "code.lss",
+  "testEntry": "test.lss",
+  "versionCommand": [
+    "nserver",
+    "-v"
+  ],
+  "runCommand": [
+    "nserver",
+    "-c",
+    "tell amgr run {source}"
+  ]
+}

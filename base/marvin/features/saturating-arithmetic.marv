@@ -1,0 +1,7 @@
+fn main() {
+    clamped_high := sat_add(u8(250), u8(20))
+    clamped_low := sat_sub(u8(5), u8(12))
+    assert clamped_high == 255
+    assert clamped_low == 0
+    print(clamped_high, clamped_low)
+}

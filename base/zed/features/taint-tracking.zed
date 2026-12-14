@@ -1,0 +1,16 @@
+type UntrustedText = Utf8String with taint(#untrusted);
+
+type CleanText = Utf8String with taint(#clean);
+
+@sanitizer
+allowAlnum(raw: UntrustedText) -> CleanText | #invalidInput =
+  if raw.isAlnum then raw else #invalidInput;
+
+execShell(cmd: CleanText) -> Utf8String = "exec:${cmd}";
+
+main(m: MainArgs) {
+  userArg = m.args[1] else #outOfBounds -> "status";
+  // Passing `userArg` directly to `execShell` is blocked as a taint violation.
+  clean = allowAlnum(userArg) else #invalidInput -> "status";
+  m.stdout <- execShell(clean);
+}

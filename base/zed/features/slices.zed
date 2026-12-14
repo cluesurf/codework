@@ -1,0 +1,6 @@
+sumMiddle(items: [int]) -> int {
+  middle = items.slice(1, 4) else #outOfBounds -> [];
+  middle >< (+)
+}
+
+main() -> int = sumMiddle([10, 20, 30, 40, 50]);

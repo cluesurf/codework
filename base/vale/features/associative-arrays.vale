@@ -1,0 +1,18 @@
+import stdlib.*;
+import stdlib.collections.hashmap.*;
+
+func lookupUpdatedScore(key str) int {
+  scores = HashMap<str, int, StrHasher, StrEqu>(StrHasher(), StrEqu());
+  scores.add("ada", 95);
+  scores.add("lin", 88);
+  scores.add("sam", 91);
+  scores.update("lin", 92);
+  return scores.get(key).get();
+}
+
+exported func main() {
+  lin = lookupUpdatedScore("lin");
+  ada = lookupUpdatedScore("ada");
+  vassert(lin == 92 and ada == 95, "associative array lookup mismatch");
+  println("lin={lin} ada={ada}");
+}

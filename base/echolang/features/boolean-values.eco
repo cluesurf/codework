@@ -1,0 +1,9 @@
+bool $is_ready = true;
+bool $has_error = false;
+
+bool $can_proceed = $is_ready && !$has_error;
+bool $blocked = !$is_ready || $has_error;
+bool $compare = false || (3 > 5);
+// Echo rejects integers in boolean contexts such as `if (1) { echo "yes"; }`.
+
+echo "proceed={$can_proceed} blocked={$blocked} compare={$compare}";

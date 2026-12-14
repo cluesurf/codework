@@ -1,0 +1,9 @@
+// Doubles an integer by multiplying it by two.
+export fun doubleValue(n: I64): I64 {
+  return 2i64 * n // Multiply input by 2 before returning.
+}
+
+export fun main(io: Io): Unit {
+  io.println("${doubleValue(6i64)}")
+  io.println("${doubleValue(-3i64)}")
+}

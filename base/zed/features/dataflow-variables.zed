@@ -1,0 +1,10 @@
+produceValue(seed: int) -> int = seed;
+
+runDataflowBind(seed: int) -> int {
+  // `result` is a single-assignment DAG node; `incremented` automatically depends on it.
+  result = produceValue(seed);
+  incremented = result + 1;
+  incremented
+}
+
+main() -> int = runDataflowBind(41);

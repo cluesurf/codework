@@ -1,0 +1,27 @@
+{
+  "slug": "actionscript",
+  "name": "ActionScript",
+  "category": "standard",
+  "tags": [
+    "object_oriented",
+    "garbage_collected",
+    "bytecode_vm",
+    "standard_library"
+  ],
+  "entry": "test.as",
+  "codeEntry": "code.as",
+  "testEntry": "test.as",
+  "versionCommand": [
+    "mxmlc",
+    "--version"
+  ],
+  "buildCommand": [
+    "mxmlc",
+    "-output={artifact}",
+    "{source}"
+  ],
+  "runCommand": [
+    "avmshell",
+    "{artifact}"
+  ]
+}

@@ -1,0 +1,13 @@
+module null_safety_demo
+
+pub def find_city(code : String) : String?
+  code == "BKY" ? "Berkeley" : nil
+end
+
+pub def city_or_unknown(code : String) : String
+  city = find_city(code)
+  city.nil? ? "unknown" : city
+end
+
+puts city_or_unknown("BKY")
+puts city_or_unknown("ZZZ")

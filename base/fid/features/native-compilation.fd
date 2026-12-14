@@ -1,0 +1,9 @@
+// Compile directly to a standalone native binary without LLVM or a C linker:
+//   fid emit native-compilation.fd -o hello && ./hello
+fn greeting(name: str) -> String !{} {
+    return f"Hello, {name}!";
+}
+
+fn main() !{ IO } {
+    println(greeting("Ada"));
+}

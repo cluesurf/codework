@@ -1,0 +1,21 @@
+// Interfaces are structural: types satisfy them implicitly by matching methods.
+interface Greeter {
+    fn greet(self, name: str) -> String
+}
+
+struct FriendlyGreeter {
+    prefix: String = "Hello"
+
+    fn greet(self, name: str) -> String {
+        return "${self.prefix}, ${name}!"
+    }
+}
+
+fn runGreeting(greeter: Greeter, name: str) -> String {
+    return greeter.greet(name)
+}
+
+fn main() {
+    let friendly = FriendlyGreeter{}
+    println(runGreeting(friendly, "Ada"))
+}

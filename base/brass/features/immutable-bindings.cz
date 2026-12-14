@@ -1,0 +1,6 @@
+fun main() {
+    const port: int64 = 8080
+    const next_port = port + 1
+    // Reassigning a const binding (port = 9090) fails at compile time.
+    println("{port} -> {next_port}")
+}

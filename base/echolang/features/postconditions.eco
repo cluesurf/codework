@@ -1,0 +1,14 @@
+function abs_val(int32 $x) : int64
+{
+    if ($x < 0) {
+        return -($x as int64);
+    }
+    return $x as int64;
+}
+
+// Verified statically by echo-checker across every branch of `abs_val`.
+law abs_val::postcondition(int32 $x) =>
+    abs_val($x) >= 0 && (abs_val($x) == ($x as int64) || abs_val($x) == -($x as int64));
+
+echo abs_val(-7);
+echo abs_val(4);

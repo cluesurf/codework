@@ -1,0 +1,24 @@
+module traits_example
+
+trait Summarizable {
+    fn summary(self) -> String
+}
+
+struct Article {
+    title: String
+}
+
+impl Article {
+    fn summary(self) -> String {
+        "Article: {self.title}"
+    }
+}
+
+fn print_summary(item: Summarizable) -> String {
+    item.summary()
+}
+
+test "dispatches through a trait contract without inheritance" {
+    let article = Article { title: "Notes" }
+    assert_eq(print_summary(article), "Article: Notes")
+}

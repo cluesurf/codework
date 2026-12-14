@@ -1,0 +1,8 @@
+function make_adder(int $step): fn(int): int {
+  return fn(int $x): int => $x + $step;
+}
+
+$add_five = make_adder(5);
+
+assert!($add_five(7) == 12);
+assert!(make_adder(10)(3) == 13);

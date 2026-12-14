@@ -1,0 +1,16 @@
+export fun sumDoubled(): I64 {
+  val numbers = [1i64, 2i64, 3i64]
+  var doubled = Vec.new<I64>()
+  for (n in numbers) {
+    doubled.push(n * 2i64)
+  }
+  var total = 0i64
+  for (d in doubled) {
+    total = total + d
+  }
+  total
+}
+
+export fun main(io: Io): Unit {
+  io.println("${sumDoubled()}")
+}

@@ -1,0 +1,21 @@
+#include <stdio.h>
+
+static int base = 10;
+
+int add_base(int x)
+{
+    return x + base;
+}
+
+int caller(void)
+{
+    int base = 100;
+    (void)base;
+    return add_base(5);
+}
+
+int main(void)
+{
+    printf("%d\n", caller());
+    return 0;
+}

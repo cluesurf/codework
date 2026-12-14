@@ -1,0 +1,12 @@
+import stdlib.*;
+
+exported func main() {
+  nums = [#](1, 2, 3);
+  total = 0;
+  foreach n in nums {
+    doubled = n * 2;
+    set total = total + doubled;
+  }
+  vassert(total == 12, "expected 12");
+  println(total);
+}

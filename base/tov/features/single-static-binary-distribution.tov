@@ -1,0 +1,8 @@
+// Build a self-contained native executable with zero external runtime:
+// tov build hello.tov -o hello
+// file ./hello && ./hello
+export function greeting(): string {
+  return "Hello, Ada!"
+}
+
+console.log(greeting())

@@ -1,0 +1,9 @@
+// Build a self-contained static executable with zero external runtime:
+// echoc build --static hello.eco -o hello
+// ldd ./hello -> not a dynamic executable
+function greet(string $name) : string
+{
+    return "Hello, {$name}!";
+}
+
+echo greet("Ada");

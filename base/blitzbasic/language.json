@@ -1,0 +1,28 @@
+{
+  "slug": "blitzbasic",
+  "name": "BlitzBasic",
+  "category": "standard",
+  "tags": [
+    "imperative",
+    "native",
+    "aot",
+    "garbage_collected",
+    "standard_library"
+  ],
+  "entry": "test.bb",
+  "codeEntry": "code.bb",
+  "testEntry": "test.bb",
+  "versionCommand": [
+    "blitzcc",
+    "-v"
+  ],
+  "buildCommand": [
+    "blitzcc",
+    "-o",
+    "{artifact}",
+    "{source}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

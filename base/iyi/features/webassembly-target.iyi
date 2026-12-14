@@ -1,0 +1,7 @@
+# Compile this module to a WebAssembly binary:
+# iyi build --target wasm32-wasi -o add.wasm add.iyi
+module add
+
+pub def add(a : Int32, b : Int32) : Int32
+  a + b
+end

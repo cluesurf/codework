@@ -1,0 +1,18 @@
+import std.bigint
+
+fn factorial(limit: u32) -> std.bigint.BigInt {
+    var result = std.bigint.BigInt.from(1)
+    var n = 2u32
+    while n <= limit {
+        result = result * std.bigint.BigInt.from(n)
+        n += 1u32
+    }
+    return result
+}
+
+fn main() {
+    let power = std.bigint.BigInt.from(2).pow(100u32)
+    let fact30 = factorial(30u32)
+    println("{power}")
+    println("{fact30}")
+}

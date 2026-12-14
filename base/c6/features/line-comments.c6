@@ -1,0 +1,13 @@
+#include <stdio.h>
+
+// Multiply the input integer by two.
+int double_value(int n)
+{
+    return 2 * n; // double n and return directly
+}
+
+int main(void)
+{
+    printf("%d %d\n", double_value(6), double_value(-3));
+    return 0;
+}

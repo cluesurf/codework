@@ -1,0 +1,13 @@
+#include <stdbool.h>
+#include <stdio.h>
+
+int main(void)
+{
+    bool is_ready = true;
+    bool has_error = false;
+    bool can_run = is_ready && !has_error;
+    bool blocked = !is_ready || has_error;
+    bool compared = false || (3 > 5);
+    printf("can_run=%d blocked=%d compared=%d\n", can_run, blocked, compared);
+    return 0;
+}

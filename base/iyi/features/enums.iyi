@@ -1,0 +1,19 @@
+module traffic_demo
+
+pub enum TrafficLight
+  Red
+  Yellow
+  Green
+end
+
+pub def next_light(light : TrafficLight) : TrafficLight
+  case light
+  when TrafficLight::Red    then TrafficLight::Green
+  when TrafficLight::Green  then TrafficLight::Yellow
+  when TrafficLight::Yellow then TrafficLight::Red
+  end
+end
+
+puts next_light(TrafficLight::Red)
+puts next_light(TrafficLight::Green)
+puts next_light(TrafficLight::Yellow)

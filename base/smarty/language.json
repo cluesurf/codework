@@ -1,0 +1,26 @@
+{
+  "slug": "smarty",
+  "name": "Smarty",
+  "category": "standard",
+  "domainPack": "pack-markup-ui",
+  "tags": [
+    "templating",
+    "php",
+    "compiled",
+    "reference_counted",
+    "external_dependencies"
+  ],
+  "entry": "test.tpl",
+  "codeEntry": "code.tpl",
+  "testEntry": "test.tpl",
+  "versionCommand": [
+    "php",
+    "--version"
+  ],
+  "runCommand": [
+    "php",
+    "-r",
+    "echo file_get_contents($argv[1]);",
+    "{code}"
+  ]
+}

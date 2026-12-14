@@ -1,0 +1,11 @@
+@main
+
+fn main() int {
+    small := i8(127)
+    port := u16(65535)
+    counter := i64(1000000000000)
+    println("i8=${small} (${sizeof(i8)}B)")
+    println("u16=${port} (${sizeof(u16)}B)")
+    println("i64=${counter} (${sizeof(i64)}B)")
+    << 0
+}

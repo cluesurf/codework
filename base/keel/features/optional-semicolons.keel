@@ -1,0 +1,12 @@
+module optional_semicolons
+
+fn sum_pair(a: Int, b: Int) -> Int {
+    let left = a + 1
+    let right = b + 1
+    left + right
+}
+
+test "omits optional statement-ending semicolons" {
+    assert_eq(sum_pair(3, 4), 9)
+    assert_eq(sum_pair(0, 0), 2)
+}

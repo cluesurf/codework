@@ -1,0 +1,16 @@
+enum Shape
+{
+    case circle(float64 $radius);
+    case rect(float64 $width, float64 $height);
+}
+
+function area(Shape $shape) : float64
+{
+    return match ($shape) {
+        Shape::circle($r) => 3.141592653589793 * $r * $r,
+        Shape::rect($w, $h) => $w * $h,
+    };
+}
+
+echo area(Shape::rect(3.0, 4.0));
+echo area(Shape::circle(2.0));

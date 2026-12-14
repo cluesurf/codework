@@ -1,0 +1,16 @@
+function record_sign(int32 $n, array<string>& $log) : void
+{
+    if ($n > 0) {
+        $log->push("pos");
+    } else if ($n == 0) {
+        $log->push("zero");
+    } else {
+        $log->push("neg");
+    }
+}
+
+array<string> $log = [];
+record_sign(4, $log);
+record_sign(0, $log);
+record_sign(-9, $log);
+echo "{$log[0]} {$log[1]} {$log[2]}";

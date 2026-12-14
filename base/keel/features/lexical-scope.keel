@@ -1,0 +1,17 @@
+module lexical_scope
+
+const BASE: Int = 10
+
+fn add_base(x: Int) -> Int {
+    x + BASE
+}
+
+fn caller() -> Int {
+    let base = 100
+    assert_eq(base, 100)
+    add_base(5)
+}
+
+test "resolves names using lexical definition scope" {
+    assert_eq(caller(), 15)
+}

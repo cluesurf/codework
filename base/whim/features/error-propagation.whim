@@ -1,0 +1,29 @@
+use Whim\Int;
+use Whim\Result\Err;
+use Whim\Result\Ok;
+use Whim\Result\Result;
+
+function parse_port(string $raw): Result<int, string> {
+  $n = Int\parse($raw);
+  if ($n is int && $n >= 1 && $n <= 65535) {
+    return new Ok::<int>($n);
+  }
+  return new Err::<string>('invalid port');
+}
+
+function check_privileged(int $port): Result<int, string> {
+  if ($port < 1024) {
+    return new Err::<string>('privileged port');
+  }
+  return new Ok::<int>($port);
+}
+
+function open_port(string $raw): Result<int, string> {
+  return match (parse_port($raw)) {
+    $ok @ Ok<int> => check_privileged($ok->value),
+    $err @ Err<string> => $err,
+  };
+}
+
+assert!(open_port('8080') is Ok<int>);
+assert!(open_port('80') is Err<string>);

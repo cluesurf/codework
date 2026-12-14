@@ -1,0 +1,20 @@
+class Rectangle
+{
+    public int32 $width;
+    public int32 $height;
+    public int32 $area;
+
+    public function __construct(int32 $width, int32 $height)
+    {
+        if ($width <= 0 || $height <= 0) {
+            die("Rectangle dimensions must be positive");
+        }
+        $this->width = $width;
+        $this->height = $height;
+        $this->area = $width * $height;
+    }
+}
+
+Rectangle $rect = Rectangle(3, 6);
+// Rectangle(-1, 4) rejects invalid non-positive dimensions at initialization.
+echo "w={$rect->width} h={$rect->height} area={$rect->area}";

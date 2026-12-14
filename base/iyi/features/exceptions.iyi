@@ -1,0 +1,16 @@
+module exception_demo
+
+pub def parse_positive(text : String) : Int32
+  value = text.to_i32
+  raise ArgumentError.new("must be positive") if value <= 0
+  value
+end
+
+pub def safe_positive(text : String) : Int32
+  parse_positive(text)
+rescue ArgumentError
+  0
+end
+
+puts safe_positive("12")
+puts safe_positive("-4")

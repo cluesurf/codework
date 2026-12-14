@@ -1,0 +1,28 @@
+module sum_type_demo
+
+pub struct Circle
+  getter radius : Float64
+
+  def initialize(@radius : Float64)
+  end
+end
+
+pub struct Rectangle
+  getter width : Float64
+  getter height : Float64
+
+  def initialize(@width : Float64, @height : Float64)
+  end
+end
+
+pub alias Shape = Circle | Rectangle
+
+pub def area(shape : Shape) : Float64
+  case shape
+  when Circle    then 3.141592653589793 * shape.radius * shape.radius
+  when Rectangle then shape.width * shape.height
+  end
+end
+
+puts area(Circle.new(2.0))
+puts area(Rectangle.new(3.0, 4.0))

@@ -1,0 +1,13 @@
+// Brass implicitly widens narrower numeric values and structurally matches aliases.
+type Meters = int64
+
+fun walk_distance(distance: Meters) -> string {
+    const exact_meters: float64 = distance
+    return "{distance}m ({exact_meters})"
+}
+
+fun main() {
+    const twelve: Meters = 12
+    println(walk_distance(5))
+    println(walk_distance(twelve))
+}

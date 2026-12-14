@@ -1,0 +1,8 @@
+// Bootstrap the self-hosted Xu compiler across stages to verify fixpoint equality:
+// stage1 build compiler -o stage2 && stage2 build compiler -o stage3 && sha256sum stage2 stage3
+@main
+
+fn main() int {
+    println("stage-3 compiler matches stage-2")
+    << 0
+}

@@ -1,0 +1,17 @@
+use std.env.Env
+
+fn find_city(code: String) -> Option[String] {
+  return match code {
+    "BKY" => Some("Berkeley")
+    _ => None
+  }
+}
+
+fn city_or_unknown(code: String) -> String {
+  return find_city(code).unwrap_or("unknown")
+}
+
+fn main(env: Env) -> Unit {
+  env.console.print(city_or_unknown("BKY"))  // Berkeley
+  env.console.print(city_or_unknown("ZZZ"))  // unknown
+}

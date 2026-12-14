@@ -1,0 +1,21 @@
+fun parse_port(raw: string) -> int64! {
+    match raw.parse_int64() {
+        Ok { value } => return value,
+        Err { error } => return error("invalid port"),
+    }
+}
+
+fun sum_ports(first: string, second: string) -> int64! {
+    return parse_port(first)! + parse_port(second)!
+}
+
+fun main() {
+    match sum_ports("8000", "80") {
+        Ok { value } => println("Ok({value})"),
+        Err { error } => println("Err({error})"),
+    }
+    match sum_ports("bad", "80") {
+        Ok { value } => println("Ok({value})"),
+        Err { error } => println("Err({error})"),
+    }
+}

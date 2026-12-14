@@ -1,0 +1,14 @@
+import stdlib.*;
+
+struct ServerConfig imm {
+  port int;
+}
+
+exported func main() {
+  config = ServerConfig(8080);
+  next_port = config.port + 1;
+
+  // Both plain reassignment (`port = 9090;`) and `set config.port = 9090;` are rejected.
+  vassert(next_port == 8081, "expected 8081");
+  println("{config.port} -> {next_port}");
+}

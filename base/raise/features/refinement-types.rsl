@@ -1,0 +1,13 @@
+scheme REFINEMENT_TYPES =
+  class
+    type
+      NonZero = {| x : Int :- x ~= 0 |}
+
+    value
+      divide : Int >< NonZero -> Int
+      divide(n, d) is n / d
+
+    test_case
+      [refined_divisor] divide(20, 4) = 5
+      -- divide(20, 0) fails the NonZero subtype proof obligation.
+  end

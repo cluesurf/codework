@@ -1,0 +1,11 @@
+fn consume(own text: String) -> usize {
+    return text.len()
+}
+
+fn main() {
+    let owned_text = String.from("hello")
+    let length = consume(owned_text)
+
+    // Reading `owned_text` after the move is rejected at compile time.
+    println("length={length}")
+}

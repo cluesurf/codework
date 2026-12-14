@@ -1,0 +1,16 @@
+# Pome.toml:
+# [package]
+# name = "hello-demo"
+# version = "0.1.0"
+#
+# Build with Emela's built-in Pome package manager:
+# emela pome install
+# emela build
+import Std.Console.{Console, SystemConsole}
+
+fn main() {
+  with SystemConsole {
+    console <- Console
+    console.print_line("hello-demo")
+  }
+}

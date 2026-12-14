@@ -1,0 +1,23 @@
+@main
+
+struct IndexTracker {
+    calls int
+    target int
+}
+
+fn (t $&IndexTracker) next_index() int {
+    t.calls += 1
+    << t.target
+}
+
+fn bump_slot(counts $&[]int, tracker $&IndexTracker) {
+    counts[tracker.next_index()] += 5
+}
+
+fn main() int {
+    $counts := [10, 20]
+    $tracker := IndexTracker{calls: 0, target: 1}
+    bump_slot($&counts, $&tracker)
+    println("${counts[0]} ${counts[1]} calls=${tracker.calls}")
+    << 0
+}

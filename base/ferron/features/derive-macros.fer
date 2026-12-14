@@ -1,0 +1,13 @@
+use std.env.Env
+
+// `#[derive(Eq)]` generates value equality; Ferron prints structs structurally.
+#[derive(Eq)]
+struct User {
+  name: String,
+}
+
+fn main(env: Env) -> Unit {
+  let first = User { name: "Ada" }
+  let second = User { name: "Ada" }
+  env.console.print("equal={first == second}, debug={first}")
+}

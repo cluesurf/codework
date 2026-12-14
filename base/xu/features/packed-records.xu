@@ -1,0 +1,19 @@
+@main
+
+struct Header {
+    tag u8
+    id u32
+}
+
+@repr("C", packed)
+struct PackedHeader {
+    tag u8
+    id u32
+}
+
+fn main() int {
+    normal_size := sizeof(Header)
+    packed_size := sizeof(PackedHeader)
+    println("normal=${normal_size} packed=${packed_size}")
+    << 0
+}

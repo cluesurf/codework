@@ -1,0 +1,21 @@
+function add_one(int32 $x) : int32
+{
+    return $x + 1;
+}
+
+function square(int32 $x) : int32
+{
+    return $x * $x;
+}
+
+function apply_all(const array<function<int32(int32)>>& $ops, int32 $start) : int32
+{
+    int32 $value = $start;
+    foreach ($ops as $op) {
+        $value = $op($value);
+    }
+    return $value;
+}
+
+array<function<int32(int32)>> $pipeline = [add_one, square];
+echo apply_all($pipeline, 3);

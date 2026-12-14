@@ -1,0 +1,8 @@
+function classify(int $temp): string {
+  $tier = $temp >= 30 ? 'hot' : ($temp >= 15 ? 'mild' : 'cold');
+  return $tier;
+}
+
+assert!(classify(32) == 'hot');
+assert!(classify(20) == 'mild');
+assert!(classify(5) == 'cold');

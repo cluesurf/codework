@@ -1,0 +1,11 @@
+fun main() {
+    // const bindings reject reassignment; let declares a mutable binding explicitly.
+    const base: int64 = 10
+    const next = base + 5
+
+    let count: int64 = 0
+    count += 1
+    count += 1
+
+    println("{base} {next} {count}")
+}

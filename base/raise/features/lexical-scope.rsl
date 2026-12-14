@@ -1,0 +1,17 @@
+scheme LEXICAL_SCOPE =
+  class
+    value
+      base : Int = 10,
+
+      add_base : Int -> Int
+      add_base(x) is x + base,
+
+      call_with_shadow : Unit -> Int
+      call_with_shadow() is
+        let base = 100 in
+          add_base(5)
+        end
+
+    test_case
+      [resolves_outer_base] call_with_shadow() = 15
+  end

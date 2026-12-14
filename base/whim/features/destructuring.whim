@@ -1,0 +1,13 @@
+final readonly class Point {
+  public function __construct(
+    public int $x,
+    public int $y,
+  ) {}
+}
+
+$point = new Point(3, 4);
+($x, $y) = ($point->x, $point->y);
+($name, $score) = ('Ada', 42);
+
+assert!($x == 3 && $y == 4);
+assert!($name == 'Ada' && $score == 42);

@@ -1,0 +1,15 @@
+use std.env.Env
+use std.fs.{File, Path}
+use std.io.IoError
+
+// Receives only one open `File` handle; cannot open other files or sockets.
+fn count_lines(reader: File) -> Result[Int, IoError] {
+  return Ok(reader.read_lines()?.len())
+}
+
+fn main(env: Env) -> Result[Unit, IoError] {
+  let file = env.fs.open(Path.from("/tmp/data.txt"), "r")?
+  let lines = count_lines(file)?
+  env.console.print("lines={lines}")
+  return Ok(Unit)
+}

@@ -1,0 +1,5 @@
+const port: int = 8080
+const nextPort: int = port + 1
+// port = 9090 // Compile error: cannot reassign immutable const binding.
+
+console.log(port, nextPort)

@@ -1,0 +1,19 @@
+import stdlib.*;
+
+// Struct fields are final (immutable) by default unless explicitly marked mutable with `!`.
+struct Counter {
+  base int;
+  count! int;
+}
+
+exported func main() {
+  counter = Counter(10, 0);
+  next = counter.base + 5;
+
+  // Mutating `counter.base` via `set` is rejected; `counter.count` opted into mutability.
+  set counter.count = counter.count + 1;
+  set counter.count = counter.count + 1;
+
+  vassert(counter.base == 10 and next == 15 and counter.count == 2, "unexpected values");
+  println("{counter.base} {next} {counter.count}");
+}

@@ -1,0 +1,13 @@
+use std.env.Env
+
+// Plain parameters borrow read-only for the duration of the call without lifetimes.
+fn sum_slice(values: List[Int]) -> Int {
+  return values.sum()
+}
+
+fn main(env: Env) -> Unit {
+  var values = [2, 4, 6]
+  let total = sum_slice(values)
+  values.push(8)
+  env.console.print("sum={total}, len={values.len()}")  // sum=12, len=4
+}

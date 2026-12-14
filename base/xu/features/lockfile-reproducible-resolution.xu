@@ -1,0 +1,12 @@
+// xu.xun:
+// name: "app"
+// require:
+//   helper-lib: "^1.0"
+//
+// Pin SHA-256 digests in xu.lock (`xu get`), then verify offline: `xu build --locked`
+@main
+
+fn main() int {
+    println("locked build verified")
+    << 0
+}

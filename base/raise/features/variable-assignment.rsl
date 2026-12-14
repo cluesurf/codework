@@ -1,0 +1,15 @@
+scheme VARIABLE_ASSIGNMENT =
+  class
+    variable
+      score : Int := 10
+
+    value
+      run_updates : Unit -> write score Int
+      run_updates() is
+        score := score + 15 ;
+        score := 40 ;
+        score
+
+    test_case
+      [final_score] run_updates() = 40
+  end

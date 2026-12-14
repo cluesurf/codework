@@ -1,0 +1,22 @@
+module first_class_functions
+
+fn add_one(value: Int) -> Int {
+    value + 1
+}
+
+fn square(value: Int) -> Int {
+    value * value
+}
+
+fn apply_all(steps: List[fn(Int) -> Int], start: Int) -> Int {
+    let mut current = start
+    for step in steps {
+        current = step(current)
+    }
+    current
+}
+
+test "stores and applies functions as ordinary values" {
+    let pipeline: List[fn(Int) -> Int] = [add_one, square]
+    assert_eq(apply_all(pipeline, 3), 16)
+}

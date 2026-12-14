@@ -1,0 +1,14 @@
+use std.env.Env
+
+// Requires `ffi = true` in anvil.toml to link C standard library symbols.
+extern "C" {
+  fn abs(value: i32) -> i32
+}
+
+fn c_abs(value: i32) -> i32 {
+  return abs(value)
+}
+
+fn main(env: Env) -> Unit {
+  env.console.print("{c_abs(-42i32)} {c_abs(17i32)}")  // 42 17
+}

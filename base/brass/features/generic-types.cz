@@ -1,0 +1,14 @@
+// Brass infers polymorphic type parameters at each call site statically.
+fun first_or_default(items, fallback) {
+    if len(items) == 0 {
+        return fallback
+    }
+    return items[0]
+}
+
+fun main() {
+    const first_num = first_or_default([10, 20], 0)
+    const empty_words: List[string] = []
+    const first_word = first_or_default(empty_words, "none")
+    println("{first_num} {first_word}")
+}

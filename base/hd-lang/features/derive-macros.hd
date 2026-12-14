@@ -6,4 +6,4 @@ pub fn main() -> void $ Console:
     first := User { name: "Ada" }
     second := User { name: "Ada" }
     println("${first == second}")
-    println("${first:?}")
+    println(first.debug_string())

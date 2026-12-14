@@ -1,0 +1,17 @@
+export fun readAt(nums: &Array<I64, 3>, index: U64): I64 =
+  nums[index]
+
+export fun safeReadAt(nums: &Array<I64, 3>, index: U64): Option<I64> {
+  if (index < nums.len()) {
+    Option.Some(nums[index])
+  } else {
+    Option.None
+  }
+}
+
+export fun main(io: Io): Unit {
+  val nums: Array<I64, 3> = [10i64, 20i64, 30i64]
+  io.println("${readAt(&nums, 2u64)}")
+  // readAt(&nums, 5u64) traps at runtime with a bounds-check error.
+  io.println("${safeReadAt(&nums, 5u64).isNone()}")
+}

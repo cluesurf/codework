@@ -1,0 +1,14 @@
+export fun classify(temp: I64): String {
+  val tier = if (temp >= 30i64) {
+    "hot"
+  } else if (temp >= 15i64) {
+    "mild"
+  } else {
+    "cold"
+  }
+  tier
+}
+
+export fun main(io: Io): Unit {
+  io.println("${classify(32i64)} ${classify(20i64)} ${classify(5i64)}")
+}

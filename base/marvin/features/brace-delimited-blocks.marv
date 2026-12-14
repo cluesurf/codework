@@ -1,0 +1,16 @@
+fn clamp(value: i64, low: i64, high: i64) -> i64 {
+    if value < low {
+        return low
+    }
+    if value > high {
+        return high
+    }
+    return value
+}
+
+fn main() {
+    assert clamp(15, 0, 10) == 10
+    assert clamp(-3, 0, 10) == 0
+    assert clamp(7, 0, 10) == 7
+    print(clamp(15, 0, 10), clamp(-3, 0, 10), clamp(7, 0, 10))
+}

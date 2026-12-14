@@ -1,0 +1,8 @@
+export fun authorRecord(): (String, U64) = ("Ada", 1843u64)
+
+export fun main(io: Io): Unit {
+  val entry = authorRecord()
+  val name = entry.0
+  val year = entry.1
+  io.println("${name} (${year})")
+}

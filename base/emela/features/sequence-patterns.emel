@@ -1,0 +1,22 @@
+fn last_of(items: List[Int], fallback: Int) -> Int {
+  items match {
+    []          -> fallback
+    [only]      -> only
+    [_, ..rest] -> last_of(rest, fallback)
+  }
+}
+
+fn ends_sum(items: List[Int]) -> Int {
+  items match {
+    []               -> 0
+    [only]           -> only
+    [first, ..rest]  -> first + last_of(rest, first)
+  }
+}
+
+@test
+fn sequence_edge_sums() {
+  assert ends_sum([10, 20, 30, 5]) == 15
+  assert ends_sum([9]) == 9
+  assert ends_sum([]) == 0
+}

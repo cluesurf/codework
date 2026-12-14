@@ -1,0 +1,14 @@
+function sum_positive(const array<int32>& $items) : int32
+{
+    int32 $total = 0;
+    foreach ($items as $value) {
+        if ($value < 0) {
+            continue;
+        }
+        $total += $value;
+    }
+    return $total;
+}
+
+echo sum_positive([3, -1, 4, -2, 5]);
+echo sum_positive([-5, -1]);

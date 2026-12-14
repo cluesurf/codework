@@ -1,0 +1,14 @@
+scheme BOOLEAN_VALUES =
+  class
+    value
+      is_ready : Bool = true,
+      has_error : Bool = false,
+
+      can_run : Bool = is_ready /\ ~has_error,
+      blocked : Bool = ~is_ready \/ has_error,
+      comparison : Bool = false \/ (3 > 5)
+      -- Bool is distinct from Int; 1 cannot be used where Bool is required.
+
+    test_case
+      [strict_booleans] can_run = true /\ blocked = false /\ comparison = false
+  end

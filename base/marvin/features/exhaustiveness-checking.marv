@@ -1,0 +1,22 @@
+enum TrafficLight {
+    Red,
+    Yellow,
+    Green,
+}
+
+// Value-producing match must cover every enum variant with no wildcard fallback.
+// Omitting any variant fails compilation with E0601 (non-exhaustive-match).
+fn next_light(light: TrafficLight) -> TrafficLight {
+    match light {
+        Red => Green
+        Green => Yellow
+        Yellow => Red
+    }
+}
+
+fn main() {
+    assert next_light(Red) == Green
+    assert next_light(Green) == Yellow
+    assert next_light(Yellow) == Red
+    print(next_light(Red))
+}

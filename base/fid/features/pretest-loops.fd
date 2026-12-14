@@ -1,0 +1,14 @@
+pub fn halvings(start: i64) -> i64 !{} {
+    var n: i64 = start;
+    var steps: i64 = 0;
+    while n > 1 {
+        n = n / 2;
+        steps += 1;
+    }
+    return steps;
+}
+
+fn main() !{ IO } {
+    println(f"{halvings(16)}");
+    println(f"{halvings(1)}");
+}

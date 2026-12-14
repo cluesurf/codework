@@ -1,0 +1,22 @@
+@main
+
+fn find_nick(id int) Opt#string {
+    if id == 1 {
+        << Opt.some("ada")
+    }
+    << Opt.none()
+}
+
+fn nick_length(id int) int {
+    match find_nick(id) {
+        Opt.some(nick) => << nick.len,
+        Opt.none => << 0,
+    }
+}
+
+fn main() int {
+    a := nick_length(1)
+    b := nick_length(9)
+    println("${a} ${b}")
+    << 0
+}

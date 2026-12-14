@@ -1,0 +1,13 @@
+$values = [1, 2, 3];
+array<int32> $doubled = [];
+
+foreach ($values as $n) {
+    $doubled->push($n * 2);
+}
+
+$sum = 0;
+foreach ($doubled as $n) {
+    $sum += $n;
+}
+
+echo $sum;

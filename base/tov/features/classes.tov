@@ -1,0 +1,18 @@
+export class BankAccount {
+  owner: string
+  balance: int
+
+  constructor(owner: string, balance: int) {
+    this.owner = owner
+    this.balance = balance
+  }
+
+  deposit(amount: int): int {
+    this.balance += amount
+    return this.balance
+  }
+}
+
+const alice = new BankAccount("Alice", 100)
+const bob = new BankAccount("Bob", 20)
+console.log(alice.deposit(50), bob.balance)

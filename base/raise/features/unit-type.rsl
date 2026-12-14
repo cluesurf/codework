@@ -1,0 +1,15 @@
+scheme UNIT_TYPE =
+  class
+    value
+      record_ping : Unit -> Unit
+      record_ping() is skip,
+
+      verify_unit : Unit -> Bool
+      verify_unit() is
+        let done = record_ping() in
+          done = ()
+        end
+
+    test_case
+      [unique_unit] verify_unit() = true
+  end

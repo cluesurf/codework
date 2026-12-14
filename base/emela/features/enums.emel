@@ -1,0 +1,21 @@
+#[derive(Eq)]
+enum TrafficLight {
+  Red
+  Yellow
+  Green
+}
+
+fn next_light(light: TrafficLight) -> TrafficLight {
+  light match {
+    Red    -> Green
+    Green  -> Yellow
+    Yellow -> Red
+  }
+}
+
+@test
+fn traffic_light_cycle() {
+  assert next_light(Red) == Green
+  assert next_light(Green) == Yellow
+  assert next_light(Yellow) == Red
+}

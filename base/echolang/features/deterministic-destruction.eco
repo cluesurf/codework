@@ -1,0 +1,20 @@
+struct ScopeGuard
+{
+    string $name;
+    array<string>& $log;
+
+    destructor()
+    {
+        $this->log->push("drop:{$this->name}");
+    }
+}
+
+array<string> $log = [];
+{
+    ScopeGuard $outer = ScopeGuard("outer", $log);
+    {
+        ScopeGuard $inner = ScopeGuard("inner", $log);
+    }
+}
+
+echo "{$log[0]} {$log[1]}";

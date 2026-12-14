@@ -1,0 +1,11 @@
+scheme SET_LITERALS =
+  class
+    value
+      tags : Text-set = { "red", "blue", "red", "green" },
+
+      unique_tag_count : Unit -> Nat
+      unique_tag_count() is card tags
+
+    test_case
+      [deduplicated_size] unique_tag_count() = 3
+  end

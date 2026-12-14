@@ -1,0 +1,24 @@
+{
+  "slug": "plantuml",
+  "name": "PlantUML",
+  "category": "standard",
+  "domainPack": "pack-markup-ui",
+  "tags": [
+    "diagramming",
+    "declarative",
+    "uml",
+    "standard_library"
+  ],
+  "entry": "test.puml",
+  "codeEntry": "code.puml",
+  "testEntry": "test.puml",
+  "versionCommand": [
+    "plantuml",
+    "-version"
+  ],
+  "runCommand": [
+    "plantuml",
+    "-tsvg",
+    "{code}"
+  ]
+}

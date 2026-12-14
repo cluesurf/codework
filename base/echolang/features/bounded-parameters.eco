@@ -1,0 +1,16 @@
+function largest<T : contract::comparable<T>>(T $first, T $second) : T
+{
+    if ($first > $second) {
+        return $first;
+    }
+    return $second;
+}
+
+struct Token
+{
+    int32 $code;
+}
+
+echo largest(7, 12);
+echo largest("apple", "pear");
+// `largest(Token(1), Token(2))` fails because Token lacks contract::comparable.

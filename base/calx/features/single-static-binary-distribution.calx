@@ -1,0 +1,6 @@
+// Build a fully static executable with zero dynamic library dependencies:
+// calx build --release --static hello.calx -o hello
+// ldd ./hello -> not a dynamic executable
+fn main() {
+    println("Hello, Ada!")
+}

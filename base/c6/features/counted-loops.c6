@@ -1,0 +1,16 @@
+#include <stdio.h>
+
+int sum_squares(int start, int end)
+{
+    int total = 0;
+    for (int i = start; i <= end; i += 1) {
+        total += i * i;
+    }
+    return total;
+}
+
+int main(void)
+{
+    printf("%d %d\n", sum_squares(1, 5), sum_squares(1, 3));
+    return 0;
+}

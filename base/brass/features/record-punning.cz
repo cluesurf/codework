@@ -1,0 +1,13 @@
+type Endpoint = {
+    host: string
+    port: int64
+}
+
+fun main() {
+    const host = "api.local"
+    const port: int64 = 443
+    const endpoint = Endpoint { host, port }
+    match endpoint {
+        Endpoint { host, port } => println("{host}:{port}"),
+    }
+}

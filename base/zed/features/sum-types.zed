@@ -1,0 +1,8 @@
+type Shape = #circle(f64) | #rectangle(f64, f64);
+
+area(shape: Shape) -> f64 = match shape {
+  #circle(radius) -> 3.141592653589793 * radius * radius,
+  #rectangle(width, height) -> width * height,
+};
+
+main() -> (f64, f64) = (area(#circle(2.0)), area(#rectangle(3.0, 4.0)));

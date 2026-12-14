@@ -1,0 +1,25 @@
+{
+  "slug": "ninja",
+  "name": "Ninja",
+  "category": "standard",
+  "domainPack": "pack-infra-config",
+  "tags": [
+    "declarative",
+    "build",
+    "dataflow",
+    "interpreted",
+    "standard_library"
+  ],
+  "entry": "build.ninja",
+  "codeEntry": "code.ninja",
+  "testEntry": "build.ninja",
+  "versionCommand": [
+    "ninja",
+    "--version"
+  ],
+  "runCommand": [
+    "ninja",
+    "-f",
+    "{source}"
+  ]
+}

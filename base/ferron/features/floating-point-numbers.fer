@@ -1,0 +1,14 @@
+use std.env.Env
+
+fn circle_area(radius: f64) -> f64 {
+  return 3.141592653589793 * radius * radius
+}
+
+fn main(env: Env) -> Unit {
+  let area = circle_area(2.5)
+  let inf = 1.0 / 0.0
+  let nan = 0.0 / 0.0
+  env.console.print("area={area}")                       // 19.634954084936208
+  env.console.print("inf={inf}, finite={inf.is_finite()}")
+  env.console.print("is_nan={nan != nan}")               // true
+}

@@ -1,0 +1,14 @@
+// Compound assignment evaluates the indexed target expression exactly once.
+fn bumpSlot(inout counts: []int, getIndex: fn() -> int) {
+    counts[getIndex()] += 5
+}
+
+fn main() {
+    var counts = [10, 20]
+    var callCounter = 0
+    bumpSlot(&counts, () => {
+        callCounter += 1
+        return 1
+    })
+    println(counts[0], counts[1], callCounter)
+}

@@ -1,0 +1,15 @@
+export fun safeDiv(a: I64, b: I64): I64
+  requires b != 0i64
+= a / b
+
+export fun guardedDivide(a: I64, b: I64): I64 {
+  if (b != 0i64) {
+    safeDiv(a, b)
+  } else {
+    0i64
+  }
+}
+
+law guarded_divide_sample():
+  guardedDivide(10i64, 2i64) == 5i64 && guardedDivide(10i64, 0i64) == 0i64
+  proof by simp

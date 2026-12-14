@@ -1,0 +1,10 @@
+module static_typing
+
+fn line_total(unit_price: Int, quantity: Int) -> Int {
+    unit_price * quantity
+}
+
+test "checks explicit integer signatures at compile time" {
+    assert_eq(line_total(15, 3), 45)
+    // line_total("15", 3) // compile error: type mismatch
+}

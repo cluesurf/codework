@@ -1,0 +1,11 @@
+// Unused locals fail compilation unless read or explicitly discarded with _.
+fn computeArea(width: int, height: int) -> int {
+    // Compile error if left unread:
+    // let extra = width + height
+    let _ = width + height
+    return width * height
+}
+
+fn main() {
+    println(computeArea(6, 7))
+}

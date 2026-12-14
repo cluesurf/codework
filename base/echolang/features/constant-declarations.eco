@@ -1,0 +1,8 @@
+const int32 $MAX_RETRIES = 3;
+
+function total_attempts(int32 $extra) : int32
+{
+    return $MAX_RETRIES + $extra;
+}
+
+echo total_attempts(2);

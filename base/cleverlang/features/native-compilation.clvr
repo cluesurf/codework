@@ -1,0 +1,7 @@
+// Compile directly to a standalone native binary: clever build --target native
+fun helloMessage(name: &String): String = "Hello, ${name}!"
+
+export fun main(io: Io): Unit {
+  val target = "Ada"
+  io.println(helloMessage(&target))
+}

@@ -1,0 +1,26 @@
+#include <stdio.h>
+
+struct Trace {
+    const char *steps[4];
+    int count;
+};
+
+void record(Trace *trace, const char *step)
+{
+    trace->steps[trace->count++] = step;
+}
+
+void run_with_trace(Trace *trace)
+{
+    record(trace, "open");
+    defer record(trace, "close");
+    record(trace, "work");
+}
+
+int main(void)
+{
+    Trace trace = { .count = 0 };
+    run_with_trace(&trace);
+    printf("%s %s %s\n", trace.steps[0], trace.steps[1], trace.steps[2]);
+    return 0;
+}

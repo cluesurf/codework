@@ -1,0 +1,28 @@
+{
+  "slug": "clarion",
+  "name": "Clarion",
+  "category": "standard",
+  "tags": [
+    "imperative",
+    "object_oriented",
+    "event_driven",
+    "manual_memory",
+    "aot",
+    "native"
+  ],
+  "entry": "test.clw",
+  "codeEntry": "code.clw",
+  "testEntry": "test.clw",
+  "versionCommand": [
+    "clarioncl",
+    "-v"
+  ],
+  "buildCommand": [
+    "clarioncl",
+    "-ag",
+    "{source}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

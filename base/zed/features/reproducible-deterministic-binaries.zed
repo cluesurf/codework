@@ -1,0 +1,7 @@
+// Bit-for-bit reproducible native builds across directories and timestamps:
+//   zedc build reproducible-deterministic-binaries.zed --release --reproducible -o hello
+greeting() -> Utf8String = "Hello, Ada!\n";
+
+main(m: MainArgs) {
+  m.stdout <- greeting();
+}

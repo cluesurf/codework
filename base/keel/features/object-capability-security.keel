@@ -1,0 +1,24 @@
+module object_capability_security
+
+capability file_reader: FileReader
+
+struct FileReader {
+    content: String
+}
+
+impl FileReader {
+    fn read_all(self) -> String {
+        self.content
+    }
+}
+
+fn count_lines(reader: FileReader) -> Int {
+    reader.read_all().split("\n").len()
+}
+
+test "grants only the explicit FileReader capability without ambient fs authority" {
+    let scoped_reader = FileReader { content: "a\nb\nc" }
+    with (file_reader = scoped_reader) {
+        assert_eq(count_lines(file_reader), 3)
+    }
+}

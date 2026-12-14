@@ -1,0 +1,15 @@
+pub fn find_city(code: str) -> Option<str> !{} {
+    if code == "BKY" {
+        return Option::Some("Berkeley");
+    }
+    return Option::None;
+}
+
+pub fn city_or_unknown(code: str) -> str !{} {
+    return find_city(code).unwrap_or("unknown");
+}
+
+fn main() !{ IO } {
+    println(city_or_unknown("BKY"));
+    println(city_or_unknown("ZZZ"));
+}

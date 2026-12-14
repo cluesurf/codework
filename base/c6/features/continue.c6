@@ -1,0 +1,21 @@
+#include <stddef.h>
+#include <stdio.h>
+
+int sum_positive(int[:] items)
+{
+    int total = 0;
+    for (size_t i = 0; i < items.len; i++) {
+        if (items[i] < 0) {
+            continue;
+        }
+        total += items[i];
+    }
+    return total;
+}
+
+int main(void)
+{
+    int values[5] = { 3, -1, 4, -2, 5 };
+    printf("%d\n", sum_positive(values[0..5]));
+    return 0;
+}

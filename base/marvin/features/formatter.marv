@@ -1,0 +1,11 @@
+// Format deterministically in place with: marvin fmt formatter.marv
+// Verify formatting in CI with: marvin fmt --check formatter.marv
+fn greet(name: str) -> str {
+    fmt("Hello, ", name, "!")
+}
+
+fn main() {
+    message := greet("Ada")
+    assert message == "Hello, Ada!"
+    print(message)
+}

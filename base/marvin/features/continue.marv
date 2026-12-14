@@ -1,0 +1,16 @@
+fn sum_positive(items: []i64) -> i64 {
+    total := 0
+    for item in items {
+        if item < 0 {
+            continue
+        }
+        total += item
+    }
+    total
+}
+
+fn main() {
+    assert sum_positive([]i64{3, -1, 4, -2, 5}) == 12
+    assert sum_positive([]i64{-5, -1}) == 0
+    print(sum_positive([]i64{3, -1, 4, -2, 5}))
+}

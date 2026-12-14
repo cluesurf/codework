@@ -1,0 +1,11 @@
+function sum_powers_below(int32 $limit) : int32
+{
+    int32 $total = 0;
+    for (int32 $x = 1; $x < $limit; $x *= 2) {
+        $total += $x;
+    }
+    return $total;
+}
+
+echo sum_powers_below(100);
+echo sum_powers_below(10);

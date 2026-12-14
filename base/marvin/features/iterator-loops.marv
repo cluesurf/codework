@@ -1,0 +1,14 @@
+fn total_chars(words: []str) -> i64 {
+    total := 0
+    for word in words {
+        total += len(word)
+    }
+    total
+}
+
+fn main() {
+    words := []str{"ant", "bear", "cat"}
+    assert total_chars(words) == 10
+    assert total_chars([]str{}) == 0
+    print(total_chars(words), total_chars([]str{}))
+}

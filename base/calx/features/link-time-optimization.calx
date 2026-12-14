@@ -1,0 +1,12 @@
+// Build with whole-program LTO across translation units:
+// calx build --release --lto main_unit.calx math_unit.calx -o app
+module math_unit {
+    pub fn double_val(x: i32) -> i32 {
+        return x * 2
+    }
+}
+
+fn main() {
+    // LTO inlines math_unit.double_val(21) into constant 42.
+    println("{math_unit.double_val(21)}")
+}

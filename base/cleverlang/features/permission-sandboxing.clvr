@@ -1,0 +1,14 @@
+// Capability budget in clever.toml grants only config read and withholds Net:
+// [deps]
+// app = { path = ".", caps = ["FsRead(./config.json)"] }
+
+export fun loadConfig(fs: &Fs): Result<String, String> =
+  fs.readText("./config.json")
+
+export fun main(io: Io): Unit {
+  when (loadConfig(&io.fs())) {
+    is Result.Ok(cfg) -> io.println("loaded ${cfg.len()} bytes")
+    is Result.Err(err) -> io.eprintln("denied: ${err}")
+  }
+  // Requesting https://example.com without Net capability in clever.toml is rejected.
+}

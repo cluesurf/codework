@@ -1,0 +1,11 @@
+use std.env.Env
+
+// Return twice the input integer.
+fn double_value(n: Int) -> Int {
+  return 2 * n  // multiply input by 2
+}
+
+fn main(env: Env) -> Unit {
+  env.console.print("{double_value(6)}")   // 12
+  env.console.print("{double_value(-3)}")  // -6
+}

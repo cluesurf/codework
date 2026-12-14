@@ -1,0 +1,13 @@
+module null_demo
+
+pub def display_name(nickname : String?) : String
+  if nickname.nil?
+    "guest"
+  else
+    nickname
+  end
+end
+
+nickname : String? = nil
+puts display_name(nickname)
+puts display_name("Ada")

@@ -1,0 +1,17 @@
+scheme PARITY =
+  class
+    value
+      parity : Int -> Text
+      parity(n) is
+        let label =
+          if n \ 2 = 0 then "even"
+          else "odd"
+          end
+        in
+          label
+        end
+
+    test_case
+      [even_input] parity(4) = "even",
+      [odd_input] parity(7) = "odd"
+  end

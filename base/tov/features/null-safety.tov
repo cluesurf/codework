@@ -1,0 +1,13 @@
+export function findCity(code: string): string | null {
+  if (code === "BKY") {
+    return "Berkeley"
+  }
+  return null
+}
+
+export function cityOrUnknown(code: string): string {
+  return findCity(code) ?? "unknown"
+}
+
+console.log(cityOrUnknown("BKY"))
+console.log(cityOrUnknown("ZZZ"))

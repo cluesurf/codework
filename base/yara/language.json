@@ -1,0 +1,23 @@
+{
+  "slug": "yara",
+  "name": "YARA",
+  "category": "dsl",
+  "tags": [
+    "declarative",
+    "dfa",
+    "bytecode_vm",
+    "embedded"
+  ],
+  "entry": "test.yar",
+  "codeEntry": "code.yar",
+  "testEntry": "test.yar",
+  "versionCommand": [
+    "yara",
+    "--version"
+  ],
+  "runCommand": [
+    "yara",
+    "{source}",
+    "{code}"
+  ]
+}

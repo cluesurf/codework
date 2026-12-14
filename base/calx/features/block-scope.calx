@@ -1,0 +1,17 @@
+fn block_scope_demo() -> (i32, i32) {
+    let total = 10
+    var inner_total = 0
+
+    {
+        // Calx forbids shadowing `total`; `scoped_total` lives only inside this block.
+        let scoped_total = 25
+        inner_total = scoped_total
+    }
+
+    return (inner_total, total)
+}
+
+fn main() {
+    let (inner, outer) = block_scope_demo()
+    println("({inner}, {outer})")
+}

@@ -1,0 +1,8 @@
+export type Point2D = [f64, f64]
+
+export function manhattan(p: Point2D): f64 {
+  return Math.abs(p[0]) + Math.abs(p[1])
+}
+
+const plain: [f64, f64] = [3.0, 4.0]
+console.log(manhattan(plain))

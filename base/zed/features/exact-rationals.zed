@@ -1,0 +1,8 @@
+sumRationals() -> rat = 1r / 3r + 1r / 6r;
+
+productRationals() -> rat = (2r / 3r) * (9r / 4r);
+
+main() -> (rat, rat) {
+  // Exact rationals reduce to lowest terms: 1/2 and 3/2 with zero rounding error.
+  (sumRationals(), productRationals())
+}

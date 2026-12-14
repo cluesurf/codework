@@ -1,0 +1,10 @@
+sumSlice(nums: [int]) -> int = nums >< (+);
+
+parallelReadSum(nums: [int]) -> [int] {
+  // Both reads share immutable `nums` across parallel DAG branches; unsynchronized mutable
+  // aliasing cannot be expressed in Zed's acyclic value-dependency graph.
+  ok = (sumSlice(nums) == 12) &&& (sumSlice(nums) == 12);
+  if ok then [sumSlice(nums), sumSlice(nums)] else []
+}
+
+main() -> [int] = parallelReadSum([2, 4, 6]);

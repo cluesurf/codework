@@ -1,0 +1,10 @@
+export fun sumPair(a: I64, b: I64): I64 {
+  val left = a + 1i64
+  val right = b + 1i64
+  left + right
+}
+
+export fun main(io: Io): Unit {
+  io.println("${sumPair(3i64, 4i64)}")
+  io.println("${sumPair(0i64, 0i64)}")
+}

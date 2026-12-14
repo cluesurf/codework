@@ -1,0 +1,29 @@
+{
+  "slug": "wa-lang",
+  "name": "Wa-lang",
+  "category": "standard",
+  "tags": [
+    "systems",
+    "reference_counted",
+    "wasm",
+    "wasi",
+    "aot",
+    "standard_library"
+  ],
+  "entry": "src/main.wa",
+  "codeEntry": "src/code.wa",
+  "testEntry": "src/main.wa",
+  "versionCommand": [
+    "wa",
+    "version"
+  ],
+  "buildCommand": [
+    "wa",
+    "build"
+  ],
+  "runCommand": [
+    "wa",
+    "run",
+    "{source}"
+  ]
+}

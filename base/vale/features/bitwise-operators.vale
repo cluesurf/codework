@@ -1,0 +1,15 @@
+import stdlib.*;
+import stdlib.math.*;
+
+exported func main() {
+  mask_a = 0b1100;
+  mask_b = 0b1010;
+
+  bit_and = and(mask_a, mask_b);
+  bit_or = or(mask_a, mask_b);
+  bit_xor = xor(mask_a, mask_b);
+  bit_not_4 = and(not(mask_a), 0b1111);
+
+  vassert(bit_and == 8 and bit_or == 14 and bit_xor == 6 and bit_not_4 == 3, "bitwise mismatch");
+  println("{bit_and} {bit_or} {bit_xor} {bit_not_4}");
+}

@@ -1,0 +1,19 @@
+fn lookup_port(service: String) -> i32? {
+    let ports: Map<String, i32> = {
+        "http": 80,
+        "https": 443,
+        "ssh": 22,
+    }
+    return ports.get(&service)
+}
+
+fn main() {
+    match lookup_port("https") {
+        Some(port) => println("{port}"),
+        None => println("missing"),
+    }
+    match lookup_port("ssh") {
+        Some(port) => println("{port}"),
+        None => println("missing"),
+    }
+}

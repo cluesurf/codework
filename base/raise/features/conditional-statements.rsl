@@ -1,0 +1,21 @@
+scheme CONDITIONAL_STATEMENTS =
+  class
+    variable
+      log : Text* := <. .>
+
+    value
+      record_sign : Int -> write log Unit
+      record_sign(n) is
+        if n > 0 then log := log ^ <. "pos" .>
+        elsif n = 0 then log := log ^ <. "zero" .>
+        else log := log ^ <. "neg" .>
+        end
+
+    test_case
+      [records_three_signs]
+        log := <. .> ;
+        record_sign(4) ;
+        record_sign(0) ;
+        record_sign(-9) ;
+        log = <. "pos", "zero", "neg" .>
+  end

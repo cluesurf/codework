@@ -1,0 +1,23 @@
+scheme STATS =
+  class
+    value
+      min_val : Int >< Int -> Int
+      min_val(a, b) is if a <= b then a else b end,
+
+      max_val : Int >< Int -> Int
+      max_val(a, b) is if a >= b then a else b end,
+
+      abs_val : Int -> Int
+      abs_val(x) is if x < 0 then -x else x end
+  end
+
+scheme PUBLIC_STATS =
+  hide abs_val in STATS
+
+scheme SELECTIVE_USE =
+  extend PUBLIC_STATS with
+  class
+    -- min_val and max_val are in scope; abs_val is hidden and unbound.
+    test_case
+      [only_selected] min_val(3, 7) = 3 /\ max_val(3, 7) = 7
+  end

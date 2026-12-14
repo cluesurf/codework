@@ -1,0 +1,22 @@
+@handle
+struct ScopeGuard {
+    name: String,
+    log: mut List<String>,
+}
+
+impl ScopeGuard {
+    fn drop(mut self) {
+        self.log.push("drop:{self.name}")
+    }
+}
+
+fn main() {
+    var log: List<String> = List.new()
+    {
+        let _outer = ScopeGuard { name: "outer", log: mut log }
+        {
+            let _inner = ScopeGuard { name: "inner", log: mut log }
+        }
+    }
+    println("{log[0]} {log[1]}")
+}

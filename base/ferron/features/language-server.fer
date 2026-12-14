@@ -1,0 +1,11 @@
+// `ferron lsp` serves hover signatures, diagnostics, and go-to-definition.
+use std.env.Env
+
+pub fn greet(name: String) -> String {
+  return "Hello, {name}!"
+}
+
+fn main(env: Env) -> Unit {
+  // Hover on `greet` reports `(name: String) -> String` and jumps to line 4.
+  env.console.print(greet("Ada"))
+}

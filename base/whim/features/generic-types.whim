@@ -1,0 +1,9 @@
+function first_or_default<T>(vec<T> $items, T $fallback): T {
+  if (length!($items) == 0) {
+    return $fallback;
+  }
+  return $items[0];
+}
+
+assert!(first_or_default::<int>(vec[10, 20], 0) == 10);
+assert!(first_or_default::<string>(vec[], 'none') == 'none');

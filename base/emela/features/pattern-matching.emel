@@ -1,0 +1,16 @@
+fn classify_score(score: Int) -> String {
+  score match {
+    100                   -> "perfect"
+    n where n >= 80 && n <= 99 -> "strong"
+    n where n >= 60 && n <= 79 -> "passing"
+    _                     -> "retry"
+  }
+}
+
+@test
+fn score_classification() {
+  assert classify_score(100) == "perfect"
+  assert classify_score(88) == "strong"
+  assert classify_score(65) == "passing"
+  assert classify_score(42) == "retry"
+}

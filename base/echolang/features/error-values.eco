@@ -1,0 +1,24 @@
+enum FormulaError { case divZero; }
+
+function safe_divide(int32 $numerator, int32 $divisor) : result<int32, FormulaError>
+{
+    if ($divisor == 0) { return .error(.divZero); }
+    return .ok($numerator / $divisor);
+}
+
+function evaluate_formula(int32 $divisor) : result<int32, FormulaError>
+{
+    int32 $quotient = try safe_divide(10, $divisor);
+    return .ok($quotient + 5);
+}
+
+function format_formula(result<int32, FormulaError> $value) : string
+{
+    return match ($value) {
+        .ok($n) => "{$n}",
+        .error(.divZero) => "#DIV/0!",
+    };
+}
+
+echo format_formula(evaluate_formula(5));
+echo format_formula(evaluate_formula(0));

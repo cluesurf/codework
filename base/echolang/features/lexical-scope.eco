@@ -1,0 +1,16 @@
+const int32 $base = 10;
+
+function add_base(int32 $x) : int32
+{
+    return $x + $base;
+}
+
+function caller() : int32
+{
+    int32 $base = 100;
+    int32 $result = add_base(5);
+    echo "caller_base={$base}";
+    return $result;
+}
+
+echo caller();

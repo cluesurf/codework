@@ -1,0 +1,14 @@
+function record_sign(int $n, vec<string> $log): vec<string> {
+  if ($n > 0) {
+    $log[] = 'pos';
+  } else if ($n == 0) {
+    $log[] = 'zero';
+  } else {
+    $log[] = 'neg';
+  }
+  return $log;
+}
+
+assert!(record_sign(4, vec[]) == vec['pos']);
+assert!(record_sign(0, vec[]) == vec['zero']);
+assert!(record_sign(-9, vec[]) == vec['neg']);

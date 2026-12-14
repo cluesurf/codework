@@ -1,0 +1,13 @@
+function lookup_updated_score(string $player) : int32
+{
+    map<string, int32> $scores = [
+        'ada' => 95,
+        'lin' => 88,
+        'sam' => 91,
+    ];
+    $scores['lin'] = 92;
+    return $scores[$player];
+}
+
+echo lookup_updated_score("lin");
+echo lookup_updated_score("ada");

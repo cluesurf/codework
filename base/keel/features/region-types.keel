@@ -1,0 +1,22 @@
+module region_types
+
+struct Node {
+    label: String
+    value: Int
+}
+
+fn sum_in_region() -> Int {
+    arena {
+        let first = Node { label: "n" + "1", value: 7 }
+        let second = Node { label: "n" + "2", value: 8 }
+        first.value + second.value
+    }
+}
+
+// fn escape_region() -> Node {
+//     arena { return Node { label: "n" + "1", value: 7 } } // compile error: arena value escapes
+// }
+
+test "computes inside lexical arena region while preventing escape" {
+    assert_eq(sum_in_region(), 15)
+}

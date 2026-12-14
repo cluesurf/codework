@@ -1,0 +1,12 @@
+type Point = {
+  x: int
+  y: int
+}
+
+const origin: Point = { x: 3, y: 4 }
+const { x, y } = origin
+
+const entry: [string, int] = ["Ada", 42]
+const [name, score] = entry
+
+console.log(x, y, name, score)

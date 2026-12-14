@@ -1,0 +1,9 @@
+// Tov provides native base-10 decimal literals with the `m` suffix.
+const tenth: decimal = 0.1m
+const fifth: decimal = 0.2m
+const exactSum: decimal = tenth + fifth
+const equalsPointThree: bool = exactSum === 0.3m
+const invoiceTotal: decimal = 19.99m * 3m
+
+console.log(equalsPointThree)
+console.log(invoiceTotal)

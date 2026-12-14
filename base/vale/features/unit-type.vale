@@ -1,0 +1,16 @@
+import stdlib.*;
+
+func recordPing() void {
+  // Returns the single-inhabitant void (unit) type.
+}
+
+func verifyUnit() bool {
+  done = recordPing();
+  return done == void();
+}
+
+exported func main() {
+  ok = verifyUnit();
+  vassert(ok, "unit return value should match unit literal");
+  println(ok);
+}

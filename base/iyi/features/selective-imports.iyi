@@ -1,0 +1,7 @@
+module main
+
+# Only `min` and `max` enter scope; referencing `abs(-3)` fails to compile.
+import stats::{min, max}
+
+puts min(3, 7)
+puts max(3, 7)

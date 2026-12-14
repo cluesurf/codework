@@ -1,0 +1,15 @@
+// defer schedules cleanup to execute deterministically when the scope exits.
+fn runWithTrace() -> Vec[String] {
+    var trace = Vec[String].new()
+    trace.push("open")
+    defer {
+        trace.push("close")
+    }
+    trace.push("work")
+    return trace
+}
+
+fn main() {
+    let events = runWithTrace()
+    println(events[0], events[1], events[2])
+}

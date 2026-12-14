@@ -1,0 +1,11 @@
+fn inspect_bits(value: u32) -> (i64, i64, u32) {
+    (i64(popcnt(value)), i64(clz(value)), rotl(value, 4))
+}
+
+fn main() {
+    ones, leading, rotated := inspect_bits(0x000000F5)
+    assert ones == 6
+    assert leading == 24
+    assert rotated == 0x00000F50
+    print(ones, leading, hex(u64(rotated), 8))
+}

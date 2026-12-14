@@ -1,0 +1,10 @@
+use std.env.Env
+
+fn inspect_primes() -> (Int, Int, Int) {
+  let primes = [2, 3, 5, 7, 11]
+  return (primes.len(), primes[0], primes[^1])
+}
+
+fn main(env: Env) -> Unit {
+  env.console.print("{inspect_primes()}")  // (5, 2, 11)
+}

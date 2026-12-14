@@ -1,0 +1,26 @@
+module gc_demo
+
+pub class Node
+  getter value : String
+  property link : Node?
+
+  def initialize(@value : String, @link : Node? = nil)
+  end
+end
+
+def allocate_orphan_cycle : Tuple(WeakRef(Node), WeakRef(Node))
+  orphan_a = Node.new("orphanA")
+  orphan_b = Node.new("orphanB", orphan_a)
+  orphan_a.link = orphan_b
+  {WeakRef.new(orphan_a), WeakRef.new(orphan_b)}
+end
+
+tail = Node.new("tail")
+middle = Node.new("middle", tail)
+head = Node.new("head", middle)
+weak_a, weak_b = allocate_orphan_cycle
+GC.collect
+mid = head.link
+if mid && (last = mid.link)
+  puts "#{last.value} reclaimed=#{weak_a.value.nil? && weak_b.value.nil?}"
+end

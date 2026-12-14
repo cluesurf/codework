@@ -1,0 +1,11 @@
+fn apply_twice(operation: fn(i64) -> i64, value: i64) -> i64 {
+    operation(operation(value))
+}
+
+fn main() {
+    plus_six := apply_twice(fn(x: i64) -> i64 { x + 3 }, 4)
+    quadrupled := apply_twice(fn(x: i64) -> i64 { x * 2 }, 3)
+    assert plus_six == 10
+    assert quadrupled == 12
+    print(plus_six, quadrupled)
+}

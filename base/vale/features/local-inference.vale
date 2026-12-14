@@ -1,0 +1,13 @@
+import stdlib.*;
+
+func summarize() int {
+  count = 42;
+  scores = [#](1.5, 2.5);
+  return count + scores.len();
+}
+
+exported func main() {
+  result = summarize();
+  vassert(result == 44, "expected 44");
+  println(result);
+}

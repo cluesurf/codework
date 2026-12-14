@@ -1,0 +1,13 @@
+const base: I64 = 10i64
+
+export fun addBase(x: I64): I64 = x + base
+
+export fun callWithShadowedBase(): I64 {
+  val base: I64 = 100i64
+  val _unused = base
+  addBase(5i64)
+}
+
+law lexical_scope_uses_definition():
+  callWithShadowedBase() == 15i64
+  proof by simp

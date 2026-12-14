@@ -1,0 +1,12 @@
+use Whim\Async;
+
+async function fetch_greeting(string $name): string {
+  $task = Async\spawn::<string>(fn(): string => 'Hello, ' . $name . '!');
+  return $task->await();
+}
+
+$greeting = Async\spawn::<string>(async function (): string {
+  return await fetch_greeting('Ada');
+})->await();
+
+assert!($greeting == 'Hello, Ada!');

@@ -1,0 +1,19 @@
+pub fn join_two(
+    first: str,
+    second: str,
+) -> String !{} {
+    return f"{first}-{second}";
+}
+
+fn main() !{ IO } {
+    val colors = [
+        "red",
+        "green",
+        "blue",
+    ];
+    println(f"{colors.len()}");
+    println(join_two(
+        "red",
+        "blue",
+    ));
+}

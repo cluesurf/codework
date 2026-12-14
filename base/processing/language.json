@@ -1,0 +1,24 @@
+{
+  "slug": "processing",
+  "name": "Processing",
+  "category": "standard",
+  "tags": [
+    "multithreaded",
+    "garbage_collected",
+    "jit",
+    "graphics",
+    "standard_library"
+  ],
+  "entry": "test.pde",
+  "codeEntry": "code.pde",
+  "testEntry": "test.pde",
+  "versionCommand": [
+    "processing-java",
+    "--version"
+  ],
+  "runCommand": [
+    "processing-java",
+    "--sketch={benchmarkDirectory}",
+    "--run"
+  ]
+}

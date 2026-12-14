@@ -1,0 +1,19 @@
+fun parsePort(raw: &String): Result<U16, String> {
+  val parsed = raw.parseU16().mapErr { _ -> "invalid port" }?
+  if (parsed == 0u16) {
+    return Result.Err("out of range")
+  }
+  Result.Ok(parsed)
+}
+
+fun checkPrivileged(port: U16): Result<U16, String> {
+  if (port < 1024u16) {
+    return Result.Err("privileged port")
+  }
+  Result.Ok(port)
+}
+
+export fun openPort(raw: &String): Result<U16, String> {
+  val port = parsePort(raw)?
+  checkPrivileged(port)
+}

@@ -1,0 +1,12 @@
+fun measure(value) -> int64 {
+    if typeof(value) == "string" {
+        return len(value)
+    }
+    return value
+}
+
+fun main() {
+    const name_len = measure("ada")
+    const num_val = measure(42)
+    println("{name_len} {num_val}")
+}

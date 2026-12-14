@@ -1,0 +1,31 @@
+{
+  "slug": "chapel",
+  "name": "Chapel",
+  "category": "standard",
+  "tags": [
+    "parallel",
+    "data_parallel",
+    "multithreaded",
+    "ownership",
+    "aot",
+    "llvm",
+    "standard_library"
+  ],
+  "entry": "test.chpl",
+  "codeEntry": "code.chpl",
+  "testEntry": "test.chpl",
+  "versionCommand": [
+    "chpl",
+    "--version"
+  ],
+  "buildCommand": [
+    "chpl",
+    "--fast",
+    "-o",
+    "{artifact}",
+    "{source}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

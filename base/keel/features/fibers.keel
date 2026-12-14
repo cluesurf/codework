@@ -1,0 +1,21 @@
+module fibers
+
+fn run_two_step_fiber() -> List[String] {
+    let steps: Chan[String] = Chan.bounded(1)
+    let mut collected: List[String] = List.new()
+    scope(|s| {
+        let _fiber = s.spawn(|| {
+            steps.send("step1")
+            steps.send("step2")
+        })
+        collected.push(steps.recv())
+        collected.push(steps.recv())
+    })
+    collected
+}
+
+test "suspends and resumes colorless fibers across channel yields" {
+    let output = run_two_step_fiber()
+    assert_eq(output[0], "step1")
+    assert_eq(output[1], "step2")
+}

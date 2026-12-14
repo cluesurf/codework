@@ -1,0 +1,6 @@
+string $greeting = "Hello, \"world\"\n";
+int64 $length = $greeting->len();
+bool $has_newline = $greeting->ends_with("\n");
+
+echo "length={$length} newline={$has_newline}";
+echo $greeting;

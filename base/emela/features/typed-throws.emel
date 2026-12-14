@@ -1,0 +1,27 @@
+error Empty
+error OutOfRange(port: Int)
+
+fn parse_port(text: String) -> Int fails Empty, OutOfRange {
+  if String.length(text) == 0 { fail Empty }
+  # Failing with an undeclared IoError here is rejected at compile time.
+  Int.parse(text) match {
+    Some(port) where port >= 1 && port <= 65535 -> port
+    _ -> fail OutOfRange(port: 0)
+  }
+}
+
+fn describe_port(text: String) -> String {
+  {
+    port = parse_port(text)
+    "port #{port}"
+  } escape {
+    Empty         -> "empty input"
+    OutOfRange(_) -> "out of range"
+  }
+}
+
+@test
+fn exhaustive_typed_error_handling() {
+  assert describe_port("8080") == "port 8080"
+  assert describe_port("") == "empty input"
+}

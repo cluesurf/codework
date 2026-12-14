@@ -1,0 +1,12 @@
+@main
+
+fn main() int {
+    numbers := [1, 2, 3]
+    $total := 0
+    for number in numbers {
+        doubled := number * 2
+        total += doubled
+    }
+    println("${total}")
+    << 0
+}

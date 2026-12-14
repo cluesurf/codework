@@ -1,0 +1,20 @@
+cap RaisesDivZero {
+    fn fail(message: str) -> i64;
+}
+
+pub fn divide_safe(a: i64, b: i64) -> i64 !{ RaisesDivZero } {
+    if b == 0 {
+        return do RaisesDivZero.fail("division by zero");
+    }
+    return a / b;
+}
+
+pub fn add_exact(a: i64, b: i64) -> i64 !{} {
+    // Calling divide_safe here is rejected because add_exact declares empty effects !{}.
+    return a + b;
+}
+
+fn main() !{ IO, RaisesDivZero } {
+    println(f"{divide_safe(10, 2)}");
+    println(f"{add_exact(3, 4)}");
+}

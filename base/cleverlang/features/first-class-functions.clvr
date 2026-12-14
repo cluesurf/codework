@@ -1,0 +1,17 @@
+fun addOne(x: I64): I64 = x + 1i64
+fun square(x: I64): I64 = x * x
+
+export fun applyAll(ops: &Vec<(I64) -> I64>, initial: I64): I64 {
+  var current = initial
+  for (op in ops) {
+    current = op(current)
+  }
+  current
+}
+
+export fun main(io: Io): Unit {
+  var pipeline = Vec.new<(I64) -> I64>()
+  pipeline.push(addOne)
+  pipeline.push(square)
+  io.println("${applyAll(&pipeline, 3i64)}")
+}

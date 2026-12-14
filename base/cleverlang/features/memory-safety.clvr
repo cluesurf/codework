@@ -1,0 +1,14 @@
+fun sumSlice(items: &Vec<I64>): I64 {
+  var total: I64 = 0i64
+  for (x in items) {
+    total = total + *x
+  }
+  total
+}
+
+export fun main(io: Io): Unit {
+  var nums: Vec<I64> = [2i64, 4i64, 6i64]
+  val total = sumSlice(&nums)
+  nums.push(8i64)
+  io.println("sum=${total} len=${nums.len()}")
+}

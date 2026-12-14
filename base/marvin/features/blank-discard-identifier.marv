@@ -1,0 +1,12 @@
+fn second_value[A, B](pair: (A, B)) -> B {
+    _, second := pair
+    second
+}
+
+fn main() {
+    num := second_value((10, 42))
+    word := second_value(("skip", "keep"))
+    assert num == 42
+    assert word == "keep"
+    print(num, word)
+}

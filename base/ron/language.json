@@ -1,0 +1,23 @@
+{
+  "slug": "ron",
+  "name": "RON",
+  "category": "standard",
+  "tags": [
+    "data_serialization",
+    "configuration",
+    "rust",
+    "standard_library"
+  ],
+  "entry": "test.ron",
+  "codeEntry": "code.ron",
+  "testEntry": "test.ron",
+  "versionCommand": [
+    "rustc",
+    "--version"
+  ],
+  "runCommand": [
+    "ron",
+    "check",
+    "{code}"
+  ]
+}

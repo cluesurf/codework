@@ -1,0 +1,26 @@
+scheme ELEMENT =
+  class
+    type Elem
+  end
+
+scheme LIST_OPS(E : ELEMENT) =
+  class
+    value
+      first_or_default : E.Elem* >< E.Elem -> E.Elem
+      first_or_default(items, fallback) is
+        if items = <. .> then fallback
+        else hd items
+        end
+  end
+
+scheme GENERIC_DEMO =
+  class
+    object IntElem : class type Elem = Int end
+    object TextElem : class type Elem = Text end
+    object IntOps : LIST_OPS(IntElem)
+    object TextOps : LIST_OPS(TextElem)
+
+    test_case
+      [int_head] IntOps.first_or_default(<. 10, 20 .>, 0) = 10,
+      [text_fallback] TextOps.first_or_default(<. .>, "none") = "none"
+  end

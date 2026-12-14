@@ -1,0 +1,14 @@
+enum Nat {
+  Zero,
+  Succ(pred: Box<Nat>),
+}
+
+export fun addNat(a: Nat, b: Nat): Nat =
+  when (a) {
+    is Nat.Zero -> b
+    is Nat.Succ(p) -> Nat.Succ(Box.new(addNat(*p, b)))
+  }
+
+law add_zero(n: Nat):
+  addNat(n, Nat.Zero) == n
+  proof by induction n

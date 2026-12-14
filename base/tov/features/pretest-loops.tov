@@ -1,0 +1,12 @@
+export function halvings(n: int): int {
+  let current: int = n
+  let steps: int = 0
+  while (current > 1) {
+    current = Math.floor(current / 2)
+    steps += 1
+  }
+  return steps
+}
+
+console.log(halvings(16))
+console.log(halvings(1))

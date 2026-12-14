@@ -1,0 +1,15 @@
+fn save_record(id: i32) -> bool ! String {
+    if id <= 0 {
+        fail "invalid record id"
+    }
+    return true
+}
+
+fn main() {
+    // A bare call `save_record(1)` fails compilation because Calx forbids
+    // discarding fallible return values without `try`, `match`, or `!`.
+    match save_record(1) {
+        Ok(saved) => println("saved={saved}"),
+        Err(reason) => println("error={reason}"),
+    }
+}

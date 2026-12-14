@@ -1,0 +1,12 @@
+module anonymous_functions
+
+fn make_adder(step: Shared[Int]) -> fn(Int) -> Int {
+    |value: Int| value + step.get()
+}
+
+test "captures step inside an anonymous closure" {
+    let add_five = make_adder(Shared.new(5))
+    let add_ten = make_adder(Shared.new(10))
+    assert_eq(add_five(7), 12)
+    assert_eq(add_ten(3), 13)
+}

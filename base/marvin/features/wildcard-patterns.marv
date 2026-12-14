@@ -1,0 +1,11 @@
+fn middle[A, B, C](triple: (A, B, C)) -> B {
+    match triple {
+        (_, y, _) => y
+    }
+}
+
+fn main() {
+    assert middle((1, 42, 9)) == 42
+    assert middle(("a", "b", "c")) == "b"
+    print(middle((1, 42, 9)), middle(("a", "b", "c")))
+}

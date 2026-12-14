@@ -1,0 +1,25 @@
+{
+  "slug": "pure-data",
+  "name": "Pure Data",
+  "category": "dsl",
+  "domainPack": "pack-scientific-hdl-gpu",
+  "tags": [
+    "dataflow",
+    "real_time",
+    "audio_dsp",
+    "interpreted"
+  ],
+  "entry": "test.pd",
+  "codeEntry": "code.pd",
+  "testEntry": "test.pd",
+  "versionCommand": [
+    "pd",
+    "-version"
+  ],
+  "runCommand": [
+    "pd",
+    "-nogui",
+    "-batch",
+    "{source}"
+  ]
+}

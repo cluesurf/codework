@@ -1,0 +1,8 @@
+// String literals evaluate embedded ${expr} expressions directly.
+fn formatStatus(name: str, unreadCount: int) -> String {
+    return "Hello, ${name} (${unreadCount} unread)"
+}
+
+fn main() {
+    println(formatStatus("Ada", 3))
+}

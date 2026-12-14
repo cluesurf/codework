@@ -1,0 +1,22 @@
+// Step 1: xu build --pgo-generate classify.xu -o classify-prof && ./classify-prof
+// Step 2: xu build --pgo-use=default.profdata classify.xu -o classify-opt
+@main
+
+fn classify(value int) string {
+    if value > 0 {
+        << "fast"
+    }
+    << "cold"
+}
+
+fn main() int {
+    $hits := 0
+    for i in 0:1000 {
+        label := if i < 990 { classify(1) } else { classify(0) }
+        if label == "fast" {
+            hits += 1
+        }
+    }
+    println("fast=${hits}")
+    << 0
+}

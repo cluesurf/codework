@@ -1,0 +1,15 @@
+use std.env.Env
+
+fn parity(n: Int) -> String {
+  let label = if n % 2 == 0 {
+    "even"
+  } else {
+    "odd"
+  }
+  return label
+}
+
+fn main(env: Env) -> Unit {
+  env.console.print("{parity(4)}")  // even
+  env.console.print("{parity(7)}")  // odd
+}

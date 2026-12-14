@@ -1,0 +1,14 @@
+fun lookup_port(protocol: string) -> int64 {
+    const ports: Map[string, int64] = {
+        "http": 80,
+        "https": 443,
+        "ssh": 22,
+    }
+    return ports.get(protocol) ?? 0
+}
+
+fun main() {
+    const https_port = lookup_port("https")
+    const ssh_port = lookup_port("ssh")
+    println("{https_port} {ssh_port}")
+}

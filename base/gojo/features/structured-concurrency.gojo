@@ -1,0 +1,18 @@
+// scope joins every child task spawned with go before exiting.
+fn scopedSum() -> int {
+    var left = 0
+    var right = 0
+    scope {
+        go {
+            left = 2 * 21
+        }
+        go {
+            right = 1 + 1
+        }
+    }
+    return left + right
+}
+
+fn main() {
+    println(scopedSum())
+}

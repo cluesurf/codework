@@ -1,0 +1,14 @@
+scheme PURE_FUNCTIONS =
+  class
+    variable
+      audit_count : Int := 0
+
+    value
+      -- Pure signature has no read/write/in/out access clause;
+      -- mutating audit_count inside square_sum is rejected statically.
+      square_sum : Int >< Int -> Int
+      square_sum(a, b) is a * a + b * b
+
+    test_case
+      [referentially_transparent] square_sum(3, 4) = 25
+  end

@@ -1,0 +1,10 @@
+import stdlib.*;
+
+extern func c_abs(value i32) i32;
+
+exported func main() {
+  from_neg = c_abs(-42i32);
+  from_pos = c_abs(17i32);
+  vassert(from_neg == 42i32 and from_pos == 17i32, "FFI abs mismatch");
+  println("{from_neg} {from_pos}");
+}

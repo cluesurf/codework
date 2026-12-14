@@ -1,0 +1,25 @@
+{
+  "slug": "bc",
+  "name": "bc",
+  "category": "specialized",
+  "tags": [
+    "single_threaded",
+    "interpreted",
+    "arbitrary_precision",
+    "numerical",
+    "posix"
+  ],
+  "entry": "test.bc",
+  "codeEntry": "code.bc",
+  "testEntry": "test.bc",
+  "versionCommand": [
+    "bc",
+    "--version"
+  ],
+  "runCommand": [
+    "bc",
+    "-q",
+    "-l",
+    "{source}"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "slug": "org-mode",
+  "name": "Org Mode",
+  "category": "standard",
+  "domainPack": "pack-markup-ui",
+  "tags": [
+    "markup",
+    "documentation",
+    "literate",
+    "standard_library"
+  ],
+  "entry": "test.org",
+  "codeEntry": "code.org",
+  "testEntry": "test.org",
+  "versionCommand": [
+    "pandoc",
+    "--version"
+  ],
+  "runCommand": [
+    "pandoc",
+    "-f",
+    "org",
+    "-t",
+    "html",
+    "{code}"
+  ]
+}

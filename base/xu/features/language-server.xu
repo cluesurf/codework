@@ -1,0 +1,12 @@
+// `xu lsp` reports hover signature `pub fn greet(name string) string`
+// and provides workspace go-to-definition for callers over LSP.
+@main
+
+pub fn greet(name string) string {
+    << "Hello, ${name}!"
+}
+
+fn main() int {
+    println(greet("Ada"))
+    << 0
+}

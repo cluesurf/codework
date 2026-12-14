@@ -1,0 +1,13 @@
+function max_nat(uint64 $a, uint64 $b) : uint64
+{
+    if ($a >= $b) {
+        return $a;
+    }
+    return $b;
+}
+
+// Checked at compile time by echo-checker and erased before LLVM codegen.
+law max_nat::max_ge_left(uint64 $a, uint64 $b) => max_nat($a, $b) >= $a;
+law max_nat::max_ge_right(uint64 $a, uint64 $b) => max_nat($a, $b) >= $b;
+
+echo max_nat(3, 8);

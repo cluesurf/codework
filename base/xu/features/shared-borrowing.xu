@@ -1,0 +1,15 @@
+@main
+
+fn sum_shared(left &int, right &int) int {
+    << *left + *right
+}
+
+fn main() int {
+    $score := 10
+    ref_a := &score
+    ref_b := &score
+    // Mutating `score = 20` while `ref_a` and `ref_b` are active fails compilation.
+    total := sum_shared(ref_a, ref_b)
+    println("${total}")
+    << 0
+}

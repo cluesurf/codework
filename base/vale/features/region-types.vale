@@ -1,0 +1,25 @@
+import stdlib.*;
+
+struct Node {
+  value int;
+  next Opt<^Node>;
+}
+
+// Region parameter 'r ties the linked nodes to the caller's lexical region.
+pure func sumLinked<'r>(head &'r Node) int {
+  if (head.next.isEmpty()) {
+    return head.value;
+  }
+  return head.value + head.next.get().value;
+}
+
+exported func main() {
+  total = {
+    second = Node(8, None<^Node>());
+    first = Node(7, Some<^Node>(second));
+    sumLinked(&first)
+    // Returning `&first` out of this lexical region fails static region-escape checks.
+  };
+  vassert(total == 15, "expected region sum 15");
+  println(total);
+}

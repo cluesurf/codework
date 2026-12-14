@@ -1,0 +1,8 @@
+max_nat(a: int[0..], b: int[0..]) -> int[0..] = if a >= b then a else b;
+
+law max_ge_left(a: int[0..], b: int[0..]) = max_nat(a, b) >= a proof {
+  max_nat(a, b) >= a
+}
+
+// `zedc build --release` verifies `max_ge_left` and erases all proof witnesses from native output.
+main() -> int[0..] = max_nat(3, 8);

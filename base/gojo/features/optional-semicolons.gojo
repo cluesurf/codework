@@ -1,0 +1,11 @@
+// Newlines terminate statements without requiring semicolons.
+fn sumPair(a: int, b: int) -> int {
+    let left = a + 1
+    let right = b + 1
+    return left + right
+}
+
+fn main() {
+    println(sumPair(3, 4))
+    println(sumPair(0, 0))
+}

@@ -1,0 +1,10 @@
+pub fn circle_area(radius: f64) -> f64 !{} {
+    return 3.141592653589793 * radius * radius;
+}
+
+fn main() !{ IO } {
+    val area = circle_area(2.5);
+    val infinite = 1.0 / 0.0;
+    val not_a_number = 0.0 / 0.0;
+    println(f"area={area} inf={infinite} nan={not_a_number.is_nan()} neq={not_a_number != not_a_number}");
+}

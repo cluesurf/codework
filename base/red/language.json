@@ -1,0 +1,29 @@
+{
+  "slug": "red",
+  "name": "Red",
+  "category": "standard",
+  "tags": [
+    "homoiconic",
+    "garbage_collected",
+    "aot",
+    "interpreted",
+    "standard_library"
+  ],
+  "entry": "test.red",
+  "codeEntry": "code.red",
+  "testEntry": "test.red",
+  "versionCommand": [
+    "red",
+    "--version"
+  ],
+  "buildCommand": [
+    "red",
+    "-c",
+    "-o",
+    "{artifact}",
+    "{source}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

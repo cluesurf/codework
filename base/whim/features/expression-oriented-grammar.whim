@@ -1,0 +1,10 @@
+function parity(int $n): string {
+  $label = match ($n % 2 == 0) {
+    true => 'even',
+    false => 'odd',
+  };
+  return $label;
+}
+
+assert!(parity(4) == 'even');
+assert!(parity(7) == 'odd');

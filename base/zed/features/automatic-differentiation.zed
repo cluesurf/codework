@@ -1,0 +1,6 @@
+cubic(x: f64) -> f64 = x^3 + 2.0 * x;
+
+main() -> f64 {
+  df = gradient(cubic);
+  df(3.0)
+}

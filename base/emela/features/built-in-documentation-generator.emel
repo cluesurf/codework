@@ -1,0 +1,16 @@
+# Generate HTML or Markdown API reference docs:
+# emela doc --format md
+
+## Compute the tax-inclusive price for an item.
+##
+## Parameters:
+## - `price`: Base item price before tax.
+## - `rate`: Fractional tax rate such as `0.08`.
+pub fn add_tax(price: Float, rate: Float) -> Float {
+  price * (1.0 + rate)
+}
+
+@test
+fn add_tax_sample() {
+  assert Float.abs(add_tax(100.0, 0.08) - 108.0) < 1.0e-9
+}

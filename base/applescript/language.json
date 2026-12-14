@@ -1,0 +1,24 @@
+{
+  "slug": "applescript",
+  "name": "AppleScript",
+  "category": "specialized",
+  "tags": [
+    "single_threaded",
+    "interpreted",
+    "garbage_collected",
+    "macos",
+    "automation"
+  ],
+  "entry": "test.applescript",
+  "codeEntry": "code.applescript",
+  "testEntry": "test.applescript",
+  "versionCommand": [
+    "osascript",
+    "-e",
+    "version of AppleScript"
+  ],
+  "runCommand": [
+    "osascript",
+    "{source}"
+  ]
+}

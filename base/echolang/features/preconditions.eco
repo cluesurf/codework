@@ -1,0 +1,19 @@
+function safe_div(int32 $a, int32 $b) : int32
+{
+    return $a / $b;
+}
+
+// Precondition contract checked by echo-checker requiring nonzero divisor.
+law safe_div::nonzero_divisor(int32 $a, int32 $b) =>
+    $b == 0 || safe_div($a, $b) * $b + ($a % $b) == $a;
+
+function divide_checked(int32 $a, int32 $b) : int32?
+{
+    if ($b != 0) {
+        return safe_div($a, $b);
+    }
+    return null;
+}
+
+echo divide_checked(10, 2) ?? -1;
+echo divide_checked(10, 0) ?? -1;

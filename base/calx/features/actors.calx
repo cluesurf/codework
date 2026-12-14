@@ -1,0 +1,24 @@
+import std.mail
+
+enum CounterMsg {
+    Increment,
+    GetCount(std.mail.Reply<i32>),
+}
+
+fn counter_actor(inbox: std.mail.Inbox<CounterMsg>) {
+    var count = 0
+    while let Some(msg) = inbox.recv() {
+        match msg {
+            CounterMsg.Increment => count += 1,
+            CounterMsg.GetCount(reply) => reply.send(count),
+        }
+    }
+}
+
+fn main() {
+    let counter = std.mail.spawn(counter_actor)
+    counter.send(CounterMsg.Increment)
+    counter.send(CounterMsg.Increment)
+    let total = counter.ask(|reply| CounterMsg.GetCount(reply))
+    println("{total}")
+}

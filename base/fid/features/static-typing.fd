@@ -1,0 +1,10 @@
+pub fn line_total(unit_price: i64, quantity: i64) -> i64 !{} {
+    return unit_price * quantity;
+}
+
+fn main() !{ IO } {
+    val total: i64 = line_total(15, 3);
+    // Passing a string for an integer parameter fails static type checking:
+    // val invalid = line_total("15", 3);
+    println(f"{total}");
+}

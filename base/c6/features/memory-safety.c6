@@ -1,0 +1,31 @@
+#include <stddef.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+// Workaround without GC: bounded slices for reads plus `defer` for deterministic release.
+int sum_slice(int[:] view)
+{
+    int total = 0;
+    for (size_t i = 0; i < view.len; i++) {
+        total += view[i];
+    }
+    return total;
+}
+
+int main(void)
+{
+    int *owned = (int *)malloc(4 * sizeof(int));
+    if (!owned) {
+        return 1;
+    }
+    defer free(owned);
+    owned[0] = 2;
+    owned[1] = 4;
+    owned[2] = 6;
+    size_t length = 3;
+
+    int total = sum_slice(owned[0..length]);
+    owned[length++] = 8;
+    printf("sum=%d len=%zu\n", total, length);
+    return 0;
+}

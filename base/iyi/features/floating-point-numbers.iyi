@@ -1,0 +1,12 @@
+module float_demo
+
+pub def circle_area(radius : Float64) : Float64
+  3.141592653589793 * radius * radius
+end
+
+area = circle_area(2.5)
+infinity = 1.0 / 0.0
+not_a_number = 0.0 / 0.0
+puts area
+puts infinity.infinite?
+puts not_a_number.nan? && not_a_number != not_a_number

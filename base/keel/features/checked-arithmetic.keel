@@ -1,0 +1,15 @@
+module checked_arithmetic
+
+fn checked_add_u8(a: Byte, b: Byte) -> Byte ! String {
+    let sum = (a as Int) + (b as Int)
+    if sum > 255 {
+        return err("u8 overflow")
+    }
+    ok(sum as Byte)
+}
+
+test "detects arithmetic overflow explicitly and via default Int traps" {
+    assert_eq(checked_add_u8(200 as Byte, 50 as Byte).unwrap() as Int, 250)
+    assert(checked_add_u8(250 as Byte, 10 as Byte).is_err())
+    assert(U128.max().add_overflows(U128.from_int(1)))
+}

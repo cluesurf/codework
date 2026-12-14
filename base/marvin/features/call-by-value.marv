@@ -1,0 +1,15 @@
+fn add_ten_locally(amount: i64) -> i64 {
+    amount = amount + 10
+    amount
+}
+
+fn main() {
+    price := 50
+    updated := add_ten_locally(price)
+    assert updated == 60
+    assert price == 50
+    zero_price := 0
+    assert add_ten_locally(zero_price) == 10
+    assert zero_price == 0
+    print(updated, price)
+}

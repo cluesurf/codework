@@ -1,0 +1,11 @@
+export fun absVal(x: I64): I64
+  requires x > -9223372036854775807i64
+  ensures result >= 0i64 && (result == x || result == -x)
+{
+  if (x < 0i64) { -x } else { x }
+}
+
+law abs_val_postcondition(x: I64):
+  x <= -9223372036854775807i64 ||
+  (absVal(x) >= 0i64 && (absVal(x) == x || absVal(x) == -x))
+  proof by bv

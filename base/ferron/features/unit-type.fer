@@ -1,0 +1,14 @@
+use std.env.Env
+
+fn record_ping() -> Unit {
+  return Unit
+}
+
+fn verify_unit() -> Bool {
+  let done: Unit = record_ping()
+  return done == Unit
+}
+
+fn main(env: Env) -> Unit {
+  env.console.print("{verify_unit()}")  // true
+}

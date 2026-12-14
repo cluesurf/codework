@@ -1,0 +1,13 @@
+fn total_chars(words: &List<String>) -> usize {
+    var total = 0usize
+    for word in words {
+        total += word.len()
+    }
+    return total
+}
+
+fn main() {
+    let words: List<String> = ["ant", "bear", "cat"]
+    let empty: List<String> = []
+    println("{total_chars(&words)} {total_chars(&empty)}")
+}

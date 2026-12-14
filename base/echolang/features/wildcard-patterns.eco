@@ -1,0 +1,9 @@
+function middle<A, B, C>((A, B, C) $triple) : B
+{
+    return match ($triple) {
+        (_, $second, _) => $second,
+    };
+}
+
+echo middle((1, 42, 9));
+echo middle(("a", "b", "c"));

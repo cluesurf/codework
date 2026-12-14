@@ -1,0 +1,20 @@
+import stdlib.*;
+
+// Unchecked reads bypass bounds/generation checks only across an explicit unsafe/extern boundary.
+extern func c_read_unchecked(items &Array<mut, int>, index int) int;
+
+func readUnchecked(items &Array<mut, int>, index int) int {
+  return c_read_unchecked(items, index);
+}
+
+exported func main() {
+  items = Array<mut, int>(3, &!{ 0 });
+  set items[0] = 10;
+  set items[1] = 20;
+  set items[2] = 30;
+
+  val = readUnchecked(&items, 2);
+  // Unchecked raw pointer dereferences are rejected in ordinary safe Vale code.
+  vassert(val == 30, "expected 30");
+  println(val);
+}

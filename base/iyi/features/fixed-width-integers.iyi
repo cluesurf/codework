@@ -1,0 +1,10 @@
+module fixed_int_demo
+
+pub def inspect_widths : Tuple(Int8, UInt16, Int64, Int32, Int32, Int32)
+  small : Int8 = 127_i8
+  port : UInt16 = 65535_u16
+  counter : Int64 = 1_000_000_000_000_i64
+  {small, port, counter, sizeof(Int8), sizeof(UInt16), sizeof(Int64)}
+end
+
+puts inspect_widths

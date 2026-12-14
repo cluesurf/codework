@@ -1,0 +1,12 @@
+factorial(n: int[0..]) -> int = loop i {
+  initial acc = 1;
+  while i < n;
+  acc' = acc * (i + 1);
+  acc'
+};
+
+main() -> (int, int) {
+  power = 2^100;
+  fact30 = factorial(30);
+  (power, fact30)
+}

@@ -1,0 +1,17 @@
+final class Probe {
+  public int $count = 0;
+
+  public function hit(): bool {
+    $this->count++;
+    return true;
+  }
+}
+
+function safe_divides(int $divisor, int $dividend): bool {
+  return $divisor != 0 && ($dividend % $divisor == 0);
+}
+
+$probe = new Probe();
+assert!(safe_divides(0, 10) == false);
+assert!((true || $probe->hit()) == true);
+assert!($probe->count == 0);

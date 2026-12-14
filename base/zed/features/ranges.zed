@@ -1,0 +1,8 @@
+sumEvenRange(start: int, stop: int, step: int[1..]) -> int {
+  vals = for x in start..=stop where (x - start) mod step == 0 {
+    x
+  };
+  vals >< (+)
+}
+
+main() -> int = sumEvenRange(2, 10, 2);

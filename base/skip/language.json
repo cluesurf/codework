@@ -1,0 +1,31 @@
+{
+  "slug": "skip",
+  "name": "Skip",
+  "category": "standard",
+  "tags": [
+    "functional",
+    "object_oriented",
+    "incremental",
+    "llvm",
+    "wasm",
+    "garbage_collected",
+    "aot",
+    "standard_library"
+  ],
+  "entry": "test.sk",
+  "codeEntry": "code.sk",
+  "testEntry": "test.sk",
+  "versionCommand": [
+    "skc",
+    "--version"
+  ],
+  "buildCommand": [
+    "skc",
+    "{source}",
+    "-o",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

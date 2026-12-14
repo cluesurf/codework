@@ -1,0 +1,24 @@
+type Named = {
+    name: string
+}
+
+type Loggable: Named = {
+    fun format_log(self) -> string
+}
+
+type Service: Loggable = {
+    name: string
+}
+
+fun Service.create(name: string) -> Self {
+    return Service { name }
+}
+
+fun Service.format_log(self) -> string {
+    return "[{self.name}] ready"
+}
+
+fun main() {
+    const svc = Service.create("api")
+    println(svc.format_log())
+}

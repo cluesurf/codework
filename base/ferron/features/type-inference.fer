@@ -1,0 +1,8 @@
+use std.env.Env
+
+fn main(env: Env) -> Unit {
+  let numbers = [1, 2, 3]
+  let doubled = numbers.map(|n| n * 2)
+  let total = doubled.sum()
+  env.console.print("{doubled} -> {total}")  // [2, 4, 6] -> 12
+}

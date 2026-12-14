@@ -1,0 +1,14 @@
+import Std.Task.{Task}
+
+fn scoped_sum() -> Int {
+  Task.group(|group| {
+    left = group.spawn(|| 2 * 21)
+    right = group.spawn(|| 1 + 1)
+    left.await() + right.await()
+  })
+}
+
+@test
+fn task_group_joins_children() {
+  assert scoped_sum() == 44
+}

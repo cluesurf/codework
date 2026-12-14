@@ -1,0 +1,14 @@
+export fun firstOrDefault<T>(items: &Vec<T>, fallback: T): T {
+  if (items.len() > 0u64) {
+    items[0u64].clone()
+  } else {
+    fallback
+  }
+}
+
+export fun main(io: Io): Unit {
+  val nums: Vec<I64> = [10i64, 20i64]
+  val empty = Vec.new<String>()
+  io.println("${firstOrDefault(&nums, 0i64)}")
+  io.println(firstOrDefault(&empty, "none"))
+}

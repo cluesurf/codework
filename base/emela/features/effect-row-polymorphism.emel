@@ -1,0 +1,28 @@
+import Std.State.{State}
+
+effect Log {
+  fn write(entry: String) -> Unit
+}
+
+fn apply_twice[e](callback: (Int) -> Int uses e, value: Int) -> Int uses e {
+  callback(callback(value))
+}
+
+fn log_and_inc(n: Int) -> Int uses Log {
+  (use Log).write("#{n}")
+  n + 1
+}
+
+handler CaptureLog: Log {
+  fn write(entry: String) -> Unit uses State[List[String]] {
+    state <- State
+    state.set(List.append(state.get(), [entry]))
+  }
+}
+
+@test
+fn polymorphic_pure_and_effectful_calls() {
+  assert apply_twice(|x| x + 1, 3) == 5
+  result = State.run([], || with CaptureLog { apply_twice(log_and_inc, 3) })
+  assert result == (5, ["3", "4"])
+}

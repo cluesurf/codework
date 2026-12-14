@@ -1,0 +1,12 @@
+//! Basic numeric doubling helper documented with ZedDoc comments.
+
+/// Doubles the given integer value.
+///
+/// ## Params
+/// - [n]: Integer value to multiply by two.
+///
+/// ## Returns
+/// Twice [n].
+double(n: int) -> int = n * 2;
+
+main() -> int = double(6);

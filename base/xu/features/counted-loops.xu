@@ -1,0 +1,16 @@
+@main
+
+fn sum_squares(start int, stop int) int {
+    $total := 0
+    for i in start:(stop + 1) {
+        total += i * i
+    }
+    << total
+}
+
+fn main() int {
+    a := sum_squares(1, 5)
+    b := sum_squares(1, 3)
+    println("${a} ${b}")
+    << 0
+}

@@ -1,0 +1,15 @@
+@main
+
+fn send_answer(ch chan int, value int) {
+    ch <- value
+}
+
+fn main() int {
+    ch := chan int{cap: 1}
+    xu.scope {
+        xu send_answer(ch, 21)
+    }
+    received := <-ch
+    println("${received * 2}")
+    << 0
+}

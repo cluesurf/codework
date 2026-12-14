@@ -1,0 +1,12 @@
+fn first_or_default[T](items: List[T], fallback: T) -> T {
+  items match {
+    [head, .._] -> head
+    []          -> fallback
+  }
+}
+
+@test
+fn generic_list_head() {
+  assert first_or_default([10, 20], 0) == 10
+  assert first_or_default([], "none") == "none"
+}

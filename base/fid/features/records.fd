@@ -1,0 +1,13 @@
+pub struct Book {
+    pub title: str,
+    pub pages: i64,
+}
+
+pub fn describe(book: &Book) -> String !{} {
+    return f"{book.title} ({book.pages} pages)";
+}
+
+fn main() !{ IO } {
+    val classic = Book { title: "SICP", pages: 657 };
+    println(describe(&classic));
+}

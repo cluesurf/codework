@@ -1,0 +1,24 @@
+{
+  "slug": "vbscript",
+  "name": "VBScript",
+  "category": "specialized",
+  "tags": [
+    "single_threaded",
+    "interpreted",
+    "reference_counted",
+    "windows",
+    "com"
+  ],
+  "entry": "test.vbs",
+  "codeEntry": "code.vbs",
+  "testEntry": "test.vbs",
+  "versionCommand": [
+    "cscript.exe",
+    "//Logo"
+  ],
+  "runCommand": [
+    "cscript.exe",
+    "//NoLogo",
+    "{source}"
+  ]
+}

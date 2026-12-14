@@ -1,0 +1,21 @@
+use std.env.Env
+
+fn join_two(
+  first: String,
+  second: String,
+) -> String {
+  return "{first}-{second}"
+}
+
+fn main(env: Env) -> Unit {
+  let colors = [
+    "red",
+    "green",
+    "blue",
+  ]
+  let joined = join_two(
+    "red",
+    "blue",
+  )
+  env.console.print("{colors.len()} {joined}")  // 3 red-blue
+}

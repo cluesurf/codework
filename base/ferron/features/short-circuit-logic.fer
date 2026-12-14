@@ -1,0 +1,16 @@
+use std.env.Env
+
+fn safe_divides(divisor: Int, dividend: Int) -> Bool {
+  return divisor != 0 && (dividend % divisor == 0)
+}
+
+fn main(env: Env) -> Unit {
+  var probe_count = 0
+  let probe_side_effect = || {
+    probe_count += 1
+    true
+  }
+  let divides_zero = safe_divides(0, 10)
+  let short_or = true || probe_side_effect()
+  env.console.print("{divides_zero} {short_or} probes={probe_count}")  // false true probes=0
+}

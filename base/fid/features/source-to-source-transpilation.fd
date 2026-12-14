@@ -1,0 +1,9 @@
+// Transpile typed Fid code into readable C source and compile/run:
+//   fid ccompile --emit-c source-to-source-transpilation.fd -o greet.c
+pub fn greet(name: str) -> String !{} {
+    return f"Hello, {name}!";
+}
+
+fn main() !{ IO } {
+    println(greet("Ada"));
+}

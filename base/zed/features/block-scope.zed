@@ -1,0 +1,10 @@
+blockScopeDemo() -> (int, int) {
+  total = 10;
+  innerTotal = {
+    total = 25;
+    total
+  };
+  (innerTotal, total)
+}
+
+main() -> (int, int) = blockScopeDemo();

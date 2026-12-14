@@ -1,0 +1,19 @@
+function join_two(
+    string $first,
+    string $second,
+) : string
+{
+    return $first . "-" . $second;
+}
+
+array<string> $colors = [
+    "red",
+    "green",
+    "blue",
+];
+
+string $pair = join_two(
+    $colors[0],
+    $colors[2],
+);
+echo "{$colors->len()} {$pair}";

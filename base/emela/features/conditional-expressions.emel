@@ -1,0 +1,17 @@
+fn classify(temperature: Int) -> String {
+  tier = if temperature >= 30 {
+    "hot"
+  } else if temperature >= 15 {
+    "mild"
+  } else {
+    "cold"
+  }
+  tier
+}
+
+@test
+fn temperature_tiers() {
+  assert classify(32) == "hot"
+  assert classify(20) == "mild"
+  assert classify(5) == "cold"
+}

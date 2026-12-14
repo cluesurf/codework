@@ -1,0 +1,10 @@
+scheme STATIC_TYPING =
+  class
+    value
+      line_total : Int >< Int -> Int
+      line_total(unit_price, quantity) is
+        unit_price * quantity
+
+    test_case
+      [invoice_line] line_total(15, 3) = 45
+  end

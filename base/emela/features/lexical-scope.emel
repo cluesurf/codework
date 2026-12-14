@@ -1,0 +1,20 @@
+fn lexical_scope_demo() -> Int {
+  base = 10
+
+  fn add_base(x: Int) -> Int {
+    x + base
+  }
+
+  fn caller() -> Int {
+    base = 100
+    _ = base
+    add_base(5)
+  }
+
+  caller()
+}
+
+@test
+fn lexical_binding_wins() {
+  assert lexical_scope_demo() == 15
+}

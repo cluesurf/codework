@@ -1,0 +1,7 @@
+export function readAt(nums: int[], index: int): int {
+  return nums[index]!
+}
+
+const values: int[] = [10, 20, 30]
+console.log(readAt(values, 2))
+// readAt(values, 5) traps at runtime with an out-of-bounds index error.

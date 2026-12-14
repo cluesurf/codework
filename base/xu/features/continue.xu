@@ -1,0 +1,21 @@
+@main
+
+fn sum_positive(items &[$]int) int {
+    $total := 0
+    for i in 0:items.len {
+        if items[i] < 0 {
+            ->
+        }
+        total += items[i]
+    }
+    << total
+}
+
+fn main() int {
+    mixed := [3, -1, 4, -2, 5]
+    negatives := [-5, -1]
+    a := sum_positive(&mixed)
+    b := sum_positive(&negatives)
+    println("${a} ${b}")
+    << 0
+}

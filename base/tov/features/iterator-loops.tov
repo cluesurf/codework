@@ -1,0 +1,10 @@
+export function totalChars(words: string[]): int {
+  let sum: int = 0
+  for (const word of words) {
+    sum += word.length
+  }
+  return sum
+}
+
+console.log(totalChars(["ant", "bear", "cat"]))
+console.log(totalChars([]))

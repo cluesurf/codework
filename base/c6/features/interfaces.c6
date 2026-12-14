@@ -1,0 +1,22 @@
+#include <stdio.h>
+
+interface Greeter {
+    const char *greet(const char *name);
+};
+
+struct FriendlyGreeter {
+    const char *prefix;
+};
+
+const char *FriendlyGreeter_greet(FriendlyGreeter *self, const char *name)
+{
+    return @f"{self->prefix}, {name}!";
+}
+
+int main(void)
+{
+    FriendlyGreeter friendly = { .prefix = "Hello" };
+    Greeter greeter = &friendly;
+    printf("%s\n", greeter.greet("Ada"));
+    return 0;
+}

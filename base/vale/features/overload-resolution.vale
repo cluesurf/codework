@@ -1,0 +1,20 @@
+import stdlib.*;
+
+func describe(value int) str {
+  return "int: " + str(value);
+}
+
+func describe(value str) str {
+  return "text: " + value;
+}
+
+func describe(first int, second int) str {
+  return "pair: " + str(first + second);
+}
+
+exported func main() {
+  vassert(describe(42) == "int: 42", "int overload mismatch");
+  vassert(describe("hi") == "text: hi", "str overload mismatch");
+  vassert(describe(3, 4) == "pair: 7", "pair overload mismatch");
+  println(describe(42) + " | " + describe("hi") + " | " + describe(3, 4));
+}

@@ -1,0 +1,16 @@
+fn bump_slot(counts: mut List<i32>, get_index: fn() -> usize) {
+    counts[get_index()] += 5
+}
+
+fn main() {
+    var counts: List<i32> = [10, 20]
+    var call_counter = 0
+
+    let next_index = || -> usize {
+        call_counter += 1
+        return 1usize
+    }
+
+    bump_slot(mut counts, next_index)
+    println("counts=[{counts[0]}, {counts[1]}] calls={call_counter}")
+}

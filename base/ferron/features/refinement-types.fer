@@ -1,0 +1,13 @@
+use std.env.Env
+
+type NonZero = Int where value != 0
+
+fn divide(numerator: Int, denominator: NonZero) -> Int {
+  return numerator / denominator
+}
+
+fn main(env: Env) -> Unit {
+  // Literal `4` is verified at compile time; `NonZero.new(0)` fails to compile.
+  let denom = NonZero.new(4)
+  env.console.print("{divide(20, denom)}")  // 5
+}

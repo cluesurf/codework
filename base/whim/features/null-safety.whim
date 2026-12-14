@@ -1,0 +1,13 @@
+function find_city(string $code): null|string {
+  return match ($code) {
+    'BKY' => 'Berkeley',
+    $_ => null,
+  };
+}
+
+function city_or_unknown(string $code): string {
+  return find_city($code) ?? 'unknown';
+}
+
+assert!(city_or_unknown('BKY') == 'Berkeley');
+assert!(city_or_unknown('ZZZ') == 'unknown');

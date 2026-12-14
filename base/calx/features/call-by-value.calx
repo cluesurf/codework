@@ -1,0 +1,11 @@
+fn add_ten_locally(amount: i32) -> i32 {
+    var local_amount = amount
+    local_amount = local_amount + 10
+    return local_amount
+}
+
+fn main() {
+    let price = 50
+    let updated = add_ten_locally(price)
+    println("returned={updated} caller_price={price}")
+}

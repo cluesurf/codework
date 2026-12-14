@@ -1,0 +1,13 @@
+function run_lexical_scope(): int {
+  $base = 10;
+  $add_base = fn(int $x): int => $x + $base;
+
+  $caller = fn(): int {
+    $base = 100;
+    return $add_base(5);
+  };
+
+  return $caller();
+}
+
+assert!(run_lexical_scope() == 15);

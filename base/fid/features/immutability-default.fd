@@ -1,0 +1,10 @@
+fn main() !{ IO } {
+    val base: i64 = 10;
+    val next = base + 5;
+    // Reassigning an immutable val binding fails at compile time:
+    // base = 20;
+    var count: i64 = 0;
+    count += 1;
+    count += 1;
+    println(f"base={base} next={next} count={count}");
+}

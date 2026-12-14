@@ -1,0 +1,8 @@
+// Runs identically across Brass's native LLVM JIT backend and wasm32-wasip1 target.
+fun greet(name: string) -> string {
+    return "Hello, {name}!"
+}
+
+fun main() {
+    println(greet("Ada"))
+}

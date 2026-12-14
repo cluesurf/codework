@@ -1,0 +1,8 @@
+// One shared CleverLang source compiles identically to native, JavaScript, Wasm, and C:
+// clever build --target js && clever build --target native
+export fun greet(name: &String): String = "Hello, ${name}!"
+
+export fun main(io: Io): Unit {
+  val person = "Ada"
+  io.println(greet(&person))
+}

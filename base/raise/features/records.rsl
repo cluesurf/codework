@@ -1,0 +1,28 @@
+scheme RECORDS =
+  class
+    type
+      Book ::
+        title : Text
+        pages : Int
+
+    value
+      digit_text : Int -> Text
+      digit_text(d) is
+        case d of
+          0 -> "0", 1 -> "1", 2 -> "2", 3 -> "3", 4 -> "4",
+          5 -> "5", 6 -> "6", 7 -> "7", 8 -> "8", _ -> "9"
+        end,
+
+      nat_text : Int -> Text
+      nat_text(n) is
+        if n < 10 then digit_text(n)
+        else nat_text(n / 10) ^ digit_text(n \ 10)
+        end,
+
+      summary : Book -> Text
+      summary(book) is
+        title(book) ^ " (" ^ nat_text(pages(book)) ^ " pages)"
+
+    test_case
+      [sicp_summary] summary(mk_Book("SICP", 657)) = "SICP (657 pages)"
+  end

@@ -1,0 +1,33 @@
+scheme COUNTER_SIG =
+  class
+    type T
+    value
+      zero : T,
+      inc : T -> T,
+      val : T -> Int
+  end
+
+scheme COUNTER_IMPL =
+  hide reset in
+  class
+    type T = Int
+    value
+      zero : T = 0,
+
+      inc : T -> T
+      inc(c) is c + 1,
+
+      val : T -> Int
+      val(c) is c,
+
+      reset : T -> T
+      reset(_) is 0
+  end
+
+scheme SIGNATURE_DEMO =
+  class
+    object Counter : COUNTER_IMPL
+
+    test_case
+      [public_interface] Counter.val(Counter.inc(Counter.zero)) = 1
+  end

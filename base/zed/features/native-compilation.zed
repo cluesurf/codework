@@ -1,0 +1,7 @@
+// Compile to a standalone native binary with:
+//   zedc build native-compilation.zed --target cpu --release -o hello
+greeting() -> Utf8String = "Hello, Ada!\n";
+
+main(m: MainArgs) {
+  m.stdout <- greeting();
+}

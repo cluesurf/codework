@@ -1,0 +1,8 @@
+// Compile one shared source file to both native CPU and WebAssembly targets:
+//   zedc build multi-target-single-codebase.zed --target cpu --release
+//   zedc build multi-target-single-codebase.zed --target wasm --wasi
+greet(name: Utf8String) -> Utf8String = "Hello, ${name}!";
+
+main(m: MainArgs) {
+  m.stdout <- "${greet("Ada")}\n";
+}

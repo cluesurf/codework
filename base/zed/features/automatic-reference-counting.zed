@@ -1,0 +1,14 @@
+struct TrackedBuffer { label: Utf8String }
+
+// Perceus exact RC keeps `TrackedBuffer` alive while any alias remains (`RC == 2 -> 1`)
+// and runs `close` deterministically the instant the last reference drops (`RC == 0`).
+trackedClose(buf: TrackedBuffer) -> Utf8String = "deinit:${buf.label}";
+
+main() -> ([Utf8String], [Utf8String]) {
+  first = TrackedBuffer(label: "alpha");
+  second = first;
+  _ = first;
+  logAfterFirst: [Utf8String] = [];
+  logAfterSecond = [trackedClose(second)];
+  (logAfterFirst, logAfterSecond)
+}

@@ -1,0 +1,10 @@
+module built_in_test_blocks
+
+fn add(a: Int, b: Int) -> Int {
+    a + b
+}
+
+// Executed directly via `keel test built-in-test-blocks.keel` with zero external framework.
+test "adds integers" {
+    assert_eq(add(2, 3), 5)
+}

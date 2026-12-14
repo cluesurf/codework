@@ -1,0 +1,23 @@
+struct Meters
+{
+    int64 $value;
+}
+
+operator (int64 $km)_km : Meters
+{
+    return Meters($km * 1000);
+}
+
+operator (int64 $m)_m : Meters
+{
+    return Meters($m);
+}
+
+operator (Meters $left) + (Meters $right) : Meters
+{
+    return Meters($left->value + $right->value);
+}
+
+Meters $three_km = 3_km;
+Meters $total = 3_km + 500_m;
+echo "{$three_km->value} {$total->value}";

@@ -1,0 +1,14 @@
+scheme MAP_LITERALS =
+  class
+    value
+      ports : Text -m-> Int =
+        [ "http" +> 80, "https" +> 443, "ssh" +> 22 ],
+
+      lookup_port : Text -~-> Int
+      lookup_port(service) is ports(service)
+      pre service isin dom ports
+
+    test_case
+      [https_port] lookup_port("https") = 443,
+      [ssh_port] lookup_port("ssh") = 22
+  end

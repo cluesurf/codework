@@ -1,0 +1,19 @@
+function non_empty(string $raw) : string?
+{
+    if ($raw->empty()) {
+        return null;
+    }
+    return $raw;
+}
+
+function parse_username(string $raw) : string?
+{
+    string $name = guard non_empty($raw) else {
+        return null;
+    };
+    return "@" . $name;
+}
+
+string $first = parse_username("ada") ?? "none";
+string $second = parse_username("") ?? "none";
+echo "{$first} {$second}";

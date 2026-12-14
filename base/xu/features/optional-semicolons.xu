@@ -1,0 +1,14 @@
+@main
+
+fn sum_pair(first int, second int) int {
+    left := first + 1
+    right := second + 1
+    << left + right
+}
+
+fn main() int {
+    total_a := sum_pair(3, 4)
+    total_b := sum_pair(0, 0)
+    println("${total_a} ${total_b}")
+    << 0
+}

@@ -1,0 +1,9 @@
+module selective_imports
+
+import stats.{min, max}
+
+test "imports only explicitly listed symbols" {
+    assert_eq(min(3, 7), 3)
+    assert_eq(max(3, 7), 7)
+    // abs(-3) // compile error: abs was not imported from stats
+}

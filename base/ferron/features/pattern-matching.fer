@@ -1,0 +1,16 @@
+use std.env.Env
+
+fn classify_score(score: Int) -> String {
+  return match score {
+    100 => "perfect"
+    s if s >= 80 && s <= 99 => "strong"
+    s if s >= 60 && s <= 79 => "passing"
+    _ => "retry"
+  }
+}
+
+fn main(env: Env) -> Unit {
+  for score in [100, 88, 65, 42] {
+    env.console.print("{score}: {classify_score(score)}")
+  }
+}

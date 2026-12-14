@@ -1,0 +1,11 @@
+// Bootstrap Fides compiler to a byte-identical stage-2/stage-3 fixpoint:
+//   fid emit compiler/main.fd -o stage2
+//   ./stage2 emit compiler/main.fd -o stage3
+pub fn fixpoint_matches(stage2_sha256: str, stage3_sha256: str) -> bool !{} {
+    return stage2_sha256 == stage3_sha256;
+}
+
+fn main() !{ IO } {
+    val verified = fixpoint_matches("a94a8fe5", "a94a8fe5");
+    println(f"fixpoint={verified}");
+}

@@ -1,0 +1,10 @@
+fun summarize() -> int64 {
+    const count = 42
+    const scores = [1.5, 2.5]
+    return count + len(scores)
+}
+
+fun main() {
+    const total = summarize()
+    println("{total}")
+}

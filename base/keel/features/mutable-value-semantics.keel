@@ -1,0 +1,16 @@
+module mutable_value_semantics
+
+fn swap_and_scale(inout left: Int, inout right: Int, factor: Int) {
+    let previous = left
+    left = right * factor
+    right = previous * factor
+}
+
+test "mutates value arguments in place while forbidding aliasing" {
+    let mut a = 2
+    let mut b = 5
+    swap_and_scale(inout a, inout b, 10)
+    assert_eq(a, 50)
+    assert_eq(b, 20)
+    // swap_and_scale(inout a, inout a, 10) // compile error: exclusivity violation
+}

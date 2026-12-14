@@ -1,0 +1,19 @@
+use Whim\Int;
+use Whim\Result\Err;
+use Whim\Result\Ok;
+use Whim\Result\Result;
+
+function parse_port(string $text): Result<int, string> {
+  $parsed = Int\parse($text);
+  if (!($parsed is int)) {
+    return new Err::<string>('invalid port');
+  }
+  if ($parsed < 1 || $parsed > 65535) {
+    return new Err::<string>('out of range');
+  }
+  return new Ok::<int>($parsed);
+}
+
+assert!(parse_port('8080') is Ok<int>);
+assert!(parse_port('0') is Err<string>);
+assert!(parse_port('abc') is Err<string>);

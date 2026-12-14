@@ -1,0 +1,22 @@
+effect Ask {
+  fn ask() -> String
+}
+
+handler AdaAsk: Ask {
+  fn ask() -> String {
+    "Ada"
+  }
+}
+
+fn greet() -> String uses Ask {
+  name = (use Ask).ask()
+  "Hello, #{name}!"
+}
+
+@test
+fn handle_ask_effect() {
+  result = with AdaAsk {
+    greet()
+  }
+  assert result == "Hello, Ada!"
+}

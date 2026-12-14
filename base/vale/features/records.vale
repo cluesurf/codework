@@ -1,0 +1,17 @@
+import stdlib.*;
+
+struct Book imm {
+  title str;
+  pages int;
+}
+
+func summary(book &Book) str {
+  return "{book.title} ({book.pages} pages)";
+}
+
+exported func main() {
+  book = Book("SICP", 657);
+  text = summary(&book);
+  vassert(text == "SICP (657 pages)", "record summary mismatch");
+  println(text);
+}

@@ -1,5 +1,7 @@
+pub fn make_record() -> (string, i32):
+    return ("Ada", 1843)
+
 pub fn main() -> void $ Console:
-    record := ("Ada", 1843)
+    record := make_record()
     (name, year) := record
-    println("first=${record.0} second=${record.1}")
-    println("unpacked=$name ($year)")
+    println("first=${record.0} second=${record.1} unpacked=$name ($year)")

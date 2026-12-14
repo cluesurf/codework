@@ -1,0 +1,6 @@
+// Ahead-of-time native image with zero external VM required:
+//   zedc build native-aot-image-compilation.zed --backend pure-zed --release -o hello
+//   zedc check-exe ./hello native-aot-image-compilation.zed --dot-assign --json
+main(m: MainArgs) {
+  m.stdout <- "Hello, Ada!\n";
+}

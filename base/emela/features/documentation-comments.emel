@@ -1,0 +1,15 @@
+## Return twice the given integer.
+##
+## Parameters:
+## - `n`: The integer value to double.
+##
+## Returns:
+## The product `n * 2`.
+pub fn double(n: Int) -> Int {
+  n * 2
+}
+
+@test
+fn double_six() {
+  assert double(6) == 12
+}

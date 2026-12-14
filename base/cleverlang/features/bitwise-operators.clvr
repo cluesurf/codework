@@ -1,0 +1,13 @@
+export fun bitwiseMasks(): (U8, U8, U8, U8) {
+  val maskA: U8 = 0b1100u8
+  val maskB: U8 = 0b1010u8
+  val andBits = maskA & maskB
+  val orBits = maskA | maskB
+  val xorBits = maskA ^ maskB
+  val notBits = (~maskA) & 0b1111u8
+  (andBits, orBits, xorBits, notBits)
+}
+
+law bitwise_expected():
+  bitwiseMasks() == (8u8, 14u8, 6u8, 3u8)
+  proof by bv

@@ -1,0 +1,11 @@
+scheme CURRYING =
+  class
+    value
+      multiply : Int -> Int -> Int
+      multiply(a)(b) is a * b,
+
+      double : Int -> Int = multiply(2)
+
+    test_case
+      [specialized_double] double(9) = 18
+  end

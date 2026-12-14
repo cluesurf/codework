@@ -1,0 +1,11 @@
+extern "C" fn abs(value: i32) -> i32
+
+fn c_abs(value: i32) -> i32 {
+    unsafe {
+        return abs(value)
+    }
+}
+
+fn main() {
+    println("{c_abs(-42)} {c_abs(17)}")
+}

@@ -1,0 +1,7 @@
+use std.env.Env
+
+fn main(env: Env) -> Unit {
+  let greeting = "Hello, \"world\"\n"
+  env.console.print("len: {greeting.len()}")  // 15
+  env.console.print(greeting, end: "")
+}

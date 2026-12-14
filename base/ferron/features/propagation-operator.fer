@@ -1,0 +1,14 @@
+use std.env.Env
+
+fn parse_port(raw: String) -> Result[Int, String] {
+  return Int.parse(raw).map_err(|_| "invalid port")
+}
+
+fn sum_ports(first: String, second: String) -> Result[Int, String] {
+  return Ok(parse_port(first)? + parse_port(second)?)
+}
+
+fn main(env: Env) -> Unit {
+  env.console.print("{sum_ports("8000", "80")}")  // Ok(8080)
+  env.console.print("{sum_ports("bad", "80")}")   // Err("invalid port")
+}

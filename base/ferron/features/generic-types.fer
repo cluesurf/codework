@@ -1,0 +1,11 @@
+use std.env.Env
+
+fn first_or_default[T](items: List[T], fallback: T) -> T {
+  return items.first().unwrap_or(fallback)
+}
+
+fn main(env: Env) -> Unit {
+  let empty: List[String] = []
+  env.console.print("{first_or_default([10, 20], 0)}")       // 10
+  env.console.print("{first_or_default(empty, "none")}")     // none
+}

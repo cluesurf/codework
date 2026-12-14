@@ -1,0 +1,9 @@
+module local_inference_demo
+
+pub def summarize : Int32
+  count = 42
+  scores = [1.5, 2.5]
+  count + scores.size
+end
+
+puts summarize

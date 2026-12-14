@@ -1,0 +1,20 @@
+// Trailing commas are accepted in multi-line lists, parameters, and calls.
+fn joinTwo(
+    first: str,
+    second: str,
+) -> String {
+    return "${first}-${second}"
+}
+
+fn main() {
+    let colors = [
+        "red",
+        "green",
+        "blue",
+    ]
+    let pair = joinTwo(
+        "red",
+        "blue",
+    )
+    println(colors.len(), pair)
+}

@@ -1,0 +1,13 @@
+#include <stdio.h>
+
+void print_status(const char *name, int unread_count)
+{
+    char[:] message = f"Hello, {name} ({unread_count} unread)";
+    printf("%.*s\n", (int)message.len, message.ptr);
+}
+
+int main(void)
+{
+    print_status("Ada", 3);
+    return 0;
+}

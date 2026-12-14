@@ -1,0 +1,19 @@
+fn join_two(
+    first: String,
+    second: String,
+) -> String {
+    return "{first}-{second}"
+}
+
+fn main() {
+    let colors: List<String> = [
+        "red",
+        "green",
+        "blue",
+    ]
+    let pair = join_two(
+        colors[0],
+        colors[2],
+    )
+    println("{colors.len()} {pair}")
+}

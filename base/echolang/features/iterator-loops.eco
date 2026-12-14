@@ -1,0 +1,11 @@
+function total_chars(const array<string>& $words) : int64
+{
+    int64 $total = 0;
+    foreach ($words as $word) {
+        $total += $word->len();
+    }
+    return $total;
+}
+
+echo total_chars(["ant", "bear", "cat"]);
+echo total_chars([]);

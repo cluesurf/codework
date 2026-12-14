@@ -1,0 +1,11 @@
+fn middle<A, B, C>(triple: (A, B, C)) -> B {
+    let (_, second, _) = triple
+    return second
+}
+
+fn main() {
+    let middle_num = middle((1, 42, 9))
+    let middle_text = middle(("a", "b", "c"))
+    println("{middle_num}")
+    println("{middle_text}")
+}

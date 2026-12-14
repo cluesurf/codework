@@ -1,0 +1,13 @@
+import stdlib.*;
+
+// Pure functions cannot mutate pre-existing state or perform observable I/O.
+pure func squareSum(a int, b int) int {
+  return a * a + b * b;
+}
+
+// Calling println() or mutating an external reference inside a `pure func` is rejected statically.
+exported func main() {
+  result = squareSum(3, 4);
+  vassert(result == 25, "expected 25");
+  println(result);
+}

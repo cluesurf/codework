@@ -1,0 +1,9 @@
+pub fn checked_add_u8(a: u8, b: u8) -> Option<u8> !{} {
+    return a.checked_add(b);
+}
+
+fn main() !{ IO } {
+    val ok_sum = checked_add_u8(200, 50);
+    val overflow = checked_add_u8(250, 10);
+    println(f"ok={ok_sum.unwrap()} overflow_none={overflow.is_none()}");
+}

@@ -1,0 +1,11 @@
+fun format_port(port: int64?) -> string {
+    if let p = port {
+        return ":{p}"
+    }
+    return "default"
+}
+
+fun main() {
+    println(format_port(8080))
+    println(format_port(null))
+}

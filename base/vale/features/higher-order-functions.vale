@@ -1,0 +1,14 @@
+import stdlib.*;
+
+func applyTwice<F>(f &F, value int) int {
+  return f(f(value));
+}
+
+exported func main() {
+  add_three = (x int) => { x + 3 };
+  double_it = (x int) => { x * 2 };
+  first = applyTwice(&add_three, 4);
+  second = applyTwice(&double_it, 3);
+  vassert(first == 10 and second == 12, "unexpected applyTwice outputs");
+  println("{first} {second}");
+}

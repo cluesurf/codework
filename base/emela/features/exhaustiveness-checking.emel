@@ -1,0 +1,22 @@
+#[derive(Eq)]
+enum TrafficLight {
+  Red
+  Yellow
+  Green
+}
+
+fn next_light(light: TrafficLight) -> TrafficLight {
+  # Omitting any variant causes a compile-time non-exhaustive match error.
+  light match {
+    Red    -> Green
+    Green  -> Yellow
+    Yellow -> Red
+  }
+}
+
+@test
+fn exhaustive_light_transitions() {
+  assert next_light(Red) == Green
+  assert next_light(Green) == Yellow
+  assert next_light(Yellow) == Red
+}

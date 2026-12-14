@@ -1,0 +1,13 @@
+// for-in loops traverse collections via the iteration protocol without indices.
+fn totalChars(words: []str) -> int {
+    var count = 0
+    for word in words {
+        count += word.len()
+    }
+    return count
+}
+
+fn main() {
+    println(totalChars(["ant", "bear", "cat"]))
+    println(totalChars([]))
+}

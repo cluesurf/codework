@@ -1,0 +1,8 @@
+// Build with `zedc build --c-library` to export unmangled C-ABI symbol `multiplyValues`.
+@export("c", name: "multiplyValues")
+multiplyValues(a: i32, b: i32) -> i32 = a * b
+  test {
+    multiplyValues(6, 7) -> 42,
+  }
+
+main() -> i32 = multiplyValues(6, 7);

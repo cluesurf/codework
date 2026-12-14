@@ -1,0 +1,10 @@
+use Whim\Unicode;
+
+$letter = 'A';
+$omega = 'Ω';
+
+$letter_code = Unicode\code_point_at($letter, 0);
+$omega_code = Unicode\code_point_at($omega, 0);
+
+assert!($letter_code == 65);
+assert!($omega_code == 937);

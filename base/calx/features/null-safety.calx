@@ -1,0 +1,20 @@
+fn find_city(code: String) -> String? {
+    if code == "BKY" {
+        return Some("Berkeley")
+    }
+    return None
+}
+
+fn city_or_unknown(code: String) -> String {
+    return match find_city(code) {
+        Some(city) => city,
+        None => "unknown",
+    }
+}
+
+fn main() {
+    let berkeley = city_or_unknown("BKY")
+    let missing = city_or_unknown("ZZZ")
+    println("{berkeley}")
+    println("{missing}")
+}

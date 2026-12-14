@@ -1,0 +1,9 @@
+// Compile one shared Echo source file to both native machine code and WebAssembly:
+// echoc build greet.eco -o greet && ./greet
+// echoc build --target wasm32-unknown-unknown greet.eco -o greet.wasm
+function greet(string $name) : string
+{
+    return "Hello, " . $name . "!";
+}
+
+echo greet("Ada");

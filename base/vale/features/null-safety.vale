@@ -1,0 +1,19 @@
+import stdlib.*;
+
+func findCity(code str) Opt<str> {
+  if (code == "BKY") {
+    return Some<str>("Berkeley");
+  }
+  return None<str>();
+}
+
+func cityOrUnknown(code str) str {
+  found = findCity(code);
+  return if (found.isEmpty()) { "unknown" } else { found.get() };
+}
+
+exported func main() {
+  vassert(cityOrUnknown("BKY") == "Berkeley", "expected Berkeley");
+  vassert(cityOrUnknown("ZZZ") == "unknown", "expected unknown");
+  println(cityOrUnknown("BKY") + " / " + cityOrUnknown("ZZZ"));
+}

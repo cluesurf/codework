@@ -1,0 +1,12 @@
+struct OrderState { price: int, quantity: int }
+
+// Derived reactive value recomputes incrementally whenever upstream `price` or `quantity` changes.
+orderTotals(updates: Stream(OrderState)) -> Stream(int) =
+  updates.map(s -> s.price * s.quantity);
+
+computeTotal(price: int, quantity: int) -> int {
+  total = price * quantity;
+  total
+}
+
+main() -> (int, int) = (computeTotal(10, 3), computeTotal(10, 5));

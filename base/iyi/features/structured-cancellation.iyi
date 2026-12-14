@@ -1,0 +1,27 @@
+module cancellation_demo
+
+pub def run_scope(fail_fast : Bool) : Tuple(Bool, Bool)
+  slow_cancelled = false
+  failed = false
+  begin
+    group do |g|
+      g.spawn do
+        raise "fast_fail" if fail_fast
+      end
+      g.spawn do
+        begin
+          until g.cancelled?
+            Fiber.yield
+          end
+        ensure
+          slow_cancelled = g.cancelled?
+        end
+      end
+    end
+  rescue
+    failed = true
+  end
+  {failed, slow_cancelled}
+end
+
+puts run_scope(true)

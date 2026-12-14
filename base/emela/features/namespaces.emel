@@ -1,0 +1,15 @@
+# Modules in Emela qualify identically named functions by module path:
+# Csv.emel exports `pub fn format(cells: List[String]) -> String`
+# Tsv.emel exports `pub fn format(cells: List[String]) -> String`
+import Csv
+import Tsv
+import Std.Console.{Console, SystemConsole}
+
+fn main() {
+  with SystemConsole {
+    console <- Console
+    row = ["a", "b"]
+    console.print_line(Csv.format(row))
+    console.print_line(Tsv.format(row))
+  }
+}

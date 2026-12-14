@@ -1,0 +1,19 @@
+module memory_safety
+
+fn sum_slice(values: Vec[Int]) -> Int {
+    let mut total = 0
+    for item in values {
+        total += item
+    }
+    total
+}
+
+test "borrows a vector for reading then mutates without GC" {
+    let numbers: Vec[Int] = Vec.new()
+    numbers.push(2)
+    numbers.push(4)
+    numbers.push(6)
+    assert_eq(sum_slice(numbers), 12)
+    numbers.push(8)
+    assert_eq(numbers.len(), 4)
+}

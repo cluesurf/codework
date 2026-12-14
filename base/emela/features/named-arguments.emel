@@ -1,0 +1,10 @@
+fn connect(host: String, port: Int, tls: Bool) -> String {
+  scheme = if tls { "https" } else { "http" }
+  "#{scheme}://#{host}:#{port}"
+}
+
+@test
+fn call_with_reordered_names() {
+  url = connect(tls: True, port: 443, host: "example.com")
+  assert url == "https://example.com:443"
+}

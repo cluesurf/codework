@@ -1,0 +1,21 @@
+module conditional_statements
+
+fn record_sign(n: Int, inout log: List[String]) {
+    if n > 0 {
+        log.push("pos")
+    } else if n == 0 {
+        log.push("zero")
+    } else {
+        log.push("neg")
+    }
+}
+
+test "executes exactly one branch matching numeric sign" {
+    let mut log: List[String] = List.new()
+    record_sign(4, inout log)
+    record_sign(0, inout log)
+    record_sign(-9, inout log)
+    assert_eq(log[0], "pos")
+    assert_eq(log[1], "zero")
+    assert_eq(log[2], "neg")
+}

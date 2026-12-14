@@ -1,0 +1,11 @@
+addU5(a: u5, b: u5) -> int[0..=62] = a + b;
+
+addI12(a: i12, b: i12) -> int[-4096..=4094] = a + b;
+
+checkedU5(a: u5, b: u5) -> u5 | #overflow {
+  total = a + b;
+  if total <= 31 then total else #overflow
+}
+
+main() -> (int[0..=62], int[-4096..=4094], u5 | #overflow) =
+  (addU5(12, 7), addI12(1000, 1000), checkedU5(31, 1));

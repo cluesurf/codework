@@ -1,0 +1,24 @@
+enum TrafficLight { case red; case yellow; case green; }
+
+function next_light(TrafficLight $light) : TrafficLight
+{
+    return match ($light) {
+        .red => .green,
+        .green => .yellow,
+        .yellow => .red,
+    };
+}
+
+function light_name(TrafficLight $light) : string
+{
+    return match ($light) {
+        .red => "Red",
+        .yellow => "Yellow",
+        .green => "Green",
+    };
+}
+
+TrafficLight $first = next_light(.red);
+TrafficLight $second = next_light($first);
+TrafficLight $third = next_light($second);
+echo light_name($first) . " " . light_name($second) . " " . light_name($third);

@@ -1,0 +1,26 @@
+{
+  "slug": "labview",
+  "name": "LabVIEW G",
+  "category": "specialized",
+  "tags": [
+    "dataflow",
+    "real_time",
+    "concurrent",
+    "aot"
+  ],
+  "entry": "test.vi",
+  "codeEntry": "code.vi",
+  "testEntry": "test.vi",
+  "versionCommand": [
+    "LabVIEWCLI",
+    "-OperationName",
+    "GetVersion"
+  ],
+  "runCommand": [
+    "LabVIEWCLI",
+    "-OperationName",
+    "RunVI",
+    "-VIPath",
+    "{source}"
+  ]
+}

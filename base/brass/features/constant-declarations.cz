@@ -1,0 +1,10 @@
+const MAX_RETRIES: int64 = 3
+
+fun total_attempts(extra: int64) -> int64 {
+    return MAX_RETRIES + extra
+}
+
+fun main() {
+    const attempts = total_attempts(2)
+    println("{attempts}")
+}

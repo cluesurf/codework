@@ -1,0 +1,22 @@
+@linear
+pub struct FileHandle {
+    pub descriptor: i64,
+}
+
+fn open_handle() -> FileHandle !{ IO } {
+    return FileHandle { descriptor: 3 };
+}
+
+fn close_handle(handle: FileHandle) !{ IO } {
+    println(f"closed fd {handle.descriptor}");
+}
+
+pub fn with_handle() !{ IO } {
+    val handle = open_handle();
+    // Returning without closing or closing handle twice is rejected at compile time.
+    close_handle(handle);
+}
+
+fn main() !{ IO } {
+    with_handle();
+}

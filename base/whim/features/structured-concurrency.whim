@@ -1,0 +1,12 @@
+use Whim\Async;
+
+function scoped_sum(): int {
+  $tasks = dict[
+    'left' => Async\spawn::<int>(fn(): int => 2 * 21),
+    'right' => Async\spawn::<int>(fn(): int => 1 + 1),
+  ];
+  $results = Async\all($tasks)->await();
+  return $results['left'] + $results['right'];
+}
+
+assert!(scoped_sum() == 44);

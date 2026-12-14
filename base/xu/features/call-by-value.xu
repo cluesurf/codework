@@ -1,0 +1,14 @@
+@main
+
+fn add_ten_locally(amount int) int {
+    $local_copy := amount
+    local_copy = local_copy + 10
+    << local_copy
+}
+
+fn main() int {
+    price := 50
+    adjusted := add_ten_locally(price)
+    println("returned=${adjusted} caller=${price}")
+    << 0
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "powershell",
+  "name": "PowerShell",
+  "category": "standard",
+  "tags": [
+    "interpreted",
+    "jit",
+    "garbage_collected",
+    "dotnet",
+    "shell",
+    "standard_library"
+  ],
+  "entry": "test.ps1",
+  "codeEntry": "code.ps1",
+  "testEntry": "test.ps1",
+  "versionCommand": [
+    "pwsh",
+    "--version"
+  ],
+  "runCommand": [
+    "pwsh",
+    "-NoProfile",
+    "-File",
+    "{source}"
+  ]
+}

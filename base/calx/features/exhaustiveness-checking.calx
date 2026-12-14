@@ -1,0 +1,23 @@
+enum TrafficLight {
+    Red,
+    Yellow,
+    Green,
+}
+
+fn next_light(light: TrafficLight) -> TrafficLight {
+    // Omitting any variant fails compilation because no wildcard arm is used.
+    return match light {
+        TrafficLight.Red => TrafficLight.Green,
+        TrafficLight.Green => TrafficLight.Yellow,
+        TrafficLight.Yellow => TrafficLight.Red,
+    }
+}
+
+fn main() {
+    let next = next_light(TrafficLight.Red)
+    match next {
+        TrafficLight.Green => println("Green"),
+        TrafficLight.Yellow => println("Yellow"),
+        TrafficLight.Red => println("Red"),
+    }
+}

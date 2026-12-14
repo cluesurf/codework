@@ -1,0 +1,14 @@
+export fun firstEven(nums: &Vec<I64>): I64 {
+  for (n in nums) {
+    if (*n % 2i64 == 0i64) {
+      return *n
+    }
+  }
+  -1i64
+}
+
+export fun main(io: Io): Unit {
+  val withEven: Vec<I64> = [1i64, 3i64, 8i64, 10i64]
+  val allOdd: Vec<I64> = [1i64, 3i64, 5i64]
+  io.println("${firstEven(&withEven)} ${firstEven(&allOdd)}")
+}

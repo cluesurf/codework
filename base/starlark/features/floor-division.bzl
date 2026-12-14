@@ -1,0 +1,6 @@
+POS_FLOOR = 7 // 2
+NEG_FLOOR = -7 // 2
+BOTH_NEG = -7 // -2
+TRUNC_TOWARD_ZERO = int(-7 / 2)
+
+print(POS_FLOOR, NEG_FLOOR, BOTH_NEG, TRUNC_TOWARD_ZERO)  # 3 -4 3 -3

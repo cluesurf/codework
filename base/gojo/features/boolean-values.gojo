@@ -1,0 +1,11 @@
+// bool is a distinct type; integers like 1 cannot substitute for bool.
+fn main() {
+    let isReady: bool = true
+    let hasError: bool = false
+
+    let ok = isReady && !hasError
+    let failed = !isReady || hasError
+    let cmp = false || (3 > 5)
+
+    println(ok, failed, cmp)
+}

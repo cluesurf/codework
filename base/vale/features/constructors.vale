@@ -1,0 +1,19 @@
+import stdlib.*;
+
+struct Rectangle {
+  width int;
+  height int;
+  area int;
+}
+
+func makeRectangle(width int, height int) Rectangle {
+  vassert(width > 0 and height > 0, "width and height must be positive");
+  return Rectangle(width, height, width * height);
+}
+
+exported func main() {
+  rect = makeRectangle(3, 6);
+  vassert(rect.width == 3 and rect.height == 6 and rect.area == 18, "constructor invariant mismatch");
+  // makeRectangle(-1, 4) aborts during initialization.
+  println("area={rect.area}");
+}

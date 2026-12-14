@@ -1,0 +1,17 @@
+use std.env.Env
+use std.fs.Path
+use std.io.IoError
+
+fn main(env: Env) -> Result[Unit, IoError] {
+  // `move` transfers an affine File resource into the closure; `log` ends here.
+  let log = env.fs.open(Path.from("greeting.txt"), "w")?
+  let greeting = "hello"
+  let greet = move || {
+    let message = greeting + " world"
+    let _ = log.write_text(message)
+    message
+  }
+  env.console.print(greet())  // hello world
+  // Accessing `log` here is rejected at compile time (moved into `greet`).
+  return Ok(Unit)
+}

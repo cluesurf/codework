@@ -1,0 +1,13 @@
+fun sumRefs(refA: &I64, refB: &I64): I64 = *refA + *refB
+
+export fun sharedBorrowDemo(): I64 {
+  var score: I64 = 10i64
+  val total = sumRefs(&score, &score)
+  // Downward shared borrows end at the call boundary, so mutation is valid below.
+  score = 20i64
+  total
+}
+
+law shared_borrow_sum():
+  sharedBorrowDemo() == 20i64
+  proof by simp

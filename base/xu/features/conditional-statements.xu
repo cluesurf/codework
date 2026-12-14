@@ -1,0 +1,20 @@
+@main
+
+fn record_sign(number int, log $&[]string) {
+    if number > 0 {
+        log.push("pos")
+    } else if number == 0 {
+        log.push("zero")
+    } else {
+        log.push("neg")
+    }
+}
+
+fn main() int {
+    $log := []string{}
+    record_sign(4, $&log)
+    record_sign(0, $&log)
+    record_sign(-9, $&log)
+    println("${log[0]} ${log[1]} ${log[2]}")
+    << 0
+}

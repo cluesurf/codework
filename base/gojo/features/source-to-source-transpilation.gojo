@@ -1,0 +1,9 @@
+// Gojo transpiles typed source to readable C (`gojo build --emit-c greet.gojo`)
+// and compiles the emitted C file into a native executable.
+fn greet(name: str) -> String {
+    return "Hello, ${name}!"
+}
+
+fn main() {
+    println(greet("Ada"))
+}

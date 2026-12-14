@@ -1,0 +1,15 @@
+fn read_at(nums: &List<i32>, index: usize) -> i32 {
+    return nums[index]
+}
+
+fn main() {
+    let nums: List<i32> = [10, 20, 30]
+    println("{read_at(&nums, 2usize)}")
+
+    // Accessing index 5 traps at runtime with a bounds-check error.
+    if 5usize < nums.len() {
+        println("{read_at(&nums, 5usize)}")
+    } else {
+        println("bounds error: index 5 out of range for len {nums.len()}")
+    }
+}

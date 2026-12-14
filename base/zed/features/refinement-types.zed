@@ -1,0 +1,8 @@
+type NonZero = int \ 0;
+
+divide(n: int, d: NonZero) -> int = n div d;
+
+main() -> int {
+  // Calling `divide(20, 0)` fails compile-time refinement verification.
+  divide(20, 4)
+}

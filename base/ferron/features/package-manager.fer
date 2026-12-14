@@ -1,0 +1,10 @@
+// Package manifest `anvil.toml` beside `src/main.fer`:
+//   [package]
+//   name = "hello-demo"
+//   version = "0.1.0"
+// Build and execute with `anvil build` and `anvil run`.
+use std.env.Env
+
+fn main(env: Env) -> Unit {
+  env.console.print("built hello-demo with anvil")
+}

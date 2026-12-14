@@ -1,0 +1,18 @@
+// Contextual expected types resolve leading-dot enum shorthand automatically.
+enum Status {
+    pending
+    ready
+    failed
+}
+
+fn describe(status: Status) -> str {
+    return match status {
+        .pending => "pending"
+        .ready => "ready"
+        .failed => "failed"
+    }
+}
+
+fn main() {
+    println(describe(.ready))
+}

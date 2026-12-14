@@ -1,0 +1,8 @@
+fun line_total(unit_price: int64, quantity: int64) -> int64 {
+    return unit_price * quantity
+}
+
+fun main() {
+    const total: int64 = line_total(15, 3)
+    println("{total}")
+}

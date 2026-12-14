@@ -1,0 +1,29 @@
+{
+  "slug": "curry",
+  "name": "Curry",
+  "category": "standard",
+  "tags": [
+    "functional",
+    "logic",
+    "lazy",
+    "garbage_collected",
+    "standard_library"
+  ],
+  "entry": "Test.curry",
+  "codeEntry": "Code.curry",
+  "testEntry": "Test.curry",
+  "versionCommand": [
+    "pakcs",
+    "--version"
+  ],
+  "runCommand": [
+    "pakcs",
+    "--nocypm",
+    "-q",
+    ":l",
+    "{source}",
+    ":eval",
+    "main",
+    ":q"
+  ]
+}

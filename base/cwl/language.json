@@ -1,0 +1,26 @@
+{
+  "slug": "cwl",
+  "name": "CWL",
+  "category": "dsl",
+  "domainPack": "pack-infra-config",
+  "tags": [
+    "workflow",
+    "yaml",
+    "schema",
+    "bioinformatics",
+    "declarative",
+    "interpreted"
+  ],
+  "entry": "test.cwl",
+  "codeEntry": "code.cwl",
+  "testEntry": "test.cwl",
+  "versionCommand": [
+    "cwltool",
+    "--version"
+  ],
+  "runCommand": [
+    "cwltool",
+    "--validate",
+    "{source}"
+  ]
+}

@@ -1,0 +1,16 @@
+let probe_count: int64 = 0
+
+fun safe_divides(divisor: int64, dividend: int64) -> bool {
+    return divisor != 0 && (dividend % divisor == 0)
+}
+
+fun probe_side_effect() -> bool {
+    probe_count += 1
+    return true
+}
+
+fun main() {
+    const zero_safe = safe_divides(0, 10)
+    const skipped = true || probe_side_effect()
+    println("zero_safe={zero_safe} skipped={skipped} probe_count={probe_count}")
+}

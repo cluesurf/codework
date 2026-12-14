@@ -1,0 +1,14 @@
+export fun classifyScore(score: I64): String =
+  when (score) {
+    100i64 -> "perfect"
+    in 80i64..99i64 -> "strong"
+    in 60i64..79i64 -> "passing"
+    else -> "retry"
+  }
+
+export fun main(io: Io): Unit {
+  io.println(classifyScore(100i64))
+  io.println(classifyScore(88i64))
+  io.println(classifyScore(65i64))
+  io.println(classifyScore(42i64))
+}

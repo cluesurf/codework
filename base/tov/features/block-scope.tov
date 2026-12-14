@@ -1,0 +1,12 @@
+export function blockScopeDemo(): [int, int] {
+  const total: int = 10
+  let innerTotal: int = 0
+  {
+    const total: int = 25
+    innerTotal = total
+  }
+  return [innerTotal, total]
+}
+
+const [inner, outer] = blockScopeDemo()
+console.log(inner, outer)

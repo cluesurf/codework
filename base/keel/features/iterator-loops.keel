@@ -1,0 +1,14 @@
+module iterator_loops
+
+fn total_chars(words: List[String]) -> Int {
+    let mut total = 0
+    for word in words {
+        total += word.len()
+    }
+    total
+}
+
+test "iterates collections directly with for-in" {
+    assert_eq(total_chars(["ant", "bear", "cat"]), 10)
+    assert_eq(total_chars([]), 0)
+}

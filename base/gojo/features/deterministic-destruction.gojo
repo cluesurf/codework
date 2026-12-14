@@ -1,0 +1,17 @@
+// Owned values run drop() immediately at scope exit in reverse LIFO order.
+struct ScopeGuard {
+    name: String
+
+    fn drop(inout self) {
+        println("drop:${self.name}")
+    }
+}
+
+fn main() {
+    let outer = ScopeGuard{name: "outer"}
+    {
+        let inner = ScopeGuard{name: "inner"}
+        let _ = inner
+    }
+    let _ = outer
+}

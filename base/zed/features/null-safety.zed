@@ -1,0 +1,9 @@
+findCity(code: Utf8String) -> Utf8String | #notFound = match code {
+  "BKY" -> "Berkeley",
+  _ -> #notFound,
+};
+
+cityOrUnknown(code: Utf8String) -> Utf8String =
+  findCity(code) else #notFound -> "unknown";
+
+main() -> (Utf8String, Utf8String) = (cityOrUnknown("BKY"), cityOrUnknown("ZZZ"));

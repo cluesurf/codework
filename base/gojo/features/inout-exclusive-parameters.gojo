@@ -1,0 +1,19 @@
+// inout parameters grant exclusive mutable access and forbid aliased calls.
+fn deposit(inout accountBalance: int, amount: int) {
+    accountBalance += amount
+}
+
+fn transfer(inout source: int, inout target: int, amount: int) {
+    source -= amount
+    target += amount
+}
+
+fn main() {
+    var balance = 100
+    deposit(&balance, 40)
+
+    // Rejected statically: passing the same binding to two inout parameters.
+    // transfer(&balance, &balance, 10)
+
+    println(balance)
+}

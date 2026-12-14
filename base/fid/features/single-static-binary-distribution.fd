@@ -1,0 +1,9 @@
+// Emit a single static executable with zero dynamic shared-library dependencies:
+//   fid emit --static single-static-binary-distribution.fd -o hello && ldd ./hello
+fn greeting(name: str) -> String !{} {
+    return f"Hello, {name}!";
+}
+
+fn main() !{ IO } {
+    println(greeting("Ada"));
+}

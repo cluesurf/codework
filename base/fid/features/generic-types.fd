@@ -1,0 +1,13 @@
+pub fn first_or_default<T>(items: &Vec<T>, fallback: T) -> T !{} {
+    if items.len() == 0 {
+        return fallback;
+    }
+    return items[0];
+}
+
+fn main() !{ IO } {
+    val numbers: Vec<i64> = [10, 20];
+    val empty: Vec<str> = Vec::new();
+    println(f"{first_or_default(&numbers, 0)}");
+    println(first_or_default(&empty, "none"));
+}

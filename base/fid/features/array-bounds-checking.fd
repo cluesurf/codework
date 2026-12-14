@@ -1,0 +1,10 @@
+pub fn read_at(numbers: &[i64; 3], index: i64) -> i64 !{} {
+    return numbers[index];
+}
+
+fn main() !{ IO } {
+    val values: [i64; 3] = [10, 20, 30];
+    println(f"{read_at(&values, 2)}");
+    // Out-of-bounds indexing traps safely at runtime:
+    // println(f"{read_at(&values, 5)}");
+}

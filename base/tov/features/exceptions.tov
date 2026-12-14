@@ -1,0 +1,18 @@
+export function parsePositive(text: string): int throws Error {
+  const value = parseInt(text, 10)
+  if (Number.isNaN(value) || value <= 0) {
+    throw new Error("expected a positive integer")
+  }
+  return value
+}
+
+export function safePositive(text: string): int {
+  try {
+    return try parsePositive(text)
+  } catch {
+    return 0
+  }
+}
+
+console.log(safePositive("12"))
+console.log(safePositive("-4"))

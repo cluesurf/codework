@@ -1,0 +1,9 @@
+classifyScore(score: int[0..=100]) -> Utf8String = match score {
+  100 -> "perfect",
+  (80..=99) -> "strong",
+  (60..=79) -> "passing",
+  (0..=59) -> "retry",
+};
+
+main() -> (Utf8String, Utf8String, Utf8String, Utf8String) =
+  (classifyScore(100), classifyScore(88), classifyScore(65), classifyScore(42));

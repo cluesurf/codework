@@ -1,0 +1,10 @@
+// Package manifest in whim.toml:
+//   [package]
+//   name = "hello-demo"
+//   version = "0.1.0"
+// Build and run with `whim run` (or `whim build`).
+function greet(string $name): string {
+  return 'Hello, ' . $name . '!';
+}
+
+write_line!(greet('hello-demo'));

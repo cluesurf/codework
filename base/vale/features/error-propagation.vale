@@ -1,0 +1,27 @@
+import stdlib.*;
+
+// Workaround: Vale has no `?` postfix operator, so propagate Result<int, str> explicitly.
+func parsePort(raw str) Result<int, str> {
+  parsed = int(raw);
+  if (parsed.isEmpty()) { return Err<int, str>("invalid port"); }
+  return Ok<int, str>(parsed.get());
+}
+
+func checkPrivileged(port int) Result<int, str> {
+  if (port < 1024) { return Err<int, str>("privileged port"); }
+  return Ok<int, str>(port);
+}
+
+func openPort(raw str) Result<int, str> {
+  port_res = parsePort(raw);
+  if (not port_res.is_ok()) { return port_res; }
+  return checkPrivileged(port_res.expect());
+}
+
+exported func main() {
+  ok_port = openPort("8080");
+  priv_port = openPort("80");
+  vassert(ok_port.is_ok() and ok_port.expect() == 8080, "expected Ok(8080)");
+  vassert(not priv_port.is_ok(), "expected Err(privileged port)");
+  println("propagated");
+}

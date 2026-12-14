@@ -1,0 +1,10 @@
+fn main() {
+    binary := 0b101010
+    octal := 0o52
+    hexadecimal := 0x2A
+    assert binary == 42
+    assert octal == 42
+    assert hexadecimal == 42
+    assert binary == octal && octal == hexadecimal
+    print(binary, octal, hexadecimal)
+}

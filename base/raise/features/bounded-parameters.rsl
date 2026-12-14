@@ -1,0 +1,55 @@
+scheme ORDERED =
+  class
+    type T
+    value leq : T >< T -> Bool
+    axiom
+      [reflexive] all x : T :- leq(x, x),
+      [total] all x, y : T :- leq(x, y) \/ leq(y, x)
+  end
+
+scheme MAX_PAIR(O : ORDERED) =
+  class
+    value
+      largest : O.T >< O.T -> O.T
+      largest(first, second) is
+        if O.leq(first, second) then second
+        else first
+        end
+  end
+
+scheme BOUNDED_DEMO =
+  class
+    object OrdInt :
+      class
+        type T = Int
+        value
+          leq : Int >< Int -> Bool
+          leq(a, b) is a <= b
+      end
+
+    object OrdText :
+      class
+        type T = Text
+        value
+          char_rank : Char -> Int
+          char_rank(c) is
+            case c of
+              'a' -> 1, 'e' -> 2, 'l' -> 3, 'p' -> 4, 'r' -> 5, _ -> 6
+            end,
+
+          leq : Text >< Text -> Bool
+          leq(a, b) is
+            if a = <. .> then true
+            elsif b = <. .> then false
+            elsif hd a = hd b then leq(tl a, tl b)
+            else char_rank(hd a) <= char_rank(hd b)
+            end
+      end
+
+    object MaxInt : MAX_PAIR(OrdInt)
+    object MaxText : MAX_PAIR(OrdText)
+
+    test_case
+      [largest_int] MaxInt.largest(7, 12) = 12,
+      [largest_text] MaxText.largest("apple", "pear") = "pear"
+  end

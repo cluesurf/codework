@@ -1,0 +1,22 @@
+scheme READ_FRAMES =
+  class
+    variable
+      a : Int := 4,
+      b : Int := 6,
+      c : Int := 1
+
+    value
+      -- Read frame lists only a and b; reading c inside box_sum is rejected.
+      box_sum : Unit -> read a, b Int
+      box_sum() is a + b,
+
+      update_c : Int -> write c Unit
+      update_c(v) is c := v
+
+    test_case
+      [independent_of_c]
+        let before = box_sum() in
+          update_c(99) ;
+          box_sum() = before
+        end
+  end

@@ -1,0 +1,17 @@
+// Single-byte character literals evaluate to integer byte values (u8 / i64).
+// Multi-byte UTF-8 characters such as Omega live in str ([]u8) slices.
+fn code_point_ascii(ch: u8) -> i64 {
+    i64(ch)
+}
+
+fn utf8_two_byte_scalar(text: str) -> i64 {
+    ((i64(text[0] & 0x1F) << 6) | i64(text[1] & 0x3F))
+}
+
+fn main() {
+    letter: u8 = 'A'
+    omega := "Ω"
+    assert code_point_ascii(letter) == 65
+    assert utf8_two_byte_scalar(omega) == 937
+    print(code_point_ascii(letter), utf8_two_byte_scalar(omega))
+}

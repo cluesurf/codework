@@ -1,0 +1,6 @@
+export function applyTwice(fn: (x: int) => int, value: int): int {
+  return fn(fn(value))
+}
+
+console.log(applyTwice((x: int): int => x + 3, 4))
+console.log(applyTwice((x: int): int => x * 2, 3))

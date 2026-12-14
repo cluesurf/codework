@@ -1,0 +1,25 @@
+{
+  "slug": "kaitai-struct",
+  "name": "Kaitai Struct",
+  "category": "standard",
+  "tags": [
+    "declarative",
+    "schema",
+    "binary",
+    "code_generation",
+    "standard_library"
+  ],
+  "entry": "test.ksy",
+  "codeEntry": "code.ksy",
+  "testEntry": "test.ksy",
+  "versionCommand": [
+    "kaitai-struct-compiler",
+    "--version"
+  ],
+  "runCommand": [
+    "kaitai-struct-compiler",
+    "-t",
+    "python",
+    "{code}"
+  ]
+}

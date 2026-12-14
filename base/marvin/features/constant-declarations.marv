@@ -1,0 +1,10 @@
+const MAX_RETRIES = 3
+
+fn total_attempts(extra: i64) -> i64 {
+    MAX_RETRIES + extra
+}
+
+fn main() {
+    assert total_attempts(2) == 5
+    print(total_attempts(2))
+}

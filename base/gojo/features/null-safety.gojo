@@ -1,0 +1,16 @@
+// Gojo has no nil; optional ?T values must be checked before dereferencing.
+fn findCity(code: str) -> ?str {
+    if code == "BKY" {
+        return "Berkeley"
+    }
+    return none
+}
+
+fn cityOrUnknown(code: str) -> str {
+    return findCity(code) ?? "unknown"
+}
+
+fn main() {
+    println(cityOrUnknown("BKY"))
+    println(cityOrUnknown("ZZZ"))
+}

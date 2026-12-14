@@ -1,0 +1,15 @@
+module records
+
+struct Book {
+    title: String
+    pages: Int
+}
+
+fn format_book(book: Book) -> String {
+    "{book.title} ({book.pages} pages)"
+}
+
+test "constructs immutable records with named field access" {
+    let book = Book { title: "SICP", pages: 657 }
+    assert_eq(format_book(book), "SICP (657 pages)")
+}

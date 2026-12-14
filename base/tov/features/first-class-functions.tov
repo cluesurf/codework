@@ -1,0 +1,18 @@
+function addOne(x: int): int {
+  return x + 1
+}
+
+function square(x: int): int {
+  return x * x
+}
+
+export function applyAll(ops: ((x: int) => int)[], start: int): int {
+  let current: int = start
+  for (const op of ops) {
+    current = op(current)
+  }
+  return current
+}
+
+const pipeline: ((x: int) => int)[] = [addOne, square]
+console.log(applyAll(pipeline, 3))

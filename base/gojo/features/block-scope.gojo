@@ -1,0 +1,14 @@
+// Inner blocks confine local shadowing without altering outer bindings.
+fn blockScopeDemo() -> (int, int) {
+    let total = 10
+    let innerTotal = {
+        let total = 25
+        total
+    }
+    return (innerTotal, total)
+}
+
+fn main() {
+    let (inner, outer) = blockScopeDemo()
+    println(inner, outer)
+}

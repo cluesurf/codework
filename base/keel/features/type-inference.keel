@@ -1,0 +1,15 @@
+module type_inference
+
+fn doubled_sum() -> Int {
+    let numbers = [1, 2, 3]
+    let mut total = 0
+    for item in numbers {
+        let doubled = item * 2
+        total += doubled
+    }
+    total
+}
+
+test "infers list, element, and accumulator types from initializers" {
+    assert_eq(doubled_sum(), 12)
+}

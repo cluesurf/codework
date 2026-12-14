@@ -1,0 +1,15 @@
+module scoped_sum_demo
+
+pub def scoped_sum : Int32
+  left = Channel(Int32).new(1)
+  right = Channel(Int32).new(1)
+
+  group do |g|
+    g.spawn { left.send(2 * 21) }
+    g.spawn { right.send(1 + 1) }
+  end
+
+  left.receive + right.receive
+end
+
+puts scoped_sum

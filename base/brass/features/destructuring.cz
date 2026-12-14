@@ -1,0 +1,14 @@
+type Point = {
+    x: int64
+    y: int64
+}
+
+fun main() {
+    const pt = Point { x: 3, y: 4 }
+    const [x, y] = match pt {
+        Point { x, y } => [x, y],
+    }
+    const pair: [string, int64] = ["Ada", 42]
+    const [name, score] = pair
+    println("x={x} y={y} name={name} score={score}")
+}

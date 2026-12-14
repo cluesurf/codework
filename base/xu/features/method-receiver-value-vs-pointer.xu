@@ -1,0 +1,25 @@
+@main
+
+struct Counter {
+    count int
+}
+
+fn (c Counter) increment_copy() int {
+    $copy := c
+    copy.count += 1
+    << copy.count
+}
+
+fn (c $&Counter) increment_in_place() {
+    c.count += 1
+}
+
+fn main() int {
+    $counter := Counter{count: 0}
+    copied := counter.increment_copy()
+    after_copy := counter.count
+    counter.increment_in_place()
+    after_mut := counter.count
+    println("copy=${copied} after_copy=${after_copy} after_mut=${after_mut}")
+    << 0
+}

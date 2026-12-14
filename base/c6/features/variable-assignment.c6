@@ -1,0 +1,15 @@
+#include <stdio.h>
+
+int update_score(void)
+{
+    int score = 10;
+    score = score + 15;
+    score = 40;
+    return score;
+}
+
+int main(void)
+{
+    printf("%d\n", update_score());
+    return 0;
+}

@@ -5,7 +5,7 @@ pub fn load_config!() -> Result[string, string] $ Fs:
     return $.use(Fs).read_text!("./config.json")
 
 pub fn main() -> void $ Console:
-    sandbox_fs := ReadOnlyFs::allow("./config.json")
+    sandbox_fs := box(ReadOnlyFs::allow("./config.json"))
     $.with(Fs=sandbox_fs):
         match load_config!():
             Ok(body) => println("loaded ${body.len()} bytes")

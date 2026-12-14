@@ -1,0 +1,28 @@
+{
+  "slug": "nsis",
+  "name": "NSIS",
+  "category": "specialized",
+  "tags": [
+    "dsl",
+    "compiled",
+    "windows",
+    "installer"
+  ],
+  "entry": "test.nsi",
+  "codeEntry": "code.nsi",
+  "testEntry": "test.nsi",
+  "versionCommand": [
+    "makensis",
+    "-VERSION"
+  ],
+  "buildCommand": [
+    "makensis",
+    "-V2",
+    "{source}"
+  ],
+  "runCommand": [
+    "makensis",
+    "-V2",
+    "{source}"
+  ]
+}

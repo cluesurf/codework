@@ -1,0 +1,7 @@
+import stdlib.*;
+
+exported func main() {
+  million = 1_000_000;
+  vassert(million == 1000000, "digit separators should not alter value");
+  println(million);
+}

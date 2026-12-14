@@ -1,0 +1,21 @@
+use std.env.Env
+
+type TrafficLight =
+  | Red
+  | Yellow
+  | Green
+
+fn next_light(light: TrafficLight) -> TrafficLight {
+  // Every variant is handled explicitly; omitting any case fails to compile.
+  return match light {
+    Red => Green
+    Green => Yellow
+    Yellow => Red
+  }
+}
+
+fn main(env: Env) -> Unit {
+  env.console.print("{next_light(Red)}")     // Green
+  env.console.print("{next_light(Green)}")   // Yellow
+  env.console.print("{next_light(Yellow)}")  // Red
+}

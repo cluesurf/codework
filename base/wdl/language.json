@@ -1,0 +1,25 @@
+{
+  "slug": "wdl",
+  "name": "WDL",
+  "category": "dsl",
+  "domainPack": "pack-infra-config",
+  "tags": [
+    "workflow",
+    "static_typed",
+    "bioinformatics",
+    "declarative",
+    "interpreted"
+  ],
+  "entry": "test.wdl",
+  "codeEntry": "code.wdl",
+  "testEntry": "test.wdl",
+  "versionCommand": [
+    "miniwdl",
+    "--version"
+  ],
+  "runCommand": [
+    "miniwdl",
+    "check",
+    "{source}"
+  ]
+}

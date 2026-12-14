@@ -1,0 +1,23 @@
+import stdlib.*;
+
+struct Probe {
+  count! int;
+}
+
+func safeDivides(divisor int, dividend int) bool {
+  return divisor != 0 and mod(dividend, divisor) == 0;
+}
+
+func probeSideEffect(probe &!Probe) bool {
+  set probe.count = probe.count + 1;
+  return true;
+}
+
+exported func main() {
+  probe = Probe(0);
+  div_ok = safeDivides(0, 10);
+  short_ok = true or probeSideEffect(&!probe);
+  vassert(not div_ok, "zero divisor must short-circuit to false");
+  vassert(short_ok and probe.count == 0, "right operand of true or must not run");
+  println("probe_count={probe.count}");
+}

@@ -1,0 +1,14 @@
+struct FixedVec<T, const N: U64> {
+  data: Array<T, N>,
+}
+
+export fun len<T, const N: U64>(vec: &FixedVec<T, N>): U64 = N
+
+export fun head<T, const N: U64>(vec: &FixedVec<T, N>): &T
+  requires N > 0u64
+= &vec.data[0u64]
+
+export fun main(io: Io): Unit {
+  val vec = FixedVec<I64, 3>([1i64, 2i64, 3i64])
+  io.println("len=${len(&vec)} head=${*head(&vec)}")
+}

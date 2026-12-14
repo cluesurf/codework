@@ -1,0 +1,29 @@
+@main
+#errors
+#strconv
+
+fn parse_port(raw string) int {
+    val := strconv.parse_int(raw) >>> (err) {
+        >> errors.new("invalid port")
+    }
+    << val
+}
+
+fn sum_ports(first string, second string) int {
+    left := parse_port(first) >>>
+    right := parse_port(second) >>>
+    << left + right
+}
+
+fn main() int {
+    total := sum_ports("8000", "80") >>> (err) {
+        println(err.msg())
+        << 1
+    }
+    fallback := sum_ports("bad", "80") >>> (err) {
+        println("sum=${total} failed=${err.msg()}")
+        << 0
+    }
+    println("${fallback}")
+    << 0
+}

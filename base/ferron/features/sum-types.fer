@@ -1,0 +1,18 @@
+use std.env.Env
+use std.math
+
+type Shape =
+  | Circle(radius: f64)
+  | Rectangle(width: f64, height: f64)
+
+fn area(shape: Shape) -> f64 {
+  return match shape {
+    Circle(radius) => math.PI * radius * radius
+    Rectangle(width, height) => width * height
+  }
+}
+
+fn main(env: Env) -> Unit {
+  env.console.print("{area(Circle(2.0)):.5f}")         // 12.56637
+  env.console.print("{area(Rectangle(3.0, 4.0)):.1f}") // 12.0
+}

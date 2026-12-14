@@ -1,0 +1,9 @@
+export fun appendValue(list: &mut Vec<I64>, value: I64): Unit {
+  list.push(value)
+}
+
+export fun main(io: Io): Unit {
+  var nums: Vec<I64> = [1i64, 2i64]
+  appendValue(&mut nums, 9i64)
+  io.println("${nums[0u64]} ${nums[1u64]} ${nums[2u64]}")
+}

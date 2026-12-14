@@ -1,0 +1,9 @@
+lineTotal(unitPrice: int, quantity: int) -> int = unitPrice * quantity
+  test {
+    lineTotal(15, 3) -> 45,
+  }
+
+main() -> int {
+  // Calling `lineTotal("15", 3)` fails static type checking before execution.
+  lineTotal(15, 3)
+}

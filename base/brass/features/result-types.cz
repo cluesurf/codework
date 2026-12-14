@@ -1,0 +1,20 @@
+fun parse_port(text: string) -> int64! {
+    match text.parse_int64() {
+        Ok { value } => {
+            if value < 1 || value > 65535 {
+                return error("out of range")
+            }
+            return value
+        },
+        Err { error } => return error("invalid port"),
+    }
+}
+
+fun main() {
+    for sample in ["8080", "0", "abc"] {
+        match parse_port(sample) {
+            Ok { value } => println("Ok({value})"),
+            Err { error } => println("Err({error})"),
+        }
+    }
+}

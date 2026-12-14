@@ -1,0 +1,13 @@
+// Ferron's compiler is self-hosted in Ferron; verify stage-2 == stage-3 fixpoint.
+use std.env.Env
+use std.fs.Path
+use std.io.IoError
+
+fn main(env: Env) -> Result[Unit, IoError] {
+  // Stage-1 builds stage-2 from compiler sources; stage-2 builds stage-3.
+  let stage2 = env.fs.read_bytes(Path.from("build/stage2/ferron"))?
+  let stage3 = env.fs.read_bytes(Path.from("build/stage3/ferron"))?
+  let fixpoint = stage2 == stage3
+  env.console.print("bootstrap fixpoint match: {fixpoint}")
+  return Ok(Unit)
+}

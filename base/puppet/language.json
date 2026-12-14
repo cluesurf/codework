@@ -1,0 +1,25 @@
+{
+  "slug": "puppet",
+  "name": "Puppet",
+  "category": "dsl",
+  "domainPack": "pack-infra-config",
+  "tags": [
+    "declarative",
+    "infrastructure_as_code",
+    "configuration",
+    "interpreted"
+  ],
+  "entry": "test.pp",
+  "codeEntry": "code.pp",
+  "testEntry": "test.pp",
+  "versionCommand": [
+    "puppet",
+    "--version"
+  ],
+  "runCommand": [
+    "puppet",
+    "apply",
+    "--noop",
+    "{source}"
+  ]
+}

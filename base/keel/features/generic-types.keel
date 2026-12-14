@@ -1,0 +1,15 @@
+module generic_types
+
+fn first_or_default[T](items: List[T], fallback: T) -> T {
+    if items.is_empty() {
+        fallback
+    } else {
+        items[0]
+    }
+}
+
+test "parameterizes functions over element type T" {
+    assert_eq(first_or_default([10, 20], 0), 10)
+    let empty: List[String] = List.new()
+    assert_eq(first_or_default(empty, "none"), "none")
+}

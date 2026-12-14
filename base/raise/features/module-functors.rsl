@@ -1,0 +1,20 @@
+scheme STEP =
+  class
+    value delta : Int
+  end
+
+scheme MAKE_COUNTER(S : STEP) =
+  class
+    value
+      increment : Int -> Int
+      increment(n) is n + S.delta
+  end
+
+scheme FUNCTOR_DEMO =
+  class
+    object StepFive : class value delta : Int = 5 end
+    object CounterByFive : MAKE_COUNTER(StepFive)
+
+    test_case
+      [step_five] CounterByFive.increment(10) = 15
+  end

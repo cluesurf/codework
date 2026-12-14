@@ -1,0 +1,12 @@
+scheme LINE_COMMENTS =
+  class
+    value
+      -- Return twice the integer input.
+      double_value : Int -> Int
+      double_value(n) is
+        2 * n -- multiply n by 2
+
+    test_case
+      [positive] double_value(6) = 12,
+      [negative] double_value(-3) = -6
+  end

@@ -1,0 +1,8 @@
+fun main() {
+    const small: int8 = 127
+    const port: uint16 = 65535
+    const counter: int64 = 1000000000000
+
+    // Guaranteed cross-platform widths: int8 = 1 byte, uint16 = 2 bytes, int64 = 8 bytes.
+    println("int8(1B)={small} uint16(2B)={port} int64(8B)={counter}")
+}

@@ -1,0 +1,14 @@
+let probeCount: int = 0
+
+export function safeDivides(divisor: int, dividend: int): bool {
+  return divisor !== 0 && dividend % divisor === 0
+}
+
+function probeSideEffect(): bool {
+  probeCount += 1
+  return true
+}
+
+const dividesZero = safeDivides(0, 10)
+const skipped = true || probeSideEffect()
+console.log(dividesZero, skipped, probeCount)

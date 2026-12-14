@@ -1,0 +1,27 @@
+import stdlib.*;
+
+sealed interface TrafficLight {}
+
+struct Red {}
+impl TrafficLight for Red;
+
+struct Yellow {}
+impl TrafficLight for Yellow;
+
+struct Green {}
+impl TrafficLight for Green;
+
+func nextLight(light &TrafficLight) ^TrafficLight {
+  if (light is Red) { return Green(); }
+  if (light is Green) { return Yellow(); }
+  return Red();
+}
+
+exported func main() {
+  start = Red();
+  second = nextLight(&start);
+  third = nextLight(&second);
+  fourth = nextLight(&third);
+  vassert(second is Green and third is Yellow and fourth is Red, "light cycle mismatch");
+  println("Red -> Green -> Yellow -> Red");
+}

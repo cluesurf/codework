@@ -1,0 +1,11 @@
+fun sum_pair(a: int64, b: int64) -> int64 {
+    const left = a + 1
+    const right = b + 1
+    return left + right
+}
+
+fun main() {
+    const first = sum_pair(3, 4)
+    const second = sum_pair(0, 0)
+    println("{first} {second}")
+}

@@ -1,0 +1,18 @@
+scheme NOMINAL_COMPATIBILITY =
+  class
+    type
+      Account == account(account_id : Int),
+      Customer == customer(customer_id : Int)
+
+    value
+      close_account : Account -> Text
+      close_account(acc) is
+        case acc of
+          account(1) -> "closed-1",
+          account(_) -> "closed"
+        end
+      -- Calling close_account(customer(1)) is rejected at type-check time.
+
+    test_case
+      [valid_account] close_account(account(1)) = "closed-1"
+  end

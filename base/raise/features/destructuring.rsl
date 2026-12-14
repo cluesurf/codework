@@ -1,0 +1,19 @@
+scheme DESTRUCTURING =
+  class
+    type
+      Point == point(px : Int, py : Int)
+
+    value
+      unpack_demo : Point >< (Text >< Int) -> Int >< Int >< Text >< Int
+      unpack_demo(p, entry) is
+        let
+          point(x, y) = p,
+          (name, score) = entry
+        in
+          (x, y, name, score)
+        end
+
+    test_case
+      [unpack_both]
+        unpack_demo(point(3, 4), ("Ada", 42)) = (3, 4, "Ada", 42)
+  end

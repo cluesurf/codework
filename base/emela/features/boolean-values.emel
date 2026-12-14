@@ -1,0 +1,14 @@
+fn evaluate_flags() -> (Bool, Bool) {
+  is_ready = True
+  has_error = False
+  # Integers like 1 cannot be used where Bool is required.
+  can_proceed = is_ready && !has_error
+  should_abort = !is_ready || has_error
+  (can_proceed, should_abort)
+}
+
+@test
+fn strict_boolean_logic() {
+  assert evaluate_flags() == (True, False)
+  assert (False || (3 > 5)) == False
+}

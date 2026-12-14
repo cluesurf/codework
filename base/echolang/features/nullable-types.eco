@@ -1,0 +1,19 @@
+function find_nick(int32 $id) : string?
+{
+    if ($id == 1) {
+        return "ada";
+    }
+    return null;
+}
+
+function nick_length(int32 $id) : int64
+{
+    // Direct `$nick->len()` on `string?` is rejected without narrowing.
+    string $nick = guard find_nick($id) else {
+        return 0;
+    };
+    return $nick->len();
+}
+
+echo nick_length(1);
+echo nick_length(9);

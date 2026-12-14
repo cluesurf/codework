@@ -1,0 +1,7 @@
+function positive_ratio(int $numerator, int $denominator): int {
+  assert!($denominator > 0);
+  return ($numerator / $denominator) as int;
+}
+
+assert!(positive_ratio(10, 2) == 5);
+// positive_ratio(10, 0) fails the assertion at runtime.

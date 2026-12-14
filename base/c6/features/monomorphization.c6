@@ -1,0 +1,16 @@
+#include <stdint.h>
+#include <stdio.h>
+
+T add_pair@T(T left, T right)
+{
+    return left + right;
+}
+
+int main(void)
+{
+    int32_t sum_i32 = add_pair@int32_t(4, 7);
+    double sum_f64 = add_pair@double(1.5, 3.0);
+    printf("%d (size %zu) %.1f (size %zu)\n",
+        sum_i32, sizeof(sum_i32), sum_f64, sizeof(sum_f64));
+    return 0;
+}

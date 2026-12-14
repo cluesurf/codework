@@ -1,0 +1,18 @@
+@bounded_stack
+fn filter_sample(sample: u8) -> u8 !{} {
+    var scratch: [u8; 32] = [0; 32];
+    scratch[0] = sample;
+    return scratch[0];
+}
+
+@bounded_stack
+pub fn sensor_step(input: u8) -> u8 !{} {
+    var frame: [u8; 64] = [0; 64];
+    frame[0] = filter_sample(input);
+    // Static analyzer proves finite call-chain stack >= 96 bytes and rejects recursion.
+    return frame[0];
+}
+
+fn main() !{ IO } {
+    println(f"{sensor_step(42)}");
+}

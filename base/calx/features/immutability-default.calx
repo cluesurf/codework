@@ -1,0 +1,11 @@
+fn main() {
+    let base = 10
+    let next = base + 5
+    // Reassigning `base = 20` fails compilation because `let` is immutable.
+
+    var count = 0
+    count += 1
+    count += 1
+
+    println("base={base} next={next} count={count}")
+}

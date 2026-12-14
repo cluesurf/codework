@@ -1,0 +1,11 @@
+-- Transpile with `rsltc -cpp GREET.rsl` (emits GREET.h and GREET.cc)
+-- or `rsltc -m GREET.rsl` (emits GREET.sml) and run on the target runtime.
+scheme GREET =
+  class
+    value
+      greet : Text -> Text
+      greet(name) is "Hello, " ^ name ^ "!"
+
+    test_case
+      [transpiled_greet] greet("Ada") = "Hello, Ada!"
+  end

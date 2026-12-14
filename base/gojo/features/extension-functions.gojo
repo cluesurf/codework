@@ -1,0 +1,15 @@
+// extend attaches methods to existing types without subclassing.
+extend str {
+    fn words(self) -> Vec[String] {
+        var out = Vec[String].new()
+        for part in self.splitWhitespace() {
+            out.push(part.toString())
+        }
+        return out
+    }
+}
+
+fn main() {
+    let list = "alpha beta gamma".words()
+    println(list.len())
+}

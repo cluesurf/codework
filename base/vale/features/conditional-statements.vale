@@ -1,0 +1,21 @@
+import stdlib.*;
+import stdlib.collections.list.*;
+
+func recordSign(n int, log &!List<str>) {
+  if (n > 0) {
+    log.add("pos");
+  } else if (n == 0) {
+    log.add("zero");
+  } else {
+    log.add("neg");
+  }
+}
+
+exported func main() {
+  log = List<str>();
+  recordSign(4, &!log);
+  recordSign(0, &!log);
+  recordSign(-9, &!log);
+  vassert(log.get(0) == "pos" and log.get(1) == "zero" and log.get(2) == "neg", "sign log mismatch");
+  println(log.get(0) + "," + log.get(1) + "," + log.get(2));
+}

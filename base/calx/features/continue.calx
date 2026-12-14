@@ -1,0 +1,16 @@
+fn sum_positive(items: &List<i32>) -> i32 {
+    var total = 0
+    for value in items {
+        if value < 0 {
+            continue
+        }
+        total += value
+    }
+    return total
+}
+
+fn main() {
+    let sample: List<i32> = [3, -1, 4, -2, 5]
+    let negatives: List<i32> = [-5, -1]
+    println("{sum_positive(&sample)} {sum_positive(&negatives)}")
+}

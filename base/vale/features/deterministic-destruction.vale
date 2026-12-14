@@ -1,0 +1,23 @@
+import stdlib.*;
+import stdlib.collections.list.*;
+
+struct ScopeGuard {
+  name str;
+  log &!List<str>;
+}
+
+func drop(self ScopeGuard) {
+  self.log.add("drop:" + self.name);
+}
+
+exported func main() {
+  log = List<str>();
+  {
+    outer = ScopeGuard("outer", &!log);
+    {
+      inner = ScopeGuard("inner", &!log);
+    }
+  }
+  vassert(log.get(0) == "drop:inner" and log.get(1) == "drop:outer", "LIFO drop order mismatch");
+  println(log.get(0) + ", " + log.get(1));
+}

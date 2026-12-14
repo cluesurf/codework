@@ -1,0 +1,16 @@
+scheme SEQUENCE_PATTERNS =
+  class
+    value
+      ends_sum : Int* -> Int
+      ends_sum(xs) is
+        case xs of
+          <. .> -> 0,
+          <. only .> -> only,
+          <. first .> ^ rest -> first + rest(len rest)
+        end
+
+    test_case
+      [many_items] ends_sum(<. 10, 20, 30, 5 .>) = 15,
+      [single_item] ends_sum(<. 9 .>) = 9,
+      [empty_list] ends_sum(<. .>) = 0
+  end

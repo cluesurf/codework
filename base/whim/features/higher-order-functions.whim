@@ -1,0 +1,6 @@
+function apply_twice(fn(int): int $transform, int $value): int {
+  return $transform($transform($value));
+}
+
+assert!(apply_twice(fn(int $x): int => $x + 3, 4) == 10);
+assert!(apply_twice(fn(int $x): int => $x * 2, 3) == 12);

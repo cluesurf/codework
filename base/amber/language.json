@@ -1,0 +1,28 @@
+{
+  "slug": "amber",
+  "name": "Amber",
+  "category": "standard",
+  "tags": [
+    "scripting",
+    "transpiler",
+    "static_typing",
+    "standard_library"
+  ],
+  "entry": "test.ab",
+  "codeEntry": "code.ab",
+  "testEntry": "test.ab",
+  "versionCommand": [
+    "amber",
+    "--version"
+  ],
+  "buildCommand": [
+    "amber",
+    "build",
+    "{source}",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "bash",
+    "{artifact}"
+  ]
+}

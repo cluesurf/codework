@@ -1,0 +1,18 @@
+@main
+
+fn pulse_register(status_register *raw u32) (u32, u32) {
+    unsafe {
+        volatile_write(status_register, u32(0x1))
+        volatile_write(status_register, u32(0x2))
+        first := volatile_read(status_register)
+        second := volatile_read(status_register)
+        << (first, second)
+    }
+}
+
+fn main() int {
+    $slot := u32(0)
+    a, b := pulse_register(($&slot) as *raw u32)
+    println("${a} ${b}")
+    << 0
+}

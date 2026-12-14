@@ -1,0 +1,9 @@
+pub fn square_sum(a: i64, b: i64) -> i64 !{} {
+    // Empty effect set !{} rejects console I/O and global mutation at compile time:
+    // println("disallowed");
+    return a * a + b * b;
+}
+
+fn main() !{ IO } {
+    println(f"{square_sum(3, 4)}");
+}

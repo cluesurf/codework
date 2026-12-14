@@ -1,0 +1,8 @@
+totalChars(words: [Utf8String]) -> int {
+  lengths = for word in words {
+    word.len
+  };
+  lengths >< (+)
+}
+
+main() -> (int, int) = (totalChars(["ant", "bear", "cat"]), totalChars([]));

@@ -1,0 +1,8 @@
+function line_total(int32 $unit_price, int32 $quantity) : int32
+{
+    return $unit_price * $quantity;
+}
+
+int32 $total = line_total(15, 3);
+// Calling `line_total("15", 3)` fails static type checking at compile time.
+echo $total;

@@ -1,0 +1,9 @@
+uint8 $mask_a = 0b1100;
+uint8 $mask_b = 0b1010;
+
+uint8 $and_bits = $mask_a & $mask_b;
+uint8 $or_bits = $mask_a | $mask_b;
+uint8 $xor_bits = $mask_a ^ $mask_b;
+uint8 $not_a = (~$mask_a) & 0b1111;
+
+echo "and={$and_bits} or={$or_bits} xor={$xor_bits} not={$not_a}";

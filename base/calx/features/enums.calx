@@ -1,0 +1,28 @@
+enum TrafficLight {
+    Red,
+    Yellow,
+    Green,
+}
+
+fn next_light(light: TrafficLight) -> TrafficLight {
+    return match light {
+        TrafficLight.Red => TrafficLight.Green,
+        TrafficLight.Green => TrafficLight.Yellow,
+        TrafficLight.Yellow => TrafficLight.Red,
+    }
+}
+
+fn light_name(light: TrafficLight) -> String {
+    return match light {
+        TrafficLight.Red => "Red",
+        TrafficLight.Yellow => "Yellow",
+        TrafficLight.Green => "Green",
+    }
+}
+
+fn main() {
+    let first = next_light(TrafficLight.Red)
+    let second = next_light(first)
+    let third = next_light(second)
+    println("{light_name(first)} {light_name(second)} {light_name(third)}")
+}

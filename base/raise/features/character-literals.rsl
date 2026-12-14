@@ -1,0 +1,18 @@
+scheme CHARACTER_LITERALS =
+  class
+    value
+      letter : Char = 'A',
+      omega : Char = 'Ω',
+
+      code_point : Char -> Nat
+      code_point(ch) is
+        case ch of
+          'A' -> 65,
+          'Ω' -> 937,
+          _ -> 0
+        end
+
+    test_case
+      [ascii_letter] code_point(letter) = 65,
+      [greek_omega] code_point(omega) = 937
+  end

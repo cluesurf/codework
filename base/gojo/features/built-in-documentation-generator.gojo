@@ -1,0 +1,9 @@
+// Generate API documentation with: gojo doc
+/// Computes the total price after adding tax at `rate`.
+pub fn addTax(price: f64, rate: f64) -> f64 {
+    return price * (1.0 + rate)
+}
+
+fn main() {
+    println(addTax(100.0, 0.08))
+}

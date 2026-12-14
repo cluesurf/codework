@@ -1,0 +1,12 @@
+module move_semantics
+
+fn consume(text: Own[String]) -> Int {
+    text.get().len()
+}
+
+test "moves heap buffer ownership once and rejects post-move reads" {
+    let owned_text = Own.new("hello")
+    let length = consume(owned_text)
+    // owned_text.get() // compile error: use of moved value
+    assert_eq(length, 5)
+}

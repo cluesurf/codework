@@ -1,0 +1,13 @@
+type Book = {
+    title: string
+    pages: int64
+}
+
+fun format_book(book: Book) -> string {
+    return "{book.title} ({book.pages} pages)"
+}
+
+fun main() {
+    const sicp = Book { title: "SICP", pages: 657 }
+    println(format_book(sicp))
+}

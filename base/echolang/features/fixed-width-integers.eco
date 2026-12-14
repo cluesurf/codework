@@ -1,0 +1,11 @@
+int8 $small = 127;
+uint16 $port = 65535;
+int64 $counter = 1000000000000;
+
+usize $small_bytes = mem::size<int8>();
+usize $port_bytes = mem::size<uint16>();
+usize $counter_bytes = mem::size<int64>();
+
+echo "int8={$small} ({$small_bytes}B)";
+echo "uint16={$port} ({$port_bytes}B)";
+echo "int64={$counter} ({$counter_bytes}B)";

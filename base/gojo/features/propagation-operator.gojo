@@ -1,0 +1,23 @@
+// try unwraps success values inline and returns the first error immediately.
+use std/strconv
+
+enum PortError {
+    InvalidPort
+}
+
+fn parsePort(raw: str) -> u16 ! PortError {
+    let n = strconv.parseInt(raw) catch _ { return PortError.InvalidPort }
+    if n < 1 || n > 65535 {
+        return PortError.InvalidPort
+    }
+    return u16(n)
+}
+
+fn sumPorts(first: str, second: str) -> u16 ! PortError {
+    return (try parsePort(first)) + (try parsePort(second))
+}
+
+fn main() {
+    let total = sumPorts("8000", "80") catch _ { 0 }
+    println(total)
+}

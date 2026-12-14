@@ -1,0 +1,26 @@
+{
+  "slug": "clu",
+  "name": "CLU",
+  "category": "standard",
+  "tags": [
+    "object_oriented",
+    "garbage_collected",
+    "transpiler",
+    "c"
+  ],
+  "entry": "test.clu",
+  "codeEntry": "code.clu",
+  "testEntry": "test.clu",
+  "versionCommand": [
+    "pclu",
+    "-version"
+  ],
+  "buildCommand": [
+    "pclu",
+    "-compile",
+    "{source}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

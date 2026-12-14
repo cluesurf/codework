@@ -1,0 +1,17 @@
+module inout_exclusive_parameters
+
+fn deposit(inout account_balance: Int, amount: Int) {
+    account_balance += amount
+}
+
+fn transfer(inout source: Int, inout target: Int, amount: Int) {
+    source -= amount
+    target += amount
+}
+
+test "enforces exclusive inout parameter access" {
+    let mut balance = 100
+    deposit(inout balance, 40)
+    assert_eq(balance, 140)
+    // transfer(inout balance, inout balance, 10) // compile error: aliased inout binding
+}

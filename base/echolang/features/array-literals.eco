@@ -1,0 +1,8 @@
+function inspect_primes() : (int64, int32, int32)
+{
+    array<int32> $primes = [2, 3, 5, 7, 11];
+    return ($primes->len(), $primes[0], $primes[$primes->len() - 1]);
+}
+
+(int64, int32, int32) $summary = inspect_primes();
+echo "({$summary->0}, {$summary->1}, {$summary->2})";

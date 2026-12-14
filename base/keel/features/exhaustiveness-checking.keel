@@ -1,0 +1,21 @@
+module exhaustiveness_checking
+
+enum TrafficLight {
+    Red
+    Yellow
+    Green
+}
+
+fn next_light(light: TrafficLight) -> TrafficLight {
+    // Omitting any variant without a wildcard is rejected at compile time.
+    match light {
+        TrafficLight.Red => TrafficLight.Green
+        TrafficLight.Green => TrafficLight.Yellow
+        TrafficLight.Yellow => TrafficLight.Red
+    }
+}
+
+test "proves all enum variants are handled exhaustively" {
+    assert(next_light(TrafficLight.Red) == TrafficLight.Green)
+    assert(next_light(TrafficLight.Yellow) == TrafficLight.Red)
+}

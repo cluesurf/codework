@@ -1,0 +1,14 @@
+// sink transfers ownership without copying and blocks post-move reads.
+fn consume(sink text: String) -> int {
+    return text.len()
+}
+
+fn main() {
+    let ownedText = "hello".toString()
+    let length = consume(ownedText)
+
+    // Compile error: `ownedText` was moved into `consume`.
+    // println(ownedText)
+
+    println(length)
+}

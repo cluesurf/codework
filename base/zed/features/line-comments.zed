@@ -1,0 +1,6 @@
+// Multiplies an integer input by two.
+doubleValue(n: int) -> int {
+  n * 2  // Double the input directly without mutation.
+}
+
+main() -> (int, int) = (doubleValue(6), doubleValue(-3));

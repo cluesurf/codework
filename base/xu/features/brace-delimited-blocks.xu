@@ -1,0 +1,19 @@
+@main
+
+fn clamp(value int, low int, high int) int {
+    if value < low {
+        << low
+    }
+    if value > high {
+        << high
+    }
+    << value
+}
+
+fn main() int {
+    a := clamp(15, 0, 10)
+    b := clamp(-3, 0, 10)
+    c := clamp(7, 0, 10)
+    println("${a} ${b} ${c}")
+    << 0
+}

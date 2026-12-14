@@ -1,0 +1,26 @@
+module deterministic_destruction
+
+struct ScopeGuard {
+    name: String
+    log: Shared[Mutex[Vec[String]]]
+}
+
+impl ScopeGuard {
+    fn drop(mut self) {
+        let guard = self.log.lock()
+        guard.push("drop:" + self.name)
+    }
+}
+
+test "drops guards in reverse initialization order at scope exit" {
+    let log = Shared.new(Mutex.new(Vec.new()))
+    {
+        let _outer = ScopeGuard { name: "outer", log: log }
+        {
+            let _inner = ScopeGuard { name: "inner", log: log }
+        }
+    }
+    let entries = log.lock()
+    assert_eq(entries[0], "drop:inner")
+    assert_eq(entries[1], "drop:outer")
+}

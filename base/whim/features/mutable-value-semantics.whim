@@ -1,0 +1,16 @@
+// Whim collections (vec, dict) have copy-on-write value semantics:
+// mutating a copy never aliases or mutates the original value.
+function swap_and_scale(vec<int> $pair, int $factor): vec<int> {
+  $updated = $pair;
+  $left = $updated[0];
+  $right = $updated[1];
+  $updated[0] = $right * $factor;
+  $updated[1] = $left * $factor;
+  return $updated;
+}
+
+$original = vec[2, 5];
+$scaled = swap_and_scale($original, 10);
+
+assert!($scaled == vec[50, 20]);
+assert!($original == vec[2, 5]);

@@ -1,0 +1,12 @@
+// CleverLang dispatches data-parallel par(gpu) loops onto Metal/CUDA/WGSL compute grids.
+export fun scaleArray(data: &mut Array<I32, 8>, factor: I32): Unit {
+  par(gpu, blocks = 2u64, threads = 4u64) for (globalId in 0u64 until 8u64) {
+    data[globalId] = data[globalId] * factor
+  }
+}
+
+export fun main(io: Io): Unit {
+  var values: Array<I32, 8> = [1i32, 2i32, 3i32, 4i32, 5i32, 6i32, 7i32, 8i32]
+  scaleArray(&mut values, 3i32)
+  io.println("${values[0u64]} ${values[7u64]}")
+}

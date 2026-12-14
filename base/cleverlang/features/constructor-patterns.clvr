@@ -1,0 +1,16 @@
+enum Shape {
+  Circle(r: F64),
+  Rect(w: F64, h: F64),
+}
+
+export fun area(shape: &Shape): F64 =
+  when (shape) {
+    is Shape.Circle(r) -> 3.141592653589793 * (*r) * (*r)
+    is Shape.Rect(w, h) -> (*w) * (*h)
+  }
+
+export fun main(io: Io): Unit {
+  val rect = Shape.Rect(3.0, 4.0)
+  val circle = Shape.Circle(2.0)
+  io.println("${area(&rect)} ${area(&circle)}")
+}

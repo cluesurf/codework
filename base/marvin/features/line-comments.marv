@@ -1,0 +1,10 @@
+// Doubles an integer by multiplying it by two.
+fn double_value(n: i64) -> i64 {
+    return n * 2 // multiply input by 2
+}
+
+fn main() {
+    assert double_value(6) == 12
+    assert double_value(-3) == -6
+    print(double_value(6), double_value(-3))
+}

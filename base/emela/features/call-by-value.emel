@@ -1,0 +1,13 @@
+fn add_ten_locally(amount: Int) -> Int {
+  local_amount = amount + 10
+  local_amount
+}
+
+@test
+fn caller_value_unchanged() {
+  price = 50
+  updated = add_ten_locally(price)
+  assert updated == 60
+  assert price == 50
+  assert add_ten_locally(0) == 10
+}

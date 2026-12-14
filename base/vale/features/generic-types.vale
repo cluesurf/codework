@@ -1,0 +1,21 @@
+import stdlib.*;
+import stdlib.collections.list.*;
+
+func firstOrDefault<T>(items &List<T>, fallback T) T {
+  if (items.len() == 0) {
+    return fallback;
+  }
+  return items.get(0);
+}
+
+exported func main() {
+  nums = List<int>();
+  nums.add(10);
+  nums.add(20);
+  empty_words = List<str>();
+
+  first_num = firstOrDefault<int>(&nums, 0);
+  first_word = firstOrDefault<str>(&empty_words, "none");
+  vassert(first_num == 10 and first_word == "none", "generic lookup mismatch");
+  println("{first_num} {first_word}");
+}

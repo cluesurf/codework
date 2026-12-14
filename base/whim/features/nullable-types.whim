@@ -1,0 +1,17 @@
+function find_nick(int $id): null|string {
+  if ($id == 1) {
+    return 'ada';
+  }
+  return null;
+}
+
+function nick_length(int $id): int {
+  $nick = find_nick($id);
+  if ($nick is string) {
+    return length!($nick);
+  }
+  return 0;
+}
+
+assert!(nick_length(1) == 3);
+assert!(nick_length(9) == 0);

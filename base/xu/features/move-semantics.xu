@@ -1,0 +1,13 @@
+@main
+
+fn consume(text string) int {
+    << text.len
+}
+
+fn main() int {
+    owned_text := "hello"
+    size := consume(owned_text)
+    // Reading `owned_text` after move is rejected statically by Xu ownership analysis.
+    println("length=${size}")
+    << 0
+}

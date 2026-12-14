@@ -1,0 +1,14 @@
+import stdlib.*;
+
+exported func main() {
+  is_ready = true;
+  has_error = false;
+
+  can_proceed = is_ready and not has_error;
+  has_problem = (not is_ready) or has_error;
+  compare_or = false or (3 > 5);
+
+  // Vale requires an explicit bool in conditions; `if (1) { println("yes"); }` is a type error.
+  vassert(can_proceed and not has_problem and not compare_or, "boolean logic mismatch");
+  println("{can_proceed} {has_problem} {compare_or}");
+}

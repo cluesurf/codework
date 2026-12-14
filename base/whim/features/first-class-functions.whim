@@ -1,0 +1,12 @@
+function apply_all(vec<fn(int): int> $ops, int $value): int {
+  $current = $value;
+  foreach ($ops as $op) {
+    $current = $op($current);
+  }
+  return $current;
+}
+
+$add_one = fn(int $x): int => $x + 1;
+$square = fn(int $x): int => $x * $x;
+
+assert!(apply_all(vec[$add_one, $square], 3) == 16);

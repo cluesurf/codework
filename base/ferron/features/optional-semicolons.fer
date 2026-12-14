@@ -1,0 +1,13 @@
+use std.env.Env
+
+// Statements end automatically at newlines without trailing semicolons.
+fn sum_pair(a: Int, b: Int) -> Int {
+  let left = a + 1
+  let right = b + 1
+  return left + right
+}
+
+fn main(env: Env) -> Unit {
+  env.console.print("{sum_pair(3, 4)}")  // 9
+  env.console.print("{sum_pair(0, 0)}")  // 2
+}

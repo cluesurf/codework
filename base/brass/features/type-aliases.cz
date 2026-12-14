@@ -1,0 +1,13 @@
+import std.math.{ abs }
+
+type Point2D = [float64, float64]
+
+fun manhattan(p: Point2D) -> float64 {
+    return abs(p[0]) + abs(p[1])
+}
+
+fun main() {
+    const raw: [float64, float64] = [3.0, 4.0]
+    const dist = manhattan(raw)
+    println("{dist}")
+}

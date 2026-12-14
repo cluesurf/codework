@@ -1,0 +1,12 @@
+// IEEE-754 f64 arithmetic supports standard precision plus Infinity and NaN.
+fn circleArea(radius: f64) -> f64 {
+    return 3.141592653589793 * radius * radius
+}
+
+fn main() {
+    let area = circleArea(2.5)
+    let posInf = 1.0 / 0.0
+    let nanVal = 0.0 / 0.0
+    let isNan = nanVal != nanVal
+    println(area, posInf, isNan)
+}

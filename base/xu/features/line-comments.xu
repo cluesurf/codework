@@ -1,0 +1,13 @@
+@main
+
+// Returns twice the supplied integer.
+fn double_value(number int) int {
+    << number * 2 // multiply input by 2
+}
+
+fn main() int {
+    first := double_value(6)
+    second := double_value(-3)
+    println("${first} ${second}")
+    << 0
+}

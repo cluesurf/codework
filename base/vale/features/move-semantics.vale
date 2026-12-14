@@ -1,0 +1,19 @@
+import stdlib.*;
+
+struct OwnedText {
+  value str;
+}
+
+func consume(text OwnedText) int {
+  size = text.value.len();
+  destruct text;
+  return size;
+}
+
+exported func main() {
+  owned = OwnedText("hello");
+  size = consume(owned);
+  // Using `owned` after moving it into consume() is rejected statically.
+  vassert(size == 5, "expected length 5");
+  println(size);
+}

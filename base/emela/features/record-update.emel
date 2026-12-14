@@ -1,0 +1,14 @@
+#[derive(Eq)]
+type Profile(name: String, role: String, active: Bool)
+
+fn promote(original: Profile) -> Profile {
+  Profile(..original, role: "admin")
+}
+
+@test
+fn record_update_keeps_original() {
+  original = Profile(name: "Ada", role: "member", active: True)
+  promoted = promote(original)
+  assert promoted == Profile(name: "Ada", role: "admin", active: True)
+  assert original.role == "member"
+}

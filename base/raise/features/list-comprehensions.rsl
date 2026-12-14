@@ -1,0 +1,10 @@
+scheme LIST_COMPREHENSIONS =
+  class
+    value
+      even_squares : Unit -> Int*
+      even_squares() is
+        <. n * n | n in <. 1 .. 10 .> :- n \ 2 = 0 .>
+
+    test_case
+      [even_squares_ten] even_squares() = <. 4, 16, 36, 64, 100 .>
+  end

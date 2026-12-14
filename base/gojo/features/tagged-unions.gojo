@@ -1,0 +1,17 @@
+// Tagged unions store a discriminant tag alongside each variant's payload.
+enum Shape {
+    Circle(radius: f64)
+    Rect(width: f64, height: f64)
+}
+
+fn area(shape: Shape) -> f64 {
+    return match shape {
+        .Circle(r) => 3.141592653589793 * r * r
+        .Rect(w, h) => w * h
+    }
+}
+
+fn main() {
+    println(area(Shape.Circle(2.0)))
+    println(area(Shape.Rect(3.0, 4.0)))
+}

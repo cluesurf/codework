@@ -1,0 +1,10 @@
+addOne(x: int) -> int = x + 1;
+
+square(x: int) -> int = x * x;
+
+applyAll(fns: [int -> int], start: int) -> int = fns.foldl(start, (acc, f) -> f(acc));
+
+main() -> int {
+  ops: [int -> int] = [addOne, square];
+  applyAll(ops, 3)
+}

@@ -1,0 +1,7 @@
+fn main() {
+    count: i64 = 10
+    pointer: *i64 = &count
+    *pointer = 25
+    assert count == 25
+    print(count)
+}

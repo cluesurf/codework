@@ -1,0 +1,15 @@
+-- Build a standalone native executable via rsltc's C++ translator:
+--   rsltc -cpp HELLO.rsl
+--   g++ -O2 HELLO.cc main.cc -o hello
+--   ./hello
+scheme HELLO =
+  class
+    value
+      greeting : Text = "Hello, Ada!",
+
+      main : Unit -> Text
+      main() is greeting
+
+    test_case
+      [hello_ada] main() = "Hello, Ada!"
+  end

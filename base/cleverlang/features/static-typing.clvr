@@ -1,0 +1,10 @@
+export fun lineTotal(unitPrice: I64, quantity: I64): I64 =
+  unitPrice * quantity
+
+law line_total_sample():
+  lineTotal(15i64, 3i64) == 45i64
+  proof by simp
+
+export fun main(io: Io): Unit {
+  io.println("${lineTotal(15i64, 3i64)}")
+}

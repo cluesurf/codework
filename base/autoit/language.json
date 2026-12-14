@@ -1,0 +1,24 @@
+{
+  "slug": "autoit",
+  "name": "AutoIt",
+  "category": "specialized",
+  "tags": [
+    "single_threaded",
+    "interpreted",
+    "reference_counted",
+    "windows",
+    "automation"
+  ],
+  "entry": "test.au3",
+  "codeEntry": "code.au3",
+  "testEntry": "test.au3",
+  "versionCommand": [
+    "AutoIt3.exe",
+    "/AutoIt3ExecuteLine",
+    "ConsoleWrite(@AutoItVersion)"
+  ],
+  "runCommand": [
+    "AutoIt3.exe",
+    "{source}"
+  ]
+}

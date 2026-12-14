@@ -1,0 +1,16 @@
+enum Shape
+{
+    case circle(float64 $radius);
+    case rect(float64 $width, float64 $height);
+}
+
+function area(Shape $shape) : float64
+{
+    return match ($shape) {
+        .circle($radius) => 3.141592653589793 * $radius * $radius,
+        .rect($width, $height) => $width * $height,
+    };
+}
+
+echo area(.circle(2.0));
+echo area(.rect(3.0, 4.0));

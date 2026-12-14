@@ -1,0 +1,13 @@
+import stdlib.*;
+
+func middle<A, B, C>(triple [A, B, C]) B {
+  [_, y, _] = triple;
+  return y;
+}
+
+exported func main() {
+  mid_num = middle<int, int, int>([1, 42, 9]);
+  mid_str = middle<str, str, str>(["a", "b", "c"]);
+  vassert(mid_num == 42 and mid_str == "b", "wildcard destructure mismatch");
+  println("{mid_num} {mid_str}");
+}

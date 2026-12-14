@@ -1,0 +1,29 @@
+{
+  "slug": "occam",
+  "name": "Occam",
+  "category": "standard",
+  "tags": [
+    "concurrent",
+    "process_calculus",
+    "systems",
+    "real_time",
+    "manual_memory",
+    "aot"
+  ],
+  "entry": "test.occ",
+  "codeEntry": "code.occ",
+  "testEntry": "test.occ",
+  "versionCommand": [
+    "kroc",
+    "--version"
+  ],
+  "buildCommand": [
+    "kroc",
+    "{source}",
+    "-o",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

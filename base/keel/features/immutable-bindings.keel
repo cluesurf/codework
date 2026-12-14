@@ -1,0 +1,9 @@
+module immutable_bindings
+
+test "rejects reassignment to immutable bindings" {
+    let port = 8080
+    let next_port = port + 1
+    // port = 9090 // compile error: cannot assign to immutable binding port
+    assert_eq(port, 8080)
+    assert_eq(next_port, 8081)
+}

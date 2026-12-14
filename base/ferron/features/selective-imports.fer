@@ -1,0 +1,8 @@
+use std.env.Env
+// Import only `min` and `max` from `pkg.stats`, keeping `abs` out of scope.
+use pkg.stats.{max, min}
+
+fn main(env: Env) -> Unit {
+  env.console.print("min={min(3, 7)}, max={max(3, 7)}")  // 3, 7
+  // Calling `abs(-3)` here is a compile-time error (not imported).
+}

@@ -1,0 +1,6 @@
+formatId(id: int | Utf8String) -> Utf8String = match id {
+  (n is int) -> "#${n}",
+  (s is Utf8String) -> "@${s}",
+};
+
+main() -> (Utf8String, Utf8String) = (formatId(42), formatId("ada"));

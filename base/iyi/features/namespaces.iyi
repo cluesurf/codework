@@ -1,0 +1,10 @@
+# csv.iyi declares `module csv` with `pub def format(items : Array(String)) : String`
+# tsv.iyi declares `module tsv` with `pub def format(items : Array(String)) : String`
+module main
+
+import csv
+import tsv
+
+row = ["a", "b"]
+puts csv::format(row)
+puts tsv::format(row)

@@ -1,0 +1,11 @@
+// Indexing checks array bounds at runtime unless proven safe by `gojo claims`.
+fn readAt(nums: []int, index: int) -> int {
+    return nums[index]
+}
+
+fn main() {
+    let nums = [10, 20, 30]
+    println(readAt(nums, 2))
+    // Out-of-bounds call traps at runtime instead of reading invalid memory:
+    // println(readAt(nums, 5))
+}

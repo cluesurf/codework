@@ -1,0 +1,14 @@
+// Map literals initialize typed key-value tables inline using ["key": value].
+fn lookupPort(name: str) -> ?int {
+    let ports: Map[String, int] = [
+        "http": 80,
+        "https": 443,
+        "ssh": 22,
+    ]
+    return ports.get(name)
+}
+
+fn main() {
+    println(lookupPort("https") ?? 0)
+    println(lookupPort("ssh") ?? 0)
+}

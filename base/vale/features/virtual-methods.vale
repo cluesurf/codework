@@ -1,0 +1,27 @@
+import stdlib.*;
+import stdlib.collections.list.*;
+
+interface Animal {
+  func sound(virtual self &Animal) str;
+}
+
+struct Dog {}
+impl Animal for Dog;
+func sound(self &Dog) str { return "woof"; }
+
+struct Cat {}
+impl Animal for Cat;
+func sound(self &Cat) str { return "meow"; }
+
+exported func main() {
+  animals = List<^Animal>();
+  animals.add(Dog());
+  animals.add(Cat());
+
+  sounds = List<str>();
+  foreach animal in animals {
+    sounds.add(animal.sound());
+  }
+  vassert(sounds.get(0) == "woof" and sounds.get(1) == "meow", "virtual dispatch mismatch");
+  println(sounds.get(0) + ", " + sounds.get(1));
+}

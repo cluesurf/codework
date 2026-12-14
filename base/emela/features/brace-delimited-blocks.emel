@@ -1,0 +1,16 @@
+fn clamp(value: Int, low: Int, high: Int) -> Int {
+  if value < low {
+    low
+  } else if value > high {
+    high
+  } else {
+    value
+  }
+}
+
+@test
+fn clamp_bounds() {
+  assert clamp(15, 0, 10) == 10
+  assert clamp(-3, 0, 10) == 0
+  assert clamp(7, 0, 10) == 7
+}

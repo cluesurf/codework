@@ -1,0 +1,8 @@
+function apply_twice(function<int32(int32)> $transform, int32 $value) : int32
+{
+    return $transform($transform($value));
+}
+
+int32 $added = apply_twice((int32 $x) => $x + 3, 4);
+int32 $doubled = apply_twice((int32 $x) => $x * 2, 3);
+echo "{$added} {$doubled}";

@@ -1,0 +1,17 @@
+cap Ask {
+    fn name() -> str;
+}
+
+pub fn greet() -> String !{ Ask } {
+    val target = do Ask.name();
+    return f"Hello, {target}!";
+}
+
+fn main() !{ IO } {
+    val message = handle {
+        greet()
+    } with {
+        Ask.name() => resume("Ada"),
+    };
+    println(message);
+}

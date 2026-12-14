@@ -1,0 +1,12 @@
+function http_label(int $code): string {
+  return match ($code) {
+    200 => 'ok',
+    404 => 'not_found',
+    500 => 'server_error',
+    $_ => 'other',
+  };
+}
+
+assert!(http_label(200) == 'ok');
+assert!(http_label(404) == 'not_found');
+assert!(http_label(418) == 'other');

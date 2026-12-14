@@ -1,0 +1,24 @@
+@main
+
+fn two_step_fiber(out chan string) {
+    out <- "step1"
+    out <- "step2"
+    out.close()
+}
+
+fn run_two_step_fiber() []string {
+    out := chan string{cap: 0}
+    $collected := []string{}
+    xu.scope {
+        xu two_step_fiber(out)
+        collected.push(<-out)
+        collected.push(<-out)
+    }
+    << collected
+}
+
+fn main() int {
+    steps := run_two_step_fiber()
+    println("${steps[0]} ${steps[1]}")
+    << 0
+}

@@ -1,0 +1,12 @@
+import stdlib.*;
+
+func inspectPrimes() [int, int, int] {
+  primes = [#](2, 3, 5, 7, 11);
+  return [primes.len(), primes[0], primes[primes.len() - 1]];
+}
+
+exported func main() {
+  [count, first, last] = inspectPrimes();
+  vassert(count == 5 and first == 2 and last == 11, "expected (5, 2, 11)");
+  println("({count}, {first}, {last})");
+}

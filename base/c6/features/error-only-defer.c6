@@ -1,0 +1,17 @@
+#include <stdbool.h>
+#include <stdlib.h>
+
+char *!error create_buffer(size_t size, bool fail_init)
+{
+    char *buffer = (char *)malloc(size);
+    if (!buffer) {
+        return err(1, "out of memory");
+    }
+    errdefer free(buffer);
+
+    if (fail_init) {
+        return err(2, "initialization failed");
+    }
+    buffer[0] = 'A';
+    return buffer;
+}

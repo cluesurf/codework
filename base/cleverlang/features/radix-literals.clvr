@@ -1,0 +1,10 @@
+export fun checkRadixEquality(): Bool {
+  val binary = 0b101010u64
+  val octal = 0o52u64
+  val hex = 0x2Au64
+  binary == 42u64 && octal == 42u64 && hex == 42u64
+}
+
+law radix_all_equal():
+  checkRadixEquality()
+  proof by simp

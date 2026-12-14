@@ -1,0 +1,19 @@
+#include <stdio.h>
+
+(int, int) block_scope_demo(void)
+{
+    int total = 10;
+    int inner_total = 0;
+    {
+        int total = 25;
+        inner_total = total;
+    }
+    return (inner_total, total);
+}
+
+int main(void)
+{
+    (int inner_total, int outer_total) = block_scope_demo();
+    printf("(%d, %d)\n", inner_total, outer_total);
+    return 0;
+}

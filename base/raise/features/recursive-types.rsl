@@ -1,0 +1,17 @@
+scheme RECURSIVE_TYPES =
+  class
+    type
+      IntList == empty | cons(head : Int, tail : IntList)
+
+    value
+      sum_list : IntList -> Int
+      sum_list(xs) is
+        case xs of
+          empty -> 0,
+          cons(h, t) -> h + sum_list(t)
+        end
+
+    test_case
+      [non_empty] sum_list(cons(1, cons(2, cons(3, empty)))) = 6,
+      [empty_sum] sum_list(empty) = 0
+  end

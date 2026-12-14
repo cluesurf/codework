@@ -1,0 +1,13 @@
+array<int32> $values = [10, 20, 30, 40];
+int32 $third = 0;
+int64 $distance = 0;
+
+unsafe {
+    ptr<int32> $base = &$values[0];
+    ptr<int32> $target = $base + 2;
+    ptr<int32> $end = $base + 3;
+    $third = *$target;
+    $distance = $end - $base;
+}
+
+echo "third={$third} distance={$distance}";

@@ -1,0 +1,10 @@
+type TrafficLight = #red | #yellow | #green;
+
+nextLight(light: TrafficLight) -> TrafficLight = match light {
+  #red -> #green,
+  #green -> #yellow,
+  #yellow -> #red,
+};
+
+main() -> (TrafficLight, TrafficLight, TrafficLight) =
+  (nextLight(#red), nextLight(#green), nextLight(#yellow));

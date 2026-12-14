@@ -1,0 +1,25 @@
+{
+  "slug": "cranelift-ir",
+  "name": "Cranelift IR",
+  "category": "standard",
+  "domainPack": "pack-assembly",
+  "tags": [
+    "assembly",
+    "ssa",
+    "jit",
+    "aot",
+    "manual_memory"
+  ],
+  "entry": "test.clif",
+  "codeEntry": "code.clif",
+  "testEntry": "test.clif",
+  "versionCommand": [
+    "clif-util",
+    "--version"
+  ],
+  "runCommand": [
+    "clif-util",
+    "interpret",
+    "{source}"
+  ]
+}

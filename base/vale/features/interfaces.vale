@@ -1,0 +1,23 @@
+import stdlib.*;
+
+interface Greeter {
+  func greet(virtual self &Greeter, name str) str;
+}
+
+struct FriendlyGreeter {}
+impl Greeter for FriendlyGreeter;
+
+func greet(self &FriendlyGreeter, name str) str {
+  return "Hello, " + name + "!";
+}
+
+func welcome(greeter &Greeter, name str) str {
+  return greeter.greet(name);
+}
+
+exported func main() {
+  friendly = FriendlyGreeter();
+  msg = welcome(&friendly, "Ada");
+  vassert(msg == "Hello, Ada!", "interface dispatch mismatch");
+  println(msg);
+}

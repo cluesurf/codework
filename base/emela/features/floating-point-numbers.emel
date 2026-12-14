@@ -1,0 +1,14 @@
+fn circle_area(radius: Float) -> Float {
+  3.141592653589793 * radius * radius
+}
+
+@test
+fn ieee754_arithmetic() {
+  area = circle_area(2.5)
+  assert Float.abs(area - 19.634954084936208) < 1.0e-12
+  infinity = 1.0 / 0.0
+  not_a_number = 0.0 / 0.0
+  assert Float.is_infinite(infinity)
+  assert Float.is_nan(not_a_number)
+  assert not_a_number != not_a_number
+}

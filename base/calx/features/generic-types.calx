@@ -1,0 +1,15 @@
+fn first_or_default<T>(items: &List<T>, fallback: T) -> T {
+    if items.len() == 0 {
+        return fallback
+    }
+    return items[0]
+}
+
+fn main() {
+    let numbers: List<i32> = [10, 20]
+    let empty_words: List<String> = []
+    let first_num = first_or_default(&numbers, 0)
+    let first_word = first_or_default(&empty_words, "none")
+    println("{first_num}")
+    println("{first_word}")
+}

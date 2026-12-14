@@ -1,0 +1,7 @@
+// Marvin emits byte-for-byte identical binaries across build directories:
+// marvin build hello.marv -o build_dir_1/hello
+// marvin build hello.marv -o build_dir_2/hello
+// sha256sum build_dir_1/hello build_dir_2/hello
+fn main() {
+    print("Hello, Ada!")
+}

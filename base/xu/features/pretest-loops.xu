@@ -1,0 +1,18 @@
+@main
+
+fn halvings(start int) int {
+    $value := start
+    $steps := 0
+    while value > 1 {
+        value /= 2
+        steps += 1
+    }
+    << steps
+}
+
+fn main() int {
+    a := halvings(16)
+    b := halvings(1)
+    println("${a} ${b}")
+    << 0
+}

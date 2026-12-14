@@ -1,0 +1,10 @@
+module assoc_demo
+
+pub def lookup_updated_score(key : String) : Int32
+  scores = {"ada" => 95, "lin" => 88, "sam" => 91}
+  scores["lin"] = 92
+  scores[key]
+end
+
+puts lookup_updated_score("lin")
+puts lookup_updated_score("ada")

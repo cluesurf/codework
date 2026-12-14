@@ -1,0 +1,7 @@
+// Run `whim fmt` (or `whim fmt --check` in CI) to normalize spacing
+// and indentation deterministically into canonical Whim style.
+function greet(string $name): string {
+  return 'Hello, ' . $name . '!';
+}
+
+assert!(greet('Ada') == 'Hello, Ada!');

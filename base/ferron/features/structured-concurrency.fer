@@ -1,0 +1,35 @@
+use std.actor.{ActorError, Channel, Pid, Sender}
+use std.env.Env
+
+type Compute: send =
+  | Multiply(a: Int, b: Int, reply: Sender[Int])
+  | Add(a: Int, b: Int, reply: Sender[Int])
+
+actor Worker() receives Compute {
+  on Multiply(a, b, reply) {
+    reply.send(a * b)?
+    exit
+  }
+  on Add(a, b, reply) {
+    reply.send(a + b)?
+    exit
+  }
+}
+
+fn scoped_sum(env: Env) -> Result[Int, ActorError] {
+  var total = 0
+  with scope = env.actors.scope()? {
+    let out: Channel[Int] = env.actors.channel(capacity: 2)?
+    let left: Pid[Compute] = scope.spawn(Worker())?
+    let right: Pid[Compute] = scope.spawn(Worker())?
+    left.send(Multiply(2, 21, reply: out.sender))?
+    right.send(Add(1, 1, reply: out.sender))?
+    total = out.receiver.receive()? + out.receiver.receive()?
+  }  // scope joins both child actors before returning
+  return Ok(total)
+}
+
+fn main(env: Env) -> Result[Unit, ActorError] {
+  env.console.print("{scoped_sum(env)?}")  // 44
+  return Ok(Unit)
+}

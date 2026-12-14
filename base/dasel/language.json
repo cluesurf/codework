@@ -1,0 +1,27 @@
+{
+  "slug": "dasel",
+  "name": "Dasel",
+  "category": "standard",
+  "tags": [
+    "query",
+    "json",
+    "yaml",
+    "toml",
+    "garbage_collected",
+    "interpreted"
+  ],
+  "entry": "test.dasel",
+  "codeEntry": "code.dasel",
+  "testEntry": "test.dasel",
+  "versionCommand": [
+    "dasel",
+    "--version"
+  ],
+  "runCommand": [
+    "dasel",
+    "-f",
+    "{benchmarkDirectory}/input.json",
+    "-s",
+    "{source}"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "slug": "mun",
+  "name": "Mun",
+  "category": "standard",
+  "tags": [
+    "systems",
+    "scripting",
+    "llvm",
+    "aot",
+    "garbage_collected",
+    "native",
+    "standard_library"
+  ],
+  "entry": "src/mod.mun",
+  "codeEntry": "src/code.mun",
+  "testEntry": "src/mod.mun",
+  "versionCommand": [
+    "mun",
+    "--version"
+  ],
+  "buildCommand": [
+    "mun",
+    "build",
+    "{source}"
+  ],
+  "runCommand": [
+    "mun",
+    "start",
+    "{artifact}"
+  ]
+}

@@ -1,0 +1,15 @@
+const base: int64 = 10
+
+fun add_base(x: int64) -> int64 {
+    return x + base
+}
+
+fun call_with_local_base() -> int64 {
+    const base: int64 = 100
+    return add_base(5)
+}
+
+fun main() {
+    const result = call_with_local_base()
+    println("{result}")
+}

@@ -1,0 +1,16 @@
+@main
+
+fn read_unchecked(items &[$]int, index int) int {
+    base := (&items[0]) as *raw int
+    // Dereferencing `*raw int` outside an `unsafe` block fails compilation.
+    unsafe {
+        << *(base + index)
+    }
+}
+
+fn main() int {
+    items := [10, 20, 30]
+    value := read_unchecked(&items, 2)
+    println("${value}")
+    << 0
+}

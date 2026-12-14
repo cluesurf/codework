@@ -1,0 +1,13 @@
+-- Compile this single RSL specification to multiple ecosystems with rsltc:
+--   rsltc -m GREETER.rsl    (Standard ML)
+--   rsltc -cpp GREETER.rsl  (C++ native)
+--   rsltc -pvs GREETER.rsl  (PVS theorem prover)
+scheme GREETER =
+  class
+    value
+      greet : Text -> Text
+      greet(name) is "Hello, " ^ name ^ "!"
+
+    test_case
+      [greet_ada] greet("Ada") = "Hello, Ada!"
+  end

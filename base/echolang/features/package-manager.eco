@@ -1,0 +1,10 @@
+// Package metadata in module.eco managed by epm / echoc:
+// #[package: "hello-demo"]
+// #[version: "0.1.0"]
+// Build with: epm build && ./build/hello-demo
+function package_banner() : string
+{
+    return "Hello from hello-demo!";
+}
+
+echo package_banner();

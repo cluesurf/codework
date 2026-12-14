@@ -1,0 +1,9 @@
+extern "libc.so.6" fn abs(value: i32) -> i32
+
+fn main() {
+    a := abs(-42)
+    b := abs(17)
+    assert a == 42
+    assert b == 17
+    print(a, b)
+}

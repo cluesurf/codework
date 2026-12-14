@@ -1,0 +1,29 @@
+fun parse_port(raw: string) -> int64! {
+    match raw.parse_int64() {
+        Ok { value } => return value,
+        Err { error } => return error("invalid port"),
+    }
+}
+
+fun check_privileged(port: int64) -> int64! {
+    if port < 1024 {
+        return error("privileged port")
+    }
+    return port
+}
+
+fun open_port(raw: string) -> int64! {
+    const port = parse_port(raw)!
+    return check_privileged(port)
+}
+
+fun main() {
+    match open_port("8080") {
+        Ok { value } => println("Ok({value})"),
+        Err { error } => println("Err({error})"),
+    }
+    match open_port("80") {
+        Ok { value } => println("Ok({value})"),
+        Err { error } => println("Err({error})"),
+    }
+}

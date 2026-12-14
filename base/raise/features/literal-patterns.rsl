@@ -1,0 +1,17 @@
+scheme LITERAL_PATTERNS =
+  class
+    value
+      http_label : Int -> Text
+      http_label(code) is
+        case code of
+          200 -> "ok",
+          404 -> "not_found",
+          500 -> "server_error",
+          _ -> "other"
+        end
+
+    test_case
+      [ok_status] http_label(200) = "ok",
+      [not_found_status] http_label(404) = "not_found",
+      [fallback_status] http_label(418) = "other"
+  end

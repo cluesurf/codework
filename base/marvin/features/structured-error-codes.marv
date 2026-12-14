@@ -1,0 +1,19 @@
+// Running `marvin check --json` on `count: i64 = "abc"` emits stable code E0401:
+// [{"file":"structured-error-codes.marv","line":5,"col":18,"severity":"error",
+//   "code":"E0401","message":"expected i64, got str"}]
+// `marvin explain E0401` prints the documented rule for type-mismatch.
+fn parse_count(raw: str) -> (i64, str) {
+    value, ok := parse_i64(raw)
+    if !ok {
+        return (0, "E0401: expected integer")
+    }
+    (value, "")
+}
+
+fn main() {
+    count: i64 = 42
+    _, err := parse_count("abc")
+    assert count == 42
+    assert err == "E0401: expected integer"
+    print(count, err)
+}

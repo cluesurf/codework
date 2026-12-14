@@ -1,0 +1,17 @@
+use std.env.Env
+
+struct Book {
+  title: String,
+  pages: Int,
+}
+
+impl Book {
+  fn summary(self) -> String {
+    return "{self.title} ({self.pages} pages)"
+  }
+}
+
+fn main(env: Env) -> Unit {
+  let book = Book { title: "SICP", pages: 657 }
+  env.console.print(book.summary())  // SICP (657 pages)
+}

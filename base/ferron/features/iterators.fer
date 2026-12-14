@@ -1,0 +1,14 @@
+use std.env.Env
+
+fn odd_square_sum(values: List[Int]) -> Int {
+  // `.iter()` runs lazily without allocating intermediate lists.
+  return values
+    .iter()
+    .filter(|n| n % 2 != 0)
+    .map(|n| n * n)
+    .sum()
+}
+
+fn main(env: Env) -> Unit {
+  env.console.print("{odd_square_sum([1, 2, 3, 4, 5])}")  // 35
+}

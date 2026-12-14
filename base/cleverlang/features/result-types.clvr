@@ -1,0 +1,19 @@
+export fun parsePort(text: &String): Result<U16, String> {
+  when (text.parseU64()) {
+    is Result.Err(_) -> Result.Err("invalid port")
+    is Result.Ok(value) -> {
+      if (value >= 1u64 && value <= 65535u64) {
+        Result.Ok(value.toU16())
+      } else {
+        Result.Err("out of range")
+      }
+    }
+  }
+}
+
+export fun main(io: Io): Unit {
+  val okPort = "8080"
+  val zeroPort = "0"
+  val badPort = "abc"
+  io.println("${parsePort(&okPort).isOk()} ${parsePort(&zeroPort).isErr()} ${parsePort(&badPort).isErr()}")
+}

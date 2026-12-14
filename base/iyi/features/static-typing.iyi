@@ -1,0 +1,8 @@
+module static_typing_demo
+
+pub def line_total(unit_price : Int32, quantity : Int32) : Int32
+  unit_price * quantity
+end
+
+# Passing a String such as line_total("15", 3) fails type checking at compile time.
+puts line_total(15, 3)

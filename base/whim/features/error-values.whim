@@ -1,0 +1,29 @@
+interface CellValue for NumCell, ErrCell {}
+
+final readonly class NumCell implements CellValue {
+  public function __construct(public float $value) {}
+}
+
+final readonly class ErrCell implements CellValue {
+  public function __construct(public string $code) {}
+}
+
+function divide_cell(float $a, float $b): CellValue {
+  if ($b == 0.0) {
+    return new ErrCell('#DIV/0!');
+  }
+  return new NumCell($a / $b);
+}
+
+function add_cell(CellValue $left, float $right): CellValue {
+  return match ($left) {
+    $n @ NumCell => new NumCell($n->value + $right),
+    $e @ ErrCell => $e,
+  };
+}
+
+$ok_cell = add_cell(divide_cell(10.0, 5.0), 5.0);
+$err_cell = add_cell(divide_cell(10.0, 0.0), 5.0);
+
+assert!($ok_cell is NumCell && $ok_cell->value == 7.0);
+assert!($err_cell is ErrCell && $err_cell->code == '#DIV/0!');

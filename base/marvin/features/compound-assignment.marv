@@ -1,0 +1,17 @@
+fn next_slot(call_counter: *i64) -> i64 {
+    *call_counter += 1
+    1
+}
+
+fn bump_slot(counts: []i64, get_index: fn(*i64) -> i64, call_counter: *i64) {
+    counts[get_index(call_counter)] += 5
+}
+
+fn main() {
+    counts := []i64{10, 20}
+    calls := 0
+    bump_slot(counts, next_slot, &calls)
+    assert counts[0] == 10 && counts[1] == 25
+    assert calls == 1
+    print(counts, calls)
+}

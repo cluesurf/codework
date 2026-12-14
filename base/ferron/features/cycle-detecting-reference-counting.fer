@@ -1,0 +1,19 @@
+use std.env.Env
+use std.ref.Ref
+
+struct Node {
+  label: String,
+  next: Ref[Option[Node]],
+}
+
+fn build_orphan_cycle() -> Unit {
+  let a = Node { label: "a", next: Ref.new(None) }
+  let b = Node { label: "b", next: Ref.new(Some(a)) }
+  a.next.value = Some(b)
+  // On scope exit, Ferron's cycle-detecting reference collector reclaims both nodes.
+}
+
+fn main(env: Env) -> Unit {
+  build_orphan_cycle()
+  env.console.print("cycle reclaimed")
+}

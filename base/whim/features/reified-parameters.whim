@@ -1,0 +1,13 @@
+function filter_by_type<T>(vec<mixed> $items): vec<T> {
+  $matched = vec[];
+  foreach ($items as $item) {
+    if ($item is T) {
+      $matched[] = $item;
+    }
+  }
+  return $matched;
+}
+
+$mixed = vec[1, 'red', 2, 'blue'];
+assert!(filter_by_type::<string>($mixed) == vec['red', 'blue']);
+assert!(filter_by_type::<int>($mixed) == vec[1, 2]);

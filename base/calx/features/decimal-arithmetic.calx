@@ -1,0 +1,13 @@
+import std.decimal
+
+fn main() -> () ! String {
+    let tenth = try std.decimal.Decimal.parse("0.1")
+    let fifth = try std.decimal.Decimal.parse("0.2")
+    let expected = try std.decimal.Decimal.parse("0.3")
+    let unit_price = try std.decimal.Decimal.parse("19.99")
+
+    let exact_match = (tenth + fifth) == expected
+    let total = unit_price * std.decimal.Decimal.from(3)
+    println("exact={exact_match} total={total}")
+    return ()
+}

@@ -1,0 +1,17 @@
+enum Status
+{
+    case pending;
+    case ready;
+    case failed;
+}
+
+function describe(Status $status) : string
+{
+    return match ($status) {
+        .pending => "pending",
+        .ready => "ready",
+        .failed => "failed",
+    };
+}
+
+echo describe(.ready);

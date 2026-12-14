@@ -1,0 +1,13 @@
+//! Pricing helpers exported for `zedc doc --strict-links --dot-assign`.
+
+/// Computes the post-tax price for an item.
+///
+/// ## Params
+/// - [price]: Base price before tax.
+/// - [rate]: Tax fraction such as `0.08`.
+///
+/// ## Returns
+/// Price scaled by `1.0 + rate`.
+addTax(price: f64, rate: f64) -> f64 = price * (1.0 + rate);
+
+main() -> f64 = addTax(100.0, 0.08);

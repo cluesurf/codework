@@ -1,0 +1,13 @@
+fn main() {
+    numbers := []i64{1, 2, 3}
+    doubled := vec[i64]()
+    for n in numbers {
+        doubled.push(n * 2)
+    }
+    total := 0
+    for d in doubled {
+        total += d
+    }
+    assert total == 12
+    print(doubled[..], total)
+}

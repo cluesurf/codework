@@ -1,0 +1,14 @@
+scheme STRUCTURAL_EQUALITY =
+  class
+    type
+      Node == node(tag : Text, values : Int*)
+
+    value
+      left : Node = node("a", <. 1, 2 .>),
+      right : Node = node("a", <. 1, 2 .>),
+      other : Node = node("a", <. 1, 3 .>)
+
+    test_case
+      [equal_by_structure] (left = right) = true,
+      [different_nested_list] (left = other) = false
+  end

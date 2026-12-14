@@ -1,0 +1,9 @@
+const MAX_RETRIES: i32 = 3
+
+fn total_attempts(extra: i32) -> i32 {
+    return MAX_RETRIES + extra
+}
+
+fn main() {
+    println("{total_attempts(2)}")
+}

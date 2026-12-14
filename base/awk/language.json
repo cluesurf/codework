@@ -1,0 +1,24 @@
+{
+  "slug": "awk",
+  "name": "AWK",
+  "category": "standard",
+  "tags": [
+    "single_threaded",
+    "interpreted",
+    "garbage_collected",
+    "text_processing",
+    "standard_library"
+  ],
+  "entry": "test.awk",
+  "codeEntry": "code.awk",
+  "testEntry": "test.awk",
+  "versionCommand": [
+    "awk",
+    "--version"
+  ],
+  "runCommand": [
+    "awk",
+    "-f",
+    "{source}"
+  ]
+}

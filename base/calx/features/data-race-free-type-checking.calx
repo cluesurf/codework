@@ -1,0 +1,21 @@
+fn parallel_read_sum(values: &List<i32>) -> List<i32> {
+    var totals: List<i32> = List.filled(2usize, 0)
+
+    // Shared immutable reads of `values` are verified race-free at compile time;
+    // mutating a shared scalar outside `totals[slot]` is rejected statically.
+    parallel for slot in 0usize..2usize {
+        var local_sum = 0
+        for item in values {
+            local_sum += item
+        }
+        totals[slot] = local_sum
+    }
+
+    return totals
+}
+
+fn main() {
+    let data: List<i32> = [2, 4, 6]
+    let sums = parallel_read_sum(&data)
+    println("[{sums[0]}, {sums[1]}]")
+}

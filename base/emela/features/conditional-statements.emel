@@ -1,0 +1,20 @@
+import Std.Array.{Array}
+
+fn record_sign(n: Int, log: Array[String]) -> Unit {
+  if n > 0 {
+    Array.push(log, "pos")
+  } else if n == 0 {
+    Array.push(log, "zero")
+  } else {
+    Array.push(log, "neg")
+  }
+}
+
+@test
+fn record_sign_branches() {
+  log = Array.empty()
+  record_sign(4, log)
+  record_sign(0, log)
+  record_sign(-9, log)
+  assert Array.to_list(log) == ["pos", "zero", "neg"]
+}

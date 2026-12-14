@@ -1,0 +1,9 @@
+module string_interpolation
+
+fn format_status(name: String, unread_count: Int) -> String {
+    "Hello, {name} ({unread_count} unread)"
+}
+
+test "embeds expressions directly inside string literals" {
+    assert_eq(format_status("Ada", 3), "Hello, Ada (3 unread)")
+}

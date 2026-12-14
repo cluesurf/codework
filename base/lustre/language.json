@@ -1,0 +1,29 @@
+{
+  "slug": "lustre",
+  "name": "Lustre",
+  "category": "specialized",
+  "tags": [
+    "dataflow",
+    "declarative",
+    "real_time",
+    "safety_critical",
+    "formal_verification",
+    "deterministic",
+    "c"
+  ],
+  "entry": "test.lus",
+  "codeEntry": "code.lus",
+  "testEntry": "test.lus",
+  "versionCommand": [
+    "lv6",
+    "-version"
+  ],
+  "buildCommand": [
+    "lv6",
+    "-2c",
+    "{source}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

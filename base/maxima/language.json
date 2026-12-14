@@ -1,0 +1,24 @@
+{
+  "slug": "maxima",
+  "name": "Maxima",
+  "category": "specialized",
+  "tags": [
+    "symbolic",
+    "mathematical",
+    "garbage_collected",
+    "interpreted"
+  ],
+  "entry": "test.mac",
+  "codeEntry": "code.mac",
+  "testEntry": "test.mac",
+  "versionCommand": [
+    "maxima",
+    "--version"
+  ],
+  "runCommand": [
+    "maxima",
+    "--very-quiet",
+    "-b",
+    "{source}"
+  ]
+}

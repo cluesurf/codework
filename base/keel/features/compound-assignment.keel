@@ -1,0 +1,19 @@
+module compound_assignment
+
+fn next_slot(inout call_counter: Int) -> Int {
+    call_counter += 1
+    1
+}
+
+fn bump_slot(inout counts: List[Int], inout call_counter: Int) {
+    counts[next_slot(inout call_counter)] += 5
+}
+
+test "evaluates indexed target once during compound assignment" {
+    let mut counts = [10, 20]
+    let mut call_counter = 0
+    bump_slot(inout counts, inout call_counter)
+    assert_eq(counts[0], 10)
+    assert_eq(counts[1], 25)
+    assert_eq(call_counter, 1)
+}

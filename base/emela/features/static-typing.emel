@@ -1,0 +1,9 @@
+fn line_total(unit_price: Int, quantity: Int) -> Int {
+  unit_price * quantity
+}
+
+@test
+fn typed_multiplication() {
+  assert line_total(15, 3) == 45
+  # Passing a String such as line_total("15", 3) is rejected at compile time.
+}

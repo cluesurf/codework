@@ -1,0 +1,28 @@
+function parse_port(string $raw) : result<uint16, string>
+{
+    int64 $parsed = guard try_parse_int64($raw) else { return .error("invalid port"); };
+    if ($parsed < 1 || $parsed > 65535) { return .error("out of range"); }
+    return .ok($parsed as uint16);
+}
+
+function check_privileged(uint16 $port) : result<uint16, string>
+{
+    if ($port < 1024) { return .error("privileged port"); }
+    return .ok($port);
+}
+
+function open_port(string $raw) : result<uint16, string>
+{
+    uint16 $port = try parse_port($raw);
+    return check_privileged($port);
+}
+
+function format_port(result<uint16, string> $res) : string
+{
+    return match ($res) {
+        .ok($port) => "Ok({$port})",
+        .error($msg) => "Err({$msg})",
+    };
+}
+
+echo format_port(open_port("8080")) . " " . format_port(open_port("80"));

@@ -1,0 +1,27 @@
+struct Node {
+    id: i64,
+    value: i64,
+}
+
+fn build_tokens(arena: *Region) -> (i64, i64) {
+    enter(arena)
+    defer {
+        leave()
+    }
+    nodes := alloc[Node](3)
+    nodes[0] = Node{id: 1, value: 10}
+    nodes[1] = Node{id: 2, value: 20}
+    nodes[2] = Node{id: 3, value: 30}
+    total := nodes[0].value + nodes[1].value + nodes[2].value
+    (total, used(arena))
+}
+
+fn main() {
+    arena: Region
+    total, used_bytes := build_tokens(&arena)
+    assert total == 60
+    assert used_bytes >= 3 * sizeof[Node]()
+    reset(&arena)
+    assert used(&arena) == 0
+    print(total, used_bytes, used(&arena))
+}

@@ -1,0 +1,19 @@
+// Per-function ownership and borrowing prevent dangling views with no GC.
+fn sumSlice(values: []int) -> int {
+    var total = 0
+    for n in values {
+        total += n
+    }
+    return total
+}
+
+fn main() {
+    var nums = Vec[int].new()
+    nums.push(2)
+    nums.push(4)
+    nums.push(6)
+
+    let total = sumSlice(nums.slice(0, nums.len()))
+    nums.push(8)
+    println(total, nums.len())
+}

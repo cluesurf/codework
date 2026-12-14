@@ -1,0 +1,12 @@
+scheme ARRAY_LITERALS =
+  class
+    value
+      primes : Int* = <. 2, 3, 5, 7, 11 .>,
+
+      inspect_primes : Unit -> Nat >< Int >< Int
+      inspect_primes() is
+        (len primes, primes(1), primes(len primes))
+
+    test_case
+      [five_primes] inspect_primes() = (5, 2, 11)
+  end

@@ -1,0 +1,17 @@
+// Local variables deduce element and accumulator types from initializers.
+fn sumDoubled() -> int {
+    let values = [1, 2, 3]
+    var doubled = Vec[int].new()
+    for n in values {
+        doubled.push(n * 2)
+    }
+    var total = 0
+    for n in doubled {
+        total += n
+    }
+    return total
+}
+
+fn main() {
+    println(sumDoubled())
+}

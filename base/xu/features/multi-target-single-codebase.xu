@@ -1,0 +1,8 @@
+// Compile one shared source module to both native binaries and WebAssembly:
+// xu build --target native greet.xu -o greet-native
+// xu build --target wasm32 greet.xu -o greet.wasm
+
+@export("greet")
+pub fn greet(name string) string {
+    << "Hello, ${name}!"
+}

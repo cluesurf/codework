@@ -1,0 +1,25 @@
+{
+  "slug": "codeql",
+  "name": "CodeQL",
+  "category": "dsl",
+  "tags": [
+    "query_language",
+    "declarative",
+    "logic",
+    "relational",
+    "static_typing"
+  ],
+  "entry": "test.ql",
+  "codeEntry": "code.ql",
+  "testEntry": "test.ql",
+  "versionCommand": [
+    "codeql",
+    "version"
+  ],
+  "runCommand": [
+    "codeql",
+    "query",
+    "run",
+    "{source}"
+  ]
+}

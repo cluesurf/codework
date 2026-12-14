@@ -1,0 +1,12 @@
+pub fn sum_squares(start: i64, end: i64) -> i64 !{} {
+    var total: i64 = 0;
+    for i in start..=end {
+        total += i * i;
+    }
+    return total;
+}
+
+fn main() !{ IO } {
+    println(f"{sum_squares(1, 5)}");
+    println(f"{sum_squares(1, 3)}");
+}

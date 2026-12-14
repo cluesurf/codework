@@ -1,0 +1,9 @@
+fn apply_twice(transform: (Int) -> Int, value: Int) -> Int {
+  transform(transform(value))
+}
+
+@test
+fn higher_order_application() {
+  assert apply_twice(|x| x + 3, 4) == 10
+  assert apply_twice(|x| x * 2, 3) == 12
+}

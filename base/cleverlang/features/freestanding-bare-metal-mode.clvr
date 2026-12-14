@@ -1,0 +1,7 @@
+// Freestanding bare-metal module compiled with zero OS, libc, or allocator imports:
+// clever build --target bare-metal
+export fun addMmio(a: U32, b: U32): U32 = a +% b
+
+law add_mmio_sample():
+  addMmio(19u32, 23u32) == 42u32
+  proof by bv

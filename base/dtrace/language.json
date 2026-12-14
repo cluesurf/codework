@@ -1,0 +1,23 @@
+{
+  "slug": "dtrace",
+  "name": "DTrace",
+  "category": "dsl",
+  "tags": [
+    "event_driven",
+    "bytecode_vm",
+    "sandboxed",
+    "static_typing"
+  ],
+  "entry": "test.d",
+  "codeEntry": "code.d",
+  "testEntry": "test.d",
+  "versionCommand": [
+    "dtrace",
+    "-V"
+  ],
+  "runCommand": [
+    "dtrace",
+    "-s",
+    "{source}"
+  ]
+}

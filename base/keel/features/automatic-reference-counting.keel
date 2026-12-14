@@ -1,0 +1,23 @@
+module automatic_reference_counting
+
+struct TrackedBuffer {
+    label: String
+    log: Shared[Mutex[Vec[String]]]
+}
+
+impl TrackedBuffer {
+    fn drop(mut self) {
+        let guard = self.log.lock()
+        guard.push("deinit:" + self.label)
+    }
+}
+
+test "runs deinitializer deterministically when final Shared ref drops" {
+    let log = Shared.new(Mutex.new(Vec.new()))
+    let mut first: Option[Shared[TrackedBuffer]] = Some(Shared.new(TrackedBuffer { label: "alpha", log: log }))
+    let mut second: Option[Shared[TrackedBuffer]] = Some(first.unwrap().clone())
+    first = None
+    assert_eq(log.lock().len(), 0)
+    second = None
+    assert_eq(log.lock()[0], "deinit:alpha")
+}

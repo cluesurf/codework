@@ -1,0 +1,15 @@
+scheme TUPLES =
+  class
+    value
+      pioneer : Text >< Int = ("Ada", 1843),
+
+      first_part : Text >< Int -> Text
+      first_part(name, _) is name,
+
+      second_part : Text >< Int -> Int
+      second_part(_, year) is year
+
+    test_case
+      [pair_first] first_part(pioneer) = "Ada",
+      [pair_second] second_part(pioneer) = 1843
+  end

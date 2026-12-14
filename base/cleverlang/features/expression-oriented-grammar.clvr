@@ -1,0 +1,13 @@
+export fun parity(n: I64): String {
+  val label = if (n % 2i64 == 0i64) {
+    "even"
+  } else {
+    "odd"
+  }
+  label
+}
+
+export fun main(io: Io): Unit {
+  io.println(parity(4i64))
+  io.println(parity(7i64))
+}

@@ -1,0 +1,11 @@
+fun string.words(self) -> List[string] {
+    return self.split_whitespace()
+}
+
+fun main() {
+    const parts = "alpha beta gamma".words()
+    const count = len(parts)
+    const first = parts[0]
+    const last = parts[2]
+    println("{count}: {first}..{last}")
+}

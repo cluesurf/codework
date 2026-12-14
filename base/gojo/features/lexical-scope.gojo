@@ -1,0 +1,16 @@
+// Free names resolve against their surrounding source scope, not the caller.
+const base = 10
+
+fn addBase(x: int) -> int {
+    return x + base
+}
+
+fn runCaller() -> int {
+    let base = 100
+    let _ = base
+    return addBase(5)
+}
+
+fn main() {
+    println(runCaller())
+}

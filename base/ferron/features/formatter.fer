@@ -1,0 +1,10 @@
+// Formatted deterministically by `anvil fmt` (verify in CI with `anvil fmt --check`).
+use std.env.Env
+
+fn greet(name: String) -> String {
+  return "Hello, {name}!"
+}
+
+fn main(env: Env) -> Unit {
+  env.console.print(greet("Ada"))
+}

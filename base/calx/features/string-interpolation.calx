@@ -1,0 +1,8 @@
+fn format_status(name: String, unread_count: i32) -> String {
+    return "Hello, {name} ({unread_count} unread)"
+}
+
+fn main() {
+    let message = format_status("Ada", 3)
+    println("{message}")
+}

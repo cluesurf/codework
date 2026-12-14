@@ -1,0 +1,18 @@
+module trailing_commas
+
+fn join_two(
+    first: String,
+    second: String,
+) -> String {
+    first + "-" + second
+}
+
+test "accepts trailing commas in lists and parameter lists" {
+    let colors: List[String] = [
+        "red",
+        "green",
+        "blue",
+    ]
+    assert_eq(colors.len(), 3)
+    assert_eq(join_two("red", "blue",), "red-blue")
+}

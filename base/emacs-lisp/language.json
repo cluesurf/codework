@@ -1,0 +1,26 @@
+{
+  "slug": "emacs-lisp",
+  "name": "Emacs Lisp",
+  "category": "standard",
+  "tags": [
+    "functional",
+    "garbage_collected",
+    "interpreted",
+    "bytecode_vm",
+    "lisp",
+    "standard_library"
+  ],
+  "entry": "test.el",
+  "codeEntry": "code.el",
+  "testEntry": "test.el",
+  "versionCommand": [
+    "emacs",
+    "--version"
+  ],
+  "runCommand": [
+    "emacs",
+    "--batch",
+    "--script",
+    "{source}"
+  ]
+}

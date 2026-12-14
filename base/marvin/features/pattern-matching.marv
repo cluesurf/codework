@@ -1,0 +1,16 @@
+fn classify_score(score: i64) -> str {
+    match score {
+        100 => "perfect"
+        _ if score >= 80 && score <= 99 => "strong"
+        _ if score >= 60 && score <= 79 => "passing"
+        _ => "retry"
+    }
+}
+
+fn main() {
+    assert classify_score(100) == "perfect"
+    assert classify_score(88) == "strong"
+    assert classify_score(65) == "passing"
+    assert classify_score(42) == "retry"
+    print(classify_score(100), classify_score(88), classify_score(65), classify_score(42))
+}

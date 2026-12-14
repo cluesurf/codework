@@ -1,0 +1,12 @@
+import stdlib.*;
+
+func parity(n int) str {
+  label = if (mod(n, 2) == 0) { "even" } else { "odd" };
+  return label;
+}
+
+exported func main() {
+  vassert(parity(4) == "even", "4 is even");
+  vassert(parity(7) == "odd", "7 is odd");
+  println(parity(4) + " / " + parity(7));
+}

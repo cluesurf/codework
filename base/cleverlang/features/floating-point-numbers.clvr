@@ -1,0 +1,9 @@
+export fun circleArea(radius: F64): F64 =
+  3.141592653589793 * radius * radius
+
+export fun main(io: Io): Unit {
+  val area = circleArea(2.5)
+  val inf = 1.0 / 0.0
+  val notANumber = 0.0 / 0.0
+  io.println("area=${area} isInf=${inf.isInfinite()} isNaN=${notANumber.isNaN()}")
+}

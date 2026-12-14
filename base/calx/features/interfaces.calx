@@ -1,0 +1,23 @@
+interface Greeter {
+    fn greet(self, name: String) -> String
+}
+
+struct FriendlyGreeter {
+    prefix: String,
+}
+
+impl Greeter for FriendlyGreeter {
+    fn greet(self, name: String) -> String {
+        return "{self.prefix}, {name}!"
+    }
+}
+
+fn welcome<G: Greeter>(greeter: &G, name: String) -> String {
+    return greeter.greet(name)
+}
+
+fn main() {
+    let greeter = FriendlyGreeter { prefix: "Hello" }
+    let message = welcome(&greeter, "Ada")
+    println("{message}")
+}

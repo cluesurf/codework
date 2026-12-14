@@ -1,0 +1,10 @@
+struct FileReader { path: Utf8String, contents: Utf8String }
+
+// `countLines` receives only the granted `FileReader` capability and has zero ambient filesystem authority.
+countLines(reader: FileReader) -> int = reader.contents.split("\n").len;
+
+main(m: MainArgs) {
+  raw = m.files.readText("/tmp/data.txt") else #notFound -> "";
+  reader = FileReader(path: "/tmp/data.txt", contents: raw);
+  m.stdout <- "${countLines(reader)}\n";
+}

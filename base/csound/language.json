@@ -1,0 +1,23 @@
+{
+  "slug": "csound",
+  "name": "Csound",
+  "category": "dsl",
+  "tags": [
+    "real_time",
+    "dataflow",
+    "interpreted",
+    "embedded"
+  ],
+  "entry": "test.csd",
+  "codeEntry": "code.orc",
+  "testEntry": "test.csd",
+  "versionCommand": [
+    "csound",
+    "--version"
+  ],
+  "runCommand": [
+    "csound",
+    "-n",
+    "{source}"
+  ]
+}

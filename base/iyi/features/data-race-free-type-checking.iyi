@@ -1,0 +1,13 @@
+module race_free_demo
+
+pub def parallel_read_sum(values : Tuple(Int32, Int32, Int32)) : Array(Int32)
+  results = Channel(Int32).new(2)
+  group do |g|
+    g.spawn { results.send(values[0] + values[1] + values[2]) }
+    g.spawn { results.send(values[0] + values[1] + values[2]) }
+  end
+  # Capturing an unsynchronized mutable local across g.spawn fails type checking.
+  [results.receive, results.receive]
+end
+
+puts parallel_read_sum({2, 4, 6}).join(",")

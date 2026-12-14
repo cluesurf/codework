@@ -1,0 +1,7 @@
+fn main() {
+    greeting := "Hello, \"world\"\n"
+    assert len(greeting) == 15
+    assert greeting[7] == '"'
+    assert greeting[14] == '\n'
+    put(greeting)
+}

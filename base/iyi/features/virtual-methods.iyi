@@ -1,0 +1,23 @@
+module virtual_demo
+
+pub class Animal
+  pub def sound : String
+    "..."
+  end
+end
+
+pub class Dog < Animal
+  pub def sound : String
+    "woof"
+  end
+end
+
+pub class Cat < Animal
+  pub def sound : String
+    "meow"
+  end
+end
+
+animals = [Dog.new, Cat.new] of Animal
+sounds = animals.map { |animal| animal.sound }
+puts sounds.join(",")

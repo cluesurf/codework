@@ -1,0 +1,9 @@
+module comment_demo
+
+# Multiply an integer by two and return the product.
+pub def double_value(n : Int32) : Int32
+  2 * n # trailing comment ignored until newline
+end
+
+puts double_value(6)
+puts double_value(-3)

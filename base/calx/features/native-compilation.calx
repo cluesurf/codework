@@ -1,0 +1,10 @@
+// Compile directly to a standalone native binary via C and Clang:
+// calx build --release hello.calx -o hello && ./hello
+fn greeting(name: String) -> String {
+    return "Hello, {name}!"
+}
+
+fn main() {
+    let message = greeting("Ada")
+    println("{message}")
+}

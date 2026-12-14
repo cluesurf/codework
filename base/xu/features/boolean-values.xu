@@ -1,0 +1,12 @@
+@main
+
+fn main() int {
+    is_ready := true
+    has_error := false
+    can_run := is_ready && !has_error
+    blocked := !is_ready || has_error
+    compared := false || (3 > 5)
+    // Using an integer like `1` where `bool` is expected is rejected at compile time.
+    println("${can_run} ${blocked} ${compared}")
+    << 0
+}

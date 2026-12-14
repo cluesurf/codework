@@ -1,0 +1,11 @@
+fun compute_final_score() -> int64 {
+    let score: int64 = 10
+    score = score + 15
+    score = 40
+    return score
+}
+
+fun main() {
+    const score = compute_final_score()
+    println("{score}")
+}

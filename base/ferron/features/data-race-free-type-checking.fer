@@ -1,0 +1,27 @@
+use std.actor.{ActorError, Channel, Pid, Sender}
+use std.env.Env
+
+// Only `: send` values cross actors; `Ref[Int]` is rejected statically as !send.
+type SumJob: send =
+  | Sum(values: List[Int], reply: Sender[Int])
+
+actor Summer() receives SumJob {
+  on Sum(values, reply) {
+    reply.send(values.sum())?
+    exit
+  }
+}
+
+fn main(env: Env) -> Result[Unit, ActorError] {
+  let shared = [2, 4, 6]
+  with scope = env.actors.scope()? {
+    let results: Channel[Int] = env.actors.channel(capacity: 2)?
+    let first: Pid[SumJob] = scope.spawn(Summer())?
+    let second: Pid[SumJob] = scope.spawn(Summer())?
+    first.send(Sum(shared, reply: results.sender))?
+    second.send(Sum(shared, reply: results.sender))?
+    let out = [results.receiver.receive()?, results.receiver.receive()?]
+    env.console.print("{out}")  // [12, 12]
+  }
+  return Ok(Unit)
+}

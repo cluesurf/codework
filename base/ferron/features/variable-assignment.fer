@@ -1,0 +1,12 @@
+use std.env.Env
+
+fn update_score() -> Int {
+  var score = 10
+  score = score + 15
+  score = 40
+  return score
+}
+
+fn main(env: Env) -> Unit {
+  env.console.print("{update_score()}")  // 40
+}

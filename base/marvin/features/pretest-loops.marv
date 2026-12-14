@@ -1,0 +1,15 @@
+fn halvings(n: i64) -> i64 {
+    current := n
+    steps := 0
+    while current > 1 {
+        current /= 2
+        steps += 1
+    }
+    steps
+}
+
+fn main() {
+    assert halvings(16) == 4
+    assert halvings(1) == 0
+    print(halvings(16), halvings(1))
+}

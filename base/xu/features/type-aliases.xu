@@ -1,0 +1,16 @@
+@main
+#math
+
+type Point2D = (f64, f64)
+
+fn manhattan(point Point2D) f64 {
+    x, y := point
+    << math.abs(x) + math.abs(y)
+}
+
+fn main() int {
+    raw_pair := (3.0, 4.0)
+    distance := manhattan(raw_pair)
+    println("${distance}")
+    << 0
+}

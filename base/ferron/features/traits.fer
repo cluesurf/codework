@@ -1,0 +1,25 @@
+use std.env.Env
+use std.io.Console
+
+trait Summarizable {
+  fn summary(self) -> String
+}
+
+struct Article {
+  title: String,
+}
+
+impl Summarizable for Article {
+  fn summary(self) -> String {
+    return "Article: {self.title}"
+  }
+}
+
+fn print_summary[T](console: Console, item: T) -> Unit
+  where T: Summarizable {
+  console.print(item.summary())
+}
+
+fn main(env: Env) -> Unit {
+  print_summary(env.console, Article { title: "Notes" })
+}

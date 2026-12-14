@@ -1,0 +1,12 @@
+# Compile to a WASI 0.3 WebAssembly component:
+# emela build --target wasm
+# wasmtime -S p3=y target/emela/wasm/main.wasm
+
+pub fn add(a: Int, b: Int) -> Int {
+  a + b
+}
+
+@test
+fn exported_add() {
+  assert add(20, 22) == 42
+}

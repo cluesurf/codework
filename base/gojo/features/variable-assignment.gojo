@@ -1,0 +1,11 @@
+// Mutable var bindings support sequential reassignment in place.
+fn finalScore() -> int {
+    var score = 10
+    score = score + 15
+    score = 40
+    return score
+}
+
+fn main() {
+    println(finalScore())
+}

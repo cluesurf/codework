@@ -1,0 +1,28 @@
+{
+  "slug": "inform",
+  "name": "Inform",
+  "category": "specialized",
+  "tags": [
+    "declarative",
+    "rule_based",
+    "interactive_fiction",
+    "aot",
+    "bytecode"
+  ],
+  "entry": "story.ni",
+  "codeEntry": "story.ni",
+  "testEntry": "story.ni",
+  "versionCommand": [
+    "inform7",
+    "-version"
+  ],
+  "buildCommand": [
+    "inform7",
+    "-project",
+    "{benchmarkDirectory}"
+  ],
+  "runCommand": [
+    "glulxe",
+    "{artifact}"
+  ]
+}

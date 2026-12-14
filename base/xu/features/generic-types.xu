@@ -1,0 +1,17 @@
+@main
+
+fn first_or_default#T(items &[$]T, fallback T) T {
+    if items.len == 0 {
+        << fallback
+    }
+    << items[0]
+}
+
+fn main() int {
+    numbers := [10, 20]
+    empty_words := []string{}
+    first_num := first_or_default(&numbers, 0)
+    first_word := first_or_default(&empty_words, "none")
+    println("${first_num} ${first_word}")
+    << 0
+}

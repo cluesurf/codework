@@ -1,0 +1,12 @@
+function circle_area(float64 $radius) : float64
+{
+    return 3.141592653589793 * $radius * $radius;
+}
+
+float64 $area = circle_area(2.5);
+float64 $inf = 1.0 / 0.0;
+float64 $nan = 0.0 / 0.0;
+bool $is_nan = math_is_nan($nan);
+bool $nan_neq = $nan != $nan;
+
+echo "area={$area} inf={$inf} is_nan={$is_nan} nan_neq={$nan_neq}";

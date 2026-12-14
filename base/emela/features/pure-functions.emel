@@ -1,0 +1,10 @@
+fn square_sum(a: Int, b: Int) -> Int uses {} {
+  # Empty effect row `uses {}` rejects Console I/O or State mutation statically.
+  a * a + b * b
+}
+
+@test
+fn referential_transparency() {
+  assert square_sum(3, 4) == 25
+  assert square_sum(3, 4) == square_sum(3, 4)
+}

@@ -1,0 +1,13 @@
+// `gojo check` prints file:line:col spans with concrete fix-it suggestions:
+// - mutating `let count = 1` suggests changing `let` to `var`
+// - misspelling `totalCount` as `totalCout` suggests `totalCount`
+fn computeTotal() -> int {
+    var count = 1
+    let totalCount = count + 41
+    count += 1
+    return totalCount
+}
+
+fn main() {
+    println(computeTotal())
+}

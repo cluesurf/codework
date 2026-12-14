@@ -1,0 +1,11 @@
+// Struct fields with defaults fill automatically when omitted at construction.
+struct ServerOptions {
+    host: String = "localhost"
+    port: int = 8080
+    tls: bool = false
+}
+
+fn main() {
+    let server = ServerOptions{port: 9000}
+    println("${server.host}:${server.port} tls=${server.tls}")
+}

@@ -1,0 +1,16 @@
+import stdlib.*;
+
+func blockScopeDemo() [int, int] {
+  total = 10;
+  inner_total = {
+    total = 25;
+    total
+  };
+  return [inner_total, total];
+}
+
+exported func main() {
+  [inner_val, outer_val] = blockScopeDemo();
+  vassert(inner_val == 25 and outer_val == 10, "outer binding should stay 10");
+  println("{inner_val} {outer_val}");
+}

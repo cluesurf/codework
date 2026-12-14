@@ -1,0 +1,21 @@
+error DivisionByZero
+
+fn divide_safe(a: Int, b: Int) -> Int fails DivisionByZero {
+  if b == 0 {
+    fail DivisionByZero
+  } else {
+    a / b
+  }
+}
+
+fn add_exact(a: Int, b: Int) -> Int uses {} {
+  # Calling divide_safe here without an escape block fails effect checking.
+  a + b
+}
+
+@test
+fn checked_effect_signatures() {
+  quotient = divide_safe(10, 2) escape { DivisionByZero -> 0 }
+  assert quotient == 5
+  assert add_exact(3, 4) == 7
+}

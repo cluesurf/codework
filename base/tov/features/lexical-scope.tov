@@ -1,0 +1,12 @@
+const base: int = 10
+
+export function addBase(x: int): int {
+  return x + base
+}
+
+export function caller(): int {
+  const base: int = 100
+  return addBase(5)
+}
+
+console.log(caller())

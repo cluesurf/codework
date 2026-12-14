@@ -1,0 +1,10 @@
+module alias_demo
+
+pub alias Point2D = Tuple(Float64, Float64)
+
+pub def manhattan(point : Point2D) : Float64
+  point[0].abs + point[1].abs
+end
+
+raw_pair = {3.0, 4.0}
+puts manhattan(raw_pair)

@@ -1,0 +1,24 @@
+#include <stdio.h>
+
+static const char *log_entries[4];
+static int log_count = 0;
+
+struct TrackedBuffer {
+    const char *label;
+};
+
+void TrackedBuffer_drop(TrackedBuffer *self)
+{
+    log_entries[log_count++] = self->label;
+}
+
+int main(void)
+{
+    @TrackedBuffer first = new @TrackedBuffer { .label = "deinit:alpha" };
+    @TrackedBuffer second = first;
+    drop first;
+    printf("after first=%d\n", log_count);
+    drop second;
+    printf("after second=%d entry=%s\n", log_count, log_entries[0]);
+    return 0;
+}

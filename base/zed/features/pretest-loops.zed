@@ -1,0 +1,10 @@
+halvings(start: int[1..]) -> int = loop {
+  initial n = start;
+  initial steps = 0;
+  while n > 1;
+  n' = n div 2;
+  steps' = steps + 1;
+  steps'
+};
+
+main() -> (int, int) = (halvings(16), halvings(1));

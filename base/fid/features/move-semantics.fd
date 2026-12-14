@@ -1,0 +1,11 @@
+pub fn consume(text: String) -> i64 !{} {
+    return text.len();
+}
+
+fn main() !{ IO } {
+    val owned_text = String::from("hello");
+    val size = consume(move owned_text);
+    // Reading owned_text after move is rejected by the borrow checker:
+    // println(owned_text);
+    println(f"{size}");
+}

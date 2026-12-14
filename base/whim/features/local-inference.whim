@@ -1,0 +1,7 @@
+function summarize(): int {
+  $count = 42;
+  $scores = vec[1.5, 2.5];
+  return $count + length!($scores);
+}
+
+assert!(summarize() == 44);

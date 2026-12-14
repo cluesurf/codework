@@ -1,0 +1,10 @@
+type PortError = #invalidPort | #outOfRange;
+
+parsePort(text: Utf8String) -> u16 | PortError = match text {
+  "8080" -> 8080,
+  "0" -> #outOfRange,
+  "70000" -> #outOfRange,
+  _ -> #invalidPort,
+};
+
+main() -> (u16 | PortError, u16 | PortError) = (parsePort("8080"), parsePort("0"));

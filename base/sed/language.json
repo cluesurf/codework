@@ -1,0 +1,23 @@
+{
+  "slug": "sed",
+  "name": "sed",
+  "category": "specialized",
+  "tags": [
+    "single_threaded",
+    "interpreted",
+    "dsl",
+    "text_processing"
+  ],
+  "entry": "test.sed",
+  "codeEntry": "code.sed",
+  "testEntry": "test.sed",
+  "versionCommand": [
+    "sed",
+    "--version"
+  ],
+  "runCommand": [
+    "sed",
+    "-f",
+    "{source}"
+  ]
+}

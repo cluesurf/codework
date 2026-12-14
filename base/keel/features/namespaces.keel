@@ -1,0 +1,15 @@
+module namespaces_demo
+
+import csv
+import tsv
+
+fn render_rows() -> (String, String) {
+    let fields = ["a", "b"]
+    (csv.format(fields), tsv.format(fields))
+}
+
+test "qualifies functions under distinct module namespaces" {
+    let (comma_line, tab_line) = render_rows()
+    assert_eq(comma_line, "a,b")
+    assert_eq(tab_line, "a\tb")
+}

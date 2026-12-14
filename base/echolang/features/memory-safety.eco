@@ -1,0 +1,15 @@
+function sum_slice(const array<int32>& $values) : int32
+{
+    int32 $total = 0;
+    foreach ($values as $value) {
+        $total += $value;
+    }
+    return $total;
+}
+
+array<int32> $nums = [2, 4, 6];
+int32 $total = sum_slice($nums);
+
+// The read-only borrow ends above, so mutating `$nums` is safe with no GC.
+$nums->push(8);
+echo "sum={$total} len={$nums->len()}";

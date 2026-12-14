@@ -1,0 +1,12 @@
+fun main() {
+    const numbers = [1, 2, 3]
+    let doubled = []
+    for n in numbers {
+        doubled.push(n * 2)
+    }
+    let total = 0
+    for d in doubled {
+        total += d
+    }
+    println("{total}")
+}

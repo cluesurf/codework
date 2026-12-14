@@ -1,0 +1,9 @@
+export fun summarize(): U64 {
+  val count = 42u64
+  val scores = [1.5, 2.5]
+  count + scores.len()
+}
+
+export fun main(io: Io): Unit {
+  io.println("${summarize()}")
+}

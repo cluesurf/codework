@@ -1,0 +1,14 @@
+// Checked u8 addition returns an explicit optional, returning none on overflow.
+fn checkedAddU8(a: u8, b: u8) -> ?u8 {
+    let wide = u16(a) + u16(b)
+    if wide > 255 {
+        return none
+    }
+    return u8(wide)
+}
+
+fn main() {
+    let ok = checkedAddU8(200, 50)
+    let overflow = checkedAddU8(250, 10)
+    println(ok ?? 0, overflow == none)
+}

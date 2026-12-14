@@ -1,0 +1,11 @@
+fn sum_pair(a: i32, b: i32) -> i32 {
+    let left = a + 1
+    let right = b + 1
+    return left + right
+}
+
+fn main() {
+    let first = sum_pair(3, 4)
+    let second = sum_pair(0, 0);
+    println("{first} {second}")
+}

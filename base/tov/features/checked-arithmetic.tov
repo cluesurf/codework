@@ -1,0 +1,14 @@
+// Tov sized integer arithmetic checks overflow and traps instead of wrapping silently.
+export function checkedAdd(left: u8, right: u8): u8 throws RangeError {
+  return u8(int(left) + int(right))
+}
+
+const okSum: u8 = try checkedAdd(u8(200), u8(50))
+console.log(okSum)
+
+try {
+  const overflowed: u8 = try checkedAdd(u8(250), u8(10))
+  console.log(overflowed)
+} catch (err) {
+  console.log(err.name)
+}

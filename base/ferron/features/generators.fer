@@ -1,0 +1,17 @@
+use std.env.Env
+
+fn fibonacci() -> Iter[Int] {
+  var a = 0
+  var b = 1
+  while true {
+    yield a
+    let next = a + b
+    a = b
+    b = next
+  }
+}
+
+fn main(env: Env) -> Unit {
+  let first_six: List[Int] = fibonacci().take(6).collect()
+  env.console.print("{first_six}")  // [0, 1, 1, 2, 3, 5]
+}

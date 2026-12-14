@@ -1,0 +1,10 @@
+module string_demo
+
+pub def inspect_greeting : Tuple(String, Int32)
+  greeting = "Hello, \"world\"\n"
+  {greeting, greeting.size}
+end
+
+text, length = inspect_greeting
+puts length
+puts text.ends_with?("\n")

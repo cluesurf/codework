@@ -1,0 +1,9 @@
+fn add(a: i32, b: i32) -> i32 {
+    return a + b
+}
+
+// Run with: calx test
+@test
+fn adds_integers() {
+    assert(add(2, 3) == 5)
+}

@@ -1,0 +1,19 @@
+enum Shape {
+    Circle(f64),
+    Rect(f64, f64),
+}
+
+fn area(shape: Shape) -> f64 {
+    match shape {
+        Circle(radius) => 3.141592653589793 * radius * radius
+        Rect(width, height) => width * height
+    }
+}
+
+fn main() {
+    circle_area := area(Circle(2.0))
+    rect_area := area(Rect(3.0, 4.0))
+    assert fabs(circle_area - 12.566370614359172) < 1.0e-6
+    assert rect_area == 12.0
+    print(fmtf(circle_area, 5), rect_area)
+}

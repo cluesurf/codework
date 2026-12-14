@@ -1,0 +1,15 @@
+fn inspect_widths() -> (Int8, UInt16, Int64, Int, Int, Int) {
+  small: Int8 = 127
+  port: UInt16 = 65535
+  counter: Int64 = 1_000_000_000_000
+  (small, port, counter, Int8.byte_size, UInt16.byte_size, Int64.byte_size)
+}
+
+@test
+fn fixed_width_bounds_and_sizes() {
+  (small, port, counter, s8, u16, s64) = inspect_widths()
+  assert small == 127
+  assert port == 65535
+  assert counter == 1_000_000_000_000
+  assert (s8, u16, s64) == (1, 2, 8)
+}

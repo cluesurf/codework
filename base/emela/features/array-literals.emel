@@ -1,0 +1,14 @@
+import Std.Array.{Array}
+
+fn inspect_primes() -> (Int, Int, Int) {
+  primes = Array.from_list([2, 3, 5, 7, 11])
+  count = Array.length(primes)
+  first = Array.get(primes, 0)
+  last = Array.get(primes, count - 1)
+  (count, first, last)
+}
+
+@test
+fn literal_sequence_bounds() {
+  assert inspect_primes() == (5, 2, 11)
+}

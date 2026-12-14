@@ -1,0 +1,9 @@
+// Returns twice the supplied integer value.
+pub fn double_value(n: i64) -> i64 !{} {
+    return 2 * n; // Multiply the input by 2
+}
+
+fn main() !{ IO } {
+    println(f"{double_value(6)}");
+    println(f"{double_value(-3)}");
+}

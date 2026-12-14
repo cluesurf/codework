@@ -1,0 +1,11 @@
+use std.env.Env
+
+fn format_row(label: String, value: f64) -> String {
+  let row = "{label:<6}={value:.2f}"
+  return row
+}
+
+fn main(env: Env) -> Unit {
+  env.console.print(format_row("pi", 3.14159))  // pi    =3.14
+  env.console.print(format_row("e", 2.71828))   // e     =2.72
+}

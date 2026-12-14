@@ -1,0 +1,15 @@
+fun halvings(start: int64) -> int64 {
+    let n = start
+    let steps: int64 = 0
+    while n > 1 {
+        n = n / 2
+        steps += 1
+    }
+    return steps
+}
+
+fun main() {
+    const four = halvings(16)
+    const zero = halvings(1)
+    println("{four} {zero}")
+}

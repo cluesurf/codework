@@ -1,0 +1,18 @@
+use Whim\Async;
+use Whim\Channel;
+
+function run_two_step_fiber(): vec<string> {
+  $ch = Channel\bounded::<string>(1);
+  $fiber = Async\spawn::<void>(fn(): void {
+    $ch->send('step1')->await();
+    $ch->send('step2')->await();
+  });
+
+  $out = vec[];
+  $out[] = $ch->receive()->await();
+  $out[] = $ch->receive()->await();
+  $fiber->await();
+  return $out;
+}
+
+assert!(run_two_step_fiber() == vec['step1', 'step2']);

@@ -1,0 +1,10 @@
+use std.env.Env
+
+fn line_total(unit_price: Int, quantity: Int) -> Int {
+  return unit_price * quantity
+}
+
+fn main(env: Env) -> Unit {
+  let total: Int = line_total(15, 3)
+  env.console.print("{total}")  // 45
+}

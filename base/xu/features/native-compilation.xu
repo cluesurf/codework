@@ -1,0 +1,8 @@
+// Compile directly to a standalone native binary with zero LLVM or interpreter:
+// xu build hello.xu -o hello && ./hello
+@main
+
+fn main() int {
+    println("Hello, Ada!")
+    << 0
+}

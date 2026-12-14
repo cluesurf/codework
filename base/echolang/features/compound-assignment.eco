@@ -1,0 +1,15 @@
+function bump_slot(array<int32>& $counts, function<int64()> $get_index) : void
+{
+    $counts[$get_index()] += 5;
+}
+
+array<int32> $counts = [10, 20];
+int32 $call_counter = 0;
+
+function<int64()> $next_index = () => {
+    $call_counter += 1;
+    return 1;
+};
+
+bump_slot($counts, $next_index);
+echo "[{$counts[0]}, {$counts[1]}] calls={$call_counter}";

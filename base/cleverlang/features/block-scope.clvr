@@ -1,0 +1,12 @@
+export fun blockScopeDemo(): (I64, I64) {
+  val total = 10i64
+  val innerTotal = {
+    val total = 25i64
+    total
+  }
+  (innerTotal, total)
+}
+
+law block_scope_outer_preserved():
+  blockScopeDemo() == (25i64, 10i64)
+  proof by simp

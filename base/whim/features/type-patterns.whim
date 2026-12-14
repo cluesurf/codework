@@ -1,0 +1,11 @@
+function describe_any(mixed $obj): int {
+  return match ($obj) {
+    $n @ int => $n * 2,
+    $s @ string => length!($s),
+    $_ => 0,
+  };
+}
+
+assert!(describe_any(21) == 42);
+assert!(describe_any('hello') == 5);
+assert!(describe_any(true) == 0);

@@ -1,0 +1,15 @@
+// Computational function extracted cleanly to C/native/Wasm with all law proofs erased.
+export fun maxNat(a: U64, b: U64): U64 =
+  if (a >= b) { a } else { b }
+
+law max_ge_left(a: U64, b: U64):
+  maxNat(a, b) >= a
+  proof by bv
+
+law max_ge_right(a: U64, b: U64):
+  maxNat(a, b) >= b
+  proof by bv
+
+export fun main(io: Io): Unit {
+  io.println("${maxNat(3u64, 8u64)}")
+}

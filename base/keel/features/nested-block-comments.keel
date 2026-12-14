@@ -1,0 +1,15 @@
+module nested_block_comments
+
+fn active_value() -> Int {
+    /* outer block comment disabling an earlier implementation:
+       /* inner block comment around a disabled expression:
+          let stale = 10 + 20
+       */
+       return 0
+    */
+    42
+}
+
+test "tracks nested block comment depth cleanly" {
+    assert_eq(active_value(), 42)
+}

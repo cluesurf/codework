@@ -1,0 +1,18 @@
+import stdlib.*;
+
+func clamp(value int, low int, high int) int {
+  if (value < low) {
+    return low;
+  }
+  if (value > high) {
+    return high;
+  }
+  return value;
+}
+
+exported func main() {
+  vassert(clamp(15, 0, 10) == 10, "above high");
+  vassert(clamp(-3, 0, 10) == 0, "below low");
+  vassert(clamp(7, 0, 10) == 7, "in range");
+  println(clamp(15, 0, 10));
+}

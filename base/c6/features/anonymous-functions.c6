@@ -1,0 +1,16 @@
+#include <stdio.h>
+
+closure int(int) make_adder(int step)
+{
+    return int(int value) {
+        return value + step;
+    };
+}
+
+int main(void)
+{
+    closure int(int) add_five = make_adder(5);
+    closure int(int) add_ten = make_adder(10);
+    printf("%d %d\n", add_five(7), add_ten(3));
+    return 0;
+}

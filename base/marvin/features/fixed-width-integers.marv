@@ -1,0 +1,9 @@
+fn main() {
+    small: i8 = 127
+    port: u16 = 65535
+    counter: i64 = 1_000_000_000_000
+    assert sizeof[i8]() == 1
+    assert sizeof[u16]() == 2
+    assert sizeof[i64]() == 8
+    print(small, sizeof[i8](), port, sizeof[u16](), counter, sizeof[i64]())
+}

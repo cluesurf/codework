@@ -1,0 +1,22 @@
+fn add_one(x: i64) -> i64 {
+    x + 1
+}
+
+fn square(x: i64) -> i64 {
+    x * x
+}
+
+fn apply_all(ops: []fn(i64) -> i64, value: i64) -> i64 {
+    current := value
+    for op in ops {
+        current = op(current)
+    }
+    current
+}
+
+fn main() {
+    ops := []fn(i64) -> i64{add_one, square}
+    result := apply_all(ops, 3)
+    assert result == 16
+    print(result)
+}

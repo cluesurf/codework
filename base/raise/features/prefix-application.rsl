@@ -1,0 +1,17 @@
+scheme PREFIX_APPLICATION =
+  class
+    value
+      add : Int >< Int -> Int
+      add(x, y) is x + y,
+
+      mul : Int >< Int -> Int
+      mul(x, y) is x * y,
+
+      compute_scaled : Int >< Int >< Int -> Int
+      compute_scaled(a, b, c) is
+        mul(add(a, b), c)
+
+    test_case
+      [scaled_first] compute_scaled(3, 4, 5) = 35,
+      [scaled_second] compute_scaled(2, 6, 3) = 24
+  end

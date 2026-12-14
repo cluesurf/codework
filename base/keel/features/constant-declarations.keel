@@ -1,0 +1,11 @@
+module constant_declarations
+
+const MAX_RETRIES: Int = 3
+
+fn total_attempts(extra: Int) -> Int {
+    MAX_RETRIES + extra
+}
+
+test "uses compile-time constant declarations" {
+    assert_eq(total_attempts(2), 5)
+}

@@ -1,0 +1,11 @@
+function lookup_port(string $service): int {
+  $ports = dict[
+    'http' => 80,
+    'https' => 443,
+    'ssh' => 22,
+  ];
+  return $ports[$service];
+}
+
+assert!(lookup_port('https') == 443);
+assert!(lookup_port('ssh') == 22);

@@ -1,0 +1,24 @@
+{
+  "slug": "stan",
+  "name": "Stan",
+  "category": "dsl",
+  "tags": [
+    "probabilistic",
+    "statistical",
+    "autodiff",
+    "transpiler",
+    "aot"
+  ],
+  "entry": "test.stan",
+  "codeEntry": "code.stan",
+  "testEntry": "test.stan",
+  "versionCommand": [
+    "stanc",
+    "--version"
+  ],
+  "runCommand": [
+    "stanc",
+    "--o={artifact}",
+    "{source}"
+  ]
+}

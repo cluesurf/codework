@@ -1,0 +1,11 @@
+export fun maskPin(pin: Secret<I64>): Secret<I64> {
+  val masked: Secret<I64> = pin +% 1i64
+  masked
+}
+
+export fun auditBoundary(pin: Secret<I64>): I64 {
+  val publicLog: I64 = 0i64
+  // val leaked: I64 = pin // Compile-time error: Secret<I64> cannot flow to public I64.
+  val audited = declassify(maskPin(pin))
+  publicLog + audited
+}

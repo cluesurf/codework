@@ -1,0 +1,7 @@
+// Compile to a portable WebAssembly module exporting `add`:
+// xu build --target wasm32 add.xu -o add.wasm
+
+@export("add")
+pub fn add(first int, second int) int {
+    << first + second
+}

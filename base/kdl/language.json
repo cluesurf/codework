@@ -1,0 +1,22 @@
+{
+  "slug": "kdl",
+  "name": "KDL",
+  "category": "standard",
+  "tags": [
+    "data_serialization",
+    "configuration",
+    "standard_library"
+  ],
+  "entry": "test.kdl",
+  "codeEntry": "code.kdl",
+  "testEntry": "test.kdl",
+  "versionCommand": [
+    "kdl-fmt",
+    "--version"
+  ],
+  "runCommand": [
+    "kdl-fmt",
+    "check",
+    "{code}"
+  ]
+}

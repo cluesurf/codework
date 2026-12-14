@@ -1,0 +1,10 @@
+use Whim\Math;
+
+type Point2D = (float, float);
+
+function manhattan(Point2D $point): float {
+  ($x, $y) = $point;
+  return Math\abs($x) + Math\abs($y);
+}
+
+assert!(manhattan((3.0, 4.0)) == 7.0);

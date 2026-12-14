@@ -1,0 +1,15 @@
+pub fn first_even(numbers: &Vec<i64>) -> i64 !{} {
+    for value in numbers {
+        if value % 2 == 0 {
+            return value;
+        }
+    }
+    return -1;
+}
+
+fn main() !{ IO } {
+    val sample_a: Vec<i64> = [1, 3, 8, 10];
+    val sample_b: Vec<i64> = [1, 3, 5];
+    println(f"{first_even(&sample_a)}");
+    println(f"{first_even(&sample_b)}");
+}

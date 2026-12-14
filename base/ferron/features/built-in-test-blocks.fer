@@ -1,0 +1,9 @@
+fn add(a: Int, b: Int) -> Int {
+  return a + b
+}
+
+// Discovered and executed directly via `anvil test` with zero external framework.
+#[test("adds integers")]
+fn adds_integers() -> Unit {
+  expect.equal(add(2, 3), 5)
+}

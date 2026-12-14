@@ -1,0 +1,9 @@
+// The official czls server provides hover type info `(name: string) -> string`
+// and go-to-definition for greet across LSP editors.
+fun greet(name: string) -> string {
+    return "Hello, {name}!"
+}
+
+fun main() {
+    println(greet("Ada"))
+}

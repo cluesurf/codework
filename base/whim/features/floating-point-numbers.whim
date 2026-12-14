@@ -1,0 +1,13 @@
+use Whim\Float;
+
+function circle_area(float $radius): float {
+  return 3.141592653589793 * $radius * $radius;
+}
+
+$area = circle_area(2.5);
+$inf = 1.0 / 0.0;
+$nan = 0.0 / 0.0;
+
+assert!($area > 19.6349 && $area < 19.6350);
+assert!(Float\is_infinite($inf));
+assert!(Float\is_nan($nan) && $nan != $nan);

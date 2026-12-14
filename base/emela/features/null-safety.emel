@@ -1,0 +1,16 @@
+fn find_city(code: String) -> Option[String] {
+  code match {
+    "BKY" -> Some("Berkeley")
+    _     -> None
+  }
+}
+
+fn city_or_unknown(code: String) -> String {
+  find_city(code) |> Option.or("unknown")
+}
+
+@test
+fn safe_optional_lookup() {
+  assert city_or_unknown("BKY") == "Berkeley"
+  assert city_or_unknown("ZZZ") == "unknown"
+}

@@ -1,0 +1,20 @@
+export function runWithCleanup(shouldFail: bool, log: string[]): void throws Error {
+  try {
+    log.push("open")
+    if (shouldFail) {
+      throw new Error("boom")
+    }
+  } finally {
+    log.push("closed")
+  }
+}
+
+const okLog: string[] = []
+try runWithCleanup(false, okLog)
+
+const failLog: string[] = []
+try {
+  try runWithCleanup(true, failLog)
+} catch {
+  console.log(okLog, failLog)
+}

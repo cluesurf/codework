@@ -1,0 +1,9 @@
+#include <stdio.h>
+
+extern int abs(int value);
+
+int main(void)
+{
+    printf("%d %d\n", abs(-42), abs(17));
+    return 0;
+}

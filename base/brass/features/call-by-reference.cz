@@ -1,0 +1,12 @@
+fun swap_values(left: ref(mut(int64)), right: ref(mut(int64))) {
+    const saved = left
+    left = right
+    right = saved
+}
+
+fun main() {
+    let alpha: int64 = 10
+    let beta: int64 = 25
+    swap_values(alpha, beta)
+    println("alpha={alpha} beta={beta}")
+}

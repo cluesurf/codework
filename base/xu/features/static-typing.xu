@@ -1,0 +1,11 @@
+@main
+
+fn line_total(unit_price int, quantity int) int {
+    << unit_price * quantity
+}
+
+fn main() int {
+    total := line_total(15, 3)
+    println("${total}")
+    << 0
+}

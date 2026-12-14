@@ -1,0 +1,12 @@
+# Start the built-in LSP server over stdio:
+# emela lsp
+# Hovering over `greet` reports `(name: String) -> String` with its definition span.
+
+pub fn greet(name: String) -> String {
+  "Hello, #{name}!"
+}
+
+@test
+fn greet_signature() {
+  assert greet("Ada") == "Hello, Ada!"
+}

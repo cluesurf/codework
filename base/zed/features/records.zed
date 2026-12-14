@@ -1,0 +1,8 @@
+struct Book { title: Utf8String, pages: int }
+
+formatSummary(book: Book) -> Utf8String = "${book.title} (${book.pages} pages)";
+
+main() -> Utf8String {
+  book = Book(title: "SICP", pages: 657);
+  formatSummary(book)
+}

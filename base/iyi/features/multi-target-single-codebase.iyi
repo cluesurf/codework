@@ -1,0 +1,10 @@
+# Compile this shared module across native and WebAssembly targets:
+# iyi build --target aarch64-macos -o greeter-native greeter.iyi
+# iyi build --target wasm32-wasi -o greeter.wasm greeter.iyi
+module greeter
+
+pub def greet(name : String) : String
+  "Hello, #{name}!"
+end
+
+puts greet("Ada")

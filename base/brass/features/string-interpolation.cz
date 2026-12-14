@@ -1,0 +1,7 @@
+fun format_status(name: string, unread_count: int64) -> string {
+    return "Hello, {name} ({unread_count} unread)"
+}
+
+fun main() {
+    println(format_status("Ada", 3))
+}

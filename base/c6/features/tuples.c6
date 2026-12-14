@@ -1,0 +1,8 @@
+#include <stdio.h>
+
+int main(void)
+{
+    (const char *, int) pioneer = ("Ada", 1843);
+    printf("first=%s second=%d\n", pioneer.0, pioneer.1);
+    return 0;
+}

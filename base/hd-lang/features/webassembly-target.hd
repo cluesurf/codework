@@ -2,3 +2,8 @@
 #   hd build --target wasm webassembly-target.hd -o add.wasm
 pub fn add(a: i32, b: i32) -> i32:
     return a + b
+
+tests:
+    use std.testing.{assert_equal}
+    it("exports add for wasm hosts"):
+        assert_equal(add(20, 22), 42)

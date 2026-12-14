@@ -1,0 +1,7 @@
+export fun formatStatus(name: &String, unreadCount: U64): String =
+  "Hello, ${name} (${unreadCount} unread)"
+
+export fun main(io: Io): Unit {
+  val user = "Ada"
+  io.println(formatStatus(&user, 3u64))
+}

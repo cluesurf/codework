@@ -1,0 +1,13 @@
+# Compile this identical module to multiple targets:
+# emela build --target js
+# emela build --target native
+# emela build --target wasm
+
+pub fn greet(name: String) -> String {
+  "Hello, #{name}!"
+}
+
+@test
+fn shared_target_output() {
+  assert greet("Ada") == "Hello, Ada!"
+}

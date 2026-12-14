@@ -1,0 +1,27 @@
+enum PortError {
+    InvalidPort,
+    OutOfRange,
+}
+
+fn parse_port(text: String) -> u16 ! PortError {
+    let parsed = i32.parse(text) else {
+        fail PortError.InvalidPort
+    }
+    if parsed < 1 || parsed > 65535 {
+        fail PortError.OutOfRange
+    }
+    return parsed as u16
+}
+
+fn main() {
+    match parse_port("8080") {
+        Ok(port) => println("{port}"),
+        Err(PortError.InvalidPort) => println("error.InvalidPort"),
+        Err(PortError.OutOfRange) => println("error.OutOfRange"),
+    }
+    match parse_port("0") {
+        Ok(port) => println("{port}"),
+        Err(PortError.InvalidPort) => println("error.InvalidPort"),
+        Err(PortError.OutOfRange) => println("error.OutOfRange"),
+    }
+}

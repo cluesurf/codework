@@ -1,0 +1,7 @@
+// Doubles an integer by multiplying by two.
+function double_value(int $n): int {
+  return 2 * $n; // multiply input by 2
+}
+
+assert!(double_value(6) == 12);
+assert!(double_value(-3) == -6);

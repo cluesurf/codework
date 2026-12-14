@@ -1,0 +1,17 @@
+base := 10
+
+fn add_base(x: i64) -> i64 {
+    x + base
+}
+
+fn caller() -> (i64, i64) {
+    base := 100
+    (add_base(5), base)
+}
+
+fn main() {
+    lexical_sum, caller_local := caller()
+    assert lexical_sum == 15
+    assert caller_local == 100
+    print(lexical_sum, caller_local)
+}

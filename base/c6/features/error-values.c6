@@ -1,0 +1,27 @@
+#include <stdio.h>
+
+int!error safe_div(int numerator, int divisor)
+{
+    if (divisor == 0) {
+        return err(1, "#DIV/0!");
+    }
+    return numerator / divisor;
+}
+
+int!error eval_formula(int divisor)
+{
+    int quotient = try safe_div(10, divisor);
+    return quotient + 5;
+}
+
+int main(void)
+{
+    int ok = eval_formula(5) catch e { return 1; };
+    printf("divisor=5 -> %d\n", ok);
+    int bad = eval_formula(0) catch e {
+        printf("divisor=0 -> %s\n", e.msg);
+        return 0;
+    };
+    (void)bad;
+    return 0;
+}

@@ -1,0 +1,21 @@
+import stdlib.*;
+import stdlib.collections.list.*;
+
+func firstEven(nums &List<int>) int {
+  foreach n in nums {
+    if (mod(n, 2) == 0) {
+      return n;
+    }
+  }
+  return -1;
+}
+
+exported func main() {
+  with_even = List<int>();
+  foreach v in [#](1, 3, 8, 10) { with_even.add(v); }
+  odds_only = List<int>();
+  foreach v in [#](1, 3, 5) { odds_only.add(v); }
+  vassert(firstEven(&with_even) == 8, "expected 8");
+  vassert(firstEven(&odds_only) == -1, "expected -1");
+  println(firstEven(&with_even));
+}

@@ -3,9 +3,7 @@ use std.ops.{defer}
 pub fn run_with_trace() -> List[string]:
     mut trace: List[string] = []
     trace.push("open")
-    _close_guard := defer(fn() -> void:
-        trace.push("close")
-    )
+    _close_guard := defer(fn() -> void: trace.push("close"))
     trace.push("work")
     return trace
 

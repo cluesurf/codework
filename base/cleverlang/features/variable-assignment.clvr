@@ -1,0 +1,10 @@
+export fun finalScore(): I64 {
+  var score: I64 = 10i64
+  score = score + 15i64
+  score = 40i64
+  score
+}
+
+law final_score_is_forty():
+  finalScore() == 40i64
+  proof by simp

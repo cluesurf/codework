@@ -1,0 +1,11 @@
+fn sum_pair(a: Int, b: Int) -> Int {
+  left = a + 1
+  right = b + 1
+  left + right
+}
+
+@test
+fn sum_pair_cases() {
+  assert sum_pair(3, 4) == 9
+  assert sum_pair(0, 0) == 2
+}

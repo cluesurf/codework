@@ -1,0 +1,11 @@
+// Emit readable C source and compile with Clang:
+// calx build --emit-c greet.calx -o greet.c
+// clang -O2 greet.c -o greet && ./greet
+fn greet(name: String) -> String {
+    return "Hello, {name}!"
+}
+
+fn main() {
+    let message = greet("Ada")
+    println("{message}")
+}

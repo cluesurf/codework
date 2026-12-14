@@ -1,0 +1,20 @@
+use std.env.Env
+use std.math
+
+type Shape =
+  | Circle(radius: f64)
+  | Rect(width: f64, height: f64)
+
+fn area(shape: Shape) -> f64 {
+  return match shape {
+    Circle(radius) => math.PI * radius * radius
+    Rect(width, height) => width * height
+  }
+}
+
+fn main(env: Env) -> Unit {
+  let shapes: List[Shape] = [Circle(2.0), Rect(3.0, 4.0)]
+  for shape in shapes {
+    env.console.print("{area(shape):.5f}")
+  }
+}

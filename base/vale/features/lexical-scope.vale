@@ -1,0 +1,14 @@
+import stdlib.*;
+
+func runWithCallerScope<F>(callback &F) int {
+  base = 100;
+  return callback(5);
+}
+
+exported func main() {
+  base = 10;
+  add_base = (x int) => { x + base };
+  result = runWithCallerScope(&add_base);
+  vassert(result == 15, "lexical base = 10 should yield 15");
+  println(result);
+}

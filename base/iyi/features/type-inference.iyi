@@ -1,0 +1,11 @@
+module inference_demo
+
+pub def sum_doubled : Int32
+  numbers = [1, 2, 3]
+  doubled = numbers.map { |n| n * 2 }
+  total = 0
+  doubled.each { |n| total += n }
+  total
+end
+
+puts sum_doubled

@@ -1,0 +1,16 @@
+@main
+
+struct Book {
+    title string
+    pages int
+}
+
+fn format_book(book &Book) string {
+    << "${book.title} (${book.pages} pages)"
+}
+
+fn main() int {
+    book := Book{title: "SICP", pages: 657}
+    println(format_book(&book))
+    << 0
+}

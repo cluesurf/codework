@@ -1,0 +1,18 @@
+// if / else if / else statements execute only the single matching branch.
+fn recordSign(n: int, inout log: Vec[String]) {
+    if n > 0 {
+        log.push("pos")
+    } else if n == 0 {
+        log.push("zero")
+    } else {
+        log.push("neg")
+    }
+}
+
+fn main() {
+    var log = Vec[String].new()
+    recordSign(4, &log)
+    recordSign(0, &log)
+    recordSign(-9, &log)
+    println(log.len())
+}

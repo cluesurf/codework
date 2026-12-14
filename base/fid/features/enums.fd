@@ -1,0 +1,20 @@
+pub enum TrafficLight {
+    Red,
+    Yellow,
+    Green,
+}
+
+pub fn next_light(light: TrafficLight) -> TrafficLight !{} {
+    match light {
+        TrafficLight::Red => return TrafficLight::Green,
+        TrafficLight::Green => return TrafficLight::Yellow,
+        TrafficLight::Yellow => return TrafficLight::Red,
+    }
+}
+
+fn main() !{ IO } {
+    val first = next_light(TrafficLight::Red);
+    val second = next_light(first);
+    val third = next_light(second);
+    println(f"cycled={third == TrafficLight::Red}");
+}

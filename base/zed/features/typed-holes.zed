@@ -1,0 +1,7 @@
+// Run `zedc query typed-holes.zed --holes --json` to inspect the hole:
+// Expected type: `int`
+// In-scope bindings: `f: int -> int`, `x: int`
+// Suggested repair: `f(x)`
+apply_twice(f: int -> int, x: int) -> int = f(?);
+
+main() -> int = apply_twice(n -> n + 3, 4);

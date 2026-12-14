@@ -1,0 +1,21 @@
+fun divide(numerator: float64, divisor: float64) -> float64! {
+    if divisor == 0.0 {
+        return error("#DIV/0!")
+    }
+    return numerator / divisor
+}
+
+fun formula(divisor: float64) -> float64! {
+    return divide(10.0, divisor)! + 5.0
+}
+
+fun main() {
+    match formula(5.0) {
+        Ok { value } => println("{value}"),
+        Err { error } => println(error),
+    }
+    match formula(0.0) {
+        Ok { value } => println("{value}"),
+        Err { error } => println(error),
+    }
+}

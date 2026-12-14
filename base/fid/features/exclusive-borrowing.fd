@@ -1,0 +1,10 @@
+pub fn append_value(list: &mut Vec<i64>, value: i64) !{} {
+    list.push(value);
+}
+
+fn main() !{ IO } {
+    var numbers: Vec<i64> = [1, 2];
+    append_value(&mut numbers, 9);
+    // Holding two &mut borrows of numbers at once fails compilation.
+    println(f"[{numbers[0]}, {numbers[1]}, {numbers[2]}]");
+}

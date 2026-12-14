@@ -1,0 +1,13 @@
+scheme NESTED_COMMENTS =
+  class
+    value
+      active_value : Unit -> Int
+      active_value() is
+        /* Outer disabled block
+           /* Inner disabled expression: 10 + 20 */
+           still commented out */
+        42
+
+    test_case
+      [returns_active] active_value() = 42
+  end

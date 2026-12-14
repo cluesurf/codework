@@ -1,0 +1,22 @@
+interface Greeter
+{
+    function greet(string $name) : string;
+}
+
+struct FriendlyGreeter : Greeter
+{
+    string $prefix;
+
+    function greet(string $name) : string
+    {
+        return "{$this->prefix}, {$name}!";
+    }
+}
+
+function welcome<G : Greeter>(const G& $greeter, string $name) : string
+{
+    return $greeter->greet($name);
+}
+
+FriendlyGreeter $greeter = FriendlyGreeter("Hello");
+echo welcome($greeter, "Ada");

@@ -1,0 +1,28 @@
+scheme NAMESPACES =
+  class
+    object Csv :
+      class
+        value
+          format : Text* -> Text
+          format(xs) is
+            if xs = <. .> then ""
+            elsif tl xs = <. .> then hd xs
+            else hd xs ^ "," ^ format(tl xs)
+            end
+      end
+
+    object Tsv :
+      class
+        value
+          format : Text* -> Text
+          format(xs) is
+            if xs = <. .> then ""
+            elsif tl xs = <. .> then hd xs
+            else hd xs ^ "\t" ^ format(tl xs)
+            end
+      end
+
+    test_case
+      [csv_fmt] Csv.format(<. "a", "b" .>) = "a,b",
+      [tsv_fmt] Tsv.format(<. "a", "b" .>) = "a\tb"
+  end

@@ -1,0 +1,7 @@
+const int32 $port = 8080;
+int32 $next_port = $port + 1;
+
+// Rejected at compile time: `const` bindings cannot be reassigned.
+// $port = 9090;
+
+echo "port={$port} next_port={$next_port}";

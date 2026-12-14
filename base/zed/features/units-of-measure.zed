@@ -1,0 +1,9 @@
+computeSpeed(distance: f64 with units("m"), elapsed: f64 with units("s")) -> f64 with units("m/s") =
+  distance / elapsed;
+
+main() -> f64 with units("m/s") {
+  distance = 100.0 with units("m");
+  elapsed = 10.0 with units("s");
+  // `(5.0 with units("m")) + (2.0 with units("s"))` fails at compile time with unit mismatch.
+  computeSpeed(distance, elapsed)
+}

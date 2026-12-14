@@ -1,0 +1,9 @@
+// Higher-order functions accept function values and invoke them directly.
+fn applyTwice(action: fn(int) -> int, value: int) -> int {
+    return action(action(value))
+}
+
+fn main() {
+    println(applyTwice((x: int) => x + 3, 4))
+    println(applyTwice((x: int) => x * 2, 3))
+}

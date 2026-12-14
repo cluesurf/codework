@@ -13,6 +13,9 @@ pub fn main() -> void $ Console:
     head := box(Node { value: "head", next: .Some(middle) })
     create_orphan_cycle()
     # WasmGC tracing reclaims the unreachable cycle while keeping head live.
-    if let .Some(m) = head.next:
-        if let .Some(t) = m.next:
-            println(t.value)
+    match head.next:
+        .Some(m) =>
+            match m.next:
+                .Some(t) => println(t.value)
+                .None => println("missing")
+        .None => println("missing")

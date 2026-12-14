@@ -1,0 +1,11 @@
+/**
+ * Doubles an integer value.
+ *
+ * @param int $n Input integer to scale.
+ * @return int Twice the supplied integer.
+ */
+function double(int $n): int {
+  return $n * 2;
+}
+
+assert!(double(6) == 12);

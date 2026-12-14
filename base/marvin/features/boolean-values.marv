@@ -1,0 +1,12 @@
+// Marvin requires strict bool values in conditions; `if 1 {}` fails with E0409.
+fn main() {
+    is_ready := true
+    has_error := false
+    can_run := is_ready && !has_error
+    failed := !is_ready || has_error
+    ordered := false || 3 > 5
+    assert can_run == true
+    assert failed == false
+    assert ordered == false
+    print(can_run, failed, ordered)
+}

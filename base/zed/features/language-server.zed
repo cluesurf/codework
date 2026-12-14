@@ -1,0 +1,6 @@
+//! Hovering `greet` in `zedc lsp` reports `(name: Utf8String) -> Utf8String`.
+
+/// Formats a greeting message for [name].
+greet(name: Utf8String) -> Utf8String = "Hello, ${name}!";
+
+main() -> Utf8String = greet("Ada");

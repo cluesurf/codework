@@ -1,0 +1,10 @@
+fn summarize() -> Int {
+  count = 42
+  scores = [1.5, 2.5]
+  count + List.length(scores)
+}
+
+@test
+fn local_types_deduced() {
+  assert summarize() == 44
+}

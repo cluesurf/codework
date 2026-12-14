@@ -1,0 +1,11 @@
+function read_unchecked(const array<int32>& $items, int64 $index) : int32
+{
+    // Raw pointer dereference outside `unsafe` is rejected at compile time.
+    unsafe {
+        ptr<int32> $base = &$items[0];
+        return *($base + $index);
+    }
+}
+
+array<int32> $numbers = [10, 20, 30];
+echo read_unchecked($numbers, 2);

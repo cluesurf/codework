@@ -1,0 +1,20 @@
+trait Summarizable {
+  fn summary(self) -> String
+}
+
+type Article(title: String)
+
+impl Article: Summarizable {
+  fn summary(self) -> String {
+    "Article: #{self.title}"
+  }
+}
+
+fn render_summary[T: Summarizable](item: T) -> String {
+  Summarizable.summary(item)
+}
+
+@test
+fn trait_bound_dispatch() {
+  assert render_summary(Article(title: "Notes")) == "Article: Notes"
+}

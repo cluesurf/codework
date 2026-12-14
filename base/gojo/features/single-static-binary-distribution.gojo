@@ -1,0 +1,5 @@
+// Build a statically linked executable: gojo build --static hello.gojo -o hello
+// Inspect with `ldd ./hello` (0 external shared libraries) and run `./hello`.
+fn main() {
+    println("Hello, Ada!")
+}

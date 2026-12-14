@@ -1,0 +1,11 @@
+export fun findCity(code: &String): String? =
+  if (*code == "BKY") { "Berkeley" } else { null }
+
+export fun cityOrUnknown(code: &String): String =
+  findCity(code) ?: "unknown"
+
+export fun main(io: Io): Unit {
+  val known = "BKY"
+  val missing = "ZZZ"
+  io.println("${cityOrUnknown(&known)} ${cityOrUnknown(&missing)}")
+}

@@ -1,0 +1,15 @@
+interface Greeter {
+  public function greet(string $name): string;
+}
+
+final class FriendlyGreeter implements Greeter {
+  public function greet(string $name): string {
+    return 'Hello, ' . $name . '!';
+  }
+}
+
+function welcome(Greeter $greeter): string {
+  return $greeter->greet('Ada');
+}
+
+assert!(welcome(new FriendlyGreeter()) == 'Hello, Ada!');

@@ -1,0 +1,8 @@
+struct Product { label: Utf8String, price: int }
+
+printLabel(item: { label: Utf8String }) -> Utf8String = "Label is ${item.label}";
+
+main() -> Utf8String {
+  tea = Product(label: "Tea", price: 5);
+  printLabel(tea)
+}

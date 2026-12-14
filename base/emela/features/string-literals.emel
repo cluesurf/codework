@@ -1,0 +1,11 @@
+fn build_greeting() -> String {
+  greeting = "Hello, \"world\"\n"
+  greeting
+}
+
+@test
+fn greeting_escapes_and_length() {
+  greeting = build_greeting()
+  assert String.ends_with(greeting, "\n")
+  assert String.length(greeting) == 15
+}

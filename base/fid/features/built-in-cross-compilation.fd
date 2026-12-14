@@ -1,0 +1,6 @@
+// Cross-compile from a single host with built-in target flags:
+//   fid emit --target=x86_64-linux built-in-cross-compilation.fd -o hello-linux
+//   fid emit --target=aarch64-macos built-in-cross-compilation.fd -o hello-macos
+fn main() !{ IO } {
+    println("Hello, Ada!");
+}

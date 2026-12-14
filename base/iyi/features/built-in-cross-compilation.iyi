@@ -1,0 +1,6 @@
+# Cross-compile from one host without external sysroots:
+# iyi build --target x86_64-linux -o hello-linux hello.iyi
+# iyi build --target aarch64-macos -o hello-macos hello.iyi
+module main
+
+puts "Hello, Ada!"

@@ -1,0 +1,31 @@
+{
+  "slug": "civet",
+  "name": "Civet",
+  "category": "standard",
+  "tags": [
+    "functional",
+    "transpiler",
+    "javascript",
+    "garbage_collected",
+    "indentation",
+    "standard_library"
+  ],
+  "entry": "test.civet",
+  "codeEntry": "code.civet",
+  "testEntry": "test.civet",
+  "versionCommand": [
+    "civet",
+    "--version"
+  ],
+  "buildCommand": [
+    "civet",
+    "-c",
+    "{source}",
+    "-o",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "node",
+    "{artifact}"
+  ]
+}

@@ -1,0 +1,13 @@
+pub fn lookup_port(service: str) -> i64 !{} {
+    val ports = {
+        "http": 80,
+        "https": 443,
+        "ssh": 22,
+    };
+    return ports[service];
+}
+
+fn main() !{ IO } {
+    println(f"{lookup_port("https")}");
+    println(f"{lookup_port("ssh")}");
+}

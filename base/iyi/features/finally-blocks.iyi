@@ -1,0 +1,14 @@
+module ensure_demo
+
+pub def run_with_cleanup(should_fail : Bool, log : Array(String)) : Nil
+  begin
+    log << "open"
+    raise "operation failed" if should_fail
+  ensure
+    log << "closed"
+  end
+end
+
+log = Array(String).new
+run_with_cleanup(false, log)
+puts log.join(",")

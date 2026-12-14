@@ -1,0 +1,13 @@
+struct SumGrammar grammar {
+  left: digit+ space* "+" space* right: digit+
+}
+
+evalSum(src: Utf8String) -> int | #parseError {
+  parsed = SumGrammar.parseText(src);
+  match parsed {
+    #parseError -> #parseError,
+    expr -> expr.left.toInt + expr.right.toInt,
+  }
+}
+
+main() -> (int | #parseError, int | #parseError) = (evalSum("14 + 28"), evalSum("3 + 4"));

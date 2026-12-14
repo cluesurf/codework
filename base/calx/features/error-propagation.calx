@@ -1,0 +1,28 @@
+fn parse_port(raw: String) -> u16 ! String {
+    let parsed = i32.parse(raw) else { fail "invalid port" }
+    if parsed < 1 || parsed > 65535 { fail "out of range" }
+    return parsed as u16
+}
+
+fn check_privileged(port: u16) -> u16 ! String {
+    if port < 1024u16 { fail "privileged port" }
+    return port
+}
+
+fn open_port(raw: String) -> u16 ! String {
+    let port = try parse_port(raw)
+    return try check_privileged(port)
+}
+
+fn format_port(result: u16 ! String) -> String {
+    return match result {
+        Ok(p) => "Ok({p})",
+        Err(msg) => "Err({msg})",
+    }
+}
+
+fn main() {
+    let ok_out = format_port(open_port("8080"))
+    let err_out = format_port(open_port("80"))
+    println("{ok_out} {err_out}")
+}

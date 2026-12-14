@@ -1,0 +1,11 @@
+module named_arguments
+
+fn connect(host: String, port: Int, tls: Bool) -> String {
+    let scheme = if tls { "https" } else { "http" }
+    "{scheme}://{host}:{port}"
+}
+
+test "binds reordered call arguments by parameter name" {
+    let url = connect(tls: true, port: 443, host: "example.com")
+    assert_eq(url, "https://example.com:443")
+}

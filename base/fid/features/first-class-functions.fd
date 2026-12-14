@@ -1,0 +1,20 @@
+fn add_one(x: i64) -> i64 !{} {
+    return x + 1;
+}
+
+fn square(x: i64) -> i64 !{} {
+    return x * x;
+}
+
+pub fn apply_all(operations: &Vec<fn(i64) -> i64>, start: i64) -> i64 !{} {
+    var current: i64 = start;
+    for operation in operations {
+        current = operation(current);
+    }
+    return current;
+}
+
+fn main() !{ IO } {
+    val pipeline: Vec<fn(i64) -> i64> = [add_one, square];
+    println(f"{apply_all(&pipeline, 3)}");
+}

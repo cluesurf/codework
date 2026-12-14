@@ -1,0 +1,11 @@
+fn compute_next_port() -> Int {
+  port = 8080
+  next_port = port + 1
+  # Reassigning `port = 9090` is a compile-time immutability error in Emela.
+  next_port
+}
+
+@test
+fn port_binding_stays_constant() {
+  assert compute_next_port() == 8081
+}

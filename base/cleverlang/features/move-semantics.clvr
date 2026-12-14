@@ -1,0 +1,8 @@
+export fun consume(text: String): U64 = text.len()
+
+export fun main(io: Io): Unit {
+  val ownedText = String.from("hello")
+  val length = consume(ownedText)
+  // ownedText.len() // Compile-time error: use of moved value ownedText.
+  io.println("${length}")
+}

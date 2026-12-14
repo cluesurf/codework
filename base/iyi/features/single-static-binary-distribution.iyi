@@ -1,0 +1,6 @@
+# Build a fully statically linked executable with zero shared-library deps:
+# iyi build --release --static -o hello hello.iyi
+# ldd ./hello
+module main
+
+puts "Hello, Ada!"

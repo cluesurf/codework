@@ -1,0 +1,22 @@
+namespace Stats {
+  function min(int $a, int $b): int {
+    return $a <= $b ? $a : $b;
+  }
+
+  function max(int $a, int $b): int {
+    return $a >= $b ? $a : $b;
+  }
+
+  function abs(int $x): int {
+    return $x < 0 ? -$x : $x;
+  }
+}
+
+namespace App {
+  use Stats\min;
+  use Stats\max;
+
+  assert!(min(3, 7) == 3);
+  assert!(max(3, 7) == 7);
+  // Calling abs(-3) here is an unbound-name error because abs was not imported.
+}

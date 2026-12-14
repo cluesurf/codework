@@ -1,0 +1,9 @@
+// Compile to WebAssembly via LLVM wasm32 backend:
+// echoc build --target wasm32-unknown-unknown add.eco -o add.wasm
+#[export("add")]
+function add(int32 $a, int32 $b) : int32
+{
+    return $a + $b;
+}
+
+echo add(20, 22);

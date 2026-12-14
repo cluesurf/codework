@@ -1,0 +1,10 @@
+export fun nextServicePort(): U16 {
+  val port: U16 = 8080u16
+  val nextPort = port + 1u16
+  // port = 9090u16 // Compile-time error: cannot reassign immutable binding port.
+  nextPort
+}
+
+law next_port_value():
+  nextServicePort() == 8081u16
+  proof by simp

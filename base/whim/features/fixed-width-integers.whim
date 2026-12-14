@@ -1,0 +1,12 @@
+use Whim\Refine\Int8;
+use Whim\Refine\Uint16;
+
+function inspect_widths(Int8 $small, Uint16 $port, int $counter): (int, int, int) {
+  assert!($small == 127);
+  assert!($port == 65535);
+  assert!($counter == 1000000000000);
+  // Int8 fits 1 byte, Uint16 fits 2 bytes, int (64-bit signed) occupies 8 bytes.
+  return (1, 2, 8);
+}
+
+assert!(inspect_widths(127, 65535, 1000000000000) == (1, 2, 8));

@@ -1,0 +1,28 @@
+error InvalidPort(reason: String)
+error PrivilegedPort(port: Int)
+
+fn parse_port(raw: String) -> Int fails InvalidPort {
+  Int.parse(raw) match {
+    Some(port) where port >= 1 && port <= 65535 -> port
+    _ -> fail InvalidPort(reason: "invalid port")
+  }
+}
+
+fn check_privileged(port: Int) -> Int fails PrivilegedPort {
+  if port < 1024 { fail PrivilegedPort(port:) } else { port }
+}
+
+fn open_port(raw: String) -> Result[Int, String] {
+  {
+    Ok(check_privileged(parse_port(raw)))
+  } escape {
+    InvalidPort(reason:) -> Err(reason)
+    PrivilegedPort(_)    -> Err("privileged port")
+  }
+}
+
+@test
+fn propagate_typed_errors() {
+  assert open_port("8080") == Ok(8080)
+  assert open_port("80") == Err("privileged port")
+}

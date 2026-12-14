@@ -1,0 +1,11 @@
+export fun buildGreeting(): (String, U64) {
+  val greeting = "Hello, \"world\"\n"
+  val length = greeting.len()
+  (greeting, length)
+}
+
+export fun main(io: Io): Unit {
+  val result = buildGreeting()
+  io.println("${result.1}")
+  io.print(&result.0)
+}

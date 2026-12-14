@@ -1,0 +1,22 @@
+@main
+
+@obligation
+struct FileHandle {
+    descriptor int
+}
+
+fn open_handle(descriptor int) FileHandle {
+    << FileHandle{descriptor: descriptor}
+}
+
+fn (h FileHandle) close_handle() {
+    fd := h.descriptor
+    println("closed handle #${fd} once")
+}
+
+fn main() int {
+    handle := open_handle(3)
+    // Compiler rejects leaking `handle` or closing it a second time.
+    handle.close_handle()
+    << 0
+}

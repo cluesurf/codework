@@ -1,0 +1,27 @@
+use Whim\GC;
+use Whim\Reference\WeakReference;
+
+class Node {
+  public null|Node $next = null;
+
+  public function __construct(public string $value) {}
+}
+
+$head = new Node('head');
+$middle = new Node('middle');
+$tail = new Node('tail');
+$head->next = $middle;
+$middle->next = $tail;
+
+$orphan_a = new Node('orphan_a');
+$orphan_b = new Node('orphan_b');
+$orphan_a->next = $orphan_b;
+$orphan_b->next = $orphan_a;
+$weak_a = WeakReference::create($orphan_a);
+$orphan_a = null;
+$orphan_b = null;
+
+GC\collect_cycles();
+assert!($head->next is Node && $head->next->next is Node);
+assert!($head->next->next->value == 'tail');
+assert!($weak_a->get() == null);

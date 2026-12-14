@@ -1,0 +1,25 @@
+{
+  "slug": "taichi",
+  "name": "Taichi",
+  "category": "dsl",
+  "tags": [
+    "data_parallel",
+    "gpu",
+    "autodiff",
+    "jit",
+    "llvm",
+    "arena_region"
+  ],
+  "entry": "test.py",
+  "codeEntry": "code.py",
+  "testEntry": "test.py",
+  "versionCommand": [
+    "python3",
+    "-c",
+    "import taichi as ti; print(ti.__version__)"
+  ],
+  "runCommand": [
+    "python3",
+    "{source}"
+  ]
+}

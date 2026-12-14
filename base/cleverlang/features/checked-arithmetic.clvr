@@ -1,0 +1,14 @@
+export fun checkedAddU8(a: U8, b: U8): Option<U8> {
+  val wide = a.toU16() + b.toU16()
+  if (wide <= 255u16) {
+    Option.Some(wide.toU8())
+  } else {
+    Option.None
+  }
+}
+
+// Standard + in CleverLang also checks overflow and traps unless proven safe.
+law checked_add_bounds(a: U8, b: U8):
+  checkedAddU8(200u8, 50u8) == Option.Some(250u8) &&
+  checkedAddU8(250u8, 10u8) == Option.None
+  proof by bv

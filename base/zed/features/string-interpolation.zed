@@ -1,0 +1,7 @@
+formatStatus(name: Utf8String, unreadCount: int) -> Utf8String =
+  "Hello, ${name} (${unreadCount} unread)"
+  test {
+    formatStatus("Ada", 3) -> "Hello, Ada (3 unread)",
+  }
+
+main() -> Utf8String = formatStatus("Ada", 3);

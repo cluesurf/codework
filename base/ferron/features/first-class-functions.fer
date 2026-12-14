@@ -1,0 +1,22 @@
+use std.env.Env
+
+fn add_one(x: Int) -> Int {
+  return x + 1
+}
+
+fn square(x: Int) -> Int {
+  return x * x
+}
+
+fn apply_all(ops: List[fn(Int) -> Int], start: Int) -> Int {
+  var current = start
+  for op in ops {
+    current = op(current)
+  }
+  return current
+}
+
+fn main(env: Env) -> Unit {
+  let ops: List[fn(Int) -> Int] = [add_one, square]
+  env.console.print("{apply_all(ops, 3)}")  // 16
+}

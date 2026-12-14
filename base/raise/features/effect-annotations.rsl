@@ -1,0 +1,23 @@
+scheme EFFECT_ANNOTATIONS =
+  class
+    variable
+      div_zero_flag : Bool := false
+
+    value
+      add_exact : Int >< Int -> Int
+      add_exact(a, b) is a + b,
+
+      divide_safe : Int >< Int -> write div_zero_flag Int
+      divide_safe(a, b) is
+        if b = 0 then
+          div_zero_flag := true ;
+          0
+        else
+          a / b
+        end
+      -- Calling divide_safe from pure add_exact fails static effect checking.
+
+    test_case
+      [pure_sum] add_exact(3, 4) = 7,
+      [effectful_div] divide_safe(10, 2) = 5 /\ ~div_zero_flag
+  end

@@ -1,0 +1,28 @@
+{
+  "slug": "dylan",
+  "name": "Dylan",
+  "category": "standard",
+  "tags": [
+    "object_oriented",
+    "functional",
+    "garbage_collected",
+    "aot",
+    "llvm",
+    "standard_library"
+  ],
+  "entry": "test.dylan",
+  "codeEntry": "code.dylan",
+  "testEntry": "test.dylan",
+  "versionCommand": [
+    "dylan-compiler",
+    "-version"
+  ],
+  "buildCommand": [
+    "dylan-compiler",
+    "-build",
+    "{source}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
+}

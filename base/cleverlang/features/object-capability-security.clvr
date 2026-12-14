@@ -1,0 +1,14 @@
+// Receives only a scoped read-only FileReader capability with zero ambient fs or net authority.
+export fun countLines(reader: &FileReader): U64 {
+  val contents = reader.readText()
+  var lines: U64 = 0u64
+  for (_line in contents.lines()) {
+    lines = lines + 1u64
+  }
+  lines
+}
+
+export fun main(io: Io): Unit {
+  val reader = io.fs().openReadOnly("/tmp/data.txt").expect("open data file")
+  io.println("${countLines(&reader)}")
+}

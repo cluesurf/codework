@@ -1,0 +1,11 @@
+// math_internal.tov defines the underlying helper:
+export function clamp(x: int, lo: int, hi: int): int {
+  return x < lo ? lo : x > hi ? hi : x
+}
+
+// prelude.tov publicly reexports the selected binding:
+// export { clamp } from "./math_internal"
+// main.tov imports directly from prelude:
+// import { clamp } from "./prelude"
+console.log(clamp(15, 0, 10))
+console.log(clamp(-2, 0, 10))

@@ -1,0 +1,7 @@
+// Compile freestanding with zero OS, libc, or heap allocator imports:
+//   fid emit --freestanding --no-std freestanding-bare-metal-mode.fd -o mmio.o
+@no_std
+@no_alloc
+pub extern fn add_mmio(a: u32, b: u32) -> u32 !{} {
+    return a + b;
+}

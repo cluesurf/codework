@@ -1,0 +1,13 @@
+module bitwise_demo
+
+pub def run_bitwise : Tuple(UInt8, UInt8, UInt8, UInt8)
+  mask_a = 0b1100_u8
+  mask_b = 0b1010_u8
+  and_bits = mask_a & mask_b
+  or_bits = mask_a | mask_b
+  xor_bits = mask_a ^ mask_b
+  not_a = (~mask_a) & 0b1111_u8
+  {and_bits, or_bits, xor_bits, not_a}
+end
+
+puts run_bitwise

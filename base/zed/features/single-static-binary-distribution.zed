@@ -1,0 +1,7 @@
+// Static single-file native executable with zero external shared-library dependencies:
+//   zedc build single-static-binary-distribution.zed --release --static -o hello
+greeting() -> Utf8String = "Hello, Ada!\n";
+
+main(m: MainArgs) {
+  m.stdout <- greeting();
+}

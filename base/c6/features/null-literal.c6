@@ -1,0 +1,16 @@
+#include <stdio.h>
+
+const char *display_name(const char *nickname)
+{
+    if (nickname == NULL) {
+        return "guest";
+    }
+    return nickname;
+}
+
+int main(void)
+{
+    const char *nickname = NULL;
+    printf("%s %s\n", display_name(nickname), display_name("Ada"));
+    return 0;
+}

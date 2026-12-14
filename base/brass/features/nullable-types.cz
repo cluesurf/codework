@@ -1,0 +1,19 @@
+fun find_nick(id: int64) -> string? {
+    if id == 1 {
+        return "ada"
+    }
+    return null
+}
+
+fun nick_length(id: int64) -> int64 {
+    if let nick = find_nick(id) {
+        return len(nick)
+    }
+    return 0
+}
+
+fun main() {
+    const found = nick_length(1)
+    const missing = nick_length(9)
+    println("{found} {missing}")
+}

@@ -1,0 +1,20 @@
+import Std.State.{State}
+
+fn immutability_demo() -> (Int, Int, Int) {
+  base = 10
+  next = base + 5
+  # Reassigning `base = 20` is rejected; bindings are immutable by default.
+  # Controlled state updates use the explicit State effect.
+  (count, _) = State.run(0, || {
+    state <- State
+    state.set(state.get() + 1)
+    state.set(state.get() + 1)
+    state.get()
+  })
+  (base, next, count)
+}
+
+@test
+fn check_immutable_and_state() {
+  assert immutability_demo() == (10, 15, 2)
+}

@@ -1,0 +1,12 @@
+pub fn sum_doubled() -> i64 !{} {
+    val numbers = [1, 2, 3];
+    var total = 0;
+    for value in numbers {
+        total += value * 2;
+    }
+    return total;
+}
+
+fn main() !{ IO } {
+    println(f"{sum_doubled()}");
+}

@@ -1,0 +1,19 @@
+import stdlib.*;
+import stdlib.collections.list.*;
+
+func sumSlice(nums &List<int>) int {
+  total = 0;
+  foreach n in nums {
+    set total = total + n;
+  }
+  return total;
+}
+
+exported func main() {
+  nums = List<int>();
+  foreach v in [#](2, 4, 6) { nums.add(v); }
+  total = sumSlice(&nums);
+  nums.add(8);
+  vassert(total == 12 and nums.len() == 4, "ownership borrow/mutate mismatch");
+  println("sum={total} len={nums.len()}");
+}

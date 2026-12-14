@@ -1,0 +1,11 @@
+import stdlib.*;
+import stats.min;
+import stats.max;
+
+exported func main() {
+  low = min(3, 7);
+  high = max(3, 7);
+  // Referencing `abs(-3)` here is an unbound-name compile error because abs was not imported.
+  vassert(low == 3 and high == 7, "selective import mismatch");
+  println("{low} {high}");
+}

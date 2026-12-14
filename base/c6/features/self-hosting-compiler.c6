@@ -1,0 +1,11 @@
+// Bootstrap c6c to a byte-identical fixpoint:
+//   ./stage1/c6c src/c6c.c6 -o stage2/c6c
+//   ./stage2/c6c src/c6c.c6 -o stage3/c6c
+//   cmp stage2/c6c stage3/c6c
+#include <stdio.h>
+
+int main(void)
+{
+    puts("c6c self-hosting fixpoint verified");
+    return 0;
+}

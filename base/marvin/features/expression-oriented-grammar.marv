@@ -1,0 +1,14 @@
+fn parity(n: i64) -> str {
+    label := if n % 2 == 0 {
+        "even"
+    } else {
+        "odd"
+    }
+    label
+}
+
+fn main() {
+    assert parity(4) == "even"
+    assert parity(7) == "odd"
+    print(parity(4), parity(7))
+}

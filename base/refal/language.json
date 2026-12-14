@@ -1,0 +1,27 @@
+{
+  "slug": "refal",
+  "name": "Refal",
+  "category": "standard",
+  "tags": [
+    "functional",
+    "rewriting_logic",
+    "symbolic",
+    "garbage_collected",
+    "bytecode_vm"
+  ],
+  "entry": "test.ref",
+  "codeEntry": "code.ref",
+  "testEntry": "test.ref",
+  "versionCommand": [
+    "refc",
+    "-v"
+  ],
+  "buildCommand": [
+    "refc",
+    "{source}"
+  ],
+  "runCommand": [
+    "refgo",
+    "{artifact}"
+  ]
+}

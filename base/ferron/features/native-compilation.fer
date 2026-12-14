@@ -1,0 +1,7 @@
+// Compile directly to a standalone native binary via LLVM:
+//   ferron build hello.fer -o hello && ./hello
+use std.env.Env
+
+fn main(env: Env) -> Unit {
+  env.console.print("Hello, Ada!")
+}

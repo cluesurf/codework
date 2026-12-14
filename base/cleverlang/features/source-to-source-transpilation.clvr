@@ -1,0 +1,8 @@
+// Transpile to readable JavaScript or C with identical semantics:
+// clever build --target js
+export fun greet(name: &String): String = "Hello, ${name}!"
+
+export fun main(io: Io): Unit {
+  val person = "Ada"
+  io.println(greet(&person))
+}

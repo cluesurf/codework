@@ -1,0 +1,21 @@
+// First-class error values flow through expressions without throwing exceptions.
+enum FormulaError {
+    DivByZero
+}
+
+fn safeDivide(numerator: int, divisor: int) -> int ! FormulaError {
+    if divisor == 0 {
+        return FormulaError.DivByZero
+    }
+    return numerator / divisor
+}
+
+fn evaluateFormula(divisor: int) -> int ! FormulaError {
+    return (try safeDivide(10, divisor)) + 5
+}
+
+fn main() {
+    let good = evaluateFormula(5) catch _ { -1 }
+    let zero = evaluateFormula(0) catch _ { -1 }
+    println(good, zero)
+}

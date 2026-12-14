@@ -1,0 +1,12 @@
+module block_scope_demo
+
+pub def run_block_scope : Tuple(Int32, Int32)
+  total = 10
+  inner_total = 0
+  [25].each do |total|
+    inner_total = total
+  end
+  {inner_total, total}
+end
+
+puts run_block_scope

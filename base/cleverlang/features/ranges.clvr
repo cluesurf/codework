@@ -1,0 +1,11 @@
+export fun sumEvenRange(start: U64, stop: U64, stepBy: U64): U64 {
+  var total: U64 = 0u64
+  for (value in start..stop step stepBy) {
+    total = total + value
+  }
+  total
+}
+
+export fun main(io: Io): Unit {
+  io.println("${sumEvenRange(2u64, 10u64, 2u64)}")
+}

@@ -1,0 +1,21 @@
+scheme PRETEST_LOOPS =
+  class
+    value
+      halvings : Int -> Int
+      halvings(n) is
+        local
+          variable
+            current : Int := n,
+            steps : Int := 0
+        in
+          while current > 1 do
+            current := current / 2 ;
+            steps := steps + 1
+          end ;
+          steps
+        end
+
+    test_case
+      [sixteen] halvings(16) = 4,
+      [zero_iterations] halvings(1) = 0
+  end

@@ -1,0 +1,15 @@
+function find_city(string $code) : string?
+{
+    if ($code == "BKY") {
+        return "Berkeley";
+    }
+    return null;
+}
+
+function city_or_unknown(string $code) : string
+{
+    return find_city($code) ?? "unknown";
+}
+
+echo city_or_unknown("BKY");
+echo city_or_unknown("ZZZ");

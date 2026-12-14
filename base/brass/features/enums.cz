@@ -1,0 +1,18 @@
+type TrafficLight =
+    | Red
+    | Yellow
+    | Green
+
+fun next_light(light: TrafficLight) -> TrafficLight {
+    return match light {
+        TrafficLight.Red => TrafficLight.Green,
+        TrafficLight.Green => TrafficLight.Yellow,
+        TrafficLight.Yellow => TrafficLight.Red,
+    }
+}
+
+fun main() {
+    const after_red = next_light(TrafficLight.Red)
+    const after_green = next_light(after_red)
+    println("{after_green}")
+}

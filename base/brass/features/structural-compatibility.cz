@@ -1,0 +1,13 @@
+type Product = {
+    label: string
+    price: int64
+}
+
+fun print_label(item: { label: string }) -> string {
+    return "Label is {item.label}"
+}
+
+fun main() {
+    const tea = Product { label: "Tea", price: 5 }
+    println(print_label(tea))
+}

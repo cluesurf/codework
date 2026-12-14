@@ -1,0 +1,8 @@
+circleArea(radius: f64) -> f64 = 3.141592653589793 * radius * radius;
+
+main() -> (f64, f64, bool) {
+  area = circleArea(2.5);
+  posInf: f64 = 1.0 / 0.0;
+  notANumber: f64 = 0.0 / 0.0;
+  (area, posInf, notANumber != notANumber)
+}

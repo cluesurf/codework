@@ -1,0 +1,10 @@
+function consume(mv string $text) : int64
+{
+    return $text->len();
+}
+
+string $owned_text = "hello";
+int64 $length = consume(mv $owned_text);
+
+// Reading `$owned_text` after `mv` is rejected statically at compile time.
+echo "length={$length}";

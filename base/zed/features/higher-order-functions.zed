@@ -1,0 +1,7 @@
+applyTwice(f: int -> int, value: int) -> int = f(f(value));
+
+main() -> (int, int) {
+  a = applyTwice(x -> x + 3, 4);
+  b = applyTwice(x -> x * 2, 3);
+  (a, b)
+}

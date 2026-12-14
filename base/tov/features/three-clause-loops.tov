@@ -1,0 +1,10 @@
+export function sumPowersBelow(limit: int): int {
+  let total: int = 0
+  for (let x: int = 1; x < limit; x *= 2) {
+    total += x
+  }
+  return total
+}
+
+console.log(sumPowersBelow(100))
+console.log(sumPowersBelow(10))

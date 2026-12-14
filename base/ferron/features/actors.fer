@@ -1,0 +1,31 @@
+use std.actor.{ActorError, Channel, Pid, Sender}
+use std.env.Env
+
+type Message: send =
+  | Increment
+  | GetCount(reply: Sender[Int])
+
+actor Counter() receives Message {
+  var count: Int = 0
+
+  on Increment {
+    count += 1
+  }
+
+  on GetCount(reply) {
+    reply.send(count)?
+    exit
+  }
+}
+
+fn main(env: Env) -> Result[Unit, ActorError] {
+  with scope = env.actors.scope()? {
+    let replies: Channel[Int] = env.actors.channel(capacity: 1)?
+    let counter: Pid[Message] = scope.spawn(Counter())?
+    counter.send(Increment)?
+    counter.send(Increment)?
+    counter.send(GetCount(reply: replies.sender))?
+    env.console.print("count={replies.receiver.receive()?}")  // 2
+  }
+  return Ok(Unit)
+}

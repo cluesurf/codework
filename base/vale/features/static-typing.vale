@@ -1,0 +1,12 @@
+import stdlib.*;
+
+func lineTotal(unit_price int, quantity int) int {
+  return unit_price * quantity;
+}
+
+exported func main() {
+  total = lineTotal(15, 3);
+  // Passing a string such as lineTotal("15", 3) is rejected statically.
+  vassert(total == 45, "expected 45");
+  println(total);
+}

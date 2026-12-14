@@ -1,0 +1,26 @@
+import stdlib.*;
+import stdlib.collections.list.*;
+
+interface IntOp { func apply(virtual self &IntOp, value int) int; }
+struct AddOne {}
+impl IntOp for AddOne;
+func apply(self &AddOne, value int) int { return value + 1; }
+
+struct Square {}
+impl IntOp for Square;
+func apply(self &Square, value int) int { return value * value; }
+
+func applyAll(ops &List<^IntOp>, seed int) int {
+  current = seed;
+  foreach op in ops { set current = op.apply(current); }
+  return current;
+}
+
+exported func main() {
+  ops = List<^IntOp>();
+  ops.add(AddOne());
+  ops.add(Square());
+  result = applyAll(&ops, 3);
+  vassert(result == 16, "3 -> 4 -> 16");
+  println(result);
+}

@@ -1,0 +1,10 @@
+fn main() {
+    var score = 10
+    let ref_a = &score
+    let ref_b = &score
+
+    // Mutating `score = 20` here fails compilation while shared views are active.
+    let combined = *ref_a + *ref_b
+    score = 20
+    println("combined={combined} updated={score}")
+}

@@ -1,0 +1,21 @@
+module unsafe_blocks
+
+import std.os
+
+@unsafe fn read_unchecked(slab: os.ByteSlabHandle, offset: Int) -> Int {
+    unsafe { os.slab_get_u8(slab, offset) }
+}
+
+test "confines raw memory access inside audited unsafe blocks" {
+    let value = unsafe {
+        let slab = os.slab_new(3)
+        os.slab_set_u8(slab, 0, 10)
+        os.slab_set_u8(slab, 1, 20)
+        os.slab_set_u8(slab, 2, 30)
+        let result = read_unchecked(slab, 2)
+        os.slab_free(slab)
+        result
+    }
+    // os.slab_get_u8(slab, 2) // compile error: unsafe call outside unsafe block
+    assert_eq(value, 30)
+}

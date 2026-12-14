@@ -1,0 +1,9 @@
+// Emit cross-platform native executables directly with no external sysroot:
+// xu build --target x86_64-linux hello.xu -o hello-linux
+// xu build --target aarch64-macos hello.xu -o hello-macos
+@main
+
+fn main() int {
+    println("Hello, Ada!")
+    << 0
+}

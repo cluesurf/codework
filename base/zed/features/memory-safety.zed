@@ -1,0 +1,10 @@
+// Perceus exact reference counting borrows `nums` for `sumSlice`,
+// then reuses the array buffer in place (`RC == 1`) on `push`.
+sumSlice(nums: [int]) -> int = nums >< (+);
+
+main() -> (int, int) {
+  nums = [2, 4, 6];
+  total = sumSlice(nums);
+  extended = nums.push(8);
+  (total, extended.len)
+}

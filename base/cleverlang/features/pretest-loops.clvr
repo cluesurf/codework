@@ -1,0 +1,13 @@
+export fun halvings(start: U64): U64 {
+  var n = start
+  var count: U64 = 0u64
+  while (n > 1u64) {
+    n = n / 2u64
+    count = count + 1u64
+  }
+  count
+}
+
+law halvings_cases():
+  halvings(16u64) == 4u64 && halvings(1u64) == 0u64
+  proof by simp

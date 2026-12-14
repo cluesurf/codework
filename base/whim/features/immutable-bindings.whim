@@ -1,0 +1,12 @@
+const PORT = 8080;
+
+final readonly class ServerConfig {
+  public function __construct(public int $port) {}
+}
+
+$next_port = PORT + 1;
+$config = new ServerConfig(PORT);
+// Reassigning `PORT = 9090` or `$config->port = 9090` is a compile-time error.
+
+assert!($next_port == 8081);
+assert!($config->port == 8080);

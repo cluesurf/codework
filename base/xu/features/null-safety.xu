@@ -1,0 +1,22 @@
+@main
+
+fn find_city(code string) Opt#string {
+    if code == "BKY" {
+        << Opt.some("Berkeley")
+    }
+    << Opt.none()
+}
+
+fn city_or_unknown(code string) string {
+    match find_city(code) {
+        Opt.some(city) => << city,
+        Opt.none => << "unknown",
+    }
+}
+
+fn main() int {
+    first := city_or_unknown("BKY")
+    second := city_or_unknown("ZZZ")
+    println("${first} ${second}")
+    << 0
+}

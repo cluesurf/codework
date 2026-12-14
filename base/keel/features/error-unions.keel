@@ -1,0 +1,25 @@
+module error_unions
+
+enum InvalidPort {
+    Malformed(raw: String)
+}
+
+enum OutOfRange {
+    Bounds(value: Int)
+}
+
+fn parse_port(text: String) -> U16 ! InvalidPort | OutOfRange {
+    let value = match text.to_int() {
+        Some(n) => n
+        None => { return err(InvalidPort.Malformed(text)) }
+    }
+    if value < 1 || value > 65535 {
+        return err(OutOfRange.Bounds(value))
+    }
+    ok(value as U16)
+}
+
+test "tracks exact error union members alongside U16 payload" {
+    assert_eq(parse_port("8080").unwrap() as Int, 8080)
+    assert(parse_port("0").is_err())
+}

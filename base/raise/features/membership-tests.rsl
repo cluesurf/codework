@@ -1,0 +1,12 @@
+scheme MEMBERSHIP_TESTS =
+  class
+    value
+      allowed_roles : Text-set = { "admin", "editor", "viewer" },
+
+      is_allowed_role : Text -> Bool
+      is_allowed_role(role) is role isin allowed_roles
+
+    test_case
+      [editor_allowed] is_allowed_role("editor") = true,
+      [guest_denied] is_allowed_role("guest") = false
+  end

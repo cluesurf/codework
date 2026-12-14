@@ -1,0 +1,21 @@
+scheme CHANNEL_DIRECTIONS =
+  class
+    channel
+      pipe : Int
+
+    value
+      -- out pipe permits only sends; calling pipe ? here is rejected statically.
+      produce : Int -> out pipe Unit
+      produce(v) is pipe ! v,
+
+      -- in pipe permits only receives; calling pipe ! here is rejected statically.
+      consume : Unit -> in pipe Int
+      consume() is pipe ?,
+
+      transfer_directed : Int -> in pipe out pipe Int
+      transfer_directed(v) is
+        local variable received : Int := 0 in
+          (produce(v) ++ (received := consume())) ;
+          received
+        end
+  end

@@ -1,0 +1,13 @@
+scheme RECURSIVE_BINDINGS =
+  class
+    value
+      factorial : Nat -> Nat
+      factorial(n) is
+        if n = 0 then 1
+        else n * factorial(n - 1)
+        end
+
+    test_case
+      [fact_five] factorial(5) = 120,
+      [fact_zero] factorial(0) = 1
+  end

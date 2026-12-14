@@ -1,0 +1,19 @@
+import Std.State.{State}
+
+fn run_nested_counters() -> (Int, Int) {
+  # Outer State[Int] starts at 10; inner State[Int] starts at 0 and discharges first.
+  (inner_final, outer_final) = State.run(10, || {
+    (inner_value, _) = State.run(0, || {
+      inner <- State
+      inner.set(inner.get() + 2)
+      inner.get()
+    })
+    inner_value
+  })
+  (inner_final, outer_final)
+}
+
+@test
+fn nested_state_layers_stay_distinct() {
+  assert run_nested_counters() == (2, 10)
+}

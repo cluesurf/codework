@@ -1,0 +1,27 @@
+cap Flip {
+    fn coin() -> bool;
+}
+
+pub fn choose_sum() -> i64 !{ Flip } {
+    val first = if do Flip.coin() { 10 } else { 1 };
+    val second = if do Flip.coin() { 10 } else { 1 };
+    return first + second;
+}
+
+pub fn all_choices() -> Vec<i64> !{} {
+    var outcomes: Vec<i64> = Vec::new();
+    handle {
+        outcomes.push(choose_sum());
+    } with {
+        Flip.coin(cont) => {
+            resume(cont, true);
+            resume(cont, false);
+        },
+    };
+    return outcomes;
+}
+
+fn main() !{ IO } {
+    val sums = all_choices();
+    println(f"{sums[0]} {sums[1]} {sums[2]} {sums[3]}");
+}

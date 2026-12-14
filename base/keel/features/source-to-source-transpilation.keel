@@ -1,0 +1,12 @@
+module source_to_source_transpilation
+
+// Transpile typed Keel source into readable C11 and compile to native code:
+//   keel emit-c greet.keel -o greet.c
+//   cc -std=c11 -O2 greet.c libkeel_rt.a -o greet && ./greet
+pub fn greet(name: String) -> String {
+    "Hello, {name}!"
+}
+
+fn main() {
+    println(greet("Ada"))
+}

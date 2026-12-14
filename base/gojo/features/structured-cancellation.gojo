@@ -1,0 +1,31 @@
+// A failing sibling inside a structured scope cancels other tasks automatically.
+enum TaskError {
+    FastFail
+}
+
+fn runScope(failFast: bool) -> bool ! TaskError {
+    var slowCancelled = false
+    try scope {
+        go {
+            if failFast {
+                return TaskError.FastFail
+            }
+        }
+        go {
+            while !scope.isCancelled() {
+                if !failFast {
+                    break
+                }
+            }
+            if scope.isCancelled() {
+                slowCancelled = true
+            }
+        }
+    }
+    return slowCancelled
+}
+
+fn main() {
+    let ok = runScope(false) catch _ { false }
+    println(ok)
+}

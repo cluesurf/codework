@@ -1,0 +1,17 @@
+# WIT interface compiled via `emela build --target wasm`:
+# interface greeter {
+#   record person { name: string, age: u32 }
+#   greet: func(p: person) -> string
+# }
+
+pub type Person(name: String, age: UInt)
+
+pub fn greet(person: Person) -> String {
+  "Hello, #{person.name} (#{person.age})"
+}
+
+@test
+fn component_record_round_trip() {
+  ada = Person(name: "Ada", age: 36)
+  assert greet(ada) == "Hello, Ada (36)"
+}

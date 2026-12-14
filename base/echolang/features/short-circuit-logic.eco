@@ -1,0 +1,14 @@
+function safe_divides(int32 $divisor, int32 $dividend) : bool
+{
+    return $divisor != 0 && ($dividend % $divisor == 0);
+}
+
+int32 $probe_count = 0;
+function<bool()> $probe_side_effect = () => {
+    $probe_count += 1;
+    return true;
+};
+
+bool $divides = safe_divides(0, 10);
+bool $skipped = true || $probe_side_effect();
+echo "divides={$divides} skipped={$skipped} probes={$probe_count}";

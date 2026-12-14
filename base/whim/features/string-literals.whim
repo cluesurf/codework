@@ -1,0 +1,6 @@
+use Whim\Str;
+
+$greeting = "Hello, \"world\"\n";
+
+assert!(length!($greeting) == 15);
+assert!(Str\byte_at($greeting, 14) == 10);

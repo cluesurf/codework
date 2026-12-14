@@ -1,0 +1,8 @@
+module higher_order_demo
+
+pub def apply_twice(transform : Proc(Int32, Int32), value : Int32) : Int32
+  transform.call(transform.call(value))
+end
+
+puts apply_twice(->(x : Int32) : Int32 { x + 3 }, 4)
+puts apply_twice(->(x : Int32) : Int32 { x * 2 }, 3)

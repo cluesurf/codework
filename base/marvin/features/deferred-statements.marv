@@ -1,0 +1,15 @@
+fn run_with_trace(trace: *Vec[str]) {
+    trace.push("open")
+    defer {
+        trace.push("close")
+    }
+    trace.push("work")
+}
+
+fn main() {
+    trace := vec[str]()
+    run_with_trace(&trace)
+    assert len(trace) == 3
+    assert trace[0] == "open" && trace[1] == "work" && trace[2] == "close"
+    print(trace[..])
+}

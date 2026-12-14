@@ -1,0 +1,14 @@
+function sum_doubled(): int {
+  $nums = vec[1, 2, 3];
+  $doubled = vec[];
+  foreach ($nums as $n) {
+    $doubled[] = $n * 2;
+  }
+  $total = 0;
+  foreach ($doubled as $d) {
+    $total = $total + $d;
+  }
+  return $total;
+}
+
+assert!(sum_doubled() == 12);

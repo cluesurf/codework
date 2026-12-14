@@ -1,0 +1,11 @@
+export fun inspectFixedWidths(): (U64, U64, U64) {
+  val small: I8 = 127i8
+  val port: U16 = 65535u16
+  val counter: I64 = 1000000000000i64
+  (sizeOf(small), sizeOf(port), sizeOf(counter))
+}
+
+export fun main(io: Io): Unit {
+  val sizes = inspectFixedWidths()
+  io.println("${sizes.0} ${sizes.1} ${sizes.2}")
+}

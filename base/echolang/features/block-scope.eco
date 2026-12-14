@@ -1,0 +1,15 @@
+function block_scope_demo() : (int32, int32)
+{
+    int32 $total = 10;
+    int32 $inner_total = 0;
+
+    {
+        int32 $total = 25;
+        $inner_total = $total;
+    }
+
+    return ($inner_total, $total);
+}
+
+(int32, int32) $pair = block_scope_demo();
+echo "({$pair->0}, {$pair->1})";

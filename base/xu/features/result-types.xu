@@ -1,0 +1,27 @@
+@main
+#strconv
+
+enum PortResult {
+    Ok(int),
+    Err(string),
+}
+
+fn parse_port(text string) PortResult {
+    val := strconv.parse_int(text) >>> (err) {
+        << PortResult.Err("invalid port")
+    }
+    if val < 1 || val > 65535 {
+        << PortResult.Err("out of range")
+    }
+    << PortResult.Ok(val)
+}
+
+fn main() int {
+    for raw in ["8080", "0", "abc"] {
+        match parse_port(raw) {
+            PortResult.Ok(port) => println("Ok(${port})"),
+            PortResult.Err(msg) => println("Err(${msg})"),
+        }
+    }
+    << 0
+}

@@ -1,0 +1,14 @@
+fn circle_area(radius: f64) -> f64 {
+    3.141592653589793 * radius * radius
+}
+
+fn main() {
+    area := circle_area(2.5)
+    zero: f64 = 0.0
+    pos_inf := 1.0 / zero
+    not_num := zero / zero
+    assert fabs(area - 19.634954084936208) < 1.0e-12
+    assert pos_inf > 1.0e308
+    assert not_num != not_num
+    print(area, pos_inf, not_num)
+}

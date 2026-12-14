@@ -1,0 +1,24 @@
+{
+  "slug": "webidl",
+  "name": "WebIDL",
+  "category": "standard",
+  "tags": [
+    "schema",
+    "idl",
+    "web",
+    "code_generation",
+    "standard_library"
+  ],
+  "entry": "test.webidl",
+  "codeEntry": "code.webidl",
+  "testEntry": "test.webidl",
+  "versionCommand": [
+    "node",
+    "--version"
+  ],
+  "runCommand": [
+    "npx",
+    "webidl2",
+    "{code}"
+  ]
+}

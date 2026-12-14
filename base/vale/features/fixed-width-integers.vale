@@ -1,0 +1,12 @@
+import stdlib.*;
+
+exported func main() {
+  small i8 = 127i8;
+  port u16 = 65535u16;
+  counter i64 = 1000000000000i64;
+
+  vassert(small == 127i8, "Int8 max is 127 (1 byte)");
+  vassert(port == 65535u16, "UInt16 max is 65535 (2 bytes)");
+  vassert(counter == 1000000000000i64, "Int64 holds 8-byte integer");
+  println("i8=1B u16=2B i64=8B counter={counter}");
+}

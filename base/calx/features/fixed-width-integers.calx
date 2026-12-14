@@ -1,0 +1,11 @@
+import std.mem
+
+fn main() {
+    let small: i8 = 127i8
+    let port: u16 = 65535u16
+    let counter: i64 = 1000000000000i64
+
+    println("i8={small} size={std.mem.size_of<i8>()}")
+    println("u16={port} size={std.mem.size_of<u16>()}")
+    println("i64={counter} size={std.mem.size_of<i64>()}")
+}

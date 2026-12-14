@@ -1,0 +1,11 @@
+function classify_score(int $score): string {
+  return match ($score) {
+    100 => 'perfect',
+    $s => $s >= 80 && $s <= 99 ? 'strong' : ($s >= 60 ? 'passing' : 'retry'),
+  };
+}
+
+assert!(classify_score(100) == 'perfect');
+assert!(classify_score(88) == 'strong');
+assert!(classify_score(65) == 'passing');
+assert!(classify_score(42) == 'retry');

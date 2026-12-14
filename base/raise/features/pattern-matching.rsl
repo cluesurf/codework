@@ -1,0 +1,20 @@
+scheme PATTERN_MATCHING =
+  class
+    value
+      classify_score : Int -> Text
+      classify_score(score) is
+        case score of
+          100 -> "perfect",
+          s ->
+            if s >= 80 /\ s <= 99 then "strong"
+            elsif s >= 60 /\ s <= 79 then "passing"
+            else "retry"
+            end
+        end
+
+    test_case
+      [perfect] classify_score(100) = "perfect",
+      [strong] classify_score(88) = "strong",
+      [passing] classify_score(65) = "passing",
+      [retry] classify_score(42) = "retry"
+  end

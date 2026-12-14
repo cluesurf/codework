@@ -1,0 +1,10 @@
+fn append_value(list: mut List<i32>, value: i32) {
+    list.push(value)
+}
+
+fn main() {
+    var items: List<i32> = [1, 2]
+    // Exclusive `mut` access forbids aliased readers or writers during the call.
+    append_value(mut items, 9)
+    println("[{items[0]}, {items[1]}, {items[2]}]")
+}

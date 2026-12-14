@@ -1,0 +1,6 @@
+// Standalone CleverLang executables begin at export fun main(io: Io): Unit.
+fun statusMessage(): String = "ready"
+
+export fun main(io: Io): Unit {
+  io.println(statusMessage())
+}

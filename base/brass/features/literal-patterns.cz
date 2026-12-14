@@ -1,0 +1,14 @@
+fun http_label(code: int64) -> string {
+    return match code {
+        200 => "ok",
+        404 => "not_found",
+        500 => "server_error",
+        _ => "other",
+    }
+}
+
+fun main() {
+    println(http_label(200))
+    println(http_label(404))
+    println(http_label(418))
+}

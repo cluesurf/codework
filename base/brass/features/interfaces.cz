@@ -1,0 +1,20 @@
+type Greeter = {
+    fun greet(self, name: string) -> string
+}
+
+type FriendlyGreeter: Greeter = {
+    greeting: string
+}
+
+fun FriendlyGreeter.greet(self, name: string) -> string {
+    return "{self.greeting}, {name}!"
+}
+
+fun welcome(greeter: Greeter, name: string) -> string {
+    return greeter.greet(name)
+}
+
+fun main() {
+    const friendly = FriendlyGreeter { greeting: "Hello" }
+    println(welcome(friendly, "Ada"))
+}

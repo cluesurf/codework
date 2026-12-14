@@ -1,0 +1,9 @@
+// Standalone executables start execution at `main` and return exit status 0.
+fn status_text() -> str !{} {
+    return "ready";
+}
+
+fn main() -> i64 !{ IO } {
+    println(status_text());
+    return 0;
+}

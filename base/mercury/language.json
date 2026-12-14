@@ -1,0 +1,27 @@
+{
+  "slug": "mercury",
+  "name": "Mercury",
+  "category": "standard",
+  "tags": [
+    "logic",
+    "functional",
+    "garbage_collected",
+    "aot",
+    "standard_library"
+  ],
+  "entry": "test.m",
+  "codeEntry": "code.m",
+  "testEntry": "test.m",
+  "versionCommand": [
+    "mmc",
+    "--version"
+  ],
+  "buildCommand": [
+    "mmc",
+    "--make",
+    "{source}"
+  ],
+  "runCommand": [
+    "./{artifact}"
+  ]
+}
