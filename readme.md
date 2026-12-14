@@ -73,15 +73,19 @@ The native Rust POSIX runner (`tool/runner/`) generates deterministic fixtures, 
 make build
 make test
 
-# Verify every benchmark for one language
+# Verify every benchmark for one language (or one target configuration and benchmark)
 make verify LANGUAGE=rust
+make verify LANGUAGE=term CONFIGURATION=rust BENCHMARK=02-prime-sieve
 
 # Run timed repetitions and write a canonical JSON report
 make bench LANGUAGE=rust RUNS=5 OUTPUT=tmp/report.json
+make bench LANGUAGE=dart CONFIGURATION=aot BENCHMARK=02-prime-sieve RUNS=5 OUTPUT=tmp/report.json
 
 # Or invoke the compiled Rust binary directly
 tool/runner/target/release/test verify --language rust
+tool/runner/target/release/test verify --language term --configuration rust --benchmark 02-prime-sieve
 tool/runner/target/release/test bench --language rust --runs 5 --output tmp/report.json
+tool/runner/target/release/test bench --language dart --configuration aot --benchmark 02-prime-sieve --runs 5 --output tmp/report.json
 tool/runner/target/release/test measure --runs 5 -- ./program 1000000
 ```
 
@@ -113,6 +117,8 @@ Running with an output path writes a versioned snake-case JSON report with exact
   "results": [
     {
       "language": "rust",
+      "configuration": "default",
+      "configuration_label": null,
       "benchmark": "02-prime-sieve",
       "status": "pass",
       "median_microseconds": 3369,

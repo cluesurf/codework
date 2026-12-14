@@ -1,0 +1,56 @@
+import code (multiply_matrices)
+import std.env
+import std.fs.file (ReadOnlyFile)
+import std.int (Format)
+import std.stdio (Stdout)
+
+fn format_fixed_6(value: Float) -> String {
+  let negative = value < 0.0
+  let absolute = if negative { 0.0 - value } else { value }
+  let scaled = (absolute * 1_000_000.0).round.to_int
+  let whole = scaled / 1_000_000
+  let fraction = scaled % 1_000_000
+  let mut frac_text = fraction.to_string
+  while frac_text.size < 6 {
+    frac_text = '0' + frac_text
+  }
+  let sign = if negative and scaled > 0 { '-' } else { '' }
+  '${sign}${whole}.${frac_text}'
+}
+
+class async Main {
+  fn async main {
+    let input_path = env.arguments.get(0).or_panic
+    let bytes = ByteArray.new
+    ReadOnlyFile.new(input_path.to_path).or_panic.read_all(bytes).or_panic
+    let tokens: Array[String] = []
+    for part in bytes.to_string.split(' ') {
+      for sub in part.split('\n') {
+        let trimmed = sub.trim
+        if trimmed.size > 0 {
+          tokens.push(trimmed)
+        }
+      }
+    }
+
+    let size = Int.parse(tokens.get(0).or_panic, Format.Decimal).or_panic
+    let cells = size * size
+    let left: Array[Float] = []
+    let right: Array[Float] = []
+    let mut index = 0
+    while index < cells {
+      left.push(Float.parse(tokens.get(1 + index).or_panic).or_panic)
+      right.push(Float.parse(tokens.get(1 + cells + index).or_panic).or_panic)
+      index += 1
+    }
+
+    let summary = multiply_matrices(size, left, right)
+    let out = Stdout.new
+    out.print('size ${summary.size}')
+    out.print('trace ${format_fixed_6(summary.trace)}')
+    out.print('sum ${format_fixed_6(summary.total)}')
+    out.print(
+      'corners ${format_fixed_6(summary.first_corner)} ${format_fixed_6(summary.middle_corner)} ${format_fixed_6(summary.last_corner)}',
+    )
+  }
+}

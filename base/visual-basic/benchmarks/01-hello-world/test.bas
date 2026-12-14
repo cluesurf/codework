@@ -21,9 +21,7 @@ Private Function SplitArgs(ByVal raw As String) As String()
     Dim trimmed As String
     trimmed = Trim$(raw)
     If Len(trimmed) = 0 Then
-        Dim emptyArr() As String
-        ReDim emptyArr(0 To -1)
-        SplitArgs = emptyArr
+        SplitArgs = Split("")
         Exit Function
     End If
     Dim parts() As String

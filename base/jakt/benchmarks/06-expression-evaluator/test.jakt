@@ -1,0 +1,17 @@
+import code { evaluate_line }
+
+function main(args: [String]) {
+    let samples = [
+        "(let x 10 (+ x (call clamp 15 0 12)))",
+        "(/ 1 0)",
+        "(+ y 1)",
+    ]
+    for line in samples {
+        let outcome = evaluate_line(line)
+        if outcome.ok {
+            println("ok {:.6}", outcome.value)
+        } else {
+            println("error {}", outcome.error_tag)
+        }
+    }
+}

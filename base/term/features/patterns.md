@@ -8,16 +8,21 @@ Structural matching guards exhaustiveness and custom recognizers.
 - Support: built in
 - Reference: https://term.surf/guides
 
-Exhaustive fork case branching over algebraic forms.
+Exhaustive sift case branching over algebraic forms.
 
 ```tree
-form patch-field
-  head t
-  case keep
-  case clear
-  case set
-    link value, like t
+form port-fault
+  case invalid-number
+  case out-of-range
 
-form user-patch
-  link nickname, like patch-field(text)
+task parse-port
+  take raw, like text
+  like result number, port-fault
+  firm parsed, parse-number(raw)
+  sift parsed
+    case ok
+      link value
+      back check-range(value)
+    case err
+      back make err, make invalid-number
 ```

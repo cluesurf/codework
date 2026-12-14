@@ -8,5 +8,26 @@
   "testEntry": "test.c",
   "versionCommand": ["clang", "--version"],
   "buildCommand": ["clang", "-O3", "-std=c11", "-Wall", "-Wextra", "{source}", "-o", "{artifact}", "-lm", "-pthread"],
-  "runCommand": ["{artifact}"]
+  "runCommand": ["{artifact}"],
+  "defaultConfiguration": "clang",
+  "configurations": [
+    {
+      "slug": "clang",
+      "label": "Clang (-O3)",
+      "versionCommand": ["clang", "--version"],
+      "buildCommand": ["clang", "-O3", "-std=c11", "-Wall", "-Wextra", "{source}", "-o", "{artifact}", "-lm", "-pthread"],
+      "runCommand": ["{artifact}"],
+      "artifactFile": "program",
+      "tags": ["compiled", "native", "aot", "manual_memory", "clang"]
+    },
+    {
+      "slug": "gcc",
+      "label": "GCC (-O3)",
+      "versionCommand": ["gcc", "--version"],
+      "buildCommand": ["gcc", "-O3", "-std=c11", "-Wall", "-Wextra", "{source}", "-o", "{artifact}", "-lm", "-pthread"],
+      "runCommand": ["{artifact}"],
+      "artifactFile": "program",
+      "tags": ["compiled", "native", "aot", "manual_memory", "gcc"]
+    }
+  ]
 }

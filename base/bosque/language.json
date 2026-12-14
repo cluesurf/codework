@@ -1,0 +1,12 @@
+{
+  "slug": "bosque",
+  "name": "Bosque",
+  "category": "standard",
+  "tags": ["functional", "single_threaded", "garbage_collected", "aot", "standard_library"],
+  "entry": "test.bsq",
+  "codeEntry": "code.bsq",
+  "testEntry": "test.bsq",
+  "versionCommand": ["bosque", "--version"],
+  "buildCommand": ["bosque", "compile", "{code}", "{source}", "--output", "{artifact}"],
+  "runCommand": ["{artifact}"]
+}

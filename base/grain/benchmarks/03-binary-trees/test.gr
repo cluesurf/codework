@@ -1,0 +1,18 @@
+module Test
+
+from "array" include Array
+from "list" include List
+from "number" include Number
+from "sys/process" include Process
+from "./code" include Code
+
+let maximumDepth = match (Process.argv()) {
+  Ok(arguments) when Array.length(arguments) >= 2 =>
+    match (Number.parseInt(arguments[1], 10)) {
+      Ok(value) => value,
+      Err(_) => 14,
+    },
+  _ => 14,
+}
+
+List.forEach(line => print(line), Code.runBinaryTrees(maximumDepth))

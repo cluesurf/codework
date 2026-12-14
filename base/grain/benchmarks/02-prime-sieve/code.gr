@@ -1,0 +1,42 @@
+module Code
+
+from "bytes" include Bytes
+from "int64" include Int64
+from "number" include Number
+
+provide let sievePrimes = (limit: Number) => {
+  if (limit < 2) {
+    (0, 0, 0L)
+  } else {
+    let composite = Bytes.make(limit + 1)
+    Bytes.setInt8(0, 1, composite)
+    Bytes.setInt8(1, 1, composite)
+
+    let mut factor = 2
+    while (factor * factor <= limit) {
+      if (Bytes.getInt8U(factor, composite) == 0) {
+        let mut multiple = factor * factor
+        while (multiple <= limit) {
+          Bytes.setInt8(multiple, 1, composite)
+          multiple += factor
+        }
+      }
+      factor += 1
+    }
+
+    let mut count = 0
+    let mut lastPrime = 0
+    let mut total = 0L
+    let mut candidate = 2
+    while (candidate <= limit) {
+      if (Bytes.getInt8U(candidate, composite) == 0) {
+        count += 1
+        lastPrime = candidate
+        total = Int64.add(total, Int64.fromNumber(candidate))
+      }
+      candidate += 1
+    }
+
+    (count, lastPrime, total)
+  }
+}

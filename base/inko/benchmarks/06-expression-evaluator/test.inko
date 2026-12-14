@@ -1,0 +1,38 @@
+import code (evaluate_line)
+import std.env
+import std.fs.file (ReadOnlyFile)
+import std.stdio (Stdout)
+
+fn format_fixed_6(value: Float) -> String {
+  let negative = value < 0.0
+  let absolute = if negative { 0.0 - value } else { value }
+  let scaled = (absolute * 1_000_000.0).round.to_int
+  let whole = scaled / 1_000_000
+  let fraction = scaled % 1_000_000
+  let mut frac_text = fraction.to_string
+  while frac_text.size < 6 {
+    frac_text = '0' + frac_text
+  }
+  let sign = if negative and scaled > 0 { '-' } else { '' }
+  '${sign}${whole}.${frac_text}'
+}
+
+class async Main {
+  fn async main {
+    let input_path = env.arguments.get(0).or_panic
+    let bytes = ByteArray.new
+    ReadOnlyFile.new(input_path.to_path).or_panic.read_all(bytes).or_panic
+    let out = Stdout.new
+
+    for raw_line in bytes.to_string.split('\n') {
+      let trimmed = raw_line.trim
+      if trimmed.size == 0 or trimmed.starts_with?('#') {
+        next
+      }
+      match evaluate_line(trimmed) {
+        case Ok(value) -> out.print('ok ${format_fixed_6(value)}')
+        case Error(kind) -> out.print('error ${kind}')
+      }
+    }
+  }
+}

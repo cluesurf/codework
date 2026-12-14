@@ -18,9 +18,9 @@ task safe-divide
   like number
   back divide(numerator, denominator)
 
-save quotient, call safe-divide
+firm quotient, safe-divide
   bind numerator, 42
   bind denominator, 7
 ```
 
-Tradeoff: More verbose than positional calls for short arithmetic helpers, where concise call(a, b) stays available.
+Tradeoff: More verbose than positional calls for short arithmetic helpers, where concise foo(a, b) stays available.

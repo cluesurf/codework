@@ -29,5 +29,66 @@
     "-m",
     "bench/runner",
     "--"
+  ],
+  "defaultConfiguration": "erlang",
+  "configurations": [
+    {
+      "slug": "erlang",
+      "label": "Erlang (BEAM)",
+      "versionCommand": [
+        "gleam",
+        "--version"
+      ],
+      "buildCommand": [
+        "gleam",
+        "build",
+        "--target",
+        "erlang"
+      ],
+      "runCommand": [
+        "gleam",
+        "run",
+        "--target",
+        "erlang",
+        "-m",
+        "bench/runner",
+        "--"
+      ],
+      "tags": [
+        "beam",
+        "erlang",
+        "multithreaded",
+        "garbage_collected"
+      ]
+    },
+    {
+      "slug": "javascript",
+      "label": "JavaScript (Node)",
+      "versionCommand": [
+        "gleam",
+        "--version"
+      ],
+      "buildCommand": [
+        "gleam",
+        "build",
+        "--target",
+        "javascript"
+      ],
+      "runCommand": [
+        "gleam",
+        "run",
+        "--target",
+        "javascript",
+        "-m",
+        "bench/runner",
+        "--"
+      ],
+      "tags": [
+        "transpiled",
+        "javascript",
+        "jit",
+        "node"
+      ]
+    }
   ]
 }

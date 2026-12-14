@@ -1,0 +1,66 @@
+public struct WordEntry {
+    public word: String
+    public count: usize
+}
+
+public struct WordSummary {
+    public entries: [WordEntry]
+    public total_words: usize
+    public unique_words: usize
+}
+
+public function count_words(bytes: [u8], top_count: usize) throws -> WordSummary {
+    mut counts: [String: usize] = [:]
+    mut current = StringBuilder::create()
+    mut total_words: usize = 0
+
+    for raw in bytes {
+        if raw >= b'A' and raw <= b'Z' {
+            current.append(raw + 32u8)
+        } else if raw >= b'a' and raw <= b'z' {
+            current.append(raw)
+        } else if not current.is_empty() {
+            let word = current.to_string()
+            current.clear()
+            counts[word] = (counts.get(word) ?? 0usize) + 1
+            total_words += 1
+        }
+    }
+
+    if not current.is_empty() {
+        let word = current.to_string()
+        counts[word] = (counts.get(word) ?? 0usize) + 1
+        total_words += 1
+    }
+
+    mut entries: [WordEntry] = []
+    for (word, count) in counts {
+        entries.push(WordEntry(word, count))
+    }
+
+    mut outer: usize = 1
+    while outer < entries.size() {
+        let key = entries[outer]
+        mut inner = outer
+        while inner > 0 {
+            let previous = entries[inner - 1]
+            let should_shift = previous.count < key.count or (previous.count == key.count and previous.word > key.word)
+            if not should_shift {
+                break
+            }
+            entries[inner] = previous
+            inner -= 1
+        }
+        entries[inner] = key
+        outer += 1
+    }
+
+    let unique_words = entries.size()
+    let limit = if top_count < unique_words { top_count } else { unique_words }
+    mut top_entries: [WordEntry] = []
+    for index in 0..limit {
+        top_entries.push(entries[index])
+    }
+
+    return WordSummary(entries: top_entries, total_words, unique_words)
+}

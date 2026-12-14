@@ -1,0 +1,165 @@
+import std.int (Format)
+
+class pub ImageSummary {
+  let pub @pixels: ByteArray
+  let pub @minimum_pixel: Int
+  let pub @maximum_pixel: Int
+  let pub @mean_pixel: Float
+  let pub @pixel_sum: Int
+}
+
+fn clamp_index(value: Int, maximum: Int) -> Int {
+  if value < 0 { 0 } else if value > maximum { maximum } else { value }
+}
+
+fn pub process_ppm(bytes: ref ByteArray, out_width: Int, out_height: Int) -> ImageSummary {
+  let length = bytes.size
+  let mut offset = 0
+  let tokens: Array[String] = []
+
+  while tokens.size < 4 and offset < length {
+    let current = bytes.get(offset).or_panic
+    if current == 35 {
+      while offset < length and bytes.get(offset).or_panic != 10 {
+        offset += 1
+      }
+      offset += 1
+    } else if current == 32 or current == 9 or current == 10 or current == 13 {
+      offset += 1
+    } else {
+      let chunk = ByteArray.new
+      while offset < length {
+        let ch = bytes.get(offset).or_panic
+        if ch == 32 or ch == 9 or ch == 10 or ch == 13 or ch == 35 { break }
+        chunk.push(ch)
+        offset += 1
+      }
+      tokens.push(chunk.to_string)
+    }
+  }
+  if offset < length { offset += 1 }
+
+  let in_width = Int.parse(tokens.get(1).or_panic, Format.Decimal).or_panic
+  let in_height = Int.parse(tokens.get(2).or_panic, Format.Decimal).or_panic
+  let gray = Array.filled(with: 0.0, times: in_width * in_height)
+  let mut pixel_index = 0
+  while pixel_index < in_width * in_height {
+    let base = offset + pixel_index * 3
+    let r = bytes.get(base).or_panic.to_float
+    let g = bytes.get(base + 1).or_panic.to_float
+    let b = bytes.get(base + 2).or_panic.to_float
+    gray.set(pixel_index, 0.299 * r + 0.587 * g + 0.114 * b)
+    pixel_index += 1
+  }
+
+  let resized = Array.filled(with: 0.0, times: out_width * out_height)
+  let mut dy = 0
+  while dy < out_height {
+    let sy = if out_height > 1 {
+      dy.to_float * (in_height - 1).to_float / (out_height - 1).to_float
+    } else {
+      0.0
+    }
+    let y0 = sy.floor.to_int
+    let y1 = clamp_index(y0 + 1, in_height - 1)
+    let fy = sy - y0.to_float
+    let mut dx = 0
+    while dx < out_width {
+      let sx = if out_width > 1 {
+        dx.to_float * (in_width - 1).to_float / (out_width - 1).to_float
+      } else {
+        0.0
+      }
+      let x0 = sx.floor.to_int
+      let x1 = clamp_index(x0 + 1, in_width - 1)
+      let fx = sx - x0.to_float
+      let top = gray.get(y0 * in_width + x0).or_panic * (1.0 - fx) + gray.get(y0 * in_width + x1).or_panic * fx
+      let bottom = gray.get(y1 * in_width + x0).or_panic * (1.0 - fx) + gray.get(y1 * in_width + x1).or_panic * fx
+      resized.set(dy * out_width + dx, top * (1.0 - fy) + bottom * fy)
+      dx += 1
+    }
+    dy += 1
+  }
+
+  let weights = [1.0, 4.0, 6.0, 4.0, 1.0]
+  let blurred = Array.filled(with: 0.0, times: out_width * out_height)
+  let mut row = 0
+  while row < out_height {
+    let mut column = 0
+    while column < out_width {
+      let mut total = 0.0
+      let mut ky = -2
+      while ky <= 2 {
+        let sy = clamp_index(row + ky, out_height - 1)
+        let wy = weights.get(ky + 2).or_panic
+        let mut kx = -2
+        while kx <= 2 {
+          let sx = clamp_index(column + kx, out_width - 1)
+          total += resized.get(sy * out_width + sx).or_panic * wy * weights.get(kx + 2).or_panic
+          kx += 1
+        }
+        ky += 1
+      }
+      blurred.set(row * out_width + column, total / 256.0)
+      column += 1
+    }
+    row += 1
+  }
+
+  let magnitude = Array.filled(with: 0.0, times: out_width * out_height)
+  let mut min_mag = 1.0e30
+  let mut max_mag = -1.0e30
+  row = 0
+  while row < out_height {
+    let y_up = clamp_index(row - 1, out_height - 1)
+    let y_down = clamp_index(row + 1, out_height - 1)
+    let mut column = 0
+    while column < out_width {
+      let x_left = clamp_index(column - 1, out_width - 1)
+      let x_right = clamp_index(column + 1, out_width - 1)
+      let gx = 0.0 - blurred.get(y_up * out_width + x_left).or_panic
+        + blurred.get(y_up * out_width + x_right).or_panic
+        - 2.0 * blurred.get(row * out_width + x_left).or_panic
+        + 2.0 * blurred.get(row * out_width + x_right).or_panic
+        - blurred.get(y_down * out_width + x_left).or_panic
+        + blurred.get(y_down * out_width + x_right).or_panic
+      let gy = 0.0 - blurred.get(y_up * out_width + x_left).or_panic
+        - 2.0 * blurred.get(y_up * out_width + column).or_panic
+        - blurred.get(y_up * out_width + x_right).or_panic
+        + blurred.get(y_down * out_width + x_left).or_panic
+        + 2.0 * blurred.get(y_down * out_width + column).or_panic
+        + blurred.get(y_down * out_width + x_right).or_panic
+      let mag = (gx * gx + gy * gy).sqrt
+      magnitude.set(row * out_width + column, mag)
+      if mag < min_mag { min_mag = mag }
+      if mag > max_mag { max_mag = mag }
+      column += 1
+    }
+    row += 1
+  }
+
+  let pixels = ByteArray.new
+  let mut min_pixel = 255
+  let mut max_pixel = 0
+  let mut pixel_sum = 0
+  let span = max_mag - min_mag
+  for mag in magnitude.iter {
+    let pixel = if span < 1.0e-12 {
+      0
+    } else {
+      clamp_index(((mag - min_mag) * 255.0 / span + 0.5).floor.to_int, 255)
+    }
+    pixels.push(pixel)
+    if pixel < min_pixel { min_pixel = pixel }
+    if pixel > max_pixel { max_pixel = pixel }
+    pixel_sum += pixel
+  }
+
+  ImageSummary(
+    pixels: pixels,
+    minimum_pixel: min_pixel,
+    maximum_pixel: max_pixel,
+    mean_pixel: pixel_sum.to_float / (out_width * out_height).to_float,
+    pixel_sum: pixel_sum,
+  )
+}

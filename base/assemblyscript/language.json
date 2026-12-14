@@ -1,0 +1,13 @@
+{
+  "slug": "assemblyscript",
+  "name": "AssemblyScript",
+  "category": "standard",
+  "tags": ["single_threaded", "garbage_collected", "aot", "standard_library"],
+  "entry": "test.ts",
+  "codeEntry": "code.ts",
+  "testEntry": "test.ts",
+  "artifactFile": "program.wasm",
+  "versionCommand": ["asc", "--version"],
+  "buildCommand": ["asc", "{source}", "--optimize", "--exportRuntime", "--outFile", "{artifact}"],
+  "runCommand": ["wasmtime", "{artifact}"]
+}

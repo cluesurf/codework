@@ -1,0 +1,43 @@
+public struct MatrixSummary {
+    public size: usize
+    public trace: f64
+    public total: f64
+    public first_corner: f64
+    public middle_corner: f64
+    public last_corner: f64
+}
+
+public function multiply_matrices(size: usize, left: [f64], right: [f64]) throws -> MatrixSummary {
+    let cells = size * size
+    mut product = [0.0f64; cells]
+
+    for row in 0..size {
+        let row_offset = row * size
+        for inner in 0..size {
+            let left_value = left[row_offset + inner]
+            let inner_offset = inner * size
+            for column in 0..size {
+                product[row_offset + column] += left_value * right[inner_offset + column]
+            }
+        }
+    }
+
+    mut trace: f64 = 0.0
+    mut total: f64 = 0.0
+    for index in 0..size {
+        trace += product[index * size + index]
+    }
+    for value in product {
+        total += value
+    }
+
+    let middle = size / 2
+    return MatrixSummary(
+        size,
+        trace,
+        total,
+        first_corner: product[0],
+        middle_corner: product[middle * size + middle],
+        last_corner: product[cells - 1],
+    )
+}

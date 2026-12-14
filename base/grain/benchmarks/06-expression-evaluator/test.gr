@@ -1,0 +1,40 @@
+module Test
+
+from "array" include Array
+from "bytes" include Bytes
+from "number" include Number
+from "result" include Result
+from "string" include String
+from "sys/file" include File
+from "sys/process" include Process
+from "./code" include Code
+
+let formatFixed6 = (value: Number) => {
+  let negative = value < 0.0
+  let absolute = if (negative) 0.0 - value else value
+  let scaled = Number.round(absolute * 1000000.0)
+  let whole = Number.trunc(scaled / 1000000)
+  let fraction = scaled - whole * 1000000
+  let mut fracText = toString(fraction)
+  while (String.length(fracText) < 6) {
+    fracText = "0" ++ fracText
+  }
+  let sign = if (negative && scaled > 0) "-" else ""
+  sign ++ toString(whole) ++ "." ++ fracText
+}
+
+let arguments = Result.unwrap(Process.argv())
+let handle = Result.unwrap(File.pathOpen(File.pwdfd, [], arguments[1], [], [File.FdRead], [], []))
+let stat = Result.unwrap(File.fdFilestats(handle))
+let (rawBytes, _) = Result.unwrap(File.fdRead(handle, stat.size))
+ignore(File.fdClose(handle))
+
+Array.forEach(rawLine => {
+  let trimmed = String.trim(rawLine)
+  if (String.length(trimmed) > 0 && !String.startsWith("#", trimmed)) {
+    match (Code.evaluateLine(trimmed)) {
+      Ok(value) => print("ok " ++ formatFixed6(value)),
+      Err(kind) => print("error " ++ kind),
+    }
+  }
+}, String.split("\n", Bytes.toString(rawBytes)))

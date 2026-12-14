@@ -1,0 +1,114 @@
+namespace Code;
+
+public datatype Expression of
+    | NumberExpr { value: Float }
+    | VariableExpr { name: String }
+    | NegateExpr { operand: Expression }
+    | BinaryExpr { operator: String, left: Expression, right: Expression }
+    | LetExpr { name: String, valueExpr: Expression, bodyExpr: Expression }
+    | CallExpr { name: String, arguments: List<Expression> }
+;
+
+public datatype EvalOutcome of
+    | EvalOk { value: Float }
+    | EvalErr { tag: String }
+;
+
+recursive function evalArguments(
+    arguments: List<Expression>,
+    index: Nat,
+    environment: Map<String, Float>,
+    evaluated: List<Float>
+): Result<List<Float>, String> {
+    if (index >= arguments.size()) {
+        return Result<List<Float>, String>::ok(evaluated);
+    }
+    let outcome = evalNode[recursive](arguments.get(index), environment);
+    return match(outcome)@ {
+        EvalErr => Result<List<Float>, String>::err($.tag)
+        | EvalOk => evalArguments[recursive](arguments, index + 1n, environment, evaluated.pushBack($.value))
+    };
+}
+
+public recursive function evalNode(node: Expression, environment: Map<String, Float>): EvalOutcome {
+    return match(node)@ {
+        NumberExpr => EvalOk{$.value}
+        | VariableExpr => {
+            if (!environment.has($.name)) {
+                return EvalErr{"unbound_variable"};
+            }
+            return EvalOk{environment.get($.name)};
+        }
+        | NegateExpr => {
+            let inner = evalNode[recursive]($.operand, environment);
+            return match(inner)@ {
+                EvalErr => $
+                | EvalOk => EvalOk{-$.value}
+            };
+        }
+        | BinaryExpr => {
+            let leftOut = evalNode[recursive]($.left, environment);
+            if (leftOut?<EvalErr>) {
+                return leftOut;
+            }
+            let rightOut = evalNode[recursive]($.right, environment);
+            if (rightOut?<EvalErr>) {
+                return rightOut;
+            }
+            let leftVal = leftOut@<EvalOk>.value;
+            let rightVal = rightOut@<EvalOk>.value;
+            if ($.operator == "+") {
+                return EvalOk{leftVal + rightVal};
+            }
+            if ($.operator == "-") {
+                return EvalOk{leftVal - rightVal};
+            }
+            if ($.operator == "*") {
+                return EvalOk{leftVal * rightVal};
+            }
+            if ($.operator == "/") {
+                if (rightVal == 0.0f) {
+                    return EvalErr{"division_by_zero"};
+                }
+                return EvalOk{leftVal / rightVal};
+            }
+            return EvalErr{"syntax_error"};
+        }
+        | LetExpr => {
+            let bound = evalNode[recursive]($.valueExpr, environment);
+            return match(bound)@ {
+                EvalErr => $
+                | EvalOk => evalNode[recursive]($.bodyExpr, environment.set(node@<LetExpr>.name, $.value))
+            };
+        }
+        | CallExpr => {
+            let evaluated = evalArguments[recursive]($.arguments, 0n, environment, List<Float>{});
+            if (evaluated.isErr()) {
+                return EvalErr{evaluated.err()};
+            }
+            let values = evaluated.ok();
+            if ($.name == "abs") {
+                if (values.size() != 1n) { return EvalErr{"arity_mismatch"}; }
+                let x = values.get(0n);
+                return EvalOk{x < 0.0f ? -x : x};
+            }
+            if ($.name == "min") {
+                if (values.size() != 2n) { return EvalErr{"arity_mismatch"}; }
+                return EvalOk{values.get(0n) < values.get(1n) ? values.get(0n) : values.get(1n)};
+            }
+            if ($.name == "max") {
+                if (values.size() != 2n) { return EvalErr{"arity_mismatch"}; }
+                return EvalOk{values.get(0n) > values.get(1n) ? values.get(0n) : values.get(1n)};
+            }
+            if ($.name == "clamp") {
+                if (values.size() != 3n) { return EvalErr{"arity_mismatch"}; }
+                let x = values.get(0n);
+                let low = values.get(1n);
+                let high = values.get(2n);
+                let floored = x > low ? x : low;
+                return EvalOk{floored < high ? floored : high};
+            }
+            return EvalErr{"unknown_function"};
+        }
+    };
+}

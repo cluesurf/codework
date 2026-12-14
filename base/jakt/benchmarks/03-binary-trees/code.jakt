@@ -1,0 +1,50 @@
+public boxed enum TreeNode {
+    Leaf
+    Branch(left: TreeNode, right: TreeNode)
+}
+
+public function make_tree(depth: i64) throws -> TreeNode {
+    if depth <= 0 {
+        return TreeNode::Leaf
+    }
+    return TreeNode::Branch(left: make_tree(depth: depth - 1), right: make_tree(depth: depth - 1))
+}
+
+public function check_tree(node: TreeNode) -> i64 {
+    return match node {
+        Leaf => 1
+        Branch(left, right) => 1 + check_tree(node: left) + check_tree(node: right)
+    }
+}
+
+public function run_binary_trees(requested_max_depth: i64) throws -> [String] {
+    let minimum_depth: i64 = 4
+    let effective_max = if requested_max_depth < minimum_depth + 2 {
+        minimum_depth + 2
+    } else {
+        requested_max_depth
+    }
+    let stretch_depth = effective_max + 1
+    mut lines: [String] = []
+
+    let stretch_check = check_tree(node: make_tree(depth: stretch_depth))
+    lines.push(format("stretch tree of depth {}\t check: {}", stretch_depth, stretch_check))
+
+    let long_lived = make_tree(depth: effective_max)
+    mut depth = minimum_depth
+    while depth <= effective_max {
+        let iterations = 1i64 << (effective_max - depth + minimum_depth)
+        mut total: i64 = 0
+        mut iteration: i64 = 0
+        while iteration < iterations {
+            total += check_tree(node: make_tree(depth))
+            iteration += 1
+        }
+        lines.push(format("{}\t trees of depth {}\t check: {}", iterations, depth, total))
+        depth += 2
+    }
+
+    let long_check = check_tree(node: long_lived)
+    lines.push(format("long lived tree of depth {}\t check: {}", effective_max, long_check))
+    return lines
+}

@@ -1,0 +1,48 @@
+namespace Code;
+
+public datatype TreeNode of
+    | Leaf {}
+    | Branch { left: TreeNode, right: TreeNode }
+;
+
+public recursive function makeTree(depth: Nat): TreeNode {
+    if (depth == 0n) {
+        return Leaf{};
+    }
+    let nextDepth = depth - 1n;
+    return Branch{makeTree[recursive](nextDepth), makeTree[recursive](nextDepth)};
+}
+
+public recursive function checkTree(node: TreeNode): Nat {
+    return match(node)@ {
+        Leaf => 1n
+        | Branch => 1n + checkTree[recursive]($.left) + checkTree[recursive]($.right)
+    };
+}
+
+recursive function powerOfTwo(exponent: Nat, product: Nat): Nat {
+    if (exponent == 0n) {
+        return product;
+    }
+    return powerOfTwo[recursive](exponent - 1n, product * 2n);
+}
+
+recursive function checkBatch(depth: Nat, remaining: Nat, total: Nat): Nat {
+    if (remaining == 0n) {
+        return total;
+    }
+    let nextTotal = total + checkTree[recursive](makeTree[recursive](depth));
+    return checkBatch[recursive](depth, remaining - 1n, nextTotal);
+}
+
+public function runBinaryTrees(requestedMaxDepth: Nat): Nat {
+    let minimumDepth = 4n;
+    let effectiveMax = requestedMaxDepth < (minimumDepth + 2n) ? (minimumDepth + 2n) : requestedMaxDepth;
+    let stretchDepth = effectiveMax + 1n;
+    let stretchCheck = checkTree[recursive](makeTree[recursive](stretchDepth));
+    let longLived = makeTree[recursive](effectiveMax);
+    let iterations = powerOfTwo[recursive](effectiveMax - minimumDepth + minimumDepth, 1n);
+    let depthTotal = checkBatch[recursive](minimumDepth, iterations, 0n);
+    let longCheck = checkTree[recursive](longLived);
+    return stretchCheck + depthTotal + longCheck;
+}

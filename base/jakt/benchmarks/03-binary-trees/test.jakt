@@ -1,0 +1,11 @@
+import code { run_binary_trees }
+
+function main(args: [String]) {
+    mut maximum_depth: i64 = 14
+    if args.size() >= 2 {
+        maximum_depth = (args[1].to_int() ?? 14i32) as! i64
+    }
+    for line in run_binary_trees(requested_max_depth: maximum_depth) {
+        println("{}", line)
+    }
+}

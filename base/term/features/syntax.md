@@ -26,8 +26,8 @@ Uniform 2-space indentation tree with zero braces or semicolons.
 
 ```tree
 form cache-entry
-  head k
-  head v
+  suit k
+  suit v
   link key, like k
   link value, like v
   link expires-at, like number

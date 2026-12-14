@@ -1,0 +1,28 @@
+namespace Main;
+
+import Code;
+
+public function main(): Code::EvalOutcome {
+    let clampCall = Code::CallExpr{
+        "clamp",
+        List<Code::Expression>{
+            Code::NumberExpr{15.0f},
+            Code::NumberExpr{0.0f},
+            Code::NumberExpr{12.0f}
+        }
+    };
+    let expr = Code::LetExpr{
+        "x",
+        Code::NumberExpr{10.0f},
+        Code::BinaryExpr{"+", Code::VariableExpr{"x"}, clampCall}
+    };
+    let outcome = Code::evalNode(expr, Map<String, Float>{});
+    _assert(outcome?<Code::EvalOk> && outcome@<Code::EvalOk>.value == 22.0f);
+
+    let divZero = Code::evalNode(
+        Code::BinaryExpr{"/", Code::NumberExpr{1.0f}, Code::NumberExpr{0.0f}},
+        Map<String, Float>{}
+    );
+    _assert(divZero?<Code::EvalErr> && divZero@<Code::EvalErr>.tag == "division_by_zero");
+    return outcome;
+}

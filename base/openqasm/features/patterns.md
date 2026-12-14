@@ -1,0 +1,11 @@
+# OpenQASM Patterns
+
+Structural matching guards exhaustiveness and custom recognizers.
+
+## Pattern matching
+
+- Feature slug: `pattern-matching`
+- Support: unsupported
+- Reference: https://openqasm.com/versions/3.0/index.html
+
+Decompose structured values and branch exhaustively over data shapes.

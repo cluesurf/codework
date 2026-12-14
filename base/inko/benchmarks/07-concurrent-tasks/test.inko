@@ -1,0 +1,42 @@
+import code (JobSpec, run_concurrent_jobs)
+import std.env
+import std.fs.file (ReadOnlyFile)
+import std.int (Format)
+import std.stdio (Stdout)
+
+class async Main {
+  fn async main {
+    let arguments = env.arguments
+    let base_url = arguments.get(0).or_panic
+    let jobs_file = arguments.get(1).or_panic
+    let concurrency = Int.parse(arguments.get(2).or('4'), Format.Decimal).or(4)
+
+    let bytes = ByteArray.new
+    ReadOnlyFile.new(jobs_file.to_path).or_panic.read_all(bytes).or_panic
+    let jobs: Array[JobSpec] = []
+    for raw_line in bytes.to_string.split('\n') {
+      let trimmed = raw_line.trim
+      if trimmed.size == 0 or trimmed.starts_with?('#') { next }
+      let parts = trimmed.split(' ').to_array
+      let job_id = parts.get(0).or_panic
+      let timeout = Int.parse(parts.get(1).or_panic, Format.Decimal).or_panic
+      jobs.push(JobSpec(job_id: job_id, timeout_milliseconds: timeout))
+    }
+
+    let results = run_concurrent_jobs(base_url, jobs, concurrency)
+    let out = Stdout.new
+    let mut completed = 0
+    let mut failed = 0
+    let mut checksum = 0
+    for entry in results {
+      out.print('${entry.job_id} ${entry.outcome}')
+      if entry.ok {
+        completed += 1
+        checksum += entry.value
+      } else {
+        failed += 1
+      }
+    }
+    out.print('completed ${completed} failed ${failed} checksum ${checksum}')
+  }
+}

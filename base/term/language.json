@@ -7,7 +7,46 @@
   "codeEntry": "code/code.term",
   "testEntry": "code/test.term",
   "versionCommand": ["term", "--version"],
-  "buildCommand": ["node", "{rootDirectory}/base/term/build.ts", "{source}", "{buildDirectory}", "{artifact}"],
+  "buildCommand": ["sh", "{rootDirectory}/base/term/build.sh", "rust", "{source}", "{buildDirectory}", "{artifact}"],
   "runCommand": ["{artifact}"],
-  "artifactFile": "program"
+  "artifactFile": "program",
+  "defaultConfiguration": "rust",
+  "configurations": [
+    {
+      "slug": "rust",
+      "label": "Rust target",
+      "versionCommand": ["term", "--version"],
+      "buildCommand": ["sh", "{rootDirectory}/base/term/build.sh", "rust", "{source}", "{buildDirectory}", "{artifact}"],
+      "runCommand": ["{artifact}"],
+      "artifactFile": "program",
+      "tags": ["compiled", "native", "aot", "rust_target"]
+    },
+    {
+      "slug": "typescript",
+      "label": "TypeScript target (Node)",
+      "versionCommand": ["term", "--version"],
+      "buildCommand": ["sh", "{rootDirectory}/base/term/build.sh", "typescript", "{source}", "{buildDirectory}", "{artifact}"],
+      "runCommand": ["node", "{artifact}"],
+      "artifactFile": "program.mjs",
+      "tags": ["transpiled", "jit", "typescript_target", "node"]
+    },
+    {
+      "slug": "swift",
+      "label": "Swift target",
+      "versionCommand": ["term", "--version"],
+      "buildCommand": ["sh", "{rootDirectory}/base/term/build.sh", "swift", "{source}", "{buildDirectory}", "{artifact}"],
+      "runCommand": ["{artifact}"],
+      "artifactFile": "program",
+      "tags": ["compiled", "native", "aot", "swift_target"]
+    },
+    {
+      "slug": "kotlin",
+      "label": "Kotlin target (JVM)",
+      "versionCommand": ["term", "--version"],
+      "buildCommand": ["sh", "{rootDirectory}/base/term/build.sh", "kotlin", "{source}", "{buildDirectory}", "{artifact}"],
+      "runCommand": ["java", "-jar", "{artifact}"],
+      "artifactFile": "program.jar",
+      "tags": ["compiled", "jvm", "jit", "kotlin_target"]
+    }
+  ]
 }

@@ -1,0 +1,9 @@
+namespace Main;
+
+import Code;
+
+public function main(): String {
+    let message = Code::greeting();
+    _assert(message == "Hello, world!");
+    return message;
+}

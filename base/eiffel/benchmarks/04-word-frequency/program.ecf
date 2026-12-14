@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<system xmlns="http://www.eiffel.com/developers/xml/configuration-1-22-0" name="program">
+  <target name="program">
+    <root class="TEST" feature="make"/>
+    <option warning="warning" void_safety="all">
+      <assertions precondition="true" postcondition="false" check="false" invariant="false"/>
+    </option>
+    <library name="base" location="$ISE_LIBRARY/library/base/base.ecf"/>
+    <cluster name="src" location="."/>
+  </target>
+</system>

@@ -1,0 +1,64 @@
+module Code
+
+from "list" include List
+
+provide enum TreeNode {
+  Leaf,
+  Branch(TreeNode, TreeNode),
+}
+
+provide let rec makeTree = (depth: Number) => {
+  if (depth <= 0) {
+    Leaf
+  } else {
+    Branch(makeTree(depth - 1), makeTree(depth - 1))
+  }
+}
+
+provide let rec checkTree = (node: TreeNode) => {
+  match (node) {
+    Leaf => 1,
+    Branch(left, right) => 1 + checkTree(left) + checkTree(right),
+  }
+}
+
+provide let runBinaryTrees = (requestedMaxDepth: Number) => {
+  let minimumDepth = 4
+  let effectiveMax = if (requestedMaxDepth < minimumDepth + 2) {
+    minimumDepth + 2
+  } else {
+    requestedMaxDepth
+  }
+  let stretchDepth = effectiveMax + 1
+  let mut lines = []
+
+  let stretchCheck = checkTree(makeTree(stretchDepth))
+  lines = [
+    "stretch tree of depth " ++ toString(stretchDepth) ++ "\t check: " ++ toString(stretchCheck),
+    ...lines,
+  ]
+
+  let longLived = makeTree(effectiveMax)
+  let mut depth = minimumDepth
+  while (depth <= effectiveMax) {
+    let iterations = 1 << (effectiveMax - depth + minimumDepth)
+    let mut total = 0
+    let mut iteration = 0
+    while (iteration < iterations) {
+      total += checkTree(makeTree(depth))
+      iteration += 1
+    }
+    lines = [
+      toString(iterations) ++ "\t trees of depth " ++ toString(depth) ++ "\t check: " ++ toString(total),
+      ...lines,
+    ]
+    depth += 2
+  }
+
+  let longCheck = checkTree(longLived)
+  lines = [
+    "long lived tree of depth " ++ toString(effectiveMax) ++ "\t check: " ++ toString(longCheck),
+    ...lines,
+  ]
+  List.reverse(lines)
+}

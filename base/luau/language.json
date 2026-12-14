@@ -1,0 +1,11 @@
+{
+  "slug": "luau",
+  "name": "Luau",
+  "category": "standard",
+  "tags": ["jit", "garbage_collected", "interpreted", "standard_library"],
+  "entry": "test.luau",
+  "codeEntry": "code.luau",
+  "testEntry": "test.luau",
+  "versionCommand": ["luau", "--version"],
+  "runCommand": ["luau", "--codegen", "{source}"]
+}

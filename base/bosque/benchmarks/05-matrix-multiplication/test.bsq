@@ -1,0 +1,15 @@
+namespace Main;
+
+import Code;
+
+public function main(): Code::MatrixSummary {
+    let left = List<Float>{1.0f, 2.0f, 3.0f, 4.0f};
+    let right = List<Float>{5.0f, 6.0f, 7.0f, 8.0f};
+    let summary = Code::multiplyMatrices(2n, left, right);
+    _assert(summary.size == 2n);
+    _assert(summary.trace == 69.0f);
+    _assert(summary.total == 134.0f);
+    _assert(summary.firstCorner == 19.0f);
+    _assert(summary.lastCorner == 50.0f);
+    return summary;
+}

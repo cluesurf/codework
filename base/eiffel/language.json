@@ -1,0 +1,21 @@
+{
+  "slug": "eiffel",
+  "name": "Eiffel",
+  "category": "standard",
+  "tags": ["single_threaded", "garbage_collected", "aot", "standard_library"],
+  "entry": "test.e",
+  "codeEntry": "code.e",
+  "testEntry": "test.e",
+  "extraFiles": ["program.ecf"],
+  "versionCommand": ["ec", "-version"],
+  "buildCommand": [
+    "sh",
+    "-c",
+    "ec -batch -finalize -c_compile -config \"$1/program.ecf\" -project_path \"$2\" && cp \"$2/EIFGENs/program/F_code/program\" \"$3\"",
+    "sh",
+    "{benchmarkDirectory}",
+    "{buildDirectory}",
+    "{artifact}"
+  ],
+  "runCommand": ["{artifact}"]
+}

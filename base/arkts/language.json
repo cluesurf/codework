@@ -1,0 +1,13 @@
+{
+  "slug": "arkts",
+  "name": "ArkTS",
+  "category": "standard",
+  "tags": ["single_threaded", "garbage_collected", "aot", "standard_library"],
+  "entry": "test.ets",
+  "codeEntry": "code.ets",
+  "testEntry": "test.ets",
+  "artifactFile": "program.abc",
+  "versionCommand": ["es2panda", "--version"],
+  "buildCommand": ["es2panda", "--extension=ets", "--output={artifact}", "{source}"],
+  "runCommand": ["ark", "--entry-point=test.ETSGLOBAL::main", "{artifact}"]
+}

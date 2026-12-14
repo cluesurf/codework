@@ -1,0 +1,41 @@
+namespace Code;
+
+public entity SieveResult {
+    field count: Nat;
+    field lastPrime: Nat;
+    field total: Nat;
+}
+
+recursive function hasDivisor(candidate: Nat, factor: Nat): Bool {
+    if (factor * factor > candidate) {
+        return false;
+    }
+    if ((candidate % factor) == 0n) {
+        return true;
+    }
+    return hasDivisor[recursive](candidate, factor + 1n);
+}
+
+function isPrime(candidate: Nat): Bool {
+    if (candidate < 2n) {
+        return false;
+    }
+    return !hasDivisor[recursive](candidate, 2n);
+}
+
+recursive function scanPrimes(current: Nat, limit: Nat, count: Nat, lastPrime: Nat, total: Nat): SieveResult {
+    if (current > limit) {
+        return SieveResult{count, lastPrime, total};
+    }
+    if (isPrime(current)) {
+        return scanPrimes[recursive](current + 1n, limit, count + 1n, current, total + current);
+    }
+    return scanPrimes[recursive](current + 1n, limit, count, lastPrime, total);
+}
+
+public function sievePrimes(limit: Nat): SieveResult {
+    if (limit < 2n) {
+        return SieveResult{0n, 0n, 0n};
+    }
+    return scanPrimes[recursive](2n, limit, 0n, 0n, 0n);
+}

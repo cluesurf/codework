@@ -1,0 +1,65 @@
+class Test {
+    static function getArguments():Array<String> {
+        #if js
+        return js.Syntax.code("process.argv.slice(2)");
+        #else
+        return Sys.args();
+        #end
+    }
+
+    static function printLine(text:String):Void {
+        #if js
+        js.Syntax.code("process.stdout.write({0} + '\\n')", text);
+        #else
+        Sys.println(text);
+        #end
+    }
+
+    static function writeStderr(text:String):Void {
+        #if js
+        js.Syntax.code("process.stderr.write({0})", text);
+        #else
+        var stderr = Sys.stderr();
+        stderr.writeString(text);
+        stderr.flush();
+        #end
+    }
+
+    static function nowMicroseconds():Float {
+        #if js
+        return js.Syntax.code("Number(process.hrtime.bigint()) / 1000.0");
+        #else
+        return haxe.Timer.stamp() * 1000000.0;
+        #end
+    }
+
+    public static function main():Void {
+        var rawArguments = getArguments();
+        var iterations = 1;
+        var index = 0;
+        while (index < rawArguments.length) {
+            if (rawArguments[index] == "--iterations" && index + 1 < rawArguments.length) {
+                var parsed = Std.parseInt(rawArguments[index + 1]);
+                if (parsed != null && parsed > 1) {
+                    iterations = parsed;
+                }
+                index += 2;
+                continue;
+            }
+            index++;
+        }
+
+        var startedAt = nowMicroseconds();
+        var output = "";
+        for (_ in 0...iterations) {
+            output = Code.greeting();
+        }
+        var elapsed = nowMicroseconds() - startedAt;
+        if (elapsed < 0.0) {
+            elapsed = 0.0;
+        }
+        var computeMicroseconds = Std.int(Math.ffloor(elapsed / iterations + 0.5));
+        writeStderr("CODEWORK_COMPUTE_US=" + computeMicroseconds + "\n");
+        printLine(output);
+    }
+}

@@ -12,7 +12,7 @@ test:
 	cargo test --manifest-path tool/runner/Cargo.toml
 
 verify: build
-	$(RUNNER) verify $(if $(LANGUAGE),--language $(LANGUAGE)) $(if $(BENCHMARK),--benchmark $(BENCHMARK))
+	$(RUNNER) verify $(if $(LANGUAGE),--language $(LANGUAGE)) $(if $(CONFIGURATION),--configuration $(CONFIGURATION)) $(if $(BENCHMARK),--benchmark $(BENCHMARK))
 
 bench: build
-	$(RUNNER) bench $(if $(LANGUAGE),--language $(LANGUAGE)) $(if $(BENCHMARK),--benchmark $(BENCHMARK)) --runs $(RUNS) --profile $(PROFILE) --output $(OUTPUT)
+	$(RUNNER) bench $(if $(LANGUAGE),--language $(LANGUAGE)) $(if $(CONFIGURATION),--configuration $(CONFIGURATION)) $(if $(BENCHMARK),--benchmark $(BENCHMARK)) --runs $(RUNS) --profile $(PROFILE) --output $(OUTPUT)

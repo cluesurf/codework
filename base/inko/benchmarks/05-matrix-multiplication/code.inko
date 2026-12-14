@@ -1,0 +1,54 @@
+class pub MatrixSummary {
+  let pub @size: Int
+  let pub @trace: Float
+  let pub @total: Float
+  let pub @first_corner: Float
+  let pub @middle_corner: Float
+  let pub @last_corner: Float
+}
+
+fn pub multiply_matrices(
+  size: Int,
+  left: ref Array[Float],
+  right: ref Array[Float],
+) -> MatrixSummary {
+  let product = Array.filled(with: 0.0, times: size * size)
+  let mut row = 0
+  while row < size {
+    let row_offset = row * size
+    let mut inner = 0
+    while inner < size {
+      let left_value = left.get(row_offset + inner).or_panic
+      let inner_offset = inner * size
+      let mut column = 0
+      while column < size {
+        let index = row_offset + column
+        let next = product.get(index).or_panic + left_value * right.get(inner_offset + column).or_panic
+        product.set(index, next)
+        column += 1
+      }
+      inner += 1
+    }
+    row += 1
+  }
+
+  let mut trace = 0.0
+  let mut total = 0.0
+  let mut index = 0
+  while index < size {
+    trace += product.get(index * size + index).or_panic
+    index += 1
+  }
+  for value in product.iter {
+    total += value
+  }
+  let middle = size / 2
+  MatrixSummary(
+    size: size,
+    trace: trace,
+    total: total,
+    first_corner: product.get(0).or_panic,
+    middle_corner: product.get(middle * size + middle).or_panic,
+    last_corner: product.get(size * size - 1).or_panic,
+  )
+}

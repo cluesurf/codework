@@ -1,0 +1,18 @@
+import code (run_binary_trees)
+import std.env
+import std.int (Format)
+import std.stdio (Stdout)
+
+class async Main {
+  fn async main {
+    let arguments = env.arguments
+    let maximum_depth = match arguments.get(0) {
+      case Ok(text) -> Int.parse(text, Format.Decimal).or(14)
+      case Error(_) -> 14
+    }
+    let out = Stdout.new
+    for line in run_binary_trees(maximum_depth) {
+      out.print(line)
+    }
+  }
+}

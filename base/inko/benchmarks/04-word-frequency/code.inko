@@ -1,0 +1,70 @@
+import std.cmp (Ordering)
+
+class pub WordEntry {
+  let pub @word: String
+  let pub @count: Int
+}
+
+class pub WordSummary {
+  let pub @entries: Array[WordEntry]
+  let pub @total_words: Int
+  let pub @unique_words: Int
+}
+
+fn pub count_words(bytes: ref ByteArray, top_count: Int) -> WordSummary {
+  let counts: Map[String, Int] = Map.new
+  let current = ByteArray.new
+  let mut total_words = 0
+
+  let mut index = 0
+  let length = bytes.size
+  while index < length {
+    let value = bytes.get(index).or_panic
+    if value >= 65 and value <= 90 {
+      current.push(value + 32)
+    } else if value >= 97 and value <= 122 {
+      current.push(value)
+    } else if current.size > 0 {
+      let word = current.to_string
+      current.clear
+      let existing = counts.get(word).or(0)
+      counts.set(word, existing + 1)
+      total_words += 1
+    }
+    index += 1
+  }
+
+  if current.size > 0 {
+    let word = current.to_string
+    let existing = counts.get(word).or(0)
+    counts.set(word, existing + 1)
+    total_words += 1
+  }
+
+  let entries: Array[WordEntry] = []
+  for (word, count) in counts.into_iter {
+    entries.push(WordEntry(word: word, count: count))
+  }
+
+  entries.sort_by fn (left, right) {
+    if left.count > right.count {
+      Ordering.Less
+    } else if left.count < right.count {
+      Ordering.Greater
+    } else {
+      left.word.cmp(right.word)
+    }
+  }
+
+  let unique_words = entries.size
+  let limit = if top_count < unique_words { top_count } else { unique_words }
+  let top_entries: Array[WordEntry] = []
+  let mut cursor = 0
+  while cursor < limit {
+    let entry = entries.get(cursor).or_panic
+    top_entries.push(WordEntry(word: entry.word, count: entry.count))
+    cursor += 1
+  }
+
+  WordSummary(entries: top_entries, total_words: total_words, unique_words: unique_words)
+}

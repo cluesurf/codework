@@ -1,0 +1,11 @@
+# Eiffel Errors
+
+Failure representation propagation cleanup and recovery protocols.
+
+## Rescue and retry
+
+- Feature slug: `rescue-and-retry`
+- Support: built in
+- Reference: https://www.eiffel.org/doc/eiffel/Eiffel_programming_language_reserved_words
+
+Execute recovery code then restart the failed routine body.

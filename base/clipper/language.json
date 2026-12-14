@@ -1,0 +1,12 @@
+{
+  "slug": "clipper",
+  "name": "Clipper",
+  "category": "standard",
+  "tags": ["single_threaded", "garbage_collected", "aot", "standard_library"],
+  "entry": "test.prg",
+  "codeEntry": "code.prg",
+  "testEntry": "test.prg",
+  "versionCommand": ["hbmk2", "--version"],
+  "buildCommand": ["hbmk2", "-q", "-o{artifact}", "{source}", "{code}"],
+  "runCommand": ["{artifact}"]
+}

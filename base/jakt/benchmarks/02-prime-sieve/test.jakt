@@ -1,0 +1,10 @@
+import code { sieve_primes }
+
+function main(args: [String]) {
+    mut limit: usize = 1_000_000
+    if args.size() >= 2 {
+        limit = (args[1].to_uint() ?? 1_000_000u32) as! usize
+    }
+    let result = sieve_primes(limit)
+    println("{} {} {}", result.count, result.last_prime, result.total)
+}

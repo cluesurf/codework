@@ -7,5 +7,24 @@
   "codeEntry": "code.py",
   "testEntry": "test.py",
   "versionCommand": ["python3", "--version"],
-  "runCommand": ["python3", "{source}"]
+  "runCommand": ["python3", "{source}"],
+  "defaultConfiguration": "cpython",
+  "configurations": [
+    {
+      "slug": "cpython",
+      "label": "CPython",
+      "versionCommand": ["python3", "--version"],
+      "buildCommand": [],
+      "runCommand": ["python3", "{source}"],
+      "tags": ["interpreted", "garbage_collected"]
+    },
+    {
+      "slug": "pypy",
+      "label": "PyPy (RPython JIT)",
+      "versionCommand": ["pypy3", "--version"],
+      "buildCommand": [],
+      "runCommand": ["pypy3", "{source}"],
+      "tags": ["jit", "garbage_collected"]
+    }
+  ]
 }

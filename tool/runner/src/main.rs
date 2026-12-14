@@ -1,8 +1,8 @@
 //! Native Rust POSIX benchmark orchestrator and measurement runner for `codework`.
 //!
 //! Subcommands:
-//!   test verify  [--language <slug>] [--benchmark <id>] [--iterations <k>] [--output <json>]
-//!   test bench   [--language <slug>] [--benchmark <id>] [--runs <n>] [--iterations <k>] [--output <json>]
+//!   test verify  [--language <slug>] [--configuration <slug>] [--benchmark <id>] [--iterations <k>] [--output <json>]
+//!   test bench   [--language <slug>] [--configuration <slug>] [--benchmark <id>] [--runs <n>] [--iterations <k>] [--output <json>]
 //!   test measure [--runs <n>] [--warmup <n>] [--directory <dir>] [--capture-stdout] -- <command> [arguments...]
 
 mod generate;
@@ -56,6 +56,25 @@ impl Profile {
     }
 }
 
+#[derive(Debug, Clone, Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct ConfigurationManifest {
+    #[serde(alias = "id")]
+    slug: String,
+    #[serde(alias = "name")]
+    label: String,
+    #[serde(default)]
+    version_command: Option<Vec<String>>,
+    #[serde(default)]
+    build_command: Option<Vec<String>>,
+    #[serde(default)]
+    run_command: Option<Vec<String>>,
+    #[serde(default)]
+    artifact_file: Option<String>,
+    #[serde(default)]
+    tags: Vec<String>,
+}
+
 #[derive(Debug, Deserialize)]
 #[serde(rename_all = "camelCase")]
 struct LanguageManifest {
@@ -74,16 +93,143 @@ struct LanguageManifest {
     run_command: Vec<String>,
     #[serde(default)]
     artifact_file: Option<String>,
+    #[serde(default)]
+    default_configuration: Option<String>,
+    #[serde(default)]
+    configurations: Vec<ConfigurationManifest>,
+}
+
+#[derive(Debug, Clone)]
+struct ResolvedConfiguration {
+    slug: String,
+    label: Option<String>,
+    version_command: Vec<String>,
+    build_command: Vec<String>,
+    run_command: Vec<String>,
+    artifact_file: Option<String>,
 }
 
 struct SuiteOptions {
     language_filter: Option<String>,
+    configuration_filter: Option<String>,
     benchmark_filter: Option<String>,
     profile: Profile,
     runs: usize,
     iterations: usize,
     output_path: Option<PathBuf>,
     root_directory: Option<PathBuf>,
+}
+
+fn resolve_configurations(
+    manifest: &LanguageManifest,
+    configuration_filter: Option<&str>,
+) -> Result<Vec<ResolvedConfiguration>, String> {
+    if manifest.configurations.is_empty() {
+        let default_configuration = ResolvedConfiguration {
+            slug: "default".to_string(),
+            label: None,
+            version_command: manifest.version_command.clone(),
+            build_command: manifest.build_command.clone(),
+            run_command: manifest.run_command.clone(),
+            artifact_file: manifest.artifact_file.clone(),
+        };
+        return match configuration_filter {
+            None | Some("default") => Ok(vec![default_configuration]),
+            Some(_) => Ok(Vec::new()),
+        };
+    }
+
+    let mut seen_slugs = BTreeSet::new();
+    let mut resolved = Vec::with_capacity(manifest.configurations.len());
+    for entry in &manifest.configurations {
+        if entry.slug.trim().is_empty() {
+            return Err(format!(
+                "language \"{}\" has a configuration with an empty slug",
+                manifest.slug
+            ));
+        }
+        if entry.label.trim().is_empty() {
+            return Err(format!(
+                "language \"{}\" configuration \"{}\" has an empty label",
+                manifest.slug, entry.slug
+            ));
+        }
+        if !seen_slugs.insert(entry.slug.clone()) {
+            return Err(format!(
+                "language \"{}\" has duplicate configuration slug \"{}\"",
+                manifest.slug, entry.slug
+            ));
+        }
+        if entry.tags.iter().any(|tag| tag.trim().is_empty()) {
+            return Err(format!(
+                "language \"{}\" configuration \"{}\" contains an empty tag",
+                manifest.slug, entry.slug
+            ));
+        }
+        let version_command = entry
+            .version_command
+            .clone()
+            .unwrap_or_else(|| manifest.version_command.clone());
+        let build_command = entry
+            .build_command
+            .clone()
+            .unwrap_or_else(|| manifest.build_command.clone());
+        let run_command = entry
+            .run_command
+            .clone()
+            .unwrap_or_else(|| manifest.run_command.clone());
+        if run_command.is_empty() {
+            return Err(format!(
+                "language \"{}\" configuration \"{}\" has an empty runCommand",
+                manifest.slug, entry.slug
+            ));
+        }
+        let artifact_file = entry
+            .artifact_file
+            .clone()
+            .or_else(|| manifest.artifact_file.clone());
+        resolved.push(ResolvedConfiguration {
+            slug: entry.slug.clone(),
+            label: Some(entry.label.clone()),
+            version_command,
+            build_command,
+            run_command,
+            artifact_file,
+        });
+    }
+
+    if let Some(default_slug) = manifest.default_configuration.as_deref()
+        && !seen_slugs.contains(default_slug)
+    {
+        return Err(format!(
+            "language \"{}\" defaultConfiguration \"{default_slug}\" is not declared in configurations",
+            manifest.slug
+        ));
+    }
+
+    let Some(requested) = configuration_filter else {
+        return Ok(resolved);
+    };
+
+    let exact_matches: Vec<ResolvedConfiguration> = resolved
+        .iter()
+        .filter(|configuration| configuration.slug == requested)
+        .cloned()
+        .collect();
+    if !exact_matches.is_empty() {
+        return Ok(exact_matches);
+    }
+
+    if requested == "default"
+        && let Some(default_slug) = manifest.default_configuration.as_deref()
+    {
+        return Ok(resolved
+            .into_iter()
+            .filter(|configuration| configuration.slug == default_slug)
+            .collect());
+    }
+
+    Ok(Vec::new())
 }
 
 struct BenchmarkPaths {
@@ -165,6 +311,8 @@ fn truncate_chars(text: &str, maximum_characters: usize) -> String {
 
 fn empty_result(
     language: &str,
+    configuration: &str,
+    configuration_label: Option<String>,
     benchmark: &str,
     status: ResultStatus,
     toolchain_version: Option<String>,
@@ -172,6 +320,8 @@ fn empty_result(
 ) -> CanonicalResult {
     CanonicalResult {
         language: language.to_string(),
+        configuration: configuration.to_string(),
+        configuration_label,
         benchmark: benchmark.to_string(),
         status,
         toolchain_version,
@@ -209,19 +359,29 @@ fn apply_source_metrics(
     }
 }
 
+struct RunContext<'a> {
+    root_directory: &'a Path,
+    fixtures: &'a GeneratedFixtures,
+    options: &'a SuiteOptions,
+}
+
 fn run_benchmark_for_language(
-    root_directory: &Path,
+    context: &RunContext<'_>,
     manifest: &LanguageManifest,
+    configuration: &ResolvedConfiguration,
     toolchain_version: &str,
     benchmark: &str,
-    fixtures: &GeneratedFixtures,
-    options: &SuiteOptions,
     cache: &mut ValidationCache,
 ) -> CanonicalResult {
+    let root_directory = context.root_directory;
+    let fixtures = context.fixtures;
+    let options = context.options;
     let paths = resolve_benchmark_paths(root_directory, manifest, benchmark);
     if !paths.source_path.exists() {
         return empty_result(
             &manifest.slug,
+            &configuration.slug,
+            configuration.label.clone(),
             benchmark,
             ResultStatus::MissingImplementation,
             Some(toolchain_version.to_string()),
@@ -233,10 +393,13 @@ fn run_benchmark_for_language(
         .join("tmp")
         .join("build")
         .join(&manifest.slug)
-        .join(benchmark);
+        .join(benchmark)
+        .join(&configuration.slug);
     if let Err(error) = fs::create_dir_all(&build_directory) {
         return empty_result(
             &manifest.slug,
+            &configuration.slug,
+            configuration.label.clone(),
             benchmark,
             ResultStatus::BuildError,
             Some(toolchain_version.to_string()),
@@ -244,7 +407,7 @@ fn run_benchmark_for_language(
         );
     }
 
-    let artifact_name = manifest.artifact_file.as_deref().unwrap_or("program");
+    let artifact_name = configuration.artifact_file.as_deref().unwrap_or("program");
     let artifact_path = build_directory.join(artifact_name);
 
     let mut template_variables: HashMap<&str, String> = HashMap::new();
@@ -261,6 +424,7 @@ fn run_benchmark_for_language(
     template_variables.insert("source", source_string);
     template_variables.insert("code", code_string);
     template_variables.insert("benchmark", benchmark.to_string());
+    template_variables.insert("configuration", configuration.slug.clone());
     template_variables.insert("benchDir", benchmark_directory_string.clone());
     template_variables.insert("benchmarkDirectory", benchmark_directory_string);
     template_variables.insert("buildDir", build_directory_string.clone());
@@ -289,8 +453,8 @@ fn run_benchmark_for_language(
 
     let source_hash = compute_source_hash(
         &unique_source_list,
-        &manifest.build_command,
-        &manifest.run_command,
+        &configuration.build_command,
+        &configuration.run_command,
     )
     .ok();
     let spec_file = root_directory
@@ -305,6 +469,8 @@ fn run_benchmark_for_language(
                         message: String| {
         let mut result = empty_result(
             &manifest.slug,
+            &configuration.slug,
+            configuration.label.clone(),
             benchmark,
             status,
             Some(toolchain_version.to_string()),
@@ -319,8 +485,8 @@ fn run_benchmark_for_language(
     };
 
     let mut build_microseconds: u64 = 0;
-    if !manifest.build_command.is_empty() {
-        let command = expand_template(&manifest.build_command, &template_variables);
+    if !configuration.build_command.is_empty() {
+        let command = expand_template(&configuration.build_command, &template_variables);
         match execute_command(
             &command,
             Some(&paths.benchmark_directory),
@@ -354,7 +520,7 @@ fn run_benchmark_for_language(
     }
 
     let binary_bytes = fs::metadata(&artifact_path).ok().map(|meta| meta.len());
-    let base_run_command = expand_template(&manifest.run_command, &template_variables);
+    let base_run_command = expand_template(&configuration.run_command, &template_variables);
     let append_iterations = options.iterations > 1 && paths.pure_code_path.is_some();
 
     let mut samples_microseconds: Vec<u64> = Vec::with_capacity(options.runs);
@@ -606,6 +772,8 @@ fn run_benchmark_for_language(
 
     let mut result = empty_result(
         &manifest.slug,
+        &configuration.slug,
+        configuration.label.clone(),
         benchmark,
         ResultStatus::Pass,
         Some(toolchain_version.to_string()),
@@ -653,6 +821,7 @@ fn parse_suite_options(
 ) -> Result<SuiteOptions, String> {
     let mut options = SuiteOptions {
         language_filter: None,
+        configuration_filter: None,
         benchmark_filter: None,
         profile: default_profile,
         runs: default_runs,
@@ -673,6 +842,9 @@ fn parse_suite_options(
         };
         match argument {
             "--language" => options.language_filter = Some(next_value(&mut index, argument)?),
+            "--configuration" => {
+                options.configuration_filter = Some(next_value(&mut index, argument)?);
+            }
             "--benchmark" => options.benchmark_filter = Some(next_value(&mut index, argument)?),
             "--profile" => {
                 let value = next_value(&mut index, argument)?;
@@ -795,66 +967,117 @@ fn run_suite(options: SuiteOptions) -> ExitCode {
             }
         };
 
-        let Some(toolchain_version) = probe_toolchain(&manifest.version_command) else {
-            missing_toolchains += 1;
-            println!(
-                "[{language}] toolchain_missing ({})",
-                manifest.version_command.join(" ")
-            );
-            for &benchmark in &selected_benchmarks {
-                let paths = resolve_benchmark_paths(&root_directory, &manifest, benchmark);
-                let status = if paths.source_path.exists() {
-                    ResultStatus::ToolchainMissing
-                } else {
-                    ResultStatus::MissingImplementation
-                };
-                let mut result = empty_result(language, benchmark, status, None, None);
-                let source_metrics = paths
-                    .source_path
-                    .exists()
-                    .then(|| measure_source(std::slice::from_ref(&paths.source_path)));
-                let code_metrics = paths
-                    .pure_code_path
-                    .as_ref()
-                    .map(|path| measure_source(std::slice::from_ref(path)));
-                apply_source_metrics(&mut result, source_metrics.as_ref(), code_metrics.as_ref());
-                results.push(result);
+        let configurations =
+            match resolve_configurations(&manifest, options.configuration_filter.as_deref()) {
+                Ok(list) => list,
+                Err(error) => {
+                    eprintln!("codework-runner: invalid manifest {}: {error}", manifest_path.display());
+                    failures += 1;
+                    continue;
+                }
+            };
+
+        if configurations.is_empty() {
+            if options.language_filter.is_some()
+                && let Some(requested) = options.configuration_filter.as_deref()
+            {
+                eprintln!(
+                    "codework-runner: unknown configuration \"{requested}\" for language \"{language}\""
+                );
+                failures += 1;
             }
             continue;
-        };
+        }
 
-        println!("\n=== {} ({toolchain_version}) ===", manifest.name);
-        for &benchmark in &selected_benchmarks {
-            let result = run_benchmark_for_language(
-                &root_directory,
-                &manifest,
-                &toolchain_version,
-                benchmark,
-                &fixtures,
-                &options,
-                &mut cache,
-            );
-            if result.status == ResultStatus::Pass {
-                passed += 1;
-                let median_ms = (result.median_microseconds.unwrap_or(0) as f64) / 1_000.0;
-                let build_text = match result.build_microseconds.filter(|&value| value > 0) {
-                    Some(build_us) => format!("build {:.2}ms", (build_us as f64) / 1_000.0),
-                    None => "no-build".to_string(),
-                };
-                let rss_text = match result.peak_memory_kilobytes {
-                    Some(rss) => format!("{rss}KB"),
-                    None => "-".to_string(),
-                };
-                let lines = result.source_lines.unwrap_or(0);
+        for configuration in &configurations {
+            let Some(toolchain_version) = probe_toolchain(&configuration.version_command) else {
+                missing_toolchains += 1;
+                if configuration.slug == "default" {
+                    println!(
+                        "[{language}] toolchain_missing ({})",
+                        configuration.version_command.join(" ")
+                    );
+                } else {
+                    println!(
+                        "[{language}/{}] toolchain_missing ({})",
+                        configuration.slug,
+                        configuration.version_command.join(" ")
+                    );
+                }
+                for &benchmark in &selected_benchmarks {
+                    let paths = resolve_benchmark_paths(&root_directory, &manifest, benchmark);
+                    let status = if paths.source_path.exists() {
+                        ResultStatus::ToolchainMissing
+                    } else {
+                        ResultStatus::MissingImplementation
+                    };
+                    let mut result = empty_result(
+                        language,
+                        &configuration.slug,
+                        configuration.label.clone(),
+                        benchmark,
+                        status,
+                        None,
+                        None,
+                    );
+                    let source_metrics = paths
+                        .source_path
+                        .exists()
+                        .then(|| measure_source(std::slice::from_ref(&paths.source_path)));
+                    let code_metrics = paths
+                        .pure_code_path
+                        .as_ref()
+                        .map(|path| measure_source(std::slice::from_ref(path)));
+                    apply_source_metrics(&mut result, source_metrics.as_ref(), code_metrics.as_ref());
+                    results.push(result);
+                }
+                continue;
+            };
+
+            if let Some(label) = &configuration.label {
                 println!(
-                    "  PASS  {benchmark:<26} {median_ms:>7.3}ms  {build_text:<14} rss {rss_text:>8}  lines {lines:>4}"
+                    "\n=== {} [{} / {label}] ({toolchain_version}) ===",
+                    manifest.name, configuration.slug
                 );
             } else {
-                failures += 1;
-                let detail = result.error_message.as_deref().unwrap_or("failed");
-                println!("  FAIL  {benchmark:<26} {detail}");
+                println!("\n=== {} ({toolchain_version}) ===", manifest.name);
             }
-            results.push(result);
+            let context = RunContext {
+                root_directory: &root_directory,
+                fixtures: &fixtures,
+                options: &options,
+            };
+            for &benchmark in &selected_benchmarks {
+                let result = run_benchmark_for_language(
+                    &context,
+                    &manifest,
+                    configuration,
+                    &toolchain_version,
+                    benchmark,
+                    &mut cache,
+                );
+                if result.status == ResultStatus::Pass {
+                    passed += 1;
+                    let median_ms = (result.median_microseconds.unwrap_or(0) as f64) / 1_000.0;
+                    let build_text = match result.build_microseconds.filter(|&value| value > 0) {
+                        Some(build_us) => format!("build {:.2}ms", (build_us as f64) / 1_000.0),
+                        None => "no-build".to_string(),
+                    };
+                    let rss_text = match result.peak_memory_kilobytes {
+                        Some(rss) => format!("{rss}KB"),
+                        None => "-".to_string(),
+                    };
+                    let lines = result.source_lines.unwrap_or(0);
+                    println!(
+                        "  PASS  {benchmark:<26} {median_ms:>7.3}ms  {build_text:<14} rss {rss_text:>8}  lines {lines:>4}"
+                    );
+                } else {
+                    failures += 1;
+                    let detail = result.error_message.as_deref().unwrap_or("failed");
+                    println!("  FAIL  {benchmark:<26} {detail}");
+                }
+                results.push(result);
+            }
         }
     }
 
@@ -886,8 +1109,8 @@ fn run_suite(options: SuiteOptions) -> ExitCode {
 fn print_usage() {
     eprintln!(
         "usage:\n  \
-         test verify  [--language <slug>] [--benchmark <id>] [--iterations <k>] [--output <json>]\n  \
-         test bench   [--language <slug>] [--benchmark <id>] [--runs <n>] [--profile verify|bench] [--iterations <k>] [--output <json>]\n  \
+         test verify  [--language <slug>] [--configuration <slug>] [--benchmark <id>] [--iterations <k>] [--output <json>]\n  \
+         test bench   [--language <slug>] [--configuration <slug>] [--benchmark <id>] [--runs <n>] [--profile verify|bench] [--iterations <k>] [--output <json>]\n  \
          test measure [--runs <n>] [--warmup <n>] [--directory <dir>] [--output <json>] [--capture-stdout] -- <command> [arguments...]"
     );
 }
@@ -1173,6 +1396,8 @@ mod tests {
     fn canonical_json_uses_exact_snake_case_keys() {
         let mut result = empty_result(
             "rust",
+            "default",
+            Some("Rust native".to_string()),
             "02-prime-sieve",
             ResultStatus::Pass,
             Some("rustc 1.86.0".to_string()),
@@ -1219,8 +1444,12 @@ mod tests {
         }
 
         let entry = value["results"][0].as_object().expect("result object");
+        assert_eq!(entry["configuration"], "default");
+        assert_eq!(entry["configuration_label"], "Rust native");
         for key in [
             "language",
+            "configuration",
+            "configuration_label",
             "benchmark",
             "status",
             "toolchain_version",
@@ -1309,10 +1538,104 @@ mod tests {
                     .unwrap_or_else(|error| panic!("failed to parse {}: {error}", path.display()));
                 assert!(!manifest.slug.is_empty());
                 assert!(!manifest.run_command.is_empty());
+                let resolved = resolve_configurations(&manifest, None)
+                    .unwrap_or_else(|error| panic!("invalid configurations in {}: {error}", path.display()));
+                assert!(!resolved.is_empty());
                 parsed_count += 1;
             }
         }
         assert!(parsed_count > 0, "expected at least one language.json");
+    }
+
+    #[test]
+    fn multi_configuration_manifest_resolves_and_filters() {
+        let single_json = r#"{
+            "slug": "rust",
+            "name": "Rust",
+            "entry": "test.rs",
+            "versionCommand": ["rustc", "--version"],
+            "buildCommand": ["rustc", "-O", "{source}", "-o", "{artifact}"],
+            "runCommand": ["{artifact}"]
+        }"#;
+        let single: LanguageManifest =
+            serde_json::from_str(single_json).expect("deserialize single manifest");
+        let single_all = resolve_configurations(&single, None).expect("resolve single");
+        assert_eq!(single_all.len(), 1);
+        assert_eq!(single_all[0].slug, "default");
+        assert_eq!(single_all[0].label, None);
+        assert_eq!(
+            resolve_configurations(&single, Some("default"))
+                .expect("filter default")
+                .len(),
+            1
+        );
+        assert!(
+            resolve_configurations(&single, Some("jit"))
+                .expect("filter non-matching")
+                .is_empty()
+        );
+
+        let multi_json = r#"{
+            "slug": "dart",
+            "name": "Dart",
+            "entry": "test.dart",
+            "versionCommand": ["dart", "--version"],
+            "buildCommand": ["dart", "compile", "exe", "{source}", "-o", "{artifact}"],
+            "runCommand": ["{artifact}"],
+            "defaultConfiguration": "aot",
+            "configurations": [
+                {
+                    "slug": "aot",
+                    "label": "AOT native",
+                    "artifactFile": "program",
+                    "tags": ["aot", "native"]
+                },
+                {
+                    "slug": "jit",
+                    "label": "Dart VM (JIT)",
+                    "buildCommand": [],
+                    "runCommand": ["dart", "run", "{source}"],
+                    "tags": ["jit"]
+                }
+            ]
+        }"#;
+        let multi: LanguageManifest =
+            serde_json::from_str(multi_json).expect("deserialize multi manifest");
+        let multi_all = resolve_configurations(&multi, None).expect("resolve multi");
+        assert_eq!(multi_all.len(), 2);
+        assert_eq!(multi_all[0].slug, "aot");
+        assert_eq!(multi_all[0].label.as_deref(), Some("AOT native"));
+        assert_eq!(
+            multi_all[0].build_command,
+            vec!["dart", "compile", "exe", "{source}", "-o", "{artifact}"]
+        );
+        assert_eq!(multi_all[1].slug, "jit");
+        assert!(multi_all[1].build_command.is_empty());
+        assert_eq!(multi_all[1].run_command, vec!["dart", "run", "{source}"]);
+
+        let filtered_jit =
+            resolve_configurations(&multi, Some("jit")).expect("filter jit");
+        assert_eq!(filtered_jit.len(), 1);
+        assert_eq!(filtered_jit[0].slug, "jit");
+
+        let filtered_default =
+            resolve_configurations(&multi, Some("default")).expect("filter default alias");
+        assert_eq!(filtered_default.len(), 1);
+        assert_eq!(filtered_default[0].slug, "aot");
+
+        let parsed = parse_suite_options(
+            &[
+                "--language".to_string(),
+                "dart".to_string(),
+                "--configuration".to_string(),
+                "jit".to_string(),
+            ],
+            Profile::Bench,
+            5,
+        )
+        .expect("parse suite options with --configuration");
+        assert_eq!(parsed.language_filter.as_deref(), Some("dart"));
+        assert_eq!(parsed.configuration_filter.as_deref(), Some("jit"));
     }
 
     #[test]

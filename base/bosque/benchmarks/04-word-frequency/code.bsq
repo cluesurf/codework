@@ -1,0 +1,36 @@
+namespace Code;
+
+public entity WordEntry {
+    field word: String;
+    field count: Nat;
+}
+
+public entity WordSummary {
+    field entries: List<WordEntry>;
+    field totalWords: Nat;
+    field uniqueWords: Nat;
+}
+
+public function countWordTokens(words: List<String>, topCount: Nat): WordSummary {
+    let totalWords = words.size();
+    let grouped = words.reduce<Map<String, Nat>>(
+        Map<String, Nat>{},
+        fn(counts, word) => {
+            let existing = counts.tryGet(word) ?| 0n;
+            return counts.set(word, existing + 1n);
+        }
+    );
+
+    let entries = grouped.entries()
+        .map<WordEntry>(fn(entry) => WordEntry{entry.key, entry.value})
+        .sort(fn(left, right) => {
+            if (left.count != right.count) {
+                return left.count > right.count;
+            }
+            return left.word < right.word;
+        });
+
+    let uniqueWords = entries.size();
+    let limit = topCount < uniqueWords ? topCount : uniqueWords;
+    return WordSummary{entries.slice(0n, limit), totalWords, uniqueWords};
+}

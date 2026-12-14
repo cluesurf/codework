@@ -1,0 +1,11 @@
+{
+  "slug": "fennel",
+  "name": "Fennel",
+  "category": "standard",
+  "tags": ["functional", "lisp", "garbage_collected", "interpreted", "standard_library"],
+  "entry": "test.fnl",
+  "codeEntry": "code.fnl",
+  "testEntry": "test.fnl",
+  "versionCommand": ["fennel", "--version"],
+  "runCommand": ["fennel", "--add-fennel-path", "{benchmarkDirectory}/?.fnl", "{source}"]
+}

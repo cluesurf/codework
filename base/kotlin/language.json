@@ -9,5 +9,26 @@
   "artifactFile": "program.jar",
   "versionCommand": ["kotlinc", "-version"],
   "buildCommand": ["kotlinc", "{benchmarkDirectory}/code.kt", "{benchmarkDirectory}/test.kt", "-include-runtime", "-d", "{artifact}"],
-  "runCommand": ["java", "-jar", "{artifact}"]
+  "runCommand": ["java", "-jar", "{artifact}"],
+  "defaultConfiguration": "jvm",
+  "configurations": [
+    {
+      "slug": "jvm",
+      "label": "Kotlin/JVM",
+      "versionCommand": ["kotlinc", "-version"],
+      "buildCommand": ["kotlinc", "{benchmarkDirectory}/code.kt", "{benchmarkDirectory}/test.kt", "-include-runtime", "-d", "{artifact}"],
+      "runCommand": ["java", "-jar", "{artifact}"],
+      "artifactFile": "program.jar",
+      "tags": ["compiled", "jvm", "jit", "multithreaded", "garbage_collected"]
+    },
+    {
+      "slug": "native",
+      "label": "Kotlin/Native",
+      "versionCommand": ["kotlinc-native", "-version"],
+      "buildCommand": ["kotlinc-native", "-opt", "{benchmarkDirectory}/code.kt", "{benchmarkDirectory}/test.kt", "-o", "{buildDirectory}/program"],
+      "runCommand": ["{artifact}"],
+      "artifactFile": "program.kexe",
+      "tags": ["compiled", "native", "aot", "multithreaded"]
+    }
+  ]
 }

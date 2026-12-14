@@ -8,5 +8,34 @@
   "testEntry": "test.dart",
   "versionCommand": ["dart", "--version"],
   "buildCommand": ["dart", "compile", "exe", "{source}", "-o", "{artifact}"],
-  "runCommand": ["{artifact}"]
+  "runCommand": ["{artifact}"],
+  "defaultConfiguration": "aot",
+  "configurations": [
+    {
+      "slug": "aot",
+      "label": "AOT native",
+      "versionCommand": ["dart", "--version"],
+      "buildCommand": ["dart", "compile", "exe", "{source}", "-o", "{artifact}"],
+      "runCommand": ["{artifact}"],
+      "artifactFile": "program",
+      "tags": ["compiled", "native", "aot", "garbage_collected"]
+    },
+    {
+      "slug": "jit",
+      "label": "Dart VM (JIT)",
+      "versionCommand": ["dart", "--version"],
+      "buildCommand": [],
+      "runCommand": ["dart", "run", "{source}"],
+      "tags": ["jit", "vm", "garbage_collected"]
+    },
+    {
+      "slug": "javascript",
+      "label": "JavaScript (dart2js + Node)",
+      "versionCommand": ["dart", "--version"],
+      "buildCommand": ["dart", "compile", "js", "-O2", "{source}", "-o", "{artifact}"],
+      "runCommand": ["node", "{artifact}"],
+      "artifactFile": "program.js",
+      "tags": ["transpiled", "javascript", "jit", "node"]
+    }
+  ]
 }

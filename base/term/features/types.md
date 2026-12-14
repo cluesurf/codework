@@ -12,14 +12,14 @@ Explicit optional forms with zero unchecked null.
 
 ```tree
 form patch-field
-  head t
+  suit t
   case keep
   case clear
   case set
     link value, like t
 
 form user-patch
-  link nickname, like patch-field(text)
+  link nickname, like patch-field text
 ```
 
 ## Static typing
@@ -33,9 +33,9 @@ Static type checking with Quantitative Type Theory usage tracking.
 ```tree
 task format-endpoint
   take host, like text
-  take port, like u16
+  take port, like number
   like text
-  back text <https://{host}:{port}>
+  back 'https://{host}:{port}'
 ```
 
 ## Type inference
@@ -47,8 +47,10 @@ task format-endpoint
 Local binding inference with explicit task and form signatures.
 
 ```tree
-save ports, list
-  mark 80
-  mark 443
-  mark 8080
+task defaults
+  like hash text, number
+  firm table
+    make hash
+      save 'limit', 10
+  back table
 ```

@@ -1,0 +1,9 @@
+import code { multiply_matrices }
+
+function main(args: [String]) {
+    let summary = multiply_matrices(size: 2, left: [1.0, 2.0, 3.0, 4.0], right: [5.0, 6.0, 7.0, 8.0])
+    println("size {}", summary.size)
+    println("trace {:.6}", summary.trace)
+    println("sum {:.6}", summary.total)
+    println("corners {:.6} {:.6} {:.6}", summary.first_corner, summary.middle_corner, summary.last_corner)
+}

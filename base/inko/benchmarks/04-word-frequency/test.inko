@@ -1,0 +1,26 @@
+import code (count_words)
+import std.env
+import std.fs.file (ReadOnlyFile)
+import std.int (Format)
+import std.stdio (Stdout)
+
+class async Main {
+  fn async main {
+    let arguments = env.arguments
+    let input_path = arguments.get(0).or_panic
+    let top_count = match arguments.get(1) {
+      case Ok(text) -> Int.parse(text, Format.Decimal).or(10)
+      case Error(_) -> 10
+    }
+    let bytes = ByteArray.new
+    let file = ReadOnlyFile.new(input_path.to_path).or_panic
+    file.read_all(bytes).or_panic
+
+    let summary = count_words(bytes, top_count)
+    let out = Stdout.new
+    for entry in summary.entries {
+      out.print('${entry.word} ${entry.count}')
+    }
+    out.print('total ${summary.total_words} unique ${summary.unique_words}')
+  }
+}

@@ -1,0 +1,11 @@
+namespace Main;
+
+import Code;
+
+public function main(): Nat {
+    let stretch = Code::checkTree(Code::makeTree(7n));
+    _assert(stretch == 255n);
+    let longCheck = Code::checkTree(Code::makeTree(6n));
+    _assert(longCheck == 127n);
+    return Code::runBinaryTrees(6n);
+}

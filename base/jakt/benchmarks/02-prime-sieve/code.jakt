@@ -1,0 +1,40 @@
+public struct SieveResult {
+    public count: u64
+    public last_prime: u64
+    public total: u64
+}
+
+public function sieve_primes(limit: usize) throws -> SieveResult {
+    if limit < 2 {
+        return SieveResult(count: 0, last_prime: 0, total: 0)
+    }
+
+    mut composite = [0u8; limit + 1]
+    composite[0] = 1
+    composite[1] = 1
+
+    mut factor: usize = 2
+    while factor * factor <= limit {
+        if composite[factor] == 0 {
+            mut multiple = factor * factor
+            while multiple <= limit {
+                composite[multiple] = 1
+                multiple += factor
+            }
+        }
+        factor += 1
+    }
+
+    mut count: u64 = 0
+    mut last_prime: u64 = 0
+    mut total: u64 = 0
+    for candidate in 2..(limit + 1) {
+        if composite[candidate] == 0 {
+            count += 1
+            last_prime = candidate as! u64
+            total += candidate as! u64
+        }
+    }
+
+    return SieveResult(count: count, last_prime: last_prime, total: total)
+}

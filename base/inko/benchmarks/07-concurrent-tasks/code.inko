@@ -1,0 +1,102 @@
+import std.int (Format)
+import std.net.ip (IpAddress)
+import std.net.socket (TcpClient)
+import std.sync (Channel)
+import std.time (Duration)
+
+class pub JobSpec {
+  let pub @job_id: String
+  let pub @timeout_milliseconds: Int
+}
+
+class pub JobResult {
+  let pub @job_id: String
+  let pub @outcome: String
+  let pub @ok: Bool
+  let pub @value: Int
+}
+
+fn parse_host_port(base_url: String) -> (String, Int) {
+  let stripped = base_url.strip_prefix('http://').or(base_url)
+  let parts = stripped.split(':').to_array
+  let host = parts.get(0).or('127.0.0.1')
+  let port = match parts.get(1) {
+    case Ok(text) -> Int.parse(text.split('/').next.or('80'), Format.Decimal).or(80)
+    case Error(_) -> 80
+  }
+  (host, port)
+}
+
+fn execute_http_job(host: String, port: Int, job_id: String, timeout_milliseconds: Int) -> JobResult {
+  let deadline = Duration.from_millis(timeout_milliseconds)
+  let ip = IpAddress.parse(host).or_panic
+  let client = match TcpClient.with_timeout(ip, port, deadline) {
+    case Ok(socket) -> socket
+    case Error(_) -> return JobResult(job_id: job_id, outcome: 'timeout', ok: false, value: 0)
+  }
+  client.timeout_after = deadline
+  let request = 'GET /job/${job_id} HTTP/1.1\r\nHost: ${host}:${port}\r\nConnection: close\r\n\r\n'
+  if client.write_string(request).error? {
+    return JobResult(job_id: job_id, outcome: 'timeout', ok: false, value: 0)
+  }
+  let response = ByteArray.new
+  if client.read_all(response).error? {
+    return JobResult(job_id: job_id, outcome: 'timeout', ok: false, value: 0)
+  }
+  let raw = response.to_string
+  let sections = raw.split('\r\n\r\n').to_array
+  let header_line = sections.get(0).or('').split('\r\n').next.or('')
+  let header_parts = header_line.split(' ').to_array
+  let status_code = Int.parse(header_parts.get(1).or('500'), Format.Decimal).or(500)
+  if status_code != 200 {
+    return JobResult(job_id: job_id, outcome: 'http_error ${status_code}', ok: false, value: 0)
+  }
+  let body = sections.get(1).or('').trim
+  match Int.parse(body, Format.Decimal) {
+    case Some(value) -> JobResult(job_id: job_id, outcome: 'ok ${value}', ok: true, value: value)
+    case None -> JobResult(job_id: job_id, outcome: 'http_error 500', ok: false, value: 0)
+  }
+}
+
+class async Worker {
+  fn async run(
+    host: String,
+    port: Int,
+    job_id: String,
+    timeout_milliseconds: Int,
+    reply: Channel[uni JobResult],
+  ) {
+    let outcome = execute_http_job(host, port, job_id, timeout_milliseconds)
+    reply.send(recover outcome)
+  }
+}
+
+fn pub run_concurrent_jobs(
+  base_url: String,
+  jobs: Array[JobSpec],
+  concurrency: Int,
+) -> Array[JobResult] {
+  let (host, port) = parse_host_port(base_url)
+  let limit = if concurrency < 1 { 1 } else { concurrency }
+  let results: Array[JobResult] = []
+  let mut cursor = 0
+
+  while cursor < jobs.size {
+    let channel: Channel[uni JobResult] = Channel.new(limit)
+    let mut batch_count = 0
+    while batch_count < limit and cursor < jobs.size {
+      let job = jobs.get(cursor).or_panic
+      Worker().run(host, port, job.job_id, job.timeout_milliseconds, channel)
+      cursor += 1
+      batch_count += 1
+    }
+    let mut received = 0
+    while received < batch_count {
+      results.push(channel.receive)
+      received += 1
+    }
+  }
+
+  results.sort_by fn (left, right) { left.job_id.cmp(right.job_id) }
+  results
+}

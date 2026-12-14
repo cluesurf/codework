@@ -8,11 +8,13 @@ Processes actors channels async tasks transactions and distribution.
 - Support: built in
 - Reference: https://term.surf/guides
 
-Async wait tasks lowered to target runtime executors.
+mark async tasks await automatically and spawn concurrently with tick.
 
 ```tree
 task fetch-status
-  wait true
+  mark async
   take url, like text
-  like u16
+  like number
+  firm response, http.get(url)
+  back response.status
 ```

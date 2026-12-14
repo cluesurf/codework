@@ -1,0 +1,13 @@
+namespace Main;
+
+import Code;
+
+public function main(): Code::WordSummary {
+    let sample = List<String>{"alpha", "beta", "alpha", "gamma", "beta", "alpha", "delta", "gamma"};
+    let summary = Code::countWordTokens(sample, 10n);
+    _assert(summary.totalWords == 8n);
+    _assert(summary.uniqueWords == 4n);
+    _assert(summary.entries.get(0n).word == "alpha");
+    _assert(summary.entries.get(0n).count == 3n);
+    return summary;
+}

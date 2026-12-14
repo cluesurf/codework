@@ -1,0 +1,13 @@
+{
+  "slug": "grain",
+  "name": "Grain",
+  "category": "standard",
+  "tags": ["functional", "reference_counted", "aot", "standard_library"],
+  "entry": "test.gr",
+  "codeEntry": "code.gr",
+  "testEntry": "test.gr",
+  "artifactFile": "program.wasm",
+  "versionCommand": ["grain", "--version"],
+  "buildCommand": ["grain", "compile", "--release", "-I", "{benchmarkDirectory}", "-o", "{artifact}", "{source}"],
+  "runCommand": ["wasmtime", "--dir=.", "{artifact}"]
+}

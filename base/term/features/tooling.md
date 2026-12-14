@@ -8,7 +8,7 @@ Formatters language servers package managers testing and diagnostics.
 - Support: built in
 - Reference: https://term.surf/guides
 
-term load and deck.tree manifests resolved from term.surf.
+term load and deck.term manifests resolved from term.surf.
 
 ## Language server protocol
 

@@ -1,0 +1,228 @@
+enum pub Expression {
+  case Number(Float)
+  case Variable(String)
+  case Negate(Expression)
+  case Binary(String, Expression, Expression)
+  case Let(String, Expression, Expression)
+  case Call(String, Array[Expression])
+}
+
+fn is_identifier(token: String) -> Bool {
+  if token.size == 0 { return false }
+  let bytes = token.to_byte_array
+  let first = bytes.get(0).or_panic
+  let ok_first = (first >= 65 and first <= 90) or (first >= 97 and first <= 122) or first == 95
+  if !ok_first { return false }
+  let mut index = 1
+  while index < bytes.size {
+    let ch = bytes.get(index).or_panic
+    let ok = (ch >= 65 and ch <= 90) or (ch >= 97 and ch <= 122) or (ch >= 48 and ch <= 57) or ch == 95
+    if !ok { return false }
+    index += 1
+  }
+  true
+}
+
+fn is_number(token: String) -> Bool {
+  if token.size == 0 { return false }
+  let bytes = token.to_byte_array
+  let mut index = if bytes.get(0).or_panic == 45 { 1 } else { 0 }
+  if index >= bytes.size { return false }
+  let mut seen_dot = false
+  let mut seen_digit = false
+  while index < bytes.size {
+    let ch = bytes.get(index).or_panic
+    if ch >= 48 and ch <= 57 {
+      seen_digit = true
+    } else if ch == 46 and !seen_dot and seen_digit and index + 1 < bytes.size {
+      seen_dot = true
+    } else {
+      return false
+    }
+    index += 1
+  }
+  seen_digit
+}
+
+fn tokenize(source: String) -> Array[String] {
+  let bytes = source.to_byte_array
+  let tokens: Array[String] = []
+  let mut index = 0
+  while index < bytes.size {
+    let ch = bytes.get(index).or_panic
+    if ch == 32 or ch == 9 or ch == 10 or ch == 13 {
+      index += 1
+    } else if ch == 40 {
+      tokens.push('(')
+      index += 1
+    } else if ch == 41 {
+      tokens.push(')')
+      index += 1
+    } else {
+      let chunk = ByteArray.new
+      while index < bytes.size {
+        let next_ch = bytes.get(index).or_panic
+        if next_ch == 32 or next_ch == 9 or next_ch == 10 or next_ch == 13 or next_ch == 40 or next_ch == 41 {
+          break
+        }
+        chunk.push(next_ch)
+        index += 1
+      }
+      tokens.push(chunk.to_string)
+    }
+  }
+  tokens
+}
+
+class Parser {
+  let @tokens: Array[String]
+  let mut @position: Int
+
+  fn mut parse_expression -> Result[Expression, String] {
+    if @position >= @tokens.size { return Result.Error('syntax_error') }
+    let token = @tokens.get(@position).or_panic
+    @position += 1
+    if token == ')' { return Result.Error('syntax_error') }
+    if token != '(' {
+      if is_number(token) {
+        return match Float.parse(token) {
+          case Some(value) -> Result.Ok(Expression.Number(value))
+          case None -> Result.Error('syntax_error')
+        }
+      }
+      if is_identifier(token) { return Result.Ok(Expression.Variable(token)) }
+      return Result.Error('syntax_error')
+    }
+
+    if @position >= @tokens.size or @tokens.get(@position).or_panic == ')' {
+      return Result.Error('syntax_error')
+    }
+    let head = @tokens.get(@position).or_panic
+    @position += 1
+
+    if head == 'let' {
+      if @position >= @tokens.size { return Result.Error('syntax_error') }
+      let name = @tokens.get(@position).or_panic
+      @position += 1
+      if !is_identifier(name) { return Result.Error('syntax_error') }
+      let value_expr = try parse_expression
+      let body_expr = try parse_expression
+      if @position >= @tokens.size or @tokens.get(@position).or_panic != ')' {
+        return Result.Error('syntax_error')
+      }
+      @position += 1
+      return Result.Ok(Expression.Let(name, value_expr, body_expr))
+    }
+
+    if head == 'call' {
+      if @position >= @tokens.size { return Result.Error('syntax_error') }
+      let name = @tokens.get(@position).or_panic
+      @position += 1
+      if !is_identifier(name) { return Result.Error('syntax_error') }
+      let arguments: Array[Expression] = []
+      while @position < @tokens.size and @tokens.get(@position).or_panic != ')' {
+        arguments.push(try parse_expression)
+      }
+      if @position >= @tokens.size or @tokens.get(@position).or_panic != ')' {
+        return Result.Error('syntax_error')
+      }
+      @position += 1
+      return Result.Ok(Expression.Call(name, arguments))
+    }
+
+    if head == 'neg' or head == '+' or head == '-' or head == '*' or head == '/' {
+      let arguments: Array[Expression] = []
+      while @position < @tokens.size and @tokens.get(@position).or_panic != ')' {
+        arguments.push(try parse_expression)
+      }
+      if @position >= @tokens.size or @tokens.get(@position).or_panic != ')' {
+        return Result.Error('syntax_error')
+      }
+      @position += 1
+      if head == 'neg' {
+        if arguments.size != 1 { return Result.Error('arity_mismatch') }
+        return Result.Ok(Expression.Negate(arguments.pop.or_panic))
+      }
+      if arguments.size != 2 { return Result.Error('arity_mismatch') }
+      let right = arguments.pop.or_panic
+      let left = arguments.pop.or_panic
+      return Result.Ok(Expression.Binary(head, left, right))
+    }
+
+    Result.Error('syntax_error')
+  }
+}
+
+fn eval_node(node: ref Expression, environment: ref Map[String, Float]) -> Result[Float, String] {
+  match node {
+    case Number(value) -> Result.Ok(value)
+    case Variable(name) -> {
+      match environment.get(name) {
+        case Ok(value) -> Result.Ok(value)
+        case Error(_) -> Result.Error('unbound_variable')
+      }
+    }
+    case Negate(inner) -> Result.Ok(0.0 - (try eval_node(inner, environment)))
+    case Binary(operator, left, right) -> {
+      let left_value = try eval_node(left, environment)
+      let right_value = try eval_node(right, environment)
+      let result = if operator == '+' {
+        left_value + right_value
+      } else if operator == '-' {
+        left_value - right_value
+      } else if operator == '*' {
+        left_value * right_value
+      } else {
+        if right_value == 0.0 { return Result.Error('division_by_zero') }
+        left_value / right_value
+      }
+      if result.not_a_number? or result.infinite? { return Result.Error('division_by_zero') }
+      Result.Ok(result)
+    }
+    case Let(name, value_expr, body_expr) -> {
+      let bound = try eval_node(value_expr, environment)
+      let next_environment: Map[String, Float] = Map.new
+      for entry in environment.iter {
+        next_environment.set(entry.key, entry.value)
+      }
+      next_environment.set(name, bound)
+      eval_node(body_expr, next_environment)
+    }
+    case Call(name, arguments) -> {
+      let values: Array[Float] = []
+      for argument in arguments.iter {
+        values.push(try eval_node(argument, environment))
+      }
+      let result = if name == 'abs' {
+        if values.size != 1 { return Result.Error('arity_mismatch') }
+        values.get(0).or_panic.absolute
+      } else if name == 'min' {
+        if values.size != 2 { return Result.Error('arity_mismatch') }
+        values.get(0).or_panic.min(values.get(1).or_panic)
+      } else if name == 'max' {
+        if values.size != 2 { return Result.Error('arity_mismatch') }
+        values.get(0).or_panic.max(values.get(1).or_panic)
+      } else if name == 'pow' {
+        if values.size != 2 { return Result.Error('arity_mismatch') }
+        values.get(0).or_panic.pow(values.get(1).or_panic)
+      } else if name == 'clamp' {
+        if values.size != 3 { return Result.Error('arity_mismatch') }
+        values.get(0).or_panic.max(values.get(1).or_panic).min(values.get(2).or_panic)
+      } else {
+        return Result.Error('unknown_function')
+      }
+      if result.not_a_number? or result.infinite? { return Result.Error('division_by_zero') }
+      Result.Ok(result)
+    }
+  }
+}
+
+fn pub evaluate_line(line: String) -> Result[Float, String] {
+  let tokens = tokenize(line)
+  let total_tokens = tokens.size
+  let parser = Parser(tokens: tokens, position: 0)
+  let expression = try parser.parse_expression
+  if parser.position != total_tokens { return Result.Error('syntax_error') }
+  let environment: Map[String, Float] = Map.new
+  eval_node(expression, environment)
+}

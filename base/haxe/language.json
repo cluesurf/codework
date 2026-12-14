@@ -1,0 +1,121 @@
+{
+  "slug": "haxe",
+  "name": "Haxe",
+  "category": "standard",
+  "tags": ["multithreaded", "garbage_collected", "aot", "standard_library"],
+  "entry": "Test.hx",
+  "codeEntry": "Code.hx",
+  "testEntry": "Test.hx",
+  "artifactFile": "cpp/Test",
+  "versionCommand": ["haxe", "--version"],
+  "buildCommand": [
+    "haxe",
+    "-cp",
+    "{benchmarkDirectory}",
+    "-main",
+    "Test",
+    "-D",
+    "analyzer-optimize",
+    "--cpp",
+    "{buildDirectory}/cpp"
+  ],
+  "runCommand": ["{artifact}"],
+  "defaultConfiguration": "cpp",
+  "configurations": [
+    {
+      "slug": "cpp",
+      "label": "C++ (hxcpp)",
+      "tags": ["multithreaded", "garbage_collected", "aot", "standard_library"],
+      "artifactFile": "cpp/Test",
+      "versionCommand": ["haxe", "--version"],
+      "buildCommand": [
+        "haxe",
+        "-cp",
+        "{benchmarkDirectory}",
+        "-main",
+        "Test",
+        "-D",
+        "analyzer-optimize",
+        "--cpp",
+        "{buildDirectory}/cpp"
+      ],
+      "runCommand": ["{artifact}"]
+    },
+    {
+      "slug": "hashlink",
+      "label": "HashLink VM",
+      "tags": ["multithreaded", "garbage_collected", "jit", "standard_library"],
+      "artifactFile": "program.hl",
+      "versionCommand": ["hl", "--version"],
+      "buildCommand": [
+        "haxe",
+        "-cp",
+        "{benchmarkDirectory}",
+        "-main",
+        "Test",
+        "-D",
+        "analyzer-optimize",
+        "--hl",
+        "{artifact}"
+      ],
+      "runCommand": ["hl", "{artifact}"]
+    },
+    {
+      "slug": "jvm",
+      "label": "JVM Bytecode",
+      "tags": ["multithreaded", "garbage_collected", "jit", "standard_library"],
+      "artifactFile": "program.jar",
+      "versionCommand": ["java", "-version"],
+      "buildCommand": [
+        "haxe",
+        "-cp",
+        "{benchmarkDirectory}",
+        "-main",
+        "Test",
+        "-D",
+        "analyzer-optimize",
+        "--jvm",
+        "{artifact}"
+      ],
+      "runCommand": ["java", "-jar", "{artifact}"]
+    },
+    {
+      "slug": "javascript",
+      "label": "JavaScript (Node.js)",
+      "tags": ["single_threaded", "async", "garbage_collected", "jit", "standard_library"],
+      "artifactFile": "program.js",
+      "versionCommand": ["node", "-v"],
+      "buildCommand": [
+        "haxe",
+        "-cp",
+        "{benchmarkDirectory}",
+        "-main",
+        "Test",
+        "-D",
+        "analyzer-optimize",
+        "--js",
+        "{artifact}"
+      ],
+      "runCommand": ["node", "{artifact}"]
+    },
+    {
+      "slug": "neko",
+      "label": "Neko VM",
+      "tags": ["multithreaded", "garbage_collected", "interpreted", "standard_library"],
+      "artifactFile": "program.n",
+      "versionCommand": ["neko", "-version"],
+      "buildCommand": [
+        "haxe",
+        "-cp",
+        "{benchmarkDirectory}",
+        "-main",
+        "Test",
+        "-D",
+        "analyzer-optimize",
+        "--neko",
+        "{artifact}"
+      ],
+      "runCommand": ["neko", "{artifact}"]
+    }
+  ]
+}

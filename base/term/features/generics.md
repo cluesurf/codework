@@ -8,12 +8,12 @@ Parametric polymorphism constraints variance and type classes.
 - Support: built in
 - Reference: https://term.surf/guides
 
-Indented head declarations inside form and task blocks.
+Indented suit declarations inside form and task blocks.
 
 ```tree
 form cache-entry
-  head k
-  head v
+  suit k
+  suit v
   link key, like k
   link value, like v
   link expires-at, like number

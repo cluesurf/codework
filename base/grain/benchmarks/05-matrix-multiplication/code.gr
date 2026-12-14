@@ -1,0 +1,59 @@
+module Code
+
+from "array" include Array
+from "number" include Number
+
+provide record MatrixSummary {
+  size: Number,
+  trace: Number,
+  total: Number,
+  firstCorner: Number,
+  middleCorner: Number,
+  lastCorner: Number,
+}
+
+provide let multiplyMatrices = (size: Number, left: Array<Number>, right: Array<Number>) => {
+  let cells = size * size
+  let product = Array.make(cells, 0.0)
+
+  let mut row = 0
+  while (row < size) {
+    let rowOffset = row * size
+    let mut inner = 0
+    while (inner < size) {
+      let leftValue = left[rowOffset + inner]
+      let innerOffset = inner * size
+      let mut column = 0
+      while (column < size) {
+        let index = rowOffset + column
+        product[index] = product[index] + leftValue * right[innerOffset + column]
+        column += 1
+      }
+      inner += 1
+    }
+    row += 1
+  }
+
+  let mut trace = 0.0
+  let mut total = 0.0
+  let mut index = 0
+  while (index < size) {
+    trace = trace + product[index * size + index]
+    index += 1
+  }
+  index = 0
+  while (index < cells) {
+    total = total + product[index]
+    index += 1
+  }
+
+  let middle = Number.trunc(size / 2)
+  {
+    size,
+    trace,
+    total,
+    firstCorner: product[0],
+    middleCorner: product[middle * size + middle],
+    lastCorner: product[cells - 1],
+  }
+}

@@ -1,0 +1,16 @@
+import code (sieve_primes)
+import std.env
+import std.int (Format)
+import std.stdio (Stdout)
+
+class async Main {
+  fn async main {
+    let arguments = env.arguments
+    let limit = match arguments.get(0) {
+      case Ok(text) -> Int.parse(text, Format.Decimal).or(1_000_000)
+      case Error(_) -> 1_000_000
+    }
+    let result = sieve_primes(limit)
+    Stdout.new.print('${result.count} ${result.last_prime} ${result.total}')
+  }
+}

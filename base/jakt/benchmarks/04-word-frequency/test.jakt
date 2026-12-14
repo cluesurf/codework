@@ -1,0 +1,15 @@
+import code { count_words }
+
+function main(args: [String]) {
+    mut top_count: usize = 10
+    if args.size() >= 3 {
+        top_count = (args[2].to_uint() ?? 10u32) as! usize
+    }
+    mut file = File::open_for_reading(args[1])
+    let bytes = file.read_all()
+    let summary = count_words(bytes, top_count)
+    for entry in summary.entries {
+        println("{} {}", entry.word, entry.count)
+    }
+    println("total {} unique {}", summary.total_words, summary.unique_words)
+}

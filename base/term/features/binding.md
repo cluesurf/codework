@@ -8,9 +8,13 @@ Variable scoping assignment destructuring and lexical visibility.
 - Support: built in
 - Reference: https://term.surf/guides
 
-save bindings are immutable unless mutable state is declared.
+firm declares immutable bindings while flex declares mutable locals updated with save.
 
 ```tree
-save limit, mark 64
-save count, mark 0, flex true
+task increment
+  like number
+  firm step, 1
+  flex count, 0
+  save count, add(count, step)
+  back count
 ```

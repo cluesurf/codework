@@ -8,16 +8,16 @@ Composite structures algebraic sums memory layouts and properties.
 - Support: built in
 - Reference: https://term.surf/guides
 
-Tagged case variants with exhaustive fork matching.
+Tagged case variants with exhaustive sift matching.
 
 ```tree
 form patch-field
-  head t
+  suit t
   case keep
   case clear
   case set
     link value, like t
 
 form user-patch
-  link nickname, like patch-field(text)
+  link nickname, like patch-field text
 ```

@@ -1,0 +1,52 @@
+namespace Code;
+
+public entity MatrixSummary {
+    field size: Nat;
+    field trace: Float;
+    field total: Float;
+    field firstCorner: Float;
+    field middleCorner: Float;
+    field lastCorner: Float;
+}
+
+recursive function dotCell(
+    size: Nat,
+    row: Nat,
+    column: Nat,
+    inner: Nat,
+    left: List<Float>,
+    right: List<Float>,
+    total: Float
+): Float {
+    if (inner >= size) {
+        return total;
+    }
+    let next = total + left.get(row * size + inner) * right.get(inner * size + column);
+    return dotCell[recursive](size, row, column, inner + 1n, left, right, next);
+}
+
+public function multiplyMatrices(size: Nat, left: List<Float>, right: List<Float>): MatrixSummary {
+    let cells = size * size;
+    let indices = List<Nat>::range(0n, cells);
+    let product = indices.map<Float>(fn(index) => {
+        let row = index / size;
+        let column = index % size;
+        return dotCell[recursive](size, row, column, 0n, left, right, 0.0f);
+    });
+
+    let trace = List<Nat>::range(0n, size).reduce<Float>(
+        0.0f,
+        fn(sum, index) => sum + product.get(index * size + index)
+    );
+    let total = product.reduce<Float>(0.0f, fn(sum, value) => sum + value);
+    let middle = size / 2n;
+
+    return MatrixSummary{
+        size,
+        trace,
+        total,
+        product.get(0n),
+        product.get(middle * size + middle),
+        product.get(cells - 1n)
+    };
+}

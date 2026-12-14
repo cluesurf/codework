@@ -1,0 +1,12 @@
+namespace Main;
+
+import Code;
+
+public function main(): Code::SieveResult {
+    let small = Code::sievePrimes(10n);
+    _assert(small.count == 4n && small.lastPrime == 7n && small.total == 17n);
+
+    let medium = Code::sievePrimes(1000n);
+    _assert(medium.count == 168n && medium.lastPrime == 997n && medium.total == 76127n);
+    return medium;
+}

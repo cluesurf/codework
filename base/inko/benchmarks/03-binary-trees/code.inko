@@ -1,0 +1,53 @@
+enum pub TreeNode {
+  case Leaf
+  case Branch(TreeNode, TreeNode)
+}
+
+fn pub make_tree(depth: Int) -> TreeNode {
+  if depth <= 0 {
+    TreeNode.Leaf
+  } else {
+    TreeNode.Branch(make_tree(depth - 1), make_tree(depth - 1))
+  }
+}
+
+fn pub check_tree(node: ref TreeNode) -> Int {
+  match node {
+    case Leaf -> 1
+    case Branch(left, right) -> 1 + check_tree(left) + check_tree(right)
+  }
+}
+
+fn pub run_binary_trees(requested_max_depth: Int) -> Array[String] {
+  let minimum_depth = 4
+  let effective_max = if requested_max_depth < minimum_depth + 2 {
+    minimum_depth + 2
+  } else {
+    requested_max_depth
+  }
+  let stretch_depth = effective_max + 1
+  let lines: Array[String] = []
+
+  let stretch_tree = make_tree(stretch_depth)
+  let stretch_check = check_tree(stretch_tree)
+  lines.push('stretch tree of depth ${stretch_depth}\t check: ${stretch_check}')
+
+  let long_lived = make_tree(effective_max)
+  let mut depth = minimum_depth
+  while depth <= effective_max {
+    let iterations = 1 << (effective_max - depth + minimum_depth)
+    let mut total = 0
+    let mut iteration = 0
+    while iteration < iterations {
+      let tree = make_tree(depth)
+      total += check_tree(tree)
+      iteration += 1
+    }
+    lines.push('${iterations}\t trees of depth ${depth}\t check: ${total}')
+    depth += 2
+  }
+
+  let long_check = check_tree(long_lived)
+  lines.push('long lived tree of depth ${effective_max}\t check: ${long_check}')
+  lines
+}

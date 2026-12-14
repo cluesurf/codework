@@ -12,7 +12,7 @@ Usage-checked ownership before code generation to Rust and Swift.
 
 ```tree
 task inspect-entry
-  take entry, like cache-entry, wear loan
+  take entry, like cache-entry text, number
   like text
-  back entry/key
+  back entry.key
 ```

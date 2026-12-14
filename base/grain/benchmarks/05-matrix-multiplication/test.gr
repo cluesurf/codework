@@ -1,0 +1,50 @@
+module Test
+
+from "array" include Array
+from "bytes" include Bytes
+from "number" include Number
+from "result" include Result
+from "string" include String
+from "sys/file" include File
+from "sys/process" include Process
+from "./code" include Code
+
+let formatFixed6 = (value: Number) => {
+  let negative = value < 0.0
+  let absolute = if (negative) 0.0 - value else value
+  let scaled = Number.round(absolute * 1000000.0)
+  let whole = Number.trunc(scaled / 1000000)
+  let fraction = scaled - whole * 1000000
+  let mut fracText = toString(fraction)
+  while (String.length(fracText) < 6) {
+    fracText = "0" ++ fracText
+  }
+  let sign = if (negative && scaled > 0) "-" else ""
+  sign ++ toString(whole) ++ "." ++ fracText
+}
+
+let arguments = Result.unwrap(Process.argv())
+let handle = Result.unwrap(File.pathOpen(File.pwdfd, [], arguments[1], [], [File.FdRead], [], []))
+let stat = Result.unwrap(File.fdFilestats(handle))
+let (rawBytes, _) = Result.unwrap(File.fdRead(handle, stat.size))
+ignore(File.fdClose(handle))
+
+let parts = Array.filter(
+  token => String.length(token) > 0,
+  String.split(" ", String.replaceAll("\n", " ", Bytes.toString(rawBytes)))
+)
+let size = Result.unwrap(Number.parseInt(parts[0], 10))
+let cells = size * size
+let left = Array.init(cells, index => Result.unwrap(Number.parseFloat(parts[1 + index])))
+let right = Array.init(cells, index => Result.unwrap(Number.parseFloat(parts[1 + cells + index])))
+
+let summary = Code.multiplyMatrices(size, left, right)
+print("size " ++ toString(summary.size))
+print("trace " ++ formatFixed6(summary.trace))
+print("sum " ++ formatFixed6(summary.total))
+print(
+  "corners " ++
+    formatFixed6(summary.firstCorner) ++ " " ++
+    formatFixed6(summary.middleCorner) ++ " " ++
+    formatFixed6(summary.lastCorner)
+)

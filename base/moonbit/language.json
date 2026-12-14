@@ -7,5 +7,32 @@
   "codeEntry": "code.mbt",
   "testEntry": "test.mbt",
   "versionCommand": ["moon", "version"],
-  "runCommand": ["moon", "run", "{source}"]
+  "runCommand": ["moon", "run", "{source}"],
+  "defaultConfiguration": "native",
+  "configurations": [
+    {
+      "slug": "native",
+      "label": "Native",
+      "versionCommand": ["moon", "version"],
+      "buildCommand": ["moon", "build", "--target", "native", "--release"],
+      "runCommand": ["moon", "run", "--target", "native", "--release", "{source}"],
+      "tags": ["compiled", "native", "aot", "garbage_collected"]
+    },
+    {
+      "slug": "wasm",
+      "label": "WebAssembly (wasm-gc)",
+      "versionCommand": ["moon", "version"],
+      "buildCommand": ["moon", "build", "--target", "wasm-gc", "--release"],
+      "runCommand": ["moon", "run", "--target", "wasm-gc", "--release", "{source}"],
+      "tags": ["compiled", "wasm", "garbage_collected"]
+    },
+    {
+      "slug": "javascript",
+      "label": "JavaScript",
+      "versionCommand": ["moon", "version"],
+      "buildCommand": ["moon", "build", "--target", "js", "--release"],
+      "runCommand": ["moon", "run", "--target", "js", "--release", "{source}"],
+      "tags": ["transpiled", "javascript", "jit"]
+    }
+  ]
 }

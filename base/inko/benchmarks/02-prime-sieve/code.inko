@@ -1,0 +1,42 @@
+class pub SieveResult {
+  let pub @count: Int
+  let pub @last_prime: Int
+  let pub @total: Int
+}
+
+fn pub sieve_primes(limit: Int) -> SieveResult {
+  if limit < 2 {
+    return SieveResult(count: 0, last_prime: 0, total: 0)
+  }
+
+  let composite = ByteArray.filled(with: 0, times: limit + 1)
+  composite.set(0, 1)
+  composite.set(1, 1)
+
+  let mut factor = 2
+  while factor * factor <= limit {
+    if composite.get(factor).or_panic == 0 {
+      let mut multiple = factor * factor
+      while multiple <= limit {
+        composite.set(multiple, 1)
+        multiple += factor
+      }
+    }
+    factor += 1
+  }
+
+  let mut count = 0
+  let mut last_prime = 0
+  let mut total = 0
+  let mut candidate = 2
+  while candidate <= limit {
+    if composite.get(candidate).or_panic == 0 {
+      count += 1
+      last_prime = candidate
+      total += candidate
+    }
+    candidate += 1
+  }
+
+  SieveResult(count: count, last_prime: last_prime, total: total)
+}

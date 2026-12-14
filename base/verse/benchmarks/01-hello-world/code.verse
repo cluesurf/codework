@@ -1,0 +1,2 @@
+Greeting() : string =
+    "Hello, world!"

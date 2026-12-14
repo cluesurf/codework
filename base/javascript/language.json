@@ -7,5 +7,32 @@
   "codeEntry": "code.mjs",
   "testEntry": "test.mjs",
   "versionCommand": ["node", "-v"],
-  "runCommand": ["node", "{source}"]
+  "runCommand": ["node", "{source}"],
+  "defaultConfiguration": "node",
+  "configurations": [
+    {
+      "slug": "node",
+      "label": "Node.js (V8)",
+      "versionCommand": ["node", "-v"],
+      "buildCommand": [],
+      "runCommand": ["node", "{source}"],
+      "tags": ["jit", "v8", "async", "garbage_collected"]
+    },
+    {
+      "slug": "bun",
+      "label": "Bun (JavaScriptCore)",
+      "versionCommand": ["bun", "--version"],
+      "buildCommand": [],
+      "runCommand": ["bun", "run", "{source}"],
+      "tags": ["jit", "javascriptcore", "async", "garbage_collected"]
+    },
+    {
+      "slug": "deno",
+      "label": "Deno (V8)",
+      "versionCommand": ["deno", "--version"],
+      "buildCommand": [],
+      "runCommand": ["deno", "run", "--allow-read", "--allow-write", "--allow-net", "{source}"],
+      "tags": ["jit", "v8", "async", "garbage_collected"]
+    }
+  ]
 }

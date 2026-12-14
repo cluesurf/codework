@@ -1,0 +1,12 @@
+{
+  "slug": "inko",
+  "name": "Inko",
+  "category": "standard",
+  "tags": ["multithreaded", "actor", "ownership", "aot", "standard_library"],
+  "entry": "test.inko",
+  "codeEntry": "code.inko",
+  "testEntry": "test.inko",
+  "versionCommand": ["inko", "--version"],
+  "buildCommand": ["inko", "build", "--release", "--include", "{benchmarkDirectory}", "-o", "{artifact}", "{source}"],
+  "runCommand": ["{artifact}"]
+}
