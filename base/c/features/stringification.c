@@ -1,0 +1,9 @@
+#include <stdio.h>
+
+#define SHOW_EXPR(expr) printf("%s = %d\n", #expr, (expr))
+
+int main(void) {
+    SHOW_EXPR(2 + 3);
+    SHOW_EXPR(4 * 5);
+    return 0;
+}
