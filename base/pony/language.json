@@ -7,6 +7,6 @@
   "codeEntry": "code.pony",
   "testEntry": "test.pony",
   "versionCommand": ["ponyc", "--version"],
-  "buildCommand": ["ponyc", "-b", "program", "-o", "{buildDirectory}", "{benchmarkDirectory}"],
+  "buildCommand": ["ponyc", "-D", "openssl_3.0.x", "-b", "program", "-o", "{buildDirectory}", "{benchmarkDirectory}"],
   "runCommand": ["{artifact}"]
 }

@@ -4,70 +4,7 @@ import std/num/int32
 import code
 
 extern import
-  c header-end "
-#include <stdio.h>
-#include <stdlib.h>
-
-static int kk_hex_val(char c) {
-  if (c >= '0' && c <= '9') return c - '0';
-  if (c >= 'a' && c <= 'f') return c - 'a' + 10;
-  if (c >= 'A' && c <= 'F') return c - 'A' + 10;
-  return 0;
-}
-
-static kk_string_t kk_read_bin_hex(kk_string_t path_s, kk_context_t* ctx) {
-  kk_ssize_t plen = 0;
-  const char* p = kk_string_cbuf_borrow(path_s, &plen, ctx);
-  FILE* f = fopen(p, \"rb\");
-  kk_string_drop(path_s, ctx);
-  if (!f) return kk_string_alloc_from_qutf8(\"\", ctx);
-  fseek(f, 0, SEEK_END);
-  long sz = ftell(f);
-  fseek(f, 0, SEEK_SET);
-  if (sz <= 0) {
-    fclose(f);
-    return kk_string_alloc_from_qutf8(\"\", ctx);
-  }
-  unsigned char* raw = (unsigned char*)malloc((size_t)sz);
-  size_t got = fread(raw, 1, (size_t)sz, f);
-  fclose(f);
-  static const char* hex = \"0123456789abcdef\";
-  char* out = (char*)malloc(got * 2 + 1);
-  for (size_t i = 0; i < got; i++) {
-    out[i * 2] = hex[(raw[i] >> 4) & 0xF];
-    out[i * 2 + 1] = hex[raw[i] & 0xF];
-  }
-  out[got * 2] = '\\0';
-  free(raw);
-  kk_string_t res = kk_string_alloc_from_qutf8(out, ctx);
-  free(out);
-  return res;
-}
-
-static int32_t kk_write_bin_hex(kk_string_t path_s, kk_string_t hex_s, kk_context_t* ctx) {
-  kk_ssize_t plen = 0;
-  kk_ssize_t hlen = 0;
-  const char* p = kk_string_cbuf_borrow(path_s, &plen, ctx);
-  const char* h = kk_string_cbuf_borrow(hex_s, &hlen, ctx);
-  FILE* f = fopen(p, \"wb\");
-  if (!f) {
-    kk_string_drop(path_s, ctx);
-    kk_string_drop(hex_s, ctx);
-    return 0;
-  }
-  size_t nbytes = (size_t)(hlen / 2);
-  unsigned char* raw = (unsigned char*)malloc(nbytes > 0 ? nbytes : 1);
-  for (size_t i = 0; i < nbytes; i++) {
-    raw[i] = (unsigned char)((kk_hex_val(h[i * 2]) << 4) | kk_hex_val(h[i * 2 + 1]));
-  }
-  fwrite(raw, 1, nbytes, f);
-  fclose(f);
-  free(raw);
-  kk_string_drop(path_s, ctx);
-  kk_string_drop(hex_s, ctx);
-  return 1;
-}
-  "
+  c file "binary-io.c"
 
 extern c-read-bin-hex(path : string) : io string
   c "kk_read_bin_hex"
@@ -90,22 +27,23 @@ fun hex-to-bytes-vec(hex : string) : exn vector<int>
 fun is-ws-byte(b : int) : bool
   b == 32 || b == 9 || b == 10 || b == 13
 
-fun parse-p6-header(raw : vector<int>) : <exn,div> (int, int, int)
-  val total = raw.length
+fun parse-p6-header(input-bytes : vector<int>) : <exn,div> (int, int, int)
+  val total = input-bytes.length
   var idx := 0
   var tokens : list<string> := Nil
   var tok-count := 0
+  var chars : list<char> := Nil
 
   while { tok-count < 4 && idx < total }
-    while { idx < total && is-ws-byte(raw[idx]) }
+    while { idx < total && is-ws-byte(input-bytes[idx]) }
       idx := idx + 1
-    if idx < total && raw[idx] == 35 then
-      while { idx < total && raw[idx] != 10 }
+    if idx < total && input-bytes[idx] == 35 then
+      while { idx < total && input-bytes[idx] != 10 }
         idx := idx + 1
     else
-      var chars : list<char> := Nil
-      while { idx < total && !is-ws-byte(raw[idx]) && raw[idx] != 35 }
-        chars := Cons(char(raw[idx]), chars)
+      chars := Nil
+      while { idx < total && !is-ws-byte(input-bytes[idx]) && input-bytes[idx] != 35 }
+        chars := Cons(char(input-bytes[idx]), chars)
         idx := idx + 1
       match chars
         Nil -> ()
@@ -133,10 +71,10 @@ fun pad-left-zero(s : string, width : int) : string
   val len = s.count
   if len >= width then s
   else
-    var prefix := ""
+    var padding := ""
     for(1, width - len) fn(_)
-      prefix := prefix ++ "0"
-    prefix ++ s
+      padding := padding ++ "0"
+    padding ++ s
 
 fun format-fixed(x : float64, decimals : int) : string
   val scale-int = pow10-int(decimals)
@@ -160,12 +98,12 @@ pub fun main()
     _ -> throw("Usage: program <input_ppm> <output_pgm> <out_width> <out_height> [workers]")
 
   val hex-in = c-read-bin-hex(in-path)
-  val raw = hex-to-bytes-vec(hex-in)
-  val (in-w, in-h, data-offset) = parse-p6-header(raw)
+  val input-bytes = hex-to-bytes-vec(hex-in)
+  val (in-w, in-h, data-offset) = parse-p6-header(input-bytes)
   val in-count = in-w * in-h
-  if raw.length < data-offset + in-count * 3 then throw("Truncated P6 pixel payload")
+  if input-bytes.length < data-offset + in-count * 3 then throw("Truncated P6 pixel payload")
 
-  val (pgm-hex, min-byte, max-byte, total-sum) = process-image(raw, in-w, in-h, data-offset, out-w, out-h)
+  val (pgm-hex, min-byte, max-byte, total-sum) = process-image(input-bytes, in-w, in-h, data-offset, out-w, out-h)
 
   val ok = c-write-bin-hex(out-path, pgm-hex)
   if ok == 0.int32 then throw("Failed to write output PGM")

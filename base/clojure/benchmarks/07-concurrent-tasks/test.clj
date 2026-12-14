@@ -12,7 +12,7 @@
     (System/exit 1))
   (let [base-url (str/replace (nth args 0) #"/+$" "")
         jobs-path ^String (nth args 1)
-        concurrency (Math/max 1 (Integer/parseInt (nth args 2)))
+        concurrency (Math/max (int 1) (Integer/parseInt (nth args 2)))
         lines (Files/readAllLines (.toPath (File. jobs-path)) StandardCharsets/UTF_8)
         jobs (vec
                (for [^String raw lines

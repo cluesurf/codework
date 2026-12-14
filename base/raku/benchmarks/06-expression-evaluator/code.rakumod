@@ -1,6 +1,6 @@
 unit module code;
 
-class EvalError is Exception {
+class EvalError is Exception is export {
     has Str $.tag;
     method message { $.tag }
 }

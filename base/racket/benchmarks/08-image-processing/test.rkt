@@ -21,11 +21,12 @@
   (process-image raw out-w out-h workers))
 
 (define header (string->bytes/latin-1 (format "P5\n~a ~a\n255\n" out-w out-h)))
-(call-with-output-file output-pgm
-  #:exists 'replace
-  (lambda (port)
-    (write-bytes header port)
-    (write-bytes out-bytes port)))
+(void
+ (call-with-output-file output-pgm
+   #:exists 'replace
+   (lambda (port)
+     (write-bytes header port)
+     (write-bytes out-bytes port))))
 
 (printf "dimensions ~ax~a min ~a max ~a mean ~a sum ~a\n"
         out-w out-h actual-min actual-max (real->decimal-string mean 4) actual-sum)

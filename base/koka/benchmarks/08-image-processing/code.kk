@@ -17,13 +17,13 @@ fun clamp-int(v : int, lo : int, hi : int) : int
   else if v > hi then hi
   else v
 
-pub fun process-image(raw : vector<int>, in-w : int, in-h : int, data-offset : int, out-w : int, out-h : int) : exn (string, int, int, int)
+pub fun process-image(input-bytes : vector<int>, in-w : int, in-h : int, data-offset : int, out-w : int, out-h : int) : exn (string, int, int, int)
   val in-count = in-w * in-h
   val gray = vector-init(in-count) fn(i)
     val p = data-offset + i * 3
-    val r = raw[p].float64
-    val g = raw[p + 1].float64
-    val b = raw[p + 2].float64
+    val r = input-bytes[p].float64
+    val g = input-bytes[p + 1].float64
+    val b = input-bytes[p + 2].float64
     0.299 * r + 0.587 * g + 0.114 * b
 
   val out-count = out-w * out-h

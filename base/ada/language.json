@@ -7,6 +7,15 @@
   "codeEntry": "code.adb",
   "testEntry": "test.adb",
   "versionCommand": ["gnatmake", "--version"],
-  "buildCommand": ["gnatmake", "-O3", "-D", "{buildDirectory}", "-o", "{artifact}", "{source}"],
+  "buildCommand": [
+    "sh",
+    "-c",
+    "cd \"$2\" && gnatmake -O3 -aI\"$1\" -D \"$2\" -o \"$3\" \"$4\"",
+    "sh",
+    "{benchmarkDirectory}",
+    "{buildDirectory}",
+    "{artifact}",
+    "{source}"
+  ],
   "runCommand": ["{artifact}"]
 }

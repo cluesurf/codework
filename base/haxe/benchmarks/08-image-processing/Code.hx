@@ -1,7 +1,7 @@
 import haxe.Int64;
 import haxe.ds.Vector;
 import haxe.io.Bytes;
-#if !js
+#if (!js && !cpp)
 import sys.thread.Deque;
 import sys.thread.Thread;
 #end
@@ -51,7 +51,7 @@ class Code {
         return value;
     }
 
-    #if !js
+    #if (!js && !cpp)
     static function spawnStripe(
         startRow:Int,
         endRow:Int,
@@ -66,7 +66,7 @@ class Code {
     #end
 
     static function runRowStripes(workerCount:Int, rowCount:Int, task:Int->Int->Void):Void {
-        #if !js
+        #if (!js && !cpp)
         if (workerCount > 1 && rowCount >= 32) {
             var stripes = workerCount < rowCount ? workerCount : rowCount;
             var doneQueue = new Deque<Int>();

@@ -174,7 +174,7 @@ primitive ImagePipeline
         end
       end
 
-      let header = "P5\n" + out_w.string() + " " + out_h.string() + "\n255\n"
+      let header: String = "P5\n" + out_w.string() + " " + out_h.string() + "\n255\n"
       let mean = pixel_sum.f64() / out_count.f64()
       ImageResult(header, consume pixels_out, out_w, out_h, min_u8, max_u8, mean, pixel_sum)
     else

@@ -7,5 +7,11 @@
   "codeEntry": "code.scm",
   "testEntry": "test.scm",
   "versionCommand": ["chez", "--version"],
-  "runCommand": ["chez", "--script", "{source}"]
+  "runCommand": [
+    "sh",
+    "-c",
+    "bin=$(command -v chezscheme || command -v chez-scheme || command -v chez) && exec \"$bin\" --script \"$@\"",
+    "sh",
+    "{source}"
+  ]
 }

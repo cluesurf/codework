@@ -8,6 +8,16 @@ class WordEntry is Comparable[WordEntry]
     word = word'
     count = count'
 
+  fun box eq(that: box->WordEntry): Bool =>
+    (count == that.count) and (word == that.word)
+
+  fun box lt(that: box->WordEntry): Bool =>
+    if count != that.count then
+      count > that.count
+    else
+      word < that.word
+    end
+
   fun box compare(that: box->WordEntry): Compare =>
     if count != that.count then
       if count > that.count then Less else Greater end

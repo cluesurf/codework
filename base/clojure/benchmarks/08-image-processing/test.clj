@@ -14,7 +14,7 @@
         out-w (Integer/parseInt (nth args 2))
         out-h (Integer/parseInt (nth args 3))
         workers (if (>= (count args) 5)
-                  (Math/max 1 (Integer/parseInt (nth args 4)))
+                  (Math/max (int 1) (Integer/parseInt (nth args 4)))
                   1)
         ^bytes raw (Files/readAllBytes (.toPath (File. input-path)))
         result (process-image raw out-w out-h workers)]

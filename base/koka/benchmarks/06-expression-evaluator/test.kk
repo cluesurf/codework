@@ -14,10 +14,10 @@ fun pad-left-zero(s : string, width : int) : string
   val len = s.count
   if len >= width then s
   else
-    var prefix := ""
+    var padding := ""
     for(1, width - len) fn(_)
-      prefix := prefix ++ "0"
-    prefix ++ s
+      padding := padding ++ "0"
+    padding ++ s
 
 fun format-fixed(x : float64, decimals : int) : string
   val scale-int = pow10-int(decimals)
@@ -36,8 +36,8 @@ pub fun main()
     Nil -> throw("Usage: program <input_file>")
 
   val content = read-text-file(file-path.path)
-  content.split("\n").foreach fn(raw)
-    val line = raw.trim
+  content.split("\n").foreach fn(raw-line)
+    val line = raw-line.trim
     if !line.is-empty && !line.starts-with("#").is-just then
       match evaluate(line)
         Err(tag) -> println("error " ++ tag)

@@ -11,7 +11,7 @@ enum Expr {
     ENumber(value:Float);
     EVariable(name:String);
     ENegate(inner:Expr);
-    EBinary(operator:String, left:Expr, right:Expr);
+    EBinary(operation:String, left:Expr, right:Expr);
     ELet(name:String, value:Expr, body:Expr);
     ECall(name:String, arguments:Array<Expr>);
 }
@@ -254,10 +254,10 @@ class Code {
                 return found;
             case ENegate(inner):
                 return -evaluateExpr(inner, environment);
-            case EBinary(operator, left, right):
+            case EBinary(operation, left, right):
                 var leftValue = evaluateExpr(left, environment);
                 var rightValue = evaluateExpr(right, environment);
-                var output = switch (operator) {
+                var output = switch (operation) {
                     case "+": leftValue + rightValue;
                     case "-": leftValue - rightValue;
                     case "*": leftValue * rightValue;

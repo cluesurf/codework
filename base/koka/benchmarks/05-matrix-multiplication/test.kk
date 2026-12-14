@@ -27,6 +27,7 @@ fun split-whitespace(text : string) : vector<string>
 fun parse-f64-chars(cs : list<char>) : div maybe<float64>
   var cur := cs
   var neg := False
+  var ok := True
   match cur
     Cons('-', rest) ->
       neg := True
@@ -44,53 +45,58 @@ fun parse-f64-chars(cs : list<char>) : div maybe<float64>
         int-part := int-part * 10.0 + (c.int - 48).float64
         cur := rest
       _ -> done-int := True
-  if !has-int then return Nothing
+  if !has-int then ok := False
   var frac-part := 0.0
   var frac-div := 1.0
-  match cur
-    Cons('.', rest) ->
-      cur := rest
-      var has-frac := False
-      var done-frac := False
-      while { !done-frac }
-        match cur
-          Cons(c, r2) | c >= '0' && c <= '9' ->
-            has-frac := True
-            frac-part := frac-part * 10.0 + (c.int - 48).float64
-            frac-div := frac-div * 10.0
-            cur := r2
-          _ -> done-frac := True
-      if !has-frac then return Nothing
-    _ -> ()
+  var has-frac := False
+  var done-frac := False
+  if ok then
+    match cur
+      Cons('.', rest) ->
+        cur := rest
+        while { !done-frac }
+          match cur
+            Cons(c, r2) | c >= '0' && c <= '9' ->
+              has-frac := True
+              frac-part := frac-part * 10.0 + (c.int - 48).float64
+              frac-div := frac-div * 10.0
+              cur := r2
+            _ -> done-frac := True
+        if !has-frac then ok := False
+      _ -> ()
   var exp-val := 0
   var exp-neg := False
-  match cur
-    Cons(e, rest) | e == 'e' || e == 'E' ->
-      cur := rest
-      match cur
-        Cons('-', r2) ->
-          exp-neg := True
-          cur := r2
-        Cons('+', r2) ->
-          cur := r2
-        _ -> ()
-      var has-exp := False
-      var done-exp := False
-      while { !done-exp }
+  var has-exp := False
+  var done-exp := False
+  if ok then
+    match cur
+      Cons(e, rest) | e == 'e' || e == 'E' ->
+        cur := rest
         match cur
-          Cons(c, r2) | c >= '0' && c <= '9' ->
-            has-exp := True
-            exp-val := exp-val * 10 + (c.int - 48)
+          Cons('-', r2) ->
+            exp-neg := True
             cur := r2
-          _ -> done-exp := True
-      if !has-exp then return Nothing
-    _ -> ()
-  match cur
+          Cons('+', r2) ->
+            cur := r2
+          _ -> ()
+        while { !done-exp }
+          match cur
+            Cons(c, r2) | c >= '0' && c <= '9' ->
+              has-exp := True
+              exp-val := exp-val * 10 + (c.int - 48)
+              cur := r2
+            _ -> done-exp := True
+        if !has-exp then ok := False
+      _ -> ()
+  if !ok then Nothing
+  else match cur
     Nil ->
-      var v := int-part + frac-part / frac-div
-      if exp-val > 0 then
-        val scale = pow(10.0, exp-val.float64)
-        v := if exp-neg then v / scale else v * scale
+      val base = int-part + frac-part / frac-div
+      val v =
+        if exp-val > 0 then
+          val scale = pow(10.0, exp-val.float64)
+          if exp-neg then base / scale else base * scale
+        else base
       Just(if neg then 0.0 - v else v)
     _ -> Nothing
 
@@ -104,10 +110,10 @@ fun pad-left-zero(s : string, width : int) : string
   val len = s.count
   if len >= width then s
   else
-    var prefix := ""
+    var padding := ""
     for(1, width - len) fn(_)
-      prefix := prefix ++ "0"
-    prefix ++ s
+      padding := padding ++ "0"
+    padding ++ s
 
 fun format-fixed(x : float64, decimals : int) : string
   val scale-int = pow10-int(decimals)

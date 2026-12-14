@@ -49,7 +49,7 @@
   (if (<= workers 1)
     (dotimes [y row-count]
       (row-fn y))
-    (let [n-threads (Math/min (int workers) (Math/max 1 (int row-count)))
+    (let [n-threads (Math/min (int workers) (Math/max (int 1) (int row-count)))
           next-row (AtomicInteger. 0)
           executor (Executors/newFixedThreadPool n-threads)]
       (try
@@ -173,7 +173,7 @@
                  mx Double/NEGATIVE_INFINITY]
             (if (< i out-count)
               (let [mag (aget edges i)]
-                (recur (inc i) (Math/min mn mag) (Math/max mx mag)))
+                (recur (inc i) (Math/min (double mn) (double mag)) (Math/max (double mx) (double mag))))
               [mn mx]))
           header-bytes (.getBytes (str "P5\n" out-w " " out-h "\n255\n") StandardCharsets/US_ASCII)
           hlen (alength header-bytes)
@@ -190,7 +190,7 @@
                           0
                           (clamp-int (long (Math/floor (+ (/ (* (- (aget edges i) min-val) 255.0) span) 0.5))) 0 255))]
                   (aset out-bytes (+ hlen i) (unchecked-byte v))
-                  (recur (inc i) (Math/min mn (int v)) (Math/max mx (int v)) (+ psum v)))
+                  (recur (inc i) (Math/min (long mn) (long v)) (Math/max (long mx) (long v)) (+ psum (long v))))
                 [mn mx psum]))
             mean (/ (double pixel-sum) (double out-count))]
         {:bytes out-bytes

@@ -27,12 +27,12 @@ pub fun main()
       JOk(v) ->
         completed := completed + 1
         checksum := checksum + v
-        println(r.id ++ " ok " ++ v.show)
+        println(r.job-id ++ " ok " ++ v.show)
       JHttpError(c) ->
         failed := failed + 1
-        println(r.id ++ " http_error " ++ c.show)
+        println(r.job-id ++ " http_error " ++ c.show)
       JTimeout ->
         failed := failed + 1
-        println(r.id ++ " timeout")
+        println(r.job-id ++ " timeout")
 
   println("completed " ++ completed.show ++ " failed " ++ failed.show ++ " checksum " ++ checksum.show)

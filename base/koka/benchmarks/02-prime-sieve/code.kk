@@ -7,9 +7,10 @@ pub fun sieve(limit : int) : <div,exn> (int, int, int)
   is-prime[1] := False
 
   var p := 2
+  var m := 0
   while { p * p <= limit }
     if is-prime[p] then
-      var m := p * p
+      m := p * p
       while { m <= limit }
         is-prime[m] := False
         m := m + p

@@ -27,15 +27,6 @@
       "buildCommand": [],
       "runCommand": ["dart", "run", "{source}"],
       "tags": ["jit", "vm", "garbage_collected"]
-    },
-    {
-      "slug": "javascript",
-      "label": "JavaScript (dart2js + Node)",
-      "versionCommand": ["dart", "--version"],
-      "buildCommand": ["dart", "compile", "js", "-O2", "{source}", "-o", "{artifact}"],
-      "runCommand": ["node", "{artifact}"],
-      "artifactFile": "program.js",
-      "tags": ["transpiled", "javascript", "jit", "node"]
     }
   ]
 }

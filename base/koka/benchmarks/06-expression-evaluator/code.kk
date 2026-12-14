@@ -37,6 +37,7 @@ fun is-ident(s : string) : bool
 fun parse-num(s : string) : div maybe<float64>
   var cur := s.list
   var neg := False
+  var ok := True
   match cur
     Cons('-', rest) ->
       neg := True
@@ -52,25 +53,27 @@ fun parse-num(s : string) : div maybe<float64>
         int-part := int-part * 10.0 + (c.int - 48).float64
         cur := rest
       _ -> done-int := True
-  if !has-int then return Nothing
+  if !has-int then ok := False
   var frac-part := 0.0
   var frac-div := 1.0
-  match cur
-    Cons('.', rest) ->
-      cur := rest
-      var has-frac := False
-      var done-frac := False
-      while { !done-frac }
-        match cur
-          Cons(c, r2) | c >= '0' && c <= '9' ->
-            has-frac := True
-            frac-part := frac-part * 10.0 + (c.int - 48).float64
-            frac-div := frac-div * 10.0
-            cur := r2
-          _ -> done-frac := True
-      if !has-frac then return Nothing
-    _ -> ()
-  match cur
+  var has-frac := False
+  var done-frac := False
+  if ok then
+    match cur
+      Cons('.', rest) ->
+        cur := rest
+        while { !done-frac }
+          match cur
+            Cons(c, r2) | c >= '0' && c <= '9' ->
+              has-frac := True
+              frac-part := frac-part * 10.0 + (c.int - 48).float64
+              frac-div := frac-div * 10.0
+              cur := r2
+            _ -> done-frac := True
+        if !has-frac then ok := False
+      _ -> ()
+  if !ok then Nothing
+  else match cur
     Nil ->
       val v = int-part + frac-part / frac-div
       Just(if neg then 0.0 - v else v)

@@ -66,7 +66,7 @@
            (expr-var tok)]
           [else
            (fail-eval 'syntax_error)])
-        (begin
+        (let ()
           (define p (peek-token))
           (when (or (not p) (string=? p ")")) (fail-eval 'syntax_error))
           (define head (next-token))

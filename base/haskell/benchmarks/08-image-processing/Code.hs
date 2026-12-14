@@ -164,13 +164,12 @@ processImage raw inW inH dataOffset outW outH workers = do
         | i >= outCount = return (minB, maxB, total, bldr)
         | otherwise = do
             !mag <- readArray edges i
-            let !val :: Word8
-                !val =
-                  if spanV < 1e-12
+            let !val =
+                  (if spanV < 1e-12
                     then 0
                     else
                       let !scaled = floor ((mag - minV) * 255.0 / spanV + 0.5) :: Int
-                      in fromIntegral (clampInt scaled 0 255)
+                      in fromIntegral (clampInt scaled 0 255)) :: Word8
                 !minB' = min minB val
                 !maxB' = max maxB val
                 !total' = total + fromIntegral val

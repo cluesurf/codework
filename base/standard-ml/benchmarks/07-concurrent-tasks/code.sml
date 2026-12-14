@@ -97,7 +97,8 @@ structure Code = struct
       fun startJob (jobId, timeoutMs) =
         let
           val sock = INetSock.TCP.socket ()
-          val deadline = Time.+ (Time.now (), Time.fromMilliseconds (if timeoutMs < 1 then 1 else timeoutMs))
+          val ms = if timeoutMs < (1 : Int64.int) then (1 : Int64.int) else timeoutMs
+          val deadline = Time.+ (Time.now (), Time.fromMilliseconds (Int64.toLarge ms))
           val reqStr =
             "GET " ^ prefix ^ "/job/" ^ jobId ^ " HTTP/1.1\r\n" ^
             "Host: " ^ host ^ ":" ^ Int.toString port ^ "\r\n" ^
@@ -122,10 +123,14 @@ structure Code = struct
           case !(#phase job) of
             Connecting =>
               let
-                val pd = valOf (Socket.pollDesc (Socket.sockDesc (#sock job)))
-                val ready = OS.IO.poll ([OS.IO.pollOut pd], SOME Time.zeroTime)
+                val {wrs, ...} = Socket.select {
+                  rds = [],
+                  wrs = [Socket.sockDesc (#sock job)],
+                  exs = [],
+                  timeout = SOME Time.zeroTime
+                } handle _ => {rds = [], wrs = [], exs = []}
               in
-                if null ready then NONE
+                if null wrs then NONE
                 else (#phase job := Sending; stepJob (job, now))
               end
           | Sending =>
@@ -165,13 +170,19 @@ structure Code = struct
           eventLoop (tl pending, startJob (hd pending) :: active, done)
         else
           let
-            val pds = map (fn j =>
-              let val pd = valOf (Socket.pollDesc (Socket.sockDesc (#sock j))) in
-                case !(#phase j) of
-                  Receiving => OS.IO.pollIn pd
-                | _ => OS.IO.pollOut pd
-              end) active
-            val _ = OS.IO.poll (pds, SOME (Time.fromMilliseconds 2)) handle _ => []
+            val (rds, wrs) =
+              List.foldl (fn (j, (rs, ws)) =>
+                let val sd = Socket.sockDesc (#sock j) in
+                  case !(#phase j) of
+                    Receiving => (sd :: rs, ws)
+                  | _ => (rs, sd :: ws)
+                end) ([], []) active
+            val _ = Socket.select {
+              rds = rds,
+              wrs = wrs,
+              exs = [],
+              timeout = SOME (Time.fromMilliseconds 2)
+            } handle _ => {rds = [], wrs = [], exs = []}
             val now = Time.now ()
             fun partition ([], nextActive, nextDone) = (rev nextActive, nextDone)
               | partition (j :: js, nextActive, nextDone) =

@@ -1,5 +1,6 @@
 use "collections"
 use "net"
+use notifier = "net/notifier"
 use "time"
 
 class val JobSpec
@@ -20,6 +21,12 @@ class val JobOutcome is Comparable[JobOutcome]
     kind = kind'
     value = value'
 
+  fun box eq(that: box->JobOutcome): Bool =>
+    id == that.id
+
+  fun box lt(that: box->JobOutcome): Bool =>
+    id < that.id
+
   fun box compare(that: box->JobOutcome): Compare =>
     id.compare(that.id)
 
@@ -33,7 +40,7 @@ class JobTimerNotify is TimerNotify
     _runner.on_timeout()
     false
 
-class JobTCPNotify is TCPConnectionNotify
+class JobTCPNotify is notifier.ClientTCPConnectionNotify
   let _runner: JobRunner
   let _request: String
 
@@ -41,17 +48,17 @@ class JobTCPNotify is TCPConnectionNotify
     _runner = runner
     _request = request
 
-  fun ref connected(conn: TCPConnection ref) =>
+  fun ref on_connected(conn: notifier.ClientTCPConnection ref) =>
     conn.write(_request)
 
-  fun ref connect_failed(conn: TCPConnection ref) =>
+  fun ref on_connect_failed(conn: notifier.ClientTCPConnection ref, reason: ConnectionFailureReason) =>
     _runner.on_connect_failed()
 
-  fun ref received(conn: TCPConnection ref, data: Array[U8] iso, times: USize): Bool =>
+  fun ref on_received(conn: notifier.ClientTCPConnection ref, data: Array[U8] iso): ReadAction =>
     _runner.on_received(consume data)
-    true
+    KeepReading
 
-  fun ref closed(conn: TCPConnection ref) =>
+  fun ref on_closed(conn: notifier.ClientTCPConnection ref) =>
     _runner.on_closed()
 
 actor JobRunner
@@ -64,7 +71,7 @@ actor JobRunner
   let _base_path: String
   let _job: JobSpec
   var _done: Bool = false
-  var _conn: (TCPConnection | None) = None
+  var _conn: (notifier.ClientTCPConnection | None) = None
   var _timer: (Timer tag | None) = None
   let _resp: Array[U8] = Array[U8]
 
@@ -94,7 +101,7 @@ actor JobRunner
     _timer = t_tag
     _timers(consume timer)
     let req = _build_request()
-    _conn = TCPConnection(_tcp_auth, JobTCPNotify(this, req), _host, _port)
+    _conn = notifier.ClientTCPConnection(_tcp_auth, JobTCPNotify(this, req), _host, _port)
 
   be on_received(chunk: Array[U8] val) =>
     if _done then
@@ -140,8 +147,8 @@ actor JobRunner
 
   fun ref _close_conn() =>
     match _conn
-    | let c: TCPConnection =>
-      c.hard_close()
+    | let c: notifier.ClientTCPConnection =>
+      c.dispose()
       _conn = None
     end
 
@@ -171,7 +178,8 @@ actor JobRunner
     consume out
 
   fun _parse_http_response(): JobOutcome =>
-    let raw = recover iso String(_resp.size()) end
+    let resp_size = _resp.size()
+    let raw = recover iso String(resp_size) end
     for b in _resp.values() do
       raw.push(b)
     end

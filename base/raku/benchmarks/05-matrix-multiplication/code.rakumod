@@ -1,7 +1,8 @@
 unit module code;
 
 sub multiply-matrices(Int:D $size, array[num64] $left, array[num64] $right) is export {
-    my array[num64] $product = array[num64].allocate($size * $size, 0e0);
+    my array[num64] $product = array[num64].new;
+    $product[$size * $size - 1] = 0e0 if $size > 0;
 
     my int $row = 0;
     while $row < $size {

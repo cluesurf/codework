@@ -768,7 +768,30 @@ PROCEDURE DIVISION USING BY VALUE LK-NODE-IDX BY REFERENCE LK-OUT-VAL.
                 WHEN 3
                     IF LS-V1 > LS-V2 MOVE LS-V1 TO LK-OUT-VAL ELSE MOVE LS-V2 TO LK-OUT-VAL END-IF
                 WHEN 4
-                    CALL "pow" USING BY VALUE LS-V1 LS-V2 RETURNING LK-OUT-VAL
+                    EVALUATE TRUE
+                        WHEN LS-V2 = 0
+                            MOVE 1.0 TO LK-OUT-VAL
+                        WHEN LS-V1 = 0 AND LS-V2 > 0
+                            MOVE 0.0 TO LK-OUT-VAL
+                        WHEN LS-V1 = 0 AND LS-V2 < 0
+                            MOVE 5 TO EX-ERR
+                        WHEN LS-V1 > 0
+                            COMPUTE LK-OUT-VAL = LS-V1 ** LS-V2
+                                ON SIZE ERROR MOVE 5 TO EX-ERR
+                            END-COMPUTE
+                        WHEN OTHER
+                            IF LS-V2 >= -1000000000.0 AND LS-V2 <= 1000000000.0 AND
+                               LS-V2 = FUNCTION INTEGER(LS-V2)
+                                COMPUTE LK-OUT-VAL = (0.0 - LS-V1) ** LS-V2
+                                    ON SIZE ERROR MOVE 5 TO EX-ERR
+                                END-COMPUTE
+                                IF FUNCTION MOD(FUNCTION INTEGER(LS-V2), 2) NOT = 0
+                                    COMPUTE LK-OUT-VAL = -LK-OUT-VAL
+                                END-IF
+                            ELSE
+                                MOVE 5 TO EX-ERR
+                            END-IF
+                    END-EVALUATE
                 WHEN 5
                     IF LS-V1 < LS-V2 MOVE LS-V2 TO LK-OUT-VAL ELSE MOVE LS-V1 TO LK-OUT-VAL END-IF
                     IF LK-OUT-VAL > LS-V3 MOVE LS-V3 TO LK-OUT-VAL END-IF

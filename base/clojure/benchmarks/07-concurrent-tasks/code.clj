@@ -13,7 +13,7 @@
         encoded-id (.replace (URLEncoder/encode job-id StandardCharsets/UTF_8) "+" "%20")
         request (-> (HttpRequest/newBuilder)
                     (.uri (URI/create (str base-url "/job/" encoded-id)))
-                    (.timeout (Duration/ofMillis (Math/max 1 timeout-ms)))
+                    (.timeout (Duration/ofMillis (Math/max (long 1) (long timeout-ms))))
                     (.GET)
                     (.build))]
     (try
@@ -31,7 +31,7 @@
 
 (defn run-concurrent-jobs [^String base-url jobs ^long concurrency]
   (let [n-jobs (count jobs)
-        worker-count (Math/min (int concurrency) (Math/max 1 n-jobs))
+        worker-count (Math/min (int concurrency) (Math/max (int 1) (int n-jobs)))
         results (object-array n-jobs)
         next-idx (AtomicInteger. 0)
         client (-> (HttpClient/newBuilder)

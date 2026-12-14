@@ -11,12 +11,6 @@ uses
   SysUtils, Classes, Math;
 
 type
-  EEvalError = class(Exception)
-  public
-    Kind: AnsiString;
-    constructor CreateKind(const AKind: AnsiString);
-  end;
-
   TExprKind = (ekNum, ekVar, ekNeg, ekBin, ekLet, ekCall);
 
   TExprNode = record
@@ -34,12 +28,6 @@ type
     Value: Double;
   end;
 
-constructor EEvalError.CreateKind(const AKind: AnsiString);
-begin
-  inherited Create(AKind);
-  Kind := AKind;
-end;
-
 var
   FS: TFormatSettings;
   Nodes: array of TExprNode;
@@ -47,6 +35,7 @@ var
   TokPos: SizeInt;
   Env: array of TEnvBinding;
   EnvLen: SizeInt;
+  ErrKind: AnsiString;
 
 function IsIdent(const S: AnsiString): Boolean;
 var
@@ -165,22 +154,36 @@ end;
 function ParseExpr: Integer;
 var
   Tok, Head, Name: AnsiString;
-  NodeIdx, ArgCount, ValIdx, BodyIdx: Integer;
+  NodeIdx, ArgCount, ValIdx, BodyIdx, ChildIdx: Integer;
   ArgList: array of Integer;
+  ParsedNum: Double;
 begin
+  if ErrKind <> '' then
+    Exit(-1);
   if TokPos >= Length(Tokens) then
-    raise EEvalError.CreateKind('syntax_error');
+  begin
+    ErrKind := 'syntax_error';
+    Exit(-1);
+  end;
   Tok := Tokens[TokPos];
   Inc(TokPos);
   if Tok = ')' then
-    raise EEvalError.CreateKind('syntax_error');
+  begin
+    ErrKind := 'syntax_error';
+    Exit(-1);
+  end;
 
   if Tok <> '(' then
   begin
     if IsNumberToken(Tok) then
     begin
+      if not TryStrToFloat(Tok, ParsedNum, FS) then
+      begin
+        ErrKind := 'syntax_error';
+        Exit(-1);
+      end;
       NodeIdx := AllocNode(ekNum);
-      Nodes[NodeIdx].NumVal := StrToFloat(Tok, FS);
+      Nodes[NodeIdx].NumVal := ParsedNum;
       Exit(NodeIdx);
     end;
     if IsIdent(Tok) then
@@ -189,26 +192,43 @@ begin
       Nodes[NodeIdx].StrVal := Tok;
       Exit(NodeIdx);
     end;
-    raise EEvalError.CreateKind('syntax_error');
+    ErrKind := 'syntax_error';
+    Exit(-1);
   end;
 
   if (TokPos >= Length(Tokens)) or (Tokens[TokPos] = ')') then
-    raise EEvalError.CreateKind('syntax_error');
+  begin
+    ErrKind := 'syntax_error';
+    Exit(-1);
+  end;
   Head := Tokens[TokPos];
   Inc(TokPos);
 
   if Head = 'let' then
   begin
     if TokPos >= Length(Tokens) then
-      raise EEvalError.CreateKind('syntax_error');
+    begin
+      ErrKind := 'syntax_error';
+      Exit(-1);
+    end;
     Name := Tokens[TokPos];
     Inc(TokPos);
     if not IsIdent(Name) then
-      raise EEvalError.CreateKind('syntax_error');
+    begin
+      ErrKind := 'syntax_error';
+      Exit(-1);
+    end;
     ValIdx := ParseExpr;
+    if ErrKind <> '' then
+      Exit(-1);
     BodyIdx := ParseExpr;
+    if ErrKind <> '' then
+      Exit(-1);
     if (TokPos >= Length(Tokens)) or (Tokens[TokPos] <> ')') then
-      raise EEvalError.CreateKind('syntax_error');
+    begin
+      ErrKind := 'syntax_error';
+      Exit(-1);
+    end;
     Inc(TokPos);
     NodeIdx := AllocNode(ekLet);
     Nodes[NodeIdx].StrVal := Name;
@@ -220,21 +240,33 @@ begin
   if Head = 'call' then
   begin
     if TokPos >= Length(Tokens) then
-      raise EEvalError.CreateKind('syntax_error');
+    begin
+      ErrKind := 'syntax_error';
+      Exit(-1);
+    end;
     Name := Tokens[TokPos];
     Inc(TokPos);
     if not IsIdent(Name) then
-      raise EEvalError.CreateKind('syntax_error');
+    begin
+      ErrKind := 'syntax_error';
+      Exit(-1);
+    end;
     ArgList := nil;
     ArgCount := 0;
     while (TokPos < Length(Tokens)) and (Tokens[TokPos] <> ')') do
     begin
+      ChildIdx := ParseExpr;
+      if ErrKind <> '' then
+        Exit(-1);
       SetLength(ArgList, ArgCount + 1);
-      ArgList[ArgCount] := ParseExpr;
+      ArgList[ArgCount] := ChildIdx;
       Inc(ArgCount);
     end;
     if (TokPos >= Length(Tokens)) or (Tokens[TokPos] <> ')') then
-      raise EEvalError.CreateKind('syntax_error');
+    begin
+      ErrKind := 'syntax_error';
+      Exit(-1);
+    end;
     Inc(TokPos);
     NodeIdx := AllocNode(ekCall);
     Nodes[NodeIdx].StrVal := Name;
@@ -248,23 +280,35 @@ begin
     ArgCount := 0;
     while (TokPos < Length(Tokens)) and (Tokens[TokPos] <> ')') do
     begin
+      ChildIdx := ParseExpr;
+      if ErrKind <> '' then
+        Exit(-1);
       SetLength(ArgList, ArgCount + 1);
-      ArgList[ArgCount] := ParseExpr;
+      ArgList[ArgCount] := ChildIdx;
       Inc(ArgCount);
     end;
     if (TokPos >= Length(Tokens)) or (Tokens[TokPos] <> ')') then
-      raise EEvalError.CreateKind('syntax_error');
+    begin
+      ErrKind := 'syntax_error';
+      Exit(-1);
+    end;
     Inc(TokPos);
     if Head = 'neg' then
     begin
       if ArgCount <> 1 then
-        raise EEvalError.CreateKind('arity_mismatch');
+      begin
+        ErrKind := 'arity_mismatch';
+        Exit(-1);
+      end;
       NodeIdx := AllocNode(ekNeg);
       Nodes[NodeIdx].LeftIdx := ArgList[0];
       Exit(NodeIdx);
     end;
     if ArgCount <> 2 then
-      raise EEvalError.CreateKind('arity_mismatch');
+    begin
+      ErrKind := 'arity_mismatch';
+      Exit(-1);
+    end;
     NodeIdx := AllocNode(ekBin);
     Nodes[NodeIdx].OpChar := Head[1];
     Nodes[NodeIdx].LeftIdx := ArgList[0];
@@ -272,14 +316,59 @@ begin
     Exit(NodeIdx);
   end;
 
-  raise EEvalError.CreateKind('syntax_error');
+  ErrKind := 'syntax_error';
+  Result := -1;
 end;
 
 function EnsureFinite(V: Double): Double;
 begin
   if IsNan(V) or IsInfinite(V) then
-    raise EEvalError.CreateKind('division_by_zero');
+  begin
+    ErrKind := 'division_by_zero';
+    Exit(0.0);
+  end;
   Result := V;
+end;
+
+function SafePow(Base, Exponent: Double): Double;
+var
+  Sign, Mag: Double;
+  ExpInt: Int64;
+begin
+  if Exponent = 0.0 then
+    Exit(1.0);
+  if Base = 0.0 then
+  begin
+    if Exponent > 0.0 then
+      Exit(0.0);
+    ErrKind := 'division_by_zero';
+    Exit(0.0);
+  end;
+  if Base > 0.0 then
+  begin
+    if (Frac(Exponent) = 0.0) and (Abs(Exponent) <= 1000000.0) then
+      Result := IntPower(Base, Integer(Trunc(Exponent)))
+    else
+      Result := Exp(Exponent * Ln(Base));
+    Exit(EnsureFinite(Result));
+  end;
+  if Frac(Exponent) <> 0.0 then
+  begin
+    ErrKind := 'division_by_zero';
+    Exit(0.0);
+  end;
+  Sign := 1.0;
+  if Abs(Exponent) < 9007199254740992.0 then
+  begin
+    ExpInt := Trunc(Exponent);
+    if Odd(ExpInt) then
+      Sign := -1.0;
+  end;
+  if Abs(Exponent) <= 1000000.0 then
+    Mag := IntPower(-Base, Integer(Trunc(Exponent)))
+  else
+    Mag := Exp(Exponent * Ln(-Base));
+  Result := EnsureFinite(Sign * Mag);
 end;
 
 function EvalNode(Idx: Integer): Double;
@@ -290,6 +379,8 @@ var
   Vals: array of Double;
   Found: Boolean;
 begin
+  if ErrKind <> '' then
+    Exit(0.0);
   case Nodes[Idx].Kind of
     ekNum:
       Result := Nodes[Idx].NumVal;
@@ -307,49 +398,58 @@ begin
           end;
         end;
         if not Found then
-          raise EEvalError.CreateKind('unbound_variable');
+        begin
+          ErrKind := 'unbound_variable';
+          Exit(0.0);
+        end;
         Result := Val;
       end;
     ekNeg:
-      Result := -EvalNode(Nodes[Idx].LeftIdx);
+      begin
+        Val := EvalNode(Nodes[Idx].LeftIdx);
+        if ErrKind <> '' then
+          Exit(0.0);
+        Result := -Val;
+      end;
     ekBin:
       begin
         L := EvalNode(Nodes[Idx].LeftIdx);
+        if ErrKind <> '' then
+          Exit(0.0);
         R := EvalNode(Nodes[Idx].RightIdx);
-        try
-          case Nodes[Idx].OpChar of
-            '+': OutVal := L + R;
-            '-': OutVal := L - R;
-            '*': OutVal := L * R;
-            '/':
+        if ErrKind <> '' then
+          Exit(0.0);
+        case Nodes[Idx].OpChar of
+          '+': OutVal := L + R;
+          '-': OutVal := L - R;
+          '*': OutVal := L * R;
+          '/':
+            begin
+              if R = 0.0 then
               begin
-                if R = 0.0 then
-                  raise EEvalError.CreateKind('division_by_zero');
-                OutVal := L / R;
+                ErrKind := 'division_by_zero';
+                Exit(0.0);
               end;
-          else
-            OutVal := 0.0;
-          end;
-        except
-          on E: EMathError do
-            raise EEvalError.CreateKind('division_by_zero');
+              OutVal := L / R;
+            end;
+        else
+          OutVal := 0.0;
         end;
         Result := EnsureFinite(OutVal);
       end;
     ekLet:
       begin
         Val := EvalNode(Nodes[Idx].LeftIdx);
+        if ErrKind <> '' then
+          Exit(0.0);
         SavedEnvLen := EnvLen;
         if EnvLen >= Length(Env) then
           SetLength(Env, EnvLen + 16);
         Env[EnvLen].Name := Nodes[Idx].StrVal;
         Env[EnvLen].Value := Val;
         Inc(EnvLen);
-        try
-          Result := EvalNode(Nodes[Idx].RightIdx);
-        finally
-          EnvLen := SavedEnvLen;
-        end;
+        Result := EvalNode(Nodes[Idx].RightIdx);
+        EnvLen := SavedEnvLen;
       end;
     ekCall:
       begin
@@ -361,30 +461,37 @@ begin
         else if FnName = 'clamp' then
           ExpectedArity := 3
         else
-          raise EEvalError.CreateKind('unknown_function');
+        begin
+          ErrKind := 'unknown_function';
+          Exit(0.0);
+        end;
 
         if Length(Nodes[Idx].Args) <> ExpectedArity then
-          raise EEvalError.CreateKind('arity_mismatch');
+        begin
+          ErrKind := 'arity_mismatch';
+          Exit(0.0);
+        end;
 
         SetLength(Vals, ExpectedArity);
         for I := 0 to ExpectedArity - 1 do
+        begin
           Vals[I] := EvalNode(Nodes[Idx].Args[I]);
-
-        try
-          if FnName = 'abs' then
-            OutVal := Abs(Vals[0])
-          else if FnName = 'min' then
-            OutVal := Min(Vals[0], Vals[1])
-          else if FnName = 'max' then
-            OutVal := Max(Vals[0], Vals[1])
-          else if FnName = 'pow' then
-            OutVal := Power(Vals[0], Vals[1])
-          else
-            OutVal := Min(Max(Vals[0], Vals[1]), Vals[2]);
-        except
-          on E: EMathError do
-            raise EEvalError.CreateKind('division_by_zero');
+          if ErrKind <> '' then
+            Exit(0.0);
         end;
+
+        if FnName = 'abs' then
+          OutVal := Abs(Vals[0])
+        else if FnName = 'min' then
+          OutVal := Min(Vals[0], Vals[1])
+        else if FnName = 'max' then
+          OutVal := Max(Vals[0], Vals[1])
+        else if FnName = 'pow' then
+          OutVal := SafePow(Vals[0], Vals[1])
+        else
+          OutVal := Min(Max(Vals[0], Vals[1]), Vals[2]);
+        if ErrKind <> '' then
+          Exit(0.0);
         Result := EnsureFinite(OutVal);
       end;
   else
@@ -400,39 +507,40 @@ var
   RootIdx: Integer;
   Val: Double;
 begin
+  SetExceptionMask([exInvalidOp, exDenormalized, exZeroDivide, exOverflow, exUnderflow, exPrecision]);
   FS := DefaultFormatSettings;
   FS.DecimalSeparator := '.';
 
   Lines := TStringList.Create;
-  try
-    Lines.LoadFromFile(InputPath);
-    for I := 0 to Lines.Count - 1 do
+  Lines.LoadFromFile(InputPath);
+  for I := 0 to Lines.Count - 1 do
+  begin
+    Line := Trim(Lines[I]);
+    if (Line = '') or (Line[1] = '#') then
+      Continue;
+    Nodes := nil;
+    ErrKind := '';
+    Val := 0.0;
+    TokenizeSexp(Line);
+    TokPos := 0;
+    RootIdx := ParseExpr;
+    if (ErrKind = '') and (TokPos <> Length(Tokens)) then
+      ErrKind := 'syntax_error';
+    if ErrKind = '' then
     begin
-      Line := Trim(Lines[I]);
-      if (Line = '') or (Line[1] = '#') then
-        Continue;
-      try
-        Nodes := nil;
-        TokenizeSexp(Line);
-        TokPos := 0;
-        RootIdx := ParseExpr;
-        if TokPos <> Length(Tokens) then
-          raise EEvalError.CreateKind('syntax_error');
-        EnvLen := 0;
-        Val := EvalNode(RootIdx);
-        if Abs(Val) < 1e-12 then
-          Val := 0.0;
-        WriteLn('ok ', Format('%.6f', [Val], FS));
-      except
-        on E: EEvalError do
-          WriteLn('error ', E.Kind);
-        on E: Exception do
-          WriteLn('error syntax_error');
-      end;
+      EnvLen := 0;
+      Val := EvalNode(RootIdx);
     end;
-  finally
-    Lines.Free;
+    if ErrKind = '' then
+    begin
+      if Abs(Val) < 1e-12 then
+        Val := 0.0;
+      WriteLn('ok ', Format('%.6f', [Val], FS));
+    end
+    else
+      WriteLn('error ', ErrKind);
   end;
+  Lines.Free;
 end;
 
 end.

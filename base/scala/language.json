@@ -11,7 +11,7 @@
   "buildCommand": [
     "sh",
     "-c",
-    "cp \"$1/code.scala\" \"$2/code.scala\" && cp \"$1/test.scala\" \"$2/test.scala\" && cd \"$2\" && scala-cli package --server=false \"$2/code.scala\" \"$2/test.scala\" -o \"$3\" --assembly --force",
+    "cp \"$1/code.scala\" \"$2/code.scala\" && cp \"$1/test.scala\" \"$2/test.scala\" && cd \"$2\" && SCALA_CLI_HOME=\"$2/scala-cli-home\" scala-cli --power package --server=false \"$2/code.scala\" \"$2/test.scala\" -o \"$3\" --assembly --preamble=false --force",
     "sh",
     "{benchmarkDirectory}",
     "{buildDirectory}",

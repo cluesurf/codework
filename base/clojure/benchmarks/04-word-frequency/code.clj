@@ -41,7 +41,7 @@
                     (if (not= cmp 0)
                       cmp
                       (.compareTo ^String (.getKey ea) ^String (.getKey eb)))))))
-            (let [limit (Math/min (Math/max 0 (int top-n)) (.size entries))
+            (let [limit (Math/min (Math/max (int 0) (int top-n)) (.size entries))
                   top (transient [])]
               (dotimes [k limit]
                 (let [^Map$Entry e (.get entries k)]

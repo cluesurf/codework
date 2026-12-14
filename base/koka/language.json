@@ -7,6 +7,6 @@
   "codeEntry": "code.kk",
   "testEntry": "test.kk",
   "versionCommand": ["koka", "--version"],
-  "buildCommand": ["koka", "-O2", "--builddir={buildDirectory}", "-o", "{artifact}", "{source}"],
+  "buildCommand": ["koka", "-O2", "-i{benchmarkDirectory}", "--builddir={buildDirectory}", "-o", "{artifact}", "{source}"],
   "runCommand": ["{artifact}"]
 }
