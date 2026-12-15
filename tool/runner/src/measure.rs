@@ -532,6 +532,50 @@ pub fn execute_command_with_sandbox(
 }
 
 #[cfg(not(unix))]
+fn build_windows_command(command: &[String]) -> std::process::Command {
+    use std::path::PathBuf;
+    use std::process::Command;
+
+    let program = &command[0];
+    let lower = program.to_ascii_lowercase();
+    if lower.ends_with(".cmd") || lower.ends_with(".bat") {
+        let mut builder = Command::new("cmd.exe");
+        builder.args(["/D", "/C", program]);
+        builder.args(&command[1..]);
+        return builder;
+    }
+    if program.contains('\\') || program.contains('/') || lower.ends_with(".exe") || lower.ends_with(".com") {
+        let mut builder = Command::new(program);
+        builder.args(&command[1..]);
+        return builder;
+    }
+
+    if let Some(path_var) = std::env::var_os("PATH") {
+        let extensions = [".exe", ".com", ".cmd", ".bat"];
+        for extension in extensions {
+            for directory in std::env::split_paths(&path_var) {
+                let candidate: PathBuf = directory.join(format!("{program}{extension}"));
+                if candidate.is_file() {
+                    if extension == ".cmd" || extension == ".bat" {
+                        let mut builder = Command::new("cmd.exe");
+                        builder.arg("/D").arg("/C").arg(&candidate);
+                        builder.args(&command[1..]);
+                        return builder;
+                    }
+                    let mut builder = Command::new(&candidate);
+                    builder.args(&command[1..]);
+                    return builder;
+                }
+            }
+        }
+    }
+
+    let mut builder = Command::new(program);
+    builder.args(&command[1..]);
+    builder
+}
+
+#[cfg(not(unix))]
 pub fn execute_command(
     command: &[String],
     working_directory: Option<&Path>,
@@ -539,7 +583,7 @@ pub fn execute_command(
     capture_output: bool,
 ) -> Result<ExecutionOutput, String> {
     use std::io::Read;
-    use std::process::{Command, Stdio};
+    use std::process::Stdio;
     use std::thread;
     use std::time::{Duration, Instant};
 
@@ -547,8 +591,7 @@ pub fn execute_command(
         return Err("empty command".to_string());
     }
 
-    let mut builder = Command::new(&command[0]);
-    builder.args(&command[1..]);
+    let mut builder = build_windows_command(command);
     if let Some(directory) = working_directory {
         builder.current_dir(directory);
     }

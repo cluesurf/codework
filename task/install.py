@@ -97,8 +97,8 @@ def pick_recipe(
     if operating_system == "windows":
         candidates = (
             [system_manager]
-            if system_manager not in ("none", "winget")
-            else ["winget", "choco", "scoop"]
+            if system_manager not in ("none", "winget", "scoop", "choco")
+            else ["scoop", "choco", "winget"]
         )
         for candidate in candidates:
             if candidate in entry and has_command(candidate):
@@ -2986,16 +2986,42 @@ def main() -> int:
                 script_arguments = entry.get("unix_script_arguments", [])
                 run_install_script(summary, script_arguments, arguments.dry_run)
             else:
-                command = build_command(manager, target, arguments.yes)
-                if not command:
-                    print(f"  SKIP      unavailable on {system_manager}")
-                    continue
-                needs_sudo = operating_system == "linux" and manager in ("apt", "dnf", "pacman", "npm")
-                noninteractive = operating_system == "linux" and manager == "apt" and arguments.yes
-                if manager == "apt" and not APT_UPDATED:
-                    APT_UPDATED = True
-                    run_command(["apt-get", "update"], arguments.dry_run, needs_sudo=needs_sudo, noninteractive=noninteractive)
-                run_command(command, arguments.dry_run, needs_sudo=needs_sudo, noninteractive=noninteractive)
+                if operating_system == "windows" and manager in ("scoop", "choco", "winget"):
+                    win_candidates = [
+                        (cand, entry[cand])
+                        for cand in ("scoop", "choco", "winget")
+                        if cand in entry and has_command(cand)
+                    ]
+                    last_error: Exception | None = None
+                    succeeded = False
+                    for cand_manager, cand_target in win_candidates:
+                        command = build_command(cand_manager, cand_target, arguments.yes)
+                        if not command:
+                            continue
+                        try:
+                            run_command(command, arguments.dry_run)
+                            succeeded = True
+                            break
+                        except subprocess.CalledProcessError as err:
+                            # winget 0x8A15002B (2316632107): already installed / no applicable update.
+                            if cand_manager == "winget" and err.returncode in (2316632107, -1978335189):
+                                succeeded = True
+                                break
+                            last_error = err
+                            print(f"  RETRY     {slug}: {cand_manager} exited {err.returncode}, trying fallback...")
+                    if not succeeded and last_error is not None:
+                        raise last_error
+                else:
+                    command = build_command(manager, target, arguments.yes)
+                    if not command:
+                        print(f"  SKIP      unavailable on {system_manager}")
+                        continue
+                    needs_sudo = operating_system == "linux" and manager in ("apt", "dnf", "pacman", "npm")
+                    noninteractive = operating_system == "linux" and manager == "apt" and arguments.yes
+                    if manager == "apt" and not APT_UPDATED:
+                        APT_UPDATED = True
+                        run_command(["apt-get", "update"], arguments.dry_run, needs_sudo=needs_sudo, noninteractive=noninteractive)
+                    run_command(command, arguments.dry_run, needs_sudo=needs_sudo, noninteractive=noninteractive)
         except (subprocess.CalledProcessError, urllib.error.URLError, RuntimeError, OSError) as error:
             if not arguments.continue_on_error:
                 raise
