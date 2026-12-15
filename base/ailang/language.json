@@ -17,10 +17,12 @@
     "--version"
   ],
   "runCommand": [
-    "ailang",
-    "run",
-    "--caps",
-    "IO",
+    "sh",
+    "-c",
+    "mkdir -p \"$1/work\" && cp \"$2\"/*.ail \"$1/work/\" 2>/dev/null || cp \"$3\" \"$1/work/test.ail\"; cd \"$1/work\" && HOME=\"$1/work\" ailang run --caps IO test.ail",
+    "_",
+    "{buildDirectory}",
+    "{benchmarkDirectory}",
     "{source}"
   ]
 }

@@ -2870,6 +2870,24 @@ def run_linux_installer(
     if installers_json.is_file():
         recipes = json.loads(installers_json.read_text(encoding="utf-8"))
         if installer in recipes:
+            if not getattr(run_linux_installer, "_wave_prereqs_installed", False):
+                ensure_apt_packages(
+                    [
+                        "build-essential",
+                        "clang",
+                        "lld",
+                        "cmake",
+                        "pkg-config",
+                        "libssl-dev",
+                        "python3-pip",
+                        "unzip",
+                        "xz-utils",
+                        "zstd",
+                    ],
+                    accept_prompts=accept_prompts,
+                    dry_run=dry_run,
+                )
+                setattr(run_linux_installer, "_wave_prereqs_installed", True)
             run_command(["bash", "-lc", str(recipes[installer])], dry_run=dry_run)
             return
 
