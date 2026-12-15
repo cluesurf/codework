@@ -94,7 +94,16 @@ def pick_recipe(
         if entry.get("linux_installer"):
             return "linux_installer", entry["linux_installer"]
 
-    if system_manager != "none":
+    if operating_system == "windows":
+        candidates = (
+            [system_manager]
+            if system_manager not in ("none", "winget")
+            else ["winget", "choco", "scoop"]
+        )
+        for candidate in candidates:
+            if candidate in entry and has_command(candidate):
+                return candidate, entry[candidate]
+    elif system_manager != "none":
         if system_manager in entry:
             return system_manager, entry[system_manager]
         if system_manager == "brew" and "brew_cask" in entry:
@@ -130,11 +139,11 @@ def build_command(manager: str, target: str | list[str], accept_prompts: bool) -
         "dnf": ["dnf", "install", *yes_flag, *packages],
         "pacman": ["pacman", "-S", *(["--noconfirm"] if accept_prompts else []), *packages],
         "winget": [
-            "winget", "install", "--id", package, "--exact",
-            *(["--accept-package-agreements", "--accept-source-agreements"] if accept_prompts else []),
+            "winget", "install", "--id", package, "--exact", "--source", "winget",
+            *(["--silent", "--disable-interactivity", "--accept-package-agreements", "--accept-source-agreements"] if accept_prompts else []),
         ],
         "scoop": ["scoop", "install", *packages],
-        "choco": ["choco", "install", *yes_flag, *packages],
+        "choco": ["choco", "install", *yes_flag, "--no-progress", *packages],
         "rustup": ["rustup", "toolchain", "install", package],
         "ghcup": ["ghcup", "install", package],
         "elan": ["elan", "toolchain", "install", package],
