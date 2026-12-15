@@ -1,6 +1,7 @@
 {
   "slug": "ironwood",
   "name": "Ironwood",
+  "family": "emerging-2026",
   "category": "standard",
   "tags": [
     "single_threaded",
@@ -16,13 +17,13 @@
     "--version"
   ],
   "buildCommand": [
-    "ironwoodc",
-    "--source-path",
+    "sh",
+    "-c",
+    "mkdir -p \"$2/classes\" && ironwoodc -sourcepath \"$1\" -d \"$2/classes\" \"$1/code.iron\" \"$1/test.iron\" && ironwoodc --link -cp \"$2/classes\" --main-class org.codework.benchmark.Test -o \"$3\" -O3",
+    "sh",
     "{benchmarkDirectory}",
-    "-d",
     "{buildDirectory}",
-    "{benchmarkDirectory}/code.iron",
-    "{benchmarkDirectory}/test.iron"
+    "{artifact}"
   ],
   "runCommand": [
     "{artifact}"

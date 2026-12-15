@@ -19,6 +19,9 @@
   "runCommand": [
     "awk",
     "-f",
-    "{source}"
+    "{code}",
+    "-f",
+    "{source}",
+    "--"
   ]
 }

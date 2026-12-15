@@ -13,9 +13,9 @@
   "codeEntry": "code.tcl",
   "testEntry": "test.tcl",
   "versionCommand": [
-    "tclsh",
-    "-e",
-    "puts $tcl_patchLevel"
+    "sh",
+    "-c",
+    "printf 'puts $tcl_patchLevel\\n' | tclsh"
   ],
   "runCommand": [
     "tclsh",

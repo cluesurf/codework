@@ -1,28 +1,28 @@
 {
   "slug": "sigil",
   "name": "Sigil",
+  "family": "emerging-2026",
   "category": "standard",
+  "domainPack": "pack-formal",
+  "probeAllowNonZero": true,
   "tags": [
-    "single_threaded",
+    "contracts",
+    "effects",
     "ownership",
-    "aot",
-    "standard_library"
+    "cranelift",
+    "static_typed"
   ],
   "entry": "test.sigil",
   "codeEntry": "code.sigil",
   "testEntry": "test.sigil",
   "versionCommand": [
-    "sigil",
-    "--version"
-  ],
-  "buildCommand": [
-    "sigil",
-    "build",
-    "{source}",
-    "-o",
-    "{artifact}"
+    "sigil"
   ],
   "runCommand": [
-    "{artifact}"
+    "sh",
+    "-c",
+    "cd \"$1\" && sigil check test.sigil",
+    "sh",
+    "{benchmarkDirectory}"
   ]
 }

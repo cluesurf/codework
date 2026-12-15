@@ -1,12 +1,15 @@
 {
   "slug": "modula-9",
   "name": "Modula-9",
+  "family": "emerging-2026",
   "category": "standard",
+  "probeAllowNonZero": true,
   "tags": [
-    "multithreaded",
-    "manual_memory",
+    "systems",
+    "static_typed",
+    "self_hosted",
     "aot",
-    "standard_library"
+    "c_target"
   ],
   "entry": "test.m9",
   "codeEntry": "code.m9",
@@ -16,10 +19,13 @@
     "--version"
   ],
   "buildCommand": [
-    "m9c",
-    "-o",
-    "{artifact}",
-    "{source}"
+    "sh",
+    "-c",
+    "mkdir -p \"$2/work\" && cp \"$1\" \"$2/work/Hello.m9\" && cd \"$2/work\" && m9c -o \"$3\" Hello.m9",
+    "sh",
+    "{source}",
+    "{buildDirectory}",
+    "{artifact}"
   ],
   "runCommand": [
     "{artifact}"

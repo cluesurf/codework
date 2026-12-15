@@ -2,10 +2,11 @@
   "slug": "xquery",
   "name": "XQuery",
   "category": "standard",
+  "domainPack": "pack-query",
   "tags": ["single_threaded", "garbage_collected", "jit", "standard_library"],
   "entry": "test.xq",
   "codeEntry": "code.xq",
   "testEntry": "test.xq",
-  "versionCommand": ["basex", "-v"],
+  "versionCommand": ["basex", "-h"],
   "runCommand": ["basex", "{source}"]
 }

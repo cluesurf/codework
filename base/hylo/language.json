@@ -1,12 +1,30 @@
 {
   "slug": "hylo",
   "name": "Hylo",
+  "family": "emerging-2026",
   "category": "standard",
-  "tags": ["multithreaded", "ownership", "aot", "standard_library"],
-  "entry": "main.hylo",
+  "tags": [
+    "multithreaded",
+    "ownership",
+    "aot",
+    "standard_library"
+  ],
+  "entry": "test.hylo",
   "codeEntry": "code.hylo",
   "testEntry": "test.hylo",
-  "versionCommand": ["hc", "--version"],
-  "buildCommand": ["hc", "-O", "{source}", "-o", "{artifact}"],
-  "runCommand": ["{artifact}"]
+  "versionCommand": [
+    "hc",
+    "--version"
+  ],
+  "buildCommand": [
+    "hc",
+    "-O",
+    "{code}",
+    "{source}",
+    "-o",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
 }

@@ -1,0 +1,16 @@
+fun is_prime(value: Int): Bool {
+    if value < 2 {
+        return false
+    }
+    let factor = 2
+    loop {
+        if factor * factor > value {
+            break
+        }
+        if value % factor == 0 {
+            return false
+        }
+        factor += 1
+    }
+    return true
+}

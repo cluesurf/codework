@@ -7,6 +7,6 @@
   "codeEntry": "code.vale",
   "testEntry": "test.vale",
   "versionCommand": ["valec", "--version"],
-  "buildCommand": ["valec", "build", "{source}", "--output_dir", "{buildDirectory}"],
+  "buildCommand": ["valec", "build", "main={source}", "code={code}", "--output_dir", "{buildDirectory}"],
   "runCommand": ["{buildDirectory}/main"]
 }

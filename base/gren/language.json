@@ -1,6 +1,7 @@
 {
   "slug": "gren",
   "name": "Gren",
+  "family": "emerging-2026",
   "category": "standard",
   "tags": [
     "functional",
@@ -10,20 +11,26 @@
     "standard_library"
   ],
   "entry": "src/Main.gren",
-  "codeEntry": "src/Code.gren",
-  "testEntry": "tests/Test.gren",
+  "codeEntry": "src/Main.gren",
+  "testEntry": "src/Main.gren",
   "versionCommand": [
     "gren",
     "--version"
   ],
   "buildCommand": [
-    "gren",
-    "make",
-    "{code}",
-    "--output={artifact}"
+    "sh",
+    "-c",
+    "mkdir -p \"$2/project\" && cp -R \"$1/.\" \"$2/project/\" && cd \"$2/project\" && gren make Main --output=\"$3\"",
+    "sh",
+    "{benchmarkDirectory}",
+    "{buildDirectory}",
+    "{artifact}"
   ],
   "runCommand": [
     "node",
     "{artifact}"
+  ],
+  "extraFiles": [
+    "gren.json"
   ]
 }

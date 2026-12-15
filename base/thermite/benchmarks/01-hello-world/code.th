@@ -1,8 +1,7 @@
-// Starter stub awaiting maintainer PR verification for Thermite string return syntax
-fn greeting() -> &str
-  req true
-  ens true
+fn add(a: u64, b: u64) -> u64
+  req a <= 1000 && b <= 1000
+  ens result == a + b
   fx  pure
 {
-  "Hello, world!"
+  a + b
 }

@@ -6,6 +6,6 @@
   "entry": "test.lgo",
   "codeEntry": "code.lgo",
   "testEntry": "test.lgo",
-  "versionCommand": ["ucblogo", "--version"],
-  "runCommand": ["ucblogo", "{source}"]
+  "versionCommand": ["sh", "-c", "command -v ucblogo >/dev/null && printf 'print :logoversion bye\\n' | ucblogo | head -n 1"],
+  "runCommand": ["ucblogo", "{source}", "-"]
 }

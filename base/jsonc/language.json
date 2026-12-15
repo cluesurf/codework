@@ -2,10 +2,11 @@
   "slug": "jsonc",
   "name": "JSONC",
   "category": "standard",
+  "domainPack": "pack-data-schema",
   "tags": ["data_serialization", "configuration", "standard_library"],
   "entry": "test.jsonc",
   "codeEntry": "code.jsonc",
   "testEntry": "test.jsonc",
   "versionCommand": ["biome", "--version"],
-  "runCommand": ["biome", "check", "{code}", "{source}"]
+  "runCommand": ["biome", "lint", "{code}", "{source}"]
 }

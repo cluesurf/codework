@@ -1,3 +1,3 @@
-export def greeting() -> String
+def greeting() -> String
   "Hello, world!"
 end

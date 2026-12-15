@@ -3,8 +3,7 @@ set -eu
 
 code_file="$1"
 
-xsltproc "$code_file" - <<'EOF'
-<suite>
+printf '%s\n' '<suite>
   <record language="rust" benchmark="02-prime-sieve" status="pass"><median_microseconds>10000</median_microseconds></record>
   <record language="rust" benchmark="04-word-frequency" status="pass"><median_microseconds>20000</median_microseconds></record>
   <record language="rust" benchmark="05-matrix-multiplication" status="pass"><median_microseconds>30000</median_microseconds></record>
@@ -16,5 +15,4 @@ xsltproc "$code_file" - <<'EOF'
   <record language="python" benchmark="02-prime-sieve" status="pass"><median_microseconds>60000</median_microseconds></record>
   <record language="python" benchmark="04-word-frequency" status="pass"><median_microseconds>90000</median_microseconds></record>
   <record language="python" benchmark="05-matrix-multiplication" status="pass"><median_microseconds>120000</median_microseconds></record>
-</suite>
-EOF
+</suite>' | xsltproc "$code_file" -

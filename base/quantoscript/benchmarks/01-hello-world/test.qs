@@ -1,3 +1,3 @@
 from "code.qs" import greet
 
-print(greet("World"))
+print(greet("world"))

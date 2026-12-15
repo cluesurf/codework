@@ -1,0 +1,83 @@
+TO entry.less? :a :b
+  LOCALMAKE "ca ITEM 2 :a
+  LOCALMAKE "cb ITEM 2 :b
+  IF :ca > :cb [OUTPUT "true]
+  IF :ca < :cb [OUTPUT "false]
+  OUTPUT BEFORE? (ITEM 1 :a) (ITEM 1 :b)
+END
+
+TO merge.lists :left :right
+  IF EMPTY? :left [OUTPUT :right]
+  IF EMPTY? :right [OUTPUT :left]
+  IFELSE entry.less? (FIRST :left) (FIRST :right) [
+    OUTPUT FPUT (FIRST :left) (merge.lists (BUTFIRST :left) :right)
+  ] [
+    OUTPUT FPUT (FIRST :right) (merge.lists :left (BUTFIRST :right))
+  ]
+END
+
+TO merge.sort :items
+  LOCALMAKE "len COUNT :items
+  IF :len <= 1 [OUTPUT :items]
+  LOCALMAKE "half INT (:len / 2)
+  LOCALMAKE "left []
+  LOCALMAKE "right :items
+  REPEAT :half [
+    MAKE "left LPUT (FIRST :right) :left
+    MAKE "right BUTFIRST :right
+  ]
+  OUTPUT merge.lists (merge.sort :left) (merge.sort :right)
+END
+
+TO count.words.in.text :lines
+  ERPLIST "wf.counts
+  LOCALMAKE "total 0
+  LOCALMAKE "keys []
+
+  FOREACH :lines [
+    LOCALMAKE "line ?
+    LOCALMAKE "current "
+    LOCALMAKE "len COUNT :line
+    FOR [i 1 :len] [
+      LOCALMAKE "code ASCII (ITEM :i :line)
+      IFELSE AND (:code >= 65) (:code <= 90) [
+        MAKE "current WORD :current (CHAR (:code + 32))
+      ] [
+        IFELSE AND (:code >= 97) (:code <= 122) [
+          MAKE "current WORD :current (CHAR :code)
+        ] [
+          IF NOT EMPTY? :current [
+            MAKE "total :total + 1
+            LOCALMAKE "prev GPROP "wf.counts :current
+            IFELSE EMPTY? :prev [
+              PPROP "wf.counts :current 1
+              MAKE "keys FPUT :current :keys
+            ] [
+              PPROP "wf.counts :current (:prev + 1)
+            ]
+            MAKE "current "
+          ]
+        ]
+      ]
+    ]
+    IF NOT EMPTY? :current [
+      MAKE "total :total + 1
+      LOCALMAKE "prev GPROP "wf.counts :current
+      IFELSE EMPTY? :prev [
+        PPROP "wf.counts :current 1
+        MAKE "keys FPUT :current :keys
+      ] [
+        PPROP "wf.counts :current (:prev + 1)
+      ]
+    ]
+  ]
+
+  LOCALMAKE "entries []
+  FOREACH :keys [
+    MAKE "entries FPUT (LIST ? (GPROP "wf.counts ?)) :entries
+  ]
+  LOCALMAKE "sorted merge.sort :entries
+  LOCALMAKE "unique COUNT :sorted
+  ERPLIST "wf.counts
+  OUTPUT (LIST :sorted :total :unique)
+END

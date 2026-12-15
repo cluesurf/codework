@@ -2,10 +2,11 @@
   "slug": "shell",
   "name": "Shell",
   "category": "standard",
+  "domainPack": "pack-query",
   "tags": ["single_threaded", "interpreted", "standard_library"],
   "entry": "test.sh",
   "codeEntry": "code.sh",
   "testEntry": "test.sh",
   "versionCommand": ["bash", "--version"],
-  "runCommand": ["bash", "--posix", "{source}"]
+  "runCommand": ["env", "TMPDIR={buildDirectory}", "bash", "--posix", "{source}"]
 }

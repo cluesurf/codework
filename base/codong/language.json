@@ -1,11 +1,12 @@
 {
   "slug": "codong",
   "name": "Codong",
+  "family": "emerging-2026",
   "category": "standard",
   "tags": [
-    "single_threaded",
+    "scripting",
+    "interpreted",
     "garbage_collected",
-    "aot",
     "standard_library"
   ],
   "entry": "test.cod",
@@ -13,16 +14,11 @@
   "testEntry": "test.cod",
   "versionCommand": [
     "codong",
-    "--version"
-  ],
-  "buildCommand": [
-    "codong",
-    "build",
-    "{source}",
-    "-o",
-    "{artifact}"
+    "version"
   ],
   "runCommand": [
-    "{artifact}"
+    "codong",
+    "eval",
+    "{source}"
   ]
 }

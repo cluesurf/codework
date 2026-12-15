@@ -9,13 +9,15 @@
   "extraFiles": ["code.def"],
   "versionCommand": ["gm2", "--version"],
   "buildCommand": [
-    "gm2",
-    "-fiso",
-    "-O2",
-    "-I{benchmarkDirectory}",
-    "-o",
-    "{artifact}",
-    "{source}"
+    "sh",
+    "-c",
+    "gm2 -fiso -O2 -I\"$2\" -c \"$3\" -o \"$1/code.o\" && gm2 -fiso -O2 -I\"$2\" -o \"$5\" \"$4\" \"$1/code.o\"",
+    "sh",
+    "{buildDirectory}",
+    "{benchmarkDirectory}",
+    "{code}",
+    "{source}",
+    "{artifact}"
   ],
   "runCommand": ["{artifact}"]
 }

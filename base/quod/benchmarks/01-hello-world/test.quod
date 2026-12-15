@@ -1,5 +1,8 @@
-// Starter stub awaiting maintainer PR verification for Quod console capability syntax
-fn main() -> int {
-  print(greeting());
-  0
+import console
+
+fn main(c: console.Console) -> console.Console
+  ensures console.written(result) == console.written(c) + ["Hello, world!"]
+  ensures console.pending(result) == console.pending(c)
+{
+  console.say(c, "Hello, world!")
 }

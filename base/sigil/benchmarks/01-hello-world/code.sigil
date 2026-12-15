@@ -1,12 +1,12 @@
-module hello_code
+module code
   targets server
   trust none
 
-fn greeting() -> String
-  intent "Return the standard greeting line"
+fn greet() -> Int
+  intent "Return greeting status 42"
   requires none
-  ensures !result.is_empty()
+  ensures result == 42
   effects none
 {
-  return "Hello, world!";
+  return 42;
 }

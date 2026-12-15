@@ -1,0 +1,51 @@
+(define (make-tree depth)
+  (if (= depth 0)
+      (cons '() '())
+      (cons (make-tree (- depth 1))
+            (make-tree (- depth 1)))))
+
+(define (check-tree node)
+  (if (null? (car node))
+      1
+      (+ 1 (check-tree (car node)) (check-tree (cdr node)))))
+
+(define (run-iterations count depth total)
+  (if (= count 0)
+      total
+      (run-iterations (- count 1) depth (+ total (check-tree (make-tree depth))))))
+
+(define (pow2 exponent)
+  (if (= exponent 0)
+      1
+      (* 2 (pow2 (- exponent 1)))))
+
+(define (loop-depths depth maximum-depth minimum-depth)
+  (if (> depth maximum-depth)
+      0
+      (let* ((iterations (pow2 (+ (- maximum-depth depth) minimum-depth)))
+             (check (run-iterations iterations depth 0)))
+        (display iterations)
+        (display "	 trees of depth ")
+        (display depth)
+        (display "	 check: ")
+        (display check)
+        (newline)
+        (loop-depths (+ depth 2) maximum-depth minimum-depth))))
+
+(let* ((args (command-line))
+       (requested (if (> (length args) 1) (string->number (cadr args)) 10))
+       (minimum-depth 4)
+       (maximum-depth (if (< requested (+ minimum-depth 2)) (+ minimum-depth 2) requested))
+       (stretch-depth (+ maximum-depth 1)))
+  (display "stretch tree of depth ")
+  (display stretch-depth)
+  (display "	 check: ")
+  (display (check-tree (make-tree stretch-depth)))
+  (newline)
+  (let ((long-lived (make-tree maximum-depth)))
+    (loop-depths minimum-depth maximum-depth minimum-depth)
+    (display "long lived tree of depth ")
+    (display maximum-depth)
+    (display "	 check: ")
+    (display (check-tree long-lived))
+    (newline)))

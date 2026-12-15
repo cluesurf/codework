@@ -2,10 +2,11 @@
   "slug": "json5",
   "name": "JSON5",
   "category": "standard",
+  "domainPack": "pack-data-schema",
   "tags": ["data_serialization", "configuration", "standard_library"],
   "entry": "test.json5",
   "codeEntry": "code.json5",
   "testEntry": "test.json5",
   "versionCommand": ["json5", "--version"],
-  "runCommand": ["json5", "--validate", "{source}"]
+  "runCommand": ["sh", "-c", "json5 --validate \"$1\" && json5 --validate \"$2\"", "sh", "{code}", "{source}"]
 }

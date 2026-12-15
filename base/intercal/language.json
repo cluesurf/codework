@@ -11,14 +11,19 @@
   "entry": "test.i",
   "codeEntry": "code.i",
   "testEntry": "test.i",
+  "probeAllowNonZero": true,
   "versionCommand": [
     "ick",
     "-V"
   ],
   "buildCommand": [
-    "ick",
-    "-b",
-    "{source}"
+    "sh",
+    "-c",
+    "cp \"$2\" \"$1/test.i\" && cd \"$1\" && ick -b test.i && mv test \"$3\"",
+    "sh",
+    "{buildDirectory}",
+    "{source}",
+    "{artifact}"
   ],
   "runCommand": [
     "{artifact}"

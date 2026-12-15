@@ -1,12 +1,14 @@
 {
   "slug": "semaprax",
   "name": "SEMAPRAX",
+  "family": "emerging-2026",
   "category": "standard",
+  "domainPack": "pack-formal",
   "tags": [
-    "single_threaded",
-    "ownership",
-    "aot",
-    "standard_library"
+    "systems",
+    "contracts",
+    "semantic_graph",
+    "static_typed"
   ],
   "entry": "test.spx",
   "codeEntry": "code.spx",
@@ -17,7 +19,7 @@
   ],
   "runCommand": [
     "semaprax",
-    "run",
+    "check",
     "{source}"
   ]
 }

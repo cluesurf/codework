@@ -11,6 +11,5 @@ verify greeting
     greeting() => "Hello, world!"
 
 fn main() -> Unit
-    ? "Writes the greeting line to stdout."
     ! [Console.print]
     Console.print(greeting())

@@ -7,5 +7,13 @@
   "codeEntry": "Code.purs",
   "testEntry": "Test.purs",
   "versionCommand": ["purs", "--version"],
-  "runCommand": ["spago", "run", "--"]
+  "buildCommand": [
+    "sh",
+    "-c",
+    "mkdir -p \"$2/project/src\" && if [ -d /opt/toolchains/purescript/template ]; then cp -R /opt/toolchains/purescript/template/. \"$2/project/\"; fi && cp \"$1/Code.purs\" \"$2/project/src/Code.purs\" && cp \"$1/Test.purs\" \"$2/project/src/Test.purs\" && cd \"$2/project\" && if [ -d \"$2/project/.spago\" ]; then purs compile \"src/**/*.purs\" \".spago/*/*/src/**/*.purs\" -o \"$2/project/output\"; else spago build; fi && printf 'import { main } from \"./output/Main/index.js\";\nmain();\n' > \"$2/project/run.mjs\"",
+    "sh",
+    "{benchmarkDirectory}",
+    "{buildDirectory}"
+  ],
+  "runCommand": ["node", "{buildDirectory}/project/run.mjs"]
 }

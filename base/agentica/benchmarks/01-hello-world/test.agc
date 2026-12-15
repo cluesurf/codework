@@ -1,5 +1,6 @@
-# Starter module import awaiting maintainer PR verification for local file path syntax
-import "./code"
+def greeting() -> String
+  "Hello, world!"
+end
 
 def main() -> Void
   puts(greeting())

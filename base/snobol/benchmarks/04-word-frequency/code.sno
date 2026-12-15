@@ -1,0 +1,78 @@
+* ASCII word frequency counter using SNOBOL4 patterns and TABLE()
+        DEFINE('ENTRY_LESS(A,B)')
+        DEFINE('MSORT(ARR,TMP,LO,HI)MID,L,R,D,IDX')
+        DEFINE('COUNT_WORDS(CONTENT)TBL,LETTERS,WORDPAT,W,TOTAL,ARR,TMP,U')
++                                                       :(WF_END)
+
+ENTRY_LESS
+        GT(A<2>, B<2>)                                  :S(RETURN)
+        LT(A<2>, B<2>)                                  :S(FRETURN)
+        LLT(A<1>, B<1>)                                 :S(RETURN)F(FRETURN)
+
+MSORT   GE(LO, HI)                                      :S(RETURN)
+        MID = (LO + HI) / 2
+        MSORT(ARR, TMP, LO, MID)
+        MSORT(ARR, TMP, MID + 1, HI)
+        L = LO
+        R = MID + 1
+        D = LO
+MS_BOTH GT(L, MID)                                      :S(MS_R)
+        GT(R, HI)                                       :S(MS_L)
+        ENTRY_LESS(ARR<L>, ARR<R>)                      :F(MS_TAKE_R)
+        TMP<D> = ARR<L>
+        L = L + 1
+        D = D + 1                                       :(MS_BOTH)
+MS_TAKE_R
+        TMP<D> = ARR<R>
+        R = R + 1
+        D = D + 1                                       :(MS_BOTH)
+MS_L    GT(L, MID)                                      :S(MS_COPY)
+        TMP<D> = ARR<L>
+        L = L + 1
+        D = D + 1                                       :(MS_L)
+MS_R    GT(R, HI)                                       :S(MS_COPY)
+        TMP<D> = ARR<R>
+        R = R + 1
+        D = D + 1                                       :(MS_R)
+MS_COPY IDX = LO
+MS_CPY  GT(IDX, HI)                                     :S(RETURN)
+        ARR<IDX> = TMP<IDX>
+        IDX = IDX + 1                                   :(MS_CPY)
+
+COUNT_WORDS
+        LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'
+        WORDPAT = BREAK(LETTERS) SPAN(LETTERS) . W | SPAN(LETTERS) . W
+        TBL = TABLE(1024)
+        TOTAL = 0
+        REST = CONTENT
+CW_SCAN REST WORDPAT = ''                               :F(CW_SORT)
+        W = REPLACE(W, &UCASE, &LCASE)
+        TBL<W> = TBL<W> + 1
+        TOTAL = TOTAL + 1                               :(CW_SCAN)
+CW_SORT ARR = CONVERT(TBL, 'ARRAY')                     :F(CW_EMPTY)
+        PROTOTYPE(ARR) BREAK(',') . U
+        U = +U
+        PAIRS = ARRAY('1:' U)
+        IDX = 1
+CW_PK   GT(IDX, U)                                      :S(CW_RUNSORT)
+        PAIR = ARRAY(2)
+        PAIR<1> = ARR<IDX, 1>
+        PAIR<2> = ARR<IDX, 2>
+        PAIRS<IDX> = PAIR
+        IDX = IDX + 1                                   :(CW_PK)
+CW_RUNSORT
+        TMP = ARRAY('1:' U)
+        GT(U, 1)                                        :F(CW_PACK)
+        MSORT(PAIRS, TMP, 1, U)
+CW_PACK RES = ARRAY(3)
+        RES<1> = PAIRS
+        RES<2> = TOTAL
+        RES<3> = U
+        COUNT_WORDS = RES                               :(RETURN)
+CW_EMPTY
+        RES = ARRAY(3)
+        RES<1> = ''
+        RES<2> = 0
+        RES<3> = 0
+        COUNT_WORDS = RES                               :(RETURN)
+WF_END

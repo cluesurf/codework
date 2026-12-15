@@ -1,18 +1,22 @@
 {
   "slug": "axis",
   "name": "Axis",
+  "family": "emerging-2026",
   "category": "standard",
+  "domainPack": "pack-infra-config",
+  "probeAllowNonZero": true,
   "tags": [
-    "single_threaded",
-    "interpreted",
-    "standard_library"
+    "backend_dsl",
+    "declarative",
+    "api",
+    "static_typed"
   ],
   "entry": "test.axis",
   "codeEntry": "code.axis",
   "testEntry": "test.axis",
   "versionCommand": [
     "axis",
-    "--version"
+    "--help"
   ],
   "runCommand": [
     "axis",

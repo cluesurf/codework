@@ -1,26 +1,29 @@
 {
   "slug": "mog",
   "name": "Mog",
+  "family": "emerging-2026",
   "category": "standard",
+  "probeAllowNonZero": true,
   "tags": [
-    "single_threaded",
-    "garbage_collected",
+    "static_typed",
+    "capabilities",
     "aot",
+    "qbe",
     "standard_library"
   ],
   "entry": "test.mog",
   "codeEntry": "code.mog",
   "testEntry": "test.mog",
   "versionCommand": [
-    "mog",
-    "--version"
+    "mogc",
+    "--help"
   ],
   "buildCommand": [
-    "mog",
-    "build",
+    "mogc",
     "{source}",
     "-o",
-    "{artifact}"
+    "{artifact}",
+    "-O2"
   ],
   "runCommand": [
     "{artifact}"

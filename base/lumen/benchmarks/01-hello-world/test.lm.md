@@ -5,7 +5,7 @@ cell greeting() -> String
   return "Hello, world!"
 end
 
-cell main() -> Unit
+cell main()
   print(greeting())
 end
 ```

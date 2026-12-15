@@ -1,6 +1,7 @@
 {
   "slug": "raven",
   "name": "Raven",
+  "family": "emerging-2026",
   "category": "standard",
   "tags": [
     "multithreaded",
@@ -8,21 +9,17 @@
     "jit",
     "standard_library"
   ],
-  "entry": "test.rav",
-  "codeEntry": "code.rav",
-  "testEntry": "test.rav",
+  "entry": "test.rvn",
+  "codeEntry": "code.rvn",
+  "testEntry": "test.rvn",
   "versionCommand": [
     "rvn",
     "--version"
   ],
-  "buildCommand": [
-    "rvnc",
-    "{source}",
-    "-o",
-    "{artifact}"
-  ],
   "runCommand": [
-    "dotnet",
-    "{artifact}"
-  ]
+    "rvn",
+    "run",
+    "{source}"
+  ],
+  "probeAllowNonZero": true
 }

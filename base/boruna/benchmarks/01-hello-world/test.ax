@@ -1,9 +1,7 @@
-// Starter stub awaiting maintainer PR verification for Boruna console output effect syntax
-fn greeting() -> String {
-    "Hello, world!"
+fn pure_add(a: Int, b: Int) -> Int {
+    a + b
 }
 
 fn main() -> Int {
-    let _msg: String = greeting()
-    0
+    pure_add(40, 2)
 }

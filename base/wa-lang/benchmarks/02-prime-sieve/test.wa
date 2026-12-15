@@ -1,0 +1,42 @@
+import "os"
+import "strconv"
+
+func sievePrimes(limit: i64) => (i64, i64, i64) {
+	if limit < 2 {
+		return 0, 0, 0
+	}
+	flags := make([]u8, limit+1)
+	for i: i64 = 2; i <= limit; i++ {
+		flags[i] = 1
+	}
+	for factor: i64 = 2; factor*factor <= limit; factor++ {
+		if flags[factor] != 0 {
+			for multiple := factor * factor; multiple <= limit; multiple += factor {
+				flags[multiple] = 0
+			}
+		}
+	}
+	count: i64 = 0
+	lastPrime: i64 = 0
+	totalSum: i64 = 0
+	for number: i64 = 2; number <= limit; number++ {
+		if flags[number] != 0 {
+			count++
+			lastPrime = number
+			totalSum += number
+		}
+	}
+	return count, lastPrime, totalSum
+}
+
+func main {
+	limit: i64 = 1000000
+	if len(os.Args) > 1 {
+		parsed, err := strconv.Atoi(os.Args[1])
+		if err == nil {
+			limit = i64(parsed)
+		}
+	}
+	count, lastPrime, totalSum := sievePrimes(limit)
+	println(count, lastPrime, totalSum)
+}

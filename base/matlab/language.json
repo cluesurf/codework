@@ -6,11 +6,11 @@
   "entry": "test.m",
   "codeEntry": "code.m",
   "testEntry": "test.m",
-  "versionCommand": ["matlab", "-batch", "disp(version)"],
+  "versionCommand": ["octave-cli", "--version"],
   "runCommand": [
     "sh",
     "-c",
-    "dir=\"$1\"; shift; args=\"\"; for a in \"$@\"; do esc=$(printf '%s' \"$a\" | sed \"s/'/''/g\"); args=\"${args}'${esc}',\"; done; args=\"${args%,}\"; exec matlab -batch \"addpath('${dir}'); test(${args})\"",
+    "dir=\"$1\"; shift; args=\"\"; for a in \"$@\"; do esc=$(printf '%s' \"$a\" | sed \"s/'/''/g\"); args=\"${args}'${esc}',\"; done; args=\"${args%,}\"; exec octave-cli --quiet --no-gui --eval \"addpath('${dir}'); test(${args})\"",
     "sh",
     "{benchmarkDirectory}"
   ]

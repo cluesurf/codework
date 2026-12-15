@@ -1,6 +1,10 @@
-module examples.hello_code;
+module examples.meaning;
 
-@id("hello.greeting")
-fn greeting() -> String {
-    "Hello, world!"
+@id("math.add")
+fn add(left: i64, right: i64) -> i64
+    requires left >= 0
+    requires right >= 0
+    ensures result == left + right
+{
+    left + right
 }

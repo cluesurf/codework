@@ -1,6 +1,7 @@
 {
   "slug": "wing",
   "name": "Wing",
+  "family": "emerging-2026",
   "category": "standard",
   "tags": [
     "distributed",
@@ -17,14 +18,12 @@
     "wing",
     "--version"
   ],
-  "buildCommand": [
-    "wing",
-    "compile",
-    "{source}"
-  ],
   "runCommand": [
-    "wing",
-    "test",
-    "{source}"
+    "sh",
+    "-c",
+    "mkdir -p \"$2/work\" && cp \"$1\"/*.w \"$2/work/\" && cd \"$2/work\" && wing test test.w",
+    "sh",
+    "{benchmarkDirectory}",
+    "{buildDirectory}"
   ]
 }

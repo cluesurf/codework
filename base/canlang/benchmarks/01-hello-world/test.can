@@ -1,11 +1,9 @@
-# Starter Canlang page awaiting maintainer PR verification
 app Hello
 Given
- Message { body:text="Hello, world!" }
- policy Message read=members
+ Todo { title:text trim, done:bool=false }
+ policy Todo read=members
 When
- scenario greet() by=members
-  do return "Hello, world!"
+ crud Todo by=members fields=title,done
 Then
  page / title="Hello, world!"
-  text "Hello, world!"
+  list Todo

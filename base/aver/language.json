@@ -1,11 +1,13 @@
 {
   "slug": "aver",
   "name": "Aver",
+  "family": "emerging-2026",
   "category": "standard",
   "tags": [
-    "single_threaded",
-    "garbage_collected",
-    "interpreted",
+    "static_typed",
+    "effects",
+    "contracts",
+    "bytecode_vm",
     "standard_library"
   ],
   "entry": "test.av",
@@ -16,8 +18,10 @@
     "--version"
   ],
   "runCommand": [
-    "aver",
-    "run",
+    "sh",
+    "-c",
+    "src=\"$1\"; shift; if [ \"$#\" -gt 0 ]; then exec aver run \"$src\" -- \"$@\"; else exec aver run \"$src\"; fi",
+    "sh",
     "{source}"
   ]
 }

@@ -1,0 +1,87 @@
+# Dense N x N matrix multiplication in dc
+# Arrays A, B, C; registers n, T (n*n), r, p, c, i, t (trace), s (sum)
+
+# Print signed fixed-6 decimal for value on top of stack: macro P
+[
+  sv
+  0 sH
+  lv 0 >N
+  lv 1000000 * 0.5 + 0k 1 / sS 12k
+  lH 1 =Q
+  lS 1000000 / 0k 1 / sG
+  lS 1000000 % sF
+  lG n [.] n
+  100000 sd
+  lDx
+  lF n
+]sP
+[0 lv - sv 1 sH]sN
+[lS 0 <M]sQ
+[[-] n]sM
+[ld 1 <E]sD
+[lF ld >Y ld 10 / 0k 1 / sd 12k lDx]sE
+[[0] n]sY
+
+# Read T elements into array A: macro R
+[? li :A li 1 + si li lT >R]sR
+# Read T elements into array B: macro U
+[? li :B li 1 + si li lT >U]sU
+
+# Inner col loop: macro J (c from 0 to n-1)
+[
+  lr ln * lc + sI
+  lI ;C lf lp ln * lc + ;B * + lI :C
+  lc 1 + sc
+  lc ln >J
+]sJ
+
+# Middle pivot loop: macro K (p from 0 to n-1)
+[
+  lr ln * lp + ;A sf
+  0 sc
+  lJx
+  lp 1 + sp
+  lp ln >K
+]sK
+
+# Outer row loop: macro O (r from 0 to n-1)
+[
+  0 sp
+  lKx
+  lr 1 + sr
+  lr ln >O
+]sO
+
+# Trace loop: macro W
+[
+  lt lr ln * lr + ;C + st
+  lr 1 + sr
+  lr ln >W
+]sW
+
+# Sum loop: macro V
+[
+  ls li ;C + ss
+  li 1 + si
+  li lT >V
+]sV
+
+# Main multiplication macro X (expects n on stack)
+[
+  12k
+  sn
+  ln ln * sT
+  0 si lRx
+  0 si lUx
+  0 sr lOx
+  0 st 0 sr lWx
+  0 ss 0 si lVx
+  0k ln 2 / sm 12k
+  [size ] n ln n 10 a n
+  [trace ] n lt lPx 10 a n
+  [sum ] n ls lPx 10 a n
+  [corners ] n
+  0 ;C lPx [ ] n
+  lm ln * lm + ;C lPx [ ] n
+  lT 1 - ;C lPx 10 a n
+]sX

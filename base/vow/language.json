@@ -1,22 +1,25 @@
 {
   "slug": "vow",
   "name": "Vow",
+  "family": "emerging-2026",
   "category": "standard",
+  "probeAllowNonZero": true,
   "tags": [
-    "single_threaded",
-    "ownership",
-    "aot",
-    "standard_library"
+    "systems",
+    "contracts",
+    "effects",
+    "self_hosted",
+    "aot"
   ],
   "entry": "test.vow",
   "codeEntry": "code.vow",
   "testEntry": "test.vow",
   "versionCommand": [
-    "vowc",
+    "vow",
     "--version"
   ],
   "buildCommand": [
-    "vowc",
+    "vow",
     "build",
     "--no-verify",
     "{source}",

@@ -8,6 +8,13 @@
   "testEntry": "Test.idr",
   "artifactFile": "exec/program",
   "versionCommand": ["idris2", "--version"],
-  "buildCommand": ["idris2", "--build-dir", "{buildDirectory}", "-o", "program", "{source}"],
+  "buildCommand": [
+    "sh",
+    "-c",
+    "mkdir -p \"$2/src\" \"$2/exec\" && cp -R \"$1/.\" \"$2/src/\" && cd \"$2/src\" && idris2 --build-dir \"$2\" --output-dir \"$2/exec\" --source-dir \"$2/src\" -o program \"$2/src/Test.idr\"",
+    "sh",
+    "{benchmarkDirectory}",
+    "{buildDirectory}"
+  ],
   "runCommand": ["{artifact}"]
 }

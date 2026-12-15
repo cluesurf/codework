@@ -2,10 +2,11 @@
   "slug": "csv",
   "name": "CSV",
   "category": "standard",
+  "domainPack": "pack-data-schema",
   "tags": ["data_serialization", "tabular", "standard_library"],
   "entry": "test.csv",
   "codeEntry": "code.csv",
   "testEntry": "test.csv",
   "versionCommand": ["qsv", "--version"],
-  "runCommand": ["qsv", "count", "{code}", "{source}"]
+  "runCommand": ["sh", "-c", "qsv count \"$1\" >/dev/null && qsv count \"$2\"", "sh", "{code}", "{source}"]
 }

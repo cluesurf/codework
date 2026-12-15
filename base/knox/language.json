@@ -1,12 +1,14 @@
 {
   "slug": "knox",
   "name": "Knox",
+  "family": "emerging-2026",
   "category": "standard",
+  "probeAllowNonZero": true,
   "tags": [
-    "webassembly",
+    "static_typed",
+    "wasm",
     "wasi",
-    "wasmtime",
-    "static"
+    "standard_library"
   ],
   "entry": "test.kx",
   "codeEntry": "code.kx",
@@ -14,13 +16,6 @@
   "versionCommand": [
     "knox",
     "--help"
-  ],
-  "buildCommand": [
-    "knox",
-    "build",
-    "--target",
-    "wasm-wasi",
-    "{source}"
   ],
   "runCommand": [
     "knox",

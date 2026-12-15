@@ -1,28 +1,35 @@
 {
   "slug": "rux",
   "name": "Rux",
+  "family": "emerging-2026",
   "category": "standard",
+  "domainPack": "pack-formal",
   "tags": [
-    "single_threaded",
-    "manual_memory",
+    "systems",
+    "ownership",
+    "static_typed",
     "aot",
-    "standard_library"
+    "native"
   ],
-  "entry": "test.rux",
-  "codeEntry": "code.rux",
-  "testEntry": "test.rux",
+  "entry": "Src/Main.rux",
+  "codeEntry": "Src/Main.rux",
+  "testEntry": "Src/Main.rux",
+  "extraFiles": [
+    "Rux.toml"
+  ],
   "versionCommand": [
     "rux",
-    "--version"
+    "version"
   ],
   "buildCommand": [
-    "rux",
-    "build",
-    "{source}",
-    "-o",
-    "{artifact}"
+    "sh",
+    "-c",
+    "mkdir -p \"$2/project\" && cp -R \"$1/.\" \"$2/project/\" && cd \"$2/project\" && rux build",
+    "sh",
+    "{benchmarkDirectory}",
+    "{buildDirectory}"
   ],
   "runCommand": [
-    "{artifact}"
+    "{buildDirectory}/project/Bin/Hello"
   ]
 }

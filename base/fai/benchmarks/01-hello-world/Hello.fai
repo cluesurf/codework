@@ -1,0 +1,4 @@
+module Hello
+
+public main : Runtime -> Unit / { Console }
+let main runtime = runtime.console.writeLine "Hello, world!"

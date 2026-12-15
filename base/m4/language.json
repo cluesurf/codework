@@ -17,7 +17,11 @@
     "--version"
   ],
   "runCommand": [
-    "m4",
+    "sh",
+    "-c",
+    "code=\"$1\"; src=\"$2\"; shift 2; exec m4 -L 0 -DARG1=\"${1:-}\" -DARG2=\"${2:-}\" \"$code\" \"$src\"",
+    "sh",
+    "{code}",
     "{source}"
   ]
 }

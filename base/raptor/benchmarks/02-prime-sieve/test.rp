@@ -1,0 +1,32 @@
+my $limit = @ARGV.elems() > 0 ?? +$ARGV[0] !! 100000;
+if $limit < 2 {
+    say "0 0 0";
+    exit(0);
+}
+my @flags = [1] xx ($limit + 1);
+$flags[0] = 0;
+$flags[1] = 0;
+my $p = 2;
+while $p * $p <= $limit {
+    if $flags[$p] {
+        my $m = $p * $p;
+        while $m <= $limit {
+            $flags[$m] = 0;
+            $m = $m + $p;
+        }
+    }
+    $p++;
+}
+my $count = 0;
+my $last_prime = 0;
+my $total = 0;
+my $n = 2;
+while $n <= $limit {
+    if $flags[$n] {
+        $count++;
+        $last_prime = $n;
+        $total = $total + $n;
+    }
+    $n++;
+}
+say "$count $last_prime $total";

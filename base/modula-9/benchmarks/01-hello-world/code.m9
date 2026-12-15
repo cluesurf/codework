@@ -1,9 +1,10 @@
-(* Starter stub awaiting maintainer PR verification for Modula-9 definition/implementation layout *)
 MODULE HelloCode ;
 
-PROCEDURE Greeting () : TEXT =
+IMPORT Io ;
+
+PROCEDURE Greet () =
 BEGIN
-  RETURN "Hello, world!"
-END Greeting ;
+  Io.WriteLine ('Hello, world!') ;
+END Greet ;
 
 END HelloCode.

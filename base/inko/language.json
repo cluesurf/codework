@@ -7,6 +7,14 @@
   "codeEntry": "code.inko",
   "testEntry": "test.inko",
   "versionCommand": ["inko", "--version"],
-  "buildCommand": ["inko", "build", "--release", "--include", "{benchmarkDirectory}", "-o", "{artifact}", "{source}"],
+  "buildCommand": [
+    "sh",
+    "-c",
+    "mkdir -p \"$2/project\" && cp -R \"$1/.\" \"$2/project/\" && cd \"$2/project\" && inko build --release --include \"$2/project\" -o \"$3\" \"$2/project/test.inko\"",
+    "sh",
+    "{benchmarkDirectory}",
+    "{buildDirectory}",
+    "{artifact}"
+  ],
   "runCommand": ["{artifact}"]
 }

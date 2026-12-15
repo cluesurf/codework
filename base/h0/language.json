@@ -1,12 +1,14 @@
 {
   "slug": "h0",
   "name": "H0",
+  "family": "emerging-2026",
   "category": "standard",
+  "probeAllowNonZero": true,
   "tags": [
-    "single_threaded",
-    "manual_memory",
+    "systems",
     "aot",
-    "standard_library"
+    "native",
+    "self_hosted"
   ],
   "entry": "test.h0",
   "codeEntry": "code.h0",
@@ -15,9 +17,14 @@
     "h0",
     "--help"
   ],
-  "runCommand": [
+  "buildCommand": [
     "h0",
-    "run",
-    "{source}"
+    "build",
+    "{source}",
+    "-o",
+    "{artifact}"
+  ],
+  "runCommand": [
+    "{artifact}"
   ]
 }

@@ -1,0 +1,10 @@
+% 0/1 Knapsack optimization in Datalog / Answer Set Programming (clingo)
+{ take(I) } :- item(I, _, _).
+
+% Total weight must not exceed capacity
+:- capacity(Cap), #sum { W, I : take(I), item(I, W, _) } > Cap.
+
+% Maximize total value
+#maximize { V, I : take(I), item(I, _, V) }.
+
+#show take/1.

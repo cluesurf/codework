@@ -17,5 +17,5 @@
     "{code}",
     "{source}"
   ],
-  "runCommand": ["sh", "-c", "cd \"$1\" && tree-sitter test", "sh", "{buildDirectory}"]
+  "runCommand": ["sh", "-c", "mkdir -p \"$1/lib\" && cd \"$1\" && TREE_SITTER_LIBDIR=\"$1/lib\" tree-sitter test", "sh", "{buildDirectory}"]
 }

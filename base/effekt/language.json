@@ -1,14 +1,13 @@
 {
   "slug": "effekt",
   "name": "Effekt",
+  "family": "emerging-2026",
   "category": "standard",
   "tags": [
     "functional",
-    "effects",
-    "capabilities",
-    "garbage_collected",
-    "llvm",
-    "javascript",
+    "algebraic_effects",
+    "static_typed",
+    "transpiled",
     "standard_library"
   ],
   "entry": "test.effekt",
@@ -19,7 +18,11 @@
     "--version"
   ],
   "runCommand": [
-    "effekt",
-    "{source}"
+    "sh",
+    "-c",
+    "src=\"$1\"; out=\"$2/out\"; shift 2; mkdir -p \"$out\" && exec effekt --out \"$out\" \"$src\" \"$@\"",
+    "sh",
+    "{source}",
+    "{buildDirectory}"
   ]
 }

@@ -1,0 +1,44 @@
+main(args) {
+    let limit = 1000000
+    if len(args) > 0 {
+        limit = args[0] as Int
+    }
+    if limit < 2 {
+        echo("0 0 0")
+    } else {
+        let flags = [Int]
+        for i in 0..=limit {
+            flags += [1]
+        }
+        flags[0] = 0
+        flags[1] = 0
+        let factor = 2
+        loop {
+            if factor * factor > limit {
+                break
+            }
+            if flags[factor] == 1 {
+                let multiple = factor * factor
+                loop {
+                    if multiple > limit {
+                        break
+                    }
+                    flags[multiple] = 0
+                    multiple += factor
+                }
+            }
+            factor += 1
+        }
+        let count = 0
+        let last_prime = 0
+        let total_sum = 0
+        for number in 2..=limit {
+            if flags[number] == 1 {
+                count += 1
+                last_prime = number
+                total_sum += number
+            }
+        }
+        echo("{count} {last_prime} {total_sum}")
+    }
+}

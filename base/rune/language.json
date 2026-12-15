@@ -1,25 +1,27 @@
 {
   "slug": "rune",
   "name": "Rune",
+  "family": "emerging-2026",
   "category": "standard",
+  "probeAllowNonZero": true,
   "tags": [
-    "cli",
-    "aot",
-    "native",
+    "systems",
+    "static_typed",
     "llvm",
-    "zig"
+    "aot"
   ],
-  "entry": "test.rn",
-  "codeEntry": "code.rn",
-  "testEntry": "test.rn",
+  "entry": "main.rn",
+  "codeEntry": "main.rn",
+  "testEntry": "main.rn",
   "versionCommand": [
-    "rune",
-    "--help"
+    "rune"
   ],
   "buildCommand": [
     "rune",
     "build",
-    "{source}"
+    "{source}",
+    "-o",
+    "{artifact}"
   ],
   "runCommand": [
     "{artifact}"

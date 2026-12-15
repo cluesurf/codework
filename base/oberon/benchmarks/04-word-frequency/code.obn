@@ -1,0 +1,206 @@
+MODULE code;
+
+CONST
+  TableCap = 131072;
+  MaxEntries = 65536;
+  MaxWordLen* = 128;
+
+TYPE
+  WordText* = ARRAY MaxWordLen + 1 OF CHAR;
+  WordEntry* = RECORD
+    word*: WordText;
+    length*: INTEGER;
+    count*: INTEGER
+  END;
+
+VAR
+  slots: ARRAY TableCap OF INTEGER;
+  entries: ARRAY MaxEntries OF WordEntry;
+  order: ARRAY MaxEntries OF INTEGER;
+  scratch: ARRAY MaxEntries OF INTEGER;
+
+PROCEDURE HashWord (VAR w: WordText; len: INTEGER): INTEGER;
+VAR
+  h, i: INTEGER;
+BEGIN
+  h := 5381;
+  FOR i := 0 TO len - 1 DO
+    h := (h * 33 + ORD(w[i])) MOD 2147483647
+  END;
+  RETURN h MOD TableCap
+END HashWord;
+
+PROCEDURE WordsEqual (VAR a: WordText; lenA: INTEGER; VAR b: WordText; lenB: INTEGER): BOOLEAN;
+VAR
+  i: INTEGER;
+  eq: BOOLEAN;
+BEGIN
+  IF lenA # lenB THEN
+    eq := FALSE
+  ELSE
+    eq := TRUE;
+    i := 0;
+    WHILE eq & (i < lenA) DO
+      IF a[i] # b[i] THEN eq := FALSE END;
+      INC(i)
+    END
+  END;
+  RETURN eq
+END WordsEqual;
+
+PROCEDURE EntryLess (a, b: INTEGER): BOOLEAN;
+VAR
+  minLen, i, cmp: INTEGER;
+  less: BOOLEAN;
+BEGIN
+  IF entries[a].count # entries[b].count THEN
+    less := entries[a].count > entries[b].count
+  ELSE
+    IF entries[a].length < entries[b].length THEN
+      minLen := entries[a].length
+    ELSE
+      minLen := entries[b].length
+    END;
+    cmp := 0;
+    i := 0;
+    WHILE (cmp = 0) & (i < minLen) DO
+      IF entries[a].word[i] < entries[b].word[i] THEN cmp := -1
+      ELSIF entries[a].word[i] > entries[b].word[i] THEN cmp := 1
+      END;
+      INC(i)
+    END;
+    IF cmp # 0 THEN
+      less := cmp < 0
+    ELSE
+      less := entries[a].length < entries[b].length
+    END
+  END;
+  RETURN less
+END EntryLess;
+
+PROCEDURE MergeSort (lo, hi: INTEGER);
+VAR
+  mid, left, right, dst, i: INTEGER;
+BEGIN
+  IF lo < hi THEN
+    mid := (lo + hi) DIV 2;
+    MergeSort(lo, mid);
+    MergeSort(mid + 1, hi);
+    left := lo;
+    right := mid + 1;
+    dst := lo;
+    WHILE (left <= mid) & (right <= hi) DO
+      IF EntryLess(order[left], order[right]) THEN
+        scratch[dst] := order[left];
+        INC(left)
+      ELSE
+        scratch[dst] := order[right];
+        INC(right)
+      END;
+      INC(dst)
+    END;
+    WHILE left <= mid DO
+      scratch[dst] := order[left];
+      INC(left);
+      INC(dst)
+    END;
+    WHILE right <= hi DO
+      scratch[dst] := order[right];
+      INC(right);
+      INC(dst)
+    END;
+    FOR i := lo TO hi DO
+      order[i] := scratch[i]
+    END
+  END
+END MergeSort;
+
+PROCEDURE CountWords* (
+  VAR content: ARRAY OF CHAR;
+  contentLen: INTEGER;
+  topN: INTEGER;
+  VAR totalWords: INTEGER;
+  VAR uniqueWords: INTEGER;
+  VAR outWords: ARRAY OF WordEntry;
+  VAR outCount: INTEGER
+);
+VAR
+  current: WordText;
+  wordLen, i, idx, slot, ch, limit: INTEGER;
+  placed: BOOLEAN;
+
+  PROCEDURE RecordCurrent;
+  BEGIN
+    INC(totalWords);
+    current[wordLen] := 0X;
+    idx := HashWord(current, wordLen);
+    placed := FALSE;
+    WHILE ~placed DO
+      slot := slots[idx];
+      IF slot = -1 THEN
+        entries[uniqueWords].word := current;
+        entries[uniqueWords].length := wordLen;
+        entries[uniqueWords].count := 1;
+        slots[idx] := uniqueWords;
+        INC(uniqueWords);
+        placed := TRUE
+      ELSIF WordsEqual(entries[slot].word, entries[slot].length, current, wordLen) THEN
+        INC(entries[slot].count);
+        placed := TRUE
+      ELSE
+        INC(idx);
+        IF idx >= TableCap THEN idx := 0 END
+      END
+    END
+  END RecordCurrent;
+
+BEGIN
+  totalWords := 0;
+  uniqueWords := 0;
+  outCount := 0;
+  IF contentLen <= 0 THEN RETURN END;
+
+  FOR i := 0 TO TableCap - 1 DO
+    slots[i] := -1
+  END;
+
+  wordLen := 0;
+  FOR i := 0 TO contentLen - 1 DO
+    ch := ORD(content[i]);
+    IF (ch >= 65) & (ch <= 90) THEN
+      IF wordLen < MaxWordLen THEN
+        current[wordLen] := CHR(ch + 32);
+        INC(wordLen)
+      END
+    ELSIF (ch >= 97) & (ch <= 122) THEN
+      IF wordLen < MaxWordLen THEN
+        current[wordLen] := CHR(ch);
+        INC(wordLen)
+      END
+    ELSIF wordLen > 0 THEN
+      RecordCurrent;
+      wordLen := 0
+    END
+  END;
+  IF wordLen > 0 THEN
+    RecordCurrent
+  END;
+
+  IF uniqueWords > 0 THEN
+    FOR i := 0 TO uniqueWords - 1 DO
+      order[i] := i
+    END;
+    IF uniqueWords > 1 THEN
+      MergeSort(0, uniqueWords - 1)
+    END;
+    limit := topN;
+    IF uniqueWords < limit THEN limit := uniqueWords END;
+    IF LEN(outWords) < limit THEN limit := LEN(outWords) END;
+    FOR i := 0 TO limit - 1 DO
+      outWords[i] := entries[order[i]]
+    END;
+    outCount := limit
+  END
+END CountWords;
+
+END code.

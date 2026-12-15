@@ -1,28 +1,31 @@
 {
   "slug": "truss",
   "name": "Truss",
+  "family": "emerging-2026",
   "category": "standard",
   "tags": [
-    "single_threaded",
-    "ownership",
-    "aot",
-    "standard_library"
+    "systems",
+    "contracts",
+    "effects",
+    "self_hosted",
+    "aot"
   ],
-  "entry": "test.truss",
-  "codeEntry": "code.truss",
-  "testEntry": "test.truss",
+  "entry": "main.truss",
+  "codeEntry": "main.truss",
+  "testEntry": "main.truss",
+  "extraFiles": [
+    "package.truss"
+  ],
   "versionCommand": [
     "truss",
     "--version"
   ],
-  "buildCommand": [
-    "truss",
-    "build",
-    "{benchmarkDirectory}",
-    "-o",
-    "{artifact}"
-  ],
   "runCommand": [
-    "{artifact}"
+    "sh",
+    "-c",
+    "mkdir -p \"$2/project\" && cp -R \"$1/.\" \"$2/project/\" && truss run \"$2/project\"",
+    "sh",
+    "{benchmarkDirectory}",
+    "{buildDirectory}"
   ]
 }

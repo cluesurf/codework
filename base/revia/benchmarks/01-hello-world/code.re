@@ -1,13 +1,12 @@
-re 0.1 canonical
+re 0.1 compact
 unit @hello
-cap %uaaaaaaa: uid("aaaaaaaaaaaaaaaaaaaaaaaaaa"): @stdout = process.stdout@0.1.0
-fn %uaaaaaab: uid("aaaaaabaaaaaaaaaaaaaaaaaaa"): @main -> process.status {
-  literal %uaaaaaae: uid("aaaaaaeaaaaaaaaaaaaaaaaaaa"): text.utf8 = "Hello, World!\n"
-  literal %uaaaaaaj: uid("aaaaaajaaaaaaaaaaaaaaaaaaa"): int = 0
-  literal %uaaaaaam: uid("aaaaaamaaaaaaaaaaaaaaaaaaa"): int = 1
-  let %uaaaaaac: uid("aaaaaacaaaaaaaaaaaaaaaaaaa"): %printed = call %uaaaaaad: uid("aaaaaadaaaaaaaaaaaaaaaaaaa"): @stdout.write(data: %uaaaaaae)
-  return %uaaaaaaf: uid("aaaaaafaaaaaaaaaaaaaaaaaaa"): match %uaaaaaag: uid("aaaaaagaaaaaaaaaaaaaaaaaaa"): %uaaaaaac {
-    branch %uaaaaaak: uid("aaaaaakaaaaaaaaaaaaaaaaaaa"): err => call %uaaaaaal: uid("aaaaaalaaaaaaaaaaaaaaaaaaa"): process.exit@0.1.0(code: %uaaaaaam)
-    branch %uaaaaaah: uid("aaaaaahaaaaaaaaaaaaaaaaaaa"): ok => call %uaaaaaai: uid("aaaaaaiaaaaaaaaaaaaaaaaaaa"): process.exit@0.1.0(code: %uaaaaaaj)
+
+cap @stdout: process.stdout@0.1.0
+
+fn @main() -> process.status {
+  %printed = @stdout.write("Hello, world!\n")
+  return match %printed {
+    ok(_) => process.exit(0)
+    err(_) => process.exit(1)
   }
 }

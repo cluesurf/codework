@@ -1,12 +1,14 @@
 {
   "slug": "ilo",
   "name": "ilo",
+  "family": "emerging-2026",
   "category": "standard",
   "tags": [
-    "single_threaded",
-    "garbage_collected",
+    "static_typed",
+    "cranelift",
+    "jit",
     "aot",
-    "standard_library"
+    "token_minimal"
   ],
   "entry": "test.ilo",
   "codeEntry": "code.ilo",
@@ -15,14 +17,11 @@
     "ilo",
     "--version"
   ],
-  "buildCommand": [
-    "ilo",
-    "build",
-    "{source}",
-    "-o",
-    "{artifact}"
-  ],
   "runCommand": [
-    "{artifact}"
+    "ilo",
+    "run",
+    "-t",
+    "-n",
+    "{source}"
   ]
 }

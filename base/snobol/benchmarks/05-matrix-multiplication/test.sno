@@ -1,0 +1,57 @@
+* Harness for SNOBOL4 matrix multiplication
+-INCLUDE 'code.sno'
+        INPATH = ''
+        ITERS = 1
+        I = HOST(3)
+ARGLP   ARG = HOST(2, I)                                :F(READF)
+        IDENT(ARG, '--iterations')                      :F(POSARG)
+        ITERS = +HOST(2, I + 1)                         :F(NEXTA)
+        I = I + 2                                       :(ARGLP)
+POSARG  IDENT(INPATH, '')                               :F(NEXTA)
+        INPATH = ARG
+NEXTA   I = I + 1                                       :(ARGLP)
+
+READF   WS = ' ' CHAR(9) CHAR(10) CHAR(13)
+        TEXT = ''
+        INPUT(.INFILE, 22, , INPATH)                    :F(END)
+RDL     LINE = INFILE                                   :F(RDEND)
+        TEXT = TEXT ' ' LINE                            :(RDL)
+RDEND   ENDFILE(22)
+
+        TOKP = (SPAN(WS) | '') BREAK(WS) . TOK
+        TEXT = TEXT ' '
+        TEXT TOKP = ''                                  :F(END)
+        N = +TOK
+        A = ARRAY('1:' N ',1:' N, 0.0)
+        B = ARRAY('1:' N ',1:' N, 0.0)
+
+        I = 1
+RDA_I   GT(I, N)                                        :S(RDB_START)
+        J = 1
+RDA_J   GT(J, N)                                        :S(RDA_NI)
+        TEXT TOKP = ''
+        A<I, J> = +TOK + 0.0
+        J = J + 1                                       :(RDA_J)
+RDA_NI  I = I + 1                                       :(RDA_I)
+
+RDB_START
+        I = 1
+RDB_I   GT(I, N)                                        :S(RUN)
+        J = 1
+RDB_J   GT(J, N)                                        :S(RDB_NI)
+        TEXT TOKP = ''
+        B<I, J> = +TOK + 0.0
+        J = J + 1                                       :(RDB_J)
+RDB_NI  I = I + 1                                       :(RDB_I)
+
+RUN     ITERS = LT(ITERS, 1) 1
+        K = 0
+LOOP    K = LT(K, ITERS) K + 1                          :F(EMIT)
+        RES = MULTIPLY_MATRICES(N, A, B)                :(LOOP)
+
+EMIT    OUTPUT = 'size ' RES<1>
+        OUTPUT = 'trace ' FORMAT_FIXED6(RES<2>)
+        OUTPUT = 'sum ' FORMAT_FIXED6(RES<3>)
+        OUTPUT = 'corners ' FORMAT_FIXED6(RES<4>) ' '
++                FORMAT_FIXED6(RES<5>) ' ' FORMAT_FIXED6(RES<6>)
+END

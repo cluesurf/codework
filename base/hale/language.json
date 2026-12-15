@@ -1,10 +1,14 @@
 {
   "slug": "hale",
   "name": "Hale",
+  "family": "emerging-2026",
   "category": "standard",
+  "probeAllowNonZero": true,
   "tags": [
-    "multithreaded",
-    "aot",
+    "concurrent",
+    "actor",
+    "ownership",
+    "static_typed",
     "standard_library"
   ],
   "entry": "test.hl",
@@ -12,16 +16,11 @@
   "testEntry": "test.hl",
   "versionCommand": [
     "hale",
-    "--version"
-  ],
-  "buildCommand": [
-    "hale",
-    "build",
-    "{source}",
-    "-o",
-    "{artifact}"
+    "--help"
   ],
   "runCommand": [
-    "{artifact}"
+    "hale",
+    "run",
+    "{source}"
   ]
 }

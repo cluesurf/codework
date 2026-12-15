@@ -1,0 +1,54 @@
+# Sieve of Eratosthenes in dc
+# Register L: limit, p: factor, m: multiple, c: count, l: last prime, s: sum
+# Array F: 1 if composite (0 by default in dc)
+
+# Mark multiples of p starting at m = p*p: macro M
+[1 lm:F lm lp + sm lm lL !<M]sM
+
+# Outer sieve loop: macro O (while p*p <= L)
+[
+  lp ;F 0 !=S
+  lp lp * sm
+  lm lL !<M
+  :S
+  lp 1 + sp
+  lp lp * lL !<O
+]sO
+
+# Skip helper for outer loop
+[lp 1 + sp lp lp * lL !<O]sK
+[
+  lp ;F 0 =A
+  lp 1 + sp
+  lp lp * lL !<O
+]sO
+[
+  lp lp * sm
+  lMx
+]sA
+
+# Count loop: macro C (p from 2 to L)
+[
+  lp ;F 0 =B
+  lp 1 + sp
+  lp lL !<C
+]sC
+[
+  lc 1 + sc
+  lp sl
+  ls lp + ss
+]sB
+
+# Entry point macro G (takes limit on top of stack)
+[
+  sL
+  0 sc 0 sl 0 ss
+  lL 2 >Z
+  2 sp
+  lp lp * lL !<O
+  2 sp
+  lp lL !<C
+  lc n [ ] n ll n [ ] n ls n 10 a n
+]sG
+
+[0 n [ ] n 0 n [ ] n 0 n 10 a n q]sZ

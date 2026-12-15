@@ -1,0 +1,32 @@
+sys = pyimport "sys"
+limit = if len(sys.argv) > 1:
+    do: int(sys.argv[1])
+    do: 100000
+if! limit < 2:
+    do!:
+        print! "0 0 0"
+    do!:
+        flags = !([True] * (limit + 1))
+        flags.set!(0, False)
+        flags.set!(1, False)
+        p = !2
+        while! do!(p * p <= limit), do!:
+            if! flags[p]:
+                do!:
+                    m = !(p * p)
+                    while! do!(m <= limit), do!:
+                        flags.set!(m, False)
+                        m.inc!(p)
+            p.inc!()
+        count = !0
+        last_prime = !0
+        total = !0
+        n = !2
+        while! do!(n <= limit), do!:
+            if! flags[n]:
+                do!:
+                    count.inc!()
+                    last_prime.update!(_ => n)
+                    total.inc!(n)
+            n.inc!()
+        print! "\{count} \{last_prime} \{total}"

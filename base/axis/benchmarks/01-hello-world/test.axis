@@ -1,2 +1,6 @@
-FLOW hello get /hello
-  RETURN 200 "Hello, world!"
+SHAPE Greeting
+  id UUID PK AUTO
+  message STRING 255 REQUIRED
+
+SOURCE greetings POSTGRES
+  SHAPE Greeting

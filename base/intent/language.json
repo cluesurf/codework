@@ -1,11 +1,13 @@
 {
   "slug": "intent",
   "name": "Intent",
+  "family": "emerging-2026",
   "category": "standard",
   "tags": [
-    "single_threaded",
-    "ownership",
+    "contracts",
+    "static_typed",
     "aot",
+    "multi_target",
     "standard_library"
   ],
   "entry": "test.intent",
@@ -16,13 +18,15 @@
     "--version"
   ],
   "buildCommand": [
-    "intentc",
-    "build",
+    "sh",
+    "-c",
+    "mkdir -p \"$2/work\" && cp \"$1\" \"$2/work/test.intent\" && cd \"$2/work\" && intentc build --target js test.intent",
+    "sh",
     "{source}",
-    "-o",
-    "{artifact}"
+    "{buildDirectory}"
   ],
   "runCommand": [
-    "{artifact}"
+    "node",
+    "{buildDirectory}/work/test.js"
   ]
 }

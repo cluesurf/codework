@@ -1,0 +1,10 @@
+% 3-Coloring a graph in Datalog / Answer Set Programming (clingo)
+color(red; green; blue).
+
+% Assign exactly one color to each node
+1 { assign(V, C) : color(C) } 1 :- node(V).
+
+% Adjacent nodes cannot share the same color
+:- edge(U, V), assign(U, C), assign(V, C).
+
+#show assign/2.

@@ -1,6 +1,7 @@
 {
   "slug": "calx",
   "name": "Calx",
+  "family": "emerging-2026",
   "category": "standard",
   "tags": [
     "single_threaded",
@@ -13,7 +14,7 @@
   "testEntry": "test.calx",
   "versionCommand": [
     "calx",
-    "--version"
+    "version"
   ],
   "buildCommand": [
     "calx",
@@ -24,5 +25,6 @@
   ],
   "runCommand": [
     "{artifact}"
-  ]
+  ],
+  "probeAllowNonZero": true
 }

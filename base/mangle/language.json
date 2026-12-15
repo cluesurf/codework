@@ -1,23 +1,28 @@
 {
   "slug": "mangle",
   "name": "Mangle",
-  "category": "specialized",
+  "family": "emerging-2026",
+  "category": "standard",
+  "domainPack": "pack-grammar-logic",
+  "probeAllowNonZero": true,
   "tags": [
     "logic",
+    "datalog",
     "declarative",
-    "relational",
-    "interpreted",
+    "query",
     "garbage_collected"
   ],
   "entry": "test.mg",
   "codeEntry": "code.mg",
   "testEntry": "test.mg",
   "versionCommand": [
-    "mg",
-    "--version"
+    "mgwhy",
+    "-h"
   ],
   "runCommand": [
-    "mg",
-    "{source}"
+    "mgwhy",
+    "-program",
+    "{source}",
+    "greeting(\"Hello, world!\")"
   ]
 }

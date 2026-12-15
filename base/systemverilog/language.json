@@ -2,11 +2,12 @@
   "slug": "systemverilog",
   "name": "SystemVerilog",
   "category": "standard",
+  "domainPack": "pack-scientific-hdl-gpu",
   "tags": ["hardware_description", "aot", "standard_library"],
   "entry": "test.sv",
   "codeEntry": "code.sv",
   "testEntry": "test.sv",
   "versionCommand": ["verilator", "--version"],
-  "buildCommand": ["verilator", "--binary", "-j", "0", "--top-module", "testbench", "-Mdir", "{buildDirectory}", "-o", "{artifact}", "{code}", "{source}"],
+  "buildCommand": ["verilator", "--binary", "--assert", "-Wno-DECLFILENAME", "-j", "0", "--top-module", "testbench", "-Mdir", "{buildDirectory}", "-o", "{artifact}", "{code}", "{source}"],
   "runCommand": ["{artifact}"]
 }

@@ -1,11 +1,13 @@
 {
   "slug": "agentica",
   "name": "Agentica",
+  "family": "emerging-2026",
   "category": "standard",
   "tags": [
-    "single_threaded",
-    "garbage_collected",
-    "interpreted",
+    "static_typed",
+    "immutable",
+    "bytecode_vm",
+    "multithreaded",
     "standard_library"
   ],
   "entry": "test.agc",
@@ -17,7 +19,6 @@
   ],
   "runCommand": [
     "agentica",
-    "run",
     "{source}"
   ]
 }

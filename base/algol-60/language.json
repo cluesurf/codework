@@ -17,5 +17,11 @@
     "{source}",
     "{artifact}"
   ],
-  "runCommand": ["{artifact}"]
+  "runCommand": [
+    "sh",
+    "-c",
+    "bin=\"$1\"; shift; if [ $# -gt 0 ] && [ -f \"$1\" ]; then exec \"$bin\" < \"$1\"; elif [ $# -gt 0 ]; then printf '%s\\n' \"$1\" | exec \"$bin\"; else exec \"$bin\" < /dev/null; fi",
+    "sh",
+    "{artifact}"
+  ]
 }

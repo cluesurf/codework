@@ -1,0 +1,65 @@
+struct TreeNode {
+    left: TreeNode*,
+    right: TreeNode*,
+}
+
+fn make_tree(depth: int) -> TreeNode* {
+    let node: TreeNode* = (TreeNode*)malloc(sizeof(TreeNode));
+    if (depth == 0) {
+        node->left = NULL;
+        node->right = NULL;
+        return node;
+    }
+    node->left = make_tree(depth - 1);
+    node->right = make_tree(depth - 1);
+    return node;
+}
+
+fn check_tree(node: TreeNode*) -> int {
+    if (node->left == NULL) {
+        return 1;
+    }
+    return 1 + check_tree(node->left) + check_tree(node->right);
+}
+
+fn free_tree(node: TreeNode*) {
+    if (node == NULL) {
+        return;
+    }
+    free_tree(node->left);
+    free_tree(node->right);
+    free(node);
+}
+
+fn main(argc: int, argv: char**) -> int {
+    let minimum_depth = 4;
+    let requested = 10;
+    if (argc > 1) {
+        requested = atoi(argv[1]);
+    }
+    let maximum_depth = requested;
+    if (maximum_depth < minimum_depth + 2) {
+        maximum_depth = minimum_depth + 2;
+    }
+    let stretch_depth = maximum_depth + 1;
+    let stretch = make_tree(stretch_depth);
+    printf("stretch tree of depth %d\t check: %d\n", stretch_depth, check_tree(stretch));
+    free_tree(stretch);
+
+    let long_lived = make_tree(maximum_depth);
+    let depth = minimum_depth;
+    while (depth <= maximum_depth) {
+        let iterations = 1 << (maximum_depth - depth + minimum_depth);
+        let check = 0;
+        for (let i = 0; i < iterations; i = i + 1) {
+            let tree = make_tree(depth);
+            check = check + check_tree(tree);
+            free_tree(tree);
+        }
+        printf("%d\t trees of depth %d\t check: %d\n", iterations, depth, check);
+        depth = depth + 2;
+    }
+    printf("long lived tree of depth %d\t check: %d\n", maximum_depth, check_tree(long_lived));
+    free_tree(long_lived);
+    return 0;
+}

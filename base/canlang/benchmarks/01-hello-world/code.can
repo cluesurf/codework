@@ -1,5 +1,4 @@
-# Starter Canlang declaration awaiting maintainer PR verification
 app Hello
 Given
- Message { body:text="Hello, world!" }
- policy Message read=members
+ Todo { title:text trim, done:bool=false }
+ policy Todo read=members

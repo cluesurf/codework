@@ -3,8 +3,7 @@ set -eu
 
 code_file="$1"
 
-xsltproc "$code_file" - <<'EOF'
-<suite>
+printf '%s\n' '<suite>
   <machines>
     <machine machine_id="m-arm64" host="host-arm64" architecture="aarch64" cpu_count="12" operating_system="macos"/>
     <machine machine_id="m-x64" host="host-x64" architecture="x86_64" cpu_count="16" operating_system="linux"/>
@@ -24,5 +23,4 @@ xsltproc "$code_file" - <<'EOF'
     <edge source="node" target="libc"/>
     <edge source="c" target="libc"/>
   </dependencies>
-</suite>
-EOF
+</suite>' | xsltproc "$code_file" -

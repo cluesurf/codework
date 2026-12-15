@@ -1,7 +1,7 @@
-(* Starter stub awaiting maintainer PR verification for Modula-9 standard output import *)
 MODULE Hello ;
-IMPORT Out ;
+
+IMPORT Io ;
+
 BEGIN
-  Out.String ("Hello, world!") ;
-  Out.Ln ()
+  Io.WriteLine ('Hello, world!') ;
 END Hello.

@@ -1,0 +1,10 @@
+divert(`-1')
+dnl Sieve of Eratosthenes in M4 using binary-split range loops (O(log N) stack depth)
+define(`MARK_STEP', `ifelse(eval($2 == $3), 1, `define(`C_'eval($1 * $2), `1')', `MARK_STEP($1, $2, eval(($2 + $3) / 2))MARK_STEP($1, eval(($2 + $3) / 2 + 1), $3)')')
+define(`SIEVE_OUTER', `ifelse(eval($1 * $1 <= $2), 1, `ifdef(`C_'$1, `', `MARK_STEP($1, $1, eval($2 / $1))')SIEVE_OUTER(eval($1 + 1), $2)')')
+define(`ADD_SUM', `define(`SUM_LO', eval(SUM_LO + $1))ifelse(eval(SUM_LO >= 1000000000), 1, `define(`SUM_LO', eval(SUM_LO - 1000000000))define(`SUM_HI', eval(SUM_HI + 1))')')
+define(`COUNT_RANGE', `ifelse(eval($1 == $2), 1, `ifdef(`C_'$1, `', `define(`CNT', eval(CNT + 1))define(`LASTP', $1)ADD_SUM($1)')', `COUNT_RANGE($1, eval(($1 + $2) / 2))COUNT_RANGE(eval(($1 + $2) / 2 + 1), $2)')')
+define(`PAD9', `ifelse(eval(len($1) < 9), 1, `PAD9(`0'$1)', `$1')')
+define(`FMT_SUM', `ifelse(SUM_HI, 0, SUM_LO, SUM_HI`'PAD9(SUM_LO))')
+define(`SIEVE_PRIMES', `ifelse(eval($1 < 2), 1, `0 0 0', `define(`CNT', 0)define(`LASTP', 0)define(`SUM_HI', 0)define(`SUM_LO', 0)SIEVE_OUTER(2, $1)COUNT_RANGE(2, $1)CNT LASTP FMT_SUM')')
+divert(`0')dnl

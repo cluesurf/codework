@@ -1,0 +1,50 @@
+define make_tree(depth) {
+    auto id
+    next_id += 1
+    id = next_id
+    if (depth > 0) {
+        tleft[id] = make_tree(depth - 1)
+        tright[id] = make_tree(depth - 1)
+    } else {
+        tleft[id] = 0
+        tright[id] = 0
+    }
+    return id
+}
+
+define check_tree(id) {
+    if (tleft[id] == 0) {
+        return 1
+    }
+    return 1 + check_tree(tleft[id]) + check_tree(tright[id])
+}
+
+define run_binary_trees(req_depth) {
+    auto min_d, max_d, stretch_d, stretch_id, long_id, long_keep, d, iters, chk, i, tmp_id
+    scale = 0
+    min_d = 4
+    max_d = req_depth
+    if (max_d < min_d + 2) max_d = min_d + 2
+    stretch_d = max_d + 1
+
+    next_id = 0
+    stretch_id = make_tree(stretch_d)
+    print "stretch tree of depth ", stretch_d, "\t check: ", check_tree(stretch_id), "\n"
+
+    next_id = 0
+    long_id = make_tree(max_d)
+    long_keep = next_id
+
+    for (d = min_d; d <= max_d; d += 2) {
+        iters = 2 ^ (max_d - d + min_d)
+        chk = 0
+        for (i = 0; i < iters; i++) {
+            next_id = long_keep
+            tmp_id = make_tree(d)
+            chk += check_tree(tmp_id)
+        }
+        print iters, "\t trees of depth ", d, "\t check: ", chk, "\n"
+    }
+    print "long lived tree of depth ", max_d, "\t check: ", check_tree(long_id), "\n"
+    return 0
+}

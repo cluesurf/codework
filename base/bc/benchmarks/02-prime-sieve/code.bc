@@ -1,0 +1,27 @@
+define sieve_primes(limit) {
+    auto p, m, count, last_prime, sum
+    scale = 0
+    if (limit < 2) {
+        print "0 0 0\n"
+        return 0
+    }
+    for (p = 2; p * p <= limit; p++) {
+        if (comp[p] == 0) {
+            for (m = p * p; m <= limit; m += p) {
+                comp[m] = 1
+            }
+        }
+    }
+    count = 0
+    last_prime = 0
+    sum = 0
+    for (p = 2; p <= limit; p++) {
+        if (comp[p] == 0) {
+            count += 1
+            last_prime = p
+            sum += p
+        }
+    }
+    print count, " ", last_prime, " ", sum, "\n"
+    return 0
+}

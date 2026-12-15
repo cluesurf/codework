@@ -1,0 +1,19 @@
+Begin
+  External Class WordFrequency;
+  Ref(WordFrequency) counter;
+  Text inputPath;
+  Integer topN;
+
+  SysIn.InImage;
+  inputPath :- SysIn.Image.Strip;
+  topN := 10;
+  If Not SysIn.EndFile Then
+  Begin
+    SysIn.InImage;
+    If SysIn.Image.Strip.Length > 0 Then
+      topN := SysIn.Image.Strip.GetInt;
+  End;
+
+  counter :- New WordFrequency;
+  counter.AnalyzeFile(inputPath, topN);
+End;

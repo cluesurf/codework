@@ -1,0 +1,14 @@
+% N-Queens constraint program in Datalog / Answer Set Programming (clingo)
+row(1..N) :- board_size(N).
+col(1..N) :- board_size(N).
+
+% Exactly one queen per row
+1 { queen(R, C) : col(C) } 1 :- row(R).
+
+% No two queens in the same column
+:- queen(R1, C), queen(R2, C), R1 != R2.
+
+% No two queens on the same main or anti-diagonal
+:- queen(R1, C1), queen(R2, C2), R1 < R2, |R1 - R2| == |C1 - C2|.
+
+#show queen/2.

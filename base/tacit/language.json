@@ -1,12 +1,15 @@
 {
   "slug": "tacit",
   "name": "Tacit",
+  "family": "emerging-2026",
   "category": "standard",
+  "domainPack": "pack-formal",
   "tags": [
-    "single_threaded",
-    "manual_memory",
+    "canonical_ast",
+    "effects",
+    "llvm",
     "aot",
-    "standard_library"
+    "token_minimal"
   ],
   "entry": "test.tac",
   "codeEntry": "code.tac",
@@ -15,12 +18,12 @@
     "tacit",
     "version"
   ],
-  "buildCommand": [
-    "tacit",
-    "compile",
-    "{benchmarkDirectory}"
-  ],
   "runCommand": [
-    "{artifact}"
+    "sh",
+    "-c",
+    "mkdir -p \"$2/work\" && cp \"$1\" \"$2/work/test.tac\" && tacit check \"$2/work/test.tac\"",
+    "sh",
+    "{source}",
+    "{buildDirectory}"
   ]
 }

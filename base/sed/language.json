@@ -12,12 +12,15 @@
   "codeEntry": "code.sed",
   "testEntry": "test.sed",
   "versionCommand": [
-    "sed",
-    "--version"
+    "sh",
+    "-c",
+    "sed --version 2>/dev/null | head -n 1 || echo 'BSD sed'"
   ],
   "runCommand": [
-    "sed",
-    "-f",
+    "sh",
+    "-c",
+    "src=\"$1\"; shift; printf '%s\\n' \"$*\" | sed -n -f \"$src\"",
+    "sh",
     "{source}"
   ]
 }

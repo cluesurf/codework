@@ -1,6 +1,7 @@
 {
   "slug": "borgo",
   "name": "Borgo",
+  "family": "emerging-2026",
   "category": "standard",
   "tags": [
     "functional",
@@ -13,17 +14,19 @@
   "codeEntry": "code.brg",
   "testEntry": "test.brg",
   "versionCommand": [
-    "borgo",
-    "--version"
+    "borgo"
   ],
   "buildCommand": [
-    "borgo",
-    "build",
-    "{source}"
+    "sh",
+    "-c",
+    "mkdir -p \"$2/work\" && cp \"$1\"/*.brg \"$2/work/\" && cd \"$2/work\" && borgo build && (test -f go.mod || go mod init bench) && go build -o \"$3\" .",
+    "sh",
+    "{benchmarkDirectory}",
+    "{buildDirectory}",
+    "{artifact}"
   ],
   "runCommand": [
-    "go",
-    "run",
-    "{buildDirectory}"
-  ]
+    "{artifact}"
+  ],
+  "probeAllowNonZero": true
 }

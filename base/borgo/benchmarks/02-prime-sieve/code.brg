@@ -1,0 +1,37 @@
+fn sievePrimes(limit: int) -> (int, int, int) {
+    if limit < 2 {
+        return (0, 0, 0)
+    }
+    let mut isPrime = []
+    let mut i = 0
+    while i <= limit {
+        isPrime = append(isPrime, true)
+        i = i + 1
+    }
+    isPrime[0] = false
+    isPrime[1] = false
+    let mut factor = 2
+    while factor * factor <= limit {
+        if isPrime[factor] {
+            let mut multiple = factor * factor
+            while multiple <= limit {
+                isPrime[multiple] = false
+                multiple = multiple + factor
+            }
+        }
+        factor = factor + 1
+    }
+    let mut count = 0
+    let mut lastPrime = 0
+    let mut totalSum = 0
+    let mut number = 2
+    while number <= limit {
+        if isPrime[number] {
+            count = count + 1
+            lastPrime = number
+            totalSum = totalSum + number
+        }
+        number = number + 1
+    }
+    (count, lastPrime, totalSum)
+}

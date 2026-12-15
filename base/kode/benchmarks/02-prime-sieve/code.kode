@@ -1,0 +1,37 @@
+fn sieve_primes(limit: int) -> string {
+    if limit < 2 {
+        return "0 0 0"
+    }
+    flags: [bool] = []
+    i = 0
+    while i <= limit {
+        flags.add(true)
+        i = i + 1
+    }
+    flags[0] = false
+    flags[1] = false
+    factor = 2
+    while factor * factor <= limit {
+        if flags[factor] {
+            multiple = factor * factor
+            while multiple <= limit {
+                flags[multiple] = false
+                multiple = multiple + factor
+            }
+        }
+        factor = factor + 1
+    }
+    count = 0
+    last_prime = 0
+    total_sum = 0
+    number = 2
+    while number <= limit {
+        if flags[number] {
+            count = count + 1
+            last_prime = number
+            total_sum = total_sum + number
+        }
+        number = number + 1
+    }
+    return "${count} ${last_prime} ${total_sum}"
+}

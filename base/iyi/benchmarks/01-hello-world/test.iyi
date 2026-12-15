@@ -1,5 +1,7 @@
 module main
 
-import app/greeter::{polite}
+def greeting() : String
+  "Hello, world!"
+end
 
-puts polite("world")
+puts greeting()

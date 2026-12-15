@@ -1,23 +1,29 @@
 {
   "slug": "scar-script",
   "name": "Scar Script",
+  "family": "emerging-2026",
   "category": "standard",
   "tags": [
-    "imperative",
-    "static_typing",
-    "compiled",
-    "native"
+    "static_typed",
+    "aot",
+    "go_target",
+    "standard_library"
   ],
   "entry": "test.scar",
   "codeEntry": "code.scar",
   "testEntry": "test.scar",
   "versionCommand": [
     "scar",
-    "--version"
+    "version"
+  ],
+  "buildCommand": [
+    "scar",
+    "build",
+    "{source}",
+    "-o",
+    "{artifact}"
   ],
   "runCommand": [
-    "scar",
-    "run",
-    "{source}"
+    "{artifact}"
   ]
 }

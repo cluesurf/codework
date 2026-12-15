@@ -1,26 +1,33 @@
 {
   "slug": "neva",
   "name": "Neva",
+  "family": "emerging-2026",
   "category": "standard",
   "tags": [
-    "multithreaded",
-    "garbage_collected",
+    "dataflow",
+    "concurrent",
+    "static_typed",
     "aot",
     "standard_library"
   ],
   "entry": "main.neva",
-  "codeEntry": "code.neva",
-  "testEntry": "test.neva",
+  "codeEntry": "main.neva",
+  "testEntry": "main.neva",
+  "extraFiles": [
+    "neva.yml"
+  ],
   "versionCommand": [
     "neva",
     "version"
   ],
   "buildCommand": [
-    "neva",
-    "build",
-    "-o",
-    "{artifact}",
-    "{benchmarkDirectory}"
+    "sh",
+    "-c",
+    "mkdir -p \"$2/project\" && cp -R \"$1/.\" \"$2/project/\" && cd \"$2/project\" && neva build -o \"$3\" .",
+    "sh",
+    "{benchmarkDirectory}",
+    "{buildDirectory}",
+    "{artifact}"
   ],
   "runCommand": [
     "{artifact}"

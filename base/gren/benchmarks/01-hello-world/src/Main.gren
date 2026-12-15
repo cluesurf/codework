@@ -1,0 +1,18 @@
+module Main exposing (main)
+
+import Init
+import Node
+import Stream
+
+
+main : Node.SimpleProgram {}
+main =
+    Node.defineSimpleProgram
+        { init = init
+        }
+
+
+init : Node.Environment -> Init.Task { model : {}, command : Cmd Never }
+init env =
+    Node.endSimpleProgram
+        (Stream.writeLineAsBytes "Hello, world!" env.stdout)

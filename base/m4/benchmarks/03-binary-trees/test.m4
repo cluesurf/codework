@@ -1,0 +1,1 @@
+RUN_BINARY_TREES(ifelse(ARG1, `', 10, ARG1))

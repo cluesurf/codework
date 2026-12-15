@@ -1,0 +1,10 @@
+(define (make-tree depth)
+  (if (= depth 0)
+      (cons '() '())
+      (cons (make-tree (- depth 1))
+            (make-tree (- depth 1)))))
+
+(define (check-tree node)
+  (if (null? (car node))
+      1
+      (+ 1 (check-tree (car node)) (check-tree (cdr node)))))

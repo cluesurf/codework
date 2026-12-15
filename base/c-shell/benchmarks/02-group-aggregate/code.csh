@@ -1,0 +1,2 @@
+# Group passing results by language and sort fastest first (ASCII tie-break)
+awk -F '\t' '$3 == "pass" { lang = $1; cnt[lang]++; sum[lang] += $4 + 0 } END { n = 0; for (lang in cnt) { n++; langs[n] = lang; avg[lang] = sum[lang] / cnt[lang] } for (i = 1; i <= n; i++) for (j = i + 1; j <= n; j++) { a = langs[i]; b = langs[j]; if (avg[b] < avg[a] || (avg[b] == avg[a] && b < a)) { langs[i] = b; langs[j] = a } } for (i = 1; i <= n; i++) { lang = langs[i]; printf "%s\t%d\t%.2f\n", lang, cnt[lang], avg[lang] } }'

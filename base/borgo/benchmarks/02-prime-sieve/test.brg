@@ -1,0 +1,15 @@
+use fmt
+use os
+use strconv
+
+fn main() {
+    let mut limit = 1000000
+    if len(os.Args) > 1 {
+        limit = match strconv.Atoi(os.Args[1]) {
+            Ok(value) => value,
+            Err(_) => 1000000,
+        }
+    }
+    let (count, lastPrime, totalSum) = sievePrimes(limit)
+    fmt.Printf("%d %d %d\n", count, lastPrime, totalSum)
+}

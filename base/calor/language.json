@@ -1,12 +1,15 @@
 {
   "slug": "calor",
   "name": "Calor",
+  "family": "emerging-2026",
   "category": "standard",
+  "domainPack": "pack-data-schema",
   "tags": [
-    "single_threaded",
-    "garbage_collected",
-    "jit",
-    "standard_library"
+    "dotnet",
+    "contracts",
+    "effects",
+    "transpiler",
+    "static_typed"
   ],
   "entry": "test.calr",
   "codeEntry": "code.calr",
@@ -17,7 +20,9 @@
   ],
   "runCommand": [
     "calor",
-    "compile",
-    "{source}"
+    "--input",
+    "{source}",
+    "--output",
+    "{buildDirectory}/program.g.cs"
   ]
 }

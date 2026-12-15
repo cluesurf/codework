@@ -1,0 +1,81 @@
+MODULE test;
+
+IMPORT code, Args, Files, Out;
+
+CONST
+  MaxBuf = 8388608;
+  MaxTop = 1024;
+
+VAR
+  inputPath, arg: ARRAY 512 OF CHAR;
+  buf: ARRAY MaxBuf OF CHAR;
+  outWords: ARRAY MaxTop OF code.WordEntry;
+  topN, iterations, pos, i, res, contentLen, totalWords, uniqueWords, outCount: INTEGER;
+  f: Files.File;
+  r: Files.Rider;
+  b: BYTE;
+
+PROCEDURE ParseInt (s: ARRAY OF CHAR): INTEGER;
+VAR
+  idx, val, d: INTEGER;
+BEGIN
+  val := 0;
+  idx := 0;
+  WHILE s[idx] # 0X DO
+    d := ORD(s[idx]) - ORD("0");
+    IF (d >= 0) & (d <= 9) THEN val := val * 10 + d END;
+    INC(idx)
+  END;
+  RETURN val
+END ParseInt;
+
+BEGIN
+  inputPath := "";
+  topN := 10;
+  iterations := 1;
+  pos := 0;
+  i := 0;
+  WHILE i < Args.count DO
+    Args.Get(i, arg, res);
+    IF (arg = "--iterations") & (i + 1 < Args.count) THEN
+      Args.Get(i + 1, arg, res);
+      iterations := ParseInt(arg);
+      IF iterations < 1 THEN iterations := 1 END;
+      INC(i, 2)
+    ELSE
+      INC(pos);
+      IF pos = 1 THEN inputPath := arg
+      ELSIF pos = 2 THEN topN := ParseInt(arg)
+      END;
+      INC(i)
+    END
+  END;
+
+  contentLen := 0;
+  f := Files.Old(inputPath);
+  IF f # NIL THEN
+    Files.Set(r, f, 0);
+    Files.ReadByte(r, b);
+    WHILE ~r.eof & (contentLen < MaxBuf) DO
+      buf[contentLen] := CHR(b);
+      INC(contentLen);
+      Files.ReadByte(r, b)
+    END
+  END;
+
+  FOR i := 1 TO iterations DO
+    code.CountWords(buf, contentLen, topN, totalWords, uniqueWords, outWords, outCount)
+  END;
+
+  FOR i := 0 TO outCount - 1 DO
+    Out.String(outWords[i].word);
+    Out.Char(" ");
+    Out.Int(outWords[i].count, 0);
+    Out.Ln
+  END;
+  Out.String("total ");
+  Out.Int(totalWords, 0);
+  Out.String(" unique ");
+  Out.Int(uniqueWords, 0);
+  Out.Ln
+END test.

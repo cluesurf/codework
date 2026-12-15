@@ -1,22 +1,26 @@
 {
   "slug": "thermite",
   "name": "Thermite",
+  "family": "emerging-2026",
   "category": "standard",
+  "domainPack": "pack-formal",
+  "probeAllowNonZero": true,
   "tags": [
-    "single_threaded",
-    "ownership",
-    "aot",
-    "standard_library"
+    "contracts",
+    "effects",
+    "seccomp",
+    "rust_target",
+    "formal_verification"
   ],
   "entry": "test.th",
   "codeEntry": "code.th",
   "testEntry": "test.th",
   "versionCommand": [
-    "forge",
-    "--version"
+    "thermite-forge",
+    "--help"
   ],
   "buildCommand": [
-    "forge",
+    "thermite-forge",
     "build",
     "{source}",
     "--entry",

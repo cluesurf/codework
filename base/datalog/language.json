@@ -14,11 +14,15 @@
   "codeEntry": "code.dl",
   "testEntry": "test.dl",
   "versionCommand": [
-    "souffle",
+    "clingo",
     "--version"
   ],
   "runCommand": [
-    "souffle",
+    "sh",
+    "-c",
+    "out=$(clingo --quiet=1 \"$1\" \"$2\"); rc=$?; printf '%s\\n' \"$out\"; [ \"$rc\" -eq 10 ] || [ \"$rc\" -eq 30 ]",
+    "sh",
+    "{code}",
     "{source}"
   ]
 }

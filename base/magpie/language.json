@@ -1,12 +1,15 @@
 {
   "slug": "magpie",
   "name": "Magpie",
+  "family": "emerging-2026",
   "category": "standard",
+  "domainPack": "pack-formal",
   "tags": [
-    "single_threaded",
+    "systems",
     "ownership",
-    "aot",
-    "standard_library"
+    "reference_counted",
+    "llvm",
+    "ssa"
   ],
   "entry": "test.mp",
   "codeEntry": "code.mp",
@@ -15,13 +18,12 @@
     "magpie",
     "--version"
   ],
-  "buildCommand": [
-    "magpie",
-    "build",
-    "--entry",
-    "{source}"
-  ],
   "runCommand": [
-    "{artifact}"
+    "sh",
+    "-c",
+    "mkdir -p \"$2/project\" && cp -R \"$1/.\" \"$2/project/\" && cd \"$2/project\" && magpie check --entry test.mp",
+    "sh",
+    "{benchmarkDirectory}",
+    "{buildDirectory}"
   ]
 }

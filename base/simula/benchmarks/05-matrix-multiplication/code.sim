@@ -1,0 +1,43 @@
+Class MatrixMultiplier;
+Begin
+  Long Real TraceVal;
+  Long Real SumVal;
+  Long Real CornerStart;
+  Long Real CornerMid;
+  Long Real CornerEnd;
+
+  Procedure Multiply(n, a, b);
+  Integer n;
+  Long Real Array a, b;
+  Begin
+    Long Real Array c(1:n, 1:n);
+    Long Real aik;
+    Integer i, j, k, mid;
+
+    For i := 1 Step 1 Until n Do
+      For j := 1 Step 1 Until n Do
+        c(i, j) := 0.0&&0;
+
+    For i := 1 Step 1 Until n Do
+      For k := 1 Step 1 Until n Do
+      Begin
+        aik := a(i, k);
+        For j := 1 Step 1 Until n Do
+          c(i, j) := c(i, j) + aik * b(k, j);
+      End;
+
+    TraceVal := 0.0&&0;
+    SumVal := 0.0&&0;
+    For i := 1 Step 1 Until n Do
+    Begin
+      TraceVal := TraceVal + c(i, i);
+      For j := 1 Step 1 Until n Do
+        SumVal := SumVal + c(i, j);
+    End;
+
+    mid := (n // 2) + 1;
+    CornerStart := c(1, 1);
+    CornerMid := c(mid, mid);
+    CornerEnd := c(n, n);
+  End;
+End;

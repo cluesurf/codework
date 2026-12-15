@@ -2,11 +2,12 @@
   "slug": "capnproto",
   "name": "Cap'n Proto",
   "category": "standard",
+  "domainPack": "pack-data-schema",
   "tags": ["schema", "idl", "zero_copy", "binary_serialization", "aot"],
   "entry": "test.capnp",
   "codeEntry": "code.capnp",
   "testEntry": "test.capnp",
   "versionCommand": ["capnp", "--version"],
-  "buildCommand": ["capnp", "compile", "-I", "{benchmarkDirectory}", "-oc++:{buildDirectory}", "{code}"],
-  "runCommand": ["capnp", "compile", "-I", "{benchmarkDirectory}", "-oc++:{buildDirectory}", "{source}"]
+  "buildCommand": ["capnp", "compile", "-I", "{benchmarkDirectory}", "--src-prefix={benchmarkDirectory}", "-oc++:{buildDirectory}", "{code}"],
+  "runCommand": ["capnp", "compile", "-I", "{benchmarkDirectory}", "--src-prefix={benchmarkDirectory}", "-oc++:{buildDirectory}", "{source}"]
 }

@@ -1,0 +1,39 @@
+import "std/mem.zc"
+
+fn sieve_primes(limit: int, out_count: int*, out_last: int*, out_sum: long*) {
+    if (limit < 2) {
+        *out_count = 0;
+        *out_last = 0;
+        *out_sum = 0;
+        return;
+    }
+    let flags: char* = (char*)calloc((size_t)(limit + 1), 1);
+    for (let i = 2; i <= limit; i = i + 1) {
+        flags[i] = 1;
+    }
+    let factor = 2;
+    while (factor * factor <= limit) {
+        if (flags[factor] != 0) {
+            let multiple = factor * factor;
+            while (multiple <= limit) {
+                flags[multiple] = 0;
+                multiple = multiple + factor;
+            }
+        }
+        factor = factor + 1;
+    }
+    let count = 0;
+    let last_prime = 0;
+    let total_sum: long = 0;
+    for (let number = 2; number <= limit; number = number + 1) {
+        if (flags[number] != 0) {
+            count = count + 1;
+            last_prime = number;
+            total_sum = total_sum + (long)number;
+        }
+    }
+    free(flags);
+    *out_count = count;
+    *out_last = last_prime;
+    *out_sum = total_sum;
+}

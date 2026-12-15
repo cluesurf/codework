@@ -1,0 +1,69 @@
+define print_fixed6(val) {
+    auto neg, scaled, whole, frac, pad, old_scale
+    old_scale = scale
+    neg = 0
+    if (val < 0) {
+        neg = 1
+        val = -val
+    }
+    scale = 0
+    scaled = (val * 1000000 + 0.5) / 1
+    whole = scaled / 1000000
+    frac = scaled % 1000000
+    if (neg == 1 && scaled > 0) {
+        print "-"
+    }
+    print whole, "."
+    pad = 100000
+    while (pad > 1 && frac < pad) {
+        print "0"
+        pad /= 10
+    }
+    print frac
+    scale = old_scale
+    return 0
+}
+
+define multiply_matrices(n) {
+    auto count, i, r, p, col, row_off, piv_off, factor, tr, total_sum, mid, z
+    scale = 12
+    count = n * n
+    for (i = 0; i < count; i++) {
+        cmat[i] = 0
+    }
+    for (r = 0; r < n; r++) {
+        row_off = r * n
+        for (p = 0; p < n; p++) {
+            factor = amat[row_off + p]
+            piv_off = p * n
+            for (col = 0; col < n; col++) {
+                cmat[row_off + col] += factor * bmat[piv_off + col]
+            }
+        }
+    }
+    tr = 0
+    for (r = 0; r < n; r++) {
+        tr += cmat[r * n + r]
+    }
+    total_sum = 0
+    for (i = 0; i < count; i++) {
+        total_sum += cmat[i]
+    }
+    scale = 0
+    mid = n / 2
+    scale = 12
+
+    print "size ", n, "\n"
+    print "trace "
+    z = print_fixed6(tr)
+    print "\nsum "
+    z = print_fixed6(total_sum)
+    print "\ncorners "
+    z = print_fixed6(cmat[0])
+    print " "
+    z = print_fixed6(cmat[mid * n + mid])
+    print " "
+    z = print_fixed6(cmat[count - 1])
+    print "\n"
+    return 0
+}

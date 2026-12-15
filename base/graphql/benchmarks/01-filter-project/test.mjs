@@ -1,5 +1,29 @@
-import { readFileSync } from "node:fs";
-import { buildSchema, graphql } from "graphql";
+import { existsSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { pathToFileURL } from "node:url";
+
+async function loadGraphql() {
+  try {
+    return await import("graphql");
+  } catch {
+    const nodePrefix = dirname(dirname(process.execPath));
+    const candidates = [
+      join(nodePrefix, "lib/node_modules/graphql/index.mjs"),
+      "/usr/local/lib/node_modules/graphql/index.mjs",
+      "/usr/lib/node_modules/graphql/index.mjs",
+      "/opt/toolchains/graphql/node_modules/graphql/index.mjs",
+      "/opt/homebrew/lib/node_modules/graphql/index.mjs",
+    ];
+    for (const candidate of candidates) {
+      if (existsSync(candidate)) {
+        return await import(pathToFileURL(candidate).href);
+      }
+    }
+    throw new Error("Could not resolve graphql package; install with npm install -g graphql");
+  }
+}
+
+const { buildSchema, graphql } = await loadGraphql();
 
 const schema = buildSchema(`
   enum ResultStatus {

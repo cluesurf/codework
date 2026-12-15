@@ -1,26 +1,28 @@
 {
   "slug": "edict",
   "name": "Edict",
+  "family": "emerging-2026",
   "category": "standard",
   "tags": [
-    "single_threaded",
-    "garbage_collected",
-    "standard_library"
+    "json_ast",
+    "wasm",
+    "effects",
+    "contracts",
+    "static_typed"
   ],
   "entry": "test.edict.json",
   "codeEntry": "code.edict.json",
   "testEntry": "test.edict.json",
   "versionCommand": [
-    "npx",
-    "--yes",
-    "edict-lang",
-    "--version"
+    "sh",
+    "-c",
+    "NODE_PATH=\"$(npm root -g)\" node --input-type=module -e \"import('edict-lang').then(() => console.log('edict-lang'))\""
   ],
   "runCommand": [
-    "npx",
-    "--yes",
-    "edict-lang",
-    "run",
+    "sh",
+    "-c",
+    "NODE_PATH=\"$(npm root -g)\" node --input-type=module -e \"import fs from 'node:fs'; import { compileAndRun } from 'edict-lang'; const ast = JSON.parse(fs.readFileSync(process.argv[1], 'utf8')); const res = await compileAndRun(ast); if (!res.ok) { console.error(JSON.stringify(res)); process.exit(1); } process.stdout.write(res.output || '');\" \"$1\"",
+    "sh",
     "{source}"
   ]
 }

@@ -1,12 +1,15 @@
 {
   "slug": "x07",
   "name": "X07",
+  "family": "emerging-2026",
   "category": "standard",
+  "domainPack": "pack-formal",
   "tags": [
-    "single_threaded",
-    "manual_memory",
-    "aot",
-    "standard_library"
+    "json_ast",
+    "deterministic",
+    "contracts",
+    "c_target",
+    "wasm"
   ],
   "entry": "test.x07.json",
   "codeEntry": "code.x07.json",
@@ -17,6 +20,8 @@
   ],
   "runCommand": [
     "x07",
-    "run"
+    "lint",
+    "--input",
+    "{source}"
   ]
 }

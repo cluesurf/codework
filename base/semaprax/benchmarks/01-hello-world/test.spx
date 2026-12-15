@@ -1,9 +1,17 @@
-// Starter stub awaiting maintainer PR verification for SEMAPRAX console print capability syntax
-module examples.hello_world;
+module examples.meaning;
+
+@id("math.add")
+fn add(left: i64, right: i64) -> i64
+    requires left >= 0
+    requires right >= 0
+    ensures result == left + right
+{
+    left + right
+}
 
 @id("app.main")
 fn main() -> i64
-    ensures result == 0
+    ensures result == 42
 {
-    0
+    add(19, 23)
 }

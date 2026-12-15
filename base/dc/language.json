@@ -14,11 +14,14 @@
   "testEntry": "test.dc",
   "versionCommand": [
     "dc",
-    "--version"
+    "-V"
   ],
   "runCommand": [
-    "dc",
-    "-f",
+    "sh",
+    "-c",
+    "code=\"$1\"; src=\"$2\"; shift 2; if [ $# -gt 0 ] && [ -f \"$1\" ]; then tr -s '[:space:]' '\\n' < \"$1\" | sed '/^$/d; s/^-/_/' | dc -f \"$code\" -f \"$src\"; elif [ $# -gt 0 ]; then printf '%s\\n' \"$1\" | dc -f \"$code\" -f \"$src\"; else dc -f \"$code\" -f \"$src\" < /dev/null; fi",
+    "sh",
+    "{code}",
     "{source}"
   ]
 }

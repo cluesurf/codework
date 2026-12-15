@@ -1,6 +1,13 @@
--- Starter stub awaiting maintainer PR verification for Muro book imports
-data Greeting : spec Type :=
-  | hello : Greeting
+def even : run Π (n : Nat) → Nat :=
+  λ (n : Nat) →
+    match n motive (λ _ → Nat)
+      | 0 => 0
+      | suc m => odd m
 
-def greeting : run Greeting := hello
-def greeting_ok : evidence {greeting == hello : Greeting} := refl
+def odd : run Π (n : Nat) → Nat :=
+  λ (n : Nat) →
+    match n motive (λ _ → Nat)
+      | 0 => suc(0)
+      | suc m => even m
+
+def even-two : evidence {even suc(suc(0)) ≡ 0 : Nat} := refl

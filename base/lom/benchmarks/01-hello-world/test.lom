@@ -1,4 +1,7 @@
-# Starter module import awaiting maintainer PR verification for local file imports
+fn greeting() -> String
+    "Hello, world!"
+end
+
 fn main() -> Unit
-    println("Hello, world!")
+    println(greeting())
 end

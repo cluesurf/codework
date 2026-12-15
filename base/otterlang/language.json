@@ -1,6 +1,7 @@
 {
   "slug": "otterlang",
   "name": "OtterLang",
+  "family": "emerging-2026",
   "category": "standard",
   "tags": [
     "single_threaded",
@@ -15,14 +16,10 @@
     "otter",
     "--version"
   ],
-  "buildCommand": [
-    "otter",
-    "build",
-    "{source}",
-    "-o",
-    "{artifact}"
-  ],
   "runCommand": [
-    "{artifact}"
-  ]
+    "otter",
+    "run",
+    "{source}"
+  ],
+  "probeAllowNonZero": true
 }

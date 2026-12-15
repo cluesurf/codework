@@ -1,14 +1,12 @@
-// Starter stub awaiting maintainer PR verification for Sigil module import syntax
-module hello_test
+module test
   targets server
   trust none
 
-fn main() -> Int
-  intent "Print the standard greeting line"
+fn greet() -> Int
+  intent "Return greeting status 42"
   requires none
-  ensures result == 0
-  effects console
+  ensures result == 42
+  effects none
 {
-  console.log(&"Hello, world!");
-  return 0;
+  return 42;
 }

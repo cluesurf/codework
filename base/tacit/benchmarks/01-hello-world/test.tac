@@ -1,5 +1,1 @@
-// Starter stub awaiting maintainer PR verification for Tacit IO unit call syntax
-unit Main {
-  export public main : Unit -> Int ! IO =
-    lambda _. 0;
-}
+(let (app (app (app (sym write) (int 1)) (str "Hello, world!\n")) (int 14)) (int 0))

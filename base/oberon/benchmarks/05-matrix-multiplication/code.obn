@@ -1,0 +1,61 @@
+MODULE code;
+
+CONST
+  MaxCells* = 1048576;
+
+TYPE
+  MatrixSummary* = RECORD
+    size*: INTEGER;
+    trace*: REAL;
+    sum*: REAL;
+    c00*: REAL;
+    cmid*: REAL;
+    cnn*: REAL
+  END;
+
+VAR
+  c: ARRAY MaxCells OF REAL;
+
+PROCEDURE MultiplyMatrices* (
+  n: INTEGER;
+  VAR a, b: ARRAY OF REAL;
+  VAR summary: MatrixSummary
+);
+VAR
+  total, i, j, k, rowI, rowK, mid: INTEGER;
+  aik: REAL;
+BEGIN
+  total := n * n;
+  FOR i := 0 TO total - 1 DO
+    c[i] := 0.0
+  END;
+
+  FOR i := 0 TO n - 1 DO
+    rowI := i * n;
+    FOR k := 0 TO n - 1 DO
+      aik := a[rowI + k];
+      rowK := k * n;
+      FOR j := 0 TO n - 1 DO
+        c[rowI + j] := c[rowI + j] + aik * b[rowK + j]
+      END
+    END
+  END;
+
+  summary.size := n;
+  summary.trace := 0.0;
+  summary.sum := 0.0;
+  FOR i := 0 TO n - 1 DO
+    summary.trace := summary.trace + c[i * n + i];
+    rowI := i * n;
+    FOR j := 0 TO n - 1 DO
+      summary.sum := summary.sum + c[rowI + j]
+    END
+  END;
+
+  mid := n DIV 2;
+  summary.c00 := c[0];
+  summary.cmid := c[mid * n + mid];
+  summary.cnn := c[total - 1]
+END MultiplyMatrices;
+
+END code.

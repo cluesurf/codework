@@ -8,5 +8,6 @@
   "codeEntry": "code.tf",
   "testEntry": "test.tftest.hcl",
   "versionCommand": ["terraform", "version"],
-  "runCommand": ["terraform", "test", "-test-directory={benchmarkDirectory}"]
+  "buildCommand": ["sh", "-c", "mkdir -p \"$2/project\" && cp -R \"$1/.\" \"$2/project/\" && terraform -chdir=\"$2/project\" init -backend=false -input=false >/dev/null", "sh", "{benchmarkDirectory}", "{buildDirectory}"],
+  "runCommand": ["terraform", "-chdir={buildDirectory}/project", "test", "-test-directory=."]
 }

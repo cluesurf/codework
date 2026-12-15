@@ -1,6 +1,7 @@
 {
   "slug": "wa-lang",
   "name": "Wa-lang",
+  "family": "emerging-2026",
   "category": "standard",
   "tags": [
     "systems",
@@ -10,20 +11,19 @@
     "aot",
     "standard_library"
   ],
-  "entry": "src/main.wa",
-  "codeEntry": "src/code.wa",
-  "testEntry": "src/main.wa",
+  "entry": "test.wa",
+  "codeEntry": "code.wa",
+  "testEntry": "test.wa",
   "versionCommand": [
     "wa",
     "version"
   ],
-  "buildCommand": [
-    "wa",
-    "build"
-  ],
   "runCommand": [
-    "wa",
-    "run",
-    "{source}"
+    "sh",
+    "-c",
+    "directory=\"$1\"; build=\"$2\"; shift 2; mkdir -p \"$build/work\" && cp \"$directory\"/*.wa \"$build/work/\" && cd \"$build/work\" && exec wa run test.wa \"$@\"",
+    "sh",
+    "{benchmarkDirectory}",
+    "{buildDirectory}"
   ]
 }

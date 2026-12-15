@@ -1,12 +1,32 @@
 {
   "slug": "jakt",
   "name": "Jakt",
+  "family": "emerging-2026",
   "category": "standard",
-  "tags": ["single_threaded", "reference_counted", "aot", "standard_library"],
+  "tags": [
+    "single_threaded",
+    "reference_counted",
+    "aot",
+    "standard_library"
+  ],
   "entry": "test.jakt",
   "codeEntry": "code.jakt",
   "testEntry": "test.jakt",
-  "versionCommand": ["jakt", "--version"],
-  "buildCommand": ["jakt", "-I", "{benchmarkDirectory}", "-B", "{buildDirectory}", "-o", "program", "{source}"],
-  "runCommand": ["{artifact}"]
+  "versionCommand": [
+    "jakt",
+    "--version"
+  ],
+  "buildCommand": [
+    "jakt",
+    "-I",
+    "{benchmarkDirectory}",
+    "-B",
+    "{buildDirectory}",
+    "-o",
+    "program",
+    "{source}"
+  ],
+  "runCommand": [
+    "{artifact}"
+  ]
 }
