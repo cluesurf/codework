@@ -51,6 +51,7 @@ pacman = "freebasic"
 scoop = "freebasic"
 choco = "freebasic"
 manual = "https://www.freebasic.net/"
+linux_installer = "basic"
 
 [c]
 name = "C"
@@ -162,6 +163,7 @@ family = "systems"
 probe = ["ec", "-version"]
 brew = "eiffelstudio"
 manual = "https://www.eiffel.org/downloads"
+linux_installer = "eiffel"
 
 [fasm]
 name = "FASM"
@@ -267,6 +269,7 @@ family = "systems"
 probe = ["inko", "--version"]
 brew = "inko"
 manual = "https://docs.inko-lang.org/manual/latest/getting-started/installation/"
+linux_installer = "inko"
 
 [mojo]
 name = "Mojo"
@@ -394,6 +397,7 @@ name = "Vale"
 family = "systems"
 probe = ["valec", "--version"]
 manual = "https://vale.dev/download"
+linux_installer = "vale"
 
 [wasmtime]
 name = "Wasmtime"
@@ -959,6 +963,7 @@ family = "scripting"
 probe = ["snobol4", "-v"]
 brew = "snobol4"
 manual = "https://www.regressive.org/snobol4/csnobol4/curr/"
+linux_installer = "snobol"
 
 [stylus]
 name = "Stylus"
@@ -1070,6 +1075,7 @@ family = "functional"
 probe = ["ijconsole", "-js", "echo JVERSION", "exit 0"]
 brew_cask = "j"
 manual = "https://code.jsoftware.com/wiki/System/Installation"
+linux_installer = "j"
 
 [koka]
 name = "Koka"
@@ -1094,7 +1100,7 @@ name = "Menhir"
 family = "functional"
 probe = ["menhir", "--version"]
 brew = "menhir"
-apt = "menhir"
+apt = ["menhir", "ocaml"]
 opam = "menhir"
 
 [minizinc]
@@ -1399,7 +1405,7 @@ name = "ANTLR"
 family = "data"
 probe = ["antlr4", "-version"]
 brew = "antlr"
-apt = "antlr4"
+apt = ["antlr4", "default-jdk"]
 dnf = "antlr4"
 pacman = "antlr4"
 scoop = "antlr"
@@ -1573,11 +1579,12 @@ name = "GraphQL (Node.js)"
 family = "data"
 probe = ["node", "-v"]
 brew = "node"
-apt = "nodejs"
+apt = ["nodejs", "npm"]
 dnf = "nodejs"
 pacman = "nodejs"
 winget = "OpenJS.NodeJS.LTS"
 scoop = "nodejs-lts"
+npm = "graphql"
 
 [graphql-sdl]
 name = "GraphQL SDL (graphql-inspector)"
@@ -1591,6 +1598,7 @@ family = "data"
 probe = ["hcl2json", "-version"]
 brew = "hcl2json"
 scoop = "hcl2json"
+linux_installer = "hcl"
 
 [helm-templates]
 name = "Helm Templates"
@@ -1711,7 +1719,7 @@ name = "Meson"
 family = "data"
 probe = ["meson", "--version"]
 brew = "meson"
-apt = "meson"
+apt = ["meson", "ninja-build"]
 dnf = "meson"
 pacman = "meson"
 winget = "mesonbuild.meson"
@@ -1732,6 +1740,7 @@ family = "data"
 probe = ["nix", "--version"]
 pacman = "nix"
 manual = "https://nixos.org/download/"
+apt = "nix-bin"
 
 [openapi]
 name = "OpenAPI (Redocly)"
@@ -1811,6 +1820,7 @@ family = "data"
 probe = ["arq", "--version"]
 brew = "jena"
 manual = "https://jena.apache.org/download/"
+linux_installer = "sparql"
 
 [sql]
 name = "SQL (SQLite)"
@@ -1840,6 +1850,7 @@ pacman = "terraform"
 winget = "Hashicorp.Terraform"
 scoop = "terraform"
 choco = "terraform"
+linux_installer = "terraform-hcl"
 
 [thrift]
 name = "Apache Thrift"
@@ -1915,11 +1926,12 @@ family = "data"
 probe = ["xidel", "--version"]
 brew = "xidel"
 scoop = "xidel"
+linux_installer = "xpath"
 
 [xquery]
 name = "XQuery (BaseX)"
 family = "data"
-probe = ["basex", "-v"]
+probe = ["basex", "-h"]
 brew = "basex"
 apt = "basex"
 choco = "basex"
@@ -1947,6 +1959,7 @@ choco = "yq"
 # ==============================================================================
 # hardware
 # ==============================================================================
+linux_installer = "yaml"
 
 [cuda]
 name = "CUDA (nvcc)"
@@ -1986,7 +1999,7 @@ name = "SystemVerilog (Verilator)"
 family = "hardware"
 probe = ["verilator", "--version"]
 brew = "verilator"
-apt = "verilator"
+apt = ["verilator", "g++", "make"]
 dnf = "verilator"
 pacman = "verilator"
 manual = "https://verilator.org/guide/latest/install.html"
@@ -2152,3 +2165,873 @@ probe = ["prism", "--version"]
 companions = ["c"]
 linux_installer = "prism-lang"
 manual = "https://github.com/sdiehl/prism"
+
+# ==============================================================================
+# wave-200 (ancient classics + recent 2020-2026)
+# ==============================================================================
+
+[algol-60]
+name = "ALGOL 60 (GNU MARST)"
+family = "systems"
+probe = ["marst", "--version"]
+brew = "marst"
+linux_installer = "algol-60"
+
+[simula]
+name = "Simula (GNU Cim)"
+family = "systems"
+probe = ["cim", "--version"]
+linux_installer = "simula"
+
+[modula-2]
+name = "Modula-2 (GNU gm2)"
+family = "systems"
+probe = ["gm2", "--version"]
+apt = "gm2"
+brew = "gcc"
+
+[oberon]
+name = "Oberon (OBNC)"
+family = "systems"
+probe = ["obnc", "-V"]
+linux_installer = "oberon"
+
+[awk]
+name = "AWK (GNU gawk)"
+family = "scripting"
+probe = ["awk", "--version"]
+apt = "gawk"
+brew = "gawk"
+
+[sed]
+name = "sed (GNU sed)"
+family = "scripting"
+probe = ["sed", "--version"]
+apt = "sed"
+brew = "gnu-sed"
+
+[bc]
+name = "bc (GNU bc)"
+family = "scripting"
+probe = ["bc", "--version"]
+apt = "bc"
+brew = "bc"
+
+[dc]
+name = "dc (GNU dc)"
+family = "scripting"
+probe = ["dc", "-V"]
+apt = "dc"
+brew = "bc"
+
+[m4]
+name = "M4 (GNU M4)"
+family = "scripting"
+probe = ["m4", "--version"]
+apt = "m4"
+brew = "m4"
+
+[tcl]
+name = "Tcl (tclsh)"
+family = "scripting"
+probe = ["sh", "-c", "printf 'puts $tcl_patchLevel\\n' | tclsh"]
+apt = "tcl"
+brew = "tcl-tk"
+
+[logo]
+name = "Logo (UCBLogo)"
+family = "scripting"
+probe = ["sh", "-c", "command -v ucblogo >/dev/null && printf 'print :logoversion bye\\n' | ucblogo | head -n 1"]
+apt = "ucblogo"
+brew = "ucblogo"
+
+[intercal]
+name = "INTERCAL (C-INTERCAL ick)"
+family = "systems"
+probe = ["ick", "-V"]
+apt = "intercal"
+brew = "intercal"
+
+[metamath]
+name = "Metamath"
+family = "formal"
+probe = ["sh", "-c", "printf 'exit\\n' | metamath"]
+apt = "metamath"
+brew = "metamath"
+
+[c-shell]
+name = "C shell (tcsh)"
+family = "scripting"
+probe = ["tcsh", "--version"]
+apt = ["tcsh", "gawk"]
+brew = "tcsh"
+
+[datalog]
+name = "Datalog (Clingo)"
+family = "formal"
+probe = ["clingo", "--version"]
+apt = "gringo"
+brew = "clingo"
+
+[matlab]
+name = "MATLAB (GNU Octave)"
+family = "data"
+probe = ["octave-cli", "--version"]
+apt = "octave"
+brew = "octave"
+
+[cleverlang]
+name = "CleverLang"
+family = "emerging-2026"
+probe = ["clever", "--version"]
+linux_installer = "cleverlang"
+manual = "https://github.com/cleverlang/cleverlang"
+
+[brass]
+name = "Brass"
+family = "emerging-2026"
+probe = ["brass", "--version"]
+linux_installer = "brass"
+manual = "https://github.com/brass-cz/brass"
+
+[calx]
+name = "Calx"
+family = "emerging-2026"
+probe = ["calx", "version"]
+linux_installer = "calx"
+manual = "https://github.com/ellipog/calx"
+
+[chaos]
+name = "Chaos"
+family = "emerging-2026"
+probe = ["chaos", "--version"]
+linux_installer = "chaos"
+manual = "https://github.com/Cattmonkey/ChaosIntelligence"
+
+[cyna]
+name = "Cyna"
+family = "emerging-2026"
+probe = ["cyna", "version"]
+linux_installer = "cyna"
+manual = "https://github.com/neucine/cyna"
+
+[dawn]
+name = "Dawn"
+family = "emerging-2026"
+probe = ["dawn", "--version"]
+linux_installer = "dawn"
+manual = "https://github.com/dawnop/dawn-lang"
+
+[emela]
+name = "Emela"
+family = "emerging-2026"
+probe = ["emela", "--version"]
+linux_installer = "emela"
+manual = "https://github.com/emela-lang/emela"
+
+[fid]
+name = "Fid"
+family = "emerging-2026"
+probe = ["fid", "--version"]
+linux_installer = "fid"
+manual = "https://github.com/pledgeandgrow/fid"
+
+[gizlang]
+name = "Gizlang"
+family = "emerging-2026"
+probe = ["giz", "--version"]
+linux_installer = "gizlang"
+manual = "https://github.com/gizai/gizlang"
+
+[gojo]
+name = "Gojo"
+family = "emerging-2026"
+probe = ["gojo", "version"]
+linux_installer = "gojo"
+manual = "https://github.com/egoist/gojo"
+
+[goose]
+name = "Goose"
+family = "emerging-2026"
+probe = ["goose", "--version"]
+linux_installer = "goose"
+manual = "https://github.com/aardappel/goose"
+
+[halis]
+name = "Halis"
+family = "emerging-2026"
+probe = ["hlc", "--version"]
+linux_installer = "halis"
+manual = "https://github.com/mhieuhonda/halis-lang"
+
+[hd-lang]
+name = "hd-lang"
+family = "emerging-2026"
+probe = ["hd", "--version"]
+linux_installer = "hd-lang"
+manual = "https://github.com/HerringtonDarkholme/hd-lang"
+
+[hylo]
+name = "Hylo"
+family = "emerging-2026"
+probe = ["hc", "--version"]
+linux_installer = "hylo"
+manual = "https://github.com/hylo-lang/hylo-new"
+
+[ironwood]
+name = "Ironwood"
+family = "emerging-2026"
+probe = ["ironwoodc", "--version"]
+linux_installer = "ironwood"
+manual = "https://github.com/ironwood-lang/ironwood"
+
+[iyi]
+name = "iyi"
+family = "emerging-2026"
+probe = ["iyi", "--version"]
+linux_installer = "iyi"
+manual = "https://github.com/iyilang/iyi"
+
+[j-plus-plus]
+name = "J++"
+family = "emerging-2026"
+probe = ["jpp", "--version"]
+linux_installer = "j-plus-plus"
+manual = "https://github.com/Towow-ai/jpp"
+
+[jakt]
+name = "Jakt"
+family = "emerging-2026"
+probe = ["jakt", "--version"]
+linux_installer = "jakt"
+manual = "https://github.com/SerenityOS/jakt"
+
+[lisptc]
+name = "lisptc"
+family = "emerging-2026"
+probe = ["lisptc", "--version"]
+linux_installer = "lisptc"
+manual = "https://github.com/1hachem/lisptc"
+
+[manit]
+name = "ManiT"
+family = "emerging-2026"
+probe = ["manitc", "--version"]
+linux_installer = "manit"
+manual = "https://github.com/manishthatte/maniTC"
+
+[mk-lang]
+name = "Mk"
+family = "emerging-2026"
+probe = ["mk", "--version"]
+linux_installer = "mk-lang"
+manual = "https://github.com/zerodayokay/Mk-Lang"
+
+[narra]
+name = "Narra"
+family = "emerging-2026"
+probe = ["narrac", "--version"]
+linux_installer = "narra"
+manual = "https://github.com/lxsmnsyc/narra"
+
+[nirdosha]
+name = "Nirdosha"
+family = "emerging-2026"
+probe = ["nirdosha", "--version"]
+linux_installer = "nirdosha"
+manual = "https://github.com/kannamma-labs/nirdosha"
+
+[pop-lang]
+name = "Pop"
+family = "emerging-2026"
+probe = ["pop", "--version"]
+linux_installer = "pop-lang"
+manual = "https://github.com/poplanguage/pop"
+
+[pyfun]
+name = "Pyfun"
+family = "emerging-2026"
+probe = ["pyfun", "--version"]
+linux_installer = "pyfun"
+manual = "https://github.com/simontreanor/Pyfun"
+
+[quantoscript]
+name = "QuantoScript"
+family = "emerging-2026"
+probe = ["qs", "--version"]
+linux_installer = "quantoscript"
+manual = "https://github.com/PySudo/QuantoScript"
+
+[revia]
+name = "Revia"
+family = "emerging-2026"
+probe = ["revia", "--version"]
+linux_installer = "revia"
+manual = "https://github.com/regrevia/Revia"
+
+[semauri]
+name = "Semauri"
+family = "emerging-2026"
+probe = ["semauri", "version"]
+linux_installer = "semauri"
+manual = "https://github.com/edujbarrios/semauri"
+
+[sword-lang]
+name = "Sword"
+family = "emerging-2026"
+probe = ["shield", "--version"]
+linux_installer = "sword-lang"
+manual = "https://github.com/swordlang/sword"
+
+[violette]
+name = "Violette"
+family = "emerging-2026"
+probe = ["violette", "--version"]
+linux_installer = "violette"
+manual = "https://github.com/Krev3tka/Violette"
+
+[vx]
+name = "Vx"
+family = "emerging-2026"
+probe = ["vxc", "--version"]
+linux_installer = "vx"
+manual = "https://github.com/vx-lang/Vx"
+
+[ailang]
+name = "AILANG"
+family = "emerging-2026"
+probe = ["ailang", "--version"]
+linux_installer = "ailang"
+manual = "https://github.com/sunholo-data/ailang"
+
+[nanolang]
+name = "NanoLang"
+family = "emerging-2026"
+probe = ["nanoc", "--version"]
+linux_installer = "nanolang"
+manual = "https://github.com/jordanhubbard/nanolang"
+
+[bend-2]
+name = "Bend 2"
+family = "emerging-2026"
+probe = ["bend", "--version"]
+linux_installer = "bend-2"
+manual = "https://github.com/bendlang/bend"
+
+[zenc]
+name = "Zen C"
+family = "emerging-2026"
+probe = ["zc", "--version"]
+linux_installer = "zenc"
+manual = "https://github.com/Zuhaitz-dev/zenc-lang"
+
+[eshkol]
+name = "Eshkol"
+family = "emerging-2026"
+probe = ["eshkol-run", "--version"]
+linux_installer = "eshkol"
+manual = "https://github.com/tsotchke/eshkol"
+
+[osprey]
+name = "Osprey"
+family = "emerging-2026"
+probe = ["osprey", "--version"]
+linux_installer = "osprey"
+manual = "https://github.com/Nimblesite/osprey"
+
+[kode]
+name = "Kode"
+family = "emerging-2026"
+probe = ["kode", "--version"]
+linux_installer = "kode"
+manual = "https://github.com/ecocee/Kode"
+
+[otterlang]
+name = "OtterLang"
+family = "emerging-2026"
+probe = ["otter", "--version"]
+linux_installer = "otterlang"
+manual = "https://github.com/Ottrlang/otterlang"
+
+[plush]
+name = "Plush"
+family = "emerging-2026"
+probe = ["plush", "--version"]
+linux_installer = "plush"
+manual = "https://github.com/maximecb/plush"
+
+[vine]
+name = "Vine"
+family = "emerging-2026"
+probe = ["vine", "--version"]
+linux_installer = "vine"
+manual = "https://github.com/VineLang/vine"
+
+[raven]
+name = "Raven"
+family = "emerging-2026"
+probe = ["rvn", "--version"]
+linux_installer = "raven"
+manual = "https://github.com/marinasundstrom/raven"
+
+[mindscript]
+name = "MindScript"
+family = "emerging-2026"
+probe = ["mindscript", "--version"]
+linux_installer = "mindscript"
+manual = "https://github.com/daios-ai/mindscript"
+
+[baml]
+name = "BAML"
+family = "emerging-2026"
+probe = ["baml", "--version"]
+linux_installer = "baml"
+manual = "https://github.com/BoundaryML/baml"
+
+[borgo]
+name = "Borgo"
+family = "emerging-2026"
+probe = ["borgo"]
+linux_installer = "borgo"
+manual = "https://github.com/borgo-lang/borgo"
+
+[narya]
+name = "Narya"
+family = "emerging-2026"
+probe = ["narya", "-version"]
+linux_installer = "narya"
+manual = "https://github.com/gwaithimirdain/narya"
+
+[chap]
+name = "Chap"
+family = "emerging-2026"
+probe = ["chap", "--version"]
+linux_installer = "chap"
+manual = "https://github.com/ali77gh/Chap"
+
+[gren]
+name = "Gren"
+family = "emerging-2026"
+probe = ["gren", "--version"]
+linux_installer = "gren"
+manual = "https://github.com/gren-lang/compiler"
+
+[wing]
+name = "Wing"
+family = "emerging-2026"
+probe = ["wing", "--version"]
+linux_installer = "wing"
+manual = "https://github.com/winglang/wing"
+
+[amber]
+name = "Amber"
+family = "emerging-2026"
+probe = ["amber", "--version"]
+linux_installer = "amber"
+manual = "https://github.com/amber-lang/amber"
+
+[wa-lang]
+name = "Wa-lang"
+family = "emerging-2026"
+probe = ["wa", "version"]
+linux_installer = "wa-lang"
+manual = "https://github.com/wa-lang/wa"
+
+[erg]
+name = "Erg"
+family = "emerging-2026"
+probe = ["erg", "--version"]
+linux_installer = "erg"
+manual = "https://github.com/erg-lang/erg"
+
+[prql]
+name = "PRQL"
+family = "emerging-2026"
+probe = ["prqlc", "--version"]
+linux_installer = "prql"
+manual = "https://github.com/PRQL/prql"
+
+[djot]
+name = "Djot"
+family = "emerging-2026"
+probe = ["djot", "--version"]
+linux_installer = "djot"
+manual = "https://github.com/jgm/djot"
+
+[garden]
+name = "Garden"
+family = "emerging-2026"
+probe = ["garden", "--version"]
+linux_installer = "garden"
+manual = "https://github.com/Wilfred/garden"
+
+[mangle]
+name = "Mangle"
+family = "emerging-2026"
+probe = ["mgwhy", "-h"]
+linux_installer = "mangle"
+manual = "https://github.com/google/mangle"
+
+[neva]
+name = "Neva"
+family = "emerging-2026"
+probe = ["neva", "version"]
+linux_installer = "neva"
+manual = "https://github.com/nevalang/neva"
+
+[helena]
+name = "Helena"
+family = "emerging-2026"
+probe = ["helena", "--version"]
+linux_installer = "helena"
+manual = "https://github.com/fredericbonnet/helena"
+
+[effekt]
+name = "Effekt"
+family = "emerging-2026"
+probe = ["effekt", "--version"]
+linux_installer = "effekt"
+manual = "https://github.com/effekt-lang/effekt"
+
+[anders]
+name = "Anders"
+family = "emerging-2026"
+probe = ["anders", "silent"]
+linux_installer = "anders"
+manual = "https://github.com/groupoid/anders"
+
+[agentica]
+name = "Agentica"
+family = "emerging-2026"
+probe = ["agentica", "--version"]
+linux_installer = "agentica"
+manual = "https://github.com/agentica-lang/agentica"
+
+[aicore]
+name = "AICore"
+family = "emerging-2026"
+probe = ["aic", "--version"]
+linux_installer = "aicore"
+manual = "https://github.com/keaz/aicore"
+
+[aver]
+name = "Aver"
+family = "emerging-2026"
+probe = ["aver", "--version"]
+linux_installer = "aver"
+manual = "https://github.com/jasisz/aver"
+
+[axis]
+name = "Axis"
+family = "emerging-2026"
+probe = ["axis", "--help"]
+linux_installer = "axis"
+manual = "https://github.com/vmelnic/axis"
+
+[boruna]
+name = "Boruna"
+family = "emerging-2026"
+probe = ["boruna", "--version"]
+linux_installer = "boruna"
+manual = "https://github.com/escapeboy/boruna"
+
+[calor]
+name = "Calor"
+family = "emerging-2026"
+probe = ["calor", "--version"]
+linux_installer = "calor"
+manual = "https://github.com/juanmicrosoft/calor"
+
+[canlang]
+name = "Canlang"
+family = "emerging-2026"
+probe = ["can", "--version"]
+linux_installer = "canlang"
+manual = "https://github.com/veighnsche/canlang"
+
+[clank]
+name = "Clank"
+family = "emerging-2026"
+probe = ["clank", "--version"]
+linux_installer = "clank"
+manual = "https://github.com/dalurness/clank"
+
+[codong]
+name = "Codong"
+family = "emerging-2026"
+probe = ["codong", "version"]
+linux_installer = "codong"
+manual = "https://github.com/brettinhere/Codong"
+
+[edict]
+name = "Edict"
+family = "emerging-2026"
+probe = ["sh", "-c", "NODE_PATH=\"$(npm root -g)\" node -e \"import('edict-lang').then(() => console.log('edict-lang 1.23.2'))\""]
+linux_installer = "edict"
+manual = "https://github.com/Sowiedu/Edict"
+
+[faber-romanus]
+name = "Faber Romanus"
+family = "emerging-2026"
+probe = ["faber", "--version"]
+linux_installer = "faber-romanus"
+manual = "https://github.com/faberlang/faber"
+
+[gooo]
+name = "Gooo"
+family = "emerging-2026"
+probe = ["gooo", "version", "--build", "--json"]
+linux_installer = "gooo"
+manual = "https://github.com/kimjooyoon/meta-ontology-go"
+
+[h0]
+name = "H0"
+family = "emerging-2026"
+probe = ["h0", "--help"]
+linux_installer = "h0"
+manual = "https://github.com/h0lang/h0"
+
+[hale]
+name = "Hale"
+family = "emerging-2026"
+probe = ["hale", "--help"]
+linux_installer = "hale"
+manual = "https://github.com/hale-lang/hale"
+
+[hot]
+name = "Hot"
+family = "emerging-2026"
+probe = ["hot", "--version"]
+linux_installer = "hot"
+manual = "https://github.com/hot-dev/hot"
+
+[ilo]
+name = "ilo"
+family = "emerging-2026"
+probe = ["ilo", "--version"]
+linux_installer = "ilo"
+manual = "https://github.com/ilo-lang/ilo"
+
+[intent]
+name = "Intent"
+family = "emerging-2026"
+probe = ["intentc", "--version"]
+linux_installer = "intent"
+manual = "https://github.com/lhaig/intent"
+
+[jacquard]
+name = "Jacquard"
+family = "emerging-2026"
+probe = ["jac", "--version"]
+linux_installer = "jacquard"
+manual = "https://github.com/FriendMachine/jacquard-lang"
+
+[kujo]
+name = "Kujo"
+family = "emerging-2026"
+probe = ["kujo", "--version"]
+linux_installer = "kujo"
+manual = "https://github.com/kujolang/kujo"
+
+[ll-lang]
+name = "ll-lang"
+family = "emerging-2026"
+probe = ["lllc", "--version"]
+linux_installer = "ll-lang"
+manual = "https://github.com/Neftedollar/ll-lang"
+
+[llmlang]
+name = "LLMLang"
+family = "emerging-2026"
+probe = ["llmlang", "--version"]
+linux_installer = "llmlang"
+manual = "https://github.com/paulprogrammer/llmlang"
+
+[lom]
+name = "Lom"
+family = "emerging-2026"
+probe = ["lom", "--version"]
+linux_installer = "lom"
+manual = "https://github.com/lom-lang/lom"
+
+[lume]
+name = "Lume"
+family = "emerging-2026"
+probe = ["lume", "version"]
+linux_installer = "lume"
+manual = "https://github.com/mavboas/lume"
+
+[lumen]
+name = "Lumen"
+family = "emerging-2026"
+probe = ["lumen", "--version"]
+linux_installer = "lumen"
+manual = "https://github.com/alliecatowo/lumen"
+
+[magpie]
+name = "Magpie"
+family = "emerging-2026"
+probe = ["magpie", "--version"]
+linux_installer = "magpie"
+manual = "https://github.com/magpie-lang/magpie"
+
+[modula-9]
+name = "Modula-9"
+family = "emerging-2026"
+probe = ["m9c", "--version"]
+linux_installer = "modula-9"
+manual = "https://github.com/atverm/m9c"
+
+[mog]
+name = "Mog"
+family = "emerging-2026"
+probe = ["mogc", "--help"]
+linux_installer = "mog"
+manual = "https://github.com/voltropy/mog"
+
+[muro]
+name = "Muro"
+family = "emerging-2026"
+probe = ["muro", "--version"]
+linux_installer = "muro"
+manual = "https://github.com/murolang/muro"
+
+[nerd]
+name = "NERD"
+family = "emerging-2026"
+probe = ["nerd", "--version"]
+linux_installer = "nerd"
+manual = "https://github.com/Nerd-Lang/nerd-lang-core"
+
+[prove]
+name = "Prove"
+family = "emerging-2026"
+probe = ["proof", "--version"]
+linux_installer = "prove"
+manual = "https://code.botwork.se/Botwork/prove"
+
+[quod]
+name = "Quod"
+family = "emerging-2026"
+probe = ["quod", "--version"]
+linux_installer = "quod"
+manual = "https://github.com/quod-lang/quodlang"
+
+[raptor]
+name = "Raptor"
+family = "emerging-2026"
+probe = ["raptor", "--version"]
+linux_installer = "raptor"
+manual = "https://github.com/xyzzyapps/raptor"
+
+[semaprax]
+name = "SEMAPRAX"
+family = "emerging-2026"
+probe = ["semaprax", "--version"]
+linux_installer = "semaprax"
+manual = "https://github.com/wavect/semaprax"
+
+[separan]
+name = "Separan"
+family = "emerging-2026"
+probe = ["separan", "--version"]
+linux_installer = "separan"
+manual = "https://github.com/mocchii2/Separan"
+
+[sigil]
+name = "Sigil"
+family = "emerging-2026"
+probe = ["sigil"]
+linux_installer = "sigil"
+manual = "https://github.com/goodnasubi/sigil"
+
+[tacit]
+name = "Tacit"
+family = "emerging-2026"
+probe = ["tacit", "version"]
+linux_installer = "tacit"
+manual = "https://github.com/weetster/tacit"
+
+[thermite]
+name = "Thermite"
+family = "emerging-2026"
+probe = ["thermite-forge", "--help"]
+linux_installer = "thermite"
+manual = "https://github.com/Corvidae-Coding-Projects/Thermite"
+
+[truss]
+name = "Truss"
+family = "emerging-2026"
+probe = ["truss", "--version"]
+linux_installer = "truss"
+manual = "https://github.com/finiteloop/truss"
+
+[vera]
+name = "Vera"
+family = "emerging-2026"
+probe = ["vera", "--version"]
+linux_installer = "vera"
+manual = "https://github.com/aallan/vera"
+
+[vow]
+name = "Vow"
+family = "emerging-2026"
+probe = ["vow", "--version"]
+linux_installer = "vow"
+manual = "https://github.com/vow-lang/vow"
+
+[with]
+name = "With"
+family = "emerging-2026"
+probe = ["with", "--version"]
+linux_installer = "with"
+manual = "https://github.com/withlang-dev/with"
+
+[x07]
+name = "X07"
+family = "emerging-2026"
+probe = ["x07", "--version"]
+linux_installer = "x07"
+manual = "https://github.com/x07lang/x07"
+
+[fai]
+name = "Fai"
+family = "emerging-2026"
+probe = ["fai", "--version"]
+linux_installer = "fai"
+manual = "https://github.com/Krzysztof-Cieslak/fai"
+
+[logos]
+name = "Logos"
+family = "emerging-2026"
+probe = ["lgs", "--version"]
+linux_installer = "logos"
+manual = "https://github.com/codetesla51/logos"
+
+[rux]
+name = "Rux"
+family = "emerging-2026"
+probe = ["rux", "version"]
+linux_installer = "rux"
+manual = "https://github.com/rux-lang/Rux"
+
+[scar-script]
+name = "Scar Script"
+family = "emerging-2026"
+probe = ["scar", "version"]
+linux_installer = "scar-script"
+manual = "https://github.com/ScarfazeCompany/scar-script"
+
+[rune]
+name = "Rune"
+family = "emerging-2026"
+probe = ["rune"]
+linux_installer = "rune"
+manual = "https://github.com/shellhaki/rune"
+
+[knox]
+name = "Knox"
+family = "emerging-2026"
+probe = ["knox", "--help"]
+linux_installer = "knox"
+manual = "https://github.com/VisionDeCreator/Knox"

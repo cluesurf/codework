@@ -2866,6 +2866,13 @@ def run_linux_installer(
         install_symlink(gst_binary, "gst", dry_run=False)
         return
 
+    installers_json = CODEWORK_ROOT / "base" / "linux-installers.json"
+    if installers_json.is_file():
+        recipes = json.loads(installers_json.read_text(encoding="utf-8"))
+        if installer in recipes:
+            run_command(["bash", "-lc", str(recipes[installer])], dry_run=dry_run)
+            return
+
     raise RuntimeError(f"unknown linux_installer recipe: {installer}")
 
 
