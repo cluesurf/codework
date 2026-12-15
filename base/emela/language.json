@@ -17,8 +17,12 @@
     "--version"
   ],
   "runCommand": [
-    "emela",
-    "run",
+    "sh",
+    "-c",
+    "mkdir -p \"$1/work\" && cp \"$2\"/* \"$1/work/\" 2>/dev/null || cp \"$3\" \"$1/work/test.emel\"; cd \"$1/work\" && exec emela run test.emel",
+    "_",
+    "{buildDirectory}",
+    "{benchmarkDirectory}",
     "{source}"
   ]
 }

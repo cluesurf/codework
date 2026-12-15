@@ -18,8 +18,11 @@
     "--version"
   ],
   "runCommand": [
-    "can",
-    "check",
+    "sh",
+    "-c",
+    "mkdir -p \"$1/work\" && cp \"$2\" \"$1/work/test.can\" && cd \"$1/work\" && exec can check test.can",
+    "_",
+    "{buildDirectory}",
     "{source}"
   ]
 }

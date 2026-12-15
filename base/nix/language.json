@@ -8,5 +8,5 @@
   "codeEntry": "code.nix",
   "testEntry": "test.nix",
   "versionCommand": ["nix", "--version"],
-  "runCommand": ["nix-instantiate", "--eval", "--strict", "--json", "{source}"]
+  "runCommand": ["nix-instantiate", "--eval", "--strict", "--json", "--store", "{buildDirectory}/nix-store", "{source}"]
 }

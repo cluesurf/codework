@@ -18,8 +18,11 @@
     "--version"
   ],
   "runCommand": [
-    "with",
-    "run",
+    "sh",
+    "-c",
+    "mkdir -p \"$1/work\" && cd \"$1/work\" && exec with run \"$2\"",
+    "_",
+    "{buildDirectory}",
     "{source}"
   ]
 }

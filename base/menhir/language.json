@@ -11,7 +11,7 @@
   "buildCommand": [
     "sh",
     "-c",
-    "cp \"$2\" \"$1/code.mly\" && cp \"$3\" \"$1/test.ml\" && menhir --base \"$1/code\" \"$1/code.mly\" && ocamlopt -O2 -I \"$1\" \"$1/code.mli\" \"$1/code.ml\" \"$1/test.ml\" -o \"$4\"",
+    "cp \"$2\" \"$1/code.mly\" && cp \"$3\" \"$1/test.ml\" && menhir --infer --base \"$1/code\" \"$1/code.mly\" && ocamlopt -O2 -I \"$1\" \"$1/code.mli\" \"$1/code.ml\" \"$1/test.ml\" -o \"$4\"",
     "sh",
     "{buildDirectory}",
     "{code}",

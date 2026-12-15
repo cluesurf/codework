@@ -17,10 +17,13 @@
     "--version"
   ],
   "buildCommand": [
-    "narrac",
-    "build",
+    "sh",
+    "-c",
+    "mkdir -p \"$1/work\" && cp \"$2\"/* \"$1/work/\" 2>/dev/null || cp \"$3\" \"$1/work/test.nra\"; cd \"$1/work\" && narrac build test.nra && cp -f test \"$4\"",
+    "_",
+    "{buildDirectory}",
+    "{benchmarkDirectory}",
     "{source}",
-    "-o",
     "{artifact}"
   ],
   "runCommand": [

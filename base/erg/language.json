@@ -20,7 +20,10 @@
     "--version"
   ],
   "runCommand": [
-    "erg",
+    "sh",
+    "-c",
+    "ERG_PATH=/opt/toolchains/erg exec erg \"$1\"",
+    "_",
     "{source}"
   ]
 }

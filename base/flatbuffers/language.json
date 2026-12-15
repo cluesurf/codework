@@ -8,6 +8,6 @@
   "codeEntry": "code.fbs",
   "testEntry": "test.fbs",
   "versionCommand": ["flatc", "--version"],
-  "buildCommand": ["flatc", "-I", "{benchmarkDirectory}", "-o", "{buildDirectory}", "--schema", "{code}"],
-  "runCommand": ["flatc", "-I", "{benchmarkDirectory}", "-o", "{buildDirectory}", "--schema", "{source}"]
+  "buildCommand": ["flatc", "-I", "{benchmarkDirectory}", "-o", "{buildDirectory}", "--binary", "--schema", "{code}"],
+  "runCommand": ["flatc", "-I", "{benchmarkDirectory}", "-o", "{buildDirectory}", "--binary", "--schema", "{source}"]
 }

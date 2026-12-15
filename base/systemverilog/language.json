@@ -8,6 +8,6 @@
   "codeEntry": "code.sv",
   "testEntry": "test.sv",
   "versionCommand": ["verilator", "--version"],
-  "buildCommand": ["verilator", "--binary", "--assert", "-Wno-DECLFILENAME", "-j", "0", "--top-module", "testbench", "-Mdir", "{buildDirectory}", "-o", "{artifact}", "{code}", "{source}"],
+  "buildCommand": ["verilator", "--binary", "--assert", "-Wno-DECLFILENAME", "-Wno-fatal", "-j", "0", "--top-module", "testbench", "-Mdir", "{buildDirectory}", "-o", "{artifact}", "{code}", "{source}"],
   "runCommand": ["{artifact}"]
 }

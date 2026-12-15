@@ -10,8 +10,9 @@
   "runCommand": [
     "sh",
     "-c",
-    "dir=\"$1\"; shift; args=\"\"; for a in \"$@\"; do esc=$(printf '%s' \"$a\" | sed \"s/'/''/g\"); args=\"${args}'${esc}',\"; done; args=\"${args%,}\"; exec octave-cli --quiet --no-gui --eval \"addpath('${dir}'); test(${args})\"",
+    "bdir=\"$1\"; sdir=\"$2\"; shift 2; mkdir -p \"$bdir\"; cp \"$sdir/code.m\" \"$bdir/code.m\"; sed '1s/^function test(/function bench_entry(/' \"$sdir/test.m\" > \"$bdir/bench_entry.m\"; args=\"\"; for a in \"$@\"; do esc=$(printf '%s' \"$a\" | sed \"s/'/''/g\"); args=\"${args}'${esc}',\"; done; args=\"${args%,}\"; exec octave-cli --quiet --no-gui --eval \"warning('off','all'); addpath('${bdir}'); bench_entry(${args})\"",
     "sh",
+    "{buildDirectory}",
     "{benchmarkDirectory}"
   ]
 }
