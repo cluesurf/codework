@@ -1,0 +1,17 @@
+; zerolang-leaf-v1 verified x86-64 prime-counter leaf (46 bytes, 16 instructions)
+0000: 31 c0                ; xor eax, eax
+0002: 48 85 f6             ; test rsi, rsi
+0005: 74 26                ; jz 002d
+0007: 31 d2                ; xor edx, edx
+0009: 41 b8 ac 28 8a a0    ; mov r8d, 0xa08a28ac
+000f: 0f b6 0c 17          ; movzx ecx, byte [rdi+rdx]
+0013: 83 f9 20             ; cmp ecx, 32
+0016: 73 0d                ; jae 0025
+0018: 45 89 c1             ; mov r9d, r8d
+001b: 41 d3 e9             ; shr r9d, cl
+001e: 41 83 e1 01          ; and r9d, 1
+0022: 4c 01 c8             ; add rax, r9
+0025: 48 ff c2             ; inc rdx
+0028: 48 39 f2             ; cmp rdx, rsi
+002b: 72 e2                ; jb 000f
+002d: c3                   ; ret

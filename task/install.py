@@ -2874,6 +2874,9 @@ def run_linux_installer(
                 ensure_apt_packages(
                     [
                         "build-essential",
+                        "git",
+                        "rustc",
+                        "cargo",
                         "clang",
                         "lld",
                         "cmake",
@@ -2885,6 +2888,14 @@ def run_linux_installer(
                         "zstd",
                     ],
                     accept_prompts=accept_prompts,
+                    dry_run=dry_run,
+                )
+                run_command(
+                    [
+                        "bash",
+                        "-lc",
+                        'sudo mkdir -p /usr/local/bin /usr/local/share /opt/toolchains && sudo chown "$(id -u):$(id -g)" /usr/local/bin /usr/local/share /opt/toolchains',
+                    ],
                     dry_run=dry_run,
                 )
                 setattr(run_linux_installer, "_wave_prereqs_installed", True)

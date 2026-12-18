@@ -19,10 +19,9 @@
     "--version"
   ],
   "buildCommand": [
-    "llmlang",
-    "{source}",
-    "-o",
-    "{artifact}"
+    "sh",
+    "-c",
+    "llmlang '{source}' -o '{artifact}' && chmod +x '{artifact}'"
   ],
   "runCommand": [
     "{artifact}"

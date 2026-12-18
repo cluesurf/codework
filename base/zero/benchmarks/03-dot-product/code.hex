@@ -1,0 +1,12 @@
+; zerolang-leaf-v1 verified x86-64 self dot-product leaf (28 bytes, 11 instructions)
+0000: 31 c0          ; xor eax, eax
+0002: 48 85 f6       ; test rsi, rsi
+0005: 74 14          ; jz 001b
+0007: 31 d2          ; xor edx, edx
+0009: 0f b6 0c 17    ; movzx ecx, byte [rdi+rdx]
+000d: 0f af c9       ; imul ecx, ecx
+0010: 48 01 c8       ; add rax, rcx
+0013: 48 ff c2       ; inc rdx
+0016: 48 39 f2       ; cmp rdx, rsi
+0019: 72 ee          ; jb 0009
+001b: c3             ; ret
