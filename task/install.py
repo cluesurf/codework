@@ -2883,6 +2883,7 @@ def run_linux_installer(
                         "pkg-config",
                         "libssl-dev",
                         "python3-pip",
+                        "python-is-python3",
                         "unzip",
                         "xz-utils",
                         "zstd",
@@ -2900,6 +2901,14 @@ def run_linux_installer(
                 )
                 setattr(run_linux_installer, "_wave_prereqs_installed", True)
             run_command(["bash", "-lc", str(recipes[installer])], dry_run=dry_run)
+            if not dry_run:
+                for candidate_target in (
+                    TOOLCHAIN_ROOT / installer / "target",
+                    TOOLCHAIN_ROOT / installer / "compiler" / "target",
+                    TOOLCHAIN_ROOT / f"{installer}-src" / "target",
+                ):
+                    if candidate_target.is_dir():
+                        shutil.rmtree(candidate_target, ignore_errors=True)
             return
 
     raise RuntimeError(f"unknown linux_installer recipe: {installer}")
